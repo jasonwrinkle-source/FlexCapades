@@ -466,7 +466,7 @@
                composes on the main thread. */
             if (window.__sxSetterOpening) return;
             window.__sxSetterOpening = true;
-            setTimeout(function () { window.__sxSetterOpening = false; }, 4000);
+            /* raw timer: must survive bfcache/pagehide — flag reset: setter opening latch */ setTimeout(function () { window.__sxSetterOpening = false; }, 4000);
             /* Option B gate (2026-12-07): the Setter module
                rides in the lazy Scribe pack. Await the pack before
                any synchronous Setter compose runs, so a first click
@@ -486,7 +486,7 @@
             }
             /* Yield once so the loading toast paints before the
                synchronous compose below takes the main thread. */
-            await new Promise(function (resolve) { setTimeout(resolve, 0); });
+            await new Promise(function (resolve) { SexcapadesRuntime.TimerManager.setTimeout(resolve, 0); });
             const t = function() {
                 const e = sxListLiveSelections().filter(e => vt[e]);
                 if (e.length >= 1) return e;
@@ -640,7 +640,7 @@
             const names = sxFilenameSlug(ids.map(id => wt[id] || id).join("-"), "profiles"), blob = new Blob([ text + "\n" ], {
                 type: "text/plain;charset=utf-8"
             }), url = URL.createObjectURL(blob), a = document.createElement("a");
-            a.href = url, a.download = `${sxSkinDownloadPrefix()}-${names}-${sxSetterIsModeration() ? "discussion-agreement" : "negotiation-guide"}.txt`, a.hidden = !0, document.body.appendChild(a), a.click(), a.remove(), setTimeout(() => URL.revokeObjectURL(url), 0), status && (status.textContent = sxSetterIsModeration() ? "Discussion agreement downloaded." : "Negotiation guide downloaded.");
+            a.href = url, a.download = `${sxSkinDownloadPrefix()}-${names}-${sxSetterIsModeration() ? "discussion-agreement" : "negotiation-guide"}.txt`, a.hidden = !0, document.body.appendChild(a), a.click(), a.remove(), SexcapadesRuntime.TimerManager.setTimeout(() => URL.revokeObjectURL(url), 0), status && (status.textContent = sxSetterIsModeration() ? "Discussion agreement downloaded." : "Negotiation guide downloaded.");
         }), e.byId("downloadPlayGuide") && e.byId("downloadPlayGuide").addEventListener("click", async () => {
             await window.SX.sxLoadScribe().catch((e) => { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("06d1-export-dialog.js:645", e); });
             const ids = setterParticipantIds();
@@ -649,7 +649,7 @@
             const names = sxFilenameSlug(ids.map(id => wt[id] || id).join("-"), "profiles"), blob = new Blob([ text + "\n" ], {
                 type: "text/plain;charset=utf-8"
             }), url = URL.createObjectURL(blob), a = document.createElement("a");
-            a.href = url, a.download = `${sxSkinDownloadPrefix()}-${names}-${sxSetterIsModeration() ? "story-guide-prompt" : "story-guide-prompt"}.txt`, a.hidden = !0, document.body.appendChild(a), a.click(), a.remove(), setTimeout(() => URL.revokeObjectURL(url), 0), status && (status.textContent = sxSetterIsModeration() ? "Scene guide prompt downloaded." : "Scene guide prompt downloaded.");
+            a.href = url, a.download = `${sxSkinDownloadPrefix()}-${names}-${sxSetterIsModeration() ? "story-guide-prompt" : "story-guide-prompt"}.txt`, a.hidden = !0, document.body.appendChild(a), a.click(), a.remove(), SexcapadesRuntime.TimerManager.setTimeout(() => URL.revokeObjectURL(url), 0), status && (status.textContent = sxSetterIsModeration() ? "Scene guide prompt downloaded." : "Scene guide prompt downloaded.");
         }), (() => {
             // Operation stance set (Jason, 2026-12-20, pared):
             // ONE set surfaced, following the chosen operation.
@@ -688,7 +688,7 @@
                 const names = sxFilenameSlug(ids.map(id => wt[id] || id).join("-"), "profiles"), blob = new Blob([ text + "\n" ], {
                     type: "text/plain;charset=utf-8"
                 }), url = URL.createObjectURL(blob), a = document.createElement("a");
-                a.href = url, a.download = `${sxSkinDownloadPrefix()}-${names}-${slug}.txt`, a.hidden = !0, document.body.appendChild(a), a.click(), a.remove(), setTimeout(() => URL.revokeObjectURL(url), 0), status && (status.textContent = title + " stance set downloaded.");
+                a.href = url, a.download = `${sxSkinDownloadPrefix()}-${names}-${slug}.txt`, a.hidden = !0, document.body.appendChild(a), a.click(), a.remove(), SexcapadesRuntime.TimerManager.setTimeout(() => URL.revokeObjectURL(url), 0), status && (status.textContent = title + " stance set downloaded.");
             });
         })(), exportPhotoGrid.addEventListener("click", e => {
             const t = __sxClosestAction(e.target, "exportPhoto");

@@ -1141,7 +1141,7 @@
             // turn by its label instead of guessing from prose.
             // Guides are procedural, not cast turns, and are excluded.
             let sxLabelledOutput = !1;
-            try { sxLabelledOutput = "1" === localStorage.getItem("sx_scribe_labelled_output"); } catch (err) { sxLabelledOutput = !1; }
+            try { sxLabelledOutput = "1" === SexcapadesRuntime.Storage.local.get("sx_scribe_labelled_output"); } catch (err) { sxLabelledOutput = !1; }
             if ("novelai" !== scribeTarget && u && sxScribeIsDiscussion()) {
                 promptText = [promptText, "", sxIndabaPresentationRule(sxLabelledOutput, o.map(id=>sxCastNameText(id)))].join("\n");
             } else if ("novelai" !== scribeTarget && u && sxLabelledOutput) {

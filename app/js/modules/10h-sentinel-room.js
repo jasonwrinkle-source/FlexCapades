@@ -127,6 +127,34 @@
     var DOOR_HEARTBEAT_MS = 30000;
     var UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
+    /* Storage/timer migration (2026-12-20): resolve the runtime at
+       call time — in the browser SexcapadesRuntime.Storage (shell-
+       runtime, or the dispatcher fallback); under Node tests, where
+       no runtime is loaded, fall back to the raw window.localStorage
+       the call sites used before. This adapter is the one deliberate
+       raw storage site in this file. */
+    function sxLocalStore() {
+        var rt = (typeof window !== "undefined" && window.SexcapadesRuntime) ||
+            (typeof SexcapadesRuntime !== "undefined" ? SexcapadesRuntime : null);
+        if (rt && rt.Storage && rt.Storage.local) return rt.Storage.local;
+        return {
+            get: function (k) { return window.localStorage.getItem(k); },
+            set: function (k, v) { window.localStorage.setItem(k, v); },
+            remove: function (k) { window.localStorage.removeItem(k); }
+        };
+    }
+    /* Same call-time resolution for timers: TimerManager in the
+       browser, raw globals under Node. Only one-shot UI/debounce
+       timers route here; poll/clock/watchdog timers stay raw at
+       their sites (pagehide clearing would kill them across a
+       bfcache restore with no pageshow re-arm). */
+    function sxTimers() {
+        var rt = (typeof window !== "undefined" && window.SexcapadesRuntime) ||
+            (typeof SexcapadesRuntime !== "undefined" ? SexcapadesRuntime : null);
+        if (rt && rt.TimerManager) return rt.TimerManager;
+        return { setTimeout: setTimeout, setInterval: setInterval };
+    }
+
     /* Seam 1 (2026-12-19): pure helpers + speech-safe text live in
        10h0-sentinel-helpers.js, loaded before this module in the
        bundle and required directly under Node. */
@@ -663,7 +691,7 @@
     }
     function cohostPreselectIds() {
         try {
-            var v = JSON.parse(window.localStorage.getItem(COHOST_PRESELECT_KEY) || "[]");
+            var v = JSON.parse(sxLocalStore().get(COHOST_PRESELECT_KEY) || "[]");
             return Array.isArray(v) ? v.filter(function (x) {
                 return typeof x === "string" && x.length <= 120;
             }).slice(0, 50) : [];
@@ -673,7 +701,7 @@
         if (!id) return cohostPreselectIds();
         var list = cohostPreselectIds().filter(function (x) { return x !== id; });
         if (on) list.push(id);
-        try { window.localStorage.setItem(COHOST_PRESELECT_KEY, JSON.stringify(list)); } catch (e) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("10h-sentinel-room.js:852", e); }
+        try { sxLocalStore().set(COHOST_PRESELECT_KEY, JSON.stringify(list)); } catch (e) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("10h-sentinel-room.js:852", e); }
         return list;
     }
     function successorCandidate(s, excludeId) {
@@ -924,12 +952,12 @@
     function loadStagedGroupPlan() {
         try {
             return normalizeStagedGroupPlan(JSON.parse(
-                window.localStorage.getItem(STAGED_GROUP_KEY) || "null"));
+                sxLocalStore().get(STAGED_GROUP_KEY) || "null"));
         } catch (e) { return normalizeStagedGroupPlan(null); }
     }
     function saveStagedGroupPlan(plan) {
         var clean = normalizeStagedGroupPlan(plan);
-        try { window.localStorage.setItem(STAGED_GROUP_KEY, JSON.stringify(clean)); } catch (e) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("10h-sentinel-room.js:1108", e); }
+        try { sxLocalStore().set(STAGED_GROUP_KEY, JSON.stringify(clean)); } catch (e) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("10h-sentinel-room.js:1108", e); }
         return clean;
     }
     function balancedSplitKeys(keys, size) {
@@ -1986,7 +2014,7 @@
         if (_deviceIdentityPromise) return _deviceIdentityPromise;
         _deviceIdentityPromise = Promise.resolve().then(function () {
             var stored = null;
-            try { stored = JSON.parse(window.localStorage.getItem(DEVICE_IDENTITY_KEY) || "null"); } catch (e) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("10h-sentinel-room.js:3862", e); }
+            try { stored = JSON.parse(sxLocalStore().get(DEVICE_IDENTITY_KEY) || "null"); } catch (e) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("10h-sentinel-room.js:3862", e); }
             if (stored && stored.pub && stored.priv) {
                 return crypto.subtle.importKey("jwk", stored.priv,
                     { name: "ECDSA", namedCurve: "P-256" }, false, ["sign"])
@@ -1999,7 +2027,7 @@
                         crypto.subtle.exportKey("jwk", pair.privateKey)
                     ]).then(function (jwks) {
                         try {
-                            window.localStorage.setItem(DEVICE_IDENTITY_KEY,
+                            sxLocalStore().set(DEVICE_IDENTITY_KEY,
                                 JSON.stringify({ pub: jwks[0], priv: jwks[1] }));
                         } catch (e) { /* claim still signs this session */ }
                         return { pub: jwks[0], priv: pair.privateKey };
@@ -2045,7 +2073,7 @@
     }
     function loadProfileDevices() {
         try {
-            var v = JSON.parse(window.localStorage.getItem(PROFILE_DEVICES_KEY) || "{}");
+            var v = JSON.parse(sxLocalStore().get(PROFILE_DEVICES_KEY) || "{}");
             return v && typeof v === "object" && !Array.isArray(v) ? v : {};
         } catch (e) { return {}; }
     }
@@ -2055,7 +2083,7 @@
         var list = Array.isArray(reg[profileUuid]) ? reg[profileUuid] : [];
         if (list.indexOf(fingerprint) < 0) list.push(fingerprint);
         reg[profileUuid] = list.slice(-8);
-        try { window.localStorage.setItem(PROFILE_DEVICES_KEY, JSON.stringify(reg)); } catch (e) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("10h-sentinel-room.js:3931", e); }
+        try { sxLocalStore().set(PROFILE_DEVICES_KEY, JSON.stringify(reg)); } catch (e) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("10h-sentinel-room.js:3931", e); }
         return true;
     }
     /* Pure authority decision: enrolled device > new verified
@@ -2098,8 +2126,8 @@
     var PROFILE_SYNC_KEY = "sxProfileSyncV1";
     function syncDeviceLabel() {
         try {
-            var v = window.localStorage.getItem("sxSyncDeviceLabel");
-            if (!v) { v = randId("dev"); window.localStorage.setItem("sxSyncDeviceLabel", v); }
+            var v = sxLocalStore().get("sxSyncDeviceLabel");
+            if (!v) { v = randId("dev"); sxLocalStore().set("sxSyncDeviceLabel", v); }
             return v;
         } catch (e) { return "this-device"; }
     }
@@ -2109,17 +2137,17 @@
     }
     function loadSyncMeta(uuid, skin) {
         try {
-            var all = JSON.parse(window.localStorage.getItem(PROFILE_SYNC_KEY) || "{}");
+            var all = JSON.parse(sxLocalStore().get(PROFILE_SYNC_KEY) || "{}");
             var m = all && all[uuid + "|" + skin];
             return m && typeof m === "object" ? m : {};
         } catch (e) { return {}; }
     }
     function saveSyncMeta(uuid, skin, meta) {
         try {
-            var all = JSON.parse(window.localStorage.getItem(PROFILE_SYNC_KEY) || "{}");
+            var all = JSON.parse(sxLocalStore().get(PROFILE_SYNC_KEY) || "{}");
             if (!all || typeof all !== "object") all = {};
             all[uuid + "|" + skin] = meta;
-            window.localStorage.setItem(PROFILE_SYNC_KEY, JSON.stringify(all));
+            sxLocalStore().set(PROFILE_SYNC_KEY, JSON.stringify(all));
         } catch (e) { /* sync still works this session */ }
     }
     function syncEntriesFor(ratings, meta) {
@@ -2472,7 +2500,7 @@
     /* ---------- relay transport ---------- */
     function relayUrl() {
         try {
-            var override = window.localStorage && localStorage.getItem("sxSentinelRelayUrl");
+            var override = window.localStorage && sxLocalStore().get("sxSentinelRelayUrl");
             if (override) return override;
         } catch (e) { /* storage may be unavailable */ }
         return new URL(RELAY_PATH, window.location.href).href;
@@ -2620,7 +2648,7 @@
         this.stopPolling();
         var generation = this.pollGeneration;
         var tick = function () { self.poll().then(function () {
-            if (generation === self.pollGeneration) self.timer = setTimeout(tick, POLL_MS);
+            if (generation === self.pollGeneration) self.timer = /* raw timer: must survive bfcache/pagehide — poll: room relay loop, re-arms only on join */ setTimeout(tick, POLL_MS);
         }); };
         tick();
     };
@@ -4785,7 +4813,7 @@
        enrolled same-profile devices sync per topic (see profile-sync); unenrolled copies never merge. */
     function roomSeatStore() {
         try {
-            var raw = window.localStorage.getItem("sxRoomSeats");
+            var raw = sxLocalStore().get("sxRoomSeats");
             var obj = raw ? JSON.parse(raw) : {};
             return obj && typeof obj === "object" ? obj : {};
         } catch (e) { return {}; }
@@ -4797,7 +4825,7 @@
         if (store[key]) return { id: store[key], resumed: true };
         var id = randId(role === "host" ? "host" : "guest");
         store[key] = id;
-        try { window.localStorage.setItem("sxRoomSeats", JSON.stringify(store)); } catch (e) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("10h-sentinel-room.js:6674", e); }
+        try { sxLocalStore().set("sxRoomSeats", JSON.stringify(store)); } catch (e) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("10h-sentinel-room.js:6674", e); }
         return { id: id, resumed: false };
     }
     function memberLabel(s, m) {
@@ -4871,7 +4899,7 @@
     }
     function loadPreregistered() {
         try {
-            var raw = window.localStorage.getItem(PREREG_KEY);
+            var raw = sxLocalStore().get(PREREG_KEY);
             var obj = raw ? JSON.parse(raw) : null;
             return normalizePreregistered(obj && obj.entries);
         } catch (e) { return []; }
@@ -4879,14 +4907,14 @@
     function savePreregistered(entries) {
         var clean = normalizePreregistered(entries);
         try {
-            window.localStorage.setItem(PREREG_KEY,
+            sxLocalStore().set(PREREG_KEY,
                 JSON.stringify({ version: 1, entries: clean }));
         } catch (e) { /* storage unavailable: caller still gets clean list */ }
         return clean;
     }
     function roomCapRemovedKeys(code) {
         try {
-            var raw = window.localStorage.getItem("sxRoomCapRemoved:" + code);
+            var raw = sxLocalStore().get("sxRoomCapRemoved:" + code);
             var arr = raw ? JSON.parse(raw) : [];
             return Array.isArray(arr) ? arr : [];
         } catch (e) { return []; }
@@ -4897,7 +4925,7 @@
             if (k && cur.indexOf(k) < 0) cur.push(k);
         });
         try {
-            window.localStorage.setItem("sxRoomCapRemoved:" + code,
+            sxLocalStore().set("sxRoomCapRemoved:" + code,
                 JSON.stringify(cur.slice(-200)));
         } catch (e) { /* removal still applies this session */ }
         return cur;
@@ -5435,7 +5463,7 @@
                 if (card.scrollIntoView) card.scrollIntoView({ block: "start" });
                 return;
             }
-            if (tries < 40) setTimeout(function () { openSentinel(tries + 1); }, 250);
+            if (tries < 40) /* raw timer: must survive bfcache/pagehide — retry: open sentinel view */ setTimeout(function () { openSentinel(tries + 1); }, 250);
         };
         openSentinel(0);
         refreshJoinProfilePicker(card);
@@ -5686,7 +5714,7 @@
     function savedJoinProfiles() {
         var out = [];
         try {
-            var raw = window.localStorage.getItem(
+            var raw = sxLocalStore().get(
                 "sexcapades_2x_remembered_profiles");
             if (!raw) return out;
             var payload = JSON.parse(raw);
@@ -5737,7 +5765,7 @@
         }
         var data = null;
         try {
-            var payload = JSON.parse(window.localStorage.getItem(
+            var payload = JSON.parse(sxLocalStore().get(
                 "sexcapades_2x_remembered_profiles") || "{}");
             var profiles = payload && payload.profiles ? payload.profiles : payload;
             var entry = profiles && profiles[pick.pid];
@@ -5953,12 +5981,12 @@
             " · offered: " + names;
     }
     function rememberedJoinProfilePid() {
-        try { return window.localStorage.getItem("sxJoinProfilePid") || ""; }
+        try { return sxLocalStore().get("sxJoinProfilePid") || ""; }
         catch (e) { return ""; }
     }
     function rememberJoinProfilePid(pid) {
         try {
-            if (pid) window.localStorage.setItem("sxJoinProfilePid", pid);
+            if (pid) sxLocalStore().set("sxJoinProfilePid", pid);
         } catch (e) { /* picker still defaults to active profile */ }
     }
     function refreshJoinProfilePicker(card) {
@@ -6102,7 +6130,7 @@
                 var tabTimer = null;
                 new MutationObserver(function () {
                     if (tabTimer) return;
-                    tabTimer = setTimeout(function () {
+                    tabTimer = sxTimers().setTimeout(function () {
                         tabTimer = null;
                         refreshJoinProfilePicker(card);
                     }, 150);
@@ -6189,7 +6217,7 @@
         card.addEventListener("focusout", function (ev) {
             if (ev.target && ev.target.closest && ev.target.closest("[data-room-reasons]") &&
                 ui._reasonPanelPending) {
-                setTimeout(function () {
+                sxTimers().setTimeout(function () {
                     if (ui._reasonPanelPending) { ui._reasonPanelPending = false; updateReasonPanel(true); }
                 }, 50);
             }
@@ -6452,7 +6480,7 @@
             if (hold.rec) { try { hold.rec.stop(); } catch (e) { /* already stopped */ } }
             tapFloor("release");
             var text = (hold.text || "").trim();
-            if (text) setTimeout(function () {
+            if (text) sxTimers().setTimeout(function () {
                 var cta = card.querySelector("[data-room-comment-text]");
                 if (cta && cta.value.trim() === text) cta.value = "";
                 sendRoomComment(text);
@@ -6714,7 +6742,7 @@
         if (_recipientIdentityPromise) return _recipientIdentityPromise;
         _recipientIdentityPromise = Promise.resolve().then(function () {
             var stored = null;
-            try { stored = JSON.parse(window.localStorage.getItem(RECIPIENT_IDENTITY_KEY) || "null"); } catch (e) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("10h-sentinel-room.js:8802", e); }
+            try { stored = JSON.parse(sxLocalStore().get(RECIPIENT_IDENTITY_KEY) || "null"); } catch (e) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("10h-sentinel-room.js:8802", e); }
             if (stored && stored.pub && stored.priv) {
                 return crypto.subtle.importKey("jwk", stored.priv,
                     { name: "ECDH", namedCurve: "P-256" }, false, ["deriveKey"])
@@ -6727,7 +6755,7 @@
                         crypto.subtle.exportKey("jwk", pair.privateKey)
                     ]).then(function (jwks) {
                         try {
-                            window.localStorage.setItem(RECIPIENT_IDENTITY_KEY,
+                            sxLocalStore().set(RECIPIENT_IDENTITY_KEY,
                                 JSON.stringify({ pub: jwks[0], priv: jwks[1] }));
                         } catch (e) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("10h-sentinel-room.js:8817", e); }
                         return { pub: jwks[0], priv: pair.privateKey };
@@ -7034,7 +7062,7 @@
             if (document.cookie.split(";").some(function (p) {
                 return p.trim() === "sexcapades_age_verified=1";
             })) return true;
-            if (window.localStorage.getItem("sexcapades_age_verified") === "true") return true;
+            if (sxLocalStore().get("sexcapades_age_verified") === "true") return true;
         } catch (e) { /* no storage: fail closed */ }
         return false;
     }
@@ -7064,7 +7092,7 @@
                     if (hasDoor || n >= 5) return res;
                     status("Room " + code + " found — waiting for its host door…");
                     return new Promise(function (resolve) {
-                        setTimeout(resolve, 2000);
+                        /* raw timer: must survive bfcache/pagehide — retry delay: join attempt loop */ setTimeout(resolve, 2000);
                     }).then(function () { return attempt(n + 1); });
                 });
             };
@@ -7166,7 +7194,7 @@
 
     function persistedPreregClaim(code, uuid) {
         try {
-            var raw = window.localStorage.getItem("sxPreregBindings");
+            var raw = sxLocalStore().get("sxPreregBindings");
             var obj = raw ? JSON.parse(raw) : {};
             var hit = obj[String(code || "") + "|" + String(uuid || "")];
             return hit && hit.entryId ? hit : null;
@@ -7174,11 +7202,11 @@
     }
     function persistPreregClaim(code, uuid, entryId) {
         try {
-            var raw = window.localStorage.getItem("sxPreregBindings");
+            var raw = sxLocalStore().get("sxPreregBindings");
             var obj = raw ? JSON.parse(raw) : {};
             obj[String(code || "") + "|" + String(uuid || "")] =
                 { entryId: entryId, confirmed: true };
-            window.localStorage.setItem("sxPreregBindings", JSON.stringify(obj));
+            sxLocalStore().set("sxPreregBindings", JSON.stringify(obj));
         } catch (e) { /* binding still rides the join envelope */ }
     }
     function confirmPreregBinding(entryId) {
@@ -8569,7 +8597,7 @@
     function queueCanonicalSend(topicId) {
         if (isConsoleOnly(ui.session)) return;
         if (ui.sendTimer) clearTimeout(ui.sendTimer);
-        ui.sendTimer = setTimeout(function () {
+        ui.sendTimer = sxTimers().setTimeout(function () {
             ui.sendTimer = null;
             var rec = ownRatingRecord(topicId);
             if (rec != null) sendRatingRecord(topicId, rec);
@@ -8800,7 +8828,7 @@
        aggregate state only. */
     function mcpRoomUrl() {
         try {
-            var override = window.localStorage && localStorage.getItem("sxMcpRoomUrl");
+            var override = window.localStorage && sxLocalStore().get("sxMcpRoomUrl");
             if (override) return override;
         } catch (e) { /* storage may be unavailable */ }
         return MCP_ROOM_URL;
@@ -9269,7 +9297,7 @@
         };
         var finishBtn = function (ok) {
             setBtnLabel(ok ? "Copied ✓" : "Copy failed — see below");
-            setTimeout(function () { setBtnLabel(null); }, 2600);
+            sxTimers().setTimeout(function () { setBtnLabel(null); }, 2600);
         };
         var m = ui.mcp;
         if (m && m.bindingCode && !m.stopped) {
@@ -9567,7 +9595,7 @@
             if (ui.mcp !== m || m.stopped) return;
             pollMcpOnce().then(function () {
                 if (ui.mcp === m && !m.stopped && m.polling) {
-                    m.timer = setTimeout(tick, MCP_POLL_MS);
+                    m.timer = /* raw timer: must survive bfcache/pagehide — poll: MCP room loop, re-arms only on bind */ setTimeout(tick, MCP_POLL_MS);
                 }
             });
         };
@@ -9836,6 +9864,7 @@
     function voiceDeviceStorage(storage) {
         if (storage) return storage;
         try {
+            /* raw storage: injectable getItem/setItem interface (Node tests pass a fake); default is the real area object */
             return (typeof window !== "undefined" && window.localStorage) || null;
         } catch (e) { return null; }
     }
@@ -10266,14 +10295,14 @@
        overlay — no second aggregate surface. */
     function splitSettings() {
         var v={primary:"viewpoint",mix:"mixed",size:BREAKOUT_DEFAULT_SIZE};
-        try{var raw=JSON.parse(window.localStorage.getItem("sxSplitSettings")||"{}");
+        try{var raw=JSON.parse(sxLocalStore().get("sxSplitSettings")||"{}");
             if(raw.primary==="age")v.primary="age";
             if(["complementary","same","mixed"].indexOf(raw.mix)>=0)v.mix=raw.mix;
             if(Number(raw.size)>=3&&Number(raw.size)<=20)v.size=Math.floor(Number(raw.size));}catch (e) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("10h-sentinel-room.js:12357", e); }
         return v;
     }
     function setSplitSettings(patch){var v=Object.assign(splitSettings(),patch||{});
-        try{window.localStorage.setItem("sxSplitSettings",JSON.stringify(v));}catch (e) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("10h-sentinel-room.js:12361", e); }
+        try{sxLocalStore().set("sxSplitSettings",JSON.stringify(v));}catch (e) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("10h-sentinel-room.js:12361", e); }
         status("Subgroup split: "+(v.primary==="age"?"age/cognitive primary":"viewpoint primary ("+v.mix+")")+", about "+v.size+" per group.");
         renderLive(true);return v;}
     function splitControlsHtml(){var v=splitSettings();
@@ -11033,7 +11062,7 @@
         if (!ixAllowed(s) || ixLocal || ixWaiting) return;
         ixWaiting = {session:s, nonce:randId("join"),group:ixGroup(s),authority:ixAuthority(s)};
         var msg = {nonce:ixWaiting.nonce,group:ixWaiting.group};
-        setTimeout(function () {
+        /* raw timer: must survive bfcache/pagehide — watchdog: session-card wait latch */ setTimeout(function () {
             if (ixWaiting && ixWaiting.nonce === msg.nonce && ixAllowed(s)) {
                 ixWaiting = null;
                 status("No card connection. Ask the host to connect the chat, then try again.",true);
@@ -11115,7 +11144,7 @@
                     ixRestore(panel);
                 }
             }
-            x.timer = setTimeout(function () { ixRefresh(x); },3200);
+            x.timer = /* raw timer: must survive bfcache/pagehide — poll: session-card refresh loop */ setTimeout(function () { ixRefresh(x); },3200);
         }).catch(function (error) {
             if (x !== ixLocal) return;
             if (error && error.expired) {
@@ -11128,7 +11157,7 @@
             x.cards = null;
             var panel = ui.root && ui.root.querySelector("[data-ix]");
             if (panel) panel.textContent = "Session cards unavailable.";
-            x.timer = setTimeout(function () { ixRefresh(x); },6000);
+            x.timer = /* raw timer: must survive bfcache/pagehide — poll: session-card refresh loop */ setTimeout(function () { ixRefresh(x); },6000);
         });
     }
     // Keep unsubmitted answers on this device across room rerenders.
@@ -12219,7 +12248,7 @@
         };
         updateClock();
         if (ui.clockTimer) clearInterval(ui.clockTimer);
-        ui.clockTimer = setInterval(function () {
+        ui.clockTimer = /* raw timer: must survive bfcache/pagehide — clock: room clock, re-arms only on render/join */ setInterval(function () {
             if (ui.session !== s) { clearInterval(ui.clockTimer); ui.clockTimer = null; return; }
             updateClock();
             tickAgendaTimer();
@@ -12259,7 +12288,7 @@
         // The Sentinel view may be built after this module loads.
         if (!document.getElementById("sxSentinelRoom")) {
             var tries = 0;
-            var iv = setInterval(function () {
+            var iv = /* raw timer: must survive bfcache/pagehide — boot poll: build sentinel UI */ setInterval(function () {
                 buildUi();
                 if (document.getElementById("sxSentinelRoom") || ++tries > 40) clearInterval(iv);
             }, 500);

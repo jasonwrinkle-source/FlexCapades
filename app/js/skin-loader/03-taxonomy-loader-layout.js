@@ -72,8 +72,8 @@
       if (document.cookie.split(";").some(function (p) { return p.trim() === "sexcapades_age_verified=1"; })) return true;
     } catch (e) { /* no cookie */ window.SX.sxErrLog("03-taxonomy-loader-layout:70", e); }
     try {
-      if (window.localStorage.getItem("sexcapades_age_verified") === "true") return true;
-      if (window.localStorage.getItem("sexcapades_uuid")) return true;
+      if (SexcapadesRuntime.Storage.local.get("sexcapades_age_verified") === "true") return true;
+      if (SexcapadesRuntime.Storage.local.get("sexcapades_uuid")) return true;
     } catch (e) { /* no storage */ window.SX.sxErrLog("03-taxonomy-loader-layout:74", e); }
     if (window.SX.SEXCAPADES_MEMORY_ONLY) return true;
     return false;
@@ -87,7 +87,7 @@
     try {
       var q = new URLSearchParams(window.location.search || "");
       if (q.get("verified") !== "1") return;
-      try { window.localStorage.setItem("sexcapades_age_verified", "true"); } catch (e) { window.SX.SEXCAPADES_MEMORY_ONLY = true; }
+      try { SexcapadesRuntime.Storage.local.set("sexcapades_age_verified", "true"); } catch (e) { window.SX.SEXCAPADES_MEMORY_ONLY = true; }
       q.delete("verified");
       q.delete("gate_attempt");
       var clean = window.location.pathname + (q.toString() ? "?" + q.toString() : "") + (window.location.hash || "");

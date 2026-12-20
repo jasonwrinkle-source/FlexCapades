@@ -23,6 +23,23 @@
             publicExpectedGroup = deps.publicExpectedGroup,
             savePreregistered = deps.savePreregistered,
             sha256Hex = deps.sha256Hex;
+
+    /* Storage/timer migration (2026-12-20): resolve the runtime at
+       call time — in the browser SexcapadesRuntime.Storage (shell-
+       runtime, or the dispatcher fallback); under Node tests, where
+       no runtime is loaded, fall back to the raw window.localStorage
+       the call sites used before. This adapter is the one deliberate
+       raw storage site in this file. */
+    function sxLocalStore() {
+        var rt = (typeof window !== "undefined" && window.SexcapadesRuntime) ||
+            (typeof SexcapadesRuntime !== "undefined" ? SexcapadesRuntime : null);
+        if (rt && rt.Storage && rt.Storage.local) return rt.Storage.local;
+        return {
+            get: function (k) { return window.localStorage.getItem(k); },
+            set: function (k, v) { window.localStorage.setItem(k, v); },
+            remove: function (k) { window.localStorage.removeItem(k); }
+        };
+    }
     /* ---------- room cap: held at the door (Jason, 2026-12-19) ----------
        Count = UNION of distinct individual identities staged for
        this room (Stager / preregistered entries) and distinct
@@ -53,7 +70,7 @@
     }
     function storedLargeGroupEntitlement() {
         try {
-            var raw = window.localStorage.getItem("sxLargeGroupEntitlement");
+            var raw = sxLocalStore().get("sxLargeGroupEntitlement");
             return normalizeRoomCapEntitlement(raw ? JSON.parse(raw) : null);
         } catch (e) { return null; }
     }

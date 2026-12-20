@@ -512,11 +512,11 @@
                         try {
                             Do.open || /#\/?(app\/)?(?:list|listview)\/?$/i.test(String(location.hash || "")) ? sxOpenHotList(n) : location.hash = "#app/listview";
                         } catch (e) { window.SX.sxErrLog("listview-open", e); }
-                    })()), sxHits.length && "fetlife" === i && window.setTimeout(() => {
+                    })()), sxHits.length && "fetlife" === i && /* raw timer: must survive bfcache/pagehide — poll chain: dialog close then summary */ window.setTimeout(() => {
                         try {
                             const rd = document.getElementById("importResultDialog");
                             if (rd && rd.open) {
-                                const iv = window.setInterval(() => {
+                                const iv = /* raw timer: must survive bfcache/pagehide — poll: dialog close then summary */ window.setInterval(() => {
                                     if (!rd.open) {
                                         window.clearInterval(iv);
                                         try { showFetLifeBroadSummary(e); } catch (err) { window.SX.sxErrLog("listview-open", err); }

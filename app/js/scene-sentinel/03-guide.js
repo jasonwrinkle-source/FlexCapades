@@ -127,7 +127,7 @@
           resolve(true);
         }
         srcNode.onended = finish;
-        setTimeout(finish, Math.ceil(durationSec * 1000) + 150);
+        /* raw timer: must survive bfcache/pagehide — fallback: guide transmit finish guarantee */ setTimeout(finish, Math.ceil(durationSec * 1000) + 150);
         srcNode.start();
       } catch (e) {
         window.SX.sxErrLog("guide-tx", e);

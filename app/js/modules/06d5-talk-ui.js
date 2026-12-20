@@ -214,7 +214,7 @@
                 if (!talkMode) return;
                 var sync = window.SX.sxSyncViewButton;
                 if (typeof sync !== "function" || sync.__sxTalkWrapped) {
-                    if (tries > 0) setTimeout(function () { wrapButtonSync(tries - 1); }, 250);
+                    if (tries > 0) /* raw timer: must survive bfcache/pagehide — wiring retry: wrap view-button sync */ setTimeout(function () { wrapButtonSync(tries - 1); }, 250);
                     return;
                 }
                 var wrapped = function () {
@@ -265,7 +265,7 @@
                 wirePresets();
                 if (!regroup()) {
                     var tries = 20;
-                    var timer = setInterval(function () {
+                    var timer = /* raw timer: must survive bfcache/pagehide — boot poll: talk regroup */ setInterval(function () {
                         if (regroup() || --tries <= 0) clearInterval(timer);
                     }, 250);
                 }
@@ -286,7 +286,7 @@
                                 menu.firstElementChild.textContent === "Scene");
                             if (intact) return;
                             queued = true;
-                            setTimeout(function () { queued = false; regroup(); }, 50);
+                            SexcapadesRuntime.TimerManager.setTimeout(function () { queued = false; regroup(); }, 50);
                         }).observe(menu, { childList: true });
                     }
                 }

@@ -132,7 +132,7 @@ window.SX.sxInit(function initSceneSetterAi() {
       document.body.appendChild(a);
       a.click();
       a.remove();
-      setTimeout(function() { URL.revokeObjectURL(url); }, 0);
+      SexcapadesRuntime.TimerManager.setTimeout(function() { URL.revokeObjectURL(url); }, 0);
     });
   }
 
@@ -248,7 +248,7 @@ window.SX.sxInit(function initSceneSetterAi() {
       var stopwatch = core.startStopwatch(guideStatus, "setterStopwatch", "setterStopwatchTime");
       activeAbortController = new AbortController();
 
-      var fetchTimer = setTimeout(function() {
+      var fetchTimer = /* raw timer: must survive bfcache/pagehide — watchdog: fetch abort deadline */ setTimeout(function() {
         if (activeAbortController) {
           activeAbortController.abort();
           if (guideStatus) guideStatus.textContent = "Request timed out after 120 seconds.";
@@ -336,8 +336,8 @@ window.SX.sxInit(function initSceneSetterAi() {
 
   if (keyInput) keyInput.addEventListener("input", setterSyncGenerateLabel);
   if (guideText) guideText.addEventListener("input", setterSyncGenerateLabel);
-  if (saveKeyBtn) saveKeyBtn.addEventListener("click", function() { setTimeout(setterSyncGenerateLabel, 0); });
-  if (clearKeyBtn) clearKeyBtn.addEventListener("click", function() { setTimeout(setterSyncGenerateLabel, 0); });
+  if (saveKeyBtn) saveKeyBtn.addEventListener("click", function() { SexcapadesRuntime.TimerManager.setTimeout(setterSyncGenerateLabel, 0); });
+  if (clearKeyBtn) clearKeyBtn.addEventListener("click", function() { SexcapadesRuntime.TimerManager.setTimeout(setterSyncGenerateLabel, 0); });
   if (providerSelect) providerSelect.addEventListener("change", setterSyncGenerateLabel);
   setterSyncGenerateLabel();
 
@@ -508,7 +508,7 @@ window.SX.sxInit(function initSceneSetterAi() {
     } catch (_) { window.SX.sxErrLog("03-setter-ai-byok:421", _); }
   }
 
-  setInterval(syncSentinelPlayStatus, 500);
+  /* raw timer: must survive bfcache/pagehide — poll: sentinel play status, no pageshow re-arm */ setInterval(syncSentinelPlayStatus, 500);
   syncSentinelPlayStatus();
 
   // --------------------------------------------------------------------------
@@ -577,7 +577,7 @@ window.SX.sxInit(function initSceneSetterAi() {
     if (!negGuideKeyStatus) return;
     try {
       var prov = negGuideGetActiveProvider();
-      var stored = localStorage.getItem(core.getStorageKey(prov)) || "";
+      var stored = SexcapadesRuntime.Storage.local.get(core.getStorageKey(prov)) || "";
       core.updateKeyUI(negGuideKeyStatus, prov, Boolean(stored), "scene guide");
     } catch (_) { window.SX.sxErrLog("03-setter-ai-byok:487", _); }
   }
@@ -585,7 +585,7 @@ window.SX.sxInit(function initSceneSetterAi() {
     if (!keyStatus) return;
     try {
       var prov = getActiveProvider();
-      var stored = localStorage.getItem(core.getStorageKey(prov)) || "";
+      var stored = SexcapadesRuntime.Storage.local.get(core.getStorageKey(prov)) || "";
       core.updateKeyUI(keyStatus, prov, Boolean(stored), "scene guide");
     } catch (_) { window.SX.sxErrLog("03-setter-ai-byok:496", _); }
   }
@@ -752,7 +752,7 @@ window.SX.sxInit(function initSceneSetterAi() {
       document.body.appendChild(a);
       a.click();
       a.remove();
-      setTimeout(function() { URL.revokeObjectURL(url); }, 0);
+      SexcapadesRuntime.TimerManager.setTimeout(function() { URL.revokeObjectURL(url); }, 0);
     });
   }
 
@@ -852,7 +852,7 @@ window.SX.sxInit(function initSceneSetterAi() {
       try { negGuideContainer.scrollIntoView({ behavior: "smooth", block: "nearest" }); } catch (_) { window.SX.sxErrLog("03-setter-ai-byok:705", _); }
       var stopwatch = core.startStopwatch(negGuideStatus, "negGuideStopwatch", "negGuideStopwatchTime");
       negGuideAbortController = new AbortController();
-      var fetchTimer = setTimeout(function() {
+      var fetchTimer = /* raw timer: must survive bfcache/pagehide — watchdog: fetch abort deadline */ setTimeout(function() {
         if (negGuideAbortController) {
           negGuideAbortController.abort();
           if (negGuideStatus) negGuideStatus.textContent = "Request timed out after 120 seconds.";
@@ -929,8 +929,8 @@ window.SX.sxInit(function initSceneSetterAi() {
     }
     negGuideSyncGenerateLabel();
   });
-  if (negGuideSaveKeyBtn) negGuideSaveKeyBtn.addEventListener("click", function() { setTimeout(negGuideSyncGenerateLabel, 0); });
-  if (negGuideClearKeyBtn) negGuideClearKeyBtn.addEventListener("click", function() { setTimeout(negGuideSyncGenerateLabel, 0); });
+  if (negGuideSaveKeyBtn) negGuideSaveKeyBtn.addEventListener("click", function() { SexcapadesRuntime.TimerManager.setTimeout(negGuideSyncGenerateLabel, 0); });
+  if (negGuideClearKeyBtn) negGuideClearKeyBtn.addEventListener("click", function() { SexcapadesRuntime.TimerManager.setTimeout(negGuideSyncGenerateLabel, 0); });
   if (negGuideProviderSelect) negGuideProviderSelect.addEventListener("change", negGuideSyncGenerateLabel);
 
   // --------------------------------------------------------------------------
@@ -1344,7 +1344,7 @@ window.SX.sxInit(function initSceneSetterAi() {
       document.body.appendChild(a);
       a.click();
       a.remove();
-      setTimeout(function() { URL.revokeObjectURL(url); }, 0);
+      SexcapadesRuntime.TimerManager.setTimeout(function() { URL.revokeObjectURL(url); }, 0);
       if (opts.statusEl) opts.statusEl.textContent = "Signed document downloaded.";
     });
     foot.appendChild(dlBtn);
@@ -1612,7 +1612,7 @@ window.SX.sxInit(function initSceneSetterAi() {
       var parts = negGuideParticipantIds().filter(function(id) { return id && !liveIsSample(id); });
       if (parts.length) return parts[0];
       try {
-        var you = localStorage.getItem("sx_you_profile_id");
+        var you = SexcapadesRuntime.Storage.local.get("sx_you_profile_id");
         if (you && !liveIsSample(you) && store && store.getProfile(you)) return you;
       } catch (_) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("10e-setter-ai-byok.js:1631", _); }
       // An opened human profile records even when a sample/archetype
@@ -1915,7 +1915,7 @@ window.SX.sxInit(function initSceneSetterAi() {
         live.accum = plan.play.elapsedSec || 0;
         live.running = !plan.play.paused;
         live.startedAt = Date.now();
-        if (live.running) live.timer = setInterval(liveTick, 500);
+        if (live.running) live.timer = /* raw timer: must survive bfcache/pagehide — clock: live plan tick, re-arms only on play */ setInterval(liveTick, 500);
         var idx = plan.steps.findIndex(function(st) { return live.accum >= st.start && live.accum < st.end; });
         live.idx = idx < 0 ? 0 : idx;
       }
@@ -1933,7 +1933,7 @@ window.SX.sxInit(function initSceneSetterAi() {
         live.running = true;
         live.startedAt = Date.now();
         if (live.timer) clearInterval(live.timer);
-        live.timer = setInterval(liveTick, 500);
+        live.timer = /* raw timer: must survive bfcache/pagehide — clock: live plan tick, re-arms only on play */ setInterval(liveTick, 500);
         liveHighlight(false);
       });
       if (prev) prev.addEventListener("click", function() { liveSetIdx(live.idx - 1); });
@@ -2078,9 +2078,9 @@ window.SX.sxInit(function initSceneSetterAi() {
       return ("0000000" + h.toString(16)).slice(-8);
     }
     function roomStorageKey(d) { return "sx_steward_room_" + fnv1aHex(JSON.stringify(d)); }
-    function storeGet(k) { try { if (typeof localStorage === "undefined") return null; return localStorage.getItem(k); } catch (_) { return null; } }
-    function storeSet(k, v) { try { if (typeof localStorage === "undefined") return false; localStorage.setItem(k, v); return true; } catch (_) { return false; } }
-    function storeRemove(k) { try { if (typeof localStorage === "undefined") return; localStorage.removeItem(k); } catch (_) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("10e-setter-ai-byok.js:2097", _); } }
+    function storeGet(k) { try { if (typeof localStorage === "undefined") return null; return SexcapadesRuntime.Storage.local.get(k); } catch (_) { return null; } }
+    function storeSet(k, v) { try { if (typeof localStorage === "undefined") return false; SexcapadesRuntime.Storage.local.set(k, v); return true; } catch (_) { return false; } }
+    function storeRemove(k) { try { if (typeof localStorage === "undefined") return; SexcapadesRuntime.Storage.local.remove(k); } catch (_) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("10e-setter-ai-byok.js:2097", _); } }
     function persistKey() { return room ? roomStorageKey(room.data) : null; }
     function savePersisted() {
       if (!room || room.persistAgreed.size !== roomHumanNames(room).length) return false;
@@ -2394,7 +2394,7 @@ window.SX.sxInit(function initSceneSetterAi() {
       messages=messages.reduce(function(a,m){var last=a[a.length-1];if(last&&last.role===m.role)last.content+="\n"+m.content;else a.push(m);return a;},[]);
       while(messages.length>1 && messages[0].role==="assistant")messages.shift();
       if(messages.some(function(m){return m.content.length>24000;}))return status("Recent contributions exceed provider context; shorten your recap or start a new room.");
-      pending=new AbortController();var signal=pending.signal,timer=setTimeout(function(){if(pending&&serial===ticket)pending.abort();},60000);
+      pending=new AbortController();var signal=pending.signal,timer=/* raw timer: must survive bfcache/pagehide — watchdog: steward wait abort deadline */ setTimeout(function(){if(pending&&serial===ticket)pending.abort();},60000);
       render();status("Waiting for Steward…");
       try{
         var key=await core.resolveApiKey(null,here.provider);
@@ -2639,7 +2639,7 @@ window.SX.sxInit(function initSceneSetterAi() {
   negGuideSetMode("plan");
   refreshNegGuideSignatures();
   refreshSetterStewardDisclosure();
-  setInterval(function() { refreshNegGuideSignatures(); }, 1000);
+  /* raw timer: must survive bfcache/pagehide — poll: signature refresh, no pageshow re-arm */ setInterval(function() { refreshNegGuideSignatures(); }, 1000);
 
   window.addEventListener("storage", function() {
     loadSavedKey();

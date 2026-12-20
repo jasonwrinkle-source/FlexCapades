@@ -293,7 +293,7 @@ if (typeof window !== "undefined") {
     if (document.readyState === "loading") {
         document.addEventListener("DOMContentLoaded", window.SX.sxFlushInit, { once: true });
     } else {
-        setTimeout(window.SX.sxFlushInit, 0);
+        /* raw timer: must survive bfcache/pagehide — boot-critical init flush */ setTimeout(window.SX.sxFlushInit, 0);
     }
 })();
 

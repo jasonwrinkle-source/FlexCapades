@@ -20,8 +20,9 @@ window.SX.sxInit(function () {
 
   var safetyDlg = SexcapadesRuntime.DOM.byId("safetyDialog");
   var sxStore = (SexcapadesRuntime.Storage && SexcapadesRuntime.Storage.local) || {
-    get: function (k) { return sxStore.get(k); },
-    set: function (k, v) { sxStore.set(k, v); },
+    /* raw storage: fallback: Storage absent */
+    get: function (k) { return window.localStorage.getItem(k); },
+    set: function (k, v) { window.localStorage.setItem(k, v); },
     remove: function (k) { window.localStorage.removeItem(k); }
   };
   var LS_KEY = "sexcapades_sentinel_v1";

@@ -447,7 +447,7 @@
         const SXCV_KEY = "sexcapades.compare.session.v1";
         const sxcv = { mode: "conversation", heat: {}, groupHeat: {} };
         try {
-            const raw = sessionStorage.getItem(SXCV_KEY);
+            const raw = SexcapadesRuntime.Storage.session.get(SXCV_KEY);
             if (raw) {
                 const p = JSON.parse(raw);
                 p && p.heat && "object" == typeof p.heat && (sxcv.heat = p.heat);
@@ -455,7 +455,7 @@
             }
         } catch (err) { window.SX.sxErrLog("sxcv-load", err); }
         function sxcvSave() {
-            try { sessionStorage.setItem(SXCV_KEY, JSON.stringify({ heat: sxcv.heat, groupHeat: sxcv.groupHeat })); } catch (err) { window.SX.sxErrLog("sxcv-save", err); }
+            try { SexcapadesRuntime.Storage.session.set(SXCV_KEY, JSON.stringify({ heat: sxcv.heat, groupHeat: sxcv.groupHeat })); } catch (err) { window.SX.sxErrLog("sxcv-save", err); }
         }
         function sxHeatFor(key) {
             const v = Number(sxcv.heat[key]);

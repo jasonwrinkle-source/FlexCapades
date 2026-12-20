@@ -429,7 +429,7 @@ var TAXONOMY_CATEGORIES = [];
                 e = new URLSearchParams(location.search).get("utm_source") || "";
             } catch (e) { window.SX.sxErrLog("utm-source", e); }
             try {
-                e ? sessionStorage.setItem("sexcapades_utm_source", e) : e = sessionStorage.getItem("sexcapades_utm_source") || "";
+                e ? SexcapadesRuntime.Storage.session.set("sexcapades_utm_source", e) : e = SexcapadesRuntime.Storage.session.get("sexcapades_utm_source") || "";
             } catch (e) { window.SX.sxErrLog("utm-source", e); }
             return e.slice(0, 120);
         }();
@@ -516,11 +516,11 @@ var TAXONOMY_CATEGORIES = [];
                without touching their call sites. */
             try { if (e && typeof e === "object" && !e.skin) e.skin = sxAnalyticsSkin(); } catch (err) { window.SX.sxErrLog("analytics-skin", err); }
             try {
-                if ("sent" === sessionStorage.getItem(t)) return;
+                if ("sent" === SexcapadesRuntime.Storage.session.get(t)) return;
             } catch (e) { window.SX.sxErrLog("storage", e); }
             o.has(t) || (o.add(t), sxPostCollect(e).then(() => {
                 try {
-                    sessionStorage.setItem(t, "sent");
+                    SexcapadesRuntime.Storage.session.set(t, "sent");
                 } catch (e) { window.SX.sxErrLog("storage", e); }
             }).catch((e) => { window.SX.sxErrLog("storage", e); }).finally(() => o.delete(t)));
         }

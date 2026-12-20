@@ -285,7 +285,7 @@ window.SX.sxInit(function () {
   var pending = null;
   function schedule() {
     if (pending) return;
-    pending = setTimeout(function () { pending = null; scan(dlg); }, 80);
+    pending = SexcapadesRuntime.TimerManager.setTimeout(function () { pending = null; scan(dlg); }, 80);
   }
   try { new MutationObserver(schedule).observe(dlg, { childList: true, subtree: true }); } catch (e) { window.SX.sxErrLog("list-path-observe", e); }
   dlg.addEventListener("toggle", schedule, true);

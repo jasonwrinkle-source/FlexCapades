@@ -885,7 +885,7 @@
         if (statusEl) statusEl.textContent = "Loading the conversation — one moment…";
         var loader = (SX && typeof SX.sxLoadFeatures === "function") ? SX.sxLoadFeatures() : null;
         if (loader && typeof loader.then === "function") loader.then(done, done);
-        else setTimeout(done, 500);
+        else /* raw timer: must survive bfcache/pagehide — fallback: loader completion guarantee */ setTimeout(done, 500);
         return null;
     }
 

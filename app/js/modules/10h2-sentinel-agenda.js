@@ -34,6 +34,23 @@
             status = deps.status, topicCatalog = deps.topicCatalog,
             topicLabel = deps.topicLabel, ui = deps.ui, uniq = deps.uniq,
             updateReasonPanel = deps.updateReasonPanel;
+
+    /* Storage/timer migration (2026-12-20): resolve the runtime at
+       call time — in the browser SexcapadesRuntime.Storage (shell-
+       runtime, or the dispatcher fallback); under Node tests, where
+       no runtime is loaded, fall back to the raw window.localStorage
+       the call sites used before. This adapter is the one deliberate
+       raw storage site in this file. */
+    function sxLocalStore() {
+        var rt = (typeof window !== "undefined" && window.SexcapadesRuntime) ||
+            (typeof SexcapadesRuntime !== "undefined" ? SexcapadesRuntime : null);
+        if (rt && rt.Storage && rt.Storage.local) return rt.Storage.local;
+        return {
+            get: function (k) { return window.localStorage.getItem(k); },
+            set: function (k, v) { window.localStorage.setItem(k, v); },
+            remove: function (k) { window.localStorage.removeItem(k); }
+        };
+    }
     /* ---------- agenda + LLM focus contract ---------- */
     // Agenda is the shared source of truth for the bridge. Topic IDs
     // are identity; labels are display only. Steps may be untimed
@@ -557,13 +574,13 @@
         // is sent anywhere by recording it.
         try {
             var key = "sxStewardMetaQueue";
-            var queue = JSON.parse(localStorage.getItem(key) || "[]");
+            var queue = JSON.parse(sxLocalStore().get(key) || "[]");
             if (!Array.isArray(queue)) queue = [];
             if (!entry.clientId || !queue.some(function (q) {
                 return q && q.clientId === entry.clientId;
             })) {
                 queue.push(entry);
-                localStorage.setItem(key, JSON.stringify(queue.slice(-200)));
+                sxLocalStore().set(key, JSON.stringify(queue.slice(-200)));
             }
         } catch (e) { /* session copy + receipt still carry it */ }
         status("Meta-feedback queued on this device (" + meta.category +
@@ -1380,7 +1397,7 @@
     function storedFacilitatorMode() {
         try {
             var v = typeof window !== "undefined" && window.localStorage &&
-                window.localStorage.getItem("sxFacilitatorMode");
+                sxLocalStore().get("sxFacilitatorMode");
             return FACILITATOR_MODES[v] ? v : null;
         } catch (e) { return null; }
     }
@@ -1405,7 +1422,7 @@
     };
     function currentPresentationLevel() {
         try {
-            var v = ui.presentationLevel || window.localStorage.getItem("sxPresentationLevel");
+            var v = ui.presentationLevel || sxLocalStore().get("sxPresentationLevel");
             if (PRESENTATION_LEVELS[v]) return v;
         } catch (e) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("10h-sentinel-room.js:2803", e); }
         return "infer";
@@ -1427,7 +1444,7 @@
     function setPresentationLevel(level) {
         if (!PRESENTATION_LEVELS[level]) level = "infer";
         ui.presentationLevel = level;
-        try { window.localStorage.setItem("sxPresentationLevel", level); } catch (e) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("10h-sentinel-room.js:2823", e); }
+        try { sxLocalStore().set("sxPresentationLevel", level); } catch (e) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("10h-sentinel-room.js:2823", e); }
         status("Audience presentation: " + PRESENTATION_LEVELS[level] +
             (level === "infer" ? " — facilitator adapts from stated age/cognitive level."
                 : " — explicit override; rides in the next facilitator/subgroup prompt copy."));
@@ -1710,7 +1727,7 @@
     function setFacilitatorMode(mode) {
         mode = normalizeFacilitatorMode(mode, currentFacilitatorMode(ui && ui.promptContext));
         ui.facilitatorMode = mode;
-        try { window.localStorage.setItem("sxFacilitatorMode", mode); } catch (e) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("10h-sentinel-room.js:3106", e); }
+        try { sxLocalStore().set("sxFacilitatorMode", mode); } catch (e) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("10h-sentinel-room.js:3106", e); }
         if (ui.promptContext) ui.promptContext.facilitatorMode = mode;
         if (typeof document !== "undefined" && document.querySelectorAll) {
             Array.prototype.forEach.call(

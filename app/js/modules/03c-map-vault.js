@@ -184,7 +184,7 @@
                     sxCenterTapX = e.clientX;
                     sxCenterTapY = e.clientY;
                     if (sxCenterSingleTimer) clearTimeout(sxCenterSingleTimer);
-                    sxCenterSingleTimer = setTimeout(() => {
+                    sxCenterSingleTimer = SexcapadesRuntime.TimerManager.setTimeout(() => {
                         sxCenterSingleTimer = null;
                         sxCenterFitViewport();
                     }, 280);
@@ -303,8 +303,8 @@
         function sxWarmBootInit() {
             try {
                 try {
-                    localStorage.removeItem("sx_hypermap_warm_boot_v1");
-                    sessionStorage.removeItem("sx_hypermap_warm_boot_v1");
+                    SexcapadesRuntime.Storage.local.remove("sx_hypermap_warm_boot_v1");
+                    SexcapadesRuntime.Storage.session.remove("sx_hypermap_warm_boot_v1");
                 } catch (_) { window.SX.sxErrLog("03c-map-vault:294", _); }
                 sxWarmBootPromise = sxIdbGet(sxWarmBootStorageKey()).then(res => {
                     sxWarmBootCachedObj = res;
@@ -326,7 +326,7 @@
             const markupSnapshot = In.innerHTML;
             if (!sxMapMarkupHasNodes(markupSnapshot)) return;
             if (sxWarmBootSaveTimer) clearTimeout(sxWarmBootSaveTimer);
-            sxWarmBootSaveTimer = setTimeout(() => {
+            sxWarmBootSaveTimer = SexcapadesRuntime.TimerManager.setTimeout(() => {
                 sxWarmBootSaveTimer = null;
                 sxExecuteSaveWarmBootCache(profileId, markupSnapshot);
             }, 3000);

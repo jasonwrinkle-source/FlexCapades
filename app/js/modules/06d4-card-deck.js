@@ -77,11 +77,11 @@
                 return "sx-deck-reveal:" + skinId() + ":" + String(pid() || "");
             }
             function revealSeen() {
-                try { return sessionStorage.getItem(revealSeenKey()) === "1"; }
+                try { return SexcapadesRuntime.Storage.session.get(revealSeenKey()) === "1"; }
                 catch (err) { return false; }
             }
             function markRevealSeen() {
-                try { sessionStorage.setItem(revealSeenKey(), "1"); }
+                try { SexcapadesRuntime.Storage.session.set(revealSeenKey(), "1"); }
                 catch (err) { /* session flag only; reveal may repeat */ }
             }
 
@@ -464,7 +464,7 @@
                     state.interacted = true;
                 }, true);
                 var refresh = function () {
-                    setTimeout(function () {
+                    SexcapadesRuntime.TimerManager.setTimeout(function () {
                         if (state.reveal || state.done) return;
                         var nextBtn = cardEl.querySelector(".sx-deck-next");
                         var id = state.ids[state.index];
@@ -509,7 +509,7 @@
                 arch.addEventListener("click", function () {
                     /* Wave 1B wiring, reused verbatim in spirit. */
                     sxOpenProfileDetails(sxActiveProfileId(), { mode: "about" });
-                    setTimeout(function () {
+                    SexcapadesRuntime.TimerManager.setTimeout(function () {
                         var b = document.getElementById("profileArchetypeBtn");
                         if (b) b.click();
                         var s = document.getElementById("profileArchetypeSection");
@@ -759,7 +759,7 @@
                 return true;
             }
             var bootTries = 0;
-            var bootTimer = setInterval(function () {
+            var bootTimer = /* raw timer: must survive bfcache/pagehide — boot poll: deck tryBoot */ setInterval(function () {
                 bootTries++;
                 var done = false;
                 try { done = tryBoot(); }
@@ -772,7 +772,7 @@
             }, 250);
             /* Skin switches and profile switches re-seat the deck on the
                new ladder/profile; classic state is never reset by this. */
-            setInterval(function () {
+            /* raw timer: must survive bfcache/pagehide — poll: deck re-seat signature, no pageshow re-arm */ setInterval(function () {
                 if (!state.ready) return;
                 if (!loadLadder()) return;
                 var now = signature();

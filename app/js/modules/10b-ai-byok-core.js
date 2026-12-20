@@ -258,7 +258,7 @@ window.SX.sxAiByokCore = (function() {
         // The clock starts when the message is actually sent, not
         // while the frame is still loading — a slow first load used
         // to burn the whole 2.5s budget before anything was posted.
-        timer = setTimeout(function() {
+        timer = /* raw timer: must survive bfcache/pagehide — watchdog: broker request timeout resolves promise */ setTimeout(function() {
           delete __sxBrokerPending[id];
           __sxBrokerDown = true;
           __sxBrokerDownAt = Date.now();
@@ -347,7 +347,7 @@ window.SX.sxAiByokCore = (function() {
       var local = {};
       Object.keys(PROVIDER_CONFIG).forEach(function(provider) {
         try {
-          var value = (localStorage.getItem(getStorageKey(provider)) || "").trim();
+          var value = (SexcapadesRuntime.Storage.local.get(getStorageKey(provider)) || "").trim();
           if (value) local[provider] = value;
         } catch (_) { window.SX.sxErrLog("01b-ai-byok-core:migrate-read", _); }
       });
@@ -360,7 +360,7 @@ window.SX.sxAiByokCore = (function() {
         var provider = providers[i];
         var stored = !!(status.hasKey && status.hasKey[provider]) || await sxBrokerStoreKey(provider, local[provider]);
         if (stored) {
-          try { localStorage.removeItem(getStorageKey(provider)); } catch (_) { window.SX.sxErrLog("01b-ai-byok-core:migrate-delete", _); }
+          try { SexcapadesRuntime.Storage.local.remove(getStorageKey(provider)); } catch (_) { window.SX.sxErrLog("01b-ai-byok-core:migrate-delete", _); }
           migrated.push(provider);
         } else pending.push(provider);
       }
@@ -390,7 +390,7 @@ window.SX.sxAiByokCore = (function() {
       // with no error and no recovery. 150s stays above every caller's
       // own deadline (60–120s), so caller policy fires first and this
       // only backstops a caller with no timer of its own.
-      var timer = setTimeout(function() {
+      var timer = /* raw timer: must survive bfcache/pagehide — watchdog: broker generation deadline */ setTimeout(function() {
         if (__sxBrokerPending[id]) {
           delete __sxBrokerPending[id];
           try { frame.contentWindow.postMessage({ sxBroker: 1, type: "abort", id: id }, SX_BROKER_ORIGIN); } catch (_) { __sxErrLog("01b-ai-byok-core:broker-watchdog", _); }
@@ -442,7 +442,7 @@ window.SX.sxAiByokCore = (function() {
     return new Promise(function(resolve, reject) {
       var frame = ensureBrokerFrame();
       var id = "t" + (++__sxBrokerSeq) + "-" + Date.now().toString(36);
-      var timer = setTimeout(function() {
+      var timer = /* raw timer: must survive bfcache/pagehide — watchdog: broker narration deadline */ setTimeout(function() {
         if (__sxBrokerPending[id]) {
           delete __sxBrokerPending[id];
           reject(new Error("AI key broker narration timed out."));
@@ -508,7 +508,7 @@ window.SX.sxAiByokCore = (function() {
       // first as the always-valid fallback.
       var cacheKey = "sx_openrouter_models_v1";
       try {
-        var cached = JSON.parse(localStorage.getItem(cacheKey) || "null");
+        var cached = JSON.parse(SexcapadesRuntime.Storage.local.get(cacheKey) || "null");
         if (cached && cached.at && Date.now() - cached.at < 6 * 3600 * 1000 && Array.isArray(cached.models) && cached.models.length) {
           return cached.models;
         }
@@ -524,7 +524,7 @@ window.SX.sxAiByokCore = (function() {
           }).sort(function(a, b) { return (b.context_length || 0) - (a.context_length || 0); })
             .map(function(m) { return m.id; });
           var models = ["openrouter/free"].concat(free.filter(function(id) { return id !== "openrouter/free"; }));
-          try { localStorage.setItem(cacheKey, JSON.stringify({ at: Date.now(), models: models })); } catch (_) { window.SX.sxErrLog("01b-ai-byok-core:or-cache-write", _); }
+          try { SexcapadesRuntime.Storage.local.set(cacheKey, JSON.stringify({ at: Date.now(), models: models })); } catch (_) { window.SX.sxErrLog("01b-ai-byok-core:or-cache-write", _); }
           return models;
         }
       } catch (_) { window.SX.sxErrLog("01b-ai-byok-core:or-models", _); }
@@ -602,7 +602,7 @@ window.SX.sxAiByokCore = (function() {
       if (!st) return;
       if (st.choice && st.choice.provider && !__sxChoiceApplied) {
         var localChoice = "";
-        try { localChoice = localStorage.getItem("sx_ai_provider") || ""; } catch (_) { window.SX.sxErrLog("01b-ai-byok-core:broker-choice", _); }
+        try { localChoice = SexcapadesRuntime.Storage.local.get("sx_ai_provider") || ""; } catch (_) { window.SX.sxErrLog("01b-ai-byok-core:broker-choice", _); }
         if (!localChoice && ctx.providerSelect && ctx.providerSelect.value !== st.choice.provider) {
           __sxChoiceApplied = true;
           ctx.providerSelect.value = st.choice.provider;
@@ -625,11 +625,11 @@ window.SX.sxAiByokCore = (function() {
       // Phase 0.4: the provider choice persists per origin (it used to
       // reset to Gemini on every reload).
       try {
-        var savedProv = localStorage.getItem("sx_ai_provider");
+        var savedProv = SexcapadesRuntime.Storage.local.get("sx_ai_provider");
         if (savedProv && ctx.providerSelect.querySelector('option[value="' + savedProv + '"]')) ctx.providerSelect.value = savedProv;
       } catch (_) { window.SX.sxErrLog("01b-ai-byok-core:provider-restore", _); }
       ctx.providerSelect.addEventListener("change", function() {
-        try { localStorage.setItem("sx_ai_provider", getActiveProvider(ctx.providerSelect)); } catch (_) { window.SX.sxErrLog("01b-ai-byok-core:provider-persist", _); }
+        try { SexcapadesRuntime.Storage.local.set("sx_ai_provider", getActiveProvider(ctx.providerSelect)); } catch (_) { window.SX.sxErrLog("01b-ai-byok-core:provider-persist", _); }
         // Phase 3: the shared choice lives at the broker; per-origin stays fallback.
         sxBrokerSetSettings({ choice: { provider: getActiveProvider(ctx.providerSelect), model: ctx.modelSelect ? ctx.modelSelect.value : "" } });
         loadSavedKey(ctx);
@@ -655,7 +655,7 @@ window.SX.sxAiByokCore = (function() {
           if (ctx.keyStatus) { ctx.keyStatus.textContent = "The shared broker could not be reached — the key was not saved locally."; ctx.keyStatus.style.color = "#f87171"; }
           return;
         }
-        try { localStorage.removeItem(getStorageKey(prov)); } catch (_) { window.SX.sxErrLog("01b-ai-byok-core:save-delete-local", _); }
+        try { SexcapadesRuntime.Storage.local.remove(getStorageKey(prov)); } catch (_) { window.SX.sxErrLog("01b-ai-byok-core:save-delete-local", _); }
         if (ctx.keyInput) ctx.keyInput.value = "";
         updateKeyUI(ctx.keyStatus, prov, true, ctx.emptyNoun);
         populateModelOptions(ctx.modelSelect, "", prov, ctx.modelOpts);
@@ -666,7 +666,7 @@ window.SX.sxAiByokCore = (function() {
       ctx.clearKeyBtn.addEventListener("click", async function() {
         var prov = getActiveProvider(ctx.providerSelect);
         var ok = await sxBrokerClearKey(prov);
-        try { localStorage.removeItem(getStorageKey(prov)); } catch (_) { window.SX.sxErrLog("01b-ai-byok-core:clear-local", _); }
+        try { SexcapadesRuntime.Storage.local.remove(getStorageKey(prov)); } catch (_) { window.SX.sxErrLog("01b-ai-byok-core:clear-local", _); }
         if (ctx.keyInput) ctx.keyInput.value = "";
         updateKeyUI(ctx.keyStatus, prov, false, ctx.emptyNoun);
         populateModelOptions(ctx.modelSelect, "", prov, ctx.modelOpts);
@@ -692,7 +692,7 @@ window.SX.sxAiByokCore = (function() {
       swTime = document.getElementById(timeSpanId);
     }
     if (swEl) swEl.style.display = "inline-flex";
-    var timer = setInterval(function() {
+    var timer = SexcapadesRuntime.TimerManager.setInterval(function() {
       var elapsedSec = Math.floor((Date.now() - start) / 1000);
       var mm = String(Math.floor(elapsedSec / 60)).padStart(2, "0");
       var ss = String(elapsedSec % 60).padStart(2, "0");
@@ -1102,7 +1102,7 @@ window.SX.sxAiByokCore = (function() {
     }
     if (copied && buttonEl) {
       buttonEl.textContent = flashLabel;
-      setTimeout(function() { buttonEl.textContent = restore; }, waitMs);
+      SexcapadesRuntime.TimerManager.setTimeout(function() { buttonEl.textContent = restore; }, waitMs);
     }
     return copied;
   }

@@ -426,7 +426,7 @@
                 sxCenterPointerTapX = clientX || 0;
                 sxCenterPointerTapY = clientY || 0;
                 if (sxCenterPointerSingleTimer) clearTimeout(sxCenterPointerSingleTimer);
-                sxCenterPointerSingleTimer = setTimeout(() => {
+                sxCenterPointerSingleTimer = SexcapadesRuntime.TimerManager.setTimeout(() => {
                     sxCenterPointerSingleTimer = null;
                     sxApplyMapFit();
                 }, 280);
@@ -574,7 +574,7 @@
                     sxRequestMapPaint();
                     const runner = () => sxFrameNodeInCamera(sid, rec.branch);
                     if (window.sxPaintPromise) window.sxPaintPromise.then(() => requestAnimationFrame(runner));
-                    else window.setTimeout(runner, 80);
+                    else SexcapadesRuntime.TimerManager.setTimeout(runner, 80);
                     return;
                 }
                 if (rec.parentId && !on.has(rec.parentId)) {
@@ -582,7 +582,7 @@
                     sxRequestMapPaint();
                     const runner = () => sxFrameNodeInCamera(sid, rec.branch);
                     if (window.sxPaintPromise) window.sxPaintPromise.then(() => requestAnimationFrame(runner));
-                    else window.setTimeout(runner, 80);
+                    else SexcapadesRuntime.TimerManager.setTimeout(runner, 80);
                     return;
                 }
             }
@@ -597,7 +597,7 @@
                 sxRequestMapPaint();
                 const runner = () => sxFrameNodeInCamera(cat ? cat.id : sid, branchName);
                 if (window.sxPaintPromise) window.sxPaintPromise.then(() => requestAnimationFrame(runner));
-                else window.setTimeout(runner, 80);
+                else SexcapadesRuntime.TimerManager.setTimeout(runner, 80);
                 return;
             }
             if (isSub && branchName && (!rn.has(branchName) || !on.has(sid))) {
@@ -606,7 +606,7 @@
                 sxRequestMapPaint();
                 const runner = () => sxFrameNodeInCamera(sid, branchName);
                 if (window.sxPaintPromise) window.sxPaintPromise.then(() => requestAnimationFrame(runner));
-                else window.setTimeout(runner, 80);
+                else SexcapadesRuntime.TimerManager.setTimeout(runner, 80);
                 return;
             }
 

@@ -10,7 +10,7 @@
     var LayoutMetrics={defs:{},order:[],register:function(id,def){if(!id||!def||typeof def.compute!=='function')return;def.id=id;if(!this.defs[id])this.order.push(id);this.defs[id]=def;},get:function(id){return this.defs[id]||null;},ids:function(){return this.order.slice();}};
     window.LayoutMetrics=LayoutMetrics;
     // F7 substrate: AS RENDERED — live tap-target boxes in the drawing.
-    LayoutMetrics.register('z90',{label:'Zoom needed for tappable buttons',tooltip:'How far you would need to zoom in before almost all of the give/receive buttons are big enough to tap comfortably. Lower is better. At the baked defaults (text 120, centre 90) the measured whole-map reading is 12.6×.',compute:function(ctx,done,isCancelled){var els=document.querySelectorAll(z90Selector()),inv=metricWorldFrame(),fitScale=metricFitScale(),needs=[],i=0;function defer(){if(window.requestIdleCallback)window.requestIdleCallback(chunk,{timeout:250});else setTimeout(chunk,0)}function chunk(){if(isCancelled())return;var end=Math.min(els.length,i+120);for(;i<end;i++){var box=metricTagWorldBox(inv,els[i]);if(!box)continue;needs.push(44/(fitScale*Math.min(box.width,box.height)))}if(i<els.length)defer();else{var v=z90Percentile(needs);done({value:v,text:v.toFixed(1)+'×'})}}defer()}});
+    LayoutMetrics.register('z90',{label:'Zoom needed for tappable buttons',tooltip:'How far you would need to zoom in before almost all of the give/receive buttons are big enough to tap comfortably. Lower is better. At the baked defaults (text 120, centre 90) the measured whole-map reading is 12.6×.',compute:function(ctx,done,isCancelled){var els=document.querySelectorAll(z90Selector()),inv=metricWorldFrame(),fitScale=metricFitScale(),needs=[],i=0;function defer(){if(window.requestIdleCallback)window.requestIdleCallback(chunk,{timeout:250});else SexcapadesRuntime.TimerManager.setTimeout(chunk,0)}function chunk(){if(isCancelled())return;var end=Math.min(els.length,i+120);for(;i<end;i++){var box=metricTagWorldBox(inv,els[i]);if(!box)continue;needs.push(44/(fitScale*Math.min(box.width,box.height)))}if(i<els.length)defer();else{var v=z90Percentile(needs);done({value:v,text:v.toFixed(1)+'×'})}}defer()}});
     // Spoke collision area (xAreaCross), ported from tune-measure-area.js:
     // sum over proper spoke-spoke crossings of salience =
     // min(t,1-t)*lenA * min(u,1-u)*lenB * sin(theta) — 0 at segment
@@ -81,7 +81,7 @@
       if(!svg){done({value:0,text:"0 px²"});return}
       var np=metricNodePositionsWorld(svg),segs=cloudSegs(np);
       var sum=0,i=0;
-      function defer(){if(window.requestIdleCallback)window.requestIdleCallback(chunk,{timeout:250});else setTimeout(chunk,0)}
+      function defer(){if(window.requestIdleCallback)window.requestIdleCallback(chunk,{timeout:250});else SexcapadesRuntime.TimerManager.setTimeout(chunk,0)}
       function chunk(){
         if(isCancelled())return;
         var end=Math.min(segs.length,i+16);
@@ -198,7 +198,7 @@
         seenLabel[id]=true;labels.push({id:id,rect:box});
       });
       var sum=0,li=0;
-      function defer(){if(window.requestIdleCallback)window.requestIdleCallback(chunk,{timeout:250});else setTimeout(chunk,0)}
+      function defer(){if(window.requestIdleCallback)window.requestIdleCallback(chunk,{timeout:250});else SexcapadesRuntime.TimerManager.setTimeout(chunk,0)}
       function chunk(){
         if(isCancelled())return;
         var end=Math.min(labels.length,li+20),i,j;
@@ -233,7 +233,7 @@
     // F7 substrate: AS RENDERED — live button boxes in the drawing.
     LayoutMetrics.register('slideroverlap',{label:'Overlapping buttons',tooltip:'How many pairs of give/receive buttons are overlapping right now. Lower is better.',compute:function(ctx,done,isCancelled){
       var items=metricDirectionItems(),count=0,row=0;
-      function defer(){if(window.requestIdleCallback)window.requestIdleCallback(chunk,{timeout:250});else setTimeout(chunk,0)}
+      function defer(){if(window.requestIdleCallback)window.requestIdleCallback(chunk,{timeout:250});else SexcapadesRuntime.TimerManager.setTimeout(chunk,0)}
       function chunk(){
         if(isCancelled())return;
         var end=Math.min(items.length,row+40),i,j;
@@ -299,7 +299,7 @@
       var svg=(ctx&&ctx.svg)||document.getElementById("mapSvg");
       var np=svg?metricNodePositionsWorld(svg):{pos:{},keys:[],center:null};
       var items=metricDirectionItems();
-      function defer(){if(window.requestIdleCallback)window.requestIdleCallback(chunk,{timeout:250});else setTimeout(chunk,0)}
+      function defer(){if(window.requestIdleCallback)window.requestIdleCallback(chunk,{timeout:250});else SexcapadesRuntime.TimerManager.setTimeout(chunk,0)}
       function chunk(){
         if(isCancelled())return;
         var mins=metricArcHubMins(items,np),best=null;
@@ -326,7 +326,7 @@
     function subcloudOfEl(el){var key=el.getAttribute("data-id");if(key)return subcloudKey(key);var g=el.closest?el.closest(".node-group[data-layout-key]"):null;return g?subcloudKey(g.getAttribute("data-layout-key")):null}
     LayoutMetrics.defs.z90.clouds=function(ctx,done,isCancelled){
       var els=document.querySelectorAll(z90Selector()),inv=metricWorldFrame(),fitScale=metricFitScale(),byCloud={},i=0;
-      function defer(){if(window.requestIdleCallback)window.requestIdleCallback(chunk,{timeout:250});else setTimeout(chunk,0)}
+      function defer(){if(window.requestIdleCallback)window.requestIdleCallback(chunk,{timeout:250});else SexcapadesRuntime.TimerManager.setTimeout(chunk,0)}
       function chunk(){
         if(isCancelled())return;
         var end=Math.min(els.length,i+120);
@@ -352,7 +352,7 @@
       branchNames().forEach(function(name){tot[name]=0});
       function add(c,v){if(c)tot[c]=(tot[c]||0)+v}
       var i=0;
-      function defer(){if(window.requestIdleCallback)window.requestIdleCallback(chunk,{timeout:250});else setTimeout(chunk,0)}
+      function defer(){if(window.requestIdleCallback)window.requestIdleCallback(chunk,{timeout:250});else SexcapadesRuntime.TimerManager.setTimeout(chunk,0)}
       function chunk(){
         if(isCancelled())return;
         var end=Math.min(segs.length,i+16);
@@ -394,7 +394,7 @@
       branchNames().forEach(function(name){tot[name]=0});
       function add(c,v){if(c)tot[c]=(tot[c]||0)+v}
       var li=0;
-      function defer(){if(window.requestIdleCallback)window.requestIdleCallback(chunk,{timeout:250});else setTimeout(chunk,0)}
+      function defer(){if(window.requestIdleCallback)window.requestIdleCallback(chunk,{timeout:250});else SexcapadesRuntime.TimerManager.setTimeout(chunk,0)}
       function chunk(){
         if(isCancelled())return;
         var end=Math.min(labels.length,li+20),i,j;
@@ -422,7 +422,7 @@
       var items=metricDirectionItems(),tot={},row=0;
       branchNames().forEach(function(name){tot[name]=0});
       items.forEach(function(p){if(p.branch&&tot[p.branch]===undefined)tot[p.branch]=0});
-      function defer(){if(window.requestIdleCallback)window.requestIdleCallback(chunk,{timeout:250});else setTimeout(chunk,0)}
+      function defer(){if(window.requestIdleCallback)window.requestIdleCallback(chunk,{timeout:250});else SexcapadesRuntime.TimerManager.setTimeout(chunk,0)}
       function chunk(){
         if(isCancelled())return;
         var end=Math.min(items.length,row+40),i,j;
@@ -442,7 +442,7 @@
       var svg=(ctx&&ctx.svg)||document.getElementById("mapSvg");
       var np=svg?metricNodePositionsWorld(svg):{pos:{},keys:[],center:null};
       var items=metricDirectionItems();
-      function defer(){if(window.requestIdleCallback)window.requestIdleCallback(chunk,{timeout:250});else setTimeout(chunk,0)}
+      function defer(){if(window.requestIdleCallback)window.requestIdleCallback(chunk,{timeout:250});else SexcapadesRuntime.TimerManager.setTimeout(chunk,0)}
       function chunk(){
         if(isCancelled())return;
         var mins=metricArcHubMins(items,np),out={};
@@ -474,12 +474,12 @@
     function crossingReadout(){try{return typeof window.__sxCrossingMeasure==="function"?window.__sxCrossingMeasure():null}catch(e){return null}}
     // F7 substrate: AS LAST SOLVED — delivered-geometry registry via window.__sxCrossingMeasure; no drawing read, no repaint dependency.
     LayoutMetrics.register('crossingnumber',{label:'Crossing number',tooltip:'The hybrid crossing number the map is judged by: foreign lines cutting through each topic\u2019s spoke capsule, plus near-miss graze overlap, plus inner line intersections — all on the SCC v2 geometry, in font-size units. Lower is better.',compute:function(ctx,done,isCancelled){
-      function defer(){if(window.requestIdleCallback)window.requestIdleCallback(chunk,{timeout:250});else setTimeout(chunk,0)}
+      function defer(){if(window.requestIdleCallback)window.requestIdleCallback(chunk,{timeout:250});else SexcapadesRuntime.TimerManager.setTimeout(chunk,0)}
       function chunk(){if(isCancelled())return;var m=crossingReadout();if(!m){done({value:0,text:"–"});return}done({value:m.E,text:crossingText(m.E)})}
       defer();
     }});
     LayoutMetrics.defs.crossingnumber.clouds=function(ctx,done,isCancelled){
-      function defer(){if(window.requestIdleCallback)window.requestIdleCallback(chunk,{timeout:250});else setTimeout(chunk,0)}
+      function defer(){if(window.requestIdleCallback)window.requestIdleCallback(chunk,{timeout:250});else SexcapadesRuntime.TimerManager.setTimeout(chunk,0)}
       function chunk(){
         if(isCancelled())return;
         var m=crossingReadout();
@@ -626,7 +626,7 @@
     // later settings change dims it as stale until recalculated.
     var metricOn=false,metricId='off',metricTimer=null,metricRun=0,metricGlobalRun=0;
     function selectedMetricDef(){return metricId==='off'?null:LayoutMetrics.get(metricId)}
-    function scheduleMetric(){if(!metricOn||metricId==='off')return;markMetricGlobalStale();if(metricTimer)clearTimeout(metricTimer);metricTimer=setTimeout(measureLocals,500)}
+    function scheduleMetric(){if(!metricOn||metricId==='off')return;markMetricGlobalStale();if(metricTimer)clearTimeout(metricTimer);metricTimer=SexcapadesRuntime.TimerManager.setTimeout(measureLocals,500)}
     function measureLocals(){var def=selectedMetricDef();if(!def){clearMetricOverlay();return}var run=++metricRun,cancelled=function(){return run!==metricRun||!metricOn||metricId==='off'};if(typeof def.clouds==="function"){try{def.clouds({svg:document.getElementById("mapSvg")},function(clouds){if(cancelled())return;renderMetricOverlay(clouds||{})},cancelled)}catch(e){clearMetricOverlay()}}else clearMetricOverlay()}
     // Calculate-now busy state (Metrics rebuild, Edit 3): while a
     // global computation is in flight the button shows a spinner
@@ -646,7 +646,7 @@
       function tick(){btn.textContent="Calculating… "+((Date.now()-metricBusyStart)/1000).toFixed(1)+"s"}
       tick();
       if(metricBusyTimer!==null)clearInterval(metricBusyTimer);
-      metricBusyTimer=setInterval(tick,100);
+      metricBusyTimer=SexcapadesRuntime.TimerManager.setInterval(tick,100);
     }
     function stopMetricBusy(){
       if(metricBusyTimer!==null){clearInterval(metricBusyTimer);metricBusyTimer=null}
@@ -922,7 +922,7 @@
       metricSelect.addEventListener("mouseleave",hideMetricTip);
       metricSelect.addEventListener("change",hideMetricTip);
       metricSelect.addEventListener("blur",hideMetricTip);
-      metricSelect.addEventListener("touchstart",function(e){if(metricPressTimer)clearTimeout(metricPressTimer);var tt=e.touches&&e.touches[0];if(!tt)return;var x=tt.clientX,y=tt.clientY;metricPressTimer=setTimeout(function(){metricPressTimer=null;showMetricTip(metricSelect.value,x,y,false)},500)},{passive:true});
+      metricSelect.addEventListener("touchstart",function(e){if(metricPressTimer)clearTimeout(metricPressTimer);var tt=e.touches&&e.touches[0];if(!tt)return;var x=tt.clientX,y=tt.clientY;metricPressTimer=SexcapadesRuntime.TimerManager.setTimeout(function(){metricPressTimer=null;showMetricTip(metricSelect.value,x,y,false)},500)},{passive:true});
       metricSelect.addEventListener("touchend",function(){if(metricPressTimer){clearTimeout(metricPressTimer);metricPressTimer=null}});
       metricSelect.addEventListener("touchmove",function(){if(metricPressTimer){clearTimeout(metricPressTimer);metricPressTimer=null}},{passive:true});
       document.addEventListener("touchstart",function(e){if(!metricTip.hidden&&e.target!==metricSelect)hideMetricTip()},{passive:true});
@@ -993,7 +993,7 @@
       if(f.kink&&setSelectValue("layoutKink",f.kink)){syncKink(c);touched=true}
       if(touched){
         var sec=document.getElementById("layoutSectionSelection");if(sec)sec.open=true;var sev=document.getElementById("layoutSectionEveryday");if(sev&&f.subcat)sev.open=true;
-        if(f.branch){var wrap=document.getElementById("layoutSpokeAngles");if(wrap)Array.prototype.forEach.call(wrap.children,function(row){if(row.getAttribute("data-spoke-angle-name")===f.branch){row.classList.add("layout-editor-row-flash");setTimeout(function(){row.classList.remove("layout-editor-row-flash")},1900);setTimeout(function(){try{row.scrollIntoView({block:"nearest"})}catch (e) { __sxErrLog("scroll-into-view", e); }},80)}})}
+        if(f.branch){var wrap=document.getElementById("layoutSpokeAngles");if(wrap)Array.prototype.forEach.call(wrap.children,function(row){if(row.getAttribute("data-spoke-angle-name")===f.branch){row.classList.add("layout-editor-row-flash");SexcapadesRuntime.TimerManager.setTimeout(function(){row.classList.remove("layout-editor-row-flash")},1900);SexcapadesRuntime.TimerManager.setTimeout(function(){try{row.scrollIntoView({block:"nearest"})}catch (e) { __sxErrLog("scroll-into-view", e); }},80)}})}
       }
       return touched;
     }
@@ -1055,7 +1055,7 @@
     // X = the spoke-spoke crossings alone; Coverage = the content
     // bounding box's share of the viewport area.
     var scoreTimer=0,scoresOn=false;
-    function scheduleScores(){if(!scoresOn)return;if(panel.hidden)return;if(scoreTimer)return;scoreTimer=setTimeout(function(){scoreTimer=0;updateScores()},140)}
+    function scheduleScores(){if(!scoresOn)return;if(panel.hidden)return;if(scoreTimer)return;scoreTimer=SexcapadesRuntime.TimerManager.setTimeout(function(){scoreTimer=0;updateScores()},140)}
     function segSeg(p1,p2,p3,p4,proper){
       var d1=(p4.x-p3.x)*(p1.y-p3.y)-(p4.y-p3.y)*(p1.x-p3.x),d2=(p4.x-p3.x)*(p2.y-p3.y)-(p4.y-p3.y)*(p2.x-p3.x),d3=(p2.x-p1.x)*(p3.y-p1.y)-(p2.y-p1.y)*(p3.x-p1.x),d4=(p2.x-p1.x)*(p4.y-p1.y)-(p2.y-p1.y)*(p4.x-p1.x);
       var crossed=((d1>0&&d2<0)||(d1<0&&d2>0))&&((d3>0&&d4<0)||(d3<0&&d4>0));

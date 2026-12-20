@@ -1102,7 +1102,7 @@
         (function sxWireScribePresentation() {
             function syncPresentation(rebuildIfVisible) {
                 let isDramatized = !1;
-                try { isDramatized = "1" === localStorage.getItem("sx_scribe_labelled_output"); } catch (_) { isDramatized = !1; }
+                try { isDramatized = "1" === SexcapadesRuntime.Storage.local.get("sx_scribe_labelled_output"); } catch (_) { isDramatized = !1; }
                 const rNarr = e.byId("scribePresNarrated"), rDram = e.byId("scribePresDramatized"), cb = e.byId("scribeLabelledOutput");
                 if (rNarr) rNarr.checked = !isDramatized;
                 if (rDram) rDram.checked = isDramatized;
@@ -1127,7 +1127,7 @@
                 r.addEventListener("change", () => {
                     if (!r.checked) return;
                     const isDramatized = "dramatized" === r.value;
-                    try { localStorage.setItem("sx_scribe_labelled_output", isDramatized ? "1" : "0"); } catch (_) { window.SX.sxErrLog("05-compatibility:presentation-save", _); }
+                    try { SexcapadesRuntime.Storage.local.set("sx_scribe_labelled_output", isDramatized ? "1" : "0"); } catch (_) { window.SX.sxErrLog("05-compatibility:presentation-save", _); }
                     syncPresentation(!0);
                 });
             });

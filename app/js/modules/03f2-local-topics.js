@@ -17,14 +17,14 @@
         function sxLocalStorageKey(skin) { return "sxLocalTopics:" + (skin || sxLocalSkin()); }
         function sxLocalPromoted(skin) {
             try {
-                var raw = window.localStorage && localStorage.getItem(sxLocalStorageKey(skin));
+                var raw = window.localStorage && SexcapadesRuntime.Storage.local.get(sxLocalStorageKey(skin));
                 var list = raw ? JSON.parse(raw) : [];
                 return Array.isArray(list) ? list.filter(function (t) { return t && t.id; }) : [];
             } catch (e) { return []; }
         }
         function sxLocalSavePromoted(list, skin) {
             try {
-                if (window.localStorage) localStorage.setItem(sxLocalStorageKey(skin), JSON.stringify(list));
+                if (window.localStorage) SexcapadesRuntime.Storage.local.set(sxLocalStorageKey(skin), JSON.stringify(list));
             } catch (e) { /* storage unavailable: promotion is session-only */ }
         }
         function sxNormalizeLocalTopic(raw) {

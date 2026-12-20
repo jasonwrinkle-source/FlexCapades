@@ -168,9 +168,9 @@
                         sxRequestMapPaint({ animate: !1, forceRepaint: !0, recovery: !0 });
                     }
                 } catch (_) { window.SX.sxErrLog("map-watchdog", _); }
-                if (performance.now() < sxWatchdogUntil) sxWatchdogTimer = setTimeout(tick, 700);
+                if (performance.now() < sxWatchdogUntil) sxWatchdogTimer = /* raw timer: must survive bfcache/pagehide — watchdog: map render recovery */ setTimeout(tick, 700);
             };
-            sxWatchdogTimer = setTimeout(tick, 700);
+            sxWatchdogTimer = /* raw timer: must survive bfcache/pagehide — watchdog: map render recovery */ setTimeout(tick, 700);
         }
         window.SX.sxMapWatchdogArm = sxMapWatchdogArm;
         try { sxMapWatchdogArm(); } catch (_) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("03e-map-paint.js:176", _); }
@@ -254,7 +254,7 @@
                 sxGlideStatusEl.textContent = "Layout glide: " + count + " node" + (1 === count ? "" : "s") + " gliding";
                 sxGlideStatusEl.style.opacity = "1";
                 if (sxGlideStatusTimer) clearTimeout(sxGlideStatusTimer);
-                sxGlideStatusTimer = setTimeout(() => { if (sxGlideStatusEl) sxGlideStatusEl.style.opacity = "0"; }, 1500);
+                sxGlideStatusTimer = SexcapadesRuntime.TimerManager.setTimeout(() => { if (sxGlideStatusEl) sxGlideStatusEl.style.opacity = "0"; }, 1500);
             } catch (_) { window.SX.sxErrLog("03e-map-paint:205", _); }
         }
 
@@ -635,7 +635,7 @@
                         // Stale abort must never strand an empty map: if
                         // nothing queued behind us, request the repaint
                         // ourselves (boot-fit pending survives to it).
-                        if (!On) { let sxRetry = 0; const sxRetryPaint = () => { if (jn) return; if (!Rn) { sxRequestMapPaint({ animate: !1 }); return; } if (++sxRetry < 40) setTimeout(sxRetryPaint, 150); }; setTimeout(sxRetryPaint, 60); }
+                        if (!On) { let sxRetry = 0; const sxRetryPaint = () => { if (jn) return; if (!Rn) { sxRequestMapPaint({ animate: !1 }); return; } if (++sxRetry < 40) /* raw timer: must survive bfcache/pagehide — retry: repaint after stale abort */ setTimeout(sxRetryPaint, 150); }; /* raw timer: must survive bfcache/pagehide — retry: repaint after stale abort */ setTimeout(sxRetryPaint, 60); }
                         return void resolve(!1);
                     }
                     const t0 = performance.now();
@@ -652,7 +652,7 @@
                     const next = () => {
                         if (!fired) fired = !0, step();
                     };
-                    requestAnimationFrame(() => requestAnimationFrame(next)), setTimeout(next, 80);
+                    requestAnimationFrame(() => requestAnimationFrame(next)), SexcapadesRuntime.TimerManager.setTimeout(next, 80);
                 };
                 step();
             });

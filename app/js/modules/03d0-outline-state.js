@@ -599,7 +599,7 @@
         }
         function milestonePersisted() {
             try {
-                const raw = localStorage.getItem(MILESTONE_SHOWN_KEY), parsed = raw && JSON.parse(raw);
+                const raw = SexcapadesRuntime.Storage.local.get(MILESTONE_SHOWN_KEY), parsed = raw && JSON.parse(raw);
                 return parsed && "object" == typeof parsed ? parsed : {};
             } catch (err) { return {}; }
         }
@@ -614,7 +614,7 @@
             milestoneShownByProfile.has(key) || milestoneShownByProfile.set(key, new Set), milestoneShownByProfile.get(key).add(t);
             try {
                 const all = milestonePersisted(), shown = Array.isArray(all[key]) ? all[key] : [];
-                shown.includes(t) || shown.push(t), all[key] = shown, localStorage.setItem(MILESTONE_SHOWN_KEY, JSON.stringify(all));
+                shown.includes(t) || shown.push(t), all[key] = shown, SexcapadesRuntime.Storage.local.set(MILESTONE_SHOWN_KEY, JSON.stringify(all));
             } catch (err) { window.SX.sxErrLog && window.SX.sxErrLog("milestone-shown-save", err); }
         }
         function sxSeedMilestoneBaseline(e) {
@@ -885,14 +885,14 @@
         // resolution, and cast subject all keep their own order.
         const SX_PROFILE_TAB_ORDER_KEY = "sx_profile_tab_order_v1";
         function sxProfileTabOrderStored() {
-            try { const v = JSON.parse(localStorage.getItem(SX_PROFILE_TAB_ORDER_KEY) || "[]"); return Array.isArray(v) ? v.filter(x => "string" == typeof x) : []; } catch (_) { return []; }
+            try { const v = JSON.parse(SexcapadesRuntime.Storage.local.get(SX_PROFILE_TAB_ORDER_KEY) || "[]"); return Array.isArray(v) ? v.filter(x => "string" == typeof x) : []; } catch (_) { return []; }
         }
         function sxProfileDisplayOrderIds(ids) {
             const stored = sxProfileTabOrderStored(), set = new Set(ids);
             return stored.filter(id => set.has(id)).concat(ids.filter(id => !stored.includes(id)));
         }
         function sxSaveProfileTabOrder(ids) {
-            try { localStorage.setItem(SX_PROFILE_TAB_ORDER_KEY, JSON.stringify(ids)); } catch (_) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("03d0-outline-state.js:895", _); }
+            try { SexcapadesRuntime.Storage.local.set(SX_PROFILE_TAB_ORDER_KEY, JSON.stringify(ids)); } catch (_) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("03d0-outline-state.js:895", _); }
         }
         function sxMoveProfileTab(id, targetId) {
             const cur = window.SX.SX_ACTIVE_SKIN || null;

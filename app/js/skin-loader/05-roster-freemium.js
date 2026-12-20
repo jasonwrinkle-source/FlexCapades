@@ -86,7 +86,7 @@
       el.style.display = "block";
       clearTimeout(rosterToast._t);
       if (!link || !link.href) {
-        rosterToast._t = setTimeout(function () { el.style.display = "none"; }, 7000);
+        rosterToast._t = SexcapadesRuntime.TimerManager.setTimeout(function () { el.style.display = "none"; }, 7000);
       }
     } catch (e) { /* a toast must never break the app */ window.SX.sxErrLog("05-roster-freemium:91", e); }
   }
@@ -168,7 +168,7 @@
 
   function sxRosterReadWindows() {
     try {
-      var raw = localStorage.getItem(SX_ROSTER_WINDOWS_KEY);
+      var raw = SexcapadesRuntime.Storage.local.get(SX_ROSTER_WINDOWS_KEY);
       if (!raw) return { v: 1, windows: [] };
       var parsed = JSON.parse(raw);
       if (!parsed || !Array.isArray(parsed.windows)) return { v: 1, windows: [] };
@@ -176,7 +176,7 @@
     } catch (e) { return { v: 1, windows: [] }; }
   }
   function sxRosterWriteWindows(store) {
-    try { localStorage.setItem(SX_ROSTER_WINDOWS_KEY, JSON.stringify(store)); return true; } catch (e) { return false; }
+    try { SexcapadesRuntime.Storage.local.set(SX_ROSTER_WINDOWS_KEY, JSON.stringify(store)); return true; } catch (e) { return false; }
   }
   function sxRosterNow() { return Date.now(); }
   function sxRosterWindowExpired(w, now) {
@@ -443,8 +443,8 @@
     var verifier = sxRosterRandomString(64);
     var state = sxRosterRandomString(32);
     try {
-      sessionStorage.setItem(SX_ROSTER_OAUTH_VERIFIER_KEY, verifier);
-      sessionStorage.setItem(SX_ROSTER_OAUTH_STATE_KEY, state);
+      SexcapadesRuntime.Storage.session.set(SX_ROSTER_OAUTH_VERIFIER_KEY, verifier);
+      SexcapadesRuntime.Storage.session.set(SX_ROSTER_OAUTH_STATE_KEY, state);
     } catch (e) { rosterToast("Your browser would not store the login — try again."); return false; }
     sxRosterSha256Base64Url(verifier).then(function (challenge) {
       if (!challenge) { rosterToast("Your browser can't do the secure login — try a newer browser."); return; }
@@ -463,7 +463,7 @@
   function sxPatreonExchangeCode(code) {
     var cfg = sxRosterFreemiumConfig();
     var verifier = null;
-    try { verifier = sessionStorage.getItem(SX_ROSTER_OAUTH_VERIFIER_KEY); } catch (e) { verifier = null; }
+    try { verifier = SexcapadesRuntime.Storage.session.get(SX_ROSTER_OAUTH_VERIFIER_KEY); } catch (e) { verifier = null; }
     if (!verifier) return Promise.resolve(null);
     var body = "grant_type=authorization_code"
       + "&code=" + encodeURIComponent(code)
@@ -479,10 +479,10 @@
       return r.json();
     }).then(function (tok) {
       if (!tok || !tok.access_token) return null;
-      try { sessionStorage.setItem(SX_ROSTER_OAUTH_TOKEN_KEY, tok.access_token); } catch (e) { /* token kept in memory only */ window.SX.sxErrLog("05-roster-freemium:469", e); }
+      try { SexcapadesRuntime.Storage.session.set(SX_ROSTER_OAUTH_TOKEN_KEY, tok.access_token); } catch (e) { /* token kept in memory only */ window.SX.sxErrLog("05-roster-freemium:469", e); }
       try {
-        sessionStorage.removeItem(SX_ROSTER_OAUTH_VERIFIER_KEY);
-        sessionStorage.removeItem(SX_ROSTER_OAUTH_STATE_KEY);
+        SexcapadesRuntime.Storage.session.remove(SX_ROSTER_OAUTH_VERIFIER_KEY);
+        SexcapadesRuntime.Storage.session.remove(SX_ROSTER_OAUTH_STATE_KEY);
       } catch (e) { /* non-fatal */ window.SX.sxErrLog("05-roster-freemium:473", e); }
       return tok.access_token;
     }).catch(function () { return null; });
@@ -549,7 +549,7 @@
     var state = params.get("state");
     if (!code) return;
     var savedState = null;
-    try { savedState = sessionStorage.getItem(SX_ROSTER_OAUTH_STATE_KEY); } catch (e) { savedState = null; }
+    try { savedState = SexcapadesRuntime.Storage.session.get(SX_ROSTER_OAUTH_STATE_KEY); } catch (e) { savedState = null; }
     if (!state || !savedState || state !== savedState) {
       rosterToast("That Patreon login did not confirm a $5 registration window purchase. Buy the $5 window on Patreon first, then try again.", sxRosterBuyLink());
       return;

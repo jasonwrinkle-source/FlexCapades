@@ -1,7 +1,7 @@
     function dismissUiTooltip(){var tip=document.getElementById("uiTooltip");if(tip&&!tip.hidden){tip.hidden=true;var described=document.querySelector("[aria-describedby='uiTooltip']");if(described)described.removeAttribute("aria-describedby")}}
     panel.addEventListener("click",function(){dismissUiTooltip()},true);
     document.addEventListener("keydown",function(event){if(event.key==="Escape")dismissUiTooltip()});
-    try{var uiTipEl=document.getElementById("uiTooltip");if(uiTipEl){var uiTipTimer=null;new MutationObserver(function(){if(uiTipTimer){clearTimeout(uiTipTimer);uiTipTimer=null}if(!uiTipEl.hidden&&!panel.hidden)uiTipTimer=setTimeout(dismissUiTooltip,3400)}).observe(uiTipEl,{attributes:true,attributeFilter:["hidden","class","style"]})}}catch (e) { __sxErrLog("ui-tooltip-dismiss", e); }
+    try{var uiTipEl=document.getElementById("uiTooltip");if(uiTipEl){var uiTipTimer=null;new MutationObserver(function(){if(uiTipTimer){clearTimeout(uiTipTimer);uiTipTimer=null}if(!uiTipEl.hidden&&!panel.hidden)uiTipTimer=SexcapadesRuntime.TimerManager.setTimeout(dismissUiTooltip,3400)}).observe(uiTipEl,{attributes:true,attributeFilter:["hidden","class","style"]})}}catch (e) { __sxErrLog("ui-tooltip-dismiss", e); }
     window.__SEXCAPADES_LAYOUT_UI={open:open,close:shut,selectNode:selectNode,clearSelection:clearSelectionUI,applyEditorState:applyEditorState,sync:sync,toggleAnnealFromNode:toggleAnnealFromNode};close.addEventListener("click",shut);
     document.addEventListener("keydown",function(event){var k=(event.key||"").toLowerCase();if(event.ctrlKey&&event.shiftKey&&(k==="l"||(event.code&&event.code==="KeyL"))){event.preventDefault();panel.hidden?open():shut()}else if(event.ctrlKey&&event.shiftKey&&(k==="s"||(event.code&&event.code==="KeyS"))){var t=event.target;if(t){var tg=t.tagName;if(tg==="TEXTAREA"||tg==="SELECT"||t.isContentEditable)return;if(tg==="INPUT"){var ty=(t.type||"text").toLowerCase();if(ty==="text"||ty==="search"||ty==="url"||ty==="email"||ty==="password"||ty==="number"||ty==="tel"||ty==="date"||ty==="time"||ty==="datetime-local"||ty==="month"||ty==="week")return}}event.preventDefault();var ms=document.getElementById(ids.mapSliders);if(!ms)return;ms.click()}else if(event.key==="Escape"&&!panel.hidden){event.preventDefault();if(!clearSelectionUI())shut()}});
     document.querySelectorAll("[data-layout-spacing]").forEach(function(input){input.addEventListener("change",function(){if(!input.checked)return;var name=input.dataset.layoutSpacing,next=collect();if(name==="custom"){if(customSpacing)Object.assign(next,customSpacing);next.spacing="custom"}else{if(spacingNameFor(spacingValuesOf(config()))==="custom")customSpacing=spacingValuesOf(config());Object.assign(next,bundles[name],{spacing:name})}apply(next)})});
@@ -175,7 +175,7 @@
       // The 120 s cap keeps a stuck session from wedging the knob.
       if(fontPv.watchTimer)clearInterval(fontPv.watchTimer);
       fontPv.watchTicks=0;
-      fontPv.watchTimer=setInterval(function(){
+      fontPv.watchTimer=/* raw timer: must survive bfcache/pagehide — watchdog: font commit completion */ setInterval(function(){
         fontPv.watchTicks++;
         var ov=document.getElementById("mapLoadOverlay");
         if(!ov||ov.hidden||fontPv.watchTicks>480)fontCommitDone();
@@ -447,8 +447,8 @@
           if(label)label.classList.remove("is-busy");
           resolve();
         }
-        if(window.requestAnimationFrame)requestAnimationFrame(function(){requestAnimationFrame(function(){setTimeout(run,0)})});
-        else setTimeout(run,0);
+        if(window.requestAnimationFrame)requestAnimationFrame(function(){requestAnimationFrame(function(){SexcapadesRuntime.TimerManager.setTimeout(run,0)})});
+        else SexcapadesRuntime.TimerManager.setTimeout(run,0);
       });
     }
     // Settle honesty (S6): a scoped apply paints at once, but the
@@ -509,7 +509,7 @@
     function stopSettleWatch(){if(settleTimer){clearInterval(settleTimer);settleTimer=null}}
     function noteSettlePending(){
       settleArmDeadline=Date.now()+3000;
-      if(!settleTimer)settleTimer=setInterval(settleTick,400);
+      if(!settleTimer)settleTimer=/* raw timer: must survive bfcache/pagehide — watchdog: settle landed */ setInterval(settleTick,400);
       settleTick();
     }
     // F6: ONE parameterized change handler for the four self-shrink
@@ -608,7 +608,7 @@
     // closed by any path.
     function autofitArmJobWatch(job){
       if(autofitJobWatchTimer)clearInterval(autofitJobWatchTimer);
-      autofitJobWatchTimer=setInterval(function(){
+      autofitJobWatchTimer=/* raw timer: must survive bfcache/pagehide — watchdog: autofit job deadline */ setInterval(function(){
         if(autofitSettleJob!==job){clearInterval(autofitJobWatchTimer);autofitJobWatchTimer=null;return}
         if(Date.now()-(job.createdAt||0)>=120000){clearInterval(autofitJobWatchTimer);autofitJobWatchTimer=null;autofitDismissUnlanded()}
       },400);
@@ -630,7 +630,7 @@
     function autofitWatchBusy(btn){
       if(autofitBusyTimer)clearInterval(autofitBusyTimer);
       var ticks=0;
-      autofitBusyTimer=setInterval(function(){
+      autofitBusyTimer=/* raw timer: must survive bfcache/pagehide — watchdog: autofit busy clear */ setInterval(function(){
         ticks++;
         var ov=document.getElementById("mapLoadOverlay");
         if(!ov||ov.hidden||ticks>480)autofitClearBusy(btn);
@@ -690,8 +690,8 @@
         autofitStatus(res.changed?("Autofit fitted "+res.changed+" of "+(res.changed+res.held+res.skipped)+" kink spokes in "+scope.label+" — "+res.shortened+" shortened, "+res.lengthened+" lengthened. Checking the fit again once the map settles…"):("Autofit: every kink spoke in "+scope.label+" already fits ("+res.held+" checked). Nothing moved."));
         autofitWatchBusy(btn);
       }
-      if(window.requestAnimationFrame)requestAnimationFrame(function(){requestAnimationFrame(function(){setTimeout(run,0)})});
-      else setTimeout(run,0);
+      if(window.requestAnimationFrame)requestAnimationFrame(function(){requestAnimationFrame(function(){SexcapadesRuntime.TimerManager.setTimeout(run,0)})});
+      else SexcapadesRuntime.TimerManager.setTimeout(run,0);
     }
     // A landing whose re-measure yields no verdict (driver gone,
     // measure failed, or no fitted spoke could be re-measured —
@@ -715,7 +715,7 @@
       if(drift.drifted&&!job.refitUsed){
         job.refitUsed=true;job.awaitingRecheck=true;
         autofitStatus("Autofit: the settle moved "+drift.drifted+" fitted spoke"+(drift.drifted===1?"":"s")+" off their fit lengths — re-fitting once from the settled map…");
-        setTimeout(function(){
+        SexcapadesRuntime.TimerManager.setTimeout(function(){
           if(autofitSettleJob!==job)return;
           var out=null;
           try{out=autofitApplyOnce(job.scope)}catch(e){__sxErrLog("autofit-refit",e)}
@@ -764,4 +764,4 @@
       lastCollision="grow";
       apply(collect(),"Fastest settings applied");
     });
-    document.getElementById("layoutReset").addEventListener("click",function(){var defaults=Object.assign({},window.__SEXCAPADES_LAYOUT_DEFAULTS,{branchOverrides:copyOverrides(window.__SEXCAPADES_LAYOUT_DEFAULTS.branchOverrides||{}),subcatOverrides:copyOverrides(window.__SEXCAPADES_LAYOUT_DEFAULTS.subcatOverrides||{}),kinkOverrides:copyOverrides(window.__SEXCAPADES_LAYOUT_DEFAULTS.kinkOverrides||{}),nodeOverrides:copyOverrides(window.__SEXCAPADES_LAYOUT_DEFAULTS.nodeOverrides||{})});lastCollision="grow";try{window.localStorage&&window.localStorage.removeItem("sexcapades-layout-branchOrder");window.localStorage&&window.localStorage.removeItem("sexcapades-layout-savedDefaults");window.localStorage&&window.localStorage.removeItem("sexcapades-layout-liveSettings")}catch (error) { __sxErrLog("layout-storage", error); }/* Q11 AS AMENDED (Layout groups Phase 3): Reset also returns Measurements to Off and the on-map numbers overlay to OFF — the same off sequence the Fastest preset and the cross-window replay use, so the dropdown, the Calculate button, the strip's chip state and the overlay checkbox all land together. This supersedes the printed Q11 (a) (overlay to ON). Power user is deliberately not touched: whatever state it is in survives Reset. */metricId="off";metricOn=false;if(metricSelect)metricSelect.value="off";if(metricButton)metricButton.disabled=true;stopMetricBusy();clearMetricGlobal();metricRun++;metricGlobalRun++;if(metricTimer)clearTimeout(metricTimer);clearMetricOverlay();syncMetricStrip();metricOverlayOn=false;if(metricOverlayToggle)metricOverlayToggle.checked=false;clearMetricOverlay();applyBusyBtn=document.getElementById("layoutReset");liveSyncMuted=true;apply(defaults,"Defaults restored");liveSyncMuted=false});
+    document.getElementById("layoutReset").addEventListener("click",function(){var defaults=Object.assign({},window.__SEXCAPADES_LAYOUT_DEFAULTS,{branchOverrides:copyOverrides(window.__SEXCAPADES_LAYOUT_DEFAULTS.branchOverrides||{}),subcatOverrides:copyOverrides(window.__SEXCAPADES_LAYOUT_DEFAULTS.subcatOverrides||{}),kinkOverrides:copyOverrides(window.__SEXCAPADES_LAYOUT_DEFAULTS.kinkOverrides||{}),nodeOverrides:copyOverrides(window.__SEXCAPADES_LAYOUT_DEFAULTS.nodeOverrides||{})});lastCollision="grow";try{window.localStorage&&SexcapadesRuntime.Storage.local.remove("sexcapades-layout-branchOrder");window.localStorage&&SexcapadesRuntime.Storage.local.remove("sexcapades-layout-savedDefaults");window.localStorage&&SexcapadesRuntime.Storage.local.remove("sexcapades-layout-liveSettings")}catch (error) { __sxErrLog("layout-storage", error); }/* Q11 AS AMENDED (Layout groups Phase 3): Reset also returns Measurements to Off and the on-map numbers overlay to OFF — the same off sequence the Fastest preset and the cross-window replay use, so the dropdown, the Calculate button, the strip's chip state and the overlay checkbox all land together. This supersedes the printed Q11 (a) (overlay to ON). Power user is deliberately not touched: whatever state it is in survives Reset. */metricId="off";metricOn=false;if(metricSelect)metricSelect.value="off";if(metricButton)metricButton.disabled=true;stopMetricBusy();clearMetricGlobal();metricRun++;metricGlobalRun++;if(metricTimer)clearTimeout(metricTimer);clearMetricOverlay();syncMetricStrip();metricOverlayOn=false;if(metricOverlayToggle)metricOverlayToggle.checked=false;clearMetricOverlay();applyBusyBtn=document.getElementById("layoutReset");liveSyncMuted=true;apply(defaults,"Defaults restored");liveSyncMuted=false});

@@ -218,7 +218,7 @@ window.SX.sxInit(function () {
       // is assigned during that same execution; allow a short grace
       // period rather than dropping the intent on a scheduling edge.
       stewardRoomFlushWaits++;
-      if (stewardRoomFlushWaits <= 20) { setTimeout(function () { stewardRoomFlush(epoch); }, 50); return; }
+      if (stewardRoomFlushWaits <= 20) { /* raw timer: must survive bfcache/pagehide — retry: steward room flush */ setTimeout(function () { stewardRoomFlush(epoch); }, 50); return; }
       stewardRoomLoadFailed(new Error("feature pack loaded without the Steward room handler"), epoch);
       return;
     }
@@ -557,7 +557,7 @@ window.SX.sxInit(function () {
   try {
     if (String(location.hash || '') === '#sentinel') {
       try { history.replaceState(null, '', '#app/map'); } catch (e) { window.SX.sxErrLog("sentinel-route", e); }
-      setTimeout(function () { if (window.SX.sxOpenSentinel) window.SX.sxOpenSentinel(); }, 400);
+      SexcapadesRuntime.TimerManager.setTimeout(function () { if (window.SX.sxOpenSentinel) window.SX.sxOpenSentinel(); }, 400);
     }
   } catch (e) { window.SX.sxErrLog("sentinel-open", e); }
   window.addEventListener('message', function (ev) {

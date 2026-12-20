@@ -1363,7 +1363,7 @@ window.SX.sxInit(function () {
 
   function readStoredProfilePayload() {
     try {
-      var stored = localStorage.getItem(storageKey);
+      var stored = SexcapadesRuntime.Storage.local.get(storageKey);
       return migrateStoredProfilePayload((stored && JSON.parse(stored)) || null);
     } catch (error) {
       if (typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("profile-storage", error);
@@ -1377,7 +1377,7 @@ window.SX.sxInit(function () {
   }
 
   function readRememberFlag() {
-    try { return localStorage.getItem(rememberFlagKey) === "1"; }
+    try { return SexcapadesRuntime.Storage.local.get(rememberFlagKey) === "1"; }
     catch (error) {
       if (typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("profile-storage", error);
       return false;
@@ -1388,8 +1388,8 @@ window.SX.sxInit(function () {
     try {
       // "0" records an explicit opt-out so a first-run default (below)
       // never overrides a user who deliberately turned remembering off.
-      if (on) localStorage.setItem(rememberFlagKey, "1");
-      else localStorage.setItem(rememberFlagKey, "0");
+      if (on) SexcapadesRuntime.Storage.local.set(rememberFlagKey, "1");
+      else SexcapadesRuntime.Storage.local.set(rememberFlagKey, "0");
     } catch (error) {
       if (typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("profile-storage", error);
     }
@@ -1400,7 +1400,7 @@ window.SX.sxInit(function () {
       try { SexcapadesRuntime.TimerManager.clear(saveTimer); } catch (error) { if (typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("timer-clear", error); }
       saveTimer = null;
     }
-    try { localStorage.removeItem(storageKey); } catch (error) { if (typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("profile-storage", error); }
+    try { SexcapadesRuntime.Storage.local.remove(storageKey); } catch (error) { if (typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("profile-storage", error); }
     writeRememberFlag(false);
   }
 
@@ -1472,7 +1472,7 @@ window.SX.sxInit(function () {
     try {
       var api = profilesApi();
       var activeId = api && typeof api.getActiveId === "function" ? api.getActiveId() : null;
-      localStorage.setItem(storageKey, JSON.stringify({
+      SexcapadesRuntime.Storage.local.set(storageKey, JSON.stringify({
         v: PROFILE_STORAGE_VERSION,
         savedAt: Date.now(),
         activeProfileId: activeId,
@@ -1563,7 +1563,7 @@ window.SX.sxInit(function () {
     });
     if (count) {
       try {
-        localStorage.setItem(storageKey, JSON.stringify({ v: PROFILE_STORAGE_VERSION, savedAt: Date.now(), profiles: stored }));
+        SexcapadesRuntime.Storage.local.set(storageKey, JSON.stringify({ v: PROFILE_STORAGE_VERSION, savedAt: Date.now(), profiles: stored }));
       } catch (error) { if (typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("profile-storage", error); return 0; }
       syncSavedMenu();
     }
@@ -1609,7 +1609,7 @@ window.SX.sxInit(function () {
       var storedProfiles = (payload && payload.profiles) || {};
       var preferredActiveId = (payload && payload.activeProfileId) || null;
       try {
-        var rawStored = localStorage.getItem(storageKey);
+        var rawStored = SexcapadesRuntime.Storage.local.get(storageKey);
         if (rawStored) JSON.parse(rawStored);
       } catch (error) {
         if (typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("profile-storage", error);
@@ -1788,9 +1788,9 @@ window.SX.sxInit(function () {
     delete stored[profileId];
     try {
       if (Object.keys(stored).length) {
-        localStorage.setItem(storageKey, JSON.stringify({ v: PROFILE_STORAGE_VERSION, savedAt: Date.now(), profiles: stored }));
+        SexcapadesRuntime.Storage.local.set(storageKey, JSON.stringify({ v: PROFILE_STORAGE_VERSION, savedAt: Date.now(), profiles: stored }));
       } else {
-        localStorage.removeItem(storageKey);
+        SexcapadesRuntime.Storage.local.remove(storageKey);
       }
     } catch (error) { if (typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("profile-storage", error); }
     syncSavedMenu();
@@ -1878,7 +1878,7 @@ window.SX.sxInit(function () {
         loadStoredProfiles();
         saveNow();
       } else {
-        try { localStorage.removeItem(storageKey); } catch (error) { if (typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("profile-storage", error); }
+        try { SexcapadesRuntime.Storage.local.remove(storageKey); } catch (error) { if (typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("profile-storage", error); }
         if (saveTimer) {
           try { SexcapadesRuntime.TimerManager.clear(saveTimer); } catch (error) { if (typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("timer-clear", error); }
           saveTimer = null;
@@ -1888,7 +1888,7 @@ window.SX.sxInit(function () {
     suppressRememberChange = true;
     control.checked = false;
     var storedRememberFlag = null;
-    try { storedRememberFlag = localStorage.getItem(rememberFlagKey); } catch (error) { if (typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("profile-storage", error); }
+    try { storedRememberFlag = SexcapadesRuntime.Storage.local.get(rememberFlagKey); } catch (error) { if (typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("profile-storage", error); }
     if (storedRememberFlag === null) {
       // M1 (usability Wave 1A): first run on this device — remember by
       // default so anonymous and sample-profile ratings survive a reload

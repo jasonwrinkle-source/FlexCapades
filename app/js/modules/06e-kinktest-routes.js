@@ -131,7 +131,7 @@
                 }), sxApplyMapFit();
                 if (!armed) pillDone();
             };
-            if (armed && window.requestAnimationFrame) requestAnimationFrame(() => requestAnimationFrame(() => setTimeout(render, 0))); else render();
+            if (armed && window.requestAnimationFrame) requestAnimationFrame(() => requestAnimationFrame(() => SexcapadesRuntime.TimerManager.setTimeout(render, 0))); else render();
         }
         function sxFollowMapRoute() {
             const e = sxMapRouteHash();
@@ -1066,7 +1066,7 @@
                 if (!window.SX.SX_PENDING_OUTLINE_BOOT) {
                     document.documentElement.classList.remove("route-listview-pending");
                 } else {
-                    setTimeout(() => {
+                    SexcapadesRuntime.TimerManager.setTimeout(() => {
                         if (window.SX.SX_PENDING_OUTLINE_BOOT) {
                             window.SX.SX_REBUILD_OUTLINE && window.SX.SX_REBUILD_OUTLINE();
                             document.documentElement.classList.remove("route-listview-pending");

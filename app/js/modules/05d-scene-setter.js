@@ -428,7 +428,7 @@
             const list = sxSetterPurposesForSkin();
             if (!list) return null;
             let saved = "";
-            try { saved = localStorage.getItem("sx-setter-purpose-" + String(window.SX.SX_ACTIVE_SKIN || "sexcapades").toLowerCase()) || ""; } catch (_) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("05d-scene-setter.js:417", _); }
+            try { saved = SexcapadesRuntime.Storage.local.get("sx-setter-purpose-" + String(window.SX.SX_ACTIVE_SKIN || "sexcapades").toLowerCase()) || ""; } catch (_) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("05d-scene-setter.js:417", _); }
             return list.find(p => p.id === saved) || list.find(p => p.id !== "off") || list[0];
         }
         function sxSetterPurposeBlock() {
@@ -443,7 +443,7 @@
         window.SX.sxSetSetterPurpose = function(id) {
             const list = sxSetterPurposesForSkin();
             if (!list || !list.some(p => p.id === id)) return;
-            try { localStorage.setItem("sx-setter-purpose-" + String(window.SX.SX_ACTIVE_SKIN || "sexcapades").toLowerCase(), id); } catch (_) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("05d-scene-setter.js:432", _); }
+            try { SexcapadesRuntime.Storage.local.set("sx-setter-purpose-" + String(window.SX.SX_ACTIVE_SKIN || "sexcapades").toLowerCase(), id); } catch (_) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("05d-scene-setter.js:432", _); }
             const dlg = e.byId("negotiationDialog");
             const participants = String(dlg && dlg.dataset.participants || "").split(",").filter(Boolean);
             if (participants.length) { try { sxStoreSceneGuide(participants); } catch (_) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("05d-scene-setter.js:435", _); } }

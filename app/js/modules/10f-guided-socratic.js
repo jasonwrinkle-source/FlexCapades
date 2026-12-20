@@ -773,7 +773,7 @@
         };
       });
       timeoutPromise.catch(function (e) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("10f-guided-socratic.js:775", e); });
-      var timer = setTimeout(function () { if (fireTimeout) fireTimeout(); }, timeoutMs);
+      var timer = /* raw timer: must survive bfcache/pagehide — watchdog: questioner timeout */ setTimeout(function () { if (fireTimeout) fireTimeout(); }, timeoutMs);
       $("gsStatus").textContent = "Waiting for the questioner…";
       try {
         var keyPromise = Promise.resolve(core.resolveApiKey(null, begun.request.provider));

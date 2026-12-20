@@ -729,7 +729,7 @@
                     a.download = skin + "-" + rosterKey + ".json";
                     document.body.appendChild(a);
                     a.click();
-                    setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 400);
+                    SexcapadesRuntime.TimerManager.setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 400);
                 } catch (err) { /* the roster is saved even if the download fails */ window.SX.sxErrLog("06d3-profile-about:602", err); }
             }
             var parts = [];

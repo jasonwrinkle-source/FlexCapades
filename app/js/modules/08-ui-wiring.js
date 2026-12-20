@@ -174,7 +174,7 @@ window.SX.sxInit(function () {
   }
   observe(preview);
   observe(guide);
-  document.addEventListener('click', function(){ setTimeout(syncVisibility, 0); }, true);
+  document.addEventListener('click', function(){ SexcapadesRuntime.TimerManager.setTimeout(syncVisibility, 0); }, true);
   syncVisibility();
   var sentFor = null;
   apply.addEventListener('click', function(){
@@ -255,7 +255,7 @@ window.SX.sxInit(function () {
   }
   var tabs = document.getElementById('profileTabs');
   if(tabs && typeof MutationObserver === "function"){
-    new MutationObserver(function(){ try{ setTimeout(syncSentinelGate, 0); } catch(e){ syncSentinelGate(); } }).observe(tabs, {childList: true, subtree: true});
+    new MutationObserver(function(){ try{ SexcapadesRuntime.TimerManager.setTimeout(syncSentinelGate, 0); } catch(e){ syncSentinelGate(); } }).observe(tabs, {childList: true, subtree: true});
   }
 })();
 });
@@ -271,7 +271,7 @@ window.SX.sxInit(function () {
   var anchor = null, hideTimer = 0;
   function cancelHide() { if (hideTimer) { clearTimeout(hideTimer); hideTimer = 0; } }
   function hideTip() { cancelHide(); anchor = null; if (tip) tip.hidden = true; }
-  function scheduleHide() { cancelHide(); hideTimer = setTimeout(hideTip, 300); }
+  function scheduleHide() { cancelHide(); hideTimer = SexcapadesRuntime.TimerManager.setTimeout(hideTip, 300); }
   function showTip(el) {
     if (!tip || !el) return;
     cancelHide();
@@ -532,7 +532,7 @@ window.SX.sxInit(function () {
   var guide = SexcapadesRuntime.DOM.byId("fetlifeGuide");
   function syncRow() { if (row && guide) row.hidden = guide.hidden; }
   if (guide && window.MutationObserver) new MutationObserver(syncRow).observe(guide, { attributes: true, attributeFilter: ["hidden"] });
-  document.addEventListener("click", function () { setTimeout(syncRow, 0); }, true);
+  document.addEventListener("click", function () { SexcapadesRuntime.TimerManager.setTimeout(syncRow, 0); }, true);
   syncRow();
 })();
 });
@@ -585,7 +585,7 @@ window.SX.sxInit(function () {
     syncQueued = true;
     var run = function () { syncQueued = false; syncAll(); };
     if (typeof requestAnimationFrame === "function") requestAnimationFrame(run);
-    else setTimeout(run, 50);
+    else SexcapadesRuntime.TimerManager.setTimeout(run, 50);
   }
   new MutationObserver(syncAllSoon).observe(document.body, {
     childList: true, subtree: true, attributes: true, attributeFilter: ['class']
@@ -714,9 +714,9 @@ window.SX.sxInit(function () {
     }
   }
   var pending = 0;
-  function schedule() { if (!pending) pending = setTimeout(function () { pending = 0; keepActiveInView(); }, 60); }
+  function schedule() { if (!pending) pending = SexcapadesRuntime.TimerManager.setTimeout(function () { pending = 0; keepActiveInView(); }, 60); }
   if (typeof MutationObserver === 'function') {
     new MutationObserver(schedule).observe(tabs, { childList: true, subtree: true, attributes: true, attributeFilter: ['aria-selected', 'class'] });
   }
-  tabs.addEventListener('click', function () { setTimeout(keepActiveInView, 0); });
+  tabs.addEventListener('click', function () { SexcapadesRuntime.TimerManager.setTimeout(keepActiveInView, 0); });
 });

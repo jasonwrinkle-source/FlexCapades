@@ -117,9 +117,9 @@
                     }
                     return;
                 }
-                window.setTimeout(tick, 300);
+                /* raw timer: must survive bfcache/pagehide — poll: dialog close then stage profile */ window.setTimeout(tick, 300);
             };
-            window.setTimeout(tick, 350);
+            /* raw timer: must survive bfcache/pagehide — poll: dialog close then stage profile */ window.setTimeout(tick, 350);
         }
         Ok.addEventListener("click", e => {
             const v = __sxClosestAction(e.target, "ktNav");
@@ -682,11 +682,11 @@
         const SX_QR_KEYS_KEY = "sxQrKeysV1";
         const SX_PUSH_QUEUE_KEY = "sxStewardPushQueueV1";
         function sxLocalJson(key, fallback) {
-            try { return JSON.parse(window.localStorage.getItem(key) || "null") || fallback; }
+            try { return JSON.parse(SexcapadesRuntime.Storage.local.get(key) || "null") || fallback; }
             catch (e) { return fallback; }
         }
         function sxSaveLocalJson(key, value) {
-            try { window.localStorage.setItem(key, JSON.stringify(value)); } catch (e) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("06c-converter-pipeline.js:689", e); }
+            try { SexcapadesRuntime.Storage.local.set(key, JSON.stringify(value)); } catch (e) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("06c-converter-pipeline.js:689", e); }
         }
         // Sharing window (2026-12-19): the owner's standing terms,
         // set in Edit profile, surfaced in About, used as the
@@ -789,7 +789,7 @@
         window.SX.sxShareToDiscord = sxShareToDiscord;
         // Auto-update: while the app is open, a shared profile whose
         // record changed re-pushes itself (debounced by the poll).
-        window.setInterval(() => {
+        /* raw timer: must survive bfcache/pagehide — poll: discord share auto-update, no pageshow re-arm */ window.setInterval(() => {
             const settings = sxLocalJson(SX_DISCORD_SHARE_KEY, {});
             Object.keys(settings).forEach(profileId => {
                 const mine = settings[profileId];
@@ -872,7 +872,7 @@
             if (typeof window.SX.SX_WHEN_SKIN_READY === "function") {
                 let done = false;
                 window.SX.SX_WHEN_SKIN_READY(() => { if (!done) { done = true; run(); } });
-                window.setTimeout(() => { if (!done) { done = true; run(); } }, 8000);
+                /* raw timer: must survive bfcache/pagehide — fallback: skin-ready guarantee */ window.setTimeout(() => { if (!done) { done = true; run(); } }, 8000);
             } else run();
         })();
         async function sxMintQrKey(pid, opts) {
@@ -1368,7 +1368,7 @@
         function sxWaitForActiveSkinReady(maxWaitMs = 4000) {
             return new Promise(resolve => {
                 if (window.SX.SX_ACTIVE_SKIN) return void resolve();
-                const started = Date.now(), timer = setInterval(() => {
+                const started = Date.now(), timer = /* raw timer: must survive bfcache/pagehide — poll: wait-for-skin promise guarantee */ setInterval(() => {
                     if (window.SX.SX_ACTIVE_SKIN || Date.now() - started >= maxWaitMs) {
                         clearInterval(timer), resolve();
                     }
@@ -1385,11 +1385,11 @@
                 const key = "sx_launch_hypermap_files";
                 let items = [];
                 try {
-                    const raw = window.sessionStorage && window.sessionStorage.getItem(key);
+                    const raw = window.sessionStorage && SexcapadesRuntime.Storage.session.get(key);
                     if (raw) { const parsed = JSON.parse(raw); if (Array.isArray(parsed)) items = parsed; }
                 } catch (e) { items = []; }
                 items.push({ name: name, text: text });
-                if (window.sessionStorage) window.sessionStorage.setItem(key, JSON.stringify(items));
+                if (window.sessionStorage) SexcapadesRuntime.Storage.session.set(key, JSON.stringify(items));
             } catch (e) { /* stash is best-effort; the load still redirects */ window.SX.sxErrLog("06c-converter-pipeline:683", e); }
         }
         async function sxImportHypermapText(name, text) {
@@ -1544,9 +1544,9 @@
             if (sxLaunchQueueInstalled) return;
             sxLaunchQueueInstalled = !0;
             try {
-                const stashed = window.sessionStorage && window.sessionStorage.getItem("sx_launch_hypermap_files");
+                const stashed = window.sessionStorage && SexcapadesRuntime.Storage.session.get("sx_launch_hypermap_files");
                 if (stashed) {
-                    window.sessionStorage.removeItem("sx_launch_hypermap_files");
+                    SexcapadesRuntime.Storage.session.remove("sx_launch_hypermap_files");
                     const items = JSON.parse(stashed);
                     Array.isArray(items) && items.forEach(item => {
                         item && "string" == typeof item.text && sxImportLaunchFile(item.name || "profile.hypermap", item.text);

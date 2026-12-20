@@ -108,7 +108,7 @@
                             ev.preventDefault();
                             ev.stopPropagation();
                             sxOpenProfileDetails(sxActiveProfileId(), { mode: "about" });
-                            setTimeout(() => {
+                            SexcapadesRuntime.TimerManager.setTimeout(() => {
                                 document.getElementById("profileArchetypeBtn")?.click();
                                 document.getElementById("profileArchetypeSection")?.scrollIntoView({ behavior: "smooth", block: "start" });
                             }, 120);
@@ -634,7 +634,7 @@
                 run();
                 if (!armed) pillDone();
             };
-            if (armed && window.requestAnimationFrame) requestAnimationFrame(() => requestAnimationFrame(() => setTimeout(doClose, 0))); else doClose();
+            if (armed && window.requestAnimationFrame) requestAnimationFrame(() => requestAnimationFrame(() => SexcapadesRuntime.TimerManager.setTimeout(doClose, 0))); else doClose();
         }
         function sxCloseOutlinePayoff() {
             as = null, sxCloseModalDialog(e.byId("outlinePayoffDialog"));

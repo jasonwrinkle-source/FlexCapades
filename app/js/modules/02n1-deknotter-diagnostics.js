@@ -100,7 +100,7 @@ function clearBranchFit(dk, name) {
             });
         }
 function yieldNow() {
-            return new Promise(r => { let done = false; const fin = () => { if (!done) { done = true; r(); } }; requestAnimationFrame(() => requestAnimationFrame(fin)); setTimeout(fin, 60); });
+            return new Promise(r => { let done = false; const fin = () => { if (!done) { done = true; r(); } }; requestAnimationFrame(() => requestAnimationFrame(fin)); SexcapadesRuntime.TimerManager.setTimeout(fin, 60); });
         }
 function diagRound(v) {
             return null == v || !Number.isFinite(Number(v)) ? null : Math.round(100 * Number(v)) / 100;
@@ -205,7 +205,7 @@ async function focusThrowedActiveNode(name) {
                         window.SX.sxFocusBranch(name);
                     }
                 } finally {
-                    setTimeout(() => { window.SX.sxNoCameraAnim = false; }, 50);
+                    SexcapadesRuntime.TimerManager.setTimeout(() => { window.SX.sxNoCameraAnim = false; }, 50);
                 }
             } catch (_) { window.SX.sxErrLog("02n1-deknotter-diagnostics:210", _); }
         }
@@ -370,8 +370,8 @@ async function throwBracketFullPaint(stamp, name, dkPaintedNodeCentreFn, tax) {
                     let paintRes = null;
                     try { paintRes = sxRequestMapPaint({ animate: !1, forceRepaint: !0, __sxDiagFullPaint: !0 }); } catch (e) { window.SX.sxErrLog("layout-throwbracket-paint", e); } finally { scCtx = null, sgHoldBlitStart = !1; }
                     try {
-                        if (paintRes && "function" == typeof paintRes.then) await Promise.race([ paintRes, new Promise(r => setTimeout(r, 900)) ]);
-                        else if ("undefined" != typeof sxPaintPromise && sxPaintPromise && "function" == typeof sxPaintPromise.then) await Promise.race([ sxPaintPromise, new Promise(r => setTimeout(r, 900)) ]);
+                        if (paintRes && "function" == typeof paintRes.then) await Promise.race([ paintRes, new Promise(r => SexcapadesRuntime.TimerManager.setTimeout(r, 900)) ]);
+                        else if ("undefined" != typeof sxPaintPromise && sxPaintPromise && "function" == typeof sxPaintPromise.then) await Promise.race([ sxPaintPromise, new Promise(r => SexcapadesRuntime.TimerManager.setTimeout(r, 900)) ]);
                     } catch (e) { window.SX.sxErrLog("02n1-deknotter-diagnostics:375", e); }
                     try { blitSess && blitEndSession(); } catch (e) { window.SX.sxErrLog("layout-throwbracket-paint-blit-end", e); }
                 }
@@ -414,8 +414,8 @@ async function diagOnDemandPaint(stamp, paintOrdinal, phaseName, name, dkPainted
                     let paintRes = null;
                     try { paintRes = sxRequestMapPaint({ animate: !1, forceRepaint: !0, __sxDiagFullPaint: !0 }); } catch (e) { window.SX.sxErrLog("layout-ondemand-paint", e); } finally { scCtx = null, sgHoldBlitStart = !1; }
                     try {
-                        if (paintRes && "function" == typeof paintRes.then) await Promise.race([ paintRes, new Promise(r => setTimeout(r, 900)) ]);
-                        else if ("undefined" != typeof sxPaintPromise && sxPaintPromise && "function" == typeof sxPaintPromise.then) await Promise.race([ sxPaintPromise, new Promise(r => setTimeout(r, 900)) ]);
+                        if (paintRes && "function" == typeof paintRes.then) await Promise.race([ paintRes, new Promise(r => SexcapadesRuntime.TimerManager.setTimeout(r, 900)) ]);
+                        else if ("undefined" != typeof sxPaintPromise && sxPaintPromise && "function" == typeof sxPaintPromise.then) await Promise.race([ sxPaintPromise, new Promise(r => SexcapadesRuntime.TimerManager.setTimeout(r, 900)) ]);
                     } catch (e) { window.SX.sxErrLog("02n1-deknotter-diagnostics:419", e); }
                     try { blitSess && blitEndSession(); } catch (e) { window.SX.sxErrLog("layout-ondemand-paint-blit-end", e); }
                 }

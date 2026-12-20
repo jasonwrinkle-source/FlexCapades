@@ -53,9 +53,9 @@
   }
   var GW_DOM_LABELS = ["Not enjoying", "Mixed", "Enjoying", "Loving it"];
   var sxStore = (SexcapadesRuntime.Storage && SexcapadesRuntime.Storage.local) || {
-    get: function (k) { return window.localStorage.getItem(k); },
-    set: function (k, v) { window.localStorage.setItem(k, v); },
-    remove: function (k) { window.localStorage.removeItem(k); }
+    get: function (k) { return /* raw storage: fallback: Storage absent */ window.localStorage.getItem(k); },
+    set: function (k, v) { /* raw storage: fallback: Storage absent */ window.localStorage.setItem(k, v); },
+    remove: function (k) { /* raw storage: fallback: Storage absent */ window.localStorage.removeItem(k); }
   };
   var gwListenBtn = SexcapadesRuntime.DOM.byId("gwListenToggle"),
       gwListenStatus = SexcapadesRuntime.DOM.byId("gwListenStatus"),
@@ -220,7 +220,7 @@
         if (gwPendingCfgTimer) { try { SexcapadesRuntime.TimerManager.clear(gwPendingCfgTimer); } catch (e) { window.SX.sxErrLog("02-watch-link:138", e); } gwPendingCfgTimer = null; }
         if (typeof pendingHeat === "number" && isFinite(pendingHeat)) {
           gwCfgSetStatus("Setup confirmed by " + confirmedKey + ". Syncing heat in 1.5s…");
-          var delayTimer = (window.SexcapadesRuntime && SexcapadesRuntime.TimerManager && SexcapadesRuntime.TimerManager.setTimeout) ? SexcapadesRuntime.TimerManager.setTimeout : setTimeout;
+          var delayTimer = (window.SexcapadesRuntime && SexcapadesRuntime.TimerManager && SexcapadesRuntime.TimerManager.setTimeout) ? SexcapadesRuntime.TimerManager.setTimeout : /* raw timer: fallback: TimerManager absent */ setTimeout;
           delayTimer(function () {
             var heatPayload = "HEAT:" + confirmedKey + ":" + Math.max(-100, Math.min(100, Math.round(pendingHeat)));
             gwSendBoth(heatPayload).then(function (hres) {
@@ -405,7 +405,7 @@
       var url = URL.createObjectURL(blob);
       var a = document.createElement("a"); a.href = url; a.download = "scene-journal.txt";
       document.body.appendChild(a); a.click(); document.body.removeChild(a);
-      setTimeout(function () { URL.revokeObjectURL(url); }, 2000);
+      SexcapadesRuntime.TimerManager.setTimeout(function () { URL.revokeObjectURL(url); }, 2000);
     } catch (e) { window.SX.sxErrLog("gw-export", e); }
   });
   if (gwClearBtn) gwClearBtn.addEventListener("click", function () {
@@ -625,7 +625,7 @@
     ble.attempts++;
     var delay = Math.min(3000 * ble.attempts, 15000);
     bleSetStatus("Watch link: Bluetooth dropped — reconnecting in " + Math.round(delay / 1000) + "s (attempt " + ble.attempts + "). GGWave chirps carry the scene meanwhile.");
-    ble.timer = setTimeout(function () {
+    ble.timer = /* raw timer: must survive bfcache/pagehide — reconnect: BLE attach backoff */ setTimeout(function () {
       ble.timer = null;
       if (!ble.want || ble.on || !ble.device) return;
       bleAttach(ble.device).then(function (ok) { if (!ok) bleScheduleReconnect(); });
@@ -794,7 +794,7 @@
 
       /* Arm microphone listener after playback finishes (with a brief 50ms guard) */
       if (!gwAudio.on && (!ble.on || !ble.rxChar)) {
-        setTimeout(function () {
+        SexcapadesRuntime.TimerManager.setTimeout(function () {
           if (gwPendingCfgKey === key) gwStartListening(true);
         }, 50);
       }

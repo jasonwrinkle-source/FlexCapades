@@ -452,6 +452,11 @@ coreCtx.localStorage = {
     removeItem: (k) => { lsStore.delete(k); }
 };
 lsStore.set("sx_you_profile_id", "you-test");
+coreCtx.SexcapadesRuntime = { Storage: { local: {
+    get: (k) => coreCtx.localStorage.getItem(k),
+    set: (k, v) => coreCtx.localStorage.setItem(k, v),
+    remove: (k) => coreCtx.localStorage.removeItem(k)
+} } };
 coreCtx.window.FlexcapadesStore = {
     getProfile: (id) => (id === "you-test" ? { ratings: recordedRatings } : null),
     getActiveProfileId: () => "you-test",

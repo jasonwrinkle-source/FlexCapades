@@ -448,12 +448,12 @@
                 // repaint - ever supplied). Sessions of every other
                 // scoped apply are untouched: no exit is scheduled,
                 // exactly as shipped.
-                if (sess.autofitExit && !sess.exitTimer) sess.exitTimer = setTimeout(() => {
+                if (sess.autofitExit && !sess.exitTimer) sess.exitTimer = SexcapadesRuntime.TimerManager.setTimeout(() => {
                     sess.exitTimer = null, blitAutofitExit(sess);
                 }, 0);
                 return;
             }
-            sess.timer && clearTimeout(sess.timer), sess.timer = setTimeout(() => {
+            sess.timer && clearTimeout(sess.timer), sess.timer = SexcapadesRuntime.TimerManager.setTimeout(() => {
                 if (blitSess !== sess) return;
                 // Mode-toggle hardening: a timer armed under Settle
                 // must not run its guard settle after a flip to

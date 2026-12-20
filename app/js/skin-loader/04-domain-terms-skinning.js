@@ -233,7 +233,7 @@
   function mergeSavedDefaults(baseSettings) {
     var merged = JSON.parse(JSON.stringify(baseSettings));
     try {
-      var raw = window.localStorage ? window.localStorage.getItem("sexcapades-layout-savedDefaults") : "";
+      var raw = window.localStorage ? SexcapadesRuntime.Storage.local.get("sexcapades-layout-savedDefaults") : "";
       if (raw) {
         var parsed = JSON.parse(raw), saved = parsed && parsed.settings;
         if (saved && typeof saved === "object") {
@@ -327,7 +327,7 @@
   function sxArmSwitchPaint() {
     window.SX.SX_FORCE_UNRATED_TREE = true;
     var g = ++sxSwitchFlagGen;
-    setTimeout(function () { if (sxSwitchFlagGen === g) window.SX.SX_FORCE_UNRATED_TREE = false; }, 10000);
+    /* raw timer: must survive bfcache/pagehide — flag reset: forced unrated tree latch */ setTimeout(function () { if (sxSwitchFlagGen === g) window.SX.SX_FORCE_UNRATED_TREE = false; }, 10000);
   }
 
   function loadSkin(skinId, displayName) {
@@ -547,7 +547,7 @@
     var tries = 0;
     var done = false;
     var fallbackDone = false;
-    var timer = setInterval(function () {
+    var timer = /* raw timer: must survive bfcache/pagehide — boot poll: apply boot skin */ setInterval(function () {
       if (done) { clearInterval(timer); return; }
       tries += 1;
       if (tries >= 24300) { done = true; clearInterval(timer); return; }
@@ -585,7 +585,7 @@
     if (skinFromUrl()) return;
     if (!bootShouldOpenMenu(window.location.hostname)) return;
     var opened = false;
-    var timer = setInterval(function () {
+    var timer = /* raw timer: must survive bfcache/pagehide — boot poll: open skin menu */ setInterval(function () {
       if (opened) { clearInterval(timer); return; }
       var open = window.SX.SX_OPEN_SKIN_MENU;
       var engine = window.FlexcapadesEngine;
@@ -595,6 +595,6 @@
         try { open(); } catch (e) { /* menu stays closed */ window.SX.sxErrLog("04-domain-terms-skinning:529", e); }
       }
     }, 200);
-    setTimeout(function () { clearInterval(timer); }, 30000);
+    /* raw timer: must survive bfcache/pagehide — boot poll cap: clears boot interval */ setTimeout(function () { clearInterval(timer); }, 30000);
   })();
 })();

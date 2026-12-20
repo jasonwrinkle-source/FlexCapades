@@ -79,6 +79,14 @@ function makeCtx() {
         Event: class { constructor(type) { this.type = type; } }
     };
     ctx.window.localStorage = ctx.localStorage;
+    ctx.SexcapadesRuntime = {
+        Storage: { local: {
+            get: (k) => ctx.localStorage.getItem(k),
+            set: (k, v) => ctx.localStorage.setItem(k, v),
+            remove: (k) => ctx.localStorage.removeItem(k)
+        } },
+        TimerManager: { setTimeout: () => 0, setInterval: () => 0, clear: () => {} }
+    };
     vm.createContext(ctx);
     vm.runInContext(readFileSync("app/js/modules/05b3-map-talk.js", "utf8"), ctx);
     return { ctx, SX: ctx.window.SX, profiles, names, skinTags, sampleFlags, created, joined };

@@ -35,7 +35,7 @@ window.SX.sxInit(function () {
     note.textContent = text;
     note.hidden = false;
     if (noteTimer) clearTimeout(noteTimer);
-    noteTimer = setTimeout(function () {
+    noteTimer = SexcapadesRuntime.TimerManager.setTimeout(function () {
       note.hidden = true;
       noteTimer = null;
     }, 5000);
@@ -213,7 +213,7 @@ window.SX.sxInit(function () {
     if (brandClickTimer) clearTimeout(brandClickTimer);
     var clickX = ev.clientX, clickY = ev.clientY;
     var targetEl = hit;
-    brandClickTimer = setTimeout(function () {
+    brandClickTimer = SexcapadesRuntime.TimerManager.setTimeout(function () {
       brandClickTimer = null;
       if (menuOpen()) {
         closeMenu();

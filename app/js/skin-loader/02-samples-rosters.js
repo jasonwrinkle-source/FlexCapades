@@ -67,7 +67,7 @@
   }
   function readLocalSamplesStore() {
     try {
-      var raw = localStorage.getItem(LOCAL_SAMPLES_KEY);
+      var raw = SexcapadesRuntime.Storage.local.get(LOCAL_SAMPLES_KEY);
       if (!raw) return { v: 1, skins: {} };
       var parsed = JSON.parse(raw);
       if (!parsed || typeof parsed !== "object" || !parsed.skins || typeof parsed.skins !== "object") return { v: 1, skins: {} };
@@ -76,7 +76,7 @@
   }
   function writeLocalSamplesStore(store) {
     try {
-      localStorage.setItem(LOCAL_SAMPLES_KEY, JSON.stringify(store));
+      SexcapadesRuntime.Storage.local.set(LOCAL_SAMPLES_KEY, JSON.stringify(store));
       return true;
     } catch (e) { return false; }
   }
@@ -254,7 +254,7 @@
       el.style.display = "block";
       clearTimeout(rosterToast._t);
       if (!link || !link.href) {
-        rosterToast._t = setTimeout(function () { el.style.display = "none"; }, 7000);
+        rosterToast._t = SexcapadesRuntime.TimerManager.setTimeout(function () { el.style.display = "none"; }, 7000);
       }
     } catch (e) { /* a toast must never break the app */ window.SX.sxErrLog("02-samples-rosters:185", e); }
   }
@@ -421,7 +421,7 @@
       })();
       document.body.appendChild(a);
       a.click();
-      setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 400);
+      SexcapadesRuntime.TimerManager.setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 400);
       rosterToast("Roster pack downloaded — " + samples.length + " sample" + (samples.length === 1 ? "" : "s") + " for this map.");
     } catch (e) { rosterToast("Could not create the roster pack file."); }
   }

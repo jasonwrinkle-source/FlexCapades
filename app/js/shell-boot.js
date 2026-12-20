@@ -159,7 +159,7 @@ window.__sxProgressWidget=function(refs){
   }
   document.addEventListener("DOMContentLoaded",function(){
     armFailTimer();
-    if(!bootWatchdog)bootWatchdog=setInterval(sxBootWatchdogTick,1000);
+    if(!bootWatchdog)bootWatchdog=/* raw timer: must survive bfcache/pagehide — pre-runtime: shell-runtime not loaded yet; boot watchdog */ setInterval(sxBootWatchdogTick,1000);
   });
   var SX_BOOT_FILES={
     bootstrap:{patterns:[/\/data-bootstrap\.js(\?|#|$)/,/\/app-data\.embedded\.js(\?|#|$)/],stream:true},

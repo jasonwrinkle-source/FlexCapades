@@ -398,7 +398,7 @@
       if (typeof window.requestIdleCallback === "function") {
         window.requestIdleCallback(runCue, { timeout: 5000 });
       } else {
-        setTimeout(runCue, 1500);
+        SexcapadesRuntime.TimerManager.setTimeout(runCue, 1500);
       }
     };
     if (window.__sxFirstMapPaint) idle();

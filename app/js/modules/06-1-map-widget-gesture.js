@@ -50,7 +50,7 @@
                 if (sxSingleTapTimeout) {
                     try { window.clearTimeout(sxSingleTapTimeout); } catch (_) { window.SX.sxErrLog("06-1-map-widget-gesture:66", _); }
                 }
-                sxSingleTapTimeout = window.setTimeout(() => {
+                sxSingleTapTimeout = SexcapadesRuntime.TimerManager.setTimeout(() => {
                     to = !1;
                 }, 120);
                 if (n.longPressed) return;
@@ -138,7 +138,7 @@
                     sxPendingNodeTapTimer = null;
                 }
                 // Single tap navigates / selects and animates camera focus
-                sxPendingNodeTapTimer = window.setTimeout(() => {
+                sxPendingNodeTapTimer = SexcapadesRuntime.TimerManager.setTimeout(() => {
                     sxPendingNodeTapTimer = null;
                     if (sxLastDoubleTime && performance.now() - sxLastDoubleTime < 520) return;
                     if ("pointerup" !== e.type) return;

@@ -154,7 +154,7 @@
             if (!sxOutlineDescClickWillToggle(n)) { sxOutlineDescClickToggle(n, false); return; }
             e.preventDefault(), e.stopPropagation();
             const isClose = (Rs === n);
-            window.clearTimeout(sxOutlineClickTimer), sxOutlineClickTarget = n, sxOutlineClickTimer = window.setTimeout(() => {
+            window.clearTimeout(sxOutlineClickTimer), sxOutlineClickTarget = n, sxOutlineClickTimer = SexcapadesRuntime.TimerManager.setTimeout(() => {
                 sxOutlineClickTimer = 0, sxOutlineClickTarget = null, sxOutlineDescClickToggle(n, isClose);
             }, 280);
         }), Ro.addEventListener("dblclick", e => {
@@ -596,7 +596,7 @@
             // pass does not swap the description instantly.
             sxCancelTipSwitch();
             sxTipSwitchPending = el;
-            sxTipSwitchTimer = setTimeout(() => {
+            sxTipSwitchTimer = SexcapadesRuntime.TimerManager.setTimeout(() => {
                 sxTipSwitchTimer = 0;
                 var pending = sxTipSwitchPending;
                 sxTipSwitchPending = null;

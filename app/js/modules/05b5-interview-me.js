@@ -459,7 +459,7 @@
         });
         document.addEventListener("scroll", function () {
             if (__sxInterviewScrollTimer) clearTimeout(__sxInterviewScrollTimer);
-            __sxInterviewScrollTimer = setTimeout(sxInterviewMeSnapshotViewport, 250);
+            __sxInterviewScrollTimer = SexcapadesRuntime.TimerManager.setTimeout(sxInterviewMeSnapshotViewport, 250);
         }, true);
         var btn = byId("interviewMeButton");
         if (btn) {

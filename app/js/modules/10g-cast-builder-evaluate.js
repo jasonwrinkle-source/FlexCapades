@@ -276,12 +276,12 @@
         return {
             loadPreregistered: function () {
                 try {
-                    var o = JSON.parse(window.localStorage.getItem("sxPreregisteredGroup.v1") || "null");
+                    var o = JSON.parse(SexcapadesRuntime.Storage.local.get("sxPreregisteredGroup.v1") || "null");
                     return (o && o.entries) || [];
                 } catch (e) { return []; }
             },
             savePreregistered: function (entries) {
-                try { window.localStorage.setItem("sxPreregisteredGroup.v1",
+                try { SexcapadesRuntime.Storage.local.set("sxPreregisteredGroup.v1",
                     JSON.stringify({ version: 1, entries: entries })); } catch (e) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("10g-cast-builder-evaluate.js:285", e); }
                 return entries;
             },
@@ -387,14 +387,14 @@
             var api = breakoutApi();
             if (api && api.loadStagedGroupPlan) return api.loadStagedGroupPlan();
             try {
-                var raw = JSON.parse(window.localStorage.getItem("sxBreakoutGroupPlan.v1") || "null");
+                var raw = JSON.parse(SexcapadesRuntime.Storage.local.get("sxBreakoutGroupPlan.v1") || "null");
                 return { size: (raw && raw.size) || 5, groups: (raw && raw.groups) || [] };
             } catch (e) { return { size: 5, groups: [] }; }
         }
         function saveBreakoutPlan(plan) {
             var api = breakoutApi();
             if (api && api.saveStagedGroupPlan) return api.saveStagedGroupPlan(plan);
-            try { window.localStorage.setItem("sxBreakoutGroupPlan.v1", JSON.stringify(plan)); } catch (e) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("10g-cast-builder-evaluate.js:397", e); }
+            try { SexcapadesRuntime.Storage.local.set("sxBreakoutGroupPlan.v1", JSON.stringify(plan)); } catch (e) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("10g-cast-builder-evaluate.js:397", e); }
             return plan;
         }
         function renderBreakoutBuilder(displayProfiles) {
@@ -887,7 +887,7 @@
                     '#profileTabs [data-close-profile="' + closeProfile + '"]');
                 if (closeBtn) { closeBtn.click(); status("Profile closed out."); }
                 else status("That profile has no open tab to close.");
-                setTimeout(render, 300);
+                SexcapadesRuntime.TimerManager.setTimeout(render, 300);
                 return;
             }
             var action = t.getAttribute("data-group-action");
@@ -1326,7 +1326,7 @@
         // user interacted) and clears stale results on scope change;
         // refresh() is a no-op rebuild-wise when the signature holds.
         if (typeof setInterval === "function") {
-            setInterval(function () {
+            /* raw timer: must survive bfcache/pagehide — poll: roster refresh, no pageshow re-arm */ setInterval(function () {
                 refresh();
                 var gp = document.getElementById("groupBuilderPanel");
                 if (gp && gp.__sxRenderGroup &&
@@ -1438,7 +1438,7 @@
                         var cb = document.querySelector('#profileTabs [data-close-profile="' +
                             close.getAttribute("data-chip-close") + '"]');
                         if (cb) cb.click();
-                        setTimeout(renderProfileChips, 60);
+                        SexcapadesRuntime.TimerManager.setTimeout(renderProfileChips, 60);
                         return;
                     }
                     if (ev.target.closest && ev.target.closest("[data-chip-add]")) {
@@ -1457,14 +1457,14 @@
                             tab.dispatchEvent(new MouseEvent("click",
                                 { bubbles: true, ctrlKey: true, metaKey: !!ev.metaKey }));
                         } else if (tab) tab.click();
-                        setTimeout(renderProfileChips, 60);
+                        SexcapadesRuntime.TimerManager.setTimeout(renderProfileChips, 60);
                     }
                 });
                 strip.addEventListener("change", function (ev) {
                     var psel = ev.target.closest && ev.target.closest("[data-purpose-pulldown]");
                     if (psel) {
                         var skin = String(window.SX.SX_ACTIVE_SKIN || "sexcapades").toLowerCase();
-                        try { localStorage.setItem("sx-setter-purpose-" + skin, psel.value); } catch (_) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("10g-cast-builder-evaluate.js:1467", _); }
+                        try { SexcapadesRuntime.Storage.local.set("sx-setter-purpose-" + skin, psel.value); } catch (_) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("10g-cast-builder-evaluate.js:1467", _); }
                         var applyPurpose = function () {
                             if (typeof window.SX.sxSetSetterPurpose === "function")
                                 window.SX.sxSetSetterPurpose(psel.value);
@@ -1521,7 +1521,7 @@
                     var target = chip.getAttribute("data-chip-profile");
                     if (id && id !== target && typeof window.sxMoveProfileTab === "function") {
                         window.sxMoveProfileTab(id, target);
-                        setTimeout(renderProfileChips, 60);
+                        SexcapadesRuntime.TimerManager.setTimeout(renderProfileChips, 60);
                     }
                 });
                 strip.addEventListener("dblclick", function (ev) {
@@ -1532,15 +1532,15 @@
                     var tab = document.querySelector('#profileTabs button[data-view="' + pid + '"]');
                     if (tab) tab.click();
                     var edit = document.getElementById("editCenterProfile");
-                    if (edit) setTimeout(function () { edit.click(); }, 60);
-                    setTimeout(renderProfileChips, 120);
+                    if (edit) SexcapadesRuntime.TimerManager.setTimeout(function () { edit.click(); }, 60);
+                    SexcapadesRuntime.TimerManager.setTimeout(renderProfileChips, 120);
                 });
                 var pressTimer = null, pressChip = null;
                 strip.addEventListener("pointerdown", function (ev) {
                     var chip = ev.target.closest && ev.target.closest("[data-chip-profile]");
                     if (!chip || (ev.target.closest && ev.target.closest("[data-chip-close]"))) return;
                     pressChip = chip;
-                    pressTimer = setTimeout(function () {
+                    pressTimer = SexcapadesRuntime.TimerManager.setTimeout(function () {
                         /* Long-press = about, as double-clicking the
                            hypermap tab/portrait opens about. */
                         var pid = pressChip.getAttribute("data-chip-profile");
@@ -1573,7 +1573,7 @@
             })[String(window.SX.SX_ACTIVE_SKIN || "sexcapades").toLowerCase()] : null;
             var curPurpose = "";
             if (purposeOptions) {
-                try { curPurpose = localStorage.getItem("sx-setter-purpose-" +
+                try { curPurpose = SexcapadesRuntime.Storage.local.get("sx-setter-purpose-" +
                     String(window.SX.SX_ACTIVE_SKIN || "sexcapades").toLowerCase()) || ""; } catch (_) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("10g-cast-builder-evaluate.js:1565", _); }
                 if (!purposeOptions.some(function (o) { return o[0] === curPurpose; }))
                     curPurpose = purposeOptions[1][0];

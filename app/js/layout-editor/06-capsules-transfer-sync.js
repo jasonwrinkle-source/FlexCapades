@@ -1,6 +1,6 @@
     function settingsHash(){var c=collect(),parts=[(bundles[c.spacing]?"layout-spacing="+c.spacing:""),"layout-branchOrder="+(c.branchOrder||"landscape-antipodal"),"layout-propFan="+(c.propFan?1:0),"layout-subcatOrder="+(c.subcatOrder?1:0),"layout-staggerDensity="+(c.staggerDensity?1:0),"layout-stagger="+(c.stagger?1:0),"layout-expandAll="+(c.expandAll?1:0),"layout-collision="+c.collision,"layout-crossmin="+(c.crossmin?1:0),"layout-nudge="+(c.nudge?1:0),"layout-showRelations="+(c.showRelations?1:0),"layout-spokeLen="+c.spokeLen.toFixed(2),"layout-subLen="+c.subLen.toFixed(2),"layout-pad="+c.pad.toFixed(2),"layout-repulsion="+c.repulsion.toFixed(2),"layout-repulsionEnabled="+(c.repulsionEnabled===false?0:1),"layout-staticMap="+(c.staticMap?1:0),"layout-animations="+(c.animations?1:0),"layout-mapSliders="+(c.mapSliders?1:0),"layout-fontScale="+(Number(c.fontScale)||1).toFixed(2),"layout-centerRingScale="+(Number(c.centerRingScale)||1).toFixed(2),"layout-leafOvergrowth="+(Number(c.leafOvergrowth)||300),"layout-autoShrinkFactor="+(Number(c.autoShrinkFactor)||.76).toFixed(2),"layout-subcatCloudShrinkFactor="+(Number(c.subcatCloudShrinkFactor)||.76).toFixed(2)],overrides=c.branchOverrides||{};if(Object.keys(overrides).length){var packed=btoa(unescape(encodeURIComponent(JSON.stringify(overrides)))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/g,"");parts.push("layout-branches="+packed)}var extraGroups=[["layout-subcatOverrides",c.subcatOverrides],["layout-kinkOverrides",c.kinkOverrides],["layout-nodeOverrides",c.nodeOverrides],["layout-subcatAngleOffsets",c.subcatAngleOffsets],["layout-kinkAngleOffsets",c.kinkAngleOffsets],["layout-branchSpokeAutoShrink",c.branchSpokeAutoShrink],["layout-subcatSpokeAutoShrink",c.subcatSpokeAutoShrink]];extraGroups.forEach(function(pair){var obj=pair[1]||{};if(Object.keys(obj).length){parts.push(pair[0]+"="+btoa(unescape(encodeURIComponent(JSON.stringify(obj)))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/g,""))}});return "#"+parts.join("&")}
-    var layoutCopyStatusTimer=null;function showLayoutCopied(){var status=document.getElementById("layoutCopyStatus");if(!status)return;status.textContent="Link copied";if(layoutCopyStatusTimer)clearTimeout(layoutCopyStatusTimer);layoutCopyStatusTimer=setTimeout(function(){layoutCopyStatusTimer=null;status.textContent=""},2500)}
-    function showLayoutCopyFailed(){var status=document.getElementById("layoutCopyStatus");if(!status)return;status.textContent="Couldn't copy — use Export settings instead";if(layoutCopyStatusTimer)clearTimeout(layoutCopyStatusTimer);layoutCopyStatusTimer=setTimeout(function(){layoutCopyStatusTimer=null;status.textContent=""},4000)}
+    var layoutCopyStatusTimer=null;function showLayoutCopied(){var status=document.getElementById("layoutCopyStatus");if(!status)return;status.textContent="Link copied";if(layoutCopyStatusTimer)clearTimeout(layoutCopyStatusTimer);layoutCopyStatusTimer=SexcapadesRuntime.TimerManager.setTimeout(function(){layoutCopyStatusTimer=null;status.textContent=""},2500)}
+    function showLayoutCopyFailed(){var status=document.getElementById("layoutCopyStatus");if(!status)return;status.textContent="Couldn't copy — use Export settings instead";if(layoutCopyStatusTimer)clearTimeout(layoutCopyStatusTimer);layoutCopyStatusTimer=SexcapadesRuntime.TimerManager.setTimeout(function(){layoutCopyStatusTimer=null;status.textContent=""},4000)}
     // Copy layout settings (Group 4, G4-5): the copy must work in ANY
     // editor state, so building the link is guarded (a hashing error
     // reports instead of dying silently), the async clipboard API is
@@ -289,7 +289,7 @@
     function forallApply(mutator){var next=collect();mutator(next);syncNodeOverrides(next);apply(next);scheduleMetric()}
     function allSubcatNames(){var api=window.__SEXCAPADES_LAYOUT_API;return (api&&api.subcategories)?api.subcategories():[]}
     function allTopicIds(){var api=window.__SEXCAPADES_LAYOUT_API;return ((api&&api.topics)?api.topics():[]).map(function(t){return t.id})}
-    var layoutAllStatusTimer=null;function showAppliedAll(message){var status=document.querySelector(".layout-editor-status")||document.getElementById("layoutCopyStatus");if(!status)return;status.textContent=message;if(layoutAllStatusTimer)clearTimeout(layoutAllStatusTimer);layoutAllStatusTimer=setTimeout(function(){layoutAllStatusTimer=null;status.textContent=""},2500)}
+    var layoutAllStatusTimer=null;function showAppliedAll(message){var status=document.querySelector(".layout-editor-status")||document.getElementById("layoutCopyStatus");if(!status)return;status.textContent=message;if(layoutAllStatusTimer)clearTimeout(layoutAllStatusTimer);layoutAllStatusTimer=SexcapadesRuntime.TimerManager.setTimeout(function(){layoutAllStatusTimer=null;status.textContent=""},2500)}
     // Apply-to-all display truth (Group 4, G4-10): checking a For-All
     // box propagates the paired control's value to every group AND
     // the box stays ticked — the tick is the record that this value
@@ -341,7 +341,7 @@
       var url=URL.createObjectURL(blob),a=document.createElement("a");
       a.href=url;a.download="sexcapades-layout-settings-"+clickStamp+".json";
       document.body.appendChild(a);a.click();a.remove();
-      setTimeout(function(){URL.revokeObjectURL(url)},1500);
+      SexcapadesRuntime.TimerManager.setTimeout(function(){URL.revokeObjectURL(url)},1500);
     });
     // Load + Paste layout settings: the inbound half of Copy/Export.
     // Load reads a settings JSON file made by Export; Paste takes the
@@ -419,7 +419,7 @@
       return{ok:true};
     }
     var layoutImportStatusTimer=null;
-    function showLayoutImportStatus(message,ms){var status=document.getElementById("layoutCopyStatus");if(!status)return;status.textContent=message;if(layoutImportStatusTimer)clearTimeout(layoutImportStatusTimer);layoutImportStatusTimer=setTimeout(function(){layoutImportStatusTimer=null;status.textContent=""},ms||3500)}
+    function showLayoutImportStatus(message,ms){var status=document.getElementById("layoutCopyStatus");if(!status)return;status.textContent=message;if(layoutImportStatusTimer)clearTimeout(layoutImportStatusTimer);layoutImportStatusTimer=SexcapadesRuntime.TimerManager.setTimeout(function(){layoutImportStatusTimer=null;status.textContent=""},ms||3500)}
     var loadBtn=document.getElementById("layoutLoad"),loadFile=document.getElementById("layoutLoadFile");
     if(loadBtn&&loadFile){
       loadBtn.addEventListener("click",function(){loadFile.click()});
@@ -435,7 +435,7 @@
     var pasteBtn=document.getElementById("layoutPaste"),pasteDialog=document.getElementById("layoutPasteDialog"),pasteText=document.getElementById("layoutPasteText"),pasteError=document.getElementById("layoutPasteError");
     function leClosePaste(){if(!pasteDialog)return;if(typeof pasteDialog.close==="function"&&pasteDialog.open)pasteDialog.close();else pasteDialog.removeAttribute("open")}
     if(pasteBtn&&pasteDialog&&pasteText){
-      pasteBtn.addEventListener("click",function(){if(pasteError){pasteError.hidden=true;pasteError.textContent=""}if(typeof pasteDialog.showModal==="function"){if(!pasteDialog.open)pasteDialog.showModal()}else pasteDialog.setAttribute("open","");setTimeout(function(){pasteText.focus()},0)});
+      pasteBtn.addEventListener("click",function(){if(pasteError){pasteError.hidden=true;pasteError.textContent=""}if(typeof pasteDialog.showModal==="function"){if(!pasteDialog.open)pasteDialog.showModal()}else pasteDialog.setAttribute("open","");SexcapadesRuntime.TimerManager.setTimeout(function(){pasteText.focus()},0)});
       var pasteApplyBtn=document.getElementById("layoutPasteApply");
       if(pasteApplyBtn)pasteApplyBtn.addEventListener("click",function(){
         var r=leImportSettingsText(pasteText.value,"paste");
@@ -461,9 +461,9 @@
       // legacy branch-order key is aligned to the saved value so the
       // boot-time branch-order lookup cannot resurrect a different,
       // unsaved pick over the saved layout.
-      try{var payloadJson=JSON.stringify(payload);window.localStorage&&window.localStorage.setItem("sexcapades-layout-savedDefaults",payloadJson);window.localStorage&&window.localStorage.setItem("sexcapades-layout-branchOrder",(payload.settings&&payload.settings.branchOrder)||"landscape-antipodal");saved=!!(window.localStorage&&window.localStorage.getItem("sexcapades-layout-savedDefaults")===payloadJson)}catch (error) { __sxErrLog("layout-saved-defaults", error); }
+      try{var payloadJson=JSON.stringify(payload);window.localStorage&&SexcapadesRuntime.Storage.local.set("sexcapades-layout-savedDefaults",payloadJson);window.localStorage&&SexcapadesRuntime.Storage.local.set("sexcapades-layout-branchOrder",(payload.settings&&payload.settings.branchOrder)||"landscape-antipodal");saved=!!(window.localStorage&&SexcapadesRuntime.Storage.local.get("sexcapades-layout-savedDefaults")===payloadJson)}catch (error) { __sxErrLog("layout-saved-defaults", error); }
       var original=saveDefaultsBtn.textContent;saveDefaultsBtn.textContent=saved?"Saved!":"Couldn't save";
-      setTimeout(function(){saveDefaultsBtn.textContent=original},1600);
+      SexcapadesRuntime.TimerManager.setTimeout(function(){saveDefaultsBtn.textContent=original},1600);
     });
     sync();
     (function bootDisplayClasses() {
@@ -482,7 +482,7 @@
     // editor state. Geometry is NOT taken from the live key: it still
     // comes from the URL hash / saved defaults / shipped defaults
     // exactly as before (Group 4, G4-6 deliberate-save shape).
-    try{var liveRaw=window.localStorage&&window.localStorage.getItem("sexcapades-layout-liveSettings");if(liveRaw){var liveParsed=JSON.parse(liveRaw);if(liveParsed&&liveParsed.editor)applyEditorState(liveParsed.editor)}}catch (error) { __sxErrLog("layout-editor-handover", error); }
+    try{var liveRaw=window.localStorage&&SexcapadesRuntime.Storage.local.get("sexcapades-layout-liveSettings");if(liveRaw){var liveParsed=JSON.parse(liveRaw);if(liveParsed&&liveParsed.editor)applyEditorState(liveParsed.editor)}}catch (error) { __sxErrLog("layout-editor-handover", error); }
     window.addEventListener("resize",scheduleScores);
     window.__SEXCAPADES_LAYOUT_TEST={get:function(){return config()},set:function(next){apply(next||{});return config()},defaults:function(){document.getElementById("layoutReset").click();return config()},hash:settingsHash,importText:function(text){return leImportSettingsText(text,"test")},open:open,scores:updateScores,focusNode:focusEditorOn};
   }

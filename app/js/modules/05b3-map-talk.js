@@ -471,14 +471,14 @@
     function sxRatingYouProfileId() {
         try {
             if (typeof localStorage === "undefined") return null;
-            return localStorage.getItem(SX_RATING_YOU_KEY) || null;
+            return SexcapadesRuntime.Storage.local.get(SX_RATING_YOU_KEY) || null;
         } catch (e) { return null; }
     }
     function sxRatingYouProfileIdSet(id) {
         try {
             if (typeof localStorage === "undefined") return;
-            if (id) localStorage.setItem(SX_RATING_YOU_KEY, id);
-            else localStorage.removeItem(SX_RATING_YOU_KEY);
+            if (id) SexcapadesRuntime.Storage.local.set(SX_RATING_YOU_KEY, id);
+            else SexcapadesRuntime.Storage.local.remove(SX_RATING_YOU_KEY);
         } catch (e) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("05b3-map-talk.js:482", e); }
     }
 
@@ -2091,7 +2091,7 @@
         } catch (e) {
             try { location.hash = "#app/list"; } catch (e2) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("05b3-map-talk.js:2092", e2); }
         }
-        setTimeout(function () {
+        SexcapadesRuntime.TimerManager.setTimeout(function () {
             try {
                 var cb2 = document.getElementById("outlineShowOnDeck");
                 if (cb2) { cb2.checked = true; cb2.dispatchEvent(new Event("change", { bubbles: true })); }
