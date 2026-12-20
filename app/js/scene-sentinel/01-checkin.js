@@ -327,6 +327,17 @@ window.SX.sxInit(function () {
   var checkinToggle = SexcapadesRuntime.DOM.byId("safetyCheckinToggle"), checkinStatus = SexcapadesRuntime.DOM.byId("safetyCheckinStatus"),
       checkinDue = SexcapadesRuntime.DOM.byId("safetyCheckinDue"), checkinMissed = SexcapadesRuntime.DOM.byId("safetyCheckinMissed"),
       checkinInterval = SexcapadesRuntime.DOM.byId("safetyCheckinInterval");
+  /* Due/missed check-ins live in the closed Check-in drawer now
+     (Jason, 2026-12-20): light its handle so the alert is visible
+     without opening anything. Post-scene follow-up due counts too. */
+  function renderCheckinDrawerAttention() {
+    var h = SexcapadesRuntime.DOM.byId("safetyCheckinDrawerHandle"); if (!h) return;
+    var ci = state.checkin, postDue = !!(state.post.dueAt && state.post.dueAt <= nowMs());
+    var attn = ci.phase === "due" || ci.phase === "missed" || postDue;
+    h.classList.toggle("is-attention", attn);
+    if (attn) h.setAttribute("data-attention", ci.phase === "missed" ? "missed" : "due");
+    else h.removeAttribute("data-attention");
+  }
   function renderCheckin() {
     var ci = state.checkin, n = nowMs();
     if (checkinInterval && document.activeElement !== checkinInterval) checkinInterval.value = String(ci.intervalMin);
@@ -352,6 +363,7 @@ window.SX.sxInit(function () {
       if (checkinDue) checkinDue.hidden = true;
       if (checkinMissed) checkinMissed.hidden = true;
     }
+    renderCheckinDrawerAttention();
   }
   function startCheckins() {
     state.checkin.phase = "running";
@@ -394,6 +406,7 @@ window.SX.sxInit(function () {
       if (!postPromptOpen && postMoods) postMoods.hidden = true;
     }
     renderPostLog();
+    renderCheckinDrawerAttention();
   }
   function renderPostLog() {
     if (!postLogEl) return;

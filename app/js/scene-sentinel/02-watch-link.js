@@ -66,9 +66,10 @@
       gwMetricH = SexcapadesRuntime.DOM.byId("gwMetricH"), gwMetricHTime = SexcapadesRuntime.DOM.byId("gwMetricHTime"),
       gwMetricN = SexcapadesRuntime.DOM.byId("gwMetricN"), gwMetricNTime = SexcapadesRuntime.DOM.byId("gwMetricNTime"),
       gwAftercareList = SexcapadesRuntime.DOM.byId("gwAftercareList"), gwJournalEmpty = SexcapadesRuntime.DOM.byId("gwJournalEmpty");
-  /* Left slide drawers (Jason, 2026-12-19): GibberWear listener,
-     and play-by-play + scene guide combined in their own drawer
-     with its tab next to GibberWear's. Container only — every
+  /* Left slide drawers (Jason, 2026-12-19/20): GibberWear listener,
+     play-by-play + scene guide, and check-in (pre-scene checklist,
+     check-in timer, post-scene check-in — before/during/after).
+     Container only — every
      control, ID and wire inside is unchanged. Closed = off-canvas
      left, no layout space, slim edge handle. Open = overlay from
      the left; room/widget never reflows. Opening one closes the
@@ -128,6 +129,9 @@
   sxWireLeftDrawer("gwGuideDrawerHandle", "gwGuideDrawerPanel",
     "gwGuideDrawerBackdrop", "gwGuideDrawerClose",
     "play-by-play and scene guide");
+  sxWireLeftDrawer("safetyCheckinDrawerHandle", "safetyCheckinDrawerPanel",
+    "safetyCheckinDrawerBackdrop", "safetyCheckinDrawerClose",
+    "check-in — before, during, and after");
   var gwPromptEntryId = null;
   function fmtCT(ts) {
     try { return new Date(ts).toLocaleString("en-US", { timeZone: "America/Chicago", month: "short", day: "numeric", hour: "numeric", minute: "2-digit", second: "2-digit" }) + " CT"; }

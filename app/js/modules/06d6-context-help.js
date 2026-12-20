@@ -27,6 +27,7 @@
             var REGIONS = [
                 ["[data-room-join-qr-top]", "view-sentinel-qr"],
                 ["#gwGuideDrawerHandle, #gwGuideDrawerPanel", "view-sentinel-guide-drawer"],
+                ["#safetyCheckinDrawerHandle, #safetyCheckinDrawerPanel", "view-sentinel-checkin-drawer"],
                 ["#gwDrawerHandle, #gwDrawerPanel", "view-sentinel-gibberwear"],
                 ["[data-room-mcp], [data-room-mcp-copy], [data-room-mcp-stop]",
                     "view-sentinel-connect-ai"],

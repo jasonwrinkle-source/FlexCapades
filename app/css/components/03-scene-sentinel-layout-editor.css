@@ -481,6 +481,19 @@ body.sx-room-guest-focus #sxSentinelRoom{grid-column:1/-1}
 #safetyDialog .guide-drawer .safety-card{grid-column:auto;margin:0}
 #safetyDialog .guide-drawer .gw-dom-grid{grid-template-columns:1fr}
 @media (prefers-reduced-motion:reduce){#safetyDialog .guide-drawer{transition:none}}
+/* Check-in drawer (Jason, 2026-12-20): pre-scene checklist, check-in
+   timer, post-scene check-in collected in time order in their own
+   left drawer below Guide. Sex-only: handle/backdrop/panel carry
+   data-sx-sex-only and vanish on vanilla skins. A due or missed
+   check-in lights the handle so the alert cannot hide in a closed
+   drawer. */
+.checkin-drawer-handle{top:calc(46% + 264px);min-height:104px}
+.checkin-drawer-handle[hidden],#safetyDialog .checkin-drawer[hidden],#safetyCheckinDrawerBackdrop[hidden]{display:none}
+.checkin-drawer-handle.is-attention{color:var(--ink);border-color:var(--focus);background:color-mix(in srgb,var(--focus) 28%,var(--panel));animation:checkinDrawerPulse 1.2s ease-in-out infinite}
+@keyframes checkinDrawerPulse{50%{background:color-mix(in srgb,var(--focus) 48%,var(--panel))}}
+#safetyDialog .checkin-drawer{width:min(520px,94vw);display:grid;gap:8px}
+#safetyDialog .checkin-drawer .safety-card{grid-column:auto;margin:0}
+@media (prefers-reduced-motion:reduce){#safetyDialog .checkin-drawer{transition:none}.checkin-drawer-handle.is-attention{animation:none}}
 
 /* One scan-to-join QR, top-right of the Sentinel room heading
    (Jason, 2026-12-19: at least four times as large — there is a

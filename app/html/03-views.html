@@ -180,6 +180,76 @@
 </section>
 </section>
 </div>
+<div class="gw-drawer-wrap checkin-drawer-wrap">
+<button type="button" class="gw-drawer-handle checkin-drawer-handle" id="safetyCheckinDrawerHandle" aria-expanded="false" aria-controls="safetyCheckinDrawerPanel" aria-label="Open check-in — before, during, and after" title="Check-in — before, during, and after" data-ui-tooltip="Check-in — before, during, and after" data-sx-sex-only><span>Check-in</span></button>
+<div class="gw-drawer-backdrop" id="safetyCheckinDrawerBackdrop" hidden data-sx-sex-only></div>
+<section aria-labelledby="safetyCheckinDrawerTitle" class="safety-card gw-drawer checkin-drawer" id="safetyCheckinDrawerPanel" aria-hidden="true" inert data-sx-sex-only>
+<div class="gw-drawer-head"><h3 id="safetyCheckinDrawerTitle">Check-in — before, during, after</h3><button type="button" class="gw-drawer-close" id="safetyCheckinDrawerClose" aria-label="Close check-in" title="Close the check-in drawer." data-ui-tooltip="Close the check-in drawer.">×</button></div>
+<section aria-labelledby="safetyPreTitle" class="safety-card" data-sx-sex-only>
+<h3 id="safetyPreTitle" title="Confirm all three before the scene starts." data-ui-tooltip="Confirm all three before the scene starts.">Pre-scene checklist</h3>
+<div class="safety-pre-list">
+<label class="safety-pre-item"><input id="safetyPreLimitsCheck" type="checkbox"/><span class="safety-pre-label">Hard limits reviewed</span><input autocomplete="off" name="capades-safety-pre-limits-text" class="safety-pre-text" id="safetyPreLimitsText" placeholder="Limits to state out loud" type="text"/></label>
+<label class="safety-pre-item"><input id="safetyPreWordsCheck" type="checkbox"/><span class="safety-pre-label">Safe words agreed</span><input autocomplete="off" name="capades-safety-pre-words-text" class="safety-pre-text" id="safetyPreWordsText" placeholder="e.g. Yellow = slow down, Red = stop" type="text"/></label>
+<label class="safety-pre-item"><input id="safetyPreCareCheck" type="checkbox"/><span class="safety-pre-label">Aftercare plan set</span><input autocomplete="off" name="capades-safety-pre-care-text" class="safety-pre-text" id="safetyPreCareText" placeholder="e.g. Water, blanket, quiet time" type="text"/></label>
+</div>
+<p class="safety-ready" data-ready="false" id="safetyPreReady">Not ready yet — confirm all three before the scene starts.</p>
+</section>
+<section aria-labelledby="safetyCheckinTitle" class="safety-card" data-sx-sex-only>
+<h3 id="safetyCheckinTitle" title="Your phone buzzes at each interval. Confirm you are OK; a missed check-in escalates to your emergency contacts. Enable notifications so alerts reach you with the phone locked." data-ui-tooltip="Buzzes each interval; missed check-in escalates to emergency contacts.">Check-in timer</h3>
+<p class="safety-hint" id="safetyNotifHint"><button class="action-btn" id="safetyNotifEnable" type="button" title="Enable notifications so check-in alerts reach you even with the phone locked." data-ui-tooltip="Alerts reach you even with the phone locked.">Enable alerts</button></p>
+<div class="safety-row">
+<label class="safety-field"><span>Every</span>
+<select id="safetyCheckinInterval" title="Choose an option." data-ui-tooltip="Choose an option.">
+<option value="5">5 minutes</option>
+<option value="10">10 minutes</option>
+<option selected="" value="15">15 minutes</option>
+<option value="20">20 minutes</option>
+<option value="30">30 minutes</option>
+<option value="45">45 minutes</option>
+<option value="60">60 minutes</option>
+</select></label>
+<button class="action-btn primary" id="safetyCheckinToggle" type="button" title="Start scheduled check-ins." data-ui-tooltip="Start scheduled check-ins.">Start check-ins</button>
+</div>
+<p class="safety-status" id="safetyCheckinStatus">Check-ins are off.</p>
+<div class="safety-due" hidden="" id="safetyCheckinDue">
+<strong>Check-in time — are you OK?</strong>
+<button class="action-btn primary" id="safetyCheckinOk" type="button" title="Answer the check-in: you are OK." data-ui-tooltip="Answer the check-in: you are OK.">I'm OK</button>
+</div>
+<div class="safety-missed" hidden="" id="safetyCheckinMissed">
+<strong>Check-in missed.</strong> <span id="safetyCheckinMissedText">Alert your emergency contact:</span>
+<div class="safety-alert-actions" id="safetyAlertActions"></div>
+<button class="action-btn" id="safetyCheckinAck" type="button" title="Answer OK and resume scheduled check-ins." data-ui-tooltip="Answer OK and resume scheduled check-ins.">I'm OK — resume check-ins</button>
+</div>
+</section>
+<section aria-labelledby="safetyPostTitle" class="safety-card" data-sx-sex-only>
+<h3 id="safetyPostTitle" title="Schedule a follow-up for after the scene, then record how you are feeling when it comes due — or check in right now." data-ui-tooltip="Schedule a follow-up, or check in right now.">Post-scene check-in</h3>
+<div class="safety-row">
+<label class="safety-field"><span>Follow up in</span>
+<select id="safetyPostDelay" title="Choose an option." data-ui-tooltip="Choose an option.">
+<option value="30">30 minutes</option>
+<option selected="" value="120">2 hours</option>
+<option value="1440">24 hours</option>
+</select></label>
+<button class="action-btn" id="safetyPostSchedule" type="button" title="Schedule a follow-up check-in." data-ui-tooltip="Schedule a follow-up check-in.">Schedule follow-up</button>
+<button class="action-btn" id="safetyPostNow" type="button" title="Run a check-in now." data-ui-tooltip="Run a check-in now.">Check in now</button>
+</div>
+<p class="safety-status" id="safetyPostStatus">No follow-up scheduled.</p>
+<div class="safety-moods" hidden="" id="safetyPostMoods">
+<strong id="safetyPostMoodPrompt">How are you feeling?</strong>
+<div class="safety-mood-row">
+<button class="action-btn safety-mood-btn" data-mood="Great" type="button" title="Record a great check-in." data-ui-tooltip="Record a great check-in.">Great</button>
+<button class="action-btn safety-mood-btn" data-mood="Good" type="button" title="Record a good check-in." data-ui-tooltip="Record a good check-in.">Good</button>
+<button class="action-btn safety-mood-btn" data-mood="Okay" type="button" title="Record an okay check-in." data-ui-tooltip="Record an okay check-in.">Okay</button>
+<button class="action-btn safety-mood-btn" data-mood="Tender" type="button" title="Record that things feel tender." data-ui-tooltip="Record that things feel tender.">Tender</button>
+<button class="action-btn safety-mood-btn" data-mood="Rough" type="button" title="Record that things feel rough." data-ui-tooltip="Record that things feel rough.">Rough</button>
+</div>
+</div>
+<h4 class="safety-log-title">Past check-ins</h4>
+<ul class="safety-log" id="safetyPostLog"></ul>
+<p class="safety-empty" id="safetyPostEmpty">No post-scene check-ins recorded yet.</p>
+</section>
+</section>
+</div>
 <section aria-labelledby="stewardRoomTitle" class="safety-card" id="stewardRoom">
 <h3 id="stewardRoomTitle" title="Facilitation and response form for a timed plan. The response form appears when a plan is made in Setter or queued here." data-ui-tooltip="Response form appears with a timed Setter/Sentinel plan.">Room — facilitation &amp; response form</h3>
 <p id="stewardRoomDisclosure"></p>
@@ -239,69 +309,6 @@
 <button type="button" class="action-btn" id="stewardRoomClose" title="Close the room and keep the saved conversation." data-ui-tooltip="Close the room and keep the saved conversation.">Close room, keep saved conversation</button>
 <button type="button" class="action-btn" id="stewardRoomStop" title="Stop and end the room session." data-ui-tooltip="Stop and end the room session.">Stop / end room</button>
 </details>
-</section>
-<section aria-labelledby="safetyCheckinTitle" class="safety-card" data-sx-sex-only>
-<h3 id="safetyCheckinTitle" title="Your phone buzzes at each interval. Confirm you are OK; a missed check-in escalates to your emergency contacts. Enable notifications so alerts reach you with the phone locked." data-ui-tooltip="Buzzes each interval; missed check-in escalates to emergency contacts.">Check-in timer</h3>
-<p class="safety-hint" id="safetyNotifHint"><button class="action-btn" id="safetyNotifEnable" type="button" title="Enable notifications so check-in alerts reach you even with the phone locked." data-ui-tooltip="Alerts reach you even with the phone locked.">Enable alerts</button></p>
-<div class="safety-row">
-<label class="safety-field"><span>Every</span>
-<select id="safetyCheckinInterval" title="Choose an option." data-ui-tooltip="Choose an option.">
-<option value="5">5 minutes</option>
-<option value="10">10 minutes</option>
-<option selected="" value="15">15 minutes</option>
-<option value="20">20 minutes</option>
-<option value="30">30 minutes</option>
-<option value="45">45 minutes</option>
-<option value="60">60 minutes</option>
-</select></label>
-<button class="action-btn primary" id="safetyCheckinToggle" type="button" title="Start scheduled check-ins." data-ui-tooltip="Start scheduled check-ins.">Start check-ins</button>
-</div>
-<p class="safety-status" id="safetyCheckinStatus">Check-ins are off.</p>
-<div class="safety-due" hidden="" id="safetyCheckinDue">
-<strong>Check-in time — are you OK?</strong>
-<button class="action-btn primary" id="safetyCheckinOk" type="button" title="Answer the check-in: you are OK." data-ui-tooltip="Answer the check-in: you are OK.">I'm OK</button>
-</div>
-<div class="safety-missed" hidden="" id="safetyCheckinMissed">
-<strong>Check-in missed.</strong> <span id="safetyCheckinMissedText">Alert your emergency contact:</span>
-<div class="safety-alert-actions" id="safetyAlertActions"></div>
-<button class="action-btn" id="safetyCheckinAck" type="button" title="Answer OK and resume scheduled check-ins." data-ui-tooltip="Answer OK and resume scheduled check-ins.">I'm OK — resume check-ins</button>
-</div>
-</section>
-<section aria-labelledby="safetyPreTitle" class="safety-card" data-sx-sex-only>
-<h3 id="safetyPreTitle" title="Confirm all three before the scene starts." data-ui-tooltip="Confirm all three before the scene starts.">Pre-scene checklist</h3>
-<div class="safety-pre-list">
-<label class="safety-pre-item"><input id="safetyPreLimitsCheck" type="checkbox"/><span class="safety-pre-label">Hard limits reviewed</span><input autocomplete="off" name="capades-safety-pre-limits-text" class="safety-pre-text" id="safetyPreLimitsText" placeholder="Limits to state out loud" type="text"/></label>
-<label class="safety-pre-item"><input id="safetyPreWordsCheck" type="checkbox"/><span class="safety-pre-label">Safe words agreed</span><input autocomplete="off" name="capades-safety-pre-words-text" class="safety-pre-text" id="safetyPreWordsText" placeholder="e.g. Yellow = slow down, Red = stop" type="text"/></label>
-<label class="safety-pre-item"><input id="safetyPreCareCheck" type="checkbox"/><span class="safety-pre-label">Aftercare plan set</span><input autocomplete="off" name="capades-safety-pre-care-text" class="safety-pre-text" id="safetyPreCareText" placeholder="e.g. Water, blanket, quiet time" type="text"/></label>
-</div>
-<p class="safety-ready" data-ready="false" id="safetyPreReady">Not ready yet — confirm all three before the scene starts.</p>
-</section>
-<section aria-labelledby="safetyPostTitle" class="safety-card" data-sx-sex-only>
-<h3 id="safetyPostTitle" title="Schedule a follow-up for after the scene, then record how you are feeling when it comes due — or check in right now." data-ui-tooltip="Schedule a follow-up, or check in right now.">Post-scene check-in</h3>
-<div class="safety-row">
-<label class="safety-field"><span>Follow up in</span>
-<select id="safetyPostDelay" title="Choose an option." data-ui-tooltip="Choose an option.">
-<option value="30">30 minutes</option>
-<option selected="" value="120">2 hours</option>
-<option value="1440">24 hours</option>
-</select></label>
-<button class="action-btn" id="safetyPostSchedule" type="button" title="Schedule a follow-up check-in." data-ui-tooltip="Schedule a follow-up check-in.">Schedule follow-up</button>
-<button class="action-btn" id="safetyPostNow" type="button" title="Run a check-in now." data-ui-tooltip="Run a check-in now.">Check in now</button>
-</div>
-<p class="safety-status" id="safetyPostStatus">No follow-up scheduled.</p>
-<div class="safety-moods" hidden="" id="safetyPostMoods">
-<strong id="safetyPostMoodPrompt">How are you feeling?</strong>
-<div class="safety-mood-row">
-<button class="action-btn safety-mood-btn" data-mood="Great" type="button" title="Record a great check-in." data-ui-tooltip="Record a great check-in.">Great</button>
-<button class="action-btn safety-mood-btn" data-mood="Good" type="button" title="Record a good check-in." data-ui-tooltip="Record a good check-in.">Good</button>
-<button class="action-btn safety-mood-btn" data-mood="Okay" type="button" title="Record an okay check-in." data-ui-tooltip="Record an okay check-in.">Okay</button>
-<button class="action-btn safety-mood-btn" data-mood="Tender" type="button" title="Record that things feel tender." data-ui-tooltip="Record that things feel tender.">Tender</button>
-<button class="action-btn safety-mood-btn" data-mood="Rough" type="button" title="Record that things feel rough." data-ui-tooltip="Record that things feel rough.">Rough</button>
-</div>
-</div>
-<h4 class="safety-log-title">Past check-ins</h4>
-<ul class="safety-log" id="safetyPostLog"></ul>
-<p class="safety-empty" id="safetyPostEmpty">No post-scene check-ins recorded yet.</p>
 </section>
 <details class="sentinel-disclosure" data-sentinel-hide="journal"><summary>Scene journal &amp; aftercare</summary>
 <section aria-labelledby="gwJournalTitle" class="safety-card">

@@ -356,8 +356,8 @@ assert.ok(!VIEWS.includes('data-pipeline-room-action'), "pipeline open-agenda bu
 assert.match(VIEWS, /id="setterOpenStewardRoom"[^>]*>Open facilitation</,
     "Setter door is facilitation, not a second Start room");
 
-assert.equal((VIEWS.match(/data-sx-sex-only/g) || []).length, 4,
-    "contacts/check-in timer/pre/post-scene are Sex-only");
+assert.equal((VIEWS.match(/data-sx-sex-only/g) || []).length, 7,
+    "contacts/check-in timer/pre/post-scene + check-in drawer handle/backdrop/panel are Sex-only");
 
 // BYOK autofill (Jason, 2026-12-18): Chrome paired unnamed search
 // (username-like) with password key and filled search with the key,
