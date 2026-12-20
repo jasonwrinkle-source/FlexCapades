@@ -40,6 +40,8 @@
                 ["#sceneScoutDialog [data-cast], #sceneScoutDialog .cast-builder",
                     "view-stager-casting"],
                 ["#sceneScoutDialog", "view-stager"],
+                ["#negotiationDialog #operationStanceSetsDetails",
+                    "view-setter-operation-stance-sets"],
                 ["#negotiationDialog #setterDocumentsDetails",
                     "view-setter-documents"],
                 ["#negotiationDialog #setterSetupDetails",

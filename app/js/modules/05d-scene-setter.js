@@ -511,7 +511,7 @@
             return {
                 cross: "OPERATION — COMMUNION (⋈): Build this plan around the connection between the participants: where their positions mesh, what each brings that complements the other, and the shared ground they already stand on. Differences are context, not the subject; name them only where they bear on the connection.",
                 straight: "OPERATION — COMMON GROUND (⊙): Build this plan as a search for agreement. Sequence it from the most-shared ground toward the least: surface candidate agreements early, test each one explicitly (do we actually agree on this?), and park every divergence in a named 'not this conversation' list instead of arguing it. The plan succeeds if it ends with agreements the participants have actually found and confirmed. Do not manufacture consensus where none is recorded; if the shared ground is thin, the plan says so and works with what is there.",
-                minus: "OPERATION — INDABA (⊖): Build this guide around the differences: the discuss-first clashes and the places where the participants' positions pull apart. Give each side its strongest form, schedule the hard conversations explicitly with check-ins around them, and treat agreement as something discovered through the differences, not assumed before them. Every binding limit still binds, exactly as recorded.",
+                minus: "OPERATION — CIRCLE MINUS (⊖): Build this guide around the differences: the discuss-first clashes and the places where the participants' positions pull apart. Give each side its strongest form, schedule the hard conversations explicitly with check-ins around them, and treat agreement as something discovered through the differences, not assumed before them. Every binding limit still binds, exactly as recorded.",
                 full_arc: "OPERATION — FULL ARC (⋈⊙⊖): Build this plan as a journey in three movements, in order: (1) connection — where the participants mesh and what they share; (2) common ground — the agreements they can confirm together; (3) differences — the divergences, each in its strongest form. Close by returning to what the journey established: what is agreed, what remains open, and what happens next. Keep the movements distinct and in sequence."
             }[op] || "";
         }
@@ -545,7 +545,12 @@
         }
         function playGuidePromptText() {
             const t = e.byId("negotiationPanel"), x = [ setterPhaseSection(), setterDetailsSection() ].filter(Boolean).join("\n"), ids = setterParticipantIds(), framing = sxSetterOperationFraming(ids);
-            return (t?.dataset.copy || "") + (x ? "\n" + x : "") + (framing ? "\n\n" + framing : "") + "\n\n" + sxSetterPlanFormat(ids, "guide");
+            // The canonical operation set rides the session plan
+            // prompt on play skins too (moderation skins carry it
+            // inside the composed plan itself, so it is not added
+            // twice there).
+            const opBlock = sxSetterIsModeration() ? "" : sxOperationPromptBlock(ids, sxSetterOperation(ids));
+            return (t?.dataset.copy || "") + (x ? "\n" + x : "") + (framing ? "\n\n" + framing : "") + (opBlock ? "\n\n" + opBlock : "") + "\n\n" + sxSetterPlanFormat(ids, "guide");
         }
         window.SX.sxPlayGuidePromptText = playGuidePromptText;
         window.SX.sxSetterEncounterPlan = function() {
@@ -599,6 +604,8 @@
             }
             const opFraming = sxSetterOperationFraming(ids);
             if (opFraming) parts.push("", opFraming);
+            const opBlock = sxOperationPromptBlock(ids, sxSetterOperation(ids));
+            if (opBlock) parts.push("", opBlock);
             // Live rating-widget surfacing (2026-12-12, owner
             // order): discussion plans — moderation and negotiation
             // discussion alike — surface each topic's rating widget
@@ -768,6 +775,179 @@
             lines.push("", "GROUND RULES", ...(rules.length ? rules.map(r => `- ${r}`) : [ "- " + window.SX.sxSteelmanGroundRuleText() ]));
             return lines.join(" ");
         }
+
+        // Operation stance sets (Jason, 2026-12-20): each
+        // operation's computed set surfaced alongside the session
+        // plan, and the same canonical set fed to the prompts, so
+        // the two performances of an operation are synced to one
+        // computed source and cannot drift. These are NOT
+        // documents in Jason's definition: they are prompts in
+        // themselves — stances you can talk to an AI with outside
+        // prose form. A further prompt addendum (below) is what
+        // turns a stance set into prose: the creed in prose, the
+        // statement of differences in prose. The stance set
+        // states; Scribe dramatizes. Stance sets state POSITIONS
+        // ONLY, never reasons: reasons are Scribe's material, and
+        // a shared position may hide different reasons (Circle
+        // Minus work inside Common ground).
+        // Deterministic, computed from recorded ratings, no AI:
+        // same input, same stance set. Full arc is the three sets in
+        // sequence, not a fourth computed set. The sets come from
+        // the same encounter engine the prompts already use, with
+        // the session Heat/Veil settings; fantasy-only topics and
+        // topics that do not pass a participant's Veil stay out,
+        // exactly as in the encounter plan. Rating sharing is
+        // untouched: these are local stance sets the person copies
+        // or downloads themselves, like the Agreements.
+        const SX_OPERATION_STANCE_SETS = {
+            cross: {
+                glyph: "⋈", operation: "Communion",
+                title: "What weaves together",
+                slug: "communion-what-weaves-together",
+                intro: "The mutuals and complementary fits: where these positions mesh, and what each brings that completes the other.",
+                empty: "No mutual or complementary fit is recorded."
+            },
+            straight: {
+                glyph: "⊙", operation: "Common ground",
+                title: "Common creed",
+                slug: "common-ground-common-creed",
+                intro: "The overlap, stated plainly: we hold these things. Nothing one-sided is included. A shared position may still hide different reasons; finding those is Circle Minus work.",
+                empty: "No shared established stance is recorded."
+            },
+            minus: {
+                glyph: "⊖", operation: "Circle Minus",
+                title: "Statement of differences",
+                slug: "circle-minus-statement-of-differences",
+                intro: "Where these positions genuinely part, each side stated as recorded, in its strongest form. An honest impasse is a valid result.",
+                empty: "No genuine parting is recorded."
+            },
+            full_arc: {
+                glyph: "⋈⊙⊖", operation: "Full arc",
+                title: "Full arc",
+                slug: "full-arc",
+                intro: "The three operation stance sets in sequence: what weaves together, then the common creed, then the statement of differences.",
+                empty: ""
+            }
+        };
+        const SX_OPERATION_ORDER = [ "cross", "straight", "minus" ];
+        function sxOperationPositionLine(ids, names, item) {
+            const stances = ids.map((id, i) => {
+                let prose = "";
+                try {
+                    prose = sxRatingProseText(sxDecodeTopicStance(item.id, id), item.id);
+                } catch (_) {
+                    if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("05d-scene-setter.js:operation-positions", _);
+                }
+                return prose ? `${names[i]}: ${prose}` : "";
+            }).filter(Boolean);
+            const score = null != item.score ? ` (${Math.round(item.score)}%)` : "";
+            return `- ${item.label}${stances.length ? " — " + stances.join(" · ") : ""}${score}`;
+        }
+        // The one canonical computation. Every stance set, prose
+        // addendum and operation prompt block renders from this.
+        function sxOperationSets(ids) {
+            ids = [ ...new Set((ids || []).filter(id => vt[id])) ];
+            if (ids.length < 2) return null;
+            const settings = Object.fromEntries(ids.map(id => [ id, { heat: sxHeatFor(id), veil: sxVeilFor(id) } ]));
+            const names = sxCollisionAwareNames(ids);
+            const sets = {};
+            SX_OPERATION_ORDER.forEach(op => {
+                const raw = sxEncounterMatchData(ids, op, settings);
+                const seen = new Set();
+                sets[op] = (raw.established || []).concat(raw.curious || [])
+                    .filter(x => x && x.id && !x.fantasyOnly && !seen.has(x.id) && seen.add(x.id))
+                    .filter(x => ids.every(id => typeof sxTopicPassesVeil !== "function" || sxTopicPassesVeil(x.id, id)))
+                    .map(x => ({
+                        id: x.id, label: x.label, score: x.score, kind: x.kind,
+                        line: sxOperationPositionLine(ids, names, x)
+                    }));
+            });
+            return { ids, names, sets };
+        }
+        function sxOperationSetLines(built, op) {
+            const items = built.sets[op] || [];
+            return items.length ? items.map(x => x.line)
+                : [ `- ${SX_OPERATION_STANCE_SETS[op].empty}` ];
+        }
+        function sxOperationStanceSetText(ids, op, built) {
+            built = built || sxOperationSets(ids);
+            if (!built || !SX_OPERATION_STANCE_SETS[op]) return "";
+            const spec = SX_OPERATION_STANCE_SETS[op];
+            const head = [
+                `${spec.title.toUpperCase()} — ${spec.glyph} ${spec.operation.toUpperCase()}`,
+                built.names.join(" + "),
+                sxWriterStamp(built.ids),
+                spec.intro,
+                "Positions only: this stance set states where each person stands, never why. It is prompt material — stances to talk to an AI with outside prose form. Reasons are Scribe's material to explore. Computed from the recorded ratings; no AI wrote it."
+            ];
+            if ("full_arc" === op) {
+                const body = SX_OPERATION_ORDER.flatMap(one => [
+                    "",
+                    `${SX_OPERATION_STANCE_SETS[one].title} — ${SX_OPERATION_STANCE_SETS[one].glyph} ${SX_OPERATION_STANCE_SETS[one].operation}`,
+                    SX_OPERATION_STANCE_SETS[one].intro,
+                    ...sxOperationSetLines(built, one)
+                ]);
+                return [ ...head, ...body, "", "End of full arc." ].join("\n");
+            }
+            return [ ...head, "", ...sxOperationSetLines(built, op),
+                "", `End of ${spec.title.toLowerCase()}.` ].join("\n");
+        }
+        // The prompt form of the same set: identical position
+        // lines to the stance set, framed so the AI works from
+        // the computed set instead of re-deriving its own version.
+        function sxOperationPromptBlock(ids, op, built) {
+            if (!SX_OPERATION_STANCE_SETS[op] || "exploration" === op) return "";
+            built = built || sxOperationSets(ids);
+            if (!built) return "";
+            const ops = "full_arc" === op ? SX_OPERATION_ORDER : [ op ];
+            return ops.map(one => {
+                const spec = SX_OPERATION_STANCE_SETS[one];
+                return [
+                    `CANONICAL ${spec.glyph} ${spec.operation.toUpperCase()} STANCE SET — computed from the recorded ratings; this is the same set surfaced beside the session plan as "${spec.title}". Work from this set: do not recompute, broaden, or replace it. Positions only — the reasons behind them are material to explore with the participants, never invented as theirs.`,
+                    ...sxOperationSetLines(built, one)
+                ].join("\n");
+            }).join("\n\n");
+        }
+        // The prose addendum: appended to a stance set, it turns
+        // the stances into prose — the creed in prose, the
+        // statement of differences in prose. Still positions
+        // only; reasons remain Scribe's dramatization material.
+        const SX_OPERATION_PROSE_ADDENDA = {
+            cross: "PROSE ADDENDUM — Render the stance set above into prose: what weaves together between these people. Name the mutuals and the complementary fits plainly, in flowing prose a person could read aloud. Positions only: do not invent reasons why anyone holds a position, and do not add fits that are not in the set.",
+            straight: "PROSE ADDENDUM — Render the stance set above into prose as a common creed: shared affirmations stated plainly enough to sign off on, in the voice of 'we hold these things.' Nothing one-sided, nothing beyond the set. Positions only: do not invent reasons why anyone holds a position — a shared position may hide different reasons, and the creed does not claim otherwise.",
+            minus: "PROSE ADDENDUM — Render the stance set above into prose as a statement of differences: where these people genuinely part, each side in its strongest form, neither side speaking for the other. An honest impasse is a valid result; do not paper over a parting or manufacture agreement. Positions only: do not invent reasons beyond what is recorded.",
+            full_arc: "PROSE ADDENDUM — Render the three stance sets above into prose in sequence: first what weaves together, then the common creed ('we hold these things,' nothing one-sided), then the statement of differences (each side in its strongest form, no manufactured agreement). Keep the three movements distinct and in order. Positions only throughout: do not invent reasons why anyone holds a position."
+        };
+        function sxOperationProsePromptText(ids, op, built) {
+            const setText = sxOperationStanceSetText(ids, op, built);
+            if (!setText) return "";
+            return setText + "\n\n" + SX_OPERATION_PROSE_ADDENDA[op];
+        }
+        window.SX.sxOperationSets = sxOperationSets;
+        window.SX.sxOperationProsePromptText = sxOperationProsePromptText;
+        window.SX.sxOperationStanceSetText = sxOperationStanceSetText;
+        window.SX.sxOperationPromptBlock = sxOperationPromptBlock;
+        // Store the four stance sets (and their prose prompts)
+        // beside the Agreements and the session plan, and fill
+        // their on-screen bodies. Solo and private-reflection
+        // casts have no stance sets: the operations need two
+        // sets of ratings to operate on.
+        function sxStoreOperationStanceSets(ids) {
+            const panel = e.byId("negotiationPanel");
+            if (!panel) return null;
+            const built = sxOperationSets(ids);
+            [ ...SX_OPERATION_ORDER, "full_arc" ].forEach(op => {
+                const key = "operationStanceSet" + op.replace(/_./g, m => m[1].toUpperCase()).replace(/^./, m => m.toUpperCase());
+                const text = built ? sxOperationStanceSetText(ids, op, built) : "";
+                panel.dataset[key] = text;
+                panel.dataset[key + "Prose"] = built
+                    ? sxOperationProsePromptText(ids, op, built) : "";
+                const body = e.byId("opSetBody-" + op);
+                if (body) body.textContent = text
+                    || "Choose two profiles with recorded ratings: the operations work on two sets of positions.";
+            });
+            return built;
+        }
         function sxComposeSetterModeration(ids, iuData, mod) {
             const prefs = sxSceneCastPrefs(ids);
             const plan = mod.encounter;
@@ -796,6 +976,7 @@
                 "Start with a particular question that makes these perspectives worth bringing together. Invite participants to explain their reasons before challenge. Offer concrete follow-up questions, possible connections and an honest place to pause. Never prescribe an answer, concession or emotional reaction. Distinguish research possibilities from personal testimony; do not infer receptivity from advocacy. Missing reasons are invitations, not blanks to fill.",
                 plan.budgeted ? `Scope: ${topics.length} selected of ${plan.totalEstablished+plan.totalCurious} eligible topics form the core of this encounter; the FULL MAP appendix carries the rest of the map.` : "",
                 sxCompactTopicsText(ids, topics, "ENCOUNTER CORE"),
+                sxOperationPromptBlock(ids, plan.operation),
                 sxGroundRulesBlock(mod),
                 "Honor all recorded exclusions; do not name or introduce excluded topics.",
                 sxTermsBlock(mod.ids, mod.names),
@@ -950,6 +1131,7 @@
                 e.byId("negotiationPanel").dataset.copy = copy;
                 e.byId("negotiationPanel").dataset.playGuide = copy;
                 sxStoreDiscussionAgreement(t, iuData, mod);
+                sxStoreOperationStanceSets(t);
                 return;
             }
             if (sxSetterPurposeIsPrivateReflection()) {
@@ -981,6 +1163,7 @@
                     ].join("\n") : sxSetterPurposeBlock() + "\n\nChoose one profile for Private Reflection.";
                     panel.dataset.playGuide = "";
                 }
+                sxStoreOperationStanceSets([]);
                 return;
             }
             var n;
@@ -997,7 +1180,7 @@
                     e.byId("negotiationPanel").dataset.encounterPlan = JSON.stringify({ version: 1, ids: t.slice(), operation: enc.operation || sxSetterOperation(t), topicIds: [...new Set(encTopics)] });
                 }
             } catch (_) { /* carry is best-effort; guide still stores below */ }
-            e.byId("negotiationPanel").dataset.copy = [ ...(sxSetterPurposeBlock() ? [sxSetterPurposeBlock()] : []), "AI STORY-GUIDE REQUEST", `Create or randomize a practical scene guide targeting approximately ${a}. ${r} Use STORY GUIDE DATA as inspiration while treating NEGOTIATION CHECKLIST DATA as binding. Keep every hard limit completely out. Treat every red topic as a no for that person. Mention each discuss-first clash only as an explicit negotiation point, never as assumed consent or planned action. Work the agreed safewords and stop signals naturally into the guide, and build the aftercare section from every participant’s stated aftercare needs. If a field is not filled out, leave a clear pre-scene decision point instead of inventing an answer.`, "", sxPlayGuideSourceText(n = precomputed || sxSceneNegotiationData(t)), "", sxNegotiationChecklistText(n), "", sxRolesBlock(n.ids, n.names), "", sxCastBlock(n.ids, n.names), "", sxTermsBlock(n.ids, n.names), "", sxAgeBlock(n.ids, n.names), "", `HARD-EXCLUDED FROM SCENE GENERATION ${n.excluded.length ? n.excluded.map(e => `- ${e}`).join(" ") : n.mutuals.length ? "- no marked limits; mutual deep-red exclusions follow" : n.terms && n.terms.some(Boolean) ? "- no marked limits or mutual deep-red exclusions; limits named in the Terms above still apply" : "- none marked"}${n.mutuals.length ? ` MUTUAL EXCLUSIONS — BOTH PARTNERS RATED DEEP-RED ${n.mutuals.map(e => `- ${e}`).join(" ")}` : ""}` ].join(" "), e.byId("negotiationPanel").dataset.playGuide = e.byId("negotiationPanel").dataset.copy, sxStoreNegotiationGuide(n);
+            e.byId("negotiationPanel").dataset.copy = [ ...(sxSetterPurposeBlock() ? [sxSetterPurposeBlock()] : []), "AI STORY-GUIDE REQUEST", `Create or randomize a practical scene guide targeting approximately ${a}. ${r} Use STORY GUIDE DATA as inspiration while treating NEGOTIATION CHECKLIST DATA as binding. Keep every hard limit completely out. Treat every red topic as a no for that person. Mention each discuss-first clash only as an explicit negotiation point, never as assumed consent or planned action. Work the agreed safewords and stop signals naturally into the guide, and build the aftercare section from every participant’s stated aftercare needs. If a field is not filled out, leave a clear pre-scene decision point instead of inventing an answer.`, "", sxPlayGuideSourceText(n = precomputed || sxSceneNegotiationData(t)), "", sxNegotiationChecklistText(n), "", sxRolesBlock(n.ids, n.names), "", sxCastBlock(n.ids, n.names), "", sxTermsBlock(n.ids, n.names), "", sxAgeBlock(n.ids, n.names), "", `HARD-EXCLUDED FROM SCENE GENERATION ${n.excluded.length ? n.excluded.map(e => `- ${e}`).join(" ") : n.mutuals.length ? "- no marked limits; mutual deep-red exclusions follow" : n.terms && n.terms.some(Boolean) ? "- no marked limits or mutual deep-red exclusions; limits named in the Terms above still apply" : "- none marked"}${n.mutuals.length ? ` MUTUAL EXCLUSIONS — BOTH PARTNERS RATED DEEP-RED ${n.mutuals.map(e => `- ${e}`).join(" ")}` : ""}` ].join(" "), e.byId("negotiationPanel").dataset.playGuide = e.byId("negotiationPanel").dataset.copy, sxStoreNegotiationGuide(n), sxStoreOperationStanceSets(t);
         }
 
         // ---- Zero-profile — Setter side (2026-12-07, reworked) ----

@@ -353,7 +353,7 @@
 <section aria-labelledby="setterOutputsTitle" class="setter-outputs">
 <details class="setter-documents-details sx-ai-disclosure" id="setterDocumentsDetails">
 <summary data-ui-tooltip="Documents — optional standalone outputs. The plan already carries forward."><h3 id="setterOutputsTitle" style="display:inline;">Documents</h3> <span>Optional — the plan already carries into Scribe and the room</span></summary>
-<div class="setter-outputs-head"><p id="setterOutputsIntro">Two separate outputs; take either one on its own. Both are AI-input artifacts — copy either into a chat, or download it as the record. They do not carry identical contents: the Agreements record the compare-settings stamp, the ground rules and the discussion data; the session plan prompt carries the stamp, the ground rules, the encounter topics and the binding Terms (on play skins, the binding checklist with its stamp).</p></div>
+<div class="setter-outputs-head"><p id="setterOutputsIntro">Take any of these on its own. The Agreements and the session plan prompt are AI-input artifacts — copy either into a chat, or download it as the record. They do not carry identical contents: the Agreements record the compare-settings stamp, the ground rules and the discussion data; the session plan prompt carries the stamp, the ground rules, the encounter topics and the binding Terms (on play skins, the binding checklist with its stamp). Beside them sit the operation stance sets — what weaves together (⋈ Communion), the common creed (⊙ Common ground), the statement of differences (⊖ Circle Minus), and the full arc of the three in sequence. They are not documents; they are prompts in themselves, stances you can talk to an AI with outside prose form, and a prose addendum turns each into prose. They state positions only, never reasons, and the prompts work from the same computed sets, so the two performances cannot drift.</p></div>
 <div class="setter-output-grid">
 <section aria-labelledby="negotiationGuideOutputTitle" class="setter-output-card">
 <div class="sx-disclosure-primary-row">
@@ -483,6 +483,38 @@
 </div>
 </div>
 </div>
+</details>
+</div>
+</section>
+<section aria-labelledby="operationStanceSetsTitle" class="setter-output-card">
+<div class="sx-disclosure-primary-row">
+<details class="setter-output-details sx-ai-disclosure" id="operationStanceSetsDetails" data-help="view-setter-operation-stance-sets" style="flex: 1 1 260px;">
+<summary data-ui-tooltip="Open or close: Operation stance sets."><h4 id="operationStanceSetsTitle" style="display:inline;">Operation stance sets</h4></summary>
+<p>Each operation's computed stance set, beside the session plan. These are not documents — they are prompts in themselves: stances you can talk to an AI with outside prose form. Copy a stance set as prompt material directly, or copy its prose prompt, which adds the addendum that renders the same set into prose. The stance set states; Scribe dramatizes. Positions only — where each person stands, never why. Reasons are Scribe's material, and a shared position can hide different reasons. The session plan, scene guide and Scribe prompts work from these same computed sets, so the two performances cannot drift apart. Computed from the recorded ratings; no AI wrote them.</p>
+<details class="setter-output-details sx-ai-disclosure" id="opSetDetails-cross" data-help="view-setter-operation-stance-sets">
+<summary data-ui-tooltip="Open or close: What weaves together."><h5 style="display:inline;">⋈ Communion — What weaves together</h5> <span class="sx-header-surfaced"><button class="action-btn" id="copyOpSet-cross" type="button" data-ui-tooltip="Copy the What weaves together stance set as prompt material.">Copy stance set</button><button class="action-btn" id="copyOpSetProse-cross" type="button" data-ui-tooltip="Copy the What weaves together stance set with its prose addendum, to render it into prose.">Copy prose prompt</button><button class="action-btn" id="downloadOpSet-cross" type="button" data-ui-tooltip="Download the What weaves together stance set as text.">Download (.txt)</button></span></summary>
+<p>The mutuals and complementary fits: where these positions mesh, and what each brings that completes the other.</p>
+<pre id="opSetBody-cross" style="white-space: pre-wrap;"></pre>
+<span class="copy-status" id="opSetStatus-cross" role="status"></span>
+</details>
+<details class="setter-output-details sx-ai-disclosure" id="opSetDetails-straight" data-help="view-setter-operation-stance-sets">
+<summary data-ui-tooltip="Open or close: Common creed."><h5 style="display:inline;">⊙ Common ground — Common creed</h5> <span class="sx-header-surfaced"><button class="action-btn" id="copyOpSet-straight" type="button" data-ui-tooltip="Copy the Common creed stance set as prompt material.">Copy stance set</button><button class="action-btn" id="copyOpSetProse-straight" type="button" data-ui-tooltip="Copy the Common creed stance set with its prose addendum, to render it into prose.">Copy prose prompt</button><button class="action-btn" id="downloadOpSet-straight" type="button" data-ui-tooltip="Download the Common creed stance set as text.">Download (.txt)</button></span></summary>
+<p>The overlap, stated plainly: we hold these things. Nothing one-sided is included.</p>
+<pre id="opSetBody-straight" style="white-space: pre-wrap;"></pre>
+<span class="copy-status" id="opSetStatus-straight" role="status"></span>
+</details>
+<details class="setter-output-details sx-ai-disclosure" id="opSetDetails-minus" data-help="view-setter-operation-stance-sets">
+<summary data-ui-tooltip="Open or close: Statement of differences."><h5 style="display:inline;">⊖ Circle Minus — Statement of differences</h5> <span class="sx-header-surfaced"><button class="action-btn" id="copyOpSet-minus" type="button" data-ui-tooltip="Copy the Statement of differences stance set as prompt material.">Copy stance set</button><button class="action-btn" id="copyOpSetProse-minus" type="button" data-ui-tooltip="Copy the Statement of differences stance set with its prose addendum, to render it into prose.">Copy prose prompt</button><button class="action-btn" id="downloadOpSet-minus" type="button" data-ui-tooltip="Download the Statement of differences stance set as text.">Download (.txt)</button></span></summary>
+<p>Where these positions genuinely part, each side stated as recorded, in its strongest form.</p>
+<pre id="opSetBody-minus" style="white-space: pre-wrap;"></pre>
+<span class="copy-status" id="opSetStatus-minus" role="status"></span>
+</details>
+<details class="setter-output-details sx-ai-disclosure" id="opSetDetails-full_arc" data-help="view-setter-operation-stance-sets">
+<summary data-ui-tooltip="Open or close: Full arc."><h5 style="display:inline;">⋈⊙⊖ Full arc — Full arc</h5> <span class="sx-header-surfaced"><button class="action-btn" id="copyOpSet-full_arc" type="button" data-ui-tooltip="Copy the Full arc stance set as prompt material.">Copy stance set</button><button class="action-btn" id="copyOpSetProse-full_arc" type="button" data-ui-tooltip="Copy the Full arc stance set with its prose addendum, to render it into prose.">Copy prose prompt</button><button class="action-btn" id="downloadOpSet-full_arc" type="button" data-ui-tooltip="Download the Full arc stance set as text.">Download (.txt)</button></span></summary>
+<p>The three operation stance sets in sequence: what weaves together, then the common creed, then the statement of differences.</p>
+<pre id="opSetBody-full_arc" style="white-space: pre-wrap;"></pre>
+<span class="copy-status" id="opSetStatus-full_arc" role="status"></span>
+</details>
 </details>
 </div>
 </section>
