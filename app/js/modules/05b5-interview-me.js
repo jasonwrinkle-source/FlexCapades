@@ -412,8 +412,12 @@
            only. */
         var room = window.SX && window.SX.sxSentinelRoom;
         if (room && room.createRoomShell && room.copyPromptForAi) {
+            // Capture the pressed button now: currentTarget is gone
+            // by the async copy, and only this button may flip.
+            var pressedBtn = ev && ev.target && ev.target.closest
+                ? ev.target.closest("button") : (ev && ev.target) || null;
             return room.createRoomShell().then(function () {
-                return room.copyPromptForAi();
+                return room.copyPromptForAi(pressedBtn);
             }).then(function (res) {
                 if (res && res.ok) {
                     if (typeof sxShowStatusToast === "function")

@@ -48,7 +48,7 @@ test('one paste-back, no windows, interview MCP-first',()=>{
  assert.match(talk,/No receipt found on the clipboard\./);
  assert.doesNotMatch(talk,/Paste by hand below instead/);
  const iv=read('app/js/modules/05b5-interview-me.js');
- assert.match(iv,/createRoomShell\(\)[\s\S]*copyPromptForAi\(\)/);
+ assert.match(iv,/createRoomShell\(\)[\s\S]*copyPromptForAi\(pressedBtn\)/);
  assert.doesNotMatch(read('app/html/03-views.html'),/interviewMeDialog/);
 });
 

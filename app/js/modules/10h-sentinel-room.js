@@ -6359,7 +6359,7 @@
             else if (t.matches("[data-room-nudge-clear]")) sendNudge("clear");
             else if (t.matches("[data-room-breakout-start]")) startBreakout();
             else if (t.matches("[data-room-breakout-reconvene]")) reconveneBreakout();
-            else if (t.matches("[data-room-breakout-copy]")) copyMcpPrompt(card);
+            else if (t.matches("[data-room-breakout-copy]")) copyMcpPrompt(card, t);
             else if (t.matches("[data-room-canonical-offer]")) offerCanonicalCandidates();
             else if (t.matches("[data-room-canonical-copy]")) copyCanonicalPacket(card);
             else if (t.matches("[data-room-voice-enable]")) enableVoice(card);
@@ -6383,8 +6383,8 @@
             else if (t.matches("[data-room-voice-toggle]")) toggleVoice();
             else if (t.matches("[data-room-voice-mute]")) toggleVoiceMute();
             else if (t.matches("[data-room-facilitator-bridge]")) toggleFacilitatorBridge();
-            else if (t.closest && t.closest("[data-room-mcp-copy]")) copyMcpPrompt(card);
-            else if (t.closest && t.closest("[data-room-interview-me]")) copyMcpPrompt(card);
+            else if (t.closest && t.closest("[data-room-mcp-copy]")) copyMcpPrompt(card, t.closest("[data-room-mcp-copy]"));
+            else if (t.closest && t.closest("[data-room-interview-me]")) copyMcpPrompt(card, t.closest("[data-room-interview-me]"));
             else if (t.matches("[data-room-mcp-stop]")) {
                 closeMcpBindingServer();
                 stopMcpBinding("Chat AI disconnected by the host. The room itself stays open.");
@@ -9261,11 +9261,36 @@
         });
         return ui._mcpCreatePromise;
     }
+    /* Per-button copy feedback (Jason, 2026-12-20): Copy prompt
+       and Interview Me sit side by side; pressing one must flip
+       ONLY that button to Copied ✓ — the other keeps its label.
+       The pressed button is threaded through copyMcpPrompt; the
+       original label and the reset timer live on that button
+       alone, never on a shared pair/flag. No pressed button
+       (programmatic copy) flips nothing. */
+    function setCopyBtnLabel(btn, label) {
+        if (!btn) return;
+        if (!btn._origLabel) btn._origLabel = btn.textContent;
+        btn.textContent = label || btn._origLabel;
+    }
+    function finishCopyBtn(btn, ok) {
+        if (!btn) return;
+        setCopyBtnLabel(btn, ok ? "Copied ✓" : "Copy failed — see below");
+        if (btn._copyLabelTimer != null) {
+            var tm = sxTimers();
+            if (typeof tm.clear === "function") tm.clear(btn._copyLabelTimer);
+            else clearTimeout(btn._copyLabelTimer);
+        }
+        btn._copyLabelTimer = sxTimers().setTimeout(function () {
+            btn._copyLabelTimer = null;
+            setCopyBtnLabel(btn, null);
+        }, 2600);
+    }
     /* One click (Jason, 2026-12-18): copying the prompt creates
        the binding automatically when none is live; a live binding
        is reused so a bound chat is never orphaned by re-copying.
        After Disconnect, the next copy makes a fresh binding. */
-    function copyMcpPrompt(card) {
+    function copyMcpPrompt(card, pressedBtn) {
         var s = ui.session;
         if (!s || (s.role !== "host" && !isBreakoutFacilitator(s))) {
             status("Only the host phone — or a subgroup facilitator during breakout — can connect a chat AI.", true);
@@ -9286,19 +9311,11 @@
                   promptContext: promptContextFor(s.agenda),
                   breakout: subgroup ? { id: subgroup.id, label: subgroup.label } : null });
         }
-        /* Visible feedback on the buttons themselves: a buried
-           status line made a working/failed copy look dead. */
-        var promptBtns = card ? card.querySelectorAll("[data-room-mcp-copy],[data-room-interview-me]") : [];
-        var setBtnLabel = function (label) {
-            promptBtns.forEach(function (b) {
-                if (!b._origLabel) b._origLabel = b.textContent;
-                b.textContent = label || b._origLabel;
-            });
-        };
-        var finishBtn = function (ok) {
-            setBtnLabel(ok ? "Copied ✓" : "Copy failed — see below");
-            sxTimers().setTimeout(function () { setBtnLabel(null); }, 2600);
-        };
+        /* Visible feedback on the pressed button itself: a buried
+           status line made a working/failed copy look dead. Only
+           pressedBtn flips; its pair keeps its own label. */
+        var setBtnLabel = function (label) { setCopyBtnLabel(pressedBtn, label); };
+        var finishBtn = function (ok) { finishCopyBtn(pressedBtn, ok); };
         var m = ui.mcp;
         if (m && m.bindingCode && !m.stopped) {
             setBtnLabel("Copying…");
@@ -12408,11 +12425,11 @@
         confirmPreregBinding: confirmPreregBinding,
         createRoomShell: createRoomShell,
         chooseRoomTopic: chooseRoomTopic,
-        copyPromptForAi: function () {
+        copyPromptForAi: function (pressedBtn) {
             if (!ui.session || ui.session.role !== "host")
                 return Promise.resolve({ ok: false, error: "Start a room first, then copy the prompt." });
             buildUi();
-            return Promise.resolve(copyMcpPrompt(ui.root)).then(function () { return { ok: true }; });
+            return Promise.resolve(copyMcpPrompt(ui.root, pressedBtn || null)).then(function () { return { ok: true }; });
         }, roomShellState: roomShellState, roomSessionState: roomSessionState, leftRoomCode: leftRoomCode, leaveRoom: leaveRoom, pendingDeviceClaims: pendingDeviceClaims, enrollPendingDevice: enrollPendingDevice, authenticateThisDevice: authenticateThisDevice, thisDeviceEnrolled: thisDeviceEnrolled, signDeviceAuth: signDeviceAuth, verifyDeviceAuth: verifyDeviceAuth, deviceKeyCodes: deviceKeyCodes, parseRecipientKeyCode: parseRecipientKeyCode, signProfileOffer: signProfileOffer, openSealedProfile: openSealedProfile, signDiscordShare: signDiscordShare, signQrKey: signQrKey, signOwnerAction: signOwnerAction, recipientPub: recipientPub, hostJoinLink: hostJoinLink, bindAgendaToRoom: bindAgendaToRoom,
         refreshExpectedGroupToRoom: refreshExpectedGroupToRoom,
         loadPreregisteredForRoom: loadPreregisteredForRoom,
@@ -12497,7 +12514,8 @@
         stopMcpBinding: stopMcpBinding, roomStateAggregateText: roomStateAggregateText,
         MCP_ROOM_URL: MCP_ROOM_URL, MCP_POLL_MS: MCP_POLL_MS,
         _setMcpTransport: function (fn) { ui.mcpTransport = fn; },
-        _ui: ui, _renderLive: renderLive, _boot: boot
+        _ui: ui, _renderLive: renderLive, _boot: boot,
+        _copyMcpPrompt: copyMcpPrompt, _setCopyBtnLabel: setCopyBtnLabel, _finishCopyBtn: finishCopyBtn
     };
     if (typeof window !== "undefined") {
         window.SX = window.SX || {};

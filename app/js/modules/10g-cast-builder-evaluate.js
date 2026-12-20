@@ -805,7 +805,7 @@
             if (t.hasAttribute && t.hasAttribute("data-group-copy-prompt")) {
                 var copyApi = window.SX && window.SX.sxSentinelRoom;
                 if (!copyApi || !copyApi.copyPromptForAi) { status("Room tools are still loading — try again in a moment."); return; }
-                copyApi.copyPromptForAi().then(function (res) {
+                copyApi.copyPromptForAi(t).then(function (res) {
                     status(res && res.ok ? "Prompt copied — paste it into your chat AI."
                         : ((res && res.error) || "Could not copy the prompt."));
                 });
