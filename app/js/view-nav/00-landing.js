@@ -12,14 +12,14 @@
    last-view key exists), so no stored state can reopen the
    hypermap over the landing; warm-boot map geometry still restores
    behind Stager, and a room rejoin link (#room=CODE&k=KEY) is
-   explicit intent and still opens Sentinel.
+   explicit intent and still opens Session.
    This module is the pure decision only; view-nav/02-view-menu.js
    acts on it at boot. Kept dependency-free so tests can vm-load it
    standalone. */
 (function () {
   /* Explicit hash intents, in the spellings the app itself emits:
      #app/map, #app/list, #app/import|scan, #app/compare (06e
-     routes), #sentinel (notification / picker link), #setter and
+     routes), #session (notification / picker link; #sentinel legacy alias), #setter and
      #stager (picker link / this landing's own deep link),
      #references (08-ui-wiring), #share= / #load-profile= (profile
      import doors), #room=CODE&k=KEY (room join QR), #kinktest
@@ -32,7 +32,7 @@
     [/^#\/?(?:app\/)?(?:list|listview)\/?$/i, "list"],
     [/^#\/?(?:app\/)?(?:import(?:\/scan)?|scan)\/?$/i, "import"],
     [/^#\/?(?:app\/)?compare\/?$/i, "compare"],
-    [/^#\/?(?:app\/)?sentinel\/?$/i, "sentinel"],
+    [/^#\/?(?:app\/)?(?:session|sentinel)\/?$/i, "sentinel"],
     [/^#\/?(?:app\/)?setter\/?$/i, "setter"],
     [/^#\/?(?:app\/)?(?:stager|scout)\/?$/i, "stager"],
     [/^#\/?references\/?$/i, "references"],

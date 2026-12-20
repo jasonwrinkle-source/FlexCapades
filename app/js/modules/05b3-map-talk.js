@@ -15,7 +15,7 @@
 // Availability is uniform; readiness is about inputs, not profiles.
 //
 // This module is core (data-bootstrap.js) so every bundle — core, the
-// lazy Scribe pack, the feature pack, view-nav, the Sentinel — can read
+// lazy Scribe pack, the feature pack, view-nav, the Session — can read
 // the state through window.SX without a pack gate. It holds:
 //
 //   window.SX.sxMapTalkContext   — the zero-profile selection, or
@@ -109,7 +109,7 @@
     // Companion surface varies by flow (2026-12-12 refinement):
     // Interview Me / map talk / Scribe discussion -> Hot List tab
     // (rate there); paste-back confirmation -> On Deck; Setter /
-    // Sentinel sessions -> the Setter/Sentinel question list.
+    // Session sessions -> the Setter/Session question list.
 
 
     // ---- Deprecated library-frame surfacing, kept for reference ----
@@ -196,7 +196,7 @@
             dlg.id = "sxUniversalPastebackDialog";
             dlg.innerHTML = '<div class="dialog-head"><div><h2>Paste back a receipt</h2></div>' +
                 '<button aria-label="Close paste-back" class="close-btn" type="button">×</button></div>' +
-                '<div class="dialog-body"><p class="dialog-lead">Paste any Flexcapades receipt here — from Setter, Scribe, Sentinel, Interview Me, cartography, or map talk. "Explicit and inferred ratings apply at once with a movement log and undo On Deck; only uncertain lines wait for your decision. Your pasted text stays here untouched.</p>' +
+                '<div class="dialog-body"><p class="dialog-lead">Paste any Flexcapades receipt here — from Setter, Scribe, Session, Interview Me, cartography, or map talk. "Explicit and inferred ratings apply at once with a movement log and undo On Deck; only uncertain lines wait for your decision. Your pasted text stays here untouched.</p>' +
                 '<button class="action-btn primary" id="sxUniversalPastebackClipboard" type="button">Paste receipt from clipboard</button>' +
                 '<details class="sx-pasteback-fallback" id="sxUniversalPastebackFallback"><summary>Paste by hand</summary>' +
                 '<textarea id="sxUniversalPastebackText" rows="12" style="width:100%" placeholder="Paste the whole reply, receipt blocks included"></textarea></details>' +

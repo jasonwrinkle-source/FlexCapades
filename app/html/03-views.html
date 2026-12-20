@@ -1,6 +1,6 @@
 <section aria-labelledby="safetyTitle" class="sx-app-view" hidden="" id="safetyDialog">
 <div class="safety-shell">
-<h2 class="sr-only" id="safetyTitle">Sentinel</h2>
+<h2 class="sr-only" id="safetyTitle">Session</h2>
 <div class="safety-sections">
 <div class="gw-drawer-wrap">
 <button type="button" class="gw-drawer-handle" id="gwDrawerHandle" aria-expanded="false" aria-controls="gwDrawerPanel" aria-label="Open GibberWear listener — live scene" data-ui-tooltip="GibberWear listener — live scene"><span>GibberWear</span></button>
@@ -251,7 +251,7 @@
 </section>
 </div>
 <section aria-labelledby="stewardRoomTitle" class="safety-card" id="stewardRoom">
-<h3 id="stewardRoomTitle" data-ui-tooltip="Response form appears with a timed Setter/Sentinel plan.">Room — facilitation &amp; response form</h3>
+<h3 id="stewardRoomTitle" data-ui-tooltip="Response form appears with a timed Setter/Session plan.">Room — facilitation &amp; response form</h3>
 <p id="stewardRoomDisclosure"></p>
 <details class="sentinel-disclosure sx-ai-disclosure" id="stewardLiveDisclosure">
 <summary data-ui-tooltip="Open or close: Live listening — response form. Secondary controls stay tucked away until you need them.">Live listening — response form</summary>
@@ -405,13 +405,13 @@
 <span style="font-size: 10px; text-transform: uppercase; padding: 2px 6px; background: rgba(103, 232, 249, 0.15); border: 1px solid rgba(103, 232, 249, 0.4); border-radius: 4px; color: #67e8f9; font-family: monospace;">BYOK</span>
 </h4>
 </div>
-<p style="font-size: 12px; color: #94a3b8; margin: 0 0 12px 0;">Two different things can be generated from the agreement: a conversation guide (the timed plan for talking it through, playable in Sentinel) or a readable version (the same agreement in plain language, for people to read).</p>
+<p style="font-size: 12px; color: #94a3b8; margin: 0 0 12px 0;">Two different things can be generated from the agreement: a conversation guide (the timed plan for talking it through, playable in Session) or a readable version (the same agreement in plain language, for people to read).</p>
 
 
 
 <div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin: 12px 0;">
 <span style="font-size: 12px; color: #cbd5e1;">Generate:</span>
-<button type="button" class="action-btn primary" id="negGuideModePlanBtn" aria-pressed="true" style="padding: 8px 14px; font-size: 13px;" data-ui-tooltip="Conversation guide: timed plan for the talk; plays in Sentinel.">Conversation guide</button>
+<button type="button" class="action-btn primary" id="negGuideModePlanBtn" aria-pressed="true" style="padding: 8px 14px; font-size: 13px;" data-ui-tooltip="Conversation guide: timed plan for the talk; plays in Session.">Conversation guide</button>
 <button type="button" class="action-btn" id="negGuideModeReadableBtn" aria-pressed="false" style="padding: 8px 14px; font-size: 13px;" data-ui-tooltip="Readable version: plain-language agreement for people; not playable.">Readable version</button>
 <button type="button" class="action-btn primary" id="negGuideGenerateBtn" style="padding: 8px 16px; font-size: 13px; font-weight: 700; background: #0284c7;" data-ui-tooltip="Generate the chosen version with the shared AI settings.">✨ Generate with AI</button>
 <button type="button" class="action-btn" id="negGuideCopyPromptBtn" style="padding: 8px 14px; font-size: 13px;" data-ui-tooltip="Copy this generation prompt for another AI.">Copy generation prompt</button>
@@ -423,7 +423,7 @@
 <div style="display: flex; gap: 8px; flex-wrap: wrap;">
 <button type="button" class="action-btn" id="negGuideCopyBtn" style="padding: 6px 12px; font-size: 12px;" data-ui-tooltip="Copy this text to your clipboard.">Copy</button>
 <button type="button" class="action-btn" id="negGuideDownloadBtn" style="padding: 6px 12px; font-size: 12px;" data-ui-tooltip="Download this text as a text file.">Download .txt</button>
-<button type="button" class="action-btn primary" id="negGuidePlayBtn" style="padding: 6px 12px; font-size: 12px; background: #059669; font-weight: 600;" data-ui-tooltip="Load this guide into Sentinel and play it live.">▶ Play in Sentinel</button>
+<button type="button" class="action-btn primary" id="negGuidePlayBtn" style="padding: 6px 12px; font-size: 12px; background: #059669; font-weight: 600;" data-ui-tooltip="Load this guide into Session and play it live.">▶ Play in Session</button>
 </div>
 </div>
 <textarea id="negGuideOutputText" rows="12" placeholder="Your generated scene guide or readable version will stream here in real time…" style="width: 100%; box-sizing: border-box; padding: 14px; background: #0b1120; border: 1px solid #1e293b; border-radius: 6px; color: #e2e8f0; font-family: monospace, monospace; font-size: 13px; line-height: 1.5; resize: vertical;"></textarea>
@@ -439,7 +439,7 @@
 <div class="sx-disclosure-primary-row">
 <details class="setter-output-details sx-ai-disclosure" id="playGuideDetails" data-help="view-setter-documents" style="flex: 1 1 260px;">
 <summary data-tooltip-name="Session plan" data-ui-tooltip="Open or close: Session plan. Secondary controls stay tucked away until you need them."><h4 id="playGuideOutputTitle" style="display:inline;">Story guide</h4> <span class="sx-header-surfaced"><button class="action-btn primary sx-copy-prompt-surfaced" id="copyNegotiation" type="button" data-ui-tooltip="Copy the session plan prompt for another AI.">Copy prompt</button><button class="action-btn" id="downloadPlayGuide" type="button" data-ui-tooltip="Download the session plan prompt as text.">Download prompt (.txt)</button></span></summary>
-<p id="playGuideOutputDesc">The AI story-guide prompt, with the negotiation checklist embedded as its binding layer. It also carries the standard structured format — elapsed time codes like <strong>[00:00-05:00]</strong> and a fixed activity set — so whichever AI writes the guide, Sentinel can read it back, run its timers, and match check-ins to the scheduled step.</p>
+<p id="playGuideOutputDesc">The AI story-guide prompt, with the negotiation checklist embedded as its binding layer. It also carries the standard structured format — elapsed time codes like <strong>[00:00-05:00]</strong> and a fixed activity set — so whichever AI writes the guide, Session can read it back, run its timers, and match check-ins to the scheduled step.</p>
 <div class="setter-output-actions">
 </div>
 <span class="copy-status" id="negotiationCopyStatus" role="status"></span>
@@ -463,7 +463,7 @@
 <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; flex-wrap: wrap; gap: 8px;">
 <span id="setterPlayGuideStatus" style="font-size: 12px; font-weight: 600; color: #38bdf8;">Ready</span>
 <div style="display: flex; gap: 8px; flex-wrap: wrap;">
-<button type="button" class="action-btn primary" id="setterPlayGuidePlayBtn" style="padding: 6px 12px; font-size: 12px; background: #059669; font-weight: 600;" data-ui-tooltip="Load this guide into Sentinel and play it live.">▶ Play in Sentinel</button>
+<button type="button" class="action-btn primary" id="setterPlayGuidePlayBtn" style="padding: 6px 12px; font-size: 12px; background: #059669; font-weight: 600;" data-ui-tooltip="Load this guide into Session and play it live.">▶ Play in Session</button>
 <button type="button" class="action-btn" id="setterCopyPlayGuideBtn" style="padding: 6px 12px; font-size: 12px;" data-ui-tooltip="Copy the generated scene guide.">Copy scene guide</button>
 <button type="button" class="action-btn" id="setterOpenStewardRoom" data-ui-tooltip="Open facilitation here; phone room starts in Stager.">Open facilitation</button>
 <button type="button" class="action-btn" id="setterCopyStewardBtn" style="padding: 6px 12px; font-size: 12px;" data-ui-tooltip="Copy the room facilitation prompt.">Copy Steward prompt</button>
@@ -477,19 +477,19 @@
 <label class="steward-optin"><input id="setterStewardIncludeExcl" type="checkbox" /> <span>Include mutually reviewed hard-excluded topic names (off by default — closed-world rule applies)</span></label>
 </div>
 <textarea id="setterPlayGuideText" rows="12" placeholder="Your generated scene guide will stream here in real time…" style="width: 100%; box-sizing: border-box; padding: 14px; background: #0b1120; border: 1px solid #1e293b; border-radius: 6px; color: #e2e8f0; font-family: monospace, monospace; font-size: 13px; line-height: 1.5; resize: vertical;"></textarea>
-<p style="font-size: 11px; color: #94a3b8; margin: 6px 0 0 0;">You can edit the scene guide here before copying or downloading — structured time codes like [00:00-05:00] will be read by Sentinel.</p>
+<p style="font-size: 11px; color: #94a3b8; margin: 6px 0 0 0;">You can edit the scene guide here before copying or downloading — structured time codes like [00:00-05:00] will be read by Session.</p>
 
 <div id="setterPlaybackBar" style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin-top: 10px; padding: 10px 14px; background: rgba(15, 23, 42, 0.85); border: 1px solid rgba(16, 185, 129, 0.4); border-radius: 6px;">
 <div style="display: flex; align-items: center; gap: 8px;">
 <span id="setterPlayDot" style="display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #64748b;"></span>
-<span id="setterLivePlayStatus" style="font-size: 12px; font-weight: 600; color: #cbd5e1;">Sentinel: Ready to play</span>
+<span id="setterLivePlayStatus" style="font-size: 12px; font-weight: 600; color: #cbd5e1;">Session: Ready to play</span>
 </div>
 <div style="display: flex; gap: 6px; align-items: center;">
-<button type="button" class="action-btn" id="setterOpenSentinelBtn" style="padding: 5px 12px; font-size: 12px;" data-ui-tooltip="Open Sentinel.">Open Sentinel ↗</button>
+<button type="button" class="action-btn" id="setterOpenSentinelBtn" style="padding: 5px 12px; font-size: 12px;" data-ui-tooltip="Open Session.">Open Session ↗</button>
 </div>
 </div>
 </div>
-<div style="display:flex;justify-content:flex-end;margin-top:12px;"><button class="action-btn primary" id="setterPlayBtn" type="button" style="padding: 8px 16px; font-size: 13px; background: #059669; font-weight: 700;" data-ui-tooltip="Load this guide into Sentinel and play it live.">▶ Run in Sentinel</button>
+<div style="display:flex;justify-content:flex-end;margin-top:12px;"><button class="action-btn primary" id="setterPlayBtn" type="button" style="padding: 8px 16px; font-size: 13px; background: #059669; font-weight: 700;" data-ui-tooltip="Load this guide into Session and play it live.">▶ Run in Session</button>
 </div>
 </div>
 </details>
@@ -659,7 +659,7 @@
     <div style="display: flex; gap: 8px;">
       <button type="button" class="action-btn" id="scribeCopyStoryBtn" style="padding: 6px 12px; font-size: 12px;" data-ui-tooltip="Copy the generated story to your clipboard.">Copy story</button>
       <button type="button" class="action-btn" id="scribeDownloadStoryBtn" style="padding: 6px 12px; font-size: 12px;" data-ui-tooltip="Download this text as a text file.">Download .txt</button>
-      <button type="button" class="action-btn" id="scribeSendToStewardBtn" style="padding: 6px 12px; font-size: 12px;" data-ui-tooltip="Send this text into the Sentinel room.">Send to room</button>
+      <button type="button" class="action-btn" id="scribeSendToStewardBtn" style="padding: 6px 12px; font-size: 12px;" data-ui-tooltip="Send this text into the Session room.">Send to room</button>
     </div>
   </div>
   <textarea id="scribeStoryText" rows="14" placeholder="Your generated story will stream here in real time…" style="width: 100%; box-sizing: border-box; padding: 14px; background: #0b1120; border: 1px solid #1e293b; border-radius: 6px; color: #e2e8f0; font-family: Georgia, Cambria, serif; font-size: 14px; line-height: 1.6; resize: vertical;"></textarea>

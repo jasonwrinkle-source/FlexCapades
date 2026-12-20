@@ -1,5 +1,5 @@
 /* ================================================================
-   10h0-sentinel-helpers.js — Scene Sentinel room, seam 1 of the
+   10h0-sentinel-helpers.js — Session room, seam 1 of the
    sentinel-room split (Jason, 2026-12-19): pure small helpers and
    speech-safe text, extracted verbatim from 10h-sentinel-room.js.
    No room state, no sharing/privacy decisions. Loaded immediately

@@ -3,15 +3,15 @@ window.SX.sxInit(function () {
 /* View navigation dropdown: the view selector is the app's main
    navigation — a pull-down menu (not a modal) listing the six views
    in owner-ruled order: Hot List, Hypermap, Stager,
-   Setter, Scribe, Sentinel. (Steward merged
-   into Sentinel 2026-12-12: the room and live-listening form
-   live inside Sentinel.) Scan or
+   Setter, Scribe, Session. (Steward merged
+   into Session 2026-12-12: the room and live-listening form
+   live inside Session.) Scan or
    Import is NOT a view: profile import lives on the Add menu
    (#importProfileChoice), never in this selector. Every view carries the
    same button naming the current view; clicking it opens the menu under the
    button, arrow keys move through the options, and Enter or a tap selects.
    The bundle's direct-to-list handler on the header button is intercepted
-   in the capture phase so the menu always wins. Opening Sentinel opens its dialog through the shared
+   in the capture phase so the menu always wins. Opening Session opens its dialog through the shared
    dialog helpers (window.SX.sxDialog) and lets the scene-sentinel module
    render it (window.SX.sxSentinelRenderAll); this module also publishes
    window.SX.sxOpenSentinel for the notification deep-link. Everything in
@@ -95,26 +95,26 @@ window.SX.sxInit(function () {
       if (typeof window.SX.sxRenderStewardLiveListening === "function") window.SX.sxRenderStewardLiveListening();
       syncBtn(); return;
     }
-    // A fresh Sentinel visit starts a new room epoch: any
+    // A fresh Session visit starts a new room epoch: any
     // queued intent or outstanding load callback from an earlier
     // visit is stale from this moment and can neither complete nor
     // fail under this visit (see the bridge below).
     stewardRoomEpoch++;
     var stewardVisitEpoch = stewardRoomEpoch;
-    // The Sentinel view hosts the Steward room's open button, whose
+    // The Session view hosts the Steward room's open button, whose
     // handler lives in the lazy AI feature pack. Load the pack as
-    // Sentinel opens so the first click on that button is never
+    // Session opens so the first click on that button is never
     // swallowed by an unloaded pack (the pack's own first-interaction
     // autoload fires on pointerdown, but that click itself would
     // already be lost).
     if (window.__sxLoadFeatures) { try { window.__sxLoadFeatures().then(function() {
-      // Room merged into Sentinel: populate the live-listening form
+      // Room merged into Session: populate the live-listening form
       // as soon as its code lands, without waiting for a room open.
       if (stewardVisitEpoch === stewardRoomEpoch && safetyDlg && safetyDlg.open
           && typeof window.SX.sxRenderStewardLiveListening === "function") window.SX.sxRenderStewardLiveListening();
     }).catch(function(err) { stewardRoomLoadFailed(err, stewardVisitEpoch); }); } catch (e) { __sxErrLog("sentinel-feature-load", e); } }
     // Option B (2026-12-07): the Steward prompt builders ride in the
-    // lazy Scribe pack (05d moved there), so a Sentinel visit kicks
+    // lazy Scribe pack (05d moved there), so a Session visit kicks
     // that load too — the room must never open against their absence.
     if (window.__sxLoadScribe) { try { window.__sxLoadScribe().catch(function(err) { stewardRoomLoadFailed(err, stewardVisitEpoch); }); } catch (e) { __sxErrLog("sentinel-scribe-load", e); } }
     openDialog(safetyDlg);
@@ -125,7 +125,7 @@ window.SX.sxInit(function () {
   window.SX.sxOpenSentinel = goSafety;
 
   /* Steward room queued-intent bridge (2026-12-06, retest follow-up).
-     The room button lives in the Sentinel dialog, but its real click
+     The room button lives in the Session dialog, but its real click
      handler is assigned by the lazy AI feature pack (10e) only when
      the pack finishes loading. goSafety kicks the pack load, yet a
      slow pack still leaves a window where a click on the button hits
@@ -137,7 +137,7 @@ window.SX.sxInit(function () {
      A failed load restores the button as a retry and names the
      failure in the dialog's status line instead of swallowing it.
      Cancellation (bridge retest follow-up): the intent belongs to
-     one Sentinel visit. Leaving Sentinel — by any path, Escape and
+     one Session visit. Leaving Session — by any path, Escape and
      backdrop included, since every close removes the dialog's open
      attribute — cancels it on the spot and restores the button, and
      a monotonic epoch, bumped on every departure and every fresh
@@ -231,7 +231,7 @@ window.SX.sxInit(function () {
     // the Steward room…" after a queued open completed).
     stewardRoomStatus("");
     // Complete the intent only while the originating view is still
-    // up: if the user left Sentinel while the pack loaded, drop the
+    // up: if the user left Session while the pack loaded, drop the
     // click rather than opening a room over another view.
     if (!safetyDlg || !safetyDlg.open) return;
     var b = stewardRoomBtn();
@@ -257,7 +257,7 @@ window.SX.sxInit(function () {
   (function bindStewardRoomBridge() {
     var b = stewardRoomBtn();
     if (b) b.addEventListener("click", onStewardRoomClick);
-    // Every departure from Sentinel removes the dialog's open
+    // Every departure from Session removes the dialog's open
     // attribute (the shared dialog helpers are the only close path),
     // so one observer covers menu navigation, Escape and backdrop
     // closes alike — the same pattern the view-label sync uses.
@@ -336,12 +336,12 @@ window.SX.sxInit(function () {
     syncBtn();
   }
 
-  /* Room entry (Steward merged into Sentinel,
-     2026-12-12): former Steward entry points land in Sentinel with
+  /* Room entry (Steward merged into Session,
+     2026-12-12): former Steward entry points land in Session with
      the room disclosure open. Both lazy packs are awaited first —
      the room wiring rides in the feature pack, the prompt builders
      in the Scribe pack — so a first click never meets a load-stub.
-     A failed load still lands in Sentinel with a visible failure
+     A failed load still lands in Session with a visible failure
      status in the room section, so retry is reopening the room. */
   async function goSteward() {
     closeMenu();
@@ -383,7 +383,7 @@ window.SX.sxInit(function () {
      #stager / #setter are explicit view deep links (the picker
      already links #setter; it landed on the hypermap before this):
      honored at boot and on hashchange, like the list/map routes.
-     #sentinel keeps its existing boot handler in the labels module
+     #session (and legacy #sentinel) keeps its existing boot handler in the labels module
      below; #scribe stays removed (owner ruling 2026-10-27) and
      lands on Stager like the plain app route. */
   function landingDecision() {
@@ -536,7 +536,7 @@ window.SX.sxInit(function () {
   // Only a page-level scroll detaches the fixed menu from its button.
   // Inner scrollers (the Hot List behind the menu, a reasons tooltip)
   // scrolling — momentum included — must not close the menu before
-  // the click lands; that made Sentinel unreachable whenever
+  // the click lands; that made Session unreachable whenever
   // the list was still settling (Jason report 2026-12-13).
   window.addEventListener("scroll", function (ev) {
     if (!menu || menu.hidden) return;
@@ -573,7 +573,7 @@ window.SX.sxInit(function () {
     if (scoutDlg && scoutDlg.open) return "Stager";
     if (setterDlg && setterDlg.open) return "Setter";
     if ((scribeDlg && scribeDlg.open) || (scribeChoiceDlg && scribeChoiceDlg.open)) return "Scribe";
-    if (safetyDlg && safetyDlg.open) return "Sentinel";
+    if (safetyDlg && safetyDlg.open) return "Session";
     if (listDlg && listDlg.open) return listLabel();
     if (/^#\/?(?:app\/)?compare\/?$/i.test(String(location.hash || ""))) return "Compare";
     return "Hypermap";
@@ -591,7 +591,7 @@ window.SX.sxInit(function () {
   window.SX.sxCurrentViewLabel = currentLabel;
   window.SX.sxListLabel = listLabel;
   try {
-    if (String(location.hash || '') === '#sentinel') {
+    if (['#session', '#sentinel'].indexOf(String(location.hash || '')) !== -1) {
       try { history.replaceState(null, '', '#app/map'); } catch (e) { window.SX.sxErrLog("sentinel-route", e); }
       SexcapadesRuntime.TimerManager.setTimeout(function () { if (window.SX.sxOpenSentinel) window.SX.sxOpenSentinel(); }, 400);
     }
@@ -599,7 +599,7 @@ window.SX.sxInit(function () {
   window.addEventListener('message', function (ev) {
     try {
       // Origin check (BYOK plan Phase 0.3): only this app's own origin —
-      // the service worker's notification click — may open Sentinel.
+      // the service worker's notification click — may open Session.
       if (!ev || ev.origin !== window.location.origin) return;
       if (ev.data && ev.data.type === 'sexcapades-open-sentinel' && window.SX.sxOpenSentinel) window.SX.sxOpenSentinel();
     } catch (e) { window.SX.sxErrLog("sentinel-message", e); }

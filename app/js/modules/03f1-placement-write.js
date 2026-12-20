@@ -215,7 +215,7 @@
             sxTouchProfile(r);
             sxDropAttentionNode(topicId, r);
         }
-        // Canonical-widget hosts (Sentinel) clear a flank
+        // Canonical-widget hosts (Session) clear a flank
         // through the same path the placard uses.
         window.SX = window.SX || {};
         window.SX.sxClearAdvocacyReceptivity = sxClearAdvocacyReceptivity;

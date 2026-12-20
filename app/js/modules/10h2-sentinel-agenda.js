@@ -1,5 +1,5 @@
 /* ================================================================
-   10h2-sentinel-agenda.js — Sentinel room, seam 3 of the
+   10h2-sentinel-agenda.js — Session room, seam 3 of the
    sentinel-room split (2026-12-20): agenda + LLM focus contract,
    extracted verbatim from 10h-sentinel-room.js. The bodies below
    are unchanged (including stale sxErrLog file:line tags and the
@@ -54,7 +54,7 @@
     /* ---------- agenda + LLM focus contract ---------- */
     // Agenda is the shared source of truth for the bridge. Topic IDs
     // are identity; labels are display only. Steps may be untimed
-    // (Scribe scope) or timed (Setter/Sentinel guide). A topic can
+    // (Scribe scope) or timed (Setter/Session guide). A topic can
     // appear in a step and in the flat topic list; focus carries
     // both topicId and stepIndex so every device lands together.
     function normalizeAgenda(raw, topicCatalog) {
@@ -1688,7 +1688,7 @@
        2026-12-19): the agenda existed only inside the closed
        Room controls drawer, unlabelled as recommended topics,
        so the host could not locate it after launch. This preview
-       renders on the host main surface in Sentinel and in the
+       renders on the host main surface in Session and in the
        Stager room options before launch. */
     function agendaPreviewHtml(agenda, opts) {
         opts = opts || {};

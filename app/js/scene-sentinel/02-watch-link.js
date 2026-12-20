@@ -393,7 +393,7 @@
   });
   var gwExportBtn = SexcapadesRuntime.DOM.byId("gwExportBtn"), gwClearBtn = SexcapadesRuntime.DOM.byId("gwClearBtn");
   if (gwExportBtn) gwExportBtn.addEventListener("click", function () {
-    var lines = ["Sentinel — scene journal (times in Central)", ""];
+    var lines = ["Session — scene journal (times in Central)", ""];
     if (state.guide && state.guide.steps && state.guide.steps.length) { lines.push("STORY GUIDE (Way B) — scheduled steps:"); state.guide.steps.forEach(function (st) { lines.push(guideFmtClock(st.start) + "-" + guideFmtClock(st.end) + " | " + st.activity + (st.note ? " — " + st.note : "")); }); lines.push(""); }
     state.journal.slice().reverse().forEach(function (entry) {
       var align = gwAlignment(entry);
@@ -725,7 +725,7 @@
      incoming unkeyed messages still count as broadcast, so older
      unkeyed watches keep working). The same
      setup send is offered from the heat slider for a saved profile
-     (a shortcut for those in the know); Sentinel stays its home. */
+     (a shortcut for those in the know); Session stays its home. */
   var gwCfgKeyEl = SexcapadesRuntime.DOM.byId("gwCfgKey"), gwCfgTimerEl = SexcapadesRuntime.DOM.byId("gwCfgTimer"),
       gwCfgSendBtn = SexcapadesRuntime.DOM.byId("gwCfgSend"), gwCfgStatusEl = SexcapadesRuntime.DOM.byId("gwCfgStatus"),
       gwChkTargetEl = SexcapadesRuntime.DOM.byId("gwChkTarget"), gwChkTypeEl = SexcapadesRuntime.DOM.byId("gwChkType"),

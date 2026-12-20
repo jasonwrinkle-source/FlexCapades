@@ -11,7 +11,7 @@
            - Same menu items, same data-view-target routes, same
              dialogs, no capability removed. The header button shows
              the view's full name (Stager, Setter, Scene
-             Scribe, Sentinel, Hypermap, Hot List), and the
+             Scribe, Session, Hypermap, Hot List), and the
              selector items carry those same full Scene names.
            - ?ui=deck keeps its own surface and exits back here. */
         !function () {
@@ -25,7 +25,7 @@
             /* Sectioned selector (Jason, 2026-12-19): no numbers —
                they implied a mandatory sequence, and Setter/Scribe
                are optional. The two everyday doors come first,
-               Stager then Sentinel; one small
+               Stager then Session; one small
                "Optional preparation" label covers Setter and
                Scribe together rather than spending "optional"
                beside each. Section names organize the menu only —
@@ -34,7 +34,7 @@
             var VIEW_ORDER = ["scout", "safety", "setter", "scribe", "map", "list", "pasteback"];
             /* Scene hierarchy (Jason, 2026-12-19): "Scene" is
                the menu header; entries are short names (Stager,
-               Sentinel, Setter, Scribe). "Optional preparation"
+               Session, Setter, Scribe). "Optional preparation"
                is shifted right, flush with the Setter entry. */
             var VIEW_SECTIONS = [
                 { label: "Scene", targets: ["scout", "safety"] },
@@ -45,7 +45,7 @@
             ];
             var VIEW_NAMES = {
                 scout: "Stager", setter: "Setter",
-                scribe: "Scribe", safety: "Sentinel",
+                scribe: "Scribe", safety: "Session",
                 map: "Hypermap", list: "Hot List", pasteback: "Paste back"
             };
             /* Menu item names are the full Scene names from
@@ -71,7 +71,7 @@
             var BUTTON_LABELS = {
                 "Scene Scout": "Stager", "Scene Stager": "Stager",
                 "Scene Setter": "Setter", "Scene Scribe": "Scribe",
-                "Scene Sentinel": "Sentinel"
+                "Scene Sentinel": "Session", "Sentinel": "Session"
             };
             function buttonLabel(classicLabel) {
                 return BUTTON_LABELS[classicLabel] || classicLabel;

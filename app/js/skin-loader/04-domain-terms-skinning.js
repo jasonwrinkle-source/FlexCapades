@@ -35,7 +35,7 @@
      (one layout-editor tooltip, no obvious vanilla name); the map's
      "consenting adult interests" aria-label (description text, left
      alone); the "Capades Companion" name; Scribe / Setter
-     / Sentinel (feature names); "Story guide" (a document name).
+     / Session (feature names); "Story guide" (a document name).
      "kink card" needed no change — the UI already says "sync card". */
   var SX_TERM_TABLE = {
     krossmatch: { sex: "Cross Match", vanilla: "Cross Match" },
@@ -52,14 +52,14 @@
     getRatings: { sex: "Hot list · KinkTest · BDSMtest · Yes / No / Maybe · FetLife", vanilla: "Hot list", exact: true },
     heatMax: { sex: "Horndog", vanilla: "Burning" },
     heatMin: { sex: "Turned off", vanilla: "Withdrawn" },
-    /* Sentinel live roles (Jason, 2026-12-12): Sex keeps Dom/sub;
+    /* Session live roles (Jason, 2026-12-12): Sex keeps Dom/sub;
        every other skin Facilitator/Participant. Three keys for case:
        "Dom" / "Sub" capitalized, "sub" mid-sentence. */
     roleLead: { sex: "Dom", vanilla: "Facilitator" },
     roleLeadLower: { sex: "Dom", vanilla: "facilitator" },
     roleParticipantCap: { sex: "Sub", vanilla: "Participant" },
     roleParticipant: { sex: "sub", vanilla: "participant" },
-    /* Sentinel activity-input placeholder example (Jason, 2026-12-12):
+    /* Session activity-input placeholder example (Jason, 2026-12-12):
        Sex keeps "e.g. Flogging"; vanilla skins "e.g. Warm-up". */
     activityExample: { sex: "Flogging", vanilla: "Warm-up" }
   };

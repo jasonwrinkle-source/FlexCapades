@@ -13,7 +13,7 @@
      metric that lands is stamped with the step scheduled at that moment
      (entry.sched), which is how the journal fills in what was supposed to
      be happening. Playback state is session-only; the queued guide itself
-     is saved with the rest of Sentinel's local state. */
+     is saved with the rest of Session's local state. */
   var GUIDE_ACTIVITIES = ["Warm-up","Negotiation check","Bondage","Impact play","Sensation play","Teasing & denial","Oral","Manual stimulation","Penetrative sex","Orgasm control","Roleplay","Service","Worship","Free play","Aftercare","Other"];
   function guideParseClock(tok) {
     var parts = String(tok || "").trim().split(":");
@@ -185,7 +185,7 @@
     var g = state.guide;
     // Zero-profile (2026-12-07, reworked; Gap 5): when no guide is
     // queued but a talk outline exists, pre-fill the input with the
-    // outline so the user queues it with one click. The Sentinel
+    // outline so the user queues it with one click. The Session
     // reads the outline exactly as it reads a personal guide (guide
     // text) — the outline is stored the same way. No auto-queue:
     // the user still queues explicitly, and the not-ready state
@@ -208,7 +208,7 @@
     if (gwGuideStatus && !guidePlay.on) {
       // Not-ready state (2026-12-07, reworked): when no outline is
       // queued but a zero-profile selection is in effect, name the
-      // outline and where it comes from — the Sentinel needs an
+      // outline and where it comes from — the Session needs an
       // outline to monitor. The live selection check (not the guide
       // flag) is used here because there is no queued guide to carry
       // a flag yet.
@@ -688,7 +688,7 @@
         stewardSignNotice.textContent = diff.blockReason;
       } else if (isSex && diff.mutationClass === 3) {
         stewardSignNotice.hidden = false;
-        stewardSignNotice.textContent = "Sexcapades Option A rule: Scope expansion (Class 3) clears active Scene Guide signatures, pauses Sentinel if running, and requires fresh per-profile e-signing before resuming.";
+        stewardSignNotice.textContent = "Sexcapades Option A rule: Scope expansion (Class 3) clears active Scene Guide signatures, pauses Session if running, and requires fresh per-profile e-signing before resuming.";
       } else if (isSex && diff.mutationClass === 2) {
         stewardSignNotice.hidden = false;
         stewardSignNotice.textContent = "Sexcapades Option A rule: Pacing/narrowing adjustment (Class 2) logs a timestamped Amendment alongside your immutable signed baseline without voiding signatures.";
@@ -699,7 +699,7 @@
     }
     if (stewardHotSwapBtn) {
       stewardHotSwapBtn.disabled = diff.blocked || !guidePlay.on;
-      stewardHotSwapBtn.title = guidePlay.on ? "Swap upcoming steps while keeping the live timer and scene journal" : "Available while Sentinel playback is running";
+      stewardHotSwapBtn.title = guidePlay.on ? "Swap upcoming steps while keeping the live timer and scene journal" : "Available while Session playback is running";
     }
     if (stewardReplaceBtn) stewardReplaceBtn.disabled = diff.blocked;
   }
@@ -803,14 +803,14 @@
   }
   window.SX.sxSentinelRenderAll = renderAll;
 
-  // Link Scene Guide playback between Setter and Sentinel.
-  // Playing a guide ENTERS Sentinel (Jason report 2026-12-13:
-  // "program still doesn't want to enter Sentinel" — playback
-  // started, status ticked in the Setter, but the Sentinel view never
+  // Link Scene Guide playback between Setter and Session.
+  // Playing a guide ENTERS Session (Jason report 2026-12-13:
+  // "program still doesn't want to enter Session" — playback
+  // started, status ticked in the Setter, but the Session view never
   // opened, so the timed plan ran hidden behind the Setter). Every
   // Play/Run handoff routes through here, so the entry lives here:
-  // a successful queue + auto-start opens Sentinel through the view
-  // nav's opener (which closes the Setter and renders Sentinel).
+  // a successful queue + auto-start opens Session through the view
+  // nav's opener (which closes the Setter and renders Session).
   function sxEnterSentinelForGuide() {
     if (typeof window.SX.sxOpenSentinel === "function") window.SX.sxOpenSentinel();
     else if (window.SX.sxDialog) window.SX.sxDialog.openById("safetyDialog");
@@ -866,7 +866,7 @@
       if (gwPauseBtn) gwPauseBtn.click();
     } else {
       if (gwPlayBtn) gwPlayBtn.click();
-      // Resuming from the Setter enters Sentinel too — the plan the
+      // Resuming from the Setter enters Session too — the plan the
       // user just resumed is the live view, not a hidden timer.
       if (guidePlay.on && !guidePlay.paused) sxEnterSentinelForGuide();
     }

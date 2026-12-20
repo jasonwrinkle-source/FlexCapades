@@ -123,7 +123,7 @@ function classicMenu() {
     menu.appendChild(menuItem("scout", "Scene Scout", "Cast a group"));
     menu.appendChild(menuItem("setter", "Scene Setter", "Agreements"));
     menu.appendChild(menuItem("scribe", "Scene Scribe", "Stories"));
-    menu.appendChild(menuItem("safety", "Scene Sentinel", "Plan, room, signals"));
+    menu.appendChild(menuItem("safety", "Session", "Plan, room, signals"));
     return menu;
 }
 
@@ -155,7 +155,7 @@ function run(search) {
         },
         MutationObserver,
         SX: {
-            sxSyncViewButton() { viewBtn.textContent = "Scene Sentinel ▾"; }
+            sxSyncViewButton() { viewBtn.textContent = "Session ▾"; }
         }
     };
     const ctx = vm.createContext({
@@ -184,11 +184,11 @@ for (const search of ["?skin=questcapades", "?ui=classic&skin=questcapades", "?u
         "GROUP:Optional preparation", "setter", "scribe",
         "GROUP:Map & Rate", "map", "list",
         "GROUP:Utility", "sxUniversalPastebackItem"
-    ], search + " Stager/Sentinel first, Setter/Scribe under Optional preparation");
+    ], search + " Stager/Session first, Setter/Scribe under Optional preparation");
     const strongs = menu.children.filter((c) => c.getAttribute("data-view-target") || c.id)
         .map((c) => c.querySelector(".view-nav-text strong").textContent);
     assert.deepEqual(strongs, [
-        "Stager", "Sentinel", "Setter",
+        "Stager", "Session", "Setter",
         "Scribe", "Hypermap", "Hot List", "Paste back"
     ], search + " short names under Scene header, no numbers");
     const targets = menu.children.map((c) => c.getAttribute("data-view-target")).filter(Boolean).sort();
@@ -197,12 +197,12 @@ for (const search of ["?skin=questcapades", "?ui=classic&skin=questcapades", "?u
     const list = menu.querySelector('[data-view-target="list"]');
     assert.match(list.textContent, /Hot List/);
     assert.match(list.textContent, /Review \/ edit ratings/);
-    assert.equal(viewBtn.textContent, "Sentinel \u25be");
+    assert.equal(viewBtn.textContent, "Session \u25be");
     assert.equal(window.SX.sxTalkUi.buttonLabel("Hypermap"), "Hypermap");
     assert.equal(window.SX.sxTalkUi.buttonLabel("Scene Stager"), "Stager");
     assert.equal(window.SX.sxTalkUi.buttonLabel("Scene Setter"), "Setter");
     assert.equal(window.SX.sxTalkUi.buttonLabel("Scene Scribe"), "Scribe");
-    assert.equal(window.SX.sxTalkUi.buttonLabel("Scene Sentinel"), "Sentinel");
+    assert.equal(window.SX.sxTalkUi.buttonLabel("Scene Sentinel"), "Session");
     assert.equal(window.SX.sxTalkUi.buttonLabel("Hot List"), "Hot List");
     assert.equal(window.SX.sxTalkUi.buttonLabel("Unknown"), "Unknown");
 }
@@ -232,7 +232,7 @@ assert.match(VIEWS, />GibberWear monitor<\/summary>/);
 assert.ok(VIEWS.indexOf('id="gwOutputDisclosure"') < VIEWS.indexOf('id="gwMetricE"'),
     "enjoyment/heat/endurance inside GibberWear monitor");
 assert.match(CSS, /grid-template-columns: minmax\(290px, 360px\) minmax\(0, 1fr\)/,
-    "Sentinel left pane squished narrow");
+    "Session left pane squished narrow");
 assert.ok(VIEWS.indexOf('id="scribeAiDetails"') < VIEWS.indexOf('id="scribeAiPanel"'),
     "AI panel inside its disclosure");
 {
@@ -324,7 +324,7 @@ assert.match(VIEWS, />GibberWear monitor<\/summary>/);
 assert.ok(VIEWS.indexOf('id="gwOutputDisclosure"') < VIEWS.indexOf('id="gwMetricE"'),
     "enjoyment/heat/endurance inside GibberWear monitor");
 assert.match(CSS, /grid-template-columns: minmax\(290px, 360px\) minmax\(0, 1fr\)/,
-    "Sentinel left pane squished narrow");
+    "Session left pane squished narrow");
 assert.ok(VIEWS.indexOf('id="scribeAiDetails"') < VIEWS.indexOf('id="scribeAiPanel"'),
     "AI panel inside its disclosure");
 
@@ -333,7 +333,7 @@ assert.ok(VIEWS.indexOf('id="scribeAiDetails"') < VIEWS.indexOf('id="scribeAiPan
 assert.ok(TAIL.indexOf('id="scoutViewNavItem"') < TAIL.indexOf("Map &amp; Rate"),
     "classic menu lists Scene Stager before every other view");
 assert.match(SRC, /VIEW_ORDER = \["scout", "safety", "setter", "scribe", "map", "list", "pasteback"\]/,
-    "selector order: Scene Stager, Sentinel, Setter, Scribe, Hypermap, Hot List");
+    "selector order: Scene Stager, Session, Setter, Scribe, Hypermap, Hot List");
 
 // 2026-12-18 squish round: one Scene guide disclosure, clipboard
 // entry, pulse+contacts in GibberWear setup, safe signal in monitor,

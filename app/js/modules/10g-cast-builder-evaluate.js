@@ -268,7 +268,7 @@
        (2026-12-17) Stager is the primary group/roster/
        profile selection-management interface. The hypermap keeps
        the active-profile tabs (switch) and a Stager link.
-       Expected group persists via the Sentinel preregistration
+       Expected group persists via the Session preregistration
        store (same localStorage record the room reads). */
     function preregStore() {
         var api = window.SX && window.SX.sxSentinelRoom;
@@ -301,7 +301,7 @@
             '<div class="stager-top"><div class="stager-top-controls">' +
             '<p data-group-recording-as></p>' +
             /* Start/Join live only here (Jason, 2026-12-19):
-               Sentinel is the live room only and points
+               Session is the live room only and points
                back here when no room exists. Room options sit
                with Start, where they are chosen. */
             '<div class="safety-row"><button type="button" class="action-btn primary" data-group-create-room data-ui-tooltip="Create the room, show its QR. Plan loads automatically.">Start room</button> ' +
@@ -492,7 +492,7 @@
             var shell = roomShell();
             renderRoomQr(shell);
             /* No Plan/Open-room buttons here: the numbered view
-               selector carries Setter, Scribe, and Sentinel;
+               selector carries Setter, Scribe, and Session;
                duplicating them in this line is clutter. */
             var sessApi = window.SX && window.SX.sxSentinelRoom;
             var sessState = sessApi && sessApi.roomSessionState ? sessApi.roomSessionState() : null;
@@ -796,7 +796,7 @@
                 t.disabled = true; status("Starting room…");
                 roomApi.createRoomShell().then(function (sess) {
                     render();
-                    status("Room " + (sess && sess.code ? sess.code : "") + " open — opening Sentinel with the join QR shown.");
+                    status("Room " + (sess && sess.code ? sess.code : "") + " open — opening Session with the join QR shown.");
                     var nav = document.querySelector('[data-view-target="safety"]');
                     if (nav) nav.click();
                 }).catch(function (e) {

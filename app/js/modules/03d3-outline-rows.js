@@ -110,7 +110,7 @@
             const h = document.createElement("div");
             h.className = "outline-rating-group";
             /* Hot List rating form is the canonical widget, compact
-               (2026-12-16): same renderer as placard/Sentinel/library
+               (2026-12-16): same renderer as placard/Session/library
                for every shape. Row head already names the topic. */
             const canonicalHost = document.createElement("div");
             canonicalHost.className = "outline-canonical-host";

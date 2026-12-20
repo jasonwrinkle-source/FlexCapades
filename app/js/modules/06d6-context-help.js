@@ -15,7 +15,7 @@
             "use strict";
             var VIEWS = {
                 scout: { name: "Stager", anchor: "view-stager" },
-                safety: { name: "Sentinel", anchor: "view-sentinel" },
+                safety: { name: "Session", anchor: "view-sentinel" },
                 setter: { name: "Setter", anchor: "view-setter" },
                 scribe: { name: "Scribe", anchor: "view-scribe" },
                 map: { name: "Hypermap", anchor: "view-hypermap" },

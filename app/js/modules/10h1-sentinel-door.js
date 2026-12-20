@@ -1,5 +1,5 @@
 /* ================================================================
-   10h1-sentinel-door.js — Sentinel room, seam 2 of the
+   10h1-sentinel-door.js — Session room, seam 2 of the
    sentinel-room split (2026-12-20): room cap / held at the door,
    extracted verbatim from 10h-sentinel-room.js. The bodies below
    are unchanged; room-internal names they used arrive through

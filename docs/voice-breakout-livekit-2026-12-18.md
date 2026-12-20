@@ -60,7 +60,7 @@ for Sunday school, one bill, pooled ratings across all of them.
 ## Still needed to go live (credentials + agent worker)
 
 1. A LiveKit account (host/church tenant). No server access
-   needed: in Scene Sentinel the host opens "Set up voice with
+   needed: in Session the host opens "Set up voice with
    your LiveKit", pastes the project's wss:// URL, API key and
    API secret once, and gets a host voice key shown exactly
    once (save it in a password manager). The API secret is

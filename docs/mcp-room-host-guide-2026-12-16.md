@@ -25,7 +25,7 @@ controls in Advanced options.
    when asked. Write tools (`show_topic`, `highlight_reasons`, `record_breadcrumb`, `record_rating`,
    `bind_room`) may ask for confirmation the first time; allow them
    for this connector.
-2. Host phone: load your own profile, open Scene Sentinel, create the
+2. Host phone: load your own profile, open Session, create the
    room (agenda optional), show the QR code. Guests scan and are in —
    no code, key phrase, account, or connector on their phones. A guest
    already inside the app uses Join a room → Scan host QR code (live
@@ -43,9 +43,9 @@ controls in Advanced options.
    supersedes it; its code is preserved commented out, dated,
    rather than deleted. The prompt is one-flush:
    Setter construction, Scribe details (form, brief, illustration,
-   added topics), and Sentinel timing accumulate locally as you move
+   added topics), and Session timing accumulate locally as you move
    through the views — no intermediate LLM call between them. Only
-   timing has precedence (Sentinel, else Setter, else Scribe steps);
+   timing has precedence (Session, else Setter, else Scribe steps);
    topics and context accumulate. The facilitator evaluates the
    guide and Scribe material together once, silently, then starts
    the live session. The chat calls

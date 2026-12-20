@@ -101,7 +101,7 @@ const discDefault = setterCtx.sxSceneStewardDisclosure({
 });
 
 assert.ok(promptDefault.includes("Steward"), "Prompt must use Steward user-facing name");
-assert.ok(promptDefault.includes("Setter prepares, Scribe illustrates, Sentinel monitors, Steward facilitates"), "Prompt must carry the approved four-role framing");
+assert.ok(promptDefault.includes("Setter prepares, Scribe illustrates, Session monitors, Steward facilitates"), "Prompt must carry the approved four-role framing");
 assert.ok(promptDefault.includes("Slow gentle start please"), "Explicitly shared + Veil-cleared note must be included");
 assert.ok(promptDefault.includes("Water and blanket ready"), "Bob's shared note must be included");
 assert.ok(!promptDefault.includes("SECRET_PRIVATE_NOTE_NEVER_EXPORT"), "Private notes must NEVER enter Steward prompt");
@@ -155,7 +155,7 @@ const scenarios = [
     ["retraction", "omit the retracted content and derived personal inferences", "prior chat messages and provider records cannot be erased"],
     ["stop during revision", "A unilateral stop takes effect immediately", "without requiring justification or group approval"],
     ["unapproved expansion", "Never originate expansion proposals from undisclosed or out-of-scope material", "fresh per-profile e-signing"],
-    ["export not applied", "Do not claim a revision has been applied in Sentinel", "cumulative accepted-change log"],
+    ["export not applied", "Do not claim a revision has been applied in Session", "cumulative accepted-change log"],
     ["operation fidelity", "Preserve the selected mode and operation", "Operation: cross"],
     ["honest disagreement", "Honest impasse is valid", "no compulsory agreement or rating movement"]
 ];
@@ -257,7 +257,7 @@ assert.ok(scribeOnlyIll.includes("SCRIBE ILLUSTRATION"), "Illustration must surv
 assert.ok(scribeOnlyIll.includes(illustrationText), "Illustration text must survive the discussion-only splice");
 assert.ok(!scribeOnlyIll.includes("<<<SENTINEL_GUIDE_START"), "Contract must still be removed in discussion-only mode");
 
-// 2. Test Sentinel delimited parser, diff classifier, and hot-swap + Option A e-sign rules
+// 2. Test Session delimited parser, diff classifier, and hot-swap + Option A e-sign rules
 let fakeNow = 1000000;
 let savedCount = 0;
 let renderedGuideCount = 0;
@@ -386,17 +386,17 @@ vm.createContext(byokCtx);
     "negGuideSceneUnlockState",
 ].forEach(fn => vm.runInContext(extractFunction(byokSrc, fn), byokCtx));
 
-// Connect Sentinel's revision hook to Setter's Option A handler
+// Connect Session's revision hook to Setter's Option A handler
 sentinelCtx.window.SX.sxHandleGuideRevision = info => byokCtx.negGuideHandleGuideRevision(info);
 
-// Seed active running Sentinel playback (6 minutes elapsed)
+// Seed active running Session playback (6 minutes elapsed)
 const baseParsed = sentinelCtx.parsePlayGuide(baselineGuide);
 
 // Step-count parity: the Steward disclosure counter must agree with
-// Sentinel's parser on every line grammar Sentinel accepts. The old
+// Session's parser on every line grammar Session accepts. The old
 // bracket-only counter read 0 for unbracketed / single-time / T+ /
-// H:MM:SS / colon-separated guides that Sentinel had queued with
-// steps (live gates 2026-12-06: Sentinel "0 steps" vs Setter "5
+// H:MM:SS / colon-separated guides that Session had queued with
+// steps (live gates 2026-12-06: Session "0 steps" vs Setter "5
 // steps" for the same guide).
 const parityCorpus = [
     baselineGuide,
@@ -413,7 +413,7 @@ for (const text of parityCorpus) {
     assert.equal(
         setterCtx.sxStewardCountSteps(text),
         sentinelCtx.parsePlayGuide(text).steps.length,
-        "Steward step count must match Sentinel parser for: " + JSON.stringify(text.slice(0, 40))
+        "Steward step count must match Session parser for: " + JSON.stringify(text.slice(0, 40))
     );
 }
 
@@ -431,7 +431,7 @@ assert.equal(swap2.ok, true);
 assert.equal(swap2.diff.mutationClass, 2, "Pacing/narrowing adjustment must classify as Class 2");
 assert.equal(swap2.preservedElapsed, true);
 assert.equal(swap2.elapsedSec, 360, "Hot-swap must preserve live elapsed timer (360s)");
-assert.equal(sentinelCtx.guidePlay.paused, false, "Class 2 must NOT pause Sentinel playback");
+assert.equal(sentinelCtx.guidePlay.paused, false, "Class 2 must NOT pause Session playback");
 assert.equal(Object.keys(byokCtx.negGuideSigState).length, 2, "Class 2 must NOT void existing signatures");
 assert.equal(byokCtx.negGuideSignedPlayGuideBaseline, baselineGuide, "Immutable signed baseline must be preserved");
 assert.equal(byokCtx.negGuideAmendments.length, 1, "Class 2 must append a timestamped Amendment");
@@ -453,7 +453,7 @@ assert.equal(swap4.ok, false, "Class 4 revision must be blocked");
 assert.equal(swap4.reason, "blocked_class4");
 assert.equal(sentinelCtx.state.guide.revision, 2, "Blocked Class 4 must leave active guide untouched");
 
-// 2f. Class 3 (new activity added) on Sexcapades VOIDS signatures and PAUSES Sentinel
+// 2f. Class 3 (new activity added) on Sexcapades VOIDS signatures and PAUSES Session
 const class3Attempt = [
     "<<<SENTINEL_GUIDE_START rev=3>>>",
     "[00:00-05:00] Warm-up — Breath and eye contact",
@@ -469,8 +469,8 @@ const swap3 = sentinelCtx.guideHotSwap(class3Attempt, { preserveElapsed: true })
 assert.equal(swap3.ok, true);
 assert.equal(swap3.diff.mutationClass, 3, "Newly added activity must classify as Class 3");
 assert.equal(swap3.revisionResult.signaturesVoided, true, "Sexcapades Class 3 must void active signatures");
-assert.equal(swap3.revisionResult.pausedSentinel, true, "Sexcapades Class 3 must pause running Sentinel playback");
-assert.equal(sentinelCtx.guidePlay.paused, true, "Sentinel guidePlay must be paused");
+assert.equal(swap3.revisionResult.pausedSentinel, true, "Sexcapades Class 3 must pause running Session playback");
+assert.equal(sentinelCtx.guidePlay.paused, true, "Session guidePlay must be paused");
 assert.equal(Object.keys(byokCtx.negGuideSigState).length, 0, "All Sexcapades signatures must be cleared");
 assert.equal(byokCtx.negGuideSceneUnlockState().unlocked, false, "Scene unlock gate must be re-locked until fresh signing");
 
@@ -488,7 +488,7 @@ const swapMod = sentinelCtx.guideHotSwap([
 ].join("\n"), { preserveElapsed: true });
 assert.equal(swapMod.ok, true);
 assert.equal(swapMod.revisionResult.signaturesVoided, false, "Moderation skins remain unsigned — no signature voiding");
-assert.equal(sentinelCtx.guidePlay.paused, false, "Moderation skin Class 3 must not pause Sentinel for e-sign");
+assert.equal(sentinelCtx.guidePlay.paused, false, "Moderation skin Class 3 must not pause Session for e-sign");
 
 console.log("PASS: scene-steward.test.cjs (all Steward Phase 0, Veil egress, Option A e-sign, diff, hot-swap, assertions passed)");
 
