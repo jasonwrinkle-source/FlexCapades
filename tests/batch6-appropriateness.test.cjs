@@ -33,7 +33,7 @@ for (const name of ['linguacapades','techcapades','oikoscapades','vocapades','fa
     }
   }
 }
-assert.equal(topics.size,252);
+assert.equal(topics.size,273); // +21 Tech Everyday tools topics (2026-12-20)
 assert.equal(record.superseded.length,66);
 assert.equal(record.added.length,7);
 for(const id of record.added) assert(topics.has(id),id);

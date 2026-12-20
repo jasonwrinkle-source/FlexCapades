@@ -790,6 +790,140 @@ const he = "@@DATA:alias-tables.he@@";
                 color: "#a5b4fc",
                 glyph: '<path class="icon-glyph" d="M12 4a8 8 0 1 0 8 8 M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8z M19 3.5v4h-4"/>'
             },
+            /* Flexcapades skin categories: Ludocapades (7). Per-category pictograms; distinct colors and glyphs carry the category identity on the map. */
+            "Discovery and excitement": {
+                color: "#ef806e",
+                glyph: '<path class="icon-glyph" d="M12 3l2.5 5.5L20 10l-4 4 1 6-5-3-5 3 1-6-4-4 5.5-1.5Z"/>'
+            },
+            "Competition and challenge": {
+                color: "#e5a45e",
+                glyph: '<path class="icon-glyph" d="M4 12a8 8 0 1 0 16 0 8 8 0 0 0-16 0Z M12 7v5l3.5 2"/>'
+            },
+            "Company at the table": {
+                color: "#d7c15c",
+                glyph: '<path class="icon-glyph" d="M5 20V10M12 20V4M19 20v-7"/>'
+            },
+            "Making the game": {
+                color: "#82c66e",
+                glyph: '<path class="icon-glyph" d="M12 21s-6-5.5-6-10a6 6 0 0 1 12 0c0 4.5-6 10-6 10Z M12 13.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5Z"/>'
+            },
+            "Everyday playfulness": {
+                color: "#55c4a8",
+                glyph: '<path class="icon-glyph" d="M4 6h16M4 12h16M4 18h10"/>'
+            },
+            "Watching and returning": {
+                color: "#63c2c8",
+                glyph: '<path class="icon-glyph" d="M7 4h10v16H7Z M10 8h4M10 12h4"/>'
+            },
+            "A lasting pastime": {
+                color: "#5ab0da",
+                glyph: '<path class="icon-glyph" d="M12 3v18M5 8c4 2.5 10 2.5 14 0M5 16c4-2.5 10-2.5 14 0"/>'
+            },
+            /* Flexcapades skin categories: Chronocapades (6). Per-category pictograms; distinct colors and glyphs carry the category identity on the map. */
+            "Looking ahead and back": {
+                color: "#9b8cf2",
+                glyph: '<path class="icon-glyph" d="M8 11a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7Z M16 11a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7Z M3 20c.7-3.4 2.7-5 5-5s4.3 1.6 5 5M21 20c-.7-3.4-2.7-5-5-5-1.5 0-2.9.7-3.8 2"/>'
+            },
+            "A present moment": {
+                color: "#ef806e",
+                glyph: '<path class="icon-glyph" d="M12 3l2.5 5.5L20 10l-4 4 1 6-5-3-5 3 1-6-4-4 5.5-1.5Z"/>'
+            },
+            "Plans and rituals": {
+                color: "#e5a45e",
+                glyph: '<path class="icon-glyph" d="M4 12a8 8 0 1 0 16 0 8 8 0 0 0-16 0Z M12 7v5l3.5 2"/>'
+            },
+            "Time of my own": {
+                color: "#d7c15c",
+                glyph: '<path class="icon-glyph" d="M5 20V10M12 20V4M19 20v-7"/>'
+            },
+            "Time with others": {
+                color: "#82c66e",
+                glyph: '<path class="icon-glyph" d="M12 21s-6-5.5-6-10a6 6 0 0 1 12 0c0 4.5-6 10-6 10Z M12 13.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5Z"/>'
+            },
+            "Rhythms and availability": {
+                color: "#55c4a8",
+                glyph: '<path class="icon-glyph" d="M4 6h16M4 12h16M4 18h10"/>'
+            },
+            /* Flexcapades skin categories: Philiacapades (6). Per-category pictograms; distinct colors and glyphs carry the category identity on the map. */
+            "First moves": {
+                color: "#63c2c8",
+                glyph: '<path class="icon-glyph" d="M7 4h10v16H7Z M10 8h4M10 12h4"/>'
+            },
+            "Kinds of closeness": {
+                color: "#5ab0da",
+                glyph: '<path class="icon-glyph" d="M12 3v18M5 8c4 2.5 10 2.5 14 0M5 16c4-2.5 10-2.5 14 0"/>'
+            },
+            "Staying in touch": {
+                color: "#9b8cf2",
+                glyph: '<path class="icon-glyph" d="M8 11a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7Z M16 11a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7Z M3 20c.7-3.4 2.7-5 5-5s4.3 1.6 5 5M21 20c-.7-3.4-2.7-5-5-5-1.5 0-2.9.7-3.8 2"/>'
+            },
+            "Giving support": {
+                color: "#ef806e",
+                glyph: '<path class="icon-glyph" d="M12 3l2.5 5.5L20 10l-4 4 1 6-5-3-5 3 1-6-4-4 5.5-1.5Z"/>'
+            },
+            "Personal limits and candor": {
+                color: "#e5a45e",
+                glyph: '<path class="icon-glyph" d="M4 12a8 8 0 1 0 16 0 8 8 0 0 0-16 0Z M12 7v5l3.5 2"/>'
+            },
+            "Shared work and changing ties": {
+                color: "#d7c15c",
+                glyph: '<path class="icon-glyph" d="M5 20V10M12 20V4M19 20v-7"/>'
+            },
+            /* Flexcapades skin categories: Teleocapades (6). Per-category pictograms; distinct colors and glyphs carry the category identity on the map. */
+            "Finding an aim": {
+                color: "#82c66e",
+                glyph: '<path class="icon-glyph" d="M12 21s-6-5.5-6-10a6 6 0 0 1 12 0c0 4.5-6 10-6 10Z M12 13.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5Z"/>'
+            },
+            "What matters": {
+                color: "#55c4a8",
+                glyph: '<path class="icon-glyph" d="M4 6h16M4 12h16M4 18h10"/>'
+            },
+            "Reasons to strive": {
+                color: "#63c2c8",
+                glyph: '<path class="icon-glyph" d="M7 4h10v16H7Z M10 8h4M10 12h4"/>'
+            },
+            "Continuing or changing course": {
+                color: "#5ab0da",
+                glyph: '<path class="icon-glyph" d="M12 3v18M5 8c4 2.5 10 2.5 14 0M5 16c4-2.5 10-2.5 14 0"/>'
+            },
+            "Beyond my own time": {
+                color: "#9b8cf2",
+                glyph: '<path class="icon-glyph" d="M8 11a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7Z M16 11a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7Z M3 20c.7-3.4 2.7-5 5-5s4.3 1.6 5 5M21 20c-.7-3.4-2.7-5-5-5-1.5 0-2.9.7-3.8 2"/>'
+            },
+            "Enough and open-ended pursuits": {
+                color: "#ef806e",
+                glyph: '<path class="icon-glyph" d="M12 3l2.5 5.5L20 10l-4 4 1 6-5-3-5 3 1-6-4-4 5.5-1.5Z"/>'
+            },
+            /* Flexcapades skin categories: Nomocapades (6). Per-category pictograms; distinct colors and glyphs carry the category identity on the map. */
+            "Promises and favors": {
+                color: "#e5a45e",
+                glyph: '<path class="icon-glyph" d="M4 12a8 8 0 1 0 16 0 8 8 0 0 0-16 0Z M12 7v5l3.5 2"/>'
+            },
+            "Custom and fair process": {
+                color: "#d7c15c",
+                glyph: '<path class="icon-glyph" d="M5 20V10M12 20V4M19 20v-7"/>'
+            },
+            "Sharing costs and exceptions": {
+                color: "#82c66e",
+                glyph: '<path class="icon-glyph" d="M12 21s-6-5.5-6-10a6 6 0 0 1 12 0c0 4.5-6 10-6 10Z M12 13.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5Z"/>'
+            },
+            "Governing a shared resource": {
+                color: "#55c4a8",
+                glyph: '<path class="icon-glyph" d="M4 6h16M4 12h16M4 18h10"/>'
+            },
+            "After a breach": {
+                color: "#63c2c8",
+                glyph: '<path class="icon-glyph" d="M7 4h10v16H7Z M10 8h4M10 12h4"/>'
+            },
+            "Repair and dissent": {
+                color: "#5ab0da",
+                glyph: '<path class="icon-glyph" d="M12 3v18M5 8c4 2.5 10 2.5 14 0M5 16c4-2.5 10-2.5 14 0"/>'
+            },
+            /* Flexcapades skin categories: Techcapades Everyday tools (1). */
+            "Everyday tools": {
+                color: "#55c4a8",
+                glyph: '<path class="icon-glyph" d="M14.5 6.5a4 4 0 0 1 5.6-3.6l-3 3 1.4 2.8 3.4-.6a4 4 0 0 1-5.2 4L7 21.6a2 2 0 0 1-2.8-2.8l9.5-9.5a4 4 0 0 1 .8-2.8Z"/>'
+            },
         };
 
         const me = e => `<path class="icon-glyph" d="${e}"/>`, fe = (e, t, n) => `<circle class="icon-glyph" cx="${e}" cy="${t}" r="${n}"/>`, ye = {

@@ -162,6 +162,10 @@ for (const [skin, counts] of Object.entries(record23.skins)) {
     if (node.research && typeof node.research === 'object') {
       for (const [poleKey, pole] of Object.entries(node.research)) {
         if (!pole || typeof pole !== 'object' || typeof pole.reasons !== 'string') continue;
+        // Post-freeze topics (Tech Everyday tools xte0041+, 2026-12-20)
+        // are not in the freeze23 snapshot; the freeze guards only
+        // poles it recorded.
+        if (!(`${node.id}|${poleKey}` in snapshot23.skins[skin].poles)) continue;
         const digest = crypto.createHash('sha256').update(pole.reasons, 'utf8').digest('hex');
         assert.equal(
           digest,

@@ -50,7 +50,7 @@ assert.equal(ctx.window.SX.SX_SKIN_FOR_HOSTNAME("dance.capades.io"), "dancecapad
 // Picker/boot default (Jason, 2026-12-20): unknown/new hosts default
 // Flexcapades, not Sexcapades; known hosts keep their own skin and
 // ?skin= deep links still win.
-assert.equal(ctx.window.SX.SX_SKIN_FOR_HOSTNAME("philia.capades.io"), "flexcapades", "unknown/new host philia.capades.io must default flexcapades");
+assert.equal(ctx.window.SX.SX_SKIN_FOR_HOSTNAME("philia.capades.io"), "philiacapades", "philia.capades.io resolves Philiacapades (integrated 2026-12-20)");
 assert.equal(ctx.window.SX.SX_SKIN_FOR_HOSTNAME("localhost"), "flexcapades", "localhost must default flexcapades");
 assert.equal(ctx.window.SX.SX_SKIN_FOR_HOSTNAME("sex.capades.io"), "sexcapades", "sex.capades.io must still resolve to sexcapades");
 assert.equal(ctx.window.SX.SX_SKIN_FOR_HOSTNAME("sexcapades.io"), "sexcapades", "sexcapades.io must still resolve to sexcapades");

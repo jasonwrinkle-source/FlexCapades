@@ -48,7 +48,12 @@
     techcapades: { id: "techcapades", prefix: "tech", name: "Techcapades", desc: "technology", type: "stance", cluster: "society" },
     theoricapades: { id: "theoricapades", prefix: "theori", name: "Theoricapades", desc: "pure mathematics", type: "stance", cluster: "science" },
     tripcapades: { id: "tripcapades", prefix: "trip", name: "Trip", desc: "the psychedelic experience", type: "stance", cluster: "belief" },
-    vocapades: { id: "vocapades", prefix: "voca", name: "Vocapades", desc: "vocation & work", type: "stance", cluster: "everyday" }
+    vocapades: { id: "vocapades", prefix: "voca", name: "Vocapades", desc: "vocation & work", type: "stance", cluster: "everyday" },
+    ludocapades: { id: "ludocapades", prefix: "ludo", name: "Ludocapades", desc: "play, games, and returning to the table", type: "stance", cluster: "everyday" },
+    chronocapades: { id: "chronocapades", prefix: "chrono", name: "Chronocapades", desc: "time, tempo, and what others can count on", type: "stance", cluster: "everyday" },
+    philiacapades: { id: "philiacapades", prefix: "philia", name: "Philiacapades", desc: "friendship — what friends owe, offer, and leave free", type: "stance", cluster: "everyday" },
+    teleocapades: { id: "teleocapades", prefix: "teleo", name: "Teleocapades", desc: "purpose — what makes an undertaking worth it", type: "stance", cluster: "belief" },
+    nomocapades: { id: "nomocapades", prefix: "nomo", name: "Nomocapades", desc: "rules, promises, and repair", type: "stance", cluster: "society" }
   };
 
   var HOSTNAME_TO_SKIN = {};
@@ -623,9 +628,9 @@
   var CLUSTERS = [
     { id: "action", label: "Action maps — give / receive", skins: ["dancecapades", "questcapades", "sexcapades"] },
     { id: "science", label: "Science and math", skins: ["chemcapades", "biocapades", "quantacapades", "expericapades", "simulcapades", "mattercapades", "praxicapades", "theoricapades"] },
-    { id: "belief", label: "Belief and ultimate questions", skins: ["forescapades", "dharmacapades", "philoscapades", "nouscapades", "tripcapades", "fastcapades"] },
-    { id: "society", label: "Society, tech and dialogue", skins: ["poliscapades", "techcapades", "sagecapades", "discoursecapades", "metaindabacapades", "flexcapades", "responsacapades"] },
-    { id: "everyday", label: "Everyday life", skins: ["aesthcapades", "linguacapades", "vocapades", "oikoscapades"] }
+    { id: "belief", label: "Belief and ultimate questions", skins: ["forescapades", "dharmacapades", "philoscapades", "nouscapades", "tripcapades", "fastcapades", "teleocapades"] },
+    { id: "society", label: "Society, tech and dialogue", skins: ["poliscapades", "techcapades", "sagecapades", "discoursecapades", "metaindabacapades", "flexcapades", "responsacapades", "nomocapades"] },
+    { id: "everyday", label: "Everyday life", skins: ["aesthcapades", "linguacapades", "vocapades", "oikoscapades", "ludocapades", "chronocapades", "philiacapades"] }
   ];
 
   // Dynamic DOM renderer for .skin-menu, grouped by cluster
