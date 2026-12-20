@@ -77,6 +77,18 @@ function __sxLoadPackFile(name, file) {
             var el = document.createElement("script");
             el.src = __sxPackBase + file + (__sxPackBuild ? "?v=" + __sxPackBuild : "");
             el.onload = function() {
+                /* A pack that loads without registering its API is a
+                   failed load, not a cached success: reset the promise
+                   so the next intent retries instead of recursing on a
+                   resolved-but-hollow pack (YoBiche 2026-12-20). The
+                   room API registers synchronously at pack eval. */
+                if (name === "sentinel" && !(window.SX && window.SX.sxSentinelRoom)) {
+                    __sxPackPromises[name] = null;
+                    var hollow = new Error(file + " loaded without registering the room API");
+                    window.SX.sxErrLog("pack-loader-hollow", hollow);
+                    reject(hollow);
+                    return;
+                }
                 __sxPackLoadedFlags[name] = true;
                 try { window.dispatchEvent(new CustomEvent("sx-pack-loaded", { detail: { name: name } })); }
                 catch (e) { window.SX.sxErrLog("pack-loader-event", e); }

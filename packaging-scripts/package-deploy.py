@@ -38,7 +38,7 @@ EXPECTED_MANIFEST_FILES = [
     "app.css",
     "app.js",
     "vendor/qrcode.min.js",
-    "data-bootstrap.js",
+    "data-bootstrap.js", "data-sentinel.js",
     "unrated-map-template.js",
     "skin-catalog.js",
     "images/guide-avatar.jpg",

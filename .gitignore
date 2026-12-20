@@ -25,6 +25,7 @@ layout-bakes/
 /app/data/data-features.js
 /app/data/data-scribe.js
 /app/data/data-importers.js
+/app/data/data-sentinel.js
 /app/js/layout-editor.js
 /app/js/skin-loader.js
 /app/js/view-nav.js
@@ -60,6 +61,7 @@ layout-bakes/
 /site-tree/public_html/hosted/app-assets/data-features.js
 /site-tree/public_html/hosted/app-assets/data-importers.js
 /site-tree/public_html/hosted/app-assets/data-scribe.js
+/site-tree/public_html/hosted/app-assets/data-sentinel.js
 /site-tree/public_html/hosted/app-assets/docs-skin.js
 /site-tree/public_html/hosted/app-assets/embedded-communities.js
 /site-tree/public_html/hosted/app-assets/fetlife-import.json

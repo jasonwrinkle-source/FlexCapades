@@ -333,6 +333,28 @@
             '<p data-group-status role="status"></p>';
         host.insertBefore(panel, host.firstChild);
         try { if (window.SX.sxStats) window.SX.sxStats.renderHostSummary(); } catch (e) { window.SX.sxErrLog("host-stats", e); }
+        /* First-open tap queue (YoBiche 2026-12-20): a room tap
+           before the Sentinel pack lands is kept, the pack loads,
+           and the tap completes — never "try again in a moment".
+           One queued tap per button; failure names the retry. */
+        function queueRoomTap(btn) {
+            if (!btn || btn.dataset.roomTapQueued) return;
+            btn.dataset.roomTapQueued = "1";
+            btn.disabled = true;
+            status("Loading room tools…");
+            var load = window.SX && window.SX.sxLoadSentinel
+                ? window.SX.sxLoadSentinel() : Promise.reject(new Error("room loader unavailable"));
+            load.then(function () {
+                delete btn.dataset.roomTapQueued;
+                btn.disabled = false;
+                if (window.SX && window.SX.sxSentinelRoom) btn.click();
+                else status("Room tools could not be loaded — check your connection, then tap again to retry.", true);
+            }).catch(function () {
+                delete btn.dataset.roomTapQueued;
+                btn.disabled = false;
+                status("Room tools could not be loaded — check your connection, then tap again to retry.", true);
+            });
+        }
         function status(msg) {
             var el = panel.querySelector("[data-group-status]");
             if (el) el.textContent = msg;
@@ -792,7 +814,7 @@
             }
             if (t.hasAttribute && t.hasAttribute("data-group-create-room")) {
                 var roomApi = window.SX && window.SX.sxSentinelRoom;
-                if (!roomApi || !roomApi.createRoomShell) { status("Room tools are still loading — try again in a moment."); return; }
+                if (!roomApi || !roomApi.createRoomShell) { queueRoomTap(t); return; }
                 t.disabled = true; status("Starting room…");
                 roomApi.createRoomShell().then(function (sess) {
                     render();
@@ -807,7 +829,7 @@
             }
             if (t.hasAttribute && t.hasAttribute("data-group-copy-prompt")) {
                 var copyApi = window.SX && window.SX.sxSentinelRoom;
-                if (!copyApi || !copyApi.copyPromptForAi) { status("Room tools are still loading — try again in a moment."); return; }
+                if (!copyApi || !copyApi.copyPromptForAi) { queueRoomTap(t); return; }
                 copyApi.copyPromptForAi(t).then(function (res) {
                     status(res && res.ok ? "Prompt copied — paste it into your chat AI."
                         : ((res && res.error) || "Could not copy the prompt."));
@@ -816,7 +838,7 @@
             }
             if (t.hasAttribute && t.hasAttribute("data-group-leave-room")) {
                 var leaveApi = window.SX && window.SX.sxSentinelRoom;
-                if (!leaveApi || !leaveApi.leaveRoom) { status("Room tools are still loading — try again in a moment."); return; }
+                if (!leaveApi || !leaveApi.leaveRoom) { queueRoomTap(t); return; }
                 t.disabled = true;
                 Promise.resolve(leaveApi.leaveRoom()).then(function () {
                     render();
@@ -826,7 +848,7 @@
             }
             if (t.hasAttribute && t.hasAttribute("data-group-join-qr-scan")) {
                 var joinApi = window.SX && window.SX.sxSentinelRoom;
-                if (!joinApi || !joinApi.openJoinScanner) { status("Room tools are still loading — try again in a moment."); return; }
+                if (!joinApi || !joinApi.openJoinScanner) { queueRoomTap(t); return; }
                 /* Join while already in a room (Jason, 2026-12-19):
                    leave the current room on this device first (same
                    leave semantics as Leave room — the room persists
@@ -837,7 +859,7 @@
                 var inRoom = joinApi.roomSessionState
                     ? joinApi.roomSessionState() : null;
                 if (!inRoom) { joinApi.openJoinScanner(); return; }
-                if (!joinApi.leaveRoom) { status("Room tools are still loading — try again in a moment."); return; }
+                if (!joinApi.leaveRoom) { queueRoomTap(t); return; }
                 t.disabled = true;
                 status("Leaving room " + inRoom.code + " on this device first — it persists for return by code or QR.");
                 Promise.resolve(joinApi.leaveRoom()).then(function () {

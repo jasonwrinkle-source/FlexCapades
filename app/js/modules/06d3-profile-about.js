@@ -861,16 +861,27 @@
                     (win.keyLifetimeHours ? win.keyLifetimeHours + " hours" : "their default span") + ".";
             };
             if (window.SX.sxSharingSummary) fill();
-            else if (window.__sxLoadFeatures) window.__sxLoadFeatures().then(fill).catch((e) => { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("06d3-profile-about.js:831", e); });
+            else if (window.SX.sxLoadImporters) window.SX.sxLoadImporters().then(fill).catch((e) => { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("06d3-profile-about.js:831", e); });
         }
-        function sxRenderDeviceAuth(profileUuid) {
+        function sxRenderDeviceAuth(profileUuid, retried) {
             const host = e.byId("profileDeviceAuth");
             if (!host) return;
             host.innerHTML = "";
             const api = window.SX && window.SX.sxSentinelRoom;
             if (!profileUuid) return;
             if (!api || !api.authenticateThisDevice) {
-                if (window.__sxLoadFeatures) window.__sxLoadFeatures().then(() => sxRenderDeviceAuth(profileUuid)).catch((e) => { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("06d3-profile-about.js:840", e); });
+                /* Room API ships in the Sentinel pack, not features:
+                   loading features then recursing looped forever on
+                   the cached promise (YoBiche 2026-12-20). Load the
+                   right pack, retry once, then say so plainly. */
+                if (!retried && window.SX.sxLoadSentinel) {
+                    host.textContent = "Device authentication: loading room tools…";
+                    window.SX.sxLoadSentinel()
+                        .then(() => sxRenderDeviceAuth(profileUuid, true))
+                        .catch((e) => { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("06d3-profile-about.js:840", e); host.textContent = "Device authentication unavailable — room tools could not be loaded. Reopen this profile to retry."; });
+                } else {
+                    host.textContent = "Device authentication unavailable — room tools did not register. Reopen this profile to retry.";
+                }
                 return;
             }
             const line = document.createElement("p");
@@ -883,7 +894,7 @@
             syncBtn.title = "One signed QR code authenticates another device for this profile — device signing only, no profile data. Share the profile itself via Discord or file.";
             syncBtn.addEventListener("click", () => {
                 if (window.SX.sxQrAuthenticate) window.SX.sxQrAuthenticate(Hy);
-                else if (window.__sxLoadFeatures) window.__sxLoadFeatures().then(() => window.SX.sxQrAuthenticate && window.SX.sxQrAuthenticate(Hy));
+                else if (window.SX.sxLoadImporters) window.SX.sxLoadImporters().then(() => window.SX.sxQrAuthenticate && window.SX.sxQrAuthenticate(Hy));
             });
             syncRow.appendChild(syncBtn);
             const offerBtn = document.createElement("button");
@@ -892,7 +903,7 @@
             offerBtn.title = "One QR code joins the capades.io Discord and offers this profile, sealed to the recipient's public key — no QR sequence, and the sync card keeps its room.";
             offerBtn.addEventListener("click", () => {
                 if (window.SX.sxDiscordOfferViaQr) window.SX.sxDiscordOfferViaQr(Hy);
-                else if (window.__sxLoadFeatures) window.__sxLoadFeatures().then(() => window.SX.sxDiscordOfferViaQr && window.SX.sxDiscordOfferViaQr(Hy));
+                else if (window.SX.sxLoadImporters) window.SX.sxLoadImporters().then(() => window.SX.sxDiscordOfferViaQr && window.SX.sxDiscordOfferViaQr(Hy));
             });
             syncRow.appendChild(offerBtn);
             const shareBtn = document.createElement("button");
@@ -901,7 +912,7 @@
             shareBtn.title = "Preferred sharing: push this profile to Steward, mint permanent sync-card or temporary QR keys, load profiles via Steward.";
             shareBtn.addEventListener("click", () => {
                 if (window.SX.sxDiscordShareDialog) window.SX.sxDiscordShareDialog(Hy);
-                else if (window.__sxLoadFeatures) window.__sxLoadFeatures().then(() => window.SX.sxDiscordShareDialog && window.SX.sxDiscordShareDialog(Hy));
+                else if (window.SX.sxLoadImporters) window.SX.sxLoadImporters().then(() => window.SX.sxDiscordShareDialog && window.SX.sxDiscordShareDialog(Hy));
             });
             syncRow.appendChild(shareBtn); host.appendChild(syncRow);
             // Sharing window, managed here in Edit profile: standing
@@ -935,7 +946,7 @@
             winNote.textContent = "Share via Steward manages scope, QR keys (revoke and un-revoke), who got copies, and revoking or restoring the share. About shows the status.";
             host.append(winRow, winNote);
             if (window.SX.sxSharingWindow) applyWin();
-            else if (window.__sxLoadFeatures) window.__sxLoadFeatures().then(applyWin).catch((e) => { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("06d3-profile-about.js:905", e); });
+            else if (window.SX.sxLoadImporters) window.SX.sxLoadImporters().then(applyWin).catch((e) => { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("06d3-profile-about.js:905", e); });
             const pending = api.pendingDeviceClaims ? api.pendingDeviceClaims(profileUuid) : [];
             pending.forEach(claim => {
                 const row = document.createElement("p");

@@ -961,6 +961,7 @@ _build_num = _marker.group(1)
 # Keep in sync with EXPECTED_MANIFEST_FILES in package-deploy.py.
 _manifest_files = [
     "app.css", "app.js", "vendor/qrcode.min.js", "data-bootstrap.js",
+    "data-sentinel.js",
     "unrated-map-template.js", "skin-catalog.js",
     "images/guide-avatar.jpg", "images/hanky-chart.jpg",
     "images/avatar-1.jpg", "images/avatar-2.jpg", "images/avatar-3.jpg",

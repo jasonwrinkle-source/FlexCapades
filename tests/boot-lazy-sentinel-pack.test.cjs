@@ -47,4 +47,40 @@ for (const f of ["packaging-scripts/check-bundle-freshness.py",
   "packaging-scripts/package-deploy.py"]) {
   assert.ok(readFileSync(f, "utf8").includes("data-sentinel.js"), `${f} lists pack`);
 }
+
+// --- YoBiche FAIL fixes (2026-12-20): one assertion per blocker ---
+const about = readFileSync("app/js/modules/06d3-profile-about.js", "utf8");
+assert.ok(!about.includes("__sxLoadFeatures"),
+  "Profile About never loads the features pack for room/importer APIs");
+assert.match(about, /sxLoadSentinel\(\)\s*\.then\(\(\) => sxRenderDeviceAuth\(profileUuid, true\)\)/,
+  "About device-auth loads sentinel pack, retries once");
+assert.match(about, /sxLoadImporters\(\)\.then\(\(\) => window\.SX\.sxQrAuthenticate/,
+  "About QR-auth loads importer pack");
+assert.match(loader, /loaded without registering the room API/,
+  "hollow sentinel load rejects and resets the cached promise");
+assert.ok(!/signDeviceAuth[\s\S]{0,200}__sxLoadFeatures/.test(importer),
+  "06c QR-auth loads sentinel pack for signDeviceAuth");
+assert.match(interview, /Room-registered check/,
+  "Interview Me checks room registration after pack load");
+assert.match(interview, /__sxInterviewMeOpening/,
+  "Interview Me double-tap cannot open a double room");
+const stager = readFileSync("app/js/modules/10g-cast-builder-evaluate.js", "utf8");
+assert.match(stager, /function queueRoomTap\(btn\)/,
+  "first-open room tap is queued, not lost");
+assert.ok(!stager.includes("Room tools are still loading"),
+  "no lost-tap status remains in Stager room actions");
+assert.match(viewNav, /__stagerConn\.saveData/,
+  "Stager preload respects saveData");
+assert.match(viewNav, /stewardLoads\.push\(window\.SX\.sxLoadSentinel\(\)\)/,
+  "queued Steward intent waits for the sentinel pack too");
+assert.ok(readFileSync("packaging-scripts/package-deploy.py", "utf8")
+  .includes('"data-bootstrap.js", "data-sentinel.js"'),
+  "SW precache manifest carries the sentinel pack (packaging)");
+assert.ok(build.includes('"data-sentinel.js",\n    "unrated-map-template.js"'),
+  "SW precache manifest carries the sentinel pack (bundle build)");
+const gitignore = readFileSync(".gitignore", "utf8");
+assert.ok(gitignore.includes("/app/data/data-sentinel.js"), "pack gitignored");
+assert.ok(gitignore.includes("hosted/app-assets/data-sentinel.js"),
+  "hosted pack mirror gitignored");
+
 console.log("PASS: boot-lazy-sentinel-pack.test.cjs");

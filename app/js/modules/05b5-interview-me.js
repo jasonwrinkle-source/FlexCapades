@@ -401,7 +401,23 @@
         }
     }
 
+    var __sxInterviewMeOpening = null;
     function sxInterviewMeOpen(ev) {
+        /* Double-tap guard: one open in flight at a time, so a
+           second tap cannot start a second room while the pack
+           loads or the first room is being created. */
+        if (__sxInterviewMeOpening) return __sxInterviewMeOpening;
+        var opening = sxInterviewMeOpenOnce(ev);
+        if (opening && typeof opening.then === "function") {
+            __sxInterviewMeOpening = opening;
+            var clear = function () {
+                if (__sxInterviewMeOpening === opening) __sxInterviewMeOpening = null;
+            };
+            opening.then(clear, clear);
+        }
+        return opening;
+    }
+    function sxInterviewMeOpenOnce(ev) {
         // Trusted clicks only: programmatic opens never clobber
         // the clipboard (prompt auto-copy rule, 2026-12-14).
         if (ev && !ev.isTrusted) return false;
@@ -416,7 +432,12 @@
            first click still gets the room path, not the fallback. */
         if (!room && window.SX && window.SX.sxLoadSentinel) {
             return window.SX.sxLoadSentinel().then(function () {
-                return sxInterviewMeOpen(ev);
+                /* Room-registered check: a pack that loaded without
+                   registering must not recurse on its cached promise. */
+                var loaded = window.SX && window.SX.sxSentinelRoom;
+                if (!loaded || !loaded.createRoomShell || !loaded.copyPromptForAi)
+                    return sxInterviewMeCopyFallback(ev);
+                return sxInterviewMeOpenOnce(ev);
             }).catch(function () { return sxInterviewMeCopyFallback(ev); });
         }
         if (room && room.createRoomShell && room.copyPromptForAi) {

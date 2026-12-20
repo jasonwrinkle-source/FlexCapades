@@ -569,7 +569,8 @@
             const api = window.SX && window.SX.sxSentinelRoom;
             if (!pid || !vt[pid]) return;
             if (!api || !api.signDeviceAuth) {
-                if (window.__sxLoadFeatures) await window.__sxLoadFeatures();
+                /* signDeviceAuth is the Sentinel pack's room API. */
+                if (window.SX.sxLoadSentinel) await window.SX.sxLoadSentinel();
             }
             const record = sxBuildProfileRecord(pid, true);
             const uuid = record.profileUuid || record.identity && record.identity.id;
