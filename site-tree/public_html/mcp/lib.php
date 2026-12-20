@@ -1750,6 +1750,7 @@ function cap_room_public(array $room, ?int $sinceSeq = null): array {
         'participants' => $room['participants'] ?? null,
         'rating_state' => cap_rating_state_public($room, $sinceSeq),
         'encounter_ledger' => cap_encounter_ledger($room),
+        'conversational_counters' => $room['conversational_counters'] ?? null,
         'pending_comments' => array_values(array_filter(
             $room['comments'] ?? [],
             function ($c) { return empty($c['picked_up']); })),
@@ -2034,9 +2035,13 @@ function cap_host_floor(array &$store, array $room, string $roomId, array $body)
         $anonymous = !empty($raw['anonymous']);
         $name = trim((string)($raw['name'] ?? ''));
         if (mb_strlen($name) > 80) return false;
-        return ['name' => $anonymous ? 'a participant'
+        $person = ['name' => $anonymous ? 'a participant'
             : ($name !== '' ? $name : 'a participant'),
             'anonymous' => $anonymous];
+        if (isset($raw['since']) && is_numeric($raw['since'])) {
+            $person['since'] = (int)$raw['since'];
+        }
+        return $person;
     };
     $holder = ($body['holder'] ?? null) === null ? null : $person($body['holder']);
     $queueRaw = $body['queue'] ?? [];
@@ -2153,6 +2158,76 @@ function cap_host_rating_state(array &$store, array $room, string $roomId, array
     $incoming['topic_changed_seq'] = $changedSeq;
     $incoming['at'] = gmdate('c');
     $store['rooms'][$roomId]['rating_state'] = $incoming;
+    return cap_room_public($store['rooms'][$roomId]);
+}
+
+/* Conversational counters (Jason 2026-12-20, Clawdia audit):
+   host phone forwards its room-life ledger summary so the MCP
+   facilitator sees the same counters as the host-device
+   facilitator. Whitelist sanitizer: counters/timestamps, fixed
+   choice keys, topic IDs with skin, addressable names only.
+   No content, private, Veiled, or free-text fields survive;
+   seat IDs are dropped; a vanilla room can never carry a Sex
+   topic entry. Activity counters are labelled activity, never
+   emotion; safety signals have no path here. */
+function cap_sanitize_conv_value($value, int $depth) {
+    if ($depth > 5) return null;
+    if (is_bool($value) || $value === null) return $value;
+    if (is_int($value)) return max(-1000000, min(1000000, $value));
+    if (is_float($value)) return is_finite($value) ? round($value, 3) : null;
+    if (is_string($value)) return mb_substr($value, 0, 300);
+    if (!is_array($value)) return null;
+    $out = [];
+    foreach ($value as $k => $v) {
+        if (count($out) >= 80) break;
+        if (is_int($k)) {
+            $clean = cap_sanitize_conv_value($v, $depth + 1);
+            if ($clean !== null || $v === null) $out[] = $clean;
+            continue;
+        }
+        $key = (string)$k;
+        if (!preg_match('/^[A-Za-z0-9_.:-]{1,80}$/', $key)) continue;
+        if (in_array($key, ['id','seat_id','senderId','text','content',
+            'private','privateWord','note_text','transcript'], true)) continue;
+        $clean = cap_sanitize_conv_value($v, $depth + 1);
+        if ($clean !== null || $v === null) $out[$key] = $clean;
+    }
+    return $out;
+}
+function cap_host_conversational_counters(array &$store, array $room, string $roomId, array $body): array {
+    $raw = $body['conversational_counters'] ?? null;
+    if (!is_array($raw) || ($raw['kind'] ?? '') !== 'conversational_counters') {
+        return ['_code' => 400, 'error' => 'invalid_conversational_counters',
+            'error_description' => 'host_conversational_counters needs conversational_counters {kind: conversational_counters, seq, steering, silence, airtime, movement, repair, unasked, activity_counters}'];
+    }
+    $clean = cap_sanitize_conv_value($raw, 0);
+    if (!is_array($clean)) {
+        return ['_code' => 400, 'error' => 'invalid_conversational_counters',
+            'error_description' => 'conversational counters were not readable'];
+    }
+    // Vanilla law at emission: Sex-topic entries cannot render
+    // for a vanilla room, whatever the host phone sent.
+    if (($room['skin'] ?? '') !== 'sexcapades') {
+        if (is_array($clean['steering']['time_per_topic'] ?? null)) {
+            $clean['steering']['time_per_topic'] = array_values(array_filter(
+                $clean['steering']['time_per_topic'],
+                function ($e) { return !is_array($e) || ($e['skin'] ?? '') !== 'sexcapades'; }));
+        }
+        if (is_array($clean['movement']['by_topic'] ?? null)) {
+            foreach ($clean['movement']['by_topic'] as $tid => $entry) {
+                if (is_array($entry) && ($entry['skin'] ?? '') === 'sexcapades') {
+                    unset($clean['movement']['by_topic'][$tid]);
+                }
+            }
+        }
+    }
+    $seq = (int)($clean['seq'] ?? 0);
+    $current = $room['conversational_counters'] ?? null;
+    if (is_array($current) && $seq <= (int)($current['seq'] ?? 0)) {
+        return cap_room_public($room) + ['deduped' => true];
+    }
+    $clean['at'] = gmdate('c');
+    $store['rooms'][$roomId]['conversational_counters'] = $clean;
     return cap_room_public($store['rooms'][$roomId]);
 }
 
@@ -2384,6 +2459,7 @@ function cap_room_host_action(string $action, array $body): void {
         if ($action === 'host_floor') return cap_host_floor($store, $room, $roomId, $body);
 
         if ($action === 'host_rating_state') return cap_host_rating_state($store, $room, $roomId, $body);
+        if ($action === 'host_conversational_counters') return cap_host_conversational_counters($store, $room, $roomId, $body);
 
         if ($action === 'host_tabletop_response') return cap_host_tabletop_response($store, $room, $roomId, $body);
         if ($action === 'host_ghost_state') return cap_host_ghost_state($store, $room, $roomId, $body);
@@ -2432,10 +2508,10 @@ function cap_handle_room(array $body): void {
     }
     if ($action === 'create') { cap_room_create($body); return; }
 
-    if (in_array($action, ['poll', 'ack', 'close', 'host_focus', 'host_comment', 'host_floor', 'host_rating_state', 'host_ghost_state', 'host_config', 'host_tabletop_response'], true)) { cap_room_host_action($action, $body); return; }
+    if (in_array($action, ['poll', 'ack', 'close', 'host_focus', 'host_comment', 'host_floor', 'host_rating_state', 'host_ghost_state', 'host_config', 'host_tabletop_response', 'host_conversational_counters'], true)) { cap_room_host_action($action, $body); return; }
 
     cap_send_json(400, ['error' => 'invalid_action',
-        'error_description' => 'action must be create, poll, ack, host_focus, host_comment, host_floor, host_rating_state, host_ghost_state, host_config, host_tabletop_response or close']);
+        'error_description' => 'action must be create, poll, ack, host_focus, host_comment, host_floor, host_rating_state, host_ghost_state, host_config, host_tabletop_response, host_conversational_counters or close']);
 }
 
 function cap_room_by_code(array $store, string $code): ?array {

@@ -141,6 +141,7 @@ parts = [
     "10h1-sentinel-door.js",
     "10h2-sentinel-agenda.js",
     "10h3-sentinel-receipt.js",
+    "10h4-conversational-ledger.js",
     "10h-sentinel-room.js"
 ]
 

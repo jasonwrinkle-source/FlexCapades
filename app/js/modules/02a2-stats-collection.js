@@ -139,6 +139,27 @@
                     var f = String(info.facilitator_type || "none"), o = String(info.operation || "exploration");
                     h.facilitator[f] = (h.facilitator[f] || 0) + 1;
                     h.operation[o] = (h.operation[o] || 0) + 1;
+                    // Conversational close-out (2026-12-20): aggregate
+                    // counters only, host device only, own rooms only.
+                    // No names, seat IDs, topic IDs, or content; this
+                    // is the aftermath record the audit allowed —
+                    // no server store, no named drift, no roster
+                    // attendance history.
+                    if (info.conversational && typeof info.conversational === "object") {
+                        var c = info.conversational;
+                        var conv = h.conversational || (h.conversational = { sessions: 0 });
+                        conv.sessions += 1;
+                        ["topics_focused","agenda_topics_covered","agenda_topics_original",
+                         "outside_agenda_focuses","wandering_focuses","host_overrides",
+                         "vetoed_count","revisits","identified_seconds_total","floor_turns",
+                         "transfers_while_held","comments_typed","comments_dictated",
+                         "pace_votes","shared_rating_changes","repair_signals",
+                         "agenda_never_focused_count","suggested_never_focused_count"]
+                        .forEach(function (k) {
+                            conv[k] = (conv[k] || 0) + Math.max(0, Number(c[k]) || 0);
+                        });
+                        conv.last_room_seconds = Math.max(0, Number(c.room_seconds) || 0);
+                    }
                     SexcapadesRuntime.Storage.local.set("sx_host_stats", JSON.stringify(h));
                     renderHostSummary();
                 } catch (e) { window.SX.sxErrLog("host-stats", e); }
@@ -156,7 +177,16 @@
                         (h.agendaSteps ? " of " + h.agendaSteps + " agenda steps" : "") +
                         (h.subgroups ? " · " + h.subgroups + " subgroups" : "") +
                         " · facilitator: " + mix(h.facilitator) + " · operation: " + mix(h.operation) +
-                        ". Your rooms only, kept on this device; no content, no one else's data.";
+                        (h.conversational && h.conversational.sessions
+                            ? " Conversational counters across " + h.conversational.sessions +
+                              " rooms: " + (h.conversational.floor_turns || 0) + " speaker-identification turns, " +
+                              (h.conversational.shared_rating_changes || 0) + " shared-rating changes, " +
+                              (h.conversational.pace_votes || 0) + " pace votes, " +
+                              (h.conversational.repair_signals || 0) + " say-that-again signals, agenda covered " +
+                              (h.conversational.agenda_topics_covered || 0) + " of " +
+                              (h.conversational.agenda_topics_original || 0) + " original topics."
+                            : "") +
+                        " Your rooms only, kept on this device; no content, no one else's data.";
                 } catch (e) { window.SX.sxErrLog("host-stats", e); }
             }
             function roomClose(info) {
@@ -168,7 +198,9 @@
                     operation: String(info.operation || "").slice(0, 16),
                     completion: String(info.completion || "").slice(0, 16),
                     duration_seconds: Math.max(0, Math.round(Number(info.duration_seconds) || ((Date.now() - sessionStart) / 1000))),
-                    topics_focused: Math.max(0, Math.min(5000, Number(info.topics_focused) || 0)) });
+                    topics_focused: Math.max(0, Math.min(5000, Number(info.topics_focused) || 0)),
+                    conversational: info.conversational && typeof info.conversational === "object"
+                        ? info.conversational : null });
             }
             try {
                 document.addEventListener("visibilitychange", function () {

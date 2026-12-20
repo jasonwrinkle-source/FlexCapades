@@ -261,6 +261,22 @@ $db->exec('CREATE TABLE IF NOT EXISTS room_close_stats (
     facilitator_type TEXT, operation TEXT, completion TEXT, duration_seconds INTEGER,
     topics_focused INTEGER, catalog_version TEXT,
     created_at DATETIME DEFAULT CURRENT_TIMESTAMP)');
+/* Conversational close-out counters (2026-12-20): aggregate only,
+   no names/seat IDs/topic IDs/content. Columns added in place so
+   existing stores migrate without losing rows. */
+$roomCloseCols = [];
+foreach ($db->query('PRAGMA table_info(room_close_stats)') as $col) {
+    $roomCloseCols[] = $col['name'];
+}
+foreach (['conv_floor_turns','conv_identified_seconds','conv_pace_votes',
+          'conv_shared_rating_changes','conv_repair_signals',
+          'conv_outside_agenda','conv_wandering','conv_vetoed',
+          'conv_agenda_covered','conv_agenda_original',
+          'conv_comments_typed','conv_comments_dictated'] as $convCol) {
+    if (!in_array($convCol, $roomCloseCols, true)) {
+        $db->exec('ALTER TABLE room_close_stats ADD COLUMN ' . $convCol . ' INTEGER');
+    }
+}
 
 // Parse input
 $input = json_decode(file_get_contents('php://input'), true);
@@ -533,7 +549,15 @@ if ($action === 'survey') {
     $catalogVersion = substr((string)($input['catalog_version'] ?? ''), 0, 64);
     $cleanId = function ($v, $n = 64) { return substr(preg_replace('/[^a-zA-Z0-9_-]/', '', (string)$v), 0, $n); };
     if ($action === 'room_close') {
-        $stmt = $db->prepare('INSERT INTO room_close_stats (uuid, skin, room_size, facilitator_type, operation, completion, duration_seconds, topics_focused, catalog_version) VALUES (:uuid, :skin, :room_size, :facilitator_type, :operation, :completion, :duration_seconds, :topics_focused, :catalog_version)');
+        /* Small-room suppression: conversational counters persist
+           only for rooms of 5+ admitted seats; below that they
+           could identify by elimination, so zeros are stored. */
+        $conv = is_array($input['conversational'] ?? null) ? $input['conversational'] : [];
+        $convOk = intval($input['room_size'] ?? 0) >= 5;
+        $convInt = function ($k) use ($conv, $convOk) {
+            return $convOk ? max(0, min(100000, intval($conv[$k] ?? 0))) : 0;
+        };
+        $stmt = $db->prepare('INSERT INTO room_close_stats (uuid, skin, room_size, facilitator_type, operation, completion, duration_seconds, topics_focused, catalog_version, conv_floor_turns, conv_identified_seconds, conv_pace_votes, conv_shared_rating_changes, conv_repair_signals, conv_outside_agenda, conv_wandering, conv_vetoed, conv_agenda_covered, conv_agenda_original, conv_comments_typed, conv_comments_dictated) VALUES (:uuid, :skin, :room_size, :facilitator_type, :operation, :completion, :duration_seconds, :topics_focused, :catalog_version, :cft, :cis, :cpv, :csrc, :crs, :coa, :cw, :cv, :cac, :cao, :cct, :ccd)');
         $stmt->bindValue(':uuid', $uuid, SQLITE3_TEXT);
         $stmt->bindValue(':skin', normalizeSkinId($input['skin'] ?? '', $PREFIX_TO_SKIN), SQLITE3_TEXT);
         $stmt->bindValue(':room_size', max(0, min(500, intval($input['room_size'] ?? 0))), SQLITE3_INTEGER);
@@ -543,6 +567,18 @@ if ($action === 'survey') {
         $stmt->bindValue(':duration_seconds', max(0, min(86400, intval($input['duration_seconds'] ?? 0))), SQLITE3_INTEGER);
         $stmt->bindValue(':topics_focused', max(0, min(5000, intval($input['topics_focused'] ?? 0))), SQLITE3_INTEGER);
         $stmt->bindValue(':catalog_version', $catalogVersion, SQLITE3_TEXT);
+        $stmt->bindValue(':cft', $convInt('floor_turns'), SQLITE3_INTEGER);
+        $stmt->bindValue(':cis', $convInt('identified_seconds_total'), SQLITE3_INTEGER);
+        $stmt->bindValue(':cpv', $convInt('pace_votes'), SQLITE3_INTEGER);
+        $stmt->bindValue(':csrc', $convInt('shared_rating_changes'), SQLITE3_INTEGER);
+        $stmt->bindValue(':crs', $convInt('repair_signals'), SQLITE3_INTEGER);
+        $stmt->bindValue(':coa', $convInt('outside_agenda_focuses'), SQLITE3_INTEGER);
+        $stmt->bindValue(':cw', $convInt('wandering_focuses'), SQLITE3_INTEGER);
+        $stmt->bindValue(':cv', $convInt('vetoed_count'), SQLITE3_INTEGER);
+        $stmt->bindValue(':cac', $convInt('agenda_topics_covered'), SQLITE3_INTEGER);
+        $stmt->bindValue(':cao', $convInt('agenda_topics_original'), SQLITE3_INTEGER);
+        $stmt->bindValue(':cct', $convInt('comments_typed'), SQLITE3_INTEGER);
+        $stmt->bindValue(':ccd', $convInt('comments_dictated'), SQLITE3_INTEGER);
         $stmt->execute();
         echo json_encode(['ok' => true, 'action' => 'room_close_logged']);
     } else {

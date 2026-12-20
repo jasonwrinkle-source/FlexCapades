@@ -1430,6 +1430,46 @@ function tool_room_status(string $name, array $args, array $auth): array {
                 . '; operation=' . ($cfg['operation'] ?? 'unset')
                 . '; agenda_topics=' . count($cfg['agenda_topic_ids'] ?? $status['agenda'] ?? [])
             : '; none reported yet') . '.';
+    $conv = $status['conversational_counters'] ?? null;
+    $convText = '';
+    if (is_array($conv)) {
+        $st = is_array($conv['steering'] ?? null) ? $conv['steering'] : [];
+        $si = is_array($conv['silence'] ?? null) ? $conv['silence'] : [];
+        $ai = is_array($conv['airtime'] ?? null) ? $conv['airtime'] : [];
+        $rp = is_array($conv['repair'] ?? null) ? $conv['repair'] : [];
+        $un = is_array($conv['unasked'] ?? null) ? $conv['unasked'] : [];
+        $ac = is_array($conv['activity_counters'] ?? null) ? $conv['activity_counters'] : [];
+        $convText = ' Conversational counters (counters/timestamps only; no content/private/Veiled):'
+            . ' agenda covered ' . (int)($st['agenda_topics_covered'] ?? 0)
+            . ' of ' . (int)($st['agenda_topics_original'] ?? 0)
+            . ' original topics, outside-agenda ' . (int)($st['outside_agenda_focuses'] ?? 0)
+            . ', wandering ' . (int)($st['wandering_focuses'] ?? 0)
+            . ', host overrides ' . (int)($st['host_overrides'] ?? 0)
+            . ', vetoed ' . (int)($st['vetoed_count'] ?? 0)
+            . ' (deviation is neutral; meandering is the design).'
+            . ' Silence: ' . (isset($si['seconds_since_focus']) && $si['seconds_since_focus'] !== null
+                ? (int)$si['seconds_since_focus'] . 's since focus' : 'no focus yet')
+            . ' — silence is not a position, private responses are invisible here.'
+            . ' Airtime (identification, not speaking): ' . (int)($ai['turns'] ?? 0)
+            . ' turns, largest share ' . (int)round(100 * (float)($ai['max_share'] ?? 0))
+            . '%, seats never identified ' . (int)($ai['seats_never_identified'] ?? 0)
+            . (!empty($ai['never_identified_names'])
+                ? ' (' . implode(', ', array_slice((array)$ai['never_identified_names'], 0, 10)) . ')'
+                : ' (names withheld in small rooms/Veiled)')
+            . '; invite, never obligate.'
+            . ' Repair: ' . (int)($rp['explicit_signals'] ?? 0) . ' explicit say-that-again signals.'
+            . ' Unasked: agenda never focused '
+            . (!empty($un['agenda_never_focused']) ? implode(', ', array_slice((array)$un['agenda_never_focused'], 0, 20)) : 'none')
+            . '; suggested never focused '
+            . (!empty($un['suggested_never_focused']) ? implode(', ', array_slice((array)$un['suggested_never_focused'], 0, 20)) : 'none')
+            . '; vetoed topics counted only, never resurface one.'
+            . ' Activity counters (not emotion; never name an emotion from these): pace votes '
+            . (int)($ac['paceVotes'] ?? 0) . ', comments ' . (int)($ac['comments'] ?? 0)
+            . ', floor claims ' . (int)($ac['floorClaims'] ?? 0)
+            . ', shared-rating changes ' . (int)($ac['sharedRatingChanges'] ?? 0)
+            . '. Movement detail per flank is in structuredContent.conversational_counters.movement'
+            . ' (aggregate only, sharers only, correlation is not causation).';
+    }
     $floorText = ' Current speaker: '
         . (is_array($holder)
             ? (!empty($holder['anonymous']) ? 'anonymous participant'
@@ -1445,7 +1485,7 @@ function tool_room_status(string $name, array $args, array $auth): array {
                     . ', reason_sync=' . $status['reason_sync']['state']
                     . ', focus events to seq ' . $room['seq']
                     . ', host acked to ' . $room['acked_seq'] . '.'
-                    . $participantText . $tabletopText . $floorText . $ghostText . $proposedText . $configText . $paceText . $commentText]],
+                    . $participantText . $tabletopText . $floorText . $ghostText . $proposedText . $configText . $paceText . $convText . $commentText]],
             'structuredContent' => $status];
 }
 

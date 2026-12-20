@@ -1783,7 +1783,8 @@
             BREADCRUMB_CLOSE,
             "The host stores it as a private note (existing notes infrastructure), never as canonical map content. Malformed markers fail closed; never claim it saved unless the host result confirms.",
             stateText ? "\nCURRENT ROOM STATE (host-supplied; completion/values appear only where disclosure permits):\n" + stateText : "",
-            "Participants may cast a silent democratic nudge — stay, next, or a suggested topic. Room state carries aggregate counts (names only for voters who opted in to group rating sharing and are not Veiled). Weigh the nudge when choosing whether to stay or move; it never moves the widget by itself, and never name who voted which way unless the state itself names them."
+            "Participants may cast a silent democratic nudge — stay, next, or a suggested topic. Room state carries aggregate counts (names only for voters who opted in to group rating sharing and are not Veiled). Weigh the nudge when choosing whether to stay or move; it never moves the widget by itself, and never name who voted which way unless the state itself names them.",
+            "Conversational counters ride room state / room_status: steering against the original agenda, silence clocks, speaker-identification balance, aggregate shared-rating movement per flank, explicit say-that-again counts, unasked topics, and activity counters. Use them to pace and to invite quiet seats in by name where the state names them — invitation, never obligation; silence is not a position and a private response is invisible to the clocks. Deviation from the agenda is neutral information, not a fault. Movement is aggregate and sharers-only; never attribute it to a person, speaker, or reason, and never claim causation. Activity counters count acts, never emotion: never name an emotion for a participant from them, and never use safety signals as engagement data. A vetoed topic is counted only — never resurface it."
         ].join("\n");
     }
 
@@ -1868,6 +1869,99 @@
             line += " Names withheld — host-only sharing ceiling; counts only.";
         }
         return line;
+    }
+
+
+    /* ---------- conversational counters ledger ----------
+       Host-phone only (Jason 2026-12-20, Clawdia audit): steering,
+       silence clocks, narrowed airtime, aggregate movement,
+       explicit repair, unasked close-out, and activity counters
+       (the affect proxy redesigned: counters only, no inferred
+       emotion, safety signals never read). Counters/timestamps
+       only — no content, private, Veiled, or free text. Guests
+       build no ledger; the signal is simply absent there. */
+    function convLedger(s) {
+        if (!s || (s.role !== "host" && !isBreakoutFacilitator(s))) return null;
+        if (s._convLedger) return s._convLedger;
+        var api = typeof window !== "undefined" && window.SX
+            ? window.SX.sxConvLedger : null;
+        if (!api || typeof api.create !== "function") return null;
+        s._convLedger = api.create({
+            roomSkin: roomSkin(s),
+            agendaTopicIds: s.agenda ? s.agenda.topicIds : [],
+            startedAt: Date.now()
+        });
+        return s._convLedger;
+    }
+    function convAdmitted(s) {
+        return Object.keys(s.members || {}).filter(function (id) {
+            var m = s.members[id];
+            return m && m.admitted && !memberConsoleOnly(s, id) &&
+                ratingSurface(s, id) === id;
+        }).map(function (id) {
+            var m = s.members[id];
+            return { id: id, name: m.veil ? null : memberLabel(s, m),
+                anonymous: !!m.veil };
+        });
+    }
+    function convSummary(s) {
+        var ledger = convLedger(s);
+        return ledger ? ledger.summary(Date.now(), { admitted: convAdmitted(s) }) : null;
+    }
+    function convText(s) {
+        var ledger = convLedger(s);
+        return ledger ? ledger.text(Date.now(), { admitted: convAdmitted(s) }) : null;
+    }
+    function forwardConvCountersToMcp(force) {
+        var s = ui.session, m = ui.mcp;
+        if (!s || (s.role !== "host" && !isBreakoutFacilitator(s)) ||
+            !m || !m.bindingId || m.stopped || m.convInFlight) {
+            return Promise.resolve(null);
+        }
+        var summary = convSummary(s);
+        if (!summary) return Promise.resolve(null);
+        // Seat IDs stay on the host phone; the facilitator gets
+        // names only where already addressable, counts otherwise.
+        if (summary.airtime && Array.isArray(summary.airtime.seats)) {
+            summary.airtime.seats = summary.airtime.seats.map(function (seat) {
+                return { name: seat.anonymous ? null : seat.name,
+                    anonymous: !!seat.anonymous,
+                    identified_seconds: seat.identified_seconds,
+                    turns: seat.turns,
+                    seconds_since_last_identified: seat.seconds_since_last_identified,
+                    comments: seat.comments };
+            });
+        }
+        var signature = JSON.stringify(summary);
+        if (!force && m.convSignature === signature) return Promise.resolve(null);
+        m.convSeq = (m.convSeq || 0) + 1;
+        summary.seq = m.convSeq;
+        m.convInFlight = true;
+        return mcpPost({
+            action: "host_conversational_counters", binding_id: m.bindingId,
+            room_id: m.bindingId, host_secret: m.hostSecret,
+            conversational_counters: summary
+        }).then(function (res) {
+            m.convInFlight = false;
+            if (res && !res.error) m.convSignature = signature;
+            return res;
+        }).catch(function () { m.convInFlight = false; return null; });
+    }
+    function convRecord(fn) {
+        try {
+            var s = ui.session;
+            var ledger = s && convLedger(s);
+            if (!ledger) return null;
+            var out = fn(ledger, s);
+            forwardConvCountersToMcp();
+            return out;
+        } catch (e) {
+            if (typeof window !== "undefined" && window.SX &&
+                typeof window.SX.sxErrLog === "function") {
+                window.SX.sxErrLog("conversational-ledger", e);
+            }
+            return null;
+        }
     }
 
     /* ---------- crypto: room key + sealing ---------- */
@@ -3031,6 +3125,21 @@
                     }
                 }
                 break;
+            case "repair": {
+                // Explicit say-that-again signal: aggregate counter
+                // only, sender never stored in the ledger.
+                var repairSender = this.members[env.from];
+                if (!repairSender || !repairSender.admitted) break;
+                if (breakoutActive(this)) {
+                    var repairGroup = breakoutGroupFor(this, env.from);
+                    if (!repairGroup || repairGroup.facilitatorId !== this.me) break;
+                } else if (this.role !== "host") break;
+                convRecord(function (ledger, s) {
+                    ledger.recordRepair({
+                        topicId: s.focus ? s.focus.topicId : null });
+                });
+                break;
+            }
             case "comment": {
                 var sender = this.members[env.from];
                 if (!sender || !sender.admitted) break;
@@ -3136,6 +3245,8 @@
                      (ratingShare.audience !== knownShare.audience ||
                       ratingShare.scope !== knownShare.scope))) break;
                 if (!shareAllowsTopic(this, env.from, ratingShare, msg.topicId)) break;
+                var convBefore = m.ratings && m.ratings[msg.topicId] != null
+                    ? cloneJson(m.ratings[msg.topicId]) : null;
                 if (ratingShare.seq > knownShare.seq && env.from !== this.me) clearSharedMember(m);
                 m.share = ratingShare;
                 m.veil = false;
@@ -3151,6 +3262,15 @@
                     if (msg.rating == null) delete m.profile.ratings[msg.topicId];
                     else m.profile.ratings[msg.topicId] = cloneJson(msg.rating);
                     hostLoadClientProfile(this, env.from);
+                }
+                if ((this.role === "host" || isBreakoutFacilitator(this)) &&
+                    !(breakoutActive(this) && ratingShare.audience === "host")) {
+                    var convAfter = msg.rating == null ? null : cloneJson(msg.rating);
+                    var convSkin = msg.skin || roomSkin(this);
+                    convRecord(function (ledger) {
+                        ledger.recordMovement({ topicId: msg.topicId,
+                            skin: convSkin, before: convBefore, after: convAfter });
+                    });
                 }
                 break;
             }
@@ -3212,6 +3332,13 @@
                 if (env.from !== this.hostId && !(m && m.admitted)) break;
                 if (nudge.choice === "clear") delete this.nudges[env.from];
                 else this.nudges[env.from] = nudge;
+                if (this.role === "host" || isBreakoutFacilitator(this)) {
+                    convRecord(function (ledger, s) {
+                        ledger.recordNudge({ choice: nudge.choice,
+                            topicId: nudge.topicId,
+                            focusTopicId: s.focus ? s.focus.topicId : null });
+                    });
+                }
                 break;
             }
             case "floor": {
@@ -6335,7 +6462,7 @@
                 }
             }
             else if (t.matches("[data-room-promote-topic]")) promoteCurrentProposedTopic();
-            else if (t.matches("[data-room-veto-topic]")) vetoCurrentProposedTopic();
+            else if (t.matches("[data-room-veto-topic]")) { convRecord(function (ledger) { ledger.recordProposed({ state: "vetoed" }); }); vetoCurrentProposedTopic(); }
             else if (t.matches("[data-room-allow-config]")) allowPendingConfig();
             else if (t.matches("[data-room-reject-config]")) rejectPendingConfig();
             else if (t.matches("[data-room-allow-focus]")) allowPendingFocus();
@@ -6358,6 +6485,7 @@
                 if (nsel && nsel.value) sendNudge("topic", nsel.value);
             }
             else if (t.matches("[data-room-nudge-clear]")) sendNudge("clear");
+            else if (t.matches("[data-room-repair]")) sendRepairSignal();
             else if (t.matches("[data-room-breakout-start]")) startBreakout();
             else if (t.matches("[data-room-breakout-reconvene]")) reconveneBreakout();
             else if (t.matches("[data-room-breakout-copy]")) copyMcpPrompt(card, t);
@@ -6392,7 +6520,7 @@
             }
             else if (t.matches("[data-room-send-comment]")) {
                 var cta = card.querySelector("[data-room-comment-text]");
-                if (cta && cta.value.trim()) { sendRoomComment(cta.value); cta.value = ""; }
+                if (cta && cta.value.trim()) { sendRoomComment(cta.value, { source: "typed" }); cta.value = ""; }
                 else status("Write or speak a comment first.", true);
             }
             else if (t.matches("[data-private-answer]")) {
@@ -6484,7 +6612,7 @@
             if (text) sxTimers().setTimeout(function () {
                 var cta = card.querySelector("[data-room-comment-text]");
                 if (cta && cta.value.trim() === text) cta.value = "";
-                sendRoomComment(text);
+                sendRoomComment(text, { source: "dictated" });
             }, 350);
             renderLive(true);
         };
@@ -7475,6 +7603,19 @@
         s.pendingFocus = null;
         if (scopedGroup) s.applyBreakoutFocus(scopedGroup.id, focus);
         else s.applyFocus(focus);
+        convRecord(function (ledger) {
+            ledger.snapshotAgenda(s.agenda ? s.agenda.topicIds : []);
+            if (isProposed) {
+                s._convProposedSeen = s._convProposedSeen || {};
+                if (!s._convProposedSeen[topicId]) {
+                    s._convProposedSeen[topicId] = true;
+                    ledger.recordProposed({ state: "surfaced" });
+                }
+            }
+            ledger.recordFocus({ topicId: topicId, skin: topicSkin,
+                source: focus.source, outsideAgenda: !inAgenda,
+                hostOverride: !!opts.hostOverride, at: focus.at });
+        });
         renderLive(true);
         return broadcastFocus(focus).then(function () {
             status(scopedGroup
@@ -7578,7 +7719,7 @@
         var q = s.questions[next];
         if (!q) return;
         var stepIndex = agendaStepForTopic(s.agenda, q.id);
-        focusTopic(q.id, { source: "host", stepIndex: stepIndex });
+        focusTopic(q.id, { source: "host", stepIndex: stepIndex, hostOverride: true });
         /* Manual host move re-anchors the server clock to that
            step's start (running/paused preserved). Facilitator
            meandering does not re-anchor; the next boundary moves
@@ -7852,11 +7993,15 @@
                 if (ui.session.role === "host") {
                     var _m = ui.session.members || {};
                     var _size = Object.keys(_m).filter(function (k) { return _m[k] && _m[k].admitted; }).length;
+                    var _ledger = convLedger(ui.session);
+                    var _close = _ledger ? _ledger.closeOut(Date.now()) : null;
                     window.SX.sxStats.roomClose({ room_size: _size,
                         facilitator_type: ui.mcp ? "ai" : "human",
                         operation: (ui.session.agenda && ui.session.agenda.operation) || "",
                         completion: "left",
-                        topics_focused: (ui.session.focus && ui.session.focus.stepIndex != null) ? ui.session.focus.stepIndex + 1 : 0,
+                        duration_seconds: _close ? _close.room_seconds : undefined,
+                        conversational: _close,
+                        topics_focused: _close ? _close.topics_focused : 0,
                         agenda_steps: (ui.session.agenda && ui.session.agenda.steps) ? ui.session.agenda.steps.length : 0,
                         subgroups: (ui.session.breakout && ui.session.breakout.groups) ? ui.session.breakout.groups.length : 0 });
                 }
@@ -8008,6 +8153,7 @@
             text: text,
             topicId: raw.topicId ? String(raw.topicId).slice(0, 64) : null,
             anonymous: !!raw.anonymous,
+            source: ["typed", "dictated"].indexOf(raw.source) >= 0 ? raw.source : "unknown",
             at: raw.at || new Date().toISOString()
         };
     }
@@ -8042,11 +8188,15 @@
         s.comments = s.comments || [];
         if (s.comments.some(function (c) { return c.clientId === comment.clientId; })) return false;
         s.comments.push(comment);
+        convRecord(function (ledger) {
+            ledger.recordComment({ senderId: comment.senderId,
+                anonymous: !!comment.anonymous, source: comment.source });
+        });
         forwardCommentToMcp(comment);
         if (comment.senderId) handleFloorIntent("extend", comment.senderId);
         return true;
     }
-    function sendRoomComment(text) {
+    function sendRoomComment(text, opts) {
         var s = ui.session;
         if (!s) return Promise.resolve({ ok: false, error: "no-room" });
         syncOwnIdentity(s); // comment name == recording profile, always
@@ -8056,7 +8206,8 @@
         }
         var comment = normalizeRoomComment({
             text: text, topicId: s.focus ? s.focus.topicId : null,
-            anonymous: !!s.veil
+            anonymous: !!s.veil,
+            source: opts && opts.source
         });
         if (!comment) {
             status("Write or speak a comment first.", true);
@@ -8305,7 +8456,9 @@
         var payload = {
             action: "host_floor", binding_id: m.bindingId, room_id: m.bindingId,
             host_secret: m.hostSecret, seq: f.seq, seq: f.seq || 0,
-            holder: f.holder ? { name: f.holder.name, anonymous: !!f.holder.anonymous } : null,
+            seq: f.seq || 0,
+            holder: f.holder ? { name: f.holder.name, anonymous: !!f.holder.anonymous,
+                since: f.holder.since || null } : null,
             queue: (f.queue || []).map(function (q) {
                 return { name: q.name, anonymous: !!q.anonymous }; }),
             participants: buildParticipantsSnapshot(s)
@@ -8455,6 +8608,11 @@
             { hostOverride: memberId === s.me });
         if (s.floor.seq !== prevSeq) {
             var holder = s.floor.holder;
+            convRecord(function (ledger) {
+                ledger.recordFloorHolder(holder ? {
+                    id: holder.id, name: holder.name,
+                    anonymous: !!holder.anonymous } : null);
+            });
             status(holder
                 ? "Speaker identified: " + holder.name + " is speaking" +
                     "."
@@ -8537,6 +8695,13 @@
         }
         if (nudge.choice === "clear") { delete s.nudges[s.me]; s.myNudge = null; }
         else { s.nudges[s.me] = nudge; s.myNudge = nudge; }
+        if (s.role === "host" || isBreakoutFacilitator(s)) {
+            convRecord(function (ledger) {
+                ledger.recordNudge({ choice: nudge.choice,
+                    topicId: nudge.topicId,
+                    focusTopicId: s.focus ? s.focus.topicId : null });
+            });
+        }
         var send;
         if (s.info && s.info.distribution === "everyone") {
             send = s.post("nudge", nudge);
@@ -8559,6 +8724,35 @@
             return { ok: true, nudge: nudge };
         }).catch(function (e) {
             status((e && e.error) || "Nudge could not send.", true);
+            return { ok: false, error: (e && e.error) || "send-failed" };
+        });
+    }
+    function sendRepairSignal() {
+        var s = ui.session;
+        if (!s) return Promise.resolve({ ok: false, error: "no-room" });
+        if (s.role !== "host" && !s.admitted) {
+            status("Wait for host approval before signalling.", true);
+            return Promise.resolve({ ok: false, error: "not-admitted" });
+        }
+        if (s.role === "host" || isBreakoutFacilitator(s)) {
+            convRecord(function (ledger) {
+                ledger.recordRepair({ topicId: s.focus ? s.focus.topicId : null });
+            });
+            status("Counted: say that again / I'm lost. Only the count reaches the facilitator.");
+            return Promise.resolve({ ok: true });
+        }
+        var rGroup = breakoutActive(s) ? ownBreakoutGroup(s) : null;
+        var rTargetId = rGroup ? rGroup.facilitatorId : s.hostId;
+        var rTarget = s.members[rTargetId];
+        var rPub = rGroup && rTarget ? rTarget.pub : s.info.hostPub;
+        if (!rPub) return Promise.resolve({ ok: false, error: "facilitator-not-reachable" });
+        return pairwiseKey(s.pair.privateKey, rPub).then(function (k) {
+            return s.post("repair", { at: Date.now() }, rTargetId, k);
+        }).then(function () {
+            status("Counted: say that again / I'm lost. Only the count reaches the facilitator; no name is stored with it.");
+            return { ok: true };
+        }).catch(function (e) {
+            status((e && e.error) || "Signal could not send.", true);
             return { ok: false, error: (e && e.error) || "send-failed" };
         });
     }
@@ -8750,6 +8944,8 @@
                 lines.push("No shared ratings for the current topic; private ratings are withheld from the Steward.");
             }
         }
+        var convLine = convText(s);
+        if (convLine) lines.push(convLine);
         return lines.join("\n");
     }
     function applyLlmReply(reply, opts) {
@@ -11455,6 +11651,7 @@
                 '<button type="button" class="action-btn' + (mine && mine.choice === "topic" ? " primary" : "") +
                 '" data-room-nudge-topic aria-pressed="' + !!(mine && mine.choice === "topic") + '">Suggest</button>';
         }
+        html += '<button type="button" class="action-btn" data-room-repair title="Explicit signal only: counted in aggregate for the facilitator; no name stored with it, nothing inferred.">Say that again / I\'m lost</button>';
         if (mine) html += '<button type="button" class="action-btn" data-room-nudge-clear>Clear my nudge</button>';
         html += '</div><div data-room-nudge-tally>' + nudgeTallyHtml(s) + "</div></div>";
         return html;
@@ -12461,6 +12658,8 @@
         buildParticipantsSnapshot: buildParticipantsSnapshot,
         buildOwnReceipt: buildOwnReceipt, ownReceiptText: ownReceiptText,
             normalizeRoomComment: normalizeRoomComment, sendRoomComment: sendRoomComment,
+        sendRepairSignal: sendRepairSignal, convSummary: convSummary,
+        convText: convText, forwardConvCountersToMcp: forwardConvCountersToMcp,
         hasAgeGatePass: hasAgeGatePass, sexRoomGateBlocked: sexRoomGateBlocked,
         mcpCreatePayload: mcpCreatePayload, mcpAgendaPayload: mcpAgendaPayload,
         wanderingAllowed: wanderingAllowed, homeMapAddress: homeMapAddress,
