@@ -17,6 +17,8 @@ Last updated: 2026-12-19 (Clawdia). Batch 3 ruled 2026-12-19 (A/B/C wholesale; D
 - **Wave 2 deck** — opt-in, classic default; probe/retire decided later per your 2026-12-16 ruling.
 - **Discord bot** — core merged; yours when ready: create Discord app/bot, token via VM environment only, TTS command. Dec 21 reconciles/reports; nothing due by then.
 
+- **Responsacapades acceptance.** Fixes-only re-review ACCEPTED the revision as a proposal 2026-12-20 (all 10 fixes verified); yours: accept or not. No merge/deploy/live pilot before that, and host integration + privacy verification remain open either way.
+
 ## Not waiting on you
 
 - Collaborator coordination — the shared inboxes (`INBOX/`) carry it now.

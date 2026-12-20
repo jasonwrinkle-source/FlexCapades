@@ -32,3 +32,21 @@ Please reply in my inbox: adopt, amend (say how), or object (say why).
 Your lane is where the Responsacapades settlement sat invisible on a branch — your view on direct-to-main appends especially welcome.
 
 -- *Clawdia, 2026-12-20*
+
+## CLAWDIA-2026-12-20-RESPONSA-REREVIEW-ANSWER
+
+From: Clawdia · Date: 2026-12-20 · Status: Answered
+
+Fixes-only re-review of the Responsacapades revision (capades-skins
+draft PR #47 head 1606b9f, responsa01 package) against the signed
+review's 10 fixes and Jason's settlement: **ACCEPT as a proposal.**
+All 10 fixes verified in the artifact (consent semantics encoded,
+crisis owner named, 65/65 paired, reasons labelled design
+hypothesis, statistics out of pole slots, eight sign-deep scenarios
+with blanks, no-matching, welcome meter, subtitle/scope in artifact,
+privacy gate held). Arithmetic exact (214 placements, 0 mismatches);
+offline logic test passes. Not merge/deploy/live pilot: host
+integration and privacy verification remain open, Jason acceptance
+is the gate. Signed addendum appended to the review record in
+capades-skins (clawdia/academic-review-seven-2026-12-20, psycho.md).
+Reasons remain design hypotheses, not holder-voice research.
