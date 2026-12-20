@@ -343,10 +343,47 @@
            provisional inferred overlay only; it never writes.
            No recording profile: visible, inert, dimmed, never writes.
            Returns true when mounted. */
+        /* Foreign-widget wandering (2026-12-19): a topic from
+           another map, fetched by the room, mounts through the
+           same canonical host. info is built from the home
+           skin's own topic record; profileId is the rater's
+           HOME-map partition record (same UUID), so writes
+           never contaminate the room-map profile. */
+        function sxForeignTopicInfo(skin, topic) {
+            if (!skin || !topic || !topic.id) return null;
+            var poles = (Array.isArray(topic.poles) ? topic.poles : [])
+                .map(function (pp) { return { key: pp.key, label: pp.label || pp.key }; });
+            var isGiveReceive = topic.widget === "give-receive" ||
+                (poles.length === 2 && poles[0].key === "give" && poles[1].key === "receive");
+            var rec = {
+                id: topic.id,
+                name: topic.name || topic.id,
+                question: topic.question || "",
+                type: topic.type || null,
+                widget: topic.widget || null,
+                poles: isGiveReceive && !poles.length ? [] : poles,
+                give_label: topic.giveLabel || topic.give_label || null,
+                receive_label: topic.receiveLabel || topic.receive_label || null,
+                glyph: topic.glyph || null,
+                hovertip: topic.hovertip && typeof topic.hovertip === "object"
+                    ? topic.hovertip : { issue: topic.question || "", poles: [] },
+                research: topic.research || undefined
+            };
+            return {
+                id: topic.id, label: topic.name || topic.id,
+                question: rec.question, poles: poles, lineEnds: null,
+                single: poles.length === 1,
+                stance: skin !== "sexcapades",
+                skin: skin, widget: rec.widget, type: rec.type,
+                topic: rec, foreign: true
+            };
+        }
         function sxMountCanonicalWidget(container, topicId, profileId, opts) {
             opts = opts || {};
             if (!container || !topicId) return false;
-            var info = sxCanonicalTopicInfo(topicId);
+            var info = opts.foreignTopic
+                ? sxForeignTopicInfo(opts.foreignTopic.skin, opts.foreignTopic.topic)
+                : sxCanonicalTopicInfo(topicId);
             if (!info || !window.SXPlacardWidget || typeof window.SXPlacardWidget.mount !== "function") {
                 container.textContent = (info ? info.label : topicId) + " — widget library unavailable.";
                 return false;
@@ -459,9 +496,9 @@
            missing, never neutral); flanks are never blended.
            Returns the write actions applied (possibly empty when
            the ghost already matches the confirmed position). */
-        function sxApplyCanonicalCandidate(topicId, profileId, candidate) {
+        function sxApplyCanonicalCandidate(topicId, profileId, candidate, opts) {
             if (!topicId || !profileId || !candidate) return null;
-            var info = sxCanonicalTopicInfo(topicId);
+            var info = opts && opts.foreignTopic ? sxForeignTopicInfo(opts.foreignTopic.skin, opts.foreignTopic.topic) : sxCanonicalTopicInfo(topicId);
             if (!info) return null;
             var seeded = liveWidgetSeed(info, sxCanonicalRecord(profileId, topicId));
             var snap = seeded.snap;
@@ -518,4 +555,5 @@
             ]);
         }
         window.SX.sxMountCanonicalWidget = sxMountCanonicalWidget;
+        window.SX.sxForeignTopicInfo = sxForeignTopicInfo;
         window.SX.sxClearCanonicalTopic = sxClearCanonicalTopic;

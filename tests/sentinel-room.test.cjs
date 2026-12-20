@@ -443,12 +443,12 @@ const room = require("../app/js/modules/10h-sentinel-room.js");
   ack = acks().at(-1);
   assert.deepStrictEqual([ack.seq, ack.status, ack.decision], [2, "applied", "approve"]);
 
-  // Wrong skin and unknown topic fail closed with named acks.
+  // Sex topic into a vanilla (Quest) room fails closed: vanilla law.
   pollResponse = { ok: true,
     events: [{ seq: 3, skin: "sexcapades", topic_id: "xqu0001", at: "2026-12-16T18:57:00Z" }] };
   await room.pollMcpOnce();
   assert.strictEqual(mcpHost.focus.topicId, "xqu9999");
-  assert.strictEqual(acks().at(-1).status, "rejected-wrong-skin");
+  assert.strictEqual(acks().at(-1).status, "rejected-vanilla-law");
   pollResponse = { ok: true,
     events: [{ seq: 4, skin: "questcapades", topic_id: "xqu0000", at: "2026-12-16T18:58:00Z" }] };
   await room.pollMcpOnce();

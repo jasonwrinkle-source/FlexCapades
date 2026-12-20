@@ -670,6 +670,21 @@ function cap_room_age_gate_ok(array $room): bool {
         || !empty($room['age_gate_attested_18_plus']);
 }
 
+/* Vanilla law (Jason, 2026-12-19): cross-map wandering is
+   allowed, but a vanilla room may NEVER surface a Sex topic.
+   Refusal is server-side on every surfacing path (focus,
+   agenda, propose, reasons, ghost, note, receipt/export);
+   the Sex room may surface vanilla topics, and vanilla-to-
+   vanilla wandering is allowed. */
+function cap_wandering_allowed(array $room, $topicSkin): bool {
+    if (!cap_valid_skin_id($topicSkin)) return false;
+    if (cap_is_adult_skin($topicSkin)) {
+        return cap_is_adult_skin($room['skin'] ?? null)
+            && cap_room_age_gate_ok($room);
+    }
+    return true;
+}
+
 function cap_require_adult_room_binding($bindingToken, string $skin): array {
     $resolved = cap_resolve_binding($bindingToken);
     if (!$resolved) {
@@ -692,10 +707,11 @@ function cap_normalize_agenda($agenda, string $defaultSkin): ?array {
         if (is_string($item)) $item = ['topic_id' => $item];
         if (!is_array($item) || empty($item['topic_id']) || !is_string($item['topic_id'])) return null;
         $skin = $item['skin'] ?? $defaultSkin;
-        // One room, one map: an agenda may not smuggle another
-        // map's topics (above all Sex topics) into a room whose
-        // age-gate attestation does not cover them.
-        if (!cap_valid_skin_id($skin) || $skin !== $defaultSkin) return null;
+        // Mixed-map agenda (wandering): foreign topics allowed,
+        // except Sex topics into a vanilla room — refused here
+        // at creation, server-side (vanilla law).
+        if (!cap_valid_skin_id($skin)
+            || (cap_is_adult_skin($skin) && !cap_is_adult_skin($defaultSkin))) return null;
         $out[] = ['skin' => $skin, 'topic_id' => $item['topic_id']];
     }
     return $out;
@@ -1302,7 +1318,7 @@ function cap_record_room_note_event(string $bindingToken, string $skin,
         if (!isset($store['rooms'][$roomId])
             || $store['rooms'][$roomId]['status'] !== 'open') return null;
         $room = &$store['rooms'][$roomId];
-        if (($room['skin'] ?? null) !== $skin || !cap_room_age_gate_ok($room)) return null;
+        if (!cap_wandering_allowed($room, $skin)) return null;
         $clientId = (string)($payload['client_id'] ?? '');
         if ($clientId !== '') {
             foreach (($room['events'] ?? []) as $event) {
@@ -1384,7 +1400,7 @@ function cap_record_ghost_event(string $bindingToken, string $skin,
         if (!isset($store['rooms'][$roomId])
             || $store['rooms'][$roomId]['status'] !== 'open') return null;
         $room = &$store['rooms'][$roomId];
-        if (($room['skin'] ?? null) !== $skin || !cap_room_age_gate_ok($room)) return null;
+        if (!cap_wandering_allowed($room, $skin)) return null;
         $clientId = (string)($payload['client_id'] ?? '');
         if ($clientId !== '') {
             foreach (($room['events'] ?? []) as $event) {
@@ -1479,7 +1495,7 @@ function cap_record_proposed_topic_event(string $bindingToken, string $skin,
         if (!isset($store['rooms'][$roomId])
             || $store['rooms'][$roomId]['status'] !== 'open') return null;
         $room = &$store['rooms'][$roomId];
-        if (($room['skin'] ?? null) !== $skin || !cap_room_age_gate_ok($room)) return null;
+        if (!cap_wandering_allowed($room, $skin)) return null;
         $clientId = (string)($topic['provenance']['client_id'] ?? '');
         if ($clientId !== '') {
             foreach (($room['events'] ?? []) as $event) {
@@ -1843,7 +1859,7 @@ function cap_handle_room(array $body): void {
         $agenda = cap_normalize_agenda($body['agenda'] ?? null, $skin);
         if ($agenda === null) {
             cap_send_json(400, ['error' => 'invalid_agenda',
-                'error_description' => 'agenda entries are {skin, topic_id} on the room map, max 200']);
+                'error_description' => 'agenda entries are {skin, topic_id}, max 200; Sex topics are refused in a vanilla room (vanilla law)']);
         }
         $initialConfig = null;
         if (isset($body['config'])) {
@@ -1937,13 +1953,13 @@ function cap_handle_room(array $body): void {
                 $source = (string)($body['source'] ?? 'host');
                 $clientSeq = isset($body['client_focus_seq'])
                     ? (int)$body['client_focus_seq'] : null;
-                if (!cap_valid_skin_id($skin) || $skin !== $room['skin']
+                if (!cap_valid_skin_id($skin) || !cap_wandering_allowed($room, $skin)
                     || !is_string($topicId)
                     || !preg_match('/^[A-Za-z0-9_.:-]{1,64}$/', $topicId)
                     || !in_array($source, ['host', 'timer', 'steward',
                         'external', 'host-allow', 'host-seed'], true)) {
                     return ['_code' => 400, 'error' => 'invalid_focus',
-                        'error_description' => 'host_focus needs the room skin, an exact topic_id, and a host source'];
+                        'error_description' => 'host_focus needs an allowed map skin (vanilla law: no Sex topic into a vanilla room), an exact topic_id, and a host source'];
                 }
                 // Idempotent retry: a lost response must not mint a
                 // second event for the same host-phone focus.
@@ -2340,6 +2356,18 @@ function cap_handle_room(array $body): void {
                                 if ($seq >= $currentSeq) {
                                     $store['rooms'][$roomId]['current_focus'] = $event;
                                 }
+                                // Approved wandering topic joins the
+                                // mixed-map agenda with its home skin.
+                                $inAgenda = false;
+                                foreach ($store['rooms'][$roomId]['agenda'] as $ai) {
+                                    if (($ai['skin'] ?? null) === ($event['skin'] ?? null)
+                                        && ($ai['topic_id'] ?? null) === ($event['topic_id'] ?? null)) $inAgenda = true;
+                                }
+                                if (!$inAgenda && !empty($event['skin']) && !empty($event['topic_id'])) {
+                                    $store['rooms'][$roomId]['agenda'][] = [
+                                        'skin' => $event['skin'],
+                                        'topic_id' => $event['topic_id']];
+                                }
                             }
                             break;
                         }
@@ -2443,7 +2471,7 @@ function cap_record_focus_event(string $bindingToken, string $skin, string $topi
         if (!isset($store['rooms'][$roomId])
             || $store['rooms'][$roomId]['status'] !== 'open') return null;
         $room = &$store['rooms'][$roomId];
-        if (($room['skin'] ?? null) !== $skin || !cap_room_age_gate_ok($room)) return null;
+        if (!cap_wandering_allowed($room, $skin)) return null;
         $event = cap_append_focus_event($room, $skin, $topicId, 'mcp-chat');
         return $event + ['host_profile_uuid' => $room['host_profile_uuid'],
                          'room_code' => $room['room_code']];
@@ -2466,7 +2494,7 @@ function cap_record_reason_event(string $bindingToken, string $skin,
         if (!isset($store['rooms'][$roomId])
             || $store['rooms'][$roomId]['status'] !== 'open') return null;
         $room = &$store['rooms'][$roomId];
-        if (($room['skin'] ?? null) !== $skin || !cap_room_age_gate_ok($room)) return null;
+        if (!cap_wandering_allowed($room, $skin)) return null;
         $event = cap_append_reason_event($room, $skin, $topicId, $mode, $reasons);
         return $event + ['room_code' => $room['room_code']];
     });
@@ -2483,7 +2511,7 @@ function cap_record_breadcrumb_event(string $bindingToken, string $skin,
         if (!isset($store['rooms'][$roomId])
             || $store['rooms'][$roomId]['status'] !== 'open') return null;
         $room = &$store['rooms'][$roomId];
-        if (($room['skin'] ?? null) !== $skin || !cap_room_age_gate_ok($room)) return null;
+        if (!cap_wandering_allowed($room, $skin)) return null;
         $room['seq']++;
         $event = [
             'seq' => $room['seq'], 'type' => 'breadcrumb', 'at' => gmdate('c'),

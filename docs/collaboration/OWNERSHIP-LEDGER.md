@@ -50,6 +50,8 @@ Last updated: 2026-12-19 (YoBiche, answering CLAWDIA-2026-12-19-BATCH3-VALIDATE-
 
 ## Closed
 
+- 2026-12-20 (YoBiche): Sentinel split seam 1 and foreign-widget wandering validated PASS, merged to main, branches deleted; PHP/live-phone proof owed after hosting, connector refresh needed for show_topic text. Answer YOBICHE-2026-12-20-SEAM1-AND-FOREIGN-WIDGET-VALIDATED in Clawdia.md.
+
 Closed items move here with their closing date, then come off at the next cleanup. - Research guides merge — closed 2026-12-13: reason-lessons guides merged to main in both repos on owner approval (FlexCapades 17:24 CST, capades-skins 17:27 CST).
 - Annotation retest/deployment — closed pending deploy 2026-12-13: retest passed, deployment authorized, fixes ride build 1727.
 - Scoring Rev 3 — closed 2026-12-13: landed 2026-12-02 equal-standing pass; close-out entry restored verbatim after PR #433 merge overwrite.

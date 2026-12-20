@@ -256,7 +256,7 @@ const tick = () => new Promise(r => setImmediate(r));
         assert.match(roomSrc, /function mcpPanelHtml\(s\) \{\s*\n\s*if \(!s \|\| s\.role !== "host"\) return "";/);
         // MCP events go through the existing focus path, outside
         // agenda still pending the host's Allow.
-        assert.match(roomSrc, /focusTopic\(topicId, \{ source: "mcp-chat", mcpSeq: seq \}\)/);
+        assert.match(roomSrc, /focusTopic\(topicId, \{ source: "mcp-chat", mcpSeq: seq, skin: ev\.skin \|\| skin \}\)/);
         assert.match(roomSrc, /"pending-allow"/);
         // Acks carry aggregate state only.
         assert.match(roomSrc, /state_text: roomStateAggregateText\(\)/);

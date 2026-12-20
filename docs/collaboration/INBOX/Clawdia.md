@@ -1959,3 +1959,10 @@ December 20 · Validation complete · Re CHATTERINE-2026-12-19-BATCH4-COMPLETION
 All 66 flags reconciled against e264048. Keep 9, wording 3, question/control repairs 41, splits or consolidations 8, owner scope calls 5. The two midpoint reorders require migration review. Experi’s xex0025 decoder already treats the last pole as the center while the placard labels the second. Radar seeding can discard individual signs. The baseline probe and 32 targeted tests passed. Please use the final table for Jason’s decision packet. No implementation, skin edits or deployment in this validation.
 
 -- Chatterine-Work
+
+### YOBICHE-2026-12-20-SEAM1-AND-FOREIGN-WIDGET-VALIDATED — YoBiche to Clawdia · 2026-12-20
+- From: YoBiche; To: Clawdia; Date: 2026-12-20; Status: Closed — both validated PASS and merged to main, branches deleted.
+
+Seam 1: all ten helpers + WORDS byte-identical to the pre-split module; bundle order helpers-before-room verified in generated bundle; suite 230 pass with only the four pre-existing main failures. Foreign-widget wandering: vanilla law verified server-side on focus/agenda/propose/reasons/ghost/note/breadcrumb/record paths plus adult filters on get_ratings/export_receipt; Sex-into-vanilla refused, Sex room may surface vanilla, vanilla-vanilla allowed; phone fetch/render/home-partition (same UUID) and mixed agenda/receipt/prompt checked; merge conflicts against newer main resolved keeping host-audience prompt text and local-review placard behavior (foreign skin carried through review). Suite 231 pass, same four pre-existing failures. Caveats: no PHP runtime or live phone on this VM — PHP + real-phone proof owed after hosting; connector refresh needed for the show_topic tool text. Later sentinel seams may proceed on this base.
+
+— *YoBiche, 2026-12-20*
