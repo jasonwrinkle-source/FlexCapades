@@ -936,7 +936,7 @@
                 if (!promptBuilt && !briefText && !mtCtx) return null;
                 var scopeIds = [];
                 try {
-                    scopeIds = Array.from(e.byId("scribeEncounterScope")?.querySelectorAll("input:checked") || [], x => x.value);
+                    scopeIds = window.SX.sxScribeScopeIds();
                 } catch (_) { scopeIds = []; }
                 var zeroDoorwayIds = scopeIds.slice();
                 if (!zeroDoorwayIds.length || zeroDoorwayIds.length > 24) {
@@ -971,7 +971,7 @@
             const plan = sxEncounterPlan(ids, scribeOperation, {
                 match: raw, length: scribeLengthValue, unit: scribeLengthUnit, detail: scribeDetailLevel,
                 customizedBrief: Boolean(String(scribeGuideBriefText || "").trim()),
-                selectedIds: scribeEncounterHandoff?.topicIds || Array.from(e.byId("scribeEncounterScope")?.querySelectorAll("input:checked") || [], x => x.value),
+                selectedIds: scribeEncounterHandoff?.topicIds || window.SX.sxScribeScopeIds(),
                 exactScope: Array.isArray(scribeEncounterHandoff?.topicIds)
             });
             if (plan.unavailableSelected?.length) return null;
@@ -1076,7 +1076,7 @@
                 peak: rawMatchData.peak.filter(e => !e.fantasyOnly),
                 aftercare: rawMatchData.aftercare.filter(e => !e.fantasyOnly)
             });
-            const promptMatchData = isStory && sxScribeIsDiscussion() ? sxEncounterPlan(castIds, scribeOperation, {match:filteredMatchData, length:scribeLengthValue, unit:scribeLengthUnit, detail:scribeDetailLevel, customizedBrief: Boolean(String(scribeGuideBriefText || "").trim()), selectedIds: scribeEncounterHandoff?.topicIds || Array.from(e.byId("scribeEncounterScope")?.querySelectorAll("input:checked") || [], x=>x.value), exactScope: Array.isArray(scribeEncounterHandoff?.topicIds)}) : sxBudgetPromptMatchData(filteredMatchData);
+            const promptMatchData = isStory && sxScribeIsDiscussion() ? sxEncounterPlan(castIds, scribeOperation, {match:filteredMatchData, length:scribeLengthValue, unit:scribeLengthUnit, detail:scribeDetailLevel, customizedBrief: Boolean(String(scribeGuideBriefText || "").trim()), selectedIds: scribeEncounterHandoff?.topicIds || window.SX.sxScribeScopeIds(), exactScope: Array.isArray(scribeEncounterHandoff?.topicIds)}) : sxBudgetPromptMatchData(filteredMatchData);
             if (promptMatchData.unavailableSelected?.length) {
                 e.byId("sceneAvailability").textContent = scribeEncounterHandoff ? "The customized encounter contains topics no longer eligible. Return to Setter and revise the plan before generating." : "One or more selected topics are no longer eligible. Refresh your topic selection before generating.";
                 e.byId("scenePromptText").value = ""; scribePromptCache = ""; scribePrivateScope = null;
@@ -1308,7 +1308,7 @@
             // topics.
             var topicIds = [];
             try {
-                topicIds = Array.from((e.byId("scribeEncounterScope") || {}).querySelectorAll ? e.byId("scribeEncounterScope").querySelectorAll("input:checked") : [], function (x) { return x.value; });
+                topicIds = window.SX.sxScribeScopeIds();
             } catch (_) { topicIds = []; }
             if (!topicIds.length) {
                 try {

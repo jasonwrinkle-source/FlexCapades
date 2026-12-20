@@ -349,3 +349,17 @@
    the class is toggled live by the camera settle, so zooming in restores
    full detail. Branch labels stay visible: they are the map's structure. */
 #mapSvg.sx-overview .map-label { visibility: hidden; }
+
+/* Map selection mode (Jason, 2026-12-20): pick Scribe topics on
+   the hypermap. Toggle sits in the existing map controls; the
+   count chip only exists while selecting. */
+.map-select-topics{min-height:44px;padding:7px 12px;border:1px solid var(--line);border-radius:7px;background:var(--panel);color:var(--ink);font-weight:700;font-size:13.5px;cursor:pointer;white-space:nowrap}
+.map-select-topics[aria-pressed="true"]{border-color:var(--focus);background:color-mix(in srgb,var(--focus) 18%,var(--panel));color:var(--focus)}
+.map-select-chip{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:4px 6px 4px 12px;border:1px solid var(--focus);border-radius:999px;background:color-mix(in srgb,var(--focus) 14%,var(--panel));color:var(--ink);font-weight:700;font-size:13.5px;white-space:nowrap}
+.map-select-chip[hidden]{display:none}
+.map-select-chip button{min-height:36px;padding:5px 12px;border:1px solid var(--line);border-radius:999px;background:var(--panel);color:var(--ink);font-weight:700;cursor:pointer}
+#mapSelectDone{border-color:var(--focus);background:var(--focus);color:var(--panel)}
+#mapSvg.sx-select-mode .node-group{cursor:pointer}
+#mapSvg .node-group.sx-scope-selected .map-label{fill:var(--focus);font-weight:800}
+#mapSvg .node-group.sx-scope-selected .topic-icon,#mapSvg .node-group.sx-scope-selected .branch-icon{filter:drop-shadow(0 0 5px var(--focus))}
+#mapSvg .node-group.sx-scope-selected .concept-hit{stroke:var(--focus);stroke-width:3px;stroke-dasharray:6 4;opacity:.9}

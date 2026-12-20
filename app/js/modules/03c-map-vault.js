@@ -66,6 +66,9 @@
         // Listener wiring stays between the memory vault and the warm-boot read: the restore rebinds this same tree.
         function sxWireMapListeners() {
             if (!In) return;
+            // Select-mode toggle wiring + re-mark chosen topics
+            // after every repaint (paint replaces the node DOM).
+            try { window.SX.sxWireMapSelect && window.SX.sxWireMapSelect(); } catch (_) { window.SX.sxErrLog("03c-map-vault:select", _); }
             In.querySelectorAll(".branch-icon,.topic-icon,.category-label,.map-label").forEach(sxBindMapTooltip);
             try { sxSyncEmptyDirectionHits(); sxUnhideLegendEntries(); sxRenderBlindMatchList(); } catch (_) { window.SX.sxErrLog("03c-map-vault:60", _); }
             In.querySelectorAll(".center-glance-ring-hit").forEach(e => {
@@ -118,6 +121,7 @@
                 if ("Enter" !== t.key && " " !== t.key) return;
                 t.preventDefault(), t.stopPropagation();
                 const n = e.dataset.id || e.dataset.topicId;
+                if (window.SX.sxMapSelectActive && window.SX.sxMapSelectActive()) { window.SX.sxToggleScopeNode(n); return; }
                 t.shiftKey ? sxOpenMarkPlacard(n, innerWidth / 2, innerHeight / 2) : e.classList.contains("concept-hit") ? selectSpokeNode(n, !0) : sxImportPeerOrToggle(n);
             }));
             In.querySelectorAll(".hidden-count-badge").forEach(e => e.addEventListener("keydown", t => {

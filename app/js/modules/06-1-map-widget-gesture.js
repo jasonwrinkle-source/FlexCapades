@@ -77,6 +77,22 @@
                     return;
                 }
 
+                // Select mode: a tap toggles the topic/branch in
+                // Scribe's specific-topics set. No navigate, no
+                // camera move, no double-tap sheet. Drags never
+                // reach here (pan owns them), so pan/zoom survive.
+                if (window.SX.sxMapSelectActive &&
+                    window.SX.sxMapSelectActive()) {
+                    if (sxPendingNodeTapTimer) {
+                        try { window.clearTimeout(sxPendingNodeTapTimer); } catch (_) { window.SX.sxErrLog("06-1-map-widget-gesture:select", _); }
+                        sxPendingNodeTapTimer = null;
+                    }
+                    sxLastNodeTapTime = 0;
+                    sxLastNodeTapId = null;
+                    window.SX.sxToggleScopeNode(n.id);
+                    return;
+                }
+
                 const now = performance.now();
                 const timeDiff = now - sxLastNodeTapTime;
                 const dist = Math.hypot(e.clientX - sxLastNodeTapX, e.clientY - sxLastNodeTapY);

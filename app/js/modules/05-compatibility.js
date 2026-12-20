@@ -357,6 +357,9 @@
             // change refreshes this list; the selection is the user's).
             const wasChecked = new Set(Array.from(
                 scope.querySelectorAll("input:checked"), x => x.value));
+            // Map selection mode shares this set both ways.
+            if (window.SX.sxScopeSelectedIds)
+                window.SX.sxScopeSelectedIds.forEach(id => wasChecked.add(id));
             scope.querySelectorAll("label,p,.scribe-scope-group")
                 .forEach(x=>x.remove());
             sxSyncScribeOperationField();
@@ -378,6 +381,12 @@
                 const cb = document.createElement("input");
                 cb.type = "checkbox"; cb.value = x.id;
                 cb.checked = wasChecked.has(x.id);
+                cb.addEventListener("change", () => {
+                    const set = window.SX.sxScopeSelectedIds;
+                    if (set) cb.checked ? set.add(x.id) : set.delete(x.id);
+                    if (window.SX.sxApplyScopeMarking)
+                        window.SX.sxApplyScopeMarking();
+                });
                 label.className = "scribe-scope-topic";
                 label.append(cb, document.createTextNode(" " + x.label));
                 return label;
