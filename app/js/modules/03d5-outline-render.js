@@ -808,7 +808,7 @@
                             const t = e?.dataset?.tooltipName;
                             if (t) return t;
                             const n = e?.getAttribute?.("aria-label") || "";
-                            return n ? n.replace(/\.(?:\s|$)[\s\S]*$/, "").replace(/\s+(?:concept line|topic symbol|branch symbol)$/i, "").trim() : String(e?.textContent || "").replace(/\s+/g, " ").trim().slice(0, 90) || "Details";
+                            return n ? n.replace(/\.(?:\s|$)[\s\S]*$/, "").replace(/\s+(?:concept line|topic symbol|branch symbol)$/i, "").trim() : String(e?.querySelector?.("h1,h2,h3,h4")?.textContent || Array.from(e?.childNodes || []).filter(n => 3 === n.nodeType).map(n => n.textContent).join(" ") || e?.textContent || "").replace(/\s+/g, " ").trim().slice(0, 90) || "Details";
                         }(e), r = i.definition ?? n.tooltipDefinition ?? n.uiTooltip ?? "", o = i.value ?? n.tooltipValue ?? "";
                         return {
                             name: String(a || "Details"),

@@ -1023,17 +1023,7 @@
     // loads before this file and exposes the sync on window; the
     // guard covers a boot where it has not run yet.
     if (typeof window.SX.sxSetterSyncGenerateLabel === "function") window.SX.sxSetterSyncGenerateLabel();
-    // Quest: Session zero (the negotiation document) under
-    // Documents is expanded by default (2026-12-18) — once, so
-    // closing it stays closed. Copy sits inline in its actions.
-    if (String(window.SX.SX_ACTIVE_SKIN || "").toLowerCase() === "questcapades") {
-      var docs = el("setterDocumentsDetails"), sess = el("negotiationGuideDetails");
-      if (docs && !docs.dataset.sxQuestDefaultOpen) {
-        docs.dataset.sxQuestDefaultOpen = "1";
-        docs.open = true;
-        if (sess) sess.open = true;
-      }
-    }
+    // Documents defaults closed on every skin (Jason, 2026-12-20).
   }
   window.SX.SX_SET_SETTER_PANEL = setSceneSetterPanel;
 

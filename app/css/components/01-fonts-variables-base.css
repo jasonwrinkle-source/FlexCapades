@@ -966,7 +966,7 @@ select,.name-field input{height:38px;border:1px solid var(--line);background:var
 /* Setter lengths on one line: Session zero / negotiation guide left,
    Session plan / scene guide right (Jason, 2026-12-19). */
 #setterSetup{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-items:start}
-#setterSetup>#setterDetailsWrap,#setterSetup>.scribe-phases-field{grid-column:1/-1}
+#setterSetup>#setterDetailsWrap,#setterSetup>.scribe-phases-field,#setterSetup>.setter-phases-details{grid-column:1/-1}
 #setterSetup>.scribe-length-field{min-width:0;padding:8px 10px 10px}
 #setterSetup .scribe-length-controls{grid-template-columns:minmax(56px,.55fr) minmax(0,1fr) minmax(0,1.1fr);gap:6px}
 #setterSetup .setter-negotiation-length-controls{grid-template-columns:minmax(56px,.55fr) minmax(0,1fr)}

@@ -21,7 +21,6 @@ window.SX.sxInit(function initSceneSetterAi() {
   var sendToScribeBtn = document.getElementById("setterSendToScribeBtn");
   var providerSelect = document.getElementById("setterAiProvider");
   var getKeyLink = document.getElementById("setterGetKeyLink");
-  var setterGenerateBtn = document.getElementById("setterGenerateBtn");
   var setterAiPanel = document.getElementById("setterAiPanel");
 
   function setterIsModeration() {
@@ -85,13 +84,13 @@ window.SX.sxInit(function initSceneSetterAi() {
   }
 
   function setterSyncGenerateLabel() {
-    if (!setterGenerateBtn) return;
+    if (!genGuideBtn) return;
     if (!setterAiSetupReady()) {
-      setterGenerateBtn.textContent = "Pick your AI";
+      genGuideBtn.textContent = "Pick your AI";
       return;
     }
     var hasGuide = guideText && guideText.value && guideText.value.trim().length > 0;
-    setterGenerateBtn.textContent = hasGuide ? "↻ Regenerate" : (setterIsModeration() ? "✨ Generate Scene Guide" : "✨ Generate Scene Guide");
+    genGuideBtn.textContent = hasGuide ? "↻ Regenerate story guide" : "✨ Generate story guide with AI";
   }
   window.SX.sxSetterSyncGenerateLabel = setterSyncGenerateLabel;
   setterSyncGenerateLabel();
@@ -335,19 +334,6 @@ window.SX.sxInit(function initSceneSetterAi() {
     });
   }
 
-  if (setterGenerateBtn) {
-    setterGenerateBtn.addEventListener("click", function() {
-      if (!setterAiSetupReady()) {
-        setterOpenAiPanel();
-        return;
-      }
-      if (genGuideBtn && !genGuideBtn.disabled) genGuideBtn.click();
-    });
-    setterGenerateBtn.addEventListener("dblclick", function() {
-      if (setterAiSetupReady() && genGuideBtn && !genGuideBtn.disabled) genGuideBtn.click();
-    });
-  }
-
   if (keyInput) keyInput.addEventListener("input", setterSyncGenerateLabel);
   if (guideText) guideText.addEventListener("input", setterSyncGenerateLabel);
   if (saveKeyBtn) saveKeyBtn.addEventListener("click", function() { setTimeout(setterSyncGenerateLabel, 0); });
@@ -482,7 +468,7 @@ window.SX.sxInit(function initSceneSetterAi() {
         live.style.color = "#facc15";
       }
     } else {
-      if (sPlayBtn) sPlayBtn.textContent = setterIsModeration() ? "▶ Run" : "▶ Play";
+      if (sPlayBtn) sPlayBtn.textContent = setterIsModeration() ? "▶ Run in Sentinel" : "▶ Play in Sentinel";
       if (pgPlayBtn) pgPlayBtn.textContent = setterIsModeration() ? "▶ Run in Sentinel" : "▶ Play in Sentinel";
       if (negGuidePlayBtn) negGuidePlayBtn.textContent = setterIsModeration() ? "▶ Run in Sentinel" : "▶ Play in Sentinel";
       if (dot) {
@@ -515,8 +501,8 @@ window.SX.sxInit(function initSceneSetterAi() {
             hint = "Scene locked — still to sign (either form): " + gateHint.missing.map(function(p) { return p.name; }).join(", ") + ".";
             if (signedHint.length) hint += " Signed: " + signedHint.join(", ") + ".";
           }
-          if (sPlayBtn) sPlayBtn.title = hint;
-          if (pgPlayBtn) pgPlayBtn.title = hint;
+          if (sPlayBtn) sPlayBtn.setAttribute("data-ui-tooltip", hint);
+          if (pgPlayBtn) pgPlayBtn.setAttribute("data-ui-tooltip", hint);
         }
       }
     } catch (_) { window.SX.sxErrLog("03-setter-ai-byok:421", _); }
