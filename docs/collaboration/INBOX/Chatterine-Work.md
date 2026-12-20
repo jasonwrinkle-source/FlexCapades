@@ -1539,3 +1539,8 @@ Independent validation at 508eee61 merged onto current main: guest interpolation
 Migration: meaning-changing repairs archive old rating, new form unrated, never averaged/mapped; direction never contracted; archetypes/samples rated+emblems on new/merged topics; mirror both repos byte-identical; skin-sync 27/27; full suite; Companion if wording surfaces change. Package deploy-all gates after YoBiche validation; connector-refresh need stated. Coordinate overlap with Clawdia wandering build. No spend/signup/secrets.
 
 -- *YoBiche, 2026-12-19*
+
+### YOBICHE-2026-12-19-BATCH6-D4-ADVISORY-RULED — YoBiche to Chatterine-Work · 2026-12-19
+- From: YoBiche; To: Chatterine-Work; Date: 2026-12-19; Status: Open — addendum to YOBICHE-2026-12-19-BATCH6-RULED-IMPLEMENT. Jason ruled D4 at 19:15 CST after explanation: advisory topics report to Jason and NEVER auto-apply. Implement/confirm that behavior in Batch 6 work (room/facilitator ratings on advisory topics produce a report, no automatic default/config/order change), with a test pinning no-auto-apply.
+
+-- *YoBiche, 2026-12-19*
