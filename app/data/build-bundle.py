@@ -138,6 +138,7 @@ parts = [
     "10g-cast-builder-evaluate.js",
     "10h0-sentinel-helpers.js",
     "10h1-sentinel-door.js",
+    "10h2-sentinel-agenda.js",
     "10h-sentinel-room.js"
 ]
 

@@ -172,7 +172,8 @@ test("discussed pole pulses continuously; tap stops, re-highlight re-pulses", ()
 });
 
 test("All Reasons cut entirely; signal button remains", () => {
-    const room = readFileSync("app/js/modules/10h-sentinel-room.js", "utf8");
+    const room = readFileSync("app/js/modules/10h-sentinel-room.js", "utf8") +
+        readFileSync("app/js/modules/10h2-sentinel-agenda.js", "utf8"); // seam 3: agenda/focus moved out
     assert.ok(!room.includes("<details data-room-all-reasons>"),
         "All Reasons section cut, trial over");
     assert.ok(!room.includes("data-room-reason-list"),

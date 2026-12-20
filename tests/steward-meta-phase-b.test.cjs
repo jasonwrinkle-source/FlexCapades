@@ -62,7 +62,8 @@ for (const needle of [
 ]) assert.ok(mcp.includes(needle), `mcp carries ${needle}`);
 
 // Client pins: host handling, ack, receipt export, prompt protocol.
-const client = readFileSync("app/js/modules/10h-sentinel-room.js", "utf8");
+const client = readFileSync("app/js/modules/10h-sentinel-room.js", "utf8") +
+  readFileSync("app/js/modules/10h2-sentinel-agenda.js", "utf8"); // seam 3: agenda/focus moved out
 for (const needle of [
   'ev.type === "note"', 'ev.type === "meta_feedback"',
   "sxStewardMetaQueue", "STEWARD_DEVELOPMENT_EXPORT",

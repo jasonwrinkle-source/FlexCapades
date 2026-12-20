@@ -65,7 +65,8 @@ test("avatar click plays music again", () => {
 });
 
 test("LLM help request rides host+facilitator channel only", () => {
-  const room = read("app/js/modules/10h-sentinel-room.js");
+  const room = read("app/js/modules/10h-sentinel-room.js") +
+    read("app/js/modules/10h2-sentinel-agenda.js"); // seam 3: agenda/focus moved out
   assert.ok(room.includes("sxHelpRequestToFacilitator"));
   assert.ok(room.includes("[HELP REQUEST]"));
   assert.ok(room.includes("CONTEXT-SENSITIVE HELP"));

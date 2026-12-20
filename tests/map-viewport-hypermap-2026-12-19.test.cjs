@@ -17,7 +17,8 @@ test('live topic selects hypermap branch, camera untouched',()=>{
   const sel=read('app/js/modules/02p-spoke-selection.js');
   assert.ok(sel.includes('window.SX.sxSelectMapTopic'));
   assert.ok(!sel.slice(sel.indexOf('sxSelectMapTopic')).includes('sxApplyMapFit'));
-  const room=read('app/js/modules/10h-sentinel-room.js');
+  const room=read('app/js/modules/10h-sentinel-room.js')+
+    read('app/js/modules/10h2-sentinel-agenda.js'); // seam 3: agenda/focus moved out
   assert.ok(room.includes('sxSelectMapTopic(focus.topicId)'));
 });
 test('Agreements rename, Session zero phase kept',()=>{

@@ -73,7 +73,8 @@ assert.ok(!host.includes('crossSeed(recBag, "receive", "receiveIntensity") || a'
 assert.match(host, /Named sole pole \(monopole\)/, "named sole pole seeds from its pole key");
 
 // --- Sentinel source guards ---
-const roomSrc = readFileSync("app/js/modules/10h-sentinel-room.js", "utf8");
+const roomSrc = readFileSync("app/js/modules/10h-sentinel-room.js", "utf8") +
+  readFileSync("app/js/modules/10h2-sentinel-agenda.js", "utf8"); // seam 3: agenda/focus moved out
 assert.ok(!roomSrc.includes(">All Reasons<"), "All Reasons cut (Jason 2026-12-19)");
 assert.match(roomSrc, /data-room-review-deck/, "swipe deck surface");
 assert.match(roomSrc, /touchstart/, "mobile swipe wired");

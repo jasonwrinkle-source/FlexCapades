@@ -13,7 +13,8 @@ c=api.normalizeShareConsent({audience:'group',veiled:true,detailFields:['about']
 assert.deepStrictEqual(c.detailFields,[],'Veil clears details');
 c=api.normalizeShareConsent({audience:'private',detailFields:['about']},null);
 assert.deepStrictEqual(c.detailFields,[],'private clears details');
-const room=fs.readFileSync(path.join(__dirname,'..','app/js/modules/10h-sentinel-room.js'),'utf8');
+const room=fs.readFileSync(path.join(__dirname,'..','app/js/modules/10h-sentinel-room.js'),'utf8')
+  +fs.readFileSync(path.join(__dirname,'..','app/js/modules/10h2-sentinel-agenda.js'),'utf8'); // seam 3: agenda/focus moved out
 assert(room.includes('data-room-share-detail'),'per-field UI');
 assert(room.includes('participants.profiles'),'facilitator prompt reads profiles');
 assert(room.includes('details: i === 0 ? ownProfileDetails(consent)'),'snapshot carries consented details');

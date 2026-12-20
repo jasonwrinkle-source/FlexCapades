@@ -991,7 +991,9 @@ const room = require("../app/js/modules/10h-sentinel-room.js");
   // Guest phone: widget primary, details behind one disclosure,
   // GibberWear/setup cards out of the guest viewport.
   const fs = require("node:fs");
-  const roomSrc = fs.readFileSync("app/js/modules/10h-sentinel-room.js", "utf8");
+  const roomSrc = fs.readFileSync("app/js/modules/10h-sentinel-room.js", "utf8") +
+    // Seam 3 (2026-12-20): agenda/focus bodies live in the agenda module.
+    fs.readFileSync("app/js/modules/10h2-sentinel-agenda.js", "utf8");
   // Seam 2 (2026-12-20): room cap / door bodies live in the door module.
   const roomAndDoorSrc = roomSrc +
     fs.readFileSync("app/js/modules/10h1-sentinel-door.js", "utf8");
