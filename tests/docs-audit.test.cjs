@@ -1,0 +1,13 @@
+const fs=require('fs'),assert=require('assert');
+const read=f=>fs.readFileSync(f,'utf8');
+const tail=read('app/html/09-tail.html');
+assert(!tail.includes('/hosted/companion.html'),'duplicate Companion menu entry removed');
+for(const d of ['how-it-works','quickstart','compare','flyer','privacy','methodology','sitemap','engine']) assert(tail.includes(d),d+' in menu');
+const priv=read('site-tree/public_html/hosted/privacy.html');
+for(const s of ['Live rooms','private word','wander','never gated','December 20, 2026']) assert(priv.toLowerCase().includes(s.toLowerCase()),'privacy '+s);
+const gloss=read('site-tree/public_html/hosted/glossary.html');
+for(const s of ['Scene Stager','Scene Sentinel','Twenty-seven maps','Private word']) assert(gloss.includes(s),'glossary '+s);
+assert(read('site-tree/public_html/hosted/faq.html').includes('How do live rooms work?'));
+assert(read('site-tree/public_html/sitemap.html').includes('The 27 maps'));
+assert(!read('site-tree/public_html/hosted/how-it-works.html').includes('dialectic'));
+console.log('docs-audit PASS');
