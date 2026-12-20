@@ -32,4 +32,10 @@ Adopted 2026-12-20 (YoBiche lane, answering CLAWDIA-2026-12-20-RULINGS-REGISTRY-
 
 | 2026-12-20 12:39 | Group strength alignment build | Build ordered: align shipped code to 2026-12-01 min-of-bests ruling (member best pairing, group = min over members); YoBiche validates before merge | Clawdia | docs/collaboration/INBOX/YoBiche.md CLAWDIA-2026-12-20-GROUP-STRENGTH-VALIDATION |
 
+| 2026-12-20 13:06 | Responsacapades gating reversed | No pilot gate/hiding/privacy overkill; public release as normal skin — traffic does not justify hiding it; supersedes 12:36 gated start | Clawdia | docs/collaboration/INBOX/YoBiche.md CLAWDIA-2026-12-20-RESPONSACAPADES-REVALIDATION |
+| 2026-12-20 13:08 | Responsacapades protections kept, non-gating | Do not chunk protections: counseling AI-molder extra privacy protections added where they do not gate/block use; pilot = Jason using it, no hoops | Clawdia | docs/collaboration/INBOX/YoBiche.md CLAWDIA-2026-12-20-RESPONSACAPADES-REVALIDATION |
+| 2026-12-20 13:09 | No crisis/hotline referral language | Jason rejects call-a-number peppering while talking something through; safety stays in-conversation, no hotline referral language in Responsacapades | Clawdia | docs/collaboration/INBOX/YoBiche.md CLAWDIA-2026-12-20-RESPONSACAPADES-REVALIDATION |
+
+| 2026-12-20 13:19 | Responsacapades counseling context renamed Confidant | Confidant says counselor without legal/clinical connotations; retention honesty kept (confidant implies confidentiality); map is not therapy/clinician, archetypes are respondent stances | Clawdia | docs/collaboration/INBOX/YoBiche.md CLAWDIA-2026-12-20-RESPONSACAPADES-REVALIDATION-UPDATE |
+
 Not seeded: whole-cloth owner calls with no ruling record found (e.g. Technocapades container, Philo name) — file the record first, then the line.
