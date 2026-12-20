@@ -2934,7 +2934,72 @@
             "enough to be quoted back — the document is what falls out of the discussion." +
             (zeroText ? "\n\n" + labels.zero.toUpperCase() + " CHECKLIST (binding layer):\n" + zeroText : "");
     }
-    function facilitatorModeHtml() {
+    /* Discoverable agenda view (Steward live feedback,
+       2026-12-19): the agenda existed only inside the closed
+       Room controls drawer, unlabelled as recommended topics,
+       so the host could not locate it after launch. This preview
+       renders on the host main surface in Sentinel and in the
+       Stager room options before launch. */
+    function agendaPreviewHtml(agenda, opts) {
+        opts = opts || {};
+        if (!agenda || !(agenda.topicIds || []).length) {
+            return '<section data-room-agenda-preview><p class="safety-hint"><strong>Agenda — recommended topics</strong><br>' +
+                (setterEnabled()
+                    ? "No Setter/Scribe plan yet. Stage profiles in Scene Stager; the plan loads automatically when the room starts — or open Scene Setter to shape it."
+                    : "Scene Setter is off, so no recommended topics are carried. Turn Setter on in Scene Stager to load a plan.") +
+                "</p></section>";
+        }
+        var currentId = opts.currentTopicId || null;
+        var nextLabel = "";
+        var ids = agenda.topicIds || [];
+        var at = currentId ? ids.indexOf(currentId) : -1;
+        if (at >= 0 && at + 1 < ids.length) nextLabel = topicLabel(ids[at + 1]);
+        else if (at < 0 && ids.length) nextLabel = topicLabel(ids[0]);
+        var html = '<details class="sentinel-disclosure" data-room-agenda-preview' +
+            (opts.open ? " open" : "") + '>' +
+            '<summary data-room-agenda-summary title="The Setter/Scribe recommended topics loaded as this room agenda. Tap a topic to show it on every phone." data-ui-tooltip="Recommended topics loaded as the agenda."><strong>Agenda — recommended topics</strong> · ' +
+            ids.length + " topics" +
+            (opts.stepLabel ? " · " + esc(opts.stepLabel) : "") +
+            (nextLabel ? " · next: " + esc(nextLabel) : "") + "</summary>" +
+            '<p class="safety-hint" data-room-agenda-live><strong>' + esc(agenda.source || "Room agenda") + '</strong> · ' +
+            (agenda.steps || []).length + ' steps · ' + ids.length + ' topics' +
+            (agenda.operation ? ' · ' + esc(agenda.operation) : '') + '</p>' +
+            '<ol data-room-agenda-steps style="margin:6px 0;padding-left:22px">';
+        (agenda.steps || []).forEach(function (st, i) {
+            var on = opts.currentStepIndex === i;
+            html += '<li data-room-agenda-step="' + i + '"' + (on ? ' aria-current="step"' : '') +
+                ' style="border-radius:4px;padding:3px 6px;' + (on ? 'outline:2px solid #38bdf8;background:rgba(56,189,248,.10)' : '') + '">' +
+                (st.start != null ? '[' + fmtClock(st.start) + '\u2013' + fmtClock(st.end) + '] ' : '') +
+                '<strong>' + esc(st.activity) + '</strong>' +
+                ((st.topicIds || []).length ? ' — ' + st.topicIds.map(function (tid) {
+                    var label = esc(topicLabel(tid));
+                    return opts.focusable
+                        ? '<button type="button" class="action-btn" data-room-agenda-focus="' + esc(tid) + '"' +
+                          (tid === currentId ? ' aria-current="true"' : '') + '>' + label + '</button>'
+                        : label;
+                }).join(', ') : '') +
+                (st.note ? '<br><span class="safety-hint">' + esc(st.note) + '</span>' : '') + '</li>';
+        });
+        /* Topics carried without a step still list as recommended. */
+        var stepped = {};
+        (agenda.steps || []).forEach(function (st) {
+            (st.topicIds || []).forEach(function (tid) { stepped[tid] = true; });
+        });
+        var loose = ids.filter(function (tid) { return !stepped[tid]; });
+        if (loose.length) {
+            html += '<li data-room-agenda-loose><strong>Also recommended</strong> — ' +
+                loose.map(function (tid) {
+                    var label = esc(topicLabel(tid));
+                    return opts.focusable
+                        ? '<button type="button" class="action-btn" data-room-agenda-focus="' + esc(tid) + '"' +
+                          (tid === currentId ? ' aria-current="true"' : '') + '>' + label + '</button>'
+                        : label;
+                }).join(', ') + '</li>';
+        }
+        html += '</ol>' + (opts.clock ? '<p class="safety-hint" data-room-clock></p>' : '') + "</details>";
+        return html;
+    }
+    function facilitatorModeHtml(opts) {
         var mode = currentFacilitatorMode(ui && ui.promptContext);
         var btns = Object.keys(FACILITATOR_MODES).map(function (key) {
             return '<button type="button" class="action-btn' + (key === mode ? " primary" : "") +
@@ -2946,7 +3011,14 @@
             esc("How the chat AI conducts the room. Guide leads (Setter-active), Moderate holds the sit-down (Scribe), Participate joins as a voice. Changes apply live to a connected chat AI. " + FACILITATOR_MODES[mode].hint) +
             '">Facilitator mode</strong></p>' +
             '<div class="safety-row" role="group" aria-label="Facilitator mode">' + btns + presentationLevelHtml() + "</div>" +
-            setterSwitchHtml() + carrySwitchHtml() + scribeSwitchHtml() + "</div>";
+            setterSwitchHtml() + carrySwitchHtml() + scribeSwitchHtml() +
+            (opts && opts.hideAgendaPreview ? "" : agendaPreviewHtml(
+                (ui.session && ui.session.agenda) || ui.pendingAgenda ||
+                (function () { try { return collectAgenda(); } catch (e) { return null; } })(),
+                { focusable: !!(ui.session && (ui.session.role === "host" || isCohost(ui.session))),
+                  currentTopicId: ui.session && ui.session.focus ? ui.session.focus.topicId : null,
+                  currentStepIndex: ui.session && ui.session.focus ? ui.session.focus.stepIndex : -1 })) +
+            "</div>";
     }
     function setFacilitatorMode(mode) {
         mode = normalizeFacilitatorMode(mode, currentFacilitatorMode(ui && ui.promptContext));
@@ -8083,6 +8155,13 @@
                 if (sel && sel.value) {
                     if (ui.session.role === "host") focusTopic(sel.value, { source: "host" });
                     else sendCohostIntent("focus_topic", { topicId: sel.value });
+                }
+            }
+            else if (t.matches("[data-room-agenda-focus]")) {
+                var agendaTid = t.getAttribute("data-room-agenda-focus");
+                if (agendaTid && ui.session) {
+                    if (ui.session.role === "host") focusTopic(agendaTid, { source: "host" });
+                    else sendCohostIntent("focus_topic", { topicId: agendaTid });
                 }
             }
             else if (t.matches("[data-room-promote-topic]")) promoteCurrentProposedTopic();
@@ -13500,6 +13579,8 @@
             live.querySelector("[data-room-controls-drawer]").open);
         var detailsWasOpen = !!(live.querySelector("[data-room-details]") &&
             live.querySelector("[data-room-details]").open);
+        var agendaWasOpen = !!(live.querySelector("[data-room-agenda-preview]") &&
+            live.querySelector("[data-room-agenda-preview]").open);
         var html = "";
         var headerHtml = "", agendaHtml = "", rosterHtml = "",
             pendingHtml = "", topicHtml = "", receiptHtml = "",
@@ -13750,7 +13831,7 @@
                     }).join("") + '</select></label>' +
                     '<button type="button" class="action-btn" data-room-focus-topic>Show on every phone</button></div>';
             }
-            hostDetailsHtml += facilitatorModeHtml();
+            hostDetailsHtml += facilitatorModeHtml({ hideAgendaPreview: true });
         }
         {
             leaveHtml = '<div class="safety-row"><button type="button" class="action-btn" data-room-leave title="Leave this device out of the room. The room itself persists — return with the code or QR, and copy the prompt to continue with your own LLM." data-ui-tooltip="Leave only; the room persists for return.">Leave room</button></div>';
@@ -13779,9 +13860,15 @@
                 '</summary>' +
                 facilitatorHtml + headerHtml + lobbyHtml + waitingHtml + pendingHtml +
                 hostHtml + hostDetailsHtml + breakoutHtml(s, "controls") +
-                agendaHtml + expectedHtml + rosterHtml + identityDetailsHtml(identity) +
+                expectedHtml + rosterHtml + identityDetailsHtml(identity) +
                 sharingScopeHtml(s) + receiptHtml + "</details>";
-            html = identityHtml + mainPromptHtml + bindingHtml + breakoutHtml(s, "main") + topicHtml +
+            var agendaPreview = agendaPreviewHtml(s.agenda, {
+                focusable: true, clock: true, open: agendaWasOpen,
+                currentTopicId: s.focus ? s.focus.topicId : null,
+                currentStepIndex: s.focus ? s.focus.stepIndex : -1,
+                stepLabel: s.focus && s.agenda && s.focus.stepIndex >= 0
+                    ? "step " + (s.focus.stepIndex + 1) + " of " + s.agenda.steps.length : "" });
+            html = identityHtml + mainPromptHtml + agendaPreview + bindingHtml + breakoutHtml(s, "main") + topicHtml +
                 floorHtml(s) + ixHtml(s) + tabletopHtml(s) + commentHtml(s) + whisperHtml(s) +
                 shareHtml + nudge + controlsHtml + leaveHtml;
         } else if (isBreakoutFacilitator(s)) {
@@ -14027,7 +14114,7 @@
         focusInstruction: focusInstruction, mandatoryTopicSyncProtocol: mandatoryTopicSyncProtocol,
         FACILITATOR_MODES: FACILITATOR_MODES, normalizeFacilitatorMode: normalizeFacilitatorMode,
         defaultFacilitatorMode: defaultFacilitatorMode, currentFacilitatorMode: currentFacilitatorMode,
-        facilitatorModeText: facilitatorModeText, facilitatorModeHtml: facilitatorModeHtml, setScribeForm: setScribeForm, currentScribeForm: currentScribeForm, scribeSwitchHtml: scribeSwitchHtml, setterEnabled: setterEnabled, setSetterEnabled: setSetterEnabled, setterSwitchHtml: setterSwitchHtml, currentCarry: currentCarry, setCarry: setCarry, carrySwitchHtml: carrySwitchHtml, carryLabels: carryLabels, sessionZeroDiscussionText: sessionZeroDiscussionText, presentationLevelText: presentationLevelText, presentationLevelHtml: presentationLevelHtml, setPresentationLevel: setPresentationLevel, currentPresentationLevel: currentPresentationLevel,
+        facilitatorModeText: facilitatorModeText, facilitatorModeHtml: facilitatorModeHtml, agendaPreviewHtml: agendaPreviewHtml, setScribeForm: setScribeForm, currentScribeForm: currentScribeForm, scribeSwitchHtml: scribeSwitchHtml, setterEnabled: setterEnabled, setSetterEnabled: setSetterEnabled, setterSwitchHtml: setterSwitchHtml, currentCarry: currentCarry, setCarry: setCarry, carrySwitchHtml: carrySwitchHtml, carryLabels: carryLabels, sessionZeroDiscussionText: sessionZeroDiscussionText, presentationLevelText: presentationLevelText, presentationLevelHtml: presentationLevelHtml, setPresentationLevel: setPresentationLevel, currentPresentationLevel: currentPresentationLevel,
         setFacilitatorMode: setFacilitatorMode, ensureOwnRecordingProfile: ensureOwnRecordingProfile, collectAgenda: collectAgenda,
         normalizeHostAssignment: normalizeHostAssignment,
         hostAssignmentOf: hostAssignmentOf, isCohost: isCohost,

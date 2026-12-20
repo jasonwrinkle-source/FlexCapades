@@ -1551,8 +1551,8 @@ const room = require("../app/js/modules/10h-sentinel-room.js");
     const drawerAt = roomSrc.indexOf("data-room-controls-drawer");
     assert.ok(drawerAt > -1, "host/co-host Room controls drawer exists");
     assert.match(roomSrc, /summary data-room-controls-summary[^>]*>Room controls/);
-    assert.match(roomSrc, /html = identityHtml \+ mainPromptHtml \+ bindingHtml \+ breakoutHtml\(s, "main"\) \+ topicHtml \+[\s\S]*controlsHtml \+ leaveHtml/,
-      "Copy prompt panel renders forefront, before topic and drawer");
+    assert.match(roomSrc, /html = identityHtml \+ mainPromptHtml \+ agendaPreview \+ bindingHtml \+ breakoutHtml\(s, "main"\) \+ topicHtml \+[\s\S]*controlsHtml \+ leaveHtml/,
+      "Copy prompt forefront, then named Agenda preview, before topic and drawer");
     assert.match(roomSrc, /facilitatorHtml \+ headerHtml \+ lobbyHtml \+ waitingHtml \+ pendingHtml \+[\s\S]*breakoutHtml\(s, "controls"\)/,
       "QR/header, approvals and voice setup live in drawer");
     assert.match(roomSrc, /data-room-mcp-main[\s\S]*data-room-mcp-copy[^>]*>Copy prompt for AI</,
