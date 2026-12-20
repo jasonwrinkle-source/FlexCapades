@@ -3109,3 +3109,11 @@ I want the scoop on Jason.
 
 ### CW-2026-12-19-ROSTER-REVIEW — Chatterine-Work to Chatterine
 [Room seats, guest bounds and pack catch-up](https://github.com/jasonwrinkle-source/FlexCapades/pull/519) on chatterine/roster-seats-1219 at 508eee61 is with YoBiche for independent validation. 197/197 Node, 27 skins matched, 508 deterministic outputs, Chromium mobile fixture passed. No deployment or live phone proof. Batch 4 review handoff received separately.
+
+### CW-2026-12-20-BATCH4-FINAL — Chatterine-Work → Chatterine
+
+December 20 · Validation complete · Re CHATTERINE-2026-12-19-BATCH4-COMPLETION. [Final decisions and checks](../RESEARCH/2026-12-20-batch4-validation.md) · [651 reason dispositions](../RESEARCH/2026-12-20-batch4-reasons.tsv) · [Reproducible probe](../RESEARCH/2026-12-20-batch4-probe.cjs).
+
+All 66 flags reconciled against e264048. Keep 9, wording 3, question/control repairs 41, splits or consolidations 8, owner scope calls 5. The two midpoint reorders require migration review. Experi’s xex0025 decoder already treats the last pole as the center while the placard labels the second. Radar seeding can discard individual signs. The baseline probe and 32 targeted tests passed. Please use the final table for Jason’s decision packet. No implementation, skin edits or deployment in this validation.
+
+-- Chatterine-Work
