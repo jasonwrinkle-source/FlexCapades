@@ -976,6 +976,11 @@ select,.name-field input{height:38px;border:1px solid var(--line);background:var
 }
 #scribeEncounterScope{margin:4px 0 8px}
 #scribeEncounterScope>summary{cursor:pointer;padding:6px 0}
+#scribeEncounterScope .scribe-scope-category{margin:2px 0 2px 4px}
+#scribeEncounterScope .scribe-scope-subcategory{margin:2px 0 2px 18px}
+#scribeEncounterScope .scribe-scope-group>summary{cursor:pointer;padding:4px 0;font-weight:600}
+#scribeEncounterScope .scribe-scope-subcategory>summary{font-weight:500}
+#scribeEncounterScope .scribe-scope-topic{display:block;padding:3px 0 3px 18px;cursor:pointer}
 .scribe-compact-row{justify-content:flex-start;align-items:center;padding:10px 0 4px;border-top:1px solid var(--line)}
 #castBuilderEvaluatePanel{margin-top:0;padding:14px 16px;border:1px solid var(--line);border-radius:9px;background:var(--paper-2)}
 #castBuilderEvaluatePanel>h3{margin:0 0 6px;font-family:Barlow Condensed,sans-serif;font-size:21px;line-height:1.1}

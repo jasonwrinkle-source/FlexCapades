@@ -335,7 +335,7 @@
                 document.querySelectorAll('input[name="setterOperation"], input[name="setterMode"]').forEach(r => r.addEventListener("change", () => { sxSyncScribeOperationField(); if (scope.open) sxRefreshScribeScope(); }));
             }
             if (scope && l && scope.parentElement === l.closest(".action-row")) l.closest(".action-row").insertAdjacentElement("beforebegin", scope);
-            if (scope) { scope.hidden = !sxScribeIsDiscussion() || Boolean(handoff); scope.open = false; scope.querySelectorAll("label,p").forEach(x=>x.remove()); }
+            if (scope) { scope.hidden = !sxScribeIsDiscussion() || Boolean(handoff); scope.open = false; scope.querySelectorAll("label,p,.scribe-scope-group").forEach(x=>x.remove()); }
         }
         // Setter -> Scribe handoff (feature pack 10e calls
         // this): the Setter's guide enters Scribe as an optional
@@ -353,15 +353,88 @@
         function sxRefreshScribeScope() {
             const scope = e.byId("scribeEncounterScope");
             if (!scope || scope.hidden) return;
-            scope.querySelectorAll("label,p").forEach(x=>x.remove());
+            // Preserve checked topics across rebuilds (operation/mode
+            // change refreshes this list; the selection is the user's).
+            const wasChecked = new Set(Array.from(
+                scope.querySelectorAll("input:checked"), x => x.value));
+            scope.querySelectorAll("label,p,.scribe-scope-group")
+                .forEach(x=>x.remove());
             sxSyncScribeOperationField();
             const raw = sxEncounterMatchData(scribeCastIds, scribeOperation);
-            const intro = document.createElement("p"); intro.textContent = "Leave all unchecked for automatic selection. Checked topics are included even if the length target is short.";
+            const intro = document.createElement("p");
+            intro.textContent = "Leave all unchecked for automatic selection. Checked topics are included even if the length target is short.";
             scope.append(intro);
-            raw.established.concat(raw.curious).filter(x=>!x.fantasyOnly).forEach(x=>{
-                const label=document.createElement("label"), cb=document.createElement("input");
-                cb.type="checkbox"; cb.value=x.id; label.style.display="block"; label.append(cb,document.createTextNode(" "+x.label)); scope.append(label);
+            // Hierarchical presentation (Jason, 2026-12-20): topics
+            // grouped category -> subcategory -> topic in taxonomy
+            // order, matching the hypermap's structure, instead of
+            // one flat list. Selection behavior is unchanged: the
+            // same checkbox inputs, read the same way at Generate.
+            const eligible = new Map();
+            raw.established.concat(raw.curious)
+                .filter(x=>!x.fantasyOnly)
+                .forEach(x=>{ if (!eligible.has(x.id)) eligible.set(x.id, x); });
+            const topicLabel = x => {
+                const label = document.createElement("label");
+                const cb = document.createElement("input");
+                cb.type = "checkbox"; cb.value = x.id;
+                cb.checked = wasChecked.has(x.id);
+                label.className = "scribe-scope-topic";
+                label.append(cb, document.createTextNode(" " + x.label));
+                return label;
+            };
+            const group = (name, cls) => {
+                const d = document.createElement("details");
+                d.className = "scribe-scope-group " + cls;
+                const s = document.createElement("summary");
+                s.textContent = name;
+                d.append(s);
+                return d;
+            };
+            const placed = new Set();
+            const topicIdOf = t => {
+                try { return sxResolveTopicId(t); } catch (_) { return null; }
+            };
+            const take = topics => (topics || [])
+                .map(t => eligible.get(topicIdOf(t)))
+                .filter(x => x && !placed.has(x.id) && placed.add(x.id));
+            (Array.isArray(h) ? h : []).forEach(cat => {
+                const subs = (cat.subcategories || []).map(sub => ({
+                    name: sub.name, items: take(sub.topics)
+                })).filter(s => s.items.length);
+                const subTopicIds = new Set((cat.subcategories || [])
+                    .flatMap(sub => (sub.topics || [])
+                        .map(topicIdOf)));
+                const direct = take((cat.parentTopics || []).concat(
+                    (cat.topics || []).filter(
+                        t => !subTopicIds.has(topicIdOf(t)))));
+                if (!direct.length && !subs.length) return;
+                const catEl = group(cat.name, "scribe-scope-category");
+                const chosen = direct.concat(subs.flatMap(s => s.items))
+                    .filter(x => wasChecked.has(x.id)).length;
+                if (chosen) catEl.querySelector("summary").textContent =
+                    cat.name + " (" + chosen + " selected)";
+                catEl.open = true;
+                direct.forEach(x => catEl.append(topicLabel(x)));
+                subs.forEach(sub => {
+                    const subEl = group(sub.name, "scribe-scope-subcategory");
+                    const n = sub.items
+                        .filter(x => wasChecked.has(x.id)).length;
+                    if (n) subEl.querySelector("summary").textContent =
+                        sub.name + " (" + n + " selected)";
+                    subEl.open = true;
+                    sub.items.forEach(x => subEl.append(topicLabel(x)));
+                    catEl.append(subEl);
+                });
+                scope.append(catEl);
             });
+            const rest = Array.from(eligible.values())
+                .filter(x => !placed.has(x.id));
+            if (rest.length) {
+                const other = group("Other topics", "scribe-scope-category");
+                other.open = true;
+                rest.forEach(x => other.append(topicLabel(x)));
+                scope.append(other);
+            }
         }
         window.SX.sxSendGuideToScribe = function(ids, text, origin, operation, encounter, setterDetails) {
             const t = (Array.isArray(ids) ? ids : []).filter(e => vt[e]);
@@ -1007,7 +1080,7 @@
                 if (!r.checked) return;
                 sxSyncScribeOperationField();
                 const scope = e.byId("scribeEncounterScope");
-                if (scope && !scope.hidden && !scope.open) scope.querySelectorAll("label,p").forEach(x => x.remove());
+                if (scope && !scope.hidden && !scope.open) scope.querySelectorAll("label,p,.scribe-scope-group").forEach(x => x.remove());
                 const briefEl = e.byId("sceneBrief");
                 if (briefEl && !briefEl.hidden) {
                     const sxSharedIds = (scribeCastIds.length ? scribeCastIds : [ scribeLeadId ]).filter(x => vt[x]);
