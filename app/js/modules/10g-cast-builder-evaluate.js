@@ -306,6 +306,7 @@
                back here when no room exists. Room options sit
                with Start, where they are chosen. */
             '<div class="safety-row"><button type="button" class="action-btn primary" data-group-create-room title="Create the room and show its QR. A Setter/Scribe plan loads automatically; without one, guests wait in the lobby." data-ui-tooltip="Create the room, show its QR. Plan loads automatically.">Start room</button> ' +
+            '<button type="button" class="action-btn" data-group-copy-prompt title="Copy the facilitator prompt for your chat AI. Start a room first; solo flow: start room, copy prompt, paste into your LLM." data-ui-tooltip="Start room, copy prompt, paste into your LLM.">Copy prompt for AI</button> ' +
             '<button type="button" class="action-btn primary" data-group-join-qr-scan title="Scan a host room QR inside this app, then choose which profile on this device joins." data-ui-tooltip="Scan the host QR, then choose your profile.">Join a room</button></div>' +
             '<details class="sentinel-disclosure" data-room-create-box><summary>Room options</summary>' +
             '<div data-group-room-options></div>' +
@@ -793,10 +794,21 @@
                 t.disabled = true; status("Starting room…");
                 roomApi.createRoomShell().then(function (sess) {
                     render();
-                    status("Room " + (sess && sess.code ? sess.code : "") + " open — QR above, guests may join the lobby now. Arrange the profiles below or plan when ready; both optional.");
+                    status("Room " + (sess && sess.code ? sess.code : "") + " open — opening Scene Sentinel with the join QR shown.");
+                    var nav = document.querySelector('[data-view-target="safety"]');
+                    if (nav) nav.click();
                 }).catch(function (e) {
                     t.disabled = false;
                     status((e && e.error) || "Could not start the room.", true);
+                });
+                return;
+            }
+            if (t.hasAttribute && t.hasAttribute("data-group-copy-prompt")) {
+                var copyApi = window.SX && window.SX.sxSentinelRoom;
+                if (!copyApi || !copyApi.copyPromptForAi) { status("Room tools are still loading — try again in a moment."); return; }
+                copyApi.copyPromptForAi().then(function (res) {
+                    status(res && res.ok ? "Prompt copied — paste it into your chat AI."
+                        : ((res && res.error) || "Could not copy the prompt."));
                 });
                 return;
             }

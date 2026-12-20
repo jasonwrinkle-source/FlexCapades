@@ -237,7 +237,10 @@ main.shell>header.intro #reviewLink .guide-qmark{min-width:auto;min-height:auto;
 @media(max-width:620px){
 main.shell>header.intro .sx-brand-full{display:inline}
 main.shell>header.intro .sx-brand-compact{display:none}
-main.shell>header.intro .header-search-row .topic-picker{display:none}
+main.shell>header.intro .header-search-row{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:6px}
+main.shell>header.intro .header-search-row .topic-picker{display:block;min-width:0}
+main.shell>header.intro .guide-cluster{flex:0 0 auto;overflow:visible}
+main.shell>header.intro #reviewLink{display:inline-flex;flex:0 0 auto}
 main.shell>header.intro .header-search-row .search{flex:1 1 auto}
 main.shell>header.intro .header-search-row .search input{min-height:44px}
 main.shell>header.intro #mapListViewButton{min-height:44px}

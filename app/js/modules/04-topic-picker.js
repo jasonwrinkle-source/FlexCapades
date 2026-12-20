@@ -303,7 +303,7 @@ zlRenderRows(), t.length ? sxHighlightPickerItem(Math.max(0, t.findIndex(e => e.
             trigger: Bl,
             menu: jl,
             focusItems: !1,
-            renderItem: e => `<span class="match-type">${"category" === e.type ? "Category" : "subcategory" === e.type ? "Subcategory" : "imported" === e.type ? "Imported" : "Topic"}</span><span class="match-label">${sxEscapeHtmlText(e.displayLabel)}</span>`,
+            renderItem: e => `<span class="match-label">${sxEscapeHtmlText(e.displayLabel)}</span><span class="match-type">${"category" === e.type ? "Category" : "subcategory" === e.type ? "Subcategory" : "imported" === e.type ? "Imported" : "Topic"}</span>`,
             onPreview: sxPreviewTopicOnMap,
             onClose: () => {
                 // Accepting a result closes the menu. That close used to
@@ -313,7 +313,15 @@ zlRenderRows(), t.length ? sxHighlightPickerItem(Math.max(0, t.findIndex(e => e.
                 sxClearTopicPreview();
             },
             onCommit: e => {
-                sxCommittedFocus = e && e.id, Bl && (Bl.value = e.displayLabel), sxPreviewTopicOnMap(e);
+                sxCommittedFocus = e && e.id, Bl && (Bl.value = e.displayLabel);
+                /* In a live room the map is hidden, so a tap used
+                   to do nothing visible: show that topic's widget
+                   (host moves the room; participant reviews it
+                   locally with Suggest to facilitator). */
+                const room = window.SX && window.SX.sxSentinelRoom;
+                if (room && room.roomSessionState && room.roomSessionState() &&
+                    room.chooseRoomTopic && e && e.id) room.chooseRoomTopic(e.id);
+                else sxPreviewTopicOnMap(e);
             }
         });
         Bl && Bl.addEventListener("input", e => {

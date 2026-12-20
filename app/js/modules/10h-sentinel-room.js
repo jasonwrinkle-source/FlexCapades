@@ -2508,7 +2508,8 @@
     }
     function displayedTopicId(s) {
         if (!s) return null;
-        if (s.localReviewTopicId && reviewDeck(s).indexOf(s.localReviewTopicId) >= 0)
+        if (s.localReviewTopicId && (reviewDeck(s).indexOf(s.localReviewTopicId) >= 0 ||
+            isMapTopic(s.localReviewTopicId)))
             return s.localReviewTopicId;
         return s.focus ? s.focus.topicId : null;
     }
@@ -2516,7 +2517,7 @@
         if (!s) return null;
         if (!topicId || (s.focus && topicId === s.focus.topicId)) {
             s.localReviewTopicId = null;
-        } else if (reviewDeck(s).indexOf(topicId) >= 0) {
+        } else if (reviewDeck(s).indexOf(topicId) >= 0 || isMapTopic(topicId)) {
             s.localReviewTopicId = topicId;
         }
         return displayedTopicId(s);
@@ -7116,18 +7117,15 @@
         if (isConsoleOnly(s)) {
             return '<p class="safety-hint" data-room-identity data-console-only>' +
                 (role ? "<strong>" + role + "</strong> · " : "") +
-                '<strong>Console only</strong> — this device runs the room and records no ratings. ' +
-                'A profile is required to rate, not to run the room.</p>' +
+                '<strong>Console only</strong> — not rating here.</p>' +
                 ratingParticipationHtml(identity, s);
         }
         if (identity.recording) {
             return '<p class="safety-hint" data-room-identity data-recording-as>' +
                 (role ? "<strong>" + role + "</strong> · " : "") +
-                'Seat profile · Recording as: <strong>' +
-                esc(identity.name || "your profile") + "</strong>" +
-                (identity.uuid ? ' · profile <code>' + esc(identity.uuid) + "</code>" : "") +
-                " — this device's widget records as this profile." +
-                "</p>" + ratingParticipationHtml(identity, s);
+                'Rating as <strong>' +
+                esc(identity.name || "your profile") + "</strong></p>" +
+                ratingParticipationHtml(identity, s);
         }
         return '<p class="safety-hint" data-room-identity><strong>Not recording</strong> — ' +
             (identity.reason === "sample"
@@ -8308,6 +8306,16 @@
             else if (t.matches("[data-room-allow-focus]")) allowPendingFocus();
             else if (t.matches("[data-room-reject-focus]")) rejectPendingFocus();
             else if (t.matches("[data-room-timer]")) toggleAgendaTimer();
+            else if (t.matches("[data-room-find-result]")) {
+                chooseRoomTopic(t.getAttribute("data-room-find-result"));
+            }
+            else if (t.matches("[data-room-suggest-facilitator]")) {
+                var shownTid = displayedTopicId(ui.session);
+                if (shownTid) {
+                    sendNudge("topic", shownTid);
+                    status("Suggested " + topicLabel(shownTid) + " to the facilitator.");
+                }
+            }
             else if (t.matches("[data-room-nudge-stay]")) sendNudge("stay");
             else if (t.matches("[data-room-nudge-next]")) sendNudge("next");
             else if (t.matches("[data-room-nudge-topic]")) {
@@ -8494,9 +8502,29 @@
             if (ev.key !== " " && ev.key !== "Enter") return;
             if (ui._talkHold) { ev.preventDefault(); endTalkHold(); }
         });
+        card.addEventListener("input", function (ev) {
+            var t = ev.target;
+            if (!t || !t.matches || !t.matches("[data-room-find-topic]")) return;
+            var box = card.querySelector("[data-room-find-results]");
+            if (!box) return;
+            var q = String(t.value || "").trim().toLowerCase();
+            if (!q) { box.innerHTML = ""; return; }
+            var hits = topicCatalog().filter(function (topic) {
+                return String(topic.label || topic.id).toLowerCase().indexOf(q) >= 0;
+            }).slice(0, 12);
+            box.innerHTML = hits.length ? hits.map(function (topic) {
+                return '<button type="button" class="action-btn" data-room-find-result="' +
+                    esc(topic.id) + '" style="display:block;width:100%;text-align:left;margin-top:4px">' +
+                    esc(topic.label || topic.id) + "</button>";
+            }).join("") : '<p class="safety-hint">No topic matches.</p>';
+        });
         card.addEventListener("change", function (ev) {
             var t = ev.target;
             if (!ui.session || !t || !t.matches) return;
+            if (t.matches("[data-room-choose-topic]")) {
+                if (t.value) chooseRoomTopic(t.value);
+                return;
+            }
             if (t.matches("[data-room-voice-remember]")) {
                 var voiceKeyInput = card.querySelector("[data-room-voice-key]");
                 setVoiceRemember(!!t.checked,
@@ -8575,6 +8603,7 @@
         if (!card) return Promise.reject({ error: "Room interface is not ready yet." });
         if (ui.session && ui.session.role === "host") return Promise.resolve(ui.session);
         ui.leftRoomCode = null;
+        ui._expandControlsOnce = true;
         return startHost(card, { shellOnly: true });
     }
     function hostJoinLink() {
@@ -10383,8 +10412,7 @@
             (mine || holding ? "true" : "false") + '" title="' + tip +
             '" data-ui-tooltip="' + tip + '" style="touch-action:none;user-select:none;-webkit-user-select:none">' +
             label + "</button>";
-        return '<div data-room-floor-panel style="border:1px solid #1e293b;border-radius:8px;padding:10px;margin:8px 0">' +
-            '<p class="safety-hint" style="margin-top:0"><strong title="' + tip + '" data-ui-tooltip="' + tip + '">Who is speaking</strong> \u2014 ' + line + "</p>" +
+        return '<div data-room-floor-panel style="margin:8px 0">' +
             '<div class="safety-row">' + btn + "</div></div>";
     }
     function sendNudge(choice, topicId) {
@@ -11005,7 +11033,7 @@
            the Room controls drawer. Prominent means up top and
            visible, not sprawling: normal-sized primary button,
            auto width, standard padding/font. Host-only. */
-        return '<div class="safety-card" data-room-mcp data-room-mcp-main>' +
+        return '<div class="safety-card" data-room-mcp data-room-mcp-main style="display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:start"><div>' +
             '<h4 title="Add the Capades connector once in your chat AI (https://mcp.capades.io/mcp), then connect this room — guests need only the QR code. The copied prompt carries the full map and plan; ratings stay private unless a person opts in." data-ui-tooltip="Add the Capades connector once in your chat AI, then connect this room. Guests need only the QR.">Connect chat AI (MCP)</h4>' +
             '<p class="safety-hint" data-room-mcp-status>' + esc(mcpStatusText()) + "</p>" +
             '<div class="safety-row">' +
@@ -11014,7 +11042,7 @@
             (ui.mcp && ui.mcp.bindingId && !ui.mcp.stopped ? "" : " hidden") + ">Disconnect chat AI</button>" +
             "</div>" +
             '<textarea data-room-mcp-fallback hidden readonly rows="6" style="width:100%" aria-label="Chat AI prompt for manual copy"></textarea>' +
-            "</div>";
+            '</div><div data-room-join-qr-side aria-label="QR code to join this room"></div></div>';
     }
     // Write a host-phone focus into the canonical MCP room state
     // (host_focus): already approved, so room_status immediately
@@ -13197,6 +13225,46 @@
                 '<p class="safety-hint" style="margin-top:0">' + head + '</p>' + inner + '</div>';
         }).join("") + '</div>';
     }
+
+    /* Find + Choose a topic (Jason 2026-12-19): complementary,
+       below the widget, both present in portrait (Find squeezed,
+       entry scrolls internally, results pop below). Choosing a
+       result shows that topic's widget on this device; host /
+       co-host moves the room, anyone else gets a floating
+       Suggest-to-facilitator button. */
+    function topicFinderHtml(s) {
+        if (s.role !== "host" && !s.admitted) return "";
+        var catalog = topicCatalog().slice().sort(function (a, b) {
+            return String(a.label || a.id).localeCompare(String(b.label || b.id));
+        });
+        if (!catalog.length) return "";
+        var reviewing = s.focus && displayedTopicId(s) &&
+            displayedTopicId(s) !== s.focus.topicId;
+        return '<div data-room-topic-finder style="margin:10px 0">' +
+            '<div style="display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:6px">' +
+            '<input type="search" data-room-find-topic placeholder="Find a topic" aria-label="Find a topic" autocomplete="off" style="min-width:0;min-height:44px">' +
+            '<select data-room-choose-topic aria-label="Choose a topic" style="min-width:0;min-height:44px">' +
+            '<option value="">Choose a topic\u2026</option>' +
+            catalog.map(function (t) {
+                return '<option value="' + esc(t.id) + '">' + esc(t.label || t.id) + "</option>";
+            }).join("") + "</select></div>" +
+            '<div data-room-find-results></div>' +
+            (reviewing && s.role !== "host"
+                ? '<button type="button" class="action-btn primary" data-room-suggest-facilitator ' +
+                  'style="position:fixed;right:14px;bottom:14px;z-index:998;box-shadow:0 8px 22px #0000008c">' +
+                  "Suggest topic to facilitator</button>" : "") +
+            "</div>";
+    }
+    function chooseRoomTopic(topicId) {
+        var s = ui.session;
+        if (!s || !topicId || !isMapTopic(topicId)) return;
+        if (s.role === "host") { focusTopic(topicId, { source: "host" }); return; }
+        if (isCohost(s)) { sendCohostIntent("focus_topic", { topicId: topicId }); return; }
+        setLocalReview(s, topicId);
+        renderLive(true);
+        status("Showing " + topicLabel(topicId) + " on this device. " +
+            "Suggest it to the facilitator to bring the room here.");
+    }
     function commentHtml(s) {
         if (s.role !== "host" && !s.admitted) return "";
         var list = "";
@@ -13573,7 +13641,8 @@
         }
         ui.renderSig = sig;
         var controlsWasOpen = !!(live.querySelector("[data-room-controls-drawer]") &&
-            live.querySelector("[data-room-controls-drawer]").open);
+            live.querySelector("[data-room-controls-drawer]").open) || !!ui._expandControlsOnce;
+        ui._expandControlsOnce = false;
         var detailsWasOpen = !!(live.querySelector("[data-room-details]") &&
             live.querySelector("[data-room-details]").open);
         var agendaWasOpen = !!(live.querySelector("[data-room-agenda-preview]") &&
@@ -13792,9 +13861,7 @@
                 (reviewing ? ' <span class="safety-hint">(local review)</span>' : "") + "</p>";
             if (s.role === "host" || s.admitted) {
                 if (isMapTopic(q2.id)) {
-                    topicHtml += '<div data-room-canonical-widget data-topic-id="' + esc(q2.id) + '"></div>' +
-                        (pid ? '<p class="safety-hint" title="Your proper widget for this topic, seeded from your own profile. Moving it saves to your profile; it is relayed to the host within your sharing extent below." data-ui-tooltip="Seeded from your profile; moving saves; relayed within your sharing extent.">Your widget</p>'
-                            : isConsoleOnly(s) ? '<p class="safety-hint" data-room-console-widget>Console view — this device is not rating. Participants rate this topic on their phones.</p>' : "");
+                    topicHtml += '<div data-room-canonical-widget data-topic-id="' + esc(q2.id) + '"></div>';
                     topicHtml += proposedTopicPanelHtml(s, q2.id);
                     topicHtml += ghostPanelHtml(s, q2.id);
                     topicHtml += groupOverlayHtml(s);
@@ -13871,8 +13938,9 @@
                 currentStepIndex: s.focus ? s.focus.stepIndex : -1,
                 stepLabel: s.focus && s.agenda && s.focus.stepIndex >= 0
                     ? "step " + (s.focus.stepIndex + 1) + " of " + s.agenda.steps.length : "" });
-            html = identityHtml + mainPromptHtml + agendaPreview + bindingHtml + breakoutHtml(s, "main") + topicHtml +
-                floorHtml(s) + ixHtml(s) + tabletopHtml(s) + commentHtml(s) + whisperHtml(s) +
+            html = topicHtml + floorHtml(s) + topicFinderHtml(s) + identityHtml +
+                mainPromptHtml + agendaPreview + bindingHtml + breakoutHtml(s, "main") +
+                ixHtml(s) + tabletopHtml(s) + commentHtml(s) + whisperHtml(s) +
                 shareHtml + nudge + controlsHtml + leaveHtml;
         } else if (isBreakoutFacilitator(s)) {
             /* Subgroup facilitator who is neither host nor co-host
@@ -13885,8 +13953,9 @@
                 breakoutHtml(s, "controls") + headerHtml + agendaHtml + expectedHtml +
                 rosterHtml + identityDetailsHtml(identity) + sharingScopeHtml(s) +
                 receiptHtml + "</details>";
-            html = identityHtml + lobbyHtml + bindingHtml + breakoutHtml(s, "main") + topicHtml +
-                floorHtml(s) + ixHtml(s) + tabletopHtml(s) + commentHtml(s) + whisperHtml(s) +
+            html = topicHtml + floorHtml(s) + topicFinderHtml(s) + identityHtml +
+                lobbyHtml + bindingHtml + breakoutHtml(s, "main") +
+                ixHtml(s) + tabletopHtml(s) + commentHtml(s) + whisperHtml(s) +
                 shareHtml + nudge + subgroupControls + leaveHtml;
         } else {
             // Guest phone: the current widget is the page. Only the
@@ -13911,8 +13980,9 @@
                         ? "Nobody already in is kicked out. The host can free a slot or use a larger roster, then admit you. Room content stays hidden while you wait."
                         : "Room content stays hidden until the host admits you.") +
                     '</p></div>' + leaveHtml;
-            } else html = identityHtml + lobbyHtml + bindingHtml + breakoutHtml(s, "main") + topicHtml + waitingHtml +
-                floorHtml(s) + ixHtml(s) + tabletopHtml(s) + commentHtml(s) + whisperHtml(s) + shareHtml + nudge + leaveHtml +
+            } else html = topicHtml + floorHtml(s) + topicFinderHtml(s) + identityHtml +
+                lobbyHtml + bindingHtml + breakoutHtml(s, "main") + waitingHtml +
+                ixHtml(s) + tabletopHtml(s) + commentHtml(s) + whisperHtml(s) + shareHtml + nudge + leaveHtml +
                 '<details class="sentinel-disclosure" data-room-details' +
                 (detailsWasOpen ? " open" : "") + '>' +
                 '<summary>Room details</summary>' +
@@ -14023,6 +14093,13 @@
             joinLink(s).then(function (link) {
                 var linkEl = live.querySelector("[data-room-link]");
                 if (linkEl) linkEl.textContent = "Join link (the key is in the part after #, which never reaches the server): " + link;
+                var qrSide = live.querySelector("[data-room-join-qr-side]");
+                if (qrSide && window.QRCode && typeof window.QRCode.toDataURL === "function") {
+                    window.QRCode.toDataURL(link, { width: 150, margin: 2 }).then(function (url) {
+                        qrSide.innerHTML = '<p class="safety-hint" style="margin:0 0 4px"><strong>Scan to join</strong></p>' +
+                            '<img alt="QR code to join this room" width="150" height="150" src="' + url + '">';
+                    }).catch(function () {});
+                }
                 var qrEl = live.querySelector("[data-room-qr]");
                 if (qrEl && window.QRCode && typeof window.QRCode.toDataURL === "function") {
                     window.QRCode.toDataURL(link, { width: 240, margin: 2 }).then(function (url) {
@@ -14177,7 +14254,14 @@
         verifyProfileClaim: verifyProfileClaim, deviceIdentity: deviceIdentity,
         preregisteredRosterText: preregisteredRosterText,
         confirmPreregBinding: confirmPreregBinding,
-        createRoomShell: createRoomShell, roomShellState: roomShellState, roomSessionState: roomSessionState, leftRoomCode: leftRoomCode, leaveRoom: leaveRoom, pendingDeviceClaims: pendingDeviceClaims, enrollPendingDevice: enrollPendingDevice, authenticateThisDevice: authenticateThisDevice, thisDeviceEnrolled: thisDeviceEnrolled, signDeviceAuth: signDeviceAuth, verifyDeviceAuth: verifyDeviceAuth, deviceKeyCodes: deviceKeyCodes, parseRecipientKeyCode: parseRecipientKeyCode, signProfileOffer: signProfileOffer, openSealedProfile: openSealedProfile, signDiscordShare: signDiscordShare, signQrKey: signQrKey, signOwnerAction: signOwnerAction, recipientPub: recipientPub, hostJoinLink: hostJoinLink, bindAgendaToRoom: bindAgendaToRoom,
+        createRoomShell: createRoomShell,
+        chooseRoomTopic: chooseRoomTopic,
+        copyPromptForAi: function () {
+            if (!ui.session || ui.session.role !== "host")
+                return Promise.resolve({ ok: false, error: "Start a room first, then copy the prompt." });
+            buildUi();
+            return Promise.resolve(copyMcpPrompt(ui.root)).then(function () { return { ok: true }; });
+        }, roomShellState: roomShellState, roomSessionState: roomSessionState, leftRoomCode: leftRoomCode, leaveRoom: leaveRoom, pendingDeviceClaims: pendingDeviceClaims, enrollPendingDevice: enrollPendingDevice, authenticateThisDevice: authenticateThisDevice, thisDeviceEnrolled: thisDeviceEnrolled, signDeviceAuth: signDeviceAuth, verifyDeviceAuth: verifyDeviceAuth, deviceKeyCodes: deviceKeyCodes, parseRecipientKeyCode: parseRecipientKeyCode, signProfileOffer: signProfileOffer, openSealedProfile: openSealedProfile, signDiscordShare: signDiscordShare, signQrKey: signQrKey, signOwnerAction: signOwnerAction, recipientPub: recipientPub, hostJoinLink: hostJoinLink, bindAgendaToRoom: bindAgendaToRoom,
         refreshExpectedGroupToRoom: refreshExpectedGroupToRoom,
         loadPreregisteredForRoom: loadPreregisteredForRoom,
         identityLineHtml: identityLineHtml,

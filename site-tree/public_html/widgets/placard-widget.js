@@ -1544,9 +1544,11 @@ function render(container, topic, topicId, state, opts) {
         if (!v) { el.hidden = true; return; }
         var dx = v.x - W / 2, dy = v.y - H / 2;
         var len = Math.hypot(dx, dy) || 1;
-        var lx = (v.x + dx / len * 14) * sx, ly = (v.y + dy / len * 14) * sy;
-        el.style.left = lx + "px";
-        el.style.top = ly + "px";
+        /* Percent positioning: px from a zero-size rect (widget
+           mounted in a hidden panel, desktop host console) left
+           every pole clustered top-left. */
+        el.style.left = ((v.x + dx / len * 14) / W * 100) + "%";
+        el.style.top = ((v.y + dy / len * 14) / H * 100) + "%";
         el.style.transform = "translate(" + (dx < -20 ? "-100%" : dx > 20 ? "0" : "-50%") + "," +
           (dy < -20 ? "-100%" : dy > 20 ? "0" : "-50%") + ")";
       });
@@ -1558,8 +1560,8 @@ function render(container, topic, topicId, state, opts) {
       ["advocacy", "receptivity"].forEach(function (flank) {
         var pt = dragPoint && dragPoint.flank === flank ? dragPoint : flankPoint(flank);
         var el = puckEls[flank];
-        el.style.left = pt.x * sx + "px";
-        el.style.top = pt.y * sy + "px";
+        el.style.left = (pt.x / W * 100) + "%";
+        el.style.top = (pt.y / H * 100) + "%";
         // Triangle markers wear the bar pucks' colours: ring far
         // into green => triangle ring green too (Jason 2026-12-19).
         // Triangle shading itself stays pole-coloured as now.

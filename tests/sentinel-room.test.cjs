@@ -996,7 +996,7 @@ const room = require("../app/js/modules/10h-sentinel-room.js");
     "app/css/components/03-scene-sentinel-layout-editor.css", "utf8");
   assert.match(roomSrc, /data-room-details/);
   assert.match(roomSrc, /sx-room-guest-focus/);
-  const guestHtmlAt = roomSrc.indexOf('identityHtml + lobbyHtml + bindingHtml + breakoutHtml(s, "main") + topicHtml');
+  const guestHtmlAt = roomSrc.indexOf('topicHtml + floorHtml(s) + topicFinderHtml(s) + identityHtml');
   assert.ok(guestHtmlAt > -1 && guestHtmlAt <
     roomSrc.indexOf("data-room-details", guestHtmlAt),
     "guest topic/widget renders before Room details disclosure");
@@ -1562,8 +1562,8 @@ const room = require("../app/js/modules/10h-sentinel-room.js");
     const drawerAt = roomSrc.indexOf("data-room-controls-drawer");
     assert.ok(drawerAt > -1, "host/co-host Room controls drawer exists");
     assert.match(roomSrc, /summary data-room-controls-summary[^>]*>Room controls/);
-    assert.match(roomSrc, /html = identityHtml \+ mainPromptHtml \+ agendaPreview \+ bindingHtml \+ breakoutHtml\(s, "main"\) \+ topicHtml \+[\s\S]*controlsHtml \+ leaveHtml/,
-      "Copy prompt forefront, then named Agenda preview, before topic and drawer");
+    assert.match(roomSrc, /html = topicHtml \+ floorHtml\(s\) \+ topicFinderHtml\(s\) \+ identityHtml \+[\s\S]*mainPromptHtml \+ agendaPreview[\s\S]*controlsHtml \+ leaveHtml/,
+      "widget first, hold-to-talk under it, Find/Choose, banner, then Copy prompt/agenda/drawer (Jason 2026-12-19)");
     assert.match(roomSrc, /facilitatorHtml \+ headerHtml \+ lobbyHtml \+ waitingHtml \+ pendingHtml \+[\s\S]*breakoutHtml\(s, "controls"\)/,
       "QR/header, approvals and voice setup live in drawer");
     assert.match(roomSrc, /data-room-mcp-main[\s\S]*data-room-mcp-copy[^>]*>Copy prompt for AI</,
@@ -1601,7 +1601,7 @@ const room = require("../app/js/modules/10h-sentinel-room.js");
       "Rate on this device is a picker over host-loaded profiles");
     assert.match(roomSrc, /data-room-rate-profile[\s\S]*joinProfileOptions/,
       "picker unions every host-loaded/room profile");
-    assert.match(roomSrc, /Seat profile · Recording as/,
+    assert.match(roomSrc, /Rating as <strong>/,
       "host seat and recording-as are one identity, never two");
     assert.strictEqual(room.sharingHtml(consoleHost), "", "console has no rating sharing controls");
     assert.strictEqual(room.nudgeTally(consoleHost).admitted, 1,
