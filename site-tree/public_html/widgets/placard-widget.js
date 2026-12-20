@@ -2051,24 +2051,56 @@ function render(container, topic, topicId, state, opts) {
     head.textContent = (found.topicLevel ? "Reasons people give for this topic" : "Reasons for this pole") +
       (opts.disabled ? " — read-only on this device" : "");
     wrap.appendChild(head);
-    var legend = document.createElement("div");
-    legend.className = "pw-tip-reasons-legend";
-    legend.textContent = "Tap a reason to tag it influential in your pole selection (private; a tap sends nothing). ● shaded = Steward is discussing/prompting it · ◐ violet dashed = Steward inferred it may be influential (unconfirmed) · ✓ = you tagged it influential. A highlight or inference is not endorsement.";
-    wrap.appendChild(legend);
-    /* Reasons live ONLY here (Jason 2026-12-19, triple-duplication
-       cut): advocacy and receptivity both shown, discussed
-       reasons highlighted and lifted to the top of their flank. */
+    /* Legend/explanation is NOT in the window body (Jason,
+       2026-12-19): it lives in the hover tip over the pole-name
+       heading (title set in show()), so the window's space goes
+       to the reasons. Reasons live ONLY here (triple-duplication
+       cut); advocacy/receptivity switch with the flank toggle
+       below — the same control on desktop hover and the mobile
+       overlay — never a stacked advocacy-then-receptivity list.
+       Discussed reasons are lifted to the top of their flank. */
     var flanks = (poleKey === "give" || poleKey === "receive")
       ? [[poleKey, poleKey === "give" ? "Give" : "Receive"]]
       : [["advocacy", flankLabels.advocacy],
          ["receptivity", flankLabels.receptivity]];
+    if (!flanks.some(function (pair) { return pair[0] === tipState.flank; }))
+      tipState.flank = flanks[0][0];
+    if (flanks.length > 1) {
+      var toggle = document.createElement("div");
+      toggle.className = "pw-tip-flanks";
+      toggle.setAttribute("role", "group");
+      toggle.setAttribute("aria-label", "Reasons flank");
+      flanks.forEach(function (pair) {
+        var flankName = pair[0];
+        var discussedHere = reasons.some(function (r) {
+          return reasonStateOf(r, poleKey, flankName).current;
+        });
+        var tb = document.createElement("button");
+        tb.type = "button";
+        tb.className = "pw-tip-flank";
+        tb.setAttribute("data-tip-flank-toggle", flankName);
+        tb.setAttribute("aria-pressed",
+          tipState.flank === flankName ? "true" : "false");
+        tb.textContent = (flankName === "receptivity" ? "○ " : "● ") + pair[1] +
+          (discussedHere ? " · discussing" : "");
+        tb.addEventListener("click", function (ev) {
+          ev.stopPropagation();
+          clearTimeout(tipHideTimer);
+          if (tipState.flank === flankName) return;
+          tipState.flank = flankName;
+          buildTipReasons();
+          var next = tipSlot.querySelector(
+            '[data-tip-flank-toggle="' + flankName + '"]');
+          if (next) next.focus();
+        });
+        toggle.appendChild(tb);
+      });
+      wrap.appendChild(toggle);
+    }
     var list = document.createElement("div"); list.className = "pw-tip-reasons-list";
-    flanks.forEach(function (pair) {
+    flanks.filter(function (pair) { return pair[0] === tipState.flank; })
+    .forEach(function (pair) {
       var flank = pair[0];
-      var fh = document.createElement("div");
-      fh.className = "pw-tip-reasons-flank";
-      fh.textContent = pair[1];
-      list.appendChild(fh);
       var ordered = reasons.map(function (r, i) {
         var st = reasonStateOf(r, poleKey, flank);
         return { r: r, i: i, st: st,
@@ -2247,9 +2279,17 @@ function render(container, topic, topicId, state, opts) {
     });
   }
   tip.addEventListener("mouseenter", function () { clearTimeout(tipHideTimer); });
+  tip.addEventListener("wheel", function () { clearTimeout(tipHideTimer); },
+    { passive: true });
   tip.addEventListener("mouseleave", function () {
     if (tipState && tipState.pinned) return;
-    hideTip();
+    /* Grace, not instant vanish: slipping off the edge while
+       scrolling/reading must not kill the window. */
+    clearTimeout(tipHideTimer);
+    tipHideTimer = setTimeout(function () {
+      if (!(tipState && tipState.pinned) && !tip.matches(":hover") &&
+          !(document.activeElement && tip.contains(document.activeElement))) hideTip();
+    }, 450);
   });
   root.addEventListener("keydown", function (ev) {
     if (ev.key === "Escape" && !tip.hidden) { ev.stopPropagation(); hideTip(); }
@@ -2277,8 +2317,27 @@ function render(container, topic, topicId, state, opts) {
       tipName.textContent = el.getAttribute("data-tip-name");
       tipName.style.color = el.getAttribute("data-tip-color") || "";
       tipDef.textContent = el.getAttribute("data-tip-def");
+      /* Legend home (Jason, 2026-12-19): the hover tip over the
+         pole name — definition plus how to read the reasons —
+         not the reasons window body. */
+      tipName.title = [el.getAttribute("data-tip-def") || "",
+        "Tap a reason to tag it influential in your pole selection " +
+        "(private; a tap sends nothing). ● shaded = Steward is " +
+        "discussing/prompting it · ◐ violet dashed = Steward inferred " +
+        "it may be influential (unconfirmed) · ✓ = you tagged it " +
+        "influential. A highlight or inference is not endorsement."]
+        .filter(Boolean).join("\n\n");
       tip.setAttribute("aria-label", el.getAttribute("data-tip-name") || "Pole");
       var reasons = poleKey ? poleReasons(poleKey).reasons : [];
+      /* Open on the flank being discussed, so discussed reasons
+         are lifted in view, not hidden behind the toggle. */
+      if (poleKey && reasons.length && !same) {
+        ["advocacy", "receptivity"].forEach(function (fl) {
+          if (reasons.some(function (r) {
+            return reasonStateOf(r, poleKey, fl).current;
+          })) tipState.flank = fl;
+        });
+      }
       buildTipReasons();
       tip.hidden = false;
       tip.style.display = "grid";
@@ -2293,52 +2352,22 @@ function render(container, topic, topicId, state, opts) {
         tip.style.left = ""; tip.style.top = "";
         return;
       }
-      var r = el.getBoundingClientRect(), rr = root.getBoundingClientRect();
       if (reasons.length) {
-        // Reasons placement v2 (Jason 2026-12-13): only the
-        // directed topic must stay visible. Candidates below/above
-        // the widget spanning its width, scored by overlap with
-        // the widget's own title/question, pole labels, sliders,
-        // pucks and marks — never beside it over the question.
-        var tr = tip.getBoundingClientRect(), w = tr.width, h = tr.height, gap = 8, edge = 8;
-        var avoid = [];
-        root.querySelectorAll('.pw-title, .pw-dim-hint, .pw-poles, .pw-pole, .pw-pole-slider-name, input[type="range"], .pw-stage, .pw-puck, .pw-xs, .pw-flags button, .pw-toggle button').forEach(function (c) {
-          var cr = c.getBoundingClientRect();
-          if (cr.width > 0 && cr.height > 0) avoid.push(cr);
-        });
-        var px = r.left + r.width / 2, py = r.top + r.height / 2, candidates = [];
-        function add(left, top, pref) {
-          left = Math.max(edge, Math.min(Math.max(edge, innerWidth - w - edge), left));
-          top = Math.max(edge, Math.min(Math.max(edge, innerHeight - h - edge), top));
-          candidates.push({ left: left, top: top, pref: pref || 0 });
-        }
-        add(rr.left + 12, rr.bottom + gap, 0);
-        add(rr.right - w - 12, rr.bottom + gap, 10);
-        add(px - w / 2, rr.bottom + gap, 20);
-        add(rr.left + 12, rr.top - h - gap, 40);
-        add(rr.right - w - 12, rr.top - h - gap, 50);
-        add(px - w / 2, r.bottom + gap, 80);
-        add(px - w / 2, r.top - h - gap, 100);
-        var best = null;
-        candidates.forEach(function (c) {
-          var overlap = 0;
-          avoid.forEach(function (a) {
-            var ox = Math.min(c.left + w, a.right) - Math.max(c.left, a.left);
-            var oy = Math.min(c.top + h, a.bottom) - Math.max(c.top, a.top);
-            if (ox > 0 && oy > 0) overlap += ox * oy;
-          });
-          var dx = px < c.left ? c.left - px : px > c.left + w ? px - (c.left + w) : 0;
-          var dy = py < c.top ? c.top - py : py > c.top + h ? py - (c.top + h) : 0;
-          var score = overlap * 20 + Math.hypot(dx, dy) + c.pref;
-          if (!best || score < best.score) best = { left: c.left, top: c.top, score: score };
-        });
-        tip.style.left = (best.left - rr.left) + "px";
-        tip.style.top = (best.top - rr.top) + "px";
-      } else {
-        var x = Math.min(Math.max(12, r.left - rr.left), Math.max(12, rr.width - 352));
-        tip.style.left = x + "px";
-        tip.style.top = (r.bottom - rr.top + 8) + "px";
+        /* Large fixed window (CSS .pw-tip--reasons): viewport-
+           clamped for every pole, top pole included — no
+           pole-anchored placement to fall half off screen. */
+        tip.style.left = ""; tip.style.top = "";
+        return;
       }
+      var r = el.getBoundingClientRect(), rr = root.getBoundingClientRect();
+      var tr2 = tip.getBoundingClientRect();
+      var x = Math.min(Math.max(12, r.left - rr.left),
+        Math.max(12, rr.width - tr2.width - 12));
+      var y = r.bottom - rr.top + 8;
+      var maxY = innerHeight - tr2.height - 8 - rr.top;
+      if (y > maxY) y = Math.max(8 - rr.top, r.top - rr.top - tr2.height - 8);
+      tip.style.left = x + "px";
+      tip.style.top = y + "px";
     }
     function hide(ev) {
       if (tipState && tipState.pinned) return;

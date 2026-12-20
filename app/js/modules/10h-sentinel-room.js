@@ -7364,7 +7364,14 @@
         var labels = flankLabels();
         var card = el(
             '<section class="safety-card" id="sxSentinelRoom" aria-labelledby="sxRoomTitle">' +
-            '<h3 id="sxRoomTitle" title="Scene Sentinel is the live room only. Start or join a room in Scene Stager; arriving by a room QR/link lands here to finish joining. Names, questions and ratings are sealed on each phone before they travel — the relay cannot read them." data-ui-tooltip="Live room only — start or join in Scene Stager. Sealed on each phone; the relay cannot read it.">Sentinel room — live room</h3>' +
+            '<div class="sx-room-head"><h3 id="sxRoomTitle" title="Scene Sentinel is the live room only. Start or join a room in Scene Stager; arriving by a room QR/link lands here to finish joining. Names, questions and ratings are sealed on each phone before they travel — the relay cannot read them." data-ui-tooltip="Live room only — start or join in Scene Stager. Sealed on each phone; the relay cannot read it.">Sentinel room — live room</h3>' +
+            /* The ONE scan-to-join QR (Jason, 2026-12-19): top-right
+               of this heading, fixed-size slot reserved before the
+               image resolves so the widget below never shifts when
+               rating starts. Tap to enlarge for scanning. The old
+               copies beside Connect chat AI and big under Room
+               controls were the same join link — both removed. */
+            '<div data-room-join-qr-top hidden></div></div>' +
             '<div data-room-home>' +
             /* Start/Join live only in Scene Stager (Jason,
                2026-12-19). Sentinel with no room points there;
@@ -8152,6 +8159,28 @@
         card.querySelector("[data-room-qr-scan]").addEventListener("click", function () {
             startRoomQrScan(card);
         });
+        card.addEventListener("click", function (ev) {
+            var slot = ev.target && ev.target.closest
+                ? ev.target.closest("[data-room-join-qr-top]") : null;
+            if (!slot) return;
+            var enlarged = slot.classList.toggle("is-enlarged");
+            var btn = slot.querySelector(".sx-room-qr-btn");
+            if (btn) {
+                btn.setAttribute("aria-expanded", enlarged ? "true" : "false");
+                btn.setAttribute("aria-label", enlarged
+                    ? "Shrink the QR code to join this room"
+                    : "Enlarge the QR code to join this room");
+            }
+        });
+        document.addEventListener("keydown", function (ev) {
+            if (ev.key !== "Escape" && ev.key !== "Esc") return;
+            var slot = card.querySelector("[data-room-join-qr-top].is-enlarged");
+            if (slot) {
+                slot.classList.remove("is-enlarged");
+                var btn = slot.querySelector(".sx-room-qr-btn");
+                if (btn) { btn.setAttribute("aria-expanded", "false"); btn.focus(); }
+            }
+        });
         card.querySelector("[data-room-qr-stop]").addEventListener("click", function () {
             stopRoomQrScan(card);
             status("Camera stopped.");
@@ -8604,7 +8633,6 @@
         if (!card) return Promise.reject({ error: "Room interface is not ready yet." });
         if (ui.session && ui.session.role === "host") return Promise.resolve(ui.session);
         ui.leftRoomCode = null;
-        ui._expandControlsOnce = true;
         return startHost(card, { shellOnly: true });
     }
     function hostJoinLink() {
@@ -9009,7 +9037,7 @@
             status((opts.shellOnly && !agenda
                 ? "Room created — code and QR are live. Guests may join the lobby now; casting and planning are optional depth, and a Setter/Scribe plan loads automatically on entry/start. "
                 : "Room is open" + (agenda ? " with the Setter/Scribe plan loaded as agenda" : "") + ". Show the code, key phrase, or QR to your group. ") +
-                "This host device is console only — open Room controls for the QR and approvals, choose Rate on this device to rate here, or join from your phone to rate there.");
+                "This host device is console only — the scan-to-join QR is at the top, approvals are in Room controls, choose Rate on this device to rate here, or join from your phone to rate there.");
             return s;
         });
     }
@@ -11034,7 +11062,7 @@
            the Room controls drawer. Prominent means up top and
            visible, not sprawling: normal-sized primary button,
            auto width, standard padding/font. Host-only. */
-        return '<div class="safety-card" data-room-mcp data-room-mcp-main style="display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:start"><div>' +
+        return '<div class="safety-card" data-room-mcp data-room-mcp-main><div>' +
             '<h4 title="Add the Capades connector once in your chat AI (https://mcp.capades.io/mcp), then connect this room — guests need only the QR code. The copied prompt carries the full map and plan; ratings stay private unless a person opts in." data-ui-tooltip="Add the Capades connector once in your chat AI, then connect this room. Guests need only the QR.">Connect chat AI (MCP)</h4>' +
             '<p class="safety-hint" data-room-mcp-status>' + esc(mcpStatusText()) + "</p>" +
             '<div class="safety-row">' +
@@ -11044,7 +11072,7 @@
             (ui.mcp && ui.mcp.bindingId && !ui.mcp.stopped ? "" : " hidden") + ">Disconnect chat AI</button>" +
             "</div>" +
             '<textarea data-room-mcp-fallback hidden readonly rows="6" style="width:100%" aria-label="Chat AI prompt for manual copy"></textarea>' +
-            '</div><div data-room-join-qr-side aria-label="QR code to join this room"></div></div>';
+            '</div></div>';
     }
     // Write a host-phone focus into the canonical MCP room state
     // (host_focus): already approved, so room_status immediately
@@ -13584,6 +13612,48 @@
         if (ok) { updateReasonPanel(true); refreshPoleTipReasons(); }
         return !!ok;
     }
+    /* The one scan-to-join QR, top-right of the room heading.
+       Host/co-host only (same audience as the two removed copies,
+       which rendered this identical joinLink payload). The slot
+       keeps its fixed size from the moment the room is live, so
+       the rating widget's spot does not move when rating starts. */
+    function updateJoinQrTop() {
+        var card = ui.root;
+        if (!card) return;
+        var slot = card.querySelector("[data-room-join-qr-top]");
+        if (!slot) return;
+        var s = ui.session;
+        var show = !!(s && canControlRoom(s));
+        card.classList.toggle("sx-room-can-control", show);
+        if (!show) {
+            slot.hidden = true;
+            slot.classList.remove("is-enlarged");
+            slot.innerHTML = "";
+            slot._qrLink = null;
+            return;
+        }
+        slot.hidden = false;
+        if (!slot.querySelector(".sx-room-qr-btn")) {
+            slot.innerHTML = '<span class="sx-room-qr-label">Scan to join</span>' +
+                '<button type="button" class="sx-room-qr-btn" ' +
+                'title="Scan to join this room. Tap to enlarge." ' +
+                'data-ui-tooltip="Scan to join. Tap to enlarge." ' +
+                'aria-expanded="false" ' +
+                'aria-label="Enlarge the QR code to join this room"></button>';
+        }
+        joinLink(s).then(function (link) {
+            if (ui.session !== s || slot._qrLink === link) return;
+            slot._qrLink = link;
+            if (!window.QRCode || typeof window.QRCode.toDataURL !== "function") return;
+            window.QRCode.toDataURL(link, { width: 300, margin: 2 })
+                .then(function (url) {
+                    if (ui.session !== s) return;
+                    var btn = slot.querySelector(".sx-room-qr-btn");
+                    if (btn) btn.innerHTML =
+                        '<img alt="QR code to join this room" src="' + url + '">';
+                }).catch(function () { /* link + code still work */ });
+        });
+    }
     function renderLive(force) {
         if (ixLocal && !ixAllowed(ixLocal.session)) ixReset(true);
         if (ixWaiting && (ixWaiting.session !== ui.session || ixWaiting.group !== ixGroup(ixWaiting.session))) ixWaiting=null;
@@ -13594,12 +13664,14 @@
         var s = ui.session;
         if (!s) {
             setGuestFocus(false);
+            updateJoinQrTop();
             live.hidden = true; home.hidden = false; ui.renderSig = "";
             setJoinEntryOpen(card, !!ui.joinEntryOpen);
             if (ui.clockTimer) { clearInterval(ui.clockTimer); ui.clockTimer = null; }
             return;
         }
         setGuestFocus(s.role !== "host");
+        updateJoinQrTop();
         home.hidden = true;
         live.hidden = false;
         var labels = flankLabels();
@@ -13643,8 +13715,7 @@
         }
         ui.renderSig = sig;
         var controlsWasOpen = !!(live.querySelector("[data-room-controls-drawer]") &&
-            live.querySelector("[data-room-controls-drawer]").open) || !!ui._expandControlsOnce;
-        ui._expandControlsOnce = false;
+            live.querySelector("[data-room-controls-drawer]").open);
         var detailsWasOpen = !!(live.querySelector("[data-room-details]") &&
             live.querySelector("[data-room-details]").open);
         var agendaWasOpen = !!(live.querySelector("[data-room-agenda-preview]") &&
@@ -13662,12 +13733,12 @@
         if (canControlRoom(s)) {
             headerHtml += '<p class="safety-hint">Room code <strong style="font-size:1.4em">' + esc(s.code) + '</strong> · ' +
                 (s.role === "host" && s.phrase ? 'key phrase <strong>' + esc(s.phrase) + '</strong>'
-                    : s.role === "host" ? '<strong>Host controls inherited</strong> — the QR/link below still joins this room'
+                    : s.role === "host" ? '<strong>Host controls inherited</strong> — the QR at the top and the link below still join this room'
                     : 'hosted by ' + esc(s.info.hostName || "the host")) + '<br>' +
                 (s.info.approval ? "Joiners wait for approval. " : "Roster guests require host approval. Open rooms admit up to capacity. ") +
                 "Client profiles relay to the host by default (agenda topics) and load here; participants may go private/Veil or share wider with " +
                 (roomShareCeiling(s.info) === "group" ? "the whole group." : "the host only.") + "</p>" +
-                '<div data-room-qr></div><p class="safety-hint" data-room-link></p>';
+                '<p class="safety-hint" data-room-link></p>';
         } else {
             headerHtml += '<p class="safety-hint">Room <strong>' + esc(s.code) + '</strong> · hosted by ' + esc(s.info.hostName || "the host") + " · " +
                 "your profile relays to the host by default (agenda topics); change or widen sharing with " +
@@ -13910,12 +13981,13 @@
         }
         if (canControlRoom(s)) {
             /* One clear Room controls drawer for host and
-               co-host alike (Jason, 2026-12-19). QR, roster,
+               co-host alike (Jason, 2026-12-19). Roster,
                approvals, voice setup, agenda and receipt wait
                behind the drawer — but Copy prompt for AI is the
                main button and sits forefront at the top of the
-               live room for the host (Jason, 2026-12-19 evening),
-               above the QR and room details. A co-host on their
+               live room for the host (Jason, 2026-12-19 evening).
+               The one scan-to-join QR sits top-right of the room
+               heading, outside the drawer. A co-host on their
                only phone still rates on the main surface and
                gains no connection authority. */
             var attention = waitingCount +
@@ -13927,7 +13999,7 @@
             var controlsHtml =
                 '<details class="sentinel-disclosure" data-room-controls-drawer' +
                 (controlsWasOpen ? " open" : "") + '>' +
-                '<summary data-room-controls-summary title="QR code, roster, approvals, voice, facilitator setup, agenda and room navigation for the host and co-hosts." data-ui-tooltip="QR, roster, approvals, voice and facilitator setup.">Room controls' +
+                '<summary data-room-controls-summary title="Roster, approvals, voice, facilitator setup, agenda and room navigation for the host and co-hosts. The scan-to-join QR sits at the top, beside the room heading." data-ui-tooltip="Roster, approvals, voice and facilitator setup.">Room controls' +
                 (attention ? ' <strong>(' + attention + ' waiting)</strong>' : '') +
                 '</summary>' +
                 facilitatorHtml + headerHtml + lobbyHtml + waitingHtml + pendingHtml +
@@ -14095,19 +14167,6 @@
             joinLink(s).then(function (link) {
                 var linkEl = live.querySelector("[data-room-link]");
                 if (linkEl) linkEl.textContent = "Join link (the key is in the part after #, which never reaches the server): " + link;
-                var qrSide = live.querySelector("[data-room-join-qr-side]");
-                if (qrSide && window.QRCode && typeof window.QRCode.toDataURL === "function") {
-                    window.QRCode.toDataURL(link, { width: 150, margin: 2 }).then(function (url) {
-                        qrSide.innerHTML = '<p class="safety-hint" style="margin:0 0 4px"><strong>Scan to join</strong></p>' +
-                            '<img alt="QR code to join this room" width="150" height="150" src="' + url + '">';
-                    }).catch(function () {});
-                }
-                var qrEl = live.querySelector("[data-room-qr]");
-                if (qrEl && window.QRCode && typeof window.QRCode.toDataURL === "function") {
-                    window.QRCode.toDataURL(link, { width: 240, margin: 2 }).then(function (url) {
-                        qrEl.innerHTML = '<img alt="QR code to join this room" width="240" height="240" src="' + url + '">';
-                    }).catch(function () { /* link + code still work */ });
-                }
             });
         }
     }

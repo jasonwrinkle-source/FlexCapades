@@ -2,8 +2,11 @@
 <div class="safety-shell">
 <h2 class="sr-only" id="safetyTitle">Scene Sentinel</h2>
 <div class="safety-sections">
-<section aria-labelledby="gwTitle" class="safety-card">
-<details class="sentinel-disclosure gw-drawer"><summary id="gwTitle">GibberWear listener — live scene</summary>
+<div class="gw-drawer-wrap">
+<button type="button" class="gw-drawer-handle" id="gwDrawerHandle" aria-expanded="false" aria-controls="gwDrawerPanel" aria-label="Open GibberWear listener — live scene" title="GibberWear listener — live scene" data-ui-tooltip="GibberWear listener — live scene"><span>GibberWear</span></button>
+<div class="gw-drawer-backdrop" id="gwDrawerBackdrop" hidden></div>
+<section aria-labelledby="gwTitle" class="safety-card gw-drawer" id="gwDrawerPanel" aria-hidden="true" inert>
+<div class="gw-drawer-head"><h3 id="gwTitle">GibberWear listener — live scene</h3><button type="button" class="gw-drawer-close" id="gwDrawerClose" aria-label="Close GibberWear listener" title="Close the GibberWear listener drawer." data-ui-tooltip="Close the GibberWear drawer.">×</button></div>
 <details class="sentinel-disclosure sx-ai-disclosure" id="gwSetupDisclosure">
 <summary id="gwSetupTitle" title="Open or close: GibberWear setup. Secondary controls stay tucked away until you need them." data-ui-tooltip="Open or close: GibberWear setup. Secondary controls stay tucked away until you need them.">GibberWear setup</summary>
 <div aria-labelledby="gwSetupTitle" class="gw-setup">
@@ -124,8 +127,8 @@
 <button class="action-btn gw-rate-btn" data-dom-rate="0" type="button" title="Record a negative check-in." data-ui-tooltip="Record a negative check-in.">Not enjoying</button>
 </div>
 </div>
-</details>
 </section>
+</div>
 <details class="sentinel-disclosure" data-sentinel-hide="dom-panel"><summary>Play-by-play</summary>
 <section aria-labelledby="gwDomPanelTitle" class="safety-card gw-dom-panel" hidden="" id="gwDomPanel">
 <h3 id="gwDomPanelTitle">Play-by-play</h3>

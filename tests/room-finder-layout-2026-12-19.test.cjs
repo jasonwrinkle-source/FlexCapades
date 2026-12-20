@@ -7,7 +7,10 @@ test('room finder below widget, talk under widget, banner demoted',()=>{
  assert.match(s,/Suggest topic to facilitator/);assert.match(s,/data-room-find-result/);
  assert.doesNotMatch(s,/>Your widget</);assert.doesNotMatch(s,/Who is speaking<\/strong>/);
  assert.doesNotMatch(s,/profile <code>/);assert.match(s,/Rating as <strong>/);
- assert.match(s,/data-room-join-qr-side/);assert.match(s,/copyPromptForAi/);
+ assert.match(s,/data-room-join-qr-top/);assert.match(s,/copyPromptForAi/);
+ assert.doesNotMatch(s,/data-room-join-qr-side/); // one QR only, top-right of heading
+ assert.doesNotMatch(s,/<div data-room-qr><\/div>/); // big Room-controls QR removed
+ assert.match(s,/Scan to join/);assert.match(s,/updateJoinQrTop/);
  assert.match(s,/maxlength="500"/); // comment cap intentional, unchanged
 });
 test('search results label-first and tap acts in room',()=>{
@@ -22,7 +25,16 @@ test('desktop poles percent-positioned, interview prominent, gw drawer',()=>{
  const w=read('site-tree/public_html/widgets/placard-widget.js');
  assert.match(w,/el\.style\.left = \(\(v\.x \+ dx \/ len \* 14\) \/ W \* 100\) \+ "%"/);
  assert.match(read('app/html/02-hot-list.html'),/class="action-btn primary" id="interviewMeButton"/);
- assert.match(read('app/html/03-views.html'),/gw-drawer/);
+ const views=read('app/html/03-views.html');
+ assert.match(views,/gw-drawer/);
+ assert.doesNotMatch(views,/<details[^>]*gw-drawer/); // not a disclosure triangle
+ assert.match(views,/id="gwDrawerHandle"[^>]*aria-expanded="false"[^>]*aria-controls="gwDrawerPanel"/);
+ assert.match(views,/id="gwDrawerPanel"/);assert.match(views,/id="gwTitle">GibberWear listener/);
+ const gwCss=read('app/css/components/03-scene-sentinel-layout-editor.css');
+ assert.match(gwCss,/\.gw-drawer\{[^}]*position:fixed[^}]*transform:translateX\(-105%\)/);
+ assert.match(gwCss,/\.gw-drawer\.is-open\{transform:translateX\(0\)/);
+ assert.match(gwCss,/\.gw-drawer-wrap\{display:contents\}/); // no layout space closed
+ assert.match(read('app/js/scene-sentinel/02-watch-link.js'),/gwDrawerWire/);
  assert.match(read('app/js/modules/10g-cast-builder-evaluate.js'),/data-group-copy-prompt/);
  assert.match(read('app/js/modules/10g-cast-builder-evaluate.js'),/data-view-target="safety"/);
 });

@@ -23,7 +23,7 @@ assert.match(widget, /" is-highlighted is-highlighted-" \+ st\.highlightState/);
 assert.match(widget, /is-selected/, "selection distinct from highlight");
 assert.match(widget, /Steward is discussing this now/);
 assert.match(widget, /you tagged it influential/);
-assert.match(widget, /pw-tip-reasons-flank/, "advocacy and receptivity both shown in tip");
+assert.match(widget, /pw-tip-flanks/, "advocacy/receptivity flank toggle in tip (Jason 2026-12-19)");
 assert.match(widget, /Mobile tap \(and click\) pins the pole tip/);
 assert.match(widget, /ev\.key === "Escape"/, "escape closes, preserving selections");
 assert.match(widget, /poleReasons\(tipState\.poleKey\)/, "per-pole reasons only");

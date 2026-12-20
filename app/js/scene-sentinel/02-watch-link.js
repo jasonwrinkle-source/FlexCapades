@@ -66,6 +66,52 @@
       gwMetricH = SexcapadesRuntime.DOM.byId("gwMetricH"), gwMetricHTime = SexcapadesRuntime.DOM.byId("gwMetricHTime"),
       gwMetricN = SexcapadesRuntime.DOM.byId("gwMetricN"), gwMetricNTime = SexcapadesRuntime.DOM.byId("gwMetricNTime"),
       gwAftercareList = SexcapadesRuntime.DOM.byId("gwAftercareList"), gwJournalEmpty = SexcapadesRuntime.DOM.byId("gwJournalEmpty");
+  /* GibberWear left slide drawer (Jason, 2026-12-19): container
+     only — every listener control, ID and wire below is unchanged.
+     Closed = off-canvas left, no layout space, slim edge handle.
+     Open = overlay from the left; room/widget never reflows. */
+  (function gwDrawerWire() {
+    var handle = SexcapadesRuntime.DOM.byId("gwDrawerHandle");
+    var panel = SexcapadesRuntime.DOM.byId("gwDrawerPanel");
+    var backdrop = SexcapadesRuntime.DOM.byId("gwDrawerBackdrop");
+    var closeBtn = SexcapadesRuntime.DOM.byId("gwDrawerClose");
+    if (!handle || !panel) return;
+    var open = false;
+    function setOpen(next, focusBack) {
+      open = !!next;
+      panel.classList.toggle("is-open", open);
+      panel.setAttribute("aria-hidden", open ? "false" : "true");
+      if ("inert" in panel) panel.inert = !open;
+      handle.setAttribute("aria-expanded", open ? "true" : "false");
+      handle.setAttribute("aria-label",
+        (open ? "Close" : "Open") + " GibberWear listener — live scene");
+      if (backdrop) backdrop.hidden = !open;
+      if (open && closeBtn) closeBtn.focus();
+      else if (!open && focusBack) handle.focus();
+    }
+    handle.addEventListener("click", function () { setOpen(!open, true); });
+    if (closeBtn) closeBtn.addEventListener("click", function () { setOpen(false, true); });
+    if (backdrop) backdrop.addEventListener("click", function () { setOpen(false, true); });
+    document.addEventListener("keydown", function (ev) {
+      if (open && (ev.key === "Escape" || ev.key === "Esc")) setOpen(false, true);
+    });
+    /* Swipe-to-close: a clear leftward swipe starting on the panel
+       closes it; vertical scrolling inside is untouched (the gesture
+       must be mostly horizontal and travel at least 64px). */
+    var touchX = null, touchY = null;
+    panel.addEventListener("touchstart", function (ev) {
+      var t = ev.changedTouches && ev.changedTouches[0];
+      touchX = t ? t.clientX : null; touchY = t ? t.clientY : null;
+    }, { passive: true });
+    panel.addEventListener("touchend", function (ev) {
+      var t = ev.changedTouches && ev.changedTouches[0];
+      if (!open || !t || touchX == null) return;
+      var dx = t.clientX - touchX, dy = t.clientY - touchY;
+      touchX = touchY = null;
+      if (dx < -64 && Math.abs(dx) > Math.abs(dy) * 1.6) setOpen(false, true);
+    }, { passive: true });
+    setOpen(false, false);
+  })();
   var gwPromptEntryId = null;
   function fmtCT(ts) {
     try { return new Date(ts).toLocaleString("en-US", { timeZone: "America/Chicago", month: "short", day: "numeric", hour: "numeric", minute: "2-digit", second: "2-digit" }) + " CT"; }

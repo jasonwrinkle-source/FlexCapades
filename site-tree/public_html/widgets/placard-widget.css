@@ -175,17 +175,34 @@
 .pw-embed .pw-description,
 .pw-embed .pw-receipt-row { display: none !important; }
 
-.pw-tip--reasons{pointer-events:auto;width:min(440px,calc(100vw - 24px));max-width:min(440px,calc(100vw - 24px))}
+/* Desktop hover reasons window (Jason, 2026-12-19): LARGE and
+   fully on-screen — fixed, viewport-clamped, near-full height,
+   sized to contain a pole's reasons at readable size; the list
+   scrolls internally only on genuine overflow. The old 440px
+   absolute tooltip with a 240px scroll region sat half off
+   screen for edge/top poles and was too small for the reasons.
+   Legend/definition text is NOT in this window body: it lives
+   in the hover tip over the pole-name heading. */
+.pw .pw-tip--reasons{position:fixed;left:50%;top:12px;transform:translateX(-50%);z-index:999;pointer-events:auto;width:min(760px,calc(100vw - 24px));max-width:min(760px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:hidden;grid-template-areas:"name close" "reasons reasons";grid-template-rows:auto minmax(0,1fr);gap:2px 12px;font-size:14.5px;line-height:1.45;padding:12px 14px;border-radius:14px}
+.pw .pw-tip--reasons .pw-tip-name{font-size:18px;line-height:1.15}
+.pw .pw-tip--reasons .pw-tip-def{display:none}
+.pw .pw-tip--reasons .pw-tip-reasons-slot{display:grid;min-height:0;min-width:0}
+.pw .pw-tip--reasons .pw-tip-reasons{display:grid;grid-template-rows:auto auto minmax(0,1fr);min-height:0;height:100%;margin-top:2px;padding-top:4px}
+.pw .pw-tip--reasons .pw-tip-reasons-head{font-size:13px;margin-bottom:4px}
+.pw .pw-tip--reasons .pw-tip-reasons-list{max-height:none;min-height:0;overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;gap:6px;align-content:start}
+.pw .pw-tip--reasons button.pw-tip-reason{font-size:14.5px;line-height:1.45;padding:10px 12px;min-height:50px}
+.pw .pw-tip--reasons .pw-tip-reason-meta{font-size:12.5px}
+.pw .pw-tip--reasons .pw-tip-close{width:40px;height:40px;min-height:40px;font-size:20px}
 .pw-tip-reasons{margin-top:7px;border-top:1px solid var(--line-strong);padding-top:6px}
 .pw-tip-reasons-head{font-weight:800;font-size:11px;margin-bottom:5px;color:var(--ink)}
-.pw-tip-reasons-list{display:grid;gap:4px;max-height:min(30vh,240px);overflow-y:auto;scrollbar-width:thin}
+.pw-tip-reasons-list{display:grid;gap:4px;overflow-y:auto;scrollbar-width:thin}
 .pw-tip-reason{display:block;width:100%;text-align:left;padding:5px 8px;border:1px solid var(--line-strong);border-radius:6px;background:transparent;color:var(--ink);font:inherit;font-size:12px;line-height:1.35;cursor:default}
 .pw-tip-reason.selected{background:var(--focus,#d7bd55);color:#10131a;font-weight:650}
 .pw-tip-close{grid-area:close;justify-self:end;width:28px;height:28px;min-height:28px;padding:0;border-radius:50%;font-size:16px;line-height:1}
 .pw-tip-reasons-slot{grid-area:reasons;min-width:0}
 .pw-tip-reasons-slot:empty{display:none}
-.pw-tip-flanks{display:flex;gap:6px;margin:0 0 6px}
-.pw button.pw-tip-flank{flex:1;min-height:36px;padding:6px 8px;font-size:12px}
+.pw-tip-flanks{display:flex;gap:6px;margin:0 0 8px}
+.pw button.pw-tip-flank{flex:1;min-height:44px;padding:8px 10px;font-size:14px;font-weight:700;border:1px solid var(--line-strong);border-radius:8px;background:transparent;color:var(--ink);cursor:pointer}
 .pw button.pw-tip-flank[aria-pressed=true]{background:color-mix(in srgb,var(--ink) 23%,transparent);box-shadow:inset 0 0 0 1px currentColor}
 .pw-tip-reasons-flank{font-weight:800;font-size:11px;margin-bottom:5px}
 .pw-tip-reasons-legend{font-size:11px;color:var(--muted);margin-bottom:6px;line-height:1.35}
@@ -325,11 +342,11 @@
    scrolling internally, tap to dismiss. Explanatory grey/white
    text lives in the desktop hover tip only; the overlay keeps
    its space for the reasons themselves. */
-.pw .pw-tip--overlay{position:fixed;inset:12px;z-index:999;width:auto;max-width:none;height:calc(100dvh - 24px);max-height:calc(100dvh - 24px);overflow:hidden;touch-action:pan-y;grid-template-areas:"name close" "reasons reasons";grid-template-rows:auto minmax(0,1fr);gap:2px 12px;font-size:15px;line-height:1.45;padding:12px 14px;border-radius:14px;pointer-events:auto}
+.pw .pw-tip--overlay{position:fixed;top:12px;bottom:12px;left:50%;transform:translateX(-50%);z-index:999;width:min(880px,calc(100vw - 24px));max-width:min(880px,calc(100vw - 24px));height:calc(100dvh - 24px);max-height:calc(100dvh - 24px);overflow:hidden;touch-action:pan-y;grid-template-areas:"name close" "reasons reasons";grid-template-rows:auto minmax(0,1fr);gap:2px 12px;font-size:15px;line-height:1.45;padding:12px 14px;border-radius:14px;pointer-events:auto}
 .pw .pw-tip--overlay .pw-tip-name{font-size:19px;line-height:1.15}
 .pw .pw-tip--overlay .pw-tip-def,.pw .pw-tip--overlay .pw-tip-reasons-legend{display:none}
 .pw .pw-tip--overlay .pw-tip-reasons-slot{display:grid;min-height:0;min-width:0}
-.pw .pw-tip--overlay .pw-tip-reasons{display:grid;grid-template-rows:auto minmax(0,1fr);min-height:0;height:100%;margin-top:2px;padding-top:4px}
+.pw .pw-tip--overlay .pw-tip-reasons{display:grid;grid-template-rows:auto auto minmax(0,1fr);min-height:0;height:100%;margin-top:2px;padding-top:4px}
 .pw .pw-tip--overlay .pw-tip-reasons-head{font-size:13px;margin-bottom:2px}
 .pw .pw-tip--overlay .pw-tip-reasons-list{max-height:none;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;touch-action:pan-y;gap:6px;align-content:start}
 .pw .pw-tip--overlay .pw-tip-reasons-flank{font-size:14px;margin:8px 0 0;text-transform:uppercase;letter-spacing:.04em}

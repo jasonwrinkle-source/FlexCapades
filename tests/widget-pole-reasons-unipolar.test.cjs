@@ -25,8 +25,29 @@ test("reasons live only in the pole tap overlay", () => {
     assert.ok(!css.includes(".pw-pole-reason-group"), "pole reason group styles cut");
     assert.ok(js.includes('tip.classList.toggle("pw-tip--overlay", overlay)'),
         "pinned reasons take over near-full-screen");
-    assert.ok(css.includes(".pw .pw-tip--overlay{position:fixed;inset:12px;z-index:999"),
+    assert.ok(css.includes(".pw .pw-tip--overlay{position:fixed;top:12px;bottom:12px;left:50%"),
         "overlay clamped in viewport, covering widget");
+    // Desktop hover window (Jason, 2026-12-19 evening): large,
+    // fixed, fully on-screen, legend out of the body, flank
+    // toggle instead of stacked advocacy-then-receptivity.
+    assert.ok(css.includes(".pw .pw-tip--reasons{position:fixed;left:50%;top:12px"),
+        "hover reasons window fixed + viewport-clamped, every pole");
+    assert.ok(css.includes("width:min(760px,calc(100vw - 24px))"),
+        "hover window big enough to contain the reasons");
+    assert.ok(css.includes("max-height:calc(100dvh - 24px)"),
+        "hover window near-full height, never half off screen");
+    assert.ok(!css.includes("max-height:min(30vh,240px)"),
+        "cramped 240px scroll region gone");
+    assert.ok(!js.includes('legend.className = "pw-tip-reasons-legend"'),
+        "legend not rendered in the window body");
+    assert.ok(js.includes("tipName.title ="),
+        "legend lives in hover tip over the pole name");
+    assert.ok(js.includes('toggle.className = "pw-tip-flanks"'),
+        "advocacy/receptivity flank toggle, desktop + mobile");
+    assert.ok(js.includes("data-tip-flank-toggle"),
+        "flank toggle switches the shown flank");
+    assert.ok(js.includes("tipState.flank = fl"),
+        "opens on the flank being discussed");
     assert.ok(css.includes(".pw .pw-tip--overlay .pw-tip-reasons-list{max-height:none;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;touch-action:pan-y"),
         "overlay list scrolls internally on touch");
     assert.ok(css.includes(".pw .pw-tip--overlay .pw-tip-reasons-slot{display:grid;min-height:0"),
@@ -36,7 +57,9 @@ test("reasons live only in the pole tap overlay", () => {
     assert.ok(css.includes("height:calc(100dvh - 24px);max-height:calc(100dvh - 24px);overflow:hidden;touch-action:pan-y"),
         "overlay clamped to viewport for every pole");
     assert.ok(css.includes(".pw .pw-tip--overlay .pw-tip-def,.pw .pw-tip--overlay .pw-tip-reasons-legend{display:none}"),
-        "explanatory text out of overlay; desktop hover tip keeps it");
+        "explanatory text out of overlay");
+    assert.ok(css.includes(".pw .pw-tip--reasons .pw-tip-def{display:none}"),
+        "explanatory text out of desktop hover window too");
     assert.ok(js.includes("ev.clientY - tipPress.y) > 12"),
         "scroll drag is not a tap: no dismiss/tag after scrolling");
     assert.ok(js.includes('!ev.target.closest("button")) hideTip();'),
