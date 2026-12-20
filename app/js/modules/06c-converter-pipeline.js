@@ -686,7 +686,7 @@
             catch (e) { return fallback; }
         }
         function sxSaveLocalJson(key, value) {
-            try { window.localStorage.setItem(key, JSON.stringify(value)); } catch (e) {}
+            try { window.localStorage.setItem(key, JSON.stringify(value)); } catch (e) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("06c-converter-pipeline.js:689", e); }
         }
         // Sharing window (2026-12-19): the owner's standing terms,
         // set in Edit profile, surfaced in About, used as the
@@ -751,7 +751,7 @@
                 throw new Error("Steward unreachable — queued, will retry automatically (" + e.message + ")");
             }
         }
-        window.addEventListener("online", () => { sxFlushStewardQueue().catch(() => {}); });
+        window.addEventListener("online", () => { sxFlushStewardQueue().catch((e) => { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("06c-converter-pipeline.js:754", e); }); });
         function sxActiveSkin() {
             return String((window.FlexcapadesSkins && window.FlexcapadesSkins.active && window.FlexcapadesSkins.active())
                 || window.SX.SX_ACTIVE_SKIN || "").toLowerCase();
@@ -799,11 +799,11 @@
                     const json = JSON.stringify(sxBuildProfileRecord(mine.pid, false));
                     const hash = json.length + ":" + json.slice(0, 64);
                     if (hash !== mine.lastHash) {
-                        sxShareToDiscord(mine.pid, {}).catch(() => {});
+                        sxShareToDiscord(mine.pid, {}).catch((e) => { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("06c-converter-pipeline.js:802", e); });
                     }
-                } catch (e) {}
+                } catch (e) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("06c-converter-pipeline.js:804", e); }
             });
-            sxFlushStewardQueue().catch(() => {});
+            sxFlushStewardQueue().catch((e) => { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("06c-converter-pipeline.js:806", e); });
         }, 60000);
         async function sxLoadFromDiscord(code) {
             if (!window.SX.sxSentinelRoom && window.__sxLoadFeatures) await window.__sxLoadFeatures();
@@ -1231,7 +1231,7 @@
             dlg.showModal();
             renderKeys();
             refreshClaimedKeys();
-            sxFlushStewardQueue().catch(() => {});
+            sxFlushStewardQueue().catch((e) => { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("06c-converter-pipeline.js:1234", e); });
         }
         window.SX.sxDiscordShareDialog = sxDiscordShareDialog;
 
@@ -1303,7 +1303,7 @@
                         u = "json";
                         const text = (new TextDecoder).decode(a);
                         let sealed = null;
-                        try { const j = JSON.parse(text); if (j && j.app === "capades-sealed-profile") sealed = j; } catch (e) {}
+                        try { const j = JSON.parse(text); if (j && j.app === "capades-sealed-profile") sealed = j; } catch (e) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("06c-converter-pipeline.js:1306", e); }
                         if (sealed) {
                             if (!window.SX.sxSentinelRoom && window.__sxLoadFeatures) await window.__sxLoadFeatures();
                             const plain = window.SX.sxSentinelRoom && window.SX.sxSentinelRoom.openSealedProfile

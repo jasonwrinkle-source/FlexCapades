@@ -828,7 +828,7 @@
                     (win.keyLifetimeHours ? win.keyLifetimeHours + " hours" : "their default span") + ".";
             };
             if (window.SX.sxSharingSummary) fill();
-            else if (window.__sxLoadFeatures) window.__sxLoadFeatures().then(fill).catch(() => {});
+            else if (window.__sxLoadFeatures) window.__sxLoadFeatures().then(fill).catch((e) => { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("06d3-profile-about.js:831", e); });
         }
         function sxRenderDeviceAuth(profileUuid) {
             const host = e.byId("profileDeviceAuth");
@@ -837,7 +837,7 @@
             const api = window.SX && window.SX.sxSentinelRoom;
             if (!profileUuid) return;
             if (!api || !api.authenticateThisDevice) {
-                if (window.__sxLoadFeatures) window.__sxLoadFeatures().then(() => sxRenderDeviceAuth(profileUuid)).catch(() => {});
+                if (window.__sxLoadFeatures) window.__sxLoadFeatures().then(() => sxRenderDeviceAuth(profileUuid)).catch((e) => { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("06d3-profile-about.js:840", e); });
                 return;
             }
             const line = document.createElement("p");
@@ -902,7 +902,7 @@
             winNote.textContent = "Share via Steward manages scope, QR keys (revoke and un-revoke), who got copies, and revoking or restoring the share. About shows the status.";
             host.append(winRow, winNote);
             if (window.SX.sxSharingWindow) applyWin();
-            else if (window.__sxLoadFeatures) window.__sxLoadFeatures().then(applyWin).catch(() => {});
+            else if (window.__sxLoadFeatures) window.__sxLoadFeatures().then(applyWin).catch((e) => { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("06d3-profile-about.js:905", e); });
             const pending = api.pendingDeviceClaims ? api.pendingDeviceClaims(profileUuid) : [];
             pending.forEach(claim => {
                 const row = document.createElement("p");

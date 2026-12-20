@@ -105,7 +105,7 @@
     // This dispatch is the signal: the topic picker rebuilds its data +
     // button, the overlay retitles, on every skin-ready.
     if (typeof document !== "undefined" && typeof document.dispatchEvent === "function") {
-      try { document.dispatchEvent(new CustomEvent("sx-skin-ready", { detail: { skin: resolvedSkin } })); } catch (e) {}
+      try { document.dispatchEvent(new CustomEvent("sx-skin-ready", { detail: { skin: resolvedSkin } })); } catch (e) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("01-lifecycle-gate.js:108", e); }
     }
   }
 

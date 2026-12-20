@@ -414,7 +414,7 @@
             const list = sxSetterPurposesForSkin();
             if (!list) return null;
             let saved = "";
-            try { saved = localStorage.getItem("sx-setter-purpose-" + String(window.SX.SX_ACTIVE_SKIN || "sexcapades").toLowerCase()) || ""; } catch (_) {}
+            try { saved = localStorage.getItem("sx-setter-purpose-" + String(window.SX.SX_ACTIVE_SKIN || "sexcapades").toLowerCase()) || ""; } catch (_) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("05d-scene-setter.js:417", _); }
             return list.find(p => p.id === saved) || list[0];
         }
         function sxSetterPurposeBlock() {
@@ -429,10 +429,10 @@
         window.SX.sxSetSetterPurpose = function(id) {
             const list = sxSetterPurposesForSkin();
             if (!list || !list.some(p => p.id === id)) return;
-            try { localStorage.setItem("sx-setter-purpose-" + String(window.SX.SX_ACTIVE_SKIN || "sexcapades").toLowerCase(), id); } catch (_) {}
+            try { localStorage.setItem("sx-setter-purpose-" + String(window.SX.SX_ACTIVE_SKIN || "sexcapades").toLowerCase(), id); } catch (_) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("05d-scene-setter.js:432", _); }
             const dlg = e.byId("negotiationDialog");
             const participants = String(dlg && dlg.dataset.participants || "").split(",").filter(Boolean);
-            if (participants.length) { try { sxStoreSceneGuide(participants); } catch (_) {} }
+            if (participants.length) { try { sxStoreSceneGuide(participants); } catch (_) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("05d-scene-setter.js:435", _); } }
             if (window.__sxCastBuilder && window.__sxCastBuilder.renderProfileChips) window.__sxCastBuilder.renderProfileChips();
         };
         function sxSetterRatingCounts(ids) {
@@ -482,7 +482,7 @@
             var dlg = e.byId("negotiationDialog");
             var participants = String(dlg && dlg.dataset.participants || "").split(",").filter(Boolean);
             if (participants.length && participants.slice().sort().join("|") === ids.slice().sort().join("|")) {
-                try { sxStoreSceneGuide(ids); } catch (_) {}
+                try { sxStoreSceneGuide(ids); } catch (_) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("05d-scene-setter.js:485", _); }
             }
             if (typeof window.SX.sxSyncScribeOperationField === "function") window.SX.sxSyncScribeOperationField();
             if (window.__sxCastBuilder && window.__sxCastBuilder.renderProfileChips) window.__sxCastBuilder.renderProfileChips();
@@ -526,7 +526,7 @@
                         if (m.kind === "play") return SX_PLAY_GUIDE_FORMAT;
                         return { exploration: SX_EXPLORATION_PLAN_FORMAT, cross: SX_COMMUNION_PLAN_FORMAT, straight: SX_COMMON_GROUND_PLAN_FORMAT, minus: SX_DISCUSSION_PLAN_FORMAT, full_arc: SX_FULL_ARC_PLAN_FORMAT }[mop] || SX_EXPLORATION_PLAN_FORMAT;
                     }
-                } catch (_) {}
+                } catch (_) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("05d-scene-setter.js:529", _); }
             }
             const op = sxSetterOperation(ids), mod = sxSetterIsModeration();
             if (mod) return { exploration: SX_EXPLORATION_PLAN_FORMAT, cross: SX_COMMUNION_PLAN_FORMAT, straight: SX_COMMON_GROUND_PLAN_FORMAT, minus: SX_DISCUSSION_PLAN_FORMAT, full_arc: SX_FULL_ARC_PLAN_FORMAT }[op];
@@ -668,7 +668,7 @@
                         // form downstream as if they were people.
                         return [];
                     }
-                } catch (_) {}
+                } catch (_) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("05d-scene-setter.js:671", _); }
                 delete dlg.dataset.mapTalk;
             }
             return ids.length >= 1 && sxStoreSceneGuide(ids), ids;
@@ -1064,7 +1064,7 @@
                             seenTopicIds[t.id] = true;
                         }
                     });
-                } catch (e) {}
+                } catch (e) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("05d-scene-setter.js:1067", e); }
             }
             // First Ladder order (owner ruling 2026-12-09): the talk
             // walks the Guided Ladder — most revealing questions
@@ -1072,7 +1072,7 @@
             // ones (pre-filled, not opened with). Core helper (05b3);
             // without it, keep the engine's order.
             if (window.SX && typeof window.SX.sxMapTalkOrderItems === "function") {
-                try { topics = window.SX.sxMapTalkOrderItems(topics); } catch (e) {}
+                try { topics = window.SX.sxMapTalkOrderItems(topics); } catch (e) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("05d-scene-setter.js:1075", e); }
             }
             // Rating driver (owner ruling 2026-12-09): the AI returns
             // the talk plus predicted ratings in one block; the known
@@ -1097,7 +1097,7 @@
                 // material, never as if they were already the
                 // person's own.
                 ratingParts.push(window.SX.sxAskWhyStanceText());
-            } catch (e) {}
+            } catch (e) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("05d-scene-setter.js:1100", e); }
             var prefs = sxSceneCastPrefs(archetypeIds);
             var target = (prefs.length || "5") + " " + unitWord(prefs.length || "5", prefs.lengthUnit || "paragraphs");
             var detail = "concise" === prefs.detail ? "Concise: use short phase notes and only essential check-ins." : "detailed" === prefs.detail ? "High detail: include specific phase timing, transitions, and check-ins." : "Balanced detail: include enough timing, transitions, and check-ins to follow without over-scripting.";
@@ -1184,7 +1184,7 @@
             try {
                 sxSceneCastPrefs(archetypeIds).operation = op;
                 sxSyncSetterOperationChooser(archetypeIds);
-            } catch (_) {}
+            } catch (_) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("05d-scene-setter.js:1187", _); }
             return copy;
         }
         // The on-screen Setter panel for a map talk: the ground rules
@@ -1207,7 +1207,7 @@
         // operation field belongs to the picker, so it is hidden here
         // and restored when the dialog closes.
         async function sxOpenZeroProfileSetter() {
-            if (window.SX.sxLoadScribe) await window.SX.sxLoadScribe().catch(function () {});
+            if (window.SX.sxLoadScribe) await window.SX.sxLoadScribe().catch(function (e) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("05d-scene-setter.js:1210", e); });
             if (typeof window.SX.sxZeroProfileActive !== "function" || !window.SX.sxZeroProfileActive()) return false;
             var ctx = window.SX && window.SX.sxMapTalkContext;
             var dlg = e.byId("negotiationDialog");
@@ -1406,7 +1406,7 @@
                             poleLabels[pk] = (idx >= 0 && labels[idx]) || pk;
                         });
                     }
-                } catch (_) {}
+                } catch (_) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("05d-scene-setter.js:1409", _); }
                 out.push({ topicId: id, label: label, poles: rl, poleLabels: poleLabels });
             });
             return out;
@@ -1815,7 +1815,7 @@
                         }
                     });
                 });
-            } catch (_) {}
+            } catch (_) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("05d-scene-setter.js:1818", _); }
             var systemPrompt = "";
             try { systemPrompt = sxBuildSceneStewardPrompt(opts); } catch (_) { return ""; }
             if (!systemPrompt) return "";
@@ -1862,7 +1862,7 @@
                 ? d.humanNames.slice()
                 : castIds.map(function (id, i) {
                     var full = "";
-                    try { full = (sxProfileById(id) || {}).name || ""; } catch (_) {}
+                    try { full = (sxProfileById(id) || {}).name || ""; } catch (_) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("05d-scene-setter.js:1865", _); }
                     var short = names[i] || "Participant";
                     return full && full !== short ? short + " (" + full + ")" : short;
                 });

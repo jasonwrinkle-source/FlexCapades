@@ -45,7 +45,7 @@
             if (typeof SX.sxMapTalkLadderRatingOrder === "function") {
                 return SX.sxMapTalkLadderRatingOrder(ids);
             }
-        } catch (e) {}
+        } catch (e) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("05b0b-prompt-core.js:48", e); }
         return ids.slice();
     }
 
@@ -342,7 +342,7 @@
         var people = (opts && Array.isArray(opts.participants)) ? opts.participants : null;
         var names = people ? people.map(function (p) { return p.name; }) : [];
         var skinId = "";
-        try { skinId = sxPromptCoreSkinId() || ""; } catch (e) {}
+        try { skinId = sxPromptCoreSkinId() || ""; } catch (e) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("05b0b-prompt-core.js:345", e); }
         return [
             "PASTEBACK CONTRACT — how discoveries return to Flexcapades (read before the encounter; produce this whenever a participant asks for a pasteback receipt, and at the end):",
             "- Map identification: the first line inside the ratings block is MAP: " + (skinId || "<skin-id from this prompt>") + " — exactly that skin id. A receipt naming a different map is rejected, never applied to the wrong map.",
@@ -603,14 +603,14 @@
                 if (typeof document !== "undefined" && document.execCommand) {
                     return !!document.execCommand("copy");
                 }
-            } catch (e) {}
+            } catch (e) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("05b0b-prompt-core.js:606", e); }
             return false;
         }
         try {
             if (typeof navigator !== "undefined" && navigator.clipboard && navigator.clipboard.writeText) {
                 return navigator.clipboard.writeText(text).then(function () { return true; }, function () { return fallback(); });
             }
-        } catch (e) {}
+        } catch (e) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("05b0b-prompt-core.js:613", e); }
         return Promise.resolve(fallback());
     }
 

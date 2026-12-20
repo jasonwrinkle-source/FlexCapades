@@ -153,7 +153,7 @@ window.SX.sxInit(function initSceneSetterAi() {
       var origin = text ? (setterIsModeration() ? "Scene guide" : "Scene Guide") : "";
       if (!text) {
         var panel = document.getElementById("negotiationPanel");
-        if (setterIsModeration()) await window.SX.sxLoadScribe().catch(function() {});
+        if (setterIsModeration()) await window.SX.sxLoadScribe().catch(function (e) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("10e-setter-ai-byok.js:156", e); });
         text = setterIsModeration() ? (typeof window.SX.sxPlayGuidePromptText === "function" ? window.SX.sxPlayGuidePromptText() : "") : (panel && panel.dataset.negotiationGuide ? panel.dataset.negotiationGuide.trim() : "");
         origin = setterIsModeration() ? "Discussion agreement" : "Negotiation Guide";
       }
@@ -202,7 +202,7 @@ window.SX.sxInit(function initSceneSetterAi() {
 
   if (genGuideBtn) {
     genGuideBtn.addEventListener("click", async function() {
-      await window.SX.sxLoadScribe().catch(function() {});
+      await window.SX.sxLoadScribe().catch(function (e) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("10e-setter-ai-byok.js:205", e); });
       var ids = typeof window.SX.sxSetterParticipantIds === "function" ? window.SX.sxSetterParticipantIds() : [];
       if (!ids || ids.length < 1) {
         var diag = document.getElementById("negotiationDialog");
@@ -733,7 +733,7 @@ window.SX.sxInit(function initSceneSetterAi() {
   // owner can paste it into another program. Generate is untouched.
   if (negGuideCopyPromptBtn) {
     negGuideCopyPromptBtn.addEventListener("click", async function() {
-      await window.SX.sxLoadScribe().catch(function() {});
+      await window.SX.sxLoadScribe().catch(function (e) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("10e-setter-ai-byok.js:736", e); });
       var kind = negGuideMode;
       var prompt = "";
       if (kind === "readable") {
@@ -821,7 +821,7 @@ window.SX.sxInit(function initSceneSetterAi() {
 
   if (negGuideGenBtn) {
     negGuideGenBtn.addEventListener("click", async function() {
-      await window.SX.sxLoadScribe().catch(function() {});
+      await window.SX.sxLoadScribe().catch(function (e) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("10e-setter-ai-byok.js:824", e); });
       var ids = negGuideParticipantIds();
       var kind = negGuideMode;
       var prompt = "";
@@ -1033,7 +1033,7 @@ window.SX.sxInit(function initSceneSetterAi() {
     negGuideStewardNoticeText = reasonText || "Scope expanded (Class 3) — active Scene Guide signatures cleared and Sentinel paused. Re-sign before resuming.";
     var paused = false;
     if (typeof window.SX.sxPauseGuideIfRunning === "function") {
-      try { paused = Boolean(window.SX.sxPauseGuideIfRunning()); } catch (_) {}
+      try { paused = Boolean(window.SX.sxPauseGuideIfRunning()); } catch (_) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("10e-setter-ai-byok.js:1036", _); }
     }
     var stEl = document.getElementById("setterPlayGuideStatus");
     if (stEl) stEl.textContent = negGuideStewardNoticeText;
@@ -1532,7 +1532,7 @@ window.SX.sxInit(function initSceneSetterAi() {
   if (playGuideTextareaEl) playGuideTextareaEl.addEventListener("input", refreshSetterStewardDisclosure);
   if (setterCopyStewardBtn) {
     setterCopyStewardBtn.addEventListener("click", async function() {
-      await window.SX.sxLoadScribe().catch(function() {});
+      await window.SX.sxLoadScribe().catch(function (e) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("10e-setter-ai-byok.js:1535", e); });
       if (typeof window.SX.sxBuildSceneStewardPrompt !== "function") return;
       var gt = document.getElementById("setterPlayGuideText");
       var castIds = (typeof negGuideParticipantIds === "function") ? negGuideParticipantIds() : [];
@@ -1628,7 +1628,7 @@ window.SX.sxInit(function initSceneSetterAi() {
       try {
         var you = localStorage.getItem("sx_you_profile_id");
         if (you && !liveIsSample(you) && store && store.getProfile(you)) return you;
-      } catch (_) {}
+      } catch (_) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("10e-setter-ai-byok.js:1631", _); }
       // An opened human profile records even when a sample/archetype
       // tab is the active one — archetypes are material, never the
       // recorder, and their being active must not silence the form.
@@ -1968,7 +1968,7 @@ window.SX.sxInit(function initSceneSetterAi() {
       });
     }
     function stopAudio(){
-      if(recognition){try{recognition.abort();}catch(_){}recognition=null;}
+      if(recognition){try{recognition.abort();}catch (_) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("10e-setter-ai-byok.js:1971", _); }recognition=null;}
       if(window.speechSynthesis)window.speechSynthesis.cancel();
     }
     // Reason weights (Steward voice-driven weighting, 2026-12-07): the
@@ -2094,7 +2094,7 @@ window.SX.sxInit(function initSceneSetterAi() {
     function roomStorageKey(d) { return "sx_steward_room_" + fnv1aHex(JSON.stringify(d)); }
     function storeGet(k) { try { if (typeof localStorage === "undefined") return null; return localStorage.getItem(k); } catch (_) { return null; } }
     function storeSet(k, v) { try { if (typeof localStorage === "undefined") return false; localStorage.setItem(k, v); return true; } catch (_) { return false; } }
-    function storeRemove(k) { try { if (typeof localStorage === "undefined") return; localStorage.removeItem(k); } catch (_) {} }
+    function storeRemove(k) { try { if (typeof localStorage === "undefined") return; localStorage.removeItem(k); } catch (_) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("10e-setter-ai-byok.js:2097", _); } }
     function persistKey() { return room ? roomStorageKey(room.data) : null; }
     function savePersisted() {
       if (!room || room.persistAgreed.size !== roomHumanNames(room).length) return false;
@@ -2164,7 +2164,7 @@ window.SX.sxInit(function initSceneSetterAi() {
     function closeOtherViews() {
       if (!window.SX.sxDialog || typeof window.SX.sxDialog.closeById !== "function") return;
       ["sceneScoutDialog", "negotiationDialog", "scribeDialog", "scribeChoiceDialog", "outlineDialog"].forEach(function(id) {
-        try { window.SX.sxDialog.closeById(id); } catch (_) {}
+        try { window.SX.sxDialog.closeById(id); } catch (_) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("10e-setter-ai-byok.js:2167", _); }
       });
     }
     // Scribe illustration (2026-12-07, owner-ordered): the talk the Scribe
@@ -2500,7 +2500,7 @@ window.SX.sxInit(function initSceneSetterAi() {
         var numEl=box.querySelector('input[data-rw-index="'+i+'"]');
         var val=w.weight;
         if (numEl) { var n=parseInt(numEl.value, 10); if (Number.isFinite(n)) val=Math.max(-100, Math.min(100, n)); }
-        if (setFn(w.profileId, w.topicId, w.reasonId, val, "steward-" + w.basis, null, { confirmed: true })) { applied++; try { if (window.SX && typeof window.SX.sxRecordConversationHistory === "function") window.SX.sxRecordConversationHistory(w.profileId, { topic: w.topicId, reasons: [ w.reasonId ], source: "steward-confirmed" }); } catch (_) {} } // read-back checkbox is the person's explicit confirm
+        if (setFn(w.profileId, w.topicId, w.reasonId, val, "steward-" + w.basis, null, { confirmed: true })) { applied++; try { if (window.SX && typeof window.SX.sxRecordConversationHistory === "function") window.SX.sxRecordConversationHistory(w.profileId, { topic: w.topicId, reasons: [ w.reasonId ], source: "steward-confirmed" }); } catch (_) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("10e-setter-ai-byok.js:2503", _); } } // read-back checkbox is the person's explicit confirm
       });
       var names=Object.keys(confirmed);
       clearReasonReadback();

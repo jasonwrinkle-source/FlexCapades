@@ -141,7 +141,7 @@
                         }
                     }
                 }
-            } catch (_) {}
+            } catch (_) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("05b-scribe.js:144", _); }
             return false;
         }
         function sxCastNameText(e) {
@@ -1249,7 +1249,7 @@
                 try {
                     est = window.SX.sxMapTalkOrderItems(est);
                     cur = window.SX.sxMapTalkOrderItems(cur);
-                } catch (e) {}
+                } catch (e) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("05b-scribe.js:1252", e); }
             }
             var rawCount = (raw.established || []).length + (raw.curious || []).length;
             return {
@@ -1286,7 +1286,7 @@
         // the composing; this wrapper only supplies its inputs
         // from the dialog instead of from the picker.
         async function sxBuildMapDiscussionFromDialog() {
-            if (window.SX.sxLoadScribe) await window.SX.sxLoadScribe().catch(function () {});
+            if (window.SX.sxLoadScribe) await window.SX.sxLoadScribe().catch(function (e) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("05b-scribe.js:1289", e); });
             var avail = e.byId("sceneAvailability");
             // Sync the brief from the dialog field first, so this
             // builder works whichever path called it (the Generate
@@ -1295,7 +1295,7 @@
             try {
                 var briefField = e.byId("scribeGuideBrief");
                 if (briefField && typeof scribeGuideBriefText !== "undefined") scribeGuideBriefText = String(briefField.value || "").trim();
-            } catch (_) {}
+            } catch (_) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("05b-scribe.js:1298", _); }
             // Mode: no participant position is loaded, so this is
             // Co-explore the map — the same exploration journey a
             // blank or single-rating profile is on. Archetype
@@ -1329,7 +1329,7 @@
                 return false;
             }
             var skin = null;
-            try { if (window.SX && typeof window.SX.sxMapTalkSkin === "function") skin = window.SX.sxMapTalkSkin(); } catch (_) {}
+            try { if (window.SX && typeof window.SX.sxMapTalkSkin === "function") skin = window.SX.sxMapTalkSkin(); } catch (_) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("05b-scribe.js:1332", _); }
             var ctx = window.SX.sxMapTalkStart({ skinId: skin && skin.id, skinName: skin && skin.name, topicIds: topicIds, archetypeIds: archetypeIds, operation: operation, kind: "discussion" });
             if (!ctx) {
                 if (avail) avail.textContent = "No strong or mild stances are recorded for these voices on the selected topics.";
@@ -1342,7 +1342,7 @@
         // data, and writes it into the Scribe dialog exactly the way
         // the personal builder does (same elements, same cache).
         async function sxBuildZeroProfileScribePrompt() {
-            if (window.SX.sxLoadScribe) await window.SX.sxLoadScribe().catch(function () {});
+            if (window.SX.sxLoadScribe) await window.SX.sxLoadScribe().catch(function (e) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("05b-scribe.js:1345", e); });
             var ctx = window.SX && window.SX.sxMapTalkContext;
             var avail = e.byId("sceneAvailability");
             if (!ctx || !ctx.archetypeIds || !ctx.archetypeIds.length) {
@@ -1405,11 +1405,11 @@
             try {
                 var briefText = String((typeof scribeGuideBriefText !== "undefined" && scribeGuideBriefText) || "").trim();
                 if (briefText) parts.push([ "YOUR GUIDANCE — CREATIVE DIRECTION", briefText, "Honor this guidance — the topics and questions to raise, the framing, the talk type — wherever it fits the map data above. If any part conflicts with a recorded position or a binding requirement, omit the conflicting part and preserve the recorded positions." ].join("\n"));
-            } catch (_) {}
+            } catch (_) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("05b-scribe.js:1408", _); }
             try {
                 var phase = (typeof scribePhaseSection === "function") ? scribePhaseSection() : "";
                 if (phase) parts.push(phase);
-            } catch (_) {}
+            } catch (_) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("05b-scribe.js:1412", _); }
             // Presentation: the dialog's narrated/dramatized choice
             // applies here too — the narrator carries the talk either
             // way, labelled turns or continuous prose.
@@ -1418,7 +1418,7 @@
                     var pres = document.querySelector('input[name="scribePresentation"]:checked');
                     parts.push(sxIndabaPresentationRule(pres && pres.value === "dramatized", castNames));
                 }
-            } catch (_) {}
+            } catch (_) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("05b-scribe.js:1421", _); }
             // Closing (owner ruling 2026-12-09): the narration ends
             // with an open question and an explicit invitation — the
             // listener writes their own topics, in their own words,
@@ -1459,7 +1459,7 @@
                 if (restIds.length && window.SX && typeof window.SX.sxMapTalkTopics === "function" && typeof sxEncounterTopicText === "function") {
                     var restTopics = window.SX.sxMapTalkTopics().filter(function (t) { return t && restIds.indexOf(t.id) >= 0; });
                     if (window.SX && typeof window.SX.sxMapTalkOrderItems === "function") {
-                        try { restTopics = window.SX.sxMapTalkOrderItems(restTopics); } catch (e) {}
+                        try { restTopics = window.SX.sxMapTalkOrderItems(restTopics); } catch (e) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("05b-scribe.js:1462", e); }
                     }
                     if (restTopics.length) {
                         var restCompact = (window.SX && typeof window.SX.sxCompactVoicePositionsText === "function")
@@ -1468,7 +1468,7 @@
                             restCompact || restTopics.map(function (t) { return sxEncounterTopicText(t, ids); }).join("\n\n")].join("\n\n"));
                     }
                 }
-            } catch (_) {}
+            } catch (_) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("05b-scribe.js:1471", _); }
             parts.push("The topics below are in First Ladder order — the questions that most rapidly separate the map's voices, live ones first. Walk them in that order; a settled question (visible in WHAT THIS PERSON HAS ALREADY SAID) is never opened with — that governs the questioning. In the predicted ratings its recorded position is the starting point for the forecast, never a predetermined outcome.");
             // Ask why to find the stance (2026-12-11, owner order):
             // the talk records stances; asking why is how a stance
@@ -1546,7 +1546,7 @@
         // zero-profile case. Returns false when no selection is in
         // effect (the caller opens the picker first).
         async function sxOpenZeroProfileScribe() {
-            if (window.SX.sxLoadScribe) await window.SX.sxLoadScribe().catch(function () {});
+            if (window.SX.sxLoadScribe) await window.SX.sxLoadScribe().catch(function (e) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("05b-scribe.js:1549", e); });
             if (typeof window.SX.sxZeroProfileActive !== "function" || !window.SX.sxZeroProfileActive()) return false;
             var dlg = e.byId("scribeChoiceDialog") || e.byId("scribeDialog");
             if (!dlg) return false;

@@ -867,7 +867,7 @@
                 }
             } else {
                 if (opts.disclosure) opts.disclosure.open = true;
-                if (opts.textarea) { try { opts.textarea.focus(); opts.textarea.select(); } catch (_) {} }
+                if (opts.textarea) { try { opts.textarea.focus(); opts.textarea.select(); } catch (_) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("03d0-outline-state.js:870", _); } }
                 sxShowStatusToast("Clipboard blocked — " + label.toLowerCase() + " is shown below; copy it manually.", { tone: "error" });
                 if (opts.statusEl) opts.statusEl.textContent = "Clipboard blocked — copy the " + label.toLowerCase() + " manually.";
             }
@@ -892,7 +892,7 @@
             return stored.filter(id => set.has(id)).concat(ids.filter(id => !stored.includes(id)));
         }
         function sxSaveProfileTabOrder(ids) {
-            try { localStorage.setItem(SX_PROFILE_TAB_ORDER_KEY, JSON.stringify(ids)); } catch (_) {}
+            try { localStorage.setItem(SX_PROFILE_TAB_ORDER_KEY, JSON.stringify(ids)); } catch (_) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("03d0-outline-state.js:895", _); }
         }
         function sxMoveProfileTab(id, targetId) {
             const cur = window.SX.SX_ACTIVE_SKIN || null;

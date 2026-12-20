@@ -626,14 +626,14 @@
                 throughOnEmpty: !0
             });
         }), e.byId("nextOpenerMessage") && e.byId("nextOpenerMessage").addEventListener("click", sxFillOpenerMessage), e.byId("copyNegotiation") && e.byId("copyNegotiation").addEventListener("click", async () => {
-            await window.SX.sxLoadScribe().catch(() => {});
+            await window.SX.sxLoadScribe().catch((e) => { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("06d1-export-dialog.js:629", e); });
             setterParticipantIds(), await sxCopyText(playGuidePromptText(), e.byId("negotiationCopyStatus"), sxSetterIsModeration() ? "AI story-guide prompt copied" : "AI story-guide prompt copied", "Copy failed", e.byId("negotiationDialog"));
         }), e.byId("copyNegotiationGuide") && e.byId("copyNegotiationGuide").addEventListener("click", async () => {
-            await window.SX.sxLoadScribe().catch(() => {});
+            await window.SX.sxLoadScribe().catch((e) => { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("06d1-export-dialog.js:632", e); });
             const t = e.byId("negotiationPanel");
             setterParticipantIds(), await sxCopyText(t.dataset.negotiationGuide || "", e.byId("negotiationGuideStatus"), sxSetterIsModeration() ? "Discussion agreement copied" : "Negotiation guide copied", "Copy failed", e.byId("negotiationDialog"));
         }), e.byId("downloadNegotiationGuide") && e.byId("downloadNegotiationGuide").addEventListener("click", async () => {
-            await window.SX.sxLoadScribe().catch(() => {});
+            await window.SX.sxLoadScribe().catch((e) => { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("06d1-export-dialog.js:636", e); });
             const ids = setterParticipantIds();
             const t = e.byId("negotiationPanel"), text = t?.dataset.negotiationGuide || "", status = e.byId("negotiationGuideStatus");
             if (!text) return void (status && (status.textContent = "Select two profiles first."));
@@ -642,7 +642,7 @@
             }), url = URL.createObjectURL(blob), a = document.createElement("a");
             a.href = url, a.download = `${sxSkinDownloadPrefix()}-${names}-${sxSetterIsModeration() ? "discussion-agreement" : "negotiation-guide"}.txt`, a.hidden = !0, document.body.appendChild(a), a.click(), a.remove(), setTimeout(() => URL.revokeObjectURL(url), 0), status && (status.textContent = sxSetterIsModeration() ? "Discussion agreement downloaded." : "Negotiation guide downloaded.");
         }), e.byId("downloadPlayGuide") && e.byId("downloadPlayGuide").addEventListener("click", async () => {
-            await window.SX.sxLoadScribe().catch(() => {});
+            await window.SX.sxLoadScribe().catch((e) => { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("06d1-export-dialog.js:645", e); });
             const ids = setterParticipantIds();
             const t = e.byId("negotiationPanel"), text = playGuidePromptText(), status = e.byId("negotiationCopyStatus");
             if (!text) return void (status && (status.textContent = "Select two profiles first."));

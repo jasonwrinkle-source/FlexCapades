@@ -352,7 +352,7 @@
       /* Per-skin tables: Sexcapades alias/description tables load only
          for a Sexcapades session (boot or switch), never for others. */
       if (typeof window.SX !== "undefined" && window.SX && typeof window.SX.sxLoadSexTables === "function") {
-        window.SX.sxLoadSexTables().catch(function () {});
+        window.SX.sxLoadSexTables().catch(function (e) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("04-domain-terms-skinning.js:355", e); });
       }
       var sexPromise = cache["sexcapades"]
         ? Promise.resolve(cache["sexcapades"])

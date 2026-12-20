@@ -97,8 +97,8 @@
             };
             function fireChange(el) {
                 if (!el || typeof Event !== "function") return;
-                try { el.dispatchEvent(new Event("input", { bubbles: true })); } catch (err) {}
-                try { el.dispatchEvent(new Event("change", { bubbles: true })); } catch (err) {}
+                try { el.dispatchEvent(new Event("input", { bubbles: true })); } catch (err) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("06d5-talk-ui.js:100", err); }
+                try { el.dispatchEvent(new Event("change", { bubbles: true })); } catch (err) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("06d5-talk-ui.js:101", err); }
             }
             function wirePresets() {
                 if (!document.getElementById) return;

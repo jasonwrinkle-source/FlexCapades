@@ -127,7 +127,7 @@
             existing.poles = sxHistoryCleanList([ ...existing.poles, ...sxHistoryCleanList(entry.poles) ]);
             existing.reasons = sxHistoryCleanList([ ...existing.reasons, ...sxHistoryCleanList(entry.reasons) ]);
             if (rec.entries.length > SX_HISTORY_CAP) rec.entries = rec.entries.slice(-SX_HISTORY_CAP);
-            try { sxTouchProfile(pid); } catch (_) {}
+            try { sxTouchProfile(pid); } catch (_) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("02j2-conversation-history.js:130", _); }
             return true;
         }
         function sxRecordFutureQuestion(pid, entry) {
@@ -140,14 +140,14 @@
             if (rec.futureQuestions.some(q => q.topic === topic && q.question === question)) return true;
             rec.futureQuestions.push({ topic: topic, question: question, source: SX_HISTORY_SOURCES.includes(entry.source) ? entry.source : "paste-back", at: new Date().toISOString() });
             if (rec.futureQuestions.length > 100) rec.futureQuestions = rec.futureQuestions.slice(-100);
-            try { sxTouchProfile(pid); } catch (_) {}
+            try { sxTouchProfile(pid); } catch (_) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("02j2-conversation-history.js:143", _); }
             return true;
         }
         function sxClearFutureQuestion(pid, topic, question) {
             const rec = pid && sxConversationHistory[pid];
             if (!rec || !Array.isArray(rec.futureQuestions)) return false;
             rec.futureQuestions = rec.futureQuestions.filter(q => !(q.topic === topic && q.question === question));
-            try { sxTouchProfile(pid); } catch (_) {}
+            try { sxTouchProfile(pid); } catch (_) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("02j2-conversation-history.js:150", _); }
             return true;
         }
         function sxClearConversationHistory(pid, topic) {
@@ -159,7 +159,7 @@
             } else {
                 sxConversationHistory[pid] = { v: 1, entries: [], fatigue: {}, futureQuestions: [] };
             }
-            try { sxTouchProfile(pid); } catch (_) {}
+            try { sxTouchProfile(pid); } catch (_) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("02j2-conversation-history.js:162", _); }
             return true;
         }
         // Demotion weight in [0,1]: count saturates, age fades with

@@ -72,7 +72,7 @@
     }else if(sessionMsg&&labelEl)labelEl.textContent=sessionMsg;
     var cb=sessionOnDone;sessionOnDone=null;
     if(cb)cb();
-    if(unlanded&&typeof window.__sxAutofitOnGateDismiss==="function"){try{window.__sxAutofitOnGateDismiss()}catch(e){}}
+    if(unlanded&&typeof window.__sxAutofitOnGateDismiss==="function"){try{window.__sxAutofitOnGateDismiss()}catch (e) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("shell-overlay.js:75", e); }}
     dismissOverlay(unlanded?3200:(sessionMsg?1600:380));
   }
   function finish(abort){

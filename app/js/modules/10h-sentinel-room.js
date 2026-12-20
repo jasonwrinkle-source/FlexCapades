@@ -380,7 +380,7 @@
         savePreregistered(list);
         if (admissionGate(s,id,false).guest) return false;
         s.info.expectedGroup=publicExpectedGroup(loadPreregisteredForRoom(s.code));
-        syncRoomCapTokens(s).then(function () { return refreshRoomCap(s,{info:true}); }).catch(function () {});
+        syncRoomCapTokens(s).then(function () { return refreshRoomCap(s,{info:true}); }).catch(function (e) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("10h-sentinel-room.js:383", e); });
         s.onChange();
         return true;
     }
@@ -480,8 +480,8 @@
         var state = syncRoomCapInfo(s);
         var jobs = [];
         if (s.key && s.code && opts.post !== false) {
-            jobs.push(postDoorState(s).catch(function () {}));
-            if (opts.info && s.info) jobs.push(s.post("info", s.info).catch(function () {}));
+            jobs.push(postDoorState(s).catch(function (e) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("10h-sentinel-room.js:483", e); }));
+            if (opts.info && s.info) jobs.push(s.post("info", s.info).catch(function (e) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("10h-sentinel-room.js:484", e); }));
             state.waitingIds.forEach(function (id) {
                 var m = s.members[id];
                 var gate = admissionGate(s,id,false);
@@ -490,7 +490,7 @@
                     waiting: true, waitingReason: m.waitingReason,
                     roomCap: { cap: gate.cap, tier: gate.tier,
                         count: gate.count, full: gate.full, over: gate.over }
-                }).catch(function () {}));
+                }).catch(function (e) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("10h-sentinel-room.js:493", e); }));
             });
         }
         return Promise.all(jobs).then(function () { return state; });
@@ -703,7 +703,7 @@
             if (result && typeof result.then === "function") {
                 result.then(function (id) {
                     if (typeof id === "string" && id) m.loadedProfileId = id;
-                }).catch(function () {});
+                }).catch(function (e) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("10h-sentinel-room.js:706", e); });
             } else if (typeof result === "string" && result) {
                 m.loadedProfileId = result;
             }
@@ -849,7 +849,7 @@
         if (!id) return cohostPreselectIds();
         var list = cohostPreselectIds().filter(function (x) { return x !== id; });
         if (on) list.push(id);
-        try { window.localStorage.setItem(COHOST_PRESELECT_KEY, JSON.stringify(list)); } catch (e) {}
+        try { window.localStorage.setItem(COHOST_PRESELECT_KEY, JSON.stringify(list)); } catch (e) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("10h-sentinel-room.js:852", e); }
         return list;
     }
     function successorCandidate(s, excludeId) {
@@ -903,7 +903,7 @@
             var self = s.member(s.me);
             self.share = cloneJson(s.share);
             if (s.key && s.code && typeof s.post === "function") {
-                s.post("share", { share: cloneJson(s.share) }).catch(function () {});
+                s.post("share", { share: cloneJson(s.share) }).catch(function (e) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("10h-sentinel-room.js:906", e); });
             }
         }
         if (s.floor && s.floor.holder && s.floor.holder.id === oldHostId) {
@@ -1105,7 +1105,7 @@
     }
     function saveStagedGroupPlan(plan) {
         var clean = normalizeStagedGroupPlan(plan);
-        try { window.localStorage.setItem(STAGED_GROUP_KEY, JSON.stringify(clean)); } catch (e) {}
+        try { window.localStorage.setItem(STAGED_GROUP_KEY, JSON.stringify(clean)); } catch (e) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("10h-sentinel-room.js:1108", e); }
         return clean;
     }
     function balancedSplitKeys(keys, size) {
@@ -2410,7 +2410,7 @@
         var proposal = ownGhostProposal(topicId);
         var widgetHost = ui.root.querySelector("[data-room-canonical-widget]");
         if (widgetHost && typeof widgetHost.__sxSetGhost === "function") {
-            try { widgetHost.__sxSetGhost(ghostWidgetOverlay(proposal)); } catch (e) {}
+            try { widgetHost.__sxSetGhost(ghostWidgetOverlay(proposal)); } catch (e) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("10h-sentinel-room.js:2413", e); }
         }
         var panel = ui.root.querySelector("[data-room-ghost]");
         var html = ghostPanelHtml(s, topicId);
@@ -2514,7 +2514,7 @@
             try {
                 if (window.SX && typeof window.SX.sxSelectMapTopic === "function")
                     window.SX.sxSelectMapTopic(focus.topicId);
-            } catch (e) {}
+            } catch (e) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("10h-sentinel-room.js:2517", e); }
         }
     }
     function reviewNavHtml(s, shownId) {
@@ -2542,7 +2542,7 @@
         var rec = proposedTopicRecord(topicId);
         if (!rec) return "";
         var promoted = false;
-        try { promoted = !!(window.SX && window.SX.sxIsPromotedLocalTopic(topicId)); } catch (e) {}
+        try { promoted = !!(window.SX && window.SX.sxIsPromotedLocalTopic(topicId)); } catch (e) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("10h-sentinel-room.js:2545", e); }
         return '<section data-room-proposed-topic style="border:1px solid #7c3aed;border-radius:8px;padding:10px;margin:8px 0">' +
             '<p class="safety-hint"><strong>' + (promoted ? "Your topic (yours)" : "Proposed in this room") +
             '</strong> — ' + esc(rec.question) + '</p>' +
@@ -2561,7 +2561,7 @@
         var rec = proposedTopicRecord(s.focus.topicId);
         if (!rec || !window.SX || typeof window.SX.sxPromoteLocalTopic !== "function") return;
         var candidates = [];
-        try { candidates = window.SX.sxLocalDedupCandidates(rec) || []; } catch (e) {}
+        try { candidates = window.SX.sxLocalDedupCandidates(rec) || []; } catch (e) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("10h-sentinel-room.js:2564", e); }
         if (candidates.length && typeof window.confirm === "function") {
             var top = candidates[0];
             var keep = window.confirm("This looks like “" + top.name + "”" +
@@ -2608,7 +2608,7 @@
                     // Tell guests the veto explicitly too, so a
                     // phone that missed the focus still drops it.
                     return broadcastFocus(s.focus, { vetoedTopicId: vetoedId })
-                        .catch(function () {}).then(function () { done(); return res; });
+                        .catch(function (e) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("10h-sentinel-room.js:2611", e); }).then(function () { done(); return res; });
                 });
         }
         s.focus = null;
@@ -2620,7 +2620,7 @@
                 proposedTopics: Object.values(s.proposedTopics) })
             : s.post("focus", { focus: null, agenda: s.agenda, questions: s.questions,
                 vetoedTopicId: vetoedId, proposedTopics: Object.values(s.proposedTopics) }))
-            .catch(function () {}).then(function () { done(); return { ok: true }; });
+            .catch(function (e) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("10h-sentinel-room.js:2623", e); }).then(function () { done(); return { ok: true }; });
     }
     function ghostProtocol(route, skin, bindingArg) {
         var mechanism = route === "mcp"
@@ -2788,7 +2788,7 @@
     }
     function currentFacilitatorMode(ctx) {
         if (ctx && FACILITATOR_MODES[ctx.facilitatorMode]) return ctx.facilitatorMode;
-        try { if (ui && FACILITATOR_MODES[ui.facilitatorMode]) return ui.facilitatorMode; } catch (e) {}
+        try { if (ui && FACILITATOR_MODES[ui.facilitatorMode]) return ui.facilitatorMode; } catch (e) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("10h-sentinel-room.js:2791", e); }
         return storedFacilitatorMode() || defaultFacilitatorMode(ctx);
     }
     var PRESENTATION_LEVELS = {
@@ -2800,7 +2800,7 @@
         try {
             var v = ui.presentationLevel || window.localStorage.getItem("sxPresentationLevel");
             if (PRESENTATION_LEVELS[v]) return v;
-        } catch (e) {}
+        } catch (e) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("10h-sentinel-room.js:2803", e); }
         return "infer";
     }
     function presentationLevelText() {
@@ -2820,7 +2820,7 @@
     function setPresentationLevel(level) {
         if (!PRESENTATION_LEVELS[level]) level = "infer";
         ui.presentationLevel = level;
-        try { window.localStorage.setItem("sxPresentationLevel", level); } catch (e) {}
+        try { window.localStorage.setItem("sxPresentationLevel", level); } catch (e) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("10h-sentinel-room.js:2823", e); }
         status("Audience presentation: " + PRESENTATION_LEVELS[level] +
             (level === "infer" ? " — facilitator adapts from stated age/cognitive level."
                 : " — explicit override; rides in the next facilitator/subgroup prompt copy."));
@@ -2874,7 +2874,7 @@
             if (window.SX && typeof window.SX.sxSetScribeForm === "function") window.SX.sxSetScribeForm(form);
             else if (window.SX) window.SX.__sxScribeFormChoice = form;
             if (window.SX && form !== "off") window.SX.__sxScribeLastForm = form;
-        } catch (e) {}
+        } catch (e) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("10h-sentinel-room.js:2877", e); }
         if (ui.promptContext) ui.promptContext.form = form;
         if (typeof document !== "undefined" && document.querySelectorAll) {
             Array.prototype.forEach.call(
@@ -2922,7 +2922,7 @@
     }
     function setSetterEnabled(on) {
         on = on !== false && on !== "off";
-        try { if (window.SX) window.SX.__sxSetterChoice = on ? "on" : "off"; } catch (e) {}
+        try { if (window.SX) window.SX.__sxSetterChoice = on ? "on" : "off"; } catch (e) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("10h-sentinel-room.js:2925", e); }
         if (!ui.promptContext) ui.promptContext = {};
         ui.promptContext.setter = on ? "on" : "off";
         if (typeof document !== "undefined" && document.querySelectorAll) {
@@ -2961,7 +2961,7 @@
             if (ui.promptContext && CARRY_MODES.indexOf(ui.promptContext.carry) >= 0) return ui.promptContext.carry;
             var c = window.SX && window.SX.__sxCarryChoice;
             if (CARRY_MODES.indexOf(c) >= 0) return c;
-        } catch (e) {}
+        } catch (e) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("10h-sentinel-room.js:2964", e); }
         return "both";
     }
     function carrySwitchHtml() {
@@ -2983,7 +2983,7 @@
     }
     function setCarry(carry) {
         if (CARRY_MODES.indexOf(carry) < 0) carry = currentCarry();
-        try { if (window.SX) window.SX.__sxCarryChoice = carry; } catch (e) {}
+        try { if (window.SX) window.SX.__sxCarryChoice = carry; } catch (e) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("10h-sentinel-room.js:2986", e); }
         if (!ui.promptContext) ui.promptContext = {};
         ui.promptContext.carry = carry;
         if (typeof document !== "undefined" && document.querySelectorAll) {
@@ -3103,7 +3103,7 @@
     function setFacilitatorMode(mode) {
         mode = normalizeFacilitatorMode(mode, currentFacilitatorMode(ui && ui.promptContext));
         ui.facilitatorMode = mode;
-        try { window.localStorage.setItem("sxFacilitatorMode", mode); } catch (e) {}
+        try { window.localStorage.setItem("sxFacilitatorMode", mode); } catch (e) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("10h-sentinel-room.js:3106", e); }
         if (ui.promptContext) ui.promptContext.facilitatorMode = mode;
         if (typeof document !== "undefined" && document.querySelectorAll) {
             Array.prototype.forEach.call(
@@ -3397,8 +3397,8 @@
         if (!ui.promptContext) ui.promptContext = {};
         var ctx = ui.promptContext;
         if (config.form) ctx.form = config.form;
-        if (config.setter) { ctx.setter = config.setter; try { if (window.SX) window.SX.__sxSetterChoice = config.setter; } catch (e) {} }
-        if (config.carry) { ctx.carry = config.carry; try { if (window.SX) window.SX.__sxCarryChoice = config.carry; } catch (e) {} }
+        if (config.setter) { ctx.setter = config.setter; try { if (window.SX) window.SX.__sxSetterChoice = config.setter; } catch (e) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("10h-sentinel-room.js:3400", e); } }
+        if (config.carry) { ctx.carry = config.carry; try { if (window.SX) window.SX.__sxCarryChoice = config.carry; } catch (e) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("10h-sentinel-room.js:3401", e); } }
         if (config.operation) ctx.operation = config.operation;
         if (config.mode) ctx.mode = config.mode;
         if (config.delivery) ctx.delivery = config.delivery;
@@ -3859,7 +3859,7 @@
         if (_deviceIdentityPromise) return _deviceIdentityPromise;
         _deviceIdentityPromise = Promise.resolve().then(function () {
             var stored = null;
-            try { stored = JSON.parse(window.localStorage.getItem(DEVICE_IDENTITY_KEY) || "null"); } catch (e) {}
+            try { stored = JSON.parse(window.localStorage.getItem(DEVICE_IDENTITY_KEY) || "null"); } catch (e) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("10h-sentinel-room.js:3862", e); }
             if (stored && stored.pub && stored.priv) {
                 return crypto.subtle.importKey("jwk", stored.priv,
                     { name: "ECDSA", namedCurve: "P-256" }, false, ["sign"])
@@ -3928,7 +3928,7 @@
         var list = Array.isArray(reg[profileUuid]) ? reg[profileUuid] : [];
         if (list.indexOf(fingerprint) < 0) list.push(fingerprint);
         reg[profileUuid] = list.slice(-8);
-        try { window.localStorage.setItem(PROFILE_DEVICES_KEY, JSON.stringify(reg)); } catch (e) {}
+        try { window.localStorage.setItem(PROFILE_DEVICES_KEY, JSON.stringify(reg)); } catch (e) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("10h-sentinel-room.js:3931", e); }
         return true;
     }
     /* Pure authority decision: enrolled device > new verified
@@ -4112,7 +4112,7 @@
             if (other.admitted && other.profileUuid===uuid) other.activeSurface=key===id;
         });
         if (prior!==id) {
-            s.broadcastRoster().catch(function () {});
+            s.broadcastRoster().catch(function (e) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("10h-sentinel-room.js:4115", e); });
             s.onChange();
         }
         return true;
@@ -4529,7 +4529,7 @@
                     JSON.stringify(msg._route) !== JSON.stringify([self.code,env.from,self.me,env.kind])) return;
                 self.apply(env,msg);
                 self.onChange();
-            }).catch(function () {}); // Never retry a private envelope with the room key.
+            }).catch(function (e) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("10h-sentinel-room.js:4532", e); }); // Never retry a private envelope with the room key.
         }
         // Host-only payloads are sealed to the host pairwise; try the
         // room key first, then the pairwise key for that sender.
@@ -4714,7 +4714,7 @@
                         if (tok && selfSession.members[env.from] === m && joiningUuid===m.profileUuid && !m.capBlockedIdentity) {
                             selfSession.members[env.from].capToken = tok;
                             if (selfSession.members[env.from].admitted)
-                                selfSession.broadcastRoster().catch(function () {});
+                                selfSession.broadcastRoster().catch(function (e) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("10h-sentinel-room.js:4717", e); });
                         }
                     });
                     if (wasAdmittedSeat && !capGate.allowed && (priorUuid!==m.profileUuid || priorConsole!==m.consoleOnly)) {
@@ -4725,11 +4725,11 @@
                         m.consoleOnly = priorConsole;
                         m.capBlockedIdentity = true;
                         postDoorState(this, env.from, { waiting: false,
-                            waitingReason: "room-full-identity" }).catch(function () {});
+                            waitingReason: "room-full-identity" }).catch(function (e) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("10h-sentinel-room.js:4728", e); });
                     } else if (wasAdmittedSeat) {
                         m.admitted = true; m.waitingReason = null;
                         postAdmittedRoomState(this, env.from)
-                            .catch(function () {});
+                            .catch(function (e) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("10h-sentinel-room.js:4732", e); });
                     } else if (!capGate.allowed) {
                         m.admitted = false;
                         m.waitingReason = capGate.reason;
@@ -4737,13 +4737,13 @@
                             waitingReason: capGate.reason,
                             roomCap: { cap: capGate.cap, tier: capGate.tier,
                                 count: capGate.count, full: capGate.full,
-                                over: capGate.over } }).catch(function () {});
+                                over: capGate.over } }).catch(function (e) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("10h-sentinel-room.js:4740", e); });
                     } else if (this.info && !this.info.approval && !capGate.manual) {
                         this.admit(env.from);
                     } else {
                         m.waitingReason = capGate.guest ? "guest-approval" : "approval";
                         postDoorState(this, env.from, { waiting: true,
-                            waitingReason: m.waitingReason }).catch(function () {});
+                            waitingReason: m.waitingReason }).catch(function (e) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("10h-sentinel-room.js:4746", e); });
                     }
                     syncRoomCapInfo(this);
                 } else if (env.from === this.hostId) {
@@ -4764,7 +4764,7 @@
                             { force: true, requireAdmitted: true });
                         if (this.info) {
                             this.info.hostAssignment = cloneJson(hostAssignmentOf(this));
-                            this.post("info", this.info).catch(function () {});
+                            this.post("info", this.info).catch(function (e) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("10h-sentinel-room.js:4767", e); });
                         }
                     }
                     this.broadcastRoster();
@@ -5283,7 +5283,7 @@
                             seq: hostAssignmentOf(this).seq + 1 }, { force: true });
                         if (this.role === "host" && this.info) {
                             this.info.hostAssignment = cloneJson(hostAssignmentOf(this));
-                            this.post("info", this.info).catch(function () {});
+                            this.post("info", this.info).catch(function (e) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("10h-sentinel-room.js:5286", e); });
                             this.broadcastRoster();
                         }
                     }
@@ -5299,7 +5299,7 @@
                     if (this.role === "host" && departedGroup) {
                         this.post("breakout",
                             { action: "state", breakout: shrunk })
-                            .catch(function () {});
+                            .catch(function (e) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("10h-sentinel-room.js:5302", e); });
                     }
                 }
                 break;
@@ -5485,8 +5485,8 @@
         status("Device enrolled for " + (m.name || "that profile") +
             " — this device may now bind its seat, sync its profile, and take checked co-host duties.");
         if (m.admitted) exchangeProfileSync(this, id);
-        this.broadcastRoster().catch(function () {});
-        if (this.info) this.post("info", this.info).catch(function () {});
+        this.broadcastRoster().catch(function (e) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("10h-sentinel-room.js:5488", e); });
+        if (this.info) this.post("info", this.info).catch(function (e) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("10h-sentinel-room.js:5489", e); });
         return true;
     };
     Session.prototype.admit = function (id) {
@@ -5500,8 +5500,8 @@
                     waitingReason: gate.reason,
                     roomCap: { cap: gate.cap, tier: gate.tier,
                         count: gate.count, full: gate.full, over: gate.over } })
-                    .catch(function () {});
-                this.broadcastRoster().catch(function () {});
+                    .catch(function (e) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("10h-sentinel-room.js:5503", e); });
+                this.broadcastRoster().catch(function (e) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("10h-sentinel-room.js:5504", e); });
                 status(gate.reason!=="room-full" ? "Still waiting: " + gate.reason.replace(/-/g," ") : "Room full at " + gate.cap + " — " +
                     (m.name || "that person") +
                     " is waiting at the door. Nobody was kicked out. " +
@@ -5579,7 +5579,7 @@
                     return self.post("roster", { completeRoster:true, members: admitted,
                         waiting: waiting,
                         hostAssignment: cloneJson(assignment),
-                        roomCap: cap }, id).catch(function () {});
+                        roomCap: cap }, id).catch(function (e) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("10h-sentinel-room.js:5582", e); });
                 }));
             });
     };
@@ -6671,7 +6671,7 @@
         if (store[key]) return { id: store[key], resumed: true };
         var id = randId(role === "host" ? "host" : "guest");
         store[key] = id;
-        try { window.localStorage.setItem("sxRoomSeats", JSON.stringify(store)); } catch (e) {}
+        try { window.localStorage.setItem("sxRoomSeats", JSON.stringify(store)); } catch (e) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("10h-sentinel-room.js:6674", e); }
         return { id: id, resumed: false };
     }
     function memberLabel(s, m) {
@@ -6995,14 +6995,14 @@
             s.profileUuid = identity.uuid || s.profileUuid || null;
             if (self) { self.name = s.name; self.profileUuid = s.profileUuid; }
             if (s.key && s.code) {
-                postJoin(s, { identityUpdate: true }).catch(function () {});
+                postJoin(s, { identityUpdate: true }).catch(function (e) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("10h-sentinel-room.js:6998", e); });
             }
             if (was && was !== s.name) {
                 status("Room identity updated: this device now records and comments as " + s.name +
                     ". Ratings already made stay on the profile that made them.");
                 if (s.role === "host") {
-                    if (s.info) { s.info.hostName = s.name; s.post("info", s.info).catch(function () {}); }
-                    if (s.broadcastRoster) s.broadcastRoster().catch(function () {});
+                    if (s.info) { s.info.hostName = s.name; s.post("info", s.info).catch(function (e) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("10h-sentinel-room.js:7004", e); }); }
+                    if (s.broadcastRoster) s.broadcastRoster().catch(function (e) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("10h-sentinel-room.js:7005", e); });
                 }
             }
         } else if (identity.uuid && !s.profileUuid) {
@@ -7091,7 +7091,7 @@
                 self.authority="enrolled";
                 s.broadcastRoster().then(function () {
                     syncPeers(s,selectedUuid).forEach(function (id) {exchangeProfileSync(s,id);});
-                }).catch(function () {});
+                }).catch(function (e) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("10h-sentinel-room.js:7094", e); });
             });
         }
         self.profileUuid = on ? s.profileUuid : null;
@@ -7103,14 +7103,14 @@
             self.share = cloneJson(s.share);
         }
         var jobs = [];
-        if (s.key && s.code) jobs.push(postJoin(s, { identityUpdate: true }).catch(function () {}));
+        if (s.key && s.code) jobs.push(postJoin(s, { identityUpdate: true }).catch(function (e) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("10h-sentinel-room.js:7106", e); }));
         if (s.role === "host") {
             if (s.info) {
                 s.info.hostName = s.name;
                 s.info.hostConsoleOnly = !on;
-                if (s.key && s.code) jobs.push(s.post("info", s.info).catch(function () {}));
+                if (s.key && s.code) jobs.push(s.post("info", s.info).catch(function (e) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("10h-sentinel-room.js:7111", e); }));
             }
-            if (s.broadcastRoster) jobs.push(s.broadcastRoster().catch(function () {}));
+            if (s.broadcastRoster) jobs.push(s.broadcastRoster().catch(function (e) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("10h-sentinel-room.js:7113", e); }));
         }
         renderLive(true);
         var bindingNote = "";
@@ -8799,7 +8799,7 @@
         if (_recipientIdentityPromise) return _recipientIdentityPromise;
         _recipientIdentityPromise = Promise.resolve().then(function () {
             var stored = null;
-            try { stored = JSON.parse(window.localStorage.getItem(RECIPIENT_IDENTITY_KEY) || "null"); } catch (e) {}
+            try { stored = JSON.parse(window.localStorage.getItem(RECIPIENT_IDENTITY_KEY) || "null"); } catch (e) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("10h-sentinel-room.js:8802", e); }
             if (stored && stored.pub && stored.priv) {
                 return crypto.subtle.importKey("jwk", stored.priv,
                     { name: "ECDH", namedCurve: "P-256" }, false, ["deriveKey"])
@@ -8814,7 +8814,7 @@
                         try {
                             window.localStorage.setItem(RECIPIENT_IDENTITY_KEY,
                                 JSON.stringify({ pub: jwks[0], priv: jwks[1] }));
-                        } catch (e) {}
+                        } catch (e) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("10h-sentinel-room.js:8817", e); }
                         return { pub: jwks[0], priv: pair.privateKey };
                     });
                 });
@@ -8830,7 +8830,7 @@
         try {
             var j = JSON.parse(new TextDecoder().decode(unb64u(s)));
             if (j && typeof j.x === "string" && typeof j.y === "string") return { x: j.x, y: j.y };
-        } catch (e) {}
+        } catch (e) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("10h-sentinel-room.js:8833", e); }
         var parts = s.split(".");
         if (parts.length === 2 && parts[0].length > 40 && parts[1].length > 40)
             return { x: parts[0], y: parts[1] };
@@ -9197,7 +9197,7 @@
                 if (info.door) return;
                 if (["step", "focus", "roster", "reasons"].indexOf(env.kind) < 0) return;
                 chain = chain.then(function () {
-                    return open(s.key, env).then(function (msg) { s.apply(env, msg); }).catch(function () {});
+                    return open(s.key, env).then(function (msg) { s.apply(env, msg); }).catch(function (e) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("10h-sentinel-room.js:9200", e); });
                 });
             });
             delete s._lookupEnvelopes;
@@ -9640,7 +9640,7 @@
            meandering does not re-anchor; the next boundary moves
            the widget and queues a pace event. */
         if (s.clockSource === "server" && stepIndex >= 0) {
-            relayClock(s, "goto", { step_index: stepIndex }).catch(function () {});
+            relayClock(s, "goto", { step_index: stepIndex }).catch(function (e) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("10h-sentinel-room.js:9643", e); });
         }
     }
     function agendaElapsedSec(s, now) {
@@ -9759,7 +9759,7 @@
             }
             status("Server clock unavailable — host-device timer running. It pauses if this tab sleeps.", true);
             renderLive(true);
-            if (s.focus) broadcastFocus(s.focus).catch(function () {});
+            if (s.focus) broadcastFocus(s.focus).catch(function (e) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("10h-sentinel-room.js:9762", e); });
         });
     }
     function tickAgendaTimer() {
@@ -9800,7 +9800,7 @@
             .then(function () { return refreshRoomCap(s); })
             .then(function () { return s.broadcastRoster(); })
             .then(function () { renderLive(true); })
-            .catch(function () {});
+            .catch(function (e) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("10h-sentinel-room.js:9803", e); });
         renderLive(true);
     }
     /* Remove a PERSON (not just a seat) to free a cap slot:
@@ -9851,7 +9851,7 @@
             s.info.expectedGroup =
                 publicExpectedGroup(loadPreregisteredForRoom(s.code));
         }
-        refreshExpectedGroupToRoom().catch(function () {});
+        refreshExpectedGroupToRoom().catch(function (e) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("10h-sentinel-room.js:9854", e); });
         status(name + " removed — a slot is open. Admit the waiting person when ready.");
         renderLive(true);
         return true;
@@ -9868,7 +9868,7 @@
             status("That registration window could not be used for this room — it may already be bound to another roster.", true);
             return false;
         }
-        refreshExpectedGroupToRoom().catch(function () {});
+        refreshExpectedGroupToRoom().catch(function (e) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("10h-sentinel-room.js:9871", e); });
         status("Larger roster window in use — this room now holds up to 25 distinct people. Admit the waiting person when ready.");
         renderLive(true);
         return true;
@@ -9911,7 +9911,7 @@
         ui.mcp = null;
         var successorId = s.role === "host" ? successorCandidate(s, s.me) : null;
         return s.post("bye", { hostLeaving: s.role === "host", successorId: successorId })
-            .catch(function () {}).then(function () {
+            .catch(function (e) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("10h-sentinel-room.js:9914", e); }).then(function () {
             s.stopPolling();
             endPrivateSession(s);
             ui.session = null; ui.renderSig = ""; ui.joinEntryOpen = false;
@@ -11948,7 +11948,7 @@
         try {
             st.removeItem(VOICE_HOST_KEY_STORAGE);
             st.setItem(VOICE_REMEMBER_STORAGE, "0");
-        } catch (e) {}
+        } catch (e) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("10h-sentinel-room.js:11951", e); }
     }
     function setVoiceRemember(enabled, key, storage) {
         var st = voiceDeviceStorage(storage);
@@ -12256,11 +12256,11 @@
         var b = facilitatorBridgeState();
         b.on = false; b.speaking = false;
         if (b.room && typeof b.room.disconnect === "function") {
-            try { b.room.disconnect(); } catch (e) {}
+            try { b.room.disconnect(); } catch (e) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("10h-sentinel-room.js:12259", e); }
         }
         b.room = null; b.scope = null; b.dest = null;
         if (b.audioCtx && b.audioCtx.close) {
-            try { b.audioCtx.close(); } catch (e) {}
+            try { b.audioCtx.close(); } catch (e) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("10h-sentinel-room.js:12263", e); }
         }
         b.audioCtx = null;
         if (typeof window !== "undefined" && window.speechSynthesis)
@@ -12354,11 +12354,11 @@
         try{var raw=JSON.parse(window.localStorage.getItem("sxSplitSettings")||"{}");
             if(raw.primary==="age")v.primary="age";
             if(["complementary","same","mixed"].indexOf(raw.mix)>=0)v.mix=raw.mix;
-            if(Number(raw.size)>=3&&Number(raw.size)<=20)v.size=Math.floor(Number(raw.size));}catch(e){}
+            if(Number(raw.size)>=3&&Number(raw.size)<=20)v.size=Math.floor(Number(raw.size));}catch (e) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("10h-sentinel-room.js:12357", e); }
         return v;
     }
     function setSplitSettings(patch){var v=Object.assign(splitSettings(),patch||{});
-        try{window.localStorage.setItem("sxSplitSettings",JSON.stringify(v));}catch(e){}
+        try{window.localStorage.setItem("sxSplitSettings",JSON.stringify(v));}catch (e) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("10h-sentinel-room.js:12361", e); }
         status("Subgroup split: "+(v.primary==="age"?"age/cognitive primary":"viewpoint primary ("+v.mix+")")+", about "+v.size+" per group.");
         renderLive(true);return v;}
     function splitControlsHtml(){var v=splitSettings();
@@ -13103,7 +13103,7 @@
         ixWaiting = null;
         if (x) {
             clearTimeout(x.timer);
-            if (leave) ixRequest(x,"ix_leave").catch(function () {});
+            if (leave) ixRequest(x,"ix_leave").catch(function (e) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("10h-sentinel-room.js:13106", e); });
             x.cards = null;
             x.reader = x.code = "";
             x.endpoint = x.peer = x.verify = null; x.drafts = {};
@@ -13188,7 +13188,7 @@
             if (ixLocal !== x || !ixAllowed(x.session)) return;
             r.recipient.forEach(function (c) {
                 if (c && c.id && c.revision && !c.answered)
-                    ixRequest(x,"ix_ack",{id:c.id,revision:c.revision}).catch(function () {});
+                    ixRequest(x,"ix_ack",{id:c.id,revision:c.revision}).catch(function (e) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("10h-sentinel-room.js:13191", e); });
             });
             x.busy = false;
             if (JSON.stringify(x.cards) !== JSON.stringify(r)) {
@@ -13578,7 +13578,7 @@
     function refreshPoleTipReasons() {
         var host = ui.root && ui.root.querySelector("[data-room-canonical-widget]");
         if (host && typeof host.__sxRefreshPoleTipReasons === "function") {
-            try { host.__sxRefreshPoleTipReasons(); } catch (e) {}
+            try { host.__sxRefreshPoleTipReasons(); } catch (e) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("10h-sentinel-room.js:13581", e); }
         }
     }
     function updateReasonPanel(force) {

@@ -145,7 +145,7 @@
                 var n = notes[tid];
                 if (n && (typeof n !== "object" || Object.keys(n).length)) rated[tid] = true;
             });
-        } catch (e) {}
+        } catch (e) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("05b5-interview-me.js:148", e); }
         return rated;
     }
 
@@ -161,7 +161,7 @@
                     settled[tid] = true;
                 });
             }
-        } catch (e) {}
+        } catch (e) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("05b5-interview-me.js:164", e); }
         var phases = [], byPhase = {}, nextUnrated = null, ratedCount = 0;
         order.forEach(function (t, i) {
             var label = t.phase || "Full map";
@@ -442,7 +442,7 @@
             if (statusEl) statusEl.textContent = "Interview prompt copied. Paste it to your AI and answer at your own pace — skip, ask, or stop anytime.";
         };
         window.SX.sxCopyPromptText(promptEl.value, promptEl).then(function (ok) {
-            if (ok) done(); else { try { promptEl.select(); } catch (e) {} }
+            if (ok) done(); else { try { promptEl.select(); } catch (e) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("05b5-interview-me.js:445", e); } }
         });
     }
 

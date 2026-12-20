@@ -479,7 +479,7 @@
             if (typeof localStorage === "undefined") return;
             if (id) localStorage.setItem(SX_RATING_YOU_KEY, id);
             else localStorage.removeItem(SX_RATING_YOU_KEY);
-        } catch (e) {}
+        } catch (e) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("05b3-map-talk.js:482", e); }
     }
 
     // The person's profile ratings + notes, as a SHARE- AND
@@ -579,7 +579,7 @@
                 else if (Array.isArray(note) && note.some(function (n) { return typeof n === "string" && n.trim(); })) settled.add(tid);
                 else if (note && typeof note === "object" && String(note.text || "").trim()) settled.add(tid);
             });
-        } catch (e) {}
+        } catch (e) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("05b3-map-talk.js:582", e); }
         return settled;
     }
 
@@ -604,7 +604,7 @@
             (hist && Array.isArray(hist.entries) ? hist.entries : []).forEach(function (en) {
                 if (en && en.topic && passesVeil(en.topic, rec.profileId)) discussed.add(en.topic);
             });
-        } catch (e) {}
+        } catch (e) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("05b3-map-talk.js:607", e); }
         return discussed;
     }
     function sxMapTalkOrderItems(items) {
@@ -705,7 +705,7 @@
                     });
                     if (wbits.length) bits.push("reason weights: " + wbits.join("; "));
                 }
-            } catch (e) {}
+            } catch (e) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("05b3-map-talk.js:708", e); }
             if (bits.length) lines.push("- [" + tid + "]: " + bits.join("; "));
         });
         // Future questions from earlier conversations (2026-12-14):
@@ -718,7 +718,7 @@
                 if (!q || !passesVeil(q.topic, rec.profileId)) return;
                 lines.push("- future question [" + q.topic + "]: " + q.question);
             });
-        } catch (e) {}
+        } catch (e) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("05b3-map-talk.js:721", e); }
         if (!lines.length) return "";
         return ["WHAT THIS PERSON HAS ALREADY SAID — inference material. Use it to judge which questions are settled for this person (a firm position, no live tension) and as the starting point for predicting their post-indaba positions — a starting point, never a predetermined outcome. Future questions listed here are where earlier conversations deliberately left off: take them up when the talk reaches their ground, or open from one. Never quote it as the talk, and never treat a missing entry as a position: no rating means no position, not neutral. Notes here are to be used, not merely carried: open from them, test whether they still hold, and encode what the talk establishes about them as structured reason ids/weights where a recorded reason matches."].concat(lines).join("\n");
     }
@@ -1001,7 +1001,7 @@
             if (!t) return;
             var entry = catalogById[tid] || null;
             var cfg = null;
-            try { if (typeof sxWidgetConfig === "function") cfg = sxWidgetConfig(tid); } catch (e) {}
+            try { if (typeof sxWidgetConfig === "function") cfg = sxWidgetConfig(tid); } catch (e) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("05b3-map-talk.js:1004", e); }
             var widget = (cfg && cfg.widget) || (entry && entry.widget) || "";
             var poleSet = {};
             // Single topics (2026-12-12): one pole only — "self"
@@ -1035,12 +1035,12 @@
                             ? stance.shape.poleKeys
                             : ((stance && stance.shape && stance.shape.keys) || []);
                         keys.forEach(function (k) { if (k && k !== "line") poleSet[k] = true; });
-                    } catch (e) {}
+                    } catch (e) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("05b3-map-talk.js:1038", e); }
                 };
                 try {
                     var ref = SX.sxMapTalkReference;
                     if (ref && ref.ratings) Object.keys(ref.ratings).forEach(collectFrom);
-                } catch (e) {}
+                } catch (e) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("05b3-map-talk.js:1043", e); }
                 // Personal Scribe (owner order 2026-12-11): the cast are
                 // real profiles, not archetype voices, so their recorded
                 // stance shapes supply the valid pole keys too. The
@@ -1129,7 +1129,7 @@
             var mm = line.match(/^MAP\s*:\s*(\S+)\s*$/i);
             if (mm) {
                 var expected = "";
-                try { expected = activeSkinId() || ""; } catch (e) {}
+                try { expected = activeSkinId() || ""; } catch (e) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("05b3-map-talk.js:1132", e); }
                 if (expected && mm[1].toLowerCase() !== String(expected).toLowerCase()) reject("Receipt names map " + mm[1] + " but this is " + expected + " — not applied to the wrong map.");
                 return;
             }
@@ -1378,7 +1378,7 @@
                 if (store && typeof store.getProfile === "function" && store.getProfile(pid)) return { profileId: pid, isNew: false };
                 if (store && typeof store.getRatings === "function" && store.getRatings(pid)) return { profileId: pid, isNew: false };
             }
-        } catch (e) {}
+        } catch (e) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("05b3-map-talk.js:1381", e); }
         return { profileId: null, isNew: true };
     }
 
@@ -1408,7 +1408,7 @@
             // confirmed ratings land with no tab to show them
             // (owner report 2026-12-13). Untagging shows it
             // everywhere, like a dialog-created profile.
-            try { if (typeof SX.sxClearProfileSkinTag === "function") SX.sxClearProfileSkinTag(target.profileId); } catch (e) {}
+            try { if (typeof SX.sxClearProfileSkinTag === "function") SX.sxClearProfileSkinTag(target.profileId); } catch (e) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("05b3-map-talk.js:1411", e); }
             return target.profileId;
         }
         try {
@@ -1480,7 +1480,7 @@
                 var s = samples[id] || {};
                 if (s.name) out[String(s.name).toLowerCase()] = s.name;
             });
-        } catch (e) {}
+        } catch (e) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("05b3-map-talk.js:1483", e); }
         return out;
     }
     function sxNewProfilePendingKey(name) {
@@ -1504,7 +1504,7 @@
             all = (store && typeof store.getAllProfiles === "function" && store.getAllProfiles()) || {};
         } catch (e) { all = {}; }
         var curSkin = null;
-        try { curSkin = SX.SX_ACTIVE_SKIN || null; } catch (e) {}
+        try { curSkin = SX.SX_ACTIVE_SKIN || null; } catch (e) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("05b3-map-talk.js:1507", e); }
         (names || []).forEach(function (name) {
             var key = String(name).toLowerCase();
             if (have[key]) return;
@@ -1523,7 +1523,7 @@
             var visible = hits.filter(function (id) {
                 if (isSample(id)) return false;
                 var tag = null;
-                try { tag = typeof SX.sxProfileSkinTag === "function" ? SX.sxProfileSkinTag(id) : null; } catch (e) {}
+                try { tag = typeof SX.sxProfileSkinTag === "function" ? SX.sxProfileSkinTag(id) : null; } catch (e) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("05b3-map-talk.js:1526", e); }
                 return !tag || !curSkin || tag === curSkin;
             });
             if (visible.length === 1) {
@@ -1553,7 +1553,7 @@
         var id = sxCreateNamedProfile(person.name);
         if (!id) return null;
         sxMapTalkPendingAdoptFrom(person.id, id);
-        try { if (typeof SX.sxJoinSelection === "function") SX.sxJoinSelection(id); } catch (e) {}
+        try { if (typeof SX.sxJoinSelection === "function") SX.sxJoinSelection(id); } catch (e) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("05b3-map-talk.js:1556", e); }
         person.id = id;
         person.isNew = false;
         return id;
@@ -1778,7 +1778,7 @@
             // Confirmed paste-back = explored (2026-12-13): record
             // per-person history only now, on confirm — never on
             // generation or parse. Poles discussed ride the entry.
-            try { if (window.SX && typeof window.SX.sxRecordConversationHistory === "function") window.SX.sxRecordConversationHistory(profileId, { topic: topicId, poles: Object.keys(poles).concat(Object.keys(receptivity)), source: "paste-back" }); } catch (e) {}
+            try { if (window.SX && typeof window.SX.sxRecordConversationHistory === "function") window.SX.sxRecordConversationHistory(profileId, { topic: topicId, poles: Object.keys(poles).concat(Object.keys(receptivity)), source: "paste-back" }); } catch (e) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("05b3-map-talk.js:1781", e); }
             // Hand-confirmed: no flank of this topic still carries a
             // seed/test source. A confirmed prediction must leave the
             // On Deck seed/unreviewed queue — the converter's sources
@@ -1793,7 +1793,7 @@
                     sxSetFlankSource(profileId, topicId, "receive", "manual");
                     sxSetFlankSource(profileId, topicId, "advocacy", "manual");
                     sxSetFlankSource(profileId, topicId, "receptivity", "manual");
-                } catch (e) {}
+                } catch (e) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("05b3-map-talk.js:1796", e); }
             }
             return true;
         } catch (e) { return false; }
@@ -1922,7 +1922,7 @@
             var setFn = (typeof window !== "undefined") ? window.__sxSetReasonWeight : null;
             if (typeof setFn !== "function") return false;
             var ok = !!setFn(profileId, entry.topicId, entry.reasonId, entry.weight, "steward-" + (entry.basis === "stated" ? "stated" : "inferred"), entry.flank || null, { confirmed: true });
-            if (ok) { try { if (window.SX && typeof window.SX.sxRecordConversationHistory === "function") window.SX.sxRecordConversationHistory(profileId, { topic: entry.topicId, reasons: [ entry.reasonId ], source: "paste-back" }); } catch (e) {} }
+            if (ok) { try { if (window.SX && typeof window.SX.sxRecordConversationHistory === "function") window.SX.sxRecordConversationHistory(profileId, { topic: entry.topicId, reasons: [ entry.reasonId ], source: "paste-back" }); } catch (e) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("05b3-map-talk.js:1925", e); } }
             return ok;
         } catch (e) { return false; }
     }
@@ -2041,7 +2041,7 @@
                 var store0 = window.FlexcapadesStore;
                 if (store0 && typeof store0.getProfile === "function" && store0.getProfile(targetProfileId)) targetOk = true;
             }
-        } catch (e) {}
+        } catch (e) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("05b3-map-talk.js:2044", e); }
         try {
             if (targetOk) {
                 var storeT = window.FlexcapadesStore;
@@ -2053,7 +2053,7 @@
                     if (store && typeof store.setActiveProfileId === "function") store.setActiveProfileId(pid);
                 }
             }
-        } catch (e) {}
+        } catch (e) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("05b3-map-talk.js:2056", e); }
         // The paste-back may have come from a dialog that sits on top
         // of the Hot List (the cartography dialog is a modal) — close
         // it, or the Hot List opens behind it and its rows are never
@@ -2075,12 +2075,12 @@
             closeDlg("cartographyDialog");
             closeDlg("sxUniversalPastebackDialog");
             closeDlg("outlineDialog");
-        } catch (e) {}
+        } catch (e) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("05b3-map-talk.js:2078", e); }
         try {
             var cb = document.getElementById("outlineShowOnDeck");
             if (cb) cb.checked = true;
             if (window.SX) window.SX.sxOnDeck = true;
-        } catch (e) {}
+        } catch (e) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("05b3-map-talk.js:2083", e); }
         try {
             if (window.SX && typeof window.SX.sxOpenList === "function") window.SX.sxOpenList();
             else {
@@ -2089,14 +2089,14 @@
                 else location.hash = "#app/list";
             }
         } catch (e) {
-            try { location.hash = "#app/list"; } catch (e2) {}
+            try { location.hash = "#app/list"; } catch (e2) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("05b3-map-talk.js:2092", e2); }
         }
         setTimeout(function () {
             try {
                 var cb2 = document.getElementById("outlineShowOnDeck");
                 if (cb2) { cb2.checked = true; cb2.dispatchEvent(new Event("change", { bubbles: true })); }
                 if (window.SX) window.SX.sxOnDeck = true;
-            } catch (e) {}
+            } catch (e) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("05b3-map-talk.js:2099", e); }
         }, 300);
     }
 
@@ -2129,10 +2129,10 @@
         var out = { applied: 0, waiting: [], batch: null };
         if (!profileId || !bucket) return out;
         var store = null;
-        try { store = window.FlexcapadesStore; } catch (e) {}
+        try { store = window.FlexcapadesStore; } catch (e) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("05b3-map-talk.js:2132", e); }
         if (!store || typeof store.getProfile !== "function" || !store.getProfile(profileId)) return out;
         var skinType = "stance";
-        try { var sk = sxMapTalkSkin(); if (sk && (sk.id || sk.type)) skinType = sk.id || sk.type; } catch (e) {}
+        try { var sk = sxMapTalkSkin(); if (sk && (sk.id || sk.type)) skinType = sk.id || sk.type; } catch (e) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("05b3-map-talk.js:2135", e); }
         var items = [];
         (bucket.ratings || []).forEach(function (pred) {
             var basis = pred.basis || "inferred";
@@ -2168,7 +2168,7 @@
                 var st = (window.SX && window.SX.State) || null;
                 var all = st && typeof st.getNotes === "function" ? st.getNotes(profileId) || {} : {};
                 if (Array.isArray(all[a.topicId])) existing = all[a.topicId].slice();
-            } catch (e) {}
+            } catch (e) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("05b3-map-talk.js:2171", e); }
             var wasThere = existing.indexOf(a.stored) >= 0;
             if (!sxWritePendingAnnotation(profileId, a.topicId, a.stored, false)) return;
             items.push({
@@ -2184,7 +2184,7 @@
                 if (window.SX && typeof window.SX.sxRecordFutureQuestion === "function") {
                     recorded = !!window.SX.sxRecordFutureQuestion(profileId, { topic: q.topicId, question: q.question, source: "paste-back" });
                 }
-            } catch (e) {}
+            } catch (e) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("05b3-map-talk.js:2187", e); }
             if (!recorded) return;
             items.push({
                 kind: "future-question", topicId: q.topicId, label: q.label || q.topicId,
@@ -2210,7 +2210,7 @@
         var item = batch.items[itemIndex];
         if (!item || item.undone) return false;
         var store = null;
-        try { store = window.FlexcapadesStore; } catch (e) {}
+        try { store = window.FlexcapadesStore; } catch (e) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("05b3-map-talk.js:2213", e); }
         try {
             if (item.kind === "rating") {
                 if (!store || typeof store.getProfile !== "function") return false;
@@ -2343,7 +2343,7 @@
             bk.applied = 0;
             if (String(pid).indexOf("__new__") === 0) return;
             var store0 = null;
-            try { store0 = window.FlexcapadesStore; } catch (e) {}
+            try { store0 = window.FlexcapadesStore; } catch (e) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("05b3-map-talk.js:2346", e); }
             if (!store0 || typeof store0.getProfile !== "function" || !store0.getProfile(pid)) return;
             var applied = sxAutoApplyReceipt(pid, bk);
             bk.applied = applied.applied;

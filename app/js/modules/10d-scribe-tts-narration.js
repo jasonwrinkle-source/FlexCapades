@@ -407,7 +407,7 @@ window.SX.sxInit(function initScribeTtsNarration() {
       window.dispatchEvent(new CustomEvent("sx-scribe-narration-state", {
         detail: { active: narrateActive, paused: narratePaused, mode: narratePlaybackMode }
       }));
-    } catch (_) {}
+    } catch (_) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("10d-scribe-tts-narration.js:410", _); }
   }
 
   async function waitIfPaused(token) {
@@ -453,7 +453,7 @@ window.SX.sxInit(function initScribeTtsNarration() {
         if (audioPlayer.src && !audioPlayer.ended) {
           try {
             var playRes = audioPlayer.play();
-            if (playRes && typeof playRes.catch === "function") playRes.catch(function() {});
+            if (playRes && typeof playRes.catch === "function") playRes.catch(function (e) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("10d-scribe-tts-narration.js:456", e); });
           } catch (_) { window.SX.sxErrLog("10d-narration:audio-resume", _); }
         }
         if (narrateStatus) {
@@ -470,7 +470,7 @@ window.SX.sxInit(function initScribeTtsNarration() {
         }
       } else {
         if (narrateAudioCtx && narrateAudioCtx.state === "suspended") {
-          try { narrateAudioCtx.resume(); } catch (_) {}
+          try { narrateAudioCtx.resume(); } catch (_) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("10d-scribe-tts-narration.js:473", _); }
         }
         if (narrateStatus) {
           narrateStatus.textContent = "Resuming…";
@@ -597,8 +597,8 @@ window.SX.sxInit(function initScribeTtsNarration() {
     narrateScheduledNodes = [];
     narrateActiveSources = 0;
     for (var i = 0; i < nodes.length; i++) {
-      try { nodes[i].onended = null; nodes[i].stop(0); } catch (_) {}
-      try { nodes[i].disconnect(); } catch (_) {}
+      try { nodes[i].onended = null; nodes[i].stop(0); } catch (_) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("10d-scribe-tts-narration.js:600", _); }
+      try { nodes[i].disconnect(); } catch (_) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("10d-scribe-tts-narration.js:601", _); }
     }
   }
 
@@ -967,7 +967,7 @@ window.SX.sxInit(function initScribeTtsNarration() {
       // Strictly respect user pause! Never auto-resume a paused AudioContext.
       if (narratePaused) {
         if (narrateAudioCtx.state === "running") {
-          try { narrateAudioCtx.suspend(); } catch (_) {}
+          try { narrateAudioCtx.suspend(); } catch (_) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("10d-scribe-tts-narration.js:970", _); }
         }
       } else if (narrateAudioCtx.state === "suspended") {
         narrateAudioCtx.resume();
@@ -1131,7 +1131,7 @@ window.SX.sxInit(function initScribeTtsNarration() {
     }
     var audioUrl = URL.createObjectURL(audioBlob);
     if (narrateAudioElUrl) {
-      try { URL.revokeObjectURL(narrateAudioElUrl); } catch (_) {}
+      try { URL.revokeObjectURL(narrateAudioElUrl); } catch (_) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("10d-scribe-tts-narration.js:1134", _); }
     }
     narrateAudioElUrl = audioUrl;
 
@@ -2002,14 +2002,14 @@ window.SX.sxInit(function initScribeTtsNarration() {
       liveNarrator = null;
     }
     if (window.speechSynthesis) {
-      try { window.speechSynthesis.cancel(); } catch (_) {}
+      try { window.speechSynthesis.cancel(); } catch (_) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("10d-scribe-tts-narration.js:2005", _); }
     }
     if (audioPlayer) {
-      try { audioPlayer.pause(); } catch (_) {}
+      try { audioPlayer.pause(); } catch (_) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("10d-scribe-tts-narration.js:2008", _); }
       audioPlayer.hidden = true;
     }
     if (narrateAudioElUrl) {
-      try { URL.revokeObjectURL(narrateAudioElUrl); } catch (_) {}
+      try { URL.revokeObjectURL(narrateAudioElUrl); } catch (_) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("10d-scribe-tts-narration.js:2012", _); }
       narrateAudioElUrl = null;
     }
     if (audioAbortController) {

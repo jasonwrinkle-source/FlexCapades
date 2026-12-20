@@ -107,31 +107,31 @@ if (typeof window.SX.sxSetterOperation !== "function") {
     };
 }
 window.SX.sxLoadImporters = function() {
-    return window.SX.sxLoadSexTables().catch(function() {}).then(function() {
+    return window.SX.sxLoadSexTables().catch(function (e) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("01c-feature-loader.js:110", e); }).then(function() {
         return __sxLoadPackFile("importers", "data-importers.js");
     });
 };
 (function() {
     var kickFeatures = function() {
-        window.SX.sxLoadFeatures().catch(function() {});
+        window.SX.sxLoadFeatures().catch(function (e) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("01c-feature-loader.js:116", e); });
         /* A2 packs follow the feature pack's first-interaction pattern:
            out of the boot bundle, in place before any panel surface
            can be reached by a second interaction. Bridge stubs cover
            a first click that reaches a pack function sooner. */
-        window.SX.sxLoadScribe().catch(function() {});
-        window.SX.sxLoadImporters().catch(function() {});
+        window.SX.sxLoadScribe().catch(function (e) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("01c-feature-loader.js:121", e); });
+        window.SX.sxLoadImporters().catch(function (e) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("01c-feature-loader.js:122", e); });
     };
     try {
         var hash = String(location.hash || "");
         if (/(scribe|setter)/i.test(hash)) {
             kickFeatures();
-            window.SX.sxLoadScribe().catch(function() {});
+            window.SX.sxLoadScribe().catch(function (e) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("01c-feature-loader.js:128", e); });
         } else {
             window.addEventListener("pointerdown", kickFeatures, { once: true });
             window.addEventListener("keydown", kickFeatures, { once: true });
         }
         if (/#(share=|import|kinktest|load-profile=)/i.test(hash)) {
-            window.SX.sxLoadImporters().catch(function() {});
+            window.SX.sxLoadImporters().catch(function (e) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("01c-feature-loader.js:134", e); });
         }
         /* Sexcapades tables only for a Sexcapades session; other skins'
            data arrives in their own skin JSON and nothing else. */
@@ -141,7 +141,7 @@ window.SX.sxLoadImporters = function() {
                 ? window.SX.SX_TARGET_SKIN(location.hostname)
                 : null;
         } catch (e3) { window.SX.sxErrLog("pack-loader-boot-skin", e3); }
-        if (bootSkin === "sexcapades") window.SX.sxLoadSexTables().catch(function() {});
+        if (bootSkin === "sexcapades") window.SX.sxLoadSexTables().catch(function (e) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("01c-feature-loader.js:144", e); });
         /* View targets naming a pack surface preload it in capture
            phase, ahead of the click handler that opens the surface. */
         window.addEventListener("pointerdown", function(ev) {
@@ -151,10 +151,10 @@ window.SX.sxLoadImporters = function() {
                     : null;
                 var view = t && t.getAttribute("data-view-target");
                 if (view === "scribe" || view === "setter") {
-                    window.SX.sxLoadScribe().catch(function() {});
+                    window.SX.sxLoadScribe().catch(function (e) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("01c-feature-loader.js:154", e); });
                     kickFeatures();
                 } else if (view === "import") {
-                    window.SX.sxLoadImporters().catch(function() {});
+                    window.SX.sxLoadImporters().catch(function (e) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("01c-feature-loader.js:157", e); });
                 }
             } catch (e4) { window.SX.sxErrLog("pack-loader-view-preload", e4); }
         }, true);

@@ -257,7 +257,7 @@ window.__sxProgressWidget=function(refs){
     try{
       var sxPo=new PerformanceObserver(function(list){var es=list.getEntries();for(var i=0;i<es.length;i++)sxMilestone(sxResKey(es[i].name));});
       sxPo.observe({type:"resource",buffered:true});
-    }catch(sxPoErr){}
+    }catch (sxPoErr) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("shell-boot.js:260", sxPoErr); }
   }
   document.addEventListener("DOMContentLoaded",function(){
     if(document.querySelector("script[src*=\"app-assets/\"]")){sxMilestone("html");}

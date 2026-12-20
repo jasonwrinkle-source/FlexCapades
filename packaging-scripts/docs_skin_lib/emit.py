@@ -635,9 +635,9 @@ TEMPLATE_TAIL = """;
               }
             });
           }
-        }).catch(function () {});
+        }).catch(function (e) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("docs-skin:visitor-count", e); });
       }
-    } catch (e) {}
+    } catch (e) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("docs-skin:apply", e); }
   }
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", apply);

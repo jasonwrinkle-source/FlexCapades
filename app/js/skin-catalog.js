@@ -86,7 +86,7 @@
       if (typeof location === "undefined") return null;
       var q = new URLSearchParams(location.search || "").get("skin");
       if (q && SKINS[q]) return q;
-    } catch (_) {}
+    } catch (_) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("skin-catalog.js:89", _); }
     return null;
   }
 
@@ -139,7 +139,7 @@
       } else {
         document.title = domain + " \u2014 " + s.name;
       }
-    } catch (_) {}
+    } catch (_) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("skin-catalog.js:142", _); }
   }
 
   // Preload link injector: injects link rel="preload" for non-default skin taxonomy
@@ -156,7 +156,7 @@
         l.crossOrigin = "anonymous";
         document.head.appendChild(l);
       }
-    } catch (_) {}
+    } catch (_) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("skin-catalog.js:159", _); }
   }
 
   // Export onto window and window.SX (early scripts such as skin-loader.js

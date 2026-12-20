@@ -8,7 +8,7 @@
             // (the Add menu's Scan or Import) keeps the ordinary
             // create-a-profile import.
             sxLoadOriginId = qy && vt[qy] ? qy : null, sxPairLoadInto = qy && ft[qy] && "group" === ft[qy].kind ? qy : null, sxCloseLoadMenu(), sxCloseAddMenu(), sxCloseSampleSubmenus(), sxCloseModalDialog(kg), sxSetImportStatus(""), sxOpenModalDialog(Sg);
-            if (window.SX.sxLoadImporters) window.SX.sxLoadImporters().catch(function() {});
+            if (window.SX.sxLoadImporters) window.SX.sxLoadImporters().catch(function (e) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("06d-profile-sheet.js:11", e); });
         }
         function sxCloseLoadMenu() {
             Oy.hidden = !0, qy = null, tl.querySelectorAll("[data-profile-load],[data-add-profile]").forEach(e => e.setAttribute("aria-expanded", "false"));

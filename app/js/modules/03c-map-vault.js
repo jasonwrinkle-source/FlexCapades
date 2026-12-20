@@ -387,7 +387,7 @@
                             // Poisoned cache (avatar-only): drop it, fall
                             // through to a real paint instead of stranding.
                             sxWarmBootCachedObj = null;
-                            sxIdbDelete(sxWarmBootStorageKey(currentSkin)).catch(() => {});
+                            sxIdbDelete(sxWarmBootStorageKey(currentSkin)).catch((e) => { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("03c-map-vault.js:390", e); });
                             return false;
                         }
                         if (markup) {

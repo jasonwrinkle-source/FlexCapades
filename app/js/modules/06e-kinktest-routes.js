@@ -171,7 +171,7 @@
             }());
             return window.SX.SEXCAPADES_START_ROUTE = "", e ? !sS && (sS = !0, sxOpenProfileImport(), t && ("function" == typeof sxOpenQrCamera ? sxOpenQrCamera() : window.SX.sxLoadImporters && window.SX.sxLoadImporters().then(function() {
                 "function" == typeof sxOpenQrCamera && sxOpenQrCamera();
-            }).catch(function() {})),
+            }).catch(function (e) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("06e-kinktest-routes.js:174", e); })),
             !0) : (sS = !1, !1);
         }
         // Scribe deep-link door REMOVED (owner ruling, 2026-10-27):

@@ -98,8 +98,8 @@
 
   function haltAudio() {
     if (!audio) return;
-    try { audio.pause(); } catch (e) {}
-    try { audio.removeAttribute("src"); audio.load(); } catch (e) {}
+    try { audio.pause(); } catch (e) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("avatar-music.js:101", e); }
+    try { audio.removeAttribute("src"); audio.load(); } catch (e) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("avatar-music.js:102", e); }
     audio.removeAttribute("data-sx-attempt");
   }
 

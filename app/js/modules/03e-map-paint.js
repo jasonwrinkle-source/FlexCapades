@@ -156,7 +156,7 @@
                         // portrait forever. Force the fit once.
                         if (sxBootFitPending && (!fitSettleUserHold || performance.now() - sxWatchdogBootAt > 3500)) {
                             sxBootFitPending = !1;
-                            try { sxApplyMapFit(); } catch (_) {}
+                            try { sxApplyMapFit(); } catch (_) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("03e-map-paint.js:159", _); }
                         }
                     } else if (topics > 0 && !jn && !Rn && !(typeof dkCtx !== "undefined" && dkCtx)
                         && (!window.__sxFirstMapPaint || ((typeof Pt === "undefined" || "all" === Pt)
@@ -173,7 +173,7 @@
             sxWatchdogTimer = setTimeout(tick, 700);
         }
         window.SX.sxMapWatchdogArm = sxMapWatchdogArm;
-        try { sxMapWatchdogArm(); } catch (_) {}
+        try { sxMapWatchdogArm(); } catch (_) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("03e-map-paint.js:176", _); }
         // boot, route-entry, and list-close triggers each arm one
         // window flag with a budget; this consumes the first armed
         // flag (boot, then route, then close, so an earlier arm
@@ -478,7 +478,7 @@
         // so a burst of Mr calls inside one frame draws once, latest.
         let sxInterimPaintPending = !1, sxInterimPaintGeo = null;
         function sxRequestMapPaint(e = {}) {
-            try { sxMapWatchdogArm(); } catch (_) {}
+            try { sxMapWatchdogArm(); } catch (_) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("03e-map-paint.js:481", _); }
             sxInvalidatePairs(), layoutAutoSync(), refreshCenterRing(), sxSyncRailPx(), sxSyncMapFontBase();
             if (jn && !e.recovery) return !1;
             if (Rn) return On = {
@@ -606,7 +606,7 @@
                     try {
                         sxStemFinaliseHook && sxStemFinaliseHook();
                     } catch (_) { window.SX.sxErrLog("03e-map-paint:553", _); }
-                    if (!window.__sxFirstMapPaint) { window.__sxFirstMapPaint = !0; try { window.dispatchEvent(new Event("sx:first-map-paint")); } catch (_) {} } if (sxBootFitPending && !fitSettleUserHold) { sxBootFitPending = !1; try { sxApplyMapFit(); } catch (_) { window.SX.sxErrLog("boot-fit-pending", _); } }
+                    if (!window.__sxFirstMapPaint) { window.__sxFirstMapPaint = !0; try { window.dispatchEvent(new Event("sx:first-map-paint")); } catch (_) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("03e-map-paint.js:609", _); } } if (sxBootFitPending && !fitSettleUserHold) { sxBootFitPending = !1; try { sxApplyMapFit(); } catch (_) { window.SX.sxErrLog("boot-fit-pending", _); } }
                     return !0;
                 } catch (e) {
                     return sxPauseMapPaint(e), !1;
@@ -674,7 +674,7 @@
                 // A user camera move sets fitSettleUserHold via
                 // noteFitUserCamera(); when it is set, skip the
                 // pull-back and leave the user's camera alone.
-                if (ok && !window.__sxFirstMapPaint) { window.__sxFirstMapPaint = !0; try { window.dispatchEvent(new Event("sx:first-map-paint")); } catch (_) {} } if (ok && (sxBootFitPending || sxBootArm) && !fitSettleUserHold) { sxBootFitPending = !1; try { sxApplyMapFit(); } catch (_) { window.SX.sxErrLog("03e-map-paint:615", _); } }
+                if (ok && !window.__sxFirstMapPaint) { window.__sxFirstMapPaint = !0; try { window.dispatchEvent(new Event("sx:first-map-paint")); } catch (_) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("03e-map-paint.js:677", _); } } if (ok && (sxBootFitPending || sxBootArm) && !fitSettleUserHold) { sxBootFitPending = !1; try { sxApplyMapFit(); } catch (_) { window.SX.sxErrLog("03e-map-paint:615", _); } }
             });
             return window.sxPaintPromise = sxPaintPromise = p, p.then(ok => (release(), sxPaintPromise === p && (window.sxPaintPromise = sxPaintPromise = null), ok), () => (release(), window.sxPaintPromise = null, !1));
         }

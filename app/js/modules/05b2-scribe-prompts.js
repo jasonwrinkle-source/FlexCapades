@@ -335,7 +335,7 @@
                     try {
                         if (item.route && typeof sxDirectedPairText === "function") bits.push(`route: ${sxDirectedPairText(item.route, true)}`);
                         else if (item.routes && item.routes.length) bits.push(`routes=${item.routes.length}`);
-                    } catch (_) {}
+                    } catch (_) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("05b2-scribe-prompts.js:338", _); }
                     if (item.matchLabel) bits.push(clean(item.matchLabel));
                     const researchLine = sxTopicResearchText(item.id, ids, true).trim();
                     if (researchLine) bits.push(researchLine);
@@ -363,9 +363,9 @@
                 scope.forEach(item => {
                     const assignments = assignmentsFor(item.id, pid) || [];
                     const tags = [];
-                    try { if (typeof sxAnnotationState === "function" && "favorite" === sxAnnotationState(item.id, pid)) tags.push("favorite"); } catch (_) {}
-                    try { if (typeof sxIsFantasyOnly === "function" && sxIsFantasyOnly(item.id, pid)) tags.push("fantasy-only"); } catch (_) {}
-                    try { if (typeof sxHasAlreadyTried === "function" && sxHasAlreadyTried(item.id, pid)) tags.push("already-tried"); } catch (_) {}
+                    try { if (typeof sxAnnotationState === "function" && "favorite" === sxAnnotationState(item.id, pid)) tags.push("favorite"); } catch (_) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("05b2-scribe-prompts.js:366", _); }
+                    try { if (typeof sxIsFantasyOnly === "function" && sxIsFantasyOnly(item.id, pid)) tags.push("fantasy-only"); } catch (_) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("05b2-scribe-prompts.js:367", _); }
+                    try { if (typeof sxHasAlreadyTried === "function" && sxHasAlreadyTried(item.id, pid)) tags.push("already-tried"); } catch (_) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("05b2-scribe-prompts.js:368", _); }
                     const weights = [];
                     if (getW) {
                         try {
@@ -374,7 +374,7 @@
                                 const w = wm[rid];
                                 if (w && typeof w.weight === "number") weights.push(`${rid} ${w.weight > 0 ? "+" : ""}${Math.round(w.weight)} (${w.source === "steward-stated" ? "stated" : "inferred"})`);
                             });
-                        } catch (_) {}
+                        } catch (_) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("05b2-scribe-prompts.js:377", _); }
                     }
                     let note = "";
                     try { note = sxNoteStringsFailSafe("sxSharedNoteStrings", pid, item.id).join(" ").trim(); } catch (_) { note = ""; }

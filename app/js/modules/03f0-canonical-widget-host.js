@@ -311,7 +311,7 @@
           }
         }
         if (window.SX.sxSetFlankSource) {
-          try { window.SX.sxSetFlankSource(pid, tid, act.flank, "manual"); } catch (_) {}
+          try { window.SX.sxSetFlankSource(pid, tid, act.flank, "manual"); } catch (_) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("03f0-canonical-widget-host.js:314", _); }
         }
       });
       // Advance the snapshot to what was just written so the next

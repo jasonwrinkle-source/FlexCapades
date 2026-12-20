@@ -354,7 +354,7 @@
             var prev = m[pid][tid][reasonId];
             if (prev && prev.source === "manual" && source !== "manual" && !(opts && opts.confirmed)) return false;
             m[pid][tid][reasonId] = { weight: w, source: source, flank: flank || (prev && prev.flank) || null, updatedAt: new Date().toISOString() };
-            try { sxTouchProfile(pid); } catch (_) {}
+            try { sxTouchProfile(pid); } catch (_) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("02j-profile-state.js:357", _); }
             return true;
         }
         function sxClearReasonWeight(pid, tid, reasonId) {
@@ -363,7 +363,7 @@
             if (!m || !m[pid] || !m[pid][tid]) return false;
             if (reasonId) delete m[pid][tid][reasonId];
             else delete m[pid][tid];
-            try { sxTouchProfile(pid); } catch (_) {}
+            try { sxTouchProfile(pid); } catch (_) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("02j-profile-state.js:366", _); }
             return true;
         }
         // Exposed for the Steward room (data-features.js is a separate
