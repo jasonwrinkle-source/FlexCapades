@@ -124,6 +124,7 @@
     var FREE_JOINERS = 5;
     var WINDOW_JOINERS = 25;
     var POLL_MS = 1500;
+    var DOOR_HEARTBEAT_MS = 30000;
     var WORDS = ("amber anchor apple arrow aspen atlas autumn bamboo banner basin beacon berry birch breeze bridge brook " +
         "cabin candle canyon cedar chalk charm cherry cider circle cliff clover cobalt comet copper coral creek crest " +
         "daisy dawn delta desert dolphin drift dune dusk eagle ember falcon fern ferry field finch flame flint flora " +
@@ -414,8 +415,53 @@
     function postDoorState(s, seatId, extra) {
         if (!s || s.role !== "host" || !s.key || !s.code) return Promise.resolve(null);
         var payload = doorPayload(s, extra);
-        return seatId ? s.post("door", payload, seatId)
-            : s.post("door", payload);
+        if (seatId) return s.post("door", payload, seatId);
+        s._doorPostInFlight = true;
+        return s.post("door", payload).then(function (res) {
+            s._lastDoorPostAt = Date.now();
+            return res;
+        }).finally(function () {
+            s._doorPostInFlight = false;
+        });
+    }
+    /* A room whose creation-time broadcast door was lost (or which
+       was opened before the door existed and then upgraded in
+       place) must not falsely refuse every rescan forever. While
+       the host room is open and polling, repost the sealed door
+       state periodically; it carries no agenda/roster/focus. */
+    function maybePostDoorHeartbeat(s, now) {
+        if (!s || s.role !== "host" || !s.key || !s.code ||
+            s._doorPostInFlight) return Promise.resolve(null);
+        var at = Number.isFinite(now) ? now : Date.now();
+        if (s._lastDoorPostAt &&
+            at - s._lastDoorPostAt < DOOR_HEARTBEAT_MS) {
+            return Promise.resolve(null);
+        }
+        return postDoorState(s).catch(function () { return null; });
+    }
+    /* Admit is addressed to that seat: the relay opens room
+       envelopes to it only from here, then fresh info/roster land
+       after admission — nothing room-shaped before. The same full
+       state must be resent when an already-admitted seat rejoins
+       from a fresh phone session; admit+roster alone leaves that
+       phone admitted with no agenda or current widget. */
+    function postAdmittedRoomState(s, id, assigned) {
+        syncRoomCapInfo(s);
+        if (s.info) {
+            s.info.breakout = cloneJson(s.breakout);
+            s.info.voice = cloneJson(s.voice);
+            s.info.focus = cloneJson(s.focus);
+            s.info.reasonHighlights = cloneJson(s.reasonHighlights);
+        }
+        return s.post("admit", { who: id }, id)
+            .then(function () {
+                return s.info ? s.post("info", s.info) : null;
+            })
+            .then(function () { return s.broadcastRoster(); })
+            .then(function () {
+                return assigned ? s.post("breakout",
+                    { action: "state", breakout: assigned }) : null;
+            });
     }
     function refreshRoomCap(s, opts) {
         opts = opts || {};
@@ -4120,6 +4166,7 @@
     };
     Session.prototype.poll = function () {
         var self = this;
+        maybePostDoorHeartbeat(this);
         return relay({ action: "poll", room: this.code, me: this.me, after: this.lastSeen })
             .then(function (res) {
                 if (!res.ok) {
@@ -4381,7 +4428,7 @@
                             waitingReason: "room-full-identity" }).catch(function () {});
                     } else if (wasAdmittedSeat) {
                         m.admitted = true; m.waitingReason = null;
-                        this.post("admit", { who: env.from }, env.from)
+                        postAdmittedRoomState(this, env.from)
                             .catch(function () {});
                     } else if (!capGate.allowed) {
                         m.admitted = false;
@@ -5161,25 +5208,7 @@
         var self = this;
         var assigned = breakoutWithMember(this, id);
         if (assigned) this.applyBreakoutState(assigned);
-        syncRoomCapInfo(this);
-        if (this.info) {
-            this.info.breakout = cloneJson(this.breakout);
-            this.info.voice = cloneJson(this.voice);
-            this.info.focus = cloneJson(this.focus);
-            this.info.reasonHighlights = cloneJson(this.reasonHighlights);
-        }
-        /* Admit is addressed to that seat: the relay opens room
-           envelopes to it only from here, then fresh info/roster
-           land after admission — nothing room-shaped before. */
-        this.post("admit", { who: id }, id)
-            .then(function () {
-                return self.info ? self.post("info", self.info) : null;
-            })
-            .then(function () { return self.broadcastRoster(); })
-            .then(function () {
-                return assigned ? self.post("breakout",
-                    { action: "state", breakout: assigned }) : null;
-            })
+        postAdmittedRoomState(this, id, assigned)
             .then(function () {
                 if (self.share && self.share.audience === "group" && !self.veil &&
                     typeof self.onNewAdmitted === "function") self.onNewAdmitted([id]);
@@ -8497,15 +8526,20 @@
             self.prereg = { status: "none", entryId: null, entryName: null, warning: "" };
             self.share = cloneJson(s.share); self.veil = false;
             syncRoomCapInfo(s);
+            /* Poll (and therefore the door heartbeat) starts before
+               the opening posts: one failed info/door/join post must
+               not leave an apparently open host room deaf and
+               doorless. Each opening post is retried by the live
+               room paths/heartbeat rather than aborting creation. */
+            s.startPolling();
             return syncRoomCapTokens(s).then(function () {
-                return s.post("info", s.info);
+                return s.post("info", s.info).catch(function () { return null; });
             }).then(function () {
-                return postDoorState(s);
+                return postDoorState(s).catch(function () { return null; });
             });
         }).then(function () {
-            return postJoin(s, {});
+            return postJoin(s, {}).catch(function () { return null; });
         }).then(function () {
-            s.startPolling();
             renderLive();
             status((opts.shellOnly && !agenda
                 ? "Room created — code and QR are live. Guests may join the lobby now; casting and planning are optional depth, and a Setter/Scribe plan loads automatically on entry/start. "
@@ -8550,7 +8584,21 @@
         status("Looking up room " + code + "…");
         keyPromise.then(function (key) {
             s.key = key;
-            return relay({ action: "poll", room: code, me: s.me, after: 0 });
+            var attempt = function (n) {
+                return relay({ action: "poll", room: code, me: s.me,
+                    after: 0, door_latest: true }).then(function (res) {
+                    if (!res.ok) throw res;
+                    var hasDoor = (res.envelopes || []).some(function (e) {
+                        return e.kind === "door" || e.kind === "info";
+                    });
+                    if (hasDoor || n >= 5) return res;
+                    status("Room " + code + " found — waiting for its host door…");
+                    return new Promise(function (resolve) {
+                        setTimeout(resolve, 2000);
+                    }).then(function () { return attempt(n + 1); });
+                });
+            };
+            return attempt(0);
         }).then(function (res) {
             if (!res.ok) throw res;
             // Latest info wins: a room shell posts info at creation,
@@ -8566,7 +8614,9 @@
                fallback for rooms started before the door existed. */
             var infoEnv = doorEnvs[doorEnvs.length - 1] ||
                 infoEnvs[infoEnvs.length - 1];
-            if (!infoEnv) throw { error: "That room has no host yet — check the code." };
+            if (!infoEnv) throw { error: res.door_missing
+                ? "That room exists, but its host has not posted the door yet — keep the host room open, wait a few seconds, and scan again. If the host room was opened before this update, start a fresh room there."
+                : "That room has no host door yet — check the code, or keep the host room open and scan again." };
             s.hostId = infoEnv.from;
             s.lastSeen = res.last || 0;
             s._lookupEnvelopes = res.envelopes || [];
@@ -13708,6 +13758,8 @@
         roomCapState: roomCapState, roomCapGate: roomCapGate,
         roomCapSummaryText: roomCapSummaryText,
         syncRoomCapInfo: syncRoomCapInfo, refreshRoomCap: refreshRoomCap,
+        DOOR_HEARTBEAT_MS: DOOR_HEARTBEAT_MS,
+        maybePostDoorHeartbeat: maybePostDoorHeartbeat,
         roomCapRemovedKeys: roomCapRemovedKeys,
         removeRoomPerson: removeRoomPerson, useRoomWindow: useRoomWindow,
         parseRoomQrPayload: parseRoomQrPayload, acceptRoomQrPayload: acceptRoomQrPayload,

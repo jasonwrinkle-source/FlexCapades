@@ -517,7 +517,7 @@ function* sxRunNodeSettle(scCtx, blitSess) {
         }
         const H = l.querySelector(".hidden-count-badge");
         if (H) {
-            const e = Number(H.dataset.width) || 30, t = Number(H.dataset.height) || 24, n = Za.SETTLE.badgeGap, i = k ? Math.max(0, B - A - n - e / 2) : B + A + n + e / 2, a = m(i), r = 180 * Math.atan2(a.y, a.x) / Math.PI;
+            const e = Number(H.dataset.width) || 30, t = Number(H.dataset.height) || 24, n = Za.SETTLE.badgeGap, i = k ? Math.max(0, B - A - n - e / 2) : B + A + n + e / 2, a = m(i), rawR = 180 * Math.atan2(a.y, a.x) / Math.PI, r = a.x < 0 ? (rawR > 0 ? rawR - 180 : rawR + 180) : rawR;
             if (H.setAttribute("transform", `translate(${(a.point.x - e / 2).toFixed(2)} ${(a.point.y - t / 2).toFixed(2)}) rotate(${r.toFixed(2)} ${(e / 2).toFixed(2)} ${(t / 2).toFixed(2)})`),
             k) {
                 const t = Math.max(0, i - e / 2), n = h.getPointAtLength(t), s0 = h.getPointAtLength(Math.min(t, Math.max(0, (ea.spokeStartRadius || 0) - Math.hypot(f.x - pr.centerX, f.y - pr.centerY)))), a = `M ${s0.x.toFixed(2)} ${s0.y.toFixed(2)} L ${n.x.toFixed(2)} ${n.y.toFixed(2)}`;

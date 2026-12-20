@@ -315,6 +315,36 @@ if ($action === 'poll') {
     }
     $admitted = $me === $roomRow['host']
         || seatState($db, $room, $me) === 'admitted';
+    // Lookup asks for the newest broadcast door only. Returning the
+    // oldest 200 door heartbeats would make a rescan land on stale
+    // cap state and set its cursor far behind the live room. No
+    // agenda/roster/focus is exposed: door envelopes only.
+    if (!$admitted && !empty($input['door_latest'])) {
+        $stmt = $db->prepare('SELECT id, sender, recipient, kind, seq, iv, ct
+            FROM envelopes
+            WHERE room = :room AND recipient IS NULL AND kind = \'door\'
+              AND sender != :me
+            ORDER BY id DESC LIMIT 1');
+        $stmt->bindValue(':room', $room, SQLITE3_TEXT);
+        $stmt->bindValue(':me', $me, SQLITE3_TEXT);
+        $row = $stmt->execute()->fetchArray(SQLITE3_ASSOC);
+        if (!$row) {
+            echo json_encode(['ok' => true, 'envelopes' => [],
+                'last' => $after, 'clock' => null, 'door_missing' => true]);
+            exit;
+        }
+        echo json_encode(['ok' => true, 'envelopes' => [[
+            'id' => intval($row['id']),
+            'from' => $row['sender'],
+            'to' => $row['recipient'],
+            'kind' => $row['kind'],
+            'seq' => intval($row['seq']),
+            'iv' => $row['iv'],
+            'ct' => $row['ct'],
+        ]], 'last' => intval($row['id']), 'clock' => null,
+            'door_missing' => false]);
+        exit;
+    }
     // A waiting/unknown seat receives only the door: broadcast
     // door state plus addressed door/admit/reject. No agenda,
     // roster, focus, profiles or ratings while held.
