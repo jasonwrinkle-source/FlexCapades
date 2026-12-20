@@ -236,7 +236,8 @@ PACK_SHARED_FUNCTIONS = {
         # These are the Setter names core modules still reference bare;
         # every core Setter entry point gates on sxLoadScribe() first.
         "sxSceneCastPrefs", "sxSceneNegotiationData", "sxListItemMarkup",
-        "sxWriterStamp", "playGuidePromptText", "setterParticipantIds",
+        "sxWriterStamp", "sxCompareSettingsBlockHtml",
+        "playGuidePromptText", "setterParticipantIds",
         "sxSetterModerationData", "sxSetterModerationPanelHtml",
         "sxStoreSceneGuide", "sxSkinDownloadPrefix",
     ],

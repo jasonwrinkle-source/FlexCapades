@@ -93,6 +93,7 @@
         var sxSceneNegotiationData = sxPackStub(function() { return window.SX.sxLoadScribe(); }, function() { return sxSceneNegotiationData; });
         var sxListItemMarkup = sxPackStub(function() { return window.SX.sxLoadScribe(); }, function() { return sxListItemMarkup; });
         var sxWriterStamp = sxPackStub(function() { return window.SX.sxLoadScribe(); }, function() { return sxWriterStamp; });
+        var sxCompareSettingsBlockHtml = sxPackStub(function() { return window.SX.sxLoadScribe(); }, function() { return sxCompareSettingsBlockHtml; });
         var playGuidePromptText = sxPackStub(function() { return window.SX.sxLoadScribe(); }, function() { return playGuidePromptText; });
         var setterParticipantIds = sxPackStub(function() { return window.SX.sxLoadScribe(); }, function() { return setterParticipantIds; });
         var sxSetterModerationData = sxPackStub(function() { return window.SX.sxLoadScribe(); }, function() { return sxSetterModerationData; });
