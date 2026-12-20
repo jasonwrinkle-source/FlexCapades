@@ -128,6 +128,7 @@
      topics in order). A flat category (no subcategories) is unchanged. */
   function mergedTopic(t) {
     var topic = { id: t.id, name: t.name, risk: !!t.risk };
+    if (t.summaryOnly === true) topic.summaryOnly = true;
     if (t.type) topic.type = t.type;
     if (t.give_label) topic.give_label = t.give_label;
     if (t.receive_label) topic.receive_label = t.receive_label;

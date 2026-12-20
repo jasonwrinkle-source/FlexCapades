@@ -113,7 +113,7 @@
         function sxFamilyOf(shape) {
             if (!shape || shape.single) return null;
             const widget = shape.widget || "";
-            if (widget === "xy-switchbox" || widget === "monopole-slider" || widget === "trilinear-sliders") return null;
+            if (widget === "xy-switchbox" || widget === "monopole-slider" || widget === "trilinear-sliders" || widget === "quad-sliders") return null;
             if (widget === "quad-compass") return "compass";
             if (widget === "triangle" || shape.triangle) return "triad";
             const n = (shape.keys || []).length;
