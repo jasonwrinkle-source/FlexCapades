@@ -66,34 +66,45 @@
       gwMetricH = SexcapadesRuntime.DOM.byId("gwMetricH"), gwMetricHTime = SexcapadesRuntime.DOM.byId("gwMetricHTime"),
       gwMetricN = SexcapadesRuntime.DOM.byId("gwMetricN"), gwMetricNTime = SexcapadesRuntime.DOM.byId("gwMetricNTime"),
       gwAftercareList = SexcapadesRuntime.DOM.byId("gwAftercareList"), gwJournalEmpty = SexcapadesRuntime.DOM.byId("gwJournalEmpty");
-  /* GibberWear left slide drawer (Jason, 2026-12-19): container
-     only — every listener control, ID and wire below is unchanged.
-     Closed = off-canvas left, no layout space, slim edge handle.
-     Open = overlay from the left; room/widget never reflows. */
-  (function gwDrawerWire() {
-    var handle = SexcapadesRuntime.DOM.byId("gwDrawerHandle");
-    var panel = SexcapadesRuntime.DOM.byId("gwDrawerPanel");
-    var backdrop = SexcapadesRuntime.DOM.byId("gwDrawerBackdrop");
-    var closeBtn = SexcapadesRuntime.DOM.byId("gwDrawerClose");
+  /* Left slide drawers (Jason, 2026-12-19): GibberWear listener,
+     and play-by-play + scene guide combined in their own drawer
+     with its tab next to GibberWear's. Container only — every
+     control, ID and wire inside is unchanged. Closed = off-canvas
+     left, no layout space, slim edge handle. Open = overlay from
+     the left; room/widget never reflows. Opening one closes the
+     other. */
+  var sxLeftDrawers = [];
+  function sxWireLeftDrawer(handleId, panelId, backdropId, closeId, label) {
+    var handle = SexcapadesRuntime.DOM.byId(handleId);
+    var panel = SexcapadesRuntime.DOM.byId(panelId);
+    var backdrop = SexcapadesRuntime.DOM.byId(backdropId);
+    var closeBtn = SexcapadesRuntime.DOM.byId(closeId);
     if (!handle || !panel) return;
-    var open = false;
+    var drawer = { open: false, setOpen: null };
     function setOpen(next, focusBack) {
-      open = !!next;
+      var open = !!next;
+      if (open) {
+        sxLeftDrawers.forEach(function (other) {
+          if (other !== drawer && other.open) other.setOpen(false, false);
+        });
+      }
+      drawer.open = open;
       panel.classList.toggle("is-open", open);
       panel.setAttribute("aria-hidden", open ? "false" : "true");
       if ("inert" in panel) panel.inert = !open;
       handle.setAttribute("aria-expanded", open ? "true" : "false");
-      handle.setAttribute("aria-label",
-        (open ? "Close" : "Open") + " GibberWear listener — live scene");
+      handle.setAttribute("aria-label", (open ? "Close " : "Open ") + label);
       if (backdrop) backdrop.hidden = !open;
       if (open && closeBtn) closeBtn.focus();
       else if (!open && focusBack) handle.focus();
     }
-    handle.addEventListener("click", function () { setOpen(!open, true); });
+    drawer.setOpen = setOpen;
+    sxLeftDrawers.push(drawer);
+    handle.addEventListener("click", function () { setOpen(!drawer.open, true); });
     if (closeBtn) closeBtn.addEventListener("click", function () { setOpen(false, true); });
     if (backdrop) backdrop.addEventListener("click", function () { setOpen(false, true); });
     document.addEventListener("keydown", function (ev) {
-      if (open && (ev.key === "Escape" || ev.key === "Esc")) setOpen(false, true);
+      if (drawer.open && (ev.key === "Escape" || ev.key === "Esc")) setOpen(false, true);
     });
     /* Swipe-to-close: a clear leftward swipe starting on the panel
        closes it; vertical scrolling inside is untouched (the gesture
@@ -105,13 +116,18 @@
     }, { passive: true });
     panel.addEventListener("touchend", function (ev) {
       var t = ev.changedTouches && ev.changedTouches[0];
-      if (!open || !t || touchX == null) return;
+      if (!drawer.open || !t || touchX == null) return;
       var dx = t.clientX - touchX, dy = t.clientY - touchY;
       touchX = touchY = null;
       if (dx < -64 && Math.abs(dx) > Math.abs(dy) * 1.6) setOpen(false, true);
     }, { passive: true });
     setOpen(false, false);
-  })();
+  }
+  sxWireLeftDrawer("gwDrawerHandle", "gwDrawerPanel", "gwDrawerBackdrop",
+    "gwDrawerClose", "GibberWear listener — live scene");
+  sxWireLeftDrawer("gwGuideDrawerHandle", "gwGuideDrawerPanel",
+    "gwGuideDrawerBackdrop", "gwGuideDrawerClose",
+    "play-by-play and scene guide");
   var gwPromptEntryId = null;
   function fmtCT(ts) {
     try { return new Date(ts).toLocaleString("en-US", { timeZone: "America/Chicago", month: "short", day: "numeric", hour: "numeric", minute: "2-digit", second: "2-digit" }) + " CT"; }

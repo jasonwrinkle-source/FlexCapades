@@ -129,7 +129,11 @@
 </div>
 </section>
 </div>
-<details class="sentinel-disclosure" data-sentinel-hide="dom-panel"><summary>Play-by-play</summary>
+<div class="gw-drawer-wrap guide-drawer-wrap">
+<button type="button" class="gw-drawer-handle guide-drawer-handle" id="gwGuideDrawerHandle" aria-expanded="false" aria-controls="gwGuideDrawerPanel" aria-label="Open play-by-play and scene guide" title="Play-by-play and scene guide" data-ui-tooltip="Play-by-play and scene guide"><span>Guide</span></button>
+<div class="gw-drawer-backdrop" id="gwGuideDrawerBackdrop" hidden></div>
+<section aria-labelledby="gwGuideDrawerTitle" class="safety-card gw-drawer guide-drawer" id="gwGuideDrawerPanel" aria-hidden="true" inert>
+<div class="gw-drawer-head"><h3 id="gwGuideDrawerTitle">Play-by-play &amp; scene guide</h3><button type="button" class="gw-drawer-close" id="gwGuideDrawerClose" aria-label="Close play-by-play and scene guide" title="Close the play-by-play and scene guide drawer." data-ui-tooltip="Close the guide drawer.">×</button></div>
 <section aria-labelledby="gwDomPanelTitle" class="safety-card gw-dom-panel" hidden="" id="gwDomPanel">
 <h3 id="gwDomPanelTitle">Play-by-play</h3>
 <div class="gw-dom-grid">
@@ -157,10 +161,8 @@
 </div>
 </div>
 </section>
-</details>
-<details class="sentinel-disclosure" data-sentinel-hide="scene-guide"><summary title="Scene guide: paste a timed guide to queue it." data-ui-tooltip="Queue a timed guide.">Scene guide</summary>
 <section aria-labelledby="gwGuideTitle" class="safety-card gw-guide-card">
-<h3 class="sr-only" id="gwGuideTitle">Scene guide</h3>
+<h3 id="gwGuideTitle">Scene guide</h3>
 <div class="safety-row">
 <button class="action-btn primary" id="gwGuideClipboardBtn" type="button" title="Enter the scene guide from your clipboard into the box below, then Queue scene guide." data-ui-tooltip="Enter from clipboard, then queue.">Enter from clipboard</button>
 <!-- Review revised guide commented out (Jason, 2026-12-18): nobody does mid-session AI revised-guide review; code kept dormant. Reorder topics in Scene Setter; plain guide queues from clipboard/box. <button class="action-btn" id="gwImportStewardBtn" type="button" title="Review a revised guide: paste an AI reply, see what changed against the current guide, then hot-swap it (timer and journal kept) or replace it. Queue scene guide below skips review and queues a plain timed guide directly." data-ui-tooltip="Review what changed before a revised guide replaces the current one.">Review revised guide…</button> -->
@@ -175,7 +177,8 @@
 <p class="safety-status" id="gwGuideStatus" role="status">No scene guide queued.</p>
 <div class="gw-guide-steps" hidden="" id="gwGuideSteps"></div>
 </section>
-</details>
+</section>
+</div>
 <section aria-labelledby="stewardRoomTitle" class="safety-card" id="stewardRoom">
 <h3 id="stewardRoomTitle" title="Facilitation and response form for a timed plan. The response form appears when a plan is made in Scene Setter or queued here." data-ui-tooltip="Response form appears with a timed Setter/Sentinel plan.">Room — facilitation &amp; response form</h3>
 <p id="stewardRoomDisclosure"></p>

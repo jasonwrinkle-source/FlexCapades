@@ -473,25 +473,37 @@ body.sx-room-guest-focus #sxSentinelRoom{grid-column:1/-1}
 .gw-drawer-close{flex:0 0 auto;width:36px;height:36px;min-height:36px;padding:0;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--ink);font-size:20px;line-height:1;cursor:pointer}
 .gw-drawer-close:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){#safetyDialog .gw-drawer{transition:none}}
+/* Play-by-play + scene guide combined drawer (Jason, 2026-12-19):
+   one panel, both contents as sections, own tab next to (below)
+   the GibberWear tab on the left edge. Same off-canvas pattern. */
+.guide-drawer-handle{top:calc(46% + 148px);min-height:104px}
+#safetyDialog .guide-drawer{width:min(520px,94vw);display:grid;gap:8px}
+#safetyDialog .guide-drawer .safety-card{grid-column:auto;margin:0}
+#safetyDialog .guide-drawer .gw-dom-grid{grid-template-columns:1fr}
+@media (prefers-reduced-motion:reduce){#safetyDialog .guide-drawer{transition:none}}
 
 /* One scan-to-join QR, top-right of the Sentinel room heading
-   (Jason, 2026-12-19). The slot is fixed-size and reserved before
-   the QR image resolves, so the widget below never shifts when
-   rating starts; tap the QR to enlarge it for scanning. */
+   (Jason, 2026-12-19: at least four times as large — there is a
+   whole bunch of blank space it could expand into). Sized to fill
+   the blank width beside the heading: desktop up to 440px (the
+   room card is the wide right pane; the heading keeps the
+   other half and stays legible), mobile portrait up to 52% of the
+   card. The slot is reserved at that size before the QR image
+   resolves, so the widget below never shifts when rating starts;
+   tap the QR to enlarge it near viewport size for scanning. */
 #sxSentinelRoom .sx-room-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
 #sxSentinelRoom .sx-room-head>h3{flex:1 1 auto;min-width:0;margin:0}
-#sxSentinelRoom [data-room-join-qr-top]{flex:0 0 auto;width:92px;text-align:center}
+#sxSentinelRoom [data-room-join-qr-top]{flex:0 0 auto;width:min(440px,48%);text-align:center}
 #sxSentinelRoom [data-room-join-qr-top][hidden]{display:none}
-#sxSentinelRoom .sx-room-qr-label{display:block;margin:0 0 3px;font-size:11px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
-#sxSentinelRoom .sx-room-qr-btn{display:block;width:92px;height:92px;padding:0;border:1px solid var(--line);border-radius:8px;background:#fff;cursor:pointer;overflow:hidden}
+#sxSentinelRoom .sx-room-qr-label{display:block;margin:0 0 4px;font-size:13px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+#sxSentinelRoom .sx-room-qr-btn{display:block;width:100%;aspect-ratio:1/1;padding:0;border:1px solid var(--line);border-radius:10px;background:#fff;cursor:pointer;overflow:hidden}
 #sxSentinelRoom .sx-room-qr-btn img{display:block;width:100%;height:100%}
 #sxSentinelRoom .sx-room-qr-btn:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
 #sxSentinelRoom [data-room-join-qr-top].is-enlarged{position:fixed;inset:0;z-index:950;width:auto;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;background:rgba(4,8,8,.72)}
-#sxSentinelRoom [data-room-join-qr-top].is-enlarged .sx-room-qr-label{color:#fff;font-size:14px}
-#sxSentinelRoom [data-room-join-qr-top].is-enlarged .sx-room-qr-btn{width:min(300px,84vw);height:min(300px,84vw)}
+#sxSentinelRoom [data-room-join-qr-top].is-enlarged .sx-room-qr-label{color:#fff;font-size:16px}
+#sxSentinelRoom [data-room-join-qr-top].is-enlarged .sx-room-qr-btn{width:min(760px,92vw,86vh)}
 body.sx-room-guest-focus #sxSentinelRoom .sx-room-head{display:none}
 body.sx-room-guest-focus #sxSentinelRoom.sx-room-can-control .sx-room-head{display:flex}
 @media(max-width:620px){
-  #sxSentinelRoom [data-room-join-qr-top]{width:76px}
-  #sxSentinelRoom .sx-room-qr-btn{width:76px;height:76px}
+  #sxSentinelRoom [data-room-join-qr-top]{width:min(200px,52%)}
 }

@@ -34,7 +34,7 @@ test('desktop poles percent-positioned, interview prominent, gw drawer',()=>{
  assert.match(gwCss,/\.gw-drawer\{[^}]*position:fixed[^}]*transform:translateX\(-105%\)/);
  assert.match(gwCss,/\.gw-drawer\.is-open\{transform:translateX\(0\)/);
  assert.match(gwCss,/\.gw-drawer-wrap\{display:contents\}/); // no layout space closed
- assert.match(read('app/js/scene-sentinel/02-watch-link.js'),/gwDrawerWire/);
+ assert.match(read('app/js/scene-sentinel/02-watch-link.js'),/sxWireLeftDrawer/);
  assert.match(read('app/js/modules/10g-cast-builder-evaluate.js'),/data-group-copy-prompt/);
  assert.match(read('app/js/modules/10g-cast-builder-evaluate.js'),/data-view-target="safety"/);
 });
@@ -50,4 +50,26 @@ test('one paste-back, no windows, interview MCP-first',()=>{
  const iv=read('app/js/modules/05b5-interview-me.js');
  assert.match(iv,/createRoomShell\(\)[\s\S]*copyPromptForAi\(\)/);
  assert.doesNotMatch(read('app/html/03-views.html'),/interviewMeDialog/);
+});
+
+test('scan-to-join QR fills blank heading space, guide drawer combined',()=>{
+ const css=read('app/css/components/03-scene-sentinel-layout-editor.css');
+ assert.match(css,/\[data-room-join-qr-top\]\{flex:0 0 auto;width:min\(440px,48%\)/);
+ assert.match(css,/@media\(max-width:620px\)\{\s*#sxSentinelRoom \[data-room-join-qr-top\]\{width:min\(200px,52%\)\}/);
+ assert.match(css,/is-enlarged \.sx-room-qr-btn\{width:min\(760px,92vw,86vh\)\}/);
+ const views=read('app/html/03-views.html');
+ assert.match(views,/id="gwGuideDrawerHandle"[^>]*aria-expanded="false"[^>]*aria-controls="gwGuideDrawerPanel"/);
+ assert.match(views,/id="gwGuideDrawerPanel"/);
+ assert.match(views,/id="gwGuideDrawerTitle">Play-by-play &amp; scene guide</);
+ // one combined panel: both sections inside the guide drawer, no disclosures
+ const drawer=views.slice(views.indexOf('id="gwGuideDrawerPanel"'),views.indexOf('id="stewardRoom"'));
+ assert.match(drawer,/id="gwDomPanel"/);assert.match(drawer,/id="gwGuideInput"/);
+ assert.match(drawer,/id="gwPlayBtn"/);assert.match(drawer,/id="gwGuideQueueBtn"/);
+ assert.doesNotMatch(views,/data-sentinel-hide="dom-panel"/);
+ assert.doesNotMatch(views,/data-sentinel-hide="scene-guide"/);
+ assert.match(css,/\.guide-drawer-handle\{top:calc\(46% \+ 148px\)/);
+ const js=read('app/js/scene-sentinel/02-watch-link.js');
+ assert.match(js,/sxWireLeftDrawer\("gwDrawerHandle"/);
+ assert.match(js,/sxWireLeftDrawer\("gwGuideDrawerHandle"/);
+ assert.match(js,/other\.setOpen\(false, false\)/); // opening one closes the other
 });
