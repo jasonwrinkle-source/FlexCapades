@@ -41,7 +41,7 @@ test("no Compare settings name collision; intros are truthful", () => {
     "overstated source-material intro gone");
   assert.ok(setter.includes("instead of this phase grouping"));
   assert.ok(setter.includes(
-    "copy/download session plan prompt carries the steelman instruction"));
+    "carried in the copy/download session plan prompt"));
 });
 
 test("one shared Compare settings block; dead builder removed", () => {
@@ -84,4 +84,34 @@ test("help covers Documents and the three blocks", () => {
   const html = read("app/html/03-views.html");
   assert.strictEqual(
     (html.match(/data-help="view-setter-documents"/g) || []).length, 2);
+});
+
+test("session plan prompt carries stamp + ground rules (Jason 2026-12-20)", () => {
+  const setter = read("app/js/modules/05d-scene-setter.js");
+  // the moderation composer is the one prompt copy/download/generate read
+  const i = setter.indexOf("function sxComposeSetterModeration");
+  const body = setter.slice(i, setter.indexOf("function sxStoreDiscussionAgreement", i));
+  assert.ok(body.includes("sxWriterStamp(ids)"), "stamp in session plan prompt");
+  assert.ok(body.includes("sxGroundRulesBlock(mod)"),
+    "shared ground-rules block, not a fork");
+  assert.ok(!body.includes("DISCUSSION DATA") && !body.includes("warmup"),
+    "idea pool stays out of the session plan prompt");
+  // copy + download + generate all read playGuidePromptText (no divergence)
+  const dialog = read("app/js/modules/06d1-export-dialog.js");
+  assert.ok((dialog.match(/playGuidePromptText\(\)/g) || []).length >= 2,
+    "copy and download read the same prompt");
+  const byok = read("app/js/modules/10e-setter-ai-byok.js");
+  assert.ok(byok.includes("sxPlayGuidePromptText()"),
+    "generate reads the same prompt");
+  // conversation-guide prompt injects the block once, separately
+  const j = setter.indexOf("function negotiationDiscussionPlanPromptText");
+  const guide = setter.slice(j, setter.indexOf("window.SX.sxNegotiationDiscussionPlanPromptText", j));
+  assert.strictEqual((guide.match(/sxGroundRulesBlock\(/g) || []).length, 1,
+    "no double injection in conversation-guide prompt");
+  // intros/help now say so truthfully
+  assert.ok(read("app/html/03-views.html").includes(
+    "session plan prompt carries the stamp, the ground rules"));
+  const comp = read("app/companion.html");
+  assert.ok(comp.includes("carried in the copy/download session plan prompt"));
+  assert.ok(!comp.includes("instead of this block"));
 });
