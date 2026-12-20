@@ -68,7 +68,7 @@ topics.set('synthetic',{summaryOnly:true});
 assert.equal(meta('synthetic',[]),null);
 assert.equal(meta('xvo0018',[]),null);
 assert(meta('xvo0012',[]));
-const r=js('10h-sentinel-room');
+const r=js('10h3-sentinel-receipt')+js('10h-sentinel-room'); // seam 4: own export receipt moved out
 const receipt={};
 vm.runInNewContext(r.slice(r.indexOf('function receiptNum('),r.indexOf('function roomTopicList(')),receipt);
 const opts={skin:'flexcapades',topics:[{id:'xfl0026',rating:50},{id:'xfl0029'}],config:{order:['a','b']}};

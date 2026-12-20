@@ -1,5 +1,6 @@
 const assert=require('assert'),fs=require('fs'),path=require('path'),r=path.join(__dirname,'..');
-const room=fs.readFileSync(path.join(r,'app/js/modules/10h-sentinel-room.js'),'utf8');
+const room=fs.readFileSync(path.join(r,'app/js/modules/10h-sentinel-room.js'),'utf8')
+  +fs.readFileSync(path.join(r,'app/js/modules/10h3-sentinel-receipt.js'),'utf8'); // seam 4: own export receipt moved out
 const cast=fs.readFileSync(path.join(r,'app/js/modules/10g-cast-builder-evaluate.js'),'utf8');
 const html=fs.readFileSync(path.join(r,'app/html/03-views.html'),'utf8');
 // copy prompt: clipboard write started inside click with promise text

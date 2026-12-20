@@ -84,6 +84,7 @@ test("browser question and targeted answer use only the sealed phone relay, with
     const src=require("node:fs").readFileSync("app/js/modules/10h0-sentinel-helpers.js","utf8")+
         require("node:fs").readFileSync("app/js/modules/10h1-sentinel-door.js","utf8")+
         require("node:fs").readFileSync("app/js/modules/10h2-sentinel-agenda.js","utf8")+
+        require("node:fs").readFileSync("app/js/modules/10h3-sentinel-receipt.js","utf8")+
         require("node:fs").readFileSync("app/js/modules/10h-sentinel-room.js","utf8")
             .replace("module.exports = api;","module.exports = {api,sendWhisper,whisperHtml};");
     const envelopes=[];
