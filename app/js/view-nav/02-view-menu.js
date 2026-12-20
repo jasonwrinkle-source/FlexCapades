@@ -369,6 +369,42 @@ window.SX.sxInit(function () {
   window.SX.sxOpenSteward = goSteward;
   window.SX.sxOpenList = goList;
 
+  /* Landing (Jason, 2026-12-20): every skin opens on Stager, not
+     the hypermap. The pure decision lives in 00-landing.js
+     (window.SX.sxLandingView): only explicit URL intent — a
+     view/topic/room deep link, the deck shell, a share-target
+     import — overrides it, and those paths keep their existing
+     handlers untouched. Boot opens Stager through the same goScout
+     the view menu uses (view only; Start/Join stay explicit taps,
+     2026-12-19), and only when no other view already claimed the
+     boot. The hypermap still paints behind Stager at boot (skin
+     apply / warm restore); deferring that paint until first map
+     entry is a separate, riskier change — see the landing report.
+     #stager / #setter are explicit view deep links (the picker
+     already links #setter; it landed on the hypermap before this):
+     honored at boot and on hashchange, like the list/map routes.
+     #sentinel keeps its existing boot handler in the labels module
+     below; #scribe stays removed (owner ruling 2026-10-27) and
+     lands on Stager like the plain app route. */
+  function landingDecision() {
+    if (typeof window.SX.sxLandingView !== "function") return "map";
+    return window.SX.sxLandingView(String(location.hash || ""), String(location.search || ""));
+  }
+  (function bootLanding() {
+    if (window.SX.SX_HEADLESS) return;
+    var view = landingDecision();
+    if (view === "stager") {
+      if (currentView() === "map") goScout();
+    } else if (view === "setter") {
+      if (currentView() === "map") goSetter();
+    }
+  })();
+  window.addEventListener("hashchange", function () {
+    var view = landingDecision();
+    if (view === "stager" && currentView() !== "scout") goScout();
+    else if (view === "setter" && currentView() !== "setter") goSetter();
+  });
+
   /* -------- View navigation dropdown (pull-down menu, not a modal) -------- */
   function menuItems() {
     return menu ? Array.prototype.slice.call(menu.querySelectorAll("[data-view-target]")) : [];
