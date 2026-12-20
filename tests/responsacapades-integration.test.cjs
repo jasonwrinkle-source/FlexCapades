@@ -20,7 +20,7 @@ assert.ok(reasons.every((r) => r.basis === "design hypothesis"), "reasons stay l
 
 // Five contexts, separate routes, every routed topic exists.
 assert.deepEqual(Object.keys(skin.contexts).sort(),
-  ["counseling", "creative", "everyday", "instruction", "research"]);
+  ["confidant", "creative", "everyday", "instruction", "research"]);
 const ids = new Set(topics.map((t) => t.id));
 for (const [ctx, list] of Object.entries(skin.contexts)) {
   assert.ok(list.length >= 30, ctx);
@@ -40,6 +40,9 @@ assert.match(skin.privacy.sharing, /excluded from shared artifacts/);
 assert.match(skin.privacy.sharing, /no confidentiality promise/);
 assert.match(skin.about, /No rating grants consent or waives safety/);
 assert.match(skin.about, /stop overrides everything/);
+assert.match(skin.about, /Confidant names the role, not a privilege/);
+assert.ok(!/counseling|therapist|clinician/i.test(JSON.stringify(skin)),
+  "no clinical label anywhere in the skin (Jason 2026-12-20 13:19)");
 
 // Catalog: normal public skin — subdomain and ?skin= boot, picker lists it.
 function catalogCtx(search, hostname) {
@@ -59,7 +62,8 @@ assert.ok(menu.innerHTML.includes("Responsacapades"), "picker-visible like every
 
 // Context-namespaced rating keys: same topic, different context, no collision.
 const key = ctx.window.SX.SX_RESPONSA_RATING_KEY;
-assert.notEqual(key("counseling", "xra0001"), key("research", "xra0001"));
+assert.notEqual(key("confidant", "xra0001"), key("research", "xra0001"));
+assert.equal(key("counseling", "xra0001"), "responsa:confidant:xra0001", "alias key canonicalizes");
 assert.equal(key("bogus", "xra0001"), null);
 
 // Brief: one context only, blanks excluded, current instruction overrides,
@@ -67,17 +71,20 @@ assert.equal(key("bogus", "xra0001"), null);
 const brief = ctx.window.SX.SX_RESPONSA_BRIEF;
 const ratings = { "responsa:counseling:xra0001": 40, "responsa:counseling:xra0002": "",
   "responsa:research:xra0001": -70 };
-assert.deepEqual(brief(ratings, "counseling", null).choices, [{ topic: "xra0001", value: 40 }]);
+assert.deepEqual(brief(ratings, "confidant", null).choices, [{ topic: "xra0001", value: 40 }],
+  "pre-rename stored keys migrate on read");
+assert.deepEqual(brief({ ...ratings, "responsa:confidant:xra0001": 55 }, "counseling", null).choices,
+  [{ topic: "xra0001", value: 55 }], "canonical key wins over legacy alias key");
 assert.equal(brief(ratings, "research", "be brief").override, "be brief");
-assert.deepEqual(brief(ratings, "counseling", "stop"), { stopped: true, context: "counseling", choices: [] });
-assert.deepEqual(brief(ratings, "counseling", " STOP ").choices, []);
+assert.deepEqual(brief(ratings, "counseling", "stop"), { stopped: true, context: "confidant", choices: [] });
+assert.deepEqual(brief(ratings, "confidant", " STOP ").choices, []);
 
 // Context state: blank until chosen; writes without a context refused;
 // same topic in two contexts stored separately, never overwriting.
 const SX = ctx.window.SX;
-assert.equal(SX.SX_RESPONSA_GET_CONTEXT(), "counseling", "?context= selects the context");
+assert.equal(SX.SX_RESPONSA_GET_CONTEXT(), "confidant", "pre-rename ?context=counseling aliases to confidant");
 SX.SX_ACTIVE_SKIN = "responsacapades";
-assert.equal(SX.SX_RESPONSA_STORAGE_KEY("xra0001"), "responsa:counseling:xra0001");
+assert.equal(SX.SX_RESPONSA_STORAGE_KEY("xra0001"), "responsa:confidant:xra0001");
 SX.SX_RESPONSA_SET_CONTEXT("research");
 assert.equal(SX.SX_RESPONSA_STORAGE_KEY("xra0001"), "responsa:research:xra0001");
 SX.SX_RESPONSA_SET_CONTEXT("bogus");
@@ -89,12 +96,13 @@ assert.equal(SX.SX_RESPONSA_STORAGE_KEY("xra0001"), "xra0001", "other skins keep
 // Shared-artifact protection: strip removes responsa answers from a
 // share record; clear-context deletes one context only.
 const record = { skin: "responsacapades",
-  ratings: { "responsa:counseling:xra0001": 40, xra0002: -10, t0001: 5 },
+  ratings: { "responsa:confidant:xra0001": 40, xra0002: -10, t0001: 5 },
   notes: { "responsa:research:xra0003": ["private"], t0001: ["keep"] } };
 assert.equal(SX.SX_STRIP_RESPONSA(record), 3);
 assert.deepEqual(record.ratings, { t0001: 5 });
-const bag = { "responsa:counseling:xra0001": 1, "responsa:research:xra0001": 2 };
-assert.equal(SX.SX_RESPONSA_CLEAR_CONTEXT(bag, "counseling"), 1);
+const bag = { "responsa:counseling:xra0001": 1, "responsa:confidant:xra0002": 3,
+  "responsa:research:xra0001": 2 };
+assert.equal(SX.SX_RESPONSA_CLEAR_CONTEXT(bag, "confidant"), 2, "clear removes legacy + canonical keys");
 assert.deepEqual(bag, { "responsa:research:xra0001": 2 });
 
 console.log("PASS: Responsacapades normal-skin integration (65/130/295, contexts separate, stop/override, picker-visible)");

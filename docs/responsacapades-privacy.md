@@ -3,7 +3,7 @@
 Status: **normal public skin, extra protections, no hoops.** Accepted as a
 proposal 2026-12-20, host integration built the same day. Jason ruled
 13:06–13:08 CST: do not hide the map or gate use (the pilot is Jason
-actually using it), but do not chunk protections either — a counseling-type
+actually using it), but do not chunk protections either — a confidant-type
 AI-molder may need extra protection that fits. Merge waits for YoBiche
 validation (check 2026-12-22); no deploy/package without Jason's word.
 
@@ -17,7 +17,7 @@ validation (check 2026-12-22); no deploy/package without Jason's word.
   returns no choices.
 - **Contexts separate in storage:** five contexts reuse topic IDs, so
   ratings store under `responsa:<context>:<topic>` at every write funnel;
-  a counseling choice never overwrites/leaks into research. Context starts
+  a confidant choice never overwrites/leaks into research. Context starts
   blank; a write with no context chosen is refused (blank stays blank).
   Choose via `?context=` or `SX_RESPONSA_SET_CONTEXT`.
 - **Shared artifacts exclude real answers by default:** share-mode
@@ -47,7 +47,7 @@ validation (check 2026-12-22); no deploy/package without Jason's word.
 ## Flagged, not built (would require hoops)
 
 - Per-context sharing opt-in UI (e.g. "share research but never
-  counseling"): current default excludes all contexts from shared
+  confidant"): current default excludes all contexts from shared
   artifacts; a granular toggle is a UI decision for Jason.
 - Context-picker UI chrome: context selection is `?context=`/API today;
   a visible context switcher would help Jason's own use and is a design
@@ -63,3 +63,13 @@ validation (check 2026-12-22); no deploy/package without Jason's word.
 2. capades-skins mirror merged (skin-sync pairing).
 3. responsa.capades.io hosting verified with the deploy package Jason
    orders.
+
+## Rename note (Jason 2026-12-20 13:19 CST)
+
+The supportive context is labelled **Confidant**, not counseling:
+confidant names the role in the conversation, not a clinical service
+and not a legal privilege. Honest retention copy is unchanged — no
+confidentiality promise beyond what the app does. Pre-rename
+`?context=counseling` links and `responsa:counseling:*` stored keys
+are aliased to confidant and read as confidant (canonical keys win),
+so no stored rating is lost to the rename.

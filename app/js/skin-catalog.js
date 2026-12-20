@@ -71,28 +71,44 @@
   // Responsacapades (accepted 2026-12-20; normal public skin per
   // Jason 13:06 CST — no pilot gate/hiding): five
   // contexts reuse the same topic IDs, so ratings MUST be namespaced by
-  // context or a counseling choice would overwrite a research choice.
-  var RESPONSA_CONTEXTS = ["counseling", "research", "instruction", "creative", "everyday"];
+  // context or a confidant choice would overwrite a research choice.
+  // "Confidant" (Jason 2026-12-20 13:19 CST) names the role, not a
+  // clinical service or a privilege; honest retention copy stays.
+  // "counseling" was the pre-rename label: kept as an alias so old
+  // links and stored keys keep working, migrated on read.
+  var RESPONSA_CONTEXTS = ["confidant", "research", "instruction", "creative", "everyday"];
+  var RESPONSA_CONTEXT_ALIASES = { counseling: "confidant" };
+  function responsaNormalizeContext(context) {
+    var c = RESPONSA_CONTEXT_ALIASES[context] || context;
+    return RESPONSA_CONTEXTS.indexOf(c) >= 0 ? c : null;
+  }
   function responsaRatingKey(context, topicId) {
-    if (RESPONSA_CONTEXTS.indexOf(context) < 0) return null;
-    return "responsa:" + context + ":" + String(topicId || "");
+    var c = responsaNormalizeContext(context);
+    if (!c) return null;
+    return "responsa:" + c + ":" + String(topicId || "");
   }
   // Reply brief for one context: only recorded (non-blank) choices in that
   // context. A current instruction overrides stored preference; "stop"
   // overrides everything. Positive receptivity is never standing
   // permission and no rating waives safeguards (encoded in skin privacy block).
   function responsaBrief(ratings, context, currentInstruction) {
+    var c = responsaNormalizeContext(context) || context;
     if (typeof currentInstruction === "string" && currentInstruction.trim().toLowerCase() === "stop") {
-      return { stopped: true, context: context, choices: [] };
+      return { stopped: true, context: c, choices: [] };
     }
-    var prefix = "responsa:" + context + ":";
-    var choices = [];
+    // Canonical keys win; pre-rename alias keys (responsa:counseling:*)
+    // are read as confidant so stored ratings survive the rename.
+    var byTopic = {};
     Object.keys(ratings || {}).sort().forEach(function (k) {
-      if (k.indexOf(prefix) === 0 && ratings[k] !== null && ratings[k] !== undefined && ratings[k] !== "") {
-        choices.push({ topic: k.slice(prefix.length), value: ratings[k] });
-      }
+      var m = /^responsa:([^:]+):(.+)$/.exec(k);
+      if (!m || responsaNormalizeContext(m[1]) !== c) return;
+      if (ratings[k] === null || ratings[k] === undefined || ratings[k] === "") return;
+      if (m[1] === c || !(m[2] in byTopic)) byTopic[m[2]] = ratings[k];
     });
-    return { stopped: false, context: context, override: currentInstruction || null, choices: choices };
+    var choices = Object.keys(byTopic).sort().map(function (t) {
+      return { topic: t, value: byTopic[t] };
+    });
+    return { stopped: false, context: c, override: currentInstruction || null, choices: choices };
   }
 
   // Current Responsacapades context: blank (null) until explicitly
@@ -103,12 +119,12 @@
   try {
     if (typeof location !== "undefined") {
       var ctxParam = new URLSearchParams(location.search || "").get("context");
-      if (RESPONSA_CONTEXTS.indexOf(ctxParam) >= 0) responsaContext = ctxParam;
+      responsaContext = responsaNormalizeContext(ctxParam);
     }
   } catch (_) { responsaContext = null; }
   function responsaGetContext() { return responsaContext; }
   function responsaSetContext(context) {
-    responsaContext = RESPONSA_CONTEXTS.indexOf(context) >= 0 ? context : null;
+    responsaContext = responsaNormalizeContext(context);
     return responsaContext;
   }
   // Storage key for a topic on the active skin: namespaced for
@@ -119,7 +135,7 @@
     if (active !== "responsacapades") return topicId;
     return responsaRatingKey(responsaContext, topicId);
   }
-  // Extra protection for a counseling-type map (Jason 2026-12-20
+  // Extra protection for a confidant-type map (Jason 2026-12-20
   // 13:08): real answers are excluded from shared artifacts by
   // default. Strip Responsacapades keys from a profile-shaped record
   // in place (share-mode serializer / compact QR call this; local
@@ -145,10 +161,12 @@
   // Deletion that actually deletes: clear one context's answers from a
   // ratings bag (other contexts untouched).
   function responsaClearContext(ratings, context) {
-    if (!ratings || RESPONSA_CONTEXTS.indexOf(context) < 0) return 0;
-    var prefix = "responsa:" + context + ":", removed = 0;
+    var c = responsaNormalizeContext(context);
+    if (!ratings || !c) return 0;
+    var removed = 0;
     Object.keys(ratings).forEach(function (k) {
-      if (k.indexOf(prefix) === 0) { delete ratings[k]; removed++; }
+      var m = /^responsa:([^:]+):/.exec(k);
+      if (m && responsaNormalizeContext(m[1]) === c) { delete ratings[k]; removed++; }
     });
     return removed;
   }

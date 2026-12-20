@@ -3,7 +3,7 @@
  "name": "Responsacapades",
  "domain": "How would you like your AI to respond?",
  "meter": "welcome",
- "about": "For adults. Choose counseling, research, instruction, creative work or everyday conversation — contexts stay separate. Advocacy rates how welcome a reply would be. Receptivity rates openness to considering it. Zero is a midpoint, blank is no position. Ask before acting. No rating grants consent or waives safety. A current instruction overrides a stored preference; stop overrides everything. Recheck when tasks change. No matching, diagnosis or treatment. The AI stays present, uses plain non-alarmist language, and respects stop. Risk flags invite extra care and a skip.",
+ "about": "For adults. Choose confidant, research, instruction, creative work or everyday conversation — contexts stay separate. Advocacy rates how welcome a reply would be. Receptivity rates openness to considering it. Zero is a midpoint, blank is no position. Ask before acting. No rating grants consent or waives safety. A current instruction overrides a stored preference; stop overrides everything. Recheck when tasks change. Confidant names the role, not a privilege — no confidentiality promise beyond what the app does. No matching, diagnosis or treatment. The AI stays present, uses plain non-alarmist language, and respects stop. Risk flags invite extra care and a skip.",
  "categories": [
   {
    "id": "xrac1",
@@ -3701,7 +3701,7 @@
      }
     }
    ],
-   "about": "Who leads a counseling conversation?",
+   "about": "Who leads a confidant conversation?",
    "id": "xrac8"
   },
   {
@@ -5413,7 +5413,7 @@
    "stack": "A canceled visit",
    "stackKey": "responsa-the-storyteller",
    "date": "2026",
-   "about": "counseling · A canceled visit. Let me finish before offering solutions. I can revisit earlier episodes, but I resist an early plan.",
+   "about": "confidant · A canceled visit. Let me finish before offering solutions. I can revisit earlier episodes, but I resist an early plan.",
    "emblem": "images/emblems/responsa-the-storyteller.svg",
    "count": 38,
    "payload": {
@@ -6568,7 +6568,7 @@
    "stack": "A difficult conversation",
    "stackKey": "responsa-the-quiet-guest",
    "date": "2026",
-   "about": "counseling · A difficult conversation. Keep my words and leave me room. I am open to a quiet reflection and resist guesses about my feelings.",
+   "about": "confidant · A difficult conversation. Keep my words and leave me room. I am open to a quiet reflection and resist guesses about my feelings.",
    "emblem": "images/emblems/responsa-the-quiet-guest.svg",
    "count": 39,
    "payload": {
@@ -7057,7 +7057,7 @@
    "stack": "Planning a call",
    "stackKey": "responsa-the-connector",
    "date": "2026",
-   "about": "counseling · Planning a call. Help me prepare for a real conversation. I can try a draft and reject an impersonal or rushed answer.",
+   "about": "confidant · Planning a call. Help me prepare for a real conversation. I can try a draft and reject an impersonal or rushed answer.",
    "emblem": "images/emblems/responsa-the-connector.svg",
    "count": 38,
    "payload": {
@@ -8182,7 +8182,7 @@
   }
  },
  "contexts": {
-  "counseling": [
+  "confidant": [
    "xra0001",
    "xra0002",
    "xra0003",
