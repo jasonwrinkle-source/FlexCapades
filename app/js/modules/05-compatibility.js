@@ -907,6 +907,39 @@
         function currentScribePrompt() {
             return String(e.byId("scenePromptText")?.value || scribePromptCache || "");
         }
+        // Mode-aware background brief (Jason, 2026-12-20): appended at
+        // copy/download time as its own headed section; the prompt
+        // textarea and session framing chips stay untouched.
+        function responsaScribePrompt() {
+            var text = currentScribePrompt();
+            if (!text || !window.SX) return text;
+            if (typeof window.SX.SX_RESPONSA_APPEND_BRIEF === "function")
+                text = window.SX.SX_RESPONSA_APPEND_BRIEF(text, "scribe", {});
+            // Roster brief: cast profiles are local here, so shared
+            // ground / facilitation tensions can be derived without
+            // anything leaving the device. Veiled topics excluded.
+            var castIds = (scribeCastIds.length ? scribeCastIds : [scribeLeadId])
+                .filter(function (id) { return vt[id]; });
+            if (castIds.length >= 2 &&
+                typeof window.SX.SX_RESPONSA_APPEND_ROSTER_BRIEF === "function") {
+                text = window.SX.SX_RESPONSA_APPEND_ROSTER_BRIEF(text,
+                    castIds.map(function (id) {
+                        return { name: wt[id] || id, ratings: vt[id] };
+                    }), "scribe", { veilCheck: function (idx, topicId) {
+                        var pid = castIds[idx];
+                        return !(typeof sxIsVeilEnabled === "function" &&
+                            sxIsVeilEnabled(pid)) ||
+                            (typeof sxTopicPassesVeil === "function" &&
+                                sxTopicPassesVeil(topicId, pid));
+                    } });
+            }
+            return text;
+        }
+        (function () {
+            var chip = document.querySelector('[data-responsa-mode-chip="scribe"]');
+            if (chip && window.SX && typeof window.SX.SX_RESPONSA_RENDER_MODE_CHIP === "function")
+                window.SX.SX_RESPONSA_RENDER_MODE_CHIP(chip, "scribe", {});
+        })();
         // Filename slug shared by the Scribe and Setter
         // downloads (refactor F3).
         function sxFilenameSlug(text, fallback) {
@@ -1004,7 +1037,7 @@
                 else if (window.SX && window.SX.sxLoadScribe) await window.SX.sxLoadScribe().then(runMapTalk).catch(function () { if (e.byId("sceneAvailability")) e.byId("sceneAvailability").textContent = "Scribe could not load. Close and reopen Scribe to try again."; });
                 else await runMapTalk();
                 if (ev && ev.isTrusted && currentScribePrompt() && window.SX.sxAutoCopyPrompt) {
-                    await window.SX.sxAutoCopyPrompt(currentScribePrompt(), { label: "Prompt", statusEl: e.byId("sceneDownloadStatus"), disclosure: e.byId("scribeManualPath"), textarea: e.byId("scenePromptText"), copyBtn: e.byId("copyScenePrompt") });
+                    await window.SX.sxAutoCopyPrompt(responsaScribePrompt(), { label: "Prompt", statusEl: e.byId("sceneDownloadStatus"), disclosure: e.byId("scribeManualPath"), textarea: e.byId("scenePromptText"), copyBtn: e.byId("copyScenePrompt") });
                 }
                 return;
             }
@@ -1088,7 +1121,7 @@
                     const np = e.byId("novelAiPrompt");
                     if (np && np.value) await window.SX.sxAutoCopyPrompt(np.value, { label: "NovelAI prompt", statusEl: e.byId("novelAiCopyStatus"), textarea: np });
                 } else if (currentScribePrompt()) {
-                    await window.SX.sxAutoCopyPrompt(currentScribePrompt(), { label: "Prompt", statusEl: e.byId("sceneDownloadStatus"), disclosure: e.byId("scribeManualPath"), textarea: e.byId("scenePromptText"), copyBtn: e.byId("copyScenePrompt") });
+                    await window.SX.sxAutoCopyPrompt(responsaScribePrompt(), { label: "Prompt", statusEl: e.byId("sceneDownloadStatus"), disclosure: e.byId("scribeManualPath"), textarea: e.byId("scenePromptText"), copyBtn: e.byId("copyScenePrompt") });
                 }
             }
             } catch (err) {
@@ -1159,7 +1192,7 @@
             sxStoreSceneGuide(ids), isNegotiationLength ? e.byId("negotiationGuideStatus") && (e.byId("negotiationGuideStatus").textContent = sxSetterIsModeration() ? "Discussion agreement length saved." : "Negotiation guide length saved.") : e.byId("negotiationCopyStatus") && (e.byId("negotiationCopyStatus").textContent = sxSetterIsModeration() ? "Scene guide settings saved." : "Scene guide settings saved.");
         }), 
         e.byId("copyScenePrompt") && e.byId("copyScenePrompt").addEventListener("click", async function() {
-            const n = e.byId("scenePromptText"), i = e.byId("sceneDownloadStatus"), a = e.byId("copyScenePrompt"), r = currentScribePrompt();
+            const n = e.byId("scenePromptText"), i = e.byId("sceneDownloadStatus"), a = e.byId("copyScenePrompt"), r = responsaScribePrompt();
             if (!r) return void (i.textContent = "Generate a prompt first.");
             const o = await sxCopyText(r, i, "Prompt copied.", "Could not copy automatically. Select the text and copy it manually.", null, {
                 ta: n
@@ -1168,7 +1201,7 @@
                 a.textContent = "Copy prompt";
             }, 1600);
         }), e.byId("downloadScenePrompt") && e.byId("downloadScenePrompt").addEventListener("click", function() {
-            const n = e.byId("scenePromptText"), i = e.byId("sceneDownloadStatus"), a = currentScribePrompt();
+            const n = e.byId("scenePromptText"), i = e.byId("sceneDownloadStatus"), a = responsaScribePrompt();
             if (!a) return void (i.textContent = "Generate a prompt first.");
             const r = sxFilenameSlug((scribeCastIds.length ? scribeCastIds : [ scribeLeadId ]).filter(e => vt[e]).map(e => wt[e]).join("-"), "profile"), o = sxScribeIsDiscussion() ? "discussion-prompt" : "porn" === scribeMode ? "story-prompt" : "story-guide-prompt", skinPrefix = window.SX.SX_ACTIVE_SKIN ? window.SX.SX_ACTIVE_SKIN.charAt(0).toUpperCase() + window.SX.SX_ACTIVE_SKIN.slice(1) : "Sexcapades", s = new Blob([ a + "\n" ], {
                 type: "text/plain;charset=utf-8"

@@ -105,4 +105,110 @@ const bag = { "responsa:counseling:xra0001": 1, "responsa:confidant:xra0002": 3,
 assert.equal(SX.SX_RESPONSA_CLEAR_CONTEXT(bag, "confidant"), 2, "clear removes legacy + canonical keys");
 assert.deepEqual(bag, { "responsa:research:xra0001": 2 });
 
-console.log("PASS: Responsacapades normal-skin integration (65/130/295, contexts separate, stop/override, picker-visible)");
+
+// Mode-aware background brief (Jason, 2026-12-20 13:41 CST): modes
+// never blended; chip beside Copy prompt in Stager/Setter/Scribe.
+function modeCtx() {
+  const store = {};
+  const c = { window: {}, location: { hostname: "quest.capades.io", search: "" },
+    document: undefined, URLSearchParams, console,
+    SexcapadesRuntime: { Storage: { local: {
+      get: (k) => (k in store ? store[k] : null),
+      set: (k, v) => { store[k] = String(v); },
+      remove: (k) => { delete store[k]; } } } } };
+  c.window = c; vm.createContext(c);
+  vm.runInContext(fs.readFileSync("app/js/skin-catalog.js", "utf8"), c);
+  return c.window.SX;
+}
+const M = modeCtx();
+// Suggestion mapping: research discussion, Scribe creative, solo everyday.
+assert.equal(M.SX_RESPONSA_SUGGEST_MODE({ surface: "setter", skin: "poliscapades" }), "research");
+assert.equal(M.SX_RESPONSA_SUGGEST_MODE({ surface: "setter", skin: "sexcapades" }), "creative");
+assert.equal(M.SX_RESPONSA_SUGGEST_MODE({ surface: "scribe", skin: "questcapades" }), "creative");
+assert.equal(M.SX_RESPONSA_SUGGEST_MODE({ surface: "stager", skin: "questcapades" }), "everyday");
+assert.equal(M.SX_RESPONSA_SUGGEST_MODE({ surface: "stager", skin: "questcapades", group: true }), "research");
+assert.equal(M.SX_RESPONSA_SUGGEST_MODE({ surface: "stager", skin: "responsacapades" }), "none",
+  "blank context on Responsa itself suggests no brief, never guessed");
+// Persisted choice per skin+surface wins over suggestion; None sticks.
+assert.equal(M.SX_RESPONSA_GET_MODE_CHOICE("scribe", { skin: "questcapades" }), "creative");
+M.SX_RESPONSA_SET_MODE_CHOICE("scribe", "none", { skin: "questcapades" });
+assert.equal(M.SX_RESPONSA_GET_MODE_CHOICE("scribe", { skin: "questcapades" }), "none");
+assert.equal(M.SX_RESPONSA_GET_MODE_CHOICE("scribe", { skin: "poliscapades" }), "creative",
+  "choice is per skin, not global");
+M.SX_RESPONSA_SET_MODE_CHOICE("stager", "confidant", { skin: "questcapades" });
+assert.equal(M.SX_RESPONSA_GET_MODE_CHOICE("stager", { skin: "questcapades", group: true }), "confidant",
+  "stored choice kept; exclusion happens at brief build, not by rewriting choice");
+
+const modeRatings = {
+  "responsa:research:xra0001": { advocacy: { line: 80 }, receptivity: { line: -40 } },
+  "responsa:research:xra0002": -50,
+  "responsa:confidant:xra0001": -90,
+  "responsa:everyday:xra0003": 0
+};
+const researchBrief = M.SX_RESPONSA_BRIEF_TEXT(modeRatings, "research", { personName: "Jason" });
+assert.match(researchBrief, /HOW TO RESPOND TO THIS PERSON \(Jason\) — Research mode/);
+assert.match(researchBrief, /First move: "Offer a starting point" is strongly welcome/);
+assert.match(researchBrief, /Time budget: "Time plan" is welcome/);
+assert.match(researchBrief, /current instruction overrides/);
+assert.match(researchBrief, /never standing permission or consent/);
+assert.ok(!researchBrief.includes("I choose\" is"), "confidant answer never blends into research brief");
+// None / blank / unrated / zero-only = no brief.
+assert.equal(M.SX_RESPONSA_BRIEF_TEXT(modeRatings, "none", {}), "");
+assert.equal(M.SX_RESPONSA_BRIEF_TEXT(modeRatings, null, {}), "");
+assert.equal(M.SX_RESPONSA_BRIEF_TEXT({}, "research", {}), "");
+assert.equal(M.SX_RESPONSA_BRIEF_TEXT(modeRatings, "everyday", {}), "", "zero is midpoint, not a choice");
+assert.equal(M.SX_RESPONSA_BRIEF_TEXT(modeRatings, "instruction", {}), "", "unrated mode stays blank");
+// Confidant exclusion: group/shared refused, solo allowed.
+assert.equal(M.SX_RESPONSA_BRIEF_TEXT(modeRatings, "confidant", { group: true }), "");
+assert.equal(M.SX_RESPONSA_BRIEF_TEXT(modeRatings, "confidant", { shared: true }), "");
+assert.match(M.SX_RESPONSA_BRIEF_TEXT(modeRatings, "confidant", {}), /Confidant mode/);
+assert.match(M.SX_RESPONSA_BRIEF_TEXT(modeRatings, "research", { group: true }),
+  /Facilitator-only/, "group brief labelled facilitator-only");
+// Append: separate headed section, framing-chip text unchanged, idempotent.
+const campfire = "Write this as an exploratory campfire conversation: curious and unhurried, nobody has to win, and interesting threads are worth following.";
+const composed = "PROMPT\n" + campfire;
+const appended = M.SX_RESPONSA_APPEND_BRIEF(composed, "scribe",
+  { skin: "poliscapades", ratings: modeRatings, mode: "research" });
+assert.ok(appended.startsWith(composed + "\n\nHOW TO RESPOND"), "brief is its own section after framing");
+assert.equal(appended.split(campfire).length - 1, 1, "framing chip text unchanged, not duplicated");
+assert.equal(M.SX_RESPONSA_APPEND_BRIEF(appended, "scribe",
+  { skin: "poliscapades", ratings: modeRatings, mode: "research" }), appended,
+  "re-append replaces, never stacks");
+assert.equal(M.SX_RESPONSA_APPEND_BRIEF(composed, "scribe",
+  { skin: "questcapades", ratings: modeRatings }), composed,
+  "stored None on that skin+surface leaves prompt untouched");
+// Surfaces wired: chip containers + append points present in sources.
+const views = fs.readFileSync("app/html/03-views.html", "utf8");
+assert.ok(views.includes('data-responsa-mode-chip="setter"'));
+assert.ok(views.includes('data-responsa-mode-chip="scribe"'));
+assert.ok(fs.readFileSync("app/js/modules/10g-cast-builder-evaluate.js", "utf8")
+  .includes('data-responsa-mode-chip="stager"'));
+assert.ok(fs.readFileSync("app/js/modules/10h-sentinel-room.js", "utf8")
+  .includes('SX_RESPONSA_APPEND_BRIEF(text, "stager"'));
+
+
+// Roster brief: shared ground + named tensions, never averaged;
+// confidant/Veiled excluded; facilitator-only.
+const cast = [
+  { name: "Ana", ratings: { "responsa:research:xra0001": 70,
+      "responsa:research:xra0008": -60, "responsa:confidant:xra0002": 90 } },
+  { name: "Ben", ratings: { "responsa:research:xra0001": 40,
+      "responsa:research:xra0008": 55, "responsa:research:xra0002": 80 } }
+];
+const roster = M.SX_RESPONSA_ROSTER_BRIEF_TEXT(cast, "research", {});
+assert.match(roster, /HOW THIS GROUP RESPONDS — Research mode/);
+assert.match(roster, /Shared ground — First move: "Offer a starting point" is welcome across Ana, Ben/);
+assert.match(roster, /Facilitation tension — Quiet: Ana welcome "Room to pause"; Ben welcome "Keep momentum"\. Name it; do not average it away\./);
+assert.match(roster, /Facilitator-only/);
+assert.ok(!roster.includes("Time budget"), "single-person topic is not roster ground; confidant excluded");
+assert.equal(M.SX_RESPONSA_ROSTER_BRIEF_TEXT(cast, "confidant", {}), "",
+  "confidant never roster");
+assert.equal(M.SX_RESPONSA_ROSTER_BRIEF_TEXT(cast, "none", {}), "");
+assert.equal(M.SX_RESPONSA_ROSTER_BRIEF_TEXT([cast[0]], "research", {}), "",
+  "one person is a per-person brief, not roster");
+const veiledRoster = M.SX_RESPONSA_ROSTER_BRIEF_TEXT(cast, "research",
+  { veilCheck: (idx, topic) => !(idx === 0 && topic === "xra0008") });
+assert.ok(!veiledRoster.includes("Facilitation tension"),
+  "Veiled topic excluded from roster derivation");
+
+console.log("PASS: Responsacapades normal-skin integration (65/130/295, contexts separate, stop/override, picker-visible, mode-aware brief)");

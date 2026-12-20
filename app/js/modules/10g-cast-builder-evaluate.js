@@ -307,6 +307,11 @@
             '<div class="safety-row"><button type="button" class="action-btn primary" data-group-create-room data-ui-tooltip="Create the room, show its QR. Plan loads automatically.">Start room</button> ' +
             '<button type="button" class="action-btn" data-group-copy-prompt data-ui-tooltip="Start room, copy prompt, paste into your LLM.">Copy prompt for AI</button> ' +
             '<button type="button" class="action-btn primary" data-group-join-qr-scan data-ui-tooltip="Scan the host QR, then choose your profile.">Join a room</button></div>' +
+            /* Reply-mode chip (Jason, 2026-12-20): person-level
+               how-to-respond brief for the copied prompt, distinct
+               from session framing chips. Group surface: Confidant
+               disabled (never rides a room). */
+            '<div data-responsa-mode-chip="stager"></div>' +
             '<details class="sentinel-disclosure" data-room-create-box><summary>Room options</summary>' +
             '<div data-group-room-options></div>' +
             '<p class="safety-hint" data-room-agenda-summary></p>' +
@@ -332,6 +337,11 @@
             '<p data-group-contributed></p>' +
             '<p data-group-status role="status"></p>';
         host.insertBefore(panel, host.firstChild);
+        if (window.SX && typeof window.SX.SX_RESPONSA_RENDER_MODE_CHIP === "function") {
+            window.SX.SX_RESPONSA_RENDER_MODE_CHIP(
+                panel.querySelector('[data-responsa-mode-chip="stager"]'),
+                "stager", { group: true, shared: true });
+        }
         try { if (window.SX.sxStats) window.SX.sxStats.renderHostSummary(); } catch (e) { window.SX.sxErrLog("host-stats", e); }
         function status(msg) {
             var el = panel.querySelector("[data-group-status]");
