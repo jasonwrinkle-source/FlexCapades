@@ -1474,6 +1474,18 @@
                             window.SX.sxLoadScribe().then(applyPurpose).catch(function (e) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("10g-cast-builder-evaluate.js:1474", e); });
                         return;
                     }
+                    var soff = ev.target.closest && ev.target.closest("[data-setter-onoff]");
+                    if (soff) {
+                        if (typeof window.SX.sxSetSetterEnabled === "function") window.SX.sxSetSetterEnabled(soff.value !== "off");
+                        else window.SX.__sxSetterChoice = soff.value;
+                        return;
+                    }
+                    var sform = ev.target.closest && ev.target.closest("[data-scribe-form-pulldown]");
+                    if (sform) {
+                        var radio = document.querySelector('input[name="scribeForm"][value="' + sform.value + '"]');
+                        if (radio) { radio.checked = true; radio.dispatchEvent(new Event("change", { bubbles: true })); }
+                        return;
+                    }
                     var sel = ev.target.closest && ev.target.closest("[data-operation-pulldown]");
                     if (!sel) return;
                     var ids = Array.prototype.map.call(
@@ -1554,17 +1566,17 @@
                 ? window.SX.sxSetterOperationFor(profiles.map(function (x) { return x.id; }))
                 : "exploration";
             var purposeOptions = anchorId === "negotiationProfiles" ? ({
-                questcapades: [["campaign","Campaign guide"],["session_zero","Session zero"]],
-                sexcapades: [["scene","Scene guide"],["negotiation","Negotiation"],["aftercare_debrief","Aftercare & debrief"],["private_reflection","Private Reflection"]],
-                forescapades: [["explore_common","Explore & find common belief"],["propagate","Propagate / Sunday school"]],
-                dancecapades: [["social","Social dance"],["performance","Performance"],["teaching","Teaching a class"]]
+                questcapades: [["off","Off"],["campaign","Campaign guide"],["session_zero","Session zero"]],
+                sexcapades: [["off","Off"],["scene","Scene guide"],["negotiation","Negotiation"],["aftercare_debrief","Aftercare & debrief"],["private_reflection","Private Reflection"]],
+                forescapades: [["off","Off"],["explore_common","Explore & find common belief"],["propagate","Propagate / Sunday school"]],
+                dancecapades: [["off","Off"],["social","Social dance"],["performance","Performance"],["teaching","Teaching a class"]]
             })[String(window.SX.SX_ACTIVE_SKIN || "sexcapades").toLowerCase()] : null;
             var curPurpose = "";
             if (purposeOptions) {
                 try { curPurpose = localStorage.getItem("sx-setter-purpose-" +
                     String(window.SX.SX_ACTIVE_SKIN || "sexcapades").toLowerCase()) || ""; } catch (_) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("10g-cast-builder-evaluate.js:1565", _); }
                 if (!purposeOptions.some(function (o) { return o[0] === curPurpose; }))
-                    curPurpose = purposeOptions[0][0];
+                    curPurpose = purposeOptions[1][0];
             }
             var sig = profiles.map(function (x) {
                 return x.id + ":" + x.name + ":" + (x.active ? 1 : 0) + (x.selected ? "s" : "") + ":" + x.about;
@@ -1587,6 +1599,21 @@
                   purposeOptions.map(function (o) {
                       return '<option value="' + o[0] + '"' +
                           (o[0] === curPurpose ? " selected" : "") + ">" + o[1] + "</option>";
+                  }).join("") + "</select>"
+                : "") +
+            (anchorId === "negotiationProfiles" && !purposeOptions
+                ? '<select class="sx-operation-pulldown sx-purpose-pulldown" data-setter-onoff aria-label="Setter on or off" title="Setter — On carries the guide and plan. Off drops them; Scribe is independent.">' +
+                  [["on","Setter on"],["off","Off"]].map(function (o) {
+                      var cur = (window.SX.__sxSetterChoice === "off") ? "off" : "on";
+                      return '<option value="' + o[0] + '"' + (o[0] === cur ? " selected" : "") + ">" + o[1] + "</option>";
+                  }).join("") + "</select>"
+                : "") +
+            (anchorId === "scribeChoiceProfiles"
+                ? '<select class="sx-operation-pulldown sx-purpose-pulldown" data-scribe-form-pulldown aria-label="Scribe form" title="Scribe — Off keeps the guide, no script. Discussion or Story writes.">' +
+                  [["off","Off"],["discussion","Discussion"],["story",(document.getElementById("scribeFormStoryText")||{}).textContent || "Story"]].map(function (o) {
+                      var checked = document.querySelector('input[name="scribeForm"]:checked');
+                      var cur = checked ? checked.value : "discussion";
+                      return '<option value="' + o[0] + '"' + (o[0] === cur ? " selected" : "") + ">" + o[1] + "</option>";
                   }).join("") + "</select>"
                 : "") +
 profiles.map(function (x, i) {

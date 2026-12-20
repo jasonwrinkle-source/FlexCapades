@@ -19,7 +19,8 @@ test("four skins carry purposes, defaults prompt-free", () => {
         "Explore & find common belief", "Propagate / Sunday school",
         "Social dance", "Performance", "Teaching a class"])
         assert.ok(SETTER.includes('label: "' + label + '"'), label);
-    assert.equal((SETTER.match(/prompt: ""/g) || []).length, 4, "one prompt-free default per skin");
+    assert.equal((SETTER.match(/prompt: ""/g) || []).length, 8, "Off plus one prompt-free default per skin");
+    assert.equal((SETTER.match(/id: "off"/g) || []).length, 4, "Off in every purpose pulldown");
 });
 
 test("non-default purposes carry distinct prompt blocks", () => {

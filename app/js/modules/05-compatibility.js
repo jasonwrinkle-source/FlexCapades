@@ -143,6 +143,7 @@
             scribeEncounterHandoff = null;
             const ta = e.byId("scribeGuideBrief");
             if (ta) { ta.value = ""; delete ta.dataset.origin; }
+            if (window.SX.sxSyncGuideBriefLabel) window.SX.sxSyncGuideBriefLabel();
             const sd = e.byId("scribeDetails");
             if (sd && sd.dataset.fromSetter && String(sd.value || "").trim() === String(sd.dataset.fromSetter || "").trim()) {
                 sd.value = "";
@@ -473,6 +474,7 @@
             }
             const ta = e.byId("scribeGuideBrief");
             ta && (ta.value = String(text), ta.dataset.origin = String(origin || ""));
+            if (window.SX.sxSyncGuideBriefLabel) window.SX.sxSyncGuideBriefLabel();
             const bd = e.byId("scribeAdvancedDetails");
             bd && (bd.open = true);
             // Carry Setter's talk-type chips and details into

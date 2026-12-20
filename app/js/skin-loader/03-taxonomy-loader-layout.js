@@ -772,6 +772,51 @@
     box.hidden = false;
   }
 
+  /* Discussion details single surface (Jason, 2026-12-20): Stager
+     owns the block; Setter/Scribe show a one-line summary and tap
+     through. Hidden setter/scribe textareas stay as prompt anchors,
+     synced from the one Stager text (Scribe gets the translated
+     wording), so every prompt path reads the same state. */
+  function syncDiscussionDetails() {
+    var src = document.getElementById("stagerDiscussionDetails");
+    if (!src) return;
+    var setter = document.getElementById("setterDetails");
+    var scribe = document.getElementById("scribeDetails");
+    if (setter && setter.value !== src.value) { setter.value = src.value; setter.dispatchEvent(new Event("input", { bubbles: true })); }
+    var translated = window.SX.sxTranslateSetterDetailsToScribe ? window.SX.sxTranslateSetterDetailsToScribe(src.value) : src.value;
+    if (scribe && scribe.value !== translated) { scribe.value = translated; scribe.dispatchEvent(new Event("input", { bubbles: true })); }
+    var list = _activeChipLists.setter.length ? _activeChipLists.setter : DEFAULT_DETAILS_CHIPS.moderationSetter;
+    var active = list.filter(function (c) { return src.value.indexOf(c.text) !== -1; }).map(function (c) { return c.label; });
+    var label = "Discussion details: " + (active.length ? active.join(" \u00b7 ") : (src.value.trim() ? "custom" : "none")) + " \u2014 edit in Stager";
+    ["setterDiscussionSummary", "scribeDiscussionSummary"].forEach(function (id) {
+      var b = document.getElementById(id); if (b) b.textContent = label;
+    });
+  }
+  window.SX.sxSyncDiscussionDetails = syncDiscussionDetails;
+  function syncGuideBriefLabel() {
+    var ta = document.getElementById("scribeGuideBrief");
+    var sum = document.getElementById("scribeGuideBriefSummary");
+    if (!ta || !sum) return;
+    var has = String(ta.value || "").trim().length > 0;
+    sum.textContent = has ? "Scene guide brief \u2014 riding in the prompt" : "Scene guide brief \u2014 none";
+  }
+  window.SX.sxSyncGuideBriefLabel = syncGuideBriefLabel;
+  if (typeof document !== "undefined" && !document._sxDiscussionBound) {
+    document._sxDiscussionBound = true;
+    document.addEventListener("input", function (ev) {
+      if (ev.target && ev.target.id === "stagerDiscussionDetails") syncDiscussionDetails();
+      if (ev.target && ev.target.id === "scribeGuideBrief") syncGuideBriefLabel();
+    });
+    document.addEventListener("click", function (ev) {
+      var b = ev.target && ev.target.closest && ev.target.closest("[data-discussion-summary]");
+      if (b && window.SX.sxDialog && window.SX.sxDialog.openById) {
+        window.SX.sxDialog.openById("sceneScoutDialog");
+        var wrap = document.getElementById("stagerDiscussionDetailsWrap");
+        if (wrap) { wrap.open = true; wrap.scrollIntoView({ behavior: "smooth", block: "nearest" }); }
+      }
+    });
+  }
+
   function setScribePanel(spec, isMulti) {
     /* Boot-time swap of the Scribe panel's static copy. The Sexcapades
        originals are captured on first call and restored whenever the
@@ -984,6 +1029,8 @@
     if (detailsLabel) detailsLabel.innerHTML = isModeration && p && p.detailsLabel ? p.detailsLabel : o.detailsLabel;
     if (details) details.placeholder = isModeration && p && p.detailsPlaceholder ? p.detailsPlaceholder : o.detailsPlaceholder;
     renderDetailsChips("setterDetailsChips", "setterDetails", resolveDetailsChips(p && p.detailsChips, "setter", isModeration));
+    renderDetailsChips("stagerDiscussionChips", "stagerDiscussionDetails", _activeChipLists.setter);
+    syncDiscussionDetails();
     text(detailsHelp, isModeration && p && p.detailsHelp ? p.detailsHelp : o.detailsHelp);
     text(playGuideLegend, isModeration && p && p.playGuideLegend ? p.playGuideLegend : o.playGuideLegend);
     text(playGuideHelp, isModeration && p && p.playGuideHelp ? p.playGuideHelp : o.playGuideHelp);

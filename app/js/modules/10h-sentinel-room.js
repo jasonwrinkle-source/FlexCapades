@@ -2613,6 +2613,10 @@
         forwardConfigToMcp();
         return on ? "on" : "off";
     }
+    /* Setter view On/Off (Jason, 2026-12-20): same state as the
+       Stager/Sentinel switch — one state, two surfaces. The room
+       card handler covers in-room buttons; this covers Setter view. */
+    if (typeof window !== "undefined" && window.SX) window.SX.sxSetSetterEnabled = setSetterEnabled;
     /* Carry selector (Jason, 2026-12-19): staged in Stager
        beside the Setter switch — which Setter output is swept
        into the final facilitator prompt: the session plan, the

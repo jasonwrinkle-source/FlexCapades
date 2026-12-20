@@ -397,20 +397,24 @@
         // collapses into propagating, so it is not a third purpose.
         const SX_SETTER_PURPOSES = {
             questcapades: [
+                { id: "off", label: "Off", prompt: "" },
                 { id: "campaign", label: "Campaign guide", prompt: "" },
                 { id: "session_zero", label: "Session zero", prompt: "PURPOSE — SESSION ZERO: This plan is the table's constitution, not a campaign session. Restrict the work to tone, boundaries and expectations agreed before they are needed: what kind of game this is, what is off the table, how character death, dice rulings and spotlight time are handled, and how a player calls a pause. Surface the splits over dice, death and tone now, while they are cheap, and end with the agreements written plainly enough to be quoted back mid-campaign. Do not plan adventures, encounters or plot." },
             ],
             sexcapades: [
+                { id: "off", label: "Off", prompt: "" },
                 { id: "scene", label: "Scene guide", prompt: "" },
                 { id: "negotiation", label: "Negotiation", prompt: "PURPOSE — NEGOTIATION: This plan is the pre-scene interview itself, not the scene. Sequence the conversation where each person says what they want, what they like, their limits, safewords and stop signals, and how they like to be touched — detailed and purposeful, warm where warmth helps, with every limit stated exactly as agreed and never softened or blurred. Discuss-first clashes are negotiation points to resolve or explicitly park, never assumed consent. End with the agreement restated crisply enough to sign." },
                 { id: "aftercare_debrief", label: "Aftercare & debrief", prompt: "PURPOSE — AFTERCARE & DEBRIEF: This plan looks back at a scene already played. Lead with care: physical needs, emotional state, drop, and what each person needs now. Then debrief without blame — what landed, what surprised, what to repeat, what to change or retire — and record any limit or preference that moved as an explicit update to the agreement. Do not plan the next scene unless both people ask for it." },
                 { id: "private_reflection", label: "Private Reflection", prompt: "PURPOSE — PRIVATE REFLECTION (PRIVATE INDABA): This is a private, solo reflection for one person, not a scene, negotiation, group discussion or therapy. Keep it private by default: do not distribute it to a room, address other participants, or turn it into a shared agenda unless the person explicitly chooses that. Slow the conversation down and help them notice what their desires mean to them: when a desire first appeared, what it gives them, what it costs, whether it seeks sensation, power, intimacy, acceptance, transgression, repair, repetition or freedom, what enough would look like, and what must never happen. Reasons are self-chosen only — desire, curiosity, identity, past experience, trauma, healing, shame or acceptance may be named by the person, never inferred from ratings. Never diagnose, pathologize, hunt for a wound, or declare that a kink came from trauma or a psychological problem; kink itself is not a disorder. Reflect and ask; let the person name their own reasons. 'It's just hot' is a complete answer. End only with what the person themselves recognises, in their own terms, and leave anything unresolved respectfully open." }
             ],
             forescapades: [
+                { id: "off", label: "Off", prompt: "" },
                 { id: "explore_common", label: "Explore & find common belief", prompt: "" },
                 { id: "propagate", label: "Propagate / Sunday school", prompt: "PURPOSE — PROPAGATE: This plan teaches toward a stated belief structure under stated standards of authority; it is propagation, not neutral exploration. Name the teaching aim and its authority up front, sequence topics so each prepares the next, and give the tradition's own reasons in their strongest form. Mark honestly where recorded positions differ from the teaching — those gaps are the lesson's real subject, never hidden or argued away. Name the unfair split plainly: Sunday school too often propagates to children while adults reserve exploring and finding common belief for themselves. A child is their own connection portal to the divine, not a vessel for the adults' conclusions — teach in a way that strengthens the child's own connection, invites their real questions, and never treats their assent as the goal or their doubt as failure. Close with what learners are invited to practice or carry into the week." }
             ],
             dancecapades: [
+                { id: "off", label: "Off", prompt: "" },
                 { id: "social", label: "Social dance", prompt: "" },
                 { id: "performance", label: "Performance", prompt: "PURPOSE — PERFORMANCE: This plan prepares a piece for an audience. Work from the outside in: what the room should see and feel, entrances and exits, musical structure, unison against contrast, and rehearsal checkpoints with a run-through under performance conditions. Partner comfort and consent still bind exactly as recorded; choreography never overrides a limit. Close with a performance-day checklist." },
                 { id: "teaching", label: "Teaching a class", prompt: "PURPOSE — TEACHING: This plan is a class, not a dance. Sequence by learnability: warm-up, one concept at a time with a drill for each, partner rotation that keeps everyone moving, and checks that the room has it before building on it. Name common errors kindly and early. Close with what students should practice before the next class." }
@@ -425,7 +429,7 @@
             if (!list) return null;
             let saved = "";
             try { saved = localStorage.getItem("sx-setter-purpose-" + String(window.SX.SX_ACTIVE_SKIN || "sexcapades").toLowerCase()) || ""; } catch (_) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("05d-scene-setter.js:417", _); }
-            return list.find(p => p.id === saved) || list[0];
+            return list.find(p => p.id === saved) || list.find(p => p.id !== "off") || list[0];
         }
         function sxSetterPurposeBlock() {
             const purpose = sxSetterPurpose();
