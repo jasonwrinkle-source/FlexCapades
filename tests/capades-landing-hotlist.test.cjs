@@ -67,7 +67,7 @@ for (const present of ['<dt>Appeal</dt>', '<dt>Advocacy</dt>', '<dt>Receptivity<
   'Overlap is not Cross; overlap is Straight',
   'never blended into it', 'never read as neutral',
   'Cross ⋈', 'Straight ⊙', 'Circle Minus ⊖',
-  'a room where a conversation can see itself']) {
+  'a room where a conversation can see and remember itself']) {
   assert.ok(html.includes(present), `TaxoPolemics page carries: ${present}`);
 }
 assert.ok(!html.includes('<dt>Crossmatch</dt>'), 'stale one-word Crossmatch spelling gone');
