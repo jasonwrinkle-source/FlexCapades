@@ -324,7 +324,9 @@
             // outside a map talk, so this is a no-op there; a personal
             // profile id never matches a registry id.
             const ref = window.SX && window.SX.sxMapTalkReference;
-            const n = ref && ref.ratings && ref.ratings[t] ? ref.ratings[t][e] : (t === Et ? At : vt[t] || {})[e];
+            const sk = window.SX && typeof window.SX.SX_RESPONSA_STORAGE_KEY === "function"
+                ? window.SX.SX_RESPONSA_STORAGE_KEY(e) : e;
+            const n = ref && ref.ratings && ref.ratings[t] ? ref.ratings[t][e] : (sk ? (t === Et ? At : vt[t] || {})[sk] : undefined);
             const shape = typeof sxWidgetConfig === "function" ? sxWidgetConfig(e, t) : null;
             const isSingle = Boolean(shape && shape.single);
             const keys = (shape && Array.isArray(shape.keys) && shape.keys.length) ? shape.keys : [ "give", "receive" ];

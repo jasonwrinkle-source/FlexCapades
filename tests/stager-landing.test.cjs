@@ -19,7 +19,7 @@ assert.equal(typeof landing, "function");
 test("bare entry lands on Stager for every skin and genre", () => {
   const skins = fs.readdirSync(path.join(root, "app/data/skins"))
     .filter((f) => f.endsWith(".json"));
-  assert.equal(skins.length, 27);
+  assert.equal(skins.length, 28); // Responsacapades added 2026-12-20, normal public skin
   const genres = new Set();
   for (const file of skins) {
     const skin = JSON.parse(read("app/data/skins/" + file));

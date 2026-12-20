@@ -625,9 +625,33 @@
                 ta: t,
                 throughOnEmpty: !0
             });
-        }), e.byId("nextOpenerMessage") && e.byId("nextOpenerMessage").addEventListener("click", sxFillOpenerMessage), e.byId("copyNegotiation") && e.byId("copyNegotiation").addEventListener("click", async () => {
+        }), e.byId("nextOpenerMessage") && e.byId("nextOpenerMessage").addEventListener("click", sxFillOpenerMessage), (function () {
+            window.__sxResponsaSetterPrompt = function (text) {
+                if (!text || !window.SX) return text;
+                if (typeof window.SX.SX_RESPONSA_APPEND_BRIEF === "function")
+                    text = window.SX.SX_RESPONSA_APPEND_BRIEF(text, "setter", {});
+                var castIds = setterParticipantIds().filter(function (id) { return vt[id]; });
+                if (castIds.length >= 2 &&
+                    typeof window.SX.SX_RESPONSA_APPEND_ROSTER_BRIEF === "function") {
+                    text = window.SX.SX_RESPONSA_APPEND_ROSTER_BRIEF(text,
+                        castIds.map(function (id) {
+                            return { name: wt[id] || id, ratings: vt[id] };
+                        }), "setter", { veilCheck: function (idx, topicId) {
+                            var pid = castIds[idx];
+                            return !(typeof sxIsVeilEnabled === "function" &&
+                                sxIsVeilEnabled(pid)) ||
+                                (typeof sxTopicPassesVeil === "function" &&
+                                    sxTopicPassesVeil(topicId, pid));
+                        } });
+                }
+                return text;
+            };
+            var chip = document.querySelector('[data-responsa-mode-chip="setter"]');
+            if (chip && window.SX && typeof window.SX.SX_RESPONSA_RENDER_MODE_CHIP === "function")
+                window.SX.SX_RESPONSA_RENDER_MODE_CHIP(chip, "setter", {});
+        })(), e.byId("copyNegotiation") && e.byId("copyNegotiation").addEventListener("click", async () => {
             await window.SX.sxLoadScribe().catch((e) => { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("06d1-export-dialog.js:629", e); });
-            setterParticipantIds(), await sxCopyText(playGuidePromptText(), e.byId("negotiationCopyStatus"), sxSetterIsModeration() ? "AI story-guide prompt copied" : "AI story-guide prompt copied", "Copy failed", e.byId("negotiationDialog"));
+            setterParticipantIds(), await sxCopyText(window.__sxResponsaSetterPrompt ? window.__sxResponsaSetterPrompt(playGuidePromptText()) : playGuidePromptText(), e.byId("negotiationCopyStatus"), sxSetterIsModeration() ? "AI story-guide prompt copied" : "AI story-guide prompt copied", "Copy failed", e.byId("negotiationDialog"));
         }), e.byId("copyNegotiationGuide") && e.byId("copyNegotiationGuide").addEventListener("click", async () => {
             await window.SX.sxLoadScribe().catch((e) => { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("06d1-export-dialog.js:632", e); });
             const t = e.byId("negotiationPanel");
@@ -644,7 +668,7 @@
         }), e.byId("downloadPlayGuide") && e.byId("downloadPlayGuide").addEventListener("click", async () => {
             await window.SX.sxLoadScribe().catch((e) => { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("06d1-export-dialog.js:645", e); });
             const ids = setterParticipantIds();
-            const t = e.byId("negotiationPanel"), text = playGuidePromptText(), status = e.byId("negotiationCopyStatus");
+            const t = e.byId("negotiationPanel"), text = window.__sxResponsaSetterPrompt ? window.__sxResponsaSetterPrompt(playGuidePromptText()) : playGuidePromptText(), status = e.byId("negotiationCopyStatus");
             if (!text) return void (status && (status.textContent = "Select two profiles first."));
             const names = sxFilenameSlug(ids.map(id => wt[id] || id).join("-"), "profiles"), blob = new Blob([ text + "\n" ], {
                 type: "text/plain;charset=utf-8"

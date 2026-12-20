@@ -69,6 +69,7 @@
     "https://praxi.capades.io",
     "https://quanta.capades.io",
     "https://quest.capades.io",
+    "https://responsa.capades.io",
     "https://sage.capades.io",
     "https://sex.capades.io",
     "https://sexcapades.io",

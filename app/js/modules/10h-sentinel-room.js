@@ -3943,6 +3943,10 @@
        vanilla-to-vanilla allowed. */
     function wanderingAllowed(roomSkinId, topicSkinId) {
         if (!topicSkinId || !/^[a-z]+capades$/.test(topicSkinId)) return false;
+        // Responsacapades extra protection: its topics never wander
+        // into another skin's room. A Responsacapades room itself
+        // shares only under the ordinary explicit room consent.
+        if (topicSkinId === "responsacapades" && roomSkinId !== "responsacapades") return false;
         if (topicSkinId === "sexcapades") return roomSkinId === "sexcapades";
         return true;
     }
@@ -9783,11 +9787,23 @@
         var fallbackSel = s.role === "host" ? "[data-room-mcp-fallback]" : "[data-room-breakout-fallback]";
         function promptText() {
             var m = ui.mcp;
-            return mcpPromptText(m.bindingCode, m.skin || roomSkin(s), mcpAgendaPayload(s),
+            var text = mcpPromptText(m.bindingCode, m.skin || roomSkin(s), mcpAgendaPayload(s),
                 { serverContract: m.serverContract, roomCode: m.mcpRoomCode,
                   consoleOnly: isConsoleOnly(s),
                   promptContext: promptContextFor(s.agenda),
                   breakout: subgroup ? { id: subgroup.id, label: subgroup.label } : null });
+            // Mode-aware background brief (Jason, 2026-12-20): the
+            // host/composer's own reply-mode brief rides the
+            // facilitator prompt as its own headed section. Group
+            // surface: Confidant mode is refused by the core, and
+            // the brief is labelled facilitator-only. Per-participant
+            // briefs are NOT included — their Responsacapades answers
+            // stay on their phones (shared artifacts strip them).
+            if (typeof window !== "undefined" && window.SX && typeof window.SX.SX_RESPONSA_APPEND_BRIEF === "function") {
+                text = window.SX.SX_RESPONSA_APPEND_BRIEF(text, "stager",
+                    { group: true, shared: true });
+            }
+            return text;
         }
         /* Visible feedback on the pressed button itself: a buried
            status line made a working/failed copy look dead. Only

@@ -299,6 +299,11 @@
         // Fall through to the selected profile so at most one profile is
         // minted, on the first write, and later writes reuse it.
         function sxStoreFlankRating(e, t, n, i = !0, a = null) {
+            // Responsacapades: context-namespaced storage key;
+            // no context chosen = refuse the write (blank stays blank).
+            const sk = window.SX && typeof window.SX.SX_RESPONSA_STORAGE_KEY === "function"
+                ? window.SX.SX_RESPONSA_STORAGE_KEY(e) : e;
+            if (!sk) return 0;
             let r = a && vt[a] ? a : Mt && vt[Mt] ? Mt : Et;
             if (typeof sxIsPseudoProfile === "function" && sxIsPseudoProfile(r)) return 0;
             if (r === Et && typeof sxAllocateProfileId === "function" && typeof SX_PROFILE_RECORD_LISTS !== "undefined") {
@@ -315,22 +320,22 @@
             }
             const o = sxRatingsForProfile(r), s = "intensity" === t ? Math.max(-400, Math.min(400, Math.round(Number(n) || 0))) : Math.max(-100, Math.min(100, Number(n)));
             if (sxWidgetConfig(e, r).single) {
-                if (typeof sxIsStanceSkin === "function" && sxIsStanceSkin() && o[e] && "object" == typeof o[e] && (o[e].advocacy || o[e].receptivity)) {
-                    const adv = Object.assign({}, o[e].advocacy || {});
+                if (typeof sxIsStanceSkin === "function" && sxIsStanceSkin() && o[sk] && "object" == typeof o[sk] && (o[sk].advocacy || o[sk].receptivity)) {
+                    const adv = Object.assign({}, o[sk].advocacy || {});
                     adv.give = s;
                     (sxWidgetConfig(e, r).poleKeys || []).forEach(pk => { adv[pk] = s; });
                     adv.intensity = s;
                     if (typeof sxWritePlacement === "function") sxWritePlacement(e, "advocacy", adv, r);
-                    sxSetFlankSource(r, e, "advocacy", "manual");
+                    sxSetFlankSource(r, sk, "advocacy", "manual");
                     i && sxRequestMapPaint();
                     return s;
                 }
-                const t = o[e], n = "number" != typeof t || Number(t) !== s;
-                return o[e] = s, sxSetFlankSource(r, e, "give", "manual"), sxSetFlankSource(r, e, "receive", "manual"), n && sxTouchProfile(r),
+                const t = o[sk], n = "number" != typeof t || Number(t) !== s;
+                return o[sk] = s, sxSetFlankSource(r, sk, "give", "manual"), sxSetFlankSource(r, sk, "receive", "manual"), n && sxTouchProfile(r),
                 sxDropAttentionNode(e, r), i && sxRequestMapPaint(), s;
             }
-            const l = o[e], c = l && "object" == typeof l ? Object.assign({}, l) : {}, d = !Object.prototype.hasOwnProperty.call(c, t) || Number(c[t]) !== s;
-            c[t] = s, o[e] = c;
+            const l = o[sk], c = l && "object" == typeof l ? Object.assign({}, l) : {}, d = !Object.prototype.hasOwnProperty.call(c, t) || Number(c[t]) !== s;
+            c[t] = s, o[sk] = c;
             // A flat pole or line write on a dual topic is the advocacy
             // side. The same value goes through the one placement write
             // so the object and the flat field stay equal. Receptivity
@@ -350,12 +355,15 @@
                 merged[t] = s;
                 sxWritePlacement(e, "advocacy", merged, r);
             }
-            return sxSetFlankSource(r, e, t, "manual"), d && sxTouchProfile(r), sxDropAttentionNode(e, r),
+            return sxSetFlankSource(r, sk, t, "manual"), d && sxTouchProfile(r), sxDropAttentionNode(e, r),
             i && sxRequestMapPaint(), s;
         }
         // Same Et guard as To() above: a stale empty-template id must not
         // mint a profile per call.
         function sxClearTopicRating(e, t, n = !0, i = null) {
+            const sk = window.SX && typeof window.SX.SX_RESPONSA_STORAGE_KEY === "function"
+                ? window.SX.SX_RESPONSA_STORAGE_KEY(e) : e;
+            if (!sk) return;
             let a = i && vt[i] ? i : Mt && vt[Mt] ? Mt : Et;
             if (typeof sxIsPseudoProfile === "function" && sxIsPseudoProfile(a)) return;
             if (a === Et && typeof sxAllocateProfileId === "function" && typeof SX_PROFILE_RECORD_LISTS !== "undefined") {
@@ -370,17 +378,17 @@
                 a = pid;
                 if (typeof sxRenderProfileTabs === "function") sxRenderProfileTabs();
             }
-            const r = sxRatingsForProfile(a), o = r[e], s = sxWidgetConfig(e, a).single, l = "number" == typeof o || Boolean(o && "object" == typeof o && Object.prototype.hasOwnProperty.call(o, t));
-            if (s) delete r[e], sxClearFlankSource(a, e, "give"), sxClearFlankSource(a, e, "receive"); else if ("number" == typeof o) {
+            const r = sxRatingsForProfile(a), o = r[sk], s = sxWidgetConfig(e, a).single, l = "number" == typeof o || Boolean(o && "object" == typeof o && Object.prototype.hasOwnProperty.call(o, t));
+            if (s) delete r[sk], sxClearFlankSource(a, sk, "give"), sxClearFlankSource(a, sk, "receive"); else if ("number" == typeof o) {
                 const n = "give" === t ? "receive" : "give";
-                r[e] = {
+                r[sk] = {
                     [n]: o
                 };
             } else if (o && "object" == typeof o) {
                 const n = Object.assign({}, o);
-                delete n[t], Object.keys(n).length ? r[e] = n : delete r[e];
+                delete n[t], Object.keys(n).length ? r[sk] = n : delete r[sk];
             }
-            s || sxClearFlankSource(a, e, t), Nt = null, l && (sxTouchProfile(a), sxDropAttentionNode(e, a)), n && sxRequestMapPaint();
+            s || sxClearFlankSource(a, sk, t), Nt = null, l && (sxTouchProfile(a), sxDropAttentionNode(e, a)), n && sxRequestMapPaint();
         }
         // P1 refactor (Build 2026-10-18_2227): getScreenCTM cache. During
         // a pointer gesture the viewport does not move, so the screen CTM

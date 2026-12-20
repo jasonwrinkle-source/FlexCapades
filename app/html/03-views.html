@@ -437,6 +437,7 @@
 </section>
 <section aria-labelledby="playGuideOutputTitle" class="setter-output-card">
 <div class="sx-disclosure-primary-row">
+<div data-responsa-mode-chip="setter" style="flex: 1 1 100%;"></div>
 <details class="setter-output-details sx-ai-disclosure" id="playGuideDetails" data-help="view-setter-documents" style="flex: 1 1 260px;">
 <summary data-tooltip-name="Session plan" data-ui-tooltip="Open or close: Session plan. Secondary controls stay tucked away until you need them."><h4 id="playGuideOutputTitle" style="display:inline;">Story guide</h4> <span class="sx-header-surfaced"><button class="action-btn primary sx-copy-prompt-surfaced" id="copyNegotiation" type="button" data-ui-tooltip="Copy the session plan prompt for another AI.">Copy prompt</button><button class="action-btn" id="downloadPlayGuide" type="button" data-ui-tooltip="Download the session plan prompt as text.">Download prompt (.txt)</button></span></summary>
 <p id="playGuideOutputDesc">The AI story-guide prompt, with the negotiation checklist embedded as its binding layer. It also carries the standard structured format — elapsed time codes like <strong>[00:00-05:00]</strong> and a fixed activity set — so whichever AI writes the guide, Sentinel can read it back, run its timers, and match check-ins to the scheduled step.</p>
@@ -608,7 +609,7 @@
 <div class="scene-prompt-copy"><textarea aria-label="Generated Scribe prompt" id="scenePromptText" readonly="" rows="8"></textarea></div>
 </div>
 </details>
-<div class="action-row"><button class="action-btn primary sx-copy-prompt-surfaced" id="copyScenePrompt" type="button" data-ui-tooltip="Copy the full prompt to your clipboard.">Copy prompt</button><button class="action-btn" id="downloadScenePrompt" type="button" data-ui-tooltip="Download the full prompt as a text file.">Download prompt .txt</button><span aria-live="polite" class="copy-status" id="sceneDownloadStatus" role="status"></span></div>
+<div data-responsa-mode-chip="scribe"></div><div class="action-row"><button class="action-btn primary sx-copy-prompt-surfaced" id="copyScenePrompt" type="button" data-ui-tooltip="Copy the full prompt to your clipboard.">Copy prompt</button><button class="action-btn" id="downloadScenePrompt" type="button" data-ui-tooltip="Download the full prompt as a text file.">Download prompt .txt</button><span aria-live="polite" class="copy-status" id="sceneDownloadStatus" role="status"></span></div>
 </div>
 
 <details class="sx-ai-disclosure" id="scribeAiDetails" style="margin-top: 20px;"><summary data-ui-tooltip="Generate directly in Scribe with your own API key — one key per provider, set once and shared with Setter.">Direct AI Story Generation</summary>
