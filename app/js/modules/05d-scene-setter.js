@@ -923,29 +923,60 @@
             if (!setText) return "";
             return setText + "\n\n" + SX_OPERATION_PROSE_ADDENDA[op];
         }
+        // Pared surface (Jason, 2026-12-20): ONE stance set is
+        // surfaced, following the chosen operation — not all
+        // four. The map genre picks the default operation (play
+        // ⋈ Communion, discussion ⊖ Circle Minus) through
+        // sxSetterOperation; the operation chooser changes it
+        // and the surfaced set follows. Full arc surfaces the
+        // three sets in sequence, that being its shape.
+        // Co-explore surfaces none: the operations need two
+        // sets of ratings. The canonical computation and prompt
+        // consumption are unchanged — only the surface pared.
+        function sxSurfacedOperationStanceSet(ids) {
+            ids = [ ...new Set((ids || []).filter(id => vt[id])) ];
+            if (ids.length < 2) return null;
+            const op = typeof sxSetterOperation === "function"
+                ? sxSetterOperation(ids) : sxSetterOperationDefault();
+            return SX_OPERATION_STANCE_SETS[op] ? op : null;
+        }
+        window.SX.sxSurfacedOperationStanceSet =
+            sxSurfacedOperationStanceSet;
         window.SX.sxOperationSets = sxOperationSets;
         window.SX.sxOperationProsePromptText = sxOperationProsePromptText;
         window.SX.sxOperationStanceSetText = sxOperationStanceSetText;
         window.SX.sxOperationPromptBlock = sxOperationPromptBlock;
-        // Store the four stance sets (and their prose prompts)
-        // beside the Agreements and the session plan, and fill
-        // their on-screen bodies. Solo and private-reflection
-        // casts have no stance sets: the operations need two
-        // sets of ratings to operate on.
+        // Store and surface the ONE chosen operation's stance
+        // set (and its prose prompt) beside the Agreements and
+        // the session plan, filling the card's title, intro and
+        // body. Re-run on every guide store, so changing the
+        // operation chooser re-renders the card to that
+        // operation's set. Solo, private-reflection and
+        // co-explore casts surface none: the operations need
+        // two sets of ratings to operate on.
         function sxStoreOperationStanceSets(ids) {
             const panel = e.byId("negotiationPanel");
             if (!panel) return null;
-            const built = sxOperationSets(ids);
-            [ ...SX_OPERATION_ORDER, "full_arc" ].forEach(op => {
-                const key = "operationStanceSet" + op.replace(/_./g, m => m[1].toUpperCase()).replace(/^./, m => m.toUpperCase());
-                const text = built ? sxOperationStanceSetText(ids, op, built) : "";
-                panel.dataset[key] = text;
-                panel.dataset[key + "Prose"] = built
-                    ? sxOperationProsePromptText(ids, op, built) : "";
-                const body = e.byId("opSetBody-" + op);
-                if (body) body.textContent = text
-                    || "Choose two profiles with recorded ratings: the operations work on two sets of positions.";
-            });
+            const op = sxSurfacedOperationStanceSet(ids);
+            const built = op ? sxOperationSets(ids) : null;
+            const spec = op ? SX_OPERATION_STANCE_SETS[op] : null;
+            const text = built ? sxOperationStanceSetText(ids, op, built) : "";
+            panel.dataset.operationStanceSet = text;
+            panel.dataset.operationStanceSetProse = built
+                ? sxOperationProsePromptText(ids, op, built) : "";
+            panel.dataset.operationStanceSetTitle = spec ? spec.title : "";
+            panel.dataset.operationStanceSetSlug = spec ? spec.slug : "";
+            panel.dataset.operationStanceSetOp = op || "";
+            const title = e.byId("opSetTitle");
+            if (title) title.textContent = spec
+                ? `${spec.glyph} ${spec.operation} — ${spec.title}`
+                : "Chosen operation — stance set";
+            const intro = e.byId("opSetIntro");
+            if (intro) intro.textContent = spec ? spec.intro
+                : "Choose Explore each other and an operation: the stance set follows the chosen operation.";
+            const body = e.byId("opSetBody");
+            if (body) body.textContent = text
+                || "Choose two profiles with recorded ratings and an operation: the operations work on two sets of positions.";
             return built;
         }
         function sxComposeSetterModeration(ids, iuData, mod) {

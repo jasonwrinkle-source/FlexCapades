@@ -4,8 +4,9 @@ const fs = require("fs");
 const vm = require("vm");
 const read = (p) => fs.readFileSync(p, "utf8");
 
-// Jason, 2026-12-20: surface each operation's computed stance
-// set alongside the session plan, and feed those same canonical
+// Jason, 2026-12-20: surface ONE operation stance set beside
+// the session plan, following the chosen operation (pared from
+// all four the same night), and feed those same canonical
 // sets to the prompts so the two performances cannot drift.
 // Stance sets are prompts in themselves, not documents: stances
 // to talk to an AI with outside prose form; a prose addendum
@@ -25,6 +26,14 @@ function loadLayer() {
   }, extra || {});
   const sandbox = {
     window: { SX: {} },
+    chosenOp: "",
+    genreDefault: "cross",
+    sxSetterOperation: function () {
+      return sandbox.chosenOp || sandbox.genreDefault;
+    },
+    sxSetterOperationDefault: function () {
+      return sandbox.genreDefault;
+    },
     vt: { a: {}, b: {} },
     sxHeatFor: () => 0,
     sxVeilFor: () => 50,
@@ -44,6 +53,7 @@ function loadLayer() {
   };
   vm.createContext(sandbox);
   vm.runInContext(layer, sandbox);
+  sandbox.window.SX.__sandbox = sandbox;
   return sandbox.window.SX;
 }
 
@@ -135,26 +145,57 @@ test("prompts consume the canonical set; Agreements kept", () => {
   assert.ok(setter.includes("OPERATION — CIRCLE MINUS (⊖)"));
 });
 
-test("documents surface beside the session plan with header Copy/Download", () => {
-  const html = read("app/html/03-views.html");
-  assert.ok(html.includes('id="operationStanceSetsDetails"'));
+test("one stance set surfaces, following the chosen operation", () => {
+  const SX = loadLayer();
+  const box = SX.__sandbox;
+  // Genre default: play ⋈, discussion ⊖.
+  box.chosenOp = ""; box.genreDefault = "cross";
+  assert.strictEqual(SX.sxSurfacedOperationStanceSet(["a", "b"]), "cross",
+    "play genre defaults to Communion");
+  box.genreDefault = "minus";
+  assert.strictEqual(SX.sxSurfacedOperationStanceSet(["a", "b"]), "minus",
+    "discussion genre defaults to Circle Minus");
+  // Chooser overrides the genre default; full arc included.
   for (const op of ["cross", "straight", "minus", "full_arc"]) {
-    const i = html.indexOf(`id="opSetDetails-${op}"`);
-    assert.ok(i >= 0, op + " document row");
-    const header = html.slice(i, html.indexOf("</summary>", i));
-    assert.ok(header.includes(`id="copyOpSet-${op}"`), op + " copy in header");
-    assert.ok(header.includes(`id="downloadOpSet-${op}"`),
-      op + " download in header");
-    assert.ok(header.includes("sx-header-surfaced"), op + " header-surfaced");
-    assert.ok(html.includes(`id="opSetBody-${op}"`), op + " body");
+    box.chosenOp = op;
+    assert.strictEqual(SX.sxSurfacedOperationStanceSet(["a", "b"]), op,
+      "chooser surfaces " + op);
   }
-  for (const title of ["What weaves together", "Common creed",
-    "Statement of differences", "Full arc"]) {
-    assert.ok(html.includes(title), title);
+  // Co-explore and solo surface none.
+  box.chosenOp = "exploration";
+  assert.strictEqual(SX.sxSurfacedOperationStanceSet(["a", "b"]), null,
+    "co-explore surfaces no stance set");
+  box.chosenOp = "straight";
+  assert.strictEqual(SX.sxSurfacedOperationStanceSet(["a"]), null,
+    "solo surfaces no stance set");
+  // Exactly one set in the DOM: one card, one body, header buttons.
+  const html = read("app/html/03-views.html");
+  assert.ok(html.includes('id="operationStanceSetDetails"'));
+  assert.strictEqual((html.match(/id="opSetDetails"/g) || []).length, 1,
+    "one stance-set disclosure");
+  assert.strictEqual((html.match(/id="opSetBody"/g) || []).length, 1,
+    "one stance-set body");
+  assert.ok(!html.includes('id="opSetDetails-'), "no per-operation rows");
+  assert.ok(!html.includes('id="copyOpSet-'), "no per-operation buttons");
+  const i = html.indexOf('id="opSetDetails"');
+  const header = html.slice(i, html.indexOf("</summary>", i));
+  for (const id of ["copyOpSet", "copyOpSetProse", "downloadOpSet"]) {
+    assert.ok(header.includes(`id="${id}"`), id + " in header");
   }
+  assert.ok(header.includes("sx-header-surfaced"), "header-surfaced");
+  assert.ok(html.includes('id="opSetTitle"'), "dynamic title");
+  assert.ok(html.includes("following the chosen operation"),
+    "pared shape stated in UI");
+  const setter = read("app/js/modules/05d-scene-setter.js");
+  assert.ok(setter.includes("sxSurfacedOperationStanceSet(ids)"),
+    "store renders the chosen operation's set");
+  assert.ok(setter.includes('e.byId("opSetBody")'), "one body filled");
   const dialog = read("app/js/modules/06d1-export-dialog.js");
-  assert.ok(dialog.includes('"copyOpSet-" + op'), "copy handlers wired");
-  assert.ok(dialog.includes('"downloadOpSet-" + op'), "download handlers wired");
+  assert.ok(dialog.includes('e.byId("copyOpSet")'), "copy handler wired");
+  assert.ok(dialog.includes('e.byId("downloadOpSet")'),
+    "download handler wired");
+  assert.ok(dialog.includes("dataset.operationStanceSet"),
+    "handlers read the surfaced set");
 });
 
 test("Companion carries the understanding; ? help lands on it", () => {
@@ -169,7 +210,15 @@ test("Companion carries the understanding; ? help lands on it", () => {
     "Circle Minus work hiding inside Common ground",
     "one canonical computed set",
     "three stance sets in sequence",
-    "record versus illustration"
+    "record versus illustration",
+    "one stance set is surfaced",
+    "following the chosen operation",
+    "play maps run ⋈ Communion, discussion maps run ⊖ Circle Minus",
+    "Creed is ⊙ work",
+    "getting along by complement",
+    "the scene guide is the document the AI generates",
+    "the guide itself is not a prompt",
+    "a Scribe piece is an illustration"
   ]) {
     assert.ok(comp.includes(phrase), phrase);
   }
@@ -196,15 +245,17 @@ test("prose addendum renders the same set into prose, positions only", () => {
   assert.ok(SX.sxOperationProsePromptText(["a", "b"], "minus", built)
     .includes("statement of differences"));
   const html = read("app/html/03-views.html");
-  for (const op of ["cross", "straight", "minus", "full_arc"]) {
-    assert.ok(html.includes(`id="copyOpSetProse-${op}"`),
-      op + " prose prompt copy in header");
-  }
+  assert.ok(html.includes('id="copyOpSetProse"'),
+    "one prose prompt copy in header");
   assert.ok(html.includes("Copy stance set"), "stance-set copy named");
-  assert.ok(html.includes("not documents"), "not-documents distinction in UI");
+  assert.ok(html.includes("not a document"), "not-a-document distinction in UI");
   const comp = read("app/companion.html");
   assert.ok(comp.includes("not documents"), "distinction in Companion");
   assert.ok(comp.includes("prompts in themselves"), "prompt definition");
   assert.ok(comp.includes("Stance set, then addendum, then prose"),
     "stance set -> addendum -> prose");
+  assert.ok(!comp.includes("scene guide prompt"),
+    "scene guide never called a prompt in Companion");
+  assert.ok(!html.includes("scene guide and Scribe prompts"),
+    "scene guide never called a prompt in UI");
 });

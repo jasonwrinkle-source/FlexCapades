@@ -651,45 +651,44 @@
             }), url = URL.createObjectURL(blob), a = document.createElement("a");
             a.href = url, a.download = `${sxSkinDownloadPrefix()}-${names}-${sxSetterIsModeration() ? "story-guide-prompt" : "story-guide-prompt"}.txt`, a.hidden = !0, document.body.appendChild(a), a.click(), a.remove(), setTimeout(() => URL.revokeObjectURL(url), 0), status && (status.textContent = sxSetterIsModeration() ? "Scene guide prompt downloaded." : "Scene guide prompt downloaded.");
         }), (() => {
-            // Operation stance sets (Jason, 2026-12-20): Copy
-            // stance set, Copy prose prompt and Download in each
-            // set's header, present open or closed, normal flow —
-            // the same convention as the Agreements and session
-            // plan headers. The text is the stored canonical
-            // stance set (or set + prose addendum);
-            // setterParticipantIds() refreshes it first so a copy
-            // never carries a stale cast.
-            const docs = [
-                [ "cross", "operationStanceSetCross", "communion-what-weaves-together", "What weaves together" ],
-                [ "straight", "operationStanceSetStraight", "common-ground-common-creed", "Common creed" ],
-                [ "minus", "operationStanceSetMinus", "circle-minus-statement-of-differences", "Statement of differences" ],
-                [ "full_arc", "operationStanceSetFullArc", "full-arc", "Full arc" ]
-            ];
-            docs.forEach(([ op, key, slug, title ]) => {
-                const copyBtn = e.byId("copyOpSet-" + op), dlBtn = e.byId("downloadOpSet-" + op);
-                copyBtn && copyBtn.addEventListener("click", async () => {
-                    await window.SX.sxLoadScribe().catch((err) => { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("06d1-export-dialog.js:op-set-copy", err); });
-                    setterParticipantIds();
-                    const t = e.byId("negotiationPanel");
-                    await sxCopyText(t?.dataset[key] || "", e.byId("opSetStatus-" + op), title + " stance set copied", "Copy failed", e.byId("negotiationDialog"));
-                });
-                const proseBtn = e.byId("copyOpSetProse-" + op);
-                proseBtn && proseBtn.addEventListener("click", async () => {
-                    await window.SX.sxLoadScribe().catch((err) => { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("06d1-export-dialog.js:op-set-prose-copy", err); });
-                    setterParticipantIds();
-                    const t = e.byId("negotiationPanel");
-                    await sxCopyText(t?.dataset[key + "Prose"] || "", e.byId("opSetStatus-" + op), title + " prose prompt copied", "Copy failed", e.byId("negotiationDialog"));
-                });
-                dlBtn && dlBtn.addEventListener("click", async () => {
-                    await window.SX.sxLoadScribe().catch((err) => { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("06d1-export-dialog.js:op-set-download", err); });
-                    const ids = setterParticipantIds();
-                    const t = e.byId("negotiationPanel"), text = t?.dataset[key] || "", status = e.byId("opSetStatus-" + op);
-                    if (!text) return void (status && (status.textContent = "Select two profiles first."));
-                    const names = sxFilenameSlug(ids.map(id => wt[id] || id).join("-"), "profiles"), blob = new Blob([ text + "\n" ], {
-                        type: "text/plain;charset=utf-8"
-                    }), url = URL.createObjectURL(blob), a = document.createElement("a");
-                    a.href = url, a.download = `${sxSkinDownloadPrefix()}-${names}-${slug}.txt`, a.hidden = !0, document.body.appendChild(a), a.click(), a.remove(), setTimeout(() => URL.revokeObjectURL(url), 0), status && (status.textContent = title + " stance set downloaded.");
-                });
+            // Operation stance set (Jason, 2026-12-20, pared):
+            // ONE set surfaced, following the chosen operation.
+            // Copy stance set, Copy prose prompt and Download
+            // sit in its header, present open or closed, normal
+            // flow — the same convention as the Agreements and
+            // session plan headers. The text is the stored
+            // canonical stance set (or set + prose addendum) for
+            // the chosen operation; setterParticipantIds()
+            // refreshes it first so a copy never carries a stale
+            // cast or a stale operation.
+            const refresh = async (tag) => {
+                await window.SX.sxLoadScribe().catch((err) => { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("06d1-export-dialog.js:" + tag, err); });
+                return setterParticipantIds();
+            };
+            const copyBtn = e.byId("copyOpSet"), dlBtn = e.byId("downloadOpSet");
+            copyBtn && copyBtn.addEventListener("click", async () => {
+                await refresh("op-set-copy");
+                const t = e.byId("negotiationPanel");
+                const title = t?.dataset.operationStanceSetTitle || "Operation";
+                await sxCopyText(t?.dataset.operationStanceSet || "", e.byId("opSetStatus"), title + " stance set copied", "Copy failed", e.byId("negotiationDialog"));
+            });
+            const proseBtn = e.byId("copyOpSetProse");
+            proseBtn && proseBtn.addEventListener("click", async () => {
+                await refresh("op-set-prose-copy");
+                const t = e.byId("negotiationPanel");
+                const title = t?.dataset.operationStanceSetTitle || "Operation";
+                await sxCopyText(t?.dataset.operationStanceSetProse || "", e.byId("opSetStatus"), title + " prose prompt copied", "Copy failed", e.byId("negotiationDialog"));
+            });
+            dlBtn && dlBtn.addEventListener("click", async () => {
+                const ids = await refresh("op-set-download");
+                const t = e.byId("negotiationPanel"), text = t?.dataset.operationStanceSet || "", status = e.byId("opSetStatus");
+                if (!text) return void (status && (status.textContent = "Select two profiles and an operation first."));
+                const title = t?.dataset.operationStanceSetTitle || "Operation";
+                const slug = t?.dataset.operationStanceSetSlug || "operation-stance-set";
+                const names = sxFilenameSlug(ids.map(id => wt[id] || id).join("-"), "profiles"), blob = new Blob([ text + "\n" ], {
+                    type: "text/plain;charset=utf-8"
+                }), url = URL.createObjectURL(blob), a = document.createElement("a");
+                a.href = url, a.download = `${sxSkinDownloadPrefix()}-${names}-${slug}.txt`, a.hidden = !0, document.body.appendChild(a), a.click(), a.remove(), setTimeout(() => URL.revokeObjectURL(url), 0), status && (status.textContent = title + " stance set downloaded.");
             });
         })(), exportPhotoGrid.addEventListener("click", e => {
             const t = __sxClosestAction(e.target, "exportPhoto");
