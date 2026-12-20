@@ -1689,7 +1689,15 @@
         ((topic && topic.poles) || (info && info.poles) || []).forEach(function (pole) {
             if (pole && pole.key) poleLabels[pole.key] = pole.label || pole.key;
         });
-        var groups = [];
+        /* One group per distinct pole (Jason 2026-12-19): a
+           single-pole topic's reasons may be filed under both
+           "self" and its named pole — merge into ONE "This
+           Appeals" group, reasons deduped by id, never three
+           copies of the same pole. */
+        var topicPoles = (topic && topic.poles) || (info && info.poles) || [];
+        var singlePole = topicPoles.length === 1 ||
+            (info && info.single) || (topic && topic.type === "single");
+        var groups = [], byPole = {};
         Object.keys(research).forEach(function (poleKey) {
             var entry = research[poleKey] || {};
             var list = Array.isArray(entry.reasonList) ? entry.reasonList : [];
@@ -1698,12 +1706,26 @@
             }).map(function (r) {
                 return { reasonId: String(r.id), poleKey: poleKey, text: String(r.text) };
             });
-            if (reasons.length) groups.push({
-                poleKey: poleKey,
-                poleLabel: poleLabels[poleKey] || (poleKey === "self" ? "This appeals" : poleKey),
-                reasons: reasons
+            if (!reasons.length) return;
+            var groupKey = singlePole ? "__single__" : poleKey;
+            var group = byPole[groupKey];
+            if (!group) {
+                group = byPole[groupKey] = {
+                    poleKey: singlePole && topicPoles.length === 1 ? topicPoles[0].key : poleKey,
+                    poleLabel: singlePole ? "This Appeals"
+                        : (poleLabels[poleKey] || poleKey),
+                    reasons: [], _seen: {}
+                };
+                groups.push(group);
+            }
+            reasons.forEach(function (r) {
+                if (group._seen[r.reasonId]) return;
+                group._seen[r.reasonId] = true;
+                r.poleKey = group.poleKey;
+                group.reasons.push(r);
             });
         });
+        groups.forEach(function (g) { delete g._seen; });
         return groups;
     }
     function validateReasonHighlights(raw) {
@@ -2273,8 +2295,8 @@
     }
     function toggleGhostReason(ref) {
         var s = ui.session;
-        if (!s || !s.focus || !ref) return false;
-        var proposal = ownGhostProposal(s.focus.topicId);
+        if (!s || !ref) return false;
+        var proposal = ownGhostProposal(displayedTopicId(s));
         if (!proposal) return false;
         var reasonId = ref.reasonId || ref.reason_id;
         var flank = ref.flank;
@@ -2294,8 +2316,8 @@
     }
     function confirmGhost() {
         var s = ui.session;
-        if (!s || !s.focus) return { ok: false, error: "no-room" };
-        var topicId = s.focus.topicId;
+        if (!s) return { ok: false, error: "no-room" };
+        var topicId = displayedTopicId(s);
         var proposal = ownGhostProposal(topicId);
         if (!proposal) return { ok: false, error: "no-ghost" };
         if (isConsoleOnly(s)) {
@@ -2353,8 +2375,8 @@
     }
     function dismissGhost() {
         var s = ui.session;
-        if (!s || !s.focus) return { ok: false, error: "no-room" };
-        var topicId = s.focus.topicId;
+        if (!s) return { ok: false, error: "no-room" };
+        var topicId = displayedTopicId(s);
         var proposal = ownGhostProposal(topicId);
         if (!proposal) return { ok: false, error: "no-ghost" };
         delete s.ghostProposals[topicId];
@@ -2420,8 +2442,8 @@
     }
     function updateGhostPanel() {
         var s = ui.session;
-        if (!s || !ui.root || !s.focus) return false;
-        var topicId = s.focus.topicId;
+        if (!s || !ui.root || !displayedTopicId(s)) return false;
+        var topicId = displayedTopicId(s);
         var proposal = ownGhostProposal(topicId);
         var widgetHost = ui.root.querySelector("[data-room-canonical-widget]");
         if (widgetHost && typeof widgetHost.__sxSetGhost === "function") {
@@ -2465,6 +2487,83 @@
                 ? window.SX.sxLocalTopicRecord(topicId) : null;
         } catch (e) { return null; }
     }
+    /* Local placard review (Jason 2026-12-19): swipe through
+       historical/proposed placards on THIS device only. Review
+       never changes room focus and never broadcasts. Every live
+       transition returns everyone to the new live topic;
+       unfinished edits (ratings already write on drag) and
+       pending ghosts (per-topic, untouched by navigation) are
+       preserved, so a ghost can be reviewed at leisure. */
+    function reviewDeck(s) {
+        if (!s) return [];
+        var seen = {}, deck = [];
+        function add(tid) {
+            if (tid && !seen[tid]) { seen[tid] = true; deck.push(tid); }
+        }
+        (s.focusHistory || []).forEach(add);
+        if (s.focus) add(s.focus.topicId);
+        (s.questions || []).forEach(function (q) { add(q && q.id); });
+        Object.keys(s.proposedTopics || {}).forEach(add);
+        return deck;
+    }
+    function displayedTopicId(s) {
+        if (!s) return null;
+        if (s.localReviewTopicId && reviewDeck(s).indexOf(s.localReviewTopicId) >= 0)
+            return s.localReviewTopicId;
+        return s.focus ? s.focus.topicId : null;
+    }
+    function setLocalReview(s, topicId) {
+        if (!s) return null;
+        if (!topicId || (s.focus && topicId === s.focus.topicId)) {
+            s.localReviewTopicId = null;
+        } else if (reviewDeck(s).indexOf(topicId) >= 0) {
+            s.localReviewTopicId = topicId;
+        }
+        return displayedTopicId(s);
+    }
+    function stepLocalReview(s, dir) {
+        var deck = reviewDeck(s);
+        if (!deck.length) return null;
+        var cur = displayedTopicId(s);
+        var idx = deck.indexOf(cur);
+        if (idx < 0) idx = s.focus ? deck.indexOf(s.focus.topicId) : 0;
+        var next = Math.max(0, Math.min(deck.length - 1, idx + (dir || 1)));
+        return setLocalReview(s, deck[next]);
+    }
+    function noteLiveFocus(s, focus) {
+        if (!s || !focus || !focus.topicId) return;
+        var prev = s.focus;
+        var transition = !prev || prev.topicId !== focus.topicId ||
+            (Number.isFinite(Number(focus.seq)) && Number(focus.seq) > Number(prev.seq || 0));
+        s.focusHistory = s.focusHistory || [];
+        if (s.focusHistory[s.focusHistory.length - 1] !== focus.topicId)
+            s.focusHistory.push(focus.topicId);
+        /* Live transition returns everyone to the new live topic.
+           Ghost proposals and adjusted ghosts are per-topic and
+           deliberately NOT cleared here. */
+        if (transition) s.localReviewTopicId = null;
+    }
+    function reviewNavHtml(s, shownId) {
+        var deck = reviewDeck(s);
+        if (!s || !s.focus || deck.length < 2 || !shownId) return "";
+        var idx = deck.indexOf(shownId);
+        var reviewing = shownId !== s.focus.topicId;
+        return '<div data-room-review-nav class="safety-row" aria-label="Local placard review">' +
+            '<button type="button" class="action-btn" data-room-review-prev' +
+            (idx <= 0 ? " disabled" : "") + ' aria-label="Previous placard (local review)">‹ Prev</button>' +
+            '<span class="safety-hint" data-room-review-state>' +
+            (reviewing
+                ? "Reviewing locally — room is on " + esc(topicLabel(s.focus.topicId)) +
+                  ". Swiping changes only this device."
+                : "Live topic · swipe or use Prev/Next to review placards locally") +
+            " (" + (idx + 1) + " of " + deck.length + ")</span>" +
+            '<button type="button" class="action-btn" data-room-review-next' +
+            (idx >= deck.length - 1 ? " disabled" : "") + ' aria-label="Next placard (local review)">Next ›</button>' +
+            (reviewing
+                ? '<button type="button" class="action-btn primary" data-room-review-live>Return to Live</button>'
+                : "") +
+            "</div>";
+    }
     function proposedTopicPanelHtml(s, topicId) {
         var rec = proposedTopicRecord(topicId);
         if (!rec) return "";
@@ -2478,7 +2577,7 @@
             '<div class="safety-row">' +
             (promoted ? '<span class="safety-hint">Kept in your local skin, marked yours.</span>'
                 : '<button type="button" class="action-btn" data-room-promote-topic>Keep in my map</button>') +
-            ((s.role === "host" || isBreakoutFacilitator(s))
+            (((s.role === "host" || isBreakoutFacilitator(s)) && s.focus && s.focus.topicId === topicId)
                 ? '<button type="button" class="action-btn" data-room-veto-topic>Veto topic</button>' : "") +
             '</div></section>';
     }
@@ -4334,6 +4433,8 @@
         this.agenda = null;
         this.focus = null;              // {topicId, stepIndex, seq, source, outsideAgenda}
         this.focusSeq = 0;
+        this.focusHistory = [];         // topicIds in live order (local review deck)
+        this.localReviewTopicId = null; // LOCAL review only; never room focus
         this.agendaStartedAt = null;    // epoch ms for timed agenda
         this.agendaPausedElapsed = null;
         this.serverClock = null;        // server-authoritative clock state
@@ -5339,6 +5440,7 @@
         }
         var stepIndex = Number.isInteger(focus.stepIndex)
             ? focus.stepIndex : agendaStepForTopic(this.agenda, focus.topicId);
+        noteLiveFocus(this, focus);
         this.focus = {
             topicId: focus.topicId,
             stepIndex: stepIndex,
@@ -5390,6 +5492,7 @@
         if (Number.isFinite(seq)) this._breakoutFocusSeq[groupId] = seq;
         var stepIndex = Number.isInteger(focus.stepIndex)
             ? focus.stepIndex : agendaStepForTopic(this.agenda, focus.topicId);
+        noteLiveFocus(this, focus);
         this.focus = {
             topicId: focus.topicId, stepIndex: stepIndex,
             seq: Number.isFinite(seq) ? seq : last,
@@ -8080,6 +8183,30 @@
                 }, 50);
             }
         });
+        /* Mobile swipe through placards = local review only.
+           Horizontal swipe starting outside the widget, reasons,
+           buttons and inputs steps the deck; it never posts,
+           never moves room focus. */
+        var reviewTouch = null;
+        card.addEventListener("touchstart", function (ev) {
+            var t = ev.target;
+            if (!t.closest || !t.closest("[data-room-review-deck]")) { reviewTouch = null; return; }
+            if (t.closest("[data-room-canonical-widget],[data-room-reasons],button,input,select,textarea,details,a")) {
+                reviewTouch = null; return;
+            }
+            var touch = ev.changedTouches && ev.changedTouches[0];
+            reviewTouch = touch ? { x: touch.clientX, y: touch.clientY } : null;
+        }, { passive: true });
+        card.addEventListener("touchend", function (ev) {
+            if (!reviewTouch || !ui.session) { reviewTouch = null; return; }
+            var touch = ev.changedTouches && ev.changedTouches[0];
+            var start = reviewTouch; reviewTouch = null;
+            if (!touch) return;
+            var dx = touch.clientX - start.x, dy = touch.clientY - start.y;
+            if (Math.abs(dx) < 56 || Math.abs(dy) > 44) return;
+            stepLocalReview(ui.session, dx < 0 ? 1 : -1);
+            renderLive(true);
+        }, { passive: true });
         card.addEventListener("click", function (ev) {
             var t = ev.target;
             if (t.matches("[data-room-scribe-form]")) {
@@ -8111,6 +8238,9 @@
             if (t.matches("[data-room-rate-here]")) { setRatingParticipation(true); return; }
             if (t.matches("[data-room-console-only]")) { setRatingParticipation(false); return; }
             if (t.matches("[data-room-signal-reasons]")) { signalUndiscussedReasons(); return; }
+            if (t.matches("[data-room-review-prev]")) { stepLocalReview(ui.session, -1); renderLive(true); return; }
+            if (t.matches("[data-room-review-next]")) { stepLocalReview(ui.session, 1); renderLive(true); return; }
+            if (t.matches("[data-room-review-live]")) { setLocalReview(ui.session, null); renderLive(true); return; }
             if (t.matches("[data-room-ghost-confirm]")) { confirmGhost(); return; }
             if (t.matches("[data-room-ghost-dismiss]")) { dismissGhost(); return; }
             var reasonBtn = t.closest ? t.closest("[data-room-reason]") : null;
@@ -13255,7 +13385,7 @@
                   'Signal Steward about ' + unsignaled.length + ' undiscussed pick' +
                   (unsignaled.length === 1 ? '' : 's') + '</button></p>'
                 : '') +
-            '<details data-room-all-reasons><summary title="Overview only — currently discussed first, earlier next, untouched after. The pole tips above are the main place to tag reasons.">All reasons</summary>' +
+            '<details data-room-all-reasons><summary title="Overview only — currently discussed first, earlier next, untouched after. The pole tips above are the main place to tag reasons.">All Reasons</summary>' +
             '<div data-room-reason-list>';
         entries.forEach(function (e) {
             var ref = e.ref, group = e.group, reason = e.reason;
@@ -13300,7 +13430,7 @@
     }
     function updateReasonPanel(force) {
         var s = ui.session;
-        if (!s || !ui.root || !s.focus) return false;
+        if (!s || !ui.root || !displayedTopicId(s)) return false;
         refreshPoleTipReasons();
         var panel = ui.root.querySelector("[data-room-reasons]");
         // Never reorder under a finger/keyboard focus: queue the
@@ -13315,7 +13445,7 @@
             }, 1200);
             return false;
         }
-        var html = reasonPanelHtml(s, s.focus.topicId);
+        var html = reasonPanelHtml(s, displayedTopicId(s));
         if (!html) {
             if (panel) panel.remove();
             return true;
@@ -13776,18 +13906,23 @@
                 '<div class="safety-row"><button type="button" class="action-btn primary" data-room-allow-config>Allow setup change</button>' +
                 '<button type="button" class="action-btn" data-room-reject-config>Keep current setup</button></div></div>';
         }
-        var q2 = s.focus ? { id: s.focus.topicId, label: topicLabel(s.focus.topicId) }
+        var shownId = displayedTopicId(s);
+        var q2 = shownId ? { id: shownId, label: topicLabel(shownId) }
             : (s.step >= 0 ? s.questions[s.step] : null);
+        var reviewing = !!(s.focus && shownId && shownId !== s.focus.topicId);
         if (!q2) {
             topicHtml += '<p class="safety-hint">' + (s.role === "host"
                 ? "When your group is in, start the first topic — or invite the Steward and let it meander."
                 : "Waiting for the host or Steward to focus the first topic…") + "</p>";
             topicHtml += groupOverlayHtml(s);
         } else {
-            var stepLabel = s.focus && s.agenda && s.focus.stepIndex >= 0
+            var stepLabel = !reviewing && s.focus && s.agenda && s.focus.stepIndex >= 0
                 ? "Step " + (s.focus.stepIndex + 1) + " of " + s.agenda.steps.length + " · "
                 : "";
-            topicHtml += '<p data-room-step><strong>' + esc(stepLabel) + esc(q2.label) + "</strong></p>";
+            topicHtml += reviewNavHtml(s, q2.id);
+            topicHtml += '<div data-room-review-deck data-reviewing="' + reviewing + '">' +
+                '<p data-room-step><strong>' + esc(stepLabel) + esc(q2.label) + "</strong>" +
+                (reviewing ? ' <span class="safety-hint">(local review)</span>' : "") + "</p>";
             if (s.role === "host" || s.admitted) {
                 if (isMapTopic(q2.id)) {
                     topicHtml += '<div data-room-canonical-widget data-topic-id="' + esc(q2.id) + '"></div>' +
@@ -13801,6 +13936,7 @@
                     topicHtml += '<p class="safety-hint">This step has no map topic, so there is no widget to rate.</p>';
                 }
             }
+            topicHtml += "</div>";
         }
         var nudge = nudgeHtml(s);
         var shareHtml = sharingHtml(s);
@@ -14138,6 +14274,9 @@
         clockStepsMetadata: clockStepsMetadata,
         stripForSpeech: stripForSpeech, speakText: speakText,
         focusTopic: focusTopic, openAgendaRoom: openAgendaRoom,
+        reviewDeck: reviewDeck, displayedTopicId: displayedTopicId,
+        setLocalReview: setLocalReview, stepLocalReview: stepLocalReview,
+        reviewNavHtml: reviewNavHtml,
         allowPendingFocus: allowPendingFocus, rejectPendingFocus: rejectPendingFocus,
         normalizeFloorState: normalizeFloorState, applyFloorAction: applyFloorAction,
         tapFloor: tapFloor, handleFloorIntent: handleFloorIntent, floorHtml: floorHtml,

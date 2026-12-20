@@ -242,3 +242,38 @@
 .pw button.pw-tip-reason.is-inferred{border:2px dashed #c084fc;background:rgba(192,132,252,.13)}
 .pw button.pw-tip-reason.is-inferred .pw-tip-reason-mark{color:#d8b4fe;font-weight:900}
 .pw button.pw-tip-reason.is-inferred-excluded{opacity:.62;border-style:dotted}
+
+/* Single-pole vertical track (Jason 2026-12-19): one pole,
+   "This Appeals" at the top, less appeal at the bottom. Filled
+   advocacy puck and ring receptivity puck ride side by side on
+   the one vertical track, independent; appetite is sideways. */
+.pw-single-vertical .pw-poles{flex-direction:column;align-items:center;gap:2px;padding:0;text-align:center}
+.pw-single-vertical .pw-single-appeals{font-weight:800;font-size:14px}
+.pw-single-vertical .pw-pole-less{font-size:11px}
+.pw-single-vertical.pw-one-line .pw-sliders{height:264px}
+.pw-single-vertical .pw-xs-stage{height:264px}
+.pw-single-vertical .pw-xs-track{left:50%;right:auto;top:22px;bottom:22px;width:8px;height:auto;transform:translateX(-50%)}
+.pw-single-vertical .pw-xs-track::before,.pw-single-vertical .pw-xs-track::after{left:-4px;right:-4px;top:auto;bottom:auto;width:auto;height:2px}
+.pw-single-vertical .pw-xs-track::before{top:0}
+.pw-single-vertical .pw-xs-track::after{bottom:0}
+.pw-single-vertical .pw-xs-mid{left:-5px;right:-5px;top:50%;bottom:auto;width:auto;height:1px}
+.pw-single-vertical .pw-xs-puck{top:50%}
+.pw-single-vertical .pw-xs[data-dir=advocacy] .pw-xs-puck{transform:translate(calc(-50% - 21px),-50%)}
+.pw-single-vertical .pw-xs[data-dir=receptivity] .pw-xs-puck{transform:translate(calc(-50% + 21px),-50%)}
+.pw-single-vertical .pw-xs-ghost-puck{top:50%}
+.pw-single-vertical .pw-xs[data-dir=advocacy] .pw-xs-ghost-puck{margin-left:-21px}
+.pw-single-vertical .pw-xs[data-dir=receptivity] .pw-xs-ghost-puck{margin-left:21px}
+.pw-single-vertical .pw-xs-ghost-move{top:auto;width:5px;height:0;transform:translateX(-50%);background:repeating-linear-gradient(180deg,#c084fc 0 7px,transparent 7px 12px)}
+.pw-single-vertical .pw-xs-ghost-move::after{display:none}
+.pw-single-vertical .pw-xs-arm{width:192px;height:78px;transform:translate(-50%,-50%) scaleX(.28)}
+.pw-single-vertical .pw-xs.dragging .pw-xs-arm,.pw-single-vertical .pw-xs.arm-open .pw-xs-arm{transform:translate(-50%,-50%) scaleX(1)}
+.pw-single-vertical .pw-xs-arm .rail{left:16px;right:16px;top:50%;bottom:auto;width:auto;height:6px;margin:-3px 0 0;background:linear-gradient(90deg,var(--red-deep),var(--curious),var(--green-deep))}
+.pw-single-vertical .pw-xs-tick{top:calc(50% - 6px);width:1px;height:12px}
+.pw-single-vertical .pw-xs-tick span{left:-8px;top:15px}
+.pw-single-vertical .pw-xs-tick.zero{top:calc(50% - 9px);width:1px;height:18px}
+.pw-single-vertical .pw-xs-ghost-appetite{top:calc(50% - 11px);left:auto;width:3px;height:22px}
+.pw-single-vertical .pw-xs-arm-labels .left,.pw-single-vertical .pw-xs-arm-labels .right{position:absolute;top:4px;font-size:.58rem;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
+.pw-single-vertical .pw-xs-arm-labels .left{left:6px;color:var(--red-deep)}
+.pw-single-vertical .pw-xs-arm-labels .right{right:6px;color:var(--green-deep)}
+.pw-single-vertical.pw-compact.pw-one-line .pw-sliders{height:200px}
+.pw-single-vertical.pw-compact .pw-xs-stage{height:200px}

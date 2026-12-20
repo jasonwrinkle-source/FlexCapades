@@ -40,7 +40,7 @@ assert.match(host, /container\.__sxRefreshPoleTipReasons/);
 // --- Sentinel room: demoted list, Signal outside disclosure, wiring ---
 const roomSrc = read("app/js/modules/10h-sentinel-room.js");
 assert.match(roomSrc, /Tap a pole label on the widget above/);
-assert.match(roomSrc, /<details data-room-all-reasons><summary title="Overview only[^"]*">All reasons<\/summary>/);
+assert.match(roomSrc, /<details data-room-all-reasons><summary title="Overview only[^"]*">All Reasons<\/summary>/);
 assert.match(roomSrc, /Overview only/);
 assert.ok(roomSrc.indexOf("data-room-signal-reasons") <
   roomSrc.indexOf("<details data-room-all-reasons>"),

@@ -147,13 +147,18 @@
           if (bag && typeof bag.give === "number") {
             return { lean: liveClamp(bag.give), app: liveClamp(typeof bag.intensity === "number" ? bag.intensity : bag.give) };
           }
+          /* Named sole pole (monopole): bag carries the pole key. */
+          if (bag && keys.length === 1 && typeof bag[keys[0]] === "number") {
+            return { lean: liveClamp(bag[keys[0]]),
+                     app: liveClamp(typeof bag.intensity === "number" ? bag.intensity : bag[keys[0]]) };
+          }
           return null;
         }
         var a = giveReceive ? crossSeed(null, "give", "giveIntensity")
               : single ? (crossSeed(advBag, "give", "giveIntensity") || crossSeed(null, "give", "giveIntensity"))
               : crossSeed(advBag, "line", "intensity");
         var r = giveReceive ? crossSeed(null, "receive", "receiveIntensity")
-              : single ? (crossSeed(recBag, "receive", "receiveIntensity") || a)
+              : single ? crossSeed(recBag, "receive", "receiveIntensity")
               : crossSeed(recBag, "line", "intensity");
         if (a) { opts.adv = a.lean; opts.advApp = a.app; snap.advCommon = a.common || 0; }
         else opts.adv = null; // unrated flank: ghost puck, no position
