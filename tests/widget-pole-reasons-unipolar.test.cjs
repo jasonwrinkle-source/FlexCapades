@@ -156,3 +156,14 @@ test("disc colour feedback kept, ring same family but subtler", () => {
     assert.ok(js.includes("puck.style.borderColor"),
         "ring feedback is stroke colour, disc/ring distinction kept");
 });
+
+test("gradient bar; puck and triangle marker share gradient colour", () => {
+    assert.ok(css.includes(
+        ".pw-unipolar-track::before") &&
+        css.includes("linear-gradient(90deg,var(--red-deep),var(--curious),var(--green-deep))"),
+        "bar itself is red-yellow-green gradient scale");
+    assert.ok(!js.includes('ctx.fillStyle = "#000"'),
+        "triangle pole-coloured at all times, never black at rest");
+    assert.ok(js.includes("el.style.borderWidth"),
+        "receptivity ring thickness scales subtly");
+});

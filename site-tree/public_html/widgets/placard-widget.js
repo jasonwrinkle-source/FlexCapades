@@ -1396,6 +1396,8 @@ function render(container, topic, topicId, state, opts) {
       ctx.moveTo(V[0].x, V[0].y); ctx.lineTo(V[1].x, V[1].y); ctx.lineTo(V[2].x, V[2].y);
       ctx.closePath();
       ctx.clip();
+      // Triangle straight-up coloured according to the poles at
+      // all times (Jason 2026-12-19 final; black-at-rest reversed).
       ctx.drawImage(gradCache.img, gradCache.minX, gradCache.minY);
       ctx.restore();
       ctx.beginPath();
@@ -1534,7 +1536,10 @@ function render(container, topic, topicId, state, opts) {
         // Triangle shading itself stays pole-coloured as now.
         var ifrac = (shapeState[flank].intensity || 0) / 300;
         if (flank === "advocacy") el.style.background = interestColor(ifrac, 1);
-        else el.style.borderColor = interestColor(ifrac, 0.55);
+        else {
+          el.style.borderColor = interestColor(ifrac, 0.55);
+          el.style.borderWidth = (3 + 3 * Math.min(1, Math.abs(ifrac))) + "px";
+        }
         el.classList.toggle("pw-puck-unrated", shapeState[flank].rated === false);
         el.classList.toggle("pw-puck-off", !!(dragPoint && dragPoint.flank === flank && dragPoint.outside));
       });
