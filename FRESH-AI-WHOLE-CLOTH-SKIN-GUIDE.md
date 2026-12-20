@@ -27,6 +27,13 @@
 If you are tempted to peek at an existing skin "just for the format," re-read the schema
 in §2 instead. It is complete. Do not peek.
 
+**Seeded provenance (owner ruling, 2026-12-20).** If your commission is not
+clean-room — you were shown the registry, filenames, guide examples, or another
+skin's format before building — say so plainly in your provenance declaration.
+Seeded work is admissible when declared and independently reviewed; clean-room
+is reserved for re-research of existing skins. What fails is an undeclared
+exposure or a clean-room claim your work does not support (§7.2).
+
 ---
 
 ## 1. What you are building
@@ -42,9 +49,10 @@ positions on those topics, plus the research that backs the positions.
 - A skin has **archetypes** (the named, emblematic positions — the "ideal types" of the
   domain) and **samples** (concrete example profiles). Archetypes and samples are both
   full profiles with ratings on the skin's topics.
-- A skin has a **meter word** (one word that names what the skin measures — for example
-  `conviction`, `stake`, `sensibility`). Meter words need **not** be unique across skins;
-  reuse is fine.
+- A skin has a **meter word** (one word that names what is actually rated, in the
+  domain's own terms — for example `conviction`, `stake`, `sensibility`). Generic
+  `preference` / `importance` / `appeal` only where that is truthfully the thing
+  rated (§7.2). Meter words need **not** be unique across skins; reuse is fine.
 - A skin has **full research** (§3): the reasons and statistics backing each position,
   so the Scribe can list the backing instead of inventing it.
 - A skin is delivered as **one JSON file** plus **one research document** (§6).
@@ -221,8 +229,9 @@ same object, with `"kind": "archetype"`. There is no separate `archetypes` key.
 Field notes:
 
 - `kind`: `"archetype"` for an archetype (a named ideal type), `"sample"` for a concrete
-  example profile. **A skin needs archetypes.** Aim for at least **6–12 archetypes**
-  that span the domain's positions, plus samples as useful.
+  example profile. **A skin needs archetypes.** Build **eight archetypes** spanning
+  the domain's positions, counter-wing explicitly included and sign-deep in the
+  numbers (§7.2), plus samples as useful.
 - `count`: the number of topics this profile rates (it must match the size of
   `payload.ratings`).
 - `about` / `aboutMe`: plain prose, no jargon. `about` describes the profile;
@@ -691,6 +700,98 @@ Run this checklist over every topic before delivery; it is part of §7.*
   splits archive the parent and children start unrated; merges never
   average. A missing rating means "no position", never neutral, and
   ratings are never extended by inference.
+
+### 7.2 Lessons from the 2026-12-20 whole-cloth reviews (amendment, owner-ruled)
+
+*Seven whole-cloth proposals were independently reviewed on 2026-12-20.
+Every domain earned its place; none was acceptable as delivered, for the
+same structural reasons. The owner ruled the calls below the same day.
+They are part of this guide now — build to them from the start, not as
+fixes after review.*
+
+- [ ] **Counter-poles where a rival position is genuinely held.** A signed
+  monopole registers aversion, but aversion is not a position. Where the
+  other side is a named stance real holders defend — solitude against
+  company, mercy against consistency, contentment against striving,
+  support-first against challenge — it gets its own pole with its own
+  researched reasons, or the packet steelmans one side and improvises
+  the other. A monopole is for the case where the other side is bare
+  negation nobody holds. Test: if your own cast rates a monopole
+  strongly negative, the counter-position exists — pole it. Antonym
+  pairs split into two monopoles double-count one axis as two
+  endorsements; ends of one dimension belong on one line.
+- [ ] **Missing wings are in scope; the count is not a template.** Do not
+  sanitize the domain to its respectable centre: chance and dark play,
+  the non-striver, lifespan beyond the week, touch/money/caregiving
+  between friends — the wing you scoped out is usually where the real
+  disagreement lives. Topic count follows coverage and may grow past
+  any round number. Exactly-40-topics, 36-monopole, six-archetype
+  packages read as template output because they are.
+- [ ] **Eight archetypes, counter-wing embodied, sign-deep.** Opposition
+  must show in the numbers, not only in prose: a cast that disagrees
+  about emphasis but almost never about direction (a few percent
+  negative placements, every profile mean strongly positive) fails
+  coherence-over-sympathy by construction. No single archetype carries
+  the whole counter-wing alone, and an archetype described as resistant
+  must actually rate against things.
+- [ ] **Reasons are holder voice gathered from sources.** A reason is
+  what holders say, in their terms, tied to a source that says it —
+  passage-level locator, not a theme paraphrase. Editorial inference in
+  a possible holder's voice is a hypothesis, and must be labelled as a
+  design proposal in the data if it ships at all. Watch the
+  **technique-inversion trap**: a source saying what a practitioner
+  should do (a guideline, a manual, a technique) does not say why a
+  client, player, or believer wants it. Inverting technique into motive
+  without holder-side evidence is invention wearing a citation.
+- [ ] **Searches must discover, not confirm.** A search log whose queries
+  embed the finished reason text proves nothing except that the author
+  could find their own sentence. Search the synonyms holders actually
+  use, the harms/dislike angle, the counter-position's own vocabulary,
+  and record how each source was actually found. A no-statistic marker
+  is only as good as the searches behind it. Reasons sitting at the
+  two-per-pole floor, single-source, across a whole skin are a flag:
+  deepen thin poles from real sources or flag them thin — never pad.
+- [ ] **The meter names what is actually rated**, in the domain's own
+  terms. Generic preference/importance/appeal only where that is
+  truthfully the thing rated. If the rating is welcome for a move
+  today, conviction held, stake risked — the meter says so.
+- [ ] **Context statistics stay out of pole slots.** A number about the
+  domain generally, sitting in one pole's `statistic` slot, reads as
+  evidence for that pole and endorses one side of a pair. The slot
+  holds a pole-specific verified statistic — number, source, year,
+  population, with its caveats — or the honest no-statistic line.
+  Context numbers live in the research as context. Disclosed, labelled
+  proxies remain allowed; undisclosed ones never are.
+- [ ] **Proposal strength must survive into the artifact.** Boundaries
+  that live only in proposal prose do not exist for the app. Subtitle,
+  scope, exclusions, adult scope, no-matching rules, and safety guards
+  must be encoded where the machinery reads them — `about`, domain,
+  templates, topic data — in the same strength the proposal promised.
+  Where ratings could be misread as permission (receptivity read as
+  standing consent to a technique, a relationship, an act), the consent
+  semantics are encoded in the artifact: what a rating authorizes,
+  what it never authorizes, ask-versus-do, and that a current
+  instruction overrides a stored preference. A guard that does not
+  travel with the data is not a guard.
+- [ ] **Provenance is declared, whatever it is.** Seeded provenance —
+  the author saw the registry, filenames, guide examples, or another
+  skin's format before building — is admissible when declared and
+  independently reviewed. Clean-room is reserved for re-research of
+  existing skins, where contamination would fake independence. What is
+  never admissible is an undeclared exposure or a clean-room claim the
+  work does not support.
+- [ ] **An author preflight is not independent review.** Checking your
+  own package against the review criteria is good practice; naming the
+  result `<skin>-academic-review.md` does not make it the independent
+  review. Label self-checks as self-checks. The signed review record
+  comes from someone who did not build the skin.
+- [ ] **Arithmetic and statistics are verified, not asserted.**
+  Recompute placements, counts, and derived values independently of
+  your own validator; verify every statistic against its source
+  (number, population, year, item) before delivery. Clean arithmetic
+  does not rescue weak geometry or ungrounded reasons — but dirty
+  arithmetic fails a skin that might otherwise pass.
+
 
 ## 8. Independent Research Scope and Domain Registry
 
