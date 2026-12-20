@@ -265,3 +265,38 @@ Not applied / remaining (verification #52 + author debt):
   author has not yet returned fixes for them. Dec 27 check: Chatterine-
   Research reverifies any return against #52, or reports them still open;
   Jason acceptance after, nothing due from him before.
+
+## Targeted return vs verification #52 — applied 2026-12-20 (author, no self-acceptance)
+
+Proposal branch `clawdia/five-skins-2026-12-20` only; nothing live/merged.
+All five author validators pass (0 mismatches) — self-checks, not review.
+Chatterine-Research reverifies Dec 27; Jason acceptance after.
+
+- **Labor:** xla0032 recut Who Does the Housework → Funding Replacement Care
+  (public-replacement-fund / employer-household-pays / family-absorbs-cost)
+  in `labor/build.py` + MOVES, regenerated `laborcapades.json`, `evidence.tsv`,
+  `labor-research.md`, `labor-proposal.md`; Oikos seam in `labor/gen_docs.py`.
+  xla0033 Paid Domestic Work preserved. Debt: 27/109 hypothesis poles
+  (81/327 reasons), 9 poles no negative advocacy.
+- **Kin:** one signed tie rule (greatest absolute, exact tie first-listed)
+  in `kin/build.py`, signed test `kin/validate.py`; named receptivity ties
+  resolve Hearth Keeper xki0017 −10, Childfree Aunt xki0005 −7, Communal
+  Raiser xki0018 −40. xki0010 Pew figure out of pole slot to
+  `kin-research.md` §5 context via `kin/make_docs.py`; pole_stats=0
+  validator-enforced; regenerated JSON/evidence/searches/research.
+- **Soma:** xso0046 remain-unaugmented reason #3 downgraded alone to
+  design-hypothesis (`soma/build.py` reasonList + evidence S15 row);
+  #1–#2 holder-voice S20; validator asserts split. No speaker located —
+  named debt.
+- **Topo:** xto0002 recut remove-barriers vs support-staying, independently
+  rateable, genuine advocates both sides in OVERRIDES (`topo/build.py`);
+  Jansen xto0017/xto0018 + Coulson xto0049 figures to `topo-research.md` §1
+  context only, stats=0 validator-enforced; regenerated JSON/evidence/research.
+- **Thana:** xmo registry recheck (author): 27 live FlexCapades skins on main
+  + proposal prefixes contain no xmo; code search incomplete, not proof —
+  integration still blocked pending independent confirmation Dec 27.
+  Searches cluster-only, 379 reasons hypothesis debt named not faked
+  (`thana/REVISION-NOTES.md`); `thana/SAFETY-TESTS.md` behavioural protocol
+  with empty recorded-results table — not run, no pass claimed.
+- **README** headline counts corrected (47/109/327, 48/96/288, 49/101/303,
+  54/108/327, 49/119/379).
