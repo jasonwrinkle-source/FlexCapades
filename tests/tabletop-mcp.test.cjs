@@ -24,7 +24,7 @@ assert.strictEqual((other.tabletop||[]).length,0,"non-host dropped");
 other.apply({kind:"tabletop",from:"host1"},{kind:"choice",client_id:"c9",audience:"party",prompt:"Door?",options:[{id:"a",label:"A"},{id:"b",label:"B"}]});
 assert.strictEqual(other.tabletop.length,1,"party choice lands");
 assert.match(room.tabletopHtml(other),/data-room-tabletop-choice/);
-assert.match(room.tabletopHtml(guest),/For your eyes only/);
+assert.match(room.tabletopHtml(guest),/Host-visible/);
 // server contract
 const mcp=fs.readFileSync("site-tree/public_html/mcp/mcp.php","utf8");
 const lib=fs.readFileSync("site-tree/public_html/mcp/lib.php","utf8");

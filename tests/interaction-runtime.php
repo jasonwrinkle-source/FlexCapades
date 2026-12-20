@@ -61,6 +61,9 @@ refused(fn()=>ix_call('interaction_events',$private,['subject'=>'unrelated']));
 refused(fn()=>events_ix(['room_binding'=>'b']+$private));
 refused(fn()=>get_cards(['reader'=>$host['reader']]+$a));
 check_ix(get_cards($a)['recipient'][0]['box']===fixture_box('dm'));
+check_ix(write_ix($private+['op'=>'status','id'=>'clue','expected_revision'=>1,'request_id'=>'st1'])['delivery']==='queued');
+ix_phone($a+['action'=>'ix_ack','id'=>'clue','revision'=>1]);
+check_ix(write_ix($private+['op'=>'status','id'=>'clue','expected_revision'=>1,'request_id'=>'st2'])['delivery']==='recipient_acked');
 foreach ([$host,$b] as $other) check_ix(get_cards($other)===['party'=>[],'recipient'=>[]]);
 $answer=['action'=>'ix_reply','op'=>'respond','request_id'=>'answerA',
     'audience'=>'recipient','id'=>'clue','expected_revision'=>1,'answer'=>'reply-canary','disclose_to'=>'facilitator'];
@@ -93,7 +96,8 @@ check_ix(!get_cards($a)['party'][0]['answered']);
 ix_phone($a+['request_id'=>'again']+$vote);
 ix_phone($b+['answer'=>[4,0]]+$vote);
 check_ix(events_ix($party)['events']===[]);
-write_ix($party+['id'=>'route','op'=>'close','request_id'=>'finish','expected_revision'=>1]);
+check_ix(get_cards($host)['party'][0]['pending_count']===2);
+write_ix($party+['id'=>'route','op'=>'close','request_id'=>'finish','expected_revision'=>1,'expected_count'=>2]);
 check_ix(count(get_cards($host)['party'][0]['released'])===2);
 check_ix(count(events_ix($party)['events'][0]['answers'])===2);
 refused(fn()=>ix_phone($host+$vote));
@@ -111,7 +115,7 @@ cap_store_update('rooms',function(&$store){
 });
 refused(fn()=>ix_phone(['id'=>'second','request_id'=>'hidden']+$a+$vote));
 ix_phone(['id'=>'second','request_id'=>'onlyOne']+$b+$vote);
-write_ix($party+['id'=>'second','op'=>'close','request_id'=>'closeSecond','expected_revision'=>1]);
+write_ix($party+['id'=>'second','op'=>'close','request_id'=>'closeSecond','expected_revision'=>1,'expected_count'=>3]);
 check_ix(get_cards($host)['party'][2]['released']===[]);
 cap_store_update('rooms',function(&$store){
     $r=&$store['rooms']['session'];
@@ -119,6 +123,9 @@ cap_store_update('rooms',function(&$store){
 });
 refused(fn()=>get_cards($a));
 refused(fn()=>events_ix($private));
+$rev=ix_phone(['room_id'=>'session','seat_id'=>'host','action'=>'ix_revoke','host_secret'=>'host']);
+check_ix($rev['revoked'] && $rev['purged_items']>=0);
+refused(fn()=>get_cards($host));
 cap_store_update('rooms',function(&$store){
     $r=&$store['rooms']['session']; $r['status']='closed'; ix_close($r);
 });

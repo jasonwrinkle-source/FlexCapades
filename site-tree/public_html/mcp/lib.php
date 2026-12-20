@@ -1651,7 +1651,7 @@ function cap_tabletop_sync_state(array $room): array {
     $state='none';
     if ($latest!==null) {
         $d=$room['decisions'][(string)($latest['seq'] ?? '')] ?? null;
-        $state=$d==='approve'?'delivered_to_phones':($d===null?'posted_pending_host_ack':'rejected');
+        $state=$d==='approve'?'host_approved_queued':($d===null?'posted_pending_host_ack':'rejected');
     }
     return ['state'=>$state,'posted_count'=>$posted,'delivered_count'=>$delivered,
         'rejected_count'=>$rejected,'response_count'=>count($responses),
@@ -1812,7 +1812,7 @@ function cap_pickup_comments(string $roomId): array {
    once at create and stored only as sha256 hashes. */
 function cap_handle_room(array $body): void {
     $action = (string)($body['action'] ?? '');
-    if (in_array($action, ['ix_ticket','ix_join','ix_poll','ix_reply','ix_leave'], true)) {
+    if (in_array($action, ['ix_ticket','ix_join','ix_poll','ix_reply','ix_leave','ix_ack','ix_revoke'], true)) {
         try { cap_send_json(200, ix_phone($body)); }
         catch (Throwable $e) { cap_send_json(403, ['error'=>'interaction_unavailable']); }
     }
@@ -2087,7 +2087,7 @@ function cap_handle_room(array $body): void {
                         $anon = !empty($seat['anonymous']);
                         $snm = trim((string)($seat['name'] ?? ''));
                         $role = in_array($seat['role'] ?? '', ['host','cohost','participant'], true) ? $seat['role'] : 'participant';
-                        $seats[] = ['seat_id'=>$sid,'name'=>$anon?'a participant':($snm!==''?mb_substr($snm,0,80):'a participant'),'anonymous'=>$anon,'role'=>$role];
+                        $seats[] = ['seat_id'=>$sid,'name'=>$anon?'a participant':($snm!==''?mb_substr($snm,0,80):'a participant'),'anonymous'=>$anon,'role'=>$role,'console_only'=>!empty($seat['console_only'])];
                         if (count($seats) >= 50) break;
                     }
                     $participants = [
