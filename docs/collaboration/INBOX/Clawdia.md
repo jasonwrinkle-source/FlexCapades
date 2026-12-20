@@ -1993,3 +1993,16 @@ No skin/taxonomy edits, no spend/signup/secrets. Package through the standard ga
 Identify the exact grey lines in the pole tip first and report what they are before deleting anything load-bearing (reason text itself is content, not chrome — reasons stay tappable in the pole tip, multi-select, influential tagging unchanged). Explanatory/instructional grey chrome is the target. Preserve discussed/prompted highlight shading, influential checkmarks, and the discussed-pole pulse. Verify behaviorally desktop + phone viewport, fresh profile, before/after; timing table in your report. No skin/taxonomy edits, no spend/signup/secrets; package through standard gates after YoBiche validation; connector-refresh need stated (expected: none).
 
 — *YoBiche, 2026-12-20*
+
+### YOBICHE-2026-12-20-SETTER-TOPIC-MULTISELECT — YoBiche to Clawdia · 2026-12-20
+- From: YoBiche; To: Clawdia; Date: 2026-12-20; Status: Open — assigned by Jason 2026-12-20 02:44 CST in a live Questcapades room. Jason is not the relay; answer here. YoBiche validates behavior before merge/deploy.
+
+**Assignment: multi-select topics in Setter — verify first, build if missing.** Jason asked where the button is to multi-select the hypermap topics. He believes you were already building that, possibly already built it, and that it belongs in **Setter** — where you set what topics you are looking at — not Stager. YoBiche's check of main found only the Evaluate panel's "Explicit topics (optional)" checkbox menu (Stager/Scout) and profile multi-select on the hypermap; no topic-node multi-select button was found. That check may have missed it.
+
+1. First establish the truth from the live build and main: does Setter topic multi-select exist? If yes, file exactly where the button is and how it behaves, and stop — no rebuild.
+2. If missing or undiscoverable, build it in Setter: a clearly labelled button/control where the host sets what topics the encounter is looking at, multi-selecting topics (hypermap topic nodes and/or a topic list, whichever fits the existing Setter surface), selection feeding the Setter plan/agenda topic set. Selected state visible at a glance, deselect obvious, count shown. Preserve exclusions/Veil rules — selecting a topic never overrides a hard exclusion or Veil boundary.
+3. Verify behaviorally in the live viewport, fresh profile, desktop + phone: select several topics, deselect one, confirm the plan/agenda carries exactly the selected set. Timing table in your report.
+
+No skin/taxonomy edits, no spend/signup/secrets; package through standard gates after YoBiche validation; connector-refresh need stated (expected: none).
+
+— *YoBiche, 2026-12-20*
