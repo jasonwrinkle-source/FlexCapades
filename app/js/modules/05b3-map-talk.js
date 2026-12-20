@@ -186,6 +186,10 @@
     // Additive: the pasted text stays in the box, nothing is
     // recorded before On Deck confirmation, contextual doors remain.
     function sxOpenUniversalPasteback() {
+        /* No window (Jason 2026-12-19): universal paste-back
+           reads the clipboard directly; failure is a floating
+           toast, no screen real estate. */
+        return sxClipboardPasteReceipt(null, null, null);
         var dlg = document.getElementById("sxUniversalPastebackDialog");
         if (!dlg) {
             dlg = document.createElement("dialog");
@@ -220,25 +224,25 @@
     // (no readText, permission denied, empty) error plainly and
     // open the text-field fallback behind its disclosure triangle.
     function sxClipboardPasteReceipt(statusEl, goEl, fallbackEl) {
-        function fail(msg) {
-            if (statusEl) statusEl.textContent = msg + " Paste by hand below instead.";
-            if (fallbackEl) fallbackEl.open = true;
-            var ta = fallbackEl ? fallbackEl.querySelector("textarea") : null;
-            if (ta) ta.focus();
+        function fail() {
+            var msg = "No receipt found on the clipboard.";
+            if (typeof sxShowStatusToast === "function")
+                sxShowStatusToast(msg, { tone: "error" });
+            else if (statusEl) statusEl.textContent = msg;
             return false;
         }
         if (typeof navigator === "undefined" || !navigator.clipboard || typeof navigator.clipboard.readText !== "function") {
-            return Promise.resolve(fail("This browser surface cannot read the clipboard."));
+            return Promise.resolve(fail());
         }
         return navigator.clipboard.readText().then(function (text) {
-            if (!text || !String(text).trim()) return fail("The clipboard is empty — copy the receipt first.");
+            if (!text || !String(text).trim()) return fail();
             var res = sxHandleRatingPaste(String(text), [], goEl, statusEl, null);
             if (res && !res.applied && !(res.profiles && Object.keys(res.profiles).length)) {
-                return fail("No receipt found on the clipboard.");
+                return fail();
             }
             return true;
         }, function () {
-            return fail("Clipboard reading was blocked or is not supported here.");
+            return fail();
         });
     }
     // Copy/paste fields app-wide live behind disclosure triangles

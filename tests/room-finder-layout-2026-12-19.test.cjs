@@ -26,3 +26,16 @@ test('desktop poles percent-positioned, interview prominent, gw drawer',()=>{
  assert.match(read('app/js/modules/10g-cast-builder-evaluate.js'),/data-group-copy-prompt/);
  assert.match(read('app/js/modules/10g-cast-builder-evaluate.js'),/data-view-target="safety"/);
 });
+test('one paste-back, no windows, interview MCP-first',()=>{
+ const hot=read('app/html/02-hot-list.html');
+ assert.doesNotMatch(hot,/sxHotListPasteback|Paste by hand/);
+ assert.ok(hot.indexOf('interviewMeButton')<hot.indexOf('doneOutlineButton'));
+ assert.match(hot,/outline-main-actions/);
+ const talk=read('app/js/modules/05b3-map-talk.js');
+ assert.match(talk,/return sxClipboardPasteReceipt\(null, null, null\)/);
+ assert.match(talk,/No receipt found on the clipboard\./);
+ assert.doesNotMatch(talk,/Paste by hand below instead/);
+ const iv=read('app/js/modules/05b5-interview-me.js');
+ assert.match(iv,/createRoomShell\(\)[\s\S]*copyPromptForAi\(\)/);
+ assert.doesNotMatch(read('app/html/03-views.html'),/interviewMeDialog/);
+});

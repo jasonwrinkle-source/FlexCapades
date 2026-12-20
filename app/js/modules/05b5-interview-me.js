@@ -402,25 +402,36 @@
     }
 
     function sxInterviewMeOpen(ev) {
-        var dialog = byId("interviewMeDialog");
-        var promptEl = byId("interviewMePrompt");
-        var statusEl = byId("interviewMeStatus");
+        /* No window (Jason 2026-12-19): click copies the prompt,
+           toast confirms. MCP first: start/reuse the room and
+           copy the facilitator prompt so the chat AI drives the
+           live widgets; paste-back interview prompt is fallback
+           only. */
+        var room = window.SX && window.SX.sxSentinelRoom;
+        if (room && room.createRoomShell && room.copyPromptForAi) {
+            return room.createRoomShell().then(function () {
+                return room.copyPromptForAi();
+            }).then(function (res) {
+                if (res && res.ok) {
+                    if (typeof sxShowStatusToast === "function")
+                        sxShowStatusToast("Interview prompt copied — paste it into your chat AI; it runs the room over MCP.");
+                    return true;
+                }
+                return sxInterviewMeCopyFallback(ev);
+            }).catch(function () { return sxInterviewMeCopyFallback(ev); });
+        }
+        return sxInterviewMeCopyFallback(ev);
+    }
+    function sxInterviewMeCopyFallback(ev) {
         var text = sxInterviewMePromptText();
-        if (promptEl) promptEl.value = text;
-        if (statusEl) {
-            statusEl.textContent = text
-                ? "Copy this prompt into your AI chat. It walks the questions in Guided Ladder order, one at a time, naming each topic as you just talk — the AI rates from the conversation; paste the receipt back below and it applies, with a movement log and undo On Deck."
-                : "The map is still loading — try again in a moment.";
+        if (!text) {
+            if (typeof sxShowStatusToast === "function")
+                sxShowStatusToast("The map is still loading — try again in a moment.", { tone: "error" });
+            return false;
         }
-        if (dialog && typeof dialog.showModal === "function" && !dialog.open) {
-            try { dialog.showModal(); } catch (e) { dialog.setAttribute("open", ""); }
-        }
-        // Prompt auto-copy (2026-12-14, Jason): opening Interview
-        // Me generates the prompt, so it lands on the clipboard
-        // too. Trusted clicks only.
-        if (ev && ev.isTrusted && text && window.SX && window.SX.sxAutoCopyPrompt) {
-            window.SX.sxAutoCopyPrompt(text, { label: "Interview prompt", statusEl: statusEl, textarea: promptEl, copyBtn: byId("interviewMeCopy") });
-        }
+        if (window.SX && window.SX.sxAutoCopyPrompt)
+            return window.SX.sxAutoCopyPrompt(text, { label: "Interview prompt" });
+        return false;
     }
 
     function sxInterviewMeCopy() {
