@@ -80,11 +80,18 @@ var linkP = document.getElementById("wlLink");
 var linkA = document.getElementById("wlLinkA");
 var entries = [], currentSkin = "questcapades", selectedId = "";
 
+var skinGroup = null, skinGroupLabel = "";
 W.SKINS.forEach(function (s) {
+  if (s[2] && s[2] !== skinGroupLabel) {
+    skinGroupLabel = s[2];
+    skinGroup = document.createElement("optgroup");
+    skinGroup.label = s[2];
+    skinSel.appendChild(skinGroup);
+  }
   var o = document.createElement("option");
   o.value = s[0];
   o.textContent = s[1];
-  skinSel.appendChild(o);
+  (skinGroup || skinSel).appendChild(o);
 });
 
 function seeds() {
