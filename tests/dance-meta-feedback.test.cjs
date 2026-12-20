@@ -23,7 +23,7 @@ assert.match(widget, /" is-highlighted is-highlighted-" \+ st\.highlightState/);
 assert.match(widget, /is-selected/, "selection distinct from highlight");
 assert.match(widget, /Steward is discussing this now/);
 assert.match(widget, /you tagged it influential/);
-assert.match(widget, /data-tip-flank-choice/, "advocacy/receptivity flank choice in tip");
+assert.match(widget, /pw-tip-reasons-flank/, "advocacy and receptivity both shown in tip");
 assert.match(widget, /Mobile tap \(and click\) pins the pole tip/);
 assert.match(widget, /ev\.key === "Escape"/, "escape closes, preserving selections");
 assert.match(widget, /poleReasons\(tipState\.poleKey\)/, "per-pole reasons only");
@@ -39,16 +39,14 @@ assert.match(host, /container\.__sxRefreshPoleTipReasons/);
 
 // --- Sentinel room: demoted list, Signal outside disclosure, wiring ---
 const roomSrc = read("app/js/modules/10h-sentinel-room.js");
-assert.match(roomSrc, /Tap a pole label on the widget above/);
-assert.match(roomSrc, /<details data-room-all-reasons><summary title="Overview only[^"]*">All Reasons<\/summary>/);
-assert.match(roomSrc, /Overview only/);
-assert.ok(roomSrc.indexOf("data-room-signal-reasons") <
-  roomSrc.indexOf("<details data-room-all-reasons>"),
-  "Signal Steward stays discoverable outside the collapsed list");
+assert.ok(!roomSrc.includes("<details data-room-all-reasons>"),
+  "All Reasons cut; reasons only in pole tap overlay");
+assert.match(roomSrc, /data-room-signal-reasons/,
+  "Signal Steward consent button remains");
 assert.match(roomSrc, /getReasonState: function/);
 assert.match(roomSrc, /onReasonToggle: function \(ref\) \{\s*return toggleInfluentialReason\(ref\);/);
 assert.match(roomSrc, /refreshPoleTipReasons\(\);/, "highlight arrival refreshes open tip");
-assert.match(roomSrc, /a tap sends nothing unless you signal/);
+assert.ok(widget.includes("a tap sends nothing)"), "tap sends nothing by itself");
 
 // --- Prompt: invisible sync, map-driven, by-ear, provenance ---
 for (const phrase of [

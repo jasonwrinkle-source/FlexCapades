@@ -74,7 +74,7 @@ assert.match(host, /Named sole pole \(monopole\)/, "named sole pole seeds from i
 
 // --- Sentinel source guards ---
 const roomSrc = readFileSync("app/js/modules/10h-sentinel-room.js", "utf8");
-assert.match(roomSrc, />All Reasons</, "separate All Reasons retained");
+assert.ok(!roomSrc.includes(">All Reasons<"), "All Reasons cut (Jason 2026-12-19)");
 assert.match(roomSrc, /data-room-review-deck/, "swipe deck surface");
 assert.match(roomSrc, /touchstart/, "mobile swipe wired");
 assert.match(roomSrc, /One group per distinct pole/, "reason groups deduped per pole");

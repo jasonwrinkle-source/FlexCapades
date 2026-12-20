@@ -544,11 +544,8 @@ const room = require("../app/js/modules/10h-sentinel-room.js");
   assert.match(acks().at(-1).state_text, /Highlighted discussed reasons:/);
   assert.match(acks().at(-1).state_text, /influential-reason tags are private and never reported/);
   let panel = room.reasonPanelHtml(mcpHost, "xqu0076");
-  assert.match(panel, /is-discussed is-discussed is-current is-flash|is-discussed is-prompted is-current is-flash/);
-  assert.match(panel, /data-reason-id="R:xqu0076:plot-armored-arcs#1"[^>]*aria-pressed="false"/);
-  assert.doesNotMatch(panel, /data-reason-id="R:xqu0076:plot-armored-arcs#2"[^>]*disabled/,
-    "undiscussed reason is tappable");
-  assert.match(panel, /not discussed yet — tap to tag influential/);
+  assert.strictEqual(panel, "",
+    "no All Reasons panel; reasons only in pole tap overlay, signal button only for undiscussed picks");
   const postsBeforeTap = postedKinds.length;
   const bodiesBeforeTap = mcpBodies.length;
   const fakeBtn = (rid, pole, flank, state) => ({
@@ -589,7 +586,7 @@ const room = require("../app/js/modules/10h-sentinel-room.js");
     "R:xqu0076:plot-armored-arcs#2", "plot-armored-arcs", "advocacy", "")), true);
   assert.ok(!reasonWeights["p-host"].xqu0076["R:xqu0076:plot-armored-arcs#2"]);
   panel = room.reasonPanelHtml(mcpHost, "xqu0076");
-  assert.match(panel, /influential in your pole selection/);
+  assert.strictEqual(panel, "", "no reason list panel; overlay only");
   assert.strictEqual(room.toggleInfluentialReason(fakeBtn(
     "R:xqu0076:plot-armored-arcs#1", "plot-armored-arcs", "advocacy", "discussed")), true);
   assert.ok(!reasonWeights["p-host"].xqu0076["R:xqu0076:plot-armored-arcs#1"],
@@ -605,14 +602,18 @@ const room = require("../app/js/modules/10h-sentinel-room.js");
   orderGuest.applyReasonHighlights(hl("R:xqu0076:plot-armored-arcs#2", "plot-armored-arcs"));
   orderGuest.applyReasonHighlights(hl("R:xqu0076:telegraphed-fair-lethality#1", "telegraphed-fair-lethality"));
   orderGuest.applyReasonHighlights(hl("R:xqu0076:plot-armored-arcs#1", "plot-armored-arcs"));
-  let orderPanel = room.reasonPanelHtml(orderGuest, "xqu0076");
-  let ids = [...orderPanel.matchAll(/data-reason-id="([^"]+)"/g)].map((m) => m[1]);
-  assert.deepStrictEqual(ids.slice(0, 3), [
-    "R:xqu0076:plot-armored-arcs#1",
-    "R:xqu0076:telegraphed-fair-lethality#1",
-    "R:xqu0076:plot-armored-arcs#2"], "current, earlier reverse-chronological");
-  assert.match(orderPanel, /data-reason-bucket="current"/);
-  assert.match(orderPanel, /tags are private, never move your rating/);
+  // Ordering now lives in the pole overlay (current lifted
+  // first); state carries current vs earlier for it.
+  const orderState = orderGuest.reasonHighlights.xqu0076;
+  assert.deepStrictEqual(orderState.currentReasons.map((r) => r.reasonId),
+    ["R:xqu0076:plot-armored-arcs#1"], "latest batch is current");
+  assert.deepStrictEqual(
+    orderState.historyReasons.slice().sort((a, b) =>
+      b.addressedOrder - a.addressedOrder).map((r) => r.reasonId),
+    ["R:xqu0076:plot-armored-arcs#1",
+     "R:xqu0076:telegraphed-fair-lethality#1",
+     "R:xqu0076:plot-armored-arcs#2"],
+    "earlier discussed newest-first behind current");
   // this-appeals alias canonicalizes to stored self pole.
   assert.strictEqual(room.validateReasonHighlights({ topicId: "xqu0076", reasons: [
     { reasonId: "R:xqu0076:plot-armored-arcs#1", poleKey: "this-appeals",
@@ -1514,8 +1515,8 @@ const room = require("../app/js/modules/10h-sentinel-room.js");
     /^\[breadcrumb:additional-reason\] continuity of the friendships.*confirmed by Jason/);
   assert.ok(!roomSrc.includes("list.scrollTop = 0"),
     "reason list never force-scrolls to top on refresh/selection");
-  assert.match(roomSrc, /data-room-reasons-topic/,
-    "scroll anchor preserved per topic");
+  assert.ok(!roomSrc.includes("data-room-all-reasons"),
+    "All Reasons cut; overlay scrolls internally");
 
   // ---- Room identity continuity (2026-12-17 live failure) ----
   const seatStore = {};

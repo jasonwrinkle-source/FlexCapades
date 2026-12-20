@@ -259,7 +259,6 @@ var TEMPLATE =
 '<div class="pw-xs" data-dir="advocacy"><div class="pw-xs-head"><span class="pw-xs-name"><span class="pw-xs-dot"></span><span data-pw="adv-name">Advocacy</span></span><span class="pw-xs-vals"></span></div><div class="pw-xs-stage"><div class="pw-xs-arm"><div class="rail"></div></div><div class="pw-xs-track"><div class="pw-xs-mid"></div><div class="pw-xs-puck" tabindex="0" role="slider" aria-valuemin="-100" aria-valuemax="100" aria-label="Advocacy: leaning along the line, appetite up and down"></div></div><div class="pw-xs-bubble"></div><div class="pw-xs-scale"></div></div></div>' +
 '<div class="pw-xs" data-dir="receptivity"><div class="pw-xs-head"><span class="pw-xs-name"><span class="pw-xs-dot"></span><span data-pw="rec-name">Receptivity</span></span><span class="pw-xs-vals"></span></div><div class="pw-xs-stage"><div class="pw-xs-arm"><div class="rail"></div></div><div class="pw-xs-track"><div class="pw-xs-mid"></div><div class="pw-xs-puck" tabindex="0" role="slider" aria-valuemin="-100" aria-valuemax="100" aria-label="Receptivity: leaning along the line, appetite up and down"></div></div><div class="pw-xs-bubble"></div><div class="pw-xs-scale"></div></div></div>' +
 '</div>' +
-'<div class="pw-pole-reasons" data-pw="pole-reasons"></div>' +
 '<label class="pw-note-field"><span>Your note</span><textarea maxlength="255" title="Notes are limited to 255 characters" placeholder="Add a note for this topic…"></textarea></label>' +
 '<label class="pw-note-share"><input type="checkbox"> <span>Share notes on this topic</span><small>Unchecked by default (private on this device). Check to allow Scribe and shared profiles to read every note on this topic. A note already shared can\'t be unshared from copies already sent.</small></label>' +
 '<p class="pw-description" data-pw="desc"></p>' +
@@ -413,7 +412,11 @@ function render(container, topic, topicId, state, opts) {
   root.className = "pw" + (isCross && !isGiveReceive ? " pw-one-line" : "") + (isSingle ? " pw-single pw-single-vertical" : "") + (opts.embed ? " pw-embed" : "") + (opts.compact ? " pw-compact" : "") + (opts.hideTitle ? " pw-hide-title" : "") + (opts.disabled ? " pw-disabled" : "");
   root.setAttribute("role", "dialog");
   root.setAttribute("aria-label", topic.name);
-  if (opts.disabled) { root.setAttribute("aria-disabled", "true"); root.inert = true; }
+  /* Disabled (host console / no recording profile, Jason
+     2026-12-19): only the rating controls are grayed and dead —
+     pucks, intensity bar, sliders. Poles stay fully live: pulse,
+     tap, and the reasons overlay work read-only. Never root.inert. */
+  if (opts.disabled) root.setAttribute("aria-disabled", "true");
   root.innerHTML = TEMPLATE;
   container.innerHTML = "";
   container.appendChild(root);
@@ -2005,6 +2008,7 @@ function render(container, topic, topicId, state, opts) {
     clearTimeout(tipHideTimer);
     tip.hidden = true; tip.style.display = "none";
     tip.classList.remove("pw-tip--reasons");
+    tip.classList.remove("pw-tip--overlay");
     tipState = null;
   }
   function poleReasons(poleKey) {
@@ -2039,95 +2043,87 @@ function render(container, topic, topicId, state, opts) {
     var reasons = found.reasons;
     tip.classList.toggle("pw-tip--reasons", reasons.length > 0);
     if (!reasons.length) return;
-    var poleKey = tipState.poleKey, flank = tipState.flank;
+    var poleKey = tipState.poleKey;
     var wrap = document.createElement("div"); wrap.className = "pw-tip-reasons";
     var head = document.createElement("div"); head.className = "pw-tip-reasons-head";
     head.textContent = (found.topicLevel ? "Reasons people give for this topic" : "Reasons for this pole") +
-      " — tap to tag influential in your pole selection (private; a tap sends nothing)";
+      (opts.disabled ? " — read-only on this device"
+        : " — tap to tag influential in your pole selection (private; a tap sends nothing)");
     wrap.appendChild(head);
-    if (poleKey !== "give" && poleKey !== "receive") {
-      var seg = document.createElement("div");
-      seg.className = "pw-tip-flanks"; seg.setAttribute("role", "group");
-      seg.setAttribute("aria-label", "Flank for reason tags");
-      [["advocacy", flankLabels.advocacy], ["receptivity", flankLabels.receptivity]].forEach(function (pair) {
-        var fb = document.createElement("button");
-        fb.type = "button"; fb.className = "pw-tip-flank";
-        fb.textContent = pair[1];
-        fb.setAttribute("aria-pressed", String(flank === pair[0]));
-        fb.setAttribute("data-tip-flank-choice", pair[0]);
-        fb.addEventListener("click", function (ev) {
-          ev.stopPropagation();
-          if (tipState) { tipState.flank = pair[0]; buildTipReasons(); }
-        });
-        seg.appendChild(fb);
-      });
-      wrap.appendChild(seg);
-    } else {
-      var fl = document.createElement("div");
-      fl.className = "pw-tip-reasons-flank";
-      fl.textContent = flank === "give" ? "Give" : "Receive";
-      wrap.appendChild(fl);
-    }
     var legend = document.createElement("div");
     legend.className = "pw-tip-reasons-legend";
     legend.textContent = "● shaded = Steward is discussing/prompting it · ◐ violet dashed = Steward inferred it may be influential (unconfirmed) · ✓ = you tagged it influential. A highlight or inference is not endorsement.";
     wrap.appendChild(legend);
+    /* Reasons live ONLY here (Jason 2026-12-19, triple-duplication
+       cut): advocacy and receptivity both shown, discussed
+       reasons highlighted and lifted to the top of their flank. */
+    var flanks = (poleKey === "give" || poleKey === "receive")
+      ? [[poleKey, poleKey === "give" ? "Give" : "Receive"]]
+      : [["advocacy", flankLabels.advocacy],
+         ["receptivity", flankLabels.receptivity]];
     var list = document.createElement("div"); list.className = "pw-tip-reasons-list";
-    var ordered = reasons.map(function (r, i) {
-      var st = reasonStateOf(r, poleKey, flank);
-      return { r: r, i: i, st: st,
-        bucket: st.current ? 0 : (st.inferred || st.highlightState || st.earlier) ? 1 : 2 };
-    }).sort(function (a, b) { return a.bucket - b.bucket || a.i - b.i; });
-    ordered.forEach(function (item) {
-      var r = item.r, st = item.st;
-      var b = document.createElement("button");
-      b.type = "button";
-      b.className = "pw-tip-reason" +
-        (st.selected ? " is-selected" : "") +
-        (st.inferred ? " is-inferred" + (st.inferredIncluded ? " is-inferred-included" : " is-inferred-excluded") : "") +
-        (st.highlightState ? " is-highlighted is-highlighted-" + st.highlightState : "") +
-        (st.current ? " is-current" : st.earlier ? " is-earlier" : "") +
-        (st.flash ? " is-flash" : "");
-      b.setAttribute("data-tip-reason-id", r.id);
-      b.setAttribute("data-tip-reason-pole", poleKey);
-      b.setAttribute("data-tip-reason-flank", flank);
-      b.setAttribute("aria-pressed", String(st.selected || (st.inferred && st.inferredIncluded)));
-      if (st.inferred) b.setAttribute("data-tip-reason-inferred", st.inferredIncluded ? "included" : "excluded");
-      if (opts.disabled) b.disabled = true;
-      var stateText = st.highlightState === "discussed"
-        ? (st.current ? "Steward is discussing this now" : "Steward discussed this earlier")
-        : st.highlightState === "prompted"
-        ? (st.current ? "Steward is prompting this for consideration" : "Steward prompted this earlier")
-        : "not discussed yet";
-      b.setAttribute("aria-label", r.text + " — " + stateText +
-        (st.selected ? "; you tagged it influential"
-          : st.inferred ? "; Steward inferred this may be influential, unconfirmed; tap to " +
-            (st.inferredIncluded ? "exclude it from the ghost proposal" : "include it in the ghost proposal")
-          : "; tap to tag influential"));
-      var mark = document.createElement("span");
-      mark.className = "pw-tip-reason-mark"; mark.setAttribute("aria-hidden", "true");
-      mark.textContent = st.selected ? "✓" : (st.inferred ? "◐" : (st.highlightState ? "●" : "○"));
-      var text = document.createElement("span");
-      text.className = "pw-tip-reason-text"; text.textContent = r.text;
-      var meta = document.createElement("span");
-      meta.className = "pw-tip-reason-meta";
-      meta.textContent = stateText + (st.selected
-        ? " · influential in your pole selection"
-        : st.inferred ? " · ◐ inferred influential — unconfirmed" +
-          (st.inferredIncluded ? " · included in ghost" : " · excluded from ghost")
-        : "");
-      b.appendChild(mark); b.appendChild(text); b.appendChild(meta);
-      b.addEventListener("click", function (ev) {
-        ev.stopPropagation();
-        clearTimeout(tipHideTimer);
-        var key = r.id + "|" + flank;
-        if (typeof opts.onReasonToggle === "function") {
-          opts.onReasonToggle({ reasonId: r.id, poleKey: poleKey, flank: flank, text: r.text });
-        } else if (internalReasonSel[key]) delete internalReasonSel[key];
-        else internalReasonSel[key] = true;
-        refreshTipReasons();
+    flanks.forEach(function (pair) {
+      var flank = pair[0];
+      var fh = document.createElement("div");
+      fh.className = "pw-tip-reasons-flank";
+      fh.textContent = pair[1];
+      list.appendChild(fh);
+      var ordered = reasons.map(function (r, i) {
+        var st = reasonStateOf(r, poleKey, flank);
+        return { r: r, i: i, st: st,
+          bucket: st.current ? 0 : (st.inferred || st.highlightState || st.earlier) ? 1 : 2 };
+      }).sort(function (a, b) { return a.bucket - b.bucket || a.i - b.i; });
+      ordered.forEach(function (item) {
+        var r = item.r, st = item.st;
+        var b = document.createElement("button");
+        b.type = "button";
+        b.className = "pw-tip-reason" +
+          (st.selected ? " is-selected" : "") +
+          (st.inferred ? " is-inferred" + (st.inferredIncluded ? " is-inferred-included" : " is-inferred-excluded") : "") +
+          (st.highlightState ? " is-highlighted is-highlighted-" + st.highlightState : "") +
+          (st.current ? " is-current" : st.earlier ? " is-earlier" : "") +
+          (st.flash ? " is-flash" : "");
+        b.setAttribute("data-tip-reason-id", r.id);
+        b.setAttribute("data-tip-reason-pole", poleKey);
+        b.setAttribute("data-tip-reason-flank", flank);
+        b.setAttribute("aria-pressed", String(st.selected || (st.inferred && st.inferredIncluded)));
+        if (st.inferred) b.setAttribute("data-tip-reason-inferred", st.inferredIncluded ? "included" : "excluded");
+        if (opts.disabled) b.disabled = true;
+        var stateText = st.highlightState === "discussed"
+          ? (st.current ? "Steward is discussing this now" : "Steward discussed this earlier")
+          : st.highlightState === "prompted"
+          ? (st.current ? "Steward is prompting this for consideration" : "Steward prompted this earlier")
+          : "not discussed yet";
+        b.setAttribute("aria-label", r.text + " — " + stateText +
+          (st.selected ? "; you tagged it influential"
+            : st.inferred ? "; Steward inferred this may be influential, unconfirmed; tap to " +
+              (st.inferredIncluded ? "exclude it from the ghost proposal" : "include it in the ghost proposal")
+            : "; tap to tag influential"));
+        var mark = document.createElement("span");
+        mark.className = "pw-tip-reason-mark"; mark.setAttribute("aria-hidden", "true");
+        mark.textContent = st.selected ? "✓" : (st.inferred ? "◐" : (st.highlightState ? "●" : "○"));
+        var text = document.createElement("span");
+        text.className = "pw-tip-reason-text"; text.textContent = r.text;
+        var meta = document.createElement("span");
+        meta.className = "pw-tip-reason-meta";
+        meta.textContent = stateText + (st.selected
+          ? " · influential in your pole selection"
+          : st.inferred ? " · ◐ inferred influential — unconfirmed" +
+            (st.inferredIncluded ? " · included in ghost" : " · excluded from ghost")
+          : "");
+        b.appendChild(mark); b.appendChild(text); b.appendChild(meta);
+        b.addEventListener("click", function (ev) {
+          ev.stopPropagation();
+          clearTimeout(tipHideTimer);
+          var key = r.id + "|" + flank;
+          if (typeof opts.onReasonToggle === "function") {
+            opts.onReasonToggle({ reasonId: r.id, poleKey: poleKey, flank: flank, text: r.text });
+          } else if (internalReasonSel[key]) delete internalReasonSel[key];
+          else internalReasonSel[key] = true;
+          refreshTipReasons();
+        });
+        list.appendChild(b);
       });
-      list.appendChild(b);
     });
     wrap.appendChild(list);
     tipSlot.appendChild(wrap);
@@ -2137,7 +2133,6 @@ function render(container, topic, topicId, state, opts) {
      without closing/reopening. Hosts call this through the mount
      container handle. */
   function refreshTipReasons() {
-    if (typeof buildPoleReasons === "function") buildPoleReasons();
     if (typeof syncPoleFlash === "function") syncPoleFlash();
     if (!tipState || tip.hidden) return false;
     var oldList = tipSlot.querySelector(".pw-tip-reasons-list");
@@ -2152,121 +2147,6 @@ function render(container, topic, topicId, state, opts) {
       if (next) next.focus();
     }
     return true;
-  }
-
-  /* Reasons listed on/under their poles (Jason 2026-12-19): every
-     pole carries its own reason list in the widget, grouped under
-     the pole's name — not only in the room's All Reasons overview
-     and not only inside a hard-to-activate hovertip. Same tagging
-     contract as the pole tip: tap tags influential on the person's
-     own profile for the chosen flank, sends nothing by itself,
-     Steward highlights/inferences stay visually distinct. Compact
-     row embeds skip the lists (row size); the tip still serves. */
-  var poleReasonFlank = {};
-  function buildPoleReasons() {
-    var slot = $("pole-reasons");
-    if (!slot) return;
-    slot.innerHTML = "";
-    if (opts.compact) return;
-    var any = false;
-    poles.forEach(function (pole, i) {
-      var found = poleReasons(pole.key);
-      if (!found.reasons.length) return;
-      any = true;
-      var flank = poleReasonFlank[pole.key] || "advocacy";
-      var section = document.createElement("section");
-      section.className = "pw-pole-reason-group";
-      section.setAttribute("data-pole-reasons", pole.key);
-      section.setAttribute("aria-label",
-        "Reasons for " + (pole.label || pole.key));
-      var head = document.createElement("div");
-      head.className = "pw-pole-reason-head";
-      var name = document.createElement("span");
-      name.className = "pw-pole-reason-name";
-      name.style.color = poleColor(i);
-      name.textContent = pole.label || pole.key;
-      head.appendChild(name);
-      if (pole.key !== "give" && pole.key !== "receive") {
-        var seg = document.createElement("div");
-        seg.className = "pw-tip-flanks pw-pole-reason-flanks";
-        seg.setAttribute("role", "group");
-        seg.setAttribute("aria-label", "Flank for reason tags");
-        [["advocacy", flankLabels.advocacy],
-         ["receptivity", flankLabels.receptivity]].forEach(function (pair) {
-          var fb = document.createElement("button");
-          fb.type = "button"; fb.className = "pw-tip-flank";
-          fb.textContent = pair[1];
-          fb.setAttribute("aria-pressed", String(flank === pair[0]));
-          fb.addEventListener("click", function () {
-            poleReasonFlank[pole.key] = pair[0];
-            buildPoleReasons();
-          });
-          seg.appendChild(fb);
-        });
-        head.appendChild(seg);
-      }
-      section.appendChild(head);
-      var list = document.createElement("div");
-      list.className = "pw-pole-reason-list";
-      var ordered = found.reasons.map(function (r, j) {
-        var st = reasonStateOf(r, pole.key, flank);
-        return { r: r, j: j, st: st,
-          bucket: st.current ? 0
-            : (st.inferred || st.highlightState || st.earlier) ? 1 : 2 };
-      }).sort(function (a, b) {
-        return a.bucket - b.bucket || a.j - b.j;
-      });
-      ordered.forEach(function (item) {
-        var r = item.r, st = item.st;
-        var b = document.createElement("button");
-        b.type = "button";
-        b.className = "pw-tip-reason" +
-          (st.selected ? " is-selected" : "") +
-          (st.inferred ? " is-inferred" +
-            (st.inferredIncluded ? " is-inferred-included"
-                                 : " is-inferred-excluded") : "") +
-          (st.highlightState ? " is-highlighted is-highlighted-" +
-            st.highlightState : "") +
-          (st.current ? " is-current" : st.earlier ? " is-earlier" : "") +
-          (st.flash ? " is-flash" : "");
-        b.setAttribute("data-pole-reason-id", r.id);
-        b.setAttribute("data-pole-reason-pole", pole.key);
-        b.setAttribute("data-pole-reason-flank", flank);
-        b.setAttribute("aria-pressed",
-          String(st.selected || (st.inferred && st.inferredIncluded)));
-        if (opts.disabled) b.disabled = true;
-        var mark = document.createElement("span");
-        mark.className = "pw-tip-reason-mark";
-        mark.setAttribute("aria-hidden", "true");
-        mark.textContent = st.selected ? "✓"
-          : (st.inferred ? "◐" : (st.highlightState ? "●" : "○"));
-        var text = document.createElement("span");
-        text.className = "pw-tip-reason-text";
-        text.textContent = r.text;
-        var meta = document.createElement("span");
-        meta.className = "pw-tip-reason-meta";
-        meta.textContent = (st.current ? "Steward is discussing this now"
-          : st.highlightState ? "Steward prompted this for consideration"
-          : "not discussed yet") +
-          (st.selected ? " · influential in your pole selection"
-          : st.inferred ? " · ◐ inferred influential — unconfirmed" : "");
-        b.appendChild(mark); b.appendChild(text); b.appendChild(meta);
-        b.addEventListener("click", function () {
-          var key = r.id + "|" + flank;
-          if (typeof opts.onReasonToggle === "function") {
-            opts.onReasonToggle({ reasonId: r.id, poleKey: pole.key,
-                                  flank: flank, text: r.text });
-          } else if (internalReasonSel[key]) delete internalReasonSel[key];
-          else internalReasonSel[key] = true;
-          buildPoleReasons();
-          refreshTipReasons();
-        });
-        list.appendChild(b);
-      });
-      section.appendChild(list);
-      slot.appendChild(section);
-    });
-    slot.hidden = !any;
   }
 
   /* Facilitator pole pulse (Jason 2026-12-19, live-ratified):
@@ -2329,17 +2209,25 @@ function render(container, topic, topicId, state, opts) {
         el.removeAttribute("aria-label");
       }
     });
-    root.querySelectorAll("[data-pole-reasons]").forEach(function (el) {
-      var k = el.getAttribute("data-pole-reasons");
-      el.classList.toggle("is-pole-flash-group",
-        (k in current) && !poleFlashSeen[k]);
-    });
   }
-  buildPoleReasons();
   syncPoleFlash();
   container.__sxRefreshPoleTipReasons = refreshTipReasons;
   root.__sxRefreshPoleTipReasons = refreshTipReasons;
   tipClose.addEventListener("click", function (ev) { ev.stopPropagation(); hideTip(); });
+  /* Tap the overlay's own surface (not a reason) to dismiss. */
+  tip.addEventListener("click", function (ev) {
+    if (tipState && tipState.pinned &&
+        tip.classList.contains("pw-tip--overlay") &&
+        !ev.target.closest("button")) hideTip();
+  });
+  if (opts.disabled) {
+    root.querySelectorAll(".pw-puck,.pw-unipolar-puck,input[type=\"range\"]")
+      .forEach(function (el) { el.disabled = true; });
+    root.querySelectorAll(".pw-xs-puck").forEach(function (el) {
+      el.setAttribute("tabindex", "-1");
+      el.setAttribute("aria-disabled", "true");
+    });
+  }
   tip.addEventListener("mouseenter", function () { clearTimeout(tipHideTimer); });
   tip.addEventListener("mouseleave", function () {
     if (tipState && tipState.pinned) return;
@@ -2377,6 +2265,16 @@ function render(container, topic, topicId, state, opts) {
       tip.hidden = false;
       tip.style.display = "grid";
       clearTimeout(tipHideTimer);
+      /* Pinned reasons = near-full-screen overlay covering the
+         widget (Jason 2026-12-19): big, readable, clamped in the
+         viewport, scrolls internally, tap to dismiss. Hover tips
+         keep the small placement below. */
+      var overlay = !!(pin && reasons.length);
+      tip.classList.toggle("pw-tip--overlay", overlay);
+      if (overlay) {
+        tip.style.left = ""; tip.style.top = "";
+        return;
+      }
       var r = el.getBoundingClientRect(), rr = root.getBoundingClientRect();
       if (reasons.length) {
         // Reasons placement v2 (Jason 2026-12-13): only the

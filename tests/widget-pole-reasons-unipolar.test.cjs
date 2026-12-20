@@ -17,20 +17,37 @@ const { readFileSync } = require("node:fs");
 const js = readFileSync("site-tree/public_html/widgets/placard-widget.js", "utf8");
 const css = readFileSync("site-tree/public_html/widgets/placard-widget.css", "utf8");
 
-test("reasons grouped under their poles", () => {
-    assert.ok(js.includes('data-pw="pole-reasons"'), "pole-reasons slot in template");
-    assert.ok(js.includes("function buildPoleReasons()"), "pole reason builder");
-    assert.ok(js.includes('section.setAttribute("data-pole-reasons", pole.key)'),
-        "one group per pole, keyed by pole");
-    assert.ok(js.includes('"Reasons for " + (pole.label || pole.key)'),
-        "group labelled by its pole");
-    assert.ok(js.includes("buildPoleReasons();\n  syncPoleFlash();"),
-        "built on mount");
-    assert.ok(js.includes('if (typeof buildPoleReasons === "function") buildPoleReasons();'),
-        "highlight refresh rebuilds pole lists");
-    assert.ok(css.includes(".pw-pole-reason-group"), "pole reason group styled");
-    assert.ok(css.includes(".pw-compact .pw-pole-reasons{display:none}"),
-        "compact rows skip the lists");
+test("reasons live only in the pole tap overlay", () => {
+    // Jason 2026-12-19 triple-duplication cut: no per-pole lists
+    // under the widget, no All Reasons — pole tap window only.
+    assert.ok(!js.includes("buildPoleReasons"), "per-pole reason lists cut");
+    assert.ok(!js.includes('data-pw="pole-reasons"'), "pole-reasons slot cut");
+    assert.ok(!css.includes(".pw-pole-reason-group"), "pole reason group styles cut");
+    assert.ok(js.includes('tip.classList.toggle("pw-tip--overlay", overlay)'),
+        "pinned reasons take over near-full-screen");
+    assert.ok(css.includes(".pw .pw-tip--overlay{position:fixed;inset:12px;z-index:999"),
+        "overlay clamped in viewport, covering widget");
+    assert.ok(css.includes(".pw .pw-tip--overlay .pw-tip-reasons-list{max-height:none;min-height:0;overflow-y:auto"),
+        "overlay list scrolls internally");
+    assert.ok(js.includes('!ev.target.closest("button")) hideTip();'),
+        "tap overlay surface to dismiss");
+    assert.ok(js.includes('[["advocacy", flankLabels.advocacy],'),
+        "advocacy and receptivity reasons both shown");
+    assert.ok(js.includes("syncPoleFlash();"), "pulse sync on mount");
+});
+
+test("disabled widget: only rating controls dead, poles live", () => {
+    // Host console (Jason 2026-12-19): puck + intensity bar
+    // grayed/disabled; poles, pulse, reasons overlay live.
+    assert.ok(!js.includes("root.inert = true"), "whole widget no longer inert");
+    assert.ok(js.includes('root.querySelectorAll(".pw-puck,.pw-unipolar-puck,input[type=\\"range\\"]")'),
+        "pucks and sliders disabled");
+    assert.ok(css.includes(".pw-disabled .pw-puck,.pw-disabled .pw-unipolar"),
+        "only puck/bar grayed");
+    assert.ok(!css.includes(".pw-disabled{opacity:.55}"),
+        "whole widget no longer dimmed");
+    assert.ok(js.includes('opts.disabled ? " — read-only on this device"'),
+        "host reasons overlay read-only, no tagging");
 });
 
 test("pole hovertip targets are buttons with touch size, tap pins", () => {
@@ -121,14 +138,16 @@ test("discussed pole pulses continuously; tap stops, re-highlight re-pulses", ()
         "discussed reasons lifted to top of pole tip list");
 });
 
-test("All Reasons collapsed by default, trial not deletion", () => {
+test("All Reasons cut entirely; signal button remains", () => {
     const room = readFileSync("app/js/modules/10h-sentinel-room.js", "utf8");
-    assert.ok(room.includes("<details data-room-all-reasons><summary"),
-        "disclosure present, no open attribute by default");
-    assert.ok(room.includes("collapsed by default (trial, Jason 2026-12-19)"),
-        "trial labelled");
-    assert.ok(room.includes("if (allReasons && allReasonsWasOpen && sameTopic) allReasons.open = true;"),
-        "open state survives same-topic refresh only; new topic re-collapses");
+    assert.ok(!room.includes("<details data-room-all-reasons>"),
+        "All Reasons section cut, trial over");
+    assert.ok(!room.includes("data-room-reason-list"),
+        "room reason list cut");
+    assert.ok(room.includes("data-room-signal-reasons"),
+        "Signal Steward consent button remains");
+    assert.ok(room.includes("reasons live only in that pole window"),
+        "facilitator prompt matches the cut");
 });
 
 test("exactly one intensity bar: sync creates once, never appends per draw", () => {

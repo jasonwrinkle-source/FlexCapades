@@ -38,7 +38,7 @@ test("widget-pack duplicate stays deleted; character-mortality is a thin mount",
 
 test("canonical widget: disabled opt, flank labels, read-only reasons", () => {
     assert.ok(canonicalJs.includes("opts.disabled"), "disabled opt");
-    assert.ok(canonicalJs.includes("root.inert = true"), "disabled is inert");
+    assert.ok(!canonicalJs.includes("root.inert = true"), "disabled: poles live, only rating controls dead");
     assert.ok(canonicalJs.includes("flankLabels"), "flankLabels opt");
     assert.ok(!canonicalJs.includes("pw-reasons:"), "no self-selected reasons storage");
     assert.ok(!canonicalJs.includes("click to select yours"), "reasons read-only (2026-12-13 reversal)");

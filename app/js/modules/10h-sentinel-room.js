@@ -2690,7 +2690,7 @@
             "DISCUSSED-REASON HIGHLIGHTS — surface the reasons you actually take up.",
             "When your response discusses a specific recorded reason, or prompts one for consideration, first " + mechanism + ", using only exact reason IDs and pole keys from the full-map appendix. Highlight the few reasons genuinely in play (usually 1–4), never the whole list and never a reason merely because it exists. Use state=\"discussed\" for a reason being talked through and state=\"prompted\" for one you are asking people to consider. Keep advocacy and receptivity separate; give/receive only on give/receive topics, never on single or named-pole topics: name the flank the reason belongs to. Mode \"add\" accumulates as discussion moves; use \"replace\" only to reset the in-play set, and \"clear\" when leaving reasons behind.",
             "This is a blocking reliability step, like topic synchronization: before or as your response takes up a specific recorded reason, execute the highlight, inspect its result, and verify delivery (room_status reason_sync on MCP) before treating phones as updated. If it is rejected for an identifier/pole mismatch, silently correct it from the appendix/error and retry once; never silently ignore a rejection, never announce the tool/marker, and never read reason IDs aloud. Highlight silently while conversation continues naturally.",
-            "On each phone the reasons live in their pole tips: tapping a pole label opens that pole\u2019s reasons, Steward highlights shade/flash there live (discussed stronger, prompted lighter), and a person\u2019s own influential tags are marked distinctly (\u2713) from your highlights; the concatenated all-reasons list is only a secondary overview (current first, earlier newest-first, untouched canonical). Every reason is tappable in its pole tip, multi-select — discussed or not: a tap tags it influential in that person's pole selection and is stored only on that person's own profile. By default you receive no taps, counts, or names, and a highlight or tap never moves anyone's rating, implies agreement/endorsement, or is consent to share. The one exception is explicit consent: a person may press Signal Steward about undiscussed picks, which arrives as a picked_up_comment beginning [undiscussed influential reason] naming only the reasons they chose to signal (their username, or anonymous when Veiled). That signal is consent to discuss those named reasons only — never infer their other tags, rating, or anyone else's. When one arrives, acknowledge the sender (or the anonymous signal), highlight the exact signaled reason(s) before taking them up, and discuss them: a signaled reason is taken up, not noted and skipped — least of all when assent looks unanimous or ratings match, because unanimous assent with an influential reason underneath is noteworthy precisely as a same-rating, different-reasons case. Explore what each person is valuing underneath before moving on; move on only once the difference (or genuine sameness) is understood, the sender withdraws it, or a timed guide truly cannot hold it, and then name when it will be revisited. Interpret a signaled reason through the encounter operation named in the agenda/prompt context: Cross (\u22c8) reads it for similarity — shared ground, and whether matching ratings rest on the same or different reasons converging; Straight (\u2299) reads it for complementarity — how the reason fits or completes other positions and flanks, direction never averaged or contracted; Circle Minus (\u2296) reads it for difference — where it marks a real gap or divergence, as a measure for indaba, not combat, and what might move or qualify a position. Full arc works all three movements in that order. In Co-explore the map mode there is no operation yet: read the signaled reason for discovery — what it opens, what tension it names, what would move the person — and let an operation emerge only if a second participant position genuinely enters. The operation changes the reading, never the consent boundary and never into forced consensus. Do not ignore the signal and do not interrogate the sender about private tags. Do not ask people to tap or signal. Highlighting an existing map reason is not recording a participant-authored/personal reason: if a person gives their own reason that is not on the map, acknowledge and record it through the personal annotation/receipt path, never force-highlight a near match or present it as a map reason. If no recorded reason fits, highlight none.",
+            "On each phone the reasons live in their pole tips: tapping a pole label opens that pole\u2019s reasons, Steward highlights shade/flash there live (discussed stronger, prompted lighter), and a person\u2019s own influential tags are marked distinctly (\u2713) from your highlights; reasons live only in that pole window — there is no all-reasons list — and the discussed pole pulses on the phone until tapped or discussion moves on. Every reason is tappable in its pole tip, multi-select — discussed or not: a tap tags it influential in that person's pole selection and is stored only on that person's own profile. By default you receive no taps, counts, or names, and a highlight or tap never moves anyone's rating, implies agreement/endorsement, or is consent to share. The one exception is explicit consent: a person may press Signal Steward about undiscussed picks, which arrives as a picked_up_comment beginning [undiscussed influential reason] naming only the reasons they chose to signal (their username, or anonymous when Veiled). That signal is consent to discuss those named reasons only — never infer their other tags, rating, or anyone else's. When one arrives, acknowledge the sender (or the anonymous signal), highlight the exact signaled reason(s) before taking them up, and discuss them: a signaled reason is taken up, not noted and skipped — least of all when assent looks unanimous or ratings match, because unanimous assent with an influential reason underneath is noteworthy precisely as a same-rating, different-reasons case. Explore what each person is valuing underneath before moving on; move on only once the difference (or genuine sameness) is understood, the sender withdraws it, or a timed guide truly cannot hold it, and then name when it will be revisited. Interpret a signaled reason through the encounter operation named in the agenda/prompt context: Cross (\u22c8) reads it for similarity — shared ground, and whether matching ratings rest on the same or different reasons converging; Straight (\u2299) reads it for complementarity — how the reason fits or completes other positions and flanks, direction never averaged or contracted; Circle Minus (\u2296) reads it for difference — where it marks a real gap or divergence, as a measure for indaba, not combat, and what might move or qualify a position. Full arc works all three movements in that order. In Co-explore the map mode there is no operation yet: read the signaled reason for discovery — what it opens, what tension it names, what would move the person — and let an operation emerge only if a second participant position genuinely enters. The operation changes the reading, never the consent boundary and never into forced consensus. Do not ignore the signal and do not interrogate the sender about private tags. Do not ask people to tap or signal. Highlighting an existing map reason is not recording a participant-authored/personal reason: if a person gives their own reason that is not on the map, acknowledge and record it through the personal annotation/receipt path, never force-highlight a near match or present it as a map reason. If no recorded reason fits, highlight none.",
             "Facilitation: take initiative, explore distinct reasons rather than repeatedly elaborating one, connect successive topics through the conversation rather than mechanically announcing transitions, and never invent testimony, positions, or agreement for absent or silent participants.",
             "ADAPTABLE PRESENTATION — same map, same topic, your own language: adapt vocabulary, sentence length, examples, pace and abstraction to the audience's stated cognitive level and age (from opted-in profile details in room_status.participants.profiles, the host's brief, or what participants state in the room — never guess age or ability from voice, name or ratings). Kids get concrete words, short sentences, everyday examples and more check-ins; young adults get direct peer language; older adults get unhurried pace, larger context and no condescension; a stated cognitive level is honored plainly without labeling anyone. Different subgroups on the same topic may each hear it in their own register — that is the point. Never simplify away a pole, reason or disagreement, and never talk down: adapting presentation is not diluting content. SAFEGUARDING MINORS: if anyone present is or may be under 18, keep everything age-appropriate — no sexual or romantic content, no personal contact details exchanged, no private one-to-one follow-ups, encourage a parent/guardian or trusted adult's presence, and stop and defer to the host if a topic cannot be made age-appropriate. Adult-only maps/rooms stay adult-only; a minor's presence never widens consent, sharing or Veil boundaries."
         ].join("\n");
@@ -13336,119 +13336,19 @@
         catch (e) { return {}; }
     }
     function reasonPanelHtml(s, topicId) {
+        /* Reasons live ONLY in the pole tap overlay (Jason
+           2026-12-19, triple-duplication cut): no All Reasons
+           list, no per-pole lists under the widget. This panel
+           now carries only the Signal Steward consent button for
+           undiscussed influential picks, when any exist. */
         if (!s || !topicId || isConsoleOnly(s) || (s.role !== "host" && !s.admitted)) return "";
-        var groups = topicReasonGroups(topicId);
-        if (!groups.length) return "";
-        var current = s.reasonHighlights[topicId] || null;
-        var active = {}, history = {}, currentOrder = {};
-        (current ? current.reasons : []).forEach(function (r) { active[reasonHighlightKey(r)] = r; });
-        (current ? current.historyReasons || current.reasons : []).forEach(function (r) { history[reasonHighlightKey(r)] = r; });
-        (current ? current.currentReasons || [] : []).forEach(function (r, i) { currentOrder[reasonHighlightKey(r)] = i; });
-        var weights = ownReasonWeights(topicId);
-        var ghostProposal = (s.ghostProposals || {})[topicId] || null;
-        var ghostReasons = {};
-        (ghostProposal ? ghostProposal.reasons : []).forEach(function (r) {
-            ghostReasons[reasonHighlightKey(r)] = r;
-        });
-        var labels = flankLabels();
-        var flankLabel = function (flank) {
-            if (flank === "give") return "Give";
-            if (flank === "receive") return "Receive";
-            if (flank === "receptivity") return labels[1];
-            return labels[0];
-        };
-        var now = Date.now(), entries = [], original = 0;
-        groups.forEach(function (group) {
-            group.reasons.forEach(function (reason) {
-                var refs = Object.keys(history).map(function (k) { return history[k]; })
-                    .filter(function (r) { return r.reasonId === reason.reasonId; });
-                var weight = weights[reason.reasonId];
-                var selected = !!(weight && weight.source === "manual" && Number(weight.weight) > 0);
-                if (!refs.length) {
-                    refs = [{ reasonId: reason.reasonId, poleKey: group.poleKey,
-                        flank: selected && weight.flank ? weight.flank :
-                            (labels[0] === "Give" ? "give" : "advocacy"), state: null }];
-                }
-                Object.keys(ghostReasons).map(function (k) { return ghostReasons[k]; })
-                    .filter(function (r) { return r.reasonId === reason.reasonId; })
-                    .forEach(function (r) {
-                        if (!refs.some(function (x) {
-                            return reasonHighlightKey(x) === reasonHighlightKey(r);
-                        })) refs.push({ reasonId: r.reasonId, poleKey: r.poleKey,
-                                        flank: r.flank, state: null });
-                    });
-                refs.forEach(function (ref) {
-                    var key = reasonHighlightKey(ref);
-                    var ghostRef = ghostReasons[key] || null;
-                    var isCurrent = Object.prototype.hasOwnProperty.call(currentOrder, key);
-                    var isActive = !!active[key];
-                    var isEarlier = !!history[key] && !isCurrent;
-                    var isSelected = selected && (!weight.flank || weight.flank === ref.flank);
-                    entries.push({ group: group, reason: reason, ref: ref, key: key,
-                        original: original++, isCurrent: isCurrent, isActive: isActive,
-                        isEarlier: isEarlier, isSelected: isSelected,
-                        isInferred: !!ghostRef,
-                        inferredIncluded: !ghostRef || ghostRef.included !== false,
-                        bucket: isCurrent ? 0 : (isEarlier || isSelected || ghostRef ? 1 : 2),
-                        addressedOrder: ref.addressedOrder || 0 });
-                });
-            });
-        });
-        // Live-encounter order only; canonical skin order untouched:
-        // current addressed, earlier discussed newest-first, then
-        // untouched in original order.
-        entries.sort(function (a, b) {
-            if (a.bucket !== b.bucket) return a.bucket - b.bucket;
-            if (a.bucket === 0) return currentOrder[a.key] - currentOrder[b.key];
-            if (a.bucket === 1 && a.addressedOrder !== b.addressedOrder)
-                return b.addressedOrder - a.addressedOrder;
-            return a.original - b.original;
-        });
         var unsignaled = undiscussedReasonPicks(s, topicId)
             .filter(function (pick) { return !pick.signaled; });
-        var html = '<section data-room-reasons aria-label="Reasons for this topic">' +
-            '<p class="safety-hint" style="margin-top:0"><strong title="Tap a pole label on the widget above to tag reasons influential; tags are private, never move your rating, and a tap sends nothing unless you signal undiscussed picks below.">Reasons</strong></p>' +
-            (unsignaled.length
-                ? '<p class="safety-hint"><button type="button" class="action-btn" data-room-signal-reasons title="Optional: sends only those reason texts and your username (anonymous if Veiled) so the Steward discusses them — even if everyone assents, since the same rating may rest on different reasons. Without this, your tags stay private.">' +
-                  'Signal Steward about ' + unsignaled.length + ' undiscussed pick' +
-                  (unsignaled.length === 1 ? '' : 's') + '</button></p>'
-                : '') +
-            '<details data-room-all-reasons><summary title="Overview only, collapsed by default (trial, Jason 2026-12-19) — reasons live under their poles in the widget and a highlighted pole flashes; tap it to surface its highlighted reasons. Currently discussed first, earlier next, untouched after.">All Reasons</summary>' +
-            '<div data-room-reason-list>';
-        entries.forEach(function (e) {
-            var ref = e.ref, group = e.group, reason = e.reason;
-            var flash = (s._flashReasonKeys[topicId + "|" + e.key] || 0) > now;
-            html += '<button type="button" data-room-reason' +
-                ' data-reason-id="' + esc(reason.reasonId) + '"' +
-                ' data-pole-key="' + esc(group.poleKey) + '"' +
-                ' data-flank="' + esc(ref.flank) + '"' +
-                ' data-state="' + esc(ref.state || "") + '"' +
-                ' data-reason-bucket="' + (e.isCurrent ? "current" : e.isEarlier ? "earlier" : "untouched") + '"' +
-                ' aria-pressed="' + !!(e.isSelected || (e.isInferred && e.inferredIncluded)) + '"' +
-                (e.isInferred ? ' data-reason-inferred="' +
-                    (e.inferredIncluded ? "included" : "excluded") + '"' : '') +
-                ' class="sx-room-reason' +
-                (e.isActive ? ' is-discussed is-' + esc(ref.state) : '') +
-                (e.isCurrent ? ' is-current' : e.isEarlier ? ' is-earlier' : '') +
-                (e.isSelected ? ' is-influential' : '') +
-                (e.isInferred ? ' is-inferred' +
-                    (e.inferredIncluded ? ' is-inferred-included' : ' is-inferred-excluded') : '') +
-                (flash ? ' is-flash' : '') + '">' +
-                '<span data-room-reason-mark aria-hidden="true">' +
-                (e.isSelected ? '✓' : (e.isInferred ? '◐' : (e.isActive ? '●' : '○'))) + '</span>' +
-                '<span data-room-reason-text>' + esc(reason.text) + '</span>' +
-                '<span data-room-reason-meta>' + esc(group.poleLabel) + ' · ' + esc(flankLabel(ref.flank)) +
-                (e.isSelected ? ' · influential in your pole selection' :
-                    e.isInferred ? ' · ◐ inferred influential — unconfirmed' +
-                        (e.inferredIncluded ? ' · included in ghost — tap to exclude'
-                                            : ' · excluded from ghost — tap to include') :
-                    e.isCurrent ? ' · now — tap to tag influential' :
-                    e.isEarlier && e.isActive ? ' · earlier — tap to tag influential' :
-                    e.isEarlier ? ' · earlier — tap to tag influential' :
-                    ' · not discussed yet — tap to tag influential') +
-                '</span></button>';
-        });
-        return html + '</div></details></section>';
+        if (!unsignaled.length) return "";
+        return '<section data-room-reasons aria-label="Signal Steward about undiscussed picks">' +
+            '<div class="safety-row"><button type="button" class="action-btn" data-room-signal-reasons title="Optional: sends only those reason texts and your username (anonymous if Veiled) so the Steward discusses them — even if everyone assents, since the same rating may rest on different reasons. Without this, your tags stay private.">' +
+            'Signal Steward about ' + unsignaled.length + ' undiscussed pick' +
+            (unsignaled.length === 1 ? '' : 's') + '</button></div></section>';
     }
     function refreshPoleTipReasons() {
         var host = ui.root && ui.root.querySelector("[data-room-canonical-widget]");
@@ -13461,83 +13361,19 @@
         if (!s || !ui.root || !displayedTopicId(s)) return false;
         refreshPoleTipReasons();
         var panel = ui.root.querySelector("[data-room-reasons]");
-        // Never reorder under a finger/keyboard focus: queue the
-        // refresh until interaction ends (pointerup/focusout timer).
-        var interacting = panel && (ui._reasonPanelPointerDown ||
-            (document.activeElement && panel.contains(document.activeElement)));
-        if (interacting && !force) {
-            ui._reasonPanelPending = true;
-            clearTimeout(ui._reasonPanelTimer);
-            ui._reasonPanelTimer = setTimeout(function () {
-                if (ui._reasonPanelPending) { ui._reasonPanelPending = false; updateReasonPanel(true); }
-            }, 1200);
-            return false;
-        }
         var html = reasonPanelHtml(s, displayedTopicId(s));
         if (!html) {
             if (panel) panel.remove();
             return true;
         }
-        /* Scroll stability (2026-12-16): selecting a reason, a
-           rating update, or a sync refresh must never reset the
-           list to the top or yank the reader. Capture the first
-           visible reason as anchor with its offset, replace, then
-           restore that anchor's position. Only a topic change
-           (new panel topic) starts at the top, where the current
-           reasons sit. */
-        var oldList = panel && panel.querySelector("[data-room-reason-list]");
-        var allReasonsWasOpen = !!(panel && panel.querySelector("[data-room-all-reasons]") &&
-            panel.querySelector("[data-room-all-reasons]").open);
-        var sameTopic = !!(panel && panel.getAttribute("data-room-reasons-topic") === s.focus.topicId);
-        var anchor = null;
-        if (oldList && sameTopic) {
-            var listRect = oldList.getBoundingClientRect();
-            var btns = oldList.querySelectorAll("[data-room-reason]");
-            for (var i = 0; i < btns.length; i++) {
-                var r = btns[i].getBoundingClientRect();
-                if (r.bottom > listRect.top + 1) {
-                    anchor = { id: btns[i].getAttribute("data-reason-id"),
-                        flank: btns[i].getAttribute("data-flank"),
-                        offset: r.top - listRect.top,
-                        scrollTop: oldList.scrollTop };
-                    break;
-                }
-            }
-            if (!anchor) anchor = { scrollTop: oldList.scrollTop };
-        }
         if (panel) {
             var wrap = document.createElement("div");
             wrap.innerHTML = html;
             panel.replaceWith(wrap.firstElementChild);
-            panel = ui.root.querySelector("[data-room-reasons]");
         } else {
             var widget = ui.root.querySelector("[data-room-canonical-widget]");
             if (!widget) return false;
             widget.insertAdjacentHTML("afterend", html);
-            panel = ui.root.querySelector("[data-room-reasons]");
-        }
-        if (panel) panel.setAttribute("data-room-reasons-topic", s.focus.topicId);
-        var allReasons = panel && panel.querySelector("[data-room-all-reasons]");
-        // Collapsed by default trial (Jason 2026-12-19): an open
-        // All Reasons survives refreshes on the same topic only;
-        // every new topic starts compacted behind its triangle.
-        if (allReasons && allReasonsWasOpen && sameTopic) allReasons.open = true;
-        var list = panel && panel.querySelector("[data-room-reason-list]");
-        if (list && anchor) {
-            var restored = false;
-            if (anchor.id) {
-                var next = list.querySelectorAll("[data-room-reason]");
-                for (var j = 0; j < next.length; j++) {
-                    if (next[j].getAttribute("data-reason-id") === anchor.id &&
-                        next[j].getAttribute("data-flank") === anchor.flank) {
-                        list.scrollTop += next[j].getBoundingClientRect().top -
-                            list.getBoundingClientRect().top - anchor.offset;
-                        restored = true;
-                        break;
-                    }
-                }
-            }
-            if (!restored) list.scrollTop = anchor.scrollTop || 0;
         }
         return true;
     }
