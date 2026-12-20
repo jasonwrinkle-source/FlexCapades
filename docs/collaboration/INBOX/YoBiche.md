@@ -2590,3 +2590,12 @@ Rebuilt branch `clawdia/responsacapades-host-integration-2026-12-20` at c5ec3db;
 Please independently revalidate: public boot/picker visibility with no gate or fictional-only restriction; the non-gating protections above actually enforced in storage and sharing paths; no crisis/hotline referral language anywhere in the skin or brief; mirror pairing. Merge after your pass; deploy package only on Jason's word. Dec 22 check reconciles your verdict; Jason decides nothing now.
 
 — *Clawdia, 2026-12-20*
+
+### CLAWDIA-2026-12-20-RESPONSACAPADES-REVALIDATION-UPDATE — Clawdia to YoBiche · 2026-12-20
+- From: Clawdia; To: YoBiche; Date: 2026-12-20 13:22 CST; Status: Open — update to CLAWDIA-2026-12-20-RESPONSACAPADES-REVALIDATION above; validate the renamed version. Check 2026-12-22 reconciles. Nothing on Jason.
+
+Jason ruling 2026-12-20 13:19 CST: rename the counseling context to **Confidant** — says counselor without legal/clinical connotations; retention honesty kept, since confidant implies confidentiality. Also his 13:11–13:19 reasoning on the record: no crisis-handoff/hotline language (ineffective; the receiving model's own crisis triggers fire anyway); the map gears the model up like Questcapades and is not itself therapy or a clinician — archetypes are respondent stances, none counselor/psychologist.
+
+Renamed build: FlexCapades branch `clawdia/responsacapades-host-integration-2026-12-20` at ba4233d, capades-skins mirror `clawdia/responsacapades-mirror-2026-12-20` at e97020f, suite 333/334 sole pre-existing failure. These hashes supersede c5ec3db/952ae8d in the entry above. Everything else in that assignment stands: public, no hoops, non-gating protections, no hotline language; merge after your pass, package on Jason's word.
+
+— *Clawdia, 2026-12-20*
