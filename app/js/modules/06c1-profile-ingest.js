@@ -231,6 +231,7 @@
             sxMigrateBatch5(e, r, parked, dropped);
             window.SX.sxMigrateBatch3(e, parked, dropped);
             window.SX.sxMigrateBatch6(e, parked, dropped);
+            window.SX.sxMigrateBatch4(e, parked, dropped);
             sxMigrateWidgetFitShapes(e, r);
             Object.keys(e.ratings).forEach(k => {
                 if (!isCatId(k) && !isSubId(k) && !r.has(k)) noteDropped(k, "ratings", e.ratings[k]),
@@ -1701,7 +1702,7 @@
                     // a partial affinity set is not silently guessed.
                     if (!Object.keys(incoming).length && 1 === flanks.length && "line" === flanks[0]) {
                         const pk = shape.poleKeys && 3 === shape.poleKeys.length ? shape.poleKeys : Object.keys(rating);
-                        const midIdx = "xpo0029" === id || "xex0009" === id || "xex0025" === id ? 2 : 1;
+                        const midIdx = "xpo0029" === id || "xex0009" === id ? 2 : 1;
                         const aL = Number(rating[pk[0]]), aM = Number(rating[pk[midIdx]]), aR = Number(rating[pk[1 === midIdx ? 2 : 1]]);
                         if (Number.isFinite(aL) && Number.isFinite(aM) && Number.isFinite(aR)) {
                             const mag = (100 - clamp(aM)) / 2;

@@ -121,7 +121,7 @@ def derive_line(tid, obj, shape):
     pk = shape["keys"] if len(shape["keys"]) == 3 else [k for k in obj if k not in ("intensity", "line", "known") and num(obj[k]) is not None]
     if len(pk) < 3:
         return None
-    mid = 2 if tid in ("xpo0029", "xex0009", "xex0025") else 1
+    mid = 2 if tid in ("xpo0029", "xex0009") else 1
     other = 2 if mid == 1 else 1
     aL, aM, aR = num(obj.get(pk[0])), num(obj.get(pk[mid])), num(obj.get(pk[other]))
     if aL is None or aM is None or aR is None:

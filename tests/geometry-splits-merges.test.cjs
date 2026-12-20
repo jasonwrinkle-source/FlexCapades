@@ -30,10 +30,10 @@ function counts(name) {
 
 // Oversize carry counts (Clawdia geometry scripts, exact).
 assert.deepEqual(counts("simulcapades"), { topics: 82, poles: 239, reasons: 693 });
-assert.deepEqual(counts("mattercapades"), { topics: 72, poles: 216, reasons: 656 });
-assert.deepEqual(counts("quantacapades"), { topics: 70, poles: 226, reasons: 673 });
+assert.deepEqual(counts("mattercapades"), { topics: 76, poles: 215, reasons: 657 });
+assert.deepEqual(counts("quantacapades"), { topics: 75, poles: 231, reasons: 691 });
 assert.deepEqual(counts("chemcapades"), { topics: 79, poles: 252, reasons: 973 });
-assert.deepEqual(counts("theoricapades"), { topics: 74, poles: 219, reasons: 796 });
+assert.deepEqual(counts("theoricapades"), { topics: 72, poles: 217, reasons: 790 });
 assert.deepEqual(counts("forescapades"), { topics: 114, poles: 354, reasons: 1078 }); // Fores Batch 2 geometry integration merged 2026-12-17
 assert.deepEqual(counts("praxicapades"), { topics: 75, poles: 233, reasons: 552 });
 
@@ -41,7 +41,7 @@ assert.deepEqual(counts("praxicapades"), { topics: 75, poles: 233, reasons: 552 
 // carried reason IDs verbatim.
 const splits = {
   praxicapades: ["xpr0069"], simulcapades: ["xsi0074"],
-  quantacapades: ["xqa0065"], chemcapades: ["xch0075", "xch0047"],
+  chemcapades: ["xch0075", "xch0047"], // xqa0065 superseded Batch 4 (duplicate tool dimension removed)
   theoricapades: ["xth0043"],
 };
 for (const [name, ids] of Object.entries(splits)) {
@@ -168,12 +168,12 @@ vm.runInContext(ingest.slice(fnStart, fnEnd), ctx);
 
 // Storage v9 -> v10.
 const storage = readFileSync(join(root, "app/js/modules/09-profile-storage.js"), "utf8");
-assert.match(storage, /PROFILE_STORAGE_VERSION = 17/);
+assert.match(storage, /PROFILE_STORAGE_VERSION = 18/);
 const migStart = storage.indexOf("function migrateStoredProfilePayload");
 const migEnd = storage.indexOf("\n  function readStoredProfilePayload", migStart);
 const storageCtx = { console };
 vm.createContext(storageCtx);
-vm.runInContext("var PROFILE_STORAGE_VERSION = 17;\n" + storage.slice(migStart, migEnd), storageCtx);
+vm.runInContext("var PROFILE_STORAGE_VERSION = 18;\n" + storage.slice(migStart, migEnd), storageCtx);
 {
   const payload = { v: 9, profiles: {
     p1: { data: { skin: "sexcapades", taxonomyVersion: "2026-12-16",
@@ -182,7 +182,7 @@ vm.runInContext("var PROFILE_STORAGE_VERSION = 17;\n" + storage.slice(migStart, 
       ratings: { xpr0069: { advocacy: { "idealization-vs-raw-data-wrangling": 25 } } } }, savedAt: 2 },
   } };
   const out = storageCtx.migrateStoredProfilePayload(payload);
-  assert.equal(out.v, 17);
+  assert.equal(out.v, 18);
   assert.deepEqual(JSON.parse(JSON.stringify(out.profiles.p1.data.ratings)),
     { t0089: { give: 5, receive: 6 } }, "stored merge carries");
   assert.deepEqual(Object.keys(out.profiles.p2.data.ratings), [], "stored axis archives");
@@ -195,7 +195,7 @@ vm.runInContext("var PROFILE_STORAGE_VERSION = 17;\n" + storage.slice(migStart, 
   const share = readFileSync(join(root, "app/js/modules/05c-share-qr.js"), "utf8");
   assert.match(share, /printed before those map topics were split and merged/);
   const lib = readFileSync(join(root, "site-tree/public_html/mcp/lib.php"), "utf8");
-  assert.match(lib, /CAP_TAXONOMY_VERSION = '2026-12-20.1'/);
+  assert.match(lib, /CAP_TAXONOMY_VERSION = '2026-12-20.2'/);
   assert.match(lib, /cap_is_archived_geometry_row\(\$row\)/);
   assert.match(lib, /version < '2026-12-17.1'/, "Nous threshold at rulings reconciliation");
   for (const id of ["xpr0069", "xqa0050", "t0155", "t0312"])

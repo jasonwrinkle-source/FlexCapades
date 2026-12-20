@@ -67,15 +67,15 @@ assert.equal(bySkin.sagecapades.get("xsa0005").poles.length, 7);
 // Storage v14 -> v15.
 {
   const storage = readFileSync(join(root, "app/js/modules/09-profile-storage.js"), "utf8");
-  assert.match(storage, /PROFILE_STORAGE_VERSION = 17/);
+  assert.match(storage, /PROFILE_STORAGE_VERSION = 18/);
   const start = storage.indexOf("function migrateStoredProfilePayload");
   const end = storage.indexOf("\n  function readStoredProfilePayload", start);
   const ctx = { console }; vm.createContext(ctx);
-  vm.runInContext("var PROFILE_STORAGE_VERSION = 17;\n" + storage.slice(start, end), ctx);
+  vm.runInContext("var PROFILE_STORAGE_VERSION = 18;\n" + storage.slice(start, end), ctx);
   const out = ctx.migrateStoredProfilePayload({ v: 14, profiles: {
     p1: { data: { skin: "dharmacapades", taxonomyVersion: "2026-12-17.3",
       ratings: { xdh0001: { advocacy: { a: 5 } }, xdh0009: { advocacy: { moksha: 60 } } } }, savedAt: 1 } } });
-  assert.equal(out.v, 17);
+  assert.equal(out.v, 18);
   assert.deepEqual(Object.keys(out.profiles.p1.data.ratings), ["xdh0009"]);
   assert.equal(out.profiles.p1.data.taxonomyVersion, "2026-12-17.4");
 }
@@ -84,7 +84,7 @@ assert.equal(bySkin.sagecapades.get("xsa0005").poles.length, 7);
   const share = readFileSync(join(root, "app/js/modules/05c-share-qr.js"), "utf8");
   assert.match(share, /sxTaxonomyVersion < "2026-12-17\.4"/);
   const lib = readFileSync(join(root, "site-tree/public_html/mcp/lib.php"), "utf8");
-  assert.match(lib, /CAP_TAXONOMY_VERSION = '2026-12-20\.1'/);
+  assert.match(lib, /CAP_TAXONOMY_VERSION = '2026-12-20\.2'/);
   assert.match(lib, /cap_is_archived_batch5_row\(\$row\)/);
   for (const tid of ["xmi0025","xdi0025","xsa0010","xae0011","xbi0028","xdh0001"])
     if (tid !== "xdi0025") assert.ok(lib.includes(`'${tid}'`), `${tid} MCP archive`);

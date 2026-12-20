@@ -195,7 +195,7 @@ for (const [skin, counts] of Object.entries(record23.skins)) {
   totalPoles23 += skinPoles;
   totalReasons23 += skinReasons;
 }
-assert.equal(totalPoles23, 4061); // Batch 6, 2026-12-20
-assert.equal(totalReasons23, 13018); // Batch 6, 2026-12-20
+assert.equal(totalPoles23, 4067); // Batch 4, 2026-12-20
+assert.equal(totalReasons23, 13073); // Batch 4, 2026-12-20
 
 console.log('taxonomy integration reasonList + revised sharing contract tests passed');

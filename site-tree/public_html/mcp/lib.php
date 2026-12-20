@@ -2642,7 +2642,7 @@ function cap_ratings_file(): string {
    or an older one) must never be read back or exported as if it meant
    the new question. The row stays in the private file as archive;
    reads skip it. New rows stamp the current taxonomy version. */
-const CAP_TAXONOMY_VERSION = '2026-12-20.1';
+const CAP_TAXONOMY_VERSION = '2026-12-20.2';
 const CAP_NOUS_ARCHIVED_TOPICS = [
     'xno0002' => true, 'xno0008' => true, 'xno0010' => true,
     'xno0030' => true, 'xno0035' => true, 'xno0040' => true,
@@ -2918,6 +2918,22 @@ function cap_is_archived_batch5_row(array $row): bool {
     return !is_string($version) || $version < '2026-12-17.4';
 }
 
+// Batch 4 (Jason rulings 2026-12-20): pre-repair rows on changed,
+// split, or retired Theorica/Experi/Matter/Quanta topics archive
+// (read-skip); never reinterpreted against the new questions.
+const CAP_BATCH4_ARCHIVED_TOPICS = [
+    'theoricapades' => ['xth0001', 'xth0006', 'xth0034', 'xth0037', 'xth0071', 'xth0017', 'xth0019', 'xth0025', 'xth0050', 'xth0063', 'xth0073', 'xth0032', 'xth0021', 'xth0013'],
+    'expericapades' => ['xex0034', 'xex0008', 'xex0014', 'xex0025', 'xex0059', 'xex0013', 'xex0017', 'xex0026', 'xex0051', 'xex0032'],
+    'mattercapades' => ['xma0003', 'xma0037', 'xma0006', 'xma0039', 'xma0011', 'xma0013', 'xma0014', 'xma0031', 'xma0057', 'xma0018', 'xma0022', 'xma0024', 'xma0028', 'xma0012', 'xma0001'],
+    'quantacapades' => ['xqa0003', 'xqa0005', 'xqa0033', 'xqa0007', 'xqa0008', 'xqa0011', 'xqa0045', 'xqa0012', 'xqa0018', 'xqa0026', 'xqa0058', 'xqa0063', 'xqa0009', 'xqa0065', 'xqa0016'],
+];
+function cap_is_archived_batch4_row(array $row): bool {
+    $ids = CAP_BATCH4_ARCHIVED_TOPICS[$row['skin'] ?? ''] ?? [];
+    $version = $row['taxonomy_version'] ?? '';
+    return in_array($row['topic_id'] ?? '', $ids, true)
+        && (!is_string($version) || $version < '2026-12-20.2');
+}
+
 function cap_record_rating_row(array $args, ?string $profileUuid): array {
     $entry = [
         'at' => gmdate('c'),
@@ -2950,6 +2966,7 @@ function cap_read_ratings(?string $profileUuid, int $limit = 200): array {
         if (cap_is_archived_sex_labels_row($row)) continue;
         if (cap_is_archived_batch5_row($row)) continue;
         if (cap_is_archived_batch3_row($row)) continue;
+        if (cap_is_archived_batch4_row($row)) continue;
         $row = cap_batch6_reading($row);
         if ($row === null) continue;
         $out[] = $row;

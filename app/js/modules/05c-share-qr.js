@@ -413,6 +413,12 @@
                 ["linguacapades", "techcapades", "oikoscapades", "vocapades", "fastcapades", "flexcapades", "philoscapades"].includes(e.sk)) {
                 throw new Error("This QR predates the map revisions. Import the original profile file to archive superseded answers.");
             }
+            // Batch 4 (2026-12-20.2) changed Theorica/Experi/Matter/
+            // Quanta meanings and compact topic indices.
+            if (sxTaxonomyVersion < "2026-12-20.2" &&
+                ["theoricapades", "expericapades", "mattercapades", "quantacapades"].includes(e.sk)) {
+                throw new Error("This QR predates the map revisions. Import the original profile file to archive superseded answers.");
+            }
             // Batch 3 changed meanings and compact topic indices.
             if (sxTaxonomyVersion < "2026-12-19.1" &&
                 ["dancecapades","simulcapades","chemcapades","praxicapades"].includes(e.sk)) {

@@ -25,8 +25,8 @@
    "reasons": 355
   },
   "expericapades": {
-   "poles": 219,
-   "reasons": 448
+   "poles": 223,
+   "reasons": 490
   },
   "fastcapades": {
    "poles": 81,
@@ -45,8 +45,8 @@
    "reasons": 342
   },
   "mattercapades": {
-   "poles": 216,
-   "reasons": 656
+   "poles": 215,
+   "reasons": 657
   },
   "metaindabacapades": {
    "poles": 113,
@@ -69,8 +69,8 @@
    "reasons": 552
   },
   "quantacapades": {
-   "poles": 226,
-   "reasons": 673
+   "poles": 231,
+   "reasons": 691
   },
   "questcapades": {
    "poles": 144,
@@ -89,8 +89,8 @@
    "reasons": 431
   },
   "theoricapades": {
-   "poles": 219,
-   "reasons": 796
+   "poles": 217,
+   "reasons": 790
   },
   "tripcapades": {
    "poles": 111,
@@ -6734,39 +6734,105 @@
     "source": "research"
    }
   ],
-  "expericapades|xex0032|generously": [
+  "expericapades|xex0032|large-facilities-share": [
    {
-    "id": "R:xex0032:generously#1",
+    "id": "R:xex0032:large-facilities-share#1",
     "text": "frontier machines are indivisible — a half-funded collider is not half a collider — and their science, training, and technology returns span generations",
     "source": "research"
    },
    {
-    "id": "R:xex0032:generously#2",
+    "id": "R:xex0032:large-facilities-share#2",
     "text": "the nations that fund them set the field's agenda",
+    "source": "research"
+   },
+   {
+    "id": "R:xex0032:large-facilities-share#3",
+    "text": "I put the larger share into the machines only a flagship budget can build, because no sum of small grants adds up to one collider",
     "source": "research"
    }
   ],
-  "expericapades|xex0032|sparingly": [
+  "expericapades|xex0032|balanced-allocation": [
    {
-    "id": "R:xex0032:sparingly#1",
+    "id": "R:xex0032:balanced-allocation#1",
+    "text": "I protect a floor under both: flagships for the questions only scale can answer, small labs for the diversity that finds the next question",
+    "source": "research"
+   },
+   {
+    "id": "R:xex0032:balanced-allocation#2",
+    "text": "a deliberate split, revisited as results arrive, beats letting one flagship's cost growth quietly set the whole field's budget",
+    "source": "research"
+   },
+   {
+    "id": "R:xex0032:balanced-allocation#3",
+    "text": "small labs train the people the large facilities later hire, so starving either side eventually starves both",
+    "source": "research"
+   }
+  ],
+  "expericapades|xex0032|small-labs-share": [
+   {
+    "id": "R:xex0032:small-labs-share#1",
     "text": "big science crowds out the small experiment — in people, in attention, and in the budget line itself — and small science is where much of the discovery diversity lives",
     "source": "research"
    },
    {
-    "id": "R:xex0032:sparingly#2",
+    "id": "R:xex0032:small-labs-share#2",
     "text": "a portfolio with one bet is a fragile field",
+    "source": "research"
+   },
+   {
+    "id": "R:xex0032:small-labs-share#3",
+    "text": "I spread the larger share across many small bets, because I cannot know in advance which tabletop idea becomes the next field",
     "source": "research"
    }
   ],
-  "expericapades|xex0032|differently": [
+  "expericapades|xex0076|national-governance": [
    {
-    "id": "R:xex0032:differently#1",
+    "id": "R:xex0076:national-governance#1",
+    "text": "I want one accountable owner who can decide quickly, fund the overrun and answer for the programme without a treaty negotiation",
+    "source": "research"
+   },
+   {
+    "id": "R:xex0076:national-governance#2",
+    "text": "national control keeps the agenda, the jobs and the industrial return where the taxpayers who paid for them live",
+    "source": "research"
+   },
+   {
+    "id": "R:xex0076:national-governance#3",
+    "text": "a facility one nation governs cannot be held hostage by partners' budget cycles or vetoes",
+    "source": "research"
+   }
+  ],
+  "expericapades|xex0076|mixed-governance": [
+   {
+    "id": "R:xex0076:mixed-governance#1",
+    "text": "I let the host nation lead and carry the core cost, while partners buy real seats at the table rather than observer badges",
+    "source": "research"
+   },
+   {
+    "id": "R:xex0076:mixed-governance#2",
+    "text": "mixed governance spreads the bill without dissolving accountability into a committee of everyone",
+    "source": "research"
+   },
+   {
+    "id": "R:xex0076:mixed-governance#3",
+    "text": "partners who pay a share bring their own communities, instruments and scrutiny, which improves the science",
+    "source": "research"
+   }
+  ],
+  "expericapades|xex0076|shared-international-governance": [
+   {
+    "id": "R:xex0076:shared-international-governance#1",
     "text": "shared international infrastructure spreads cost, binds the community into one programme instead of three competing ones, and matches the scale of machines no single nation should own alone — CERN is the working model",
     "source": "research"
    },
    {
-    "id": "R:xex0032:differently#2",
+    "id": "R:xex0076:shared-international-governance#2",
     "text": "governance shared is also duplication avoided",
+    "source": "research"
+   },
+   {
+    "id": "R:xex0076:shared-international-governance#3",
+    "text": "I would rather co-own one world-class machine with rivals than wholly own a second-rate one alone",
     "source": "research"
    }
   ],
@@ -6816,6 +6882,11 @@
     "id": "R:xex0034:independent-method-consilience#2",
     "text": "the history of fundamental constants is a history of single-method values being wrong together",
     "source": "research"
+   },
+   {
+    "id": "R:xex0034:independent-method-consilience#3",
+    "text": "I do not call a result settled until a differently-built apparatus, with different failure modes, lands on the same answer",
+    "source": "research"
    }
   ],
   "expericapades|xex0034|exhaustive-systematic-closure": [
@@ -6828,6 +6899,11 @@
     "id": "R:xex0034:exhaustive-systematic-closure#2",
     "text": "closure by exhaustion is what distinguishes a measurement from a report",
     "source": "research"
+   },
+   {
+    "id": "R:xex0034:exhaustive-systematic-closure#3",
+    "text": "I want the systematic budget bounded and published, not waved at — an unbounded systematic is an unfinished measurement",
+    "source": "research"
    }
   ],
   "expericapades|xex0034|pragmatic-community-consensus": [
@@ -6839,6 +6915,11 @@
    {
     "id": "R:xex0034:pragmatic-community-consensus#2",
     "text": "demanding more than consensus standard would freeze every field at its first precision measurement",
+    "source": "research"
+   },
+   {
+    "id": "R:xex0034:pragmatic-community-consensus#3",
+    "text": "I treat closure as real when rival groups spend their own beam time building on the result instead of trying to kill it",
     "source": "research"
    }
   ],
@@ -7116,6 +7197,11 @@
     "id": "R:xex0059:underground-direct-recoil-xe-cryo#2",
     "text": "backgrounds are now understood to the neutrino fog, which is itself a measurement milestone",
     "source": "research"
+   },
+   {
+    "id": "R:xex0059:underground-direct-recoil-xe-cryo#3",
+    "text": "I still want the particle to hit something in my laboratory; every other channel is an inference by comparison",
+    "source": "research"
    }
   ],
   "expericapades|xex0059|axion-haloscopes-and-wave-detectors": [
@@ -7145,6 +7231,11 @@
     "id": "R:xex0059:indirect-astrophysical-annihilation#2",
     "text": "the channel tests the thermal-relic cross-section directly",
     "source": "research"
+   },
+   {
+    "id": "R:xex0059:indirect-astrophysical-annihilation#3",
+    "text": "I get the densest targets in the universe for free, and a signal there would tell me how dark matter behaves where it actually gathers",
+    "source": "research"
    }
   ],
   "expericapades|xex0059|collider-missing-energy-production": [
@@ -7156,6 +7247,28 @@
    {
     "id": "R:xex0059:collider-missing-energy-production#2",
     "text": "a collider signal would also hand experimenters the particle to study",
+    "source": "research"
+   },
+   {
+    "id": "R:xex0059:collider-missing-energy-production#3",
+    "text": "I control the beam energy and the target, so a missing-energy excess is a measurement I can repeat on demand",
+    "source": "research"
+   }
+  ],
+  "expericapades|xex0059|fixed-target-beam-dump": [
+   {
+    "id": "R:xex0059:fixed-target-beam-dump#1",
+    "text": "light dark-sector particles are produced copiously in a beam dump and slip through shielding that stops everything ordinary — intensity, not collision energy, is the lever",
+    "source": "research"
+   },
+   {
+    "id": "R:xex0059:fixed-target-beam-dump#2",
+    "text": "I can search for long-lived mediators, millicharged particles and dark photons in a geometry no collider detector and no underground tank can copy",
+    "source": "research"
+   },
+   {
+    "id": "R:xex0059:fixed-target-beam-dump#3",
+    "text": "a fixed-target experiment is comparatively cheap and quick, so it covers light candidates while the flagship channels chase the heavy ones",
     "source": "research"
    }
   ],
@@ -7330,6 +7443,11 @@
     "id": "R:xex0008:photonics-optical-interferometry#2",
     "text": "photonics is also the readout of choice across quantum technology",
     "source": "research"
+   },
+   {
+    "id": "R:xex0008:photonics-optical-interferometry#3",
+    "text": "I reach for light first when the quantity is a phase, a frequency or a displacement, because nothing else measures those as finely",
+    "source": "research"
    }
   ],
   "expericapades|xex0008|superconducting-cryogenic-sensors": [
@@ -7341,6 +7459,11 @@
    {
     "id": "R:xex0008:superconducting-cryogenic-sensors#2",
     "text": "wherever the signal is feeble and cold helps, this family is the state of the art",
+    "source": "research"
+   },
+   {
+    "id": "R:xex0008:superconducting-cryogenic-sensors#3",
+    "text": "I accept the cryogenic overhead when the signal is a single photon or a whisper of heat that no warm sensor can hear",
     "source": "research"
    }
   ],
@@ -7354,6 +7477,11 @@
     "id": "R:xex0008:ionization-particle-tracking#2",
     "text": "the modality's images have carried discovery from the bubble chamber to the LHC",
     "source": "research"
+   },
+   {
+    "id": "R:xex0008:ionization-particle-tracking#3",
+    "text": "I trust a reconstructed track — a path I can see and refit — over an inferred excess in a counting experiment",
+    "source": "research"
    }
   ],
   "expericapades|xex0008|quantum-resonances-scattering": [
@@ -7365,6 +7493,28 @@
    {
     "id": "R:xex0008:quantum-resonances-scattering#2",
     "text": "resonance methods turn the sample's own quantum structure into the detector",
+    "source": "research"
+   },
+   {
+    "id": "R:xex0008:quantum-resonances-scattering#3",
+    "text": "I like asking the sample a question at its own resonance frequency, where its answer is loudest and the background is quiet",
+    "source": "research"
+   }
+  ],
+  "expericapades|xex0008|mechanical-transduction": [
+   {
+    "id": "R:xex0008:mechanical-transduction#1",
+    "text": "a cantilever, a levitated bead or a torsion fibre turns a force too small for any charge measurement into a displacement I can watch",
+    "source": "research"
+   },
+   {
+    "id": "R:xex0008:mechanical-transduction#2",
+    "text": "I count optomechanics here, not under optics: the mechanics senses, the light only reports",
+    "source": "research"
+   },
+   {
+    "id": "R:xex0008:mechanical-transduction#3",
+    "text": "mechanical sensors fail differently from electronic ones, which makes them the cross-check I want beside a cryogenic or optical claim",
     "source": "research"
    }
   ],
@@ -7647,41 +7797,102 @@
   "expericapades|xex0051|ship-early-and-iterate-live": [
    {
     "id": "R:xex0051:ship-early-and-iterate-live#1",
-    "text": "real beam and real vacuum expose failure modes no bench simulation imagines — an imperfect prototype taking data teaches faster than a perfect one in review",
+    "text": "I learn more from one week of real beam on an imperfect prototype than from a month of review meetings about it",
     "source": "research"
    },
    {
     "id": "R:xex0051:ship-early-and-iterate-live#2",
-    "text": "iteration on live data is the experimental method applied to the experiment",
+    "text": "when I can open the box next week, a failure is tuition, not catastrophe",
+    "source": "research"
+   },
+   {
+    "id": "R:xex0051:ship-early-and-iterate-live#3",
+    "text": "early data, even ugly data, tells me which subsystem actually limits us instead of which one I feared would",
     "source": "research"
    }
   ],
   "expericapades|xex0051|staged-commissioning-gates": [
    {
     "id": "R:xex0051:staged-commissioning-gates#1",
-    "text": "milestone engineering runs validate subsystems progressively, so failures are localized while correction is cheap",
+    "text": "I bring subsystems up one at a time so the first failure has an address, not a crowd of suspects",
     "source": "research"
    },
    {
     "id": "R:xex0051:staged-commissioning-gates#2",
-    "text": "go/no-go gates keep safety and schedule honest",
+    "text": "a go/no-go gate I can actually fail keeps optimism from signing cheques the hardware cannot cash",
     "source": "research"
    },
    {
     "id": "R:xex0051:staged-commissioning-gates#3",
-    "text": "staging converts one large risk into many small, priced ones",
+    "text": "staging lets me take useful data with part of the instrument while the rest is still being qualified",
     "source": "research"
    }
   ],
   "expericapades|xex0051|exhaustive-pre-run-qualification": [
    {
     "id": "R:xex0051:exhaustive-pre-run-qualification#1",
-    "text": "on space missions, deep-underground tanks, and sealed cryostats there is no second access — one missed failure mode costs years or the mission",
+    "text": "I qualify thoroughly even when I can repair later, because beam time and cryogen are too precious to spend on preventable failures",
     "source": "research"
    },
    {
     "id": "R:xex0051:exhaustive-pre-run-qualification#2",
-    "text": "ruthless upfront qualification is the only philosophy the hardware permits",
+    "text": "a prototype that fails in a known way teaches little; I would rather spend the surprise budget on physics",
+    "source": "research"
+   },
+   {
+    "id": "R:xex0051:exhaustive-pre-run-qualification#3",
+    "text": "exhaustive bench qualification is how I protect the collaborators whose theses ride on the first run",
+    "source": "research"
+   }
+  ],
+  "expericapades|xex0075|iterate-in-flight": [
+   {
+    "id": "R:xex0075:iterate-in-flight#1",
+    "text": "I would rather fly a good-enough instrument this year than a perfect one after the funding and the team have dispersed",
+    "source": "research"
+   },
+   {
+    "id": "R:xex0075:iterate-in-flight#2",
+    "text": "the real environment — radiation, thermal cycling, zero-gravity plumbing — cannot be fully rehearsed on the ground, so some learning only happens up there",
+    "source": "research"
+   },
+   {
+    "id": "R:xex0075:iterate-in-flight#3",
+    "text": "software uploads and redundant strings are my repair crew when hands cannot reach the hardware",
+    "source": "research"
+   }
+  ],
+  "expericapades|xex0075|staged-commissioning-gates": [
+   {
+    "id": "R:xex0075:staged-commissioning-gates#1",
+    "text": "I stage the tests so each subsystem proves itself before it is sealed inside the next one",
+    "source": "research"
+   },
+   {
+    "id": "R:xex0075:staged-commissioning-gates#2",
+    "text": "a hard go/no-go gate before launch is the last honest moment to say we are not ready",
+    "source": "research"
+   },
+   {
+    "id": "R:xex0075:staged-commissioning-gates#3",
+    "text": "progressive validation prices each risk while it is still cheap to fix on the bench",
+    "source": "research"
+   }
+  ],
+  "expericapades|xex0075|exhaustive-pre-launch-qualification": [
+   {
+    "id": "R:xex0075:exhaustive-pre-launch-qualification#1",
+    "text": "when there is no second access, I treat every untested failure mode as a mission-ending one until proven otherwise",
+    "source": "research"
+   },
+   {
+    "id": "R:xex0075:exhaustive-pre-launch-qualification#2",
+    "text": "I shake, bake, freeze and irradiate the flight unit's twin because the launch vehicle offers no refunds",
+    "source": "research"
+   },
+   {
+    "id": "R:xex0075:exhaustive-pre-launch-qualification#3",
+    "text": "the cost of exhaustive qualification is small next to a decade of science riding on one sealed box",
     "source": "research"
    }
   ],
@@ -7976,6 +8187,11 @@
     "id": "R:xex0013:strict-5-sigma-dogma#2",
     "text": "the Higgs announcement at 5σ is the standard working as intended",
     "source": "research"
+   },
+   {
+    "id": "R:xex0013:strict-5-sigma-dogma#3",
+    "text": "I want the bar fixed before the data arrive, so enthusiasm cannot move it afterwards",
+    "source": "research"
    }
   ],
   "expericapades|xex0013|hybrid-standard": [
@@ -7987,6 +8203,11 @@
    {
     "id": "R:xex0013:hybrid-standard#2",
     "text": "applying both case by case matches how strong claims are actually judged",
+    "source": "research"
+   },
+   {
+    "id": "R:xex0013:hybrid-standard#3",
+    "text": "I state the combined standard as policy in advance — threshold plus plausibility plus cross-checks — so case-by-case does not mean ad hoc",
     "source": "research"
    }
   ],
@@ -8000,17 +8221,61 @@
     "id": "R:xex0013:bayesian-evidential-weight#2",
     "text": "physical consistency and independent cross-checks have killed more false discoveries than any threshold",
     "source": "research"
+   },
+   {
+    "id": "R:xex0013:bayesian-evidential-weight#3",
+    "text": "I ask how much the data moved my belief, not only how surprising they are under a hypothesis I already doubt",
+    "source": "research"
    }
   ],
-  "expericapades|xex0013|report-2-3-sigma-tensions-early": [
+  "expericapades|xex0074|report-2-3-sigma-tensions-early": [
    {
-    "id": "R:xex0013:report-2-3-sigma-tensions-early#1",
+    "id": "R:xex0074:report-2-3-sigma-tensions-early#1",
     "text": "modest excesses published openly let independent teams verify or refute them in parallel — the field's total information grows faster than by private hoarding",
     "source": "research"
    },
    {
-    "id": "R:xex0013:report-2-3-sigma-tensions-early#2",
+    "id": "R:xex0074:report-2-3-sigma-tensions-early#2",
     "text": "several real effects spent years as rumours that early reporting would have settled",
+    "source": "research"
+   },
+   {
+    "id": "R:xex0074:report-2-3-sigma-tensions-early#3",
+    "text": "I would rather be refuted in public in a month than sit on a hint for years while three other groups rediscover it privately",
+    "source": "research"
+   }
+  ],
+  "expericapades|xex0074|share-after-internal-checks": [
+   {
+    "id": "R:xex0074:share-after-internal-checks#1",
+    "text": "I share once our own checks are done and the label says tentative in the title, so others can test it without mistaking it for a claim",
+    "source": "research"
+   },
+   {
+    "id": "R:xex0074:share-after-internal-checks#2",
+    "text": "stating the trials factor and the systematic budget up front is what separates a shared hint from a rumour",
+    "source": "research"
+   },
+   {
+    "id": "R:xex0074:share-after-internal-checks#3",
+    "text": "a checked, labelled excess invites the independent dataset that settles it, which private caution never does",
+    "source": "research"
+   }
+  ],
+  "expericapades|xex0074|hold-until-solid": [
+   {
+    "id": "R:xex0074:hold-until-solid#1",
+    "text": "most 2σ–3σ excesses evaporate, and I do not want the field spending its attention chasing our fluctuations",
+    "source": "research"
+   },
+   {
+    "id": "R:xex0074:hold-until-solid#2",
+    "text": "a collaboration that cries wolf on hints will not be believed on the day it has a discovery",
+    "source": "research"
+   },
+   {
+    "id": "R:xex0074:hold-until-solid#3",
+    "text": "I keep the excess internal while we gather the data that either promotes it to a claim or quietly kills it",
     "source": "research"
    }
   ],
@@ -8024,6 +8289,11 @@
     "id": "R:xex0014:null-as-scientific-triumph#2",
     "text": "the null-producing experiments also set the sensitivity records the eventual discovery will need",
     "source": "research"
+   },
+   {
+    "id": "R:xex0014:null-as-scientific-triumph#3",
+    "text": "I would rather have a clean exclusion map than a tantalising excess nobody can reproduce",
+    "source": "research"
    }
   ],
   "expericapades|xex0014|null-as-information": [
@@ -8036,6 +8306,11 @@
     "id": "R:xex0014:null-as-information#2",
     "text": "treating nulls as plain data is what makes them publishable and the literature unbiased",
     "source": "research"
+   },
+   {
+    "id": "R:xex0014:null-as-information#3",
+    "text": "I publish the null with the same care as a signal, because the next group's design depends on knowing where we looked",
+    "source": "research"
    }
   ],
   "expericapades|xex0014|null-as-frustrating-stagnation": [
@@ -8047,6 +8322,11 @@
    {
     "id": "R:xex0014:null-as-frustrating-stagnation#2",
     "text": "an experiment designed so it can only exclude is an experiment designed to disappoint",
+    "source": "research"
+   },
+   {
+    "id": "R:xex0014:null-as-frustrating-stagnation#3",
+    "text": "I worry when a programme can only promise tighter limits, because the students it needs to recruit can read that future too",
     "source": "research"
    }
   ],
@@ -8119,47 +8399,6 @@
    {
     "id": "R:xex0016:systematic-control-obsession#2",
     "text": "the field's famous false results were systematic failures with beautiful statistics, so effort belongs where the failures live",
-    "source": "research"
-   }
-  ],
-  "expericapades|xex0017|signal": [
-   {
-    "id": "R:xex0017:signal#1",
-    "text": "at some point the checks are done — calibrations verified, backgrounds modelled, controls clean — and continued suspicion stops being rigor and becomes refusal",
-    "source": "research"
-   },
-   {
-    "id": "R:xex0017:signal#2",
-    "text": "calling a surviving anomaly a signal is what lets the field move to confirming it",
-    "source": "research"
-   }
-  ],
-  "expericapades|xex0017|undecided": [
-   {
-    "id": "R:xex0017:undecided#1",
-    "text": "honestly reporting that the evidence has not separated signal from systematics is information other groups can act on",
-    "source": "research"
-   },
-   {
-    "id": "R:xex0017:undecided#2",
-    "text": "premature verdicts in either direction corrupt the record",
-    "source": "research"
-   },
-   {
-    "id": "R:xex0017:undecided#3",
-    "text": "undecided is a measurement result, not a failure of nerve",
-    "source": "research"
-   }
-  ],
-  "expericapades|xex0017|systematics": [
-   {
-    "id": "R:xex0017:systematics#1",
-    "text": "the base rate is brutal — loose cables, calibration drifts, and unmodelled backgrounds have produced nearly every famous anomaly, while new physics has produced almost none of them",
-    "source": "research"
-   },
-   {
-    "id": "R:xex0017:systematics#2",
-    "text": "the burden of proof sits where the base rate puts it",
     "source": "research"
    }
   ],
@@ -8704,17 +8943,10 @@
     "id": "R:xex0025:competition#2",
     "text": "the great races — the J/ψ, the top quark's long hunt — drove the field faster than any plan",
     "source": "research"
-   }
-  ],
-  "expericapades|xex0025|collaboration": [
-   {
-    "id": "R:xex0025:collaboration#1",
-    "text": "sharing the detector, data, and credit does together what no lab could do alone — the largest instruments exist only because collaboration pools nations",
-    "source": "research"
    },
    {
-    "id": "R:xex0025:collaboration#2",
-    "text": "joined forces also cross-check from inside",
+    "id": "R:xex0025:competition#3",
+    "text": "I run faster with a rival lab's preprint clock ticking, and the duplication is also an independent check",
     "source": "research"
    }
   ],
@@ -8727,6 +8959,28 @@
    {
     "id": "R:xex0025:coopetition#2",
     "text": "it is the structure the LHC's two general-purpose detectors embody",
+    "source": "research"
+   },
+   {
+    "id": "R:xex0025:coopetition#3",
+    "text": "I want shared infrastructure and separate analyses: one machine, two chances to catch each other's mistakes",
+    "source": "research"
+   }
+  ],
+  "expericapades|xex0025|collaboration": [
+   {
+    "id": "R:xex0025:collaboration#1",
+    "text": "sharing the detector, data, and credit does together what no lab could do alone — the largest instruments exist only because collaboration pools nations",
+    "source": "research"
+   },
+   {
+    "id": "R:xex0025:collaboration#2",
+    "text": "joined forces also cross-check from inside",
+    "source": "research"
+   },
+   {
+    "id": "R:xex0025:collaboration#3",
+    "text": "I would rather share credit for a result that exists than own all of one that never got built",
     "source": "research"
    }
   ],
@@ -8763,42 +9017,6 @@
    {
     "id": "R:xex0050:small-team-earned-lead-authorship#2",
     "text": "without lead positions, a decade in a collaboration can leave a physicist anonymous",
-    "source": "research"
-   }
-  ],
-  "expericapades|xex0026|first": [
-   {
-    "id": "R:xex0026:first#1",
-    "text": "priority is the field's oldest currency — being first is unambiguous, motivating, and self-policing, since the race forces speed and disclosure",
-    "source": "research"
-   },
-   {
-    "id": "R:xex0026:first#2",
-    "text": "the discovery belonging to its first publisher is a rule everyone can play by",
-    "source": "research"
-   }
-  ],
-  "expericapades|xex0026|named-leads-team-credit": [
-   {
-    "id": "R:xex0026:named-leads-team-credit#1",
-    "text": "crediting the team while naming leads for key contributions matches how the work actually happened — collective infrastructure, individual decisive acts",
-    "source": "research"
-   },
-   {
-    "id": "R:xex0026:named-leads-team-credit#2",
-    "text": "it gives juniors a name and the team its due in one line",
-    "source": "research"
-   }
-  ],
-  "expericapades|xex0026|team": [
-   {
-    "id": "R:xex0026:team#1",
-    "text": "a modern discovery belongs to everyone who built the detector, ran the shifts, and wrote the code — singling out individuals misdescribes the production and corrodes the cooperation the next result needs",
-    "source": "research"
-   },
-   {
-    "id": "R:xex0026:team#2",
-    "text": "team credit is simply accurate bookkeeping",
     "source": "research"
    }
   ],
@@ -13768,8 +13986,13 @@
     "source": "research"
    },
    {
-    "id": "R:xma0004:fundamental#3",
+    "id": "R:xma0004:fundamental#2",
     "text": "holders argue fundamental results age slowest — a mechanism explained in 1960 still teaches, a 1960 device does not ship",
+    "source": "research"
+   },
+   {
+    "id": "R:xma0004:fundamental#3",
+    "text": "holders argue a purpose stated as understanding keeps the work honest when no application is yet in view",
     "source": "research"
    }
   ],
@@ -14089,15 +14312,37 @@
     "source": "research"
    }
   ],
-  "mattercapades|xma0037|earth-abundant-recyclable-mandate": [
+  "mattercapades|xma0037|earth-abundant-design": [
    {
-    "id": "R:xma0037:earth-abundant-recyclable-mandate#1",
+    "id": "R:xma0037:earth-abundant-design#1",
     "text": "holders argue a device physics built on scarce, geopolitically concentrated minerals exports its costs to supply chains that have already shown their fragility (rare-earth and cobalt precedents)",
     "source": "research"
    },
    {
-    "id": "R:xma0037:earth-abundant-recyclable-mandate#2",
-    "text": "holders argue designing for abundance and recyclability at the concept stage is the only point where substitution is free",
+    "id": "R:xma0037:earth-abundant-design#2",
+    "text": "holders argue abundance is a design variable, not a fate: choosing chemistries built from common elements at the concept stage is the only point where substitution is free",
+    "source": "research"
+   },
+   {
+    "id": "R:xma0037:earth-abundant-design#3",
+    "text": "holders argue a device that only works with a concentrated mineral hands its roadmap to whoever controls the refining, whatever the physics allows",
+    "source": "research"
+   }
+  ],
+  "mattercapades|xma0037|end-of-life-recovery-design": [
+   {
+    "id": "R:xma0037:end-of-life-recovery-design#1",
+    "text": "holders argue designing for recyclability at the concept stage is the only point where recovery is free — glued, mixed-material assemblies decide the waste stream before the first unit ships",
+    "source": "research"
+   },
+   {
+    "id": "R:xma0037:end-of-life-recovery-design#2",
+    "text": "holders argue recovery design pays twice: recovered material is a domestic supply source that no export control can switch off",
+    "source": "research"
+   },
+   {
+    "id": "R:xma0037:end-of-life-recovery-design#3",
+    "text": "holders argue a credible recycling path is what separates a circular material cycle from a slower trip to landfill, and it has to be engineered, not wished for",
     "source": "research"
    }
   ],
@@ -14172,7 +14417,7 @@
   "mattercapades|xma0006|continue": [
    {
     "id": "R:xma0006:continue#1",
-    "text": "holders argue reports of scaling's death have been annual for forty years, and each wall (lithography, tunneling, heat) has so far been engineered around — gate-all-around, 3D stacking, chiplets",
+    "text": "holders argue reports of scaling's death have been annual for forty years, and each wall (lithography, tunneling, heat) has so far been engineered around — gate-all-around transistors, new channel materials, denser lithography — keeping transistor density per die area growing",
     "source": "research"
    },
    {
@@ -14199,7 +14444,7 @@
    },
    {
     "id": "R:xma0006:slowing-not-stopped#3",
-    "text": "holders argue the honest reading also predicts where value moves — to packaging, architecture and integration",
+    "text": "holders argue the honest reading is in the density numbers themselves: gains per generation shrink while the curve still rises",
     "source": "research"
    }
   ],
@@ -14733,54 +14978,42 @@
     "source": "research"
    }
   ],
-  "mattercapades|xma0011|breakthrough-near": [
+  "mattercapades|xma0011|fault-tolerant-breakthrough-by-2035": [
    {
-    "id": "R:xma0011:breakthrough-near#1",
+    "id": "R:xma0011:fault-tolerant-breakthrough-by-2035#1",
     "text": "holders argue breakthroughs are compounding - below-threshold error correction, thousand-qubit devices, rising investment - and platform technologies look like bubbles from inside their development curve",
     "source": "research"
    },
    {
-    "id": "R:xma0011:breakthrough-near#2",
-    "text": "holders argue short timelines are a coordination device concentrating talent and capital",
+    "id": "R:xma0011:fault-tolerant-breakthrough-by-2035#2",
+    "text": "holders argue the milestones are now the kind that compound: logical-qubit fidelities, array sizes and error-correction thresholds are measurable engineering curves, not slogans",
     "source": "research"
    },
    {
-    "id": "R:xma0011:breakthrough-near#3",
-    "text": "holders argue capital concentration is evidence sophisticated investors are pricing milestones, not slogans",
+    "id": "R:xma0011:fault-tolerant-breakthrough-by-2035#3",
+    "text": "holders argue a decade is long in hardware time when several platforms are racing the same threshold with serious capital behind them",
     "source": "research"
    }
   ],
-  "mattercapades|xma0011|cautious-optimism": [
+  "mattercapades|xma0011|publicity-outruns-evidence": [
    {
-    "id": "R:xma0011:cautious-optimism#1",
-    "text": "holders argue progress is measurable (logical qubits, fidelities, array sizes) and press-release timelines are not - both facts at once",
-    "source": "research"
-   },
-   {
-    "id": "R:xma0011:cautious-optimism#2",
-    "text": "holders argue calibrated optimism funds the field without mortgaging credibility",
-    "source": "research"
-   },
-   {
-    "id": "R:xma0011:cautious-optimism#3",
-    "text": "holders argue calibration is a funding strategy that survives the winter hype-driven fields do not",
-    "source": "research"
-   }
-  ],
-  "mattercapades|xma0011|oversold": [
-   {
-    "id": "R:xma0011:oversold#1",
+    "id": "R:xma0011:publicity-outruns-evidence#1",
     "text": "holders argue fault-tolerant quantum computing has consumed decades and billions without a production application no classical system can match, overhead keeps receding, and incentives reward announcements over deliveries - scoped to computing, since sensing has production uses",
     "source": "research"
    },
    {
-    "id": "R:xma0011:oversold#2",
+    "id": "R:xma0011:publicity-outruns-evidence#2",
     "text": "holders argue the sober prior for platform technologies with this profile is disappointment",
     "source": "research"
    },
    {
-    "id": "R:xma0011:oversold#3",
+    "id": "R:xma0011:publicity-outruns-evidence#3",
     "text": "holders argue opportunity cost is real: the same billions buy proven sensing and cryogenics today",
+    "source": "research"
+   },
+   {
+    "id": "R:xma0011:publicity-outruns-evidence#4",
+    "text": "holders argue calibrated optimism funds the field without mortgaging credibility",
     "source": "research"
    }
   ],
@@ -15209,37 +15442,54 @@
     "source": "research"
    }
   ],
-  "mattercapades|xma0012|grid-scale-storage": [
+  "mattercapades|xma0073|grid-scale-storage": [
    {
-    "id": "R:xma0012:grid-scale-storage#1",
+    "id": "R:xma0073:grid-scale-storage#1",
     "text": "holders argue storage is the binding constraint on every clean generation technology — whoever solves duration solves the transition",
     "source": "research"
    },
    {
-    "id": "R:xma0012:grid-scale-storage#2",
+    "id": "R:xma0073:grid-scale-storage#2",
     "text": "holders argue storage technologies are improving on battery learning curves that have already cut lithium-ion pack prices more than fivefold in a decade",
     "source": "research"
    },
    {
-    "id": "R:xma0012:grid-scale-storage#3",
+    "id": "R:xma0073:grid-scale-storage#3",
     "text": "holders argue storage also monetises curtailment — energy now thrown away becomes the cheapest input of all",
     "source": "research"
    }
   ],
-  "mattercapades|xma0012|grid-transmission-efficiency": [
+  "mattercapades|xma0074|grid-transmission": [
    {
-    "id": "R:xma0012:grid-transmission-efficiency#1",
-    "text": "holders argue the cheapest, fastest decarbonization is the electron never generated and the line that connects cheap renewables to load — interconnection queues, not generation costs, are the current bottleneck in leading economies",
+    "id": "R:xma0074:grid-transmission#1",
+    "text": "holders argue interconnection queues, not generation costs, are the current bottleneck in leading economies — built generation waits for lines that do not exist",
     "source": "research"
    },
    {
-    "id": "R:xma0012:grid-transmission-efficiency#2",
-    "text": "holders argue efficiency needs no fuel, no waste and no decade-long construction; transmission shares the no-fuel advantage but not the speed, since permitting and building lines is slow",
-    "source": "research"
-   },
-   {
-    "id": "R:xma0012:grid-transmission-efficiency#3",
+    "id": "R:xma0074:grid-transmission#2",
     "text": "holders argue transmission also unlocks the best resource sites, whose quality no local generation can match",
+    "source": "research"
+   },
+   {
+    "id": "R:xma0074:grid-transmission#3",
+    "text": "holders argue transmission pools weather across a continent, so one region's calm is covered by another's wind — geographic smoothing no local source can buy",
+    "source": "research"
+   }
+  ],
+  "mattercapades|xma0075|demand-reduction": [
+   {
+    "id": "R:xma0075:demand-reduction#1",
+    "text": "holders argue the cheapest, fastest decarbonization is the electron never generated: efficiency needs no fuel, no waste and no decade-long construction",
+    "source": "research"
+   },
+   {
+    "id": "R:xma0075:demand-reduction#2",
+    "text": "holders argue demand reduction shrinks every other problem at once — less generation to build, less storage to buy, fewer lines to permit",
+    "source": "research"
+   },
+   {
+    "id": "R:xma0075:demand-reduction#3",
+    "text": "holders argue efficiency is the one resource that deploys at the speed of equipment replacement, in every building and factory, without waiting for a grid-scale project",
     "source": "research"
    }
   ],
@@ -15255,20 +15505,8 @@
     "source": "research"
    },
    {
-    "id": "R:xma0013:magnetic-confinement-fusion#4",
+    "id": "R:xma0013:magnetic-confinement-fusion#3",
     "text": "holders argue tokamak scaling laws rest on a very large multi-machine experimental database, a real epistemic asset",
-    "source": "research"
-   }
-  ],
-  "mattercapades|xma0013|multi-concept-portfolio": [
-   {
-    "id": "R:xma0013:multi-concept-portfolio#1",
-    "text": "holders argue nobody knows which confinement concept wins on economics, and the concepts fail independently — a portfolio across tokamaks, stellarators, inertial and alternatives is the rational funder's position under genuine uncertainty",
-    "source": "research"
-   },
-   {
-    "id": "R:xma0013:multi-concept-portfolio#2",
-    "text": "holders argue the private fusion boom has made diversity cheap to buy",
     "source": "research"
    }
   ],
@@ -15321,22 +15559,10 @@
     "id": "R:xma0013:3d-stellarators#2",
     "text": "holders argue modern optimized stellarators (Wendelstein 7-X) have demonstrated the predicted neoclassical optimization, and computation has removed the concept's historical design barrier",
     "source": "research"
-   }
-  ],
-  "mattercapades|xma0014|nuclear-fusion-source": [
-   {
-    "id": "R:xma0014:nuclear-fusion-source#1",
-    "text": "holders argue a grid needs firm power that does not negotiate with weather, and nuclear (fission now, fusion later) is the carbon-free source that is dense, dispatchable and land-sparing",
-    "source": "research"
    },
    {
-    "id": "R:xma0014:nuclear-fusion-source#2",
-    "text": "holders argue deep-decarbonization studies that exclude firm low-carbon resources such as nuclear generally pay more for the same grid — firm resources cut zero-CO2 system costs by 10-62% across Sepulveda et al.'s cases — though results vary by country and assumptions",
-    "source": "research"
-   },
-   {
-    "id": "R:xma0014:nuclear-fusion-source#3",
-    "text": "holders argue nuclear plants also run for 60 to 80 years, amortising their carbon and capital over generations",
+    "id": "R:xma0013:3d-stellarators#3",
+    "text": "holders argue steady-state operation is what a power plant actually needs, and the stellarator is the concept that has it by construction rather than by control system",
     "source": "research"
    }
   ],
@@ -15357,24 +15583,36 @@
     "source": "research"
    }
   ],
-  "mattercapades|xma0014|distributed-solar-storage": [
+  "mattercapades|xma0014|mixed-grid": [
    {
-    "id": "R:xma0014:distributed-solar-storage#1",
+    "id": "R:xma0014:mixed-grid#1",
+    "text": "holders argue the two topologies fail differently — central plant and transmission fail rarely and largely, distributed resources fail often and small — so a deliberate mix is resilience by design, not indecision",
+    "source": "research"
+   },
+   {
+    "id": "R:xma0014:mixed-grid#2",
+    "text": "holders argue local generation and storage cover local peaks and outages while the central grid covers seasonal and regional shortfalls neither layer handles alone",
+    "source": "research"
+   },
+   {
+    "id": "R:xma0014:mixed-grid#3",
+    "text": "holders argue a mixed grid lets each new resource connect at the scale where it is cheapest, instead of forcing every project through one topology",
+    "source": "research"
+   }
+  ],
+  "mattercapades|xma0014|distributed-infrastructure": [
+   {
+    "id": "R:xma0014:distributed-infrastructure#1",
     "text": "holders argue generation at the point of use deletes transmission losses, land conflicts and single points of failure",
     "source": "research"
    },
    {
-    "id": "R:xma0014:distributed-solar-storage#2",
-    "text": "holders argue rooftop-plus-storage costs fall on consumer-electronics learning curves",
-    "source": "research"
-   },
-   {
-    "id": "R:xma0014:distributed-solar-storage#3",
+    "id": "R:xma0014:distributed-infrastructure#2",
     "text": "holders argue resilience under storms and attacks is a property distributed systems can have structurally — islanded solar-plus-storage keeps local power on when the central grid fails",
     "source": "research"
    },
    {
-    "id": "R:xma0014:distributed-solar-storage#4",
+    "id": "R:xma0014:distributed-infrastructure#3",
     "text": "holders argue rooftop systems also deploy without decade-long transmission permitting, the transition's scarcest resource",
     "source": "research"
    }
@@ -16193,23 +16431,6 @@
     "source": "research"
    }
   ],
-  "mattercapades|xma0022|scale-silicon-integrate-beyond": [
-   {
-    "id": "R:xma0022:scale-silicon-integrate-beyond#1",
-    "text": "holders argue the pragmatic composite squeezes silicon where it still pays and integrates beyond-silicon elements — optical I/O, 2D channels, novel memory — where it does not, as roadmaps actually describe",
-    "source": "research"
-   },
-   {
-    "id": "R:xma0022:scale-silicon-integrate-beyond#2",
-    "text": "holders argue the composite also protects programmes — no single bet carries the whole roadmap",
-    "source": "research"
-   },
-   {
-    "id": "R:xma0022:scale-silicon-integrate-beyond#3",
-    "text": "holders argue integration also buys time — beyond-silicon elements mature inside real products instead of waiting rooms",
-    "source": "research"
-   }
-  ],
   "mattercapades|xma0022|beyond-silicon-heterogeneous-integration": [
    {
     "id": "R:xma0022:beyond-silicon-heterogeneous-integration#1",
@@ -16756,19 +16977,19 @@
     "source": "research"
    }
   ],
-  "mattercapades|xma0024|diagnostics": [
+  "mattercapades|xma0024|advanced-imaging": [
    {
-    "id": "R:xma0024:diagnostics#1",
+    "id": "R:xma0024:advanced-imaging#1",
     "text": "holders argue seeing precedes treating — MRI, PET and CT define modern diagnosis, and imaging physics keeps compounding (photon-counting CT, low-field portable MRI)",
     "source": "research"
    },
    {
-    "id": "R:xma0024:diagnostics#2",
+    "id": "R:xma0024:advanced-imaging#2",
     "text": "holders argue every therapy in this list is aimed by a diagnostic",
     "source": "research"
    },
    {
-    "id": "R:xma0024:diagnostics#3",
+    "id": "R:xma0024:advanced-imaging#3",
     "text": "holders argue diagnostic physics also compounds across diseases — one detector serves oncology, cardiology and neurology",
     "source": "research"
    }
@@ -17016,36 +17237,36 @@
     "source": "research"
    }
   ],
-  "mattercapades|xma0028|public-national-lab-stewardship": [
+  "mattercapades|xma0076|public-national-lab-stewardship": [
    {
-    "id": "R:xma0028:public-national-lab-stewardship#1",
+    "id": "R:xma0076:public-national-lab-stewardship#1",
     "text": "holders argue some hardware horizons (fusion, advanced accelerators, quantum networks) exceed any venture timeline, and national labs exist precisely to steward them — patient public capital built the internet's and GPS's ancestors",
     "source": "research"
    },
    {
-    "id": "R:xma0028:public-national-lab-stewardship#2",
+    "id": "R:xma0076:public-national-lab-stewardship#2",
     "text": "holders argue public stewardship also keeps strategic capability sovereign",
     "source": "research"
    },
    {
-    "id": "R:xma0028:public-national-lab-stewardship#3",
+    "id": "R:xma0076:public-national-lab-stewardship#3",
     "text": "holders argue national laboratories also maintain the unglamorous standards and facilities everyone else calibrates against",
     "source": "research"
    }
   ],
-  "mattercapades|xma0028|venture-capital-speed": [
+  "mattercapades|xma0076|venture-capital-speed": [
    {
-    "id": "R:xma0028:venture-capital-speed#1",
+    "id": "R:xma0076:venture-capital-speed#1",
     "text": "holders argue venture urgency compresses decades into years — the private fusion industry's pace (dozens of companies, billions deployed, §3.4) is the standing demonstration",
     "source": "research"
    },
    {
-    "id": "R:xma0028:venture-capital-speed#2",
+    "id": "R:xma0076:venture-capital-speed#2",
     "text": "holders argue slow grant cycles are a choice with its own costs, paid in delayed deployment",
     "source": "research"
    },
    {
-    "id": "R:xma0028:venture-capital-speed#3",
+    "id": "R:xma0076:venture-capital-speed#3",
     "text": "holders argue venture speed also creates competitors, and competition has disciplined fusion timelines as grants never did",
     "source": "research"
    }
@@ -23322,54 +23543,54 @@
     "source": "research"
    }
   ],
-  "quantacapades|xqa0003|collapse": [
+  "quantacapades|xqa0003|physical-collapse": [
    {
-    "id": "R:xqa0003:collapse#1",
-    "text": "holders argue a physical collapse is what delivers the single outcome measurements show, without multiplying worlds or relativizing facts",
+    "id": "R:xqa0003:physical-collapse#1",
+    "text": "I hold that a physical collapse is what delivers the single outcome measurements show, without multiplying worlds or relativizing facts",
     "source": "research"
    },
    {
-    "id": "R:xqa0003:collapse#2",
-    "text": "objective collapse versions are testable, converting the measurement problem from philosophy into experiment",
+    "id": "R:xqa0003:physical-collapse#2",
+    "text": "objective collapse versions are testable, so for me the measurement problem becomes an experimental question rather than philosophy",
     "source": "research"
    },
    {
-    "id": "R:xqa0003:collapse#3",
-    "text": "Penrose's gravitational collapse proposal ties the event to a physical scale — superposition of differing spacetime geometries — giving the idea a mechanism rather than a mystery word.",
+    "id": "R:xqa0003:physical-collapse#3",
+    "text": "Penrose's gravitational collapse proposal ties the event to a physical scale — superposition of differing spacetime geometries — giving me a mechanism rather than a mystery word.",
     "source": "research"
    }
   ],
-  "quantacapades|xqa0003|decoherence": [
+  "quantacapades|xqa0003|branching": [
    {
-    "id": "R:xqa0003:decoherence#1",
-    "text": "environment-induced decoherence demonstrably selects pointer states and suppresses interference on calculable timescales, which is the part of the measurement problem experiments actually probe",
+    "id": "R:xqa0003:branching#1",
+    "text": "I keep one dynamics for micro and macro alike: branching, not a second collapse law, is what measurement does",
     "source": "research"
    },
    {
-    "id": "R:xqa0003:decoherence#2",
-    "text": "holders argue no new dynamics is needed: apparent collapse is what unitary entanglement with an environment looks like from inside a branch/record",
+    "id": "R:xqa0003:branching#2",
+    "text": "nothing in the formalism signals a collapse, so I read the definite record as branch-relative rather than produced by a new process",
     "source": "research"
    },
    {
-    "id": "R:xqa0003:decoherence#3",
-    "text": "quantum Darwinism extends the story: pointer states proliferate their records into the environment, which is why many observers can agree on one outcome (Zurek).",
+    "id": "R:xqa0003:branching#3",
+    "text": "Everettian branching shows me how the appearance of collapse follows from unitary dynamics plus my location inside the state.",
     "source": "research"
    }
   ],
-  "quantacapades|xqa0003|no-collapse": [
+  "quantacapades|xqa0003|no-single-global-outcome": [
    {
-    "id": "R:xqa0003:no-collapse#1",
-    "text": "nothing in the formalism ever signals a collapse, so positing one multiplies mechanisms beyond necessity",
+    "id": "R:xqa0003:no-single-global-outcome#1",
+    "text": "I dissolve the demand itself: a record definite relative to the interacting systems needs no single global outcome behind it",
     "source": "research"
    },
    {
-    "id": "R:xqa0003:no-collapse#2",
-    "text": "branching or dissolution keeps one dynamics for micro and macro alike",
+    "id": "R:xqa0003:no-single-global-outcome#2",
+    "text": "relational versions show me the appearance of collapse following from unitary dynamics plus the observer's location inside the state",
     "source": "research"
    },
    {
-    "id": "R:xqa0003:no-collapse#3",
-    "text": "Everettian and relational versions both show the appearance of collapse follows from unitary dynamics plus the observer's location inside the state.",
+    "id": "R:xqa0003:no-single-global-outcome#3",
+    "text": "for me, insisting on one absolute outcome imports a classical expectation the formalism never promised to meet.",
     "source": "research"
    }
   ],
@@ -23432,46 +23653,29 @@
   "quantacapades|xqa0005|non-local-realism": [
    {
     "id": "R:xqa0005:non-local-realism#1",
-    "text": "holders judge keeping real particles with definite states worth more than a locality they say Bell correlations already put under pressure",
+    "text": "I judge keeping real particles with definite states worth more than a locality Bell correlations already put under pressure",
     "source": "research"
    },
    {
     "id": "R:xqa0005:non-local-realism#2",
-    "text": "Bohmian nonlocality is explicit and honest, and no signal can be sent with it, so relativity's letter survives",
+    "text": "Bohmian nonlocality is explicit and honest, and no signal can be sent with it, so relativity's letter survives for me",
     "source": "research"
    },
    {
     "id": "R:xqa0005:non-local-realism#3",
-    "text": "holders point to field-theoretic extensions with literal particle creation/annihilation events and an identical-particle formulation, while conceding Lorentz invariance needs a foliation or similar structure",
-    "source": "research"
-   }
-  ],
-  "quantacapades|xqa0005|superdeterminism-retrocausality": [
-   {
-    "id": "R:xqa0005:superdeterminism-retrocausality#1",
-    "text": "holders note measurement independence is an assumption, not a law, and dropping it is a route that aims to keep locality and realism together",
-    "source": "research"
-   },
-   {
-    "id": "R:xqa0005:superdeterminism-retrocausality#2",
-    "text": "retrocausal models explain correlations by influences along the light cones, with no action at a distance",
-    "source": "research"
-   },
-   {
-    "id": "R:xqa0005:superdeterminism-retrocausality#3",
-    "text": "two-state-vector and transactional approaches (Aharonov; Cramer; Wharton) formalize retrocausality with standard mathematics rather than conspiracy talk.",
+    "text": "I point to field-theoretic extensions with literal particle creation/annihilation events and an identical-particle formulation, while conceding Lorentz invariance needs a foliation or similar structure.",
     "source": "research"
    }
   ],
   "quantacapades|xqa0005|local-anti-realism": [
    {
     "id": "R:xqa0005:local-anti-realism#1",
-    "text": "\"unperformed experiments have no results\" is the cheapest exit — locality and no-conspiracy survive if counterfactual definiteness is surrendered",
+    "text": "\"unperformed experiments have no results\" is for me the cheapest exit — locality and no-conspiracy survive if counterfactual definiteness is surrendered",
     "source": "research"
    },
    {
     "id": "R:xqa0005:local-anti-realism#2",
-    "text": "the view matches operational practice, in which only performed measurements enter the record",
+    "text": "the view matches my operational practice, in which only performed measurements enter the record",
     "source": "research"
    },
    {
@@ -23483,17 +23687,51 @@
   "quantacapades|xqa0005|local-branching": [
    {
     "id": "R:xqa0005:local-branching#1",
-    "text": "holders argue each measurement's outcomes occur in decohered branches, so correlations are explained by branch structure with no influence crossing space",
+    "text": "I argue each measurement's outcomes occur in decohered branches, so correlations are explained by branch structure with no influence crossing space",
     "source": "research"
    },
    {
     "id": "R:xqa0005:local-branching#2",
-    "text": "holders locate locality in the local interactions/Hamiltonians generating branching, a claim critics dispute for the global state",
+    "text": "I locate locality in the local interactions/Hamiltonians generating branching, a claim critics dispute for the global state",
     "source": "research"
    },
    {
     "id": "R:xqa0005:local-branching#3",
-    "text": "because branches decohere, interference between outcome branches is suppressed to undetectability, recovering the appearance of a single local history.",
+    "text": "because branches decohere, interference between outcome branches is suppressed to undetectability, recovering for me the appearance of a single local history.",
+    "source": "research"
+   }
+  ],
+  "quantacapades|xqa0075|superdeterminism": [
+   {
+    "id": "R:xqa0075:superdeterminism#1",
+    "text": "I note measurement independence is an assumption, not a law, and dropping it is my route to keeping locality and realism together",
+    "source": "research"
+   },
+   {
+    "id": "R:xqa0075:superdeterminism#2",
+    "text": "for me a common-cause correlation between settings and system is no more conspiratorial than any other initial-condition constraint physics accepts",
+    "source": "research"
+   },
+   {
+    "id": "R:xqa0075:superdeterminism#3",
+    "text": "I would rather question a statistical-independence premise than accept influences crossing space or outcomes multiplying.",
+    "source": "research"
+   }
+  ],
+  "quantacapades|xqa0075|retrocausality": [
+   {
+    "id": "R:xqa0075:retrocausality#1",
+    "text": "retrocausal models explain correlations for me by influences along the light cones, with no action at a distance",
+    "source": "research"
+   },
+   {
+    "id": "R:xqa0075:retrocausality#2",
+    "text": "two-state-vector and transactional approaches (Aharonov; Cramer; Wharton) formalize retrocausality with standard mathematics rather than conspiracy talk",
+    "source": "research"
+   },
+   {
+    "id": "R:xqa0075:retrocausality#3",
+    "text": "I find a time-symmetric causal story more honest than pretending the setting choice must be independent of the system it probes.",
     "source": "research"
    }
   ],
@@ -23628,54 +23866,54 @@
     "source": "research"
    }
   ],
-  "quantacapades|xqa0033|testable": [
+  "quantacapades|xqa0033|changed-dynamics-predictions": [
    {
-    "id": "R:xqa0033:testable#1",
-    "text": "objective collapse theories already deviate from standard quantum mechanics at large mass and long coherence, so interpretation choice is partly an experimental question",
+    "id": "R:xqa0033:changed-dynamics-predictions#1",
+    "text": "objective collapse theories already deviate from standard quantum mechanics at large mass and long coherence, so for me interpretation choice is partly an experimental question",
     "source": "research"
    },
    {
-    "id": "R:xqa0033:testable#2",
-    "text": "holders argue calling interpretations untestable in principle freezes a contingent fact about today's instruments into a principle",
+    "id": "R:xqa0033:changed-dynamics-predictions#2",
+    "text": "I argue calling interpretations untestable in principle freezes a contingent fact about today's instruments into a principle",
     "source": "research"
    },
    {
-    "id": "R:xqa0033:testable#3",
-    "text": "the MAQRO space mission and large-molecule interferometry proposals lay out a concrete roadmap for reaching masses where collapse and unitary predictions separate.",
+    "id": "R:xqa0033:changed-dynamics-predictions#3",
+    "text": "the MAQRO space mission and large-molecule interferometry proposals lay out for me a concrete roadmap to masses where collapse and unitary predictions separate.",
     "source": "research"
    }
   ],
-  "quantacapades|xqa0033|untestable": [
+  "quantacapades|xqa0033|equivalent-predictions": [
    {
-    "id": "R:xqa0033:untestable#1",
-    "text": "the leading empirically equivalent interpretations were constructed to reproduce the same predictions, and no experiment yet separates those — collapse models, which change the dynamics, are the exception holders of this pole set aside",
+    "id": "R:xqa0033:equivalent-predictions#1",
+    "text": "the leading empirically equivalent interpretations were constructed to reproduce the same predictions, and no experiment yet separates those — collapse models, which change the dynamics, are the exception I set aside",
     "source": "research"
    },
    {
-    "id": "R:xqa0033:untestable#2",
-    "text": "intellectual honesty means admitting the choice currently rests on explanatory virtues, not data",
+    "id": "R:xqa0033:equivalent-predictions#2",
+    "text": "intellectual honesty means admitting my choice among them currently rests on explanatory virtues, not data",
     "source": "research"
    },
    {
-    "id": "R:xqa0033:untestable#3",
+    "id": "R:xqa0033:equivalent-predictions#3",
     "text": "Everett, Bohm in equilibrium, and Copenhagen agree on every statistic quantum mechanics predicts, by construction — the underdetermination is structural, not temporary.",
     "source": "research"
    }
   ],
-  "quantacapades|xqa0033|question-misposed": [
+  "quantacapades|xqa0033|interpretation-as-framework": [
    {
-    "id": "R:xqa0033:question-misposed#1",
-    "text": "holders treat an interpretation as a framework for using and understanding a theory, judged by fruitfulness rather than falsified like a hypothesis",
+    "id": "R:xqa0033:interpretation-as-framework#1",
+    "text": "I treat an interpretation as a framework for using and understanding a theory, judged by fruitfulness rather than falsified like a hypothesis",
     "source": "research"
    },
    {
-    "id": "R:xqa0033:question-misposed#2",
-    "text": "holders argue asking for the crucial experiment mistakes a framework choice for a rival hypothesis",
+    "id": "R:xqa0033:interpretation-as-framework#2",
+    "text": "I argue asking for the crucial experiment mistakes a framework choice for a rival hypothesis",
     "source": "research"
    },
    {
-    "id": "R:xqa0033:question-misposed#3",
-    "text": "interpretations still differ as research programmes — Bohmian trajectories suggested weak-measurement experiments, Everett suggested decoherence theory — so fruitfulness, the framework criterion, is itself assessable.",
+    "id": "R:xqa0033:interpretation-as-framework#3",
+    "text": "interpretations still differ for me as research programmes — Bohmian trajectories suggested weak-measurement experiments, Everett suggested decoherence theory — so fruitfulness, the framework criterion, is itself assessable.",
     "source": "research"
    }
   ],
@@ -24080,7 +24318,7 @@
   "quantacapades|xqa0007|fundamental-spacetime": [
    {
     "id": "R:xqa0007:fundamental-spacetime#1",
-    "text": "every confirmed theory presupposes spacetime, this holder notes",
+    "text": "every confirmed theory presupposes spacetime, as I read the record",
     "source": "research"
    },
    {
@@ -24090,19 +24328,19 @@
    },
    {
     "id": "R:xqa0007:fundamental-spacetime#3",
-    "text": "the continuum has survived every probe, from accelerators to gravitational waves, without a hint of granularity, in this holder's reading",
+    "text": "the continuum has survived every probe, from accelerators to gravitational waves, without a hint of granularity, in my reading",
     "source": "research"
    },
    {
     "id": "R:xqa0007:fundamental-spacetime#4",
-    "text": "LIGO–Virgo dispersion tests across dozens of events find no energy-dependent gravitational-wave speed, squeezing those granularity models that predict dispersion",
+    "text": "LIGO–Virgo dispersion tests across dozens of events find no energy-dependent gravitational-wave speed, squeezing those granularity models that predict dispersion.",
     "source": "research"
    }
   ],
   "quantacapades|xqa0007|quantum-geometric-granularity": [
    {
     "id": "R:xqa0007:quantum-geometric-granularity#1",
-    "text": "quantizing geometry in LQG yields discrete area and volume spectra",
+    "text": "quantizing geometry in LQG yields discrete area and volume spectra, which I take seriously as structure, not artefact",
     "source": "research"
    },
    {
@@ -24112,12 +24350,12 @@
    },
    {
     "id": "R:xqa0007:quantum-geometric-granularity#3",
-    "text": "singularity theorems signal the continuum's breakdown where granularity would replace it, in this holder's reading",
+    "text": "singularity theorems signal the continuum's breakdown where granularity would replace it, in my reading",
     "source": "research"
    },
    {
     "id": "R:xqa0007:quantum-geometric-granularity#4",
-    "text": "black-hole entropy counting in LQG counts spin-network punctures at the horizon, so granularity does quantitative thermodynamic work once γ is fixed by matching",
+    "text": "black-hole entropy counting in LQG counts spin-network punctures at the horizon, so granularity does quantitative thermodynamic work once γ is fixed by matching.",
     "source": "research"
    }
   ],
@@ -24129,29 +24367,29 @@
    },
    {
     "id": "R:xqa0007:emergent-spacetime#2",
-    "text": "black-hole thermodynamics assigns entropy to area, not volume, as if geometry were bookkeeping of information, this holder argues",
+    "text": "black-hole thermodynamics assigns entropy to area, not volume, as if geometry were bookkeeping of information, I argue",
     "source": "research"
    },
    {
     "id": "R:xqa0007:emergent-spacetime#3",
-    "text": "the Ryu–Takayanagi formula equates boundary entanglement entropy with a bulk extremal area at leading holographic order, a quantitative identity emergence exploits",
+    "text": "the Ryu–Takayanagi formula equates boundary entanglement entropy with a bulk extremal area at leading holographic order, a quantitative identity emergence exploits.",
     "source": "research"
    }
   ],
   "quantacapades|xqa0008|beautiful-failed-hypothesis-for-nature": [
    {
     "id": "R:xqa0008:beautiful-failed-hypothesis-for-nature#1",
-    "text": "weak-scale superpartners were widely expected within early LHC reach, around or below 1 TeV, and none appeared across an enormous search programme, this holder notes",
+    "text": "weak-scale superpartners were widely expected within early LHC reach, around or below 1 TeV, and none appeared across an enormous search programme, as I note",
     "source": "research"
    },
    {
     "id": "R:xqa0008:beautiful-failed-hypothesis-for-nature#2",
-    "text": "a symmetry nature declines to use at any accessible scale has the same status as any other falsified elegance, however lovely the mathematics, in this holder's judgement",
+    "text": "a symmetry nature declines to use at any accessible scale has the same status for me as any other falsified elegance, however lovely the mathematics",
     "source": "research"
    },
    {
     "id": "R:xqa0008:beautiful-failed-hypothesis-for-nature#3",
-    "text": "natural weak-scale SUSY was squeezed further: a 125 GeV Higgs in the MSSM requires large stop mixing or multi-TeV stops, with fine-tuning at least at the percent level in the models studied",
+    "text": "natural weak-scale SUSY was squeezed further: a 125 GeV Higgs in the MSSM requires large stop mixing or multi-TeV stops, with fine-tuning at least at the percent level in the models studied.",
     "source": "research"
    }
   ],
@@ -24163,12 +24401,12 @@
    },
    {
     "id": "R:xqa0008:realized-only-at-high-planck-scales#2",
-    "text": "absence near 1 TeV refutes one breaking scenario, not the symmetry, this holder argues",
+    "text": "absence near 1 TeV refutes one breaking scenario, not the symmetry, I argue",
     "source": "research"
    },
    {
     "id": "R:xqa0008:realized-only-at-high-planck-scales#3",
-    "text": "high-scale SUSY retains approximate MSSM gauge-coupling unification near 2×10^16 GeV, which the Standard Model running alone misses — the quantitative clue survives the move up in scale, thresholds permitting",
+    "text": "high-scale SUSY retains approximate MSSM gauge-coupling unification near 2×10^16 GeV, which the Standard Model running alone misses — the quantitative clue survives the move up in scale, thresholds permitting.",
     "source": "research"
    }
   ],
@@ -24180,34 +24418,34 @@
    },
    {
     "id": "R:xqa0008:still-essential-symmetry-of-physics#2",
-    "text": "critical superstring formulations require spacetime supersymmetry, and string theory remains this holder's leading quantum-gravity candidate",
+    "text": "critical superstring formulations require spacetime supersymmetry, and string theory remains my leading quantum-gravity candidate",
     "source": "research"
    },
    {
     "id": "R:xqa0008:still-essential-symmetry-of-physics#3",
-    "text": "the hierarchy problem supersymmetry addresses has not gone away, this holder argues, even if its weak-scale solution is squeezed",
+    "text": "the hierarchy problem supersymmetry addresses has not gone away, I argue, even if its weak-scale solution is squeezed",
     "source": "research"
    },
    {
     "id": "R:xqa0008:still-essential-symmetry-of-physics#4",
-    "text": "supersymmetric localization keeps delivering exact partition functions and observables in quantum field theory (Pestun's S^4 result and successors), so the symmetry earns its keep as a tool",
+    "text": "supersymmetric localization keeps delivering exact partition functions and observables in quantum field theory (Pestun's S^4 result and successors), so the symmetry earns its keep as a tool.",
     "source": "research"
    }
   ],
   "quantacapades|xqa0009|quantum-bounce-invariant-cutoff": [
    {
     "id": "R:xqa0009:quantum-bounce-invariant-cutoff#1",
-    "text": "loop quantum cosmology replaces the Big Bang singularity with a bounce at a maximum density set by quantum geometry in the symmetry-reduced models studied, rather than inserted by hand",
+    "text": "I expect collapse to replace the singularity with a bounce at a maximum density derived from quantum geometry rather than inserted by hand",
     "source": "research"
    },
    {
     "id": "R:xqa0009:quantum-bounce-invariant-cutoff#2",
-    "text": "quantum evolution in those models is deterministic across the bounce, joining pre- and post-big-bang branches",
+    "text": "for me a bounce keeps evolution deterministic through what classical relativity calls the end, which I count as a virtue",
     "source": "research"
    },
    {
     "id": "R:xqa0009:quantum-bounce-invariant-cutoff#3",
-    "text": "the bounce density is a specific number — about 0.41 Planck densities in standard improved dynamics — so the claim is quantitative, not schematic",
+    "text": "I want the cutoff to be an invariant of the theory, not a regulator I am free to move.",
     "source": "research"
    }
   ],
@@ -24219,29 +24457,12 @@
    },
    {
     "id": "R:xqa0009:finite-density#2",
-    "text": "a finite cap is the minimal modification that removes infinities without committing to one programme's full machinery, this holder argues",
+    "text": "a finite cap is the minimal modification that removes infinities without committing to one programme's full machinery, I argue",
     "source": "research"
    },
    {
     "id": "R:xqa0009:finite-density#3",
-    "text": "limiting-curvature and regular-black-hole models (Bardeen, Hayward) implement the cap in explicit metrics with finite de Sitter-like cores, at the price of energy-condition violation in the core",
-    "source": "research"
-   }
-  ],
-  "quantacapades|xqa0009|quantum-no-boundary-tunneling": [
-   {
-    "id": "R:xqa0009:quantum-no-boundary-tunneling#1",
-    "text": "the Hartle–Hawking and Vilenkin proposals give the universe a quantum origin with no initial classical singularity and no prior classical state to explain",
-    "source": "research"
-   },
-   {
-    "id": "R:xqa0009:quantum-no-boundary-tunneling#2",
-    "text": "the beginning becomes a boundary condition on the wavefunction/path integral, mathematically on par with any other, in this holder's reading",
-    "source": "research"
-   },
-   {
-    "id": "R:xqa0009:quantum-no-boundary-tunneling#3",
-    "text": "the proposals weight universes oppositely in minisuperspace — no-boundary ∝ e^{+c/Λ}, tunneling ∝ e^{−c/Λ} before volume weighting — so the family makes distinguishable claims, not one vague idea",
+    "text": "limiting-curvature and regular-black-hole models (Bardeen, Hayward) implement the cap in explicit metrics with finite de Sitter-like cores, at the price of energy-condition violation in the core.",
     "source": "research"
    }
   ],
@@ -24253,29 +24474,29 @@
    },
    {
     "id": "R:xqa0009:pre-geometric-phase-transition#2",
-    "text": "a phase transition makes 'before spacetime' a category error rather than a mystery, this holder argues",
+    "text": "a phase transition makes 'before spacetime' a category error rather than a mystery, I argue",
     "source": "research"
    },
    {
     "id": "R:xqa0009:pre-geometric-phase-transition#3",
-    "text": "group-field-theory condensate cosmology extracts an effective, modified Friedmann equation for homogeneous universes from pre-geometric quanta in semiclassical approximation",
+    "text": "for me a phase boundary is the honest form of resolution: geometry ends because the geometric phase ends, not because equations merely fail.",
     "source": "research"
    }
   ],
   "quantacapades|xqa0009|physical-singularity-spacetime-breakdown": [
    {
     "id": "R:xqa0009:physical-singularity-spacetime-breakdown#1",
-    "text": "the singularity theorems are theorems: given their energy and causality assumptions, geodesic incompleteness follows, and this holder counts wishing it away by quantization as hope, not result",
+    "text": "the singularity theorems are theorems: given their energy and causality assumptions, geodesic incompleteness follows, and I count wishing it away by quantization as hope, not result",
     "source": "research"
    },
    {
     "id": "R:xqa0009:physical-singularity-spacetime-breakdown#2",
-    "text": "an honest breakdown may be the true message — spacetime ends, and physics must say so, in this holder's view",
+    "text": "an honest breakdown may be the true message — spacetime ends, and physics must say so, in my view",
     "source": "research"
    },
    {
     "id": "R:xqa0009:physical-singularity-spacetime-breakdown#3",
-    "text": "the BKL analysis describes a chaotic, oscillatory, structure-rich approach to generic spacelike singularities (with stiff-matter exceptions), so breakdown here is a studied regime, not a shrug",
+    "text": "the BKL analysis describes a chaotic, oscillatory, structure-rich approach to generic spacelike singularities (with stiff-matter exceptions), so breakdown here is a studied regime, not a shrug.",
     "source": "research"
    }
   ],
@@ -24335,64 +24556,37 @@
     "source": "research"
    }
   ],
-  "quantacapades|xqa0011|grand-unified-ambition-toe": [
+  "quantacapades|xqa0011|final-theory-exists": [
    {
-    "id": "R:xqa0011:grand-unified-ambition-toe#1",
-    "text": "holders read the historical trend as unification — electricity with magnetism, both with the weak force, chemistry with physics — and argue stopping the trend by decree needs its own argument",
+    "id": "R:xqa0011:final-theory-exists#1",
+    "text": "I read the historical trend as unification — electricity with magnetism, both with the weak force, chemistry with physics — and argue stopping the trend by decree needs its own argument",
     "source": "research"
    },
    {
-    "id": "R:xqa0011:grand-unified-ambition-toe#2",
-    "text": "holders argue a final theory is the only form in which 'why these laws?' could receive a non-circular answer",
+    "id": "R:xqa0011:final-theory-exists#2",
+    "text": "I argue a final theory is the only form in which 'why these laws?' could receive a non-circular answer",
     "source": "research"
    },
    {
-    "id": "R:xqa0011:grand-unified-ambition-toe#3",
-    "text": "holders point to past unifications that reduced the count of independent inputs, while conceding some also introduced new parameters and scales",
-    "source": "research"
-   },
-   {
-    "id": "R:xqa0011:grand-unified-ambition-toe#4",
-    "text": "holders present a theory of everything as the extrapolation of a measurable trend, not a metaphysical leap",
+    "id": "R:xqa0011:final-theory-exists#3",
+    "text": "I point to past unifications that reduced the count of independent inputs, while conceding some also introduced new parameters and scales.",
     "source": "research"
    }
   ],
-  "quantacapades|xqa0011|hedged-ambition": [
+  "quantacapades|xqa0011|reachable-by-finite-inquiry": [
    {
-    "id": "R:xqa0011:hedged-ambition#1",
-    "text": "the evidence cuts both ways — unification's track record against the landscape's suggestion that parameters may be environmental — and hedging is the calibrated response",
+    "id": "R:xqa0011:reachable-by-finite-inquiry#1",
+    "text": "I present a theory of everything as the extrapolation of a measurable trend, not a metaphysical leap",
     "source": "research"
    },
    {
-    "id": "R:xqa0011:hedged-ambition#2",
-    "text": "a final theory may exist and still be unreachable by finite science, a distinction the confident on both sides blur",
+    "id": "R:xqa0011:reachable-by-finite-inquiry#2",
+    "text": "a final theory may exist and still be unreachable by finite science, a distinction the confident on both sides blur — I rate reachability itself, and I think the trend can close",
     "source": "research"
    },
    {
-    "id": "R:xqa0011:hedged-ambition#3",
-    "text": "holders present the hedge itself as a research strategy: it funds both the unification programmes and the EFT phenomenology that would catch their first signals",
-    "source": "research"
-   }
-  ],
-  "quantacapades|xqa0011|pragmatic-effective-field-theory-eft": [
-   {
-    "id": "R:xqa0011:pragmatic-effective-field-theory-eft#1",
-    "text": "Wilson taught that theories come with cutoffs and that physics is the art of the relevant scale",
-    "source": "research"
-   },
-   {
-    "id": "R:xqa0011:pragmatic-effective-field-theory-eft#2",
-    "text": "holders argue the theory-of-everything quest has consumed careers while EFT produced the Standard Model's precision era",
-    "source": "research"
-   },
-   {
-    "id": "R:xqa0011:pragmatic-effective-field-theory-eft#3",
-    "text": "holders present humility about finality as a finding of twentieth-century physics, not a failure of nerve",
-    "source": "research"
-   },
-   {
-    "id": "R:xqa0011:pragmatic-effective-field-theory-eft#4",
-    "text": "Fermi's theory of beta decay was an EFT that worked for decades and pointed to its own cutoff — the pragmatic stance has the best historical batting average in the field.",
+    "id": "R:xqa0011:reachable-by-finite-inquiry#3",
+    "text": "the evidence cuts both ways — unification's track record against the landscape's suggestion that parameters may be environmental — and I still judge arrival possible rather than ruled out.",
     "source": "research"
    }
   ],
@@ -24639,54 +24833,37 @@
     "source": "research"
    }
   ],
-  "quantacapades|xqa0045|nature-abhors-naked-singularities": [
+  "quantacapades|xqa0045|holds-generically-in-4d-fails-edge-cases": [
    {
-    "id": "R:xqa0045:nature-abhors-naked-singularities#1",
+    "id": "R:xqa0045:holds-generically-in-4d-fails-edge-cases#1",
     "text": "censorship protects predictability itself — a naked singularity is a place where arbitrary data can enter the universe, ending law-governed physics",
     "source": "research"
    },
    {
-    "id": "R:xqa0045:nature-abhors-naked-singularities#2",
+    "id": "R:xqa0045:holds-generically-in-4d-fails-edge-cases#2",
     "text": "decades of attempts to manufacture one by over-spinning or over-charging black holes have failed by small, suggestive margins",
     "source": "research"
    },
    {
-    "id": "R:xqa0045:nature-abhors-naked-singularities#3",
-    "text": "Christodoulou's spherically symmetric scalar-collapse work shows naked singularities can form but only non-generically — codimension at least one, with generic perturbations dispersing or forming black holes — which holders read as dynamics itself protecting censorship",
-    "source": "research"
-   }
-  ],
-  "quantacapades|xqa0045|holds-generically-in-4d-fails-edge-cases": [
-   {
-    "id": "R:xqa0045:holds-generically-in-4d-fails-edge-cases#1",
-    "text": "holders argue critical collapse and higher-dimensional pinch-offs show censorship's exceptions are real but measure-zero or outside four-dimensional astrophysics",
-    "source": "research"
-   },
-   {
-    "id": "R:xqa0045:holds-generically-in-4d-fails-edge-cases#2",
-    "text": "a generic truth with classified exceptions is the normal form of a good physical principle",
-    "source": "research"
-   },
-   {
     "id": "R:xqa0045:holds-generically-in-4d-fails-edge-cases#3",
-    "text": "higher-dimensional black-string pinch-off (Lehner-Pretorius) is numerical evidence implying finite-asymptotic-time pinch-off and generic weak-censorship violation in a five-dimensional asymptotically Kaluza-Klein setting, which is why the 4D qualification in this pole is load-bearing",
+    "text": "Christodoulou's spherically symmetric scalar-collapse work shows naked singularities can form but only non-generically — codimension at least one, with generic perturbations dispersing or forming black holes — which I read as dynamics itself protecting censorship.",
     "source": "research"
    }
   ],
-  "quantacapades|xqa0045|quantum-gravity-resolves-singularities-anyway": [
+  "quantacapades|xqa0045|exceptional-counterexamples-occur": [
    {
-    "id": "R:xqa0045:quantum-gravity-resolves-singularities-anyway#1",
-    "text": "censorship is a conjecture inside a theory — classical GR — that its own singularity theorems show to be incomplete",
+    "id": "R:xqa0045:exceptional-counterexamples-occur#1",
+    "text": "I argue critical collapse and higher-dimensional pinch-offs show censorship's exceptions are real but measure-zero or outside four-dimensional astrophysics",
     "source": "research"
    },
    {
-    "id": "R:xqa0045:quantum-gravity-resolves-singularities-anyway#2",
-    "text": "holders argue debating the clothing of objects quantum gravity will dissolve spends effort on a question with a shelf life",
+    "id": "R:xqa0045:exceptional-counterexamples-occur#2",
+    "text": "a generic truth with classified exceptions is for me the normal form of a good physical principle",
     "source": "research"
    },
    {
-    "id": "R:xqa0045:quantum-gravity-resolves-singularities-anyway#3",
-    "text": "holders note string theory's fuzzball and loop quantum gravity's bounce programmes independently remove or replace the singularity in specific models, so the censorship question's object may not survive in a finished theory — while conceding this is not established for generic astrophysical black holes",
+    "id": "R:xqa0045:exceptional-counterexamples-occur#3",
+    "text": "higher-dimensional black-string pinch-off (Lehner–Pretorius) is numerical evidence implying finite-asymptotic-time pinch-off and generic weak-censorship violation in a five-dimensional asymptotically Kaluza–Klein setting, which is why the 4D qualification here is load-bearing.",
     "source": "research"
    }
   ],
@@ -24758,54 +24935,105 @@
     "source": "research"
    }
   ],
-  "quantacapades|xqa0012|big-bang": [
+  "quantacapades|xqa0012|hot-early-phase": [
    {
-    "id": "R:xqa0012:big-bang#1",
+    "id": "R:xqa0012:hot-early-phase#1",
     "text": "the expanding universe, the cosmic microwave background, and light-element abundances converge on a hot dense early state with independent lines of evidence",
     "source": "research"
    },
    {
-    "id": "R:xqa0012:big-bang#2",
-    "text": "holders say no rival yet accounts for expansion, the CMB and light-element abundances together with comparable quantitative precision",
+    "id": "R:xqa0012:hot-early-phase#2",
+    "text": "I say no rival yet accounts for expansion, the CMB and light-element abundances together with comparable quantitative precision",
     "source": "research"
    },
    {
-    "id": "R:xqa0012:big-bang#3",
+    "id": "R:xqa0012:hot-early-phase#3",
     "text": "primordial deuterium and helium abundances match Big Bang nucleosynthesis predictions computed from the baryon density the CMB independently measures — two eras, one number.",
     "source": "research"
    }
   ],
-  "quantacapades|xqa0012|cyclic": [
+  "quantacapades|xqa0012|absolute-beginning": [
    {
-    "id": "R:xqa0012:cyclic#1",
+    "id": "R:xqa0012:absolute-beginning#1",
+    "text": "I take the hot early phase to be a genuine beginning rather than a transition, because every proposed predecessor adds structure no observation yet requires",
+    "source": "research"
+   },
+   {
+    "id": "R:xqa0012:absolute-beginning#2",
+    "text": "for me, pushing the origin earlier relocates the question without answering it, so I keep the beginning where the evidence starts",
+    "source": "research"
+   },
+   {
+    "id": "R:xqa0012:absolute-beginning#3",
+    "text": "I would rather name a boundary honestly than populate a pre-history I cannot test.",
+    "source": "research"
+   }
+  ],
+  "quantacapades|xqa0012|single-bounce": [
+   {
+    "id": "R:xqa0012:single-bounce#1",
     "text": "a bounce removes the beginning, and with it the question of what caused it",
     "source": "research"
    },
    {
-    "id": "R:xqa0012:cyclic#2",
+    "id": "R:xqa0012:single-bounce#2",
+    "text": "I prefer one bounce to endless cycles because it keeps a single, testable transition rather than an eternal recurrence",
+    "source": "research"
+   },
+   {
+    "id": "R:xqa0012:single-bounce#3",
+    "text": "for me a contracting predecessor explains the hot phase's smoothness as an outcome of dynamics instead of an initial stipulation.",
+    "source": "research"
+   }
+  ],
+  "quantacapades|xqa0012|repeated-cycles": [
+   {
+    "id": "R:xqa0012:repeated-cycles#1",
     "text": "cyclic and ekpyrotic models make distinguishing predictions, notably in primordial gravitational waves, so the view risks itself empirically",
     "source": "research"
    },
    {
-    "id": "R:xqa0012:cyclic#3",
-    "text": "the cyclic model's entropy handling — dilution by exponential expansion each cycle — answers Tolman's classical objection explicitly, so the programme is engineered, not nostalgic.",
+    "id": "R:xqa0012:repeated-cycles#2",
+    "text": "the cyclic model's entropy handling — dilution by exponential expansion each cycle — answers Tolman's classical objection explicitly, so the programme is engineered, not nostalgic",
+    "source": "research"
+   },
+   {
+    "id": "R:xqa0012:repeated-cycles#3",
+    "text": "I find a universe with no first cycle more coherent than one that bounces exactly once for no stated reason.",
     "source": "research"
    }
   ],
-  "quantacapades|xqa0012|steady-state": [
+  "quantacapades|xqa0074|quantum-boundary-conditions": [
    {
-    "id": "R:xqa0012:steady-state#1",
-    "text": "the perfect cosmological principle — no special time as well as no special place — is the more Copernican cosmology, and its historical defeat taught the field how a beautiful principle dies by data",
+    "id": "R:xqa0074:quantum-boundary-conditions#1",
+    "text": "I take the Hartle–Hawking and Vilenkin proposals to give the universe a quantum origin with no initial classical singularity and no prior classical state to explain",
     "source": "research"
    },
    {
-    "id": "R:xqa0012:steady-state#2",
-    "text": "holders and historians prize it as a standing reminder that a consensus cosmology can be wrong and that a principled rival can force sharper tests",
+    "id": "R:xqa0074:quantum-boundary-conditions#2",
+    "text": "the beginning becomes for me a boundary condition on the wavefunction/path integral, mathematically on par with any other",
     "source": "research"
    },
    {
-    "id": "R:xqa0012:steady-state#3",
-    "text": "its defenders note the theory died the honourable way, by a risky prediction (no relic radiation, continuous creation) that observation killed — a methodological exemplar whatever its fate.",
+    "id": "R:xqa0074:quantum-boundary-conditions#3",
+    "text": "I note the proposals weight universes oppositely in minisuperspace, so the family makes distinguishable claims, not one vague idea.",
+    "source": "research"
+   }
+  ],
+  "quantacapades|xqa0074|emergent-regime": [
+   {
+    "id": "R:xqa0074:emergent-regime#1",
+    "text": "I see multiple programmes exhibiting non-geometric regimes, and I take that convergence as a hint about what preceded geometry",
+    "source": "research"
+   },
+   {
+    "id": "R:xqa0074:emergent-regime#2",
+    "text": "I argue 'before spacetime' is the wrong grammar for a pre-geometric regime, not a mystery to be solved with an earlier clock",
+    "source": "research"
+   },
+   {
+    "id": "R:xqa0074:emergent-regime#3",
+    "text": "for me an emergent regime explains why classical time fails at the origin instead of merely declaring a first moment.",
     "source": "research"
    }
   ],
@@ -24996,54 +25224,105 @@
     "source": "research"
    }
   ],
-  "quantacapades|xqa0016|multiverse": [
+  "quantacapades|xqa0016|cosmological-pockets-exist": [
    {
-    "id": "R:xqa0016:multiverse#1",
-    "text": "eternal inflation, the string landscape and Everettian branching independently generate other universes, so the multiverse is a by-product of theories held for other reasons, not an invention to save Λ",
+    "id": "R:xqa0016:cosmological-pockets-exist#1",
+    "text": "I take eternal inflation to generate other pockets as a by-product of a theory held for other reasons, not an invention to save Λ",
     "source": "research"
    },
    {
-    "id": "R:xqa0016:multiverse#2",
-    "text": "testability objections apply unevenly — some multiverse models predict observable bubble-collision or curvature signatures",
+    "id": "R:xqa0016:cosmological-pockets-exist#2",
+    "text": "testability objections apply unevenly for me — some pocket models predict observable bubble-collision or curvature signatures",
     "source": "research"
    },
    {
-    "id": "R:xqa0016:multiverse#3",
-    "text": "Everettian branches require no new postulate at all, so at least one multiverse is the conservative reading of an existing theory.",
+    "id": "R:xqa0016:cosmological-pockets-exist#3",
+    "text": "I read our pocket's conditions as a selection effect among regions rather than a unique stipulation.",
     "source": "research"
    }
   ],
-  "quantacapades|xqa0016|undecided": [
+  "quantacapades|xqa0016|evidence-insufficient-pockets": [
    {
-    "id": "R:xqa0016:undecided#1",
-    "text": "the evidence genuinely underdetermines the question — every argument runs through a contested parent theory",
+    "id": "R:xqa0016:evidence-insufficient-pockets#1",
+    "text": "I judge the evidence genuinely underdetermining here: every argument for pockets runs through a contested parent theory",
     "source": "research"
    },
    {
-    "id": "R:xqa0016:undecided#2",
-    "text": "holders say undecided is the calibrated stance when both affirmation and denial outrun the data",
+    "id": "R:xqa0016:evidence-insufficient-pockets#2",
+    "text": "for me, suspension is the calibrated stance when both affirmation and denial of pockets outrun the data",
     "source": "research"
    },
    {
-    "id": "R:xqa0016:undecided#3",
-    "text": "holders say the stance is revisable by design because it names in advance the parent-theory verdicts that would settle it",
+    "id": "R:xqa0016:evidence-insufficient-pockets#3",
+    "text": "I hold this revisably, because I can name in advance the parent-theory verdicts that would settle it.",
     "source": "research"
    }
   ],
-  "quantacapades|xqa0016|one-universe": [
+  "quantacapades|xqa0071|landscape-alternatives-realized": [
    {
-    "id": "R:xqa0016:one-universe#1",
-    "text": "holders say a hypothesis no observation could distinguish from its negation is not physics",
+    "id": "R:xqa0071:landscape-alternatives-realized#1",
+    "text": "I take the landscape's alternatives to be realized as a by-product of a theory held for other reasons, not an invention to save Λ",
     "source": "research"
    },
    {
-    "id": "R:xqa0016:one-universe#3",
-    "text": "holders say parsimony awards the cosmos to the single universe until evidence, not consistency, demands more",
+    "id": "R:xqa0071:landscape-alternatives-realized#2",
+    "text": "for me, anthropic selection among realized vacua explains our constants' values better than a unique-vacuum stipulation",
     "source": "research"
    },
    {
-    "id": "R:xqa0016:one-universe#4",
-    "text": "the measure problem is this holder's technical core: without a regulator-independent probability over universes, multiverse 'predictions' are not yet numbers.",
+    "id": "R:xqa0071:landscape-alternatives-realized#3",
+    "text": "I read the failure to find a unique vacuum, after a long search, as evidence the alternatives are real rather than a temporary embarrassment.",
+    "source": "research"
+   }
+  ],
+  "quantacapades|xqa0071|evidence-insufficient-landscape": [
+   {
+    "id": "R:xqa0071:evidence-insufficient-landscape#1",
+    "text": "the measure problem is my technical core: without a regulator-independent probability over universes, landscape 'predictions' are not yet numbers",
+    "source": "research"
+   },
+   {
+    "id": "R:xqa0071:evidence-insufficient-landscape#2",
+    "text": "I judge the evidence genuinely underdetermining here: the argument runs through a contested parent theory and an unsettled measure",
+    "source": "research"
+   },
+   {
+    "id": "R:xqa0071:evidence-insufficient-landscape#3",
+    "text": "for me, suspension is the calibrated stance when both affirmation and denial of realized alternatives outrun the data.",
+    "source": "research"
+   }
+  ],
+  "quantacapades|xqa0072|everett-branches-real": [
+   {
+    "id": "R:xqa0072:everett-branches-real#1",
+    "text": "Everettian branches require no new postulate at all, so for me at least this multiverse is the conservative reading of an existing theory",
+    "source": "research"
+   },
+   {
+    "id": "R:xqa0072:everett-branches-real#2",
+    "text": "I keep one dynamics for micro and macro alike, and branches are what that dynamics already describes",
+    "source": "research"
+   },
+   {
+    "id": "R:xqa0072:everett-branches-real#3",
+    "text": "I read the definite record I see as branch-relative, which needs no collapse mechanism added to the formalism.",
+    "source": "research"
+   }
+  ],
+  "quantacapades|xqa0072|evidence-insufficient-everett": [
+   {
+    "id": "R:xqa0072:evidence-insufficient-everett#1",
+    "text": "I judge the evidence genuinely underdetermining here: branch realism runs through a contested reading of the same formalism rivals also use",
+    "source": "research"
+   },
+   {
+    "id": "R:xqa0072:evidence-insufficient-everett#2",
+    "text": "for me, suspension is the calibrated stance when both affirmation and denial of branches outrun the data",
+    "source": "research"
+   },
+   {
+    "id": "R:xqa0072:evidence-insufficient-everett#3",
+    "text": "I hold this revisably, because I can name in advance the verdict — a confirmed collapse, or its exclusion where collapse models require it — that would settle it.",
     "source": "research"
    }
   ],
@@ -25186,7 +25465,7 @@
    },
    {
     "id": "R:xqa0018:block-universe-eternalism#2",
-    "text": "holders say successful relativistic theories are naturally written in the block's four-dimensional language",
+    "text": "I say successful relativistic theories are naturally written in the block's four-dimensional language",
     "source": "research"
    },
    {
@@ -25212,6 +25491,23 @@
     "source": "research"
    }
   ],
+  "quantacapades|xqa0018|presentism-dynamic-time": [
+   {
+    "id": "R:xqa0018:presentism-dynamic-time#1",
+    "text": "I say becoming is the most directly experienced feature of reality, and a metaphysics that denies it to save a diagram has inverted the evidential order",
+    "source": "research"
+   },
+   {
+    "id": "R:xqa0018:presentism-dynamic-time#2",
+    "text": "neo-Lorentzian and dynamical readings show presentism can be made consistent with relativistic physics at acceptable cost",
+    "source": "research"
+   },
+   {
+    "id": "R:xqa0018:presentism-dynamic-time#3",
+    "text": "Smolin's temporal naturalism turns the stance into a research programme: laws themselves may evolve, a claim with cosmological consequences he states explicitly.",
+    "source": "research"
+   }
+  ],
   "quantacapades|xqa0018|emergent-thermodynamic-time": [
    {
     "id": "R:xqa0018:emergent-thermodynamic-time#1",
@@ -25226,23 +25522,6 @@
    {
     "id": "R:xqa0018:emergent-thermodynamic-time#3",
     "text": "Connes–Rovelli thermal time derives a flow from any statistical state via Tomita–Takesaki theory — mathematics, not analogy.",
-    "source": "research"
-   }
-  ],
-  "quantacapades|xqa0018|presentism-dynamic-time": [
-   {
-    "id": "R:xqa0018:presentism-dynamic-time#1",
-    "text": "holders say becoming is the most directly experienced feature of reality, and a metaphysics that denies it to save a diagram has inverted the evidential order",
-    "source": "research"
-   },
-   {
-    "id": "R:xqa0018:presentism-dynamic-time#2",
-    "text": "neo-Lorentzian and dynamical readings show presentism can be made consistent with relativistic physics at acceptable cost",
-    "source": "research"
-   },
-   {
-    "id": "R:xqa0018:presentism-dynamic-time#3",
-    "text": "Smolin's temporal naturalism turns the stance into a research programme: laws themselves may evolve, a claim with cosmological consequences he states explicitly.",
     "source": "research"
    }
   ],
@@ -25970,7 +26249,7 @@
    },
    {
     "id": "R:xqa0026:unitary-hawking-radiation#2",
-    "text": "holders say the paradox's mathematics now answers itself within gravity's own rules",
+    "text": "I say the paradox's mathematics now answers itself within gravity's own rules",
     "source": "research"
    },
    {
@@ -25979,37 +26258,37 @@
     "source": "research"
    }
   ],
-  "quantacapades|xqa0026|firewalls-or-fuzzballs": [
+  "quantacapades|xqa0026|remnant": [
    {
-    "id": "R:xqa0026:firewalls-or-fuzzballs#1",
-    "text": "the AMPS argument shows unitarity, equivalence-principle smoothness and effective field theory cannot all hold, and the horizon is where something must give",
+    "id": "R:xqa0026:remnant#1",
+    "text": "I hold that storing the information in a Planck-mass remnant preserves both unitarity globally and the smooth horizon",
     "source": "research"
    },
    {
-    "id": "R:xqa0026:firewalls-or-fuzzballs#2",
-    "text": "string theory's fuzzball programme independently replaces the horizon with structure, counting microstates geometrically",
+    "id": "R:xqa0026:remnant#2",
+    "text": "for me the information is not destroyed, merely sequestered where Hawking's argument cannot follow it",
     "source": "research"
    },
    {
-    "id": "R:xqa0026:firewalls-or-fuzzballs#3",
-    "text": "holders say Mathur's fuzzball counting reproduces black-hole entropy from explicit microstate geometries in supersymmetric cases, so horizon structure has a constructive programme behind it, not only a paradox",
+    "id": "R:xqa0026:remnant#3",
+    "text": "I accept a remnant endpoint as the minimal modification: evaporation halts instead of violating quantum mechanics.",
     "source": "research"
    }
   ],
-  "quantacapades|xqa0026|remnants-or-baby-universes": [
+  "quantacapades|xqa0026|baby-universe": [
    {
-    "id": "R:xqa0026:remnants-or-baby-universes#1",
-    "text": "storing the information in a Planck-mass remnant or a pinched-off baby universe preserves both unitarity (globally) and the smooth horizon",
+    "id": "R:xqa0026:baby-universe#1",
+    "text": "I say baby-universe emission would restore unitarity in the full wavefunction including baby universes (Coleman's mechanism), so sequestration has a formalism, not only a hope",
     "source": "research"
    },
    {
-    "id": "R:xqa0026:remnants-or-baby-universes#2",
-    "text": "holders say the information is not destroyed, merely sequestered where Hawking's argument cannot follow it",
+    "id": "R:xqa0026:baby-universe#2",
+    "text": "for me the information leaves our universe without being destroyed, which is exactly the sequestration Hawking's argument cannot follow",
     "source": "research"
    },
    {
-    "id": "R:xqa0026:remnants-or-baby-universes#3",
-    "text": "holders say baby-universe emission would restore unitarity in the full wavefunction including baby universes (Coleman's mechanism), so sequestration has a formalism, not only a hope",
+    "id": "R:xqa0026:baby-universe#3",
+    "text": "I prefer a pinched-off interior to a remnant because no Planck-mass object with unbounded internal states needs to linger in our universe.",
     "source": "research"
    }
   ],
@@ -26021,12 +26300,63 @@
    },
    {
     "id": "R:xqa0026:true-information-loss#2",
-    "text": "holders say information loss would be a discovery about nature, not a defect of the theory",
+    "text": "I say information loss would be a discovery about nature, not a defect of the theory",
     "source": "research"
    },
    {
     "id": "R:xqa0026:true-information-loss#3",
-    "text": "holders note island derivations work in controlled models and may involve ensemble averaging in the gravitational path integral — the loss option audits those assumptions",
+    "text": "I note island derivations work in controlled models and may involve ensemble averaging in the gravitational path integral — the loss option audits those assumptions.",
+    "source": "research"
+   }
+  ],
+  "quantacapades|xqa0073|firewall": [
+   {
+    "id": "R:xqa0073:firewall#1",
+    "text": "the AMPS argument shows unitarity, equivalence-principle smoothness and effective field theory cannot all hold, and for me the horizon is where something must give",
+    "source": "research"
+   },
+   {
+    "id": "R:xqa0073:firewall#2",
+    "text": "I would rather pay with smoothness for the infaller than with unitarity or effective field theory outside",
+    "source": "research"
+   },
+   {
+    "id": "R:xqa0073:firewall#3",
+    "text": "a firewall makes the paradox's cost explicit and local instead of hiding it in global bookkeeping.",
+    "source": "research"
+   }
+  ],
+  "quantacapades|xqa0073|fuzzball": [
+   {
+    "id": "R:xqa0073:fuzzball#1",
+    "text": "string theory's fuzzball programme independently replaces the horizon with structure, counting microstates geometrically",
+    "source": "research"
+   },
+   {
+    "id": "R:xqa0073:fuzzball#2",
+    "text": "I say Mathur's fuzzball counting reproduces black-hole entropy from explicit microstate geometries in supersymmetric cases, so horizon structure has a constructive programme behind it, not only a paradox",
+    "source": "research"
+   },
+   {
+    "id": "R:xqa0073:fuzzball#3",
+    "text": "for me structure at the horizon is a feature: it is where the microstates the entropy counts actually live.",
+    "source": "research"
+   }
+  ],
+  "quantacapades|xqa0073|smooth-horizon": [
+   {
+    "id": "R:xqa0073:smooth-horizon#1",
+    "text": "I keep the equivalence principle at the horizon: a freely falling observer should find ordinary vacuum, not a wall of fire",
+    "source": "research"
+   },
+   {
+    "id": "R:xqa0073:smooth-horizon#2",
+    "text": "for me the burden of proof sits on any proposal that makes a locally unremarkable surface physically violent",
+    "source": "research"
+   },
+   {
+    "id": "R:xqa0073:smooth-horizon#3",
+    "text": "I read island calculations as compatible with smoothness, so I need no horizon structure to save unitarity.",
     "source": "research"
    }
   ],
@@ -26259,7 +26589,7 @@
    },
    {
     "id": "R:xqa0058:dual-superconductor-monopole-condensation#3",
-    "text": "holders argue the picture borrows the proven Meissner template by duality rather than inventing a mechanism from nothing",
+    "text": "I argue the picture borrows the proven Meissner template by duality rather than inventing a mechanism from nothing.",
     "source": "research"
    }
   ],
@@ -26270,25 +26600,13 @@
     "source": "research"
    },
    {
+    "id": "R:xqa0058:center-vortices-and-topology#2",
+    "text": "vortex removal also restores chiral symmetry in lattice studies, tying confinement to the other great non-perturbative phenomenon with one object",
+    "source": "research"
+   },
+   {
     "id": "R:xqa0058:center-vortices-and-topology#3",
-    "text": "vortex removal also restores chiral symmetry in lattice studies, tying confinement to the other great non-perturbative phenomenon with one object.",
-    "source": "research"
-   }
-  ],
-  "quantacapades|xqa0058|lattice-and-dyson-schwinger-numerical-reality": [
-   {
-    "id": "R:xqa0058:lattice-and-dyson-schwinger-numerical-reality#1",
-    "text": "lattice QCD computes the light-hadron spectrum from first principles with controlled few-percent-level agreement, and holders argue mechanism talk is commentary on that numerical fact",
-    "source": "research"
-   },
-   {
-    "id": "R:xqa0058:lattice-and-dyson-schwinger-numerical-reality#2",
-    "text": "functional methods complement with analytic control of Green's functions",
-    "source": "research"
-   },
-   {
-    "id": "R:xqa0058:lattice-and-dyson-schwinger-numerical-reality#3",
-    "text": "functional Dyson-Schwinger studies and lattice results converge on infrared gluon suppression in the regimes studied, so unlike methods support the same numerical reality",
+    "text": "I value that one topological object accounts for two phenomena at once instead of needing a separate story for each.",
     "source": "research"
    }
   ],
@@ -26300,12 +26618,29 @@
    },
    {
     "id": "R:xqa0058:holographic-string-flux-tube-duality#2",
-    "text": "holders argue the picture unifies confinement with strong-coupling methods that work elsewhere",
+    "text": "I argue the picture unifies confinement with strong-coupling methods that work elsewhere",
     "source": "research"
    },
    {
     "id": "R:xqa0058:holographic-string-flux-tube-duality#3",
-    "text": "holographic models gave eta/s = 1/4pi for gravity-dual plasmas, and heavy-ion data suggest a small viscosity in that neighbourhood, not an exact measurement of the bound",
+    "text": "holographic models gave eta/s = 1/4pi for gravity-dual plasmas, and heavy-ion data suggest a small viscosity in that neighbourhood, not an exact measurement of the bound.",
+    "source": "research"
+   }
+  ],
+  "quantacapades|xqa0058|lattice-and-dyson-schwinger-numerical-reality": [
+   {
+    "id": "R:xqa0058:lattice-and-dyson-schwinger-numerical-reality#1",
+    "text": "lattice QCD computes the light-hadron spectrum from first principles with controlled few-percent-level agreement, and I argue mechanism talk is commentary on that numerical fact",
+    "source": "research"
+   },
+   {
+    "id": "R:xqa0058:lattice-and-dyson-schwinger-numerical-reality#2",
+    "text": "functional methods complement with analytic control of Green's functions",
+    "source": "research"
+   },
+   {
+    "id": "R:xqa0058:lattice-and-dyson-schwinger-numerical-reality#3",
+    "text": "functional Dyson-Schwinger studies and lattice results converge on infrared gluon suppression in the regimes studied, so unlike methods support the same numerical reality.",
     "source": "research"
    }
   ],
@@ -26703,7 +27038,7 @@
   "quantacapades|xqa0063|strict-popperian-falsifiability": [
    {
     "id": "R:xqa0063:strict-popperian-falsifiability#1",
-    "text": "holders say demarcation by falsifiability is the criterion that has actually retired degenerating programmes against their will",
+    "text": "I say demarcation by falsifiability is the criterion that has actually retired degenerating programmes against their will",
     "source": "research"
    },
    {
@@ -26717,27 +27052,27 @@
     "source": "research"
    }
   ],
-  "quantacapades|xqa0063|cautious-heuristic-priors": [
+  "quantacapades|xqa0063|weak-evidential-weight": [
    {
-    "id": "R:xqa0063:cautious-heuristic-priors#1",
-    "text": "scientists unavoidably use coherence, track record and elegance as weak evidence when allocating effort",
+    "id": "R:xqa0063:weak-evidential-weight#1",
+    "text": "I let coherence move my credence slightly: a theory that fits strong constraints with no rival found is a bit more likely than one that merely survives",
     "source": "research"
    },
    {
-    "id": "R:xqa0063:cautious-heuristic-priors#2",
-    "text": "making the priors explicit and small is more honest than pretending they are zero or letting them grow into confirmation",
+    "id": "R:xqa0063:weak-evidential-weight#2",
+    "text": "for me the weight is weak because the search that found no alternative is itself fallible, and I price that fallibility in",
     "source": "research"
    },
    {
-    "id": "R:xqa0063:cautious-heuristic-priors#3",
-    "text": "holders note funding and hiring already run on such priors; making them explicit and small is, for them, a governance improvement, not a philosophy seminar",
+    "id": "R:xqa0063:weak-evidential-weight#3",
+    "text": "I distinguish a small credence shift from confirmation: the experiment still has to do nearly all the work.",
     "source": "research"
    }
   ],
   "quantacapades|xqa0063|bayesian-non-empirical-confirmation": [
    {
     "id": "R:xqa0063:bayesian-non-empirical-confirmation#1",
-    "text": "holders argue Dawid's case is formally sound: if a theory is the only one found by a competent search satisfying strong constraints, that meta-level fact raises its probability as any evidence does",
+    "text": "I argue Dawid's case is formally sound: if a theory is the only one found by a competent search satisfying strong constraints, that meta-level fact raises its probability as any evidence does",
     "source": "research"
    },
    {
@@ -26799,6 +27134,40 @@
    {
     "id": "R:xqa0064:axiomatic-and-constructive-qft-mandate#3",
     "text": "the constructive programme has delivered in lower dimensions (P(φ)₂, φ⁴₃), proving the mandate is achievable in principle and its 4D failure is a fact to explain, not to excuse.",
+    "source": "research"
+   }
+  ],
+  "quantacapades|xqa0065|solvable-toy-models": [
+   {
+    "id": "R:xqa0065:solvable-toy-models#1",
+    "text": "on the toy-model side, solvable systems (Ising, SYK, 2D CFT) are where mechanisms are isolated and proven — SYK taught scrambling, Ising taught criticality",
+    "source": "research"
+   },
+   {
+    "id": "R:xqa0065:solvable-toy-models#2",
+    "text": "the Ising model's exact solution taught the field what a phase transition is before any realistic magnet was computable — the toy side's founding receipt",
+    "source": "research"
+   },
+   {
+    "id": "R:xqa0065:solvable-toy-models#3",
+    "text": "I trust a mechanism I can solve exactly more than a realistic simulation whose ingredients I cannot separate.",
+    "source": "research"
+   }
+  ],
+  "quantacapades|xqa0065|realistic-messy-systems": [
+   {
+    "id": "R:xqa0065:realistic-messy-systems#1",
+    "text": "on the realistic side, I warn that nature's actual systems are messy, and toy-trained intuition can fail on contact with disorder, interactions and finite size",
+    "source": "research"
+   },
+   {
+    "id": "R:xqa0065:realistic-messy-systems#2",
+    "text": "I say a mechanism that survives only in the toy has not yet met nature; realistic systems are the audit",
+    "source": "research"
+   },
+   {
+    "id": "R:xqa0065:realistic-messy-systems#3",
+    "text": "for me disorder, interactions, and finite size are not dirt on the physics — often they are the physics.",
     "source": "research"
    }
   ],
@@ -26935,54 +27304,6 @@
    {
     "id": "R:xqa0067:independent-unorthodox-foundations#3",
     "text": "the contrarian cites the sociology: citation and hiring incentives can punish deviation, so the mainstream's dominance may overstate its evidence",
-    "source": "research"
-   }
-  ],
-  "quantacapades|xqa0065|solvable-toy-models": [
-   {
-    "id": "R:xqa0065:solvable-toy-models-vs-realistic-systems#1",
-    "text": "on the toy-model side, solvable systems (Ising, SYK, 2D CFT) are where mechanisms are isolated and proven — SYK taught scrambling, Ising taught criticality",
-    "source": "research"
-   },
-   {
-    "id": "R:xqa0065:solvable-toy-models-vs-realistic-systems#3",
-    "text": "the Ising model's exact solution taught the field what a phase transition is before any realistic magnet was computable — the toy side's founding receipt.",
-    "source": "research"
-   }
-  ],
-  "quantacapades|xqa0065|realistic-messy-systems": [
-   {
-    "id": "R:xqa0065:solvable-toy-models-vs-realistic-systems#2",
-    "text": "on the realistic side, holders warn that nature's actual systems are messy, and toy-trained intuition can fail on contact with disorder, interactions and finite size",
-    "source": "research"
-   },
-   {
-    "id": "R:xqa0065:realistic-messy-systems#1",
-    "text": "Holders say a mechanism that survives only in the toy has not yet met nature; realistic systems are the audit.",
-    "source": "research"
-   }
-  ],
-  "quantacapades|xqa0065|pen-and-paper-analytical": [
-   {
-    "id": "R:xqa0065:pen-and-paper-analytical-vs-computer-algebra#1",
-    "text": "on the pen-and-paper side, holders say analytic work is where understanding lives and where errors are owned",
-    "source": "research"
-   },
-   {
-    "id": "R:xqa0065:pen-and-paper-analytical#1",
-    "text": "Holders say analytic results carry their reasons with them; a number without a derivation is a rumour with decimals.",
-    "source": "research"
-   }
-  ],
-  "quantacapades|xqa0065|computer-algebra-numerical": [
-   {
-    "id": "R:xqa0065:pen-and-paper-analytical-vs-computer-algebra#2",
-    "text": "on the computational side, the frontier's calculations (multi-loop, lattice, numerical relativity) are simply beyond unaided hands, and assist tools extend rather than replace thought",
-    "source": "research"
-   },
-   {
-    "id": "R:xqa0065:pen-and-paper-analytical-vs-computer-algebra#3",
-    "text": "numerical relativity's binary-merger waveforms — computation's founding receipt on this axis — are what LIGO matched its detections against.",
     "source": "research"
    }
   ],
@@ -33066,25 +33387,25 @@
     "source": "research"
    }
   ],
-  "theoricapades|xth0001|quine-putnam-indispensability": [
+  "theoricapades|xth0001|fictionalism": [
    {
-    "id": "R:xth0001:quine-putnam-indispensability#1",
-    "text": "Mathematics earns its objects for me the way physics earns electrons: by being indispensable to our best science.",
+    "id": "R:xth0001:fictionalism#1",
+    "text": "I can use talk of numbers and sets the way I use talk of useful fictions: the sentences earn their keep inside the story without committing me to abstract objects outside it.",
     "source": "research"
    },
    {
-    "id": "R:xth0001:quine-putnam-indispensability#2",
-    "text": "Treating our commitments as fallible and revisable matches how I see mathematics actually grow, through conjecture and refutation.",
+    "id": "R:xth0001:fictionalism#2",
+    "text": "Fictionalism lets me keep classical mathematics intact while denying its apparent ontology, which is exactly the combination I want.",
     "source": "research"
    },
    {
-    "id": "R:xth0001:quine-putnam-indispensability#3",
-    "text": "With Quine's confirmational holism, I hold that our beliefs face experience as a corporate body, so mathematics, woven into physics, shares its confirmation.",
+    "id": "R:xth0001:fictionalism#3",
+    "text": "What I need from mathematics is reliability and applicability, not a realm of objects; a well-governed fiction supplies both.",
     "source": "research"
    },
    {
-    "id": "R:xth0001:quine-putnam-indispensability#4",
-    "text": "My charter here is naturalism: no first philosophy standing above science.",
+    "id": "R:xth0001:fictionalism#4",
+    "text": "I distinguish my view from other nominalisms: I am not paraphrasing mathematics away or restricting it to concrete things, I am treating its object-talk as make-believe with strict rules.",
     "source": "research"
    }
   ],
@@ -33413,86 +33734,47 @@
     "source": "research"
    }
   ],
-  "theoricapades|xth0006|finitism-and-ultrafinitism": [
+  "theoricapades|xth0006|finitism": [
    {
-    "id": "R:xth0006:finitism-and-ultrafinitism#1",
-    "text": "Huge finite numbers already exceed any physical instantiation, so existence claims about them are, for me, as unchecked as infinity claims.",
-    "source": "research"
-   },
-   {
-    "id": "R:xth0006:finitism-and-ultrafinitism#2",
+    "id": "R:xth0006:finitism#1",
     "text": "Nelson's and Zeilberger's scruples keep mathematics answerable, as I want it, to what can in principle be exhibited.",
     "source": "research"
    },
    {
-    "id": "R:xth0006:finitism-and-ultrafinitism#3",
+    "id": "R:xth0006:finitism#2",
     "text": "Parikh's feasibility research and Nelson's predicative arithmetic show me the scruple can be made into mathematics, not mere temperament.",
     "source": "research"
    },
    {
-    "id": "R:xth0006:finitism-and-ultrafinitism#4",
+    "id": "R:xth0006:finitism#3",
+    "text": "I accept any finite number, however large, in principle; what I refuse is a completed infinite totality treated as one finished object.",
+    "source": "research"
+   },
+   {
+    "id": "R:xth0006:finitism#4",
+    "text": "Finite constructions can be checked step by step, and that checkability is where my trust in a mathematical claim comes from.",
+    "source": "research"
+   }
+  ],
+  "theoricapades|xth0006|ultrafinitism": [
+   {
+    "id": "R:xth0006:ultrafinitism#1",
+    "text": "Huge finite numbers already exceed any physical instantiation, so existence claims about them are, for me, as unchecked as infinity claims.",
+    "source": "research"
+   },
+   {
+    "id": "R:xth0006:ultrafinitism#2",
     "text": "Ultrafinitism asks the question other foundations refuse, and I keep asking it: what entitles us to exponentiation iterated beyond any physical meaning?",
     "source": "research"
-   }
-  ],
-  "theoricapades|xth0032|revisable": [
+   },
    {
-    "id": "R:xth0032:revisable#1",
-    "text": "Axioms are adopted, and adoption is a human act: non-Euclidean geometry began, as I read it, when a convention was changed.",
+    "id": "R:xth0006:ultrafinitism#3",
+    "text": "A number nobody could ever write down, store, or count to does not become respectable for me just because a short exponent tower names it.",
     "source": "research"
    },
    {
-    "id": "R:xth0032:revisable#2",
-    "text": "What a community counts as proof has demonstrably shifted across history, and I take that shift as revisability in action.",
-    "source": "research"
-   },
-   {
-    "id": "R:xth0032:revisable#3",
-    "text": "The parallel postulate was revised and geometry multiplied: for me the precedent is not hypothetical.",
-    "source": "research"
-   },
-   {
-    "id": "R:xth0032:revisable#4",
-    "text": "Carnap's principle of tolerance states my charter: in logic there are no morals, and everyone may build the language they wish.",
-    "source": "research"
-   }
-  ],
-  "theoricapades|xth0032|revisable-in-form": [
-   {
-    "id": "R:xth0032:revisable-in-form#1",
-    "text": "Changing coordinates does not change the terrain, and changing axioms-as-presentation does not change structure; this explains for me both the freedom we observe and the convergence we observe.",
-    "source": "research"
-   },
-   {
-    "id": "R:xth0032:revisable-in-form#2",
-    "text": "Notation revolutions — Hindu-Arabic numerals, Leibniz's calculus notation, commutative diagrams — changed what could be thought without, as I see it, changing what was true.",
-    "source": "research"
-   },
-   {
-    "id": "R:xth0032:revisable-in-form#3",
-    "text": "My pole explains why foundational debates feel both free and constrained: the chart is ours, the coastline is not.",
-    "source": "research"
-   }
-  ],
-  "theoricapades|xth0032|not-revisable": [
-   {
-    "id": "R:xth0032:not-revisable#1",
-    "text": "Theorems do not bend to votes: a community that 'revised' the primes would, in my view, simply be wrong.",
-    "source": "research"
-   },
-   {
-    "id": "R:xth0032:not-revisable#2",
-    "text": "The history of mathematics is, as I read it, correction toward the truth, not renegotiation of it.",
-    "source": "research"
-   },
-   {
-    "id": "R:xth0032:not-revisable#3",
-    "text": "No vote, decree or fashion has ever repealed a proved theorem, so far as I know — even the intuitionist revolution re-proved rather than repealed.",
-    "source": "research"
-   },
-   {
-    "id": "R:xth0032:not-revisable#4",
-    "text": "Attempted revisions, like that of the parallel postulate, turned out to be discoveries of new structures, leaving the old theorems standing untouched — that is the pattern I trust.",
+    "id": "R:xth0006:ultrafinitism#4",
+    "text": "Feasibility is not a practical footnote for me; it marks the boundary between mathematics I can exhibit and symbols I merely push around.",
     "source": "research"
    }
   ],
@@ -34267,6 +34549,54 @@
     "source": "research"
    }
   ],
+  "theoricapades|xth0043|concrete-examples": [
+   {
+    "id": "R:xth0043:concrete-examples-or-general-axioms#1",
+    "text": "at the examples end, for this holder, starting from two or three rich, non-trivial concrete cases keeps definitions answerable to something real — Halmos and Arnold both taught from cases",
+    "source": "research"
+   },
+   {
+    "id": "R:xth0043:concrete-examples#1",
+    "text": "Holders say a definition that no example can embarrass has not yet been tested against mathematics.",
+    "source": "research"
+   }
+  ],
+  "theoricapades|xth0043|general-axioms": [
+   {
+    "id": "R:xth0043:concrete-examples-or-general-axioms#2",
+    "text": "at the axioms end, for this holder, clean general axioms strip away accidental features so the theorem proved is the theorem meant",
+    "source": "research"
+   },
+   {
+    "id": "R:xth0043:general-axioms#1",
+    "text": "Holders say axioms earn their generality by proving once what examples would prove piecemeal.",
+    "source": "research"
+   }
+  ],
+  "theoricapades|xth0043|explicit-computation": [
+   {
+    "id": "R:xth0043:explicit-computation-or-functorial-abstraction#1",
+    "text": "at the computation end, for this holder, small cases, matrices, tables and expansions computed directly are how patterns are found and how claims are checked",
+    "source": "research"
+   },
+   {
+    "id": "R:xth0043:explicit-computation#1",
+    "text": "Holders say computed cases are the discipline's reality check: conjecture first, but arithmetic decides.",
+    "source": "research"
+   }
+  ],
+  "theoricapades|xth0043|functorial-abstraction": [
+   {
+    "id": "R:xth0043:explicit-computation-or-functorial-abstraction#2",
+    "text": "at the functorial end, characterizing objects by universal properties and natural transformations says what they are for, which no construction alone says (Mac Lane)",
+    "source": "research"
+   },
+   {
+    "id": "R:xth0043:functorial-abstraction#1",
+    "text": "Holders say functoriality turns analogy into mechanism — the same proof, transported, is the point.",
+    "source": "research"
+   }
+  ],
   "theoricapades|xth0044|elementary-self-contained-purity": [
    {
     "id": "R:xth0044:elementary-self-contained-purity#1",
@@ -34563,6 +34893,50 @@
    {
     "id": "R:xth0013:number-theory-arithmetic#4",
     "text": "holders prize the depth-to-statement ratio: problems about integers state elementarily and resist for centuries",
+    "source": "research"
+   }
+  ],
+  "theoricapades|xth0013|logic-foundations": [
+   {
+    "id": "R:xth0013:logic-foundations#1",
+    "text": "Logic and foundations are where I ask what proof, computation, and consistency themselves are; every other field quietly depends on those answers.",
+    "source": "research"
+   },
+   {
+    "id": "R:xth0013:logic-foundations#2",
+    "text": "Independence results and model theory show me the shape of mathematical possibility itself, which is the territory I want to live in.",
+    "source": "research"
+   },
+   {
+    "id": "R:xth0013:logic-foundations#3",
+    "text": "Foundations keep the rest of mathematics honest: when a definition or axiom is doing hidden work, my field is the one that notices.",
+    "source": "research"
+   },
+   {
+    "id": "R:xth0013:logic-foundations#4",
+    "text": "I am drawn to the reflexive questions — what a theorem is, what a system can prove about itself — more than to any particular structure.",
+    "source": "research"
+   }
+  ],
+  "theoricapades|xth0013|probability": [
+   {
+    "id": "R:xth0013:probability#1",
+    "text": "Randomness is my native language: probabilistic existence proofs and typical behaviour tell me what structures usually look like, not just what they can be forced into.",
+    "source": "research"
+   },
+   {
+    "id": "R:xth0013:probability#2",
+    "text": "Concentration and limit theorems turn chaos into predictable shape, and that emergence is the phenomenon I most want to understand.",
+    "source": "research"
+   },
+   {
+    "id": "R:xth0013:probability#3",
+    "text": "I reach for probability when counting is hopeless; a random choice often proves existence where construction cannot.",
+    "source": "research"
+   },
+   {
+    "id": "R:xth0013:probability#4",
+    "text": "Chance is also where mathematics meets data and the physical world most directly, and I like my home field to face outward.",
     "source": "research"
    }
   ],
@@ -35728,59 +36102,81 @@
     "source": "research"
    }
   ],
-  "theoricapades|xth0019|unconditional-acceptance-zfc": [
+  "theoricapades|xth0019|full-choice": [
    {
-    "id": "R:xth0019:unconditional-acceptance-zfc#1",
+    "id": "R:xth0019:full-choice#1",
     "text": "holders say without Choice Tychonoff fails (equivalent AC), bases may fail, Hahn–Banach loses generality",
     "source": "research"
    },
    {
-    "id": "R:xth0019:unconditional-acceptance-zfc#3",
+    "id": "R:xth0019:full-choice#2",
     "text": "holders say Banach–Tarski pieces non-measurable, volume inapplicable — theorem about measure not refutation",
     "source": "research"
    },
    {
-    "id": "R:xth0019:unconditional-acceptance-zfc#4",
+    "id": "R:xth0019:full-choice#3",
     "text": "holders price refusal via Solovay: all-reals-measurable costs full Hahn–Banach/bases",
     "source": "research"
    }
   ],
-  "theoricapades|xth0019|skeptical-restriction-zf-dependent-choice": [
+  "theoricapades|xth0019|dependent-choice": [
    {
-    "id": "R:xth0019:skeptical-restriction-zf-dependent-choice#1",
+    "id": "R:xth0019:dependent-choice#1",
     "text": "holders say DC keeps core — Baire category complete metric equivalent DC over ZF — refusing non-measurable monsters",
     "source": "research"
    },
    {
-    "id": "R:xth0019:skeptical-restriction-zf-dependent-choice#3",
+    "id": "R:xth0019:dependent-choice#2",
     "text": "holders call DC calibration: successive dependent choices are what sequence analysis invokes",
     "source": "research"
    },
    {
-    "id": "R:xth0019:skeptical-restriction-zf-dependent-choice#4",
+    "id": "R:xth0019:dependent-choice#3",
     "text": "holders prize Solovay world every set measurable, price inaccessible",
     "source": "research"
    }
   ],
-  "theoricapades|xth0019|defiant-rejection-constructive-determinacy": [
+  "theoricapades|xth0019|constructive-witnesses": [
    {
-    "id": "R:xth0019:defiant-rejection-constructive-determinacy#1",
+    "id": "R:xth0019:constructive-witnesses#1",
+    "text": "constructivists: full Choice implies excluded middle (Diaconescu–Goodman–Myhill); Bishop keeps countable/dependent choice",
+    "source": "research"
+   },
+   {
+    "id": "R:xth0019:constructive-witnesses#2",
+    "text": "When I claim something exists, I want a witness or a method for producing one; a proof that non-existence is absurd does not hand me the object.",
+    "source": "research"
+   },
+   {
+    "id": "R:xth0019:constructive-witnesses#3",
+    "text": "Choice functions I cannot construct are, for me, promises rather than mathematics: the selecting rule is the content.",
+    "source": "research"
+   },
+   {
+    "id": "R:xth0019:constructive-witnesses#4",
+    "text": "Keeping witnesses explicit keeps computation inside the proof, so a theorem I accept is one I could in principle run.",
+    "source": "research"
+   }
+  ],
+  "theoricapades|xth0019|determinacy": [
+   {
+    "id": "R:xth0019:determinacy#1",
     "text": "holders read Banach–Tarski reductio: duplicating ball via non-measurable pieces left mathematics for metaphysics",
     "source": "research"
    },
    {
-    "id": "R:xth0019:defiant-rejection-constructive-determinacy#2",
-    "text": "holders split camp honestly: determinacy gives every set measurable; constructivity demands witnesses — related scruples, different worlds",
-    "source": "research"
-   },
-   {
-    "id": "R:xth0019:defiant-rejection-constructive-determinacy#3",
+    "id": "R:xth0019:determinacy#2",
     "text": "holders say AD positive foundation calibrated against infinitely many Woodin cardinals",
     "source": "research"
    },
    {
-    "id": "R:xth0019:defiant-rejection-constructive-determinacy#4",
-    "text": "constructivists: full Choice implies excluded middle (Diaconescu–Goodman–Myhill); Bishop keeps countable/dependent choice",
+    "id": "R:xth0019:determinacy#3",
+    "text": "A world where every set of reals is measurable, with the Baire and perfect-set properties, strikes me as the regular world determinacy describes, not a pathology to be tolerated.",
+    "source": "research"
+   },
+   {
+    "id": "R:xth0019:determinacy#4",
+    "text": "I would rather give up a choice function nobody can exhibit than accept non-measurable pieces carved from a ball.",
     "source": "research"
    }
   ],
@@ -35847,67 +36243,6 @@
    {
     "id": "R:xth0020:theory-builder#5",
     "text": "A new language pays compound interest: Grothendieck's sheaf cohomology transported arguments between worlds that had no common tongue before.",
-    "source": "research"
-   }
-  ],
-  "theoricapades|xth0021|rigor": [
-   {
-    "id": "R:xth0021:rigor#1",
-    "text": "Formal rigour is the error-correction I trust: when standards slipped in the Italian school, claimed results turned out not just unproved but false.",
-    "source": "research"
-   },
-   {
-    "id": "R:xth0021:rigor#2",
-    "text": "'It is clear' is where I expect mistakes to live, so I want the step written until a sceptic can check it.",
-    "source": "research"
-   },
-   {
-    "id": "R:xth0021:rigor#3",
-    "text": "Rigour is mathematics' immune memory for me: Weil and Zariski had to rebuild algebraic geometry's foundations after the Italian school's gaps.",
-    "source": "research"
-   },
-   {
-    "id": "R:xth0021:rigor#4",
-    "text": "The epsilon discipline is cheap insurance: Weierstrass's definitions exposed confusions — pointwise versus uniform — that intuition had papered over.",
-    "source": "research"
-   }
-  ],
-  "theoricapades|xth0021|intuition-guided-rigor": [
-   {
-    "id": "R:xth0021:intuition-guided-rigor#1",
-    "text": "Rigour is my standard and intuition my engine: Thurston's account of proof as advancing human understanding describes how I actually work.",
-    "source": "research"
-   },
-   {
-    "id": "R:xth0021:intuition-guided-rigor#2",
-    "text": "I want both the discovery and the check, so I let the main idea guide where I spend line-by-line scrutiny.",
-    "source": "research"
-   },
-   {
-    "id": "R:xth0021:intuition-guided-rigor#4",
-    "text": "This is ordinary productive practice, not a compromise: most surveyed mathematicians judge by the main method and do not check every line.",
-    "source": "research"
-   },
-   {
-    "id": "R:xth0021:intuition-guided-rigor#5",
-    "text": "Thurston warns me that formal derivation is one instrument among several for conveying ways of thinking, and I use it that way.",
-    "source": "research"
-   }
-  ],
-  "theoricapades|xth0021|intuition": [
-   {
-    "id": "R:xth0021:intuition#1",
-    "text": "Insight is the mathematics for me; Poincaré's sudden illumination came first, and the write-out followed in hours.",
-    "source": "research"
-   },
-   {
-    "id": "R:xth0021:intuition#2",
-    "text": "The feel of a structure — which combinations are worth pursuing — is what I actually contribute, as Hadamard's respondents described.",
-    "source": "research"
-   },
-   {
-    "id": "R:xth0021:intuition#3",
-    "text": "Formalisation is guided by intuition at every choice point, so intuition sits upstream of rigour in every proof I write.",
     "source": "research"
    }
   ],
@@ -36402,25 +36737,25 @@
     "source": "research"
    }
   ],
-  "theoricapades|xth0025|unreasonable-effectiveness-wigner": [
+  "theoricapades|xth0025|actively-seeking-applications": [
    {
-    "id": "R:xth0025:unreasonable-effectiveness-wigner#1",
-    "text": "Wigner's miracle is my datum: mathematics invented for beauty keeps describing physics unreasonably well.",
+    "id": "R:xth0025:actively-seeking-applications#1",
+    "text": "I go looking for where a pure structure might bite on the world; an application found is a new source of problems, not a fall from purity.",
     "source": "research"
    },
    {
-    "id": "R:xth0025:unreasonable-effectiveness-wigner#3",
-    "text": "Wigner, a physicist, posed it from the receiving end: complex numbers, linear operators and Hilbert space, forged in pure play, fit nature like keys.",
+    "id": "R:xth0025:actively-seeking-applications#2",
+    "text": "Seeking uses keeps my mathematics honest: a model that must answer to measurement cannot hide behind taste.",
     "source": "research"
    },
    {
-    "id": "R:xth0025:unreasonable-effectiveness-wigner#4",
-    "text": "My inference is that the fit is too deep, and too often repeated, to be a series of coincidences.",
+    "id": "R:xth0025:actively-seeking-applications#3",
+    "text": "The traffic runs both ways for me — applications have repeatedly handed pure mathematics its next deep question, so I cultivate the border deliberately.",
     "source": "research"
    },
    {
-    "id": "R:xth0025:unreasonable-effectiveness-wigner#5",
-    "text": "Wigner's own image stays with me: a man with a bunch of keys who keeps hitting the right key on the first or second trial.",
+    "id": "R:xth0025:actively-seeking-applications#4",
+    "text": "I would rather design mathematics with a possible use in view than wait a century hoping someone notices it fits.",
     "source": "research"
    }
   ],
@@ -36820,25 +37155,25 @@
     "source": "research"
    }
   ],
-  "theoricapades|xth0073|single-author-ownership": [
+  "theoricapades|xth0073|designated-lead-accountability": [
    {
-    "id": "R:xth0073:single-author-ownership#1",
-    "text": "A unified vision needs one accountable mind: as sole author I own every error and every choice.",
+    "id": "R:xth0073:designated-lead-accountability#1",
+    "text": "A named lead who answers for the whole argument gives me someone accountable for integration and checking, without pretending the work was one person's.",
     "source": "research"
    },
    {
-    "id": "R:xth0073:single-author-ownership#2",
-    "text": "Committee mathematics blurs responsibility exactly where it matters to me — at the step nobody quite checked.",
+    "id": "R:xth0073:designated-lead-accountability#2",
+    "text": "When a step is wrong, I want a designated person whose job it was to catch it; shared credit should not mean nobody was responsible.",
     "source": "research"
    },
    {
-    "id": "R:xth0073:single-author-ownership#3",
-    "text": "The monograph's unity is a real good: Serre's books are beautifully polished standard references, and Milnor's lucid volumes still teach their subjects.",
+    "id": "R:xth0073:designated-lead-accountability#3",
+    "text": "Lead accountability scales where sole ownership cannot: hundreds can contribute, and one or a few named leads still vouch for the assembled result.",
     "source": "research"
    },
    {
-    "id": "R:xth0073:single-author-ownership#5",
-    "text": "A single-authored paper is also a sign of independence — it shows the field I can carry a programme alone.",
+    "id": "R:xth0073:designated-lead-accountability#4",
+    "text": "Naming the lead makes mentorship and quality control visible, so credit for carrying a collaboration is recorded rather than absorbed by fame.",
     "source": "research"
    }
   ],
@@ -37323,54 +37658,6 @@
    {
     "id": "R:xth0053:systematic-structural-refactoring#5",
     "text": "Descriptive naming already wins when tried, as I read it: 'perfectoid spaces' rather than 'Scholze spaces' spread because Scholze kept using the descriptive name.",
-    "source": "research"
-   }
-  ],
-  "theoricapades|xth0043|concrete-examples": [
-   {
-    "id": "R:xth0043:concrete-examples-or-general-axioms#1",
-    "text": "at the examples end, for this holder, starting from two or three rich, non-trivial concrete cases keeps definitions answerable to something real — Halmos and Arnold both taught from cases",
-    "source": "research"
-   },
-   {
-    "id": "R:xth0043:concrete-examples#1",
-    "text": "Holders say a definition that no example can embarrass has not yet been tested against mathematics.",
-    "source": "research"
-   }
-  ],
-  "theoricapades|xth0043|general-axioms": [
-   {
-    "id": "R:xth0043:concrete-examples-or-general-axioms#2",
-    "text": "at the axioms end, for this holder, clean general axioms strip away accidental features so the theorem proved is the theorem meant",
-    "source": "research"
-   },
-   {
-    "id": "R:xth0043:general-axioms#1",
-    "text": "Holders say axioms earn their generality by proving once what examples would prove piecemeal.",
-    "source": "research"
-   }
-  ],
-  "theoricapades|xth0043|explicit-computation": [
-   {
-    "id": "R:xth0043:explicit-computation-or-functorial-abstraction#1",
-    "text": "at the computation end, for this holder, small cases, matrices, tables and expansions computed directly are how patterns are found and how claims are checked",
-    "source": "research"
-   },
-   {
-    "id": "R:xth0043:explicit-computation#1",
-    "text": "Holders say computed cases are the discipline's reality check: conjecture first, but arithmetic decides.",
-    "source": "research"
-   }
-  ],
-  "theoricapades|xth0043|functorial-abstraction": [
-   {
-    "id": "R:xth0043:explicit-computation-or-functorial-abstraction#2",
-    "text": "at the functorial end, characterizing objects by universal properties and natural transformations says what they are for, which no construction alone says (Mac Lane)",
-    "source": "research"
-   },
-   {
-    "id": "R:xth0043:functorial-abstraction#1",
-    "text": "Holders say functoriality turns analogy into mechanism — the same proof, transported, is the point.",
     "source": "research"
    }
   ],
@@ -113529,5 +113816,84 @@
    "xvo0041",
    "xvo0042"
   ]
+ },
+ "batch4Appropriateness20261220": {
+  "superseded": [
+   "xth0001",
+   "xth0006",
+   "xth0034",
+   "xth0037",
+   "xth0071",
+   "xth0017",
+   "xth0019",
+   "xth0025",
+   "xth0050",
+   "xth0063",
+   "xth0073",
+   "xth0032",
+   "xth0021",
+   "xth0013",
+   "xex0034",
+   "xex0008",
+   "xex0014",
+   "xex0025",
+   "xex0059",
+   "xex0013",
+   "xex0017",
+   "xex0026",
+   "xex0051",
+   "xex0032",
+   "xma0003",
+   "xma0037",
+   "xma0006",
+   "xma0039",
+   "xma0011",
+   "xma0013",
+   "xma0014",
+   "xma0031",
+   "xma0057",
+   "xma0018",
+   "xma0022",
+   "xma0024",
+   "xma0028",
+   "xma0012",
+   "xma0001",
+   "xqa0003",
+   "xqa0005",
+   "xqa0033",
+   "xqa0007",
+   "xqa0008",
+   "xqa0011",
+   "xqa0045",
+   "xqa0012",
+   "xqa0018",
+   "xqa0026",
+   "xqa0058",
+   "xqa0063",
+   "xqa0009",
+   "xqa0065",
+   "xqa0016"
+  ],
+  "added": [
+   "xex0074",
+   "xex0075",
+   "xex0076",
+   "xma0073",
+   "xma0074",
+   "xma0075",
+   "xma0076",
+   "xqa0071",
+   "xqa0072",
+   "xqa0073",
+   "xqa0074",
+   "xqa0075"
+  ],
+  "retired": [
+   "xth0032",
+   "xth0021",
+   "xex0017",
+   "xex0026"
+  ],
+  "taxonomyVersion": "2026-12-20.2"
  }
 }

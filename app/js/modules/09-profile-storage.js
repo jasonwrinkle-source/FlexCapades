@@ -7,8 +7,9 @@ window.SX.sxInit(function () {
   // carries { v: PROFILE_STORAGE_VERSION, ... }. Readers run the payload
   // through migrateStoredProfilePayload, which is THE place future format
   // changes hang their migrations (one case per version step).
-  var PROFILE_STORAGE_VERSION = 17;
+  var PROFILE_STORAGE_VERSION = 18;
   window.SX.sxMigrateBatch6 = sxMigrateBatch6;
+  window.SX.sxMigrateBatch4 = sxMigrateBatch4;
   window.SX.sxMigrateBatch3 = sxMigrateBatch3;
   var rememberFlagKey = "sexcapades_2x_remember_on";
   var rememberEnabled = false;
@@ -1150,6 +1151,16 @@ window.SX.sxInit(function () {
         }
         payload.v = 17;
       }
+      if (v === 17) {
+        for (const entry of Object.values(payload.profiles || {})) {
+          const profile = entry && entry.data && typeof entry.data === "object" ? entry.data : entry;
+          if (!profile || typeof profile !== "object") continue;
+          const records = Array.isArray(profile.droppedKeys) ? profile.droppedKeys : [];
+          sxMigrateBatch4(profile, [], records);
+          if (records.length) profile.droppedKeys = records;
+        }
+        payload.v = 18;
+      }
       v = payload.v;
     }
     return payload;
@@ -1359,6 +1370,102 @@ window.SX.sxInit(function () {
     }
     move(profile.conversationFatigue && profile.conversationFatigue.topics, "conversationFatigue.topics");
     if (touched) profile.taxonomyVersion = "2026-12-20.1";
+  }
+
+  // Batch 4 (Jason rulings 2026-12-20): Theorica/Experi/Matter/Quanta
+  // questions whose meaning changed, split, or retired. Old answers
+  // archive whole; split children and reframed questions start blank.
+  // Never infer, divide, or reinterpret a prior rating. A-class
+  // wording-only and K-class kept topics are not listed and survive.
+  function sxMigrateBatch4(profile, parked, dropped) {
+    if (!profile || typeof profile !== "object" || profile.taxonomyVersion >= "2026-12-20.2") return;
+    const labels = {
+      "xth0001": "Foundations of Mathematics: schools",
+      "xth0006": "Infinity",
+      "xth0034": "One true mathematics or many?",
+      "xth0037": "Adopting New Axioms Beyond ZFC",
+      "xth0071": "What Do Gödel's Incompleteness Theorems Mean?",
+      "xth0017": "Computer Proof",
+      "xth0019": "Axiom of Choice (AC) Stance",
+      "xth0025": "Hardy's stance",
+      "xth0050": "AI & Automated Theorem Proving in Pure Math",
+      "xth0063": "Classical Manifolds vs. Noncommutative & Synthetic Metric Spaces",
+      "xth0073": "Authorship & Credit in Collaboration",
+      "xth0032": "Can mathematics be revised?",
+      "xth0021": "Proof",
+      "xth0013": "The Quadrivium of Pure Mathematics",
+      "xex0034": "How Experiments End (Closure Criterion)",
+      "xex0008": "The Four Detection Modalities",
+      "xex0014": "Null Results",
+      "xex0025": "Collaboration",
+      "xex0059": "Dark Matter Search Complementarity Strategy",
+      "xex0013": "Discovery standard",
+      "xex0017": "Anomaly status",
+      "xex0026": "Credit",
+      "xex0051": "Commissioning Risk & Schedule Philosophy",
+      "xex0032": "Big Science funding",
+      "xma0003": "TRL horizon",
+      "xma0037": "Critical Minerals & Material Circularity Constraint",
+      "xma0006": "Miniaturization",
+      "xma0039": "Integrated Frequency Combs & Thin-Film Lithium Niobate Photonics",
+      "xma0011": "Expectations",
+      "xma0013": "Fusion",
+      "xma0014": "Baseload",
+      "xma0031": "Nuclear waste, safety, and proliferation",
+      "xma0057": "Solid-State Cooling & Waste-Heat Recovery (Thermoelectrics & Caloric Materials)",
+      "xma0018": "2D materials",
+      "xma0022": "Semiconductors",
+      "xma0024": "Medical physics",
+      "xma0028": "Intellectual property",
+      "xma0012": "Energy",
+      "xma0001": "Applied goal",
+      "xqa0003": "Measurement",
+      "xqa0005": "Bell's theorem",
+      "xqa0033": "Can your interpretation be tested?",
+      "xqa0007": "Spacetime",
+      "xqa0008": "Supersymmetry (SUSY) Stance",
+      "xqa0011": "Ambition",
+      "xqa0045": "Cosmic Censorship Conjecture (Weak & Strong)",
+      "xqa0012": "Cosmic origin",
+      "xqa0018": "Time",
+      "xqa0026": "Black hole information",
+      "xqa0058": "Mechanism of Color Confinement in QCD",
+      "xqa0063": "Non-Empirical Theory Assessment vs. Strict Falsifiability",
+      "xqa0009": "Singularities",
+      "xqa0065": "Toy Models vs. Realistic Complexity & Analytic vs. Symbolic Tools",
+      "xqa0016": "Universes"
+    };
+    const own = (map, id) => map && typeof map === "object" && Object.prototype.hasOwnProperty.call(map, id);
+    let touched = false;
+    function archive(id, section, value) {
+      touched = true;
+      const same = r => r && r.key === id && r.section === section && JSON.stringify(r.value) === JSON.stringify(value);
+      if (!parked.some(same) && !dropped.some(same))
+        dropped.push({ key: id, section, value, kind: "superseded", label: labels[id] });
+    }
+    function move(map, section) {
+      for (const id of Object.keys(labels)) {
+        if (!own(map, id)) continue;
+        archive(id, section, map[id]);
+        delete map[id];
+      }
+    }
+    for (const section of ["ratings", "actualRatings", "ratingSources", "annotations", "notes", "noteShared",
+      "fantasyOnly", "alreadyTried", "profileReasonWeights", "reasonWeights"]) move(profile[section], section);
+    const history = profile.conversationHistory;
+    if (history) {
+      for (const section of ["entries", "futureQuestions"]) {
+        if (!Array.isArray(history[section])) continue;
+        history[section] = history[section].filter(entry => {
+          if (!entry || !own(labels, entry.topic)) return true;
+          archive(entry.topic, "conversationHistory." + section, entry);
+          return false;
+        });
+      }
+      move(history.fatigue, "conversationHistory.fatigue");
+    }
+    move(profile.conversationFatigue && profile.conversationFatigue.topics, "conversationFatigue.topics");
+    if (touched) profile.taxonomyVersion = "2026-12-20.2";
   }
 
   function readStoredProfilePayload() {
