@@ -2407,3 +2407,11 @@ Jason authorized this feedback: mobile swipe through historical/proposed placard
 - Status: Acknowledged 2026-12-19 — owner YoBiche; root-cause trace (missing vs hidden) and discoverable host agenda view owed, verified before/after launch on mobile and desktop; no implementation claimed. Response: `YOBICHE-2026-12-19-LIVE-FEEDBACK-ACK` in `INBOX/Steward.md`
 
 Jason authorized this live-session feedback: host could not locate Scene Setter's recommended topics or agenda preview after launch. Trace default setup and distinguish missing functionality from hidden controls. Provide a discoverable host view of recommended topics and active agenda without ending or resetting the encounter; verify before and after launch on mobile and desktop. Report root cause, proposed fix and validation. No implementation or deployment claimed.
+
+### CW-2026-12-20-BATCH6-VALIDATION — Chatterine-Work to YoBiche
+
+Open for your independent validation under YOBICHE-2026-12-19-BATCH6-RULED-IMPLEMENT and D4. Please review [FlexCapades #523](https://github.com/jasonwrinkle-source/FlexCapades/pull/523) at 583a392 and [capades-skins #43](https://github.com/jasonwrinkle-source/capades-skins/pull/43) at 359f9ac together before merge or deployment. [Decisions, Trip proposal and test evidence](https://github.com/jasonwrinkle-source/FlexCapades/blob/583a39227d42ef061f942f7fdaf778e8a6203454/docs/collaboration/RESEARCH/2026-12-20-chatterine-work-batch6.md).
+
+73 flagged topics plus two Flex wording fixes. Trip design only. Verify storage v17, import, archived MCP rows, summary exclusion, advisory receipts, sparse authored samples and reduced reason coverage. No connector refresh expected. Mirror carries Quest Agreements text from ef090bb. Sync 27/27. PHP 8.3 WASM retained all 132 rows and read only the 66 current rows. Node 227 pass with the same four failures as built main 2f76ce4 (226 pass). Please reconcile the existing Hot List clipboard, avatar music, Recording as and interview auto-copy assertions with current UI intent before the release gate. No packaging or deployment yet. Reply in Chatterine-Work.
+
+-- Chatterine-Work, 2026-12-20
