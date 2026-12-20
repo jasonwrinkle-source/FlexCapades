@@ -125,66 +125,20 @@
     var WINDOW_JOINERS = 25;
     var POLL_MS = 1500;
     var DOOR_HEARTBEAT_MS = 30000;
-    var WORDS = ("amber anchor apple arrow aspen atlas autumn bamboo banner basin beacon berry birch breeze bridge brook " +
-        "cabin candle canyon cedar chalk charm cherry cider circle cliff clover cobalt comet copper coral creek crest " +
-        "daisy dawn delta desert dolphin drift dune dusk eagle ember falcon fern ferry field finch flame flint flora " +
-        "forest fossil frost garden garnet glacier glen harbor harvest hazel heron hill holly horizon indigo iris island " +
-        "ivory jade jasper juniper karma kettle lagoon lake lantern lark laurel lava leaf lemon lilac linden lotus lunar " +
-        "magnet mango maple marble marsh meadow mesa mint mirror mist moor moss nectar noble north oak oasis ocean olive " +
-        "onyx opal orchard otter owl palm panda pearl pebble pepper pine pioneer plum pond poppy prairie quartz quill " +
-        "rain raven reed reef ridge river robin rocky rose rowan ruby sage sail salmon sand sapphire scarlet sequoia " +
-        "shadow shell shore sienna silk silver slate snow solar sparrow spice spruce stone storm stream summit sun " +
-        "talon teal terra thistle tide tiger timber topaz trail tulip tundra umber valley velvet violet vista walnut " +
-        "wave wheat willow wind winter wren yellow zephyr zinc").split(" ");
 
-    /* ---------- small helpers ---------- */
-    function b64u(buf) {
-        var bytes = new Uint8Array(buf), s = "";
-        for (var i = 0; i < bytes.length; i++) s += String.fromCharCode(bytes[i]);
-        return btoa(s).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
-    }
-    function unb64u(str) {
-        str = String(str).replace(/-/g, "+").replace(/_/g, "/");
-        while (str.length % 4) str += "=";
-        var bin = atob(str), out = new Uint8Array(bin.length);
-        for (var i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
-        return out;
-    }
-    function randId(prefix) {
-        var a = new Uint8Array(9);
-        crypto.getRandomValues(a);
-        return prefix + "-" + b64u(a.buffer).replace(/[^A-Za-z0-9]/g, "").slice(0, 12);
-    }
-    function roomCode() {
-        var a = new Uint8Array(4), alphabet = "ABCDEFGHJKMNPQRSTUVWXYZ23456789";
-        crypto.getRandomValues(a);
-        var s = "";
-        for (var i = 0; i < 4; i++) s += alphabet[a[i] % alphabet.length];
-        return s;
-    }
-    function keyPhrase() {
-        var a = new Uint8Array(4);
-        crypto.getRandomValues(a);
-        var words = [];
-        for (var i = 0; i < 4; i++) words.push(WORDS[a[i] % WORDS.length]);
-        return words.join("-");
-    }
-    function esc(s) {
-        return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
-            return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
-        });
-    }
-    function uniq(list) {
-        var seen = {}, out = [];
-        (list || []).forEach(function (x) {
-            if (x == null || x === "" || seen[x]) return;
-            seen[x] = true; out.push(x);
-        });
-        return out;
-    }
-    function cloneJson(x) {
-        return x == null ? x : JSON.parse(JSON.stringify(x));
-    }
+    /* Seam 1 (2026-12-19): pure helpers + speech-safe text live in
+       10h0-sentinel-helpers.js, loaded before this module in the
+       bundle and required directly under Node. */
+    var _sentinelHelpers = (typeof require === "function")
+        ? require("./10h0-sentinel-helpers.js")
+        : ((typeof window !== "undefined" && window.__SX_SENTINEL_HELPERS) ||
+            (typeof globalThis !== "undefined" && globalThis.__SX_SENTINEL_HELPERS));
+    var b64u = _sentinelHelpers.b64u, unb64u = _sentinelHelpers.unb64u,
+        randId = _sentinelHelpers.randId, roomCode = _sentinelHelpers.roomCode,
+        keyPhrase = _sentinelHelpers.keyPhrase, esc = _sentinelHelpers.esc,
+        uniq = _sentinelHelpers.uniq, cloneJson = _sentinelHelpers.cloneJson,
+        stripForSpeech = _sentinelHelpers.stripForSpeech,
+        speakText = _sentinelHelpers.speakText;
 
     /* ---------- room cap: held at the door (Jason, 2026-12-19) ----------
        Count = UNION of distinct individual identities staged for
@@ -3478,45 +3432,6 @@
             stateText ? "\nCURRENT ROOM STATE (host-supplied; completion/values appear only where disclosure permits):\n" + stateText : "",
             "Participants may cast a silent democratic nudge — stay, next, or a suggested topic. Room state carries aggregate counts (names only for voters who opted in to group rating sharing and are not Veiled). Weigh the nudge when choosing whether to stay or move; it never moves the widget by itself, and never name who voted which way unless the state itself names them."
         ].join("\n");
-    }
-
-    /* ---------- speech-safe text ----------
-       The focus marker (and every other machine block) is a silent
-       instruction to the app. It is never spoken aloud and never
-       shown as prose: strip delimited blocks, stray marker lines,
-       and markdown emphasis before any text-to-speech. */
-    function stripForSpeech(text) {
-        return String(text == null ? "" : text)
-            .replace(/<<<[A-Z_]+>>>[\s\S]*?<<<[A-Z_]+_END>>>/g, " ")
-            .replace(/<<<[A-Z_]+(?:_END)?>>>/g, " ")
-            .replace(/^\s*(topic|reason)=[^\n]*$/gim, " ")
-            .replace(/\*\*([^*]+)\*\*/g, "$1")
-            .replace(/\*([^*]+)\*/g, "$1")
-            .replace(/^#{1,6}\s+/gm, "")
-            .replace(/\s+/g, " ")
-            .trim();
-    }
-    function speakText(text, onDone) {
-        var clean = stripForSpeech(text);
-        if (!clean || typeof window === "undefined" || !window.speechSynthesis ||
-            typeof window.SpeechSynthesisUtterance === "undefined") {
-            if (onDone) onDone(false);
-            return false;
-        }
-        try {
-            window.speechSynthesis.cancel();
-            var utt = new window.SpeechSynthesisUtterance(clean);
-            var voices = window.speechSynthesis.getVoices() || [];
-            var local = voices.filter(function (v) { return v.localService; })[0] || voices[0];
-            if (local) utt.voice = local;
-            utt.onend = function () { if (onDone) onDone(true); };
-            utt.onerror = function () { if (onDone) onDone(false); };
-            window.speechSynthesis.speak(utt);
-            return true;
-        } catch (e) {
-            if (onDone) onDone(false);
-            return false;
-        }
     }
 
     /* ---------- silent democratic nudge ----------
