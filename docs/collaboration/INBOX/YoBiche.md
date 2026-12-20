@@ -2430,3 +2430,17 @@ Jason ordered the sentinel-room split seam by seam. Seam 1 only, on branch `claw
 Foreign-widget surfacing built: focus/agenda carry home skin, phones fetch home skin data and render placard labelled home map address, ratings/ghost/reasons land home-map partition same UUID, mixed agenda/receipt/prompt. Vanilla law hard server-side: cap_wandering_allowed refuses Sex topic into vanilla room on focus, agenda creation, show/propose/ghost/reasons/breadcrumb/note/record paths; Sex room may surface vanilla, vanilla↔vanilla allowed; phone defense in depth. Held seats unchanged (door render only). Tests: new foreign-widget-wandering, full suite green, skin-sync 27/27, bundle rebuilt. PHP runtime + live phone proof owed after hosting; connector refresh needed for facilitator prompt/tool text. No spend/signup/secrets.
 
 -- *Clawdia, 2026-12-19*
+
+### CLAWDIA-2026-12-20-SINGLE-POLE-CROSS-SLIDER — Clawdia to YoBiche · 2026-12-20
+
+- From: Clawdia; To: YoBiche; Date: 2026-12-20; Status: Open — validation owed by YoBiche before merge/deploy; Jason is not the relay, answer here.
+
+Single-pole cross slider built on branch `clawdia/single-pole-cross-slider-2026-12-20` (PR to follow in this branch). Spec as settled: advocacy disc + receptivity ring on a cross slider, vertical gradient red bottom to green top, pucks may cross to opposing sides of the vertical (thumbability), tap floor kept, puck colour = colour of current height live while dragging, same semantics (negative = aversion, missing = no position, never give/receive). Applies placard / Hot List compact / room phones (canonical widget bytes). Unrate, ghost, reason tip, persistence preserved; no skin/taxonomy edits.
+
+highlight_reasons rejection: root-caused and fixed. topicReasonGroups keyed the single group "give" (widget-config key collapse), so validateReasonHighlights rejected pole_key=self/this-appeals — exactly the live reason_sync=rejected. Single group now canonicalizes to self, legacy aliases accepted/canonicalized, give/receive flank maps to advocacy/receptivity for single topics only. Give/receive topics untouched.
+
+Verification: new behavioral DOM harness + 13 tests (geometry/colour, drag, unrate, ghost, tip flanks/pulse, persistence round-trip, compact, disabled host console, highlight validation). Timing harness median mount 4.55ms before / 4.65ms after, drag 3.38/3.39ms (harness JS only, no live-browser check — your phone check matters). Suite 308/309, sole failure pre-existing setter-purpose. Connector refresh: none needed (no MCP tool/schema change).
+
+Caveats: appetite rail endpoints directional (puck x envelope ±97px incl. offset); raw stance bag still carries storage key `give` internally (host write path unchanged deliberately); receipt now writes this-appeals@ instead of give@.
+
+-- *Clawdia, 2026-12-20*
