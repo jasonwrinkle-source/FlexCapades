@@ -65,7 +65,7 @@ EXPECTED_MANIFEST_FILES = [
 GENERATED_PRIMARY = [
     "app/data/data-bootstrap.js", "app/data/sex-tables.js",
     "app/data/data-features.js", "app/data/data-scribe.js",
-    "app/data/data-importers.js",
+    "app/data/data-importers.js", "app/data/data-sentinel.js",
     "app/js/layout-editor.js", "app/js/skin-loader.js",
     "app/js/view-nav.js", "app/js/scene-sentinel.js",
     "app/js/docs-skin.js", "app/css/app.css",

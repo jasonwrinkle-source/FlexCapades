@@ -602,7 +602,7 @@
         // itself never rides the QR — that frees the sync card.
         async function sxDiscordOfferViaQr(pid) {
             if (!pid || !vt[pid]) return;
-            if (!window.SX.sxSentinelRoom && window.__sxLoadFeatures) await window.__sxLoadFeatures();
+            if (!window.SX.sxSentinelRoom && window.SX.sxLoadSentinel) await window.SX.sxLoadSentinel();
             const api = window.SX.sxSentinelRoom;
             if (!api || !api.signProfileOffer) { sxShowStatusToast("Device signing unavailable — offer not started."); return; }
             const skin = (window.FlexcapadesSkins && window.FlexcapadesSkins.active && window.FlexcapadesSkins.active())
@@ -758,7 +758,7 @@
         }
         async function sxShareToDiscord(pid, opts) {
             opts = opts || {};
-            if (!window.SX.sxSentinelRoom && window.__sxLoadFeatures) await window.__sxLoadFeatures();
+            if (!window.SX.sxSentinelRoom && window.SX.sxLoadSentinel) await window.SX.sxLoadSentinel();
             const api = window.SX.sxSentinelRoom;
             const skin = sxActiveSkin();
             if (/^sex/.test(skin)) throw new Error("Sex-map profiles are never shared via Steward — share that map privately.");
@@ -806,7 +806,7 @@
             sxFlushStewardQueue().catch((e) => { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("06c-converter-pipeline.js:806", e); });
         }, 60000);
         async function sxLoadFromDiscord(code) {
-            if (!window.SX.sxSentinelRoom && window.__sxLoadFeatures) await window.__sxLoadFeatures();
+            if (!window.SX.sxSentinelRoom && window.SX.sxLoadSentinel) await window.SX.sxLoadSentinel();
             const api = window.SX.sxSentinelRoom;
             const token = String(code || "").trim().replace(/^.*profile-offer\/#/, "")
                 .replace(/^\/profile claim code:/, "").trim();
@@ -877,7 +877,7 @@
         })();
         async function sxMintQrKey(pid, opts) {
             opts = opts || {};
-            if (!window.SX.sxSentinelRoom && window.__sxLoadFeatures) await window.__sxLoadFeatures();
+            if (!window.SX.sxSentinelRoom && window.SX.sxLoadSentinel) await window.SX.sxLoadSentinel();
             const api = window.SX.sxSentinelRoom;
             const skin = sxActiveSkin();
             if (/^sex/.test(skin)) throw new Error("Sex-map profiles are never offered via Steward.");
@@ -920,7 +920,7 @@
         // un-revoked key works again unless it has also expired or
         // (temporary) already been claimed.
         async function sxSetQrKeyRevoked(entry, revoked) {
-            if (!window.SX.sxSentinelRoom && window.__sxLoadFeatures) await window.__sxLoadFeatures();
+            if (!window.SX.sxSentinelRoom && window.SX.sxLoadSentinel) await window.SX.sxLoadSentinel();
             const api = window.SX.sxSentinelRoom;
             const signed = await api.signQrKey({ action: "key", keyId: entry.keyId,
                 profileId: entry.profileId, skin: entry.skin, name: "", mode: entry.mode,
@@ -938,7 +938,7 @@
         // someone's app cannot be clawed back (view-until governs
         // those), and the dialog says so plainly.
         async function sxDiscordOwnerAction(pid, action) {
-            if (!window.SX.sxSentinelRoom && window.__sxLoadFeatures) await window.__sxLoadFeatures();
+            if (!window.SX.sxSentinelRoom && window.SX.sxLoadSentinel) await window.SX.sxLoadSentinel();
             const api = window.SX.sxSentinelRoom;
             const record = sxBuildProfileRecord(pid, true);
             const profileId = record.profileUuid || record.identity && record.identity.id;
@@ -1305,7 +1305,7 @@
                         let sealed = null;
                         try { const j = JSON.parse(text); if (j && j.app === "capades-sealed-profile") sealed = j; } catch (e) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("06c-converter-pipeline.js:1306", e); }
                         if (sealed) {
-                            if (!window.SX.sxSentinelRoom && window.__sxLoadFeatures) await window.__sxLoadFeatures();
+                            if (!window.SX.sxSentinelRoom && window.SX.sxLoadSentinel) await window.SX.sxLoadSentinel();
                             const plain = window.SX.sxSentinelRoom && window.SX.sxSentinelRoom.openSealedProfile
                                 ? await window.SX.sxSentinelRoom.openSealedProfile(sealed) : null;
                             if (!plain) throw new Error("This profile is sealed to a different recipient key — only that person's device can open it.");

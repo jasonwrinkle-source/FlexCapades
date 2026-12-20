@@ -411,6 +411,14 @@
            live widgets; paste-back interview prompt is fallback
            only. */
         var room = window.SX && window.SX.sxSentinelRoom;
+        /* Room modules ship in the lazy Sentinel pack (2026-12-20);
+           load it before deciding MCP is unavailable, so a cold
+           first click still gets the room path, not the fallback. */
+        if (!room && window.SX && window.SX.sxLoadSentinel) {
+            return window.SX.sxLoadSentinel().then(function () {
+                return sxInterviewMeOpen(ev);
+            }).catch(function () { return sxInterviewMeCopyFallback(ev); });
+        }
         if (room && room.createRoomShell && room.copyPromptForAi) {
             // Capture the pressed button now: currentTarget is gone
             // by the async copy, and only this button may flip.

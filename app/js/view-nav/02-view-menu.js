@@ -117,6 +117,24 @@ window.SX.sxInit(function () {
     // lazy Scribe pack (05d moved there), so a Sentinel visit kicks
     // that load too — the room must never open against their absence.
     if (window.__sxLoadScribe) { try { window.__sxLoadScribe().catch(function(err) { stewardRoomLoadFailed(err, stewardVisitEpoch); }); } catch (e) { __sxErrLog("sentinel-scribe-load", e); } }
+    /* Sentinel room pack (2026-12-20 lazy packs): the room modules
+       ship in data-sentinel.js, not the boot script. The dialog
+       opens immediately; the room UI builds itself when the pack
+       lands (its boot registers through sxInit, which runs late
+       callbacks at once). A failed load is named in the dialog
+       status line and the next Sentinel open retries — the pack
+       loader resets its promise on failure. */
+    if (window.SX.sxLoadSentinel && !window.SX.sxSentinelRoom) {
+      window.SX.sxLoadSentinel().then(function() {
+        if (stewardVisitEpoch === stewardRoomEpoch && safetyDlg && safetyDlg.open
+            && window.SX.sxSentinelRenderAll) window.SX.sxSentinelRenderAll();
+      }).catch(function(err) {
+        __sxErrLog("sentinel-pack-load", err);
+        if (stewardVisitEpoch === stewardRoomEpoch) {
+          stewardRoomStatus("The room could not be loaded. Check your connection, then reopen Sentinel to retry.");
+        }
+      });
+    }
     openDialog(safetyDlg);
     if (window.SX.sxSentinelNotifInit) window.SX.sxSentinelNotifInit();
     if (window.SX.sxSentinelRenderAll) window.SX.sxSentinelRenderAll();
@@ -280,6 +298,11 @@ window.SX.sxInit(function () {
     closeSetter();
     closeListViaRoute();
     if (scoutDlg) openDialog(scoutDlg);
+    /* Stager start/join actions live in the Sentinel room pack;
+       preload it as Stager opens so the explicit tap is instant. */
+    if (window.SX.sxLoadSentinel) {
+      window.SX.sxLoadSentinel().catch(function(err) { __sxErrLog("stager-sentinel-preload", err); });
+    }
     var st = SexcapadesRuntime.DOM.byId("sceneScoutStatus");
     if (window.__sxLoadFeatures && !document.getElementById("castBuilderEvaluatePanel")) {
       if (st) st.textContent = "Loading Stager…";

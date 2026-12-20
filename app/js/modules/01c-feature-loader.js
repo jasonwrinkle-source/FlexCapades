@@ -10,6 +10,14 @@
      on sxLoadScribe() so no synchronous Setter path can run against
      a pack load-stub.
    - data-importers.js: importer pipeline (06b/06c*), same bridge.
+   - data-sentinel.js: Sentinel room modules (10h0-10h4 + 10h),
+     standalone window-mediated IIFEs like the feature pack
+     (2026-12-20 boot-bundle lazy packs). Loads immediately on a
+     room-join fragment or #sentinel intent, on Sentinel/Stager
+     view intent, and otherwise as an idle background prefetch
+     after boot so the flip into a room is instant when ready —
+     skipped under data-saver / low-memory, where it loads on
+     first real intent instead.
    - sex-tables.js: Sexcapades-only alias/description tables; a
      session on another skin never downloads them (core reads go
      through the lazy-table proxy in 01-dispatcher).
@@ -91,6 +99,10 @@ window.SX.sxLoadSexTables = function() { return __sxLoadPackFile("sexTables", "s
 window.SX.sxLoadScribe = function() {
     return __sxLoadPackFile("scribe", "data-scribe.js");
 };
+window.SX.sxLoadSentinel = function() {
+    return __sxLoadPackFile("sentinel", "data-sentinel.js");
+};
+window.__sxLoadSentinel = window.SX.sxLoadSentinel;
 /* Option B core-safe operation bridge (2026-12-07): the zero-arg
    window.SX.sxSetterOperation lives in the Scribe pack (05d), but
    programmatic callers may ask for the operation before the pack
@@ -153,10 +165,57 @@ window.SX.sxLoadImporters = function() {
                 if (view === "scribe" || view === "setter") {
                     window.SX.sxLoadScribe().catch(function (e) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("01c-feature-loader.js:154", e); });
                     kickFeatures();
+                } else if (view === "safety" || view === "scout") {
+                    window.SX.sxLoadSentinel().catch(function (e) { window.SX.sxErrLog("pack-loader-sentinel-preload", e); });
                 } else if (view === "import") {
                     window.SX.sxLoadImporters().catch(function (e) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("01c-feature-loader.js:157", e); });
                 }
             } catch (e4) { window.SX.sxErrLog("pack-loader-view-preload", e4); }
         }, true);
+        /* Sentinel room intent: a join fragment (#room=CODE&k=KEY)
+           or #sentinel loads the room pack immediately — the join
+           fast path never waits on idle time. A QR scan while the
+           app is already open changes only the fragment, so
+           hashchange re-checks the same intent. */
+        var sentinelIntent = function() {
+            var h = String(location.hash || "");
+            return /(?:^#|&)room=[^&]+/.test(h) && /(?:^#|&)k=[^&]+/.test(h)
+                || /^#\/?(?:app\/)?sentinel\/?$/i.test(h);
+        };
+        if (sentinelIntent()) {
+            window.SX.sxLoadSentinel().catch(function (e) { window.SX.sxErrLog("pack-loader-sentinel-intent", e); });
+        }
+        window.addEventListener("hashchange", function() {
+            if (sentinelIntent()) {
+                window.SX.sxLoadSentinel().catch(function (e) { window.SX.sxErrLog("pack-loader-sentinel-hashchange", e); });
+            }
+        });
+        /* Idle background prefetch (Jason, 2026-12-20): Stager is
+           interactive first; the room pack then loads in idle time
+           so flipping into Sentinel/Stager room actions is instant
+           when ready, progressive (load-on-intent above) when not.
+           Data-saver and low-memory devices skip the prefetch and
+           pay the load only on real intent. Interaction does not
+           cancel an in-flight script load, but the idle callback
+           itself yields: it is scheduled after boot with a timeout
+           cap, and requestIdleCallback only runs it in idle time. */
+        var prefetchSentinelIdle = function() {
+            try {
+                if (window.SX.SX_HEADLESS) return;
+                var conn = navigator.connection || {};
+                if (conn.saveData) return;
+                if (navigator.deviceMemory && navigator.deviceMemory <= 2) return;
+                var run = function() {
+                    window.SX.sxLoadSentinel().catch(function (e) { window.SX.sxErrLog("pack-loader-sentinel-idle", e); });
+                };
+                if (typeof window.requestIdleCallback === "function") {
+                    window.requestIdleCallback(run, { timeout: 8000 });
+                } else if (window.SexcapadesRuntime && SexcapadesRuntime.TimerManager) {
+                    SexcapadesRuntime.TimerManager.setTimeout(run, 4000);
+                }
+            } catch (e5) { window.SX.sxErrLog("pack-loader-sentinel-idle-schedule", e5); }
+        };
+        if (document.readyState === "complete") prefetchSentinelIdle();
+        else window.addEventListener("load", prefetchSentinelIdle, { once: true });
     } catch (e) { window.SX.sxErrLog("pack-loader-autoload", e); }
 })();
