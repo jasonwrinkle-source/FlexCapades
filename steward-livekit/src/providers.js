@@ -36,7 +36,7 @@ function makeStt(env = process.env) {
   };
 }
 function makeLlm(env = process.env) {
-  return async ({ system, speaker, text, transcript }) => {
+  return async ({ system, speaker, text, transcript, maxTokens }) => {
     if (!env.CAPADES_LLM_URL) throw new Error("llm_not_configured");
     const messages = [{ role: "system", content: system },
       ...(transcript || []).slice(0, -1).map((t) => ({
@@ -47,7 +47,8 @@ function makeLlm(env = process.env) {
       headers: { "content-type": "application/json",
         ...authHeaders(env.CAPADES_LLM_KEY || env.CAPADES_BROKER_KEY) },
       body: JSON.stringify({ model: env.CAPADES_LLM_MODEL || "default",
-        messages, max_tokens: 160, temperature: 0.4 }) });
+        messages, max_tokens: Math.max(1, Math.min(160,
+          maxTokens || 160)), temperature: 0.4 }) });
     const j = await r.json();
     const out = j.choices && j.choices[0] && j.choices[0].message &&
       j.choices[0].message.content;

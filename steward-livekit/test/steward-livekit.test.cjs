@@ -54,7 +54,7 @@ test("facilitator worker scope isolation and Veiled anonymity", async () => {
   const w = new FacilitatorWorker({ room: "K7QX", scope: "group-2",
     mcp: { call: async (t, a) => { calls.push([t, a]); return {}; } },
     stt: async () => "hello", llm: async ({ speaker }) => "hi " + speaker,
-    tts: async (s) => "audio:" + s });
+    tts: async (s) => "audio:" + s, speak: async () => {} });
   assert.strictEqual(w.voiceRoom, "capades-K7QX-group-2");
   await assert.rejects(() => w.mcpCall("show_topic", { scope: "group-3" }),
     /cross_scope/);

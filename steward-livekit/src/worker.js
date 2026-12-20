@@ -1,33 +1,82 @@
 "use strict";
 /* Facilitator worker process: many isolated room sessions in one
    process. Assignments arrive as JSON (file path in
-   CAPADES_ASSIGNMENTS or stdin lines): {room, scope, skin, livekitUrl,
-   capability, tokenUrl} — the agent capability is exchanged at
-   voice-token.php join_token for a microphone-only JWT scoped to
-   exactly capades-<room>-<scope>; rotation (capability_next) is kept
-   in memory for rejoin. The LiveKit API secret never reaches here.
-   Free-tier caps are hard: at cap, new rooms degrade to nonvoice
-   plainly; nothing bills silently. */
+   CAPADES_ASSIGNMENTS or stdin lines): {room, scope, skin,
+   livekitUrl, capability, tokenUrl, seats} — skin is required
+   (vanilla verified, never assumed), seats carries each seat's own
+   explicit mic-consent record ({consentGranted:true,...}); absent
+   consent means that seat's audio is dropped untranscribed. The
+   agent capability is exchanged at voice-token.php join_token and
+   every returned field plus the JWT grants are verified fail-closed
+   before joining exactly capades-<room>-<scope> as agent-<scope>.
+   The LiveKit API secret never reaches this worker: an assignment
+   carrying a secret/key field is refused outright. Free-tier caps
+   are hard and enforced live: at cap, voice degrades to nonvoice
+   plainly; nothing bills silently. No live claim rides on this
+   until the Dec 22 token-hardening gate (php -l, single-use
+   capability rotation, microphone-only grants, starred name/JWT
+   fixes) passes in YoBiche's voice lane. */
 const fs = require("node:fs");
-const { FacilitatorSession, assertVanilla } = require("./session");
+const { FacilitatorSession, assertVanilla, DEFAULT_CAPS } =
+  require("./session");
 const { LiveKitAdapter } = require("./livekit-adapter");
 const { makeStt, makeLlm, makeTts } = require("./providers");
 const { McpClient } = require("./mcp-client");
 const FREE_TIER = { maxRooms: 20, maxConcurrentConnections: 100,
   maxParticipantMinutes: 5000, maxAgentMinutes: 1000 };
+function decodeJwtClaims(jwt) {
+  const parts = String(jwt || "").split(".");
+  if (parts.length !== 3) throw new Error("join_token_bad_jwt");
+  try {
+    return JSON.parse(Buffer.from(parts[1], "base64url")
+      .toString("utf8"));
+  } catch { throw new Error("join_token_bad_jwt"); }
+}
+/* Verify the minted JWT is scoped to exactly this room/identity
+   with microphone-only publish and no admin/recorder grants. The
+   signature is LiveKit's to check; scope/grants are ours, and a
+   token minted wider than the invariant is refused here. */
+function verifyTokenClaims(jwt, room, scope, nowMs) {
+  const c = decodeJwtClaims(jwt);
+  const v = c.video || {};
+  if (c.sub !== "agent-" + scope)
+    throw new Error("join_token_identity_mismatch");
+  if (v.room !== `capades-${room}-${scope}` || v.roomJoin !== true)
+    throw new Error("join_token_room_mismatch");
+  if (!c.exp || c.exp * 1000 <= nowMs)
+    throw new Error("join_token_expired");
+  if (v.canPublishData === true || v.roomAdmin === true ||
+      v.roomCreate === true || v.hidden === true ||
+      v.recorder === true || v.canUpdateOwnMetadata === true)
+    throw new Error("join_token_grants_too_wide");
+  const sources = v.canPublishSources;
+  if (!Array.isArray(sources) || sources.length !== 1 ||
+      sources[0] !== "microphone")
+    throw new Error("token_grant_not_microphone_only");
+  return c;
+}
 class WorkerManager {
   constructor({ env = process.env, caps = {}, adapterFactory = null,
-    now = () => Date.now(), log = (...a) => console.error(...a) } = {}) {
+    fetchImpl = null, now = () => Date.now(),
+    log = (...a) => console.error(...a) } = {}) {
     this.env = env; this.caps = { ...FREE_TIER, ...caps };
     this.adapterFactory = adapterFactory; this.now = now; this.log = log;
+    this.fetchImpl = fetchImpl || ((...a) => fetch(...a));
     this.sessions = new Map(); this.agentMinutesUsed = 0;
+    this.participantMinutesUsed = 0;
   }
   key(room, scope) { return room + ":" + scope; }
   async exchangeCapability(a) {
-    if (a.jwt) return a.jwt;
+    if (a.jwt) {
+      verifyTokenClaims(a.jwt, a.room, a.scope, this.now());
+      return a.jwt;
+    }
     if (!a.capability || !a.tokenUrl)
       throw new Error("missing_agent_capability");
-    const r = await fetch(a.tokenUrl, { method: "POST",
+    if (!/^https:\/\//.test(a.tokenUrl) &&
+        !/^http:\/\/(localhost|127\.0\.0\.1)(:|\/)/.test(a.tokenUrl))
+      throw new Error("token_url_must_be_https");
+    const r = await this.fetchImpl(a.tokenUrl, { method: "POST",
       headers: { "content-type": "application/json" },
       body: JSON.stringify({ action: "join_token",
         capability: a.capability }) });
@@ -37,18 +86,25 @@ class WorkerManager {
     if (!jwt) throw new Error("join_token_no_jwt");
     /* voice-token.php contract (verified against the PHP source):
        {ok, livekit_url, token, voice_room, scope, identity,
-       expires_at} — no capability_next rotation exists yet; that
-       plus php -l is the Dec 22 token-hardening gate (YoBiche),
-       and no live claim rides on this worker until it passes.
-       Verify every field the PHP does return, fail closed. */
+       expires_at}. Verify every field, fail closed. */
     const wantRoom = `capades-${a.room}-${a.scope}`;
     if (j.voice_room !== wantRoom) throw new Error("join_token_room_mismatch");
     if (j.scope !== a.scope) throw new Error("join_token_scope_mismatch");
     if (j.identity !== "agent-" + a.scope)
       throw new Error("join_token_identity_mismatch");
-    if (a.livekitUrl && j.livekit_url && j.livekit_url !== a.livekitUrl)
+    if (!j.livekit_url || !/^wss:\/\//.test(j.livekit_url))
       throw new Error("join_token_url_mismatch");
+    if (a.livekitUrl && j.livekit_url !== a.livekitUrl)
+      throw new Error("join_token_url_mismatch");
+    if (!j.expires_at || j.expires_at * 1000 <= this.now())
+      throw new Error("join_token_expired");
+    verifyTokenClaims(jwt, a.room, a.scope, this.now());
+    a.livekitUrl = j.livekit_url;
+    /* Rotation: hardened PHP returns capability_next; until it
+       does, the spent capability is dropped, never replayed —
+       rejoin needs a freshly issued capability. */
     if (j.capability_next) a.capability = j.capability_next;
+    else { delete a.capability; a.capabilitySpent = true; }
     return jwt;
   }
   liveAgentMinutes() {
@@ -57,45 +113,117 @@ class WorkerManager {
       total += (this.now() - s.startedAt) / 60000;
     return total;
   }
+  liveParticipantMinutes() {
+    let total = this.participantMinutesUsed;
+    for (const s of this.sessions.values())
+      total += s.session.participantMinutes();
+    return total;
+  }
   liveConnections() {
     let total = 0;
     for (const s of this.sessions.values())
       total += 1 + s.session.seats.size;
     return total;
   }
+  capHit() {
+    if (this.sessions.size >= this.caps.maxRooms) return "room_cap";
+    if (this.liveAgentMinutes() >= this.caps.maxAgentMinutes)
+      return "agent_minutes_cap";
+    if (this.liveParticipantMinutes() >=
+        this.caps.maxParticipantMinutes)
+      return "participant_minutes_cap";
+    if (this.liveConnections() >= this.caps.maxConcurrentConnections)
+      return "connection_cap";
+    return null;
+  }
+  degradeResult(reason) {
+    return { ok: false, fallback: "nonvoice", reason,
+      message: "Facilitator voice is at its limit; the room " +
+        "continues by text and hold-to-talk." };
+  }
   async start(a) {
     /* Vanilla law verified, not assumed: skin must be stated. */
-    if (!a.skin) throw new Error("missing_skin_vanilla_unverified");
+    if (!a || !a.skin) throw new Error("missing_skin_vanilla_unverified");
     assertVanilla(a.skin);
+    if (!/^[A-Za-z0-9_.-]{1,64}$/.test(String(a.room || "")))
+      throw new Error("bad_room");
+    for (const k of Object.keys(a))
+      if (/secret|api_?key/i.test(k))
+        throw new Error("secret_must_not_reach_worker");
+    if (a.livekitUrl && !/^wss:\/\//.test(a.livekitUrl))
+      throw new Error("livekit_url_must_be_wss");
     const key = this.key(a.room, a.scope);
     if (this.sessions.has(key)) return { ok: true, existing: true, key };
-    if (this.sessions.size >= this.caps.maxRooms ||
-        this.liveAgentMinutes() >= this.caps.maxAgentMinutes ||
-        this.liveConnections() >= this.caps.maxConcurrentConnections)
-      return { ok: false, fallback: "nonvoice", reason: "free_tier_cap",
-        message: "Facilitator voice is at its free-tier limit; the " +
-          "room continues by text and hold-to-talk." };
+    const cap = this.capHit();
+    if (cap) return this.degradeResult(cap);
+    /* Assignment caps may only tighten the defaults, never raise. */
+    const caps = {};
+    for (const [k, v] of Object.entries(a.caps || {}))
+      if (k in DEFAULT_CAPS && Number.isFinite(v))
+        caps[k] = Math.min(v, DEFAULT_CAPS[k]);
     const session = new FacilitatorSession({ room: a.room,
       scope: a.scope, skin: a.skin,
       mcp: new McpClient({ url: this.env.CAPADES_MCP_URL ||
         "https://capades.io/mcp", token: this.env.CAPADES_MCP_TOKEN }),
       stt: makeStt(this.env), llm: makeLlm(this.env),
-      tts: makeTts(this.env), caps: a.caps || {}, now: this.now });
-    const jwt = await this.exchangeCapability(a);
-    const adapter = this.adapterFactory
-      ? this.adapterFactory({ url: a.livekitUrl, token: jwt, session })
-      : new LiveKitAdapter({ url: a.livekitUrl, token: jwt, session,
-          seatMeta: a.seatMeta, log: this.log });
-    await adapter.connect();
+      tts: makeTts(this.env), caps, now: this.now });
+    let adapter = null;
+    try {
+      const jwt = await this.exchangeCapability(a);
+      adapter = this.adapterFactory
+        ? this.adapterFactory({ url: a.livekitUrl, token: jwt, session })
+        : new LiveKitAdapter({ url: a.livekitUrl, token: jwt, session,
+            seatMeta: a.seats || a.seatMeta || null, log: this.log });
+      await adapter.connect();
+    } catch (e) {
+      /* Connect/announce/token failure degrades plainly to text;
+         the session is never registered half-joined. */
+      if (adapter) await adapter.disconnect().catch(() => {});
+      else session.close();
+      this.log("facilitator_degraded", session.voiceRoom,
+        String(e.message || e));
+      return this.degradeResult(String(e.message || e));
+    }
     this.sessions.set(key, { session, adapter, startedAt: this.now(),
       assignment: a });
     this.log("facilitator_joined", session.voiceRoom, session.identity);
     return { ok: true, key, voiceRoom: session.voiceRoom };
   }
+  /* Live cap enforcement, not just at join: sessions past duration /
+     participant-minute / token caps stop; aggregate agent-minute or
+     participant-minute exhaustion stops voice everywhere. Every
+     stop is a plain degrade to text, logged. */
+  async enforceCaps() {
+    const stopped = [];
+    const aggregate = this.liveAgentMinutes() >=
+        this.caps.maxAgentMinutes ||
+      this.liveParticipantMinutes() >= this.caps.maxParticipantMinutes;
+    for (const [key, s] of [...this.sessions.entries()]) {
+      const cap = s.session.checkCaps();
+      const hard = cap && cap !== "rate_cap";
+      if (aggregate || hard) {
+        this.log("facilitator_cap_stop", key,
+          aggregate ? "aggregate_cap" : cap);
+        const [room, scope] = key.split(":");
+        await this.stop(room, scope);
+        stopped.push(key);
+      }
+    }
+    while (this.liveConnections() > this.caps.maxConcurrentConnections &&
+        this.sessions.size) {
+      const key = [...this.sessions.keys()].pop();
+      this.log("facilitator_cap_stop", key, "connection_cap");
+      const [room, scope] = key.split(":");
+      await this.stop(room, scope);
+      stopped.push(key);
+    }
+    return stopped;
+  }
   async stop(room, scope) {
     const key = this.key(room, scope); const s = this.sessions.get(key);
     if (!s) return { ok: false, reason: "not_running" };
     this.agentMinutesUsed += (this.now() - s.startedAt) / 60000;
+    this.participantMinutesUsed += s.session.participantMinutes();
     await s.adapter.disconnect(); this.sessions.delete(key);
     return { ok: true, key };
   }
@@ -106,8 +234,10 @@ class WorkerManager {
     }
   }
   status() { return { rooms: [...this.sessions.keys()],
-    agentMinutesUsed: Math.round(this.agentMinutesUsed * 10) / 10,
-    caps: this.caps }; }
+    agentMinutesUsed: Math.round(this.liveAgentMinutes() * 10) / 10,
+    participantMinutesUsed:
+      Math.round(this.liveParticipantMinutes() * 10) / 10,
+    connections: this.liveConnections(), caps: this.caps }; }
 }
 async function main() {
   const manager = new WorkerManager();
@@ -115,16 +245,21 @@ async function main() {
   const lines = file ? fs.readFileSync(file, "utf8").split("\n")
     : fs.readFileSync(0, "utf8").split("\n");
   for (const line of lines.filter((l) => l.trim())) {
-    const a = JSON.parse(line);
+    let a;
+    try { a = JSON.parse(line); }
+    catch { console.error("assignment_bad_json"); continue; }
     const r = await manager.start(a).catch((e) =>
       ({ ok: false, fallback: "nonvoice", reason: String(e.message) }));
     console.error("assignment", a.room, a.scope, JSON.stringify(r));
   }
   const shutdown = async () => { await manager.stopAll(); process.exit(0); };
   process.on("SIGINT", shutdown); process.on("SIGTERM", shutdown);
+  setInterval(() => { manager.enforceCaps().catch((e) =>
+    console.error("enforce_caps_error", String(e.message || e))); },
+    30000).unref();
   setInterval(() => {}, 1 << 30);
 }
 if (require.main === module)
   main().catch((e) => { console.error("worker_fatal", e.message);
     process.exit(1); });
-module.exports = { WorkerManager, FREE_TIER };
+module.exports = { WorkerManager, FREE_TIER, verifyTokenClaims };

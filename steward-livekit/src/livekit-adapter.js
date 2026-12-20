@@ -1,11 +1,16 @@
 "use strict";
 /* Real LiveKit participant adapter (@livekit/rtc-node). Joins exactly
    one voice room as agent-<scope> with a capability-minted JWT
-   (microphone-only grants come from voice-token.php; this worker
-   never holds the LiveKit API secret), subscribes to seat audio,
+   (grants verified microphone-only in worker.js before connect;
+   this worker never holds the LiveKit API secret), subscribes to
+   seat audio only under each seat's explicit consent record,
    chunks speech by energy/silence, hands wav utterances to the
-   session, and publishes facilitator speech back. The SDK is loaded
-   lazily so core tests and nonvoice degrade never require it. */
+   session, honors every turn result (degrade lines spoken or sent
+   as room text), and publishes facilitator speech back. Room name
+   and local identity are verified fail-closed after connect, and
+   the consent announce must be spoken before any transcription.
+   The SDK is loaded lazily so core tests and nonvoice degrade
+   never require it. */
 const SAMPLE_RATE = 16000;
 function pcmToWav(pcm, sampleRate = SAMPLE_RATE, channels = 1) {
   const buf = Buffer.alloc(44 + pcm.length * 2);

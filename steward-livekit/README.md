@@ -30,16 +30,34 @@ never bridged.
   nonvoice, never to a paid upgrade.
 - `src/worker.js` — worker process: many isolated room sessions
   at once, agent capability exchanged at `voice-token.php`
-  `join_token` (microphone-only JWT, rotation kept in memory; the
-  LiveKit API secret never reaches the worker), free-tier hard
-  caps (20 rooms, 1,000 agent-minutes) degrading plainly to
-  nonvoice, never silently billing. Assignments JSON via
+  `join_token` with every returned field and the JWT grants
+  verified fail-closed (exact room/identity/scope, expiry,
+  microphone-only publish, no data/admin/recorder grants; the
+  LiveKit API secret never reaches the worker and an assignment
+  carrying a secret field is refused). Skin is required —
+  vanilla is verified, never assumed; sex maps are refused.
+  Free-tier hard caps (20 rooms, 100 connections, 5,000
+  participant-minutes, 1,000 agent-minutes) are enforced live
+  (`enforceCaps` on a 30s timer, plus per-session participant/
+  duration/token/rate caps), degrading plainly to nonvoice,
+  never silently billing. Assignments JSON via
   `CAPADES_ASSIGNMENTS` file or stdin lines:
-  `{room, scope, skin, livekitUrl, capability, tokenUrl}`.
+  `{room, scope, skin, livekitUrl, capability, tokenUrl, seats}`
+  where `seats` maps seat identity to that seat's own explicit
+  mic-consent record (`{consentGranted:true, name,
+  nameSharedScopes, veiled}`); absent consent = that seat's
+  audio dropped unbuffered and untranscribed.
 - `src/livekit-adapter.js` — real LiveKit participant
   (`@livekit/rtc-node`, `npm install` in this directory): joins
-  exactly `capades-<room>-<scope>` as `agent-<scope>`, refuses a
-  mismatched room after connect, energy-VAD utterance chunking,
+  exactly `capades-<room>-<scope>` as `agent-<scope>`, refuses an
+  unnamed/mismatched room or identity after connect (fail
+  closed), consent is never fabricated (explicit seat record or
+  strict participant-metadata consent only; display names never
+  become speaker names), the consent announce must be spoken
+  before any transcription and re-announces for late joiners,
+  participant-cap refusals are honored (that seat is never
+  consumed), degrade/opt-out/pause results are spoken or sent
+  as room text via MCP, energy-VAD utterance chunking,
   publishes facilitator speech as microphone-source audio.
 - `src/session.js` — session core owning every invariant:
   wrong/missing voice room refused unconditionally on every skin,
@@ -95,6 +113,20 @@ never bridged.
    configured server-side per tenant; rotation bumps the
    tenant generation and kills old sessions.
 5. Run the connection test per tenant before enabling voice.
+
+## Token gate (Dec 22, YoBiche's voice lane — not done, not claimed)
+
+The worker now refuses what the current `voice-token.php` mints:
+its JWT has no `canPublishSources` (not microphone-only), the
+capability is reusable (`used_at` set, never checked, no
+`capability_next` rotation — the worker drops a spent capability
+and needs a fresh issue to rejoin), and participant metadata
+carries no consent flag. Remaining in the PHP lane: `php -l`
+pass, single-use claim + `capability_next`, microphone-only
+grants with `canUpdateOwnMetadata:false`, and the two starred
+fixes (display-name plaintext storage, minted-JWT revocation).
+Until those land the worker degrades to nonvoice at token
+verification; no live-voice claim rides on it.
 
 ## Remaining real-phone checks (not done, not claimed)
 
