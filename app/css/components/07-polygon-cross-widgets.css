@@ -29,7 +29,7 @@ input[type=range].mark-thumb-disc::-moz-range-thumb{background:var(--adv-color,#
 input[type=range].mark-thumb-ring::-webkit-slider-thumb{background:#0f172a;border:3.5px solid var(--rec-color,#fff);border-radius:50%;}
 input[type=range].mark-thumb-ring::-moz-range-thumb{background:#0f172a;border:3.5px solid var(--rec-color,#fff);border-radius:50%;}
 .mark-tri-intensity:focus-visible{outline:2px solid var(--focus);outline-offset:2px;border-radius:6px}
-.mark-tri-intensity-out{font-size:11px;font-weight:700;color:#38bdf8;}
+.mark-tri-intensity-out{display:none} /* numbers not reported on widgets (owner 2026-12-12) */
 /* Hot List widget popup: the one HORIZONTAL intensity slider (2026-11-19). The base .mark-tri-intensity design is the placard's tall vertical slider — 180deg gradient, direction rtl — so laid on its side the rainbow ran across the track's height instead of along its length, and rtl flipped the ends. Same stops, laid along this slider: red at the extreme low (left) end, green at the extreme positive (right) end. The placard's vertical sliders keep their design untouched. */
 input[type=range]#hotListWidgetIntensity,input[type=range]#hotListWidgetRecIntensity{direction:ltr}
 #hotListWidgetIntensity::-webkit-slider-runnable-track,#hotListWidgetRecIntensity::-webkit-slider-runnable-track{width:auto;height:10px;background:linear-gradient(90deg,var(--red-deep),var(--curious),var(--green-deep))}
@@ -54,9 +54,9 @@ input[type=range]#hotListWidgetIntensity,input[type=range]#hotListWidgetRecInten
 .mark-switchbox-readout{display:flex;justify-content:space-between;align-items:center;background:rgba(0,0,0,0.3);padding:4px 8px;border-radius:4px;font-size:11px;color:#cbd5e1;flex-wrap:wrap;gap:6px;}
 .mark-switchbox-stat b{color:#38bdf8;}
 .mark-switchbox-role b{color:#4ade80;}
-/* Cross slider (2026-11-24): two lines, one puck per flank. Ported from the ruled mockup; colours from the app's own vars. */
+/* Cross slider (2026-11-24; one long line, two pucks since the owner ruling 2026-12-12): ported from the ruled mockup; colours from the app's own vars. */
 .xs{padding:2px 0 4px;position:relative;--track-inset:38px;}
-.xs.dragging{z-index:40;}
+.xs.dragging,.xs.arm-open{z-index:40;}
 .xs+.xs{border-top:1px dashed var(--line);margin-top:2px;padding-top:4px;}
 .xs.compact{--track-inset:34px;}
 .xs-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;}
@@ -65,14 +65,14 @@ input[type=range]#hotListWidgetIntensity,input[type=range]#hotListWidgetRecInten
 .xs-vals{font-variant-numeric:tabular-nums;color:var(--muted);font-size:.92rem;text-align:right;}
 .xs-vals b{color:var(--ink);font-weight:700;}
 .xs-vals .neg{color:var(--red-deep);}
-.xs-stage{position:relative;height:54px;overflow:visible;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;}
-.xs-track{position:absolute;left:var(--track-inset);right:var(--track-inset);top:50%;height:8px;transform:translateY(-50%);z-index:3;background:var(--line);border-radius:999px;touch-action:none;cursor:pointer;overflow:visible;}
+.xs-stage{position:relative;z-index:1;height:54px;overflow:visible;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;}
+.xs-track{position:absolute;left:var(--track-inset);right:var(--track-inset);top:calc(50% - 17px);box-sizing:content-box;height:8px;border-top:13px solid transparent;border-bottom:13px solid transparent;background-clip:padding-box;background-color:var(--line);border-radius:999px;touch-action:none;cursor:pointer;overflow:visible;}
 .xs-track::before,.xs-track::after{content:"";position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--muted);opacity:.55;border-radius:2px;z-index:4;pointer-events:none;}
 .xs-track::before{left:0;}
 .xs-track::after{right:0;}
 .xs-fill{position:absolute;left:0;top:0;bottom:0;border-radius:999px;background:transparent;width:0;}
 .xs-mid{position:absolute;left:50%;top:-5px;bottom:-5px;width:1px;background:var(--muted);opacity:.35;}
-.xs-puck{position:absolute;top:50%;width:38px;height:38px;border-radius:50%;transform:translate(-50%,calc(-50% + var(--puck-dy,0px)));background:var(--dir-color);border:2px solid var(--panel);box-shadow:0 1px 4px rgba(0,0,0,.45);cursor:grab;touch-action:none;z-index:3;display:grid;place-items:center;outline-offset:3px;}
+.xs-puck{position:absolute;top:50%;box-sizing:border-box;width:38px;height:38px;border-radius:50%;transform:translate(-50%,calc(-50% + var(--puck-dy,0px)));background:var(--dir-color);border:2px solid var(--panel);box-shadow:0 1px 4px rgba(0,0,0,.45);cursor:grab;touch-action:none;z-index:42;display:grid;place-items:center;outline-offset:3px;}
 .xs[data-dir="receive"] .xs-puck, .xs[data-dir="receptivity"] .xs-puck{background:transparent;border:8px solid var(--dir-color);box-shadow:none;filter:drop-shadow(0 1px 2px rgba(0,0,0,.45));}
 .xs[data-dir="receive"] .xs-dot, .xs[data-dir="receptivity"] .xs-dot{background:transparent;border:3px solid var(--dir-color);width:12px;height:12px;}
 .xs.unrated{--dir-color:#57534a;}
@@ -92,29 +92,86 @@ input[type=range]#hotListWidgetIntensity,input[type=range]#hotListWidgetRecInten
 .xs-scale.is-poles{font-size:.74rem;font-weight:600;}
 .xs-scale.is-poles>span{pointer-events:auto;cursor:help;}
 .xs-scale.is-poles>span:hover{text-decoration:underline;}
-.xs-scale.is-poles .xs-scale-left{color:#f87171;}
-.xs-scale.is-poles .xs-scale-right{color:#4ade80;}
-.xs.dragging .xs-scale>span{pointer-events:none;}
+/* Pole label colours are painted inline from sxPoleColor (03f3
+   applyScale) — no position palette here, so the label always
+   matches its hovertip name colour. */
+.xs.dragging .xs-scale>span,.xs.arm-open .xs-scale>span{pointer-events:none;}
+.xs-scale-center{position:absolute;left:50%;transform:translateX(-50%);text-align:center;}
 .xs-arm{position:absolute;top:50%;width:78px;height:192px;z-index:2;opacity:0;transform:translate(-50%,-50%) scaleY(.28);transform-origin:center;transition:opacity .16s ease,transform .2s ease;pointer-events:none;background:var(--panel);border:1px solid var(--line);border-radius:12px;box-shadow:0 14px 34px rgba(0,0,0,.32),0 2px 8px rgba(0,0,0,.18);}
-.xs.dragging .xs-arm{opacity:1;transform:translate(-50%,-50%) scaleY(1);}
+.xs.dragging .xs-arm,.xs.arm-open .xs-arm{opacity:1;transform:translate(-50%,-50%) scaleY(1);}
 .xs-arm .rail{position:absolute;left:50%;margin-left:-3px;top:16px;bottom:16px;width:6px;background:linear-gradient(180deg,var(--green-deep),var(--curious),var(--red-deep));border-radius:3px;}
 .xs-tick{position:absolute;left:calc(50% - 6px);width:12px;height:1px;background:var(--muted);opacity:.6;}
 .xs-tick span{position:absolute;left:15px;top:-8px;font-size:.65rem;color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums;}
 .xs-tick.zero{left:calc(50% - 9px);width:18px;background:var(--ink);opacity:.8;}
-.xs-bubble{position:absolute;transform:translate(26px,-50%);background:var(--ink);color:var(--paper);font-size:.78rem;font-weight:700;font-variant-numeric:tabular-nums;padding:2px 8px;border-radius:999px;white-space:nowrap;z-index:6;box-shadow:0 4px 12px rgba(0,0,0,.25);opacity:0;pointer-events:none;transition:opacity .15s ease;}
-.xs.dragging .xs-bubble{opacity:1;}
+.xs-bubble{position:absolute;max-width:min(320px,80vw);overflow:hidden;text-overflow:ellipsis;transform:translate(26px,-50%);background:var(--ink);color:var(--paper);font-size:.78rem;font-weight:700;font-variant-numeric:tabular-nums;padding:2px 8px;border-radius:999px;white-space:nowrap;z-index:45;box-shadow:0 4px 12px rgba(0,0,0,.25);opacity:0;pointer-events:none;transition:opacity .15s ease;}
+.xs.dragging .xs-bubble,.xs.arm-open .xs-bubble{opacity:1;}
 .xs:not(.dragging) .xs-puck{transition:transform .2s ease;}
-.xs.dragging .xs-track{z-index:5;}
+/* No z-index/transform on .xs-track, ever: either creates a stacking context capping the puck (z42) below the arm (z39) and hides it behind the arm panel (track is centred by top:calc(50% - 17px), half its 34px hit band). */
 .xs-bubble small{font-weight:400;opacity:.75;}
 .xs-arm-labels{position:absolute;inset:0;pointer-events:none;}
 .xs-arm-labels .up,.xs-arm-labels .down{position:absolute;left:6px;transform:none;font-size:.58rem;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);white-space:nowrap;}
 .xs-arm-labels .up{top:4px;color:var(--green-deep);}
 .xs-arm-labels .down{bottom:4px;color:var(--red-deep);}
+/* Appetite marker rides the arm rail (2026-12-13): the puck centre
+   stays on the line while moving, so the marker -- disc for the
+   giving/advocacy flank, ring for receiving/receptivity, same
+   shapes as the pucks -- carries the appetite position. */
+.xs-arm *{pointer-events:none;}
+.xs-arm-marker{position:absolute;left:50%;width:16px;height:16px;box-sizing:border-box;border-radius:50%;transform:translate(-50%,-50%);background:var(--dir-color);border:2px solid var(--panel);box-shadow:0 1px 4px rgba(0,0,0,.45);z-index:3;pointer-events:none;}
+/* Marker is a deliberate appetite handle only while its arm is open;
+   the main puck keeps hit priority where they overlap (03f3). */
+.xs.arm-open .xs-arm-marker{pointer-events:auto;cursor:ns-resize;touch-action:none;}
+.xs[data-dir="receive"] .xs-arm-marker,.xs[data-dir="receptivity"] .xs-arm-marker{background:transparent;border:5px solid var(--dir-color);box-shadow:none;}
+.xs.arm-open .xs-label,.xs.dragging .xs-label{text-decoration:underline;text-underline-offset:3px;}
+.xs.dragging .xs-puck{box-shadow:0 0 0 3px var(--paper),0 2px 8px rgba(0,0,0,.55);}
+.xs[data-dir="receive"].dragging .xs-puck,.xs[data-dir="receptivity"].dragging .xs-puck{box-shadow:0 0 0 3px var(--paper);filter:drop-shadow(0 1px 2px rgba(0,0,0,.45));}
 .xs.compact .xs-stage{height:48px;}
 .xs.compact .xs-puck{width:32px;height:32px;}
 .xs.compact .xs-name{font-size:.95rem;}
 .xs.compact .xs-vals{font-size:.82rem;}
 .xs.compact .xs-arm{height:184px;}
+/* One long line, two pucks (owner ruling 2026-12-12, the settled
+   widget-library form): sxMountCrossPair overlays the two flank
+   instances — both heads (label + values) stack above, the two
+   stages share one grid cell so the filled disc and the ring ride
+   the same line, each keeping its appetite arm centred on its
+   puck, and the pole labels show once under the line. The second
+   track's line/scale are hidden and its track takes no pointer
+   events (the ring puck is the handle; the shared line grabs the
+   nearest puck). Opening one arm closes the other (03f3). */
+.xs-pair{display:grid;grid-template-columns:minmax(0,1fr);width:100%;min-width:0;}
+.xs-pair>.xs{display:contents;}
+.xs-pair>.xs[hidden]{display:none;}
+.xs-pair>.xs:first-child .xs-head{grid-row:1;grid-column:1;}
+.xs-pair>.xs:last-child .xs-head{grid-row:2;grid-column:1;border-top:1px dashed var(--line);margin-top:2px;padding-top:4px;}
+.xs-pair .xs-stage{grid-row:3;grid-column:1;width:100%;min-width:0;}
+.xs-pair>.xs:last-child .xs-track{background:transparent;pointer-events:none;}
+.xs-pair>.xs:last-child .xs-track::before,.xs-pair>.xs:last-child .xs-track::after{display:none;}
+.xs-pair>.xs:last-child .xs-fill,.xs-pair>.xs:last-child .xs-mid,.xs-pair>.xs:last-child .xs-scale{display:none;}
+.xs-pair .xs-puck{pointer-events:auto;}
+/* Puck renders on top (owner 2026-12-13, Character Death): each
+   stage is its own stacking context (position + z-index), so the
+   peer puck's z42 is capped inside its stage and can no longer
+   paint over the active flank. Active stage z40 > peer stage;
+   inside it bubble z45 > puck z42 > arm z39 > track/scale. */
+.xs-pair>.xs:last-child .xs-stage{z-index:2;}
+/* Stage boxes never swallow hits over the peer puck: only the
+   track (34px hit band, 8px painted) and the pucks take pointer
+   events; stage handlers still receive them by bubbling. */
+.xs-pair .xs-stage{pointer-events:none;}
+.xs-pair .xs-track,.xs-pair .xs-puck{pointer-events:auto;}
+.xs-pair>.xs:last-child .xs-track{pointer-events:none;}
+/* Lift on arm-open only, never on .dragging alone: wheel/keyboard
+   feedback also sets .dragging for a few hundred ms, and lifting
+   both stages put the peer stage over the active puck. A pointer
+   drag opens its arm, so it still lifts. */
+.xs-pair>.xs.arm-open .xs-stage{z-index:40;}
+.xs-pair>.xs.arm-open .xs-arm{z-index:39;}
+.xs-pair>.xs.arm-open .xs-bubble{z-index:45;}
+/* The inactive flank recedes while one arm is open / dragging, so
+   the hand can tell which puck it holds. */
+.xs-pair:has(>.xs.arm-open)>.xs:not(.arm-open) .xs-puck{opacity:.6;}
+.xs-pair:has(>.xs.dragging)>.xs:not(.dragging) .xs-puck{opacity:.45;}
 /* Cross-slider fine tune (placard exact numbers): four plain horizontal sliders, same four numbers as the pucks. */
 .xs-fine{display:grid;gap:4px;margin-top:6px;}
 .xs-fine-row{display:grid;grid-template-columns:128px 1fr 52px;align-items:center;gap:12px;padding:7px 0;}
@@ -169,8 +226,10 @@ input[type=range].outline-inline-slider.mark-thumb-ring::-moz-range-thumb{backgr
 .hot-list-widget-desc{font-size:12px;color:#94a3b8;line-height:1.4;margin:4px 0 8px 0;}
 .hot-list-widget-footer{display:flex;justify-content:flex-end;margin-top:12px;}
 /* Trilinear slider with 3 poles positioned at their locations (-100 left, 0 center, +100 right) */
-.outline-rating-trilinear{display:flex!important;flex-direction:column!important;width:100%!important;min-width:260px;max-width:480px;gap:3px!important;padding:2px 0;}
-.outline-trilinear-poles{display:flex;justify-content:space-between;align-items:flex-end;position:relative;width:calc(100% - 3.8ch);margin:0 0 2px 0;padding:0 2px;font-size:11px;line-height:1.2;}
+/* Full available row width (owner ruling 2026-12-12): no 480px cap — that legacy gradient-row limit left the cross-slider track short and centred under full-width pole labels. */
+.outline-rating-trilinear{display:flex!important;flex-direction:column!important;width:100%!important;min-width:260px;max-width:none;align-items:stretch;gap:3px!important;padding:2px 0;}
+/* Pole labels align to the track: compact cross-slider inset is 34px, so the bar spans track-left to track-right and the centre pole sits at track centre. */
+.outline-trilinear-poles{display:flex;justify-content:space-between;align-items:flex-end;position:relative;width:auto;margin:0 34px 2px;padding:0;font-size:11px;line-height:1.2;}
 .outline-trilinear-pole{cursor:help;transition:opacity 0.15s ease;}
 .outline-trilinear-pole:hover{text-decoration:underline;opacity:1;}
 .outline-trilinear-pole.tri-pole-left{text-align:left;max-width:33%;color:#f87171;font-weight:600;}
@@ -221,3 +280,45 @@ body.sx-no-importers [data-test-choice="kinktest"],
 body.sx-no-importers [data-test-choice="checklist"] {
   display: none !important;
 }
+/* Trilinear-line cross sliders in Hot List rows (2026-12-12): pole bar above, advocacy/receptivity pair below at full row width. */
+.outline-rating-trilinear .outline-line-cross-host{width:100%;}
+.outline-line-cross-host .xs-scale{display:none;}
+
+/* Single-topic placard slider (2026-12-12): less appeal -> this
+   appeals pole bar over a full-width track aligned like the cross
+   sliders (38px inset each side). */
+#markRatings.is-single .mark-rating{display:grid!important;grid-template-areas:"poles poles poles" "slider output clear";grid-template-columns:1fr auto auto!important;align-items:center;gap:4px 12px;width:100%!important;max-width:100%!important;box-sizing:border-box}
+#markRatings.is-single #markGiveLabel{grid-area:poles;display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin:0 38px;overflow:visible!important;white-space:normal!important;font-size:12px;font-weight:800}
+#markRatings.is-single .mark-single-less{color:var(--muted)}
+#markRatings.is-single .mark-single-more{color:var(--green);text-align:right}
+#markRatings.is-single #markGive{grid-area:slider;width:calc(100% - 76px);margin:0 38px;min-width:140px}
+#markRatings.is-single #markGiveOut{grid-area:output}
+#markRatings.is-single #markGiveClear{grid-area:clear}
+/* Inline legend (owner ruling 2026-12-12): Hot List cross sliders --
+   advocacy/receptivity legend centred around the line their pucks
+   ride, not stacked above it. Compact pair only (placard keeps heads
+   above): legend column left, both heads stacked tight and vertically
+   centred on the track, stage right; track shortens by the legend.
+   Pole labels stay under the line (xs-scale). */
+.outline-cross-host .xs-pair{grid-template-columns:128px minmax(0,1fr);grid-template-rows:1fr auto auto 1fr;column-gap:6px;align-items:center}
+.outline-cross-host .xs-pair>.xs:first-child .xs-head{grid-row:2;grid-column:1;justify-content:flex-start;gap:6px;line-height:1.1}
+.outline-cross-host .xs-pair>.xs:last-child .xs-head{grid-row:3;grid-column:1;border-top:0;margin-top:0;padding-top:0;justify-content:flex-start;gap:6px;line-height:1.1}
+.outline-cross-host .xs-pair .xs-stage{grid-row:1/span 4;grid-column:2}
+.outline-cross-host .xs-pair .xs-name{gap:5px;font-size:.88rem}
+.outline-cross-host .xs-pair .xs-vals{font-size:.78rem}
+/* Trilinear pole bar aligns to the shortened track. */
+.outline-trilinear-poles{margin:0 34px 2px 168px}
+/* Single-topic slider reserves the same legend column so its track
+   is the same length/alignment as dual-pole cross sliders. */
+.outline-rating-single{grid-template-columns:128px minmax(0,1fr);grid-template-areas:". poles" ". slider";column-gap:6px}
+
+/* Give/receive independent sliders (2026-12-12): label column
+   matches the cross-slider Adv/Rec legend column and the track
+   keeps the 34px compact inset, so track length/alignment match
+   dual-pole rows while each side moves independently. */
+.outline-rating-give-receive{grid-template-columns:128px minmax(0,1fr);column-gap:6px}
+.outline-rating-give-receive input[type=range]{width:calc(100% - 68px);margin:0 34px}
+.outline-rating-give-receive .outline-rating-label{font-weight:800}
+
+/* Numbers not reported on widgets (owner 2026-12-12) */
+.outline-inline-out,.outline-inline-rec-out{display:none}

@@ -27,6 +27,13 @@
 If you are tempted to peek at an existing skin "just for the format," re-read the schema
 in §2 instead. It is complete. Do not peek.
 
+**Seeded provenance (owner ruling, 2026-12-20).** If your commission is not
+clean-room — you were shown the registry, filenames, guide examples, or another
+skin's format before building — say so plainly in your provenance declaration.
+Seeded work is admissible when declared and independently reviewed; clean-room
+is reserved for re-research of existing skins. What fails is an undeclared
+exposure or a clean-room claim your work does not support (§7.2).
+
 ---
 
 ## 1. What you are building
@@ -42,9 +49,10 @@ positions on those topics, plus the research that backs the positions.
 - A skin has **archetypes** (the named, emblematic positions — the "ideal types" of the
   domain) and **samples** (concrete example profiles). Archetypes and samples are both
   full profiles with ratings on the skin's topics.
-- A skin has a **meter word** (one word that names what the skin measures — for example
-  `conviction`, `stake`, `sensibility`). Meter words need **not** be unique across skins;
-  reuse is fine.
+- A skin has a **meter word** (one word that names what is actually rated, in the
+  domain's own terms — for example `conviction`, `stake`, `sensibility`). Generic
+  `preference` / `importance` / `appeal` only where that is truthfully the thing
+  rated (§7.2). Meter words need **not** be unique across skins; reuse is fine.
 - A skin has **full research** (§3): the reasons and statistics backing each position,
   so the Scribe can list the backing instead of inventing it.
 - A skin is delivered as **one JSON file** plus **one research document** (§6).
@@ -105,7 +113,7 @@ categories: [
 ### 2.3 A topic
 
 Every topic is an object. The required fields are `id`, `name`, `question`, `poles`,
-`widget`, `risk`. The rest are strongly recommended.
+`widget`, `risk`, `research`. The rest are strongly recommended.
 
 ```json
 {
@@ -124,6 +132,19 @@ Every topic is an object. The required fields are `id`, `name`, `question`, `pol
       {"label": "The Market", "text": "Private ownership, free enterprise, and price discovery."},
       {"label": "The Commons", "text": "Peer-to-peer resource pools, cooperatives, and mutual aid."}
     ]
+  },
+  "research": {
+    "the-state-command-redistribution": {
+      "reasons": "only the state can redistribute at the scale inequality requires; markets left alone concentrate wealth, and then political power with it; public provision treats essentials as rights rather than purchases.",
+      "statistic": "A real number, its source name, and its year (§3.3) — or exactly: No reliable statistic found.",
+      "move": "a case where state provision visibly failed the people it was meant to serve while a decentralised alternative served them.",
+      "reasonList": [
+        {"id": "R:xpo0001:the-state-command-redistribution#1", "text": "only the state can redistribute at the scale inequality requires", "source": "research"},
+        {"id": "R:xpo0001:the-state-command-redistribution#2", "text": "markets left alone concentrate wealth, and then political power with it", "source": "research"},
+        {"id": "R:xpo0001:the-state-command-redistribution#3", "text": "public provision treats essentials as rights rather than purchases", "source": "research"}
+      ]
+    }
+    // …one entry per pole, keyed by pole key — see §2.6…
   },
   "glyph": "M3 6h18v12H3V6zm0 4h18m-9-4v12",
   "glyphLabel": "economic order matrix",
@@ -169,6 +190,9 @@ Field notes:
 - `communities`: 0–4 links where people discuss this topic (network, name, url).
   Real links only; omit the field if you have none.
 - `archetype`: the id of the archetype that best embodies this topic, or `null`.
+- `research`: the per-pole research object, keyed by pole key (§2.6). **Required.**
+  This is the research the app and the Scribe actually read. The research document
+  (§3) is its human-readable companion; the two carry the same items and must agree.
 
 ### 2.4 Samples and archetypes
 
@@ -205,8 +229,9 @@ same object, with `"kind": "archetype"`. There is no separate `archetypes` key.
 Field notes:
 
 - `kind`: `"archetype"` for an archetype (a named ideal type), `"sample"` for a concrete
-  example profile. **A skin needs archetypes.** Aim for at least **6–12 archetypes**
-  that span the domain's positions, plus samples as useful.
+  example profile. **A skin needs archetypes.** Build **eight archetypes** spanning
+  the domain's positions, counter-wing explicitly included and sign-deep in the
+  numbers (§7.2), plus samples as useful.
 - `count`: the number of topics this profile rates (it must match the size of
   `payload.ratings`).
 - `about` / `aboutMe`: plain prose, no jargon. `about` describes the profile;
@@ -255,6 +280,48 @@ Field notes:
 Do not write the Scribe's output yourself. You are writing the *template* the app
 composes into a prompt. The Scribe is indaba (§5).
 
+### 2.6 The per-topic `research` object (the separated reasons)
+
+Every topic carries a `research` object, keyed by **pole key**. Each pole's entry
+has four fields:
+
+| Field | What it is |
+|---|---|
+| `reasons` | The pole's reasons as one string: the individual reasons joined by `"; "`, ending with a full stop. |
+| `statistic` | The pole's statistic — the number, its source name, and its year — or exactly `No reliable statistic found.` |
+| `move` | One sentence: what would move a holder of this pole. |
+| `reasonList` | The same reasons as separate items: `{"id": "R:<topic-id>:<pole-key>#<n>", "text": "<the reason>", "source": "research"}`, numbered from 1 in order. |
+
+**Author the reasons as separate items from the start.** Do not write a flowing
+paragraph of reasons and chop it up afterwards. For each pole, write as many
+reasons as the position genuinely has — at least 2, typically 3–5, and more when
+the position makes more distinct claims; there is **no fixed maximum**. Each one
+is a single claim, steelmanned in its holders' own terms, that reads correctly
+on its own — because the app and the Scribe use the items separately, not only as a
+paragraph. And never pad: every reason must be a distinct claim a holder would
+actually make. Do not split one claim in two, and do not invent filler, to reach
+a number. The `reasons` string and the `reasonList` are two renderings of those
+same items, produced in one act of authoring: the string is the items joined by
+`"; "`, the list is the items one by one. They must agree exactly — same items,
+same order, same words (the string's joining punctuation and final full stop aside).
+The research document's §3.3 carries the same items again; all three renderings agree.
+
+**What never becomes a reason.** A reason is a claim a holder of the pole would
+actually make. Statistics are not reasons (they live in `statistic`). Definitions
+are not reasons (they live in the hovertip and the research document). Commentary
+about the topic — including the topic's own description or hovertip text — is not a
+reason. When a later rework documents material of those kinds that it kept out of a
+list, it records it as an **excluded span**: the text kept verbatim where it belongs,
+named in the rework record as deliberately not a reason.
+
+**Reason ids and later rework (the F1 rule).** Each reason's id
+(`R:<topic-id>:<pole-key>#<n>`) is its address. While a skin is still unshipped, a
+rework may subdivide, merge, or exclude reasons, and ids may shift; the rework must
+then leave **tombstones** — a record of each superseded (id, text) pair — so the
+lineage of every reason can be traced. Once a reasonList has **shipped** (merged and
+deployed), its ids are frozen: never reassign an id to a different reason, and never
+reuse a retired id.
+
 ---
 
 ## 3. The FULL research (what it must contain)
@@ -263,9 +330,12 @@ Deliver one research document per skin, named `<prefix>-research.md`
 (e.g. `polis-research.md`), alongside the skin JSON. This is the research the Scribe
 draws on. It must be **grounded** — real reasons and real numbers, not invented ones.
 
-A skin's research runs roughly **13–18 KB of text** (about 4,000 tokens). That is small
-on purpose: it is the *backing*, not an encyclopedia. If your draft is far larger,
-you are writing too much; if it is far smaller, you are writing too little.
+A skin's research often runs roughly **13–18 KB of text** (about 4,000 tokens), but
+size is not the target — **complete coverage is**. Cover every topic and every pole
+properly, even when that makes the document much larger; a complete document that
+runs long is right, and a short one that skips poles is wrong. Size is only a smell:
+if the document is large because §3.2 or §3.4 is padded, trim the padding — never
+the coverage.
 
 The research document must contain, in order:
 
@@ -283,15 +353,65 @@ For **every** topic in the skin, one short paragraph that says:
   line up exactly).
 
 ### 3.3 Reasons and statistics backing each position (the load-bearing part)
+
+**Research each pole first.** Ask separately for each pole, “Why might someone choose or value this position?” Look for distinct motivations, including less common ones. Put each reason under the pole it explains. When the same value leads people toward different poles, explain each connection in its own holder’s terms.
+
+**Use an optional “Whole topic” list** for a reason that explains why the question matters or the mood, concern or expectation someone brings to it, without favoring a particular pole. Record it once. Do not count it as coverage for any pole or assume everyone shares it. If the speaker’s perspective is unclear, flag it for review.
+
+Illustrative example for character voices (invented to show placement only)
+
+- **Perform them** — “Changing my voice helps me find the words my character would use.”
+- **Hear them** — “I can follow which character is speaking when several of them are arguing.”
+- **Whole topic** — “I come to the table hoping we can be silly together without anyone feeling judged.”
+
+Keep searching while sources reveal distinct motivations. Retain up to 32 reasons across the topic, including its poles and any shared entries. There is no quota. Document evidence gaps and flag overflow for review.
+
 For **every** topic, for **each pole** on it, list:
-- **Reasons:** 2–4 plain reasons someone holds this position (the argument, in its
-  holders' terms — steelmanned, not caricatured).
+- **Reasons:** distinct, grounded reasons someone holds this position (the argument, in its
+  holders' terms — steelmanned, not caricatured) — as many as the position
+  genuinely has: at least 2, typically 3–5, more when there are more distinct
+  claims, and **no fixed maximum**. **Write each reason as its own
+  separate claim from the start** — one claim per reason, readable on its own. These
+  same items, in the same words, are the topic's `reasonList` in the skin file, and
+  the `reasons` string is their joined rendering (§2.6). Do not write a paragraph
+  and split it later, do not bundle two claims into one reason, and never pad —
+  no split claims and no filler added to reach a count.
 - **Statistics:** any real numbers that back it (polls, studies, counts, rates).
-  Give the number **and** where it came from (source name + year). If you have no
-  reliable statistic for a pole, say so plainly (`No reliable statistic found.`) —
-  do **not** invent a number. An invented statistic is worse than none.
+  Give the number **and** where it came from (source name + year). **Verify every
+  statistic against its named source while you write** — the number in the source
+  must be the number you write, for the population and the year you claim. If you
+  have no reliable statistic for a pole, say so plainly
+  (`No reliable statistic found.`) — do **not** invent a number. An invented
+  statistic is worse than none. You may use that marker only after **two distinct
+  searches** for a statistic have failed; record the searches you tried (in §3.5 or
+  §3.6), so a checker can see the marker was earned, not assumed.
 - **What would move a holder:** one sentence on what evidence or argument could move
   someone holding this position (this is what lets an indaba work).
+
+**Authoring pitfalls — the ways reasons go wrong at creation.** Each of these was
+found, at scale, in real skins. Write so a checker never finds them in yours:
+
+- *A semicolon doing a colon's job.* Semicolons join your separate reasons; they do
+  not glue two halves of one item together. If the text after a semicolon merely
+  explains or renames the text before it, you have written one item in two pieces —
+  write it as one reason, or as two real claims.
+- *Padding with the topic's own words.* A reason that restates the topic's
+  description, question, or hovertip text is not a reason — it is the topic
+  describing itself. Reasons say *why* a holder holds the pole, never what the
+  topic is.
+- *Two claims bundled with ", and".* If a reason contains two claims joined by
+  ", and", it is two reasons. Separate them at creation, not in a later rework.
+- *Padding to a count.* There is no target number of reasons per pole. A claim
+  split in two, or filler that adds no distinct claim, is padding — a checker
+  fails it. Write the claims the position has, and stop.
+- *Template reasons.* Reasons generated from a pattern instead of written for the
+  pole are placeholders, not research. In one skin (Fores) all 343 poles carried
+  synthetic template reasons, and every one had to be authored from scratch. If a
+  reason could be pasted onto any other pole unchanged, it is a template — rewrite
+  it for this pole.
+- *A statistic that does not match its source.* A number with a real source's name
+  attached is still invented if the source does not say it. Verify (above); do not
+  decorate.
 
 This is the part the Scribe uses. Without it, the Scribe can only list positions.
 With it, the Scribe can list the *backing* — the reasons and the numbers — which is
@@ -315,8 +435,9 @@ For **every** archetype, one short section that says:
 - Every reason's grounding (the text, author, or tradition it comes from).
 - Do not cite a source you did not actually draw on.
 
-**Sizing:** §3.3 is the bulk. §3.1 and §3.5 are short. If the document is much over
-25 KB, trim §3.2 and §3.4 (they support; §3.3 carries).
+**Sizing:** §3.3 is the bulk. §3.1 and §3.5 are short. Let the size follow the
+coverage: a skin with many topics and poles will run well over 25 KB, and that is
+fine. Trim only padding (§3.2 and §3.4 support; §3.3 carries) — never coverage.
 
 ---
 
@@ -444,7 +565,9 @@ The Scribe has four operations (Cross/Communion, Straight/Common ground,
 Minus/Dialectic-Polylectic, Full arc). You do not implement these. You provide the
 research so all four can use it. All four take the same input (topic label +
 conviction % + the profile's short receipt), so all four need the reasons/statistics
-to come from your research document — they cannot invent them.
+to come from your research — the per-topic `research` objects embedded in the skin
+(§2.6), which carry the same items as the research document (§3.3). They cannot
+invent them.
 
 ---
 
@@ -471,12 +594,24 @@ separate step, done by the project owner.
 
 ## 7. Validation checklist (check every box before you deliver)
 
+- [ ] Each pole was researched separately. Any whole-topic reasons explain a shared context or mood and appear only once. Ambiguous cases are flagged for review.
+
 - [ ] I did **not** open, read, or copy from any existing skin file or research doc.
   (Clean-room, §0.)
 - [ ] The skin JSON parses as valid JSON, and has only the top-level keys in §2.1.
-- [ ] Every topic has `id`, `name`, `question`, `poles`, `widget`, `risk`, and a
-  `source` pointing at §3.
-- [ ] Every topic has 2, 3, or 4 poles, and the `widget` matches the pole count.
+- [ ] Every topic has `id`, `name`, `question`, `poles`, `widget`, `risk`,
+  `research`, and a `source` pointing at §3.
+- [ ] Every topic's `research` object (§2.6) has an entry for every pole, and each
+  entry's `reasons` string and `reasonList` agree exactly — same items, same order,
+  same words.
+- [ ] Every reason is a single standalone claim a holder would make — no statistic,
+  definition, topic description, or template text is sitting in the reasons
+  (§2.6, §3.3).
+- [ ] Every statistic was verified against its named source (number, population,
+  year), and every `No reliable statistic found.` is backed by two recorded failed
+  searches.
+- [ ] Every topic's pole count follows its question and the `widget` matches it
+  (slider/triangle/switchbox, or same-kind radar of 5–10 poles; §7.1).
 - [ ] Every archetype and every sample has ratings on **every** topic (§4.4).
 - [ ] No rating sets `receptivity` or `intensity` by hand — both are derived (§4.1),
   and any receptivity values present were computed with exact fractions, never float.
@@ -485,7 +620,8 @@ separate step, done by the project owner.
 - [ ] The research document covers **every** topic (§3.2) and gives reasons +
   statistics (or an explicit "No reliable statistic found.") for **every** pole (§3.3).
 - [ ] No statistic is invented. Every number has a source (§3.6).
-- [ ] The research is ~13–25 KB. If it is far larger, trim; if far smaller, fill the gaps.
+- [ ] The research covers every topic and pole completely. Its size follows from
+  that coverage; I trimmed padding, not coverage.
 - [ ] The Scribe prompt template (§2.5) asks for reasons/statistics, attribution,
   meeting points, gaps, and the open question — and does **not** ask for a debate,
   a dialectic, or a winner.
@@ -493,6 +629,169 @@ separate step, done by the project owner.
 
 If a box is unchecked, fix it before delivering. Do not deliver a skin with an
 unchecked box and a note saying you will fix it later.
+
+
+### 7.1 Pre-flight: appropriateness and conglomeration (amendment, 2026-12-17)
+
+*Added 2026-12-17 from two audits of the existing skins: the appropriateness
+scans (26 skins, 556 of 1,880 topics flagged — topic shape not fitting its
+question) and the conglomeration/expression-loss audit (238 multi-pole and
+identity topics, 99 flagged). New skins must not be born with these defects.
+Run this checklist over every topic before delivery; it is part of §7.*
+
+- [ ] **One question, one kind.** Every pole on a topic is the same kind of
+  thing — all roles, all appetites/activities, all dynamics, all beliefs,
+  all practices, all sensations. A radar mixing kinds (role + appetite +
+  dynamic + identity) is a defect: split it or redesign it. Bad example:
+  "BDSM archetypes" (Sovereign and Daddy/Mommy are roles, Sadist and
+  Masochist appetites, Brat a dynamic, Switch fluidity itself — ten poles,
+  four kinds). Sound example: Dietary Identity (Carnivore…Fruitarian —
+  one kind, dietary pattern, each pole asking how strongly it fits).
+  A clean 2×2 quadrant or competing answers to one question is sound, not
+  mixed.
+- [ ] **Identity falls out of ratings; it is never self-declared.** Do not
+  author a rated topic asking which archetype/type/label the rater claims
+  ("which branch are you", "which tradition", "player style"). Archetypes
+  are discovered by comparing a person's ratings on concrete topics against
+  archetype profiles. Identity and home-branch labels belong in unrated
+  profile fields. Topics *about* archetypes (how they are used) are fine;
+  topics asking the rater to pick one are not.
+- [ ] **No conglomerate double-counting.** If finer topics already cover an
+  umbrella topic's poles, the umbrella either does not exist or is unscored
+  (headline/priority only) — otherwise one appetite is counted two or
+  three layers deep in matching. Drop meta/combo poles that double-count
+  their neighbours ("Pluralism", "Portfolio", "Both", "Hybrid"). Priority
+  radars (how much each area matters) are genuine expression: keep them,
+  exclude them from scoring, and say so.
+- [ ] **Expression-loss check before any merge or lump.** Before combining
+  topics or poles, name in the research (§3.5) what finer expression dies.
+  Fine-grained specifics do not cover the abstraction: forty impact topics
+  by implement and site still leave "pain as such — sting vs thud, how
+  much" homeless. Abstract appetite needs its own home even when the
+  implements are fine-grained. Conversely, a conglomerate may be carrying
+  expression finer topics never picked up — do not retire or merge it
+  until gap topics or profile fields carry that expression.
+- [ ] **Shape fits the question (appropriateness).** For each topic check:
+  forced axis vs independent sliders (compatible positions must both be
+  affirmable — if a holder can honestly rate two poles high, they are not
+  opposite ends of one axis); missing middle or missing other side (the
+  honest "neither / both / a third answer" must have a home); two
+  questions in one topic (split); false spectrum (poles that are not
+  points on one dimension); scope-partitioned poles (poles partitioning
+  different scopes so most holders hold both). Pole count follows the
+  question: radars run 5–10 poles where the domain genuinely has that many
+  same-kind answers (heptad/octad/nonad/decad); never force a topic into
+  2–4 poles, and never pad poles to fill a widget.
+- [ ] **Additions are where failures concentrate.** In the Nous pilot the
+  core topics flagged at 15% and later additions at 67%. Audit topics
+  added after the core spine harder than the spine itself, and re-run this
+  checklist whenever topics are added to an existing skin.
+- [ ] **Reasons are research-grounded per pole.** Holder-voice, steelmanned,
+  one standalone claim each (§3.3). Statistics are verified or explicitly
+  absent; a disclosed proxy statistic is allowed only when honestly
+  labelled as a proxy with its real population — never an undisclosed
+  proxy, a wrong denominator, or a figure for the opposite pole. Reasons
+  are matched to a person in conversation and may be tagged influential by
+  the person; author them so a facilitator can recognise them in speech.
+- [ ] **Later changes obey migration law.** If this skin is later revised:
+  archive-not-average (a changed-meaning rating is archived verbatim and
+  the topic starts clean; never average two ratings into a new one);
+  additive poles keep existing ratings with new poles at no position;
+  splits archive the parent and children start unrated; merges never
+  average. A missing rating means "no position", never neutral, and
+  ratings are never extended by inference.
+
+### 7.2 Lessons from the 2026-12-20 whole-cloth reviews (amendment, owner-ruled)
+
+*Seven whole-cloth proposals were independently reviewed on 2026-12-20.
+Every domain earned its place; none was acceptable as delivered, for the
+same structural reasons. The owner ruled the calls below the same day.
+They are part of this guide now — build to them from the start, not as
+fixes after review.*
+
+- [ ] **Counter-poles where a rival position is genuinely held.** A signed
+  monopole registers aversion, but aversion is not a position. Where the
+  other side is a named stance real holders defend — solitude against
+  company, mercy against consistency, contentment against striving,
+  support-first against challenge — it gets its own pole with its own
+  researched reasons, or the packet steelmans one side and improvises
+  the other. A monopole is for the case where the other side is bare
+  negation nobody holds. Test: if your own cast rates a monopole
+  strongly negative, the counter-position exists — pole it. Antonym
+  pairs split into two monopoles double-count one axis as two
+  endorsements; ends of one dimension belong on one line.
+- [ ] **Missing wings are in scope; the count is not a template.** Do not
+  sanitize the domain to its respectable centre: chance and dark play,
+  the non-striver, lifespan beyond the week, touch/money/caregiving
+  between friends — the wing you scoped out is usually where the real
+  disagreement lives. Topic count follows coverage and may grow past
+  any round number. Exactly-40-topics, 36-monopole, six-archetype
+  packages read as template output because they are.
+- [ ] **Eight archetypes, counter-wing embodied, sign-deep.** Opposition
+  must show in the numbers, not only in prose: a cast that disagrees
+  about emphasis but almost never about direction (a few percent
+  negative placements, every profile mean strongly positive) fails
+  coherence-over-sympathy by construction. No single archetype carries
+  the whole counter-wing alone, and an archetype described as resistant
+  must actually rate against things.
+- [ ] **Reasons are holder voice gathered from sources.** A reason is
+  what holders say, in their terms, tied to a source that says it —
+  passage-level locator, not a theme paraphrase. Editorial inference in
+  a possible holder's voice is a hypothesis, and must be labelled as a
+  design proposal in the data if it ships at all. Watch the
+  **technique-inversion trap**: a source saying what a practitioner
+  should do (a guideline, a manual, a technique) does not say why a
+  client, player, or believer wants it. Inverting technique into motive
+  without holder-side evidence is invention wearing a citation.
+- [ ] **Searches must discover, not confirm.** A search log whose queries
+  embed the finished reason text proves nothing except that the author
+  could find their own sentence. Search the synonyms holders actually
+  use, the harms/dislike angle, the counter-position's own vocabulary,
+  and record how each source was actually found. A no-statistic marker
+  is only as good as the searches behind it. Reasons sitting at the
+  two-per-pole floor, single-source, across a whole skin are a flag:
+  deepen thin poles from real sources or flag them thin — never pad.
+- [ ] **The meter names what is actually rated**, in the domain's own
+  terms. Generic preference/importance/appeal only where that is
+  truthfully the thing rated. If the rating is welcome for a move
+  today, conviction held, stake risked — the meter says so.
+- [ ] **Context statistics stay out of pole slots.** A number about the
+  domain generally, sitting in one pole's `statistic` slot, reads as
+  evidence for that pole and endorses one side of a pair. The slot
+  holds a pole-specific verified statistic — number, source, year,
+  population, with its caveats — or the honest no-statistic line.
+  Context numbers live in the research as context. Disclosed, labelled
+  proxies remain allowed; undisclosed ones never are.
+- [ ] **Proposal strength must survive into the artifact.** Boundaries
+  that live only in proposal prose do not exist for the app. Subtitle,
+  scope, exclusions, adult scope, no-matching rules, and safety guards
+  must be encoded where the machinery reads them — `about`, domain,
+  templates, topic data — in the same strength the proposal promised.
+  Where ratings could be misread as permission (receptivity read as
+  standing consent to a technique, a relationship, an act), the consent
+  semantics are encoded in the artifact: what a rating authorizes,
+  what it never authorizes, ask-versus-do, and that a current
+  instruction overrides a stored preference. A guard that does not
+  travel with the data is not a guard.
+- [ ] **Provenance is declared, whatever it is.** Seeded provenance —
+  the author saw the registry, filenames, guide examples, or another
+  skin's format before building — is admissible when declared and
+  independently reviewed. Clean-room is reserved for re-research of
+  existing skins, where contamination would fake independence. What is
+  never admissible is an undeclared exposure or a clean-room claim the
+  work does not support.
+- [ ] **An author preflight is not independent review.** Checking your
+  own package against the review criteria is good practice; naming the
+  result `<skin>-academic-review.md` does not make it the independent
+  review. Label self-checks as self-checks. The signed review record
+  comes from someone who did not build the skin.
+- [ ] **Arithmetic and statistics are verified, not asserted.**
+  Recompute placements, counts, and derived values independently of
+  your own validator; verify every statistic against its source
+  (number, population, year, item) before delivery. Clean arithmetic
+  does not rescue weak geometry or ungrounded reasons — but dirty
+  arithmetic fails a skin that might otherwise pass.
+
 
 ## 8. Independent Research Scope and Domain Registry
 

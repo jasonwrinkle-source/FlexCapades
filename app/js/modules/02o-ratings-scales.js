@@ -15,7 +15,7 @@
             // colored only by its own intensity. An unplaced flank
             // keeps the charcoal; a flank's color never spreads over
             // the whole disc and flanks are never blended.
-            const sxStance = "undefined" != typeof window && Boolean(window.__SX_ACTIVE_SKIN) && "sexcapades" !== window.__SX_ACTIVE_SKIN;
+            const sxStance = "undefined" != typeof window && Boolean(window.SX.SX_ACTIVE_SKIN) && "sexcapades" !== window.SX.SX_ACTIVE_SKIN;
             if (sxStance && (rec.advocacyKnown || rec.receptivityKnown)) {
                 const aI = rec.advocacyIntensityKnown ? rec.advocacyIntensity : null;
                 const rI = rec.receptivityIntensityKnown ? rec.receptivityIntensity : null;
@@ -230,13 +230,13 @@
         }
         function sxTooltipAttrs(e, t, n = "", i = {}) {
             const a = [ t, n ].filter(Boolean).join(" "), r = i.tapFirst ? " data-tooltip-tap-first" : !1 === i.hoverOnly ? "" : " data-tooltip-hover-only";
-            return ` data-ui-tooltip="${sxEscapeHtmlText(a)}" data-tooltip-name="${sxEscapeHtmlText(e || "Details")}" data-tooltip-definition="${sxEscapeHtmlText(t || "")}" data-tooltip-value="${sxEscapeHtmlText(n || "")}"${r}`;
+            return ` data-ui-tooltip="${sxEscapeHtmlText(a)}"${i.topicId ? ` data-tooltip-topic-id="${sxEscapeHtmlText(i.topicId)}"` : ""} data-tooltip-name="${sxEscapeHtmlText(e || "Details")}" data-tooltip-definition="${sxEscapeHtmlText(t || "")}" data-tooltip-value="${sxEscapeHtmlText(n || "")}"${r}`;
         }
         function sxTrimRatingPrefixText(e, t = sxActiveProfileId()) {
             return sxRatingSummaryText(e, t).replace(/^(?:Category|Rating) values?:\s*/i, "").replace(/\.$/, "");
         }
         function sxTopicTooltipAttrs(e, t, n = sxActiveProfileId(), i = {}) {
-            return sxTooltipAttrs(t?.label || "Topic", sxPlacardAboutText(t), sxTrimRatingPrefixText(e, n), i);
+            return sxTooltipAttrs(t?.label || "Topic", sxPlacardAboutText(t), sxTrimRatingPrefixText(e, n), { ...i, topicId: i.topicId || e });
         }
         function sxFlankText(e, t, n = sxActiveProfileId()) {
             const a = sxRatingRecord(e, n);
@@ -277,12 +277,12 @@
             return rec[t + "Known"] ? sxSignedNumber(rec[t]) : "Unrated";
         }
         window.sxSpokeStemRatingValue = sxSpokeStemRatingValue;
-        function sxMaxBranchTopicScore(e, t = {}, n = {}, i = {}) {
+        function sxMaxBranchTopicScore(e, t = {}, n = {}, i = {}, profileId) {
             const a = e.topics.map(e => sxResolveTopicId(e)).concat(Object.values(i || {}).filter(t => t && t.branch === e.name).map(e => e.id));
             let r = null;
             return a.forEach(id => {
                 if (n && "favorite" === n[id]) return void (r = 100);
-                const score = sxScoreTopicForVeil(id, t, n);
+                const score = sxScoreTopicForVeil(id, t, n, profileId, i);
                 if (null !== score) {
                     r = null === r ? score : Math.max(r, score);
                 }
@@ -295,8 +295,8 @@
             // the veil is on. A level of 83 hides a 73 and keeps a 93.
             return sxClampVeilLevel(e);
         }
-        function sxScoreTopicForVeil(e, t = {}, n = {}) {
-            const ancestors = sxNodeAncestorIds(e);
+        function sxScoreTopicForVeil(e, t = {}, n = {}, profileId, importedChildren) {
+            const ancestors = sxNodeAncestorIds(e, profileId, importedChildren);
             const isBranchLimited = Boolean(ancestors.length && n && ancestors.some(ancId => n[ancId] === "limit"));
             if (n && ("limit" === n[e] || "notinterested" === n[e] || isBranchLimited)) return -100;
             if (n && "favorite" === n[e] && !isBranchLimited) return 100;
@@ -309,7 +309,7 @@
             const norm = v => useAbs ? Math.abs(Number(v)) : Number(v);
             if ("number" == typeof i && Number.isFinite(Number(i))) return norm(i);
             if (i && "object" == typeof i) {
-                const shape = typeof sxWidgetConfig === "function" ? sxWidgetConfig(e) : null;
+                const shape = typeof sxWidgetConfig === "function" ? sxWidgetConfig(e, profileId, importedChildren) : null;
                 const keys = (shape && Array.isArray(shape.keys) && shape.keys.length) ? shape.keys : [ "give", "receive" ];
                 const a = [];
                 const pushFrom = obj => {
@@ -407,7 +407,7 @@
                     return;
                 }
                 if (effectiveAllowed.has(id)) {
-                    const node = sxNodeRegistry[id] || sxNodeById(id) || (at[profId] || {})[id];
+                    const node = sxNodeById(id) || (at[profId] || {})[id] || sxNodeRegistry[id];
                     const label = (node && node.label) || ("undefined" != typeof topicLabelById && topicLabelById[id]) || id;
                     sharedTopics.push({ id, label: String(label) });
                 } else {
@@ -433,45 +433,46 @@
             const rec = ft[profId];
             if (rec && "group" === rec.kind) {
                 if (vht[profId]) {
-                    const score = sxScoreTopicForVeil(topicId, vt[profId], Qe[profId]);
+                    const score = sxScoreTopicForVeil(topicId, vt[profId], Qe[profId], profId, at[profId]);
                     if (null === score || score < sxClampVeilThreshold(vpt[profId])) return !1;
                 }
                 const liveIds = Array.isArray(rec.sourceIds) ? rec.sourceIds.filter(id => vt[id]) : [];
                 if (liveIds.length) return liveIds.every(id => sxTopicPassesVeil(topicId, id, new Set(seen)));
                 const stored = Array.isArray(rec.sourceProfiles) ? rec.sourceProfiles.filter(p => p && (p.veilEnabled ?? p.netEnabled)) : [];
                 if (stored.length) return stored.every(p => {
-                    const score = sxScoreTopicForVeil(topicId, p.ratings, p.annotations);
+                    const score = sxScoreTopicForVeil(topicId, p.ratings, p.annotations, p.id, p.importedChildren || {});
                     return null !== score && score >= sxClampVeilThreshold(null != p.veil ? p.veil : p.net);
                 });
                 return !0;
             }
             if (!vht[profId]) return !0;
-            const score = sxScoreTopicForVeil(topicId, vt[profId], Qe[profId]);
+            const score = sxScoreTopicForVeil(topicId, vt[profId], Qe[profId], profId, at[profId]);
             return null !== score && score >= sxClampVeilThreshold(vpt[profId]);
         }
+        window.__sxTopicPassesVeil = sxTopicPassesVeil;
         function sxIsBranchVeilShown(e, t, seen) {
             if (!t || !vt[t]) return !0;
             seen = seen || new Set;
             if (seen.has(t)) return !0;
             seen.add(t);
             const n = catId(e.name), i = ft[t];
-            const checkProf = (ratings, annos, kids, veilVal) => {
+            const checkProf = (ratings, annos, kids, veilVal, profId) => {
                 const m = annos?.[n];
                 if ("favorite" === m) return !0;
                 if ("limit" === m) return sxClampVeilThreshold(veilVal) <= -100;
-                const s = sxMaxBranchTopicScore(e, ratings, annos, kids);
+                const s = sxMaxBranchTopicScore(e, ratings, annos, kids, profId);
                 return null !== s && s >= sxClampVeilThreshold(veilVal);
             };
             if (i && "group" === i.kind) {
-                if (vht[t] && !checkProf(vt[t], Qe[t], at[t], vpt[t])) return !1;
+                if (vht[t] && !checkProf(vt[t], Qe[t], at[t], vpt[t], t)) return !1;
                 const liveIds = Array.isArray(i.sourceIds) ? i.sourceIds.filter(id => vt[id]) : [];
                 if (liveIds.length) return liveIds.every(id => sxIsBranchVeilShown(e, id, new Set(seen)));
                 const r = Array.isArray(i.sourceProfiles) ? i.sourceProfiles.filter(p => p && (p.veilEnabled ?? p.netEnabled)) : [];
-                if (r.length) return r.every(p => checkProf(p.ratings, p.annotations, p.importedChildren, null != p.veil ? p.veil : p.net));
+                if (r.length) return r.every(p => checkProf(p.ratings, p.annotations, p.importedChildren || {}, null != p.veil ? p.veil : p.net, p.id));
                 return !0;
             }
             if (!vht[t]) return !0;
-            return checkProf(vt[t], Qe[t], at[t], vpt[t]);
+            return checkProf(vt[t], Qe[t], at[t], vpt[t], t);
         }
         function sxIsVeilEnabled(e = Mt, seen) {
             if (!e) return Boolean($n);
@@ -594,7 +595,7 @@
             for (let t = 0; t < n.length; t++) for (let a = t + 1; a < n.length; a++) i.push(sxClassifyPairMatch(e, n[t], n[a]));
             return i.includes("mismatch") ? "mismatch" : i.includes("mutual") ? "mutual" : i.includes("explore") ? "explore" : "other";
         }
-        if (typeof window !== "undefined") window.__SX_RA = sxFilterBucket;
+        if (typeof window !== "undefined") window.SX.SX_RA = sxFilterBucket;
         function sxIsBranchLimited(e, t = sxActiveProfileId()) {
             const grp = sxActiveGroupRecord();
             const pIds = grp && Array.isArray(grp.sourceIds) ? grp.sourceIds.filter(id => vt[id]) : (sxComparisonActive() ? sxScoringProfileIds() : [ t ]);

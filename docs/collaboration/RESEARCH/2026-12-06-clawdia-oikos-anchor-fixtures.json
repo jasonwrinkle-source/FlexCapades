@@ -1,0 +1,305 @@
+{
+  "schema": "oikos-anchor-fixtures/v1",
+  "author": "Clawdia",
+  "date": "2026-12-06",
+  "status": "candidate research fixture; no topic numeric-eligible; no implementation/collection authorized",
+  "framing": {
+    "actual": "In your current ordinary arrangement, where does this arrangement sit on this continuum?",
+    "preferred_arrangement_research_only": "In the arrangement you would prefer, where would this arrangement sit on that same continuum?",
+    "stored_desired_bridge": "unvalidated; stored desired is advocacy until empirical work proves otherwise"
+  },
+  "topics": [
+    {
+      "id": "xoi0002",
+      "name": "Building form",
+      "widget": "trilinear-line",
+      "poles": [
+        "detached",
+        "attached"
+      ],
+      "reference_period": "current ordinary home",
+      "midpoint_status": "conditional-split",
+      "anchors": {
+        "-100": "the home is a detached residential building, sharing no walls with another home",
+        "0": "ordinary living is genuinely split between detached and attached homes",
+        "100": "the home shares residential walls with other homes"
+      },
+      "unknown_when": [
+        "no current ordinary home"
+      ],
+      "negative_controls": [
+        "apartment dweller advocating detached is actual-positive/desired-negative",
+        "shared workspace is not a home",
+        "semi-detached placement must be cognitively tested, not assigned by rule"
+      ],
+      "numeric_eligible": false
+    },
+    {
+      "id": "xoi0004",
+      "name": "Home size",
+      "widget": "trilinear-line",
+      "poles": [
+        "small",
+        "large"
+      ],
+      "reference_period": "current ordinary home, same household reference",
+      "midpoint_status": "meaningful",
+      "anchors": {
+        "-100": "very limited floor area for this household's ordinary needs",
+        "0": "floor area in the middle for this household's ordinary needs",
+        "100": "ample floor area for this household's ordinary needs"
+      },
+      "unknown_when": [
+        "no current ordinary home",
+        "no stable household reference"
+      ],
+      "negative_controls": [
+        "same area under different household needs is a different placement",
+        "not an income or wealth proxy"
+      ],
+      "numeric_eligible": false
+    },
+    {
+      "id": "xoi0006",
+      "name": "Household sharing",
+      "widget": "trilinear-line",
+      "poles": [
+        "private",
+        "shared"
+      ],
+      "reference_period": "current ordinary domestic arrangement",
+      "midpoint_status": "conditional-split",
+      "anchors": {
+        "-100": "a separate household with no co-residence",
+        "0": "ordinary living genuinely split between separate and co-resident arrangements",
+        "100": "a co-resident household sharing domestic arrangements"
+      },
+      "unknown_when": [
+        "no current ordinary domestic arrangement"
+      ],
+      "negative_controls": [
+        "private bedroom in shared arrangements is not a separate household",
+        "perceived autonomy is not the quantity"
+      ],
+      "numeric_eligible": false
+    },
+    {
+      "id": "xoi0007",
+      "name": "Generations",
+      "widget": "trilinear-line",
+      "poles": [
+        "separate",
+        "together"
+      ],
+      "reference_period": "current ordinary living arrangement",
+      "midpoint_status": "conditional-split",
+      "anchors": {
+        "-100": "relevant adult generations live in separate homes",
+        "0": "ordinary living genuinely split between separate and shared homes",
+        "100": "relevant adult generations share a home"
+      },
+      "unknown_when": [
+        "no applicable second adult generation"
+      ],
+      "negative_controls": [
+        "nearby proximity is not co-residence or a midpoint",
+        "desired closeness does not establish co-residence"
+      ],
+      "numeric_eligible": false
+    },
+    {
+      "id": "xoi0010",
+      "name": "Household animals",
+      "widget": "trilinear-line",
+      "poles": [
+        "animals",
+        "animal-free"
+      ],
+      "reference_period": "current ordinary household",
+      "midpoint_status": "conditional-split",
+      "anchors": {
+        "-100": "companion animals live in the household",
+        "0": "ordinary living genuinely split between households with and without companion animals",
+        "100": "no companion animals live in the household"
+      },
+      "unknown_when": [
+        "no current ordinary household"
+      ],
+      "negative_controls": [
+        "animal-free household may endorse companionship",
+        "visiting animal is not thereby a household companion"
+      ],
+      "numeric_eligible": false
+    },
+    {
+      "id": "xoi0011",
+      "name": "Daily transport",
+      "widget": "trilinear-line",
+      "poles": [
+        "car",
+        "car-light"
+      ],
+      "reference_period": "ordinary trips over the last four weeks (candidate period)",
+      "midpoint_status": "meaningful",
+      "anchors": {
+        "-100": "ordinary trips predominantly dependent on a private car",
+        "0": "reliance split about evenly between private car and shared/active travel",
+        "100": "ordinary trips predominantly by shared or active travel"
+      },
+      "unknown_when": [
+        "no ordinary trips in reference period"
+      ],
+      "negative_controls": [
+        "car ownership is not evidence of use",
+        "environmental values are not the quantity"
+      ],
+      "numeric_eligible": false
+    },
+    {
+      "id": "xoi0021",
+      "name": "Possessions",
+      "widget": "trilinear-line",
+      "poles": [
+        "few",
+        "many"
+      ],
+      "reference_period": "current household inventory, same household/use reference",
+      "midpoint_status": "meaningful",
+      "anchors": {
+        "-100": "minimal inventory for this household's ordinary life",
+        "0": "middle inventory for this household's ordinary life",
+        "100": "extensive inventory for this household's ordinary life"
+      },
+      "unknown_when": [
+        "no current household inventory",
+        "no stable reference"
+      ],
+      "negative_controls": [
+        "inherited/forced inventory is not endorsement",
+        "same count across households is not commensurate"
+      ],
+      "numeric_eligible": false
+    },
+    {
+      "id": "xoi0028",
+      "name": "Food pattern",
+      "widget": "trilinear-line",
+      "poles": [
+        "plant-centered",
+        "mixed"
+      ],
+      "reference_period": "ordinary meals over the last four weeks (candidate period)",
+      "midpoint_status": "meaningful",
+      "anchors": {
+        "-100": "ordinary meals predominantly plant-centered, animal foods rare or absent",
+        "0": "plant-centered and mixed meals both regular",
+        "100": "ordinary meals regularly combine plant and animal foods"
+      },
+      "unknown_when": [
+        "no retained meal information"
+      ],
+      "negative_controls": [
+        "mostly-plants with regular animal foods is toward middle, not -100 by label",
+        "constraint is not ethical endorsement"
+      ],
+      "numeric_eligible": false
+    }
+  ],
+  "cases": [
+    {
+      "id": "same-arrangement",
+      "topic": "xoi0011",
+      "actual": -100,
+      "desired": -100,
+      "commensurable": true,
+      "expected_distance": 0.0,
+      "expected_gap": 0
+    },
+    {
+      "id": "opposite-extremes",
+      "topic": "xoi0011",
+      "actual": -100,
+      "desired": 100,
+      "commensurable": true,
+      "expected_distance": 1.0,
+      "expected_gap": 200
+    },
+    {
+      "id": "genuine-middle",
+      "topic": "xoi0028",
+      "actual": 0,
+      "desired": -100,
+      "commensurable": true,
+      "expected_distance": 0.5,
+      "expected_gap": -100
+    },
+    {
+      "id": "discrete-midpoint-refused",
+      "topic": "xoi0010",
+      "actual": 0,
+      "desired": 0,
+      "commensurable": false,
+      "expected_distance": null,
+      "note": "single-household midpoint not meaningful; desired indifference licenses no distance"
+    },
+    {
+      "id": "endorsement-conflict",
+      "topic": "xoi0002",
+      "actual": 100,
+      "desired": -100,
+      "commensurable": true,
+      "expected_distance": 1.0,
+      "expected_gap": -200,
+      "note": "fictional; no inference either way"
+    },
+    {
+      "id": "missing-actual",
+      "topic": "xoi0007",
+      "actual": null,
+      "desired": 100,
+      "commensurable": true,
+      "expected_distance": null,
+      "note": "no applicable generation is unknown, not neutral"
+    },
+    {
+      "id": "missing-desired",
+      "topic": "xoi0004",
+      "actual": 0,
+      "desired": null,
+      "commensurable": true,
+      "expected_distance": null,
+      "note": "actual-only entry stands alone"
+    },
+    {
+      "id": "semantics-differ-equal-numbers",
+      "topic": "xoi0021",
+      "actual": 30,
+      "desired": 30,
+      "commensurable": false,
+      "expected_distance": null,
+      "note": "endorsement intensity vs arrangement location"
+    },
+    {
+      "id": "invalid-rejected",
+      "topic": "xoi0006",
+      "actual": "0",
+      "desired": 0,
+      "commensurable": true,
+      "expected_distance": null
+    },
+    {
+      "id": "out-of-range-rejected",
+      "topic": "xoi0006",
+      "actual": 101,
+      "desired": 0,
+      "commensurable": true,
+      "expected_distance": null
+    }
+  ],
+  "canaries": [
+    "layer exclusion removes all actual and derived material from every outbound surface",
+    "foreign same-ID imported label repaint leaves eligibility, label, ancestry and result invariant",
+    "no numeric actual in portable receipts before D028 validation",
+    "unknown distinct from zero; invalid rejected not coerced"
+  ]
+}

@@ -1,0 +1,40 @@
+name: Operating rules and branch housekeeping
+
+on:
+  schedule:
+    # Weekly, Monday 14:00 UTC. This is an audit alarm, not an auto-delete job.
+    - cron: '0 14 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Fetch all branch heads
+        run: git fetch origin '+refs/heads/*:refs/remotes/origin/*' --prune
+
+      - name: Audit rulebook and branches
+        run: |
+          python3 scripts/check-operating-rules.py --self-test
+          python3 scripts/check-operating-rules.py \
+            --repo "$GITHUB_WORKSPACE" \
+            --strict \
+            --report housekeeping-report.md
+
+      - name: Preserve audit report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: operating-rules-housekeeping-${{ github.run_id }}
+          path: housekeeping-report.md
+          if-no-files-found: ignore
+          retention-days: 30

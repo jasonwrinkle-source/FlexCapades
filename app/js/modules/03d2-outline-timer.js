@@ -1,19 +1,23 @@
         function sxRefreshHotListStatus() {
             if (!Go || Go !== Et && !vt[Go]) return;
+            // First status refresh of the session (Hot List open) seeds
+            // the milestone baseline silently: already-achieved core /
+            // deeper / completion milestones never pop on load.
+            sxSeedMilestoneBaseline(Go);
             const e = sxOutlineRatedCounts(Go), t = e.total > 0 && e.rated === e.total, n = t && !Jo;
             const prog = "function" == typeof sxComputePhaseProgress ? sxComputePhaseProgress(Go) : null;
             const corePhase = prog && prog.phases.find(p => p.key === "core");
             if (corePhase && corePhase.complete) sxSendEvent("quickstart_completed");
             Jo = t;
             if (n && !Zo) return sxSetOutlineTimerPaused(!0), void sxQueueCompletionCheck();
-            const T = (prog && prog.totalTopics) || window.__SX_SKIN_TOPIC_COUNT || 382;
+            const T = (prog && prog.totalTopics) || window.SX.SX_SKIN_TOPIC_COUNT || 382;
             const honestPct = prog ? prog.honestPct : Math.min(100, e.rated / T * 100);
             const rawPct = prog ? prog.rawPct : honestPct;
             const r = sxClockText(sxOutlineTimerSeconds()), o = Zo ? `${r} paused${ZoAuto ? " \u2014 tab hidden" : ""}` : `${r} elapsed`;
             sxPaintOutlineLadder(prog);
             let headerTxt = `${e.rated} of ${T} topics rated`;
-            if (window.__sxOnDeck) {
-                headerTxt = `${window.__sxOnDeckTotal(Go)} topics on deck`;
+            if (window.SX.sxOnDeck) {
+                headerTxt = `${window.SX.sxOnDeckTotal(Go)} topics on deck`;
             } else if (prog) {
                 if (prog.allComplete) {
                     headerTxt = `Complete · ${prog.totalRated} of ${T} rated`;
@@ -70,7 +74,13 @@
             var l = Math.max(-100, Math.min(100, Number(lean) || 0));
             if (!rec) return l;
             if (rec[dir + "IntensityKnown"] && Number.isFinite(Number(rec[dir + "Intensity"]))) return Math.max(-100, Math.min(100, Number(rec[dir + "Intensity"])));
-            if (rec.advocacyKnown && rec.advocacyIntensityKnown && Number.isFinite(Number(rec.advocacyIntensity)) && rec.advocacy && typeof rec.advocacy === "object" && Object.prototype.hasOwnProperty.call(rec.advocacy, dir)) return Math.max(-100, Math.min(100, Number(rec.advocacyIntensity)));
+            // Give/receive and single rows: appetite is per side.
+            // The shared advocacy intensity is the placement blend
+            // (and the decode mirror derives it), so reading it here
+            // froze the puck near neutral at the first small value
+            // of a horizontal set (2026-12-13). No stored per-side
+            // appetite means it derives from this side's value.
+            if (dir === "give" || dir === "receive") return l;
             if ((dir === "line" || rec.isMonopole) && rec.intensityKnown && Number.isFinite(Number(rec.intensity))) return Math.max(-100, Math.min(100, Number(rec.intensity)));
             return l;
         }
@@ -80,10 +90,13 @@
             // owner ruling 2026-11-25) re-renders it here, in place
             // of the range-input loop below (which finds no inputs
             // on such a row).
-            if (e.__sxCrossPair) { e.__sxCrossPair.first.render(); e.__sxCrossPair.second.render(); }
-            // A row carrying the two-puck pole-space canvas (gated
-            // pair topics, Phase 2) re-renders it here the same way.
-            if (e.__sxPoleSpace) { e.__sxPoleSpace.render(); }
+            if (e.__sxCanonicalHost && e.__sxCanonicalTopic &&
+                !e.__sxCanonicalHost.querySelector(".dragging")) {
+                window.SX.sxMountCanonicalWidget(e.__sxCanonicalHost, e.__sxCanonicalTopic, n, {
+                    compact: true,
+                    onRelease: () => { sxSyncOutlineRow(e); }
+                });
+            }
             e.querySelectorAll("[data-outline-direction]").forEach(e => {
                 const t = e.dataset.outlineDirection, place = e.dataset.placement;
                 let known, val, app;
@@ -123,8 +136,6 @@
             const sh = e.querySelector("[data-outline-note-shared]");
             if (sh) sh.checked = l ? sxIsNoteShared(n, t) : false;
             if (o) o.dataset.noteShared = String(l ? sxIsNoteShared(n, t) : false);
-            const inline = e.querySelector(".outline-inline-widget");
-            inline && inline.__sxRedraw && inline.__sxRedraw();
         }
         function sxOutlineChildRows(e, t) {
             return Array.from(e.querySelectorAll(".outline-row[data-outline-parent]")).filter(e => e.dataset.outlineParent === t);

@@ -8,11 +8,20 @@
 #profileTabs .profile-tab:has(.profile-tab-button.is-multiselected){z-index:6;border:2px solid var(--profile-color,var(--focus));border-bottom-width:2px;background:#39413b;box-shadow:0 -2px 0 color-mix(in srgb,var(--profile-color) 82%,transparent)}
 #profileTabs .profile-tab:has(.profile-tab-button.is-multiselected):before{box-shadow:4px 4px 0 2px #39413b}#profileTabs .profile-tab:has(.profile-tab-button.is-multiselected):after{box-shadow:-4px 4px 0 2px #39413b}
 #profileTabs .profile-tab-button.is-active{color:#fff!important;text-shadow:none}#profileTabs .profile-tab-button.is-multiselected{color:var(--ink)}#profileTabs .profile-tab-button.has-profile-color:after{display:none}
+/* Active tab unmistakable in dark theme (Jason, 2026-12-18): the
+   seamless paper-2 fill read as inactive. Filled accent + outline +
+   check; inactive tabs clearly muted. */
+#profileTabs .profile-tab:has(.profile-tab-button.is-active){background:color-mix(in srgb,var(--focus) 34%,var(--paper-2));border:2px solid var(--focus);border-bottom-color:transparent;box-shadow:0 -2px 10px color-mix(in srgb,var(--focus) 45%,transparent)}
+#profileTabs .profile-tab:has(.profile-tab-button.is-active):before{box-shadow:4px 4px 0 2px color-mix(in srgb,var(--focus) 34%,var(--paper-2))}#profileTabs .profile-tab:has(.profile-tab-button.is-active):after{box-shadow:-4px 4px 0 2px color-mix(in srgb,var(--focus) 34%,var(--paper-2))}
+#profileTabs .profile-tab-button.is-active{font-weight:850}
+#profileTabs .profile-tab-button.is-active [data-profile-label]:after{content:" \2713";color:var(--focus);font-weight:900}
+#profileTabs .profile-tab:not(:has(.profile-tab-button.is-active)){opacity:.62}
+#profileTabs .profile-tab:not(:has(.profile-tab-button.is-active)):hover{opacity:.9}
 /* Compact vertical Cast: red/narrow at top, green/wide at bottom. */
 .group-leniency-control{width:144px;grid-template-columns:1fr;grid-template-rows:auto 160px auto;justify-items:center;gap:5px;padding:8px 7px 7px;background:var(--paper-2)}.group-leniency-head{grid-column:1;grid-row:1}.group-leniency-head>span:first-child{color:var(--red);font-weight:850}.group-leniency-head strong{color:var(--ink)}.group-leniency-head #groupOverlapScore{color:var(--muted);font-size:10px}.group-leniency-control input{grid-column:1;grid-row:2;width:150px;transform:rotate(90deg)}.group-leniency-control input::-webkit-slider-runnable-track{background:linear-gradient(90deg,var(--red-deep),var(--curious),var(--green-deep))}.group-leniency-control input::-moz-range-track{background:linear-gradient(90deg,var(--red-deep),var(--curious),var(--green-deep))}.group-leniency-scale{grid-column:1;grid-row:2;flex-direction:column-reverse;align-items:stretch}.group-leniency-scale>span:first-child{color:var(--green)}.group-leniency-scale>span:last-child{color:var(--red)}
 .cast-results-readout{grid-column:1;grid-row:3;width:100%;padding-top:5px;border-top:1px solid var(--line);font-size:10px;line-height:1.25}.cast-results-readout[hidden]{display:none}.cast-results-readout>strong{display:block;margin-bottom:3px;color:var(--ink);font-size:11px}.cast-results-readout ul{display:grid;gap:3px;margin:0;padding:0;list-style:none}.cast-results-readout li{display:grid;gap:1px}.cast-results-readout b{color:var(--ink)}.cast-results-readout span{color:var(--muted)}
 /* Search rows keep their type label and full matching topic text at every width. */
-.search-dropdown .topic-dropdown-option{display:grid;grid-template-columns:88px minmax(0,1fr);padding:8px 10px}.search-dropdown .match-label{display:block;width:auto;min-width:0}
+.search-dropdown .topic-dropdown-option{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;padding:8px 10px}.search-dropdown .match-label{display:block;width:auto;min-width:0}
 /* List-view actions share the title row, including on narrow screens. */
 .outline-title-row{flex-wrap:wrap}.outline-title-row>.outline-head-center{display:flex;align-items:center;gap:8px;margin-left:auto;grid-column:auto;grid-row:auto;padding:0}.outline-title-row>.outline-head-center small{white-space:nowrap}
 @media(max-width:760px){.outline-title-row{grid-column:1/-1!important}.outline-title-row>.outline-head-center{margin-left:0}.outline-head p{grid-row:2}.outline-progress{grid-row:3}.outline-head-actions{grid-row:4}.outline-quickstart-tip{grid-row:5}}
@@ -195,7 +204,8 @@ tr.is-edited td{background:color-mix(in srgb,var(--focus) 7%,transparent)}
 /* Touch targets (Build 2026-10-19_0113): the plus (+) button and the Cast leniency trigger in the profile tab bar's add stack are proper 44px x 44px touch targets at every width (was 22px x 19px on desktop, 24px x 21px at <=620px). The add stack widens to 44px with two 44px rows (a single 44px row when there is no Cast trigger) so the two targets stack in their usual spots — plus on top, Cast below it — without overlapping each other or the neighboring profile tabs; the tab bar grows taller to fit and the profile tabs stay bottom-aligned. Colors, icons, and behavior are unchanged: the "+" keeps its 22px glyph and the cast reel icon keeps 20px/16px. The plus menu's "Load sample profile" item stays un-hidden, restoring the sample-profile submenu (its wiring was intact); "New profile in list view" and "Scan or Import" stay hidden. */
 #profileTabs .profile-add-stack{display:flex;flex-direction:row;grid-template-rows:44px;flex:0 0 auto;width:auto;align-items:stretch}
 #profileTabs .profile-add{flex:0 0 44px;width:44px;min-width:44px;height:44px;min-height:44px;font-size:22px}
-#profileTabs .profile-match-btn{width:44px;min-width:44px;height:44px;min-height:44px;font-size:20px;line-height:1;display:grid;place-items:center}
+#profileTabs .profile-match-btn{width:44px;min-width:44px;height:44px;min-height:44px;font-size:20px;line-height:1;display:grid;place-items:center;overflow:hidden;border-radius:8px;cursor:pointer}
+#profileTabs .profile-match-btn.is-active{background:color-mix(in srgb,var(--focus) 22%,transparent);outline:2px solid var(--focus);outline-offset:-2px}
 @media(max-width:620px){#profileTabs .profile-add{flex:0 0 44px;width:44px;min-width:44px;height:44px;min-height:44px} #profileTabs .profile-match-btn{width:44px;min-width:44px;height:44px;min-height:44px} #profileTabs .profile-add-stack{flex-basis:auto;width:auto}}
 #profileAddMenu{min-height:0}
 #profileAddMenu button[hidden]{display:none}
@@ -231,7 +241,7 @@ tr.is-edited td{background:color-mix(in srgb,var(--focus) 7%,transparent)}
    the progress bar. The list view's primary submit button ("Submit what
    you've got" — the action that creates the profile), the Privacy Policy
    link, and the Share anonymous ratings consent moved up into the title bar,
-   top-right, immediately left of the avatar + Syncing Sexcapades Guide
+   top-right, immediately left of the avatar + Capades Companion
    cluster, with the consent adjacent to the Privacy Policy link. The
    progress bar is shortened to one third of its former full-header width and
    now shares one line with "Show prior ratings", the rated count, and the
@@ -270,7 +280,10 @@ tr.is-edited td{background:color-mix(in srgb,var(--focus) 7%,transparent)}
 #outlineDialog .outline-phase-banner{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px 12px;margin:6px 12px 10px;padding:10px 14px;border:1px solid color-mix(in srgb,var(--green,#4be29b) 45%,var(--line));border-radius:8px;background:color-mix(in srgb,var(--green,#4be29b) 10%,var(--panel));color:var(--ink);font-size:12.5px;font-weight:600}
 #outlineDialog .outline-phase-banner[hidden]{display:none}
 #outlineDialog .outline-phase-next-btn{min-height:36px;padding:4px 12px;font-size:12px}
-#outlineDialog .outline-topic-crumb{display:block;margin-top:2px;color:var(--muted);font-size:11px;line-height:1.25;opacity:.85}
+#outlineDialog .outline-topic-crumb{display:block;margin-top:2px;color:var(--muted);font-size:12px;line-height:1.35;opacity:.9}
+/* Question fully out (2026-12-12 owner order): no clamp, wraps whole. */
+#outlineDialog .outline-topic-question{display:block;overflow:visible}
+#outlineDialog .outline-mentioned-chip{display:inline-block;margin-top:3px;padding:0 6px;border:1px solid var(--line-strong,var(--line));border-radius:999px;color:var(--muted);font-size:10px;line-height:1.6;letter-spacing:.02em;cursor:help}
 #outlineDialog .outline-quickstart-tip{grid-column:1;grid-row:2}
 /* The intro header already carries the view switch. The list's own
    title bar and topic controls scroll away with the sections. */
@@ -313,8 +326,9 @@ tr.is-edited td{background:color-mix(in srgb,var(--focus) 7%,transparent)}
    sets none, and every control the testers flagged is named here.) */
 .legend-popup-close,.glance-popover-close,.hanky-chart-close{min-width:44px;min-height:44px}
 button.mark-menu-close{flex:0 0 44px;width:44px;height:44px}
-.outline-marks{grid-template-columns:repeat(6,44px)}
-.outline-mark{width:44px;height:44px}
+/* Marks exception (2026-12-12 owner order): compact 3x2 double row so the question gets the room. */
+.outline-marks{grid-template-columns:repeat(3,30px)}
+.outline-mark{width:30px;height:30px}
 .outline-timer-toggle{min-width:44px;min-height:44px}
 .outline-quickstart-dismiss{min-width:44px;min-height:44px}
 .outline-more-label{min-height:44px}
@@ -331,3 +345,9 @@ textarea{font-size:16px}
 .fetlife-map-body input[type="text"]{font-size:16px;min-height:44px}
 
 
+#outlineDialog .outline-profile-name{display:inline-flex;gap:4px;align-items:center;overflow-x:auto;max-width:44vw;scrollbar-width:none}
+#outlineDialog .outline-profile-tab{border:1px solid transparent;background:transparent;color:var(--muted,#9fb3c8);font:inherit;font-weight:650;padding:3px 9px;border-radius:999px;cursor:pointer;white-space:nowrap}
+#outlineDialog .outline-profile-tab:hover{color:var(--ink,#fff)}
+#outlineDialog .outline-profile-tab.is-active{color:var(--focus);border-color:color-mix(in srgb,var(--focus) 55%,transparent);background:color-mix(in srgb,var(--focus) 14%,transparent)}
+
+#mapSvg.has-selection .node-group.sel-context{opacity:.85!important}

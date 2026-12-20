@@ -14,12 +14,16 @@
         // importData re-key move all enumerate THIS list - no lifecycle
         // path keeps a hand-written enumeration of its own. Members, in
         // order: ratings (Ye), rating sources (Ze), name (Xe), uuid
-        // (profileUuids), sample flag (sampleProfileFlags), gender (rt),
+        // (profileUuids), cross-map identity defaults
+        // (profileIdentities), sample flag (sampleProfileFlags), gender (rt),
         // pronouns (pz), sexuality (ot), roles (st), age (lt), location
         // (ct), photos (dt), contact (ut), about (nt), terms (it), veil
         // (vpt), veil-enabled (vht), imported children (at), loader state
         // (gt), completion times (mt), annotations (Qe), fantasy-only
-        // (Je), already-tried (et), notes (tt), per-profile colors (tn),
+        // (Je), already-tried (et), notes (tt), note sharing
+        // (sxNoteShared - per-string shared lists; without it here a
+        // restore re-key silently dropped every sharing choice),
+        // per-profile colors (tn),
         // comparisons (ft), dirty flags (yt), skin (profileSkins - the
         // skin a profile belongs to; Jw() shows a tab only for the
         // current skin, and close/move enumerate it like any other list).
@@ -31,17 +35,17 @@
         // import create writes them itself and close/move carry them as
         // documented path extras; and curveBends (bt), whose keys are
         // map-node ids, not profile ids.
-        const SX_PROFILE_FIELDS = [ Ye, Ze, Xe, profileUuids, sampleProfileFlags, rt, pz, ot, st, lt, ct, dt, ut, nt, it, vpt, vht, at, gt, mt, Qe, Je, et, tt, tn, ft, yt, profileSkins ];
+        const SX_PROFILE_FIELDS = [ Ye, Ze, Xe, profileUuids, profileIdentities, sampleProfileFlags, rt, pz, ot, st, lt, ct, dt, ut, nt, it, vpt, vht, at, gt, mt, Qe, Je, et, tt, sxNoteShared, tn, ft, yt, profileSkins, sxActualRatings, sxConversationHistory, sxSelfLabels ];
         // The object-valued subset of SX_PROFILE_FIELDS that the create
         // paths initialize to {} for a fresh profile: ratings, rating
         // sources, annotations, fantasy-only, already-tried, notes,
-        // imported children, loader state, completion times.
-        const SX_PROFILE_RECORD_LISTS = [ Ye, Ze, Qe, Je, et, tt, at, gt, mt ];
+        // note sharing, imported children, loader state, completion times.
+        const SX_PROFILE_RECORD_LISTS = [ Ye, Ze, Qe, Je, et, tt, sxNoteShared, at, gt, mt, sxActualRatings, sxConversationHistory ];
         // SOLVER-METRICS REFACTOR (F2): the layout dials are SINGLE-
         // SOURCED. The shell's early script builds the live dials
-        // (window.__SEXCAPADES_LAYOUT) from its baked defaults plus
+        // (window.SX.SEXCAPADES_LAYOUT) from its baked defaults plus
         // hash / saved overrides, and publishes those same baked
-        // defaults as window.__SEXCAPADES_LAYOUT_DEFAULTS. This bundle
+        // defaults as window.SX.SEXCAPADES_LAYOUT_DEFAULTS. This bundle
         // used to carry a second, hand-maintained fallback literal
         // whose branch lengths had drifted from the shell's (2.7 where
         // the shell governs 4.86, 1.5 where it governs 2.4, whole
@@ -54,8 +58,8 @@
         // exists, the bundle was loaded without its shell - fail
         // loudly rather than lay out a differently-shaped map.
         function sxGeneratedFallbackDials() {
-            const src = window.__SEXCAPADES_LAYOUT_DEFAULTS;
-            if (!src || "object" != typeof src) throw new Error("layout dials: window.__SEXCAPADES_LAYOUT is absent and the __SEXCAPADES_LAYOUT_DEFAULTS single source is unavailable — the bundle must load after the shell's early layout script");
+            const src = window.SX.SEXCAPADES_LAYOUT_DEFAULTS;
+            if (!src || "object" != typeof src) throw new Error("layout dials: window.SX.SEXCAPADES_LAYOUT is absent and the window.SX.SEXCAPADES_LAYOUT_DEFAULTS single source is unavailable — the bundle must load after the shell's early layout script");
             return JSON.parse(JSON.stringify(src));
         }
         // SOLVER-METRICS REFACTOR (F6): the ONE tri-state type behind
@@ -93,4 +97,4 @@
             const n = Number(v);
             return Number.isFinite(n) && n > 0 && n <= 1 ? n : .76;
         }
-        const rn = new Set, on = new Set, sn = new Map, ln = {}, cn = {}, dn = {}, un = new Map, pn = {}, hn = {}, gn = new Set, mn = window.__SEXCAPADES_LAYOUT || sxGeneratedFallbackDials();
+        const rn = new Set, on = new Set, sn = new Map, ln = {}, cn = {}, dn = {}, un = new Map, pn = {}, hn = {}, gn = new Set, mn = window.SX.SEXCAPADES_LAYOUT || sxGeneratedFallbackDials();

@@ -1,6 +1,6 @@
         function sxSyncOutlineModeButtons() {
-            const isCat = window.__sxOutlineViewMode === "category";
-            const onDeck = Boolean(window.__sxOnDeck);
+            const isCat = window.SX.sxOutlineViewMode === "category";
+            const onDeck = Boolean(window.SX.sxOnDeck);
             const btnLadder = e.byId("outlineModeLadder"), btnCat = e.byId("outlineModeCategory");
             if (btnLadder) {
                 btnLadder.classList.toggle("is-active", !isCat && !onDeck);
@@ -11,7 +11,7 @@
                 btnCat.setAttribute("aria-pressed", String(isCat && !onDeck));
             }
         }
-        window.__sxSyncOutlineModeButtons = sxSyncOutlineModeButtons;
+        window.SX.sxSyncOutlineModeButtons = sxSyncOutlineModeButtons;
 
         function sxRenderGuidedLadder(t, opts = {}) {
             const preserve = Boolean(opts.preserveDisclosure);
@@ -23,7 +23,7 @@
             const activeKey = prog.currentPhase ? prog.currentPhase.key : (guided.phases[0]?.key || "");
             const BATCH_THRESHOLD = 36, BATCH_STEP = 24;
 
-            Oo.textContent = (t === Et ? "New profile" : wt[t] || "Profile") + (yt[t] ? " *" : "");
+            sxRenderOutlineProfileTabs(t);
             Ro.replaceChildren();
 
             const phaseEls = [];
@@ -95,6 +95,35 @@
                             }
                         });
                         banner.append(nextBtn);
+                    }
+                    if (phase.key === "first") {
+                        // W1B-2 (usability Wave 1B): wire the First
+                        // Ladder's promised payoff — archetype projection
+                        // and one-tap compare, not just Phase 2.
+                        const archBtn = document.createElement("button");
+                        archBtn.type = "button";
+                        archBtn.className = "action-btn outline-phase-next-btn";
+                        archBtn.textContent = "See my Archetype";
+                        archBtn.addEventListener("click", ev => {
+                            ev.preventDefault();
+                            ev.stopPropagation();
+                            sxOpenProfileDetails(sxActiveProfileId(), { mode: "about" });
+                            SexcapadesRuntime.TimerManager.setTimeout(() => {
+                                document.getElementById("profileArchetypeBtn")?.click();
+                                document.getElementById("profileArchetypeSection")?.scrollIntoView({ behavior: "smooth", block: "start" });
+                            }, 120);
+                        });
+                        banner.append(archBtn);
+                        const cmpBtn = document.createElement("button");
+                        cmpBtn.type = "button";
+                        cmpBtn.className = "action-btn outline-phase-next-btn";
+                        cmpBtn.textContent = "Compare with a Sample / Partner";
+                        cmpBtn.addEventListener("click", ev => {
+                            ev.preventDefault();
+                            ev.stopPropagation();
+                            if (window.SX && typeof window.SX.sxStartCompare === "function") window.SX.sxStartCompare();
+                        });
+                        banner.append(cmpBtn);
                     }
                     rowsWrap.append(banner);
                 }
@@ -208,17 +237,17 @@
             if (!t || t !== Et && !vt[t]) return;
             os.clear();
             sxSyncOutlineModeButtons();
-            if (window.__sxOnDeck) return __sxRenderOnDeck(t), void sxRefreshHotListStatus();
+            if (window.SX.sxOnDeck) return __sxRenderOnDeck(t), void sxRefreshHotListStatus();
             // Build 2026-10-18_1549 — FetLife review mode (armed by the
             // post-import summary's “Rate the categories your kinks map
             // to” button): render only the mapped branches, collapsed.
-            const sxReview = window.__sxFetLifeReview instanceof Set && window.__sxFetLifeReview.size ? window.__sxFetLifeReview : null;
-            const sxHits = window.__sxOutlineHits && window.__sxOutlineHits.size ? window.__sxOutlineHits : null;
-            if (!sxReview && !sxHits && window.__sxOutlineViewMode !== "category") {
+            const sxReview = window.SX.sxFetLifeReview instanceof Set && window.SX.sxFetLifeReview.size ? window.SX.sxFetLifeReview : null;
+            const sxHits = window.SX.sxOutlineHits && window.SX.sxOutlineHits.size ? window.SX.sxOutlineHits : null;
+            if (!sxReview && !sxHits && window.SX.sxOutlineViewMode !== "category") {
                 return sxRenderGuidedLadder(t, e);
             }
             const i = Boolean(e.preserveDisclosure), a = i ? new Set(Array.from(Ro.querySelectorAll(".outline-branch[open]")).map(e => e.dataset.outlineBranch)) : null, o = i ? new Set(Array.from(Ro.querySelectorAll('.outline-subcategory[data-subcategory-expanded="true"]')).map(e => e.dataset.outlineSubcategory)) : null, s = i ? new Set(Array.from(Ro.querySelectorAll('.outline-topic-label[data-outline-expandable="true"][aria-expanded="true"]')).map(e => __sxClosestAction(e, "outlineRow")?.dataset.outlineId).filter(Boolean)) : null;
-            Oo.textContent = (t === Et ? "New profile" : wt[t] || "Profile") + (yt[t] ? " *" : ""), Ro.replaceChildren(),
+            sxRenderOutlineProfileTabs(t), Ro.replaceChildren(),
             sxSortedOutlineTree(t).forEach((e, branchIdx) => {
                 const d = e.name, sxCatHit = Boolean(sxReview && sxReview.has(catId(d))), sxSubHit = Boolean(sxReview && (e.subcategories || []).some(s => sxReview.has(sxResolveSubcategoryId(d, s.name))));
                 if (sxReview && !sxCatHit && !sxSubHit) return;
@@ -416,15 +445,15 @@
            Ms). */
         function sxIsBootSkinPending() {
             try {
-                const active = window.__SX_ACTIVE_SKIN || null;
+                const active = window.SX.SX_ACTIVE_SKIN || null;
                 let target = "sexcapades";
-                if (typeof window.__SX_TARGET_SKIN === "function") {
-                    target = window.__SX_TARGET_SKIN(location.hostname) || "sexcapades";
-                } else if (typeof window.__SX_SKIN_FROM_URL === "function") {
-                    const u = window.__SX_SKIN_FROM_URL();
+                if (typeof window.SX.SX_TARGET_SKIN === "function") {
+                    target = window.SX.SX_TARGET_SKIN(location.hostname) || "sexcapades";
+                } else if (typeof window.SX.SX_SKIN_FROM_URL === "function") {
+                    const u = window.SX.SX_SKIN_FROM_URL();
                     if (u) target = u;
-                    else if (typeof window.__SX_SKIN_FOR_HOSTNAME === "function") {
-                        target = window.__SX_SKIN_FOR_HOSTNAME(location.hostname);
+                    else if (typeof window.SX.SX_SKIN_FOR_HOSTNAME === "function") {
+                        target = window.SX.SX_SKIN_FOR_HOSTNAME(location.hostname);
                     }
                 }
                 return active !== target;
@@ -432,11 +461,19 @@
                 return false;
             }
         }
-        window.__SX_IS_BOOT_SKIN_PENDING = sxIsBootSkinPending;
-        window.__SX_REBUILD_OUTLINE = function () {
-            if (window.__SX_PENDING_OUTLINE_BOOT) {
-                const pendingArg = window.__SX_PENDING_OUTLINE_BOOT;
-                window.__SX_PENDING_OUTLINE_BOOT = null;
+        window.SX.SX_IS_BOOT_SKIN_PENDING = sxIsBootSkinPending;
+        window.SX.SX_REBUILD_OUTLINE = function () {
+            if (window.SX.SX_PENDING_OUTLINE_BOOT) {
+                let pendingArg = window.SX.SX_PENDING_OUTLINE_BOOT;
+                window.SX.SX_PENDING_OUTLINE_BOOT = null;
+                /* Refresh ordering (2026-12-13): the pending arg was
+                   captured at boot, before remembered profiles were
+                   restored, so a #app/list refresh captured the empty
+                   preview and "started someone over" even though their
+                   profile was back and active by rebuild time. A
+                   pending empty preview yields to the now-active real
+                   profile; an explicit pending profile stands. */
+                if ((!pendingArg || pendingArg === Et) && Mt && vt[Mt]) pendingArg = Mt;
                 sxOpenHotList(pendingArg, !0);
                 document.documentElement.classList.remove("route-listview-pending");
                 return true;
@@ -446,8 +483,8 @@
             if (!Do || !Do.open) return false;
             sxRenderHotList();
             Ro.dataset.outlineProfile = Go || "";
-            Ro.dataset.outlineSkin = String(window.__SX_ACTIVE_SKIN || "sexcapades");
-            if (typeof window.__SX_SYNC_OUTLINE_LADDER === "function") window.__SX_SYNC_OUTLINE_LADDER();
+            Ro.dataset.outlineSkin = String(window.SX.SX_ACTIVE_SKIN || "sexcapades");
+            if (typeof window.SX.SX_SYNC_OUTLINE_LADDER === "function") window.SX.SX_SYNC_OUTLINE_LADDER();
             return true;
         };
         let sxOutlineScrollTop = 0, sxOutlineScrollLeft = 0, sxOutlinePausedByViewSwitch = !1, sxOutlineRatedAtOpen = -1;
@@ -457,18 +494,18 @@
         function sxOpenHotList(n = sxActiveProfileId(), forceFresh = !1) {
             sxSendEvent("quickstart_started");
             if (sxIsBootSkinPending()) {
-                window.__SX_PENDING_OUTLINE_BOOT = n || sxActiveProfileId();
+                window.SX.SX_PENDING_OUTLINE_BOOT = n || sxActiveProfileId();
                 return;
             }
             const i = n === Et;
             if (!i && !vt[n]) return Vy = e => sxOpenHotList(e, !0), void sxOpenProfileDetails(null);
-            const curSkin = String(window.__SX_ACTIVE_SKIN || "sexcapades");
-            const hasSpecialMode = Boolean(window.__sxFetLifeReview instanceof Set && window.__sxFetLifeReview.size) || Boolean(window.__sxOutlineHits && window.__sxOutlineHits.size);
+            const curSkin = String(window.SX.SX_ACTIVE_SKIN || "sexcapades");
+            const hasSpecialMode = Boolean(window.SX.sxFetLifeReview instanceof Set && window.SX.sxFetLifeReview.size) || Boolean(window.SX.sxOutlineHits && window.SX.sxOutlineHits.size);
             const canResumeView = !forceFresh && !hasSpecialMode && Go === n && Ro && Ro.children.length > 0 && Ro.dataset.outlineProfile === String(n) && Ro.dataset.outlineSkin === curSkin;
             if (canResumeView) {
                 e.byId("doneOutlineButton").textContent = i ? "Create profile from ratings" : "Submit what you’ve got";
                 sxResetCelebrationState(!i);
-                Oo.textContent = (n === Et ? "New profile" : wt[n] || "Profile") + (yt[n] ? " *" : "");
+                sxRenderOutlineProfileTabs(n);
                 sxOutlineRatedAtOpen = sxOutlineRatedCounts(n).rated;
                 sxOpenModalDialog(Do);
                 if (sxOutlinePausedByViewSwitch) {
@@ -502,15 +539,15 @@
             sxOutlineScrollLeft = sxOutlineScroller().scrollLeft;
             try {
                 sxSendSessionStats();
-            } catch (e) { __sxErrLog("ui-refresh", e); }
+            } catch (e) { window.SX.sxErrLog("ui-refresh", e); }
             sxHideOutlineTooltip(), sxResetCelebrationState(!1);
             const i = Go;
             const a = zo;
             zo = null, sxEndOutlineDrag(a);
             if (!n) {
                 // Explicit submit ("Submit what you've got"): finalize session and refit map
-                sxOutlineSortMode = "popularity", window.__sxFetLifeReview = null;
-                window.__sxOnDeckClear && window.__sxOnDeckClear();
+                sxOutlineSortMode = "popularity", window.SX.sxFetLifeReview = null;
+                window.SX.sxOnDeckClear && window.SX.sxOnDeckClear();
                 t.clear(Xo), Xo = 0, sxCloseModalDialog(Do), e.byId("doneOutlineButton").textContent = i === Et ? "Create profile from ratings" : "Submit what you’ve got",
                 Go = null, Ko = null, Vo = 0, Yo = 0, Zo = !0, Qs = !1, Qo = !1, Jo = !1, sxOutlinePausedByViewSwitch = !1;
                 if (Ro) { Ro.dataset.outlineProfile = ""; Ro.replaceChildren(); }
@@ -543,7 +580,7 @@
             let o = String(location.hash || "");
             try {
                 o = decodeURIComponent(o);
-            } catch (e) { __sxErrLog("hash-decode", e); }
+            } catch (e) { window.SX.sxErrLog("hash-decode", e); }
             /^#\/?(app\/)?(?:list|listview)\/?(?:&.*)?$/i.test(o) && (history.replaceState(null, "", "#app"),
             rS = !1), sxRefreshSyncGlance();
         }
@@ -554,12 +591,12 @@
         // and unindicated. This wrapper gives exactly those closes
         // the route render's treatment, modeled on sxRouteRender:
         // arm the "Building your map…" overlay session
-        // (__sxLoadSessionStart — its map-complete gate holds the
+        // (window.SX.sxLoadSessionStart — its map-complete gate holds the
         // session through any settle/blit tail after the paint) and
-        // the #9 paintbrush pill (__sxPillSessionStart/Finish), defer
+        // the #9 paintbrush pill (window.SX.sxPillSessionStart/Finish), defer
         // the close behind the house double-rAF + setTimeout(0)
         // pattern so the armed state paints before work begins, and
-        // set the one-shot __sxCloseChunkPaint flag immediately
+        // set the one-shot window.SX.sxCloseChunkPaint flag immediately
         // before the close runs so Is()'s Mr consumes it and paints
         // chunked. The pill finishes on the overlay session's
         // onDone — the same completion signal sxRouteRender uses —
@@ -581,23 +618,23 @@
                 const t = pillToken;
                 pillToken = null;
                 try {
-                    window.__sxPillSessionFinish(t);
-                } catch (e) { __sxErrLog("close-paint-pill-finish", e); }
+                    window.SX.sxPillSessionFinish(t);
+                } catch (e) { window.SX.sxErrLog("close-paint-pill-finish", e); }
             };
             if (!jn) try {
-                if ("function" == typeof window.__sxPillSessionStart) pillToken = window.__sxPillSessionStart({
+                if ("function" == typeof window.SX.sxPillSessionStart) pillToken = window.SX.sxPillSessionStart({
                     button: null
                 });
-                if ("function" == typeof window.__sxLoadSessionStart) armed = !!window.__sxLoadSessionStart({
+                if ("function" == typeof window.SX.sxLoadSessionStart) armed = !!window.SX.sxLoadSessionStart({
                     onDone: pillDone
                 });
-            } catch (e) { __sxErrLog("close-paint-arm", e); }
+            } catch (e) { window.SX.sxErrLog("close-paint-arm", e); }
             const doClose = () => {
-                if (armed && Do.open) window.__sxCloseChunkPaint = 50;
+                if (armed && Do.open) window.SX.sxCloseChunkPaint = 50;
                 run();
                 if (!armed) pillDone();
             };
-            if (armed && window.requestAnimationFrame) requestAnimationFrame(() => requestAnimationFrame(() => setTimeout(doClose, 0))); else doClose();
+            if (armed && window.requestAnimationFrame) requestAnimationFrame(() => requestAnimationFrame(() => SexcapadesRuntime.TimerManager.setTimeout(doClose, 0))); else doClose();
         }
         function sxCloseOutlinePayoff() {
             as = null, sxCloseModalDialog(e.byId("outlinePayoffDialog"));
@@ -615,6 +652,125 @@
                 pointerType: e.pointerType || "mouse"
             } : null;
         }
+        /* Pole mentions in hovertip/about text wear their pole colour
+           (owner reports 2026-11-30, 2026-12-12): names come from the
+           widget labels themselves -- give/receive topics say "run it /
+           play in it" in the question while their pole lines read
+           "Give -- run it", so label mentions are the ones that occur.
+           Matching is case-insensitive, word-bounded, longest first;
+           colour is sxPoleColor, the single source the widget labels
+           use, so tip and widget always agree. */
+        function sxColorPoleMentionsIn(def, topicId) {
+            try {
+                if (!def || !topicId || "function" != typeof sxWidgetConfig || "function" != typeof sxPoleColor) return;
+                const shape = sxWidgetConfig(topicId);
+                const keys = shape?.poleKeys || shape?.keys || [];
+                if (!keys.length || !def.textContent) return;
+                const mentions = [];
+                const seen = new Set();
+                const add = (name, col) => {
+                    name = String(name || "").trim();
+                    if (!name || !col || name.length < 3) return;
+                    const id = name.toLowerCase() + "|" + col;
+                    if (seen.has(id)) return;
+                    seen.add(id);
+                    mentions.push({ name, col });
+                };
+                keys.forEach((k, idx) => {
+                    const col = sxPoleColor(topicId, k);
+                    if (!col) return;
+                    add(shape.labels && shape.labels[idx], col);
+                    if ("function" == typeof sxPoleLine) {
+                        const line = sxPoleLine(topicId, k);
+                        if (line) {
+                            const parts = line.split(" — ");
+                            add(parts[0], col);
+                            // "Give — run it": the verb after the dash is
+                            // the label the question actually uses.
+                            if (parts.length > 1 && /^(give|receive)$/i.test(parts[0].trim())) add(parts.slice(1).join(" — "), col);
+                        }
+                    }
+                });
+                if (!mentions.length) return;
+                mentions.sort((a, b) => b.name.length - a.name.length);
+                const text = def.textContent;
+                const lower = text.toLowerCase();
+                const wordChar = (ch) => /[\p{L}\p{N}]/u.test(ch || "");
+                const findHit = (from) => {
+                    let hit = null, hitAt = -1;
+                    mentions.forEach((m) => {
+                        const needle = m.name.toLowerCase();
+                        let at = lower.indexOf(needle, from);
+                        while (at !== -1 && (wordChar(text[at - 1]) || wordChar(text[at + needle.length]))) at = lower.indexOf(needle, at + 1);
+                        if (at !== -1 && (hitAt === -1 || at < hitAt || (at === hitAt && m.name.length > hit.name.length))) { hit = m; hitAt = at; }
+                    });
+                    return hit ? { hit, hitAt } : null;
+                };
+                if (!findHit(0)) return;
+                const frag = document.createDocumentFragment();
+                let pos = 0;
+                while (pos < text.length) {
+                    const found = findHit(pos);
+                    if (!found) { frag.appendChild(document.createTextNode(text.slice(pos))); break; }
+                    if (found.hitAt > pos) frag.appendChild(document.createTextNode(text.slice(pos, found.hitAt)));
+                    const span = document.createElement("span");
+                    span.style.color = found.hit.col;
+                    span.style.fontWeight = "600";
+                    span.textContent = text.slice(found.hitAt, found.hitAt + found.hit.name.length);
+                    frag.appendChild(span);
+                    pos = found.hitAt + found.hit.name.length;
+                }
+                def.textContent = "";
+                def.appendChild(frag);
+            } catch (err) { window.SX.sxErrLog("pole-mentions", err); }
+        }
+        window.SX.sxColorPoleMentionsIn = sxColorPoleMentionsIn;
+        // Pole hovertip reasons, concise (Jason 2026-12-13, superseding
+        // the same-day multi-select hovertip: too complicated, too much
+        // reading, poor real estate). The hovertip is plain text only —
+        // pole label + brief (set by the caller) plus at most the top
+        // three recorded reasons in small type. Nothing to click here:
+        // a person's own reasons are matched in LLM conversation, ride
+        // the receipt to On Deck for confirm, and are listed on the
+        // topic placard ("Your reasons").
+        function sxPoleReasonsFor(topicId, poleKey) {
+            try {
+                const fn = (window.SX && window.SX.SX_RESEARCH_FOR_TOPIC) || window.__SX_RESEARCH_FOR_TOPIC;
+                const research = fn ? fn(topicId) : null;
+                if (!research || typeof research !== "object") return [];
+                const entry = research[poleKey] || research.self || null;
+                const list = entry && Array.isArray(entry.reasonList) ? entry.reasonList : [];
+                const out = list.filter(r => r && r.id && r.text);
+                // Some topics (all Quest/Dance give-receive) carry ONE
+                // topic-level list under research.self, shown under both
+                // poles. Label it honestly as topic reasons.
+                out.topicLevel = !research[poleKey] && Boolean(research.self) && poleKey !== "self";
+                return out;
+            } catch (_) { return []; }
+        }
+        function sxRenderPoleReasonsBrief(defEl, anchor, opts) {
+            const topicId = (opts && opts.topicId) || anchor?.dataset?.tooltipTopicId || null;
+            const poleKey = (opts && opts.poleKey) || anchor?.dataset?.tooltipPoleKey || null;
+            if (!topicId || !poleKey) return;
+            const reasons = sxPoleReasonsFor(topicId, poleKey).slice(0, 3);
+            if (!reasons.length) return;
+            const wrap = document.createElement("div");
+            wrap.className = "ui-tooltip-reasons-brief";
+            const head = document.createElement("div");
+            head.className = "ui-tooltip-reasons-brief-head";
+            head.textContent = reasons.topicLevel ? "Reasons people give:" : "Often held because:";
+            wrap.appendChild(head);
+            reasons.forEach(r => {
+                const line = document.createElement("div");
+                line.className = "ui-tooltip-reasons-brief-line";
+                const text = String(r.text).replace(/\s+/g, " ").trim();
+                line.textContent = "· " + (text.length > 110 ? text.slice(0, 107) + "…" : text);
+                wrap.appendChild(line);
+            });
+            defEl.appendChild(wrap);
+            defEl.hidden = false;
+        }
+
         const Fs = (() => {
             const n = e.byId("uiTooltip"), i = e.byId("uiTooltipName"), a = e.byId("uiTooltipDefinition"), r = e.byId("uiTooltipValue");
             let o = null, s = null, l = 0;
@@ -624,7 +780,8 @@
                 n.parentNode !== document.body && document.body.appendChild(n);
             }
             function sxPlaceUiTooltip(e = s, t = o) {
-                s = e, t && t.isConnected && !n.hidden && function(e, t, n) {
+                s = e;
+                t && t.isConnected && !n.hidden && function(e, t, n) {
                     if (!e || e.hidden) return;
                     const i = e.getBoundingClientRect(), a = 12, r = Math.max(8, innerWidth - i.width - 8), o = Math.max(8, innerHeight - i.height - 8);
                     let s, l;
@@ -651,7 +808,7 @@
                             const t = e?.dataset?.tooltipName;
                             if (t) return t;
                             const n = e?.getAttribute?.("aria-label") || "";
-                            return n ? n.replace(/\.(?:\s|$)[\s\S]*$/, "").replace(/\s+(?:concept line|topic symbol|branch symbol)$/i, "").trim() : String(e?.textContent || "").replace(/\s+/g, " ").trim().slice(0, 90) || "Details";
+                            return n ? n.replace(/\.(?:\s|$)[\s\S]*$/, "").replace(/\s+(?:concept line|topic symbol|branch symbol)$/i, "").trim() : String(e?.querySelector?.("h1,h2,h3,h4")?.textContent || Array.from(e?.childNodes || []).filter(n => 3 === n.nodeType).map(n => n.textContent).join(" ") || e?.textContent || "").replace(/\s+/g, " ").trim().slice(0, 90) || "Details";
                         }(e), r = i.definition ?? n.tooltipDefinition ?? n.uiTooltip ?? "", o = i.value ?? n.tooltipValue ?? "";
                         return {
                             name: String(a || "Details"),
@@ -662,8 +819,8 @@
                     }(e, u);
                     if (!p.name && !p.definition && !p.value) return void sxHideUiTooltip();
                     t.clear(l), o && o !== e && o.isConnected && "uiTooltip" === o.getAttribute("aria-describedby") && o.removeAttribute("aria-describedby"),
-                    o = e, s = u.point ?? null, n.classList.toggle("ui-tooltip--panel", Boolean(e.closest && e.closest(".layout-editor"))), i.textContent = p.name, i.style.color = p.nameColor || "", a.textContent = p.definition,
-                    a.hidden = !p.definition, r.textContent = p.value;
+                    o = e, s = u.point ?? null, n.classList.toggle("ui-tooltip--panel", Boolean(e.closest && e.closest(".layout-editor"))), i.textContent = p.name, i.style.color = p.nameColor || "", a.textContent = p.definition, sxColorPoleMentionsIn(a, u.topicId || e.dataset?.tooltipTopicId || e.closest?.("[data-outline-id]")?.dataset.outlineId || e.closest?.("[data-layout-key]")?.dataset.layoutKey || null),
+                    a.hidden = !p.definition, r.textContent = p.value, sxRenderPoleReasonsBrief(a, e, u);
                     const h = (e.closest ? e.closest("dialog") : null) || document.body;
                     n.parentNode !== h && h.appendChild(n), n.hidden = !1, e.setAttribute("aria-describedby", "uiTooltip"),
                     sxPlaceUiTooltip(s, e), u.autoHide && (l = t.setTimeout(() => {
@@ -671,6 +828,7 @@
                     }, Number(u.duration) || 3200));
                 },
                 hide: sxHideUiTooltip,
+                hideSoon: sxHideUiTooltip,
                 position: sxPlaceUiTooltip,
                 visibleFor: function(e) {
                     return !n.hidden && o === e;
@@ -693,7 +851,7 @@
            has no DOM node per pole, so the paint module calls this with
            the canvas as anchor, the pole's full label as name, and its
            "Label — text" line as the definition. */
-        window.__SX_TIP_SHOW = function (anchorEl, name, text, clientX, clientY, nameColor) {
+        window.SX.SX_TIP_SHOW = function (anchorEl, name, text, clientX, clientY, nameColor, topicId, poleKey) {
             if (!anchorEl) return;
             let tipName = name || "Details";
             let tipDef = text || "";
@@ -711,15 +869,17 @@
                 definition: tipDef,
                 value: "",
                 nameColor: nameColor || "",
+                topicId: topicId || null,
+                poleKey: poleKey || null,
                 point: (Number.isFinite(clientX) && Number.isFinite(clientY)) ? { x: clientX, y: clientY, pointerType: "mouse" } : null
             });
         };
-        window.__SX_TIP_HIDE = function () { Fs.hide(); };
+        window.SX.SX_TIP_HIDE = function () { Fs.hide(); };
         const Bs = window.matchMedia ? window.matchMedia("(hover: hover)") : {
             matches: !0
         };
         function sxHideOutlineTooltip() {
-            Ns && Fs.visibleFor(Ns) && Fs.hide(), Ns = null, _s = null;
+            Ns && Fs.visibleFor(Ns) && Fs.hideSoon(), Ns = null, _s = null;
         }
         function sxShowOutlineTooltip(e, t, n = null) {
             if (!e || !t) return void sxHideOutlineTooltip();
@@ -748,46 +908,9 @@
            so this post-pass wraps the name occurrences in spans after
            the show. */
         function sxColorAboutPoleMentions(e) {
-            try {
-                if (!e || !Fs.visibleFor(e)) return;
-                const row = getOutlineRow(e), topicId = row?.dataset.outlineId;
-                if (!topicId || "function" != typeof sxWidgetConfig || "function" != typeof sxPoleLine || "function" != typeof sxPoleColor) return;
-                const shape = sxWidgetConfig(topicId);
-                const keys = shape?.poleKeys || shape?.keys || [];
-                if (!keys.length) return;
-                const mentions = [];
-                keys.forEach((k) => {
-                    const line = sxPoleLine(topicId, k);
-                    const name = line ? line.split(" — ")[0].trim() : "";
-                    const col = sxPoleColor(topicId, k);
-                    if (name && col && name.length >= 3) mentions.push({ name, col });
-                });
-                if (!mentions.length) return;
-                mentions.sort((a, b) => b.name.length - a.name.length);
-                const def = document.getElementById("uiTooltipDefinition");
-                if (!def || !def.textContent) return;
-                const text = def.textContent;
-                if (!mentions.some((m) => text.includes(m.name))) return;
-                const frag = document.createDocumentFragment();
-                let rest = text;
-                while (rest) {
-                    let hit = null, hitAt = -1;
-                    mentions.forEach((m) => {
-                        const at = rest.indexOf(m.name);
-                        if (at !== -1 && (hitAt === -1 || at < hitAt || (at === hitAt && m.name.length > hit.name.length))) { hit = m; hitAt = at; }
-                    });
-                    if (!hit) { frag.appendChild(document.createTextNode(rest)); break; }
-                    if (hitAt > 0) frag.appendChild(document.createTextNode(rest.slice(0, hitAt)));
-                    const span = document.createElement("span");
-                    span.style.color = hit.col;
-                    span.style.fontWeight = "600";
-                    span.textContent = hit.name;
-                    frag.appendChild(span);
-                    rest = rest.slice(hitAt + hit.name.length);
-                }
-                def.textContent = "";
-                def.appendChild(frag);
-            } catch (err) { __sxErrLog("about-pole-mentions", err); }
+            if (!e || !Fs.visibleFor(e)) return;
+            const row = getOutlineRow(e);
+            sxColorPoleMentionsIn(document.getElementById("uiTooltipDefinition"), row?.dataset.outlineId);
         }
         function sxOutlineTooltipHost(e) {
             return e instanceof Element ? __sxClosestAction(e, "outlineTooltipSource") : null;

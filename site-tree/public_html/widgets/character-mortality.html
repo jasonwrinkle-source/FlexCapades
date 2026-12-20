@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Character Mortality — FlexCapades placard widget</title>
+<link rel="stylesheet" href="placard-widget.css">
+</head>
+<body style="margin:0;background:#0c1418;display:flex;justify-content:center;padding:16px">
+<div id="pwStage" style="width:min(760px,100%);display:flex;justify-content:center"></div>
+<script src="placard-widget.js"></script>
+<script>
+/* Character Mortality serve-up: a thin mount of the canonical
+   widget library (single source, owner order 2026-12-15) — no
+   inline fork. Quest xqu0076, seeded as before; the hatch widget
+   bridge still receives {advocacy, receptivity, advIntensity,
+   recIntensity} on every change. */
+(function () {
+var bridge = (window.hatchWidget && window.hatchWidget.getState) ? window.hatchWidget : null;
+var seed = bridge ? bridge.getState({advocacy:-60,receptivity:5,advIntensity:-60,recIntensity:5})
+                  : {advocacy:-60,receptivity:5,advIntensity:-60,recIntensity:5};
+function mount(s) {
+  window.SXPlacardWidget.mount(document.getElementById("pwStage"), {
+    skin: "questcapades", topicId: "xqu0076",
+    adv: s.advocacy, rec: s.receptivity,
+    advApp: s.advIntensity, recApp: s.recIntensity,
+    onChange: function (raw, detail) {
+      if (bridge && bridge.setState && detail) {
+        bridge.setState({advocacy:detail.adv, receptivity:detail.rec,
+                         advIntensity:detail.advApp, recIntensity:detail.recApp});
+      }
+    },
+    onReady: function (topic) { document.title = topic.name + " — FlexCapades placard widget"; }
+  });
+}
+mount(seed);
+window.addEventListener("hatch-widget-state", function (e) {
+  if (e.detail && e.detail.state) mount(Object.assign({}, seed, e.detail.state));
+});
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,370 @@
+/* Canonical FlexCapades placard widget styles — single source
+   (owner order 2026-12-15): library pages load this file; the app
+   consumes these exact bytes inlined into app.css by
+   packaging-scripts/build-css.py. Do not fork. */
+.pw{--paper:#151816;--paper-2:#1e221f;--ink:#eff2ec;--muted:#c5cbc5;--panel:#202521;--line:#3b423d;--line-strong:#646d66;--red:#e06f6a;--red-deep:#bd4f51;--green:#63c796;--green-deep:#3da874;--curious:#d7bd55;--focus:#63c2c8;box-sizing:border-box;position:relative;display:grid;gap:8px;width:100%;padding:14px;background:var(--paper);color:var(--ink);border:1px solid color-mix(in srgb,var(--ink) 22%,transparent);border-radius:12px;box-shadow:0 18px 50px #0000006b;font-family:"Source Sans 3",sans-serif;font-size:16px}
+.pw *{box-sizing:border-box}
+.pw button{display:flex;align-items:center;justify-content:center;gap:6px;min-height:40px;padding:8px 11px;border:0;border-radius:7px;background:color-mix(in srgb,var(--ink) 10%,transparent);color:var(--ink);font-family:inherit;font-weight:750;cursor:pointer}
+.pw button:hover,.pw button:focus-visible{outline:2px solid var(--focus);outline-offset:-2px}
+.pw-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.pw-heading{display:flex;align-items:flex-start;flex-wrap:wrap;gap:10px;min-width:0;flex:1}
+.pw-toggle{display:grid;grid-template-rows:repeat(4,24px);gap:1px;flex:0 0 116px;width:116px;padding:3px;border:1px solid color-mix(in srgb,var(--ink) 22%,transparent);border-radius:8px;background:color-mix(in srgb,var(--ink) 7%,transparent)}
+.pw-toggle button{justify-content:flex-start;min-height:24px;padding:1px 5px;border-radius:5px;background:transparent;font-size:10px;line-height:1;white-space:nowrap}
+.pw-toggle button b{width:15px;text-align:center;font-size:15px;line-height:1}
+.pw-toggle button[aria-checked=true]{background:color-mix(in srgb,var(--ink) 23%,transparent);box-shadow:inset 0 0 0 1px currentColor}
+.pw-toggle button[data-mark=favorite] b{color:var(--curious)}
+.pw-toggle button[data-mark=neutral] b{color:color-mix(in srgb,var(--ink) 66%,transparent);font-size:11px}
+.pw-toggle button[data-mark=notinterested] b{color:color-mix(in srgb,var(--ink) 58%,transparent);font-size:16px}
+.pw-toggle button[data-mark=limit] b{color:var(--red);font-size:17px}
+.pw-flags{display:grid;gap:3px;min-width:154px}
+.pw-flags button{justify-content:flex-start;min-height:32px;padding:5px 8px;border:1px solid color-mix(in srgb,var(--ink) 20%,transparent);background:transparent;font-size:11px;line-height:1.15;text-align:left}
+.pw-flags button b{width:20px;flex:0 0 20px;text-align:center;font-size:17px;line-height:1}
+.pw-flags button[data-flag=fantasy] b{color:var(--focus)}
+.pw-flags button[data-flag=tried] b{color:var(--muted)}
+.pw-flags button[data-flag=tried][aria-pressed=true] b{color:var(--green)}
+.pw-flags button[aria-pressed=true]{background:color-mix(in srgb,var(--ink) 23%,transparent);box-shadow:inset 0 0 0 1px currentColor}
+.pw-title{display:flex;align-items:center;flex-wrap:wrap;gap:.32em;min-width:0;font-family:"Barlow Condensed",sans-serif;font-size:24px;line-height:1.05;color:var(--ink);margin-top:39px}
+.pw-title-icon{flex:0 0 1.25em;width:1.25em;height:1.25em;overflow:visible;filter:drop-shadow(0 1px 2px rgba(0,0,0,.48))}
+.pw-title-icon .icon-disc{fill:#151917;stroke:color-mix(in srgb,#78817e 62%,#fff);stroke-width:3}
+.pw-title-icon .icon-ring-outline{fill:none;stroke:#78817e}
+.pw-title-icon .icon-glyph{fill:none;stroke:#fff;stroke-width:4.4;stroke-linecap:round;stroke-linejoin:round}
+.pw-close{flex:0 0 30px;width:30px;height:30px;min-height:30px;padding:0;border-radius:50%;font-size:18px}
+.pw-dim-hint{margin:0;font-size:12px;color:color-mix(in srgb,var(--ink) 75%,transparent)}
+.pw-hanky{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:650;letter-spacing:.02em;color:var(--ink);height:18px}
+.pw-hanky-swatch{flex:0 0 18px;width:18px;height:18px;border-radius:4px;border:1px solid color-mix(in srgb,var(--ink) 45%,transparent)}
+.pw-poles{display:flex;justify-content:space-between;align-items:flex-end;position:relative;width:100%;font-size:12px;line-height:1.3;padding:0 38px}
+.pw-pole{cursor:help;transition:opacity .15s ease}
+.pw-pole:hover,.pw-pole:focus-visible{text-decoration:underline;opacity:1;outline:none}
+.pw-pole-left{text-align:left;max-width:32%;color:#f87171;font-weight:600}
+.pw-pole-center{position:absolute;left:50%;transform:translateX(-50%);text-align:center;max-width:36%;color:#fbbf24;font-weight:600}
+.pw-pole-right{text-align:right;max-width:32%;margin-left:auto;color:#4ade80;font-weight:600}
+.pw-xs{padding:2px 0 4px;position:relative;--track-inset:38px;--dir-color:#d7bd55}
+.pw-xs.dragging{z-index:40}
+.pw-xs+.pw-xs{border-top:1px dashed var(--line);margin-top:2px;padding-top:4px}
+.pw-xs-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.pw-xs-name{font-weight:700;letter-spacing:.01em;display:inline-flex;align-items:center;gap:8px;color:var(--ink)}
+.pw-xs-dot{width:10px;height:10px;border-radius:50%;background:var(--dir-color);flex:none}
+.pw-xs[data-dir=receptivity] .pw-xs-dot{background:transparent;border:3px solid var(--dir-color);width:12px;height:12px}
+.pw-xs-vals{font-variant-numeric:tabular-nums;color:color-mix(in srgb,var(--ink) 58%,transparent);font-size:.92rem;text-align:right}
+.pw-xs-vals b{color:var(--ink);font-weight:700}
+.pw-xs-vals .neg{color:var(--red)}
+.pw-xs-stage{position:relative;height:44px;overflow:visible;touch-action:pan-y;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.pw-xs-track{position:absolute;left:var(--track-inset);right:var(--track-inset);top:50%;height:8px;transform:translateY(-50%);z-index:3;background:color-mix(in srgb,var(--ink) 28%,transparent);border-radius:999px;touch-action:none;cursor:pointer;overflow:visible}
+.pw-xs-track::before,.pw-xs-track::after{content:"";position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--muted);opacity:.55;border-radius:2px;z-index:4;pointer-events:none}
+.pw-xs-track::before{left:0}
+.pw-xs-track::after{right:0}
+.pw-xs-mid{position:absolute;left:50%;top:-5px;bottom:-5px;width:1px;background:var(--muted);opacity:.35}
+.pw-xs-puck{position:absolute;top:50%;width:34px;height:34px;border-radius:50%;transform:translate(-50%,calc(-50% + var(--puck-dy,0px)));background:var(--dir-color);border:2px solid var(--ink);box-shadow:0 1px 4px rgba(0,0,0,.45);cursor:grab;touch-action:none;z-index:42;display:grid;place-items:center;outline-offset:3px}
+.pw-xs[data-dir=receptivity] .pw-xs-puck{background:transparent;border:7px solid var(--dir-color);box-shadow:none;filter:drop-shadow(0 1px 2px rgba(0,0,0,.45))}
+.pw-xs-puck:active{cursor:grabbing}
+.pw-xs-puck:focus-visible{outline:2px solid var(--focus)}
+.pw-xs-scale{position:absolute;left:var(--track-inset);right:var(--track-inset);top:calc(50% + 14px);display:flex;justify-content:space-between;align-items:baseline;gap:12px;color:var(--muted);font-size:.68rem;line-height:1.15;pointer-events:none}
+.pw-xs-arm{position:absolute;top:50%;width:78px;height:192px;z-index:2;opacity:0;transform:translate(-50%,-50%) scaleY(.28);transform-origin:center;transition:opacity .16s ease,transform .2s ease;pointer-events:none;background:var(--paper-2);border:1px solid var(--line);border-radius:12px;box-shadow:0 14px 34px rgba(0,0,0,.32),0 2px 8px rgba(0,0,0,.18)}
+.pw-xs.dragging .pw-xs-arm,.pw-xs.arm-open .pw-xs-arm{opacity:1;transform:translate(-50%,-50%) scaleY(1)}
+.pw-xs-arm .rail{position:absolute;left:50%;margin-left:-3px;top:16px;bottom:16px;width:6px;background:linear-gradient(180deg,var(--green-deep),var(--curious),var(--red-deep));border-radius:3px}
+.pw-xs-tick{position:absolute;left:calc(50% - 6px);width:12px;height:1px;background:var(--muted);opacity:.6}
+.pw-xs-tick span{position:absolute;left:15px;top:-8px;font-size:.65rem;color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums}
+.pw-xs-tick.zero{left:calc(50% - 9px);width:18px;background:var(--ink);opacity:.8}
+.pw-xs-bubble{position:absolute;transform:translate(26px,-50%);background:var(--paper);color:var(--ink);border:1px solid var(--line-strong);font-size:.78rem;font-weight:700;font-variant-numeric:tabular-nums;padding:2px 8px;border-radius:999px;white-space:nowrap;z-index:6;box-shadow:0 4px 12px rgba(0,0,0,.25);opacity:0;pointer-events:none;transition:opacity .15s ease}
+.pw-xs.dragging .pw-xs-bubble,.pw-xs.arm-open .pw-xs-bubble{opacity:1}
+.pw-xs-bubble small{font-weight:400;opacity:.75}
+.pw-xs-arm-labels{position:absolute;inset:0;pointer-events:none}
+.pw-xs-arm-labels .up,.pw-xs-arm-labels .down{position:absolute;left:6px;font-size:.58rem;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
+.pw-xs-arm-labels .up{top:4px;color:var(--green-deep)}
+.pw-xs-arm-labels .down{bottom:4px;color:var(--red-deep)}
+.pw-xs:not(.dragging) .pw-xs-puck{transition:transform .2s ease}
+.pw-xs.dragging .pw-xs-track{z-index:5}
+.pw-note-field{display:grid;gap:5px}
+.pw-note-field span{font-size:12px;font-weight:800;color:color-mix(in srgb,var(--ink) 72%,transparent)}
+.pw-note-field textarea{width:100%;min-height:78px;resize:vertical;padding:9px 10px;border:1px solid color-mix(in srgb,var(--ink) 24%,transparent);border-radius:7px;background:color-mix(in srgb,var(--ink) 8%,transparent);color:var(--ink);font:500 14px/1.35 "Source Sans 3",sans-serif}
+.pw-note-share{display:flex;gap:8px;align-items:flex-start;font-size:12px;font-weight:600;color:color-mix(in srgb,var(--ink) 72%,transparent)}
+.pw-note-share input{margin-top:2px;accent-color:var(--focus)}
+.pw-note-share small{display:block;font-weight:500;color:color-mix(in srgb,var(--ink) 55%,transparent);line-height:1.35}
+.pw-description{margin:0;color:color-mix(in srgb,var(--ink) 78%,transparent);font-size:14px;line-height:1.45;white-space:pre-line}
+.pw-popularity{padding:9px 10px;border-radius:7px;background:color-mix(in srgb,var(--ink) 9%,transparent)}
+.pw-popularity strong{font-size:12px;line-height:1.35;color:var(--ink)}
+.pw-meta{position:relative;justify-self:start}
+.pw button.pw-meta-trigger{min-height:30px;padding:4px 8px;font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:color-mix(in srgb,var(--ink) 66%,transparent)}
+.pw-meta-trigger:after{content:"\25be";font-size:10px}
+.pw-receipt{white-space:pre-wrap;background:var(--paper-2);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:10px;font-size:12px;margin:0}
+.pw-tip{position:absolute;z-index:50;display:none;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"name close" "definition definition" "reasons reasons";gap:3px 12px;width:max-content;max-width:min(340px,calc(100% - 24px));padding:9px 11px;border:1px solid var(--line-strong);border-radius:8px;background:var(--paper-2);color:var(--ink);box-shadow:0 8px 22px #0000006b;font-size:12px;line-height:1.3;pointer-events:none;font-family:"Source Sans 3",sans-serif}
+.pw-tip-name{grid-area:name;min-width:0;font-weight:800}
+.pw-tip-def{grid-area:definition;color:var(--muted);font-weight:550;white-space:pre-line}
+
+.pw-pole{flex:1;text-align:center}.pw-pole:first-child{text-align:left}.pw-pole:last-child{text-align:right}
+.pw-error{color:#e8f4f2;font-family:system-ui,sans-serif;max-width:560px;line-height:1.5}
+
+/* Declared-shape widgets (2026-12-12): triangle / radar / compass
+   stage, per-pole sliders, explicit notice. */
+.pw-shape{display:grid;gap:10px}
+.pw-shape[hidden]{display:none}
+.pw-shape-notice{margin:0;padding:14px;border:1px dashed var(--line-strong);border-radius:10px;color:color-mix(in srgb,var(--ink) 82%,transparent);line-height:1.5}
+.pw-stage{position:relative;width:min(540px,100%);margin:0 auto;touch-action:pan-y;-webkit-user-select:none;user-select:none}
+.pw-shape-hit{position:absolute;inset:0;z-index:1;touch-action:none;cursor:crosshair}
+.pw-stage canvas{display:block;width:100%;height:auto;touch-action:pan-y}
+.pw-corner{position:absolute;font-size:13px;font-weight:700;line-height:1.15;max-width:34%;cursor:help;z-index:2}
+.pw-corner:hover,.pw-corner:focus-visible{text-decoration:underline;outline:none}
+.pw button.pw-puck{position:absolute;width:30px;height:30px;min-height:30px;padding:0;border-radius:50%;transform:translate(-50%,-50%);cursor:grab;touch-action:none;z-index:3}
+.pw button.pw-puck-adv{background:#fff;border:2px solid #0f172a;box-shadow:0 0 0 6px rgba(255,255,255,.4),0 1px 4px rgba(0,0,0,.45)}
+.pw button.pw-puck-rec{background:transparent;border:4px solid #38bdf8;box-shadow:0 0 0 5px rgba(56,189,248,.22)}
+.pw button.pw-puck-unrated{border-style:dashed;opacity:.65;box-shadow:none}
+.pw button.pw-puck-off{outline:3px solid var(--red);outline-offset:2px}
+.pw-puck:active{cursor:grabbing}
+.pw-puck:focus-visible{outline:2px solid var(--focus);outline-offset:3px}
+.pw-shape-mode{display:flex;gap:8px;justify-content:center}
+.pw-shape-mode button[aria-checked=true]{background:color-mix(in srgb,var(--ink) 23%,transparent);box-shadow:inset 0 0 0 1px currentColor}
+.pw-shape-readout{display:flex;flex-wrap:wrap;gap:6px 18px;justify-content:center;font-size:13px;color:color-mix(in srgb,var(--ink) 75%,transparent)}
+.pw-intensity{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:650;color:color-mix(in srgb,var(--ink) 78%,transparent)}
+.pw-intensity span:first-child{flex:0 0 150px}
+.pw-intensity input{flex:1;accent-color:var(--focus)}
+.pw-intensity-val{flex:0 0 52px;text-align:right;font-variant-numeric:tabular-nums}
+.pw-shape-group{display:grid;gap:6px}
+.pw-shape-group-name{font-weight:700}
+.pw-pole-slider{display:flex;align-items:center;gap:10px;font-size:13px}
+.pw-pole-slider-name{flex:0 0 180px;font-weight:650;cursor:help}
+.pw-pole-slider input{flex:1;accent-color:var(--pole-color,#63c2c8)}
+.pw-pole-slider-val{flex:0 0 40px;text-align:right;font-variant-numeric:tabular-nums}
+@media (max-width:560px){.pw-pole-slider-name{flex-basis:110px}.pw-intensity span:first-child{flex-basis:110px}}
+
+.pw-poles[hidden],.pw-xs[hidden]{display:none}
+/* Settled form (owner order 2026-12-12): dark background with the
+   pole colours kept (above), compact full-width line, question
+   and poles in hovertips, numbers row and receipt block hidden
+   from the user — the receipt is collected with the Copy receipt
+   button, never shown. */
+.pw-title{cursor:help}
+.pw-xs-vals,.pw-pole-slider-val,.pw-intensity-val{display:none} /* numbers not reported on widgets (owner 2026-12-12) */
+.pw-description{display:none}
+.pw-receipt{display:none}
+.pw-sliders{display:grid;gap:2px}
+.pw-receipt-row{display:flex;align-items:center;gap:10px}
+.pw button.pw-copy-receipt{min-height:32px;padding:5px 12px;font-size:13px}
+.pw-copy-status{font-size:12px;color:var(--muted)}
+/* Cross questions except give/receive (line, pair, single):
+   two pucks on ONE line —
+   advocacy filled disc, receptivity ring — each retaining its
+   cross-slider appetite arm centred on its puck. The two slider
+   stages overlay exactly; tracks take no pointer events (the
+   pucks are the handles, so the lower puck is never blocked by
+   the upper track), and the dragging puck rides on top. */
+.pw-one-line .pw-sliders{position:relative;height:44px}
+.pw-one-line .pw-xs{position:absolute;inset:0;padding:0}
+.pw-one-line .pw-xs+.pw-xs{border-top:0;margin-top:0;padding-top:0}
+.pw-one-line .pw-xs-head{display:none}
+.pw-one-line .pw-xs-stage{height:44px}
+.pw-one-line .pw-xs-track{pointer-events:none}
+.pw-one-line .pw-xs-puck{pointer-events:auto}
+/* Both containers need a z-index: the puck's own z-index:42 would
+   otherwise escape the advocacy container (z auto, no stacking
+   context) and sit above the receptivity container's z-index:2,
+   making the coincident ring ungrabbable (2026-12-16 probe). */
+.pw-one-line .pw-xs[data-dir=advocacy]{z-index:1}
+.pw-one-line .pw-xs[data-dir=receptivity]{z-index:2}
+.pw-one-line .pw-xs.dragging,.pw-one-line .pw-xs.arm-open{z-index:40}
+.pw-pole-less{color:var(--muted);font-weight:600}
+
+/* Embed mode (host page owns the flow, e.g. the Indaba intro):
+   the widget is the rating form only — no marks, note, description
+   paragraph, close button or receipt row. Title, question hovertip,
+   pole labels/hovertips, hint and sliders stay. */
+.pw-embed .pw-toggle,
+.pw-embed .pw-flags,
+.pw-embed .pw-close,
+.pw-embed .pw-note-field,
+.pw-embed .pw-note-share,
+.pw-embed .pw-description,
+.pw-embed .pw-receipt-row { display: none !important; }
+
+/* Desktop hover reasons window (Jason, 2026-12-19): LARGE and
+   fully on-screen — fixed, viewport-clamped, near-full height,
+   sized to contain a pole's reasons at readable size; the list
+   scrolls internally only on genuine overflow. The old 440px
+   absolute tooltip with a 240px scroll region sat half off
+   screen for edge/top poles and was too small for the reasons.
+   Legend/definition text is NOT in this window body: it lives
+   in the hover tip over the pole-name heading. */
+.pw .pw-tip--reasons{position:fixed;left:50%;top:12px;transform:translateX(-50%);z-index:999;pointer-events:auto;width:min(760px,calc(100vw - 24px));max-width:min(760px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:hidden;grid-template-areas:"name close" "reasons reasons";grid-template-rows:auto minmax(0,1fr);gap:2px 12px;font-size:14.5px;line-height:1.45;padding:12px 14px;border-radius:14px}
+.pw .pw-tip--reasons .pw-tip-name{font-size:18px;line-height:1.15}
+.pw .pw-tip--reasons .pw-tip-def{display:none}
+.pw .pw-tip--reasons .pw-tip-reasons-slot{display:grid;min-height:0;min-width:0}
+.pw .pw-tip--reasons .pw-tip-reasons{display:grid;grid-template-rows:auto auto minmax(0,1fr);min-height:0;height:100%;margin-top:2px;padding-top:4px}
+.pw .pw-tip--reasons .pw-tip-reasons-head{font-size:13px;margin-bottom:4px}
+.pw .pw-tip--reasons .pw-tip-reasons-head{grid-row:1}
+.pw .pw-tip--reasons .pw-tip-flanks{grid-row:2}
+.pw .pw-tip--reasons .pw-tip-reasons-list{grid-row:3;max-height:none;min-height:0;overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;gap:6px;align-content:start}
+.pw .pw-tip--reasons button.pw-tip-reason{font-size:14.5px;line-height:1.45;padding:10px 12px;min-height:50px}
+.pw .pw-tip--reasons .pw-tip-reason-meta{font-size:12.5px}
+.pw .pw-tip--reasons .pw-tip-close{width:40px;height:40px;min-height:40px;font-size:20px}
+.pw-tip-reasons{margin-top:7px;border-top:1px solid var(--line-strong);padding-top:6px}
+.pw-tip-reasons-head{font-weight:800;font-size:11px;margin-bottom:5px;color:var(--ink)}
+.pw-tip-reasons-list{display:grid;gap:4px;overflow-y:auto;scrollbar-width:thin}
+.pw-tip-reason{display:block;width:100%;text-align:left;padding:5px 8px;border:1px solid var(--line-strong);border-radius:6px;background:transparent;color:var(--ink);font:inherit;font-size:12px;line-height:1.35;cursor:default}
+.pw-tip-reason.selected{background:var(--focus,#d7bd55);color:#10131a;font-weight:650}
+.pw-tip-close{grid-area:close;justify-self:end;width:28px;height:28px;min-height:28px;padding:0;border-radius:50%;font-size:16px;line-height:1}
+.pw-tip-reasons-slot{grid-area:reasons;min-width:0}
+.pw-tip-reasons-slot:empty{display:none}
+.pw-tip-flanks{display:flex;gap:6px;margin:0 0 8px}
+.pw button.pw-tip-flank{flex:1;min-height:44px;padding:8px 10px;font-size:14px;font-weight:700;border:1px solid var(--line-strong);border-radius:8px;background:transparent;color:var(--ink);cursor:pointer}
+.pw button.pw-tip-flank[aria-pressed=true]{background:color-mix(in srgb,var(--ink) 23%,transparent);box-shadow:inset 0 0 0 1px currentColor}
+.pw-tip-reasons-flank{font-weight:800;font-size:11px;margin-bottom:5px}
+.pw-tip-reasons-legend{font-size:11px;color:var(--muted);margin-bottom:6px;line-height:1.35}
+.pw button.pw-tip-reason{display:grid;grid-template-columns:20px minmax(0,1fr);gap:2px 6px;align-items:start;justify-content:start;width:100%;min-height:44px;text-align:left;padding:8px 9px;border:1px solid var(--line-strong);border-radius:6px;background:transparent;color:var(--ink);font:inherit;font-size:12px;line-height:1.35;cursor:pointer;font-weight:550}
+.pw-tip-reason-mark{grid-row:1/3;text-align:center;font-size:14px;line-height:1.2}
+.pw-tip-reason-meta{grid-column:2;font-size:11px;color:var(--muted);font-weight:600}
+.pw button.pw-tip-reason.is-highlighted-prompted{background:color-mix(in srgb,var(--curious) 16%,transparent);border-color:var(--curious)}
+.pw button.pw-tip-reason.is-highlighted-discussed{background:color-mix(in srgb,var(--curious) 34%,transparent);border-color:var(--curious)}
+.pw button.pw-tip-reason.is-current{box-shadow:inset 0 0 0 1px var(--curious)}
+.pw button.pw-tip-reason.is-earlier{opacity:.88}
+.pw button.pw-tip-reason.is-selected{border-color:var(--focus);box-shadow:inset 0 0 0 2px var(--focus)}
+.pw button.pw-tip-reason.is-selected .pw-tip-reason-mark{color:var(--focus);font-weight:900}
+.pw button.pw-tip-reason.is-flash{animation:pw-tip-reason-flash 1.2s ease-in-out 2}
+@keyframes pw-tip-reason-flash{0%,100%{filter:brightness(1)}50%{filter:brightness(1.65)}}
+.pw-pole[data-tip-pole],.pw-corner[data-tip-pole],.pw-pole-slider-name[data-tip-pole]{cursor:pointer}
+
+
+/* Disabled (host console / no recording profile, Jason
+   2026-12-19): only puck + intensity bar (+ sliders) grayed and
+   dead; poles, pulse and reasons overlay stay fully live. */
+.pw-disabled .pw-puck,.pw-disabled .pw-unipolar,.pw-disabled .pw-sliders,.pw-disabled .pw-intensity{opacity:.45;filter:grayscale(1)}
+.pw-disabled .pw-shape-hit,.pw-disabled .pw-unipolar-track,.pw-disabled .pw-xs-stage,.pw-disabled .pw-puck{pointer-events:none}
+
+/* Compact row embed (Hot List / hypermap popup): host row already
+   names the topic; widget is the rating form at row size. */
+.pw-compact{padding:6px 8px;gap:4px;border:0;box-shadow:none;background:transparent}
+.pw-compact .pw-head,.pw-compact .pw-dim-hint{display:none}
+.pw-hide-title .pw-head{display:none}
+.pw-compact .pw-xs-stage{height:36px}
+.pw-compact.pw-one-line .pw-sliders{height:36px}
+.pw-compact .pw-xs-puck{width:28px;height:28px}
+.pw-compact .pw-stage{width:min(300px,100%)}
+.pw-compact .pw-pole-slider-name{flex-basis:110px}
+/* Unrated cross flank: ghost charcoal puck at centre — no position,
+   never a rated neutral. Drag along the line to rate. */
+.pw-xs-unrated{--dir-color:#57534a}
+.pw-xs-unrated .pw-xs-puck{opacity:.55;border-style:dashed}
+.pw-xs-off-end .pw-xs-vals{color:var(--red)}
+
+/* Provisional inferred ghost overlay (Dance inference, 2026-12-17):
+   dashed violet, translucent, beside the confirmed marker. Display
+   only — never a rating until the participant confirms it. */
+.pw-ghost-legend{color:#d8b4fe;font-weight:750}
+.pw-xs-ghost-puck{position:absolute;top:50%;width:30px;height:30px;border-radius:50%;transform:translate(-50%,-50%);background:rgba(192,132,252,.24);border:3px dashed #c084fc;box-shadow:0 0 0 4px rgba(192,132,252,.16);pointer-events:none;z-index:41}
+.pw-xs[data-dir=receptivity] .pw-xs-ghost-puck{background:transparent;border-color:#e879f9;box-shadow:0 0 0 4px rgba(232,121,249,.14)}
+.pw-xs-ghost-move{position:absolute;top:50%;height:5px;transform:translateY(-50%);background:repeating-linear-gradient(90deg,#c084fc 0 7px,transparent 7px 12px);border-radius:999px;pointer-events:none;z-index:2;opacity:.95}
+.pw-xs-ghost-move::after{content:"";position:absolute;right:-1px;top:50%;transform:translateY(-50%);border-left:9px solid #c084fc;border-top:6px solid transparent;border-bottom:6px solid transparent}
+.pw-xs-ghost-move--left::after{right:auto;left:-1px;border-left:0;border-right:9px solid #c084fc}
+.pw-xs-ghost-appetite{position:absolute;left:calc(50% - 11px);width:22px;height:3px;background:#c084fc;border-radius:999px;box-shadow:0 0 0 2px rgba(192,132,252,.22);pointer-events:none;z-index:3}
+.pw-xs-ghost-unrated .pw-xs-puck{opacity:.32}
+.pw button.pw-ghost-puck,.pw .pw-ghost-puck{position:absolute;width:30px;height:30px;min-height:30px;padding:0;border-radius:50%;transform:translate(-50%,-50%);background:rgba(192,132,252,.22);border:3px dashed #c084fc;box-shadow:0 0 0 5px rgba(192,132,252,.15);pointer-events:none;z-index:4}
+.pw .pw-ghost-puck-rec{background:transparent;border-color:#e879f9;box-shadow:0 0 0 5px rgba(232,121,249,.13)}
+.pw-shape-ghost-readout{color:#d8b4fe;font-weight:700}
+.pw-pole-slider-track{position:relative;flex:1;display:flex;align-items:center;min-width:0}
+.pw-pole-slider-track input{width:100%}
+.pw-pole-ghost{position:absolute;top:50%;width:14px;height:26px;transform:translate(-50%,-50%);border:2px dashed #c084fc;border-radius:999px;background:rgba(192,132,252,.22);pointer-events:none;z-index:2}
+.pw-pole-ghost-move{position:absolute;top:50%;height:4px;transform:translateY(-50%);background:repeating-linear-gradient(90deg,#c084fc 0 6px,transparent 6px 10px);pointer-events:none;z-index:1}
+.pw button.pw-tip-reason.is-inferred{border:2px dashed #c084fc;background:rgba(192,132,252,.13)}
+.pw button.pw-tip-reason.is-inferred .pw-tip-reason-mark{color:#d8b4fe;font-weight:900}
+.pw button.pw-tip-reason.is-inferred-excluded{opacity:.62;border-style:dotted}
+
+/* Single-pole cross slider (Jason 2026-12-20): one pole,
+   "This Appeals" at the top. The vertical carries the appetite
+   gradient — green at the top, curious at the middle, red at
+   the bottom; the horizontal rail through the middle is
+   appetite (right, green) vs aversion (left, red). Filled
+   advocacy disc and larger ring receptivity puck sit at their
+   own cross positions (JS geometry: base offset either side of
+   the vertical, appetite carries a puck across it), each
+   coloured by its height. Tap floor kept: disc 34px as before,
+   ring 44px so a coincident ring's edge stays grabbable. */
+.pw-single-vertical .pw-poles{flex-direction:column;align-items:center;gap:2px;padding:0;text-align:center}
+.pw-single-vertical .pw-single-appeals{font-weight:800;font-size:14px}
+.pw-single-vertical .pw-pole-less{font-size:11px}
+.pw-single-vertical.pw-one-line .pw-sliders{height:264px}
+.pw-single-vertical .pw-xs-stage{height:264px}
+.pw-single-vertical .pw-xs-stage::before{content:"";position:absolute;left:calc(50% - 97px);right:calc(50% - 97px);top:50%;height:6px;transform:translateY(-50%);background:linear-gradient(90deg,var(--red-deep),var(--curious),var(--green-deep));border-radius:999px;opacity:.5;z-index:1;pointer-events:none}
+.pw-single-vertical .pw-xs[data-dir=advocacy] .pw-xs-stage::after{content:"← aversion · appetite →";position:absolute;left:50%;bottom:0;transform:translateX(-50%);font-size:.58rem;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);white-space:nowrap;pointer-events:none}
+.pw-single-vertical .pw-xs-track{left:50%;right:auto;top:22px;bottom:22px;width:10px;height:auto;transform:translateX(-50%);background:linear-gradient(180deg,var(--green-deep),var(--curious),var(--red-deep))}
+.pw-single-vertical .pw-xs-track::before,.pw-single-vertical .pw-xs-track::after{left:-4px;right:-4px;top:auto;bottom:auto;width:auto;height:2px}
+.pw-single-vertical .pw-xs-track::before{top:0}
+.pw-single-vertical .pw-xs-track::after{bottom:0}
+.pw-single-vertical .pw-xs-mid{left:-5px;right:-5px;top:50%;bottom:auto;width:auto;height:1px}
+.pw-single-vertical .pw-xs-puck{top:50%;transform:translate(-50%,-50%)}
+.pw-single-vertical .pw-xs[data-dir=receptivity] .pw-xs-puck{width:44px;height:44px}
+.pw-single-vertical.pw-compact .pw-xs[data-dir=receptivity] .pw-xs-puck{width:36px;height:36px}
+.pw-single-vertical .pw-xs-ghost-puck{top:50%}
+.pw-single-vertical .pw-xs-ghost-move{top:auto;width:5px;height:0;transform:translateX(-50%);background:repeating-linear-gradient(180deg,#c084fc 0 7px,transparent 7px 12px)}
+.pw-single-vertical .pw-xs-ghost-move::after{display:none}
+.pw-single-vertical .pw-xs-arm{width:192px;height:78px;transform:translate(-50%,-50%) scaleX(.28)}
+.pw-single-vertical .pw-xs.dragging .pw-xs-arm,.pw-single-vertical .pw-xs.arm-open .pw-xs-arm{transform:translate(-50%,-50%) scaleX(1)}
+.pw-single-vertical .pw-xs-arm .rail{left:16px;right:16px;top:50%;bottom:auto;width:auto;height:6px;margin:-3px 0 0;background:linear-gradient(90deg,var(--red-deep),var(--curious),var(--green-deep))}
+.pw-single-vertical .pw-xs-tick{top:calc(50% - 6px);width:1px;height:12px}
+.pw-single-vertical .pw-xs-tick span{left:-8px;top:15px}
+.pw-single-vertical .pw-xs-tick.zero{top:calc(50% - 9px);width:1px;height:18px}
+.pw-single-vertical .pw-xs-ghost-appetite{top:calc(50% - 11px);left:auto;width:3px;height:22px}
+.pw-single-vertical .pw-xs-arm-labels .left,.pw-single-vertical .pw-xs-arm-labels .right{position:absolute;top:4px;font-size:.58rem;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
+.pw-single-vertical .pw-xs-arm-labels .left{left:6px;color:var(--red-deep)}
+.pw-single-vertical .pw-xs-arm-labels .right{right:6px;color:var(--green-deep)}
+.pw-single-vertical.pw-compact.pw-one-line .pw-sliders{height:200px}
+.pw-single-vertical.pw-compact .pw-xs-stage{height:200px}
+
+/* Pole hovertips reliably activatable (Jason 2026-12-19): pole
+   labels are real buttons with a full touch target, not bare text
+   spans a finger has to thread. */
+.pw button.pw-pole,.pw button.pw-corner,.pw button.pw-pole-slider-name{min-height:44px;padding:10px 12px;background:transparent;border-radius:8px;font-size:13px;font-weight:700;line-height:1.2;cursor:pointer;touch-action:manipulation}
+.pw button.pw-pole:hover,.pw button.pw-corner:hover,.pw button.pw-pole-slider-name:hover{background:color-mix(in srgb,var(--ink) 10%,transparent);text-decoration:underline}
+.pw button.pw-corner{position:absolute;z-index:5;max-width:38%}
+.pw button.pw-pole-slider-name{flex:0 0 180px;justify-content:flex-start;text-align:left}
+@media (max-width:560px){.pw button.pw-pole-slider-name{flex-basis:110px}}
+/* Unipolar disc/ring bar under the triangular widget (Jason
+   2026-12-19): one bar, filled disc advocacy, larger ring
+   receptivity so a coincident ring's edge stays grabbable. */
+.pw-unipolar{display:grid;gap:2px;padding:2px 0 6px}
+.pw-unipolar-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;font-size:13px}
+.pw-unipolar-name{font-weight:700;color:color-mix(in srgb,var(--ink) 85%,transparent)}
+.pw-unipolar-legend{color:var(--muted);font-weight:650}
+.pw-unipolar-track{position:relative;height:48px;margin:0 24px;touch-action:none;cursor:pointer}
+.pw-unipolar-track::before{content:"";position:absolute;left:0;right:0;top:50%;height:8px;transform:translateY(-50%);background:linear-gradient(90deg,var(--red-deep),var(--curious),var(--green-deep));border-radius:999px}
+.pw-unipolar-mid{position:absolute;left:50%;top:8px;bottom:8px;width:1px;background:var(--muted);opacity:.4}
+.pw button.pw-unipolar-puck{position:absolute;top:50%;padding:0;border-radius:50%;transform:translate(-50%,-50%);cursor:grab;touch-action:none}
+.pw button.pw-unipolar-puck.is-ring{width:42px;height:42px;min-height:42px;background:transparent;border:7px solid #38bdf8;z-index:2;filter:drop-shadow(0 1px 2px rgba(0,0,0,.45))}
+.pw button.pw-unipolar-puck.is-disc{width:28px;height:28px;min-height:28px;background:#fff;border:2px solid #0f172a;box-shadow:0 1px 4px rgba(0,0,0,.45);z-index:3}
+.pw button.pw-unipolar-puck.is-unrated{border-style:dashed;opacity:.6}
+.pw button.pw-unipolar-puck.is-dragging{z-index:4;cursor:grabbing}
+.pw button.pw-unipolar-puck:focus-visible{outline:2px solid var(--focus);outline-offset:3px}
+.pw-unipolar-ghost{position:absolute;top:50%;transform:translate(-50%,-50%);border-radius:50%;pointer-events:none;z-index:1}
+.pw-unipolar-ghost.is-disc{width:24px;height:24px;background:rgba(192,132,252,.24);border:3px dashed #c084fc}
+.pw-unipolar-ghost.is-ring{width:38px;height:38px;background:transparent;border:3px dashed #e879f9}
+/* Facilitator pole pulse (Jason 2026-12-19): the pole being
+   talked about pulses continuously until discussion moves on
+   or the participant taps it; static outline under reduced
+   motion. Unmissable, not a strobe: slow swell of ring, glow
+   and wash in the curious colour. */
+@keyframes pw-pole-flash{0%,100%{box-shadow:0 0 0 2px color-mix(in srgb,var(--curious) 55%,transparent),0 0 6px color-mix(in srgb,var(--curious) 35%,transparent);background:color-mix(in srgb,var(--curious) 14%,transparent)}50%{box-shadow:0 0 0 4px var(--curious),0 0 20px color-mix(in srgb,var(--curious) 75%,transparent);background:color-mix(in srgb,var(--curious) 38%,transparent)}}
+.pw .is-pole-flash{animation:pw-pole-flash 1.4s ease-in-out infinite;border-radius:8px}
+@media (prefers-reduced-motion:reduce){.pw .is-pole-flash{animation:none;outline:3px solid var(--curious);outline-offset:2px}}
+
+/* Reasons overlay (Jason 2026-12-19): reasons live ONLY in the
+   pole tap window, so pinned it takes over almost the whole
+   screen — covering the widget, anchored to the viewport (never
+   the pole, so every corner pole clamps fully on screen),
+   scrolling internally, tap to dismiss. Explanatory grey/white
+   text lives in the desktop hover tip only; the overlay keeps
+   its space for the reasons themselves. Rows are pinned
+   (head 1, flank toggle 2, list 3): without the toggle
+   (give/receive poles) the list used to land in the auto row,
+   size to content, and clip unscrollably (Jason 2026-12-20);
+   the empty auto row collapses and the list keeps the
+   constrained minmax(0,1fr) row. */
+.pw .pw-tip--overlay{position:fixed;top:12px;bottom:12px;left:50%;transform:translateX(-50%);z-index:999;width:min(880px,calc(100vw - 24px));max-width:min(880px,calc(100vw - 24px));height:calc(100dvh - 24px);max-height:calc(100dvh - 24px);overflow:hidden;touch-action:pan-y;grid-template-areas:"name close" "reasons reasons";grid-template-rows:auto minmax(0,1fr);gap:2px 12px;font-size:15px;line-height:1.45;padding:12px 14px;border-radius:14px;pointer-events:auto}
+.pw .pw-tip--overlay .pw-tip-name{font-size:19px;line-height:1.15}
+.pw .pw-tip--overlay .pw-tip-def,.pw .pw-tip--overlay .pw-tip-reasons-legend{display:none}
+.pw .pw-tip--overlay .pw-tip-reasons-slot{display:grid;min-height:0;min-width:0}
+.pw .pw-tip--overlay .pw-tip-reasons{display:grid;grid-template-rows:auto auto minmax(0,1fr);min-height:0;height:100%;margin-top:2px;padding-top:4px}
+.pw .pw-tip--overlay .pw-tip-reasons-head{font-size:13px;margin-bottom:2px}
+.pw .pw-tip--overlay .pw-tip-reasons-head{grid-row:1}
+.pw .pw-tip--overlay .pw-tip-flanks{grid-row:2}
+.pw .pw-tip--overlay .pw-tip-reasons-list{grid-row:3;max-height:none;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;touch-action:pan-y;gap:6px;align-content:start}
+.pw .pw-tip--overlay .pw-tip-reasons-flank{font-size:14px;margin:8px 0 0;text-transform:uppercase;letter-spacing:.04em}
+.pw .pw-tip--overlay button.pw-tip-reason{font-size:15px;line-height:1.45;padding:11px 12px;min-height:52px;touch-action:pan-y}
+.pw .pw-tip--overlay .pw-tip-reason-meta{font-size:13px}
+.pw .pw-tip--overlay .pw-tip-close{width:44px;height:44px;min-height:44px;font-size:22px}

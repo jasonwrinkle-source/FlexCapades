@@ -9,8 +9,8 @@
    Guarded so loading both bundles never redefines it, and attaching is
    idempotent per object (the defineProperty is non-configurable, so a
    second attach would throw). */
-if (typeof window.__sxAttachTopicToString !== "function") {
-    window.__sxAttachTopicToString = function (t) {
+if (typeof window.SX.sxAttachTopicToString !== "function") {
+    window.SX.sxAttachTopicToString = function (t) {
         if (!t || typeof t !== "object") return;
         if (Object.prototype.hasOwnProperty.call(t, "toString")) return;
         Object.defineProperty(t, "toString", {

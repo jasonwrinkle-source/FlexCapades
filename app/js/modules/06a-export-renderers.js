@@ -1,5 +1,5 @@
         async function apLoadAndPrep(svgMarkup) {
-            if (void 0 !== window.jspdf && window.jspdf.jsPDF || !window.__loadPdfLibs || await window.__loadPdfLibs(), 
+            if (void 0 !== window.jspdf && window.jspdf.jsPDF || !window.SX.loadPdfLibs || await window.SX.loadPdfLibs(), 
             void 0 === window.jspdf || !window.jspdf.jsPDF) throw new Error("PDF library did not load.");
             var JsPDF = window.jspdf.jsPDF, svgEl = (new DOMParser).parseFromString(svgMarkup, "image/svg+xml").documentElement;
             if (!svgEl || "svg" !== svgEl.tagName.toLowerCase()) throw new Error("Invalid vector data for PDF.");
@@ -28,11 +28,11 @@
                 pageSizeMm: pageSizeMm
             };
         }
-        function apEmbedMetadata(pdfDoc, profileId, allowedIds, isSingle, includeNotes) {
+        async function apEmbedMetadata(pdfDoc, profileId, allowedIds, isSingle, includeNotes, viewUntil) {
             try {
                 if (profileId && void 0 !== vt && vt[profileId]) {
                     var payload = sxSerializeExportPayload(profileId, allowedIds instanceof Set ? allowedIds : new Set(allowedIds || []), isSingle, "", includeNotes),
-                        jsonStr = JSON.stringify(payload),
+                        jsonStr = JSON.stringify(await sxEncryptProfilePayload(payload, { viewUntil: viewUntil })),
                         b64Payload = btoa(unescape(encodeURIComponent(jsonStr)));
                     pdfDoc.setProperties({
                         title: "Sexcapades hypermap - " + (isSingle ? String(void 0 !== wt && wt[profileId] || "Profile") : "Shared profile"),
@@ -63,7 +63,7 @@
                             el.setAttribute("stroke-linecap", "round");
                             el.setAttribute("stroke-linejoin", "round");
                         }
-                    } catch (err) { __sxErrLog("export-style", err); }
+                    } catch (err) { window.SX.sxErrLog("export-style", err); }
                 });
                 svgClone.querySelectorAll("path").forEach(function(el) {
                     el.getAttribute("stroke-linecap") || el.setAttribute("stroke-linecap", "round");
@@ -79,7 +79,7 @@
                         var val = cs.getPropertyValue(prop);
                         val && "initial" !== val && ("normal" !== val || "letter-spacing" !== prop && "paint-order" !== prop) && el.style.setProperty(prop, val);
                     });
-                } catch (err) { __sxErrLog("style-apply", err); }
+                } catch (err) { window.SX.sxErrLog("style-apply", err); }
             });
             svgClone.querySelectorAll("style,script").forEach(function(el) {
                 el.remove();
@@ -126,7 +126,7 @@
                         try {
                             var cs = window.getComputedStyle(labelEl);
                             cs && cs.fill && "none" !== cs.fill && (fillColor = cs.fill);
-                        } catch (err) { __sxErrLog("number-parse", err); }
+                        } catch (err) { window.SX.sxErrLog("number-parse", err); }
                         var rCol = 255, gCol = 255, bCol = 255, hexMatch = String(fillColor).match(/#([0-9a-fA-F]{6})/);
                         if (hexMatch) {
                             rCol = parseInt(hexMatch[1].substr(0, 2), 16);
@@ -145,7 +145,7 @@
                             align: pdfAlign,
                             baseline: "alphabetic"
                         });
-                    } catch (err) { __sxErrLog("app", err); }
+                    } catch (err) { window.SX.sxErrLog("app", err); }
                 });
             } catch (err) {
                 console.warn("PDF label drawing failed", err);
@@ -185,16 +185,16 @@
             var displayTitle = isSingle ? "Profile" : "Shared profile";
             try {
                 isSingle && (displayTitle = String(wt[profileId] || "Profile").replace(/\s+/g, " ").trim() || "Profile");
-            } catch (err) { __sxErrLog("profile-name", err); }
+            } catch (err) { window.SX.sxErrLog("profile-name", err); }
             var handleText = "";
             try {
                 isSingle && (handleText = sxPreferredUserText(profileId));
-            } catch (err) { __sxErrLog("profile-name", err); }
+            } catch (err) { window.SX.sxErrLog("profile-name", err); }
             var ringPcts = [ 0, 0, 0 ];
             try {
                 var glance = sxGlanceBucketsFor(profileId, allowedIds);
                 glance && glance.percentages && (ringPcts = [ glance.percentages.green || 0, glance.percentages.yellow || 0, glance.percentages.red || 0 ]);
-            } catch (err) { __sxErrLog("profile-stats", err); }
+            } catch (err) { window.SX.sxErrLog("profile-stats", err); }
             var cardTopMm = 4.2;
             pdfDoc.setFont("helvetica", "bold");
             pdfDoc.setFontSize(8);
@@ -255,7 +255,7 @@
             var profileNote = "";
             try {
                 isSingle && void 0 !== nt && nt && (profileNote = String(nt[profileId] || "").trim());
-            } catch (err) { __sxErrLog("app", err); }
+            } catch (err) { window.SX.sxErrLog("app", err); }
             if (profileNote) {
                 pdfDoc.setFont("helvetica", "normal");
                 pdfDoc.setFontSize(10);
@@ -264,7 +264,66 @@
                 pdfDoc.text(wrappedNote, 7, cardTopMm + cardMmH + .7);
             }
         }
-        async function sxDrawMapPdfBlob(svgMarkup, profileId, isSingle = !1, includeNotes = !1, allowedIds = null) {
+
+        // Attached profile pictures as visible PDF pages (owner
+        // ruling 2026-12-18): pics embedded only as file
+        // attachments / payload data do not show outside the app,
+        // so each selected photo gets its own page after the map
+        // page. Only when profile info is included (isSingle);
+        // a shared/blind export carries no photo pages. Images
+        // are re-encoded through canvas (JPEG), which also strips
+        // EXIF and normalizes webp/gif for jsPDF.
+        async function apPhotoPages(pdfDoc, profileId, isSingle, photoIndices, pageSizeMm) {
+            if (!isSingle || !profileId) return 0;
+            var records = [];
+            try {
+                records = "function" == typeof sxClonePhotoRecords ? sxClonePhotoRecords(dt[profileId] || []) : (dt[profileId] || []).slice();
+            } catch (err) { window.SX.sxErrLog("pdf-photos", err); return 0; }
+            if (Array.isArray(photoIndices)) {
+                var wanted = new Set(photoIndices.map(Number));
+                records = records.filter(function(rec, idx) { return wanted.has(idx); });
+            }
+            records = records.filter(function(rec) {
+                return rec && rec.data && !("function" == typeof sxIsGeneratedAvatarData && sxIsGeneratedAvatarData(rec.data) && !("undefined" != typeof sampleProfileFlags && sampleProfileFlags[profileId]));
+            });
+            var added = 0;
+            for (var i = 0; i < records.length; i++) {
+                try {
+                    var img = await sxLoadImageSrc(records[i].data),
+                        iw = img.naturalWidth || records[i].width || 0,
+                        ih = img.naturalHeight || records[i].height || 0;
+                    if (!(iw > 0 && ih > 0)) continue;
+                    var scale = Math.min(1, 1600 / Math.max(iw, ih)),
+                        cw = Math.max(1, Math.round(iw * scale)),
+                        ch = Math.max(1, Math.round(ih * scale)),
+                        canvas = document.createElement("canvas");
+                    canvas.width = cw; canvas.height = ch;
+                    var ctx = canvas.getContext("2d");
+                    ctx.fillStyle = "#151816"; ctx.fillRect(0, 0, cw, ch);
+                    ctx.drawImage(img, 0, 0, cw, ch);
+                    var jpeg = canvas.toDataURL("image/jpeg", .85);
+                    pdfDoc.addPage([ pageSizeMm, pageSizeMm ], "portrait");
+                    pdfDoc.setFillColor(21, 24, 22);
+                    pdfDoc.rect(0, 0, pageSizeMm, pageSizeMm, "F");
+                    var margin = 10, captionH = 10,
+                        availW = pageSizeMm - 2 * margin,
+                        availH = pageSizeMm - 2 * margin - captionH,
+                        fit = Math.min(availW / cw, availH / ch),
+                        dw = cw * fit, dh = ch * fit;
+                    pdfDoc.addImage(jpeg, "JPEG", (pageSizeMm - dw) / 2, margin + (availH - dh) / 2, dw, dh);
+                    pdfDoc.setFont("helvetica", "normal");
+                    pdfDoc.setFontSize(10);
+                    pdfDoc.setTextColor(180, 190, 185);
+                    var who = "";
+                    try { who = String(wt[profileId] || "").trim(); } catch (err) { window.SX.sxErrLog("pdf-photos", err); }
+                    pdfDoc.text((who ? who + " \u2014 " : "") + "attached photo " + (added + 1) + " of " + records.length, pageSizeMm / 2, pageSizeMm - margin, { align: "center" });
+                    added++;
+                } catch (err) { window.SX.sxErrLog("pdf-photo-page", err); }
+            }
+            return added;
+        }
+        async function sxDrawMapPdfBlob(svgMarkup, profileId, isSingle = !1, includeNotes = !1, allowedIds = null, photoIndices = null, viewUntil = 0) {
+            await window.SX.sxLoadImporters();
             var prep = await apLoadAndPrep(svgMarkup),
                 svgEl = prep.svgEl,
                 pdfDoc = prep.pdfDoc,
@@ -272,7 +331,7 @@
                 vbY = prep.vbY,
                 vbW = prep.vbW,
                 pageSizeMm = prep.pageSizeMm;
-            apEmbedMetadata(pdfDoc, profileId, allowedIds, isSingle, includeNotes);
+            await apEmbedMetadata(pdfDoc, profileId, allowedIds, isSingle, includeNotes, viewUntil);
             var offscreenHost = document.createElement("div");
             offscreenHost.style.cssText = "position:fixed;left:-99999px;top:0;";
             var svgClone = document.importNode(svgEl, !0);
@@ -302,18 +361,18 @@
                 pdfDoc.rect(rightQrX - 1.4, 147.35, 44.8, 44.8, "F");
                 try {
                     pdfDoc.addImage(qrImages[0], "PNG", rightQrX, qrTopMm, qrSizeMm, qrSizeMm);
-                } catch (err) { __sxErrLog("pdf-image", err); }
+                } catch (err) { window.SX.sxErrLog("pdf-image", err); }
             } else if (qrImages.length >= 2) {
                 pdfDoc.setFillColor(255, 255, 255);
                 pdfDoc.rect(rightQrX - 1.4, 147.35, 44.8, 44.8, "F");
                 try {
                     pdfDoc.addImage(qrImages[0], "PNG", rightQrX, qrTopMm, qrSizeMm, qrSizeMm);
-                } catch (err) { __sxErrLog("pdf-image", err); }
+                } catch (err) { window.SX.sxErrLog("pdf-image", err); }
                 pdfDoc.setFillColor(255, 255, 255);
                 pdfDoc.rect(leftQrX - 1.4, 147.35, 44.8, 44.8, "F");
                 try {
                     pdfDoc.addImage(qrImages[1], "PNG", leftQrX, qrTopMm, qrSizeMm, qrSizeMm);
-                } catch (err) { __sxErrLog("pdf-image", err); }
+                } catch (err) { window.SX.sxErrLog("pdf-image", err); }
             }
             if (qrOverflow > 0) {
                 try {
@@ -337,10 +396,12 @@
                             align: "center"
                         });
                     });
-                } catch (err) { __sxErrLog("pdf-qr-note", err); }
+                } catch (err) { window.SX.sxErrLog("pdf-qr-note", err); }
             }
             apHeaderCard(pdfDoc, profileId, allowedIds, isSingle, mmScale);
+            var photoPages = await apPhotoPages(pdfDoc, profileId, isSingle, photoIndices, pageSizeMm);
             var outBlob = pdfDoc.output("blob");
+            outBlob.sexcapadesPdfPhotoPages = photoPages;
             if (qrOverflow > 0) outBlob.sexcapadesQrOverflowPieces = qrOverflow;
             return outBlob;
         }
@@ -426,7 +487,7 @@
                     var h = "";
                     if (void 0 !== window.lastExportSvgMarkup && window.lastExportSvgMarkup) {
                         var g = window.lastExportSvgMarkup;
-                        window.lastExportSvgMarkup = null, sxDrawMapPdfBlob(g, n, s, l, i.allowedIds).then(function(e) {
+                        window.lastExportSvgMarkup = null, sxDrawMapPdfBlob(g, n, s, l, i.allowedIds, i.photoIndices).then(function(e) {
                             var i = URL.createObjectURL(e), a = document.createElement("a");
                             a.href = i, a.download = sxExportFileNames(s ? wt[n] : "Shared profile").pdf, document.body.appendChild(a), 
                             a.click(), a.remove(), t.setTimeout(function() {
@@ -478,6 +539,7 @@
                     blind: s,
                     paperSize: n,
                     background: t.background || "black",
+                    includeActual: t.includeActual === true,
                     allowedIds: t.allowedIds,
                     progress: (e, t, n) => sxFlushExportProgress(r, Math.min(94, e), t, n)
                 });
@@ -525,6 +587,7 @@
                         URL.revokeObjectURL(r);
                     }
                     const s = sxTileCardSheet(o, !1, t.paperSize), l = t.allowedIds != null ? (t.allowedIds instanceof Set ? t.allowedIds : new Set(t.allowedIds)) : sxRatedNodeSet(e), c = n ? wt[e] || "Profile" : "Shared profile";
+                    await window.SX.sxLoadImporters();
                     return sxEmbedProfilePng(s, yx.serialize("envelope", {
                         bundleKind: "profile",
                         profiles: [ sxSerializeCardPayload(e, l, c, n, i) ]
@@ -533,6 +596,7 @@
                     includeProfileInfo: i,
                     blind: a,
                     background: t.background || "black",
+                    includeActual: t.includeActual === true,
                     allowedIds: t.allowedIds,
                     progress: (e, t, i) => sxFlushExportProgress(n, Math.min(88, e), t, i)
                 });
@@ -572,6 +636,7 @@
                         URL.revokeObjectURL(r);
                     }
                     const s = sxTileCardSheet(o, !0, t.paperSize), l = t.allowedIds != null ? (t.allowedIds instanceof Set ? t.allowedIds : new Set(t.allowedIds)) : sxRatedNodeSet(e), c = n ? wt[e] || "Profile" : "Shared profile";
+                    await window.SX.sxLoadImporters();
                     return sxEmbedProfilePng(s, yx.serialize("envelope", {
                         bundleKind: "profile",
                         profiles: [ sxSerializeCardPayload(e, l, c, n, i) ]
@@ -580,6 +645,7 @@
                     includeProfileInfo: i,
                     blind: a,
                     background: t.background || "black",
+                    includeActual: t.includeActual === true,
                     allowedIds: t.allowedIds,
                     progress: (e, t, i) => sxFlushExportProgress(n, Math.min(88, e), t, i)
                 });
@@ -604,6 +670,7 @@
             }
         }
         async function sxExportLiveMapSvg(t, n = {}) {
+            await window.SX.sxLoadImporters();
             if (!vt[t] || !sxCanRunProfileAction(t, "exporting this profile as SVG", () => sxExportLiveMapSvg(t, n))) return;
             const i = sxStartExportJob(`Export ${sxFirstWordText(wt[t])}`, "Capturing the live rendered map exactly as it appears…", {
                 profileId: t
@@ -624,7 +691,7 @@
                             i && "initial" !== i && (i = i.replace(/url\((?:[\"']?)[^)]*#([^)\"']+)(?:[\"']?)\)/g, "url(#$1)"), 
                             n.style.setProperty(e, i));
                         });
-                    } catch (e) { __sxErrLog("style-apply", e); }
+                    } catch (e) { window.SX.sxErrLog("style-apply", e); }
                 }), r.setAttribute("xmlns", "http://www.w3.org/2000/svg"), r.setAttribute("xmlns:xlink", "http://www.w3.org/1999/xlink");
                 const c = a.getBoundingClientRect();
                 r.setAttribute("width", String(Math.max(1, Math.round(c.width)))), r.setAttribute("height", String(Math.max(1, Math.round(c.height)))), 
@@ -650,7 +717,7 @@
                 }));
                 const allowedIds = n.allowedIds instanceof Set ? n.allowedIds : new Set(n.allowedIds || []), h = sxSerializeExportPayload(t, allowedIds, Boolean(n.includeProfileInfo), "", Boolean(n.blind)), g = document.createElementNS("http://www.w3.org/2000/svg", "metadata"), m = document.createElementNS("http://www.w3.org/2000/svg", "sexcapades-profile");
                 g.setAttribute("data-format", "sexcapades-profile"), g.setAttribute("data-exported-at", (new Date).toISOString()), 
-                m.textContent = JSON.stringify(h), g.appendChild(m), r.insertBefore(g, r.firstChild);
+                m.textContent = JSON.stringify(await sxEncryptProfilePayload(h, { viewUntil: n.viewUntil })), g.appendChild(m), r.insertBefore(g, r.firstChild);
                 const f = String(n.background || "black");
                 if ("transparent" !== f) {
                     const e = (r.getAttribute("viewBox") || "").trim().split(/[\s,]+/).map(Number), t = 4 === e.length && e.every(Number.isFinite) ? e : [ 0, 0, Math.max(1, c.width), Math.max(1, c.height) ], n = document.createElementNS("http://www.w3.org/2000/svg", "rect");
@@ -679,7 +746,7 @@
                     // (po / co / B / uo / popularitySourceStats) the dialog uses.
                     const node = sxNodeRegistry[e.getAttribute("data-layout-key")], about = [];
                     if (node) try {
-                        const l = sxChildPrevalenceStats(node), c = l ? null : sxTopPrevalenceRow(node.label), d = l ? null : sxPeakPopularity(node.label);
+                        const l = sxChildPrevalenceStats(node), c = l ? null : sxTopPrevalenceRow(node.label), d = l ? null : ("sexcapades" === (window.SX && window.SX.SX_ACTIVE_SKIN)) ? sxPeakPopularity(node.label) : null;
                         if (l) {
                             about.push(`${"category" === l.kind ? "Topics in this category" : "Child topics"} range from ${sxNumberAsText(l.min)}% to ${sxNumberAsText(l.max)}% common; average ${sxNumberAsText(l.average)}% across ${l.count} with study data.`);
                             about.push(`Simple average of available child-topic prevalence estimates${l.missing ? `; ${l.missing} without study data skipped` : ""}.`);
@@ -695,7 +762,7 @@
                             about.push(`${s.name}: ${s.value}. ${s.uncertainty}`);
                         });
                         if (node.risk) about.push("Higher-risk practice requiring specialized knowledge and explicit negotiation.");
-                    } catch (err) { __sxErrLog("risk-note", err); }
+                    } catch (err) { window.SX.sxErrLog("risk-note", err); }
                     const n = parts.length > 2 ? [ parts[0], parts[1], ...about, ...parts.slice(2) ] : [ ...parts, ...about ], text = n.join("\n");
                     const i = document.createElementNS("http://www.w3.org/2000/svg", "title");
                     i.textContent = text, e.insertBefore(i, e.firstChild);
@@ -719,7 +786,7 @@
                     type: "image/svg+xml;charset=utf-8"
                 });
                 if (v.size < 1e3) throw new Error("The sync hypermap export was incomplete.");
-                window.__SEXCAPADES_LAST_HYPERMAP_EXPORT = {
+                window.SX.SEXCAPADES_LAST_HYPERMAP_EXPORT = {
                     variant: n.compressed ? "compressed" : "regular",
                     markup: y,
                     blob: v,
@@ -736,7 +803,7 @@
                     const a = new Blob([ e ], {
                         type: "image/svg+xml"
                     });
-                    window.__SEXCAPADES_LAST_HYPERMAP_EXPORT.compressedBlob = a;
+                    window.SX.SEXCAPADES_LAST_HYPERMAP_EXPORT.compressedBlob = a;
                     return await sxFlushExportProgress(i, 96, "Finalizing export", "Preparing the compressed sync hypermap download…"), 
                     void sxOfferReadyDownload(a, sxExportFileNames(wt[t] || "Profile").svgz, {
                         title: `Sync hypermap · Compressed · ${wt[t] || "Profile"}`,
@@ -786,7 +853,7 @@
                 const o = window.lastExportSvgMarkup;
                 if (window.lastExportSvgMarkup = null, !o) throw new Error("Could not build the hypermap for PDF export.");
                 await sxFlushExportProgress(n, 78, "Building vector PDF", "Drawing the hypermap and labels into a print-ready PDF…");
-                const s = await sxDrawMapPdfBlob(o, e, i, a, t.allowedIds), l = await s.slice(0, 5).text(), c = await s.slice(Math.max(0, s.size - 1024)).text();
+                const s = await sxDrawMapPdfBlob(o, e, i, a, t.allowedIds, t.photoIndices, t.viewUntil), l = await s.slice(0, 5).text(), c = await s.slice(Math.max(0, s.size - 1024)).text();
                 if ("application/pdf" !== s.type || s.size < 1e3 || "%PDF-" !== l || !c.includes("%%EOF")) throw new Error("The generated file did not pass PDF validation.");
                 if (n !== vf) return;
                 const qrOverflow = s.sexcapadesQrOverflowPieces || 0;
@@ -822,6 +889,7 @@
             !0;
         }
         async function sxExportProfileHypermap(e, t = {}) {
+            await window.SX.sxLoadImporters();
             if (!sxProfileRatings[e] || !sxCanRunProfileAction(e, "exporting this profile", () => sxExportProfileHypermap(e, t))) return;
             const includeInfo = Boolean(t.includeProfileInfo), blind = Boolean(t.blind), allowedIds = t.allowedIds instanceof Set ? t.allowedIds : new Set(t.allowedIds || []);
             const label = includeInfo ? (sxProfileNames[e] || "Profile") : "Shared profile";
@@ -830,7 +898,28 @@
             });
             try {
                 if (await sxFlushExportProgress(job, 25, "Serializing profile", "Writing visible ratings and profile data to JSON…"), job !== vf) return;
-                const payload = sxSerializeExportPayload(e, allowedIds, includeInfo, "", blind);
+                // Backup vs Share (2026-12-13 ruling), plainly
+                // labeled in the dialog: Backup is the private
+                // full record (history included, for own devices);
+                // Share profile has history removed by the
+                // serializer even under opt-in.
+                let payload = t.backup === true ? sxBuildProfileRecord(e, true) : sxSerializeExportPayload(e, allowedIds, includeInfo, "", blind);
+                if (t.backup !== true && !blind && t.includeActual === true) sxActualAttach(payload,e,{mode:"ordinary-profile",allowedIds,passesVeil:id=>sxTopicPassesVeil(id,e)});
+                // Selectable-skins bundle: extra ticked maps ride as
+                // their own skin-tagged profile records in one
+                // capades-share envelope. Other maps serialize through
+                // the share-safe record builder (Veil stripped, shared
+                // notes only; backup keeps private + history), never
+                // the visible-topics filter of the current map.
+                const bundleMaps = Array.isArray(t.bundleMaps) ? t.bundleMaps.filter(m => m && m.id && m.id !== e && sxProfileRatings[m.id]) : [];
+                if (bundleMaps.length) {
+                    const profiles = [ payload, ...bundleMaps.map(m => sxBuildProfileRecord(m.id, t.backup === true)) ];
+                    payload = { app: "capades-share", version: 1, kind: "profile-bundle",
+                        skins: profiles.map(pr => String(pr.skin || "sexcapades").toLowerCase()), profiles };
+                }
+                const bundleSkins = bundleMaps.length ? payload.skins : null;
+                payload = await sxEncryptProfilePayload(payload,
+                    { viewUntil: t.viewUntil, skin: bundleSkins ? bundleSkins[0] : payload.skin });
                 const blob = new Blob([ JSON.stringify(payload, null, 2) + "\n" ], {
                     type: "application/json;charset=utf-8"
                 });
@@ -838,7 +927,7 @@
                 if (job !== vf) return;
                 sxOfferReadyDownload(blob, filename, {
                     title: `Hypermap profile · ${label}`,
-                    subtitle: "Compact JSON profile file (.CapadesIO). Pure data with no scripts — safe to share, wave, or back up, and ready to re-import.",
+                    subtitle: bundleMaps.length ? `Encrypted profile bundle — maps included: ${bundleSkins.join(", ")}. One file, ready to re-import; each map lands on its own skin.` : t.backup === true ? "Encrypted backup (includes conversation history) — private, for your own devices. Restore brings history back with all other profile data." : "Encrypted share profile (history removed). .CapadesIO file, ready to re-import; a text editor sees only ciphertext.",
                     downloadLabel: "Download .CapadesIO",
                     downloadTitle: "Downloads the .CapadesIO profile file.",
                     readyDetail: "Profile file ready. Choose Download .CapadesIO to save it.",
@@ -876,7 +965,7 @@
                     const t = u ? u + " " + e : e;
                     s.measureText(t).width > c && u ? (d.push(u), u = e) : u = t;
                 }), u && d.push(u);
-                const p = o ? d.slice(0, 3) : [], h = p.length ? 44 * p.length + 16 : 0, g = t.allowedIds != null ? (t.allowedIds instanceof Set ? t.allowedIds : new Set(t.allowedIds)) : sxRatedNodeSet(e), m = chunkPayload(await sxEncodeShareToken(e, g, n, i), {
+                const p = o ? d.slice(0, 3) : [], h = p.length ? 44 * p.length + 16 : 0, g = t.allowedIds != null ? (t.allowedIds instanceof Set ? t.allowedIds : new Set(t.allowedIds)) : sxRatedNodeSet(e), m = chunkPayload(await sxEncodeShareToken(e, g, n, i, !1, !i && t.includeActual === true), {
                     chunkSize: 700
                 });
                 await sxFlushExportProgress(r, 28, "Generating QR codes", 1 === m.length ? "Creating one high-correction profile-data QR…" : `Creating ${m.length} numbered high-correction QR codes…`);

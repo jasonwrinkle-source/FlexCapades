@@ -31,6 +31,8 @@ BUMP_SCRIPT = os.path.join(ROOT_DIR, "packaging-scripts", "bump-build.py")
 STAMP_SCRIPT = os.path.join(ROOT_DIR, "packaging-scripts", "stamp-asset-versions.py")
 BUILD_BUNDLE = os.path.join(ROOT_DIR, "app", "data", "build-bundle.py")
 SKIN_CHECK = os.path.join(ROOT_DIR, "packaging-scripts", "check-skin-sync.py")
+METAINDABA_SHELL_SYNC = os.path.join(
+    ROOT_DIR, "packaging-scripts", "sync-metaindaba-shell.py")
 
 EXPECTED_MANIFEST_FILES = [
     "app.css",
@@ -53,6 +55,34 @@ EXPECTED_MANIFEST_FILES = [
     "images/img-14.webp",
     "images/deknotter-icon.webp",
 ]
+
+# Generated outputs are untracked (2026-12-16): packaging runs the
+# one build command (app/data/build-bundle.py) first and fails
+# closed if generation fails or any primary output is missing.
+# Staging copies the freshly generated files from disk; git tracking
+# is irrelevant to the tar. --skip-bundle is only for a tree the
+# build just ran in, and still verifies every primary output exists.
+GENERATED_PRIMARY = [
+    "app/data/data-bootstrap.js", "app/data/sex-tables.js",
+    "app/data/data-features.js", "app/data/data-scribe.js",
+    "app/data/data-importers.js",
+    "app/js/layout-editor.js", "app/js/skin-loader.js",
+    "app/js/view-nav.js", "app/js/scene-sentinel.js",
+    "app/js/docs-skin.js", "app/css/app.css",
+    "app/sexcapades-5.0.html",
+    "site-tree/public_html/hosted/data/skins/questcapades.json",
+    "site-tree/public_html/hosted/js/docs-skin.js",
+]
+
+
+def verify_generated_outputs():
+    missing = [f for f in GENERATED_PRIMARY
+               if not os.path.isfile(os.path.join(ROOT_DIR, f))]
+    if missing:
+        raise RuntimeError(
+            "Generated outputs missing (run python3 "
+            f"app/data/build-bundle.py): {missing}")
+
 
 SKIN_PREFIXES = [
     "sex", "flex", "polis", "fores", "chem", "aesth", "experi", "dharma",
@@ -89,7 +119,11 @@ def parse_build_marker(app_html_path):
 
 def tar_filter_permissions(tarinfo):
     """Set standard permissions in-memory without recursive filesystem chmod."""
-    if tarinfo.isdir():
+    if tarinfo.name.rstrip("/") == "capades.io/capades-data" and tarinfo.isdir():
+        tarinfo.mode = 0o700
+    elif tarinfo.name == "capades.io/capades-data/voice-tenants.example.json":
+        tarinfo.mode = 0o600
+    elif tarinfo.isdir():
         tarinfo.mode = 0o755
     elif tarinfo.name.endswith(".sh"):
         tarinfo.mode = 0o755
@@ -114,12 +148,13 @@ def stage_app_assets(staged_hosted_dir, src_app_html, build_num):
 
     # Rewrite relative references to /hosted/app-assets/
     html = html.replace('href="css/app.css"', 'href="/hosted/app-assets/app.css"')
+    html = html.replace('href="data/', 'href="/hosted/app-assets/')
     html = html.replace('src="vendor/', 'src="/hosted/app-assets/vendor/')
     html = html.replace('src="data/', 'src="/hosted/app-assets/')
     html = html.replace('src="js/', 'src="/hosted/app-assets/')
     html = html.replace('src="images/', 'src="/hosted/app-assets/images/')
 
-    with open(dest_app_html, "w", encoding="utf-8") as f:
+    with open(dest_app_html, "w", encoding="utf-8", newline="\n") as f:
         f.write(html)
 
     # Stamp ?v= on all local assets
@@ -187,6 +222,80 @@ def stage_app_assets(staged_hosted_dir, src_app_html, build_num):
         json.dump(manifest_data, f, indent=2)
 
 
+def catalog_skin_prefixes():
+    """Authoritative skin prefixes from app/js/skin-catalog.js.
+
+    SKIN_PREFIXES above is only the 22 manifest/icon skins; the broker
+    allowlist must cover every catalogued map (27), including Trip and
+    Oikos, whose omission made the broker silently ignore them.
+    """
+    catalog = open(os.path.join(ROOT_DIR, "app", "js", "skin-catalog.js"),
+                   encoding="utf-8").read()
+    prefixes = re.findall(r'prefix: "([^"]+)"', catalog)
+    if len(prefixes) != len(set(prefixes)) or len(prefixes) < 27:
+        raise ValueError(f"Skin catalog prefixes look wrong: {prefixes}")
+    return prefixes
+
+
+def stage_broker(capades_dir, build_num):
+    """Stage ai-keys broker and build-stamp its script URL.
+
+    broker.js was loaded unversioned under a 7-day CDN max-age, so a
+    fixed broker could stay invisible for a week. The stamped URL is a
+    new cache key every build (and .htaccess serves stamped JS
+    immutable), so hosting a package takes effect immediately.
+    """
+    broker_src = os.path.join(ROOT_DIR, "site-tree", "ai-keys.capades.io")
+    broker_dest = os.path.join(capades_dir, "ai-keys")
+    shutil.copytree(broker_src, broker_dest, symlinks=True)
+    index_path = os.path.join(broker_dest, "index.html")
+    with open(index_path, encoding="utf-8") as f:
+        index = f.read()
+    index = index.replace("__SX_CACHE__", build_num)
+    if "__SX_CACHE__" in index or f'broker.js?v={build_num}' not in index:
+        raise ValueError("Broker index.html cache stamp failed")
+    with open(index_path, "w", encoding="utf-8", newline="\n") as f:
+        f.write(index)
+
+
+def verify_broker(tar, build_num):
+    """Gate: every catalog skin origin allowlisted, providers present,
+    and broker.js loaded via the build-stamped (cache-busting) URL."""
+    broker_js = tar.extractfile(
+        "capades.io/public_html/ai-keys/broker.js").read().decode("utf-8")
+    for prefix in catalog_skin_prefixes():
+        origin = f'"https://{prefix}.capades.io"'
+        if origin not in broker_js:
+            raise AssertionError(f"broker.js allowlist lacks {origin}")
+    for needle in ("'deepseek'", "'openrouter'", "'mistral'"):
+        if needle not in broker_js:
+            raise AssertionError(f"broker.js lacks {needle}")
+    broker_index = tar.extractfile(
+        "capades.io/public_html/ai-keys/index.html").read().decode("utf-8")
+    if "__SX_CACHE__" in broker_index:
+        raise AssertionError("Broker index.html carries literal __SX_CACHE__")
+    if f'<script src="broker.js?v={build_num}"></script>' not in broker_index:
+        raise AssertionError("Broker index.html lacks build-stamped broker.js URL")
+    if '<script src="broker.js"></script>' in broker_index:
+        raise AssertionError("Broker index.html loads unversioned broker.js")
+    # Client side: the broker iframe URL must be build-keyed too, or a
+    # cached broker document (stale allowlist) survives the deploy in
+    # already-open tabs / HTTP cache (Trip, 2026-12-15).
+    try:
+        bundle = tar.extractfile(
+            "capades.io/public_html/hosted/app-assets/data-features.js"
+        ).read().decode("utf-8")
+    except KeyError:
+        bundle = ""
+    if bundle:
+        if 'SX_BROKER_ORIGIN + "/?v="' not in bundle:
+            raise AssertionError(
+                "Client broker frame URL is not cache-busted")
+        if 'f.src = SX_BROKER_ORIGIN + "/";' in bundle:
+            raise AssertionError(
+                "Client loads bare broker root (stale-cache trap)")
+
+
 def package_app(build_num, out_tar_path, src_app_html):
     """Build app-only deploy tarball."""
     print(f"=== Packaging Sexcapades 5.0 App Deploy (Build {build_num}) ===")
@@ -197,6 +306,7 @@ def package_app(build_num, out_tar_path, src_app_html):
         os.makedirs(hosted_dir, exist_ok=True)
 
         stage_app_assets(hosted_dir, src_app_html, build_num)
+        stage_broker(capades_dir, build_num)
 
         # Service worker
         sw_src = os.path.join(ROOT_DIR, "site-tree", "public_html", "sw.js")
@@ -307,12 +417,16 @@ def package_all(build_num, out_tar_path, src_app_html):
                 shutil.rmtree(dest_qa)
             shutil.copytree(os.path.join(qs_work, "quickstart-assets"), dest_qa)
 
-        print("7. Optimizing Guide...")
-        guide_src = os.path.join(ROOT_DIR, "app", "guide.html")
-        guide_export = guide_src if os.path.isfile(guide_src) else os.path.join(ROOT_DIR, "site-tree", "public_html", "hosted", "guide.html")
+        print("7. Optimizing Companion...")
+        guide_src = os.path.join(ROOT_DIR, "app", "companion.html")
+        guide_export = guide_src if os.path.isfile(guide_src) else os.path.join(ROOT_DIR, "site-tree", "public_html", "hosted", "companion.html")
         guide_work = os.path.join(work_dir, "guide")
-        run_command([sys.executable, OPTIMIZER, guide_export, guide_work, "guide.html", "guide-assets", "guide"])
-        shutil.copy(os.path.join(guide_work, "guide.html"), os.path.join(hosted_dir, "guide.html"))
+        run_command([sys.executable, OPTIMIZER, guide_export, guide_work, "companion.html", "guide-assets", "guide"])
+        shutil.copy(os.path.join(guide_work, "companion.html"), os.path.join(hosted_dir, "companion.html"))
+        # Legacy route: guide.html is a redirect stub to companion.html.
+        stub_src = os.path.join(ROOT_DIR, "app", "guide.html")
+        if os.path.isfile(stub_src):
+            shutil.copy(stub_src, os.path.join(hosted_dir, "guide.html"))
         dest_guide_assets = os.path.join(hosted_dir, "guide-assets")
         os.makedirs(dest_guide_assets, exist_ok=True)
         for item in os.listdir(os.path.join(guide_work, "guide-assets")):
@@ -343,6 +457,39 @@ def package_all(build_num, out_tar_path, src_app_html):
         if os.path.isfile(handover):
             shutil.copy(handover, pipeline_dir)
 
+        print("8b. Staging Indaba subdomain tree...")
+        # indaba.capades.io docroot is capades.io/public_html/indaba
+        # (Hostinger subdomain folder inside the main docroot) — proven
+        # live 2026-12-14: capades.io/indaba/ serves the same index.html
+        # as indaba.capades.io/, and build 1722 staging a sibling
+        # indaba.capades.io/public_html tree changed nothing live
+        # (skins.html kept 403ing; its on-server copy is unreadable).
+        # Stage the tree inside public_html/indaba so extraction in
+        # ~/domains overwrites it with 644 files.
+        indaba_src = os.path.join(ROOT_DIR, "site-tree", "indaba.capades.io")
+        indaba_dest = os.path.join(
+            staged_pkg, "capades.io", "public_html", "indaba")
+        shutil.copytree(indaba_src, indaba_dest, symlinks=True)
+
+        print("8c. Staging AI key broker tree...")
+        # ai-keys.capades.io docroot is capades.io/public_html/ai-keys
+        # (Hostinger subdomain folder inside the main docroot, same as
+        # indaba; proven live 2026-12-02 when broker.js was copied to
+        # ~/domains/capades.io/public_html/ai-keys/broker.js). Until
+        # 2026-12-15 deploy-all never carried the broker, so broker
+        # updates silently never reached the server.
+        stage_broker(capades_dir, build_num)
+
+        print("8d. Staging private LiveKit config template (no secrets)...")
+        voice_template_src = os.path.join(
+            ROOT_DIR, "site-tree", "capades-data",
+            "voice-tenants.example.json")
+        voice_template_dest_dir = os.path.join(
+            staged_pkg, "capades.io", "capades-data")
+        os.makedirs(voice_template_dest_dir, exist_ok=True)
+        shutil.copy(voice_template_src, os.path.join(
+            voice_template_dest_dir, "voice-tenants.example.json"))
+
         print("9. Creating tarball with memory permissions filter...")
         create_tarball(staged_pkg, out_tar_path)
 
@@ -358,6 +505,161 @@ def create_tarball(staged_dir, out_tar_path):
             filter=tar_filter_permissions
         )
 
+
+def _verify_app_html_assets(app_html, build_num):
+    """Verify hosted/app.html rewrote every relative asset ref and stamped ?v=<build_num>."""
+    unrewritten = re.findall(r'(?:src|href)="(?:data|js|css|vendor|images)/[^"]+"', app_html)
+    if unrewritten:
+        raise AssertionError(f"Unrewritten relative asset ref(s) in app.html: {unrewritten}")
+    expected_preload = f'href="/hosted/app-assets/data-bootstrap.js?v={build_num}"'
+    if expected_preload not in app_html:
+        raise AssertionError(f"app.html lacks rewritten/stamped boot preload: {expected_preload}")
+    refs = re.findall(r'"(/hosted/app-assets/[^"]+)"', app_html)
+    for ref in refs:
+        if ref.endswith(".js") or ref.endswith(".css"):
+            raise AssertionError(f"Unstamped app-assets ref in app.html: {ref}")
+        if ("?v=" in ref) and (not ref.endswith(f"?v={build_num}")):
+            raise AssertionError(f"Wrong build stamp in app.html ref: {ref}")
+
+
+def _verify_canonical_widget(tar, names, canonical_js=None, canonical_css=None):
+    """Single-source gate (owner order 2026-12-15): the app bundle and
+    app.css must carry the library page's placard-widget bytes
+    verbatim, and the deleted widget-pack duplicate must stay gone."""
+    if "capades.io/public_html/hosted/app-assets/widget-pack.js" in names:
+        raise AssertionError("widget-pack.js duplicate resurfaced in tarball")
+    boot = tar.extractfile(
+        "capades.io/public_html/hosted/app-assets/data-bootstrap.js").read()
+    app_css = tar.extractfile(
+        "capades.io/public_html/hosted/app-assets/app.css").read()
+    if canonical_js is None:
+        canonical_js = tar.extractfile(
+            "capades.io/public_html/widgets/placard-widget.js").read()
+    if canonical_css is None:
+        canonical_css = tar.extractfile(
+            "capades.io/public_html/widgets/placard-widget.css").read()
+    if canonical_js not in boot:
+        raise AssertionError("data-bootstrap.js lacks canonical placard-widget.js verbatim")
+    if canonical_css not in app_css:
+        raise AssertionError("app.css lacks canonical placard-widget.css verbatim")
+
+
+def verify_talk_pipeline(tar, app_html):
+    """Regression gate (2026-12-17; Talk-only 2026-12-18; flowbar
+    and selector numbers retired 2026-12-19): the unnumbered,
+    sectioned view selector (Stager, Sentinel, then Setter and
+    Scribe under "Optional preparation") must survive merges and
+    packaging, the flowbar and duplicate
+    Start/Join doors must stay gone, and classic layout stays
+    retired. Verify packaged bytes, not just source files."""
+    boot = tar.extractfile(
+        "capades.io/public_html/hosted/app-assets/data-bootstrap.js"
+    ).read().decode("utf-8")
+    for needle in ("06d5-talk-ui", "sxTalkUi", "VIEW_SECTIONS",
+                   "Optional preparation", "Map & Rate", "Utility",
+                   "Stager", "Setter", "Scribe", "Sentinel",
+                   "No room yet. Start or join in Stager."):
+        if needle not in boot and needle not in app_html:
+            raise AssertionError(
+                f"Selector regression: packaged app lacks {needle}")
+    for retired in ("Scene flow", "0 \u00b7 Stager", "1 \u00b7 Setter",
+                    "2 \u00b7 Scribe", "3 \u00b7 Sentinel",
+                    "Try Talk layout", "Back to classic",
+                    "Continue to Scribe", "Continue to Room",
+                    "sx-pipeline", "data-pipeline",
+                    "data-room-shell", "data-room-join-open"):
+        if retired in boot or retired in app_html:
+            raise AssertionError(
+                f"Retired surface resurfaced in packaged app: {retired}")
+    app_css = tar.extractfile(
+        "capades.io/public_html/hosted/app-assets/app.css"
+    ).read().decode("utf-8")
+    if "body.sx-talk-mode" not in app_css:
+        raise AssertionError("Selector regression: app.css lacks body.sx-talk-mode")
+    if ".sx-pipeline" in app_css:
+        raise AssertionError("Retired flowbar CSS resurfaced in app.css")
+
+def verify_mcp(tar, names):
+    """Gate (2026-12-16): the MCP widget server ships in deploy-all
+    from the canonical site tree — endpoint, shared OAuth/room
+    library, host room endpoints, routes — and never carries secrets:
+    the legacy bearer token and all state live server-side in
+    capades.io/mcp-private/, outside the docroot and outside git."""
+    required = [
+        "capades.io/public_html/mcp/mcp.php",
+        "capades.io/public_html/mcp/lib.php",
+        "capades.io/public_html/mcp/interactions.php",
+        "capades.io/public_html/mcp/room.php",
+        "capades.io/public_html/mcp/index.html",
+        "capades.io/public_html/mcp/.htaccess",
+    ]
+    for req in required:
+        if req not in names:
+            raise AssertionError(f"Missing MCP entry: {req}")
+    for name in names:
+        if "mcp-private" in name:
+            raise AssertionError(f"Tarball carries private MCP state: {name}")
+        if name in ("capades.io/public_html/mcp/config.php",):
+            raise AssertionError(f"Tarball carries MCP config/secrets: {name}")
+    mcp_php = tar.extractfile(
+        "capades.io/public_html/mcp/mcp.php").read().decode("utf-8")
+    for needle in ("export_receipt", "bind_room", "room_status",
+                   "securitySchemes", "mcp/www_authenticate",
+                   "oauth-protected-resource", "capades.read",
+                   "capades.write", "cap_require_adult_room_binding",
+                   "age-gated adult room"):
+        if needle not in mcp_php:
+            raise AssertionError(f"mcp.php lacks {needle}")
+    lib_php = tar.extractfile(
+        "capades.io/public_html/mcp/lib.php").read().decode("utf-8")
+    for needle in ("https://capades.io/mcp", "code_challenge",
+                   "refresh_token", "client_id_metadata_document_supported",
+                   "profile_uuid", "host_secret", "bind_secret",
+                   "age_gate_attested_18_plus", "age_gate_required"):
+        if needle not in lib_php:
+            raise AssertionError(f"mcp/lib.php lacks {needle}")
+    if "sexcapades is held out" in mcp_php or "sexcapades is held out" in lib_php:
+        raise AssertionError("Sex MCP holdout wording remains; adult-room gate expected")
+    for label, text in (("mcp.php", mcp_php), ("mcp/lib.php", lib_php)):
+        if re.search(r"Bearer (?![a-z_]+=)[A-Za-z0-9_\-]{24,}", text):
+            raise AssertionError(f"{label} appears to embed a bearer token")
+    root_ht = tar.extractfile(
+        "capades.io/public_html/.htaccess").read().decode("utf-8")
+    for needle in ("^mcp$", "oauth-protected-resource",
+                   "oauth-authorization-server"):
+        if needle not in root_ht:
+            raise AssertionError(f"root .htaccess lacks MCP route {needle}")
+
+
+def verify_songbook(tar, names, app_html):
+    """Gate (2026-12-19, Jason, reversing 2026-12-17): clicking
+    YoBiche's avatar plays the verse in-app, so app.html must load
+    the player; the avatar keeps its /songbook/ href as no-JS
+    fallback. Standalone songbook page still ships seven tracks."""
+    page = "capades.io/public_html/songbook/index.html"
+    if page not in names:
+        raise AssertionError(f"Missing songbook page: {page}")
+    sb = tar.extractfile(page).read().decode("utf-8")
+    if sb.count("<audio ") != 7:
+        raise AssertionError("songbook page must carry the seven existing tracks")
+    for needle in ("a room where a conversation can see itself",
+                   "The Shape We Make", "requestIdleCallback",
+                   'preload="none"', "https://flex.capades.io/"):
+        if needle not in sb:
+            raise AssertionError(f"songbook page lacks {needle}")
+    if 'href="/songbook/"' not in app_html:
+        raise AssertionError("app.html avatar lacks plain /songbook/ link")
+    for needle in ("avatar-music.js", "sx-songbook.js", "Play the verse"):
+        if needle not in app_html:
+            raise AssertionError(f"app.html lacks avatar music player: {needle}")
+    qs = tar.extractfile(
+        "capades.io/public_html/hosted/quickstart.html").read().decode("utf-8")
+    if "A room that remembers" not in qs or 'href="/songbook/"' not in qs:
+        raise AssertionError("quickstart lacks room-that-remembers lead / songbook link")
+    comp = tar.extractfile(
+        "capades.io/public_html/hosted/companion.html").read().decode("utf-8")
+    if "A room that remembers" not in comp or 'href="/songbook/"' not in comp:
+        raise AssertionError("companion lacks room-that-remembers lead / songbook link")
 
 def verify_app_tarball(tar_path, build_num):
     print("Verifying app tarball...")
@@ -389,6 +691,9 @@ def verify_app_tarball(tar_path, build_num):
         if f"Build {build_num}" not in app_html:
             raise AssertionError(f"app.html lacks expected build marker Build {build_num}")
 
+        # Broker: every catalog origin allowlisted + cache-stamped script
+        verify_broker(tar, build_num)
+
         # Check version manifest
         f_man = tar.extractfile("capades.io/public_html/hosted/app-assets/version-manifest.json")
         man = json.loads(f_man.read().decode("utf-8"))
@@ -402,12 +707,14 @@ def verify_app_tarball(tar_path, build_num):
             raise AssertionError(f"sw.js lacks sexcapades-v{build_num}")
 
         # Check asset references in app.html
-        refs = re.findall(r'"(/hosted/app-assets/[^"]+)"', app_html)
-        for ref in refs:
-            if ref.endswith(".js") or ref.endswith(".css"):
-                raise AssertionError(f"Unstamped app-assets ref in app.html: {ref}")
-            if ("?v=" in ref) and (not ref.endswith(f"?v={build_num}")):
-                raise AssertionError(f"Wrong build stamp in app.html ref: {ref}")
+        _verify_app_html_assets(app_html, build_num)
+
+        with open(os.path.join(ROOT_DIR, "site-tree/public_html/widgets/placard-widget.js"), "rb") as fh:
+            _cjs = fh.read()
+        with open(os.path.join(ROOT_DIR, "site-tree/public_html/widgets/placard-widget.css"), "rb") as fh:
+            _ccss = fh.read()
+        _verify_canonical_widget(tar, names, _cjs, _ccss)
+        verify_talk_pipeline(tar, app_html)
 
     print("All verification gates passed for app package.")
 
@@ -432,15 +739,38 @@ def verify_all_tarball(tar_path, build_num):
             "capades.io/public_html/hosted/quickstart.html",
             "capades.io/public_html/hosted/quickstart-assets/quickstart.css",
             "capades.io/public_html/hosted/quickstart-assets/quickstart.js",
+            "capades.io/public_html/hosted/companion.html",
             "capades.io/public_html/hosted/guide.html",
             "capades.io/public_html/hosted/guide-assets/guide.js",
             "capades.io/public_html/hosted/flyer.html",
+            "capades.io/public_html/widgets/index.html",
+            "capades.io/public_html/widgets/all.html",
+            "capades.io/public_html/widgets/placard-widget.js",
+            "capades.io/public_html/widgets/placard-widget.css",
+            "capades.io/public_html/widgets/character-mortality.html",
+            "capades.io/public_html/widgets/placard.html",
+            "capades.io/public_html/indaba/index.html",
+            "capades.io/public_html/indaba/skins.html",
+            "capades.io/public_html/indaba/app.js",
+            "capades.io/public_html/indaba/style.css",
+            "capades.io/public_html/ai-keys/index.html",
+            "capades.io/public_html/ai-keys/broker.js",
         ]
         for req in required:
             if req not in names:
                 raise AssertionError(f"Missing required entry: {req}")
 
+        skins_mode = tar.getmember(
+            "capades.io/public_html/indaba/skins.html").mode
+        if skins_mode != 0o644:
+            raise AssertionError(
+                f"indaba/skins.html mode {oct(skins_mode)}, want 0o644")
+
         for name in names:
+            if name.startswith("indaba.capades.io/"):
+                raise AssertionError(
+                    "Sibling indaba.capades.io tree: docroot is "
+                    "capades.io/public_html/indaba")
             if name == "capades.io/.htaccess":
                 raise AssertionError(".htaccess at domain root")
             if name.endswith(".db"):
@@ -450,17 +780,56 @@ def verify_all_tarball(tar_path, build_num):
             if name == "capades.io/index.html":
                 raise AssertionError("Stray capades.io/index.html")
 
-        # Check app.html build marker
+        # Check app.html build marker and asset references
         f_app = tar.extractfile("capades.io/public_html/hosted/app.html")
         app_html = f_app.read().decode("utf-8")
         if f"Build {build_num}" not in app_html:
             raise AssertionError(f"app.html lacks expected build marker Build {build_num}")
+        _verify_app_html_assets(app_html, build_num)
 
         # Check version manifest
         f_man = tar.extractfile("capades.io/public_html/hosted/app-assets/version-manifest.json")
         man = json.loads(f_man.read().decode("utf-8"))
         if man["build"] != build_num or len(man["files"]) != len(EXPECTED_MANIFEST_FILES):
             raise AssertionError(f"version-manifest.json invalid: {man}")
+
+        _verify_canonical_widget(tar, names)
+        verify_talk_pipeline(tar, app_html)
+
+        # Broker: every catalog origin allowlisted + cache-stamped script
+        verify_broker(tar, build_num)
+
+        # MCP widget server: canonical tree present, no secrets aboard
+        verify_mcp(tar, names)
+
+        # Private LiveKit config: template outside public_html only;
+        # the real tenant file and its secrets never ship.
+        voice_template = "capades.io/capades-data/voice-tenants.example.json"
+        if voice_template not in names:
+            raise AssertionError("Missing LiveKit config template outside public_html")
+        if "capades.io/capades-data/voice-tenants.json" in names:
+            raise AssertionError("Tarball carries real LiveKit tenant config")
+        for private_voice in ("capades.io/capades-data/voice-master.key",
+                              "capades.io/capades-data/voice_lane.db"):
+            if private_voice in names:
+                raise AssertionError(f"Tarball carries private voice file {private_voice}")
+        if tar.getmember("capades.io/capades-data").mode != 0o700:
+            raise AssertionError("capades-data dir mode must be 700")
+        if tar.getmember(voice_template).mode != 0o600:
+            raise AssertionError("LiveKit template mode must be 600")
+        template_text = tar.extractfile(voice_template).read().decode("utf-8")
+        if "REPLACE_WITH_LIVEKIT_API_SECRET" not in template_text:
+            raise AssertionError("LiveKit template must carry placeholders only")
+        voice_php = tar.extractfile(
+            "capades.io/public_html/hosted/api/voice-token.php").read().decode("utf-8")
+        for needle in ("canonicalDataDir", "legacyDataDir",
+                       "tenantConfigReady", "voice-tenants.json",
+                       "tenant_setup", "aes-256-gcm", "host_voice_key"):
+            if needle not in voice_php:
+                raise AssertionError(f"voice-token.php lacks {needle}")
+
+        # Songbook demotion: own page, plain link, intro leads
+        verify_songbook(tar, names, app_html)
 
         # Check .htaccess no-cache rule
         f_ht = tar.extractfile("capades.io/public_html/.htaccess")
@@ -500,7 +869,7 @@ def verify_all_tarball(tar_path, build_num):
                 if icon_path not in names:
                     raise AssertionError(f"Missing per-skin icon: {icon_path}")
 
-        # Check gate, guide, quickstart contents
+        # Check gate, Companion, quickstart contents
         gate_js = tar.extractfile("capades.io/public_html/hosted/gate-assets/gate.js").read().decode("utf-8")
         if "getReturnDestination" not in gate_js:
             raise AssertionError("gate.js lacks getReturnDestination")
@@ -513,9 +882,9 @@ def verify_all_tarball(tar_path, build_num):
         if "#app/scan" not in qs_html:
             raise AssertionError("quickstart.html lost #app/scan")
 
-        guide_html = tar.extractfile("capades.io/public_html/hosted/guide.html").read().decode("utf-8")
+        guide_html = tar.extractfile("capades.io/public_html/hosted/companion.html").read().decode("utf-8")
         if "sexcapades_age_verified" not in guide_html:
-            raise AssertionError("guide.html lost sexcapades_age_verified check")
+            raise AssertionError("companion.html lost sexcapades_age_verified check")
 
         # Check picker.html stamping
         if "capades.io/public_html/picker.html" not in names:
@@ -526,7 +895,7 @@ def verify_all_tarball(tar_path, build_num):
         if f"v={build_num}" not in picker_html:
             raise AssertionError("picker.html lacks build-stamped asset URL")
 
-    print("All 15 verification gates passed for deploy-all package.")
+    print("All 16 verification gates passed for deploy-all package.")
 
 
 def deploy_to_hostinger(tar_path):
@@ -546,7 +915,14 @@ def main():
     parser.add_argument("--src", default=os.path.join(ROOT_DIR, "app", "sexcapades-5.0.html"), help="Source app HTML")
     parser.add_argument("--deploy", action="store_true", help="Stream tarball to Hostinger via SSH")
     parser.add_argument("--skip-bundle", action="store_true", help="Skip running build-bundle.py")
-    parser.add_argument("--skip-skin-check", action="store_true", help="Skip the cross-repo skin sync check")
+    parser.add_argument("--skip-skin-check", "--skip-skin-sync", dest="skip_skin_check",
+                        action="store_true",
+                        help="Explicitly skip the cross-repo skin sync check; "
+                             "recorded as SKIN-SYNC SKIPPED in output and deploy record")
+    parser.add_argument("--skins-repo", default=None,
+                        help="Path to the capades-skins checkout for the skin-sync "
+                             "gate (or set CAPADES_SKINS_REPO); gate fails loudly "
+                             "if no sibling checkout can be found")
     args = parser.parse_args()
 
     ts = args.timestamp or get_default_timestamp()
@@ -556,13 +932,38 @@ def main():
     out_tar_path = os.path.join(outdir, tar_name)
 
     if not args.skip_bundle:
-        print("1. Running build-bundle.py to refresh ES module bundles...")
+        print("1. Running build-bundle.py (the one build command)...")
         run_command([sys.executable, BUILD_BUNDLE])
+    else:
+        print("1. --skip-bundle: verifying generated outputs exist...")
+    verify_generated_outputs()
 
-    if not args.skip_skin_check:
+    # Skin-sync gate (fail-loud, 2026-12-20): a missing capades-skins
+    # sibling checkout fails the package instead of silently skipping the
+    # cross-repo side. The only way past it is an explicit skip, recorded
+    # prominently in the output and the deploy record.
+    skin_sync_status = "passed"
+    skip_skin = args.skip_skin_check or os.environ.get("SKIP_SKIN_SYNC") == "1"
+    if skip_skin:
+        skin_sync_status = "SKIN-SYNC SKIPPED (explicit --skip-skin-sync)"
+        print("\n" + "=" * 72)
+        print("!! SKIN-SYNC SKIPPED — cross-repo skin check NOT run for this package.")
+        print("!! FlexCapades skins were NOT verified against capades-skins.")
+        print("=" * 72 + "\n")
+    else:
         print("1.5. Checking skin sync across repos (check-skin-sync.py)...")
-        out = run_command([sys.executable, SKIN_CHECK])
+        cmd = [sys.executable, SKIN_CHECK]
+        if args.skins_repo:
+            cmd += ["--skins-repo", args.skins_repo]
+        out = run_command(cmd)
         print("    " + out.strip().splitlines()[-1] if out.strip() else "    [SkinSync] OK")
+
+    # Jason 2026-12-16: the indaba.capades.io MetaIndaba shell tracks the
+    # app skin's questions automatically — regenerate before staging so a
+    # package can never ship a drifted shell.
+    print("1.6. Syncing MetaIndaba shell questions from the app skin...")
+    out = run_command([sys.executable, METAINDABA_SHELL_SYNC])
+    print("    " + out.strip().splitlines()[-1] if out.strip() else "    [MetaIndabaShell] OK")
 
     print(f"2. Bumping build to timestamp: {ts}...")
     run_command([sys.executable, BUMP_SCRIPT, ts])
@@ -575,11 +976,37 @@ def main():
     else:
         package_all(build_num, out_tar_path, args.src)
 
-    md5 = hashlib.md5(open(out_tar_path, "rb").read()).hexdigest()
+    tar_bytes = open(out_tar_path, "rb").read()
+    md5 = hashlib.md5(tar_bytes).hexdigest()
     size_mb = os.path.getsize(out_tar_path) / (1024 * 1024)
+    if skin_sync_status != "passed":
+        print("\n" + "=" * 72)
+        print(f"!! {skin_sync_status} — this package is NOT skin-sync verified.")
+        print("=" * 72)
     print(f"\nPackage generated: {out_tar_path}")
+    print(f"Skin-sync: {skin_sync_status}")
     print(f"Size: {size_mb:.2f} MB")
     print(f"MD5: {md5}")
+    # Deploy record (2026-12-16): generated outputs are untracked, so
+    # the durable record of a deploy is the build marker plus tar
+    # checksums and the version manifest, not committed bundles.
+    # This replaces the stamped-outputs commit for generated files
+    # (D019 conflict flagged in AGENTS.md / DECISIONS.md).
+    with tarfile.open(out_tar_path, "r:gz") as tar:
+        manifest = json.loads(tar.extractfile(
+            "capades.io/public_html/hosted/app-assets/version-manifest.json"
+        ).read().decode("utf-8"))
+    record = {
+        "build": build_num, "mode": args.mode, "tar": tar_name,
+        "md5": md5, "sha256": hashlib.sha256(tar_bytes).hexdigest(),
+        "size_bytes": len(tar_bytes), "version_manifest": manifest,
+        "skin_sync": skin_sync_status,
+    }
+    record_path = out_tar_path + ".record.json"
+    with open(record_path, "w", encoding="utf-8") as rf:
+        json.dump(record, rf, indent=2)
+        rf.write("\n")
+    print(f"Deploy record: {record_path}")
 
     if args.deploy:
         deploy_to_hostinger(out_tar_path)

@@ -414,7 +414,7 @@ def distinctive_drivers_and_divergences(cache, uk, weight_mode="disp_std", tau_n
         div_rows = []
         for tid, name, base_w, rr, dv, s_dot, s_min_m, s_min_x, eu, ea in r["rows"]:
             ex = s_dot - mean_dot.get(tid, 0.0)
-            if s_dot >= rev42.TAU:
+            if s_dot >= rev42.TAU and ex > 0:  # Only above-pool affinity distinguishes a driver.
                 dist_rows.append((ex * math.sqrt(dv + 1e-6), ex, s_dot, name))
             if s_min_x >= rev42.TAU:
                 div_rows.append((s_min_x, name))

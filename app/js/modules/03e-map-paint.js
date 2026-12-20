@@ -1,5 +1,5 @@
         function sxPauseMapPaint(e, t = "rendering problem") {
-            window.__sxLoad && window.__sxLoad(-1);
+            window.SX.sxLoad && window.SX.sxLoad(-1);
             jn = !0, On = null, Tn && (Tn.textContent = `The hypermap hit a ${t}. Your open profile is unchanged.`),
             Ln && (Ln.hidden = !1), console.error("Map paused safely.", e);
         }
@@ -42,7 +42,7 @@
             repulsion: 0,
             repulsionEnabled: !1
         }, layoutAutoKeys = [ "spacing", "stagger", "expandAll", "collision", "crossmin", "nudge", "spokeLen", "subLen", "pad", "repulsion", "repulsionEnabled", "subcatOverrides", "kinkOverrides", "subcatAngleOffsets", "kinkAngleOffsets", "branchSpokeAutoShrink", "subcatSpokeAutoShrink" ];
-        let layoutAutoMode = !window.__SEXCAPADES_LAYOUT_FROM_URL, layoutAutoState = "unrated", layoutAutoValues = layoutAutoTuned;
+        let layoutAutoMode = !window.SX.SEXCAPADES_LAYOUT_FROM_URL, layoutAutoState = "unrated", layoutAutoValues = layoutAutoTuned;
         function layoutAutoSync() {
             if (!layoutAutoMode) return;
             const e = Object.keys(wt).length ? "rated" : "unrated";
@@ -82,7 +82,7 @@
            imported-children ids and the other skins' ids survive a
            switch (Ke is append-only by design; a stale id from another
            skin is still a real topic id, not an unknown key). */
-        window.__SX_SKIN_LAYOUT_SYNC = function () {
+        window.SX.SX_SKIN_LAYOUT_SYNC = function () {
             try {
                 rn.clear(), on.clear();
                 h.forEach(e => {
@@ -97,15 +97,15 @@
                 });
                 if (typeof sxSyncRoleLabels === "function") sxSyncRoleLabels();
                 if (typeof sxSyncTopicGlyphs === "function") sxSyncTopicGlyphs();
-            } catch (_) { __sxErrLog("03e-map-paint:100", _); }
+            } catch (_) { window.SX.sxErrLog("03e-map-paint:100", _); }
         };
         /* Flexcapades skin switch: re-fit the camera to the new map. A plain
            Mr() deliberately keeps the user's zoom/pan (only the boot arm
            re-fits), so without this the smaller Chem map would sit tiny
            inside the Sexcapades fit — and restoring would leave Sexcapades
            cropped. Same call profile select makes (Ih() in 02o). */
-        window.__SX_SKIN_REFIT = function () {
-            try { sxApplyMapFit(); } catch (_) { __sxErrLog("03e-map-paint:108", _); }
+        window.SX.SX_SKIN_REFIT = function () {
+            try { sxApplyMapFit(); } catch (_) { window.SX.sxErrLog("03e-map-paint:108", _); }
         };
         // Ownership note (map-render refactor, finding 15): the
         // center-node global metric total (#metricMapGlobal) is NOT
@@ -121,6 +121,59 @@
         // early return skips itself while this is true, so the boot
         // paint always paints the map.
         let sxBootPaint = !1;
+        // Boot-fit pending (map-load race fix, 2026-12-17): the boot opens
+        // on a centre-avatar close-up; the pull-back to full map must
+        // happen after the first SUCCESSFUL paint, even if the armed boot
+        // paint was aborted stale (skin-swap generation bump) and the
+        // paint that lands is an ordinary queued render. Previously fit
+        // required ok && sxBootArm on that same paint, so an aborted boot
+        // paint left the camera stuck on the centre photo with the map
+        // offscreen — Jason's intermittent "map didn't load".
+        let sxBootFitPending = !1;
+        // Map watchdog (2026-12-17, Jason: profile-pic-only can still
+        // strand): for the first ~20s and after every paint request,
+        // verify nodes actually exist in the layer. Avatar-only/empty
+        // with a loaded taxonomy and no intentional filter state gets
+        // a forced recovery paint (unrated tree bypasses the
+        // no-profile early return); repeated failure surfaces the
+        // explicit pause error instead of a silent stranded avatar.
+        let sxWatchdogTimer = 0, sxWatchdogUntil = 0, sxWatchdogAttempts = 0, sxWatchdogBootAt = performance.now();
+        function sxMapWatchdogArm() {
+            sxWatchdogUntil = Math.max(sxWatchdogUntil, performance.now() + 20000);
+            if (sxWatchdogTimer) return;
+            const tick = () => {
+                sxWatchdogTimer = 0;
+                try {
+                    const topics = (typeof h !== "undefined" && h) ? h.reduce((n, c) => n + ((c.topics || []).length), 0) : 0;
+                    const nodes = In ? In.querySelectorAll(".node-group:not(.is-hidden):not(.layout-exit-clone)").length : 0;
+                    if (nodes > 0) {
+                        sxWatchdogAttempts = 0;
+                        // Boot close-up strand (Jason, 2026-12-19:
+                        // opens to Adam's profile picture only): if
+                        // the boot pull-back is still pending seconds
+                        // after nodes landed, a spurious user-hold
+                        // must not strand the camera on the centre
+                        // portrait forever. Force the fit once.
+                        if (sxBootFitPending && (!fitSettleUserHold || performance.now() - sxWatchdogBootAt > 3500)) {
+                            sxBootFitPending = !1;
+                            try { sxApplyMapFit(); } catch (_) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("03e-map-paint.js:159", _); }
+                        }
+                    } else if (topics > 0 && !jn && !Rn && !(typeof dkCtx !== "undefined" && dkCtx)
+                        && (!window.__sxFirstMapPaint || ((typeof Pt === "undefined" || "all" === Pt)
+                        && (typeof Sn === "undefined" || "all" === Sn)))
+                        && (typeof $n === "undefined" || !$n || !$n.size || !window.__sxFirstMapPaint)) {
+                        if (++sxWatchdogAttempts > 5) { sxPauseMapPaint(new Error("Map nodes did not render"), "rendering problem"); return; }
+                        window.SX.SX_FORCE_UNRATED_TREE = !0;
+                        sxBootFitPending = !0;
+                        sxRequestMapPaint({ animate: !1, forceRepaint: !0, recovery: !0 });
+                    }
+                } catch (_) { window.SX.sxErrLog("map-watchdog", _); }
+                if (performance.now() < sxWatchdogUntil) sxWatchdogTimer = /* raw timer: must survive bfcache/pagehide — watchdog: map render recovery */ setTimeout(tick, 700);
+            };
+            sxWatchdogTimer = /* raw timer: must survive bfcache/pagehide — watchdog: map render recovery */ setTimeout(tick, 700);
+        }
+        window.SX.sxMapWatchdogArm = sxMapWatchdogArm;
+        try { sxMapWatchdogArm(); } catch (_) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("03e-map-paint.js:176", _); }
         // boot, route-entry, and list-close triggers each arm one
         // window flag with a budget; this consumes the first armed
         // flag (boot, then route, then close, so an earlier arm
@@ -165,7 +218,7 @@
         // survives the run. It only READS the solved tree: the solve,
         // gates, receipts and scoped freeze are untouched. It also
         // publishes the worked branch's current centroid as
-        // window.__sxInterimAnchor (world coordinates) so the shell's
+        // window.SX.sxInterimAnchor (world coordinates) so the shell's
         // live crossing number rides on the approximation being
         // painted, not on the frozen pre-run DOM cloud.
         // LAYOUT-GLIDE SIGNAL (tweening Job B, 2026-11-13): an
@@ -177,19 +230,19 @@
         // console entry always lands.
         let sxGlideAudioCtx = null, sxGlideStatusEl = null, sxGlideStatusTimer = 0;
         function sxLayoutGlideSignal(count) {
-            try { console.info("[layout-glide] B glide: " + count + " node(s) gliding to final positions"); } catch (_) { __sxErrLog("03e-map-paint:180", _); }
+            try { console.info("[layout-glide] B glide: " + count + " node(s) gliding to final positions"); } catch (_) { window.SX.sxErrLog("03e-map-paint:180", _); }
             try {
                 if (!sxGlideAudioCtx) {
                     const AC = window.AudioContext || window.webkitAudioContext;
                     if (AC) sxGlideAudioCtx = new AC();
                 }
                 if (sxGlideAudioCtx) {
-                    try { if ("suspended" === sxGlideAudioCtx.state) sxGlideAudioCtx.resume(); } catch (_) { __sxErrLog("03e-map-paint:187", _); }
+                    try { if ("suspended" === sxGlideAudioCtx.state) sxGlideAudioCtx.resume(); } catch (_) { window.SX.sxErrLog("03e-map-paint:187", _); }
                     const t0 = sxGlideAudioCtx.currentTime, osc = sxGlideAudioCtx.createOscillator(), gain = sxGlideAudioCtx.createGain();
                     osc.type = "sine", osc.frequency.value = 880, gain.gain.setValueAtTime(0.0001, t0), gain.gain.exponentialRampToValueAtTime(0.04, t0 + 0.01), gain.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.12);
                     osc.connect(gain), gain.connect(sxGlideAudioCtx.destination), osc.start(t0), osc.stop(t0 + 0.13);
                 }
-            } catch (_) { __sxErrLog("03e-map-paint:192", _); }
+            } catch (_) { window.SX.sxErrLog("03e-map-paint:192", _); }
             try {
                 if (!sxGlideStatusEl) {
                     sxGlideStatusEl = document.createElement("div");
@@ -201,8 +254,8 @@
                 sxGlideStatusEl.textContent = "Layout glide: " + count + " node" + (1 === count ? "" : "s") + " gliding";
                 sxGlideStatusEl.style.opacity = "1";
                 if (sxGlideStatusTimer) clearTimeout(sxGlideStatusTimer);
-                sxGlideStatusTimer = setTimeout(() => { if (sxGlideStatusEl) sxGlideStatusEl.style.opacity = "0"; }, 1500);
-            } catch (_) { __sxErrLog("03e-map-paint:205", _); }
+                sxGlideStatusTimer = SexcapadesRuntime.TimerManager.setTimeout(() => { if (sxGlideStatusEl) sxGlideStatusEl.style.opacity = "0"; }, 1500);
+            } catch (_) { window.SX.sxErrLog("03e-map-paint:205", _); }
         }
 
         // CAPSULE TWEEN (tweening Job A, 2026-11-13): the interim
@@ -280,7 +333,7 @@
             let cx = 0, cy = 0, cn = 0;
             snap.circles.forEach(e => { if ("n:" === e.k.slice(0, 2)) { cx += e.cx; cy += e.cy; cn++; } });
             const ctr = cn ? { x: cx / cn, y: cy / cn } : snap.anchor;
-            ctr && (window.__sxInterimAnchor = { branch: branch, x: ctr.x, y: ctr.y });
+            ctr && (window.SX.sxInterimAnchor = { branch: branch, x: ctr.x, y: ctr.y });
         }
         function sxCapLerp(a, b, t) {
             if (!a) return b;
@@ -301,7 +354,7 @@
             };
         }
         function sxFocusApproximatedBranch(branch, snap) {
-            if (!snap) snap = window.__sxLastInterimSnap;
+            if (!snap) snap = window.SX.sxLastInterimSnap;
             if (!snap) return;
             let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
             const add = (x, y) => {
@@ -338,16 +391,16 @@
             const targetScale = Math.max(0.01, Math.min(2.5, fitScale));
             const tx = (vb.x + vb.width / 2) - cx * targetScale;
             const ty = (vb.y + vb.height / 2) - cy * targetScale;
-            if (typeof window.__sxPanZoomCamera === "function") {
-                window.__sxPanZoomCamera(targetScale, tx, ty);
+            if (typeof window.SX.sxPanZoomCamera === "function") {
+                window.SX.sxPanZoomCamera(targetScale, tx, ty);
             }
         }
-        window.__sxFocusApproximatedBranch = sxFocusApproximatedBranch;
+        window.SX.sxFocusApproximatedBranch = sxFocusApproximatedBranch;
 
         function sxCapDraw(layer, branch, snap) {
-            window.__sxLastInterimSnap = snap;
-            window.__sxLastInterimBranch = branch;
-            try { sxFocusApproximatedBranch(branch, snap); } catch (_) { __sxErrLog("03e-map-paint:350", _); }
+            window.SX.sxLastInterimSnap = snap;
+            window.SX.sxLastInterimBranch = branch;
+            try { sxFocusApproximatedBranch(branch, snap); } catch (_) { window.SX.sxErrLog("03e-map-paint:350", _); }
             // Toggle OFF: draw instantly, exactly as before (no tween
             // state left running). Toggle ON: tween from the last
             // displayed snapshot over 0.5s (ease-out cubic, matching
@@ -355,7 +408,7 @@
             // baseline (the old snapshot is another cloud's geometry),
             // so it draws instantly too.
             if (!mn || !mn.animations || sxCapLastBranch !== branch) {
-                if (sxCapTween.raf) { try { cancelAnimationFrame(sxCapTween.raf); } catch (_) { __sxErrLog("03e-map-paint:358", _); } sxCapTween.raf = 0; }
+                if (sxCapTween.raf) { try { cancelAnimationFrame(sxCapTween.raf); } catch (_) { window.SX.sxErrLog("03e-map-paint:358", _); } sxCapTween.raf = 0; }
                 sxCapTween.from = null; sxCapTween.to = null;
                 sxCapLastSnap = snap; sxCapLastBranch = branch;
                 sxCapRender(layer, branch, snap);
@@ -369,7 +422,7 @@
                 // stays continuous when a new commit lands mid-glide.
                 const t = Math.min(1, (now - sxCapTween.start) / 500), e = 1 - Math.pow(1 - t, 3);
                 from = sxCapLerp(sxCapTween.from, sxCapTween.to, e);
-                try { cancelAnimationFrame(sxCapTween.raf); } catch (_) { __sxErrLog("03e-map-paint:372", _); }
+                try { cancelAnimationFrame(sxCapTween.raf); } catch (_) { window.SX.sxErrLog("03e-map-paint:372", _); }
                 sxCapTween.raf = 0;
             }
             if (!from) { sxCapLastSnap = snap; sxCapRender(layer, branch, snap); return; }
@@ -399,7 +452,7 @@
                 // animations toggle is off, gliding when it is on).
                 // Presentation floors live in sxCapSnap/sxCapRender.
                 sxCapDraw(layer, branch, sxCapSnap(geo, branch));
-            } catch (err) { __sxErrLog("layout-interim-capsule-paint", err); }
+            } catch (err) { window.SX.sxErrLog("layout-interim-capsule-paint", err); }
         }
 
         const sxRenderMap = function(opts) { return sxRequestMapPaint(opts); };
@@ -425,6 +478,7 @@
         // so a burst of Mr calls inside one frame draws once, latest.
         let sxInterimPaintPending = !1, sxInterimPaintGeo = null;
         function sxRequestMapPaint(e = {}) {
+            try { sxMapWatchdogArm(); } catch (_) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("03e-map-paint.js:481", _); }
             sxInvalidatePairs(), layoutAutoSync(), refreshCenterRing(), sxSyncRailPx(), sxSyncMapFontBase();
             if (jn && !e.recovery) return !1;
             if (Rn) return On = {
@@ -452,6 +506,7 @@
             // run in one synchronous task, so it would read the same
             // state.) Later paints keep the early return.
             sxBootPaint = sxBootArm;
+            if (sxBootArm) sxBootFitPending = !0;
             Rn = !0;
             const release = () => {
                 if (Rn = !1, On && !jn) {
@@ -528,7 +583,7 @@
                             const g = sxInterimPaintGeo;
                             sxInterimPaintGeo = null;
                             if (!g || dkCtx !== ctx) return;
-                            try { sxInterimCapsulePaint(g); } catch (err) { __sxErrLog("layout-interim-capsule-paint", err); }
+                            try { sxInterimCapsulePaint(g); } catch (err) { window.SX.sxErrLog("layout-interim-capsule-paint", err); }
                         });
                     }
                     return !0;
@@ -550,7 +605,8 @@
                     } while (!step.done);
                     try {
                         sxStemFinaliseHook && sxStemFinaliseHook();
-                    } catch (_) { __sxErrLog("03e-map-paint:553", _); }
+                    } catch (_) { window.SX.sxErrLog("03e-map-paint:553", _); }
+                    if (!window.__sxFirstMapPaint) { window.__sxFirstMapPaint = !0; try { window.dispatchEvent(new Event("sx:first-map-paint")); } catch (_) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("03e-map-paint.js:609", _); } } if (sxBootFitPending && !fitSettleUserHold) { sxBootFitPending = !1; try { sxApplyMapFit(); } catch (_) { window.SX.sxErrLog("boot-fit-pending", _); } }
                     return !0;
                 } catch (e) {
                     return sxPauseMapPaint(e), !1;
@@ -568,14 +624,20 @@
             // does during a synchronous paint today.
             const gen = sxGenerateMapPaint(e), sxBudgetMs = sxChunkBudget;
             // Boot-race fix (2026-11-16): the skin loader bumps
-            // window.__SX_PAINT_GEN on every taxonomy swap. If the
+            // window.SX.SX_PAINT_GEN on every taxonomy swap. If the
             // generation moved since this paint started, the paint is
             // stale - abort quietly (no throw, no pause screen) and
             // let the queued re-render paint the new skin.
-            const sxPaintGen = window.__SX_PAINT_GEN || 0;
+            const sxPaintGen = window.SX.SX_PAINT_GEN || 0;
             const p = new Promise(resolve => {
                 const step = () => {
-                    if ((window.__SX_PAINT_GEN || 0) !== sxPaintGen) return void resolve(!1);
+                    if ((window.SX.SX_PAINT_GEN || 0) !== sxPaintGen) {
+                        // Stale abort must never strand an empty map: if
+                        // nothing queued behind us, request the repaint
+                        // ourselves (boot-fit pending survives to it).
+                        if (!On) { let sxRetry = 0; const sxRetryPaint = () => { if (jn) return; if (!Rn) { sxRequestMapPaint({ animate: !1 }); return; } if (++sxRetry < 40) /* raw timer: must survive bfcache/pagehide — retry: repaint after stale abort */ setTimeout(sxRetryPaint, 150); }; /* raw timer: must survive bfcache/pagehide — retry: repaint after stale abort */ setTimeout(sxRetryPaint, 60); }
+                        return void resolve(!1);
+                    }
                     const t0 = performance.now();
                     let s;
                     try {
@@ -590,14 +652,14 @@
                     const next = () => {
                         if (!fired) fired = !0, step();
                     };
-                    requestAnimationFrame(() => requestAnimationFrame(next)), setTimeout(next, 80);
+                    requestAnimationFrame(() => requestAnimationFrame(next)), SexcapadesRuntime.TimerManager.setTimeout(next, 80);
                 };
                 step();
             });
             p.then(ok => {
                 if (ok) try {
                     sxStemFinaliseHook && sxStemFinaliseHook();
-                } catch (_) { __sxErrLog("03e-map-paint:600", _); }
+                } catch (_) { window.SX.sxErrLog("03e-map-paint:600", _); }
                 // Boot close-up fix (2026-11-13): the boot opens on a
                 // hard-coded close-up of the centre avatar (the brief
                 // "hello" portrait) because the camera is set before
@@ -612,7 +674,7 @@
                 // A user camera move sets fitSettleUserHold via
                 // noteFitUserCamera(); when it is set, skip the
                 // pull-back and leave the user's camera alone.
-                if (ok && sxBootArm && !fitSettleUserHold) try { sxApplyMapFit(); } catch (_) { __sxErrLog("03e-map-paint:615", _); }
+                if (ok && !window.__sxFirstMapPaint) { window.__sxFirstMapPaint = !0; try { window.dispatchEvent(new Event("sx:first-map-paint")); } catch (_) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("03e-map-paint.js:677", _); } } if (ok && (sxBootFitPending || sxBootArm) && !fitSettleUserHold) { sxBootFitPending = !1; try { sxApplyMapFit(); } catch (_) { window.SX.sxErrLog("03e-map-paint:615", _); } }
             });
             return window.sxPaintPromise = sxPaintPromise = p, p.then(ok => (release(), sxPaintPromise === p && (window.sxPaintPromise = sxPaintPromise = null), ok), () => (release(), window.sxPaintPromise = null, !1));
         }

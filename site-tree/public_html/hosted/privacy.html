@@ -292,7 +292,7 @@
   <main class="page">
     <header class="sx-head">
       <!-- AVATAR-MUSIC -->
-      <button type="button" class="sx-avatar-btn sx-avatar-btn--corner" data-sx-display="Privacy" aria-pressed="false" aria-label="Play the verse for Privacy"><img src="https://sexcapades.io/hosted/guide-assets/yobitch-wave.webp" alt=""/><span class="sx-avatar-badge" aria-hidden="true">♪</span></button>
+      <a class="sx-avatar-btn sx-avatar-btn--corner" href="/songbook/" aria-label="Songbook — songs from the room" title="Songbook"><img src="https://sexcapades.io/hosted/guide-assets/yobitch-wave.webp" alt=""/></a>
       <div>
         <p class="eyebrow">Privacy policy</p>
         <h1>Privacy, without the fine print.</h1>
@@ -336,7 +336,9 @@
           <h2>Exports and sharing</h2>
         </div>
         <div class="copy">
-          <p>When you export your profile — as a PNG, SVG, PDF, or sync card — your profile data travels inside the file you download. That keeps it portable without putting it in an online account.</p>
+          <p>When you export your profile — as a .CapadesIO file, PNG, SVG, PDF, or sync card — your profile data travels inside the file you download, <strong>encrypted</strong>. Opening the file in a text editor shows only ciphertext, not your ratings, name, or contact details. The app decrypts it on import in the same taps as before; there is no password to remember. Honestly stated: because the app itself must be able to read what it imports, this encryption protects the file at rest and from casual reading — it is not secrecy from someone deliberately running the app's own code against your file.</p>
+          <p>Exports can carry a <strong>view-until window</strong> (1, 7, or 30 days). After it, the app refuses to open that copy, and tampering with the window breaks decryption. Expiry cannot claw back a copy someone already legitimately imported, or stop them remembering what they saw — it governs the app's willingness to open the file, not the existence of copies.</p>
+          <p>If you <strong>share to Discord</strong>, Steward (our Discord bot) stores your profile encrypted and serves it only under the scope and QR-key terms you chose: private (load only with a QR key), server (members can fetch it), temporary or permanent keys, each revocable. A view-until window stops Steward serving it and stops the app opening loaded copies. Sex-map profiles are never shared to Discord. Steward keeps a <strong>claim list</strong> — when someone loads a copy, the owner can see when, by which QR key, and which Discord user or device — and the owner can <strong>revoke</strong> the share at any time, deleting Steward's copy and revoking every QR key. Un-revoking restores serving under your saved terms; QR keys revive only when you un-revoke them individually.</p>
           <p>Exports include only what’s currently visible on your map, plus any contact information you choose to add. Select only what you want to share — hidden topics stay private.</p>
           <p>Sharing happens only when <strong>you</strong> choose to send or show that file. We don’t receive a copy and can’t access profiles you share.</p>
         </div>
@@ -348,7 +350,7 @@
           <h2>What’s inside a sync card</h2>
         </div>
         <div class="copy">
-          <p>The QR codes on a sync card contain your profile data. Anyone who scans them can read your ratings and import the profile.</p>
+          <p>A sync card's QR code is a key: scanning it loads your encrypted profile from Discord (see above), sealed to the scanning device. Older cards and profile-data QR sheets carry the profile itself, encrypted; anyone who scans every code can import it into the app.</p>
           <div class="callout"><strong>Treat a sync card like the profile itself:</strong> share it only with people you trust, and remember that someone you send it to may keep a copy.</div>
         </div>
       </section>
@@ -361,6 +363,7 @@
         <div class="copy">
           <p>If <strong>“Share anonymous ratings”</strong> is checked — on by default — saving the profile sends your ratings, the app version, and a random anonymous UUID to a database on sexcapades.io. Uncheck the box to opt out; nothing is sent. The UUID is generated on your device and kept only in the page’s temporary memory; it is not saved in localStorage and is not connected to a name, email address, or account.</p>
           <p>Anonymous contributions include: compact ratings, topic count, app version, and the random anonymous ID. Never: favorites, limits, notes, profile details, photos, or personal information.</p>
+          <p><strong>Reasons.</strong> The contribution also includes the reasons you marked influential or confirmed — as reason IDs only, with the pole and flank they belong to, whether they were discussed, and a version stamp for the reason list. No reason text you wrote, no notes, nothing veiled. Each submission is also kept as a timestamped snapshot, so how ratings and reasons change over time can be studied in aggregate; unchecking the box stops future submissions.</p>
           <p>You can submit a partially rated map; you do not need to rate every topic. Because the anonymous ID lives only in the page’s memory, saving again during the same visit updates your earlier submission — but reloading the page starts a fresh anonymous entry.</p>
           <p>No name, email address, account, IP address, or browser or device fingerprint is collected or stored with a survey submission. We use the submitted data to build aggregate statistics about how common different interests are in the community.</p>
           <p>Until we have at least 20 submissions, the results are noise—not a statistically significant finding—and we won’t claim otherwise.</p>
@@ -378,6 +381,7 @@
           <p><strong>Usage events.</strong> Separately, the site sends small anonymous pings: <span data-sx-sex-only>when you pass the age gate, and </span>once per visit with how long you stayed and how many topics you rated. These carry only a random anonymous ID plus the event itself — for example, whether you arrived via a flyer QR code. They fire automatically, with no opt-in and no on/off switch. They contain no personal information, no kink ratings, and no IP addresses. We use them to understand which pages are useful and where visitors drop off, and to build the community statistics described above.</p>
           <p data-sx-sex-only><strong>Age confirmation.</strong> The site’s age gate does not remember you between visits — each visit asks again, and the gate itself stores nothing about the confirmation. (The guide keeps its own separate age confirmation on your device.)</p><p data-sx-vanilla-only>This map has no age check — there is nothing to confirm.</p>
           <p>None of these pings contain your kink ratings.</p>
+          <p><strong>Statistics collection.</strong> To make the community statistics honest, the always-on pings also record, under the same random anonymous ID: which topics were shown to you and in what order, how long each was on screen, whether and how quickly you rated it and how often you revised it; which recorded reasons were shown or highlighted; ghost-rating confirm/dismiss counts; room join steps (scanned, joined, rated, stayed); device class (phone, tablet, laptop, desktop), entry view, browser language, how long since your last visit in rough buckets, and the path of maps you switched between; and a version stamp for the app and topic catalog. When a live room ends, anonymous aggregate counters are kept — room size, facilitator type, operation chosen, duration, topics covered — with no content and no identities; the sealed room mail itself is deleted as described below. These statistics are retained indefinitely for longitudinal research, are only ever published in aggregate with small groups suppressed, and never include private words, veiled material, or anything you typed. Usage statistics are always on and never gated behind a consent wall; the survey above is separate and opt-out.</p>
         </div>
       </section>
 
@@ -387,13 +391,28 @@
           <h2>Patreon purchase check</h2>
         </div>
         <div class="copy">
-          <p><strong>Only when you ask for it.</strong> If you buy a roster registration window on Patreon and tap "Verify my purchase" in the app, the app signs you in to Patreon and checks whether that purchase is on your account. That check tells the app who you are on Patreon, so it can confirm the purchase and unlock the window. The app never sees your payment details — Patreon keeps those. Nothing is checked unless you tap Verify, and your Patreon identity is not shared with anyone.</p>
+          <p><strong>Only when you ask for it.</strong> If you buy a roster registration window on Patreon and tap "Verify my purchase" in the app, the app signs you in to Patreon and checks whether that purchase is on your account. That check tells the app who you are on Patreon, so it can confirm the purchase and unlock the window. The same applies to the other paid tiers — private Discord voice ($5 for 30 days) and the church / large-group tier ($25 a month): Steward records only which tier the host or organization holds and when it expires, so it can open their private voice room; members never pay and no member payment identity is collected. Private voice rooms are invisible to non-members. The app never sees your payment details — Patreon keeps those. Nothing is checked unless you tap Verify, and your Patreon identity is not shared with anyone.</p>
         </div>
       </section>
 
       <section class="section">
         <div class="section-heading">
           <span class="number">07</span>
+          <h2>Live rooms</h2>
+        </div>
+        <div class="copy">
+          <p>When you join a live room, your phone talks to our relay so every phone can follow the same topic. What travels is sealed to the room: the topic being shown, ratings you record in the room, and the parts of your profile you chose to share with the host or the group — by default only agenda-topic ratings to the host, never your private or veiled material. A roster member's group copy catches up only within the sharing scope they chose, and only their own device can update it; guests are tonight-only unless the host invites them onto the roster.</p>
+          <p>A private word goes to exactly one person's device. The host does not see it, it never enters the shared feed or the room record, and it ends with the session or when revoked. Blind answers revealed together show only how many people are still thinking, never what anyone wrote, until the reveal.</p>
+          <p>The facilitator may wander to a neighboring map; each rating lands home on its own map under your profile, and the server refuses topics that do not belong in that room. The agenda clock runs on the server using step times and topic labels only. Voice, when the host enables it, runs through the host's own voice account; guests enter no keys and no account.</p>
+          <p><strong>Host statistics.</strong> If you host rooms, your own device keeps aggregate counters for your rooms only — rooms hosted, admitted seats, duration, topics and agenda steps covered, subgroups, facilitator type, and operation mix — shown to you in Scene Stager. They contain no content, no private or veiled material, and no one else's data, and they stay on your device.</p>
+          <p><strong>Conversational counters in live rooms.</strong> While a room runs, the host phone keeps a room-life ledger of counters and timestamps only — which topics were focused and by whom (host, facilitator, timer), time per topic against the original agenda, how long until the first visible response on a topic, speaker-identification turns and seconds (identification, not recorded audio; no audio is kept), typed-versus-dictated comment counts, Stay/Next/Suggest pace-vote counts, aggregate counts of shared-rating changes per flank, explicit "say that again / I'm lost" signal counts, and agenda or suggested topics never taken up. The facilitator and host see these during the room so the conversation can be paced and quiet seats invited in; named identification balance stays in the room and dies with it, seats that never identified are named only in rooms of five or more and never for veiled seats, and silence is never treated as a position. No content, private words, veiled material, or free text enters these counters, private and veiled ratings are excluded, and safety signals are never used as engagement or emotion data — activity counters are counts of acts, never an emotion measure. When the room ends, only aggregate counters without names, seat IDs, or topic IDs join the host's own-device statistics, and anonymous room-close counters are kept only for rooms of five or more admitted seats (smaller rooms store zeros for these fields).</p>
+          <p>Anonymous usage counts (section 05) are always on and are never gated behind a consent wall; they carry no ratings and no personal information. The anonymous survey is separate and opt-out.</p>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-heading">
+          <span class="number">08</span>
           <h2>What we don’t do</h2>
         </div>
         <div class="copy">
@@ -410,7 +429,7 @@
 
       <section class="section">
         <div class="section-heading">
-          <span class="number">08</span>
+          <span class="number">09</span>
           <h2>Questions?</h2>
         </div>
         <div class="copy">
@@ -420,7 +439,7 @@
     </article>
 
     <footer>
-      <p>Last updated October 15, 2026</p>
+      <p>Last updated December 20, 2026</p>
       <p data-sx-sex-only><a href="mailto:help@sexcapades.io">help@sexcapades.io</a></p>
     </footer>
   </main>

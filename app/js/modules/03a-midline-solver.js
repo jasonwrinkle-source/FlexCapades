@@ -471,7 +471,7 @@
             try {
                 sxSettleDone = "repulsion" === mode ? sxRepulsionRun(d) : sxAnnealRun(d, mode);
             } catch (err) {
-                __sxErrLog("anneal-settle", err), sxSettleDone = !1;
+                window.SX.sxErrLog("anneal-settle", err), sxSettleDone = !1;
             }
         }
         // ---- Crossing-number readout (Fleet2 Item2): the read-only
@@ -542,7 +542,7 @@
                     fontStatus = document.fonts.status;
                     if (document.fonts.check) fontCheck = document.fonts.check('650 16px "Source Sans 3"');
                 }
-            } catch (_) { __sxErrLog("03a-midline-solver:545", _); }
+            } catch (_) { window.SX.sxErrLog("03a-midline-solver:545", _); }
             const fontSize = [ 0, 1, 2, 3 ].map(sxFontSize), iconR = [ 0, 1, 2, 3 ].map(d => d ? sxIconRadius(d) : 0);
             const prSnap = { topicIcon: pr.topicIcon, categoryIcon: pr.categoryIcon, subcategoryIcon: pr.subcategoryIcon, centerX: pr.centerX, centerY: pr.centerY, centerRadius: pr.centerRadius };
             const tagScale = { 2: sxControlScale(2, prSnap.topicIcon), 3: sxControlScale(3, prSnap.topicIcon) };
@@ -550,7 +550,7 @@
             try {
                 const v = gen1SpokeBaseRadius();
                 if (Number.isFinite(v) && v > 0) rim = v;
-            } catch (_) { __sxErrLog("03a-midline-solver:553", _); }
+            } catch (_) { window.SX.sxErrLog("03a-midline-solver:553", _); }
             const mnSnap = { branchOverrides: mn.branchOverrides, kinkOverrides: mn.kinkOverrides, subcatOverrides: mn.subcatOverrides, stagger: mn.stagger, staggerDensity: mn.staggerDensity, collision: mn.collision, spokeLen: mn.spokeLen, subLen: mn.subLen, pad: mn.pad, repulsion: mn.repulsion, repulsionEnabled: mn.repulsionEnabled, branchSpokeAutoShrink: mn.branchSpokeAutoShrink, subcatSpokeAutoShrink: mn.subcatSpokeAutoShrink, autoShrinkFactor: mn.autoShrinkFactor, solverMidline: mn.solverMidline, fontScale: mn.fontScale, centerRingScale: mn.centerRingScale, leafOvergrowth: mn.leafOvergrowth, mapSliders: mn.mapSliders };
             const order = (typeof h !== "undefined" && h || []).map(b => ({ name: b && b.name, n: b && b.topics ? b.topics.length : 0 }));
             const branch = (branches || []).map(br => ({
@@ -702,8 +702,8 @@
                 generations: Object.assign({}, generations)
             };
         }
-        window.__sxCrossingMeasure = sxCrossingMeasure;
-        window.__sxCrossingMeasureExcluded = () => sxCrossingMeasure(!0);
+        window.SX.sxCrossingMeasure = sxCrossingMeasure;
+        window.SX.sxCrossingMeasureExcluded = () => sxCrossingMeasure(!0);
         // STAGED SCORING FOR ANNEAL (ruled 2026-11-02, Jason): while a
         // cascade run is active (sxAnnealStageCtx set by dkRunCascade),
         // the run's judged cloud score is STAGED by run phase. From the
@@ -759,5 +759,5 @@
             });
             return total;
         }
-        window.__sxCrossingStagedCloud = (branch, adjacent) => sxCrossingStagedCloud(branch, !!adjacent);
-        window.__sxAnnealStageState = () => sxAnnealStageCtx ? { branch: sxAnnealStageCtx.branch, adjacent: !!sxAnnealStageCtx.adjacent } : null;
+        window.SX.sxCrossingStagedCloud = (branch, adjacent) => sxCrossingStagedCloud(branch, !!adjacent);
+        window.SX.sxAnnealStageState = () => sxAnnealStageCtx ? { branch: sxAnnealStageCtx.branch, adjacent: !!sxAnnealStageCtx.adjacent } : null;

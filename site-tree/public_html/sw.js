@@ -13,7 +13,7 @@ var CORE_URLS = [
   '/hosted/gate.html',
   '/hosted/app.html',
   '/hosted/quickstart.html',
-  '/hosted/guide.html',
+  '/hosted/companion.html',
   '/manifest.json',
   /* Per-skin icons (2026-11-18, rainbow build): the precache carries
      the Flex icons the shared manifest references, at their new
@@ -90,8 +90,39 @@ function offlineApiResponse() {
   });
 }
 
+/* Android share_target (2026-12-18): Chrome for Android does not
+   implement file_handlers/launchQueue file association, so the
+   installed PWA receives .CapadesIO profiles through the Android
+   share sheet instead. Stash shared file texts in a dedicated cache
+   (survives the build-cache purge) and redirect into the app, whose
+   launch consumer imports and deletes the stash. */
 self.addEventListener('fetch', function (event) {
   var req = event.request;
+  var shareUrl;
+  try { shareUrl = new URL(req.url); } catch (e) { shareUrl = null; }
+  if (req.method === 'POST' && shareUrl && shareUrl.pathname === '/share-target/') {
+    event.respondWith((async function () {
+      try {
+        var form = await req.formData();
+        var files = form.getAll('files');
+        var collected = [];
+        for (var i = 0; i < files.length; i++) {
+          var f = files[i];
+          if (f && typeof f.text === 'function') {
+            collected.push({ name: f.name || 'profile.CapadesIO', text: await f.text() });
+          }
+        }
+        if (collected.length) {
+          var cache = await caches.open('sx-shared-files');
+          await cache.put('/__sx_shared_files', new Response(JSON.stringify(collected), {
+            headers: { 'Content-Type': 'application/json' }
+          }));
+        }
+      } catch (e) { /* fall through to the app; import picker remains */ }
+      return Response.redirect('/?shared-profile=1', 303);
+    })());
+    return;
+  }
   if (req.method !== 'GET') return;
   var url;
   try {

@@ -1,0 +1,234 @@
+/* Full-name view selector (classic retired 2026-12-18). The
+   flowbar was retired 2026-12-19, and the selector numbers with
+   it later that day: Stager and Sentinel first, then Setter and
+   Scribe under one "Optional preparation" label. */
+.sx-ui-switch-item {
+  border-bottom: 1px solid rgba(128, 128, 128, 0.35);
+  opacity: 0.85;
+  text-decoration: none;
+  box-sizing: border-box;
+}
+#viewNavMenu {
+  max-height: calc(100dvh - 16px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-gutter: stable;
+}
+body.sx-talk-mode .sx-talk-group {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5em;
+}
+body.sx-talk-mode .sx-talk-group-hint {
+  font-weight: 400;
+  opacity: 0.7;
+  text-transform: none;
+  letter-spacing: normal;
+}
+
+/* Sentinel room layout (Jason, 2026-12-18): left pane squished
+   narrow (GibberWear/safety), room card takes the wide right pane
+   so the topic widget uses the width instead of leaving a blank
+   half. */
+@media (min-width: 901px) {
+  .safety-sections {
+    grid-template-columns: minmax(290px, 360px) minmax(0, 1fr);
+    grid-auto-flow: dense;
+    align-items: start;
+  }
+  #sxSentinelRoom { grid-column: 2; }
+}
+#sxSentinelRoom [data-room-topic-widget],
+#sxSentinelRoom .sx-placard-widget {
+  margin-inline: auto;
+  width: 100%;
+}
+
+/* Copy prompt sits beside the closed manual-path disclosure, never
+   behind its triangle. The disclosure keeps only prompt text /
+   download. */
+.sx-manual-prompt-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.sx-manual-prompt-row > details {
+  flex: 1 1 260px;
+}
+.sx-manual-prompt-row > .sx-copy-prompt-surfaced {
+  flex: 0 0 auto;
+  margin-top: 2px;
+}
+
+/* General rule: primary action surfaced beside its disclosure,
+   never only behind the closed triangle. */
+.sx-disclosure-primary-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.sx-disclosure-primary-row > details {
+  flex: 1 1 260px;
+  min-width: 0;
+}
+.sx-disclosure-primary-row > .sx-primary-surfaced {
+  flex: 0 0 auto;
+  margin-top: 2px;
+  position: sticky;
+  top: 8px;
+}
+.sx-phase-preset-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 8px;
+  font-size: 13px;
+}
+.sx-phase-preset-label select {
+  padding: 6px 8px;
+  border-radius: 6px;
+}
+
+/* Scribe Discussion/Story segmented control (2026-12-16): both forms
+   surfaced compactly on every map; no disclosure hiding Story. */
+.sx-form-segmented {
+  display: inline-flex;
+  gap: 2px;
+  padding: 3px;
+  border-radius: 10px;
+  background: var(--paper-2, rgba(128, 128, 128, 0.18));
+  flex-wrap: wrap;
+}
+.sx-form-segment {
+  display: inline-flex;
+  align-items: center;
+  min-height: 30px;
+  padding: 4px 12px;
+  border-radius: 7px;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 650;
+  color: var(--muted, #94a3b8);
+}
+.sx-form-segment input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+.sx-form-segment:has(input:checked) {
+  background: var(--panel, rgba(103, 232, 249, 0.16));
+  color: var(--ink, #e2e8f0);
+  box-shadow: 0 1px 5px rgba(0, 0, 0, 0.18);
+}
+.sx-form-segment:has(input:focus-visible) {
+  outline: 2px solid rgba(103, 232, 249, 0.8);
+  outline-offset: 1px;
+}
+
+/* Mode hierarchy (2026-12-16): Form (Discussion/Story) beside
+   Mode (Co-explore the map / Explore each other); operations
+   Cross/Straight/Circle Minus subordinate to Explore each other. */
+.sx-mode-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 8px;
+}
+.sx-mode-legend,
+.sx-operation-legend {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--muted, #94a3b8);
+}
+.sx-operation-legend { margin-top: 8px; }
+.sx-form-segment:has(input:disabled) {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* Story sub-options (Jason, 2026-12-18): presentation, delivery,
+   and the one nuanced length control sit indented under Story,
+   visible only when Story is chosen. Compact: no explanatory
+   body text — the length explanation is the legend's hover tip. */
+.sx-story-suboptions {
+  margin: 8px 0 2px 18px;
+  padding: 8px 0 2px 14px;
+  border-left: 2px solid var(--line, rgba(148, 163, 184, 0.35));
+  display: grid;
+  gap: 6px;
+}
+.sx-story-suboptions[hidden] { display: none; }
+.sx-story-suboptions-label {
+  margin: 2px 0 0;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--muted, #94a3b8);
+}
+.sx-story-suboptions .scribe-length-field {
+  padding: 6px 10px 8px;
+  gap: 4px;
+}
+.sx-story-suboptions .scribe-length-controls {
+  grid-template-columns: 72px minmax(110px, auto) minmax(120px, auto);
+  justify-content: start;
+}
+.sx-story-suboptions .scribe-length-field input,
+.sx-story-suboptions .scribe-length-field select { height: 32px; }
+
+/* Stager density (Jason, 2026-12-19): QR in first viewport,
+   no blank-space scrolling. Compact spacing, prose in tooltips,
+   two-column top on wide screens with sticky QR. */
+#sceneScoutDialog .dialog-head{padding:8px 14px 6px}
+#sceneScoutDialog .dialog-head h2{margin:0}
+#sceneScoutSubtitle{margin:2px 0 0;font-size:13px}
+#sceneScoutDialog>.dialog-body{padding:8px 14px 12px;gap:8px}
+#groupBuilderPanel h3,#groupBuilderPanel h4{margin:6px 0 2px}
+#groupBuilderPanel p{margin:2px 0;line-height:1.35}
+#groupBuilderPanel .safety-row{gap:6px}
+#groupBuilderPanel .action-btn{min-height:34px;padding:5px 10px}
+#groupBuilderPanel .safety-hint{font-size:12.5px;line-height:1.35}
+#groupBuilderPanel [data-group-profiles]{margin:2px 0}
+#groupBuilderPanel [data-group-profiles] li{padding:3px 0;line-height:1.35}
+#groupBuilderPanel .sentinel-disclosure>summary{padding:2px 0}
+.stager-top{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 16px;align-items:start}
+.stager-top-controls{display:grid;gap:4px;align-content:start;min-width:0}
+[data-group-room-qr]{position:sticky;top:0;text-align:center}
+[data-group-room-qr]:empty{display:none}
+.stager-qr-label{margin:0 0 2px}
+[data-group-room-qr] img{display:block;width:200px;height:200px}
+[data-group-join-link]{max-width:200px;margin:2px auto 0;font-size:11px;line-height:1.3;color:var(--muted)}
+#castBuilderEvaluatePanel h3{margin:6px 0 2px}
+#castBuilderEvaluatePanel p{margin:2px 0}
+@media(max-width:720px){
+  .stager-top{grid-template-columns:1fr}
+  [data-group-room-qr]{position:static;justify-self:center}
+}
+
+/* Context-sensitive help (Jason, 2026-12-19): ? opens menu and
+   arms click-to-help together. */
+body.sx-help-mode, body.sx-help-mode * { cursor: help !important; }
+.sx-help-highlight { outline: 3px solid #ffd166 !important; outline-offset: 2px; }
+.sx-help-hint { position: fixed; left: 50%; bottom: 18px; transform: translateX(-50%);
+  z-index: 4000; background: #1d2433; color: #fff; border: 1px solid #ffd166;
+  border-radius: 999px; padding: 10px 18px; font-size: 14px; max-width: 92vw;
+  text-align: center; box-shadow: 0 8px 30px rgba(0,0,0,.45); }
+.sx-help-hint[hidden] { display: none; }
+.sx-help-context-item { border-bottom: 1px solid rgba(255,209,102,.5); }
+.sx-help-tip { font-style: italic; opacity: .85; }
+/* Scene hierarchy in view selector: Optional preparation label
+   and its Setter/Scribe items share the same left edge as every
+   other section and item — no nested-submenu indent (Jason
+   2026-12-20; the 22px shift of 2026-12-19 read as too much). */
+
+/* Header-surfaced copy/download (Jason, 2026-12-19): in the
+   disclosure header row, normal flow — never sticky/floating. */
+.sx-header-surfaced{display:inline-flex;gap:6px;flex-wrap:wrap;vertical-align:middle;margin-left:10px}
+.sx-header-surfaced .action-btn{padding:4px 10px;font-size:12px}

@@ -91,7 +91,7 @@
             let labelW = 0;
             try {
                 labelW = Za.measure(label || "", isChild && !isSubcat ? sxFontCoef(3) : sxFontCoef(2));
-            } catch (e) { __sxErrLog("layout-measure", e); }
+            } catch (e) { window.SX.sxErrLog("layout-measure", e); }
             return Math.max(iconR + rr.ELEMENT_CLEARANCE * padRep * fs, iconR + rr.CONTROL_STATION * fs, labelW * fs / 2 + 34 * padRep * fs);
         }
         // The target for one item: far enough from its hub that its own
@@ -378,7 +378,7 @@
                             });
                         });
                     });
-                } catch (_) { __sxErrLog("layout-scoped-centers", _); }
+                } catch (_) { window.SX.sxErrLog("layout-scoped-centers", _); }
                 return centers.captureFields = fields, centers;
             }
             if (dkCtx) {
@@ -414,7 +414,7 @@
                             });
                         });
                     });
-                } catch (_) { __sxErrLog("layout-scoped-centers", _); }
+                } catch (_) { window.SX.sxErrLog("layout-scoped-centers", _); }
                 return centers;
             }
             try {
@@ -425,7 +425,7 @@
                         y: Number(el.dataset.layoutY)
                     });
                 });
-            } catch (_) { __sxErrLog("layout-scoped-centers", _); }
+            } catch (_) { window.SX.sxErrLog("layout-scoped-centers", _); }
             return centers;
         }
         // Scoped-solve ring-auto (Stage 3, T5): the declared ring
@@ -505,7 +505,7 @@
 //                 }), nearest.forEach((n, X) => {
 //                     targetSet.has(n) && ring.add(X);
 //                 });
-//             } catch (_) { __sxErrLog("layout-scoped-ring", _); }
+//             } catch (_) { window.SX.sxErrLog("layout-scoped-ring", _); }
 //             return targetSet.forEach(B => ring.delete(B)), Array.from(ring);
 //         }
         // Scoped-solve freeze replay (Stage 3, T2): run inside fr() at

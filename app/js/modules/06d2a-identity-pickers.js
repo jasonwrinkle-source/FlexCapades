@@ -38,7 +38,7 @@
                 if (shouldSave && "function" == typeof rp.saveNow) {
                     if (rp.saveNow()) sxClearProfileDirty(id);
                 }
-            } catch (err) { __sxErrLog("sx-merge-save", err); }
+            } catch (err) { window.SX.sxErrLog("sx-merge-save", err); }
         }
         const Zy = {};
         function sxOpenTestChooser(t = Mt) {
@@ -591,6 +591,14 @@
             });
         });
         const jb = e.byId("rolePicker"), qb = e.byId("roleTrigger"), Hb = e.byId("roleTriggerLabel"), Wb = e.byId("roleMenu"), Ub = e.byId("roleTooltip");
+        // Role and "I call myself" are ONE field (Jason, 2026-12-19):
+        // on Sex the dropdown carries the sex roles plus the
+        // self-declared label groups; on every other map it carries
+        // that map's archetypes and NO sex roles. Storage stays split
+        // underneath (roles / selfLabels) so nothing already saved
+        // moves or is lost.
+        let sxRolePickerSkin = "", sxRolePickerPid = null;
+        const sxRolePickerMeta = new Map();
         function sxNormalizeRoles(e) {
             const t = Array.isArray(e) ? e : [ e ], n = [];
             return t.forEach(e => {
@@ -601,28 +609,43 @@
         function sxRoleLabelsText(e, t = " + ") {
             return sxNormalizeRoles(e).map(e => ub[e].label).join(t);
         }
+        function sxReadUnifiedSelection() {
+            return [ ...Gg.selectedOptions ].map(e => e.value);
+        }
         function sxReadRoleSelection() {
-            return sxNormalizeRoles([ ...Gg.selectedOptions ].map(e => e.value));
+            // Sex roles are editable only on Sex; elsewhere the stored
+            // roles ride through untouched (never shown, never erased).
+            if ("sexcapades" !== sxRolePickerSkin) return sxNormalizeRoles(sxRolePickerPid ? st[sxRolePickerPid] : []);
+            return sxNormalizeRoles(sxReadUnifiedSelection());
         }
         function sxApplyRoleSelection(e) {
             const t = new Set(sxNormalizeRoles(e));
             [ ...Gg.options ].forEach(e => {
-                e.selected = t.has(e.value);
+                if (Object.prototype.hasOwnProperty.call(ub, e.value)) e.selected = t.has(e.value);
             });
+            sxRefreshRolePicker();
+        }
+        function sxApplyUnifiedSelection(values) {
+            const t = new Set(values);
+            [ ...Gg.options ].forEach(e => { e.selected = t.has(e.value); });
+            sxRefreshRolePicker();
         }
         function sxRefreshRolePicker() {
-            const e = new Set(sxReadRoleSelection()), t = sxRoleLabelsText([ ...e ]);
-            Hb.textContent = t || "Choose up to 5…", qb.title = t || "Choose up to five roles",
+            const e = new Set(sxReadUnifiedSelection());
+            const t = [ ...e ].map(v => (sxRolePickerMeta.get(v) || {}).label || v).join(" + ");
+            const counts = { role: 0, label: 0 };
+            e.forEach(v => { const m = sxRolePickerMeta.get(v); if (m) counts[m.kind]++; });
+            Hb.textContent = t || "Choose up to 5…", qb.title = t || "Choose up to five — self-declared, unrated, never used in scoring or matching",
             Wb.querySelectorAll("[data-role-value]").forEach(t => {
-                const n = e.has(t.dataset.roleValue);
-                t.setAttribute("aria-selected", String(n)), t.setAttribute("aria-disabled", String(e.size >= 5 && !n));
+                const n = e.has(t.dataset.roleValue), m = sxRolePickerMeta.get(t.dataset.roleValue);
+                t.setAttribute("aria-selected", String(n)), t.setAttribute("aria-disabled", String(!!m && counts[m.kind] >= 5 && !n));
             });
         }
         function sxHideRoleTooltip() {
             Ub.hidden = !0, Wb.querySelectorAll('[aria-describedby="roleTooltip"]').forEach(e => e.removeAttribute("aria-describedby"));
         }
         function sxShowRoleTooltip(e) {
-            const t = ub[e.dataset.roleValue];
+            const t = sxRolePickerMeta.get(e.dataset.roleValue) || ub[e.dataset.roleValue];
             if (!t) return;
             sxHideRoleTooltip(), Ub.textContent = t.description || t.label, popularitySourceLine(Ub, e.dataset.roleValue), Ub.hidden = !1, e.setAttribute("aria-describedby", "roleTooltip");
             const n = e.getBoundingClientRect(), i = Ub.getBoundingClientRect();
@@ -644,21 +667,21 @@
                 block: "nearest"
             }));
         }
-        n(Wb, cb.map(e => `<button class="sexuality-option" type="button" role="option" data-tooltip-tap-first data-role-value="${sxEscapeHtmlText(e)}" aria-selected="false">${sxEscapeHtmlText(ub[e].label + popularitySuffix(e))}</button>`).join("")),
         qb.addEventListener("click", () => Wb.hidden ? sxOpenRolePicker() : sxCloseRolePicker(!0)), qb.addEventListener("keydown", e => {
             [ "ArrowDown", "ArrowUp", "Enter", " " ].includes(e.key) && (e.preventDefault(),
             sxOpenRolePicker());
         }), Wb.addEventListener("click", e => {
             const t = __sxClosestAction(e.target, "roleValue");
             if (!t) return;
-            const n = new Set(sxReadRoleSelection()), i = t.dataset.roleValue;
+            const n = new Set(sxReadUnifiedSelection()), i = t.dataset.roleValue, meta = sxRolePickerMeta.get(i);
             if (n.has(i)) n.delete(i); else {
-                if (!(n.size < 5)) return sm.textContent = "Choose no more than five roles.", void t.focus({
+                const kindCount = [ ...n ].filter(v => (sxRolePickerMeta.get(v) || {}).kind === (meta || {}).kind).length;
+                if (!(kindCount < 5)) return sm.textContent = "Choose no more than five.", void t.focus({
                     preventScroll: !0
                 });
                 n.add(i);
             }
-            sxApplyRoleSelection([ ...n ]), sxRefreshRolePicker(), t.focus({
+            sxApplyUnifiedSelection([ ...n ]), t.focus({
                 preventScroll: !0
             }), sxShowRoleTooltip(t);
         }), Wb.addEventListener("pointerdown", e => {
@@ -690,6 +713,101 @@
                 block: "nearest"
             });
         });
+        // Self-declared "I call myself" profile labels (2026-12-17,
+        // Jason rulings): the poles of the retired BDSM archetypes
+        // (t0423), Top / bottom / side (t0407), and Erotic love
+        // styles (t0420) topics, grouped by source topic. Unrated;
+        // never in scoring, match math, or aggregates. Shown only
+        // on the Sex surface (vanilla law).
+        const SX_SELF_LABEL_GROUPS = [ {
+            source: "BDSM archetypes",
+            topic: "t0423",
+            labels: [ [ "archetype:sovereign", "Sovereign (Dominant / Master)" ], [ "archetype:caregiver", "Daddy/Mommy" ], [ "archetype:primal", "Primal (Hunter)" ], [ "archetype:sadist", "Sadist (Tormentor / Sensual)" ], [ "archetype:brat", "Brat (Rebel / Provoker)" ], [ "archetype:slave", "Submissive (Slave / Devotee)" ], [ "archetype:masochist", "Masochist" ], [ "archetype:primal-prey", "Primal (Prey)" ], [ "archetype:brat-tamer", "Brat-tamer" ] ]
+        }, {
+            source: "Top / bottom / side",
+            topic: "t0407",
+            labels: [ [ "seat:top", "Top" ], [ "seat:side", "Side" ], [ "seat:bottom", "Bottom" ] ]
+        }, {
+            source: "Erotic love styles",
+            topic: "t0420",
+            labels: [ [ "love-style:eros", "Eros (Passionate)" ], [ "love-style:ludus", "Ludus (Playful)" ], [ "love-style:storge", "Storge (Companionate)" ], [ "love-style:pragma", "Pragma (Practical)" ], [ "love-style:mania", "Mania (Obsessive)" ], [ "love-style:agape", "Agape (Altruistic)" ] ]
+        } ];
+        const SX_SELF_LABELS = Object.fromEntries(SX_SELF_LABEL_GROUPS.flatMap(g => g.labels.map(([ v, label ]) => [ v, {
+            label,
+            source: g.source
+        } ])));
+        function sxNormalizeSelfLabels(e) {
+            const t = Array.isArray(e) ? e : [ e ], n = [];
+            return t.forEach(e => {
+                const t = String(e || "").trim().toLowerCase();
+                (Object.prototype.hasOwnProperty.call(SX_SELF_LABELS, t) || /^map-archetype:[a-z0-9-]+:[a-z0-9-]+$/.test(t)) && !n.includes(t) && n.push(t);
+            }), n;
+        }
+        function sxSelfLabelsText(e, t = ", ") {
+            return sxNormalizeSelfLabels(e).map(v => {
+                if (SX_SELF_LABELS[v]) return SX_SELF_LABELS[v].label;
+                const key = v.split(":")[2] || "";
+                const entry = (typeof window !== "undefined" && window.SEXCAPADES_SAMPLE_PROFILES || {})[key];
+                return (entry && entry.name) || key.split("-").map(w => w ? w[0].toUpperCase() + w.slice(1) : w).join(" ");
+            }).join(t);
+        }
+        // Suggestions from archived retired-topic ratings: the
+        // highest-rated poles (positive only, up to three per
+        // source topic) come back pre-checked and marked
+        // "suggested" in the editor. Nothing is converted or
+        // stored until the person saves — unchecking is the veto.
+        function sxSuggestedSelfLabels(pid) {
+            const out = [];
+            if (!pid || sxNormalizeSelfLabels(sxSelfLabels[pid]).length) return out;
+            const prefix = { t0423: "archetype:", t0407: "seat:", t0420: "love-style:" };
+            (droppedKeyRecords[pid] || []).forEach(rec => {
+                if (!rec || rec.section !== "ratings" || !prefix[rec.key]) return;
+                const value = rec.value;
+                if (!value || "object" != typeof value) return;
+                Object.entries(value).filter(([ pole, v ]) => Number(v) > 0 &&
+                    Object.prototype.hasOwnProperty.call(SX_SELF_LABELS, prefix[rec.key] + pole))
+                    .sort((a, b) => Number(b[1]) - Number(a[1])).slice(0, 3)
+                    .forEach(([ pole ]) => {
+                        const label = prefix[rec.key] + pole;
+                        out.includes(label) || out.push(label);
+                    });
+            });
+            return out;
+        }
+        function sxRenderSelfLabels(pid) {
+            // Configure the ONE Role / "I call myself" dropdown for
+            // this profile's map. No checkbox list anywhere.
+            const field = e.byId("profileDetailsRoleField"), labelEl = e.byId("roleFieldLabel");
+            const skin = String((pid && profileSkins[pid]) || (typeof window !== "undefined" && window.SX.SX_ACTIVE_SKIN) || "").toLowerCase();
+            sxRolePickerSkin = skin, sxRolePickerPid = pid || null;
+            if (labelEl) labelEl.textContent = "I call myself";
+            const storedLabels = sxNormalizeSelfLabels(pid ? sxSelfLabels[pid] : []);
+            let groups, selected;
+            if ("sexcapades" === skin) {
+                const suggested = new Set(sxSuggestedSelfLabels(pid));
+                groups = [ { source: "Roles", items: cb.map(v => [ v, ub[v].label + popularitySuffix(v), "role", ub[v].description ]) },
+                    ...SX_SELF_LABEL_GROUPS.map(g => ({ source: g.source, items: g.labels.map(([ v, label ]) => [ v, label + (suggested.has(v) && !storedLabels.includes(v) ? " (suggested)" : ""), "label", `${g.source} — self-declared, unrated` ]) })) ];
+                selected = [ ...sxNormalizeRoles(pid ? st[pid] : []), ...storedLabels.filter(v => !v.startsWith("map-archetype:")), ...suggested ];
+            } else {
+                const samples = (typeof window !== "undefined" && window.SEXCAPADES_SAMPLE_PROFILES) || {};
+                const archetypes = Object.keys(samples).filter(k => samples[k] && samples[k].kind !== "sample" && samples[k].payload && samples[k].payload.ratings);
+                groups = [ { source: "This map's archetypes", items: archetypes.map(k => [ `map-archetype:${skin}:${k}`, samples[k].name || k, "label", "Self-selected archetype label for this map, unrated — never used in scoring or matching" ]) } ];
+                selected = storedLabels.filter(v => v.startsWith(`map-archetype:${skin}:`));
+            }
+            sxRolePickerMeta.clear();
+            groups.forEach(g => g.items.forEach(([ v, label, kind, description ]) => sxRolePickerMeta.set(v, { label: label.replace(/ \(suggested\)$/, ""), kind, description })));
+            if (field) field.hidden = !sxRolePickerMeta.size;
+            n(Gg, groups.map(g => `<optgroup label="${sxEscapeHtmlText(g.source)}">${g.items.map(([ v, label ]) => `<option value="${sxEscapeHtmlText(v)}">${sxEscapeHtmlText(label)}</option>`).join("")}</optgroup>`).join(""));
+            n(Wb, groups.map(g => `<div class="sexuality-group-label" role="presentation">${sxEscapeHtmlText(g.source)}</div>${g.items.map(([ v, label ]) => `<button class="sexuality-option" type="button" role="option" data-tooltip-tap-first data-role-value="${sxEscapeHtmlText(v)}" aria-selected="false">${sxEscapeHtmlText(label)}</button>`).join("")}`).join(""));
+            sxApplyUnifiedSelection(selected);
+        }
+        function sxReadSelfLabelSelection() {
+            if (!sxRolePickerMeta.size) return null; // no options on this map: leave stored labels untouched
+            const picked = sxReadUnifiedSelection().filter(v => (sxRolePickerMeta.get(v) || {}).kind === "label");
+            const shown = new Set([ ...sxRolePickerMeta.entries() ].filter(([, m]) => "label" === m.kind).map(([ v ]) => v));
+            const kept = sxNormalizeSelfLabels(sxRolePickerPid ? sxSelfLabels[sxRolePickerPid] : []).filter(v => !shown.has(v));
+            return sxNormalizeSelfLabels([ ...kept, ...picked ]);
+        }
         const ev = [ ...e.all("[data-profile-info]") ];
         function sxSetProfileInfoOpen(t, n, i = !1) {
             const a = e.one(`[data-profile-info-popover="${t.dataset.profileInfo}"]`);
@@ -708,7 +826,7 @@
             t.addEventListener("blur", () => {
                 "true" !== t.getAttribute("aria-expanded") && sxSetProfileInfoOpen(t, !1);
             });
-        }), window.__sxOnPtr( e => {
+        }), window.SX.sxOnPtr( e => {
             mb.hidden || pb.contains(e.target) || sxCloseGenderPicker(), Pb.hidden || Cb.contains(e.target) || sxCloseOrientationPicker(),
             Wb.hidden || jb.contains(e.target) || sxCloseRolePicker(), __sxClosestAction(e.target, "profileInfo") || ev.forEach(e => sxSetProfileInfoOpen(e, !1));
         }, !0), window.addEventListener("resize", () => {

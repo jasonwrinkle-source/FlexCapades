@@ -17,7 +17,7 @@
 .sx-match-rings{display:block;width:min(300px,70vw);height:auto;margin:0 auto}
 .sx-ring-topics{margin:6px 0 0;padding-left:18px;color:var(--muted);font-size:13px;line-height:1.5}
 .sx-ring-listing{display:grid;gap:4px}
-.profile-tab-heat{position:absolute;z-index:3;left:50%;bottom:0;transform:translateX(-50%);display:inline-flex;flex-direction:row;align-items:center;justify-content:center;gap:2px;height:14px;min-height:14px!important;margin-left:0;max-width:100%;overflow:visible;padding:0 2px;border:0;border-radius:5px;background:transparent;color:var(--muted);font-size:10px;font-weight:700;line-height:1;opacity:.75;touch-action:manipulation;white-space:nowrap}
+.profile-tab-heat{position:absolute;z-index:3;left:50%;bottom:0;transform:translateX(-50%);display:inline-flex;flex-direction:row;align-items:center;justify-content:center;gap:2px;height:24px;min-height:24px!important;margin-left:0;max-width:100%;overflow:visible;padding:0 2px;border:0;border-radius:5px;background:transparent;color:var(--muted);font-size:10px;font-weight:700;line-height:1;opacity:.75;touch-action:manipulation;white-space:nowrap}
 .profile-tab-heat .sx-heat-zone{order:0;font-size:9px;line-height:1}
 .profile-tab-heat svg{width:10px;height:10px;flex:0 0 auto;display:block}
 .sx-heat-popover{display:grid;gap:8px;justify-items:stretch}
@@ -90,7 +90,7 @@
 .outline-search-wrap{flex:1 1 180px;min-width:140px;max-width:320px}
 .outline-search-input{width:100%;min-height:44px;padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:var(--paper-2);color:var(--ink);font-size:16px}
 .mark-ratings{display:grid;gap:8px;margin:4px 0 12px}
-.mark-rating{display:grid;grid-template-columns:200px minmax(0,1fr) 64px auto;gap:8px;align-items:center;font-size:14px;font-weight:700}
+.mark-rating{display:grid;grid-template-columns:200px minmax(0,1fr) auto;gap:8px;align-items:center;font-size:14px;font-weight:700}
 .mark-rating[hidden]{display:none!important}
 .mark-rating>span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
 .mark-rating input[type=range]{width:100%;height:28px;padding:0;appearance:none;-webkit-appearance:none;background:transparent;cursor:pointer}
@@ -99,9 +99,9 @@
 .mark-rating input[type=range]::-moz-range-track{height:10px;border:1px solid var(--line-strong);border-radius:5px;background:linear-gradient(90deg,var(--red-deep),var(--curious),var(--green-deep))}
 .mark-rating input[type=range]::-moz-range-thumb{width:15px;height:15px;border:3px solid var(--panel);border-radius:50%;background:#fff;box-shadow:0 1px 4px #00000073}
 .mark-rating input[type=range]:focus-visible{outline:2px solid var(--focus);outline-offset:2px;border-radius:6px}
-.mark-rating output{width:64px;text-align:right;font-weight:650;color:var(--muted)}
+.mark-rating output{display:none} /* numbers not reported on widgets (owner 2026-12-12) */
 .mark-rating button{min-height:32px;padding:4px 8px;border:1px solid var(--line);border-radius:7px;background:var(--paper-2)}
-@media (max-width:760px){.mark-rating{grid-template-columns:120px minmax(0,1fr) 56px auto}.mark-rating output{width:56px}}
+@media (max-width:760px){.mark-rating{grid-template-columns:120px minmax(0,1fr) auto}}
 .branch-heat{pointer-events:none}
 /* Relation connectors are a focus affordance. At a search zoom their
    non-scaling dashes read as thick leftover lines, and they only
@@ -198,8 +198,10 @@ details.scene-phase ul {
 .outline-inline-readout .mark-tri-stat{display:inline-flex;align-items:center;gap:3px;cursor:help;}
 .outline-inline-readout .mark-tri-stat span{cursor:help;font-weight:600;}
 .outline-inline-readout .mark-tri-stat span:hover{text-decoration:underline;}
-.outline-rating-trilinear{display:flex!important;flex-direction:column!important;width:100%!important;min-width:260px;max-width:480px;gap:3px!important;padding:2px 0;}
-.outline-trilinear-poles{display:flex;justify-content:space-between;align-items:flex-end;position:relative;width:calc(100% - 3.8ch);margin:0 0 2px 0;padding:0 2px;font-size:11px;line-height:1.2;}
+/* Full available row width (owner ruling 2026-12-12): no 480px cap — that legacy gradient-row limit left the cross-slider track short and centred under full-width pole labels. */
+.outline-rating-trilinear{display:flex!important;flex-direction:column!important;width:100%!important;min-width:260px;max-width:none;align-items:stretch;gap:3px!important;padding:2px 0;}
+/* Pole labels align to the track: compact cross-slider inset is 34px, so the bar spans track-left to track-right and the centre pole sits at track centre. */
+.outline-trilinear-poles{display:flex;justify-content:space-between;align-items:flex-end;position:relative;width:auto;margin:0 34px 2px;padding:0;font-size:11px;line-height:1.2;}
 .outline-trilinear-pole{cursor:help;transition:opacity 0.15s ease;}
 .outline-trilinear-pole:hover{text-decoration:underline;opacity:1;}
 .outline-trilinear-pole.tri-pole-left{text-align:left;max-width:33%;color:#f87171;font-weight:600;}
@@ -208,7 +210,7 @@ details.scene-phase ul {
 .outline-trilinear-slider-row{display:flex;align-items:center;gap:8px;width:100%;}
 .outline-trilinear-slider-row input[type=range]{flex:1 1 auto;width:100%;height:32px;margin:0;appearance:none;-webkit-appearance:none;background:transparent;cursor:crosshair;touch-action:pan-y}.outline-trilinear-slider-row input[type=range]::-webkit-slider-runnable-track{height:10px;border:1px solid var(--line-strong);border-radius:5px;background:linear-gradient(90deg,var(--red-deep),var(--curious),var(--green-deep))}.outline-trilinear-slider-row input[type=range]::-webkit-slider-thumb{width:20px;height:20px;margin-top:-6px;appearance:none;-webkit-appearance:none;border:3px solid var(--panel);border-radius:50%;background-color:var(--outline-thumb,var(--line-strong));box-shadow:0 1px 4px #00000073;cursor:grab}.outline-trilinear-slider-row input[type=range]::-moz-range-track{height:10px;border:1px solid var(--line-strong);border-radius:5px;background:linear-gradient(90deg,var(--red-deep),var(--curious),var(--green-deep))}.outline-trilinear-slider-row input[type=range]::-moz-range-thumb{width:15px;height:15px;border:3px solid var(--panel);border-radius:50%;background-color:var(--outline-thumb,var(--line-strong));box-shadow:0 1px 4px #00000073;cursor:grab}.outline-trilinear-slider-row input[type=range].is-unrated::-webkit-slider-thumb{border-style:dashed;opacity:.55}.outline-trilinear-slider-row input[type=range].is-unrated::-moz-range-thumb{border-style:dashed;opacity:.55}.outline-trilinear-slider-row input[type=range].is-unrated::-webkit-slider-runnable-track{opacity:.6}.outline-trilinear-slider-row input[type=range].is-unrated::-moz-range-track{opacity:.6}
 .outline-trilinear-slider-row output{flex:0 0 3ch;min-width:3ch;text-align:right;font-size:11px;font-weight:600;}
-#markRatings.is-trilinear .mark-rating{display:grid!important;grid-template-areas:"poles poles poles" "slider output clear";grid-template-columns:1fr auto auto!important;align-items:center;gap:8px 12px;width:100%!important;max-width:100%!important;padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:var(--paper-2);box-sizing:border-box;}
+#markRatings.is-trilinear .mark-rating{display:grid!important;grid-template-areas:"poles poles" "slider clear";grid-template-columns:1fr auto!important;align-items:center;gap:8px 12px;width:100%!important;max-width:100%!important;padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:var(--paper-2);box-sizing:border-box;}
 #markRatings.is-trilinear .mark-rating[hidden]{display:none!important;}
 #markRatings.is-trilinear #markGiveLabel{grid-area:poles;width:100%;overflow:visible!important;white-space:normal!important;min-width:0;}
 #markRatings.is-trilinear #markGive{grid-area:slider;width:100%;min-width:140px;height:28px;}
@@ -256,19 +258,23 @@ body.sx-no-importers [data-test-choice="checklist"] {
 #profileTabs{min-width:0;scrollbar-width:thin}
 #profileTabs .profile-tab-button{touch-action:pan-x pan-y}
 
-/* Promote Hot List, Scene Sentinel, Scene Setter & Scribe from modal dialogs to
-   in-page views inside main.shell under the shared header.intro (Item #5). */
+/* Promote Hot List, Scene Sentinel, Scene Setter, Scribe & Scene Steward from
+   modal dialogs to in-page views inside main.shell under the shared header.intro
+   (Item #5, compacted 2026-12-07: ~1/3 view header height with inline participants
+   and right-side clearance for the overhanging header avatar/rings). */
 .sx-app-view[hidden]:not([open]){display:none!important}
 body[data-sx-view] main.shell>.toolbar,
 body[data-sx-view] main.shell>.workspace{display:none!important}
 .sx-app-view[open]:not([hidden]){
   position:relative!important;
   inset:auto!important;
+  flex:1 1 0!important;
   width:100%!important;
   max-width:none!important;
-  height:calc(100dvh - var(--sx-view-header-height,104px) - 8px)!important;
+  height:auto!important;
+  min-height:0!important;
   max-height:none!important;
-  margin:0!important;
+  margin:4px 0 0!important;
   padding:0!important;
   border:1px solid var(--line)!important;
   border-radius:10px!important;
@@ -278,20 +284,128 @@ body[data-sx-view] main.shell>.workspace{display:none!important}
   overflow:hidden;
 }
 #outlineDialog.sx-app-view[open]:not([hidden]),
-#safetyDialog.sx-app-view[open]:not([hidden]){display:block!important}
+#safetyDialog.sx-app-view[open]:not([hidden]){display:flex!important;flex-direction:column!important}
+#outlineDialog.sx-app-view[open]:not([hidden])>.outline-shell,
+#safetyDialog.sx-app-view[open]:not([hidden])>.safety-shell{flex:1 1 0;min-height:0;height:100%}
+#sceneScoutDialog.sx-app-view[open]:not([hidden]),
 #negotiationDialog.sx-app-view[open]:not([hidden]),
-#scribeChoiceDialog.sx-app-view[open]:not([hidden]){
+#scribeChoiceDialog.sx-app-view[open]:not([hidden]),
+#stewardRoom.sx-app-view[open]:not([hidden]){
   display:grid!important;
   grid-template-rows:auto minmax(0,1fr)!important;
 }
 .sx-app-view .sx-titlebar{
-  min-height:48px!important;
+  min-height:36px!important;
   height:auto!important;
   max-height:none!important;
-  padding:6px 14px!important;
+  padding:4px 124px 4px 14px!important;
 }
 .sx-app-view .sx-titlebar>.sx-brand,
 .sx-app-view .sx-titlebar>.sx-guide-slot{display:none!important}
-.sx-app-view .dialog-head{padding:12px 16px;border-bottom:1px solid var(--line);background:var(--paper-2)}
-.sx-app-view .dialog-body{padding:16px;overflow-y:auto;min-height:0;display:grid;gap:14px;align-content:start}
+#outlineDialog.sx-app-view .outline-head{padding:6px 14px;gap:4px 10px}
+.sx-app-view>.dialog-head{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:6px 12px;
+  padding:6px 124px 6px 14px;
+  min-height:38px;
+  border-bottom:1px solid var(--line);
+  background:var(--paper-2);
+}
+.sx-app-view>.dialog-head>div{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:baseline;
+  gap:2px 10px;
+  min-width:0;
+  flex:1 1 auto;
+}
+.sx-app-view>.dialog-head .head-title-row{
+  display:inline-flex;
+  align-items:baseline;
+  gap:8px;
+  flex:0 0 auto;
+}
+.sx-app-view>.dialog-head h2{
+  font-size:21px;
+  line-height:1.1;
+  margin:0;
+  white-space:nowrap;
+}
+.sx-app-view>.dialog-head .dialog-profile-list{
+  display:inline-flex;
+  align-items:center;
+  margin:0;
+  padding:1px 8px;
+  border:1px solid var(--line-strong);
+  border-radius:999px;
+  background:var(--panel);
+  color:var(--ink);
+  font-size:12px;
+  font-weight:700;
+  line-height:1.3;
+  white-space:nowrap;
+}
+.sx-app-view>.dialog-head .dialog-profile-list:empty,
+.sx-app-view>.dialog-head .dialog-profile-list[hidden]{display:none}
+.sx-app-view>.dialog-head p:not(.dialog-profile-list){
+  margin:0;
+  color:var(--muted);
+  font-size:12.5px;
+  line-height:1.3;
+  flex:1 1 260px;
+  min-width:0;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+}
+.sx-app-view>.dialog-head p[hidden]{display:none}
+.sx-app-view>.dialog-body{padding:14px 16px 24px;overflow-y:auto;overscroll-behavior:contain;min-height:0;display:grid;gap:14px;align-content:start}
+@media(max-width:900px){
+  .sx-app-view .sx-titlebar{padding-right:14px!important}
+  .sx-app-view>.dialog-head{padding:6px 14px}
+  .sx-app-view>.dialog-head p:not(.dialog-profile-list){white-space:normal}
+}
 
+
+
+/* Single-topic placard slider (2026-12-12): less appeal -> this
+   appeals pole bar over a full-width track aligned like the cross
+   sliders (38px inset each side). */
+#markRatings.is-single .mark-rating{display:grid!important;grid-template-areas:"poles poles" "slider clear";grid-template-columns:1fr auto!important;align-items:center;gap:4px 12px;width:100%!important;max-width:100%!important;box-sizing:border-box}
+#markRatings.is-single #markGiveLabel{grid-area:poles;display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin:0 38px;overflow:visible!important;white-space:normal!important;font-size:12px;font-weight:800}
+#markRatings.is-single .mark-single-less{color:var(--muted)}
+#markRatings.is-single .mark-single-more{color:var(--green);text-align:right}
+#markRatings.is-single #markGive{grid-area:slider;width:calc(100% - 76px);margin:0 38px;min-width:140px}
+#markRatings.is-single #markGiveOut{grid-area:output}
+#markRatings.is-single #markGiveClear{grid-area:clear}
+/* AI surfaces disclosure refactor (Concept A pattern, 2026-12-15):
+   primary actions stay visible; secondary controls tuck behind
+   disclosure triangles with plain-English hovertips. */
+.sx-ai-disclosure{border:1px solid var(--line);border-radius:10px;background:rgba(15,23,42,.45);padding:8px 12px}
+.sx-ai-disclosure>summary{cursor:pointer;font-size:13px;font-weight:700;color:#a5f3fc;padding:6px 0;list-style-position:outside}
+.sx-ai-disclosure>summary:hover,.sx-ai-disclosure>summary:focus-visible{color:#cffafe;text-decoration:underline;text-underline-offset:3px}
+.sx-ai-disclosure[open]>summary{margin-bottom:8px}
+.sx-ai-disclosure-body{display:grid;gap:12px}
+.scribe-advanced-details .sx-ai-disclosure-body{grid-template-columns:repeat(auto-fit,minmax(min(440px,100%),1fr));align-items:start}
+.narration-voice-details{flex:1 1 260px}
+.narration-voice-body{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+/* QR authenticate / Discord offer dialogs (2026-12-19): native
+   dialog with bounded height and its own scroll; block label so
+   the key input never overlays the explanatory text. */
+dialog.sx-qr-sync-dialog{max-width:min(92vw,560px);max-height:88dvh;overflow-y:auto;overscroll-behavior:contain;border:1px solid var(--line,#334155);border-radius:14px;background:var(--panel,#0f172a);color:var(--ink,#e2e8f0);padding:18px 20px;box-sizing:border-box}
+/* These dialogs are a plain stack of many children, not the
+   head/body pair the global dialog[open] two-row grid assumes:
+   under that grid the second child (the intro paragraph) gets
+   the minmax(0,1fr) row and is crushed when content exceeds
+   max-height, painting its text over the following labels. */
+dialog.sx-qr-sync-dialog[open]{display:block}
+dialog.sx-qr-sync-dialog::backdrop{background:rgba(2,6,23,.7)}
+dialog.sx-qr-sync-dialog h2{margin:0 0 10px}
+dialog.sx-qr-sync-dialog p{line-height:1.45;margin:0 0 12px}
+dialog.sx-qr-sync-dialog label{display:grid;gap:6px;margin:0 0 12px;font-weight:600}
+dialog.sx-qr-sync-dialog label:has(>input[type=checkbox]){display:flex;align-items:center;gap:8px}
+dialog.sx-qr-sync-dialog input:not([type=checkbox]){box-sizing:border-box;width:100%;padding:9px 10px;border-radius:8px}
+dialog.sx-qr-sync-dialog input[type=checkbox]{width:18px;height:18px;margin:0;flex:0 0 18px;accent-color:var(--focus,#67e8f9)}
+dialog.sx-qr-sync-dialog img{max-width:100%}

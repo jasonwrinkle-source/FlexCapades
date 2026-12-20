@@ -1,0 +1,21 @@
+# Capades MCP server routes (2026-12-16).
+# Canonical endpoint https://capades.io/mcp — the document-root
+# .htaccess rewrites /mcp and the root well-known routes in here.
+# This file covers /mcp/<route> on capades.io and the legacy
+# mcp.capades.io host, whose docroot is this folder (so /mcp,
+# /authorize, /.well-known/... all land here too).
+RewriteEngine On
+
+# Apache/CGI strips Authorization unless passed through explicitly.
+RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
+
+RewriteRule ^mcp$ mcp.php [L]
+RewriteRule ^(authorize|token|register|room)/?$ mcp.php?route=$1 [L,QSA]
+RewriteRule ^\.well-known/(oauth-protected-resource|oauth-authorization-server|openid-configuration)(/mcp)?/?$ mcp.php?route=.well-known/$1 [L,QSA]
+
+# Library and private material are never web-readable. (Secrets live
+# outside the docroot in ../../mcp-private/ regardless.)
+<FilesMatch "^(lib|config|interactions)\.php$">
+    Require all denied
+</FilesMatch>
+Options -Indexes

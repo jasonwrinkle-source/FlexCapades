@@ -1,4 +1,6 @@
-# The Songbook — v5.2
+# The Songbook — v5.3
+
+**December 17, 2026** · [U9 — The Shape We Make](universal-set/U9-The-Shape-We-Make.md) joins the Universal Set as a companion to U1. Its refrain gives the room a voice. “A room where a conversation can see itself.”
 
 The songs of TaxoPolemics and Flexcapades, in git from v5.1 on
 (2026-11-21); v5.1.1 (2026-11-24) fills the gaps; v5.1.2 (2026-11-25)
@@ -21,7 +23,7 @@ house byline is now on every sheet. Byline on every sheet: Jason Mark
 Wrinkle & Yolanda Biche et al.
 
 **The generation prompt for this version is
-[`SONGBOOK-v5.2-PROMPT.md`](SONGBOOK-v5.2-PROMPT.md)** — hand it to the
+[`SONGBOOK-v5.3-PROMPT.md`](SONGBOOK-v5.3-PROMPT.md)** — hand it to the
 songwriter and it produces the whole book.
 
 ## Shape
@@ -37,7 +39,8 @@ Two tiers, matching the thing itself (one engine, many maps):
   U3 "Rate What You Hold", U4 "Three Operations", U5 "Bring Your Map",
   U6 "The Meeting After the Meeting" (carried over from the explainer
   album), U7 "Many Views Under One Roof" (the views tour),
-  U8 "Cards, Sheets, Packs & Veils" (how hypermaps travel).
+  U8 "Cards, Sheets, Packs & Veils" (how hypermaps travel),
+  U9 “The Shape We Make” (one question seen from several rooms).
 - **`per-skin/`** — one signature song per skin: Sexcapades,
   Poliscapades, Forescapades, Aesthcapades, Chemcapades,
   Dharmacapades, Expericapades, Mattercapades, Philoscapades,

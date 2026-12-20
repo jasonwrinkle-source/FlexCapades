@@ -101,9 +101,10 @@
                             }), d.push(`${e} → ${n.map(([e, t]) => `${sxNodePath(e)} · ${t}`).join(" + ")}${M ? ` · ${M}` : null !== A ? ` · ${A}` : ""}${$ && "Fantasy Only" !== M ? " · Fantasy Only" : ""}${E && "Already Tried" !== M ? " · Already Tried" : ""}`), 
                             void u++;
                         }
-                        const I = sxMatchHtmlFetish(e);
+                        const sxMR = sxImportMatchResolve(e, s, sxMatchHtmlFetish);
+                        const I = sxMR.match;
                         if (!I) return void l.push(`Line ${h}: “${e}” was not recognized or has no matching topic.`);
-                        const P = sxResolveAliasTarget(I, e, s);
+                        const P = sxMR.resolved;
                         if (!P) return void l.push(`Line ${h}: “${e}” maps only to a broad branch, so it was skipped; rate its individual topics instead.`);
                         const L = P.id;
                         // Importer rework Part B/C: a "(watching)" /
@@ -227,22 +228,33 @@
                     };
                 }(String(t || "")); else if ("json" === n) try {
                     i = JSON.parse(String(t || ""));
+                    // Encrypted exports and Steward shares arrive as
+                    // the AES-GCM envelope (2026-12-19): decrypt
+                    // before validation, or the envelope itself is
+                    // rejected as "not a valid current Capades
+                    // profile" — the QR-key load failure.
+                    if (window.SX.sxProfileCrypto.isEncrypted(i))
+                        return window.SX.sxProfileCrypto.decrypt(i)
+                            .then(d => this.validate("shared", d));
                 } catch (e) {
-                    throw new Error("This JSON file does not contain readable Sexcapades profile data.");
+                    throw new Error("This JSON file does not contain readable Capades profile data.");
                 } else if ("pdf" === n) try {
                     i = JSON.parse(function(e) {
                         const t = new TextDecoder("latin1").decode(e), i = t.indexOf("sexcapades-profile:");
-                        if (i < 0) throw new Error("This PDF does not contain Sexcapades profile data.");
+                        if (i < 0) throw new Error("This PDF does not contain Capades profile data.");
                         const a = t.slice(i + 19).match(/^([A-Za-z0-9+/=]+)/);
-                        if (!a) throw new Error("This PDF does not contain Sexcapades profile data.");
+                        if (!a) throw new Error("This PDF does not contain Capades profile data.");
                         return decodeURIComponent(escape(atob(a[1])));
                     }(t));
+                    if (window.SX.sxProfileCrypto.isEncrypted(i))
+                        return window.SX.sxProfileCrypto.decrypt(i)
+                            .then(d => this.validate("shared", d));
                 } catch (e) {
                     if (e && /does not contain/.test(e.message || "")) throw e;
                     throw new Error("The embedded PDF profile data is not readable.");
                 } else {
                     if ("png" === n) return async function(e) {
-                        if (![ 137, 80, 78, 71, 13, 10, 26, 10 ].every((t, n) => e[n] === t)) throw new Error("This PNG does not contain Sexcapades profile data.");
+                        if (![ 137, 80, 78, 71, 13, 10, 26, 10 ].every((t, n) => e[n] === t)) throw new Error("This PNG does not contain Capades profile data.");
                         let t = 8, n = null, i = "", sxSawIend = !1, sxSexSeen = !1;
                         for (;t + 12 <= e.length; ) {
                             const a = new DataView(e.buffer, e.byteOffset + t, 4).getUint32(0), r = t + 12 + a;
@@ -287,13 +299,14 @@
                         // before IEND is truncated, not restored: the
                         // old loop returned the payload in that case.
                         if (!sxSawIend) throw new Error("The PNG profile data is incomplete.");
-                        if (!n) throw new Error("This PNG does not contain Sexcapades profile data.");
+                        if (!n) throw new Error("This PNG does not contain Capades profile data.");
                         return {
                             payload: n,
                             vcard: i
                         };
-                    }(t).then(e => ({
-                        payload: this.validate("shared", e.payload),
+                    }(t).then(async e => ({
+                        payload: this.validate("shared",
+                            await window.SX.sxProfileCrypto.maybeDecrypt(e.payload)),
                         vcard: e.vcard || ""
                     }));
                     if ("qr" === n) return async function(e) {
@@ -309,17 +322,19 @@
                                 throw new Error("Unsupported profile-data QR format.");
                             }(String(e || "")));
                         } catch (e) {
-                            throw new Error("That QR code does not contain readable Sexcapades profile data.");
+                            throw new Error("That QR code does not contain readable Capades profile data.");
                         }
-                        if (t && "sexcapades" === t.a && 7 === t.v) return sxDecodeQrProfile(t, cu);
-                        if (t && "sexcapades" === t.a && 6 === t.v) return sxDecodeQrProfile(t, uu);
-                        if (t && "sexcapades" === t.a && (5 === t.v || 4 === t.v)) return sxRewriteLegacySlugs(sxDecodeQrProfile(t, pu));
+                        if (window.SX.sxProfileCrypto.isEncrypted(t))
+                            t = await window.SX.sxProfileCrypto.decrypt(t);
+                        if (t && ("sexcapades" === t.a || "capades" === t.a) && (7 === t.v || 8 === t.v || 9 === t.v)) return sxDecodeQrProfile(t, cu);
+                        if (t && ("sexcapades" === t.a || "capades" === t.a) && 6 === t.v) return sxDecodeQrProfile(t, uu);
+                        if (t && ("sexcapades" === t.a || "capades" === t.a) && (5 === t.v || 4 === t.v)) return sxRewriteLegacySlugs(sxDecodeQrProfile(t, pu));
                         if (sxIsProfilePayload(t)) return t;
-                        throw new Error("That QR code does not contain current Sexcapades profile data.");
+                        throw new Error("That QR code does not contain current Capades profile data.");
                     }(String(t || "")).then(e => this.validate("profile", e));
                     if ("share-link" === n) i = function(e) {
                         const t = sxDecodeBase64Url(e), n = new DataView(t.buffer, t.byteOffset, t.byteLength);
-                        if (t.length < 9 || 83 !== t[0] || 88 !== t[1] || 1 !== t[2]) throw new Error("This is not a readable Sexcapades share link.");
+                        if (t.length < 9 || 83 !== t[0] || 88 !== t[1] || 1 !== t[2]) throw new Error("This is not a readable Capades share link.");
                         if (n.getUint32(3) !== yu) throw new Error("This share link uses a different topic-map version.");
                         const i = t[7], a = t[8], r = 9 + i;
                         if (r + 3 * a !== t.length) throw new Error("This share link is incomplete.");
@@ -333,8 +348,9 @@
                             4 & d && (l[u] = !0), 8 & d && (c[u] = !0);
                         }
                         return {
-                            app: "sexcapades",
+                            app: "capades",
                             version: 16,
+                            taxonomyVersion: "2026-12-20.2", // current TAXONOMY_VERSION; literal keeps extracted decoders self-contained
                             profileName: (new TextDecoder).decode(t.slice(9, r)).trim() || "Shared hypermap",
                             ratings: o,
                             annotations: s,
@@ -368,15 +384,20 @@
                     }), t;
                 }
                 if ("compact" === e) {
-                    if (!t || "sexcapades" !== t.a || 7 !== t.v || !Array.isArray(t.r)) throw new Error("The compact profile data is not valid.");
+                    if (!t || ("sexcapades" !== t.a && "capades" !== t.a) || (7 !== t.v && 8 !== t.v && 9 !== t.v) || !Array.isArray(t.r)) throw new Error("The compact profile data is not valid.");
                     return t;
                 }
-                if ("shared" === e && t && "sexcapades-share" === t.app) {
-                    if (1 !== t.version || !Array.isArray(t.profiles) || !t.profiles.length) throw new Error("This Sexcapades share bundle is incomplete.");
+                if ("shared" === e && t && ("sexcapades-share" === t.app || "capades-share" === t.app)) {
+                    if (1 !== t.version || !Array.isArray(t.profiles) || !t.profiles.length) throw new Error("This Capades share bundle is incomplete.");
                     return t.profiles = t.profiles.map(e => this.validate("profile", e)), t;
                 }
-                if (sxRewriteLegacySlugs(t), !sxIsProfilePayload(t)) throw new Error("This is not a valid current Sexcapades profile.");
-                if (!("string" == typeof t.profileName ? t.profileName : "").trim()) throw new Error("This profile file does not include a profile name.");
+                if (sxRewriteLegacySlugs(t), !sxIsProfilePayload(t)) throw new Error("This is not a valid current Capades profile.");
+                if (!("string" == typeof t.profileName && t.profileName.trim() ? t.profileName : t.identity && "string" == typeof t.identity.defaultName ? t.identity.defaultName : "").trim()) throw new Error("This profile file does not include a profile name.");
+                // Cross-map is not a validation failure (2026-12-16):
+                // ingest creates/selects the identity on the current
+                // map with empty ratings, and refuses only the
+                // sample/reveal/pair cases. Serializing a remembered
+                // other-map profile likewise stays valid.
                 sxCheckSkinCompatibility(t);
                 return t;
             },
@@ -461,8 +482,8 @@
                     ingestProfileSections(n, e, sxConvNoteDropped, !0);
                     sxConvDropped.length && (droppedKeyRecords[n] = (droppedKeyRecords[n] || []).concat(sxConvDropped), sxConvDropped.forEach(rec => {
                         try {
-                            __sxErrLog("converter-drop", new Error(`${i}: dropped ${rec.section} key ${rec.key}`));
-                        } catch (e) { __sxErrLog("06c0-sync-card:455", e); }
+                            window.SX.sxErrLog("converter-drop", new Error(`${i}: dropped ${rec.section} key ${rec.key}`));
+                        } catch (e) { window.SX.sxErrLog("06c0-sync-card:455", e); }
                     }));
                     const s = "kinktest" === i ? "KinkTest.co.uk" : "checklist" === i ? "the Yes / No / Maybe checklist" : "bdsmtest" === i ? "BDSMtest.org" : "the copied FetLife profile", l = wt[n], c = ("kinktest" === i || "checklist" === i) && Boolean(Zk), d = c ? sxElapsedTestSeconds() : 0, u = "kinktest" === i ? ix.length : "checklist" === i ? ax.length : 0, p = c ? Object.values(Xk).filter(e => e.answer).length : 0;
                     const sxHits = Array.isArray(e.categoryHits) ? [ ...new Set(e.categoryHits.filter(e => "string" == typeof e && (isCatId(e) || isSubId(e)))) ] : [];
@@ -487,29 +508,41 @@
                     const sxApplied = Boolean(Object.keys(e.ratings || {}).length || Object.keys(e.annotations || {}).length || Object.keys(e.fantasyOnly || {}).length || Object.keys(e.alreadyTried || {}).length || Object.keys(e.notes || {}).length || Object.keys(e.children || {}).length || Object.keys(e.neutralNodes || {}).length || Object.keys(e.discreteNodes || {}).length || sxHits.length);
                     const sxUnmatched = "fetlife" === i && Array.isArray(e.unmappedFetishes) ? e.unmappedFetishes : [], sxNotApplied = "fetlife" === i && Array.isArray(e.notApplied) ? e.notApplied : [];
                     (sxUnmatched.length || sxNotApplied.length || sxConvDropped.length) && showConverterResultDialog(l, Object.keys(e.ratings || {}).length, sxUnmatched, sxNotApplied, sxConvDropped, s);
-                    "fetlife" === i && (sxOutlineSortMode = "interest"), (sxApplied || "fetlife" === i) && (sxApplied && (window.__sxOnDeck = !0), sxHits.length && (window.__sxCategoryHits = sxHits, window.__sxOutlineHits = new Set(sxHits)), (() => {
+                    "fetlife" === i && (sxOutlineSortMode = "interest"), (sxApplied || "fetlife" === i) && (sxApplied && (window.SX.sxOnDeck = !0), sxHits.length && (window.SX.sxCategoryHits = sxHits, window.SX.sxOutlineHits = new Set(sxHits)), (() => {
                         try {
                             Do.open || /#\/?(app\/)?(?:list|listview)\/?$/i.test(String(location.hash || "")) ? sxOpenHotList(n) : location.hash = "#app/listview";
-                        } catch (e) { __sxErrLog("listview-open", e); }
-                    })()), sxHits.length && "fetlife" === i && window.setTimeout(() => {
+                        } catch (e) { window.SX.sxErrLog("listview-open", e); }
+                    })()), sxHits.length && "fetlife" === i && /* raw timer: must survive bfcache/pagehide — poll chain: dialog close then summary */ window.setTimeout(() => {
                         try {
                             const rd = document.getElementById("importResultDialog");
                             if (rd && rd.open) {
-                                const iv = window.setInterval(() => {
+                                const iv = /* raw timer: must survive bfcache/pagehide — poll: dialog close then summary */ window.setInterval(() => {
                                     if (!rd.open) {
                                         window.clearInterval(iv);
-                                        try { showFetLifeBroadSummary(e); } catch (err) { __sxErrLog("listview-open", err); }
+                                        try { showFetLifeBroadSummary(e); } catch (err) { window.SX.sxErrLog("listview-open", err); }
                                     }
                                 }, 300);
                             } else showFetLifeBroadSummary(e);
-                        } catch (e) { __sxErrLog("listview-open", e); }
+                        } catch (e) { window.SX.sxErrLog("listview-open", e); }
                     }, 450);
                     return n;
                 }(this.validate("converter", t), n) : "shared" === sxKind ? function(e, sxOpts = {}) {
                     const t = an && sxListLiveSelections().length >= 2, n = t ? sxListLiveSelections() : [];
-                    if (e && "sexcapades-share" === e.app && 1 === e.version && Array.isArray(e.profiles) && e.profiles.length) {
+                    if (e && ("sexcapades-share" === e.app || "capades-share" === e.app) && 1 === e.version && Array.isArray(e.profiles) && e.profiles.length) {
                         if (e.profiles.some(profile=>profile?.blind === true)) throw new Error("Reveal profiles require individual import into an agreed encounter; no profiles were imported.");
-                        const i = e.profiles.map(e => yx.merge("profile", e, Object.assign({}, sxOpts, {
+                        // Selectable-skins bundle: this map's profile
+                        // imports normally; other maps' profiles park in
+                        // remembered storage (ratings intact) and restore
+                        // when that skin opens — cross-map ingest here
+                        // would drop their ratings to identity-only.
+                        const curSkin = String(window.SX.SX_ACTIVE_SKIN || "sexcapades").toLowerCase();
+                        const mine = e.profiles.filter(pr => String(pr.skin || "sexcapades").toLowerCase() === curSkin);
+                        const others = e.profiles.filter(pr => String(pr.skin || "sexcapades").toLowerCase() !== curSkin);
+                        const stashed = others.length && window.Sexcapades2xRememberProfiles && window.Sexcapades2xRememberProfiles.stashBundleProfiles
+                            ? window.Sexcapades2xRememberProfiles.stashBundleProfiles(others) : 0;
+                        if (stashed) sxShowStatusToast(`Saved ${stashed} profile${1 === stashed ? "" : "s"} for other maps (${others.map(pr => String(pr.skin || "sexcapades").toLowerCase()).join(", ")}) — open that map and the profile is there with its ratings.`, { persistent: !0 });
+                        if (!mine.length) { sxCloseModalDialog(Sg); return null; }
+                        const i = mine.map(e => yx.merge("profile", e, Object.assign({}, sxOpts, {
                             quiet: !0,
                             comparisonIds: n,
                             comparisonActive: t
@@ -537,7 +570,7 @@
                 let n;
                 const personId = t.person || Mt || (window.Sexcapades2xProfiles ? window.Sexcapades2xProfiles.getIds()[0] : null);
                 if ("profile" === e) n = sxBuildProfileRecord(personId); else if ("viewport" === e) n = sxSerializeProfileOut(personId, t.visibleIds, t.displayName || ""); else if ("export" === e) n = sxShareProfileSubset(personId, t.visibleIds, Boolean(t.includeProfileInfo), t.displayName || "", Boolean(t.blind)); else if ("sync-card" === e) n = serializeSyncCard(personId, t.visibleIds, t.displayName || "", Boolean(t.includeProfileInfo), Boolean(t.blind)); else {
-                    if ("compact" === e) return this.validate("compact", function(e, t = sxRatedNodeSet(e), n = !0, i = !1, strip = !1) {
+                    if ("compact" === e) return this.validate("compact", function(e, t = sxRatedNodeSet(e), n = !0, i = !1, strip = !1, includeActual = !1) {
                         const keepId = n && !strip;
                         // Gap 2 (2026-11-30) + Package B Phase 1 (2026-12-04): the compact record is a share
                         // (QR / share-link data), so Veiled topics are stripped at egress and its notes are
@@ -545,9 +578,93 @@
                         const pid = e;
                         const idk = k => ("undefined" != typeof Vw && Vw[k]) ? Vw[k] : k;
                         const veilAllowed = "function" == typeof sxVeilFilterAllowedIds ? sxVeilFilterAllowedIds(pid, t) : t;
-                        const a = id => !veilAllowed || veilAllowed.has(idk(id)), r = sxNormalizeContactRecord(ut[e]), o = Object.values(at[e] || {}).filter(e => a(e.id)), s = new Map(o.map((e, t) => [ e.id, t ])), l = e => hu.has(e) ? hu.get(e) : cu.length + s.get(e), c = e => Number.isFinite(Number(e)) ? Math.round(Number(e)) : null, d = Object.entries(vt[e] || {}).filter(([e, t]) => !isCatId(e) && a(e) && t && Number.isInteger(l(e)) && (Number.isFinite(Number(t.give)) || Number.isFinite(Number(t.receive)))).map(([e, t]) => [ l(e), c(t.give), c(t.receive) ]), u = Object.entries(Qe[e] || {}).filter(([e]) => a(e) && Number.isInteger(l(e))).map(([e, t]) => [ l(e), "favorite" === t ? 1 : "notinterested" === t ? 3 : 2 ]), p = Object.keys(Je[e] || {}).filter(e => a(e) && Number.isInteger(l(e))).map(e => l(e)), h = Object.keys(et[e] || {}).filter(e => a(e) && Number.isInteger(l(e))).map(e => l(e)), g = keepId ? Object.entries(tt[e] || {}).filter(([e]) => a(e) && Number.isInteger(l(e)) && sxIsNoteShared(pid, e)).map(([e, t]) => [ l(e), Array.isArray(t) ? t.join(" ") : String(t || "") ]).filter(e => e[1]) : [], m = o.map(e => [ e.label, hu.get(e.parentId) ]).filter(e => Number.isInteger(e[1])), f = sxNormalizeGenders(rt[e]), j = String(pz[e] || ""), y = sxNormalizeOrientations(ot[e]), b = sxNormalizeRoles(st[e]), v = sxNormalizeAgeText(lt[e]), w = sxNormalizeLocationText(ct[e]), k = String(nt[e] || ""), x = String(it[e] || ""), S = {
-                            a: "sexcapades",
-                            v: 7,
+                        const a = id => !veilAllowed || veilAllowed.has(idk(id)), r = sxNormalizeContactRecord(ut[e]), o = Object.values(at[e] || {}).filter(e => a(e.id)), s = new Map(o.map((e, t) => [ e.id, t ])), l = e => { const k = idk(e); return hu.has(k) ? hu.get(k) : cu.length + s.get(k); }, c = e => "number" == typeof e && Number.isFinite(e) ? Math.round(e) : null;
+                        // Compact v8 (2026-12-13): the back-QR encoder used to
+                        // carry only numeric give/receive entries, silently
+                        // dropping stance advocacy/receptivity, pole-keyed,
+                        // line, and bare-number ratings (16.6% of sample
+                        // entries survived; median stance sample kept zero).
+                        // Every rating shape now rides: numeric give/receive
+                        // stays in `r`; everything else goes in `x` as
+                        // [index, code, ...] with pole values in the topic's
+                        // declared pole order (the decoder reads the same
+                        // skin catalog), so no pole-key strings are sent.
+                        // Codes: 1 bare number, 2 line, 3 flat poles,
+                        // 4 advocacy/receptivity, 5 give/receive placements.
+                        // An object whose keys are not the declared poles
+                        // falls back to a literal {g:{...}} record, exact
+                        // values preserved. Oversize still refuses loudly
+                        // via the card fit check - never a silent drop.
+                        const sxCatalog = (window.SX && window.SX.SX_SKIN_TOPICS) || [];
+                        const sxDeclaredPoles = id => {
+                            const hit = sxCatalog.find(t => t.id === id);
+                            if (hit && hit.poles && hit.poles.length) return hit.poles.map(pl => pl.key);
+                            if ("function" == typeof sxWidgetConfig) {
+                                const w = sxWidgetConfig(id, pid);
+                                const ks = (w && (w.poleKeys || w.keys)) || [];
+                                if (ks.length) return ks;
+                            }
+                            return [];
+                        };
+                        const sxEncObj = (id, o) => {
+                            if (!o || "object" != typeof o) return null;
+                            const ks = Object.keys(o).filter(k => "number" == typeof o[k] && Number.isFinite(o[k]));
+                            if (!ks.length) return null;
+                            const declared = sxDeclaredPoles(id);
+                            const poleKs = ks.filter(k => "intensity" !== k && "line" !== k);
+                            if (declared.length && poleKs.every(k => declared.includes(k))) {
+                                return [ declared.map(k => c(o[k])), c(o.intensity), c(o.line) ];
+                            }
+                            const g = {};
+                            ks.forEach(k => { g[k] = o[k]; });
+                            return { g };
+                        };
+                        const d = [], sxX = [];
+                        Object.entries(vt[e] || {}).forEach(([rawId, t]) => {
+                            const id = idk(rawId);
+                            if (isCatId(id) || !a(rawId) || null == t) return;
+                            const idx = l(id);
+                            if (!Number.isInteger(idx)) return;
+                            if ("number" == typeof t) {
+                                if (Number.isFinite(t)) sxX.push([ idx, 1, Math.round(t) ]);
+                                return;
+                            }
+                            if ("object" != typeof t) return;
+                            const rest = Object.assign({}, t);
+                            if ("number" == typeof t.give || "number" == typeof t.receive) {
+                                d.push([ idx, c(t.give), c(t.receive) ]);
+                                delete rest.give;
+                                delete rest.receive;
+                            }
+                            const restKeys = Object.keys(rest);
+                            if (!restKeys.length) return;
+                            if (1 === restKeys.length && "number" == typeof rest.line) {
+                                sxX.push([ idx, 2, Math.round(rest.line) ]);
+                                return;
+                            }
+                            if (rest.advocacy || rest.receptivity) {
+                                const other = Object.assign({}, rest);
+                                delete other.advocacy;
+                                delete other.receptivity;
+                                sxX.push([ idx, 4, sxEncObj(id, rest.advocacy), sxEncObj(id, rest.receptivity),
+                                    Object.keys(other).length ? sxEncObj(id, other) : null ]);
+                                return;
+                            }
+                            if ((rest.give && "object" == typeof rest.give) || (rest.receive && "object" == typeof rest.receive)) {
+                                const other = Object.assign({}, rest);
+                                delete other.give;
+                                delete other.receive;
+                                sxX.push([ idx, 5, sxEncObj(id, rest.give), sxEncObj(id, rest.receive),
+                                    Object.keys(other).length ? sxEncObj(id, other) : null ]);
+                                return;
+                            }
+                            const flat = sxEncObj(id, rest);
+                            if (flat) sxX.push([ idx, 3, flat ]);
+                        });
+                        const u = Object.entries(Qe[e] || {}).filter(([e]) => a(e) && Number.isInteger(l(e))).map(([e, t]) => [ l(e), "favorite" === t ? 1 : "notinterested" === t ? 3 : 2 ]), p = Object.keys(Je[e] || {}).filter(e => a(e) && Number.isInteger(l(e))).map(e => l(e)), h = Object.keys(et[e] || {}).filter(e => a(e) && Number.isInteger(l(e))).map(e => l(e)), g = keepId ? Object.keys(tt[e] || {}).filter(e => a(e) && Number.isInteger(l(e))).map(e => [ l(e), sxNoteStringsFailSafe("sxSharedNoteStrings", pid, e).join(" ") ]).filter(e => e[1]) : [], m = o.map(e => [ e.label, hu.get(e.parentId) ]).filter(e => Number.isInteger(e[1])), f = sxNormalizeGenders(rt[e]), j = String(pz[e] || ""), y = sxNormalizeOrientations(ot[e]), b = sxNormalizeRoles(st[e]), v = sxNormalizeAgeText(lt[e]), w = sxNormalizeLocationText(ct[e]), k = String(nt[e] || ""), x = String(it[e] || ""), S = {
+                            a: "capades",
+                            v: 8,
+                            tv: "2026-12-20.2",
                             n: n ? wt[e] || "Profile" : "Shared profile",
                             r: d
                         };
@@ -555,13 +672,49 @@
                         // to the card budget (2026-11-17, ruled 3:1, v18, ~1300 combined:
                         // bio 975, terms 325). A blind card stays anonymous - no bio or
                         // terms. Everything else stays stripped.
-                        i && (S.k = 1), keepId && f.length && (S.g = f), keepId && j && (S.p = j), keepId && y.length && (S.s = y), keepId && b.length && (S.w = b), 
+                        i && (S.k = 1), keepId && f.length && (S.g = f), keepId && j && (S.p = j), keepId && y.length && (S.s = y), keepId && b.length && (S.w = b), keepId && !i && "function" == typeof sxNormalizeSelfLabels && sxNormalizeSelfLabels(sxSelfLabels[e]).length && (S.sl = sxNormalizeSelfLabels(sxSelfLabels[e])), 
                         keepId && v && (S.y = v), keepId && w && (S.l = w), keepId && sxCountFilledContacts(r) && (S.c = r), keepId && k && (S.b = k), 
                         keepId && x && (S.u = x), strip && !i && k && (S.b = k.slice(0, 975)), strip && !i && x && (S.u = x.slice(0, 325)), keepId && (S.e = sxClampVeilLevel(vpt[e]), vht[e] && (S.f = 1), S.j = sxClampVeilLevel(vpt[e]), vht[e] && (S.z = 1)), m.length && (S.d = m), 
-                        u.length && (S.m = u), p.length && (S.h = p), h.length && (S.i = h), g.length && (S.t = g);
+                        sxX.length && (S.x = sxX), u.length && (S.m = u), p.length && (S.h = p), h.length && (S.i = h), g.length && (S.t = g);
                         const $ = keepId ? sxNormalizeTimers(mt[e]) : {};
-                        return Object.keys($).length && (S.q = $), S;
-                    }(t.person, t.allowedIds, !1 !== t.includeProfileInfo, Boolean(t.blind), Boolean(t.stripIdentity)));
+                        Object.keys($).length && (S.q = $);
+                        // Compact v9 (2026-12-13): actual-experience
+                        // placements ride only under the explicit D028
+                        // sharing control (owner-authorized for QR);
+                        // omitted unless included, Veil-scoped, never
+                        // on a blind card. `ac` rows are
+                        // [index, anchorVersion, position] - lossless,
+                        // absence stays absence. v9 is emitted only
+                        // when actuals are present, so older readers
+                        // refuse loudly instead of silently dropping
+                        // the layer; without actuals the payload stays
+                        // v8 exactly as before.
+                        if (includeActual && !i && "function" == typeof sxActualAttach) {
+                            const sxHolder = {};
+                            sxActualAttach(sxHolder, pid, {mode:"qr", includeActual:true, allowedIds:(veilAllowed instanceof Set ? veilAllowed : t), passesVeil:id=>sxTopicPassesVeil(id,pid)});
+                            const sxAc = Object.entries(sxHolder.actualRatings || {})
+                                .filter(([id]) => a(id) && Number.isInteger(l(id)))
+                                .map(([id, v]) => [ l(id), v.anchorVersion, v.position ]);
+                            if (sxAc.length) { S.ac = sxAc; S.v = 9; }
+                        }
+                        // Cross-map identity (2026-12-16): pi carries
+                        // [profileUuid, defaultName, defaultAbout] and
+                        // sk the map these ratings belong to, so a
+                        // card scanned on another map creates/selects
+                        // the same-ID empty profile instead of importing
+                        // other-map ratings. Gender/pronouns already
+                        // ride as g/p. Additive fields: older readers
+                        // ignore them, version unchanged. Never on a
+                        // blind or identity-stripped card.
+                        if (keepId && !i && "function" == typeof sxProfileIdentity) {
+                            const sxIdent = sxProfileIdentity(pid);
+                            if (sxIdent && sxIdent.id) {
+                                S.pi = [ sxIdent.id, sxIdent.defaultName, sxIdent.defaultAbout ];
+                                S.sk = ("undefined" != typeof profileSkins && profileSkins[pid]) || (typeof window !== "undefined" && window.SX && window.SX.SX_ACTIVE_SKIN) || "sexcapades";
+                            }
+                        }
+                        return S;
+                    }(t.person, t.allowedIds, !1 !== t.includeProfileInfo, Boolean(t.blind), Boolean(t.stripIdentity), Boolean(t.includeActual)));
                     if ("bundle" === e) n = function(e, t, n = {}) {
                         return sxShareEnvelope(e, t.map(e => sxBuildProfileRecord(e)), n);
                     }(t.bundleKind, t.ids || [], t.extra || {}); else {
@@ -671,7 +824,7 @@
             });
         }
         function sxRenderMatchPreview(e) {
-            Kk = e, window.__sxUnmappedShare = "fetlife" === Gk ? (() => {
+            Kk = e, window.SX.sxUnmappedShare = "fetlife" === Gk ? (() => {
                 const sxShare = [ ...(Array.isArray(Kk.unmappedFetishes) ? Kk.unmappedFetishes : []), ...(Array.isArray(Kk.suggestions) ? Kk.suggestions : []).map(s => ({
                     fetish_name: s.name,
                     list_type: "curious" === s.section ? "curious" : "into",
@@ -721,7 +874,7 @@
             } catch (t) {
                 try {
                     Pk.textContent = "Preview failed: " + (t && t.message || t);
-                } catch (e) { __sxErrLog("preview-label", e); }
+                } catch (e) { window.SX.sxErrLog("preview-label", e); }
             }
         }
         function sxRatingCampText(e) {
@@ -734,7 +887,7 @@
             if ("DecompressionStream" in window) try {
                 const t = new Blob([ e ]).stream().pipeThrough(new DecompressionStream("deflate"));
                 return new Uint8Array(await new Response(t).arrayBuffer());
-            } catch (e) { __sxErrLog("app", e); }
+            } catch (e) { window.SX.sxErrLog("app", e); }
             return function(e) {
                 if (e.length < 6 || (e[0] << 8 | e[1]) % 31 != 0 || 8 != (15 & e[0]) || 32 & e[1]) throw new Error("The PNG profile data is not readable.");
                 let t = 2, n = [], i = 0, a = !1;

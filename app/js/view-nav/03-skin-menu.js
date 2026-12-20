@@ -14,15 +14,15 @@
    opens on a tap, so there is no need for a hold to summon it. No
    visible button, hint, or icon for the picker beyond the title
    itself. Menu closes on item select, outside tap, or Escape. */
-__sxInit(function () {
+window.SX.sxInit(function () {
 (function () {
   function boot() {
   var header = document.querySelector("header.intro");
   var menu = document.getElementById("skinMenu");
   var note = document.getElementById("skinNote");
   if (!header || !menu) return;
-  if (typeof window.__SX_RENDER_SKIN_MENU === "function") {
-    window.__SX_RENDER_SKIN_MENU(menu, window.__SX_ACTIVE_SKIN);
+  if (typeof window.SX.SX_RENDER_SKIN_MENU === "function") {
+    window.SX.SX_RENDER_SKIN_MENU(menu, window.SX.SX_ACTIVE_SKIN);
   }
 
   var noteTimer = null;
@@ -35,7 +35,7 @@ __sxInit(function () {
     note.textContent = text;
     note.hidden = false;
     if (noteTimer) clearTimeout(noteTimer);
-    noteTimer = setTimeout(function () {
+    noteTimer = SexcapadesRuntime.TimerManager.setTimeout(function () {
       note.hidden = true;
       noteTimer = null;
     }, 5000);
@@ -60,8 +60,8 @@ __sxInit(function () {
     if (menu.parentNode !== document.body) document.body.appendChild(menu);
 
     var activeSkin = window.FlexcapadesSkins ? window.FlexcapadesSkins.active() : "sexcapades";
-    if (typeof window.__SX_RENDER_SKIN_MENU === "function") {
-      window.__SX_RENDER_SKIN_MENU(menu, activeSkin);
+    if (typeof window.SX.SX_RENDER_SKIN_MENU === "function") {
+      window.SX.SX_RENDER_SKIN_MENU(menu, activeSkin);
     }
 
     if (targetEl && isBrandTitle(targetEl) && targetEl.getBoundingClientRect) {
@@ -82,7 +82,7 @@ __sxInit(function () {
   /* Programmatic open for the flex.capades.io boot (skin-loader calls
      this once when the hostname picks no skin): opens just below the
      header, centred, with no click to swallow. */
-  window.__SX_OPEN_SKIN_MENU = function () {
+  window.SX.SX_OPEN_SKIN_MENU = function () {
     var r = header.getBoundingClientRect();
     openMenu(Math.round(r.left + r.width / 2), Math.round(r.bottom));
   };
@@ -105,11 +105,11 @@ __sxInit(function () {
       if (window.matchMedia("(display-mode: fullscreen)").matches) return true;
       if (window.matchMedia("(display-mode: window-controls-overlay)").matches) return true;
       if (window.navigator.standalone) return true;
-    } catch (e) { __sxErrLog("03-skin-menu:108", e); }
+    } catch (e) { window.SX.sxErrLog("03-skin-menu:108", e); }
     return false;
   }
-  /* Skin id -> subdomain prefix: delegated to window.__SX_SKIN_SUBDOMAIN single source. */
-  var SKIN_SUBDOMAIN = (typeof window !== "undefined" && window.__SX_SKIN_SUBDOMAIN) || {};
+  /* Skin id -> subdomain prefix: delegated to window.SX.SX_SKIN_SUBDOMAIN single source. */
+  var SKIN_SUBDOMAIN = (typeof window !== "undefined" && window.SX.SX_SKIN_SUBDOMAIN) || {};
   function choose(item) {
     if (!item) return;
     var skin = item.getAttribute("data-skin");
@@ -121,13 +121,18 @@ __sxInit(function () {
 
     if (isProductionDomain && !sxInstalledApp()) {
       /* Production deployment: navigate cleanly to the dedicated subdomain URL */
-      var prefix = (typeof window !== "undefined" && typeof window.__SX_SKIN_PREFIX_FOR === "function")
-        ? window.__SX_SKIN_PREFIX_FOR(skin)
+      var prefix = (typeof window !== "undefined" && typeof window.SX.SX_SKIN_PREFIX_FOR === "function")
+        ? window.SX.SX_SKIN_PREFIX_FOR(skin)
         : (SKIN_SUBDOMAIN[skin] || "sex");
       var targetHost = prefix + ".capades.io";
       if (host !== targetHost) {
         var pagePath = window.location.pathname || "/hosted/app.html";
-        window.location.href = "https://" + targetHost + pagePath + (window.location.hash || "");
+        /* Landing (Jason, 2026-12-20): picking a skin enters that
+           skin on Stager. The current hash is leftover view/layout
+           state from the skin being left, not picker intent, so it
+           does not ride along — the new skin boots bare and lands
+           on Stager. */
+        window.location.href = "https://" + targetHost + pagePath;
         return;
       }
     }
@@ -137,7 +142,10 @@ __sxInit(function () {
     if (loader && typeof loader.load === "function") {
       loader.load(skin, skinName(item)).then(function () {
         markCurrent(skin);
-        var n = window.__SX_SKIN_TOPIC_COUNT || 0;
+        /* Landing (Jason, 2026-12-20): an in-place skin pick lands
+           on Stager too, same as a fresh boot into that skin. */
+        if (typeof window.SX.sxOpenScout === "function") window.SX.sxOpenScout();
+        var n = window.SX.SX_SKIN_TOPIC_COUNT || 0;
         var cats = 0;
         try { cats = window.TaxonomyLoader.loadTaxonomy().categories.length; } catch (e) { cats = 0; }
         showNote(skinName(item) + " loaded — " + n + " topics across " + cats + " categories.");
@@ -145,7 +153,7 @@ __sxInit(function () {
           var u = new URL(window.location.href);
           u.searchParams.set("skin", skin);
           window.history.replaceState(null, "", u.pathname + u.search + u.hash);
-        } catch (_) { __sxErrLog("03-skin-menu:148", _); }
+        } catch (_) { window.SX.sxErrLog("03-skin-menu:148", _); }
       }, function (err) {
         showNote("Couldn't load " + skinName(item) + ": " + (err && err.message || err));
       });
@@ -154,7 +162,8 @@ __sxInit(function () {
     try {
       var u = new URL(window.location.href);
       u.searchParams.set("skin", skin);
-      window.location.href = u.pathname + u.search + u.hash;
+      /* No hash: the pick lands on Stager (see cross-host pick). */
+      window.location.href = u.pathname + u.search;
     } catch (_) {
       window.location.href = "?skin=" + encodeURIComponent(skin);
     }
@@ -174,8 +183,8 @@ __sxInit(function () {
   function triggerAppAbout() {
     var dlg = document.getElementById("appAboutDialog");
     if (!dlg) return;
-    if (window.__sxDialog && window.__sxDialog.open) {
-      window.__sxDialog.open(dlg);
+    if (window.SX.sxDialog && window.SX.sxDialog.open) {
+      window.SX.sxDialog.open(dlg);
     } else if (typeof dlg.showModal === "function") {
       if (!dlg.open) dlg.showModal();
     } else {
@@ -213,7 +222,7 @@ __sxInit(function () {
     if (brandClickTimer) clearTimeout(brandClickTimer);
     var clickX = ev.clientX, clickY = ev.clientY;
     var targetEl = hit;
-    brandClickTimer = setTimeout(function () {
+    brandClickTimer = SexcapadesRuntime.TimerManager.setTimeout(function () {
       brandClickTimer = null;
       if (menuOpen()) {
         closeMenu();
@@ -243,7 +252,11 @@ __sxInit(function () {
        gesture. Never suppressed when the skin menu is closed. */
     if (menuOpen()) ev.preventDefault();
   });
-  window.addEventListener("scroll", function () { if (menuOpen()) closeMenu(); }, true);
+  window.addEventListener("scroll", function (ev) {
+    /* Scrolling inside the bounded skin menu is how late-alphabet skins
+       (Trip, Voca) are reached; only outside/page scroll dismisses it. */
+    if (menuOpen() && !(ev.target && menu.contains(ev.target))) closeMenu();
+  }, true);
   document.addEventListener("click", function (ev) {
     if (!menuOpen()) return;
     var t = ev.target;

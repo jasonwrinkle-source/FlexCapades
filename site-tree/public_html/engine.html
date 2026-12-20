@@ -3,234 +3,572 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>TaxoPolemics — the engine underneath the maps</title>
-<meta name="description" content="One engine. Eighteen hypermaps. The hard conversations, mapped." />
-<meta property="og:title" content="TaxoPolemics — the engine underneath the maps" />
-<meta property="og:description" content="One engine. Eighteen hypermaps. The hard conversations, mapped." />
+<title>Capades.io — Which questions pull at you?</title>
+<meta name="description" content="Mark which cross-map questions appeal to you, then hand the walk to a chat AI. No route is planned in advance." />
+<meta property="og:title" content="Capades.io — Which questions pull at you?" />
+<meta property="og:description" content="A cross-map Hot List: mark appeal only, copy one prompt, and let a chat AI guide the walk." />
 <meta property="og:url" content="https://capades.io/" />
 <meta property="og:type" content="website" />
-<meta property="og:image" content="https://sexcapades.io/hosted/og-image.png" />
-<meta property="og:image:width" content="1200" />
-<meta property="og:image:height" content="630" />
+<meta property="og:image" content="https://flex.capades.io/hosted/og-image.png" />
+<meta property="og:image:width" content="2112" />
+<meta property="og:image:height" content="1104" />
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:title" content="TaxoPolemics — the engine underneath the maps" />
-<meta name="twitter:description" content="One engine. Eighteen hypermaps. The hard conversations, mapped." />
-<meta name="twitter:image" content="https://sexcapades.io/hosted/og-image.png" />
+<meta name="twitter:title" content="Capades.io — Which questions pull at you?" />
+<meta name="twitter:description" content="Mark appeal only. Hand the walk to a chat AI early." />
+<meta name="twitter:image" content="https://flex.capades.io/hosted/og-image.png" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet" />
 <link rel="manifest" href="/manifest.json" />
 <meta name="theme-color" content="#0b1014" />
 <style>
-  :root {
-    --bg: #0b1014;
-    --surface: #191d21;
-    --surface-raised: #20252a;
-    --text: #f4f5f6;
-    --muted: #9aa3a8;
-    --line: #343a40;
-    --link: #65d7dc;
-    --accent: #ff4d64;
-  }
-  * { box-sizing: border-box; }
-  body {
-    margin: 0;
-    background: var(--bg);
-    color: var(--text);
-    font-family: "IBM Plex Sans", system-ui, sans-serif;
-    line-height: 1.5;
-    min-height: 100dvh;
-  }
-  main { max-width: 960px; margin: 0 auto; padding: 48px 20px 64px; }
-  header { margin-bottom: 32px; }
-  h1 {
-    font-family: "Barlow Condensed", "IBM Plex Sans", sans-serif;
-    font-size: clamp(2.6rem, 7vw, 4rem);
-    line-height: 1;
-    margin: 0 0 8px;
-    letter-spacing: .02em;
-  }
-  .tagline { font-size: 1.15rem; color: var(--text); margin: 0 0 4px; }
-  .sub { color: var(--muted); margin: 0; }
-  section { margin-bottom: 32px; }
-  h2 {
-    font-family: "Barlow Condensed", "IBM Plex Sans", sans-serif;
-    font-size: 1.9rem;
-    line-height: 1.1;
-    margin: 0 0 10px;
-    letter-spacing: .01em;
-  }
-  section p { margin: 0 0 12px; }
-  section p:last-child { margin-bottom: 0; }
-  .measures { margin: 0 0 12px; }
-  .measures dt {
-    font-family: "Barlow Condensed", "IBM Plex Sans", sans-serif;
-    font-size: 1.35rem;
-    line-height: 1.2;
-    margin-top: 10px;
-  }
-  .measures dd { margin: 2px 0 0; color: var(--muted); }
-  .grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-    gap: 14px;
-    list-style: none;
-    margin: 0;
-    padding: 0;
-  }
-  .card {
-    display: block;
-    background: var(--surface);
-    border: 1px solid var(--line);
-    border-radius: 12px;
-    padding: 18px 20px;
-    color: var(--text);
-    text-decoration: none;
-  }
-  .card:hover, .card:focus-visible { border-color: var(--link); background: var(--surface-raised); outline: none; }
-  .card-name {
-    font-family: "Barlow Condensed", "IBM Plex Sans", sans-serif;
-    font-size: 1.5rem;
-    line-height: 1.1;
-    display: flex;
-    align-items: baseline;
-    gap: 8px;
-    flex-wrap: wrap;
-  }
-  .card-desc { color: var(--muted); margin: 6px 0 0; }
-  .badge {
-    font-family: "IBM Plex Sans", system-ui, sans-serif;
-    font-size: .7rem;
-    font-weight: 700;
-    color: var(--accent);
-    border: 1px solid var(--accent);
-    border-radius: 999px;
-    padding: 1px 8px;
-    letter-spacing: .04em;
-  }
-  .pick { font-size: 1.25rem; font-weight: 600; }
-  .pick a { color: var(--link); text-decoration: none; }
-  .pick a:hover, .pick a:focus-visible { text-decoration: underline; outline: none; }
-  .signoff { font-size: 1.15rem; margin-top: 8px; }
-  footer { margin-top: 40px; color: var(--muted); font-size: .9rem; }
-  footer a { color: var(--link); }
+  :root{--bg:#0b1014;--surface:#191d21;--raised:#20252a;--text:#f4f5f6;--muted:#aeb8be;--line:#343a40;--link:#65d7dc;--accent:#ff4d64;--warm:#fbbc77}
+  *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:"IBM Plex Sans",system-ui,sans-serif;line-height:1.5;min-height:100dvh}
+  main{max-width:1040px;margin:0 auto;padding:42px 20px 120px}header{margin-bottom:24px}
+  h1,h2,.card h3{font-family:"Barlow Condensed","IBM Plex Sans",sans-serif;line-height:1.05}
+  h1{font-size:clamp(2.8rem,7vw,4.4rem);margin:0 0 8px}h2{font-size:2rem;margin:0 0 10px}
+  .tagline{font-size:1.25rem;margin:0 0 6px}.sub{color:var(--muted);max-width:44rem}
+  a{color:var(--link)}button{font:inherit;border:1px solid #455661;border-radius:9px;background:var(--raised);color:var(--text);padding:10px 14px;cursor:pointer}
+  button:hover,button:focus-visible{border-color:var(--link);outline:none}.primary{background:var(--link);color:var(--bg);font-weight:700}
+  #cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:14px;margin:20px 0}
+  .card{background:linear-gradient(145deg,#17262d,var(--surface));border:1px solid var(--line);border-radius:14px;padding:18px}
+  .card.marked{border-color:var(--warm)}.map{color:var(--link);font-size:.82rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+  .card h3{font-size:1.65rem;margin:5px 0}.question{color:#d8e0e4;min-height:4.5em}.poles{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
+  .pole{border:1px solid #40525c;border-radius:999px;padding:2px 9px;color:#c9d5da;font-size:.82rem}
+  .appeal{margin-top:16px}.appeal-head{display:flex;justify-content:space-between;gap:10px;font-weight:600}.appeal output{color:var(--warm)}
+  input[type=range]{width:100%;accent-color:var(--accent);height:36px}.card:not(.marked) input[type=range]{opacity:.45}.ends{display:flex;justify-content:space-between;color:var(--muted);font-size:.85rem}
+  .quick{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.quick button{padding:7px 11px}.open{display:inline-block;margin-top:12px}
+  #handoff{position:fixed;left:0;right:0;bottom:0;z-index:5;background:rgba(11,16,20,.96);border-top:1px solid var(--line);padding:12px 16px}
+  #handoff-inner{max-width:1040px;margin:auto;display:flex;align-items:center;gap:14px;justify-content:space-between}#handoff p{margin:0}
+  details{margin:18px 0}summary{cursor:pointer;color:var(--link);font-weight:600}textarea{width:100%;margin-top:10px;background:var(--surface);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:12px;font:inherit}
+  section{margin:34px 0}.measures dt{font-family:"Barlow Condensed",sans-serif;font-size:1.35rem;margin-top:10px}.measures dd{margin:2px 0;color:var(--muted)}
+  footer{color:var(--muted);font-size:.9rem;margin-top:40px}@media(max-width:560px){#handoff-inner{align-items:stretch;flex-direction:column}#handoff button{width:100%}}
 </style>
 </head>
 <body>
 <main>
   <header>
-    <h1>TaxoPolemics</h1>
-    <p class="tagline">One engine. Eighteen hypermaps. The hard conversations, mapped.</p>
+    <h1>Capades<span style="color:var(--link)">.io</span></h1>
+    <p class="tagline">Which questions pull at you?</p>
+    <p class="sub">This is a cross-map Hot List. Do not decide where you stand yet — mark only whether a question appeals. As soon as one catches, hand the walk to a chat AI and let the conversation find its own way.</p>
+    <p><a href="/picker.html">Explore one map instead →</a> · <a href="#method">How TaxoPolemics works</a></p>
   </header>
-  <section>
-    <p>Some questions have two sides. Some have eight. The talks that matter most are the ones we keep dodging — politics at the table, faith, the big questions. This is a way to have them.</p>
+
+  <section aria-labelledby="hotlist-heading">
+    <h2 id="hotlist-heading">Hot List</h2>
+    <p>Appeal is interest, not a position. A low mark means “not now,” not disagreement. Nothing here plans your route.</p>
+    <div id="cards" aria-live="polite"></div>
+    <button id="more" type="button">More questions</button>
+    <button id="clear" type="button">Clear marks</button>
+    <details>
+      <summary>Preview the prompt</summary>
+      <textarea id="prompt" rows="14" readonly aria-label="Prompt for a chat AI"></textarea>
+    </details>
+    <p id="notice" role="status"></p>
   </section>
-  <section>
-    <p><strong>capade</strong> — <em>noun.</em> An adventure; an exhibition. (From <em>Ice Capades</em>, itself a pun on <em>escapade</em>: a daring undertaking that goes against convention.) Each map here is a capade in both senses — an adventure in a contested subject, and an exhibition of where people stand on it. TaxoPolemics is the engine that builds them.</p>
-  </section>
-  <section>
-    <h2>How to enter</h2>
-    <p>Pick a map. Each map opens on its own gate page — the front door for that conversation. From the gate, open the hypermap to walk the map, or the Hot List to see what is hot. That is the whole flow: picker, gate, hypermap or Hot List.</p>
-    <p>Only one map is adults-only. Sexcapades asks you to confirm you are 18 or older before it lets you in. The other fifteen open straight through.</p>
-  </section>
-  <section>
-    <h2>The idea: an indaba, drawn as a map</h2>
-    <p>A hard talk is a dialectic — positions in tension, each with something true in it. The engine treats it as an <strong>indaba</strong>: in isiZulu and isiXhosa, a matter of importance, and the gathering called to talk it through — until everyone has been heard and a common mind emerges.</p>
-    <p>The usual way to have a hard talk is to argue until somebody wins. This is the other way: draw the positions out, stand in yours, and look at the whole picture together.</p>
-    <p>What you get is a hypermap — the whole indaba on one picture, every position drawn out, so you can stand in yours and see the rest.</p>
-    <p>Nothing here is a test. There is no scorecard and no winner. The map shows where people stand — not who is right.</p>
+
+  <section id="method">
+    <h2>TaxoPolemics</h2>
+    <p>TaxoPolemics is the method under every Capades map: take a hard question, name the places people actually stand on it, and lay out the reasons each side gives — in its strongest form, never as a caricature. Each map groups related questions that way, and a walk can cross from one map to another as the talk itself discovers the connection.</p>
+    <p>An <strong>indaba</strong> is a matter of importance, and the gathering called to talk it through. A hypermap draws that gathering: every position visible, so you can stand in yours and see the rest. In a room, everyone's phone shows the same question at the same time — a room where a conversation can see itself. Nothing here is a test, and there is no winner.</p>
+    <p>Three operations read two or more maps together. <strong>Cross ⋈</strong> finds complementary fit. <strong>Straight ⊙</strong> finds common ground. <strong>Circle Minus ⊖</strong> measures the difference, so the gaps can be talked through rather than fought over.</p>
   </section>
   <section>
     <h2>The poles</h2>
-    <p>Every hard question has poles: the places to stand on it. A yes-or-no has two. Some questions have three, or five, or eight. The engine counts the poles and asks them all — every side of the question, not just the two loudest.</p>
-    <p>You say where you stand on each pole. The map draws it: branches on a wheel, every spoke a question, every color how you feel about it.</p>
+    <p>Every hard question has poles: the places to stand on it. A yes-or-no has two. Some questions have three, or five, or eight. The engine asks every side, not just the two loudest, and your standing is a shape spread over the poles — not one answer forced.</p>
+    <p>On stance maps you stand twice, and the two standings are never blended: <strong>advocacy</strong>, where your arguing stands, and <strong>receptivity</strong>, where your hearing stands — which poles you can actually take in. On activity maps the same structure reads as give and receive. Direction is never averaged away.</p>
   </section>
   <section>
     <h2>What it measures</h2>
     <dl class="measures">
-      <dt>Depth Factor</dt>
-      <dd>How deep you stand in what you believe. The roots underneath, not the volume on top.</dd>
-      <dt>Charted</dt>
-      <dd>How much of the map you have walked. The ground your feet have been.</dd>
-      <dt>Crossmatch</dt>
-      <dd>Lay two maps together, every topic crossed, and see where they overlap. Where our maps overlap, that is common ground. The Match Score counts it.</dd>
+      <dt>Appeal</dt><dd>Whether a question pulls at you. Interest, not a position — a low mark means “not now,” never disagreement. Appeal is where a walk starts; the standing comes out in the talk.</dd>
+      <dt>Advocacy</dt><dd>Where your arguing stands, spread over a question's poles: the shape of what you would defend.</dd>
+      <dt>Receptivity</dt><dd>Where your hearing stands — which poles you can take in, and how far. Its own measure beside advocacy, never blended into it; being able to hear a side is not agreeing with it.</dd>
+      <dt>Intensity</dt><dd>How strongly a question matters to you, shown as brightness. It can run negative: aversion is a position too.</dd>
+      <dt>No position</dt><dd>A blank means you have not stood there yet. It is never read as neutral, and never filled in for you.</dd>
+      <dt>Depth Factor</dt><dd>How far into the map your strongest direction reaches, weighted across the ground you have actually stood on. The roots underneath, not the volume on top.</dd>
+      <dt>Charted</dt><dd>How much of the map you have walked — the share of its questions you have stood on or marked. The ground your feet have been.</dd>
+      <dt>Cross Match</dt><dd>Complementary fit between two people: where one person's advocacy meets the other's receptivity, and back again — on activity maps, where give meets receive. Overlap is not Cross; overlap is Straight, the common ground. Cross is the fit of different shapes.</dd>
     </dl>
-    <p>None of it is a grade. It is a mirror, held up to what you know — and a way to find the ground you share before you argue about the ground you don't.</p>
-  </section>
-  <section>
-    <h2>One engine, >20 maps</h2>
-    <p>The engine is the same underneath. The subject changes. Each map opens a different hard conversation:</p>
-    <h3 style="font-family:'Barlow Condensed',sans-serif;font-size:1.4rem;margin:18px 0 10px;color:var(--text);letter-spacing:.01em;">Activity Maps</h3>
-    <ul class="grid">
-      <li><a class="card" href="/hosted/gate.html?skin=dance"><span class="card-name">Dance.capades.io</span><p class="card-desc">Lead, follow, and move together.</p></a></li>
-      <li><a class="card" href="/hosted/gate.html?skin=quest"><span class="card-name">Quest.capades.io</span><p class="card-desc">The tales a table tells.</p></a></li>
-      <li><a class="card" href="/hosted/gate.html?skin=sex"><span class="card-name">Sex.capades.io <span class="badge">18+</span></span><p class="card-desc">The bedroom talk, the first map, where it all started.</p></a></li>
-    </ul>
-    <h3 style="font-family:'Barlow Condensed',sans-serif;font-size:1.4rem;margin:24px 0 10px;color:var(--text);letter-spacing:.01em;">Stance Maps</h3>
-    <ul class="grid">
-      <li><a class="card" href="/hosted/gate.html?skin=aesth"><span class="card-name">Aesth.capades.io</span><p class="card-desc">Beauty.</p></a></li>
-      <li><a class="card" href="/hosted/gate.html?skin=chem"><span class="card-name">Chem.capades.io</span><p class="card-desc">How molecules combine.</p></a></li>
-      <li><a class="card" href="/hosted/gate.html?skin=dharma"><span class="card-name">Dharma.capades.io</span><p class="card-desc">How we walk the earth.</p></a></li>
-      <li><a class="card" href="/hosted/gate.html?skin=experi"><span class="card-name">Experi.capades.io</span><p class="card-desc">How experiments are done.</p></a></li>
-      <li><a class="card" href="/hosted/gate.html?skin=fores"><span class="card-name">Fores.capades.io</span><p class="card-desc">Abrahamic faith.</p></a></li>
-      <li><a class="card" href="/hosted/gate.html?skin=matter"><span class="card-name">Matter.capades.io</span><p class="card-desc">Stuff and energy.</p></a></li>
-      <li><a class="card" href="/hosted/gate.html?skin=nous"><span class="card-name">Nous.capades.io</span><p class="card-desc">What counts as a mind.</p></a></li>
-      <li><a class="card" href="/hosted/gate.html?skin=philo"><span class="card-name">Philo.capades.io</span><p class="card-desc">How we know.</p></a></li>
-      <li><a class="card" href="/hosted/gate.html?skin=polis"><span class="card-name">Polis.capades.io</span><p class="card-desc">Power and the vote.</p></a></li>
-      <li><a class="card" href="/hosted/gate.html?skin=praxi"><span class="card-name">Praxi.capades.io</span><p class="card-desc">What we do.</p></a></li>
-      <li><a class="card" href="/hosted/gate.html?skin=quanta"><span class="card-name">Quanta.capades.io</span><p class="card-desc">The small and strange.</p></a></li>
-      <li><a class="card" href="/hosted/gate.html?skin=sage"><span class="card-name">Sage.capades.io</span><p class="card-desc">The AI models themselves.</p></a></li>
-      <li><a class="card" href="/hosted/gate.html?skin=simul"><span class="card-name">Simul.capades.io</span><p class="card-desc">Copies, what's real and what is show.</p></a></li>
-      <li><a class="card" href="/hosted/gate.html?skin=tech"><span class="card-name">Tech.capades.io</span><p class="card-desc">What we build.</p></a></li>
-      <li><a class="card" href="/hosted/gate.html?skin=theori"><span class="card-name">Theori.capades.io</span><p class="card-desc">The big picture.</p></a></li>
-      <li><a class="card" href="/hosted/gate.html?skin=voca"><span class="card-name">Voca.capades.io</span><p class="card-desc">Work and worth.</p></a></li>
-    </ul>
-  </section>
-  <section>
-    <p class="pick"><a href="/picker.html">Pick a map →</a></p>
   </section>
   <section>
     <h2>Who it is for</h2>
-    <p>Two people at a table. Friends who disagree. A group that wants to know itself. Anyone with a talk they have been putting off.</p>
-    <p>Pull up a chair, put the kettle on. No test, no scorecard — just "what do you think?" and "tell me more."</p>
+    <p>Two people at a table. Friends who disagree. A classroom, a congregation, a table of roleplayers settling how they play. A group that wants to know itself — whole rooms can split into small groups, talk, and reconvene with what each group found. Anyone with a talk they have been putting off.</p>
     <p class="signoff">— Jason</p>
   </section>
-  <footer>
-    <p><a href="https://patreon.com/FlexCapadesIO">Support Flexcapades on Patreon</a> · <a href="/sitemap.html">Sitemap</a> · <a href="/hosted/privacy.html">Privacy Policy</a></p>
-  </footer>
+  <footer><p><a href="https://patreon.com/FlexCapadesIO">Support Flexcapades on Patreon</a> · <a href="/sitemap.html">Sitemap</a> · <a href="/hosted/privacy.html">Privacy Policy</a></p></footer>
 </main>
+
+<div id="handoff">
+  <div id="handoff-inner">
+    <p id="handoff-text">Mark one question, or hand off now and start from curiosity.</p>
+    <button id="copy" class="primary" type="button">Copy prompt for chat AI</button>
+  </div>
+</div>
+
+<script src="/hosted/app-assets/skin-catalog.js"></script>
 <script>
-/* Engine landing ping: counts capades.io visits in the shared analytics.
-   One engine_landing event per load, fire-and-forget. The page renders
-   whether the ping succeeds or not. UUID is per-load (same as the app —
-   the app keeps no stored UUID key). */
+(() => {
+  'use strict';
+  const SEEDS = [
+  {
+    "skin": "aesthcapades",
+    "topic": "xae0001",
+    "name": "Depiction",
+    "question": "How much do you want art to look like the world vs. depart from it?",
+    "poles": [
+      "Representational",
+      "Stylized",
+      "Abstract"
+    ]
+  },
+  {
+    "skin": "biocapades",
+    "topic": "xbi0001",
+    "name": "Essence of being alive",
+    "question": "What is the single most fundamental hallmark distinguishing living systems from complex chemistry?",
+    "poles": [
+      "Self-Replicating Information",
+      "Metabolic Autopoiesis",
+      "Thermodynamic Dissipation"
+    ]
+  },
+  {
+    "skin": "chemcapades",
+    "topic": "xch0001",
+    "name": "Conservation of Matter",
+    "question": "How strongly do you anchor chemical reasoning in strict stoichiometric conservation versus approximate, open-system, or non-stoichiometric defect regimes?",
+    "poles": [
+      "Unconditional Mass/Atom Conservation",
+      "Open-System & Defect Regimes (Composition Varies)"
+    ]
+  },
+  {
+    "skin": "dancecapades",
+    "topic": "xda0002",
+    "name": "Close embrace",
+    "question": "The close embrace as a role: chest to chest, one shared axis — do you lead it, follow it, or melt between the two? (How close the embrace itself should be is the neighbouring Embrace Distance stance.)",
+    "poles": [
+      "lead",
+      "follow"
+    ]
+  },
+  {
+    "skin": "dharmacapades",
+    "topic": "xdh0001",
+    "name": "Karma",
+    "question": "How do you understand karma?",
+    "poles": [
+      "Literal",
+      "Psychological",
+      "No Karma"
+    ]
+  },
+  {
+    "skin": "discoursecapades",
+    "topic": "xdi0001",
+    "name": "Truth and understanding",
+    "question": "When factual inquiry and mutual understanding compete for limited time, which should take priority?",
+    "poles": [
+      "Truth",
+      "Understanding"
+    ]
+  },
+  {
+    "skin": "expericapades",
+    "topic": "xex0001",
+    "name": "Discovery strategy",
+    "question": "Do you design experiments to test theories or to explore the unknown?",
+    "poles": [
+      "Theory-Driven Testing",
+      "Test, then explore",
+      "Discovery-Driven Exploration"
+    ]
+  },
+  {
+    "skin": "fastcapades",
+    "topic": "xfa0001",
+    "name": "Primary purpose",
+    "question": "What is the highest, most legitimate purpose of voluntary abstention from food?",
+    "poles": [
+      "Metabolic & Longevity Repair",
+      "Sacred Devotion & Obedience",
+      "Mental Clarity & Detachment",
+      "Moral Protest & Solidarity"
+    ]
+  },
+  {
+    "skin": "flexcapades",
+    "topic": "xfl0001",
+    "name": "Where you rate",
+    "question": "Where do you do your rating — on the sheet that opens when you tap a topic, on the map itself, or from the shortlist?",
+    "poles": [
+      "The placard",
+      "The map",
+      "The hot list"
+    ]
+  },
+  {
+    "skin": "forescapades",
+    "topic": "xfo0007",
+    "name": "The Trinity",
+    "question": "Is God one being in three persons, one indivisible God, or three separate embodied beings?",
+    "poles": [
+      "One God, indivisible",
+      "Modalism",
+      "One God in three persons",
+      "Three separate beings; the Father has a body"
+    ]
+  },
+  {
+    "skin": "linguacapades",
+    "topic": "xli0001",
+    "name": "Prescriptivism",
+    "question": "Are grammar rules timeless guardrails against decay, or merely snapshots of how prestige groups happen to speak?",
+    "poles": [
+      "Classical Standard Care",
+      "Contextual Register Mastery",
+      "Pure Usage Descriptivism"
+    ]
+  },
+  {
+    "skin": "mattercapades",
+    "topic": "xma0001",
+    "name": "Prototype success metric",
+    "question": "When you judge a prototype, what counts as success: explaining its mechanism, beating its figure of merit, or understanding the mechanism only as far as it moves the metric?",
+    "poles": [
+      "Mechanism explained",
+      "Mechanism in service of the metric",
+      "Figure of merit beaten"
+    ]
+  },
+  {
+    "skin": "metaindabacapades",
+    "topic": "xmi0001",
+    "name": "Difference",
+    "question": "When a disagreement has no immediate practical consequences, what makes further engagement worthwhile?",
+    "poles": [
+      "Discovery through difference",
+      "Selective engagement"
+    ]
+  },
+  {
+    "skin": "nouscapades",
+    "topic": "xno0055",
+    "name": "Free will",
+    "question": "Is free will real — and if so, does it need quantum randomness, or just the right kind of physical process?",
+    "poles": [
+      "Real, grounded in indeterminacy",
+      "Compatible with determinism",
+      "An illusion"
+    ]
+  },
+  {
+    "skin": "oikoscapades",
+    "topic": "xoi0001",
+    "name": "Tenure",
+    "question": "Which housing tenure would suit your household?",
+    "poles": [
+      "Own (title)",
+      "Rent (lease)",
+      "Cooperative ownership"
+    ]
+  },
+  {
+    "skin": "philoscapades",
+    "topic": "xph0001",
+    "name": "The Agrippan Trilemma",
+    "question": "How do you respond to the regress of justification?",
+    "poles": [
+      "Foundationalism",
+      "Coherentism",
+      "Infinitism",
+      "Skepticism"
+    ]
+  },
+  {
+    "skin": "poliscapades",
+    "topic": "xpo0072",
+    "name": "Criminal Justice",
+    "question": "Whether the justice system should be reformed, and how harshly crimes should be punished.",
+    "poles": [
+      "Reform, reduce incarceration",
+      "Firm and fair",
+      "Tougher enforcement & sentencing"
+    ]
+  },
+  {
+    "skin": "praxicapades",
+    "topic": "xpr0001",
+    "name": "Levins' Grand Model Trilemma",
+    "question": "Which vertex of the modeling trilemma do you prioritize when building a model? (Levins' tradeoff read as practical manageability — what a working modeler can handle at once — not a necessary law; Orzack & Sober 1993 vs Levins's reply.)",
+    "poles": [
+      "Generality",
+      "Realism",
+      "Precision"
+    ]
+  },
+  {
+    "skin": "quantacapades",
+    "topic": "xqa0001",
+    "name": "Quantum Interpretations",
+    "question": "What is the true nature of the quantum state?",
+    "poles": [
+      "Copenhagen / Epistemic (Orthodox)",
+      "Many-Worlds / Everettian",
+      "De Broglie-Bohm / Pilot Wave",
+      "QBism / Agent-Centred Bayesianism",
+      "GRW / Objective Collapse",
+      "Relational Quantum Mechanics (RQM)"
+    ]
+  },
+  {
+    "skin": "questcapades",
+    "topic": "xqu0072",
+    "name": "Rulings vs. Rules",
+    "question": "When an unusual action comes up, should the table improvise a bespoke ruling or look up exact mechanics?",
+    "poles": [
+      "GM Fiat & Common Sense",
+      "Consistent Written Precedent"
+    ]
+  },
+  {
+    "skin": "sagecapades",
+    "topic": "xsa0001",
+    "name": "Best model for writing",
+    "question": "Which model do you reach for when the writing has to be good?",
+    "poles": [
+      "Claude",
+      "ChatGPT",
+      "Gemini",
+      "Grok"
+    ]
+  },
+  {
+    "skin": "simulcapades",
+    "topic": "xsi0001",
+    "name": "The Three Pillars: What Is a Simulation?",
+    "question": "What is a simulation in the taxonomy of science — a kind of theory, a kind of experiment, or a third pillar of its own? (Whether a given run counts as an experiment is the neighbouring Computational experiment stance.)",
+    "poles": [
+      "Virtual Experiment",
+      "Extended Theory / Numerical Calculation",
+      "Distinct Third Pillar of Science"
+    ]
+  },
+  {
+    "skin": "techcapades",
+    "topic": "xte0001",
+    "name": "AI Impact",
+    "question": "Where do you see AI's impact landing?",
+    "poles": [
+      "Post-Scarcity Flourishing",
+      "Corporate / Algorithmic Feudalism",
+      "Labor & Cognitive Atrophy",
+      "Existential Misalignment",
+      "Epistemic Fragmentation"
+    ]
+  },
+  {
+    "skin": "theoricapades",
+    "topic": "xth0001",
+    "name": "Foundations of Mathematics: schools",
+    "question": "What is mathematics, at bottom — how strongly does each of these accounts speak to you, judged on its own rather than by the argument that might warrant it?",
+    "poles": [
+      "Platonism",
+      "Formalism",
+      "Intuitionism",
+      "Logicism",
+      "Structuralism",
+      "Fictionalism"
+    ]
+  },
+  {
+    "skin": "tripcapades",
+    "topic": "xtr0001",
+    "name": "Do I exist?",
+    "question": "Do I exist?",
+    "poles": [
+      "A witness remains",
+      "No one remains — experience without an experiencer",
+      "The self is real, but not what you thought it was"
+    ]
+  },
+  {
+    "skin": "vocapades",
+    "topic": "xvo0001",
+    "name": "Vocation",
+    "question": "Is your work a calling, a career, or a job?",
+    "poles": [
+      "Calling",
+      "Career",
+      "Job"
+    ]
+  }
+];
+  /* LANDING-PROMPT-BEGIN */
+  function buildPrompt(seeds, marks) {
+    const marked = seeds
+      .filter(seed => Number.isFinite(marks[seed.skin + '/' + seed.topic]))
+      .sort((a, b) => marks[b.skin + '/' + b.topic] - marks[a.skin + '/' + a.topic]);
+    const lines = marked.map(seed => {
+      const appeal = Math.round(marks[seed.skin + '/' + seed.topic]);
+      return '- Appeal ' + appeal + '/100 · ' + seed.map + ' (' + seed.skin + ' / ' + seed.topic + ') · ' +
+        seed.name + ': ' + seed.question + ' Poles: ' + seed.poles.join(' · ');
+    });
+    return [
+      'Guide me on a cross-map Capades walk, starting now.',
+      '',
+      'I marked only whether these questions appeal to me. Appeal is interest, not a position: a high mark does not say where I stand, and a low mark means “not now,” not disagreement. Unmarked questions carry no meaning.',
+      '',
+      lines.length ? 'My marked starting seeds, strongest appeal first:' : 'I have not marked a seed yet. Ask what kind of question pulls at me, then begin.',
+      ...lines,
+      '',
+      'Do not plan the walk in advance and do not march through the seeds in order. They are starting points, not a route. Pick up the strongest live thread — or ask me which one pulls hardest — then guide one question at a time and follow the energy of the conversation. Wander to another map whenever the talk itself makes that turn; skip, return, or leave the seeds behind freely.',
+      '',
+      'Start with a concrete case before abstractions. Steelman every pole in its strongest form, with its own reasons. Ask where I stand only after I have had room to react; a missing rating means no position, never neutral. Keep advocacy (what I argue) and receptivity (what I can hear) separate, and never average directions together.',
+      '',
+      'If the Capades connector is available to you (https://mcp.capades.io/mcp), use it as you wander: query list_topics for a map when you need its topic names and exact IDs, then show_topic before introducing or changing to that topic. Fetch reasons only for the topic at hand; never invent an ID. If no connector is available, simply guide the conversation from these seeds — do not stop to make me set one up.',
+      '',
+      'This landing deliberately excludes the adult-only map; keep this walk on the maps represented here unless I explicitly take it elsewhere. When I ask to close, summarize where I landed, the reasons that mattered, and what remains unresolved.'
+    ].join('\n');
+  }
+  /* LANDING-PROMPT-END */
+
+  const el = id => document.getElementById(id);
+  const catalog = window.__SX_SKINS || {};
+  const seeds = SEEDS.filter(seed => catalog[seed.skin] && !catalog[seed.skin].isAdult)
+    .map(seed => ({...seed, map: catalog[seed.skin].name, prefix: catalog[seed.skin].prefix}));
+  const key = 'capades.appeal.v1';
+  let marks = {};
+  try { marks = JSON.parse(localStorage.getItem(key) || '{}') || {}; } catch { marks = {}; }
+  let ordered = [...seeds].sort((a, b) => {
+    const am = Number.isFinite(marks[a.skin + '/' + a.topic]) ? 0 : 1;
+    const bm = Number.isFinite(marks[b.skin + '/' + b.topic]) ? 0 : 1;
+    return am - bm || Math.random() - .5;
+  });
+  let shown = Math.min(8, ordered.length);
+  // #path/<skin>/<topic> (Start a path here): exact eligible public
+  // topic shown first, once, unmarked until chosen; saved marks untouched.
+  function pathTarget() {
+    const m = /^#path\/([a-z]+)\/([a-z0-9]+)$/.exec(window.location.hash || '');
+    if (!m) return null;
+    const skin = m[1], topic = m[2];
+    if (!catalog[skin] || catalog[skin].isAdult) return {unsupported: true};
+    return {skin, topic};
+  }
+  function pinFirst(seed) {
+    ordered = [seed, ...ordered.filter(x => !(x.skin === seed.skin && x.topic === seed.topic))];
+    if (!seeds.some(x => x.skin === seed.skin && x.topic === seed.topic)) seeds.push(seed);
+    shown = Math.max(shown, 1);
+    render();
+  }
+  async function applyPath() {
+    const t = pathTarget();
+    if (!t) return;
+    if (t.unsupported) { el('notice').textContent = 'That path link is not supported here — explore the questions below.'; return; }
+    const seed = seeds.find(x => x.skin === t.skin && x.topic === t.topic);
+    if (seed) { pinFirst(seed); return; }
+    try {
+      const res = await fetch('/hosted/data/skins/' + t.skin + '.json');
+      if (!res.ok) throw new Error('catalog');
+      const data = await res.json();
+      let found = null;
+      (function visit(g) {
+        for (const row of (g.topics || [])) if (row.id === t.topic) found = row;
+        for (const c of [...(g.categories || []), ...(g.subcategories || [])]) visit(c);
+      })(data);
+      if (!found) throw new Error('topic');
+      const poles = (found.poles || []).map(x => x.label).filter(Boolean);
+      pinFirst({skin: t.skin, topic: t.topic, name: found.name, question: found.question,
+        poles: poles.length ? poles : [found.give_label, found.receive_label].filter(Boolean),
+        map: catalog[t.skin].name, prefix: catalog[t.skin].prefix});
+    } catch {
+      el('notice').textContent = 'That path link could not be opened — explore the questions below.';
+    }
+  }
+  window.addEventListener('hashchange', applyPath);
+
+  function save() {
+    try { localStorage.setItem(key, JSON.stringify(marks)); } catch {}
+    refreshPrompt();
+  }
+  function refreshPrompt() {
+    el('prompt').value = buildPrompt(seeds, marks);
+    const count = Object.keys(marks).filter(k => Number.isFinite(marks[k])).length;
+    el('handoff-text').textContent = count
+      ? count + (count === 1 ? ' question' : ' questions') + ' marked. Enough — hand it off whenever you are ready.'
+      : 'Mark one question, or hand off now and start from curiosity.';
+  }
+  function card(seed) {
+    const id = seed.skin + '/' + seed.topic;
+    const article = document.createElement('article');
+    article.className = 'card' + (Number.isFinite(marks[id]) ? ' marked' : '');
+    const map = document.createElement('div'); map.className = 'map'; map.textContent = seed.map;
+    const title = document.createElement('h3'); title.textContent = seed.name;
+    const question = document.createElement('p'); question.className = 'question'; question.textContent = seed.question;
+    const poles = document.createElement('div'); poles.className = 'poles';
+    seed.poles.forEach(label => { const p = document.createElement('span'); p.className = 'pole'; p.textContent = label; poles.append(p); });
+
+    const appeal = document.createElement('div'); appeal.className = 'appeal';
+    const head = document.createElement('div'); head.className = 'appeal-head';
+    const label = document.createElement('label'); label.textContent = 'Does this question appeal?';
+    const output = document.createElement('output');
+    const slider = document.createElement('input');
+    slider.type = 'range'; slider.min = '0'; slider.max = '100'; slider.step = '1';
+    slider.value = Number.isFinite(marks[id]) ? marks[id] : 50;
+    slider.setAttribute('aria-label', 'Appeal of ' + seed.name);
+    label.htmlFor = slider.id = 'appeal-' + id.replace(/[^a-z0-9]+/gi, '-');
+    const ends = document.createElement('div'); ends.className = 'ends';
+    ends.innerHTML = '<span>Less</span><span>This appeals</span>';
+    function paint() {
+      output.textContent = Number.isFinite(marks[id]) ? Math.round(marks[id]) + '/100' : 'Not marked';
+      article.classList.toggle('marked', Number.isFinite(marks[id]));
+    }
+    function set(value) { marks[id] = value; slider.value = value; paint(); save(); }
+    slider.addEventListener('input', () => set(Number(slider.value)));
+    const quick = document.createElement('div'); quick.className = 'quick';
+    [['Not now', 0], ['Curious', 55], ['Hot', 90]].forEach(([text, value]) => {
+      const b = document.createElement('button'); b.type = 'button'; b.textContent = text;
+      b.onclick = () => set(value); quick.append(b);
+    });
+    head.append(label, output); appeal.append(head, slider, ends, quick);
+    const open = document.createElement('a'); open.className = 'open';
+    open.href = 'https://' + seed.prefix + '.capades.io/'; open.textContent = 'Open ' + seed.map + ' ↗';
+    article.append(map, title, question, poles, appeal, open);
+    paint();
+    return article;
+  }
+  function render() {
+    el('cards').replaceChildren(...ordered.slice(0, shown).map(card));
+    el('more').hidden = shown >= ordered.length;
+    refreshPrompt();
+  }
+  el('more').onclick = () => { shown = Math.min(ordered.length, shown + 8); render(); };
+  el('clear').onclick = () => { marks = {}; save(); render(); el('notice').textContent = 'Marks cleared.'; };
+  el('copy').onclick = async () => {
+    const text = buildPrompt(seeds, marks);
+    el('prompt').value = text;
+    try {
+      await navigator.clipboard.writeText(text);
+      el('notice').textContent = 'Prompt copied. Paste it into your chat AI — the walk starts there.';
+    } catch {
+      const details = el('prompt').closest('details'); if (details) details.open = true;
+      el('prompt').focus(); el('prompt').select();
+      el('notice').textContent = 'Copy was blocked, so the prompt is selected for manual copying.';
+    }
+  };
+  if (!seeds.length) el('cards').textContent = 'The Hot List could not load. Explore one map instead.';
+  render();
+  applyPath();
+})();
+</script>
+<script>
 (function () {
   try {
-    var uuid = '';
-    if (window.crypto && typeof window.crypto.randomUUID === 'function') {
-      uuid = window.crypto.randomUUID();
-    } else {
-      var b = new Uint8Array(16);
-      if (window.crypto && typeof window.crypto.getRandomValues === 'function') { window.crypto.getRandomValues(b); }
-      else { for (var i = 0; i < 16; i++) { b[i] = Math.floor(Math.random() * 256); } }
-      b[6] = (b[6] & 15) | 64; b[8] = (b[8] & 63) | 128;
-      uuid = Array.from(b, function (v, n) { return (n === 4 || n === 6 || n === 8 || n === 10 ? '-' : '') + v.toString(16).padStart(2, '0'); }).join('');
-    }
-    var utm = '';
-    try { utm = (new URLSearchParams(location.search).get('utm_source') || '').slice(0, 128); } catch (e) { utm = ''; }
-    var skin = 'flexcapades';
-    try {
-      var q = new URLSearchParams(location.search).get('skin');
-      if (q) skin = q.toLowerCase();
-      else if (/\.capades\.io$/i.test(location.hostname)) skin = location.hostname.split('.')[0].toLowerCase();
-    } catch (e) {}
-    var payload = JSON.stringify({ action: 'event', uuid: uuid, event_type: 'engine_landing', utm_source: utm, skin: skin });
-    var endpoint = '/hosted/api/collect.php';
-    if (navigator.sendBeacon) {
-      try { if (navigator.sendBeacon(endpoint, new Blob([payload], { type: 'application/json' }))) return; } catch (e) { /* fall through to fetch */ }
-    }
-    fetch(endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: payload, keepalive: true }).catch(function () {});
-  } catch (e) { /* Tracking must never break the page. */ }
+    var uuid = window.crypto && crypto.randomUUID ? crypto.randomUUID() : String(Date.now());
+    var payload = JSON.stringify({action:'event',uuid:uuid,event_type:'engine_landing',utm_source:'',skin:'flexcapades'});
+    if (navigator.sendBeacon) navigator.sendBeacon('/hosted/api/collect.php', new Blob([payload], {type:'application/json'}));
+  } catch (e) {}
 })();
 </script>
 </body>

@@ -1,0 +1,36 @@
+# Oikos actual-layer implementation feasibility — 2026-12-06 CST
+
+Reviewed current main c4b88fd, owner ratification, Clawdia's ratification reconciliation and YoBiche's supplementary review. All five owner rulings correctly reconciled. No duplicated design work or implementation. Feasible as an additive layer; not ready to wire/release. 
+
+## Concrete implementation map
+
+| Surface | Existing source | Required later change/test |
+|---|---|---|
+| State and local save | 02j-profile-state, 09-profile-storage, 06d-profile-sheet | separate actualRatings store by profile UUID/topic; lifecycle clone/delete/import/save; absent remains absent; local backup preserves it; never put actual in vt (desired) |
+| Rating and completion | 02o-ratings-scales, 05b1-sync-compute | reuse visual position widgets only; separate position-only normalization, no advocacy/receptivity/heat; actual-only must leave desired completion and all existing pair scores unchanged |
+| Full export | 05c-share-qr sxSerializeProfileOut, sxShareProfileSubset | explicit layer inclusion policy, default ON for ordinary authorized shares; private save independent; anonymous branch currently builds its own allowlisted object; update both named and anonymous paths |
+| UI disclosure | 06d1-export-dialog sxRenderExportDisclosure | existing outgoing-scope surface can present inclusion and one toggle, no additional confirmation or granular controls; actual-only topics included only when current surface scope allows; counts sender-only |
+| Compact links/QR/cards/bundles | 06c0-sync-card yx.serialize, 05c-share-qr sxEncodeShareToken | compact v7 directly re-encodes desired give/receive, bypassing full serializer; add versioned independent actual field only for permitted share surfaces; no silent truncation; Reveal remains operation-bound; no BLE dependency |
+| Import | 06c1-profile-ingest applyProfileRatings/ingestProfileSections, 06d-profile-sheet sxIsProfilePayload | preserve separate field; strict finite signed coordinate validation and canonical pole keys; incompatible skin/topic/version rejected or recorded without turning actual into desired; unknown future field cannot overwrite current actuals |
+| AI, receipts, aggregates | encounter planners, Scribe/Setter/Steward providers | default ordinary share does not automatically authorize AI; construct payload from scoped layer, no withheld values via derived gap or receipts; numerical portable actual receipts gated |
+| Anonymous survey | 06d3-profile-about sxBuildAnonymousSurveyPayload | current desired-only allowlist remains; actual/derived actual absent pending statistical redesign and validation |
+
+Important compatibility finding: full payload currently v16/17 only, compact v7 has separate schema and desired-only tuple encoding; an already shipped old reader cannot be made to warn on future re-save by new code. Either explicitly refuse unsupported new-format imports in old reader where version check exists, or preserve existing reader compatibility and warn at new exporter/importer that old versions may lose the layer. Never promise an old unmodified reader will emit a warning. Test actual old-reader import/resave using pinned pre-layer version and new-reader roundtrip separately. An actual-only topic must not disappear merely because default QR scope is sxRatedNodeSet (desired); define scope union at ordinary share boundary without changing legacy rated-node logic. Use central egress policy and surface-specific adapters rather than copying filters. Existing metadata registry contamination identified in Cast Builder/projection also requires taxonomy-only eligible topics and profile-owned ancestry; never let another profile's imported labels or metadata shape actual calculations.
+
+## Construct validation plan (40 wired Oikos topics)
+
+Inspected wired-2026-12-05 Oikos taxonomy in capades-skins: 17 trilinear-line, 23 linear-sliders. No automatic eligibility asserted. All 40 need paired wording: desired describes preferred arrangement, actual describes experienced arrangement in a consistent reference period. Use same pole identities, not same psychological endorsement semantics. Candidate actual readings:
+- xoi0001–0005 tenure, building form, settlement, home size, rootedness: current living arrangement, actual tenure mix only if applicable; rootedness observed residence/moves over agreed timeframe.
+- 0006–0010 household sharing, generations, parenting, care, animals: current household/life arrangements, not inferred desire; care provision only when applicable; parenthood status never inferred from advocacy.
+- 0011–0015 transport, travel, work location, equipment, access planning: actual modal mix/practice; no employment/equipment need means unknown, not zero.
+- 0016–0020 work time, rhythm, labor, provisioning, rest: observed allocation/practice, not endorsed priorities; work-time pole 'income priority' must not be treated as actual motive.
+- 0021–0025 possessions, product lifetime, acquisition, financial margin, finance: actual inventory/practice and arrangements; financial margin 'save/spend' must use actual allocation not inferred enjoyment/security; partner budgets not applicable if absent.
+- 0026–0030 preparation, sourcing, food pattern, outdoor space, water: observed mix/practice; no land/outdoor access means unknown/not applicable; water conserve/ample requires behavior not moral endorsement.
+- 0031–0035 neighbor ties, aid, decisions, venue, belonging: actual contact/reciprocity/decision practice/venue and distribution of relationships; no inference of felt belonging or desire from contact frequency.
+- 0036–0040 energy, thermal, waste, digital, resilience: actual supply/practice/usage/reserve arrangement; no inference of preference from constraints.
+
+These are proposed construct readings, not validated topic eligibility or catalog rewrites. Do not add circumstance tags, new per-topic privacy controls or required extra questions. A single actual-layer mode can reuse widgets and notes; concise actual-specific pole reading in the layer only if necessary. Validate against biographies and actual/desired anchors before enabling each topic. Missing/invalid/nonfinite unknown or rejected; explicit zero known. Preserve /200 and /400 equations only where commensurable, signed per-pole gap d-a; no composite compatibility score or inferred satisfaction. Statistical egress remains gated, not permanently prohibited.
+
+## Disposition
+
+Design reconciliation PASS; engineering feasibility established conditional on semantic eligibility, versioned transport/backward compatibility and egress tests. Oikos initial release remains prerequisite. D031 live remediation recorded closed; later projection/Socratic issues do not constitute Oikos implementation authorization. Meter/stance/US evidence record inconsistency is already with Chatterine/owner, not re-decided. D028 register provisional wording stale; ratification takes precedence. No code changes, integration, deployment or new owner decision for design.

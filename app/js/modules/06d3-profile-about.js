@@ -39,7 +39,7 @@
         }
         function sxBuildAnonymousSurveyPayload(profileId) {
             const veilActive = "function" === typeof sxIsVeilEnabled && sxIsVeilEnabled(profileId);
-            const topicAllowed = cid => !veilActive || "function" !== typeof sxTopicPassesVeil || sxTopicPassesVeil(cid, profileId);
+            const topicAllowed = cid => cid !== "xch0022" && cid !== "xvo0018" && !(typeof sxNodeById === "function" && (sxNodeById(cid) || {}).summaryOnly) && (!veilActive || "function" !== typeof sxTopicPassesVeil || sxTopicPassesVeil(cid, profileId));
             const ratings = {};
             const rawRatings = vt[profileId] || {};
             Object.keys(rawRatings).forEach(k => {
@@ -78,17 +78,47 @@
             Object.keys(trd).forEach(k => {
                 if (hasFlag(trd[k])) addMark(k, "alreadytried");
             });
-            return { ratings, marks };
+            /* Reasons (Jason ruling 2026-12-20): IDs only, pole/flank,
+               discussed flag, weight, source. No reason text, no free
+               text, Veil-filtered like ratings. Pole derived from the
+               topic reason list; orphaned IDs (not in current list)
+               are dropped fail-closed. */
+            const reasons = {};
+            try {
+                const rw = (typeof sxReasonWeights !== "undefined" && sxReasonWeights && sxReasonWeights[profileId]) || {};
+                Object.keys(rw).forEach(tid => {
+                    const cid = "function" === typeof migrateNodeKey ? migrateNodeKey(tid) : tid;
+                    if (!cid || !topicAllowed(cid)) return;
+                    let poleOf = {};
+                    try {
+                        const rl = "function" === typeof sxTopicReasonList ? sxTopicReasonList(cid) : null;
+                        if (rl) Object.keys(rl).forEach(pk => (rl[pk] || []).forEach(r => { if (r && r.id) poleOf[r.id] = pk; }));
+                    } catch (e) { window.SX.sxErrLog("survey-reasons", e); }
+                    const list = [];
+                    Object.keys(rw[tid] || {}).forEach(rid => {
+                        const w = rw[tid][rid] || {};
+                        if (!/^[a-zA-Z0-9_-]+$/.test(rid)) return;
+                        if (Object.keys(poleOf).length && !poleOf[rid]) return;
+                        list.push({ reason_id: rid, pole_key: poleOf[rid] || "",
+                            flank: String(w.flank || "").slice(0, 16),
+                            weight: Math.max(-100, Math.min(100, Math.round(Number(w.weight) || 0))),
+                            source: String(w.source || "").slice(0, 24),
+                            discussed: w.source !== "manual" ? 1 : 0 });
+                    });
+                    if (list.length) reasons[cid] = list;
+                });
+            } catch (e) { window.SX.sxErrLog("survey-reasons", e); }
+            return { ratings, marks, reasons };
         }
         async function sxSendConsentedSurvey(e = "save", t = Go) {
             if ("save" !== e) return;
-            if (!/^(www\.)?sexcapades\.io$|^([^.]+\.)*capades\.io$/.test(location.hostname) && !window.__SX_ALLOW_LOCAL_SURVEY_POST) return;
+            if (!/^(www\.)?sexcapades\.io$|^([^.]+\.)*capades\.io$/.test(location.hostname) && !window.SX.SX_ALLOW_LOCAL_SURVEY_POST) return;
             const consent = window.SexcapadesRuntime.DOM.byId("surveyContributionConsent");
-            if (!consent) __sxErrLog("survey-consent", new Error("The list-view survey consent control (surveyContributionConsent) is absent from the page; the survey send decision comes from the shell consent state instead."));
-            if ("function" === typeof window.__sxSurveyOptedIn) {
-                if (!window.__sxSurveyOptedIn()) return;
+            if (!consent) window.SX.sxErrLog("survey-consent", new Error("The list-view survey consent control (surveyContributionConsent) is absent from the page; the survey send decision comes from the shell consent state instead."));
+            if ("function" === typeof window.SX.sxSurveyOptedIn) {
+                if (!window.SX.sxSurveyOptedIn()) return;
             } else {
-                __sxErrLog("survey-consent", new Error("window.__sxSurveyOptedIn is unavailable; falling back to the list-view consent control read."));
+                window.SX.sxErrLog("survey-consent", new Error("window.SX.sxSurveyOptedIn is unavailable; falling back to the list-view consent control read."));
                 if (!consent || !consent.checked) return;
             }
             const n = t;
@@ -107,6 +137,9 @@
                     skin,
                     ratings: JSON.stringify(payload.ratings),
                     marks: JSON.stringify(payload.marks),
+                    reasons: JSON.stringify(payload.reasons || {}),
+                    reason_set_version: (window.SX.sxStats ? window.SX.sxStats.catalogVersion(skin) : skin),
+                    catalog_version: (window.SX.sxStats ? window.SX.sxStats.catalogVersion(skin) : skin),
                     app_version: "3.5",
                     app_build: document.querySelector('meta[name="sexcapades-build"]')?.getAttribute("content") || "",
                     topic_count: sentCount,
@@ -123,7 +156,7 @@
             archEl && (archEl.innerHTML = "");
             gw = "about" === t ? "about" : "edit", Dg.dataset.profileMode = gw, _g.dataset.profileMode = gw,
             Rg.hidden = "about" !== gw, "about" === gw && Hy ? (function(t) {
-                const i = String(nt[t] || "").trim(), a = String(it[t] || "").trim(), r = sxClonePhotoRecords(dt[t])[0], o = sxGlanceBucketsFor(t), s = o.green.length + o.yellow.length + o.red.length, l = sxNormalizeContactRecord(ut[t]), c = sxListContactLinks(l), sxAboutYear = (typeof window !== "undefined" && "function" === typeof window.__SX_SAMPLE_YEAR_BADGE) ? window.__SX_SAMPLE_YEAR_BADGE(t) : "";
+                const i = String(nt[t] || "").trim(), a = String(it[t] || "").trim(), r = sxProfileAvatarPhoto(t), o = sxGlanceBucketsFor(t), s = o.green.length + o.yellow.length + o.red.length, l = sxNormalizeContactRecord(ut[t]), c = sxListContactLinks(l), sxAboutYear = (typeof window !== "undefined" && "function" === typeof window.SX.SX_SAMPLE_YEAR_BADGE) ? window.SX.SX_SAMPLE_YEAR_BADGE(t) : "";
                 l.phone && c.unshift({
                     label: "Phone",
                     user: l.phone,
@@ -145,7 +178,7 @@
                 });
             }(Hy), e.byId("profileDetailsTitle").textContent = "About Profile", _g.querySelector(".dialog-head p").textContent = `Profile: ${wt[Hy] || "Profile"}`) : (e.byId("profileDetailsTitle").textContent = Hy ? "Edit profile" : "New profile",
             _g.querySelector(".dialog-head p").textContent = Hy ? `Profile: ${wt[Hy] || "Profile"}` : "Name the profile and choose the identity language used by the scene builder.");
-            if ("about" === gw && Hy) sxSyncLocalSampleBtn();
+            if ("about" === gw && Hy) sxSyncLocalSampleBtn(), sxRenderSharingSurface(Hy);
         }
         // D027: identity resemblance only. Arm A; no compatibility, relevance,
         // rarity, heat or receptivity contributions. Full normalized records.
@@ -209,17 +242,102 @@
             return {score:Math.round(raw)||0,raw,shared:rows.length,ramp,fallback,rows};
         }
         function sxProjectionReceipts(rows, means, label) {
-            const drivers=rows.filter(r=>r.dot>=.10).map(r=>({name:label(r.id),weight:(r.dot-(means[r.id]||0))*Math.sqrt(r.variance+1e-6)}));
+            // Drivers are pool-relative excess, not absolute closeness:
+            // a topic at/below the pool mean is never a distinctive
+            // driver, however high its own dot value is.
+            const drivers=rows.filter(r=>r.dot>=.10 && r.dot-(means[r.id]||0)>0).map(r=>({name:label(r.id),weight:(r.dot-(means[r.id]||0))*Math.sqrt(r.variance+1e-6)}));
             const divergence=rows.filter(r=>r.divergence>=.10).map(r=>({name:label(r.id),weight:r.divergence}));
             const sort=(a,b)=>b.weight-a.weight||a.name.localeCompare(b.name);
             return {drivers:drivers.sort(sort).slice(0,3).map(r=>r.name),divergences:divergence.sort(sort).slice(0,2).map(r=>r.name)};
+        }
+        // Projection privacy boundary: canonical taxonomy topics only.
+        // The shared node registry is painted with every loaded
+        // profile's imported children, so neither eligibility, labels,
+        // branch/parent metadata, nor shares may be read from it (or
+        // from sxAllTopicIds/sxTopicShares, which include imports).
+        // A third profile repainting the registry therefore cannot
+        // substitute a private same-ID label or move canonical shares.
+        function sxProjectionCanonicalMeta(id) {
+            const meta = typeof sxNodeById === "function" ? sxNodeById(id) : null;
+            return meta && "Topic" === meta.kind && !meta.summaryOnly && id !== "xvo0018" ? meta : null;
+        }
+        function sxProjectionCanonicalCatalog() {
+            const ids = [], metas = {};
+            (typeof h !== "undefined" ? h : []).forEach(cat => (cat.topics || []).forEach(topic => {
+                const id = sxResolveTopicId(topic), meta = sxProjectionCanonicalMeta(id);
+                if (meta && !Object.hasOwn(metas, id)) { ids.push(id); metas[id] = meta; }
+            }));
+            const byBranch = new Map;
+            ids.forEach(id => {
+                const branch = metas[id].branch;
+                if (!byBranch.has(branch)) byBranch.set(branch, []);
+                byBranch.get(branch).push(id);
+            });
+            const shares = {}, nBranch = Math.max(1, byBranch.size);
+            byBranch.forEach(list => {
+                const peers = new Map;
+                list.forEach(id => {
+                    const key = metas[id].parentId || id;
+                    if (!peers.has(key)) peers.set(key, []);
+                    peers.get(key).push(id);
+                });
+                const peerShare = (1 / nBranch) / Math.max(1, peers.size);
+                peers.forEach(members => {
+                    const share = peerShare / Math.max(1, members.length);
+                    members.forEach(id => { shares[id] = share; });
+                });
+            });
+            return { ids, metas, shares };
+        }
+        function sxProjectionAncestorIds(profile, id, meta) {
+            const ancestors = [], seen = new Set([id]);
+            const addChain = startId => {
+                let parentId = startId;
+                while (parentId && !seen.has(parentId)) {
+                    seen.add(parentId);
+                    ancestors.push(parentId);
+                    const ownParent = profile && profile.importedChildren ? profile.importedChildren[parentId] : null;
+                    const canonicalParent = sxNodeById(parentId);
+                    parentId = ownParent && ownParent.parentId ? ownParent.parentId : canonicalParent && canonicalParent.parentId;
+                }
+            };
+            addChain(meta && meta.parentId);
+            // A custom ancestor carried by this profile's own imported
+            // record may bind this profile's marks; another profile's
+            // registry/imported record is never consulted.
+            const own = profile && profile.importedChildren ? profile.importedChildren[id] : null;
+            if (own && own.parentId) addChain(own.parentId);
+            if (meta && meta.branch) {
+                try {
+                    const branchId = catId(meta.branch);
+                    if (branchId && !seen.has(branchId)) ancestors.push(branchId);
+                } catch (_) { /* canonical branch id unavailable; parent chain already recorded */ }
+            }
+            return ancestors;
+        }
+        function sxProjectionAnnotationScope(profile, id, meta, value) {
+            const annotations = profile && profile.annotations || {};
+            const ancestors = sxProjectionAncestorIds(profile, id, meta);
+            if ("favorite" === value && ("limit" === annotations[id] || ancestors.some(ancId => "limit" === annotations[ancId]))) return false;
+            return annotations[id] === value || ancestors.some(ancId => annotations[ancId] === value);
+        }
+        function sxProjectionFantasyScope(profile, id, meta) {
+            const store = profile && profile.fantasyOnly || {};
+            return Boolean(store[id] || sxProjectionAncestorIds(profile, id, meta).some(ancId => store[ancId]));
+        }
+        function sxProjectionDisplayQualifier(result, tieCount) {
+            const parts = [`${result.shared} shared topic${1 === result.shared ? "" : "s"}`];
+            if (result.ramp < 1) parts.push(`insufficient evidence — sparse-overlap score attenuated to ${Math.round(result.ramp * 100)}%`);
+            if (tieCount > 1) parts.push(`tied at ${result.score}%`);
+            if (result.fallback) parts.push("share-weight fallback (zero dispersion)");
+            return parts.join(" · ");
         }
         // Profile-to-archetype projection: signed resemblance using the
         // D027 kernel above. Headline and historical layers remain distinct.
         function sxArchetypeProjection() {
             const resultsEl = e.byId("profileArchetypeResults");
             if (!resultsEl) return;
-            const engine = window.__SEXCAPADES_SYNC_ENGINE;
+            const engine = (window.SX && window.SX.SEXCAPADES_SYNC_ENGINE) || window.__SEXCAPADES_SYNC_ENGINE;
             const samples = window.SEXCAPADES_SAMPLE_PROFILES;
             if (!engine || !engine.profileById) {
                 resultsEl.innerHTML = `<p class="profile-archetype-note">The match engine is not available right now — try again after the map finishes loading.</p>`;
@@ -230,7 +348,8 @@
                 return;
             }
             const user = engine.profileById(Hy);
-            const userRated = Object.keys(user.ratings || {}).filter(id => sxTopicPassesVeil(id,Hy)).length;
+            const catalog = sxProjectionCanonicalCatalog();
+            const userRated = catalog.ids.filter(id => Object.hasOwn(user.ratings || {}, id) && sxTopicPassesVeil(id,Hy)).length;
             if (!userRated) {
                 resultsEl.innerHTML = `<p class="profile-archetype-note">Rate some topics first — the projection needs your ratings to find your closest archetype.</p>`;
                 return;
@@ -278,15 +397,15 @@
                 headlineKeys.push(topKey);
                 keys.forEach(k => { if (k !== topKey) histKeys.push(k); });
             });
-            const ids = sxAllTopicIds(), shares = sxTopicShares();
+            const ids = catalog.ids, shares = catalog.shares;
             const normalize = (profile, isUser) => Object.fromEntries(ids.map(id => {
-                const meta = sxMeta(id, null);
+                const meta = catalog.metas[id];
                 if (isUser && !sxTopicPassesVeil(id, Hy)) return [id, null];
                 return [id, {
                     components: sxProjectionComponents(sxNormalizeRating(profile, id)),
-                    blocked: Boolean(sxAnnoScope(profile,id,meta,"limit")),
-                    fantasy: Boolean(sxFlagScope(profile.fantasyOnly,id,meta)),
-                    favorite: Boolean(sxAnnoScope(profile,id,meta,"favorite"))
+                    blocked: sxProjectionAnnotationScope(profile,id,meta,"limit"),
+                    fantasy: sxProjectionFantasyScope(profile,id,meta),
+                    favorite: sxProjectionAnnotationScope(profile,id,meta,"favorite")
                 }];
             }));
             const userRows=normalize(user,true), cache={};
@@ -304,15 +423,18 @@
             const means={},counts={};
             for(const s of scored)for(const r of s.rows){means[r.id]=(means[r.id]||0)+r.dot;counts[r.id]=(counts[r.id]||0)+1;}
             Object.keys(means).forEach(id=>means[id]/=counts[id]);
-            for(const s of scored)Object.assign(s,sxProjectionReceipts(s.rows,means,id=>sxMeta(id,null)?.label||id));
+            for(const s of scored)Object.assign(s,sxProjectionReceipts(s.rows,means,id=>catalog.metas[id]?.label||id));
             if (!scored.length) {
                 resultsEl.innerHTML = `<p class="profile-archetype-note">Projection unavailable — no comparable nonzero evidence after exclusions. Rate a few more topics and try again.</p>`;
                 return;
             }
             scored.sort((a, b) => b.score - a.score || a.name.localeCompare(b.name));
+            const tieCounts = {};
+            scored.forEach(s => { tieCounts[s.score] = (tieCounts[s.score] || 0) + 1; });
             const top = scored.slice(0, 5);
             const rows = top.map((s, i) => {
-                const drivers = s.drivers.length ? `<p class="profile-archetype-drivers">Closest on: ${s.drivers.map(sxEscapeHtmlText).join(", ")}</p>` : "";
+                const negativeExcessOnly = !s.drivers.length && s.rows.some(r => r.dot >= .10 && r.dot - (means[r.id] || 0) <= 0);
+                const drivers = s.drivers.length ? `<p class="profile-archetype-drivers">Distinctive relative to pool: ${s.drivers.map(sxEscapeHtmlText).join(", ")}</p>` : negativeExcessOnly ? `<p class="profile-archetype-drivers">No pool-relative distinctive drivers.</p>` : "";
                 // The definition is a hover tip on the row (shared
                 // data-ui-tooltip popup), not inline text - it
                 // cluttered the list. data-tooltip-tap-first lets
@@ -320,18 +442,20 @@
                 // keyboard users focus the row and read it the same way.
                 const tip = s.about ? ` data-ui-tooltip="${sxEscapeHtmlText(s.about)}" data-tooltip-name="${sxEscapeHtmlText(s.name)}" data-tooltip-tap-first tabindex="0"` : "";
                 const divergence = s.divergences.length ? `<details><summary>Why not higher?</summary><p class="profile-archetype-drivers">Diverges on: ${s.divergences.map(sxEscapeHtmlText).join(", ")}</p></details>` : "";
-                return `<div class="profile-archetype-row"${tip}><div class="profile-archetype-row-top"><span class="profile-archetype-name">${i + 1}. ${sxEscapeHtmlText(s.name)}</span><span class="profile-archetype-score">${s.score}%</span></div><p class="profile-archetype-note">${s.shared} shared topics</p>${drivers}${divergence}</div>`;
+                return `<div class="profile-archetype-row"${tip}><div class="profile-archetype-row-top"><span class="profile-archetype-name">${i + 1}. ${sxEscapeHtmlText(s.name)}</span><span class="profile-archetype-score">${s.score}%</span></div><p class="profile-archetype-note">${sxProjectionDisplayQualifier(s, tieCounts[s.score])}</p>${drivers}${divergence}</div>`;
             }).join("");
-            const best = top[0];
-            let html = rows + `<p class="profile-archetype-note">Resemblance, not interpersonal compatibility (−100% to +100%). Sparse evidence reduces the magnitude toward zero. Compared against ${scored.length} archetype${1 === scored.length ? "" : "s"} · your closest archetype is ${sxEscapeHtmlText(best.name)} at ${best.score}% on ${best.shared} shared topic${1 === best.shared ? "" : "s"} · you rated ${userRated} topic${1 === userRated ? "" : "s"}.</p>`;
+            const best = top[0], bestTieCount = tieCounts[best.score] || 1;
+            const bestText = bestTieCount > 1 ? `your closest result is tied at ${best.score}% among ${bestTieCount} archetypes` : `your closest archetype is ${sxEscapeHtmlText(best.name)} at ${best.score}%`;
+            const catalogName = window.__SX_ACTIVE_SKIN || "current map", catalogRevision = "undefined" !== typeof TAXONOMY_VERSION && TAXONOMY_VERSION ? ` (taxonomy ${TAXONOMY_VERSION})` : "";
+            let html = rows + `<p class="profile-archetype-note" data-ui-tooltip="Resemblance, not compatibility; sparse evidence shrinks toward zero.">Compared against ${scored.length} archetype${1 === scored.length ? "" : "s"} in the ${sxEscapeHtmlText(catalogName)} archetype catalog${sxEscapeHtmlText(catalogRevision)} · ${bestText} on ${best.shared} shared topic${1 === best.shared ? "" : "s"}${best.ramp < 1 ? ` · insufficient evidence (sparse-overlap attenuation ${Math.round(best.ramp * 100)}%)` : ""}${best.fallback ? " · share-weight fallback (zero dispersion)" : ""} · you rated ${userRated} canonical topic${1 === userRated ? "" : "s"}.</p>`;
             // Secondary readout: the best-matching historical layer
             // across every stack in the pool - which era of which
             // identity sits closest, even though only top layers
             // competed for the headline above.
             if (histScored.length) {
                 histScored.sort((a, b) => b.score - a.score || a.name.localeCompare(b.name));
-                const hb = histScored[0];
-                html += `<p class="profile-archetype-note">Closest layer across time: ${sxEscapeHtmlText(hb.name)} at ${hb.score}% on ${hb.shared} shared topic${1 === hb.shared ? "" : "s"}.</p>`;
+                const hb = histScored[0], histTieCount = histScored.filter(s => s.score === hb.score).length;
+                html += `<p class="profile-archetype-note">${histTieCount > 1 ? `Closest layer across time is tied at ${hb.score}% among ${histTieCount} layers` : `Closest layer across time: ${sxEscapeHtmlText(hb.name)} at ${hb.score}%`} on ${hb.shared} shared topic${1 === hb.shared ? "" : "s"}${hb.ramp < 1 ? ` · insufficient evidence (sparse-overlap attenuation ${Math.round(hb.ramp * 100)}%)` : ""}${hb.fallback ? " · share-weight fallback (zero dispersion)" : ""}.</p>`;
             }
             resultsEl.innerHTML = html;
         }
@@ -350,11 +474,11 @@
         // sample loader's validity check (name + count + noFlash) passes
         // exactly like a built-in sample. A profile with no ratings
         // cannot be a sample - there is nothing to load back.
-        function sxLocalSampleSkin() { return window.__SX_ACTIVE_SKIN || "sexcapades"; }
+        function sxLocalSampleSkin() { return window.SX.SX_ACTIVE_SKIN || "sexcapades"; }
         function sxLocalSampleBtn() { return e.byId("addLocalSampleBtn"); }
         function sxLocalSampleExists(name) {
             try {
-                var api = window.__SX_LOCAL_SAMPLES;
+                var api = window.SX.SX_LOCAL_SAMPLES;
                 if (!api || typeof api.list !== "function") return false;
                 var list = api.list(sxLocalSampleSkin()) || {};
                 var want = String(name || "").trim().toLowerCase();
@@ -410,8 +534,12 @@
             e.byId("sxLsDlgCancel").onclick = function () { dlg.close(); };
             ta.focus();
         }
-        function sxSaveLocalSample() {
+        async function sxSaveLocalSample() {
             if (!Hy || !vt[Hy]) return;
+            try { await window.SX.sxLoadImporters(); } catch (err) {
+                sxShowStatusToast("Could not read this profile to save it as a sample.", { tone: "error", persistent: true });
+                return;
+            }
             var name = String(wt[Hy] || "").trim() || "Profile";
             var payload;
             try {
@@ -426,7 +554,7 @@
             }
             payload.photos = [];
             payload.noFlash = true;
-            var api = window.__SX_LOCAL_SAMPLES;
+            var api = window.SX.SX_LOCAL_SAMPLES;
             var existingAbout = "";
             try {
                 var list0 = (api && typeof api.list === "function") ? (api.list(sxLocalSampleSkin()) || {}) : {};
@@ -439,9 +567,9 @@
             });
         }
         function sxFinishLocalSampleSave(name, payload, aboutText) {
-            var entry = { kind: "sample", name: name, count: Object.keys(payload.ratings).length, payload: payload };
+            var entry = { kind: "sample", name: name, count: Object.keys(payload.ratings).length, payload: payload, identity: payload.identity || null, profileUuid: payload.profileUuid || (payload.identity && payload.identity.id) || null };
             if (aboutText) entry.about = aboutText;
-            var api = window.__SX_LOCAL_SAMPLES;
+            var api = window.SX.SX_LOCAL_SAMPLES;
             if (!api || typeof api.save !== "function") {
                 sxShowStatusToast("Local samples are not available right now — reload and try again.", { tone: "error", persistent: true });
                 return;
@@ -473,12 +601,12 @@
            api.save (that gate only fires for a brand-new name). */
         function sxCreateRosterFromLoaded() {
             var skin = sxLocalSampleSkin();
-            var api = window.__SX_LOCAL_SAMPLES;
+            var api = window.SX.SX_LOCAL_SAMPLES;
             if (!api || typeof api.list !== "function" || typeof api.save !== "function") {
                 sxShowStatusToast("Local samples are not available right now — reload and try again.", { tone: "error", persistent: true });
                 return;
             }
-            var engine = window.__SEXCAPADES_SYNC_ENGINE;
+            var engine = (window.SX && window.SX.SEXCAPADES_SYNC_ENGINE) || window.__SEXCAPADES_SYNC_ENGINE;
             var loaded = Object.keys(vt).filter(function (id) {
                 var ratings = vt[id];
                 if (!ratings || !Object.keys(ratings).length) return false;
@@ -570,9 +698,13 @@
             e.byId("sxRflCancel").onclick = function () { dlg.close(); };
             e.byId("sxRflName").focus();
         }
-        function sxFinishRosterFromLoaded(skin, api, loaded, rosterName, oneLiners) {
+        async function sxFinishRosterFromLoaded(skin, api, loaded, rosterName, oneLiners) {
+            try { await window.SX.sxLoadImporters(); } catch (err) {
+                sxShowStatusToast("Could not read the loaded profiles to save the roster — nothing was saved.", { tone: "error", persistent: true });
+                return;
+            }
             var rosterKey = String(rosterName).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "") || "roster";
-            var fr = window.__SX_ROSTER_FREEMIUM;
+            var fr = window.SX.SX_ROSTER_FREEMIUM;
             var currentCount = 0;
             try { currentCount = (fr && typeof fr.count === "function") ? (fr.count(skin, rosterKey) || 0) : 0; } catch (err) { currentCount = 0; }
             var rosterNames = {};
@@ -582,7 +714,7 @@
                     var e = list0[k] || {};
                     if (e.rosterKey === rosterKey) rosterNames[String(e.name || "").trim().toLowerCase()] = true;
                 });
-            } catch (err) { /* roster membership read failed: treat all as new */ __sxErrLog("06d3-profile-about:555", err); }
+            } catch (err) { /* roster membership read failed: treat all as new */ window.SX.sxErrLog("06d3-profile-about:555", err); }
             var savedN = 0, updatedN = 0, blocked = [], failed = [], skipped = [];
             var lastGate = null;
             loaded.forEach(function (p) {
@@ -591,7 +723,7 @@
                 if (!payload || !payload.ratings || !Object.keys(payload.ratings).length) { skipped.push(p.name); return; }
                 payload.photos = [];
                 payload.noFlash = true;
-                var entry = { kind: "sample", name: p.name, count: Object.keys(payload.ratings).length, payload: payload, roster: rosterName, rosterKey: rosterKey };
+                var entry = { kind: "sample", name: p.name, count: Object.keys(payload.ratings).length, payload: payload, roster: rosterName, rosterKey: rosterKey, identity: payload.identity || null, profileUuid: payload.profileUuid || (payload.identity && payload.identity.id) || null };
                 var about = oneLiners[p.id] || "";
                 if (about) entry.about = about;
                 var isMember = Boolean(rosterNames[p.name.toLowerCase()]);
@@ -616,6 +748,8 @@
                     if (e.rosterKey !== rosterKey) return;
                     var copy = JSON.parse(JSON.stringify(e));
                     delete copy.local;
+                    if (!copy.identity && copy.payload && copy.payload.identity) copy.identity = copy.payload.identity;
+                    if (!copy.profileUuid) copy.profileUuid = (copy.identity && copy.identity.id) || (copy.payload && copy.payload.profileUuid) || null;
                     members.push(copy);
                 });
             } catch (err) { members = []; }
@@ -628,8 +762,8 @@
                     a.download = skin + "-" + rosterKey + ".json";
                     document.body.appendChild(a);
                     a.click();
-                    setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 400);
-                } catch (err) { /* the roster is saved even if the download fails */ __sxErrLog("06d3-profile-about:602", err); }
+                    SexcapadesRuntime.TimerManager.setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 400);
+                } catch (err) { /* the roster is saved even if the download fails */ window.SX.sxErrLog("06d3-profile-about:602", err); }
             }
             var parts = [];
             if (savedN) parts.push(savedN + " added");
@@ -641,18 +775,18 @@
             if (failed.length) msg += " " + failed.length + " could not be saved — browser storage may be full.";
             if (skipped.length) msg += " " + skipped.length + " skipped (no ratings).";
             sxShowStatusToast(msg, (blocked.length || failed.length || skipped.length) ? { tone: "error" } : {});
-            try { if (typeof api.refresh === "function") api.refresh(); } catch (err) { /* menu rebuild is best-effort */ __sxErrLog("06d3-profile-about:614", err); }
+            try { if (typeof api.refresh === "function") api.refresh(); } catch (err) { /* menu rebuild is best-effort */ window.SX.sxErrLog("06d3-profile-about:614", err); }
             sxSyncLocalSampleBtn();
             sxMarkLoadedSamples();
         }
         window.sxCreateRosterFromLoaded = sxCreateRosterFromLoaded;
         function sxRemoveLocalSample(key) {
-            var api = window.__SX_LOCAL_SAMPLES;
+            var api = window.SX.SX_LOCAL_SAMPLES;
             if (!api || typeof api.remove !== "function") return;
             /* (a) Removing a roster member is a membership change: if
                the roster is large / grandfathered, it needs an active
                registration window. Removing from a free roster is free. */
-            var frRem = window.__SX_ROSTER_FREEMIUM;
+            var frRem = window.SX.SX_ROSTER_FREEMIUM;
             if (frRem && typeof frRem.gateRemove === "function" && typeof frRem.individualsOf === "function") {
                 try {
                     var listR = (api.list && typeof api.list === "function") ? (api.list(sxLocalSampleSkin()) || {}) : {};
@@ -664,7 +798,7 @@
                             return;
                         }
                     }
-                } catch (err) { /* a gate failure must not block a remove */ __sxErrLog("06d3-profile-about:637", err); }
+                } catch (err) { /* a gate failure must not block a remove */ window.SX.sxErrLog("06d3-profile-about:637", err); }
             }
             var removedName;
             try { removedName = api.remove(sxLocalSampleSkin(), key); } catch (err) { removedName = false; }
@@ -696,6 +830,137 @@
             r.textContent = `Details for ${wt[t] || "that profile"} open only while its tab is the one on screen — switch to that tab first.`;
             a.dataset.tone = "error", a.setAttribute("role", "alert"), a.classList.add("is-persistent", "show");
         }
+        // Sharing surfaced in About (2026-12-19): status at a
+        // glance; Edit profile is where it is managed.
+        function sxRenderSharingSurface(pid) {
+            const text = e.byId("profileDialogSharingText"), btn = e.byId("profileDialogSharingManage");
+            const section = e.byId("profileDialogSharingSection");
+            if (!section || !text || !pid) return;
+            section.hidden = true;
+            text.textContent = "";
+            if (btn && !btn.dataset.wired) {
+                btn.dataset.wired = "1";
+                btn.addEventListener("click", () => sxSetProfileDialogMode("edit"));
+            }
+            const fill = () => {
+                if (Hy !== pid || !window.SX.sxSharingSummary) return;
+                const sum = window.SX.sxSharingSummary(pid);
+                const win = sum.window;
+                section.hidden = false;
+                text.textContent = (sum.shared
+                    ? "Shared to Discord (" + (sum.scope || "private") + ")" +
+                      (sum.viewUntil ? ", viewable until " + new Date(sum.viewUntil).toLocaleString() : ", no view expiry") +
+                      (sum.autoUpdate ? ", auto-update on" : "") + ". "
+                    : sum.revokedAt ? "Discord share revoked " + new Date(sum.revokedAt).toLocaleString() + " — restore it in Edit profile. "
+                    : "Not shared to Discord. ") +
+                    sum.keysActive + " active QR key(s)" +
+                    (sum.keysRevoked ? ", " + sum.keysRevoked + " revoked" : "") + ". " +
+                    "Sharing window: shared copies viewable " +
+                    (win.viewUntilHours ? win.viewUntilHours + " hours" : "without expiry") +
+                    "; new QR keys live " +
+                    (win.keyLifetimeHours ? win.keyLifetimeHours + " hours" : "their default span") + ".";
+            };
+            if (window.SX.sxSharingSummary) fill();
+            else if (window.__sxLoadFeatures) window.__sxLoadFeatures().then(fill).catch((e) => { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("06d3-profile-about.js:831", e); });
+        }
+        function sxRenderDeviceAuth(profileUuid) {
+            const host = e.byId("profileDeviceAuth");
+            if (!host) return;
+            host.innerHTML = "";
+            const api = window.SX && window.SX.sxSentinelRoom;
+            if (!profileUuid) return;
+            if (!api || !api.authenticateThisDevice) {
+                if (window.__sxLoadFeatures) window.__sxLoadFeatures().then(() => sxRenderDeviceAuth(profileUuid)).catch((e) => { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("06d3-profile-about.js:840", e); });
+                return;
+            }
+            const line = document.createElement("p");
+            line.textContent = "Device authentication: checking this device…";
+            host.appendChild(line);
+            const syncRow = document.createElement("p");
+            const syncBtn = document.createElement("button");
+            syncBtn.type = "button"; syncBtn.className = "action-btn primary";
+            syncBtn.textContent = "QR authenticate";
+            syncBtn.title = "One signed QR code authenticates another device for this profile — device signing only, no profile data. Share the profile itself via Discord or file.";
+            syncBtn.addEventListener("click", () => {
+                if (window.SX.sxQrAuthenticate) window.SX.sxQrAuthenticate(Hy);
+                else if (window.__sxLoadFeatures) window.__sxLoadFeatures().then(() => window.SX.sxQrAuthenticate && window.SX.sxQrAuthenticate(Hy));
+            });
+            syncRow.appendChild(syncBtn);
+            const offerBtn = document.createElement("button");
+            offerBtn.type = "button"; offerBtn.className = "action-btn";
+            offerBtn.textContent = "Discord profile offer QR";
+            offerBtn.title = "One QR code joins the capades.io Discord and offers this profile, sealed to the recipient's public key — no QR sequence, and the sync card keeps its room.";
+            offerBtn.addEventListener("click", () => {
+                if (window.SX.sxDiscordOfferViaQr) window.SX.sxDiscordOfferViaQr(Hy);
+                else if (window.__sxLoadFeatures) window.__sxLoadFeatures().then(() => window.SX.sxDiscordOfferViaQr && window.SX.sxDiscordOfferViaQr(Hy));
+            });
+            syncRow.appendChild(offerBtn);
+            const shareBtn = document.createElement("button");
+            shareBtn.type = "button"; shareBtn.className = "action-btn primary";
+            shareBtn.textContent = "Share via Steward";
+            shareBtn.title = "Preferred sharing: push this profile to Steward, mint permanent sync-card or temporary QR keys, load profiles via Steward.";
+            shareBtn.addEventListener("click", () => {
+                if (window.SX.sxDiscordShareDialog) window.SX.sxDiscordShareDialog(Hy);
+                else if (window.__sxLoadFeatures) window.__sxLoadFeatures().then(() => window.SX.sxDiscordShareDialog && window.SX.sxDiscordShareDialog(Hy));
+            });
+            syncRow.appendChild(shareBtn); host.appendChild(syncRow);
+            // Sharing window, managed here in Edit profile: standing
+            // terms the Share via Steward dialog starts from.
+            const winRow = document.createElement("p");
+            const winLabel = document.createElement("span");
+            winLabel.textContent = "Sharing window — shared copy viewable ";
+            const vuSel = document.createElement("select");
+            [["0","without expiry"],["24","1 day"],["168","7 days"],["720","30 days"]]
+                .forEach(([v,t]) => { const o=document.createElement("option"); o.value=v; o.textContent=t; vuSel.appendChild(o); });
+            const keyLabel = document.createElement("span");
+            keyLabel.textContent = "; new QR keys live ";
+            const lifeSel = document.createElement("select");
+            [["0","their default span"],["1","1 hour"],["4","4 hours"],["24","1 day"],["168","7 days"],["720","30 days"],["8760","1 year"]]
+                .forEach(([v,t]) => { const o=document.createElement("option"); o.value=v; o.textContent=t; lifeSel.appendChild(o); });
+            const applyWin = () => {
+                if (!window.SX.sxSharingWindow) return;
+                const w = window.SX.sxSharingWindow();
+                vuSel.value = String(w.viewUntilHours || 0);
+                lifeSel.value = String(w.keyLifetimeHours || 0);
+            };
+            const saveWin = () => {
+                if (window.SX.sxSetSharingWindow) window.SX.sxSetSharingWindow({
+                    viewUntilHours: Number(vuSel.value) || 0,
+                    keyLifetimeHours: Number(lifeSel.value) || 0 });
+            };
+            vuSel.addEventListener("change", saveWin);
+            lifeSel.addEventListener("change", saveWin);
+            winRow.append(winLabel, vuSel, keyLabel, lifeSel);
+            const winNote = document.createElement("p");
+            winNote.textContent = "Share via Steward manages scope, QR keys (revoke and un-revoke), who got copies, and revoking or restoring the share. About shows the status.";
+            host.append(winRow, winNote);
+            if (window.SX.sxSharingWindow) applyWin();
+            else if (window.__sxLoadFeatures) window.__sxLoadFeatures().then(applyWin).catch((e) => { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("06d3-profile-about.js:905", e); });
+            const pending = api.pendingDeviceClaims ? api.pendingDeviceClaims(profileUuid) : [];
+            pending.forEach(claim => {
+                const row = document.createElement("p");
+                row.textContent = `⚠ New device claiming this profile in the live room (${claim.name}${claim.admitted ? "" : ", waiting"}). Enroll only if it really is them — a shared profile file carries the ID, not authority. `;
+                const btn = document.createElement("button");
+                btn.type = "button"; btn.className = "action-btn primary";
+                btn.textContent = "Enroll that device";
+                btn.addEventListener("click", () => {
+                    if (api.enrollPendingDevice(claim.seatId)) sxRenderDeviceAuth(profileUuid);
+                });
+                row.appendChild(btn); host.appendChild(row);
+            });
+            api.thisDeviceEnrolled(profileUuid).then(enrolled => {
+                if (enrolled) { line.textContent = "Device authentication: this device is authenticated for this profile ✓"; return; }
+                line.textContent = "Device authentication: this device is not yet authenticated for this profile. ";
+                const btn = document.createElement("button");
+                btn.type = "button"; btn.className = "action-btn";
+                btn.textContent = "Authenticate this device";
+                btn.title = "Enroll this device's signing key for this profile on this device. A host still approves a new device the first time it joins their room.";
+                btn.addEventListener("click", () => {
+                    api.authenticateThisDevice(profileUuid).then(() => sxRenderDeviceAuth(profileUuid));
+                });
+                line.appendChild(btn);
+            });
+        }
         function sxOpenProfileDetails(t = null, n = {}) {
             if (t && vt[t] && t !== ROXY_PROFILE_ID) {
                 const sxTab = sxCurrentTab(), sxAllowed = sxTab ? t === (sxTab.groupId || null) : t === Mt;
@@ -703,10 +968,27 @@
             }
             zy = null, sxCloseAddMenu(), sxCloseSampleSubmenus(), sxCloseModalDialog(kg), Hy = t && vt[t] ? t : null;
             const i = Hy ? sxNormalizeGenders(rt[Hy]) : [];
-            Hg.value = Hy ? wt[Hy] : "", sxApplyGenderSelection(i), sxApplyOrientationSelection(Hy ? ot[Hy] : []), sxApplyRoleSelection(Hy ? st[Hy] : []), Pz.value = Hy ? String(pz[Hy] || "") : "",
+            Hg.value = Hy ? wt[Hy] : "", sxApplyGenderSelection(i), sxApplyOrientationSelection(Hy ? ot[Hy] : []), sxApplyRoleSelection(Hy ? st[Hy] : []), sxRenderSelfLabels(Hy), Pz.value = Hy ? String(pz[Hy] || "") : "",
             Kg.value = Hy ? sxNormalizeAgeText(lt[Hy]) : "", zg.value = Hy ? sxNormalizeLocationText(ct[Hy]) : "", sxFillContactFields(Hy ? ut[Hy] : null),
             im.value = Hy ? String(nt[Hy] || "") : "", rm.value = Hy ? String(it[Hy] || "") : "",
-            sxRefreshAboutCounts(), Wy = Hy ? sxClonePhotoRecords(dt[Hy]) : [], lm.value = "", sxRenderPhotoThumbs(), sxRenderTimingSummary(Hy), sxRefreshGenderPicker(), sxCloseGenderPicker(), sxRefreshOrientationPicker(),
+            sxRefreshAboutCounts(), Wy = Hy ? sxClonePhotoRecords(dt[Hy]) : [], lm.value = "", sxRenderPhotoThumbs(), sxRenderTimingSummary(Hy),
+            // Cross-map identity (2026-12-16): name/About Me above are
+            // THIS map's display overrides, prepopulated from the
+            // identity defaults when the profile arrived from another
+            // map. Show the profile ID and defaults; the checkbox is
+            // the explicit way to promote this map's wording to the
+            // defaults other maps prepopulate from.
+            (function () {
+                const box = e.byId("profileDetailsIdentity"), text = e.byId("profileDetailsIdentityText"), promote = e.byId("profileDetailsIdentityPromote");
+                if (!box || !text || !promote) return;
+                promote.checked = Boolean(Hy && sxProfileIdentity(Hy) && (sxProfileIdentity(Hy).defaultsSticky || (wt[Hy] === sxProfileIdentity(Hy).defaultName && String(nt[Hy] || "") === sxProfileIdentity(Hy).defaultAbout)));
+                if (!Hy) { box.hidden = !0; text.textContent = ""; return; }
+                const ident = sxProfileIdentity(Hy);
+                box.hidden = !1;
+                text.textContent = ident ? `Profile ID ${ident.id} — the same ID on every map, no account. Default name: ${ident.defaultName || "—"}. Name and About Me above are this map's wording; gender and pronouns carry to other maps as defaults.` : "";
+                sxRenderDeviceAuth(ident ? ident.id : null);
+            })(),
+            sxRefreshGenderPicker(), sxCloseGenderPicker(), sxRefreshOrientationPicker(),
             sxCloseOrientationPicker(), sxRefreshRolePicker(), sxCloseRolePicker(), sxMarkFieldInvalid("profileDetailsNameField", "profileDetailsNameError", !1),
             sxMarkFieldInvalid("profileDetailsGenderField", "profileDetailsGenderError", !1), sxMarkFieldInvalid("profileDetailsSexualityField", "profileDetailsSexualityError", !1),
             sxMarkFieldInvalid("profileDetailsAgeField", "profileDetailsAgeError", !1), sm.textContent = "",
@@ -731,31 +1013,51 @@
         }
         function sxSaveProfileDetails(e = null, t = "auto") {
             sxScoringProfileIds();
-            const typedName = Hg.value.trim().replace(/\s+/g, " "), n = typedName || "Unknown", nameWasBlank = !typedName, i = sxReadGenderSelection(), a = sxReadOrientationSelection(), r = sxReadRoleSelection(), o = sxNormalizeAgeText(Kg.value), s = sxNormalizeLocationText(zg.value), l = Hy, c = sxClonePhotoRecords(Wy), d = l ? sxClampVeilLevel(vpt[l]) : 50, u = readContactBlocks();
+            const typedName = Hg.value.trim().replace(/\s+/g, " "), n = typedName || "New profile", nameWasBlank = !typedName, i = sxReadGenderSelection(), a = sxReadOrientationSelection(), r = sxReadRoleSelection(), sxLabelsRead = sxReadSelfLabelSelection(), sxLabels = null === sxLabelsRead ? sxNormalizeSelfLabels(Hy ? sxSelfLabels[Hy] : []) : sxLabelsRead, o = sxNormalizeAgeText(Kg.value), s = sxNormalizeLocationText(zg.value), l = Hy, c = sxClonePhotoRecords(Wy), d = l ? sxClampVeilLevel(vpt[l]) : 50, u = readContactBlocks();
             if (Kg.value.trim() && !o) return sxMarkFieldInvalid("profileDetailsAgeField", "profileDetailsAgeError", !0, "Enter an age from 18 to 120."),
             sm.textContent = "Check the age and try again." + (jY ? ` Then your ${jY} opens.` : ""), void (Kg.focus(), jY && sm.scrollIntoView({ block: "nearest" }));
             sxMarkFieldInvalid("profileDetailsNameField", "profileDetailsNameError", !1), sxMarkFieldInvalid("profileDetailsGenderField", "profileDetailsGenderError", !1), sxMarkFieldInvalid("profileDetailsSexualityField", "profileDetailsSexualityError", !1);
             if (sm.textContent = "", u.error) return sm.textContent = u.error + (jY ? ` Then your ${jY} opens.` : ""), void (u.field.focus(), jY && sm.scrollIntoView({ block: "nearest" }));
-            const p = u.contact, h = im.value.trim().slice(0, 975), g = rm.value.trim().slice(0, 325), m = sxFindProfileByName(n), q = Pz.value.trim().slice(0, 60);
-            if (!nameWasBlank && m && m !== l) return sm.textContent = `${n} already has a profile.` + (jY ? ` Then your ${jY} opens.` : ""), Hg.focus(),
-            void (Hg.select(), jY && sm.scrollIntoView({ block: "nearest" }));
+            const p = u.contact, h = im.value.trim().slice(0, 975), g = rm.value.trim().slice(0, 325), m = sxFindProfileByName(n), q = Pz.value.trim().slice(0, 60), promoteBox = document.getElementById("profileDetailsIdentityPromote"), promoteIdentity = Boolean(promoteBox && promoteBox.checked);
+            // NOTE: this function's first parameter is also named e
+            // (the converter kind), shadowing the outer DOM helper —
+            // e.byId here threw on every Save and no rename landed.
+            if (!nameWasBlank && m && m !== l) return sm.textContent = `${n} already has a profile — rename this one differently, or switch to that profile.` + (jY ? ` Then your ${jY} opens.` : ""),
+            sxMarkFieldInvalid("profileDetailsNameField", "profileDetailsNameError", !0, `${n} already has a profile.`), Hg.focus(),
+            void (Hg.select(), Hg.scrollIntoView({ block: "nearest" }));
             const sxEditVy = id => { const b = Vy; Vy = null, jY = null, b && b(id); };
             const f = l && zy && zy.id === l ? zy : null;
             if (zy = null, sxCloseModalDialog(_g), queueMicrotask(() => {
                 (_g.open || _g.hasAttribute("open")) && sxCloseModalDialog(_g);
             }), Hy = null, Wy = [], lm.value = "", Uy = "", Gy = [], l) {
                 if (!vt[l]) return;
-                const u = wt[l] !== n || JSON.stringify(sxNormalizeGenders(rt[l])) !== JSON.stringify(i) || JSON.stringify(sxNormalizeOrientations(ot[l])) !== JSON.stringify(a) || JSON.stringify(sxNormalizeRoles(st[l])) !== JSON.stringify(r) || sxNormalizeAgeText(lt[l]) !== o || sxNormalizeLocationText(ct[l]) !== s || JSON.stringify(sxClonePhotoRecords(dt[l])) !== JSON.stringify(c) || JSON.stringify(sxNormalizeContactRecord(ut[l])) !== JSON.stringify(p) || String(nt[l] || "") !== h || String(it[l] || "") !== g || sxClampVeilLevel(vpt[l]) !== d || String(pz[l] || "") !== q;
-                return wt[l] = n, rt[l] = i, ot[l] = a, st[l] = r, pz[l] = q, lt[l] = o, ct[l] = s, dt[l] = c,
-                ut[l] = p, nt[l] = h, it[l] = g, vpt[l] = d, u && sxTouchProfile(l), sxSendConsentedSurvey("save", l), void requestAnimationFrame(() => {
+                const u = wt[l] !== n || JSON.stringify(sxNormalizeGenders(rt[l])) !== JSON.stringify(i) || JSON.stringify(sxNormalizeOrientations(ot[l])) !== JSON.stringify(a) || JSON.stringify(sxNormalizeRoles(st[l])) !== JSON.stringify(r) || JSON.stringify(sxNormalizeSelfLabels(sxSelfLabels[l])) !== JSON.stringify(sxLabels) || sxNormalizeAgeText(lt[l]) !== o || sxNormalizeLocationText(ct[l]) !== s || JSON.stringify(sxClonePhotoRecords(dt[l])) !== JSON.stringify(c) || JSON.stringify(sxNormalizeContactRecord(ut[l])) !== JSON.stringify(p) || String(nt[l] || "") !== h || String(it[l] || "") !== g || sxClampVeilLevel(vpt[l]) !== d || String(pz[l] || "") !== q;
+                // Identity (2026-12-16): gender/pronouns are identity
+                // defaults and always update; name/about are this
+                // map's overrides and become the cross-map defaults
+                // only when the person checked the promote box.
+                const identBefore = sxProfileIdentity(l);
+                profileIdentities[l] = {
+                    id: identBefore ? identBefore.id : sxProfileUuid(l),
+                    defaultName: promoteIdentity ? n : identBefore ? identBefore.defaultName : n,
+                    defaultAbout: promoteIdentity ? h : identBefore ? identBefore.defaultAbout : h,
+                    gender: i.slice(),
+                    pronouns: q,
+                    defaultsSticky: promoteIdentity
+                };
+                const identChanged = !identBefore || JSON.stringify(profileIdentities[l]) !== JSON.stringify(identBefore);
+                return wt[l] = n, rt[l] = i, ot[l] = a, st[l] = r, sxSelfLabels[l] = sxLabels, pz[l] = q, lt[l] = o, ct[l] = s, dt[l] = c,
+                ut[l] = p, nt[l] = h, it[l] = g, vpt[l] = d, (u || identChanged) && sxTouchProfile(l), sxSendConsentedSurvey("save", l), void requestAnimationFrame(() => {
                     sxRenderProfileTabs(), sxRequestMapPaint({
                         animate: !1
                     }), Cn.getBoundingClientRect(), Oc.open && sxPrepScribeDialog(), f ? f.action() : "outline" === e ? sxOpenHotList(l) : "testchooser" === e ? sxOpenTestChooser(l) : e ? sxOpenResultConverter(e, t, l) : sxEditVy(l);
                 });
             }
             const y = sxAllocateProfileId(n);
-            SX_PROFILE_RECORD_LISTS.forEach(e => e[y] = {}), wt[y] = n, rt[y] = i, ot[y] = a, st[y] = r, pz[y] = q, lt[y] = o, ct[y] = s,
-            dt[y] = c, ut[y] = p, nt[y] = h, it[y] = g, vpt[y] = d, vht[y] = !1, profileUuids[y] = makeProfileUuid(), sampleProfileFlags[y] = !1, sxTouchProfile(y), sxAdoptDraftRatings(y),
+            SX_PROFILE_RECORD_LISTS.forEach(e => e[y] = {}), wt[y] = n, rt[y] = i, ot[y] = a, st[y] = r, sxSelfLabels[y] = sxLabels, pz[y] = q, lt[y] = o, ct[y] = s,
+            dt[y] = c, ut[y] = p, nt[y] = h, it[y] = g, vpt[y] = d, vht[y] = !1, profileUuids[y] = makeProfileUuid(), sampleProfileFlags[y] = !1,
+            profileIdentities[y] = { id: profileUuids[y], defaultName: n, defaultAbout: h, gender: i.slice(), pronouns: q, defaultsSticky: promoteIdentity },
+            sxTouchProfile(y), sxAdoptDraftRatings(y),
             sxAutoSelect(y), sxActivateProfile(y, {
                 blankStart: !0
             }), sxSendConsentedSurvey("save", y);

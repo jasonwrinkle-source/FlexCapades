@@ -1,24 +1,30 @@
 
 /* ---- module: scene-sentinel ---- */
-__sxInit(function () {
-/* Scene Sentinel: a top-level view (a dialog, like Popularity List)
+window.SX.sxInit(function () {
+/* Sentinel: a top-level view (a dialog, like Popularity List)
    holding the safe signal, check-in timer, emergency contacts, pre-scene
    checklist, and post-scene check-in; all of its data lives in localStorage
    in this browser only. This module was split out of the old combined
-   view-nav + Scene Sentinel block with no behavior change: same state key,
+   view-nav + Sentinel block with no behavior change: same state key,
    same check-in phases and grace period, same notification and vibrate
    call sites; its timers run through SexcapadesRuntime.TimerManager.
    Everything runs inside boot(), gated on DOMContentLoaded through the
-   shared __sxInit queue, and every listener attachment is null-guarded.
-   The navigation module opens this dialog; window.__sxSentinelRenderAll
+   shared window.SX.sxInit queue, and every listener attachment is null-guarded.
+   The navigation module opens this dialog; window.SX.sxSentinelRenderAll
    (published below) is how it asks this module to render after opening,
-   and window.__sxSentinelNotifInit is published for it here. */
+   and window.SX.sxSentinelNotifInit is published for it here. */
 (function () {
   function boot() {
-  var closeDialog = window.__sxDialog.close;
-  function syncBtn() { if (typeof window.__sxSyncViewButton === "function") window.__sxSyncViewButton(); }
+  var closeDialog = window.SX.sxDialog.close;
+  function syncBtn() { if (typeof window.SX.sxSyncViewButton === "function") window.SX.sxSyncViewButton(); }
 
   var safetyDlg = SexcapadesRuntime.DOM.byId("safetyDialog");
+  var sxStore = (SexcapadesRuntime.Storage && SexcapadesRuntime.Storage.local) || {
+    /* raw storage: fallback: Storage absent */
+    get: function (k) { return window.localStorage.getItem(k); },
+    set: function (k, v) { window.localStorage.setItem(k, v); },
+    remove: function (k) { window.localStorage.removeItem(k); }
+  };
   var LS_KEY = "sexcapades_sentinel_v1";
   var GRACE_MS = 120000;
   function nowMs() { return Date.now(); }
@@ -35,7 +41,7 @@ __sxInit(function () {
     var s = Math.ceil(ms / 1000), m = Math.floor(s / 60), r = s % 60;
     return m + ":" + (r < 10 ? "0" : "") + r;
   }
-  function vibrate(pattern) { try { if (navigator.vibrate) navigator.vibrate(pattern); } catch (e) { __sxErrLog("vibrate", e); } }
+  function vibrate(pattern) { try { if (navigator.vibrate) navigator.vibrate(pattern); } catch (e) { window.SX.sxErrLog("vibrate", e); } }
   var NOTIF_ASKED_KEY = 'sexcapades_sentinel_notif_asked';
   function notifSupported() {
     try { return ('Notification' in window) && ('serviceWorker' in navigator); } catch (e) { return false; }
@@ -46,30 +52,30 @@ __sxInit(function () {
       if (Notification.permission !== 'granted') return;
       navigator.serviceWorker.ready.then(function (reg) {
         var isMissed = kind === 'missed';
-        var title = isMissed ? 'Scene Sentinel — MISSED CHECK-IN' : 'Scene Sentinel — Check-in due';
+        var title = isMissed ? 'Sentinel — MISSED CHECK-IN' : 'Sentinel — Check-in due';
         var opts = {
-          body: isMissed ? 'Check-in missed! Tap to open Scene Sentinel.' : "Check-in due — tap to confirm you're OK.",
+          body: isMissed ? 'Check-in missed! Tap to open Sentinel.' : "Check-in due — tap to confirm you're OK.",
           tag: isMissed ? 'sentinel-missed' : 'sentinel-due',
           icon: '/icons/icon-192.png',
           vibrate: isMissed ? [300, 80, 300, 80, 300] : [180, 80, 180, 80, 180]
         };
         if (isMissed) opts.requireInteraction = true;
-        reg.showNotification(title, opts).catch(function (e) { __sxErrLog("notification-show", e); });
-      }).catch(function (e) { __sxErrLog("notification-show", e); });
-    } catch (e) { __sxErrLog("notification", e); }
+        reg.showNotification(title, opts).catch(function (e) { window.SX.sxErrLog("notification-show", e); });
+      }).catch(function (e) { window.SX.sxErrLog("notification-show", e); });
+    } catch (e) { window.SX.sxErrLog("notification", e); }
   }
   function initNotifPermission() {
     try {
       if (!notifSupported()) return;
       if (Notification.permission === 'granted' || Notification.permission === 'denied') return;
       var asked = false;
-      try { asked = localStorage.getItem(NOTIF_ASKED_KEY) === '1'; } catch (e) { __sxErrLog("notif-storage", e); }
+      try { asked = sxStore.get(NOTIF_ASKED_KEY) === '1'; } catch (e) { window.SX.sxErrLog("notif-storage", e); }
       if (asked) return;
-      try { localStorage.setItem(NOTIF_ASKED_KEY, '1'); } catch (e) { __sxErrLog("notification-show", e); }
-      Notification.requestPermission().catch(function (e) { __sxErrLog("notification-show", e); });
-    } catch (e) { __sxErrLog("notification-show", e); }
+      try { sxStore.set(NOTIF_ASKED_KEY, '1'); } catch (e) { window.SX.sxErrLog("notification-show", e); }
+      Notification.requestPermission().catch(function (e) { window.SX.sxErrLog("notification-show", e); });
+    } catch (e) { window.SX.sxErrLog("notification-show", e); }
   }
-  window.__sxSentinelNotifInit = initNotifPermission;
+  window.SX.sxSentinelNotifInit = initNotifPermission;
   var notifBtn = SexcapadesRuntime.DOM.byId("safetyNotifEnable"), notifHint = SexcapadesRuntime.DOM.byId("safetyNotifHint");
   function renderNotifHint() {
     try {
@@ -77,17 +83,17 @@ __sxInit(function () {
       if (!notifSupported()) { notifHint.hidden = true; return; }
       if (Notification.permission === 'granted') { notifHint.textContent = 'Check-in alerts enabled — they reach you even with the phone locked.'; return; }
       if (Notification.permission === 'denied') { notifHint.textContent = 'Check-in alerts are blocked in browser settings.'; return; }
-    } catch (e) { __sxErrLog("notification", e); }
+    } catch (e) { window.SX.sxErrLog("notification", e); }
   }
   if (notifBtn) notifBtn.addEventListener("click", function () {
     try {
       if (!notifSupported()) return;
-      try { localStorage.setItem(NOTIF_ASKED_KEY, '1'); } catch (e) { __sxErrLog("notif-storage", e); }
-      Notification.requestPermission().then(function () { renderNotifHint(); }).catch(function (e) { __sxErrLog("notification-permission", e); });
-    } catch (e) { __sxErrLog("notification-permission", e); }
+      try { sxStore.set(NOTIF_ASKED_KEY, '1'); } catch (e) { window.SX.sxErrLog("notif-storage", e); }
+      Notification.requestPermission().then(function () { renderNotifHint(); }).catch(function (e) { window.SX.sxErrLog("notification-permission", e); });
+    } catch (e) { window.SX.sxErrLog("notification-permission", e); }
   });
 
-  /* ---------------- Scene Sentinel state (localStorage) ---------------- */
+  /* ---------------- Sentinel state (localStorage) ---------------- */
   function defaultState() {
     return {
       signals: [],
@@ -96,13 +102,13 @@ __sxInit(function () {
       checkin: { intervalMin: 15, phase: "idle", nextDue: 0, dueAt: 0 },
       post: { dueAt: 0, log: [] },
       journal: [],
-      guide: { text: "", steps: [], pulseMin: 5, queuedAt: 0, revision: 0, amendments: [] }
+      guide: { text: "", steps: [], pulseMin: 5, queuedAt: 0, revision: 0, amendments: [], mapTalk: false }
     };
   }
   var state = defaultState();
   function load() {
     try {
-      var raw = window.localStorage.getItem(LS_KEY);
+      var raw = sxStore.get(LS_KEY);
       if (!raw) return;
       var parsed = JSON.parse(raw);
       if (!parsed || typeof parsed !== "object") return;
@@ -113,11 +119,11 @@ __sxInit(function () {
       if (parsed.checkin) { d.checkin.intervalMin = +parsed.checkin.intervalMin || 15; d.checkin.phase = String(parsed.checkin.phase || "idle"); d.checkin.nextDue = +parsed.checkin.nextDue || 0; d.checkin.dueAt = +parsed.checkin.dueAt || 0; }
       if (parsed.post) { d.post.dueAt = +parsed.post.dueAt || 0; if (Array.isArray(parsed.post.log)) d.post.log = parsed.post.log; }
       if (Array.isArray(parsed.journal)) d.journal = parsed.journal.filter(function (e) { return e && typeof e === "object" && e.code; }).map(function (e) { return { id: String(e.id || ""), t: +e.t || 0, code: String(e.code), metric: e.metric ? String(e.metric) : "", value: (e.value === null || e.value === undefined) ? null : +e.value, source: String(e.source || "watch"), activity: String(e.activity || ""), sched: String(e.sched || ""), domEnjoy: (e.domEnjoy === null || e.domEnjoy === undefined) ? null : +e.domEnjoy, domAt: +e.domAt || 0, profileId: String(e.profileId || "") }; });
-      if (parsed.guide && typeof parsed.guide === "object") { d.guide.text = String(parsed.guide.text || ""); d.guide.pulseMin = +parsed.guide.pulseMin || 5; d.guide.queuedAt = +parsed.guide.queuedAt || 0; d.guide.revision = +parsed.guide.revision || 0; if (Array.isArray(parsed.guide.amendments)) d.guide.amendments = parsed.guide.amendments.filter(function (a) { return a && typeof a === "object"; }); if (Array.isArray(parsed.guide.steps)) d.guide.steps = parsed.guide.steps.filter(function (st) { return st && isFinite(+st.start); }).map(function (st) { return { start: +st.start, end: (st.end === null || st.end === undefined) ? null : +st.end, activity: String(st.activity || ""), note: String(st.note || "") }; }); }
+      if (parsed.guide && typeof parsed.guide === "object") { d.guide.text = String(parsed.guide.text || ""); d.guide.pulseMin = +parsed.guide.pulseMin || 5; d.guide.queuedAt = +parsed.guide.queuedAt || 0; d.guide.revision = +parsed.guide.revision || 0; d.guide.mapTalk = !!parsed.guide.mapTalk; if (Array.isArray(parsed.guide.amendments)) d.guide.amendments = parsed.guide.amendments.filter(function (a) { return a && typeof a === "object"; }); if (Array.isArray(parsed.guide.steps)) d.guide.steps = parsed.guide.steps.filter(function (st) { return st && isFinite(+st.start); }).map(function (st) { return { start: +st.start, end: (st.end === null || st.end === undefined) ? null : +st.end, activity: String(st.activity || ""), note: String(st.note || "") }; }); }
       state = d;
-    } catch (e) { __sxErrLog("sentinel-parse", e); }
+    } catch (e) { window.SX.sxErrLog("sentinel-parse", e); }
   }
-  function save() { try { window.localStorage.setItem(LS_KEY, JSON.stringify(state)); } catch (e) { __sxErrLog("sentinel-storage", e); } }
+  function save() { try { sxStore.set(LS_KEY, JSON.stringify(state)); } catch (e) { window.SX.sxErrLog("sentinel-storage", e); } }
 
   /* ---------------- Safe signal ---------------- */
   var signalBtn = SexcapadesRuntime.DOM.byId("safetySignalButton"), signalMain = SexcapadesRuntime.DOM.byId("safetySignalMain"),
@@ -200,7 +206,7 @@ __sxInit(function () {
       var ua = String(navigator.userAgent || "");
       if (/CrOS/i.test(ua)) return false;
       return /Android|iPhone|iPad|iPod|webOS|BlackBerry|IEMobile|Opera Mini|Mobile/i.test(ua);
-    } catch (e) { __sxErrLog("sentinel-tel-detect", e); return false; }
+    } catch (e) { window.SX.sxErrLog("sentinel-tel-detect", e); return false; }
   })();
   function telHref(phone) { return "tel:" + String(phone || "").replace(/[^+\d]/g, ""); }
   function smsHref(phone) { return "sms:" + String(phone || "").replace(/[^+\d]/g, ""); }
@@ -217,9 +223,9 @@ __sxInit(function () {
         var ta = document.createElement("textarea");
         ta.value = num; ta.setAttribute("readonly", ""); ta.style.position = "fixed"; ta.style.opacity = "0";
         document.body.appendChild(ta); ta.select();
-        try { document.execCommand("copy"); } catch (e) { __sxErrLog("sentinel-copy", e); }
+        try { document.execCommand("copy"); } catch (e) { window.SX.sxErrLog("sentinel-copy", e); }
         document.body.removeChild(ta);
-      } catch (e) { __sxErrLog("sentinel-copy", e); }
+      } catch (e) { window.SX.sxErrLog("sentinel-copy", e); }
       done();
     };
     if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -327,6 +333,17 @@ __sxInit(function () {
   var checkinToggle = SexcapadesRuntime.DOM.byId("safetyCheckinToggle"), checkinStatus = SexcapadesRuntime.DOM.byId("safetyCheckinStatus"),
       checkinDue = SexcapadesRuntime.DOM.byId("safetyCheckinDue"), checkinMissed = SexcapadesRuntime.DOM.byId("safetyCheckinMissed"),
       checkinInterval = SexcapadesRuntime.DOM.byId("safetyCheckinInterval");
+  /* Due/missed check-ins live in the closed Check-in drawer now
+     (Jason, 2026-12-20): light its handle so the alert is visible
+     without opening anything. Post-scene follow-up due counts too. */
+  function renderCheckinDrawerAttention() {
+    var h = SexcapadesRuntime.DOM.byId("safetyCheckinDrawerHandle"); if (!h) return;
+    var ci = state.checkin, postDue = !!(state.post.dueAt && state.post.dueAt <= nowMs());
+    var attn = ci.phase === "due" || ci.phase === "missed" || postDue;
+    h.classList.toggle("is-attention", attn);
+    if (attn) h.setAttribute("data-attention", ci.phase === "missed" ? "missed" : "due");
+    else h.removeAttribute("data-attention");
+  }
   function renderCheckin() {
     var ci = state.checkin, n = nowMs();
     if (checkinInterval && document.activeElement !== checkinInterval) checkinInterval.value = String(ci.intervalMin);
@@ -352,6 +369,7 @@ __sxInit(function () {
       if (checkinDue) checkinDue.hidden = true;
       if (checkinMissed) checkinMissed.hidden = true;
     }
+    renderCheckinDrawerAttention();
   }
   function startCheckins() {
     state.checkin.phase = "running";
@@ -394,6 +412,7 @@ __sxInit(function () {
       if (!postPromptOpen && postMoods) postMoods.hidden = true;
     }
     renderPostLog();
+    renderCheckinDrawerAttention();
   }
   function renderPostLog() {
     if (!postLogEl) return;

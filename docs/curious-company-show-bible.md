@@ -1,7 +1,15 @@
 # Curious Company — Show Bible
 2026-12-05 | Jason-approved creative direction; Shel's co-host review pending.
 
-Companions in discovery. This document governs the broadcast's creative direction, alongside the Curious Company Charter (docs/curious-company-charter.md), not in replacement of it. The sixteen decisions below consolidate the owner-approved discussion; wording is editorial synthesis, not a verbatim transcript.
+Companions in discovery. This document governs the broadcast's creative direction, alongside the [Curious Company Charter](curious-company-charter.md), not in replacement of it. The sixteen decisions below consolidate the owner-approved discussion; wording is editorial synthesis, not a verbatim transcript.
+
+## Reading this guide (2026-12-20)
+
+This guide supersedes the [Indaba Now draft](collaboration/INDABA-NOW-SHOW-BIBLE.md). The private Quest pilot and proposed public opening sequence are separate. Shel’s review remains pending. Decisions 17–21 record Jason’s responses to the [co-host review](collaboration/CURIOUS-COMPANY-COHOST-RECONCILIATION-2026-12-05.md).
+
+The show starts live-to-tape. **Loose Threads** is the working name for optional listener questions and resources. **Common Thread** belongs to Curious Commons, which has its own feed and community.
+
+Related designs cover [experience formats](collaboration/EXPERIENCE-TAXONOMY-2026-12-05.md), [Quest](collaboration/QUEST-CREATIVE-DIRECTION-2026-12-05.md) and [discovery receipts and participatory cartography](collaboration/UNCHARTED-DISCOVERY-RECEIPTS-DESIGN-2026-12-05.md). These dated records describe creative intent. Check current implementation and release decisions separately.
 
 ## I. Creative identity (5 decisions)
 1. **Audience promise.** Curious Company is a gathering of curious minds exploring ourselves, one another, and the possibilities between us. The encounter must be intrinsically rewarding even without interest in FlexCapades. Technology enables the experience; companionship makes it worth returning to. Listeners should feel they have a chair among companions.
@@ -34,4 +42,4 @@ Shel's co-host review is invited on all sixteen decisions, particularly pilot fo
 18. Editorial discretion: defer consequential subjects when meaningful counterpoints absent as appropriate, not mandatory opposition in every encounter. Distinguish personal exploration from examination of competing convictions; researched fictional counterpoints clearly identified. No demographic spokesperson obligation; host views not community positions.
 19. Starting target approximately one hour biweekly, flexible natural stopping point, light independent-rating preparation, minimal live-to-tape editing, no compulsory makeup. Employment, health and well-being first. Jason proposes primary technical production/agent coordination; Shel chooses responsibilities of interest, evolving by mutual agreement.
 20. Green ready/rejoin; yellow handoff without explanation; red immediately suspend recording/broadcast, resume only by mutual agreement. Physical gestures/private messages initially; future Sentinel support optional. Either may conclude early; never speak for absent host.
-21. Independent Podcasting 2.0 RSS, Apple Podcasts/Spotify/other directories, curious.capades.io episode/resource home, Discord live/community, occasional illustrated YouTube not routine. Live-to-tape initially. Clawdia researches hosting, distribution and chapter compatibility; no provider chosen. Dungeon Crawler Carl public rights unresolved; private pilot can proceed. Quest setting prechosen by Shel's enthusiasm, pilot discovers shared adventure preferences (see QUEST-CREATIVE-DIRECTION-2026-12-05.md). Opening published sequence remains subject to Shel's review.
+21. Independent Podcasting 2.0 RSS, Apple Podcasts/Spotify/other directories, curious.capades.io episode/resource home, Discord live/community, occasional illustrated YouTube not routine. Live-to-tape initially. Clawdia researches hosting, distribution and chapter compatibility; no provider chosen. Dungeon Crawler Carl public rights unresolved; private pilot can proceed. Quest setting prechosen by Shel's enthusiasm, pilot discovers shared adventure preferences (see the Quest design linked above). Opening published sequence remains subject to Shel's review.

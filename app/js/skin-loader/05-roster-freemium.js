@@ -66,7 +66,7 @@
            never auto-hides); harmless on a plain toast, which also
            still auto-hides after 7s. */
         el.addEventListener("click", function () {
-          try { clearTimeout(rosterToast._t); } catch (_) { __sxErrLog("05-roster-freemium:69", _); }
+          try { clearTimeout(rosterToast._t); } catch (_) { window.SX.sxErrLog("05-roster-freemium:69", _); }
           el.style.display = "none";
         });
         document.body.appendChild(el);
@@ -86,9 +86,9 @@
       el.style.display = "block";
       clearTimeout(rosterToast._t);
       if (!link || !link.href) {
-        rosterToast._t = setTimeout(function () { el.style.display = "none"; }, 7000);
+        rosterToast._t = SexcapadesRuntime.TimerManager.setTimeout(function () { el.style.display = "none"; }, 7000);
       }
-    } catch (e) { /* a toast must never break the app */ __sxErrLog("05-roster-freemium:91", e); }
+    } catch (e) { /* a toast must never break the app */ window.SX.sxErrLog("05-roster-freemium:91", e); }
   }
 
   /* ---- Config: ONE location. Change the cap and the Patreon IDs here. ---- */
@@ -100,9 +100,20 @@
        rosters (the friction of managing two rosters is the deterrent);
        the $5 window buys a single roster over 5 (one roster, any size). */
     freeCapIndividuals: 5,
-    /* Registration window. */
+    /* Registration window: $5 one-time, 30-day enrollment, one roster
+       over 5 aimed at groups of 20-25 (Jason, 2026-12-19). */
     windowDays: 30,
     priceUSD: 5,
+    windowCapIndividuals: 25,
+    /* Private Discord voice: $5 one-time / 30 days, smaller groups;
+       church / large-group tier $25/month: 25+ roster, longer (90-day)
+       enrollment, private voice + subgroup channels included. Host or
+       organization pays; members never pay individually. Patreon is
+       the purchase path; Steward records entitlements in Discord. */
+    privateVoicePriceUSD: 5,
+    privateVoiceDays: 30,
+    churchPriceUSDPerMonth: 25,
+    churchEnrollmentDays: 90,
     /* Patreon OAuth (PKCE). Real IDs (live 2026-11-27).
        - OAuth app "Capades Roster": https://www.patreon.com/portal/registration/register-clients
          Redirect URIs registered (26, as of 2026-11-27 — the app page
@@ -157,7 +168,7 @@
 
   function sxRosterReadWindows() {
     try {
-      var raw = localStorage.getItem(SX_ROSTER_WINDOWS_KEY);
+      var raw = SexcapadesRuntime.Storage.local.get(SX_ROSTER_WINDOWS_KEY);
       if (!raw) return { v: 1, windows: [] };
       var parsed = JSON.parse(raw);
       if (!parsed || !Array.isArray(parsed.windows)) return { v: 1, windows: [] };
@@ -165,7 +176,7 @@
     } catch (e) { return { v: 1, windows: [] }; }
   }
   function sxRosterWriteWindows(store) {
-    try { localStorage.setItem(SX_ROSTER_WINDOWS_KEY, JSON.stringify(store)); return true; } catch (e) { return false; }
+    try { SexcapadesRuntime.Storage.local.set(SX_ROSTER_WINDOWS_KEY, JSON.stringify(store)); return true; } catch (e) { return false; }
   }
   function sxRosterNow() { return Date.now(); }
   function sxRosterWindowExpired(w, now) {
@@ -272,7 +283,7 @@
         rec.sourceIds.forEach(function (id) { total += sxRosterLeafCount(id, seen); });
         return total;
       }
-    } catch (e) { /* fall through: count as a single */ __sxErrLog("05-roster-freemium:275", e); }
+    } catch (e) { /* fall through: count as a single */ window.SX.sxErrLog("05-roster-freemium:275", e); }
     return 1;
   }
   function sxRosterEntryIndividuals(entry) {
@@ -298,7 +309,7 @@
     return 1;
   }
   function sxRosterIndividualCount(skinId, rosterKey) {
-    var api = window.__SX_LOCAL_SAMPLES;
+    var api = window.SX.SX_LOCAL_SAMPLES;
     if (!api || typeof api.list !== "function") return 0;
     var list = api.list(skinId || currentSkinId()) || {};
     var total = 0;
@@ -335,8 +346,9 @@
       return { allowed: false, needsWindow: true, reason: "This roster is over the free cap of " + cap + " individuals, so it stays as it is — buy a registration window ($" + cfg.priceUSD + " · " + cfg.windowDays + " days) to change its membership." };
     }
     if (newCount <= cap) return { allowed: true, needsWindow: false, reason: "" };
+    if (newCount > cfg.windowCapIndividuals) return { allowed: false, needsWindow: false, needsChurch: true, reason: "Rosters over " + cfg.windowCapIndividuals + " are the church / large-group tier ($" + cfg.churchPriceUSDPerMonth + "/month — longer enrollment, private Discord voice and subgroups included; the host or organization pays, members never do). The $" + cfg.priceUSD + " registration window covers one roster up to " + cfg.windowCapIndividuals + "." };
     if (sxRosterHasWindow(rosterKey)) return { allowed: true, needsWindow: false, reason: "" };
-    return { allowed: false, needsWindow: true, reason: "Adding that would take this roster over the free cap of " + cap + " individuals — buy a registration window ($" + cfg.priceUSD + " · " + cfg.windowDays + " days) to add more." };
+    return { allowed: false, needsWindow: true, reason: "Adding that would take this roster over the free cap of " + cap + " individuals — buy a registration window ($" + cfg.priceUSD + " · " + cfg.windowDays + " days, one roster up to " + cfg.windowCapIndividuals + ") to add more." };
   }
   function sxRosterGateAdd(skinId, rosterKey, individualsToAdd) {
     var current = sxRosterIndividualCount(skinId, rosterKey);
@@ -356,6 +368,7 @@
       if (sxRosterHasWindow(rosterKey)) return { allowed: true, needsWindow: false, reason: "" };
       return { allowed: false, needsWindow: true, reason: "This roster is over the free cap of " + cfg.freeCapIndividuals + " individuals, so it stays as it is — buy a registration window ($" + cfg.priceUSD + " · " + cfg.windowDays + " days) to change its membership." };
     }
+    if (packIndividuals > cfg.windowCapIndividuals) return { allowed: false, needsWindow: false, needsChurch: true, reason: "That roster pack holds " + packIndividuals + " individuals — over " + cfg.windowCapIndividuals + " is the church / large-group tier ($" + cfg.churchPriceUSDPerMonth + "/month, private Discord voice included)." };
     if (packIndividuals <= cfg.freeCapIndividuals) return { allowed: true, needsWindow: false, reason: "" };
     if (sxRosterHasWindow(rosterKey)) return { allowed: true, needsWindow: false, reason: "" };
     return { allowed: false, needsWindow: true, reason: "That roster pack holds " + packIndividuals + " individuals — over the free cap of " + cfg.freeCapIndividuals + ". Buy a registration window ($" + cfg.priceUSD + " · " + cfg.windowDays + " days) to load it." };
@@ -406,7 +419,7 @@
       (window.crypto || {}).getRandomValues ? window.crypto.getRandomValues(arr) : null;
       for (var i = 0; i < len; i++) out += chars.charAt(arr[i] % chars.length);
       if (out.length === len) return out;
-    } catch (e) { /* fall through to Math.random */ __sxErrLog("05-roster-freemium:409", e); }
+    } catch (e) { /* fall through to Math.random */ window.SX.sxErrLog("05-roster-freemium:409", e); }
     out = "";
     for (var j = 0; j < len; j++) out += chars.charAt(Math.floor(Math.random() * chars.length));
     return out;
@@ -430,8 +443,8 @@
     var verifier = sxRosterRandomString(64);
     var state = sxRosterRandomString(32);
     try {
-      sessionStorage.setItem(SX_ROSTER_OAUTH_VERIFIER_KEY, verifier);
-      sessionStorage.setItem(SX_ROSTER_OAUTH_STATE_KEY, state);
+      SexcapadesRuntime.Storage.session.set(SX_ROSTER_OAUTH_VERIFIER_KEY, verifier);
+      SexcapadesRuntime.Storage.session.set(SX_ROSTER_OAUTH_STATE_KEY, state);
     } catch (e) { rosterToast("Your browser would not store the login — try again."); return false; }
     sxRosterSha256Base64Url(verifier).then(function (challenge) {
       if (!challenge) { rosterToast("Your browser can't do the secure login — try a newer browser."); return; }
@@ -450,7 +463,7 @@
   function sxPatreonExchangeCode(code) {
     var cfg = sxRosterFreemiumConfig();
     var verifier = null;
-    try { verifier = sessionStorage.getItem(SX_ROSTER_OAUTH_VERIFIER_KEY); } catch (e) { verifier = null; }
+    try { verifier = SexcapadesRuntime.Storage.session.get(SX_ROSTER_OAUTH_VERIFIER_KEY); } catch (e) { verifier = null; }
     if (!verifier) return Promise.resolve(null);
     var body = "grant_type=authorization_code"
       + "&code=" + encodeURIComponent(code)
@@ -466,11 +479,11 @@
       return r.json();
     }).then(function (tok) {
       if (!tok || !tok.access_token) return null;
-      try { sessionStorage.setItem(SX_ROSTER_OAUTH_TOKEN_KEY, tok.access_token); } catch (e) { /* token kept in memory only */ __sxErrLog("05-roster-freemium:469", e); }
+      try { SexcapadesRuntime.Storage.session.set(SX_ROSTER_OAUTH_TOKEN_KEY, tok.access_token); } catch (e) { /* token kept in memory only */ window.SX.sxErrLog("05-roster-freemium:469", e); }
       try {
-        sessionStorage.removeItem(SX_ROSTER_OAUTH_VERIFIER_KEY);
-        sessionStorage.removeItem(SX_ROSTER_OAUTH_STATE_KEY);
-      } catch (e) { /* non-fatal */ __sxErrLog("05-roster-freemium:473", e); }
+        SexcapadesRuntime.Storage.session.remove(SX_ROSTER_OAUTH_VERIFIER_KEY);
+        SexcapadesRuntime.Storage.session.remove(SX_ROSTER_OAUTH_STATE_KEY);
+      } catch (e) { /* non-fatal */ window.SX.sxErrLog("05-roster-freemium:473", e); }
       return tok.access_token;
     }).catch(function () { return null; });
   }
@@ -513,7 +526,7 @@
         var userId = (json && json.data && json.data.id) ? String(json.data.id) : null;
         var bought = sxPatreonFindPurchase(json);
         if (!bought) {
-          try { console.log("[roster-freemium] Patreon purchase check: product not found in identity response.", json); } catch (e) { /* log only */ __sxErrLog("05-roster-freemium:516", e); }
+          try { console.log("[roster-freemium] Patreon purchase check: product not found in identity response.", json); } catch (e) { /* log only */ window.SX.sxErrLog("05-roster-freemium:516", e); }
         }
         return { bought: bought, userId: userId };
       })
@@ -536,7 +549,7 @@
     var state = params.get("state");
     if (!code) return;
     var savedState = null;
-    try { savedState = sessionStorage.getItem(SX_ROSTER_OAUTH_STATE_KEY); } catch (e) { savedState = null; }
+    try { savedState = SexcapadesRuntime.Storage.session.get(SX_ROSTER_OAUTH_STATE_KEY); } catch (e) { savedState = null; }
     if (!state || !savedState || state !== savedState) {
       rosterToast("That Patreon login did not confirm a $5 registration window purchase. Buy the $5 window on Patreon first, then try again.", sxRosterBuyLink());
       return;
@@ -547,7 +560,7 @@
         u.searchParams.delete("code");
         u.searchParams.delete("state");
         history.replaceState(null, "", u.pathname + u.search + u.hash);
-      } catch (e) { /* the code staying in the URL is harmless: single-use */ __sxErrLog("05-roster-freemium:550", e); }
+      } catch (e) { /* the code staying in the URL is harmless: single-use */ window.SX.sxErrLog("05-roster-freemium:550", e); }
     };
     sxPatreonExchangeCode(code).then(function (token) {
       cleanUrl();
@@ -573,7 +586,7 @@
      before the user had bought anything, which read backwards. The row
      is a grid item in #profileAddMenu; the submenu is a sibling of the
      add menu (like the roster submenus) and is registered in
-     window.__SX_SAMPLE_SUBMENUS so 06d's close/refresh paths treat it
+     window.SX.SX_SAMPLE_SUBMENUS so 06d's close/refresh paths treat it
      like the others. The row is destroyed by menu rebuilds, so ensure
      drops the orphaned submenu too and recreates the pair fresh — the
      wire hook then binds exactly once per element pair. */
@@ -584,7 +597,7 @@
   function sxRosterRemoveRosterWindowMenu(menu) {
     menu = menu || sxRosterWindowMenuEl();
     if (!menu) return;
-    var reg = window.__SX_SAMPLE_SUBMENUS || [];
+    var reg = window.SX.SX_SAMPLE_SUBMENUS || [];
     var ix = reg.indexOf(menu);
     if (ix >= 0) reg.splice(ix, 1);
     if (menu.parentElement) menu.remove();
@@ -594,7 +607,7 @@
     var menu = sxRosterWindowMenuEl();
     var back = sxRosterWindowMenuBackEl();
     if (!toggle || !menu || menu.__sxRosterWired) return;
-    var wire = (typeof window.__SX_WIRE_SAMPLE_SUBMENU === "function") ? window.__SX_WIRE_SAMPLE_SUBMENU : null;
+    var wire = (typeof window.SX.SX_WIRE_SAMPLE_SUBMENU === "function") ? window.SX.SX_WIRE_SAMPLE_SUBMENU : null;
     if (!wire) return;
     menu.__sxTrigger = toggle;
     wire(toggle, menu, back);
@@ -617,7 +630,7 @@
     var label, disabled;
     if (active) { label = "Registration window: " + sxRosterWindowLabel(active); disabled = true; }
     else if (ready) { label = "Registration window ready — 30 days, starts on first use"; disabled = true; }
-    else { label = "Buy a registration window — $" + cfg.priceUSD + " · " + cfg.windowDays + " days"; disabled = false; }
+    else { label = "Buy a registration window — $" + cfg.priceUSD + " · " + cfg.windowDays + " days · up to " + cfg.windowCapIndividuals; disabled = false; }
     link.textContent = label;
     if (disabled) { link.setAttribute("aria-disabled", "true"); link.classList.add("is-disabled"); }
     else { link.removeAttribute("aria-disabled"); link.classList.remove("is-disabled"); }
@@ -686,7 +699,7 @@
     if (addMenu.parentElement) addMenu.parentElement.appendChild(menu);
     else document.body.appendChild(menu);
     menu.__sxTrigger = toggle;
-    (window.__SX_SAMPLE_SUBMENUS = window.__SX_SAMPLE_SUBMENUS || []).push(menu);
+    (window.SX.SX_SAMPLE_SUBMENUS = window.SX.SX_SAMPLE_SUBMENUS || []).push(menu);
     sxRosterWireRosterWindowMenu();
     sxRosterRefreshBuyButton();
   }
@@ -697,7 +710,7 @@
   }
 
   /* ---- Public API (called from 02-samples-rosters.js, 03-taxonomy-loader-layout.js, 06d3-profile-about.js) ---- */
-  window.__SX_ROSTER_FREEMIUM = {
+  window.SX.SX_ROSTER_FREEMIUM = {
     config: sxRosterFreemiumConfig,
     configured: sxRosterFreemiumConfigured,
     individualsOf: sxRosterEntryIndividuals,
@@ -722,5 +735,5 @@
 
   /* Boot: handle a Patreon OAuth return (if this load came back from
      Patreon with ?code=...) and make sure the buy button exists. */
-  try { sxPatreonHandleOAuthReturn(); } catch (e) { try { console.error("[roster-freemium] OAuth return handler failed:", e); } catch (_) { /* best-effort: never break boot */ __sxErrLog("05-roster-freemium:725", _); } }
-  try { sxRosterEnsureBuyButton(); } catch (e) { /* the menu may not exist yet; refreshSampleMenu rebuilds it */ __sxErrLog("05-roster-freemium:726", e); }
+  try { sxPatreonHandleOAuthReturn(); } catch (e) { try { console.error("[roster-freemium] OAuth return handler failed:", e); } catch (_) { /* best-effort: never break boot */ window.SX.sxErrLog("05-roster-freemium:725", _); } }
+  try { sxRosterEnsureBuyButton(); } catch (e) { /* the menu may not exist yet; refreshSampleMenu rebuilds it */ window.SX.sxErrLog("05-roster-freemium:726", e); }

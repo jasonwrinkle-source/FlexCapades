@@ -8,6 +8,39 @@
         // a best-guess label is needed for a dropped entry from that
         // file, the file's own label wins over the slug-tail guess -
         // the sender's meanings, not a reconstruction from the key.
+        // Version-mix fail-safe (2026-12-12, same guard as the
+        // scribe pack's 05b2): the per-string note helpers live in
+        // the bootstrap (02j) and are exported on window.SX. This
+        // pack revalidates at an unstamped URL, so after a deploy
+        // it can be newer than a cached bootstrap that predates
+        // the helpers — a bare reference then throws inside
+        // with(scope). Resolve through window.SX; a missing
+        // helper fails closed (no strings read as shared) and
+        // warns visibly with a reload path.
+        function sxNoteStringsFailSafe(name, pid, tid) {
+            const sx = (typeof window !== "undefined" && window.SX) ? window.SX : null;
+            const fn = (sx && typeof sx[name] === "function") ? sx[name] : null;
+            if (fn) return fn(pid, tid);
+            sxWarnMixedAppFiles();
+            return [];
+        }
+        function sxWarnMixedAppFiles() {
+            try {
+                if (document.getElementById("sxMixedFilesNotice")) return;
+                const bar = document.createElement("div");
+                bar.id = "sxMixedFilesNotice";
+                bar.setAttribute("role", "alert");
+                bar.style.cssText = "position:fixed;left:50%;transform:translateX(-50%);bottom:18px;z-index:2147483647;max-width:min(92vw,560px);background:#2b1608;color:#ffe9d6;border:1px solid #b96a2c;border-radius:10px;padding:12px 14px;font:14px/1.45 system-ui,sans-serif;box-shadow:0 8px 30px rgba(0,0,0,.45)";
+                bar.textContent = "This page is running mixed app files after an update, so some features are limited. Reload to finish updating. ";
+                const btn = document.createElement("button");
+                btn.type = "button";
+                btn.textContent = "Reload now";
+                btn.style.cssText = "margin-left:8px;padding:4px 10px;border-radius:6px;border:1px solid #b96a2c;background:#b96a2c;color:#fff;cursor:pointer;font:inherit";
+                btn.addEventListener("click", () => location.reload());
+                bar.appendChild(btn);
+                (document.body || document.documentElement).appendChild(bar);
+            } catch (_) { /* the warning must never break the feature */ }
+        }
         let importTopicNames = null;
         function importDroppedGuess(key) {
             if (importTopicNames) {
@@ -19,7 +52,8 @@
             return tail.join(" ") || String(key);
         }
         function importDroppedLine(rec) {
-            let line = "retired" === rec.kind ? `${rec.key} — a retired topic` : "trimmed" === rec.kind ? `${rec.key} — a note over 64 characters, trimmed to fit` : "value" === rec.kind ? `${rec.key} — ${"notes" === rec.section ? "notes past the limit of 16 per topic" : "a value that isn't allowed"}` : `${rec.key} — best guess: “${importDroppedGuess(rec.key)}”`;
+            let line = "superseded" === rec.kind ? `${rec.label || rec.key} — previous version archived. Rate the revised topic when ready.` :
+                "retired" === rec.kind ? `${rec.key} — a retired topic` : "trimmed" === rec.kind ? `${rec.key} — a note over 255 characters, trimmed to fit` : "value" === rec.kind ? `${rec.key} — ${"notes" === rec.section ? "notes past the limit of 16 per topic" : "a value that isn't allowed"}` : `${rec.key} — best guess: “${importDroppedGuess(rec.key)}”`;
             if (rec.section && "ratings" !== rec.section) {
                 const sectionNames = {
                     annotations: "annotations",
@@ -40,7 +74,7 @@
             if (box && heading && list) {
                 list.textContent = "";
                 const entries = Array.isArray(dropped) ? dropped : [];
-                entries.length ? (heading.textContent = `${entries.length} ${1 === entries.length ? "entry was" : "entries were"} not imported because their topic keys match no current topic, or their values are not allowed:`,
+                entries.length ? (heading.textContent = `${entries.length} ${1 === entries.length ? "entry was" : "entries were"} kept out of the active profile. Details below.`,
                 entries.forEach(rec => {
                     const li = document.createElement("li");
                     li.textContent = importDroppedLine(rec), list.append(li);
@@ -141,6 +175,10 @@
             const parked = [], retired = [];
             Array.isArray(e.droppedKeys) && e.droppedKeys.forEach(rec => {
                 if (!rec || "string" != typeof rec.key || !rec.key || "string" != typeof rec.section) return;
+                // Preserved-unknown must not re-export per-person
+                // history (2026-12-13): parked history records are
+                // dropped, never restored.
+                if (rec.section === "conversationHistory" || rec.section === "conversationFatigue" || rec.key === "conversationHistory" || rec.key === "conversationFatigue") return;
                 // E4b: a carried-in parked record whose key is a buried
                 // canonical id is retired by ruling, not restored -
                 // buried ids are never parked, even from an old file.
@@ -185,7 +223,17 @@
             sxMigrateQuantaRenameKeys(e, r);
             sxMigrateMatterPoleRenames(e, r);
             sxMigrateQuestCoherenceShapes(e, r);
+            sxMigrateNousArchitectureBatch(e, r, parked, dropped);
+            sxMigrateGeometrySplitsMerges(e, r, parked, dropped);
+            sxMigratePolisUnified(e, r, parked, dropped);
+            sxMigrateSexBatch1(e, r, parked, dropped);
+            sxMigrateSexProfileLabels(e, r, parked, dropped);
+            sxMigrateBatch5(e, r, parked, dropped);
+            window.SX.sxMigrateBatch3(e, parked, dropped);
+            window.SX.sxMigrateBatch6(e, parked, dropped);
+            window.SX.sxMigrateBatch4(e, parked, dropped);
             sxMigrateWidgetFitShapes(e, r);
+            if (!e.ratings || "object" != typeof e.ratings || Array.isArray(e.ratings)) e.ratings = {};
             Object.keys(e.ratings).forEach(k => {
                 if (!isCatId(k) && !isSubId(k) && !r.has(k)) noteDropped(k, "ratings", e.ratings[k]),
                 delete e.ratings[k];
@@ -210,7 +258,7 @@
             if (!e || !e.ratings || "object" != typeof e.ratings) return;
             var skin = String((e.skin || "")).toLowerCase();
             if (!skin) {
-                try { skin = String((typeof window !== "undefined" && window.__SX_ACTIVE_SKIN) || "").toLowerCase(); } catch (_) { skin = ""; }
+                try { skin = String((typeof window !== "undefined" && window.SX.SX_ACTIVE_SKIN) || "").toLowerCase(); } catch (_) { skin = ""; }
             }
             if (skin !== "quantacapades") return;
             Object.keys(e.ratings).forEach(function(k) {
@@ -250,7 +298,7 @@
             if (!e || !e.ratings || "object" != typeof e.ratings) return;
             var skin = String((e.skin || "")).toLowerCase();
             if (!skin) {
-                try { skin = String((typeof window !== "undefined" && window.__SX_ACTIVE_SKIN) || "").toLowerCase(); } catch (_) { skin = ""; }
+                try { skin = String((typeof window !== "undefined" && window.SX.SX_ACTIVE_SKIN) || "").toLowerCase(); } catch (_) { skin = ""; }
             }
             if (skin && skin !== "questcapades") return;
             var lineTopics = {
@@ -296,6 +344,710 @@
                     });
                 });
             });
+        }
+
+        // Nous architecture batch (2026-12-16): Nous became a general
+        // philosophy-of-mind map. Topics below were re-poled, narrowed,
+        // split, or retired, so a pre-batch rating cannot be carried
+        // onto the new meaning. Archive the exact old rating and its
+        // provenance in droppedKeys (kind "retired", old label kept);
+        // the topic returns unrated. Nothing is averaged or silently
+        // reinterpreted. taxonomyVersion distinguishes a pre-batch
+        // file from a post-batch export whose new ratings must stay.
+        // Samples are authored against the current map and never
+        // archive. Remembered profiles run the same archive as the
+        // v8 -> v9 storage step in 09-profile-storage.js.
+        function sxMigrateNousArchitectureBatch(e, r, parked, dropped) {
+            if (!e || e.sampleProfile || !e.ratings || "object" != typeof e.ratings) return;
+            var skin = String((e.skin || "")).toLowerCase();
+            if (!skin) {
+                try { skin = String((typeof window !== "undefined" && window.SX.SX_ACTIVE_SKIN) || "").toLowerCase(); } catch (_) { skin = ""; }
+            }
+            if (skin && skin !== "nouscapades") return;
+            if (!skin && !Object.keys(e.ratings).some(function (k) { return /^xno\d+$/.test(k); })) return;
+            var taxonomyVersion = "string" == typeof e.taxonomyVersion ? e.taxonomyVersion : "";
+            if (taxonomyVersion >= "2026-12-17.1") return;
+            // Two-stage archive: pre-2026-12-16 files archive the
+            // original batch list; retained-line files (2026-12-16
+            // through 2026-12-17) archive only topics whose meaning
+            // or ID shifted in the Nous pilot-rulings reconciliation
+            // (xno0061-xno0066 changed meaning between the lines).
+            var archive = taxonomyVersion >= "2026-12-16" ? {
+                xno0002: "How far a self can reach",
+                xno0030: "Should the moral circle keep expanding?",
+                xno0035: "How far should your concern reach?",
+                xno0040: "What is happening inside large language models?",
+                xno0042: "Do plants and fungal networks experience anything?",
+                xno0043: "Would an upload still be you?",
+                xno0046: "Is the cognitive light cone a good measure of a self?",
+                xno0047: "Platonic Space of Patterns",
+                xno0050: "Should we merge our minds with our tools?",
+                xno0053: "Does cognition need feeling?",
+                xno0054: "The combination problem",
+                xno0055: "Free will",
+                xno0061: "Precaution for possible machine sentience",
+                xno0062: "Would you choose to upload?",
+                xno0063: "What is mind, fundamentally?",
+                xno0064: "What makes a being count morally?",
+                xno0065: "Can a collective be a self?",
+                xno0066: "Consent to being reprogrammed"
+            } : {
+                xno0002: "Cognitive light cone: reach of concern",
+                xno0008: "Where a self ends",
+                xno0010: "The size of a self's goals",
+                xno0030: "The expanding moral circle",
+                xno0035: "Your own light cone",
+                xno0040: "Large Language Models",
+                xno0042: "Plants & Fungal Networks",
+                xno0043: "Mind Uploading & Digital Afterlives",
+                xno0044: "Meditation & Pure Awareness",
+                xno0045: "Psychedelics & Ego Dissolution",
+                xno0046: "Cognitive light cone: continuity and threshold",
+                xno0047: "Platonic Space of Patterns",
+                xno0048: "Target Morphology & Anatomical Homeostasis",
+                xno0050: "Redrawing the Human Cognitive Light Cone",
+                xno0051: "Ethics of Synthetic Morphology",
+                xno0052: "Qualia, real or illusion?",
+                xno0053: "Does cognition need feeling?",
+                xno0054: "The combination problem",
+                xno0055: "Free will",
+                xno0003: "Star radar",
+                xno0016: "Levin evidence",
+                xno0017: "Levin evidence",
+                xno0018: "Levin evidence",
+                xno0019: "Levin evidence",
+                xno0020: "Levin evidence",
+                xno0061: "Precaution for possible machine sentience",
+                xno0062: "Would you choose to upload?",
+                xno0063: "What is mind, fundamentally?",
+                xno0064: "What makes a being count morally?",
+                xno0065: "Can a collective be a self?",
+                xno0066: "Consent to being reprogrammed"
+            };
+            var alreadyParked = function (rec) {
+                return (parked || []).concat(dropped || []).some(function (old) {
+                    return old && old.key === rec.key && old.section === rec.section &&
+                        JSON.stringify(old.value) === JSON.stringify(rec.value);
+                });
+            };
+            Object.keys(archive).forEach(function (tid) {
+                ["ratings", "ratingSources", "annotations", "notes", "noteShared", "fantasyOnly", "alreadyTried", "actualRatings", "profileReasonWeights", "reasonWeights"].forEach(function (section) {
+                    var map = e[section];
+                    if (!map || "object" != typeof map || !Object.prototype.hasOwnProperty.call(map, tid)) return;
+                    var rec = {
+                        key: tid,
+                        section: section,
+                        value: map[tid],
+                        kind: "retired",
+                        label: archive[tid]
+                    };
+                    if (!alreadyParked(rec)) dropped.push(rec);
+                    delete map[tid];
+                });
+            });
+            // Words attached to a changed topic are archived with the
+            // rating: a note/history entry about the old question must
+            // not be fed to prompts as if it were about the new one.
+            var history = e.conversationHistory;
+            if (history && "object" == typeof history) {
+                [ "entries", "futureQuestions" ].forEach(function (section) {
+                    if (!Array.isArray(history[section])) return;
+                    var kept = [];
+                    history[section].forEach(function (entry) {
+                        var tid = entry && entry.topic;
+                        if (tid && Object.prototype.hasOwnProperty.call(archive, tid)) {
+                            var rec = { key: tid, section: "conversationHistory." + section, value: entry, kind: "retired", label: archive[tid] };
+                            if (!alreadyParked(rec)) dropped.push(rec);
+                        } else kept.push(entry);
+                    });
+                    history[section] = kept;
+                });
+                if (history.fatigue && "object" == typeof history.fatigue) {
+                    Object.keys(archive).forEach(function (tid) { delete history.fatigue[tid]; });
+                }
+            }
+            if (e.conversationFatigue && "object" == typeof e.conversationFatigue && e.conversationFatigue.topics) {
+                Object.keys(archive).forEach(function (tid) { delete e.conversationFatigue.topics[tid]; });
+            }
+            // Pre-batch files stamp 2026-12-16 so geometry/Polis
+            // migrations later in the chain still run; retained-line
+            // files already passed those and stamp current.
+            e.taxonomyVersion = taxonomyVersion >= "2026-12-16" ? "2026-12-17.1" : "2026-12-16";
+        }
+
+        // Geometry splits/merges (Jason approved 2026-12-16): six
+        // crossed-axis topics became four independent end poles and
+        // the lumped ultralight pole split fuzzy/QCD. An axis rating
+        // does not say how strongly each end is held, so it archives
+        // in droppedKeys and the ends start at no position; the other
+        // dark-matter poles keep their ratings. Sex merges: a rating
+        // on only the retired topic carries to the survivor verbatim;
+        // both rated, the survivor stands and the retired archives.
+        // Never averaged, never converted. taxonomyVersion
+        // 2026-12-16.1 distinguishes post-geometry exports.
+        function sxMigrateGeometrySplitsMerges(e, r, parked, dropped) {
+            if (!e || e.sampleProfile || !e.ratings || "object" != typeof e.ratings) return;
+            var taxonomyVersion = "string" == typeof e.taxonomyVersion ? e.taxonomyVersion : "";
+            if (taxonomyVersion >= "2026-12-16.1") return;
+            var skin = String((e.skin || "")).toLowerCase();
+            var splits = {
+                praxicapades: { xpr0069: "Cognitive Working Style" },
+                simulcapades: { xsi0074: "Flagship Community Codes vs. Bespoke Research Scripts" },
+                quantacapades: { xqa0065: "Toy Models vs. Realistic Complexity & Analytic vs. Symbolic Tools" },
+                chemcapades: { xch0075: "Human Craftsmanship vs. Automated & ML-Driven Labs", xch0047: "Retrosynthetic Design Philosophy" },
+                theoricapades: { xth0043: "Examples vs. Axioms & Computation vs. Functoriality" }
+            };
+            var merges = { t0155: ["t0154", "Vinyl"], t0312: ["t0089", "Urethral"] };
+            var sections = ["ratings", "ratingSources", "annotations", "notes", "noteShared", "fantasyOnly", "alreadyTried", "actualRatings", "profileReasonWeights", "reasonWeights"];
+            var alreadyParked = function (rec) {
+                return (parked || []).concat(dropped || []).some(function (old) {
+                    return old && old.key === rec.key && old.section === rec.section &&
+                        JSON.stringify(old.value) === JSON.stringify(rec.value);
+                });
+            };
+            var archive = function (tid, section, value, label) {
+                var rec = { key: tid, section: section, value: value, kind: "retired", label: label };
+                if (!alreadyParked(rec)) dropped.push(rec);
+            };
+            Object.keys(splits).forEach(function (splitSkin) {
+                if (skin && skin !== splitSkin) return;
+                Object.keys(splits[splitSkin]).forEach(function (tid) {
+                    sections.forEach(function (section) {
+                        var map = e[section];
+                        if (!map || "object" != typeof map || !Object.prototype.hasOwnProperty.call(map, tid)) return;
+                        archive(tid, section, map[tid], splits[splitSkin][tid]);
+                        delete map[tid];
+                    });
+                });
+            });
+            // Ultralight: archive only the lumped pole's values.
+            if (!skin || skin === "quantacapades") {
+                var dm = e.ratings.xqa0050;
+                if (dm && "object" == typeof dm) {
+                    ["advocacy", "receptivity"].forEach(function (flank) {
+                        var f = dm[flank];
+                        if (f && "object" == typeof f && Object.prototype.hasOwnProperty.call(f, "ultralight-wave-fuzzy-axions")) {
+                            archive("xqa0050", "ratings." + flank + ".ultralight-wave-fuzzy-axions",
+                                f["ultralight-wave-fuzzy-axions"], "Ultralight Wave / Fuzzy Axions");
+                            delete f["ultralight-wave-fuzzy-axions"];
+                        }
+                    });
+                }
+                ["profileReasonWeights", "reasonWeights"].forEach(function (section) {
+                    var weights = e[section] && e[section].xqa0050;
+                    if (!weights || "object" != typeof weights) return;
+                    Object.keys(weights).forEach(function (rid) {
+                        if (rid.indexOf("ultralight-wave-fuzzy-axions") >= 0) {
+                            archive("xqa0050", section + "." + rid, weights[rid], "Ultralight Wave / Fuzzy Axions");
+                            delete weights[rid];
+                        }
+                    });
+                });
+            }
+            if (!skin || skin === "sexcapades") {
+                Object.keys(merges).forEach(function (retiredId) {
+                    var survivorId = merges[retiredId][0], label = merges[retiredId][1];
+                    sections.forEach(function (section) {
+                        var map = e[section];
+                        if (!map || "object" != typeof map || !Object.prototype.hasOwnProperty.call(map, retiredId)) return;
+                        if (!Object.prototype.hasOwnProperty.call(map, survivorId)) {
+                            map[survivorId] = map[retiredId];
+                        } else {
+                            archive(retiredId, section, map[retiredId], label);
+                        }
+                        delete map[retiredId];
+                    });
+                });
+            }
+            var history = e.conversationHistory;
+            if (history && "object" == typeof history) {
+                var splitIds = {};
+                Object.keys(splits).forEach(function (s) {
+                    if (!skin || skin === s) Object.keys(splits[s]).forEach(function (tid) { splitIds[tid] = splits[s][tid]; });
+                });
+                ["entries", "futureQuestions"].forEach(function (section) {
+                    if (!Array.isArray(history[section])) return;
+                    var kept = [];
+                    history[section].forEach(function (entry) {
+                        var tid = entry && entry.topic;
+                        if (tid && Object.prototype.hasOwnProperty.call(splitIds, tid)) {
+                            archive(tid, "conversationHistory." + section, entry, splitIds[tid]);
+                        } else if (tid && merges[tid] && (!skin || skin === "sexcapades")) {
+                            entry.topic = merges[tid][0];
+                            kept.push(entry);
+                        } else kept.push(entry);
+                    });
+                    history[section] = kept;
+                });
+                if (history.fatigue && "object" == typeof history.fatigue) {
+                    Object.keys(splitIds).forEach(function (tid) { delete history.fatigue[tid]; });
+                }
+            }
+            e.taxonomyVersion = "2026-12-16.1";
+        }
+
+// Polis unified integration (2026-12-17): grounding +
+        // geometry landed on main (111 -> 117 topics). Re-poled,
+        // split/refocused, merged-survivor, unflattened, and retired
+        // Polis topics changed meaning, so a pre-integration rating
+        // archives in droppedKeys (kind "retired", old label kept)
+        // and the topic returns unrated — never averaged, never
+        // invented, survivor ratings included (sample ratings on
+        // these topics were archived in the skin the same way).
+        // taxonomyVersion 2026-12-17 marks post-integration exports.
+        // Storage runs the same archive as v10 -> v11.
+        function sxMigratePolisUnified(e, r, parked, dropped) {
+            if (!e || e.sampleProfile || !e.ratings || "object" != typeof e.ratings) return;
+            var skin = String((e.skin || "")).toLowerCase();
+            if (!skin) {
+                try { skin = String((typeof window !== "undefined" && window.SX.SX_ACTIVE_SKIN) || "").toLowerCase(); } catch (_) { skin = ""; }
+            }
+            if (skin && skin !== "poliscapades") return;
+            if (!skin && !Object.keys(e.ratings).some(function (k) { return /^xpo\d+$/.test(k); })) return;
+            var taxonomyVersion = "string" == typeof e.taxonomyVersion ? e.taxonomyVersion : "";
+            if (taxonomyVersion >= "2026-12-17") return;
+            var archive = {
+                xpo0013: "Minimum wage",
+                xpo0015: "Income tax rates",
+                xpo0017: "Federal Spending",
+                xpo0022: "Economic rivalry",
+                xpo0023: "Monetary Policy",
+                xpo0028: "Housing affordability",
+                xpo0032: "Behavioral Health",
+                xpo0036: "Climate Change",
+                xpo0040: "Electric vehicles",
+                xpo0042: "Land stewardship",
+                xpo0044: "Border Enforcement",
+                xpo0045: "Deportation",
+                xpo0054: "Voting Systems",
+                xpo0056: "Political status",
+                xpo0057: "Supreme Court",
+                xpo0058: "Judicial appointments",
+                xpo0063: "Free Speech",
+                xpo0066: "Reproductive Care",
+                xpo0068: "LGBTQ+ rights",
+                xpo0069: "Religious liberty",
+                xpo0074: "Drug Policy",
+                xpo0081: "Curriculum",
+                xpo0083: "College Affordability",
+                xpo0090: "The Middle East",
+                xpo0091: "Foreign Aid",
+                xpo0098: "The income tax",
+                xpo0099: "Section 230 and platform liability",
+                xpo0102: "The monetary standard",
+                xpo0103: "International institutions",
+                xpo0107: "Term limits for Congress",
+                xpo0109: "Net neutrality",
+                xpo0110: "Federal funding of abortion",
+                xpo0111: "Proportional representation"
+            };
+            var alreadyParked = function (rec) {
+                return (parked || []).concat(dropped || []).some(function (old) {
+                    return old && old.key === rec.key && old.section === rec.section &&
+                        JSON.stringify(old.value) === JSON.stringify(rec.value);
+                });
+            };
+            Object.keys(archive).forEach(function (tid) {
+                ["ratings", "ratingSources", "annotations", "notes", "noteShared", "fantasyOnly", "alreadyTried", "actualRatings", "profileReasonWeights", "reasonWeights"].forEach(function (section) {
+                    var map = e[section];
+                    if (!map || "object" != typeof map || !Object.prototype.hasOwnProperty.call(map, tid)) return;
+                    var rec = { key: tid, section: section, value: map[tid],
+                        kind: "retired", label: archive[tid] };
+                    if (!alreadyParked(rec)) dropped.push(rec);
+                    delete map[tid];
+                });
+            });
+            var history = e.conversationHistory;
+            if (history && "object" == typeof history) {
+                [ "entries", "futureQuestions" ].forEach(function (section) {
+                    if (!Array.isArray(history[section])) return;
+                    var kept = [];
+                    history[section].forEach(function (entry) {
+                        var tid = entry && entry.topic;
+                        if (tid && Object.prototype.hasOwnProperty.call(archive, tid)) {
+                            var rec = { key: tid, section: "conversationHistory." + section, value: entry, kind: "retired", label: archive[tid] };
+                            if (!alreadyParked(rec)) dropped.push(rec);
+                        } else kept.push(entry);
+                    });
+                    history[section] = kept;
+                });
+                if (history.fatigue && "object" == typeof history.fatigue) {
+                    Object.keys(archive).forEach(function (tid) { delete history.fatigue[tid]; });
+                }
+            }
+            if (e.conversationFatigue && "object" == typeof e.conversationFatigue && e.conversationFatigue.topics) {
+                Object.keys(archive).forEach(function (tid) { delete e.conversationFatigue.topics[tid]; });
+            }
+            e.taxonomyVersion = "2026-12-17";
+        }
+
+
+        // Sex appropriateness Batch 1 (2026-12-17.2, Jason rulings
+        // 2026-12-17): 88 Sex topics were re-poled, split,
+        // refocused, or retired (20 tombstones; 368 -> 377 topics),
+        // so a pre-batch rating archives in droppedKeys (kind
+        // "retired", old label kept) and the topic returns unrated
+        // -- never averaged, never reinterpreted. taxonomyVersion
+        // 2026-12-17.2 marks post-batch exports. Storage runs the
+        // same archive as v12 -> v13.
+        function sxMigrateSexBatch1(e, r, parked, dropped) {
+            if (!e || e.sampleProfile || !e.ratings || "object" != typeof e.ratings) return;
+            var skin = String((e.skin || "")).toLowerCase();
+            if (!skin) {
+                try { skin = String((typeof window !== "undefined" && window.SX.SX_ACTIVE_SKIN) || "").toLowerCase(); } catch (_) { skin = ""; }
+            }
+            if (skin && skin !== "sexcapades") return;
+            if (!skin && !Object.keys(e.ratings).some(function (k) { return /^t\d{4}$/.test(k); })) return;
+            var taxonomyVersion = "string" == typeof e.taxonomyVersion ? e.taxonomyVersion : "";
+            if (taxonomyVersion >= "2026-12-17.2") return;
+            var archive = {
+                t0004: "Reward & correction",
+                t0017: "Female Supremacy",
+                t0021: "Pro Domme",
+                t0036: "Speech restriction",
+                t0049: "Waterbondage",
+                t0081: "Ball Kicking",
+                t0082: "Ballbusting",
+                t0084: "Cock and Ball Torture",
+                t0086: "Knife Play",
+                t0098: "Temperature",
+                t0101: "Electrical Play",
+                t0121: "ABDL",
+                t0122: "DDlg",
+                t0124: "Infantilism",
+                t0125: "Caregiver",
+                t0126: "Mommy/girl",
+                t0127: "Authority roles",
+                t0129: "Doctor/patient",
+                t0130: "Medical",
+                t0132: "Gor",
+                t0136: "Pet",
+                t0140: "Creature fantasy",
+                t0142: "Historical",
+                t0143: "Pirates",
+                t0148: "Robots",
+                t0166: "Heels & boots",
+                t0167: "High Heels",
+                t0168: "Pumps",
+                t0176: "Uniforms (general)",
+                t0181: "Lingerie",
+                t0195: "Inflatables",
+                t0196: "Harnesses",
+                t0206: "Bald Girls",
+                t0212: "Depilation",
+                t0230: "BBC",
+                t0237: "Body worship",
+                t0239: "Degradation",
+                t0244: "Fear",
+                t0245: "Fear Play",
+                t0246: "Interrogation",
+                t0247: "Military Interrogation",
+                t0263: "Dirty talk",
+                t0266: "Watching & being watched",
+                t0267: "Private Media",
+                t0268: "Performance for a partner",
+                t0269: "Public Play",
+                t0271: "Sexting",
+                t0275: "Fetish Models",
+                t0278: "Threesomes",
+                t0279: "Group encounters",
+                t0280: "Swinging",
+                t0281: "Bull / Hotwife / Cuckold",
+                t0286: "FMF threesomes",
+                t0287: "Interracial Sex",
+                t0306: "Penetration",
+                t0309: "Stretching",
+                t0311: "Pumping",
+                t0316: "Squirting",
+                t0318: "Cowgirl",
+                t0319: "Doggystyle",
+                t0321: "Reverse cowgirl",
+                t0322: "Spooning",
+                t0326: "Orgasm control",
+                t0334: "Edge Play",
+                t0336: "Tease & Denial",
+                t0346: "Liquor",
+                t0347: "Douching",
+                t0359: "Acts of service",
+                t0370: "French Maids",
+                t0371: "Maid",
+                t0379: "Mythical creatures",
+                t0380: "Aliens",
+                t0384: "Gender Play",
+                t0385: "Crossdressing",
+                t0406: "Cuckqueen / stag / vixen",
+                t0407: "Top / bottom / side",
+                t0409: "Sensation / power / intimacy",
+                t0414: "Orgasm dynamics",
+                t0415: "Intimacy geometry",
+                t0418: "Erotic intimacy languages",
+                t0423: "BDSM archetypes",
+                t0424: "Sensory modalities",
+                t0430: "Exclusivity & Openness",
+                t0433: "Compersion",
+                t0434: "24/7 or scene-only",
+                t0435: "Financial domination",
+                t0436: "MMF threesomes",
+                t0437: "Race play"
+            };
+            var alreadyParked = function (rec) {
+                return (parked || []).concat(dropped || []).some(function (old) {
+                    return old && old.key === rec.key && old.section === rec.section &&
+                        JSON.stringify(old.value) === JSON.stringify(rec.value);
+                });
+            };
+            Object.keys(archive).forEach(function (tid) {
+                ["ratings", "ratingSources", "annotations", "notes", "noteShared", "fantasyOnly", "alreadyTried", "actualRatings", "profileReasonWeights", "reasonWeights"].forEach(function (section) {
+                    var map = e[section];
+                    if (!map || "object" != typeof map || !Object.prototype.hasOwnProperty.call(map, tid)) return;
+                    var rec = { key: tid, section: section, value: map[tid],
+                        kind: "retired", label: archive[tid] };
+                    if (!alreadyParked(rec)) dropped.push(rec);
+                    delete map[tid];
+                });
+            });
+            var history = e.conversationHistory;
+            if (history && "object" == typeof history) {
+                [ "entries", "futureQuestions" ].forEach(function (section) {
+                    if (!Array.isArray(history[section])) return;
+                    var kept = [];
+                    history[section].forEach(function (entry) {
+                        var tid = entry && entry.topic;
+                        if (tid && Object.prototype.hasOwnProperty.call(archive, tid)) {
+                            var rec = { key: tid, section: "conversationHistory." + section, value: entry, kind: "retired", label: archive[tid] };
+                            if (!alreadyParked(rec)) dropped.push(rec);
+                        } else kept.push(entry);
+                    });
+                    history[section] = kept;
+                });
+                if (history.fatigue && "object" == typeof history.fatigue) {
+                    Object.keys(archive).forEach(function (tid) { delete history.fatigue[tid]; });
+                }
+            }
+            if (e.conversationFatigue && "object" == typeof e.conversationFatigue && e.conversationFatigue.topics) {
+                Object.keys(archive).forEach(function (tid) { delete e.conversationFatigue.topics[tid]; });
+            }
+            e.taxonomyVersion = "2026-12-17.2";
+        }
+
+        // Sex profile labels + gap topics (2026-12-17.3, Jason
+        // rulings 2026-12-17): BDSM archetypes (t0423), Top /
+        // bottom / side (t0407), and Erotic love styles (t0420)
+        // retired as rated topics; their poles live on as unrated
+        // self-declared "I call myself" profile labels. A
+        // pre-retirement rating archives exact in droppedKeys
+        // (kind "retired", old label kept) and is NEVER silently
+        // converted into a label — the profile editor suggests
+        // labels from the archived rating and the person confirms.
+        // Storage runs the same archive as v13 -> v14.
+        function sxMigrateSexProfileLabels(e, r, parked, dropped) {
+            if (!e || e.sampleProfile || !e.ratings || "object" != typeof e.ratings) return;
+            var skin = String((e.skin || "")).toLowerCase();
+            if (!skin) {
+                try { skin = String((typeof window !== "undefined" && window.SX.SX_ACTIVE_SKIN) || "").toLowerCase(); } catch (_) { skin = ""; }
+            }
+            if (skin && skin !== "sexcapades") return;
+            if (!skin && !Object.keys(e.ratings).some(function (k) { return /^t\d{4}$/.test(k); })) return;
+            var taxonomyVersion = "string" == typeof e.taxonomyVersion ? e.taxonomyVersion : "";
+            if (taxonomyVersion >= "2026-12-17.3") return;
+            var archive = {
+                t0407: "Top / bottom / side",
+                t0420: "Erotic love styles",
+                t0423: "BDSM archetypes"
+            };
+            var alreadyParked = function (rec) {
+                return (parked || []).concat(dropped || []).some(function (old) {
+                    return old && old.key === rec.key && old.section === rec.section &&
+                        JSON.stringify(old.value) === JSON.stringify(rec.value);
+                });
+            };
+            Object.keys(archive).forEach(function (tid) {
+                ["ratings", "ratingSources", "annotations", "notes", "noteShared", "fantasyOnly", "alreadyTried", "actualRatings", "profileReasonWeights", "reasonWeights"].forEach(function (section) {
+                    var map = e[section];
+                    if (!map || "object" != typeof map || !Object.prototype.hasOwnProperty.call(map, tid)) return;
+                    var rec = { key: tid, section: section, value: map[tid],
+                        kind: "retired", label: archive[tid] };
+                    if (!alreadyParked(rec)) dropped.push(rec);
+                    delete map[tid];
+                });
+            });
+            var history = e.conversationHistory;
+            if (history && "object" == typeof history) {
+                [ "entries", "futureQuestions" ].forEach(function (section) {
+                    if (!Array.isArray(history[section])) return;
+                    var kept = [];
+                    history[section].forEach(function (entry) {
+                        var tid = entry && entry.topic;
+                        if (tid && Object.prototype.hasOwnProperty.call(archive, tid)) {
+                            var rec = { key: tid, section: "conversationHistory." + section, value: entry, kind: "retired", label: archive[tid] };
+                            if (!alreadyParked(rec)) dropped.push(rec);
+                        } else kept.push(entry);
+                    });
+                    history[section] = kept;
+                });
+                if (history.fatigue && "object" == typeof history.fatigue) {
+                    Object.keys(archive).forEach(function (tid) { delete history.fatigue[tid]; });
+                }
+            }
+            if (e.conversationFatigue && "object" == typeof e.conversationFatigue && e.conversationFatigue.topics) {
+                Object.keys(archive).forEach(function (tid) { delete e.conversationFatigue.topics[tid]; });
+            }
+            e.taxonomyVersion = "2026-12-17.3";
+        }
+
+
+        // Batch 5 appropriateness (2026-12-17.4, Jason rulings
+        // 2026-12-17): Meta/Sage/Discourse/Aesth/Bio/Dharma re-poles,
+        // splits, merges archive exact old ratings, never averaged;
+        // additive/wording topics keep ratings. Sage brand poles that
+        // left (xsa0002 deepseek/grok, xsa0005 grok) archive pole-level,
+        // staying brand poles keep ratings. Storage v14 -> v15 same.
+        function sxMigrateBatch5(e, r, parked, dropped) {
+            if (!e || e.sampleProfile || !e.ratings || "object" != typeof e.ratings) return;
+            var skin = String((e.skin || "")).toLowerCase();
+            if (!skin) {
+                try { skin = String((typeof window !== "undefined" && window.SX.SX_ACTIVE_SKIN) || "").toLowerCase(); } catch (_) { skin = ""; }
+            }
+            var all = {
+                "metaindabacapades": {
+                                "xmi0005": "Sequence",
+                                "xmi0020": "Revision disclosure",
+                                "xmi0025": "Consent",
+                                "xmi0038": "Authority",
+                                "xmi0043": "Reasons",
+                                "xmi0046": "Longitudinal records",
+                                "xmi0049": "Failure",
+                                "xmi0052": "The promise",
+                                "xmi0053": "Broadcast",
+                                "xmi0054": "The audience",
+                                "xmi0055": "Surprised by itself",
+                                "xmi0056": "The name",
+                                "xmi0057": "The map itself"
+                },
+                "discoursecapades": {
+                                "xdi0015": "Emotion",
+                                "xdi0017": "Silence",
+                                "xdi0019": "Speaking opportunity",
+                                "xdi0023": "Transparency",
+                                "xdi0045": "Reconciliation",
+                                "xdi0047": "Exclusion",
+                                "xdi0049": "When dialogue should stop",
+                                "xdi0050": "Bad faith",
+                                "xdi0051": "Reading a departure"
+                },
+                "sagecapades": {
+                                "xsa0006": "Best model for images (and media)",
+                                "xsa0010": "Free-tier limits",
+                                "xsa0014": "API versus chat",
+                                "xsa0015": "Open weights",
+                                "xsa0016": "Running models locally",
+                                "xsa0022": "Hallucinations",
+                                "xsa0030": "Switching cost",
+                                "xsa0031": "Ecosystem lock-in",
+                                "xsa0036": "Model memory"
+                },
+                "aesthcapades": {
+                                "xae0008": "Fiction",
+                                "xae0009": "Story focus",
+                                "xae0011": "Enhancement",
+                                "xae0013": "Fashion",
+                                "xae0028": "Keto",
+                                "xae0036": "Surface vs. Depth",
+                                "xae0038": "Truth to Materials",
+                                "xae0041": "Ambiguity vs. Closure",
+                                "xae0046": "What art knows",
+                                "xae0047": "Craft and the useful arts",
+                                "xae0048": "Can taste be learned?"
+                },
+                "biocapades": {
+                                "xbi0002": "Origin of life",
+                                "xbi0003": "Viruses & borderline entities",
+                                "xbi0004": "Extremophiles",
+                                "xbi0005": "Synthetic life",
+                                "xbi0009": "Contingency vs. convergence",
+                                "xbi0010": "The pace of change",
+                                "xbi0011": "Genetic drift",
+                                "xbi0023": "Why sex exists",
+                                "xbi0028": "Synthetic biology & mirror life",
+                                "xbi0031": "Cloning",
+                                "xbi0036": "Keystone species",
+                                "xbi0038": "Life's probability",
+                                "xbi0041": "Finding life changes us",
+                                "xbi0046": "Is evolution going anywhere?"
+                },
+                "dharmacapades": {
+                                "xdh0001": "Karma",
+                                "xdh0011": "Selfhood",
+                                "xdh0022": "Ahimsa: Three Schools",
+                                "xdh0028": "Way of life",
+                                "xdh0029": "Innate Purity vs. Gradual Purification",
+                                "xdh0038": "Liberation for whom?",
+                                "xdh0041": "Women's spiritual equality"
+                }
+};
+            if (!skin) {
+                var prefixes = {xmi:"metaindabacapades",xdi:"discoursecapades",xsa:"sagecapades",xae:"aesthcapades",xbi:"biocapades",xdh:"dharmacapades"};
+                Object.keys(e.ratings).some(function (k) { var p=prefixes[k.slice(0,3)]; if (p) { skin=p; return true; } return false; });
+            }
+            var archive = all[skin];
+            if (!archive) return;
+            var taxonomyVersion = "string" == typeof e.taxonomyVersion ? e.taxonomyVersion : "";
+            if (taxonomyVersion >= "2026-12-17.4") return;
+            var alreadyParked = function (rec) {
+                return (parked || []).concat(dropped || []).some(function (old) {
+                    return old && old.key === rec.key && old.section === rec.section &&
+                        JSON.stringify(old.value) === JSON.stringify(rec.value);
+                });
+            };
+            Object.keys(archive).forEach(function (tid) {
+                ["ratings", "ratingSources", "annotations", "notes", "noteShared", "fantasyOnly", "alreadyTried", "actualRatings", "profileReasonWeights", "reasonWeights"].forEach(function (section) {
+                    var map = e[section];
+                    if (!map || "object" != typeof map || !Object.prototype.hasOwnProperty.call(map, tid)) return;
+                    var rec = { key: tid, section: section, value: map[tid], kind: "retired", label: archive[tid] };
+                    if (!alreadyParked(rec)) dropped.push(rec);
+                    delete map[tid];
+                });
+            });
+            if (skin === "sagecapades") {
+                [["xsa0002",["deepseek","grok"]],["xsa0005",["grok"]]].forEach(function (pair) {
+                    var tid=pair[0];
+                    ["ratings","actualRatings"].forEach(function (section) {
+                        var rec0=e[section] && e[section][tid];
+                        if (!rec0 || "object" != typeof rec0) return;
+                        ["advocacy","receptivity"].forEach(function (flank) {
+                            var bag=rec0[flank]; if (!bag || "object" != typeof bag) return;
+                            pair[1].forEach(function (pole) {
+                                if (!Object.prototype.hasOwnProperty.call(bag,pole)) return;
+                                var rec={key:tid,section:section+"."+flank+"."+pole,value:bag[pole],kind:"retired",label:tid+" "+pole};
+                                if (!alreadyParked(rec)) dropped.push(rec);
+                                delete bag[pole];
+                            });
+                        });
+                    });
+                });
+            }
+            var history = e.conversationHistory;
+            if (history && "object" == typeof history) {
+                [ "entries", "futureQuestions" ].forEach(function (section) {
+                    if (!Array.isArray(history[section])) return;
+                    var kept = [];
+                    history[section].forEach(function (entry) {
+                        var tid = entry && entry.topic;
+                        if (tid && Object.prototype.hasOwnProperty.call(archive, tid)) {
+                            var rec = { key: tid, section: "conversationHistory." + section, value: entry, kind: "retired", label: archive[tid] };
+                            if (!alreadyParked(rec)) dropped.push(rec);
+                        } else kept.push(entry);
+                    });
+                    history[section] = kept;
+                });
+                if (history.fatigue && "object" == typeof history.fatigue) {
+                    Object.keys(archive).forEach(function (tid) { delete history.fatigue[tid]; });
+                }
+            }
+            if (e.conversationFatigue && "object" == typeof e.conversationFatigue && e.conversationFatigue.topics) {
+                Object.keys(archive).forEach(function (tid) { delete e.conversationFatigue.topics[tid]; });
+            }
+            e.taxonomyVersion = "2026-12-17.4";
         }
 
         // Widget-fit shape migration (owner rulings, 2026-11-30):
@@ -376,7 +1128,7 @@
             if (!e || !e.ratings || "object" != typeof e.ratings) return;
             var skin = String((e.skin || "")).toLowerCase();
             if (!skin) {
-                try { skin = String((typeof window !== "undefined" && window.__SX_ACTIVE_SKIN) || "").toLowerCase(); } catch (_) { skin = ""; }
+                try { skin = String((typeof window !== "undefined" && window.SX.SX_ACTIVE_SKIN) || "").toLowerCase(); } catch (_) { skin = ""; }
             }
             if (!skin) return;
             var lineToWeights = function (val, keys) {
@@ -511,7 +1263,7 @@
             if (!e || !e.ratings || "object" != typeof e.ratings) return;
             var skin = String((e.skin || "")).toLowerCase();
             if (!skin) {
-                try { skin = String((typeof window !== "undefined" && window.__SX_ACTIVE_SKIN) || "").toLowerCase(); } catch (_) { skin = ""; }
+                try { skin = String((typeof window !== "undefined" && window.SX.SX_ACTIVE_SKIN) || "").toLowerCase(); } catch (_) { skin = ""; }
             }
             if (skin && skin !== "mattercapades") return;
             var renames = {
@@ -563,7 +1315,7 @@
             // ruling, 2026-11-28): Quanta topics now use the xqa prefix, and a
             // pre-rename Quanta profile's xqu0047 is a live Quanta topic, never
             // the retired Quest one. ("quantacapades" does not contain "quest".)
-            const sxProfileSkin = String(("undefined" != typeof profileSkins && profileSkins && profileSkins[c]) || (typeof window !== "undefined" && window.__SX_ACTIVE_SKIN) || "").toLowerCase();
+            const sxProfileSkin = String(("undefined" != typeof profileSkins && profileSkins && profileSkins[c]) || (typeof window !== "undefined" && window.SX.SX_ACTIVE_SKIN) || "").toLowerCase();
             const isQuestProfile = sxProfileSkin.includes("quest");
             const existingFlankValue = (id, flank) => {
                 const cur = vt[c][id];
@@ -596,11 +1348,11 @@
                     var xqaId = "xqa" + id.slice(3);
                     if (Ke.has(xqaId)) id = xqaId;
                 }
-                if (!Ke.has(id) && !isCatId(id) && !isSubId(id) && !(at[c] && at[c][id]) && !(window.__SEXCAPADES_TOPIC_CATALOG && window.__SEXCAPADES_TOPIC_CATALOG.labelForId(id))) {
-                    if (typeof window.__SX_SKIN_LAYOUT_SYNC === "function") {
-                        try { window.__SX_SKIN_LAYOUT_SYNC(); } catch (_) { __sxErrLog("06c1-profile-ingest:245", _); }
+                if (!Ke.has(id) && !isCatId(id) && !isSubId(id) && !(at[c] && at[c][id]) && !(window.SX.SEXCAPADES_TOPIC_CATALOG && window.SX.SEXCAPADES_TOPIC_CATALOG.labelForId(id))) {
+                    if (typeof window.SX.SX_SKIN_LAYOUT_SYNC === "function") {
+                        try { window.SX.SX_SKIN_LAYOUT_SYNC(); } catch (_) { window.SX.sxErrLog("06c1-profile-ingest:245", _); }
                     }
-                    if (!Ke.has(id) && !isCatId(id) && !isSubId(id) && !(at[c] && at[c][id]) && !(window.__SEXCAPADES_TOPIC_CATALOG && window.__SEXCAPADES_TOPIC_CATALOG.labelForId(id))) return;
+                    if (!Ke.has(id) && !isCatId(id) && !isSubId(id) && !(at[c] && at[c][id]) && !(window.SX.SEXCAPADES_TOPIC_CATALOG && window.SX.SEXCAPADES_TOPIC_CATALOG.labelForId(id))) return;
                 }
                 const topicName = getTopicName(id);
                 const incoming = {};
@@ -951,7 +1703,7 @@
                     // a partial affinity set is not silently guessed.
                     if (!Object.keys(incoming).length && 1 === flanks.length && "line" === flanks[0]) {
                         const pk = shape.poleKeys && 3 === shape.poleKeys.length ? shape.poleKeys : Object.keys(rating);
-                        const midIdx = "xpo0029" === id || "xex0009" === id || "xex0025" === id ? 2 : 1;
+                        const midIdx = "xpo0029" === id || "xex0009" === id ? 2 : 1;
                         const aL = Number(rating[pk[0]]), aM = Number(rating[pk[midIdx]]), aR = Number(rating[pk[1 === midIdx ? 2 : 1]]);
                         if (Number.isFinite(aL) && Number.isFinite(aM) && Number.isFinite(aR)) {
                             const mag = (100 - clamp(aM)) / 2;
@@ -1023,27 +1775,46 @@
                 if (!Ke.has(id) && !isCatId(id) && !isSubId(id)) return void noteDropped(id, "notes", value);
                 if (!Array.isArray(value)) return;
                 // Importer fix package (2026-11-05): a note longer than
-                // 64 characters is trimmed to 64 WITH RECORD (kind
-                // "trimmed"), never silently shortened.
-                const filtered = value.filter(v => "string" == typeof v).map(v => v.trim()).filter(Boolean).map(v => v.length > 64 ? (noteDropped(id, "notes", v, "trimmed"), v.slice(0, 64)) : v);
-                const merged = mergeNotes ? [ ...new Set((tt[c][id] || []).concat(filtered)) ] : [ ...new Set(filtered) ];
+                // 255 characters is trimmed to 255 WITH RECORD (kind
+                // "trimmed"), never silently shortened. Cap raised
+                // 64 -> 255 by owner ruling 2026-12-11 ("lift it") so
+                // 255-char annotations survive export/import round trip.
+                // Per-string sharing (privacy fix 2026-12-11): the
+                // payload's noteShared entry is true (every string
+                // shared, legacy spelling), false/missing (none —
+                // fail closed, Gap 2 / D020), or an array of the
+                // exact shared strings (mixed topic). Track each
+                // string's payload status through the 255 trim so a
+                // trimmed shared string stays shared.
+                const payloadShared = e.noteShared && Object.prototype.hasOwnProperty.call(e.noteShared, id) ? e.noteShared[id] : false;
+                const pairs = value.filter(v => "string" == typeof v).map(v => v.trim()).filter(Boolean).map(v => ({
+                    text: v.length > 255 ? (noteDropped(id, "notes", v, "trimmed"), v.slice(0, 255)) : v,
+                    shared: payloadShared === true || (Array.isArray(payloadShared) && (payloadShared.includes(v) || payloadShared.includes(v.slice(0, 255))))
+                }));
+                const filtered = pairs.map(p => p.text);
+                const existing = mergeNotes ? sxNoteStringsFailSafe("sxNoteStrings", c, id) : [];
+                const existingShared = mergeNotes ? sxNoteStringsFailSafe("sxSharedNoteStrings", c, id) : [];
+                const merged = [ ...new Set(existing.concat(filtered)) ];
                 const capped = merged.slice(0, 16);
                 // R1 STRICT, caps ruled 2026-11-05: notes are trimmed /
                 // deduped / capped at 16 per topic; the excess over the
                 // cap is dropped WITH RECORD as a value-drop (kind
                 // "value") - the topic is current, only the extra
-                // values are refused.
-                merged.length > 16 && noteDropped(id, "notes", merged.slice(16), "value"), capped.length && (tt[c][id] = capped);
-                // Gap 2 / D020 (2026-12-04): restore explicit shared flags on
-                // imported notes; fail closed (false) when no explicit flag
-                // exists in the payload (legacy backups & external converters).
+                // values are refused. Per-note character trim is 255
+                // (raised from 64 by owner ruling 2026-12-11).
+                merged.length > 16 && noteDropped(id, "notes", merged.slice(16), "value");
                 if (capped.length) {
-                    const per = sxNoteShared[c] || (sxNoteShared[c] = {});
-                    if (!Object.prototype.hasOwnProperty.call(per, id)) {
-                        const fromPayload = e.noteShared && Object.prototype.hasOwnProperty.call(e.noteShared, id) ? e.noteShared[id] : false;
-                        per[id] = fromPayload === true;
-                    }
-                    tt[c][id].shared = per[id];
+                    tt[c][id] = capped;
+                    // Merge rule: strings already here keep their
+                    // local status (an imported shared copy never
+                    // exposes a local private string, and an imported
+                    // private string never inherits a local shared
+                    // topic); the payload status applies only to
+                    // strings this import actually adds.
+                    const finalShared = capped.filter(text => existing.includes(text)
+                        ? existingShared.includes(text)
+                        : pairs.some(p => p.text === text && p.shared));
+                    sxWriteNoteSharedList(c, id, finalShared);
                 }
             });
         }
@@ -1051,13 +1822,6 @@
         // importer (06b FetLife, 06c1 ingest, 06c2 converter, 06e KinkTest).
         // Term normalization and label probing live here, in the ingest
         // module all importers feed, instead of inside one importer.
-        function sxNormalizeTermText(e) {
-            return String(e || "").toLowerCase().replace(/&/g, " and ").replace(/[’']/g, "").replace(/[^a-z0-9]+/g, " ").trim().replace(/\s+/g, " ");
-        }
-        function sxStemFetishTokens(e) {
-            const t = new Set([ "a", "an", "and", "the", "play", "roleplay", "kink", "fetish", "fantasy", "bondage", "sex", "sexual", "role", "roles" ]);
-            return sxNormalizeTermText(e).split(" ").filter(e => e && !t.has(e)).map(e => e.replace(/(?:ing|ed|es|s)$/, "")).filter(Boolean);
-        }
         // Probe a normalized-label map with a raw import label: exact
         // normalized hit first, then the parenthetical-stripped variant.
         // Returns { t, n, i, hit } so callers can run their own fallbacks
@@ -1068,29 +1832,31 @@
             const i = sxNormalizeTermText(t.replace(/\([^)]*\)/g, " "));
             return { t: t, n: n, i: i, hit: map && map[i] ? map[i] : null };
         }
+        // Skin relation of an incoming profile (2026-12-16, Jason):
+        // a profile from another map is no longer refused. Its
+        // identity (profileUuid + default name/about/gender/pronouns)
+        // creates or selects the same-ID record on the current map
+        // with empty ratings; the other map's ratings never import.
+        // This helper only reports the relation — sxIngestProfileFile
+        // decides, because samples, reveal, pair merges, and the
+        // remember-restore path each treat cross-map differently.
+        // A payload with no skin tag is a legacy Sexcapades profile.
         function sxCheckSkinCompatibility(e) {
-            if (!e || typeof e !== "object") return;
-            const curSkin = (typeof window !== "undefined" && window.__SX_ACTIVE_SKIN) || "sexcapades";
-            const fileSkin = (typeof e.skin === "string" && e.skin.trim()) ? e.skin.trim().toLowerCase() : null;
-            const skinTitle = s => s ? s.charAt(0).toUpperCase() + s.slice(1) : "Sexcapades";
-            if (curSkin === "sexcapades") {
-                if (fileSkin && fileSkin !== "sexcapades") {
-                    throw new Error(`This profile is for the ${skinTitle(fileSkin)} skin, not Sexcapades.`);
-                }
-            } else {
-                if (!fileSkin) {
-                    throw new Error(`This profile does not specify a skin (legacy Sexcapades profile) and cannot be imported into ${skinTitle(curSkin)}.`);
-                }
-                if (fileSkin !== curSkin) {
-                    throw new Error(`This profile is for the ${skinTitle(fileSkin)} skin, not ${skinTitle(curSkin)}.`);
-                }
-            }
+            const curSkin = String((typeof window !== "undefined" && window.SX.SX_ACTIVE_SKIN) || "sexcapades").toLowerCase();
+            if (!e || typeof e !== "object") return { currentSkin: curSkin, fileSkin: null, crossMap: false };
+            const fileSkin = (typeof e.skin === "string" && e.skin.trim()) ? e.skin.trim().toLowerCase() : "sexcapades";
+            return { currentSkin: curSkin, fileSkin: fileSkin, crossMap: fileSkin !== curSkin };
         }
         function sxIngestProfileFile(e, n = {}) {
+            // Fail-safe restore (2026-12-20): a stored profile with a
+            // missing/non-object ratings field is an empty profile,
+            // not a restore failure. Normalize once at the door so
+            // every migration below can assume an object.
+            if (!e.ratings || "object" != typeof e.ratings || Array.isArray(e.ratings)) e.ratings = {};
             sxClearStatusToast();
-            const i = ("string" == typeof e.profileName ? e.profileName : "").trim().replace(/\s+/g, " ").slice(0, 40);
+            const i = ("string" == typeof e.profileName && e.profileName.trim() ? e.profileName : e.identity && "string" == typeof e.identity.defaultName ? e.identity.defaultName : "").trim().replace(/\s+/g, " ").slice(0, 40);
             if (!i) throw new Error("This profile file does not include a profile name.");
-            sxCheckSkinCompatibility(e);
+            const sxSkinInfo = sxCheckSkinCompatibility(e) || {};
             // Reveal authorization is an encounter commitment, never inferred
             // from a flag, profile selection or import alone. Static sender
             // agreement cannot be cryptographically verified.
@@ -1114,13 +1880,93 @@
                 if (agreed == null || agreed.trim() !== revealOp) throw new Error("Reveal cancelled: encounter agreement required.");
             }
             importTopicNames = e.topicNames && "object" == typeof e.topicNames ? e.topicNames : null;
+            // Cross-map identity + same-ID dedupe (2026-12-16, Jason).
+            // Runs after reveal authorization, before any rating is
+            // read. Excluded, by design: reveal/blind (encounter
+            // disclosure is not roster identity), samples/archetypes
+            // (map material, not people), pair/group payloads, and
+            // pair-tab merges. The remember-restore path
+            // (opts.rememberRestore) is local persistence, not an
+            // import: it restores the record on its own map with its
+            // ratings, so it bypasses the cross-map branch — but a
+            // same-ID record already loaded on that map still dedupes.
+            const sxIsSamplePayload = !0 === e.sampleProfile || Boolean(e.archetype);
+            const sxCrossMap = Boolean(sxSkinInfo.crossMap);
+            if (!reveal && !sxIsSamplePayload && "group" !== e.pairKind && !(n && n.mergeIntoGroup)) {
+                const sxIdentity = "function" == typeof sxIdentityFromPayload ? sxIdentityFromPayload(e) : null;
+                const sxRestoreSkin = n && n.rememberRestore ? (sxSkinInfo.fileSkin || sxSkinInfo.currentSkin) : null;
+                if (sxCrossMap && !sxRestoreSkin) {
+                    // Identity only: sxCreateIdentityProfile reads no
+                    // ratings, so the other map's ratings cannot ride
+                    // in. Name/about/gender/pronouns prepopulate from
+                    // the identity defaults (profileName/aboutMe are
+                    // the other map's overrides and do not override
+                    // the defaults here).
+                    const sxCreatedId = sxCreateIdentityProfile(e, {
+                        skin: sxSkinInfo.currentSkin,
+                        select: n && void 0 !== n.select ? Boolean(n.select) : !(n && n.quiet)
+                    });
+                    if (!sxCreatedId) throw new Error("This profile file does not include a usable identity.");
+                    sxCloseModalDialog(Sg);
+                    if (!(n && n.quiet)) sxShowStatusToast(`${wt[sxCreatedId] || i} is on this map now with a fresh, empty profile — ratings from the other map were not imported.`, { persistent: !0 });
+                    return sxCreatedId;
+                }
+                if (sxIdentity && sxIdentity.id) {
+                    const sxExistingId = sxFindProfileByUuid(sxIdentity.id, { skin: sxRestoreSkin || sxSkinInfo.currentSkin });
+                    if (sxExistingId) {
+                        // Same ID, same map: select the existing record
+                        // rather than duplicate it. Its ratings and
+                        // per-map overrides stay exactly as they are;
+                        // re-importing a file never silently overwrites
+                        // local edits.
+                        if (!(n && n.quiet) || (n && n.select)) sxSelectIdentityProfile(sxExistingId);
+                        sxCloseModalDialog(Sg);
+                        if (!(n && n.quiet)) sxShowStatusToast(`${wt[sxExistingId] || i} is already on this map — selected the existing profile instead of importing a duplicate.`, { persistent: !0 });
+                        return sxExistingId;
+                    }
+                }
+            } else if (sxCrossMap && !(n && n.rememberRestore)) {
+                // Fail closed where identity creation would be wrong:
+                // sample/archetype material and reveal stay on their
+                // own map, and a pair merge never takes other-map
+                // ratings.
+                const sxSkinTitle = s => s ? s.charAt(0).toUpperCase() + s.slice(1) : "Sexcapades";
+                if (reveal) throw new Error("A blind/reveal profile from another map cannot be revealed here — reveal it on its own map, in the agreed encounter.");
+                if (sxIsSamplePayload) throw new Error(`This sample is for the ${sxSkinTitle(sxSkinInfo.fileSkin)} map, not ${sxSkinTitle(sxSkinInfo.currentSkin)} — samples load on their own map.`);
+                if (n && n.mergeIntoGroup) throw new Error("A profile from another map cannot be loaded into a pair here — its ratings belong to the other map. Import it as its own profile instead.");
+                if ("group" === e.pairKind) throw new Error("A pair/group profile from another map cannot be imported here — its ratings belong to the other map.");
+            }
             const a = {};
             e.importedChildren && "object" == typeof e.importedChildren && Object.values(e.importedChildren).forEach(e => {
                 if (!e || "object" != typeof e) return;
                 const t = sxCreateImportedTopic(a, e.label, e.parentId);
                 if (!t || e.id !== t.id) throw new Error("This profile uses an unknown imported-topic ID.");
             });
-            const r = new Set([ ...Ke, ...Object.keys(a) ]);
+            // LLM-proposed local topics in the file (Tiers 1+2):
+            // importing someone else's local topic is opt-in per
+            // topic. Declined topics' ratings park as dropped keys,
+            // never silently absorbed. Quiet/restore imports keep
+            // already-promoted topics without re-asking.
+            const sxAcceptedLocalIds = [];
+            if (Array.isArray(e.localTopics) && e.localTopics.length &&
+                window.SX && typeof window.SX.sxRegisterRoomTopic === "function") {
+                e.localTopics.forEach(t => {
+                    const rec = window.SX.sxNormalizeLocalTopic ? window.SX.sxNormalizeLocalTopic(t) : null;
+                    if (!rec) return;
+                    const already = window.SX.sxIsPromotedLocalTopic && window.SX.sxIsPromotedLocalTopic(rec.id);
+                    const accept = already || (n && n.quiet && n.rememberRestore) ||
+                        (typeof window.confirm === "function" && window.confirm(
+                            "This profile carries a local topic its owner kept in their own map: \u201c" +
+                            rec.name + "\u201d — " + rec.question +
+                            " Import it into your local skin too? Cancel leaves it out; its rating will not be absorbed."));
+                    if (accept) {
+                        window.SX.sxRegisterRoomTopic(rec);
+                        if (window.SX.sxPromoteLocalTopic) window.SX.sxPromoteLocalTopic(rec.id, {});
+                        sxAcceptedLocalIds.push(rec.id);
+                    }
+                });
+            }
+            const r = new Set([ ...Ke, ...Object.keys(a), ...sxAcceptedLocalIds ]);
             // F3(a): dropped/parked/retired bookkeeping lives in
             // importDropBookkeeping (above rk); noteDropped stays in
             // scope here for the section ingestions below.
@@ -1178,9 +2024,9 @@
                 } while (sxFindProfileByName(n));
                 return n;
             }(i), c = sxAllocateProfileId(o);
-            SX_PROFILE_RECORD_LISTS.forEach(e => e[c] = {}), wt[c] = o, profileUuids[c] = /^[0-9a-f-]{36}$/i.test(String(e.profileUuid || "")) ? String(e.profileUuid) : makeProfileUuid(), sampleProfileFlags[c] = !0 === e.sampleProfile || Boolean(e.archetype), rt[c] = sxNormalizeGenders(e.gender), pz[c] = String(e.pronouns || "").trim().slice(0, 60),
-            ot[c] = sxNormalizeOrientations(e.sexuality), st[c] = sxNormalizeRoles(e.roles || e.role), lt[c] = sxNormalizeAgeText(e.age), ct[c] = sxNormalizeLocationText(e.location),
-            dt[c] = sxSanitizePhotoRecords(e.photos), ut[c] = sxNormalizeContactRecord(e.contact), nt[c] = String(e.aboutMe || "").trim().slice(0, 1500),
+            SX_PROFILE_RECORD_LISTS.forEach(e => e[c] = {}), wt[c] = o, profileUuids[c] = sxValidProfileUuid(e.identity && e.identity.id) ? String(e.identity.id).toLowerCase() : sxValidProfileUuid(e.profileUuid) ? String(e.profileUuid).toLowerCase() : makeProfileUuid(), sampleProfileFlags[c] = !0 === e.sampleProfile || Boolean(e.archetype), rt[c] = sxNormalizeGenders(null != e.gender ? e.gender : e.identity && e.identity.gender), pz[c] = String(null != e.pronouns ? e.pronouns : e.identity && e.identity.pronouns || "").trim().slice(0, 60),
+            ot[c] = sxNormalizeOrientations(e.sexuality), st[c] = sxNormalizeRoles(e.roles || e.role), sxSelfLabels[c] = sxNormalizeSelfLabels(e.selfDeclaredLabels || e.selfLabels), lt[c] = sxNormalizeAgeText(e.age), ct[c] = sxNormalizeLocationText(e.location),
+            dt[c] = sxSanitizePhotoRecords(e.photos), ut[c] = sxNormalizeContactRecord(e.contact), nt[c] = String(null != e.aboutMe ? e.aboutMe : e.identity && e.identity.defaultAbout || "").trim().slice(0, 1500),
             it[c] = String(e.termsOfService || "").trim().slice(0, 1500), vpt[c] = sxClampVeilLevel(null != e.veil ? e.veil : e.net),
             vht[c] = Boolean(null != e.veilEnabled ? e.veilEnabled : e.netEnabled), at[c] = a, gt[c] = e.loaderState && "object" == typeof e.loaderState ? e.loaderState : {},
             mt[c] = sxNormalizeTimers(e.completionTimes), delete ft[c], "group" === e.pairKind && (ft[c] = {
@@ -1192,11 +2038,28 @@
                restore or a re-imported export), else the skin on screen
                right now. Jw() shows a tab only for the current skin
                (untagged = legacy, shows everywhere). */
-            profileSkins[c] = "string" == typeof e.skin && e.skin ? e.skin : window.__SX_ACTIVE_SKIN || "sexcapades",
+            profileSkins[c] = "string" == typeof e.skin && e.skin ? e.skin : window.SX.SX_ACTIVE_SKIN || "sexcapades",
             sxProfileColor(c);
+            // Identity defaults ride with the record (2026-12-16):
+            // defaultName/defaultAbout from the payload identity when
+            // carried, else this import's name/about become the
+            // defaults. wt/nt above stay this map's overrides.
+            profileIdentities[c] = {
+                id: profileUuids[c],
+                defaultName: sxCleanIdentityName(e.identity && e.identity.defaultName || i),
+                defaultAbout: sxCleanIdentityAbout(e.identity && null != e.identity.defaultAbout ? e.identity.defaultAbout : nt[c]),
+                gender: sxNormalizeGenders(e.identity && null != e.identity.gender ? e.identity.gender : rt[c]),
+                pronouns: String(e.identity && null != e.identity.pronouns ? e.identity.pronouns : pz[c] || "").trim().slice(0, 60)
+            };
             importProfileRatings(c, e), ingestProfileSections(c, e, noteDropped, !1), e.ratingSources && "object" == typeof e.ratingSources && Object.keys(e.ratingSources).forEach(k => {
                 r.has(k) || noteDropped(k, "ratingSources", e.ratingSources[k]);
             });
+            sxActualRestore(c, e, reveal);
+            // Conversation history restore (2026-12-13 ruling): a
+            // private Backup brings history back; a shared profile
+            // brings fatigue only; reveal/blind and sample imports
+            // receive neither (sxHistoryRestore fails closed).
+            if ("function" == typeof sxHistoryRestore) sxHistoryRestore(c, e, reveal);
             const u = reveal ? sxBlindFilter(c, revealIds, revealOp) : null;
             if (reveal) { gt[c] = {}; mt[c] = {}; delete ft[c]; importTopicNames = null; }
             sxCloseModalDialog(Sg);

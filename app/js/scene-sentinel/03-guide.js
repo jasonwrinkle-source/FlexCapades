@@ -1,6 +1,6 @@
-  /* ---------------- Play guide Way B: paste-back, Dom playback, GibberLink check-in pulse (guide-1106-0847) ----------------
-     The Scene Setter play-guide prompt now requires ONE structured format
-     from every AI (see STRUCTURED PLAY GUIDE FORMAT in the Setter prompt):
+  /* ---------------- Scene guide Way B: paste-back, Dom playback, GibberLink check-in pulse (guide-1106-0847) ----------------
+     The Setter story-guide prompt now requires ONE structured format
+     from every AI (see STRUCTURED STORY GUIDE FORMAT in the Setter prompt):
        [MM:SS-MM:SS] Activity name — guidance for the Dom
      Time codes are elapsed time from scene start (MM:SS or H:MM:SS).
      Activity names come from the fixed set the Setter prompt lists, so
@@ -54,7 +54,7 @@
     for (var i = 0; i < steps.length; i++) { if (steps[i].end === null) steps[i].end = (i + 1 < steps.length) ? steps[i + 1].start : steps[i].start + 300; }
     return { steps: steps, skipped: skipped, pulseMin: pulseMin };
   }
-  window.__sxParsePlayGuide = parsePlayGuide;
+  window.SX.sxParsePlayGuide = parsePlayGuide;
   var gwGuideInput = SexcapadesRuntime.DOM.byId("gwGuideInput"), gwGuideStatus = SexcapadesRuntime.DOM.byId("gwGuideStatus"),
       gwGuideSteps = SexcapadesRuntime.DOM.byId("gwGuideSteps"), gwGuidePulseSel = SexcapadesRuntime.DOM.byId("gwGuidePulseMin"),
       gwDomPanel = SexcapadesRuntime.DOM.byId("gwDomPanel"),
@@ -103,7 +103,7 @@
           ownInst = gwLib.init(params); inst = ownInst;
         }
         var samples = gwLib.encode(inst, String(payload), 4, 20);
-        if (ownInst !== null && ownInst !== undefined) { try { gwLib.free(ownInst); } catch (e) { __sxErrLog("03-guide:106", e); } }
+        if (ownInst !== null && ownInst !== undefined) { try { gwLib.free(ownInst); } catch (e) { window.SX.sxErrLog("03-guide:106", e); } }
         if (!samples || !samples.length) { gwTxDiag = "encode returned no samples"; return resolve(false); }
         /* This ggwave build returns the waveform as an Int8Array of raw
            float32 bytes (a view into the WASM heap), not a Float32Array —
@@ -127,10 +127,10 @@
           resolve(true);
         }
         srcNode.onended = finish;
-        setTimeout(finish, Math.ceil(durationSec * 1000) + 150);
+        /* raw timer: must survive bfcache/pagehide — fallback: guide transmit finish guarantee */ setTimeout(finish, Math.ceil(durationSec * 1000) + 150);
         srcNode.start();
       } catch (e) {
-        __sxErrLog("guide-tx", e);
+        window.SX.sxErrLog("guide-tx", e);
         gwTxDiag = "error: " + (e && e.message ? e.message : String(e));
         resolve(false);
       }
@@ -144,13 +144,21 @@
        only when samples were actually played. */
     if (gwLib) return Promise.resolve(gwTxText(payload));
     var AC = window.AudioContext || window.webkitAudioContext; if (!AC) return Promise.resolve(false);
-    try { if (!gwTxText.ctx) gwTxText.ctx = new AC(); } catch (e) { __sxErrLog("gw-tx-ctx", e); }
+    try { if (!gwTxText.ctx) gwTxText.ctx = new AC(); } catch (e) { window.SX.sxErrLog("gw-tx-ctx", e); }
     var rate = gwTxText.ctx ? gwTxText.ctx.sampleRate : 48000;
     return gwEnsureDecoder(rate).then(function (ok) { return ok ? gwTxText(payload) : false; });
   }
   function guideTxPulse() {
     return gwTxText("CHK");
   }
+  // Zero-profile (2026-12-07, reworked; Q7): when the queued guide
+  // is a talk-about-the-map outline, the guide pulse is a
+  // PROGRESS/SCOPE check, not a welfare check-in. The pulse
+  // mechanism, interval, and watch are unchanged — only the wording.
+  // The flag is set when the guide is queued (a zero-profile talk in
+  // effect at queue time) and rides with the queued guide in
+  // localStorage, so it survives a reload.
+  function guideIsMapTalk() { return !!(state.guide && state.guide.mapTalk); }
   function guideFirePulse(reason) {
     guidePlay.pulses++;
     vibrate([160, 70, 160]);
@@ -161,7 +169,7 @@
     var pulseNo = guidePlay.pulses, firedAt = fmtCT(nowMs());
     function showPulse() {
       if (!gwPulseStatus) return;
-      gwPulseStatus.textContent = "Check-in pulse #" + pulseNo + " fired " + firedAt + (reason ? " (" + reason + ")" : "") + (sched ? " — scheduled now: " + sched + "." : ".") + (sent ? " GibberLink chirp \u201CCHK\u201D sent over GGWave p=4." : " Watch chirp not sent (decoder not loaded — Start listening first); this device pulsed instead, and the watch's next tap will be matched to the schedule.") + (bleStateVal === true ? " Check-in pulse \u201CCHK\u201D also written over Bluetooth (GibberLink BLE)." : (bleStateVal === false ? " Bluetooth write failed — the watch may have dropped; reconnect runs automatically and GGWave carries the scene meanwhile." : ""));
+      gwPulseStatus.textContent = (guideIsMapTalk() ? "Progress check #" : "Check-in pulse #") + pulseNo + " fired " + firedAt + (reason ? " (" + reason + ")" : "") + (sched ? " — scheduled now: " + sched + "." : ".") + (sent ? " GibberLink chirp \u201CCHK\u201D sent over GGWave p=4." : " Watch chirp not sent (decoder not loaded — Start listening first); this device pulsed instead, and the watch's next tap will be matched to the schedule.") + (bleStateVal === true ? " Check-in pulse \u201CCHK\u201D also written over Bluetooth (GibberLink BLE)." : (bleStateVal === false ? " Bluetooth write failed — the watch may have dropped; reconnect runs automatically and GGWave carries the scene meanwhile." : ""));
     }
     showPulse();
     guideTxPulse().then(function (ok) {
@@ -175,7 +183,15 @@
   }
   function renderGuide() {
     var g = state.guide;
-    if (gwGuideInput && document.activeElement !== gwGuideInput && (!gwGuideInput.value || gwGuideInput.value === (g.text || ""))) gwGuideInput.value = g.text || "";
+    // Zero-profile (2026-12-07, reworked; Gap 5): when no guide is
+    // queued but a talk outline exists, pre-fill the input with the
+    // outline so the user queues it with one click. The Sentinel
+    // reads the outline exactly as it reads a personal guide (guide
+    // text) — the outline is stored the same way. No auto-queue:
+    // the user still queues explicitly, and the not-ready state
+    // shows until then.
+    var mtOutline = (!g.text && (typeof window.SX.sxZeroProfileActive === "function") && window.SX.sxZeroProfileActive() && window.SX.sxMapTalkContext && window.SX.sxMapTalkContext.outline) ? String(window.SX.sxMapTalkContext.outline) : "";
+    if (gwGuideInput && document.activeElement !== gwGuideInput && (!gwGuideInput.value || gwGuideInput.value === (g.text || "") || (mtOutline && gwGuideInput.value === mtOutline))) gwGuideInput.value = g.text || mtOutline || "";
     if (gwGuidePulseSel && document.activeElement !== gwGuidePulseSel) gwGuidePulseSel.value = String(g.pulseMin || 5);
     if (gwGuideSteps) {
       gwGuideSteps.innerHTML = "";
@@ -190,11 +206,20 @@
       gwGuideSteps.hidden = !g.steps.length;
     }
     if (gwGuideStatus && !guidePlay.on) {
+      // Not-ready state (2026-12-07, reworked): when no outline is
+      // queued but a zero-profile selection is in effect, name the
+      // outline and where it comes from — the Sentinel needs an
+      // outline to monitor. The live selection check (not the guide
+      // flag) is used here because there is no queued guide to carry
+      // a flag yet.
+      var mtCtxLive = (typeof window.SX.sxZeroProfileActive === "function") ? window.SX.sxZeroProfileActive() : false;
       gwGuideStatus.textContent = g.steps.length
-        ? "Play guide queued: " + g.steps.length + " timed step" + (g.steps.length === 1 ? "" : "s") + ", " + guideFmtClock(g.steps[g.steps.length - 1].end) + " total, check-in pulse every " + g.pulseMin + " min. Press Start playback in the Dom panel when the scene begins."
-        : "No play guide queued.";
+        ? (guideIsMapTalk() ? "Talk outline queued: " : "Scene guide queued: ") + g.steps.length + " timed step" + (g.steps.length === 1 ? "" : "s") + ", " + guideFmtClock(g.steps[g.steps.length - 1].end) + " total, " + (guideIsMapTalk() ? "progress check" : "check-in pulse") + " every " + g.pulseMin + " min. Press Start playback " + (guideIsMapTalk() ? "when the talk begins." : "in the play-by-play above when the scene begins.")
+        : (mtCtxLive ? "No talk outline queued — generate one in the Setter first." : "No scene guide queued.");
     }
-    if (gwDomPanel) gwDomPanel.hidden = !g.steps.length;
+    if (gwDomPanel) gwDomPanel.hidden = false; /* always visible in Guide drawer: empty state explains itself (Jason 2026-12-20) */
+    var gwDomEmpty = SexcapadesRuntime.DOM.byId("gwDomEmpty"); if (gwDomEmpty) gwDomEmpty.hidden = !!g.steps.length;
+    if (gwPlayBtn && !g.steps.length) gwPlayBtn.disabled = true;
     renderGuidePlayback();
   }
   function renderGuidePlayback() {
@@ -211,7 +236,7 @@
     if (gwNowProgress) gwNowProgress.style.width = cur ? Math.min(100, Math.max(0, (elapsed - cur.start) / Math.max(1, cur.end - cur.start) * 100)) + "%" : "0%";
     if (gwNextActivity) gwNextActivity.textContent = nxt ? (guideFmtClock(nxt.start) + " — " + nxt.activity) : "Nothing after this step";
     if (gwNextNote) gwNextNote.textContent = nxt ? (nxt.note || "") : "";
-    if (gwPulseStatus && !guidePlay.on) gwPulseStatus.textContent = "Check-in pulse: armed when playback starts — every " + g.pulseMin + " min, plus at every step change. The app holds the timer; the watch holds none.";
+    if (gwPulseStatus && !guidePlay.on) gwPulseStatus.textContent = (guideIsMapTalk() ? "Progress check" : "Check-in pulse") + ": armed when playback starts — every " + g.pulseMin + " min, plus at every step change. The app holds the timer; the watch holds none.";
     if (gwDomList) {
       gwDomList.innerHTML = "";
       steps.forEach(function (st, i2) {
@@ -238,18 +263,18 @@
       if (!first && st) guideFirePulse("step change — now: " + st.activity);
     }
     if (guidePlay.nextPulseAt && nowMs() >= guidePlay.nextPulseAt) {
-      guideFirePulse("scheduled check-in");
+      guideFirePulse(guideIsMapTalk() ? "scheduled progress check" : "scheduled check-in");
       guidePlay.nextPulseAt = nowMs() + state.guide.pulseMin * 60000;
     }
     var last = state.guide.steps[state.guide.steps.length - 1];
     if (last && elapsed >= last.end) {
       guidePlay.on = false; guidePlay.paused = false;
-      if (gwGuideStatus) gwGuideStatus.textContent = "Play guide finished — " + state.guide.steps.length + " steps played, " + guidePlay.pulses + " check-in pulses fired. The journal below carries the scheduled activity for every tap.";
+      if (gwGuideStatus) gwGuideStatus.textContent = guideIsMapTalk() ? "Talk outline finished — " + state.guide.steps.length + " steps played, " + guidePlay.pulses + " progress checks fired. The journal below carries the scheduled activity for every tap." : "Scene guide finished — " + state.guide.steps.length + " steps played, " + guidePlay.pulses + " check-in pulses fired. The journal below carries the scheduled activity for every tap.";
       vibrate([200, 80, 200]);
     }
     if (safetyDlg && safetyDlg.open) renderGuidePlayback();
   }
-  /* ---------------- Scene Steward Phase 0: delimited parser, diff classifier, hot-swap ---------------- */
+  /* ---------------- Steward Phase 0: delimited parser, diff classifier, hot-swap ---------------- */
   function extractDelimitedGuideBlock(rawText) {
     var src = String(rawText || "");
     var tokenRe = /<<<SENTINEL_(GUIDE|CHANGELOG)_(START|END)(?:\s+rev=(\d+))?>>>/gi;
@@ -372,7 +397,12 @@
     var oldPulse = cfg.oldPulseMin ? +cfg.oldPulseMin : null;
     var newPulse = cfg.newPulseMin ? +cfg.newPulseMin : null;
     if (oldPulse && newPulse && oldPulse !== newPulse) {
-      changes.push({ kind: "pulse", label: "⏱ Check-in pulse: every " + oldPulse + " min → every " + newPulse + " min" });
+      // Zero-profile (2026-12-07, reworked; Q7): the pulse label
+      // follows the guide being compared — cfg.mapTalk is set by the
+      // callers
+      // (guideHotSwap, refreshStewardImportPreview) from the queued
+      // guide's flag, so this stays a pure function of its arguments.
+      changes.push({ kind: "pulse", label: "⏱ " + (cfg.mapTalk ? "Progress check" : "Check-in pulse") + ": every " + oldPulse + " min → every " + newPulse + " min" });
     }
 
     var mutationClass = 1;
@@ -418,6 +448,7 @@
       oldText: baselineText,
       newText: extracted.guideText,
       oldPulseMin: state.guide.pulseMin,
+      mapTalk: !!(state.guide && state.guide.mapTalk),
       newPulseMin: extracted.parsed.pulseMin || state.guide.pulseMin
     });
     if (diff.blocked) {
@@ -429,10 +460,10 @@
       ? extracted.changelog.join("; ")
       : (diff.changes.length ? diff.changes.map(function (c) { return c.label; }).join("; ") : "Guide updated");
     var revisionResult = { signaturesVoided: false, pausedSentinel: false, amendmentLogged: false };
-    if (typeof window.__sxHandleGuideRevision !== "function") return { ok: false, reason: "revision_hook_missing", extracted: extracted, diff: diff };
+    if (typeof window.SX.sxHandleGuideRevision !== "function") return { ok: false, reason: "revision_hook_missing", extracted: extracted, diff: diff };
     {
       try {
-        revisionResult = window.__sxHandleGuideRevision({
+        revisionResult = window.SX.sxHandleGuideRevision({
           revision: nextRev,
           mutationClass: diff.mutationClass,
           newGuideText: extracted.guideText,
@@ -441,13 +472,19 @@
           diff: diff
         });
         if (!revisionResult || revisionResult.blocked) return { ok: false, reason: "revision_hook_rejected", extracted: extracted, diff: diff };
-      } catch (e) { __sxErrLog("steward-rev-hook", e); return { ok: false, reason: "revision_hook_failed", extracted: extracted, diff: diff }; }
+      } catch (e) { window.SX.sxErrLog("steward-rev-hook", e); return { ok: false, reason: "revision_hook_failed", extracted: extracted, diff: diff }; }
     }
 
     var preserveElapsed = !!cfg.preserveElapsed && guidePlay.on;
     state.guide.text = extracted.guideText;
     state.guide.steps = extracted.parsed.steps;
     state.guide.revision = nextRev;
+    // Zero-profile (2026-12-07, reworked; Q7): the queued guide
+    // is a talk-about-the-map outline when a zero-profile talk is in
+    // effect at queue time. The flag rides with the guide (saved in
+    // localStorage) and drives the progress-check wording until the
+    // guide is cleared or replaced.
+    state.guide.mapTalk = (typeof window.SX.sxZeroProfileActive === "function") ? window.SX.sxZeroProfileActive() : false;
     if (extracted.parsed.pulseMin) {
       state.guide.pulseMin = stewardSnapPulse(extracted.parsed.pulseMin, state.guide.pulseMin || 5);
       if (gwGuidePulseSel) gwGuidePulseSel.value = String(state.guide.pulseMin);
@@ -500,11 +537,18 @@
     renderGuide();
     renderJournal();
     if (gwGuideStatus) {
+      // Zero-profile (2026-12-07, reworked; Q7): the revision line
+      // names the outline, not a scene guide. (The signatures branch
+      // cannot fire for a talk about the map — there are no
+      // signatures to void.) The flag is read inline from state so
+      // guideHotSwap stays extractable by the Node suites without its
+      // helper.
+      var mtPrefix = (state.guide && state.guide.mapTalk) ? "Talk outline " : "";
       gwGuideStatus.textContent = revisionResult.signaturesVoided
         ? "Rev " + nextRev + " loaded (Class 3 — scope expanded). Sexcapades signatures were cleared and playback paused — re-sign before resuming."
         : (preserveElapsed
-          ? "Rev " + nextRev + " hot-swapped (" + diff.classLabel + ") — timer and scene journal preserved."
-          : "Rev " + nextRev + " queued (" + diff.classLabel + "): " + state.guide.steps.length + " steps ready.");
+          ? mtPrefix + "Rev " + nextRev + " hot-swapped (" + diff.classLabel + ") — timer and scene journal preserved."
+          : mtPrefix + "Rev " + nextRev + " queued (" + diff.classLabel + "): " + state.guide.steps.length + " steps ready.");
     }
     return {
       ok: true,
@@ -522,13 +566,15 @@
   if (gwGuideQueueBtn) gwGuideQueueBtn.addEventListener("click", function () {
     var rawText = gwGuideInput ? gwGuideInput.value : "";
     var result = guideHotSwap(rawText, { preserveElapsed: false });
-    if (!result.ok && gwGuideStatus) gwGuideStatus.textContent = "Guide not queued: " + (result.diff && result.diff.blockReason || result.reason);
+    if (!result.ok && gwGuideStatus) gwGuideStatus.textContent = (guideIsMapTalk() ? "Outline not queued: " : "Guide not queued: ") + (result.diff && result.diff.blockReason || result.reason);
     /* sentinel-density-1108-1545: no scrollIntoView here — queuing a guide must not yank the dialog's scroll position. */
+    if (typeof window.SX.sxRenderStewardLiveListening === "function") window.SX.sxRenderStewardLiveListening();
   });
   if (gwGuideClearBtn) gwGuideClearBtn.addEventListener("click", function () {
-    state.guide = { text: "", steps: [], pulseMin: state.guide.pulseMin || 5, queuedAt: 0, revision: 0, amendments: [] };
+    state.guide = { text: "", steps: [], pulseMin: state.guide.pulseMin || 5, queuedAt: 0, revision: 0, amendments: [], mapTalk: false };
     guidePlay.on = false; guidePlay.paused = false; guidePlay.stepIdx = -1; guidePlay.pulses = 0;
     save(); renderGuide();
+    if (typeof window.SX.sxRenderStewardLiveListening === "function") window.SX.sxRenderStewardLiveListening();
   });
   if (gwGuidePulseSel) gwGuidePulseSel.addEventListener("change", function () {
     state.guide.pulseMin = +gwGuidePulseSel.value || 5;
@@ -543,9 +589,10 @@
     } else if (!guidePlay.on) {
       guidePlay.on = true; guidePlay.startedAt = nowMs(); guidePlay.pausedAccum = 0; guidePlay.stepIdx = -1; guidePlay.pulses = 0;
       guidePlay.nextPulseAt = nowMs() + state.guide.pulseMin * 60000;
-      guideFirePulse("scene start");
+      guideFirePulse(guideIsMapTalk() ? "talk start" : "scene start");
     }
     renderGuidePlayback();
+    if (typeof window.SX.sxRenderStewardLiveListening === "function") window.SX.sxRenderStewardLiveListening();
   });
   if (gwPauseBtn) gwPauseBtn.addEventListener("click", function () {
     if (!guidePlay.on || guidePlay.paused) return;
@@ -554,11 +601,11 @@
   });
   if (gwStopBtn) gwStopBtn.addEventListener("click", function () {
     guidePlay.on = false; guidePlay.paused = false; guidePlay.stepIdx = -1;
-    if (gwGuideStatus) gwGuideStatus.textContent = "Playback stopped. The guide stays queued — press Start playback to run it from the top.";
+    if (gwGuideStatus) gwGuideStatus.textContent = guideIsMapTalk() ? "Playback stopped. The outline stays queued — press Start playback to run it from the top." : "Playback stopped. The guide stays queued — press Start playback to run it from the top.";
     renderGuidePlayback();
   });
 
-  /* ---------------- Scene Steward Import / Diff Dialog ---------------- */
+  /* ---------------- Steward Import / Diff Dialog ---------------- */
   var stewardDlg = SexcapadesRuntime.DOM.byId("stewardImportDialog"),
       stewardCloseBtn = SexcapadesRuntime.DOM.byId("closeStewardImport"),
       stewardInput = SexcapadesRuntime.DOM.byId("stewardImportInput"),
@@ -602,6 +649,7 @@
       oldText: baseText,
       newText: extracted.guideText,
       oldPulseMin: state.guide.pulseMin,
+      mapTalk: !!(state.guide && state.guide.mapTalk),
       newPulseMin: extracted.parsed.pulseMin || state.guide.pulseMin
     });
     if (stewardBadge) {
@@ -633,14 +681,14 @@
         stewardChangelogBox.textContent = "";
       }
     }
-    var isSex = (typeof window.__sxActiveSkinIsSex === "function") ? window.__sxActiveSkinIsSex() : (String(window.__SX_ACTIVE_SKIN || "sexcapades") === "sexcapades");
+    var isSex = (typeof window.SX.sxActiveSkinIsSex === "function") ? window.SX.sxActiveSkinIsSex() : (String(window.SX.SX_ACTIVE_SKIN || "sexcapades") === "sexcapades");
     if (stewardSignNotice) {
       if (diff.blocked) {
         stewardSignNotice.hidden = false;
         stewardSignNotice.textContent = diff.blockReason;
       } else if (isSex && diff.mutationClass === 3) {
         stewardSignNotice.hidden = false;
-        stewardSignNotice.textContent = "Sexcapades Option A rule: Scope expansion (Class 3) clears active Play Guide signatures, pauses Scene Sentinel if running, and requires fresh per-profile e-signing before resuming.";
+        stewardSignNotice.textContent = "Sexcapades Option A rule: Scope expansion (Class 3) clears active Scene Guide signatures, pauses Sentinel if running, and requires fresh per-profile e-signing before resuming.";
       } else if (isSex && diff.mutationClass === 2) {
         stewardSignNotice.hidden = false;
         stewardSignNotice.textContent = "Sexcapades Option A rule: Pacing/narrowing adjustment (Class 2) logs a timestamped Amendment alongside your immutable signed baseline without voiding signatures.";
@@ -651,7 +699,7 @@
     }
     if (stewardHotSwapBtn) {
       stewardHotSwapBtn.disabled = diff.blocked || !guidePlay.on;
-      stewardHotSwapBtn.title = guidePlay.on ? "Swap upcoming steps while keeping the live timer and scene journal" : "Available while Scene Sentinel playback is running";
+      stewardHotSwapBtn.title = guidePlay.on ? "Swap upcoming steps while keeping the live timer and scene journal" : "Available while Sentinel playback is running";
     }
     if (stewardReplaceBtn) stewardReplaceBtn.disabled = diff.blocked;
   }
@@ -694,35 +742,35 @@
   if (stewardHotSwapBtn) stewardHotSwapBtn.addEventListener("click", function () { applyStewardImport(true); });
   if (stewardReplaceBtn) stewardReplaceBtn.addEventListener("click", function () { applyStewardImport(false); });
 
-  var gwCopyStewardBtn = SexcapadesRuntime.DOM.byId("gwCopyStewardBtn"),
-      gwImportStewardBtn = SexcapadesRuntime.DOM.byId("gwImportStewardBtn"),
+  var gwImportStewardBtn = SexcapadesRuntime.DOM.byId("gwImportStewardBtn"),
       gwStewardDisclosure = SexcapadesRuntime.DOM.byId("gwStewardDisclosure");
-  if (gwCopyStewardBtn) gwCopyStewardBtn.addEventListener("click", function () {
-    if (typeof window.__sxBuildSceneStewardPrompt !== "function") return;
-    var setterTa = SexcapadesRuntime.DOM.byId("setterPlayGuideText");
-    var includeExclEl = SexcapadesRuntime.DOM.byId("setterStewardIncludeExcl");
-    var opts = {
-      guideText: state.guide.text || (gwGuideInput && gwGuideInput.value) || (setterTa && setterTa.value) || "",
-      includeHardExcluded: !!(includeExclEl && includeExclEl.checked),
-      rev: (+state.guide.revision || 0) + 1
-    };
-    var prompt = window.__sxBuildSceneStewardPrompt(opts);
-    var disc = typeof window.__sxSceneStewardDisclosure === "function" ? window.__sxSceneStewardDisclosure(opts) : "";
-    if (gwStewardDisclosure) { gwStewardDisclosure.hidden = false; gwStewardDisclosure.textContent = disc; }
-    if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
-      navigator.clipboard.writeText(prompt).then(function () {
-        if (gwGuideStatus) gwGuideStatus.textContent = "Scene Steward prompt copied for Muse / ChatGPT. " + disc;
-      }).catch(function () {
-        if (gwGuideStatus) gwGuideStatus.textContent = "Clipboard blocked — copy from Scene Setter instead.";
-      });
-    }
-  });
   if (gwImportStewardBtn) gwImportStewardBtn.addEventListener("click", openStewardImportDialog);
+  /* Enter from clipboard (Jason, 2026-12-18): one button instead of
+     nested paste disclosures. Fills the small box for Queue (delimited
+     text queues through guideHotSwap extraction). Review revised guide
+     commented out same day: nobody does mid-session AI revised-guide
+     review; dialog code above kept dormant. Clipboard refusal falls
+     back to the box. */
+  var gwGuideClipboardBtn = SexcapadesRuntime.DOM.byId("gwGuideClipboardBtn");
+  if (gwGuideClipboardBtn) gwGuideClipboardBtn.addEventListener("click", function () {
+    function fallback(msg) {
+      if (gwGuideStatus) gwGuideStatus.textContent = msg;
+      if (gwGuideInput) gwGuideInput.focus();
+    }
+    if (typeof navigator === "undefined" || !navigator.clipboard || typeof navigator.clipboard.readText !== "function") {
+      fallback("Clipboard reading unavailable here — paste the guide into the box."); return;
+    }
+    navigator.clipboard.readText().then(function (text) {
+      text = String(text || "");
+      if (!text.trim()) { fallback("Clipboard is empty — copy a guide first, or paste into the box."); return; }
+      if (gwGuideInput) gwGuideInput.value = text;
+      if (gwGuideStatus) gwGuideStatus.textContent = "Guide entered from clipboard — Queue scene guide to load it.";
+    }).catch(function () {
+      fallback("Clipboard reading was blocked — paste the guide into the box.");
+    });
+  });
 
   /* ---------------- Close button + timers ---------------- */
-  var closeSafety = SexcapadesRuntime.DOM.byId("closeSafetyButton");
-  if (closeSafety) closeSafety.addEventListener("click", function () { closeDialog(safetyDlg); syncBtn(); });
-
   var lastMissBuzz = 0;
   SexcapadesRuntime.TimerManager.setInterval(function () {
     var ci = state.checkin, n = nowMs(), changed = false;
@@ -744,14 +792,30 @@
   }, 500);
 
   function renderAll() {
+    /* Sex-only safety suite (Jason, 2026-12-18): emergency contacts,
+       check-in timer, pre-scene checklist, post-scene check-in hide
+       on vanilla skins. Unset skin counts as Sex (house convention). */
+    var sexOnly = !window.SX.SX_ACTIVE_SKIN || window.SX.SX_ACTIVE_SKIN === "sexcapades";
+    document.querySelectorAll("[data-sx-sex-only]").forEach(function (el) { el.hidden = !sexOnly; });
     renderSignals(); renderContacts(); hydratePre(); renderCheckin(); renderPost(); renderNotifHint(); renderJournal(); renderGuide();
     gwPopulateChkTargets();
     bleMaybeReconnect();
   }
-  window.__sxSentinelRenderAll = renderAll;
+  window.SX.sxSentinelRenderAll = renderAll;
 
-  // Link Play Guide playback between Scene Setter and Scene Sentinel
-  window.__sxQueueAndPlayGuide = function (text, autoStart) {
+  // Link Scene Guide playback between Setter and Sentinel.
+  // Playing a guide ENTERS Sentinel (Jason report 2026-12-13:
+  // "program still doesn't want to enter Sentinel" — playback
+  // started, status ticked in the Setter, but the Sentinel view never
+  // opened, so the timed plan ran hidden behind the Setter). Every
+  // Play/Run handoff routes through here, so the entry lives here:
+  // a successful queue + auto-start opens Sentinel through the view
+  // nav's opener (which closes the Setter and renders Sentinel).
+  function sxEnterSentinelForGuide() {
+    if (typeof window.SX.sxOpenSentinel === "function") window.SX.sxOpenSentinel();
+    else if (window.SX.sxDialog) window.SX.sxDialog.openById("safetyDialog");
+  }
+  window.SX.sxQueueAndPlayGuide = function (text, autoStart) {
     if (text) {
       var result = guideHotSwap(text, { preserveElapsed: false, syncSetter: false });
       if (!result.ok || result.revisionResult.signaturesVoided) return false;
@@ -764,14 +828,15 @@
       } else if (!guidePlay.on && state.guide.steps.length) {
         guidePlay.on = true; guidePlay.startedAt = nowMs(); guidePlay.pausedAccum = 0; guidePlay.stepIdx = -1; guidePlay.pulses = 0;
         guidePlay.nextPulseAt = nowMs() + state.guide.pulseMin * 60000;
-        guideFirePulse("scene start");
+        guideFirePulse(guideIsMapTalk() ? "talk start" : "scene start");
       }
       renderGuidePlayback();
+      sxEnterSentinelForGuide();
     }
     return true;
   };
 
-  window.__sxPauseGuideIfRunning = function () {
+  window.SX.sxPauseGuideIfRunning = function () {
     if (guidePlay.on && !guidePlay.paused) {
       guidePlay.paused = true;
       guidePlay.pausedAt = nowMs();
@@ -781,7 +846,7 @@
     return false;
   };
 
-  window.__sxGetGuidePlayState = function () {
+  window.SX.sxGetGuidePlayState = function () {
     var curActivity = guideCurrentSched();
     return {
       on: guidePlay.on,
@@ -796,16 +861,19 @@
     };
   };
 
-  window.__sxToggleGuidePlay = function () {
+  window.SX.sxToggleGuidePlay = function () {
     if (guidePlay.on && !guidePlay.paused) {
       if (gwPauseBtn) gwPauseBtn.click();
     } else {
       if (gwPlayBtn) gwPlayBtn.click();
+      // Resuming from the Setter enters Sentinel too — the plan the
+      // user just resumed is the live view, not a hidden timer.
+      if (guidePlay.on && !guidePlay.paused) sxEnterSentinelForGuide();
     }
     return guidePlay.on && !guidePlay.paused;
   };
 
-  window.__sxStewardEngine = {
+  window.SX.sxStewardEngine = {
     extractDelimitedGuideBlock: extractDelimitedGuideBlock,
     diffPlayGuides: diffPlayGuides,
     guideHotSwap: guideHotSwap,

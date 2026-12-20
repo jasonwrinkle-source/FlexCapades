@@ -1,18 +1,21 @@
         function frBuildTree() {
+                const sxCanonicalIds = new Set(h.flatMap(cat => [catId(cat.name),
+                    ...(cat.subcategories || []).map(s => sxResolveSubcategoryId(cat.name, s.name)),
+                    ...(cat.topics || []).map(t => sxResolveTopicId(t))]));
                 const e = sxIsVeilEnabled(), t = t => $n ? $n.has(t) : !e || sxTopicPassesVeil(t, Mt), n = Lt ? sxCollectComparedImports().find(e => e.id === Lt) : null, i = Lt && (sxNodeRegistry[Lt] || sxNodeById(Lt) || n), a = i && i.parentId;
                 const hbSrc = (() => {
                     const rec = ft[Mt], ids = rec && "group" === rec.kind && Array.isArray(rec.sourceIds) ? rec.sourceIds.filter(id => vt[id]) : [];
-                    if (ids.length) return ids.map(id => [ vt[id], Qe[id] ]);
+                    if (ids.length) return ids.map(id => [ vt[id], Qe[id], id, at[id] ]);
                     const profs = rec && "group" === rec.kind && Array.isArray(rec.sourceProfiles) ? rec.sourceProfiles.filter(p => p) : [];
-                    return profs.length ? profs.map(p => [ p.ratings, p.annotations ]) : [ [ vt[Mt], Qe[Mt] ] ];
-                })(), hbRated = id => hbSrc.some(([r, a]) => null !== sxScoreTopicForVeil(id, r, a)), hbCtx = hbSrc.some(([r, a]) => {
+                    return profs.length ? profs.map(p => [ p.ratings, p.annotations, p.id, p.importedChildren || {} ]) : [ [ vt[Mt], Qe[Mt], Mt, at[Mt] ] ];
+                })(), hbRated = id => hbSrc.some(([r, a, pid, kids]) => null !== sxScoreTopicForVeil(id, r, a, pid, kids)), hbCtx = hbSrc.some(([r, a, pid, kids]) => {
                     const ks = new Set([ ...Object.keys(r || {}), ...Object.keys(a || {}) ]);
-                    for (const k of ks) if (null !== sxScoreTopicForVeil(k, r, a)) return !0;
+                    for (const k of ks) if (null !== sxScoreTopicForVeil(k, r, a, pid, kids)) return !0;
                     return !1;
                 }); /* DIMFIX F1 (extends HUB-BACKBONE): rating-presence for the hub dim, computed from ACTUAL ratings over the active context (groups: rated-in-any source), never routed through the Net visibility filter t() — with Net off t() passes every topic, so an allImported-based stamp can never fire for ordinary profiles. The source resolution mirrors t()'s cascade minus its Net gates (no ht / netEnabled filtering) and minus its threshold. hbCtx is the Finding C guard (owner-ruled 2026-10-23): a context with no ratings anywhere flags nothing, so a zero-rating profile stands at full register. */
                 let r = Math.max(0, 560 - h.length);
                 return h.slice().filter(e => function(e, t = Mt) {
-                    return !Object.keys(vt).length || window.__SX_FORCE_UNRATED_TREE || !(!t || !vt[t]) && (!(!$n || !$n.has(catId(e.name))) || !sxIsVeilEnabled(t) || sxIsBranchVeilShown(e, t));
+                    return !Object.keys(vt).length || window.SX.SX_FORCE_UNRATED_TREE || !(!t || !vt[t]) && (!(!$n || !$n.has(catId(e.name))) || !sxIsVeilEnabled(t) || sxIsBranchVeilShown(e, t));
                 }(e)).map(e => {
                     const i = catId(e.name), o = rn.has(e.name), s = DETAIL_CAPS[mapDetailLevel], l = !En && !$n && Number.isFinite(s), c = sxOrderByScore(e.subcategories?.length ? (e.parentTopics || []).map(e => ({
                         id: sxResolveTopicId(e),
@@ -63,7 +66,10 @@
                             });
                         }
                         const l = i.id, c = i.label;
-                        let d = sxOrderByScore(sxCollectComparedImports().filter(e => e.parentId === l && t(e.id)), e => sxBlendedScore(e.label)).slice(0, r);
+                        // A same-ID import is not a distinct node: the
+                        // canonical topic already stands in the tree, so
+                        // never render a duplicate private-labelled child.
+                        let d = sxOrderByScore(sxCollectComparedImports().filter(e => e.parentId === l && !sxCanonicalIds.has(e.id) && t(e.id)), e => sxBlendedScore(e.label)).slice(0, r);
                         a === l && n && !d.some(e => e.id === n.id) && (d = [ n, ...d.slice(0, Math.max(0, r - 1)) ]);
                         const p = sxFilterVisibleNodes(l, d.map(e => e.id)), h = on.has(l) ? d.filter(e => p.visible.includes(e.id) || e.id === Lt).slice(0, r) : [];
                         r = Math.max(0, r - h.length);
@@ -171,13 +177,13 @@
                             if (_kao && typeof _kao.angle === "number") _ao = _kao.angle;
                         }
                         if (_ao) e.cloudAngle = sxWrapAngle(e.cloudAngle + _ao * Math.PI / 180);
-                    } catch (_) { __sxErrLog("layout-override", _); }
+                    } catch (_) { window.SX.sxErrLog("layout-override", _); }
                 }), t.filter(e => e.topic.isSubcategory).forEach(e => {
                     const t = e.children.length, n = rr.cloudRadiusFor(t);
                     e.childCloudRadius = n;
                     const i = rr.stepForRadius(n), a = rr.childFanAngles(e.cloudAngle, t, i);
                     var cloudMul = 1;
-                    try { var so = mn.subcatOverrides && mn.subcatOverrides[e.topic && e.topic.label]; if (so) { if (typeof so.cloud === "number" && so.cloud > 0) cloudMul = so.cloud; } } catch (_) { __sxErrLog("layout-override", _); }
+                    try { var so = mn.subcatOverrides && mn.subcatOverrides[e.topic && e.topic.label]; if (so) { if (typeof so.cloud === "number" && so.cloud > 0) cloudMul = so.cloud; } } catch (_) { window.SX.sxErrLog("layout-override", _); }
                     e.children.forEach((e, i) => {
                         // Fit start (E4): a fit child's radius starts at
                         // its target; unarmed children keep the legacy
@@ -187,7 +193,7 @@
                         try {
                             var _kao3 = mn.kinkAngleOffsets && e.child && e.child.id ? mn.kinkAngleOffsets[e.child.id] : null;
                             if (_kao3 && typeof _kao3.angle === "number" && _kao3.angle) e.cloudAngle = sxWrapAngle(e.cloudAngle + _kao3.angle * Math.PI / 180);
-                        } catch (_) { __sxErrLog("layout-override", _); }
+                        } catch (_) { window.SX.sxErrLog("layout-override", _); }
                     });
                 });
             });

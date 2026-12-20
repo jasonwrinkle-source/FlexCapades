@@ -1,317 +1,6 @@
-        var sxCrossPlacard = null;
-        // The current topic's pole keys (shape.keys): the placement
-        // flank read/write needs them to find the spectrum position
-        // inside a per-pole placement object. Set on every sync; null
-        // when the shape carries none (classic pair topics read/write
-        // flat give/receive numbers, and the object branch is skipped).
-        var sxCrossPlacardKeys = null;
-        function sxCrossPlacardState(dir) {
-            if (!Qr) return null;
-            var rec = sxDecodeTopicStance(Qr, sxActiveProfileId());
-            return sxCrossFlankState(rec, dir, sxCrossPlacardKeys);
-        }
-        function sxCrossPlacardWrite(dir, value) {
-            if (!Qr) return;
-            sxCrossWriteFlank(Qr, dir, value, sxActiveProfileId(), sxCrossPlacardKeys);
-        }
-        function sxCrossPlacardRelease() {
-            if (Qr) { sxSyncMarkRatings(Qr); sxRequestMapPaint(); }
-        }
-        // The flank keys for the current topic: give/receive on the
-        // classic skin, advocacy/receptivity on stance skins (the
-        // cross slider reads/writes the real keys, so a stance pair
-        // topic shows live advocacy/receptivity pucks, not ghosts).
-        function sxCrossPlacardFlanks() {
-            return sxDualPlacements(Qr) ? ["advocacy", "receptivity"] : ["give", "receive"];
-        }
-        function sxBindCrossSliderPlacard() {
-            var clearBtn = e.byId("markSwitchboxClear");
-            if (clearBtn && !clearBtn.dataset.sxCrossBound) {
-                clearBtn.dataset.sxCrossBound = "1";
-                clearBtn.addEventListener("click", () => {
-                    if (!Qr) return;
-                    var fl = sxCrossPlacardFlanks();
-                    if (sxDualPlacements(Qr) && typeof sxClearAdvocacyReceptivity === "function") {
-                        // Placement flanks clear through the placement
-                        // clearer (it drops the object and its flat
-                        // mirror keys); the flat Fo() path would leave
-                        // the placement object behind.
-                        fl.forEach(k => sxClearAdvocacyReceptivity(Qr, k, sxActiveProfileId()));
-                    } else {
-                        fl.forEach(k => { sxClearTopicRating(Qr, k, !1); sxClearTopicRating(Qr, k + "Intensity", !1); });
-                    }
-                    sxSyncMarkRatings(Qr);
-                    sxRequestMapPaint();
-                });
-            }
-            var host = e.byId("markCrossSliderHost");
-            // Self-healing bind (2026-12-02, FIX 2 + FIX 3): the bind
-            // guard used to be the host's dataset.bound flag alone, but
-            // that flag (a DOM attribute) can outlive the sxCrossPlacard
-            // registry (a JS variable) — bound set, registry null — and
-            // then every sxSyncCrossSliderPlacard early-returns, so the
-            // placard never re-points its labels or values on a topic
-            // change (stale "Give"/"Receive" labels; a dragged flank's
-            // values leak onto the next topic). If the registry is null,
-            // drop any orphaned sliders and re-bind cleanly. When the
-            // registry is set, this is the same early return as before.
-            if (!host) return;
-            if (host.dataset.bound && sxCrossPlacard) return;
-            if (!sxCrossPlacard) {
-                host.innerHTML = "";
-                delete host.dataset.bound;
-            }
-            host.dataset.bound = "1";
-            var fl = sxCrossPlacardFlanks();
-            var first = sxCreateCrossSlider({ dir: fl[0], get: () => sxCrossPlacardState(fl[0]), onChange: v => sxCrossPlacardWrite(fl[0], v), onRelease: () => sxCrossPlacardRelease() });
-            var second = sxCreateCrossSlider({ dir: fl[1], get: () => sxCrossPlacardState(fl[1]), onChange: v => sxCrossPlacardWrite(fl[1], v), onRelease: () => sxCrossPlacardRelease() });
-            host.appendChild(first.root);
-            host.appendChild(second.root);
-            sxCrossPlacard = { first: first, second: second };
-        }
-        function sxSyncCrossSliderPlacard(shape) {
-            sxBindCrossSliderPlacard();
-            // A pole-space topic may have used this wrap before this
-            // sync: put the cross-slider host back and the canvas away.
-            var psStage = e.byId("markPoleSpaceStage");
-            if (psStage) psStage.hidden = !0;
-            var csHost = e.byId("markCrossSliderHost");
-            if (csHost) csHost.hidden = !1;
-            var swTitle = e.byId("markSwitchboxTitle");
-            if (swTitle) swTitle.textContent = "Cross Slider";
-            if (!sxCrossPlacard) return;
-            var cfg = sxCrossSliderConfigFor(Qr, shape);
-            sxCrossPlacardKeys = cfg.keys;
-            var fl = cfg.flanks;
-            sxCrossPlacard.first.setDir(fl[0], () => sxCrossPlacardState(fl[0]), v => sxCrossPlacardWrite(fl[0], v));
-            sxCrossPlacard.second.setDir(fl[1], () => sxCrossPlacardState(fl[1]), v => sxCrossPlacardWrite(fl[1], v));
-            sxCrossPlacard.first.setLabel(cfg.firstLabel);
-            sxCrossPlacard.second.setLabel(cfg.secondLabel);
-            sxCrossPlacard.first.setScale(cfg.leftLabel, cfg.rightLabel, { isPoles: cfg.isPoles, topicId: Qr, keys: cfg.keys });
-            sxCrossPlacard.second.setScale(cfg.leftLabel, cfg.rightLabel, { isPoles: cfg.isPoles, topicId: Qr, keys: cfg.keys });
-            if (typeof sxSetPoleTip === "function" && Qr) {
-                sxSetPoleTip(sxCrossPlacard.first.labelEl, Qr, cfg.firstTipKey);
-                sxSetPoleTip(sxCrossPlacard.second.labelEl, Qr, cfg.secondTipKey);
-            }
-            sxCrossPlacard.first.render();
-            sxCrossPlacard.second.render();
-        }
-        // --- Pole-space placard glue (2026-12-01, Phase 1) ---
-        // The two-puck pole-space control for the gated topics of
-        // 03f4: one instance bound once to the restored canvas, re-
-        // pointed at the current topic on every sync, exactly the
-        // cross-slider pair's pattern. Its getters read the live
-        // decoded record; its writes set the flank's two pole values
-        // and its intensity through the placement persister, and a
-        // null write clears that flank through the placement clearer.
-        var sxPoleSpacePlacard = null;
-        var sxPoleSpacePlacardKeys = null;
-        function sxPoleSpacePlacardState(dir) {
-            if (!Qr || !sxPoleSpacePlacardKeys) return null;
-            var rec = sxDecodeTopicStance(Qr, sxActiveProfileId());
-            if (!rec || !rec[dir + "Known"] || !rec[dir] || "object" != typeof rec[dir]) return null;
-            var fs = sxCrossFlankState(rec, dir, sxPoleSpacePlacardKeys);
-            if (!fs) return null;
-            return {
-                v0: sxPoleSpaceClamp(rec[dir][sxPoleSpacePlacardKeys[0]]),
-                v1: sxPoleSpaceClamp(rec[dir][sxPoleSpacePlacardKeys[1]]),
-                intensity: fs.app
-            };
-        }
-        function sxPoleSpacePlacardWrite(dir, value) {
-            if (!Qr || !sxPoleSpacePlacardKeys) return;
-            if (null === value || undefined === value) {
-                if (typeof sxClearAdvocacyReceptivity === "function") sxClearAdvocacyReceptivity(Qr, dir, sxActiveProfileId());
-                return;
-            }
-            var vals = {};
-            vals[sxPoleSpacePlacardKeys[0]] = sxPoleSpaceClamp(value.v0);
-            vals[sxPoleSpacePlacardKeys[1]] = sxPoleSpaceClamp(value.v1);
-            sxPersistAdvocacyReceptivity(Qr, dir, vals, sxPoleSpaceClamp(value.intensity), sxActiveProfileId());
-        }
-        function sxPoleSpacePlacardRelease() {
-            if (Qr) { sxSyncMarkRatings(Qr); sxRequestMapPaint(); }
-        }
-        function sxBindPoleSpacePlacard() {
-            var canvas = e.byId("markPoleSpaceCanvas");
-            if (!canvas) return;
-            // A boot-time sync can bind the canvas before this scope
-            // settles (the flag outlives the instance); re-bind when
-            // the instance is gone or the placard is inert.
-            if (sxPoleSpacePlacard && canvas.dataset.bound) return;
-            canvas.dataset.bound = "1";
-            sxPoleSpacePlacard = sxCreatePoleSpaceSwitchbox(canvas, {
-                get: dir => sxPoleSpacePlacardState(dir),
-                onChange: (dir, v) => sxPoleSpacePlacardWrite(dir, v),
-                onRelease: () => sxPoleSpacePlacardRelease(),
-                readout: {
-                    advVal: e.byId("markPoleSpaceAdvVal"),
-                    recVal: e.byId("markPoleSpaceRecVal"),
-                    role: e.byId("markPoleSpaceRole"),
-                    advName: e.byId("markPoleSpaceAdvName"),
-                    recName: e.byId("markPoleSpaceRecName")
-                }
-            });
-        }
-        function sxSyncPoleSpacePlacard(shape) {
-            sxBindPoleSpacePlacard();
-            var stage = e.byId("markPoleSpaceStage");
-            if (stage) stage.hidden = !1;
-            var host = e.byId("markCrossSliderHost");
-            if (host) host.hidden = !0;
-            var title = e.byId("markSwitchboxTitle");
-            if (title) title.textContent = "Switchbox";
-            if (!sxPoleSpacePlacard) return;
-            var cfg = sxCrossSliderConfigFor(Qr, shape);
-            sxPoleSpacePlacardKeys = cfg.keys;
-            sxPoleSpacePlacard.setContext({
-                labels: [cfg.leftLabel, cfg.rightLabel],
-                flankNames: [cfg.firstLabel, cfg.secondLabel]
-            });
-            sxPoleSpacePlacard.render();
-        }
-        /* Placement intensities for the slider family + switchbox (2026-11-23):
-           the canvas widgets carry disc/ring intensity sliders; the linear
-           family, the line, and the switchbox stored the same per-placement
-           intensity with no slider to write it. These two boxes mirror the
-           canvas pattern -- disc thumb writes advocacy intensity, ring thumb
-           writes receptivity intensity, poles untouched. */
-        function sxWritePlacementIntensity(mode, v) {
-            if (!Qr) return;
-            try {
-                const o = sxRatingsForProfile(sxActiveProfileId());
-                const raw = (o && o[Qr] && typeof o[Qr] === "object") ? o[Qr] : {};
-                const placement = (raw[mode] && typeof raw[mode] === "object") ? raw[mode] : {};
-                const values = {};
-                Object.keys(placement).forEach(k => { if (k !== "intensity") values[k] = placement[k]; });
-                if (typeof sxWritePlacement === "function") sxWritePlacement(Qr, mode, Object.assign(values, { intensity: v }), sxActiveProfileId());
-                else if (typeof sxPersistIntensity === "function") sxPersistIntensity(Qr, v, sxActiveProfileId());
-            } catch (err) { __sxErrLog("03e1-mark-dialog:92", err); }
-        }
-        function sxSyncLinearIntensities(id, rec, shape) {
-            const linBox = e.byId("markLinearIntensityBox"), swBox = e.byId("markSwitchboxIntensityBox");
-            if (!linBox && !swBox) return;
-            // Cross slider carries appetite per flank via puck vertical travel;
-            // keep both vertical intensity boxes hidden whenever it is active.
-            const switchboxWrap = e.byId("markSwitchboxWrap");
-            const crossActive = Boolean(switchboxWrap && !switchboxWrap.hidden && e.byId("markCrossSliderHost"));
-            if (crossActive) {
-                if (linBox) linBox.hidden = true;
-                if (swBox) swBox.hidden = true;
-                return;
-            }
-            const w = (shape && shape.widget) || "";
-            const inLinear = w === "linear-sliders" || w === "trilinear-sliders" || w === "quad-sliders" || w === "monopole-slider" || w === "trilinear-line" || Boolean(shape && shape.single);
-            const inSwitch = w === "xy-switchbox";
-            let dual = false;
-            try { dual = typeof sxDualPlacements === "function" && sxDualPlacements(id); } catch (err) { dual = false; }
-            // Flat-line records (scalar "line", no placements) keep today's
-            // behavior; the box serves dual-placement records only.
-
-            if (linBox) linBox.hidden = !(inLinear && dual);
-            if (swBox) swBox.hidden = !(inSwitch && dual);
-            if ((!inLinear && !inSwitch) || !dual) return;
-            const seed = (p) => {
-                if (!p) return 0;
-                if (Number.isFinite(Number(p.intensity))) return Math.round(Number(p.intensity));
-                let best = 0;
-                Object.keys(p).forEach(k => {
-                    if (k === "intensity" || k === "known") return;
-                    const v = Number(p[k]);
-                    if (Number.isFinite(v) && Math.abs(v) > Math.abs(best)) best = v;
-                });
-                return Math.round(best);
-            };
-            const bind = (input, out, mode, p) => {
-                if (!input) return;
-                const val = seed(p);
-                if (typeof sxWidenIntensitySlider === "function") { try { sxWidenIntensitySlider(input, val); } catch (err) { __sxErrLog("03e1-mark-dialog:131", err); } }
-                const lo = Number(input.min || -100), hi = Number(input.max || 100);
-                input.value = String(Math.max(lo, Math.min(hi, val)));
-                if (out) out.textContent = String(val);
-                if (!input.dataset.sxBound) {
-                    input.dataset.sxBound = "1";
-                    input.addEventListener("input", () => {
-                        const v = Math.max(-400, Math.min(400, Math.round(Number(input.value) || 0)));
-                        if (out) out.textContent = String(v);
-                        sxWritePlacementIntensity(mode, v);
-                    });
-                }
-            };
-            const base = inLinear ? "markLinear" : "markSwitchbox";
-            bind(e.byId(base + "Intensity"), e.byId(base + "IntensityOut"), "advocacy", rec && rec.advocacy);
-            bind(e.byId(base + "RecIntensity"), e.byId(base + "RecIntensityOut"), "receptivity", rec && rec.receptivity);
-        }
-        function sxBindMarkRatings() {
-            sxBindTriangleWidget();
-            sxBindTetradWidget();
-            sxBindCompassWidget();
-            sxBindPentadWidget();
-            sxBindHexadWidget();
-            sxBindHeptadWidget();
-            sxBindOctadWidget();
-            sxBindCrossSliderPlacard();
-            sxBindPoleSpacePlacard();
-            const give = e.byId("markGive"), recv = e.byId("markReceive"), giveOut = e.byId("markGiveOut"), recvOut = e.byId("markReceiveOut");
-            if (!give || give.dataset.bound) return;
-            give.dataset.bound = "1";
-            const show = (input, out, known) => { out && (out.textContent = known ? String(Math.round(Number(input.value))) : "Unrated"); };
-            const getKey = (idx, fallback) => {
-                if (!Qr) return fallback;
-                const shape = sxWidgetConfig(Qr);
-                return (shape.keys && shape.keys[idx]) || fallback;
-            };
-            give.addEventListener("input", () => show(give, giveOut, !0));
-            give.addEventListener("change", () => {
-                if (Qr) {
-                    if (sxIsTrilinearDual(Qr)) sxCommitLinePlacement(Qr, "advocacy", Number(give.value), sxActiveProfileId(), !0);
-                    else sxStoreFlankRating(Qr, getKey(0, "give"), Number(give.value), !0);
-                    sxSyncMarkRatings(Qr);
-                }
-            });
-            e.byId("markGiveClear") && e.byId("markGiveClear").addEventListener("click", () => {
-                if (Qr) {
-                    if (sxIsTrilinearDual(Qr)) sxCommitLinePlacement(Qr, "advocacy", NaN, sxActiveProfileId(), !0);
-                    else sxClearTopicRating(Qr, getKey(0, "give"), !0);
-                    sxSyncMarkRatings(Qr);
-                }
-            });
-            if (recv) {
-                recv.addEventListener("input", () => show(recv, recvOut, !0));
-                recv.addEventListener("change", () => {
-                    if (Qr) {
-                        if (sxIsTrilinearDual(Qr)) sxCommitLinePlacement(Qr, "receptivity", Number(recv.value), sxActiveProfileId(), !0);
-                        else sxStoreFlankRating(Qr, getKey(1, "receive"), Number(recv.value), !0);
-                        sxSyncMarkRatings(Qr);
-                    }
-                });
-                e.byId("markReceiveClear") && e.byId("markReceiveClear").addEventListener("click", () => {
-                    if (Qr) {
-                        if (sxIsTrilinearDual(Qr)) sxCommitLinePlacement(Qr, "receptivity", NaN, sxActiveProfileId(), !0);
-                        else sxClearTopicRating(Qr, getKey(1, "receive"), !0);
-                        sxSyncMarkRatings(Qr);
-                    }
-                });
-            }
-            [3, 4, 5, 6, 7, 8].forEach(idx => {
-                const input = e.byId("markRole" + idx);
-                const out = e.byId("markRole" + idx + "Out");
-                const clear = e.byId("markRole" + idx + "Clear");
-                if (!input) return;
-                const fallback = "role" + idx;
-                input.addEventListener("input", () => show(input, out, !0));
-                input.addEventListener("change", () => {
-                    if (!Qr) return;
-                    sxStoreFlankRating(Qr, getKey(idx - 1, fallback), Number(input.value), !0);
-                    sxSyncMarkRatings(Qr);
-                });
-                clear && clear.addEventListener("click", () => {
-                    if (!Qr) return;
-                    sxClearTopicRating(Qr, getKey(idx - 1, fallback), !0);
-                    sxSyncMarkRatings(Qr);
-                });
-            });
-        }
+        /* Placard rating form: canonical widget host mounts on every
+           sync (03e1a); no app-side renderer binds here any more. */
+        function sxBindMarkRatings() {}
         function sxOpenMarkPlacard(e, t, i, a = {}) {
             if (Rt || !sxNodeRegistry[e]) return;
             Qr && Qr !== e && sxSavePlacardNote();
@@ -327,8 +16,8 @@
                 }
                 const n = "Subcategory" === e.kind, i = n ? sxHubIcon(e.label, e.branch) : sxTopicIcon(e.label, e.branch);
                 return `<span>${t}${sxEscapeHtmlText(e.label)}</span><svg class="mark-title-icon topic-icon${n ? " subcategory-icon" : sxTitleDisc ? "" : "noCode" === i.hankyKey ? " no-hanky-code-icon" : ""}" viewBox="0 0 48 48" aria-hidden="true" style="--icon-family:${sxTitleDisc ? sxTitleDisc.ring : i.color};color:${sxTitleDisc ? sxTitleDisc.ring : i.color}"><circle class="icon-ring-outline icon-ring-outline-outer" cx="24" cy="24" r="23.5"/>${sxTitleDisc ? sxTitleDiscSvg(sxTitleDisc) : '<circle class="icon-disc" cx="24" cy="24" r="22"/>'}<circle class="icon-ring-outline icon-ring-outline-inner" cx="24" cy="24" r="20.5"/><svg viewBox="${i.viewBox || "0 0 24 24"}" width="29.76" height="29.76" x="9.12" y="9.12" overflow="visible">${i.glyph}${i.accent}</svg></svg><sup class="mark-menu-title-note">(${sxEscapeHtmlText(sxLabelFromKey(i.key))})</sup>`;
-            }(r)), Tr.textContent = sxPlacardAboutText(r);
-            const l = sxChildPrevalenceStats(r), c = l ? null : sxTopPrevalenceRow(r.label), d = l ? null : sxPeakPopularity(r.label);
+            }(r)), Tr.textContent = sxPlacardAboutText(r), "function" == typeof window.SX.sxColorPoleMentionsIn && window.SX.sxColorPoleMentionsIn(Tr, e);
+            const l = sxChildPrevalenceStats(r), c = l ? null : sxTopPrevalenceRow(r.label), d = l ? null : ("sexcapades" === (window.SX && window.SX.SX_ACTIVE_SKIN)) ? sxPeakPopularity(r.label) : null;
             if (Fr.hidden = !l && !c && !Number.isFinite(d), l) {
                 const e = "category" === l.kind ? "Topics in this category" : "Child topics";
                 Nr.textContent = `${e} range from ${sxNumberAsText(l.min)}% to ${sxNumberAsText(l.max)}% common; average ${sxNumberAsText(l.average)}% across ${l.count} with study data.`, 
@@ -364,16 +53,16 @@
                         n(Rr, s);
                     } else n(Rr, '<p style="font-size:12px;opacity:0.7;margin:6px 0;">' + e.count + " of " + e.min_required + " ratings submitted for histograms</p>" + t);
                 }
-            }).catch(function (e) { __sxErrLog("histogram-submit", e); }));
+            }).catch(function (e) { window.SX.sxErrLog("histogram-submit", e); }));
             const p = Ir[r.label];
             Br.hidden = !p, p ? Br.href = p : Br.removeAttribute("href"), sxHideCommunityPopover(), function(e) {
                 /* Skin communities (vanilla): the topic's own communities
                    from its skin file, grouped by network. A vanilla topic
                    with none hides the whole community block. A topic with
                    no skin entry (Sexcapades) keeps the hardcoded maps. */
-                const skinComms = typeof window !== "undefined" && window.__SX_COMMUNITIES_FOR_TOPIC
-                    ? window.__SX_COMMUNITIES_FOR_TOPIC(r.id) : null;
-                const isVanilla = typeof window !== "undefined" && window.__SX_SKIN_PREFIX && "sex" !== window.__SX_SKIN_PREFIX;
+                const skinComms = typeof window !== "undefined" && window.SX.SX_COMMUNITIES_FOR_TOPIC
+                    ? window.SX.SX_COMMUNITIES_FOR_TOPIC(r.id) : null;
+                const isVanilla = typeof window !== "undefined" && window.SX.SX_SKIN_PREFIX && "sex" !== window.SX.SX_SKIN_PREFIX;
                 let t = !1;
                 if (skinComms && skinComms.length) {
                     const byNet = {}, order = [];
@@ -383,19 +72,37 @@
                         if (!byNet[k]) { byNet[k] = []; order.push(k); }
                         byNet[k].push(c);
                     });
+                    // W1A-4 (Jason's ruling, 2026-12-09): FetLife presence
+                    // is Sex-only. On a vanilla (non-Sex) skin, drop any
+                    // FetLife network from the community triggers even if
+                    // the skin's data ever lists one, so no "Discuss on
+                    // FetLife" link can render off the Sex skin.
+                    const gatedOrder = isVanilla ? order.filter(k => "fetlife" !== k) : order;
                     const displayName = { reddit: "Reddit", stackexchange: "Stack Exchange", discord: "Discord", fetlife: "FetLife" };
                     const triggers = [ jr, qr, Hr ];
                     triggers.forEach(a => { a.hidden = !0; });
-                    order.slice(0, 3).forEach((k, idx) => {
+                    gatedOrder.slice(0, 3).forEach((k, idx) => {
                         const a = triggers[idx];
                         a.style.removeProperty("display"), a.hidden = !1, a.dataset.network = k,
                         a.dataset.topic = e, a.dataset.skinTopicId = r.id,
                         a.textContent = "guide" === k ? "Read the guide" : "Discuss on " + (displayName[k] || k),
                         a.setAttribute("aria-expanded", "false"), t = !0;
                     });
+                    // Clear any stale FetLife text on the unused trigger
+                    // slots (e.g. left over from a Sex placard before a
+                    // skin switch), so the DOM carries no FetLife link
+                    // on a non-Sex skin.
+                    if (isVanilla) triggers.forEach(a => { if (a.hidden) a.textContent = ""; });
                     Wr.hidden = !0, Wr.textContent = "";
                 } else if (isVanilla) {
                     [ jr, qr, Hr ].forEach(a => { a.hidden = !0; });
+                    // W1A-4 (Jason's ruling, 2026-12-09): FetLife presence
+                    // is Sex-only. Clear the FetLife trigger's text when
+                    // hiding it on a vanilla skin — the trigger element
+                    // is reused across skins, and its "Discuss on
+                    // FetLife" text from a Sex placard would otherwise
+                    // linger in the DOM after a skin switch.
+                    jr.textContent = "";
                     Wr.hidden = !0, Wr.textContent = "";
                 } else {
                     [ {
@@ -420,8 +127,8 @@
                    lists the networks the topic's communities came from
                    (each skin shows its own source labels). Sexcapades
                    keeps the survey/checklist sources. */
-                const skinComms = typeof window !== "undefined" && window.__SX_COMMUNITIES_FOR_TOPIC
-                    ? window.__SX_COMMUNITIES_FOR_TOPIC(r.id) : null;
+                const skinComms = typeof window !== "undefined" && window.SX.SX_COMMUNITIES_FOR_TOPIC
+                    ? window.SX.SX_COMMUNITIES_FOR_TOPIC(r.id) : null;
                 if (skinComms && skinComms.length) {
                     const netHome = { reddit: "https://www.reddit.com/", stackexchange: "https://stackexchange.com/", discord: "https://discord.com/" };
                     const seen = {}, order = [];
@@ -439,11 +146,17 @@
             }()), Vr.hidden = !zr.innerHTML;            const h = tt[sxActiveProfileId()]?.[e] || [], aftercareNote = "Connection & aftercare" === r.branch;
             Zr.maxLength = aftercareNote ? 1600 : 800, Zr.placeholder = aftercareNote ? "Describe your aftercare needs: touch or space, reassurance, water or food, cleanup, medication or accessibility needs, check-in timing, and anything to avoid…" : "Add a note for this topic…", __sxClosestAction(Zr, "markNoteField")?.classList.toggle("is-aftercare-note", aftercareNote);
             Zr.value = h.join(" ");
-            // Gap 2 (2026-11-30): per-note share toggle. An existing note
-            // shows its flag; a new note defaults to shared (checked).
-            // A pre-split note (no flag) shows unchecked (private).
+            // Gap 2 (2026-11-30): per-note share toggle. Sharing is
+            // per string (privacy fix 2026-12-11); this editor joins
+            // the topic's strings into one, so the toggle shows
+            // checked only when EVERY string is shared (a mixed topic
+            // reads unchecked — fail closed) and toggling it is an
+            // explicit whole-topic choice. Snapshot the open state so
+            // closing without touching anything is a no-op and never
+            // collapses a mixed topic's per-string statuses.
             const _noteShared = document.getElementById("markNoteShared");
             if (_noteShared) _noteShared.checked = h.length ? sxIsNoteShared(sxActiveProfileId(), e) : false;
+            Zr.dataset.sxNoteSnapshot = JSON.stringify({ profileId: sxActiveProfileId(), topicId: e, text: Zr.value.trim(), shared: _noteShared ? _noteShared.checked : false });
             Yr.hidden = !0;
             n(Xr, "");
             Pr.querySelectorAll("[data-mark]").forEach(e => e.setAttribute("aria-checked", String(e.dataset.mark === (s || "neutral"))));
@@ -486,6 +199,16 @@
             })();
             Pr.hidden = !1;
             sxSyncMarkRatings(e);
+            // W1A-4 (Jason's ruling, 2026-12-09): FetLife presence is
+            // Sex-only. This runs last on every placard open, after the
+            // community triggers above, so no "Discuss on FetLife" link
+            // or FetLife fallback text can survive onto a non-Sex skin
+            // — even if the skin's data or a stale static default left
+            // one behind. On Sexcapades this is a no-op.
+            if (typeof window !== "undefined" && window.SX && window.SX.SX_SKIN_PREFIX && "sex" !== window.SX.SX_SKIN_PREFIX) {
+                if (typeof jr !== "undefined" && jr) { jr.hidden = !0; jr.textContent = ""; }
+                if (typeof Wr !== "undefined" && Wr) { Wr.hidden = !0; Wr.textContent = ""; }
+            }
             if (innerWidth <= 620) Pr.style.removeProperty("left"), Pr.style.removeProperty("top"); else {
                 const e = Pr.getBoundingClientRect(), n = 12;
                 Pr.style.left = Math.max(8, Math.min(innerWidth - e.width - 8, t - e.width / 2)) + "px", 
@@ -537,6 +260,8 @@
             if ("manual" === i) return sxClearFlankSource(e, t, n);
             Ze[e] || (Ze[e] = {}), Ze[e][t] || (Ze[e][t] = {}), Ze[e][t][n] = i;
         }
+        window.SX = window.SX || {};
+        window.SX.sxSetFlankSource = sxSetFlankSource;
         function sxClearFlankSource(e, t, n) {
             const i = Ze[e]?.[t];
             i && (delete i[n], Object.keys(i).length || delete Ze[e][t]);
@@ -611,7 +336,7 @@
             // so the object and the flat field stay equal. Receptivity
             // is never written from this path.
             if (typeof sxWritePlacement === "function" && typeof sxDualPlacements === "function" && sxDualPlacements(e) && "intensity" !== t && !/Intensity$/.test(String(t))) {
-                const classic = !window.__SX_ACTIVE_SKIN || "sexcapades" === window.__SX_ACTIVE_SKIN;
+                const classic = !window.SX.SX_ACTIVE_SKIN || "sexcapades" === window.SX.SX_ACTIVE_SKIN;
                 const sideKey = classic ? "give" : "advocacy";
                 const prev = c[sideKey] && "object" == typeof c[sideKey] ? c[sideKey] : {};
                 const shape = sxWidgetConfig(e, r);
@@ -815,9 +540,9 @@
             sxCloseMarkPlacard(), sxOpenLocalCommunities());
         }), window.addEventListener("resize", () => {
             no && Ur && !Ur.hidden && sxPlaceCommunityPopover(no);
-        }), e.byId("closeMarkMenu") && e.byId("closeMarkMenu").addEventListener("click", sxCloseMarkPlacard), window.__sxOnPtr( e => {
+        }), e.byId("closeMarkMenu") && e.byId("closeMarkMenu").addEventListener("click", sxCloseMarkPlacard), window.SX.sxOnPtr( e => {
             (!Pr || Pr.hidden) || (!zr || zr.hidden) || __sxClosestAction(e.target, "markMeta") || sxHideMarkSources(), (!Ur || Ur.hidden) || Ur.contains(e.target) || e.target === no || sxHideCommunityPopover(),
             (!Pr || Pr.hidden) || Pr.contains(e.target) || sxCloseMarkPlacard();
-        }, !0), window.__sxOnKey( e => {
+        }, !0), window.SX.sxOnKey( e => {
             "Escape" === e.key && ((!Ur || Ur.hidden) ? sxCloseMarkPlacard() : sxHideCommunityPopover());
         });

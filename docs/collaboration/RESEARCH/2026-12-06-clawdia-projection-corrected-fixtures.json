@@ -1,0 +1,220 @@
+{
+  "all_zero": {
+    "catalog_revision": "fixture-catalog-rev-1",
+    "evidence_status": "sufficient-by-ramp",
+    "k_net": null,
+    "ramp": 1.0,
+    "reason": "zero-energy-both",
+    "score": null,
+    "shared": 8,
+    "sparse": false,
+    "status": "unavailable",
+    "user_pair_rated": 8,
+    "weight_mode_effective": "share-fallback-zero-dispersion"
+  },
+  "calibration": {
+    "h1_gains_provisional": [
+      0.55,
+      0.7
+    ],
+    "n_min_unc": 8,
+    "open_items": "OI-1..10 closed (Rev 4.2); calibration residue only",
+    "rho_T2": 0.75,
+    "rho_T3": 0.25,
+    "tau": 0.1,
+    "tier1_transition": "Option B",
+    "transition_lambda": {
+      "115": 0.5,
+      "200": 1.0,
+      "30": 0.0
+    }
+  },
+  "divergence_max_vs_mean": {
+    "distinctive_drivers": [],
+    "divergence_label": "top opposition by per-topic maximum (mean opposition is the kernel term, reported separately)",
+    "divergences": [
+      {
+        "s_minus_max": 1.0,
+        "s_minus_mean": 0.5,
+        "topic": "t0"
+      }
+    ],
+    "driver_label": "pool-relative distinctive drivers (excess over pool mean; not absolute closeness)",
+    "driver_threshold": {
+      "excess_must_be_positive": true,
+      "s_dot_min": 0.1
+    }
+  },
+  "drivers_negative_excess": {
+    "distinctive_drivers": [],
+    "divergence_label": "top opposition by per-topic maximum (mean opposition is the kernel term, reported separately)",
+    "divergences": [],
+    "driver_label": "pool-relative distinctive drivers (excess over pool mean; not absolute closeness)",
+    "driver_threshold": {
+      "excess_must_be_positive": true,
+      "s_dot_min": 0.1
+    }
+  },
+  "empty_overlap": {
+    "catalog_revision": "fixture-catalog-rev-1",
+    "evidence_status": "insufficient-evidence",
+    "k_net": null,
+    "ramp": 0.0,
+    "reason": "empty-overlap",
+    "score": null,
+    "shared": 0,
+    "sparse": true,
+    "status": "unavailable",
+    "user_pair_rated": 8,
+    "weight_mode_effective": null
+  },
+  "explicit_zero_known": {
+    "catalog_revision": "fixture-catalog-rev-1",
+    "evidence_status": "sufficient-by-ramp",
+    "k_net": 0.935414346693,
+    "ramp": 1.0,
+    "reason": null,
+    "score": 93.541434669349,
+    "shared": 8,
+    "sparse": false,
+    "status": "available",
+    "user_pair_rated": 8,
+    "weight_mode_effective": "dispersion"
+  },
+  "full_opposition": {
+    "catalog_revision": "fixture-catalog-rev-1",
+    "evidence_status": "sufficient-by-ramp",
+    "k_net": -1.0,
+    "ramp": 1.0,
+    "reason": null,
+    "score": -100.0,
+    "shared": 8,
+    "sparse": false,
+    "status": "available",
+    "user_pair_rated": 8,
+    "weight_mode_effective": "dispersion"
+  },
+  "missing_component": {
+    "catalog_revision": "fixture-catalog-rev-1",
+    "evidence_status": "sufficient-by-ramp",
+    "k_net": 1.0,
+    "ramp": 1.0,
+    "reason": null,
+    "score": 100.0,
+    "shared": 1,
+    "sparse": true,
+    "status": "available",
+    "user_pair_rated": 1,
+    "weight_mode_effective": "dispersion"
+  },
+  "one_sided_zero": {
+    "catalog_revision": "fixture-catalog-rev-1",
+    "evidence_status": "sufficient-by-ramp",
+    "k_net": null,
+    "ramp": 1.0,
+    "reason": "zero-energy-one-sided",
+    "score": null,
+    "shared": 8,
+    "sparse": false,
+    "status": "unavailable",
+    "user_pair_rated": 8,
+    "weight_mode_effective": "share-fallback-zero-dispersion"
+  },
+  "scope_exclusion": {
+    "catalog_revision": "fixture-catalog-rev-1",
+    "evidence_status": "sufficient-by-ramp",
+    "k_net": 1.0,
+    "ramp": 1.0,
+    "reason": null,
+    "score": 100.0,
+    "shared": 1,
+    "sparse": true,
+    "status": "available",
+    "user_pair_rated": 1,
+    "weight_mode_effective": "dispersion"
+  },
+  "sparse_opposition": {
+    "catalog_revision": "fixture-catalog-rev-1",
+    "evidence_status": "insufficient-evidence",
+    "k_net": -1.0,
+    "ramp": 0.125,
+    "reason": null,
+    "score": -12.5,
+    "shared": 1,
+    "sparse": true,
+    "status": "available",
+    "user_pair_rated": 8,
+    "weight_mode_effective": "dispersion"
+  },
+  "sparse_ordering": {
+    "ranked": [
+      {
+        "evidence_status": "insufficient-evidence",
+        "name": "sparse-opposition",
+        "ramp": 0.125,
+        "score": -12.5,
+        "shared": 1
+      },
+      {
+        "evidence_status": "sufficient-by-ramp",
+        "name": "full-opposition",
+        "ramp": 1.0,
+        "score": -100.0,
+        "shared": 8
+      }
+    ],
+    "tie_groups": [],
+    "unavailable": []
+  },
+  "subset_tie": {
+    "ranked": [
+      {
+        "evidence_status": "sufficient-by-ramp",
+        "name": "exact-subset",
+        "ramp": 1.0,
+        "score": 100.0,
+        "shared": 8
+      },
+      {
+        "evidence_status": "sufficient-by-ramp",
+        "name": "full-self",
+        "ramp": 1.0,
+        "score": 100.0,
+        "shared": 16
+      }
+    ],
+    "tie_groups": [
+      [
+        "exact-subset",
+        "full-self"
+      ]
+    ],
+    "unavailable": []
+  },
+  "zero_dispersion_fallback": {
+    "catalog_revision": "fixture-catalog-rev-1",
+    "evidence_status": "sufficient-by-ramp",
+    "k_net": 1.0,
+    "ramp": 1.0,
+    "reason": null,
+    "score": 100.0,
+    "shared": 8,
+    "sparse": false,
+    "status": "available",
+    "user_pair_rated": 8,
+    "weight_mode_effective": "share-fallback-zero-dispersion"
+  },
+  "zero_dispersion_fallback_still_zero": {
+    "catalog_revision": "fixture-catalog-rev-1",
+    "evidence_status": "sufficient-by-ramp",
+    "k_net": null,
+    "ramp": 1.0,
+    "reason": "zero-energy-one-sided",
+    "score": null,
+    "shared": 8,
+    "sparse": false,
+    "status": "unavailable",
+    "user_pair_rated": 8,
+    "weight_mode_effective": "share-fallback-zero-dispersion"
+  }
+}

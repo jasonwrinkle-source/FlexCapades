@@ -1,7 +1,7 @@
 {
   "name": "Flexcapades",
   "short_name": "Flexcapades",
-  "description": "One engine. Every hypermap. Map what matters, compare with a partner, and discover where you overlap.",
+  "description": "An adaptive AI prompt generator that facilitates better conversations — a room where a conversation can see itself.",
   "display": "standalone",
   "orientation": "any",
   "background_color": "#0b1014",
@@ -40,9 +40,37 @@
           ".hypermap",
           ".CapadesIO",
           ".roster"
+        ],
+        "application/vnd.capades.profile": [
+          ".CapadesIO",
+          ".hypermap",
+          ".roster"
         ]
       },
       "launch_type": "single-client"
     }
-  ]
+  ],
+  "share_target": {
+    "action": "/share-target/",
+    "method": "POST",
+    "enctype": "multipart/form-data",
+    "params": {
+      "title": "title",
+      "text": "text",
+      "url": "url",
+      "files": [
+        {
+          "name": "files",
+          "accept": [
+            ".CapadesIO",
+            ".hypermap",
+            ".roster",
+            ".json",
+            "application/json",
+            "application/octet-stream"
+          ]
+        }
+      ]
+    }
+  }
 }

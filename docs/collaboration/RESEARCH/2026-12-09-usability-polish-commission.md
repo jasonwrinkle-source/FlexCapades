@@ -1,0 +1,15 @@
+# FlexCapades usability and interface polish commission — owner authorized 2026-12-09
+
+Purpose: validate and improve the first-use experience, not expand features. Prioritize shared UI, with Quest and Sexcapades as representative experiences. Target (hypotheses, not measured results): newcomer understands value within 30 seconds; meaningful first discovery within five minutes; advanced capabilities remain available through progressive disclosure.
+
+## YoBiche — independent usability audit
+Inspect actual current desktop and mobile flows, including anonymous first visit, choosing a skin, rating a small meaningful subset, comparison, and entering an encounter. Record exact build/commit, viewport, steps, screenshots where possible, friction, accessibility, confusing language, dead ends, time/click counts, and severity. Separate observed defects from hypotheses. Establish baseline and independently retest Clawdia's changes. Propose a lightweight real-user test with consent and no collection of intimate ratings. Do not claim simulated tests establish demand.
+
+## Gemineigh — alternative interface concepts
+Independently inspect current UI before seeing YoBiche's recommendations. Produce 2–3 concrete low-fidelity alternatives for onboarding, navigation, rating and first reward, mobile-first with desktop adaptation. Include tradeoffs, existing capabilities retained, and implementation cost. Favor progressive disclosure, coherent typography, spacing, hierarchy, touch targets and clear next action. No mandatory extra consent clicks or new rating requirements; preserve Veil and existing privacy rules. Coordinate with YoBiche after independent drafts are frozen. Do not implement competing production UI.
+
+## Clawdia — implementation owner
+Inventory shared UI and existing components, establish baseline and identify safe, reversible improvements. Coordinate with YoBiche and Gemineigh; implement uncontroversial accessibility, consistency and defect fixes on an isolated branch, then implement agreed concepts in small batches. Preserve rating semantics, import/export, privacy, comparison, existing deep links, skin identity and advanced functionality. Avoid wholesale redesign or per-skin forks. Provide before/after screenshots, tests and exact heads. Route consequential design choices to Jason as a compact set of alternatives rather than asking him to supervise cosmetic details. No blanket merge or deploy; independent verification and owner release approval required.
+
+## Coordination and acceptance
+Parallel independent discovery first, then reconcile into one prioritized backlog (impact, effort, evidence, owner). Clawdia owns implementation; YoBiche owns independent verification; Gemineigh owns concepts. Keep existing assignments intact and flag capacity conflicts. Test keyboard, focus, contrast, responsive layouts, touch, error/empty/loading states and first-use path. Measure actual task completion and time to first reward; targets are not release claims. No new features unless essential to resolving a demonstrated usability blocker. Return concise actionable findings and decisions, not walls of prose.

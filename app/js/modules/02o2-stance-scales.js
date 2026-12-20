@@ -54,6 +54,15 @@
             }
             sxSel(id), sxProfileColor(id), sxRenderProfileTabs();
         }
+        // Paste-back profile creation (2026-12-13): a profile created
+        // for a receipt joins the selection/scoring order like any
+        // loaded profile, without popping the comparison overlay.
+        // Display (tab) order is separate and untouched here.
+        window.SX.sxJoinSelection = function (id) {
+            if (!id || !vt[id]) return false;
+            sxSel(id), sxSel(null, "dismiss"), sxProfileColor(id), sxRenderProfileTabs();
+            return true;
+        };
         // Load landing (load-target stage, 2026-10-27): a load ends
         // on the loaded profile's own tab - ACTIVATED and SELECTED -
         // and never opens the comparison overlay or a group map.
@@ -89,7 +98,7 @@
             location.reload();
         }), Gi.addEventListener("cancel", e => {
             e.preventDefault(), sxCloseModalDialog(Gi);
-        }), window.__sxOnKey( e => {
+        }), window.SX.sxOnKey( e => {
             sxDirtyProfileId() && !Gi.open && ("F5" === e.key || (e.ctrlKey || e.metaKey) && "r" === e.key.toLowerCase()) && (e.preventDefault(),
             e.stopImmediatePropagation(), sxPromptUnsavedReload());
         }, !0), document.addEventListener("touchstart", e => {
@@ -300,14 +309,22 @@
                 ? s.poleKeys
                 : Object.keys(obj).filter(k => "intensity" !== k && "line" !== k && "known" !== k && Number.isFinite(Number(obj[k])));
             if (pk.length < 3) return null;
-            const midIdx = "xpo0029" === topicId || "xex0009" === topicId || "xex0025" === topicId ? 2 : 1;
+            const midIdx = "xpo0029" === topicId || "xex0009" === topicId ? 2 : 1;
             const aL = Number(obj[pk[0]]), aM = Number(obj[pk[midIdx]]), aR = Number(obj[pk[1 === midIdx ? 2 : 1]]);
             if (!Number.isFinite(aL) || !Number.isFinite(aM) || !Number.isFinite(aR)) return null;
             const mag = (100 - clamp100(aM)) / 2;
             return Math.round(clamp100((aL > aR ? -1 : aR > aL ? 1 : 0) * mag));
         }
         function sxDecodeTopicStance(e, t) {
-            const n = (t === Et ? At : vt[t] || {})[e];
+            // Map Talk adapter (Gap 1, 2026-12-07): when the id is one
+            // of the map talk's archetype voices, the rating object
+            // comes from the map-talk reference registry (the
+            // archetype's recorded ratings from the skin's samples),
+            // not from the profile registry vt. The registry is empty
+            // outside a map talk, so this is a no-op there; a personal
+            // profile id never matches a registry id.
+            const ref = window.SX && window.SX.sxMapTalkReference;
+            const n = ref && ref.ratings && ref.ratings[t] ? ref.ratings[t][e] : (t === Et ? At : vt[t] || {})[e];
             const shape = typeof sxWidgetConfig === "function" ? sxWidgetConfig(e, t) : null;
             const isSingle = Boolean(shape && shape.single);
             const keys = (shape && Array.isArray(shape.keys) && shape.keys.length) ? shape.keys : [ "give", "receive" ];
@@ -514,7 +531,7 @@
                             res.advocacyKnown = !0;
                             res.receptivity = null;
                             res.receptivityKnown = !1;
-                            if (!window.__SX_ACTIVE_SKIN || window.__SX_ACTIVE_SKIN === "sexcapades") {
+                            if (!window.SX.SX_ACTIVE_SKIN || window.SX.SX_ACTIVE_SKIN === "sexcapades") {
                                 res.givePlacement = Object.assign({}, n);
                                 res.givePlacementKnown = !0;
                                 const gi = sxPlacementIntensity(res.givePlacement);

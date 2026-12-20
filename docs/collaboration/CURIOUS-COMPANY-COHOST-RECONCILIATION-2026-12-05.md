@@ -1,4 +1,7 @@
 # Curious Company — co-host review reconciliation
+
+> **Review history.** See [decisions 17–21 in the show bible](../curious-company-show-bible.md) for Jason’s subsequent responses, including cadence and stop signals. Shel’s confirmation remains pending.
+
 2026-12-05. Working reconciliation, not mutual approval.
 
 Compared CAL-2026-12-05-SHOW-BIBLE-REVIEW (which references the older Indaba Now document) with docs/curious-company-show-bible.md, all sixteen decisions, and the approved Quest creative direction.

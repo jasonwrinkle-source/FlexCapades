@@ -1,7 +1,7 @@
 var TAXONOMY_CATEGORIES = [];
     !function() {
         "use strict";
-        const {DOM: e, TimerManager: t, setHTML: n} = window.SexcapadesRuntime, i = [ "Hard Limit (×): HARD EXCLUDE the topic. Never mention it—not as action, dialogue, a tease, suggestion, fantasy, setup, backstory, or background detail.", "Not Interested (⊘): HARD EXCLUDE the topic exactly like a Hard Limit. Never mention it—not as action, dialogue, a tease, suggestion, fantasy, setup, backstory, or background detail.", "Favorite (★): PRIORITIZE the topic prominently over unmarked topics while obeying ratings, give/receive roles, shared-ground limits, and consent." ], a = [ "Fantasy-only (☁): INCLUDE only as a clearly imagined fantasy, dream, or internal thought; make clear it is imagined, not real-world play or willingness.", "Already Tried (✓): REFERENCE as past experience (for example, “they’d done this before”) without inventing details or assuming current consent." ], r = [ "Fantasy-only (☁): EXCLUDE entirely from practical play guides; never schedule, suggest, tease, or describe it as real-world play.", "Already Tried (✓): REFERENCE as past experience (for example, “Since you’ve tried X, you might…”) while confirming current consent and avoiding invented details." ], o = new Set;
+        const {DOM: e, TimerManager: t, setHTML: n} = window.SexcapadesRuntime, i = [ "Hard Limit (×): HARD EXCLUDE the topic. Never mention it—not as action, dialogue, a tease, suggestion, fantasy, setup, backstory, or background detail.", "Not Interested (⊘): HARD EXCLUDE the topic exactly like a Hard Limit. Never mention it—not as action, dialogue, a tease, suggestion, fantasy, setup, backstory, or background detail.", "Favorite (★): PRIORITIZE the topic prominently over unmarked topics while obeying ratings, give/receive roles, shared-ground limits, and consent." ], a = [ "Fantasy-only (☁): INCLUDE only as a clearly imagined fantasy, dream, or internal thought; make clear it is imagined, not real-world play or willingness.", "Already Tried (✓): REFERENCE as past experience (for example, “they’d done this before”) without inventing details or assuming current consent." ], r = [ "Fantasy-only (☁): EXCLUDE entirely from practical scene guides; never schedule, suggest, tease, or describe it as real-world play.", "Already Tried (✓): REFERENCE as past experience (for example, “Since you’ve tried X, you might…”) while confirming current consent and avoiding invented details." ], o = new Set;
         /* Domain Terms Table for Skins & Internationalization (Flexcapades Engine)
            Defines terminology ABOUT each domain's taxonomy without conflating taxonomies.
            Each domain (Sexcapades = kink, Poliscapades = politics, Forescapades = religion)
@@ -210,6 +210,74 @@ var TAXONOMY_CATEGORIES = [];
                     receive: "Adopt / Support",
                     mutual: "Consensus"
                 }
+            },
+            tripcapades: {
+                appName: "Trip",
+                domain: "The Psychedelic Experience",
+                mapName: "Hypermap",
+                heatNoun: "Conviction",
+                categoryNounSingular: "category",
+                categoryNounPlural: "categories",
+                subcategoryNounSingular: "subcategory",
+                subcategoryNounPlural: "subcategories",
+                topicNounSingular: "topic",
+                topicNounPlural: "topics",
+                itemNounSingular: "stance",
+                itemNounPlural: "stances",
+                kinkNounSingular: "stance",
+                kinkNounPlural: "stances",
+                partnerNounSingular: "participant",
+                partnerNounPlural: "participants",
+                participantNounSingular: "participant",
+                participantNounPlural: "participants",
+                profileNounSingular: "profile",
+                profileNounPlural: "profiles",
+                ratings: {
+                    hardLimit: "Red Line / Dealbreaker",
+                    notInterested: "Opposed",
+                    favorite: "Core Priority",
+                    fantasyOnly: "Aspirational Ideal",
+                    alreadyTried: "Supported / Enacted",
+                    unrated: "Unstated",
+                    everything: "All Topics",
+                    give: "Champion / Propose",
+                    receive: "Adopt / Support",
+                    mutual: "Consensus"
+                }
+            },
+            oikoscapades: {
+                appName: "Oikos",
+                domain: "Ways of Inhabiting the World",
+                mapName: "Hypermap",
+                heatNoun: "Commitment",
+                categoryNounSingular: "category",
+                categoryNounPlural: "categories",
+                subcategoryNounSingular: "subcategory",
+                subcategoryNounPlural: "subcategories",
+                topicNounSingular: "topic",
+                topicNounPlural: "topics",
+                itemNounSingular: "stance",
+                itemNounPlural: "stances",
+                kinkNounSingular: "stance",
+                kinkNounPlural: "stances",
+                partnerNounSingular: "participant",
+                partnerNounPlural: "participants",
+                participantNounSingular: "participant",
+                participantNounPlural: "participants",
+                profileNounSingular: "profile",
+                profileNounPlural: "profiles",
+                ratings: {
+                    hardLimit: "Red Line / Dealbreaker",
+                    notInterested: "Opposed",
+                    favorite: "Core Priority",
+                    fantasyOnly: "Aspirational Ideal",
+                    alreadyTried: "Supported / Enacted",
+                    unrated: "Unstated",
+                    everything: "All Topics",
+                    give: "Champion / Propose",
+                    receive: "Adopt / Support",
+                    mutual: "Consensus"
+                }
             }
         };
         let currentSkin = "sexcapades";
@@ -219,7 +287,7 @@ var TAXONOMY_CATEGORIES = [];
             if (customOverrides && typeof customOverrides === "object") {
                 Object.assign(SX_DOMAIN_DICTIONARIES[currentSkin], customOverrides);
             }
-            window.__SEXCAPADES_CURRENT_SKIN = currentSkin;
+            window.SX.SEXCAPADES_CURRENT_SKIN = currentSkin;
             return SX_DOMAIN_DICTIONARIES[currentSkin];
         }
         function sxDomainTerm(key, fallback) {
@@ -340,7 +408,7 @@ var TAXONOMY_CATEGORIES = [];
             if (!el || "function" != typeof el.closest) return null;
             const sel = Object.prototype.hasOwnProperty.call(__sxActionSelectors, action) ? __sxActionSelectors[action] : action;
             const res = el.closest(sel);
-            if (!res && window.__SX_ALLOW_DOM_FALLBACK) return el;
+            if (!res && window.SX.SX_ALLOW_DOM_FALLBACK) return el;
             return res;
         }
         let s = "";
@@ -354,15 +422,15 @@ var TAXONOMY_CATEGORIES = [];
         function sxAnonUuid() {
             return s || (s = makeProfileUuid()), s;
         }
-        window.__sxAnonUuid = sxAnonUuid;
+        window.SX.sxAnonUuid = sxAnonUuid;
         const d = function() {
             let e = "";
             try {
                 e = new URLSearchParams(location.search).get("utm_source") || "";
-            } catch (e) { __sxErrLog("utm-source", e); }
+            } catch (e) { window.SX.sxErrLog("utm-source", e); }
             try {
-                e ? sessionStorage.setItem("sexcapades_utm_source", e) : e = sessionStorage.getItem("sexcapades_utm_source") || "";
-            } catch (e) { __sxErrLog("utm-source", e); }
+                e ? SexcapadesRuntime.Storage.session.set("sexcapades_utm_source", e) : e = SexcapadesRuntime.Storage.session.get("sexcapades_utm_source") || "";
+            } catch (e) { window.SX.sxErrLog("utm-source", e); }
             return e.slice(0, 120);
         }();
         /* Canonical collect endpoint for the bundle layer. The shell
@@ -413,7 +481,7 @@ var TAXONOMY_CATEGORIES = [];
            the current skin id so events can be told apart per skin. The
            skin is resolved at send time from the app's own skin identity,
            in priority order: the live skin the skin loader tracks
-           (window.__SX_ACTIVE_SKIN — set once the boot skin loads and on
+           (window.SX.SX_ACTIVE_SKIN — set once the boot skin loads and on
            every in-app skin switch), the ?skin= gate round-trip param /
            the hostname map the skin loader exposes, and finally the same
            hostname map inline as a fallback — the gate-passed event fires
@@ -423,20 +491,20 @@ var TAXONOMY_CATEGORIES = [];
            anywhere returns the default instead of losing the event. */
         function sxAnalyticsSkin() {
             try {
-                if (typeof window.__SX_RESOLVE_SKIN === "function") {
-                    var resolved = window.__SX_RESOLVE_SKIN(location.hostname);
+                if (typeof window.SX.SX_RESOLVE_SKIN === "function") {
+                    var resolved = window.SX.SX_RESOLVE_SKIN(location.hostname);
                     if (resolved) return String(resolved);
                 }
-                var s = window.__SX_ACTIVE_SKIN;
+                var s = window.SX.SX_ACTIVE_SKIN;
                 if (s) return String(s);
-                if (typeof window.__SX_SKIN_FROM_URL === "function") {
-                    var u = window.__SX_SKIN_FROM_URL();
+                if (typeof window.SX.SX_SKIN_FROM_URL === "function") {
+                    var u = window.SX.SX_SKIN_FROM_URL();
                     if (u) return u;
                 }
-                if (typeof window.__SX_SKIN_FOR_HOSTNAME === "function") {
-                    return window.__SX_SKIN_FOR_HOSTNAME(location.hostname);
+                if (typeof window.SX.SX_SKIN_FOR_HOSTNAME === "function") {
+                    return window.SX.SX_SKIN_FOR_HOSTNAME(location.hostname);
                 }
-            } catch (e) { /* default below */ __sxErrLog("02a-taxonomy-models:337", e); }
+            } catch (e) { /* default below */ window.SX.sxErrLog("02a-taxonomy-models:337", e); }
             return "sexcapades";
         }
         function sxSendAnalytics(e, t) {
@@ -446,15 +514,16 @@ var TAXONOMY_CATEGORIES = [];
                payload here, at the one shared send point, so gate_passed,
                session_stats, quickstart_* and scan_started all carry it
                without touching their call sites. */
-            try { if (e && typeof e === "object" && !e.skin) e.skin = sxAnalyticsSkin(); } catch (err) { __sxErrLog("analytics-skin", err); }
+            try { if (e && typeof e === "object" && !e.skin) e.skin = sxAnalyticsSkin(); } catch (err) { window.SX.sxErrLog("analytics-skin", err); }
+            try { if (window.SX.sxStats) window.SX.sxStats.stamp(e); } catch (err) { window.SX.sxErrLog("analytics-stamp", err); }
             try {
-                if ("sent" === sessionStorage.getItem(t)) return;
-            } catch (e) { __sxErrLog("storage", e); }
+                if ("sent" === SexcapadesRuntime.Storage.session.get(t)) return;
+            } catch (e) { window.SX.sxErrLog("storage", e); }
             o.has(t) || (o.add(t), sxPostCollect(e).then(() => {
                 try {
-                    sessionStorage.setItem(t, "sent");
-                } catch (e) { __sxErrLog("storage", e); }
-            }).catch((e) => { __sxErrLog("storage", e); }).finally(() => o.delete(t)));
+                    SexcapadesRuntime.Storage.session.set(t, "sent");
+                } catch (e) { window.SX.sxErrLog("storage", e); }
+            }).catch((e) => { window.SX.sxErrLog("storage", e); }).finally(() => o.delete(t)));
         }
         function sxSendEvent(e) {
             var skin = sxAnalyticsSkin();
@@ -466,9 +535,9 @@ var TAXONOMY_CATEGORIES = [];
                 skin: skin
             }, `sexcapades_event_${e}_${skin}`);
         }
-        window.__sxSendAnalytics = sxSendAnalytics;
-        window.__sxAnalyticsSkin = sxAnalyticsSkin;
-        window.__sxSendEvent = sxSendEvent;
+        window.SX.sxSendAnalytics = sxSendAnalytics;
+        window.SX.sxAnalyticsSkin = sxAnalyticsSkin;
+        window.SX.sxSendEvent = sxSendEvent;
         // GATE-PASSED SIGNAL (marked by the shell-ui stage, 2026-10-27):
         // the app's gate-passed signal fires once, from the single sender
         // in 02h-inner-opener.js (its top-level call, at bundle load).
@@ -670,7 +739,7 @@ var TAXONOMY_CATEGORIES = [];
                 if (!(subs.length) && category.topicDetails && Object.keys(category.topicDetails).length) {
                     (category.topics || []).forEach(topic => {
                         if (!topic || "object" != typeof topic) return;
-                        window.__sxAttachTopicToString(topic);
+                        window.SX.sxAttachTopicToString(topic);
                     });
                     return;
                 }
@@ -688,7 +757,7 @@ var TAXONOMY_CATEGORIES = [];
                 category.topicDetails = details;
                 (category.topics || []).forEach(topic => {
                     if (!topic || "object" != typeof topic || topic.toString && topic.toString() === topic.name) return;
-                    window.__sxAttachTopicToString(topic);
+                    window.SX.sxAttachTopicToString(topic);
                 });
             }
             function loadTaxonomy() {
@@ -1253,7 +1322,7 @@ var TAXONOMY_CATEGORIES = [];
         // catalog the file's topic ids and "topicNames" labels were
         // written against. Bump it whenever the catalog's topic set or a
         // topic's meaning changes.
-        const TAXONOMY_VERSION = "2026-11-14";
+        const TAXONOMY_VERSION = "2026-12-20.2"; // Sex profile labels + gap topics (Jason rulings 2026-12-17): BDSM archetypes / Top-bottom-side / Erotic love styles retired as rated topics (ratings archive, poles become unrated self-declared profile labels); Batch 1 was 2026-12-17.2, Nous reconciliation 2026-12-17.1.
         // sxName's other copy lives inside the map IIFE in 02-taxonomy-core.js.
         // This catalog pass runs in the outer boot function, before that IIFE,
         // so it needs its own copy. Function declarations do not cross that boundary.
@@ -1269,7 +1338,7 @@ var TAXONOMY_CATEGORIES = [];
                 e.topicDetails[name] = Object.assign({}, e.topicDetails[name] || {}, n);
             });
         });
-        window.__SEXCAPADES_TOPIC_CATALOG = Object.freeze({
+        window.SX.SEXCAPADES_TOPIC_CATALOG = Object.freeze({
             count: Object.keys(topicRecords).length,
             maxId: "t0412",
             idForLabel: e => topicIdByLabel[String(e || "")] || null,

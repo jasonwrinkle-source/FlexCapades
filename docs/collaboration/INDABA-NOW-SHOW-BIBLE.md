@@ -1,4 +1,7 @@
 # Indaba Now — Show Bible
+
+> **Historical draft, superseded.** Use the [Curious Company show bible](../curious-company-show-bible.md) for the current identity, private pilot and proposed public sequence. The original discussion follows for reference.
+
 2026-12-04 | Founding creative and production guide | Owner-approved discussion decisions, consolidated for collaborator feedback; not an implementation commission. Naming remains subject to existing cultural consultation rulings. Reconciled with the consolidated rulings of 2026-12-04 (Package A), and the owner's four Show Bible rulings of 2026-12-04 are incorporated; the Ensemble continuity section is unchanged, as decision 13 remains provisional pending Shel.
 
 ## Purpose

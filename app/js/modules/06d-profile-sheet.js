@@ -8,6 +8,7 @@
             // (the Add menu's Scan or Import) keeps the ordinary
             // create-a-profile import.
             sxLoadOriginId = qy && vt[qy] ? qy : null, sxPairLoadInto = qy && ft[qy] && "group" === ft[qy].kind ? qy : null, sxCloseLoadMenu(), sxCloseAddMenu(), sxCloseSampleSubmenus(), sxCloseModalDialog(kg), sxSetImportStatus(""), sxOpenModalDialog(Sg);
+            if (window.SX.sxLoadImporters) window.SX.sxLoadImporters().catch(function (e) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("06d-profile-sheet.js:11", e); });
         }
         function sxCloseLoadMenu() {
             Oy.hidden = !0, qy = null, tl.querySelectorAll("[data-profile-load],[data-add-profile]").forEach(e => e.setAttribute("aria-expanded", "false"));
@@ -20,10 +21,10 @@
         function sxCloseSampleSubmenus() {
             // Closes BOTH submenus: Samples (jy) and Archetypes (jyA) -
             // plus any roster submenus the skin loader registered on
-            // window.__SX_SAMPLE_SUBMENUS (2026-11-22 fix: roster menus
+            // window.SX.SX_SAMPLE_SUBMENUS (2026-11-22 fix: roster menus
             // opened through Iw but no close path knew about them, so
             // they would not dismiss).
-            [ jy, jyA ].concat(window.__SX_SAMPLE_SUBMENUS || []).forEach(menu => menu && (menu.hidden = !0, menu.classList.remove("is-submenu"), menu.__sxTrigger && menu.__sxTrigger.setAttribute("aria-expanded", "false")));
+            [ jy, jyA ].concat(window.SX.SX_SAMPLE_SUBMENUS || []).forEach(menu => menu && (menu.hidden = !0, menu.classList.remove("is-submenu"), menu.__sxTrigger && menu.__sxTrigger.setAttribute("aria-expanded", "false")));
             const t = tl.querySelector("[data-add-profile]"), n = e.byId("loadSampleProfileChoice"), a = e.byId("loadArchetypeChoice");
             t && t.setAttribute("aria-expanded", String(!By.hidden)), n && n.setAttribute("aria-expanded", "false"), a && a.setAttribute("aria-expanded", "false");
         }
@@ -38,7 +39,7 @@
             // triggers live in the add menu, which Sw does not close.
             // Sibling submenus (and their flyouts) still close, and
             // every other caller keeps Sw's full close.
-            [ jy, jyA ].concat(window.__SX_SAMPLE_SUBMENUS || []).forEach(menu => {
+            [ jy, jyA ].concat(window.SX.SX_SAMPLE_SUBMENUS || []).forEach(menu => {
                 if (!menu || menu === openMenu || trigger && menu.contains && menu.contains(trigger)) return;
                 menu.hidden = !0, menu.classList.remove("is-submenu"), menu.__sxTrigger && menu.__sxTrigger.setAttribute("aria-expanded", "false");
             });
@@ -52,7 +53,7 @@
             e.style.top = Math.max(8, Math.min(innerHeight - i.height - 8, n.bottom + 7)) + "px";
         }
         function sxMarkLoadedSamples() {
-            [ jy, jyA ].concat(window.__SX_SAMPLE_SUBMENUS || []).forEach(menu => menu && menu.querySelectorAll("[data-sample-profile]").forEach(e => {
+            [ jy, jyA ].concat(window.SX.SX_SAMPLE_SUBMENUS || []).forEach(menu => menu && menu.querySelectorAll("[data-sample-profile]").forEach(e => {
                 const t = e.dataset.sampleProfile, n = e.dataset.sampleName, i = Zy[t];
                 i && !vt[i] && delete Zy[t];
                 const a = Boolean(Zy[t] && vt[Zy[t]] || sxFindProfileByName(n) || sxFindProfileByName(`${n} (sample)`));
@@ -124,7 +125,7 @@
             }
         }
         function sxToggleAddProfileMenu(e) {
-            sxCloseLoadMenu(), jy.hidden && (!jyA || jyA.hidden) && (window.__SX_SAMPLE_SUBMENUS || []).every(m => !m || m.hidden) ? By.hidden ? (By.hidden = !1, e.setAttribute("aria-expanded", "true"), 
+            sxCloseLoadMenu(), jy.hidden && (!jyA || jyA.hidden) && (window.SX.SX_SAMPLE_SUBMENUS || []).every(m => !m || m.hidden) ? By.hidden ? (By.hidden = !1, e.setAttribute("aria-expanded", "true"), 
             sxPlaceMenuAtTrigger(By, e), By.querySelector("button").focus({
                 preventScroll: !0
             })) : sxCloseAddMenu() : sxCloseSampleSubmenus();
@@ -147,7 +148,7 @@
                 const [samplesMap, photo] = await Promise.all([ sxLoadBundledSamples(), sxFetchSamplePhoto(n) ]), r = samplesMap && samplesMap[n];
                 if (!r || r.name !== i || r.count !== a || !r.payload || !0 !== r.payload.noFlash) throw new Error("The bundled sample is invalid.");
                 const o = JSON.parse(JSON.stringify(r.payload));
-                o.profileName = i, o.sampleProfile = !0, o.skin = o.skin || r.skin || sampleBtn.dataset.sampleSkin || (typeof window !== "undefined" && window.__SX_ACTIVE_SKIN) || "sexcapades";
+                o.profileName = i, o.sampleProfile = !0, o.skin = o.skin || r.skin || sampleBtn.dataset.sampleSkin || (typeof window !== "undefined" && window.SX.SX_ACTIVE_SKIN) || "sexcapades";
                 if (r.emblem && photo) {
                     // Emblem avatars (2026-11-23): the entry's emblem -
                     // fetched through its menu <img> by Mw, exactly like
@@ -162,6 +163,7 @@
                 } else if (photo) {
                     o.photos = [ photo ];
                 }
+                await window.SX.sxLoadImporters();
                 const s = sxMergeAsProfile(o, {
                     autoSelect: !0
                 });
@@ -186,7 +188,7 @@
         // tabs land in date order and each load's auto-select
         // settles before the next begins. Already-loaded layers are
         // skipped (Ew keeps their buttons disabled).
-        window.__SX_LOAD_SAMPLES = async (menu, keys) => {
+        window.SX.SX_LOAD_SAMPLES = async (menu, keys) => {
             if (!menu || !keys) return;
             for (const k of keys) {
                 const btn = menu.querySelector(`[data-sample-profile="${CSS.escape(k)}"]`);
@@ -218,12 +220,39 @@
         }), Fw.addEventListener("click", () => {
             sxCloseAddMenu(), Vy = e => sxOpenHotList(e), sxOpenProfileDetails(null);
         }), Nw.addEventListener("click", sxOpenProfileImport);
+        // Core file-input bridge (2026-12-07): #fileInput and #qrImageInput
+        // live in the shell DOM, while the importer pipeline (06c) ships in
+        // the lazy data-importers.js pack. Wiring change and choose-button
+        // clicks in core ensures file selections before the pack arrives
+        // lazy-load data-importers.js and forward the captured File cleanly
+        // without double-binding once 06c registers.
+        (() => {
+            const fileInput = e.byId("fileInput"), qrImageInput = e.byId("qrImageInput");
+            const onFileChange = ev => {
+                const input = ev && ev.target;
+                const file = input && input.files && input.files[0];
+                if (!file) return;
+                if (window.SX.sxPackLoaded && window.SX.sxPackLoaded("importers")) {
+                    sxImportSelectedFile(ev);
+                    return;
+                }
+                window.SX.sxLoadImporters().then(() => {
+                    sxImportSelectedFile({ target: input, sxCapturedFile: file });
+                }).catch(err => {
+                    window.SX.sxErrLog("file-import-pack-load", err);
+                });
+            };
+            fileInput && fileInput.addEventListener("change", onFileChange);
+            qrImageInput && qrImageInput.addEventListener("change", onFileChange);
+            e.byId("chooseFile") && (e.byId("chooseFile").onclick = () => fileInput && fileInput.click());
+            e.byId("chooseQrImage") && (e.byId("chooseQrImage").onclick = () => qrImageInput && qrImageInput.click());
+        })();
         let Dw = 0;
         const Rw = () => {
             Dw && (t.clear(Dw), Dw = 0);
         }, Ow = () => {
             Rw(), Dw = t.setTimeout(() => {
-                By.matches(":hover") || jy.matches(":hover") || jyA && jyA.matches(":hover") || (window.__SX_SAMPLE_SUBMENUS || []).some(m => m && m.matches(":hover")) || sxCloseSampleSubmenus();
+                By.matches(":hover") || jy.matches(":hover") || jyA && jyA.matches(":hover") || (window.SX.SX_SAMPLE_SUBMENUS || []).some(m => m && m.matches(":hover")) || sxCloseSampleSubmenus();
             }, 180);
         };
         // Hover-open delay (2026-11-28): the stack/roster flyouts
@@ -273,7 +302,7 @@
         // it wires them through this hook - the same open/close, hover,
         // delegation, and local-remove treatment the two static
         // submenus get, from the same in-scope helpers.
-        window.__SX_WIRE_SAMPLE_SUBMENU = (entry, menu, back) => {
+        window.SX.SX_WIRE_SAMPLE_SUBMENU = (entry, menu, back) => {
             if (!entry || !menu) return;
             entry.addEventListener("pointerenter", () => {
                 Rw(), Pw(() => sxOpenSampleFlyout({}, menu, entry));
@@ -315,15 +344,15 @@
         }, ym.addEventListener("click", e => {
             e.target === ym && sxDismissClosePrompt();
         }), ym.addEventListener("cancel", sxDismissClosePrompt), /* Pointer dismissal: a pointerdown inside any OPEN registered submenu
-            (roster + palimpsest stack flyouts, window.__SX_SAMPLE_SUBMENUS) counts as INSIDE.
+            (roster + palimpsest stack flyouts, window.SX.SX_SAMPLE_SUBMENUS) counts as INSIDE.
             Those flyouts are siblings of the static menus, not children, so the jy/jyA/By
             containment tests alone read a layer-button press as an outside click and closed
             every menu on pointerdown — before mouseup, so the entry's click never fired and
-            stack layers could not be loaded by mouse at all (2026-11-23). */ window.__sxOnPtr( e => {
+            stack layers could not be loaded by mouse at all (2026-11-23). */ window.SX.sxOnPtr( e => {
             Oy.hidden || Oy.contains(e.target) || __sxClosestAction(e.target, "profileLoad") || sxCloseLoadMenu(), 
-            By.hidden || By.contains(e.target) || (window.__SX_SAMPLE_SUBMENUS || []).some(m => m && !m.hidden && m.contains(e.target)) || __sxClosestAction(e.target, "addProfile") || sxCloseAddMenu(), 
-            (jy.hidden || jy.contains(e.target)) && (!jyA || jyA.hidden || jyA.contains(e.target)) || (window.__SX_SAMPLE_SUBMENUS || []).some(m => m && !m.hidden && m.contains(e.target)) || __sxClosestAction(e.target, "addProfile") || sxCloseSampleSubmenus();
-        }, !0), window.__sxOnKey( e => {
+            By.hidden || By.contains(e.target) || (window.SX.SX_SAMPLE_SUBMENUS || []).some(m => m && !m.hidden && m.contains(e.target)) || __sxClosestAction(e.target, "addProfile") || sxCloseAddMenu(), 
+            (jy.hidden || jy.contains(e.target)) && (!jyA || jyA.hidden || jyA.contains(e.target)) || (window.SX.SX_SAMPLE_SUBMENUS || []).some(m => m && !m.hidden && m.contains(e.target)) || __sxClosestAction(e.target, "addProfile") || sxCloseSampleSubmenus();
+        }, !0), window.SX.sxOnKey( e => {
             "Escape" === e.key && (Oy.hidden || sxCloseLoadMenu(), By.hidden || sxCloseAddMenu(), jy.hidden || sxCloseSampleSubmenus(), !jyA || jyA.hidden || sxCloseSampleSubmenus());
         }), e.byId("closeTestResultLoader").onclick = () => sxCloseModalDialog(kg), kg.addEventListener("click", e => {
             e.target === kg && performance.now() - 0 > 500 && sxCloseModalDialog(kg);
@@ -386,10 +415,15 @@
             // private notes + their flags survive a reload; every share
             // path uses the default (shared notes only).
             const t = sxSerializeProfileOut(e, sxCollectExportTopicIds(e), "", includePrivate);
+            if (includePrivate) sxActualAttach(t, e, {mode:"local-backup"});
             return gt[e] && Object.keys(gt[e]).length && (t.loaderState = gt[e]), t;
         }
         function sxIsProfilePayload(e) {
-            return e && "sexcapades" === e.app && (16 === e.version || 17 === e.version) && e.ratings && "object" == typeof e.ratings;
+            // App-identifier migration (2026-12-07, owner-ordered): the
+            // profile payload `app` moved from "sexcapades" to "capades".
+            // Accept both so old profiles keep loading; new exports write
+            // "capades". Version stays 16 or 17, ratings object required.
+            return e && ("sexcapades" === e.app || "capades" === e.app) && (16 === e.version || 17 === e.version) && e.ratings && "object" == typeof e.ratings;
         }
         e.byId("outlinePayoffStory") && e.byId("outlinePayoffStory").addEventListener("click", () => {
             const e = as;
@@ -623,7 +657,7 @@
                 // xqu0047 -> xqu0046 is Quest-only (Jason's ruling, 2026-11-28):
                 // while Quanta is active, xqu0047 names a live Quanta topic in
                 // pre-rename profiles and must not resolve to the Quest survivor.
-                if (k === "xqu0047" && typeof window !== "undefined" && window.__SX_ACTIVE_SKIN === "quantacapades") return;
+                if (k === "xqu0047" && typeof window !== "undefined" && window.SX.SX_ACTIVE_SKIN === "quantacapades") return;
                 Object.prototype.hasOwnProperty.call(t, k) || (t[k] = v);
             });
             if (e.importedChildren && "object" == typeof e.importedChildren) {
@@ -675,7 +709,22 @@
                 if (a(e.ratings, n), a(e.ratingSources, (e, t) => void 0 === t ? e : Object.assign({}, e, t)), 
                 a(e.annotations), a(e.fantasyOnly), a(e.alreadyTried), e.notes && "object" == typeof e.notes && Object.prototype.hasOwnProperty.call(e.notes, t)) {
                     const n = Array.isArray(e.notes[t]) ? e.notes[t] : [], a = Array.isArray(e.notes[i]) ? e.notes[i] : [];
+                    // Per-string sharing merges with the notes
+                    // (privacy fix 2026-12-11): each side contributes
+                    // exactly its own shared strings (true = all of
+                    // that side's, array = those strings, else none),
+                    // so a private string under the slug key never
+                    // inherits the canonical key's sharing.
+                    const sharedOf = (key, strings) => {
+                        const flag = e.noteShared && Object.prototype.hasOwnProperty.call(e.noteShared, key) ? e.noteShared[key] : false;
+                        return flag === true ? strings.slice() : Array.isArray(flag) ? strings.filter(s => flag.includes(s)) : [];
+                    };
+                    const shared = [ ...new Set([ ...sharedOf(i, a), ...sharedOf(t, n) ]) ];
                     e.notes[i] = [ ...new Set([ ...a, ...n ]) ], delete e.notes[t];
+                    if (e.noteShared && "object" == typeof e.noteShared) {
+                        e.noteShared[i] = !shared.length ? false : shared.length === e.notes[i].length ? true : shared;
+                        delete e.noteShared[t];
+                    }
                 }
                 e.importAttention && "object" == typeof e.importAttention && [ "nodes", "newest" ].forEach(n => {
                     Array.isArray(e.importAttention[n]) && (e.importAttention[n] = [ ...new Set(e.importAttention[n].map(e => e === t ? i : e)) ]);
@@ -724,30 +773,30 @@
                in memory (no data deleted) — their tabs reappear on
                switch-back, when the restore seam re-activates the
                remembered one. */
-            const sxCurSkin = window.__SX_ACTIVE_SKIN || null;
-            const t = Object.keys(vt).filter(e => Boolean(wt[e]) && (!profileSkins[e] || !sxCurSkin || profileSkins[e] === sxCurSkin));
+            const sxCurSkin = window.SX.SX_ACTIVE_SKIN || null;
+            const t = sxProfileDisplayOrderIds(Object.keys(vt).filter(e => Boolean(wt[e]) && (!profileSkins[e] || !sxCurSkin || profileSkins[e] === sxCurSkin)));
             Mt && !vt[Mt] && (Mt = null), It && !vt[It] && (It = null), document.documentElement.style.setProperty("--active-profile-color", Mt && vt[Mt] ? sxProfileColor(Mt) : "var(--focus)");
             const i = sxListLiveSelections(), r = Boolean(sxActiveGroupRecord()), o = i.length > 1, s = an && o, l = o || r, c = s || r, d = t.map(e => {
                 sxNormalizePairName(e);
                 if (Xw && Xw.id === e) return sxDupTabLabel(e, wt[e]), sxRenameInputMarkup(0, wt[e], `Rename ${wt[e]}`);
-                const t = i.includes(e), n = sxProfileColor(e), o = sxDupTabLabel(e, wt[e]), s = Mt === e, l = Boolean(ft[e]), c = sxClampVeilLevel(vpt[e]), d = Boolean(vht[e]), u = sxInterestColor(2 * (c - 50)), h = yt[e] ? '<sup class="profile-tab-dirty" aria-hidden="true">*</sup>' : "", g = `<button type="button" class="profile-tab-veil${d ? " is-enabled" : ""}" data-profile-veil="${sxEscapeHtmlText(e)}" aria-controls="veilPopover" aria-expanded="false" aria-pressed="${d}" aria-label="${sxEscapeHtmlText(wt[e])} Veil ${d ? "on" : "off"}, level ${c}. Open Veil settings." title="Veil ${d ? "on" : "off"} · ${c}" style="--veil-color:${u}"><svg viewBox="0 0 24 16" aria-hidden="true" focusable="false"><path class="veil-icon-cloth" d="M12 2.4C9.1 2.4 6.7 2.9 4.9 3.8C5.4 7 5.2 10.2 3.5 13.6C5.4 12.6 7.2 12.3 9 13.4C10 12.6 11 12 12 11.7C13 12 14 12.6 15 13.4C16.8 12.3 18.6 12.6 20.5 13.6C18.8 10.2 18.6 7 19.1 3.8C17.3 2.9 14.9 2.4 12 2.4Z"/><path class="veil-icon-fold" d="M8.2 3.9C8.5 6.8 8.4 9.7 7.5 12.6M15.8 3.9C15.5 6.8 15.6 9.7 16.5 12.6M12 4.2V11.4"/></svg></button>`, heatBtn = `<button type="button" class="profile-tab-heat" data-profile-heat="${sxEscapeHtmlText(e)}" data-sx-term="heatMax,heatMin" aria-controls="heatPopover" aria-expanded="false" aria-label="${sxEscapeHtmlText(wt[e])} ${l ? "Group Heat" : "Heat"} ${sxEscapeHtmlText(sxHeatZone(sxHeatDisplayFor(e)))}. Open Heat settings." title="${l ? "Group Heat" : "Heat"} · ${sxEscapeHtmlText(sxHeatZone(sxHeatDisplayFor(e)))}"><svg class="sx-heat-flame" aria-hidden="true" focusable="false" viewBox="0 0 16 16"><path fill="currentColor" d="M8 14c-4-2-4-6-1-9 0 3 2 2 2-3 4 4 5 8-1 12Zm0 0c-2-1-2-3 0-5 2 2 2 4 0 5"/></svg><span class="sx-heat-zone">${sxEscapeHtmlText(sxHeatZone(sxHeatDisplayFor(e)))}</span><svg class="sx-heat-flame" aria-hidden="true" focusable="false" viewBox="0 0 16 16"><path fill="currentColor" d="M8 14c-4-2-4-6-1-9 0 3 2 2 2-3 4 4 5 8-1 12Zm0 0c-2-1-2-3 0-5 2 2 2 4 0 5"/></svg></button>`, loadBtn = `<button type="button" class="profile-tab-load" data-profile-load="${sxEscapeHtmlText(e)}" aria-haspopup="menu" aria-expanded="false" aria-label="Load or import data for ${sxEscapeHtmlText(wt[e])}" title="Load or import data for ${sxEscapeHtmlText(wt[e])}" data-ui-tooltip="Take a test or import profile data." data-tooltip-tap-first><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3v10"/><path d="m7 9 5 5 5-5"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg></button>`;
-                return `<span class="profile-tab" style="--profile-color:${n}"><button type="button" class="profile-tab-save" data-save-profile="${sxEscapeHtmlText(e)}" aria-label="Export ${sxEscapeHtmlText(wt[e])}" data-ui-tooltip="Export this profile map." data-tooltip-tap-first><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8.5 6.5 10 4h4l1.5 2.5H19a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-9a2 2 0 0 1 2-2h3.5Z"/><circle cx="12" cy="13" r="3.5"/></svg></button>${g}${heatBtn}${loadBtn}<button type="button" role="tab" data-view="${sxEscapeHtmlText(e)}" class="profile-tab-button has-profile-color ${s ? "is-active " : ""}${t ? "is-selected is-multiselected " : ""}${d ? "has-veil" : ""}" style="--profile-color:${n};--veil-color:${u}" aria-selected="${s}" aria-pressed="${s}" data-ui-tooltip="Switch to this profile. Ctrl+click (Cmd+click on Mac) adds it to the group comparison." data-tooltip-name="${sxEscapeHtmlText(o)}" aria-label="${sxEscapeHtmlText(o)} profile, ${sxEscapeHtmlText(sxIdentityPlacardText(e))}${yt[e] ? ", unsaved changes" : ""}${t ? ", selected for grouping" : ""}${d ? `, Veil on at ${c}` : ""}"><span data-profile-label data-full-label="${sxEscapeHtmlText(o)}">${sxEscapeHtmlText(o)}</span>${h}</button><button type="button" class="profile-tab-close" data-close-profile="${sxEscapeHtmlText(e)}" aria-label="Close ${sxEscapeHtmlText(wt[e])} profile">×</button></span>`;
-            }), u = Xw && null === Xw.id ? sxRenameInputMarkup(0, "", "Name new profile") : "", p = `<span class="profile-add-stack"><button type="button" class="profile-add" data-add-profile aria-label="Add or import a profile" aria-haspopup="menu" aria-expanded="false" title="Add or import a profile">+</button>${sxMatchIconsHtml()}</span>`, h = d.pop() || "", g = e.byId("profileTabs"); const sxMtHtml = sxMatchTabsHtml();
+                const t = i.includes(e), n = sxProfileColor(e), o = sxDupTabLabel(e, wt[e]), s = Mt === e, l = Boolean(ft[e]), c = sxClampVeilLevel(vpt[e]), d = Boolean(vht[e]), u = sxInterestColor(2 * (c - 50)), h = yt[e] ? '<sup class="profile-tab-dirty" aria-hidden="true">*</sup>' : "", g = `<button type="button" class="profile-tab-veil${d ? " is-enabled" : ""}" data-profile-veil="${sxEscapeHtmlText(e)}" aria-controls="veilPopover" aria-expanded="false" aria-pressed="${d}" aria-label="${sxEscapeHtmlText(wt[e])} Veil ${d ? "on" : "off"}, level ${c}. Open Veil settings." title="Veil ${d ? "on" : "off"} · ${c}" style="--veil-color:${u}"><svg viewBox="0 0 24 16" aria-hidden="true" focusable="false"><path class="veil-icon-cloth" d="M12 2.4C9.1 2.4 6.7 2.9 4.9 3.8C5.4 7 5.2 10.2 3.5 13.6C5.4 12.6 7.2 12.3 9 13.4C10 12.6 11 12 12 11.7C13 12 14 12.6 15 13.4C16.8 12.3 18.6 12.6 20.5 13.6C18.8 10.2 18.6 7 19.1 3.8C17.3 2.9 14.9 2.4 12 2.4Z"/><path class="veil-icon-fold" d="M8.2 3.9C8.5 6.8 8.4 9.7 7.5 12.6M15.8 3.9C15.5 6.8 15.6 9.7 16.5 12.6M12 4.2V11.4"/></svg></button>`, heatBtn = `<button type="button" class="profile-tab-heat" data-profile-heat="${sxEscapeHtmlText(e)}" data-sx-term="heatMax,heatMin" aria-controls="heatPopover" aria-expanded="false" aria-label="${sxEscapeHtmlText(wt[e])} ${l ? "Group Heat" : "Heat"} ${sxEscapeHtmlText(sxHeatZone(sxHeatDisplayFor(e)))}. Open Heat settings." title="${l ? "Group Heat" : "Heat"} · ${sxEscapeHtmlText(sxHeatZone(sxHeatDisplayFor(e)))}"><svg class="sx-heat-flame" aria-hidden="true" focusable="false" viewBox="0 0 16 16"><path fill="currentColor" d="M8 14c-4-2-4-6-1-9 0 3 2 2 2-3 4 4 5 8-1 12Zm0 0c-2-1-2-3 0-5 2 2 2 4 0 5"/></svg><span class="sx-heat-zone">${sxEscapeHtmlText(sxHeatZone(sxHeatDisplayFor(e)))}</span><svg class="sx-heat-flame" aria-hidden="true" focusable="false" viewBox="0 0 16 16"><path fill="currentColor" d="M8 14c-4-2-4-6-1-9 0 3 2 2 2-3 4 4 5 8-1 12Zm0 0c-2-1-2-3 0-5 2 2 2 4 0 5"/></svg></button>`, loadBtn = `<button type="button" class="profile-tab-load" data-profile-load="${sxEscapeHtmlText(e)}" aria-haspopup="menu" aria-expanded="false" aria-label="Load or import data for ${sxEscapeHtmlText(wt[e])}" data-ui-tooltip="Take a test or import profile data." data-tooltip-tap-first><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3v10"/><path d="m7 9 5 5 5-5"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg></button>`;
+                return `<span class="profile-tab" draggable="true" data-profile-tab-id="${sxEscapeHtmlText(e)}" title="Drag to reorder tabs" style="--profile-color:${n}"><button type="button" class="profile-tab-save" data-save-profile="${sxEscapeHtmlText(e)}" aria-label="Export ${sxEscapeHtmlText(wt[e])}" data-ui-tooltip="Export this profile map." data-tooltip-tap-first><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8.5 6.5 10 4h4l1.5 2.5H19a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-9a2 2 0 0 1 2-2h3.5Z"/><circle cx="12" cy="13" r="3.5"/></svg></button>${g}${heatBtn}${loadBtn}<button type="button" role="tab" data-view="${sxEscapeHtmlText(e)}" class="profile-tab-button has-profile-color ${s ? "is-active " : ""}${t ? "is-selected is-multiselected " : ""}${d ? "has-veil" : ""}" style="--profile-color:${n};--veil-color:${u}" aria-selected="${s}" aria-pressed="${s}" data-ui-tooltip="Switch to this profile. Ctrl+click (Cmd+click on Mac) adds it to the group comparison." data-tooltip-name="${sxEscapeHtmlText(o)}" aria-label="${sxEscapeHtmlText(o)} profile, ${sxEscapeHtmlText(sxIdentityPlacardText(e))}${yt[e] ? ", unsaved changes" : ""}${t ? ", selected for grouping" : ""}${d ? `, Veil on at ${c}` : ""}"><span data-profile-label data-full-label="${sxEscapeHtmlText(o)}">${sxEscapeHtmlText(o)}</span>${h}</button><button type="button" class="profile-tab-close" data-close-profile="${sxEscapeHtmlText(e)}" aria-label="Close ${sxEscapeHtmlText(wt[e])} profile">×</button></span>`;
+            }), u = Xw && null === Xw.id ? sxRenameInputMarkup(0, "", "Name new profile") : "", p = `<span class="profile-add-stack"><button type="button" class="profile-add" data-add-profile aria-label="Add or import a profile" aria-haspopup="menu" aria-expanded="false" title="Add or import a profile">+</button></span>`, h = d.pop() || "", g = e.byId("profileTabs"); const sxMtHtml = ""; // Operations live in Setter only (2026-12-18) — no operation icons or match tabs beside the hypermap profile tabs.
             g.classList.remove("is-empty"), e.one(".toolbar").classList.toggle("has-no-profiles", !t.length);
             const m = e.byId("firstVisitCta"), fvcDismissed = new URLSearchParams(location.search).get("hide-start-cta") === "1", fvcRestore = e.byId("showFirstVisitCta");
             m && (m.hidden = Boolean(t.length) || fvcDismissed), fvcRestore && (fvcRestore.hidden = Boolean(t.length) || !fvcDismissed), t.length ? n(g, d.join("") + (h ? `<span class="profile-tab-tail">${h}${p}</span>` : u + p) + (h ? u : "") + sxMtHtml) : n(g, u + p + sxMtHtml), 
             !dv.hidden && Qt && (bv = sxFindVeilButton(Qt) || sv), sxRefreshVeilControls(), dv.hidden || sxSetVeilPopoverOpen(!0), sxFitProfileTabLabels();
             const f = e.byId("scribeTab"), activeActions = e.byId("activeProfileActions");
-            activeActions && (activeActions.hidden = !Mt || !vt[Mt]), f.hidden = !(t.length || document.querySelector(".profile-tab-button")), f.textContent = "Scribe";
+            activeActions && (activeActions.hidden = !Mt || !vt[Mt]), f && (f.hidden = !0);
             const y = e.byId("openOpener"), b = e.byId("openNegotiation");
-            y.hidden = _g && _g.open ? !(Hy && vt[Hy] && !ft[Hy]) : !Mt || !vt[Mt] || Boolean(ft[Mt]), b.hidden = !(i.length >= 2 || r && (ft[Mt]?.sourceIds || []).length >= 2);
+            y && (y.hidden = _g && _g.open ? !(Hy && vt[Hy] && !ft[Hy]) : !Mt || !vt[Mt] || Boolean(ft[Mt])), b && (b.hidden = !0);
             const k = e.byId("overlayTab");
             k.hidden = !o, k.textContent = an ? "Hide group overlay" : "Show group overlay", k.title = an ? "Hide the selected profiles’ comparison overlay" : "Show the selected profiles’ comparison overlay", 
             k.setAttribute("aria-pressed", String(an));
             const x = e.byId("overlayStatus");
             x.textContent = "", x.parentElement.hidden = !0, e.one(".filters").hidden = !t.length,
             sxSyncBlindControls(), e.one(".scribe-separator").hidden = !t.length, e.one(".actions-separator").hidden = !t.length, 
-            sxRefreshCompareMatch(), e.byId("newBlankProfile") && (e.byId("newBlankProfile").hidden = !1), sxMarkLoadedSamples();
+            sxRefreshCompareMatch(), "function" == typeof sxRenderOutlineProfileTabs && sxRenderOutlineProfileTabs(Mt), e.byId("newBlankProfile") && (e.byId("newBlankProfile").hidden = !1), sxMarkLoadedSamples();
         }
         function sxFindProfileByName(e) {
             return Object.keys(wt).find(t => wt[t].toLocaleLowerCase() === e.toLocaleLowerCase()) || null;
@@ -789,7 +838,7 @@
             const rememberProfiles = window.Sexcapades2xRememberProfiles;
             rememberProfiles && rememberProfiles.isEnabled && rememberProfiles.isEnabled() && rememberProfiles.saveNow();
             const a = Object.keys(wt).filter(e => Boolean(vt[e]));
-            if (n && a.length) return sxLoadProfileMap(a[Math.min(Math.max(0, i), a.length - 1)]), void sxApplyMapFit();
+            if (n && a.length) return void sxLoadProfileMap(a[Math.min(Math.max(0, i), a.length - 1)]); /* viewport preserved */
             n ? (Mt = null, It = null, Nt = null, Lt = null, kn = !0, xn = null, Sn = "all", 
             rn.clear(), on.clear(), h.forEach(e => {
                 rn.add(e.name), un.set(catId(e.name), "all"), (e.subcategories || []).forEach(t => {
@@ -798,7 +847,7 @@
                 }), e.topics.forEach(e => {
                     un.set(sxResolveTopicId(e), "all"), on.add(sxResolveTopicId(e));
                 });
-            }), Ct = !1) : It === e && (It = Mt), sxRenderProfileTabs(), sxRequestMapPaint(), sxApplyMapFit();
+            }), Ct = !1) : It === e && (It = Mt), sxRenderProfileTabs(), sxRequestMapPaint(); /* viewport preserved on close */
         }
         /* Skin switch: clear the profiles off the viewport, keep them in
            memory (2026-11-17). A skin switch swaps the taxonomy, widgets
@@ -813,7 +862,7 @@
            still lists every profile in memory, just not active; that is
            the mechanism by which profiles "reappear". */
         let sxSkinActiveProfile = Object.create(null);
-        window.__SX_CLEAR_VIEWPORT_PROFILES = function (outgoingSkinId) {
+        window.SX.SX_CLEAR_VIEWPORT_PROFILES = function (outgoingSkinId) {
             try {
                 sxSkinActiveProfile[outgoingSkinId] = { activeId: Mt, comparisonIds: Array.from(en) };
                 sxSel(null, "clear");
@@ -826,9 +875,9 @@
                         un.set(sxResolveTopicId(e), "all"), on.add(sxResolveTopicId(e));
                     });
                 }), Ct = !1, sxRenderProfileTabs(), sxRequestMapPaint(), sxApplyMapFit();
-            } catch (_) { __sxErrLog("06d-profile-sheet:824", _); }
+            } catch (_) { window.SX.sxErrLog("06d-profile-sheet:824", _); }
         };
-        window.__SX_RESTORE_VIEWPORT_PROFILES = function (incomingSkinId) {
+        window.SX.SX_RESTORE_VIEWPORT_PROFILES = function (incomingSkinId) {
             try {
                 const remembered = sxSkinActiveProfile[incomingSkinId];
                 if (remembered && remembered.activeId && vt[remembered.activeId]) {
@@ -843,7 +892,7 @@
                    — Js's own Jw runs before the set is re-applied, so
                    without this the bowtie/circle-dot buttons stay gone. */
                 sxRenderProfileTabs();
-            } catch (_) { __sxErrLog("06d-profile-sheet:841", _); }
+            } catch (_) { window.SX.sxErrLog("06d-profile-sheet:841", _); }
         };
         function sxAllocateProfileId(e) {
             const t = "profile-" + (sxSlugifyLabel(e) || "untitled");
@@ -854,3 +903,27 @@
         function sxActivateProfile(e, t = {}) {
             Xw = null, sxLoadProfileMap(e, t);
         }
+        // Blank-profile creation for paste-back (owner order
+        // 2026-12-13): the same registration the profile-details
+        // dialog's Create performs — every per-profile record list,
+        // name, veil default off at 50, uuid, not a sample, dirty
+        // (so remember-profiles autosave persists it) — minus the
+        // dialog's identity fields, which stay editable later.
+        // Untagged for skin, like a dialog-created profile, so its
+        // tab shows on this map (and every map). Does not activate;
+        // the caller decides the landing. Returns the new id.
+        window.SX.sxCreateBlankProfile = function (name) {
+            const clean = String(name || "").trim().replace(/\s+/g, " ").slice(0, 80) || "New profile";
+            const id = sxAllocateProfileId(clean);
+            SX_PROFILE_RECORD_LISTS.forEach(list => list[id] = {});
+            wt[id] = clean;
+            rt[id] = [], ot[id] = [], st[id] = [], pz[id] = "", lt[id] = "", ct[id] = "";
+            dt[id] = [], ut[id] = null, nt[id] = "", it[id] = "";
+            vpt[id] = 50, vht[id] = !1;
+            profileUuids[id] = makeProfileUuid(), sampleProfileFlags[id] = !1;
+            profileIdentities[id] = { id: profileUuids[id], defaultName: clean, defaultAbout: "", gender: [], pronouns: "" };
+            delete profileSkins[id];
+            sxTouchProfile(id);
+            sxRenderProfileTabs();
+            return id;
+        };

@@ -61,7 +61,11 @@
         function sxStartExportJob(e = "Preparing image", t = "Building your shareable PNG…", n = {}) {
             const i = ++vf;
             return sxClearExportPreview(), function(e) {
-                const t = e && vt[e] ? String(wt[e] || "Profile") : "Profile", n = e && vt[e] ? (dt[e] || [])[0] : null;
+                const t = e && vt[e] ? String(wt[e] || "Profile") : "Profile", rawPhoto = e && vt[e] ? (dt[e] || [])[0] : null,
+                    // No generated avatar pictures for user profiles
+                    // (2026-12-13): the old anon face reads as no
+                    // photo, so the plain initial shows instead.
+                    n = rawPhoto && !(typeof sxIsGeneratedAvatarData === "function" && sxIsGeneratedAvatarData(rawPhoto.data) && !(typeof sampleProfileFlags !== "undefined" && sampleProfileFlags[e])) ? rawPhoto : null;
                 cf.textContent = (sxFirstWordText(t).trim().charAt(0) || "S").toUpperCase(), lf.classList.toggle("has-photo", Boolean(n)),
                 lf.querySelector("svg")?.remove(), n && lf.insertAdjacentHTML("afterbegin", `<svg viewBox="0 0 100 100" aria-hidden="true">${sxCroppedPhotoMarkup(n, {
                     x: 0,
@@ -92,7 +96,7 @@
             if (sxClearExportPreview(), sxResetPreparedZoom(n.zoomable), ff = i, yf = n.profileId && vt[n.profileId] ? n.profileId : null,
             ff && ff.open && sxCloseModalDialog(ff), uf = URL.createObjectURL(e), n.svgMarkup && n.profileId) try {
                 var a = n.pdfFilename || sxExportFileNames(wt[n.profileId]).pdf;
-                sxDrawMapPdfBlob(n.svgMarkup, n.profileId, Boolean(n.includeProfileInfo), Boolean(n.blind), n.allowedIds).then(function(e) {
+                sxDrawMapPdfBlob(n.svgMarkup, n.profileId, Boolean(n.includeProfileInfo), Boolean(n.blind), n.allowedIds, n.photoIndices).then(function(e) {
                     hf = URL.createObjectURL(e), gf = a;
                 }).catch(function(e) {
                     console.warn("PDF export failed", e), hf = null;
@@ -123,24 +127,39 @@
                 }
             }, 0);
         }
+        // Generated avatar pictures are not user pictures (owner
+        // ruling 2026-12-13): a stored anon face on a user profile
+        // is neither offered nor exported. Archetype/sample
+        // emblems are separate and stay.
+        function sxExportablePhotoIndices() {
+            const records = sxClonePhotoRecords(dt[kf] || []);
+            const isSample = typeof sampleProfileFlags !== "undefined" && sampleProfileFlags[kf];
+            return records.map((rec, idx) => idx).filter(idx =>
+                isSample || !(typeof sxIsGeneratedAvatarData === "function" && sxIsGeneratedAvatarData(records[idx].data)));
+        }
         function renderExportPhotoPicker() {
             if (!exportPhotoGrid || !kf || !vt[kf]) return;
             const t = sxClonePhotoRecords(dt[kf] || []);
-            exportPhotoGrid.innerHTML = t.map((e, t) => {
-                const n = 0 === t || exportPhotoSelection.has(t), i = 0 === t;
-                return `<button class="lowres-photo-choice" type="button" data-export-photo="${t}" aria-pressed="${n}"${i ? " disabled" : ""}><img src="${e.data}" alt="${i ? "Profile avatar" : `Profile photo ${t + 1}`}"><span>${i ? "Avatar" : `Photo ${t + 1}`}</span><small>${i ? "Always included" : n ? "Included" : "Not included"}</small></button>`;
+            const indices = sxExportablePhotoIndices();
+            const first = indices.length ? indices[0] : -1;
+            exportPhotoGrid.innerHTML = indices.map((idx) => {
+                const rec = t[idx];
+                const n = idx === first || exportPhotoSelection.has(idx), i = idx === first;
+                return `<button class="lowres-photo-choice" type="button" data-export-photo="${idx}" aria-pressed="${n}"${i ? " disabled" : ""}><img src="${rec.data}" alt="${i ? "Profile avatar" : `Profile photo ${idx + 1}`}"><span>${i ? "Avatar" : `Photo ${idx + 1}`}</span><small>${i ? "Always included" : n ? "Included" : "Not included"}</small></button>`;
             }).join("");
-            const n = t.length ? 1 + [ ...exportPhotoSelection ].filter(e => e > 0 && e < t.length).length : 0;
-            exportPhotoSummary.textContent = t.length ? `${n} of ${t.length} ${1 === t.length ? "picture" : "pictures"} included` : "No profile pictures attached.",
-            e.byId("selectAllExportPhotos").disabled = !Sf || n === t.length,
-            e.byId("clearExportPhotos").disabled = !Sf || n <= Math.min(1, t.length),
+            const n = indices.length ? 1 + [ ...exportPhotoSelection ].filter(e => e !== first && indices.includes(e)).length : 0;
+            exportPhotoSummary.textContent = indices.length ? `${n} of ${indices.length} ${1 === indices.length ? "picture" : "pictures"} included` : "No profile pictures attached.",
+            e.byId("selectAllExportPhotos").disabled = !Sf || n === indices.length,
+            e.byId("clearExportPhotos").disabled = !Sf || n <= Math.min(1, indices.length),
             exportPhotoGrid.querySelectorAll("[data-export-photo]").forEach(e => {
-                Number(e.dataset.exportPhoto) > 0 && (e.disabled = !Sf);
+                Number(e.dataset.exportPhoto) !== first && (e.disabled = !Sf);
             });
         }
         function selectedExportPhotos() {
-            const e = sxClonePhotoRecords(dt[kf] || []);
-            return e.length ? [ 0, ...[ ...exportPhotoSelection ].filter(t => t > 0 && t < e.length) ].sort((e, t) => e - t) : [];
+            const indices = sxExportablePhotoIndices();
+            if (!indices.length) return [];
+            const first = indices[0];
+            return [ first, ...[ ...exportPhotoSelection ].filter(t => t !== first && indices.includes(t)) ].sort((e, t) => e - t);
         }
         function sxCloseExportChooser() {
             kf = null, xf.clear(), exportPhotoSelection.clear(), Sf = !1, $f = !0, sxCloseModalDialog(km);
@@ -172,7 +191,7 @@
         function sxBuildProfileExport(t, n = {}) {
             const i = Boolean(n.includeProfileInfo), a = void 0 === n.background ? "black" : n.background, r = void 0 === n.format ? "png-lowres" : n.format, o = !1 !== n.blind, s = void 0 === n.allowedIds ? new Set : n.allowedIds, l = void 0 === n.photoIndices ? [] : n.photoIndices, c = s instanceof Set ? new Set(s) : new Set(s || []), d = Array.isArray(l) ? l.slice() : [];
             return "pdf" === r ? sxExportVisibleMapPdf(t, {
-                photoIndices: d,
+                viewUntil: n.viewUntil || 0, photoIndices: d,
                 includeProfileInfo: i,
                 background: a,
                 blind: o,
@@ -190,7 +209,7 @@
         const SX_EXPORT_FORMATS = {
             hypermap: {
                 buttonLabel: "Download .CapadesIO",
-                description: "Preferred format for sharing, waving, and backups. Compact JSON profile data — pure data with no scripts, safe to open anywhere, and ready to re-import.",
+                description: "Preferred format for sharing, waving, and backups. Encrypted profile data — pure data with no scripts; a text editor sees only ciphertext, and the app re-imports it in one tap.",
                 usesBackground: !1,
                 usesPaperSize: !1
             },
@@ -237,7 +256,48 @@
                 usesPaperSize: !1
             }
         };
+
+        // Selectable-skins bundle (2026-12-19, Jason): one .CapadesIO
+        // file can carry this person on several maps. Candidates are
+        // loaded records with the same profile ID (identity) on other
+        // skins; the current skin is ticked by default, every other
+        // map is opt-in — so Sex rides only when exporting from Sex
+        // or explicitly ticked, never by accident into a church share.
+        function sxExportMapCandidates(e) {
+            const uuid = profileUuids[e], cur = String(window.SX.SX_ACTIVE_SKIN || "sexcapades").toLowerCase(), bySkin = new Map;
+            Object.keys(vt).forEach(id => {
+                if (!vt[id] || sampleProfileFlags[id] || (ft[id] && "group" === ft[id].kind)) return;
+                if (id !== e && (!uuid || profileUuids[id] !== uuid)) return;
+                const skin = String(profileSkins[id] || cur).toLowerCase();
+                if (!bySkin.has(skin) || id === e) bySkin.set(skin, id);
+            });
+            return [ ...bySkin.entries() ].map(([skin, id]) => ({ skin, id, current: skin === cur }))
+                .sort((a, b) => (b.current - a.current) || a.skin.localeCompare(b.skin));
+        }
+        function sxRenderExportMaps(e) {
+            const row = document.getElementById("exportMapsRow"), list = document.getElementById("exportMapsList");
+            if (!row || !list) return;
+            const cands = sxExportMapCandidates(e), skins = window.SX.SX_SKINS || {};
+            list.innerHTML = cands.map(c => `<label class="contact-export-optin"><input type="checkbox" data-export-map="${c.id}" data-export-skin="${c.skin}"${c.current ? " checked" : ""}/><span>${sxEscapeHtmlText((skins[c.skin] && skins[c.skin].name) || c.skin)}${c.current ? " (this map)" : ""}</span></label>`).join("");
+            row.hidden = cands.length < 2 || "hypermap" !== (exportFormatSelect && exportFormatSelect.value);
+        }
+        function sxSelectedExportMaps() {
+            return [ ...document.querySelectorAll("[data-export-map]:checked") ].map(el => ({ id: el.dataset.exportMap, skin: el.dataset.exportSkin }));
+        }
         function sxSyncExportFormatUi() {
+            const backupRow=document.getElementById("backupExportRow");
+            if(backupRow)backupRow.hidden=exportFormatSelect?.value!=="hypermap";
+            const mapsRow=document.getElementById("exportMapsRow");
+            if(mapsRow && kf) mapsRow.hidden = exportFormatSelect?.value!=="hypermap" || sxExportMapCandidates(kf).length < 2;
+            const actualRow=document.getElementById("actualExportRow");
+            const sxActualInScope=Boolean(kf && !$f && Object.keys(sxActualRatings[kf]||{}).some(id=>xf.has(id) && sxTopicPassesVeil(id,kf)));
+            if(actualRow)actualRow.hidden=!(sxActualInScope && exportFormatSelect?.value==="hypermap");
+            // QR actuals (owner-authorized 2026-12-13, D028): the sync
+            // card / QR sheet control defaults OFF - omitted unless the
+            // owner of the profile explicitly includes it. This diverges
+            // from the profile-file toggle above, which defaults on.
+            const actualQrRow=document.getElementById("actualQrExportRow");
+            if(actualQrRow)actualQrRow.hidden=!(sxActualInScope && ["card","qr"].includes(exportFormatSelect?.value));
             const key = exportFormatSelect && SX_EXPORT_FORMATS[exportFormatSelect.value] ? exportFormatSelect.value : "hypermap", meta = SX_EXPORT_FORMATS[key];
             exportFormatDesc && (exportFormatDesc.textContent = meta.description),
             runProfileExportBtn && (runProfileExportBtn.textContent = meta.buttonLabel),
@@ -311,42 +371,54 @@
             const t = (dt[e] || []).length;
             exportPhotoSelection = new Set(Array.from({ length: t }, (e, t) => t));
             const veilOn = "function" == typeof sxIsVeilEnabled && sxIsVeilEnabled(e);
-            $m.textContent = `Exports what's currently visible on your map. Every format limits embedded profile data to those same visible topics${veilOn ? " and strips all Veiled topics" : ""}${t ? ` and can include ${t} attached ${1 === t ? "photo" : "photos"} when profile info is included` : ""}.`,
-            sxRenderExportDisclosure(e, xf);
+            $m.textContent = `Exports what's currently visible on your map. Every format limits embedded profile data to those same visible topics${veilOn ? " and strips all Veiled topics" : ""}${t ? ` and can include ${t} attached ${1 === t ? "photo" : "photos"} when profile info is included` : ""}.`;
+            const actualToggle=document.getElementById("includeActualExperience"); if(actualToggle)actualToggle.checked=true;
+            const actualQrToggle=document.getElementById("includeActualExperienceQr"); if(actualQrToggle)actualQrToggle.checked=false;
+            sxRenderExportDisclosure(e, xf), sxRenderExportMaps(e);
             const isCompExport = Boolean((ft[e] && "group" === ft[e].kind) || ("function" == typeof sxComparisonActive && sxComparisonActive()));
             exportComparisonConsentNote && (exportComparisonConsentNote.hidden = !isCompExport);
             sxSyncProfileInfoToggle(), Mm.value = String(nt[e] || ""), sxRefreshExportAboutCount(), sxSyncExportFormatUi(), sxOpenModalDialog(km);
         }
         function sxRunSelectedProfileExport(a) {
             const n = kf, i = new Set(xf), r = Boolean(Sf), o = Boolean($f), s = (km.querySelector("input[name=exportBackground]:checked") || {}).value || "black", l = "a4" === (e.byId("syncCardPaperSize") || {}).value ? "a4" : "letter", c = selectedExportPhotos();
+            const includeActual=document.getElementById("includeActualExperience")?.checked===true;
+            const backupExport=document.getElementById("backupProfileExport")?.checked===true;
+            const viewUntilHours=Number(document.getElementById("exportViewUntil")?.value||0);
+            const viewUntil=backupExport||!viewUntilHours?0:Date.now()+viewUntilHours*3600000;
+            const includeActualQr=document.getElementById("includeActualExperienceQr")?.checked===true;
             sxCloseExportChooser(), n && sxProfileRatings[n] && (r && (nt[n] = String(Mm.value || "").trim().slice(0, 975)),
             "hypermap" === a ? sxExportProfileHypermap(n, {
+                bundleMaps: o ? [] : sxSelectedExportMaps(),
+                backup: backupExport, viewUntil,
+                includeActual,
                 includeProfileInfo: r,
                 blind: o,
                 allowedIds: i
             }) : "qr" === a ? sxExportProfileQrSheet(n, {
+                includeActual: includeActualQr,
                 includeProfileInfo: r,
                 blind: o,
                 allowedIds: i
             }) : "card" === a ? sxExportSyncCardPages(n, {
+                includeActual: includeActualQr,
                 includeProfileInfo: r,
                 blind: o,
                 background: s,
                 paperSize: l,
                 allowedIds: i
             }) : "svg" === a ? sxExportLiveMapSvg(n, {
-                includeProfileInfo: r,
+                viewUntil, includeProfileInfo: r,
                 blind: o,
                 background: s,
                 allowedIds: i
             }) : "svgz" === a ? sxExportLiveMapSvg(n, {
-                includeProfileInfo: r,
+                viewUntil, includeProfileInfo: r,
                 blind: o,
                 background: s,
                 allowedIds: i,
                 compressed: !0
             }) : sxBuildProfileExport(n, {
-                includeProfileInfo: r,
+                viewUntil, includeProfileInfo: r,
                 background: s,
                 format: "pdf" === a ? "pdf" : "zoom" === a ? "png-lowres" : "png",
                 blind: o,
@@ -359,7 +431,7 @@
         }), km.addEventListener("cancel", e => {
             e.preventDefault(), sxCloseExportChooser();
         }), Em.addEventListener("change", sxSyncProfileInfoToggle), Cm.addEventListener("change", () => {
-            $f = Boolean(Cm.checked);
+            $f = Boolean(Cm.checked); sxSyncExportFormatUi();
         }), Mm.addEventListener("input", sxRefreshExportAboutCount),
         exportFormatSelect && exportFormatSelect.addEventListener("change", sxSyncExportFormatUi),
         runProfileExportBtn && runProfileExportBtn.addEventListener("click", () => {
@@ -387,19 +459,83 @@
                 persistent: !0
             });
             _g.open && sxCloseModalDialog(_g), !ft[t] && (sxFillOpenerMessage(), sxOpenModalDialog(e.byId("openerDialog")));
-        }), e.byId("openNegotiation") && e.byId("openNegotiation").addEventListener("click", function() {
+        }), e.byId("openNegotiation") && e.byId("openNegotiation").addEventListener("click", async function() {
+            /* Freeze guard (Jason, 2026-12-20: entering Setter froze
+               the tab): one Setter open at a time — repeat clicks
+               while the pack loads / panel composes must not stack
+               composes on the main thread. */
+            if (window.__sxSetterOpening) return;
+            window.__sxSetterOpening = true;
+            /* raw timer: must survive bfcache/pagehide — flag reset: setter opening latch */ setTimeout(function () { window.__sxSetterOpening = false; }, 4000);
+            /* Option B gate (2026-12-07): the Setter module
+               rides in the lazy Scribe pack. Await the pack before
+               any synchronous Setter compose runs, so a first click
+               can never meet a pack load-stub (which silently flipped
+               the play genre into moderation mode). A failed load is
+               a visible error, not a half-open Setter. */
+            const sxSetterPackPending = window.SX.sxPackLoaded && !window.SX.sxPackLoaded("scribe");
+            if (sxSetterPackPending) sxShowStatusToast("Loading Setter…", { persistent: !0 });
+            try {
+                await window.SX.sxLoadScribe();
+                if (sxSetterPackPending) sxClearStatusToast();
+            } catch (_) {
+                return void sxShowStatusToast("Setter could not be loaded — check your connection and try again.", {
+                    tone: "error",
+                    persistent: !0
+                });
+            }
+            /* Yield once so the loading toast paints before the
+               synchronous compose below takes the main thread. */
+            await new Promise(function (resolve) { SexcapadesRuntime.TimerManager.setTimeout(resolve, 0); });
             const t = function() {
                 const e = sxListLiveSelections().filter(e => vt[e]);
-                if (e.length >= 2) return e;
+                if (e.length >= 1) return e;
                 const t = sxActiveGroupRecord(), n = (t?.sourceIds || []).filter(e => vt[e]);
-                return n.length >= 2 ? n : [];
+                if (n.length >= 1) return n;
+                // Active profile fallback (Jason report 2026-12-13):
+                // a loaded profile can be active on its tab while the
+                // multi-select set is empty (deselected, or restored
+                // from profile memory without a selection). That is
+                // still one person in play — the Setter opens for
+                // them instead of silently refusing to open.
+                const scoring = (typeof sxScoringProfileIds === "function" ? sxScoringProfileIds() : []).filter(e => vt[e]);
+                return scoring.length >= 1 ? scoring : [];
             }();
-            if (t.length < 2) return;
-            const i = sxSceneNegotiationData(t), a = e.byId("negotiationPanel"), r = sxSceneCastPrefs(t), isMod = sxSetterIsModeration(), mod = isMod ? sxSetterModerationData(t) : null, setterSpec = window.__SX_SETTER || null, skinKey = String((window.__SX_ACTIVE_SKIN || "sexcapades") + ":" + (isMod ? "mod" : "play")), partKey = t.join(",");
-            e.byId("negotiationSubtitle").textContent = isMod ? `${i.names.join(" + ")} · ${(setterSpec && setterSpec.panel && setterSpec.panel.subtitleSuffix) || "the ground rules stay in every discussion plan."}` : `${i.names.join(" + ")} · limits stay out of every play suggestion.`, e.byId("negotiationProfiles").textContent = i.names.join(" + ");
+            // Zero profiles (2026-12-09, owner ruling): the Setter
+            // outlines a talk about the map itself, straight from
+            // the map — no picker. With a selection in effect, open
+            // the standard Setter dialog prepped for it; otherwise
+            // start the default selection (the whole map: all topics,
+            // all archetype voices, Communion) and open the dialog
+            // on it. The pack is already loaded by the gate above,
+            // so the opener is defined. When the map has nothing to
+            // talk about, say so instead of opening an empty dialog.
+            if (typeof window.SX.sxZeroProfileSelected === "function" && window.SX.sxZeroProfileSelected()) {
+                var openZeroProfileSetter = function () {
+                    if (typeof window.SX.sxOpenZeroProfileSetter === "function") window.SX.sxOpenZeroProfileSetter();
+                };
+                if (typeof window.SX.sxZeroProfileActive === "function" && window.SX.sxZeroProfileActive()) openZeroProfileSetter();
+                else if (typeof window.SX.sxMapTalkStartDefault === "function" && window.SX.sxMapTalkStartDefault()) openZeroProfileSetter();
+                else sxShowStatusToast("This map has no recorded archetype positions to talk about.", { tone: "error", persistent: !0 });
+                return;
+            }
+            if (t.length < 1) return void sxShowStatusToast("Setter needs a profile in play — load or select a profile, then open Setter again.", { tone: "error", persistent: !0 });
+            // Personal Setter (2026-12-09): clear the zero-profile
+            // marker here. The Setter dialog is a page section, not
+            // a <dialog>, so its "close" listener never fires and the
+            // marker would otherwise survive into a later personal
+            // open. The marker is validated against live map data
+            // before it can divert anything, but it must not survive
+            // — a personal Setter always starts clean, with its
+            // operation field visible again.
+            if (ty && ty.dataset.mapTalk) delete ty.dataset.mapTalk;
+            var opField = e.byId("setterOperationField");
+            if (opField) opField.hidden = false;
+            const i = sxSceneNegotiationData(t), a = e.byId("negotiationPanel"), r = sxSceneCastPrefs(t), isMod = sxSetterIsModeration(), mod = isMod ? sxSetterModerationData(t) : null, setterSpec = window.SX.SX_SETTER || null, skinKey = String((window.SX.SX_ACTIVE_SKIN || "sexcapades") + ":" + (isMod ? "mod" : "play")), partKey = t.join(",");
+            e.byId("negotiationSubtitle").textContent = isMod ? `${(setterSpec && setterSpec.panel && setterSpec.panel.subtitleSuffix) || "the ground rules stay in every scene guide."}` : "Limits stay out of every play suggestion.", e.byId("negotiationProfiles").textContent = i.names.join(" + ");
             const reuseExistingPanel = Boolean(a && a.children.length > 0 && ty && ty.dataset.participants === partKey && ty.dataset.setterSkinKey === skinKey);
             if (!reuseExistingPanel) {
-                n(a, isMod ? sxSetterModerationPanelHtml(i, mod) : `<p class="sx-stamp">${sxEscapeHtmlText(sxWriterStamp(i.ids))}</p><fieldset class="guide-block guide-block-limits"><legend>${sxMarkHeading("limit")} + red topics</legend><div class="guide-limits-grid">${i.names.map((e, t) => `<div class="guide-limit-group"><h5>${sxEscapeHtmlText(e)} · ${sxMarkLabel("limit").label.toLowerCase()}s</h5><ul>${sxListItemMarkup(i.terms[t] ? i.limits[t].concat(`Terms (binding): "${i.terms[t]}"`) : i.limits[t], "None marked.")}</ul></div><div class="guide-limit-group"><h5>${sxEscapeHtmlText(e)} · red topics</h5><ul>${sxListItemMarkup(i.reds[t], "None rated red.")}</ul></div>`).join("")}</div></fieldset><section class="guide-block guide-block-mutual"><h4>Mutual exclusions — both partners rated deep-red</h4><ul>${sxListItemMarkup(i.mutuals, "No topic is rated deep-red by both partners.")}</ul></section><section class="guide-block guide-block-discuss"><h4>Discuss first</h4><ul>${sxListItemMarkup(i.discuss, "No green-versus-red clashes found.")}</ul></section><section class="guide-block"><h4>Fill out before play</h4><div class="negotiation-fields"><label class="negotiation-field"><span>Safewords + nonverbal stop signals</span><small>Choose a shared system, define exactly what slows or stops play, and name a backup signal for anyone who cannot speak.</small><div class="signal-presets" role="group" aria-label="Common stop-signal starters"><label class="signal-preset"><input data-signal-preset="Stoplight: green = continue, yellow = slow down/check in, red = stop." type="checkbox"/>Stoplight</label><label class="signal-preset"><input data-signal-preset="Nonverbal stop: drop a held object." type="checkbox"/>Drop object</label><label class="signal-preset"><input data-signal-preset="Nonverbal stop: three firm taps." type="checkbox"/>Three taps</label></div><textarea data-negotiation-safewords placeholder="Example: green = continue; yellow = slow and check in; red = stop. If speech is difficult, dropping the held object or three firm taps means stop.">${sxEscapeHtmlText(r.safewords)}</textarea></label>${i.names.map((e, t) => `<label class="negotiation-field"><span>${sxEscapeHtmlText(e)} · aftercare needs</span><small>Write what ${sxEscapeHtmlText(e)} needs immediately after play and later: touch or space, reassurance, water or food, cleanup, medication or accessibility needs, check-in timing, and anything to avoid.</small><textarea data-negotiation-aftercare="${sxEscapeHtmlText(i.ids[t])}" placeholder="Example: water first, then quiet cuddling; no debrief until tomorrow; text check-in by noon…">${sxEscapeHtmlText(r.aftercare[i.ids[t]] || "")}</textarea></label>`).join("")}</div><h5>Rated aftercare preferences from the map</h5><p class="guide-source-intro">These suggestions come from each profile’s <strong>Connection &amp; aftercare</strong> ratings. Put lasting personal aftercare details in a note on an aftercare map topic; use the boxes above to confirm what applies to this specific plan.</p>${i.names.map((e, t) => `<strong>${sxEscapeHtmlText(e)}</strong><ul>${sxListItemMarkup(i.ratedAftercare[t], "None recorded.")}</ul>`).join("")}</section><section class="guide-block"><h4>Play guide source material</h4><p class="guide-source-intro">This is the profile-derived idea pool the AI may arrange into a guide. It is not an agreement: the limits, stop signals, aftercare fields, and decisions above are the binding checklist.</p><div class="guide-source-grid"><div class="guide-source-group"><h5>Warm-up ideas</h5><ul>${sxListItemMarkup(i.warmup, "Agree on a gentle start together.")}</ul></div><div class="guide-source-group"><h5>Main-play ideas</h5><ul>${sxListItemMarkup(i.main, "No shared green/green main-play topic is recorded.")}</ul></div><div class="guide-source-group"><h5>Aftercare ideas</h5><ul>${sxListItemMarkup(i.aftercare, "Agree on aftercare before starting.")}</ul></div><div class="guide-source-group"><h5>${sxIsVanillaSkin() ? "Red-line-excluded" : "Hard-excluded"}</h5><ul>${sxListItemMarkup([ ...new Set(i.excluded.concat(i.mutuals)) ].concat(i.names.map((e, t) => i.terms[t] ? e + ` — ${sxIsVanillaSkin() ? "red lines" : "hard limits"} named in Terms (binding), quoted above` : "").filter(Boolean)), "None marked.")}</ul></div><div class="guide-source-group"><h5>${sxMarkLabel("fantasyonly").label} — excluded from practical ${sxIsVanillaSkin() ? "plans" : "play"}</h5><ul>${sxListItemMarkup(i.fantasy || [], `No ${sxMarkLabel("fantasyonly").label.toLowerCase().replace(" ", "-")} topics are in the shared pool.`)}</ul></div><div class="guide-source-group"><h5>Teasers — soft no revisited at the current Heat</h5><ul>${sxListItemMarkup(i.teasers || [], "No soft-no topics are teaser-eligible at the current settings.")}</ul></div></div></section>`);
+                n(a, isMod ? sxSetterModerationPanelHtml(i, mod) : `${sxCompareSettingsBlockHtml(i.ids)}<fieldset class="guide-block guide-block-limits"><legend>${sxMarkHeading("limit")} + red topics</legend><div class="guide-limits-grid">${i.names.map((e, t) => `<div class="guide-limit-group"><h5>${sxEscapeHtmlText(e)} · ${sxMarkLabel("limit").label.toLowerCase()}s</h5><ul>${sxListItemMarkup(i.terms[t] ? i.limits[t].concat(`Terms (binding): "${i.terms[t]}"`) : i.limits[t], "None marked.")}</ul></div><div class="guide-limit-group"><h5>${sxEscapeHtmlText(e)} · red topics</h5><ul>${sxListItemMarkup(i.reds[t], "None rated red.")}</ul></div>`).join("")}</div></fieldset><section class="guide-block guide-block-mutual"><h4>Mutual exclusions — both partners rated deep-red</h4><ul>${sxListItemMarkup(i.mutuals, "No topic is rated deep-red by both partners.")}</ul></section><section class="guide-block guide-block-discuss"><h4>Discuss first</h4><ul>${sxListItemMarkup(i.discuss, "No green-versus-red clashes found.")}</ul></section><section class="guide-block"><h4>Fill out before play</h4><div class="negotiation-fields"><label class="negotiation-field"><span>Safewords + nonverbal stop signals</span><small>Choose a shared system, define exactly what slows or stops play, and name a backup signal for anyone who cannot speak.</small><div class="signal-presets" role="group" aria-label="Common stop-signal starters"><label class="signal-preset"><input data-signal-preset="Stoplight: green = continue, yellow = slow down/check in, red = stop." type="checkbox"/>Stoplight</label><label class="signal-preset"><input data-signal-preset="Nonverbal stop: drop a held object." type="checkbox"/>Drop object</label><label class="signal-preset"><input data-signal-preset="Nonverbal stop: three firm taps." type="checkbox"/>Three taps</label></div><textarea data-negotiation-safewords placeholder="Example: green = continue; yellow = slow and check in; red = stop. If speech is difficult, dropping the held object or three firm taps means stop.">${sxEscapeHtmlText(r.safewords)}</textarea></label>${i.names.map((e, t) => `<label class="negotiation-field"><span>${sxEscapeHtmlText(e)} · aftercare needs</span><small>Write what ${sxEscapeHtmlText(e)} needs immediately after play and later: touch or space, reassurance, water or food, cleanup, medication or accessibility needs, check-in timing, and anything to avoid.</small><textarea data-negotiation-aftercare="${sxEscapeHtmlText(i.ids[t])}" placeholder="Example: water first, then quiet cuddling; no debrief until tomorrow; text check-in by noon…">${sxEscapeHtmlText(r.aftercare[i.ids[t]] || "")}</textarea></label>`).join("")}</div><h5>Rated aftercare preferences from the map</h5><p class="guide-source-intro">These suggestions come from each profile’s <strong>Connection &amp; aftercare</strong> ratings. Put lasting personal aftercare details in a note on an aftercare map topic; use the boxes above to confirm what applies to this specific plan.</p>${i.names.map((e, t) => `<strong>${sxEscapeHtmlText(e)}</strong><ul>${sxListItemMarkup(i.ratedAftercare[t], "None recorded.")}</ul>`).join("")}</section><section class="guide-block"><h4>Scene guide source material</h4><p class="guide-source-intro">This is the profile-derived idea pool the AI may arrange into a guide. It is not an agreement: the limits, stop signals, aftercare fields, and decisions above are the binding checklist.</p><div class="guide-source-grid"><div class="guide-source-group"><h5>Warm-up ideas</h5><ul>${sxListItemMarkup(i.warmup, "Agree on a gentle start together.")}</ul></div><div class="guide-source-group"><h5>Main-play ideas</h5><ul>${sxListItemMarkup(i.main, "No shared green/green main-play topic is recorded.")}</ul></div><div class="guide-source-group"><h5>Aftercare ideas</h5><ul>${sxListItemMarkup(i.aftercare, "Agree on aftercare before starting.")}</ul></div><div class="guide-source-group"><h5>${sxIsVanillaSkin() ? "Red-line-excluded" : "Hard-excluded"}</h5><ul>${sxListItemMarkup([ ...new Set(i.excluded.concat(i.mutuals)) ].concat(i.names.map((e, t) => i.terms[t] ? e + ` — ${sxIsVanillaSkin() ? "red lines" : "hard limits"} named in Terms (binding), quoted above` : "").filter(Boolean)), "None marked.")}</ul></div><div class="guide-source-group"><h5>${sxMarkLabel("fantasyonly").label} — excluded from practical ${sxIsVanillaSkin() ? "plans" : "play"}</h5><ul>${sxListItemMarkup(i.fantasy || [], `No ${sxMarkLabel("fantasyonly").label.toLowerCase().replace(" ", "-")} topics are in the shared pool.`)}</ul></div><div class="guide-source-group"><h5>Teasers — soft no revisited at the current Heat</h5><ul>${sxListItemMarkup(i.teasers || [], "No soft-no topics are teaser-eligible at the current settings.")}</ul></div></div></section>`);
                 // The safeword/aftercare inputs exist only on Sexcapades:
                 // a moderation skin has no safewords or aftercare to save,
                 // so the listener (which reads the safewords textarea) is
@@ -408,7 +544,7 @@
                     a.__sxNegotiationInputWired = true;
                     a.addEventListener("input", () => {
                         const curIds = String(e.byId("negotiationDialog")?.dataset.participants || "").split(",").filter(Boolean);
-                        if (curIds.length < 2) return;
+                        if (curIds.length < 1) return;
                         const curState = sxSceneCastPrefs(curIds), swEl = a.querySelector("[data-negotiation-safewords]");
                         if (swEl) curState.safewords = swEl.value;
                         a.querySelectorAll("[data-negotiation-aftercare]").forEach(el => {
@@ -436,8 +572,49 @@
                 e.byId("setterNegotiationLength") && (e.byId("setterNegotiationLength").value = r.negotiationLength || "1");
                 e.byId("setterNegotiationLengthUnit") && (e.byId("setterNegotiationLengthUnit").value = r.negotiationLengthUnit || "pages");
             }
+            const scoutEl = e.byId("sceneScoutDialog");
+            scoutEl && scoutEl.open && sxCloseModalDialog(scoutEl);
+            // Personal Setter: the paste-back field belongs to a talk
+            // about the map, not a personal scene — hide it and clear
+            // any suggestions from a zero-profile talk.
+            var setterPasteWrap = e.byId("setterResponsePasteWrap");
+            if (setterPasteWrap) setterPasteWrap.hidden = true;
+            var setterSugg = e.byId("setterRatingSuggestions");
+            if (setterSugg) { setterSugg.replaceChildren(); setterSugg.hidden = true; }
+            var setterRStatus = e.byId("setterRatingStatus");
+            if (setterRStatus) setterRStatus.textContent = "";
             sxStoreSceneGuide(t, i, mod), e.byId("negotiationDialog").dataset.participants = partKey, e.byId("negotiationDialog").dataset.setterSkinKey = skinKey, sxOpenModalDialog(e.byId("negotiationDialog"));
         }), e.byId("closeOpener").onclick = () => sxCloseModalDialog(ey), e.byId("closeNegotiation") && (e.byId("closeNegotiation").onclick = () => sxCloseModalDialog(ty)),
+        // Setter paste-back (rating driver, owner ruling 2026-12-09):
+        // the AI's single reply is pasted here; its predicted-ratings
+        // block is parsed and the dialog offers a Go to Hot List
+        // button — confirming happens on deck, not in the dialog.
+        // Only live during a talk about the map (zero-profile
+        // context); a personal Setter has no map-talk topics to
+        // validate against, so the field is hidden there.
+        (() => {
+            var paste = e.byId("setterResponsePaste");
+            if (!paste || paste.__sxRatingPasteWired) return;
+            paste.__sxRatingPasteWired = true;
+            paste.addEventListener("input", () => {
+                var SX = window.SX || {};
+                var container = e.byId("setterRatingSuggestions");
+                var statusEl = e.byId("setterRatingStatus");
+                if (typeof SX.sxHandleRatingPaste !== "function") return;
+                if (typeof SX.sxZeroProfileActive !== "function" || !SX.sxZeroProfileActive()) {
+                    if (container) { container.replaceChildren(); container.hidden = true; }
+                    if (statusEl) statusEl.textContent = "";
+                    return;
+                }
+                var ctx = SX.sxMapTalkContext;
+                SX.sxHandleRatingPaste(paste.value, ctx ? ctx.topicIds : [], container, statusEl);
+                // A successful parse renders the Go to Hot List button
+                // inside the (collapsed) paste-back triangle — open it
+                // so the button is seen.
+                var pasteDetails = e.byId("setterResponsePasteDetails");
+                if (pasteDetails && container && container.children.length) pasteDetails.open = true;
+            });
+        })(),
         ey.addEventListener("click", e => {
             e.target === ey && sxCloseModalDialog(ey);
         }), ey.addEventListener("cancel", e => {
@@ -449,27 +626,71 @@
                 throughOnEmpty: !0
             });
         }), e.byId("nextOpenerMessage") && e.byId("nextOpenerMessage").addEventListener("click", sxFillOpenerMessage), e.byId("copyNegotiation") && e.byId("copyNegotiation").addEventListener("click", async () => {
-            setterParticipantIds(), await sxCopyText(playGuidePromptText(), e.byId("negotiationCopyStatus"), sxSetterIsModeration() ? "AI discussion-plan prompt copied" : "AI play-guide prompt copied", "Copy failed", e.byId("negotiationDialog"));
+            await window.SX.sxLoadScribe().catch((e) => { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("06d1-export-dialog.js:629", e); });
+            setterParticipantIds(), await sxCopyText(playGuidePromptText(), e.byId("negotiationCopyStatus"), sxSetterIsModeration() ? "AI story-guide prompt copied" : "AI story-guide prompt copied", "Copy failed", e.byId("negotiationDialog"));
         }), e.byId("copyNegotiationGuide") && e.byId("copyNegotiationGuide").addEventListener("click", async () => {
+            await window.SX.sxLoadScribe().catch((e) => { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("06d1-export-dialog.js:632", e); });
             const t = e.byId("negotiationPanel");
             setterParticipantIds(), await sxCopyText(t.dataset.negotiationGuide || "", e.byId("negotiationGuideStatus"), sxSetterIsModeration() ? "Discussion agreement copied" : "Negotiation guide copied", "Copy failed", e.byId("negotiationDialog"));
-        }), e.byId("downloadNegotiationGuide") && e.byId("downloadNegotiationGuide").addEventListener("click", () => {
+        }), e.byId("downloadNegotiationGuide") && e.byId("downloadNegotiationGuide").addEventListener("click", async () => {
+            await window.SX.sxLoadScribe().catch((e) => { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("06d1-export-dialog.js:636", e); });
             const ids = setterParticipantIds();
             const t = e.byId("negotiationPanel"), text = t?.dataset.negotiationGuide || "", status = e.byId("negotiationGuideStatus");
             if (!text) return void (status && (status.textContent = "Select two profiles first."));
             const names = sxFilenameSlug(ids.map(id => wt[id] || id).join("-"), "profiles"), blob = new Blob([ text + "\n" ], {
                 type: "text/plain;charset=utf-8"
             }), url = URL.createObjectURL(blob), a = document.createElement("a");
-            a.href = url, a.download = `${sxSkinDownloadPrefix()}-${names}-${sxSetterIsModeration() ? "discussion-agreement" : "negotiation-guide"}.txt`, a.hidden = !0, document.body.appendChild(a), a.click(), a.remove(), setTimeout(() => URL.revokeObjectURL(url), 0), status && (status.textContent = sxSetterIsModeration() ? "Discussion agreement downloaded." : "Negotiation guide downloaded.");
-        }), e.byId("downloadPlayGuide") && e.byId("downloadPlayGuide").addEventListener("click", () => {
+            a.href = url, a.download = `${sxSkinDownloadPrefix()}-${names}-${sxSetterIsModeration() ? "discussion-agreement" : "negotiation-guide"}.txt`, a.hidden = !0, document.body.appendChild(a), a.click(), a.remove(), SexcapadesRuntime.TimerManager.setTimeout(() => URL.revokeObjectURL(url), 0), status && (status.textContent = sxSetterIsModeration() ? "Discussion agreement downloaded." : "Negotiation guide downloaded.");
+        }), e.byId("downloadPlayGuide") && e.byId("downloadPlayGuide").addEventListener("click", async () => {
+            await window.SX.sxLoadScribe().catch((e) => { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("06d1-export-dialog.js:645", e); });
             const ids = setterParticipantIds();
             const t = e.byId("negotiationPanel"), text = playGuidePromptText(), status = e.byId("negotiationCopyStatus");
             if (!text) return void (status && (status.textContent = "Select two profiles first."));
             const names = sxFilenameSlug(ids.map(id => wt[id] || id).join("-"), "profiles"), blob = new Blob([ text + "\n" ], {
                 type: "text/plain;charset=utf-8"
             }), url = URL.createObjectURL(blob), a = document.createElement("a");
-            a.href = url, a.download = `${sxSkinDownloadPrefix()}-${names}-${sxSetterIsModeration() ? "discussion-plan-prompt" : "play-guide-prompt"}.txt`, a.hidden = !0, document.body.appendChild(a), a.click(), a.remove(), setTimeout(() => URL.revokeObjectURL(url), 0), status && (status.textContent = sxSetterIsModeration() ? "Discussion plan prompt downloaded." : "Play guide prompt downloaded.");
-        }), exportPhotoGrid.addEventListener("click", e => {
+            a.href = url, a.download = `${sxSkinDownloadPrefix()}-${names}-${sxSetterIsModeration() ? "story-guide-prompt" : "story-guide-prompt"}.txt`, a.hidden = !0, document.body.appendChild(a), a.click(), a.remove(), SexcapadesRuntime.TimerManager.setTimeout(() => URL.revokeObjectURL(url), 0), status && (status.textContent = sxSetterIsModeration() ? "Scene guide prompt downloaded." : "Scene guide prompt downloaded.");
+        }), (() => {
+            // Operation stance set (Jason, 2026-12-20, pared):
+            // ONE set surfaced, following the chosen operation.
+            // Copy stance set, Copy prose prompt and Download
+            // sit in its header, present open or closed, normal
+            // flow — the same convention as the Agreements and
+            // session plan headers. The text is the stored
+            // canonical stance set (or set + prose addendum) for
+            // the chosen operation; setterParticipantIds()
+            // refreshes it first so a copy never carries a stale
+            // cast or a stale operation.
+            const refresh = async (tag) => {
+                await window.SX.sxLoadScribe().catch((err) => { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("06d1-export-dialog.js:" + tag, err); });
+                return setterParticipantIds();
+            };
+            const copyBtn = e.byId("copyOpSet"), dlBtn = e.byId("downloadOpSet");
+            copyBtn && copyBtn.addEventListener("click", async () => {
+                await refresh("op-set-copy");
+                const t = e.byId("negotiationPanel");
+                const title = t?.dataset.operationStanceSetTitle || "Operation";
+                await sxCopyText(t?.dataset.operationStanceSet || "", e.byId("opSetStatus"), title + " stance set copied", "Copy failed", e.byId("negotiationDialog"));
+            });
+            const proseBtn = e.byId("copyOpSetProse");
+            proseBtn && proseBtn.addEventListener("click", async () => {
+                await refresh("op-set-prose-copy");
+                const t = e.byId("negotiationPanel");
+                const title = t?.dataset.operationStanceSetTitle || "Operation";
+                await sxCopyText(t?.dataset.operationStanceSetProse || "", e.byId("opSetStatus"), title + " prose prompt copied", "Copy failed", e.byId("negotiationDialog"));
+            });
+            dlBtn && dlBtn.addEventListener("click", async () => {
+                const ids = await refresh("op-set-download");
+                const t = e.byId("negotiationPanel"), text = t?.dataset.operationStanceSet || "", status = e.byId("opSetStatus");
+                if (!text) return void (status && (status.textContent = "Select two profiles and an operation first."));
+                const title = t?.dataset.operationStanceSetTitle || "Operation";
+                const slug = t?.dataset.operationStanceSetSlug || "operation-stance-set";
+                const names = sxFilenameSlug(ids.map(id => wt[id] || id).join("-"), "profiles"), blob = new Blob([ text + "\n" ], {
+                    type: "text/plain;charset=utf-8"
+                }), url = URL.createObjectURL(blob), a = document.createElement("a");
+                a.href = url, a.download = `${sxSkinDownloadPrefix()}-${names}-${slug}.txt`, a.hidden = !0, document.body.appendChild(a), a.click(), a.remove(), SexcapadesRuntime.TimerManager.setTimeout(() => URL.revokeObjectURL(url), 0), status && (status.textContent = title + " stance set downloaded.");
+            });
+        })(), exportPhotoGrid.addEventListener("click", e => {
             const t = __sxClosestAction(e.target, "exportPhoto");
             if (!t || t.disabled) return;
             const n = Number(t.dataset.exportPhoto);
@@ -529,7 +750,7 @@
                 });
                 try {
                     Ym.setPointerCapture(e.pointerId);
-                } catch (e) { __sxErrLog("pointer-capture", e); }
+                } catch (e) { window.SX.sxErrLog("pointer-capture", e); }
                 if (2 === Df.size) {
                     const e = [ ...Df.values() ];
                     _f = {
@@ -608,7 +829,7 @@
                 });
                 try {
                     hm.setPointerCapture(e.pointerId);
-                } catch (e) { __sxErrLog("pointer-capture", e); }
+                } catch (e) { window.SX.sxErrLog("pointer-capture", e); }
                 if (2 === ly.size) {
                     const e = [ ...ly.values() ];
                     sy = {
@@ -717,7 +938,7 @@
                 Ey = e.pointerId, vy.classList.add("is-dragging");
                 try {
                     vy.setPointerCapture(e.pointerId);
-                } catch (e) { __sxErrLog("pointer-capture", e); }
+                } catch (e) { window.SX.sxErrLog("pointer-capture", e); }
                 sxSetCropRotation(sxReadCropDialAngle(e), !1), e.preventDefault(), e.stopPropagation();
             }
         }), vy.addEventListener("pointermove", e => {
@@ -758,7 +979,7 @@
             }, my.classList.add("is-dragging");
             try {
                 my.setPointerCapture(e.pointerId);
-            } catch (e) { __sxErrLog("pointer-capture", e); }
+            } catch (e) { window.SX.sxErrLog("pointer-capture", e); }
             e.preventDefault();
         }), my.addEventListener("pointermove", e => {
             $y && $y.pointerId === e.pointerId && Sy && (Sy.cropX = $y.cropX - (e.clientX - $y.startX) / $y.drawWidth,

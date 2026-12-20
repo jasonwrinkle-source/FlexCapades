@@ -5,6 +5,8 @@ catch blocks, so this stub queues their early calls and the real logger drains t
 queue the moment it lands. Same adoption pattern as the __sxInit queue stub. */
 window.__sxErrQueue=window.__sxErrQueue||[];
 if(typeof window.__sxErrLog!=="function"){window.__sxErrLog=function(where,err){window.__sxErrQueue.push([where,err]);};}
+window.SX=window.SX||{};
+if(typeof window.SX.sxErrLog!=="function"){window.SX.sxErrLog=window.__sxErrLog;}
 
 // Age-gate enforcement with a private-browsing fallback. The gate may
 // return ?verified=1 when persistent storage is unavailable.
@@ -24,9 +26,9 @@ if(typeof window.__sxErrLog!=="function"){window.__sxErrLog=function(where,err){
   function storageWorks() {
     try {
       var testKey = 'sexcapades_storage_test';
-      window.localStorage.setItem(testKey, '1');
-      var available = window.localStorage.getItem(testKey) === '1';
-      window.localStorage.removeItem(testKey);
+      /* raw storage: pre-runtime: shell-runtime not loaded yet */ window.localStorage.setItem(testKey, '1');
+      var available = /* raw storage: pre-runtime: shell-runtime not loaded yet */ window.localStorage.getItem(testKey) === '1';
+      /* raw storage: pre-runtime: shell-runtime not loaded yet */ window.localStorage.removeItem(testKey);
       return available;
     } catch (e) {
       return false;
@@ -42,6 +44,7 @@ if(typeof window.__sxErrLog!=="function"){window.__sxErrLog=function(where,err){
 
   function continueWithoutSaving() {
     window.__SEXCAPADES_MEMORY_ONLY = true;
+    window.SX.SEXCAPADES_MEMORY_ONLY = true;
     window.__SEXCAPADES_AGE_BLOCKED = false;
     document.documentElement.classList.remove('age-gate-blocked');
     var box = document.getElementById('ageGateStorageError');
@@ -60,9 +63,10 @@ if(typeof window.__sxErrLog!=="function"){window.__sxErrLog=function(where,err){
     document.getElementById('ageGateContinue').addEventListener('click', continueWithoutSaving);
     document.getElementById('ageGateRetry').addEventListener('click', function () {
       if (storageWorks()) {
-        try { window.localStorage.setItem('sexcapades_age_verified', 'true'); } catch (e) { __sxErrLog("age-gate-storage", e); }
+        try { /* raw storage: pre-runtime: shell-runtime not loaded yet */ window.localStorage.setItem('sexcapades_age_verified', 'true'); } catch (e) { __sxErrLog("age-gate-storage", e); }
         continueWithoutSaving();
         window.__SEXCAPADES_MEMORY_ONLY = false;
+        window.SX.SEXCAPADES_MEMORY_ONLY = false;
       } else {
         document.getElementById('ageGateRetryStatus').textContent = 'Storage is still blocked. You can continue without saving profiles.';
       }
@@ -71,13 +75,14 @@ if(typeof window.__sxErrLog!=="function"){window.__sxErrLog=function(where,err){
 
   var storageAvailable = storageWorks();
   if (storageAvailable) {
-    try { storedVerified = window.localStorage.getItem('sexcapades_age_verified') === 'true'; } catch (e) { __sxErrLog("age-gate-storage", e); }
+    try { storedVerified = /* raw storage: pre-runtime: shell-runtime not loaded yet */ window.localStorage.getItem('sexcapades_age_verified') === 'true'; } catch (e) { __sxErrLog("age-gate-storage", e); }
   }
   if (queryVerified) {
     if (storageAvailable) {
-      try { window.localStorage.setItem('sexcapades_age_verified', 'true'); } catch (e) { __sxErrLog("age-gate-storage", e); }
+      try { /* raw storage: pre-runtime: shell-runtime not loaded yet */ window.localStorage.setItem('sexcapades_age_verified', 'true'); } catch (e) { __sxErrLog("age-gate-storage", e); }
     } else {
       window.__SEXCAPADES_MEMORY_ONLY = true;
+      window.SX.SEXCAPADES_MEMORY_ONLY = true;
     }
     cleanGateParams();
     return;
@@ -115,7 +120,7 @@ if(typeof window.__sxErrLog!=="function"){window.__sxErrLog=function(where,err){
   var bundles={compact:{spokeLen:2.34,subLen:1.02,pad:1.19,repulsion:0},airy:{spokeLen:2.6,subLen:1.2,pad:1.4,repulsion:0},print:{spokeLen:2.08,subLen:0.9,pad:0.91,repulsion:0}};
   var defaults={"spacing":"airy","branchOrder":"landscape-antipodal","propFan":true,"subcatOrder":true,"staggerDensity":false,"stagger":true,"expandAll":true,"crossmin":false,"nudge":false,"showRelations":false,"repulsionEnabled":false,"staticMap":false,"animations":false,"mapSliders":false,"collision":"grow","spokeLen":2.6,"subLen":1.2,"pad":1.4,"repulsion":0,"fontScale":30,"centerRingScale":10,"leafOvergrowth":100,"autoShrinkFactor":0.76,"subcatCloudShrinkFactor":0.76,"branchOverrides":{},"subcatOverrides":{},"kinkOverrides":{},"nodeOverrides":{},"subcatAngleOffsets":{},"kinkAngleOffsets":{},"branchSpokeAutoShrink":{},"subcatSpokeAutoShrink":{},"solverMidline":"repulsion"};
   var effectiveDefaults=defaults;
-  try{var savedDefaultsRaw=window.localStorage?window.localStorage.getItem("sexcapades-layout-savedDefaults"):"";if(savedDefaultsRaw){var savedDefaultsParsed=JSON.parse(savedDefaultsRaw),savedSettings=savedDefaultsParsed&&savedDefaultsParsed.settings;if(savedSettings&&typeof savedSettings==="object"){effectiveDefaults=Object.assign({},defaults);Object.keys(savedSettings).forEach(function(key){if(Object.prototype.hasOwnProperty.call(defaults,key))effectiveDefaults[key]=savedSettings[key]})}}}catch (error) { __sxErrLog("layout-saved-defaults", error); }
+  try{var savedDefaultsRaw=window.localStorage?/* raw storage: pre-runtime: shell-runtime not loaded yet */ window.localStorage.getItem("sexcapades-layout-savedDefaults"):"";if(savedDefaultsRaw){var savedDefaultsParsed=JSON.parse(savedDefaultsRaw),savedSettings=savedDefaultsParsed&&savedDefaultsParsed.settings;if(savedSettings&&typeof savedSettings==="object"){effectiveDefaults=Object.assign({},defaults);Object.keys(savedSettings).forEach(function(key){if(Object.prototype.hasOwnProperty.call(defaults,key))effectiveDefaults[key]=savedSettings[key]})}}}catch (error) { __sxErrLog("layout-saved-defaults", error); }
   var allowed={grow:1,shrink:1,both:1,off:1};
   function tokens(hash){var raw=String(hash||"").replace(/^#/,"");try{raw=decodeURIComponent(raw)}catch (error) { __sxErrLog("hash-decode", error); }return raw?raw.split("&").filter(Boolean):[]}
   function route(hash){var part=tokens(hash).find(function(item){return !/^layout-/i.test(item)});return part?"#"+part.split("?")[0]:""}
@@ -126,7 +131,7 @@ if(typeof window.__sxErrLog!=="function"){window.__sxErrLog=function(where,err){
   var collision=allowed[params["layout-collision"]]?params["layout-collision"]:effectiveDefaults.collision;
   var branchOrderModes={popularity:1,relations:1,"landscape-antipodal":1,stagger:1,alternate:1,subbranches:1,antipodal:1,quadrant:1,branching:1,"complexity-antipodal":1};
   var branchOrder=branchOrderModes[params["layout-branchOrder"]]?params["layout-branchOrder"]:"";
-  if(!branchOrder){try{var storedBranchOrder=window.localStorage?window.localStorage.getItem("sexcapades-layout-branchOrder"):"";if(branchOrderModes[storedBranchOrder])branchOrder=storedBranchOrder}catch (error) { __sxErrLog("layout-storage", error); }}
+  if(!branchOrder){try{var storedBranchOrder=window.localStorage?/* raw storage: pre-runtime: shell-runtime not loaded yet */ window.localStorage.getItem("sexcapades-layout-branchOrder"):"";if(branchOrderModes[storedBranchOrder])branchOrder=storedBranchOrder}catch (error) { __sxErrLog("layout-storage", error); }}
   if(!branchOrder)branchOrder=effectiveDefaults.branchOrder;if(branchOrder==="stagger")branchOrder="landscape-antipodal";
   var branchOverrides=effectiveDefaults.branchOverrides;try{var packed=params["layout-branches"]||"";if(packed){packed=packed.replace(/-/g,"+").replace(/_/g,"/");while(packed.length%4)packed+="=";branchOverrides=JSON.parse(decodeURIComponent(escape(atob(packed))))||{}}}catch(error){branchOverrides={}}function unpackLayoutGroup(token){try{var raw=params[token]||"";if(!raw)return null;raw=raw.replace(/-/g,"+").replace(/_/g,"/");while(raw.length%4)raw+="=";var parsed=JSON.parse(decodeURIComponent(escape(atob(raw))));return parsed&&typeof parsed==="object"?parsed:null}catch(error){return null}}var subcatOverridesPacked=unpackLayoutGroup("layout-subcatOverrides"),kinkOverridesPacked=unpackLayoutGroup("layout-kinkOverrides"),subcatAngleOffsetsPacked=unpackLayoutGroup("layout-subcatAngleOffsets"),kinkAngleOffsetsPacked=unpackLayoutGroup("layout-kinkAngleOffsets"),branchSpokeAutoShrinkPacked=unpackLayoutGroup("layout-branchSpokeAutoShrink"),subcatSpokeAutoShrinkPacked=unpackLayoutGroup("layout-subcatSpokeAutoShrink");window.__SEXCAPADES_LAYOUT={spacing:spacing,stagger:params["layout-stagger"]===undefined?effectiveDefaults.stagger:params["layout-stagger"]==="1",expandAll:params["layout-expandAll"]===undefined?effectiveDefaults.expandAll:params["layout-expandAll"]==="1",collision:collision,crossmin:params["layout-crossmin"]===undefined?effectiveDefaults.crossmin:params["layout-crossmin"]==="1",solverMidline:params["layout-solverMidline"]===undefined?effectiveDefaults.solverMidline:params["layout-solverMidline"],nudge:params["layout-nudge"]===undefined?effectiveDefaults.nudge:params["layout-nudge"]==="1",showRelations:params["layout-showRelations"]===undefined?effectiveDefaults.showRelations:params["layout-showRelations"]==="1",spokeLen:pick("layout-spokeLen",.65,5.2,numericBase.spokeLen),subLen:pick("layout-subLen",.5,2,numericBase.subLen),pad:pick("layout-pad",0,2,numericBase.pad),repulsion:pick("layout-repulsion",0,2,numericBase.repulsion),fontScale:pick("layout-fontScale",1,500,effectiveDefaults.fontScale),centerRingScale:pick("layout-centerRingScale",3,500,effectiveDefaults.centerRingScale),leafOvergrowth:pick("layout-leafOvergrowth",100,500,effectiveDefaults.leafOvergrowth),autoShrinkFactor:pick("layout-autoShrinkFactor",.25,1,effectiveDefaults.autoShrinkFactor),subcatCloudShrinkFactor:pick("layout-subcatCloudShrinkFactor",.25,1,effectiveDefaults.subcatCloudShrinkFactor),repulsionEnabled:params["layout-repulsionEnabled"]===undefined?effectiveDefaults.repulsionEnabled:params["layout-repulsionEnabled"]!=="0",staticMap:params["layout-staticMap"]===undefined?effectiveDefaults.staticMap:params["layout-staticMap"]==="1",animations:params["layout-animations"]===undefined?effectiveDefaults.animations:params["layout-animations"]==="1",branchOrder:branchOrder,propFan:params["layout-propFan"]===undefined?effectiveDefaults.propFan:params["layout-propFan"]==="1",subcatOrder:params["layout-subcatOrder"]===undefined?effectiveDefaults.subcatOrder:params["layout-subcatOrder"]==="1",staggerDensity:params["layout-staggerDensity"]===undefined?effectiveDefaults.staggerDensity:params["layout-staggerDensity"]!=="0",branchOverrides:branchOverrides,subcatOverrides:subcatOverridesPacked!==null?subcatOverridesPacked:(effectiveDefaults.subcatOverrides||{}),kinkOverrides:kinkOverridesPacked!==null?kinkOverridesPacked:(effectiveDefaults.kinkOverrides||{}),subcatAngleOffsets:subcatAngleOffsetsPacked!==null?subcatAngleOffsetsPacked:(effectiveDefaults.subcatAngleOffsets||{}),kinkAngleOffsets:kinkAngleOffsetsPacked!==null?kinkAngleOffsetsPacked:(effectiveDefaults.kinkAngleOffsets||{}),branchSpokeAutoShrink:branchSpokeAutoShrinkPacked!==null?branchSpokeAutoShrinkPacked:(effectiveDefaults.branchSpokeAutoShrink||{}),subcatSpokeAutoShrink:subcatSpokeAutoShrinkPacked!==null?subcatSpokeAutoShrinkPacked:(effectiveDefaults.subcatSpokeAutoShrink||{})};
   var hasLayoutParams=Object.keys(params).some(function(key){return /^layout-/i.test(key)});

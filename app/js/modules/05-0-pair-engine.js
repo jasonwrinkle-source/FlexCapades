@@ -216,9 +216,9 @@
             return "straight" === pairOp ? " ⊙ " : "minus" === pairOp ? " ⊖ " : " ⋈ ";
         }
         function sxMatchKindMeta(kind) {
-            if ("circledot" === kind) return { label: "Straight Talk", glyph: "⊙", term: "" };
-            if ("circleminus" === kind) return { label: "Circle minus", glyph: "⊖", term: "" };
-            return { label: sxTerm("krossmatch"), glyph: "⋈", term: "krossmatch" };
+            if ("circledot" === kind) return { label: "Straight Talk", glyph: "⊙", term: "", meaning: "Common ground: where the selected profiles agree, holding the same side of a question." };
+            if ("circleminus" === kind) return { label: "Circle Minus", glyph: "⊖", term: "", meaning: "The differences: where the selected profiles pull apart, priced by how deep the split runs — indaba material." };
+            return { label: sxTerm("krossmatch"), glyph: "⋈", term: "krossmatch", meaning: "Complementarity: where what one profile offers meets what another welcomes." };
         }
         // Blocker stage (owner rulings, 2026-10-27): a recompute reads
         // the LIVE source profiles, never the frozen mint-time copies -
@@ -309,7 +309,7 @@
                 try {
                     n.sxMode = sxcv.mode, n.sxHeat = heats.slice(), n.sxVeil = veils.slice();
                 } catch (err) {
-                    __sxErrLog("sx-stamp", err);
+                    window.SX.sxErrLog("sx-stamp", err);
                 }
             })(), (n.isPseudoProfile ? (delete yt[e], sxSyncUnsavedFlag(), sxMarkProfileTab(e)) : sxTouchProfile(e)),
             !0;
@@ -363,10 +363,10 @@
             try {
                 n.sxHeat = heats.slice(), n.sxVeil = veils.slice();
             } catch (err) {
-                __sxErrLog("sx-stamp-live", err);
+                window.SX.sxErrLog("sx-stamp-live", err);
             }
-            try { typeof sxKvHeat === "function" && sxKvHeat(gId); } catch (_) { __sxErrLog("05-0-pair-engine:368", _); }
-            try { window.SexcapadesEngine?.Map?.invalidateVault(gId); } catch (_) { __sxErrLog("05-0-pair-engine:369", _); }
+            try { typeof sxKvHeat === "function" && sxKvHeat(gId); } catch (_) { window.SX.sxErrLog("05-0-pair-engine:368", _); }
+            try { window.SexcapadesEngine?.Map?.invalidateVault(gId); } catch (_) { window.SX.sxErrLog("05-0-pair-engine:369", _); }
         }
         function sxGroupDependsOn(gId, targetId, seen) {
             if (!gId || !targetId) return !1;
@@ -447,15 +447,15 @@
         const SXCV_KEY = "sexcapades.compare.session.v1";
         const sxcv = { mode: "conversation", heat: {}, groupHeat: {} };
         try {
-            const raw = sessionStorage.getItem(SXCV_KEY);
+            const raw = SexcapadesRuntime.Storage.session.get(SXCV_KEY);
             if (raw) {
                 const p = JSON.parse(raw);
                 p && p.heat && "object" == typeof p.heat && (sxcv.heat = p.heat);
                 p && p.groupHeat && "object" == typeof p.groupHeat && (sxcv.groupHeat = p.groupHeat);
             }
-        } catch (err) { __sxErrLog("sxcv-load", err); }
+        } catch (err) { window.SX.sxErrLog("sxcv-load", err); }
         function sxcvSave() {
-            try { sessionStorage.setItem(SXCV_KEY, JSON.stringify({ heat: sxcv.heat, groupHeat: sxcv.groupHeat })); } catch (err) { __sxErrLog("sxcv-save", err); }
+            try { SexcapadesRuntime.Storage.session.set(SXCV_KEY, JSON.stringify({ heat: sxcv.heat, groupHeat: sxcv.groupHeat })); } catch (err) { window.SX.sxErrLog("sxcv-save", err); }
         }
         function sxHeatFor(key) {
             const v = Number(sxcv.heat[key]);
@@ -571,10 +571,10 @@
             list.forEach(rec => {
                 (rec.limiters || []).forEach(lm => {
                     if ("topic" === lm.scope) return void blocks.push(`<div class="sx-row"><div class="sx-row-top"><strong>${sxEscapeHtmlText(rec.label)}</strong><span class="sx-badge is-limit">limit, ${sxEscapeHtmlText(lm.name)}</span></div></div>`);
-                    const meta = (typeof sxNodeRecord === "function") ? sxNodeRecord(rec.id) : (sxNodeRegistry[rec.id] || sxNodeById(rec.id) || null);
+                    const meta = (typeof sxNodeById === "function") ? sxNodeById(rec.id) : null;
                     let gname = rec.branch;
                     if ("category" !== lm.scope && meta && meta.parentId) {
-                        const parentRec = (typeof sxNodeRecord === "function") ? sxNodeRecord(meta.parentId) : (sxNodeRegistry[meta.parentId] || null);
+                        const parentRec = (typeof sxNodeById === "function") ? sxNodeById(meta.parentId) : null;
                         if (parentRec && parentRec.label) gname = parentRec.label;
                     }
                     const key = `${lm.scope}|${lm.name}|${gname}`;
@@ -595,7 +595,7 @@
             if (!ids.length) return `<div class="sx-picker"><div class="sx-picker-label">Who's comparing?</div><p class="sx-picker-help">No profiles are loaded yet. Add or import two or more profiles, then pick them here to compare.</p></div>`;
             const sel = new Set(sxListLiveSelections());
             const btns = ids.map(id => `<button aria-pressed="${sel.has(id)}" class="sx-pick" data-sx-pick="${sxEscapeHtmlText(id)}" type="button">${sxEscapeHtmlText(wt[id])}</button>`).join("");
-            return `<div class="sx-picker"><div class="sx-picker-label">Who's comparing?</div><div class="sx-pick-row">${btns}</div><p class="sx-picker-help">Tap to add or remove a profile from the comparison. Pick two or more to compare. (Ctrl+click or Cmd+click on a profile tab works too.)</p></div>`;
+            return `<div class="sx-picker"><div class="sx-picker-label" data-ui-tooltip="Tap to add/remove; pick two or more.">Who's comparing?</div><div class="sx-pick-row">${btns}</div></div>`;
         }
         // Match-tab fix (2026-10-26): the bowtie controls slot is GONE with
         // the bowtie text tab - the stage panel is never shown for a ⋈ tab
@@ -687,25 +687,8 @@
                 stageOn: !1
             });
         }
-        function sxMatchIconsVisible() {
-            if (sxListLiveSelections().length >= 2) return !0;
-            const c = sxActiveGroupRecord();
-            return !!c && Array.isArray(c.sourceIds) && c.sourceIds.length >= 2;
-        }
-        function sxMatchIconsHtml() {
-            if (!sxMatchIconsVisible()) return "";
-            return [ "circledot", "bowtie", "circleminus" ].map(kind => {
-                const m = sxMatchKindMeta(kind), term = m.term ? ` data-sx-term="${m.term}"` : "";
-                return `<button type="button" class="profile-match-btn" data-sx-match-open="${kind}" aria-label="Open ${m.label} for the selected profiles" title="${m.label}"${term}>${m.glyph}</button>`;
-            }).join("");
-        }
-        function sxMatchTabsHtml() {
-            const reg = sxTabsReg();
-            return [ ...reg.tabs.values() ].map(tab => {
-                const active = reg.stageOn && reg.active === tab.key, m = sxMatchKindMeta(tab.kind), term = m.term ? ` data-sx-term="${m.term}"` : "";
-                return `<span class="sx-match-tab${active ? " is-active" : ""}" data-sx-match-kind="${tab.kind}"><button type="button" role="tab" class="profile-tab-button sx-match-tab-btn${active ? " is-active" : ""}" data-sx-match-tab-btn="${sxEscapeHtmlText(tab.key)}" aria-selected="${active}" aria-label="${m.label} match tab"${term}><span aria-hidden="true">${m.glyph}</span> ${m.label}</button><button type="button" class="profile-tab-close" data-sx-match-close="${sxEscapeHtmlText(tab.key)}" aria-label="Close ${m.label} tab"${term}>×</button></span>`;
-            }).join("");
-        }
+        // Operation icons/match tabs beside the hypermap profile tabs
+        // removed 2026-12-18: operations are chosen in Setter only.
         function sxCurrentTab() {
             const reg = sxTabsReg();
             return reg.stageOn && reg.active ? reg.tabs.get(reg.active) || null : null;

@@ -159,7 +159,7 @@ zlRenderRows(), t.length ? sxHighlightPickerItem(Math.max(0, t.findIndex(e => e.
             };
             return Ul.push(m), m;
         }
-        window.__sxOnPtr( e => {
+        window.SX.sxOnPtr( e => {
             Ul.forEach(t => {
                 t.root.contains(e.target) || t.close();
             });
@@ -244,7 +244,7 @@ zlRenderRows(), t.length ? sxHighlightPickerItem(Math.max(0, t.findIndex(e => e.
         let sxCommittedFocus = null, sxFocusFrame = 0;
         function sxStopFocusZoom() {
             if (sxFocusFrame) cancelAnimationFrame(sxFocusFrame), sxFocusFrame = 0;
-            if (typeof window.__sxStopFocusZoom === "function") window.__sxStopFocusZoom();
+            if (typeof window.SX.sxStopFocusZoom === "function") window.SX.sxStopFocusZoom();
         }
         function sxFocusPaintedTopic(e, t = 0) {
             if (!e || Dt !== e.id) return;
@@ -281,22 +281,29 @@ zlRenderRows(), t.length ? sxHighlightPickerItem(Math.max(0, t.findIndex(e => e.
                 Cn.querySelectorAll(".is-dim").forEach(el => el.classList.remove("is-dim"));
             }
         }
-        window.__sxOnKey( function(ev) {
+        window.SX.sxOnKey( function(ev) {
             if (ev.key !== "Escape" || document.querySelector("dialog[open]")) return;
             if (Dt) sxClearTopicPreview();
             else if (Tt || Cn && (Cn.classList.contains("has-selection") || Cn.classList.contains("relation-focused") || Cn.querySelector(".is-dim, .is-preview, .rel-active"))) clearSpokeSelection();
         }, true);
         rebuildTopicPickerData();
-        if (typeof window !== "undefined" && typeof window.__SX_WHEN_SKIN_READY === "function") {
-            window.__SX_WHEN_SKIN_READY(rebuildTopicPickerData);
+        if (typeof window !== "undefined" && typeof window.SX.SX_WHEN_SKIN_READY === "function") {
+            window.SX.SX_WHEN_SKIN_READY(rebuildTopicPickerData);
         }
         window.sxRebuildTopicPicker = rebuildTopicPickerData;
+        // Mo2 (usability Wave 1A): SX_WHEN_SKIN_READY callbacks are
+        // one-shot, so the picker went stale after an in-place skin
+        // switch. Rebuild picker data + button on every skin-ready.
+        document.addEventListener("sx-skin-ready", function () {
+            rebuildTopicPickerData();
+            if (typeof sxRefreshPickerButton === "function") sxRefreshPickerButton();
+        });
         const ec = sxCreateTopicPicker({
             root: __sxClosestAction(Bl, "searchLabel"),
             trigger: Bl,
             menu: jl,
             focusItems: !1,
-            renderItem: e => `<span class="match-type">${"category" === e.type ? "Category" : "subcategory" === e.type ? "Subcategory" : "imported" === e.type ? "Imported" : "Topic"}</span><span class="match-label">${sxEscapeHtmlText(e.displayLabel)}</span>`,
+            renderItem: e => `<span class="match-label">${sxEscapeHtmlText(e.displayLabel)}</span><span class="match-type">${"category" === e.type ? "Category" : "subcategory" === e.type ? "Subcategory" : "imported" === e.type ? "Imported" : "Topic"}</span>`,
             onPreview: sxPreviewTopicOnMap,
             onClose: () => {
                 // Accepting a result closes the menu. That close used to
@@ -306,7 +313,15 @@ zlRenderRows(), t.length ? sxHighlightPickerItem(Math.max(0, t.findIndex(e => e.
                 sxClearTopicPreview();
             },
             onCommit: e => {
-                sxCommittedFocus = e && e.id, Bl && (Bl.value = e.displayLabel), sxPreviewTopicOnMap(e);
+                sxCommittedFocus = e && e.id, Bl && (Bl.value = e.displayLabel);
+                /* In a live room the map is hidden, so a tap used
+                   to do nothing visible: show that topic's widget
+                   (host moves the room; participant reviews it
+                   locally with Suggest to facilitator). */
+                const room = window.SX && window.SX.sxSentinelRoom;
+                if (room && room.roomSessionState && room.roomSessionState() &&
+                    room.chooseRoomTopic && e && e.id) room.chooseRoomTopic(e.id);
+                else sxPreviewTopicOnMap(e);
             }
         });
         Bl && Bl.addEventListener("input", e => {
@@ -382,7 +397,7 @@ zlRenderRows(), t.length ? sxHighlightPickerItem(Math.max(0, t.findIndex(e => e.
                             const cat = h.find(c => catId(c.name) === e.id || c.id === e.id);
                             return Boolean(cat && sxIsBranchVeilShown(cat, profile));
                         }
-                        const score = sxScoreTopicForVeil(e.id, vt[profile], Qe[profile]);
+                        const score = sxScoreTopicForVeil(e.id, vt[profile], Qe[profile], profile, at[profile]);
                         return null !== score && score >= sxClampVeilThreshold(vpt[profile]);
                     });
                 }).sort((e, t) => s(e) - s(t) || o(e).localeCompare(o(t)) || String(e.group || "").localeCompare(String(t.group || ""))).slice(0, t);
@@ -417,7 +432,7 @@ zlRenderRows(), t.length ? sxHighlightPickerItem(Math.max(0, t.findIndex(e => e.
         });
         function sxRefreshPickerButton() {
             const e = Xl.get(ql.value);
-            if (n(Hl, e ? sxPracticeIconMarkup(e.icon, e.isBranch) + `<span class="topic-picker-label">${sxEscapeHtmlText(e.label)}</span>` : '<span class="topic-picker-label">Choose a topic…</span>'), 
+            if (n(Hl, e ? sxPracticeIconMarkup(e.icon, e.isBranch) + `<span class="topic-picker-label">${sxEscapeHtmlText(e.displayLabel || e.label)}</span>` : '<span class="topic-picker-label">Choose a topic…</span>'), 
             !Wl.hidden) {
                 tc.reveal(ql.value);
                 const e = tc.getItems().findIndex(e => e.value === ql.value);

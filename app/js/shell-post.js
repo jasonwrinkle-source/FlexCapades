@@ -38,11 +38,11 @@
       var done = false;
       try {
         if (window.__SEXCAPADES_LAYOUT_UI && window.__SEXCAPADES_LAYOUT_UI.clearSelection) done = Boolean(window.__SEXCAPADES_LAYOUT_UI.clearSelection());
-      } catch (e) { try { __sxErrLog("map-clear-selection", e); } catch (_) {} }
+      } catch (e) { try { __sxErrLog("map-clear-selection", e); } catch (_) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("shell-post.js:41", _); } }
       if (!done) {
         try {
           if (window.__SEXCAPADES_LAYOUT_API && window.__SEXCAPADES_LAYOUT_API.clearSelection) window.__SEXCAPADES_LAYOUT_API.clearSelection();
-        } catch (e) { try { __sxErrLog("map-clear-selection-api", e); } catch (_) {} }
+        } catch (e) { try { __sxErrLog("map-clear-selection-api", e); } catch (_) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("shell-post.js:45", _); } }
       }
       sync();
     });
@@ -68,7 +68,7 @@
     var input = document.getElementById("searchInput");
     var picker = document.getElementById("topicPicker");
     var term = "";
-    try { term = window.SexcapadesEngine && SexcapadesEngine.State && SexcapadesEngine.State.getSearchTerm() || ""; } catch (e) {}
+    try { term = window.SexcapadesEngine && SexcapadesEngine.State && SexcapadesEngine.State.getSearchTerm() || ""; } catch (e) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("shell-post.js:71", e); }
     if (ev.persisted && window.__SEXCAPADES_LAYOUT_UI && window.__SEXCAPADES_LAYOUT_UI.clearSelection) {
       window.__SEXCAPADES_LAYOUT_UI.clearSelection();
       return;
@@ -94,10 +94,10 @@
       try {
         var cardClose = document.getElementById("closeCenterProfileCard");
         if (cardClose && cardClose.offsetParent !== null) cardClose.click();
-      } catch (err) { try { __sxErrLog("triple-tap-card", err); } catch (_) {} }
+      } catch (err) { try { __sxErrLog("triple-tap-card", err); } catch (_) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("shell-post.js:97", _); } }
       try {
         if (window.__SEXCAPADES_LAYOUT_UI && window.__SEXCAPADES_LAYOUT_UI.open) window.__SEXCAPADES_LAYOUT_UI.open();
-      } catch (err) { try { __sxErrLog("triple-tap-layout", err); } catch (_) {} }
+      } catch (err) { try { __sxErrLog("triple-tap-layout", err); } catch (_) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("shell-post.js:100", _); } }
     }
   }, true);
 })();

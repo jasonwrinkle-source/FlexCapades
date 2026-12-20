@@ -1,0 +1,65 @@
+"use strict";
+/* Steward live feedback 2026-12-19: host could not locate Setter
+   recommended topics / agenda preview after launch. Root cause:
+   agenda list existed only inside the closed Room controls drawer,
+   unlabelled. Fix: named Agenda preview on host main surface +
+   Stager room options before launch. */
+const assert = require("node:assert");
+const fs = require("node:fs");
+const room = require("../app/js/modules/10h-sentinel-room.js");
+const src = fs.readFileSync("app/js/modules/10h-sentinel-room.js", "utf8") +
+  fs.readFileSync("app/js/modules/10h2-sentinel-agenda.js", "utf8"); // seam 3: agenda/focus moved out
+
+const agenda = room.normalizeAgenda({
+  source: "Setter encounter topics",
+  topicIds: ["t1", "t2", "t3"],
+  steps: [
+    { activity: "Opening", topicIds: ["t1"], start: 0, end: 300 },
+    { activity: "Development", topicIds: ["t2"] }
+  ],
+  topics: [
+    { id: "t1", label: "Trust" }, { id: "t2", label: "Care" },
+    { id: "t3", label: "Repair" }
+  ]
+});
+
+// Host live view: named, counted, next topic, tappable, current marked.
+const live = room.agendaPreviewHtml(agenda, {
+  focusable: true, clock: true, currentTopicId: "t1", currentStepIndex: 0,
+  stepLabel: "step 1 of 2"
+});
+assert.match(live, /data-room-agenda-preview/);
+assert.match(live, /Agenda — recommended topics/);
+assert.match(live, /3 topics · step 1 of 2 · next: t2/);
+assert.match(live, /data-room-agenda-focus="t2"/, "recommended topic tappable to focus");
+assert.match(live, /aria-current="step"/, "current step marked");
+assert.match(live, /data-room-agenda-focus="t3"/, "every recommended topic listed");
+// Unstepped topics list under Also recommended (raw agenda shape).
+const loose = room.agendaPreviewHtml(
+  { source: "Setter", topicIds: ["a", "b"], steps: [{ activity: "Open", topicIds: ["a"] }] },
+  { focusable: true });
+assert.match(loose, /Also recommended/);
+assert.match(loose, /data-room-agenda-focus="b"/);
+assert.match(live, /data-room-clock/, "agenda clock rides the preview");
+
+// Pre-launch / read-only: same list, no focus buttons.
+const preview = room.agendaPreviewHtml(agenda, {});
+assert.match(preview, /Agenda — recommended topics/);
+assert.doesNotMatch(preview, /data-room-agenda-focus/);
+
+// Empty state explains itself instead of vanishing.
+assert.match(room.agendaPreviewHtml(null, {}), /Agenda — recommended topics/);
+
+// Placement: host main surface after Copy prompt, NOT in the drawer.
+assert.match(src, /html = mainPromptHtml \+ topicHtml[\s\S]*agendaPreview \+ bindingHtml/,
+  "Copy prompt forefront, agenda preview on host main surface after widget");
+assert.doesNotMatch(src, /breakoutHtml\(s, "controls"\) \+\s*agendaHtml/,
+  "agenda no longer buried in Room controls drawer");
+// Pre-launch: facilitator/room-options html carries the preview;
+// Sentinel drawer suppresses the duplicate.
+assert.match(src, /hideAgendaPreview \? "" : agendaPreviewHtml\(/);
+assert.match(src, /facilitatorModeHtml\(\{ hideAgendaPreview: true \}\)/);
+// Focus handler: host focuses, co-host sends intent.
+assert.match(src, /data-room-agenda-focus[\s\S]{0,300}sendCohostIntent\("focus_topic"/);
+
+console.log("setter-agenda-visibility: ok");

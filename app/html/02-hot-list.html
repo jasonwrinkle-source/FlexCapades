@@ -5,7 +5,7 @@
 <button aria-expanded="false" aria-haspopup="menu" class="action-btn map-view-switch view-nav-btn" id="outlineMapViewButton" type="button">Hot List ▾</button>
 <span class="outline-profile-name sx-titlebar-profile" id="outlineProfileName">New Profile</span>
 <div class="sx-titlebar-actions">
-<button class="action-btn primary" id="doneOutlineButton" type="button">Submit what you’ve got</button>
+<span class="outline-main-actions" style="display:inline-flex;gap:6px;flex-wrap:wrap"><button class="action-btn primary" id="interviewMeButton" type="button" title="Copy a prompt that walks an AI through this map's questions in Hot List order, surfacing each topic's rating widget to confirm and collecting the ratings">Interview me</button><button class="action-btn primary" id="doneOutlineButton" type="button">Submit what you’ve got</button></span>
 <small><a href="/hosted/privacy.html" rel="noopener" target="_blank">Privacy Policy</a></small>
 <label class="survey-consent survey-consent-compact"><input checked="" data-survey-consent="" id="surveyContributionConsent" type="checkbox"/><span>Share anonymous ratings<small>On by default — uncheck to opt out. Only non-Veiled ratings and an anonymous profile identifier are sent; topics hidden by Veil are excluded.</small></span></label>
 </div>
@@ -18,7 +18,7 @@
 <button aria-pressed="false" class="outline-mode-btn" data-outline-mode="category" id="outlineModeCategory" type="button">By Category</button>
 </div>
 <div class="outline-search-wrap">
-<input aria-label="Search topics in list" class="outline-search-input" type="search" id="outlineSearch" placeholder="Search topics in list…"/>
+<input autocomplete="off" name="capades-outline-search" aria-label="Search topics in list" class="outline-search-input" type="search" id="outlineSearch" placeholder="Search topics in list…"/>
 </div>
 <label class="outline-show-rated" for="outlineShowRated">
 <input aria-describedby="outlineShowRatedTip" id="outlineShowRated" type="checkbox"/>
@@ -28,7 +28,7 @@
 <label class="outline-show-rated" for="outlineShowOnDeck">
 <input aria-describedby="outlineShowOnDeckTip" id="outlineShowOnDeck" type="checkbox"/>
 <span>Show On Deck</span>
-<span class="outline-show-rated-tip" id="outlineShowOnDeckTip" role="tooltip">Topics from imports that still need full ratings: broad branch matches, topics with only a mark or flag, topics rated in one direction only, coarse import values, and unreviewed test ratings. Items you finish stay visible until their heading is collapsed and reopened, or the list is closed. Topics with a hard limit are never listed.</span>
+<span class="outline-show-rated-tip" id="outlineShowOnDeckTip" role="tooltip">Topics from imports that still need full ratings: broad branch matches, topics with only a mark or flag, topics rated in one direction only, coarse import values, and unreviewed test ratings. After a talk about the map, it also lists uncertain lines from the talk and the movement log of applied receipts (undo there) and the topics the talk mentioned that are not yet rated. Items you finish stay visible until their heading is collapsed and reopened, or the list is closed. Topics with a hard limit are never listed.</span>
 </label>
 <div aria-label="Phase progress with topic-count and estimated-time milestones" class="outline-progress">
 <div class="outline-progress-track" role="progressbar">
@@ -47,7 +47,7 @@
 <button aria-label="Reset elapsed timer and start a new timed pass" class="outline-timer-toggle outline-timer-reset" id="outlineTimerReset" title="Reset timer and start" type="button">Reset</button>
 </div>
 </div>
-<div class="outline-quickstart-tip" hidden="" id="outlineQuickstartTip"><span><strong>Guided Ladder:</strong> Phase 1 separates the map’s archetypes first; Phase 2 balances every category round-robin for an accurate core map. Switch to <strong>By Category</strong> anytime to browse freely.</span><button aria-label="Dismiss quick start tip" class="outline-quickstart-dismiss" id="outlineQuickstartDismiss" type="button">×</button></div>
+<div class="outline-quickstart-tip" hidden="" id="outlineQuickstartTip"><span><strong>Guided Ladder:</strong> Phase 1 separates the map’s archetypes first; Phase 2 balances every category round-robin for an accurate core map. Switch to <strong>By Category</strong> anytime to browse freely. Or tap <strong>Interview Me</strong> above and talk it through with an AI instead of tapping. Quickest solo start with an AI: <strong>Sentinel → Copy prompt for AI</strong>, paste it into your chat, and start the map there.</span><button aria-label="Dismiss quick start tip" class="outline-quickstart-dismiss" id="outlineQuickstartDismiss" type="button">×</button></div>
 </header>
 <div class="outline-sections" id="outlineSections"></div>
 </div>

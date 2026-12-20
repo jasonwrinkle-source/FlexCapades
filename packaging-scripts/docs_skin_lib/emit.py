@@ -204,7 +204,7 @@ TEMPLATE_TAIL = """;
         tag: "6/cat · round-robin",
         metric: pass2 + " topics total · " + formatEstMins(pass2M),
         title: "Deeper resolution",
-        body: "Continues round-robin across all " + c + " categories to 6 per branch—surfacing secondary fault lines so Scribe, Scene Setter, and group sync capture nuance beyond headline agreement."
+        body: "Continues round-robin across all " + c + " categories to 6 per branch—surfacing secondary fault lines so Scribe, Setter, and group sync capture nuance beyond headline agreement."
       });
     }
 
@@ -314,19 +314,19 @@ TEMPLATE_TAIL = """;
     var step5Desc = "";
     if (s.isSex) {
       step5Title = "Story & play";
-      step5Desc = "Scribe turns your map into stories; Scene Setter helps you plan and negotiate play.";
+      step5Desc = "Scribe turns your map into stories; Setter helps you plan and negotiate play.";
     } else if (s.prefix === "dance") {
       step5Title = "Floor & music";
-      step5Desc = "Scribe reflects on your floor style; Scene Setter helps plan partner tempos and dances.";
+      step5Desc = "Scribe reflects on your floor style; Setter helps plan partner tempos and dances.";
     } else if (s.prefix === "quest") {
       step5Title = "Campaign & session zero";
-      step5Desc = "Scribe turns your map into campaign hooks; Scene Setter drafts a session-zero agreement on death, tone, and table rules.";
+      step5Desc = "Scribe turns your map into campaign hooks; Setter drafts a session-zero agreement on death, tone, and table rules.";
     } else if (s.prefix === "flex") {
       step5Title = "Roadmap & consensus";
-      step5Desc = "Scribe drafts feature proposals and community feedback; Scene Setter helps align on Flexcapades roadmap priorities.";
+      step5Desc = "Scribe drafts feature proposals and community feedback; Setter helps align on Flexcapades roadmap priorities.";
     } else {
       step5Title = "Stories & dialectics";
-      step5Desc = "Scribe turns your map into arguments and perspectives; Scene Setter helps you plan structured discussions and find consensus.";
+      step5Desc = "Scribe turns your map into arguments and perspectives; Setter helps you plan structured discussions and find consensus.";
     }
     step5H2s.forEach(function (h2) { h2.textContent = step5Title; });
     step5Ps.forEach(function (p) { p.textContent = step5Desc; });
@@ -359,27 +359,18 @@ TEMPLATE_TAIL = """;
 
 
   function skinGuide(s) {
-    if (!document.getElementById("sexcapades-title-tip")) return;
+    if (!document.getElementById("companion-edition")) return;
 
-    // Page Title & Meta
-    document.title = "Syncing " + s.name + " Guide";
-    if (s.isSex) return;
-    var metaDesc = document.querySelector('meta[name="description"]');
-    if (metaDesc) metaDesc.setAttribute("content", s.name + " \u2014 Rate " + s.topics + " " + s.topicsTerm + " on a visual hypermap, compare with a partner, and discover where you overlap.");
-    var ogTitle = document.querySelector('meta[property="og:title"]');
-    if (ogTitle) ogTitle.setAttribute("content", s.name + " \u2014 Compare Hypermaps");
-    var ogDesc = document.querySelector('meta[property="og:description"]');
-    if (ogDesc) ogDesc.setAttribute("content", "Rate " + s.topics + " " + s.topicsTerm + ", compare your hypermap with a partner, and find where you overlap.");
-    var ogUrl = document.querySelector('meta[property="og:url"]');
-    if (ogUrl) ogUrl.setAttribute("content", "https://" + s.host + "/");
+    // Page Title & Meta — the manual is one identity, "Capades Companion", not per-skin.
+    // Do not rewrite the title or description per skin; the static tags carry the name.
+    // The edition line under the cover title still names the skin edition.
+    document.title = "Capades Companion";
+    var editionEl = document.getElementById("companion-edition");
+    if (editionEl) editionEl.textContent = s.brand + " edition";
     var ogImg = document.querySelector('meta[property="og:image"]');
-    if (ogImg) ogImg.setAttribute("content", "https://" + s.host + "/hosted/og-image.png");
-    var twTitle = document.querySelector('meta[name="twitter:title"]');
-    if (twTitle) twTitle.setAttribute("content", s.name + " \u2014 Compare Hypermaps");
-    var twDesc = document.querySelector('meta[name="twitter:description"]');
-    if (twDesc) twDesc.setAttribute("content", "Rate " + s.topics + " " + s.topicsTerm + ", compare your hypermap with a partner.");
+    if (ogImg) ogImg.setAttribute("content", "https://capades.io/hosted/capades-companion-og.png");
     var twImg = document.querySelector('meta[name="twitter:image"]');
-    if (twImg) twImg.setAttribute("content", "https://" + s.host + "/hosted/og-image.png");
+    if (twImg) twImg.setAttribute("content", "https://capades.io/hosted/capades-companion-og.png");
   }
 
   function skinQuickstart(s) {
@@ -476,7 +467,7 @@ TEMPLATE_TAIL = """;
     var step3CompareEls = document.querySelectorAll(".steps .step:nth-child(3) p[data-sx-sex-only], .steps .step:nth-child(3) p[data-sx-vanilla-only]");
     var compareHtml = "";
     if (s.isSex) {
-      compareHtml = "Import a partner’s hypermap (step 1) and the app combines both profiles into one: each cross-pairing is scored by fit — your give against their receive, and their give against your receive — and colored by the result. Solo? Scribe generates stories and play guides from just your profile.";
+      compareHtml = "Import a partner’s hypermap (step 1) and the app combines both profiles into one: each cross-pairing is scored by fit — your give against their receive, and their give against your receive — and colored by the result. Solo? Scribe generates stories and story guides from just your profile.";
     } else if (s.prefix === "dance") {
       compareHtml = "Import a dance partner’s hypermap (step 1) and the app combines both profiles into one: each dance is scored by fit — your lead against their follow, and their lead against your follow — and colored by the result. Solo? Scribe generates floor profiles and playlist suggestions.";
     } else if (s.prefix === "quest") {
@@ -511,19 +502,19 @@ TEMPLATE_TAIL = """;
     var payoffPs = document.querySelectorAll(".payoff-intro p");
     var payoffText = "";
     if (s.isSex) {
-      payoffText = "Your saved ratings feed two tools: Scribe turns a profile into a story or scene prompt, and Scene Setter turns two profiles into a plan for negotiating play. Scene Sentinel adds check-in timers and emergency contacts to help keep play safer.";
+      payoffText = "Your saved ratings feed two tools: Scribe turns a profile into a story or scene prompt, and Setter turns two profiles into a plan for negotiating play. Sentinel adds check-in timers and emergency contacts to help keep play safer.";
     } else if (s.prefix === "dance") {
-      payoffText = "Your saved ratings feed two tools: Scribe turns a profile into dance and floor reflections, and Scene Setter turns two profiles into a dance partnership plan for tempos, styles, and floor rotation.";
+      payoffText = "Your saved ratings feed two tools: Scribe turns a profile into dance and floor reflections, and Setter turns two profiles into a dance partnership plan for tempos, styles, and floor rotation.";
     } else if (s.prefix === "quest") {
-      payoffText = "Your saved ratings feed two tools: Scribe turns a profile into campaign pitches and adventure prompts, and Scene Setter turns multiple profiles into a session-zero agreement on death, tone, and table rules.";
+      payoffText = "Your saved ratings feed two tools: Scribe turns a profile into campaign pitches and adventure prompts, and Setter turns multiple profiles into a session-zero agreement on death, tone, and table rules.";
     } else if (s.prefix === "flex") {
-      payoffText = "Your saved ratings feed two tools: Scribe drafts feature proposals and community feedback, and Scene Setter turns two profiles into an alignment map on Flexcapades roadmap priorities.";
+      payoffText = "Your saved ratings feed two tools: Scribe drafts feature proposals and community feedback, and Setter turns two profiles into an alignment map on Flexcapades roadmap priorities.";
     } else {
-      payoffText = "Your saved ratings feed two tools: Scribe turns a profile into an informed dialectic or manifesto, and Scene Setter turns two profiles into a structured discussion agreement on where you agree, disagree, and explore together.";
+      payoffText = "Your saved ratings feed two tools: Scribe turns a profile into an informed dialectic or manifesto, and Setter turns two profiles into a structured discussion agreement on where you agree, disagree, and explore together.";
     }
     payoffPs.forEach(function (p) { p.textContent = payoffText; });
 
-    // Output examples · Scene Setter
+    // Output examples · Setter
     var setterH3s = document.querySelectorAll(".output-examples .output-example:nth-child(2) h3");
     var setterUls = document.querySelectorAll(".output-examples .output-example:nth-child(2) ul");
     var setterTitle = "";
@@ -644,9 +635,9 @@ TEMPLATE_TAIL = """;
               }
             });
           }
-        }).catch(function () {});
+        }).catch(function (e) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("docs-skin:visitor-count", e); });
       }
-    } catch (e) {}
+    } catch (e) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("docs-skin:apply", e); }
   }
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", apply);

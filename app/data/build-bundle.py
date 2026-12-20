@@ -1,4 +1,25 @@
 #!/usr/bin/env python3
+"""THE one build command (2026-12-16, generated-bundles-out-of-source):
+
+    python3 app/data/build-bundle.py
+
+Regenerates every generated output and mirror from source: the data
+bundles (data-bootstrap/sex-tables/data-features/data-scribe/
+data-importers), layout-editor/skin-loader/view-nav/scene-sentinel/
+docs-skin, app.css, the app shells (app/sexcapades-5.0.html and the
+hosted app/gate/companion/guide pages), app-side companion mirrors
+(quickstart/flyer pages and gate/guide/quickstart assets), and the
+hosted/app-assets + hosted/data/skins + hosted/js mirrors, and the
+qa/ mirrors (taxonomy-integration validates the qa skin copies). Generated outputs are
+NOT tracked in git (see .gitignore) and must never be hand-edited;
+edit the source parts and re-run this. Packaging
+(packaging-scripts/package-deploy.py) runs this first and fails
+closed if it fails. packaging-scripts/check-bundle-freshness.py
+verifies determinism (two runs, identical bytes), that no generated
+output is tracked, and the canonical widget verbatim-once rule.
+Scene Sentinel: app/js/scene-sentinel/*.js parts are the source
+(room parts included); app/js/scene-sentinel.js is only their join.
+"""
 import os
 import shutil
 import re
@@ -8,22 +29,27 @@ import sys
 base_dir = os.path.dirname(__file__)
 src_dir = os.path.join(base_dir, "../js/modules")
 target_app = os.path.join(base_dir, "data-bootstrap.js")
-target_hosted = os.path.join(base_dir, "../../site-tree/public_html/hosted/data/data-bootstrap.js")
-target_hosted_alt = os.path.join(base_dir, "../../hosted/data/data-bootstrap.js")
 
 parts = [
     "01-dispatcher.js",
     "01b-topic-tostring.js",
     "01c-feature-loader.js",
     "02a-taxonomy-models.js",
+    "02a2-stats-collection.js",
+    "02a1-pack-bridge.js",
     "02g1-alias-tables.js",
     "02q-mark-labels.js",
     "02g-definitions-ratings.js",
     "02h-inner-opener.js",
+    "02h1-pack-registrar.js",
     "02i-taxonomy-catalog.js",
     "02i1-topic-descriptions.js",
     "02i2-widget-geometry.js",
+    "../actual-experience/layer.js",
+    "../actual-experience/anchors.js",
     "02j-profile-state.js",
+    "02j1-actual-experience.js",
+    "02j2-conversation-history.js",
     "02k-compare-dials.js",
     "02o1-node-engine.js",
     "02o2-stance-scales.js",
@@ -49,12 +75,9 @@ parts = [
     "03e2-settle-engine.js",
     "03f1-polygon-math.js",
     "03f1-placement-write.js",
-    "03f1a-tri-tetrad-widgets.js",
-    "03f1b-compass-pentad-widgets.js",
+    "03f2-local-topics.js",
+    "03f0-canonical-widget-host.js",
     "03f-polygon-widgets.js",
-    "03f2-switchbox-widget.js",
-    "03f3-cross-slider.js",
-    "03f4-polespace-switchbox.js",
     "03e0-map-renderers.js",
     "03e4a-paint-preamble.js",
     "03e4-paint-generator.js",
@@ -71,9 +94,13 @@ parts = [
     "04-topic-picker.js",
     "05a-sync-engine.js",
     "05b0-score-terms.js",
+    "05b0b-prompt-core.js",
     "05b1a-sync-metrics.js",
     "05b1b-pair-compute.js",
     "05b1-sync-compute.js",
+    "05b3-map-talk.js",
+    "05b4-conversational-cartography.js",
+    "05b5-interview-me.js",
     "05b-scribe.js",
     "05b2-scribe-prompts.js",
     "05-0-pair-engine.js",
@@ -91,6 +118,9 @@ parts = [
     "06d2-profile-editor.js",
     "06d3-profile-about.js",
     "06d-profile-sheet.js",
+    "06d4-card-deck.js",
+    "06d5-talk-ui.js",
+    "06d6-context-help.js",
     "06c1-profile-ingest.js",
     "06c2-profile-converter.js",
     "06c0-sync-card.js",
@@ -104,32 +134,18 @@ parts = [
     "10b-ai-byok-core.js",
     "10c-scribe-story-gen.js",
     "10d-scribe-tts-narration.js",
-    "10e-setter-ai-byok.js"
+    "10e-setter-ai-byok.js",
+    "10f-guided-socratic.js",
+    "10g-cast-builder-evaluate.js",
+    "10h0-sentinel-helpers.js",
+    "10h1-sentinel-door.js",
+    "10h2-sentinel-agenda.js",
+    "10h3-sentinel-receipt.js",
+    "10h4-conversational-ledger.js",
+    "10h-sentinel-room.js"
 ]
 
-import hashlib
 import json
-
-# Freshness check (2026-11-28): snapshot the generated outputs before the
-# build; anything whose content changes was STALE and is reported at the end.
-# packaging-scripts/check-bundle-freshness.py wraps this build and exits
-# non-zero when anything was stale, so staleness is visible in automation.
-_fresh_targets = [
-    target_app,
-    os.path.join(base_dir, "sex-tables.js"),
-    os.path.join(base_dir, "data-features.js"),
-    os.path.join(base_dir, "../js/layout-editor.js"),
-    os.path.join(base_dir, "../js/skin-loader.js"),
-    os.path.join(base_dir, "../js/view-nav.js"),
-    os.path.join(base_dir, "../js/scene-sentinel.js"),
-    os.path.join(base_dir, "../js/docs-skin.js"),
-]
-def _hash_file(fp):
-    if not os.path.exists(fp):
-        return None
-    with open(fp, "rb") as fh:
-        return hashlib.md5(fh.read()).hexdigest()
-_fresh_before = {fp: _hash_file(fp) for fp in _fresh_targets}
 
 # Data injection (2026-11-28): module sources reference large static data
 # through tokens of the form "@@DATA:<file>.<key>@@" (a quoted string in the
@@ -154,36 +170,483 @@ def _inject_data(code, module_name):
         if key not in _data_cache[fname]:
             raise SystemExit(f"[Bundle] DATA token {fname}.{key} in {module_name} has no entry in app/data/{fname}.json")
         _tables_out[f"{fname}.{key}"] = _data_cache[fname][key]
-        return f'(window.__SX_TABLES||{{}})["{fname}.{key}"]'
+        return f'window.__sxLazyTable("{fname}.{key}")'
     return re.sub(r'"@@DATA:([A-Za-z0-9_-]+)\.([A-Za-z0-9_$]+)@@"', repl, code)
+
+# Mirror destinations: create them unconditionally so a clean clone
+# with no generated outputs builds the full served tree, qa/ mirrors
+# included (taxonomy-integration.py validates qa/data/skins copies;
+# the whole qa/ tree is gitignored).
+_repo_root = os.path.abspath(os.path.join(base_dir, "../.."))
+for _d in ("site-tree/public_html/hosted/app-assets",
+           "site-tree/public_html/hosted/data/skins",
+           "site-tree/public_html/hosted/js",
+           "site-tree/public_html/qa/data/skins",
+           "site-tree/public_html/qa/app-assets",
+           "site-tree/public_html/qa/js",
+           "site-tree/public_html/qa/css"):
+    os.makedirs(os.path.join(_repo_root, _d), exist_ok=True)
 
 print("[Bundle] Processing ES modules and bundling into data-bootstrap.js...")
 
 # Feature pack (2026-11-28, refactor A): the AI modules ship as a separate
 # lazy-loaded bundle, data-features.js, injected at runtime by
 # 01c-feature-loader.js. They are window-mediated and register through
-# __sxInit (which runs late callbacks immediately), so post-boot load is
+# sxInit (which runs late callbacks immediately), so post-boot load is
 # safe. Order inside the pack matches their order in parts.
-# Refactor A2 (2026-11-29) — INVESTIGATED, NOT SHIPPED: moving the
-# Scribe panel (05b/05b2) and the importer pipeline (06b/06c*) into
-# lazy packs the way 10b-10e moved does not work. Those files are
-# fragments inside the app IIFE (02a destructures the runtime into
-# IIFE-local e/t; the fragments share ~200 bare IIFE locals), so as
-# separate scripts they cannot see the state they run on. 10b-10e
-# could move because they are standalone window-mediated IIFEs.
-# A2 needs a bridging rewrite (destructure bridge over the IIFE
-# internals) and is Jason's call. The disentangling relocations done
-# as A2 prep stay: sxAllTopicIds -> 02o1, status toasts -> 03d0.
+# Refactor A2 (2026-12-06, Jason: do all 3): the Scribe panel/prompts
+# (05b/05b2) and the importer pipeline (06b/06c*) ship as lazy packs
+# data-scribe.js / data-importers.js. Those files are fragments inside
+# the app IIFE sharing its locals, so a pack file registers a function
+# whose body is the fragments wrapped in with(scope); the registrar
+# (02h1-pack-registrar.js) supplies a scope object whose accessors
+# forward to the IIFE locals. The accessor list is generated below
+# from the core modules' top-level declarations — no eval, so the
+# packs load under a CSP without unsafe-eval. Shared names core
+# references are predeclared in the bridge (02a1); _pack_transform
+# rewrites their pack declarations into assignments to those vars
+# and fails the build if any is missing.
 FEATURE_PARTS = {
     "10b-ai-byok-core.js",
     "10c-scribe-story-gen.js",
     "10d-scribe-tts-narration.js",
     "10e-setter-ai-byok.js",
+    "10f-guided-socratic.js",
+    "10g-cast-builder-evaluate.js",
+}
+
+SCRIBE_PARTS = ["05b-scribe.js", "05b2-scribe-prompts.js", "05d-scene-setter.js"]
+IMPORTER_PARTS = [
+    "06b-fetlife-importer.js",
+    "06c1-profile-ingest.js",
+    "06c2-profile-converter.js",
+    "06c0-sync-card.js",
+    "06c-converter-pipeline.js",
+]
+# Names predeclared in 02a1-pack-bridge.js (keep the two lists in sync).
+PACK_SHARED_FUNCTIONS = {
+    "scribe": [
+        "sxScribeIsDiscussion", "sxSetterIsModeration", "sxCastNameText",
+        "sxPronounText", "sxSingleProfileData", "sxCastMatchData",
+        "sxMultiMatchData", "sxHardLimitLines", "sxResolveScribeMode",
+        "sxOperationExpectationText",
+        "sxScribeMatchData", "setterPhaseSection", "sxWirePhaseToggles",
+        "setterDetailsSection", "sxBuildScribePrompt", "sxPrepScribeDialog",
+        "sxRatingProseText", "sxGuideBriefText", "unitWord",
+        "sxEncounterMatchData", "sxEncounterPlan", "sxEncounterTopicText",
+        "sxMinusMatchData", "sxTopicResearchText", "sxPrivateEncounterNotes",
+        "sxPersonalNoteText", "sxIndabaOverlay",
+        # Option B (2026-12-07): 05d-scene-setter.js rides in this pack
+        # too, so the Setter's synchronous helpers are never core stubs.
+        # These are the Setter names core modules still reference bare;
+        # every core Setter entry point gates on sxLoadScribe() first.
+        "sxSceneCastPrefs", "sxSceneNegotiationData", "sxListItemMarkup",
+        "sxWriterStamp", "sxCompareSettingsBlockHtml",
+        "playGuidePromptText", "setterParticipantIds",
+        "sxSetterModerationData", "sxSetterModerationPanelHtml",
+        "sxStoreSceneGuide", "sxSkinDownloadPrefix",
+    ],
+    "importers": [
+        "sxSerializeExportPayload", "sxSerializeCardPayload",
+        "sxMergeAsProfile", "sxMergeAsShared", "sxChoiceButtonMarkup",
+        "sxWriteTestProgress", "sxOpenResultConverter", "sxInflatePngProfile",
+        "sxOpenQrCamera", "sxImportSelectedFile", "sxInstallHypermapLaunchConsumer",
+    ],
+}
+PACK_SHARED_STATE = {
+    "scribe": [
+        "Oc", "Bc", "jc", "scribeLeadId", "scribePartnerId", "scribeCastIds",
+        "sxNovelAiFields", "scribeMode", "scribeTarget", "scribePromptCache",
+        "scribeLengthValue", "scribeLengthDisplay", "scribeLengthUnit",
+        "scribeDetailLevel", "scribeRigor", "scribeRequestText", "scribeOperation",
+        "scribeGuideBriefText", "scribeGuideBriefOrigin",
+        "scribeEncounterHandoff", "scribePrivateScope",
+    ],
+    "importers": ["Gk", "Xk", "ktPage"],
 }
 
 
+# --- Pack scope generation -------------------------------------------
+# The registrar scope object needs one accessor per top-level local of
+# the outer IIFE (02a..02g, brace depth 2) and the inner IIFE
+# (02h..06e, brace depth 3); depth 1 is the boot .then wrapper
+# opened at the end of 01-dispatcher.js. Extract those declaration names with a
+# small lexer (strings, comments, template literals and regexes are
+# skipped as units so braces inside them never skew the depth count).
+_JS_KEYWORDS = {
+    "break", "case", "catch", "class", "const", "continue", "debugger",
+    "default", "delete", "do", "else", "export", "extends", "finally",
+    "for", "function", "if", "import", "in", "instanceof", "new",
+    "return", "super", "switch", "this", "throw", "try", "typeof",
+    "var", "void", "while", "with", "yield", "await",
+    "null", "true", "false", "undefined",
+}
+_REGEX_AFTER_KEYWORDS = {
+    "return", "typeof", "case", "delete", "void", "in", "of",
+    "instanceof", "new", "throw", "else", "do", "yield", "await",
+}
+
+def _js_tokens(code):
+    tokens = []
+    i, n = 0, len(code)
+    prev = None  # (kind, value) of previous significant token
+    def emit(kind, value):
+        nonlocal prev
+        tokens.append((kind, value))
+        prev = (kind, value)
+    while i < n:
+        c = code[i]
+        if c in " \t\r\n\v\f\u00a0\ufeff":
+            i += 1
+            continue
+        if c == "/" and i + 1 < n and code[i + 1] == "/":
+            j = code.find("\n", i)
+            i = n if j < 0 else j
+            continue
+        if c == "/" and i + 1 < n and code[i + 1] == "*":
+            j = code.find("*/", i + 2)
+            i = n if j < 0 else j + 2
+            continue
+        if c in "\"'":
+            j = i + 1
+            while j < n and code[j] != c and code[j] != "\n":
+                if code[j] == "\\":
+                    j += 1
+                j += 1
+            emit("str", code[i:j + 1])
+            i = j + 1
+            continue
+        if c == "`":
+            i = _skip_template(code, i)
+            emit("str", "`...`")
+            continue
+        if c == "/":
+            regex_ok = prev is None or prev[1] in _REGEX_AFTER_KEYWORDS or (
+                prev[0] == "punct" and prev[1] not in (")", "]", "}"))
+            if regex_ok:
+                j = i + 1
+                in_class = False
+                while j < n and code[j] != "\n":
+                    if code[j] == "\\":
+                        j += 1
+                    elif code[j] == "[":
+                        in_class = True
+                    elif code[j] == "]":
+                        in_class = False
+                    elif code[j] == "/" and not in_class:
+                        break
+                    j += 1
+                j += 1
+                while j < n and (code[j].isalnum() or code[j] in "_$"):
+                    j += 1
+                emit("str", code[i:j])
+                i = j
+                continue
+            # division falls through to punctuation
+        if c.isalpha() or c in "_$":
+            j = i + 1
+            while j < n and (code[j].isalnum() or code[j] in "_$"):
+                j += 1
+            emit("id", code[i:j])
+            i = j
+            continue
+        if c.isdigit() or (c == "." and i + 1 < n and code[i + 1].isdigit()):
+            j = i + 1
+            while j < n and (code[j].isalnum() or code[j] in "._"):
+                j += 1
+            emit("num", code[i:j])
+            i = j
+            continue
+        matched = None
+        for punct in (">>>=", "...", "===", "!==", "**=", "<<=", ">>=",
+                      "&&=", "||=", "??=", ">>>", "=>", "++", "--", "&&",
+                      "||", "??", "?.", "<=", ">=", "==", "!=", "+=",
+                      "-=", "*=", "/=", "%=", "&=", "|=", "^=", "<<",
+                      ">>", "**"):
+            if code.startswith(punct, i):
+                matched = punct
+                break
+        if matched:
+            emit("punct", matched)
+            i += len(matched)
+        else:
+            emit("punct", c)
+            i += 1
+    return tokens
+
+def _skip_template(code, i):
+    # i at opening backtick; return index just past closing backtick.
+    n = len(code)
+    i += 1
+    while i < n:
+        c = code[i]
+        if c == "\\":
+            i += 2
+        elif c == "`":
+            return i + 1
+        elif c == "$" and i + 1 < n and code[i + 1] == "{":
+            i = _skip_template_expr(code, i + 2)
+        else:
+            i += 1
+    return n
+
+def _skip_regex(code, i):
+    # i at the opening slash; return index just past the flags.
+    n = len(code)
+    j = i + 1
+    in_class = False
+    while j < n and code[j] != "\n":
+        if code[j] == "\\":
+            j += 1
+        elif code[j] == "[":
+            in_class = True
+        elif code[j] == "]":
+            in_class = False
+        elif code[j] == "/" and not in_class:
+            break
+        j += 1
+    j += 1
+    while j < n and (code[j].isalnum() or code[j] in "_$"):
+        j += 1
+    return j
+
+def _skip_template_expr(code, i):
+    # i just past "${"; return index just past the matching "}".
+    n = len(code)
+    depth = 1
+    prev = ""
+    while i < n and depth:
+        c = code[i]
+        if c == "/" and prev in ("", "(", ",", "=", ":", "[", "!", "&",
+                                 "|", "?", ";", "{", "}", "+", "-", "*",
+                                 "%", "<", ">", "^", "~"):
+            i = _skip_regex(code, i)
+            prev = "x"
+        elif c in "\"'":
+            j = i + 1
+            while j < n and code[j] != c and code[j] != "\n":
+                if code[j] == "\\":
+                    j += 1
+                j += 1
+            i = j + 1
+            prev = "x"
+        elif c == "`":
+            i = _skip_template(code, i)
+            prev = "x"
+        elif c == "/" and i + 1 < n and code[i + 1] == "/":
+            j = code.find("\n", i)
+            i = n if j < 0 else j
+        elif c == "/" and i + 1 < n and code[i + 1] == "*":
+            j = code.find("*/", i + 2)
+            i = n if j < 0 else j + 2
+        elif c == "{":
+            depth += 1
+            i += 1
+            prev = c
+        elif c == "}":
+            depth -= 1
+            i += 1
+            prev = c
+        else:
+            if not c.isspace():
+                prev = c
+            i += 1
+    return i
+
+def _binding_names(tokens, i):
+    # Collect binding identifiers of the pattern starting at tokens[i];
+    # return (names, index just past the pattern).
+    kind, value = tokens[i]
+    if kind == "id":
+        return [value], i + 1
+    names = []
+    if value == "{":
+        i += 1
+        while i < len(tokens) and tokens[i][1] != "}":
+            if tokens[i][1] == ",":
+                i += 1
+            elif tokens[i][1] == "...":
+                sub, i = _binding_names(tokens, i + 1)
+                names += sub
+            elif tokens[i][1] == "[":
+                # computed key: skip to matching ], then : pattern
+                depth = 0
+                while i < len(tokens):
+                    if tokens[i][1] == "[":
+                        depth += 1
+                    elif tokens[i][1] == "]":
+                        depth -= 1
+                        if not depth:
+                            i += 1
+                            break
+                    i += 1
+                if i < len(tokens) and tokens[i][1] == ":":
+                    sub, i = _binding_names(tokens, i + 1)
+                    names += sub
+            elif tokens[i][0] in ("id", "str", "num"):
+                key = tokens[i][1]
+                i += 1
+                if i < len(tokens) and tokens[i][1] == ":":
+                    sub, i = _binding_names(tokens, i + 1)
+                    names += sub
+                elif tokens[i - 1][0] == "id":
+                    names.append(key)
+                if i < len(tokens) and tokens[i][1] == "=":
+                    i = _skip_initializer(tokens, i + 1)
+            else:
+                i += 1
+        return names, i + 1
+    if value == "[":
+        i += 1
+        while i < len(tokens) and tokens[i][1] != "]":
+            if tokens[i][1] == ",":
+                i += 1
+            elif tokens[i][1] == "...":
+                sub, i = _binding_names(tokens, i + 1)
+                names += sub
+            else:
+                sub, i = _binding_names(tokens, i)
+                names += sub
+                if i < len(tokens) and tokens[i][1] == "=":
+                    i = _skip_initializer(tokens, i + 1)
+        return names, i + 1
+    return names, i + 1
+
+def _skip_initializer(tokens, i):
+    # Skip an initializer expression; stop at a top-level comma,
+    # semicolon, or a closer that ends the enclosing construct.
+    depth = 0
+    while i < len(tokens):
+        value = tokens[i][1]
+        if value in ("{", "(", "["):
+            depth += 1
+        elif value in ("}", ")", "]"):
+            if depth == 0:
+                return i
+            depth -= 1
+        elif depth == 0 and value in (",", ";"):
+            return i
+        i += 1
+    return i
+
+def _declarator_names(tokens, i):
+    # Names declared by the var/let/const list starting at tokens[i]
+    # (i just past the keyword).
+    names = []
+    while i < len(tokens):
+        sub, i = _binding_names(tokens, i)
+        names += sub
+        if i < len(tokens) and tokens[i][1] == "=":
+            i = _skip_initializer(tokens, i + 1)
+        if i < len(tokens) and tokens[i][1] == ",":
+            i += 1
+            continue
+        break
+    return names
+
+def _pack_scope_names(core_modules):
+    # core_modules: [(part_name, code)] in bundle order, packs and
+    # feature parts excluded. Returns top-level local names of the
+    # outer (depth 2) and inner (depth 3) IIFEs, in first-seen order.
+    names = []
+    seen = set()
+    brace = paren = bracket = 0
+    prev = None
+    phase = None  # None | 2 (outer) | 3 (inner)
+    for part_name, code in core_modules:
+        if part_name == "02a-taxonomy-models.js":
+            phase = 2
+        elif part_name == "02h-inner-opener.js":
+            phase = 3
+        tokens = _js_tokens(code)
+        for idx, (kind, value) in enumerate(tokens):
+            # paren depth 1 is the boot .then( wrapper from
+            # 01-dispatcher.js, which encloses both IIFEs.
+            if (phase is not None and brace == phase and paren == 1
+                    and bracket == 0 and kind == "id"):
+                found = []
+                if value in ("var", "let", "const"):
+                    found = _declarator_names(tokens, idx + 1)
+                elif value == "function" and (
+                        prev is None or prev[1] in (";", "{", "}", "async")):
+                    j = idx + 1
+                    if j < len(tokens) and tokens[j][1] == "*":
+                        j += 1
+                    if j < len(tokens) and tokens[j][0] == "id":
+                        found = [tokens[j][1]]
+                elif value == "class" and (
+                        prev is None or prev[1] in (";", "{", "}")):
+                    if idx + 1 < len(tokens) and tokens[idx + 1][0] == "id":
+                        found = [tokens[idx + 1][1]]
+                for name in found:
+                    if name not in seen and name not in _JS_KEYWORDS:
+                        seen.add(name)
+                        names.append(name)
+            if value == "{":
+                brace += 1
+            elif value == "}":
+                brace -= 1
+            elif value == "(":
+                paren += 1
+            elif value == ")":
+                paren -= 1
+            elif value == "[":
+                bracket += 1
+            elif value == "]":
+                bracket -= 1
+            prev = (kind, value)
+        if part_name == "06e-kinktest-routes.js":
+            phase = None
+    if brace != 0 or paren != 0 or bracket != 0:
+        raise SystemExit(f"[Bundle] pack scope scan ended unbalanced: brace={brace} paren={paren} bracket={bracket}")
+    return names
+
+
+def _pack_referenced_names(code):
+    # Every identifier-shaped word a pack mentions, strings and
+    # comments included. Deliberately over-inclusive: the scope list
+    # is the intersection with core top-level locals, so a mentioned
+    # name that is not a core local never gets an accessor, and a
+    # core local mentioned anywhere in the pack always does.
+    return set(re.findall(r"[A-Za-z_$][\w$]*", code))
+
+def _pack_transform(code, pack, scope_names):
+    # A top-level pack function whose name is also a core local must
+    # assign through the scope object (a block-level function
+    # declaration inside with() would shadow it instead of replacing
+    # the core binding, as it did when the fragments sat in the IIFE).
+    def _fn_repl(m):
+        name = m.group(2)
+        if name in scope_names:
+            return f"{name} = {m.group(1) or ''}function {name}("
+        return m.group(0)
+    code = re.sub(r"^        (async )?function ([A-Za-z_$][\w$]*)\(",
+                  _fn_repl, code, flags=re.MULTILINE)
+    for name in PACK_SHARED_FUNCTIONS[pack]:
+        n = len(re.findall(r"^" + name + r" = (?:async )?function " + name + r"\(",
+                           code, flags=re.MULTILINE))
+        if n != 1:
+            raise SystemExit(f"[Bundle] pack {pack}: shared function {name} transformed {n} times, expected 1")
+    for name in PACK_SHARED_STATE[pack]:
+        code, n = re.subn(
+            r"^(?:        )?(?:const|let|var) " + name + r" = (.*);$",
+            name + r" = " + name + r" === __sxPackUnset ? (\1) : " + name + ";",
+            code, flags=re.MULTILINE)
+        if n != 1:
+            raise SystemExit(f"[Bundle] pack {pack}: shared state {name} transformed {n} times, expected 1")
+    if pack == "importers":
+        code, n = re.subn(r"^(?:        )?(?:const|var) yx = Object\.freeze\(\{",
+                          "yx = Object.freeze({", code, flags=re.MULTILINE)
+        if n != 1:
+            raise SystemExit(f"[Bundle] pack importers: yx transformed {n} times, expected 1")
+    return code
+
+
 combined_code = []
+core_modules = []
 feature_code = []
+scribe_code = []
+importer_code = []
 
 for p in parts:
     path = os.path.join(src_dir, p)
@@ -201,30 +664,83 @@ for p in parts:
 
         if p in FEATURE_PARTS:
             feature_code.append(f"/* --- Module: {p} --- */\n" + code)
+        elif p in SCRIBE_PARTS:
+            scribe_code.append(f"/* --- Module: {p} --- */\n" + code)
+        elif p in IMPORTER_PARTS:
+            importer_code.append(f"/* --- Module: {p} --- */\n" + code)
         else:
             combined_code.append(f"/* --- Module: {p} --- */\n" + code)
+            core_modules.append((p, code))
 
-bundle_text = "/* --- TaxoPolemics / Flexcapades Bundled Bootstrap --- */\n" + "\n".join(combined_code) + "\n"
+_core_scope_names = _pack_scope_names(core_modules)
+_pack_refs = (_pack_referenced_names("\n".join(scribe_code))
+              | _pack_referenced_names("\n".join(importer_code)))
+_scope_required = ({"e", "t", "n", "yx", "__sxPackUnset"}
+                   | set(PACK_SHARED_FUNCTIONS["scribe"])
+                   | set(PACK_SHARED_FUNCTIONS["importers"])
+                   | set(PACK_SHARED_STATE["scribe"])
+                   | set(PACK_SHARED_STATE["importers"]))
+# Only locals a pack actually mentions get accessors; forwarding all
+# ~2400 core locals would hand back the A2 boot-bundle saving.
+_scope_names = [name for name in _core_scope_names
+                if name in _pack_refs or name in _scope_required]
+_scope_set = set(_scope_names)
+for _required in (["e", "t", "n", "yx", "__sxPackUnset"]
+                  + PACK_SHARED_FUNCTIONS["scribe"]
+                  + PACK_SHARED_FUNCTIONS["importers"]
+                  + PACK_SHARED_STATE["scribe"]
+                  + PACK_SHARED_STATE["importers"]):
+    if _required not in _scope_set:
+        raise SystemExit(f"[Bundle] pack scope is missing core local {_required}")
+_scope_entries = ",\n            ".join(
+    f"get {name}() {{ return {name}; }}, set {name}(v) {{ {name} = v; }}"
+    for name in _scope_names)
+# Canonical widget library (owner order 2026-12-15): the widget
+# code lives once, dumped on the library page at
+# site-tree/public_html/widgets/placard-widget.js; the app consumes
+# those exact bytes inlined verbatim here (no transforms, hard fail
+# if missing) so Sentinel and every app host mount the same widget
+# the library page serves. Never fork it into app modules.
+_widget_lib_path = os.path.join(
+    base_dir, "../../site-tree/public_html/widgets/placard-widget.js")
+if not os.path.isfile(_widget_lib_path):
+    raise SystemExit("[Bundle] canonical widget library missing: " + _widget_lib_path)
+with open(_widget_lib_path, encoding="utf-8") as _wf:
+    _widget_lib = _wf.read().replace("\r\n", "\n").replace("\r", "\n")
+bundle_text = ("/* --- TaxoPolemics / Flexcapades Bundled Bootstrap --- */\n"
+    + "/* --- Canonical widget library: site-tree/public_html/widgets/placard-widget.js (verbatim) --- */\n"
+    + _widget_lib + "\n" + "\n".join(combined_code) + "\n")
+if bundle_text.count("window.SXPlacardWidget = {") != 1:
+    raise SystemExit("[Bundle] canonical widget library must appear exactly once")
+if bundle_text.count("/*@@PACK_SCOPE@@*/") != 1:
+    raise SystemExit("[Bundle] pack scope placeholder not found exactly once")
+bundle_text = bundle_text.replace("/*@@PACK_SCOPE@@*/", _scope_entries)
+print(f"[Bundle] Pack scope: {len(_scope_names)} core locals forwarded to lazy packs")
 
-with open(target_app, "w", encoding="utf-8") as out:
+with open(target_app, "w", encoding="utf-8", newline="\n") as out:
     out.write(bundle_text)
 
 target_app_assets = os.path.join(base_dir, "../../site-tree/public_html/hosted/app-assets/data-bootstrap.js")
 target_qa = os.path.join(base_dir, "../../site-tree/public_html/qa/data/data-bootstrap.js")
 target_qa_assets = os.path.join(base_dir, "../../site-tree/public_html/qa/app-assets/data-bootstrap.js")
 
-for th in [target_hosted_alt, target_app_assets, target_qa, target_qa_assets]:
+for th in [target_app_assets, target_qa, target_qa_assets]:
     if os.path.exists(os.path.dirname(th)):
         shutil.copyfile(target_app, th)
         print(f"[Bundle] Synced to {th}")
 
-# Sex tables (companion to the token change above): one generated script
-# carrying every @@DATA dataset, synced alongside data-bootstrap.js.
-tables_text = "window.__SX_TABLES = " + json.dumps(_tables_out, ensure_ascii=False) + ";\n"
+# Sex tables (per-skin bootstrap split, 2026-12-06): Sexcapades-only
+# alias/description datasets, loaded only for a Sexcapades session.
+# FetLife importer datasets ride in the importer pack instead, so no
+# session downloads them before importing. Merge (not overwrite) so
+# load order against the importer pack cannot drop either half.
+_sex_tables = {k: v for k, v in _tables_out.items() if not k.startswith("fetlife-import.")}
+_fetlife_tables = {k: v for k, v in _tables_out.items() if k.startswith("fetlife-import.")}
+tables_text = "window.__SX_TABLES = Object.assign(window.__SX_TABLES || {}, " + json.dumps(_sex_tables, ensure_ascii=False) + ");\n"
 tables_app = os.path.join(base_dir, "sex-tables.js")
-with open(tables_app, "w", encoding="utf-8") as tf:
+with open(tables_app, "w", encoding="utf-8", newline="\n") as tf:
     tf.write(tables_text)
-for th in [target_hosted_alt, target_app_assets, target_qa, target_qa_assets]:
+for th in [target_app_assets, target_qa, target_qa_assets]:
     tables_th = os.path.join(os.path.dirname(th), "sex-tables.js")
     if os.path.exists(os.path.dirname(tables_th)):
         shutil.copyfile(tables_app, tables_th)
@@ -233,13 +749,34 @@ for th in [target_hosted_alt, target_app_assets, target_qa, target_qa_assets]:
 # Feature pack bundle (companion to FEATURE_PARTS above).
 features_text = "/* --- TaxoPolemics / Flexcapades Feature Pack (lazy) --- */\n" + "\n".join(feature_code) + "\n"
 features_app = os.path.join(base_dir, "data-features.js")
-with open(features_app, "w", encoding="utf-8") as ff:
+with open(features_app, "w", encoding="utf-8", newline="\n") as ff:
     ff.write(features_text)
-for th in [target_hosted_alt, target_app_assets, target_qa, target_qa_assets]:
+for th in [target_app_assets, target_qa, target_qa_assets]:
     features_th = os.path.join(os.path.dirname(th), "data-features.js")
     if os.path.exists(os.path.dirname(features_th)):
         shutil.copyfile(features_app, features_th)
         print(f"[Bundle] Synced data-features.js to {features_th}")
+
+# A2 packs: fragments registered as a with(scope) function (no eval).
+def _emit_pack(name, filename, chunks, extra_tables=None):
+    code = _pack_transform("\n".join(chunks) + "\n", name, _scope_set)
+    text = f"/* --- TaxoPolemics / Flexcapades {name} pack (lazy, A2) --- */\n"
+    if extra_tables:
+        text += "window.__SX_TABLES = Object.assign(window.__SX_TABLES || {}, " + json.dumps(extra_tables, ensure_ascii=False) + ");\n"
+    text += (f"window.SX.sxRegisterPack({json.dumps(name)}, "
+             "function(__sxPackScope) { with (__sxPackScope) {\n"
+             + code + "} });\n")
+    pack_app = os.path.join(base_dir, filename)
+    with open(pack_app, "w", encoding="utf-8", newline="\n") as pf:
+        pf.write(text)
+    for th in [target_app_assets, target_qa, target_qa_assets]:
+        pack_th = os.path.join(os.path.dirname(th), filename)
+        if os.path.exists(os.path.dirname(pack_th)):
+            shutil.copyfile(pack_app, pack_th)
+            print(f"[Bundle] Synced {filename} to {pack_th}")
+
+_emit_pack("scribe", "data-scribe.js", scribe_code)
+_emit_pack("importers", "data-importers.js", importer_code, _fetlife_tables)
 
 template_app = os.path.join(base_dir, "unrated-map-template.js")
 template_app_assets = os.path.join(base_dir, "../../site-tree/public_html/hosted/app-assets/unrated-map-template.js")
@@ -274,7 +811,7 @@ for mod_name in ["layout-editor", "skin-loader", "view-nav"]:
             for mf in mod_files:
                 with open(os.path.join(mod_dir, mf), encoding="utf-8") as mfh:
                     mod_chunks.append(mfh.read())
-            with open(mod_target, "w", encoding="utf-8") as out_m:
+            with open(mod_target, "w", encoding="utf-8", newline="\n") as out_m:
                 out_m.write("".join(mod_chunks))
             print(f"[Bundle] Built {mod_name}.js from {len(mod_files)} modules in app/js/{mod_name}/")
 
@@ -321,7 +858,7 @@ if os.path.isdir(sentinel_dir):
     for fn in sentinel_parts:
         with open(os.path.join(sentinel_dir, fn), encoding="utf-8") as sf:
             sentinel_body.append(sf.read())
-    with open(sentinel_out, "w", encoding="utf-8") as sf:
+    with open(sentinel_out, "w", encoding="utf-8", newline="\n") as sf:
         sf.write("".join(sentinel_body))
     print(f"[Bundle] Built scene-sentinel.js from {len(sentinel_parts)} parts")
 
@@ -329,7 +866,7 @@ if os.path.isdir(sentinel_dir):
 js_src_dir = os.path.join(base_dir, "../js")
 shell_js = [
     "shell-head.js", "shell-boot.js", "shell-overlay.js", "shell-runtime.js", "shell-post.js",
-    "view-nav.js", "layout-editor.js", "scene-sentinel.js", "pitch-pitcher.js", "pitch-pitcher-bank.js",
+    "view-nav.js", "layout-editor.js", "scene-sentinel.js", "pitch-pitcher.js",
     "avatar-music.js", "sx-songbook.js", "skin-loader.js", "skin-catalog.js", "docs-skin.js"
 ]
 for f in shell_js:
@@ -353,6 +890,67 @@ html_builder = os.path.join(base_dir, "../../packaging-scripts/build-html.py")
 if os.path.isfile(html_builder):
     subprocess.run([sys.executable, html_builder], cwd=os.path.join(base_dir, "../.."), check=True)
 
+# pitch-pitcher-bank.js source lives in app/data (not app/js).
+_bank_src = os.path.join(base_dir, "pitch-pitcher-bank.js")
+for _bank_dst in [
+    os.path.join(base_dir, "../../site-tree/public_html/hosted/app-assets/pitch-pitcher-bank.js"),
+    os.path.join(base_dir, "../../site-tree/public_html/qa/app-assets/pitch-pitcher-bank.js"),
+]:
+    if os.path.exists(os.path.dirname(_bank_dst)):
+        shutil.copyfile(_bank_src, _bank_dst)
+        print(f"[Bundle] Synced pitch-pitcher-bank.js to {_bank_dst}")
+
+# Images and vendor libraries: app/images and app/vendor are the
+# source; hosted/app-assets copies are mirrors (packaging restages
+# them the same way). Sync here so the served tree is complete from
+# a clean clone without packaging.
+for _src_name, _dst_name in (("images", "images"), ("vendor", "vendor")):
+    _src = os.path.join(base_dir, "..", _src_name)
+    _dst = os.path.join(base_dir, "../../site-tree/public_html/hosted/app-assets", _dst_name)
+    if os.path.isdir(_src):
+        shutil.copytree(_src, _dst, dirs_exist_ok=True)
+        print(f"[Bundle] Synced {_src_name}/ to hosted/app-assets/{_dst_name}/")
+
+# app.js is the view-nav + layout-editor + scene-sentinel join
+# (packaging stages the identical join); version-manifest.json is
+# the preload list keyed to the shell build marker (packaging
+# restages it with the deploy build number).
+_app_assets_dir = os.path.join(base_dir, "../../site-tree/public_html/hosted/app-assets")
+_app_js_parts = []
+for _bp in ("view-nav.js", "layout-editor.js", "scene-sentinel.js"):
+    with open(os.path.join(js_src_dir, _bp), encoding="utf-8") as _bf:
+        _app_js_parts.append(_bf.read())
+with open(os.path.join(_app_assets_dir, "app.js"), "w", encoding="utf-8", newline="\n") as _af:
+    _af.write("\n".join(_app_js_parts))
+print("[Bundle] Built hosted/app-assets/app.js")
+with open(os.path.join(base_dir, "../sexcapades-5.0.html"), encoding="utf-8") as _hf:
+    _marker = re.search(r"Version [0-9.]+ \u00b7 Build (\d{4}-\d{2}-\d{2}_\d{4})", _hf.read())
+if not _marker:
+    raise SystemExit("[Bundle] no build marker in app/sexcapades-5.0.html")
+_build_num = _marker.group(1)
+# Keep in sync with EXPECTED_MANIFEST_FILES in package-deploy.py.
+_manifest_files = [
+    "app.css", "app.js", "vendor/qrcode.min.js", "data-bootstrap.js",
+    "unrated-map-template.js", "skin-catalog.js",
+    "images/guide-avatar.jpg", "images/hanky-chart.jpg",
+    "images/avatar-1.jpg", "images/avatar-2.jpg", "images/avatar-3.jpg",
+    "images/avatar-4.jpg", "images/avatar-5.jpg",
+    "images/avatar-anon.webp", "images/avatar-eve.webp",
+    "images/avatar-eve-portrait.webp", "images/img-13.webp",
+    "images/img-14.webp", "images/deknotter-icon.webp",
+]
+_manifest = {"build": _build_num, "files": []}
+for _asset in _manifest_files:
+    if not os.path.isfile(os.path.join(_app_assets_dir, _asset)):
+        raise SystemExit(f"[Bundle] manifest asset missing: {_asset}")
+    _as = "image" if _asset.startswith("images/") else ("style" if _asset.endswith(".css") else "script")
+    _url = f"/hosted/app-assets/{_asset}" + ("" if _as == "image" else f"?v={_build_num}")
+    _manifest["files"].append({"url": _url, "as": _as})
+with open(os.path.join(_app_assets_dir, "version-manifest.json"), "w", encoding="utf-8", newline="\n") as _mf:
+    json.dump(_manifest, _mf, indent=2)
+    _mf.write("\n")
+print(f"[Bundle] Wrote hosted/app-assets/version-manifest.json (build {_build_num})")
+
 # Sync the injected-data JSON sources next to the other served data files.
 for data_name in ["alias-tables.json", "topic-descriptions.json", "fetlife-import.json"]:
     data_src = os.path.join(base_dir, data_name)
@@ -365,12 +963,5 @@ for data_name in ["alias-tables.json", "topic-descriptions.json", "fetlife-impor
             if os.path.exists(os.path.dirname(data_dst)):
                 shutil.copyfile(data_src, data_dst)
                 print(f"[Bundle] Synced {data_name} to {data_dst}")
-
-_stale = [fp for fp in _fresh_targets if _hash_file(fp) != _fresh_before[fp]]
-if _stale:
-    for fp in _stale:
-        print(f"[Freshness] STALE -> FIXED: {os.path.relpath(fp, os.path.join(base_dir, '../..'))} was out of date and has been regenerated")
-else:
-    print("[Freshness] OK: all generated outputs were already up to date")
 
 print(f"[Bundle] Complete! Generated {round(os.path.getsize(target_app)/1024, 1)} KB ES-bundled bundle.")

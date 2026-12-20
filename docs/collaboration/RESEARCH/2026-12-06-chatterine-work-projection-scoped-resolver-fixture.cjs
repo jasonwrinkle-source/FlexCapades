@@ -1,0 +1,18 @@
+const fs=require('fs'),vm=require('vm'),assert=require('assert/strict');
+const read=f=>fs.readFileSync('app/js/modules/'+f+'.js','utf8');
+const widget=read('02i2-widget-geometry'),node=read('02o1-node-engine'),veil=read('02o-ratings-scales'),norm=read('05b1a-sync-metrics');
+const canon={t:{id:'t',kind:'Topic',parentId:'cat-a'},'cat-a':{id:'cat-a',kind:'Category'}};
+const c=vm.createContext({h:[],at:{A:{},third:{t:{id:'t',parentId:'line-parent'}}},We:{},window:{__SX_SKIN_WIDGETS:{'line-parent':{widget:'trilinear-line',keys:['left','right'],single:false}}},sxActiveProfileId:()=> 'third',sxNodeById:id=>canon[id],sxNodeRegistry:{},isSubId:()=>false,catId:x=>'cat-'+x,__sxErrLog:()=>{},sxIsStanceSkin:()=>true});
+vm.runInContext(widget.slice(0,widget.indexOf('h.forEach(e => Object.entries')),c);
+vm.runInContext(node.slice(node.indexOf('function sxResolveNode('),node.indexOf('function sxNodeChildrenIds(')),c);
+vm.runInContext(veil.slice(veil.indexOf('function sxScoreTopicForVeil('),veil.indexOf('function sxIsStructuralNodeId(')),c);
+vm.runInContext(norm.slice(norm.indexOf('function sxNormalizeRating('),norm.indexOf('function sxAnnotationFor(')),c);
+vm.runInContext(veil.slice(veil.indexOf('function sxTopicPassesVeil('),veil.indexOf('function sxIsBranchVeilShown(')),c);
+const snap={id:'A',importedChildren:{},ratings:{t:{advocacy:{left:80,right:0}}}};
+const observation=()=>({shape:c.sxWidgetConfig('t','A',snap.importedChildren).widget,score:c.sxScoreTopicForVeil('t',snap.ratings,{},'A',snap.importedChildren),normalized:JSON.parse(JSON.stringify(c.sxNormalizeRating(snap,'t')))});
+c.vt={G:{t:80}}; c.ft={G:{kind:'group',sourceProfiles:[{...snap,annotations:{},veilEnabled:true,veil:50}]}};c.vht={G:false};c.Qe={G:{}};c.vpt={G:50};c.sxClampVeilThreshold=x=>x;
+const b=observation();const beforeGroup=c.sxTopicPassesVeil('t','G');
+c.at.third.t.parentId='other';const foreign=observation();assert.deepEqual(foreign,b);
+c.at.A.t={id:'t',parentId:'line-parent'};const a=observation();
+const afterGroup=c.sxTopicPassesVeil('t','G');console.log(JSON.stringify({beforeGroup,afterGroup,beforeShape:b.shape,afterShape:a.shape,beforeScore:b.score,afterScore:a.score,beforePoles:b.normalized.polesKnown,afterPoles:a.normalized.polesKnown},null,2));assert.equal(beforeGroup,false);assert.equal(afterGroup,beforeGroup,'unchanged stored source must keep identical Veil eligibility');
+assert.deepEqual(a,b,'stored snapshot geometry must be invariant to later same-ID live imports');

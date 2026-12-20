@@ -2,7 +2,7 @@
 const LS_KEY = 'indaba-visitor-v1';
 let skin = null, topics = {}, encounters = [], enc = null, encIdx = 0;
 let state = loadState();
-let mount = null, pendingRating = null;
+let pendingRating = null;
 
 function loadState() {
   try { return JSON.parse(localStorage.getItem(LS_KEY)) || { ratings: {}, done: [] }; }
@@ -37,16 +37,43 @@ function renderEncounter() {
   show('stage-encounter');
 }
 
+/* Seed for the library widget from a stored raw stance: appetite is
+   the flank intensity (else its signed largest pole value); leaning
+   is the pole values read back as weights along the line. */
+function flankSeed(raw, flank, keys) {
+  const p = raw && raw[flank];
+  if (!p) return { lean: 0, app: 0 };
+  const vals = keys.map(k => Number(p[k]) || 0);
+  let app = Number.isFinite(Number(p.intensity)) ? Number(p.intensity)
+    : vals.reduce((best, v) => Math.abs(v) > Math.abs(best) ? v : best, 0);
+  app = Math.max(-100, Math.min(100, Math.round(app)));
+  if (!app) return { lean: 0, app: 0 };
+  const w = vals.map(v => Math.max(0, Math.min(1, v / app)));
+  const sum = w.reduce((a, b) => a + b, 0);
+  if (!sum) return { lean: 0, app };
+  const pos = w.reduce((a, wi, i) => a + wi * (-100 + 200 * i / (keys.length - 1)), 0) / sum;
+  return { lean: Math.max(-100, Math.min(100, Math.round(pos))), app };
+}
+
 function buildWidget() {
   const t = topics[enc.topicId], box = document.getElementById('widget');
-  if (mount) { mount.destroy(); mount = null; }
   box.innerHTML = '';
   const existing = state.ratings[enc.topicId] || null;
   pendingRating = existing;
-  mount = window.CapadesWidgets.mountPoleSpace(box, {
-    skinId: 'metaindabacapades',
+  /* One widget implementation everywhere (owner order 2026-12-12):
+     the shared placard-widget library from capades.io, embedded.
+     The topic record is passed pre-loaded, so no cross-origin data
+     fetch; onChange returns the raw stance in the house shape. */
+  const keys = t.poles.map(pole => pole.key);
+  const adv = flankSeed(existing, 'advocacy', keys);
+  const rec = flankSeed(existing, 'receptivity', keys);
+  window.SXPlacardWidget.mount(box, {
+    skin: 'metaindabacapades',
+    topicId: t.id,
     topic: t,
-    value: existing,
+    embed: true,
+    adv: adv.lean, advApp: adv.app,
+    rec: rec.lean, recApp: rec.app,
     onChange: raw => { pendingRating = raw; }
   });
 }

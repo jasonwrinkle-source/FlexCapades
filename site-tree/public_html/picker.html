@@ -4,18 +4,18 @@
     <meta charset="utf-8" />
     <link rel="icon" type="image/svg+xml" href="/hosted/favicon.svg" />
     <link rel="icon" type="image/x-icon" href="/hosted/favicon.ico" />
-    <meta name="description" content="Flexcapades — many maps, one engine. Pick a map. Each one opens a different hard conversation." />
+    <meta name="description" content="Flexcapades — An adaptive AI prompt generator that facilitates better conversations — a room where a conversation can see itself." />
     <meta property="og:title" content="Flexcapades — Pick a Map" />
-    <meta property="og:description" content="Many maps, one engine. Each one opens a different hard conversation." />
+    <meta property="og:description" content="An adaptive AI prompt generator that facilitates better conversations — a room where a conversation can see itself." />
     <meta property="og:url" content="https://flex.capades.io/picker.html" />
     <meta property="og:type" content="website" />
-    <meta property="og:image" content="https://sexcapades.io/hosted/og-image.png" />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
+    <meta property="og:image" content="https://flex.capades.io/hosted/og-image.png" />
+    <meta property="og:image:width" content="2112" />
+    <meta property="og:image:height" content="1104" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Flexcapades — Pick a Map" />
-    <meta name="twitter:description" content="Many maps, one engine. Each one opens a different hard conversation." />
-    <meta name="twitter:image" content="https://sexcapades.io/hosted/og-image.png" />
+    <meta name="twitter:description" content="An adaptive AI prompt generator that facilitates better conversations — a room where a conversation can see itself." />
+    <meta name="twitter:image" content="https://flex.capades.io/hosted/og-image.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light dark" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -51,7 +51,7 @@
                         <span class="view-nav-text"><strong>Hot List</strong><small>Rate topic by topic: all 400+ topics sorted by popularity.</small></span>
                       </a>
                       <a class="view-nav-item" aria-checked="false" href="/hosted/app.html#setter" role="menuitemradio">
-                        <span class="view-nav-text"><strong>Scene Setter</strong><small>Build a binding negotiation checklist and practical play guide.</small></span>
+                        <span class="view-nav-text"><strong>Scene Setter</strong><small>Build a binding negotiation checklist and practical story guide.</small></span>
                       </a>
                       <a class="view-nav-item" aria-checked="false" href="/hosted/app.html#sentinel" role="menuitemradio">
                         <span class="view-nav-text"><strong>Scene Sentinel</strong><small>Safety signals, check-in timers, and emergency contacts.</small></span>
@@ -70,16 +70,16 @@
                 </div>
                 <div class="app-header-actions">
                   <span class="guide-avatar-wrap">
-                    <button type="button" class="avatar-music-btn" id="gateAvatarMusicBtn" aria-pressed="false" aria-label="Play the verse for the Hypermap">
+                    <a class="avatar-music-btn" id="gateAvatarMusicBtn" href="/songbook/" aria-label="Songbook — songs from the room" title="Songbook">
                       <img src="/hosted/images/img-0.webp" alt='Yolanda "Yo" Biche — close-up of her smiling face, one paw raised in a wave' decoding="async">
-                    </button>
+                    </a>
                   </span>
                   <div class="docs-qmark-wrap">
                     <button class="review-callout" id="docsViewTrigger" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="docsViewMenu" aria-label="Documentation and guides" data-ui-tooltip="Documentation, guides, glossary, and FAQ."><strong class="guide-qmark" aria-hidden="true">?</strong></button>
                     <ul class="app-view-menu docs-dropdown-menu" id="docsViewMenu" hidden>
                       <li><a href="/hosted/how-it-works.html">How it works</a></li>
                       <li><a href="/hosted/quickstart.html">Quick Start</a></li>
-                      <li><a href="/hosted/guide.html">Guide</a></li>
+                      <li><a href="/hosted/companion.html">Companion</a></li>
                       <li id="gateCompareLinkItem"><a href="/compare">Compare</a></li>
                       <li class="docs-submenu-item">
                         <button class="docs-submenu-trigger" type="button" id="docsGlossaryTrigger" aria-haspopup="true" aria-expanded="false" aria-controls="docsGlossaryFlyout"><span>Glossary</span><span class="docs-flyout-arrow">▸</span></button>
@@ -244,6 +244,7 @@
       <button aria-checked="false" class="view-nav-item" data-skin="simulcapades" role="menuitemradio" type="button"><span class="skin-label"><span class="skin-name">Simulcapades</span><span class="skin-desc">computational physics</span></span></button>
       <button aria-checked="false" class="view-nav-item" data-skin="techcapades" role="menuitemradio" type="button"><span class="skin-label"><span class="skin-name">Techcapades</span><span class="skin-desc">technology</span></span></button>
       <button aria-checked="false" class="view-nav-item" data-skin="theoricapades" role="menuitemradio" type="button"><span class="skin-label"><span class="skin-name">Theoricapades</span><span class="skin-desc">pure mathematics</span></span></button>
+      <button aria-checked="false" class="view-nav-item" data-skin="tripcapades" role="menuitemradio" type="button"><span class="skin-label"><span class="skin-name">Trip</span><span class="skin-desc">the psychedelic experience</span></span></button>
       <button aria-checked="false" class="view-nav-item" data-skin="vocapades" role="menuitemradio" type="button"><span class="skin-label"><span class="skin-name">Vocapades</span><span class="skin-desc">vocation &amp; work</span></span></button>
     </div>
     <div aria-live="polite" class="skin-note" hidden="" id="skinNote" role="status"></div>

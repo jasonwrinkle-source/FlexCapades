@@ -1,0 +1,12 @@
+{
+  "jason": {
+    "tenant_key_hash": "REPLACE_WITH_SHA256_HEX_OF_YOUR_HOST_VOICE_KEY",
+    "livekit_url": "wss://REPLACE_WITH_YOUR_PROJECT.livekit.cloud",
+    "livekit_api_key": "REPLACE_WITH_LIVEKIT_API_KEY",
+    "livekit_api_secret": "REPLACE_WITH_LIVEKIT_API_SECRET",
+    "max_participants": 12,
+    "session_ttl_seconds": 21600,
+    "capability_ttl_seconds": 900,
+    "token_ttl_seconds": 3600
+  }
+}

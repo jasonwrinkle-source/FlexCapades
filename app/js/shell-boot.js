@@ -15,6 +15,12 @@ window.__sxInitQueue = window.__sxInitQueue || [];
 if (typeof window.__sxInit !== "function") {
   window.__sxInit = function (fn) { window.__sxInitQueue.push(fn); };
 }
+// Call-site migration (2026-12-06): view-nav/scene-sentinel now call
+// window.SX.sxInit; mirror the stub there (same queue, same registrar)
+// until the dispatcher's accessors make the two slots one.
+window.SX = window.SX || {};
+window.SX.sxInitQueue = window.__sxInitQueue;
+if (typeof window.SX.sxInit !== "function") window.SX.sxInit = window.__sxInit;
 
 /* F5: ONE progress-widget component paints both progress instances (the
    boot dialog below and the map loading overlay). */
@@ -153,7 +159,7 @@ window.__sxProgressWidget=function(refs){
   }
   document.addEventListener("DOMContentLoaded",function(){
     armFailTimer();
-    if(!bootWatchdog)bootWatchdog=setInterval(sxBootWatchdogTick,1000);
+    if(!bootWatchdog)bootWatchdog=/* raw timer: must survive bfcache/pagehide — pre-runtime: shell-runtime not loaded yet; boot watchdog */ setInterval(sxBootWatchdogTick,1000);
   });
   var SX_BOOT_FILES={
     bootstrap:{patterns:[/\/data-bootstrap\.js(\?|#|$)/,/\/app-data\.embedded\.js(\?|#|$)/],stream:true},
@@ -251,7 +257,7 @@ window.__sxProgressWidget=function(refs){
     try{
       var sxPo=new PerformanceObserver(function(list){var es=list.getEntries();for(var i=0;i<es.length;i++)sxMilestone(sxResKey(es[i].name));});
       sxPo.observe({type:"resource",buffered:true});
-    }catch(sxPoErr){}
+    }catch (sxPoErr) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("shell-boot.js:260", sxPoErr); }
   }
   document.addEventListener("DOMContentLoaded",function(){
     if(document.querySelector("script[src*=\"app-assets/\"]")){sxMilestone("html");}
@@ -401,6 +407,8 @@ window.__sxProgressWidget=function(refs){
 
 // P0 refactor (Build 2026-10-18_2210): shared error logger for the shell scripts
 window.__sxErrLog = function (where, err) { if (window.console && typeof window.console.warn === "function") { window.console.warn("[Sexcapades] Recovered error (" + where + "):", err); } };
+window.SX = window.SX || {};
+window.SX.sxErrLog = window.__sxErrLog;
 if (window.__sxErrQueue && window.__sxErrQueue.length) { var __sxDrain = window.__sxErrQueue.splice(0, window.__sxErrQueue.length); for (var __sxQi = 0; __sxQi < __sxDrain.length; __sxQi++) { window.__sxErrLog(__sxDrain[__sxQi][0], __sxDrain[__sxQi][1]); } }
 try { if ("scrollRestoration" in history) history.scrollRestoration = "manual"; } catch (e) { __sxErrLog("scroll-restoration", e); }
 document.addEventListener('DOMContentLoaded', function () {

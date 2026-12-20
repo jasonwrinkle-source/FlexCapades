@@ -35,7 +35,7 @@
             // with the auto-create select-existing path.
             sxTeardownMatchTabs();
             return vt[o] = {}, Ze[o] = {}, Qe[o] = {}, Je[o] = {}, et[o] = {}, tt[o] = {}, sxNoteShared[o] = {}, at[o] = {}, 
-            gt[o] = {}, mt[o] = {}, wt[o] = a, profileSkins[o] = window.__SX_ACTIVE_SKIN || "sexcapades", rt[o] = [ "couple" ], ot[o] = [ "mixed" ], st[o] = [], 
+            gt[o] = {}, mt[o] = {}, wt[o] = a, profileSkins[o] = window.SX.SX_ACTIVE_SKIN || "sexcapades", rt[o] = [ "couple" ], ot[o] = [ "mixed" ], st[o] = [], 
             lt[o] = "", ct[o] = "", dt[o] = [], ut[o] = {}, pz[o] = "", nt[o] = "", it[o] = "", vpt[o] = 50, 
             vht[o] = !1, ft[o] = {
                 kind: "group",
@@ -75,79 +75,274 @@
             // persists the group like any other profile; that timer's
             // own Vt then finishes the cleanup. Later edits re-mark
             // through zt as usual.
-            delete yt[o], sxSyncUnsavedFlag(), sxRenderProfileTabs(), sxRequestMapPaint(), sxApplyMapFit(), !0;
+            delete yt[o], sxSyncUnsavedFlag(), sxRenderProfileTabs(), sxRequestMapPaint(), !0; /* viewport preserved */
         }
+        // Drop a Setter handoff and return Scribe to its independent
+        // brief (2026-12-09, owner ruling): clearing the Scene Guide
+        // brief field, or the Disconnect from Setter button, releases
+        // the piped-in operation and topic scope. The brief help text
+        // has always said clearing the field returns Scribe to its
+        // independent brief; before this fix it only cleared the text
+        // while the handoff object stayed live, so the operation guard
+        // kept firing. The handoff binding is shared with the Scribe
+        // pack (pack transform sentinel), so nulling it here releases
+        // the prompt builder's topic scope too.
+        // Sync the Scribe operation section from the current cast and
+        // handoff (2026-12-09, owner ruling): a single-profile cast
+        // shows the section greyed out — the operation does not apply
+        // to one profile, but the user can see it exists. A handoff
+        // carrying a real operation locks the radios. Otherwise the
+        // radios are free. Reads the cast from scribeCastIds /
+        // scribeLeadId (set on every Scribe open) and the shared
+        // handoff binding.
+        // Mode hierarchy (owner ruling 2026-12-16): Form
+        // (Discussion/Story) beside Mode (Co-explore the map /
+        // Explore each other); Cross / Straight / Circle Minus are
+        // subordinate to Explore each other only. Pre-existing
+        // ratings influence the default mode: no profile, blank,
+        // single-rating, or any sparse participant defaults to
+        // Co-explore the map — the same exploration journey at
+        // every sparsity. Two or more participants each carrying
+        // recorded positions default to Explore each other. An
+        // explicit mode choice stands until Scribe is reopened on
+        // a cast; a Setter handoff carrying an operation locks
+        // Explore each other with that operation.
+        function sxScribeRatingCounts(ids) {
+            return (ids || []).map(function (id) {
+                var ratings = vt[id] || {};
+                return Object.keys(ratings).filter(function (k) { return ratings[k] != null; }).length;
+            });
+        }
+        function sxScribeMode() {
+            return window.SX.__sxScribeMode || "co_explore";
+        }
+        window.SX.sxScribeMode = sxScribeMode;
+        // Mode & operation live in Setter only (2026-12-18,
+        // owner ruling): Scribe carries no duplicate Mode/Operation
+        // controls and the hypermap carries no operation icons.
+        // Scribe follows the Setter operation stored for its cast
+        // (sparse casts default Co-explore there); a Setter handoff
+        // operation wins while the brief is connected. The Scribe
+        // panel shows the inherited setting read-only.
+        function sxSyncScribeOperationField() {
+            const handoffOp = (scribeEncounterHandoff && !scribeEncounterHandoff.legacy && [ "cross", "straight", "minus", "full_arc", "exploration" ].includes(scribeEncounterHandoff.operation)) ? scribeEncounterHandoff.operation : null;
+            var voiceIds = (scribeCastIds.length ? scribeCastIds : [ scribeLeadId ]).filter(function (x) { return vt[x]; });
+            var op = handoffOp || (typeof window.SX.sxSetterOperationFor === "function"
+                ? window.SX.sxSetterOperationFor(voiceIds) : "exploration");
+            if (voiceIds.length < 2) op = "exploration";
+            scribeOperation = op;
+            window.SX.__sxScribeMode = op === "exploration" ? "co_explore" : "explore_each_other";
+            const label = e.byId("scribeOperationFromSetter");
+            if (label) {
+                const opName = { exploration: "Co-explore the map", cross: "Explore each other · Communion (⋈)", straight: "Explore each other · Common ground (⊙)", minus: "Explore each other · Circle Minus (⊖)", full_arc: "Explore each other · Full arc (⋈⊙⊖)" }[op] || op;
+                label.textContent = "Mode & operation (Setter): " + opName;
+            }
+        }
+        window.SX.sxSyncScribeOperationField = sxSyncScribeOperationField;
+        function sxDropScribeHandoff() {
+            scribeEncounterHandoff = null;
+            const ta = e.byId("scribeGuideBrief");
+            if (ta) { ta.value = ""; delete ta.dataset.origin; }
+            if (window.SX.sxSyncGuideBriefLabel) window.SX.sxSyncGuideBriefLabel();
+            const sd = e.byId("scribeDetails");
+            if (sd && sd.dataset.fromSetter && String(sd.value || "").trim() === String(sd.dataset.fromSetter || "").trim()) {
+                sd.value = "";
+                delete sd.dataset.fromSetter;
+                sd.dispatchEvent(new Event("input", { bubbles: true }));
+            }
+            // Re-sync the operation section: a single-profile cast
+            // stays greyed out; a multi-profile cast frees the radios.
+            sxSyncScribeOperationField();
+            const discBtn = e.byId("scribeBriefDisconnectBtn");
+            if (discBtn) discBtn.hidden = true;
+        }
+        // M2 (usability Wave 1A): join cast names with " + ", expanding any
+        // first-word name that collides within the cast to the full name.
+        function sxCollisionAwareCastText(ids) {
+            var short = ids.map(e => sxCastNameText(e));
+            var counts = {};
+            short.forEach(n => { counts[n] = (counts[n] || 0) + 1; });
+            return ids.map((e, i) => {
+                if (counts[short[i]] < 2) return short[i];
+                var full = String(wt[e] || "").trim();
+                if (/^profile\s*1$/i.test(full)) full = "Jason";
+                return full || short[i];
+            }).join(" + ");
+        }
+
+        // Scribe form chooser sync (2026-12-14 story restoration):
+        // Discussion / Story on every map, skin genre preselects
+        // the default only; delivery choice shows inside Story.
+        function sxSyncScribeFormField() {
+            const form = typeof sxScribeForm === "function" ? sxScribeForm() : (window.SX.__sxScribeFormChoice || (window.SX.SX_SCRIBE && "story" === window.SX.SX_SCRIBE.genre ? "story" : "discussion"));
+            document.querySelectorAll('input[name="scribeForm"]').forEach(r => { r.checked = r.value === form; });
+            const delivery = typeof sxScribeDelivery === "function" ? sxScribeDelivery() : (window.SX.__sxScribeDeliveryChoice || "oneshot");
+            document.querySelectorAll('input[name="scribeDelivery"]').forEach(r => { r.checked = r.value === delivery; });
+            const wrap = e.byId("scribeDeliveryWrap");
+            if (wrap) wrap.hidden = "story" !== form;
+            // Presentation, delivery, and length are Story
+            // sub-options (Jason, 2026-12-18): indented under Story,
+            // visible only when Story is chosen, hidden for
+            // Discussion. Length reads "Estimated end length" for
+            // dramatized presentation, plain "Length" narrated.
+            const storyOptions = e.byId("scribeStoryOptions");
+            if (storyOptions) storyOptions.hidden = "story" !== form;
+            const presChecked = document.querySelector('input[name="scribePresentation"]:checked');
+            const lengthLegend = e.byId("scribeLengthLegend");
+            if (lengthLegend) lengthLegend.textContent = presChecked && "dramatized" === presChecked.value ? "Estimated end length" : "Length";
+            // Form chooser (owner direction 2026-12-16): Discussion
+            // and Story are one compact segmented control on every
+            // map — no disclosure triangle hiding Story (it hid less
+            // than it took). On Sex the Story segment reads
+            // "Story — custom literotica"; both forms first-class.
+            const isSex = typeof sxScribeExplicitCeiling === "function" && sxScribeExplicitCeiling();
+            const storyLabel = e.byId("scribeFormStoryLabel");
+            const storyText = e.byId("scribeFormStoryText");
+            if (storyText) storyText.textContent = isSex ? "Story — custom literotica" : "Story";
+            if (storyLabel) storyLabel.title = isSex
+                ? "Story — custom literotica built from the map: ratings as narrative weight, limits excluded."
+                : "Story — narrative fiction built from the map: stances lived by characters, reasons as motivation.";
+            const formHelp = e.byId("scribeFormLegend");
+            if (formHelp) formHelp.title = formHelp.dataset.uiTooltip = isSex
+                ? "Off keeps the guide with no script; Discussion and Story — custom literotica — are both first-class forms here."
+                : "Off keeps the guide with no script; Discussion and Story on every map — the map only sets the default.";
+            // Restore the segments if an older build's disclosure
+            // moved them, and drop that disclosure for good.
+            const formField = e.byId("scribeFormField");
+            const discLabel = e.byId("scribeFormDiscussionLabel");
+            const controls = (discLabel && discLabel.parentElement) ||
+                (formField && formField.querySelector(".sx-form-segmented"));
+            if (controls && storyLabel && storyLabel.parentElement !== controls) {
+                controls.appendChild(storyLabel);
+            }
+            if (wrap && storyOptions && wrap.parentElement !== storyOptions) storyOptions.appendChild(wrap);
+            const storyDisc = e.byId("scribeStoryDisclosure");
+            if (storyDisc) storyDisc.remove();
+            const desc = e.byId("scribeModeDescription");
+            if (desc) desc.textContent = "off" === form
+                ? "Scribe off: no script or document is written. The Setter guide still rides unless Setter is also switched off — the two switches are independent, both on by default."
+                : "discussion" === form
+                ? "Discussion (indaba): voices state their positions with reasons, meeting points and gaps are named — same position, different reasons is itself a discovery. On this map too — reasons people hold their stances, in the open."
+                : (typeof sxScribeExplicitCeiling === "function" && sxScribeExplicitCeiling()
+                    ? "Story: custom literotica built from the map — ratings as narrative weight, limits excluded, fantasy-only as fantasy. One-shot whole, or installments with prompting where you take part."
+                    : "Story: narrative fiction built from this map — stances lived by characters, reasons as motivation. One-shot whole, or installments with prompting where you take part.");
+            const scope = e.byId("scribeEncounterScope");
+            if (scope) scope.hidden = "discussion" !== form || Boolean(scribeEncounterHandoff);
+        }
+        document.querySelectorAll('input[name="scribeForm"], input[name="scribeDelivery"]').forEach(r => {
+            r.addEventListener("change", () => {
+                if (!r.checked) return;
+                const form = document.querySelector('input[name="scribeForm"]:checked')?.value;
+                const delivery = document.querySelector('input[name="scribeDelivery"]:checked')?.value;
+                if (window.SX.sxSetScribeForm) window.SX.sxSetScribeForm(form, delivery);
+                else { window.SX.__sxScribeFormChoice = form; window.SX.__sxScribeDeliveryChoice = delivery; }
+                sxSyncScribeFormField();
+                sxSyncScribeOperationField();
+            });
+        });
         function sxOpenScribeChoice(t, handoff = null) {
+            // Visiting Scribe changes nothing: Scribe is on
+            // by default and only its explicit Off segment stops it.
             scribeEncounterHandoff = handoff; scribePrivateScope = null;
-            if (typeof window.__sxSyncPrivateIndabaButton === "function") window.__sxSyncPrivateIndabaButton();
-            if (!handoff) { const field = e.byId("scribeGuideBrief"); if (field) { field.value = ""; delete field.dataset.origin; } const bd = e.byId("scribeBriefDetails"); if (bd) bd.open = false; }
-            if (typeof window.__sxSyncScribePresentation === "function") window.__sxSyncScribePresentation(!1);
-            const i = t[0];
-            if (!i || !vt[i]) return;
-            scribeCastIds = t.slice(), scribeLeadId = i;
-            const castText = t.filter(e => vt[e]).map(e => sxCastNameText(e)).join(" + ");
-            if (e.byId("scribeChoiceProfiles")) e.byId("scribeChoiceProfiles").textContent = castText;
-            if (e.byId("scribeProfiles")) e.byId("scribeProfiles").textContent = castText;
-            scribePartnerId = 2 === t.length ? t[1] : null;
-            // Counterpoint (2026-12-02, owner ruling; unhidden on Sex
-            // 2026-12-02): reset to off on open, show the checkbox
-            // only for a two-profile cast, and rewrite the cast line
-            // with the role label when on. The sync overwrites the
-            // plain cast text above.
-            if (typeof sxSyncCounterpointField === "function") sxSyncCounterpointField(!0);
-            const a = t.filter(e => vt[e]).length > 1, l = e.byId("generateScribePrompt"), c = e.byId("scribeLengthUnit");
-            const opField = e.byId("scribeOperationField");
-            if (opField) {
-                if (!a) {
-                    opField.hidden = true;
-                } else {
-                    opField.hidden = false;
-                    const minusLabel = e.byId("scribeOpMinusLabel");
-                    if (minusLabel) {
-                        minusLabel.textContent = "Circle Minus (⊖)";
-                    }
-                    const isDisc = typeof sxScribeIsDiscussion === "function" && sxScribeIsDiscussion();
-                    const defaultOp = isDisc ? "full_arc" : "cross";
-                    const curRadio = document.querySelector('input[name="scribeOperation"]:checked');
-                    if (!curRadio) {
-                        const targetRadio = e.byId(defaultOp === "full_arc" ? "scribeOpFullArc" : defaultOp === "minus" ? "scribeOpMinus" : defaultOp === "straight" ? "scribeOpStraight" : "scribeOpCross");
-                        if (targetRadio) targetRadio.checked = true;
-                        scribeOperation = defaultOp;
-                    } else {
-                        scribeOperation = curRadio.value;
-                    }
+            if (!handoff || ![ "cross", "straight", "minus", "full_arc", "exploration" ].includes(handoff.operation || "")) window.SX.__sxScribeModeExplicit = false;
+            if (typeof window.SX.sxSyncPrivateIndabaButton === "function") window.SX.sxSyncPrivateIndabaButton();
+            if (!handoff) {
+                const field = e.byId("scribeGuideBrief"); if (field) { field.value = ""; delete field.dataset.origin; }
+                const bd = e.byId("scribeBriefDetails"); if (bd) bd.open = false;
+                const sd = e.byId("scribeDetails");
+                if (sd && sd.dataset.fromSetter && sd.value.trim() === sd.dataset.fromSetter.trim()) {
+                    sd.value = "";
+                    delete sd.dataset.fromSetter;
+                    sd.dispatchEvent(new Event("input", { bubbles: true }));
                 }
             }
+            if (typeof window.SX.sxSyncScribePresentation === "function") window.SX.sxSyncScribePresentation(!1);
+            const i = t[0];
+            const valid = t.filter(e => vt[e]);
+            if (!valid.length) {
+                // Zero profiles (owner ruling 2026-12-09): Scribe
+                // opens as Scribe, with an empty cast — never the
+                // map-talk picker. The cast line says so plainly;
+                // Generate talks about the map itself (see the
+                // Generate handler and sxBuildScribePrompt).
+                scribeCastIds = [], scribeLeadId = null;
+                if (e.byId("scribeChoiceProfiles")) e.byId("scribeChoiceProfiles").textContent = "No profiles selected";
+                if (e.byId("scribeProfiles")) e.byId("scribeProfiles").textContent = "No profiles selected";
+            } else {
+                scribeCastIds = t.slice(), scribeLeadId = i;
+                const castText = sxCollisionAwareCastText(valid);
+                if (e.byId("scribeChoiceProfiles")) e.byId("scribeChoiceProfiles").textContent = castText;
+                if (e.byId("scribeProfiles")) e.byId("scribeProfiles").textContent = castText;
+            }
+            scribePartnerId = 2 === t.length ? t[1] : null;
+            const a = t.filter(e => vt[e]).length > 1, l = e.byId("generateScribePrompt"), c = e.byId("scribeLengthUnit");
+            // Mode & operation come from Setter only.
+            sxSyncScribeOperationField();
+            // The Disconnect button shows whenever a handoff is active,
+            // legacy or not — the piped brief is what it drops.
+            const discBtn = e.byId("scribeBriefDisconnectBtn");
+            if (discBtn) discBtn.hidden = !handoff;
+            // Reset wiring (property assignment, so re-opening never
+            // stacks handlers): clearing the brief field, or the
+            // Disconnect button, drops the handoff and frees Scribe.
+            const briefTa = e.byId("scribeGuideBrief");
+            if (briefTa) briefTa.oninput = function() {
+                if (!String(briefTa.value || "").trim() && scribeEncounterHandoff) sxDropScribeHandoff();
+            };
+            if (discBtn) discBtn.onclick = function() { sxDropScribeHandoff(); };
             // The panel copy comes from the active skin's `scribe`
-            // section (window.__SX_SCRIBE, set by the loader). The
+            // section (window.SX.SX_SCRIBE, set by the loader). The
             // loader swaps the same strings at boot; this re-applies
             // them on open with the cast's real single/multi form. On a
-            // vanilla skin there is no Scene Setter pointer and no
+            // vanilla skin there is no Setter pointer and no
             // Literotica copy - the spec's discussion copy replaces it.
-            if (window.__SX_SET_SCRIBE_PANEL) window.__SX_SET_SCRIBE_PANEL(window.__SX_SCRIBE, a);
+            if (window.SX.SX_SET_SCRIBE_PANEL) window.SX.SX_SET_SCRIBE_PANEL(window.SX.SX_SCRIBE, a);
             else {
                 const o = e.byId("scribeModeDescription"), s = e.byId("scribeChoiceIntro"), d = e.byId("scribePageCountHelp");
-                o && (o.textContent = a ? "Scribe turns your selected profiles into a Literotica-style erotic story featuring all partners’ shared desires and dynamics. For a practical play checklist and negotiation guide, use Scene Setter." : "One profile creates a Literotica-style erotic story for fantasy and enjoyment—not a real-world plan. For a practical play checklist and negotiation guide, use Scene Setter."),
-                d && (d.textContent = "Story length in word count, paragraphs, pages, chapters, or minutes. Enter one number or a range; blank defaults to 5 paragraphs."),
+                o && (o.textContent = a ? "Scribe turns your selected profiles into a Literotica-style erotic story featuring all partners’ shared desires and dynamics. For a practical play checklist and negotiation guide, use Setter." : "One profile creates a Literotica-style erotic story for fantasy and enjoyment—not a real-world plan. For a practical play checklist and negotiation guide, use Setter."),
+                d && (d.textContent = "Story length in word count, paragraphs, pages, chapters, or minutes. Enter one number or a range; blank defaults to 30 minutes."),
                 s && (s.textContent = a ? "Multiple profiles selected: Scribe will create a Literotica-style erotic Story featuring all selected partners." : "One profile selected: Scribe will create a Literotica-style erotic Story.");
             }
-            c && (c.disabled = !1),
+            // Zero profiles: Scribe talks about the map itself, from
+            // the archetypes' recorded positions, guided by the brief
+            // below and the operation. The intro says so plainly
+            // instead of claiming "one profile" or asking for a
+            // profile tab.
+            if (!valid.length && e.byId("scribeChoiceIntro")) e.byId("scribeChoiceIntro").textContent = "No profiles selected: Generate talks about the map itself — its archetypes' recorded positions and the questions they raise. Use the brief below to guide it.";
+            sxSyncScribeFormField();
+            // (Pre-existing syntax repair, 2026-12-07: the Scout
+            // promotion put this `const` in the middle of a comma
+            // expression, which is a syntax error and broke the whole
+            // bundle. Terminating the expression with `;` so the `const`
+            // starts its own statement; behavior unchanged.)
+            c && (c.disabled = !1);
+            const scoutEl = e.byId("sceneScoutDialog");
             l && (l.textContent = "Prompt"), kg.open && sxCloseModalDialog(kg),
-            Sg.open && sxCloseModalDialog(Sg), Oc.open && sxCloseModalDialog(Oc), jc.open && sxCloseModalDialog(jc), sxOpenModalDialog(Bc);
+            Sg.open && sxCloseModalDialog(Sg), Oc.open && sxCloseModalDialog(Oc), jc.open && sxCloseModalDialog(jc),
+            scoutEl && scoutEl.open && sxCloseModalDialog(scoutEl), sxOpenModalDialog(Bc);
             // Optional explicit scope: automatic ranking remains the default.
             let scope = e.byId("scribeEncounterScope");
             if (!scope && l) {
                 scope = document.createElement("details"); scope.id = "scribeEncounterScope";
                 const summary = document.createElement("summary"); summary.textContent = "Choose specific topics (optional)";
-                scope.append(summary); l.insertAdjacentElement("beforebegin", scope);
+                scope.append(summary);
+                // Keep the disclosure in normal flow above the sticky
+                // action row: inserted before the Prompt button it became
+                // a flex item inside that row and floated over the Scribe
+                // controls beneath it while scrolling (owner report
+                // 2026-12-06).
+                (l.closest(".action-row") || l).insertAdjacentElement("beforebegin", scope);
                 scope.addEventListener("toggle", () => { if (scope.open) sxRefreshScribeScope(); });
-                document.querySelectorAll('input[name="scribeOperation"]').forEach(r => r.addEventListener("change", () => { if (scope.open) sxRefreshScribeScope(); }));
+                document.querySelectorAll('input[name="setterOperation"], input[name="setterMode"]').forEach(r => r.addEventListener("change", () => { sxSyncScribeOperationField(); if (scope.open) sxRefreshScribeScope(); }));
             }
-            if (scope) { scope.hidden = !sxScribeIsDiscussion() || Boolean(handoff); scope.open = false; scope.querySelectorAll("label,p").forEach(x=>x.remove()); }
-            const opHelpEl = e.byId("scribeOperationHelp");
-            opHelpEl && (opHelpEl.textContent = sxOperationExpectationText(scribeOperation, t.length));
+            if (scope && l && scope.parentElement === l.closest(".action-row")) l.closest(".action-row").insertAdjacentElement("beforebegin", scope);
+            if (scope) { scope.hidden = !sxScribeIsDiscussion() || Boolean(handoff); scope.open = false; scope.querySelectorAll("label,p,.scribe-scope-group").forEach(x=>x.remove()); }
+            // Reopening Scribe shows the live selection count and
+            // keeps the hypermap marking in sync.
+            if (window.SX.sxApplyScopeMarking)
+                window.SX.sxApplyScopeMarking();
         }
-        // Scene Setter -> Scribe handoff (feature pack 10e calls
+        // Setter -> Scribe handoff (feature pack 10e calls
         // this): the Setter's guide enters Scribe as an optional
         // creative brief (sxGuideBriefText in 05b2). The guide text
         // is copied into the brief field - the Setter's own copy is
@@ -163,36 +358,199 @@
         function sxRefreshScribeScope() {
             const scope = e.byId("scribeEncounterScope");
             if (!scope || scope.hidden) return;
-            scope.querySelectorAll("label,p").forEach(x=>x.remove());
-            const op = document.querySelector('input[name="scribeOperation"]:checked')?.value || "cross";
-            const raw = sxEncounterMatchData(scribeCastIds,scribeCastIds.length === 1 ? "single" : op);
-            const intro = document.createElement("p"); intro.textContent = "Leave all unchecked for automatic selection. Checked topics are included even if the length target is short.";
+            // Preserve checked topics across rebuilds (operation/mode
+            // change refreshes this list; the selection is the user's).
+            const wasChecked = new Set(Array.from(
+                scope.querySelectorAll("input:checked"), x => x.value));
+            // Map selection mode shares this set both ways.
+            if (window.SX.sxScopeSelectedIds)
+                window.SX.sxScopeSelectedIds.forEach(id => wasChecked.add(id));
+            scope.querySelectorAll("label,p,.scribe-scope-group")
+                .forEach(x=>x.remove());
+            sxSyncScribeOperationField();
+            const raw = sxEncounterMatchData(scribeCastIds, scribeOperation);
+            const intro = document.createElement("p");
+            intro.textContent = "Leave all unchecked for automatic selection. Checked topics are included even if the length target is short.";
             scope.append(intro);
-            raw.established.concat(raw.curious).filter(x=>!x.fantasyOnly).forEach(x=>{
-                const label=document.createElement("label"), cb=document.createElement("input");
-                cb.type="checkbox"; cb.value=x.id; label.style.display="block"; label.append(cb,document.createTextNode(" "+x.label)); scope.append(label);
+            // Hierarchical presentation (Jason, 2026-12-20): topics
+            // grouped category -> subcategory -> topic in taxonomy
+            // order, matching the hypermap's structure, instead of
+            // one flat list. Selection behavior is unchanged: the
+            // same checkbox inputs, read the same way at Generate.
+            const eligible = new Map();
+            raw.established.concat(raw.curious)
+                .filter(x=>!x.fantasyOnly)
+                .forEach(x=>{ if (!eligible.has(x.id)) eligible.set(x.id, x); });
+            // Map branch taps can sweep in ineligible topics
+            // (Veiled/fantasy/excluded/unrated): prune the shared
+            // set to eligible so both surfaces count one selection.
+            if (scribeCastIds.length && window.SX.sxPruneScopeToEligible)
+                window.SX.sxPruneScopeToEligible(eligible.keys());
+            const topicLabel = x => {
+                const label = document.createElement("label");
+                const cb = document.createElement("input");
+                cb.type = "checkbox"; cb.value = x.id;
+                cb.checked = wasChecked.has(x.id);
+                cb.addEventListener("change", () => {
+                    const set = window.SX.sxScopeSelectedIds;
+                    if (set) cb.checked ? set.add(x.id) : set.delete(x.id);
+                    if (window.SX.sxApplyScopeMarking)
+                        window.SX.sxApplyScopeMarking();
+                });
+                label.className = "scribe-scope-topic";
+                label.append(cb, document.createTextNode(" " + x.label));
+                return label;
+            };
+            const group = (name, cls) => {
+                const d = document.createElement("details");
+                d.className = "scribe-scope-group " + cls;
+                const s = document.createElement("summary");
+                s.textContent = name;
+                s.dataset.sxScopeName = name;
+                d.append(s);
+                return d;
+            };
+            const placed = new Set();
+            const topicIdOf = t => {
+                try { return sxResolveTopicId(t); } catch (_) { return null; }
+            };
+            const take = topics => (topics || [])
+                .map(t => eligible.get(topicIdOf(t)))
+                .filter(x => x && !placed.has(x.id) && placed.add(x.id));
+            (Array.isArray(h) ? h : []).forEach(cat => {
+                const subs = (cat.subcategories || []).map(sub => ({
+                    name: sub.name, items: take(sub.topics)
+                })).filter(s => s.items.length);
+                const subTopicIds = new Set((cat.subcategories || [])
+                    .flatMap(sub => (sub.topics || [])
+                        .map(topicIdOf)));
+                const direct = take((cat.parentTopics || []).concat(
+                    (cat.topics || []).filter(
+                        t => !subTopicIds.has(topicIdOf(t)))));
+                if (!direct.length && !subs.length) return;
+                const catEl = group(cat.name, "scribe-scope-category");
+                const chosen = direct.concat(subs.flatMap(s => s.items))
+                    .filter(x => wasChecked.has(x.id)).length;
+                if (chosen) catEl.querySelector("summary").textContent =
+                    cat.name + " (" + chosen + " selected)";
+                catEl.open = true;
+                direct.forEach(x => catEl.append(topicLabel(x)));
+                subs.forEach(sub => {
+                    const subEl = group(sub.name, "scribe-scope-subcategory");
+                    const n = sub.items
+                        .filter(x => wasChecked.has(x.id)).length;
+                    if (n) subEl.querySelector("summary").textContent =
+                        sub.name + " (" + n + " selected)";
+                    subEl.open = true;
+                    sub.items.forEach(x => subEl.append(topicLabel(x)));
+                    catEl.append(subEl);
+                });
+                scope.append(catEl);
             });
+            const rest = Array.from(eligible.values())
+                .filter(x => !placed.has(x.id));
+            if (rest.length) {
+                const other = group("Other topics", "scribe-scope-category");
+                other.open = true;
+                rest.forEach(x => other.append(topicLabel(x)));
+                scope.append(other);
+            }
         }
-        window.__sxSendGuideToScribe = function(ids, text, origin, operation, encounter) {
+        window.SX.sxSendGuideToScribe = function(ids, text, origin, operation, encounter, setterDetails) {
             const t = (Array.isArray(ids) ? ids : []).filter(e => vt[e]);
-            if (!t.length || !String(text || "").trim()) return !1;
+            // A talk about the map legitimately has no cast: Scribe
+            // opens with "No profiles selected" and Generate talks
+            // about the map. The archetype voices are the talk's
+            // voices, never the cast, so an empty cast is not a
+            // failed handoff here — the voices already live in the
+            // map-talk context Scribe reads.
+            const isMapTalkHandoff = typeof window.SX.sxZeroProfileActive === "function" && window.SX.sxZeroProfileActive();
+            if ((!t.length && !isMapTalkHandoff) || !String(text || "").trim()) return !1;
+            const rawSetterDetails = typeof setterDetails === "string"
+                ? setterDetails.trim()
+                : String(e.byId("setterDetails")?.value || "").trim();
+            /* Option B gate (2026-12-07): the handoff opens Scribe,
+               whose panel lives in the lazy Scribe pack. If the pack
+               has not landed yet, queue the handoff behind its load
+               and report acceptance — the same queued-intent shape
+               as the Steward room bridge — instead of composing
+               against pack load-stubs. Validation above still runs
+               first, so an unusable handoff returns false at once. */
+            if (window.SX.sxPackLoaded && !window.SX.sxPackLoaded("scribe")) {
+                window.SX.sxLoadScribe().then(() => {
+                    window.SX.sxSendGuideToScribe(ids, text, origin, operation, encounter, rawSetterDetails);
+                }).catch((e) => { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("05-compatibility.js:471", e); });
+                return !0;
+            }
             const ta = e.byId("scribeGuideBrief");
             ta && (ta.value = String(text), ta.dataset.origin = String(origin || ""));
-            const bd = e.byId("scribeBriefDetails");
+            if (window.SX.sxSyncGuideBriefLabel) window.SX.sxSyncGuideBriefLabel();
+            const bd = e.byId("scribeAdvancedDetails");
             bd && (bd.open = true);
-            // Handoff coherence (2026-11-29, Jason's ruling): the
-            // Setter's operation pre-selects the same operation in
-            // Scribe. Checking the radio before sxOpenScribeChoice is
-            // enough - it adopts the checked radio as its operation.
-            if ([ "cross", "straight", "minus", "full_arc" ].includes(operation || "")) {
-                const radio = document.querySelector(`input[name="scribeOperation"][value="${operation}"]`);
-                radio && (radio.checked = !0);
+            // Carry Setter's talk-type chips and details into
+            // Scribe's details box so Scribe honors Setter's framing
+            // automatically when using Setter as input (2026-12-07).
+            const sd = e.byId("scribeDetails");
+            if (sd) {
+                const carried = rawSetterDetails
+                    ? (typeof window.SX.sxTranslateSetterDetailsToScribe === "function"
+                        ? window.SX.sxTranslateSetterDetailsToScribe(rawSetterDetails)
+                        : rawSetterDetails)
+                    : "";
+                const cur = String(sd.value || "").trim();
+                const prevCarried = String(sd.dataset.fromSetter || "").trim();
+                if (carried) {
+                    if (!cur || (prevCarried && cur === prevCarried)) {
+                        sd.value = carried;
+                    } else if (!cur.includes(carried)) {
+                        sd.value = carried + "\n" + cur;
+                    }
+                    sd.dataset.fromSetter = carried;
+                    sd.dispatchEvent(new Event("input", { bubbles: true }));
+                } else if (prevCarried && cur === prevCarried) {
+                    sd.value = "";
+                    delete sd.dataset.fromSetter;
+                    sd.dispatchEvent(new Event("input", { bubbles: true }));
+                }
             }
+            // Handoff operation rides the encounter; Scribe sync adopts it.
             const nd = e.byId("negotiationDialog");
             nd && sxCloseModalDialog(nd);
             return sxOpenScribeChoice(t, encounter || {operation:operation, topicIds:null, legacy:true}), !0;
         };
         function sxEnterScribeCast(e) {
+            // Pack gate (2026-12-11): the Scribe panel prep reads
+            // pack functions synchronously (cast names, discussion
+            // genre). Before the lazy Scribe pack
+            // lands those names are load-and-reinvoke stubs that
+            // return Promises, so a first entry against a slow pack
+            // opened a half-prepped panel and the Prompt button
+            // then died silently. Await the pack first — with a
+            // visible loading toast, so the click registers — the
+            // same Option B gate Setter entry already carries.
+            if (window.SX.sxPackLoaded && !window.SX.sxPackLoaded("scribe") && window.SX.sxLoadScribe) {
+                sxShowStatusToast("Loading Scribe…", { persistent: !0 });
+                window.SX.sxLoadScribe().then(function() {
+                    sxClearStatusToast();
+                    sxEnterScribeCast(e);
+                }).catch(function() {
+                    sxShowStatusToast("Scribe could not be loaded — check your connection and try again.", {
+                        tone: "error",
+                        persistent: !0
+                    });
+                });
+                return;
+            }
+            // Zero profiles (owner ruling 2026-12-09): Scribe opens
+            // as Scribe, with an empty cast — never the map talk.
+            // The map-talk picker and the map-talk dialog prep are
+            // not offered here; the owner does not want to see that
+            // interface in Scribe at all. (Supersedes the 2026-12-07
+            // zero-profile map-talk routing.)
+            if (typeof window.SX.sxZeroProfileSelected === "function" && window.SX.sxZeroProfileSelected()) {
+                sxOpenScribeChoice([]);
+                return;
+            }
             const t = sxScoringProfileIds(), n = t[0] || Mt;
             if (!n || !vt[n]) return;
             const i = 1 === t.length && "group" === ft[n]?.kind ? ft[n] : null, a = i && Array.isArray(i.sourceIds) ? i.sourceIds.filter(e => vt[e]) : [], r = a.length >= 2 ? a : t.length ? t.slice() : [ n ];
@@ -271,7 +629,7 @@
                     let t = null;
                     try {
                         t = l.inverse();
-                    } catch (e) { __sxErrLog("matrix-inverse", e); }
+                    } catch (e) { window.SX.sxErrLog("matrix-inverse", e); }
                     t && In.querySelectorAll("path,text,circle,ellipse,rect,line,polyline,polygon,use").forEach(e => {
                         if (e.matches(i) || __sxClosestAction(e, "hiddenState") || __sxClosestAction(e, i)) return;
                         const n = getComputedStyle(e), l = Number(n.opacity);
@@ -283,7 +641,7 @@
                                 const n = new DOMPoint(e, t).matrixTransform(l);
                                 a = Math.min(a, n.x), r = Math.min(r, n.y), o = Math.max(o, n.x), s = Math.max(s, n.y);
                             });
-                        } catch (e) { __sxErrLog("app", e); }
+                        } catch (e) { window.SX.sxErrLog("app", e); }
                     });
                 }
                 if (!Number.isFinite(a) || !Number.isFinite(r) || !Number.isFinite(o) || !Number.isFinite(s) || o <= a || s <= r) try {
@@ -314,7 +672,7 @@
                     var t = I.getPropertyValue(e).trim();
                     t && (P += e + ":" + t + ";");
                 }), P += "}", M.textContent = P, A.insertBefore(M, A.firstChild);
-            } catch (e) { __sxErrLog("svg-style-inject", e); }
+            } catch (e) { window.SX.sxErrLog("svg-style-inject", e); }
             A.insertBefore(C, A.firstChild), A.setAttribute("xmlns", "http://www.w3.org/2000/svg"), 
             A.setAttribute("viewBox", $), A.setAttribute("preserveAspectRatio", "xMidYMid meet"), 
             A.setAttribute("width", String(k)), A.setAttribute("height", String(x)), A.style.background = "transparent" === i.background ? "transparent" : "white" === i.background ? "#ffffff" : "#151816";
@@ -486,7 +844,7 @@
                 if (o + 12 + e > r.length) throw new Error("PNG creation failed");
                 o += 12 + e;
             }
-            const sxWrittenText = JSON.stringify(t), s = (new TextEncoder).encode("Sexcapades"), l = function(e) {
+            const sxWrittenText = JSON.stringify(await sxEncryptProfilePayload(t)), s = (new TextEncoder).encode("Sexcapades"), l = function(e) {
                 const t = Math.max(1, Math.ceil(e.length / 65535)), n = new Uint8Array(2 + 5 * t + e.length + 4);
                 let i = 0, a = 0, r = 1, o = 0;
                 n[a++] = 120, n[a++] = 1;
@@ -520,16 +878,16 @@
             return i && await i(96, "Finalizing export", "Checking the finished file and preparing its preview…"), 
             u;
         }
-        function sxSaveExportPng(e, t, n = {}) {
+        async function sxSaveExportPng(e, t, n = {}) {
             if (!(e instanceof Blob) || "image/png" !== e.type) throw new Error("Export creation did not produce a PNG.");
             if (void 0 !== window.lastExportSvgMarkup && window.lastExportSvgMarkup && !n.svgMarkup) {
                 var i = window.lastExportSvgMarkup;
                 try {
                     if (n.profileId && vt[n.profileId]) {
-                        var a = n.allowedIds instanceof Set ? n.allowedIds : new Set(n.allowedIds || []), r = sxSerializeExportPayload(n.profileId, a, Boolean(n.includeProfileInfo), "", Boolean(n.blind)), o = JSON.stringify(r), s = btoa(unescape(encodeURIComponent(o)));
+                        var a = n.allowedIds instanceof Set ? n.allowedIds : new Set(n.allowedIds || []), r = sxSerializeExportPayload(n.profileId, a, Boolean(n.includeProfileInfo), "", Boolean(n.blind)), o = JSON.stringify(await sxEncryptProfilePayload(r, { viewUntil: n.viewUntil })), s = btoa(unescape(encodeURIComponent(o)));
                         i = i.replace(/<svg([^>]*)>/, "<svg$1>\x3c!--sexcapades-profile:" + s + "--\x3e");
                     }
-                } catch (e) { __sxErrLog("svg-embed", e); }
+                } catch (e) { window.SX.sxErrLog("svg-embed", e); }
                 n.svgMarkup = i, n.svgFilename = String(t || "Sexcapades-export").replace(/\.png$/i, "") + ".svg", 
                 n.pdfFilename = String(t || "Sexcapades-export").replace(/\.png$/i, "") + ".pdf", 
                 window.lastExportSvgMarkup = null;
@@ -541,7 +899,7 @@
         // edit it after generation, so every read goes through this
         // getter; scribePromptCache is only the fallback. The build
         // and the dialog prep keep the two in sync at write points.
-        window.__sxPrivateIndabaInput = function() {
+        window.SX.sxPrivateIndabaInput = function() {
             if (!scribePrivateScope || !sxScribeIsDiscussion() || scribeCastIds.length !== 1 || scribeCastIds[0] !== scribePrivateScope.profileId) return null;
             return {profileName:sxCastNameText(scribePrivateScope.profileId),
                 notes:sxPrivateEncounterNotes(scribePrivateScope.profileId, scribePrivateScope.topicIds)};
@@ -549,17 +907,17 @@
         function currentScribePrompt() {
             return String(e.byId("scenePromptText")?.value || scribePromptCache || "");
         }
-        // Filename slug shared by the Scribe and Scene Setter
+        // Filename slug shared by the Scribe and Setter
         // downloads (refactor F3).
         function sxFilenameSlug(text, fallback) {
             return String(text || fallback).replace(/[^a-z0-9]+/gi, "-").replace(/^-|-$/g, "").slice(0, 60) || fallback;
         }
         // Copy helper shared by the Scribe, NovelAI, opener, and
-        // Scene Setter copy sites (refactor F3): copies through the
+        // Setter copy sites (refactor F3): copies through the
         // existing clipboard helper ku(), then reports on the status
         // element and returns whether the copy succeeded. With no
         // opts.ta it uses a scratch textarea appended to hostEl (or
-        // the body), as the Scene Setter handlers did; with opts.ta
+        // the body), as the Setter handlers did; with opts.ta
         // it copies through the caller's own textarea, as the
         // Scribe, NovelAI, and opener handlers did. An empty text
         // reports failure without touching the clipboard unless
@@ -573,7 +931,39 @@
             const ok = await sxCopyClipboardText(text, ta);
             return ownTa && ta.remove(), statusEl && (statusEl.textContent = ok ? okText : failText), ok;
         }
-        e.byId("generateScribePrompt") && e.byId("generateScribePrompt").addEventListener("click", function() {
+        e.byId("generateScribePrompt") && e.byId("generateScribePrompt").addEventListener("click", async function(ev) {
+            // Pack gate (2026-12-11): this handler composes
+            // synchronously against Scribe-pack functions (match
+            // data, mode resolution, prompt build). Before the pack
+            // lands those are load-and-reinvoke stubs returning
+            // Promises; the handler fed a Promise in as match data
+            // and the reinvoked builders threw async TypeErrors —
+            // the click did nothing visible, the prompt stayed
+            // empty, and Generate then said to generate a prompt
+            // first. Await the pack (the Setter Option B
+            // gate) and name the wait in the availability line.
+            if (window.SX.sxPackLoaded && !window.SX.sxPackLoaded("scribe") && window.SX.sxLoadScribe) {
+                if (e.byId("sceneAvailability")) e.byId("sceneAvailability").textContent = "Loading Scribe…";
+                try {
+                    await window.SX.sxLoadScribe();
+                } catch (_) {
+                    if (e.byId("sceneAvailability")) e.byId("sceneAvailability").textContent = "Scribe could not be loaded — check your connection, then click Prompt again.";
+                    return;
+                }
+            }
+            // Fail loud (2026-12-12): a compose throw — e.g. a fresh
+            // scribe pack running against a cached older bootstrap
+            // that lacks a helper the pack references — used to
+            // escape this async handler as an unhandled rejection:
+            // the click showed nothing at all, and Generate then
+            // said to generate a prompt first. Catch it and name
+            // the reload path in the availability line.
+            try {
+            // Zero profiles (owner ruling 2026-12-09): Generate
+            // builds a talk about the map itself, from the dialog's
+            // own controls — no picker, no extra interface. The
+            // zero-profile branch below captures the brief and
+            // length, then runs the dialog's own builder.
             const t = function() {
                 const t = (scribeCastIds.length ? scribeCastIds : [ scribeLeadId ]).filter(e => vt[e]);
                 return {
@@ -592,7 +982,33 @@
                     pageCount: String(e.byId("scribePageCount")?.value || "").trim()
                 };
             }();
-            t.participantIds.length && t.topicData.length && (scribeRequestText = t.details, scribeGuideBriefText = t.guideBrief, scribeGuideBriefOrigin = t.guideBriefOrigin, function(t, n) {
+            if (!t.participantIds.length) {
+                // Zero profiles (owner ruling 2026-12-09): Scribe
+                // talks about the map itself, from the archetypes'
+                // recorded positions, driven by the standard Scribe
+                // controls (operation, brief, scope, length,
+                // presentation). No picker, no extra interface. The
+                // brief and length are captured first so the builder
+                // can use them, then the dialog's own builder runs.
+                scribeRequestText = t.details, scribeGuideBriefText = t.guideBrief, scribeGuideBriefOrigin = t.guideBriefOrigin;
+                const lenUnit = e.byId("scribeLengthUnit"), lenDetail = e.byId("scribeDetailLevel"), lenCount = e.byId("scribePageCount");
+                if (lenUnit) scribeLengthUnit = [ "words", "paragraphs", "pages", "minutes", "chapters" ].includes(String(lenUnit.value || "")) ? lenUnit.value : "paragraphs";
+                if (lenDetail) scribeDetailLevel = [ "concise", "balanced", "detailed" ].includes(String(lenDetail.value || "")) ? lenDetail.value : "balanced";
+                if (lenCount) { const n = String(lenCount.value || "").trim(); scribeLengthValue = n || "30"; scribeLengthDisplay = n || "~30"; }
+                const runMapTalk = async function () {
+                    const b = window.SX && window.SX.sxBuildMapDiscussionFromDialog;
+                    if (typeof b === "function") await b();
+                    else if (e.byId("sceneAvailability")) e.byId("sceneAvailability").textContent = "Scribe could not load. Close and reopen Scribe to try again.";
+                };
+                if (window.SX && typeof window.SX.sxBuildMapDiscussionFromDialog === "function") await runMapTalk();
+                else if (window.SX && window.SX.sxLoadScribe) await window.SX.sxLoadScribe().then(runMapTalk).catch(function () { if (e.byId("sceneAvailability")) e.byId("sceneAvailability").textContent = "Scribe could not load. Close and reopen Scribe to try again."; });
+                else await runMapTalk();
+                if (ev && ev.isTrusted && currentScribePrompt() && window.SX.sxAutoCopyPrompt) {
+                    await window.SX.sxAutoCopyPrompt(currentScribePrompt(), { label: "Prompt", statusEl: e.byId("sceneDownloadStatus"), disclosure: e.byId("scribeManualPath"), textarea: e.byId("scenePromptText"), copyBtn: e.byId("copyScenePrompt") });
+                }
+                return;
+            }
+            const sxPromptBuilt = t.participantIds.length && t.topicData.length ? (scribeRequestText = t.details, scribeGuideBriefText = t.guideBrief, scribeGuideBriefOrigin = t.guideBriefOrigin, function(t, n) {
                 const i = e.byId("scribePageCount"), u = e.byId("scribeLengthUnit"), d = e.byId("scribeDetailLevel"), a = function() {
                     const t = e.byId("scribePageCount"), n = String(t?.value || "").trim().replace(/[–—]/g, "-");
                     if (!n) return t && t.setCustomValidity(""), "5";
@@ -610,9 +1026,9 @@
                     return null !== r && r < a && ([a, r] = [ r, a ]), t && t.setCustomValidity(""), 
                     null === r ? String(a) : `${a}–${r}`;
                 }();
-                if (!a) return;
+                if (!a) return false;
                 scribeLengthUnit = [ "words", "paragraphs", "pages", "minutes", "chapters" ].includes(String(u?.value || "")) ? u.value : "paragraphs", scribeDetailLevel = [ "concise", "balanced", "detailed" ].includes(String(d?.value || "")) ? d.value : "balanced",
-                scribeLengthValue = a, scribeLengthDisplay = String(i?.value || "").trim() ? a.replace(/–/g, "-") : "~5";
+                scribeLengthValue = a, scribeLengthDisplay = String(i?.value || "").trim() ? a.replace(/–/g, "-") : "~30";
                 const r = `Projected: ${scribeLengthDisplay} ${scribeLengthUnit}`;
                 e.byId("scenePageProjection").textContent = r, e.byId("novelAiPageProjection").textContent = r, 
                 ({ target: scribeTarget, mode: scribeMode } = sxResolveScribeMode(n, t));
@@ -624,15 +1040,19 @@
                 // explicit) are Sexcapades-only and never apply to a
                 // discussion.
                 if (sxScribeIsDiscussion()) scribeRigor = Math.min(5, Math.max(1, Number(e.byId("scribeExplicitness")?.value) || 4));
-                const opInput = document.querySelector('input[name="scribeOperation"]:checked');
-                if (opInput) scribeOperation = opInput.value;
-                if (scribeEncounterHandoff && !scribeEncounterHandoff.legacy && scribeEncounterHandoff.operation !== scribeOperation) {
-                    alert("The imported encounter was planned for a different operation. Return to Scene Setter or open direct Scribe to change it."); return;
+                sxSyncScribeOperationField();
+                // Handoff coherence: a piped-in operation binds Scribe
+                // to it — but only when it is one of the four operation
+                // radios. A single-profile encounter carries operation
+                // "single", which has no radio and no operation choice
+                // to cohere with, so it never blocks Generate.
+                if (scribeEncounterHandoff && !scribeEncounterHandoff.legacy && [ "cross", "straight", "minus", "full_arc" ].includes(scribeEncounterHandoff.operation) && scribeEncounterHandoff.operation !== scribeOperation) {
+                    alert("The imported encounter was planned for a different operation. Return to Setter or open direct Scribe to change it."); return false;
                 }
                 const sxSharedIds = (scribeCastIds.length ? scribeCastIds : [ scribeLeadId ]).filter(e => vt[e]), sxSharedData = sxSharedIds.length ? sxScribeMatchData(sxSharedIds, 1 === sxSharedIds.length) : null;
                 const o = "porn" === scribeMode, s = e.byId("scribeTitle"), l = e.byId("scribeModeSummary");
-                if (s) s.textContent = o ? (sxScribeIsDiscussion() ? "Scribe — Discussion" : "Scribe — Story") : "Scribe — Play Guide";
-                if (l) l.textContent = o ? (sxScribeIsDiscussion() && window.__SX_SCRIBE && window.__SX_SCRIBE.panel && window.__SX_SCRIBE.panel.summary ? window.__SX_SCRIBE.panel.summary : "Fictional storytelling for enjoyment and fantasy — not a real-world plan.") : "Practical coordination guidance for real-world use — not fiction; confirm every activity together.";
+                if (s) s.textContent = o ? (sxScribeIsDiscussion() ? "Scribe — Discussion" : "Scribe — Story") : "Scribe — Scene Guide";
+                if (l) l.textContent = o ? (sxScribeIsDiscussion() && window.SX.SX_SCRIBE && window.SX.SX_SCRIBE.panel && window.SX.SX_SCRIBE.panel.summary ? window.SX.SX_SCRIBE.panel.summary : "Fictional storytelling for enjoyment and fantasy — not a real-world plan.") : "Practical coordination guidance for real-world use — not fiction; confirm every activity together.";
                 sxNovelAiFields = null;
                 sxPrepScribeDialog(sxSharedData, !0);
                 sxBuildScribePrompt(sxSharedData);
@@ -650,53 +1070,55 @@
                     e.all("[data-copy-novelai]").forEach(e => e.textContent = "Copy");
                     e.byId("novelAiCopyStatus").textContent = "";
                     sxCloseModalDialog(Bc);
-                    return sxOpenModalDialog(jc), void requestAnimationFrame(() => jc.querySelector("[data-copy-novelai]")?.focus());
+                    sxOpenModalDialog(jc), requestAnimationFrame(() => jc.querySelector("[data-copy-novelai]")?.focus()); return "novelai";
                 }
-                const castNamesText = (scribeCastIds.length ? scribeCastIds : [ scribeLeadId ]).filter(e => vt[e]).map(e => sxCastNameText(e)).join(" + ");
+                const castNamesText = sxCollisionAwareCastText((scribeCastIds.length ? scribeCastIds : [ scribeLeadId ]).filter(e => vt[e]));
                 if (e.byId("scribeProfiles")) e.byId("scribeProfiles").textContent = castNamesText;
                 if (e.byId("scribeChoiceProfiles")) e.byId("scribeChoiceProfiles").textContent = castNamesText;
                 const genBtn = e.byId("generateScribePrompt");
                 if (genBtn) genBtn.textContent = "Prompt";
                 const briefEl = e.byId("sceneBrief");
                 if (briefEl && !briefEl.hidden) {
-                    try { briefEl.scrollIntoView({ behavior: "smooth", block: "nearest" }); } catch (_) { __sxErrLog("05-compatibility:583", _); }
+                    try { briefEl.scrollIntoView({ behavior: "smooth", block: "nearest" }); } catch (_) { window.SX.sxErrLog("05-compatibility:583", _); }
                 }
-            }("porn", sxScribeIsDiscussion() ? "grok" : ({ 1: "strictai", 2: "suggestive", 3: "explicit", 4: "uninhibited", 5: "extreme" })[t.explicitness] || "grok"));
-        }), e.byId("scribeExplicitness") && e.byId("scribeExplicitness").addEventListener("input", t => { const n = Math.min(5, Math.max(1, Number(t.currentTarget.value) || 4)), i = e.byId("scribeExplicitnessLabel"), lv = window.__SX_SCRIBE && window.__SX_SCRIBE.explicitness && window.__SX_SCRIBE.explicitness.levels ? window.__SX_SCRIBE.explicitness.levels : [ "Tame", "Suggestive", "Explicit", "Uninhibited", "Extreme" ]; i && (i.textContent = `${n} · ${lv[n - 1] || ""}`); }), e.byId("scribePageCount") && e.byId("scribePageCount").addEventListener("input", e => e.currentTarget.setCustomValidity("")),
-        document.querySelectorAll('input[name="scribeOperation"]').forEach(r => {
+                return true;
+            }("porn", sxScribeIsDiscussion() || !(typeof sxScribeExplicitCeiling === "function" && sxScribeExplicitCeiling()) ? "grok" : ({ 1: "strictai", 2: "suggestive", 3: "explicit", 4: "uninhibited", 5: "extreme" })[t.explicitness] || "grok")) : false;
+            if (ev && ev.isTrusted && sxPromptBuilt && window.SX.sxAutoCopyPrompt) {
+                if ("novelai" === sxPromptBuilt) {
+                    const np = e.byId("novelAiPrompt");
+                    if (np && np.value) await window.SX.sxAutoCopyPrompt(np.value, { label: "NovelAI prompt", statusEl: e.byId("novelAiCopyStatus"), textarea: np });
+                } else if (currentScribePrompt()) {
+                    await window.SX.sxAutoCopyPrompt(currentScribePrompt(), { label: "Prompt", statusEl: e.byId("sceneDownloadStatus"), disclosure: e.byId("scribeManualPath"), textarea: e.byId("scenePromptText"), copyBtn: e.byId("copyScenePrompt") });
+                }
+            }
+            } catch (err) {
+                try { window.SX.sxErrLog("scribe-prompt-click", err); } catch (_) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("05-compatibility.js:1083", _); }
+                if (e.byId("sceneAvailability")) e.byId("sceneAvailability").textContent = "The prompt could not be generated — this page may be running mixed app files after an update. Reload the page, then click Prompt again.";
+            }
+        }), e.byId("scribeExplicitness") && e.byId("scribeExplicitness").addEventListener("input", t => { const n = Math.min(5, Math.max(1, Number(t.currentTarget.value) || 4)), i = e.byId("scribeExplicitnessLabel"), lv = window.SX.SX_SCRIBE && window.SX.SX_SCRIBE.explicitness && window.SX.SX_SCRIBE.explicitness.levels ? window.SX.SX_SCRIBE.explicitness.levels : [ "Tame", "Suggestive", "Explicit", "Uninhibited", "Extreme" ]; i && (i.textContent = `${n} · ${lv[n - 1] || ""}`); }), e.byId("scribePageCount") && e.byId("scribePageCount").addEventListener("input", e => e.currentTarget.setCustomValidity("")),
+        document.querySelectorAll('input[name="setterOperation"], input[name="setterMode"]').forEach(r => {
             r.addEventListener("change", () => {
-                if (r.checked) {
-                    if (scribeEncounterHandoff && !scribeEncounterHandoff.legacy && scribeEncounterHandoff.operation !== r.value) {
-                        const prev = document.querySelector(`input[name="scribeOperation"][value="${scribeEncounterHandoff.operation}"]`);
-                        if (prev) prev.checked = !0;
-                        scribeOperation = scribeEncounterHandoff.operation;
-                        alert("The imported encounter was planned for a different operation. Return to Scene Setter or open direct Scribe to change it.");
-                        return;
-                    }
-                    scribeOperation = r.value;
-                    const scope = e.byId("scribeEncounterScope");
-                    if (scope && !scope.hidden && !scope.open) scope.querySelectorAll("label,p").forEach(x => x.remove());
-                    const opHelp = e.byId("scribeOperationHelp");
-                    opHelp && (opHelp.textContent = sxOperationExpectationText(scribeOperation, (scribeCastIds.length ? scribeCastIds : [ scribeLeadId ]).filter(x => vt[x]).length));
-                    const briefEl = e.byId("sceneBrief");
-                    if (briefEl && !briefEl.hidden) {
-                        const sxSharedIds = (scribeCastIds.length ? scribeCastIds : [ scribeLeadId ]).filter(x => vt[x]);
-                        if (sxSharedIds.length) {
-                            sxPrepScribeDialog(null, true);
-                            sxBuildScribePrompt();
-                        }
-                    }
+                if (!r.checked) return;
+                sxSyncScribeOperationField();
+                const scope = e.byId("scribeEncounterScope");
+                if (scope && !scope.hidden && !scope.open) scope.querySelectorAll("label,p,.scribe-scope-group").forEach(x => x.remove());
+                const briefEl = e.byId("sceneBrief");
+                if (briefEl && !briefEl.hidden) {
+                    const sxSharedIds = (scribeCastIds.length ? scribeCastIds : [ scribeLeadId ]).filter(x => vt[x]);
+                    if (sxSharedIds.length) { sxPrepScribeDialog(null, true); sxBuildScribePrompt(); }
                 }
             });
         }),
         (function sxWireScribePresentation() {
             function syncPresentation(rebuildIfVisible) {
                 let isDramatized = !1;
-                try { isDramatized = "1" === localStorage.getItem("sx_scribe_labelled_output"); } catch (_) { isDramatized = !1; }
+                try { isDramatized = "1" === SexcapadesRuntime.Storage.local.get("sx_scribe_labelled_output"); } catch (_) { isDramatized = !1; }
                 const rNarr = e.byId("scribePresNarrated"), rDram = e.byId("scribePresDramatized"), cb = e.byId("scribeLabelledOutput");
                 if (rNarr) rNarr.checked = !isDramatized;
                 if (rDram) rDram.checked = isDramatized;
                 if (cb) cb.checked = isDramatized;
+                const lengthLegend = e.byId("scribeLengthLegend");
+                if (lengthLegend) lengthLegend.textContent = isDramatized ? "Estimated end length" : "Length";
                 if (rebuildIfVisible) {
                     const briefEl = e.byId("sceneBrief");
                     if (briefEl && !briefEl.hidden) {
@@ -710,24 +1132,31 @@
                     }
                 }
             }
-            window.__sxSyncScribePresentation = syncPresentation;
+            window.SX.sxSyncScribePresentation = syncPresentation;
             document.querySelectorAll('input[name="scribePresentation"]').forEach(r => {
                 r.addEventListener("change", () => {
                     if (!r.checked) return;
                     const isDramatized = "dramatized" === r.value;
-                    try { localStorage.setItem("sx_scribe_labelled_output", isDramatized ? "1" : "0"); } catch (_) { __sxErrLog("05-compatibility:presentation-save", _); }
+                    try { SexcapadesRuntime.Storage.local.set("sx_scribe_labelled_output", isDramatized ? "1" : "0"); } catch (_) { window.SX.sxErrLog("05-compatibility:presentation-save", _); }
                     syncPresentation(!0);
                 });
             });
             syncPresentation(!1);
         })(),
         sxWirePhaseToggles("scribe"), sxWirePhaseToggles("setter"),
-        e.byId("setterSetup") && e.byId("setterSetup").addEventListener("input", ev => {
+        e.byId("setterSetup") && e.byId("setterSetup").addEventListener("input", async ev => {
+            /* Option B gate (2026-12-07): Setter prefs/guide storage
+               live in the lazy Scribe pack; never run this handler
+               against a pack load-stub. The Setter panel only opens
+               behind the pack gate, so this is a safety net. */
+            if (window.SX.sxPackLoaded && !window.SX.sxPackLoaded("scribe")) {
+                try { await window.SX.sxLoadScribe(); } catch (_) { return; }
+            }
             const ids = String(e.byId("negotiationDialog")?.dataset.participants || "").split(",").filter(Boolean);
-            if (ids.length < 2) return;
+            if (ids.length < 1) return;
             const st = sxSceneCastPrefs(ids), tg = ev.target, isNegotiationLength = "setterNegotiationLength" === tg.id || "setterNegotiationLengthUnit" === tg.id;
-            if ("setterLength" === tg.id) st.length = String(tg.value || "5").trim() || "5"; else if ("setterLengthUnit" === tg.id) st.lengthUnit = String(tg.value || "paragraphs"); else if ("setterDetailLevel" === tg.id) st.detail = String(tg.value || "balanced"); else if ("setterNegotiationLength" === tg.id) st.negotiationLength = String(tg.value || "1").trim() || "1"; else if ("setterNegotiationLengthUnit" === tg.id) st.negotiationLengthUnit = String(tg.value || "pages"); else if ("setterOperation" === tg.name) st.operation = String(tg.value || ""); else return;
-            sxStoreSceneGuide(ids), isNegotiationLength ? e.byId("negotiationGuideStatus") && (e.byId("negotiationGuideStatus").textContent = sxSetterIsModeration() ? "Discussion agreement length saved." : "Negotiation guide length saved.") : e.byId("negotiationCopyStatus") && (e.byId("negotiationCopyStatus").textContent = sxSetterIsModeration() ? "Discussion plan settings saved." : "Play guide settings saved.");
+            if ("setterLength" === tg.id) st.length = String(tg.value || "30").trim() || "30"; else if ("setterLengthUnit" === tg.id) st.lengthUnit = String(tg.value || "minutes"); else if ("setterDetailLevel" === tg.id) st.detail = String(tg.value || "balanced"); else if ("setterNegotiationLength" === tg.id) st.negotiationLength = String(tg.value || "1").trim() || "1"; else if ("setterNegotiationLengthUnit" === tg.id) st.negotiationLengthUnit = String(tg.value || "pages"); else if ("setterOperation" === tg.name) st.operation = String(tg.value || ""); else if ("setterMode" === tg.name) st.operation = tg.value === "co_explore" ? "exploration" : (typeof sxSetterOperationDefault === "function" ? sxSetterOperationDefault() : "cross"); else return;
+            sxStoreSceneGuide(ids), isNegotiationLength ? e.byId("negotiationGuideStatus") && (e.byId("negotiationGuideStatus").textContent = sxSetterIsModeration() ? "Discussion agreement length saved." : "Negotiation guide length saved.") : e.byId("negotiationCopyStatus") && (e.byId("negotiationCopyStatus").textContent = sxSetterIsModeration() ? "Scene guide settings saved." : "Scene guide settings saved.");
         }), 
         e.byId("copyScenePrompt") && e.byId("copyScenePrompt").addEventListener("click", async function() {
             const n = e.byId("scenePromptText"), i = e.byId("sceneDownloadStatus"), a = e.byId("copyScenePrompt"), r = currentScribePrompt();
@@ -736,18 +1165,18 @@
                 ta: n
             });
             a.textContent = o ? "Copied" : "Retry", o && t.setTimeout(() => {
-                a.textContent = "Copy";
+                a.textContent = "Copy prompt";
             }, 1600);
         }), e.byId("downloadScenePrompt") && e.byId("downloadScenePrompt").addEventListener("click", function() {
             const n = e.byId("scenePromptText"), i = e.byId("sceneDownloadStatus"), a = currentScribePrompt();
             if (!a) return void (i.textContent = "Generate a prompt first.");
-            const r = sxFilenameSlug((scribeCastIds.length ? scribeCastIds : [ scribeLeadId ]).filter(e => vt[e]).map(e => wt[e]).join("-"), "profile"), o = sxScribeIsDiscussion() ? "discussion-prompt" : "porn" === scribeMode ? "story-prompt" : "play-guide-prompt", skinPrefix = window.__SX_ACTIVE_SKIN ? window.__SX_ACTIVE_SKIN.charAt(0).toUpperCase() + window.__SX_ACTIVE_SKIN.slice(1) : "Sexcapades", s = new Blob([ a + "\n" ], {
+            const r = sxFilenameSlug((scribeCastIds.length ? scribeCastIds : [ scribeLeadId ]).filter(e => vt[e]).map(e => wt[e]).join("-"), "profile"), o = sxScribeIsDiscussion() ? "discussion-prompt" : "porn" === scribeMode ? "story-prompt" : "story-guide-prompt", skinPrefix = window.SX.SX_ACTIVE_SKIN ? window.SX.SX_ACTIVE_SKIN.charAt(0).toUpperCase() + window.SX.SX_ACTIVE_SKIN.slice(1) : "Sexcapades", s = new Blob([ a + "\n" ], {
                 type: "text/plain;charset=utf-8"
             }), l = URL.createObjectURL(s), c = document.createElement("a");
             c.href = l, c.download = `${skinPrefix}-${r}-${o}.txt`, c.hidden = !0, document.body.appendChild(c), 
             c.click(), c.remove(), t.setTimeout(() => URL.revokeObjectURL(l), 0), i.textContent = "Prompt downloaded.";
         });
-        const su = "https://sexcapades.io/#guide", lu = "https://sexcapades.io/#app", cu = [], du = [];
+        const su = "https://sexcapades.io/#companion", lu = "https://sexcapades.io/#app", cu = [], du = [];
         h.forEach(e => {
             const t = catId(e.name);
             cu.push(t), du.push(t), e.topics.forEach(t => {
@@ -803,7 +1232,7 @@
             try {
                 navigator.clipboard && navigator.clipboard.writeText && (await navigator.clipboard.writeText(e), 
                 n = !0);
-            } catch (e) { __sxErrLog("clipboard", e); }
+            } catch (e) { window.SX.sxErrLog("clipboard", e); }
             if (!n) {
                 const i = t || document.createElement("textarea"), a = !t;
                 a && (i.value = e, i.style.position = "fixed", i.style.opacity = "0", document.body.appendChild(i));
@@ -824,7 +1253,7 @@
             e.all("[data-copy-novelai]").forEach(e => e.textContent = "Copy"), t.textContent = s ? "Copied" : "Retry";
         }));
         function sxOpenerUrl() {
-            const prefix = window.__SX_SKIN_PREFIX || (typeof window.__sxGetSkin === "function" ? window.__sxGetSkin() : null) || "sex";
+            const prefix = window.SX.SX_SKIN_PREFIX || (typeof window.SX.sxGetSkin === "function" ? window.SX.sxGetSkin() : null) || "sex";
             return "https://" + prefix + ".capades.io";
         }
         const Su = [ `Found this comparison tool. Want to compare hypermaps?`, `I mapped my stances on this thing. Dying to see how we overlap — compare hypermaps?`, `Ever wondered where our views line up with someone else’s? Compare hypermaps?`, `I put my whole map together. Compare hypermaps? Let’s see what happens:`, `This site maps stances and compares them with a partner’s. Compare hypermaps?`, `What if you could see exactly where your views overlap with someone? Compare hypermaps?`, `I wonder how compatible we really are… compare hypermaps? Let’s find out:`, `Map your views, compare with mine. Compare hypermaps?` ];

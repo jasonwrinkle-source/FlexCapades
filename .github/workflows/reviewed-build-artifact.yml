@@ -1,0 +1,75 @@
+name: Reviewed build artifact (no deployment)
+on:
+  workflow_dispatch:
+    inputs:
+      source_sha:
+        description: Reviewed FlexCapades commit SHA
+        required: true
+        type: string
+      skins_sha:
+        description: Reviewed capades-skins commit SHA
+        required: true
+        type: string
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Validate immutable references
+        env:
+          SOURCE_SHA: ${{ inputs.source_sha }}
+          SKINS_SHA: ${{ inputs.skins_sha }}
+        run: |
+          set -eu
+          [[ "$SOURCE_SHA" =~ ^[0-9a-f]{40}$ ]]
+          [[ "$SKINS_SHA" =~ ^[0-9a-f]{40}$ ]]
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.source_sha }}
+          path: FlexCapades
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: jasonwrinkle-source/capades-skins
+          ref: ${{ inputs.skins_sha }}
+          path: capades-skins
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify inputs and run regressions
+        working-directory: FlexCapades
+        env:
+          SOURCE_SHA: ${{ inputs.source_sha }}
+          SKINS_SHA: ${{ inputs.skins_sha }}
+        run: |
+          set -eu
+          test "$(git rev-parse HEAD)" = "$SOURCE_SHA"
+          test "$(git -C ../capades-skins rev-parse HEAD)" = "$SKINS_SHA"
+          test -d ../capades-skins
+          for suite in tests/*.test.cjs; do node "$suite"; done
+      - name: Package and record manifest
+        working-directory: FlexCapades
+        run: |
+          set -eu
+          python3 packaging-scripts/package-deploy.py --mode all
+          mkdir -p ../artifact
+          cp deploy-output/deploy-all-*.tar.gz ../artifact/
+          tarball=$(find ../artifact -name '*.tar.gz' -type f)
+          test "$(find ../artifact -name '*.tar.gz' -type f | wc -l)" = 1
+          tar -xOf "$tarball" capades.io/public_html/hosted/app-assets/version-manifest.json > ../artifact/version-manifest.json
+          printf 'FlexCapades=%s\ncapades-skins=%s\n' "$(git rev-parse HEAD)" "$(git -C ../capades-skins rev-parse HEAD)" > ../artifact/source-shas.txt
+          printf '%s\n' 'Scope: capades.io only; AI-key broker and Indaba require separate deployment verification.' > ../artifact/scope.txt
+          git diff --name-status > ../artifact/generated-change-list.txt
+          (cd ../artifact && sha256sum -- *.tar.gz version-manifest.json source-shas.txt scope.txt generated-change-list.txt > SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: reviewed-build-${{ github.run_id }}
+          path: artifact/
+          if-no-files-found: error
+          retention-days: 7

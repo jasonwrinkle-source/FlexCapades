@@ -10,7 +10,7 @@
  *
  * postMessage protocol (clients must be on the allowlist):
  *   {sxBroker:1, type:'ping'}                       -> {type:'pong'}
- *   {sxBroker:1, type:'status'}                     -> {type:'status', hasKey:{gemini,grok,openai,anthropic}, choice}
+ *   {sxBroker:1, type:'status'}                     -> {type:'status', hasKey:{gemini,grok,openai,anthropic,deepseek,openrouter,mistral}, choice}
  *   {sxBroker:1, type:'generate', id, provider, model,
  *      systemPrompt, fullPrompt, temperature, maxTokens,
  *      useGeminiSystemInstruction}                 -> {type:'chunk', id, text}*
@@ -34,6 +34,17 @@
 (function() {
   'use strict';
 
+  // Key fields are masked text (-webkit-text-security), not password
+  // fields, so Chrome never pops a save-password prompt or autofills
+  // them. Where CSS masking is unsupported, fall back to
+  // type=password so a key never shows in plain text.
+  if (!(window.CSS && CSS.supports &&
+        CSS.supports('-webkit-text-security', 'disc'))) {
+    document.querySelectorAll('.key-input').forEach(function(el) {
+      el.type = 'password';
+    });
+  }
+
   // ALLOWLIST-BEGIN — one line per origin; maintained by add-skin-origin.py
   var ALLOWLIST = [
     "https://capades.io",
@@ -52,16 +63,19 @@
     "https://matter.capades.io",
     "https://meta-indaba.capades.io",
     "https://nous.capades.io",
+    "https://oikos.capades.io",
     "https://philo.capades.io",
     "https://polis.capades.io",
     "https://praxi.capades.io",
     "https://quanta.capades.io",
     "https://quest.capades.io",
     "https://sage.capades.io",
+    "https://sex.capades.io",
     "https://sexcapades.io",
     "https://simul.capades.io",
     "https://tech.capades.io",
     "https://theori.capades.io",
+    "https://trip.capades.io",
     "https://voca.capades.io"
   ];
   // ALLOWLIST-END
@@ -69,7 +83,7 @@
   var KEYS_LS = 'sx_broker_keys_v1';
   var SETTINGS_LS = 'sx_broker_settings_v1';
   var LOG_LS = 'sx_broker_log_v1';
-  var PROVIDERS = ['gemini', 'grok', 'openai', 'anthropic'];
+  var PROVIDERS = ['gemini', 'grok', 'openai', 'anthropic', 'deepseek', 'openrouter', 'mistral'];
   var RATE_LIMIT = 20;          // requests per origin per window
   var RATE_WINDOW_MS = 60000;
   var rateHits = {};            // origin -> [timestamps]
@@ -82,6 +96,9 @@
   var CHAT_ENDPOINTS = {
     grok: 'https://api.x.ai/v1/chat/completions',
     openai: 'https://api.openai.com/v1/chat/completions',
+    deepseek: 'https://api.deepseek.com/chat/completions',
+    openrouter: 'https://openrouter.ai/api/v1/chat/completions',
+    mistral: 'https://api.mistral.ai/v1/chat/completions',
     // Anthropic's Messages API is NOT OpenAI-shaped (see the anthropic
     // branch in performGenerate): the key travels in x-api-key, the
     // system prompt is a top-level `system` field, and browser-direct
@@ -133,9 +150,15 @@
     return true;
   }
 
+  function chatMessages(d) {
+    if (d.messages === undefined) return [{ role: "user", content: d.fullPrompt || "" }];
+    if (!Array.isArray(d.messages) || !d.messages.length || d.messages.length > 24 || d.messages.some(function(m) { return !m || !["user", "assistant"].includes(m.role) || typeof m.content !== "string" || m.content.length > 24000; })) throw new Error("Invalid chat history");
+    return d.messages.map(function(m) { return { role: m.role, content: m.content }; });
+  }
+
   function geminiPayload(d) {
     var payload = {
-      contents: [{ role: 'user', parts: [{ text: d.fullPrompt || '' }] }],
+      contents: chatMessages(d).map(function(m) { return { role: m.role === 'assistant' ? 'model' : 'user', parts: [{ text: m.content }] }; }),
       safetySettings: [
         { category: 'HARM_CATEGORY_SEXUALLY_EXPLICIT', threshold: 'BLOCK_NONE' },
         { category: 'HARM_CATEGORY_HARASSMENT', threshold: 'BLOCK_NONE' },
@@ -222,7 +245,7 @@
         var aBody = {
           model: d.model,
           max_tokens: d.maxTokens ? Math.min(16384, d.maxTokens) : ANTHROPIC_DEFAULT_MAX_TOKENS,
-          messages: [{ role: 'user', content: d.fullPrompt || '' }],
+          messages: chatMessages(d),
           temperature: d.temperature != null ? d.temperature : 0.7,
           stream: true
         };
@@ -257,17 +280,20 @@
         if (!endpoint) throw new Error('Unknown provider: ' + provider);
         var bodyObj = {
           model: d.model,
-          messages: [
-            { role: 'system', content: d.systemPrompt || '' },
-            { role: 'user', content: d.fullPrompt || '' }
-          ],
+          messages: [{ role: 'system', content: d.systemPrompt || '' }].concat(chatMessages(d)),
           temperature: d.temperature != null ? d.temperature : 0.7,
           stream: true
         };
         if (d.maxTokens) bodyObj.max_tokens = Math.min(16384, d.maxTokens);
+        if (provider === 'openrouter') {
+          // No-train/no-store routing by default (see client core).
+          bodyObj.provider = { data_collection: 'deny' };
+        }
+        var cHeaders = { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + key };
+        if (provider === 'openrouter') { cHeaders['HTTP-Referer'] = 'https://ai-keys.capades.io'; cHeaders['X-Title'] = 'Capades'; }
         var cResp = await fetch(endpoint, {
           method: 'POST',
-          headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + key },
+          headers: cHeaders,
           body: JSON.stringify(bodyObj),
           signal: controller.signal
         });
@@ -282,6 +308,10 @@
             var j = JSON.parse(dataStr);
             var choice = j.choices && j.choices[0];
             var delta = choice && choice.delta && choice.delta.content;
+            // DeepSeek thinking (reasoning_content) rides its own
+            // channel so it never lands in the answer text.
+            var reasoning = choice && choice.delta && choice.delta.reasoning_content;
+            if (reasoning) reply({ type: 'reasoningChunk', id: d.id, text: reasoning });
             if (delta) reply({ type: 'chunk', id: d.id, text: delta });
             if (choice && choice.finish_reason === 'length') hitTokenLimit = true;
           } catch (e) { /* skip malformed chunk */ }
@@ -407,6 +437,17 @@
       return;
     }
 
+    if (d.type === 'clearKey') {
+      if (PROVIDERS.indexOf(d.provider) !== -1) {
+        var remaining = getKeys();
+        delete remaining[d.provider];
+        storeJSON(KEYS_LS, remaining);
+        logUse({ t: new Date().toISOString(), origin: event.origin, kind: 'key-clear', provider: d.provider, model: null, served: true });
+        reply({ type: 'keyCleared', provider: d.provider });
+      } else reply({ type: 'error', error: 'bad-provider' });
+      return;
+    }
+
     if (d.type === 'settings') {
       reply({ type: 'settings', settings: getSettings() });
       return;
@@ -466,7 +507,66 @@
         : 'No broker use recorded yet.';
     }
   }
+  /* ---- OpenRouter OAuth (PKCE), broker-origin only ----
+   * Sign-in redirects to openrouter.ai/auth and back to this page with
+   * ?code=; the code is exchanged here and the issued key is stored in
+   * broker storage. The key never transits any map origin. */
+  var OR_VERIFIER_SS = 'sx_openrouter_pkce_verifier';
+  function base64Url(bytes) {
+    var bin = '';
+    bytes.forEach(function(x) { bin += String.fromCharCode(x); });
+    return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+  }
+  async function startOpenRouterOAuth() {
+    var state = el('state-openrouter');
+    try {
+      var verifier = base64Url(crypto.getRandomValues(new Uint8Array(32)));
+      var digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(verifier));
+      var challenge = base64Url(new Uint8Array(digest));
+      sessionStorage.setItem(OR_VERIFIER_SS, verifier);
+      var callback = window.location.origin + window.location.pathname;
+      window.location.href = 'https://openrouter.ai/auth?callback_url=' + encodeURIComponent(callback) +
+        '&code_challenge=' + encodeURIComponent(challenge) + '&code_challenge_method=S256';
+    } catch (e) {
+      if (state) state.textContent = 'OpenRouter sign-in could not start in this browser — paste a key instead.';
+    }
+  }
+  async function finishOpenRouterOAuthIfPresent() {
+    var params = new URLSearchParams(window.location.search);
+    var code = params.get('code');
+    if (!code) return;
+    var verifier = null;
+    try { verifier = sessionStorage.getItem(OR_VERIFIER_SS); sessionStorage.removeItem(OR_VERIFIER_SS); } catch (e) { /* ignore */ }
+    // Clean the code out of the address bar either way.
+    try { history.replaceState(null, '', window.location.pathname + window.location.hash); } catch (e) { /* ignore */ }
+    var state = el('state-openrouter');
+    if (!verifier) {
+      if (state) state.textContent = 'OpenRouter sign-in returned without a matching verifier — nothing was stored. Try again from this page.';
+      return;
+    }
+    try {
+      var resp = await fetch('https://openrouter.ai/api/v1/auth/keys', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ code: code, code_verifier: verifier, code_challenge_method: 'S256' })
+      });
+      var data = await resp.json().catch(function() { return null; });
+      if (!resp.ok || !data || !data.key) throw new Error('exchange failed');
+      var all = getKeys();
+      all.openrouter = data.key;
+      storeJSON(KEYS_LS, all);
+      logUse({ t: new Date().toISOString(), origin: window.location.origin, kind: 'oauth-key-store', provider: 'openrouter', model: null, served: true });
+      renderVault();
+      if (state) state.textContent = 'Signed in with OpenRouter — key saved on this origin.';
+    } catch (e) {
+      if (state) state.textContent = 'OpenRouter sign-in did not complete — no key was stored. Paste a key instead, or try again.';
+    }
+  }
+
   document.addEventListener('DOMContentLoaded', function() {
+    var oauthBtn = el('oauth-openrouter');
+    if (oauthBtn) oauthBtn.addEventListener('click', startOpenRouterOAuth);
+    finishOpenRouterOAuthIfPresent();
     PROVIDERS.forEach(function(p) {
       var save = el('save-' + p);
       var clear = el('clear-' + p);

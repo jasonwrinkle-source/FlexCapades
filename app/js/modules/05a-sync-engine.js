@@ -3,7 +3,7 @@
                 if (!n) return;
                 const i = t.filter(e => vt[e]), a = i.some(e => Object.values(vt[e] || {}).some(e => "number" == typeof e || Boolean(e && "object" == typeof e && (Object.prototype.hasOwnProperty.call(e, "give") || Object.prototype.hasOwnProperty.call(e, "receive"))))), r = i.length > 1, o = sxListLiveSelections(), s = o.length > 1;
                 hc = a && r ? i.slice().sort().join("|") : "", n.classList.toggle("scribe-ready", Boolean(hc && !mc.has(hc))), 
-                n.dataset.uiTooltip = r ? "Scribe will create a Literotica-style erotic story featuring these multiple profiles. For a binding checklist and play guide, use Scene Setter." : s ? `Scribe will create a Literotica-style erotic story featuring these ${o.length} selected profiles.` : 1 === i.length || 1 === o.length ? "Scribe will create a Literotica-style erotic story from this profile." : "Scribe needs at least 1 profile selected: open a profile tab, or Ctrl+click (Cmd+click on Mac) profile tabs to build a multi-select.";
+                n.dataset.uiTooltip = r ? "Scribe will create a Literotica-style erotic story featuring these multiple profiles. For a binding checklist and scene guide, use Setter." : s ? `Scribe will create a Literotica-style erotic story featuring these ${o.length} selected profiles.` : 1 === i.length || 1 === o.length ? "Scribe will create a Literotica-style erotic story from this profile." : "Scribe needs at least 1 profile selected: open a profile tab, or Ctrl+click (Cmd+click on Mac) profile tabs to build a multi-select.";
             }
         function vcGlanceKey(e = []) {
                 const t = e.filter(e => vt[e]), n = Mt && "group" === ft[Mt]?.kind ? ft[Mt] : null;
@@ -331,7 +331,7 @@
             function sxOpenHorizonDialog(i) {
                 if (i && (i.preventDefault(), i.stopPropagation(), i.stopImmediatePropagation)) try {
                     i.stopImmediatePropagation();
-                } catch (e) { __sxErrLog("event-guard", e); }
+                } catch (e) { window.SX.sxErrLog("event-guard", e); }
                 var a = 0, sxCharted = null;
                 try {
                     /* Dialog Charted readback: read the TRUE unclamped
@@ -352,7 +352,7 @@
                         var sxPc = sxPersonalCharted(sxProfileById(Mt));
                         sxCharted = sxPc && sxPc.charted;
                     }
-                } catch (e) { __sxErrLog("charted-readback", e); }
+                } catch (e) { window.SX.sxErrLog("charted-readback", e); }
                 if (null != sxCharted && Number.isFinite(sxCharted)) {
                     a = Math.round(sxCharted);
                 } else try {
@@ -361,11 +361,11 @@
                         var l = s.style.strokeDasharray.split(" ");
                         a = Math.round(parseFloat(l[0]) || 0);
                     }
-                } catch (e) { __sxErrLog("number-parse", e); }
+                } catch (e) { window.SX.sxErrLog("number-parse", e); }
                 var kfTerm = (typeof sxTerm === "function" ? sxTerm("kinkFactor") : null) || "Depth Factor";
                 r && (r.textContent = "Your Charted ring is " + a + "%. Raise it by rating or marking more of the map; your Personal " + kfTerm + " ring rises as your strongest direction reaches further.");
                 var wrapEl = e.byId("horizonCommunityWrap");
-                var activeSkin = (typeof window !== "undefined" && window.__SX_ACTIVE_SKIN) || "sexcapades";
+                var activeSkin = (typeof window !== "undefined" && window.SX.SX_ACTIVE_SKIN) || "sexcapades";
                 if (activeSkin !== "sexcapades") {
                     if (wrapEl) wrapEl.hidden = true;
                 } else {
@@ -377,7 +377,7 @@
                     // replacing the stale hardcoded 54-topic example.
                     try {
                         var ladderOl = e.byId("horizonOnboardingLadder");
-                        var guided = (typeof window.__SX_GUIDED_LADDER === "function") ? window.__SX_GUIDED_LADDER() : null;
+                        var guided = (typeof window.SX.SX_GUIDED_LADDER === "function") ? window.SX.SX_GUIDED_LADDER() : null;
                         var phases = (guided && guided.phases) || [];
                         if (ladderOl && phases.length) {
                             var methodByKey = { first: "Greedy Orthogonal", core: "Branch Round-Robin · 3/category", deeper: "Branch Round-Robin · 6/category" };
@@ -389,7 +389,7 @@
                             });
                             ladderOl.innerHTML = ladderHtml;
                         }
-                    } catch (err) { __sxErrLog("horizon-ladder", err); }
+                    } catch (err) { window.SX.sxErrLog("horizon-ladder", err); }
                     o && n(o, '<p style="font-size:12px;opacity:0.7;">Loading community stats...</p>');
                     sxOpenModalDialog(t);
                     (function(){ try { return fetch("/hosted/api/completion.php?skin=" + encodeURIComponent(activeSkin), { signal: AbortSignal.timeout ? AbortSignal.timeout(5000) : void 0 }); } catch(e) { return Promise.reject(e); } })().then(function(e) {
@@ -520,9 +520,9 @@
             e.stopPropagation();
             const t = wc.dataset.copy || "", n = t && await sxCopyClipboardText(t);
             $c.textContent = n ? "Topic list copied" : "Copy failed";
-        }), window.__sxOnPtr( e => {
+        }), window.SX.sxOnPtr( e => {
             Cc.hidden || Cc.contains(e.target) || Ic.contains(e.target) || sxCloseNumbersPopover(), wc.hidden || wc.contains(e.target) || __sxClosestAction(e.target, "glanceSourceFull") || sxHideGlanceTooltip();
-        }, !0), sxBindSwipeDismiss(Cc, sxCloseNumbersPopover), sxBindSwipeDismiss(wc, sxHideGlanceTooltip), window.__sxOnKey( e => {
+        }, !0), sxBindSwipeDismiss(Cc, sxCloseNumbersPopover), sxBindSwipeDismiss(wc, sxHideGlanceTooltip), window.SX.sxOnKey( e => {
             "Escape" === e.key && (sxCloseNumbersPopover(), sxHideGlanceTooltip());
         }), e.all(".stat-number").forEach(e => {
             e.addEventListener("mouseenter", () => sxShowGlanceTooltip(e)), e.addEventListener("mouseleave", sxDeferGlanceHide), 

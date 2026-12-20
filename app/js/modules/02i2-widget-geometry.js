@@ -3,12 +3,12 @@
            type:"single" (37 of these ids are not type single; 22 type-single
            ids are absent). Rebuilding Ue from the JSON would change widgets. */
         const Ue = new Set([ "t0002", "t0007", "t0008", "t0102", "t0106", "t0107", "t0108", "t0140", "topic-vampires-gothic", "topic-historical-fantasy", "t0377", "t0378", "t0379", "t0380", "t0382", "t0383", "t0384", "t0317", "t0318", "t0319", "t0320", "t0321", "t0322", "t0323", "t0278", "t0279", "t0280", "t0282", "t0258", "t0361", "t0366", "t0396", "t0397", "t0399", "t0401", "t0402", "t0403", "t0269", "t0048", "t0132", "t0143", "t0144", "t0147", "t0148", "t0195", "t0217", "t0219", "t0228", "t0229", "t0230", "t0232", "t0233", "t0259", "t0290", "t0303" ]);
-        function sxWidgetConfig(e, t = sxActiveProfileId()) {
-            const n = (at[t] || {})[e], i = n && n.parentId || e;
+        function sxWidgetConfig(e, t = sxActiveProfileId(), importedChildren) {
+            const n = void 0 !== importedChildren ? importedChildren && importedChildren[e] : (at[t] || {})[e], i = n && n.parentId || e;
             /* Flexcapades skin registry: the loaded skin's widget configs,
                including Sexcapades, which boots from sexcapades.json.
                Consulted first. */
-            const sw = window.__SX_SKIN_WIDGETS;
+            const sw = window.SX.SX_SKIN_WIDGETS;
             if (sw) { const w = sw[e] || sw[i]; if (w) return w; }
             // 4-Pole Tetrad Topics
             // Forescapades 4-Pole Placeholders
@@ -172,7 +172,7 @@
             }
             // The topic's own give/receive labels win. A parent id in the
             // single-slider set must not collapse Edge Play (or any other
-            // give/receive topic) to one "everything" slider.
+            // give/receive topic) to one single slider.
             if (We[e] && !Ue.has(e)) return {
                 single: !1,
                 widget: "xy-switchbox",
@@ -183,7 +183,7 @@
                 single: !0,
                 widget: "monopole-slider",
                 keys: [ "give" ],
-                labels: [ "everything" ]
+                labels: [ "this appeals" ]
             } : {
                 single: !1,
                 widget: "xy-switchbox",
@@ -196,6 +196,6 @@
                 try {
                     const tid = sxResolveTopicId(name);
                     if (tid) Ue.add(tid);
-                } catch (_) { __sxErrLog("02i2-widget-geometry:199", _); }
+                } catch (_) { window.SX.sxErrLog("02i2-widget-geometry:199", _); }
             }
         }));

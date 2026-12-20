@@ -75,10 +75,11 @@ test.describe("Squad 11.5 — labelled output (Phase 1.5)", () => {
     await expect(page.locator("[data-profile-label]", { hasText: "Adam Peasant" })).toBeVisible({ timeout: 20000 });
 
     const out = await page.evaluate(async () => {
+      await window.SX.sxLoadScribe();
       const tab = document.querySelector("button.profile-tab-button[data-view]");
       const id = tab ? tab.dataset.view : null;
       if (!id) return { setupFailed: true };
-      const ok = window.__sxSendGuideToScribe([id], "FRAMEWORK: red yellow green scale; double-tap stops everything.", "Play Guide");
+      const ok = window.__sxSendGuideToScribe([id], "FRAMEWORK: red yellow green scale; double-tap stops everything.", "Story Guide");
       if (!ok) return { setupFailed: true, stage: "bridge" };
       const sleep = ms => new Promise(r => setTimeout(r, ms));
       const promptText = () => (document.getElementById("scenePromptText") || {}).value || "";

@@ -155,6 +155,19 @@
                 child: null
             };
         }
+        /* Shared importer pipeline step (2026-12-06 dedup): every importer
+           ran normalize -> match -> remap/resolve by hand. The matcher
+           differs per source (paste vs HTML alias tables); the resolve
+           step and the unmapped/broad/matched status vocabulary are one.
+           Returns { status, match, resolved } exactly as the FetLife
+           pipeline's match stage always did. */
+        function sxImportMatchResolve(term, children, matcher) {
+            const M = matcher(term);
+            if (!M) return { status: "unmapped", match: null, resolved: null };
+            const I = sxResolveAliasTarget(M, term, children || {});
+            if (!I) return { status: "broad", match: M, resolved: null };
+            return { status: "matched", match: M, resolved: I };
+        }
         function sxAliasTargetText(e) {
             if (!e || !e.child) return e ? e.label : "";
             const t = sxNodeById(e.child.parentId);
@@ -214,7 +227,7 @@
         // and the serializer's kind vocabularies, named once. Routing
         // behavior is unchanged: merge kinds outside the set fall
         // through to the profile route (yx is exported as
-        // window.__sexcapades.ProfileIO, so callers outside this
+        // window.SX.sexcapades.ProfileIO, so callers outside this
         // bundle may pass kinds it does not define; a throw would
         // break them), and serialize kinds outside the set keep the
         // long-standing "Unsupported profile export" throw.

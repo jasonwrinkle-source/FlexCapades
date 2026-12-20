@@ -1,13 +1,20 @@
 /* ---- Flexcapades Skin Catalog (Single Source of Truth) ----
-   Defines the authoritative catalog of all 25 hypermap skins:
+   Defines the authoritative catalog of all 27 hypermap skins:
    - 3 Activity Maps (dancecapades, questcapades, sexcapades)
-   - 22 Stance Maps (aesth, bio, chem, dharma, discourse, experi, fast, fores, lingua, matter,
-     meta, meta-indaba, nous, philo, polis, praxi, quanta, sage, simul, tech, theori, voca)
+   - 24 Stance Maps (aesth, bio, chem, dharma, discourse, experi, fast, fores, lingua, matter,
+     meta, meta-indaba, nous, oikos, philo, polis, praxi, quanta, sage, simul, tech, theori, trip, voca)
    Provides unified resolution for hostnames, subdomains, preload links,
    initial tab title painting, analytics skin tagging, and menu rendering.
 */
 (function () {
   "use strict";
+  // SX registry stub (2026-12-06 call-site migration): view-nav and the
+  // skin loader can execute before the streamed bootstrap installs the
+  // forwarding accessors (01-dispatcher). A plain object here lets their
+  // window.SX.<name> assignments land; the dispatcher later upgrades
+  // this same object with accessors and seeds window.__<name> from any
+  // values already set.
+  window.SX = window.SX || {};
 
   var SKINS = {
     // Activity Maps (alphabetical)
@@ -28,6 +35,7 @@
     flexcapades: { id: "flexcapades", prefix: "flex", name: "Flexcapades", desc: "how you use Flexcapades, and how you want it to grow", type: "stance" },
     metaindabacapades: { id: "metaindabacapades", prefix: "meta-indaba", name: "Meta-IndabaCapades", desc: "the Indaba itself", type: "stance" },
     nouscapades: { id: "nouscapades", prefix: "nous", name: "Nouscapades", desc: "what counts as a mind", type: "stance" },
+    oikoscapades: { id: "oikoscapades", prefix: "oikos", name: "Oikos", desc: "ways of inhabiting the world", type: "stance" },
     philoscapades: { id: "philoscapades", prefix: "philo", name: "Philoscapades", desc: "philosophy", type: "stance" },
     poliscapades: { id: "poliscapades", prefix: "polis", name: "Poliscapades", desc: "politics", type: "stance" },
     praxicapades: { id: "praxicapades", prefix: "praxi", name: "Praxicapades", desc: "applied mathematics", type: "stance" },
@@ -36,6 +44,7 @@
     simulcapades: { id: "simulcapades", prefix: "simul", name: "Simulcapades", desc: "computational physics", type: "stance" },
     techcapades: { id: "techcapades", prefix: "tech", name: "Techcapades", desc: "technology", type: "stance" },
     theoricapades: { id: "theoricapades", prefix: "theori", name: "Theoricapades", desc: "pure mathematics", type: "stance" },
+    tripcapades: { id: "tripcapades", prefix: "trip", name: "Trip", desc: "the psychedelic experience", type: "stance" },
     vocapades: { id: "vocapades", prefix: "voca", name: "Vocapades", desc: "vocation & work", type: "stance" }
   };
 
@@ -63,13 +72,15 @@
     if (host === "flex.capades.io" || host === "www.flex.capades.io" || host === "capades.io" || host === "www.capades.io") return "flexcapades";
     var prefix = /\.capades\.io$/.test(host) ? host.split(".")[0] : "";
     if (prefix && HOSTNAME_TO_SKIN[prefix]) return HOSTNAME_TO_SKIN[prefix];
-    return "sexcapades";
+    // Unknown/new host (e.g. philia.capades.io before its skin exists):
+    // default Flexcapades, not Sexcapades (Jason, 2026-12-20).
+    return "flexcapades";
   }
 
   function skinPrefixFor(skinId) {
     var sid = String(skinId || "");
     if (SKIN_TO_PREFIX[sid]) return SKIN_TO_PREFIX[sid];
-    return "sex";
+    return "flex";
   }
 
   function skinFromUrl() {
@@ -77,7 +88,7 @@
       if (typeof location === "undefined") return null;
       var q = new URLSearchParams(location.search || "").get("skin");
       if (q && SKINS[q]) return q;
-    } catch (_) {}
+    } catch (_) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("skin-catalog.js:89", _); }
     return null;
   }
 
@@ -86,7 +97,7 @@
   }
 
   function activeOrDefaultSkin(hostname) {
-    return (typeof window !== "undefined" && window.__SX_ACTIVE_SKIN) || targetBootSkin(hostname);
+    return (typeof window !== "undefined" && ((window.SX && window.SX.SX_ACTIVE_SKIN) || window.__SX_ACTIVE_SKIN)) || targetBootSkin(hostname);
   }
 
   // Dynamic DOM renderer for .skin-menu (Activity vs Stance, alphabetical)
@@ -130,7 +141,7 @@
       } else {
         document.title = domain + " \u2014 " + s.name;
       }
-    } catch (_) {}
+    } catch (_) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("skin-catalog.js:142", _); }
   }
 
   // Preload link injector: injects link rel="preload" for non-default skin taxonomy
@@ -138,7 +149,7 @@
     try {
       if (typeof document === "undefined") return;
       var host = (location.hostname || "").toLowerCase();
-      var sid = skinFromUrl() || (/\.capades\.io$/.test(host) ? HOSTNAME_TO_SKIN[host.split(".")[0]] : null);
+      var sid = skinFromUrl() || skinForHostname(host);
       if (sid && sid !== "sexcapades") {
         var l = document.createElement("link");
         l.rel = "preload";
@@ -147,24 +158,34 @@
         l.crossOrigin = "anonymous";
         document.head.appendChild(l);
       }
-    } catch (_) {}
+    } catch (_) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("skin-catalog.js:159", _); }
   }
 
-  // Export onto window
+  // Export onto window and window.SX (early scripts such as skin-loader.js
+  // read window.SX.* before 01-dispatcher.js installs the forwarding accessors).
   if (typeof window !== "undefined") {
-    window.__SX_SKINS = SKINS;
-    window.__SX_SKIN_IDS = SKIN_IDS;
-    window.__SX_HOSTNAME_SKINS = HOSTNAME_TO_SKIN;
-    window.__SX_SKIN_SUBDOMAIN = SKIN_TO_PREFIX;
-    window.__SX_GATE_SKINS = GATE_SKINS;
-    window.__SX_SKIN_FOR_HOSTNAME = skinForHostname;
-    window.__SX_SKIN_PREFIX_FOR = skinPrefixFor;
-    window.__SX_SKIN_FROM_URL = skinFromUrl;
-    window.__SX_TARGET_SKIN = targetBootSkin;
-    window.__SX_RESOLVE_SKIN = activeOrDefaultSkin;
-    window.__SX_RENDER_SKIN_MENU = renderSkinMenu;
-    window.__SX_SET_INITIAL_TITLE = setInitialTabTitle;
-    window.__SX_INJECT_PRELOAD = injectPreloadLink;
+    var exportsMap = {
+      SX_SKINS: SKINS,
+      SX_SKIN_IDS: SKIN_IDS,
+      SX_HOSTNAME_SKINS: HOSTNAME_TO_SKIN,
+      SX_SKIN_SUBDOMAIN: SKIN_TO_PREFIX,
+      SX_GATE_SKINS: GATE_SKINS,
+      SX_SKIN_FOR_HOSTNAME: skinForHostname,
+      SX_SKIN_PREFIX_FOR: skinPrefixFor,
+      SX_SKIN_FROM_URL: skinFromUrl,
+      SX_TARGET_SKIN: targetBootSkin,
+      SX_RESOLVE_SKIN: activeOrDefaultSkin,
+      SX_RENDER_SKIN_MENU: renderSkinMenu,
+      SX_SET_INITIAL_TITLE: setInitialTabTitle,
+      SX_INJECT_PRELOAD: injectPreloadLink
+    };
+    window.SX = window.SX || {};
+    for (var exportKey in exportsMap) {
+      if (Object.prototype.hasOwnProperty.call(exportsMap, exportKey)) {
+        window["__" + exportKey] = exportsMap[exportKey];
+        window.SX[exportKey] = exportsMap[exportKey];
+      }
+    }
     if (typeof document !== "undefined" && document.head) {
       setInitialTabTitle();
       injectPreloadLink();

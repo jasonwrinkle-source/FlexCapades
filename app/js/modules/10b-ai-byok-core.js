@@ -1,14 +1,16 @@
 // --------------------------------------------------------------------------
-// Shared AI BYOK Core Helpers (Scribe & Scene Setter)
+// Shared AI BYOK Core Helpers (Scribe & Setter)
 // Provides unified provider metadata, localStorage key helpers, model discovery,
 // stopwatch UI management, and streaming completions (OpenAI/Grok, Anthropic & Gemini SSE).
 // --------------------------------------------------------------------------
-var __sxAiByokCore = (function() {
+window.SX.sxAiByokCore = (function() {
   var PROVIDER_CONFIG = {
     gemini: {
       placeholder: "Paste Gemini API key (AIzaSy...)",
       link: "https://aistudio.google.com/app/apikey",
       linkText: "Get free Google AI Studio key ↗",
+      label: "Free tier · may train on your data · no adult story · 1M context (fits full-map prompt)",
+      warning: "Google Gemini — free tier. On the free tier Google may use your prompts to train its models and people may review them. Adult story content is not allowed. 1M-token context, so a full-map prompt fits.",
       defaultModels: ["gemini-flash-latest", "gemini-3.8-flash", "gemini-3.7-flash", "gemini-pro-latest"],
       fallbackModels: ["gemini-3.8-flash", "gemini-2.5-flash", "gemini-pro-latest", "gemini-flash-latest"]
     },
@@ -16,6 +18,8 @@ var __sxAiByokCore = (function() {
       placeholder: "Paste xAI Grok API key (xai-...)",
       link: "https://console.x.ai",
       linkText: "Get xAI Grok API key ↗",
+      label: "Paid · check xAI data policy · not an adult-story lane · large context",
+      warning: "xAI Grok — paid, no free tier. Whether xAI trains on API data is set by its current data policy — check it before sending private material. Explicit adult story content is restricted, so this is not a story lane. Large context; a full-map prompt fits on current models.",
       defaultModels: ["grok-2", "grok-2-latest", "grok-beta"],
       endpoint: "https://api.x.ai/v1/chat/completions"
     },
@@ -23,6 +27,8 @@ var __sxAiByokCore = (function() {
       placeholder: "Paste OpenAI API key (sk-...)",
       link: "https://platform.openai.com/api-keys",
       linkText: "Get OpenAI API key ↗",
+      label: "Paid · API data not used for training by default · no adult story · large context",
+      warning: "OpenAI — paid, no free tier. API data is not used to train OpenAI's models by default. Adult erotica is restricted, so this is not a story lane. Large context; a full-map prompt fits on current models.",
       defaultModels: ["gpt-4o", "gpt-4o-mini", "gpt-4-turbo"],
       endpoint: "https://api.openai.com/v1/chat/completions"
     },
@@ -30,8 +36,38 @@ var __sxAiByokCore = (function() {
       placeholder: "Paste Anthropic API key (sk-ant-...)",
       link: "https://console.anthropic.com/settings/keys",
       linkText: "Get Anthropic API key ↗",
+      label: "Paid · API data not used for training · no adult story · large context",
+      warning: "Anthropic Claude — paid, no free tier. API data is not used to train Anthropic's models. Adult erotica is restricted, so this is not a story lane. Large context; a full-map prompt fits on current models.",
       defaultModels: ["claude-sonnet-5-5", "claude-opus-5-5", "claude-haiku-5-5"],
       endpoint: "https://api.anthropic.com/v1/messages"
+    },
+    deepseek: {
+      placeholder: "Paste DeepSeek API key (sk-...)",
+      link: "https://platform.deepseek.com/api_keys",
+      linkText: "Get DeepSeek API key ↗",
+      label: "Paid pennies, no free tier · data stored in mainland China, may train · NOT for explicit Story · 1M context",
+      warning: "DeepSeek — paid pennies per call, no free tier. Your data is stored in mainland China and DeepSeek may train on it by default, with no self-serve opt-out. On China-sensitive topics (for example Taiwan, Tiananmen, Xinjiang) the model may slant its answers or refuse. Do NOT use it for explicit Story mode: DeepSeek's terms prohibit adult literotica and your account could be closed. 1M-token context, so a full-map prompt fits.",
+      defaultModels: ["deepseek-flash", "deepseek-v4-pro"],
+      endpoint: "https://api.deepseek.com/chat/completions"
+    },
+    openrouter: {
+      placeholder: "Paste OpenRouter API key (sk-or-...)",
+      link: "https://openrouter.ai/settings/keys",
+      linkText: "Get OpenRouter API key ↗",
+      label: "Free models (rate-limited, flaky) + paid · upstream privacy varies, no-train filter on · adult story via permissive models",
+      warning: "OpenRouter — one key reaches many models, including free ones. Free models are rate-limited and can be flaky or disappear; the model list here is fetched live. Upstream privacy varies by who serves the model, so every request carries a no-train/no-store provider filter (data_collection: deny) — that narrows the pool and a free model may still refuse. There is no platform ban on adult content, so permissive open models are a story lane; check the model you pick. Pick a model with at least ~200k context for a full-map prompt.",
+      defaultModels: ["openrouter/free"],
+      endpoint: "https://openrouter.ai/api/v1/chat/completions",
+      modelsEndpoint: "https://openrouter.ai/api/v1/models"
+    },
+    mistral: {
+      placeholder: "Paste Mistral API key",
+      link: "https://console.mistral.ai/api-keys",
+      linkText: "Get Mistral API key ↗",
+      label: "Paid, cheap · paid API does not train on your data · adult story allowed · Small 256k / Large 1M context",
+      warning: "Mistral — paid, cheap, no free API tier. The paid API does not train on your data. Mistral has no general ban on consensual adult erotica, so this is a story lane. Small 4 has a 256k-token context (a full-map prompt fits, with less room to spare); Large 4 has 1M.",
+      defaultModels: ["mistral-small-2603", "mistral-large-4-0", "mistral-small-latest"],
+      endpoint: "https://api.mistral.ai/v1/chat/completions"
     }
   };
   var ANTHROPIC_VERSION = "2023-06-01";
@@ -40,26 +76,65 @@ var __sxAiByokCore = (function() {
     return (providerSelect ? providerSelect.value : "gemini") || "gemini";
   }
 
+  function isKnownProvider(provider) {
+    return Object.prototype.hasOwnProperty.call(PROVIDER_CONFIG, provider);
+  }
+
   function getProviderDisplayName(provider) {
+    if (provider === "gemini") return "Google Gemini";
     if (provider === "grok") return "xAI Grok";
     if (provider === "openai") return "OpenAI";
     if (provider === "anthropic") return "Anthropic Claude";
-    return "Google Gemini";
+    if (provider === "deepseek") return "DeepSeek";
+    if (provider === "openrouter") return "OpenRouter";
+    if (provider === "mistral") return "Mistral";
+    return "Unknown provider (" + String(provider || "none") + ")";
   }
 
   function getStorageKey(provider) {
-    if (provider === "grok") return "sx_grok_byok_api_key";
-    if (provider === "openai") return "sx_openai_byok_api_key";
-    if (provider === "anthropic") return "sx_anthropic_byok_api_key";
-    return "sx_gemini_byok_api_key";
+    if (!isKnownProvider(provider)) return "sx_unknown_byok_api_key";
+    return "sx_" + provider + "_byok_api_key";
   }
 
-  function getStoredOrInputKey(keyInput, provider) {
-    var key = (keyInput ? keyInput.value : "").trim();
-    if (!key) {
-      try { key = localStorage.getItem(getStorageKey(provider)) || ""; } catch (_) { __sxErrLog("01b-ai-byok-core:50", _); }
+  // The provider's own default model. An unknown provider is an
+  // explicit error, never a silent Gemini model name (2026-12-15).
+  function defaultModelFor(provider) {
+    if (!isKnownProvider(provider)) {
+      throw new Error("Unknown AI provider \"" + String(provider || "none") + "\". Pick a provider in Manage AI key and try again.");
     }
-    return key.trim();
+    return PROVIDER_CONFIG[provider].defaultModels[0];
+  }
+
+  function getProviderWarning(provider) {
+    if (!isKnownProvider(provider)) {
+      return "Unknown AI provider \"" + String(provider || "none") + "\" — pick one of the listed providers. Nothing will be sent until you do.";
+    }
+    return PROVIDER_CONFIG[provider].warning || "";
+  }
+
+  // Plain-language provider warning shown right under every provider
+  // picker (2026-12-15 ruling): free/paid, training, adult story,
+  // context. Created once per select, updated on every load/change.
+  function updateProviderWarning(providerSelect) {
+    if (!providerSelect || !providerSelect.parentNode) return;
+    var el = providerSelect._sxProviderWarning;
+    if (!el || !el.isConnected) {
+      el = document.createElement("p");
+      el.className = "sx-provider-warning";
+      el.setAttribute("role", "note");
+      el.style.cssText = "font-size:11px;line-height:1.45;color:#fbbf24;margin:6px 0 0 0;max-width:560px;";
+      var host = providerSelect.closest ? (providerSelect.closest("label") || providerSelect) : providerSelect;
+      if (host.parentNode) host.parentNode.insertBefore(el, host.nextSibling);
+      providerSelect._sxProviderWarning = el;
+    }
+    el.textContent = getProviderWarning(getActiveProvider(providerSelect));
+  }
+
+  function getStoredOrInputKey() {
+    // Broker-only keys (owner ruling 2026-12-15): a map origin never
+    // returns or uses a key. Legacy local keys are migrated by
+    // sxMigrateLocalKeysToBroker and then deleted.
+    return "";
   }
 
   // AI key broker (ai-keys.capades.io) — the trusted origin holding one
@@ -67,9 +142,9 @@ var __sxAiByokCore = (function() {
   // 2026-11-30; phased plan in docs/collaboration). RESULTS-ONLY design:
   // the broker performs provider calls itself and returns the generated
   // text — the key never leaves the broker origin, and this client never
-  // receives it. Per-origin keys below remain the fallback (Phase 2).
-  // The one inbound key transit is the user-initiated "Move my keys"
-  // migration (sxBrokerStoreKey), sent once at the user's explicit click.
+  // receives it. Broker-only since 2026-12-15: no per-origin fallback.
+  // Legacy local keys migrate once through sxBrokerStoreKey and are
+  // deleted only after the broker confirms storage.
   var SX_BROKER_ORIGIN = "https://ai-keys.capades.io";
   var __sxBrokerFrame = null;
   var __sxBrokerPending = {};
@@ -77,14 +152,40 @@ var __sxAiByokCore = (function() {
   var __sxBrokerStatus = null;
   var __sxBrokerStatusPromise = null;
   var __sxBrokerDown = false;
+  var __sxBrokerDownAt = 0;
   var __sxChoiceApplied = false;
+
+  function brokerFrameUrl() {
+    // Cache-bust the broker document itself, keyed to this build. The
+    // broker index carries no Cache-Control and broker.js is served
+    // with a 7-day max-age, so an unversioned frame URL can keep
+    // running a pre-fix broker (stale allowlist) in an already-open
+    // tab or from HTTP cache long after a deploy lands — observed
+    // 2026-12-15 on Trip after the allowlist fix hosted. A build-keyed
+    // URL is a fresh cache key every deploy, and the fresh index in
+    // turn loads broker.js?v=<build>.
+    var build = "";
+    try {
+      var meta = document.querySelector('meta[name="sexcapades-build"]');
+      build = (meta && meta.getAttribute("content")) || "";
+    } catch (_) { build = ""; }
+    return SX_BROKER_ORIGIN + "/?v=" + encodeURIComponent(build || String(Date.now()));
+  }
+
+  function teardownBrokerFrame() {
+    if (__sxBrokerFrame && __sxBrokerFrame.parentNode) {
+      __sxBrokerFrame.parentNode.removeChild(__sxBrokerFrame);
+    }
+    __sxBrokerFrame = null;
+  }
 
   function ensureBrokerFrame() {
     if (__sxBrokerFrame) return __sxBrokerFrame;
     var f = document.createElement("iframe");
-    f.src = SX_BROKER_ORIGIN + "/";
+    f.src = brokerFrameUrl();
     f.style.display = "none";
     f.setAttribute("aria-hidden", "true");
+    f.setAttribute("title", "AI key broker");
     f.addEventListener("load", function() { f.dataset.ready = "1"; });
     document.body.appendChild(f);
     __sxBrokerFrame = f;
@@ -99,14 +200,20 @@ var __sxAiByokCore = (function() {
     if (d.type === "chunk") {
       if (entry && entry.kind === "stream") {
         entry.totalText += d.text || "";
-        if (entry.onChunk) { try { entry.onChunk(d.text); } catch (_) { __sxErrLog("01b-ai-byok-core:broker-chunk", _); } }
+        if (entry.onChunk) { try { entry.onChunk(d.text); } catch (_) { window.SX.sxErrLog("01b-ai-byok-core:broker-chunk", _); } }
       }
+      return;
+    }
+    if (d.type === "reasoningChunk") {
+      // Model thinking (e.g. DeepSeek reasoning_content) rides its own
+      // channel: kept out of the answer text, returned separately.
+      if (entry && entry.kind === "stream") entry.reasoningText = (entry.reasoningText || "") + (d.text || "");
       return;
     }
     if (d.type === "done") {
       if (entry && entry.kind === "stream") {
         delete __sxBrokerPending[d.id];
-        entry.resolve({ totalText: entry.totalText, hitTokenLimit: !!d.hitTokenLimit, safety: !!d.safety });
+        entry.resolve({ totalText: entry.totalText, reasoningText: entry.reasoningText || "", hitTokenLimit: !!d.hitTokenLimit, safety: !!d.safety });
       }
       return;
     }
@@ -137,25 +244,57 @@ var __sxAiByokCore = (function() {
     entry.resolve(d);
   });
 
-  function sxBrokerRequest(type, provider, model, settings, extra) {
+  function sxBrokerRequestOnce(type, provider, model, settings, extra) {
     return new Promise(function(resolve) {
       var frame = ensureBrokerFrame();
       var id = "b" + (++__sxBrokerSeq) + "-" + Date.now().toString(36);
-      var timer = setTimeout(function() { delete __sxBrokerPending[id]; __sxBrokerDown = true; resolve(null); }, 2500);
-      __sxBrokerPending[id] = { kind: "req", resolve: function(d) { clearTimeout(timer); resolve(d); } };
+      var timer = null;
+      __sxBrokerPending[id] = { kind: "req", resolve: function(d) { if (timer) clearTimeout(timer); resolve(d); } };
       var send = function() {
+        if (!__sxBrokerPending[id]) return;
         try {
           frame.contentWindow.postMessage(Object.assign({ sxBroker: 1, type: type, id: id, provider: provider, model: model, settings: settings }, extra || {}), SX_BROKER_ORIGIN);
-        } catch (_) { clearTimeout(timer); delete __sxBrokerPending[id]; resolve(null); }
+        } catch (_) { delete __sxBrokerPending[id]; resolve(null); return; }
+        // The clock starts when the message is actually sent, not
+        // while the frame is still loading — a slow first load used
+        // to burn the whole 2.5s budget before anything was posted.
+        timer = /* raw timer: must survive bfcache/pagehide — watchdog: broker request timeout resolves promise */ setTimeout(function() {
+          delete __sxBrokerPending[id];
+          __sxBrokerDown = true;
+          __sxBrokerDownAt = Date.now();
+          // A frame that does not answer may be a stale cached broker;
+          // tear it down so the next attempt builds a fresh
+          // cache-busted frame instead of reusing the dead one.
+          if (__sxBrokerFrame === frame) teardownBrokerFrame();
+          resolve(null);
+        }, 8000);
       };
       if (frame.dataset.ready === "1") send();
       else frame.addEventListener("load", send);
     });
   }
 
+  async function sxBrokerRequest(type, provider, model, settings, extra) {
+    var d = await sxBrokerRequestOnce(type, provider, model, settings, extra);
+    if (d) { __sxBrokerDown = false; return d; }
+    // One retry on a fresh frame: the first attempt may have hit a
+    // stale cached broker document (pre-fix allowlist) that silently
+    // ignores this origin. The retry's frame is cache-busted, so it
+    // reaches the current broker. Status stays single-attempt — it
+    // runs on its own at startup and must not double the wait.
+    if (type === "status") return null;
+    teardownBrokerFrame();
+    d = await sxBrokerRequestOnce(type, provider, model, settings, extra);
+    if (d) __sxBrokerDown = false;
+    return d;
+  }
+
   async function sxBrokerStatus() {
     if (__sxBrokerStatus) return __sxBrokerStatus;
-    if (__sxBrokerDown) return null;
+    // A failed probe must not latch for the whole page session: after
+    // a short cooldown, probe again (on a fresh cache-busted frame).
+    if (__sxBrokerDown && Date.now() - __sxBrokerDownAt < 15000) return null;
+    __sxBrokerDown = false;
     if (!__sxBrokerStatusPromise) {
       __sxBrokerStatusPromise = sxBrokerRequest("status").then(function(d) {
         __sxBrokerStatusPromise = null;
@@ -185,14 +324,58 @@ var __sxAiByokCore = (function() {
 
   async function sxBrokerStoreKey(provider, key) {
     var d = await sxBrokerRequest("storeKey", provider, null, null, { key: key });
-    return !!(d && d.type === "keyStored");
+    var ok = !!(d && d.type === "keyStored");
+    if (ok) {
+      __sxBrokerDown = false;
+      if (!__sxBrokerStatus) __sxBrokerStatus = { hasKey: {}, choice: null };
+      __sxBrokerStatus.hasKey[provider] = true;
+    }
+    return ok;
+  }
+
+  async function sxBrokerClearKey(provider) {
+    var d = await sxBrokerRequest("clearKey", provider);
+    var ok = !!(d && d.type === "keyCleared");
+    if (ok && __sxBrokerStatus && __sxBrokerStatus.hasKey) __sxBrokerStatus.hasKey[provider] = false;
+    return ok;
+  }
+
+  var __sxBrokerMigrationPromise = null;
+  function sxMigrateLocalKeysToBroker() {
+    if (__sxBrokerMigrationPromise) return __sxBrokerMigrationPromise;
+    __sxBrokerMigrationPromise = (async function() {
+      var local = {};
+      Object.keys(PROVIDER_CONFIG).forEach(function(provider) {
+        try {
+          var value = (SexcapadesRuntime.Storage.local.get(getStorageKey(provider)) || "").trim();
+          if (value) local[provider] = value;
+        } catch (_) { window.SX.sxErrLog("01b-ai-byok-core:migrate-read", _); }
+      });
+      var providers = Object.keys(local);
+      if (!providers.length) return { ok: true, migrated: [], pending: [] };
+      var status = await sxBrokerStatus();
+      if (!status) return { ok: false, migrated: [], pending: providers };
+      var migrated = [], pending = [];
+      for (var i = 0; i < providers.length; i++) {
+        var provider = providers[i];
+        var stored = !!(status.hasKey && status.hasKey[provider]) || await sxBrokerStoreKey(provider, local[provider]);
+        if (stored) {
+          try { SexcapadesRuntime.Storage.local.remove(getStorageKey(provider)); } catch (_) { window.SX.sxErrLog("01b-ai-byok-core:migrate-delete", _); }
+          migrated.push(provider);
+        } else pending.push(provider);
+      }
+      __sxBrokerStatus = null;
+      await sxBrokerStatus();
+      return { ok: pending.length === 0, migrated: migrated, pending: pending };
+    })().finally(function() { __sxBrokerMigrationPromise = null; });
+    return __sxBrokerMigrationPromise;
   }
 
   // Broker-side streaming generation. Returns null when the broker is
-  // unreachable or holds no key for the provider (caller falls back to a
-  // per-origin key); throws on a real provider error relayed by the broker.
+  // unreachable or holds no key; there is no per-origin fallback.
   async function sxBrokerGenerate(opts) {
     var status = await sxBrokerStatus();
+    if (opts.signal && opts.signal.aborted) throw new DOMException("Aborted", "AbortError");
     if (!status || !status.hasKey || !status.hasKey[opts.provider]) return null;
     var model = opts.model;
     if (opts.provider === "gemini" && (!model || model === "gemini-2.0-flash" || model === "gemini-flash-latest")) {
@@ -201,12 +384,30 @@ var __sxAiByokCore = (function() {
     return new Promise(function(resolve, reject) {
       var frame = ensureBrokerFrame();
       var id = "g" + (++__sxBrokerSeq) + "-" + Date.now().toString(36);
-      __sxBrokerPending[id] = { kind: "stream", totalText: "", onChunk: opts.onChunk || null, resolve: resolve, reject: reject };
+      // Watchdog (mirrors the TTS path's 90s timer): a broker stream
+      // that never posts done/genError must not pend forever — before
+      // this, a stalled broker generation hung its caller silently
+      // with no error and no recovery. 150s stays above every caller's
+      // own deadline (60–120s), so caller policy fires first and this
+      // only backstops a caller with no timer of its own.
+      var timer = /* raw timer: must survive bfcache/pagehide — watchdog: broker generation deadline */ setTimeout(function() {
+        if (__sxBrokerPending[id]) {
+          delete __sxBrokerPending[id];
+          try { frame.contentWindow.postMessage({ sxBroker: 1, type: "abort", id: id }, SX_BROKER_ORIGIN); } catch (_) { __sxErrLog("01b-ai-byok-core:broker-watchdog", _); }
+          reject(new Error("AI key broker generation timed out."));
+        }
+      }, 150000);
+      __sxBrokerPending[id] = {
+        kind: "stream", totalText: "", reasoningText: "", onChunk: opts.onChunk || null,
+        resolve: function(v) { clearTimeout(timer); resolve(v); },
+        reject: function(e) { clearTimeout(timer); reject(e); }
+      };
       var send = function() {
+        if (!__sxBrokerPending[id] || (opts.signal && opts.signal.aborted)) return;
         try {
           frame.contentWindow.postMessage({
             sxBroker: 1, type: "generate", id: id, provider: opts.provider, model: model,
-            systemPrompt: opts.systemPrompt || "", fullPrompt: opts.fullPrompt || "",
+            systemPrompt: opts.systemPrompt || "", fullPrompt: opts.fullPrompt || "", messages: opts.messages,
             temperature: opts.temperature, maxTokens: opts.maxTokens,
             useGeminiSystemInstruction: !!opts.useGeminiSystemInstruction
           }, SX_BROKER_ORIGIN);
@@ -216,9 +417,10 @@ var __sxAiByokCore = (function() {
       else frame.addEventListener("load", send);
       if (opts.signal && typeof opts.signal.addEventListener === "function") {
         opts.signal.addEventListener("abort", function() {
-          try { frame.contentWindow.postMessage({ sxBroker: 1, type: "abort", id: id }, SX_BROKER_ORIGIN); } catch (_) { __sxErrLog("01b-ai-byok-core:broker-abort", _); }
+          try { frame.contentWindow.postMessage({ sxBroker: 1, type: "abort", id: id }, SX_BROKER_ORIGIN); } catch (_) { window.SX.sxErrLog("01b-ai-byok-core:broker-abort", _); }
           if (__sxBrokerPending[id]) {
             delete __sxBrokerPending[id];
+            clearTimeout(timer);
             var ae = new Error("Aborted.");
             ae.name = "AbortError";
             reject(ae);
@@ -240,7 +442,7 @@ var __sxAiByokCore = (function() {
     return new Promise(function(resolve, reject) {
       var frame = ensureBrokerFrame();
       var id = "t" + (++__sxBrokerSeq) + "-" + Date.now().toString(36);
-      var timer = setTimeout(function() {
+      var timer = /* raw timer: must survive bfcache/pagehide — watchdog: broker narration deadline */ setTimeout(function() {
         if (__sxBrokerPending[id]) {
           delete __sxBrokerPending[id];
           reject(new Error("AI key broker narration timed out."));
@@ -262,7 +464,7 @@ var __sxAiByokCore = (function() {
       else frame.addEventListener("load", send);
       if (opts.signal && typeof opts.signal.addEventListener === "function") {
         opts.signal.addEventListener("abort", function() {
-          try { frame.contentWindow.postMessage({ sxBroker: 1, type: "abort", id: id }, SX_BROKER_ORIGIN); } catch (_) { __sxErrLog("01b-ai-byok-core:broker-tts-abort", _); }
+          try { frame.contentWindow.postMessage({ sxBroker: 1, type: "abort", id: id }, SX_BROKER_ORIGIN); } catch (_) { window.SX.sxErrLog("01b-ai-byok-core:broker-tts-abort", _); }
           if (__sxBrokerPending[id]) {
             delete __sxBrokerPending[id];
             clearTimeout(timer);
@@ -275,13 +477,11 @@ var __sxAiByokCore = (function() {
     });
   }
 
-  // Per-origin key resolution (typed input, then this origin's stored
-  // key). Broker-held keys are used through sxBrokerGenerate instead —
-  // they are never handed to this origin.
-  async function resolveApiKey(keyInput, provider) {
-    var typed = (keyInput ? keyInput.value : "") || "";
-    if (typed.trim()) return typed.trim();
-    return getStoredOrInputKey(keyInput, provider);
+  // Broker-only key resolution: migrate any legacy local key, then
+  // return no key to this origin. Generation goes through the broker.
+  async function resolveApiKey() {
+    await sxMigrateLocalKeysToBroker();
+    return "";
   }
 
   // Gemini transport (ruling 7 / plan Phase 0.2): the key travels in the
@@ -301,20 +501,34 @@ var __sxAiByokCore = (function() {
   }
 
   async function queryAvailableModels(apiKey, provider) {
-    if (!apiKey) return [];
-    if (provider === "gemini") {
+    if (provider === "openrouter") {
+      // The free catalog rotates weekly, so it is fetched live from
+      // OpenRouter's public /models list (no key needed) and cached
+      // for 6 hours; openrouter/free (the free-models router) stays
+      // first as the always-valid fallback.
+      var cacheKey = "sx_openrouter_models_v1";
       try {
-        var res = await sxGeminiFetch("https://generativelanguage.googleapis.com/v1beta/models", apiKey);
-        if (!res.ok) return [];
-        var data = await res.json();
-        if (data && data.models) {
-          return data.models.filter(function(m) {
-            return m.supportedGenerationMethods && m.supportedGenerationMethods.includes("generateContent");
-          }).map(function(m) {
-            return m.name.replace(/^models\//, "");
-          });
+        var cached = JSON.parse(SexcapadesRuntime.Storage.local.get(cacheKey) || "null");
+        if (cached && cached.at && Date.now() - cached.at < 6 * 3600 * 1000 && Array.isArray(cached.models) && cached.models.length) {
+          return cached.models;
         }
-      } catch (_) { __sxErrLog("01b-ai-byok-core:69", _); }
+      } catch (_) { window.SX.sxErrLog("01b-ai-byok-core:or-cache", _); }
+      try {
+        var orHeaders = {};
+        var orRes = await fetch(PROVIDER_CONFIG.openrouter.modelsEndpoint, { headers: orHeaders });
+        if (orRes.ok) {
+          var orData = await orRes.json();
+          var free = ((orData && orData.data) || []).filter(function(m) {
+            return m && typeof m.id === "string" && (/:free$/.test(m.id) || m.id === "openrouter/free") &&
+              (!m.context_length || m.context_length >= 131072);
+          }).sort(function(a, b) { return (b.context_length || 0) - (a.context_length || 0); })
+            .map(function(m) { return m.id; });
+          var models = ["openrouter/free"].concat(free.filter(function(id) { return id !== "openrouter/free"; }));
+          try { SexcapadesRuntime.Storage.local.set(cacheKey, JSON.stringify({ at: Date.now(), models: models })); } catch (_) { window.SX.sxErrLog("01b-ai-byok-core:or-cache-write", _); }
+          return models;
+        }
+      } catch (_) { window.SX.sxErrLog("01b-ai-byok-core:or-models", _); }
+      return PROVIDER_CONFIG.openrouter.defaultModels.slice();
     }
     return (PROVIDER_CONFIG[provider] && PROVIDER_CONFIG[provider].defaultModels) || [];
   }
@@ -351,7 +565,7 @@ var __sxAiByokCore = (function() {
     var provName = getProviderDisplayName(provider);
     if (!keyStatusEl) return;
     if (hasKey) {
-      keyStatusEl.textContent = provName + " API key saved locally on your device.";
+      keyStatusEl.textContent = provName + " API key saved in your shared AI key broker.";
       keyStatusEl.style.color = "#4ade80";
     } else {
       var targetNoun = typeof emptyNounFn === "function" ? emptyNounFn() : (emptyNounFn || "content");
@@ -362,24 +576,33 @@ var __sxAiByokCore = (function() {
 
   function loadSavedKey(ctx) {
     var prov = getActiveProvider(ctx.providerSelect);
-    var cfg = PROVIDER_CONFIG[prov] || PROVIDER_CONFIG.gemini;
+    updateProviderWarning(ctx.providerSelect);
+    var oauthBtn = document.getElementById("aiKeyOpenRouterOAuthBtn");
+    if (oauthBtn) oauthBtn.hidden = prov !== "openrouter";
+    var oauthNote = document.getElementById("aiKeyOpenRouterOAuthNote");
+    if (oauthNote) oauthNote.hidden = prov !== "openrouter";
+    if (!isKnownProvider(prov)) {
+      if (ctx.keyStatus) {
+        ctx.keyStatus.textContent = getProviderWarning(prov);
+        ctx.keyStatus.style.color = "#f87171";
+      }
+      if (ctx.modelSelect) ctx.modelSelect.innerHTML = "";
+      return;
+    }
+    var cfg = PROVIDER_CONFIG[prov];
     if (ctx.keyInput) ctx.keyInput.placeholder = cfg.placeholder;
     if (ctx.getKeyLink) {
       ctx.getKeyLink.href = cfg.link;
       ctx.getKeyLink.textContent = cfg.linkText;
     }
-    var saved = "";
-    try {
-      saved = localStorage.getItem(getStorageKey(prov)) || "";
-      if (ctx.keyInput) ctx.keyInput.value = saved;
-      updateKeyUI(ctx.keyStatus, prov, Boolean(saved), ctx.emptyNoun);
-      populateModelOptions(ctx.modelSelect, saved, prov, ctx.modelOpts);
-    } catch (_) { __sxErrLog("01b-ai-byok-core:128", _); }
-    sxBrokerStatus().then(function(st) {
+    if (ctx.keyInput) ctx.keyInput.value = "";
+    updateKeyUI(ctx.keyStatus, prov, false, ctx.emptyNoun);
+    populateModelOptions(ctx.modelSelect, "", prov, ctx.modelOpts);
+    sxMigrateLocalKeysToBroker().then(function() { return sxBrokerStatus(); }).then(function(st) {
       if (!st) return;
       if (st.choice && st.choice.provider && !__sxChoiceApplied) {
         var localChoice = "";
-        try { localChoice = localStorage.getItem("sx_ai_provider") || ""; } catch (_) { __sxErrLog("01b-ai-byok-core:broker-choice", _); }
+        try { localChoice = SexcapadesRuntime.Storage.local.get("sx_ai_provider") || ""; } catch (_) { window.SX.sxErrLog("01b-ai-byok-core:broker-choice", _); }
         if (!localChoice && ctx.providerSelect && ctx.providerSelect.value !== st.choice.provider) {
           __sxChoiceApplied = true;
           ctx.providerSelect.value = st.choice.provider;
@@ -387,7 +610,7 @@ var __sxAiByokCore = (function() {
           return;
         }
       }
-      if (!st.hasKey || !st.hasKey[prov] || saved) return;
+      if (!st.hasKey || !st.hasKey[prov]) return;
       if (ctx.keyStatus) {
         ctx.keyStatus.textContent = getProviderDisplayName(prov) + " API key available from your AI key broker (ai-keys.capades.io).";
         ctx.keyStatus.style.color = "#4ade80";
@@ -398,14 +621,15 @@ var __sxAiByokCore = (function() {
 
   function bindKeyControls(ctx) {
     if (ctx.providerSelect) {
+      updateProviderWarning(ctx.providerSelect);
       // Phase 0.4: the provider choice persists per origin (it used to
       // reset to Gemini on every reload).
       try {
-        var savedProv = localStorage.getItem("sx_ai_provider");
+        var savedProv = SexcapadesRuntime.Storage.local.get("sx_ai_provider");
         if (savedProv && ctx.providerSelect.querySelector('option[value="' + savedProv + '"]')) ctx.providerSelect.value = savedProv;
-      } catch (_) { __sxErrLog("01b-ai-byok-core:provider-restore", _); }
+      } catch (_) { window.SX.sxErrLog("01b-ai-byok-core:provider-restore", _); }
       ctx.providerSelect.addEventListener("change", function() {
-        try { localStorage.setItem("sx_ai_provider", getActiveProvider(ctx.providerSelect)); } catch (_) { __sxErrLog("01b-ai-byok-core:provider-persist", _); }
+        try { SexcapadesRuntime.Storage.local.set("sx_ai_provider", getActiveProvider(ctx.providerSelect)); } catch (_) { window.SX.sxErrLog("01b-ai-byok-core:provider-persist", _); }
         // Phase 3: the shared choice lives at the broker; per-origin stays fallback.
         sxBrokerSetSettings({ choice: { provider: getActiveProvider(ctx.providerSelect), model: ctx.modelSelect ? ctx.modelSelect.value : "" } });
         loadSavedKey(ctx);
@@ -418,48 +642,37 @@ var __sxAiByokCore = (function() {
       });
     }
     if (ctx.saveKeyBtn) {
-      ctx.saveKeyBtn.addEventListener("click", function() {
+      ctx.saveKeyBtn.addEventListener("click", async function() {
         var prov = getActiveProvider(ctx.providerSelect);
         var val = (ctx.keyInput ? ctx.keyInput.value : "").trim();
         if (!val) {
-          if (ctx.keyStatus) {
-            ctx.keyStatus.textContent = "Please enter an API key first.";
-            ctx.keyStatus.style.color = "#f87171";
-          }
+          if (ctx.keyStatus) { ctx.keyStatus.textContent = "Please enter an API key first."; ctx.keyStatus.style.color = "#f87171"; }
           return;
         }
-        try {
-          localStorage.setItem(getStorageKey(prov), val);
-          updateKeyUI(ctx.keyStatus, prov, true, ctx.emptyNoun);
-          if (ctx.keyStatus) {
-            ctx.keyStatus.textContent = "API key saved! Loading models…";
-            ctx.keyStatus.style.color = "#4ade80";
-          }
-          populateModelOptions(ctx.modelSelect, val, prov, ctx.modelOpts).then(function() {
-            if (ctx.keyStatus) {
-              ctx.keyStatus.textContent = "API key verified & ready!";
-              ctx.keyStatus.style.color = "#4ade80";
-            }
-          });
-          if (typeof ctx.onStateChange === "function") ctx.onStateChange();
-        } catch (err) {
-          if (ctx.keyStatus) {
-            ctx.keyStatus.textContent = "Failed to save key to browser storage.";
-            ctx.keyStatus.style.color = "#f87171";
-          }
+        if (ctx.keyStatus) { ctx.keyStatus.textContent = "Saving to your shared AI key broker…"; ctx.keyStatus.style.color = "#94a3b8"; }
+        var ok = await sxBrokerStoreKey(prov, val);
+        if (!ok) {
+          if (ctx.keyStatus) { ctx.keyStatus.textContent = "The shared broker could not be reached — the key was not saved locally."; ctx.keyStatus.style.color = "#f87171"; }
+          return;
         }
+        try { SexcapadesRuntime.Storage.local.remove(getStorageKey(prov)); } catch (_) { window.SX.sxErrLog("01b-ai-byok-core:save-delete-local", _); }
+        if (ctx.keyInput) ctx.keyInput.value = "";
+        updateKeyUI(ctx.keyStatus, prov, true, ctx.emptyNoun);
+        populateModelOptions(ctx.modelSelect, "", prov, ctx.modelOpts);
+        if (typeof ctx.onStateChange === "function") ctx.onStateChange();
       });
     }
     if (ctx.clearKeyBtn) {
-      ctx.clearKeyBtn.addEventListener("click", function() {
+      ctx.clearKeyBtn.addEventListener("click", async function() {
         var prov = getActiveProvider(ctx.providerSelect);
-        try { localStorage.removeItem(getStorageKey(prov)); } catch (_) { __sxErrLog("01b-ai-byok-core:174", _); }
+        var ok = await sxBrokerClearKey(prov);
+        try { SexcapadesRuntime.Storage.local.remove(getStorageKey(prov)); } catch (_) { window.SX.sxErrLog("01b-ai-byok-core:clear-local", _); }
         if (ctx.keyInput) ctx.keyInput.value = "";
         updateKeyUI(ctx.keyStatus, prov, false, ctx.emptyNoun);
         populateModelOptions(ctx.modelSelect, "", prov, ctx.modelOpts);
         if (ctx.keyStatus) {
-          ctx.keyStatus.textContent = "API key removed from this device.";
-          ctx.keyStatus.style.color = "#94a3b8";
+          ctx.keyStatus.textContent = ok ? "API key removed from your shared broker." : "The shared broker could not be reached — clear it at ai-keys.capades.io.";
+          ctx.keyStatus.style.color = ok ? "#94a3b8" : "#f87171";
         }
         if (typeof ctx.onStateChange === "function") ctx.onStateChange();
       });
@@ -479,7 +692,7 @@ var __sxAiByokCore = (function() {
       swTime = document.getElementById(timeSpanId);
     }
     if (swEl) swEl.style.display = "inline-flex";
-    var timer = setInterval(function() {
+    var timer = SexcapadesRuntime.TimerManager.setInterval(function() {
       var elapsedSec = Math.floor((Date.now() - start) / 1000);
       var mm = String(Math.floor(elapsedSec / 60)).padStart(2, "0");
       var ss = String(elapsedSec % 60).padStart(2, "0");
@@ -526,6 +739,7 @@ var __sxAiByokCore = (function() {
     var model = params.model;
     var systemPrompt = params.systemPrompt;
     var fullPrompt = params.fullPrompt;
+    var messages = params.messages || [{ role: "user", content: fullPrompt }];
     var temperature = params.temperature != null ? params.temperature : 0.7;
     var maxTokens = params.maxTokens;
     var signal = params.signal;
@@ -535,14 +749,17 @@ var __sxAiByokCore = (function() {
     var onClearTimeout = params.onClearTimeout;
     var hitTokenLimit = false;
     var totalText = "";
+    var reasoningText = "";
+    if (!PROVIDER_CONFIG[prov]) {
+      throw new Error("Unknown AI provider \"" + String(prov || "none") + "\". Pick a provider in Manage AI key and try again.");
+    }
 
-    if (!apiKey) {
-      // No per-origin key: the broker performs the call with its own key
-      // and streams back only the text (results-only design). A null
-      // result means the broker has no key either — fall through to the
-      // direct path, which surfaces the usual no-key error.
+    {
+      // Broker-only generation: migrate legacy local keys, then the
+      // broker performs the call and streams back only the text.
+      await sxMigrateLocalKeysToBroker();
       var brokerResult = await sxBrokerGenerate({
-        provider: prov, model: model, systemPrompt: systemPrompt, fullPrompt: fullPrompt,
+        provider: prov, model: model, systemPrompt: systemPrompt, fullPrompt: fullPrompt, messages: params.messages,
         temperature: temperature, maxTokens: maxTokens,
         useGeminiSystemInstruction: params.useGeminiSystemInstruction,
         signal: signal, onChunk: onStreamChunk
@@ -550,8 +767,9 @@ var __sxAiByokCore = (function() {
       if (brokerResult) {
         if (typeof onClearTimeout === "function") onClearTimeout();
         if (brokerResult.safety && statusEl) statusEl.textContent = "Generation halted: triggered safety filter.";
-        return { totalText: brokerResult.totalText, hitTokenLimit: brokerResult.hitTokenLimit };
+        return { totalText: brokerResult.totalText, reasoningText: brokerResult.reasoningText || "", hitTokenLimit: brokerResult.hitTokenLimit };
       }
+      throw new Error("No " + getProviderDisplayName(prov) + " key in your shared AI key broker. Open Manage AI key and save one to the broker.");
     }
 
     if (prov === "anthropic") {
@@ -571,7 +789,7 @@ var __sxAiByokCore = (function() {
       var aBodyObj = {
         model: model,
         max_tokens: maxTokens ? Math.min(16384, maxTokens) : 4096,
-        messages: [{ role: "user", content: fullPrompt }],
+        messages: messages,
         temperature: temperature,
         stream: true
       };
@@ -593,7 +811,7 @@ var __sxAiByokCore = (function() {
 
       if (!aResponse.ok) {
         var aErrJson = null;
-        try { aErrJson = await aResponse.json(); } catch (_) { __sxErrLog("01b-ai-byok-core:anthropic-err", _); }
+        try { aErrJson = await aResponse.json(); } catch (_) { window.SX.sxErrLog("01b-ai-byok-core:anthropic-err", _); }
         var aErrMsg = aErrJson && aErrJson.error && aErrJson.error.message ? aErrJson.error.message : ("HTTP " + aResponse.status);
         throw new Error(aErrMsg);
       }
@@ -622,7 +840,7 @@ var __sxAiByokCore = (function() {
                   hitTokenLimit = true;
                   if (statusEl) statusEl.textContent = "Stopped at the token budget — the output was cut short at the length limit.";
                 }
-              } catch (_) { __sxErrLog("01b-ai-byok-core:anthropic-chunk", _); }
+              } catch (_) { window.SX.sxErrLog("01b-ai-byok-core:anthropic-chunk", _); }
             }
           }
         }
@@ -635,7 +853,7 @@ var __sxAiByokCore = (function() {
           hitTokenLimit = true;
         }
       }
-    } else if (prov === "grok" || prov === "openai") {
+    } else if (prov === "grok" || prov === "openai" || prov === "deepseek" || prov === "openrouter" || prov === "mistral") {
       var chatEndpoint = PROVIDER_CONFIG[prov].endpoint;
       console.log("[" + logPrefix + " " + prov.toUpperCase() + "] Sending streaming request to:", chatEndpoint);
 
@@ -645,21 +863,30 @@ var __sxAiByokCore = (function() {
 
       var bodyObj = {
         model: model,
-        messages: [
-          { role: "system", content: systemPrompt },
-          { role: "user", content: fullPrompt }
-        ],
+        messages: [{ role: "system", content: systemPrompt }].concat(messages),
         temperature: temperature,
         stream: true
       };
       if (maxTokens) bodyObj.max_tokens = Math.min(16384, maxTokens);
+      if (prov === "openrouter") {
+        // No-train/no-store routing by default: only upstream
+        // providers that do not collect data may serve the request.
+        // (zdr:true is deliberately not forced — it would exclude
+        // most free endpoints and kill the free lane.)
+        bodyObj.provider = { data_collection: "deny" };
+      }
+      var chatHeaders = {
+        "Content-Type": "application/json",
+        "Authorization": "Bearer " + apiKey
+      };
+      if (prov === "openrouter") {
+        if (typeof window !== "undefined" && window.location) chatHeaders["HTTP-Referer"] = window.location.origin;
+        chatHeaders["X-Title"] = "Capades";
+      }
 
       var response = await fetch(chatEndpoint, {
         method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          "Authorization": "Bearer " + apiKey
-        },
+        headers: chatHeaders,
         body: JSON.stringify(bodyObj),
         signal: signal
       });
@@ -668,7 +895,7 @@ var __sxAiByokCore = (function() {
 
       if (!response.ok) {
         var errJson = null;
-        try { errJson = await response.json(); } catch (_) { __sxErrLog("01b-ai-byok-core:290", _); }
+        try { errJson = await response.json(); } catch (_) { window.SX.sxErrLog("01b-ai-byok-core:290", _); }
         var errMsg = errJson && errJson.error && errJson.error.message ? errJson.error.message : ("HTTP " + response.status);
         throw new Error(errMsg);
       }
@@ -690,7 +917,12 @@ var __sxAiByokCore = (function() {
               if (dataStr === "[DONE]") break;
               try {
                 var parsed = JSON.parse(dataStr);
-                var delta = parsed && parsed.choices && parsed.choices[0] && parsed.choices[0].delta && parsed.choices[0].delta.content;
+                var deltaObj = parsed && parsed.choices && parsed.choices[0] && parsed.choices[0].delta;
+                var delta = deltaObj && deltaObj.content;
+                // DeepSeek thinking arrives as reasoning_content: kept
+                // separate from the answer, never silently dropped
+                // into it and never shown as story/discussion text.
+                if (deltaObj && deltaObj.reasoning_content) reasoningText += deltaObj.reasoning_content;
                 if (delta) {
                   totalText += delta;
                   if (onStreamChunk) onStreamChunk(delta);
@@ -700,7 +932,7 @@ var __sxAiByokCore = (function() {
                   hitTokenLimit = true;
                   if (statusEl) statusEl.textContent = "Stopped at the token budget — the output was cut short at the length limit.";
                 }
-              } catch (_) { __sxErrLog("01b-ai-byok-core:322", _); }
+              } catch (_) { window.SX.sxErrLog("01b-ai-byok-core:322", _); }
             }
           }
         }
@@ -708,6 +940,7 @@ var __sxAiByokCore = (function() {
         var fallbackJson = await response.json();
         if (fallbackJson.choices && fallbackJson.choices[0] && fallbackJson.choices[0].message) {
           totalText = fallbackJson.choices[0].message.content || "";
+          reasoningText = fallbackJson.choices[0].message.reasoning_content || reasoningText;
         }
         if (fallbackJson.choices && fallbackJson.choices[0] && fallbackJson.choices[0].finish_reason === "length") {
           hitTokenLimit = true;
@@ -716,12 +949,7 @@ var __sxAiByokCore = (function() {
     } else {
       // Google Gemini API with SSE streaming & fallback cascade
       var payload = {
-        contents: [
-          {
-            role: "user",
-            parts: [{ text: fullPrompt }]
-          }
-        ],
+        contents: messages.map(function(m) { return { role: m.role === "assistant" ? "model" : "user", parts: [{ text: m.content }] }; }),
         safetySettings: [
           { category: "HARM_CATEGORY_SEXUALLY_EXPLICIT", threshold: "BLOCK_NONE" },
           { category: "HARM_CATEGORY_HARASSMENT", threshold: "BLOCK_NONE" },
@@ -772,7 +1000,7 @@ var __sxAiByokCore = (function() {
           if (!gResp.ok) {
             var responseText = await gResp.text();
             var gParsed = null;
-            try { gParsed = JSON.parse(responseText); } catch (_) { __sxErrLog("01b-ai-byok-core:394", _); }
+            try { gParsed = JSON.parse(responseText); } catch (_) { window.SX.sxErrLog("01b-ai-byok-core:394", _); }
             var gErrMsg = gParsed && gParsed.error && gParsed.error.message ? gParsed.error.message : ("HTTP " + gResp.status);
             lastErrorMsg = gErrMsg;
 
@@ -816,7 +1044,7 @@ var __sxAiByokCore = (function() {
                       hitTokenLimit = true;
                       if (statusEl) statusEl.textContent = "Stopped at the token budget — the output was cut short at the length limit.";
                     }
-                  } catch (_) { __sxErrLog("01b-ai-byok-core:438", _); }
+                  } catch (_) { window.SX.sxErrLog("01b-ai-byok-core:438", _); }
                 }
               }
             }
@@ -850,7 +1078,7 @@ var __sxAiByokCore = (function() {
       }
     }
 
-    return { totalText: totalText, hitTokenLimit: hitTokenLimit };
+    return { totalText: totalText, reasoningText: reasoningText, hitTokenLimit: hitTokenLimit };
   }
 
   async function copyTextWithFeedback(text, fallbackInputEl, buttonEl, restoreLabel, copiedLabel, delayMs) {
@@ -864,17 +1092,17 @@ var __sxAiByokCore = (function() {
         await navigator.clipboard.writeText(text);
         copied = true;
       }
-    } catch (_) { __sxErrLog("01b-ai-byok-core:486", _); }
+    } catch (_) { window.SX.sxErrLog("01b-ai-byok-core:486", _); }
     if (!copied && fallbackInputEl && typeof fallbackInputEl.select === "function") {
       try {
         fallbackInputEl.select();
         document.execCommand("copy");
         copied = true;
-      } catch (_) { __sxErrLog("01b-ai-byok-core:492", _); }
+      } catch (_) { window.SX.sxErrLog("01b-ai-byok-core:492", _); }
     }
     if (copied && buttonEl) {
       buttonEl.textContent = flashLabel;
-      setTimeout(function() { buttonEl.textContent = restore; }, waitMs);
+      SexcapadesRuntime.TimerManager.setTimeout(function() { buttonEl.textContent = restore; }, waitMs);
     }
     return copied;
   }
@@ -883,6 +1111,10 @@ var __sxAiByokCore = (function() {
     PROVIDER_CONFIG: PROVIDER_CONFIG,
     getActiveProvider: getActiveProvider,
     getProviderDisplayName: getProviderDisplayName,
+    isKnownProvider: isKnownProvider,
+    defaultModelFor: defaultModelFor,
+    getProviderWarning: getProviderWarning,
+    updateProviderWarning: updateProviderWarning,
     getStorageKey: getStorageKey,
     getStoredOrInputKey: getStoredOrInputKey,
     sxBrokerStatus: sxBrokerStatus,
@@ -890,6 +1122,8 @@ var __sxAiByokCore = (function() {
     sxBrokerGenerate: sxBrokerGenerate,
     sxBrokerTts: sxBrokerTts,
     sxBrokerStoreKey: sxBrokerStoreKey,
+    sxBrokerClearKey: sxBrokerClearKey,
+    sxMigrateLocalKeysToBroker: sxMigrateLocalKeysToBroker,
     resolveApiKey: resolveApiKey,
     sxBrokerGetSettings: sxBrokerGetSettings,
     sxBrokerSetSettings: sxBrokerSetSettings,
@@ -905,22 +1139,35 @@ var __sxAiByokCore = (function() {
     copyTextWithFeedback: copyTextWithFeedback
   };
 })();
-window.__sxAiByokCore = __sxAiByokCore;
+window.SX.sxAiByokCore = window.SX.sxAiByokCore;
 
 // App-wide AI key dialog (2026-11-29, Jason's ruling): the ONE key
 // form in the app. The tool panels keep only a status line and a
 // Manage button (.ai-key-manage-btn); the keys were always shared -
 // one localStorage key per provider - so this is a pure UI
-// consolidation with no storage change. Panels listen for
+// consolidation. Keys live only in the shared broker. Panels listen for
 // "sx-ai-key-changed" to refresh their status line and model list
 // after a save or clear here.
-__sxInit(function initAiKeyDialog() {
-  var core = window.__sxAiByokCore;
+window.SX.sxInit(function initAiKeyDialog() {
+  var core = window.SX.sxAiByokCore;
   var dialog = document.getElementById("aiKeyDialog");
   if (!core || !dialog) return;
+  // Masked text, not a password field (Jason, 2026-12-18): Chrome's
+  // password manager treated the lone hidden password input as a
+  // login form — autofilling it, offering it in search, and popping
+  // a save-password prompt after unrelated clicks that re-rendered
+  // the page (e.g. connecting the chat AI). -webkit-text-security
+  // keeps the dots Jason likes with none of that. Only where CSS
+  // masking is unsupported do we fall back to type=password, so the
+  // key never shows in plain text.
+  var keyInputEl = document.getElementById("aiKeyInput");
+  if (keyInputEl && !(window.CSS && CSS.supports &&
+      CSS.supports("-webkit-text-security", "disc"))) {
+    keyInputEl.type = "password";
+  }
   var ctx = {
     providerSelect: document.getElementById("aiKeyProvider"),
-    keyInput: document.getElementById("aiKeyInput"),
+    keyInput: keyInputEl,
     saveKeyBtn: document.getElementById("aiKeySaveBtn"),
     clearKeyBtn: document.getElementById("aiKeyClearBtn"),
     keyStatus: document.getElementById("aiKeyStatus"),
@@ -928,49 +1175,42 @@ __sxInit(function initAiKeyDialog() {
     modelSelect: null,
     emptyNoun: function() { return "AI"; },
     onStateChange: function() {
-      try { window.dispatchEvent(new CustomEvent("sx-ai-key-changed")); } catch (_) { __sxErrLog("10b-ai-key-dialog", _); }
+      try { window.dispatchEvent(new CustomEvent("sx-ai-key-changed")); } catch (_) { window.SX.sxErrLog("10b-ai-key-dialog", _); }
     }
   };
   core.bindKeyControls(ctx);
+  var oauthBtn = document.getElementById("aiKeyOpenRouterOAuthBtn");
+  if (oauthBtn) {
+    oauthBtn.addEventListener("click", function() {
+      // OpenRouter OAuth (PKCE) runs on the broker origin so the
+      // issued key is stored there and never transits this map.
+      window.open("https://ai-keys.capades.io/#provider-openrouter", "_blank", "noopener");
+    });
+  }
   var moveBtn = document.getElementById("aiKeyMoveBtn");
   if (moveBtn) {
     moveBtn.addEventListener("click", async function() {
-      // Phase 2 migration: move this origin's key for the selected
-      // provider to the shared broker, then delete the local copy. The
-      // key transits this origin once, at the user's explicit click —
-      // the same exposure as saving it here today.
-      var prov = core.getActiveProvider(ctx.providerSelect);
-      var val = (ctx.keyInput ? ctx.keyInput.value : "").trim();
-      if (!val) { try { val = (localStorage.getItem(core.getStorageKey(prov)) || "").trim(); } catch (_) { __sxErrLog("10b-ai-key-dialog:move-read", _); } }
-      if (!val) {
-        if (ctx.keyStatus) { ctx.keyStatus.textContent = "No key on this device to move for " + core.getProviderDisplayName(prov) + "."; ctx.keyStatus.style.color = "#f87171"; }
-        return;
+      if (ctx.keyStatus) { ctx.keyStatus.textContent = "Moving any legacy local keys to the shared broker…"; ctx.keyStatus.style.color = "#94a3b8"; }
+      var result = await core.sxMigrateLocalKeysToBroker();
+      if (ctx.keyStatus) {
+        ctx.keyStatus.textContent = result.ok ? "Legacy local keys moved to the shared broker and removed from this map." : "The broker could not be reached — legacy keys remain pending migration and will not be used locally.";
+        ctx.keyStatus.style.color = result.ok ? "#4ade80" : "#f87171";
       }
-      if (ctx.keyStatus) { ctx.keyStatus.textContent = "Moving your key to the shared broker…"; ctx.keyStatus.style.color = "#94a3b8"; }
-      var ok = await core.sxBrokerStoreKey(prov, val);
-      if (ok) {
-        try { localStorage.removeItem(core.getStorageKey(prov)); } catch (_) { __sxErrLog("10b-ai-key-dialog:move-delete", _); }
-        if (ctx.keyInput) ctx.keyInput.value = "";
-        if (ctx.keyStatus) { ctx.keyStatus.textContent = "Key moved to the shared broker (ai-keys.capades.io) and removed from this device."; ctx.keyStatus.style.color = "#4ade80"; }
-        core.loadSavedKey(ctx);
-        if (typeof ctx.onStateChange === "function") ctx.onStateChange();
-      } else if (ctx.keyStatus) {
-        ctx.keyStatus.textContent = "The broker could not be reached — your key is unchanged on this device.";
-        ctx.keyStatus.style.color = "#f87171";
-      }
+      core.loadSavedKey(ctx);
+      if (typeof ctx.onStateChange === "function") ctx.onStateChange();
     });
   }
-  window.__sxOpenAiKeyDialog = function() {
+  window.SX.sxOpenAiKeyDialog = function() {
     core.loadSavedKey(ctx);
     if (typeof dialog.showModal === "function") { if (!dialog.open) dialog.showModal(); }
-    else if (window.__sxDialog && typeof window.__sxDialog.open === "function") window.__sxDialog.open(dialog);
+    else if (window.SX.sxDialog && typeof window.SX.sxDialog.open === "function") window.SX.sxDialog.open(dialog);
   };
   document.querySelectorAll(".ai-key-manage-btn").forEach(function(btn) {
-    btn.addEventListener("click", function() { window.__sxOpenAiKeyDialog(); });
+    btn.addEventListener("click", function() { window.SX.sxOpenAiKeyDialog(); });
   });
   var closeBtn = document.getElementById("aiKeyCloseBtn");
   if (closeBtn) closeBtn.addEventListener("click", function() {
     if (typeof dialog.close === "function" && dialog.open) dialog.close();
-    else if (window.__sxDialog && typeof window.__sxDialog.close === "function") window.__sxDialog.close(dialog);
+    else if (window.SX.sxDialog && typeof window.SX.sxDialog.close === "function") window.SX.sxDialog.close(dialog);
   });
 });

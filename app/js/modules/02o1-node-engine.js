@@ -35,9 +35,9 @@
             const n = sxRatingRecord(e, t);
             return Boolean(n && (n.giveKnown || n.receiveKnown));
         }
-        window.__SEXCAPADES_SET_MAP_DETAIL = function(level) {
+        window.SX.SEXCAPADES_SET_MAP_DETAIL = function(level) {
             if (!Object.prototype.hasOwnProperty.call(DETAIL_CAPS, level) || level === mapDetailLevel) return;
-            try { window.SexcapadesEngine?.Map?.invalidateVault(); } catch (_) { __sxErrLog("02o1-node-engine:40", _); }
+            try { window.SexcapadesEngine?.Map?.invalidateVault(); } catch (_) { window.SX.sxErrLog("02o1-node-engine:40", _); }
             mapDetailLevel = level, document.querySelectorAll("[data-detail-level]").forEach(e => e.setAttribute("aria-pressed", String(e.dataset.detailLevel === level))),
             sxRequestMapPaint({
                 animate: !1,
@@ -149,7 +149,7 @@
             // topics moved to the xqa prefix (Jason's ruling, 2026-11-28), but a
             // pre-rename Quanta profile still carries xqu0047 for a live Quanta
             // topic, so the remap must not fire while Quanta is the active skin.
-            if (s === "xqu0047" && typeof window !== "undefined" && window.__SX_ACTIVE_SKIN === "quantacapades") return s;
+            if (s === "xqu0047" && typeof window !== "undefined" && window.SX.SX_ACTIVE_SKIN === "quantacapades") return s;
             return Object.prototype.hasOwnProperty.call(LEGACY_NODE_IDS, s) ? LEGACY_NODE_IDS[s] : s;
         }
         function isCatId(id) {
@@ -288,6 +288,7 @@
                         label: sxName(n),
                         branch: t.name,
                         kind: "Topic",
+                        summaryOnly: n.summaryOnly === true,
                         risk: Boolean(((t.topics || []).find(topic => sxName(topic) === sxName(n)) || {}).risk),
                         parentId: i ? sxResolveSubcategoryId(t.name, i.name) : catId(t.name),
                         depth: i ? 3 : 2,
@@ -300,48 +301,84 @@
         }
 
         // ===== Phase 4 Uniform Node Type: Universal Node Engine =====
-        // sxResolveNode (2026-11-28): THE single node lookup — registry, then
-        // taxonomy search, then the given profile's imported children. Every
-        // module resolves nodes through here (or through sxNodeRecord below,
-        // which adds an all-imports scan) instead of copying the chain.
-        function sxResolveNode(id, c) {
+        // sxResolveNode (2026-11-28): THE single node lookup. Profile-scoped
+        // resolution is taxonomy, then that profile's own imported children,
+        // and never the registry: it is painted from every profile's
+        // imports, so registry-first would let another profile's private
+        // same-ID import substitute label/ancestry for this profile.
+        // An explicitly supplied importedChildren snapshot (even {})
+        // is authoritative: never fall back to live same-ID imports.
+        // Unscoped calls (map UI) resolve canonical taxonomy first too:
+        // a same-ID private import must never hijack a canonical node's
+        // label/ancestry in the shared registry. Noncanonical imports
+        // still resolve through the registry. Every module resolves
+        // nodes through here (or sxNodeRecord below) instead of copying it.
+        function sxResolveNode(id, c, importedChildren) {
             if (!id) return void 0;
-            return sxNodeRegistry[id] || sxNodeById(id) || (c != null && typeof at !== "undefined" && at[c] ? at[c][id] : void 0);
+            if (void 0 !== importedChildren) return sxNodeById(id) || importedChildren && importedChildren[id];
+            if (c != null) return sxNodeById(id) || (typeof at !== "undefined" && at[c] ? at[c][id] : void 0);
+            return sxNodeById(id) || sxNodeRegistry[id];
         }
-        function sxNodeRecord(id, profileId = sxActiveProfileId()) {
+        // Paint-time registry fill: canonical entries are registered
+        // first; imported children only fill IDs not already present,
+        // so a colliding private import cannot overwrite canonical
+        // taxonomy (which previously paused the unscoped map when the
+        // private label reached sxTopicIcon/sxTopicStorageId).
+        function sxRegisterImportedNodes(registry, imports) {
+            (imports || []).forEach(e => {
+                if (e && e.id && !registry[e.id]) registry[e.id] = e;
+            });
+            return registry;
+        }
+        function sxNodeRecord(id, profileId, importedChildren) {
+            if (void 0 === profileId && void 0 === importedChildren) profileId = sxActiveProfileId();
             if (!id) return null;
-            let rec = sxResolveNode(id, profileId) || null;
-            if (!rec && typeof sxCollectAllImports === "function") {
+            let rec = sxResolveNode(id, profileId, importedChildren) || null;
+            if (!rec && profileId == null && void 0 === importedChildren && typeof sxCollectAllImports === "function") {
                 rec = sxCollectAllImports().find(x => x.id === id) || null;
             }
             if (rec && !rec.depth) {
-                if ("Category" === rec.kind) rec.depth = 1;
-                else if ("Subcategory" === rec.kind) rec.depth = 2;
-                else if (rec.parentId && (isSubId(rec.parentId) || (sxNodeRegistry[rec.parentId] || {}).kind === "Subcategory")) rec.depth = 3;
-                else if (rec.parentId) rec.depth = ((sxNodeRegistry[rec.parentId] || {}).depth || 2) + 1;
-                else rec.depth = 2;
+                const parentRec = rec.parentId ? sxResolveNode(rec.parentId, profileId, importedChildren) : null;
+                let depth = 2;
+                if ("Category" === rec.kind) depth = 1;
+                else if ("Subcategory" === rec.kind) depth = 2;
+                else if (rec.parentId && (isSubId(rec.parentId) || (parentRec || {}).kind === "Subcategory")) depth = 3;
+                else if (rec.parentId) depth = ((parentRec || {}).depth || 2) + 1;
+                rec = { ...rec, depth };
             }
             return rec;
         }
-        function sxNodeAncestorIds(id, profileId = sxActiveProfileId()) {
+        function sxNodeAncestorIds(id, profileId, importedChildren) {
+            if (void 0 === profileId && void 0 === importedChildren) profileId = sxActiveProfileId();
             const ancestors = [];
-            const seen = new Set();
-            let curr = id;
-            while (curr && !seen.has(curr)) {
-                seen.add(curr);
-                const rec = sxNodeRecord(curr, profileId);
-                if (!rec) break;
-                let parentId = rec.parentId || null;
-                if (!parentId && rec.branch && "Category" !== rec.kind) {
-                    try { parentId = catId(rec.branch); } catch (_) { __sxErrLog("02o1-node-engine:336", _); }
+            const seen = new Set([id]);
+            const own = void 0 !== importedChildren ? importedChildren : profileId != null && typeof at !== "undefined" ? at[profileId] : null;
+            const addChain = startId => {
+                let curr = startId;
+                while (curr && !seen.has(curr)) {
+                    seen.add(curr);
+                    ancestors.push(curr);
+                    const ownRec = own ? own[curr] : null;
+                    const rec = sxNodeRecord(curr, profileId, importedChildren);
+                    let parentId = ownRec && ownRec.parentId ? ownRec.parentId : rec && rec.parentId || null;
+                    if (!parentId && rec && rec.branch && "Category" !== rec.kind) {
+                        try { parentId = catId(rec.branch); } catch (_) { window.SX.sxErrLog("02o1-node-engine:336", _); }
+                    }
+                    curr = parentId && parentId !== curr ? parentId : null;
                 }
-                if (parentId && parentId !== curr && !seen.has(parentId)) {
-                    ancestors.push(parentId);
-                    curr = parentId;
-                } else {
-                    break;
-                }
+            };
+            const rec = sxNodeRecord(id, profileId, importedChildren);
+            let parentId = rec && rec.parentId || null;
+            if (!parentId && rec && rec.branch && "Category" !== rec.kind) {
+                try { parentId = catId(rec.branch); } catch (_) { __sxErrLog("02o1-node-engine:336", _); }
             }
+            addChain(parentId);
+            // The evaluated profile's own same-ID imported record may carry
+            // a custom ancestor above a canonical topic; that authorized
+            // chain binds its marks too. Another profile's registry/imported
+            // record is never consulted for a scoped call.
+            const ownRec = own ? own[id] : null;
+            if (ownRec && ownRec.parentId) addChain(ownRec.parentId);
             return ancestors;
         }
         function sxNodeChildrenIds(id, profileId = sxActiveProfileId()) {
@@ -420,11 +457,11 @@
         }
         function sxIsStanceSkin() {
             if (typeof window === "undefined") return false;
-            const skin = window.__SX_ACTIVE_SKIN || (typeof window.__SX_SKIN_FROM_URL === "function" ? window.__SX_SKIN_FROM_URL() : null) || (window.__SX_SKIN_PREFIX && window.__SX_HOSTNAME_SKINS ? window.__SX_HOSTNAME_SKINS[window.__SX_SKIN_PREFIX] : null);
-            if (skin && window.__SX_SKINS && window.__SX_SKINS[skin]) {
-                return window.__SX_SKINS[skin].kind === "stance";
+            const skin = window.SX.SX_ACTIVE_SKIN || (typeof window.SX.SX_SKIN_FROM_URL === "function" ? window.SX.SX_SKIN_FROM_URL() : null) || (window.SX.SX_SKIN_PREFIX && window.SX.SX_HOSTNAME_SKINS ? window.SX.SX_HOSTNAME_SKINS[window.SX.SX_SKIN_PREFIX] : null);
+            if (skin && window.SX.SX_SKINS && window.SX.SX_SKINS[skin]) {
+                return window.SX.SX_SKINS[skin].kind === "stance";
             }
-            const pfx = window.__SX_SKIN_PREFIX;
+            const pfx = window.SX.SX_SKIN_PREFIX;
             if (pfx) return "sex" !== pfx && "dance" !== pfx && "quest" !== pfx;
             return false;
         }
@@ -789,7 +826,7 @@
             }[e]));
         }
         function sxOpenModalDialog(e) {
-            var h = window.__sxDialog;
+            var h = window.SX.sxDialog;
             if (h && h.open) return void h.open(e);
             if (e && !e.open) try {
                 "function" == typeof e.showModal ? e.showModal() : (e.setAttribute("open", ""),
@@ -799,7 +836,7 @@
             }
         }
         function sxCloseModalDialog(e) {
-            var h = window.__sxDialog;
+            var h = window.SX.sxDialog;
             if (h && h.close) return void h.close(e);
             if (e) {
                 try {
@@ -821,11 +858,11 @@
             sxHideCenterProfile(), sxToggleAllBranches();
         }), e.byId("editCenterProfile") && e.byId("editCenterProfile").addEventListener("click", () => {
             sxHideCenterProfile(), sxOpenProfileDetails(Mt);
-        }), window.__sxOnPtr( e => {
+        }), window.SX.sxOnPtr( e => {
             Mi.hidden || Mi.contains(e.target) || __sxClosestAction(e.target, "centerHit") || sxHideCenterProfile();
         }, !0), (() => {
             let sxTapX = 0, sxTapY = 0, sxTapDown = !1, sxTapOnMap = !1;
-            window.__sxOnPtr( e => {
+            window.SX.sxOnPtr( e => {
                 sxTapX = e.clientX, sxTapY = e.clientY, sxTapDown = !0,
                 // Remember whether the press started on the map. The
                 // pointerup below must not stop the event: the map
@@ -864,3 +901,25 @@
         // properties (shell :root: #bd4f51 / #d7bd55 / #3da874 - the
         // same values in hex). Change a stop here and in the shell
         // :root together.
+
+        /* A2 disentangling relocation (2026-12-06): term normalization and
+           catalog labels are needed synchronously by core node/outline
+           code, so they live in core rather than the lazy importer pack.
+           Moved verbatim from 06c1-profile-ingest.js / 06b-fetlife-importer.js. */
+        function sxNormalizeTermText(e) {
+            return String(e || "").toLowerCase().replace(/&/g, " and ").replace(/[’']/g, "").replace(/[^a-z0-9]+/g, " ").trim().replace(/\s+/g, " ");
+        }
+        function sxStemFetishTokens(e) {
+            const t = new Set([ "a", "an", "and", "the", "play", "roleplay", "kink", "fetish", "fantasy", "bondage", "sex", "sexual", "role", "roles" ]);
+            return sxNormalizeTermText(e).split(" ").filter(e => e && !t.has(e)).map(e => e.replace(/(?:ing|ed|es|s)$/, "")).filter(Boolean);
+        }
+        function sxCatalogLabelText(e) {
+            const t = sxNodeRegistry[e];
+            if (t && t.label) return t.label;
+            for (const t of h) {
+                if (catId(t.name) === e) return t.name;
+                const n = t.topics.find(t => sxResolveTopicId(t) === e);
+                if (n) return n;
+            }
+            return e;
+        }

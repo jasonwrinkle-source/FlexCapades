@@ -4,7 +4,7 @@ const { openApp } = require("./helpers");
 
 // Squad 9 — Scene Setter -> Scribe guide brief (2026-11-29).
 //
-// The Setter's guide (generated Play Guide, or the stored Negotiation
+// The Setter's guide (generated Story Guide, or the stored Negotiation
 // Guide / discussion agreement) can be handed to Scribe as an optional
 // creative brief: a "Send to Scribe" action in the Setter AI panel
 // (10e, feature pack) calls the core bundle's bridge
@@ -46,10 +46,10 @@ test.describe("Squad 9 — Setter guide brief for Scribe", () => {
       const before = document.getElementById("scribeGuideBrief").value;
       return {
         bridgeType: typeof bridge,
-        emptyCast: bridge([], "Some guide text", "Play Guide"),
-        unknownId: bridge(["no-such-profile"], "Some guide text", "Play Guide"),
-        blankText: bridge(["no-such-profile"], "   ", "Play Guide"),
-        notArray: bridge(null, "Some guide text", "Play Guide"),
+        emptyCast: bridge([], "Some guide text", "Story Guide"),
+        unknownId: bridge(["no-such-profile"], "Some guide text", "Story Guide"),
+        blankText: bridge(["no-such-profile"], "   ", "Story Guide"),
+        notArray: bridge(null, "Some guide text", "Story Guide"),
         briefUntouched: document.getElementById("scribeGuideBrief").value === before
       };
     });
@@ -80,13 +80,14 @@ test.describe("Squad 9 — Setter guide brief for Scribe", () => {
     const fixture = path.join(__dirname, "..", "fixtures", "adam-peasant.sexcapades.json");
     await page.locator("#fileInput").setInputFiles(fixture);
     await expect(page.locator("[data-profile-label]", { hasText: "Adam Peasant" })).toBeVisible({ timeout: 20000 });
-    const out = await page.evaluate(() => {
+    const out = await page.evaluate(async () => {
+      await window.SX.sxLoadScribe();
       const tab = document.querySelector("button.profile-tab-button[data-view]");
       const id = tab ? tab.dataset.view : null;
       if (!id) return { setupFailed: true };
       window.__sxDialog.openById("negotiationDialog");
       const setterOpenBefore = !document.getElementById("negotiationDialog").hidden;
-      const ok = window.__sxSendGuideToScribe([id], "GUIDE TEXT FOR TEST", "Play Guide");
+      const ok = window.__sxSendGuideToScribe([id], "GUIDE TEXT FOR TEST", "Story Guide");
       return {
         setupFailed: false,
         setterOpenBefore,
@@ -104,7 +105,7 @@ test.describe("Squad 9 — Setter guide brief for Scribe", () => {
     expect(out.setterHiddenAfter).toBe(true);
     expect(out.scribeOpenAfter).toBe(true);
     expect(out.briefValue).toBe("GUIDE TEXT FOR TEST");
-    expect(out.briefOrigin).toBe("Play Guide");
+    expect(out.briefOrigin).toBe("Story Guide");
     expect(out.activeView).toBe("scribe");
   });
 });
@@ -135,11 +136,12 @@ test.describe("Squad 9b — Setter operations, AI key dialog, declutter", () => 
     const fixture = path.join(__dirname, "..", "fixtures", "adam-peasant.sexcapades.json");
     await page.locator("#fileInput").setInputFiles(fixture);
     await expect(page.locator("[data-profile-label]", { hasText: "Adam Peasant" })).toBeVisible({ timeout: 20000 });
-    const out = await page.evaluate(() => {
+    const out = await page.evaluate(async () => {
+      await window.SX.sxLoadScribe();
       const tab = document.querySelector("button.profile-tab-button[data-view]");
       const id = tab ? tab.dataset.view : null;
       if (!id) return { setupFailed: true };
-      const ok = window.__sxSendGuideToScribe([id], "GUIDE TEXT", "Play Guide");
+      const ok = window.__sxSendGuideToScribe([id], "GUIDE TEXT", "Story Guide");
       return { setupFailed: false, ok, help: (document.getElementById("scribeOperationHelp") || {}).textContent || "" };
     });
     expect(out.setupFailed).toBe(false);
@@ -152,11 +154,12 @@ test.describe("Squad 9b — Setter operations, AI key dialog, declutter", () => 
     const fixture = path.join(__dirname, "..", "fixtures", "adam-peasant.sexcapades.json");
     await page.locator("#fileInput").setInputFiles(fixture);
     await expect(page.locator("[data-profile-label]", { hasText: "Adam Peasant" })).toBeVisible({ timeout: 20000 });
-    const out = await page.evaluate(() => {
+    const out = await page.evaluate(async () => {
+      await window.SX.sxLoadScribe();
       const tab = document.querySelector("button.profile-tab-button[data-view]");
       const id = tab ? tab.dataset.view : null;
       if (!id) return { setupFailed: true };
-      const ok = window.__sxSendGuideToScribe([id], "GUIDE TEXT", "Play Guide · Indaba", "minus");
+      const ok = window.__sxSendGuideToScribe([id], "GUIDE TEXT", "Story Guide · Indaba", "minus");
       const checked = document.querySelector('input[name="scribeOperation"]:checked');
       return { setupFailed: false, ok, checkedValue: checked ? checked.value : "" };
     });

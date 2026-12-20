@@ -3,7 +3,7 @@
 <script defer="" src="vendor/qrcode.min.js"></script>
 <script defer="" src="vendor/ggwave.js"></script>
 <script defer="" src="data/unrated-map-template.js?v=4.3.38"></script>
-<script defer="" src="data/sex-tables.js?v=4.1.4"></script>
+<!-- sex-tables.js loads only for a Sexcapades session (01c pack loader) -->
 <script defer="" src="data/data-bootstrap.js?v=4.1.4"></script>
 <script defer="" src="data/pitch-pitcher-bank.js"></script>
 <script defer="" src="js/pitch-pitcher.js"></script>
@@ -17,10 +17,9 @@
 <div class="dialog-body">
 <p class="dialog-lead">This sends a picture of what you have in common — not your full profiles. The next person makes their own hypermap to see how they compare.</p>
 <div class="import-options">
-<button class="action-btn primary" id="overlapSharePerson" type="button">Compare with someone else</button>
+<button class="action-btn primary" id="overlapSharePerson" type="button" data-ui-tooltip="Downloads a PNG to text, message, or post.">Compare with someone else</button>
 <button class="action-btn" id="overlapShareCouple" type="button">Send to another couple</button>
 </div>
-<p class="dialog-note">Downloads a PNG you can text, message, or post anywhere.</p>
 <p class="dialog-note export-consent-reminder"><strong>Consent reminder:</strong> Permission to compare maps is not permission to publish or share another person’s map. Share comparisons only with their clear agreement.</p>
 </div>
 </dialog>
@@ -28,20 +27,22 @@
 <script defer="" src="js/skin-loader.js"></script>
 <script defer="" src="js/scene-sentinel.js"></script>
 <div aria-label="Switch view" class="view-nav-menu" hidden="" id="viewNavMenu" role="menu">
-<button class="view-nav-item" data-tooltip-name="Scan or Import" data-ui-tooltip="Import a profile from PNG, sync card, or test results." data-view-target="import" role="menuitem" type="button">Scan or Import</button>
-<button aria-checked="false" class="view-nav-item" data-tooltip-name="Hypermap" data-ui-tooltip="The visual hypermap — an interactive map for rating and visualizing your interests, branch by branch." data-view-target="map" role="menuitemradio" type="button">Hypermap</button>
-<button aria-checked="false" class="view-nav-item" data-tooltip-name="Hot List" data-ui-tooltip="Rate topic by topic: all 400+ topics sorted by popularity, with separate give and receive ratings." data-view-target="list" role="menuitemradio" type="button">Hot List</button>
-<button aria-checked="false" class="view-nav-item" id="setterViewNavItem" data-tooltip-name="Scene Setter" data-ui-tooltip="Build a binding negotiation checklist and practical play guide for 2 or more partners." data-view-target="setter" role="menuitemradio" type="button">Scene Setter</button>
-<button aria-checked="false" class="view-nav-item" data-tooltip-name="Scene Sentinel" data-ui-tooltip="For during and after a scene: signal your partner, keep check-ins on schedule, and have help one tap away. Everything here is stored only in this browser." data-view-target="safety" role="menuitemradio" type="button">Scene Sentinel</button>
-<button aria-checked="false" class="view-nav-item" data-tooltip-name="Scribe" data-ui-tooltip="Generate an immersive Literotica-style erotic story based on selected partner profiles." data-view-target="scribe" id="scribeViewNavItem" role="menuitemradio" type="button">Scribe</button>
+<button aria-checked="false" class="view-nav-item" id="scoutViewNavItem" data-tooltip-name="Stager" data-ui-tooltip="Stager: start or join a room here — create the room and show its QR, preregister the expected group, manage profiles, and evaluate compatible profiles across six encounter roles in your authorized Veil scope. Manual selection is always possible." data-view-target="scout" role="menuitemradio" type="button"><span class="view-nav-text"><strong>Stager</strong><small>Start or join a room · casting &amp; profiles</small></span></button>
+<div class="view-nav-group" role="presentation">Map &amp; Rate</div>
+<button aria-checked="false" class="view-nav-item" data-tooltip-name="Hot List" data-ui-tooltip="Rate topic by topic: all 400+ topics sorted by popularity, with separate give and receive ratings." data-view-target="list" role="menuitemradio" type="button"><span class="view-nav-text"><strong>Hot List</strong><small>Rate topic by topic</small></span></button>
+<button class="view-nav-item" data-tooltip-name="Paste back" data-ui-tooltip="Paste back a receipt from any encounter — Setter, Scribe, Sentinel, Interview Me, cartography, or map talk. It lands On Deck for your confirmation; nothing is recorded until you confirm there." id="sxUniversalPastebackItem" role="menuitem" type="button"><span class="view-nav-text"><strong>Paste back</strong><small>Paste a receipt → On Deck</small></span></button>
+<button aria-checked="false" class="view-nav-item" data-tooltip-name="Hypermap" data-ui-tooltip="The visual hypermap — an interactive map for rating and visualizing your interests, branch by branch." data-view-target="map" role="menuitemradio" type="button"><span class="view-nav-text"><strong>Hypermap</strong><small>The visual map, branch by branch</small></span></button>
+<div class="view-nav-group" role="presentation">Compare &amp; Plan</div>
+<button aria-checked="false" class="view-nav-item" id="setterViewNavItem" data-tooltip-name="Setter" data-ui-tooltip="Build a binding negotiation checklist and practical scene guide for 1 or more partners." data-view-target="setter" role="menuitemradio" type="button"><span class="view-nav-text"><strong>Setter</strong><small>Agreements & scene guides</small></span></button>
+<button aria-checked="false" class="view-nav-item" data-tooltip-name="Scribe" data-ui-tooltip="Generate an immersive Literotica-style erotic story based on selected partner profiles." data-view-target="scribe" id="scribeViewNavItem" role="menuitemradio" type="button"><span class="view-nav-text"><strong>Scribe</strong><small>Stories from your profiles</small></span></button>
+<button aria-checked="false" class="view-nav-item" data-tooltip-name="Sentinel" data-ui-tooltip="The live view: timed plan and clock, response form, room, signals and check-ins. Everything here is stored only in this browser." data-view-target="safety" role="menuitemradio" type="button"><span class="view-nav-text"><strong>Sentinel</strong><small>Plan, room, signals & check-ins</small></span></button>
 </div>
 <!-- SKIN MENU: single-click on the brand title opens this menu to choose a skin; items are populated from skin-catalog.js via window.__SX_RENDER_SKIN_MENU. -->
 <div aria-label="Choose a skin" class="view-nav-menu skin-menu" hidden="" id="skinMenu" role="menu"></div>
 <div aria-live="polite" class="skin-note" hidden="" id="skinNote" role="status"></div>
-<div aria-label="Documentation and guides" class="view-nav-menu docs-dropdown-menu" hidden="" id="appDocsMenu" role="menu">
+<div aria-label="Documentation" class="view-nav-menu docs-dropdown-menu" hidden="" id="appDocsMenu" role="menu">
   <a class="view-nav-item" href="/hosted/how-it-works.html" role="menuitem"><span class="view-nav-text"><strong>How it works</strong><small>The 5-step loop from first rating to deep insight.</small></span></a>
   <a class="view-nav-item" href="/hosted/quickstart.html" role="menuitem"><span class="view-nav-text"><strong>Quick Start</strong><small>Rate 3 topics per category in under 20 minutes.</small></span></a>
-  <a class="view-nav-item" href="/hosted/guide.html" role="menuitem"><span class="view-nav-text"><strong>Guide</strong><small>Detailed manual for hypermap features and views.</small></span></a>
   <a class="view-nav-item" href="/hosted/compare.html" id="appCompareLinkItem" role="menuitem"><span class="view-nav-text"><strong>Compare</strong><small>Compare profiles, platforms, and compatibility.</small></span></a>
   <button class="view-nav-item docs-submenu-trigger" type="button" id="appDocsGlossaryTrigger" aria-haspopup="true" aria-expanded="false" aria-controls="appDocsGlossaryFlyout" role="menuitem">
     <span class="view-nav-text"><strong>Glossary</strong><small>Terms, metrics, and definitions.</small></span>
@@ -65,7 +66,7 @@
   <a class="view-nav-item" href="/hosted/glossary.html#net" role="menuitem">Net</a>
   <a class="view-nav-item" href="/hosted/glossary.html#group-profile" role="menuitem">Group profile</a>
   <a class="view-nav-item" href="/hosted/glossary.html#scribe" role="menuitem">Scribe</a>
-  <a class="view-nav-item" href="/hosted/glossary.html#scene-setter" role="menuitem">Scene Setter</a>
+  <a class="view-nav-item" href="/hosted/glossary.html#scene-setter" role="menuitem">Setter</a>
   <a class="view-nav-item" href="/hosted/glossary.html#scan-or-import" role="menuitem">Scan or Import</a>
   <a class="view-nav-item" href="/hosted/glossary.html#sync-card" role="menuitem">Sync Card</a>
   <a class="view-nav-item" href="/hosted/glossary.html#qr-sheet" role="menuitem">QR Sheet</a>
@@ -95,7 +96,8 @@
 </div>
 </div>
 </dialog>
-<script async="" src="js/sx-songbook.js"></script>
+<!-- Avatar music restored 2026-12-19: click YoBiche's avatar, the verse plays. -->
+<script defer="" src="js/sx-songbook.js"></script>
 <script defer="" src="js/avatar-music.js"></script>
 <dialog aria-label="Interactive Topic Rating Widget" class="hot-list-widget-dialog" id="hotListWidgetDialog">
 <div class="sx-titlebar">
@@ -104,23 +106,8 @@
 </div>
 <div class="hot-list-widget-body">
 <p class="hot-list-widget-desc" id="hotListWidgetDesc"></p>
-<div class="hot-list-widget-stage" id="hotListWidgetStage">
-<!-- Dynamic interactive widget will be rendered here -->
-<canvas height="240" id="hotListWidgetCanvas" width="240"></canvas>
-<div id="hotListCrossSliderHost" hidden=""></div>
-<div class="mark-triangle-slider-box hot-list-intensity-row" style="margin-top:8px;">
-<span class="mark-tri-slider-label" id="hotListWidgetAdvLabel">Intensity</span>
-<input aria-label="Advocacy intensity" class="mark-tri-intensity mark-thumb-disc" id="hotListWidgetIntensity" max="100" min="-100" step="1" style="width:160px;height:24px;writing-mode:horizontal-tb;" type="range" value="0"/>
-<output class="mark-tri-intensity-out" id="hotListWidgetIntensityOut">0</output>
-</div>
-<div class="mark-triangle-slider-box hot-list-rec-box" id="hotListWidgetRecBox" hidden="">
-<span class="mark-tri-slider-label">○ Rec</span>
-<input aria-label="Receptivity intensity" class="mark-tri-intensity mark-thumb-ring" id="hotListWidgetRecIntensity" max="100" min="-100" step="1" style="width:160px;height:24px;writing-mode:horizontal-tb;" type="range" value="0"/>
-<output class="mark-tri-intensity-out" id="hotListWidgetRecIntensityOut">—</output>
-</div>
-<div class="mark-triangle-readout" id="hotListWidgetReadout" style="display:none !important;" hidden=""></div>
-</div>
-</div>
+<div class="hot-list-widget-stage" id="hotListWidgetStage"></div>
+
 <div class="hot-list-widget-footer">
 <button class="mark-tri-clear-btn" id="hotListWidgetClear" style="margin-right:auto;" type="button">Clear</button>
 <button class="action-btn primary" id="doneHotListWidgetBtn" type="button">Done</button>

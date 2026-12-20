@@ -41,11 +41,14 @@
                 persistent: !0
             });
             try {
+                /* A2: share-link parsing lives in the importer pack;
+                   await it instead of assuming it is already here. */
+                await window.SX.sxLoadImporters();
                 sxMergeAsProfile(yx.parse("share-link", e[1]), {
                     source: "share-link"
                 });
             } catch (e) {
-                const sxMsg = yx.errorMessage(e, "That share link could not be opened.");
+                const sxMsg = (yx && yx.errorMessage ? yx.errorMessage(e, "That share link could not be opened.") : "That share link could not be opened.");
                 sxShowStatusToast(sxMsg + (/incomplete|not a readable/i.test(sxMsg) ? " Ask for the complete link, or use Export QR codes — the numbered QR sheet holds the complete profile." : ""), {
                     tone: "error",
                     persistent: !0
@@ -66,7 +69,8 @@
             }
             return new Uint8Array(n);
         }
-        async function sxEncodeShareToken(e, t = sxRatedNodeSet(e), n = !0, i = !1, a = !1) {
+        async function sxEncodeShareToken(e, t = sxRatedNodeSet(e), n = !0, i = !1, a = !1, includeActual = !1) {
+            await window.SX.sxLoadImporters();
             return async function(e) {
                 const t = (new TextEncoder).encode(e);
                 if ("function" != typeof CompressionStream) return "SCP2J:" + sxBase64UrlText(t);
@@ -82,15 +86,16 @@
                     }
                     return t;
                 }(new Uint8Array(await new Response(n).arrayBuffer()));
-            }(JSON.stringify(function(e, t = sxRatedNodeSet(e), n = !0, i = !1, a = !1) {
+            }(JSON.stringify(await sxEncryptProfilePayload(function(e, t = sxRatedNodeSet(e), n = !0, i = !1, a = !1, includeActual = !1) {
                 return yx.serialize("compact", {
                     person: e,
                     allowedIds: t,
                     includeProfileInfo: n,
                     blind: i,
-                    stripIdentity: a
+                    stripIdentity: a,
+                    includeActual: includeActual
                 });
-            }(e, t, n, i, a)));
+            }(e, t, n, i, a, includeActual))));
         }
         // ===== OVERSIZE UNIFIED FRAMEWORK (Rank 13, ruled 2026-10-30) =====
         // One common core for EVERY surface, plus per-surface
@@ -279,10 +284,67 @@
             }, o = {};
             (e.r || []).forEach(e => {
                 const t = r(e[0]);
-                t && (o[t] = {
-                    give: Number(e[1]),
-                    receive: Number(e[2])
+                if (!t) return;
+                const rec = {};
+                if (null != e[1] && Number.isFinite(Number(e[1]))) rec.give = Number(e[1]);
+                if (null != e[2] && Number.isFinite(Number(e[2]))) rec.receive = Number(e[2]);
+                if (Object.keys(rec).length) o[t] = rec;
+            });
+            // Compact v8 (2026-12-13): `x` carries every rating shape
+            // the old encoder silently dropped - bare numbers, line,
+            // flat poles, advocacy/receptivity, give/receive
+            // placements. Pole values ride in the topic's declared
+            // pole order from the same skin catalog the encoder read;
+            // a {g:{...}} record is the literal-key fallback. v7
+            // payloads have no `x` and decode exactly as before.
+            const sxCatalog = (window.SX && window.SX.SX_SKIN_TOPICS) || [];
+            const sxDeclaredPoles = id => {
+                const hit = sxCatalog.find(t => t.id === id);
+                if (hit && hit.poles && hit.poles.length) return hit.poles.map(pl => pl.key);
+                if ("function" == typeof sxWidgetConfig) {
+                    const w = sxWidgetConfig(id);
+                    const ks = (w && (w.poleKeys || w.keys)) || [];
+                    if (ks.length) return ks;
+                }
+                return [];
+            };
+            const sxDecObj = (id, enc) => {
+                if (!enc || "object" != typeof enc) return null;
+                if (enc.g && "object" == typeof enc.g) return Object.assign({}, enc.g);
+                const keys = sxDeclaredPoles(id), out = {};
+                (Array.isArray(enc[0]) ? enc[0] : []).forEach((v, i) => {
+                    if (null != v && keys[i] && Number.isFinite(Number(v))) out[keys[i]] = Number(v);
                 });
+                if (null != enc[1] && Number.isFinite(Number(enc[1]))) out.intensity = Number(enc[1]);
+                if (null != enc[2] && Number.isFinite(Number(enc[2]))) out.line = Number(enc[2]);
+                return Object.keys(out).length ? out : null;
+            };
+            (Array.isArray(e.x) ? e.x : []).forEach(row => {
+                if (!Array.isArray(row)) return;
+                const t = r(row[0]);
+                if (!t) return;
+                const code = row[1];
+                if (1 === code) {
+                    if (Number.isFinite(Number(row[2]))) o[t] = Number(row[2]);
+                    return;
+                }
+                const cur = o[t] && "object" == typeof o[t] ? o[t] : {};
+                if (2 === code) {
+                    if (Number.isFinite(Number(row[2]))) cur.line = Number(row[2]);
+                } else if (3 === code) {
+                    Object.assign(cur, sxDecObj(t, row[2]) || {});
+                } else if (4 === code) {
+                    const adv = sxDecObj(t, row[2]), rec = sxDecObj(t, row[3]), oth = sxDecObj(t, row[4]);
+                    if (adv) cur.advocacy = adv;
+                    if (rec) cur.receptivity = rec;
+                    if (oth) Object.assign(cur, oth);
+                } else if (5 === code) {
+                    const gv = sxDecObj(t, row[2]), rc = sxDecObj(t, row[3]), oth = sxDecObj(t, row[4]);
+                    if (gv) cur.give = gv;
+                    if (rc) cur.receive = rc;
+                    if (oth) Object.assign(cur, oth);
+                } else return;
+                if (Object.keys(cur).length) o[t] = cur;
             });
             const s = {};
             (e.m || []).forEach(e => {
@@ -299,19 +361,90 @@
                 const t = r(e);
                 t && (c[t] = !0);
             });
+            // Compact v9 (2026-12-13): `ac` carries actual-experience
+            // placements [index, anchorVersion, position] when the
+            // profile owner explicitly included them (D028 control).
+            // Absence stays absence - unknown is never synthesized.
+            // Import normalization (anchors, choices, zero meaning)
+            // happens in the actual layer's importLayer downstream.
+            const sxActual = {};
+            (Array.isArray(e.ac) ? e.ac : []).forEach(row => {
+                if (!Array.isArray(row)) return;
+                const t = r(row[0]);
+                if (!t || "string" != typeof row[1] || !row[1] || !row[2] || "object" != typeof row[2] || Array.isArray(row[2])) return;
+                const position = {};
+                Object.entries(row[2]).forEach(([k, v]) => {
+                    if (Number.isFinite(Number(v))) position[k] = Number(v);
+                });
+                if (Object.keys(position).length) sxActual[t] = { anchorVersion: row[1], position };
+            });
             const d = {}, dShared = {};
+            // Compact payloads are positional: topic indices and pole
+            // values mean whatever the catalog meant when the card was
+            // printed. The Nous architecture batch changed that catalog,
+            // so an unversioned (pre-batch) compact card carrying Nous
+            // topics cannot be decoded safely against the new catalog.
+            // Refuse it loudly rather than silently reinterpreting it;
+            // new cards carry tv (taxonomy version).
+            const sxTaxonomyVersion = "string" == typeof e.tv ? e.tv : "";
+            if (sxTaxonomyVersion < "2026-12-17.1" &&
+                (e.sk === "nouscapades" || Object.keys(o).some(id => /^xno\d+$/.test(id)))) {
+                throw new Error("This QR card was printed before the Nous map was rebuilt, so its Nous ratings cannot be read safely against the new map. Re-export the profile from the app instead; nothing was imported.");
+            }
+            // Geometry splits/merges (2026-12-16.1) likewise changed
+            // pole/topic indices on the affected maps.
+            if (sxTaxonomyVersion < "2026-12-16.1" &&
+                ["praxicapades", "simulcapades", "quantacapades", "chemcapades", "theoricapades", "sexcapades"].includes(e.sk)) {
+                throw new Error("This QR card was printed before those map topics were split and merged, so its ratings cannot be read safely against the new map. Re-export the profile from the app instead; nothing was imported.");
+            }
+            // Polis unified integration (2026-12-17) changed Polis
+            // topic indices and meanings (111 -> 117 topics).
+            if (sxTaxonomyVersion < "2026-12-17" && e.sk === "poliscapades") {
+                throw new Error("This QR card was printed before the Polis map was rebuilt, so its Polis ratings cannot be read safely against the new map. Re-export the profile from the app instead; nothing was imported.");
+            }
+            // Sex appropriateness Batch 1 (2026-12-17.2, 368 -> 377
+            // topics) and profile labels + gap topics (2026-12-17.3,
+            // 377 -> 378) changed Sex topic indices and meanings.
+            if (sxTaxonomyVersion < "2026-12-17.3" && e.sk === "sexcapades") {
+                throw new Error("This QR card was printed before the Sex map was rebuilt, so its Sex ratings cannot be read safely against the new map. Re-export the profile from the app instead; nothing was imported.");
+            }
+
+            if (sxTaxonomyVersion < "2026-12-20.1" &&
+                ["linguacapades", "techcapades", "oikoscapades", "vocapades", "fastcapades", "flexcapades", "philoscapades"].includes(e.sk)) {
+                throw new Error("This QR predates the map revisions. Import the original profile file to archive superseded answers.");
+            }
+            // Batch 4 (2026-12-20.2) changed Theorica/Experi/Matter/
+            // Quanta meanings and compact topic indices.
+            if (sxTaxonomyVersion < "2026-12-20.2" &&
+                ["theoricapades", "expericapades", "mattercapades", "quantacapades"].includes(e.sk)) {
+                throw new Error("This QR predates the map revisions. Import the original profile file to archive superseded answers.");
+            }
+            // Batch 3 changed meanings and compact topic indices.
+            if (sxTaxonomyVersion < "2026-12-19.1" &&
+                ["dancecapades","simulcapades","chemcapades","praxicapades"].includes(e.sk)) {
+                throw new Error("This card predates the map changes. Import the original profile file to preserve archived ratings.");
+            }
+
+            // Batch 5 appropriateness (2026-12-17.4) changed topic
+            // indices/meanings on six maps.
+            if (sxTaxonomyVersion < "2026-12-17.4" &&
+                ["metaindabacapades","sagecapades","discoursecapades","aesthcapades","biocapades","dharmacapades"].includes(e.sk)) {
+                throw new Error("This QR card was printed before those maps were rebuilt, so its ratings cannot be read safely against the new map. Re-export the profile from the app instead; nothing was imported.");
+            }
             return (e.t || []).forEach(e => {
                 const t = r(e[0]);
                 t && (d[t] = [ String(e[1] || "") ], dShared[t] = !0);
             }), {
-                app: "sexcapades",
+                app: "capades",
                 version: 17,
+                taxonomyVersion: sxTaxonomyVersion,
                 profileName: e.n || "QR profile",
                 blind: 1 === e.k,
                 gender: e.g || "",
                 pronouns: e.p || "",
                 sexuality: e.s || [],
                 roles: e.w || [],
+                selfDeclaredLabels: Array.isArray(e.sl) ? e.sl : [],
                 age: e.y || "",
                 location: e.l || "",
                 contact: e.c || {},
@@ -328,7 +461,24 @@
                 alreadyTried: c,
                 notes: d,
                 noteShared: dShared,
-                importedChildren: i
+                importedChildren: i,
+                // Cross-map identity (2026-12-16): pi/sk restore the
+                // profile ID, defaults, and home map so ingest can
+                // dedupe or create the empty same-ID profile on
+                // another map. A blind payload's pi is ignored —
+                // reveal never links to roster identity.
+                ...(1 !== e.k && Array.isArray(e.pi) && e.pi[0] ? {
+                    profileUuid: String(e.pi[0]),
+                    identity: {
+                        id: String(e.pi[0]),
+                        defaultName: String(e.pi[1] || e.n || "Profile"),
+                        defaultAbout: String(e.pi[2] || ""),
+                        gender: e.g || [],
+                        pronouns: e.p || ""
+                    }
+                } : {}),
+                ...(1 !== e.k && "string" == typeof e.sk && e.sk ? { skin: e.sk } : {}),
+                ...(Object.keys(sxActual).length ? { actualRatings: sxActual } : {})
             };
         }
         function sxTraceRoundRect(e, t, n, i, a, r) {
@@ -375,8 +525,11 @@
             }), e.restore();
         }
         function sxShareEnvelope(e, t, n = {}) {
+            // App-identifier migration (2026-12-07): share bundles now
+            // write "capades-share"; readers accept both "capades-share"
+            // and the legacy "sexcapades-share" so old bundles keep loading.
             return Object.assign({
-                app: "sexcapades-share",
+                app: "capades-share",
                 appUrl: lu,
                 version: 1,
                 kind: e,
@@ -505,6 +658,7 @@
                     e.restore();
                 }(h, e, g, m, i), await s(58, "Preparing clean map", "Keeping the visible-map image free of QR overlays…"), 
                 n && i && (dt[e] = d);
+                await window.SX.sxLoadImporters();
                 const f = yx.serialize("envelope", {
                     bundleKind: "profile",
                     profiles: [ sxSerializeExportPayload(e, u, i, "", a) ],
@@ -544,12 +698,14 @@
             // so filtering here unconditionally would DELETE private notes
             // on the next reload. `includePrivate` separates the two
             // uses: local saves pass true (all ratings, Veil-hidden topics,
-            // and all notes + noteShared flags, so nothing is lost); every
-            // share/export/QR/sync-card path passes false (Veiled topics
-            // stripped at egress per 2026-12-04 ruling; only explicitly
-            // shared notes with `sxIsNoteShared(e, k) === true` travel).
-            // A note is private by default (owner's ruling); only an
-            // explicit true includes a note on shared surfaces.
+            // and all notes + per-string noteShared state, so nothing is
+            // lost); every share/export/QR/sync-card path passes false
+            // (Veiled topics stripped at egress per 2026-12-04 ruling;
+            // only explicitly shared note STRINGS travel — privacy fix
+            // 2026-12-11, sharing is per string, so a private string on
+            // a topic with a shared string never rides along). A note
+            // string is private by default (owner's ruling); only an
+            // explicit share includes it on shared surfaces.
             const effAllowed = includePrivate ? t : ("function" == typeof sxVeilFilterAllowedIds ? sxVeilFilterAllowedIds(e, t) : t);
             const idk = k => Vw[k] || k, i = e => Object.fromEntries(Object.entries(e || {}).map(([k, v]) => [ idk(k), v ]).filter(([e]) => effAllowed.has(e))), a = Object.fromEntries(Object.entries(vt[e] || {}).map(([k, v]) => [ idk(k), v ]).filter(([e]) => effAllowed.has(e))), r = function(e, t = null) {
                 const n = {}, i = Ze[e] || {};
@@ -562,32 +718,75 @@
                         s && "manual" !== s && ((n[k] || (n[k] = {}))[t] = s);
                     });
                 }), n;
-            }(e, effAllowed), o = i(Qe[e]), s = i(Je[e]), l = i(et[e]), c = i(tt[e]), d = i(at[e]), u = [], p = [], h = [], g = [], m = [], f = [];
-            // Gap 2: the shared flags for the notes in `c` (keyed by
-            // canonical topic id, matching `c`). `sharedNotes` is the
-            // share-safe subset; a local save keeps all of `c`.
-            const sharedFlags = {};
-            Object.keys(c).forEach(k => { sharedFlags[k] = sxIsNoteShared(e, k); });
-            const sharedNotes = Object.fromEntries(Object.entries(c).filter(([k]) => sharedFlags[k] === true));
+            }(e, effAllowed), o = i(Qe[e]), s = i(Je[e]), l = i(et[e]), d = i(at[e]), u = [], p = [], h = [], g = [], m = [], f = [];
+            // Notes, merged by canonical topic id (a slug-spelled key
+            // and its canonical key are the same topic; neither may
+            // overwrite the other). `c` is every string (local save);
+            // `sharedNotes` is only the explicitly shared strings
+            // (share/export); `sharedFlags` is the per-topic export
+            // spelling — true (all shared), false (none), or the
+            // shared-string array (mixed).
+            const c = {}, sharedNotes = {}, sharedFlags = {};
+            Object.keys(tt[e] || {}).forEach(storedKey => {
+                const k = idk(storedKey);
+                if (!effAllowed.has(k)) return;
+                const strings = sxNoteStrings(e, storedKey);
+                if (!strings.length) return;
+                c[k] = [ ...new Set([ ...(c[k] || []), ...strings ]) ];
+                const shared = sxSharedNoteStrings(e, storedKey);
+                if (shared.length) sharedNotes[k] = [ ...new Set([ ...(sharedNotes[k] || []), ...shared ]) ];
+            });
+            Object.keys(c).forEach(k => {
+                const shared = sharedNotes[k] || [];
+                sharedFlags[k] = !shared.length ? false : shared.length === c[k].length ? true : shared.slice();
+            });
             const out = (effAllowed.forEach(t => {
                 if (!(sxNodeRegistry[t] || sxNodeById(t) || (at[e] || {})[t])) return;
                 const n = sxDecodeTopicStance(t, e), i = o[t];
                 "favorite" === i && h.push(t), "limit" === i && g.push(t), s[t] && m.push(t), l[t] && f.push(t), 
                 (typeof sxAverageKnownPoles === "function" ? sxAverageKnownPoles(t, e) : null) !== null ? (sxAverageKnownPoles(t, e) > 35 ? u.push(t) : sxAverageKnownPoles(t, e) >= 0 && p.push(t)) : (n.giveKnown && n.give > 35 || n.receiveKnown && n.receive > 35 ? u.push(t) : (n.giveKnown && n.give >= 0 || n.receiveKnown && n.receive >= 0) && p.push(t));
             }), {
-                app: "sexcapades",
+                app: "capades",
                 version: 17,
                 profileName: n || wt[e] || "Profile",
                 profileUuid: profileUuids[e] || (profileUuids[e] = makeProfileUuid()),
+                /* Cross-map identity (2026-12-16, Jason): identity.id is
+                   the profileUuid — the same person on every map, no
+                   account. defaultName/defaultAbout are the defaults
+                   that prepopulate another map's display name/about;
+                   profileName/aboutMe above/below remain THIS map's
+                   editable overrides. Gender/pronouns are identity
+                   language and carry as defaults. A display-name
+                   override passed by a masking caller also masks the
+                   default name, so a masked export never leaks it. */
+                identity: (function () {
+                    const ident = "function" == typeof sxProfileIdentity ? sxProfileIdentity(e) : null;
+                    const outIdent = ident || {
+                        id: profileUuids[e],
+                        defaultName: wt[e] || "Profile",
+                        defaultAbout: String(nt[e] || ""),
+                        gender: sxNormalizeGenders(rt[e]),
+                        pronouns: String(pz[e] || "")
+                    };
+                    if (n && n !== wt[e]) outIdent.defaultName = n;
+                    return outIdent;
+                })(),
                 sampleProfile: Boolean(sampleProfileFlags[e]),
                 /* Skin tag (2026-11-17, 2026-11-21): always include the skin
                    name on exported profiles so re-imports and cross-skin
                    import checks know which map this profile is for. */
-                skin: profileSkins[e] || (typeof window !== "undefined" && window.__SX_ACTIVE_SKIN) || "sexcapades",
+                skin: profileSkins[e] || (typeof window !== "undefined" && window.SX.SX_ACTIVE_SKIN) || "sexcapades",
                 gender: sxNormalizeGenders(rt[e]),
                 pronouns: String(pz[e] || ""),
                 sexuality: sxNormalizeOrientations(ot[e]),
-                roles: sxNormalizeRoles(st[e]),
+                roles: "sexcapades" === String(profileSkins[e] || (typeof window !== "undefined" && window.SX.SX_ACTIVE_SKIN) || "sexcapades").toLowerCase() ? sxNormalizeRoles(st[e]) : [],
+                // Self-declared "I call myself" labels (2026-12-17):
+                // unrated, never scored; Sex profiles only, so they
+                // never leak unlabelled into vanilla exports.
+                ...((() => { const skin = String(profileSkins[e] || (typeof window !== "undefined" && window.SX.SX_ACTIVE_SKIN) || "sexcapades").toLowerCase(); const labels = "function" == typeof sxNormalizeSelfLabels ? sxNormalizeSelfLabels(sxSelfLabels[e]).filter(v => "sexcapades" === skin ? !v.startsWith("map-archetype:") : v.startsWith(`map-archetype:${skin}:`)) : []; return labels.length ? { selfDeclaredLabels: labels } : null; })() ? {
+                    selfDeclaredLabels: (() => { const skin = String(profileSkins[e] || (typeof window !== "undefined" && window.SX.SX_ACTIVE_SKIN) || "sexcapades").toLowerCase(); return sxNormalizeSelfLabels(sxSelfLabels[e]).filter(v => "sexcapades" === skin ? !v.startsWith("map-archetype:") : v.startsWith(`map-archetype:${skin}:`)); })(),
+                    selfDeclaredLabelsNote: "Self-declared labels (I call myself) — unrated, never used in scoring or matching."
+                } : {}),
                 age: sxNormalizeAgeText(lt[e]),
                 location: sxNormalizeLocationText(ct[e]),
                 photos: sxClonePhotoRecords(dt[e]),
@@ -640,6 +839,18 @@
                 const label = topicLabelById[k];
                 "string" == typeof label && label && (names[k] = label);
             }), out.taxonomyVersion = TAXONOMY_VERSION, out.topicNames = names;
+            // LLM-proposed local topics (Tiers 1+2, 2026-12-17):
+            // promoted topics travel explicitly labelled yours/local;
+            // import is opt-in per topic, never silent.
+            try {
+                if (window.SX && typeof window.SX.sxLocalTopicsForExport === "function") {
+                    const locals = window.SX.sxLocalTopicsForExport(contained);
+                    if (locals.length) {
+                        out.localTopics = locals;
+                        locals.forEach(t => { names[t.id] = t.name; });
+                    }
+                }
+            } catch (e) { /* local topics stay on this device */ }
             // Pair identity, INTERIM (split-center stage, 2026-10-27):
             // a pair profile's kind and operation ride in the profile
             // payload, so an exported or device-remembered pair still
@@ -654,11 +865,28 @@
             // source snapshots this payload does not carry).
             const sxPairRec = ft[e];
             sxPairRec && "group" === sxPairRec.kind && (out.pairKind = "group", out.pairOp = sxNormalizePairOp(sxPairRec.pairOp));
+            // Conversation history (2026-12-13 ruling): local save /
+            // private Backup (includePrivate) carries per-person
+            // history with all other profile data; every share /
+            // sync path strips the entries even under opt-in and
+            // carries only the partner-blind fatigue summary,
+            // Veil-filtered. Parked dropped-key records naming
+            // history are stripped on every egress so preserved-
+            // unknown can never become a re-export back door.
+            if (Array.isArray(out.droppedKeys)) out.droppedKeys = out.droppedKeys.filter(rec => !rec || (rec.section !== "conversationHistory" && rec.section !== "conversationFatigue" && rec.key !== "conversationHistory" && rec.key !== "conversationFatigue"));
+            if ("function" == typeof sxHistoryAttach) sxHistoryAttach(out, e, { mode: includePrivate ? "local-backup" : "share", allowedIds: effAllowed });
             return out;
         }
         function sxShareProfileSubset(e, t, n = !1, i = "", a = !1) {
             const r = sxSerializeProfileOut(e, t, n ? i || wt[e] || "Profile" : "Shared profile");
-            if (a && (r.blind = !0), n) return r;
+            // Blind/reveal shares carry no fatigue summary either:
+            // topic coverage is inference-sensitive and reveal is
+            // fail-closed. History entries never ride any share.
+            // Blind/reveal also carries no roster identity: the
+            // profile ID would link the reveal to the person's
+            // cross-map identity, and reveal is fail-closed.
+            if (a) { r.blind = !0; delete r.conversationFatigue; delete r.conversationHistory; delete r.identity; delete r.profileUuid; }
+            if (n) return r;
             // E4a: the share subset is self-describing too, with
             // topicNames restricted to the topics this subset carries.
             const names = {};
@@ -671,7 +899,7 @@
                 app: r.app,
                 version: r.version,
                 taxonomyVersion: r.taxonomyVersion,
-                skin: r.skin || profileSkins[e] || (typeof window !== "undefined" && window.__SX_ACTIVE_SKIN) || "sexcapades",
+                skin: r.skin || profileSkins[e] || (typeof window !== "undefined" && window.SX.SX_ACTIVE_SKIN) || "sexcapades",
                 topicNames: names,
                 profileName: "Shared profile",
                 ...a ? {
@@ -710,15 +938,44 @@
             }(h, d, f, 36, y, y, 1.2), h.restore(), h.strokeStyle = "#59645d", h.lineWidth = 5, 
             h.strokeRect(f, 36, y, y), h.textBaseline = "top", h.fillStyle = "#d7bd55", h.font = `700 25px ${l}`, 
             h.fillText("SYNC CARD · FRONT", 72, 58), h.fillStyle = g, h.font = `700 56px ${l}`, 
-            sxDrawWrappedLines(h, o, 72, 98, 760, 62, 2), await c(28, "Building card front", "Creating the scan-to-import code…");
-            const b = "https://" + (window.__SX_SKIN_PREFIX || "sex") + ".capades.io/#app/scan", v = await sxRenderSingleQr(b, 720);
+            sxDrawWrappedLines(h, o, 72, 98, 760, 62, 2), await c(28, "Building card front", "Creating the Discord QR key…");
+            // Sync card = Discord QR key (2026-12-19): the front code is
+            // a permanent, revocable QR key — scanning loads the current
+            // profile from Discord (Steward), images included, instead
+            // of carrying the whole profile in numbered codes. Sex-map
+            // and blind/reveal cards keep the app-scan code (vanilla
+            // law; reveal carries no identity). If Steward is
+            // unreachable the key still mints and its push retries.
+            let sxDiscordKey = null;
+            const sxCardSkin = String(window.SX.SX_ACTIVE_SKIN || "").toLowerCase();
+            if (i && !a && !/^sex/.test(sxCardSkin)) {
+                try {
+                    if (!window.SX.sxMintQrKey && window.__sxLoadFeatures) await window.__sxLoadFeatures();
+                    if (!window.SX.sxMintQrKey && window.SX.sxLoadImporters) await window.SX.sxLoadImporters();
+                    if (window.SX.sxShareToDiscord && window.SX.sxMintQrKey) {
+                        await window.SX.sxShareToDiscord(e, {});
+                        sxDiscordKey = await window.SX.sxMintQrKey(e, { mode: "permanent", label: "Sync card" });
+                    }
+                } catch (err) { sxDiscordKey = null; }
+            }
+            const b = sxDiscordKey
+                ? "https://capades.io/profile-offer/#" + sxDiscordKey.token
+                : "https://" + (window.SX.SX_SKIN_PREFIX || "sex") + ".capades.io/#app/scan";
+            const v = await sxRenderSingleQr(b, 720);
             h.fillStyle = "#fff", h.fillRect(76, 236, 748, 748), h.imageSmoothingEnabled = !1, 
             h.drawImage(v, 100, 260, 700, 700), h.imageSmoothingEnabled = !0, h.textAlign = "center", 
-            h.fillStyle = g, h.font = `700 32px ${l}`, h.fillText("Scan to import this card", 450, 996), 
-            h.font = `600 24px ${l}`, h.fillStyle = m, h.fillText(b, 450, 1054);
+            h.fillStyle = g, h.font = `700 32px ${l}`, h.fillText(sxDiscordKey ? "Scan to load via Steward" : "Scan to import this card", 450, 996), 
+            h.font = `600 24px ${l}`, h.fillStyle = m, h.fillText(sxDiscordKey ? "capades.io/profile-offer · permanent QR key" : b, 450, 1054);
+            await window.SX.sxLoadImporters();
+            const sxCardProfile = sxSerializeCardPayload(e, u, o, i, a);
+            // Actuals ride the card only under the explicit D028
+            // control (owner-authorized for QR 2026-12-13): the same
+            // inclusion covers the front image's embedded payload and
+            // the back QR codes, Veil-scoped either way.
+            if (!a && n.includeActual === true) sxActualAttach(sxCardProfile, e, {mode:"qr", includeActual:true, allowedIds:u, passesVeil:id=>sxTopicPassesVeil(id,e)});
             const w = yx.serialize("envelope", {
                 bundleKind: "profile",
-                profiles: [ sxSerializeCardPayload(e, u, o, i, a) ]
+                profiles: [ sxCardProfile ]
             }), k = i && sxCountFilledContacts(ut[e]) ? sxBuildProfileVcardText(e) : "";
             await c(40, "Encoding card front", "Preparing the front image…");
             const x = await sxEmbedProfilePng(p, w, k);
@@ -729,8 +986,8 @@
                 payload: w,
                 vcard: k
             };
-            await c(52, "Checking card size", "Seeing whether this profile fits a Sync card…");
-            const sxCardEncoded = await sxEncodeShareToken(e, u, i, a, !0), sxCardFit = function(e) {
+            await c(52, "Checking card size", sxDiscordKey ? "Discord QR key minted — no numbered codes needed…" : "Seeing whether this profile fits a Sync card…");
+            const sxCardEncoded = sxDiscordKey ? "" : await sxEncodeShareToken(e, u, i, a, !0, !a && n.includeActual === true), sxCardFit = sxDiscordKey ? { parts: [], size: 600, columns: 1 } : function(e) {
                 const t = chunkPayload(e, {
                     chunkCount: 2
                 });
@@ -781,7 +1038,7 @@
             const E = await sxRenderSingleQr(su, 720);
             $.fillStyle = "#fff", $.fillRect(60, 100, 444, 444), $.imageSmoothingEnabled = !1, 
             $.drawImage(E, 72, 112, 420, 420), $.imageSmoothingEnabled = !0, $.fillStyle = g, 
-            $.font = `700 27px ${l}`, $.fillText("Syncing Sexcapades Guide", 72, 560), $.font = `500 19px ${l}`, 
+            $.font = `700 27px ${l}`, $.fillText("Capades Companion", 72, 560), $.font = `500 19px ${l}`, 
             $.fillStyle = m, $.fillText(su, 72, 602);
             const A = sxListContactLinks(r);
             $.fillStyle = g, $.font = `700 30px ${l}`, $.fillText("Contact", 550, 112), $.font = `600 23px ${l}`;
@@ -790,19 +1047,23 @@
                 C = sxDrawWrappedLines($, `${e.label}: ${e.user}`, 550, C, 578, 31, 2) + 9;
             }) : ($.fillStyle = m, $.font = `500 22px ${l}`, $.fillText("No contact details included.", 550, C));
             const M = sxCardFit, I = M.parts, P = [];
-            for (let e = 0; e < I.length; e++) await c(58 + Math.round(22 * (e + 1) / I.length), "Building profile codes", `Creating profile code ${e + 1} of ${I.length}…`), 
-            P.push(await sxRenderSingleQr(I[e], 900, {
-                version: M.maxVersion,
-                errorCorrectionLevel: M.errorCorrectionLevel
-            })), await new Promise(e => t.setTimeout(e, 0));
-            const L = P.length, T = M.columns, F = Math.ceil(L / T), N = M.size, _ = 2 === L ? 0 : 48, D = N + 58, R = Math.max(650, Math.min(780, C + 34)), O = R + 56;
-            $.fillStyle = g, $.textAlign = "left", $.font = `700 32px ${l}`, $.fillText("Profile data", 72, R), 
-            $.fillStyle = m, $.font = `500 20px ${l}`, $.fillText(`Scan all ${L} numbered codes in any order.`, 280, R + 8), 
+            if (sxDiscordKey) {
+                P.push(await sxRenderSingleQr(b, 900));
+            } else {
+                for (let e = 0; e < I.length; e++) await c(58 + Math.round(22 * (e + 1) / I.length), "Building profile codes", `Creating profile code ${e + 1} of ${I.length}…`), 
+                P.push(await sxRenderSingleQr(I[e], 900, {
+                    version: M.maxVersion,
+                    errorCorrectionLevel: M.errorCorrectionLevel
+                })), await new Promise(e => t.setTimeout(e, 0));
+            }
+            const L = P.length, T = M.columns, F = Math.ceil(L / T), N = sxDiscordKey ? 760 : M.size, _ = 2 === L ? 0 : 48, D = N + 58, R = Math.max(650, Math.min(780, C + 34)), O = R + 56;
+            $.fillStyle = g, $.textAlign = "left", $.font = `700 32px ${l}`, $.fillText(sxDiscordKey ? "Load via Steward" : "Profile data", 72, R), 
+            $.fillStyle = m, $.font = `500 20px ${l}`, $.fillText(sxDiscordKey ? "One permanent QR key — current profile, images included." : `Scan all ${L} numbered codes in any order.`, sxDiscordKey ? 430 : 280, R + 8), 
             P.forEach((e, t) => {
                 const n = Math.floor(t / T), i = t % T, a = Math.min(T, L - n * T), r = a * N + (a - 1) * _, o = (S.width - r) / 2 + i * (N + _), s = O + n * D;
                 $.fillStyle = "#fff", $.fillRect(o, s, N, N), $.imageSmoothingEnabled = !1, $.drawImage(e, o, s, N, N), 
                 $.imageSmoothingEnabled = !0, $.textAlign = "center", $.fillStyle = g, $.font = `700 23px ${l}`, 
-                $.fillText(`Profile data · ${t + 1} of ${L}`, o + N / 2, s + N + 17);
+                $.fillText(sxDiscordKey ? "Discord QR key · permanent, revocable" : `Profile data · ${t + 1} of ${L}`, o + N / 2, s + N + 17);
             });
             const B = Math.max(O + F * D + 20, R + 120);
             if (B <= 1980) {
@@ -877,8 +1138,8 @@
                    The skin short name is the catalog prefix (quest/sex/
                    polis, …), capitalized — NOT sxSkinDownloadPrefix(),
                    which returns the full "Questcapades". */
-                var id = String((typeof window !== "undefined" && window.__SX_ACTIVE_SKIN) || "sexcapades");
-                var prefix = (typeof window !== "undefined" && window.__SX_SKIN_SUBDOMAIN && window.__SX_SKIN_SUBDOMAIN[id]) || "";
+                var id = String((typeof window !== "undefined" && window.SX.SX_ACTIVE_SKIN) || "sexcapades");
+                var prefix = (typeof window !== "undefined" && window.SX.SX_SKIN_SUBDOMAIN && window.SX.SX_SKIN_SUBDOMAIN[id]) || "";
                 if (!prefix) prefix = id.replace(/capades$/, "") || "sex";
                 return prefix.charAt(0).toUpperCase() + prefix.slice(1);
             })();

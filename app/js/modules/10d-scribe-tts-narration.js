@@ -1,10 +1,10 @@
 // --------------------------------------------------------------------------
 // Scribe Story Narration (Gemini TTS Streaming Audio + SpeechSynthesis fallback)
-// Exposes window.__sxScribeNarrate for live/post narration coordination with
+// Exposes window.SX.sxScribeNarrate for live/post narration coordination with
 // 02a-scribe-story-gen.js and diagnostic verification.
 // --------------------------------------------------------------------------
-__sxInit(function initScribeTtsNarration() {
-  var core = window.__sxAiByokCore;
+window.SX.sxInit(function initScribeTtsNarration() {
+  var core = window.SX.sxAiByokCore;
   var keyInput = document.getElementById("scribeGeminiKey");
   var storyText = document.getElementById("scribeStoryText");
   var narrateEngine = document.getElementById("scribeNarrateEngine");
@@ -46,7 +46,7 @@ __sxInit(function initScribeTtsNarration() {
             });
           }
         }
-      } catch (_) { __sxErrLog("02b-scribe-tts-narration:49", _); }
+      } catch (_) { window.SX.sxErrLog("02b-scribe-tts-narration:49", _); }
     }
     models.sort(function(a, b) {
       var order = {
@@ -60,7 +60,7 @@ __sxInit(function initScribeTtsNarration() {
       return oa - ob;
     });
     var savedChoice = "";
-    try { savedChoice = localStorage.getItem("sx_scribe_narrate_model") || ""; } catch (_) { __sxErrLog("02b-scribe-tts-narration:63", _); }
+    try { savedChoice = SexcapadesRuntime.Storage.local.get("sx_scribe_narrate_model") || ""; } catch (_) { window.SX.sxErrLog("02b-scribe-tts-narration:63", _); }
     select.innerHTML = "";
     models.forEach(function(m) {
       var opt = document.createElement("option");
@@ -88,28 +88,33 @@ __sxInit(function initScribeTtsNarration() {
     return Math.max(0.5, Math.min(2.5, sp));
   }
 
-  function applyAudioPlayerSpeed() {
+  // The audio element preserves pitch by design (preservesPitch),
+  // so a per-participant factor here changes SPEED only — the pitch
+  // character on the Gemini path comes from the distinct voice name
+  // each participant already gets. The factor defaults to 1 (the
+  // global speed alone) for single-voice paths.
+  function applyAudioPlayerSpeed(rateFactor) {
     if (!audioPlayer) return;
-    var sp = getNarrateSpeed();
+    var sp = getNarrateSpeed() * (rateFactor || 1);
     try {
       audioPlayer.preservesPitch = true;
       audioPlayer.mozPreservesPitch = true;
       audioPlayer.webkitPreservesPitch = true;
       audioPlayer.defaultPlaybackRate = sp;
       audioPlayer.playbackRate = sp;
-    } catch (_) { __sxErrLog("10d-narration:audio-speed", _); }
+    } catch (_) { window.SX.sxErrLog("10d-narration:audio-speed", _); }
   }
 
   if (narrateSpeedSelect) {
     try {
-      var savedSpeed = localStorage.getItem("sx_scribe_narrate_speed");
+      var savedSpeed = SexcapadesRuntime.Storage.local.get("sx_scribe_narrate_speed");
       if (savedSpeed && narrateSpeedSelect.querySelector('option[value="' + savedSpeed + '"]')) {
         narrateSpeedSelect.value = savedSpeed;
       }
-    } catch (_) { __sxErrLog("02b-scribe-tts-narration:97", _); }
+    } catch (_) { window.SX.sxErrLog("02b-scribe-tts-narration:97", _); }
     narrateSpeedSelect.addEventListener("change", function() {
       var sp = getNarrateSpeed();
-      try { localStorage.setItem("sx_scribe_narrate_speed", String(sp)); } catch (_) { __sxErrLog("02b-scribe-tts-narration:100", _); }
+      try { SexcapadesRuntime.Storage.local.set("sx_scribe_narrate_speed", String(sp)); } catch (_) { window.SX.sxErrLog("02b-scribe-tts-narration:100", _); }
       sxBrokerSyncOut();
       if (audioPlayer && !audioPlayer.hidden) {
         applyAudioPlayerSpeed();
@@ -128,15 +133,15 @@ __sxInit(function initScribeTtsNarration() {
   // deterministic instead of heuristic. When off, nothing changes.
   var labelledOutputToggle = document.getElementById("scribeLabelledOutput");
   function sxLabelledOutputOn() {
-    try { return "1" === localStorage.getItem("sx_scribe_labelled_output"); } catch (_) { __sxErrLog("10d-narration-labelled:read", _); }
+    try { return "1" === SexcapadesRuntime.Storage.local.get("sx_scribe_labelled_output"); } catch (_) { window.SX.sxErrLog("10d-narration-labelled:read", _); }
     return false;
   }
   if (labelledOutputToggle) {
-    try { labelledOutputToggle.checked = sxLabelledOutputOn(); } catch (_) { __sxErrLog("10d-narration-labelled:init", _); }
+    try { labelledOutputToggle.checked = sxLabelledOutputOn(); } catch (_) { window.SX.sxErrLog("10d-narration-labelled:init", _); }
     labelledOutputToggle.addEventListener("change", function() {
-      try { localStorage.setItem("sx_scribe_labelled_output", labelledOutputToggle.checked ? "1" : "0"); } catch (_) { __sxErrLog("10d-narration-labelled:save", _); }
-      if (typeof window.__sxSyncScribePresentation === "function") {
-        window.__sxSyncScribePresentation(true);
+      try { SexcapadesRuntime.Storage.local.set("sx_scribe_labelled_output", labelledOutputToggle.checked ? "1" : "0"); } catch (_) { window.SX.sxErrLog("10d-narration-labelled:save", _); }
+      if (typeof window.SX.sxSyncScribePresentation === "function") {
+        window.SX.sxSyncScribePresentation(true);
       } else {
         var status = document.getElementById("sceneDownloadStatus");
         if (status) status.textContent = "Presentation changed. Regenerate the prompt to apply it to new writing.";
@@ -158,7 +163,8 @@ __sxInit(function initScribeTtsNarration() {
   var narrateStreamDone = true;
   var narrateActiveSources = 0;
   var narrateScheduledNodes = [];
-  var narratePcmQueue = []; // { samples: Float32Array, sampleRate: number, gapBefore: number, flushAfter: boolean }
+  var narratePcmQueue = []; // { samples: Float32Array, sampleRate: number, gapBefore: number, flushAfter: boolean, rateFactor: number }
+  var narrateLastRateFactor = 1; // diagnostic: the rate factor the pump last applied to a slice
   var narratePcmOffset = 0;
   var narratePendingSpeakerGap = 0;
   var narratePumpTimer = null;
@@ -401,12 +407,12 @@ __sxInit(function initScribeTtsNarration() {
       window.dispatchEvent(new CustomEvent("sx-scribe-narration-state", {
         detail: { active: narrateActive, paused: narratePaused, mode: narratePlaybackMode }
       }));
-    } catch (_) {}
+    } catch (_) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("10d-scribe-tts-narration.js:410", _); }
   }
 
   async function waitIfPaused(token) {
     while (narratePaused && token === narrateGenToken) {
-      await new Promise(function(r) { setTimeout(r, 100); });
+      await new Promise(function(r) { /* raw timer: must survive bfcache/pagehide — sleep loop: narration pause wait */ setTimeout(r, 100); });
     }
   }
 
@@ -422,13 +428,13 @@ __sxInit(function initScribeTtsNarration() {
 
     if (narratePaused) {
       if (narrateAudioCtx && narrateAudioCtx.state !== "closed") {
-        try { narrateAudioCtx.suspend(); } catch (_) { __sxErrLog("10d-narration:suspend", _); }
+        try { narrateAudioCtx.suspend(); } catch (_) { window.SX.sxErrLog("10d-narration:suspend", _); }
       }
       if (audioPlayer && !audioPlayer.paused) {
-        try { audioPlayer.pause(); } catch (_) { __sxErrLog("10d-narration:audio-pause", _); }
+        try { audioPlayer.pause(); } catch (_) { window.SX.sxErrLog("10d-narration:audio-pause", _); }
       }
       if (window.speechSynthesis && (narratePlaybackMode === "browser" || window.speechSynthesis.speaking)) {
-        try { window.speechSynthesis.pause(); } catch (_) { __sxErrLog("10d-narration:synth-pause", _); }
+        try { window.speechSynthesis.pause(); } catch (_) { window.SX.sxErrLog("10d-narration:synth-pause", _); }
       }
       if (narrateStatus) {
         narrateStatus.textContent = "Paused";
@@ -436,7 +442,7 @@ __sxInit(function initScribeTtsNarration() {
       }
     } else {
       if (narratePlaybackMode === "browser" && window.speechSynthesis) {
-        try { window.speechSynthesis.resume(); } catch (_) { __sxErrLog("10d-narration:synth-resume", _); }
+        try { window.speechSynthesis.resume(); } catch (_) { window.SX.sxErrLog("10d-narration:synth-resume", _); }
         if (narrateStatus) {
           narrateStatus.textContent = "Speaking…";
           narrateStatus.style.color = "#4ade80";
@@ -447,15 +453,15 @@ __sxInit(function initScribeTtsNarration() {
         if (audioPlayer.src && !audioPlayer.ended) {
           try {
             var playRes = audioPlayer.play();
-            if (playRes && typeof playRes.catch === "function") playRes.catch(function() {});
-          } catch (_) { __sxErrLog("10d-narration:audio-resume", _); }
+            if (playRes && typeof playRes.catch === "function") playRes.catch(function (e) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("10d-scribe-tts-narration.js:456", e); });
+          } catch (_) { window.SX.sxErrLog("10d-narration:audio-resume", _); }
         }
         if (narrateStatus) {
           narrateStatus.textContent = "Playing Gemini voice…";
           narrateStatus.style.color = "#4ade80";
         }
       } else if (narratePlaybackMode === "webaudio" && narrateAudioCtx && narrateAudioCtx.state !== "closed") {
-        try { narrateAudioCtx.resume(); } catch (_) { __sxErrLog("10d-narration:resume", _); }
+        try { narrateAudioCtx.resume(); } catch (_) { window.SX.sxErrLog("10d-narration:resume", _); }
         narrateStartPump();
         narratePumpAudio();
         if (narrateStatus) {
@@ -464,7 +470,7 @@ __sxInit(function initScribeTtsNarration() {
         }
       } else {
         if (narrateAudioCtx && narrateAudioCtx.state === "suspended") {
-          try { narrateAudioCtx.resume(); } catch (_) {}
+          try { narrateAudioCtx.resume(); } catch (_) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("10d-scribe-tts-narration.js:473", _); }
         }
         if (narrateStatus) {
           narrateStatus.textContent = "Resuming…";
@@ -577,7 +583,7 @@ __sxInit(function initScribeTtsNarration() {
 
   function narrateStartPump() {
     if (narratePumpTimer) return;
-    narratePumpTimer = setInterval(function() {
+    narratePumpTimer = /* raw timer: must survive bfcache/pagehide — pump: narration playback, re-arms only on start */ setInterval(function() {
       if (!narrateActive || narratePlaybackMode !== "webaudio") {
         narrateStopPump();
         return;
@@ -591,8 +597,8 @@ __sxInit(function initScribeTtsNarration() {
     narrateScheduledNodes = [];
     narrateActiveSources = 0;
     for (var i = 0; i < nodes.length; i++) {
-      try { nodes[i].onended = null; nodes[i].stop(0); } catch (_) {}
-      try { nodes[i].disconnect(); } catch (_) {}
+      try { nodes[i].onended = null; nodes[i].stop(0); } catch (_) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("10d-scribe-tts-narration.js:600", _); }
+      try { nodes[i].disconnect(); } catch (_) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("10d-scribe-tts-narration.js:601", _); }
     }
   }
 
@@ -659,7 +665,13 @@ __sxInit(function initScribeTtsNarration() {
         var slice = head.samples.subarray(narratePcmOffset, end);
         narratePcmOffset = end;
 
-        var sp = getNarrateSpeed();
+        // Per-participant speed (owner order, 2026-12-07): the
+        // slice plays at the global speed times this chunk's
+        // speaker's rate factor. The WSOLA scaler preserves pitch,
+        // so this is a speed-only variation — the speaker's pitch
+        // character on Gemini comes from their distinct voice name.
+        var sp = getNarrateSpeed() * (head.rateFactor || 1);
+        narrateLastRateFactor = head.rateFactor || 1;
         var out = narrateWsola.push(slice, sp);
         if (out.length) narrateScheduleFloatChunk(out, sr, myToken);
 
@@ -694,7 +706,7 @@ __sxInit(function initScribeTtsNarration() {
     narrateStopPump();
     narrateStopScheduledNodes();
     if (narrateAudioCtx) {
-      try { narrateAudioCtx.close(); } catch (_) { __sxErrLog("02b-scribe-tts-narration:120", _); }
+      try { narrateAudioCtx.close(); } catch (_) { window.SX.sxErrLog("02b-scribe-tts-narration:120", _); }
       narrateAudioCtx = null;
     }
     narrateNextStart = 0;
@@ -718,7 +730,7 @@ __sxInit(function initScribeTtsNarration() {
         src.buffer = unlock;
         src.connect(narrateAudioCtx.destination);
         src.start(0);
-      } catch (_) { __sxErrLog("02b-scribe-tts-narration:142", _); }
+      } catch (_) { window.SX.sxErrLog("02b-scribe-tts-narration:142", _); }
       return narrateAudioCtx;
     } catch (_) {
       return null;
@@ -858,7 +870,7 @@ __sxInit(function initScribeTtsNarration() {
             narrateStatus.textContent = "Narrating live — " + speakerName + " (" + modelName + " · " + currentVoice + ")…";
             narrateStatus.style.color = "#4ade80";
           }
-          await narrateStreamGeminiAudio(streamEndpoint, payload, audioAbortController ? audioAbortController.signal : null, token, apiKey);
+          await narrateStreamGeminiAudio(streamEndpoint, payload, audioAbortController ? audioAbortController.signal : null, token, apiKey, { rateFactor: sxNarrationVoiceVariation(speakerName).rate });
           narrateFlushTurnBoundary();
           narratePlaybackMode = "webaudio";
         } catch (streamErr) {
@@ -867,8 +879,8 @@ __sxInit(function initScribeTtsNarration() {
           try {
             var pcm = await narrateFetchUnaryPcm(audioEndpoint, payload, audioAbortController ? audioAbortController.signal : null, apiKey, modelName);
             if (token !== narrateGenToken) { isProcessing = false; return; }
-            if (!narrateQueuePcmChunk(pcm, { flushAfter: true })) {
-              await narratePlayAudioBytes(pcm, "audio/wav", { waitForEnd: true, token: token });
+            if (!narrateQueuePcmChunk(pcm, { flushAfter: true, rateFactor: sxNarrationVoiceVariation(speakerName).rate })) {
+              await narratePlayAudioBytes(pcm, "audio/wav", { waitForEnd: true, token: token, rateFactor: sxNarrationVoiceVariation(speakerName).rate });
             }
           } catch (uErr) {
             if (token !== narrateGenToken) { isProcessing = false; return; }
@@ -880,12 +892,15 @@ __sxInit(function initScribeTtsNarration() {
               try {
                 await new Promise(function(resolve) {
                   var utt = new SpeechSynthesisUtterance(item.text.trim());
-                  utt.rate = typeof getNarrateSpeed === "function" ? getNarrateSpeed() : 1.0;
+                  var liveVariation = sxNarrationVoiceVariation(speakerName);
+                  utt.rate = (typeof getNarrateSpeed === "function" ? getNarrateSpeed() : 1.0) * liveVariation.rate;
+                  utt.pitch = liveVariation.pitch;
+                  utt.volume = liveVariation.volume;
                   utt.onend = function() { resolve(); };
                   utt.onerror = function() { resolve(); };
                   window.speechSynthesis.speak(utt);
                 });
-              } catch (_) { __sxErrLog("10d-live-narrator:fallback", _); }
+              } catch (_) { window.SX.sxErrLog("10d-live-narrator:fallback", _); }
             }
           }
         }
@@ -952,7 +967,7 @@ __sxInit(function initScribeTtsNarration() {
       // Strictly respect user pause! Never auto-resume a paused AudioContext.
       if (narratePaused) {
         if (narrateAudioCtx.state === "running") {
-          try { narrateAudioCtx.suspend(); } catch (_) {}
+          try { narrateAudioCtx.suspend(); } catch (_) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("10d-scribe-tts-narration.js:970", _); }
         }
       } else if (narrateAudioCtx.state === "suspended") {
         narrateAudioCtx.resume();
@@ -965,7 +980,8 @@ __sxInit(function initScribeTtsNarration() {
         samples: decoded.samples,
         sampleRate: decoded.sampleRate,
         gapBefore: gap,
-        flushAfter: Boolean(opts && opts.flushAfter)
+        flushAfter: Boolean(opts && opts.flushAfter),
+        rateFactor: (opts && opts.rateFactor) || 1
       });
       narrateChunksPlayed++;
       if (!narratePaused) {
@@ -998,7 +1014,7 @@ __sxInit(function initScribeTtsNarration() {
       if (!core || typeof core.sxBrokerStatus !== "function") return false;
       var st = await core.sxBrokerStatus();
       return !!(st && st.hasKey && st.hasKey.gemini);
-    } catch (_) { __sxErrLog("10d-narration:broker-status", _); }
+    } catch (_) { window.SX.sxErrLog("10d-narration:broker-status", _); }
     return false;
   }
 
@@ -1013,8 +1029,12 @@ __sxInit(function initScribeTtsNarration() {
     return { bytes: narrateBase64ToBytes(res.data), mimeType: res.mimeType || "audio/wav" };
   }
 
-  async function narrateStreamGeminiAudio(streamEndpoint, payload, signal, myToken, apiKey) {
+  // opts.rateFactor (optional): the current speaker's speed
+  // factor, stamped onto every PCM chunk this stream queues so the
+  // pump plays them at that speaker's speed. Defaults to 1.
+  async function narrateStreamGeminiAudio(streamEndpoint, payload, signal, myToken, apiKey, opts) {
     if (narrateBrokerRoute) throw new Error("Broker narration uses single requests, not streaming.");
+    var qRateFactor = (opts && opts.rateFactor) || 1;
     var resp = await core.sxGeminiFetch(streamEndpoint, apiKey, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
@@ -1023,7 +1043,7 @@ __sxInit(function initScribeTtsNarration() {
     });
     if (!resp.ok) {
       var errObj = null;
-      try { errObj = await resp.json(); } catch (_) { __sxErrLog("02b-scribe-tts-narration:334", _); }
+      try { errObj = await resp.json(); } catch (_) { window.SX.sxErrLog("02b-scribe-tts-narration:334", _); }
       var msg = errObj && errObj.error && errObj.error.message ? errObj.error.message : ("HTTP " + resp.status);
       throw new Error(msg);
     }
@@ -1039,14 +1059,14 @@ __sxInit(function initScribeTtsNarration() {
     for (;;) {
       var step = await reader.read();
       if (step.done) break;
-      if (myToken !== narrateGenToken) { try { reader.cancel(); } catch (_) { __sxErrLog("02b-scribe-tts-narration:350", _); } return played; }
+      if (myToken !== narrateGenToken) { try { reader.cancel(); } catch (_) { window.SX.sxErrLog("02b-scribe-tts-narration:350", _); } return played; }
       textBuf += decoder.decode(step.value, { stream: true });
       var found = false;
       pairRe.lastIndex = consumed;
       var m;
       while ((m = pairRe.exec(textBuf)) !== null) {
         if (myToken !== narrateGenToken) return played;
-        if (narrateQueuePcmChunk(narrateBase64ToBytes(m[1]))) played++;
+        if (narrateQueuePcmChunk(narrateBase64ToBytes(m[1]), { rateFactor: qRateFactor })) played++;
         consumed = pairRe.lastIndex;
         found = true;
       }
@@ -1054,7 +1074,7 @@ __sxInit(function initScribeTtsNarration() {
         pairRe2.lastIndex = consumed;
         while ((m = pairRe2.exec(textBuf)) !== null) {
           if (myToken !== narrateGenToken) return played;
-          if (narrateQueuePcmChunk(narrateBase64ToBytes(m[1]))) played++;
+          if (narrateQueuePcmChunk(narrateBase64ToBytes(m[1]), { rateFactor: qRateFactor })) played++;
           consumed = pairRe2.lastIndex;
           found = true;
         }
@@ -1063,7 +1083,7 @@ __sxInit(function initScribeTtsNarration() {
         dataRe.lastIndex = consumed;
         while ((m = dataRe.exec(textBuf)) !== null) {
           if (myToken !== narrateGenToken) return played;
-          if (narrateQueuePcmChunk(narrateBase64ToBytes(m[1]))) played++;
+          if (narrateQueuePcmChunk(narrateBase64ToBytes(m[1]), { rateFactor: qRateFactor })) played++;
           consumed = dataRe.lastIndex;
         }
       }
@@ -1074,14 +1094,14 @@ __sxInit(function initScribeTtsNarration() {
     var tail;
     var tailFound = false;
     while ((tail = pairRe.exec(textBuf)) !== null) {
-      if (narrateQueuePcmChunk(narrateBase64ToBytes(tail[1]))) played++;
+      if (narrateQueuePcmChunk(narrateBase64ToBytes(tail[1]), { rateFactor: qRateFactor })) played++;
       consumed = pairRe.lastIndex;
       tailFound = true;
     }
     if (!tailFound) {
       pairRe2.lastIndex = consumed;
       while ((tail = pairRe2.exec(textBuf)) !== null) {
-        if (narrateQueuePcmChunk(narrateBase64ToBytes(tail[1]))) played++;
+        if (narrateQueuePcmChunk(narrateBase64ToBytes(tail[1]), { rateFactor: qRateFactor })) played++;
         consumed = pairRe2.lastIndex;
       }
     }
@@ -1111,7 +1131,7 @@ __sxInit(function initScribeTtsNarration() {
     }
     var audioUrl = URL.createObjectURL(audioBlob);
     if (narrateAudioElUrl) {
-      try { URL.revokeObjectURL(narrateAudioElUrl); } catch (_) {}
+      try { URL.revokeObjectURL(narrateAudioElUrl); } catch (_) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("10d-scribe-tts-narration.js:1134", _); }
     }
     narrateAudioElUrl = audioUrl;
 
@@ -1123,7 +1143,7 @@ __sxInit(function initScribeTtsNarration() {
         });
       }
       audioPlayer.src = audioUrl;
-      applyAudioPlayerSpeed();
+      applyAudioPlayerSpeed(opts && opts.rateFactor);
       audioPlayer.hidden = false;
       if (narrateActive) narratePlaybackMode = "audioel";
       if (narrateActive && narratePaused) {
@@ -1152,7 +1172,7 @@ __sxInit(function initScribeTtsNarration() {
     });
     if (!resp.ok) {
       var errObj = null;
-      try { errObj = await resp.json(); } catch (_) { __sxErrLog("02b-scribe-tts-narration:409", _); }
+      try { errObj = await resp.json(); } catch (_) { window.SX.sxErrLog("02b-scribe-tts-narration:409", _); }
       var msg = errObj && errObj.error && errObj.error.message ? errObj.error.message : ("HTTP " + resp.status);
       throw new Error(msg);
     }
@@ -1196,13 +1216,13 @@ __sxInit(function initScribeTtsNarration() {
   var narrateModelSelect = document.getElementById("scribeNarrateModel");
   if (narrateModelSelect) {
     narrateModelSelect.addEventListener("change", function() {
-      try { localStorage.setItem("sx_scribe_narrate_model", narrateModelSelect.value); } catch (_) { __sxErrLog("02b-scribe-tts-narration:475", _); }
+      try { SexcapadesRuntime.Storage.local.set("sx_scribe_narrate_model", narrateModelSelect.value); } catch (_) { window.SX.sxErrLog("02b-scribe-tts-narration:475", _); }
       sxBrokerSyncOut();
     });
     try {
-      var savedInit = localStorage.getItem("sx_scribe_narrate_model") || "";
+      var savedInit = SexcapadesRuntime.Storage.local.get("sx_scribe_narrate_model") || "";
       if (savedInit) narrateModelSelect.value = savedInit;
-    } catch (_) { __sxErrLog("02b-scribe-tts-narration:480", _); }
+    } catch (_) { window.SX.sxErrLog("02b-scribe-tts-narration:480", _); }
   }
 
   function pcmToWavBlob(pcmData, sampleRate) {
@@ -1293,14 +1313,14 @@ __sxInit(function initScribeTtsNarration() {
   var SX_CAST_STORE_KEY = "sx_scribe_cast_v1";
   function sxCastLoadStore() {
     try {
-      var raw = localStorage.getItem(SX_CAST_STORE_KEY);
+      var raw = SexcapadesRuntime.Storage.local.get(SX_CAST_STORE_KEY);
       var parsed = raw ? JSON.parse(raw) : null;
       if (parsed && typeof parsed === "object" && parsed.voices && typeof parsed.voices === "object") return parsed;
-    } catch (_) { __sxErrLog("10d-narration-cast:store-load", _); }
+    } catch (_) { window.SX.sxErrLog("10d-narration-cast:store-load", _); }
     return { voices: {} };
   }
   function sxCastSaveStore(store) {
-    try { localStorage.setItem(SX_CAST_STORE_KEY, JSON.stringify(store)); } catch (_) { __sxErrLog("10d-narration-cast:store-save", _); }
+    try { SexcapadesRuntime.Storage.local.set(SX_CAST_STORE_KEY, JSON.stringify(store)); } catch (_) { window.SX.sxErrLog("10d-narration-cast:store-save", _); }
     sxBrokerSyncOut();
   }
 
@@ -1310,12 +1330,12 @@ __sxInit(function initScribeTtsNarration() {
   // only what local lacks, and local saves write through.
   function sxBrokerSettingsSnapshot() {
     var model = "", speed = "";
-    try { model = localStorage.getItem("sx_scribe_narrate_model") || ""; } catch (_) { __sxErrLog("10d-narration-cast:broker-snap", _); }
-    try { speed = localStorage.getItem("sx_scribe_narrate_speed") || ""; } catch (_) { __sxErrLog("10d-narration-cast:broker-snap", _); }
+    try { model = SexcapadesRuntime.Storage.local.get("sx_scribe_narrate_model") || ""; } catch (_) { window.SX.sxErrLog("10d-narration-cast:broker-snap", _); }
+    try { speed = SexcapadesRuntime.Storage.local.get("sx_scribe_narrate_speed") || ""; } catch (_) { window.SX.sxErrLog("10d-narration-cast:broker-snap", _); }
     return { ttsModel: model, ttsSpeed: speed, cast: sxCastLoadStore() };
   }
   function sxBrokerSyncOut() {
-    try { if (core && typeof core.sxBrokerSetSettings === "function") core.sxBrokerSetSettings(sxBrokerSettingsSnapshot()); } catch (_) { __sxErrLog("10d-narration-cast:broker-out", _); }
+    try { if (core && typeof core.sxBrokerSetSettings === "function") core.sxBrokerSetSettings(sxBrokerSettingsSnapshot()); } catch (_) { window.SX.sxErrLog("10d-narration-cast:broker-out", _); }
   }
   function sxBrokerSyncIn() {
     try {
@@ -1328,14 +1348,14 @@ __sxInit(function initScribeTtsNarration() {
             var merged = Object.assign({}, s.cast.voices, local.voices);
             if (JSON.stringify(merged) !== JSON.stringify(local.voices)) {
               local.voices = merged;
-              try { localStorage.setItem(SX_CAST_STORE_KEY, JSON.stringify(local)); } catch (_) { __sxErrLog("10d-narration-cast:broker-in", _); }
+              try { SexcapadesRuntime.Storage.local.set(SX_CAST_STORE_KEY, JSON.stringify(local)); } catch (_) { window.SX.sxErrLog("10d-narration-cast:broker-in", _); }
             }
           }
-          if (s.ttsModel && !localStorage.getItem("sx_scribe_narrate_model")) localStorage.setItem("sx_scribe_narrate_model", s.ttsModel);
-          if (s.ttsSpeed && !localStorage.getItem("sx_scribe_narrate_speed")) localStorage.setItem("sx_scribe_narrate_speed", s.ttsSpeed);
-        } catch (_) { __sxErrLog("10d-narration-cast:broker-in", _); }
+          if (s.ttsModel && !SexcapadesRuntime.Storage.local.get("sx_scribe_narrate_model")) SexcapadesRuntime.Storage.local.set("sx_scribe_narrate_model", s.ttsModel);
+          if (s.ttsSpeed && !SexcapadesRuntime.Storage.local.get("sx_scribe_narrate_speed")) SexcapadesRuntime.Storage.local.set("sx_scribe_narrate_speed", s.ttsSpeed);
+        } catch (_) { window.SX.sxErrLog("10d-narration-cast:broker-in", _); }
       });
-    } catch (_) { __sxErrLog("10d-narration-cast:broker-in", _); }
+    } catch (_) { window.SX.sxErrLog("10d-narration-cast:broker-in", _); }
   }
   sxBrokerSyncIn();
   function sxSpeakerKey(name) {
@@ -1354,11 +1374,11 @@ __sxInit(function initScribeTtsNarration() {
 
   function sxKnownCastNames() {
     try {
-      if (typeof window.__sxScribeCastNames === "function") {
-        var names = window.__sxScribeCastNames();
+      if (typeof window.SX.sxScribeCastNames === "function") {
+        var names = window.SX.sxScribeCastNames();
         if (Array.isArray(names)) return names.map(function(n) { return String(n || "").trim(); }).filter(Boolean);
       }
-    } catch (_) { __sxErrLog("10d-narration-cast:cast-names", _); }
+    } catch (_) { window.SX.sxErrLog("10d-narration-cast:cast-names", _); }
     return [];
   }
 
@@ -1553,6 +1573,37 @@ __sxInit(function initScribeTtsNarration() {
     return Math.abs(h);
   }
 
+  // --- Per-participant voice variation (owner order, 2026-12-07) ---
+  // In narration mode each participant gets a slightly different
+  // pitch, speed and volume of the given voice, so a multi-voice
+  // narration sounds like distinct characters while staying
+  // recognizably the same voice as its base. Deterministic: derived
+  // from the participant's speaker key (the same FNV hash the
+  // auto-cast uses), never from random state — the same participant
+  // always gets the same variation across plays and sessions, and
+  // the variation does not depend on cast order. Subtle by design:
+  // pitch ±10%, speed ±6%, volume 0.92–1.00 — inside the range a
+  // listener reads as the same voice with character, not a
+  // different voice. The browser TTS path applies all three
+  // (SpeechSynthesisUtterance exposes pitch, rate and volume); the
+  // Gemini path applies the speed factor at playback (the WSOLA
+  // time-scaler, which preserves pitch by design, and the audio
+  // element, which preserves pitch too) on top of the distinct
+  // voice name each participant already gets — the Gemini
+  // synthesis API exposes only voiceName, so pitch cannot be set
+  // at request time.
+  function sxNarrationVoiceVariation(speakerName) {
+    var key = sxSpeakerKey(speakerName);
+    var hPitch = sxHashSpeakerKey(key);
+    var hRate = sxHashSpeakerKey(key + "|rate");
+    var hVol = sxHashSpeakerKey(key + "|volume");
+    return {
+      pitch: Math.round((1 + (((hPitch % 21) - 10) * 0.01)) * 100) / 100,
+      rate: Math.round((1 + (((hRate % 13) - 6) * 0.01)) * 100) / 100,
+      volume: Math.round((0.92 + ((hVol % 9) * 0.01)) * 100) / 100
+    };
+  }
+
   function sxBuildCast(script, narratorVoice) {
     var cast = [];
     var used = {};
@@ -1701,17 +1752,25 @@ __sxInit(function initScribeTtsNarration() {
     } catch (_) { return []; }
   }
 
-  function sxSpeakBrowserLine(text, castIndex, token) {
+  // Browser TTS line, keyed to the SPEAKER's identity (their name),
+  // not to their position in the cast: the same participant always
+  // gets the same pitch, speed, volume and device voice, and
+  // reordering the cast cannot swap two voices. (The old code keyed
+  // the pitch table and the device-voice pick to castIndex — the
+  // same voice in a different cast order sounded different.)
+  function sxSpeakBrowserLine(text, speakerName, token) {
     return new Promise(function(resolve) {
       if (token != null && token !== narrateGenToken) { resolve(false); return; }
       if (!window.speechSynthesis || typeof window.SpeechSynthesisUtterance === "undefined") { resolve(false); return; }
       try {
         if (narrateActive) narratePlaybackMode = "browser";
         var utt = new SpeechSynthesisUtterance(text);
-        utt.rate = getNarrateSpeed();
+        var variation = sxNarrationVoiceVariation(speakerName);
+        utt.rate = getNarrateSpeed() * variation.rate;
+        utt.pitch = variation.pitch;
+        utt.volume = variation.volume;
         var vs = sxDeviceVoices();
-        if (vs.length > 1) utt.voice = vs[castIndex % vs.length];
-        else if (vs.length === 1) { utt.voice = vs[0]; utt.pitch = [1.0, 0.85, 1.15, 0.92, 1.08][castIndex % 5]; }
+        if (vs.length) utt.voice = vs[sxHashSpeakerKey(sxSpeakerKey(speakerName)) % vs.length];
         utt.onend = function() { resolve(true); };
         utt.onerror = function() { resolve(false); };
         window.speechSynthesis.speak(utt);
@@ -1736,16 +1795,16 @@ __sxInit(function initScribeTtsNarration() {
     var engine = (narrateEngine ? narrateEngine.value : "gemini") || "gemini";
     if (narrateStatus) { narrateStatus.textContent = "Auditioning " + entry.name + " (" + entry.voice + ")…"; narrateStatus.style.color = "#38bdf8"; }
     if (engine === "gemini") {
-      var apiKey = (keyInput ? keyInput.value : "").trim();
-      if (!apiKey) { try { apiKey = localStorage.getItem(getStorageKey("gemini")) || ""; } catch (_) { __sxErrLog("10d-narration-cast:audition-key", _); } }
+      var apiKey = "";
+      if (core && core.sxMigrateLocalKeysToBroker) await core.sxMigrateLocalKeysToBroker();
       narrateBrokerRoute = false;
-      if (!apiKey && await sxBrokerNarrationAvailable()) narrateBrokerRoute = true;
+      if (await sxBrokerNarrationAvailable()) narrateBrokerRoute = true;
       if (apiKey || narrateBrokerRoute) {
         var modelEl = document.getElementById("scribeNarrateModel");
         var model = (modelEl && modelEl.value) ? modelEl.value : "gemini-2.5-flash-preview-tts";
         try {
           var endpoint = "https://generativelanguage.googleapis.com/v1beta/models/" + encodeURIComponent(model) + ":generateContent";
-          await narratePlayGeminiUnary(endpoint, getAudioPayload(model, line, entry.voice), null, model, apiKey);
+          await narratePlayGeminiUnary(endpoint, getAudioPayload(model, line, entry.voice), null, model, apiKey, { rateFactor: sxNarrationVoiceVariation(entry.name).rate });
           if (narrateStatus) narrateStatus.textContent = "Auditioned " + entry.name + " (" + entry.voice + ").";
           return;
         } catch (audErr) {
@@ -1753,7 +1812,7 @@ __sxInit(function initScribeTtsNarration() {
         }
       }
     }
-    await sxSpeakBrowserLine(line, castIdx, narrateGenToken);
+    await sxSpeakBrowserLine(line, entry.name, narrateGenToken);
     if (narrateStatus) narrateStatus.textContent = "Auditioned " + entry.name + " with a device voice.";
   }
 
@@ -1771,7 +1830,7 @@ __sxInit(function initScribeTtsNarration() {
     });
     if (!resp.ok) {
       var errObj = null;
-      try { errObj = await resp.json(); } catch (_) { __sxErrLog("10d-narration-cast:unary-err", _); }
+      try { errObj = await resp.json(); } catch (_) { window.SX.sxErrLog("10d-narration-cast:unary-err", _); }
       throw new Error(errObj && errObj.error && errObj.error.message ? errObj.error.message : ("HTTP " + resp.status));
     }
     var resultData = await resp.json();
@@ -1793,9 +1852,6 @@ __sxInit(function initScribeTtsNarration() {
     var voiceBySpeaker = sxCastVoiceMap(cast);
     var nameBySpeaker = {};
     cast.forEach(function(c) { nameBySpeaker[c.speakerId] = c.name; });
-    var castIndexBySpeaker = {};
-    cast.forEach(function(c, i) { castIndexBySpeaker[c.speakerId] = i; });
-
     var queue = [];
     script.turns.forEach(function(t) {
       sxChunkTurnText(t.text).forEach(function(chunk) {
@@ -1844,7 +1900,7 @@ __sxInit(function initScribeTtsNarration() {
         var audioBase = "https://generativelanguage.googleapis.com/v1beta/models/" + encodeURIComponent(model);
         var payload = getAudioPayload(model, item.text, voice);
         try {
-          await narrateStreamGeminiAudio(audioBase + ":streamGenerateContent?alt=sse", payload, audioAbortController ? audioAbortController.signal : null, myToken, apiKey);
+          await narrateStreamGeminiAudio(audioBase + ":streamGenerateContent?alt=sse", payload, audioAbortController ? audioAbortController.signal : null, myToken, apiKey, { rateFactor: sxNarrationVoiceVariation(nameBySpeaker[item.speakerId] || "Narrator").rate });
           narrateFlushTurnBoundary();
           chunkDone = true;
           modelIdx = tryIdx;
@@ -1853,7 +1909,7 @@ __sxInit(function initScribeTtsNarration() {
           try {
             var pcm = await narrateFetchUnaryPcm(audioBase + ":generateContent", payload, audioAbortController ? audioAbortController.signal : null, apiKey, model);
             if (myToken !== narrateGenToken) return;
-            if (narrateQueuePcmChunk(pcm, { flushAfter: true })) { chunkDone = true; modelIdx = tryIdx; }
+            if (narrateQueuePcmChunk(pcm, { flushAfter: true, rateFactor: sxNarrationVoiceVariation(nameBySpeaker[item.speakerId] || "Narrator").rate })) { chunkDone = true; modelIdx = tryIdx; }
           } catch (unaryErr) {
             if (myToken !== narrateGenToken) return;
             console.warn("[Scribe Multi-Cast] Chunk failed on " + model + ":", unaryErr.message);
@@ -1865,7 +1921,7 @@ __sxInit(function initScribeTtsNarration() {
         // Last resort for this chunk: device voice, so the performance continues.
         await waitIfPaused(myToken);
         if (myToken !== narrateGenToken) return;
-        await sxSpeakBrowserLine(item.text, castIndexBySpeaker[item.speakerId] || 0, myToken);
+        await sxSpeakBrowserLine(item.text, nameBySpeaker[item.speakerId] || "Narrator", myToken);
       } else {
         anyPlayed = true;
         narratePlaybackMode = "webaudio";
@@ -1893,8 +1949,6 @@ __sxInit(function initScribeTtsNarration() {
     var cast = sxBuildCast(script, sxNarratorVoiceChoice());
     sxCurrentScript = script;
     sxCurrentCast = cast;
-    var castIndexBySpeaker = {};
-    cast.forEach(function(c, i) { castIndexBySpeaker[c.speakerId] = i; });
     var nameBySpeaker = {};
     cast.forEach(function(c) { nameBySpeaker[c.speakerId] = c.name; });
     var queue = [];
@@ -1918,7 +1972,7 @@ __sxInit(function initScribeTtsNarration() {
       if (myToken !== narrateGenToken) return;
       var item = queue[qi];
       if (narrateStatus && !narratePaused) narrateStatus.textContent = "Speaking — " + (nameBySpeaker[item.speakerId] || "Narrator") + " · part " + (qi + 1) + " of " + queue.length;
-      await sxSpeakBrowserLine(item.text, castIndexBySpeaker[item.speakerId] || 0, myToken);
+      await sxSpeakBrowserLine(item.text, nameBySpeaker[item.speakerId] || "Narrator", myToken);
     }
     if (myToken !== narrateGenToken) return;
     finishNarrationPlayback(myToken, "Finished narrating.");
@@ -1944,18 +1998,18 @@ __sxInit(function initScribeTtsNarration() {
 
     livePendingStart = null;
     if (liveNarrator) {
-      try { liveNarrator.finish(); } catch (_) { __sxErrLog("02b-scribe-tts-narration:515", _); }
+      try { liveNarrator.finish(); } catch (_) { window.SX.sxErrLog("02b-scribe-tts-narration:515", _); }
       liveNarrator = null;
     }
     if (window.speechSynthesis) {
-      try { window.speechSynthesis.cancel(); } catch (_) {}
+      try { window.speechSynthesis.cancel(); } catch (_) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("10d-scribe-tts-narration.js:2005", _); }
     }
     if (audioPlayer) {
-      try { audioPlayer.pause(); } catch (_) {}
+      try { audioPlayer.pause(); } catch (_) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("10d-scribe-tts-narration.js:2008", _); }
       audioPlayer.hidden = true;
     }
     if (narrateAudioElUrl) {
-      try { URL.revokeObjectURL(narrateAudioElUrl); } catch (_) {}
+      try { URL.revokeObjectURL(narrateAudioElUrl); } catch (_) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("10d-scribe-tts-narration.js:2012", _); }
       narrateAudioElUrl = null;
     }
     if (audioAbortController) {
@@ -2044,18 +2098,15 @@ __sxInit(function initScribeTtsNarration() {
         return;
       }
 
-      var apiKey = (keyInput ? keyInput.value : "").trim();
-      if (!apiKey) {
-        try { apiKey = localStorage.getItem(getStorageKey("gemini")) || ""; } catch (_) { __sxErrLog("02b-scribe-tts-narration:625", _); }
-      }
+      var apiKey = "";
+      if (core && core.sxMigrateLocalKeysToBroker) await core.sxMigrateLocalKeysToBroker();
       narrateBrokerRoute = false;
-      if (!apiKey) {
-        // No local key: ride the AI key broker, as text generation
-        // does. The alert fires only when neither route can serve.
+      {
+        // Broker-only narration, as text generation.
         if (await sxBrokerNarrationAvailable()) {
           narrateBrokerRoute = true;
         } else {
-          alert("Please enter and save your Gemini API key above to use Gemini voice narration.");
+          alert("Save a Gemini API key to your shared AI key broker to use Gemini voice narration.");
           if (keyInput) keyInput.focus();
           return;
         }
@@ -2310,7 +2361,7 @@ __sxInit(function initScribeTtsNarration() {
 
   function finishLiveSession() {
     if (liveNarrator) {
-      try { liveNarrator.finish(); } catch (_) { __sxErrLog("02b-scribe-tts-narration:825", _); }
+      try { liveNarrator.finish(); } catch (_) { window.SX.sxErrLog("02b-scribe-tts-narration:825", _); }
       liveNarrator = null;
     } else if (livePendingStart) {
       livePendingStart.finished = true;
@@ -2318,11 +2369,13 @@ __sxInit(function initScribeTtsNarration() {
   }
 
   // Diagnostic + cross-module narration coordination handle
-  window.__sxScribeNarrate = {
+  window.SX.sxScribeNarrate = {
     parseScript: function(text, knownNames) { return sxParseNarrationScript(text, knownNames || sxKnownCastNames()); },
     buildCast: function(script, narratorVoice) { return sxBuildCast(script, narratorVoice || sxNarratorVoiceChoice()); },
     buildCastingBrief: function(script, cast) { return sxBuildCastingBrief(script, cast); },
     voiceCatalog: function() { return SX_GEMINI_VOICES.slice(); },
+    voiceVariation: function(name) { return sxNarrationVoiceVariation(name); },
+    lastRateFactor: function() { return narrateLastRateFactor; },
     setSpeakerVoice: function(name, voice) { sxCastStoreVoice(name, voice); sxRefreshCastPanel(); },
     getStoredVoice: function(name) { return sxCastStoredVoice(name); },
     currentCast: function() { return sxCurrentCast; },
@@ -2348,7 +2401,7 @@ __sxInit(function initScribeTtsNarration() {
     var sxCastRefreshTimer = null;
     storyText.addEventListener("input", function() {
       if (sxCastRefreshTimer) clearTimeout(sxCastRefreshTimer);
-      sxCastRefreshTimer = setTimeout(sxRefreshCastPanel, 400);
+      sxCastRefreshTimer = SexcapadesRuntime.TimerManager.setTimeout(sxRefreshCastPanel, 400);
     });
   }
   var castToggleBtn = document.getElementById("scribeCastToggleBtn");
@@ -2384,7 +2437,6 @@ __sxInit(function initScribeTtsNarration() {
 
   // If Gemini key is already saved when TTS module initializes, populate TTS models immediately
   try {
-    var initGemKey = (keyInput ? keyInput.value : "").trim() || localStorage.getItem(getStorageKey("gemini")) || "";
-    populateTtsModelOptions(initGemKey);
-  } catch (_) { __sxErrLog("02b-scribe-tts-narration:848", _); }
+    populateTtsModelOptions("");
+  } catch (_) { window.SX.sxErrLog("02b-scribe-tts-narration:848", _); }
 });

@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FlexCapades placard widget</title>
+<link rel="stylesheet" href="placard-widget.css">
+</head>
+<body style="margin:0;background:#0c1418;display:flex;justify-content:center;padding:16px">
+<div id="pwStage" style="width:min(760px,100%);display:flex;justify-content:center"></div>
+<script src="placard-widget.js"></script>
+<script>
+/* Single-topic placard address (kept working for existing links;
+   new surfacing points at the library, all.html).
+   URL scheme: placard.html?skin=questcapades&topic=xqu0076&adv=-60&rec=5&advApp=-60&recApp=5
+   skin   skin id (file hosted/data/skins/<skin>.json, same origin)
+   topic  topic id within that skin
+   adv/rec        seeded leaning per flank, -100..100 (default 0)
+   advApp/recApp  seeded appetite per flank, -100..100 (default: the leaning)
+   advPoles/recPoles  seeded pole values for declared-shape topics
+                  (triangle/radar/compass/sliders), "pole-key:value,..."
+                  each -100..100; advApp/recApp seed flank intensity
+   Only topic identity + seeded values are supplied; the form
+   populates poles, question and hovertips itself from the skin
+   data (placard-widget.js, the one shared implementation). */
+(function () {
+var q = new URLSearchParams(location.search);
+window.SXPlacardWidget.mount(document.getElementById("pwStage"), {
+  skin: (q.get("skin") || "questcapades").toLowerCase(),
+  topicId: q.get("topic") || "",
+  adv: q.get("adv"), rec: q.get("rec"),
+  advApp: q.get("advApp"), recApp: q.get("recApp"),
+  advPoles: q.get("advPoles"), recPoles: q.get("recPoles"),
+  onReady: function (topic) { document.title = topic.name + " — FlexCapades placard widget"; }
+});
+})();
+</script>
+</body>
+</html>

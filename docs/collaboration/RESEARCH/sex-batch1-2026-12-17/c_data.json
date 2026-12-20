@@ -1,0 +1,2638 @@
+{
+ "batch": "Sex appropriateness Batch 1, slice C (split/merge/retire/narrow)",
+ "source_report": "report.md section C (24 items)",
+ "skin": "flex/app/data/skins/sexcapades.json",
+ "skin_topic_count_on_disk": 351,
+ "note": "Task brief said 368 topics; file on disk has 351 (report.md also says 351). All 24 section-C source and survivor ids verified present in the 351-topic file; reason_ids verified against skin reasonList ids.",
+ "migration_rule": "archive:true on every operation: ratings for archive_ids are archived and start unrated; never invent, average or carry a rating down to a child/survivor. Tombstoned ids are never reused; new topics get fresh ids at integration.",
+ "counts": {
+  "split": 3,
+  "merge": 10,
+  "narrow": 8,
+  "retire": 3
+ },
+ "operations": [
+  {
+   "op": "split",
+   "source_ids": [
+    "t0004"
+   ],
+   "survivor_id": null,
+   "new_topic": {
+    "name": "Reward",
+    "question": "Do you give the rewards — praise, privileges, pleasure for what was done well — receive them, or both?",
+    "type": "give_receive",
+    "give_label": "rewards",
+    "receive_label": "is rewarded",
+    "category_hint": "Power exchange / Discipline & training",
+    "new_reasons": {
+     "give": [
+      {
+       "text": "Rewarding well is attention with a point: I name the exact thing done well, and praise, privilege or pleasure lands because it was earned inside our agreement.",
+       "sources": [
+        "https://www.shelbydevlin.com/blog/punishment-amp-rewards-in-a-ds-dynamic",
+        "https://en.sm-speeltjes.com/blogs/news/reward-and-positive-reinforcement-in-BDSM-praise-privileges-DS-training"
+       ]
+      },
+      {
+       "text": "What returns to me is willingness — a partner who blooms under recognition and reaches for the standard again, which makes my approval feel like authority rather than administration.",
+       "sources": [
+        "https://www.shelbydevlin.com/blog/punishment-amp-rewards-in-a-ds-dynamic",
+        "https://en.sm-speeltjes.com/blogs/news/reward-and-positive-reinforcement-in-BDSM-praise-privileges-DS-training"
+       ]
+      }
+     ],
+     "receive": [
+      {
+       "text": "Being praised or rewarded by the person whose opinion I chose to matter makes me feel seen and claimed through recognition, not merely managed.",
+       "sources": [
+        "https://www.shelbydevlin.com/blog/punishment-amp-rewards-in-a-ds-dynamic",
+        "https://en.sm-speeltjes.com/blogs/news/reward-and-positive-reinforcement-in-BDSM-praise-privileges-DS-training"
+       ]
+      },
+      {
+       "text": "Earning it gives effort a destination: I know what pleased, I can do it again, and the anticipation of approval quiets the guessing I do everywhere else.",
+       "sources": [
+        "https://www.shelbydevlin.com/blog/punishment-amp-rewards-in-a-ds-dynamic",
+        "https://en.sm-speeltjes.com/blogs/news/reward-and-positive-reinforcement-in-BDSM-praise-privileges-DS-training"
+       ]
+      }
+     ]
+    }
+   },
+   "new_topics": [
+    {
+     "name": "Reward",
+     "question": "Do you give the rewards — praise, privileges, pleasure for what was done well — receive them, or both?",
+     "type": "give_receive",
+     "give_label": "rewards",
+     "receive_label": "is rewarded",
+     "category_hint": "Power exchange / Discipline & training",
+     "new_reasons": {
+      "give": [
+       {
+        "text": "Rewarding well is attention with a point: I name the exact thing done well, and praise, privilege or pleasure lands because it was earned inside our agreement.",
+        "sources": [
+         "https://www.shelbydevlin.com/blog/punishment-amp-rewards-in-a-ds-dynamic",
+         "https://en.sm-speeltjes.com/blogs/news/reward-and-positive-reinforcement-in-BDSM-praise-privileges-DS-training"
+        ]
+       },
+       {
+        "text": "What returns to me is willingness — a partner who blooms under recognition and reaches for the standard again, which makes my approval feel like authority rather than administration.",
+        "sources": [
+         "https://www.shelbydevlin.com/blog/punishment-amp-rewards-in-a-ds-dynamic",
+         "https://en.sm-speeltjes.com/blogs/news/reward-and-positive-reinforcement-in-BDSM-praise-privileges-DS-training"
+        ]
+       }
+      ],
+      "receive": [
+       {
+        "text": "Being praised or rewarded by the person whose opinion I chose to matter makes me feel seen and claimed through recognition, not merely managed.",
+        "sources": [
+         "https://www.shelbydevlin.com/blog/punishment-amp-rewards-in-a-ds-dynamic",
+         "https://en.sm-speeltjes.com/blogs/news/reward-and-positive-reinforcement-in-BDSM-praise-privileges-DS-training"
+        ]
+       },
+       {
+        "text": "Earning it gives effort a destination: I know what pleased, I can do it again, and the anticipation of approval quiets the guessing I do everywhere else.",
+        "sources": [
+         "https://www.shelbydevlin.com/blog/punishment-amp-rewards-in-a-ds-dynamic",
+         "https://en.sm-speeltjes.com/blogs/news/reward-and-positive-reinforcement-in-BDSM-praise-privileges-DS-training"
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "name": "Correction",
+     "question": "Do you correct a partner who misses the agreed standard, get corrected yourself, or both — and is it the accountability or the making-amends that does it?",
+     "type": "give_receive",
+     "give_label": "corrects",
+     "receive_label": "is corrected",
+     "category_hint": "Power exchange / Discipline & training",
+     "new_reasons": {
+      "give": [
+       {
+        "text": "Correction lets me hold the standard precisely: the exact mismatch, named calmly, with an agreed consequence that restores the frame instead of venting at my partner.",
+        "sources": [
+         "https://www.kinkmatchmaker.com/guides/discipline",
+         "https://orgasmaphoria.com/kinks/rewards-consequences"
+        ]
+       },
+       {
+        "text": "Guiding someone back into line is care in my hands — consistency they can trust, and the relief on their face when the account is settled and we move on.",
+        "sources": [
+         "https://www.kinkmatchmaker.com/guides/discipline",
+         "https://orgasmaphoria.com/kinks/rewards-consequences"
+        ]
+       }
+      ],
+      "receive": [
+       {
+        "text": "A clear correction tells me where I stand and how to make amends; that accountability can feel like being cared for, not rejected.",
+        "sources": [
+         "https://www.kinkmatchmaker.com/guides/discipline",
+         "https://orgasmaphoria.com/kinks/rewards-consequences"
+        ]
+       },
+       {
+        "text": "Accepting an agreed consequence closes the loop — guilt or tension discharged inside the dynamic, with structure I chose and can pause or renegotiate.",
+        "sources": [
+         "https://www.kinkmatchmaker.com/guides/discipline",
+         "https://orgasmaphoria.com/kinks/rewards-consequences"
+        ]
+       }
+      ]
+     }
+    }
+   ],
+   "reason_carry": [
+    {
+     "from_topic": "t0004",
+     "from_pole": "give",
+     "reason_ids": [
+      "R:t0004:give#1",
+      "R:t0004:give#2"
+     ],
+     "to_pole": "give",
+     "note": "split by valence at integration: praise/recognition clauses to Reward, mismatch/consequence clauses to Correction; do not duplicate whole reasons into both"
+    },
+    {
+     "from_topic": "t0004",
+     "from_pole": "receive",
+     "reason_ids": [
+      "R:t0004:receive#1",
+      "R:t0004:receive#2"
+     ],
+     "to_pole": "receive",
+     "note": "same valence split as give"
+    }
+   ],
+   "new_reasons": {
+    "Reward/give": [
+     {
+      "text": "Rewarding well is attention with a point: I name the exact thing done well, and praise, privilege or pleasure lands because it was earned inside our agreement.",
+      "sources": [
+       "https://www.shelbydevlin.com/blog/punishment-amp-rewards-in-a-ds-dynamic",
+       "https://en.sm-speeltjes.com/blogs/news/reward-and-positive-reinforcement-in-BDSM-praise-privileges-DS-training"
+      ]
+     },
+     {
+      "text": "What returns to me is willingness — a partner who blooms under recognition and reaches for the standard again, which makes my approval feel like authority rather than administration.",
+      "sources": [
+       "https://www.shelbydevlin.com/blog/punishment-amp-rewards-in-a-ds-dynamic",
+       "https://en.sm-speeltjes.com/blogs/news/reward-and-positive-reinforcement-in-BDSM-praise-privileges-DS-training"
+      ]
+     }
+    ],
+    "Reward/receive": [
+     {
+      "text": "Being praised or rewarded by the person whose opinion I chose to matter makes me feel seen and claimed through recognition, not merely managed.",
+      "sources": [
+       "https://www.shelbydevlin.com/blog/punishment-amp-rewards-in-a-ds-dynamic",
+       "https://en.sm-speeltjes.com/blogs/news/reward-and-positive-reinforcement-in-BDSM-praise-privileges-DS-training"
+      ]
+     },
+     {
+      "text": "Earning it gives effort a destination: I know what pleased, I can do it again, and the anticipation of approval quiets the guessing I do everywhere else.",
+      "sources": [
+       "https://www.shelbydevlin.com/blog/punishment-amp-rewards-in-a-ds-dynamic",
+       "https://en.sm-speeltjes.com/blogs/news/reward-and-positive-reinforcement-in-BDSM-praise-privileges-DS-training"
+      ]
+     }
+    ],
+    "Correction/give": [
+     {
+      "text": "Correction lets me hold the standard precisely: the exact mismatch, named calmly, with an agreed consequence that restores the frame instead of venting at my partner.",
+      "sources": [
+       "https://www.kinkmatchmaker.com/guides/discipline",
+       "https://orgasmaphoria.com/kinks/rewards-consequences"
+      ]
+     },
+     {
+      "text": "Guiding someone back into line is care in my hands — consistency they can trust, and the relief on their face when the account is settled and we move on.",
+      "sources": [
+       "https://www.kinkmatchmaker.com/guides/discipline",
+       "https://orgasmaphoria.com/kinks/rewards-consequences"
+      ]
+     }
+    ],
+    "Correction/receive": [
+     {
+      "text": "A clear correction tells me where I stand and how to make amends; that accountability can feel like being cared for, not rejected.",
+      "sources": [
+       "https://www.kinkmatchmaker.com/guides/discipline",
+       "https://orgasmaphoria.com/kinks/rewards-consequences"
+      ]
+     },
+     {
+      "text": "Accepting an agreed consequence closes the loop — guilt or tension discharged inside the dynamic, with structure I chose and can pause or renegotiate.",
+      "sources": [
+       "https://www.kinkmatchmaker.com/guides/discipline",
+       "https://orgasmaphoria.com/kinks/rewards-consequences"
+      ]
+     }
+    ]
+   },
+   "archive": true,
+   "archive_ids": [
+    "t0004"
+   ],
+   "tombstone_ids": [
+    "t0004"
+   ],
+   "rationale": "Opposite-valence acts at one rating; a reward-lover who hates correction (or reverse) had no true position. New ids assigned at integration; t0004 tombstoned, ratings archived, neither child inherits."
+  },
+  {
+   "op": "merge",
+   "source_ids": [
+    "t0081"
+   ],
+   "survivor_id": "t0082",
+   "new_topic": null,
+   "new_topics": [],
+   "reason_carry": [
+    {
+     "from_topic": "t0081",
+     "from_pole": "give",
+     "reason_ids": [
+      "R:t0081:give#1",
+      "R:t0081:give#2"
+     ],
+     "to_pole": "give"
+    },
+    {
+     "from_topic": "t0081",
+     "from_pole": "receive",
+     "reason_ids": [
+      "R:t0081:receive#1",
+      "R:t0081:receive#2"
+     ],
+     "to_pole": "receive"
+    }
+   ],
+   "new_reasons": {
+    "give": [
+     {
+      "text": "A kick is one instrument among hand, knee and slap: I grade the force to what was negotiated and read the reaction before the next, because being trusted somewhere that fragile is the power.",
+      "sources": [
+       "https://www.kinkspec.com/entry/ballbusting",
+       "https://en.wikipedia.org/wiki/Cock_and_ball_torture"
+      ]
+     },
+     {
+      "text": "Their offering themselves again — devotion, endurance, humiliation, the boot itself — is the charge I am answering, at exactly the intensity they asked for.",
+      "sources": [
+       "https://www.kinkspec.com/entry/ballbusting",
+       "https://en.wikipedia.org/wiki/Cock_and_ball_torture"
+      ]
+     }
+    ],
+    "receive": [
+     {
+      "text": "Offering the place I protect by reflex to a foot, knee or hand I trust is surrender made physical; starting as a tap and building only as I ask keeps it mine.",
+      "sources": [
+       "https://www.kinkspec.com/entry/ballbusting",
+       "https://en.wikipedia.org/wiki/Cock_and_ball_torture"
+      ]
+     },
+     {
+      "text": "For some of us it is endurance, for some humiliation or pleasing a dominant partner; taking it well inside set limits feels like proving devotion, not passing a test.",
+      "sources": [
+       "https://www.kinkspec.com/entry/ballbusting",
+       "https://en.wikipedia.org/wiki/Cock_and_ball_torture"
+      ]
+     }
+    ]
+   },
+   "archive": true,
+   "archive_ids": [
+    "t0081",
+    "t0082"
+   ],
+   "tombstone_ids": [
+    "t0081"
+   ],
+   "rationale": "t0082 wording already includes kick; one topic, kick reasons carried in, question keeps 'hand, knee, or kick'."
+  },
+  {
+   "op": "narrow",
+   "source_ids": [
+    "t0101"
+   ],
+   "survivor_id": "t0101",
+   "new_topic": {
+    "name": "Electrical play (other e-stim)",
+    "question": "Apart from the violet wand and the TENS unit, do you run other e-stim — power boxes, pads, loops, insertable electrodes — or take its current?",
+    "type": "give_receive",
+    "give_label": "shock (other e-stim)",
+    "receive_label": "be shocked (other e-stim)",
+    "category_hint": "Sensation & atmosphere / Electrical & edge senses",
+    "new_reasons": {
+     "give": [
+      {
+       "text": "Beyond wand and TENS unit there is a whole bench — purpose-built power boxes, pads, loops and insertable electrodes — and I like choosing the circuit and dialling intensity by fractions my hand cannot match.",
+       "sources": [
+        "https://hanksocial.com/kinkacademy/electrostimulation-how-to",
+        "https://gigolo-victor.com/en/term/e-stim/"
+       ]
+      },
+      {
+       "text": "Running an invisible force through a partner is responsibility I enjoy: electrodes placed deliberately, current kept where we agreed, every reaction read before I turn anything up.",
+       "sources": [
+        "https://hanksocial.com/kinkacademy/electrostimulation-how-to",
+        "https://gigolo-victor.com/en/term/e-stim/"
+       ]
+      }
+     ],
+     "receive": [
+      {
+       "text": "A power box does what touch cannot: pulses that throb, tingle or move my muscles without my choosing, at a strength set exactly and stopped instantly.",
+       "sources": [
+        "https://hanksocial.com/kinkacademy/electrostimulation-how-to",
+        "https://gigolo-victor.com/en/term/e-stim/"
+       ]
+      },
+      {
+       "text": "Surrendering to a sensation I cannot influence or predict — being operated rather than touched — is the submission I negotiated, gear and limits named beforehand.",
+       "sources": [
+        "https://hanksocial.com/kinkacademy/electrostimulation-how-to",
+        "https://gigolo-victor.com/en/term/e-stim/"
+       ]
+      }
+     ]
+    }
+   },
+   "new_topics": [
+    {
+     "name": "Electrical play (other e-stim)",
+     "question": "Apart from the violet wand and the TENS unit, do you run other e-stim — power boxes, pads, loops, insertable electrodes — or take its current?",
+     "type": "give_receive",
+     "give_label": "shock (other e-stim)",
+     "receive_label": "be shocked (other e-stim)",
+     "category_hint": "Sensation & atmosphere / Electrical & edge senses",
+     "new_reasons": {
+      "give": [
+       {
+        "text": "Beyond wand and TENS unit there is a whole bench — purpose-built power boxes, pads, loops and insertable electrodes — and I like choosing the circuit and dialling intensity by fractions my hand cannot match.",
+        "sources": [
+         "https://hanksocial.com/kinkacademy/electrostimulation-how-to",
+         "https://gigolo-victor.com/en/term/e-stim/"
+        ]
+       },
+       {
+        "text": "Running an invisible force through a partner is responsibility I enjoy: electrodes placed deliberately, current kept where we agreed, every reaction read before I turn anything up.",
+        "sources": [
+         "https://hanksocial.com/kinkacademy/electrostimulation-how-to",
+         "https://gigolo-victor.com/en/term/e-stim/"
+        ]
+       }
+      ],
+      "receive": [
+       {
+        "text": "A power box does what touch cannot: pulses that throb, tingle or move my muscles without my choosing, at a strength set exactly and stopped instantly.",
+        "sources": [
+         "https://hanksocial.com/kinkacademy/electrostimulation-how-to",
+         "https://gigolo-victor.com/en/term/e-stim/"
+        ]
+       },
+       {
+        "text": "Surrendering to a sensation I cannot influence or predict — being operated rather than touched — is the submission I negotiated, gear and limits named beforehand.",
+        "sources": [
+         "https://hanksocial.com/kinkacademy/electrostimulation-how-to",
+         "https://gigolo-victor.com/en/term/e-stim/"
+        ]
+       }
+      ]
+     }
+    }
+   ],
+   "reason_carry": [
+    {
+     "from_topic": "t0101",
+     "from_pole": "give",
+     "reason_ids": [
+      "R:t0101:give#1",
+      "R:t0101:give#2"
+     ],
+     "to_pole": "give"
+    },
+    {
+     "from_topic": "t0101",
+     "from_pole": "receive",
+     "reason_ids": [
+      "R:t0101:receive#1",
+      "R:t0101:receive#2"
+     ],
+     "to_pole": "receive"
+    }
+   ],
+   "new_reasons": {
+    "give": [
+     {
+      "text": "Beyond wand and TENS unit there is a whole bench — purpose-built power boxes, pads, loops and insertable electrodes — and I like choosing the circuit and dialling intensity by fractions my hand cannot match.",
+      "sources": [
+       "https://hanksocial.com/kinkacademy/electrostimulation-how-to",
+       "https://gigolo-victor.com/en/term/e-stim/"
+      ]
+     },
+     {
+      "text": "Running an invisible force through a partner is responsibility I enjoy: electrodes placed deliberately, current kept where we agreed, every reaction read before I turn anything up.",
+      "sources": [
+       "https://hanksocial.com/kinkacademy/electrostimulation-how-to",
+       "https://gigolo-victor.com/en/term/e-stim/"
+      ]
+     }
+    ],
+    "receive": [
+     {
+      "text": "A power box does what touch cannot: pulses that throb, tingle or move my muscles without my choosing, at a strength set exactly and stopped instantly.",
+      "sources": [
+       "https://hanksocial.com/kinkacademy/electrostimulation-how-to",
+       "https://gigolo-victor.com/en/term/e-stim/"
+      ]
+     },
+     {
+      "text": "Surrendering to a sensation I cannot influence or predict — being operated rather than touched — is the submission I negotiated, gear and limits named beforehand.",
+      "sources": [
+       "https://hanksocial.com/kinkacademy/electrostimulation-how-to",
+       "https://gigolo-victor.com/en/term/e-stim/"
+      ]
+     }
+    ]
+   },
+   "archive": true,
+   "archive_ids": [
+    "t0101"
+   ],
+   "tombstone_ids": [],
+   "rationale": "Unlisted facet is real (purpose-built e-stim boxes/electrodes are neither wand nor medical TENS); narrow rather than retire. Excludes t0111/t0114.",
+   "excludes": [
+    "t0111",
+    "t0114"
+   ]
+  },
+  {
+   "op": "merge",
+   "source_ids": [
+    "t0124"
+   ],
+   "survivor_id": "t0121",
+   "new_topic": null,
+   "new_topics": [],
+   "reason_carry": [
+    {
+     "from_topic": "t0124",
+     "from_pole": "give",
+     "reason_ids": [
+      "R:t0124:give#1",
+      "R:t0124:give#2"
+     ],
+     "to_pole": "give"
+    },
+    {
+     "from_topic": "t0124",
+     "from_pole": "receive",
+     "reason_ids": [
+      "R:t0124:receive#1",
+      "R:t0124:receive#2"
+     ],
+     "to_pole": "receive"
+    }
+   ],
+   "new_reasons": {
+    "give": [
+     {
+      "text": "Tending an adult baby — bottles, diapers, rocking, bedtime — is absorbing care I give a consenting adult who asked to be small for a while; the rhythm itself builds trust.",
+      "sources": [
+       "https://www.kinkspec.com/entry/adult-baby-diaper-lover",
+       "https://www.cushingcounseling.com/what-is-abdl"
+      ]
+     },
+     {
+      "text": "Giving well means learning their register: for many, comfort comes first and sex second or not at all, and honouring that is the caregiver's skill.",
+      "sources": [
+       "https://www.kinkspec.com/entry/adult-baby-diaper-lover",
+       "https://www.cushingcounseling.com/what-is-abdl"
+      ]
+     }
+    ],
+    "receive": [
+     {
+      "text": "Being small, dependent and completely cared for by a trusted adult partner suspends adult pressure; I am looked after and not required to perform competence.",
+      "sources": [
+       "https://www.kinkspec.com/entry/adult-baby-diaper-lover",
+       "https://www.cushingcounseling.com/what-is-abdl"
+      ]
+     },
+     {
+      "text": "Some of us find diapers themselves arousing, others want non-sexual regression and care, many move between — all of it as consenting adults, comfort rather than distress the typical report.",
+      "sources": [
+       "https://www.kinkspec.com/entry/adult-baby-diaper-lover",
+       "https://www.cushingcounseling.com/what-is-abdl"
+      ]
+     }
+    ]
+   },
+   "archive": true,
+   "archive_ids": [
+    "t0121",
+    "t0124"
+   ],
+   "tombstone_ids": [
+    "t0124"
+   ],
+   "rationale": "Labels/reasons near-identical to ABDL; infantilism is the older clinical name for the AB side. Survivor question may add 'infantilism' as alias."
+  },
+  {
+   "op": "retire",
+   "source_ids": [
+    "t0125"
+   ],
+   "survivor_id": null,
+   "new_topic": null,
+   "new_topics": [],
+   "reason_carry": [],
+   "new_reasons": {},
+   "archive": true,
+   "archive_ids": [
+    "t0125"
+   ],
+   "tombstone_ids": [
+    "t0125"
+   ],
+   "rationale": "Generic caregiver re-counts the caregiver/little sides of ABDL (t0121), DDlg (t0122) and Age play (t0123); no unlisted facet — caregiver/little as such is exactly those topics' arms.",
+   "covered_by": [
+    "t0121",
+    "t0122",
+    "t0123"
+   ]
+  },
+  {
+   "op": "merge",
+   "source_ids": [
+    "t0126"
+   ],
+   "survivor_id": "t0122",
+   "new_topic": null,
+   "new_topics": [],
+   "reason_carry": [
+    {
+     "from_topic": "t0126",
+     "from_pole": "give",
+     "reason_ids": [
+      "R:t0126:give#1",
+      "R:t0126:give#2"
+     ],
+     "to_pole": "give"
+    },
+    {
+     "from_topic": "t0126",
+     "from_pole": "receive",
+     "reason_ids": [
+      "R:t0126:receive#1",
+      "R:t0126:receive#2"
+     ],
+     "to_pole": "receive"
+    }
+   ],
+   "new_reasons": {
+    "give": [
+     {
+      "text": "As the mommy my authority arrives as care: rules, routines and gentle consequences, firm because the warmth around them is real — praise and reassurance are my main tools.",
+      "sources": [
+       "https://www.kinkspec.com/entry/mommy-domme",
+       "https://www.kinkmatchmaker.com/guides/caregiver-and-little"
+      ]
+     },
+     {
+      "text": "Being needed in that specific way is the return: a partner who settles because someone competent is holding the structure, approval landing where it matters.",
+      "sources": [
+       "https://www.kinkspec.com/entry/mommy-domme",
+       "https://www.kinkmatchmaker.com/guides/caregiver-and-little"
+      ]
+     }
+    ],
+    "receive": [
+     {
+      "text": "As the girl I put adult responsibility down: someone decides, watches over me and tells me what happens next, and that cared-for smallness is the softness I am after.",
+      "sources": [
+       "https://www.kinkspec.com/entry/mommy-domme",
+       "https://www.kinkmatchmaker.com/guides/caregiver-and-little"
+      ]
+     },
+     {
+      "text": "Praise, fussing and gentle correction make me feel precious rather than judged, inside a role we negotiated as adults and I can step out of.",
+      "sources": [
+       "https://www.kinkspec.com/entry/mommy-domme",
+       "https://www.kinkmatchmaker.com/guides/caregiver-and-little"
+      ]
+     }
+    ]
+   },
+   "archive": true,
+   "archive_ids": [
+    "t0122",
+    "t0126"
+   ],
+   "tombstone_ids": [
+    "t0126"
+   ],
+   "rationale": "Mommy is already a DDlg seat (give_label 'be the daddy/mommy'); gendered reasons carried so the mommy/girl register survives inside DDlg."
+  },
+  {
+   "op": "narrow",
+   "source_ids": [
+    "t0127"
+   ],
+   "survivor_id": "t0127",
+   "new_topic": {
+    "name": "Authority roles (officer, boss & other)",
+    "question": "Which unlisted authority do you wear or answer to — officer, boss, judge, coach — teacher, doctor and librarian having their own topics?",
+    "type": "give_receive",
+    "give_label": "plays the authority",
+    "receive_label": "answers to the authority",
+    "category_hint": "Roleplay & identity / Authority",
+    "new_reasons": {
+     "give": [
+      {
+       "text": "An officer's or a boss's authority is borrowed weight: the title hands me a script — performance review, stop and search, the called-in meeting — so I can be decisive without building dominance from scratch.",
+       "sources": [
+        "https://knowyourkinkcode.com/kink-codex/psychological-play/authority-roleplay/",
+        "https://knowyourkinkcode.com/kink-codex/fetish-fixation/role-specific-fetish/"
+       ]
+      },
+      {
+       "text": "I enjoy how a familiar institutional role changes my voice and bearing; agreed rules inside the fiction let obedience and rebellion both read clearly.",
+       "sources": [
+        "https://knowyourkinkcode.com/kink-codex/psychological-play/authority-roleplay/",
+        "https://knowyourkinkcode.com/kink-codex/fetish-fixation/role-specific-fetish/"
+       ]
+      }
+     ],
+     "receive": [
+      {
+       "text": "Knowing what is expected the moment they assume the role — employee, suspect, subordinate — drops me into the scene; the hierarchy was already in my head before we started.",
+       "sources": [
+        "https://knowyourkinkcode.com/kink-codex/psychological-play/authority-roleplay/",
+        "https://knowyourkinkcode.com/kink-codex/fetish-fixation/role-specific-fetish/"
+       ]
+      },
+      {
+       "text": "Choosing when my character complies and when they challenge is the play, with a safeword that exits the fiction because the real authority is only ever pretend.",
+       "sources": [
+        "https://knowyourkinkcode.com/kink-codex/psychological-play/authority-roleplay/",
+        "https://knowyourkinkcode.com/kink-codex/fetish-fixation/role-specific-fetish/"
+       ]
+      }
+     ]
+    }
+   },
+   "new_topics": [
+    {
+     "name": "Authority roles (officer, boss & other)",
+     "question": "Which unlisted authority do you wear or answer to — officer, boss, judge, coach — teacher, doctor and librarian having their own topics?",
+     "type": "give_receive",
+     "give_label": "plays the authority",
+     "receive_label": "answers to the authority",
+     "category_hint": "Roleplay & identity / Authority",
+     "new_reasons": {
+      "give": [
+       {
+        "text": "An officer's or a boss's authority is borrowed weight: the title hands me a script — performance review, stop and search, the called-in meeting — so I can be decisive without building dominance from scratch.",
+        "sources": [
+         "https://knowyourkinkcode.com/kink-codex/psychological-play/authority-roleplay/",
+         "https://knowyourkinkcode.com/kink-codex/fetish-fixation/role-specific-fetish/"
+        ]
+       },
+       {
+        "text": "I enjoy how a familiar institutional role changes my voice and bearing; agreed rules inside the fiction let obedience and rebellion both read clearly.",
+        "sources": [
+         "https://knowyourkinkcode.com/kink-codex/psychological-play/authority-roleplay/",
+         "https://knowyourkinkcode.com/kink-codex/fetish-fixation/role-specific-fetish/"
+        ]
+       }
+      ],
+      "receive": [
+       {
+        "text": "Knowing what is expected the moment they assume the role — employee, suspect, subordinate — drops me into the scene; the hierarchy was already in my head before we started.",
+        "sources": [
+         "https://knowyourkinkcode.com/kink-codex/psychological-play/authority-roleplay/",
+         "https://knowyourkinkcode.com/kink-codex/fetish-fixation/role-specific-fetish/"
+        ]
+       },
+       {
+        "text": "Choosing when my character complies and when they challenge is the play, with a safeword that exits the fiction because the real authority is only ever pretend.",
+        "sources": [
+         "https://knowyourkinkcode.com/kink-codex/psychological-play/authority-roleplay/",
+         "https://knowyourkinkcode.com/kink-codex/fetish-fixation/role-specific-fetish/"
+        ]
+       }
+      ]
+     }
+    }
+   ],
+   "reason_carry": [
+    {
+     "from_topic": "t0127",
+     "from_pole": "give",
+     "reason_ids": [
+      "R:t0127:give#1",
+      "R:t0127:give#2"
+     ],
+     "to_pole": "give"
+    },
+    {
+     "from_topic": "t0127",
+     "from_pole": "receive",
+     "reason_ids": [
+      "R:t0127:receive#1",
+      "R:t0127:receive#2"
+     ],
+     "to_pole": "receive"
+    }
+   ],
+   "new_reasons": {
+    "give": [
+     {
+      "text": "An officer's or a boss's authority is borrowed weight: the title hands me a script — performance review, stop and search, the called-in meeting — so I can be decisive without building dominance from scratch.",
+      "sources": [
+       "https://knowyourkinkcode.com/kink-codex/psychological-play/authority-roleplay/",
+       "https://knowyourkinkcode.com/kink-codex/fetish-fixation/role-specific-fetish/"
+      ]
+     },
+     {
+      "text": "I enjoy how a familiar institutional role changes my voice and bearing; agreed rules inside the fiction let obedience and rebellion both read clearly.",
+      "sources": [
+       "https://knowyourkinkcode.com/kink-codex/psychological-play/authority-roleplay/",
+       "https://knowyourkinkcode.com/kink-codex/fetish-fixation/role-specific-fetish/"
+      ]
+     }
+    ],
+    "receive": [
+     {
+      "text": "Knowing what is expected the moment they assume the role — employee, suspect, subordinate — drops me into the scene; the hierarchy was already in my head before we started.",
+      "sources": [
+       "https://knowyourkinkcode.com/kink-codex/psychological-play/authority-roleplay/",
+       "https://knowyourkinkcode.com/kink-codex/fetish-fixation/role-specific-fetish/"
+      ]
+     },
+     {
+      "text": "Choosing when my character complies and when they challenge is the play, with a safeword that exits the fiction because the real authority is only ever pretend.",
+      "sources": [
+       "https://knowyourkinkcode.com/kink-codex/psychological-play/authority-roleplay/",
+       "https://knowyourkinkcode.com/kink-codex/fetish-fixation/role-specific-fetish/"
+      ]
+     }
+    ]
+   },
+   "archive": true,
+   "archive_ids": [
+    "t0127"
+   ],
+   "tombstone_ids": [],
+   "rationale": "Unlisted authorities (officer, boss, judge, coach) are a real, commonly held facet with no topic; narrow to them, excluding teacher t0128, doctor t0129, librarian t0150. Adds missing give/receive labels.",
+   "excludes": [
+    "t0128",
+    "t0129",
+    "t0150"
+   ]
+  },
+  {
+   "op": "merge",
+   "source_ids": [
+    "t0130"
+   ],
+   "survivor_id": "t0129",
+   "new_topic": null,
+   "new_topics": [],
+   "reason_carry": [
+    {
+     "from_topic": "t0130",
+     "from_pole": "give",
+     "reason_ids": [
+      "R:t0130:give#1",
+      "R:t0130:give#2"
+     ],
+     "to_pole": "give"
+    },
+    {
+     "from_topic": "t0130",
+     "from_pole": "receive",
+     "reason_ids": [
+      "R:t0130:receive#1",
+      "R:t0130:receive#2"
+     ],
+     "to_pole": "receive"
+    }
+   ],
+   "new_reasons": {
+    "give": [
+     {
+      "text": "Running the clinical sequence — vitals, instruments, unhurried examination — over a partner who surrendered to it is care and control sharing one gesture; the ritual is the intimacy.",
+      "sources": [
+       "https://www.kinkspec.com/entry/doctor-nurse-roleplay",
+       "https://diemer.ai/kinkeria/guide/fetishes/medical-play/"
+      ]
+     },
+     {
+      "text": "The white-coat manner is theatre we both recognise: a fictional clinician, a consenting adult patient, no real care claimed or withheld.",
+      "sources": [
+       "https://www.kinkspec.com/entry/doctor-nurse-roleplay",
+       "https://diemer.ai/kinkeria/guide/fetishes/medical-play/"
+      ]
+     }
+    ],
+    "receive": [
+     {
+      "text": "On the table I stop directing anything: watched, assessed and instructed, the helplessness inside a negotiated ritual is the vulnerability I want.",
+      "sources": [
+       "https://www.kinkspec.com/entry/doctor-nurse-roleplay",
+       "https://diemer.ai/kinkeria/guide/fetishes/medical-play/"
+      ]
+     },
+     {
+      "text": "Clinical detachment is the point — impersonal touch and cool instruction inside limits set as equals, and a real health concern ends the role rather than being treated in it.",
+      "sources": [
+       "https://www.kinkspec.com/entry/doctor-nurse-roleplay",
+       "https://diemer.ai/kinkeria/guide/fetishes/medical-play/"
+      ]
+     }
+    ]
+   },
+   "archive": true,
+   "archive_ids": [
+    "t0129",
+    "t0130"
+   ],
+   "tombstone_ids": [
+    "t0130"
+   ],
+   "rationale": "Exam/instruments wording duplicates Doctor/patient; medical-setting reasons carried into t0129."
+  },
+  {
+   "op": "narrow",
+   "source_ids": [
+    "t0136"
+   ],
+   "survivor_id": "t0136",
+   "new_topic": {
+    "name": "Pet (other species)",
+    "question": "Are you the handler or the pet — kitten, bunny, fox or another species beyond puppy, pony and piggy — and is it the training, the leash, or the animal devotion?",
+    "type": "give_receive",
+    "give_label": "handler",
+    "receive_label": "pet (other species)",
+    "category_hint": "Roleplay & identity / Animal",
+    "new_reasons": {
+     "give": [
+      {
+       "text": "Handling a kitten, bunny or fox is care with command in it, tuned to the species: a kitten's affection is earned and may be withheld, so coaxing rather than ordering is my skill.",
+       "sources": [
+        "https://sak.red/encyclopedia/pet-play-role",
+        "https://matchmykink.com/writings/pet-play-101"
+       ]
+      },
+      {
+       "text": "Reading a partner who has gone nonverbal — feeding, grooming, training, keeping them safe — inside agreements made in words first is the devotion I get to practise.",
+       "sources": [
+        "https://sak.red/encyclopedia/pet-play-role",
+        "https://matchmykink.com/writings/pet-play-101"
+       ]
+      }
+     ],
+     "receive": [
+      {
+       "text": "In kitten or bunny headspace I drop adult speech and decisions: simpler, present, selectively obedient, praised and kept by someone watching over me.",
+       "sources": [
+        "https://sak.red/encyclopedia/pet-play-role",
+        "https://matchmykink.com/writings/pet-play-101"
+       ]
+      },
+      {
+       "text": "The species is the flavour of the escape — a kitten's independence, a bunny's softness — relaxing and playful, for some of us affection first and not necessarily sexual.",
+       "sources": [
+        "https://sak.red/encyclopedia/pet-play-role",
+        "https://matchmykink.com/writings/pet-play-101"
+       ]
+      }
+     ]
+    }
+   },
+   "new_topics": [
+    {
+     "name": "Pet (other species)",
+     "question": "Are you the handler or the pet — kitten, bunny, fox or another species beyond puppy, pony and piggy — and is it the training, the leash, or the animal devotion?",
+     "type": "give_receive",
+     "give_label": "handler",
+     "receive_label": "pet (other species)",
+     "category_hint": "Roleplay & identity / Animal",
+     "new_reasons": {
+      "give": [
+       {
+        "text": "Handling a kitten, bunny or fox is care with command in it, tuned to the species: a kitten's affection is earned and may be withheld, so coaxing rather than ordering is my skill.",
+        "sources": [
+         "https://sak.red/encyclopedia/pet-play-role",
+         "https://matchmykink.com/writings/pet-play-101"
+        ]
+       },
+       {
+        "text": "Reading a partner who has gone nonverbal — feeding, grooming, training, keeping them safe — inside agreements made in words first is the devotion I get to practise.",
+        "sources": [
+         "https://sak.red/encyclopedia/pet-play-role",
+         "https://matchmykink.com/writings/pet-play-101"
+        ]
+       }
+      ],
+      "receive": [
+       {
+        "text": "In kitten or bunny headspace I drop adult speech and decisions: simpler, present, selectively obedient, praised and kept by someone watching over me.",
+        "sources": [
+         "https://sak.red/encyclopedia/pet-play-role",
+         "https://matchmykink.com/writings/pet-play-101"
+        ]
+       },
+       {
+        "text": "The species is the flavour of the escape — a kitten's independence, a bunny's softness — relaxing and playful, for some of us affection first and not necessarily sexual.",
+        "sources": [
+         "https://sak.red/encyclopedia/pet-play-role",
+         "https://matchmykink.com/writings/pet-play-101"
+        ]
+       }
+      ]
+     }
+    }
+   ],
+   "reason_carry": [
+    {
+     "from_topic": "t0136",
+     "from_pole": "give",
+     "reason_ids": [
+      "R:t0136:give#1",
+      "R:t0136:give#2"
+     ],
+     "to_pole": "give"
+    },
+    {
+     "from_topic": "t0136",
+     "from_pole": "receive",
+     "reason_ids": [
+      "R:t0136:receive#1",
+      "R:t0136:receive#2"
+     ],
+     "to_pole": "receive"
+    }
+   ],
+   "new_reasons": {
+    "give": [
+     {
+      "text": "Handling a kitten, bunny or fox is care with command in it, tuned to the species: a kitten's affection is earned and may be withheld, so coaxing rather than ordering is my skill.",
+      "sources": [
+       "https://sak.red/encyclopedia/pet-play-role",
+       "https://matchmykink.com/writings/pet-play-101"
+      ]
+     },
+     {
+      "text": "Reading a partner who has gone nonverbal — feeding, grooming, training, keeping them safe — inside agreements made in words first is the devotion I get to practise.",
+      "sources": [
+       "https://sak.red/encyclopedia/pet-play-role",
+       "https://matchmykink.com/writings/pet-play-101"
+      ]
+     }
+    ],
+    "receive": [
+     {
+      "text": "In kitten or bunny headspace I drop adult speech and decisions: simpler, present, selectively obedient, praised and kept by someone watching over me.",
+      "sources": [
+       "https://sak.red/encyclopedia/pet-play-role",
+       "https://matchmykink.com/writings/pet-play-101"
+      ]
+     },
+     {
+      "text": "The species is the flavour of the escape — a kitten's independence, a bunny's softness — relaxing and playful, for some of us affection first and not necessarily sexual.",
+      "sources": [
+       "https://sak.red/encyclopedia/pet-play-role",
+       "https://matchmykink.com/writings/pet-play-101"
+      ]
+     }
+    ]
+   },
+   "archive": true,
+   "archive_ids": [
+    "t0136"
+   ],
+   "tombstone_ids": [],
+   "rationale": "Kitten play alone is a major unlisted species (arguably the largest pet subculture); narrow to other species rather than retire. Excludes puppy t0137, pony t0138, piggy t0139.",
+   "excludes": [
+    "t0137",
+    "t0138",
+    "t0139"
+   ]
+  },
+  {
+   "op": "merge",
+   "source_ids": [
+    "t0140"
+   ],
+   "survivor_id": "t0379",
+   "new_topic": null,
+   "new_topics": [],
+   "reason_carry": [
+    {
+     "from_topic": "t0140",
+     "from_pole": "self",
+     "reason_ids": [
+      "R:t0140:self#1",
+      "R:t0140:self#2"
+     ],
+     "to_pole": "give",
+     "note": "Batch B directional arms landed first; mapped to give (becomes the creature) arm"
+    }
+   ],
+   "new_reasons": {
+    "give": [
+     {
+      "text": "Becoming the creature lets me leave human scripts behind: a different body, instincts and appetites, played by a consenting adult through costume, voice and imagination — no real animal involved.",
+      "sources": [
+       "https://www.kinkspec.com/entry/monster-fetish",
+       "https://www.knowyoursins.com/kinks/monster-fetish"
+      ]
+     },
+     {
+      "text": "The otherness is the appeal — dragon, fae, demon or monster, powerful or tamed, desired precisely for not being human and not bound by ordinary rules.",
+      "sources": [
+       "https://www.kinkspec.com/entry/monster-fetish",
+       "https://www.knowyoursins.com/kinks/monster-fetish"
+      ]
+     }
+    ]
+   },
+   "archive": true,
+   "archive_ids": [
+    "t0140",
+    "t0379"
+   ],
+   "tombstone_ids": [
+    "t0140"
+   ],
+   "rationale": "No distinct facet beyond Mythical creatures / Furry transformation; becoming-the-creature reasons carried into t0379. Coordinate with Batch B re-pole of t0379 so the carried reasons land on the become arm.",
+   "depends_on": "Batch B t0379 directional arms"
+  },
+  {
+   "op": "narrow",
+   "source_ids": [
+    "t0142"
+   ],
+   "survivor_id": "t0142",
+   "new_topic": {
+    "name": "Historical (other eras)",
+    "question": "Do you direct the period scene or act in it — in an era beyond the 1950s, Victorian and pirates: Regency, ancient, Wild West, 1920s?",
+    "type": "give_receive",
+    "give_label": "directs roleplay",
+    "receive_label": "acts roleplay",
+    "category_hint": "Roleplay & identity / Historical & fantasy",
+    "new_reasons": {
+     "give": [
+      {
+       "text": "Choosing an unlisted era — Regency ballroom, ancient Rome, Wild West, 1920s speakeasy — means choosing its hierarchy: titles, manners and costume do the power work, so a form of address carries authority.",
+       "sources": [
+        "https://www.kinkmatchmaker.com/guides/historical-roleplay"
+       ]
+      },
+      {
+       "text": "Directing inside period rules, what may be said, worn or refused, makes every small rebellion or surrender legible against the formality.",
+       "sources": [
+        "https://www.kinkmatchmaker.com/guides/historical-roleplay"
+       ]
+      }
+     ],
+     "receive": [
+      {
+       "text": "Stepping into another century is escape with a script: the costume changes how I stand and speak, and for a while my choices are already mapped by station and custom.",
+       "sources": [
+        "https://www.kinkmatchmaker.com/guides/historical-roleplay"
+       ]
+      },
+      {
+       "text": "Strict manners give me expectations to meet or break; knowing exactly what a person of my place should do makes obeying — or doing otherwise — mean something.",
+       "sources": [
+        "https://www.kinkmatchmaker.com/guides/historical-roleplay"
+       ]
+      }
+     ]
+    }
+   },
+   "new_topics": [
+    {
+     "name": "Historical (other eras)",
+     "question": "Do you direct the period scene or act in it — in an era beyond the 1950s, Victorian and pirates: Regency, ancient, Wild West, 1920s?",
+     "type": "give_receive",
+     "give_label": "directs roleplay",
+     "receive_label": "acts roleplay",
+     "category_hint": "Roleplay & identity / Historical & fantasy",
+     "new_reasons": {
+      "give": [
+       {
+        "text": "Choosing an unlisted era — Regency ballroom, ancient Rome, Wild West, 1920s speakeasy — means choosing its hierarchy: titles, manners and costume do the power work, so a form of address carries authority.",
+        "sources": [
+         "https://www.kinkmatchmaker.com/guides/historical-roleplay"
+        ]
+       },
+       {
+        "text": "Directing inside period rules, what may be said, worn or refused, makes every small rebellion or surrender legible against the formality.",
+        "sources": [
+         "https://www.kinkmatchmaker.com/guides/historical-roleplay"
+        ]
+       }
+      ],
+      "receive": [
+       {
+        "text": "Stepping into another century is escape with a script: the costume changes how I stand and speak, and for a while my choices are already mapped by station and custom.",
+        "sources": [
+         "https://www.kinkmatchmaker.com/guides/historical-roleplay"
+        ]
+       },
+       {
+        "text": "Strict manners give me expectations to meet or break; knowing exactly what a person of my place should do makes obeying — or doing otherwise — mean something.",
+        "sources": [
+         "https://www.kinkmatchmaker.com/guides/historical-roleplay"
+        ]
+       }
+      ]
+     }
+    }
+   ],
+   "reason_carry": [
+    {
+     "from_topic": "t0142",
+     "from_pole": "give",
+     "reason_ids": [
+      "R:t0142:give#1",
+      "R:t0142:give#2"
+     ],
+     "to_pole": "give"
+    },
+    {
+     "from_topic": "t0142",
+     "from_pole": "receive",
+     "reason_ids": [
+      "R:t0142:receive#1",
+      "R:t0142:receive#2"
+     ],
+     "to_pole": "receive"
+    }
+   ],
+   "new_reasons": {
+    "give": [
+     {
+      "text": "Choosing an unlisted era — Regency ballroom, ancient Rome, Wild West, 1920s speakeasy — means choosing its hierarchy: titles, manners and costume do the power work, so a form of address carries authority.",
+      "sources": [
+       "https://www.kinkmatchmaker.com/guides/historical-roleplay"
+      ]
+     },
+     {
+      "text": "Directing inside period rules, what may be said, worn or refused, makes every small rebellion or surrender legible against the formality.",
+      "sources": [
+       "https://www.kinkmatchmaker.com/guides/historical-roleplay"
+      ]
+     }
+    ],
+    "receive": [
+     {
+      "text": "Stepping into another century is escape with a script: the costume changes how I stand and speak, and for a while my choices are already mapped by station and custom.",
+      "sources": [
+       "https://www.kinkmatchmaker.com/guides/historical-roleplay"
+      ]
+     },
+     {
+      "text": "Strict manners give me expectations to meet or break; knowing exactly what a person of my place should do makes obeying — or doing otherwise — mean something.",
+      "sources": [
+       "https://www.kinkmatchmaker.com/guides/historical-roleplay"
+      ]
+     }
+    ]
+   },
+   "archive": true,
+   "archive_ids": [
+    "t0142"
+   ],
+   "tombstone_ids": [],
+   "rationale": "Unlisted eras (Regency, ancient Rome/Greece, Wild West, 1920s) are real and popular; narrow to them. Excludes 1950s t0141, pirates t0143, Victorian t0144; medieval sits in bondage t0027, not roleplay, so medieval roleplay also lands here.",
+   "excludes": [
+    "t0141",
+    "t0143",
+    "t0144"
+   ]
+  },
+  {
+   "op": "merge",
+   "source_ids": [
+    "t0168"
+   ],
+   "survivor_id": "t0167",
+   "new_topic": null,
+   "new_topics": [],
+   "reason_carry": [
+    {
+     "from_topic": "t0168",
+     "from_pole": "give",
+     "reason_ids": [
+      "R:t0168:give#1",
+      "R:t0168:give#2"
+     ],
+     "to_pole": "give"
+    },
+    {
+     "from_topic": "t0168",
+     "from_pole": "receive",
+     "reason_ids": [
+      "R:t0168:receive#1",
+      "R:t0168:receive#2"
+     ],
+     "to_pole": "receive"
+    }
+   ],
+   "new_reasons": {
+    "give": [
+     {
+      "text": "The pump is the neatest erotic shoe I own: closed toe, low vamp, no straps — it stays on by fit alone, so slipping it off or letting the heel dip is entirely at my discretion.",
+      "sources": [
+       "https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2026.2015306/full",
+       "https://www.sciencedirect.com/science/article/abs/pii/S1090513812001225"
+      ]
+     },
+     {
+      "text": "Its office coding is the transformation: the boardroom shoe worn for a partner, same polish, different intent — day shoe, evening shoe, bedroom shoe, and I cross over with it.",
+      "sources": [
+       "https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2026.2015306/full",
+       "https://www.sciencedirect.com/science/article/abs/pii/S1090513812001225"
+      ]
+     }
+    ],
+    "receive": [
+     {
+      "text": "A pump dangling from a partner's toes, heel dipped clear under a table, holds me completely: the most polished shoe in the wardrobe turned playful, concealment and reveal in one gesture.",
+      "sources": [
+       "https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2026.2015306/full",
+       "https://www.sciencedirect.com/science/article/abs/pii/S1090513812001225"
+      ]
+     },
+     {
+      "text": "What I admire is what the heel does — arch, calf, lengthened leg line, deliberate stride — at a height and duration the wearer chose, because imposed heels would kill exactly what I admire.",
+      "sources": [
+       "https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2026.2015306/full",
+       "https://www.sciencedirect.com/science/article/abs/pii/S1090513812001225"
+      ]
+     }
+    ]
+   },
+   "archive": true,
+   "archive_ids": [
+    "t0167",
+    "t0168"
+   ],
+   "tombstone_ids": [
+    "t0168"
+   ],
+   "rationale": "Pumps are a subset of High Heels as worded; style reasons (office polish, dangling) carried into t0167, question may name pumps among styles."
+  },
+  {
+   "op": "narrow",
+   "source_ids": [
+    "t0176"
+   ],
+   "survivor_id": "t0176",
+   "new_topic": {
+    "name": "Uniforms (other)",
+    "question": "Do you wear a uniform beyond the listed ones — nurse, police, flight crew, firefighter — admire one on a partner, or both?",
+    "type": "give_receive",
+    "give_label": "wears",
+    "receive_label": "admires",
+    "category_hint": "Clothing, materials & objects / Uniforms & costumes",
+    "new_reasons": {
+     "give": [
+      {
+       "text": "Wearing an unlisted uniform — nurse, police, flight crew, firefighter, chef — establishes my character before a word is spoken: job, rank and duty visible at once, and I grow into its authority or service.",
+       "sources": [
+        "https://www.kinkspec.com/entry/uniform-fetish",
+        "https://diemer.ai/kinkeria/guide/fetishes/uniform-fetish/"
+       ]
+      },
+      {
+       "text": "It is the transformation I like: everyday person in, recognisable role out, bolder, stricter or more service-minded than I usually let myself be.",
+       "sources": [
+        "https://www.kinkspec.com/entry/uniform-fetish",
+        "https://diemer.ai/kinkeria/guide/fetishes/uniform-fetish/"
+       ]
+      }
+     ],
+     "receive": [
+      {
+       "text": "On a partner, the uniform compresses a whole social role into one cue — competence, discipline, protection or service — and that legibility is what I respond to.",
+       "sources": [
+        "https://www.kinkspec.com/entry/uniform-fetish",
+        "https://diemer.ai/kinkeria/guide/fetishes/uniform-fetish/"
+       ]
+      },
+      {
+       "text": "Insignia, cut and formality are an aesthetic in themselves; the garment signals who leads and who follows before the scene even starts.",
+       "sources": [
+        "https://www.kinkspec.com/entry/uniform-fetish",
+        "https://diemer.ai/kinkeria/guide/fetishes/uniform-fetish/"
+       ]
+      }
+     ]
+    }
+   },
+   "new_topics": [
+    {
+     "name": "Uniforms (other)",
+     "question": "Do you wear a uniform beyond the listed ones — nurse, police, flight crew, firefighter — admire one on a partner, or both?",
+     "type": "give_receive",
+     "give_label": "wears",
+     "receive_label": "admires",
+     "category_hint": "Clothing, materials & objects / Uniforms & costumes",
+     "new_reasons": {
+      "give": [
+       {
+        "text": "Wearing an unlisted uniform — nurse, police, flight crew, firefighter, chef — establishes my character before a word is spoken: job, rank and duty visible at once, and I grow into its authority or service.",
+        "sources": [
+         "https://www.kinkspec.com/entry/uniform-fetish",
+         "https://diemer.ai/kinkeria/guide/fetishes/uniform-fetish/"
+        ]
+       },
+       {
+        "text": "It is the transformation I like: everyday person in, recognisable role out, bolder, stricter or more service-minded than I usually let myself be.",
+        "sources": [
+         "https://www.kinkspec.com/entry/uniform-fetish",
+         "https://diemer.ai/kinkeria/guide/fetishes/uniform-fetish/"
+        ]
+       }
+      ],
+      "receive": [
+       {
+        "text": "On a partner, the uniform compresses a whole social role into one cue — competence, discipline, protection or service — and that legibility is what I respond to.",
+        "sources": [
+         "https://www.kinkspec.com/entry/uniform-fetish",
+         "https://diemer.ai/kinkeria/guide/fetishes/uniform-fetish/"
+        ]
+       },
+       {
+        "text": "Insignia, cut and formality are an aesthetic in themselves; the garment signals who leads and who follows before the scene even starts.",
+        "sources": [
+         "https://www.kinkspec.com/entry/uniform-fetish",
+         "https://diemer.ai/kinkeria/guide/fetishes/uniform-fetish/"
+        ]
+       }
+      ]
+     }
+    }
+   ],
+   "reason_carry": [
+    {
+     "from_topic": "t0176",
+     "from_pole": "self",
+     "reason_ids": [
+      "R:t0176:self#2"
+     ],
+     "to_pole": "give",
+     "note": "transformation/wearer reason"
+    },
+    {
+     "from_topic": "t0176",
+     "from_pole": "self",
+     "reason_ids": [
+      "R:t0176:self#1"
+     ],
+     "to_pole": "receive",
+     "note": "legibility-on-a-partner reason; also mentions self, keep wording"
+    }
+   ],
+   "new_reasons": {
+    "give": [
+     {
+      "text": "Wearing an unlisted uniform — nurse, police, flight crew, firefighter, chef — establishes my character before a word is spoken: job, rank and duty visible at once, and I grow into its authority or service.",
+      "sources": [
+       "https://www.kinkspec.com/entry/uniform-fetish",
+       "https://diemer.ai/kinkeria/guide/fetishes/uniform-fetish/"
+      ]
+     },
+     {
+      "text": "It is the transformation I like: everyday person in, recognisable role out, bolder, stricter or more service-minded than I usually let myself be.",
+      "sources": [
+       "https://www.kinkspec.com/entry/uniform-fetish",
+       "https://diemer.ai/kinkeria/guide/fetishes/uniform-fetish/"
+      ]
+     }
+    ],
+    "receive": [
+     {
+      "text": "On a partner, the uniform compresses a whole social role into one cue — competence, discipline, protection or service — and that legibility is what I respond to.",
+      "sources": [
+       "https://www.kinkspec.com/entry/uniform-fetish",
+       "https://diemer.ai/kinkeria/guide/fetishes/uniform-fetish/"
+      ]
+     },
+     {
+      "text": "Insignia, cut and formality are an aesthetic in themselves; the garment signals who leads and who follows before the scene even starts.",
+      "sources": [
+       "https://www.kinkspec.com/entry/uniform-fetish",
+       "https://diemer.ai/kinkeria/guide/fetishes/uniform-fetish/"
+      ]
+     }
+    ]
+   },
+   "archive": true,
+   "archive_ids": [
+    "t0176"
+   ],
+   "tombstone_ids": [],
+   "rationale": "Unlisted uniforms (nurse/medical, police, aviation, firefighter, hospitality) are a real facet; narrow to them and fix the unstated seat with wear/admire arms. Excludes suits t0172, military t0174, schoolgirl t0175, maid t0371.",
+   "excludes": [
+    "t0172",
+    "t0174",
+    "t0175",
+    "t0371"
+   ]
+  },
+  {
+   "op": "narrow",
+   "source_ids": [
+    "t0181"
+   ],
+   "survivor_id": "t0181",
+   "new_topic": {
+    "name": "Lingerie (other)",
+    "question": "Do you wear lingerie beyond fishnets, stockings, corsets and panties — teddies, babydolls, chemises, bra sets — admire it on a partner, or both?",
+    "type": "give_receive",
+    "give_label": "wears",
+    "receive_label": "admires",
+    "category_hint": "Clothing, materials & objects / Lingerie & hosiery",
+    "new_reasons": {
+     "give": [
+      {
+       "text": "A teddy, babydoll, chemise or bra set is a private detail under ordinary clothes or a reveal I stage myself: choosing what to show a partner, and when, is the confidence I enjoy.",
+       "sources": [
+        "https://www.miyalingerie.com/article/sexy-outfits-women-complete-guide"
+       ]
+      },
+      {
+       "text": "One-piece and flowing styles change how I move and feel in my body — silk or lace against skin, coverage that teases rather than simply displays.",
+       "sources": [
+        "https://www.miyalingerie.com/article/sexy-outfits-women-complete-guide"
+       ]
+      }
+     ],
+     "receive": [
+      {
+       "text": "Seeing what my partner chose when they wanted to surprise me — the effort and intent made visible — is what I admire, as much as the garment itself.",
+       "sources": [
+        "https://www.miyalingerie.com/article/sexy-outfits-women-complete-guide"
+       ]
+      },
+      {
+       "text": "Picking out a piece that reflects what they told me makes them feel confident, and watching them wear it for me, is a gift that runs both ways.",
+       "sources": [
+        "https://www.miyalingerie.com/article/sexy-outfits-women-complete-guide"
+       ]
+      }
+     ]
+    }
+   },
+   "new_topics": [
+    {
+     "name": "Lingerie (other)",
+     "question": "Do you wear lingerie beyond fishnets, stockings, corsets and panties — teddies, babydolls, chemises, bra sets — admire it on a partner, or both?",
+     "type": "give_receive",
+     "give_label": "wears",
+     "receive_label": "admires",
+     "category_hint": "Clothing, materials & objects / Lingerie & hosiery",
+     "new_reasons": {
+      "give": [
+       {
+        "text": "A teddy, babydoll, chemise or bra set is a private detail under ordinary clothes or a reveal I stage myself: choosing what to show a partner, and when, is the confidence I enjoy.",
+        "sources": [
+         "https://www.miyalingerie.com/article/sexy-outfits-women-complete-guide"
+        ]
+       },
+       {
+        "text": "One-piece and flowing styles change how I move and feel in my body — silk or lace against skin, coverage that teases rather than simply displays.",
+        "sources": [
+         "https://www.miyalingerie.com/article/sexy-outfits-women-complete-guide"
+        ]
+       }
+      ],
+      "receive": [
+       {
+        "text": "Seeing what my partner chose when they wanted to surprise me — the effort and intent made visible — is what I admire, as much as the garment itself.",
+        "sources": [
+         "https://www.miyalingerie.com/article/sexy-outfits-women-complete-guide"
+        ]
+       },
+       {
+        "text": "Picking out a piece that reflects what they told me makes them feel confident, and watching them wear it for me, is a gift that runs both ways.",
+        "sources": [
+         "https://www.miyalingerie.com/article/sexy-outfits-women-complete-guide"
+        ]
+       }
+      ]
+     }
+    }
+   ],
+   "reason_carry": [
+    {
+     "from_topic": "t0181",
+     "from_pole": "receive",
+     "reason_ids": [
+      "R:t0181:receive#1",
+      "R:t0181:receive#2"
+     ],
+     "to_pole": "give",
+     "note": "arms were crossed: receive reasons are the wearer's"
+    },
+    {
+     "from_topic": "t0181",
+     "from_pole": "give",
+     "reason_ids": [
+      "R:t0181:give#1",
+      "R:t0181:give#2"
+     ],
+     "to_pole": "receive",
+     "note": "arms were crossed: give reasons are the admirer's"
+    }
+   ],
+   "new_reasons": {
+    "give": [
+     {
+      "text": "A teddy, babydoll, chemise or bra set is a private detail under ordinary clothes or a reveal I stage myself: choosing what to show a partner, and when, is the confidence I enjoy.",
+      "sources": [
+       "https://www.miyalingerie.com/article/sexy-outfits-women-complete-guide"
+      ]
+     },
+     {
+      "text": "One-piece and flowing styles change how I move and feel in my body — silk or lace against skin, coverage that teases rather than simply displays.",
+      "sources": [
+       "https://www.miyalingerie.com/article/sexy-outfits-women-complete-guide"
+      ]
+     }
+    ],
+    "receive": [
+     {
+      "text": "Seeing what my partner chose when they wanted to surprise me — the effort and intent made visible — is what I admire, as much as the garment itself.",
+      "sources": [
+       "https://www.miyalingerie.com/article/sexy-outfits-women-complete-guide"
+      ]
+     },
+     {
+      "text": "Picking out a piece that reflects what they told me makes them feel confident, and watching them wear it for me, is a gift that runs both ways.",
+      "sources": [
+       "https://www.miyalingerie.com/article/sexy-outfits-women-complete-guide"
+      ]
+     }
+    ]
+   },
+   "archive": true,
+   "archive_ids": [
+    "t0181"
+   ],
+   "tombstone_ids": [],
+   "rationale": "Unlisted lingerie (teddies, babydolls, chemises, bra sets, garter belts) is real; narrow to it and uncross the arms (give=wears, receive=admires, matching t0167 pattern). Excludes fishnets t0182, stockings t0183, corsets t0184, sissy panties t0186.",
+   "excludes": [
+    "t0182",
+    "t0183",
+    "t0184",
+    "t0186"
+   ]
+  },
+  {
+   "op": "merge",
+   "source_ids": [
+    "t0244"
+   ],
+   "survivor_id": "t0245",
+   "new_topic": null,
+   "new_topics": [],
+   "reason_carry": [
+    {
+     "from_topic": "t0244",
+     "from_pole": "give",
+     "reason_ids": [
+      "R:t0244:give#1",
+      "R:t0244:give#2"
+     ],
+     "to_pole": "give"
+    },
+    {
+     "from_topic": "t0244",
+     "from_pole": "receive",
+     "reason_ids": [
+      "R:t0244:receive#1",
+      "R:t0244:receive#2"
+     ],
+     "to_pole": "receive"
+    }
+   ],
+   "new_reasons": {
+    "give": [
+     {
+      "text": "My partner asked to be scared and named the kind of fear; the fear is real, the danger is not, and holding that line — genuine alarm inside objective safety — is the responsibility I take on.",
+      "sources": [
+       "https://www.kinkspec.com/entry/fear-play",
+       "https://gigolo-victor.com/en/term/fear-play/"
+      ]
+     },
+     {
+      "text": "Staging it is my craft: suspense and anticipation built so the fright reads as play, with panic, flashbacks and shutdown planned for before any scene starts.",
+      "sources": [
+       "https://www.kinkspec.com/entry/fear-play",
+       "https://gigolo-victor.com/en/term/fear-play/"
+      ]
+     }
+    ],
+    "receive": [
+     {
+      "text": "The adrenaline itself is the draw — surrendering to a scare I chose, with someone I trust, inside limits and a safeword agreed while I was calm.",
+      "sources": [
+       "https://www.kinkspec.com/entry/fear-play",
+       "https://gigolo-victor.com/en/term/fear-play/"
+      ]
+     },
+     {
+      "text": "Fear collapses my attention into the present; enjoying an initially alarming experience once my mind knows it is safe is the benign-masochism flip, and stillness from me means stop, not continue.",
+      "sources": [
+       "https://www.kinkspec.com/entry/fear-play",
+       "https://gigolo-victor.com/en/term/fear-play/"
+      ]
+     }
+    ]
+   },
+   "archive": true,
+   "archive_ids": [
+    "t0244",
+    "t0245"
+   ],
+   "tombstone_ids": [
+    "t0244"
+   ],
+   "rationale": "Fear itself vs staging it rated the same position twice; survivor Fear Play, fear-itself reasons carried in."
+  },
+  {
+   "op": "merge",
+   "source_ids": [
+    "t0247"
+   ],
+   "survivor_id": "t0246",
+   "new_topic": null,
+   "new_topics": [],
+   "reason_carry": [
+    {
+     "from_topic": "t0247",
+     "from_pole": "give",
+     "reason_ids": [
+      "R:t0247:give#1",
+      "R:t0247:give#2"
+     ],
+     "to_pole": "give"
+    },
+    {
+     "from_topic": "t0247",
+     "from_pole": "receive",
+     "reason_ids": [
+      "R:t0247:receive#1",
+      "R:t0247:receive#2"
+     ],
+     "to_pole": "receive"
+    }
+   ],
+   "new_reasons": {
+    "give": [
+     {
+      "text": "The military frame is a script my partner asked for — uniform, titles, protocol, discipline — hierarchy made legible as costume, without reproducing a real institution or its procedures.",
+      "sources": [
+       "https://www.kinkspec.com/entry/interrogation-play",
+       "https://www.safehavenkink.com/library/interrogation-play/"
+      ]
+     },
+     {
+      "text": "Relentless in character, never real coercion: an agreed secret, agreed limits and endpoint, and authority performed through questions, repetition and silence.",
+      "sources": [
+       "https://www.kinkspec.com/entry/interrogation-play",
+       "https://www.safehavenkink.com/library/interrogation-play/"
+      ]
+     }
+    ],
+    "receive": [
+     {
+      "text": "Playing the prisoner under orders — rank above me, resistance acted and then yielded — feels different from plain questioning; the protocol is the charge.",
+      "sources": [
+       "https://www.kinkspec.com/entry/interrogation-play",
+       "https://www.safehavenkink.com/library/interrogation-play/"
+      ]
+     },
+     {
+      "text": "It stays play only inside agreed limits: answers can be invented, real truths stay off-limits, and panic or disorientation mean stop and aftercare.",
+      "sources": [
+       "https://www.kinkspec.com/entry/interrogation-play",
+       "https://www.safehavenkink.com/library/interrogation-play/"
+      ]
+     }
+    ]
+   },
+   "archive": true,
+   "archive_ids": [
+    "t0246",
+    "t0247"
+   ],
+   "tombstone_ids": [
+    "t0247"
+   ],
+   "rationale": "Interrogation plus military frame, both already topics (t0246, t0174); frame reasons carried into Interrogation."
+  },
+  {
+   "op": "split",
+   "source_ids": [
+    "t0267"
+   ],
+   "survivor_id": "t0267",
+   "new_topic": {
+    "name": "Sharing private media",
+    "question": "Do you share recordings or images of a scene beyond it — or be the one shared — and to what audience, on what terms?",
+    "type": "give_receive",
+    "give_label": "shares",
+    "receive_label": "is shared",
+    "category_hint": "Watching, exposure & settings / Media & performance",
+    "new_reasons": {
+     "give": [
+      {
+       "text": "Showing or posting what we made, to exactly the audience we agreed, extends the exhibition: their being seen, on terms they set, is a gift I am trusted to handle.",
+       "sources": [
+        "https://ourintimacy.app/blog/image-based-abuse-laws-us",
+        "https://www.thedigitalidentityfoundation.org/learn/revenge-porn-help"
+       ]
+      },
+      {
+       "text": "Sharing well means the consent travels with the file — named audience, named places, takedown honoured at once; anything past that is abuse, not a keepsake.",
+       "sources": [
+        "https://ourintimacy.app/blog/image-based-abuse-laws-us",
+        "https://www.thedigitalidentityfoundation.org/learn/revenge-porn-help"
+       ]
+      }
+     ],
+     "receive": [
+      {
+       "text": "Being shared beyond the scene, to an audience I chose, is exhibitionism with a longer fuse: wanted by people I will never meet, while I keep the power to revoke.",
+       "sources": [
+        "https://ourintimacy.app/blog/image-based-abuse-laws-us",
+        "https://www.thedigitalidentityfoundation.org/learn/revenge-porn-help"
+       ]
+      },
+      {
+       "text": "The boundary is the erotic part for me — faces shown or hidden, names attached or not, by my decision; consent to record never implied consent to distribute.",
+       "sources": [
+        "https://ourintimacy.app/blog/image-based-abuse-laws-us",
+        "https://www.thedigitalidentityfoundation.org/learn/revenge-porn-help"
+       ]
+      }
+     ]
+    }
+   },
+   "new_topics": [
+    {
+     "name": "Private media (record & keep)",
+     "question": "Do you record the scene, or are you the one on camera — kept private between you, who holds it and who may watch it there?",
+     "type": "give_receive",
+     "give_label": "records",
+     "receive_label": "is recorded",
+     "category_hint": "Watching, exposure & settings / Media & performance",
+     "new_reasons": {
+      "give": [
+       {
+        "text": "Framing a partner as they asked to be seen — directing, attending, making a private memento kept between us — is a trust I am entrusted with, storage and deletion duties included.",
+        "sources": [
+         "https://ourintimacy.app/blog/image-based-abuse-laws-us",
+         "https://www.thedigitalidentityfoundation.org/learn/revenge-porn-help"
+        ]
+       },
+       {
+        "text": "Consent is layered and separate: to sex is not to record, to record is not to keep; covert recording is voyeurism and, in many places, a crime.",
+        "sources": [
+         "https://ourintimacy.app/blog/image-based-abuse-laws-us",
+         "https://www.thedigitalidentityfoundation.org/learn/revenge-porn-help"
+        ]
+       }
+      ],
+      "receive": [
+       {
+        "text": "Performing for a lens and seeing myself from outside, as my partner sees me, is the charge — with identifiability and storage chosen by me and kept private.",
+        "sources": [
+         "https://ourintimacy.app/blog/image-based-abuse-laws-us",
+         "https://www.thedigitalidentityfoundation.org/learn/revenge-porn-help"
+        ]
+       },
+       {
+        "text": "My agreement covers faces and identifying details, cloud sync, who can access the files, deletion and a breakup plan — and I can withdraw it.",
+        "sources": [
+         "https://ourintimacy.app/blog/image-based-abuse-laws-us",
+         "https://www.thedigitalidentityfoundation.org/learn/revenge-porn-help"
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "name": "Sharing private media",
+     "question": "Do you share recordings or images of a scene beyond it — or be the one shared — and to what audience, on what terms?",
+     "type": "give_receive",
+     "give_label": "shares",
+     "receive_label": "is shared",
+     "category_hint": "Watching, exposure & settings / Media & performance",
+     "new_reasons": {
+      "give": [
+       {
+        "text": "Showing or posting what we made, to exactly the audience we agreed, extends the exhibition: their being seen, on terms they set, is a gift I am trusted to handle.",
+        "sources": [
+         "https://ourintimacy.app/blog/image-based-abuse-laws-us",
+         "https://www.thedigitalidentityfoundation.org/learn/revenge-porn-help"
+        ]
+       },
+       {
+        "text": "Sharing well means the consent travels with the file — named audience, named places, takedown honoured at once; anything past that is abuse, not a keepsake.",
+        "sources": [
+         "https://ourintimacy.app/blog/image-based-abuse-laws-us",
+         "https://www.thedigitalidentityfoundation.org/learn/revenge-porn-help"
+        ]
+       }
+      ],
+      "receive": [
+       {
+        "text": "Being shared beyond the scene, to an audience I chose, is exhibitionism with a longer fuse: wanted by people I will never meet, while I keep the power to revoke.",
+        "sources": [
+         "https://ourintimacy.app/blog/image-based-abuse-laws-us",
+         "https://www.thedigitalidentityfoundation.org/learn/revenge-porn-help"
+        ]
+       },
+       {
+        "text": "The boundary is the erotic part for me — faces shown or hidden, names attached or not, by my decision; consent to record never implied consent to distribute.",
+        "sources": [
+         "https://ourintimacy.app/blog/image-based-abuse-laws-us",
+         "https://www.thedigitalidentityfoundation.org/learn/revenge-porn-help"
+        ]
+       }
+      ]
+     }
+    }
+   ],
+   "reason_carry": [
+    {
+     "from_topic": "t0267",
+     "from_pole": "give",
+     "reason_ids": [
+      "R:t0267:give#1"
+     ],
+     "to_pole": "give",
+     "note": "stays on narrowed t0267"
+    },
+    {
+     "from_topic": "t0267",
+     "from_pole": "give",
+     "reason_ids": [
+      "R:t0267:give#2"
+     ],
+     "to_pole": "give",
+     "note": "layered-consent reason: split clauses across both children at integration, do not duplicate whole"
+    },
+    {
+     "from_topic": "t0267",
+     "from_pole": "receive",
+     "reason_ids": [
+      "R:t0267:receive#1",
+      "R:t0267:receive#2"
+     ],
+     "to_pole": "receive",
+     "note": "receive#2 deletion/breakup clauses also inform Sharing child"
+    }
+   ],
+   "new_reasons": {
+    "Private media (record & keep)/give": [
+     {
+      "text": "Framing a partner as they asked to be seen — directing, attending, making a private memento kept between us — is a trust I am entrusted with, storage and deletion duties included.",
+      "sources": [
+       "https://ourintimacy.app/blog/image-based-abuse-laws-us",
+       "https://www.thedigitalidentityfoundation.org/learn/revenge-porn-help"
+      ]
+     },
+     {
+      "text": "Consent is layered and separate: to sex is not to record, to record is not to keep; covert recording is voyeurism and, in many places, a crime.",
+      "sources": [
+       "https://ourintimacy.app/blog/image-based-abuse-laws-us",
+       "https://www.thedigitalidentityfoundation.org/learn/revenge-porn-help"
+      ]
+     }
+    ],
+    "Private media (record & keep)/receive": [
+     {
+      "text": "Performing for a lens and seeing myself from outside, as my partner sees me, is the charge — with identifiability and storage chosen by me and kept private.",
+      "sources": [
+       "https://ourintimacy.app/blog/image-based-abuse-laws-us",
+       "https://www.thedigitalidentityfoundation.org/learn/revenge-porn-help"
+      ]
+     },
+     {
+      "text": "My agreement covers faces and identifying details, cloud sync, who can access the files, deletion and a breakup plan — and I can withdraw it.",
+      "sources": [
+       "https://ourintimacy.app/blog/image-based-abuse-laws-us",
+       "https://www.thedigitalidentityfoundation.org/learn/revenge-porn-help"
+      ]
+     }
+    ],
+    "Sharing private media/give": [
+     {
+      "text": "Showing or posting what we made, to exactly the audience we agreed, extends the exhibition: their being seen, on terms they set, is a gift I am trusted to handle.",
+      "sources": [
+       "https://ourintimacy.app/blog/image-based-abuse-laws-us",
+       "https://www.thedigitalidentityfoundation.org/learn/revenge-porn-help"
+      ]
+     },
+     {
+      "text": "Sharing well means the consent travels with the file — named audience, named places, takedown honoured at once; anything past that is abuse, not a keepsake.",
+      "sources": [
+       "https://ourintimacy.app/blog/image-based-abuse-laws-us",
+       "https://www.thedigitalidentityfoundation.org/learn/revenge-porn-help"
+      ]
+     }
+    ],
+    "Sharing private media/receive": [
+     {
+      "text": "Being shared beyond the scene, to an audience I chose, is exhibitionism with a longer fuse: wanted by people I will never meet, while I keep the power to revoke.",
+      "sources": [
+       "https://ourintimacy.app/blog/image-based-abuse-laws-us",
+       "https://www.thedigitalidentityfoundation.org/learn/revenge-porn-help"
+      ]
+     },
+     {
+      "text": "The boundary is the erotic part for me — faces shown or hidden, names attached or not, by my decision; consent to record never implied consent to distribute.",
+      "sources": [
+       "https://ourintimacy.app/blog/image-based-abuse-laws-us",
+       "https://www.thedigitalidentityfoundation.org/learn/revenge-porn-help"
+      ]
+     }
+    ]
+   },
+   "archive": true,
+   "archive_ids": [
+    "t0267"
+   ],
+   "tombstone_ids": [],
+   "rationale": "Keep/share-beyond-scene is a third position the record/be-recorded arms cannot express; t0267 survives narrowed to record & keep private, Sharing split out as new topic (new id at integration). Ratings archived: a rater may have meant sharing.",
+   "survivor_narrowed_to": "record & keep private"
+  },
+  {
+   "op": "merge",
+   "source_ids": [
+    "t0268"
+   ],
+   "survivor_id": "t0266",
+   "new_topic": null,
+   "new_topics": [],
+   "reason_carry": [
+    {
+     "from_topic": "t0268",
+     "from_pole": "receive",
+     "reason_ids": [
+      "R:t0268:receive#1",
+      "R:t0268:receive#2"
+     ],
+     "to_pole": "give",
+     "note": "crossed: t0268 receive = watches performance = t0266 give (watch)"
+    },
+    {
+     "from_topic": "t0268",
+     "from_pole": "give",
+     "reason_ids": [
+      "R:t0268:give#1",
+      "R:t0268:give#2"
+     ],
+     "to_pole": "receive",
+     "note": "crossed: t0268 give = performs = t0266 receive (be watched)"
+    }
+   ],
+   "new_reasons": {
+    "give": [
+     {
+      "text": "Giving a consenting partner my full attention while they decide what to share — an audience of one, joining not expected — is permission to look openly at something usually private.",
+      "sources": [
+       "https://kinkythinking.com/guides/voyeurism-and-exhibitionism/",
+       "https://kinkologypodcast.com/exhibitionism-and-voyeurism/"
+      ]
+     },
+     {
+      "text": "Watching is the whole point for me: anticipation without obligation, answering visibly so the performer feels desired, not judged.",
+      "sources": [
+       "https://kinkythinking.com/guides/voyeurism-and-exhibitionism/",
+       "https://kinkologypodcast.com/exhibitionism-and-voyeurism/"
+      ]
+     }
+    ],
+    "receive": [
+     {
+      "text": "Performing for an audience of one, I control pace and reveal — what is shown, when, and what stays withheld is my craft and my choice.",
+      "sources": [
+       "https://kinkythinking.com/guides/voyeurism-and-exhibitionism/",
+       "https://kinkologypodcast.com/exhibitionism-and-voyeurism/"
+      ]
+     },
+     {
+      "text": "Being looked at with desire by a known, wanted audience is being wanted made visible; choosing to be on display feels bold rather than exposed, and I can stop whenever I like.",
+      "sources": [
+       "https://kinkythinking.com/guides/voyeurism-and-exhibitionism/",
+       "https://kinkologypodcast.com/exhibitionism-and-voyeurism/"
+      ]
+     }
+    ]
+   },
+   "archive": true,
+   "archive_ids": [
+    "t0266",
+    "t0268"
+   ],
+   "tombstone_ids": [
+    "t0268"
+   ],
+   "rationale": "Near-identical audience-of-one position both sides; survivor Watching & being watched, performance reasons carried with poles crossed to match."
+  },
+  {
+   "op": "retire",
+   "source_ids": [
+    "t0278"
+   ],
+   "survivor_id": null,
+   "new_topic": null,
+   "new_topics": [],
+   "reason_carry": [],
+   "new_reasons": {},
+   "archive": true,
+   "archive_ids": [
+    "t0278"
+   ],
+   "tombstone_ids": [
+    "t0278"
+   ],
+   "rationale": "Generic threesomes re-counts FMF (t0286) and MMF (t0436). Retire generic; missing shapes (FFF, MMM, nonbinary-inclusive threes) are a genuine gap but belong in an additions batch with seat-anchored arms, not a generic that double-counts — flagged, not silently dropped.",
+   "covered_by": [
+    "t0286",
+    "t0436"
+   ],
+   "follow_up_additions": [
+    "FFF threesomes",
+    "MMM threesomes",
+    "shape-neutral seat-anchored threesome"
+   ]
+  },
+  {
+   "op": "split",
+   "source_ids": [
+    "t0280"
+   ],
+   "survivor_id": null,
+   "new_topic": {
+    "name": "Swinging (same-room / soft swap)",
+    "question": "Do you play alongside another couple — same room, watching, soft swap short of penetration — and is it the watching or the shared permission that does it?",
+    "type": "single",
+    "give_label": null,
+    "receive_label": null,
+    "category_hint": "Partner configurations / Group & swinging",
+    "new_reasons": {
+     "self": [
+      {
+       "text": "Same-room and soft-swap play is our shared adventure with the line drawn where we want it: watching, being watched, touching or oral with another couple, penetration reserved for us.",
+       "sources": [
+        "https://learn.velvetrituals.com/read/swinging/",
+        "https://knowyourkinkcode.com/kink-codex/group-sharing/partner-swapping/"
+       ]
+      },
+      {
+       "text": "The shared permission is the charge — novelty that comes home with us and gets debriefed honestly, with a veto either of us can use without argument.",
+       "sources": [
+        "https://learn.velvetrituals.com/read/swinging/",
+        "https://knowyourkinkcode.com/kink-codex/group-sharing/partner-swapping/"
+       ]
+      }
+     ]
+    }
+   },
+   "new_topics": [
+    {
+     "name": "Swinging (same-room / soft swap)",
+     "question": "Do you play alongside another couple — same room, watching, soft swap short of penetration — and is it the watching or the shared permission that does it?",
+     "type": "single",
+     "give_label": null,
+     "receive_label": null,
+     "category_hint": "Partner configurations / Group & swinging",
+     "new_reasons": {
+      "self": [
+       {
+        "text": "Same-room and soft-swap play is our shared adventure with the line drawn where we want it: watching, being watched, touching or oral with another couple, penetration reserved for us.",
+        "sources": [
+         "https://learn.velvetrituals.com/read/swinging/",
+         "https://knowyourkinkcode.com/kink-codex/group-sharing/partner-swapping/"
+        ]
+       },
+       {
+        "text": "The shared permission is the charge — novelty that comes home with us and gets debriefed honestly, with a veto either of us can use without argument.",
+        "sources": [
+         "https://learn.velvetrituals.com/read/swinging/",
+         "https://knowyourkinkcode.com/kink-codex/group-sharing/partner-swapping/"
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "name": "Swinging (full swap)",
+     "question": "Do you swap partners with another couple for penetrative sex — and is it the swap itself, the watching, or the shared permission that does it?",
+     "type": "single",
+     "give_label": null,
+     "receive_label": null,
+     "category_hint": "Partner configurations / Group & swinging",
+     "new_reasons": {
+      "self": [
+       {
+        "text": "Full swap is the complete exchange we negotiated: penetrative sex with another couple's partners, same room or separate by agreement, barriers and testing settled in advance.",
+        "sources": [
+         "https://learn.velvetrituals.com/read/swinging/",
+         "https://knowyourkinkcode.com/kink-codex/group-sharing/partner-swapping/"
+        ]
+       },
+       {
+        "text": "What makes it work is that we chose it together and can stop together — jealousy planned for rather than denied, and the debrief afterwards part of the intimacy.",
+        "sources": [
+         "https://learn.velvetrituals.com/read/swinging/",
+         "https://knowyourkinkcode.com/kink-codex/group-sharing/partner-swapping/"
+        ]
+       }
+      ]
+     }
+    }
+   ],
+   "reason_carry": [
+    {
+     "from_topic": "t0280",
+     "from_pole": "self",
+     "reason_ids": [
+      "R:t0280:self#1",
+      "R:t0280:self#2"
+     ],
+     "to_pole": "self",
+     "note": "split at integration: shared-adventure/veto clauses to both, watching/permission clauses to soft, swapping clauses to full; do not duplicate whole reasons"
+    }
+   ],
+   "new_reasons": {
+    "Swinging (same-room / soft swap)/self": [
+     {
+      "text": "Same-room and soft-swap play is our shared adventure with the line drawn where we want it: watching, being watched, touching or oral with another couple, penetration reserved for us.",
+      "sources": [
+       "https://learn.velvetrituals.com/read/swinging/",
+       "https://knowyourkinkcode.com/kink-codex/group-sharing/partner-swapping/"
+      ]
+     },
+     {
+      "text": "The shared permission is the charge — novelty that comes home with us and gets debriefed honestly, with a veto either of us can use without argument.",
+      "sources": [
+       "https://learn.velvetrituals.com/read/swinging/",
+       "https://knowyourkinkcode.com/kink-codex/group-sharing/partner-swapping/"
+      ]
+     }
+    ],
+    "Swinging (full swap)/self": [
+     {
+      "text": "Full swap is the complete exchange we negotiated: penetrative sex with another couple's partners, same room or separate by agreement, barriers and testing settled in advance.",
+      "sources": [
+       "https://learn.velvetrituals.com/read/swinging/",
+       "https://knowyourkinkcode.com/kink-codex/group-sharing/partner-swapping/"
+      ]
+     },
+     {
+      "text": "What makes it work is that we chose it together and can stop together — jealousy planned for rather than denied, and the debrief afterwards part of the intimacy.",
+      "sources": [
+       "https://learn.velvetrituals.com/read/swinging/",
+       "https://knowyourkinkcode.com/kink-codex/group-sharing/partner-swapping/"
+      ]
+     }
+    ]
+   },
+   "archive": true,
+   "archive_ids": [
+    "t0280"
+   ],
+   "tombstone_ids": [
+    "t0280"
+   ],
+   "rationale": "Full-swap vs same-room/soft-swap are different positions bundled in one question (community ladder: same room / soft / full); many couples hold one and refuse the other. Both children single-type like parent; new ids at integration, t0280 tombstoned."
+  },
+  {
+   "op": "retire",
+   "source_ids": [
+    "t0336"
+   ],
+   "survivor_id": null,
+   "new_topic": null,
+   "new_topics": [],
+   "reason_carry": [],
+   "new_reasons": {},
+   "archive": true,
+   "archive_ids": [
+    "t0336"
+   ],
+   "tombstone_ids": [
+    "t0336"
+   ],
+   "rationale": "Conjunction of Teasing (t0330) and Orgasm denial (t0327), with Edging (t0329) adjacent; rating the pair double-counts its parts and hides tease-yes/deny-no positions.",
+   "covered_by": [
+    "t0330",
+    "t0327",
+    "t0329"
+   ]
+  },
+  {
+   "op": "narrow",
+   "source_ids": [
+    "t0359"
+   ],
+   "survivor_id": "t0359",
+   "new_topic": {
+    "name": "Acts of service (beyond domestic)",
+    "question": "Do you serve beyond the domestic — errands, admin, logistics, skilled work — or are you served that way, domestic service and grooming having their own topics?",
+    "type": "give_receive",
+    "give_label": "serves",
+    "receive_label": "is served",
+    "category_hint": "Service & ritual / Domestic & maid service",
+    "new_reasons": {
+     "give": [
+      {
+       "text": "Errands, admin, logistics, skilled work — service extended into my partner's broader life is devotion made visible: anticipating a need and removing friction before being asked.",
+       "sources": [
+        "https://knowyourkinkcode.com/kink-codex/psychological-play/service-submission/",
+        "https://lifebeyondvanilla.com/glossary/service-submission/"
+       ]
+      },
+      {
+       "text": "Being genuinely useful, and seen as useful, is the reward; chosen service with thanks and check-ins is submission, while expected unpaid labour would curdle it.",
+       "sources": [
+        "https://knowyourkinkcode.com/kink-codex/psychological-play/service-submission/",
+        "https://lifebeyondvanilla.com/glossary/service-submission/"
+       ]
+      }
+     ],
+     "receive": [
+      {
+       "text": "Being served beyond the household — calendar kept, travel arranged, projects handled — feels like being known and cared for, not indebted.",
+       "sources": [
+        "https://knowyourkinkcode.com/kink-codex/psychological-play/service-submission/",
+        "https://lifebeyondvanilla.com/glossary/service-submission/"
+       ]
+      },
+      {
+       "text": "Receiving is active work: naming what I want, directing it clearly, and acknowledging it, so the service stays a gift rather than an assumption.",
+       "sources": [
+        "https://knowyourkinkcode.com/kink-codex/psychological-play/service-submission/",
+        "https://lifebeyondvanilla.com/glossary/service-submission/"
+       ]
+      }
+     ]
+    }
+   },
+   "new_topics": [
+    {
+     "name": "Acts of service (beyond domestic)",
+     "question": "Do you serve beyond the domestic — errands, admin, logistics, skilled work — or are you served that way, domestic service and grooming having their own topics?",
+     "type": "give_receive",
+     "give_label": "serves",
+     "receive_label": "is served",
+     "category_hint": "Service & ritual / Domestic & maid service",
+     "new_reasons": {
+      "give": [
+       {
+        "text": "Errands, admin, logistics, skilled work — service extended into my partner's broader life is devotion made visible: anticipating a need and removing friction before being asked.",
+        "sources": [
+         "https://knowyourkinkcode.com/kink-codex/psychological-play/service-submission/",
+         "https://lifebeyondvanilla.com/glossary/service-submission/"
+        ]
+       },
+       {
+        "text": "Being genuinely useful, and seen as useful, is the reward; chosen service with thanks and check-ins is submission, while expected unpaid labour would curdle it.",
+        "sources": [
+         "https://knowyourkinkcode.com/kink-codex/psychological-play/service-submission/",
+         "https://lifebeyondvanilla.com/glossary/service-submission/"
+        ]
+       }
+      ],
+      "receive": [
+       {
+        "text": "Being served beyond the household — calendar kept, travel arranged, projects handled — feels like being known and cared for, not indebted.",
+        "sources": [
+         "https://knowyourkinkcode.com/kink-codex/psychological-play/service-submission/",
+         "https://lifebeyondvanilla.com/glossary/service-submission/"
+        ]
+       },
+       {
+        "text": "Receiving is active work: naming what I want, directing it clearly, and acknowledging it, so the service stays a gift rather than an assumption.",
+        "sources": [
+         "https://knowyourkinkcode.com/kink-codex/psychological-play/service-submission/",
+         "https://lifebeyondvanilla.com/glossary/service-submission/"
+        ]
+       }
+      ]
+     }
+    }
+   ],
+   "reason_carry": [
+    {
+     "from_topic": "t0359",
+     "from_pole": "give",
+     "reason_ids": [
+      "R:t0359:give#1",
+      "R:t0359:give#2"
+     ],
+     "to_pole": "give"
+    },
+    {
+     "from_topic": "t0359",
+     "from_pole": "receive",
+     "reason_ids": [
+      "R:t0359:receive#1",
+      "R:t0359:receive#2"
+     ],
+     "to_pole": "receive"
+    }
+   ],
+   "new_reasons": {
+    "give": [
+     {
+      "text": "Errands, admin, logistics, skilled work — service extended into my partner's broader life is devotion made visible: anticipating a need and removing friction before being asked.",
+      "sources": [
+       "https://knowyourkinkcode.com/kink-codex/psychological-play/service-submission/",
+       "https://lifebeyondvanilla.com/glossary/service-submission/"
+      ]
+     },
+     {
+      "text": "Being genuinely useful, and seen as useful, is the reward; chosen service with thanks and check-ins is submission, while expected unpaid labour would curdle it.",
+      "sources": [
+       "https://knowyourkinkcode.com/kink-codex/psychological-play/service-submission/",
+       "https://lifebeyondvanilla.com/glossary/service-submission/"
+      ]
+     }
+    ],
+    "receive": [
+     {
+      "text": "Being served beyond the household — calendar kept, travel arranged, projects handled — feels like being known and cared for, not indebted.",
+      "sources": [
+       "https://knowyourkinkcode.com/kink-codex/psychological-play/service-submission/",
+       "https://lifebeyondvanilla.com/glossary/service-submission/"
+      ]
+     },
+     {
+      "text": "Receiving is active work: naming what I want, directing it clearly, and acknowledging it, so the service stays a gift rather than an assumption.",
+      "sources": [
+       "https://knowyourkinkcode.com/kink-codex/psychological-play/service-submission/",
+       "https://lifebeyondvanilla.com/glossary/service-submission/"
+      ]
+     }
+    ]
+   },
+   "archive": true,
+   "archive_ids": [
+    "t0359"
+   ],
+   "tombstone_ids": [],
+   "rationale": "Unlisted service (errand/admin/logistics/skilled/professional service) is a recognised branch of service submission with no topic; narrow to it. Excludes domestic service t0360, grooming t0362, maid t0371, intimacy-languages service pole t0418.",
+   "excludes": [
+    "t0360",
+    "t0362",
+    "t0371",
+    "t0418"
+   ]
+  },
+  {
+   "op": "merge",
+   "source_ids": [
+    "t0370"
+   ],
+   "survivor_id": "t0371",
+   "new_topic": null,
+   "new_topics": [],
+   "reason_carry": [
+    {
+     "from_topic": "t0370",
+     "from_pole": "give",
+     "reason_ids": [
+      "R:t0370:give#1",
+      "R:t0370:give#2"
+     ],
+     "to_pole": "give"
+    },
+    {
+     "from_topic": "t0370",
+     "from_pole": "receive",
+     "reason_ids": [
+      "R:t0370:receive#1",
+      "R:t0370:receive#2"
+     ],
+     "to_pole": "receive"
+    }
+   ],
+   "new_reasons": {
+    "give": [
+     {
+      "text": "The French maid is theatrical shorthand: black dress, frilled apron, headpiece and exaggerated politeness make the serving role instantly legible, and stepping into it is the transformation.",
+      "sources": [
+       "https://www.kinkspec.com/entry/maid-fetish",
+       "https://en.wikipedia.org/wiki/French_maid"
+      ]
+     },
+     {
+      "text": "Visual and behavioural layers are negotiated separately — real or symbolic tasks, correction, honorifics — with changing out of uniform restoring equal footing afterwards.",
+      "sources": [
+       "https://www.kinkspec.com/entry/maid-fetish",
+       "https://en.wikipedia.org/wiki/French_maid"
+      ]
+     }
+    ],
+    "receive": [
+     {
+      "text": "Being waited on by a partner playing the maid with polish and eagerness — directing tasks, setting standards, inspecting only as negotiated — feels indulgent rather than silly.",
+      "sources": [
+       "https://www.kinkspec.com/entry/maid-fetish",
+       "https://en.wikipedia.org/wiki/French_maid"
+      ]
+     },
+     {
+      "text": "The fantasy stays between consenting partners: real domestic workers face documented harassment, and employees or third parties are never part of our scene.",
+      "sources": [
+       "https://www.kinkspec.com/entry/maid-fetish",
+       "https://en.wikipedia.org/wiki/French_maid"
+      ]
+     }
+    ]
+   },
+   "archive": true,
+   "archive_ids": [
+    "t0370",
+    "t0371"
+   ],
+   "tombstone_ids": [
+    "t0370"
+   ],
+   "rationale": "Labels identical to Maid, uniform/chores/service wording overlaps; outfit reasons carried into t0371, question may name the French-maid costume."
+  },
+  {
+   "op": "narrow",
+   "source_ids": [
+    "t0384"
+   ],
+   "survivor_id": "t0384",
+   "new_topic": {
+    "name": "Gender play (swap & pronoun play)",
+    "question": "Do you swap gender with a partner for a scene — titles, pronouns, presentation traded — or direct and witness their swap, crossdressing and sissification having their own topics?",
+    "type": "give_receive",
+    "give_label": "plays the swap",
+    "receive_label": "directs / witnesses the swap",
+    "category_hint": "Fantasy & transformation / Gender & expression",
+    "new_reasons": {
+     "give": [
+      {
+       "text": "Swapping gender with a partner — titles, pronouns, posture and swagger or softness traded for a scene — shows me which signals actually turn me on when they are mine to wear.",
+       "sources": [
+        "https://www.kinkmatchmaker.com/guides/gender-play",
+        "https://thekinkacademy.com/dictionary/gender-play/"
+       ]
+      },
+      {
+       "text": "For some of us it is freeing or affirming rather than costume: a bounded place to explore presentation, with names and words agreed and who we are outside the scene affirmed too.",
+       "sources": [
+        "https://www.kinkmatchmaker.com/guides/gender-play",
+        "https://thekinkacademy.com/dictionary/gender-play/"
+       ]
+      }
+     ],
+     "receive": [
+      {
+       "text": "Watching my partner inhabit another gender — addressed by the title and pronouns we chose, praised in that register — is desire aimed at a version of them I helped make room for.",
+       "sources": [
+        "https://www.kinkmatchmaker.com/guides/gender-play",
+        "https://thekinkacademy.com/dictionary/gender-play/"
+       ]
+      },
+      {
+       "text": "Directing the swap is its own charge: choosing the signals, the language, the moment it starts and ends, and affirming them back into themselves afterwards.",
+       "sources": [
+        "https://www.kinkmatchmaker.com/guides/gender-play",
+        "https://thekinkacademy.com/dictionary/gender-play/"
+       ]
+      }
+     ]
+    }
+   },
+   "new_topics": [
+    {
+     "name": "Gender play (swap & pronoun play)",
+     "question": "Do you swap gender with a partner for a scene — titles, pronouns, presentation traded — or direct and witness their swap, crossdressing and sissification having their own topics?",
+     "type": "give_receive",
+     "give_label": "plays the swap",
+     "receive_label": "directs / witnesses the swap",
+     "category_hint": "Fantasy & transformation / Gender & expression",
+     "new_reasons": {
+      "give": [
+       {
+        "text": "Swapping gender with a partner — titles, pronouns, posture and swagger or softness traded for a scene — shows me which signals actually turn me on when they are mine to wear.",
+        "sources": [
+         "https://www.kinkmatchmaker.com/guides/gender-play",
+         "https://thekinkacademy.com/dictionary/gender-play/"
+        ]
+       },
+       {
+        "text": "For some of us it is freeing or affirming rather than costume: a bounded place to explore presentation, with names and words agreed and who we are outside the scene affirmed too.",
+        "sources": [
+         "https://www.kinkmatchmaker.com/guides/gender-play",
+         "https://thekinkacademy.com/dictionary/gender-play/"
+        ]
+       }
+      ],
+      "receive": [
+       {
+        "text": "Watching my partner inhabit another gender — addressed by the title and pronouns we chose, praised in that register — is desire aimed at a version of them I helped make room for.",
+        "sources": [
+         "https://www.kinkmatchmaker.com/guides/gender-play",
+         "https://thekinkacademy.com/dictionary/gender-play/"
+        ]
+       },
+       {
+        "text": "Directing the swap is its own charge: choosing the signals, the language, the moment it starts and ends, and affirming them back into themselves afterwards.",
+        "sources": [
+         "https://www.kinkmatchmaker.com/guides/gender-play",
+         "https://thekinkacademy.com/dictionary/gender-play/"
+        ]
+       }
+      ]
+     }
+    }
+   ],
+   "reason_carry": [
+    {
+     "from_topic": "t0384",
+     "from_pole": "self",
+     "reason_ids": [
+      "R:t0384:self#1",
+      "R:t0384:self#2"
+     ],
+     "to_pole": "give",
+     "note": "self reasons are the swap-player's"
+    }
+   ],
+   "new_reasons": {
+    "give": [
+     {
+      "text": "Swapping gender with a partner — titles, pronouns, posture and swagger or softness traded for a scene — shows me which signals actually turn me on when they are mine to wear.",
+      "sources": [
+       "https://www.kinkmatchmaker.com/guides/gender-play",
+       "https://thekinkacademy.com/dictionary/gender-play/"
+      ]
+     },
+     {
+      "text": "For some of us it is freeing or affirming rather than costume: a bounded place to explore presentation, with names and words agreed and who we are outside the scene affirmed too.",
+      "sources": [
+       "https://www.kinkmatchmaker.com/guides/gender-play",
+       "https://thekinkacademy.com/dictionary/gender-play/"
+      ]
+     }
+    ],
+    "receive": [
+     {
+      "text": "Watching my partner inhabit another gender — addressed by the title and pronouns we chose, praised in that register — is desire aimed at a version of them I helped make room for.",
+      "sources": [
+       "https://www.kinkmatchmaker.com/guides/gender-play",
+       "https://thekinkacademy.com/dictionary/gender-play/"
+      ]
+     },
+     {
+      "text": "Directing the swap is its own charge: choosing the signals, the language, the moment it starts and ends, and affirming them back into themselves afterwards.",
+      "sources": [
+       "https://www.kinkmatchmaker.com/guides/gender-play",
+       "https://thekinkacademy.com/dictionary/gender-play/"
+      ]
+     }
+    ]
+   },
+   "archive": true,
+   "archive_ids": [
+    "t0384"
+   ],
+   "tombstone_ids": [],
+   "rationale": "Unlisted facet is real: mutual gender-swap and pronoun/title play are distinct from crossdressing t0385, sissification t0386, androgyny t0393, butches t0394. Narrow to swap/pronoun play and add direction arms the umbrella lacked.",
+   "excludes": [
+    "t0385",
+    "t0386",
+    "t0393",
+    "t0394"
+   ]
+  }
+ ]
+}

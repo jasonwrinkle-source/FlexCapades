@@ -1,5 +1,9 @@
-        const Oc = e.byId("scribeDialog"), Bc = e.byId("scribeChoiceDialog"), jc = e.byId("novelAiDialog");
-        let scribeLeadId = null, scribePartnerId = null, scribeCastIds = [];
+        const Oc = e.byId("scribeDialog");
+        const Bc = e.byId("scribeChoiceDialog");
+        const jc = e.byId("novelAiDialog");
+        let scribeLeadId = null;
+        let scribePartnerId = null;
+        let scribeCastIds = [];
         function sxKnownRatingText(e, t) {
             return t ? String(Math.round(e)) : "unrated";
         }
@@ -44,27 +48,137 @@
             const t = Math.max(0, Math.min(100, Number(e) || 0));
             return t <= 20 ? "tentatively Curious about" : t <= 35 ? "strongly Curious about" : t <= 55 ? "moderately Want to do" : t <= 79 ? "strongly Want to do" : "very strongly Want to do";
         }
-        // The active skin's Scribe genre: "discussion" on the vanilla
-        // stance/belief maps, "story" on Sexcapades. The loader sets
-        // window.__SX_SCRIBE from the skin JSON's `scribe` section.
-        function sxScribeIsDiscussion() {
-            return !!(window.__SX_SCRIBE && "discussion" === window.__SX_SCRIBE.genre);
+        // Scribe form (owner ruling 2026-12-14, story restoration):
+        // two forms on every map — Discussion (indaba) and Story —
+        // chosen by the person. The skin's `scribe.genre` only sets
+        // the default (Sex/Dance Story, others Discussion) and the
+        // explicitness ceiling; it no longer forces the form.
+        // Choice state lives on window.SX so the bootstrap dialog
+        // can set it before the lazy Scribe pack loads.
+        const sxScribeFormChoiceGet = () => window.SX.__sxScribeFormChoice || null;
+        const sxScribeFormChoiceSet = v => { window.SX.__sxScribeFormChoice = v; };
+        function sxScribeSkinDefaultForm() {
+            return window.SX.SX_SCRIBE && "story" === window.SX.SX_SCRIBE.genre ? "story" : "discussion";
         }
-        // The active skin's Scene Setter genre: "moderation" on the
+        function sxScribeForm() {
+            // Default ON (Jason, 2026-12-19): Setter and Scribe are
+            // independent switches, both on by default. Skipping a
+            // view changes nothing; only the explicit Off segment
+            // turns Scribe off. The skin genre preselects the form.
+            const c = sxScribeFormChoiceGet();
+            return "off" === c || "discussion" === c || "story" === c ? c : sxScribeSkinDefaultForm();
+        }
+        function sxEnableScribeOnVisit() {
+            // Visiting Scribe no longer flips the switch either way.
+            return sxScribeForm();
+        }
+        function sxScribeIsOff() {
+            return "off" === sxScribeForm();
+        }
+        function sxScribeIsDiscussion() {
+            return "discussion" === sxScribeForm();
+        }
+        function sxScribeIsStoryForm() {
+            return "story" === sxScribeForm();
+        }
+        function sxScribeDelivery() {
+            return "installments" === window.SX.__sxScribeDeliveryChoice ? "installments" : "oneshot";
+        }
+        // The explicitness ceiling is the skin's: only a skin whose
+        // slider is literally Explicitness (Sexcapades) may carry
+        // erotic story targets; every other map's story stays in
+        // that map's own vocabulary (vanilla law).
+        function sxScribeExplicitCeiling() {
+            return !!(window.SX.SX_SCRIBE && window.SX.SX_SCRIBE.explicitness && "Explicitness" === window.SX.SX_SCRIBE.explicitness.label);
+        }
+        window.SX.sxScribeForm = sxScribeForm;
+        window.SX.sxScribeIsDiscussion = sxScribeIsDiscussion;
+        window.SX.sxScribeIsOff = sxScribeIsOff;
+        window.SX.sxEnableScribeOnVisit = sxEnableScribeOnVisit;
+        window.SX.sxScribeDelivery = sxScribeDelivery;
+        window.SX.sxScribeExplicitCeiling = sxScribeExplicitCeiling;
+        window.SX.sxSetScribeForm = function(form, delivery) {
+            sxScribeFormChoiceSet("off" === form || "discussion" === form || "story" === form ? form : null);
+            if ("discussion" === form || "story" === form) window.SX.__sxScribeLastForm = form;
+            if ("installments" === delivery || "oneshot" === delivery) window.SX.__sxScribeDeliveryChoice = delivery;
+            return sxScribeForm();
+        };
+        // The active skin's Setter genre: "moderation" on the
         // vanilla stance/belief maps, "play" on Sexcapades. The loader
-        // sets window.__SX_SETTER from the skin JSON's `sceneSetter`
+        // sets window.SX.SX_SETTER from the skin JSON's `sceneSetter`
         // section. A missing section reads as play (Sexcapades copy
         // stays in place) - honest, not stale.
         function sxSetterIsModeration() {
-            return !!(window.__SX_SETTER && "moderation" === window.__SX_SETTER.genre);
+            return !!(window.SX.SX_SETTER && "moderation" === window.SX.SX_SETTER.genre);
+        }
+        // An archetype or sample voice (2026-12-11 fix): a profile
+        // imported from the skin's samples catalog, or a catalog key
+        // itself. Detected the way the codebase already detects
+        // samples — the loaded-sample flag (set on import when the
+        // payload carries sampleProfile/archetype), a direct hit in
+        // the samples registry, or the loader's Zy catalog-key ->
+        // runtime-id mapping (guarded: Zy is not a pack-scope
+        // local, so it only fires where it happens to be visible).
+        // User profiles match none of these.
+        function sxIsArchetypeOrSampleVoice(e) {
+            try {
+                if (!e) return false;
+                if (typeof sampleProfileFlags !== "undefined" && sampleProfileFlags && sampleProfileFlags[e]) return true;
+                var reg = (typeof window !== "undefined" && window.SEXCAPADES_SAMPLE_PROFILES) || null;
+                if (reg) {
+                    var direct = reg[e];
+                    if (direct && (direct.kind === "archetype" || direct.kind === "sample")) return true;
+                    var zy = null;
+                    try { zy = (typeof Zy !== "undefined") ? Zy : null; } catch (_) { zy = null; }
+                    if (zy) {
+                        var keys = Object.keys(zy);
+                        for (var i = 0; i < keys.length; i++) {
+                            if (zy[keys[i]] === e) {
+                                var entry = reg[keys[i]];
+                                if (entry && (entry.kind === "archetype" || entry.kind === "sample")) return true;
+                                break;
+                            }
+                        }
+                    }
+                }
+            } catch (_) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("05b-scribe.js:144", _); }
+            return false;
         }
         function sxCastNameText(e) {
+            // Map Talk adapter (Gap 1, 2026-12-07): an archetype voice
+            // is named by its full recorded name — first-word
+            // truncation would collapse distinct archetypes that
+            // share a first word ("The ..."), so the registry name is
+            // returned whole. No-op outside a map talk.
+            var ref = window.SX && window.SX.sxMapTalkReference;
+            if (ref && ref.names && ref.names[e]) return ref.names[e];
             const t = wt[e] || "Participant";
-            return sxFirstWordText(/^profile\s*1$/i.test(t) ? "Jason" : t) || "Participant";
+            const name = /^profile\s*1$/i.test(t) ? "Jason" : t;
+            // Archetype/sample voices (2026-12-11 fix): the same
+            // full-name rule as a map talk, in a personal talk too —
+            // an archetype added as a voice was truncated to its
+            // first word ("The Forever GM" -> "The"). User profiles
+            // keep first-word: their first word is their first name.
+            if (sxIsArchetypeOrSampleVoice(e)) return name || "Participant";
+            return sxFirstWordText(name) || "Participant";
+        }
+        // Full-name twin of sxCastNameText for the Steward room only:
+        // same lookup and the same "profile 1" -> "Jason" special case,
+        // but WITHOUT the first-word truncation, so two participants whose
+        // names share a first word (e.g. two "The ..." archetypes) stay
+        // distinct and the room's distinct-names guard can pass.
+        function sxCastFullNameText(e) {
+            // Map Talk adapter (Gap 1, 2026-12-07): same registry
+            // name as sxCastNameText, for the Steward room's
+            // distinct-names guard.
+            var ref = window.SX && window.SX.sxMapTalkReference;
+            if (ref && ref.names && ref.names[e]) return ref.names[e];
+            const t = wt[e] || "Participant";
+            return (/^profile\s*1$/i.test(t) ? "Jason" : t) || "Participant";
         }
         // Read-only cast bridge for the narration module (10d): the display
         // names of the current Scribe cast, used for speaker attribution.
-        window.__sxScribeCastNames = function() {
+        window.SX.sxScribeCastNames = function() {
             try {
                 const ids = (scribeCastIds && scribeCastIds.length ? scribeCastIds : [ scribeLeadId ]).filter(e => vt[e]);
                 return ids.map(e => sxCastNameText(e)).filter(Boolean);
@@ -86,120 +200,6 @@
         // set maps to the neutral anonymous avatar too until one is made. The sample
         // profiles' menu portraits are those profiles' own icons, not generic
         // avatars - never substitute them here.
-        function sxMakeArchetypePhoto(name, skinId) {
-            name = String(name || "Archetype").trim();
-            skinId = String(skinId || (typeof window !== "undefined" && window.__SX_ACTIVE_SKIN) || "sexcapades").toLowerCase();
-            var bg1 = "#1e293b", bg2 = "#0f172a", fg = "#f8fafc", accent = "#38bdf8";
-            if (skinId.includes("fores")) { bg1 = "#1e293b"; bg2 = "#0c1524"; accent = "#eab308"; fg = "#fef08a"; }
-            else if (skinId.includes("sex")) { bg1 = "#2e1065"; bg2 = "#0f051d"; accent = "#ec4899"; fg = "#fbcfe8"; }
-            else if (skinId.includes("dharma")) { bg1 = "#451a03"; bg2 = "#1c0a00"; accent = "#f59e0b"; fg = "#fde68a"; }
-            else if (skinId.includes("philo")) { bg1 = "#14532d"; bg2 = "#052e16"; accent = "#84cc16"; fg = "#d9f99d"; }
-            else if (skinId.includes("chem") || skinId.includes("matter")) { bg1 = "#164e63"; bg2 = "#082f49"; accent = "#06b6d4"; fg = "#a5f3fc"; }
-            else if (skinId.includes("quanta") || skinId.includes("theori")) { bg1 = "#312e81"; bg2 = "#1e1b4b"; accent = "#a855f7"; fg = "#e9d5ff"; }
-            else if (skinId.includes("polis")) { bg1 = "#1e3a8a"; bg2 = "#0f172a"; accent = "#3b82f6"; fg = "#bfdbfe"; }
-            else if (skinId.includes("aesth")) { bg1 = "#701a75"; bg2 = "#2e0854"; accent = "#f43f5e"; fg = "#fecdd3"; }
-
-            var parts = name.split(/\s+/).filter(Boolean);
-            var initials = parts.length >= 2 ? (parts[0][0] + parts[1][0]).toUpperCase() : name.slice(0, 2).toUpperCase();
-            var lower = name.toLowerCase();
-            var symbolSvg = "";
-
-            if (lower.includes("creed") || lower.includes("baptist") || lower.includes("catholic") || lower.includes("orthodox") || lower.includes("lutheran") || lower.includes("methodist") || lower.includes("christian") || lower.includes("faith")) {
-                symbolSvg = '<path d="M256 120 V392 M180 200 H332" stroke="' + accent + '" stroke-width="24" stroke-linecap="round"/>' +
-                            '<circle cx="256" cy="200" r="44" fill="none" stroke="' + fg + '" stroke-width="8" stroke-dasharray="6 8" opacity="0.8"/>';
-            } else if (lower.includes("buddhism") || lower.includes("zen") || lower.includes("dharma")) {
-                symbolSvg = '<circle cx="256" cy="240" r="72" fill="none" stroke="' + accent + '" stroke-width="16"/>' +
-                            '<circle cx="256" cy="240" r="24" fill="' + fg + '"/>' +
-                            '<path d="M256 168 V312 M184 240 H328 M205 189 L307 291 M205 291 L307 189" stroke="' + accent + '" stroke-width="10"/>';
-            } else if (lower.includes("sadist") || lower.includes("degrader") || lower.includes("edge")) {
-                symbolSvg = '<path d="M256 130 C270 200 320 230 320 280 C320 330 290 370 256 370 C222 370 192 330 192 280 C192 230 242 200 256 130 Z" fill="' + accent + '" opacity="0.85"/>' +
-                            '<path d="M256 220 C265 250 285 270 285 300 C285 325 270 345 256 345 C242 345 227 325 227 300 C227 270 247 250 256 220 Z" fill="' + fg + '"/>';
-            } else if (lower.includes("dominant") || lower.includes("brat tamer") || lower.includes("rigger")) {
-                symbolSvg = '<path d="M176 340 L160 210 L216 270 L256 160 L296 270 L352 210 L336 340 Z" fill="' + accent + '" stroke="' + fg + '" stroke-width="12" stroke-linejoin="round"/>' +
-                            '<circle cx="160" cy="195" r="10" fill="' + fg + '"/><circle cx="256" cy="145" r="12" fill="' + fg + '"/><circle cx="352" cy="195" r="10" fill="' + fg + '"/>';
-            } else if (lower.includes("submissive") || lower.includes("masochist") || lower.includes("prey") || lower.includes("bunny")) {
-                symbolSvg = '<path d="M256 140 C320 140 340 180 340 250 C340 330 256 370 256 370 C256 370 172 330 172 250 C172 180 192 140 256 140 Z" fill="none" stroke="' + accent + '" stroke-width="16"/>' +
-                            '<circle cx="256" cy="245" r="32" fill="' + fg + '" opacity="0.9"/>';
-            } else if (lower.includes("switch")) {
-                symbolSvg = '<path d="M256 150 A90 90 0 0 1 256 330 A45 45 0 0 1 256 240 A45 45 0 0 0 256 150 Z" fill="' + accent + '"/>' +
-                            '<path d="M256 150 A90 90 0 0 0 256 330 A45 45 0 0 0 256 240 A45 45 0 0 1 256 150 Z" fill="' + fg + '"/>' +
-                            '<circle cx="256" cy="195" r="12" fill="' + bg2 + '"/><circle cx="256" cy="285" r="12" fill="' + bg1 + '"/>';
-            } else if (lower.includes("chemist") || lower.includes("physic") || lower.includes("science")) {
-                symbolSvg = '<ellipse cx="256" cy="240" rx="90" ry="36" fill="none" stroke="' + accent + '" stroke-width="12" transform="rotate(30 256 240)"/>' +
-                            '<ellipse cx="256" cy="240" rx="90" ry="36" fill="none" stroke="' + accent + '" stroke-width="12" transform="rotate(-30 256 240)"/>' +
-                            '<circle cx="256" cy="240" r="18" fill="' + fg + '"/>';
-            } else {
-                symbolSvg = '<circle cx="256" cy="240" r="85" fill="none" stroke="' + accent + '" stroke-width="8" stroke-dasharray="14 10"/>' +
-                            '<text x="256" y="260" font-family="system-ui, -apple-system, sans-serif" font-size="64" font-weight="700" fill="' + fg + '" text-anchor="middle" dominant-baseline="middle">' + initials + '</text>';
-            }
-
-            var labelText = name.length > 20 ? name.slice(0, 18) + '…' : name;
-            var svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">' +
-                      '<defs>' +
-                      '<radialGradient id="arcBg" cx="50%" cy="40%" r="65%">' +
-                      '<stop offset="0%" stop-color="' + bg1 + '"/>' +
-                      '<stop offset="100%" stop-color="' + bg2 + '"/>' +
-                      '</radialGradient>' +
-                      '<linearGradient id="arcRim" x1="0%" y1="0%" x2="100%" y2="100%">' +
-                      '<stop offset="0%" stop-color="' + accent + '" stop-opacity="0.9"/>' +
-                      '<stop offset="100%" stop-color="' + accent + '" stop-opacity="0.3"/>' +
-                      '</linearGradient>' +
-                      '</defs>' +
-                      '<rect width="512" height="512" fill="url(#arcBg)"/>' +
-                      '<circle cx="256" cy="256" r="236" fill="none" stroke="url(#arcRim)" stroke-width="14"/>' +
-                      '<circle cx="256" cy="256" r="218" fill="none" stroke="' + fg + '" stroke-width="2" opacity="0.3"/>' +
-                      symbolSvg +
-                      '<text x="256" y="440" font-family="system-ui, -apple-system, sans-serif" font-size="28" font-weight="600" fill="' + fg + '" text-anchor="middle" letter-spacing="1" opacity="0.92">' +
-                      labelText +
-                      '</text>' +
-                      '</svg>';
-
-            return {
-                data: "data:image/svg+xml;utf8," + encodeURIComponent(svg),
-                width: 512,
-                height: 512,
-                cropX: .5,
-                cropY: .5,
-                cropZoom: 1,
-                cropReady: !0
-            };
-        }
-        if (typeof window !== "undefined") window.__sxMakeArchetypePhoto = sxMakeArchetypePhoto;
-
-        // Anonymous center avatar for a profile with no stored photo:
-        // For archetype and sample profiles with no stored human portrait,
-        // render an archetype symbol/picture rather than a generic human face.
-        function sxAnonAvatarPhoto(e) {
-            if ((sampleProfileFlags && sampleProfileFlags[e]) || (typeof window !== "undefined" && window.SEXCAPADES_SAMPLE_PROFILES && window.SEXCAPADES_SAMPLE_PROFILES[e] && window.SEXCAPADES_SAMPLE_PROFILES[e].kind !== "sample")) {
-                const name = (Xe && Xe[e]) || (typeof window !== "undefined" && window.SEXCAPADES_SAMPLE_PROFILES && window.SEXCAPADES_SAMPLE_PROFILES[e] && window.SEXCAPADES_SAMPLE_PROFILES[e].name) || e;
-                const skin = (profileSkins && profileSkins[e]) || (typeof window !== "undefined" && window.__SX_ACTIVE_SKIN) || "sexcapades";
-                return sxMakeArchetypePhoto(name, skin);
-            }
-            const n = sxNormalizeGenders(rt[e]), a = "assets/avatar-anon.webp";
-            const src = n.length && n.every(e => [ "man", "trans-man", "intersex-man" ].includes(e)) ? a : n.length && n.every(e => [ "woman", "trans-woman", "intersex-woman" ].includes(e)) ? a : a;
-            return {
-                data: src,
-                width: 1600,
-                height: 1600,
-                cropX: .5,
-                cropY: .5,
-                cropZoom: 1,
-                cropReady: !0
-            };
-        }
-        function sxMissingDetailKeys(e) {
-            // Gender/orientation NO LONGER REQUIRED (owner ruling,
-            // 2026-11-16): the profile-details demand is relaxed -
-            // Scribe and Scene Setter pick pronouns from context
-            // (hp() already falls back to they/them when no gender is
-            // stored), so a profile without gender/sexuality is
-            // complete as-is. od() stays as the "missing required
-            // details" hook for any future required field; today the
-            // set is empty. This stops the details dialog auto-opening
-            // after archetype/sample loads (rk) and stops the export
-            // gate (Jv) demanding them.
-            return [];
-        }
         function sxMissingDetailsText(e) {
             return e.filter(e => sxMissingDetailKeys(e).length).map(e => `${sxMissingDetailKeys(e).join(" and ")} for ${sxCastNameText(e)}`).join("; ");
         }
@@ -321,9 +321,50 @@
         // kinds; the group kind lists every member's direction line; the
         // pairwise kind is the shared-ground line used by the Scribe
         // prompt's pairwise block.
+        // Comparison Why line (2026-12-11, owner order): the
+        // subordinate line under a comparison detail line, drawn
+        // from each compared profile's confirmed reason weights —
+        // one strongest held reason per profile. The stance is the
+        // comparison; the reason rides along under it. Returns ""
+        // when no profile holds a reason on the topic, when the
+        // weights or the reason list are unavailable, or when the
+        // topic carries no reasonList — the detail is then
+        // byte-identical to today.
+        function sxMatchWhyLine(x) {
+            try {
+                if (!x || !x.id || !Array.isArray(x.ids) || !x.ids.length) return "";
+                var getW = (typeof window !== "undefined" && typeof window.__sxGetReasonWeights === "function") ? window.__sxGetReasonWeights : null;
+                if (!getW) return "";
+                var rlFn = (typeof window !== "undefined" && window.SX && typeof window.SX.sxTopicReasonList === "function") ? window.SX.sxTopicReasonList : null;
+                var byId = {};
+                if (rlFn) {
+                    var rl = null;
+                    try { rl = rlFn(x.id); } catch (_) { rl = null; }
+                    if (rl) Object.keys(rl).forEach(function (pk) {
+                        (rl[pk] || []).forEach(function (r) { if (r && r.id && r.text) byId[r.id] = r.text; });
+                    });
+                }
+                if (!Object.keys(byId).length) return "";
+                var bits = [];
+                x.ids.forEach(function (pid) {
+                    var w = {};
+                    try { w = getW(pid, x.id) || {}; } catch (_) { w = {}; }
+                    var bestId = null, best = 0;
+                    Object.keys(w).forEach(function (rid) {
+                        var v = w[rid] && Number(w[rid].weight);
+                        if (!isFinite(v)) return;
+                        if (v > best && byId[rid]) { best = v; bestId = rid; }
+                    });
+                    if (!bestId) return;
+                    bits.push(sxCastNameText(pid) + " — \"" + byId[bestId] + "\" (+" + Math.round(best) + ")");
+                });
+                return bits.length ? "Why: " + bits.join("; ") : "";
+            } catch (_) { return ""; }
+        }
         function sxMatchDetail(kind, x) {
-            if ("strong" === kind) return `Combined match ${Math.round(x.score)}%. Matched direction: ${x.route ? sxDirectedPairText(x.route, !0) : "recorded both ways"}. ${sxPairDirectionText(x.id, x.ids[0], x.ids[1])}${sxMarkerCaveatText(x.markers)}`;
-            if ("curious" === kind) return `Combined match ${Math.round(x.score)}%. Curious about — discuss before deciding, with an easy opt-out. ${sxPairDirectionText(x.id, x.ids[0], x.ids[1])} Preferred possible route: ${x.route ? sxDirectedPairText(x.route, !0) : "recorded both ways"}.${sxMarkerCaveatText(x.markers)}`;
+            var base;
+            if ("strong" === kind) base = `Combined match ${Math.round(x.score)}%. Matched direction: ${x.route ? sxDirectedPairText(x.route, !0) : "recorded both ways"}. ${sxPairDirectionText(x.id, x.ids[0], x.ids[1])}${sxMarkerCaveatText(x.markers)}`;
+            else if ("curious" === kind) base = `Combined match ${Math.round(x.score)}%. Curious about — discuss before deciding, with an easy opt-out. ${sxPairDirectionText(x.id, x.ids[0], x.ids[1])} Preferred possible route: ${x.route ? sxDirectedPairText(x.route, !0) : "recorded both ways"}.${sxMarkerCaveatText(x.markers)}`;
             // Multi-pole pair detail (2026-11-16): the agreement is the
             // ruled per-pole comparison and the score is the Depth Factor
             // intensity (geometric mean of each member's strongest
@@ -332,14 +373,16 @@
             // gate - what counts as a "match" for the matches/curious
             // lists is still an open ruling (see the multi-pole
             // follow-up); Scribe lists the shared stance either way.
-            if ("pole-strong" === kind) return `Shared stance — agreement ${Math.round((x.agreement || 0) * 100)}%, Depth Factor intensity ${Math.round(x.score)}%. ${sxPairDirectionText(x.id, x.ids[0], x.ids[1])}${sxMarkerCaveatText(x.markers)}`;
-            if ("pole-curious" === kind) return `Mild shared stance — agreement ${Math.round((x.agreement || 0) * 100)}%, Depth Factor intensity ${Math.round(x.score)}%. ${sxPairDirectionText(x.id, x.ids[0], x.ids[1])} A mild stance is not a settled position.${sxMarkerCaveatText(x.markers)}`;
-            if ("group" === kind) return `Combined group match ${Math.round(x.score)}%. Matched directions: ${x.routes.map(e => sxDirectedPairText(e, !0)).join("; ")}. ` + x.ids.map(id => `${sxCastNameText(id)} — ${sxRatingProseText(sxDecodeTopicStance(x.id, id), x.id) || "no positive direction recorded"}`).join("; ") + ".";
-            return `${x.label} (${Math.round(x.score)}%${x.route ? `; ${sxDirectedPairText(x.route, !0)}` : ""}) — ${sxMarkerSummaryText(x.id, x.ids)}`;
+            else if ("pole-strong" === kind) base = `Shared stance — agreement ${Math.round((x.agreement || 0) * 100)}%, Depth Factor intensity ${Math.round(x.score)}%. ${sxPairDirectionText(x.id, x.ids[0], x.ids[1])}${sxMarkerCaveatText(x.markers)}`;
+            else if ("pole-curious" === kind) base = `Mild shared stance — agreement ${Math.round((x.agreement || 0) * 100)}%, Depth Factor intensity ${Math.round(x.score)}%. ${sxPairDirectionText(x.id, x.ids[0], x.ids[1])} A mild stance is not a settled position.${sxMarkerCaveatText(x.markers)}`;
+            else if ("group" === kind) base = `Combined group match ${Math.round(x.score)}%. Matched directions: ${x.routes.map(e => sxDirectedPairText(e, !0)).join("; ")}. ` + x.ids.map(id => `${sxCastNameText(id)} — ${sxRatingProseText(sxDecodeTopicStance(x.id, id), x.id) || "no positive direction recorded"}`).join("; ") + ".";
+            else base = `${x.label} (${Math.round(x.score)}%${x.route ? `; ${sxDirectedPairText(x.route, !0)}` : ""}) — ${sxMarkerSummaryText(x.id, x.ids)}`;
+            var why = sxMatchWhyLine(x);
+            return why ? base + "\n" + why : base;
         }
         function gdPairReport(e, t, sxSettings) {
                 // Scribe's pair percentage comes from the sync engine v1.1:
-                // the Play headline for play guides, the Conversation Kink
+                // the Play headline for scene guides, the Conversation Kink
                 // Factor for stories. No second formula survives here.
                 const pair = sxPairByIds(e, t, sxSettings), story = "porn" === scribeMode, u = [], p = [];
                 if (pair) pair.topics.forEach(rec => {
@@ -535,7 +578,7 @@
             // a topic is established when pairs with a MATCH outcome are a
             // strict majority of the relevant pairs, curious when MATCH or
             // CURIOUS FIT pairs are a strict majority.
-            // sxSettings (Scene Setter only) carries the session's
+            // sxSettings (Setter only) carries the session's
             // per-profile Heat/Veil into the group compute; Scribe callers
             // pass nothing and keep the unheated default.
             const grp = sxGroupCompute(e.map(x => sxProfileById(x)), sxSettings ? {
@@ -592,13 +635,30 @@
                 return [ `${sxCastNameText(e)} — INDIVIDUAL PROFILE`, `- Within shared ground: ${o.map(l).join("; ") || "none recorded"}.`, `- Individual desires and differences: ${s.map(l).join("; ") || "none recorded"}.`, isDisc ? "- Use individual-only details for character texture, reactions, and dialogue—not as permission to add a position outside the authoritative shared ground." : "- Use individual-only details for character texture, reactions, dialogue, and negotiation—not as permission to add an activity outside the authoritative shared ground." ].join(" ");
             }).join("  ");
         }
-        let sxNovelAiFields = null, scribeMode = "porn", scribeTarget = "grok", scribeCastKey = "", scribePromptCache = "", scribeLengthValue = "5", scribeLengthDisplay = "~5", scribeRequestText = "", scribeLengthUnit = "paragraphs", scribeDetailLevel = "balanced", scribeRigor = 4, scribeOperation = "cross", scribeGuideBriefText = "", scribeGuideBriefOrigin = "", scribeCounterpoint = !1, scribeEncounterHandoff = null, scribePrivateScope = null;
+        let sxNovelAiFields = null;
+        let scribeMode = "porn";
+        let scribeTarget = "grok";
+        let scribeCastKey = "";
+        let scribeLengthDisplay = "~5";
+        let scribeLengthUnit = "minutes";
+        let scribeDetailLevel = "balanced";
+        let scribeRigor = 4;
+        let scribePromptCache = "";
+        let scribeIllustrationText = "";
+        let scribeIllustrationBoundPrompt = null;
+        let scribeLengthValue = "30";
+        let scribeRequestText = "";
+        let scribeOperation = "exploration";
+        let scribeGuideBriefText = "";
+        let scribeGuideBriefOrigin = "";
+        let scribeEncounterHandoff = null;
+        let scribePrivateScope = null;
         // Mode resolution (refactor F5), stated plainly: the target list
         // mixes outside-AI targets (novelai, yobitch, strictai) with
         // tones (suggestive, explicit); anything unrecognized falls back
         // to the general-AI target "grok". The NovelAI target always
         // writes a story, whatever the caller asked for; the YoBitch
-        // target always writes a play guide; every other target follows
+        // target always writes a scene guide; every other target follows
         // the caller's mode ("treatment" for a multi-profile cast,
         // "porn" for a single profile).
         function sxResolveScribeMode(target, callerMode) {
@@ -631,55 +691,55 @@
                 displayName: "YoBitch",
                 shortName: "YoBitch",
                 storyMeta: "AI story",
-                head: () => "YoBitch play-guide prompt, ready to download and upload into Muse.",
-                title: () => "YoBitch play guide",
+                head: () => "YoBitch story-guide prompt, ready to download and upload into Muse.",
+                title: () => "YoBitch scene guide",
                 intro: () => "Includes slider ratings, all five topic markers, overlap results, limits, safeword decisions, and aftercare needs. Download it for the full guide.",
                 help: () => "Copy the full prompt below or download it as a text file, then give it to YoBitch in a Muse chat.",
-                note: (story, single) => `YoBitch play-guide prompt generated from ${single ? "the loaded profile, including limits, safeword decisions, and aftercare needs" : "the selected profiles, overlap results, limits, safewords, and aftercare needs"}.`
+                note: (story, single) => `YoBitch story-guide prompt generated from ${single ? "the loaded profile, including limits, safeword decisions, and aftercare needs" : "the selected profiles, overlap results, limits, safewords, and aftercare needs"}.`
             },
             strictai: {
                 displayName: "Strict AI",
                 shortName: "Strict AI",
                 storyMeta: "Strict-AI story",
                 head: () => "Toned-down prompt for Gemini, ChatGPT, or another strict AI, ready to download.",
-                title: story => story ? "Suggestive story" : "Toned-down play guide",
+                title: story => story ? "Suggestive story" : "Toned-down scene guide",
                 intro: () => "Uses suggestive, non-graphic language while preserving slider ratings, every topic marker, recorded boundaries, and roles.",
                 help: () => "Copy the prompt below or download it, then give it to Gemini, ChatGPT, or another strict AI.",
-                note: story => `Strict-AI ${story ? "story" : "play-guide"} prompt generated with suggestive, non-graphic language.`
+                note: story => `Strict-AI ${story ? "story" : "story-guide"} prompt generated with suggestive, non-graphic language.`
             },
             suggestive: {
                 displayName: "Suggestive",
                 shortName: "Suggestive",
                 storyMeta: "Suggestive story",
                 head: () => "Suggestive prompt for a moderately strict AI, ready to download.",
-                title: story => story ? "Suggestive story" : "Suggestive play guide",
+                title: story => story ? "Suggestive story" : "Suggestive scene guide",
                 intro: () => "Uses sensual, non-graphic language while preserving slider ratings, every topic marker, recorded boundaries, and roles.",
                 help: () => "Copy the prompt below or download it, then give it to a moderately strict AI such as Gemini, ChatGPT, or Claude.",
-                note: story => `Suggestive ${story ? "story" : "play-guide"} prompt generated with sensual, non-graphic language.`
+                note: story => `Suggestive ${story ? "story" : "story-guide"} prompt generated with sensual, non-graphic language.`
             },
             explicit: {
                 displayName: "Explicit",
                 shortName: "Explicit",
                 storyMeta: "Explicit story",
                 head: () => "Explicit prompt with a restrained tone, ready to download.",
-                title: story => story ? "Explicit story" : "Explicit play guide",
+                title: story => story ? "Explicit story" : "Explicit scene guide",
                 intro: () => "Uses restrained, explicit language while preserving slider ratings, every topic marker, recorded boundaries, and roles.",
                 help: () => "Copy the full prompt below or download it as a text file, then give it to Grok, Claude, or another capable AI.",
-                note: story => `Explicit ${story ? "story" : "play-guide"} prompt generated with restrained, explicit language.`
+                note: story => `Explicit ${story ? "story" : "story-guide"} prompt generated with restrained, explicit language.`
             },
             grok: {
                 displayName: "General AI",
                 shortName: "AI-agnostic",
                 storyMeta: "AI story",
-                head: story => sxScribeIsDiscussion() ? "AI-agnostic discussion prompt, ready to download and upload into Grok, Gemini, Claude, or another capable AI." : story ? "AI-agnostic story prompt, ready to download and upload into Grok, Gemini, Claude, or another capable AI." : "AI-agnostic play-guide prompt, ready to download.",
-                title: story => sxScribeIsDiscussion() && story ? "Informed discussion" : story ? "Literotica-style story" : "Play guide",
+                head: story => sxScribeIsDiscussion() ? "AI-agnostic discussion prompt, ready to download and upload into Grok, Gemini, Claude, or another capable AI." : story ? "AI-agnostic story prompt, ready to download and upload into Grok, Gemini, Claude, or another capable AI." : "AI-agnostic story-guide prompt, ready to download.",
+                title: story => sxScribeIsDiscussion() && story ? "Informed discussion" : story ? "Literotica-style story" : "Scene guide",
                 intro: (story, single) => sxScribeIsDiscussion() ? "Weighted from the recorded pole stances. Positions come only from the recorded stances; the discussion steelmans each side and follows the agreement where the profiles overlap." : story ? "Weighted from slider ratings and all five topic markers. Limits stay out; favorites lead; fantasy-only stays clearly imagined; already-tried becomes past experience." : single ? "Built from this profile’s slider ratings and all five topic markers. Limits and fantasy-only topics stay out of practical play." : "Built from compatible ratings, all five topic markers, and the filled negotiation checklist.",
                 help: () => "Copy the full prompt below or download it as a text file, then give it to Grok, Gemini, Claude, or another capable AI.",
-                note: (story, single) => sxScribeIsDiscussion() && story ? "AI-agnostic discussion prompt generated from the selected profile data." : story ? "AI-agnostic story prompt generated from the selected profile data." : `AI-agnostic play guide generated from ${single ? "the loaded profile" : "the current Group and negotiation checklist"}.`
+                note: (story, single) => sxScribeIsDiscussion() && story ? "AI-agnostic discussion prompt generated from the selected profile data." : story ? "AI-agnostic story prompt generated from the selected profile data." : `AI-agnostic scene guide generated from ${single ? "the loaded profile" : "the current Group and negotiation checklist"}.`
             }
         };
         // One-line expectation for each operation, shown under both
-        // operation choosers (Scribe and Scene Setter) so the user
+        // operation choosers (Scribe and Setter) so the user
         // knows what a choice will produce before picking it
         // (2026-11-29, Jason's ruling).
         function sxOperationExpectationText(op, castCount) {
@@ -688,47 +748,9 @@
                 cross: "Communion (⋈) — built from the connection between the profiles: complementary fits and shared ground, woven together.",
                 straight: "Common ground (⊙) — only the overlap: what every profile holds in common, sequenced to discover agreement.",
                 minus: `${minusName} (⊖) — built from the sharpest differences: each side in its strongest form, working toward understanding.`,
-                full_arc: "Full arc (⋈⊙⊖) — all three movements in sequence: connection, common ground, then the differences."
+                full_arc: "Full arc (⋈⊙⊖) — all three movements in sequence: connection, common ground, then the differences.",
+                exploration: "Co-explore the map — explore together; recorded ratings influence the route, no operation framing is forced."
             }[op] || "";
-        }
-        // Counterpoint (2026-12-02, owner ruling): when on, the
-        // second cast member is the explicitly chosen counter-profile.
-        // The role rides the name wherever the cast is listed (dialog
-        // cast line, brief, prompt CAST line) so it is visible, not
-        // implied. It is a label only — Counterpoint is not a fifth
-        // operation; the four operations are unchanged.
-        function sxCounterpointSuffix(id) {
-            return scribeCounterpoint && scribePartnerId && id === scribePartnerId ? " (counter-profile)" : "";
-        }
-        function sxCounterpointCastText(ids) {
-            return ids.filter(e => vt[e]).map(e => sxCastNameText(e) + sxCounterpointSuffix(e)).join(" + ");
-        }
-        // Show the Counterpoint checkbox only for a two-profile
-        // cast (the only cast a counter-profile indaba can run on),
-        // on any skin — discussion and Sex alike (2026-12-02, owner
-        // ruling: unhide on Sex); otherwise hide it and switch the
-        // mode off. When reset is passed (dialog open) the box
-        // starts unchecked.
-        // Also rewrites the dialog cast line with the role label and
-        // wires the checkbox (property assignment, so re-wiring is
-        // idempotent and never stacks handlers).
-        function sxSyncCounterpointField(reset) {
-            const field = e.byId("scribeCounterpointField"), box = e.byId("scribeCounterpoint");
-            const ids = (scribeCastIds || []).filter(e => vt[e]);
-            const show = 2 === ids.length;
-            if (!show) scribeCounterpoint = !1;
-            if (field) field.hidden = !show;
-            if (box) {
-                if (reset) box.checked = !1;
-                if (reset) scribeCounterpoint = !1;
-                box.onchange = () => {
-                    scribeCounterpoint = !!box.checked;
-                    sxSyncCounterpointField(!1);
-                };
-            }
-            const text = sxCounterpointCastText(ids.length ? ids : [ scribeLeadId ]);
-            if (e.byId("scribeChoiceProfiles")) e.byId("scribeChoiceProfiles").textContent = text;
-            if (e.byId("scribeProfiles")) e.byId("scribeProfiles").textContent = text;
         }
         function sxScribeTargetInfo(target) {
             return sxScribeTargets[target] || sxScribeTargets.grok;
@@ -740,9 +762,10 @@
         // Standalone callers (profile-save refresh) pass nothing and the
         // prep computes it itself, exactly as before.
         function sxScribeMatchData(ids, single) {
-            if (sxScribeIsDiscussion()) return sxEncounterMatchData(ids, single || ids.length < 2 ? "single" : scribeOperation || "cross", scribeEncounterHandoff?.settings);
+            if (sxScribeIsDiscussion()) return sxEncounterMatchData(ids, scribeOperation || "exploration", scribeEncounterHandoff?.settings);
             if (single || ids.length < 2) return sxCastMatchData(ids[0], null);
-            const op = scribeOperation || "cross";
+            const op = scribeOperation || "exploration";
+            if ("exploration" === op && typeof sxFullArcMatchData === "function") return sxFullArcMatchData(ids);
             if ("minus" === op && typeof sxMinusMatchData === "function") return sxMinusMatchData(ids);
             if ("straight" === op && typeof sxStraightMatchData === "function") return sxStraightMatchData(ids);
             if ("full_arc" === op && typeof sxFullArcMatchData === "function") return sxFullArcMatchData(ids);
@@ -768,7 +791,7 @@
         }
 
         // One parameterized phase-section builder (refactor F2): the
-        // Scribe and Scene Setter dialogs have identical phase controls
+        // Scribe and Setter dialogs have identical phase controls
         // apart from the element-ID prefix (scribePhase* / setterPhase*)
         // and one header sentence, both passed in here.
         function sxPhaseSection(prefix, header) {
@@ -781,13 +804,13 @@
             // Discussion phases (2026-11-16): on a vanilla skin the
             // Scribe dialog's phases are Opening / Development /
             // Closing (from the skin JSON's `scribe.phases` section),
-            // not Warm-up / Main phase / Cool-down. The Scene Setter
+            // not Warm-up / Main phase / Cool-down. The Setter
             // ("setter" prefix) is skinned the same way (2026-11-16):
             // on a moderation skin its phases are Opening / Development
             // / Closing from the skin JSON's `sceneSetter.phases`
             // section; on Sexcapades it keeps the scene phases.
             const isDisc = ("scribe" === prefix && sxScribeIsDiscussion()) || ("setter" === prefix && sxSetterIsModeration()),
-                spec = "setter" === prefix ? window.__SX_SETTER : window.__SX_SCRIBE,
+                spec = "setter" === prefix ? window.SX.SX_SETTER : window.SX.SX_SCRIBE,
                 ph = isDisc && spec && spec.phases ? spec.phases : null,
                 wLabel = ph && ph.warmup ? ph.warmup : "Warm-up",
                 mLabel = ph && ph.main ? ph.main : "Main phase",
@@ -802,7 +825,7 @@
             return sxPhaseSection("scribe", "Organize the output into the following phases, in this order, pacing each phase to its stated duration and transitioning clearly between phases:");
         }
         function setterPhaseSection() {
-            return sxPhaseSection("setter", sxSetterIsModeration() ? "Organize the discussion plan into the following phases, in this order, pacing each phase to its stated duration and transitioning clearly between phases:" : "Organize the play guide into the following phases, in this order, pacing each phase to its stated duration and transitioning clearly between phases:");
+            return sxPhaseSection("setter", sxSetterIsModeration() ? "Organize the scene guide into the following phases, in this order, pacing each phase to its stated duration and transitioning clearly between phases:" : "Organize the scene guide into the following phases, in this order, pacing each phase to its stated duration and transitioning clearly between phases:");
         }
         // Phase toggle wiring shared by both dialogs (refactor F2):
         // the prefix selects the dialog ("scribe" or "setter"); each
@@ -817,11 +840,14 @@
                 i && (i.addEventListener("change", a), a());
             });
         }
+        /* Self-wire on pack load (A2): core's boot-time call reaches
+           the bridge no-op before this pack exists. */
+        sxWirePhaseToggles("scribe"), sxWirePhaseToggles("setter");
         function setterDetailsSection() {
             const t = String(e.byId("setterDetails")?.value || "").trim();
             if (!t) return "";
-            if (sxSetterIsModeration()) return [ "DISCUSSION DETAILS — PROVIDED BY THE PARTICIPANTS", t, "Weave these details into the discussion plan wherever they fit the binding agreement above. If any part conflicts with a binding limit, an excluded topic, or another binding requirement, omit the conflicting part." ].join("\n");
-            return [ "SCENE DETAILS — PROVIDED BY THE PARTICIPANTS", t, "Weave these details into the play guide wherever they fit the binding negotiation checklist above. If any part conflicts with a hard limit, a red topic, or another binding requirement, omit the conflicting part." ].join("\n");
+            if (sxSetterIsModeration()) return [ "DISCUSSION DETAILS — PROVIDED BY THE PARTICIPANTS", t, "Weave these details into the scene guide wherever they fit the binding agreement above. If any part conflicts with a binding limit, an excluded topic, or another binding requirement, omit the conflicting part." ].join("\n");
+            return [ "SCENE DETAILS — PROVIDED BY THE PARTICIPANTS", t, "Weave these details into the scene guide wherever they fit the binding negotiation checklist above. If any part conflicts with a hard limit, a red topic, or another binding requirement, omit the conflicting part." ].join("\n");
         }
 
         // On-screen brief rendering (writers refactor, Phase 1):
@@ -838,10 +864,10 @@
             const curCountText = f && f.budgeted && f.totalCurious > f.curious.length
                 ? `Top ${f.curious.length} of ${f.totalCurious} curious`
                 : `${f.curious.length} curious`;
-            const opLabel = s ? "" : "full_arc" === scribeOperation ? "Full arc (⋈⊙⊖)" : "minus" === scribeOperation ? "Circle Minus (⊖)" : "straight" === scribeOperation ? "Common ground (⊙)" : "Communion (⋈)";
-            n(e.byId("sceneBriefMeta"), `<span>${sxEscapeHtmlText(b)}</span>${opLabel ? `<span>${sxEscapeHtmlText(opLabel)}</span>` : ""}<span>${u ? (isDisc ? "Informed discussion" : targetInfo.storyMeta) : `${k} play guide`}</span><span>Target ${sxEscapeHtmlText(scribeLengthValue)} ${unitWord(scribeLengthValue, scribeLengthUnit)} · ${sxEscapeHtmlText("detailed" === scribeDetailLevel ? "high detail" : "concise" === scribeDetailLevel ? "concise" : "balanced detail")}</span>${s ? "" : `<span>Cast ${sxWriterLeniency}</span>`}<span>${estCountText}</span><span>${curCountText}</span>${g.length ? `<span>${g.length} ${sxMarkLabel("fantasyonly").label.toLowerCase()} ${u ? (isDisc ? "kept as ideas" : "kept fictional") : "excluded"}</span>` : ""}${m.length ? `<span>${m.length} ${sxMarkLabel("alreadytried").label.toLowerCase()}</span>` : ""}<span>${f.limits} ${sxMarkLabel("limit").label.toLowerCase()}${1 === f.limits ? "" : "s"} excluded</span>`);
+            const opLabel = "exploration" === scribeOperation ? "Co-explore the map" : "Explore each other · " + ("full_arc" === scribeOperation ? "Full arc (⋈⊙⊖)" : "minus" === scribeOperation ? "Circle Minus (⊖)" : "straight" === scribeOperation ? "Straight (⊙)" : "Cross (⋈)");
+            n(e.byId("sceneBriefMeta"), `<span>${sxEscapeHtmlText(b)}</span>${opLabel ? `<span>${sxEscapeHtmlText(opLabel)}</span>` : ""}<span>${u ? (isDisc ? "Informed discussion" : targetInfo.storyMeta) : `${k} scene guide`}</span><span>Target ${sxEscapeHtmlText(scribeLengthValue)} ${unitWord(scribeLengthValue, scribeLengthUnit)} · ${sxEscapeHtmlText("detailed" === scribeDetailLevel ? "high detail" : "concise" === scribeDetailLevel ? "concise" : "balanced detail")}</span>${s ? "" : `<span>Cast ${sxWriterLeniency}</span>`}<span>${estCountText}</span><span>${curCountText}</span>${g.length ? `<span>${g.length} ${sxMarkLabel("fantasyonly").label.toLowerCase()} ${u ? (isDisc ? "kept as ideas" : "kept fictional") : "excluded"}</span>` : ""}${m.length ? `<span>${m.length} ${sxMarkLabel("alreadytried").label.toLowerCase()}</span>` : ""}<span>${f.limits} ${sxMarkLabel("limit").label.toLowerCase()}${1 === f.limits ? "" : "s"} excluded</span>`);
             const establishedLabels = f.established.map(e => e.label).join(" · ") || "None recorded", curiousLabels = f.curious.map(e => e.label).join(" · ") || "None recorded";
-            e.byId("sceneNegotiationTitle").textContent = u ? (isDisc ? ("minus" === scribeOperation ? "Circle Minus ingredients" : "straight" === scribeOperation ? "Common ground ingredients" : "full_arc" === scribeOperation ? "Full arc ingredients (3 movements)" : "Discussion ingredients") : ("minus" === scribeOperation ? "Contrasting story ingredients" : "Story ingredients")) : "Negotiation notes";
+            e.byId("sceneNegotiationTitle").textContent = u ? (isDisc ? ("exploration" === scribeOperation ? "Exploration ingredients" : "minus" === scribeOperation ? "Circle Minus ingredients" : "straight" === scribeOperation ? "Straight ingredients" : "full_arc" === scribeOperation ? "Full arc ingredients (3 movements)" : "Cross ingredients") : ("minus" === scribeOperation ? "Contrasting story ingredients" : "Story ingredients")) : "Negotiation notes";
             const roleDynamicItem = p.length ? `<li><strong>Established role dynamic</strong><span>${sxEscapeHtmlText(h)} Keep these dominant/submissive roles stable; do not suggest switching them.</span></li>` : "";
             if (u) n(e.byId("sceneNegotiation"), `<li><strong>Cast</strong><span>${sxEscapeHtmlText(s ? (isDisc ? d : d + " with an unnamed adult partner") : w)}</span></li>${roleDynamicItem}<li><strong>${isDisc ? "Established stances" : "Want to do"}</strong><span>${sxEscapeHtmlText(establishedLabels)}</span></li><li><strong>${isDisc ? "Curious stances" : "Curious about"}</strong><span>${sxEscapeHtmlText(curiousLabels)}</span></li>${g.length ? `<li><strong>${sxMarkLabel("fantasyonly").label}</strong><span>${sxEscapeHtmlText(g.map(e => e.label).join(" · "))}. ${isDisc ? "Keep these as ideas; they do not signal a real-world position." : "Keep these fictional; they do not signal real-world willingness."}</span></li>` : ""}${m.length ? `<li><strong>${sxMarkLabel("alreadytried").label}</strong><span>${sxEscapeHtmlText(m.map(e => e.label).join(" · "))}. Past experience may shape the story without inventing details.</span></li>` : ""}`); else {
                 const t = s ? `<li><strong>Source profile</strong><span>${sxEscapeHtmlText(d)} only. A partner’s preferences are not assumed.</span></li>` : `<li><strong>Group profiles</strong><span>${sxEscapeHtmlText(w)}</span></li>`;
@@ -861,10 +887,183 @@
             renderPhaseList("sceneAftercare", u ? [] : f.aftercare, u ? (isDisc ? "Close by drawing the threads together." : "End with a satisfying erotic denouement after the climax.") : "No aftercare preference is recorded. Agree on aftercare before beginning.");
         }
 
+        // Scribe illustration store (2026-12-07, owner-ordered): the talk
+        // the Scribe prepared — either generated in-app via BYOK (sent with
+        // the "Send to Steward" button) or pasted back from an external AI.
+        // It rides to the Steward room as discussion material alongside the
+        // original guide. Binding rule (fail-closed): a bound illustration
+        // is carried only while it still illustrates the current Scribe
+        // prompt; once the prompt changes, the illustration stops riding
+        // instead of going stale. An unbound illustration (direct paste
+        // into the Steward room, no Scribe prompt to bind to) is always
+        // carried while set. The stored text is never destroyed by the
+        // binding check — only the getter withholds it.
+        function sxGetScribeIllustration() {
+            var t = String(scribeIllustrationText || "").trim();
+            if (!t) return "";
+            if (scribeIllustrationBoundPrompt !== null && scribeIllustrationBoundPrompt !== scribePromptCache) return "";
+            return t;
+        }
+        window.__sxSetScribeIllustration = function(text, bindToCurrentPrompt) {
+            scribeIllustrationText = String(text || "").trim();
+            scribeIllustrationBoundPrompt = bindToCurrentPrompt ? scribePromptCache : null;
+        };
+        window.__sxGetScribeIllustration = sxGetScribeIllustration;
+        // One-flush pipeline (2026-12-16): the Scribe prompt is built
+        // locally, with no LLM call. Expose the current built prompt so
+        // Sentinel can carry its details into the single facilitator
+        // prompt instead of asking an LLM to generate/illustrate first.
+        window.SX.sxCurrentScribePromptText = function() { return String(scribePromptCache || ""); };
+        // A Scribe-only Steward room starts from canonical eligible topics,
+        // never from generated fiction or imagined participant speech.
+        window.SX.sxScribeStewardContext = function() {
+            const ids = (scribeCastIds || []).filter(id => vt[id]);
+            // Exploration continuity (2026-12-16): a single-rating
+            // or blank profile carries into the room exactly as a
+            // rich one does — same journey, ratings influencing the
+            // route.
+            // Pipeline carry (2026-12-17 bug): zero cast used to
+            // return null even after a story/discussion prompt was
+            // built locally, so the Room step found no Scribe
+            // material. A built prompt (or brief) is material:
+            // carry form/brief/length with doorway topics from the
+            // map-talk selection / guided ladder, capped — the
+            // whole map is scope, not an agenda.
+            if (!ids.length) {
+                var briefText = String(scribeGuideBriefText || "").trim();
+                var promptBuilt = !!String(scribePromptCache || "").trim();
+                var mtCtx = window.SX && window.SX.sxMapTalkContext;
+                if (!promptBuilt && !briefText && !mtCtx) return null;
+                var scopeIds = [];
+                try {
+                    scopeIds = window.SX.sxScribeScopeIds();
+                } catch (_) { scopeIds = []; }
+                var zeroDoorwayIds = scopeIds.slice();
+                if (!zeroDoorwayIds.length || zeroDoorwayIds.length > 24) {
+                    var ladderIds = [];
+                    try {
+                        var ladder = window.SX && typeof window.SX.SX_GUIDED_LADDER === "function"
+                            ? window.SX.SX_GUIDED_LADDER() : null;
+                        if (ladder && ladder.phases && ladder.phases[0]) ladderIds = ladder.phases[0].ids || [];
+                    } catch (_) { ladderIds = []; }
+                    var pool = (mtCtx && Array.isArray(mtCtx.topicIds) && mtCtx.topicIds.length)
+                        ? mtCtx.topicIds : zeroDoorwayIds;
+                    var poolSet = new Set(pool);
+                    zeroDoorwayIds = ladderIds.filter(id => poolSet.has(id)).slice(0, 12);
+                    if (!zeroDoorwayIds.length) zeroDoorwayIds = pool.slice(0, 12);
+                    // Pre-1705 built prompt with no scope/map-talk pool:
+                    // ladder doorway topics themselves are the agenda.
+                    if (!zeroDoorwayIds.length) zeroDoorwayIds = ladderIds.slice(0, 12);
+                }
+                if (!zeroDoorwayIds.length) return null;
+                return { castIds: [], operation: "exploration", mode: "co_explore",
+                    topicIds: zeroDoorwayIds,
+                    guideText: "UNTIMED CONVERSATIONAL SCOPE — not a scene guide, not consent to activities.\nMode: Co-explore the map — recorded ratings are doorways that influence the route, never the boundary of the talk.",
+                    illustration: sxGetScribeIllustration(),
+                    promptText: String(scribePromptCache || ""),
+                    form: sxScribeForm(), delivery: sxScribeDelivery(),
+                    length: scribeLengthValue, lengthUnit: scribeLengthUnit,
+                    detail: scribeDetailLevel, brief: briefText,
+                    isModeration: sxScribeIsDiscussion(), rev: 1,
+                    includeHardExcluded: false, discussionOnly: true };
+            }
+            const raw = sxScribeMatchData(ids, ids.length < 2);
+            const plan = sxEncounterPlan(ids, scribeOperation, {
+                match: raw, length: scribeLengthValue, unit: scribeLengthUnit, detail: scribeDetailLevel,
+                customizedBrief: Boolean(String(scribeGuideBriefText || "").trim()),
+                selectedIds: scribeEncounterHandoff?.topicIds || window.SX.sxScribeScopeIds(),
+                exactScope: Array.isArray(scribeEncounterHandoff?.topicIds)
+            });
+            if (plan.unavailableSelected?.length && Array.isArray(scribeEncounterHandoff?.topicIds)) return null;
+            const topics = [...plan.established, ...plan.curious].filter(x => !x.fantasyOnly && ids.every(id => sxTopicPassesVeil(x.id, id)));
+            // Sparse scope is doorways, not a boundary: top the
+            // agenda up with ladder exploration topics so one
+            // rating never collapses the room to one topic.
+            const doorwayIds = [];
+            if (plan.operation === "exploration" && topics.length < 8 && typeof window.SX.sxMapTalkTopics === "function") {
+                const have = new Set(topics.map(x => x.id));
+                for (const t of window.SX.sxMapTalkTopics()) {
+                    if (topics.length >= 8) break;
+                    if (have.has(t.id)) continue;
+                    if (!ids.every(id => sxTopicPassesVeil(t.id, id))) continue;
+                    topics.push({id: t.id, label: t.label, explorationDoorway: true});
+                    doorwayIds.push(t.id);
+                }
+            }
+            if (!topics.length) return null;
+            const mode = plan.operation === "exploration" ? "co_explore" : "explore_each_other";
+            const lines = topics.map(x => "- " + sxSceneNodeLabel(x.id, ids) + (x.primaryOp ? " (" + x.primaryOp + ")" : "") + (x.explorationDoorway ? " (exploration doorway — no position recorded yet)" : ""));
+            return {castIds: ids, operation: plan.operation, mode: mode, topicIds: topics.map(x => x.id),
+                guideText: "UNTIMED CONVERSATIONAL SCOPE — not a scene guide, not consent to activities.\nMode: " + (mode === "co_explore" ? "Co-explore the map — recorded ratings are doorways that influence the route, never the boundary of the talk." : "Explore each other through the selected operation.") + "\n" + lines.join("\n"),
+                illustration: sxGetScribeIllustration(),
+                promptText: String(scribePromptCache || ""),
+                form: sxScribeForm(), delivery: sxScribeDelivery(),
+                length: scribeLengthValue, lengthUnit: scribeLengthUnit,
+                detail: scribeDetailLevel,
+                brief: String(scribeGuideBriefText || "").trim(),
+                isModeration: sxScribeIsDiscussion(), rev: 1, includeHardExcluded: false, discussionOnly: true};
+        };
+        // Personal Scribe paste-back (owner order 2026-12-11): the
+        // same predicted-ratings loop Setter and the
+        // zero-profile talk already run, for a discussion Scribe
+        // with profiles selected. The prompt asks for the talk plus
+        // the predicted-ratings (and predicted-reasons) block in
+        // the shared format; the paste-back box parses it and the
+        // predictions wait on the Hot List — nothing is recorded
+        // until each one is confirmed there. The predictions are
+        // drafted from what the person said, kept out of the talk
+        // itself: capture never turns the talk into an interview,
+        // and no question is owed to the listener. Returns the
+        // prompt section, or "" when the loop cannot run honestly
+        // (no topics, no shared instruction, or two cast members
+        // sharing a first name — the block attributes by name, so
+        // a collision fails closed rather than guessing).
+        function sxScribeRatingPasteSection(castIds, topicIds) {
+            window.SX.sxScribeRatingPasteContext = null;
+            var ids = (topicIds || []).filter(Boolean);
+            var cast = (castIds || []).filter(Boolean);
+            if (!ids.length || !cast.length) return "";
+            if (!window.SX || typeof window.SX.sxPredictedRatingsInstruction !== "function") return "";
+            var participants = cast.map(function (id) {
+                return { id: id, name: sxCastNameText(id) };
+            });
+            var seenNames = {}, duplicate = false;
+            participants.forEach(function (person) {
+                var key = String(person.name || "").toLowerCase();
+                if (!key || seenNames[key]) duplicate = true;
+                seenNames[key] = true;
+            });
+            if (duplicate) return "";
+            // Widget instruction already rides the discussion
+            // composer — opt out here so it appears once.
+            var opts = participants.length > 1 ? { participants: participants, widget: false } : { widget: false };
+            var parts = [
+                sxScribeIsDiscussion()
+                    ? "PREDICTED RATINGS FOR THIS TALK — after the finished talk, look back over everything each person said in the conversation and forecast their likely post-indaba positions in the block below: a genuine prediction, not a reproduction of the ratings they came in with. The block is separate from the talk: never interrupt the talk to ask for a rating, never end a section with a question owed to the listener, and never let the capture turn the talk into an interview."
+                    : "STORY RECEIPT — when the story is finished (one-shot: after the complete story; installments: only when the person draws the story to a close), look back over what the session surfaced — positions the person endorsed, redirected toward, or reacted to in character or out of it — and forecast their likely positions in the block below: a genuine prediction, not a reproduction of the ratings they came in with, and never a claim that fiction is testimony. The receipt sits after and outside the story: never interrupt the story to ask for a rating, and never let the capture turn the story into an interview. Include the FUTURE_QUESTIONS block with questions for pondering and the next conversation.",
+                window.SX.sxPredictedRatingsInstruction(ids, opts)
+            ];
+            if (typeof window.SX.sxPredictedReasonsInstruction === "function") {
+                parts.push(window.SX.sxPredictedReasonsInstruction(ids, opts));
+            }
+            window.SX.sxScribeRatingPasteContext = {
+                topicIds: ids.slice(),
+                participants: participants
+            };
+            return parts.join("\n\n");
+        }
         function sxBuildScribePrompt(precomputed) {
             scribePrivateScope = null;
-            if (typeof window.__sxSyncPrivateIndabaButton === "function") window.__sxSyncPrivateIndabaButton();
-            if (!vt[scribeLeadId]) return;
+            if (typeof window.SX.sxSyncPrivateIndabaButton === "function") window.SX.sxSyncPrivateIndabaButton();
+            if (!vt[scribeLeadId]) {
+                // Zero profiles (owner ruling 2026-12-09): Scribe
+                // talks about the map itself, driven by the standard
+                // dialog controls. Route to the dialog's own builder
+                // (defense in depth — the Generate handler routes
+                // there first).
+                sxBuildMapDiscussionFromDialog();
+                return;
+            }
             const requestedCastIds = scribeCastIds.filter(e => vt[e]), castIds = requestedCastIds.length ? requestedCastIds : [ scribeLeadId ], isSingle = 1 === castIds.length;
             // Missing gender/orientation is handled neutrally downstream
             // (unspecified wording, neutral pronouns): it no longer
@@ -877,29 +1076,74 @@
                 peak: rawMatchData.peak.filter(e => !e.fantasyOnly),
                 aftercare: rawMatchData.aftercare.filter(e => !e.fantasyOnly)
             });
-            const promptMatchData = isStory && sxScribeIsDiscussion() ? sxEncounterPlan(castIds, scribeOperation, {match:filteredMatchData, length:scribeLengthValue, unit:scribeLengthUnit, detail:scribeDetailLevel, customizedBrief: Boolean(String(scribeGuideBriefText || "").trim()), selectedIds: scribeEncounterHandoff?.topicIds || Array.from(e.byId("scribeEncounterScope")?.querySelectorAll("input:checked") || [], x=>x.value), exactScope: Array.isArray(scribeEncounterHandoff?.topicIds)}) : sxBudgetPromptMatchData(filteredMatchData);
-            if (promptMatchData.unavailableSelected?.length) {
-                e.byId("sceneAvailability").textContent = scribeEncounterHandoff ? "The customized encounter contains topics no longer eligible. Return to Scene Setter and revise the plan before generating." : "One or more selected topics are no longer eligible. Refresh your topic selection before generating.";
+            const promptMatchData = isStory && sxScribeIsDiscussion() ? sxEncounterPlan(castIds, scribeOperation, {match:filteredMatchData, length:scribeLengthValue, unit:scribeLengthUnit, detail:scribeDetailLevel, customizedBrief: Boolean(String(scribeGuideBriefText || "").trim()), selectedIds: scribeEncounterHandoff?.topicIds || window.SX.sxScribeScopeIds(), exactScope: Array.isArray(scribeEncounterHandoff?.topicIds)}) : sxBudgetPromptMatchData(filteredMatchData);
+            // Only an exact Setter handoff blocks on ineligible
+            // topics. A user's own map/outline picks that are
+            // ineligible for this cast (Veiled, fantasy-only,
+            // excluded, unrated — a branch tap sweeps them in)
+            // are dropped by the plan, never leaked and never
+            // a Generate dead-end.
+            if (promptMatchData.unavailableSelected?.length && scribeEncounterHandoff) {
+                e.byId("sceneAvailability").textContent = scribeEncounterHandoff ? "The customized encounter contains topics no longer eligible. Return to Setter and revise the plan before generating." : "One or more selected topics are no longer eligible. Refresh your topic selection before generating.";
                 e.byId("scenePromptText").value = ""; scribePromptCache = ""; scribePrivateScope = null;
-                if (typeof window.__sxSyncPrivateIndabaButton === "function") window.__sxSyncPrivateIndabaButton();
+                if (typeof window.SX.sxSyncPrivateIndabaButton === "function") window.SX.sxSyncPrivateIndabaButton();
                 e.byId("sceneBrief").hidden = true; return;
             }
             const allowedPromptIds = new Set([ ...promptMatchData.established.map(e => e.id), ...promptMatchData.curious.map(e => e.id) ]);
             const fantasyTopics = [ ...rawMatchData.established, ...rawMatchData.curious ].filter(e => e.fantasyOnly && allowedPromptIds.has(e.id)), triedTopics = [ ...rawMatchData.established, ...rawMatchData.curious ].filter(e => e.alreadyTried && (isStory || !e.fantasyOnly) && allowedPromptIds.has(e.id));
-            if (!(promptMatchData.established.length + promptMatchData.curious.length)) return e.byId("sceneAvailability").textContent = sxScribeIsDiscussion() ? "No strong or mild stances are recorded yet." : !isStory && fantasyTopics.length ? "Only fantasy-only topics are available. Add a real-world interest before creating a practical play guide." : "No favorites, positive interests, or curious ratings are available yet.",
-            e.byId("scenePromptText").value = "", scribePromptCache = "", scribePrivateScope = null,
-            (typeof window.__sxSyncPrivateIndabaButton === "function" && window.__sxSyncPrivateIndabaButton()),
-            void (e.byId("sceneBrief").hidden = !0);
+            if (!(promptMatchData.established.length + promptMatchData.curious.length)) {
+                // No recorded stances for this cast. A selected cast is
+                // still a personal talk (2026-12-11 fix): a profile with
+                // no ratings yet gets a prompt that elicits positions,
+                // not an empty field. The zero-profile (map talk) case
+                // never reaches here — it is routed to the map-talk
+                // builder above. Only the fantasy-only case keeps the
+                // old empty-prompt behavior: those topics are
+                // deliberately excluded from a practical guide.
+                if (!isStory && fantasyTopics.length) return e.byId("sceneAvailability").textContent = "Only fantasy-only topics are available. Add a real-world interest before creating a practical scene guide.",
+                e.byId("scenePromptText").value = "", scribePromptCache = "", scribePrivateScope = null,
+                (typeof window.SX.sxSyncPrivateIndabaButton === "function" && window.SX.sxSyncPrivateIndabaButton()),
+                void (e.byId("sceneBrief").hidden = !0);
+                e.byId("sceneAvailability").textContent = sxScribeIsDiscussion() ? "No strong or mild stances are recorded yet." : "No favorites, positive interests, or curious ratings are available yet.";
+                // Fall through: compose with the empty match data. The
+                // composers render "None recorded." sections and the
+                // SCOPE line frames the talk as eliciting positions.
+            }
             scribePrivateScope = isSingle && isStory && sxScribeIsDiscussion() ? {profileId:castIds[0], topicIds:promptMatchData.established.concat(promptMatchData.curious).map(x=>x.id)} : null;
-            if (typeof window.__sxSyncPrivateIndabaButton === "function") window.__sxSyncPrivateIndabaButton();
-            const establishedKindLabel = isSingle ? "favorite / interest" : "compatible interest", castSummary = castIds.map(e => `${sxCastNameText(e)} · ${sxGenderLabelsText(rt[e]) || "gender unspecified"} · ${sxOrientationLabelsText(ot[e]) || "orientation unspecified"}`).join(" + "), castNames = castIds.map(e => sxCastNameText(e) + sxCounterpointSuffix(e)), castNameList = castNames.length < 2 ? castNames[0] : 2 === castNames.length ? castNames.join(" and ") : `${castNames.slice(0, -1).join(", ")}, and ${castNames[castNames.length - 1]}`, targetInfo = sxScribeTargetInfo(scribeTarget), targetDisplayName = targetInfo.displayName;
+            if (typeof window.SX.sxSyncPrivateIndabaButton === "function") window.SX.sxSyncPrivateIndabaButton();
+            const establishedKindLabel = isSingle ? "favorite / interest" : "compatible interest", castSummary = castIds.map(e => `${sxCastNameText(e)} · ${sxGenderLabelsText(rt[e]) || "gender unspecified"} · ${sxOrientationLabelsText(ot[e]) || "orientation unspecified"}`).join(" + "), castNames = castIds.map(e => sxCastNameText(e)), castNameList = castNames.length < 2 ? castNames[0] : 2 === castNames.length ? castNames.join(" and ") : `${castNames.slice(0, -1).join(", ")}, and ${castNames[castNames.length - 1]}`, targetInfo = sxScribeTargetInfo(scribeTarget), targetDisplayName = targetInfo.displayName;
             const promptCtx = { castIds, isSingle, isStory, leadName, castNames, castNameList, castSummary, establishedKindLabel, targetInfo, targetDisplayName, roleDynamics, roleDynamicText, fantasyTopics, triedTopics, promptMatchData, sections: null };
             sxRenderScribeBrief(promptCtx);
             promptCtx.sections = sxScribeSharedSections(castIds, isSingle, isStory, roleDynamics, promptMatchData, fantasyTopics, triedTopics);
-            const composedPrompt = isStory ? (sxScribeIsDiscussion() ? sxComposeScribeDiscussion(promptCtx) : sxComposeScribeStory(promptCtx)) : sxComposeScribeGuide(promptCtx), finalPrompt = sxFinishScribePrompt(composedPrompt, promptCtx);
+            const composedPrompt = isStory ? (sxScribeIsDiscussion() ? sxComposeScribeDiscussion(promptCtx) : sxScribeExplicitCeiling() ? sxComposeScribeStory(promptCtx) : sxComposeScribeStoryVanilla(promptCtx)) : sxComposeScribeGuide(promptCtx);
+            let finalPrompt = sxFinishScribePrompt(composedPrompt, promptCtx);
+            // Paste-back loop (owner order 2026-12-11): discussion
+            // Scribe only — a story or scene guide records no
+            // ratings. A new prompt voids suggestions pasted for
+            // the old one, same freshness rule as the zero-profile
+            // builder.
+            // Story receipt (2026-12-14): a story session returns
+            // discoveries through the same paste-back grammar as a
+            // discussion — ratings/reasons surfaced, future
+            // questions — after the story, never inside it.
+            const ratingSection = isStory
+                ? sxScribeRatingPasteSection(castIds, promptMatchData.established.concat(promptMatchData.curious).map(x => x.id))
+                : (window.SX.sxScribeRatingPasteContext = null, "");
+            if (ratingSection) finalPrompt = [finalPrompt, ratingSection].join("\n\n");
+            const scribeSugg = e.byId("scribeRatingSuggestions");
+            if (scribeSugg) { scribeSugg.replaceChildren(); scribeSugg.hidden = true; }
+            const scribeRStatus = e.byId("scribeRatingStatus");
+            if (scribeRStatus) scribeRStatus.textContent = "";
             scribePromptCache = finalPrompt, e.byId("scenePromptText").value = scribePromptCache, e.byId("sceneAvailability").textContent = targetInfo.note(isStory, isSingle) + (promptMatchData.recommendLonger ? " Your customized encounter exceeds this length target; consider a longer output." : ""), 
-            e.byId("sceneDownloadStatus").textContent = "", e.byId("copyScenePrompt").textContent = "Copy", 
+            e.byId("sceneDownloadStatus").textContent = "", e.byId("copyScenePrompt").textContent = "Copy prompt", 
             e.byId("sceneBrief").hidden = !1;
+            // Show the prompt itself (2026-12-11): the textarea sat
+            // inside a closed "No AI key?" disclosure, so a
+            // generated prompt was invisible and its Copy button
+            // read as a bare "Copy" at the panel's edge. Open the
+            // disclosure on generation so where the prompt went is
+            // plain.
+            if (e.byId("scribeManualPath")) e.byId("scribeManualPath").open = true;
         }
         // Scribe dialog prep counts (refactor F8): the count
         // computation, split out of the dialog prep below. It reads
@@ -910,15 +1154,15 @@
         // and the availability line; it writes no dialog state.
         function sxScribeCounts(precomputed, ids, isSingle) {
             const l = precomputed || sxScribeMatchData(ids, isSingle), c = l.established.length, d = l.curious.length, u = ids.filter(e => sxMissingDetailKeys(e).length), p = c + d;
-            const op = isSingle ? "cross" : (scribeOperation || "cross");
-            const opName = op === "minus" ? "circle minus" : op === "straight" ? "common ground" : op === "full_arc" ? "full-arc" : "communion";
+            const op = scribeOperation || "exploration";
+            const opName = op === "exploration" ? "co-explore the map" : op === "minus" ? "explore each other · circle minus" : op === "straight" ? "explore each other · straight" : op === "full_arc" ? "explore each other · full arc" : "explore each other · cross";
             return {
                 data: l,
                 established: c,
                 curious: d,
                 missing: u,
                 total: p,
-                availability: p ? `${c} established ${1 === c ? "item" : "items"} and ${d} curious ${1 === d ? "topic" : "topics"} ready (${opName}), weighted by each person’s ratings.` : isSingle ? "Mark a topic Favorite, rate it above curious, or record a curious rating to build a scene brief." : "Add compatible positive or curious ratings to build a scene brief."
+                availability: p ? `${c} established ${1 === c ? "item" : "items"} and ${d} curious ${1 === d ? "topic" : "topics"} ready (${opName}) — recorded ratings influence the route; the whole map stays open.` : "Nothing recorded yet — co-exploring the map from a blank start is the same journey; positions get discovered as you talk."
             };
         }
         // Scribe dialog prep (refactor F8): the heading, brief title,
@@ -939,36 +1183,15 @@
             if (e.byId("sceneBriefIntro")) e.byId("sceneBriefIntro").textContent = info.intro(story, i);
             if (e.byId("scenePromptHelp")) e.byId("scenePromptHelp").textContent = info.help();
 
-            // Operation Chooser (Spec Part 3):
-            const opField = e.byId("scribeOperationField");
-            if (opField) {
-                if (i) {
-                    opField.hidden = true;
-                } else {
-                    opField.hidden = false;
-                    const minusLabel = e.byId("scribeOpMinusLabel");
-                    if (minusLabel) {
-                        minusLabel.textContent = "Circle Minus (⊖)";
-                    }
-                    const isDisc = sxScribeIsDiscussion();
-                    const defaultOp = isDisc ? "full_arc" : "cross";
-                    const checkedRadio = document.querySelector('input[name="scribeOperation"]:checked');
-                    if (!checkedRadio) {
-                        const targetRadio = e.byId(defaultOp === "full_arc" ? "scribeOpFullArc" : defaultOp === "minus" ? "scribeOpMinus" : defaultOp === "straight" ? "scribeOpStraight" : "scribeOpCross");
-                        if (targetRadio) targetRadio.checked = true;
-                        scribeOperation = defaultOp;
-                    } else {
-                        scribeOperation = checkedRadio.value;
-                    }
-                }
-            }
+            // Mode hierarchy (2026-12-16): Form beside Mode, with
+            // operations under Explore each other. The field stays
+            // visible at every cast size — Co-explore is a real
+            // choice, not an absence — and the sync in
+            // 05-compatibility owns defaulting from pre-ratings.
+            if (typeof sxSyncScribeOperationField === "function") sxSyncScribeOperationField();
 
             const counts = sxScribeCounts(precomputed, n, i);
-            // Counterpoint: keep the checkbox visible only for a
-            // two-profile discussion cast; no reset here (the refresh
-            // path must not wipe a choice the user already made).
-            if (typeof sxSyncCounterpointField === "function") sxSyncCounterpointField(!1);
-            if (typeof window.__sxSyncScribePresentation === "function") window.__sxSyncScribePresentation(!1);
+            if (typeof window.SX.sxSyncScribePresentation === "function") window.SX.sxSyncScribePresentation(!1);
             if (e.byId("sceneAvailability")) e.byId("sceneAvailability").textContent = counts.availability;
             if (e.byId("sceneBrief")) e.byId("sceneBrief").hidden = !0;
             // Draft ownership (writers refactor): the generated prompt
@@ -980,4 +1203,374 @@
             resetDraft && (scribePromptCache = "", e.byId("scenePromptText") && (e.byId("scenePromptText").value = ""));
             e.byId("sceneDownloadStatus").textContent = "";
         }
+
+        // ---- Zero-profile — Scribe side (2026-12-07, reworked) ----
+        // Scribe with no profile loaded is a discussion (indaba)
+        // about the map itself, carried by a generic
+        // narrator/moderator; the archetype voices' RECORDED
+        // positions are the material. The composer
+        // sxComposeScribeDiscussion is reused unchanged; only the
+        // match data and the dialog prep are zero-profile-specific.
+        // The Generate path here AWAITS the lazy Scribe pack load
+        // before composing — it never inherits the personal Generate
+        // handler's race. (That handler, in 05-compatibility.js,
+        // branches on zero profiles and calls the builder here, so
+        // the dialog's single Generate button serves both paths.)
+        function sxMapTalkMatchData(skinId, topicIds, archetypeIds, operation) {
+            var ref = window.SX && window.SX.sxMapTalkReference;
+            var empty = { established: [], curious: [], warmup: [], escalation: [], peak: [], aftercare: [], movements: {}, budgeted: false, recommendLonger: false };
+            if (!ref || !ref.ratings) return empty;
+            var ids = (archetypeIds || []).filter(function (id) { return !!ref.ratings[id]; });
+            if (!ids.length) return empty;
+            // A map talk is always a discussion, even on a story-genre
+            // skin (Sex): the match builders choose their per-item
+            // detail wording from sxScribeIsDiscussion(), so the
+            // skin's scribe genre is held at "discussion" for the
+            // duration of this synchronous computation and restored
+            // before returning. No await inside: no interleaving.
+            var prevForm = sxScribeFormChoiceGet();
+            var raw;
+            try {
+                sxScribeFormChoiceSet("discussion");
+                var op = operation || "exploration";
+                raw = sxEncounterMatchData(ids, op);
+            } finally {
+                sxScribeFormChoiceSet(prevForm);
+            }
+            if (!raw) return empty;
+            // Scope to the picked topics: the talk stays inside the
+            // selected topics on the current skin.
+            var picked = new Set(topicIds || []);
+            var filter = function (xs) { return (xs || []).filter(function (x) { return picked.has(x.id); }); };
+            var movements = {};
+            if (raw.movements) Object.keys(raw.movements).forEach(function (k) { movements[k] = filter(raw.movements[k]); });
+            var est = filter(raw.established), cur = filter(raw.curious);
+            // First Ladder order (owner ruling 2026-12-09): the talk
+            // walks the Guided Ladder — most revealing questions
+            // first — with settled questions moved after the live
+            // ones (they are pre-filled, not opened with). The
+            // helper is in core (05b3); without it, keep the
+            // engine's order.
+            if (window.SX && typeof window.SX.sxMapTalkOrderItems === "function") {
+                try {
+                    est = window.SX.sxMapTalkOrderItems(est);
+                    cur = window.SX.sxMapTalkOrderItems(cur);
+                } catch (e) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("05b-scribe.js:1252", e); }
+            }
+            var rawCount = (raw.established || []).length + (raw.curious || []).length;
+            return {
+                mode: raw.mode || (ids.length < 2 ? "single" : ids.length === 2 ? "pair" : "group"),
+                operation: operation || "exploration",
+                limits: raw.limits || 0,
+                established: est,
+                curious: cur,
+                warmup: filter(raw.warmup),
+                escalation: filter(raw.escalation),
+                peak: filter(raw.peak),
+                aftercare: filter(raw.aftercare),
+                movements: movements,
+                budgeted: (est.length + cur.length) < rawCount,
+                recommendLonger: false,
+                totalEstablished: est.length,
+                totalCurious: cur.length
+            };
+        }
+        function sxMapTalkOpName(op) {
+            return op === "exploration" ? "Co-explore the map" : op === "minus" ? "Circle Minus (⊖)" : op === "straight" ? "Straight (⊙)" : op === "full_arc" ? "Full arc (⋈⊙⊖)" : "Cross (⋈)";
+        }
+        // A talk about the map, from Scribe's own dialog (owner
+        // ruling 2026-12-09): when no profile is selected, Generate
+        // builds a discussion about the map itself - its archetypes'
+        // recorded positions and the questions they raise - driven
+        // by the standard Scribe controls. No picker, no extra
+        // buttons, no special header. The operation comes from the
+        // dialog's radios (active when the map has two or more
+        // archetype voices); the topics from the dialog's scope, or
+        // all the skin's topics when none are checked; the voices
+        // are all the map's archetypes; the brief below is the
+        // user's guidance. The existing zero-profile builder does
+        // the composing; this wrapper only supplies its inputs
+        // from the dialog instead of from the picker.
+        async function sxBuildMapDiscussionFromDialog() {
+            if (window.SX.sxLoadScribe) await window.SX.sxLoadScribe().catch(function (e) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("05b-scribe.js:1289", e); });
+            var avail = e.byId("sceneAvailability");
+            // Sync the brief from the dialog field first, so this
+            // builder works whichever path called it (the Generate
+            // handler sets the variable first; a direct call does
+            // not).
+            try {
+                var briefField = e.byId("scribeGuideBrief");
+                if (briefField && typeof scribeGuideBriefText !== "undefined") scribeGuideBriefText = String(briefField.value || "").trim();
+            } catch (_) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("05b-scribe.js:1298", _); }
+            // Mode: no participant position is loaded, so this is
+            // Co-explore the map — the same exploration journey a
+            // blank or single-rating profile is on. Archetype
+            // voices are material, never a counterpart, so no
+            // Cross / Straight / Circle Minus operation is
+            // inherited from them.
+            if (typeof sxSyncScribeOperationField === "function") sxSyncScribeOperationField();
+            var operation = "exploration";
+            // Topics: the dialog's checked scope, else all the skin's
+            // topics.
+            var topicIds = [];
+            try {
+                topicIds = window.SX.sxScribeScopeIds();
+            } catch (_) { topicIds = []; }
+            if (!topicIds.length) {
+                try {
+                    if (window.SX && typeof window.SX.sxMapTalkTopics === "function") topicIds = (window.SX.sxMapTalkTopics() || []).map(function (t) { return t.id; });
+                } catch (_) { topicIds = []; }
+            }
+            // Voices: all the map's archetypes with ratings.
+            var archetypeIds = [];
+            try {
+                if (window.SX && typeof window.SX.sxMapTalkArchetypes === "function") archetypeIds = (window.SX.sxMapTalkArchetypes() || []).map(function (a) { return a.id; });
+            } catch (_) { archetypeIds = []; }
+            if (!archetypeIds.length) {
+                if (avail) avail.textContent = "This map has no recorded archetype positions to talk about.";
+                return false;
+            }
+            if (!topicIds.length) {
+                if (avail) avail.textContent = "This map has no topics to talk about.";
+                return false;
+            }
+            var skin = null;
+            try { if (window.SX && typeof window.SX.sxMapTalkSkin === "function") skin = window.SX.sxMapTalkSkin(); } catch (_) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("05b-scribe.js:1332", _); }
+            var ctx = window.SX.sxMapTalkStart({ skinId: skin && skin.id, skinName: skin && skin.name, topicIds: topicIds, archetypeIds: archetypeIds, operation: operation, kind: "discussion" });
+            if (!ctx) {
+                if (avail) avail.textContent = "No strong or mild stances are recorded for these voices on the selected topics.";
+                return false;
+            }
+            return sxBuildZeroProfileScribePrompt();
+        }
+        // The zero-profile Generate path: awaits the lazy Scribe pack
+        // load, builds the discussion prompt from the zero-profile match
+        // data, and writes it into the Scribe dialog exactly the way
+        // the personal builder does (same elements, same cache).
+        async function sxBuildZeroProfileScribePrompt() {
+            if (window.SX.sxLoadScribe) await window.SX.sxLoadScribe().catch(function (e) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("05b-scribe.js:1345", e); });
+            var ctx = window.SX && window.SX.sxMapTalkContext;
+            var avail = e.byId("sceneAvailability");
+            if (!ctx || !ctx.archetypeIds || !ctx.archetypeIds.length) {
+                if (avail) avail.textContent = "This map has no recorded archetype positions to talk about.";
+                return false;
+            }
+            var matchData = sxMapTalkMatchData(ctx.skinId, ctx.topicIds, ctx.archetypeIds, ctx.operation);
+            var count = matchData.established.length + matchData.curious.length;
+            if (!count) {
+                if (avail) avail.textContent = "No strong or mild stances are recorded for these voices on the selected topics. Pick different topics or voices.";
+                e.byId("scenePromptText") && (e.byId("scenePromptText").value = "");
+                scribePromptCache = "";
+                e.byId("sceneBrief") && (e.byId("sceneBrief").hidden = true);
+                return false;
+            }
+            var ids = ctx.archetypeIds;
+            var castNames = ids.map(function (id) { return sxCastNameText(id); });
+            var castNameList = castNames.length < 2 ? castNames[0] : 2 === castNames.length ? castNames.join(" and ") : castNames.slice(0, -1).join(", ") + ", and " + castNames[castNames.length - 1];
+            var promptCtx = {
+                castIds: ids,
+                isSingle: false,
+                isMapTalk: true,
+                leadName: "About this map",
+                castNames: castNames,
+                castNameList: castNameList,
+                castSummary: castNames.join(" + "),
+                promptMatchData: matchData,
+                sections: {
+                    M: matchData.established,
+                    I: matchData.curious,
+                    _: "None — no topics are excluded from this talk about the map.",
+                    j: (typeof scribeLengthUnit !== "undefined" && scribeLengthUnit) || "paragraphs"
+                }
+            };
+            // The operation comes from the zero-profile picker, not the
+            // dialog's radios: hold it for the compose, then restore
+            // the dialog's own operation so a later personal Scribe
+            // is unaffected.
+            var prevOp = (typeof scribeOperation !== "undefined") ? scribeOperation : "exploration";
+            var composed;
+            try {
+                scribeOperation = ctx.operation || "exploration";
+                composed = sxComposeScribeDiscussion(promptCtx);
+            } finally {
+                scribeOperation = prevOp;
+            }
+            var header = [
+                "CO-EXPLORE THE MAP — no profile loaded yet.",
+                "This is the same exploration journey as a blank or single-rating profile: the explorer has recorded nothing here yet, so the " + (ctx.skinName || "current") + " map itself and its archetype voices' RECORDED positions, with reasons, are the material to react to. A generic narrator/moderator carries the talk. Do not invent positions, and do not treat an archetype as a person in the room or as a counterpart to relate against.",
+                (window.SX && typeof window.SX.sxExplorationContinuityInstruction === "function") ? window.SX.sxExplorationContinuityInstruction({ operation: "exploration", mode: "co_explore" }) : ""
+            ].filter(Boolean).join("\n\n");
+            var parts = [header, composed];
+            // The brief field is the user's guidance for this talk
+            // (owner ruling 2026-12-09: "about someone's input
+            // about guiding it"). When it is set it enters the
+            // prompt as a creative-direction block, in the same
+            // spirit as the personal builder's brief: source
+            // material to realise, never a script, and never
+            // overriding a recorded position.
+            try {
+                var briefText = String((typeof scribeGuideBriefText !== "undefined" && scribeGuideBriefText) || "").trim();
+                if (briefText) parts.push([ "YOUR GUIDANCE — CREATIVE DIRECTION", briefText, "Honor this guidance — the topics and questions to raise, the framing, the talk type — wherever it fits the map data above. If any part conflicts with a recorded position or a binding requirement, omit the conflicting part and preserve the recorded positions." ].join("\n"));
+            } catch (_) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("05b-scribe.js:1408", _); }
+            try {
+                var phase = (typeof scribePhaseSection === "function") ? scribePhaseSection() : "";
+                if (phase) parts.push(phase);
+            } catch (_) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("05b-scribe.js:1412", _); }
+            // Presentation: the dialog's narrated/dramatized choice
+            // applies here too — the narrator carries the talk either
+            // way, labelled turns or continuous prose.
+            try {
+                if (typeof sxIndabaPresentationRule === "function") {
+                    var pres = document.querySelector('input[name="scribePresentation"]:checked');
+                    parts.push(sxIndabaPresentationRule(pres && pres.value === "dramatized", castNames));
+                }
+            } catch (_) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("05b-scribe.js:1421", _); }
+            // Closing (owner ruling 2026-12-09): the narration ends
+            // with an open question and an explicit invitation — the
+            // listener writes their own topics, in their own words,
+            // for the map to explore next. The talk succeeds when
+            // the listener wants to add to the map, not just listen
+            // to it.
+            parts.push([
+                "CLOSING — END WITH AN OPEN QUESTION",
+                "Close the narration with a question worth carrying away — one of the big questions this map raises that no recorded position settles. Then invite the listener plainly: write down the topics this talk opened up, in their own words, as new topics for the map to explore next. The talk succeeds when the listener wants to add to the map."
+            ].join("\n"));
+            // Rating driver (owner ruling 2026-12-09): the talk walks
+            // First Ladder order (the topics below are already in it,
+            // live questions first; settled ones are pre-filled, not
+            // opened with) and the AI returns the talk plus predicted
+            // ratings in one block. The known positions are what this
+            // person has already said — the inference material. The
+            // next round is deeper because confirmed ratings land in
+            // the same store this block reads.
+            //
+            // The instruction lists cover the WHOLE selection, not
+            // just the topics the match surfaces as established or
+            // curious: legality is the owner's example — rank 0 in
+            // the ladder, yet in neither list (the match only
+            // surfaces topics where the voices hold a strong or mild
+            // stance). The topics the match does not surface are
+            // listed below as further questions, so the AI sees every
+            // question it is asked to rate.
+            try {
+                var allIds = (ctx.topicIds || []).slice();
+                var knownBlock = (window.SX && typeof window.SX.sxMapTalkKnownPositionsBlock === "function") ? window.SX.sxMapTalkKnownPositionsBlock(allIds) : "";
+                if (knownBlock) parts.push(knownBlock);
+                if (window.SX && typeof window.SX.sxPredictedRatingsInstruction === "function") parts.push(window.SX.sxPredictedRatingsInstruction(allIds, { widget: false }));
+                if (window.SX && typeof window.SX.sxPredictedReasonsInstruction === "function") parts.push(window.SX.sxPredictedReasonsInstruction(allIds));
+                if (window.SX && typeof window.SX.sxPredictedAnnotationsInstruction === "function") parts.push(window.SX.sxPredictedAnnotationsInstruction(allIds));
+                var coveredIds = {};
+                matchData.established.concat(matchData.curious).forEach(function (x) { if (x && x.id) coveredIds[x.id] = true; });
+                var restIds = allIds.filter(function (id) { return !coveredIds[id]; });
+                if (restIds.length && window.SX && typeof window.SX.sxMapTalkTopics === "function" && typeof sxEncounterTopicText === "function") {
+                    var restTopics = window.SX.sxMapTalkTopics().filter(function (t) { return t && restIds.indexOf(t.id) >= 0; });
+                    if (window.SX && typeof window.SX.sxMapTalkOrderItems === "function") {
+                        try { restTopics = window.SX.sxMapTalkOrderItems(restTopics); } catch (e) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("05b-scribe.js:1462", e); }
+                    }
+                    if (restTopics.length) {
+                        var restCompact = (window.SX && typeof window.SX.sxCompactVoicePositionsText === "function")
+                            ? window.SX.sxCompactVoicePositionsText(ids, [{ label: "FURTHER QUESTIONS", items: restTopics }]) : "";
+                        parts.push(["FURTHER QUESTIONS — the rest of this map, in First Ladder order. The voices hold no strong or mild stance on these, so there is no recorded position to discuss — but they are questions the map raises, and the listener is asked to rate them.",
+                            restCompact || restTopics.map(function (t) { return sxEncounterTopicText(t, ids); }).join("\n\n")].join("\n\n"));
+                    }
+                }
+            } catch (_) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("05b-scribe.js:1471", _); }
+            parts.push("The topics below are in First Ladder order — the questions that most rapidly separate the map's voices, live ones first. Walk them in that order; a settled question (visible in WHAT THIS PERSON HAS ALREADY SAID) is never opened with — that governs the questioning. In the predicted ratings its recorded position is the starting point for the forecast, never a predetermined outcome.");
+            // Ask why to find the stance (2026-12-11, owner order):
+            // the talk records stances; asking why is how a stance
+            // is drawn out of someone fishing around. The recorded
+            // reasons are already in this prompt in the FULL MAP
+            // appendix, under their reason ids — this
+            // tells the guide to use them as material, never as if
+            // they were already the person's own.
+            parts.push(window.SX.sxAskWhyStanceText());
+            if (window.SX.SX_INDABA_COPY && window.SX.SX_INDABA_COPY.nonflat) parts.push(window.SX.SX_INDABA_COPY.nonflat);
+            var finalPrompt = parts.filter(Boolean).join("\n\n");
+            scribePromptCache = finalPrompt;
+            e.byId("scenePromptText") && (e.byId("scenePromptText").value = scribePromptCache);
+            // A new prompt voids any suggestions pasted for the old
+            // one: clear them (the person pastes again for this
+            // prompt). Same freshness rule as the illustration.
+            window.SX.sxScribeRatingPasteContext = null;
+            var scribeSugg = e.byId("scribeRatingSuggestions");
+            if (scribeSugg) { scribeSugg.replaceChildren(); scribeSugg.hidden = true; }
+            var scribeRStatus = e.byId("scribeRatingStatus");
+            if (scribeRStatus) scribeRStatus.textContent = "";
+            if (avail) avail.textContent = matchData.established.length + " established items and " + matchData.curious.length + " curious topics ready (" + sxMapTalkOpName(ctx.operation || "exploration").toLowerCase() + "), from the map's archetypes.";
+            e.byId("sceneDownloadStatus") && (e.byId("sceneDownloadStatus").textContent = "");
+            e.byId("copyScenePrompt") && (e.byId("copyScenePrompt").textContent = "Copy prompt");
+            e.byId("sceneBrief") && (e.byId("sceneBrief").hidden = false);
+            if (e.byId("scribeManualPath")) e.byId("scribeManualPath").open = true;
+            return true;
+        }
+        // Zero-profile dialog prep: the heading and the availability
+        // line say this is a talk about the map, not a personal
+        // Scribe. The operation control belongs to the personal
+        // dialog — the operation comes from the dialog's own radios
+        // at Generate time — so it is hidden here and restored when
+        // the dialog closes. The dialog's single
+        // Generate button serves both paths (its handler branches
+        // on zero profiles).
+        function sxPrepZeroProfileScribeDialog() {
+            var ctx = window.SX && window.SX.sxMapTalkContext;
+            if (!ctx) return false;
+            var headP = e.one("#scribeChoiceDialog .dialog-head p, #scribeDialog .dialog-head p");
+            if (headP) headP.textContent = "About this map — " + (ctx.skinName || "this map") + ": an informed discussion between the map's recorded voices, carried by a narrator.";
+            if (e.byId("sceneBriefTitle")) e.byId("sceneBriefTitle").textContent = "Map prompt";
+            if (e.byId("sceneBriefIntro")) e.byId("sceneBriefIntro").textContent = "Generated from the map's archetypes on the selected topics — no profiles, no personal positions.";
+            if (e.byId("scenePromptHelp")) e.byId("scenePromptHelp").textContent = "Copy the prompt below or download it as a text file, then give it to your chosen AI — or send the illustration to the Steward room.";
+            var matchData = sxMapTalkMatchData(ctx.skinId, ctx.topicIds, ctx.archetypeIds, ctx.operation);
+            var count = matchData.established.length + matchData.curious.length;
+            if (e.byId("sceneAvailability")) e.byId("sceneAvailability").textContent = count
+                ? matchData.established.length + " established items and " + matchData.curious.length + " curious topics ready (" + sxMapTalkOpName(ctx.operation || "exploration").toLowerCase() + "), from " + ctx.archetypeIds.length + " voice" + (ctx.archetypeIds.length === 1 ? "" : "s") + " on " + ctx.topicIds.length + " selected topic" + (ctx.topicIds.length === 1 ? "" : "s") + "."
+                : "No strong or mild stances are recorded for these voices on the selected topics.";
+            if (e.byId("sceneBrief")) e.byId("sceneBrief").hidden = true;
+            if (e.byId("scenePromptText")) e.byId("scenePromptText").value = "";
+            scribePromptCache = "";
+            if (typeof sxSyncScribeOperationField === "function") sxSyncScribeOperationField();
+            // No "Change topics & voices" button (2026-12-09, owner
+            // ruling): the picker it opened is gone. The dialog's
+            // own scope controls the topics from here on.
+            var staleChangeBtn = e.byId("zeroProfileChangeBtn");
+            if (staleChangeBtn && staleChangeBtn.parentNode) staleChangeBtn.parentNode.removeChild(staleChangeBtn);
+            e.byId("sceneDownloadStatus") && (e.byId("sceneDownloadStatus").textContent = "");
+            return true;
+        }
+        // Restore the Scribe dialog chrome when a zero-profile
+        // Scribe closes, by any path (the dialog's close event fires
+        // for Escape, backdrop and programmatic closes alike). This
+        // is the only place the personal fields are touched, and only
+        // to restore them — the personal prep itself is never
+        // modified.
+        function sxRestoreScribeChrome() {
+            // Mode & operation live in Setter; nothing to restore.
+        }
+        // Open the standard Scribe dialog with no profile loaded.
+        // Awaits the pack (the Option B gate pattern) so the prep is
+        // never met half-loaded. The personal dialog-open path is
+        // untouched — this is the same dialog, prepped for the
+        // zero-profile case. Returns false when no selection is in
+        // effect (the caller opens the picker first).
+        async function sxOpenZeroProfileScribe() {
+            if (window.SX.sxLoadScribe) await window.SX.sxLoadScribe().catch(function (e) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("05b-scribe.js:1549", e); });
+            if (typeof window.SX.sxZeroProfileActive !== "function" || !window.SX.sxZeroProfileActive()) return false;
+            var dlg = e.byId("scribeChoiceDialog") || e.byId("scribeDialog");
+            if (!dlg) return false;
+            if (!dlg.__sxZeroProfileCloseWired) {
+                dlg.__sxZeroProfileCloseWired = true;
+                dlg.addEventListener("close", function () {
+                    sxRestoreScribeChrome();
+                });
+            }
+            if (typeof window.SX.sxDialog !== "undefined" && window.SX.sxDialog.open) window.SX.sxDialog.open(dlg);
+            else if (typeof dlg.showModal === "function") dlg.showModal();
+            sxPrepZeroProfileScribeDialog();
+            return true;
+        }
+        window.SX.sxMapTalkMatchData = sxMapTalkMatchData;
+        window.SX.sxBuildZeroProfileScribePrompt = sxBuildZeroProfileScribePrompt;
+        window.SX.sxBuildMapDiscussionFromDialog = sxBuildMapDiscussionFromDialog;
+        window.SX.sxPrepZeroProfileScribeDialog = sxPrepZeroProfileScribeDialog;
+        window.SX.sxOpenZeroProfileScribe = sxOpenZeroProfileScribe;
+        window.SX.sxMapTalkOpName = sxMapTalkOpName;
 

@@ -33,7 +33,7 @@
         function sxCaptureSvgPointer(e) {
             try {
                 Cn.setPointerCapture(e);
-            } catch (e) { __sxErrLog("pointer-capture", e); }
+            } catch (e) { window.SX.sxErrLog("pointer-capture", e); }
         }
         function sxClearCenterHold() {
             _p && (t.clear(_p), _p = null);
@@ -54,7 +54,7 @@
         let roxyAboutBound = !1;
         function roxyProfileRegister() {
             vt[ROXY_PROFILE_ID] = {}, Ze[ROXY_PROFILE_ID] = {}, Qe[ROXY_PROFILE_ID] = {}, Je[ROXY_PROFILE_ID] = {}, et[ROXY_PROFILE_ID] = {}, tt[ROXY_PROFILE_ID] = {}, sxNoteShared[ROXY_PROFILE_ID] = {}, at[ROXY_PROFILE_ID] = {}, gt[ROXY_PROFILE_ID] = {}, mt[ROXY_PROFILE_ID] = {}, wt[ROXY_PROFILE_ID] = 'Yolanda "Yo" Biche', rt[ROXY_PROFILE_ID] = [], pz[ROXY_PROFILE_ID] = "", ot[ROXY_PROFILE_ID] = [], st[ROXY_PROFILE_ID] = [], lt[ROXY_PROFILE_ID] = "", ct[ROXY_PROFILE_ID] = "", ut[ROXY_PROFILE_ID] = {
-                email: "help@sexcapades.io"
+                email: "jason.wrinkle.personal@gmail.com"
             }, nt[ROXY_PROFILE_ID] = ROXY_ABOUT, it[ROXY_PROFILE_ID] = ROXY_TERMS, vpt[ROXY_PROFILE_ID] = 50, vht[ROXY_PROFILE_ID] = !1, sampleProfileFlags[ROXY_PROFILE_ID] = !0;
             const img = document.querySelector("#sxCenterAvatarSource") || document.querySelector(".guide-avatar img"), src = img && img.getAttribute("src");
             dt[ROXY_PROFILE_ID] = src ? [ {
@@ -110,7 +110,7 @@
             if (!(sxFitScaleCache > 0)) try {
                 const f = sxFitFrame();
                 if (f && f.scale > 0) sxFitScaleCache = f.scale;
-            } catch (e) { __sxErrLog("06-0-viewport-camera:113", e); }
+            } catch (e) { window.SX.sxErrLog("06-0-viewport-camera:113", e); }
             return sxFitScaleCache > 0 ? $p / sxFitScaleCache : 1;
         };
         window.sxMapZoomAllowsWidgets = function() {
@@ -201,7 +201,7 @@
             sxLiveCameraProfile(), sxCancelZoomFrame(), sxCancelPoseTween(), t.clear(Up), Up = 0, Hp && (cancelAnimationFrame(Hp), Hp = 0),
             "gpu" === Kp && Vp && sxDowngradeSlowCamera(!0), Jp.setAttribute("transform", `translate(${Ep} ${Ap}) scale(${$p})`),
             sxSyncEmptyDirectionHits(), th.scale = $p, th.tx = Ep, th.ty = Ap, Mn.style.transform = "none", Cn.classList.remove("is-camera-moving"),
-            Cn.classList.toggle("is-zoomed", $p > 1.3), sxClipCameraOverlays(), sxRefreshMapChrome(), fh = null, sxSyncRailPx();
+            Cn.classList.toggle("is-zoomed", $p > 1.3), Cn.classList.toggle("sx-overview", $p < 0.01), sxClipCameraOverlays(), sxRefreshMapChrome(), fh = null, sxSyncRailPx();
             // Blit session (P3) camera hook: the viewBox (after any
             // mode downgrade) and the transform are committed above;
             // re-rasterize the session image if the settled scale
@@ -209,7 +209,7 @@
             try {
                 blitCameraHook();
             } catch (_) {
-                __sxErrLog("layout-blit-camera", _);
+                window.SX.sxErrLog("layout-blit-camera", _);
             }
         }
         function sxStopViewportCamera() {
@@ -316,7 +316,7 @@
                         const b = e.getBBox();
                         if (!Number.isFinite(b.x) || !Number.isFinite(b.y) || b.width <= 0 || b.height <= 0) return;
                         n++, x = Math.min(x, b.x), y = Math.min(y, b.y), r = Math.max(r, b.x + b.width), o = Math.max(o, b.y + b.height);
-                    } catch (e) { __sxErrLog("06-0-viewport-camera:319", e); }
+                    } catch (e) { window.SX.sxErrLog("06-0-viewport-camera:319", e); }
                 });
                 return n ? n + ":" + Math.round(x) + "," + Math.round(y) + "," + Math.round(r) + "," + Math.round(o) : null;
             } catch (e) {
@@ -341,7 +341,7 @@
                 try {
                     sxApplyMapFit();
                 } catch (e) {
-                    __sxErrLog("app", e);
+                    window.SX.sxErrLog("app", e);
                 } finally {
                     fitSettleActive = !1;
                 }
@@ -367,7 +367,7 @@
             try {
                 sxApplyMapFit();
             } catch (e) {
-                __sxErrLog("app", e);
+                window.SX.sxErrLog("app", e);
             } finally {
                 fitSettleActive = !1;
             }
@@ -385,19 +385,29 @@
                     const t = e.getBBox();
                     if (!Number.isFinite(t.x) || !Number.isFinite(t.y) || t.width <= 0 || t.height <= 0) return;
                     i = Math.min(i, t.x), a = Math.min(a, t.y), r = Math.max(r, t.x + t.width), o = Math.max(o, t.y + t.height);
-                } catch (e) { __sxErrLog("app", e); }
+                } catch (e) { window.SX.sxErrLog("app", e); }
             }, l = sxComparisonActive() ? sxScoringProfileIds() : Mt && vt[Mt] ? [ Mt ] : [], c = l.length ? l.every(e => 0 === Object.keys(vt[e] || {}).length) : 0 === Object.keys(At).length;
             (In.querySelectorAll(".node-group:not(.is-hidden)").forEach(s), s(In.querySelector(".center-glance-rings")));
             /* Fit framing (Build 2026-10-17_2026): fit against the REAL visible region — the viewBox is square (3200x3200) but the map card usually is not, so the visible span in world units grows along the card's long axis; the old square assumption fitted wide maps as if the screen were only as wide as it is tall, leaving the map small with the center node dominating. Tighter padding/margin, and one shared scale cap for rated and unrated profiles (the unrated cap of 1 no longer holds the full map back). The Fit button and every opening/profile-change view call this same function, so both frame the full map the same way. Build 2026-10-18_0343: the rated-profile branch (category node groups only, looser padding, .12 scale floor) could open noticeably zoomed-in with outer topics off-screen, so framing now always accumulates every visible node group and uses the tighter padding and a 1e-9 floor for every profile. */
-            const d = Math.max(pr.centerRadius, t - i, r - t) + 20, u = Math.max(pr.centerRadius, n - a, o - n) + 20, p = innerWidth <= 620 ? 90 : 44, sw = Cn && Cn.clientWidth ? Cn.clientWidth : innerWidth, sh = Cn && Cn.clientHeight ? Cn.clientHeight : innerHeight, asp = sw > 0 && sh > 0 ? sw / sh : 1, hw = e.width / 2 * Math.max(1, asp), hh = e.height / 2 * Math.max(1, 1 / asp), g = Math.min((hw - p) / d, (hh - p) / u), m = innerWidth <= 620 ? 2.18 : 2.3, scale = Math.max(1e-9, Math.min(m, g));
+            /* W1B-5 (M4): centre the fit on the CONTENT box, not the layout
+               centre. The content is asymmetric (the longest spokes point
+               up/down), so the old symmetric max-extent framing wasted up to
+               ~20% of the scale and sat off-centre in the card. Half-extents
+               of the real box keep the whole map visible at a larger scale,
+               centred; symmetric content frames identically. */
+            const cx = (i + r) / 2, cy = (a + o) / 2, d = Math.max(pr.centerRadius, (r - i) / 2) + 20, u = Math.max(pr.centerRadius, (o - a) / 2) + 20, p = innerWidth <= 620 ? 90 : 44, sw = Cn && Cn.clientWidth ? Cn.clientWidth : innerWidth, sh = Cn && Cn.clientHeight ? Cn.clientHeight : innerHeight, asp = sw > 0 && sh > 0 ? sw / sh : 1, hw = e.width / 2 * Math.max(1, asp), hh = e.height / 2 * Math.max(1, 1 / asp), g = Math.min((hw - p) / d, (hh - p) / u), m = innerWidth <= 620 ? 2.18 : 2.3, scale = Math.max(1e-9, Math.min(m, g));
             return {
                 scale: scale,
-                x: e.x + e.width / 2 - t * scale,
-                y: e.y + e.height / 2 - n * scale,
+                x: e.x + e.width / 2 - cx * scale,
+                y: e.y + e.height / 2 - cy * scale,
                 empty: c
             };
         }
         function sxApplyMapFit() {
+            // Never "fit" an avatar-only layer (Jason, 2026-12-19):
+            // with zero visible nodes the frame seeds on the centre
+            // disc and strands the camera on the profile picture.
+            if (In && !In.querySelector(".node-group:not(.is-hidden):not(.layout-exit-clone)")) return;
             const f = sxFitFrame();
             $p = f.scale, Ep = f.x, Ap = f.y, sxFitScaleCache = f.scale, sxRestViewportCamera(), armFitSettleRefit(), sxZoomGateCheck();
         }
@@ -416,7 +426,7 @@
                 sxCenterPointerTapX = clientX || 0;
                 sxCenterPointerTapY = clientY || 0;
                 if (sxCenterPointerSingleTimer) clearTimeout(sxCenterPointerSingleTimer);
-                sxCenterPointerSingleTimer = setTimeout(() => {
+                sxCenterPointerSingleTimer = SexcapadesRuntime.TimerManager.setTimeout(() => {
                     sxCenterPointerSingleTimer = null;
                     sxApplyMapFit();
                 }, 280);
@@ -430,11 +440,11 @@
                     clearTimeout(fitSettleTimer);
                     fitSettleTimer = 0;
                 }
-            } catch (_) { __sxErrLog("06-0-viewport-camera:433", _); }
+            } catch (_) { window.SX.sxErrLog("06-0-viewport-camera:433", _); }
             const i = (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) ||
-                      Boolean(window.__sxNoCameraAnim) ||
-                      Boolean(window.__SEXCAPADES_LAYOUT_API && window.__SEXCAPADES_LAYOUT_API.deknotter && window.__SEXCAPADES_LAYOUT_API.deknotter.active && window.__SEXCAPADES_LAYOUT_API.deknotter.active()) ||
-                      Boolean(window.__sxAnnealRunning) ||
+                      Boolean(window.SX.sxNoCameraAnim) ||
+                      Boolean(window.SX.SEXCAPADES_LAYOUT_API && window.SX.SEXCAPADES_LAYOUT_API.deknotter && window.SX.SEXCAPADES_LAYOUT_API.deknotter.active && window.SX.SEXCAPADES_LAYOUT_API.deknotter.active()) ||
+                      Boolean(window.SX.sxAnnealRunning) ||
                       Boolean(typeof deknotterRunning !== "undefined" && deknotterRunning);
             if (!Bt || i) {
                 sxCancelZoomFrame(), sxCancelPoseTween(), $p = e, Ep = t, Ap = n, sxRestViewportCamera();
@@ -467,21 +477,21 @@
                     Ap = n;
                     noteFitUserCamera();
                     sxSettleViewportCamera();
-                    if (window.__sxZoomFromNavigation) {
-                        window.__sxZoomFromNavigation = false;
+                    if (window.SX.sxZoomFromNavigation) {
+                        window.SX.sxZoomFromNavigation = false;
                         if (typeof clearSpokeSelection === "function") clearSpokeSelection();
                     }
                 }
             };
             Xp = requestAnimationFrame(l);
         }
-        window.__sxStopFocusZoom = () => {
+        window.SX.sxStopFocusZoom = () => {
             if (Xp) cancelAnimationFrame(Xp), Xp = 0;
             Cn && Cn.classList.remove("is-camera-moving");
         };
-        window.__sxCancelNodeTap = () => {
+        window.SX.sxCancelNodeTap = () => {
             if (sxPendingNodeTapTimer) {
-                try { window.clearTimeout(sxPendingNodeTapTimer); } catch (_) { __sxErrLog("06-0-viewport-camera:484", _); }
+                try { window.clearTimeout(sxPendingNodeTapTimer); } catch (_) { window.SX.sxErrLog("06-0-viewport-camera:484", _); }
                 sxPendingNodeTapTimer = null;
             }
             sxLastDoubleTime = performance.now();
@@ -535,7 +545,23 @@
                     const lx = Number(leafEl.dataset.layoutX), ly = Number(leafEl.dataset.layoutY);
                     if (Number.isFinite(lx) && Number.isFinite(ly)) {
                         const vb = Cn.viewBox && Cn.viewBox.baseVal && Cn.viewBox.baseVal.width > 0 ? Cn.viewBox.baseVal : nh;
-                        const targetScale = Math.max(1e-9, Math.min(2.5, ($p > 1.0 ? $p : 1.35)));
+                        /* Mo3 (measured 2026-12-09): the 1.35 leaf-focus scale rendered
+                           a leaf icon ~704px wide on a 390px viewport — the icon
+                           dwarfed the screen and covered the zoom controls. Cap the
+                           default focus scale so the icon fits ~75% of the smaller
+                           screen dimension; the icon's world diameter rides on its
+                           .topic-icon[data-diameter]. A user who already zoomed past
+                           1.0 keeps their zoom. */
+                        let iconFitCap = 1.35;
+                        try {
+                            const iconEl = leafEl.querySelector(":scope > .topic-icon");
+                            const iconD = Number(iconEl && iconEl.dataset.diameter);
+                            if (Number.isFinite(iconD) && iconD > 0 && Cn.clientWidth > 0 && Cn.clientHeight > 0 && vb.width > 0 && vb.height > 0) {
+                                const k = Math.min(Cn.clientWidth / vb.width, Cn.clientHeight / vb.height);
+                                iconFitCap = (0.75 * Math.min(Cn.clientWidth, Cn.clientHeight)) / (iconD * k);
+                            }
+                        } catch (e) { window.SX.sxErrLog("app", e); }
+                        const targetScale = Math.max(1e-9, Math.min(2.5, ($p > 1.0 ? $p : Math.min(1.35, iconFitCap))));
                         const tx = (vb.x + vb.width / 2) - lx * targetScale;
                         const ty = (vb.y + vb.height / 2) - ly * targetScale;
                         return void sxEaseViewportCamera(targetScale, tx, ty);
@@ -548,7 +574,7 @@
                     sxRequestMapPaint();
                     const runner = () => sxFrameNodeInCamera(sid, rec.branch);
                     if (window.sxPaintPromise) window.sxPaintPromise.then(() => requestAnimationFrame(runner));
-                    else window.setTimeout(runner, 80);
+                    else SexcapadesRuntime.TimerManager.setTimeout(runner, 80);
                     return;
                 }
                 if (rec.parentId && !on.has(rec.parentId)) {
@@ -556,7 +582,7 @@
                     sxRequestMapPaint();
                     const runner = () => sxFrameNodeInCamera(sid, rec.branch);
                     if (window.sxPaintPromise) window.sxPaintPromise.then(() => requestAnimationFrame(runner));
-                    else window.setTimeout(runner, 80);
+                    else SexcapadesRuntime.TimerManager.setTimeout(runner, 80);
                     return;
                 }
             }
@@ -571,7 +597,7 @@
                 sxRequestMapPaint();
                 const runner = () => sxFrameNodeInCamera(cat ? cat.id : sid, branchName);
                 if (window.sxPaintPromise) window.sxPaintPromise.then(() => requestAnimationFrame(runner));
-                else window.setTimeout(runner, 80);
+                else SexcapadesRuntime.TimerManager.setTimeout(runner, 80);
                 return;
             }
             if (isSub && branchName && (!rn.has(branchName) || !on.has(sid))) {
@@ -580,7 +606,7 @@
                 sxRequestMapPaint();
                 const runner = () => sxFrameNodeInCamera(sid, branchName);
                 if (window.sxPaintPromise) window.sxPaintPromise.then(() => requestAnimationFrame(runner));
-                else window.setTimeout(runner, 80);
+                else SexcapadesRuntime.TimerManager.setTimeout(runner, 80);
                 return;
             }
 
@@ -636,15 +662,15 @@
                     window.sxPaintPromise.then(() => requestAnimationFrame(() => sxFrameNodeInCamera(cat ? cat.id : sid, branchName)));
                     return;
                 }
-                if (!window.__thRetry || window.__thRetry < 8) {
-                    window.__thRetry = (window.__thRetry || 0) + 1;
+                if (!window.SX.thRetry || window.SX.thRetry < 8) {
+                    window.SX.thRetry = (window.SX.thRetry || 0) + 1;
                     requestAnimationFrame(() => requestAnimationFrame(() => {
                         sxFrameNodeInCamera(cat ? cat.id : sid, branchName);
                     }));
                     return;
                 }
             }
-            window.__thRetry = 0;
+            window.SX.thRetry = 0;
 
             // Anchor center coordinates (hub point where spokes originate)
             let anchorX = anchorEl ? Number(anchorEl.dataset.layoutX) : NaN;
@@ -656,7 +682,7 @@
                         const b = icon.getBBox();
                         anchorX = b.x + b.width / 2;
                         anchorY = b.y + b.height / 2;
-                    } catch (_) { __sxErrLog("06-0-viewport-camera:659", _); }
+                    } catch (_) { window.SX.sxErrLog("06-0-viewport-camera:659", _); }
                 }
             }
             if ((!Number.isFinite(anchorX) || !Number.isFinite(anchorY)) && cat) {
@@ -754,9 +780,9 @@
 
             if (branchName) return void sxFocusCategoryCamera(branchName);
         }
-        window.__sxFocusNode = sxFrameNodeInCamera;
-        window.__sxFocusBranch = sxFocusCategoryCamera;
-        window.__sxPanZoomCamera = sxEaseViewportCamera;
+        window.SX.sxFocusNode = sxFrameNodeInCamera;
+        window.SX.sxFocusBranch = sxFocusCategoryCamera;
+        window.SX.sxPanZoomCamera = sxEaseViewportCamera;
         let Fh = 0, Nh = 0, _h = 0, Dh = 0, Rh = 0, Oh = !1, Bh = null, jh = null;
         const sxWheelProb = { dir: 0, acc: 0, n: 0, t: 0 };
         function sxHideRatingFlyout() {

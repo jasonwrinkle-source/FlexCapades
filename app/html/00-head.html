@@ -4,11 +4,11 @@
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
-<meta content="The Sexcapades hypermap: rate 400+ kinks across 18 categories on the visual map or in the Hot list, compare profiles with a partner, and generate stories and play guides." name="description"/>
+<meta content="An adaptive AI prompt generator that facilitates better conversations — a room where a conversation can see itself." name="description"/>
 <meta content="dark" name="color-scheme"/>
-<meta content="2026-12-05_1006" name="sexcapades-build"/>
-<meta content="release-5.0-1205-1006" name="sexcapades-build-tag"/>
-<!-- BUILD-MANIFEST {"build": "2026-12-05_1006", "version": "5.0", "channel": "release"} -->
+<meta content="2026-12-20_0930" name="sexcapades-build"/>
+<meta content="release-5.0-1220-0930" name="sexcapades-build-tag"/>
+<!-- BUILD-MANIFEST {"build": "2026-12-20_0930", "version": "5.0", "channel": "release"} -->
 <link href="/hosted/favicon.ico" rel="icon"/>
 <title>Sex.Capades.IO</title>
 <script src="js/skin-catalog.js"></script>
@@ -43,11 +43,11 @@
 <a class="skip-link" href="#listViewDialog">Skip to Hot list</a>
 <main aria-busy="true" class="shell">
 <header class="intro">
-<h1><button aria-controls="appAboutDialog" aria-haspopup="dialog" class="app-title-button sx-brand" id="openAppAbout" type="button"><span class="sx-brand-full">Sex.Capades.IO</span><span class="sx-brand-compact">Sex*</span></button></h1>
-<button aria-expanded="false" aria-haspopup="menu" class="action-btn map-view-switch view-nav-btn" data-ui-tooltip="Switch views: Hypermap for the visual hypermap, Hot List for rating topic by topic, Scene Setter for agreements and play guides, Scene Sentinel for safe signals, check-in timers, and emergency contacts, or Scribe for Literotica-style stories." id="mapListViewButton" type="button">Hypermap ▾</button>
+<h1><button aria-controls="skinMenu" aria-haspopup="menu" class="app-title-button sx-brand" id="openAppAbout" data-ui-tooltip="Choose a map. Double-click for About." type="button"><span class="sx-brand-full">Sex.Capades.IO</span><span class="sx-brand-compact">Sex*</span><span aria-hidden="true" class="sx-brand-caret">▾</span></button></h1>
+<button aria-expanded="false" aria-haspopup="menu" class="action-btn map-view-switch view-nav-btn" data-ui-tooltip="Switch views: Hypermap for the visual hypermap, Hot List for rating topic by topic, Setter for agreements and scene guides, Sentinel for the live plan, response form, room, safe signals and check-ins, or Scribe for Literotica-style stories." id="mapListViewButton" type="button">Hypermap ▾</button>
 <div class="header-center">
 <div class="header-search-row">
-<label class="search"><input aria-controls="searchDropdown" aria-expanded="false" aria-label="Find a topic" autocomplete="off" id="searchInput" placeholder="Find a topic" role="combobox"/><span>⌕</span><div class="topic-dropdown search-dropdown" hidden="" id="searchDropdown" role="listbox"></div></label>
+<label class="search"><input name="capades-search-input" type="search" aria-controls="searchDropdown" aria-expanded="false" aria-label="Find a topic" autocomplete="off" id="searchInput" placeholder="Find a topic" role="combobox"/><span>⌕</span><div class="topic-dropdown search-dropdown" hidden="" id="searchDropdown" role="listbox"></div></label>
 <div class="topic-picker">
 <select aria-label="Choose a topic" autocomplete="off" id="topicPicker"><option value="">Choose a topic…</option></select>
 <button aria-controls="topicPickerMenu" aria-expanded="false" aria-haspopup="listbox" aria-label="Choose a topic" id="topicPickerButton" role="combobox" type="button"><span class="topic-picker-label">Choose a topic…</span></button>
@@ -56,16 +56,15 @@
 </div>
 </div>
 <div class="guide-cluster" id="guideCluster">
-<!-- AVATAR-MUSIC: avatar is the music button; Horizon ring keeps its overlay seat; the guide text is its own door -->
+<!-- Avatar click plays the verse (restored 2026-12-19 at Jason's word: music is supposed to play when he clicks YoBiche's avatar); href is the no-JS songbook fallback. Horizon ring keeps its overlay seat. -->
 <span class="guide-avatar-wrap">
-<button aria-label="Play the verse for this display" aria-pressed="false" class="avatar-music-btn" id="sxAvatarMusicBtn" type="button">
+<a aria-label="Play the verse — click YoBiche's avatar for music" class="avatar-music-btn" href="/songbook/" id="sxAvatarMusicBtn" title="Play the verse">
 <img alt='Yolanda "Yo" Biche — close-up of her smiling face, one paw raised in a wave' decoding="async" src="images/img-0.webp"/>
-</button>
+</a>
 <svg aria-label="Open Charted details" class="horizon-ring horizon-ring-interactive" id="headerHorizonRing" role="button" tabindex="0" viewbox="0 0 108 108">
 <g transform="rotate(-90 54 54)"><circle class="horizon-ring-track" cx="54" cy="54" pathlength="100" r="46"></circle><circle class="horizon-ring-value" cx="54" cy="54" id="headerHorizonValue" pathlength="100" r="46"></circle><circle class="horizon-ring-track" cx="54" cy="54" pathlength="100" r="29"></circle><circle class="horizon-ring-value horizon-ring-value-inner" cx="54" cy="54" id="headerPersonalValue" pathlength="100" r="29"></circle></g>
 <circle aria-label="Outer ring: Charted" class="horizon-ring-hit" cx="54" cy="54" id="headerHorizonControl" r="46" role="button" tabindex="0"></circle><circle aria-label="Inner ring: Personal Depth Factor" class="horizon-ring-hit" cx="54" cy="54" id="headerPersonalControl" r="29" role="button" tabindex="0"></circle>
 </svg>
-<span aria-hidden="true" class="header-ring-numbers" id="headerRingCaption"></span>
 </span>
 <!-- CENTER-AVATAR: the map center's own archived guide portrait (assets/guide-avatar.jpg), restored from the archived builds. The center consumers read this element first; the header music button's image is never borrowed. -->
 <img alt="" aria-hidden="true" class="center-avatar-source" height="512" hidden="" id="sxCenterAvatarSource" src="images/img-1.webp" width="512"/>
@@ -97,17 +96,16 @@
 <p hidden="" id="glanceSummary"></p>
 </div>
 <div aria-label="At a glance rating totals and guide" class="glance-numbers-popover" hidden="" id="glanceNumbersPopover" role="dialog">
-<div class="glance-popover-head"><strong>At a glance</strong><button aria-label="Close at a glance" class="glance-popover-close" id="closeGlanceNumbers" type="button">×</button></div>
+<div class="glance-popover-head"><strong data-ui-tooltip="Touch a number for the full topic list.">At a glance</strong><button aria-label="Close at a glance" class="glance-popover-close" id="closeGlanceNumbers" type="button">×</button></div>
 <div class="glance-ring-summary" id="glanceRingSummary"></div>
-<p class="glance-ring-note" id="glanceRingNote">Touch a number for the full topic list.</p>
-<a class="glance-guide-link" href="/hosted/guide.html" rel="noopener" target="_blank">Open the Syncing Sexcapades Guide</a>
+<a class="glance-guide-link" href="/hosted/companion.html" rel="noopener" target="_blank">Open the Capades Companion</a>
 </div>
 <div aria-label="Rating details" class="glance-tooltip" hidden="" id="glanceTooltip" role="dialog"><div class="glance-popover-head"><strong id="glanceTooltipTitle"></strong><button aria-label="Close rating details" class="glance-popover-close" id="closeGlanceTooltip" type="button">×</button></div><div class="glance-tooltip-text" id="glanceTooltipText"></div><div class="glance-tooltip-copy"><button class="action-btn" id="copyGlanceTopics" type="button">Copy green-branch summary</button><span aria-live="polite" class="copy-status" id="glanceCopyStatus" role="status"></span></div></div>
 </header>
 <section aria-label="Profile and overlay controls" class="toolbar">
 <div class="toolbar-note" hidden=""><span class="overlay-status" id="overlayStatus"></span></div>
 <div class="toolbar-main">
-<div class="scribe-zone" hidden=""><button class="filter-chip partner-view" data-ui-tooltip="Write a Literotica-style erotic story from one profile, or a practical play guide from a multi-select." hidden="" id="scribeTab" type="button">Scribe</button><button class="filter-chip partner-view" data-ui-tooltip="Build a shared negotiation document and an AI-ready play guide from two or more selected profiles." hidden="" id="openNegotiation" type="button">Scene Setter</button><button class="filter-chip partner-view" data-ui-tooltip="For during and after a scene: signal your partner, keep check-ins on schedule, and have help one tap away." hidden="" id="openSentinel" type="button">Scene Sentinel</button><div aria-label="Interest filters" class="filters" hidden="" role="group"><button aria-pressed="true" class="filter-chip" data-filter="all" data-ui-tooltip="Show every visible topic." type="button">All</button><!-- FQ2-BAKEIN: filter chip "Want to do" -> "Hot topics"; filter chip "Curious about" -> "Curiosity?"; Blind Mode tooltip "shared Want to do topics" -> "shared Hot topics" (redundant trailing "topics" dropped: the new name already ends in "topics") --><button aria-pressed="false" class="filter-chip" data-filter="mutual" data-ui-tooltip="Show topics the selected profiles can enjoy together: one person wants to give what another wants to receive." type="button">Hot topics</button><button aria-pressed="false" class="filter-chip" data-filter="explore" data-ui-tooltip="Show promising topics where at least one selected profile is interested and another is open or moderately interested." type="button">Curiosity?</button><button aria-pressed="false" class="filter-chip" data-filter="mismatch" data-ui-tooltip="Show topics where the selected profiles’ directions conflict or a hard limit is present—use these for discussion, not assumptions." type="button">Mismatched</button><button aria-pressed="false" class="filter-chip blind-mode-toggle" data-ui-tooltip="Reveal qualifying topics for the selected encounter operation; local display filter, not confidentiality." id="blindModeToggle" type="button">Reveal</button></div></div>
+<div class="scribe-zone" hidden=""><div aria-label="Interest filters" class="filters" hidden="" role="group"><button aria-pressed="true" class="filter-chip" data-filter="all" data-ui-tooltip="Show every visible topic." type="button">All</button><!-- FQ2-BAKEIN: filter chip "Want to do" -> "Hot topics"; filter chip "Curious about" -> "Curiosity?"; Blind Mode tooltip "shared Want to do topics" -> "shared Hot topics" (redundant trailing "topics" dropped: the new name already ends in "topics") --><button aria-pressed="false" class="filter-chip" data-filter="mutual" data-ui-tooltip="Show topics the selected profiles can enjoy together: one person wants to give what another wants to receive." type="button">Hot topics</button><button aria-pressed="false" class="filter-chip" data-filter="explore" data-ui-tooltip="Show promising topics where at least one selected profile is interested and another is open or moderately interested." type="button">Curiosity?</button><button aria-pressed="false" class="filter-chip" data-filter="mismatch" data-ui-tooltip="Show topics where the selected profiles’ directions conflict or a hard limit is present—use these for discussion, not assumptions." type="button">Mismatched</button><button aria-pressed="false" class="filter-chip blind-mode-toggle" data-ui-tooltip="Reveal qualifying topics for the selected encounter operation; local display filter, not confidentiality." id="blindModeToggle" type="button">Reveal</button></div></div>
 <span aria-hidden="true" class="toolbar-separator scribe-separator" hidden=""></span>
 <span aria-hidden="true" class="toolbar-separator actions-separator"></span>
 <div class="profile-actions">
@@ -148,4 +146,6 @@
 </div>
 </div>
 <button aria-hidden="true" hidden="" id="makeOwnMapButton" tabindex="-1" type="button"></button>
+<button aria-hidden="true" hidden="" id="scribeTab" tabindex="-1" type="button"></button>
+<button aria-hidden="true" hidden="" id="openNegotiation" tabindex="-1" type="button"></button>
 </section>

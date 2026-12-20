@@ -9,10 +9,10 @@ from datetime import datetime
 # Keep in ONE place: the About-span regex below matches ANY version, so a
 # future bump only changes this line (the 5.0 bump missed the regex, which
 # still matched only "Version 4.0" and silently left the static span stale).
-# The guide's <p class="about-version"> shares this VERSION and is stamped by
-# the same run. build-html.py copies that stamp into the hosted guide.
-# Guide version-bump rule (Jason, 2026-11-16):
-# the guide's version bumps on a substantial addition/edit; the BUILD part
+# The Companion's <p class="about-version"> shares this VERSION and is stamped by
+# the same run. build-html.py copies that stamp into the hosted Companion.
+# Companion version-bump rule (Jason, 2026-11-16):
+# the Companion's version bumps on a substantial addition/edit; the BUILD part
 # tracks the deploy that carries it, exactly like the app About span.
 VERSION = "5.0"
 
@@ -25,7 +25,7 @@ def app_partials(root):
     return [os.path.join(partial_dir, n) for n in names]
 
 def regenerate_app_shells(root):
-    """Write both app shells, and the hosted gate and guide, from the hand files just stamped."""
+    """Write both app shells, and the hosted gate and Companion, from the hand files just stamped."""
     script = os.path.join(os.path.dirname(__file__), "build-html.py")
     if os.path.isfile(script) and app_partials(root):
         subprocess.run([sys.executable, script], cwd=root, check=True)
@@ -58,7 +58,7 @@ def bump(build_num=None, channel="release", files=None):
     regenerate = False
     if files is None:
         partials = app_partials(root)
-        # Hosted gate and guide are written by build-html.py from these
+        # Hosted gate and Companion are written by build-html.py from these
         # two files. Stamping the hosted copies here would be overwritten
         # by that rewrite, so they are not in the list.
         # Quick Start runs the OPPOSITE direction (item 67): the HOSTED
@@ -66,7 +66,7 @@ def bump(build_num=None, channel="release", files=None):
         # app/quickstart.html, so the hosted copy IS stamped here and the
         # mirror carries the new build tag into app/ on the same run.
         hand = [
-            os.path.join(root, "app", "guide.html"),
+            os.path.join(root, "app", "companion.html"),
             os.path.join(root, "app", "gate.html"),
             os.path.join(root, "site-tree", "public_html", "hosted", "quickstart.html"),
         ]
@@ -95,16 +95,16 @@ def bump(build_num=None, channel="release", files=None):
                          f'<span class="app-about-version">Version {VERSION} · {label} {build_num}</span>', content, count=1)
         content = re.sub(r'<span class="app-about-version app-about-buildtag">[^<]*</span>',
                          f'<span class="app-about-version app-about-buildtag">{build_tag}</span>', content)
-        # Guide About stamp. The hand file is app/guide.html. build-html.py
+        # Companion About stamp. The hand file is app/companion.html. build-html.py
         # writes the hosted copy from it. No-ops on the app files (they
         # carry a <span>, not this <p>); the app patterns above no-op on
-        # the guide.
+        # the Companion.
         content = re.sub(r'<p class="about-version">Version [0-9]+\.[0-9]+ · (?:QA )?Build [^<]*</p>',
                          f'<p class="about-version">Version {VERSION} · {label} {build_num}</p>', content, count=1)
         # Gate About stamp. The hand file is app/gate.html. build-html.py
         # writes the hosted copy from it. The gate's version lines are
         # <p class="app-about-version">, not the app's <span> and not
-        # the guide's <p class="about-version">. Version and build-tag
+        # the Companion's <p class="about-version">. Version and build-tag
         # lines share the class, so they need separate patterns — the
         # version regex must not eat the tag line (and vice versa). The
         # QA script passes an explicit list of only app.html, so the

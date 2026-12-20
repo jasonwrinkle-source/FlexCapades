@@ -3,7 +3,7 @@
                 e.input.classList.remove("is-dragging", "is-clear-preview", "is-arm-open"), e.thumb?.remove(), sxOutlineArmHide();
                 try {
                     e.input.hasPointerCapture?.(e.pointerId) && e.input.releasePointerCapture(e.pointerId);
-                } catch (e) { __sxErrLog("pointer-capture", e); }
+                } catch (e) { window.SX.sxErrLog("pointer-capture", e); }
             }
         }
         function sxDragOutlineSlider(e) {
@@ -18,7 +18,7 @@
             // is a separate overlay and still sets appetite.
             var px = Math.min(Math.max(e.clientX, n.left), n.right), py = n.top + n.height / 2;
             t.clear = i, t.input.classList.toggle("is-clear-preview", i), t.thumb.style.left = px + "px",
-            t.thumb.style.top = py + "px", t.thumb.style.background = i ? "var(--red-deep)" : sxInterestColor(Number(t.input.value));
+            t.thumb.style.top = py + "px", t.thumb.style.background = i ? "var(--red-deep)" : sxInterestColor(t.armShown || t.appKnown ? t.app : Number(t.input.value));
             // Appetite arm: a vertical drag while holding opens the
             // arm (after 10px, so a purely horizontal drag never
             // shows it); the arm then tracks the appetite live and
@@ -79,6 +79,7 @@
             if ("mouse" !== e.pointerType || !Bs.matches) return;
             const t = sxOutlineTooltipHost(e.target);
             if (!t || t.contains(e.relatedTarget)) return;
+            if (e.relatedTarget && e.relatedTarget.closest && e.relatedTarget.closest("#uiTooltip")) return;
             const n = sxOutlineTooltipHost(e.relatedTarget);
             n ? sxShowOutlineTooltip(n, sxOutlineTooltipText(n), sxPointerPoint(e)) : sxHideOutlineTooltip();
         }), Ro.addEventListener("focusin", e => {
@@ -153,7 +154,7 @@
             if (!sxOutlineDescClickWillToggle(n)) { sxOutlineDescClickToggle(n, false); return; }
             e.preventDefault(), e.stopPropagation();
             const isClose = (Rs === n);
-            window.clearTimeout(sxOutlineClickTimer), sxOutlineClickTarget = n, sxOutlineClickTimer = window.setTimeout(() => {
+            window.clearTimeout(sxOutlineClickTimer), sxOutlineClickTarget = n, sxOutlineClickTimer = SexcapadesRuntime.TimerManager.setTimeout(() => {
                 sxOutlineClickTimer = 0, sxOutlineClickTarget = null, sxOutlineDescClickToggle(n, isClose);
             }, 280);
         }), Ro.addEventListener("dblclick", e => {
@@ -173,7 +174,12 @@
             e.stopPropagation()));
         }), sxOutlineScroller().addEventListener("scroll", sxHideOutlineTooltip, {
             passive: !0
-        }), // The inline row's sliders write one direction at a time.
+        });
+        // The inline row's sliders write one direction at a time.
+        // (Semicolon, not comma: a comma here turned the four
+        // helpers below into named function expressions in a comma
+        // chain, unreachable from the input/drag handlers --
+        // sxOutlineWriteDir was not defined at drag time.)
         // For a 2-pole (pair-topic linear) slider on a stance skin the
         // direction is a pole of the primary (advocacy) placement: a
         // flat To() would be invisible to ca() (it reads the placement
@@ -193,7 +199,12 @@
             var vals = {};
             shape.keys.forEach(k => { vals[k] = Math.max(-100, Math.min(100, Number(rec[k]) || 0)); });
             vals[dir] = Math.max(-100, Math.min(100, Number(value) || 0));
-            sxPersistAdvocacyReceptivity(topicId, "advocacy", vals, rec.advocacyIntensity, profileId);
+            // Only a deliberate stored intensity rides along. The
+            // derived advocacyIntensity must not be persisted by a
+            // horizontal write, or puck colour freezes at the
+            // first small value of the set (2026-12-13).
+            var storedInt = rec.advocacy && Number.isFinite(Number(rec.advocacy.intensity)) ? Number(rec.advocacy.intensity) : null;
+            sxPersistAdvocacyReceptivity(topicId, "advocacy", vals, storedInt, profileId);
             return true;
         }
         // Clear one pole of a 2-pole stance placement: the persister
@@ -214,7 +225,8 @@
             }
             var store = (typeof vt !== "undefined" && vt[profileId]) ? vt[profileId][topicId] : null;
             if (store && store.advocacy) delete store.advocacy[dir];
-            sxPersistAdvocacyReceptivity(topicId, "advocacy", vals, rec.advocacyIntensity, profileId);
+            var storedInt2 = rec.advocacy && Number.isFinite(Number(rec.advocacy.intensity)) ? Number(rec.advocacy.intensity) : null;
+            sxPersistAdvocacyReceptivity(topicId, "advocacy", vals, storedInt2, profileId);
             return true;
         }
         // Appetite for one inline-slider direction (the arm): write
@@ -236,6 +248,17 @@
             try { rec = sxDecodeTopicStance(topicId, profileId); } catch (err) { rec = null; }
             if (!rec) return false;
             if (!rec[dir + "Known"]) return false;
+            // Give/receive topics: the arm is that direction's own
+            // appetite (appetite@give / appetite@receive in the
+            // receipt), stored giveIntensity / receiveIntensity --
+            // never the shared advocacy placement intensity, which
+            // would couple the two independent sides.
+            var grShape = (typeof sxWidgetConfig === "function") ? sxWidgetConfig(topicId) : null;
+            if (grShape && grShape.keys && grShape.keys[0] === "give" && grShape.keys[1] === "receive" && (dir === "give" || dir === "receive")) {
+                if (typeof sxStoreFlankRating !== "function") return false;
+                sxStoreFlankRating(topicId, dir + "Intensity", Math.max(-100, Math.min(100, Math.round(Number(app) || 0))), !1, profileId);
+                return true;
+            }
             var isSingle = Boolean(rec.isMonopole) || ((typeof sxWidgetConfig === "function") && sxWidgetConfig(topicId) && sxWidgetConfig(topicId).single);
             app = Math.max(-100, Math.min(100, Math.round(Number(app) || 0)));
             if (rec[dir + "IntensityKnown"] && !isSingle) {
@@ -307,9 +330,11 @@
             if (t && Go) {
                 const e = getOutlineRow(t), n = e.dataset.outlineId, i = t.value.trim();
                 tt[Go] || (tt[Go] = {});
-                // Gap 2: the note inherits the toggle's current value
-                // (shared by default). Clearing the text deletes the note
-                // and its flag.
+                // Gap 2: the joined note takes the toggle's current
+                // value (unchecked/private unless every string was
+                // shared or the person explicitly checks the
+                // whole-topic toggle). Clearing the text deletes the
+                // notes and their sharing record.
                 const sh2 = e.querySelector("[data-outline-note-shared]");
                 if (i) {
                     tt[Go][n] = [ i ];
@@ -373,8 +398,8 @@
             const n = document.createElement("span");
             n.className = "outline-drag-thumb", n.setAttribute("aria-hidden", "true"), document.body.append(n);
             const row = getOutlineRow(t), topicId = row ? row.dataset.outlineId : null, dir = t.dataset.outlineDirection;
-            var startApp = Number(t.value) || 0;
-            try { startApp = sxOutlineDirAppetite(sxDecodeTopicStance(topicId, Go), dir, Number(t.value)); } catch (err) { startApp = Number(t.value) || 0; }
+            var startApp = Number(t.value) || 0, startAppKnown = false;
+            try { var rec0 = sxDecodeTopicStance(topicId, Go); startApp = sxOutlineDirAppetite(rec0, dir, Number(t.value)); startAppKnown = Boolean(rec0 && rec0[dir + "IntensityKnown"] && Number.isFinite(Number(rec0[dir + "Intensity"]))); } catch (err) { startApp = Number(t.value) || 0; }
             zo = {
                 input: t,
                 rect: t.getBoundingClientRect(),
@@ -385,13 +410,14 @@
                 dir: dir,
                 startY: e.clientY,
                 startApp: startApp,
+                appKnown: startAppKnown,
                 app: startApp,
                 armShown: !1,
                 armInner: 160
             }, t.classList.add("is-dragging");
             try {
                 t.setPointerCapture(e.pointerId);
-            } catch (e) { __sxErrLog("pointer-capture", e); }
+            } catch (e) { window.SX.sxErrLog("pointer-capture", e); }
             sxDragOutlineSlider(e);
         }), window.addEventListener("pointermove", sxDragOutlineSlider, !0), window.addEventListener("pointerup", sxOutlineFinishDrag, !0), Ro.addEventListener("lostpointercapture", e => {
             // Engine quirk guard (same as 03f3): if capture is lost
@@ -407,42 +433,41 @@
         }, !0);
         let Zs = 0, Qs = !1;
         function sxLoadProfileMap(e, t = {}) {
-            // Tab-switch camera fix (2026-10-30): profile activation
-            // re-renders via Mr() but never refit, so the camera kept
-            // whatever zoom/pan the previous view left behind. Refit
-            // on activation, the same fitted state a fresh load ends
-            // in; Ih()'s settle chain re-fits again if this render
-            // paints in chunks. Detail level and profile data are
-            // untouched.
+            // Viewport preservation (Jason, 2026-12-19, reversing
+            // the 2026-10-30 tab-switch refit): the map backbone is
+            // stationary, so profile open/close/change keeps the
+            // current zoom and pan — no refit, no whiplash.
             if (!vt[e]) return;
             ft[e] && "group" === ft[e].kind ? (sxHoldExpansion(), sxExpandGroupMap()) : sxReleaseExpansion();
             sxCloseLoadMenu(), sxCloseAddMenu(), sxCloseSampleSubmenus(), sxDeactivateMatchStage(), wf && sxDismissClosePrompt(), It = e, Mt = e, Nt = null, sxRenderProfileTabs();
 
+            // If the Hot List is open for another profile, re-open it
+            // for the newly activated one: switching profile tabs
+            // while the list is showing must show the new profile's
+            // rows — including any On Deck pending predictions from
+            // the same paste-back — not keep rendering the old
+            // profile's rows. A plain sxRenderHotList would render
+            // for the stale Go; sxOpenHotList re-asserts Go for the
+            // new profile. No-op when the list is closed or already
+            // on this profile.
+            if (Do && Do.open && Go && Go !== e && vt[e]) { sxOpenHotList(e); }
+
             // Layer Vault (Step 1): If this profile was already rendered with
             // identical state, restore its DOM fragment instantly (< 5ms).
             if (sxVaultTryRestore(e)) {
-                try { sxRefreshSyncGlance(); } catch (_) { __sxErrLog("03d-outline:403", _); }
-                window.__sxLoad && window.__sxLoad(100);
-                try { sxApplyMapFit(); } catch (_) { __sxErrLog("03d-outline:405", _); }
+                try { sxRefreshSyncGlance(); } catch (_) { window.SX.sxErrLog("03d-outline:403", _); }
+                window.SX.sxLoad && window.SX.sxLoad(100);
                 return;
             }
 
             const name = (wt && wt[e]) || e;
-            window.__sxRouteChunkPaint = 40;
-            if (typeof window.__sxLoadSessionStart === "function") {
-                window.__sxLoadSessionStart({
+            window.SX.sxRouteChunkPaint = 40;
+            if (typeof window.SX.sxLoadSessionStart === "function") {
+                window.SX.sxLoadSessionStart({
                     label: "Loading " + name + "…"
                 });
             }
-            const r = sxRequestMapPaint({
-                animate: !1,
-                forceRepaint: !0
-            });
-            if (r && typeof r.then === "function") {
-                r.then(() => { sxApplyMapFit(); });
-            } else {
-                sxApplyMapFit();
-            }
+            sxRequestMapPaint({ animate: !1, forceRepaint: !0 });
         }
         function sxToggleCompareProfile(e) {
             if (!vt[e]) return;
@@ -450,21 +475,13 @@
             en.has(e) ? sxSel(e, "remove") : (!en.size && Mt && vt[Mt] && (sxSel(Mt), sxProfileColor(Mt)), sxSel(e), 
             sxProfileColor(e)), qd = [], Wd = null, sxRenderProfileTabs();
             if (t) {
-                window.__sxRouteChunkPaint = 40;
-                if (typeof window.__sxLoadSessionStart === "function") {
-                    window.__sxLoadSessionStart({
+                window.SX.sxRouteChunkPaint = 40;
+                if (typeof window.SX.sxLoadSessionStart === "function") {
+                    window.SX.sxLoadSessionStart({
                         label: "Comparing profiles…"
                     });
                 }
-                const r = sxRequestMapPaint({
-                    animate: !1,
-                    forceRepaint: !0
-                });
-                if (r && typeof r.then === "function") {
-                    r.then(() => { sxApplyMapFit(); });
-                } else {
-                    sxApplyMapFit();
-                }
+                sxRequestMapPaint({ animate: !1, forceRepaint: !0 });
             }
         }
         Ho && Ho.addEventListener("click", () => {
@@ -491,14 +508,14 @@
                     xs && t.clear(xs), requestAnimationFrame(() => {
                         try {
                             n.style.opacity = "1";
-                        } catch (e) { __sxErrLog("label-flash", e); }
+                        } catch (e) { window.SX.sxErrLog("label-flash", e); }
                     }), xs = t.setTimeout(() => {
                         try {
                             n.style.opacity = "0";
-                        } catch (e) { __sxErrLog("label-flash", e); }
+                        } catch (e) { window.SX.sxErrLog("label-flash", e); }
                         xs = 0;
                     }, 3e3);
-                } catch (e) { __sxErrLog("label-flash", e); }
+                } catch (e) { window.SX.sxErrLog("label-flash", e); }
             }(), Ro && Ro.querySelectorAll(".outline-branch").forEach(e => e._syncOutlineVisibility?.(Number(e.dataset.outlineVisible) || 3));
         }), e.byId("outlineQuickstartDismiss")?.addEventListener("click", () => {
             is = !0, e.byId("outlineQuickstartTip") && (e.byId("outlineQuickstartTip").hidden = !0);
@@ -547,10 +564,10 @@
             if (!btn) return;
             btn.addEventListener("click", () => {
                 const mode = btn.dataset.outlineMode === "category" ? "category" : "ladder";
-                if (window.__sxOutlineViewMode === mode && !window.__sxOnDeck) return;
-                window.__sxOutlineViewMode = mode;
-                if (window.__sxOnDeck && typeof window.__sxOnDeckClear === "function") window.__sxOnDeckClear();
-                if (typeof window.__sxSyncOutlineModeButtons === "function") window.__sxSyncOutlineModeButtons();
+                if (window.SX.sxOutlineViewMode === mode && !window.SX.sxOnDeck) return;
+                window.SX.sxOutlineViewMode = mode;
+                if (window.SX.sxOnDeck && typeof window.SX.sxOnDeckClear === "function") window.SX.sxOnDeckClear();
+                if (typeof window.SX.sxSyncOutlineModeButtons === "function") window.SX.sxSyncOutlineModeButtons();
                 sxRenderHotList();
             });
         });
@@ -579,7 +596,7 @@
             // pass does not swap the description instantly.
             sxCancelTipSwitch();
             sxTipSwitchPending = el;
-            sxTipSwitchTimer = setTimeout(() => {
+            sxTipSwitchTimer = SexcapadesRuntime.TimerManager.setTimeout(() => {
                 sxTipSwitchTimer = 0;
                 var pending = sxTipSwitchPending;
                 sxTipSwitchPending = null;
@@ -590,7 +607,7 @@
             }, 200);
         }
         function sxHideMapTooltip() {
-            nl && Fs.visibleFor(nl) && Fs.hide(), nl = null, il = null;
+            nl && Fs.visibleFor(nl) && Fs.hideSoon(), nl = null, il = null;
         }
         function sxPlaceMapTooltip(e = nl, t = il) {
             e && Fs.visibleFor(e) && Fs.position(t, e);
@@ -617,7 +634,7 @@
                 nl !== e || !Fs.visibleFor(e) || !dl.matches || t.pointerType && "mouse" !== t.pointerType || (il = sxPointerPoint(t), 
                 sxPlaceMapTooltip());
             }), e.addEventListener("pointerleave", t => {
-                nl !== e || t.relatedTarget && e.contains(t.relatedTarget) || sxHideMapTooltip();
+                nl !== e || t.relatedTarget && (e.contains(t.relatedTarget) || (t.relatedTarget.closest && t.relatedTarget.closest("#uiTooltip"))) || sxHideMapTooltip();
             }));
         }
         const pl = e => e && e.closest ? __sxClosestAction(e, "uiTooltip") : null;
@@ -644,6 +661,7 @@
         }), document.addEventListener("pointerout", e => {
             if (!dl.matches || e.pointerType && "mouse" !== e.pointerType) return;
             if (!pl(e.target)) return;
+            if (e.relatedTarget && e.relatedTarget.closest && e.relatedTarget.closest("#uiTooltip")) return;
             const t = pl(e.relatedTarget);
             if (!t) {
                 // Left every tip: hide at once, and drop any pending switch.
@@ -665,8 +683,8 @@
             t && sxShowMapTooltip(t);
         }), document.addEventListener("focusout", e => {
             e.target.closest && __sxClosestAction(e.target, "uiTooltip") && (e.relatedTarget && e.relatedTarget.closest && __sxClosestAction(e.relatedTarget, "uiTooltip") || sxHideMapTooltip());
-        }), window.__sxOnPtr( e => {
-            if (nl && Fs.visibleFor(nl) && !nl.contains(e.target) && sxHideMapTooltip(), "mouse" === e.pointerType) return;
+        }), window.SX.sxOnPtr( e => {
+            if (nl && Fs.visibleFor(nl) && !nl.contains(e.target) && !(e.target.closest && e.target.closest("#uiTooltip")) && sxHideMapTooltip(), "mouse" === e.pointerType) return;
             const t = e.target.closest && __sxClosestAction(e.target, "uiTooltipHover");
             t && sxShowMapTooltip(t, !0, sxPointerPoint(e));
         }, !0),         document.addEventListener("pointerdown", e => {
@@ -743,7 +761,7 @@
                     };
                     try {
                         n.setPointerCapture(e.pointerId);
-                    } catch (e) { __sxErrLog("pointer-capture", e); }
+                    } catch (e) { window.SX.sxErrLog("pointer-capture", e); }
                     fl = t.setTimeout(() => {
                         if (!ml || ml.pointerId !== e.pointerId) return;
                         const t = ml.id;
@@ -780,6 +798,24 @@
                 sxCancelTabHold(), n || (vl = Date.now(), sxSuppressTabClick(), sxToggleCompareProfile(t.dataset.view));
             });
             let sxLastTabTapTime = 0, sxLastTabTapId = null;
+            // W1B-2 (usability Wave 1B): one-tap Compare — put the active
+            // profile into the comparison selection and guide the user
+            // to add a sample/partner, instead of hiding compare behind
+            // long-press / Ctrl+click alone.
+            function sxStartCompare() {
+                const pid = sxActiveProfileId();
+                if (!pid || !vt[pid]) return;
+                const others = Object.keys(vt).filter(id => id !== pid);
+                if (!others.length) {
+                    const i = tl.querySelector("[data-add-profile]");
+                    i && sxToggleAddProfileMenu(i);
+                    sxShowStatusToast("Add a sample or import a partner profile to compare.");
+                    return;
+                }
+                sxSel(null, "clear"), sxToggleCompareProfile(pid);
+                sxShowStatusToast("Comparing: hold another profile tab — or Ctrl+click — to add them.");
+            }
+            window.SX.sxStartCompare = sxStartCompare;
             tl.addEventListener("click", t => {
                 const n = __sxClosestAction(t.target, "profileVeil");
                 if (n) {
@@ -870,9 +906,9 @@
             };
             sxKeepOverlayControl();
             const painted = sxRequestMapPaint();
-            painted && "function" == typeof painted.then ? painted.then(() => {
-                sxKeepOverlayControl(), sxApplyMapFit();
-            }) : (sxKeepOverlayControl(), sxApplyMapFit());
+            painted && "function" == typeof painted.then
+                ? painted.then(() => { sxKeepOverlayControl(); })
+                : sxKeepOverlayControl();
         });
         e.all("[data-filter]").forEach(t => t.addEventListener("click", () => {
             "true" !== t.getAttribute("aria-disabled") && !Rt && (sxVaultInvalidate(), Pt = t.dataset.filter, e.all("[data-filter]").forEach(e => e.setAttribute("aria-pressed", String(e === t))),

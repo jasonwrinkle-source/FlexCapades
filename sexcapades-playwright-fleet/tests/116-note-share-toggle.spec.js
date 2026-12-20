@@ -1,13 +1,15 @@
 const { test, expect } = require("./fixtures");
 const path = require("path");
 
-// Personal-notes share toggle (2026-12-02): the placard's "Share this
-// note" checkbox reflects each note's flag — explicit false = private
-// (unchecked), explicit true = shared (checked), and a note with NO
-// flag (pre-split legacy note) = shared by the owner's ruling, so it
-// must show CHECKED. Flipping the toggle records the choice, and the
-// choice + the note text both survive a reload via remembered profiles
-// (private notes are retained locally, never exported).
+// Personal-notes share toggle (updated for 2026-12-03 affirmative-sharing
+// ruling): the placard's "Share this note" checkbox reflects each note's
+// flag — explicit false = private (unchecked), explicit true = shared
+// (checked), and a note with NO flag (pre-split legacy note) = private by
+// default (unchecked), since sharing requires affirmative permission
+// (02j-profile-state.js sxIsNoteShared, 03e1-mark-dialog.js). Flipping
+// the toggle records the choice, and the choice + all note text survive
+// a reload via remembered profiles (private notes are retained locally,
+// never exported).
 test("note share toggle: states, flip, reload survival", async ({ page }) => {
   const errors = [];
   page.on("pageerror", e => errors.push(String(e).slice(0, 160)));
@@ -47,23 +49,35 @@ test("note share toggle: states, flip, reload survival", async ({ page }) => {
   await page.keyboard.press("Escape");
   await page.waitForTimeout(500);
 
-  // Legacy note (no flag): shared by default -> checkbox CHECKED.
+  // Shared note (explicit true): toggle present, checked, text shown.
+  expect(await openPlacard("t0052")).toBe(true);
+  await page.waitForTimeout(900);
+  st = await placardState();
+  console.log("PROBE t0052 (shared) " + JSON.stringify(st));
+  expect(st.exists).toBe(true);
+  expect(st.checked).toBe(true);
+  expect(st.text).toContain("SHARED note text");
+  await page.keyboard.press("Escape");
+  await page.waitForTimeout(500);
+
+  // Legacy note (no flag): private by default -> checkbox UNCHECKED.
   expect(await openPlacard("t0053")).toBe(true);
   await page.waitForTimeout(900);
   st = await placardState();
   console.log("PROBE t0053 (legacy) " + JSON.stringify(st));
-  expect(st.checked).toBe(true);
+  expect(st.exists).toBe(true);
+  expect(st.checked).toBe(false);
   expect(st.text).toContain("LEGACY note text");
 
-  // Flip it to private and close (closing saves note + flag).
+  // Flip it to shared and close (closing saves note + flag).
   await page.locator("#markNoteShared").click();
   st = await placardState();
-  expect(st.checked).toBe(false);
+  expect(st.checked).toBe(true);
   await page.keyboard.press("Escape");
   await page.waitForTimeout(1500);
 
-  // The remembered-profiles payload retains BOTH notes locally, with
-  // the flipped flag recorded as false.
+  // The remembered-profiles payload retains all notes locally, with
+  // the flipped flag recorded as true and explicit flags preserved.
   const stored = await page.evaluate(() => {
     const raw = localStorage.getItem("sexcapades_2x_remembered_profiles");
     if (!raw) return null;
@@ -75,8 +89,10 @@ test("note share toggle: states, flip, reload survival", async ({ page }) => {
   console.log("PROBE stored noteShared=" + JSON.stringify(stored && stored.noteShared) + " notes=" + JSON.stringify(stored && Object.keys(stored.notes || {})));
   expect(stored).not.toBeNull();
   expect(JSON.stringify(stored.notes)).toContain("LEGACY note text");
+  expect(JSON.stringify(stored.notes)).toContain("SHARED note text");
   expect(JSON.stringify(stored.notes)).toContain("PRIVATE note text");
-  expect(stored.noteShared.t0053).toBe(false);
+  expect(stored.noteShared.t0053).toBe(true);
+  expect(stored.noteShared.t0052).toBe(true);
   expect(stored.noteShared.t0051).toBe(false);
 
   // Reload: profile restored, the flipped choice and the note survive.
@@ -87,7 +103,7 @@ test("note share toggle: states, flip, reload survival", async ({ page }) => {
   await page.waitForTimeout(900);
   st = await placardState();
   console.log("PROBE t0053 after reload " + JSON.stringify(st));
-  expect(st.checked).toBe(false);
+  expect(st.checked).toBe(true);
   expect(st.text).toContain("LEGACY note text");
   await page.keyboard.press("Escape");
   await page.waitForTimeout(500);

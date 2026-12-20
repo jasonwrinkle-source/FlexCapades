@@ -1,5 +1,5 @@
         const Do = e.byId("outlineDialog"), Ro = e.byId("outlineSections"), Oo = e.byId("outlineProfileName"), Bo = e.byId("outlineHeaderCount"), jo = e.byId("outlineProgressText"), qo = e.byId("outlineProgressBar"), qoRaw = e.byId("outlineProgressRaw"), Ho = e.byId("outlineTimerToggle"), Wo = e.byId("outlineTimerReset"), Uo = e.byId("outlineShowRated");
-        window.__sxOutlineViewMode = window.__sxOutlineViewMode || "ladder";
+        window.SX.sxOutlineViewMode = window.SX.sxOutlineViewMode || "ladder";
         // P1 refactor (Build 2026-10-18_2227): outline-row DOM helpers.
         // getOutlineRow(el) returns the .outline-row containing an element;
         // getOutlineRow(id) returns the row for a topic id within the
@@ -111,7 +111,7 @@
                 return { faultMap: new Map(), ladder: { ids: [], rankMap: new Map(), count: 0, estMinutes: 0 } };
             }
             const keys = Object.keys(samples);
-            const sig = String(window.__SX_ACTIVE_SKIN || "") + "|" + keys.length + "|" + (keys[0] || "") + "|" + (keys[keys.length - 1] || "");
+            const sig = String(window.SX.SX_ACTIVE_SKIN || "") + "|" + keys.length + "|" + (keys[0] || "") + "|" + (keys[keys.length - 1] || "");
             if (__sxHotListCacheVal && __sxHotListCacheRef === samples && __sxHotListCacheSig === sig) return __sxHotListCacheVal;
 
             // Tier 2: Fault-line map across all non-local built-in samples
@@ -274,8 +274,8 @@
         function sxComputeFirstLadder() {
             return sxGetHotListCache().ladder;
         }
-        window.__SX_FAULT_LINE_SCORES = sxComputeFaultLineScores;
-        window.__SX_FIRST_LADDER = sxComputeFirstLadder;
+        window.SX.SX_FAULT_LINE_SCORES = sxComputeFaultLineScores;
+        window.SX.SX_FIRST_LADDER = sxComputeFirstLadder;
         function sxCompareHotListIds(idA, labelA, idB, labelB, faultMap, ladderMap) {
             const lm = ladderMap || (sxGetHotListCache().ladder.rankMap);
             const la = lm && lm.has(idA) ? lm.get(idA) : -1;
@@ -314,7 +314,7 @@
             return cnt ? sum / cnt : null;
         }
         let sxOutlineSortMode = "popularity";
-        window.__sxSetOutlineSortMode = function(e) {
+        window.SX.sxSetOutlineSortMode = function(e) {
             sxOutlineSortMode = "interest" === e ? "interest" : "popularity";
         };
         function sxSignalSortedTree() {
@@ -373,7 +373,7 @@
         function sxComputeGuidedLadder() {
             const cache = sxGetHotListCache(), faultMap = cache.faultMap, ladderMap = cache.ladder.rankMap;
             const catNames = (h || []).map(b => b.name + ":" + (b.topics ? b.topics.length : 0)).join(",");
-            const sig = String(window.__SX_ACTIVE_SKIN || "") + "|" + cache.ladder.count + "|" + (cache.ladder.ids[0] || "") + "|" + catNames;
+            const sig = String(window.SX.SX_ACTIVE_SKIN || "") + "|" + cache.ladder.count + "|" + (cache.ladder.ids[0] || "") + "|" + catNames;
             if (__sxGuidedCacheVal && __sxGuidedCacheSig === sig) return __sxGuidedCacheVal;
 
             const tree = sxSignalSortedTree();
@@ -500,7 +500,7 @@
                     title: "Deeper resolution",
                     shortLabel: "Deeper",
                     tag: "6/cat · round-robin",
-                    desc: "Secondary fault lines across every category for sharper Scribe & Scene Setter output.",
+                    desc: "Secondary fault lines across every category for sharper Scribe & Setter output.",
                     ids: p3Ids,
                     cumEnd: cum,
                     estMinutes: estMins(p3Ids.length),
@@ -561,8 +561,8 @@
                 rawPct: total > 0 ? Math.min(100, (100 * totalRated) / total) : 0
             };
         }
-        window.__SX_GUIDED_LADDER = sxComputeGuidedLadder;
-        window.__SX_PHASE_PROGRESS = sxComputePhaseProgress;
+        window.SX.SX_GUIDED_LADDER = sxComputeGuidedLadder;
+        window.SX.SX_PHASE_PROGRESS = sxComputePhaseProgress;
         function sxOutlineTimerSeconds() {
             return Math.max(0, Math.floor((Yo + (Vo ? Date.now() - Vo : 0)) / 1e3));
         }
@@ -574,7 +574,7 @@
             if (!es) try {
                 const e = window.AudioContext || window.webkitAudioContext;
                 if (!e) return;
-                es = new e, "suspended" === es.state && es.resume().catch((e) => { __sxErrLog("audio-context", e); });
+                es = new e, "suspended" === es.state && es.resume().catch((e) => { window.SX.sxErrLog("audio-context", e); });
             } catch (e) {
                 es = null;
             }
@@ -585,12 +585,50 @@
         function sxDismissCompletion() {
             t.clear(ns), ns = 0, sxStopConfettiFrame(), sxCloseModalDialog(Eg), milestoneProfileId = null, milestoneValue = 0;
         }
+        // Milestone dialogs (core map / deeper map / completion) show
+        // ONCE EVER per profile+skin, persisted in localStorage — not
+        // once per session. The in-memory Map alone forgot on reload,
+        // so Jason got both boxes every session (2026-12-13). A silent
+        // baseline is seeded on first observation each session:
+        // milestones already achieved before we looked are marked shown
+        // without popping; only a genuine crossing after that shows.
+        const MILESTONE_SHOWN_KEY = "sx_milestone_shown_v1", milestoneBaselineSeeded = new Set;
+        function milestoneKey(e) {
+            const skin = (typeof vt !== "undefined" && vt[e] && vt[e].skin) || window.SX.SX_ACTIVE_SKIN || window.SX.SX_SKIN_PREFIX || location.hostname;
+            return String(skin) + "|" + String(e);
+        }
+        function milestonePersisted() {
+            try {
+                const raw = SexcapadesRuntime.Storage.local.get(MILESTONE_SHOWN_KEY), parsed = raw && JSON.parse(raw);
+                return parsed && "object" == typeof parsed ? parsed : {};
+            } catch (err) { return {}; }
+        }
         function milestoneWasShown(e, t) {
-            return milestoneShownByProfile.get(e)?.has(t) || !1;
+            const key = milestoneKey(e);
+            if (milestoneShownByProfile.get(key)?.has(t)) return !0;
+            const shown = milestonePersisted()[key];
+            return Array.isArray(shown) && shown.includes(t);
         }
         function markMilestoneShown(e, t) {
-            milestoneShownByProfile.has(e) || milestoneShownByProfile.set(e, new Set), milestoneShownByProfile.get(e).add(t);
+            const key = milestoneKey(e);
+            milestoneShownByProfile.has(key) || milestoneShownByProfile.set(key, new Set), milestoneShownByProfile.get(key).add(t);
+            try {
+                const all = milestonePersisted(), shown = Array.isArray(all[key]) ? all[key] : [];
+                shown.includes(t) || shown.push(t), all[key] = shown, SexcapadesRuntime.Storage.local.set(MILESTONE_SHOWN_KEY, JSON.stringify(all));
+            } catch (err) { window.SX.sxErrLog && window.SX.sxErrLog("milestone-shown-save", err); }
         }
+        function sxSeedMilestoneBaseline(e) {
+            if (!e) return;
+            const key = milestoneKey(e);
+            if (milestoneBaselineSeeded.has(key)) return;
+            milestoneBaselineSeeded.add(key);
+            const prog = sxComputePhaseProgress(e);
+            prog.phases.forEach(p => {
+                (p.key === "core" || p.key === "deeper") && p.complete && markMilestoneShown(e, p.cumEnd);
+            });
+            prog.allComplete && prog.totalTopics > 0 && (markMilestoneShown(e, prog.totalTopics), markMilestoneShown(e, 403));
+        }
+        window.SX.sxSeedMilestoneBaseline = sxSeedMilestoneBaseline;
         function closeMilestoneCelebration() {
             sxCloseModalDialog(milestoneDialog), milestoneProfileId = null, milestoneValue = 0;
         }
@@ -606,7 +644,7 @@
                 milestoneMessage.textContent = "You’ve covered every category with its sharpest fault lines — your archetype projection is accurate and your map is ready to compare with a partner.";
             } else if (phaseMeta && phaseMeta.key === "deeper") {
                 milestoneTitle.textContent = `Deeper map reached (${n} topics)`;
-                milestoneMessage.textContent = "Your hypermap now captures secondary preferences across every category — ideal for Scribe, Scene Setter, or partner comparisons.";
+                milestoneMessage.textContent = "Your hypermap now captures secondary preferences across every category — ideal for Scribe, Setter, or partner comparisons.";
             } else {
                 milestoneTitle.textContent = `${n} topics rated`;
                 milestoneMessage.textContent = "Your hypermap has enough detail to be useful now. You can keep building it or put it to work.";
@@ -619,6 +657,25 @@
             if (!e || !Number.isFinite(t)) return;
             const prog = sxComputePhaseProgress(e);
             if (prog.totalRated <= t) return;
+            if (!milestoneBaselineSeeded.has(milestoneKey(e))) {
+                // First observation is after a rating change (no Hot List
+                // baseline yet): only a count crossing the milestone
+                // threshold is a genuine new crossing. Anything already
+                // complete beyond the threshold is seeded silently.
+                milestoneBaselineSeeded.add(milestoneKey(e));
+                let genuine = null;
+                prog.phases.forEach(p => {
+                    if ((p.key === "core" || p.key === "deeper") && p.complete && !milestoneWasShown(e, p.cumEnd)) {
+                        if (t < p.cumEnd && prog.totalRated >= p.cumEnd && !genuine) genuine = p;
+                        else markMilestoneShown(e, p.cumEnd);
+                    }
+                });
+                if (prog.allComplete && prog.totalTopics > 0 && !milestoneWasShown(e, prog.totalTopics) && !(t < prog.totalTopics)) {
+                    markMilestoneShown(e, prog.totalTopics), markMilestoneShown(e, 403);
+                }
+                if (genuine) return void showMilestoneCelebration(e, genuine.cumEnd, genuine);
+                if (!(prog.allComplete && t < prog.totalTopics)) return;
+            }
             for (let i = 0; i < prog.phases.length; i++) {
                 const p = prog.phases[i];
                 if ((p.key === "core" || p.key === "deeper") && p.complete && !milestoneWasShown(e, p.cumEnd)) {
@@ -705,13 +762,13 @@
                             s.gain.exponentialRampToValueAtTime(3 === r ? .72 : .52, l + .025), s.gain.exponentialRampToValueAtTime(1e-4, c), 
                             o.connect(s), s.connect(n), o.start(l), o.stop(c + .03);
                         });
-                    } catch (e) { __sxErrLog("audio-blip", e); }
+                    } catch (e) { window.SX.sxErrLog("audio-blip", e); }
                 }(), requestAnimationFrame(() => e.byId("dismissCompletionCelebration").focus({
                     preventScroll: !0
                 }));
                 try {
                     sxSendSessionStats();
-                } catch (e) { __sxErrLog("audio-blip", e); }
+                } catch (e) { window.SX.sxErrLog("audio-blip", e); }
             }
         }
         function sxSendSessionStats() {
@@ -721,16 +778,16 @@
                 var n = 0;
                 try {
                     n = sxOutlineRatedCounts(t).rated || 0;
-                } catch (e) { __sxErrLog("storage", e); }
+                } catch (e) { window.SX.sxErrLog("storage", e); }
                 var i = 0;
                 try {
                     i = sxOutlineTimerSeconds();
-                } catch (e) { __sxErrLog("storage", e); }
+                } catch (e) { window.SX.sxErrLog("storage", e); }
                 if (n <= 0 && i < 10) return;
                 var a = "";
                 try {
                     a = sxAnonUuid();
-                } catch (e) { __sxErrLog("storage", e); }
+                } catch (e) { window.SX.sxErrLog("storage", e); }
                 if (!a) return;
                 /* Send gate above unchanged (something rated, or 10+
                    seconds elapsed). The POST goes through the shared
@@ -746,7 +803,7 @@
                     elapsed_seconds: i,
                     topic_count: n
                 }, "sexcapades_session_stats");
-            } catch (e) { __sxErrLog("analytics-beacon", e); }
+            } catch (e) { window.SX.sxErrLog("analytics-beacon", e); }
         }
         function sxQueueCompletionCheck() {
             t.clear(ns), ns = t.setTimeout(() => {
@@ -771,6 +828,172 @@
             const a = e.byId("toast"), r = e.byId("toastMessage"), o = !0 === i.persistent || "error" === i.tone;
             r.textContent = n, a.classList.toggle("is-persistent", o), i.tone ? a.dataset.tone = i.tone : a.removeAttribute("data-tone"),
             a.setAttribute("role", "error" === i.tone ? "alert" : "status"), a.classList.add("show"),
-            t.clear(Xx), o || (Xx = t.setTimeout(() => a.classList.remove("show"), 1800));
+            t.clear(Xx), o || (Xx = t.setTimeout(() => a.classList.remove("show"), i.duration || 1800));
         }
         if (e.byId("toastDismiss")) e.byId("toastDismiss").addEventListener("click", sxClearStatusToast);
+        // Prompt auto-copy (2026-12-14, Jason): hitting a button
+        // that generates a prompt also copies it to the clipboard,
+        // in addition to whatever else the button does. Callers
+        // gate on the click being the person's own (isTrusted), so
+        // programmatic prompt builds (BYOK generation clicking
+        // Prompt for itself) never clobber the clipboard. Success
+        // toasts; failure opens the fallback disclosure (when the
+        // surface has one), selects the text, and says so plainly.
+        async function sxAutoCopyPrompt(text, opts) {
+            opts = opts || {};
+            const label = opts.label || "Prompt";
+            if (!text) return false;
+            let ok = false;
+            try {
+                if (navigator.clipboard && navigator.clipboard.writeText) {
+                    await navigator.clipboard.writeText(text);
+                    ok = true;
+                }
+            } catch (_) { ok = false; }
+            if (!ok) {
+                const ta = opts.textarea || null;
+                if (opts.disclosure) opts.disclosure.open = true;
+                try {
+                    if (ta) { ta.focus(); ta.select(); ok = document.execCommand("copy"); }
+                } catch (_) { ok = false; }
+            }
+            if (ok) {
+                sxShowStatusToast(label + " copied to clipboard.");
+                if (opts.statusEl) opts.statusEl.textContent = label + " copied to clipboard.";
+                if (opts.copyBtn) {
+                    const btn = opts.copyBtn, prev = btn.textContent;
+                    btn.textContent = "Copied";
+                    t.setTimeout(() => { btn.textContent = prev; }, 1600);
+                }
+            } else {
+                if (opts.disclosure) opts.disclosure.open = true;
+                if (opts.textarea) { try { opts.textarea.focus(); opts.textarea.select(); } catch (_) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("03d0-outline-state.js:870", _); } }
+                sxShowStatusToast("Clipboard blocked — " + label.toLowerCase() + " is shown below; copy it manually.", { tone: "error" });
+                if (opts.statusEl) opts.statusEl.textContent = "Clipboard blocked — copy the " + label.toLowerCase() + " manually.";
+            }
+            return ok;
+        }
+        window.SX.sxAutoCopyPrompt = sxAutoCopyPrompt;
+        // Simple Hot List profile tabs + shared display order
+        // (2026-12-13, Jason): name-only tabs in the titlebar region
+        // that showed the current profile; click flips the active
+        // profile (sxLoadProfileMap re-opens the list for them).
+        // Reorder is DISPLAY order only, persisted separately and
+        // shared by HyperMap tabs and Hot List tabs. It never
+        // touches vt key order or the selection set (en): scoring
+        // order, pair direction (profiles[0] vs [1]), participant
+        // resolution, and cast subject all keep their own order.
+        const SX_PROFILE_TAB_ORDER_KEY = "sx_profile_tab_order_v1";
+        function sxProfileTabOrderStored() {
+            try { const v = JSON.parse(SexcapadesRuntime.Storage.local.get(SX_PROFILE_TAB_ORDER_KEY) || "[]"); return Array.isArray(v) ? v.filter(x => "string" == typeof x) : []; } catch (_) { return []; }
+        }
+        function sxProfileDisplayOrderIds(ids) {
+            const stored = sxProfileTabOrderStored(), set = new Set(ids);
+            return stored.filter(id => set.has(id)).concat(ids.filter(id => !stored.includes(id)));
+        }
+        function sxSaveProfileTabOrder(ids) {
+            try { SexcapadesRuntime.Storage.local.set(SX_PROFILE_TAB_ORDER_KEY, JSON.stringify(ids)); } catch (_) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("03d0-outline-state.js:895", _); }
+        }
+        function sxMoveProfileTab(id, targetId) {
+            const cur = window.SX.SX_ACTIVE_SKIN || null;
+            const ids = sxProfileDisplayOrderIds(Object.keys(vt).filter(e => Boolean(wt[e]) && (!profileSkins[e] || !cur || profileSkins[e] === cur)));
+            const from = ids.indexOf(id), to = ids.indexOf(targetId);
+            if (from < 0 || to < 0 || from === to) return;
+            const beforeHostId = ids[0];
+            ids.splice(to, 0, ids.splice(from, 1)[0]);
+            // Preserve stored ids for other skins after this skin's order.
+            const rest = sxProfileTabOrderStored().filter(x => !ids.includes(x));
+            sxSaveProfileTabOrder(ids.concat(rest));
+            /* Top is Host, and the host profile is the recording
+               profile (Jason, 2026-12-18): a drag that changes the
+               top profile — dragging someone to the top, or dragging
+               the Host away from it — hands Host to the new top and
+               activates them. Without this, the old active profile
+               stayed recording while no longer on top, and the next
+               Stager render dragged them back to the top, so the
+               reorder visibly snapped back within a second. A drag
+               that leaves the top alone changes order only; clicking
+               a profile never reorders (see Stager render). */
+            if (ids[0] && ids[0] !== beforeHostId && ids[0] !== Mt &&
+                "function" == typeof sxActivateProfile) {
+                sxActivateProfile(ids[0]);
+                if ("function" == typeof sxShowStatusToast)
+                    sxShowStatusToast("Host changed: " + (wt[ids[0]] || ids[0]) +
+                        " is now top — Host · Recording as " + (wt[ids[0]] || ids[0]) + ".");
+            }
+            if ("function" == typeof sxRenderProfileTabs) sxRenderProfileTabs();
+            sxRenderOutlineProfileTabs(Mt || Go);
+        }
+        function sxEscapeTabText(s) { return String(s || "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c])); }
+        function sxRenderOutlineProfileTabs(activeId) {
+            if (!Oo) return;
+            const cur = window.SX.SX_ACTIVE_SKIN || null;
+            const ids = sxProfileDisplayOrderIds(Object.keys(vt).filter(e => Boolean(wt[e]) && (!profileSkins[e] || !cur || profileSkins[e] === cur)));
+            if (!ids.length) { Oo.textContent = (activeId === Et ? "New profile" : wt[activeId] || "New profile"); return; }
+            /* Chips, not tabs (Jason, 2026-12-19): tabs are
+               hypermap-only; Hot List carries the same profile
+               chips as Stager/Setter/Scribe — Host first, active
+               checked, + at the right, little × to close. */
+            Oo.classList.add("sx-profile-chips");
+            Oo.innerHTML = ids.map((id, i) => `<span class="sx-profile-chip${id === activeId ? " is-active" : ""}" draggable="true" data-outline-profile-tab="${sxEscapeTabText(id)}" title="Show ${sxEscapeTabText(wt[id])} in the Hot List. Drag to reorder (top is Host)."><button type="button" class="sx-profile-chip-name" aria-pressed="${id === activeId}">${sxEscapeTabText(wt[id])}${yt[id] ? " *" : ""}${i === 0 ? " <strong>Host</strong>" : ""}${id === activeId ? " \u2713" : ""}</button><button type="button" class="sx-profile-chip-close" data-outline-chip-close="${sxEscapeTabText(id)}" aria-label="Close ${sxEscapeTabText(wt[id])} profile">\u00d7</button></span>`).join("") +
+                `<button type="button" class="sx-profile-chip-add" data-outline-chip-add aria-label="Add or import a profile" title="Add or import a profile">+</button>`;
+        }
+        window.sxRenderOutlineProfileTabs = sxRenderOutlineProfileTabs;
+        window.sxProfileDisplayOrderIds = sxProfileDisplayOrderIds;
+        window.sxMoveProfileTab = sxMoveProfileTab;
+        if (Oo) {
+            Oo.addEventListener("click", ev => {
+                const close = ev.target.closest("[data-outline-chip-close]");
+                if (close) {
+                    const cb = document.querySelector('#profileTabs [data-close-profile="' +
+                        close.getAttribute("data-outline-chip-close") + '"]');
+                    if (cb) cb.click();
+                    return;
+                }
+                if (ev.target.closest("[data-outline-chip-add]")) {
+                    const add = document.querySelector("#profileTabs [data-add-profile]");
+                    if (add) add.click();
+                    return;
+                }
+                const btn = ev.target.closest("[data-outline-profile-tab]");
+                if (!btn) return;
+                const id = btn.dataset.outlineProfileTab;
+                if (id && vt[id] && id !== Go) sxActivateProfile(id);
+                else sxRenderOutlineProfileTabs(id);
+            });
+            Oo.addEventListener("dragstart", ev => {
+                const btn = ev.target.closest("[data-outline-profile-tab]");
+                if (btn && ev.dataTransfer) { ev.dataTransfer.setData("text/plain", btn.dataset.outlineProfileTab); ev.dataTransfer.effectAllowed = "move"; }
+            });
+            Oo.addEventListener("dragover", ev => { if (ev.target.closest("[data-outline-profile-tab]")) ev.preventDefault(); });
+            Oo.addEventListener("drop", ev => {
+                const btn = ev.target.closest("[data-outline-profile-tab]");
+                if (!btn) return;
+                ev.preventDefault();
+                const id = ev.dataTransfer && ev.dataTransfer.getData("text/plain");
+                if (id) sxMoveProfileTab(id, btn.dataset.outlineProfileTab);
+            });
+            Oo.addEventListener("keydown", ev => {
+                if (!ev.altKey || ("ArrowLeft" !== ev.key && "ArrowRight" !== ev.key)) return;
+                const btn = ev.target.closest("[data-outline-profile-tab]");
+                if (!btn) return;
+                ev.preventDefault();
+                const tabs = Array.from(Oo.querySelectorAll("[data-outline-profile-tab]"));
+                const i = tabs.indexOf(btn), j = i + ("ArrowLeft" === ev.key ? -1 : 1);
+                if (tabs[j]) { sxMoveProfileTab(btn.dataset.outlineProfileTab, tabs[j].dataset.outlineProfileTab); const nb = Oo.querySelector(`[data-outline-profile-tab="${CSS.escape(btn.dataset.outlineProfileTab)}"]`); nb && nb.focus(); }
+            });
+        }
+        // HyperMap tab drag reorder: same display order, same store.
+        document.addEventListener("dragstart", ev => {
+            const tab = ev.target.closest && ev.target.closest(".profile-tab[data-profile-tab-id]");
+            if (tab && ev.dataTransfer) { ev.dataTransfer.setData("text/plain", tab.dataset.profileTabId); ev.dataTransfer.effectAllowed = "move"; }
+        });
+        document.addEventListener("dragover", ev => {
+            if (ev.target.closest && ev.target.closest(".profile-tab[data-profile-tab-id]")) ev.preventDefault();
+        });
+        document.addEventListener("drop", ev => {
+            const tab = ev.target.closest && ev.target.closest(".profile-tab[data-profile-tab-id]");
+            if (!tab) return;
+            const id = ev.dataTransfer && ev.dataTransfer.getData("text/plain");
+            if (id && id !== tab.dataset.profileTabId) { ev.preventDefault(); sxMoveProfileTab(id, tab.dataset.profileTabId); }
+        });

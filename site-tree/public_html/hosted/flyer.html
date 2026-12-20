@@ -486,12 +486,12 @@
           <p class="lead" data-sx-sex-only>Send this to a partner or lover. Map what intrigues you, excites you, and stays off-limits—then discover where you meet.</p><p class="lead" data-sx-vanilla-only>Send this to someone you want to compare maps with. Map your positions — then discover where you meet.</p>
           <p class="solo-payoff" data-sx-sex-only><strong>About 10 minutes to your first story or sync:</strong> complete the Quick Start and Scribe writes from your desires. <span>No partner needed.</span></p><p class="solo-payoff" data-sx-vanilla-only><strong>About 10 minutes to your first discussion:</strong> complete the Quick Start and Scribe writes from your ratings. <span>No partner needed.</span></p>
           <ol class="steps">
-            <li><span class="step-no">01</span><span class="step-label">Scribe <span data-sx-sex-only>— Turn your kink map into erotic stories and practical play guides.</span><span data-sx-vanilla-only>— Turn your map into an informed discussion.</span></span></li>
+            <li><span class="step-no">01</span><span class="step-label">Scribe <span data-sx-sex-only>— Turn your kink map into erotic stories and practical story guides.</span><span data-sx-vanilla-only>— Turn your map into an informed discussion.</span></span></li>
             <li><span class="step-no">02</span><span class="step-label">Compare / Blind Compare <span>— Compare with a partner — or use Blind Mode to see only what you both want.</span></span></li>
             <li><span class="step-no">03</span><span class="step-label">You’re Not Alone <span data-sx-sex-only>— Every kink shows how common it is, with links to Reddit, FetLife, and Discord communities.</span><span data-sx-vanilla-only>— Every topic shows how common it is.</span></span></li>
             <li><span class="step-no">04</span><span class="step-label">Start small <span>— Rate 10 topics and get value. You don’t need to finish <span data-sx-sex-only>all ~400</span><span data-sx-vanilla-only>the whole map</span>.</span></span></li>
             <li><span class="step-no">05</span><span class="step-label">Import, don’t restart <span data-sx-sex-only>— Already did KinkTest or a Yes/No/Maybe? Import it—don’t start over.</span><span data-sx-vanilla-only>— Already have a profile? Scan or import it—don’t start over.</span></span></li>
-            <li><span class="step-no">06</span><span class="step-label">Share via QR <span>— Share your map with a QR code. No account, no link, just scan.</span></span></li>
+            <li><span class="step-no">06</span><span class="step-label">Share via QR <span>— Share your map with a QR code. No account, no link, just scan. Or start a room in Stager and let the group scan in — a conversation that can see itself.</span></span></li>
             <li><span class="step-no">07</span><span class="step-label">Subcategories &amp; the ladder <span data-sx-sex-only>— Subcategories split the 7 biggest categories. List view starts with 3 popular topics per category (54 total). Add topics in multiples of three—each successive multiple adds about 10 minutes, based on timer data averaged over ratings—or open the full ~400.</span><span data-sx-vanilla-only>— List view starts with 3 popular topics per category. Add topics in multiples of three—each successive multiple adds about 10 minutes—or open the full map.</span></span></li>
           </ol>
         </div>
@@ -499,7 +499,7 @@
         <div class="art-panel">
           <div class="yobitch-flyer">
             <!-- AVATAR-MUSIC -->
-            <button type="button" class="sx-avatar-btn" data-sx-verse="the-explainer/e1/verse-sync-cards-fractal.mp3" data-sx-display="Flyer" aria-pressed="false" aria-label="Play the verse for the Flyer">
+            <a class="sx-avatar-btn" href="/songbook/" aria-label="Songbook — songs from the room" title="Songbook">
             <svg class="avatar-caption" viewBox="0 0 206 29" aria-hidden="true">
               <defs><path id="avatar-caption-top" d="M2 26 Q103 -5 204 26"/></defs>
               <text><textPath href="#avatar-caption-top" startOffset="50%" text-anchor="middle">Come out of your shell.</textPath></text>
@@ -508,7 +508,7 @@
             <svg class="avatar-caption" viewBox="0 0 206 29" aria-hidden="true">
               <defs><path id="avatar-caption-bottom" d="M2 3 Q103 33 204 3"/></defs>
               <text><textPath href="#avatar-caption-bottom" startOffset="50%" text-anchor="middle">See what hatches.</textPath></text>
-            </svg><span class="sx-avatar-badge" aria-hidden="true">♪</span></button>
+            </svg></a>
             <!-- /AVATAR-MUSIC -->
             <div class="yobitch-signature">— <span class="print-letter">Y</span><span class="print-letter">o</span><span class="print-letter">l</span><span class="print-letter">a</span><span class="print-letter">n</span><span class="print-letter">d</span><span class="print-letter">a</span><img class="yobitch-paw" alt="" src="/hosted/images/flyer-yobitch-paw.png" aria-hidden="true" /></div>
           </div>
@@ -573,134 +573,6 @@
       });
     }());
   </script>
-  <!-- AVATAR-MUSIC -->
-  <script src="/hosted/assets/sx-songbook.js"></script>
-  <script>
-(function () {
-  'use strict';
-  var SB = window.SX_SONGBOOK;
-  if (!SB) return; /* shared module absent: music stays inert, no errors */
-  var audio = null;
-  var activeBtn = null;
-  function statusEl() {
-    var el = document.getElementById('sx-avatar-status');
-    if (!el) {
-      el = document.createElement('div');
-      el.id = 'sx-avatar-status';
-      el.setAttribute('aria-live', 'polite');
-      el.style.cssText = 'position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;';
-      document.body.appendChild(el);
-    }
-    return el;
-  }
-  function setState(btn, state) {
-    btn.classList.remove('is-loading', 'is-playing');
-    if (state) btn.classList.add(state === 'loading' ? 'is-loading' : 'is-playing');
-    var name = btn.getAttribute('data-sx-display') || 'this page';
-    btn.setAttribute('aria-pressed', state === 'playing' ? 'true' : 'false');
-    btn.setAttribute('aria-label', (state === 'playing' ? 'Stop' : 'Play') + ' the verse for ' + name);
-  }
-  function stopAll() {
-    if (audio) { try { audio.pause(); audio.currentTime = 0; } catch (e) {} }
-    if (activeBtn) { setState(activeBtn, null); activeBtn = null; }
-  }
-  function ensureAudio() {
-    if (!audio) {
-      audio = new Audio();
-      audio.preload = 'none';
-      audio.addEventListener('playing', function () {
-        if (activeBtn) {
-          setState(activeBtn, 'playing');
-          statusEl().textContent = 'Playing: ' + (activeBtn.getAttribute('data-sx-display') || '') + ' verse';
-        }
-      });
-      audio.addEventListener('ended', function () { stopAll(); statusEl().textContent = ''; });
-      audio.addEventListener('error', function () { stopAll(); });
-    }
-    return audio;
-  }
-  function onClick(ev) {
-    var btn = ev.currentTarget;
-    var slug = btn.getAttribute('data-sx-verse');
-    if (!slug) return;
-    var link = btn.closest ? btn.closest('a[href]') : null;
-    if (link) { ev.preventDefault(); ev.stopPropagation(); }
-    if (activeBtn === btn && audio && !audio.paused) { stopAll(); statusEl().textContent = 'Stopped'; return; }
-    stopAll();
-    activeBtn = btn;
-    setState(btn, 'loading');
-    var a = ensureAudio();
-    try { a.src = SB.songUrl(slug); } catch (e) { stopAll(); return; }
-    var p = a.play();
-    if (p && p.catch) p.catch(function () { stopAll(); if (link) window.location.href = link.href; });
-  }
-  function wire() {
-    var btns = document.querySelectorAll('.sx-avatar-btn[data-sx-verse]');
-    for (var i = 0; i < btns.length; i++) btns[i].addEventListener('click', onClick);
-  }
-  /* ---- background songbook cueing (HTTP cache warming only; never plays,
-     never touches the audio element). Bank, tag, ordering rule, and skip
-     spellings come from the shared module (sx-songbook.js); this page
-     contributes only its own songs (its buttons, in page order). ---- */
-  var cueState = { queued: [], warmed: [], skipped: [], done: false };
-  var cueStarted = false;
-  function ownSlugs() {
-    var own = [];
-    var btns = document.querySelectorAll('.sx-avatar-btn[data-sx-verse]');
-    for (var i = 0; i < btns.length; i++) {
-      var v = btns[i].getAttribute('data-sx-verse');
-      if (v && own.indexOf(v) === -1) own.push(v);
-    }
-    return own;
-  }
-  cueState.queued = SB.orderedOwnFirst(ownSlugs()).map(SB.songUrl);
-  window.SX_SONGCUE = cueState;
-  function skipAll(reason) {
-    for (var i = 0; i < cueState.queued.length; i++) cueState.skipped.push({ url: cueState.queued[i], reason: reason });
-    cueState.done = true;
-  }
-  function skipFrom(index, reason) {
-    for (var i = index; i < cueState.queued.length; i++) cueState.skipped.push({ url: cueState.queued[i], reason: reason });
-    cueState.done = true;
-  }
-  function cueRun() {
-    if (cueStarted) return;
-    cueStarted = true;
-    if (typeof fetch !== 'function') { skipAll(SB.SKIP.NO_FETCH); return; }
-    var conn = null;
-    try { conn = navigator.connection; } catch (e) { conn = null; }
-    if (conn && (conn.saveData || conn.effectiveType === '2g' || conn.effectiveType === 'slow-2g')) { skipAll(SB.SKIP.CONNECTION); return; }
-    var idx = 0;
-    function step() {
-      if (idx >= cueState.queued.length) { cueState.done = true; return; }
-      if (activeBtn) { skipFrom(idx, SB.SKIP.ABORTED); return; }
-      var url = cueState.queued[idx];
-      idx++;
-      fetch(url).then(function (res) {
-        if (!res || !res.ok) { cueState.skipped.push({ url: url, reason: SB.SKIP.HTTP }); step(); return; }
-        res.arrayBuffer().then(function () {
-          cueState.warmed.push(url);
-          step();
-        }, function () { cueState.skipped.push({ url: url, reason: SB.SKIP.BODY }); step(); });
-      }, function () { cueState.skipped.push({ url: url, reason: SB.SKIP.FETCH }); step(); });
-    }
-    step();
-  }
-  function scheduleCue() {
-    if (cueStarted) return;
-    function idle() {
-      if (typeof window.requestIdleCallback === 'function') window.requestIdleCallback(cueRun, { timeout: 5000 });
-      else setTimeout(cueRun, 1500);
-    }
-    if (document.readyState === 'complete') idle();
-    else window.addEventListener('load', idle);
-  }
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', wire); else wire();
-  scheduleCue();
-  window.addEventListener('hashchange', stopAll);
-  window.addEventListener('pagehide', stopAll);
-})();
-  </script>
-  <!-- /AVATAR-MUSIC -->
+  <!-- Songbook demoted 2026-12-17: avatar links to /songbook/; no player or cueing on the flyer. -->
 </body>
 </html>

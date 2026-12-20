@@ -1,3 +1,4 @@
+require("./helpers/ensure-bundles.cjs"); // generated bundles: build once if absent
 const { readFileSync } = require("node:fs");
 const vm = require("node:vm");
 const assert = require("node:assert/strict");
@@ -97,7 +98,6 @@ const ctx = vm.createContext({
     sxIsLimitOrUninterested: (id, p) => ctx.Qe[p]?.[id] === "limit" || ctx.Qe[p]?.[id] === "notinterested",
     sxListImportedChildIds: () => [],
     sxHasNoRatedCategory: () => false,
-    sxIsNoteShared: (p, id) => ctx.noteSharedFlags[p]?.[id] === true,
     sxDecodeTopicStance: (id, p) => {
         const r = ctx.vt[p]?.[id];
         if (!r) return { giveKnown: false, receiveKnown: false };
@@ -114,6 +114,8 @@ const ctx = vm.createContext({
     sxNormalizeGenders: () => [],
     sxNormalizeOrientations: () => [],
     sxNormalizeRoles: () => [],
+    sxNormalizeSelfLabels: () => [],
+    sxSelfLabels: {},
     sxNormalizeAgeText: () => "",
     sxNormalizeLocationText: () => "",
     sxClonePhotoRecords: () => [],
@@ -159,7 +161,7 @@ const ctx = vm.createContext({
     Je: { [pid]: { tCanaryHidden: true, tVisible: false } },
     et: { [pid]: { tCanaryHidden: true, tVisible: true } },
     tt: { [pid]: { tVisible: ["PUBLIC_NOTE"], tCanaryHidden: ["CANARY_SECRET_NOTE"] } },
-    noteSharedFlags: { [pid]: { tVisible: true, tCanaryHidden: true } },
+    sxNoteShared: { [pid]: { tVisible: true, tCanaryHidden: true } },
     at: { [pid]: {} },
     ft: {},
     gt: {},
@@ -183,7 +185,18 @@ const ctx = vm.createContext({
     droppedKeyRecords: { [pid]: ["CANARY_DROPPED_KEY"] }
 });
 
+const stateSrc = readFileSync("app/js/modules/02j-profile-state.js", "utf8");
+// Version-mix fail-safe (2026-12-12): 06c0 resolves the note
+// helpers through window.SX via the pack-local guard in 06c1.
+const ingestSrc = readFileSync("app/js/modules/06c1-profile-ingest.js", "utf8");
 vm.runInContext([
+    extractFunction(ingestSrc, "sxNoteStringsFailSafe"),
+    extractFunction(ingestSrc, "sxWarnMixedAppFiles"),
+    extractFunction(stateSrc, "sxNoteStrings"),
+    extractFunction(stateSrc, "sxSharedNoteStrings"),
+    extractFunction(stateSrc, "sxPrivateNoteStrings"),
+    extractFunction(stateSrc, "sxNoteSharedState"),
+    extractFunction(stateSrc, "sxIsNoteShared"),
     extractFunction(ratingsSrc, "sxMaxBranchTopicScore"),
     extractFunction(ratingsSrc, "sxClampVeilThreshold"),
     extractFunction(ratingsSrc, "sxScoreTopicForVeil"),
@@ -204,6 +217,11 @@ vm.runInContext([
     extractFunction(scribeSrc, "sxSingleProfileData"),
     extractFunction(aboutSrc, "sxBuildAnonymousSurveyPayload")
 ].join("\n\n"), ctx);
+ctx.window.SX = {
+    sxNoteStrings: ctx.sxNoteStrings,
+    sxSharedNoteStrings: ctx.sxSharedNoteStrings,
+    sxPrivateNoteStrings: ctx.sxPrivateNoteStrings
+};
 
 // 1. Sexcapades signed Veil scoring & sxRatedNodeSet
 const ratedSet = ctx.sxRatedNodeSet(pid);
@@ -245,6 +263,7 @@ assert.equal((compactOut.h || []).includes(idxHidden), false, "Compact QR must s
 assert.equal((compactOut.i || []).includes(idxHidden), false, "Compact QR must strip Veiled alreadyTried");
 
 // 3. Local full save (includePrivate = true) MUST preserve Veiled data & private notes
+ctx.sxActualAttach = (payload) => payload; // actual-specific adapter tested separately
 const localFull = ctx.sxBuildProfileRecord(pid, true);
 assert.ok(localFull.ratings.tCanaryHidden, "Local save must retain Veiled ratings");
 assert.ok(localFull.ratings.tNegSex, "Local save must retain negative ratings");

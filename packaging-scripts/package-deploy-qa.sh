@@ -34,7 +34,7 @@ echo "1b. Regenerating hosted/app.html from source..."
 HOSTED_APP="$DIR/site-tree/public_html/hosted/app.html"
 cp "$DIR/app/sexcapades-5.0.html" "$HOSTED_APP"
 sed -i 's|https://sexcapades.io/?return=|/hosted/gate.html?return=|g' "$HOSTED_APP"
-sed -i 's|href="https://sexcapades.io/#app"|href="/hosted/guide.html"|g' "$HOSTED_APP"
+sed -i 's|href="https://sexcapades.io/#app"|href="/hosted/companion.html"|g' "$HOSTED_APP"
 # Verify the regenerated page before staging: it must carry the skin
 # system (loader, menu, compass markup), the hosted rewrites must have
 # taken effect (no absolute sexcapades.io URLs left), and its build
@@ -45,9 +45,9 @@ sed -i 's|href="https://sexcapades.io/#app"|href="/hosted/guide.html"|g' "$HOSTE
 [ "$(grep -c 'markCompassWrap' "$HOSTED_APP")" = "1" ] || { echo "ERROR: regenerated hosted/app.html lacks the compass widget markup (expected 1 occurrence)!"; exit 1; }
 [ "$(grep -c 'mark-compass-wrap' "$HOSTED_APP")" = "2" ] || { echo "ERROR: regenerated hosted/app.html lacks the compass CSS (expected 2 occurrences)!"; exit 1; }
 grep -q '/hosted/gate.html?return=' "$HOSTED_APP" || { echo "ERROR: regenerated hosted/app.html is missing the hosted gate return URL!"; exit 1; }
-grep -q 'href="/hosted/guide.html"' "$HOSTED_APP" || { echo "ERROR: regenerated hosted/app.html is missing the hosted guide link!"; exit 1; }
+grep -q 'href="/hosted/companion.html"' "$HOSTED_APP" || { echo "ERROR: regenerated hosted/app.html is missing the hosted Companion link!"; exit 1; }
 grep -q 'https://sexcapades.io/?return=' "$HOSTED_APP" && { echo "ERROR: regenerated hosted/app.html still has the live gate return URL (rewrite did not apply)!"; exit 1; }
-grep -q 'href="https://sexcapades.io/#app"' "$HOSTED_APP" && { echo "ERROR: regenerated hosted/app.html still has the live guide link (rewrite did not apply)!"; exit 1; }
+grep -q 'href="https://sexcapades.io/#app"' "$HOSTED_APP" && { echo "ERROR: regenerated hosted/app.html still has the live Companion link (rewrite did not apply)!"; exit 1; }
 SRC_BUILD=$(grep -o 'Version [0-9.]* · Build [0-9]\{4\}-[0-9]\{2\}-[0-9]\{2\}_[0-9]\{4\}' "$DIR/app/sexcapades-5.0.html" | head -1)
 [ -n "$SRC_BUILD" ] || { echo "ERROR: source sexcapades-5.0.html has no build marker!"; exit 1; }
 grep -qF "$SRC_BUILD" "$HOSTED_APP" || { echo "ERROR: regenerated hosted/app.html build marker does not match the source ($SRC_BUILD)!"; exit 1; }

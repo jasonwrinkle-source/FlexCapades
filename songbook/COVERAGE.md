@@ -1,4 +1,4 @@
-# Songbook v5.2 — Verified Coverage & Audit Matrix
+# Songbook v5.3 — Verified Coverage & Audit Matrix
 
 Verified by Python grep and JSON parsing over `universal-set/`,
 `per-skin/`, and `app/data/skins/*.json` (2026-11-25).
@@ -14,6 +14,8 @@ total missed one dance parent-topic, and two location claims were
 false) — this matrix was built to not repeat that.
 
 ---
+
+U9 added December 17, 2026. The new lyric contributes no additional glossary hits. The earlier map census and prior track counts remain dated snapshots.
 
 ## 1. Glossary Coverage Matrix (Grep-Verified Over Pure Lyric Lines)
 
@@ -92,7 +94,7 @@ lyrics (the count law). Re-run the parser before citing them.
 
 ---
 
-## 3. Suno ~3-Minute Cut Word-Count Audit (All 30 Active Lyric Tracks)
+## 3. Suno ~3-Minute Cut Word-Count Audit (All 31 Active Lyric Tracks)
 
 Every track sits inside the ~3-minute Suno cut window (320–450
 words of pure lyric, same method as §1), with zero markdown
@@ -109,6 +111,7 @@ formatting inside the lyrics:
 | `universal-set/U6-The-Meeting-After-The-Meeting.md` | 14 *(carry-over stub)* | Yes |
 | `universal-set/U7-Many-Views-Under-One-Roof.md` | 450 | Yes |
 | `universal-set/U8-Cards-Sheets-Packs-Veils.md` | 436 | Yes |
+| `universal-set/U9-The-Shape-We-Make.md` | 398 | Yes |
 | `per-skin/Aesthcapades.md` | 333 | Yes |
 | `per-skin/Biocapades.md` | 332 | Yes |
 | `per-skin/Chemcapades.md` | 337 | Yes |

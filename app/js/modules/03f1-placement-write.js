@@ -8,7 +8,7 @@
         // the placements are named give/receive. Single and dual topics
         // on the classic skin keep the flat behavior.
         function sxDualPlacements(topicId) {
-            if (window.__SX_ACTIVE_SKIN && "sexcapades" !== window.__SX_ACTIVE_SKIN) return !0;
+            if (window.SX.SX_ACTIVE_SKIN && "sexcapades" !== window.SX.SX_ACTIVE_SKIN) return !0;
             if (!topicId) return !1;
             const shape = typeof sxWidgetConfig === "function" ? sxWidgetConfig(topicId) : null;
             return Boolean(shape && shape.keys && shape.keys.length >= 3);
@@ -40,7 +40,7 @@
             }
             const o = sxRatingsForProfile(r);
             const existing = o[topicId] && typeof o[topicId] === "object" ? Object.assign({}, o[topicId]) : {};
-            const isClassic = !window.__SX_ACTIVE_SKIN || window.__SX_ACTIVE_SKIN === "sexcapades";
+            const isClassic = !window.SX.SX_ACTIVE_SKIN || window.SX.SX_ACTIVE_SKIN === "sexcapades";
             if (isClassic) {
                 // Classic placements (2026-11-22): on the sex skin an
                 // n-pole topic stores give/receive PLACEMENTS --
@@ -67,6 +67,7 @@
                     } else {
                         existing.give = placement;
                         Object.keys(placement).forEach(k => { existing[k] = placement[k]; });
+                        if (!Object.prototype.hasOwnProperty.call(placement, "intensity")) delete existing.intensity;
                     }
                     o[topicId] = existing;
                     sxTouchProfile(r);
@@ -96,6 +97,7 @@
             } else {
                 existing.advocacy = placement;
                 Object.keys(placement).forEach(k => { existing[k] = placement[k]; });
+                if (!Object.prototype.hasOwnProperty.call(placement, "intensity")) delete existing.intensity;
             }
             o[topicId] = existing;
             sxTouchProfile(r);
@@ -175,7 +177,7 @@
             }
             const rec = sxRatingsForProfile(r)[topicId];
             const bag = rec && "object" == typeof rec ? rec : {};
-            const classic = !window.__SX_ACTIVE_SKIN || "sexcapades" === window.__SX_ACTIVE_SKIN;
+            const classic = !window.SX.SX_ACTIVE_SKIN || "sexcapades" === window.SX.SX_ACTIVE_SKIN;
             const sideKey = classic ? "give" : "advocacy";
             const prev = bag[sideKey] && "object" == typeof bag[sideKey] ? bag[sideKey] : {};
             const obj = {};
@@ -213,3 +215,7 @@
             sxTouchProfile(r);
             sxDropAttentionNode(topicId, r);
         }
+        // Canonical-widget hosts (Sentinel) clear a flank
+        // through the same path the placard uses.
+        window.SX = window.SX || {};
+        window.SX.sxClearAdvocacyReceptivity = sxClearAdvocacyReceptivity;
