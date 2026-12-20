@@ -17,7 +17,12 @@ assert.ok(boot.length < 4000000, `boot script shrank (got ${boot.length})`);
 
 const loader = readFileSync("app/js/modules/01c-feature-loader.js", "utf8");
 assert.match(loader, /sxLoadSentinel = function\(\) \{\s*return __sxLoadPackFile\("sentinel", "data-sentinel\.js"\)/);
-assert.match(loader, /view === "safety" \|\| view === "scout"/, "view intent preloads");
+assert.match(loader, /view === "safety"\) \{[\s\S]{0,200}sxLoadSentinel/,
+  "Session tap is real intent, loads pack");
+assert.ok(!/view === "safety" \|\| view === "scout"/.test(loader),
+  "safety/scout split: Stager tap is not unconditional room intent");
+assert.match(loader, /view === "scout"[\s\S]{0,400}scoutConn\.saveData[\s\S]{0,200}deviceMemory <= 2[\s\S]{0,200}sxLoadSentinel/,
+  "loader-side Stager preload respects saveData and low-memory");
 assert.match(loader, /room=\[\^&\]\+/, "room-join fragment intent");
 assert.match(loader, /addEventListener\("hashchange"/, "QR while open re-checks");
 assert.match(loader, /requestIdleCallback\(run, \{ timeout: 8000 \}\)/, "idle prefetch");

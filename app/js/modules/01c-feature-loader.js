@@ -177,8 +177,18 @@ window.SX.sxLoadImporters = function() {
                 if (view === "scribe" || view === "setter") {
                     window.SX.sxLoadScribe().catch(function (e) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("01c-feature-loader.js:154", e); });
                     kickFeatures();
-                } else if (view === "safety" || view === "scout") {
+                } else if (view === "safety") {
+                    /* Session room itself: real intent, load now. */
                     window.SX.sxLoadSentinel().catch(function (e) { window.SX.sxErrLog("pack-loader-sentinel-preload", e); });
+                } else if (view === "scout") {
+                    /* Stager is preload only: data-saver and
+                       low-memory devices pay the room pack only on
+                       real room intent, never on a Stager tap. */
+                    var scoutConn = navigator.connection || {};
+                    if (!scoutConn.saveData
+                        && !(navigator.deviceMemory && navigator.deviceMemory <= 2)) {
+                        window.SX.sxLoadSentinel().catch(function (e) { window.SX.sxErrLog("pack-loader-sentinel-preload", e); });
+                    }
                 } else if (view === "import") {
                     window.SX.sxLoadImporters().catch(function (e) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("01c-feature-loader.js:157", e); });
                 }
