@@ -11,3 +11,4 @@ Maps of where people stand, with researched reasons for every side, turned into 
 - **Capades Companion** (the manual): `app/companion.html`
 - **App source:** `app/` — build with `npm run build`, test with `npm test`
 - **Collaboration records:** `docs/collaboration/`
+- **Canonical description (general + technical versions, usage guidance):** `docs/CANONICAL-DESCRIPTION.md`
