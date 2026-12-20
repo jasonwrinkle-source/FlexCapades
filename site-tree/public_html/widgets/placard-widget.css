@@ -189,7 +189,9 @@
 .pw .pw-tip--reasons .pw-tip-reasons-slot{display:grid;min-height:0;min-width:0}
 .pw .pw-tip--reasons .pw-tip-reasons{display:grid;grid-template-rows:auto auto minmax(0,1fr);min-height:0;height:100%;margin-top:2px;padding-top:4px}
 .pw .pw-tip--reasons .pw-tip-reasons-head{font-size:13px;margin-bottom:4px}
-.pw .pw-tip--reasons .pw-tip-reasons-list{max-height:none;min-height:0;overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;gap:6px;align-content:start}
+.pw .pw-tip--reasons .pw-tip-reasons-head{grid-row:1}
+.pw .pw-tip--reasons .pw-tip-flanks{grid-row:2}
+.pw .pw-tip--reasons .pw-tip-reasons-list{grid-row:3;max-height:none;min-height:0;overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;gap:6px;align-content:start}
 .pw .pw-tip--reasons button.pw-tip-reason{font-size:14.5px;line-height:1.45;padding:10px 12px;min-height:50px}
 .pw .pw-tip--reasons .pw-tip-reason-meta{font-size:12.5px}
 .pw .pw-tip--reasons .pw-tip-close{width:40px;height:40px;min-height:40px;font-size:20px}
@@ -347,14 +349,21 @@
    the pole, so every corner pole clamps fully on screen),
    scrolling internally, tap to dismiss. Explanatory grey/white
    text lives in the desktop hover tip only; the overlay keeps
-   its space for the reasons themselves. */
+   its space for the reasons themselves. Rows are pinned
+   (head 1, flank toggle 2, list 3): without the toggle
+   (give/receive poles) the list used to land in the auto row,
+   size to content, and clip unscrollably (Jason 2026-12-20);
+   the empty auto row collapses and the list keeps the
+   constrained minmax(0,1fr) row. */
 .pw .pw-tip--overlay{position:fixed;top:12px;bottom:12px;left:50%;transform:translateX(-50%);z-index:999;width:min(880px,calc(100vw - 24px));max-width:min(880px,calc(100vw - 24px));height:calc(100dvh - 24px);max-height:calc(100dvh - 24px);overflow:hidden;touch-action:pan-y;grid-template-areas:"name close" "reasons reasons";grid-template-rows:auto minmax(0,1fr);gap:2px 12px;font-size:15px;line-height:1.45;padding:12px 14px;border-radius:14px;pointer-events:auto}
 .pw .pw-tip--overlay .pw-tip-name{font-size:19px;line-height:1.15}
 .pw .pw-tip--overlay .pw-tip-def,.pw .pw-tip--overlay .pw-tip-reasons-legend{display:none}
 .pw .pw-tip--overlay .pw-tip-reasons-slot{display:grid;min-height:0;min-width:0}
 .pw .pw-tip--overlay .pw-tip-reasons{display:grid;grid-template-rows:auto auto minmax(0,1fr);min-height:0;height:100%;margin-top:2px;padding-top:4px}
 .pw .pw-tip--overlay .pw-tip-reasons-head{font-size:13px;margin-bottom:2px}
-.pw .pw-tip--overlay .pw-tip-reasons-list{max-height:none;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;touch-action:pan-y;gap:6px;align-content:start}
+.pw .pw-tip--overlay .pw-tip-reasons-head{grid-row:1}
+.pw .pw-tip--overlay .pw-tip-flanks{grid-row:2}
+.pw .pw-tip--overlay .pw-tip-reasons-list{grid-row:3;max-height:none;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;touch-action:pan-y;gap:6px;align-content:start}
 .pw .pw-tip--overlay .pw-tip-reasons-flank{font-size:14px;margin:8px 0 0;text-transform:uppercase;letter-spacing:.04em}
 .pw .pw-tip--overlay button.pw-tip-reason{font-size:15px;line-height:1.45;padding:11px 12px;min-height:52px;touch-action:pan-y}
 .pw .pw-tip--overlay .pw-tip-reason-meta{font-size:13px}
