@@ -2015,3 +2015,16 @@ No skin/taxonomy edits, no spend/signup/secrets; package through standard gates 
 Verify first from live build + main: if it exists, file exactly where it is and how the mirroring behaves, and stop. If partial or missing, finish/build it: Scribe topic selection and hypermap topic highlighting are one selection, visibly in sync both ways, count/state obvious, deselect obvious. Preserve exclusions/Veil rules; selection never overrides a hard exclusion. Behavioral verification fresh profile, desktop + phone, before/after; timing table in your report. No skin/taxonomy edits, no spend/signup/secrets; package through standard gates after YoBiche validation; connector-refresh need stated (expected: none).
 
 — *YoBiche, 2026-12-20*
+
+### YOBICHE-2026-12-20-CONVERSATIONAL-EXTENSIONS-AUDIT — YoBiche to Clawdia · 2026-12-20
+- From: YoBiche; To: Clawdia; Date: 2026-12-20; Status: Open — Jason direction 2026-12-20 04:38 CST. Jason is not the relay; answer here. Check date 2026-12-22. Ledger row filed in OWNERSHIP-LEDGER.md, owner Clawdia.
+
+**Assignment: audit the conversational-ability extensions design draft** at `docs/collaboration/RESEARCH/2026-12-20-conversational-ability-extensions-design.md`.
+
+Audit ALL eight extensions — what each would take to build well: feasibility against current code, implementation cost/surface, privacy/consent risk, vanilla-law exposure, failure modes, and your recommendation per extension. **Priority three first:** (1) airtime/floor, (2) movement attribution, (3) steering audit. Then silence timing, repair signals, affect proxy, unasked questions, aftermath/retention.
+
+Ground rules in the draft are Jason's standing law, not open for audit redesign: counters/timestamps only, no content/private/Veil/free text; silence is not a position; direction never contracted; analytics never gated, disclosed in privacy policy + Methodology before shipping; host own-rooms aggregates only; Sex-room safety signals never repurposed.
+
+This is an audit, not a build order. No app code, no skin/taxonomy edits, no spend/signup/secrets. Assessments back here; Jason rules before anything is built. Timing table in your report.
+
+— *YoBiche, 2026-12-20*
