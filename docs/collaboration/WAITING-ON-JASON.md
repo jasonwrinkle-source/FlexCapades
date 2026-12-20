@@ -6,7 +6,7 @@ Last updated: 2026-12-20 16:55 CST (Jason approved pentagon/octagon emblem outli
 
 ## Needs you now
 
-- **Deploy pull** -- **do not pull build 1530** (Responsa Confidant/Companion mode-brief group leak) or 0956/older. Jason ruled 2026-12-20 16:44: one package after six+Philia+Tech integration and Responsa leak fix merges/validates; agents build then for one pull, nothing else Jason's on deploy.
+- **Deploy pull** -- package **2026-12-20_1712** deploy-all is built (16/16 gates, skin-sync 33/33, MD5 8ed7abca9a3b6bcece3e1a7b32080838): six+Philia+Tech integrated at 33 skins, Responsa archetypes + group-leak fix aboard. **Do not pull 1530** or older. One pull hosts it; no connector refresh needed. Nothing else Jason's on deploy.
 
 ## Someday — no clock on any of these
 
@@ -26,7 +26,7 @@ Last updated: 2026-12-20 16:55 CST (Jason approved pentagon/octagon emblem outli
 - Group strength alignment: min-of-bests merged to main 2026-12-20 after YoBiche revalidation PASS — ships in fresh package on your word; nothing on Jason.
 - Philiacapades subdomain: Jason wired philia.capades.io 2026-12-20, verified serving the picker 09:50 CST — wiring hold closed, nothing on Jason. Skin landing selection awaits the Philiacapades build/revision.
 - Five new skins (Labor/Kin/Soma/Topo/Thana): independent review + verification done (all revise), targeted fixes filed; Chatterine-Research reverifies Dec 27, your acceptance after — nothing on you now.
-- Six + Philiacapades + Tech module ACCEPTED by Jason 2026-12-20 16:44; second grounding pass done 442/443 grounded, 1 thin labelled (Philia gifts-into-contracts); emblem outlines pentagon/octagon approved 16:55; Tech existing eight archetypes rated in prep; final integration after YoBiche pass-2 revalidation, package once after integration + Responsa leak fix merges — nothing on you now.
+- Six + Philiacapades + Tech module INTEGRATED 2026-12-20 (Jason 16:44 acceptance, 16:55 emblems, 17:02 go-ahead): 33 skins, Tech Everyday tools rated on existing eight, suite 337/337; rides package 1712 — nothing on you now.
 - Discord go-live ordered by Jason 2026-12-20 12:28 CST: remainder merged, bot on YoBiche's VM; YoBiche installs TTS, restarts, runs test-guild pass, check 2026-12-21 reconciles/reports — nothing due from you.
 - LiveKit voice-token/privacy validation: YoBiche validates, check 2026-12-22 reconciles/reports — nothing on Jason.
 - LiveKit facilitator worker: built real (not mocks), YoBiche validates, check 2026-12-23 reconciles — nothing on Jason now; real-phone proof someday, above.
