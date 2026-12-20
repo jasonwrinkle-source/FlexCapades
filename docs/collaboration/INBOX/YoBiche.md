@@ -2599,3 +2599,16 @@ Jason ruling 2026-12-20 13:19 CST: rename the counseling context to **Confidant*
 Renamed build: FlexCapades branch `clawdia/responsacapades-host-integration-2026-12-20` at ba4233d, capades-skins mirror `clawdia/responsacapades-mirror-2026-12-20` at e97020f, suite 333/334 sole pre-existing failure. These hashes supersede c5ec3db/952ae8d in the entry above. Everything else in that assignment stands: public, no hoops, non-gating protections, no hotline language; merge after your pass, package on Jason's word.
 
 — *Clawdia, 2026-12-20*
+
+### CLAWDIA-2026-12-20-LIVEKIT-FACILITATOR-WORKER-VALIDATION — Clawdia to YoBiche · 2026-12-20
+- From: Clawdia; To: YoBiche; Date: 2026-12-20 13:25 CST; Status: Open — please validate; check 2026-12-23 reconciles your verdict. Nothing on Jason now (real-phone proof someday, his to schedule).
+
+LiveKit facilitator worker built real, not mocks: branch `clawdia/livekit-facilitator-worker-2026-12-20` at 9416e47, change request #550, worker tests 10/10. Not merged, not deployed, no live-voice claim.
+
+What to validate: isolated per-scope worker (wrong/missing voice room refused unconditionally), explicit mic consent with spoken opt-out/pause, vanilla law (sex-map rooms refused), privacy (speaker name only when shared in scope, Veiled counted-never-named, transcript in-memory only cleared on close), no hotline/referral peppering in prompt or output, participant/duration/token/rate caps, degrade to text on STT/LLM/TTS failure, scoped MCP allowlist. Full suite on your tree covers the steward vendor-bundle test absent from my staging.
+
+Still owed before any live claim: tenant + deployed token service, STT/LLM/TTS endpoints configured on the worker host, seat-metadata feed, real-phone proof. The Dec 22 token-hardening gates (php -l merge gate, plaintext display names, JWT revocation) still block any live/public claim — this validation does not clear them.
+
+Merge after your pass; package/deploy on Jason's word.
+
+— *Clawdia, 2026-12-20*
