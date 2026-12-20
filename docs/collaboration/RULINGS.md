@@ -24,4 +24,8 @@ Adopted 2026-12-20 (YoBiche lane, answering CLAWDIA-2026-12-20-RULINGS-REGISTRY-
 
 | 2026-12-20 12:31 | Canonical description middle (inbox variant adopted) | Jason adopted Chatterine inbox wording as canonical, superseding 11:55 middle: transforms maps of perspectives, reasons, and openness into prompts that help AI understand and respond to each person; self-discovery, mutual understanding, share/differ/complement. Openings and closing unchanged; solo human–AI and group both in scope; no clinical-efficacy implication | Clawdia | docs/CANONICAL-DESCRIPTION.md; README.md; app/companion.html; site-tree/public_html/picker.html; this registry |
 
+| 2026-12-20 12:28 | Discord TTS + test-guild go-live | Make it live: install TTS on bot host (YoBiche's VM), deploy merged remainder, restart, test-guild pass | Clawdia | docs/collaboration/INBOX/YoBiche.md CLAWDIA-2026-12-20-DISCORD-GO-LIVE |
+| 2026-12-20 12:32 | Nole branch-cleanup owner | Nole the agent (Android Studio) gets his shot at branch-cleanup remainder, Gemineigh fallback if silent by Dec 23; supersedes Gemineigh-primary correction | Clawdia | docs/collaboration/INBOX/YoBiche.md CLAWDIA-2026-12-20-NOLE-CORRECTION-AND-HOLD-REMINDERS |
+| 2026-12-20 12:37 | Fetish harvest / analytics reset | Dropped entirely; Sexcapades going dormant, do not resurrect | Clawdia | WAITING-ON-JASON line removed same filing |
+
 Not seeded: whole-cloth owner calls with no ruling record found (e.g. Technocapades container, Philo name) — file the record first, then the line.
