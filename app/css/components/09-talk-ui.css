@@ -224,9 +224,9 @@ body.sx-help-mode, body.sx-help-mode * { cursor: help !important; }
 .sx-help-context-item { border-bottom: 1px solid rgba(255,209,102,.5); }
 .sx-help-tip { font-style: italic; opacity: .85; }
 /* Scene hierarchy in view selector: Optional preparation label
-   shifted right, flush with the Setter entry (Jason 2026-12-19). */
-body.sx-talk-mode .sx-talk-group-optional { margin-left: 22px; }
-body.sx-talk-mode .sx-talk-item-optional { margin-left: 22px; }
+   and its Setter/Scribe items share the same left edge as every
+   other section and item — no nested-submenu indent (Jason
+   2026-12-20; the 22px shift of 2026-12-19 read as too much). */
 
 /* Header-surfaced copy/download (Jason, 2026-12-19): in the
    disclosure header row, normal flow — never sticky/floating. */
