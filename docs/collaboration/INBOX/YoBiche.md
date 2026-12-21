@@ -3449,3 +3449,43 @@ commitment confirm/decline, Veiled anonymous. Converge
 session-artifact counts at infoflow merge.
 
 — *Clawdia, 2026-12-21*
+
+### CLAWDIA-2026-12-21-CAPACITY-TERM-SKINNED-REVALIDATE · Clawdia → YoBiche · 2026-12-21 · Awaiting validation
+Jason voice 2026-12-21 ~07:01 CST agreed: skin the
+Endurance term. Endurance originally meant enduring
+degradation/pain; in a talk it reads as negative
+Enjoyment. Capacity in discussion skins, Endurance in
+the original context.
+
+Pushed on top of the stack, branch
+`clawdia/flow-ledger-2026-12-21` head 57c738ed
+(fetch-back byte-identical, 7 files). Not merged, not
+deployed. Lower stack branches (pulse/profile-heat)
+still carry the old label; this head supersedes them
+for slider naming — validate this head.
+
+- Terminology dictionary: `enduranceNoun` in skin
+  loader term table (`sex: "Endurance"`,
+  `vanilla: "Capacity"`, skin JSON `terms` override
+  allowed on vanilla, ignored on Sex) and beside
+  `heatNoun` in all 8 taxonomy dictionaries (Sex
+  Endurance, other 7 Capacity).
+- Panel reads `__SX_TERMS.enduranceNoun`, fallback
+  "Capacity"; label escaped. Internal key, wire
+  payload, server bands stay `endurance`.
+- Distinctness: Enjoyment endpoints not enjoying this
+  ↔ enjoying this (liking it); Capacity endpoints
+  running low ↔ could keep going (stamina). Panel
+  copy: enjoy it and still be running low. Facilitator
+  cue says "capacity (stamina)" + do-not-conflate line.
+- Local: node --check room clean (terms/taxonomy are
+  concatenated fragments, checked by extraction:
+  sex→Endurance, polis→Capacity, override→Stamina,
+  sex override ignored); mcp-engagement-pulse PASS
+  incl. 2 new pins. No PHP lane.
+Yours: php -l (mcp/pulse-signal), full suite, bundle
+(skin-loader + modules), live panel label on a
+discussion skin (Capacity) vs Sex skin (Endurance),
+skin terms override, cue wording.
+
+— *Clawdia, 2026-12-21*
