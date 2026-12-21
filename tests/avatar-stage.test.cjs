@@ -51,3 +51,13 @@ test("park/mail/voice send directed comments", () => {
   assert.match(sent[1], /MAILBOX QUESTION.*Sarah/);
   assert.match(sent[2], /VOICE CHANNEL REQUEST.*Sarah.*confirms/);
 });
+test("vanilla rooms: only vanilla variant, flagged/hidden initials", () => {
+  const p = {name:"Sarah Lee", avatar:"https://x.test/sex.png",
+    avatars:{vanilla:"https://x.test/vanilla.png"}};
+  assert.equal(av.avatarFor(p,{vanilla:true}).src,"https://x.test/vanilla.png");
+  assert.equal(av.avatarFor(p,{vanilla:false}).src,"https://x.test/sex.png");
+  const noVanilla = {name:"Sarah Lee", avatar:"https://x.test/sex.png"};
+  assert.equal(av.avatarFor(noVanilla,{vanilla:true}).kind,"initials");
+  assert.equal(av.avatarFor({...p,flagged:true},{vanilla:true}).kind,"initials");
+  assert.equal(av.avatarFor(p,{vanilla:true,hidden:true}).kind,"initials");
+});

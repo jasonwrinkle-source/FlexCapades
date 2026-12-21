@@ -37,13 +37,29 @@
     /* Avatar for a person: photo only when they shared one
        into the room and are not Veiled; otherwise an
        initials disc. Veiled = anonymous disc, no name. */
-    function avatarFor(person) {
-        person = person || {};
+    /* Vanilla rooms: avatars must be non-pornographic.
+       Cheap path, no paid moderation API: skin-scoped
+       variants — a vanilla room shows ONLY the person's
+       vanilla variant (avatars.vanilla / avatarVanilla),
+       never their default/Sex variant; no vanilla variant
+       means initials. A flagged or host-hidden avatar
+       falls back to initials everywhere. Host can hide /
+       replace instantly from the stage. */
+    function avatarFor(person, opts) {
+        person = person || {}; opts = opts || {};
         if (person.anonymous || person.veil)
             return { kind: "anonymous", label: "a participant",
                 initials: "?", src: "" };
-        var src = safeImageUrl(person.avatar || person.photo ||
-            (Array.isArray(person.photos) ? person.photos[0] : ""));
+        var variants = person.avatars || {};
+        var raw = opts.vanilla
+            ? (variants.vanilla || person.avatarVanilla || "")
+            : (variants.sexcapades || variants.default ||
+               person.avatar || person.photo ||
+               (Array.isArray(person.photos)
+                   ? person.photos[0] : "") ||
+               variants.vanilla || person.avatarVanilla || "");
+        var src = (person.flagged || opts.hidden)
+            ? "" : safeImageUrl(raw);
         var name = String(person.name || "Guest").slice(0, 80);
         return { kind: src ? "photo" : "initials", label: name,
             initials: initials(name), src: src };
@@ -72,11 +88,11 @@
         };
     }
     function state(s) {
-        if (!s._av) s._av = { focus: "widget", fullscreen: null };
+        if (!s._av) s._av = { focus: "widget", fullscreen: null, hidden: {} };
         return s._av;
     }
-    function avatarHtml(person, size, action) {
-        var a = avatarFor(person);
+    function avatarHtml(person, size, action, opts) {
+        var a = avatarFor(person, opts);
         var inner = a.kind === "photo"
             ? '<img src="' + esc(a.src) + '" alt="' +
               esc(a.label) + '" style="width:100%;height:100%;' +
@@ -98,13 +114,20 @@
         var holder = s.floor && s.floor.holder;
         var holderMember = holder && s.members
             ? s.members[holder.id] : null;
+        var vanilla = ctx.vanilla != null ? !!ctx.vanilla : true;
         var speaker = holder ? {
             name: holder.name, anonymous: holder.anonymous,
             veil: holderMember && holderMember.veil,
             avatar: holderMember && holderMember.avatar,
+            avatars: holderMember && holderMember.avatars,
+            avatarVanilla: holderMember &&
+                holderMember.avatarVanilla,
+            flagged: holderMember && holderMember.avatarFlagged,
             photo: holderMember && holderMember.photo,
             photos: holderMember && holderMember.photos
         } : null;
+        var speakerOpts = { vanilla: vanilla,
+            hidden: !!(holder && st.hidden[holder.id]) };
         var topic = ctx.topic || null;
         var img = topicImageFor(topic) ||
             safeImageUrl(s.focus && s.focus.image);
@@ -116,9 +139,15 @@
             'align-items:center;justify-content:space-between">';
         html += speaker
             ? '<span data-av-speaker>' +
-              avatarHtml(speaker, 56, "data-av-fullscreen") +
-              ' <strong>' + esc(avatarFor(speaker).label) +
-              "</strong> speaking</span>"
+              avatarHtml(speaker, 56, "data-av-fullscreen", speakerOpts) +
+              ' <strong>' + esc(avatarFor(speaker, speakerOpts).label) +
+              "</strong> speaking" +
+              (s.role === "host" && holder
+                  ? ' <button type="button" class="action-btn" ' +
+                    'data-av-hide="' + esc(holder.id) + '">' +
+                    (st.hidden[holder.id] ? "Show avatar"
+                        : "Hide avatar") + "</button>" : "") +
+              "</span>"
             : '<span class="safety-hint">Nobody is identified ' +
               "as speaking right now.</span>";
         if (img) {
@@ -142,7 +171,7 @@
                 "is unchanged underneath.</p>";
         }
         if (st.fullscreen && speaker) {
-            var a = avatarFor(speaker);
+            var a = avatarFor(speaker, speakerOpts);
             html += '<div data-av-fullscreen-view role="dialog" ' +
                 'aria-label="' + esc(a.label) + '" style="' +
                 "position:fixed;inset:0;z-index:60;background:" +
@@ -153,7 +182,7 @@
                     ? '<img src="' + esc(a.src) + '" alt="' +
                       esc(a.label) + '" style="max-width:92vw;' +
                       'max-height:76vh;object-fit:contain">'
-                    : avatarHtml(speaker, 180, "")) +
+                    : avatarHtml(speaker, 180, "", speakerOpts)) +
                 "<strong>" + esc(a.label) + "</strong>" +
                 '<button type="button" class="action-btn" ' +
                 "data-av-fullscreen-close>Close</button></div>";
@@ -170,8 +199,10 @@
                 return { id: id, name: m.name, present: true,
                     mailName: m.mailName,
                     agentInstalled: !!m.agentInstalled,
-                    avatar: m.avatar, photo: m.photo,
-                    photos: m.photos };
+                    avatar: m.avatar, avatars: m.avatars,
+                    avatarVanilla: m.avatarVanilla,
+                    flagged: m.avatarFlagged,
+                    photo: m.photo, photos: m.photos };
             });
         html += '<details data-av-followup><summary>Follow up ' +
             "with someone</summary>" +
@@ -189,7 +220,7 @@
         people.forEach(function (p) {
             var opts = followUpOptions(p, {});
             html += '<div class="safety-row">' +
-                avatarHtml(p, 36, "") + " <strong>" +
+                avatarHtml(p, 36, "", { vanilla: vanilla, hidden: !!st.hidden[p.id] }) + " <strong>" +
                 esc(p.name) + "</strong>" +
                 (opts.voice
                     ? '<button type="button" class="action-btn" ' +
@@ -219,7 +250,23 @@
             var n = card && card.querySelector("[data-av-question]");
             return n ? n.value.trim().slice(0, 500) : "";
         };
-        if (action === "swap") {
+        if (action === "hide") {
+            var hid = el.getAttribute("data-av-hide");
+            if (s.role === "host" && hid) {
+                st.hidden[hid] = !st.hidden[hid];
+                comment("[AVATAR " +
+                    (st.hidden[hid] ? "HIDDEN" : "RESTORED") +
+                    "] host " +
+                    (st.hidden[hid]
+                        ? "hid an avatar; initials placeholder " +
+                          "shows instead (vanilla-safe)."
+                        : "restored an avatar."));
+                say(st.hidden[hid]
+                    ? "Avatar hidden — initials show instead."
+                    : "Avatar restored.");
+            }
+            render();
+        } else if (action === "swap") {
             st.focus = swapFocus(st.focus); render();
         } else if (action === "fullscreen") {
             st.fullscreen = true; render();

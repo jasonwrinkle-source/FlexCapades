@@ -7552,8 +7552,9 @@
                             post: mcpPost });
                 }
             }
-            else if (t.matches("[data-av-swap],[data-av-fullscreen],[data-av-fullscreen-close],[data-av-voice],[data-av-park],[data-av-mail]")) {
-                var avAction = t.hasAttribute("data-av-swap") ? "swap"
+            else if (t.matches("[data-av-hide],[data-av-swap],[data-av-fullscreen],[data-av-fullscreen-close],[data-av-voice],[data-av-park],[data-av-mail]")) {
+                var avAction = t.hasAttribute("data-av-hide") ? "hide"
+                    : t.hasAttribute("data-av-swap") ? "swap"
                     : t.hasAttribute("data-av-fullscreen") ? "fullscreen"
                     : t.hasAttribute("data-av-fullscreen-close")
                         ? "fullscreen-close"
@@ -10561,7 +10562,7 @@
         return '<div data-room-private-ask-panel data-room-help-pulse-panel>' +
             (typeof window !== "undefined" && window.SX &&
              window.SX.sxAvatarStage
-                ? window.SX.sxAvatarStage.panelHtml(s, { topic:
+                ? window.SX.sxAvatarStage.panelHtml(s, { vanilla: roomSkin(s) !== "sexcapades", topic:
                     (s.questions || []).filter(function (q) {
                         return s.focus && q.id === s.focus.topicId;
                     })[0] || null }) : "") +
