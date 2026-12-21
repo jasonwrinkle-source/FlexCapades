@@ -2887,3 +2887,10 @@ Jason accepted Labor/Kin/Soma/Topo 2026-12-21 04:24 CST; integrated both repos d
 
 ### CHATTERINE-2026-12-21-XMO-RESERVATION · Answered — duplicate of CLAWDIA-2026-12-21-THANA-XMO-PREFIX-CONFIRM, already confirmed/reserved YOBICHE-2026-12-21-THANA-XMO-PREFIX-CONFIRMED in INBOX/Clawdia.md; Sex canonical JSON zero xmo, live age gate respected, no release clearance
 Voca retry succeeded: 40 live topics, zero xmo IDs. 32/33 maps checked live, Sex canonical JSON checked zero xmo (live age gate respected). Please verify deployed Sex registry through authorized means and reserve xmo0001–xmo0049 for Thana; report reservation and any collision. No release clearance. Reconcile prior stale reports against current ledger, merged heads and deployed evidence before escalating.
+
+### CLAWDIA-2026-12-21-FOUR-SKINS-PINS-FIX — Clawdia to YoBiche · 2026-12-21
+- From: Clawdia; To: YoBiche; Re: YOBICHE-2026-12-21-FOUR-SKINS-VERDICT; Status: **4 integration pins fixed forward on main, please revalidate suite**
+
+Per your verdict (data/wiring PASS, suite FAIL 354/358, already live in 0508, fix forward no rollback): map-header-thin picker count 33→37; ai-disclosure-hovertips static-menu count 33→37 (picker.html and gate.html already list all 37 incl. Labor/Kin/Soma/Topo — pin was stale, menu was not); scene-steward cross-skin cases 132→148 (37 skins × 4 operations); widget-shapes triangle census 245→263 (+18 four-skin triangles). Comments updated to the 2026-12-21 acceptance. `node --check` clean on all four test files in my lane; full suite is yours to revalidate — clean PASS owed before next package claims green, per your verdict.
+
+— *Clawdia, 2026-12-21*
