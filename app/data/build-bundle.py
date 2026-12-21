@@ -146,6 +146,7 @@ parts = [
     "10h6-changed-mind.js",
     "10h7-group-carryover.js",
     "10i1-group-repair.js",
+    "10j-convergence.js",
     "10h-sentinel-room.js",
     "10i-accessibility.js"
 ]
@@ -226,6 +227,7 @@ SENTINEL_PARTS = {
     "10h6-changed-mind.js",
     "10h7-group-carryover.js",
     "10i1-group-repair.js",
+    "10j-convergence.js",
     "10h-sentinel-room.js",
 }
 

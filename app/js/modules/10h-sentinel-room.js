@@ -7506,6 +7506,33 @@
             else if (t.matches("[data-room-im-lost]")) {
                 sendLostSignal();
             }
+            else if (t.matches("[data-conv-misheard],[data-conv-private-channel],[data-conv-mode],[data-conv-changed],[data-conv-carryover-save],[data-conv-carryover-open],[data-conv-follow],[data-conv-charter-confirm],[data-conv-captions-toggle],[data-conv-evidence-btn],[data-conv-decree],[data-conv-decree-confirm],[data-conv-decree-cancel],[data-conv-propose-close],[data-conv-close-confirm],[data-conv-close-decline],[data-group-repair-step],[data-group-repair-let-go]")) {
+                var convAction = t.hasAttribute("data-conv-misheard") ? "misheard"
+                    : t.hasAttribute("data-conv-private-channel") ? "private-channel"
+                    : t.hasAttribute("data-conv-mode") ? "mode"
+                    : t.hasAttribute("data-conv-changed") ? "changed"
+                    : t.hasAttribute("data-conv-carryover-save") ? "carryover-save"
+                    : t.hasAttribute("data-conv-carryover-open") ? "carryover-open"
+                    : t.hasAttribute("data-conv-follow") ? "follow"
+                    : t.hasAttribute("data-conv-charter-confirm") ? "charter-confirm"
+                    : t.hasAttribute("data-conv-captions-toggle") ? "captions-toggle"
+                    : t.hasAttribute("data-conv-evidence-btn") ? "evidence"
+                    : t.hasAttribute("data-conv-decree") ? "decree"
+                    : t.hasAttribute("data-conv-decree-confirm") ? "decree-confirm"
+                    : t.hasAttribute("data-conv-decree-cancel") ? "decree-cancel"
+                    : t.hasAttribute("data-conv-propose-close") ? "propose-close"
+                    : t.hasAttribute("data-conv-close-confirm") ? "close-confirm"
+                    : t.hasAttribute("data-conv-close-decline") ? "close-decline"
+                    : t.hasAttribute("data-group-repair-step") ? "repair-step"
+                    : "repair-let-go";
+                if (typeof window !== "undefined" && window.SX &&
+                        window.SX.sxConvergence) {
+                    window.SX.sxConvergence.handle(convAction, t, card,
+                        ui.session, { status: status,
+                            render: function () { renderLive(true); },
+                            sendComment: sendRoomComment });
+                }
+            }
             else if (t.matches("[data-flow-queue-question]")) {
                 var fqt = card.querySelector("[data-flow-question-text]");
                 var fqa = card.querySelector("[data-flow-question-audience]");
@@ -10526,12 +10553,19 @@
             'placeholder="Your private question for the facilitator" aria-label="Private question for the facilitator"></textarea>' +
             '<div class="safety-row"><button type="button" class="action-btn" data-room-send-private-ask>Ask privately</button>' +
             '<button type="button" class="action-btn" data-room-private-catchup>Re-explain / catch me up</button>' +
-            '<button type="button" class="action-btn" data-room-im-lost>I\u2019m lost</button></div>' +
+            '<button type="button" class="action-btn" data-room-im-lost>I\u2019m lost</button>' +
+            '<button type="button" class="action-btn" data-conv-misheard>You didn\u2019t get me</button>' +
+            '<button type="button" class="action-btn" data-conv-private-channel>Side conversation</button></div>' +
             '<p class="safety-hint">Catch-up is answered only to you. ' +
             '\u201cI\u2019m lost\u201d sends no text and names nobody: ' +
             'the facilitator is cued to recap only if enough people ' +
             'signal within a few minutes.</p>' +
-            flowLedgerHtml(s) + breakoutDecisionHtml(s) + '</div>';
+            flowLedgerHtml(s) + breakoutDecisionHtml(s) +
+            (typeof window !== "undefined" && window.SX &&
+             window.SX.sxConvergence
+                ? window.SX.sxConvergence.panelHtml(s,
+                    { isFacilitator: isBreakoutFacilitator(s) })
+                : "") + '</div>';
     }
 
     /* LLM as context-sensitive help (Jason, 2026-12-19): a
