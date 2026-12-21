@@ -693,6 +693,24 @@ def verify_mcp(tar, names):
             raise AssertionError(f"mcp.php lacks {needle}")
     lib_php = tar.extractfile(
         "capades.io/public_html/mcp/lib.php").read().decode("utf-8")
+    # Every module lib.php requires must ship: a missing require is a
+    # load-time fatal that 500s the whole MCP endpoint (2026-12-21).
+    for mod in re.findall(r"require_once __DIR__ \. '/([a-z0-9-]+\.php)'",
+                          lib_php):
+        entry = f"capades.io/public_html/mcp/{mod}"
+        if entry not in names:
+            raise AssertionError(f"Missing MCP module lib.php requires: {entry}")
+    # PHP 8 rejects unparenthesized nested ternaries at parse time;
+    # one in info.php 500d every MCP call (2026-12-21). Reject the
+    # shape in any shipped MCP module even where no php binary runs.
+    for name in names:
+        if name.startswith("capades.io/public_html/mcp/") \
+                and name.endswith(".php"):
+            text = tar.extractfile(name).read().decode("utf-8")
+            if re.search(r":\s*\$[A-Za-z_][A-Za-z0-9_]*\s*===?[^?;]*\?",
+                         text):
+                raise AssertionError(
+                    f"Unparenthesized nested ternary in {name}")
     for needle in ("https://capades.io/mcp", "code_challenge",
                    "refresh_token", "client_id_metadata_document_supported",
                    "profile_uuid", "host_secret", "bind_secret",

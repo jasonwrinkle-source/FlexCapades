@@ -550,9 +550,9 @@ function cap_info_show_visual(array $args): array {
         . ($phoneSync === 'posted_pending_host_ack'
             ? ' (host ack pending; not proof phones displayed it — '
               . 'verify with room_status visual_sync)'
-            : $phoneSync === 'post_failed'
+            : ($phoneSync === 'post_failed'
             ? ' (chat image only; binding/gate refused the phone post)'
-            : ' (chat only; no room bound)')
+            : ' (chat only; no room bound)'))
         . ($degraded ? "\ndegraded: " . $degraded : '')
         . "\nIf this lane cannot render the image, use the alt text above.";
     return cap_info_result($text, $structured, $svg);
