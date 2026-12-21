@@ -296,3 +296,17 @@ neutral.
 Changing these tool descriptions changes connector metadata:
 refresh connectors once after hosting so clients pick up the
 current `record_rating` / `propose_rating` boundary.
+
+## Toolset-scoped endpoints (schema rent, 2026-12-21)
+
+Default `https://capades.io/mcp` lists all tools, unchanged. A lane
+that only needs part of the surface can connect to a subset instead —
+`/mcp/facilitate` (live room, 30 tools), `/mcp/solo` (in-chat
+interview, 9), `/mcp/collab` (mail/network between lanes, 12),
+`/mcp/info` (evidence/glossary, 8) — or `?tools=collab,info` to union
+sets. Subsets list fewer tool definitions and short instructions, so
+clients without deferred tool loading carry less context. Listing is
+rent control, not authorization: scopes and tools/call are unchanged.
+Cross-lane calendar coordination (shared availability/scheduling
+between collaborators, not a personal calendar) belongs in `collab`
+when built, so room/solo lanes never pay its rent.

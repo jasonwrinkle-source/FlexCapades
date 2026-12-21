@@ -316,7 +316,7 @@ test("mandatory topic-widget sync + bind_room token in primary text", () => {
     assert.ok(lib.includes("'posted_pending_host_ack'"), "posted-not-confirmed state");
     assert.ok(mcp.includes("MANDATORY TOPIC-WIDGET SYNCHRONIZATION"), "tool/instructions protocol");
     assert.ok(mcp.includes("'room_sync' => $focus === null ? null"), "show_topic room_sync result");
-    assert.ok(mcp.includes("confirmed_topic_id actually on participants phones"), "room_status verification guidance");
+    assert.ok(mcp.includes("confirmed_topic_id on phones vs latest_request"), "room_status verification guidance");
     assert.ok(mcp.includes("'version' => '0.6.0'"), "MCP version bump");
     assert.ok(!mcp.includes("when the conversation takes up a map topic, call show_topic"),
         "weaker MCP instruction replaced");
@@ -343,7 +343,7 @@ test("mandatory topic-widget sync + bind_room token in primary text", () => {
         "pending request visible beside confirmed topic");
     assert.ok(lib.includes("function cap_append_focus_event"),
         "one append path for chat and host focus events");
-    assert.ok(mcp.includes("Host-phone topic changes update the same state"),
+    assert.ok(mcp.includes("host moved the room — follow phones"),
         "room_status guidance covers manual host moves");
 });
 
@@ -377,7 +377,7 @@ test("breadcrumbs: record_breadcrumb tool, breadcrumb_sync, no focus theft", () 
     assert.ok(lib.includes("'breadcrumb_sync' => cap_breadcrumb_sync_state($room)"));
     assert.ok(lib.includes("($event['type'] ?? 'focus') === 'focus'"),
         "breadcrumb ack never becomes current_focus");
-    assert.ok(mcp.includes("never record your own steelman/hypothesis as testimony"));
+    assert.ok(mcp.includes("never record your steelman/hypothesis as testimony"));
 });
 
 test("live room config Tier 1+2+3: one typed tool, Allow gates, consent keys impossible", () => {
@@ -409,7 +409,7 @@ test("live room config Tier 1+2+3: one typed tool, Allow gates, consent keys imp
     // room_status carries config + seq + ack state.
     assert.ok(lib.includes("'config_sync' => cap_config_sync_state($room)"));
     assert.ok(lib.includes("'config_seq' => $room['config_seq'] ?? 0"));
-    assert.ok(mcp.includes("config_sync=pending_host_approval"), "pending is not applied");
+    assert.ok(mcp.includes("pending_host_approval = NOT applied"), "pending is not applied");
     // Host forward + create carry config; guide/brief bodies scrubbed.
     assert.ok(lib.includes("$action === 'host_config'"));
     assert.ok(lib.includes("cap_config_public($ev2['config'])"), "bodies scrubbed after ruling");

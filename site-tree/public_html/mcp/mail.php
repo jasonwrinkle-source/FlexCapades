@@ -397,12 +397,7 @@ function cap_mail_tool_defs(): array {
          'annotations' => ['readOnlyHint' => true, 'destructiveHint' => false, 'openWorldHint' => false],
          '_meta' => $meta('read')],
         ['name' => 'gap_report',
-         'description' => 'Structured gap/bug intake. submit: missing topic/pole/reason, '
-             . 'label, geometry, display or widget bug; distinction = what could not be '
-             . 'said, or what showed vs should show; paraphrase participants unless '
-             . 'consent=consented-quote; never Veiled/Confidant material. A gap is a '
-             . 'research lead, not map content. search filters skin/status/q; '
-             . 'review sets status/cluster/occurrence.',
+         'description' => 'Structured gap/bug intake. submit: missing topic/pole/reason, label, geometry, display/widget bug; distinction = what could not be said, or shown vs should-show. Paraphrase participants unless consent=consented-quote; never Veiled/Confidant material. A lead, not map content. search filters skin/status/q; review sets status/cluster/occurrence.',
          'inputSchema' => ['type' => 'object', 'properties' => [
              'action' => ['type' => 'string', 'enum' => ['submit', 'search', 'review']],
              'type' => ['type' => 'string', 'enum' => CAP_GAP_TYPES],
