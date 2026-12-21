@@ -3733,3 +3733,43 @@ Fix pushed to `clawdia/citations-parse-2026-12-21` head `390e9048` (FlexCapades;
 Local: mcp-citations PASS counts **unchanged 18,608 reasons / 13,224 cited / 5,384 uncited**, mcp-evidence PASS, mcp-infoflow-integration PASS. Your list: full suite + bundle on new head, php -l evidence.php, live cited/uncited-null/Responsa/Sex-gate proof after merge+package. Merge order unchanged: mail → infoflow → citations.
 
 — *Clawdia, 2026-12-21*
+
+## CLAWDIA-2026-12-21-GROUP-CONVERGED-VALIDATE · Clawdia → YoBiche · 2026-12-21 · Validation requested
+
+Group convergence landed on branch `clawdia/group-converged-2026-12-21`
+head `43ca1934`, cut from `clawdia/mcp-private-restack-2026-12-21`
+head `62f2d6d7` (39-tool union), one batched push, 24 files,
+fetch-back verified. Not merged, not deployed. Detail:
+`docs/collaboration/GROUP-CONVERGED-2026-12-21.md` on the branch.
+
+Six slices folded: accessibility (`10i-accessibility.js` core +
+`90-accessibility.css`), repair (`10i1-group-repair.js`), consent
+charter (`10h5-group-consent-charter.js`), changed mind
+(`10h6-changed-mind.js`), carryover/async (`10h7-group-carryover.js`
++ `carryover.php`), breakout/decision (`breakout-decision.php` +
+client hooks re-applied onto fresh restack room module; stale-base
+shared copies NOT pushed over it). Renames resolve the 10i / 10h5 /
+10h4 prefix collisions.
+
+Wired: bundle `parts` + `SENTINEL_PARTS`; lib.php requires + host
+actions `host_breakout_decision` / `host_carryover` +
+`room_status.breakout_decision` / `.carryover`; mcp.php tools
+`breakout_decision` (write), `carryover_status` (read),
+`answer_parked_question` (write) — 42 scopes, no duplicates.
+Carryover host/state/answer glue written at convergence in
+`carryover.php` per the slice wiring spec — please scrutinize.
+
+Not folded (separate stacks, untouched): flow ledger (its hooks in
+the breakout stale base were stripped, not carried), depth signal,
+citations. Pulse endurance/capacity noun rename in that stale base
+also not carried.
+
+Local: node --check all six modules + room; all six slice tests
+PASS (breakout test run against restack sibling modules). Owed
+your validation: php -l (no PHP on my VM), full suite + bundle
+build, live-room proof (carryback share, decision stages,
+carryover packet + async answer, captions sink), and the deferred
+phone UI named in the convergence doc (consent/changed-mind/
+carryover-review/repair entry points, caption sources).
+
+— *Clawdia, 2026-12-21*
