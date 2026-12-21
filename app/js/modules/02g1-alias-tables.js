@@ -919,6 +919,110 @@ const he = "@@DATA:alias-tables.he@@";
                 color: "#5ab0da",
                 glyph: '<path class="icon-glyph" d="M12 3v18M5 8c4 2.5 10 2.5 14 0M5 16c4-2.5 10-2.5 14 0"/>'
             },
+            /* Flexcapades skin categories: Laborcapades (6). Per-category pictograms; distinct colors and glyphs carry the category identity on the map. */
+            "Refusal and the Income Floor": {
+                color: "#ef806e",
+                glyph: '<path class="icon-glyph" d="M12 3l2.5 5.5L20 10l-4 4 1 6-5-3-5 3 1-6-4-4 5.5-1.5Z"/>'
+            },
+            "Time and Body": {
+                color: "#e5a45e",
+                glyph: '<path class="icon-glyph" d="M4 12a8 8 0 1 0 16 0 8 8 0 0 0-16 0Z M12 7v5l3.5 2"/>'
+            },
+            "Pay and Security": {
+                color: "#d7c15c",
+                glyph: '<path class="icon-glyph" d="M5 20V10M12 20V4M19 20v-7"/>'
+            },
+            "Power at Work": {
+                color: "#82c66e",
+                glyph: '<path class="icon-glyph" d="M12 21s-6-5.5-6-10a6 6 0 0 1 12 0c0 4.5-6 10-6 10Z M12 13.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5Z"/>'
+            },
+            "Care, Household and Informal Work": {
+                color: "#55c4a8",
+                glyph: '<path class="icon-glyph" d="M4 6h16M4 12h16M4 18h10"/>'
+            },
+            "Futures and Boundaries": {
+                color: "#63c2c8",
+                glyph: '<path class="icon-glyph" d="M7 4h10v16H7Z M10 8h4M10 12h4"/>'
+            },
+            /* Flexcapades skin categories: Kincapades (6). Per-category pictograms; distinct colors and glyphs carry the category identity on the map. */
+            "Who counts as kin": {
+                color: "#5ab0da",
+                glyph: '<path class="icon-glyph" d="M12 3v18M5 8c4 2.5 10 2.5 14 0M5 16c4-2.5 10-2.5 14 0"/>'
+            },
+            "Making and not making children": {
+                color: "#9b8cf2",
+                glyph: '<path class="icon-glyph" d="M8 11a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7Z M16 11a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7Z M3 20c.7-3.4 2.7-5 5-5s4.3 1.6 5 5M21 20c-.7-3.4-2.7-5-5-5-1.5 0-2.9.7-3.8 2"/>'
+            },
+            "Raising and being raised": {
+                color: "#ef806e",
+                glyph: '<path class="icon-glyph" d="M12 3l2.5 5.5L20 10l-4 4 1 6-5-3-5 3 1-6-4-4 5.5-1.5Z"/>'
+            },
+            "Care across life": {
+                color: "#e5a45e",
+                glyph: '<path class="icon-glyph" d="M4 12a8 8 0 1 0 16 0 8 8 0 0 0-16 0Z M12 7v5l3.5 2"/>'
+            },
+            "Loyalty conflict and distance": {
+                color: "#d7c15c",
+                glyph: '<path class="icon-glyph" d="M5 20V10M12 20V4M19 20v-7"/>'
+            },
+            "Memory money and continuity": {
+                color: "#82c66e",
+                glyph: '<path class="icon-glyph" d="M12 21s-6-5.5-6-10a6 6 0 0 1 12 0c0 4.5-6 10-6 10Z M12 13.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5Z"/>'
+            },
+            /* Flexcapades skin categories: Somacapades (6). Per-category pictograms; distinct colors and glyphs carry the category identity on the map. */
+            "Sensing from Inside": {
+                color: "#55c4a8",
+                glyph: '<path class="icon-glyph" d="M4 6h16M4 12h16M4 18h10"/>'
+            },
+            "Appearance and Worth": {
+                color: "#63c2c8",
+                glyph: '<path class="icon-glyph" d="M7 4h10v16H7Z M10 8h4M10 12h4"/>'
+            },
+            "Limits, Pain and Disability": {
+                color: "#5ab0da",
+                glyph: '<path class="icon-glyph" d="M12 3v18M5 8c4 2.5 10 2.5 14 0M5 16c4-2.5 10-2.5 14 0"/>'
+            },
+            "Rest, Energy and Movement": {
+                color: "#9b8cf2",
+                glyph: '<path class="icon-glyph" d="M8 11a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7Z M16 11a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7Z M3 20c.7-3.4 2.7-5 5-5s4.3 1.6 5 5M21 20c-.7-3.4-2.7-5-5-5-1.5 0-2.9.7-3.8 2"/>'
+            },
+            "Care, Authority and Autonomy": {
+                color: "#ef806e",
+                glyph: '<path class="icon-glyph" d="M12 3l2.5 5.5L20 10l-4 4 1 6-5-3-5 3 1-6-4-4 5.5-1.5Z"/>'
+            },
+            "Changing the Body": {
+                color: "#e5a45e",
+                glyph: '<path class="icon-glyph" d="M4 12a8 8 0 1 0 16 0 8 8 0 0 0-16 0Z M12 7v5l3.5 2"/>'
+            },
+            /* Flexcapades skin categories: Topocapades (7). Per-category pictograms; distinct colors and glyphs carry the category identity on the map. */
+            "Roots and Staying": {
+                color: "#d7c15c",
+                glyph: '<path class="icon-glyph" d="M5 20V10M12 20V4M19 20v-7"/>'
+            },
+            "Leaving and Return": {
+                color: "#82c66e",
+                glyph: '<path class="icon-glyph" d="M12 21s-6-5.5-6-10a6 6 0 0 1 12 0c0 4.5-6 10-6 10Z M12 13.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5Z"/>'
+            },
+            "Landscapes": {
+                color: "#55c4a8",
+                glyph: '<path class="icon-glyph" d="M4 6h16M4 12h16M4 18h10"/>'
+            },
+            "Home-making": {
+                color: "#63c2c8",
+                glyph: '<path class="icon-glyph" d="M7 4h10v16H7Z M10 8h4M10 12h4"/>'
+            },
+            "Membership and Others": {
+                color: "#5ab0da",
+                glyph: '<path class="icon-glyph" d="M12 3v18M5 8c4 2.5 10 2.5 14 0M5 16c4-2.5 10-2.5 14 0"/>'
+            },
+            "Sacred and Changing Place": {
+                color: "#9b8cf2",
+                glyph: '<path class="icon-glyph" d="M8 11a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7Z M16 11a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7Z M3 20c.7-3.4 2.7-5 5-5s4.3 1.6 5 5M21 20c-.7-3.4-2.7-5-5-5-1.5 0-2.9.7-3.8 2"/>'
+            },
+            "Placeless and Digital": {
+                color: "#ef806e",
+                glyph: '<path class="icon-glyph" d="M12 3l2.5 5.5L20 10l-4 4 1 6-5-3-5 3 1-6-4-4 5.5-1.5Z"/>'
+            },
             /* Flexcapades skin categories: Techcapades Everyday tools (1). */
             "Everyday tools": {
                 color: "#55c4a8",

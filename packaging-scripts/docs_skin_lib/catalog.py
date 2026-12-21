@@ -20,7 +20,8 @@ prefixes = [
     ("metaindabacapades", "meta-indaba"), ("responsacapades", "responsa"), ("tripcapades", "trip"),
     ("sagecapades", "sage"), ("discoursecapades", "discourse"), ("ludocapades", "ludo"),
     ("chronocapades", "chrono"), ("philiacapades", "philia"), ("teleocapades", "teleo"),
-    ("nomocapades", "nomo")
+    ("nomocapades", "nomo"), ("laborcapades", "labor"), ("kincapades", "kin"),
+    ("somacapades", "soma"), ("topocapades", "topo")
 ]
 
 

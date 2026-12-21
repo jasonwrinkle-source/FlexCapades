@@ -30,7 +30,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'OPTIONS') {
     exit;
 }
 
-// Canonical 33-skin prefix <-> ID map (matches app/js/skin-catalog.js) for
+// Canonical 37-skin prefix <-> ID map (matches app/js/skin-catalog.js) for
 // normalizing incoming `skin` values and inferring active skin from headers.
 $PREFIX_TO_SKIN = [
     'sex'         => 'sexcapades',
@@ -68,6 +68,10 @@ $PREFIX_TO_SKIN = [
     'nomo'         => 'nomocapades',
     'ludo'         => 'ludocapades',
     'chrono'       => 'chronocapades',
+    'labor'        => 'laborcapades',
+    'kin'          => 'kincapades',
+    'soma'         => 'somacapades',
+    'topo'         => 'topocapades',
 ];
 $SKIN_TO_PREFIX = [];
 foreach ($PREFIX_TO_SKIN as $pfx => $sid) {

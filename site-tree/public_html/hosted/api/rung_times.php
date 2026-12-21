@@ -52,6 +52,10 @@ $PREFIX_TO_SKIN = [
     'nomo'         => 'nomocapades',
     'ludo'         => 'ludocapades',
     'chrono'       => 'chronocapades',
+    'labor'        => 'laborcapades',
+    'kin'          => 'kincapades',
+    'soma'         => 'somacapades',
+    'topo'         => 'topocapades',
 ];
 $SKIN_TO_PREFIX = [];
 foreach ($PREFIX_TO_SKIN as $pfx => $sid) {

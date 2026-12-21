@@ -19,7 +19,7 @@ assert.equal(typeof landing, "function");
 test("bare entry lands on Stager for every skin and genre", () => {
   const skins = fs.readdirSync(path.join(root, "app/data/skins"))
     .filter((f) => f.endsWith(".json"));
-  assert.equal(skins.length, 33); // Ludo/Chrono/Philia/Teleo/Nomo added 2026-12-20
+  assert.equal(skins.length, 37); // Ludo/Chrono/Philia/Teleo/Nomo 2026-12-20; Labor/Kin/Soma/Topo 2026-12-21
   const genres = new Set();
   for (const file of skins) {
     const skin = JSON.parse(read("app/data/skins/" + file));

@@ -52,10 +52,10 @@ for (const [k, s] of Object.entries(tech.samples)) {
   }
   assert.equal(s.count, Object.keys(s.payload.ratings).length, `${k} count matches ratings`);
 }
-// 33 skins total, broker origins for the five new prefixes
-assert.equal(fs.readdirSync(path.join(root, "app/data/skins")).filter(f => f.endsWith(".json")).length, 33);
+// 37 skins total (Labor/Kin/Soma/Topo added 2026-12-21), broker origins for the five new prefixes
+assert.equal(fs.readdirSync(path.join(root, "app/data/skins")).filter(f => f.endsWith(".json")).length, 37);
 const broker = fs.readFileSync(path.join(root, "site-tree/ai-keys.capades.io/broker.js"), "utf8");
 for (const p of ["ludo", "chrono", "philia", "teleo", "nomo"]) {
   assert.ok(broker.includes(`https://${p}.capades.io`), `broker origin ${p}`);
 }
-console.log("PASS: six+Philia+Tech integration (5 skins, Tech 21 topics x 8 archetypes, 33 skins)");
+console.log("PASS: six+Philia+Tech integration (5 skins, Tech 21 topics x 8 archetypes, 37 skins)");

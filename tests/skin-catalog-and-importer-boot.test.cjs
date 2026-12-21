@@ -51,6 +51,10 @@ assert.equal(ctx.window.SX.SX_SKIN_FOR_HOSTNAME("dance.capades.io"), "dancecapad
 // Flexcapades, not Sexcapades; known hosts keep their own skin and
 // ?skin= deep links still win.
 assert.equal(ctx.window.SX.SX_SKIN_FOR_HOSTNAME("philia.capades.io"), "philiacapades", "philia.capades.io resolves Philiacapades (integrated 2026-12-20)");
+assert.equal(ctx.window.SX.SX_SKIN_FOR_HOSTNAME("labor.capades.io"), "laborcapades", "labor.capades.io resolves Laborcapades (integrated 2026-12-21)");
+assert.equal(ctx.window.SX.SX_SKIN_FOR_HOSTNAME("kin.capades.io"), "kincapades", "kin.capades.io resolves Kincapades (integrated 2026-12-21)");
+assert.equal(ctx.window.SX.SX_SKIN_FOR_HOSTNAME("soma.capades.io"), "somacapades", "soma.capades.io resolves Somacapades (integrated 2026-12-21)");
+assert.equal(ctx.window.SX.SX_SKIN_FOR_HOSTNAME("topo.capades.io"), "topocapades", "topo.capades.io resolves Topocapades (integrated 2026-12-21)");
 assert.equal(ctx.window.SX.SX_SKIN_FOR_HOSTNAME("localhost"), "flexcapades", "localhost must default flexcapades");
 assert.equal(ctx.window.SX.SX_SKIN_FOR_HOSTNAME("sex.capades.io"), "sexcapades", "sex.capades.io must still resolve to sexcapades");
 assert.equal(ctx.window.SX.SX_SKIN_FOR_HOSTNAME("sexcapades.io"), "sexcapades", "sexcapades.io must still resolve to sexcapades");

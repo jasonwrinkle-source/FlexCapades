@@ -60,6 +60,8 @@
     "https://flex.capades.io",
     "https://fores.capades.io",
     "https://indaba.capades.io",
+    "https://kin.capades.io",
+    "https://labor.capades.io",
     "https://lingua.capades.io",
     "https://ludo.capades.io",
     "https://matter.capades.io",
@@ -78,9 +80,11 @@
     "https://sex.capades.io",
     "https://sexcapades.io",
     "https://simul.capades.io",
+    "https://soma.capades.io",
     "https://tech.capades.io",
     "https://teleo.capades.io",
     "https://theori.capades.io",
+    "https://topo.capades.io",
     "https://trip.capades.io",
     "https://voca.capades.io"
   ];
