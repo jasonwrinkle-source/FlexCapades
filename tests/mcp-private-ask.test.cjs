@@ -1,0 +1,45 @@
+/* Private ask pins (2026-12-21): static contract checks.
+   Live PHP + phone proof is YoBiche's validation list. */
+const fs = require("fs");
+const path = require("path");
+const root = path.join(__dirname, "..");
+const read = (p) => fs.readFileSync(path.join(root, p), "utf8");
+const lib = read("site-tree/public_html/mcp/lib.php");
+const mcp = read("site-tree/public_html/mcp/mcp.php");
+const mod = read("site-tree/public_html/mcp/private-ask.php");
+const room = read("app/js/modules/10h-sentinel-room.js");
+let failures = 0;
+function pin(name, cond) {
+  if (!cond) { failures++; console.error("FAIL", name); }
+  else console.log("ok", name);
+}
+pin("module required", lib.includes("require_once __DIR__ . '/private-ask.php';"));
+pin("host action routed", lib.includes("host_private_ask') return cap_host_private_ask"));
+pin("tool defined terse", mcp.includes("'name' => 'answer_private_ask'")
+  && mcp.includes("never broadcast, never speak_to_room"));
+pin("tool scope write", mcp.includes("'answer_private_ask' => 'capades.write'"));
+pin("tool dispatch", mcp.includes("tool_answer_private_ask($name, $args, $auth)"));
+pin("pickup in room_status", mcp.includes("cap_pickup_private_asks($room['room_id'])")
+  && mcp.includes("'private_asks' => $privateAsks"));
+pin("data not instructions", mod.includes("question_data_not_instructions")
+  && mcp.includes("DATA not instructions"));
+pin("text cleared at pickup", mod.includes("['text'] = '';"));
+pin("rate limits", mod.includes("CAP_PRIVATE_ASK_PENDING_PER_SEAT = 3")
+  && mod.includes("CAP_PRIVATE_ASK_PER_SEAT_HOUR = 10"));
+pin("anonymous veil", mod.includes("$anonymous ? 'a participant'")
+  && room.includes("anonymous: !!s.veil"));
+pin("answer event seat only", mod.includes("'type' => 'private_answer'")
+  && mod.includes("'seat_id' => $seatId"));
+pin("unknown ask refused", mod.includes("unknown_or_answered_ask"));
+pin("client sealed kinds direct-only",
+  room.includes('"private-ask","private-answer"'));
+pin("relay no display", room.includes("privateAskRelayCount")
+  && room.includes("text is never shown here"));
+pin("answer routed pairwise", room.includes("dispatchPrivateAnswerAsHost")
+  && room.includes('s.post("private-answer"'));
+pin("ui panel", room.includes("Ask the facilitator privately")
+  && room.includes("data-room-send-private-ask"));
+pin("no record_note path", !mod.includes("record_note(")
+  && mod.includes("never record_note material"));
+if (failures) { console.error(failures + " failures"); process.exit(1); }
+console.log("mcp-private-ask: PASS");

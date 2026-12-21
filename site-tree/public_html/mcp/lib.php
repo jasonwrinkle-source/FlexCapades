@@ -12,6 +12,13 @@
    solo Sex tool calls stay closed. */
 declare(strict_types=1);
 require_once __DIR__ . '/interactions.php';
+require_once __DIR__ . '/mail.php';
+require_once __DIR__ . '/evidence.php';
+require_once __DIR__ . '/info.php';
+require_once __DIR__ . '/network.php';
+require_once __DIR__ . '/private-ask.php';
+require_once __DIR__ . '/lost-signal.php';
+require_once __DIR__ . '/pulse-signal.php';
 
 const CAP_ISSUER = 'https://capades.io/mcp';
 const CAP_RESOURCE = 'https://capades.io/mcp';
@@ -1165,6 +1172,78 @@ function cap_append_reason_event(array &$room, string $skin, string $topicId,
     return $event;
 }
 
+/* Info-flow visuals (Jason 2026-12-21): server-generated SVG
+   only (taxonomy geometry/glyph/aggregate), posted to the host
+   phone like reason highlights; host validates + broadcasts
+   sealed. Aggregate payloads are thresholded upstream and carry
+   no names; private/Veiled ratings never enter the event. */
+function cap_visual_sync_state(array $room): array {
+    $latest = null; $confirmed = null;
+    foreach (($room['events'] ?? []) as $event) {
+        if (($event['type'] ?? '') !== 'visual') continue;
+        $latest = $event;
+        if (($room['decisions'][(string)($event['seq'] ?? '')] ?? null) === 'approve') {
+            $confirmed = $event;
+        }
+    }
+    $state = 'none';
+    if ($latest !== null) {
+        $decision = $room['decisions'][(string)($latest['seq'] ?? '')] ?? null;
+        if ($decision === 'approve') $state = 'confirmed';
+        elseif ($decision === 'reject' || $decision === 'superseded') {
+            $state = $confirmed !== null ? 'confirmed' : 'rejected';
+        } else $state = 'posted_pending_host_ack';
+    }
+    $pick = function ($e) {
+        return $e === null ? null : [
+            'seq' => $e['seq'] ?? null, 'skin' => $e['skin'] ?? null,
+            'topic_id' => $e['topic_id'] ?? null,
+            'kind' => $e['visual']['kind'] ?? null,
+            'alt' => $e['visual']['alt'] ?? null,
+            'source' => $e['source'] ?? 'mcp-chat',
+        ];
+    };
+    return ['state' => $state, 'confirmed' => $pick($confirmed),
+            'latest_request' => $pick($latest)];
+}
+
+function cap_record_visual_event(string $bindingToken, string $skin,
+        string $topicId, array $payload): ?array {
+    return cap_store_update('rooms', function (array &$store) use (
+            $bindingToken, $skin, $topicId, $payload) {
+        cap_prune_rooms($store);
+        $binding = $store['bindings'][cap_hash($bindingToken)] ?? null;
+        if (!is_array($binding)) return null;
+        $roomId = $binding['room_id'];
+        if (!isset($store['rooms'][$roomId])
+            || $store['rooms'][$roomId]['status'] !== 'open') return null;
+        $room = &$store['rooms'][$roomId];
+        if (!cap_wandering_allowed($room, $skin)) return null;
+        $clientId = (string)($payload['client_id'] ?? '');
+        if ($clientId !== '') {
+            foreach (($room['events'] ?? []) as $event) {
+                if (($event['type'] ?? '') === 'visual'
+                    && (($event['visual']['client_id'] ?? '') === $clientId)) {
+                    return $event + ['room_code' => $room['room_code'],
+                                     'deduped' => true];
+                }
+            }
+        }
+        $room['seq']++;
+        $event = [
+            'seq' => $room['seq'], 'type' => 'visual', 'at' => gmdate('c'),
+            'skin' => $skin, 'topic_id' => $topicId,
+            'visual' => $payload, 'source' => 'mcp-chat',
+            'host_approval' => 'pending_host_ack',
+        ];
+        $room['events'][] = $event;
+        if (count($room['events']) > 500) {
+            $room['events'] = array_slice($room['events'], -500);
+        }
+        return $event + ['room_code' => $room['room_code']];
+    });
+}
+
 /* Breadcrumbs (2026-12-16): participant-confirmed discoveries
    beyond the map. The facilitator posts one only after the
    participant confirms/corrects the wording; the host phone
@@ -1851,6 +1930,7 @@ function cap_room_public(array $room, ?int $sinceSeq = null): array {
         'acked_seq' => $room['acked_seq'], 'latest_seq' => $room['seq'],
         'room_sync' => cap_room_sync_state($room),
         'reason_sync' => cap_reason_sync_state($room),
+        'visual_sync' => cap_visual_sync_state($room),
         'breadcrumb_sync' => cap_breadcrumb_sync_state($room),
         'note_sync' => cap_note_sync_state($room, 'note'),
         'meta_sync' => cap_note_sync_state($room, 'meta_feedback'),
@@ -1865,6 +1945,9 @@ function cap_room_public(array $room, ?int $sinceSeq = null): array {
         'rating_state' => cap_rating_state_public($room, $sinceSeq),
         'encounter_ledger' => cap_encounter_ledger($room),
         'conversational_counters' => $room['conversational_counters'] ?? null,
+        'private_ask_sync' => cap_private_ask_sync_state($room),
+        'lost_signal' => cap_lost_signal_state($room),
+        'pulse_signal' => cap_pulse_signal_state($room),
         'pending_comments' => array_values(array_filter(
             $room['comments'] ?? [],
             function ($c) { return empty($c['picked_up']); })),
@@ -2577,6 +2660,9 @@ function cap_room_host_action(string $action, array $body): void {
         if ($action === 'close') return cap_host_close($store, $room, $roomId, $body);
         if ($action === 'host_focus') return cap_host_focus($store, $room, $roomId, $body);
         if ($action === 'host_comment') return cap_host_comment($store, $room, $roomId, $body);
+        if ($action === 'host_private_ask') return cap_host_private_ask($store, $room, $roomId, $body);
+        if ($action === 'host_lost_signal') return cap_host_lost_signal($store, $room, $roomId, $body);
+        if ($action === 'host_pulse_signal') return cap_host_pulse_signal($store, $room, $roomId, $body);
         if ($action === 'host_floor') return cap_host_floor($store, $room, $roomId, $body);
 
         if ($action === 'host_rating_state') return cap_host_rating_state($store, $room, $roomId, $body);
@@ -2629,10 +2715,10 @@ function cap_handle_room(array $body): void {
     }
     if ($action === 'create') { cap_room_create($body); return; }
 
-    if (in_array($action, ['poll', 'ack', 'close', 'host_focus', 'host_comment', 'host_floor', 'host_rating_state', 'host_ghost_state', 'host_config', 'host_tabletop_response', 'host_conversational_counters'], true)) { cap_room_host_action($action, $body); return; }
+    if (in_array($action, ['poll', 'ack', 'close', 'host_focus', 'host_comment', 'host_private_ask', 'host_lost_signal', 'host_pulse_signal', 'host_floor', 'host_rating_state', 'host_ghost_state', 'host_config', 'host_tabletop_response', 'host_conversational_counters'], true)) { cap_room_host_action($action, $body); return; }
 
     cap_send_json(400, ['error' => 'invalid_action',
-        'error_description' => 'action must be create, poll, ack, host_focus, host_comment, host_floor, host_rating_state, host_ghost_state, host_config, host_tabletop_response, host_conversational_counters or close']);
+        'error_description' => 'action must be create, poll, ack, host_focus, host_comment, host_private_ask, host_lost_signal, host_pulse_signal, host_floor, host_rating_state, host_ghost_state, host_config, host_tabletop_response, host_conversational_counters or close']);
 }
 
 function cap_room_by_code(array $store, string $code): ?array {

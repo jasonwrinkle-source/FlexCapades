@@ -1,0 +1,52 @@
+<?php
+/* Mail admin — server CLI only (Jason). Never web-reachable:
+   refuses any non-CLI SAPI. Claim codes are printed once here
+   and stored only as hashes; never put a code in git or chat.
+   Usage:
+     php mail-admin.php claim <name> [tier]   issue one-time code
+     php mail-admin.php revoke <name>         revoke a member
+     php mail-admin.php list                  members + counts
+     php mail-admin.php export [since_seq]    JSONL for git archive */
+declare(strict_types=1);
+if (php_sapi_name() !== 'cli') { http_response_code(404); exit; }
+require __DIR__ . '/lib.php';
+
+$cmd = $argv[1] ?? '';
+if ($cmd === 'claim') {
+    $name = strtolower((string)($argv[2] ?? ''));
+    $tier = (string)($argv[3] ?? 'collaborator');
+    if (!cap_mail_name_ok($name) || !in_array($tier, CAP_MAIL_SCOPES, true)) {
+        fwrite(STDERR, "usage: claim <name> [collaborator|room|network]\n");
+        exit(1);
+    }
+    $code = cap_token(18);
+    cap_store_update('mail', function (array &$s) use ($name, $tier, $code) {
+        cap_mail_store_init($s);
+        $s['claims'][cap_hash($code)] = ['name' => $name, 'tier' => $tier,
+            'exp' => time() + CAP_MAIL_CLAIM_TTL, 'used_at' => null];
+    });
+    echo "claim code for $name ($tier), expires in 7 days, shown once:\n$code\n";
+} elseif ($cmd === 'revoke') {
+    $name = strtolower((string)($argv[2] ?? ''));
+    cap_store_update('mail', function (array &$s) use ($name) {
+        cap_mail_store_init($s);
+        if (isset($s['members'][$name])) $s['members'][$name]['revoked'] = true;
+    });
+    echo "revoked $name\n";
+} elseif ($cmd === 'list') {
+    $s = cap_store_read('mail');
+    foreach (($s['members'] ?? []) as $name => $m) {
+        echo $name . ' ' . ($m['tier'] ?? '?')
+            . (!empty($m['revoked']) ? ' REVOKED' : '')
+            . ' subjects=' . count($m['subjects'] ?? []) . "\n";
+    }
+    echo 'messages=' . count($s['messages'] ?? [])
+        . ' gaps=' . count($s['gaps'] ?? []) . "\n";
+} elseif ($cmd === 'export') {
+    foreach (cap_mail_export(max(0, (int)($argv[2] ?? 0))) as $row) {
+        echo json_encode($row, JSON_UNESCAPED_SLASHES) . "\n";
+    }
+} else {
+    fwrite(STDERR, "usage: claim|revoke|list|export\n");
+    exit(1);
+}
