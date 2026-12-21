@@ -69,3 +69,11 @@ test("avatar set per profile/atlas skin", () => {
   assert.equal(av.avatarFor(p,{vanilla:true,skin:"dancecapades"}).kind,"initials");
   assert.equal(av.avatarFor(p,{vanilla:false,skin:"sexcapades"}).src,"https://x.test/sex.png");
 });
+test("default set filters down; vanilla-safe default; profile override", () => {
+  const p={name:"Sarah Lee",avatarVanillaSafe:true,
+    avatars:{default:"https://x.test/default.png"}};
+  assert.equal(av.avatarFor(p,{vanilla:true,skin:"questcapades"}).src,"https://x.test/default.png");
+  assert.equal(av.avatarFor({...p,avatarVanillaSafe:false},{vanilla:true,skin:"questcapades"}).kind,"initials");
+  const o={...p,avatars:{default:"https://x.test/default.png",questcapades:"https://x.test/quest.png"}};
+  assert.equal(av.avatarFor(o,{vanilla:true,skin:"questcapades"}).src,"https://x.test/quest.png");
+});

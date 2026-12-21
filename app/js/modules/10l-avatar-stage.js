@@ -58,11 +58,18 @@
            never the Sex/default picture. */
         var variants = person.avatars || {};
         var skinVar = opts.skin ? variants[opts.skin] : "";
+        /* Inheritance: the default/global picture set
+           filters down into every profile; a profile/atlas
+           variant overrides it. A vanilla-safe default
+           (avatarVanillaSafe) keeps vanilla rooms safe even
+           with no per-profile upload; an unmarked default
+           never shows in a vanilla room. */
+        var dflt = variants.default || variants.global || "";
         var raw = opts.vanilla
             ? (skinVar || variants.vanilla ||
-               person.avatarVanilla || "")
-            : (skinVar || variants.sexcapades ||
-               variants.default ||
+               person.avatarVanilla ||
+               (person.avatarVanillaSafe ? dflt : "") || "")
+            : (skinVar || variants.sexcapades || dflt ||
                person.avatar || person.photo ||
                (Array.isArray(person.photos)
                    ? person.photos[0] : "") ||
@@ -132,6 +139,8 @@
             avatarVanilla: holderMember &&
                 holderMember.avatarVanilla,
             flagged: holderMember && holderMember.avatarFlagged,
+            avatarVanillaSafe: holderMember &&
+                holderMember.avatarVanillaSafe,
             photo: holderMember && holderMember.photo,
             photos: holderMember && holderMember.photos
         } : null;
@@ -211,6 +220,7 @@
                     avatar: m.avatar, avatars: m.avatars,
                     avatarVanilla: m.avatarVanilla,
                     flagged: m.avatarFlagged,
+                    avatarVanillaSafe: m.avatarVanillaSafe,
                     photo: m.photo, photos: m.photos };
             });
         html += '<details data-av-followup><summary>Follow up ' +
