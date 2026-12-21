@@ -549,8 +549,25 @@ function cap_lg_action(array $body): array {
                 'joined_at' => time()];
             $touch();
             return ['agent_joined' => true, 'silent' => true,
+                'copy_prompt' => 'Bring your silent agent: connect '
+                    . 'the Capades connector and call life_group '
+                    . 'action=agent_join with group_id ' . $gid
+                    . ' and your member_key. Your agent is disclosed '
+                    . 'on the roster, silent, scoped to your seat '
+                    . 'only, and charter-bound.',
                 'disclosed' => true, 'scope' => 'owner-seat',
                 'note' => 'visible on roster; charter-bound'];
+        }
+        if ($action === 'lg_agent_copy_prompt') {
+            // Ordinary users too, not only host/co-host.
+            return ['copy_prompt' => 'Bring your silent agent: '
+                . 'connect the Capades connector and call life_group '
+                . 'action=agent_join with group_id ' . $gid
+                . ' and your member_key. Your agent is disclosed on '
+                . 'the roster, silent, scoped to your seat only, '
+                . 'and charter-bound (aggregate themes up; never '
+                . 'names, quotes, ratings, or Veiled content).',
+                'group_id' => $gid];
         }
         if ($action === 'lg_cohost_picker') {
             if (!$isHost) return cap_lg_err('host picks co-hosts');
@@ -712,13 +729,13 @@ function cap_life_group_tool_defs(): array {
     $str = ['type' => 'string'];
     return [[
         'name' => 'life_group',
-        'description' => 'Persistent life groups (Jason 2026-12-21): breakouts are the default and temporary; a breakout may become a life group when the co-host surfaces the possibility by judgement and members individually opt in quietly — there is NO vote on forming, silence is not consent, leaving is unobtrusive back to the general pool. Records live server-side tied to a congregation/assembly (membership opt-ins only, carryover, commitments, next meeting time/place, shared-profile consents); members rejoin via link/QR join_token; the congregation host sees a roster only, never private content. Visitors are guest seats admitted only when personally invited by a member/co-host (never assigned by the cast builder; no carryover/profile access, no membership implied). Users vote only on reconvene time/place (candidates may be in-person, virtual, or hybrid semi-shared, e.g. everyone at the same restaurant); subgroups deliberate, the large group/host culminates. Park a question for after adjournment addressed to a person or the facilitator. Co-host invitation is a copy-prompt for their agent: the agent joins bound in the large room before the split, breakout narrows its scope to the subgroup, reconvene widens it again with an anonymized aggregate report-up (themes/pulse shape only, never names/quotes/ratings/Veiled). The co-host is pending until their agent actually joins via the copy-prompt; only then confirmed (agent_invite/agent_redeem/agent_phase). Physical spots: host defines tables/rooms/corners with capacity (spots_set), cast assigns each subgroup a spot (spot_assign), phones show where to physically go, virtual members join that subgroup room, life groups keep a preferred spot week to week. Group types split by dimension (age, processing level, general): a person may belong to one life group per type, and cast pairing respects the type whose split is running. Host decrees physical spots; co-hosts shepherd. Host holds full roster and runs cast builder as arbiter; co-hosts see own subgroup roster only, flag misfits privately to host, host re-sorts quietly with no public rejection. Users may bring a silent disclosed agent (agent_join): visible on the roster, scope limited to the owner seat, charter-bound. The host co-host picker (cohost_picker) lists only users whose agent has joined. Actions: congregation_create, group_create, roster, surface, optin, leave, guest_admit, get, update, vote, culminate, park, parked, agent_invite, agent_redeem.',
+        'description' => 'Persistent life groups (Jason 2026-12-21): breakouts are the default and temporary; a breakout may become a life group when the co-host surfaces the possibility by judgement and members individually opt in quietly — there is NO vote on forming, silence is not consent, leaving is unobtrusive back to the general pool. Records live server-side tied to a congregation/assembly (membership opt-ins only, carryover, commitments, next meeting time/place, shared-profile consents); members rejoin via link/QR join_token; the congregation host sees a roster only, never private content. Visitors are guest seats admitted only when personally invited by a member/co-host (never assigned by the cast builder; no carryover/profile access, no membership implied). Users vote only on reconvene time/place (candidates may be in-person, virtual, or hybrid semi-shared, e.g. everyone at the same restaurant); subgroups deliberate, the large group/host culminates. Park a question for after adjournment addressed to a person or the facilitator. Co-host invitation is a copy-prompt for their agent: the agent joins bound in the large room before the split, breakout narrows its scope to the subgroup, reconvene widens it again with an anonymized aggregate report-up (themes/pulse shape only, never names/quotes/ratings/Veiled). The co-host is pending until their agent actually joins via the copy-prompt; only then confirmed (agent_invite/agent_redeem/agent_phase). Physical spots: host defines tables/rooms/corners with capacity (spots_set), cast assigns each subgroup a spot (spot_assign), phones show where to physically go, virtual members join that subgroup room, life groups keep a preferred spot week to week. Group types split by dimension (age, processing level, general): a person may belong to one life group per type, and cast pairing respects the type whose split is running. Host decrees physical spots; co-hosts shepherd. Host holds full roster and runs cast builder as arbiter; co-hosts see own subgroup roster only, flag misfits privately to host, host re-sorts quietly with no public rejection. Any ordinary user may bring a silent disclosed agent — agent_copy_prompt surfaces the copy-prompt to everyone, not only host/co-host (agent_join): visible on the roster, scope limited to the owner seat, charter-bound. The host co-host picker (cohost_picker) lists only users whose agent has joined. Actions: congregation_create, group_create, roster, surface, optin, leave, guest_admit, get, update, vote, culminate, park, parked, agent_invite, agent_redeem.',
         'inputSchema' => ['type' => 'object', 'properties' => [
             'action' => ['type' => 'string', 'enum' => [
                 'congregation_create', 'group_create', 'roster',
                 'surface', 'optin', 'leave', 'guest_admit', 'get',
                 'update', 'vote', 'culminate', 'park', 'parked', 'spots_set', 'spot_assign', 'full_roster', 'flags', 'resort', 'subgroup_roster', 'flag_misfit',
-                'agent_invite', 'agent_redeem', 'agent_phase', 'agent_join', 'cohost_picker']],
+                'agent_invite', 'agent_redeem', 'agent_phase', 'agent_join', 'cohost_picker', 'agent_copy_prompt']],
             'congregation_id' => $str, 'group_id' => $str,
             'label' => $str, 'host_key' => $str,
             'cohost_key' => $str, 'join_token' => $str,
