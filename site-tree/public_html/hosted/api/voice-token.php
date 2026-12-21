@@ -745,20 +745,51 @@ if ($action === 'director_steer') {
     $row = $sel->execute()->fetchArray(SQLITE3_ASSOC);
     $prev = $row ? json_decode($row['director_json'] ?? '{}', true) : null;
     if (!is_array($prev)) $prev = [];
+    /* One record shape shared with the MCP writer
+       (cap_director_steer in mcp/lib.php): steering is a list of
+       id-stamped notes, verbatim is an id-stamped line or null,
+       seen_client_ids carries MCP retry dedupe. Both writers
+       preserve every field they do not change, normalizing any
+       legacy plain-string notes/verbatim to id-stamped form. */
     $steering = [];
     foreach ((array)($prev['steering'] ?? []) as $old) {
-        if (is_array($old) && isset($old['text']))
-            $steering[] = ['id' => (string)($old['id'] ?? ''),
-                'text' => substr((string)$old['text'], 0, 500)];
-        elseif (is_string($old) && $old !== '')
-            $steering[] = ['id' => 'legacy-' . md5($old), 'text' => $old];
+        if (is_array($old) && isset($old['text'])) {
+            $text = substr(trim((string)$old['text']), 0, 500);
+            if ($text === '') continue;
+            $id = (string)($old['id'] ?? '');
+            $steering[] = ['id' => $id !== '' ? $id
+                : 'legacy-' . md5($text), 'text' => $text];
+        } elseif (is_string($old) && trim($old) !== '') {
+            $text = substr(trim($old), 0, 500);
+            $steering[] = ['id' => 'legacy-' . md5($text),
+                'text' => $text];
+        }
     }
     foreach ($notes as $n)
         $steering[] = ['id' => bin2hex(random_bytes(8)), 'text' => $n];
+    $prevVerbatim = $prev['verbatim'] ?? null;
+    if (is_array($prevVerbatim) && isset($prevVerbatim['text'])) {
+        $vText = substr(trim((string)$prevVerbatim['text']), 0, 600);
+        $vId = (string)($prevVerbatim['id'] ?? '');
+        $prevVerbatim = $vText === '' ? null
+            : ['id' => $vId !== '' ? $vId : 'legacy-' . md5($vText),
+                'text' => $vText];
+    } elseif (is_string($prevVerbatim) && trim($prevVerbatim) !== '') {
+        $vText = substr(trim($prevVerbatim), 0, 600);
+        $prevVerbatim = ['id' => 'legacy-' . md5($vText),
+            'text' => $vText];
+    } else {
+        $prevVerbatim = null;
+    }
+    $seen = [];
+    foreach ((array)($prev['seen_client_ids'] ?? []) as $cid) {
+        if (is_string($cid) && $cid !== '') $seen[] = $cid;
+    }
     $director = ['steering' => array_slice($steering, -10),
         'verbatim' => $verbatim !== ''
             ? ['id' => bin2hex(random_bytes(8)), 'text' => $verbatim]
-            : ($prev['verbatim'] ?? null)];
+            : $prevVerbatim,
+        'seen_client_ids' => array_slice($seen, -50)];
     $stmt = $db->prepare('UPDATE voice_assignments
         SET director_json = :d, updated_at = :now
         WHERE session_id = :sid AND scope = :scope

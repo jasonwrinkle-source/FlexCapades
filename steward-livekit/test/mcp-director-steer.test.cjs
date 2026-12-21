@@ -18,9 +18,29 @@ assert.match(mcp, /cap_director_steer\(\(string\)\$room\['room_code'\]/,
 assert.match(lib, /function cap_director_steer/);
 assert.match(lib, /seen_client_ids/, "dedupe by client_id");
 assert.match(lib, /array_slice\(\$steering, -10\)/, "10-note cap");
-assert.match(lib, /substr\(trim\(\$n\), 0, 500\)/, "500-char cap");
+assert.match(lib, /substr\(trim\(\(string\)\$n\), 0, 500\)/, "500-char cap");
 assert.match(lib, /status != \\'cancelled\\'/);
 assert.match(lib, /no live facilitator assignment/);
+/* Shared director record shape (YoBiche gate 2026-12-20): both
+   writers — MCP cap_director_steer and voice-token director_steer
+   — write id-stamped steering notes + id-stamped verbatim and
+   preserve seen_client_ids, so cross-path retries still dedupe
+   and poll replay dedupes worker-side. */
+const voiceToken = fs.readFileSync(path.join(root,
+  "site-tree/public_html/hosted/api/voice-token.php"), "utf8");
+for (const [name, src] of [["mcp/lib.php", lib],
+    ["voice-token.php", voiceToken]]) {
+  assert.match(src, /'seen_client_ids' => array_slice\(\$seen, -50\)/,
+    name + " preserves seen_client_ids");
+  assert.match(src, /\['id' => bin2hex\(random_bytes\(8\)\)/,
+    name + " stamps note/verbatim ids");
+  assert.match(src, /'legacy-' \. md5\(/,
+    name + " normalizes legacy plain-string records");
+  assert.doesNotMatch(src, /'verbatim' => \$verbatim !== '' \? substr\(/,
+    name + " never writes plain-string verbatim");
+}
+assert.doesNotMatch(lib, /\$steering\[\] = \$n;/,
+  "mcp writer never appends plain-string steering");
 (async () => {
   const { FacilitatorSession } = require("../src/session");
   const systems = [];

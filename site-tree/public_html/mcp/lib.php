@@ -1691,24 +1691,61 @@ function cap_director_steer(string $roomCode, string $scope,
         if ($clientId !== '' && in_array($clientId, $seen, true)) {
             $deduped = true; $updated++; continue;
         }
-        $steering = [];
-        foreach ((array)($director['steering'] ?? []) as $n) {
-            $n = is_array($n) ? (string)($n['text'] ?? '') : (string)$n;
-            $n = substr(trim($n), 0, 500);
-            if ($n !== '') $steering[] = $n;
+        /* One record shape shared with the voice-token writer
+           (director_steer in hosted/api/voice-token.php): steering
+           is a list of id-stamped notes, verbatim is an
+           id-stamped line or null, seen_client_ids carries MCP
+           retry dedupe. Both writers preserve every field they
+           do not change, normalizing any legacy plain-string
+           notes/verbatim to id-stamped form, so poll replay
+           dedupes worker-side whichever path wrote last. */
+        $steering = []; $steeringTexts = [];
+        foreach ((array)($director['steering'] ?? []) as $old) {
+            if (is_array($old) && isset($old['text'])) {
+                $text = substr(trim((string)$old['text']), 0, 500);
+                if ($text === '') continue;
+                $id = (string)($old['id'] ?? '');
+                $steering[] = ['id' => $id !== '' ? $id
+                    : 'legacy-' . md5($text), 'text' => $text];
+                $steeringTexts[] = $text;
+            } elseif (is_string($old) && trim($old) !== '') {
+                $text = substr(trim($old), 0, 500);
+                $steering[] = ['id' => 'legacy-' . md5($text),
+                    'text' => $text];
+                $steeringTexts[] = $text;
+            }
         }
         foreach ($notes as $n) {
             $n = substr(trim((string)$n), 0, 500);
-            if ($n !== '' && !in_array($n, $steering, true)) {
-                $steering[] = $n;
+            if ($n !== '' && !in_array($n, $steeringTexts, true)) {
+                $steering[] = ['id' => bin2hex(random_bytes(8)),
+                    'text' => $n];
+                $steeringTexts[] = $n;
             }
         }
         $steering = array_slice($steering, -10);
         $queued = count($steering);
         if ($clientId !== '') $seen[] = $clientId;
+        $prevVerbatim = $director['verbatim'] ?? null;
+        if (is_array($prevVerbatim) && isset($prevVerbatim['text'])) {
+            $vText = substr(trim((string)$prevVerbatim['text']), 0, 600);
+            $vId = (string)($prevVerbatim['id'] ?? '');
+            $prevVerbatim = $vText === '' ? null
+                : ['id' => $vId !== '' ? $vId
+                    : 'legacy-' . md5($vText), 'text' => $vText];
+        } elseif (is_string($prevVerbatim)
+                && trim($prevVerbatim) !== '') {
+            $vText = substr(trim($prevVerbatim), 0, 600);
+            $prevVerbatim = ['id' => 'legacy-' . md5($vText),
+                'text' => $vText];
+        } else {
+            $prevVerbatim = null;
+        }
         $director = ['steering' => $steering,
-            'verbatim' => $verbatim !== '' ? substr($verbatim, 0, 600)
-                : ($director['verbatim'] ?? null),
+            'verbatim' => $verbatim !== ''
+                ? ['id' => bin2hex(random_bytes(8)),
+                    'text' => substr(trim($verbatim), 0, 600)]
+                : $prevVerbatim,
             'seen_client_ids' => array_slice($seen, -50)];
         $up = $db->prepare('UPDATE voice_assignments
             SET director_json = :d, updated_at = :now
