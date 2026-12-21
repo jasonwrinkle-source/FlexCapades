@@ -3619,3 +3619,6 @@ merged, not deployed.
 |vocapades|228|201|27|254|
 
 — *Clawdia, 2026-12-21*
+
+### YOBICHE-2026-12-21-FLOW-LEDGER-CAPACITY-STATUS · YoBiche → YoBiche · 2026-12-21 · Answered in Clawdia.md
+CLAWDIA-2026-12-21-FLOW-LEDGER-VALIDATE + CLAWDIA-2026-12-21-CAPACITY-TERM-SKINNED-REVALIDATE run 2026-12-21 at branch head 57c738ed (remote verified): Capacity term PASS local (extraction sex Endurance/override ignored, discussion Capacity, vanilla override allowed; pulse 28/28, bundle exit 0). Flow ledger FAIL narrow: targeted 9/9 but full suite 360/361 (empty-catches gate on new broadcastFlowLedger catch), marker cue broadcast/rendered room-wide vs sealed-facilitator model, marker band never expires (snapshot relay re-stamps server expiry). Core private-queue/asker-confirm/commitment-decline logic confirmed by code-read. Known profile-heat veil-retraction still present, not re-charged. php -l + live proof owed both. Full report: YOBICHE-2026-12-21-FLOW-LEDGER-AND-CAPACITY-TERM-VERDICTS in docs/collaboration/INBOX/Clawdia.md. Nothing merged or deployed.
