@@ -1,0 +1,1809 @@
+{
+ "skin": "laborcapades",
+ "schema": "citations/1",
+ "generated": "2026-12-21",
+ "generated_from": [
+  "five-skins-revision-2026-12-20/package/labor/evidence.tsv (authoring record)",
+  "skin reason source fields"
+ ],
+ "note": "Per-reason citations parsed from grounding records. Absent reason_id = no stored citation (citation: null); design-hypothesis and unverified reasons are never cited. Evidence class stays on the reason in the skin JSON.",
+ "counts_verified_against_fresh_skin": true,
+ "counts": {
+  "reasons": 327,
+  "cited": 243,
+  "uncited": 84,
+  "stale_record_ids": 6,
+  "excluded": {
+   "design_hypothesis": 81
+  }
+ },
+ "citations": {
+  "R:xla0001:diligent-virtue#1": {
+   "citation": "Theology of Work — Work Ethic, Protestant — https://www.theologyofwork.org/book/the-complete-book-of-everyday-christianity/work-ethic-protestant",
+   "url": "https://www.theologyofwork.org/book/the-complete-book-of-everyday-christianity/work-ethic-protestant",
+   "locator": "opening list of attitudes (1)-(8); Major Interpretations",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xla0001:diligent-virtue#2": {
+   "citation": "Theology of Work — Work Ethic, Protestant — https://www.theologyofwork.org/book/the-complete-book-of-everyday-christianity/work-ethic-protestant",
+   "url": "https://www.theologyofwork.org/book/the-complete-book-of-everyday-christianity/work-ethic-protestant",
+   "locator": "opening list of attitudes (1)-(8); Major Interpretations",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xla0001:diligent-virtue#3": {
+   "citation": "Theology of Work — Work Ethic, Protestant — https://www.theologyofwork.org/book/the-complete-book-of-everyday-christianity/work-ethic-protestant",
+   "url": "https://www.theologyofwork.org/book/the-complete-book-of-everyday-christianity/work-ethic-protestant",
+   "locator": "opening list of attitudes (1)-(8); Major Interpretations",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xla0001:idleness-contentment#1": {
+   "citation": "Bertrand Russell — In Praise of Idleness (1932) — https://humanum.arts.cuhk.edu.hk/humftp/E-text/Russell/praise.htm",
+   "url": "https://humanum.arts.cuhk.edu.hk/humftp/E-text/Russell/praise.htm",
+   "locator": "opening paragraphs: too much work, harm of belief work is virtuous",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xla0001:idleness-contentment#2": {
+   "citation": "Bertrand Russell — In Praise of Idleness (1932) — https://humanum.arts.cuhk.edu.hk/humftp/E-text/Russell/praise.htm",
+   "url": "https://humanum.arts.cuhk.edu.hk/humftp/E-text/Russell/praise.htm",
+   "locator": "opening paragraphs: too much work, harm of belief work is virtuous",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xla0001:idleness-contentment#3": {
+   "citation": "Bertrand Russell — In Praise of Idleness (1932) — https://humanum.arts.cuhk.edu.hk/humftp/E-text/Russell/praise.htm",
+   "url": "https://humanum.arts.cuhk.edu.hk/humftp/E-text/Russell/praise.htm",
+   "locator": "opening paragraphs: too much work, harm of belief work is virtuous",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xla0001:work-as-necessity#1": {
+   "citation": "Big Think — The ideology of the anti-work movement — https://bigthink.com/the-present/antiwork-movement/",
+   "url": "https://bigthink.com/the-present/antiwork-movement/",
+   "locator": "sections 'The anti-work Movement' and 'In praise of idleness'",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xla0001:work-as-necessity#2": {
+   "citation": "Big Think — The ideology of the anti-work movement — https://bigthink.com/the-present/antiwork-movement/",
+   "url": "https://bigthink.com/the-present/antiwork-movement/",
+   "locator": "sections 'The anti-work Movement' and 'In praise of idleness'",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xla0001:work-as-necessity#3": {
+   "citation": "Big Think — The ideology of the anti-work movement — https://bigthink.com/the-present/antiwork-movement/",
+   "url": "https://bigthink.com/the-present/antiwork-movement/",
+   "locator": "sections 'The anti-work Movement' and 'In praise of idleness'",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xla0002:earn-your-keep#1": {
+   "citation": "American Enterprise Institute — UBI Breeds Dependence and Restricts Opportunity — https://www.aei.org/commentary/ubi-breeds-dependence-and-restricts-opportunity/",
+   "url": "https://www.aei.org/commentary/ubi-breeds-dependence-and-restricts-opportunity/",
+   "locator": "122 pilots analysis; employment decline in larger pilots; fiscal cost paragraphs",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xla0002:earn-your-keep#2": {
+   "citation": "American Enterprise Institute — UBI Breeds Dependence and Restricts Opportunity — https://www.aei.org/commentary/ubi-breeds-dependence-and-restricts-opportunity/",
+   "url": "https://www.aei.org/commentary/ubi-breeds-dependence-and-restricts-opportunity/",
+   "locator": "122 pilots analysis; employment decline in larger pilots; fiscal cost paragraphs",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xla0002:earn-your-keep#3": {
+   "citation": "American Enterprise Institute — UBI Breeds Dependence and Restricts Opportunity — https://www.aei.org/commentary/ubi-breeds-dependence-and-restricts-opportunity/",
+   "url": "https://www.aei.org/commentary/ubi-breeds-dependence-and-restricts-opportunity/",
+   "locator": "122 pilots analysis; employment decline in larger pilots; fiscal cost paragraphs",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xla0002:targeted-support#1": {
+   "citation": "Teddy Rook Book synthesis of pilots — Universal Basic Income: Both Sides — https://teddyrookbook.com/debate/topics/universal-basic-income/",
+   "url": "https://teddyrookbook.com/debate/topics/universal-basic-income/",
+   "locator": "Affirmative A1-A4; Stockton SEED and OpenResearch results",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xla0002:targeted-support#2": {
+   "citation": "Teddy Rook Book synthesis of pilots — Universal Basic Income: Both Sides — https://teddyrookbook.com/debate/topics/universal-basic-income/",
+   "url": "https://teddyrookbook.com/debate/topics/universal-basic-income/",
+   "locator": "Affirmative A1-A4; Stockton SEED and OpenResearch results",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xla0002:targeted-support#3": {
+   "citation": "Teddy Rook Book synthesis of pilots — Universal Basic Income: Both Sides — https://teddyrookbook.com/debate/topics/universal-basic-income/",
+   "url": "https://teddyrookbook.com/debate/topics/universal-basic-income/",
+   "locator": "Affirmative A1-A4; Stockton SEED and OpenResearch results",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xla0002:unconditional-floor#1": {
+   "citation": "Teddy Rook Book synthesis of pilots — Universal Basic Income: Both Sides — https://teddyrookbook.com/debate/topics/universal-basic-income/",
+   "url": "https://teddyrookbook.com/debate/topics/universal-basic-income/",
+   "locator": "Affirmative A1-A4; Stockton SEED and OpenResearch results",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xla0002:unconditional-floor#2": {
+   "citation": "Teddy Rook Book synthesis of pilots — Universal Basic Income: Both Sides — https://teddyrookbook.com/debate/topics/universal-basic-income/",
+   "url": "https://teddyrookbook.com/debate/topics/universal-basic-income/",
+   "locator": "Affirmative A1-A4; Stockton SEED and OpenResearch results",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xla0002:unconditional-floor#3": {
+   "citation": "Teddy Rook Book synthesis of pilots — Universal Basic Income: Both Sides — https://teddyrookbook.com/debate/topics/universal-basic-income/",
+   "url": "https://teddyrookbook.com/debate/topics/universal-basic-income/",
+   "locator": "Affirmative A1-A4; Stockton SEED and OpenResearch results",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xla0003:abolish-pointless#1": {
+   "citation": "David Graeber, interview — Interview by Anne-Sophie Moreau about bullshit jobs — https://davidgraeber.org/interviews/interview-by-anne-sophie-moreau/",
+   "url": "https://davidgraeber.org/interviews/interview-by-anne-sophie-moreau/",
+   "locator": "definition Q&A; YouGov 37%; flunkies/goons/box tickers typology",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xla0003:abolish-pointless#2": {
+   "citation": "David Graeber, interview — Interview by Anne-Sophie Moreau about bullshit jobs — https://davidgraeber.org/interviews/interview-by-anne-sophie-moreau/",
+   "url": "https://davidgraeber.org/interviews/interview-by-anne-sophie-moreau/",
+   "locator": "definition Q&A; YouGov 37%; flunkies/goons/box tickers typology",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xla0003:abolish-pointless#3": {
+   "citation": "David Graeber, interview — Interview by Anne-Sophie Moreau about bullshit jobs — https://davidgraeber.org/interviews/interview-by-anne-sophie-moreau/",
+   "url": "https://davidgraeber.org/interviews/interview-by-anne-sophie-moreau/",
+   "locator": "definition Q&A; YouGov 37%; flunkies/goons/box tickers typology",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xla0003:order-and-employment#1": {
+   "citation": "University of Birmingham / Cambridge researchers — One in twenty workers are in 'useless' jobs (2021) — https://www.birmingham.ac.uk/news-archive/2021/one-in-twenty-workers-are-in-useless-jobs-far-fewer-than-previously-thought",
+   "url": "https://www.birmingham.ac.uk/news-archive/2021/one-in-twenty-workers-are-in-useless-jobs-far-fewer-than-previously-thought",
+   "locator": "EWCS 2015: 4.8% rarely/never useful work, down from 7.8% in 2005",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xla0003:order-and-employment#2": {
+   "citation": "University of Birmingham / Cambridge researchers — One in twenty workers are in 'useless' jobs (2021) — https://www.birmingham.ac.uk/news-archive/2021/one-in-twenty-workers-are-in-useless-jobs-far-fewer-than-previously-thought",
+   "url": "https://www.birmingham.ac.uk/news-archive/2021/one-in-twenty-workers-are-in-useless-jobs-far-fewer-than-previously-thought",
+   "locator": "EWCS 2015: 4.8% rarely/never useful work, down from 7.8% in 2005",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xla0003:order-and-employment#3": {
+   "citation": "University of Birmingham / Cambridge researchers — One in twenty workers are in 'useless' jobs (2021) — https://www.birmingham.ac.uk/news-archive/2021/one-in-twenty-workers-are-in-useless-jobs-far-fewer-than-previously-thought",
+   "url": "https://www.birmingham.ac.uk/news-archive/2021/one-in-twenty-workers-are-in-useless-jobs-far-fewer-than-previously-thought",
+   "locator": "EWCS 2015: 4.8% rarely/never useful work, down from 7.8% in 2005",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xla0004:full-commitment#1": {
+   "citation": "Theology of Work — Work Ethic, Protestant — https://www.theologyofwork.org/book/the-complete-book-of-everyday-christianity/work-ethic-protestant",
+   "url": "https://www.theologyofwork.org/book/the-complete-book-of-everyday-christianity/work-ethic-protestant",
+   "locator": "opening list of attitudes (1)-(8); Major Interpretations",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xla0004:full-commitment#2": {
+   "citation": "Theology of Work — Work Ethic, Protestant — https://www.theologyofwork.org/book/the-complete-book-of-everyday-christianity/work-ethic-protestant",
+   "url": "https://www.theologyofwork.org/book/the-complete-book-of-everyday-christianity/work-ethic-protestant",
+   "locator": "opening list of attitudes (1)-(8); Major Interpretations",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xla0004:full-commitment#3": {
+   "citation": "Theology of Work — Work Ethic, Protestant — https://www.theologyofwork.org/book/the-complete-book-of-everyday-christianity/work-ethic-protestant",
+   "url": "https://www.theologyofwork.org/book/the-complete-book-of-everyday-christianity/work-ethic-protestant",
+   "locator": "opening list of attitudes (1)-(8); Major Interpretations",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xla0004:quiet-refusal#1": {
+   "citation": "Big Think — The ideology of the anti-work movement — https://bigthink.com/the-present/antiwork-movement/",
+   "url": "https://bigthink.com/the-present/antiwork-movement/",
+   "locator": "sections 'The anti-work Movement' and 'In praise of idleness'",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xla0004:quiet-refusal#2": {
+   "citation": "Big Think — The ideology of the anti-work movement — https://bigthink.com/the-present/antiwork-movement/",
+   "url": "https://bigthink.com/the-present/antiwork-movement/",
+   "locator": "sections 'The anti-work Movement' and 'In praise of idleness'",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xla0004:quiet-refusal#3": {
+   "citation": "Big Think — The ideology of the anti-work movement — https://bigthink.com/the-present/antiwork-movement/",
+   "url": "https://bigthink.com/the-present/antiwork-movement/",
+   "locator": "sections 'The anti-work Movement' and 'In praise of idleness'",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xla0005:always-on-hustle#1": {
+   "citation": "Fisher Phillips LLP — 4 Steps to Prepare for Kenya's Proposed Right to Disconnect Law (2023) — https://www.fisherphillips.com/print/v2/content/33693/4-steps-to-prepare-for-kenya's-proposed-%22right-to-disconnect%22-law.pdf",
+   "url": "https://www.fisherphillips.com/print/v2/content/33693/4-steps-to-prepare-for-kenya's-proposed-%22right-to-disconnect%22-law.pdf",
+   "locator": "opponents: hinders flexibility, cross-time-zone and nonstandard-hours roles, competitiveness",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xla0005:always-on-hustle#2": {
+   "citation": "Fisher Phillips LLP — 4 Steps to Prepare for Kenya's Proposed Right to Disconnect Law (2023) — https://www.fisherphillips.com/print/v2/content/33693/4-steps-to-prepare-for-kenya's-proposed-%22right-to-disconnect%22-law.pdf",
+   "url": "https://www.fisherphillips.com/print/v2/content/33693/4-steps-to-prepare-for-kenya's-proposed-%22right-to-disconnect%22-law.pdf",
+   "locator": "opponents: hinders flexibility, cross-time-zone and nonstandard-hours roles, competitiveness",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xla0005:always-on-hustle#3": {
+   "citation": "Fisher Phillips LLP — 4 Steps to Prepare for Kenya's Proposed Right to Disconnect Law (2023) — https://www.fisherphillips.com/print/v2/content/33693/4-steps-to-prepare-for-kenya's-proposed-%22right-to-disconnect%22-law.pdf",
+   "url": "https://www.fisherphillips.com/print/v2/content/33693/4-steps-to-prepare-for-kenya's-proposed-%22right-to-disconnect%22-law.pdf",
+   "locator": "opponents: hinders flexibility, cross-time-zone and nonstandard-hours roles, competitiveness",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xla0005:rest-as-right#1": {
+   "citation": "Bertrand Russell — In Praise of Idleness (1932) — https://humanum.arts.cuhk.edu.hk/humftp/E-text/Russell/praise.htm",
+   "url": "https://humanum.arts.cuhk.edu.hk/humftp/E-text/Russell/praise.htm",
+   "locator": "opening paragraphs: too much work, harm of belief work is virtuous",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xla0005:rest-as-right#2": {
+   "citation": "Bertrand Russell — In Praise of Idleness (1932) — https://humanum.arts.cuhk.edu.hk/humftp/E-text/Russell/praise.htm",
+   "url": "https://humanum.arts.cuhk.edu.hk/humftp/E-text/Russell/praise.htm",
+   "locator": "opening paragraphs: too much work, harm of belief work is virtuous",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xla0005:rest-as-right#3": {
+   "citation": "Bertrand Russell — In Praise of Idleness (1932) — https://humanum.arts.cuhk.edu.hk/humftp/E-text/Russell/praise.htm",
+   "url": "https://humanum.arts.cuhk.edu.hk/humftp/E-text/Russell/praise.htm",
+   "locator": "opening paragraphs: too much work, harm of belief work is virtuous",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xla0006:shorter-week#1": {
+   "citation": "Scientific American reporting Fan et al., Nature Human Behaviour — Biggest Trial of Four-Day Workweek Finds Workers Are Happier — https://www.scientificamerican.com/article/biggest-trial-of-four-day-workweek-finds-workers-are-happier-and-feel-just/",
+   "url": "https://www.scientificamerican.com/article/biggest-trial-of-four-day-workweek-finds-workers-are-happier-and-feel-just/",
+   "locator": "141 companies, 2,896 workers, six countries; >90% retained; burnout down, satisfaction up",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xla0006:shorter-week#2": {
+   "citation": "Scientific American reporting Fan et al., Nature Human Behaviour — Biggest Trial of Four-Day Workweek Finds Workers Are Happier — https://www.scientificamerican.com/article/biggest-trial-of-four-day-workweek-finds-workers-are-happier-and-feel-just/",
+   "url": "https://www.scientificamerican.com/article/biggest-trial-of-four-day-workweek-finds-workers-are-happier-and-feel-just/",
+   "locator": "141 companies, 2,896 workers, six countries; >90% retained; burnout down, satisfaction up",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xla0006:shorter-week#3": {
+   "citation": "Scientific American reporting Fan et al., Nature Human Behaviour — Biggest Trial of Four-Day Workweek Finds Workers Are Happier — https://www.scientificamerican.com/article/biggest-trial-of-four-day-workweek-finds-workers-are-happier-and-feel-just/",
+   "url": "https://www.scientificamerican.com/article/biggest-trial-of-four-day-workweek-finds-workers-are-happier-and-feel-just/",
+   "locator": "141 companies, 2,896 workers, six countries; >90% retained; burnout down, satisfaction up",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xla0006:standard-long-week#1": {
+   "citation": "Scientific American reporting Fan et al., Nature Human Behaviour — Biggest Trial of Four-Day Workweek Finds Workers Are Happier — https://www.scientificamerican.com/article/biggest-trial-of-four-day-workweek-finds-workers-are-happier-and-feel-just/",
+   "url": "https://www.scientificamerican.com/article/biggest-trial-of-four-day-workweek-finds-workers-are-happier-and-feel-just/",
+   "locator": "141 companies, 2,896 workers, six countries; >90% retained; burnout down, satisfaction up",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xla0006:standard-long-week#2": {
+   "citation": "Scientific American reporting Fan et al., Nature Human Behaviour — Biggest Trial of Four-Day Workweek Finds Workers Are Happier — https://www.scientificamerican.com/article/biggest-trial-of-four-day-workweek-finds-workers-are-happier-and-feel-just/",
+   "url": "https://www.scientificamerican.com/article/biggest-trial-of-four-day-workweek-finds-workers-are-happier-and-feel-just/",
+   "locator": "141 companies, 2,896 workers, six countries; >90% retained; burnout down, satisfaction up",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xla0006:standard-long-week#3": {
+   "citation": "Scientific American reporting Fan et al., Nature Human Behaviour — Biggest Trial of Four-Day Workweek Finds Workers Are Happier — https://www.scientificamerican.com/article/biggest-trial-of-four-day-workweek-finds-workers-are-happier-and-feel-just/",
+   "url": "https://www.scientificamerican.com/article/biggest-trial-of-four-day-workweek-finds-workers-are-happier-and-feel-just/",
+   "locator": "141 companies, 2,896 workers, six countries; >90% retained; burnout down, satisfaction up",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xla0007:employer-flexibility#1": {
+   "citation": "AEI-Brookings working group authors — Keep Employers in Mind as We Advocate Paid Family and Medical Leave — https://www.aei.org/economics/keep-employers-in-mind-as-we-advocate-paid-family-and-medical-leave/",
+   "url": "https://www.aei.org/economics/keep-employers-in-mind-as-we-advocate-paid-family-and-medical-leave/",
+   "locator": "employer costs, disruption, small establishments, unintended consequences",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xla0007:employer-flexibility#2": {
+   "citation": "AEI-Brookings working group authors — Keep Employers in Mind as We Advocate Paid Family and Medical Leave — https://www.aei.org/economics/keep-employers-in-mind-as-we-advocate-paid-family-and-medical-leave/",
+   "url": "https://www.aei.org/economics/keep-employers-in-mind-as-we-advocate-paid-family-and-medical-leave/",
+   "locator": "employer costs, disruption, small establishments, unintended consequences",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xla0007:employer-flexibility#3": {
+   "citation": "AEI-Brookings working group authors — Keep Employers in Mind as We Advocate Paid Family and Medical Leave — https://www.aei.org/economics/keep-employers-in-mind-as-we-advocate-paid-family-and-medical-leave/",
+   "url": "https://www.aei.org/economics/keep-employers-in-mind-as-we-advocate-paid-family-and-medical-leave/",
+   "locator": "employer costs, disruption, small establishments, unintended consequences",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xla0007:predictable-fixed#1": {
+   "citation": "AFL-CIO — What Unions Do — https://aflcio.org/what-unions-do",
+   "url": "https://aflcio.org/what-unions-do",
+   "locator": "'The Union Difference': wages, benefits, safer workplace, voice on the job",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xla0007:predictable-fixed#2": {
+   "citation": "AFL-CIO — What Unions Do — https://aflcio.org/what-unions-do",
+   "url": "https://aflcio.org/what-unions-do",
+   "locator": "'The Union Difference': wages, benefits, safer workplace, voice on the job",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xla0007:predictable-fixed#3": {
+   "citation": "AFL-CIO — What Unions Do — https://aflcio.org/what-unions-do",
+   "url": "https://aflcio.org/what-unions-do",
+   "locator": "'The Union Difference': wages, benefits, safer workplace, voice on the job",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xla0007:worker-controlled#1": {
+   "citation": "Pew Research Center — How gig platform workers view their jobs (2021) — https://www.pewresearch.org/internet/2021/12/08/how-gig-platform-workers-view-their-jobs/",
+   "url": "https://www.pewresearch.org/internet/2021/12/08/how-gig-platform-workers-view-their-jobs/",
+   "locator": "'Money, controlling their own schedule top reasons': 56%/52%/49% major reasons; 58% essential or important",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xla0007:worker-controlled#2": {
+   "citation": "Pew Research Center — How gig platform workers view their jobs (2021) — https://www.pewresearch.org/internet/2021/12/08/how-gig-platform-workers-view-their-jobs/",
+   "url": "https://www.pewresearch.org/internet/2021/12/08/how-gig-platform-workers-view-their-jobs/",
+   "locator": "'Money, controlling their own schedule top reasons': 56%/52%/49% major reasons; 58% essential or important",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xla0007:worker-controlled#3": {
+   "citation": "Pew Research Center — How gig platform workers view their jobs (2021) — https://www.pewresearch.org/internet/2021/12/08/how-gig-platform-workers-view-their-jobs/",
+   "url": "https://www.pewresearch.org/internet/2021/12/08/how-gig-platform-workers-view-their-jobs/",
+   "locator": "'Money, controlling their own schedule top reasons': 56%/52%/49% major reasons; 58% essential or important",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xla0008:overtime-extraction#1": {
+   "citation": "AFL-CIO — What Unions Do — https://aflcio.org/what-unions-do",
+   "url": "https://aflcio.org/what-unions-do",
+   "locator": "'The Union Difference': wages, benefits, safer workplace, voice on the job",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xla0008:overtime-extraction#2": {
+   "citation": "AFL-CIO — What Unions Do — https://aflcio.org/what-unions-do",
+   "url": "https://aflcio.org/what-unions-do",
+   "locator": "'The Union Difference': wages, benefits, safer workplace, voice on the job",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xla0008:overtime-extraction#3": {
+   "citation": "AFL-CIO — What Unions Do — https://aflcio.org/what-unions-do",
+   "url": "https://aflcio.org/what-unions-do",
+   "locator": "'The Union Difference': wages, benefits, safer workplace, voice on the job",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xla0010:intensity-productivity#1": {
+   "citation": "Scientific American reporting Fan et al., Nature Human Behaviour — Biggest Trial of Four-Day Workweek Finds Workers Are Happier — https://www.scientificamerican.com/article/biggest-trial-of-four-day-workweek-finds-workers-are-happier-and-feel-just/",
+   "url": "https://www.scientificamerican.com/article/biggest-trial-of-four-day-workweek-finds-workers-are-happier-and-feel-just/",
+   "locator": "141 companies, 2,896 workers, six countries; >90% retained; burnout down, satisfaction up",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xla0010:intensity-productivity#2": {
+   "citation": "Scientific American reporting Fan et al., Nature Human Behaviour — Biggest Trial of Four-Day Workweek Finds Workers Are Happier — https://www.scientificamerican.com/article/biggest-trial-of-four-day-workweek-finds-workers-are-happier-and-feel-just/",
+   "url": "https://www.scientificamerican.com/article/biggest-trial-of-four-day-workweek-finds-workers-are-happier-and-feel-just/",
+   "locator": "141 companies, 2,896 workers, six countries; >90% retained; burnout down, satisfaction up",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xla0010:intensity-productivity#3": {
+   "citation": "Scientific American reporting Fan et al., Nature Human Behaviour — Biggest Trial of Four-Day Workweek Finds Workers Are Happier — https://www.scientificamerican.com/article/biggest-trial-of-four-day-workweek-finds-workers-are-happier-and-feel-just/",
+   "url": "https://www.scientificamerican.com/article/biggest-trial-of-four-day-workweek-finds-workers-are-happier-and-feel-just/",
+   "locator": "141 companies, 2,896 workers, six countries; >90% retained; burnout down, satisfaction up",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xla0012:living-wage-floor#1": {
+   "citation": "ThePolicyLens synthesis incl. CBO 2021 — Minimum Wage — https://thepolicylens.app/explainers/minimum-wage",
+   "url": "https://thepolicylens.app/explainers/minimum-wage",
+   "locator": "case for/against; CBO $15 by 2025: 17m higher earnings, 1.4m central job loss estimate",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xla0012:living-wage-floor#2": {
+   "citation": "ThePolicyLens synthesis incl. CBO 2021 — Minimum Wage — https://thepolicylens.app/explainers/minimum-wage",
+   "url": "https://thepolicylens.app/explainers/minimum-wage",
+   "locator": "case for/against; CBO $15 by 2025: 17m higher earnings, 1.4m central job loss estimate",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xla0012:living-wage-floor#3": {
+   "citation": "ThePolicyLens synthesis incl. CBO 2021 — Minimum Wage — https://thepolicylens.app/explainers/minimum-wage",
+   "url": "https://thepolicylens.app/explainers/minimum-wage",
+   "locator": "case for/against; CBO $15 by 2025: 17m higher earnings, 1.4m central job loss estimate",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xla0012:market-wage#1": {
+   "citation": "ThePolicyLens synthesis incl. CBO 2021 — Minimum Wage — https://thepolicylens.app/explainers/minimum-wage",
+   "url": "https://thepolicylens.app/explainers/minimum-wage",
+   "locator": "case for/against; CBO $15 by 2025: 17m higher earnings, 1.4m central job loss estimate",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xla0012:market-wage#2": {
+   "citation": "ThePolicyLens synthesis incl. CBO 2021 — Minimum Wage — https://thepolicylens.app/explainers/minimum-wage",
+   "url": "https://thepolicylens.app/explainers/minimum-wage",
+   "locator": "case for/against; CBO $15 by 2025: 17m higher earnings, 1.4m central job loss estimate",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xla0012:market-wage#3": {
+   "citation": "ThePolicyLens synthesis incl. CBO 2021 — Minimum Wage — https://thepolicylens.app/explainers/minimum-wage",
+   "url": "https://thepolicylens.app/explainers/minimum-wage",
+   "locator": "case for/against; CBO $15 by 2025: 17m higher earnings, 1.4m central job loss estimate",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xla0013:merit-and-scarcity#1": {
+   "citation": "James Sherk, Heritage Foundation — Right-to-Work is Right for America — https://www.heritage.org/node/3652/print-display",
+   "url": "https://www.heritage.org/node/3652/print-display",
+   "locator": "opening: dues or firing; political spending; seniority holds back better workers",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xla0013:merit-and-scarcity#2": {
+   "citation": "James Sherk, Heritage Foundation — Right-to-Work is Right for America — https://www.heritage.org/node/3652/print-display",
+   "url": "https://www.heritage.org/node/3652/print-display",
+   "locator": "opening: dues or firing; political spending; seniority holds back better workers",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xla0013:merit-and-scarcity#3": {
+   "citation": "James Sherk, Heritage Foundation — Right-to-Work is Right for America — https://www.heritage.org/node/3652/print-display",
+   "url": "https://www.heritage.org/node/3652/print-display",
+   "locator": "opening: dues or firing; political spending; seniority holds back better workers",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xla0013:need-and-equality#1": {
+   "citation": "Douglas Kruse, IZA World of Labor (2022) — Does employee ownership improve performance? — https://wol.iza.org/uploads/articles/613/pdfs/does-employee-ownership-improve-performance.pdf",
+   "url": "https://wol.iza.org/uploads/articles/613/pdfs/does-employee-ownership-improve-performance.pdf",
+   "locator": "Pros/Cons summary: performance, stability, free-rider, financial risk",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xla0013:need-and-equality#2": {
+   "citation": "Douglas Kruse, IZA World of Labor (2022) — Does employee ownership improve performance? — https://wol.iza.org/uploads/articles/613/pdfs/does-employee-ownership-improve-performance.pdf",
+   "url": "https://wol.iza.org/uploads/articles/613/pdfs/does-employee-ownership-improve-performance.pdf",
+   "locator": "Pros/Cons summary: performance, stability, free-rider, financial risk",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xla0013:need-and-equality#3": {
+   "citation": "Douglas Kruse, IZA World of Labor (2022) — Does employee ownership improve performance? — https://wol.iza.org/uploads/articles/613/pdfs/does-employee-ownership-improve-performance.pdf",
+   "url": "https://wol.iza.org/uploads/articles/613/pdfs/does-employee-ownership-improve-performance.pdf",
+   "locator": "Pros/Cons summary: performance, stability, free-rider, financial risk",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xla0013:seniority-and-loyalty#1": {
+   "citation": "James Sherk, Heritage Foundation — Right-to-Work is Right for America — https://www.heritage.org/node/3652/print-display",
+   "url": "https://www.heritage.org/node/3652/print-display",
+   "locator": "opening: dues or firing; political spending; seniority holds back better workers",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xla0013:seniority-and-loyalty#2": {
+   "citation": "James Sherk, Heritage Foundation — Right-to-Work is Right for America — https://www.heritage.org/node/3652/print-display",
+   "url": "https://www.heritage.org/node/3652/print-display",
+   "locator": "opening: dues or firing; political spending; seniority holds back better workers",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xla0013:seniority-and-loyalty#3": {
+   "citation": "James Sherk, Heritage Foundation — Right-to-Work is Right for America — https://www.heritage.org/node/3652/print-display",
+   "url": "https://www.heritage.org/node/3652/print-display",
+   "locator": "opening: dues or firing; political spending; seniority holds back better workers",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xla0014:at-will-flexibility#1": {
+   "citation": "James Sherk, Heritage Foundation — Right-to-Work is Right for America — https://www.heritage.org/node/3652/print-display",
+   "url": "https://www.heritage.org/node/3652/print-display",
+   "locator": "opening: dues or firing; political spending; seniority holds back better workers",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xla0014:at-will-flexibility#2": {
+   "citation": "James Sherk, Heritage Foundation — Right-to-Work is Right for America — https://www.heritage.org/node/3652/print-display",
+   "url": "https://www.heritage.org/node/3652/print-display",
+   "locator": "opening: dues or firing; political spending; seniority holds back better workers",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xla0014:at-will-flexibility#3": {
+   "citation": "James Sherk, Heritage Foundation — Right-to-Work is Right for America — https://www.heritage.org/node/3652/print-display",
+   "url": "https://www.heritage.org/node/3652/print-display",
+   "locator": "opening: dues or firing; political spending; seniority holds back better workers",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xla0014:security-for-all#1": {
+   "citation": "AFL-CIO — What Unions Do — https://aflcio.org/what-unions-do",
+   "url": "https://aflcio.org/what-unions-do",
+   "locator": "'The Union Difference': wages, benefits, safer workplace, voice on the job",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xla0014:security-for-all#2": {
+   "citation": "AFL-CIO — What Unions Do — https://aflcio.org/what-unions-do",
+   "url": "https://aflcio.org/what-unions-do",
+   "locator": "'The Union Difference': wages, benefits, safer workplace, voice on the job",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xla0014:security-for-all#3": {
+   "citation": "AFL-CIO — What Unions Do — https://aflcio.org/what-unions-do",
+   "url": "https://aflcio.org/what-unions-do",
+   "locator": "'The Union Difference': wages, benefits, safer workplace, voice on the job",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xla0015:employer-provided#1": {
+   "citation": "AFL-CIO — What Unions Do — https://aflcio.org/what-unions-do",
+   "url": "https://aflcio.org/what-unions-do",
+   "locator": "'The Union Difference': wages, benefits, safer workplace, voice on the job",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xla0015:employer-provided#2": {
+   "citation": "AFL-CIO — What Unions Do — https://aflcio.org/what-unions-do",
+   "url": "https://aflcio.org/what-unions-do",
+   "locator": "'The Union Difference': wages, benefits, safer workplace, voice on the job",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xla0015:employer-provided#3": {
+   "citation": "AFL-CIO — What Unions Do — https://aflcio.org/what-unions-do",
+   "url": "https://aflcio.org/what-unions-do",
+   "locator": "'The Union Difference': wages, benefits, safer workplace, voice on the job",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xla0015:universal-benefits#1": {
+   "citation": "Teddy Rook Book synthesis of pilots — Universal Basic Income: Both Sides — https://teddyrookbook.com/debate/topics/universal-basic-income/",
+   "url": "https://teddyrookbook.com/debate/topics/universal-basic-income/",
+   "locator": "Affirmative A1-A4; Stockton SEED and OpenResearch results",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xla0015:universal-benefits#2": {
+   "citation": "Teddy Rook Book synthesis of pilots — Universal Basic Income: Both Sides — https://teddyrookbook.com/debate/topics/universal-basic-income/",
+   "url": "https://teddyrookbook.com/debate/topics/universal-basic-income/",
+   "locator": "Affirmative A1-A4; Stockton SEED and OpenResearch results",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xla0015:universal-benefits#3": {
+   "citation": "Teddy Rook Book synthesis of pilots — Universal Basic Income: Both Sides — https://teddyrookbook.com/debate/topics/universal-basic-income/",
+   "url": "https://teddyrookbook.com/debate/topics/universal-basic-income/",
+   "locator": "Affirmative A1-A4; Stockton SEED and OpenResearch results",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xla0016:employer-discretion#1": {
+   "citation": "AEI-Brookings working group authors — Keep Employers in Mind as We Advocate Paid Family and Medical Leave — https://www.aei.org/economics/keep-employers-in-mind-as-we-advocate-paid-family-and-medical-leave/",
+   "url": "https://www.aei.org/economics/keep-employers-in-mind-as-we-advocate-paid-family-and-medical-leave/",
+   "locator": "employer costs, disruption, small establishments, unintended consequences",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xla0016:employer-discretion#2": {
+   "citation": "AEI-Brookings working group authors — Keep Employers in Mind as We Advocate Paid Family and Medical Leave — https://www.aei.org/economics/keep-employers-in-mind-as-we-advocate-paid-family-and-medical-leave/",
+   "url": "https://www.aei.org/economics/keep-employers-in-mind-as-we-advocate-paid-family-and-medical-leave/",
+   "locator": "employer costs, disruption, small establishments, unintended consequences",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xla0016:employer-discretion#3": {
+   "citation": "AEI-Brookings working group authors — Keep Employers in Mind as We Advocate Paid Family and Medical Leave — https://www.aei.org/economics/keep-employers-in-mind-as-we-advocate-paid-family-and-medical-leave/",
+   "url": "https://www.aei.org/economics/keep-employers-in-mind-as-we-advocate-paid-family-and-medical-leave/",
+   "locator": "employer costs, disruption, small establishments, unintended consequences",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xla0016:paid-leave-right#1": {
+   "citation": "UCLA Anderson Review — Providing Paid Parental Leave Typically Costs Employers Less Than Replacing Workers Who Quit — https://anderson-review.ucla.edu/providing-paid-parental-leave-typically-costs-employers-less-than-replacing-workers-who-quit/",
+   "url": "https://anderson-review.ucla.edu/providing-paid-parental-leave-typically-costs-employers-less-than-replacing-workers-who-quit/",
+   "locator": "AP-NORC June 2025 67% favor mandate; turnover savings cover cost",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xla0016:paid-leave-right#2": {
+   "citation": "UCLA Anderson Review — Providing Paid Parental Leave Typically Costs Employers Less Than Replacing Workers Who Quit — https://anderson-review.ucla.edu/providing-paid-parental-leave-typically-costs-employers-less-than-replacing-workers-who-quit/",
+   "url": "https://anderson-review.ucla.edu/providing-paid-parental-leave-typically-costs-employers-less-than-replacing-workers-who-quit/",
+   "locator": "AP-NORC June 2025 67% favor mandate; turnover savings cover cost",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xla0016:paid-leave-right#3": {
+   "citation": "UCLA Anderson Review — Providing Paid Parental Leave Typically Costs Employers Less Than Replacing Workers Who Quit — https://anderson-review.ucla.edu/providing-paid-parental-leave-typically-costs-employers-less-than-replacing-workers-who-quit/",
+   "url": "https://anderson-review.ucla.edu/providing-paid-parental-leave-typically-costs-employers-less-than-replacing-workers-who-quit/",
+   "locator": "AP-NORC June 2025 67% favor mandate; turnover savings cover cost",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xla0017:state-enforcement-first#1": {
+   "citation": "New York State Department of Labor — Unpaid/Withheld Wages and Wage Supplements — https://dol.ny.gov/node/7241",
+   "url": "https://dol.ny.gov/node/7241",
+   "locator": "collecting unpaid/withheld wages, illegal deductions, appropriating tips; wage theft as larceny; liens/warrants",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xla0017:state-enforcement-first#2": {
+   "citation": "New York State Department of Labor — Unpaid/Withheld Wages and Wage Supplements — https://dol.ny.gov/node/7241",
+   "url": "https://dol.ny.gov/node/7241",
+   "locator": "collecting unpaid/withheld wages, illegal deductions, appropriating tips; wage theft as larceny; liens/warrants",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xla0017:state-enforcement-first#3": {
+   "citation": "New York State Department of Labor — Unpaid/Withheld Wages and Wage Supplements — https://dol.ny.gov/node/7241",
+   "url": "https://dol.ny.gov/node/7241",
+   "locator": "collecting unpaid/withheld wages, illegal deductions, appropriating tips; wage theft as larceny; liens/warrants",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xla0017:withhold-until-paid#1": {
+   "citation": "New York State Department of Labor — Unpaid/Withheld Wages and Wage Supplements — https://dol.ny.gov/node/7241",
+   "url": "https://dol.ny.gov/node/7241",
+   "locator": "collecting unpaid/withheld wages, illegal deductions, appropriating tips; wage theft as larceny; liens/warrants",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xla0017:withhold-until-paid#2": {
+   "citation": "New York State Department of Labor — Unpaid/Withheld Wages and Wage Supplements — https://dol.ny.gov/node/7241",
+   "url": "https://dol.ny.gov/node/7241",
+   "locator": "collecting unpaid/withheld wages, illegal deductions, appropriating tips; wage theft as larceny; liens/warrants",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xla0017:withhold-until-paid#3": {
+   "citation": "New York State Department of Labor — Unpaid/Withheld Wages and Wage Supplements — https://dol.ny.gov/node/7241",
+   "url": "https://dol.ny.gov/node/7241",
+   "locator": "collecting unpaid/withheld wages, illegal deductions, appropriating tips; wage theft as larceny; liens/warrants",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xla0018:tips-belong-to-workers#1": {
+   "citation": "New York State Department of Labor — Unpaid/Withheld Wages and Wage Supplements — https://dol.ny.gov/node/7241",
+   "url": "https://dol.ny.gov/node/7241",
+   "locator": "collecting unpaid/withheld wages, illegal deductions, appropriating tips; wage theft as larceny; liens/warrants",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xla0018:tips-belong-to-workers#2": {
+   "citation": "New York State Department of Labor — Unpaid/Withheld Wages and Wage Supplements — https://dol.ny.gov/node/7241",
+   "url": "https://dol.ny.gov/node/7241",
+   "locator": "collecting unpaid/withheld wages, illegal deductions, appropriating tips; wage theft as larceny; liens/warrants",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xla0018:tips-belong-to-workers#3": {
+   "citation": "New York State Department of Labor — Unpaid/Withheld Wages and Wage Supplements — https://dol.ny.gov/node/7241",
+   "url": "https://dol.ny.gov/node/7241",
+   "locator": "collecting unpaid/withheld wages, illegal deductions, appropriating tips; wage theft as larceny; liens/warrants",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xla0019:last-resort-shared#1": {
+   "citation": "Douglas Kruse, IZA World of Labor (2022) — Does employee ownership improve performance? — https://wol.iza.org/uploads/articles/613/pdfs/does-employee-ownership-improve-performance.pdf",
+   "url": "https://wol.iza.org/uploads/articles/613/pdfs/does-employee-ownership-improve-performance.pdf",
+   "locator": "Pros/Cons summary: performance, stability, free-rider, financial risk",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xla0019:last-resort-shared#2": {
+   "citation": "Douglas Kruse, IZA World of Labor (2022) — Does employee ownership improve performance? — https://wol.iza.org/uploads/articles/613/pdfs/does-employee-ownership-improve-performance.pdf",
+   "url": "https://wol.iza.org/uploads/articles/613/pdfs/does-employee-ownership-improve-performance.pdf",
+   "locator": "Pros/Cons summary: performance, stability, free-rider, financial risk",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xla0019:last-resort-shared#3": {
+   "citation": "Douglas Kruse, IZA World of Labor (2022) — Does employee ownership improve performance? — https://wol.iza.org/uploads/articles/613/pdfs/does-employee-ownership-improve-performance.pdf",
+   "url": "https://wol.iza.org/uploads/articles/613/pdfs/does-employee-ownership-improve-performance.pdf",
+   "locator": "Pros/Cons summary: performance, stability, free-rider, financial risk",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xla0020:guaranteed-pension#1": {
+   "citation": "AFL-CIO — What Unions Do — https://aflcio.org/what-unions-do",
+   "url": "https://aflcio.org/what-unions-do",
+   "locator": "'The Union Difference': wages, benefits, safer workplace, voice on the job",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xla0020:guaranteed-pension#2": {
+   "citation": "AFL-CIO — What Unions Do — https://aflcio.org/what-unions-do",
+   "url": "https://aflcio.org/what-unions-do",
+   "locator": "'The Union Difference': wages, benefits, safer workplace, voice on the job",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xla0020:guaranteed-pension#3": {
+   "citation": "AFL-CIO — What Unions Do — https://aflcio.org/what-unions-do",
+   "url": "https://aflcio.org/what-unions-do",
+   "locator": "'The Union Difference': wages, benefits, safer workplace, voice on the job",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xla0021:collective-bargaining#1": {
+   "citation": "AFL-CIO — What Unions Do — https://aflcio.org/what-unions-do",
+   "url": "https://aflcio.org/what-unions-do",
+   "locator": "'The Union Difference': wages, benefits, safer workplace, voice on the job",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xla0021:collective-bargaining#2": {
+   "citation": "AFL-CIO — What Unions Do — https://aflcio.org/what-unions-do",
+   "url": "https://aflcio.org/what-unions-do",
+   "locator": "'The Union Difference': wages, benefits, safer workplace, voice on the job",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xla0021:collective-bargaining#3": {
+   "citation": "AFL-CIO — What Unions Do — https://aflcio.org/what-unions-do",
+   "url": "https://aflcio.org/what-unions-do",
+   "locator": "'The Union Difference': wages, benefits, safer workplace, voice on the job",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xla0021:individual-negotiation#1": {
+   "citation": "James Sherk, Heritage Foundation — Right-to-Work is Right for America — https://www.heritage.org/node/3652/print-display",
+   "url": "https://www.heritage.org/node/3652/print-display",
+   "locator": "opening: dues or firing; political spending; seniority holds back better workers",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xla0021:individual-negotiation#2": {
+   "citation": "James Sherk, Heritage Foundation — Right-to-Work is Right for America — https://www.heritage.org/node/3652/print-display",
+   "url": "https://www.heritage.org/node/3652/print-display",
+   "locator": "opening: dues or firing; political spending; seniority holds back better workers",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xla0021:individual-negotiation#3": {
+   "citation": "James Sherk, Heritage Foundation — Right-to-Work is Right for America — https://www.heritage.org/node/3652/print-display",
+   "url": "https://www.heritage.org/node/3652/print-display",
+   "locator": "opening: dues or firing; political spending; seniority holds back better workers",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xla0022:strike-as-harm#1": {
+   "citation": "Ipsos UK — Public opinion split towards day of multiple-union strike action (2023) — https://www.ipsos.com/en-uk/public-opinion-split-towards-day-of-multiple-union-strike-action-though-few-think-government-handling-negotations-well",
+   "url": "https://www.ipsos.com/en-uk/public-opinion-split-towards-day-of-multiple-union-strike-action-though-few-think-government-handling-negotations-well",
+   "locator": "54% strikes effective; 40% support vs 38% oppose joint action; disruption concern",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xla0022:strike-as-harm#2": {
+   "citation": "Ipsos UK — Public opinion split towards day of multiple-union strike action (2023) — https://www.ipsos.com/en-uk/public-opinion-split-towards-day-of-multiple-union-strike-action-though-few-think-government-handling-negotations-well",
+   "url": "https://www.ipsos.com/en-uk/public-opinion-split-towards-day-of-multiple-union-strike-action-though-few-think-government-handling-negotations-well",
+   "locator": "54% strikes effective; 40% support vs 38% oppose joint action; disruption concern",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xla0022:strike-as-harm#3": {
+   "citation": "Ipsos UK — Public opinion split towards day of multiple-union strike action (2023) — https://www.ipsos.com/en-uk/public-opinion-split-towards-day-of-multiple-union-strike-action-though-few-think-government-handling-negotations-well",
+   "url": "https://www.ipsos.com/en-uk/public-opinion-split-towards-day-of-multiple-union-strike-action-though-few-think-government-handling-negotations-well",
+   "locator": "54% strikes effective; 40% support vs 38% oppose joint action; disruption concern",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xla0022:strike-as-leverage#1": {
+   "citation": "Ipsos UK — Public opinion split towards day of multiple-union strike action (2023) — https://www.ipsos.com/en-uk/public-opinion-split-towards-day-of-multiple-union-strike-action-though-few-think-government-handling-negotations-well",
+   "url": "https://www.ipsos.com/en-uk/public-opinion-split-towards-day-of-multiple-union-strike-action-though-few-think-government-handling-negotations-well",
+   "locator": "54% strikes effective; 40% support vs 38% oppose joint action; disruption concern",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xla0022:strike-as-leverage#2": {
+   "citation": "Ipsos UK — Public opinion split towards day of multiple-union strike action (2023) — https://www.ipsos.com/en-uk/public-opinion-split-towards-day-of-multiple-union-strike-action-though-few-think-government-handling-negotations-well",
+   "url": "https://www.ipsos.com/en-uk/public-opinion-split-towards-day-of-multiple-union-strike-action-though-few-think-government-handling-negotations-well",
+   "locator": "54% strikes effective; 40% support vs 38% oppose joint action; disruption concern",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xla0022:strike-as-leverage#3": {
+   "citation": "Ipsos UK — Public opinion split towards day of multiple-union strike action (2023) — https://www.ipsos.com/en-uk/public-opinion-split-towards-day-of-multiple-union-strike-action-though-few-think-government-handling-negotations-well",
+   "url": "https://www.ipsos.com/en-uk/public-opinion-split-towards-day-of-multiple-union-strike-action-though-few-think-government-handling-negotations-well",
+   "locator": "54% strikes effective; 40% support vs 38% oppose joint action; disruption concern",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xla0023:investor-ownership#1": {
+   "citation": "Douglas Kruse, IZA World of Labor (2022) — Does employee ownership improve performance? — https://wol.iza.org/uploads/articles/613/pdfs/does-employee-ownership-improve-performance.pdf",
+   "url": "https://wol.iza.org/uploads/articles/613/pdfs/does-employee-ownership-improve-performance.pdf",
+   "locator": "Pros/Cons summary: performance, stability, free-rider, financial risk",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xla0023:investor-ownership#2": {
+   "citation": "Douglas Kruse, IZA World of Labor (2022) — Does employee ownership improve performance? — https://wol.iza.org/uploads/articles/613/pdfs/does-employee-ownership-improve-performance.pdf",
+   "url": "https://wol.iza.org/uploads/articles/613/pdfs/does-employee-ownership-improve-performance.pdf",
+   "locator": "Pros/Cons summary: performance, stability, free-rider, financial risk",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xla0023:investor-ownership#3": {
+   "citation": "Douglas Kruse, IZA World of Labor (2022) — Does employee ownership improve performance? — https://wol.iza.org/uploads/articles/613/pdfs/does-employee-ownership-improve-performance.pdf",
+   "url": "https://wol.iza.org/uploads/articles/613/pdfs/does-employee-ownership-improve-performance.pdf",
+   "locator": "Pros/Cons summary: performance, stability, free-rider, financial risk",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xla0023:worker-ownership#1": {
+   "citation": "Douglas Kruse, IZA World of Labor (2022) — Does employee ownership improve performance? — https://wol.iza.org/uploads/articles/613/pdfs/does-employee-ownership-improve-performance.pdf",
+   "url": "https://wol.iza.org/uploads/articles/613/pdfs/does-employee-ownership-improve-performance.pdf",
+   "locator": "Pros/Cons summary: performance, stability, free-rider, financial risk",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xla0023:worker-ownership#2": {
+   "citation": "Douglas Kruse, IZA World of Labor (2022) — Does employee ownership improve performance? — https://wol.iza.org/uploads/articles/613/pdfs/does-employee-ownership-improve-performance.pdf",
+   "url": "https://wol.iza.org/uploads/articles/613/pdfs/does-employee-ownership-improve-performance.pdf",
+   "locator": "Pros/Cons summary: performance, stability, free-rider, financial risk",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xla0023:worker-ownership#3": {
+   "citation": "Douglas Kruse, IZA World of Labor (2022) — Does employee ownership improve performance? — https://wol.iza.org/uploads/articles/613/pdfs/does-employee-ownership-improve-performance.pdf",
+   "url": "https://wol.iza.org/uploads/articles/613/pdfs/does-employee-ownership-improve-performance.pdf",
+   "locator": "Pros/Cons summary: performance, stability, free-rider, financial risk",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xla0024:democratic-workplace#1": {
+   "citation": "Roar Bjonnes, Prout Alliance (2026) — The Mondragon Cooperatives: How Democratic and How Local are They? — https://proutalliance.org/the-mondragon-cooperatives-how-democratic-and-how-local-are-they/",
+   "url": "https://proutalliance.org/the-mondragon-cooperatives-how-democratic-and-how-local-are-they/",
+   "locator": "Critiques and Limitations: hierarchy, democratic fatigue, non-member wage workers",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xla0024:democratic-workplace#2": {
+   "citation": "Roar Bjonnes, Prout Alliance (2026) — The Mondragon Cooperatives: How Democratic and How Local are They? — https://proutalliance.org/the-mondragon-cooperatives-how-democratic-and-how-local-are-they/",
+   "url": "https://proutalliance.org/the-mondragon-cooperatives-how-democratic-and-how-local-are-they/",
+   "locator": "Critiques and Limitations: hierarchy, democratic fatigue, non-member wage workers",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xla0024:democratic-workplace#3": {
+   "citation": "Roar Bjonnes, Prout Alliance (2026) — The Mondragon Cooperatives: How Democratic and How Local are They? — https://proutalliance.org/the-mondragon-cooperatives-how-democratic-and-how-local-are-they/",
+   "url": "https://proutalliance.org/the-mondragon-cooperatives-how-democratic-and-how-local-are-they/",
+   "locator": "Critiques and Limitations: hierarchy, democratic fatigue, non-member wage workers",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xla0024:managerial-prerogative#1": {
+   "citation": "Roar Bjonnes, Prout Alliance (2026) — The Mondragon Cooperatives: How Democratic and How Local are They? — https://proutalliance.org/the-mondragon-cooperatives-how-democratic-and-how-local-are-they/",
+   "url": "https://proutalliance.org/the-mondragon-cooperatives-how-democratic-and-how-local-are-they/",
+   "locator": "Critiques and Limitations: hierarchy, democratic fatigue, non-member wage workers",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xla0024:managerial-prerogative#2": {
+   "citation": "Roar Bjonnes, Prout Alliance (2026) — The Mondragon Cooperatives: How Democratic and How Local are They? — https://proutalliance.org/the-mondragon-cooperatives-how-democratic-and-how-local-are-they/",
+   "url": "https://proutalliance.org/the-mondragon-cooperatives-how-democratic-and-how-local-are-they/",
+   "locator": "Critiques and Limitations: hierarchy, democratic fatigue, non-member wage workers",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xla0024:managerial-prerogative#3": {
+   "citation": "Roar Bjonnes, Prout Alliance (2026) — The Mondragon Cooperatives: How Democratic and How Local are They? — https://proutalliance.org/the-mondragon-cooperatives-how-democratic-and-how-local-are-they/",
+   "url": "https://proutalliance.org/the-mondragon-cooperatives-how-democratic-and-how-local-are-they/",
+   "locator": "Critiques and Limitations: hierarchy, democratic fatigue, non-member wage workers",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xla0025:monitoring-for-safety#1": {
+   "citation": "Pew Research Center — Employee monitoring: Majority OK with workplace tracking (2016) — https://www.pewresearch.org/internet/2016/01/14/scenario-workplace-security-and-tracking/",
+   "url": "https://www.pewresearch.org/internet/2016/01/14/scenario-workplace-security-and-tracking/",
+   "locator": "54% vs 24% acceptable cameras after theft; open-ended security/property reasons",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xla0025:monitoring-for-safety#2": {
+   "citation": "Pew Research Center — Employee monitoring: Majority OK with workplace tracking (2016) — https://www.pewresearch.org/internet/2016/01/14/scenario-workplace-security-and-tracking/",
+   "url": "https://www.pewresearch.org/internet/2016/01/14/scenario-workplace-security-and-tracking/",
+   "locator": "54% vs 24% acceptable cameras after theft; open-ended security/property reasons",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xla0025:monitoring-for-safety#3": {
+   "citation": "Pew Research Center — Employee monitoring: Majority OK with workplace tracking (2016) — https://www.pewresearch.org/internet/2016/01/14/scenario-workplace-security-and-tracking/",
+   "url": "https://www.pewresearch.org/internet/2016/01/14/scenario-workplace-security-and-tracking/",
+   "locator": "54% vs 24% acceptable cameras after theft; open-ended security/property reasons",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xla0025:trust-no-monitoring#1": {
+   "citation": "Pew Research Center via WorkIntelHub summary — Employee Monitoring Statistics 2026 — https://workintelhub.com/blogs/employee-monitoring-statistics",
+   "url": "https://workintelhub.com/blogs/employee-monitoring-statistics",
+   "locator": "Pew April 2023 Wave 119: 61% oppose AI tracking movements, 51% computer recording",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xla0025:trust-no-monitoring#2": {
+   "citation": "Pew Research Center via WorkIntelHub summary — Employee Monitoring Statistics 2026 — https://workintelhub.com/blogs/employee-monitoring-statistics",
+   "url": "https://workintelhub.com/blogs/employee-monitoring-statistics",
+   "locator": "Pew April 2023 Wave 119: 61% oppose AI tracking movements, 51% computer recording",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xla0025:trust-no-monitoring#3": {
+   "citation": "Pew Research Center via WorkIntelHub summary — Employee Monitoring Statistics 2026 — https://workintelhub.com/blogs/employee-monitoring-statistics",
+   "url": "https://workintelhub.com/blogs/employee-monitoring-statistics",
+   "locator": "Pew April 2023 Wave 119: 61% oppose AI tracking movements, 51% computer recording",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xla0026:human-appeal-right#1": {
+   "citation": "Cornell ILR School — Just Cause for NYC Gig Workers Provides Human Review for Algorithmic Firings — https://www.ilr.cornell.edu/carow/carow-policy/just-cause-nyc-gig-workers-provides-human-review-algorithmic-firings",
+   "url": "https://www.ilr.cornell.edu/carow/carow-policy/just-cause-nyc-gig-workers-provides-human-review-algorithmic-firings",
+   "locator": "termination by algorithm with little human review; biased customer reviews encoded; just-cause appeal/arbitration",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xla0026:human-appeal-right#2": {
+   "citation": "Cornell ILR School — Just Cause for NYC Gig Workers Provides Human Review for Algorithmic Firings — https://www.ilr.cornell.edu/carow/carow-policy/just-cause-nyc-gig-workers-provides-human-review-algorithmic-firings",
+   "url": "https://www.ilr.cornell.edu/carow/carow-policy/just-cause-nyc-gig-workers-provides-human-review-algorithmic-firings",
+   "locator": "termination by algorithm with little human review; biased customer reviews encoded; just-cause appeal/arbitration",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xla0026:human-appeal-right#3": {
+   "citation": "Cornell ILR School — Just Cause for NYC Gig Workers Provides Human Review for Algorithmic Firings — https://www.ilr.cornell.edu/carow/carow-policy/just-cause-nyc-gig-workers-provides-human-review-algorithmic-firings",
+   "url": "https://www.ilr.cornell.edu/carow/carow-policy/just-cause-nyc-gig-workers-provides-human-review-algorithmic-firings",
+   "locator": "termination by algorithm with little human review; biased customer reviews encoded; just-cause appeal/arbitration",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xla0027:dependent-worker-status#1": {
+   "citation": "Workers' Rights Advocates (amicus brief, Vazquez v. Jan-Pro, 2020) — Application to Submit Amicus Curiae Brief — https://supreme.courts.ca.gov/sites/default/files/supremecourt/default/documents/9-s258191-ac-workers-rights-advocates-081920.pdf",
+   "url": "https://supreme.courts.ca.gov/sites/default/files/supremecourt/default/documents/9-s258191-ac-workers-rights-advocates-081920.pdf",
+   "locator": "janitors made 'franchisees' without own clients or setting own prices/terms; tiers of subcontractors",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xla0027:dependent-worker-status#2": {
+   "citation": "Workers' Rights Advocates (amicus brief, Vazquez v. Jan-Pro, 2020) — Application to Submit Amicus Curiae Brief — https://supreme.courts.ca.gov/sites/default/files/supremecourt/default/documents/9-s258191-ac-workers-rights-advocates-081920.pdf",
+   "url": "https://supreme.courts.ca.gov/sites/default/files/supremecourt/default/documents/9-s258191-ac-workers-rights-advocates-081920.pdf",
+   "locator": "janitors made 'franchisees' without own clients or setting own prices/terms; tiers of subcontractors",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xla0027:dependent-worker-status#3": {
+   "citation": "Workers' Rights Advocates (amicus brief, Vazquez v. Jan-Pro, 2020) — Application to Submit Amicus Curiae Brief — https://supreme.courts.ca.gov/sites/default/files/supremecourt/default/documents/9-s258191-ac-workers-rights-advocates-081920.pdf",
+   "url": "https://supreme.courts.ca.gov/sites/default/files/supremecourt/default/documents/9-s258191-ac-workers-rights-advocates-081920.pdf",
+   "locator": "janitors made 'franchisees' without own clients or setting own prices/terms; tiers of subcontractors",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xla0028:protected-voice#1": {
+   "citation": "AFL-CIO — What Unions Do — https://aflcio.org/what-unions-do",
+   "url": "https://aflcio.org/what-unions-do",
+   "locator": "'The Union Difference': wages, benefits, safer workplace, voice on the job",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xla0028:protected-voice#2": {
+   "citation": "AFL-CIO — What Unions Do — https://aflcio.org/what-unions-do",
+   "url": "https://aflcio.org/what-unions-do",
+   "locator": "'The Union Difference': wages, benefits, safer workplace, voice on the job",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xla0028:protected-voice#3": {
+   "citation": "AFL-CIO — What Unions Do — https://aflcio.org/what-unions-do",
+   "url": "https://aflcio.org/what-unions-do",
+   "locator": "'The Union Difference': wages, benefits, safer workplace, voice on the job",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xla0029:loyalty-and-seniority#1": {
+   "citation": "James Sherk, Heritage Foundation — Right-to-Work is Right for America — https://www.heritage.org/node/3652/print-display",
+   "url": "https://www.heritage.org/node/3652/print-display",
+   "locator": "opening: dues or firing; political spending; seniority holds back better workers",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xla0029:loyalty-and-seniority#2": {
+   "citation": "James Sherk, Heritage Foundation — Right-to-Work is Right for America — https://www.heritage.org/node/3652/print-display",
+   "url": "https://www.heritage.org/node/3652/print-display",
+   "locator": "opening: dues or firing; political spending; seniority holds back better workers",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xla0029:loyalty-and-seniority#3": {
+   "citation": "James Sherk, Heritage Foundation — Right-to-Work is Right for America — https://www.heritage.org/node/3652/print-display",
+   "url": "https://www.heritage.org/node/3652/print-display",
+   "locator": "opening: dues or firing; political spending; seniority holds back better workers",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xla0029:open-merit-competition#1": {
+   "citation": "James Sherk, Heritage Foundation — Right-to-Work is Right for America — https://www.heritage.org/node/3652/print-display",
+   "url": "https://www.heritage.org/node/3652/print-display",
+   "locator": "opening: dues or firing; political spending; seniority holds back better workers",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xla0029:open-merit-competition#2": {
+   "citation": "James Sherk, Heritage Foundation — Right-to-Work is Right for America — https://www.heritage.org/node/3652/print-display",
+   "url": "https://www.heritage.org/node/3652/print-display",
+   "locator": "opening: dues or firing; political spending; seniority holds back better workers",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xla0029:open-merit-competition#3": {
+   "citation": "James Sherk, Heritage Foundation — Right-to-Work is Right for America — https://www.heritage.org/node/3652/print-display",
+   "url": "https://www.heritage.org/node/3652/print-display",
+   "locator": "opening: dues or firing; political spending; seniority holds back better workers",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xla0029:repair-exclusion#1": {
+   "citation": "No Worker Left Behind synthesis of BLS/JAN — Disability Inclusion at Work — https://www.noworkerleftbehind.org/disability-inclusion-at-work-2026/",
+   "url": "https://www.noworkerleftbehind.org/disability-inclusion-at-work-2026/",
+   "locator": "2024 US participation 38.2% vs 76.7%; JAN median accommodation ~$300, >half $0; disclosure paradox",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xla0029:repair-exclusion#2": {
+   "citation": "No Worker Left Behind synthesis of BLS/JAN — Disability Inclusion at Work — https://www.noworkerleftbehind.org/disability-inclusion-at-work-2026/",
+   "url": "https://www.noworkerleftbehind.org/disability-inclusion-at-work-2026/",
+   "locator": "2024 US participation 38.2% vs 76.7%; JAN median accommodation ~$300, >half $0; disclosure paradox",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xla0029:repair-exclusion#3": {
+   "citation": "No Worker Left Behind synthesis of BLS/JAN — Disability Inclusion at Work — https://www.noworkerleftbehind.org/disability-inclusion-at-work-2026/",
+   "url": "https://www.noworkerleftbehind.org/disability-inclusion-at-work-2026/",
+   "locator": "2024 US participation 38.2% vs 76.7%; JAN median accommodation ~$300, >half $0; disclosure paradox",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xla0030:safety-before-output#1": {
+   "citation": "AFL-CIO — What Unions Do — https://aflcio.org/what-unions-do",
+   "url": "https://aflcio.org/what-unions-do",
+   "locator": "'The Union Difference': wages, benefits, safer workplace, voice on the job",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xla0030:safety-before-output#2": {
+   "citation": "AFL-CIO — What Unions Do — https://aflcio.org/what-unions-do",
+   "url": "https://aflcio.org/what-unions-do",
+   "locator": "'The Union Difference': wages, benefits, safer workplace, voice on the job",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xla0030:safety-before-output#3": {
+   "citation": "AFL-CIO — What Unions Do — https://aflcio.org/what-unions-do",
+   "url": "https://aflcio.org/what-unions-do",
+   "locator": "'The Union Difference': wages, benefits, safer workplace, voice on the job",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xla0031:care-is-work#1": {
+   "citation": "International Labour Organization — Care work and care jobs for the future of decent work (2018) — https://www.ilo.org/wcmsp5/groups/public/---dgreports/---dcomm/---publ/documents/publication/wcms_633166.pdf",
+   "url": "https://www.ilo.org/wcmsp5/groups/public/---dgreports/---dcomm/---publ/documents/publication/wcms_633166.pdf",
+   "locator": "executive summary: 76.2% of unpaid care by women, 4h25 vs 1h23 daily",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xla0031:care-is-work#2": {
+   "citation": "International Labour Organization — Care work and care jobs for the future of decent work (2018) — https://www.ilo.org/wcmsp5/groups/public/---dgreports/---dcomm/---publ/documents/publication/wcms_633166.pdf",
+   "url": "https://www.ilo.org/wcmsp5/groups/public/---dgreports/---dcomm/---publ/documents/publication/wcms_633166.pdf",
+   "locator": "executive summary: 76.2% of unpaid care by women, 4h25 vs 1h23 daily",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xla0031:care-is-work#3": {
+   "citation": "International Labour Organization — Care work and care jobs for the future of decent work (2018) — https://www.ilo.org/wcmsp5/groups/public/---dgreports/---dcomm/---publ/documents/publication/wcms_633166.pdf",
+   "url": "https://www.ilo.org/wcmsp5/groups/public/---dgreports/---dcomm/---publ/documents/publication/wcms_633166.pdf",
+   "locator": "executive summary: 76.2% of unpaid care by women, 4h25 vs 1h23 daily",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xla0031:public-care-services#1": {
+   "citation": "International Labour Organization — Care work and care jobs for the future of decent work (2018) — https://www.ilo.org/wcmsp5/groups/public/---dgreports/---dcomm/---publ/documents/publication/wcms_633166.pdf",
+   "url": "https://www.ilo.org/wcmsp5/groups/public/---dgreports/---dcomm/---publ/documents/publication/wcms_633166.pdf",
+   "locator": "executive summary: 76.2% of unpaid care by women, 4h25 vs 1h23 daily",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xla0031:public-care-services#2": {
+   "citation": "International Labour Organization — Care work and care jobs for the future of decent work (2018) — https://www.ilo.org/wcmsp5/groups/public/---dgreports/---dcomm/---publ/documents/publication/wcms_633166.pdf",
+   "url": "https://www.ilo.org/wcmsp5/groups/public/---dgreports/---dcomm/---publ/documents/publication/wcms_633166.pdf",
+   "locator": "executive summary: 76.2% of unpaid care by women, 4h25 vs 1h23 daily",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xla0031:public-care-services#3": {
+   "citation": "International Labour Organization — Care work and care jobs for the future of decent work (2018) — https://www.ilo.org/wcmsp5/groups/public/---dgreports/---dcomm/---publ/documents/publication/wcms_633166.pdf",
+   "url": "https://www.ilo.org/wcmsp5/groups/public/---dgreports/---dcomm/---publ/documents/publication/wcms_633166.pdf",
+   "locator": "executive summary: 76.2% of unpaid care by women, 4h25 vs 1h23 daily",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xla0033:full-labor-rights#1": {
+   "citation": "Guy Ryder, ILO — Who cares for the carers? (2016) — https://www.ilo.org/resource/article/who-cares-carers",
+   "url": "https://www.ilo.org/resource/article/who-cares-carers",
+   "locator": "domestic workers earn <half average wages; 90% no social protection; Convention 189",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xla0033:full-labor-rights#2": {
+   "citation": "Guy Ryder, ILO — Who cares for the carers? (2016) — https://www.ilo.org/resource/article/who-cares-carers",
+   "url": "https://www.ilo.org/resource/article/who-cares-carers",
+   "locator": "domestic workers earn <half average wages; 90% no social protection; Convention 189",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xla0033:full-labor-rights#3": {
+   "citation": "Guy Ryder, ILO — Who cares for the carers? (2016) — https://www.ilo.org/resource/article/who-cares-carers",
+   "url": "https://www.ilo.org/resource/article/who-cares-carers",
+   "locator": "domestic workers earn <half average wages; 90% no social protection; Convention 189",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xla0034:carer-terms-floor#1": {
+   "citation": "Guy Ryder, ILO — Who cares for the carers? (2016) — https://www.ilo.org/resource/article/who-cares-carers",
+   "url": "https://www.ilo.org/resource/article/who-cares-carers",
+   "locator": "domestic workers earn <half average wages; 90% no social protection; Convention 189",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xla0034:carer-terms-floor#2": {
+   "citation": "Guy Ryder, ILO — Who cares for the carers? (2016) — https://www.ilo.org/resource/article/who-cares-carers",
+   "url": "https://www.ilo.org/resource/article/who-cares-carers",
+   "locator": "domestic workers earn <half average wages; 90% no social protection; Convention 189",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xla0034:carer-terms-floor#3": {
+   "citation": "Guy Ryder, ILO — Who cares for the carers? (2016) — https://www.ilo.org/resource/article/who-cares-carers",
+   "url": "https://www.ilo.org/resource/article/who-cares-carers",
+   "locator": "domestic workers earn <half average wages; 90% no social protection; Convention 189",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xla0034:recipient-directs#1": {
+   "citation": "Australian Government (Aged Care Act 1997, Schedule 2) — Charter of care recipients' rights and responsibilities — home care — https://consultations.health.gov.au/aged-care-policy-and-regulation/the-australian-charter-of-aged-care-rights/supporting_documents/Charter of care recipients rights and responsibilities  home care.pdf",
+   "url": "https://consultations.health.gov.au/aged-care-policy-and-regulation/the-australian-charter-of-aged-care-rights/supporting_documents/Charter of care recipients rights and responsibilities  home care.pdf",
+   "locator": "consumer-directed care: recipient sets goals, control, choice/flexibility, individualised budget",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xla0034:recipient-directs#2": {
+   "citation": "Australian Government (Aged Care Act 1997, Schedule 2) — Charter of care recipients' rights and responsibilities — home care — https://consultations.health.gov.au/aged-care-policy-and-regulation/the-australian-charter-of-aged-care-rights/supporting_documents/Charter of care recipients rights and responsibilities  home care.pdf",
+   "url": "https://consultations.health.gov.au/aged-care-policy-and-regulation/the-australian-charter-of-aged-care-rights/supporting_documents/Charter of care recipients rights and responsibilities  home care.pdf",
+   "locator": "consumer-directed care: recipient sets goals, control, choice/flexibility, individualised budget",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xla0034:recipient-directs#3": {
+   "citation": "Australian Government (Aged Care Act 1997, Schedule 2) — Charter of care recipients' rights and responsibilities — home care — https://consultations.health.gov.au/aged-care-policy-and-regulation/the-australian-charter-of-aged-care-rights/supporting_documents/Charter of care recipients rights and responsibilities  home care.pdf",
+   "url": "https://consultations.health.gov.au/aged-care-policy-and-regulation/the-australian-charter-of-aged-care-rights/supporting_documents/Charter of care recipients rights and responsibilities  home care.pdf",
+   "locator": "consumer-directed care: recipient sets goals, control, choice/flexibility, individualised budget",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xla0035:employee-protection#1": {
+   "citation": "Pew Research Center — Americans' views toward gig jobs and workers (2016) — https://www.pewresearch.org/internet/2016/11/17/public-attitudes-towards-online-gig-work/",
+   "url": "https://www.pewresearch.org/internet/2016/11/17/public-attitudes-towards-online-gig-work/",
+   "locator": "68% good for flexible schedules; 16% careers; 23% companies take advantage",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xla0035:employee-protection#2": {
+   "citation": "Pew Research Center — Americans' views toward gig jobs and workers (2016) — https://www.pewresearch.org/internet/2016/11/17/public-attitudes-towards-online-gig-work/",
+   "url": "https://www.pewresearch.org/internet/2016/11/17/public-attitudes-towards-online-gig-work/",
+   "locator": "68% good for flexible schedules; 16% careers; 23% companies take advantage",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xla0035:employee-protection#3": {
+   "citation": "Pew Research Center — Americans' views toward gig jobs and workers (2016) — https://www.pewresearch.org/internet/2016/11/17/public-attitudes-towards-online-gig-work/",
+   "url": "https://www.pewresearch.org/internet/2016/11/17/public-attitudes-towards-online-gig-work/",
+   "locator": "68% good for flexible schedules; 16% careers; 23% companies take advantage",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xla0035:independent-platform#1": {
+   "citation": "Pew Research Center — How gig platform workers view their jobs (2021) — https://www.pewresearch.org/internet/2021/12/08/how-gig-platform-workers-view-their-jobs/",
+   "url": "https://www.pewresearch.org/internet/2021/12/08/how-gig-platform-workers-view-their-jobs/",
+   "locator": "'Money, controlling their own schedule top reasons': 56%/52%/49% major reasons; 58% essential or important",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xla0035:independent-platform#2": {
+   "citation": "Pew Research Center — How gig platform workers view their jobs (2021) — https://www.pewresearch.org/internet/2021/12/08/how-gig-platform-workers-view-their-jobs/",
+   "url": "https://www.pewresearch.org/internet/2021/12/08/how-gig-platform-workers-view-their-jobs/",
+   "locator": "'Money, controlling their own schedule top reasons': 56%/52%/49% major reasons; 58% essential or important",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xla0035:independent-platform#3": {
+   "citation": "Pew Research Center — How gig platform workers view their jobs (2021) — https://www.pewresearch.org/internet/2021/12/08/how-gig-platform-workers-view-their-jobs/",
+   "url": "https://www.pewresearch.org/internet/2021/12/08/how-gig-platform-workers-view-their-jobs/",
+   "locator": "'Money, controlling their own schedule top reasons': 56%/52%/49% major reasons; 58% essential or important",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xla0036:formalize-and-protect#1": {
+   "citation": "International Labour Organization — More than 60 per cent of the world's employed population are in the informal economy (2018) — https://www.ilo.org/resource/news/more-60-cent-world%E2%80%99s-employed-population-are-informal-economy",
+   "url": "https://www.ilo.org/resource/news/more-60-cent-world%E2%80%99s-employed-population-are-informal-economy",
+   "locator": "2 billion, >61% informal; lack of social protection, rights, decent conditions",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xla0036:formalize-and-protect#2": {
+   "citation": "International Labour Organization — More than 60 per cent of the world's employed population are in the informal economy (2018) — https://www.ilo.org/resource/news/more-60-cent-world%E2%80%99s-employed-population-are-informal-economy",
+   "url": "https://www.ilo.org/resource/news/more-60-cent-world%E2%80%99s-employed-population-are-informal-economy",
+   "locator": "2 billion, >61% informal; lack of social protection, rights, decent conditions",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xla0036:formalize-and-protect#3": {
+   "citation": "International Labour Organization — More than 60 per cent of the world's employed population are in the informal economy (2018) — https://www.ilo.org/resource/news/more-60-cent-world%E2%80%99s-employed-population-are-informal-economy",
+   "url": "https://www.ilo.org/resource/news/more-60-cent-world%E2%80%99s-employed-population-are-informal-economy",
+   "locator": "2 billion, >61% informal; lack of social protection, rights, decent conditions",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xla0036:informal-freedom#1": {
+   "citation": "International Labour Organization — More than 60 per cent of the world's employed population are in the informal economy (2018) — https://www.ilo.org/resource/news/more-60-cent-world%E2%80%99s-employed-population-are-informal-economy",
+   "url": "https://www.ilo.org/resource/news/more-60-cent-world%E2%80%99s-employed-population-are-informal-economy",
+   "locator": "2 billion, >61% informal; lack of social protection, rights, decent conditions",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xla0036:informal-freedom#2": {
+   "citation": "International Labour Organization — More than 60 per cent of the world's employed population are in the informal economy (2018) — https://www.ilo.org/resource/news/more-60-cent-world%E2%80%99s-employed-population-are-informal-economy",
+   "url": "https://www.ilo.org/resource/news/more-60-cent-world%E2%80%99s-employed-population-are-informal-economy",
+   "locator": "2 billion, >61% informal; lack of social protection, rights, decent conditions",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xla0036:informal-freedom#3": {
+   "citation": "International Labour Organization — More than 60 per cent of the world's employed population are in the informal economy (2018) — https://www.ilo.org/resource/news/more-60-cent-world%E2%80%99s-employed-population-are-informal-economy",
+   "url": "https://www.ilo.org/resource/news/more-60-cent-world%E2%80%99s-employed-population-are-informal-economy",
+   "locator": "2 billion, >61% informal; lack of social protection, rights, decent conditions",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xla0037:access-by-design#1": {
+   "citation": "No Worker Left Behind synthesis of BLS/JAN — Disability Inclusion at Work — https://www.noworkerleftbehind.org/disability-inclusion-at-work-2026/",
+   "url": "https://www.noworkerleftbehind.org/disability-inclusion-at-work-2026/",
+   "locator": "2024 US participation 38.2% vs 76.7%; JAN median accommodation ~$300, >half $0; disclosure paradox",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xla0037:access-by-design#2": {
+   "citation": "No Worker Left Behind synthesis of BLS/JAN — Disability Inclusion at Work — https://www.noworkerleftbehind.org/disability-inclusion-at-work-2026/",
+   "url": "https://www.noworkerleftbehind.org/disability-inclusion-at-work-2026/",
+   "locator": "2024 US participation 38.2% vs 76.7%; JAN median accommodation ~$300, >half $0; disclosure paradox",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xla0037:access-by-design#3": {
+   "citation": "No Worker Left Behind synthesis of BLS/JAN — Disability Inclusion at Work — https://www.noworkerleftbehind.org/disability-inclusion-at-work-2026/",
+   "url": "https://www.noworkerleftbehind.org/disability-inclusion-at-work-2026/",
+   "locator": "2024 US participation 38.2% vs 76.7%; JAN median accommodation ~$300, >half $0; disclosure paradox",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xla0037:income-without-work-test#1": {
+   "citation": "No Worker Left Behind synthesis of BLS/JAN — Disability Inclusion at Work — https://www.noworkerleftbehind.org/disability-inclusion-at-work-2026/",
+   "url": "https://www.noworkerleftbehind.org/disability-inclusion-at-work-2026/",
+   "locator": "2024 US participation 38.2% vs 76.7%; JAN median accommodation ~$300, >half $0; disclosure paradox",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xla0037:income-without-work-test#2": {
+   "citation": "No Worker Left Behind synthesis of BLS/JAN — Disability Inclusion at Work — https://www.noworkerleftbehind.org/disability-inclusion-at-work-2026/",
+   "url": "https://www.noworkerleftbehind.org/disability-inclusion-at-work-2026/",
+   "locator": "2024 US participation 38.2% vs 76.7%; JAN median accommodation ~$300, >half $0; disclosure paradox",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xla0037:income-without-work-test#3": {
+   "citation": "No Worker Left Behind synthesis of BLS/JAN — Disability Inclusion at Work — https://www.noworkerleftbehind.org/disability-inclusion-at-work-2026/",
+   "url": "https://www.noworkerleftbehind.org/disability-inclusion-at-work-2026/",
+   "locator": "2024 US participation 38.2% vs 76.7%; JAN median accommodation ~$300, >half $0; disclosure paradox",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xla0037:same-standard-for-all#1": {
+   "citation": "No Worker Left Behind synthesis of BLS/JAN — Disability Inclusion at Work — https://www.noworkerleftbehind.org/disability-inclusion-at-work-2026/",
+   "url": "https://www.noworkerleftbehind.org/disability-inclusion-at-work-2026/",
+   "locator": "2024 US participation 38.2% vs 76.7%; JAN median accommodation ~$300, >half $0; disclosure paradox",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xla0037:same-standard-for-all#2": {
+   "citation": "No Worker Left Behind synthesis of BLS/JAN — Disability Inclusion at Work — https://www.noworkerleftbehind.org/disability-inclusion-at-work-2026/",
+   "url": "https://www.noworkerleftbehind.org/disability-inclusion-at-work-2026/",
+   "locator": "2024 US participation 38.2% vs 76.7%; JAN median accommodation ~$300, >half $0; disclosure paradox",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xla0037:same-standard-for-all#3": {
+   "citation": "No Worker Left Behind synthesis of BLS/JAN — Disability Inclusion at Work — https://www.noworkerleftbehind.org/disability-inclusion-at-work-2026/",
+   "url": "https://www.noworkerleftbehind.org/disability-inclusion-at-work-2026/",
+   "locator": "2024 US participation 38.2% vs 76.7%; JAN median accommodation ~$300, >half $0; disclosure paradox",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xla0038:caregiving-accommodated#1": {
+   "citation": "UCLA Anderson Review — Providing Paid Parental Leave Typically Costs Employers Less Than Replacing Workers Who Quit — https://anderson-review.ucla.edu/providing-paid-parental-leave-typically-costs-employers-less-than-replacing-workers-who-quit/",
+   "url": "https://anderson-review.ucla.edu/providing-paid-parental-leave-typically-costs-employers-less-than-replacing-workers-who-quit/",
+   "locator": "AP-NORC June 2025 67% favor mandate; turnover savings cover cost",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xla0038:caregiving-accommodated#2": {
+   "citation": "UCLA Anderson Review — Providing Paid Parental Leave Typically Costs Employers Less Than Replacing Workers Who Quit — https://anderson-review.ucla.edu/providing-paid-parental-leave-typically-costs-employers-less-than-replacing-workers-who-quit/",
+   "url": "https://anderson-review.ucla.edu/providing-paid-parental-leave-typically-costs-employers-less-than-replacing-workers-who-quit/",
+   "locator": "AP-NORC June 2025 67% favor mandate; turnover savings cover cost",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xla0038:caregiving-accommodated#3": {
+   "citation": "UCLA Anderson Review — Providing Paid Parental Leave Typically Costs Employers Less Than Replacing Workers Who Quit — https://anderson-review.ucla.edu/providing-paid-parental-leave-typically-costs-employers-less-than-replacing-workers-who-quit/",
+   "url": "https://anderson-review.ucla.edu/providing-paid-parental-leave-typically-costs-employers-less-than-replacing-workers-who-quit/",
+   "locator": "AP-NORC June 2025 67% favor mandate; turnover savings cover cost",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xla0038:same-expectations#1": {
+   "citation": "AEI-Brookings working group authors — Keep Employers in Mind as We Advocate Paid Family and Medical Leave — https://www.aei.org/economics/keep-employers-in-mind-as-we-advocate-paid-family-and-medical-leave/",
+   "url": "https://www.aei.org/economics/keep-employers-in-mind-as-we-advocate-paid-family-and-medical-leave/",
+   "locator": "employer costs, disruption, small establishments, unintended consequences",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xla0038:same-expectations#2": {
+   "citation": "AEI-Brookings working group authors — Keep Employers in Mind as We Advocate Paid Family and Medical Leave — https://www.aei.org/economics/keep-employers-in-mind-as-we-advocate-paid-family-and-medical-leave/",
+   "url": "https://www.aei.org/economics/keep-employers-in-mind-as-we-advocate-paid-family-and-medical-leave/",
+   "locator": "employer costs, disruption, small establishments, unintended consequences",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xla0038:same-expectations#3": {
+   "citation": "AEI-Brookings working group authors — Keep Employers in Mind as We Advocate Paid Family and Medical Leave — https://www.aei.org/economics/keep-employers-in-mind-as-we-advocate-paid-family-and-medical-leave/",
+   "url": "https://www.aei.org/economics/keep-employers-in-mind-as-we-advocate-paid-family-and-medical-leave/",
+   "locator": "employer costs, disruption, small establishments, unintended consequences",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xla0039:gift-labor#1": {
+   "citation": "Miya Tokumitsu — Stop Saying 'Do What You Love' (2014) — https://www.filmsforaction.org/articles/stop-saying-do-what-you-love-love-what-you-do-it-devalues-actual-work/",
+   "url": "https://www.filmsforaction.org/articles/stop-saying-do-what-you-love-love-what-you-do-it-devalues-actual-work/",
+   "locator": "DWYL devalues work, disguises elitism, divides lovable/unlovable labor",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xla0039:gift-labor#2": {
+   "citation": "Miya Tokumitsu — Stop Saying 'Do What You Love' (2014) — https://www.filmsforaction.org/articles/stop-saying-do-what-you-love-love-what-you-do-it-devalues-actual-work/",
+   "url": "https://www.filmsforaction.org/articles/stop-saying-do-what-you-love-love-what-you-do-it-devalues-actual-work/",
+   "locator": "DWYL devalues work, disguises elitism, divides lovable/unlovable labor",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xla0039:gift-labor#3": {
+   "citation": "Miya Tokumitsu — Stop Saying 'Do What You Love' (2014) — https://www.filmsforaction.org/articles/stop-saying-do-what-you-love-love-what-you-do-it-devalues-actual-work/",
+   "url": "https://www.filmsforaction.org/articles/stop-saying-do-what-you-love-love-what-you-do-it-devalues-actual-work/",
+   "locator": "DWYL devalues work, disguises elitism, divides lovable/unlovable labor",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xla0039:paid-or-not-at-all#1": {
+   "citation": "Miya Tokumitsu — Stop Saying 'Do What You Love' (2014) — https://www.filmsforaction.org/articles/stop-saying-do-what-you-love-love-what-you-do-it-devalues-actual-work/",
+   "url": "https://www.filmsforaction.org/articles/stop-saying-do-what-you-love-love-what-you-do-it-devalues-actual-work/",
+   "locator": "DWYL devalues work, disguises elitism, divides lovable/unlovable labor",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xla0039:paid-or-not-at-all#2": {
+   "citation": "Miya Tokumitsu — Stop Saying 'Do What You Love' (2014) — https://www.filmsforaction.org/articles/stop-saying-do-what-you-love-love-what-you-do-it-devalues-actual-work/",
+   "url": "https://www.filmsforaction.org/articles/stop-saying-do-what-you-love-love-what-you-do-it-devalues-actual-work/",
+   "locator": "DWYL devalues work, disguises elitism, divides lovable/unlovable labor",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xla0039:paid-or-not-at-all#3": {
+   "citation": "Miya Tokumitsu — Stop Saying 'Do What You Love' (2014) — https://www.filmsforaction.org/articles/stop-saying-do-what-you-love-love-what-you-do-it-devalues-actual-work/",
+   "url": "https://www.filmsforaction.org/articles/stop-saying-do-what-you-love-love-what-you-do-it-devalues-actual-work/",
+   "locator": "DWYL devalues work, disguises elitism, divides lovable/unlovable labor",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xla0040:augment-only#1": {
+   "citation": "OECD — The employment impact of AI — https://www.oecd.org/en/publications/the-employment-impact-of-ai_2d7de510-en/full-report.html",
+   "url": "https://www.oecd.org/en/publications/the-employment-impact-of-ai_2d7de510-en/full-report.html",
+   "locator": "key findings: 11% AI adopters cut headcount, 39% increased; 16% workers very worried",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xla0040:augment-only#2": {
+   "citation": "OECD — The employment impact of AI — https://www.oecd.org/en/publications/the-employment-impact-of-ai_2d7de510-en/full-report.html",
+   "url": "https://www.oecd.org/en/publications/the-employment-impact-of-ai_2d7de510-en/full-report.html",
+   "locator": "key findings: 11% AI adopters cut headcount, 39% increased; 16% workers very worried",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xla0040:augment-only#3": {
+   "citation": "OECD — The employment impact of AI — https://www.oecd.org/en/publications/the-employment-impact-of-ai_2d7de510-en/full-report.html",
+   "url": "https://www.oecd.org/en/publications/the-employment-impact-of-ai_2d7de510-en/full-report.html",
+   "locator": "key findings: 11% AI adopters cut headcount, 39% increased; 16% workers very worried",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xla0040:automate-share-gains#1": {
+   "citation": "Bertrand Russell — In Praise of Idleness (1932) — https://humanum.arts.cuhk.edu.hk/humftp/E-text/Russell/praise.htm",
+   "url": "https://humanum.arts.cuhk.edu.hk/humftp/E-text/Russell/praise.htm",
+   "locator": "opening paragraphs: too much work, harm of belief work is virtuous",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xla0040:automate-share-gains#2": {
+   "citation": "Bertrand Russell — In Praise of Idleness (1932) — https://humanum.arts.cuhk.edu.hk/humftp/E-text/Russell/praise.htm",
+   "url": "https://humanum.arts.cuhk.edu.hk/humftp/E-text/Russell/praise.htm",
+   "locator": "opening paragraphs: too much work, harm of belief work is virtuous",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xla0040:automate-share-gains#3": {
+   "citation": "Bertrand Russell — In Praise of Idleness (1932) — https://humanum.arts.cuhk.edu.hk/humftp/E-text/Russell/praise.htm",
+   "url": "https://humanum.arts.cuhk.edu.hk/humftp/E-text/Russell/praise.htm",
+   "locator": "opening paragraphs: too much work, harm of belief work is virtuous",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xla0040:protect-human-jobs#1": {
+   "citation": "OECD — The employment impact of AI — https://www.oecd.org/en/publications/the-employment-impact-of-ai_2d7de510-en/full-report.html",
+   "url": "https://www.oecd.org/en/publications/the-employment-impact-of-ai_2d7de510-en/full-report.html",
+   "locator": "key findings: 11% AI adopters cut headcount, 39% increased; 16% workers very worried",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xla0040:protect-human-jobs#2": {
+   "citation": "OECD — The employment impact of AI — https://www.oecd.org/en/publications/the-employment-impact-of-ai_2d7de510-en/full-report.html",
+   "url": "https://www.oecd.org/en/publications/the-employment-impact-of-ai_2d7de510-en/full-report.html",
+   "locator": "key findings: 11% AI adopters cut headcount, 39% increased; 16% workers very worried",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xla0040:protect-human-jobs#3": {
+   "citation": "OECD — The employment impact of AI — https://www.oecd.org/en/publications/the-employment-impact-of-ai_2d7de510-en/full-report.html",
+   "url": "https://www.oecd.org/en/publications/the-employment-impact-of-ai_2d7de510-en/full-report.html",
+   "locator": "key findings: 11% AI adopters cut headcount, 39% increased; 16% workers very worried",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xla0041:adopt-fast#1": {
+   "citation": "OECD — The employment impact of AI — https://www.oecd.org/en/publications/the-employment-impact-of-ai_2d7de510-en/full-report.html",
+   "url": "https://www.oecd.org/en/publications/the-employment-impact-of-ai_2d7de510-en/full-report.html",
+   "locator": "key findings: 11% AI adopters cut headcount, 39% increased; 16% workers very worried",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xla0041:adopt-fast#2": {
+   "citation": "OECD — The employment impact of AI — https://www.oecd.org/en/publications/the-employment-impact-of-ai_2d7de510-en/full-report.html",
+   "url": "https://www.oecd.org/en/publications/the-employment-impact-of-ai_2d7de510-en/full-report.html",
+   "locator": "key findings: 11% AI adopters cut headcount, 39% increased; 16% workers very worried",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xla0041:adopt-fast#3": {
+   "citation": "OECD — The employment impact of AI — https://www.oecd.org/en/publications/the-employment-impact-of-ai_2d7de510-en/full-report.html",
+   "url": "https://www.oecd.org/en/publications/the-employment-impact-of-ai_2d7de510-en/full-report.html",
+   "locator": "key findings: 11% AI adopters cut headcount, 39% increased; 16% workers very worried",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xla0041:worker-consent-limits#1": {
+   "citation": "OECD — The employment impact of AI — https://www.oecd.org/en/publications/the-employment-impact-of-ai_2d7de510-en/full-report.html",
+   "url": "https://www.oecd.org/en/publications/the-employment-impact-of-ai_2d7de510-en/full-report.html",
+   "locator": "key findings: 11% AI adopters cut headcount, 39% increased; 16% workers very worried",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xla0041:worker-consent-limits#2": {
+   "citation": "OECD — The employment impact of AI — https://www.oecd.org/en/publications/the-employment-impact-of-ai_2d7de510-en/full-report.html",
+   "url": "https://www.oecd.org/en/publications/the-employment-impact-of-ai_2d7de510-en/full-report.html",
+   "locator": "key findings: 11% AI adopters cut headcount, 39% increased; 16% workers very worried",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xla0041:worker-consent-limits#3": {
+   "citation": "OECD — The employment impact of AI — https://www.oecd.org/en/publications/the-employment-impact-of-ai_2d7de510-en/full-report.html",
+   "url": "https://www.oecd.org/en/publications/the-employment-impact-of-ai_2d7de510-en/full-report.html",
+   "locator": "key findings: 11% AI adopters cut headcount, 39% increased; 16% workers very worried",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xla0042:public-apprenticeship#1": {
+   "citation": "Jeylan T. Mortimer — The Benefits and Risks of Adolescent Employment (2010) — https://pmc.ncbi.nlm.nih.gov/articles/PMC2936460/",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2936460/",
+   "locator": "parents value independence/responsibility; effects depend on pattern and quality",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xla0042:public-apprenticeship#2": {
+   "citation": "Jeylan T. Mortimer — The Benefits and Risks of Adolescent Employment (2010) — https://pmc.ncbi.nlm.nih.gov/articles/PMC2936460/",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2936460/",
+   "locator": "parents value independence/responsibility; effects depend on pattern and quality",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xla0042:public-apprenticeship#3": {
+   "citation": "Jeylan T. Mortimer — The Benefits and Risks of Adolescent Employment (2010) — https://pmc.ncbi.nlm.nih.gov/articles/PMC2936460/",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2936460/",
+   "locator": "parents value independence/responsibility; effects depend on pattern and quality",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xla0043:open-labor-mobility#1": {
+   "citation": "Guy Ryder, ILO — Who cares for the carers? (2016) — https://www.ilo.org/resource/article/who-cares-carers",
+   "url": "https://www.ilo.org/resource/article/who-cares-carers",
+   "locator": "domestic workers earn <half average wages; 90% no social protection; Convention 189",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xla0043:open-labor-mobility#2": {
+   "citation": "Guy Ryder, ILO — Who cares for the carers? (2016) — https://www.ilo.org/resource/article/who-cares-carers",
+   "url": "https://www.ilo.org/resource/article/who-cares-carers",
+   "locator": "domestic workers earn <half average wages; 90% no social protection; Convention 189",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xla0043:open-labor-mobility#3": {
+   "citation": "Guy Ryder, ILO — Who cares for the carers? (2016) — https://www.ilo.org/resource/article/who-cares-carers",
+   "url": "https://www.ilo.org/resource/article/who-cares-carers",
+   "locator": "domestic workers earn <half average wages; 90% no social protection; Convention 189",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xla0044:early-work-character#1": {
+   "citation": "Jeylan T. Mortimer — The Benefits and Risks of Adolescent Employment (2010) — https://pmc.ncbi.nlm.nih.gov/articles/PMC2936460/",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2936460/",
+   "locator": "parents value independence/responsibility; effects depend on pattern and quality",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xla0044:early-work-character#2": {
+   "citation": "Jeylan T. Mortimer — The Benefits and Risks of Adolescent Employment (2010) — https://pmc.ncbi.nlm.nih.gov/articles/PMC2936460/",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2936460/",
+   "locator": "parents value independence/responsibility; effects depend on pattern and quality",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xla0044:early-work-character#3": {
+   "citation": "Jeylan T. Mortimer — The Benefits and Risks of Adolescent Employment (2010) — https://pmc.ncbi.nlm.nih.gov/articles/PMC2936460/",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2936460/",
+   "locator": "parents value independence/responsibility; effects depend on pattern and quality",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xla0044:protect-childhood-education#1": {
+   "citation": "Staff, Schulenberg & Bachman — Adolescent Work Intensity, School Performance, and Academic Engagement (2010) — https://pmc.ncbi.nlm.nih.gov/articles/PMC2926992/",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2926992/",
+   "locator": "abstract: >20h/week worse school outcomes, competing explanations",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xla0044:protect-childhood-education#2": {
+   "citation": "Staff, Schulenberg & Bachman — Adolescent Work Intensity, School Performance, and Academic Engagement (2010) — https://pmc.ncbi.nlm.nih.gov/articles/PMC2926992/",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2926992/",
+   "locator": "abstract: >20h/week worse school outcomes, competing explanations",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xla0044:protect-childhood-education#3": {
+   "citation": "Staff, Schulenberg & Bachman — Adolescent Work Intensity, School Performance, and Academic Engagement (2010) — https://pmc.ncbi.nlm.nih.gov/articles/PMC2926992/",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2926992/",
+   "locator": "abstract: >20h/week worse school outcomes, competing explanations",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xla0045:abolish-compelled#1": {
+   "citation": "ACLU / University of Chicago Law School — Captive Labor: Exploitation of Incarcerated Workers (2022) — https://www.aclu.org/publications/captive-labor-exploitation-incarcerated-workers",
+   "url": "https://www.aclu.org/publications/captive-labor-exploitation-incarcerated-workers",
+   "locator": "76% punished for refusing; 13-52 cents/hour average; no minimum wage or union rights",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xla0045:abolish-compelled#2": {
+   "citation": "ACLU / University of Chicago Law School — Captive Labor: Exploitation of Incarcerated Workers (2022) — https://www.aclu.org/publications/captive-labor-exploitation-incarcerated-workers",
+   "url": "https://www.aclu.org/publications/captive-labor-exploitation-incarcerated-workers",
+   "locator": "76% punished for refusing; 13-52 cents/hour average; no minimum wage or union rights",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xla0045:abolish-compelled#3": {
+   "citation": "ACLU / University of Chicago Law School — Captive Labor: Exploitation of Incarcerated Workers (2022) — https://www.aclu.org/publications/captive-labor-exploitation-incarcerated-workers",
+   "url": "https://www.aclu.org/publications/captive-labor-exploitation-incarcerated-workers",
+   "locator": "76% punished for refusing; 13-52 cents/hour average; no minimum wage or union rights",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xla0045:work-as-restitution#1": {
+   "citation": "Incarcerated author, Prison Journalism Project — Why We Need More Prison Labor (2026) — https://prisonjournalismproject.org/2026/01/20/why-we-need-more-prison-labor/",
+   "url": "https://prisonjournalismproject.org/2026/01/20/why-we-need-more-prison-labor/",
+   "locator": "first-person: work as preparation for self-sufficient life, skills, paying debts, saving for release; safeguards against exploitation",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xla0045:work-as-restitution#2": {
+   "citation": "Incarcerated author, Prison Journalism Project — Why We Need More Prison Labor (2026) — https://prisonjournalismproject.org/2026/01/20/why-we-need-more-prison-labor/",
+   "url": "https://prisonjournalismproject.org/2026/01/20/why-we-need-more-prison-labor/",
+   "locator": "first-person: work as preparation for self-sufficient life, skills, paying debts, saving for release; safeguards against exploitation",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xla0045:work-as-restitution#3": {
+   "citation": "Incarcerated author, Prison Journalism Project — Why We Need More Prison Labor (2026) — https://prisonjournalismproject.org/2026/01/20/why-we-need-more-prison-labor/",
+   "url": "https://prisonjournalismproject.org/2026/01/20/why-we-need-more-prison-labor/",
+   "locator": "first-person: work as preparation for self-sufficient life, skills, paying debts, saving for release; safeguards against exploitation",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xla0046:love-doesnt-pay-rent#1": {
+   "citation": "Miya Tokumitsu — Stop Saying 'Do What You Love' (2014) — https://www.filmsforaction.org/articles/stop-saying-do-what-you-love-love-what-you-do-it-devalues-actual-work/",
+   "url": "https://www.filmsforaction.org/articles/stop-saying-do-what-you-love-love-what-you-do-it-devalues-actual-work/",
+   "locator": "DWYL devalues work, disguises elitism, divides lovable/unlovable labor",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xla0046:love-doesnt-pay-rent#2": {
+   "citation": "Miya Tokumitsu — Stop Saying 'Do What You Love' (2014) — https://www.filmsforaction.org/articles/stop-saying-do-what-you-love-love-what-you-do-it-devalues-actual-work/",
+   "url": "https://www.filmsforaction.org/articles/stop-saying-do-what-you-love-love-what-you-do-it-devalues-actual-work/",
+   "locator": "DWYL devalues work, disguises elitism, divides lovable/unlovable labor",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xla0046:love-doesnt-pay-rent#3": {
+   "citation": "Miya Tokumitsu — Stop Saying 'Do What You Love' (2014) — https://www.filmsforaction.org/articles/stop-saying-do-what-you-love-love-what-you-do-it-devalues-actual-work/",
+   "url": "https://www.filmsforaction.org/articles/stop-saying-do-what-you-love-love-what-you-do-it-devalues-actual-work/",
+   "locator": "DWYL devalues work, disguises elitism, divides lovable/unlovable labor",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xla0047:loyalty-and-mastery#1": {
+   "citation": "US Chamber of Commerce et al. — Coalition Comments on FTC Proposed Rule to Ban Noncompetes — https://www.uschamber.com/antitrust/coalition-comments-on-ftc-proposed-rule-to-ban-noncompetes",
+   "url": "https://www.uschamber.com/antitrust/coalition-comments-on-ftc-proposed-rule-to-ban-noncompetes",
+   "locator": "noncompetes encourage investment in employees, protect trade secrets, lower turnover/training costs",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xla0047:loyalty-and-mastery#2": {
+   "citation": "US Chamber of Commerce et al. — Coalition Comments on FTC Proposed Rule to Ban Noncompetes — https://www.uschamber.com/antitrust/coalition-comments-on-ftc-proposed-rule-to-ban-noncompetes",
+   "url": "https://www.uschamber.com/antitrust/coalition-comments-on-ftc-proposed-rule-to-ban-noncompetes",
+   "locator": "noncompetes encourage investment in employees, protect trade secrets, lower turnover/training costs",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xla0047:loyalty-and-mastery#3": {
+   "citation": "US Chamber of Commerce et al. — Coalition Comments on FTC Proposed Rule to Ban Noncompetes — https://www.uschamber.com/antitrust/coalition-comments-on-ftc-proposed-rule-to-ban-noncompetes",
+   "url": "https://www.uschamber.com/antitrust/coalition-comments-on-ftc-proposed-rule-to-ban-noncompetes",
+   "locator": "noncompetes encourage investment in employees, protect trade secrets, lower turnover/training costs",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  }
+ },
+ "uncited": [
+  "R:xla0008:overtime-opportunity#1",
+  "R:xla0008:overtime-opportunity#2",
+  "R:xla0008:overtime-opportunity#3",
+  "R:xla0009:commute-as-boundary#1",
+  "R:xla0009:commute-as-boundary#2",
+  "R:xla0009:commute-as-boundary#3",
+  "R:xla0009:commute-as-waste#1",
+  "R:xla0009:commute-as-waste#2",
+  "R:xla0009:commute-as-waste#3",
+  "R:xla0010:humane-pace#1",
+  "R:xla0010:humane-pace#2",
+  "R:xla0010:humane-pace#3",
+  "R:xla0011:compensated-choice#1",
+  "R:xla0011:compensated-choice#2",
+  "R:xla0011:compensated-choice#3",
+  "R:xla0011:health-first-limits#1",
+  "R:xla0011:health-first-limits#2",
+  "R:xla0011:health-first-limits#3",
+  "R:xla0015:cash-wages-only#1",
+  "R:xla0015:cash-wages-only#2",
+  "R:xla0015:cash-wages-only#3",
+  "R:xla0017:claim-dont-stop#1",
+  "R:xla0017:claim-dont-stop#2",
+  "R:xla0017:claim-dont-stop#3",
+  "R:xla0018:house-pooling-flexibility#1",
+  "R:xla0018:house-pooling-flexibility#2",
+  "R:xla0018:house-pooling-flexibility#3",
+  "R:xla0019:swift-restructuring#1",
+  "R:xla0019:swift-restructuring#2",
+  "R:xla0019:swift-restructuring#3",
+  "R:xla0020:self-directed-saving#1",
+  "R:xla0020:self-directed-saving#2",
+  "R:xla0020:self-directed-saving#3",
+  "R:xla0023:public-ownership#1",
+  "R:xla0023:public-ownership#2",
+  "R:xla0023:public-ownership#3",
+  "R:xla0026:platform-discretion#1",
+  "R:xla0026:platform-discretion#2",
+  "R:xla0026:platform-discretion#3",
+  "R:xla0027:independent-business-risk#1",
+  "R:xla0027:independent-business-risk#2",
+  "R:xla0027:independent-business-risk#3",
+  "R:xla0028:chain-of-command#1",
+  "R:xla0028:chain-of-command#2",
+  "R:xla0028:chain-of-command#3",
+  "R:xla0030:compensated-risk#1",
+  "R:xla0030:compensated-risk#2",
+  "R:xla0030:compensated-risk#3",
+  "R:xla0031:care-is-love#1",
+  "R:xla0031:care-is-love#2",
+  "R:xla0031:care-is-love#3",
+  "R:xla0032:employer-household-pays#1",
+  "R:xla0032:employer-household-pays#2",
+  "R:xla0032:employer-household-pays#3",
+  "R:xla0032:family-absorbs-cost#1",
+  "R:xla0032:family-absorbs-cost#2",
+  "R:xla0032:family-absorbs-cost#3",
+  "R:xla0032:public-replacement-fund#1",
+  "R:xla0032:public-replacement-fund#2",
+  "R:xla0032:public-replacement-fund#3",
+  "R:xla0033:household-private-arrangement#1",
+  "R:xla0033:household-private-arrangement#2",
+  "R:xla0033:household-private-arrangement#3",
+  "R:xla0034:agency-mediates#1",
+  "R:xla0034:agency-mediates#2",
+  "R:xla0034:agency-mediates#3",
+  "R:xla0042:employer-paid-training#1",
+  "R:xla0042:employer-paid-training#2",
+  "R:xla0042:employer-paid-training#3",
+  "R:xla0042:worker-invests-in-self#1",
+  "R:xla0042:worker-invests-in-self#2",
+  "R:xla0042:worker-invests-in-self#3",
+  "R:xla0043:portable-status#1",
+  "R:xla0043:portable-status#2",
+  "R:xla0043:portable-status#3",
+  "R:xla0043:protect-local-workers#1",
+  "R:xla0043:protect-local-workers#2",
+  "R:xla0043:protect-local-workers#3",
+  "R:xla0046:do-what-you-love#1",
+  "R:xla0046:do-what-you-love#2",
+  "R:xla0046:do-what-you-love#3",
+  "R:xla0047:job-hopping-freedom#1",
+  "R:xla0047:job-hopping-freedom#2",
+  "R:xla0047:job-hopping-freedom#3"
+ ]
+}

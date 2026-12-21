@@ -1,0 +1,1896 @@
+{
+ "skin": "kincapades",
+ "schema": "citations/1",
+ "generated": "2026-12-21",
+ "generated_from": [
+  "five-skins-revision-2026-12-20/package/kin/evidence.tsv (authoring record)",
+  "skin reason source fields"
+ ],
+ "note": "Per-reason citations parsed from grounding records. Absent reason_id = no stored citation (citation: null); design-hypothesis and unverified reasons are never cited. Evidence class stays on the reason in the skin JSON.",
+ "counts_verified_against_fresh_skin": true,
+ "counts": {
+  "reasons": 288,
+  "cited": 264,
+  "uncited": 24,
+  "stale_record_ids": 0,
+  "excluded": {
+   "design_hypothesis": 24
+  }
+ },
+ "citations": {
+  "R:xki0001:blood-claims#1": {
+   "citation": "WAMC/NPR, Give Thanks For Siblings (Suitor et al. adult sibling research) — https://www.wamc.org/2016-11-24/give-thanks-for-siblings-they-can-make-us-healthier-and-happier",
+   "url": "https://www.wamc.org/2016-11-24/give-thanks-for-siblings-they-can-make-us-healthier-and-happier",
+   "locator": "sibling ties as longest-lasting family ties; shared childhood witness. Proverb norm cited separately in topic source, not as mechanism evidence",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xki0001:blood-claims#2": {
+   "citation": "WAMC/NPR, Give Thanks For Siblings (Suitor et al. adult sibling research) — https://www.wamc.org/2016-11-24/give-thanks-for-siblings-they-can-make-us-healthier-and-happier",
+   "url": "https://www.wamc.org/2016-11-24/give-thanks-for-siblings-they-can-make-us-healthier-and-happier",
+   "locator": "sibling ties as longest-lasting family ties; shared childhood witness. Proverb norm cited separately in topic source, not as mechanism evidence",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xki0001:blood-claims#3": {
+   "citation": "WAMC/NPR, Give Thanks For Siblings (Suitor et al. adult sibling research) — https://www.wamc.org/2016-11-24/give-thanks-for-siblings-they-can-make-us-healthier-and-happier",
+   "url": "https://www.wamc.org/2016-11-24/give-thanks-for-siblings-they-can-make-us-healthier-and-happier",
+   "locator": "sibling ties as longest-lasting family ties; shared childhood witness. Proverb norm cited separately in topic source, not as mechanism evidence",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xki0001:blood-is-a-fact#1": {
+   "citation": "Estrangement research summary (abuse/manipulation/betrayal reasons) + blood-loyalty critique — https://therapygroupdc.com/therapist-dc-blog/family-estrangement-why-do-adult-children-cut-ties/",
+   "url": "https://therapygroupdc.com/therapist-dc-blog/family-estrangement-why-do-adult-children-cut-ties/",
+   "locator": "holders cite harm and boundary violation, not blood, as decisive",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xki0001:blood-is-a-fact#2": {
+   "citation": "Estrangement research summary (abuse/manipulation/betrayal reasons) + blood-loyalty critique — https://therapygroupdc.com/therapist-dc-blog/family-estrangement-why-do-adult-children-cut-ties/",
+   "url": "https://therapygroupdc.com/therapist-dc-blog/family-estrangement-why-do-adult-children-cut-ties/",
+   "locator": "holders cite harm and boundary violation, not blood, as decisive",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xki0001:blood-is-a-fact#3": {
+   "citation": "Estrangement research summary (abuse/manipulation/betrayal reasons) + blood-loyalty critique — https://therapygroupdc.com/therapist-dc-blog/family-estrangement-why-do-adult-children-cut-ties/",
+   "url": "https://therapygroupdc.com/therapist-dc-blog/family-estrangement-why-do-adult-children-cut-ties/",
+   "locator": "holders cite harm and boundary violation, not blood, as decisive",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xki0002:chosen-is-family#1": {
+   "citation": "Chosen family scoping review, Tandfonline (25 studies) — https://www.tandfonline.com/doi/abs/10.1080/13691058.2026.2729255",
+   "url": "https://www.tandfonline.com/doi/abs/10.1080/13691058.2026.2729255",
+   "locator": "abstract: relational/material/structural support; refuge from rejection",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xki0002:chosen-is-family#2": {
+   "citation": "Chosen family scoping review, Tandfonline (25 studies) — https://www.tandfonline.com/doi/abs/10.1080/13691058.2026.2729255",
+   "url": "https://www.tandfonline.com/doi/abs/10.1080/13691058.2026.2729255",
+   "locator": "abstract: relational/material/structural support; refuge from rejection",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xki0002:chosen-is-family#3": {
+   "citation": "Chosen family scoping review, Tandfonline (25 studies) — https://www.tandfonline.com/doi/abs/10.1080/13691058.2026.2729255",
+   "url": "https://www.tandfonline.com/doi/abs/10.1080/13691058.2026.2729255",
+   "locator": "abstract: relational/material/structural support; refuge from rejection",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xki0002:chosen-is-friendship#1": {
+   "citation": "Chosen family scoping review, Tandfonline (25 studies) — https://www.tandfonline.com/doi/abs/10.1080/13691058.2026.2729255",
+   "url": "https://www.tandfonline.com/doi/abs/10.1080/13691058.2026.2729255",
+   "locator": "abstract: relational/material/structural support; refuge from rejection | pole-specific passage not located; inference labelled, debt named",
+   "decision": "source-informed-inference",
+   "record": "evidence.tsv"
+  },
+  "R:xki0002:chosen-is-friendship#2": {
+   "citation": "Chosen family scoping review, Tandfonline (25 studies) — https://www.tandfonline.com/doi/abs/10.1080/13691058.2026.2729255",
+   "url": "https://www.tandfonline.com/doi/abs/10.1080/13691058.2026.2729255",
+   "locator": "abstract: relational/material/structural support; refuge from rejection | pole-specific passage not located; inference labelled, debt named",
+   "decision": "source-informed-inference",
+   "record": "evidence.tsv"
+  },
+  "R:xki0002:chosen-is-friendship#3": {
+   "citation": "Chosen family scoping review, Tandfonline (25 studies) — https://www.tandfonline.com/doi/abs/10.1080/13691058.2026.2729255",
+   "url": "https://www.tandfonline.com/doi/abs/10.1080/13691058.2026.2729255",
+   "locator": "abstract: relational/material/structural support; refuge from rejection | pole-specific passage not located; inference labelled, debt named",
+   "decision": "source-informed-inference",
+   "record": "evidence.tsv"
+  },
+  "R:xki0003:fictive-is-honorary#1": {
+   "citation": "Fictive kinship overview; compadrazgo — https://en.wikipedia.org/wiki/Fictive_kinship",
+   "url": "https://en.wikipedia.org/wiki/Fictive_kinship",
+   "locator": "godparents/compadrazgo; chosen/voluntary kin definitions | pole-specific passage not located; inference labelled, debt named",
+   "decision": "source-informed-inference",
+   "record": "evidence.tsv"
+  },
+  "R:xki0003:fictive-is-honorary#2": {
+   "citation": "Fictive kinship overview; compadrazgo — https://en.wikipedia.org/wiki/Fictive_kinship",
+   "url": "https://en.wikipedia.org/wiki/Fictive_kinship",
+   "locator": "godparents/compadrazgo; chosen/voluntary kin definitions | pole-specific passage not located; inference labelled, debt named",
+   "decision": "source-informed-inference",
+   "record": "evidence.tsv"
+  },
+  "R:xki0003:fictive-is-honorary#3": {
+   "citation": "Fictive kinship overview; compadrazgo — https://en.wikipedia.org/wiki/Fictive_kinship",
+   "url": "https://en.wikipedia.org/wiki/Fictive_kinship",
+   "locator": "godparents/compadrazgo; chosen/voluntary kin definitions | pole-specific passage not located; inference labelled, debt named",
+   "decision": "source-informed-inference",
+   "record": "evidence.tsv"
+  },
+  "R:xki0003:fictive-is-real#1": {
+   "citation": "Fictive kinship overview; compadrazgo — https://en.wikipedia.org/wiki/Fictive_kinship",
+   "url": "https://en.wikipedia.org/wiki/Fictive_kinship",
+   "locator": "godparents/compadrazgo; chosen/voluntary kin definitions",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xki0003:fictive-is-real#2": {
+   "citation": "Fictive kinship overview; compadrazgo — https://en.wikipedia.org/wiki/Fictive_kinship",
+   "url": "https://en.wikipedia.org/wiki/Fictive_kinship",
+   "locator": "godparents/compadrazgo; chosen/voluntary kin definitions",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xki0003:fictive-is-real#3": {
+   "citation": "Fictive kinship overview; compadrazgo — https://en.wikipedia.org/wiki/Fictive_kinship",
+   "url": "https://en.wikipedia.org/wiki/Fictive_kinship",
+   "locator": "godparents/compadrazgo; chosen/voluntary kin definitions",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xki0004:solo-is-complete#1": {
+   "citation": "de Vaus & Qu, Nature of living alone in Australia, AIFS (2008 survey) — https://aifs.gov.au/research/research-reports/nature-living-alone-australia",
+   "url": "https://aifs.gov.au/research/research-reports/nature-living-alone-australia",
+   "locator": "context only, nonexclusive responses: privacy 83, independence 82, freedom 82 (sum 247); reasons for solo living do not establish absence of kin claims, so no pole statistic",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xki0004:solo-is-complete#2": {
+   "citation": "de Vaus & Qu, Nature of living alone in Australia, AIFS (2008 survey) — https://aifs.gov.au/research/research-reports/nature-living-alone-australia",
+   "url": "https://aifs.gov.au/research/research-reports/nature-living-alone-australia",
+   "locator": "context only, nonexclusive responses: privacy 83, independence 82, freedom 82 (sum 247); reasons for solo living do not establish absence of kin claims, so no pole statistic",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xki0004:solo-is-complete#3": {
+   "citation": "de Vaus & Qu, Nature of living alone in Australia, AIFS (2008 survey) — https://aifs.gov.au/research/research-reports/nature-living-alone-australia",
+   "url": "https://aifs.gov.au/research/research-reports/nature-living-alone-australia",
+   "locator": "context only, nonexclusive responses: privacy 83, independence 82, freedom 82 (sum 247); reasons for solo living do not establish absence of kin claims, so no pole statistic",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xki0004:solo-is-thin#1": {
+   "citation": "de Vaus & Qu, Nature of living alone in Australia, AIFS (2008 survey) — https://aifs.gov.au/research/research-reports/nature-living-alone-australia",
+   "url": "https://aifs.gov.au/research/research-reports/nature-living-alone-australia",
+   "locator": "context only, nonexclusive responses: privacy 83, independence 82, freedom 82 (sum 247); reasons for solo living do not establish absence of kin claims, so no pole statistic | pole-specific passage not located; inference labelled, debt named",
+   "decision": "source-informed-inference",
+   "record": "evidence.tsv"
+  },
+  "R:xki0004:solo-is-thin#2": {
+   "citation": "de Vaus & Qu, Nature of living alone in Australia, AIFS (2008 survey) — https://aifs.gov.au/research/research-reports/nature-living-alone-australia",
+   "url": "https://aifs.gov.au/research/research-reports/nature-living-alone-australia",
+   "locator": "context only, nonexclusive responses: privacy 83, independence 82, freedom 82 (sum 247); reasons for solo living do not establish absence of kin claims, so no pole statistic | pole-specific passage not located; inference labelled, debt named",
+   "decision": "source-informed-inference",
+   "record": "evidence.tsv"
+  },
+  "R:xki0004:solo-is-thin#3": {
+   "citation": "de Vaus & Qu, Nature of living alone in Australia, AIFS (2008 survey) — https://aifs.gov.au/research/research-reports/nature-living-alone-australia",
+   "url": "https://aifs.gov.au/research/research-reports/nature-living-alone-australia",
+   "locator": "context only, nonexclusive responses: privacy 83, independence 82, freedom 82 (sum 247); reasons for solo living do not establish absence of kin claims, so no pole statistic | pole-specific passage not located; inference labelled, debt named",
+   "decision": "source-informed-inference",
+   "record": "evidence.tsv"
+  },
+  "R:xki0005:dna-is-data#1": {
+   "citation": "Grethel et al. 2023, Family Relations 72:2022-2038, unexpected paternity interviews n=27 — https://www.worcesteracts.org/sites/default/files/events/Family%20Relations%20-%202022%20-%20Grethel%20-%20Discovery%20of%20unexpected%20paternity%20after%20direct%E2%80%90to%E2%80%90consumer%20DNA%20testing%20and%20its%20impact.pdf",
+   "url": "https://www.worcesteracts.org/sites/default/files/events/Family%20Relations%20-%202022%20-%20Grethel%20-%20Discovery%20of%20unexpected%20paternity%20after%20direct%E2%80%90to%E2%80%90consumer%20DNA%20testing%20and%20its%20impact.pdf",
+   "locator": "abstract themes shock/identity reconstruction/new connections | pole-specific passage not located; inference labelled, debt named",
+   "decision": "source-informed-inference",
+   "record": "evidence.tsv"
+  },
+  "R:xki0005:dna-is-data#2": {
+   "citation": "Grethel et al. 2023, Family Relations 72:2022-2038, unexpected paternity interviews n=27 — https://www.worcesteracts.org/sites/default/files/events/Family%20Relations%20-%202022%20-%20Grethel%20-%20Discovery%20of%20unexpected%20paternity%20after%20direct%E2%80%90to%E2%80%90consumer%20DNA%20testing%20and%20its%20impact.pdf",
+   "url": "https://www.worcesteracts.org/sites/default/files/events/Family%20Relations%20-%202022%20-%20Grethel%20-%20Discovery%20of%20unexpected%20paternity%20after%20direct%E2%80%90to%E2%80%90consumer%20DNA%20testing%20and%20its%20impact.pdf",
+   "locator": "abstract themes shock/identity reconstruction/new connections | pole-specific passage not located; inference labelled, debt named",
+   "decision": "source-informed-inference",
+   "record": "evidence.tsv"
+  },
+  "R:xki0005:dna-is-data#3": {
+   "citation": "Grethel et al. 2023, Family Relations 72:2022-2038, unexpected paternity interviews n=27 — https://www.worcesteracts.org/sites/default/files/events/Family%20Relations%20-%202022%20-%20Grethel%20-%20Discovery%20of%20unexpected%20paternity%20after%20direct%E2%80%90to%E2%80%90consumer%20DNA%20testing%20and%20its%20impact.pdf",
+   "url": "https://www.worcesteracts.org/sites/default/files/events/Family%20Relations%20-%202022%20-%20Grethel%20-%20Discovery%20of%20unexpected%20paternity%20after%20direct%E2%80%90to%E2%80%90consumer%20DNA%20testing%20and%20its%20impact.pdf",
+   "locator": "abstract themes shock/identity reconstruction/new connections | pole-specific passage not located; inference labelled, debt named",
+   "decision": "source-informed-inference",
+   "record": "evidence.tsv"
+  },
+  "R:xki0005:dna-reveals#1": {
+   "citation": "Grethel et al. 2023, Family Relations 72:2022-2038, unexpected paternity interviews n=27 — https://www.worcesteracts.org/sites/default/files/events/Family%20Relations%20-%202022%20-%20Grethel%20-%20Discovery%20of%20unexpected%20paternity%20after%20direct%E2%80%90to%E2%80%90consumer%20DNA%20testing%20and%20its%20impact.pdf",
+   "url": "https://www.worcesteracts.org/sites/default/files/events/Family%20Relations%20-%202022%20-%20Grethel%20-%20Discovery%20of%20unexpected%20paternity%20after%20direct%E2%80%90to%E2%80%90consumer%20DNA%20testing%20and%20its%20impact.pdf",
+   "locator": "abstract themes shock/identity reconstruction/new connections",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xki0005:dna-reveals#2": {
+   "citation": "Grethel et al. 2023, Family Relations 72:2022-2038, unexpected paternity interviews n=27 — https://www.worcesteracts.org/sites/default/files/events/Family%20Relations%20-%202022%20-%20Grethel%20-%20Discovery%20of%20unexpected%20paternity%20after%20direct%E2%80%90to%E2%80%90consumer%20DNA%20testing%20and%20its%20impact.pdf",
+   "url": "https://www.worcesteracts.org/sites/default/files/events/Family%20Relations%20-%202022%20-%20Grethel%20-%20Discovery%20of%20unexpected%20paternity%20after%20direct%E2%80%90to%E2%80%90consumer%20DNA%20testing%20and%20its%20impact.pdf",
+   "locator": "abstract themes shock/identity reconstruction/new connections",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xki0005:dna-reveals#3": {
+   "citation": "Grethel et al. 2023, Family Relations 72:2022-2038, unexpected paternity interviews n=27 — https://www.worcesteracts.org/sites/default/files/events/Family%20Relations%20-%202022%20-%20Grethel%20-%20Discovery%20of%20unexpected%20paternity%20after%20direct%E2%80%90to%E2%80%90consumer%20DNA%20testing%20and%20its%20impact.pdf",
+   "url": "https://www.worcesteracts.org/sites/default/files/events/Family%20Relations%20-%202022%20-%20Grethel%20-%20Discovery%20of%20unexpected%20paternity%20after%20direct%E2%80%90to%E2%80%90consumer%20DNA%20testing%20and%20its%20impact.pdf",
+   "locator": "abstract themes shock/identity reconstruction/new connections",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xki0006:inlaws-are-affiliates#1": {
+   "citation": "Orbuch et al. 2013, Family Relations 62:255-268; Fiori et al. 2021 — http://pmc.ncbi.nlm.nih.gov/articles/PMC5006754/",
+   "url": "http://pmc.ncbi.nlm.nih.gov/articles/PMC5006754/",
+   "locator": "in-law closeness/interference and marital stability over 16 years",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xki0006:inlaws-are-affiliates#2": {
+   "citation": "Orbuch et al. 2013, Family Relations 62:255-268; Fiori et al. 2021 — http://pmc.ncbi.nlm.nih.gov/articles/PMC5006754/",
+   "url": "http://pmc.ncbi.nlm.nih.gov/articles/PMC5006754/",
+   "locator": "in-law closeness/interference and marital stability over 16 years",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xki0006:inlaws-are-affiliates#3": {
+   "citation": "Orbuch et al. 2013, Family Relations 62:255-268; Fiori et al. 2021 — http://pmc.ncbi.nlm.nih.gov/articles/PMC5006754/",
+   "url": "http://pmc.ncbi.nlm.nih.gov/articles/PMC5006754/",
+   "locator": "in-law closeness/interference and marital stability over 16 years",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xki0006:inlaws-are-kin#1": {
+   "citation": "Orbuch et al. 2013, Family Relations 62:255-268; Fiori et al. 2021 — http://pmc.ncbi.nlm.nih.gov/articles/PMC5006754/",
+   "url": "http://pmc.ncbi.nlm.nih.gov/articles/PMC5006754/",
+   "locator": "in-law closeness/interference and marital stability over 16 years",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xki0006:inlaws-are-kin#2": {
+   "citation": "Orbuch et al. 2013, Family Relations 62:255-268; Fiori et al. 2021 — http://pmc.ncbi.nlm.nih.gov/articles/PMC5006754/",
+   "url": "http://pmc.ncbi.nlm.nih.gov/articles/PMC5006754/",
+   "locator": "in-law closeness/interference and marital stability over 16 years",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xki0006:inlaws-are-kin#3": {
+   "citation": "Orbuch et al. 2013, Family Relations 62:255-268; Fiori et al. 2021 — http://pmc.ncbi.nlm.nih.gov/articles/PMC5006754/",
+   "url": "http://pmc.ncbi.nlm.nih.gov/articles/PMC5006754/",
+   "locator": "in-law closeness/interference and marital stability over 16 years",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xki0007:step-is-distinct#1": {
+   "citation": "Papernow stepfamily research summary — https://coparentnavigator.com/library/stepparents-job-description",
+   "url": "https://coparentnavigator.com/library/stepparents-job-description",
+   "locator": "connection not correction; insider/outsider; Ahrons binuclear family",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xki0007:step-is-distinct#2": {
+   "citation": "Papernow stepfamily research summary — https://coparentnavigator.com/library/stepparents-job-description",
+   "url": "https://coparentnavigator.com/library/stepparents-job-description",
+   "locator": "connection not correction; insider/outsider; Ahrons binuclear family",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xki0007:step-is-distinct#3": {
+   "citation": "Papernow stepfamily research summary — https://coparentnavigator.com/library/stepparents-job-description",
+   "url": "https://coparentnavigator.com/library/stepparents-job-description",
+   "locator": "connection not correction; insider/outsider; Ahrons binuclear family",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xki0007:step-is-parent#1": {
+   "citation": "Papernow stepfamily research summary — https://coparentnavigator.com/library/stepparents-job-description",
+   "url": "https://coparentnavigator.com/library/stepparents-job-description",
+   "locator": "connection not correction; insider/outsider; Ahrons binuclear family | pole-specific passage not located; inference labelled, debt named",
+   "decision": "source-informed-inference",
+   "record": "evidence.tsv"
+  },
+  "R:xki0007:step-is-parent#2": {
+   "citation": "Papernow stepfamily research summary — https://coparentnavigator.com/library/stepparents-job-description",
+   "url": "https://coparentnavigator.com/library/stepparents-job-description",
+   "locator": "connection not correction; insider/outsider; Ahrons binuclear family | pole-specific passage not located; inference labelled, debt named",
+   "decision": "source-informed-inference",
+   "record": "evidence.tsv"
+  },
+  "R:xki0007:step-is-parent#3": {
+   "citation": "Papernow stepfamily research summary — https://coparentnavigator.com/library/stepparents-job-description",
+   "url": "https://coparentnavigator.com/library/stepparents-job-description",
+   "locator": "connection not correction; insider/outsider; Ahrons binuclear family | pole-specific passage not located; inference labelled, debt named",
+   "decision": "source-informed-inference",
+   "record": "evidence.tsv"
+  },
+  "R:xki0008:animal-is-pet#1": {
+   "citation": "Stonestreet & Morris, Pets Aren't Children (Colson Center, advocacy argument) — https://colsoncenter.org/breakpoint/pets-arent-children-fur-babies-and-the-worship-of-feelings",
+   "url": "https://colsoncenter.org/breakpoint/pets-arent-children-fur-babies-and-the-worship-of-feelings",
+   "locator": "holder argument: pets are family only metaphorically; parental feeling without parental responsibility. Advocacy source, labelled as such",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xki0008:animal-is-pet#2": {
+   "citation": "Stonestreet & Morris, Pets Aren't Children (Colson Center, advocacy argument) — https://colsoncenter.org/breakpoint/pets-arent-children-fur-babies-and-the-worship-of-feelings",
+   "url": "https://colsoncenter.org/breakpoint/pets-arent-children-fur-babies-and-the-worship-of-feelings",
+   "locator": "holder argument: pets are family only metaphorically; parental feeling without parental responsibility. Advocacy source, labelled as such",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xki0008:animal-is-pet#3": {
+   "citation": "Stonestreet & Morris, Pets Aren't Children (Colson Center, advocacy argument) — https://colsoncenter.org/breakpoint/pets-arent-children-fur-babies-and-the-worship-of-feelings",
+   "url": "https://colsoncenter.org/breakpoint/pets-arent-children-fur-babies-and-the-worship-of-feelings",
+   "locator": "holder argument: pets are family only metaphorically; parental feeling without parental responsibility. Advocacy source, labelled as such",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xki0008:animal-kin#1": {
+   "citation": "Continuing bonds between pet owners and pets, systematic narrative synthesis (Omega) — https://pmc.ncbi.nlm.nih.gov/articles/PMC11776356/",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11776356/",
+   "locator": "pet death grief comparable to human loss; pets seen as family members; disenfranchised grief",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xki0008:animal-kin#2": {
+   "citation": "Continuing bonds between pet owners and pets, systematic narrative synthesis (Omega) — https://pmc.ncbi.nlm.nih.gov/articles/PMC11776356/",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11776356/",
+   "locator": "pet death grief comparable to human loss; pets seen as family members; disenfranchised grief",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xki0008:animal-kin#3": {
+   "citation": "Continuing bonds between pet owners and pets, systematic narrative synthesis (Omega) — https://pmc.ncbi.nlm.nih.gov/articles/PMC11776356/",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11776356/",
+   "locator": "pet death grief comparable to human loss; pets seen as family members; disenfranchised grief",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xki0009:children-expected#1": {
+   "citation": "Pew Research Center 2023 family survey (context) — https://www.pewresearch.org/social-trends/2023/09/14/public-has-mixed-views-on-the-modern-american-family/",
+   "url": "https://www.pewresearch.org/social-trends/2023/09/14/public-has-mixed-views-on-the-modern-american-family/",
+   "locator": "meaning/fulfilment framing; expectation-for-others is inference from that framing, labelled",
+   "decision": "source-informed-inference",
+   "record": "evidence.tsv"
+  },
+  "R:xki0009:children-expected#2": {
+   "citation": "Pew Research Center 2023 family survey (context) — https://www.pewresearch.org/social-trends/2023/09/14/public-has-mixed-views-on-the-modern-american-family/",
+   "url": "https://www.pewresearch.org/social-trends/2023/09/14/public-has-mixed-views-on-the-modern-american-family/",
+   "locator": "meaning/fulfilment framing; expectation-for-others is inference from that framing, labelled",
+   "decision": "source-informed-inference",
+   "record": "evidence.tsv"
+  },
+  "R:xki0009:children-expected#3": {
+   "citation": "Pew Research Center 2023 family survey (context) — https://www.pewresearch.org/social-trends/2023/09/14/public-has-mixed-views-on-the-modern-american-family/",
+   "url": "https://www.pewresearch.org/social-trends/2023/09/14/public-has-mixed-views-on-the-modern-american-family/",
+   "locator": "meaning/fulfilment framing; expectation-for-others is inference from that framing, labelled",
+   "decision": "source-informed-inference",
+   "record": "evidence.tsv"
+  },
+  "R:xki0009:children-optional#1": {
+   "citation": "Pew Research Center 2024, adults without children — https://www.pewresearch.org/social-trends/2024/07/25/the-experiences-of-u-s-adults-who-dont-have-children/",
+   "url": "https://www.pewresearch.org/social-trends/2024/07/25/the-experiences-of-u-s-adults-who-dont-have-children/",
+   "locator": "large shares in both age groups said a fulfilling life does not have much to do with having children (direction as published; no pooled percentage used)",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xki0009:children-optional#2": {
+   "citation": "Pew Research Center 2024, adults without children — https://www.pewresearch.org/social-trends/2024/07/25/the-experiences-of-u-s-adults-who-dont-have-children/",
+   "url": "https://www.pewresearch.org/social-trends/2024/07/25/the-experiences-of-u-s-adults-who-dont-have-children/",
+   "locator": "large shares in both age groups said a fulfilling life does not have much to do with having children (direction as published; no pooled percentage used)",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xki0009:children-optional#3": {
+   "citation": "Pew Research Center 2024, adults without children — https://www.pewresearch.org/social-trends/2024/07/25/the-experiences-of-u-s-adults-who-dont-have-children/",
+   "url": "https://www.pewresearch.org/social-trends/2024/07/25/the-experiences-of-u-s-adults-who-dont-have-children/",
+   "locator": "large shares in both age groups said a fulfilling life does not have much to do with having children (direction as published; no pooled percentage used)",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xki0010:childfree-loss#1": {
+   "citation": "Pew Research Center 2024, older group (ages 50+, n=2,542) — https://www.pewresearch.org/social-trends/2024/07/25/the-experiences-of-u-s-adults-who-dont-have-children/",
+   "url": "https://www.pewresearch.org/social-trends/2024/07/25/the-experiences-of-u-s-adults-who-dont-have-children/",
+   "locator": "comparable coverage for the other side: worry about who will provide care in old age; different base from the younger-group statistic, so no percentage in the pole slot",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xki0010:childfree-loss#2": {
+   "citation": "Pew Research Center 2024, older group (ages 50+, n=2,542) — https://www.pewresearch.org/social-trends/2024/07/25/the-experiences-of-u-s-adults-who-dont-have-children/",
+   "url": "https://www.pewresearch.org/social-trends/2024/07/25/the-experiences-of-u-s-adults-who-dont-have-children/",
+   "locator": "comparable coverage for the other side: worry about who will provide care in old age; different base from the younger-group statistic, so no percentage in the pole slot",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xki0010:childfree-loss#3": {
+   "citation": "Pew Research Center 2024, older group (ages 50+, n=2,542) — https://www.pewresearch.org/social-trends/2024/07/25/the-experiences-of-u-s-adults-who-dont-have-children/",
+   "url": "https://www.pewresearch.org/social-trends/2024/07/25/the-experiences-of-u-s-adults-who-dont-have-children/",
+   "locator": "comparable coverage for the other side: worry about who will provide care in old age; different base from the younger-group statistic, so no percentage in the pole slot",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xki0010:childfree-positive#1": {
+   "citation": "Pew Research Center, Experiences of U.S. Adults Who Don't Have Children, 25 Jul 2024 — https://www.pewresearch.org/social-trends/2024/07/25/the-experiences-of-u-s-adults-who-dont-have-children/",
+   "url": "https://www.pewresearch.org/social-trends/2024/07/25/the-experiences-of-u-s-adults-who-dont-have-children/",
+   "locator": "younger group n=770 ages 18-49 without children, unlikely to have them; older group n=2,542 ages 50+ without children (different base, not pooled)",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xki0010:childfree-positive#2": {
+   "citation": "Pew Research Center, Experiences of U.S. Adults Who Don't Have Children, 25 Jul 2024 — https://www.pewresearch.org/social-trends/2024/07/25/the-experiences-of-u-s-adults-who-dont-have-children/",
+   "url": "https://www.pewresearch.org/social-trends/2024/07/25/the-experiences-of-u-s-adults-who-dont-have-children/",
+   "locator": "younger group n=770 ages 18-49 without children, unlikely to have them; older group n=2,542 ages 50+ without children (different base, not pooled)",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xki0010:childfree-positive#3": {
+   "citation": "Pew Research Center, Experiences of U.S. Adults Who Don't Have Children, 25 Jul 2024 — https://www.pewresearch.org/social-trends/2024/07/25/the-experiences-of-u-s-adults-who-dont-have-children/",
+   "url": "https://www.pewresearch.org/social-trends/2024/07/25/the-experiences-of-u-s-adults-who-dont-have-children/",
+   "locator": "younger group n=770 ages 18-49 without children, unlikely to have them; older group n=2,542 ages 50+ without children (different base, not pooled)",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xki0011:one-is-enough#1": {
+   "citation": "Only-child parents research summary, Phys.org 2025 — https://phys.org/news/2025-12-countless-families-child-wont-selfish.html",
+   "url": "https://phys.org/news/2025-12-countless-families-child-wont-selfish.html",
+   "locator": "balance/environment/sibling experience; outcomes little difference",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xki0011:one-is-enough#2": {
+   "citation": "Only-child parents research summary, Phys.org 2025 — https://phys.org/news/2025-12-countless-families-child-wont-selfish.html",
+   "url": "https://phys.org/news/2025-12-countless-families-child-wont-selfish.html",
+   "locator": "balance/environment/sibling experience; outcomes little difference",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xki0011:one-is-enough#3": {
+   "citation": "Only-child parents research summary, Phys.org 2025 — https://phys.org/news/2025-12-countless-families-child-wont-selfish.html",
+   "url": "https://phys.org/news/2025-12-countless-families-child-wont-selfish.html",
+   "locator": "balance/environment/sibling experience; outcomes little difference",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xki0011:siblings-matter#1": {
+   "citation": "Only-child parents research summary, Phys.org 2025 — https://phys.org/news/2025-12-countless-families-child-wont-selfish.html",
+   "url": "https://phys.org/news/2025-12-countless-families-child-wont-selfish.html",
+   "locator": "balance/environment/sibling experience; outcomes little difference | pole-specific passage not located; inference labelled, debt named",
+   "decision": "source-informed-inference",
+   "record": "evidence.tsv"
+  },
+  "R:xki0011:siblings-matter#2": {
+   "citation": "Only-child parents research summary, Phys.org 2025 — https://phys.org/news/2025-12-countless-families-child-wont-selfish.html",
+   "url": "https://phys.org/news/2025-12-countless-families-child-wont-selfish.html",
+   "locator": "balance/environment/sibling experience; outcomes little difference | pole-specific passage not located; inference labelled, debt named",
+   "decision": "source-informed-inference",
+   "record": "evidence.tsv"
+  },
+  "R:xki0011:siblings-matter#3": {
+   "citation": "Only-child parents research summary, Phys.org 2025 — https://phys.org/news/2025-12-countless-families-child-wont-selfish.html",
+   "url": "https://phys.org/news/2025-12-countless-families-child-wont-selfish.html",
+   "locator": "balance/environment/sibling experience; outcomes little difference | pole-specific passage not located; inference labelled, debt named",
+   "decision": "source-informed-inference",
+   "record": "evidence.tsv"
+  },
+  "R:xki0013:closed-adoption#1": {
+   "citation": "Closed adoption records: impact on birth mothers and adoptees (Lifetime Adoption case account); closed-model rationale — https://lifetimeadoption.com/adoptivefamilies-closed-adoption-birth-mothers-and-adoptees/",
+   "url": "https://lifetimeadoption.com/adoptivefamilies-closed-adoption-birth-mothers-and-adoptees/",
+   "locator": "confidentiality/alias welcomed as protection from stigma; historical coercion named, not endorsed; stated no-contact preference",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xki0013:closed-adoption#2": {
+   "citation": "Closed adoption records: impact on birth mothers and adoptees (Lifetime Adoption case account); closed-model rationale — https://lifetimeadoption.com/adoptivefamilies-closed-adoption-birth-mothers-and-adoptees/",
+   "url": "https://lifetimeadoption.com/adoptivefamilies-closed-adoption-birth-mothers-and-adoptees/",
+   "locator": "confidentiality/alias welcomed as protection from stigma; historical coercion named, not endorsed; stated no-contact preference",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xki0013:closed-adoption#3": {
+   "citation": "Closed adoption records: impact on birth mothers and adoptees (Lifetime Adoption case account); closed-model rationale — https://lifetimeadoption.com/adoptivefamilies-closed-adoption-birth-mothers-and-adoptees/",
+   "url": "https://lifetimeadoption.com/adoptivefamilies-closed-adoption-birth-mothers-and-adoptees/",
+   "locator": "confidentiality/alias welcomed as protection from stigma; historical coercion named, not endorsed; stated no-contact preference",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xki0013:open-adoption#1": {
+   "citation": "Grotevant et al. 2013, Minnesota Texas Adoption Research Project, Child Dev Perspect 7:193-198 — https://pmc.ncbi.nlm.nih.gov/articles/PMC3743089/",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3743089/",
+   "locator": "abstract: contact satisfaction, less unresolved grief, identity",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xki0013:open-adoption#2": {
+   "citation": "Grotevant et al. 2013, Minnesota Texas Adoption Research Project, Child Dev Perspect 7:193-198 — https://pmc.ncbi.nlm.nih.gov/articles/PMC3743089/",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3743089/",
+   "locator": "abstract: contact satisfaction, less unresolved grief, identity",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xki0013:open-adoption#3": {
+   "citation": "Grotevant et al. 2013, Minnesota Texas Adoption Research Project, Child Dev Perspect 7:193-198 — https://pmc.ncbi.nlm.nih.gov/articles/PMC3743089/",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3743089/",
+   "locator": "abstract: contact satisfaction, less unresolved grief, identity",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xki0014:parents-decide#1": {
+   "citation": "Exploring infertile couples' decisions to disclose donor conception, Int J Fertil Steril 2020 (PMC) — https://pmc.ncbi.nlm.nih.gov/articles/PMC7604704/",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7604704/",
+   "locator": "non-disclosure categories: protect child from probable harms; maintain healthy family relationships; lack of compelling reason",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xki0014:parents-decide#2": {
+   "citation": "Exploring infertile couples' decisions to disclose donor conception, Int J Fertil Steril 2020 (PMC) — https://pmc.ncbi.nlm.nih.gov/articles/PMC7604704/",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7604704/",
+   "locator": "non-disclosure categories: protect child from probable harms; maintain healthy family relationships; lack of compelling reason",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xki0014:parents-decide#3": {
+   "citation": "Exploring infertile couples' decisions to disclose donor conception, Int J Fertil Steril 2020 (PMC) — https://pmc.ncbi.nlm.nih.gov/articles/PMC7604704/",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7604704/",
+   "locator": "non-disclosure categories: protect child from probable harms; maintain healthy family relationships; lack of compelling reason",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xki0014:tell-origins#1": {
+   "citation": "Rowland & Metcalfe 2013, Int J Nursing Studies 50:870-880; ASRM donor disclosure fact sheet — https://www.reproductivefacts.org/news-and-publications/fact-sheets-and-infographics/gamete-and-embryo-donation-deciding-whether-to-tell/",
+   "url": "https://www.reproductivefacts.org/news-and-publications/fact-sheets-and-infographics/gamete-and-embryo-donation-deciding-whether-to-tell/",
+   "locator": "early disclosure, secrecy tension, right to know, DNA discovery",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xki0014:tell-origins#2": {
+   "citation": "Rowland & Metcalfe 2013, Int J Nursing Studies 50:870-880; ASRM donor disclosure fact sheet — https://www.reproductivefacts.org/news-and-publications/fact-sheets-and-infographics/gamete-and-embryo-donation-deciding-whether-to-tell/",
+   "url": "https://www.reproductivefacts.org/news-and-publications/fact-sheets-and-infographics/gamete-and-embryo-donation-deciding-whether-to-tell/",
+   "locator": "early disclosure, secrecy tension, right to know, DNA discovery",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xki0014:tell-origins#3": {
+   "citation": "Rowland & Metcalfe 2013, Int J Nursing Studies 50:870-880; ASRM donor disclosure fact sheet — https://www.reproductivefacts.org/news-and-publications/fact-sheets-and-infographics/gamete-and-embryo-donation-deciding-whether-to-tell/",
+   "url": "https://www.reproductivefacts.org/news-and-publications/fact-sheets-and-infographics/gamete-and-embryo-donation-deciding-whether-to-tell/",
+   "locator": "early disclosure, secrecy tension, right to know, DNA discovery",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xki0015:best-placement#1": {
+   "citation": "Houston, Hayes & MacDonald 2018, Hearing the voices of kinship foster carers in Northern Ireland (54 carers) — https://pureadmin.qub.ac.uk/ws/portalfiles/portal/61988508/Hearing_the_Voice_of_the_Kinship_Foster_Carer_in_Northern_Ireland.pdf",
+   "url": "https://pureadmin.qub.ac.uk/ws/portalfiles/portal/61988508/Hearing_the_Voice_of_the_Kinship_Foster_Carer_in_Northern_Ireland.pdf",
+   "locator": "respite/support needs most evident and unmet; stress at placement start",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xki0015:best-placement#2": {
+   "citation": "Houston, Hayes & MacDonald 2018, Hearing the voices of kinship foster carers in Northern Ireland (54 carers) — https://pureadmin.qub.ac.uk/ws/portalfiles/portal/61988508/Hearing_the_Voice_of_the_Kinship_Foster_Carer_in_Northern_Ireland.pdf",
+   "url": "https://pureadmin.qub.ac.uk/ws/portalfiles/portal/61988508/Hearing_the_Voice_of_the_Kinship_Foster_Carer_in_Northern_Ireland.pdf",
+   "locator": "respite/support needs most evident and unmet; stress at placement start",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xki0015:best-placement#3": {
+   "citation": "Houston, Hayes & MacDonald 2018, Hearing the voices of kinship foster carers in Northern Ireland (54 carers) — https://pureadmin.qub.ac.uk/ws/portalfiles/portal/61988508/Hearing_the_Voice_of_the_Kinship_Foster_Carer_in_Northern_Ireland.pdf",
+   "url": "https://pureadmin.qub.ac.uk/ws/portalfiles/portal/61988508/Hearing_the_Voice_of_the_Kinship_Foster_Carer_in_Northern_Ireland.pdf",
+   "locator": "respite/support needs most evident and unmet; stress at placement start",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xki0015:kin-first#1": {
+   "citation": "Grandparents raising grandchildren research update, Hazelden Betty Ford / Census 2016 — https://www.hazeldenbettyford.org/research-studies/addiction-research/grandparents-raising-grandchildren",
+   "url": "https://www.hazeldenbettyford.org/research-studies/addiction-research/grandparents-raising-grandchildren",
+   "locator": "stability/feeling loved; stressors",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xki0015:kin-first#2": {
+   "citation": "Grandparents raising grandchildren research update, Hazelden Betty Ford / Census 2016 — https://www.hazeldenbettyford.org/research-studies/addiction-research/grandparents-raising-grandchildren",
+   "url": "https://www.hazeldenbettyford.org/research-studies/addiction-research/grandparents-raising-grandchildren",
+   "locator": "stability/feeling loved; stressors",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xki0015:kin-first#3": {
+   "citation": "Grandparents raising grandchildren research update, Hazelden Betty Ford / Census 2016 — https://www.hazeldenbettyford.org/research-studies/addiction-research/grandparents-raising-grandchildren",
+   "url": "https://www.hazeldenbettyford.org/research-studies/addiction-research/grandparents-raising-grandchildren",
+   "locator": "stability/feeling loved; stressors",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xki0016:assisted-commodifies#1": {
+   "citation": "Smietana 2017, Affective de-commodifying, economic de-kinning (37 gay fathers, 20 surrogates) — https://ideas.repec.org/a/sae/socres/v22y2017i2p163-175.html",
+   "url": "https://ideas.repec.org/a/sae/socres/v22y2017i2p163-175.html",
+   "locator": "compensation de-kins surrogate, cements intended fathers' rights; founded on women's lower socio-economic status; gift narrative eases commodification",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xki0016:assisted-commodifies#2": {
+   "citation": "Smietana 2017, Affective de-commodifying, economic de-kinning (37 gay fathers, 20 surrogates) — https://ideas.repec.org/a/sae/socres/v22y2017i2p163-175.html",
+   "url": "https://ideas.repec.org/a/sae/socres/v22y2017i2p163-175.html",
+   "locator": "compensation de-kins surrogate, cements intended fathers' rights; founded on women's lower socio-economic status; gift narrative eases commodification",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xki0016:assisted-commodifies#3": {
+   "citation": "Smietana 2017, Affective de-commodifying, economic de-kinning (37 gay fathers, 20 surrogates) — https://ideas.repec.org/a/sae/socres/v22y2017i2p163-175.html",
+   "url": "https://ideas.repec.org/a/sae/socres/v22y2017i2p163-175.html",
+   "locator": "compensation de-kins surrogate, cements intended fathers' rights; founded on women's lower socio-economic status; gift narrative eases commodification",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xki0016:assisted-is-kinmaking#1": {
+   "citation": "Teman & Berend 2018, Israeli and US surrogates speak about kinship and parenthood — https://www.researchgate.net/publication/326140568_Surrogate_non-motherhood_Israeli_and_US_surrogates_speak_about_kinship_and_parenthood",
+   "url": "https://www.researchgate.net/publication/326140568_Surrogate_non-motherhood_Israeli_and_US_surrogates_speak_about_kinship_and_parenthood",
+   "locator": "surrogates: intent/genetics mark parenthood; fictive kin with intended parents; exceptional moral work",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xki0016:assisted-is-kinmaking#2": {
+   "citation": "Teman & Berend 2018, Israeli and US surrogates speak about kinship and parenthood — https://www.researchgate.net/publication/326140568_Surrogate_non-motherhood_Israeli_and_US_surrogates_speak_about_kinship_and_parenthood",
+   "url": "https://www.researchgate.net/publication/326140568_Surrogate_non-motherhood_Israeli_and_US_surrogates_speak_about_kinship_and_parenthood",
+   "locator": "surrogates: intent/genetics mark parenthood; fictive kin with intended parents; exceptional moral work",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xki0016:assisted-is-kinmaking#3": {
+   "citation": "Teman & Berend 2018, Israeli and US surrogates speak about kinship and parenthood — https://www.researchgate.net/publication/326140568_Surrogate_non-motherhood_Israeli_and_US_surrogates_speak_about_kinship_and_parenthood",
+   "url": "https://www.researchgate.net/publication/326140568_Surrogate_non-motherhood_Israeli_and_US_surrogates_speak_about_kinship_and_parenthood",
+   "locator": "surrogates: intent/genetics mark parenthood; fictive kin with intended parents; exceptional moral work",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xki0017:parents-raise#1": {
+   "citation": "Kenkel et al. 2017 alloparenting review; cooperative breeding — https://pmc.ncbi.nlm.nih.gov/articles/PMC5768312/",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5768312/",
+   "locator": "alloparenting; cooperative breeding; kibbutz note via communal childcare history search | pole-specific passage not located; inference labelled, debt named",
+   "decision": "source-informed-inference",
+   "record": "evidence.tsv"
+  },
+  "R:xki0017:parents-raise#2": {
+   "citation": "Kenkel et al. 2017 alloparenting review; cooperative breeding — https://pmc.ncbi.nlm.nih.gov/articles/PMC5768312/",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5768312/",
+   "locator": "alloparenting; cooperative breeding; kibbutz note via communal childcare history search | pole-specific passage not located; inference labelled, debt named",
+   "decision": "source-informed-inference",
+   "record": "evidence.tsv"
+  },
+  "R:xki0017:parents-raise#3": {
+   "citation": "Kenkel et al. 2017 alloparenting review; cooperative breeding — https://pmc.ncbi.nlm.nih.gov/articles/PMC5768312/",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5768312/",
+   "locator": "alloparenting; cooperative breeding; kibbutz note via communal childcare history search | pole-specific passage not located; inference labelled, debt named",
+   "decision": "source-informed-inference",
+   "record": "evidence.tsv"
+  },
+  "R:xki0017:village-raises#1": {
+   "citation": "Kenkel et al. 2017 alloparenting review; cooperative breeding — https://pmc.ncbi.nlm.nih.gov/articles/PMC5768312/",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5768312/",
+   "locator": "alloparenting; cooperative breeding; kibbutz note via communal childcare history search",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xki0017:village-raises#2": {
+   "citation": "Kenkel et al. 2017 alloparenting review; cooperative breeding — https://pmc.ncbi.nlm.nih.gov/articles/PMC5768312/",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5768312/",
+   "locator": "alloparenting; cooperative breeding; kibbutz note via communal childcare history search",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xki0017:village-raises#3": {
+   "citation": "Kenkel et al. 2017 alloparenting review; cooperative breeding — https://pmc.ncbi.nlm.nih.gov/articles/PMC5768312/",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5768312/",
+   "locator": "alloparenting; cooperative breeding; kibbutz note via communal childcare history search",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xki0018:gentle-autonomy#1": {
+   "citation": "Baumrind/Maccoby-Martin parenting styles research summary — https://www.nature.com/nature-index/topics/l4/parenting-styles-and-child-behavioral-outcomes",
+   "url": "https://www.nature.com/nature-index/topics/l4/parenting-styles-and-child-behavioral-outcomes",
+   "locator": "authoritative warmth+structure vs authoritarian/permissive outcomes",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xki0018:gentle-autonomy#2": {
+   "citation": "Baumrind/Maccoby-Martin parenting styles research summary — https://www.nature.com/nature-index/topics/l4/parenting-styles-and-child-behavioral-outcomes",
+   "url": "https://www.nature.com/nature-index/topics/l4/parenting-styles-and-child-behavioral-outcomes",
+   "locator": "authoritative warmth+structure vs authoritarian/permissive outcomes",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xki0018:gentle-autonomy#3": {
+   "citation": "Baumrind/Maccoby-Martin parenting styles research summary — https://www.nature.com/nature-index/topics/l4/parenting-styles-and-child-behavioral-outcomes",
+   "url": "https://www.nature.com/nature-index/topics/l4/parenting-styles-and-child-behavioral-outcomes",
+   "locator": "authoritative warmth+structure vs authoritarian/permissive outcomes",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xki0018:strict-structure#1": {
+   "citation": "Baumrind/Maccoby-Martin parenting styles research summary — https://www.nature.com/nature-index/topics/l4/parenting-styles-and-child-behavioral-outcomes",
+   "url": "https://www.nature.com/nature-index/topics/l4/parenting-styles-and-child-behavioral-outcomes",
+   "locator": "authoritative warmth+structure vs authoritarian/permissive outcomes | pole-specific passage not located; inference labelled, debt named",
+   "decision": "source-informed-inference",
+   "record": "evidence.tsv"
+  },
+  "R:xki0018:strict-structure#2": {
+   "citation": "Baumrind/Maccoby-Martin parenting styles research summary — https://www.nature.com/nature-index/topics/l4/parenting-styles-and-child-behavioral-outcomes",
+   "url": "https://www.nature.com/nature-index/topics/l4/parenting-styles-and-child-behavioral-outcomes",
+   "locator": "authoritative warmth+structure vs authoritarian/permissive outcomes | pole-specific passage not located; inference labelled, debt named",
+   "decision": "source-informed-inference",
+   "record": "evidence.tsv"
+  },
+  "R:xki0018:strict-structure#3": {
+   "citation": "Baumrind/Maccoby-Martin parenting styles research summary — https://www.nature.com/nature-index/topics/l4/parenting-styles-and-child-behavioral-outcomes",
+   "url": "https://www.nature.com/nature-index/topics/l4/parenting-styles-and-child-behavioral-outcomes",
+   "locator": "authoritative warmth+structure vs authoritarian/permissive outcomes | pole-specific passage not located; inference labelled, debt named",
+   "decision": "source-informed-inference",
+   "record": "evidence.tsv"
+  },
+  "R:xki0019:grandparents-central#1": {
+   "citation": "Allomothering / grandmother hypothesis; kinship care sources — https://en.wikipedia.org/wiki/Allomothering_in_humans",
+   "url": "https://en.wikipedia.org/wiki/Allomothering_in_humans",
+   "locator": "grandmothers as allomothers; food provisioning and childcare",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xki0019:grandparents-central#2": {
+   "citation": "Allomothering / grandmother hypothesis; kinship care sources — https://en.wikipedia.org/wiki/Allomothering_in_humans",
+   "url": "https://en.wikipedia.org/wiki/Allomothering_in_humans",
+   "locator": "grandmothers as allomothers; food provisioning and childcare",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xki0019:grandparents-central#3": {
+   "citation": "Allomothering / grandmother hypothesis; kinship care sources — https://en.wikipedia.org/wiki/Allomothering_in_humans",
+   "url": "https://en.wikipedia.org/wiki/Allomothering_in_humans",
+   "locator": "grandmothers as allomothers; food provisioning and childcare",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xki0019:grandparents-supporting#1": {
+   "citation": "Allomothering / grandmother hypothesis; kinship care sources — https://en.wikipedia.org/wiki/Allomothering_in_humans",
+   "url": "https://en.wikipedia.org/wiki/Allomothering_in_humans",
+   "locator": "grandmothers as allomothers; food provisioning and childcare | pole-specific passage not located; inference labelled, debt named",
+   "decision": "source-informed-inference",
+   "record": "evidence.tsv"
+  },
+  "R:xki0019:grandparents-supporting#2": {
+   "citation": "Allomothering / grandmother hypothesis; kinship care sources — https://en.wikipedia.org/wiki/Allomothering_in_humans",
+   "url": "https://en.wikipedia.org/wiki/Allomothering_in_humans",
+   "locator": "grandmothers as allomothers; food provisioning and childcare | pole-specific passage not located; inference labelled, debt named",
+   "decision": "source-informed-inference",
+   "record": "evidence.tsv"
+  },
+  "R:xki0019:grandparents-supporting#3": {
+   "citation": "Allomothering / grandmother hypothesis; kinship care sources — https://en.wikipedia.org/wiki/Allomothering_in_humans",
+   "url": "https://en.wikipedia.org/wiki/Allomothering_in_humans",
+   "locator": "grandmothers as allomothers; food provisioning and childcare | pole-specific passage not located; inference labelled, debt named",
+   "decision": "source-informed-inference",
+   "record": "evidence.tsv"
+  },
+  "R:xki0020:obedience-owed#1": {
+   "citation": "Filial piety / filial support obligations, Ageing & Society 2022, 42:2556-2587 — https://cris.unibo.it/bitstream/11585/832772/4/Older%20parents%20and%20filial%20support%20obligations.pdf",
+   "url": "https://cris.unibo.it/bitstream/11585/832772/4/Older%20parents%20and%20filial%20support%20obligations.pdf",
+   "locator": "delayed reciprocity; xiao respect/support/care; residential autonomy preference",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xki0020:obedience-owed#2": {
+   "citation": "Filial piety / filial support obligations, Ageing & Society 2022, 42:2556-2587 — https://cris.unibo.it/bitstream/11585/832772/4/Older%20parents%20and%20filial%20support%20obligations.pdf",
+   "url": "https://cris.unibo.it/bitstream/11585/832772/4/Older%20parents%20and%20filial%20support%20obligations.pdf",
+   "locator": "delayed reciprocity; xiao respect/support/care; residential autonomy preference",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xki0020:obedience-owed#3": {
+   "citation": "Filial piety / filial support obligations, Ageing & Society 2022, 42:2556-2587 — https://cris.unibo.it/bitstream/11585/832772/4/Older%20parents%20and%20filial%20support%20obligations.pdf",
+   "url": "https://cris.unibo.it/bitstream/11585/832772/4/Older%20parents%20and%20filial%20support%20obligations.pdf",
+   "locator": "delayed reciprocity; xiao respect/support/care; residential autonomy preference",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xki0020:respect-earned#1": {
+   "citation": "Filial piety / filial support obligations, Ageing & Society 2022, 42:2556-2587 — https://cris.unibo.it/bitstream/11585/832772/4/Older%20parents%20and%20filial%20support%20obligations.pdf",
+   "url": "https://cris.unibo.it/bitstream/11585/832772/4/Older%20parents%20and%20filial%20support%20obligations.pdf",
+   "locator": "delayed reciprocity; xiao respect/support/care; residential autonomy preference | pole-specific passage not located; inference labelled, debt named",
+   "decision": "source-informed-inference",
+   "record": "evidence.tsv"
+  },
+  "R:xki0020:respect-earned#2": {
+   "citation": "Filial piety / filial support obligations, Ageing & Society 2022, 42:2556-2587 — https://cris.unibo.it/bitstream/11585/832772/4/Older%20parents%20and%20filial%20support%20obligations.pdf",
+   "url": "https://cris.unibo.it/bitstream/11585/832772/4/Older%20parents%20and%20filial%20support%20obligations.pdf",
+   "locator": "delayed reciprocity; xiao respect/support/care; residential autonomy preference | pole-specific passage not located; inference labelled, debt named",
+   "decision": "source-informed-inference",
+   "record": "evidence.tsv"
+  },
+  "R:xki0020:respect-earned#3": {
+   "citation": "Filial piety / filial support obligations, Ageing & Society 2022, 42:2556-2587 — https://cris.unibo.it/bitstream/11585/832772/4/Older%20parents%20and%20filial%20support%20obligations.pdf",
+   "url": "https://cris.unibo.it/bitstream/11585/832772/4/Older%20parents%20and%20filial%20support%20obligations.pdf",
+   "locator": "delayed reciprocity; xiao respect/support/care; residential autonomy preference | pole-specific passage not located; inference labelled, debt named",
+   "decision": "source-informed-inference",
+   "record": "evidence.tsv"
+  },
+  "R:xki0022:identical-treatment#1": {
+   "citation": "Reczek et al., Pathways to Adult Sibling Estrangement, J Marriage & Family (39 interviews) — https://onlinelibrary.wiley.com/doi/10.1111/jomf.70116",
+   "url": "https://onlinelibrary.wiley.com/doi/10.1111/jomf.70116",
+   "locator": "parental partisanship/favouritism, absent foundations, risk containment",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xki0022:identical-treatment#2": {
+   "citation": "Reczek et al., Pathways to Adult Sibling Estrangement, J Marriage & Family (39 interviews) — https://onlinelibrary.wiley.com/doi/10.1111/jomf.70116",
+   "url": "https://onlinelibrary.wiley.com/doi/10.1111/jomf.70116",
+   "locator": "parental partisanship/favouritism, absent foundations, risk containment",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xki0022:identical-treatment#3": {
+   "citation": "Reczek et al., Pathways to Adult Sibling Estrangement, J Marriage & Family (39 interviews) — https://onlinelibrary.wiley.com/doi/10.1111/jomf.70116",
+   "url": "https://onlinelibrary.wiley.com/doi/10.1111/jomf.70116",
+   "locator": "parental partisanship/favouritism, absent foundations, risk containment",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xki0022:need-based-treatment#1": {
+   "citation": "Reczek et al., Pathways to Adult Sibling Estrangement, J Marriage & Family (39 interviews) — https://onlinelibrary.wiley.com/doi/10.1111/jomf.70116",
+   "url": "https://onlinelibrary.wiley.com/doi/10.1111/jomf.70116",
+   "locator": "parental partisanship/favouritism, absent foundations, risk containment | pole-specific passage not located; inference labelled, debt named",
+   "decision": "source-informed-inference",
+   "record": "evidence.tsv"
+  },
+  "R:xki0022:need-based-treatment#2": {
+   "citation": "Reczek et al., Pathways to Adult Sibling Estrangement, J Marriage & Family (39 interviews) — https://onlinelibrary.wiley.com/doi/10.1111/jomf.70116",
+   "url": "https://onlinelibrary.wiley.com/doi/10.1111/jomf.70116",
+   "locator": "parental partisanship/favouritism, absent foundations, risk containment | pole-specific passage not located; inference labelled, debt named",
+   "decision": "source-informed-inference",
+   "record": "evidence.tsv"
+  },
+  "R:xki0022:need-based-treatment#3": {
+   "citation": "Reczek et al., Pathways to Adult Sibling Estrangement, J Marriage & Family (39 interviews) — https://onlinelibrary.wiley.com/doi/10.1111/jomf.70116",
+   "url": "https://onlinelibrary.wiley.com/doi/10.1111/jomf.70116",
+   "locator": "parental partisanship/favouritism, absent foundations, risk containment | pole-specific passage not located; inference labelled, debt named",
+   "decision": "source-informed-inference",
+   "record": "evidence.tsv"
+  },
+  "R:xki0023:multigen-home#1": {
+   "citation": "Pew Research Center, Multigenerational households, 24 Mar 2022 (Census CPS) — https://www.pewresearch.org/social-trends/2022/03/24/the-demographics-of-multigenerational-households",
+   "url": "https://www.pewresearch.org/social-trends/2022/03/24/the-demographics-of-multigenerational-households",
+   "locator": "context prevalence only (18% of US population, 59.7m in 2021), not a preference measure, so no pole statistic; finances/caregiving reasons, rewarding vs stressful",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xki0023:multigen-home#2": {
+   "citation": "Pew Research Center, Multigenerational households, 24 Mar 2022 (Census CPS) — https://www.pewresearch.org/social-trends/2022/03/24/the-demographics-of-multigenerational-households",
+   "url": "https://www.pewresearch.org/social-trends/2022/03/24/the-demographics-of-multigenerational-households",
+   "locator": "context prevalence only (18% of US population, 59.7m in 2021), not a preference measure, so no pole statistic; finances/caregiving reasons, rewarding vs stressful",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xki0023:multigen-home#3": {
+   "citation": "Pew Research Center, Multigenerational households, 24 Mar 2022 (Census CPS) — https://www.pewresearch.org/social-trends/2022/03/24/the-demographics-of-multigenerational-households",
+   "url": "https://www.pewresearch.org/social-trends/2022/03/24/the-demographics-of-multigenerational-households",
+   "locator": "context prevalence only (18% of US population, 59.7m in 2021), not a preference measure, so no pole statistic; finances/caregiving reasons, rewarding vs stressful",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xki0023:separate-homes#1": {
+   "citation": "de Vaus & Qu, AIFS living-alone research (privacy/independence/freedom reasons) — https://aifs.gov.au/research/research-reports/nature-living-alone-australia",
+   "url": "https://aifs.gov.au/research/research-reports/nature-living-alone-australia",
+   "locator": "privacy and freedom as stated goods; nonexclusive responses, no pole statistic",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xki0023:separate-homes#2": {
+   "citation": "de Vaus & Qu, AIFS living-alone research (privacy/independence/freedom reasons) — https://aifs.gov.au/research/research-reports/nature-living-alone-australia",
+   "url": "https://aifs.gov.au/research/research-reports/nature-living-alone-australia",
+   "locator": "privacy and freedom as stated goods; nonexclusive responses, no pole statistic",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xki0023:separate-homes#3": {
+   "citation": "de Vaus & Qu, AIFS living-alone research (privacy/independence/freedom reasons) — https://aifs.gov.au/research/research-reports/nature-living-alone-australia",
+   "url": "https://aifs.gov.au/research/research-reports/nature-living-alone-australia",
+   "locator": "privacy and freedom as stated goods; nonexclusive responses, no pole statistic",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xki0024:support-continues#1": {
+   "citation": "JG Wentworth lending survey 2025 via StudyFinds; Bankrate 2021 — https://studyfinds.com/who-americans-borrow-money-from-most-why-it-backfires/",
+   "url": "https://studyfinds.com/who-americans-borrow-money-from-most-why-it-backfires/",
+   "locator": "context only: conflict reported among those with a family/friend money transaction; conflict is not a never-lend preference, so no pole statistic | pole-specific passage not located; inference labelled, debt named",
+   "decision": "source-informed-inference",
+   "record": "evidence.tsv"
+  },
+  "R:xki0024:support-continues#2": {
+   "citation": "JG Wentworth lending survey 2025 via StudyFinds; Bankrate 2021 — https://studyfinds.com/who-americans-borrow-money-from-most-why-it-backfires/",
+   "url": "https://studyfinds.com/who-americans-borrow-money-from-most-why-it-backfires/",
+   "locator": "context only: conflict reported among those with a family/friend money transaction; conflict is not a never-lend preference, so no pole statistic | pole-specific passage not located; inference labelled, debt named",
+   "decision": "source-informed-inference",
+   "record": "evidence.tsv"
+  },
+  "R:xki0024:support-continues#3": {
+   "citation": "JG Wentworth lending survey 2025 via StudyFinds; Bankrate 2021 — https://studyfinds.com/who-americans-borrow-money-from-most-why-it-backfires/",
+   "url": "https://studyfinds.com/who-americans-borrow-money-from-most-why-it-backfires/",
+   "locator": "context only: conflict reported among those with a family/friend money transaction; conflict is not a never-lend preference, so no pole statistic | pole-specific passage not located; inference labelled, debt named",
+   "decision": "source-informed-inference",
+   "record": "evidence.tsv"
+  },
+  "R:xki0024:support-ends#1": {
+   "citation": "JG Wentworth lending survey 2025 via StudyFinds; Bankrate 2021 — https://studyfinds.com/who-americans-borrow-money-from-most-why-it-backfires/",
+   "url": "https://studyfinds.com/who-americans-borrow-money-from-most-why-it-backfires/",
+   "locator": "context only: conflict reported among those with a family/friend money transaction; conflict is not a never-lend preference, so no pole statistic | pole-specific passage not located; inference labelled, debt named",
+   "decision": "source-informed-inference",
+   "record": "evidence.tsv"
+  },
+  "R:xki0024:support-ends#2": {
+   "citation": "JG Wentworth lending survey 2025 via StudyFinds; Bankrate 2021 — https://studyfinds.com/who-americans-borrow-money-from-most-why-it-backfires/",
+   "url": "https://studyfinds.com/who-americans-borrow-money-from-most-why-it-backfires/",
+   "locator": "context only: conflict reported among those with a family/friend money transaction; conflict is not a never-lend preference, so no pole statistic | pole-specific passage not located; inference labelled, debt named",
+   "decision": "source-informed-inference",
+   "record": "evidence.tsv"
+  },
+  "R:xki0024:support-ends#3": {
+   "citation": "JG Wentworth lending survey 2025 via StudyFinds; Bankrate 2021 — https://studyfinds.com/who-americans-borrow-money-from-most-why-it-backfires/",
+   "url": "https://studyfinds.com/who-americans-borrow-money-from-most-why-it-backfires/",
+   "locator": "context only: conflict reported among those with a family/friend money transaction; conflict is not a never-lend preference, so no pole statistic | pole-specific passage not located; inference labelled, debt named",
+   "decision": "source-informed-inference",
+   "record": "evidence.tsv"
+  },
+  "R:xki0025:care-is-chosen#1": {
+   "citation": "Filial obligations Italy qualitative study, Ageing & Society 2022 — https://cris.unibo.it/bitstream/11585/832772/4/Older%20parents%20and%20filial%20support%20obligations.pdf",
+   "url": "https://cris.unibo.it/bitstream/11585/832772/4/Older%20parents%20and%20filial%20support%20obligations.pdf",
+   "locator": "delayed reciprocity, paid caregiver acceptability varies, gender bias in care attribution",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xki0025:care-is-chosen#2": {
+   "citation": "Filial obligations Italy qualitative study, Ageing & Society 2022 — https://cris.unibo.it/bitstream/11585/832772/4/Older%20parents%20and%20filial%20support%20obligations.pdf",
+   "url": "https://cris.unibo.it/bitstream/11585/832772/4/Older%20parents%20and%20filial%20support%20obligations.pdf",
+   "locator": "delayed reciprocity, paid caregiver acceptability varies, gender bias in care attribution",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xki0025:care-is-chosen#3": {
+   "citation": "Filial obligations Italy qualitative study, Ageing & Society 2022 — https://cris.unibo.it/bitstream/11585/832772/4/Older%20parents%20and%20filial%20support%20obligations.pdf",
+   "url": "https://cris.unibo.it/bitstream/11585/832772/4/Older%20parents%20and%20filial%20support%20obligations.pdf",
+   "locator": "delayed reciprocity, paid caregiver acceptability varies, gender bias in care attribution",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xki0025:care-is-duty#1": {
+   "citation": "Filial obligations Italy qualitative study, Ageing & Society 2022 — https://cris.unibo.it/bitstream/11585/832772/4/Older%20parents%20and%20filial%20support%20obligations.pdf",
+   "url": "https://cris.unibo.it/bitstream/11585/832772/4/Older%20parents%20and%20filial%20support%20obligations.pdf",
+   "locator": "delayed reciprocity, paid caregiver acceptability varies, gender bias in care attribution",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xki0025:care-is-duty#2": {
+   "citation": "Filial obligations Italy qualitative study, Ageing & Society 2022 — https://cris.unibo.it/bitstream/11585/832772/4/Older%20parents%20and%20filial%20support%20obligations.pdf",
+   "url": "https://cris.unibo.it/bitstream/11585/832772/4/Older%20parents%20and%20filial%20support%20obligations.pdf",
+   "locator": "delayed reciprocity, paid caregiver acceptability varies, gender bias in care attribution",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xki0025:care-is-duty#3": {
+   "citation": "Filial obligations Italy qualitative study, Ageing & Society 2022 — https://cris.unibo.it/bitstream/11585/832772/4/Older%20parents%20and%20filial%20support%20obligations.pdf",
+   "url": "https://cris.unibo.it/bitstream/11585/832772/4/Older%20parents%20and%20filial%20support%20obligations.pdf",
+   "locator": "delayed reciprocity, paid caregiver acceptability varies, gender bias in care attribution",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xki0026:obligation-continues#1": {
+   "citation": "Filial obligations Italy qualitative study, Ageing & Society 2022 — https://cris.unibo.it/bitstream/11585/832772/4/Older%20parents%20and%20filial%20support%20obligations.pdf",
+   "url": "https://cris.unibo.it/bitstream/11585/832772/4/Older%20parents%20and%20filial%20support%20obligations.pdf",
+   "locator": "delayed reciprocity, paid caregiver acceptability varies, gender bias in care attribution | pole-specific passage not located; inference labelled, debt named",
+   "decision": "source-informed-inference",
+   "record": "evidence.tsv"
+  },
+  "R:xki0026:obligation-continues#2": {
+   "citation": "Filial obligations Italy qualitative study, Ageing & Society 2022 — https://cris.unibo.it/bitstream/11585/832772/4/Older%20parents%20and%20filial%20support%20obligations.pdf",
+   "url": "https://cris.unibo.it/bitstream/11585/832772/4/Older%20parents%20and%20filial%20support%20obligations.pdf",
+   "locator": "delayed reciprocity, paid caregiver acceptability varies, gender bias in care attribution | pole-specific passage not located; inference labelled, debt named",
+   "decision": "source-informed-inference",
+   "record": "evidence.tsv"
+  },
+  "R:xki0026:obligation-continues#3": {
+   "citation": "Filial obligations Italy qualitative study, Ageing & Society 2022 — https://cris.unibo.it/bitstream/11585/832772/4/Older%20parents%20and%20filial%20support%20obligations.pdf",
+   "url": "https://cris.unibo.it/bitstream/11585/832772/4/Older%20parents%20and%20filial%20support%20obligations.pdf",
+   "locator": "delayed reciprocity, paid caregiver acceptability varies, gender bias in care attribution | pole-specific passage not located; inference labelled, debt named",
+   "decision": "source-informed-inference",
+   "record": "evidence.tsv"
+  },
+  "R:xki0026:obligation-transfers#1": {
+   "citation": "Filial obligations Italy qualitative study, Ageing & Society 2022 — https://cris.unibo.it/bitstream/11585/832772/4/Older%20parents%20and%20filial%20support%20obligations.pdf",
+   "url": "https://cris.unibo.it/bitstream/11585/832772/4/Older%20parents%20and%20filial%20support%20obligations.pdf",
+   "locator": "paid caregiver acceptability varies by family; residential autonomy preference",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xki0026:obligation-transfers#2": {
+   "citation": "Filial obligations Italy qualitative study, Ageing & Society 2022 — https://cris.unibo.it/bitstream/11585/832772/4/Older%20parents%20and%20filial%20support%20obligations.pdf",
+   "url": "https://cris.unibo.it/bitstream/11585/832772/4/Older%20parents%20and%20filial%20support%20obligations.pdf",
+   "locator": "paid caregiver acceptability varies by family; residential autonomy preference",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xki0026:obligation-transfers#3": {
+   "citation": "Filial obligations Italy qualitative study, Ageing & Society 2022 — https://cris.unibo.it/bitstream/11585/832772/4/Older%20parents%20and%20filial%20support%20obligations.pdf",
+   "url": "https://cris.unibo.it/bitstream/11585/832772/4/Older%20parents%20and%20filial%20support%20obligations.pdf",
+   "locator": "paid caregiver acceptability varies by family; residential autonomy preference",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xki0027:sandwich-honoured#1": {
+   "citation": "AARP & National Alliance for Caregiving, Caregiving in the U.S. 2025 — https://www.aarp.org/states/maryland/caregiving-report/",
+   "url": "https://www.aarp.org/states/maryland/caregiving-report/",
+   "locator": "caregiver strain; sandwich care; financial/health strain (context counts kept out of pole slots) | pole-specific passage not located; inference labelled, debt named",
+   "decision": "source-informed-inference",
+   "record": "evidence.tsv"
+  },
+  "R:xki0027:sandwich-honoured#2": {
+   "citation": "AARP & National Alliance for Caregiving, Caregiving in the U.S. 2025 — https://www.aarp.org/states/maryland/caregiving-report/",
+   "url": "https://www.aarp.org/states/maryland/caregiving-report/",
+   "locator": "caregiver strain; sandwich care; financial/health strain (context counts kept out of pole slots) | pole-specific passage not located; inference labelled, debt named",
+   "decision": "source-informed-inference",
+   "record": "evidence.tsv"
+  },
+  "R:xki0027:sandwich-honoured#3": {
+   "citation": "AARP & National Alliance for Caregiving, Caregiving in the U.S. 2025 — https://www.aarp.org/states/maryland/caregiving-report/",
+   "url": "https://www.aarp.org/states/maryland/caregiving-report/",
+   "locator": "caregiver strain; sandwich care; financial/health strain (context counts kept out of pole slots) | pole-specific passage not located; inference labelled, debt named",
+   "decision": "source-informed-inference",
+   "record": "evidence.tsv"
+  },
+  "R:xki0027:sandwich-unsustainable#1": {
+   "citation": "AARP & National Alliance for Caregiving, Caregiving in the U.S. 2025 — https://www.aarp.org/states/maryland/caregiving-report/",
+   "url": "https://www.aarp.org/states/maryland/caregiving-report/",
+   "locator": "caregiver strain; sandwich care; financial/health strain (context counts kept out of pole slots)",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xki0027:sandwich-unsustainable#2": {
+   "citation": "AARP & National Alliance for Caregiving, Caregiving in the U.S. 2025 — https://www.aarp.org/states/maryland/caregiving-report/",
+   "url": "https://www.aarp.org/states/maryland/caregiving-report/",
+   "locator": "caregiver strain; sandwich care; financial/health strain (context counts kept out of pole slots)",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xki0027:sandwich-unsustainable#3": {
+   "citation": "AARP & National Alliance for Caregiving, Caregiving in the U.S. 2025 — https://www.aarp.org/states/maryland/caregiving-report/",
+   "url": "https://www.aarp.org/states/maryland/caregiving-report/",
+   "locator": "caregiver strain; sandwich care; financial/health strain (context counts kept out of pole slots)",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xki0028:capacity-care#1": {
+   "citation": "Reczek et al., Pathways to Adult Sibling Estrangement, J Marriage & Family (39 interviews) — https://onlinelibrary.wiley.com/doi/10.1111/jomf.70116",
+   "url": "https://onlinelibrary.wiley.com/doi/10.1111/jomf.70116",
+   "locator": "parental partisanship/favouritism, absent foundations, risk containment | pole-specific passage not located; inference labelled, debt named",
+   "decision": "source-informed-inference",
+   "record": "evidence.tsv"
+  },
+  "R:xki0028:capacity-care#2": {
+   "citation": "Reczek et al., Pathways to Adult Sibling Estrangement, J Marriage & Family (39 interviews) — https://onlinelibrary.wiley.com/doi/10.1111/jomf.70116",
+   "url": "https://onlinelibrary.wiley.com/doi/10.1111/jomf.70116",
+   "locator": "parental partisanship/favouritism, absent foundations, risk containment | pole-specific passage not located; inference labelled, debt named",
+   "decision": "source-informed-inference",
+   "record": "evidence.tsv"
+  },
+  "R:xki0028:capacity-care#3": {
+   "citation": "Reczek et al., Pathways to Adult Sibling Estrangement, J Marriage & Family (39 interviews) — https://onlinelibrary.wiley.com/doi/10.1111/jomf.70116",
+   "url": "https://onlinelibrary.wiley.com/doi/10.1111/jomf.70116",
+   "locator": "parental partisanship/favouritism, absent foundations, risk containment | pole-specific passage not located; inference labelled, debt named",
+   "decision": "source-informed-inference",
+   "record": "evidence.tsv"
+  },
+  "R:xki0028:equal-care#1": {
+   "citation": "Reczek et al., Pathways to Adult Sibling Estrangement, J Marriage & Family (39 interviews) — https://onlinelibrary.wiley.com/doi/10.1111/jomf.70116",
+   "url": "https://onlinelibrary.wiley.com/doi/10.1111/jomf.70116",
+   "locator": "parental partisanship/favouritism, absent foundations, risk containment | pole-specific passage not located; inference labelled, debt named",
+   "decision": "source-informed-inference",
+   "record": "evidence.tsv"
+  },
+  "R:xki0028:equal-care#2": {
+   "citation": "Reczek et al., Pathways to Adult Sibling Estrangement, J Marriage & Family (39 interviews) — https://onlinelibrary.wiley.com/doi/10.1111/jomf.70116",
+   "url": "https://onlinelibrary.wiley.com/doi/10.1111/jomf.70116",
+   "locator": "parental partisanship/favouritism, absent foundations, risk containment | pole-specific passage not located; inference labelled, debt named",
+   "decision": "source-informed-inference",
+   "record": "evidence.tsv"
+  },
+  "R:xki0028:equal-care#3": {
+   "citation": "Reczek et al., Pathways to Adult Sibling Estrangement, J Marriage & Family (39 interviews) — https://onlinelibrary.wiley.com/doi/10.1111/jomf.70116",
+   "url": "https://onlinelibrary.wiley.com/doi/10.1111/jomf.70116",
+   "locator": "parental partisanship/favouritism, absent foundations, risk containment | pole-specific passage not located; inference labelled, debt named",
+   "decision": "source-informed-inference",
+   "record": "evidence.tsv"
+  },
+  "R:xki0029:family-care-forever#1": {
+   "citation": "Perceptions of people with intellectual disabilities on autonomy and decision-making, J Intellect Disabil Res (15 qualitative studies, 246 people) — http://pmc.ncbi.nlm.nih.gov/articles/PMC12872376/",
+   "url": "http://pmc.ncbi.nlm.nih.gov/articles/PMC12872376/",
+   "locator": "autonomy often not prioritised; decisions made without input; person-centred support | pole-specific passage not located; inference labelled, debt named",
+   "decision": "source-informed-inference",
+   "record": "evidence.tsv"
+  },
+  "R:xki0029:family-care-forever#2": {
+   "citation": "Perceptions of people with intellectual disabilities on autonomy and decision-making, J Intellect Disabil Res (15 qualitative studies, 246 people) — http://pmc.ncbi.nlm.nih.gov/articles/PMC12872376/",
+   "url": "http://pmc.ncbi.nlm.nih.gov/articles/PMC12872376/",
+   "locator": "autonomy often not prioritised; decisions made without input; person-centred support | pole-specific passage not located; inference labelled, debt named",
+   "decision": "source-informed-inference",
+   "record": "evidence.tsv"
+  },
+  "R:xki0029:family-care-forever#3": {
+   "citation": "Perceptions of people with intellectual disabilities on autonomy and decision-making, J Intellect Disabil Res (15 qualitative studies, 246 people) — http://pmc.ncbi.nlm.nih.gov/articles/PMC12872376/",
+   "url": "http://pmc.ncbi.nlm.nih.gov/articles/PMC12872376/",
+   "locator": "autonomy often not prioritised; decisions made without input; person-centred support | pole-specific passage not located; inference labelled, debt named",
+   "decision": "source-informed-inference",
+   "record": "evidence.tsv"
+  },
+  "R:xki0029:supported-independence#1": {
+   "citation": "Autonomy and decision-making synthesis, J Intellect Disabil Res (246 people with intellectual disability) — http://pmc.ncbi.nlm.nih.gov/articles/PMC12872376/",
+   "url": "http://pmc.ncbi.nlm.nih.gov/articles/PMC12872376/",
+   "locator": "'we know what's best for you' / loudest voice themes; autonomy not prioritised; person-centred approaches",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xki0029:supported-independence#2": {
+   "citation": "Autonomy and decision-making synthesis, J Intellect Disabil Res (246 people with intellectual disability) — http://pmc.ncbi.nlm.nih.gov/articles/PMC12872376/",
+   "url": "http://pmc.ncbi.nlm.nih.gov/articles/PMC12872376/",
+   "locator": "'we know what's best for you' / loudest voice themes; autonomy not prioritised; person-centred approaches",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xki0029:supported-independence#3": {
+   "citation": "Autonomy and decision-making synthesis, J Intellect Disabil Res (246 people with intellectual disability) — http://pmc.ncbi.nlm.nih.gov/articles/PMC12872376/",
+   "url": "http://pmc.ncbi.nlm.nih.gov/articles/PMC12872376/",
+   "locator": "'we know what's best for you' / loudest voice themes; autonomy not prioritised; person-centred approaches",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xki0030:private-illness#1": {
+   "citation": "Fred Hutch, Why some patients keep their cancer secret; concealment of lung cancer diagnosis (Psychooncology 2015, n=117) — https://www.fredhutch.org/en/news/center-news/2016/08/why-some-cancer-patients-keep-diagnosis-secret-how-oncologists-guide-privacy.html",
+   "url": "https://www.fredhutch.org/en/news/center-news/2016/08/why-some-cancer-patients-keep-diagnosis-secret-how-oncologists-guide-privacy.html",
+   "locator": "patient voices: not wanting illness to define them, not burdening/alarming others, controlling who knows how much and when. Speaker is the patient; setting is cancer diagnosis disclosure",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xki0030:private-illness#2": {
+   "citation": "Fred Hutch, Why some patients keep their cancer secret; concealment of lung cancer diagnosis (Psychooncology 2015, n=117) — https://www.fredhutch.org/en/news/center-news/2016/08/why-some-cancer-patients-keep-diagnosis-secret-how-oncologists-guide-privacy.html",
+   "url": "https://www.fredhutch.org/en/news/center-news/2016/08/why-some-cancer-patients-keep-diagnosis-secret-how-oncologists-guide-privacy.html",
+   "locator": "patient voices: not wanting illness to define them, not burdening/alarming others, controlling who knows how much and when. Speaker is the patient; setting is cancer diagnosis disclosure",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xki0030:private-illness#3": {
+   "citation": "Fred Hutch, Why some patients keep their cancer secret; concealment of lung cancer diagnosis (Psychooncology 2015, n=117) — https://www.fredhutch.org/en/news/center-news/2016/08/why-some-cancer-patients-keep-diagnosis-secret-how-oncologists-guide-privacy.html",
+   "url": "https://www.fredhutch.org/en/news/center-news/2016/08/why-some-cancer-patients-keep-diagnosis-secret-how-oncologists-guide-privacy.html",
+   "locator": "patient voices: not wanting illness to define them, not burdening/alarming others, controlling who knows how much and when. Speaker is the patient; setting is cancer diagnosis disclosure",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xki0030:share-illness#1": {
+   "citation": "van den Heuvel et al. 2019, How to inform relatives at risk of hereditary diseases (32 studies) — https://researchinformation.umcutrecht.nl/en/publications/how-to-inform-relatives-at-risk-of-hereditary-diseases-a-mixed-me/",
+   "url": "https://researchinformation.umcutrecht.nl/en/publications/how-to-inform-relatives-at-risk-of-hereditary-diseases-a-mixed-me/",
+   "locator": "probands generally feel responsible for informing at-risk relatives; preferences vary; professional support desired. Hereditary-warning setting, named",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xki0030:share-illness#2": {
+   "citation": "van den Heuvel et al. 2019, How to inform relatives at risk of hereditary diseases (32 studies) — https://researchinformation.umcutrecht.nl/en/publications/how-to-inform-relatives-at-risk-of-hereditary-diseases-a-mixed-me/",
+   "url": "https://researchinformation.umcutrecht.nl/en/publications/how-to-inform-relatives-at-risk-of-hereditary-diseases-a-mixed-me/",
+   "locator": "probands generally feel responsible for informing at-risk relatives; preferences vary; professional support desired. Hereditary-warning setting, named",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xki0030:share-illness#3": {
+   "citation": "van den Heuvel et al. 2019, How to inform relatives at risk of hereditary diseases (32 studies) — https://researchinformation.umcutrecht.nl/en/publications/how-to-inform-relatives-at-risk-of-hereditary-diseases-a-mixed-me/",
+   "url": "https://researchinformation.umcutrecht.nl/en/publications/how-to-inform-relatives-at-risk-of-hereditary-diseases-a-mixed-me/",
+   "locator": "probands generally feel responsible for informing at-risk relatives; preferences vary; professional support desired. Hereditary-warning setting, named",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xki0031:family-decides#1": {
+   "citation": "Advance directives and surrogate decision-making literature (NEJM 2010; Clinician.com summary of binding-guidance interviews) — https://www.nejm.org/doi/full/10.1056/NEJMsa0907901",
+   "url": "https://www.nejm.org/doi/full/10.1056/NEJMsa0907901",
+   "locator": "directives associated with preference-consistent care; patients split on directive vs agent authority | pole-specific passage not located; inference labelled, debt named",
+   "decision": "source-informed-inference",
+   "record": "evidence.tsv"
+  },
+  "R:xki0031:family-decides#2": {
+   "citation": "Advance directives and surrogate decision-making literature (NEJM 2010; Clinician.com summary of binding-guidance interviews) — https://www.nejm.org/doi/full/10.1056/NEJMsa0907901",
+   "url": "https://www.nejm.org/doi/full/10.1056/NEJMsa0907901",
+   "locator": "directives associated with preference-consistent care; patients split on directive vs agent authority | pole-specific passage not located; inference labelled, debt named",
+   "decision": "source-informed-inference",
+   "record": "evidence.tsv"
+  },
+  "R:xki0031:family-decides#3": {
+   "citation": "Advance directives and surrogate decision-making literature (NEJM 2010; Clinician.com summary of binding-guidance interviews) — https://www.nejm.org/doi/full/10.1056/NEJMsa0907901",
+   "url": "https://www.nejm.org/doi/full/10.1056/NEJMsa0907901",
+   "locator": "directives associated with preference-consistent care; patients split on directive vs agent authority | pole-specific passage not located; inference labelled, debt named",
+   "decision": "source-informed-inference",
+   "record": "evidence.tsv"
+  },
+  "R:xki0031:person-decides#1": {
+   "citation": "Clinician.com summary of binding-guidance advance-directive interviews (74 patients) — https://www.clinician.com/articles/family-might-have-valid-reasons-to-override-patients-advance-directive",
+   "url": "https://www.clinician.com/articles/family-might-have-valid-reasons-to-override-patients-advance-directive",
+   "locator": "patients choosing directive authority: wishes strictly followed; not burdening family; emotion pulling decisions",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xki0031:person-decides#2": {
+   "citation": "Clinician.com summary of binding-guidance advance-directive interviews (74 patients) — https://www.clinician.com/articles/family-might-have-valid-reasons-to-override-patients-advance-directive",
+   "url": "https://www.clinician.com/articles/family-might-have-valid-reasons-to-override-patients-advance-directive",
+   "locator": "patients choosing directive authority: wishes strictly followed; not burdening family; emotion pulling decisions",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xki0031:person-decides#3": {
+   "citation": "Clinician.com summary of binding-guidance advance-directive interviews (74 patients) — https://www.clinician.com/articles/family-might-have-valid-reasons-to-override-patients-advance-directive",
+   "url": "https://www.clinician.com/articles/family-might-have-valid-reasons-to-override-patients-advance-directive",
+   "locator": "patients choosing directive authority: wishes strictly followed; not burdening family; emotion pulling decisions",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xki0032:limits-are-care#1": {
+   "citation": "AARP & National Alliance for Caregiving, Caregiving in the U.S. 2025 — https://www.aarp.org/states/maryland/caregiving-report/",
+   "url": "https://www.aarp.org/states/maryland/caregiving-report/",
+   "locator": "caregiver strain; sandwich care; financial/health strain (context counts kept out of pole slots)",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xki0032:limits-are-care#2": {
+   "citation": "AARP & National Alliance for Caregiving, Caregiving in the U.S. 2025 — https://www.aarp.org/states/maryland/caregiving-report/",
+   "url": "https://www.aarp.org/states/maryland/caregiving-report/",
+   "locator": "caregiver strain; sandwich care; financial/health strain (context counts kept out of pole slots)",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xki0032:limits-are-care#3": {
+   "citation": "AARP & National Alliance for Caregiving, Caregiving in the U.S. 2025 — https://www.aarp.org/states/maryland/caregiving-report/",
+   "url": "https://www.aarp.org/states/maryland/caregiving-report/",
+   "locator": "caregiver strain; sandwich care; financial/health strain (context counts kept out of pole slots)",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xki0032:no-limits#1": {
+   "citation": "AARP & National Alliance for Caregiving, Caregiving in the U.S. 2025 — https://www.aarp.org/states/maryland/caregiving-report/",
+   "url": "https://www.aarp.org/states/maryland/caregiving-report/",
+   "locator": "caregiver strain; sandwich care; financial/health strain (context counts kept out of pole slots) | pole-specific passage not located; inference labelled, debt named",
+   "decision": "source-informed-inference",
+   "record": "evidence.tsv"
+  },
+  "R:xki0032:no-limits#2": {
+   "citation": "AARP & National Alliance for Caregiving, Caregiving in the U.S. 2025 — https://www.aarp.org/states/maryland/caregiving-report/",
+   "url": "https://www.aarp.org/states/maryland/caregiving-report/",
+   "locator": "caregiver strain; sandwich care; financial/health strain (context counts kept out of pole slots) | pole-specific passage not located; inference labelled, debt named",
+   "decision": "source-informed-inference",
+   "record": "evidence.tsv"
+  },
+  "R:xki0032:no-limits#3": {
+   "citation": "AARP & National Alliance for Caregiving, Caregiving in the U.S. 2025 — https://www.aarp.org/states/maryland/caregiving-report/",
+   "url": "https://www.aarp.org/states/maryland/caregiving-report/",
+   "locator": "caregiver strain; sandwich care; financial/health strain (context counts kept out of pole slots) | pole-specific passage not located; inference labelled, debt named",
+   "decision": "source-informed-inference",
+   "record": "evidence.tsv"
+  },
+  "R:xki0033:never-cut-off#1": {
+   "citation": "Estrangement research summary: YouGov 2025; Pillemer Cornell 2020; NLSY79 — https://therapygroupdc.com/therapist-dc-blog/family-estrangement-why-do-adult-children-cut-ties/",
+   "url": "https://therapygroupdc.com/therapist-dc-blog/family-estrangement-why-do-adult-children-cut-ties/",
+   "locator": "context only: being estranged can be imposed and does not measure endorsement of a right to cut contact, so no pole statistic; manipulation/abuse/betrayal reasons | pole-specific passage not located; inference labelled, debt named",
+   "decision": "source-informed-inference",
+   "record": "evidence.tsv"
+  },
+  "R:xki0033:never-cut-off#2": {
+   "citation": "Estrangement research summary: YouGov 2025; Pillemer Cornell 2020; NLSY79 — https://therapygroupdc.com/therapist-dc-blog/family-estrangement-why-do-adult-children-cut-ties/",
+   "url": "https://therapygroupdc.com/therapist-dc-blog/family-estrangement-why-do-adult-children-cut-ties/",
+   "locator": "context only: being estranged can be imposed and does not measure endorsement of a right to cut contact, so no pole statistic; manipulation/abuse/betrayal reasons | pole-specific passage not located; inference labelled, debt named",
+   "decision": "source-informed-inference",
+   "record": "evidence.tsv"
+  },
+  "R:xki0033:never-cut-off#3": {
+   "citation": "Estrangement research summary: YouGov 2025; Pillemer Cornell 2020; NLSY79 — https://therapygroupdc.com/therapist-dc-blog/family-estrangement-why-do-adult-children-cut-ties/",
+   "url": "https://therapygroupdc.com/therapist-dc-blog/family-estrangement-why-do-adult-children-cut-ties/",
+   "locator": "context only: being estranged can be imposed and does not measure endorsement of a right to cut contact, so no pole statistic; manipulation/abuse/betrayal reasons | pole-specific passage not located; inference labelled, debt named",
+   "decision": "source-informed-inference",
+   "record": "evidence.tsv"
+  },
+  "R:xki0033:no-contact-right#1": {
+   "citation": "Estrangement research summary: YouGov 2025; Pillemer Cornell 2020; NLSY79 — https://therapygroupdc.com/therapist-dc-blog/family-estrangement-why-do-adult-children-cut-ties/",
+   "url": "https://therapygroupdc.com/therapist-dc-blog/family-estrangement-why-do-adult-children-cut-ties/",
+   "locator": "context only: being estranged can be imposed and does not measure endorsement of a right to cut contact, so no pole statistic; manipulation/abuse/betrayal reasons",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xki0033:no-contact-right#2": {
+   "citation": "Estrangement research summary: YouGov 2025; Pillemer Cornell 2020; NLSY79 — https://therapygroupdc.com/therapist-dc-blog/family-estrangement-why-do-adult-children-cut-ties/",
+   "url": "https://therapygroupdc.com/therapist-dc-blog/family-estrangement-why-do-adult-children-cut-ties/",
+   "locator": "context only: being estranged can be imposed and does not measure endorsement of a right to cut contact, so no pole statistic; manipulation/abuse/betrayal reasons",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xki0033:no-contact-right#3": {
+   "citation": "Estrangement research summary: YouGov 2025; Pillemer Cornell 2020; NLSY79 — https://therapygroupdc.com/therapist-dc-blog/family-estrangement-why-do-adult-children-cut-ties/",
+   "url": "https://therapygroupdc.com/therapist-dc-blog/family-estrangement-why-do-adult-children-cut-ties/",
+   "locator": "context only: being estranged can be imposed and does not measure endorsement of a right to cut contact, so no pole statistic; manipulation/abuse/betrayal reasons",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xki0034:distance-holds#1": {
+   "citation": "Reconciliation research summary citing Coleman/Pillemer — https://www.onpathcounseling.com/blog/when-your-adult-child-cuts-you-off",
+   "url": "https://www.onpathcounseling.com/blog/when-your-adult-child-cuts-you-off",
+   "locator": "forgiveness without contact; pressure backfires; sense of self before contact",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xki0034:distance-holds#2": {
+   "citation": "Reconciliation research summary citing Coleman/Pillemer — https://www.onpathcounseling.com/blog/when-your-adult-child-cuts-you-off",
+   "url": "https://www.onpathcounseling.com/blog/when-your-adult-child-cuts-you-off",
+   "locator": "forgiveness without contact; pressure backfires; sense of self before contact",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xki0034:distance-holds#3": {
+   "citation": "Reconciliation research summary citing Coleman/Pillemer — https://www.onpathcounseling.com/blog/when-your-adult-child-cuts-you-off",
+   "url": "https://www.onpathcounseling.com/blog/when-your-adult-child-cuts-you-off",
+   "locator": "forgiveness without contact; pressure backfires; sense of self before contact",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xki0034:repair-restores#1": {
+   "citation": "Reconciliation research summary citing Coleman/Pillemer — https://www.onpathcounseling.com/blog/when-your-adult-child-cuts-you-off",
+   "url": "https://www.onpathcounseling.com/blog/when-your-adult-child-cuts-you-off",
+   "locator": "amends predictor, weight lifted, pressure backfires, forgiveness before contact",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xki0034:repair-restores#2": {
+   "citation": "Reconciliation research summary citing Coleman/Pillemer — https://www.onpathcounseling.com/blog/when-your-adult-child-cuts-you-off",
+   "url": "https://www.onpathcounseling.com/blog/when-your-adult-child-cuts-you-off",
+   "locator": "amends predictor, weight lifted, pressure backfires, forgiveness before contact",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xki0034:repair-restores#3": {
+   "citation": "Reconciliation research summary citing Coleman/Pillemer — https://www.onpathcounseling.com/blog/when-your-adult-child-cuts-you-off",
+   "url": "https://www.onpathcounseling.com/blog/when-your-adult-child-cuts-you-off",
+   "locator": "amends predictor, weight lifted, pressure backfires, forgiveness before contact",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xki0035:forgive-family#1": {
+   "citation": "Reconciliation research summary citing Coleman/Pillemer — https://www.onpathcounseling.com/blog/when-your-adult-child-cuts-you-off",
+   "url": "https://www.onpathcounseling.com/blog/when-your-adult-child-cuts-you-off",
+   "locator": "amends predictor, weight lifted, pressure backfires, forgiveness before contact",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xki0035:forgive-family#2": {
+   "citation": "Reconciliation research summary citing Coleman/Pillemer — https://www.onpathcounseling.com/blog/when-your-adult-child-cuts-you-off",
+   "url": "https://www.onpathcounseling.com/blog/when-your-adult-child-cuts-you-off",
+   "locator": "amends predictor, weight lifted, pressure backfires, forgiveness before contact",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xki0035:forgive-family#3": {
+   "citation": "Reconciliation research summary citing Coleman/Pillemer — https://www.onpathcounseling.com/blog/when-your-adult-child-cuts-you-off",
+   "url": "https://www.onpathcounseling.com/blog/when-your-adult-child-cuts-you-off",
+   "locator": "amends predictor, weight lifted, pressure backfires, forgiveness before contact",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xki0035:forgiveness-earned#1": {
+   "citation": "Reconciliation research summary citing Coleman/Pillemer — https://www.onpathcounseling.com/blog/when-your-adult-child-cuts-you-off",
+   "url": "https://www.onpathcounseling.com/blog/when-your-adult-child-cuts-you-off",
+   "locator": "amends predictor, weight lifted, pressure backfires, forgiveness before contact",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xki0035:forgiveness-earned#2": {
+   "citation": "Reconciliation research summary citing Coleman/Pillemer — https://www.onpathcounseling.com/blog/when-your-adult-child-cuts-you-off",
+   "url": "https://www.onpathcounseling.com/blog/when-your-adult-child-cuts-you-off",
+   "locator": "amends predictor, weight lifted, pressure backfires, forgiveness before contact",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xki0035:forgiveness-earned#3": {
+   "citation": "Reconciliation research summary citing Coleman/Pillemer — https://www.onpathcounseling.com/blog/when-your-adult-child-cuts-you-off",
+   "url": "https://www.onpathcounseling.com/blog/when-your-adult-child-cuts-you-off",
+   "locator": "amends predictor, weight lifted, pressure backfires, forgiveness before contact",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xki0036:boundaries-are-cold#1": {
+   "citation": "Orbuch et al. 2013, Family Relations 62:255-268; Fiori et al. 2021 — http://pmc.ncbi.nlm.nih.gov/articles/PMC5006754/",
+   "url": "http://pmc.ncbi.nlm.nih.gov/articles/PMC5006754/",
+   "locator": "in-law closeness/interference and marital stability over 16 years | pole-specific passage not located; inference labelled, debt named",
+   "decision": "source-informed-inference",
+   "record": "evidence.tsv"
+  },
+  "R:xki0036:boundaries-are-cold#2": {
+   "citation": "Orbuch et al. 2013, Family Relations 62:255-268; Fiori et al. 2021 — http://pmc.ncbi.nlm.nih.gov/articles/PMC5006754/",
+   "url": "http://pmc.ncbi.nlm.nih.gov/articles/PMC5006754/",
+   "locator": "in-law closeness/interference and marital stability over 16 years | pole-specific passage not located; inference labelled, debt named",
+   "decision": "source-informed-inference",
+   "record": "evidence.tsv"
+  },
+  "R:xki0036:boundaries-are-cold#3": {
+   "citation": "Orbuch et al. 2013, Family Relations 62:255-268; Fiori et al. 2021 — http://pmc.ncbi.nlm.nih.gov/articles/PMC5006754/",
+   "url": "http://pmc.ncbi.nlm.nih.gov/articles/PMC5006754/",
+   "locator": "in-law closeness/interference and marital stability over 16 years | pole-specific passage not located; inference labelled, debt named",
+   "decision": "source-informed-inference",
+   "record": "evidence.tsv"
+  },
+  "R:xki0036:explicit-boundaries#1": {
+   "citation": "Orbuch et al. 2013, Family Relations 62:255-268; Fiori et al. 2021 — http://pmc.ncbi.nlm.nih.gov/articles/PMC5006754/",
+   "url": "http://pmc.ncbi.nlm.nih.gov/articles/PMC5006754/",
+   "locator": "in-law closeness/interference and marital stability over 16 years",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xki0036:explicit-boundaries#2": {
+   "citation": "Orbuch et al. 2013, Family Relations 62:255-268; Fiori et al. 2021 — http://pmc.ncbi.nlm.nih.gov/articles/PMC5006754/",
+   "url": "http://pmc.ncbi.nlm.nih.gov/articles/PMC5006754/",
+   "locator": "in-law closeness/interference and marital stability over 16 years",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xki0036:explicit-boundaries#3": {
+   "citation": "Orbuch et al. 2013, Family Relations 62:255-268; Fiori et al. 2021 — http://pmc.ncbi.nlm.nih.gov/articles/PMC5006754/",
+   "url": "http://pmc.ncbi.nlm.nih.gov/articles/PMC5006754/",
+   "locator": "in-law closeness/interference and marital stability over 16 years",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xki0037:opt-out#1": {
+   "citation": "LifeStance Health 2025 holiday survey via summary; APA Healthy Minds — https://gangatu.com/blog/why-you-dread-thanksgiving/",
+   "url": "https://gangatu.com/blog/why-you-dread-thanksgiving/",
+   "locator": "context only: a gathering feeling obligatory need not be a kin event or an opt-out decision, so no pole statistic",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xki0037:opt-out#2": {
+   "citation": "LifeStance Health 2025 holiday survey via summary; APA Healthy Minds — https://gangatu.com/blog/why-you-dread-thanksgiving/",
+   "url": "https://gangatu.com/blog/why-you-dread-thanksgiving/",
+   "locator": "context only: a gathering feeling obligatory need not be a kin event or an opt-out decision, so no pole statistic",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xki0037:opt-out#3": {
+   "citation": "LifeStance Health 2025 holiday survey via summary; APA Healthy Minds — https://gangatu.com/blog/why-you-dread-thanksgiving/",
+   "url": "https://gangatu.com/blog/why-you-dread-thanksgiving/",
+   "locator": "context only: a gathering feeling obligatory need not be a kin event or an opt-out decision, so no pole statistic",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xki0037:show-up#1": {
+   "citation": "LifeStance Health 2025 holiday survey via summary; APA Healthy Minds — https://gangatu.com/blog/why-you-dread-thanksgiving/",
+   "url": "https://gangatu.com/blog/why-you-dread-thanksgiving/",
+   "locator": "context only: a gathering feeling obligatory need not be a kin event or an opt-out decision, so no pole statistic | pole-specific passage not located; inference labelled, debt named",
+   "decision": "source-informed-inference",
+   "record": "evidence.tsv"
+  },
+  "R:xki0037:show-up#2": {
+   "citation": "LifeStance Health 2025 holiday survey via summary; APA Healthy Minds — https://gangatu.com/blog/why-you-dread-thanksgiving/",
+   "url": "https://gangatu.com/blog/why-you-dread-thanksgiving/",
+   "locator": "context only: a gathering feeling obligatory need not be a kin event or an opt-out decision, so no pole statistic | pole-specific passage not located; inference labelled, debt named",
+   "decision": "source-informed-inference",
+   "record": "evidence.tsv"
+  },
+  "R:xki0037:show-up#3": {
+   "citation": "LifeStance Health 2025 holiday survey via summary; APA Healthy Minds — https://gangatu.com/blog/why-you-dread-thanksgiving/",
+   "url": "https://gangatu.com/blog/why-you-dread-thanksgiving/",
+   "locator": "context only: a gathering feeling obligatory need not be a kin event or an opt-out decision, so no pole statistic | pole-specific passage not located; inference labelled, debt named",
+   "decision": "source-informed-inference",
+   "record": "evidence.tsv"
+  },
+  "R:xki0038:side-with-kin#1": {
+   "citation": "Blood-is-thicker proverb history / family loyalty critique — https://mrbquotes.com/quotes/blood-is-thicker-than-water",
+   "url": "https://mrbquotes.com/quotes/blood-is-thicker-than-water",
+   "locator": "norm statement only: family ties outweigh; misuse as lever against boundary. A proverb establishes a norm, not a mechanism",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xki0038:side-with-kin#2": {
+   "citation": "Blood-is-thicker proverb history / family loyalty critique — https://mrbquotes.com/quotes/blood-is-thicker-than-water",
+   "url": "https://mrbquotes.com/quotes/blood-is-thicker-than-water",
+   "locator": "norm statement only: family ties outweigh; misuse as lever against boundary. A proverb establishes a norm, not a mechanism",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xki0038:side-with-kin#3": {
+   "citation": "Blood-is-thicker proverb history / family loyalty critique — https://mrbquotes.com/quotes/blood-is-thicker-than-water",
+   "url": "https://mrbquotes.com/quotes/blood-is-thicker-than-water",
+   "locator": "norm statement only: family ties outweigh; misuse as lever against boundary. A proverb establishes a norm, not a mechanism",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xki0038:side-with-truth#1": {
+   "citation": "Blood-is-thicker proverb history / family loyalty critique — https://mrbquotes.com/quotes/blood-is-thicker-than-water",
+   "url": "https://mrbquotes.com/quotes/blood-is-thicker-than-water",
+   "locator": "norm statement only: family ties outweigh; misuse as lever against boundary. A proverb establishes a norm, not a mechanism | pole-specific passage not located; inference labelled, debt named",
+   "decision": "source-informed-inference",
+   "record": "evidence.tsv"
+  },
+  "R:xki0038:side-with-truth#2": {
+   "citation": "Blood-is-thicker proverb history / family loyalty critique — https://mrbquotes.com/quotes/blood-is-thicker-than-water",
+   "url": "https://mrbquotes.com/quotes/blood-is-thicker-than-water",
+   "locator": "norm statement only: family ties outweigh; misuse as lever against boundary. A proverb establishes a norm, not a mechanism | pole-specific passage not located; inference labelled, debt named",
+   "decision": "source-informed-inference",
+   "record": "evidence.tsv"
+  },
+  "R:xki0038:side-with-truth#3": {
+   "citation": "Blood-is-thicker proverb history / family loyalty critique — https://mrbquotes.com/quotes/blood-is-thicker-than-water",
+   "url": "https://mrbquotes.com/quotes/blood-is-thicker-than-water",
+   "locator": "norm statement only: family ties outweigh; misuse as lever against boundary. A proverb establishes a norm, not a mechanism | pole-specific passage not located; inference labelled, debt named",
+   "decision": "source-informed-inference",
+   "record": "evidence.tsv"
+  },
+  "R:xki0039:parents-first#1": {
+   "citation": "Orbuch et al. 2013, Family Relations 62:255-268; Fiori et al. 2021 — http://pmc.ncbi.nlm.nih.gov/articles/PMC5006754/",
+   "url": "http://pmc.ncbi.nlm.nih.gov/articles/PMC5006754/",
+   "locator": "in-law closeness/interference and marital stability over 16 years | pole-specific passage not located; inference labelled, debt named",
+   "decision": "source-informed-inference",
+   "record": "evidence.tsv"
+  },
+  "R:xki0039:parents-first#2": {
+   "citation": "Orbuch et al. 2013, Family Relations 62:255-268; Fiori et al. 2021 — http://pmc.ncbi.nlm.nih.gov/articles/PMC5006754/",
+   "url": "http://pmc.ncbi.nlm.nih.gov/articles/PMC5006754/",
+   "locator": "in-law closeness/interference and marital stability over 16 years | pole-specific passage not located; inference labelled, debt named",
+   "decision": "source-informed-inference",
+   "record": "evidence.tsv"
+  },
+  "R:xki0039:parents-first#3": {
+   "citation": "Orbuch et al. 2013, Family Relations 62:255-268; Fiori et al. 2021 — http://pmc.ncbi.nlm.nih.gov/articles/PMC5006754/",
+   "url": "http://pmc.ncbi.nlm.nih.gov/articles/PMC5006754/",
+   "locator": "in-law closeness/interference and marital stability over 16 years | pole-specific passage not located; inference labelled, debt named",
+   "decision": "source-informed-inference",
+   "record": "evidence.tsv"
+  },
+  "R:xki0039:partner-first#1": {
+   "citation": "Orbuch et al. 2013, Family Relations 62:255-268; Fiori et al. 2021 — http://pmc.ncbi.nlm.nih.gov/articles/PMC5006754/",
+   "url": "http://pmc.ncbi.nlm.nih.gov/articles/PMC5006754/",
+   "locator": "in-law closeness/interference and marital stability over 16 years",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xki0039:partner-first#2": {
+   "citation": "Orbuch et al. 2013, Family Relations 62:255-268; Fiori et al. 2021 — http://pmc.ncbi.nlm.nih.gov/articles/PMC5006754/",
+   "url": "http://pmc.ncbi.nlm.nih.gov/articles/PMC5006754/",
+   "locator": "in-law closeness/interference and marital stability over 16 years",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xki0039:partner-first#3": {
+   "citation": "Orbuch et al. 2013, Family Relations 62:255-268; Fiori et al. 2021 — http://pmc.ncbi.nlm.nih.gov/articles/PMC5006754/",
+   "url": "http://pmc.ncbi.nlm.nih.gov/articles/PMC5006754/",
+   "locator": "in-law closeness/interference and marital stability over 16 years",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xki0040:siblings-close#1": {
+   "citation": "Reczek et al., Pathways to Adult Sibling Estrangement, J Marriage & Family (39 interviews) — https://onlinelibrary.wiley.com/doi/10.1111/jomf.70116",
+   "url": "https://onlinelibrary.wiley.com/doi/10.1111/jomf.70116",
+   "locator": "parental partisanship/favouritism, absent foundations, risk containment",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xki0040:siblings-close#2": {
+   "citation": "Reczek et al., Pathways to Adult Sibling Estrangement, J Marriage & Family (39 interviews) — https://onlinelibrary.wiley.com/doi/10.1111/jomf.70116",
+   "url": "https://onlinelibrary.wiley.com/doi/10.1111/jomf.70116",
+   "locator": "parental partisanship/favouritism, absent foundations, risk containment",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xki0040:siblings-close#3": {
+   "citation": "Reczek et al., Pathways to Adult Sibling Estrangement, J Marriage & Family (39 interviews) — https://onlinelibrary.wiley.com/doi/10.1111/jomf.70116",
+   "url": "https://onlinelibrary.wiley.com/doi/10.1111/jomf.70116",
+   "locator": "parental partisanship/favouritism, absent foundations, risk containment",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xki0040:siblings-drift#1": {
+   "citation": "Reczek et al., Pathways to Adult Sibling Estrangement, J Marriage & Family (39 interviews) — https://onlinelibrary.wiley.com/doi/10.1111/jomf.70116",
+   "url": "https://onlinelibrary.wiley.com/doi/10.1111/jomf.70116",
+   "locator": "parental partisanship/favouritism, absent foundations, risk containment",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xki0040:siblings-drift#2": {
+   "citation": "Reczek et al., Pathways to Adult Sibling Estrangement, J Marriage & Family (39 interviews) — https://onlinelibrary.wiley.com/doi/10.1111/jomf.70116",
+   "url": "https://onlinelibrary.wiley.com/doi/10.1111/jomf.70116",
+   "locator": "parental partisanship/favouritism, absent foundations, risk containment",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xki0040:siblings-drift#3": {
+   "citation": "Reczek et al., Pathways to Adult Sibling Estrangement, J Marriage & Family (39 interviews) — https://onlinelibrary.wiley.com/doi/10.1111/jomf.70116",
+   "url": "https://onlinelibrary.wiley.com/doi/10.1111/jomf.70116",
+   "locator": "parental partisanship/favouritism, absent foundations, risk containment",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xki0041:equal-inheritance#1": {
+   "citation": "Francesconi, Pollak & Tabasso, Unequal Bequests, NBER WP21692 (HRS); Kiplinger-Morning Consult — https://papers.ssrn.com/sol3/papers.cfm?abstract_id=2564946",
+   "url": "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=2564946",
+   "locator": "context only, different bases/times and unequal does not imply equity motive; instrument/base for the equal-intent figure not established, so no pole statistic",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xki0041:equal-inheritance#2": {
+   "citation": "Francesconi, Pollak & Tabasso, Unequal Bequests, NBER WP21692 (HRS); Kiplinger-Morning Consult — https://papers.ssrn.com/sol3/papers.cfm?abstract_id=2564946",
+   "url": "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=2564946",
+   "locator": "context only, different bases/times and unequal does not imply equity motive; instrument/base for the equal-intent figure not established, so no pole statistic",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xki0041:equal-inheritance#3": {
+   "citation": "Francesconi, Pollak & Tabasso, Unequal Bequests, NBER WP21692 (HRS); Kiplinger-Morning Consult — https://papers.ssrn.com/sol3/papers.cfm?abstract_id=2564946",
+   "url": "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=2564946",
+   "locator": "context only, different bases/times and unequal does not imply equity motive; instrument/base for the equal-intent figure not established, so no pole statistic",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xki0041:equitable-inheritance#1": {
+   "citation": "NBER WP21692 unequal bequests (context) — https://papers.ssrn.com/sol3/papers.cfm?abstract_id=2564946",
+   "url": "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=2564946",
+   "locator": "unequal division documented; equity motive is inference, labelled; no pole statistic",
+   "decision": "source-informed-inference",
+   "record": "evidence.tsv"
+  },
+  "R:xki0041:equitable-inheritance#2": {
+   "citation": "NBER WP21692 unequal bequests (context) — https://papers.ssrn.com/sol3/papers.cfm?abstract_id=2564946",
+   "url": "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=2564946",
+   "locator": "unequal division documented; equity motive is inference, labelled; no pole statistic",
+   "decision": "source-informed-inference",
+   "record": "evidence.tsv"
+  },
+  "R:xki0041:equitable-inheritance#3": {
+   "citation": "NBER WP21692 unequal bequests (context) — https://papers.ssrn.com/sol3/papers.cfm?abstract_id=2564946",
+   "url": "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=2564946",
+   "locator": "unequal division documented; equity motive is inference, labelled; no pole statistic",
+   "decision": "source-informed-inference",
+   "record": "evidence.tsv"
+  },
+  "R:xki0042:lend-to-kin#1": {
+   "citation": "JG Wentworth lending survey 2025 via StudyFinds; Bankrate 2021 — https://studyfinds.com/who-americans-borrow-money-from-most-why-it-backfires/",
+   "url": "https://studyfinds.com/who-americans-borrow-money-from-most-why-it-backfires/",
+   "locator": "context only: conflict reported among those with a family/friend money transaction; conflict is not a never-lend preference, so no pole statistic | pole-specific passage not located; inference labelled, debt named",
+   "decision": "source-informed-inference",
+   "record": "evidence.tsv"
+  },
+  "R:xki0042:lend-to-kin#2": {
+   "citation": "JG Wentworth lending survey 2025 via StudyFinds; Bankrate 2021 — https://studyfinds.com/who-americans-borrow-money-from-most-why-it-backfires/",
+   "url": "https://studyfinds.com/who-americans-borrow-money-from-most-why-it-backfires/",
+   "locator": "context only: conflict reported among those with a family/friend money transaction; conflict is not a never-lend preference, so no pole statistic | pole-specific passage not located; inference labelled, debt named",
+   "decision": "source-informed-inference",
+   "record": "evidence.tsv"
+  },
+  "R:xki0042:lend-to-kin#3": {
+   "citation": "JG Wentworth lending survey 2025 via StudyFinds; Bankrate 2021 — https://studyfinds.com/who-americans-borrow-money-from-most-why-it-backfires/",
+   "url": "https://studyfinds.com/who-americans-borrow-money-from-most-why-it-backfires/",
+   "locator": "context only: conflict reported among those with a family/friend money transaction; conflict is not a never-lend preference, so no pole statistic | pole-specific passage not located; inference labelled, debt named",
+   "decision": "source-informed-inference",
+   "record": "evidence.tsv"
+  },
+  "R:xki0042:never-lend#1": {
+   "citation": "JG Wentworth lending survey 2025 via StudyFinds; Bankrate 2021 — https://studyfinds.com/who-americans-borrow-money-from-most-why-it-backfires/",
+   "url": "https://studyfinds.com/who-americans-borrow-money-from-most-why-it-backfires/",
+   "locator": "context only: conflict reported among those with a family/friend money transaction; conflict is not a never-lend preference, so no pole statistic",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xki0042:never-lend#2": {
+   "citation": "JG Wentworth lending survey 2025 via StudyFinds; Bankrate 2021 — https://studyfinds.com/who-americans-borrow-money-from-most-why-it-backfires/",
+   "url": "https://studyfinds.com/who-americans-borrow-money-from-most-why-it-backfires/",
+   "locator": "context only: conflict reported among those with a family/friend money transaction; conflict is not a never-lend preference, so no pole statistic",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xki0042:never-lend#3": {
+   "citation": "JG Wentworth lending survey 2025 via StudyFinds; Bankrate 2021 — https://studyfinds.com/who-americans-borrow-money-from-most-why-it-backfires/",
+   "url": "https://studyfinds.com/who-americans-borrow-money-from-most-why-it-backfires/",
+   "locator": "context only: conflict reported among those with a family/friend money transaction; conflict is not a never-lend preference, so no pole statistic",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xki0043:privacy-held#1": {
+   "citation": "Caughlin & Petronio 2004, Privacy in families (Handbook of Family Communication) — https://www.academia.edu/42096900/Privacy_in_Families",
+   "url": "https://www.academia.edu/42096900/Privacy_in_Families",
+   "locator": "revealing and concealing both necessary; prosocial concealment, bonding/trust, distinct identity; revealing another's information as betrayal",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xki0043:privacy-held#2": {
+   "citation": "Caughlin & Petronio 2004, Privacy in families (Handbook of Family Communication) — https://www.academia.edu/42096900/Privacy_in_Families",
+   "url": "https://www.academia.edu/42096900/Privacy_in_Families",
+   "locator": "revealing and concealing both necessary; prosocial concealment, bonding/trust, distinct identity; revealing another's information as betrayal",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xki0043:privacy-held#3": {
+   "citation": "Caughlin & Petronio 2004, Privacy in families (Handbook of Family Communication) — https://www.academia.edu/42096900/Privacy_in_Families",
+   "url": "https://www.academia.edu/42096900/Privacy_in_Families",
+   "locator": "revealing and concealing both necessary; prosocial concealment, bonding/trust, distinct identity; revealing another's information as betrayal",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xki0043:tell-truth#1": {
+   "citation": "Caughlin & Petronio 2004; Rowland & Metcalfe 2013 disclosure review — https://www.academia.edu/42096900/Privacy_in_Families",
+   "url": "https://www.academia.edu/42096900/Privacy_in_Families",
+   "locator": "dangerous secrets vs privacy distinguished; secrecy around origins, blame and misunderstanding",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xki0043:tell-truth#2": {
+   "citation": "Caughlin & Petronio 2004; Rowland & Metcalfe 2013 disclosure review — https://www.academia.edu/42096900/Privacy_in_Families",
+   "url": "https://www.academia.edu/42096900/Privacy_in_Families",
+   "locator": "dangerous secrets vs privacy distinguished; secrecy around origins, blame and misunderstanding",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xki0043:tell-truth#3": {
+   "citation": "Caughlin & Petronio 2004; Rowland & Metcalfe 2013 disclosure review — https://www.academia.edu/42096900/Privacy_in_Families",
+   "url": "https://www.academia.edu/42096900/Privacy_in_Families",
+   "locator": "dangerous secrets vs privacy distinguished; secrecy around origins, blame and misunderstanding",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xki0044:obligations-close#1": {
+   "citation": "Continuing-bonds literature (experience) - obligation framing is Kin inference — https://psycnet.apa.org/record/2022-02094-001",
+   "url": "https://psycnet.apa.org/record/2022-02094-001",
+   "locator": "role-remaking after death; inference labelled",
+   "decision": "source-informed-inference",
+   "record": "evidence.tsv"
+  },
+  "R:xki0044:obligations-close#2": {
+   "citation": "Continuing-bonds literature (experience) - obligation framing is Kin inference — https://psycnet.apa.org/record/2022-02094-001",
+   "url": "https://psycnet.apa.org/record/2022-02094-001",
+   "locator": "role-remaking after death; inference labelled",
+   "decision": "source-informed-inference",
+   "record": "evidence.tsv"
+  },
+  "R:xki0044:obligations-close#3": {
+   "citation": "Continuing-bonds literature (experience) - obligation framing is Kin inference — https://psycnet.apa.org/record/2022-02094-001",
+   "url": "https://psycnet.apa.org/record/2022-02094-001",
+   "locator": "role-remaking after death; inference labelled",
+   "decision": "source-informed-inference",
+   "record": "evidence.tsv"
+  },
+  "R:xki0044:obligations-continue#1": {
+   "citation": "Continuing-bonds literature (experience) - obligation framing is Kin inference — https://psycnet.apa.org/record/2022-02094-001",
+   "url": "https://psycnet.apa.org/record/2022-02094-001",
+   "locator": "Thana rates the experience of continuing bonds; Kin rates obligations to survivors/estate/ritual. Inference labelled, not double-scored grief",
+   "decision": "source-informed-inference",
+   "record": "evidence.tsv"
+  },
+  "R:xki0044:obligations-continue#2": {
+   "citation": "Continuing-bonds literature (experience) - obligation framing is Kin inference — https://psycnet.apa.org/record/2022-02094-001",
+   "url": "https://psycnet.apa.org/record/2022-02094-001",
+   "locator": "Thana rates the experience of continuing bonds; Kin rates obligations to survivors/estate/ritual. Inference labelled, not double-scored grief",
+   "decision": "source-informed-inference",
+   "record": "evidence.tsv"
+  },
+  "R:xki0044:obligations-continue#3": {
+   "citation": "Continuing-bonds literature (experience) - obligation framing is Kin inference — https://psycnet.apa.org/record/2022-02094-001",
+   "url": "https://psycnet.apa.org/record/2022-02094-001",
+   "locator": "Thana rates the experience of continuing bonds; Kin rates obligations to survivors/estate/ritual. Inference labelled, not double-scored grief",
+   "decision": "source-informed-inference",
+   "record": "evidence.tsv"
+  },
+  "R:xki0047:story-is-personal#1": {
+   "citation": "APA Monitor 2026 sharenting review (Steinberg consent framing) — https://www.apa.org/monitor/2026/06/parents-children-sharing-online.html",
+   "url": "https://www.apa.org/monitor/2026/06/parents-children-sharing-online.html",
+   "locator": "sharing without involving the child misses teaching consent; footprint the child never chose",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xki0047:story-is-personal#2": {
+   "citation": "APA Monitor 2026 sharenting review (Steinberg consent framing) — https://www.apa.org/monitor/2026/06/parents-children-sharing-online.html",
+   "url": "https://www.apa.org/monitor/2026/06/parents-children-sharing-online.html",
+   "locator": "sharing without involving the child misses teaching consent; footprint the child never chose",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xki0047:story-is-personal#3": {
+   "citation": "APA Monitor 2026 sharenting review (Steinberg consent framing) — https://www.apa.org/monitor/2026/06/parents-children-sharing-online.html",
+   "url": "https://www.apa.org/monitor/2026/06/parents-children-sharing-online.html",
+   "locator": "sharing without involving the child misses teaching consent; footprint the child never chose",
+   "decision": "holder-voice-source",
+   "record": "evidence.tsv"
+  },
+  "R:xki0047:story-is-shared#1": {
+   "citation": "APA Monitor 2026 sharenting review (community/connection motives) — https://www.apa.org/monitor/2026/06/parents-children-sharing-online.html",
+   "url": "https://www.apa.org/monitor/2026/06/parents-children-sharing-online.html",
+   "locator": "connection/validation motives documented; collective-ownership claim is inference, labelled",
+   "decision": "source-informed-inference",
+   "record": "evidence.tsv"
+  },
+  "R:xki0047:story-is-shared#2": {
+   "citation": "APA Monitor 2026 sharenting review (community/connection motives) — https://www.apa.org/monitor/2026/06/parents-children-sharing-online.html",
+   "url": "https://www.apa.org/monitor/2026/06/parents-children-sharing-online.html",
+   "locator": "connection/validation motives documented; collective-ownership claim is inference, labelled",
+   "decision": "source-informed-inference",
+   "record": "evidence.tsv"
+  },
+  "R:xki0047:story-is-shared#3": {
+   "citation": "APA Monitor 2026 sharenting review (community/connection motives) — https://www.apa.org/monitor/2026/06/parents-children-sharing-online.html",
+   "url": "https://www.apa.org/monitor/2026/06/parents-children-sharing-online.html",
+   "locator": "connection/validation motives documented; collective-ownership claim is inference, labelled",
+   "decision": "source-informed-inference",
+   "record": "evidence.tsv"
+  },
+  "R:xki0048:legacy-is-wider#1": {
+   "citation": "Pew Research Center, Experiences of U.S. Adults Who Don't Have Children, 25 Jul 2024 — https://www.pewresearch.org/social-trends/2024/07/25/the-experiences-of-u-s-adults-who-dont-have-children/",
+   "url": "https://www.pewresearch.org/social-trends/2024/07/25/the-experiences-of-u-s-adults-who-dont-have-children/",
+   "locator": "younger group n=770 ages 18-49 without children, unlikely to have them; older group n=2,542 ages 50+ without children (different base, not pooled) | pole-specific passage not located; inference labelled, debt named",
+   "decision": "source-informed-inference",
+   "record": "evidence.tsv"
+  },
+  "R:xki0048:legacy-is-wider#2": {
+   "citation": "Pew Research Center, Experiences of U.S. Adults Who Don't Have Children, 25 Jul 2024 — https://www.pewresearch.org/social-trends/2024/07/25/the-experiences-of-u-s-adults-who-dont-have-children/",
+   "url": "https://www.pewresearch.org/social-trends/2024/07/25/the-experiences-of-u-s-adults-who-dont-have-children/",
+   "locator": "younger group n=770 ages 18-49 without children, unlikely to have them; older group n=2,542 ages 50+ without children (different base, not pooled) | pole-specific passage not located; inference labelled, debt named",
+   "decision": "source-informed-inference",
+   "record": "evidence.tsv"
+  },
+  "R:xki0048:legacy-is-wider#3": {
+   "citation": "Pew Research Center, Experiences of U.S. Adults Who Don't Have Children, 25 Jul 2024 — https://www.pewresearch.org/social-trends/2024/07/25/the-experiences-of-u-s-adults-who-dont-have-children/",
+   "url": "https://www.pewresearch.org/social-trends/2024/07/25/the-experiences-of-u-s-adults-who-dont-have-children/",
+   "locator": "younger group n=770 ages 18-49 without children, unlikely to have them; older group n=2,542 ages 50+ without children (different base, not pooled) | pole-specific passage not located; inference labelled, debt named",
+   "decision": "source-informed-inference",
+   "record": "evidence.tsv"
+  },
+  "R:xki0048:line-continues#1": {
+   "citation": "Pew Research Center, Experiences of U.S. Adults Who Don't Have Children, 25 Jul 2024 — https://www.pewresearch.org/social-trends/2024/07/25/the-experiences-of-u-s-adults-who-dont-have-children/",
+   "url": "https://www.pewresearch.org/social-trends/2024/07/25/the-experiences-of-u-s-adults-who-dont-have-children/",
+   "locator": "younger group n=770 ages 18-49 without children, unlikely to have them; older group n=2,542 ages 50+ without children (different base, not pooled) | pole-specific passage not located; inference labelled, debt named",
+   "decision": "source-informed-inference",
+   "record": "evidence.tsv"
+  },
+  "R:xki0048:line-continues#2": {
+   "citation": "Pew Research Center, Experiences of U.S. Adults Who Don't Have Children, 25 Jul 2024 — https://www.pewresearch.org/social-trends/2024/07/25/the-experiences-of-u-s-adults-who-dont-have-children/",
+   "url": "https://www.pewresearch.org/social-trends/2024/07/25/the-experiences-of-u-s-adults-who-dont-have-children/",
+   "locator": "younger group n=770 ages 18-49 without children, unlikely to have them; older group n=2,542 ages 50+ without children (different base, not pooled) | pole-specific passage not located; inference labelled, debt named",
+   "decision": "source-informed-inference",
+   "record": "evidence.tsv"
+  },
+  "R:xki0048:line-continues#3": {
+   "citation": "Pew Research Center, Experiences of U.S. Adults Who Don't Have Children, 25 Jul 2024 — https://www.pewresearch.org/social-trends/2024/07/25/the-experiences-of-u-s-adults-who-dont-have-children/",
+   "url": "https://www.pewresearch.org/social-trends/2024/07/25/the-experiences-of-u-s-adults-who-dont-have-children/",
+   "locator": "younger group n=770 ages 18-49 without children, unlikely to have them; older group n=2,542 ages 50+ without children (different base, not pooled) | pole-specific passage not located; inference labelled, debt named",
+   "decision": "source-informed-inference",
+   "record": "evidence.tsv"
+  }
+ },
+ "uncited": [
+  "R:xki0012:many-is-rich#1",
+  "R:xki0012:many-is-rich#2",
+  "R:xki0012:many-is-rich#3",
+  "R:xki0012:many-is-strain#1",
+  "R:xki0012:many-is-strain#2",
+  "R:xki0012:many-is-strain#3",
+  "R:xki0021:let-them-choose#1",
+  "R:xki0021:let-them-choose#2",
+  "R:xki0021:let-them-choose#3",
+  "R:xki0021:pass-it-on#1",
+  "R:xki0021:pass-it-on#2",
+  "R:xki0021:pass-it-on#3",
+  "R:xki0045:honour-ancestors#1",
+  "R:xki0045:honour-ancestors#2",
+  "R:xki0045:honour-ancestors#3",
+  "R:xki0045:remember-privately#1",
+  "R:xki0045:remember-privately#2",
+  "R:xki0045:remember-privately#3",
+  "R:xki0046:family-names#1",
+  "R:xki0046:family-names#2",
+  "R:xki0046:family-names#3",
+  "R:xki0046:fresh-names#1",
+  "R:xki0046:fresh-names#2",
+  "R:xki0046:fresh-names#3"
+ ]
+}

@@ -1,0 +1,524 @@
+{
+ "skin": "teleocapades",
+ "schema": "citations/1",
+ "generated": "2026-12-21",
+ "generated_from": [
+  "capades-skins:independent-research/clawdia-six-philia-revisions-2026-12-20/grounding/teleo-grounding.json",
+  "skin reason source fields"
+ ],
+ "note": "Per-reason citations parsed from grounding records. Absent reason_id = no stored citation (citation: null); design-hypothesis and unverified reasons are never cited. Evidence class stays on the reason in the skin JSON.",
+ "counts_verified_against_fresh_skin": true,
+ "counts": {
+  "reasons": 172,
+  "cited": 66,
+  "uncited": 106,
+  "stale_record_ids": 0,
+  "excluded": {}
+ },
+ "citations": {
+  "R:xtl0010:staying-as-i-am#1": {
+   "citation": "holder-voice: https://moreactually.substack.com/p/i-have-no-interest-in-becoming-my",
+   "url": "https://moreactually.substack.com/p/i-have-no-interest-in-becoming-my",
+   "decision": "holder-voice",
+   "record": "skin reason source field"
+  },
+  "R:xtl0010:staying-as-i-am#2": {
+   "citation": "holder-voice: https://yourpockettherapist.substack.com/p/i-dont-want-to-improve-i-just-want",
+   "url": "https://yourpockettherapist.substack.com/p/i-dont-want-to-improve-i-just-want",
+   "decision": "holder-voice",
+   "record": "skin reason source field"
+  },
+  "R:xtl0010:staying-as-i-am#3": {
+   "citation": "holder-voice: https://purpleenvelope.medium.com/i-am-actively-choosing-to-not-self-improve-674852e44dc4",
+   "url": "https://purpleenvelope.medium.com/i-am-actively-choosing-to-not-self-improve-674852e44dc4",
+   "decision": "holder-voice",
+   "record": "skin reason source field"
+  },
+  "R:xtl0012:enough-money#1": {
+   "citation": "holder-voice: https://www.fastcompany.com/3045815/how-can-i-tell-my-boss-i-dont-want-a-promotion",
+   "url": "https://www.fastcompany.com/3045815/how-can-i-tell-my-boss-i-dont-want-a-promotion",
+   "decision": "holder-voice",
+   "record": "skin reason source field"
+  },
+  "R:xtl0012:enough-money#2": {
+   "citation": "holder-voice: https://www.fastcompany.com/3045815/how-can-i-tell-my-boss-i-dont-want-a-promotion",
+   "url": "https://www.fastcompany.com/3045815/how-can-i-tell-my-boss-i-dont-want-a-promotion",
+   "decision": "holder-voice",
+   "record": "skin reason source field"
+  },
+  "R:xtl0012:enough-money#3": {
+   "citation": "holder-voice: https://thefineprint13.substack.com/p/i-thought-i-wanted-to-be-rich-turns",
+   "url": "https://thefineprint13.substack.com/p/i-thought-i-wanted-to-be-rich-turns",
+   "decision": "holder-voice",
+   "record": "skin reason source field"
+  },
+  "R:xtl0013:uncredited-good#1": {
+   "citation": "holder-voice: https://www.richardbrisebois.com/anonymous-philanthropy-quiet-giving/",
+   "url": "https://www.richardbrisebois.com/anonymous-philanthropy-quiet-giving/",
+   "decision": "holder-voice",
+   "record": "skin reason source field"
+  },
+  "R:xtl0013:uncredited-good#2": {
+   "citation": "holder-voice: http://NMT.EDU/advancement/docs/Annual%20Report%20FY2020%20final.pdf",
+   "url": "http://NMT.EDU/advancement/docs/Annual%20Report%20FY2020%20final.pdf",
+   "decision": "holder-voice",
+   "record": "skin reason source field"
+  },
+  "R:xtl0013:uncredited-good#3": {
+   "citation": "holder-voice: https://www.fusfoundation.org/posts/determined-to-make-a-difference-anonymously/",
+   "url": "https://www.fusfoundation.org/posts/determined-to-make-a-difference-anonymously/",
+   "decision": "holder-voice",
+   "record": "skin reason source field"
+  },
+  "R:xtl0018:free-to-stop#1": {
+   "citation": "holder-voice: https://slowessay.com/2025/05/when-you-let-your-past-hold-your-future-hostage",
+   "url": "https://slowessay.com/2025/05/when-you-let-your-past-hold-your-future-hostage",
+   "decision": "holder-voice",
+   "record": "skin reason source field"
+  },
+  "R:xtl0018:free-to-stop#2": {
+   "citation": "holder-voice: https://www.heidigrantphd.com/2012/01/quit-do-it-now.html",
+   "url": "https://www.heidigrantphd.com/2012/01/quit-do-it-now.html",
+   "decision": "holder-voice",
+   "record": "skin reason source field"
+  },
+  "R:xtl0018:free-to-stop#3": {
+   "citation": "holder-voice: https://www.heidigrantphd.com/2012/01/quit-do-it-now.html",
+   "url": "https://www.heidigrantphd.com/2012/01/quit-do-it-now.html",
+   "decision": "holder-voice",
+   "record": "skin reason source field"
+  },
+  "R:xtl0019:trusting-the-process#1": {
+   "citation": "holder-voice: https://sparklenam.substack.com/p/you-are-not-a-project-to-be-optimized",
+   "url": "https://sparklenam.substack.com/p/you-are-not-a-project-to-be-optimized",
+   "decision": "holder-voice",
+   "record": "skin reason source field"
+  },
+  "R:xtl0019:trusting-the-process#2": {
+   "citation": "holder-voice: https://sparklenam.substack.com/p/you-are-not-a-project-to-be-optimized",
+   "url": "https://sparklenam.substack.com/p/you-are-not-a-project-to-be-optimized",
+   "decision": "holder-voice",
+   "record": "skin reason source field"
+  },
+  "R:xtl0019:trusting-the-process#3": {
+   "citation": "holder-voice: https://sparklenam.substack.com/p/you-are-not-a-project-to-be-optimized",
+   "url": "https://sparklenam.substack.com/p/you-are-not-a-project-to-be-optimized",
+   "decision": "holder-voice",
+   "record": "skin reason source field"
+  },
+  "R:xtl0021:releasing-without-replacement#1": {
+   "citation": "holder-voice: https://zenhabits.net/no-goal/?trk=article-ssr-frontend-pulse_little-text-block",
+   "url": "https://zenhabits.net/no-goal/?trk=article-ssr-frontend-pulse_little-text-block",
+   "decision": "holder-voice",
+   "record": "skin reason source field"
+  },
+  "R:xtl0021:releasing-without-replacement#2": {
+   "citation": "holder-voice: https://www.starknicked.com/post/2015/11/07/the-power-of-sabbatical",
+   "url": "https://www.starknicked.com/post/2015/11/07/the-power-of-sabbatical",
+   "decision": "holder-voice",
+   "record": "skin reason source field"
+  },
+  "R:xtl0021:releasing-without-replacement#3": {
+   "citation": "holder-voice: https://zenhabits.net/no-goal/?trk=article-ssr-frontend-pulse_little-text-block",
+   "url": "https://zenhabits.net/no-goal/?trk=article-ssr-frontend-pulse_little-text-block",
+   "decision": "holder-voice",
+   "record": "skin reason source field"
+  },
+  "R:xtl0024:one-main-aim#1": {
+   "citation": "holder-voice: https://www.getrichslowly.org/one-thing/",
+   "url": "https://www.getrichslowly.org/one-thing/",
+   "decision": "holder-voice",
+   "record": "skin reason source field"
+  },
+  "R:xtl0024:one-main-aim#2": {
+   "citation": "holder-voice: https://www.becomingminimalist.com/getting-things-done/",
+   "url": "https://www.becomingminimalist.com/getting-things-done/",
+   "decision": "holder-voice",
+   "record": "skin reason source field"
+  },
+  "R:xtl0024:one-main-aim#3": {
+   "citation": "holder-voice: https://govisioneers.com/how-to-achieve-what-matters-most/",
+   "url": "https://govisioneers.com/how-to-achieve-what-matters-most/",
+   "decision": "holder-voice",
+   "record": "skin reason source field"
+  },
+  "R:xtl0029:being-forgotten#1": {
+   "citation": "holder-voice: https://willdungee.substack.com/p/i-dont-care-if-im-remembered",
+   "url": "https://willdungee.substack.com/p/i-dont-care-if-im-remembered",
+   "decision": "holder-voice",
+   "record": "skin reason source field"
+  },
+  "R:xtl0029:being-forgotten#2": {
+   "citation": "holder-voice: https://willdungee.substack.com/p/i-dont-care-if-im-remembered",
+   "url": "https://willdungee.substack.com/p/i-dont-care-if-im-remembered",
+   "decision": "holder-voice",
+   "record": "skin reason source field"
+  },
+  "R:xtl0029:being-forgotten#3": {
+   "citation": "holder-voice: https://www.theredeemedsecondhalf.com/p/nobody-will-remember-you",
+   "url": "https://www.theredeemedsecondhalf.com/p/nobody-will-remember-you",
+   "decision": "holder-voice",
+   "record": "skin reason source field"
+  },
+  "R:xtl0033:the-best-available#1": {
+   "citation": "holder-voice: http://thisibelieve.org/essay/22190/",
+   "url": "http://thisibelieve.org/essay/22190/",
+   "decision": "holder-voice",
+   "record": "skin reason source field"
+  },
+  "R:xtl0033:the-best-available#2": {
+   "citation": "holder-voice: https://www.pricescope.com/community/threads/buying-a-house-how-do-you-know-which-one-long.71755/",
+   "url": "https://www.pricescope.com/community/threads/buying-a-house-how-do-you-know-which-one-long.71755/",
+   "decision": "holder-voice",
+   "record": "skin reason source field"
+  },
+  "R:xtl0033:the-best-available#3": {
+   "citation": "holder-voice: https://www.pentaxforums.com/forums/14-general-talk/405717-wants-versus-needs-2.html",
+   "url": "https://www.pentaxforums.com/forums/14-general-talk/405717-wants-versus-needs-2.html",
+   "decision": "holder-voice",
+   "record": "skin reason source field"
+  },
+  "R:xtl0036:a-useful-product#1": {
+   "citation": "holder-voice: https://oldhouse.pages.dev/posts/maker-interview-bob-clagett-of-i-like-to-make-stuff/",
+   "url": "https://oldhouse.pages.dev/posts/maker-interview-bob-clagett-of-i-like-to-make-stuff/",
+   "decision": "holder-voice",
+   "record": "skin reason source field"
+  },
+  "R:xtl0036:a-useful-product#2": {
+   "citation": "holder-voice: https://jonathanpward.com/journal/the-joy-of-making-things/",
+   "url": "https://jonathanpward.com/journal/the-joy-of-making-things/",
+   "decision": "holder-voice",
+   "record": "skin reason source field"
+  },
+  "R:xtl0036:a-useful-product#3": {
+   "citation": "holder-voice: https://newengland.com/today/why-do-we-need-to-make-stuff-the-big-q-with-peter-korn/",
+   "url": "https://newengland.com/today/why-do-we-need-to-make-stuff-the-big-q-with-peter-korn/",
+   "decision": "holder-voice",
+   "record": "skin reason source field"
+  },
+  "R:xtl0041:a-central-aim#1": {
+   "citation": "holder-voice: https://hexi.ox.ac.uk/mental-health-ethnic-minority-experiences/dolly-interview-14",
+   "url": "https://hexi.ox.ac.uk/mental-health-ethnic-minority-experiences/dolly-interview-14",
+   "decision": "holder-voice",
+   "record": "skin reason source field"
+  },
+  "R:xtl0041:a-central-aim#2": {
+   "citation": "holder-voice: https://vectorplanning.ai/en/blog/your-calendar-filled-by-others/",
+   "url": "https://vectorplanning.ai/en/blog/your-calendar-filled-by-others/",
+   "decision": "holder-voice",
+   "record": "skin reason source field"
+  },
+  "R:xtl0041:a-central-aim#3": {
+   "citation": "holder-voice: https://researchnow-admin.flinders.edu.au/ws/portalfiles/portal/151229283/Irving_Just_P2025.pdf",
+   "url": "https://researchnow-admin.flinders.edu.au/ws/portalfiles/portal/151229283/Irving_Just_P2025.pdf",
+   "decision": "holder-voice",
+   "record": "skin reason source field"
+  },
+  "R:xtl0041:no-central-aim#1": {
+   "citation": "holder-voice: https://community.thriveglobal.com/thesearchforpurpose/",
+   "url": "https://community.thriveglobal.com/thesearchforpurpose/",
+   "decision": "holder-voice",
+   "record": "skin reason source field"
+  },
+  "R:xtl0041:no-central-aim#2": {
+   "citation": "holder-voice: https://firesidewithjess.substack.com/p/what-if-youve-been-asking-yourself",
+   "url": "https://firesidewithjess.substack.com/p/what-if-youve-been-asking-yourself",
+   "decision": "holder-voice",
+   "record": "skin reason source field"
+  },
+  "R:xtl0041:no-central-aim#3": {
+   "citation": "holder-voice: https://community.thriveglobal.com/thesearchforpurpose/",
+   "url": "https://community.thriveglobal.com/thesearchforpurpose/",
+   "decision": "holder-voice",
+   "record": "skin reason source field"
+  },
+  "R:xtl0042:inherited-duty#1": {
+   "citation": "holder-voice: https://www.socialworktoday.com/archive/031912p28.shtml",
+   "url": "https://www.socialworktoday.com/archive/031912p28.shtml",
+   "decision": "holder-voice",
+   "record": "skin reason source field"
+  },
+  "R:xtl0042:inherited-duty#2": {
+   "citation": "holder-voice: https://www.nkfs.org/edm/2025/nkfconnect/jun/journey-of-love.html",
+   "url": "https://www.nkfs.org/edm/2025/nkfconnect/jun/journey-of-love.html",
+   "decision": "holder-voice",
+   "record": "skin reason source field"
+  },
+  "R:xtl0042:inherited-duty#3": {
+   "citation": "holder-voice: https://www.socialworktoday.com/archive/031912p28.shtml",
+   "url": "https://www.socialworktoday.com/archive/031912p28.shtml",
+   "decision": "holder-voice",
+   "record": "skin reason source field"
+  },
+  "R:xtl0042:only-chosen-aims#1": {
+   "citation": "holder-voice: https://community.thriveglobal.com/success-secrets-why-you-need-to-risk-everything-plus-5-tips-for-badasses/",
+   "url": "https://community.thriveglobal.com/success-secrets-why-you-need-to-risk-everything-plus-5-tips-for-badasses/",
+   "decision": "holder-voice",
+   "record": "skin reason source field"
+  },
+  "R:xtl0042:only-chosen-aims#2": {
+   "citation": "holder-voice: https://dedehenley123.substack.com/p/less-martyrdom-more-presence",
+   "url": "https://dedehenley123.substack.com/p/less-martyrdom-more-presence",
+   "decision": "holder-voice",
+   "record": "skin reason source field"
+  },
+  "R:xtl0042:only-chosen-aims#3": {
+   "citation": "holder-voice: https://pentawealthmanagement.com/what-if-your-children-dont-want-the-business-rethinking-the-family-legacy/",
+   "url": "https://pentawealthmanagement.com/what-if-your-children-dont-want-the-business-rethinking-the-family-legacy/",
+   "decision": "holder-voice",
+   "record": "skin reason source field"
+  },
+  "R:xtl0043:ambition-for-status#1": {
+   "citation": "holder-voice: https://www.youngmoney.co/p/status-games-rule-everything-around",
+   "url": "https://www.youngmoney.co/p/status-games-rule-everything-around",
+   "decision": "holder-voice",
+   "record": "skin reason source field"
+  },
+  "R:xtl0043:ambition-for-status#2": {
+   "citation": "holder-voice: https://upkeeping-newsletter.beehiiv.com/p/prestige-vs-performance-what-actually-drives-promotions",
+   "url": "https://upkeeping-newsletter.beehiiv.com/p/prestige-vs-performance-what-actually-drives-promotions",
+   "decision": "holder-voice",
+   "record": "skin reason source field"
+  },
+  "R:xtl0043:ambition-for-status#3": {
+   "citation": "holder-voice: https://www.alta.org/news-and-publications/titlenews-magazine/2017/v96i09.pdf#page=28",
+   "url": "https://www.alta.org/news-and-publications/titlenews-magazine/2017/v96i09.pdf#page=28",
+   "decision": "holder-voice",
+   "record": "skin reason source field"
+  },
+  "R:xtl0043:indifference-to-status#1": {
+   "citation": "holder-voice: https://catholicexchange.com/stop-keeping-joneses/",
+   "url": "https://catholicexchange.com/stop-keeping-joneses/",
+   "decision": "holder-voice",
+   "record": "skin reason source field"
+  },
+  "R:xtl0043:indifference-to-status#2": {
+   "citation": "holder-voice: https://www.meredithwboggs.com/blog/done-keeping-joneses",
+   "url": "https://www.meredithwboggs.com/blog/done-keeping-joneses",
+   "decision": "holder-voice",
+   "record": "skin reason source field"
+  },
+  "R:xtl0043:indifference-to-status#3": {
+   "citation": "holder-voice: https://unscriptedpractice.substack.com/p/freedom-begins-where-approval-ends",
+   "url": "https://unscriptedpractice.substack.com/p/freedom-begins-where-approval-ends",
+   "decision": "holder-voice",
+   "record": "skin reason source field"
+  },
+  "R:xtl0044:failure-accepted#1": {
+   "citation": "holder-voice: https://minaab.substack.com/p/not-everything-happens-for-a-reason",
+   "url": "https://minaab.substack.com/p/not-everything-happens-for-a-reason",
+   "decision": "holder-voice",
+   "record": "skin reason source field"
+  },
+  "R:xtl0044:failure-accepted#2": {
+   "citation": "holder-voice: https://www.boneandbloom.co/p/grief-isnt-a-project",
+   "url": "https://www.boneandbloom.co/p/grief-isnt-a-project",
+   "decision": "holder-voice",
+   "record": "skin reason source field"
+  },
+  "R:xtl0044:failure-accepted#3": {
+   "citation": "holder-voice: https://samirseddiqi.it/blog/and-now-that-everything-is-falling-apart",
+   "url": "https://samirseddiqi.it/blog/and-now-that-everything-is-falling-apart",
+   "decision": "holder-voice",
+   "record": "skin reason source field"
+  },
+  "R:xtl0044:failure-as-fuel#1": {
+   "citation": "holder-voice: https://www.inc.com/melissa-angell/serena-williams-discusses-losing-and-growth.html",
+   "url": "https://www.inc.com/melissa-angell/serena-williams-discusses-losing-and-growth.html",
+   "decision": "holder-voice",
+   "record": "skin reason source field"
+  },
+  "R:xtl0044:failure-as-fuel#2": {
+   "citation": "holder-voice: https://www.inc.com/alyssa-khan/six-time-olympian-jackie-joyner-kersee-advice-for-dealing-with-failure-embrace-it.html",
+   "url": "https://www.inc.com/alyssa-khan/six-time-olympian-jackie-joyner-kersee-advice-for-dealing-with-failure-embrace-it.html",
+   "decision": "holder-voice",
+   "record": "skin reason source field"
+  },
+  "R:xtl0044:failure-as-fuel#3": {
+   "citation": "holder-voice: https://www.inc.com/alyssa-khan/six-time-olympian-jackie-joyner-kersee-advice-for-dealing-with-failure-embrace-it.html",
+   "url": "https://www.inc.com/alyssa-khan/six-time-olympian-jackie-joyner-kersee-advice-for-dealing-with-failure-embrace-it.html",
+   "decision": "holder-voice",
+   "record": "skin reason source field"
+  },
+  "R:xtl0045:a-name-on-it#1": {
+   "citation": "holder-voice: https://www.davidalanbinder.com/author-interviews/kroncs-interview",
+   "url": "https://www.davidalanbinder.com/author-interviews/kroncs-interview",
+   "decision": "holder-voice",
+   "record": "skin reason source field"
+  },
+  "R:xtl0045:a-name-on-it#2": {
+   "citation": "holder-voice: https://janefriedman.com/5-on-steve-brewer/",
+   "url": "https://janefriedman.com/5-on-steve-brewer/",
+   "decision": "holder-voice",
+   "record": "skin reason source field"
+  },
+  "R:xtl0045:a-name-on-it#3": {
+   "citation": "holder-voice: https://www.facebook.com/groups/4124683604298378/permalink/24811111275228975/",
+   "url": "https://www.facebook.com/groups/4124683604298378/permalink/24811111275228975/",
+   "decision": "holder-voice",
+   "record": "skin reason source field"
+  },
+  "R:xtl0045:anonymity#1": {
+   "citation": "holder-voice: https://vincewetzel.substack.com/p/clancy-steadwell",
+   "url": "https://vincewetzel.substack.com/p/clancy-steadwell",
+   "decision": "holder-voice",
+   "record": "skin reason source field"
+  },
+  "R:xtl0045:anonymity#2": {
+   "citation": "holder-voice: https://www.biancoshock.com/uploads/5/1/8/1/51810455/studies_in_arts_and_humanities_university_-_interview_by_fiona_cashell_1.pdf",
+   "url": "https://www.biancoshock.com/uploads/5/1/8/1/51810455/studies_in_arts_and_humanities_university_-_interview_by_fiona_cashell_1.pdf",
+   "decision": "holder-voice",
+   "record": "skin reason source field"
+  },
+  "R:xtl0045:anonymity#3": {
+   "citation": "holder-voice: https://vincewetzel.substack.com/p/clancy-steadwell",
+   "url": "https://vincewetzel.substack.com/p/clancy-steadwell",
+   "decision": "holder-voice",
+   "record": "skin reason source field"
+  },
+  "R:xtl0046:rest-as-good#1": {
+   "citation": "holder-voice: https://thefeistyhuman.com/journal/you-dont-have-to-earn-rest",
+   "url": "https://thefeistyhuman.com/journal/you-dont-have-to-earn-rest",
+   "decision": "holder-voice",
+   "record": "skin reason source field"
+  },
+  "R:xtl0046:rest-as-good#2": {
+   "citation": "holder-voice: https://www.zenden-uk.com/post/you-dont-have-to-earn-rest",
+   "url": "https://www.zenden-uk.com/post/you-dont-have-to-earn-rest",
+   "decision": "holder-voice",
+   "record": "skin reason source field"
+  },
+  "R:xtl0046:rest-as-good#3": {
+   "citation": "context-only: https://community.thriveglobal.com/good-sleep-kindness-compassion-sleep-deprivation-loneliness-science/",
+   "url": "https://community.thriveglobal.com/good-sleep-kindness-compassion-sleep-deprivation-loneliness-science/",
+   "decision": "context-only",
+   "record": "skin reason source field"
+  },
+  "R:xtl0046:rest-as-recovery#1": {
+   "citation": "holder-voice: https://cloudbun.app/guides/how-to-rest-without-guilt/",
+   "url": "https://cloudbun.app/guides/how-to-rest-without-guilt/",
+   "decision": "holder-voice",
+   "record": "skin reason source field"
+  },
+  "R:xtl0046:rest-as-recovery#2": {
+   "citation": "holder-voice: http://persistenceathletics.com/fitness-tips/training/rest-days",
+   "url": "http://persistenceathletics.com/fitness-tips/training/rest-days",
+   "decision": "holder-voice",
+   "record": "skin reason source field"
+  },
+  "R:xtl0046:rest-as-recovery#3": {
+   "citation": "holder-voice: https://www.athletewithasthma.com/podcasts/athlete-with-asthma-show/episodes/2149285318",
+   "url": "https://www.athletewithasthma.com/podcasts/athlete-with-asthma-show/episodes/2149285318",
+   "decision": "holder-voice",
+   "record": "skin reason source field"
+  }
+ },
+ "uncited": [
+  "R:xtl0001:following-a-spark#1",
+  "R:xtl0001:following-a-spark#2",
+  "R:xtl0001:following-a-spark#3",
+  "R:xtl0002:example-to-follow#1",
+  "R:xtl0002:example-to-follow#2",
+  "R:xtl0002:example-to-follow#3",
+  "R:xtl0002:example-to-follow#4",
+  "R:xtl0003:need-nearby#1",
+  "R:xtl0003:need-nearby#2",
+  "R:xtl0004:trying-things-first#1",
+  "R:xtl0004:trying-things-first#2",
+  "R:xtl0004:trying-things-first#3",
+  "R:xtl0004:trying-things-first#4",
+  "R:xtl0005:calling#1",
+  "R:xtl0005:calling#2",
+  "R:xtl0005:independent-worth#1",
+  "R:xtl0005:independent-worth#2",
+  "R:xtl0005:personal-authorship#1",
+  "R:xtl0005:personal-authorship#2",
+  "R:xtl0006:aim-we-share#1",
+  "R:xtl0006:aim-we-share#2",
+  "R:xtl0007:making-sense-of-events#1",
+  "R:xtl0007:making-sense-of-events#2",
+  "R:xtl0008:direction-ahead#1",
+  "R:xtl0008:direction-ahead#2",
+  "R:xtl0009:mattering-to-someone#1",
+  "R:xtl0009:mattering-to-someone#2",
+  "R:xtl0010:growth#1",
+  "R:xtl0010:growth#2",
+  "R:xtl0011:close-ties#1",
+  "R:xtl0011:close-ties#2",
+  "R:xtl0012:financial-success#1",
+  "R:xtl0012:financial-success#2",
+  "R:xtl0013:credit-for-volunteering#1",
+  "R:xtl0013:credit-for-volunteering#2",
+  "R:xtl0014:ordinary-maintenance#1",
+  "R:xtl0014:ordinary-maintenance#2",
+  "R:xtl0015:chosen-responsibility#1",
+  "R:xtl0015:chosen-responsibility#2",
+  "R:xtl0015:enjoyment-along-the-way#1",
+  "R:xtl0015:enjoyment-along-the-way#2",
+  "R:xtl0015:external-incentive#1",
+  "R:xtl0015:external-incentive#2",
+  "R:xtl0015:inner-demand#1",
+  "R:xtl0015:inner-demand#2",
+  "R:xtl0016:learning-a-skill#1",
+  "R:xtl0016:learning-a-skill#2",
+  "R:xtl0016:my-previous-best#1",
+  "R:xtl0016:my-previous-best#2",
+  "R:xtl0016:standing-out#1",
+  "R:xtl0016:standing-out#2",
+  "R:xtl0017:final-result#1",
+  "R:xtl0017:final-result#2",
+  "R:xtl0017:measurable-standard#1",
+  "R:xtl0017:measurable-standard#2",
+  "R:xtl0017:next-action#1",
+  "R:xtl0017:next-action#2",
+  "R:xtl0018:promise-to-persist#1",
+  "R:xtl0018:promise-to-persist#2",
+  "R:xtl0019:progress-review#1",
+  "R:xtl0019:progress-review#2",
+  "R:xtl0020:remaining-costs#1",
+  "R:xtl0020:remaining-costs#2",
+  "R:xtl0021:releasing-a-goal#1",
+  "R:xtl0021:releasing-a-goal#2",
+  "R:xtl0022:new-undertaking#1",
+  "R:xtl0022:new-undertaking#2",
+  "R:xtl0022:new-undertaking#3",
+  "R:xtl0023:another-route#1",
+  "R:xtl0023:another-route#2",
+  "R:xtl0024:several-live-aims#1",
+  "R:xtl0024:several-live-aims#2",
+  "R:xtl0025:one-main-pursuit#1",
+  "R:xtl0025:one-main-pursuit#2",
+  "R:xtl0026:kindness-after-failure#1",
+  "R:xtl0026:kindness-after-failure#2",
+  "R:xtl0027:passing-on-skill#1",
+  "R:xtl0027:passing-on-skill#2",
+  "R:xtl0027:passing-on-skill#3",
+  "R:xtl0027:passing-on-skill#4",
+  "R:xtl0028:something-that-lasts#1",
+  "R:xtl0028:something-that-lasts#2",
+  "R:xtl0029:being-remembered#1",
+  "R:xtl0029:being-remembered#2",
+  "R:xtl0030:future-strangers#1",
+  "R:xtl0030:future-strangers#2",
+  "R:xtl0031:seeing-the-impact#1",
+  "R:xtl0031:seeing-the-impact#2",
+  "R:xtl0032:visible-contribution#1",
+  "R:xtl0032:visible-contribution#2",
+  "R:xtl0033:good-enough-choice#1",
+  "R:xtl0033:good-enough-choice#2",
+  "R:xtl0034:best-available-option#1",
+  "R:xtl0034:best-available-option#2",
+  "R:xtl0035:point-of-enough#1",
+  "R:xtl0035:point-of-enough#2",
+  "R:xtl0036:no-useful-product#1",
+  "R:xtl0036:no-useful-product#2",
+  "R:xtl0037:absorption#1",
+  "R:xtl0037:absorption#2",
+  "R:xtl0038:open-ended-practice#1",
+  "R:xtl0038:open-ended-practice#2",
+  "R:xtl0039:living-with-success#1",
+  "R:xtl0039:living-with-success#2",
+  "R:xtl0040:questions-without-answers#1",
+  "R:xtl0040:questions-without-answers#2"
+ ]
+}

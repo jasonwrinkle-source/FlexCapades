@@ -1,0 +1,3194 @@
+{
+ "skin": "praxicapades",
+ "schema": "citations/1",
+ "generated": "2026-12-21",
+ "generated_from": [
+  "FlexCapades:docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md",
+  "skin reason source fields"
+ ],
+ "note": "Per-reason citations parsed from grounding records. Absent reason_id = no stored citation (citation: null); design-hypothesis and unverified reasons are never cited. Evidence class stays on the reason in the skin JSON.",
+ "counts_verified_against_fresh_skin": true,
+ "counts": {
+  "reasons": 552,
+  "cited": 524,
+  "uncited": 28,
+  "stale_record_ids": 8,
+  "excluded": {}
+ },
+ "citations": {
+  "R:xpr0001:generality#1": {
+   "citation": "Levins, R. (1966). The Strategy of Model Building in Population Biology. American Scientist 54(4), 421-431.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0001:generality#2": {
+   "citation": "Orzack, S.H. & Sober, E. (1993). A Critical Assessment of Levins's The Strategy of Model Building in Population Biology. Quarterly Review of Biology 68(4), 533-546.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0001:precision#1": {
+   "citation": "Levins, R. (1966). The Strategy of Model Building in Population Biology. American Scientist 54(4), 421-431.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0001:precision#2": {
+   "citation": "Orzack, S.H. & Sober, E. (1993). A Critical Assessment of Levins's The Strategy of Model Building in Population Biology. Quarterly Review of Biology 68(4), 533-546.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0001:realism#1": {
+   "citation": "Levins, R. (1966). The Strategy of Model Building in Population Biology. American Scientist 54(4), 421-431.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0001:realism#2": {
+   "citation": "Orzack, S.H. & Sober, E. (1993). A Critical Assessment of Levins's The Strategy of Model Building in Population Biology. Quarterly Review of Biology 68(4), 533-546.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0001:realism#3": {
+   "citation": "Levins, R. (1966). The Strategy of Model Building in Population Biology. American Scientist 54(4), 421-431.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0002:deterministic#1": {
+   "citation": "Bauer, P., Thorpe, A. & Brunet, G. (2015). The Quiet Revolution of Numerical Weather Prediction. Nature 525, 47-55.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0002:deterministic#2": {
+   "citation": "Lorenz, E.N. (1963). Deterministic Nonperiodic Flow. Journal of the Atmospheric Sciences 20(2), 130-141.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0002:laws-with-noise#1": {
+   "citation": "Bauer, P., Thorpe, A. & Brunet, G. (2015). The Quiet Revolution of Numerical Weather Prediction. Nature 525, 47-55.",
+   "url": null,
+   "decision": "rewrite",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0002:laws-with-noise#2": {
+   "citation": "Lorenz, E.N. (1963). Deterministic Nonperiodic Flow. Journal of the Atmospheric Sciences 20(2), 130-141.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0002:stochastic#1": {
+   "citation": "Bauer, P., Thorpe, A. & Brunet, G. (2015). The Quiet Revolution of Numerical Weather Prediction. Nature 525, 47-55.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0002:stochastic#2": {
+   "citation": "Lorenz, E.N. (1963). Deterministic Nonperiodic Flow. Journal of the Atmospheric Sciences 20(2), 130-141.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0003:continuous#1": {
+   "citation": "Ferguson, N.M. et al. (2020). Impact of Non-Pharmaceutical Interventions to Reduce COVID-19 Mortality and Healthcare Demand. Imperial College Report 9.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0003:continuous#2": {
+   "citation": "Li, Z. et al. (2021). Fourier Neural Operator for Parametric Partial Differential Equations. ICLR 2021. https://ar5iv.labs.arxiv.org/html/2010.08895v3",
+   "url": "https://ar5iv.labs.arxiv.org/html/2010.08895v3",
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0003:discrete#1": {
+   "citation": "Ferguson, N.M. et al. (2020). Impact of Non-Pharmaceutical Interventions to Reduce COVID-19 Mortality and Healthcare Demand. Imperial College Report 9.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0003:discrete#2": {
+   "citation": "Li, Z. et al. (2021). Fourier Neural Operator for Parametric Partial Differential Equations. ICLR 2021. https://ar5iv.labs.arxiv.org/html/2010.08895v3",
+   "url": "https://ar5iv.labs.arxiv.org/html/2010.08895v3",
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0003:discrete#3": {
+   "citation": "Ferguson, N.M. et al. (2020). Impact of Non-Pharmaceutical Interventions to Reduce COVID-19 Mortality and Healthcare Demand. Imperial College Report 9.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0003:hybrid-models#1": {
+   "citation": "Ferguson, N.M. et al. (2020). Impact of Non-Pharmaceutical Interventions to Reduce COVID-19 Mortality and Healthcare Demand. Imperial College Report 9.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0003:hybrid-models#2": {
+   "citation": "Li, Z. et al. (2021). Fourier Neural Operator for Parametric Partial Differential Equations. ICLR 2021. https://ar5iv.labs.arxiv.org/html/2010.08895v3",
+   "url": "https://ar5iv.labs.arxiv.org/html/2010.08895v3",
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0004:deductive-first-principles#1": {
+   "citation": "Raissi, M., Perdikaris, P. & Karniadakis, G.E. (2019). Physics-Informed Neural Networks. Journal of Computational Physics 378, 686-707.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0004:deductive-first-principles#2": {
+   "citation": "Krishnapriyan, A. et al. (2021). Characterizing Possible Failure Modes in Physics-Informed Neural Networks. NeurIPS 2021.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0004:inductive-data-driven-surrogates#1": {
+   "citation": "Raissi, M., Perdikaris, P. & Karniadakis, G.E. (2019). Physics-Informed Neural Networks. Journal of Computational Physics 378, 686-707.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0004:inductive-data-driven-surrogates#2": {
+   "citation": "Krishnapriyan, A. et al. (2021). Characterizing Possible Failure Modes in Physics-Informed Neural Networks. NeurIPS 2021.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0004:physics-informed-hybrid#1": {
+   "citation": "Raissi, M., Perdikaris, P. & Karniadakis, G.E. (2019). Physics-Informed Neural Networks. Journal of Computational Physics 378, 686-707.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0004:physics-informed-hybrid#2": {
+   "citation": "Krishnapriyan, A. et al. (2021). Characterizing Possible Failure Modes in Physics-Informed Neural Networks. NeurIPS 2021.",
+   "url": null,
+   "decision": "rewrite",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0004:physics-informed-hybrid#3": {
+   "citation": "Raissi, M., Perdikaris, P. & Karniadakis, G.E. (2019). Physics-Informed Neural Networks. Journal of Computational Physics 378, 686-707.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0005:linear-approximations#1": {
+   "citation": "Castro Torres, A.F. & Akbaritabar, A. (2025). Linear Models in Quantitative Research. Bulletin of Sociological Methodology (OpenAlex 1960-2024 analysis).",
+   "url": null,
+   "decision": "rewrite",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0005:linear-approximations#2": {
+   "citation": "Strogatz, S.H. (2015). Nonlinear Dynamics and Chaos, 2nd ed. Westview Press.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0005:linear-approximations#3": {
+   "citation": "Castro Torres, A.F. & Akbaritabar, A. (2025). Linear Models in Quantitative Research. Bulletin of Sociological Methodology (OpenAlex 1960-2024 analysis).",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0005:linearize-then-check#1": {
+   "citation": "Castro Torres, A.F. & Akbaritabar, A. (2025). Linear Models in Quantitative Research. Bulletin of Sociological Methodology (OpenAlex 1960-2024 analysis).",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0005:linearize-then-check#2": {
+   "citation": "Strogatz, S.H. (2015). Nonlinear Dynamics and Chaos, 2nd ed. Westview Press.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0005:linearize-then-check#3": {
+   "citation": "Castro Torres, A.F. & Akbaritabar, A. (2025). Linear Models in Quantitative Research. Bulletin of Sociological Methodology (OpenAlex 1960-2024 analysis).",
+   "url": null,
+   "decision": "rewrite",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0005:nonlinear-reality#1": {
+   "citation": "Castro Torres, A.F. & Akbaritabar, A. (2025). Linear Models in Quantitative Research. Bulletin of Sociological Methodology (OpenAlex 1960-2024 analysis).",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0005:nonlinear-reality#2": {
+   "citation": "Strogatz, S.H. (2015). Nonlinear Dynamics and Chaos, 2nd ed. Westview Press.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0006:discrete-networks-agent-simulators#1": {
+   "citation": "Metropolis, N. et al. (1953). Equation of State Calculations by Fast Computing Machines. Journal of Chemical Physics 21(6), 1087-1092.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0006:discrete-networks-agent-simulators#2": {
+   "citation": "Lu, L. et al. (2021). Learning Nonlinear Operators via DeepONet. Nature Machine Intelligence 3, 218-229.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0006:discrete-networks-agent-simulators#3": {
+   "citation": "Metropolis, N. et al. (1953). Equation of State Calculations by Fast Computing Machines. Journal of Chemical Physics 21(6), 1087-1092.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0006:grid-mesh-pde-solvers#1": {
+   "citation": "Metropolis, N. et al. (1953). Equation of State Calculations by Fast Computing Machines. Journal of Chemical Physics 21(6), 1087-1092.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0006:grid-mesh-pde-solvers#2": {
+   "citation": "Lu, L. et al. (2021). Learning Nonlinear Operators via DeepONet. Nature Machine Intelligence 3, 218-229.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0006:grid-mesh-pde-solvers#3": {
+   "citation": "Metropolis, N. et al. (1953). Equation of State Calculations by Fast Computing Machines. Journal of Chemical Physics 21(6), 1087-1092.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0006:neural-operators-ai-surrogates#1": {
+   "citation": "Metropolis, N. et al. (1953). Equation of State Calculations by Fast Computing Machines. Journal of Chemical Physics 21(6), 1087-1092.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0006:neural-operators-ai-surrogates#2": {
+   "citation": "Lu, L. et al. (2021). Learning Nonlinear Operators via DeepONet. Nature Machine Intelligence 3, 218-229.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0006:neural-operators-ai-surrogates#3": {
+   "citation": "Metropolis, N. et al. (1953). Equation of State Calculations by Fast Computing Machines. Journal of Chemical Physics 21(6), 1087-1092.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0006:particle-monte-carlo-methods#1": {
+   "citation": "Metropolis, N. et al. (1953). Equation of State Calculations by Fast Computing Machines. Journal of Chemical Physics 21(6), 1087-1092.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0006:particle-monte-carlo-methods#2": {
+   "citation": "Lu, L. et al. (2021). Learning Nonlinear Operators via DeepONet. Nature Machine Intelligence 3, 218-229.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0006:particle-monte-carlo-methods#3": {
+   "citation": "Metropolis, N. et al. (1953). Equation of State Calculations by Fast Computing Machines. Journal of Chemical Physics 21(6), 1087-1092.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0007:analytic#1": {
+   "citation": "Winsberg, E. (2010). Science in the Age of Computer Simulation. University of Chicago Press.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0007:analytic#2": {
+   "citation": "Trefethen, L.N. (2000). Spectral Methods in MATLAB. SIAM.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0007:analytic-where-possible#1": {
+   "citation": "Winsberg, E. (2010). Science in the Age of Computer Simulation. University of Chicago Press.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0007:analytic-where-possible#2": {
+   "citation": "Trefethen, L.N. (2000). Spectral Methods in MATLAB. SIAM.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0007:analytic-where-possible#3": {
+   "citation": "Winsberg, E. (2010). Science in the Age of Computer Simulation. University of Chicago Press.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0007:numerical#1": {
+   "citation": "Winsberg, E. (2010). Science in the Age of Computer Simulation. University of Chicago Press.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0007:numerical#2": {
+   "citation": "Trefethen, L.N. (2000). Spectral Methods in MATLAB. SIAM.",
+   "url": null,
+   "decision": "rewrite",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0008:each-arbitrates-the-other#1": {
+   "citation": "Winsberg, E. (2010). Science in the Age of Computer Simulation. University of Chicago Press.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0008:each-arbitrates-the-other#2": {
+   "citation": "Epstein, J.M. (2008). Why Model? Journal of Artificial Societies and Social Simulation 11(4), 12.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0008:each-arbitrates-the-other#3": {
+   "citation": "Winsberg, E. (2010). Science in the Age of Computer Simulation. University of Chicago Press.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0008:simulation#1": {
+   "citation": "Winsberg, E. (2010). Science in the Age of Computer Simulation. University of Chicago Press.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0008:simulation#2": {
+   "citation": "Epstein, J.M. (2008). Why Model? Journal of Artificial Societies and Social Simulation 11(4), 12.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0008:theory#1": {
+   "citation": "Winsberg, E. (2010). Science in the Age of Computer Simulation. University of Chicago Press.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0008:theory#2": {
+   "citation": "Epstein, J.M. (2008). Why Model? Journal of Artificial Societies and Social Simulation 11(4), 12.",
+   "url": null,
+   "decision": "rewrite",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0008:theory#3": {
+   "citation": "Winsberg, E. (2010). Science in the Age of Computer Simulation. University of Chicago Press.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0009:exact#1": {
+   "citation": "Gleixner, A. et al. (2021). MIPLIB 2017: Data-Driven Compilation of the 6th Mixed-Integer Programming Library. Mathematical Programming Computation 13, 443-490.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0009:exact#2": {
+   "citation": "Kirkpatrick, S., Gelatt, C.D. & Vecchi, M.P. (1983). Optimization by Simulated Annealing. Science 220, 671-680.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0009:exact#3": {
+   "citation": "Gleixner, A. et al. (2021). MIPLIB 2017: Data-Driven Compilation of the 6th Mixed-Integer Programming Library. Mathematical Programming Computation 13, 443-490.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0009:heuristic#1": {
+   "citation": "Gleixner, A. et al. (2021). MIPLIB 2017: Data-Driven Compilation of the 6th Mixed-Integer Programming Library. Mathematical Programming Computation 13, 443-490.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0009:heuristic#2": {
+   "citation": "Kirkpatrick, S., Gelatt, C.D. & Vecchi, M.P. (1983). Optimization by Simulated Annealing. Science 220, 671-680.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0009:heuristic-verified#1": {
+   "citation": "Gleixner, A. et al. (2021). MIPLIB 2017: Data-Driven Compilation of the 6th Mixed-Integer Programming Library. Mathematical Programming Computation 13, 443-490.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0009:heuristic-verified#2": {
+   "citation": "Kirkpatrick, S., Gelatt, C.D. & Vecchi, M.P. (1983). Optimization by Simulated Annealing. Science 220, 671-680.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0009:heuristic-verified#3": {
+   "citation": "Gleixner, A. et al. (2021). MIPLIB 2017: Data-Driven Compilation of the 6th Mixed-Integer Programming Library. Mathematical Programming Computation 13, 443-490.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0010:biological-ecological-epidemic-dynamics#1": {
+   "citation": "Stokes, D.E. (1997). Pasteur's Quadrant: Basic Science and Technological Innovation. Brookings Institution Press.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0010:biological-ecological-epidemic-dynamics#2": {
+   "citation": "National Academies (2013). The Mathematical Sciences in 2025. National Academies Press.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0010:economic-financial-game-theoretic-flows#1": {
+   "citation": "Stokes, D.E. (1997). Pasteur's Quadrant: Basic Science and Technological Innovation. Brookings Institution Press.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0010:economic-financial-game-theoretic-flows#2": {
+   "citation": "National Academies (2013). The Mathematical Sciences in 2025. National Academies Press.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0010:economic-financial-game-theoretic-flows#3": {
+   "citation": "Stokes, D.E. (1997). Pasteur's Quadrant: Basic Science and Technological Innovation. Brookings Institution Press.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0010:engineering-control-cybernetics#1": {
+   "citation": "Stokes, D.E. (1997). Pasteur's Quadrant: Basic Science and Technological Innovation. Brookings Institution Press.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0010:engineering-control-cybernetics#2": {
+   "citation": "National Academies (2013). The Mathematical Sciences in 2025. National Academies Press.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0010:engineering-control-cybernetics#3": {
+   "citation": "Stokes, D.E. (1997). Pasteur's Quadrant: Basic Science and Technological Innovation. Brookings Institution Press.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0010:information-tensors-machine-intelligence#1": {
+   "citation": "Stokes, D.E. (1997). Pasteur's Quadrant: Basic Science and Technological Innovation. Brookings Institution Press.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0010:information-tensors-machine-intelligence#2": {
+   "citation": "National Academies (2013). The Mathematical Sciences in 2025. National Academies Press.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0010:physical-continua-geophysical-fluids#1": {
+   "citation": "Stokes, D.E. (1997). Pasteur's Quadrant: Basic Science and Technological Innovation. Brookings Institution Press.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0010:physical-continua-geophysical-fluids#2": {
+   "citation": "National Academies (2013). The Mathematical Sciences in 2025. National Academies Press.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0010:physical-continua-geophysical-fluids#3": {
+   "citation": "Stokes, D.E. (1997). Pasteur's Quadrant: Basic Science and Technological Innovation. Brookings Institution Press.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0011:applied#1": {
+   "citation": "Stokes, D.E. (1997). Pasteur's Quadrant. Brookings Institution Press.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0011:applied#2": {
+   "citation": "Bush, V. (1945). Science: The Endless Frontier. U.S. Government Printing Office.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0011:pure#1": {
+   "citation": "Stokes, D.E. (1997). Pasteur's Quadrant. Brookings Institution Press.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0011:pure#2": {
+   "citation": "Bush, V. (1945). Science: The Endless Frontier. U.S. Government Printing Office.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0011:pure#3": {
+   "citation": "Stokes, D.E. (1997). Pasteur's Quadrant. Brookings Institution Press.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0011:use-inspired#1": {
+   "citation": "Stokes, D.E. (1997). Pasteur's Quadrant. Brookings Institution Press.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0011:use-inspired#2": {
+   "citation": "Bush, V. (1945). Science: The Endless Frontier. U.S. Government Printing Office.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0012:domain-specific#1": {
+   "citation": "Boix Mansilla, V. (2006). Interdisciplinary Work at the Frontier. Issues in Integrative Studies 24, 1-31. https://our.oakland.edu/server/api/core/bitstreams/81180f6c-8e03-48f1-a0d6-74266aafd0d6/content",
+   "url": "https://our.oakland.edu/server/api/core/bitstreams/81180f6c-8e03-48f1-a0d6-74266aafd0d6/content",
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0012:domain-specific#2": {
+   "citation": "National Research Council (2010). Research at the Intersection of the Physical and Life Sciences. National Academies Press.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0012:interdisciplinary#1": {
+   "citation": "Boix Mansilla, V. (2006). Interdisciplinary Work at the Frontier. Issues in Integrative Studies 24, 1-31. https://our.oakland.edu/server/api/core/bitstreams/81180f6c-8e03-48f1-a0d6-74266aafd0d6/content",
+   "url": "https://our.oakland.edu/server/api/core/bitstreams/81180f6c-8e03-48f1-a0d6-74266aafd0d6/content",
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0012:interdisciplinary#2": {
+   "citation": "National Research Council (2010). Research at the Intersection of the Physical and Life Sciences. National Academies Press.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0012:interdisciplinary#3": {
+   "citation": "Boix Mansilla, V. (2006). Interdisciplinary Work at the Frontier. Issues in Integrative Studies 24, 1-31. https://our.oakland.edu/server/api/core/bitstreams/81180f6c-8e03-48f1-a0d6-74266aafd0d6/content",
+   "url": "https://our.oakland.edu/server/api/core/bitstreams/81180f6c-8e03-48f1-a0d6-74266aafd0d6/content",
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0012:t-shaped#1": {
+   "citation": "Boix Mansilla, V. (2006). Interdisciplinary Work at the Frontier. Issues in Integrative Studies 24, 1-31. https://our.oakland.edu/server/api/core/bitstreams/81180f6c-8e03-48f1-a0d6-74266aafd0d6/content",
+   "url": "https://our.oakland.edu/server/api/core/bitstreams/81180f6c-8e03-48f1-a0d6-74266aafd0d6/content",
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0012:t-shaped#2": {
+   "citation": "National Research Council (2010). Research at the Intersection of the Physical and Life Sciences. National Academies Press.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0013:aleatoric-uncertainty#1": {
+   "citation": "Knight, F.H. (1921). Risk, Uncertainty and Profit. Houghton Mifflin.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0013:aleatoric-uncertainty#2": {
+   "citation": "Der Kiureghian, A. & Ditlevsen, O. (2009). Aleatory or Epistemic? Does It Matter? Structural Safety 31(2), 105-112.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0013:epistemic-parameter-uncertainty#1": {
+   "citation": "Knight, F.H. (1921). Risk, Uncertainty and Profit. Houghton Mifflin.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0013:epistemic-parameter-uncertainty#2": {
+   "citation": "Der Kiureghian, A. & Ditlevsen, O. (2009). Aleatory or Epistemic? Does It Matter? Structural Safety 31(2), 105-112.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0013:knightian-ambiguity-extreme-regimes#1": {
+   "citation": "Knight, F.H. (1921). Risk, Uncertainty and Profit. Houghton Mifflin.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0013:knightian-ambiguity-extreme-regimes#2": {
+   "citation": "Der Kiureghian, A. & Ditlevsen, O. (2009). Aleatory or Epistemic? Does It Matter? Structural Safety 31(2), 105-112.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0013:structural-model-misspecification#1": {
+   "citation": "Knight, F.H. (1921). Risk, Uncertainty and Profit. Houghton Mifflin.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0013:structural-model-misspecification#2": {
+   "citation": "Der Kiureghian, A. & Ditlevsen, O. (2009). Aleatory or Epistemic? Does It Matter? Structural Safety 31(2), 105-112.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0013:structural-model-misspecification#3": {
+   "citation": "Knight, F.H. (1921). Risk, Uncertainty and Profit. Houghton Mifflin.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0014:forward-simulation#1": {
+   "citation": "Evensen, G. (1994). Sequential Data Assimilation with a Nonlinear Quasi-Geostrophic Model Using Monte Carlo Methods. Journal of Geophysical Research 99(C5), 10143-10162.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0014:forward-simulation#2": {
+   "citation": "Stuart, A.M. (2010). Inverse Problems: A Bayesian Perspective. Acta Numerica 19, 451-559.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0014:inverse-problem-parameter-identification#1": {
+   "citation": "Evensen, G. (1994). Sequential Data Assimilation with a Nonlinear Quasi-Geostrophic Model Using Monte Carlo Methods. Journal of Geophysical Research 99(C5), 10143-10162.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0014:inverse-problem-parameter-identification#2": {
+   "citation": "Stuart, A.M. (2010). Inverse Problems: A Bayesian Perspective. Acta Numerica 19, 451-559.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0014:real-time-data-assimilation#1": {
+   "citation": "Evensen, G. (1994). Sequential Data Assimilation with a Nonlinear Quasi-Geostrophic Model Using Monte Carlo Methods. Journal of Geophysical Research 99(C5), 10143-10162.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0014:real-time-data-assimilation#2": {
+   "citation": "Stuart, A.M. (2010). Inverse Problems: A Bayesian Perspective. Acta Numerica 19, 451-559.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0015:bayesian-updating#1": {
+   "citation": "Gelman, A. et al. (2013). Bayesian Data Analysis, 3rd ed. Chapman & Hall/CRC.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0015:bayesian-updating#2": {
+   "citation": "Wasserstein, R.L. & Lazar, N.A. (2016). The ASA's Statement on p-Values. The American Statistician 70(2), 129-133.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0015:both-toolkits#1": {
+   "citation": "Gelman, A. et al. (2013). Bayesian Data Analysis, 3rd ed. Chapman & Hall/CRC.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0015:both-toolkits#2": {
+   "citation": "Wasserstein, R.L. & Lazar, N.A. (2016). The ASA's Statement on p-Values. The American Statistician 70(2), 129-133.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0015:both-toolkits#3": {
+   "citation": "Gelman, A. et al. (2013). Bayesian Data Analysis, 3rd ed. Chapman & Hall/CRC.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0015:frequentist-objective-likelihood#1": {
+   "citation": "Gelman, A. et al. (2013). Bayesian Data Analysis, 3rd ed. Chapman & Hall/CRC.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0015:frequentist-objective-likelihood#2": {
+   "citation": "Wasserstein, R.L. & Lazar, N.A. (2016). The ASA's Statement on p-Values. The American Statistician 70(2), 129-133.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0015:pure-likelihood#1": {
+   "citation": "Gelman, A. et al. (2013). Bayesian Data Analysis, 3rd ed. Chapman & Hall/CRC.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0015:pure-likelihood#2": {
+   "citation": "Wasserstein, R.L. & Lazar, N.A. (2016). The ASA's Statement on p-Values. The American Statistician 70(2), 129-133.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0015:pure-likelihood#3": {
+   "citation": "Gelman, A. et al. (2013). Bayesian Data Analysis, 3rd ed. Chapman & Hall/CRC.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0016:big-data#1": {
+   "citation": "Meng, X.-L. (2018). Statistical Paradises and Paradoxes in Big Data (I). Annals of Applied Statistics 12(2), 685-726.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0016:big-data#2": {
+   "citation": "Silvey, A.J. & Liu, Q. (2024). Sample Size Requirements for Popular Classification Algorithms in Tabular Clinical Data. JMIR 26, e60231.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0016:right-sized-data#1": {
+   "citation": "Meng, X.-L. (2018). Statistical Paradises and Paradoxes in Big Data (I). Annals of Applied Statistics 12(2), 685-726.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0016:right-sized-data#2": {
+   "citation": "Silvey, A.J. & Liu, Q. (2024). Sample Size Requirements for Popular Classification Algorithms in Tabular Clinical Data. JMIR 26, e60231.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0016:small-data#1": {
+   "citation": "Meng, X.-L. (2018). Statistical Paradises and Paradoxes in Big Data (I). Annals of Applied Statistics 12(2), 685-726.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0016:small-data#2": {
+   "citation": "Silvey, A.J. & Liu, Q. (2024). Sample Size Requirements for Popular Classification Algorithms in Tabular Clinical Data. JMIR 26, e60231.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0016:small-data#3": {
+   "citation": "Meng, X.-L. (2018). Statistical Paradises and Paradoxes in Big Data (I). Annals of Applied Statistics 12(2), 685-726.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0017:pragmatic-engineering-utility#1": {
+   "citation": "Winsberg, E. (2010). Science in the Age of Computer Simulation. University of Chicago Press.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0017:pragmatic-engineering-utility#2": {
+   "citation": "IPAM (2026). PDEs: Verification, Mathematics, and Algorithms in the Age of AI (white paper). https://www.ipam.ucla.edu/wp-content/uploads/2026/10/White-Paper-PDEs-AI-DOI.pdf",
+   "url": "https://www.ipam.ucla.edu/wp-content/uploads/2026/10/White-Paper-PDEs-AI-DOI.pdf",
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0017:pure-rigor-analysis-of-pdes#1": {
+   "citation": "Winsberg, E. (2010). Science in the Age of Computer Simulation. University of Chicago Press.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0017:pure-rigor-analysis-of-pdes#2": {
+   "citation": "IPAM (2026). PDEs: Verification, Mathematics, and Algorithms in the Age of AI (white paper). https://www.ipam.ucla.edu/wp-content/uploads/2026/10/White-Paper-PDEs-AI-DOI.pdf",
+   "url": "https://www.ipam.ucla.edu/wp-content/uploads/2026/10/White-Paper-PDEs-AI-DOI.pdf",
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0017:rigorous-enough-to-trust#1": {
+   "citation": "Winsberg, E. (2010). Science in the Age of Computer Simulation. University of Chicago Press.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0017:rigorous-enough-to-trust#2": {
+   "citation": "IPAM (2026). PDEs: Verification, Mathematics, and Algorithms in the Age of AI (white paper). https://www.ipam.ucla.edu/wp-content/uploads/2026/10/White-Paper-PDEs-AI-DOI.pdf",
+   "url": "https://www.ipam.ucla.edu/wp-content/uploads/2026/10/White-Paper-PDEs-AI-DOI.pdf",
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0018:effectiveness#1": {
+   "citation": "Wigner, E.P. (1960). The Unreasonable Effectiveness of Mathematics in the Natural Sciences. Communications on Pure and Applied Mathematics 13(1), 1-14.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0018:effectiveness#2": {
+   "citation": "Hardy, G.H. (1940). A Mathematician's Apology. Cambridge University Press.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0018:elegance#1": {
+   "citation": "Wigner, E.P. (1960). The Unreasonable Effectiveness of Mathematics in the Natural Sciences. Communications on Pure and Applied Mathematics 13(1), 1-14.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0018:elegance#2": {
+   "citation": "Hardy, G.H. (1940). A Mathematician's Apology. Cambridge University Press.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0018:elegant-because-effective#1": {
+   "citation": "Wigner, E.P. (1960). The Unreasonable Effectiveness of Mathematics in the Natural Sciences. Communications on Pure and Applied Mathematics 13(1), 1-14.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0018:elegant-because-effective#2": {
+   "citation": "Hardy, G.H. (1940). A Mathematician's Apology. Cambridge University Press.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0019:general#1": {
+   "citation": "Boix Mansilla, V. (2006). Interdisciplinary Work at the Frontier. Issues in Integrative Studies 24, 1-31.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0019:general#2": {
+   "citation": "Box, G.E.P. (1976). Science and Statistics. JASA 71, 791-799.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0019:general-method-bespoke-fit#1": {
+   "citation": "Boix Mansilla, V. (2006). Interdisciplinary Work at the Frontier. Issues in Integrative Studies 24, 1-31.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0019:general-method-bespoke-fit#2": {
+   "citation": "Box, G.E.P. (1976). Science and Statistics. JASA 71, 791-799.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0019:specific#1": {
+   "citation": "Boix Mansilla, V. (2006). Interdisciplinary Work at the Frontier. Issues in Integrative Studies 24, 1-31.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0019:specific#2": {
+   "citation": "Box, G.E.P. (1976). Science and Statistics. JASA 71, 791-799.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0020:as-complex-as-needed#1": {
+   "citation": "Belkin, M. et al. (2019). Reconciling Modern Machine-Learning Practice and the Classical Bias-Variance Trade-Off. PNAS 116(32), 15849-15854.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0020:multi-physics-high-fidelity-ensemble#1": {
+   "citation": "Belkin, M. et al. (2019). Reconciling Modern Machine-Learning Practice and the Classical Bias-Variance Trade-Off. PNAS 116(32), 15849-15854.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0020:multi-physics-high-fidelity-ensemble#2": {
+   "citation": "Burnham, K.P. & Anderson, D.R. (2002). Model Selection and Multimodel Inference, 2nd ed. Springer.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0020:occam-s-minimalist-toy-model#1": {
+   "citation": "Belkin, M. et al. (2019). Reconciling Modern Machine-Learning Practice and the Classical Bias-Variance Trade-Off. PNAS 116(32), 15849-15854.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0020:occam-s-minimalist-toy-model#2": {
+   "citation": "Burnham, K.P. & Anderson, D.R. (2002). Model Selection and Multimodel Inference, 2nd ed. Springer.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0020:occam-s-minimalist-toy-model#3": {
+   "citation": "Belkin, M. et al. (2019). Reconciling Modern Machine-Learning Practice and the Classical Bias-Variance Trade-Off. PNAS 116(32), 15849-15854.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0021:mechanistic-understanding#1": {
+   "citation": "Machamer, P., Darden, L. & Craver, C.F. (2000). Thinking about Mechanisms. Philosophy of Science 67(1), 1-25.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0021:mechanistic-understanding#2": {
+   "citation": "Shmueli, G. (2010). To Explain or to Predict? Statistical Science 25(3), 289-310.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0021:predictive-supremacy#1": {
+   "citation": "Machamer, P., Darden, L. & Craver, C.F. (2000). Thinking about Mechanisms. Philosophy of Science 67(1), 1-25.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0021:predictive-supremacy#2": {
+   "citation": "Shmueli, G. (2010). To Explain or to Predict? Statistical Science 25(3), 289-310.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0021:understanding-through-prediction#1": {
+   "citation": "Machamer, P., Darden, L. & Craver, C.F. (2000). Thinking about Mechanisms. Philosophy of Science 67(1), 1-25.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0021:understanding-through-prediction#2": {
+   "citation": "Shmueli, G. (2010). To Explain or to Predict? Statistical Science 25(3), 289-310.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0022:university-academia#1": {
+   "citation": "Lippert, R. (SIAM News). One Flexible Mathematician Covers the Career Spectrum. https://wwwarchive.z13.web.core.windows.net/news/news.php@id=1968.html",
+   "url": "https://wwwarchive.z13.web.core.windows.net/news/news.php@id=1968.html",
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0022:university-academia#2": {
+   "citation": "SIAM News. Life as a Postdoc at a National Laboratory. https://www.siam.org/publications/siam-news/articles/life-as-a-postdoc-at-a-national-laboratory/",
+   "url": "https://www.siam.org/publications/siam-news/articles/life-as-a-postdoc-at-a-national-laboratory/",
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0023:collaboration#1": {
+   "citation": "Boix Mansilla, V. (2006). Interdisciplinary Work at the Frontier. Issues in Integrative Studies 24, 1-31.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0023:collaboration#2": {
+   "citation": "Newport, C. (2016). Deep Work. Grand Central Publishing.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0023:solitude#1": {
+   "citation": "Boix Mansilla, V. (2006). Interdisciplinary Work at the Frontier. Issues in Integrative Studies 24, 1-31.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0023:solitude#2": {
+   "citation": "Newport, C. (2016). Deep Work. Grand Central Publishing.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0023:solo-stretches-in-a-team#1": {
+   "citation": "Boix Mansilla, V. (2006). Interdisciplinary Work at the Frontier. Issues in Integrative Studies 24, 1-31.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0023:solo-stretches-in-a-team#2": {
+   "citation": "Newport, C. (2016). Deep Work. Grand Central Publishing.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0024:high-performance-systems-craft#1": {
+   "citation": "Godoy, W.F. et al. (2023). Evaluating Performance and Portability of High-Level Programming Models: Julia, Python/Numba, and Kokkos on Exascale Nodes. https://arxiv.org/pdf/2303.06195",
+   "url": "https://arxiv.org/pdf/2303.06195",
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0024:high-performance-systems-craft#2": {
+   "citation": "Bezanson, J. et al. (2017). Julia: A Fresh Approach to Numerical Computing. SIAM Review 59(1), 65-98.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0024:prototype-then-port#1": {
+   "citation": "Godoy, W.F. et al. (2023). Evaluating Performance and Portability of High-Level Programming Models: Julia, Python/Numba, and Kokkos on Exascale Nodes. https://arxiv.org/pdf/2303.06195",
+   "url": "https://arxiv.org/pdf/2303.06195",
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0024:prototype-then-port#2": {
+   "citation": "Bezanson, J. et al. (2017). Julia: A Fresh Approach to Numerical Computing. SIAM Review 59(1), 65-98.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0024:prototype-then-port#3": {
+   "citation": "Godoy, W.F. et al. (2023). Evaluating Performance and Portability of High-Level Programming Models: Julia, Python/Numba, and Kokkos on Exascale Nodes. https://arxiv.org/pdf/2303.06195",
+   "url": "https://arxiv.org/pdf/2303.06195",
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0024:rapid-high-level-prototyping#1": {
+   "citation": "Godoy, W.F. et al. (2023). Evaluating Performance and Portability of High-Level Programming Models: Julia, Python/Numba, and Kokkos on Exascale Nodes. https://arxiv.org/pdf/2303.06195",
+   "url": "https://arxiv.org/pdf/2303.06195",
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0024:rapid-high-level-prototyping#2": {
+   "citation": "Bezanson, J. et al. (2017). Julia: A Fresh Approach to Numerical Computing. SIAM Review 59(1), 65-98.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0025:bridge-from-the-core#1": {
+   "citation": "Boix Mansilla, V. (2006). Interdisciplinary Work at the Frontier. Issues in Integrative Studies 24, 1-31.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0025:bridge-from-the-core#2": {
+   "citation": "National Research Council (2010). Research at the Intersection of the Physical and Life Sciences. National Academies Press.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0025:methodological-core#1": {
+   "citation": "Boix Mansilla, V. (2006). Interdisciplinary Work at the Frontier. Issues in Integrative Studies 24, 1-31.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0025:methodological-core#2": {
+   "citation": "National Research Council (2010). Research at the Intersection of the Physical and Life Sciences. National Academies Press.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0025:the-interdisciplinary-bridge#1": {
+   "citation": "Boix Mansilla, V. (2006). Interdisciplinary Work at the Frontier. Issues in Integrative Studies 24, 1-31.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0025:the-interdisciplinary-bridge#2": {
+   "citation": "National Research Council (2010). Research at the Intersection of the Physical and Life Sciences. National Academies Press.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0026:impact#1": {
+   "citation": "Trueblood, J.S. et al. (2025). The Misalignment of Incentives in Academic Publishing. PNAS 122(5), e2401231121. https://pmc.ncbi.nlm.nih.gov/articles/PMC11804702/",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11804702/",
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0026:impact#2": {
+   "citation": "Stokes, D.E. (1997). Pasteur's Quadrant. Brookings Institution Press.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0026:impact#3": {
+   "citation": "Trueblood, J.S. et al. (2025). The Misalignment of Incentives in Academic Publishing. PNAS 122(5), e2401231121. https://pmc.ncbi.nlm.nih.gov/articles/PMC11804702/",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11804702/",
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0026:publication#1": {
+   "citation": "Trueblood, J.S. et al. (2025). The Misalignment of Incentives in Academic Publishing. PNAS 122(5), e2401231121. https://pmc.ncbi.nlm.nih.gov/articles/PMC11804702/",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11804702/",
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0026:publication#2": {
+   "citation": "Stokes, D.E. (1997). Pasteur's Quadrant. Brookings Institution Press.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0027:bayes-factors-posteriors#1": {
+   "citation": "Wasserstein, R.L. & Lazar, N.A. (2016). The ASA's Statement on p-Values. The American Statistician 70(2), 129-133.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0027:bayes-factors-posteriors#2": {
+   "citation": "Open Science Collaboration (2015). Estimating the Reproducibility of Psychological Science. Science 349, aac4716.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0027:broken#1": {
+   "citation": "Wasserstein, R.L. & Lazar, N.A. (2016). The ASA's Statement on p-Values. The American Statistician 70(2), 129-133.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0027:broken#2": {
+   "citation": "Open Science Collaboration (2015). Estimating the Reproducibility of Psychological Science. Science 349, aac4716.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0027:broken#3": {
+   "citation": "Wasserstein, R.L. & Lazar, N.A. (2016). The ASA's Statement on p-Values. The American Statistician 70(2), 129-133.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0027:effect-sizes-estimation-intervals#1": {
+   "citation": "Wasserstein, R.L. & Lazar, N.A. (2016). The ASA's Statement on p-Values. The American Statistician 70(2), 129-133.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0027:effect-sizes-estimation-intervals#2": {
+   "citation": "Open Science Collaboration (2015). Estimating the Reproducibility of Psychological Science. Science 349, aac4716.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0027:limited#1": {
+   "citation": "Wasserstein, R.L. & Lazar, N.A. (2016). The ASA's Statement on p-Values. The American Statistician 70(2), 129-133.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0027:limited#2": {
+   "citation": "Open Science Collaboration (2015). Estimating the Reproducibility of Psychological Science. Science 349, aac4716.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0027:limited#3": {
+   "citation": "Wasserstein, R.L. & Lazar, N.A. (2016). The ASA's Statement on p-Values. The American Statistician 70(2), 129-133.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0027:the-standard#1": {
+   "citation": "Wasserstein, R.L. & Lazar, N.A. (2016). The ASA's Statement on p-Values. The American Statistician 70(2), 129-133.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0027:the-standard#2": {
+   "citation": "Open Science Collaboration (2015). Estimating the Reproducibility of Psychological Science. Science 349, aac4716.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0027:the-standard#3": {
+   "citation": "Wasserstein, R.L. & Lazar, N.A. (2016). The ASA's Statement on p-Values. The American Statistician 70(2), 129-133.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0027:tighten-threshold#1": {
+   "citation": "Wasserstein, R.L. & Lazar, N.A. (2016). The ASA's Statement on p-Values. The American Statistician 70(2), 129-133.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0027:tighten-threshold#2": {
+   "citation": "Open Science Collaboration (2015). Estimating the Reproducibility of Psychological Science. Science 349, aac4716.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0028:algorithmic-blackbox-prediction#1": {
+   "citation": "Breiman, L. (2001). Statistical Modeling: The Two Cultures. Statistical Science 16(3), 199-215.",
+   "url": null,
+   "decision": "rewrite",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0028:algorithmic-blackbox-prediction#2": {
+   "citation": "Shmueli, G. (2010). To Explain or to Predict? Statistical Science 25(3), 289-310.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0028:algorithmic-blackbox-prediction#3": {
+   "citation": "Breiman, L. (2001). Statistical Modeling: The Two Cultures. Statistical Science 16(3), 199-215.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0028:generative-stochastic-models#1": {
+   "citation": "Breiman, L. (2001). Statistical Modeling: The Two Cultures. Statistical Science 16(3), 199-215.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0028:generative-stochastic-models#2": {
+   "citation": "Shmueli, G. (2010). To Explain or to Predict? Statistical Science 25(3), 289-310.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0028:hybrid-interpretable-predictive#1": {
+   "citation": "Breiman, L. (2001). Statistical Modeling: The Two Cultures. Statistical Science 16(3), 199-215.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0028:hybrid-interpretable-predictive#2": {
+   "citation": "Shmueli, G. (2010). To Explain or to Predict? Statistical Science 25(3), 289-310.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0028:hybrid-interpretable-predictive#3": {
+   "citation": "Breiman, L. (2001). Statistical Modeling: The Two Cultures. Statistical Science 16(3), 199-215.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0029:mechanistic-insight-explanation#1": {
+   "citation": "Epstein, J.M. (2008). Why Model? Journal of Artificial Societies and Social Simulation 11(4), 12.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0029:mechanistic-insight-explanation#2": {
+   "citation": "Board of Governors of the Federal Reserve System (2024). Dodd-Frank Act Stress Test 2024: Supervisory Stress Test Results.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0029:optimal-decision-control#1": {
+   "citation": "Epstein, J.M. (2008). Why Model? Journal of Artificial Societies and Social Simulation 11(4), 12.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0029:optimal-decision-control#2": {
+   "citation": "Board of Governors of the Federal Reserve System (2024). Dodd-Frank Act Stress Test 2024: Supervisory Stress Test Results.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0029:optimal-decision-control#3": {
+   "citation": "Epstein, J.M. (2008). Why Model? Journal of Artificial Societies and Social Simulation 11(4), 12.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0029:out-of-sample-forecast#1": {
+   "citation": "Epstein, J.M. (2008). Why Model? Journal of Artificial Societies and Social Simulation 11(4), 12.",
+   "url": null,
+   "decision": "rewrite",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0029:out-of-sample-forecast#2": {
+   "citation": "Board of Governors of the Federal Reserve System (2024). Dodd-Frank Act Stress Test 2024: Supervisory Stress Test Results.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0029:stress-testing-scenarios#1": {
+   "citation": "Epstein, J.M. (2008). Why Model? Journal of Artificial Societies and Social Simulation 11(4), 12.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0029:stress-testing-scenarios#2": {
+   "citation": "Board of Governors of the Federal Reserve System (2024). Dodd-Frank Act Stress Test 2024: Supervisory Stress Test Results.",
+   "url": null,
+   "decision": "rewrite",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0030:asymptotics-validated-numerically#1": {
+   "citation": "Barenblatt, G.I. (1996). Scaling, Self-Similarity, and Intermediate Asymptotics. Cambridge University Press.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0030:asymptotics-validated-numerically#2": {
+   "citation": "Winsberg, E. (2010). Science in the Age of Computer Simulation. University of Chicago Press.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0030:back-of-envelope-asymptotics#1": {
+   "citation": "Barenblatt, G.I. (1996). Scaling, Self-Similarity, and Intermediate Asymptotics. Cambridge University Press.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0030:back-of-envelope-asymptotics#2": {
+   "citation": "Winsberg, E. (2010). Science in the Age of Computer Simulation. University of Chicago Press.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0030:back-of-envelope-asymptotics#3": {
+   "citation": "Barenblatt, G.I. (1996). Scaling, Self-Similarity, and Intermediate Asymptotics. Cambridge University Press.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0030:exact-full-scale-numerical#1": {
+   "citation": "Barenblatt, G.I. (1996). Scaling, Self-Similarity, and Intermediate Asymptotics. Cambridge University Press.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0030:exact-full-scale-numerical#2": {
+   "citation": "Winsberg, E. (2010). Science in the Age of Computer Simulation. University of Chicago Press.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0031:fundamentally-stochastic-processes#1": {
+   "citation": "Lorenz, E.N. (1963). Deterministic Nonperiodic Flow. Journal of the Atmospheric Sciences 20(2), 130-141.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0031:fundamentally-stochastic-processes#2": {
+   "citation": "Bauer, P., Thorpe, A. & Brunet, G. (2015). The Quiet Revolution of Numerical Weather Prediction. Nature 525, 47-55.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0031:fundamentally-stochastic-processes#3": {
+   "citation": "Lorenz, E.N. (1963). Deterministic Nonperiodic Flow. Journal of the Atmospheric Sciences 20(2), 130-141.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0031:low-dim-deterministic-attractors#1": {
+   "citation": "Lorenz, E.N. (1963). Deterministic Nonperiodic Flow. Journal of the Atmospheric Sciences 20(2), 130-141.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0031:low-dim-deterministic-attractors#2": {
+   "citation": "Bauer, P., Thorpe, A. & Brunet, G. (2015). The Quiet Revolution of Numerical Weather Prediction. Nature 525, 47-55.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0031:low-dim-deterministic-attractors#3": {
+   "citation": "Lorenz, E.N. (1963). Deterministic Nonperiodic Flow. Journal of the Atmospheric Sciences 20(2), 130-141.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0031:stochastic-perturbations-on-skeleton#1": {
+   "citation": "Lorenz, E.N. (1963). Deterministic Nonperiodic Flow. Journal of the Atmospheric Sciences 20(2), 130-141.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0031:stochastic-perturbations-on-skeleton#2": {
+   "citation": "Bauer, P., Thorpe, A. & Brunet, G. (2015). The Quiet Revolution of Numerical Weather Prediction. Nature 525, 47-55.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0031:stochastic-perturbations-on-skeleton#3": {
+   "citation": "Lorenz, E.N. (1963). Deterministic Nonperiodic Flow. Journal of the Atmospheric Sciences 20(2), 130-141.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0032:analytic-mean-field-pdes#1": {
+   "citation": "Kermack, W.O. & McKendrick, A.G. (1927). A Contribution to the Mathematical Theory of Epidemics. Proc. Royal Society A 115, 700-721.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0032:analytic-mean-field-pdes#2": {
+   "citation": "Barabasi, A.-L. & Albert, R. (1999). Emergence of Scaling in Random Networks. Science 286, 509-512.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0032:analytic-mean-field-pdes#3": {
+   "citation": "Kermack, W.O. & McKendrick, A.G. (1927). A Contribution to the Mathematical Theory of Epidemics. Proc. Royal Society A 115, 700-721.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0032:degree-heterogeneous-network-theory#1": {
+   "citation": "Kermack, W.O. & McKendrick, A.G. (1927). A Contribution to the Mathematical Theory of Epidemics. Proc. Royal Society A 115, 700-721.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0032:degree-heterogeneous-network-theory#2": {
+   "citation": "Barabasi, A.-L. & Albert, R. (1999). Emergence of Scaling in Random Networks. Science 286, 509-512.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0032:degree-heterogeneous-network-theory#3": {
+   "citation": "Kermack, W.O. & McKendrick, A.G. (1927). A Contribution to the Mathematical Theory of Epidemics. Proc. Royal Society A 115, 700-721.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0032:detailed-heterogeneous-agents#1": {
+   "citation": "Kermack, W.O. & McKendrick, A.G. (1927). A Contribution to the Mathematical Theory of Epidemics. Proc. Royal Society A 115, 700-721.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0032:detailed-heterogeneous-agents#2": {
+   "citation": "Barabasi, A.-L. & Albert, R. (1999). Emergence of Scaling in Random Networks. Science 286, 509-512.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0032:detailed-heterogeneous-agents#3": {
+   "citation": "Kermack, W.O. & McKendrick, A.G. (1927). A Contribution to the Mathematical Theory of Epidemics. Proc. Royal Society A 115, 700-721.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0033:mdl-entropy-north-star#1": {
+   "citation": "Shannon, C.E. (1948). A Mathematical Theory of Communication. Bell System Technical Journal 27, 379-423.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0033:mdl-entropy-north-star#2": {
+   "citation": "Rissanen, J. (1978). Modeling by Shortest Data Description. Automatica 14(5), 465-471.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0033:mdl-entropy-north-star#3": {
+   "citation": "Shannon, C.E. (1948). A Mathematical Theory of Communication. Bell System Technical Journal 27, 379-423.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0033:mdl-entropy-north-star#4": {
+   "citation": "Rissanen, J. (1978). Modeling by Shortest Data Description. Automatica 14(5), 465-471.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0034:underlying-low-dim-sparsity#1": {
+   "citation": "Candes, E.J., Romberg, J. & Tao, T. (2006). Robust Uncertainty Principles: Exact Signal Reconstruction from Highly Incomplete Frequency Information. IEEE Trans. Information Theory 52(2), 489-509.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0034:underlying-low-dim-sparsity#2": {
+   "citation": "Donoho, D.L. (2006). Compressed Sensing. IEEE Trans. Information Theory 52(4), 1289-1306.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0035:analytic-wavelets-scattering#1": {
+   "citation": "Mallat, S. (2012). Group Invariant Scattering. Communications on Pure and Applied Mathematics 65(10), 1331-1398.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0035:analytic-wavelets-scattering#2": {
+   "citation": "Aharon, M., Elad, M. & Bruckstein, A. (2006). K-SVD: An Algorithm for Designing Overcomplete Dictionaries for Sparse Representation. IEEE Trans. Signal Processing 54(11), 4311-4322.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0035:analytic-wavelets-scattering#3": {
+   "citation": "Mallat, S. (2012). Group Invariant Scattering. Communications on Pure and Applied Mathematics 65(10), 1331-1398.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0035:end-to-end-deep-representations#1": {
+   "citation": "Mallat, S. (2012). Group Invariant Scattering. Communications on Pure and Applied Mathematics 65(10), 1331-1398.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0035:end-to-end-deep-representations#2": {
+   "citation": "Aharon, M., Elad, M. & Bruckstein, A. (2006). K-SVD: An Algorithm for Designing Overcomplete Dictionaries for Sparse Representation. IEEE Trans. Signal Processing 54(11), 4311-4322.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0035:end-to-end-deep-representations#3": {
+   "citation": "Mallat, S. (2012). Group Invariant Scattering. Communications on Pure and Applied Mathematics 65(10), 1331-1398.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0035:physics-structured-dictionaries#1": {
+   "citation": "Mallat, S. (2012). Group Invariant Scattering. Communications on Pure and Applied Mathematics 65(10), 1331-1398.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0035:physics-structured-dictionaries#2": {
+   "citation": "Aharon, M., Elad, M. & Bruckstein, A. (2006). K-SVD: An Algorithm for Designing Overcomplete Dictionaries for Sparse Representation. IEEE Trans. Signal Processing 54(11), 4311-4322.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0035:physics-structured-dictionaries#3": {
+   "citation": "Mallat, S. (2012). Group Invariant Scattering. Communications on Pure and Applied Mathematics 65(10), 1331-1398.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0036:convex-relaxations-local-refinement#1": {
+   "citation": "Boyd, S. & Vandenberghe, L. (2004). Convex Optimization. Cambridge University Press.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0036:convex-relaxations-local-refinement#2": {
+   "citation": "Mei, S., Bai, Y. & Montanari, A. (2018). The Landscape of Empirical Risk for Nonconvex Losses. Annals of Statistics 46(6A), 2747-2774.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0036:convex-relaxations-local-refinement#3": {
+   "citation": "Boyd, S. & Vandenberghe, L. (2004). Convex Optimization. Cambridge University Press.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0036:embrace-nonconvex-sgd#1": {
+   "citation": "Boyd, S. & Vandenberghe, L. (2004). Convex Optimization. Cambridge University Press.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0036:embrace-nonconvex-sgd#2": {
+   "citation": "Mei, S., Bai, Y. & Montanari, A. (2018). The Landscape of Empirical Risk for Nonconvex Losses. Annals of Statistics 46(6A), 2747-2774.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0036:embrace-nonconvex-sgd#3": {
+   "citation": "Boyd, S. & Vandenberghe, L. (2004). Convex Optimization. Cambridge University Press.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0036:formulate-convex-only#1": {
+   "citation": "Boyd, S. & Vandenberghe, L. (2004). Convex Optimization. Cambridge University Press.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0036:formulate-convex-only#2": {
+   "citation": "Mei, S., Bai, Y. & Montanari, A. (2018). The Landscape of Empirical Risk for Nonconvex Losses. Annals of Statistics 46(6A), 2747-2774.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0036:formulate-convex-only#3": {
+   "citation": "Boyd, S. & Vandenberghe, L. (2004). Convex Optimization. Cambridge University Press.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0037:bayesian-inverse-posterior#1": {
+   "citation": "Stuart, A.M. (2010). Inverse Problems: A Bayesian Perspective. Acta Numerica 19, 451-559.",
+   "url": null,
+   "decision": "rewrite",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0037:bayesian-inverse-posterior#2": {
+   "citation": "Chung, H. et al. (2023). Diffusion Posterior Sampling for General Noisy Inverse Problems. ICLR 2023.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0037:bayesian-inverse-posterior#3": {
+   "citation": "Stuart, A.M. (2010). Inverse Problems: A Bayesian Perspective. Acta Numerica 19, 451-559.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0037:learned-plug-and-play-diffusion#1": {
+   "citation": "Stuart, A.M. (2010). Inverse Problems: A Bayesian Perspective. Acta Numerica 19, 451-559.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0037:learned-plug-and-play-diffusion#2": {
+   "citation": "Chung, H. et al. (2023). Diffusion Posterior Sampling for General Noisy Inverse Problems. ICLR 2023.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0037:learned-plug-and-play-diffusion#3": {
+   "citation": "Stuart, A.M. (2010). Inverse Problems: A Bayesian Perspective. Acta Numerica 19, 451-559.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0037:variational-tikhonov-tv#1": {
+   "citation": "Stuart, A.M. (2010). Inverse Problems: A Bayesian Perspective. Acta Numerica 19, 451-559.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0037:variational-tikhonov-tv#2": {
+   "citation": "Chung, H. et al. (2023). Diffusion Posterior Sampling for General Noisy Inverse Problems. ICLR 2023.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0038:learning-augmented-mpc#1": {
+   "citation": "Qin, S.J. & Badgwell, T.A. (2003). A Survey of Industrial Model Predictive Control Technology. Control Engineering Practice 11(7), 733-764.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0038:learning-augmented-mpc#2": {
+   "citation": "Mnih, V. et al. (2015). Human-Level Control through Deep Reinforcement Learning. Nature 518, 529-533.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0038:learning-augmented-mpc#3": {
+   "citation": "Qin, S.J. & Badgwell, T.A. (2003). A Survey of Industrial Model Predictive Control Technology. Control Engineering Practice 11(7), 733-764.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0038:model-based-optimal-control#1": {
+   "citation": "Qin, S.J. & Badgwell, T.A. (2003). A Survey of Industrial Model Predictive Control Technology. Control Engineering Practice 11(7), 733-764.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0038:model-based-optimal-control#2": {
+   "citation": "Mnih, V. et al. (2015). Human-Level Control through Deep Reinforcement Learning. Nature 518, 529-533.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0038:model-free-deep-rl#1": {
+   "citation": "Qin, S.J. & Badgwell, T.A. (2003). A Survey of Industrial Model Predictive Control Technology. Control Engineering Practice 11(7), 733-764.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0038:model-free-deep-rl#2": {
+   "citation": "Mnih, V. et al. (2015). Human-Level Control through Deep Reinforcement Learning. Nature 518, 529-533.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0039:distributionally-robust-dro#1": {
+   "citation": "Ben-Tal, A., El Ghaoui, L. & Nemirovski, A. (2009). Robust Optimization. Princeton University Press.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0039:distributionally-robust-dro#2": {
+   "citation": "Rahimian, H. & Mehrotra, S. (2019). Distributionally Robust Optimization: A Review. arXiv:1908.05659.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0039:distributionally-robust-dro#3": {
+   "citation": "Ben-Tal, A., El Ghaoui, L. & Nemirovski, A. (2009). Robust Optimization. Princeton University Press.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0039:optimize-average-expected#1": {
+   "citation": "Ben-Tal, A., El Ghaoui, L. & Nemirovski, A. (2009). Robust Optimization. Princeton University Press.",
+   "url": null,
+   "decision": "rewrite",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0039:optimize-average-expected#2": {
+   "citation": "Rahimian, H. & Mehrotra, S. (2019). Distributionally Robust Optimization: A Review. arXiv:1908.05659.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0039:optimize-average-expected#3": {
+   "citation": "Ben-Tal, A., El Ghaoui, L. & Nemirovski, A. (2009). Robust Optimization. Princeton University Press.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0039:strict-minimax-worst-case#1": {
+   "citation": "Ben-Tal, A., El Ghaoui, L. & Nemirovski, A. (2009). Robust Optimization. Princeton University Press.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0039:strict-minimax-worst-case#2": {
+   "citation": "Rahimian, H. & Mehrotra, S. (2019). Distributionally Robust Optimization: A Review. arXiv:1908.05659.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0039:strict-minimax-worst-case#3": {
+   "citation": "Ben-Tal, A., El Ghaoui, L. & Nemirovski, A. (2009). Robust Optimization. Princeton University Press.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0040:optimal-transport-wasserstein#1": {
+   "citation": "Arjovsky, M., Chintala, S. & Bottou, L. (2017). Wasserstein Generative Adversarial Networks. ICML 2017.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0040:optimal-transport-wasserstein#2": {
+   "citation": "Carlsson, G. (2009). Topology and Data. Bulletin of the American Mathematical Society 46(2), 255-308.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0040:topological-data-analysis#1": {
+   "citation": "Arjovsky, M., Chintala, S. & Bottou, L. (2017). Wasserstein Generative Adversarial Networks. ICML 2017.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0040:topological-data-analysis#2": {
+   "citation": "Carlsson, G. (2009). Topology and Data. Bulletin of the American Mathematical Society 46(2), 255-308.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0041:exact-mip-optimality-gaps#1": {
+   "citation": "Boschetti, M.A. & Maniezzo, V. (2022). Matheuristics: A Survey. (survey literature on mathematical-programming-based heuristics).",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0041:exact-mip-optimality-gaps#2": {
+   "citation": "Gleixner, A. et al. (2021). MIPLIB 2017. Mathematical Programming Computation 13, 443-490.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0041:exact-mip-optimality-gaps#3": {
+   "citation": "Boschetti, M.A. & Maniezzo, V. (2022). Matheuristics: A Survey. (survey literature on mathematical-programming-based heuristics).",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0041:fast-metaheuristics#1": {
+   "citation": "Boschetti, M.A. & Maniezzo, V. (2022). Matheuristics: A Survey. (survey literature on mathematical-programming-based heuristics).",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0041:fast-metaheuristics#2": {
+   "citation": "Gleixner, A. et al. (2021). MIPLIB 2017. Mathematical Programming Computation 13, 443-490.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0041:fast-metaheuristics#3": {
+   "citation": "Boschetti, M.A. & Maniezzo, V. (2022). Matheuristics: A Survey. (survey literature on mathematical-programming-based heuristics).",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0041:matheuristics-hybrid#1": {
+   "citation": "Boschetti, M.A. & Maniezzo, V. (2022). Matheuristics: A Survey. (survey literature on mathematical-programming-based heuristics).",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0041:matheuristics-hybrid#2": {
+   "citation": "Gleixner, A. et al. (2021). MIPLIB 2017. Mathematical Programming Computation 13, 443-490.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0042:discrete-event-simulation-first#1": {
+   "citation": "Little, J.D.C. (1961). A Proof for the Queuing Formula: L = lambda W. Operations Research 9(3), 383-387.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0042:discrete-event-simulation-first#2": {
+   "citation": "Harrison, J.M. (1985). Brownian Motion and Stochastic Flow Systems. Wiley.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0042:discrete-event-simulation-first#3": {
+   "citation": "Little, J.D.C. (1961). A Proof for the Queuing Formula: L = lambda W. Operations Research 9(3), 383-387.",
+   "url": null,
+   "decision": "rewrite",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0042:exact-discrete-queueing#1": {
+   "citation": "Little, J.D.C. (1961). A Proof for the Queuing Formula: L = lambda W. Operations Research 9(3), 383-387.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0042:exact-discrete-queueing#2": {
+   "citation": "Harrison, J.M. (1985). Brownian Motion and Stochastic Flow Systems. Wiley.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0042:exact-discrete-queueing#3": {
+   "citation": "Little, J.D.C. (1961). A Proof for the Queuing Formula: L = lambda W. Operations Research 9(3), 383-387.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0042:heavy-traffic-fluid-diffusion#1": {
+   "citation": "Little, J.D.C. (1961). A Proof for the Queuing Formula: L = lambda W. Operations Research 9(3), 383-387.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0042:heavy-traffic-fluid-diffusion#2": {
+   "citation": "Harrison, J.M. (1985). Brownian Motion and Stochastic Flow Systems. Wiley.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0043:constrained-primary-guardrails#1": {
+   "citation": "Deb, K. et al. (2002). A Fast and Elitist Multiobjective Genetic Algorithm: NSGA-II. IEEE Trans. Evolutionary Computation 6(2), 182-197.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0043:constrained-primary-guardrails#2": {
+   "citation": "Miettinen, K. (1999). Nonlinear Multiobjective Optimization. Kluwer.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0043:constrained-primary-guardrails#3": {
+   "citation": "Deb, K. et al. (2002). A Fast and Elitist Multiobjective Genetic Algorithm: NSGA-II. IEEE Trans. Evolutionary Computation 6(2), 182-197.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0043:explicit-scalar-utility#1": {
+   "citation": "Deb, K. et al. (2002). A Fast and Elitist Multiobjective Genetic Algorithm: NSGA-II. IEEE Trans. Evolutionary Computation 6(2), 182-197.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0043:explicit-scalar-utility#2": {
+   "citation": "Miettinen, K. (1999). Nonlinear Multiobjective Optimization. Kluwer.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0043:full-pareto-exploration#1": {
+   "citation": "Deb, K. et al. (2002). A Fast and Elitist Multiobjective Genetic Algorithm: NSGA-II. IEEE Trans. Evolutionary Computation 6(2), 182-197.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0043:full-pareto-exploration#2": {
+   "citation": "Miettinen, K. (1999). Nonlinear Multiobjective Optimization. Kluwer.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0043:full-pareto-exploration#3": {
+   "citation": "Deb, K. et al. (2002). A Fast and Elitist Multiobjective Genetic Algorithm: NSGA-II. IEEE Trans. Evolutionary Computation 6(2), 182-197.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0044:behavioral-bounded-rationality#1": {
+   "citation": "Kahneman, D. & Tversky, A. (1979). Prospect Theory: An Analysis of Decision under Risk. Econometrica 47(2), 263-291.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0044:behavioral-bounded-rationality#2": {
+   "citation": "Nash, J.F. (1950). Equilibrium Points in N-Person Games. PNAS 36(1), 48-49.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0044:behavioral-bounded-rationality#3": {
+   "citation": "Kahneman, D. & Tversky, A. (1979). Prospect Theory: An Analysis of Decision under Risk. Econometrica 47(2), 263-291.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0044:evolutionary-learning-dynamics#1": {
+   "citation": "Kahneman, D. & Tversky, A. (1979). Prospect Theory: An Analysis of Decision under Risk. Econometrica 47(2), 263-291.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0044:evolutionary-learning-dynamics#2": {
+   "citation": "Nash, J.F. (1950). Equilibrium Points in N-Person Games. PNAS 36(1), 48-49.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0044:exact-nash-bayesian-equilibrium#1": {
+   "citation": "Kahneman, D. & Tversky, A. (1979). Prospect Theory: An Analysis of Decision under Risk. Econometrica 47(2), 263-291.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0044:exact-nash-bayesian-equilibrium#2": {
+   "citation": "Nash, J.F. (1950). Equilibrium Points in N-Person Games. PNAS 36(1), 48-49.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0045:impossibility-incentive-compatibility#1": {
+   "citation": "Arrow, K.J. (1951). Social Choice and Individual Values. Wiley.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0045:impossibility-incentive-compatibility#2": {
+   "citation": "Roth, A.E., Sonmez, T. & Unver, M.U. (2004). Kidney Exchange. Quarterly Journal of Economics 119(2), 457-488.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0046:deep-transformers-foundation-ts#1": {
+   "citation": "Makridakis, S., Spiliotis, E. & Assimakopoulos, V. (2020). The M4 Competition: 100,000 Time Series and 61 Forecasting Methods. International Journal of Forecasting 36(1), 54-74.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0046:deep-transformers-foundation-ts#2": {
+   "citation": "Hyndman, R.J. & Athanasopoulos, G. (2021). Forecasting: Principles and Practice, 3rd ed. OTexts.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0046:hybrid-decomp-gbdt#1": {
+   "citation": "Makridakis, S., Spiliotis, E. & Assimakopoulos, V. (2020). The M4 Competition: 100,000 Time Series and 61 Forecasting Methods. International Journal of Forecasting 36(1), 54-74.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0046:hybrid-decomp-gbdt#2": {
+   "citation": "Hyndman, R.J. & Athanasopoulos, G. (2021). Forecasting: Principles and Practice, 3rd ed. OTexts.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0046:interpretable-arima-statespace#1": {
+   "citation": "Makridakis, S., Spiliotis, E. & Assimakopoulos, V. (2020). The M4 Competition: 100,000 Time Series and 61 Forecasting Methods. International Journal of Forecasting 36(1), 54-74.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0046:interpretable-arima-statespace#2": {
+   "citation": "Hyndman, R.J. & Athanasopoulos, G. (2021). Forecasting: Principles and Practice, 3rd ed. OTexts.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0046:interpretable-arima-statespace#3": {
+   "citation": "Makridakis, S., Spiliotis, E. & Assimakopoulos, V. (2020). The M4 Competition: 100,000 Time Series and 61 Forecasting Methods. International Journal of Forecasting 36(1), 54-74.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0047:exact-gp-kriging#1": {
+   "citation": "Lindgren, F., Rue, H. & Lindstrom, J. (2011). An Explicit Link between Gaussian Fields and Gaussian Markov Random Fields. JRSS-B 73(4), 423-498.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0047:exact-gp-kriging#2": {
+   "citation": "Datta, A. et al. (2016). Hierarchical Nearest-Neighbor Gaussian Process Models for Large Geostatistical Datasets. JASA 111, 800-812.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0047:sparse-vecchia-nngp#1": {
+   "citation": "Lindgren, F., Rue, H. & Lindstrom, J. (2011). An Explicit Link between Gaussian Fields and Gaussian Markov Random Fields. JRSS-B 73(4), 423-498.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0047:sparse-vecchia-nngp#2": {
+   "citation": "Datta, A. et al. (2016). Hierarchical Nearest-Neighbor Gaussian Process Models for Large Geostatistical Datasets. JASA 111, 800-812.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0047:spde-inla-meshes#1": {
+   "citation": "Lindgren, F., Rue, H. & Lindstrom, J. (2011). An Explicit Link between Gaussian Fields and Gaussian Markov Random Fields. JRSS-B 73(4), 423-498.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0047:spde-inla-meshes#2": {
+   "citation": "Datta, A. et al. (2016). Hierarchical Nearest-Neighbor Gaussian Process Models for Large Geostatistical Datasets. JASA 111, 800-812.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0048:econophysics-microstructure-agents#1": {
+   "citation": "Gatheral, J., Jaisson, T. & Rosenbaum, M. (2018). Volatility Is Rough. Quantitative Finance 18(6), 933-949.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0048:econophysics-microstructure-agents#2": {
+   "citation": "Black, F. & Scholes, M. (1973). The Pricing of Options and Corporate Liabilities. Journal of Political Economy 81(3), 637-654.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0048:econophysics-microstructure-agents#3": {
+   "citation": "Gatheral, J., Jaisson, T. & Rosenbaum, M. (2018). Volatility Is Rough. Quantitative Finance 18(6), 933-949.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0048:no-arbitrage-martingale-pricing#1": {
+   "citation": "Gatheral, J., Jaisson, T. & Rosenbaum, M. (2018). Volatility Is Rough. Quantitative Finance 18(6), 933-949.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0048:no-arbitrage-martingale-pricing#2": {
+   "citation": "Black, F. & Scholes, M. (1973). The Pricing of Options and Corporate Liabilities. Journal of Political Economy 81(3), 637-654.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0048:rough-volatility-regime-finance#1": {
+   "citation": "Gatheral, J., Jaisson, T. & Rosenbaum, M. (2018). Volatility Is Rough. Quantitative Finance 18(6), 933-949.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0048:rough-volatility-regime-finance#2": {
+   "citation": "Black, F. & Scholes, M. (1973). The Pricing of Options and Corporate Liabilities. Journal of Political Economy 81(3), 637-654.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0048:rough-volatility-regime-finance#3": {
+   "citation": "Gatheral, J., Jaisson, T. & Rosenbaum, M. (2018). Volatility Is Rough. Quantitative Finance 18(6), 933-949.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0049:dynamical-structural-econometrics#1": {
+   "citation": "Imbens, G.W. & Rubin, D.B. (2015). Causal Inference for Statistics, Social, and Biomedical Sciences. Cambridge University Press.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0049:dynamical-structural-econometrics#2": {
+   "citation": "Pearl, J. (2009). Causality: Models, Reasoning, and Inference, 2nd ed. Cambridge University Press.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0049:potential-outcomes-rubin#1": {
+   "citation": "Imbens, G.W. & Rubin, D.B. (2015). Causal Inference for Statistics, Social, and Biomedical Sciences. Cambridge University Press.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0049:potential-outcomes-rubin#2": {
+   "citation": "Pearl, J. (2009). Causality: Models, Reasoning, and Inference, 2nd ed. Cambridge University Press.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0049:structural-causal-dags-pearl#1": {
+   "citation": "Imbens, G.W. & Rubin, D.B. (2015). Causal Inference for Statistics, Social, and Biomedical Sciences. Cambridge University Press.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0049:structural-causal-dags-pearl#2": {
+   "citation": "Pearl, J. (2009). Causality: Models, Reasoning, and Inference, 2nd ed. Cambridge University Press.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0050:design-based-reduced-form#1": {
+   "citation": "Angrist, J.D. & Pischke, J.-S. (2010). The Credibility Revolution in Empirical Economics. Journal of Economic Perspectives 24(2), 3-30.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0050:design-based-reduced-form#2": {
+   "citation": "Chetty, R. (2009). Sufficient Statistics for Welfare Analysis. Annual Review of Economics 1, 451-488.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0050:full-structural-counterfactuals#1": {
+   "citation": "Angrist, J.D. & Pischke, J.-S. (2010). The Credibility Revolution in Empirical Economics. Journal of Economic Perspectives 24(2), 3-30.",
+   "url": null,
+   "decision": "rewrite",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0050:full-structural-counterfactuals#2": {
+   "citation": "Chetty, R. (2009). Sufficient Statistics for Welfare Analysis. Annual Review of Economics 1, 451-488.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0050:full-structural-counterfactuals#3": {
+   "citation": "Angrist, J.D. & Pischke, J.-S. (2010). The Credibility Revolution in Empirical Economics. Journal of Economic Perspectives 24(2), 3-30.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0050:full-structural-counterfactuals#4": {
+   "citation": "Chetty, R. (2009). Sufficient Statistics for Welfare Analysis. Annual Review of Economics 1, 451-488.",
+   "url": null,
+   "decision": "rewrite",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0050:sufficient-statistics-bridge#1": {
+   "citation": "Angrist, J.D. & Pischke, J.-S. (2010). The Credibility Revolution in Empirical Economics. Journal of Economic Perspectives 24(2), 3-30.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0050:sufficient-statistics-bridge#2": {
+   "citation": "Chetty, R. (2009). Sufficient Statistics for Welfare Analysis. Annual Review of Economics 1, 451-488.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0051:elicited-subjective-domain-priors#1": {
+   "citation": "Jeffreys, H. (1961). Theory of Probability, 3rd ed. Oxford University Press.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0051:elicited-subjective-domain-priors#2": {
+   "citation": "Gelman, A. et al. (2008). A Weakly Informative Default Prior Distribution for Logistic and Other Regression Models. Annals of Applied Statistics 2(4), 1360-1383.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0051:objective-reference-priors#1": {
+   "citation": "Jeffreys, H. (1961). Theory of Probability, 3rd ed. Oxford University Press.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0051:objective-reference-priors#2": {
+   "citation": "Gelman, A. et al. (2008). A Weakly Informative Default Prior Distribution for Logistic and Other Regression Models. Annals of Applied Statistics 2(4), 1360-1383.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0051:weakly-informative-regularizing#1": {
+   "citation": "Jeffreys, H. (1961). Theory of Probability, 3rd ed. Oxford University Press.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0051:weakly-informative-regularizing#2": {
+   "citation": "Gelman, A. et al. (2008). A Weakly Informative Default Prior Distribution for Logistic and Other Regression Models. Annals of Applied Statistics 2(4), 1360-1383.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0052:classical-fixed-p-asymptotics#1": {
+   "citation": "Hastie, T. et al. (2022). Surprises in High-Dimensional Ridgeless Least Squares Interpolation. Annals of Statistics 50(2), 949-986. https://pmc.ncbi.nlm.nih.gov/articles/PMC9481183/",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9481183/",
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0052:classical-fixed-p-asymptotics#2": {
+   "citation": "Wainwright, M.J. (2019). High-Dimensional Statistics: A Non-Asymptotic Viewpoint. Cambridge University Press.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0052:classical-fixed-p-asymptotics#3": {
+   "citation": "Hastie, T. et al. (2022). Surprises in High-Dimensional Ridgeless Least Squares Interpolation. Annals of Statistics 50(2), 949-986. https://pmc.ncbi.nlm.nih.gov/articles/PMC9481183/",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9481183/",
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0052:proportional-high-dim-limits#1": {
+   "citation": "Hastie, T. et al. (2022). Surprises in High-Dimensional Ridgeless Least Squares Interpolation. Annals of Statistics 50(2), 949-986. https://pmc.ncbi.nlm.nih.gov/articles/PMC9481183/",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9481183/",
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0052:proportional-high-dim-limits#2": {
+   "citation": "Wainwright, M.J. (2019). High-Dimensional Statistics: A Non-Asymptotic Viewpoint. Cambridge University Press.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0052:strict-finite-sample-bounds#1": {
+   "citation": "Hastie, T. et al. (2022). Surprises in High-Dimensional Ridgeless Least Squares Interpolation. Annals of Statistics 50(2), 949-986. https://pmc.ncbi.nlm.nih.gov/articles/PMC9481183/",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9481183/",
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0052:strict-finite-sample-bounds#2": {
+   "citation": "Wainwright, M.J. (2019). High-Dimensional Statistics: A Non-Asymptotic Viewpoint. Cambridge University Press.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0052:strict-finite-sample-bounds#3": {
+   "citation": "Hastie, T. et al. (2022). Surprises in High-Dimensional Ridgeless Least Squares Interpolation. Annals of Statistics 50(2), 949-986. https://pmc.ncbi.nlm.nih.gov/articles/PMC9481183/",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9481183/",
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0053:distribution-free-conformal#1": {
+   "citation": "Angelopoulos, A.N. & Bates, S. (2023). A Gentle Introduction to Conformal Prediction and Distribution-Free Uncertainty Quantification. Foundations and Trends in Machine Learning 16(4), 494-591.",
+   "url": null,
+   "decision": "rewrite",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0053:distribution-free-conformal#2": {
+   "citation": "Vovk, V., Gammerman, A. & Shafer, G. (2005). Algorithmic Learning in a Random World. Springer.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0053:distribution-free-conformal#3": {
+   "citation": "Angelopoulos, A.N. & Bates, S. (2023). A Gentle Introduction to Conformal Prediction and Distribution-Free Uncertainty Quantification. Foundations and Trends in Machine Learning 16(4), 494-591.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0053:semiparametric-targeted-efficiency#1": {
+   "citation": "Angelopoulos, A.N. & Bates, S. (2023). A Gentle Introduction to Conformal Prediction and Distribution-Free Uncertainty Quantification. Foundations and Trends in Machine Learning 16(4), 494-591.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0053:semiparametric-targeted-efficiency#2": {
+   "citation": "Vovk, V., Gammerman, A. & Shafer, G. (2005). Algorithmic Learning in a Random World. Springer.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0053:structured-parametric-models#1": {
+   "citation": "Angelopoulos, A.N. & Bates, S. (2023). A Gentle Introduction to Conformal Prediction and Distribution-Free Uncertainty Quantification. Foundations and Trends in Machine Learning 16(4), 494-591.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0053:structured-parametric-models#2": {
+   "citation": "Vovk, V., Gammerman, A. & Shafer, G. (2005). Algorithmic Learning in a Random World. Springer.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0053:structured-parametric-models#3": {
+   "citation": "Angelopoulos, A.N. & Bates, S. (2023). A Gentle Introduction to Conformal Prediction and Distribution-Free Uncertainty Quantification. Foundations and Trends in Machine Learning 16(4), 494-591.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0054:clt-gaussian-default#1": {
+   "citation": "Clauset, A., Shalizi, C.R. & Newman, M.E.J. (2009). Power-Law Distributions in Empirical Data. SIAM Review 51(4), 661-703.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0054:clt-gaussian-default#2": {
+   "citation": "Taleb, N.N. (2007). The Black Swan. Random House.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0054:extremistan-power-law-evt#1": {
+   "citation": "Clauset, A., Shalizi, C.R. & Newman, M.E.J. (2009). Power-Law Distributions in Empirical Data. SIAM Review 51(4), 661-703.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0054:extremistan-power-law-evt#2": {
+   "citation": "Taleb, N.N. (2007). The Black Swan. Random House.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0054:robust-heavy-tail-diagnostics#1": {
+   "citation": "Clauset, A., Shalizi, C.R. & Newman, M.E.J. (2009). Power-Law Distributions in Empirical Data. SIAM Review 51(4), 661-703.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0054:robust-heavy-tail-diagnostics#2": {
+   "citation": "Taleb, N.N. (2007). The Black Swan. Random House.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0055:model-assisted-calibration-mrp#1": {
+   "citation": "Meng, X.-L. (2018). Statistical Paradises and Paradoxes in Big Data (I). Annals of Applied Statistics 12(2), 685-726.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0055:model-assisted-calibration-mrp#2": {
+   "citation": "Horvitz, D.G. & Thompson, D.J. (1952). A Generalization of Sampling Without Replacement. JASA 47, 663-685.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0055:model-assisted-calibration-mrp#3": {
+   "citation": "Meng, X.-L. (2018). Statistical Paradises and Paradoxes in Big Data (I). Annals of Applied Statistics 12(2), 685-726.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0055:strict-probability-sampling#1": {
+   "citation": "Meng, X.-L. (2018). Statistical Paradises and Paradoxes in Big Data (I). Annals of Applied Statistics 12(2), 685-726.",
+   "url": null,
+   "decision": "rewrite",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0055:strict-probability-sampling#2": {
+   "citation": "Horvitz, D.G. & Thompson, D.J. (1952). A Generalization of Sampling Without Replacement. JASA 47, 663-685.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0055:strict-probability-sampling#3": {
+   "citation": "Meng, X.-L. (2018). Statistical Paradises and Paradoxes in Big Data (I). Annals of Applied Statistics 12(2), 685-726.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0055:superpopulation-model-based#1": {
+   "citation": "Meng, X.-L. (2018). Statistical Paradises and Paradoxes in Big Data (I). Annals of Applied Statistics 12(2), 685-726.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0055:superpopulation-model-based#2": {
+   "citation": "Horvitz, D.G. & Thompson, D.J. (1952). A Generalization of Sampling Without Replacement. JASA 47, 663-685.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0055:superpopulation-model-based#3": {
+   "citation": "Meng, X.-L. (2018). Statistical Paradises and Paradoxes in Big Data (I). Annals of Applied Statistics 12(2), 685-726.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0056:unbiased-small-over-biased-big#1": {
+   "citation": "Meng, X.-L. (2018). Statistical Paradises and Paradoxes in Big Data (I). Annals of Applied Statistics 12(2), 685-726.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0056:unbiased-small-over-biased-big#2": {
+   "citation": "Bradley, V.C. et al. (2021). Unrepresentative Big Surveys Significantly Overestimated US Vaccine Uptake. Nature 600, 695-700.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0056:unbiased-small-over-biased-big#3": {
+   "citation": "Meng, X.-L. (2018). Statistical Paradises and Paradoxes in Big Data (I). Annals of Applied Statistics 12(2), 685-726.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0057:complete-case-design-prevention#1": {
+   "citation": "Rubin, D.B. (1976). Inference and Missing Data. Biometrika 63(3), 581-592.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0057:complete-case-design-prevention#2": {
+   "citation": "Rubin, D.B. (1987). Multiple Imputation for Nonresponse in Surveys. Wiley.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0057:complete-case-design-prevention#3": {
+   "citation": "Rubin, D.B. (1976). Inference and Missing Data. Biometrika 63(3), 581-592.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0057:mnar-sensitivity-tipping-bounds#1": {
+   "citation": "Rubin, D.B. (1976). Inference and Missing Data. Biometrika 63(3), 581-592.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0057:mnar-sensitivity-tipping-bounds#2": {
+   "citation": "Rubin, D.B. (1987). Multiple Imputation for Nonresponse in Surveys. Wiley.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0057:multiple-imputation-mar#1": {
+   "citation": "Rubin, D.B. (1976). Inference and Missing Data. Biometrika 63(3), 581-592.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0057:multiple-imputation-mar#2": {
+   "citation": "Rubin, D.B. (1987). Multiple Imputation for Nonresponse in Surveys. Wiley.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0058:online-changepoint-regime-switching#1": {
+   "citation": "Hamilton, J.D. (1989). A New Approach to the Economic Analysis of Nonstationary Time Series. Econometrica 57(2), 357-384.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0058:online-changepoint-regime-switching#2": {
+   "citation": "Bai, J. & Perron, P. (1998). Estimating and Testing Linear Models with Multiple Structural Changes. Econometrica 66(1), 47-78.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0058:perpetual-nonstationary-drift#1": {
+   "citation": "Hamilton, J.D. (1989). A New Approach to the Economic Analysis of Nonstationary Time Series. Econometrica 57(2), 357-384.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0058:perpetual-nonstationary-drift#2": {
+   "citation": "Bai, J. & Perron, P. (1998). Estimating and Testing Linear Models with Multiple Structural Changes. Econometrica 66(1), 47-78.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0058:transform-stationary-core#1": {
+   "citation": "Hamilton, J.D. (1989). A New Approach to the Economic Analysis of Nonstationary Time Series. Econometrica 57(2), 357-384.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0058:transform-stationary-core#2": {
+   "citation": "Bai, J. & Perron, P. (1998). Estimating and Testing Linear Models with Multiple Structural Changes. Econometrica 66(1), 47-78.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0058:transform-stationary-core#3": {
+   "citation": "Hamilton, J.D. (1989). A New Approach to the Economic Analysis of Nonstationary Time Series. Econometrica 57(2), 357-384.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0059:business-point-errors#1": {
+   "citation": "Gneiting, T. & Raftery, A.E. (2007). Strictly Proper Scoring Rules, Prediction, and Estimation. JASA 102, 359-378. https://stat.uw.edu/raftery/Research/PDF/Gneiting2007jasa.pdf",
+   "url": "https://stat.uw.edu/raftery/Research/PDF/Gneiting2007jasa.pdf",
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0059:business-point-errors#2": {
+   "citation": "Brier, G.W. (1950). Verification of Forecasts Expressed in Terms of Probability. Monthly Weather Review 78(1), 1-3.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0059:quantile-interval-coverage#1": {
+   "citation": "Gneiting, T. & Raftery, A.E. (2007). Strictly Proper Scoring Rules, Prediction, and Estimation. JASA 102, 359-378. https://stat.uw.edu/raftery/Research/PDF/Gneiting2007jasa.pdf",
+   "url": "https://stat.uw.edu/raftery/Research/PDF/Gneiting2007jasa.pdf",
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0059:quantile-interval-coverage#2": {
+   "citation": "Brier, G.W. (1950). Verification of Forecasts Expressed in Terms of Probability. Monthly Weather Review 78(1), 1-3.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0059:strictly-proper-probabilistic-scoring#1": {
+   "citation": "Gneiting, T. & Raftery, A.E. (2007). Strictly Proper Scoring Rules, Prediction, and Estimation. JASA 102, 359-378. https://stat.uw.edu/raftery/Research/PDF/Gneiting2007jasa.pdf",
+   "url": "https://stat.uw.edu/raftery/Research/PDF/Gneiting2007jasa.pdf",
+   "decision": "rewrite",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0059:strictly-proper-probabilistic-scoring#2": {
+   "citation": "Brier, G.W. (1950). Verification of Forecasts Expressed in Terms of Probability. Monthly Weather Review 78(1), 1-3.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0059:strictly-proper-probabilistic-scoring#3": {
+   "citation": "Gneiting, T. & Raftery, A.E. (2007). Strictly Proper Scoring Rules, Prediction, and Estimation. JASA 102, 359-378. https://stat.uw.edu/raftery/Research/PDF/Gneiting2007jasa.pdf",
+   "url": "https://stat.uw.edu/raftery/Research/PDF/Gneiting2007jasa.pdf",
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0060:iterative-posterior-predictive-checking#1": {
+   "citation": "Box, G.E.P. (1976). Science and Statistics. JASA 71, 791-799.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0060:iterative-posterior-predictive-checking#2": {
+   "citation": "Yao, Y. et al. (2018). Using Stacking to Average Bayesian Predictive Distributions. Bayesian Analysis 13(3), 917-1007.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0060:model-averaging-stacking#1": {
+   "citation": "Box, G.E.P. (1976). Science and Statistics. JASA 71, 791-799.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0060:model-averaging-stacking#2": {
+   "citation": "Yao, Y. et al. (2018). Using Stacking to Average Bayesian Predictive Distributions. Bayesian Analysis 13(3), 917-1007.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0060:sandwich-misspecification-robust#1": {
+   "citation": "Box, G.E.P. (1976). Science and Statistics. JASA 71, 791-799.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0060:sandwich-misspecification-robust#2": {
+   "citation": "Yao, Y. et al. (2018). Using Stacking to Average Bayesian Predictive Distributions. Bayesian Analysis 13(3), 917-1007.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0061:interactive-exploratory-dashboards#1": {
+   "citation": "Tufte, E.R. (1983). The Visual Display of Quantitative Information. Graphics Press.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0061:interactive-exploratory-dashboards#2": {
+   "citation": "Wickham, H. (2010). A Layered Grammar of Graphics. Journal of Computational and Graphical Statistics 19(1), 3-28.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0061:tufte-cleveland-minimalist#1": {
+   "citation": "Tufte, E.R. (1983). The Visual Display of Quantitative Information. Graphics Press.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0061:tufte-cleveland-minimalist#2": {
+   "citation": "Wickham, H. (2010). A Layered Grammar of Graphics. Journal of Computational and Graphical Statistics 19(1), 3-28.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0062:observational-adjustment-sensitivity#1": {
+   "citation": "Angrist, J.D. & Pischke, J.-S. (2009). Mostly Harmless Econometrics. Princeton University Press.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0062:observational-adjustment-sensitivity#2": {
+   "citation": "Hernan, M.A. & Robins, J.M. (2020). Causal Inference: What If. Chapman & Hall/CRC.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0062:quasi-experimental-pluralism#1": {
+   "citation": "Angrist, J.D. & Pischke, J.-S. (2009). Mostly Harmless Econometrics. Princeton University Press.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0062:quasi-experimental-pluralism#2": {
+   "citation": "Hernan, M.A. & Robins, J.M. (2020). Causal Inference: What If. Chapman & Hall/CRC.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0062:rct-gold-standard#1": {
+   "citation": "Angrist, J.D. & Pischke, J.-S. (2009). Mostly Harmless Econometrics. Princeton University Press.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0062:rct-gold-standard#2": {
+   "citation": "Hernan, M.A. & Robins, J.M. (2020). Causal Inference: What If. Chapman & Hall/CRC.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0062:rct-gold-standard#3": {
+   "citation": "Angrist, J.D. & Pischke, J.-S. (2009). Mostly Harmless Econometrics. Princeton University Press.",
+   "url": null,
+   "decision": "rewrite",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0062:rct-gold-standard#4": {
+   "citation": "Hernan, M.A. & Robins, J.M. (2020). Causal Inference: What If. Chapman & Hall/CRC.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0063:mandatory-preregistration-multiverse#1": {
+   "citation": "Tukey, J.W. (1977). Exploratory Data Analysis. Addison-Wesley.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0063:mandatory-preregistration-multiverse#2": {
+   "citation": "Steegen, S. et al. (2016). Increasing Transparency Through a Multiverse Analysis. Perspectives on Psychological Science 11(5), 702-712. https://sites.stat.columbia.edu/gelman/research/published/multiverse_published.pdf",
+   "url": "https://sites.stat.columbia.edu/gelman/research/published/multiverse_published.pdf",
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0063:mandatory-preregistration-multiverse#3": {
+   "citation": "Tukey, J.W. (1977). Exploratory Data Analysis. Addison-Wesley.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0063:strict-exploratory-confirmatory-split#1": {
+   "citation": "Tukey, J.W. (1977). Exploratory Data Analysis. Addison-Wesley.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0063:strict-exploratory-confirmatory-split#2": {
+   "citation": "Steegen, S. et al. (2016). Increasing Transparency Through a Multiverse Analysis. Perspectives on Psychological Science 11(5), 702-712. https://sites.stat.columbia.edu/gelman/research/published/multiverse_published.pdf",
+   "url": "https://sites.stat.columbia.edu/gelman/research/published/multiverse_published.pdf",
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0063:tukeyan-open-eda#1": {
+   "citation": "Tukey, J.W. (1977). Exploratory Data Analysis. Addison-Wesley.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0063:tukeyan-open-eda#2": {
+   "citation": "Steegen, S. et al. (2016). Increasing Transparency Through a Multiverse Analysis. Perspectives on Psychological Science 11(5), 702-712. https://sites.stat.columbia.edu/gelman/research/published/multiverse_published.pdf",
+   "url": "https://sites.stat.columbia.edu/gelman/research/published/multiverse_published.pdf",
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0064:batch-sequential-hybrid#1": {
+   "citation": "Box, G.E.P., Hunter, J.S. & Hunter, W.G. (2005). Statistics for Experimenters, 2nd ed. Wiley.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0064:batch-sequential-hybrid#2": {
+   "citation": "Frazier, P.I. (2018). A Tutorial on Bayesian Optimization. arXiv:1807.02811.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0064:classical-orthogonal-doe#1": {
+   "citation": "Box, G.E.P., Hunter, J.S. & Hunter, W.G. (2005). Statistics for Experimenters, 2nd ed. Wiley.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0064:classical-orthogonal-doe#2": {
+   "citation": "Frazier, P.I. (2018). A Tutorial on Bayesian Optimization. arXiv:1807.02811.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0064:online-bandits-bayes-opt#1": {
+   "citation": "Box, G.E.P., Hunter, J.S. & Hunter, W.G. (2005). Statistics for Experimenters, 2nd ed. Wiley.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0064:online-bandits-bayes-opt#2": {
+   "citation": "Frazier, P.I. (2018). A Tutorial on Bayesian Optimization. arXiv:1807.02811.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0065:bayesian-adaptive-platform-trials#1": {
+   "citation": "Lan, K.K.G. & DeMets, D.L. (1983). Discrete Sequential Boundaries for Clinical Trials. Biometrika 70(3), 659-663.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0065:bayesian-adaptive-platform-trials#2": {
+   "citation": "REMAP-CAP Investigators (2021). Interleukin-6 Receptor Antagonists in Critically Ill Patients with Covid-19. NEJM 384, 1491-1502.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0065:classic-fixed-sample-rct#1": {
+   "citation": "Lan, K.K.G. & DeMets, D.L. (1983). Discrete Sequential Boundaries for Clinical Trials. Biometrika 70(3), 659-663.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0065:classic-fixed-sample-rct#2": {
+   "citation": "REMAP-CAP Investigators (2021). Interleukin-6 Receptor Antagonists in Critically Ill Patients with Covid-19. NEJM 384, 1491-1502.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0065:group-sequential-alpha-spending#1": {
+   "citation": "Lan, K.K.G. & DeMets, D.L. (1983). Discrete Sequential Boundaries for Clinical Trials. Biometrika 70(3), 659-663.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0065:group-sequential-alpha-spending#2": {
+   "citation": "REMAP-CAP Investigators (2021). Interleukin-6 Receptor Antagonists in Critically Ill Patients with Covid-19. NEJM 384, 1491-1502.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0066:fixed-horizon-classical-testing#1": {
+   "citation": "Ramdas, A. et al. (2023). Game-Theoretic Statistics and Safe Anytime-Valid Inference. Statistical Science 38(4), 576-601. https://glennshafer.com/assets/downloads/articles/article112_gametheoretic-sts894.pdf",
+   "url": "https://glennshafer.com/assets/downloads/articles/article112_gametheoretic-sts894.pdf",
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0066:fixed-horizon-classical-testing#2": {
+   "citation": "Wald, A. (1945). Sequential Tests of Statistical Hypotheses. Annals of Mathematical Statistics 16(2), 117-186.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0066:game-theoretic-evalues#1": {
+   "citation": "Ramdas, A. et al. (2023). Game-Theoretic Statistics and Safe Anytime-Valid Inference. Statistical Science 38(4), 576-601. https://glennshafer.com/assets/downloads/articles/article112_gametheoretic-sts894.pdf",
+   "url": "https://glennshafer.com/assets/downloads/articles/article112_gametheoretic-sts894.pdf",
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0066:game-theoretic-evalues#2": {
+   "citation": "Wald, A. (1945). Sequential Tests of Statistical Hypotheses. Annals of Mathematical Statistics 16(2), 117-186.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0066:pragmatic-sequential-corrections#1": {
+   "citation": "Ramdas, A. et al. (2023). Game-Theoretic Statistics and Safe Anytime-Valid Inference. Statistical Science 38(4), 576-601. https://glennshafer.com/assets/downloads/articles/article112_gametheoretic-sts894.pdf",
+   "url": "https://glennshafer.com/assets/downloads/articles/article112_gametheoretic-sts894.pdf",
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0066:pragmatic-sequential-corrections#2": {
+   "citation": "Wald, A. (1945). Sequential Tests of Statistical Hypotheses. Annals of Mathematical Statistics 16(2), 117-186.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0067:end-to-end-scripted-pipelines#1": {
+   "citation": "Wilson, G. et al. (2017). Good Enough Practices in Scientific Computing. PLOS Computational Biology 13(6), e1005510.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0067:end-to-end-scripted-pipelines#2": {
+   "citation": "Sandve, G.K. et al. (2013). Ten Simple Rules for Reproducible Computational Research. PLOS Computational Biology 9(10), e1003285.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0068:live-deployment-outcomes-only#1": {
+   "citation": "Dwork, C. et al. (2015). The Reusable Holdout: Preserving Validity in Adaptive Data Analysis. Science 349, 636-638.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0068:live-deployment-outcomes-only#2": {
+   "citation": "Makridakis, S. et al. (2022). The M5 Accuracy Competition. International Journal of Forecasting 38(4), 1346-1364.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0068:rotating-blind-real-world-audits#1": {
+   "citation": "Dwork, C. et al. (2015). The Reusable Holdout: Preserving Validity in Adaptive Data Analysis. Science 349, 636-638.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0068:rotating-blind-real-world-audits#2": {
+   "citation": "Makridakis, S. et al. (2022). The M5 Accuracy Competition. International Journal of Forecasting 38(4), 1346-1364.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0068:standardized-benchmarks-drive-progress#1": {
+   "citation": "Dwork, C. et al. (2015). The Reusable Holdout: Preserving Validity in Adaptive Data Analysis. Science 349, 636-638.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0068:standardized-benchmarks-drive-progress#2": {
+   "citation": "Makridakis, S. et al. (2022). The M5 Accuracy Competition. International Journal of Forecasting 38(4), 1346-1364.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0068:standardized-benchmarks-drive-progress#3": {
+   "citation": "Dwork, C. et al. (2015). The Reusable Holdout: Preserving Validity in Adaptive Data Analysis. Science 349, 636-638.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0069:idealization-vs-raw-data-wrangling#1": {
+   "citation": "Tukey, J.W. (1977). Exploratory Data Analysis. Addison-Wesley.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0069:pen-and-paper-vs-computational-prototyping#1": {
+   "citation": "Tukey, J.W. (1977). Exploratory Data Analysis. Addison-Wesley.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0069:pen-and-paper-vs-computational-prototyping#2": {
+   "citation": "Wickham, H. (2014). Tidy Data. Journal of Statistical Software 59(10), 1-23.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0070:ethical-impact-refusal-duty#1": {
+   "citation": "O'Neil, C. (2016). Weapons of Math Destruction. Crown.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0070:ethical-impact-refusal-duty#2": {
+   "citation": "Hardt, M., Price, E. & Srebro, N. (2016). Equality of Opportunity in Supervised Learning. NeurIPS 2016.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0070:purely-technical-accuracy-mandate#1": {
+   "citation": "O'Neil, C. (2016). Weapons of Math Destruction. Crown.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0070:purely-technical-accuracy-mandate#2": {
+   "citation": "Hardt, M., Price, E. & Srebro, N. (2016). Equality of Opportunity in Supervised Learning. NeurIPS 2016.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0070:transparent-fairness-accuracy-tradeoffs#1": {
+   "citation": "O'Neil, C. (2016). Weapons of Math Destruction. Crown.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0070:transparent-fairness-accuracy-tradeoffs#2": {
+   "citation": "Hardt, M., Price, E. & Srebro, N. (2016). Equality of Opportunity in Supervised Learning. NeurIPS 2016.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0071:calibrated-probs-plain-scenarios#1": {
+   "citation": "Spiegelhalter, D. (2024). The Art of Uncertainty. Penguin.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0071:crisp-actionable-point-advice#1": {
+   "citation": "Spiegelhalter, D. (2024). The Art of Uncertainty. Penguin.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0071:crisp-actionable-point-advice#2": {
+   "citation": "Spiegelhalter, D. (2025). Communicating Uncertainty about the Future, the Present and the Past (Bank of England slides). https://www.bankofengland.co.uk/-/media/boe/files/events/2025/june/d-spiegelhalter-slides.pdf",
+   "url": "https://www.bankofengland.co.uk/-/media/boe/files/events/2025/june/d-spiegelhalter-slides.pdf",
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0071:foreground-full-uncertainty-ignorance#1": {
+   "citation": "Spiegelhalter, D. (2024). The Art of Uncertainty. Penguin.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0071:foreground-full-uncertainty-ignorance#2": {
+   "citation": "Spiegelhalter, D. (2025). Communicating Uncertainty about the Future, the Present and the Past (Bank of England slides). https://www.bankofengland.co.uk/-/media/boe/files/events/2025/june/d-spiegelhalter-slides.pdf",
+   "url": "https://www.bankofengland.co.uk/-/media/boe/files/events/2025/june/d-spiegelhalter-slides.pdf",
+   "decision": "rewrite",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0072:causal-identification-clarity#1": {
+   "citation": "Wigner, E.P. (1960). The Unreasonable Effectiveness of Mathematics in the Natural Sciences. Communications on Pure and Applied Mathematics 13(1), 1-14.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0072:causal-identification-clarity#2": {
+   "citation": "Gneiting, T. & Raftery, A.E. (2007). Strictly Proper Scoring Rules, Prediction, and Estimation. JASA 102, 359-378.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0072:decisive-out-of-sample-calibration#1": {
+   "citation": "Wigner, E.P. (1960). The Unreasonable Effectiveness of Mathematics in the Natural Sciences. Communications on Pure and Applied Mathematics 13(1), 1-14.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0072:elegant-closed-form-scaling#1": {
+   "citation": "Wigner, E.P. (1960). The Unreasonable Effectiveness of Mathematics in the Natural Sciences. Communications on Pure and Applied Mathematics 13(1), 1-14.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0072:elegant-closed-form-scaling#2": {
+   "citation": "Gneiting, T. & Raftery, A.E. (2007). Strictly Proper Scoring Rules, Prediction, and Estimation. JASA 102, 359-378.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0072:sharp-minimax-optimality#1": {
+   "citation": "Wigner, E.P. (1960). The Unreasonable Effectiveness of Mathematics in the Natural Sciences. Communications on Pure and Applied Mathematics 13(1), 1-14.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0072:sharp-minimax-optimality#2": {
+   "citation": "Gneiting, T. & Raftery, A.E. (2007). Strictly Proper Scoring Rules, Prediction, and Estimation. JASA 102, 359-378.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0072:societal-engineering-impact#1": {
+   "citation": "Wigner, E.P. (1960). The Unreasonable Effectiveness of Mathematics in the Natural Sciences. Communications on Pure and Applied Mathematics 13(1), 1-14.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0072:societal-engineering-impact#2": {
+   "citation": "Gneiting, T. & Raftery, A.E. (2007). Strictly Proper Scoring Rules, Prediction, and Estimation. JASA 102, 359-378.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0073:fdr-and-selective-inference#1": {
+   "citation": "Benjamini, Y. & Hochberg, Y. (1995). Controlling the False Discovery Rate. JRSS-B 57(1), 289-300.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0073:fdr-and-selective-inference#2": {
+   "citation": "Ramdas, A. et al. (2023). Game-Theoretic Statistics and Safe Anytime-Valid Inference. Statistical Science 38(4), 576-601. https://glennshafer.com/assets/downloads/articles/article112_gametheoretic-sts894.pdf",
+   "url": "https://glennshafer.com/assets/downloads/articles/article112_gametheoretic-sts894.pdf",
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0073:held-out-validation-predictive-error#1": {
+   "citation": "Benjamini, Y. & Hochberg, Y. (1995). Controlling the False Discovery Rate. JRSS-B 57(1), 289-300.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0073:held-out-validation-predictive-error#2": {
+   "citation": "Ramdas, A. et al. (2023). Game-Theoretic Statistics and Safe Anytime-Valid Inference. Statistical Science 38(4), 576-601. https://glennshafer.com/assets/downloads/articles/article112_gametheoretic-sts894.pdf",
+   "url": "https://glennshafer.com/assets/downloads/articles/article112_gametheoretic-sts894.pdf",
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0073:held-out-validation-predictive-error#3": {
+   "citation": "Benjamini, Y. & Hochberg, Y. (1995). Controlling the False Discovery Rate. JRSS-B 57(1), 289-300.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0073:hierarchical-bayesian-partial-pooling#1": {
+   "citation": "Benjamini, Y. & Hochberg, Y. (1995). Controlling the False Discovery Rate. JRSS-B 57(1), 289-300.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0073:hierarchical-bayesian-partial-pooling#2": {
+   "citation": "Ramdas, A. et al. (2023). Game-Theoretic Statistics and Safe Anytime-Valid Inference. Statistical Science 38(4), 576-601. https://glennshafer.com/assets/downloads/articles/article112_gametheoretic-sts894.pdf",
+   "url": "https://glennshafer.com/assets/downloads/articles/article112_gametheoretic-sts894.pdf",
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0073:strict-fwer-control#1": {
+   "citation": "Benjamini, Y. & Hochberg, Y. (1995). Controlling the False Discovery Rate. JRSS-B 57(1), 289-300.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0073:strict-fwer-control#2": {
+   "citation": "Ramdas, A. et al. (2023). Game-Theoretic Statistics and Safe Anytime-Valid Inference. Statistical Science 38(4), 576-601. https://glennshafer.com/assets/downloads/articles/article112_gametheoretic-sts894.pdf",
+   "url": "https://glennshafer.com/assets/downloads/articles/article112_gametheoretic-sts894.pdf",
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0073:strict-fwer-control#3": {
+   "citation": "Benjamini, Y. & Hochberg, Y. (1995). Controlling the False Discovery Rate. JRSS-B 57(1), 289-300.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0074:asymptotically-exact-mcmc#1": {
+   "citation": "Cranmer, K., Brehmer, J. & Louppe, G. (2020). The Frontier of Simulation-Based Inference. PNAS 117(48), 30055-30062. https://pmc.ncbi.nlm.nih.gov/articles/PMC7720103/",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7720103/",
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0074:asymptotically-exact-mcmc#2": {
+   "citation": "Blei, D.M., Kucukelbir, A. & McAuliffe, J.D. (2017). Variational Inference: A Review for Statisticians. JASA 112, 859-877.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0074:asymptotically-exact-mcmc#3": {
+   "citation": "Cranmer, K., Brehmer, J. & Louppe, G. (2020). The Frontier of Simulation-Based Inference. PNAS 117(48), 30055-30062. https://pmc.ncbi.nlm.nih.gov/articles/PMC7720103/",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7720103/",
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0074:likelihood-free-sbi-abc#1": {
+   "citation": "Cranmer, K., Brehmer, J. & Louppe, G. (2020). The Frontier of Simulation-Based Inference. PNAS 117(48), 30055-30062. https://pmc.ncbi.nlm.nih.gov/articles/PMC7720103/",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7720103/",
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0074:likelihood-free-sbi-abc#2": {
+   "citation": "Blei, D.M., Kucukelbir, A. & McAuliffe, J.D. (2017). Variational Inference: A Review for Statisticians. JASA 112, 859-877.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0074:likelihood-free-sbi-abc#3": {
+   "citation": "Cranmer, K., Brehmer, J. & Louppe, G. (2020). The Frontier of Simulation-Based Inference. PNAS 117(48), 30055-30062. https://pmc.ncbi.nlm.nih.gov/articles/PMC7720103/",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7720103/",
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0074:variational-laplace-inla#1": {
+   "citation": "Cranmer, K., Brehmer, J. & Louppe, G. (2020). The Frontier of Simulation-Based Inference. PNAS 117(48), 30055-30062. https://pmc.ncbi.nlm.nih.gov/articles/PMC7720103/",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7720103/",
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0074:variational-laplace-inla#2": {
+   "citation": "Blei, D.M., Kucukelbir, A. & McAuliffe, J.D. (2017). Variational Inference: A Review for Statisticians. JASA 112, 859-877.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0074:variational-laplace-inla#3": {
+   "citation": "Cranmer, K., Brehmer, J. & Louppe, G. (2020). The Frontier of Simulation-Based Inference. PNAS 117(48), 30055-30062. https://pmc.ncbi.nlm.nih.gov/articles/PMC7720103/",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7720103/",
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0075:adversarial-distribution-shift-robustness#1": {
+   "citation": "Lucas, R.E. (1976). Econometric Policy Evaluation: A Critique. Carnegie-Rochester Conference Series on Public Policy 1, 19-46.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0075:adversarial-distribution-shift-robustness#2": {
+   "citation": "Goodhart, C.A.E. (1984). Monetary Theory and Practice: The UK Experience. Macmillan.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0075:fixed-physical-dynamics-stability#1": {
+   "citation": "Lucas, R.E. (1976). Econometric Policy Evaluation: A Critique. Carnegie-Rochester Conference Series on Public Policy 1, 19-46.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0075:fixed-physical-dynamics-stability#2": {
+   "citation": "Goodhart, C.A.E. (1984). Monetary Theory and Practice: The UK Experience. Macmillan.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0075:fixed-physical-dynamics-stability#3": {
+   "citation": "Lucas, R.E. (1976). Econometric Policy Evaluation: A Critique. Carnegie-Rochester Conference Series on Public Policy 1, 19-46.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0075:strategic-incentive-compatibility#1": {
+   "citation": "Lucas, R.E. (1976). Econometric Policy Evaluation: A Critique. Carnegie-Rochester Conference Series on Public Policy 1, 19-46.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  },
+  "R:xpr0075:strategic-incentive-compatibility#2": {
+   "citation": "Goodhart, C.A.E. (1984). Monetary Theory and Practice: The UK Experience. Macmillan.",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-praxi-research-grounding.md"
+  }
+ },
+ "uncited": [
+  "R:xpr0020:as-complex-as-needed#2",
+  "R:xpr0022:industry#1",
+  "R:xpr0022:industry#2",
+  "R:xpr0022:national-labs#1",
+  "R:xpr0022:national-labs#2",
+  "R:xpr0022:tech#1",
+  "R:xpr0022:tech#2",
+  "R:xpr0033:coding-and-prediction#1",
+  "R:xpr0033:coding-and-prediction#2",
+  "R:xpr0033:prediction-first-pluralism#1",
+  "R:xpr0033:prediction-first-pluralism#2",
+  "R:xpr0034:dense-structure-skepticism#1",
+  "R:xpr0034:dense-structure-skepticism#2",
+  "R:xpr0045:institutions-first-pragmatism#1",
+  "R:xpr0045:institutions-first-pragmatism#2",
+  "R:xpr0056:big-data-with-correction#1",
+  "R:xpr0056:big-data-with-correction#2",
+  "R:xpr0061:guided#1",
+  "R:xpr0061:guided#2",
+  "R:xpr0067:exploration-first-proportionality#1",
+  "R:xpr0067:exploration-first-proportionality#2",
+  "R:xpr0069:idealization-vs-raw-data-wrangling#2",
+  "R:xpr0069:interactive-computational-prototyping#1",
+  "R:xpr0069:interactive-computational-prototyping#2",
+  "R:xpr0069:pen-and-paper-analysis#1",
+  "R:xpr0069:pen-and-paper-analysis#2",
+  "R:xpr0071:calibrated-probs-plain-scenarios#2",
+  "R:xpr0072:decisive-out-of-sample-calibration#2"
+ ]
+}

@@ -1,0 +1,1256 @@
+{
+ "skin": "vocapades",
+ "schema": "citations/1",
+ "generated": "2026-12-21",
+ "generated_from": [
+  "FlexCapades:docs/collaboration/RESEARCH/2026-12-14-chatterine-work-voca-research-grounding-slice1.md",
+  "FlexCapades:docs/collaboration/RESEARCH/2026-12-14-chatterine-work-voca-research-grounding-slice2.md",
+  "skin reason source fields"
+ ],
+ "note": "Per-reason citations parsed from grounding records. Absent reason_id = no stored citation (citation: null); design-hypothesis and unverified reasons are never cited. Evidence class stays on the reason in the skin JSON.",
+ "counts_verified_against_fresh_skin": true,
+ "counts": {
+  "reasons": 228,
+  "cited": 201,
+  "uncited": 27,
+  "stale_record_ids": 254,
+  "excluded": {}
+ },
+ "citations": {
+  "R:xvo0001:calling#2": {
+   "citation": "Wrzesniewski et al. 1997 · Jobs, Careers, and Callings · abstract p.21 · — <https://spinup-000d1a-wp-offload-media.s3.amazonaws.com/faculty/wp-content/uploads/sites/6/2019/06/Jobscareersandcallings.pdf#page=1>",
+   "url": "https://spinup-000d1a-wp-offload-media.s3.amazonaws.com/faculty/wp-content/uploads/sites/6/2019/06/Jobscareersandcallings.pdf#page=1",
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-14-chatterine-work-voca-research-grounding-slice1.md"
+  },
+  "R:xvo0001:calling#5": {
+   "citation": "Wrzesniewski et al. 1997 · Jobs, Careers, and Callings · abstract p.21 · — <https://spinup-000d1a-wp-offload-media.s3.amazonaws.com/faculty/wp-content/uploads/sites/6/2019/06/Jobscareersandcallings.pdf#page=1>",
+   "url": "https://spinup-000d1a-wp-offload-media.s3.amazonaws.com/faculty/wp-content/uploads/sites/6/2019/06/Jobscareersandcallings.pdf#page=1",
+   "decision": "rewrite",
+   "record": "docs/collaboration/RESEARCH/2026-12-14-chatterine-work-voca-research-grounding-slice1.md"
+  },
+  "R:xvo0001:calling#6": {
+   "citation": "Wrzesniewski et al. 1997 · Jobs, Careers, and Callings · Table 1 A–C · — <https://bpb-us-w2.wpmucdn.com/web.sas.upenn.edu/dist/7/206/files/2016/09/jobscareerscallings156JRP1997pap-28y6cfl.pdf#page=4>",
+   "url": "https://bpb-us-w2.wpmucdn.com/web.sas.upenn.edu/dist/7/206/files/2016/09/jobscareerscallings156JRP1997pap-28y6cfl.pdf#page=4",
+   "decision": "rewrite",
+   "record": "docs/collaboration/RESEARCH/2026-12-14-chatterine-work-voca-research-grounding-slice1.md"
+  },
+  "R:xvo0001:career#4": {
+   "citation": "Wrzesniewski et al. 1997 · Jobs, Careers, and Callings · Table 1 A–C · — <https://bpb-us-w2.wpmucdn.com/web.sas.upenn.edu/dist/7/206/files/2016/09/jobscareerscallings156JRP1997pap-28y6cfl.pdf#page=4>",
+   "url": "https://bpb-us-w2.wpmucdn.com/web.sas.upenn.edu/dist/7/206/files/2016/09/jobscareerscallings156JRP1997pap-28y6cfl.pdf#page=4",
+   "decision": "rewrite",
+   "record": "docs/collaboration/RESEARCH/2026-12-14-chatterine-work-voca-research-grounding-slice1.md"
+  },
+  "R:xvo0001:career#5": {
+   "citation": "Wrzesniewski et al. 1997 · Jobs, Careers, and Callings · Table 1 A–C · — <https://bpb-us-w2.wpmucdn.com/web.sas.upenn.edu/dist/7/206/files/2016/09/jobscareerscallings156JRP1997pap-28y6cfl.pdf#page=4>",
+   "url": "https://bpb-us-w2.wpmucdn.com/web.sas.upenn.edu/dist/7/206/files/2016/09/jobscareerscallings156JRP1997pap-28y6cfl.pdf#page=4",
+   "decision": "rewrite",
+   "record": "docs/collaboration/RESEARCH/2026-12-14-chatterine-work-voca-research-grounding-slice1.md"
+  },
+  "R:xvo0001:job#4": {
+   "citation": "Wrzesniewski et al. 1997 · Jobs, Careers, and Callings · Table 1 A–C · — <https://bpb-us-w2.wpmucdn.com/web.sas.upenn.edu/dist/7/206/files/2016/09/jobscareerscallings156JRP1997pap-28y6cfl.pdf#page=4>",
+   "url": "https://bpb-us-w2.wpmucdn.com/web.sas.upenn.edu/dist/7/206/files/2016/09/jobscareerscallings156JRP1997pap-28y6cfl.pdf#page=4",
+   "decision": "rewrite",
+   "record": "docs/collaboration/RESEARCH/2026-12-14-chatterine-work-voca-research-grounding-slice1.md"
+  },
+  "R:xvo0001:job#5": {
+   "citation": "Wrzesniewski et al. 1997 · Jobs, Careers, and Callings · Table 1 A–C · — <https://bpb-us-w2.wpmucdn.com/web.sas.upenn.edu/dist/7/206/files/2016/09/jobscareerscallings156JRP1997pap-28y6cfl.pdf#page=4>",
+   "url": "https://bpb-us-w2.wpmucdn.com/web.sas.upenn.edu/dist/7/206/files/2016/09/jobscareerscallings156JRP1997pap-28y6cfl.pdf#page=4",
+   "decision": "rewrite",
+   "record": "docs/collaboration/RESEARCH/2026-12-14-chatterine-work-voca-research-grounding-slice1.md"
+  },
+  "R:xvo0002:serve-others#4": {
+   "citation": "Grant et al. 2007 · Impact and the Art of Motivation Maintenance · experiments 1–2 abstract · — <https://faculty.wharton.upenn.edu/wp-content/uploads/2012/05/GrantCampbellChenCottoneLapedisLee_ImpactAndArt.pdf#page=1>",
+   "url": "https://faculty.wharton.upenn.edu/wp-content/uploads/2012/05/GrantCampbellChenCottoneLapedisLee_ImpactAndArt.pdf#page=1",
+   "decision": "rewrite",
+   "record": "docs/collaboration/RESEARCH/2026-12-14-chatterine-work-voca-research-grounding-slice1.md"
+  },
+  "R:xvo0002:serve-others#5": {
+   "citation": "Grant et al. 2007 · Impact and the Art of Motivation Maintenance · experiments 1–2 abstract · — <https://faculty.wharton.upenn.edu/wp-content/uploads/2012/05/GrantCampbellChenCottoneLapedisLee_ImpactAndArt.pdf#page=1>",
+   "url": "https://faculty.wharton.upenn.edu/wp-content/uploads/2012/05/GrantCampbellChenCottoneLapedisLee_ImpactAndArt.pdf#page=1",
+   "decision": "rewrite",
+   "record": "docs/collaboration/RESEARCH/2026-12-14-chatterine-work-voca-research-grounding-slice1.md"
+  },
+  "R:xvo0002:serve-the-work#4": {
+   "citation": "Sennett 2008 · The Craftsman · p.20 · — <https://archive.designinquiry.net/wp-content/uploads/2014/01/Richard-Sennett-The-Craftsman-Chapter-1.pdf#page=4>",
+   "url": "https://archive.designinquiry.net/wp-content/uploads/2014/01/Richard-Sennett-The-Craftsman-Chapter-1.pdf#page=4",
+   "decision": "rewrite",
+   "record": "docs/collaboration/RESEARCH/2026-12-14-chatterine-work-voca-research-grounding-slice1.md"
+  },
+  "R:xvo0002:serve-the-work#5": {
+   "citation": "Sennett 2008 · The Craftsman · p.20 · — <https://archive.designinquiry.net/wp-content/uploads/2014/01/Richard-Sennett-The-Craftsman-Chapter-1.pdf#page=4>",
+   "url": "https://archive.designinquiry.net/wp-content/uploads/2014/01/Richard-Sennett-The-Craftsman-Chapter-1.pdf#page=4",
+   "decision": "rewrite",
+   "record": "docs/collaboration/RESEARCH/2026-12-14-chatterine-work-voca-research-grounding-slice1.md"
+  },
+  "R:xvo0002:serve-yourself#4": {
+   "citation": "Van den Broeck et al. 2021 · Beyond Intrinsic and Extrinsic Motivation · abstract · — <https://selfdeterminationtheory.org/wp-content/uploads/2023/10/2021_VandenBroeckEtAl_Beyond.pdf#page=1>",
+   "url": "https://selfdeterminationtheory.org/wp-content/uploads/2023/10/2021_VandenBroeckEtAl_Beyond.pdf#page=1",
+   "decision": "rewrite",
+   "record": "docs/collaboration/RESEARCH/2026-12-14-chatterine-work-voca-research-grounding-slice1.md"
+  },
+  "R:xvo0002:serve-yourself#5": {
+   "citation": "Van den Broeck et al. 2021 · Beyond Intrinsic and Extrinsic Motivation · abstract · — <https://selfdeterminationtheory.org/wp-content/uploads/2023/10/2021_VandenBroeckEtAl_Beyond.pdf#page=1>",
+   "url": "https://selfdeterminationtheory.org/wp-content/uploads/2023/10/2021_VandenBroeckEtAl_Beyond.pdf#page=1",
+   "decision": "rewrite",
+   "record": "docs/collaboration/RESEARCH/2026-12-14-chatterine-work-voca-research-grounding-slice1.md"
+  },
+  "R:xvo0002:serve-yourself#6": {
+   "citation": "Grant 2008 · Does Intrinsic Motivation Fuel the Prosocial Fire? · studies 1–2 · — <https://pubmed.ncbi.nlm.nih.gov/18211134/>",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/18211134/",
+   "decision": "rewrite",
+   "record": "docs/collaboration/RESEARCH/2026-12-14-chatterine-work-voca-research-grounding-slice1.md"
+  },
+  "R:xvo0003:balance-rest#4": {
+   "citation": "Agile Manifesto signatories 2001 · Principles · principle 8 · — <https://agilemanifesto.org/principles.html?hsLang=en-us>",
+   "url": "https://agilemanifesto.org/principles.html?hsLang=en-us",
+   "decision": "rewrite",
+   "record": "docs/collaboration/RESEARCH/2026-12-14-chatterine-work-voca-research-grounding-slice1.md"
+  },
+  "R:xvo0003:balance-rest#5": {
+   "citation": "WHO/ILO 2021 · Long Working Hours Increasing Deaths · risk comparison and 2016 estimates · — <https://www.who.int/news/item/17-05-2021-long-working-hours-increasing-deaths-from-heart-disease-and-stroke-who-ilo>",
+   "url": "https://www.who.int/news/item/17-05-2021-long-working-hours-increasing-deaths-from-heart-disease-and-stroke-who-ilo",
+   "decision": "rewrite",
+   "record": "docs/collaboration/RESEARCH/2026-12-14-chatterine-work-voca-research-grounding-slice1.md"
+  },
+  "R:xvo0003:bursts-recovery#4": {
+   "citation": "Schwartz & McCarthy 2007 · Manage Your Energy, Not Your Time · renewal · — <https://pubmed.ncbi.nlm.nih.gov/17972496/>",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/17972496/",
+   "decision": "rewrite",
+   "record": "docs/collaboration/RESEARCH/2026-12-14-chatterine-work-voca-research-grounding-slice1.md"
+  },
+  "R:xvo0003:bursts-recovery#5": {
+   "citation": "Albulescu et al. 2022 · Give Me a Break! · results · — <https://pubmed.ncbi.nlm.nih.gov/36044424/>",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/36044424/",
+   "decision": "rewrite",
+   "record": "docs/collaboration/RESEARCH/2026-12-14-chatterine-work-voca-research-grounding-slice1.md"
+  },
+  "R:xvo0003:hustle-grind#4": {
+   "citation": "Graham 2021 · How to Work Hard · determination and limits · — <https://www.paulgraham.com/hwh.html?trk=public_post_comment-text>",
+   "url": "https://www.paulgraham.com/hwh.html?trk=public_post_comment-text",
+   "decision": "rewrite",
+   "record": "docs/collaboration/RESEARCH/2026-12-14-chatterine-work-voca-research-grounding-slice1.md"
+  },
+  "R:xvo0003:hustle-grind#5": {
+   "citation": "Graham 2021 · How to Work Hard · determination and limits · — <https://www.paulgraham.com/hwh.html?trk=public_post_comment-text>",
+   "url": "https://www.paulgraham.com/hwh.html?trk=public_post_comment-text",
+   "decision": "rewrite",
+   "record": "docs/collaboration/RESEARCH/2026-12-14-chatterine-work-voca-research-grounding-slice1.md"
+  },
+  "R:xvo0004:ambition#4": {
+   "citation": "Judge & Kammeyer-Mueller 2012 · On the Value of Aiming High · findings · — <https://pubmed.ncbi.nlm.nih.gov/22545622/>",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/22545622/",
+   "decision": "rewrite",
+   "record": "docs/collaboration/RESEARCH/2026-12-14-chatterine-work-voca-research-grounding-slice1.md"
+  },
+  "R:xvo0004:ambition#5": {
+   "citation": "Judge & Kammeyer-Mueller 2012 · On the Value of Aiming High · findings · — <https://pubmed.ncbi.nlm.nih.gov/22545622/>",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/22545622/",
+   "decision": "rewrite",
+   "record": "docs/collaboration/RESEARCH/2026-12-14-chatterine-work-voca-research-grounding-slice1.md"
+  },
+  "R:xvo0004:balanced#4": {
+   "citation": "Armenta et al. 2022 · Satisfied Yet Striving · classroom intervention · — <https://pubmed.ncbi.nlm.nih.gov/32915004/>",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/32915004/",
+   "decision": "rewrite",
+   "record": "docs/collaboration/RESEARCH/2026-12-14-chatterine-work-voca-research-grounding-slice1.md"
+  },
+  "R:xvo0004:balanced#5": {
+   "citation": "Armenta et al. 2022 · Satisfied Yet Striving · classroom intervention · — <https://pubmed.ncbi.nlm.nih.gov/32915004/>",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/32915004/",
+   "decision": "rewrite",
+   "record": "docs/collaboration/RESEARCH/2026-12-14-chatterine-work-voca-research-grounding-slice1.md"
+  },
+  "R:xvo0004:contentment#4": {
+   "citation": "Bogle 1997 · Happiness or Misery? · Micawber illustration · — <https://boglecenter.net/wp-content/uploads/Wash-IA-12-16-97.pdf#page=1>",
+   "url": "https://boglecenter.net/wp-content/uploads/Wash-IA-12-16-97.pdf#page=1",
+   "decision": "rewrite",
+   "record": "docs/collaboration/RESEARCH/2026-12-14-chatterine-work-voca-research-grounding-slice1.md"
+  },
+  "R:xvo0004:contentment#5": {
+   "citation": "Kahneman & Deaton 2010 · High Income Improves Evaluation of Life but Not Emotional Well-being · abstract and income analysis · — <https://www.princeton.edu/~deaton/downloads/deaton_kahneman_high_income_improves_evaluation_August2010.pdf#page=3>",
+   "url": "https://www.princeton.edu/~deaton/downloads/deaton_kahneman_high_income_improves_evaluation_August2010.pdf#page=3",
+   "decision": "rewrite",
+   "record": "docs/collaboration/RESEARCH/2026-12-14-chatterine-work-voca-research-grounding-slice1.md"
+  },
+  "R:xvo0005:calculated#4": {
+   "citation": "UVA Darden 2026 · How Saras Sarasvathy Rewrote the Rules of Entrepreneurship · principles · — <https://news.darden.virginia.edu/articles/how-saras-sarasvathy-rewrote-the-rules-of-entrepreneurship>",
+   "url": "https://news.darden.virginia.edu/articles/how-saras-sarasvathy-rewrote-the-rules-of-entrepreneurship",
+   "decision": "rewrite",
+   "record": "docs/collaboration/RESEARCH/2026-12-14-chatterine-work-voca-research-grounding-slice1.md"
+  },
+  "R:xvo0005:calculated#5": {
+   "citation": "Raffiee & Feng 2014 · Should I Quit My Day Job? · hybrid entry · — <https://doi.org/10.5465/amj.2012.0522%E2%80%8B%20>",
+   "url": "https://doi.org/10.5465/amj.2012.0522%E2%80%8B%20",
+   "decision": "rewrite",
+   "record": "docs/collaboration/RESEARCH/2026-12-14-chatterine-work-voca-research-grounding-slice1.md"
+  },
+  "R:xvo0005:calculated#6": {
+   "citation": "UVA Darden 2026 · How Saras Sarasvathy Rewrote the Rules of Entrepreneurship · principles · — <https://news.darden.virginia.edu/articles/how-saras-sarasvathy-rewrote-the-rules-of-entrepreneurship>",
+   "url": "https://news.darden.virginia.edu/articles/how-saras-sarasvathy-rewrote-the-rules-of-entrepreneurship",
+   "decision": "rewrite",
+   "record": "docs/collaboration/RESEARCH/2026-12-14-chatterine-work-voca-research-grounding-slice1.md"
+  },
+  "R:xvo0005:risky-entrepreneurial#5": {
+   "citation": "Graham 2004 · How to Make Wealth · measurement and leverage · — <https://paulgraham.com/wealth.html?viewfullsite=1>",
+   "url": "https://paulgraham.com/wealth.html?viewfullsite=1",
+   "decision": "rewrite",
+   "record": "docs/collaboration/RESEARCH/2026-12-14-chatterine-work-voca-research-grounding-slice1.md"
+  },
+  "R:xvo0005:risky-entrepreneurial#6": {
+   "citation": "Graham 2004 · How to Make Wealth · measurement and leverage · — <https://paulgraham.com/wealth.html?viewfullsite=1>",
+   "url": "https://paulgraham.com/wealth.html?viewfullsite=1",
+   "decision": "rewrite",
+   "record": "docs/collaboration/RESEARCH/2026-12-14-chatterine-work-voca-research-grounding-slice1.md"
+  },
+  "R:xvo0005:safe-stable#5": {
+   "citation": "Pew Research Center 2024 · Most Americans Feel Good About Their Job Security but Not Their Pay · perceived security · — <https://www.pewresearch.org/social-trends/2024/12/10/job-security/>",
+   "url": "https://www.pewresearch.org/social-trends/2024/12/10/job-security/",
+   "decision": "rewrite",
+   "record": "docs/collaboration/RESEARCH/2026-12-14-chatterine-work-voca-research-grounding-slice1.md"
+  },
+  "R:xvo0005:safe-stable#6": {
+   "citation": "Pew Research Center 2024 · Most Americans Feel Good About Their Job Security but Not Their Pay · perceived security · — <https://www.pewresearch.org/social-trends/2024/12/10/job-security/>",
+   "url": "https://www.pewresearch.org/social-trends/2024/12/10/job-security/",
+   "decision": "rewrite",
+   "record": "docs/collaboration/RESEARCH/2026-12-14-chatterine-work-voca-research-grounding-slice1.md"
+  },
+  "R:xvo0006:deep-specialist#1": {
+   "citation": "Ericsson 2008 · Deliberate Practice and Acquisition of Expert Performance · abstract · — <https://pubmed.ncbi.nlm.nih.gov/18778378/>",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/18778378/",
+   "decision": "rewrite",
+   "record": "docs/collaboration/RESEARCH/2026-12-14-chatterine-work-voca-research-grounding-slice1.md"
+  },
+  "R:xvo0007:hybrid#4": {
+   "citation": "Bloom, Han & Liang 2024 · Hybrid Working from Home Improves Retention Without Damaging Performance · attrition · — <https://www.nature.com/articles/s41586-024-07500-2?facet=app&mode=dark>",
+   "url": "https://www.nature.com/articles/s41586-024-07500-2?facet=app&mode=dark",
+   "decision": "rewrite",
+   "record": "docs/collaboration/RESEARCH/2026-12-14-chatterine-work-voca-research-grounding-slice1.md"
+  },
+  "R:xvo0007:hybrid#5": {
+   "citation": "UC Davis n.d. · Flex Work Toolkit · Quick Tips · — <https://sdps.ucdavis.edu/departments/worklife-wellness/flexiblework/supervisor-guide/toolkit>",
+   "url": "https://sdps.ucdavis.edu/departments/worklife-wellness/flexiblework/supervisor-guide/toolkit",
+   "decision": "rewrite",
+   "record": "docs/collaboration/RESEARCH/2026-12-14-chatterine-work-voca-research-grounding-slice1.md"
+  },
+  "R:xvo0007:office#5": {
+   "citation": "Emanuel, Harrington & Pallais 2025 draft · The Power of Proximity to Coworkers · abstract · — <https://pallais.scholars.harvard.edu/sites/g/files/omnuum5926/files/2025-06/Power_of_Proximity_to_Coworkers.pdf#page=1>",
+   "url": "https://pallais.scholars.harvard.edu/sites/g/files/omnuum5926/files/2025-06/Power_of_Proximity_to_Coworkers.pdf#page=1",
+   "decision": "rewrite",
+   "record": "docs/collaboration/RESEARCH/2026-12-14-chatterine-work-voca-research-grounding-slice1.md"
+  },
+  "R:xvo0007:office#6": {
+   "citation": "UC Davis n.d. · Flex Work Toolkit · Quick Tips · — <https://sdps.ucdavis.edu/departments/worklife-wellness/flexiblework/supervisor-guide/toolkit>",
+   "url": "https://sdps.ucdavis.edu/departments/worklife-wellness/flexiblework/supervisor-guide/toolkit",
+   "decision": "rewrite",
+   "record": "docs/collaboration/RESEARCH/2026-12-14-chatterine-work-voca-research-grounding-slice1.md"
+  },
+  "R:xvo0007:remote#4": {
+   "citation": "Pew Research Center 2022 · COVID-19 Pandemic Continues to Reshape Work · work-life balance · — <https://www.pewresearch.org/wp-content/uploads/sites/20/2022/02/PSDT_2.16.22_covid_work_report_clean.pdf#page=12>",
+   "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2022/02/PSDT_2.16.22_covid_work_report_clean.pdf#page=12",
+   "decision": "rewrite",
+   "record": "docs/collaboration/RESEARCH/2026-12-14-chatterine-work-voca-research-grounding-slice1.md"
+  },
+  "R:xvo0007:remote#5": {
+   "citation": "Bloom, Han & Liang 2024 · Hybrid Working from Home Improves Retention Without Damaging Performance · attrition · — <https://www.nature.com/articles/s41586-024-07500-2?facet=app&mode=dark>",
+   "url": "https://www.nature.com/articles/s41586-024-07500-2?facet=app&mode=dark",
+   "decision": "rewrite",
+   "record": "docs/collaboration/RESEARCH/2026-12-14-chatterine-work-voca-research-grounding-slice1.md"
+  },
+  "R:xvo0008:mixed#4": {
+   "citation": "Bernstein, Shore & Lazer 2018 · How Intermittent Breaks in Interaction Improve Collective Intelligence · results · — <https://www.pnas.org/content/pnas/115/35/8734.full.pdf#page=2>",
+   "url": "https://www.pnas.org/content/pnas/115/35/8734.full.pdf#page=2",
+   "decision": "rewrite",
+   "record": "docs/collaboration/RESEARCH/2026-12-14-chatterine-work-voca-research-grounding-slice1.md"
+  },
+  "R:xvo0008:mixed#5": {
+   "citation": "Bernstein, Shore & Lazer 2018 · How Intermittent Breaks in Interaction Improve Collective Intelligence · results · — <https://www.pnas.org/content/pnas/115/35/8734.full.pdf#page=2>",
+   "url": "https://www.pnas.org/content/pnas/115/35/8734.full.pdf#page=2",
+   "decision": "rewrite",
+   "record": "docs/collaboration/RESEARCH/2026-12-14-chatterine-work-voca-research-grounding-slice1.md"
+  },
+  "R:xvo0008:solo-independent#4": {
+   "citation": "Graham 2009 · Maker’s Schedule, Manager’s Schedule · interruptions and office hours · — <https://paulgraham.com/makersschedule.html?trk=public_post_comment-text>",
+   "url": "https://paulgraham.com/makersschedule.html?trk=public_post_comment-text",
+   "decision": "rewrite",
+   "record": "docs/collaboration/RESEARCH/2026-12-14-chatterine-work-voca-research-grounding-slice1.md"
+  },
+  "R:xvo0008:solo-independent#5": {
+   "citation": "Graham 2009 · Maker’s Schedule, Manager’s Schedule · interruptions and office hours · — <https://paulgraham.com/makersschedule.html?trk=public_post_comment-text>",
+   "url": "https://paulgraham.com/makersschedule.html?trk=public_post_comment-text",
+   "decision": "rewrite",
+   "record": "docs/collaboration/RESEARCH/2026-12-14-chatterine-work-voca-research-grounding-slice1.md"
+  },
+  "R:xvo0008:team-collaborative#4": {
+   "citation": "Almaatouq et al. 2021 · Task Complexity Moderates Group Synergy · Experiment Design and results · — <https://pmc.ncbi.nlm.nih.gov/articles/PMC8433503/>",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8433503/",
+   "decision": "rewrite",
+   "record": "docs/collaboration/RESEARCH/2026-12-14-chatterine-work-voca-research-grounding-slice1.md"
+  },
+  "R:xvo0008:team-collaborative#5": {
+   "citation": "APA 2006 · Groups Perform Better Than the Best Individuals at Solving Complex Problems · letters to numbers · — <https://www.apa.org/news/press/releases/2006/04/group?wapp_id=d060f7fa-306b-419d-8bb8-22737436731f>",
+   "url": "https://www.apa.org/news/press/releases/2006/04/group?wapp_id=d060f7fa-306b-419d-8bb8-22737436731f",
+   "decision": "rewrite",
+   "record": "docs/collaboration/RESEARCH/2026-12-14-chatterine-work-voca-research-grounding-slice1.md"
+  },
+  "R:xvo0009:core-hours#1": {
+   "citation": "UC Davis n.d. · Flex Work Toolkit · Quick Tips · — <https://sdps.ucdavis.edu/departments/worklife-wellness/flexiblework/supervisor-guide/toolkit>",
+   "url": "https://sdps.ucdavis.edu/departments/worklife-wellness/flexiblework/supervisor-guide/toolkit",
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-14-chatterine-work-voca-research-grounding-slice1.md"
+  },
+  "R:xvo0009:core-hours#4": {
+   "citation": "UC Davis n.d. · Flex Work Toolkit · Quick Tips · — <https://sdps.ucdavis.edu/departments/worklife-wellness/flexiblework/supervisor-guide/toolkit>",
+   "url": "https://sdps.ucdavis.edu/departments/worklife-wellness/flexiblework/supervisor-guide/toolkit",
+   "decision": "rewrite",
+   "record": "docs/collaboration/RESEARCH/2026-12-14-chatterine-work-voca-research-grounding-slice1.md"
+  },
+  "R:xvo0009:fixed-schedule#4": {
+   "citation": "WorkRise 2022 · Stable Scheduling at Gap · outcomes · — <https://mitsloan.mit.edu/sites/default/files/2022-10/https%3Awww.workrisenetwork.org%3Asites%3Adefault%3Afiles%3A2022-06%3Aworkrise-employer-practices-and-worker-outcomes.pdf#page=18>",
+   "url": "https://mitsloan.mit.edu/sites/default/files/2022-10/https%3Awww.workrisenetwork.org%3Asites%3Adefault%3Afiles%3A2022-06%3Aworkrise-employer-practices-and-worker-outcomes.pdf#page=18",
+   "decision": "rewrite",
+   "record": "docs/collaboration/RESEARCH/2026-12-14-chatterine-work-voca-research-grounding-slice1.md"
+  },
+  "R:xvo0009:fixed-schedule#5": {
+   "citation": "UC Davis n.d. · Flex Work Toolkit · Quick Tips · — <https://sdps.ucdavis.edu/departments/worklife-wellness/flexiblework/supervisor-guide/toolkit>",
+   "url": "https://sdps.ucdavis.edu/departments/worklife-wellness/flexiblework/supervisor-guide/toolkit",
+   "decision": "rewrite",
+   "record": "docs/collaboration/RESEARCH/2026-12-14-chatterine-work-voca-research-grounding-slice1.md"
+  },
+  "R:xvo0009:fixed-schedule#6": {
+   "citation": "WorkRise 2022 · Stable Scheduling at Gap · outcomes · — <https://mitsloan.mit.edu/sites/default/files/2022-10/https%3Awww.workrisenetwork.org%3Asites%3Adefault%3Afiles%3A2022-06%3Aworkrise-employer-practices-and-worker-outcomes.pdf#page=18>",
+   "url": "https://mitsloan.mit.edu/sites/default/files/2022-10/https%3Awww.workrisenetwork.org%3Asites%3Adefault%3Afiles%3A2022-06%3Aworkrise-employer-practices-and-worker-outcomes.pdf#page=18",
+   "decision": "rewrite",
+   "record": "docs/collaboration/RESEARCH/2026-12-14-chatterine-work-voca-research-grounding-slice1.md"
+  },
+  "R:xvo0009:flexible-async#5": {
+   "citation": "GitLab n.d. · The Complete Guide to Asynchronous Work · nonlinear days and time zones · — <https://handbook.gitlab.com/handbook/company/culture/all-remote/non-linear-workday/>",
+   "url": "https://handbook.gitlab.com/handbook/company/culture/all-remote/non-linear-workday/",
+   "decision": "rewrite",
+   "record": "docs/collaboration/RESEARCH/2026-12-14-chatterine-work-voca-research-grounding-slice1.md"
+  },
+  "R:xvo0009:flexible-async#6": {
+   "citation": "UC Davis n.d. · Flex Work Toolkit · Quick Tips · — <https://sdps.ucdavis.edu/departments/worklife-wellness/flexiblework/supervisor-guide/toolkit>",
+   "url": "https://sdps.ucdavis.edu/departments/worklife-wellness/flexiblework/supervisor-guide/toolkit",
+   "decision": "rewrite",
+   "record": "docs/collaboration/RESEARCH/2026-12-14-chatterine-work-voca-research-grounding-slice1.md"
+  },
+  "R:xvo0009:flexible-async#7": {
+   "citation": "GitLab n.d. · The Complete Guide to Asynchronous Work · nonlinear days and time zones · — <https://handbook.gitlab.com/handbook/company/culture/all-remote/non-linear-workday/>",
+   "url": "https://handbook.gitlab.com/handbook/company/culture/all-remote/non-linear-workday/",
+   "decision": "rewrite",
+   "record": "docs/collaboration/RESEARCH/2026-12-14-chatterine-work-voca-research-grounding-slice1.md"
+  },
+  "R:xvo0009:flexible-async#8": {
+   "citation": "GitLab n.d. · The Complete Guide to Asynchronous Work · nonlinear days and time zones · — <https://handbook.gitlab.com/handbook/company/culture/all-remote/non-linear-workday/>",
+   "url": "https://handbook.gitlab.com/handbook/company/culture/all-remote/non-linear-workday/",
+   "decision": "rewrite",
+   "record": "docs/collaboration/RESEARCH/2026-12-14-chatterine-work-voca-research-grounding-slice1.md"
+  },
+  "R:xvo0010:flat#4": {
+   "citation": "Valve 2012 · Handbook for New Employees · choosing projects · — <https://storage.ghost.io/c/73/a9/73a90ce4-1663-4169-a7cb-efdf906b6b25/content/files/2022/12/Valve_Handbook_LowRes.pdf#page=9>",
+   "url": "https://storage.ghost.io/c/73/a9/73a90ce4-1663-4169-a7cb-efdf906b6b25/content/files/2022/12/Valve_Handbook_LowRes.pdf#page=9",
+   "decision": "rewrite",
+   "record": "docs/collaboration/RESEARCH/2026-12-14-chatterine-work-voca-research-grounding-slice1.md"
+  },
+  "R:xvo0010:flat#5": {
+   "citation": "Valve 2012 · Handbook for New Employees · choosing projects · — <https://storage.ghost.io/c/73/a9/73a90ce4-1663-4169-a7cb-efdf906b6b25/content/files/2022/12/Valve_Handbook_LowRes.pdf#page=9>",
+   "url": "https://storage.ghost.io/c/73/a9/73a90ce4-1663-4169-a7cb-efdf906b6b25/content/files/2022/12/Valve_Handbook_LowRes.pdf#page=9",
+   "decision": "rewrite",
+   "record": "docs/collaboration/RESEARCH/2026-12-14-chatterine-work-voca-research-grounding-slice1.md"
+  },
+  "R:xvo0010:hierarchical#4": {
+   "citation": "Halevy, Chou & Galinsky 2011 · A Functional Model of Hierarchy · abstract · — <https://business.columbia.edu/faculty/research/functional-model-hierarchy-why-how-and-when-vertical-differentiation-enhances>",
+   "url": "https://business.columbia.edu/faculty/research/functional-model-hierarchy-why-how-and-when-vertical-differentiation-enhances",
+   "decision": "rewrite",
+   "record": "docs/collaboration/RESEARCH/2026-12-14-chatterine-work-voca-research-grounding-slice1.md"
+  },
+  "R:xvo0010:hierarchical#5": {
+   "citation": "Post et al. 2022 · Participative or Directive Leadership Behaviors for Decision-Making in Crisis Management Teams · abstract · — <https://cris.maastrichtuniversity.nl/ws/portalfiles/portal/188668019/Uitdewilligen-2022-participative-or-directive-leadership-behaviors-for-decision-making-in-crisis-management-teams.pdf#page=2>",
+   "url": "https://cris.maastrichtuniversity.nl/ws/portalfiles/portal/188668019/Uitdewilligen-2022-participative-or-directive-leadership-behaviors-for-decision-making-in-crisis-management-teams.pdf#page=2",
+   "decision": "rewrite",
+   "record": "docs/collaboration/RESEARCH/2026-12-14-chatterine-work-voca-research-grounding-slice1.md"
+  },
+  "R:xvo0010:hierarchical#6": {
+   "citation": "Halevy, Chou & Galinsky 2011 · A Functional Model of Hierarchy · abstract · — <https://business.columbia.edu/faculty/research/functional-model-hierarchy-why-how-and-when-vertical-differentiation-enhances>",
+   "url": "https://business.columbia.edu/faculty/research/functional-model-hierarchy-why-how-and-when-vertical-differentiation-enhances",
+   "decision": "rewrite",
+   "record": "docs/collaboration/RESEARCH/2026-12-14-chatterine-work-voca-research-grounding-slice1.md"
+  },
+  "R:xvo0010:hybrid#4": {
+   "citation": "GitLab n.d. · Team Processes · Decision Authority Framework · — <https://handbook.gitlab.com/handbook/engineering/infrastructure-platforms/tenant-scale/cells-infrastructure/process/>",
+   "url": "https://handbook.gitlab.com/handbook/engineering/infrastructure-platforms/tenant-scale/cells-infrastructure/process/",
+   "decision": "rewrite",
+   "record": "docs/collaboration/RESEARCH/2026-12-14-chatterine-work-voca-research-grounding-slice1.md"
+  },
+  "R:xvo0010:hybrid#5": {
+   "citation": "GitLab n.d. · Team Processes · Decision Authority Framework · — <https://handbook.gitlab.com/handbook/engineering/infrastructure-platforms/tenant-scale/cells-infrastructure/process/>",
+   "url": "https://handbook.gitlab.com/handbook/engineering/infrastructure-platforms/tenant-scale/cells-infrastructure/process/",
+   "decision": "rewrite",
+   "record": "docs/collaboration/RESEARCH/2026-12-14-chatterine-work-voca-research-grounding-slice1.md"
+  },
+  "R:xvo0011:autonomy#4": {
+   "citation": "Iseke & Muecke 2024 repository edition · Job Autonomy and Job Performance · abstract · — <https://digital.ub.uni-paderborn.de/hs/download/pdf/8469253#page=1>",
+   "url": "https://digital.ub.uni-paderborn.de/hs/download/pdf/8469253#page=1",
+   "decision": "rewrite",
+   "record": "docs/collaboration/RESEARCH/2026-12-14-chatterine-work-voca-research-grounding-slice1.md"
+  },
+  "R:xvo0011:autonomy#5": {
+   "citation": "Iseke & Muecke 2024 repository edition · Job Autonomy and Job Performance · abstract · — <https://digital.ub.uni-paderborn.de/hs/download/pdf/8469253#page=1>",
+   "url": "https://digital.ub.uni-paderborn.de/hs/download/pdf/8469253#page=1",
+   "decision": "rewrite",
+   "record": "docs/collaboration/RESEARCH/2026-12-14-chatterine-work-voca-research-grounding-slice1.md"
+  },
+  "R:xvo0011:direction#4": {
+   "citation": "UC Davis n.d. · Flex Work Toolkit · Quick Tips · — <https://sdps.ucdavis.edu/departments/worklife-wellness/flexiblework/supervisor-guide/toolkit>",
+   "url": "https://sdps.ucdavis.edu/departments/worklife-wellness/flexiblework/supervisor-guide/toolkit",
+   "decision": "rewrite",
+   "record": "docs/collaboration/RESEARCH/2026-12-14-chatterine-work-voca-research-grounding-slice1.md"
+  },
+  "R:xvo0011:direction#5": {
+   "citation": "GitLab n.d. · Team Processes · Decision Authority Framework · — <https://handbook.gitlab.com/handbook/engineering/infrastructure-platforms/tenant-scale/cells-infrastructure/process/>",
+   "url": "https://handbook.gitlab.com/handbook/engineering/infrastructure-platforms/tenant-scale/cells-infrastructure/process/",
+   "decision": "rewrite",
+   "record": "docs/collaboration/RESEARCH/2026-12-14-chatterine-work-voca-research-grounding-slice1.md"
+  },
+  "R:xvo0011:guardrails#4": {
+   "citation": "Adler & Borys 1996 · Two Types of Bureaucracy · workflow formalization · — <https://eric.ed.gov/?id=EJ525938>",
+   "url": "https://eric.ed.gov/?id=EJ525938",
+   "decision": "rewrite",
+   "record": "docs/collaboration/RESEARCH/2026-12-14-chatterine-work-voca-research-grounding-slice1.md"
+  },
+  "R:xvo0011:guardrails#5": {
+   "citation": "UC Davis n.d. · Flex Work Toolkit · Quick Tips · — <https://sdps.ucdavis.edu/departments/worklife-wellness/flexiblework/supervisor-guide/toolkit>",
+   "url": "https://sdps.ucdavis.edu/departments/worklife-wellness/flexiblework/supervisor-guide/toolkit",
+   "decision": "rewrite",
+   "record": "docs/collaboration/RESEARCH/2026-12-14-chatterine-work-voca-research-grounding-slice1.md"
+  },
+  "R:xvo0012:coach#4": {
+   "citation": "Google re:Work n.d. · Developing Great Managers at Google · Project Oxygen and feedback · — <https://rework.withgoogle.com/intl/en/guides/developing-great-managers-at-google>",
+   "url": "https://rework.withgoogle.com/intl/en/guides/developing-great-managers-at-google",
+   "decision": "rewrite",
+   "record": "docs/collaboration/RESEARCH/2026-12-14-chatterine-work-voca-research-grounding-slice1.md"
+  },
+  "R:xvo0012:coach#5": {
+   "citation": "Google re:Work n.d. · Developing Great Managers at Google · Project Oxygen and feedback · — <https://rework.withgoogle.com/intl/en/guides/developing-great-managers-at-google>",
+   "url": "https://rework.withgoogle.com/intl/en/guides/developing-great-managers-at-google",
+   "decision": "rewrite",
+   "record": "docs/collaboration/RESEARCH/2026-12-14-chatterine-work-voca-research-grounding-slice1.md"
+  },
+  "R:xvo0012:command#4": {
+   "citation": "Post et al. 2022 · Participative or Directive Leadership Behaviors for Decision-Making in Crisis Management Teams · abstract · — <https://cris.maastrichtuniversity.nl/ws/portalfiles/portal/188668019/Uitdewilligen-2022-participative-or-directive-leadership-behaviors-for-decision-making-in-crisis-management-teams.pdf#page=2>",
+   "url": "https://cris.maastrichtuniversity.nl/ws/portalfiles/portal/188668019/Uitdewilligen-2022-participative-or-directive-leadership-behaviors-for-decision-making-in-crisis-management-teams.pdf#page=2",
+   "decision": "rewrite",
+   "record": "docs/collaboration/RESEARCH/2026-12-14-chatterine-work-voca-research-grounding-slice1.md"
+  },
+  "R:xvo0012:command#5": {
+   "citation": "Post et al. 2022 · Participative or Directive Leadership Behaviors for Decision-Making in Crisis Management Teams · abstract · — <https://cris.maastrichtuniversity.nl/ws/portalfiles/portal/188668019/Uitdewilligen-2022-participative-or-directive-leadership-behaviors-for-decision-making-in-crisis-management-teams.pdf#page=2>",
+   "url": "https://cris.maastrichtuniversity.nl/ws/portalfiles/portal/188668019/Uitdewilligen-2022-participative-or-directive-leadership-behaviors-for-decision-making-in-crisis-management-teams.pdf#page=2",
+   "decision": "rewrite",
+   "record": "docs/collaboration/RESEARCH/2026-12-14-chatterine-work-voca-research-grounding-slice1.md"
+  },
+  "R:xvo0012:laissez-faire#4": {
+   "citation": "Netflix 2024 · Culture Memo · context not control · — <https://jobs.netflix.com/culture?lang=%E6%97%A5%E6%9C%AC%E8%AA%9E>",
+   "url": "https://jobs.netflix.com/culture?lang=%E6%97%A5%E6%9C%AC%E8%AA%9E",
+   "decision": "rewrite",
+   "record": "docs/collaboration/RESEARCH/2026-12-14-chatterine-work-voca-research-grounding-slice1.md"
+  },
+  "R:xvo0012:laissez-faire#5": {
+   "citation": "Netflix 2024 · Culture Memo · context not control · — <https://jobs.netflix.com/culture?lang=%E6%97%A5%E6%9C%AC%E8%AA%9E>",
+   "url": "https://jobs.netflix.com/culture?lang=%E6%97%A5%E6%9C%AC%E8%AA%9E",
+   "decision": "rewrite",
+   "record": "docs/collaboration/RESEARCH/2026-12-14-chatterine-work-voca-research-grounding-slice1.md"
+  },
+  "R:xvo0013:corporate-capital-hierarchy#4": {
+   "citation": "OpenStax 2018 · Introduction to Business §4.3 Corporations · — <https://openstax.org/books/introduction-business-2e/pages/4-3-corporations-limiting-your-liability>",
+   "url": "https://openstax.org/books/introduction-business-2e/pages/4-3-corporations-limiting-your-liability",
+   "decision": "rewrite",
+   "record": "docs/collaboration/RESEARCH/2026-12-14-chatterine-work-voca-research-grounding-slice1.md"
+  },
+  "R:xvo0013:corporate-capital-hierarchy#5": {
+   "citation": "OpenStax 2018 · Introduction to Business §4.3 Corporations · — <https://openstax.org/books/introduction-business-2e/pages/4-3-corporations-limiting-your-liability>",
+   "url": "https://openstax.org/books/introduction-business-2e/pages/4-3-corporations-limiting-your-liability",
+   "decision": "rewrite",
+   "record": "docs/collaboration/RESEARCH/2026-12-14-chatterine-work-voca-research-grounding-slice1.md"
+  },
+  "R:xvo0013:founder-private#4": {
+   "citation": "Wasserman 2008 · The Founder’s Dilemma · control-motivated founders · — <https://nutsandbolts.mit.edu/resources/5-HBR_Noam-Wasserman_The-Founders-Dilemma.pdf#page=7>",
+   "url": "https://nutsandbolts.mit.edu/resources/5-HBR_Noam-Wasserman_The-Founders-Dilemma.pdf#page=7",
+   "decision": "rewrite",
+   "record": "docs/collaboration/RESEARCH/2026-12-14-chatterine-work-voca-research-grounding-slice1.md"
+  },
+  "R:xvo0013:founder-private#5": {
+   "citation": "Wasserman 2008 · The Founder’s Dilemma · control-motivated founders · — <https://nutsandbolts.mit.edu/resources/5-HBR_Noam-Wasserman_The-Founders-Dilemma.pdf#page=7>",
+   "url": "https://nutsandbolts.mit.edu/resources/5-HBR_Noam-Wasserman_The-Founders-Dilemma.pdf#page=7",
+   "decision": "rewrite",
+   "record": "docs/collaboration/RESEARCH/2026-12-14-chatterine-work-voca-research-grounding-slice1.md"
+  },
+  "R:xvo0013:shared-ownership#4": {
+   "citation": "Blasi et al. 2008 · Creating a Bigger Pie? · NBER 14230 abstract · — <https://www.nber.org/system/files/working_papers/w14230/w14230.pdf#page=2>",
+   "url": "https://www.nber.org/system/files/working_papers/w14230/w14230.pdf#page=2",
+   "decision": "rewrite",
+   "record": "docs/collaboration/RESEARCH/2026-12-14-chatterine-work-voca-research-grounding-slice1.md"
+  },
+  "R:xvo0013:shared-ownership#5": {
+   "citation": "NCEO 2025 · Employee Ownership Models · US ESOP table p.7 · — <https://www.nceo.org/hubfs/Expanding-Employee-Ownership-Models-Five-Countries-NCEO-2025.pdf#page=7>",
+   "url": "https://www.nceo.org/hubfs/Expanding-Employee-Ownership-Models-Five-Countries-NCEO-2025.pdf#page=7",
+   "decision": "rewrite",
+   "record": "docs/collaboration/RESEARCH/2026-12-14-chatterine-work-voca-research-grounding-slice1.md"
+  },
+  "R:xvo0013:worker-cooperative-collective#4": {
+   "citation": "US Federation of Worker Cooperatives n.d. · What Is a Worker Cooperative? · defining characteristics · — <https://www.usworker.coop/what-is-a-worker-cooperative/>",
+   "url": "https://www.usworker.coop/what-is-a-worker-cooperative/",
+   "decision": "rewrite",
+   "record": "docs/collaboration/RESEARCH/2026-12-14-chatterine-work-voca-research-grounding-slice1.md"
+  },
+  "R:xvo0013:worker-cooperative-collective#5": {
+   "citation": "US Federation of Worker Cooperatives n.d. · What Is a Worker Cooperative? · defining characteristics · — <https://www.usworker.coop/what-is-a-worker-cooperative/>",
+   "url": "https://www.usworker.coop/what-is-a-worker-cooperative/",
+   "decision": "rewrite",
+   "record": "docs/collaboration/RESEARCH/2026-12-14-chatterine-work-voca-research-grounding-slice1.md"
+  },
+  "R:xvo0014:business-owner#2": {
+   "citation": "Hurst & Pugsley 2011 · What Do Small Businesses Do? · abstract · — <https://www.nber.org/papers/w17041>",
+   "url": "https://www.nber.org/papers/w17041",
+   "decision": "rewrite",
+   "record": "docs/collaboration/RESEARCH/2026-12-14-chatterine-work-voca-research-grounding-slice1.md"
+  },
+  "R:xvo0014:business-owner#3": {
+   "citation": "Hurst & Pugsley 2011 · What Do Small Businesses Do? · abstract · — <https://www.nber.org/papers/w17041>",
+   "url": "https://www.nber.org/papers/w17041",
+   "decision": "rewrite",
+   "record": "docs/collaboration/RESEARCH/2026-12-14-chatterine-work-voca-research-grounding-slice1.md"
+  },
+  "R:xvo0014:employee#2": {
+   "citation": "Pew Research Center 2023 · How Americans View Their Jobs · employer benefits · — <https://www.pewresearch.org/social-trends/wp-content/uploads/sites/3/2023/03/ST_2023.03.30_Culture-of-Work_Report.pdf#page=20>",
+   "url": "https://www.pewresearch.org/social-trends/wp-content/uploads/sites/3/2023/03/ST_2023.03.30_Culture-of-Work_Report.pdf#page=20",
+   "decision": "rewrite",
+   "record": "docs/collaboration/RESEARCH/2026-12-14-chatterine-work-voca-research-grounding-slice1.md"
+  },
+  "R:xvo0014:employee#3": {
+   "citation": "Pew Research Center 2023 · How Americans View Their Jobs · employer benefits · — <https://www.pewresearch.org/social-trends/wp-content/uploads/sites/3/2023/03/ST_2023.03.30_Culture-of-Work_Report.pdf#page=20>",
+   "url": "https://www.pewresearch.org/social-trends/wp-content/uploads/sites/3/2023/03/ST_2023.03.30_Culture-of-Work_Report.pdf#page=20",
+   "decision": "rewrite",
+   "record": "docs/collaboration/RESEARCH/2026-12-14-chatterine-work-voca-research-grounding-slice1.md"
+  },
+  "R:xvo0014:independent-contractor#2": {
+   "citation": "Upwork n.d. · Freelancing and Flexibility · when to work · — <https://www.upwork.com/press/releases/flexibility-through-freelancing-research-report>",
+   "url": "https://www.upwork.com/press/releases/flexibility-through-freelancing-research-report",
+   "decision": "rewrite",
+   "record": "docs/collaboration/RESEARCH/2026-12-14-chatterine-work-voca-research-grounding-slice1.md"
+  },
+  "R:xvo0014:independent-contractor#3": {
+   "citation": "Upwork n.d. · Freelancing and Flexibility · when to work · — <https://www.upwork.com/press/releases/flexibility-through-freelancing-research-report>",
+   "url": "https://www.upwork.com/press/releases/flexibility-through-freelancing-research-report",
+   "decision": "rewrite",
+   "record": "docs/collaboration/RESEARCH/2026-12-14-chatterine-work-voca-research-grounding-slice1.md"
+  },
+  "R:xvo0015:good-perks-benefits#4": {
+   "citation": "Indeed Hiring Lab 2026 · What Workers Expect When They’re Expecting Better Work · p.11 · — <https://d341ezm4iqaae0.cloudfront.net/hiringlaborg/2026/01/21114928/Indeed-Hiring-Lab-WEF-2026-1_2.pdf#page=11>",
+   "url": "https://d341ezm4iqaae0.cloudfront.net/hiringlaborg/2026/01/21114928/Indeed-Hiring-Lab-WEF-2026-1_2.pdf#page=11",
+   "decision": "rewrite",
+   "record": "docs/collaboration/RESEARCH/2026-12-14-chatterine-work-voca-research-grounding-slice1.md"
+  },
+  "R:xvo0015:good-perks-benefits#5": {
+   "citation": "Indeed Hiring Lab 2026 · What Workers Expect When They’re Expecting Better Work · p.11 · — <https://d341ezm4iqaae0.cloudfront.net/hiringlaborg/2026/01/21114928/Indeed-Hiring-Lab-WEF-2026-1_2.pdf#page=11>",
+   "url": "https://d341ezm4iqaae0.cloudfront.net/hiringlaborg/2026/01/21114928/Indeed-Hiring-Lab-WEF-2026-1_2.pdf#page=11",
+   "decision": "rewrite",
+   "record": "docs/collaboration/RESEARCH/2026-12-14-chatterine-work-voca-research-grounding-slice1.md"
+  },
+  "R:xvo0015:good-perks-benefits#6": {
+   "citation": "Pew Research Center 2023 · How Americans View Their Jobs · employer benefits · — <https://www.pewresearch.org/social-trends/wp-content/uploads/sites/3/2023/03/ST_2023.03.30_Culture-of-Work_Report.pdf#page=20>",
+   "url": "https://www.pewresearch.org/social-trends/wp-content/uploads/sites/3/2023/03/ST_2023.03.30_Culture-of-Work_Report.pdf#page=20",
+   "decision": "rewrite",
+   "record": "docs/collaboration/RESEARCH/2026-12-14-chatterine-work-voca-research-grounding-slice1.md"
+  },
+  "R:xvo0015:high-pay#4": {
+   "citation": "Beryl 2024 · Why Cash Is King · negotiation priorities and respondent explanations · — <https://www.lennysnewsletter.com/p/why-cash-is-king>",
+   "url": "https://www.lennysnewsletter.com/p/why-cash-is-king",
+   "decision": "rewrite",
+   "record": "docs/collaboration/RESEARCH/2026-12-14-chatterine-work-voca-research-grounding-slice1.md"
+  },
+  "R:xvo0015:high-pay#5": {
+   "citation": "Beryl 2024 · Why Cash Is King · negotiation priorities and respondent explanations · — <https://www.lennysnewsletter.com/p/why-cash-is-king>",
+   "url": "https://www.lennysnewsletter.com/p/why-cash-is-king",
+   "decision": "rewrite",
+   "record": "docs/collaboration/RESEARCH/2026-12-14-chatterine-work-voca-research-grounding-slice1.md"
+  },
+  "R:xvo0016:balanced-package#4": {
+   "citation": "MIT Career Advising 2021 · Evaluating Equity Offers · incentive and cash tradeoff · — <https://cdo.mit.edu/blog/2021/02/26/evaluating-equity-offers/>",
+   "url": "https://cdo.mit.edu/blog/2021/02/26/evaluating-equity-offers/",
+   "decision": "rewrite",
+   "record": "docs/collaboration/RESEARCH/2026-12-14-chatterine-work-voca-research-grounding-slice1.md"
+  },
+  "R:xvo0016:balanced-package#5": {
+   "citation": "MIT Career Advising 2021 · Evaluating Equity Offers · incentive and cash tradeoff · — <https://cdo.mit.edu/blog/2021/02/26/evaluating-equity-offers/>",
+   "url": "https://cdo.mit.edu/blog/2021/02/26/evaluating-equity-offers/",
+   "decision": "rewrite",
+   "record": "docs/collaboration/RESEARCH/2026-12-14-chatterine-work-voca-research-grounding-slice1.md"
+  },
+  "R:xvo0016:security#4": {
+   "citation": "Beryl 2024 · Why Cash Is King · negotiation priorities and respondent explanations · — <https://www.lennysnewsletter.com/p/why-cash-is-king>",
+   "url": "https://www.lennysnewsletter.com/p/why-cash-is-king",
+   "decision": "rewrite",
+   "record": "docs/collaboration/RESEARCH/2026-12-14-chatterine-work-voca-research-grounding-slice1.md"
+  },
+  "R:xvo0016:security#5": {
+   "citation": "Beryl 2024 · Why Cash Is King · negotiation priorities and respondent explanations · — <https://www.lennysnewsletter.com/p/why-cash-is-king>",
+   "url": "https://www.lennysnewsletter.com/p/why-cash-is-king",
+   "decision": "rewrite",
+   "record": "docs/collaboration/RESEARCH/2026-12-14-chatterine-work-voca-research-grounding-slice1.md"
+  },
+  "R:xvo0016:upside#4": {
+   "citation": "MIT Career Advising 2021 · Evaluating Equity Offers · incentive and cash tradeoff · — <https://cdo.mit.edu/blog/2021/02/26/evaluating-equity-offers/>",
+   "url": "https://cdo.mit.edu/blog/2021/02/26/evaluating-equity-offers/",
+   "decision": "rewrite",
+   "record": "docs/collaboration/RESEARCH/2026-12-14-chatterine-work-voca-research-grounding-slice1.md"
+  },
+  "R:xvo0016:upside#5": {
+   "citation": "MIT Career Advising 2021 · Evaluating Equity Offers · incentive and cash tradeoff · — <https://cdo.mit.edu/blog/2021/02/26/evaluating-equity-offers/>",
+   "url": "https://cdo.mit.edu/blog/2021/02/26/evaluating-equity-offers/",
+   "decision": "rewrite",
+   "record": "docs/collaboration/RESEARCH/2026-12-14-chatterine-work-voca-research-grounding-slice1.md"
+  },
+  "R:xvo0017:public-recognition#4": {
+   "citation": "Bradler et al. 2014 · Employee Recognition and Performance · IZA abstract, nonrecipients · — <https://www.iza.org/en/publications/dp/8311/employee-recognition-and-performance-a-field-experiment>",
+   "url": "https://www.iza.org/en/publications/dp/8311/employee-recognition-and-performance-a-field-experiment",
+   "decision": "rewrite",
+   "record": "docs/collaboration/RESEARCH/2026-12-14-chatterine-work-voca-research-grounding-slice2.md"
+  },
+  "R:xvo0017:public-recognition#5": {
+   "citation": "Bradler et al. 2014 · Employee Recognition and Performance · IZA abstract, nonrecipients · — <https://www.iza.org/en/publications/dp/8311/employee-recognition-and-performance-a-field-experiment>",
+   "url": "https://www.iza.org/en/publications/dp/8311/employee-recognition-and-performance-a-field-experiment",
+   "decision": "rewrite",
+   "record": "docs/collaboration/RESEARCH/2026-12-14-chatterine-work-voca-research-grounding-slice2.md"
+  },
+  "R:xvo0017:quiet-contribution#4": {
+   "citation": "Gallup & Workhuman 2022 · Unleashing the Human Element at Work · personalized recognition, private vs public · — <https://www.gallup.com/file/analytics/392669/Gallup-Workhuman-Transforming-Workplaces-Through-Recognition-Report.pdf#page=20>",
+   "url": "https://www.gallup.com/file/analytics/392669/Gallup-Workhuman-Transforming-Workplaces-Through-Recognition-Report.pdf#page=20",
+   "decision": "rewrite",
+   "record": "docs/collaboration/RESEARCH/2026-12-14-chatterine-work-voca-research-grounding-slice2.md"
+  },
+  "R:xvo0017:quiet-contribution#5": {
+   "citation": "Gallup 2023 · Is Your Employee Recognition Really Authentic? · empty flattery · — <https://www.gallup.com/workplace/508208/employee-recognition-really-authentic.aspx>",
+   "url": "https://www.gallup.com/workplace/508208/employee-recognition-really-authentic.aspx",
+   "decision": "rewrite",
+   "record": "docs/collaboration/RESEARCH/2026-12-14-chatterine-work-voca-research-grounding-slice2.md"
+  },
+  "R:xvo0017:selective#4": {
+   "citation": "Gallup 2016 · Employee Recognition, Low Cost, High Impact · most memorable sources · — <https://www.gallup.com/workplace/236441/employee-resistance-change.aspx>",
+   "url": "https://www.gallup.com/workplace/236441/employee-resistance-change.aspx",
+   "decision": "rewrite",
+   "record": "docs/collaboration/RESEARCH/2026-12-14-chatterine-work-voca-research-grounding-slice2.md"
+  },
+  "R:xvo0017:selective#5": {
+   "citation": "Gallup 2016 · Employee Recognition, Low Cost, High Impact · most memorable sources · — <https://www.gallup.com/workplace/236441/employee-resistance-change.aspx>",
+   "url": "https://www.gallup.com/workplace/236441/employee-resistance-change.aspx",
+   "decision": "rewrite",
+   "record": "docs/collaboration/RESEARCH/2026-12-14-chatterine-work-voca-research-grounding-slice2.md"
+  },
+  "R:xvo0018:autonomy-creative-freedom#4": {
+   "citation": "Changing Minds n.d. · Schein’s Career Anchors · named anchor sections · — <https://www.changingminds.org/explanations/values/career_anchors.htm>",
+   "url": "https://www.changingminds.org/explanations/values/career_anchors.htm",
+   "decision": "rewrite",
+   "record": "docs/collaboration/RESEARCH/2026-12-14-chatterine-work-voca-research-grounding-slice2.md"
+  },
+  "R:xvo0018:autonomy-creative-freedom#5": {
+   "citation": "Changing Minds n.d. · Schein’s Career Anchors · named anchor sections · — <https://www.changingminds.org/explanations/values/career_anchors.htm>",
+   "url": "https://www.changingminds.org/explanations/values/career_anchors.htm",
+   "decision": "rewrite",
+   "record": "docs/collaboration/RESEARCH/2026-12-14-chatterine-work-voca-research-grounding-slice2.md"
+  },
+  "R:xvo0018:executive-managerial-authority#4": {
+   "citation": "Changing Minds n.d. · Schein’s Career Anchors · named anchor sections · — <https://www.changingminds.org/explanations/values/career_anchors.htm>",
+   "url": "https://www.changingminds.org/explanations/values/career_anchors.htm",
+   "decision": "rewrite",
+   "record": "docs/collaboration/RESEARCH/2026-12-14-chatterine-work-voca-research-grounding-slice2.md"
+  },
+  "R:xvo0018:executive-managerial-authority#5": {
+   "citation": "Hambly 2023 · Career Development Theory · p.94 Schein · — <https://creativecareercoaching.org/wp-content/uploads/2023/04/Career-Development-Theory-Handbook-2023-LH.pdf#page=94>",
+   "url": "https://creativecareercoaching.org/wp-content/uploads/2023/04/Career-Development-Theory-Handbook-2023-LH.pdf#page=94",
+   "decision": "rewrite",
+   "record": "docs/collaboration/RESEARCH/2026-12-14-chatterine-work-voca-research-grounding-slice2.md"
+  },
+  "R:xvo0018:pure-challenge#4": {
+   "citation": "Changing Minds n.d. · Schein’s Career Anchors · named anchor sections · — <https://www.changingminds.org/explanations/values/career_anchors.htm>",
+   "url": "https://www.changingminds.org/explanations/values/career_anchors.htm",
+   "decision": "rewrite",
+   "record": "docs/collaboration/RESEARCH/2026-12-14-chatterine-work-voca-research-grounding-slice2.md"
+  },
+  "R:xvo0018:pure-challenge#5": {
+   "citation": "Hambly 2023 · Career Development Theory · p.94 Schein · — <https://creativecareercoaching.org/wp-content/uploads/2023/04/Career-Development-Theory-Handbook-2023-LH.pdf#page=94>",
+   "url": "https://creativecareercoaching.org/wp-content/uploads/2023/04/Career-Development-Theory-Handbook-2023-LH.pdf#page=94",
+   "decision": "rewrite",
+   "record": "docs/collaboration/RESEARCH/2026-12-14-chatterine-work-voca-research-grounding-slice2.md"
+  },
+  "R:xvo0018:security-institutional-stability#4": {
+   "citation": "Changing Minds n.d. · Schein’s Career Anchors · named anchor sections · — <https://www.changingminds.org/explanations/values/career_anchors.htm>",
+   "url": "https://www.changingminds.org/explanations/values/career_anchors.htm",
+   "decision": "rewrite",
+   "record": "docs/collaboration/RESEARCH/2026-12-14-chatterine-work-voca-research-grounding-slice2.md"
+  },
+  "R:xvo0018:security-institutional-stability#5": {
+   "citation": "Hambly 2023 · Career Development Theory · p.94 Schein · — <https://creativecareercoaching.org/wp-content/uploads/2023/04/Career-Development-Theory-Handbook-2023-LH.pdf#page=94>",
+   "url": "https://creativecareercoaching.org/wp-content/uploads/2023/04/Career-Development-Theory-Handbook-2023-LH.pdf#page=94",
+   "decision": "rewrite",
+   "record": "docs/collaboration/RESEARCH/2026-12-14-chatterine-work-voca-research-grounding-slice2.md"
+  },
+  "R:xvo0018:service-dedication#4": {
+   "citation": "Hambly 2023 · Career Development Theory · p.94 Schein · — <https://creativecareercoaching.org/wp-content/uploads/2023/04/Career-Development-Theory-Handbook-2023-LH.pdf#page=94>",
+   "url": "https://creativecareercoaching.org/wp-content/uploads/2023/04/Career-Development-Theory-Handbook-2023-LH.pdf#page=94",
+   "decision": "rewrite",
+   "record": "docs/collaboration/RESEARCH/2026-12-14-chatterine-work-voca-research-grounding-slice2.md"
+  },
+  "R:xvo0018:service-dedication#5": {
+   "citation": "Changing Minds n.d. · Schein’s Career Anchors · named anchor sections · — <https://www.changingminds.org/explanations/values/career_anchors.htm>",
+   "url": "https://www.changingminds.org/explanations/values/career_anchors.htm",
+   "decision": "rewrite",
+   "record": "docs/collaboration/RESEARCH/2026-12-14-chatterine-work-voca-research-grounding-slice2.md"
+  },
+  "R:xvo0018:technical-craft-mastery#4": {
+   "citation": "Changing Minds n.d. · Schein’s Career Anchors · named anchor sections · — <https://www.changingminds.org/explanations/values/career_anchors.htm>",
+   "url": "https://www.changingminds.org/explanations/values/career_anchors.htm",
+   "decision": "rewrite",
+   "record": "docs/collaboration/RESEARCH/2026-12-14-chatterine-work-voca-research-grounding-slice2.md"
+  },
+  "R:xvo0018:technical-craft-mastery#5": {
+   "citation": "Changing Minds n.d. · Schein’s Career Anchors · named anchor sections · — <https://www.changingminds.org/explanations/values/career_anchors.htm>",
+   "url": "https://www.changingminds.org/explanations/values/career_anchors.htm",
+   "decision": "rewrite",
+   "record": "docs/collaboration/RESEARCH/2026-12-14-chatterine-work-voca-research-grounding-slice2.md"
+  },
+  "R:xvo0019:job-is-what-i-do#4": {
+   "citation": "Brooks 2021 · You Are Not Your Job · NPR Illinois interview, identity · — <https://www.nprillinois.org/2021-10-05/you-are-not-your-job-writer-arthur-brooks-on-why-careers-shouldnt-dictate-your-identity>",
+   "url": "https://www.nprillinois.org/2021-10-05/you-are-not-your-job-writer-arthur-brooks-on-why-careers-shouldnt-dictate-your-identity",
+   "decision": "rewrite",
+   "record": "docs/collaboration/RESEARCH/2026-12-14-chatterine-work-voca-research-grounding-slice2.md"
+  },
+  "R:xvo0019:job-is-what-i-do#5": {
+   "citation": "Wrzesniewski et al. 1997 · Jobs, Careers, and Callings · Table 1 A–C · — <https://bpb-us-w2.wpmucdn.com/web.sas.upenn.edu/dist/7/206/files/2016/09/jobscareerscallings156JRP1997pap-28y6cfl.pdf#page=4>",
+   "url": "https://bpb-us-w2.wpmucdn.com/web.sas.upenn.edu/dist/7/206/files/2016/09/jobscareerscallings156JRP1997pap-28y6cfl.pdf#page=4",
+   "decision": "rewrite",
+   "record": "docs/collaboration/RESEARCH/2026-12-14-chatterine-work-voca-research-grounding-slice2.md"
+  },
+  "R:xvo0019:job-is-who-i-am#4": {
+   "citation": "Wrzesniewski et al. 1997 · Jobs, Careers, and Callings · Table 1 A–C · — <https://bpb-us-w2.wpmucdn.com/web.sas.upenn.edu/dist/7/206/files/2016/09/jobscareerscallings156JRP1997pap-28y6cfl.pdf#page=4>",
+   "url": "https://bpb-us-w2.wpmucdn.com/web.sas.upenn.edu/dist/7/206/files/2016/09/jobscareerscallings156JRP1997pap-28y6cfl.pdf#page=4",
+   "decision": "rewrite",
+   "record": "docs/collaboration/RESEARCH/2026-12-14-chatterine-work-voca-research-grounding-slice2.md"
+  },
+  "R:xvo0019:job-is-who-i-am#5": {
+   "citation": "Wrzesniewski et al. 1997 · Jobs, Careers, and Callings · Table 1 A–C · — <https://bpb-us-w2.wpmucdn.com/web.sas.upenn.edu/dist/7/206/files/2016/09/jobscareerscallings156JRP1997pap-28y6cfl.pdf#page=4>",
+   "url": "https://bpb-us-w2.wpmucdn.com/web.sas.upenn.edu/dist/7/206/files/2016/09/jobscareerscallings156JRP1997pap-28y6cfl.pdf#page=4",
+   "decision": "rewrite",
+   "record": "docs/collaboration/RESEARCH/2026-12-14-chatterine-work-voca-research-grounding-slice2.md"
+  },
+  "R:xvo0019:part-of-me#1": {
+   "citation": "Pew 2023 · How Americans View Their Jobs, topline · identity question · — <https://www.pewresearch.org/wp-content/uploads/sites/20/2023/03/ST_2023.03.30_Culture-of-Work_Report.pdf#page=32>",
+   "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2023/03/ST_2023.03.30_Culture-of-Work_Report.pdf#page=32",
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-14-chatterine-work-voca-research-grounding-slice2.md"
+  },
+  "R:xvo0019:part-of-me#4": {
+   "citation": "Brooks 2021 · You Are Not Your Job · NPR Illinois interview, identity · — <https://www.nprillinois.org/2021-10-05/you-are-not-your-job-writer-arthur-brooks-on-why-careers-shouldnt-dictate-your-identity>",
+   "url": "https://www.nprillinois.org/2021-10-05/you-are-not-your-job-writer-arthur-brooks-on-why-careers-shouldnt-dictate-your-identity",
+   "decision": "rewrite",
+   "record": "docs/collaboration/RESEARCH/2026-12-14-chatterine-work-voca-research-grounding-slice2.md"
+  },
+  "R:xvo0020:firm#4": {
+   "citation": "Wendsche & Lohmann-Haislah 2017 · A Meta-Analysis on Antecedents and Outcomes of Detachment from Work · abstract · — <https://pubmed.ncbi.nlm.nih.gov/28133454/>",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/28133454/",
+   "decision": "rewrite",
+   "record": "docs/collaboration/RESEARCH/2026-12-14-chatterine-work-voca-research-grounding-slice2.md"
+  },
+  "R:xvo0020:firm#5": {
+   "citation": "Monster 2024 · Why the Right to Disconnect Matters · after-hours poll · — <https://www.monster.com/career-advice/research/right-to-disconnect-poll>",
+   "url": "https://www.monster.com/career-advice/research/right-to-disconnect-poll",
+   "decision": "rewrite",
+   "record": "docs/collaboration/RESEARCH/2026-12-14-chatterine-work-voca-research-grounding-slice2.md"
+  },
+  "R:xvo0020:flexible#4": {
+   "citation": "Kreiner et al. 2009 · Balancing Borders and Bridges · abstract, four tactics · — <https://journals.aom.org/doi/10.5465/AMJ.2009.43669916>",
+   "url": "https://journals.aom.org/doi/10.5465/AMJ.2009.43669916",
+   "decision": "rewrite",
+   "record": "docs/collaboration/RESEARCH/2026-12-14-chatterine-work-voca-research-grounding-slice2.md"
+  },
+  "R:xvo0020:flexible#5": {
+   "citation": "Kreiner et al. 2009 · Balancing Borders and Bridges · abstract, four tactics · — <https://journals.aom.org/doi/10.5465/AMJ.2009.43669916>",
+   "url": "https://journals.aom.org/doi/10.5465/AMJ.2009.43669916",
+   "decision": "rewrite",
+   "record": "docs/collaboration/RESEARCH/2026-12-14-chatterine-work-voca-research-grounding-slice2.md"
+  },
+  "R:xvo0020:permeable#4": {
+   "citation": "Greenhaus & Powell 2006 · When Work and Family Are Allies · instrumental and affective paths · — <https://journals.aom.org/doi/full/10.5465/amr.2006.19379625>",
+   "url": "https://journals.aom.org/doi/full/10.5465/amr.2006.19379625",
+   "decision": "rewrite",
+   "record": "docs/collaboration/RESEARCH/2026-12-14-chatterine-work-voca-research-grounding-slice2.md"
+  },
+  "R:xvo0020:permeable#5": {
+   "citation": "Greenhaus & Powell 2006 · When Work and Family Are Allies · instrumental and affective paths · — <https://journals.aom.org/doi/full/10.5465/amr.2006.19379625>",
+   "url": "https://journals.aom.org/doi/full/10.5465/amr.2006.19379625",
+   "decision": "rewrite",
+   "record": "docs/collaboration/RESEARCH/2026-12-14-chatterine-work-voca-research-grounding-slice2.md"
+  },
+  "R:xvo0021:phased-encore#4": {
+   "citation": "Principal 2024 · Retirement Expectations Evolve · gradual hours and note 3 · — <https://www.principal.com/retirement-expectations-evolve-workforce-ages-according-principal-survey>",
+   "url": "https://www.principal.com/retirement-expectations-evolve-workforce-ages-according-principal-survey",
+   "decision": "rewrite",
+   "record": "docs/collaboration/RESEARCH/2026-12-14-chatterine-work-voca-research-grounding-slice2.md"
+  },
+  "R:xvo0021:phased-encore#5": {
+   "citation": "GAO 2017 · Older Workers, Phased Retirement Programs · highlights, employer interviews · — <https://www.gao.gov/products/gao-17-536>",
+   "url": "https://www.gao.gov/products/gao-17-536",
+   "decision": "rewrite",
+   "record": "docs/collaboration/RESEARCH/2026-12-14-chatterine-work-voca-research-grounding-slice2.md"
+  },
+  "R:xvo0021:retire#4": {
+   "citation": "Wrzesniewski et al. 1997 · Jobs, Careers, and Callings · Table 1 A–C · — <https://bpb-us-w2.wpmucdn.com/web.sas.upenn.edu/dist/7/206/files/2016/09/jobscareerscallings156JRP1997pap-28y6cfl.pdf#page=4>",
+   "url": "https://bpb-us-w2.wpmucdn.com/web.sas.upenn.edu/dist/7/206/files/2016/09/jobscareerscallings156JRP1997pap-28y6cfl.pdf#page=4",
+   "decision": "rewrite",
+   "record": "docs/collaboration/RESEARCH/2026-12-14-chatterine-work-voca-research-grounding-slice2.md"
+  },
+  "R:xvo0021:retire#5": {
+   "citation": "Federal Reserve 2026 · Economic Well-Being of U.S. Households in 2025 · retirement reasons · — <https://www.federalreserve.gov/publications/files/2025-report-economic-well-being-us-households-202605.pdf?mf_ct_campaign=msn-feed#page=24>",
+   "url": "https://www.federalreserve.gov/publications/files/2025-report-economic-well-being-us-households-202605.pdf?mf_ct_campaign=msn-feed#page=24",
+   "decision": "rewrite",
+   "record": "docs/collaboration/RESEARCH/2026-12-14-chatterine-work-voca-research-grounding-slice2.md"
+  },
+  "R:xvo0021:work-for-life#4": {
+   "citation": "Wrzesniewski et al. 1997 · Jobs, Careers, and Callings · Table 1 A–C · — <https://bpb-us-w2.wpmucdn.com/web.sas.upenn.edu/dist/7/206/files/2016/09/jobscareerscallings156JRP1997pap-28y6cfl.pdf#page=4>",
+   "url": "https://bpb-us-w2.wpmucdn.com/web.sas.upenn.edu/dist/7/206/files/2016/09/jobscareerscallings156JRP1997pap-28y6cfl.pdf#page=4",
+   "decision": "rewrite",
+   "record": "docs/collaboration/RESEARCH/2026-12-14-chatterine-work-voca-research-grounding-slice2.md"
+  },
+  "R:xvo0021:work-for-life#5": {
+   "citation": "Pew 2024 · How Americans View Their Jobs · older workers’ motivations · — <https://www.pewresearch.org/wp-content/uploads/sites/20/2024/12/PST_2024.12.10_americans-jobs_report.pdf#page=21>",
+   "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2024/12/PST_2024.12.10_americans-jobs_report.pdf#page=21",
+   "decision": "rewrite",
+   "record": "docs/collaboration/RESEARCH/2026-12-14-chatterine-work-voca-research-grounding-slice2.md"
+  },
+  "R:xvo0022:follow-intrinsic-curiosity#4": {
+   "citation": "Houlfort et al. 2014 · On Passion and Heavy Work Investment · findings · — <https://selfdeterminationtheory.org/wp-content/uploads/2019/08/2013_HoulfortPhilippeVallerandETAL_JoMP.pdf#page=2>",
+   "url": "https://selfdeterminationtheory.org/wp-content/uploads/2019/08/2013_HoulfortPhilippeVallerandETAL_JoMP.pdf#page=2",
+   "decision": "rewrite",
+   "record": "docs/collaboration/RESEARCH/2026-12-14-chatterine-work-voca-research-grounding-slice1.md"
+  },
+  "R:xvo0022:follow-intrinsic-curiosity#5": {
+   "citation": "Houlfort et al. 2014 · On Passion and Heavy Work Investment · findings · — <https://selfdeterminationtheory.org/wp-content/uploads/2019/08/2013_HoulfortPhilippeVallerandETAL_JoMP.pdf#page=2>",
+   "url": "https://selfdeterminationtheory.org/wp-content/uploads/2019/08/2013_HoulfortPhilippeVallerandETAL_JoMP.pdf#page=2",
+   "decision": "rewrite",
+   "record": "docs/collaboration/RESEARCH/2026-12-14-chatterine-work-voca-research-grounding-slice1.md"
+  },
+  "R:xvo0022:solve-scarce-market-needs#4": {
+   "citation": "Newport 2013 · Beyond Passion · career capital and exchange · — <https://calnewport.com/beyond-passion-the-science-of-loving-what-you-do/>",
+   "url": "https://calnewport.com/beyond-passion-the-science-of-loving-what-you-do/",
+   "decision": "rewrite",
+   "record": "docs/collaboration/RESEARCH/2026-12-14-chatterine-work-voca-research-grounding-slice1.md"
+  },
+  "R:xvo0022:solve-scarce-market-needs#5": {
+   "citation": "Koll, Li & Tavares 2026 · New Skills, Higher Pay? · abstract · — <https://www.david-koll.com/files/LC_Wages_Feb2026.pdf#page=1>",
+   "url": "https://www.david-koll.com/files/LC_Wages_Feb2026.pdf#page=1",
+   "decision": "rewrite",
+   "record": "docs/collaboration/RESEARCH/2026-12-14-chatterine-work-voca-research-grounding-slice1.md"
+  },
+  "R:xvo0023:high-savings-minimalism#4": {
+   "citation": "Mr Money Mustache 2012 · The Shockingly Simple Math Behind Early Retirement · spending cuts · — <https://mrmoneymustache.com/2012/01/13/the-shockingly-simple-math-behind-early-retirement/>",
+   "url": "https://mrmoneymustache.com/2012/01/13/the-shockingly-simple-math-behind-early-retirement/",
+   "decision": "rewrite",
+   "record": "docs/collaboration/RESEARCH/2026-12-14-chatterine-work-voca-research-grounding-slice2.md"
+  },
+  "R:xvo0023:high-savings-minimalism#5": {
+   "citation": "Mr Money Mustache 2012 · The Shockingly Simple Math Behind Early Retirement · spending cuts · — <https://mrmoneymustache.com/2012/01/13/the-shockingly-simple-math-behind-early-retirement/>",
+   "url": "https://mrmoneymustache.com/2012/01/13/the-shockingly-simple-math-behind-early-retirement/",
+   "decision": "rewrite",
+   "record": "docs/collaboration/RESEARCH/2026-12-14-chatterine-work-voca-research-grounding-slice2.md"
+  },
+  "R:xvo0023:present-tense-generosity#4": {
+   "citation": "Dunn, Aknin & Norton 2008 · Spending Money on Others Promotes Happiness · randomized spending condition · — <https://pubmed.ncbi.nlm.nih.gov/18356530/>",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/18356530/",
+   "decision": "rewrite",
+   "record": "docs/collaboration/RESEARCH/2026-12-14-chatterine-work-voca-research-grounding-slice2.md"
+  },
+  "R:xvo0023:present-tense-generosity#5": {
+   "citation": "APA 2026 · Volunteering and other kind acts help the helper, too · connectedness · — <https://www.apa.org/monitor/2026/07-08/volunteering-kind-acts.html>",
+   "url": "https://www.apa.org/monitor/2026/07-08/volunteering-kind-acts.html",
+   "decision": "rewrite",
+   "record": "docs/collaboration/RESEARCH/2026-12-14-chatterine-work-voca-research-grounding-slice2.md"
+  },
+  "R:xvo0024:collective-union-solidarity#4": {
+   "citation": "ILO n.d. · Q&As on Business, Wages and Benefits · collective bargaining · — <https://www.ilo.org/resource/qas-business-wages-and-benefits-0>",
+   "url": "https://www.ilo.org/resource/qas-business-wages-and-benefits-0",
+   "decision": "rewrite",
+   "record": "docs/collaboration/RESEARCH/2026-12-14-chatterine-work-voca-research-grounding-slice1.md"
+  },
+  "R:xvo0024:collective-union-solidarity#5": {
+   "citation": "ILO n.d. · Q&As on Business, Wages and Benefits · collective bargaining · — <https://www.ilo.org/resource/qas-business-wages-and-benefits-0>",
+   "url": "https://www.ilo.org/resource/qas-business-wages-and-benefits-0",
+   "decision": "rewrite",
+   "record": "docs/collaboration/RESEARCH/2026-12-14-chatterine-work-voca-research-grounding-slice1.md"
+  },
+  "R:xvo0024:individual-merit-negotiation#4": {
+   "citation": "Pew Research Center 2023 · When Negotiating Starting Salaries · outcomes for askers · — <https://www.pewresearch.org/short-reads/2023/04/05/when-negotiating-starting-salaries-most-us-women-and-men-dont-ask-for-higher-pay/?trk=article-ssr-frontend-pulse_little-text-block>",
+   "url": "https://www.pewresearch.org/short-reads/2023/04/05/when-negotiating-starting-salaries-most-us-women-and-men-dont-ask-for-higher-pay/?trk=article-ssr-frontend-pulse_little-text-block",
+   "decision": "rewrite",
+   "record": "docs/collaboration/RESEARCH/2026-12-14-chatterine-work-voca-research-grounding-slice1.md"
+  },
+  "R:xvo0024:individual-merit-negotiation#5": {
+   "citation": "Pew Research Center 2023 · When Negotiating Starting Salaries · outcomes for askers · — <https://www.pewresearch.org/short-reads/2023/04/05/when-negotiating-starting-salaries-most-us-women-and-men-dont-ask-for-higher-pay/?trk=article-ssr-frontend-pulse_little-text-block>",
+   "url": "https://www.pewresearch.org/short-reads/2023/04/05/when-negotiating-starting-salaries-most-us-women-and-men-dont-ask-for-higher-pay/?trk=article-ssr-frontend-pulse_little-text-block",
+   "decision": "rewrite",
+   "record": "docs/collaboration/RESEARCH/2026-12-14-chatterine-work-voca-research-grounding-slice1.md"
+  },
+  "R:xvo0025:narrow-range#2": {
+   "citation": "Breza, Kaur & Shamdasani 2018 · The Morale Effects of Pay Inequality · abstract, observable productivity · — <https://assets.publishing.service.gov.uk/media/587dd6f0ed915d0aeb000157/Breza_The_Morale_Effects_of_Pay_Inequality__1_.pdf#page=1>",
+   "url": "https://assets.publishing.service.gov.uk/media/587dd6f0ed915d0aeb000157/Breza_The_Morale_Effects_of_Pay_Inequality__1_.pdf#page=1",
+   "decision": "rewrite",
+   "record": "docs/collaboration/RESEARCH/2026-12-14-chatterine-work-voca-research-grounding-slice2.md"
+  },
+  "R:xvo0025:narrow-range#3": {
+   "citation": "Breza, Kaur & Shamdasani 2018 · The Morale Effects of Pay Inequality · abstract, observable productivity · — <https://assets.publishing.service.gov.uk/media/587dd6f0ed915d0aeb000157/Breza_The_Morale_Effects_of_Pay_Inequality__1_.pdf#page=1>",
+   "url": "https://assets.publishing.service.gov.uk/media/587dd6f0ed915d0aeb000157/Breza_The_Morale_Effects_of_Pay_Inequality__1_.pdf#page=1",
+   "decision": "rewrite",
+   "record": "docs/collaboration/RESEARCH/2026-12-14-chatterine-work-voca-research-grounding-slice2.md"
+  },
+  "R:xvo0025:wide-range#2": {
+   "citation": "Lazear 1996 · Performance Pay and Productivity · Safelite sorting and incentives · — <https://www.nber.org/papers/w5672>",
+   "url": "https://www.nber.org/papers/w5672",
+   "decision": "rewrite",
+   "record": "docs/collaboration/RESEARCH/2026-12-14-chatterine-work-voca-research-grounding-slice2.md"
+  },
+  "R:xvo0025:wide-range#3": {
+   "citation": "Lazear 1996 · Performance Pay and Productivity · Safelite sorting and incentives · — <https://www.nber.org/papers/w5672>",
+   "url": "https://www.nber.org/papers/w5672",
+   "decision": "rewrite",
+   "record": "docs/collaboration/RESEARCH/2026-12-14-chatterine-work-voca-research-grounding-slice2.md"
+  },
+  "R:xvo0026:formal-degrees-licenses#4": {
+   "citation": "NCEES n.d. · Licensure · public protection · — <https://ncees.org/licensure/>",
+   "url": "https://ncees.org/licensure/",
+   "decision": "rewrite",
+   "record": "docs/collaboration/RESEARCH/2026-12-14-chatterine-work-voca-research-grounding-slice1.md"
+  },
+  "R:xvo0026:formal-degrees-licenses#5": {
+   "citation": "NCEES n.d. · Licensure · public protection · — <https://ncees.org/licensure/>",
+   "url": "https://ncees.org/licensure/",
+   "decision": "rewrite",
+   "record": "docs/collaboration/RESEARCH/2026-12-14-chatterine-work-voca-research-grounding-slice1.md"
+  },
+  "R:xvo0026:portfolios-practical-tests#4": {
+   "citation": "US OPM n.d. · Work Samples and Simulations · validity and applicant reactions · — <https://www.opm.gov/policy-data-oversight/assessment-and-selection/other-assessment-methods/work-samples-and-simulations/>",
+   "url": "https://www.opm.gov/policy-data-oversight/assessment-and-selection/other-assessment-methods/work-samples-and-simulations/",
+   "decision": "rewrite",
+   "record": "docs/collaboration/RESEARCH/2026-12-14-chatterine-work-voca-research-grounding-slice1.md"
+  },
+  "R:xvo0026:portfolios-practical-tests#5": {
+   "citation": "Fuller et al. 2024 · Skills-Based Hiring · sample and effect p.4 · — <https://www.hbs.edu/ris/Publication%20Files/Skills-Based%20Hiring_80b90afa-f6b5-4de9-b7f8-5d8232ce20e2.pdf#page=4>",
+   "url": "https://www.hbs.edu/ris/Publication%20Files/Skills-Based%20Hiring_80b90afa-f6b5-4de9-b7f8-5d8232ce20e2.pdf#page=4",
+   "decision": "rewrite",
+   "record": "docs/collaboration/RESEARCH/2026-12-14-chatterine-work-voca-research-grounding-slice1.md"
+  },
+  "R:xvo0026:portfolios-practical-tests#6": {
+   "citation": "US OPM n.d. · Work Samples and Simulations · validity and applicant reactions · — <https://www.opm.gov/policy-data-oversight/assessment-and-selection/other-assessment-methods/work-samples-and-simulations/>",
+   "url": "https://www.opm.gov/policy-data-oversight/assessment-and-selection/other-assessment-methods/work-samples-and-simulations/",
+   "decision": "rewrite",
+   "record": "docs/collaboration/RESEARCH/2026-12-14-chatterine-work-voca-research-grounding-slice1.md"
+  },
+  "R:xvo0027:abstract-knowledge-work#4": {
+   "citation": "GitHub 2023 · Survey Reveals AI’s Impact on the Developer Experience · positive effects on the workday · — <https://github.blog/news-insights/research/survey-reveals-ais-impact-on-the-developer-experience/?trk=article-ssr-frontend-pulse_little-text-block>",
+   "url": "https://github.blog/news-insights/research/survey-reveals-ais-impact-on-the-developer-experience/?trk=article-ssr-frontend-pulse_little-text-block",
+   "decision": "rewrite",
+   "record": "docs/collaboration/RESEARCH/2026-12-14-chatterine-work-voca-research-grounding-slice1.md"
+  },
+  "R:xvo0027:abstract-knowledge-work#5": {
+   "citation": "GitHub 2023 · Survey Reveals AI’s Impact on the Developer Experience · positive effects on the workday · — <https://github.blog/news-insights/research/survey-reveals-ais-impact-on-the-developer-experience/?trk=article-ssr-frontend-pulse_little-text-block>",
+   "url": "https://github.blog/news-insights/research/survey-reveals-ais-impact-on-the-developer-experience/?trk=article-ssr-frontend-pulse_little-text-block",
+   "decision": "rewrite",
+   "record": "docs/collaboration/RESEARCH/2026-12-14-chatterine-work-voca-research-grounding-slice1.md"
+  },
+  "R:xvo0027:physical-trades-craft#4": {
+   "citation": "Publishers Weekly 2009 · Shop Class as Soulcraft review · manual competence · — <https://www.publishersweekly.com/9781594202230>",
+   "url": "https://www.publishersweekly.com/9781594202230",
+   "decision": "rewrite",
+   "record": "docs/collaboration/RESEARCH/2026-12-14-chatterine-work-voca-research-grounding-slice1.md"
+  },
+  "R:xvo0027:physical-trades-craft#5": {
+   "citation": "Sennett 2008 · The Craftsman · p.20 · — <https://archive.designinquiry.net/wp-content/uploads/2014/01/Richard-Sennett-The-Craftsman-Chapter-1.pdf#page=4>",
+   "url": "https://archive.designinquiry.net/wp-content/uploads/2014/01/Richard-Sennett-The-Craftsman-Chapter-1.pdf#page=4",
+   "decision": "rewrite",
+   "record": "docs/collaboration/RESEARCH/2026-12-14-chatterine-work-voca-research-grounding-slice1.md"
+  },
+  "R:xvo0028:centaur-augmentation#4": {
+   "citation": "Brynjolfsson, Li & Raymond 2023 · Generative AI at Work · NBER 31161 abstract · — <https://www.nber.org/papers/w31161>",
+   "url": "https://www.nber.org/papers/w31161",
+   "decision": "rewrite",
+   "record": "docs/collaboration/RESEARCH/2026-12-14-chatterine-work-voca-research-grounding-slice1.md"
+  },
+  "R:xvo0028:centaur-augmentation#5": {
+   "citation": "Brynjolfsson, Li & Raymond 2023 · Generative AI at Work · NBER 31161 abstract · — <https://www.nber.org/papers/w31161>",
+   "url": "https://www.nber.org/papers/w31161",
+   "decision": "rewrite",
+   "record": "docs/collaboration/RESEARCH/2026-12-14-chatterine-work-voca-research-grounding-slice1.md"
+  },
+  "R:xvo0028:full-workflow-automation#4": {
+   "citation": "Amazon Web Services n.d. · What Is Automation? · benefits · — <https://aws.amazon.com/what-is/automation/>",
+   "url": "https://aws.amazon.com/what-is/automation/",
+   "decision": "rewrite",
+   "record": "docs/collaboration/RESEARCH/2026-12-14-chatterine-work-voca-research-grounding-slice1.md"
+  },
+  "R:xvo0028:full-workflow-automation#5": {
+   "citation": "Amazon Web Services n.d. · What Is Automation? · benefits · — <https://aws.amazon.com/what-is/automation/>",
+   "url": "https://aws.amazon.com/what-is/automation/",
+   "decision": "rewrite",
+   "record": "docs/collaboration/RESEARCH/2026-12-14-chatterine-work-voca-research-grounding-slice1.md"
+  },
+  "R:xvo0028:human-craft-protection#4": {
+   "citation": "Writers Guild of America 2023 agreement · Artificial Intelligence · credit and employer requirements · — <https://www.wga.org/contracts/know-your-rights/artificial-intelligence>",
+   "url": "https://www.wga.org/contracts/know-your-rights/artificial-intelligence",
+   "decision": "rewrite",
+   "record": "docs/collaboration/RESEARCH/2026-12-14-chatterine-work-voca-research-grounding-slice1.md"
+  },
+  "R:xvo0028:human-craft-protection#5": {
+   "citation": "Writers Guild of America 2023 agreement · Artificial Intelligence · credit and employer requirements · — <https://www.wga.org/contracts/know-your-rights/artificial-intelligence>",
+   "url": "https://www.wga.org/contracts/know-your-rights/artificial-intelligence",
+   "decision": "rewrite",
+   "record": "docs/collaboration/RESEARCH/2026-12-14-chatterine-work-voca-research-grounding-slice1.md"
+  },
+  "R:xvo0029:responsibility#4": {
+   "citation": "AAUP n.d. · Tenure · purpose and academic freedom · — <https://www.aaup.org/tenure>",
+   "url": "https://www.aaup.org/tenure",
+   "decision": "rewrite",
+   "record": "docs/collaboration/RESEARCH/2026-12-14-chatterine-work-voca-research-grounding-slice2.md"
+  },
+  "R:xvo0029:responsibility#5": {
+   "citation": "AAUP n.d. · Tenure · purpose and academic freedom · — <https://www.aaup.org/tenure>",
+   "url": "https://www.aaup.org/tenure",
+   "decision": "rewrite",
+   "record": "docs/collaboration/RESEARCH/2026-12-14-chatterine-work-voca-research-grounding-slice2.md"
+  },
+  "R:xvo0029:security#4": {
+   "citation": "Gagliardi et al. 2023 · Workers’ tenure and firm productivity · learning by doing · — <https://onlinelibrary.wiley.com/doi/full/10.1111/irel.12309>",
+   "url": "https://onlinelibrary.wiley.com/doi/full/10.1111/irel.12309",
+   "decision": "rewrite",
+   "record": "docs/collaboration/RESEARCH/2026-12-14-chatterine-work-voca-research-grounding-slice2.md"
+  },
+  "R:xvo0029:security#5": {
+   "citation": "Changing Minds n.d. · Schein’s Career Anchors · named anchor sections · — <https://www.changingminds.org/explanations/values/career_anchors.htm>",
+   "url": "https://www.changingminds.org/explanations/values/career_anchors.htm",
+   "decision": "rewrite",
+   "record": "docs/collaboration/RESEARCH/2026-12-14-chatterine-work-voca-research-grounding-slice2.md"
+  },
+  "R:xvo0029:trap#4": {
+   "citation": "Wrzesniewski et al. 1997 · Jobs, Careers, and Callings · Table 1 A–C · — <https://bpb-us-w2.wpmucdn.com/web.sas.upenn.edu/dist/7/206/files/2016/09/jobscareerscallings156JRP1997pap-28y6cfl.pdf#page=4>",
+   "url": "https://bpb-us-w2.wpmucdn.com/web.sas.upenn.edu/dist/7/206/files/2016/09/jobscareerscallings156JRP1997pap-28y6cfl.pdf#page=4",
+   "decision": "rewrite",
+   "record": "docs/collaboration/RESEARCH/2026-12-14-chatterine-work-voca-research-grounding-slice2.md"
+  },
+  "R:xvo0029:trap#5": {
+   "citation": "Pew 2022 · Majority of U.S. Workers Changing Jobs Are Seeing Real Wage Gains · p.6 · — <https://www.pewresearch.org/wp-content/uploads/sites/20/2022/07/PST_2022.07.28_labor-market_REPORT.pdf#page=6>",
+   "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2022/07/PST_2022.07.28_labor-market_REPORT.pdf#page=6",
+   "decision": "rewrite",
+   "record": "docs/collaboration/RESEARCH/2026-12-14-chatterine-work-voca-research-grounding-slice2.md"
+  },
+  "R:xvo0030:bounded#4": {
+   "citation": "Lord et al. 2025 · Activist Burnout Among Climate Justice Activists in Austria · boundary accounts · — <https://pmc.ncbi.nlm.nih.gov/articles/PMC12385306/>",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12385306/",
+   "decision": "rewrite",
+   "record": "docs/collaboration/RESEARCH/2026-12-14-chatterine-work-voca-research-grounding-slice1.md"
+  },
+  "R:xvo0030:bounded#5": {
+   "citation": "Lord et al. 2025 · Activist Burnout Among Climate Justice Activists in Austria · boundary accounts · — <https://pmc.ncbi.nlm.nih.gov/articles/PMC12385306/>",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12385306/",
+   "decision": "rewrite",
+   "record": "docs/collaboration/RESEARCH/2026-12-14-chatterine-work-voca-research-grounding-slice1.md"
+  },
+  "R:xvo0030:required#4": {
+   "citation": "Bunderson & Thompson 2009 · The Call of the Wild · abstract · — <https://profiles.wustl.edu/en/publications/the-call-of-the-wild-zookeepers-callings-and-the-double-edged-swo/>",
+   "url": "https://profiles.wustl.edu/en/publications/the-call-of-the-wild-zookeepers-callings-and-the-double-edged-swo/",
+   "decision": "rewrite",
+   "record": "docs/collaboration/RESEARCH/2026-12-14-chatterine-work-voca-research-grounding-slice1.md"
+  },
+  "R:xvo0030:required#5": {
+   "citation": "Bunderson & Thompson 2009 · The Call of the Wild · abstract · — <https://profiles.wustl.edu/en/publications/the-call-of-the-wild-zookeepers-callings-and-the-double-edged-swo/>",
+   "url": "https://profiles.wustl.edu/en/publications/the-call-of-the-wild-zookeepers-callings-and-the-double-edged-swo/",
+   "decision": "rewrite",
+   "record": "docs/collaboration/RESEARCH/2026-12-14-chatterine-work-voca-research-grounding-slice1.md"
+  },
+  "R:xvo0030:wasteful#4": {
+   "citation": "Kim et al. 2020 · Understanding Contemporary Forms of Exploitation · abstract · — <https://scholars.duke.edu/publication/1383997>",
+   "url": "https://scholars.duke.edu/publication/1383997",
+   "decision": "rewrite",
+   "record": "docs/collaboration/RESEARCH/2026-12-14-chatterine-work-voca-research-grounding-slice1.md"
+  },
+  "R:xvo0030:wasteful#5": {
+   "citation": "Kim et al. 2020 · Understanding Contemporary Forms of Exploitation · abstract · — <https://scholars.duke.edu/publication/1383997>",
+   "url": "https://scholars.duke.edu/publication/1383997",
+   "decision": "rewrite",
+   "record": "docs/collaboration/RESEARCH/2026-12-14-chatterine-work-voca-research-grounding-slice1.md"
+  },
+  "R:xvo0030:wasteful#6": {
+   "citation": "WHO/ILO 2021 · Long Working Hours Increasing Deaths · risk comparison and 2016 estimates · — <https://www.who.int/news/item/17-05-2021-long-working-hours-increasing-deaths-from-heart-disease-and-stroke-who-ilo>",
+   "url": "https://www.who.int/news/item/17-05-2021-long-working-hours-increasing-deaths-from-heart-disease-and-stroke-who-ilo",
+   "decision": "rewrite",
+   "record": "docs/collaboration/RESEARCH/2026-12-14-chatterine-work-voca-research-grounding-slice1.md"
+  },
+  "R:xvo0031:duty#1": {
+   "citation": "Lim et al. 2025 · Peer Mentoring as a Community of Practice in Medical Education · Domain · — <https://pmc.ncbi.nlm.nih.gov/articles/PMC12588802/>",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12588802/",
+   "decision": "rewrite",
+   "record": "docs/collaboration/RESEARCH/2026-12-14-chatterine-work-voca-research-grounding-slice1.md"
+  },
+  "R:xvo0032:distraction#4": {
+   "citation": "Smaldino & McElreath 2016 · The Natural Selection of Bad Science · model results · — <https://www.kevindorst.com/uploads/8/8/1/7/88177244/smaldino_mcelreath_-_the_natural_selection_of_bad_science_-_2016.pdf#page=1>",
+   "url": "https://www.kevindorst.com/uploads/8/8/1/7/88177244/smaldino_mcelreath_-_the_natural_selection_of_bad_science_-_2016.pdf#page=1",
+   "decision": "rewrite",
+   "record": "docs/collaboration/RESEARCH/2026-12-14-chatterine-work-voca-research-grounding-slice2.md"
+  },
+  "R:xvo0032:distraction#5": {
+   "citation": "Smaldino & McElreath 2016 · The Natural Selection of Bad Science · model results · — <https://www.kevindorst.com/uploads/8/8/1/7/88177244/smaldino_mcelreath_-_the_natural_selection_of_bad_science_-_2016.pdf#page=1>",
+   "url": "https://www.kevindorst.com/uploads/8/8/1/7/88177244/smaldino_mcelreath_-_the_natural_selection_of_bad_science_-_2016.pdf#page=1",
+   "decision": "rewrite",
+   "record": "docs/collaboration/RESEARCH/2026-12-14-chatterine-work-voca-research-grounding-slice2.md"
+  },
+  "R:xvo0032:irrelevant#5": {
+   "citation": "DORA 2012 · San Francisco Declaration on Research Assessment · general recommendation and research outputs · — <https://sfdora.org/read/?trk=public_profile__reactions-text>",
+   "url": "https://sfdora.org/read/?trk=public_profile__reactions-text",
+   "decision": "rewrite",
+   "record": "docs/collaboration/RESEARCH/2026-12-14-chatterine-work-voca-research-grounding-slice2.md"
+  },
+  "R:xvo0032:irrelevant#6": {
+   "citation": "DORA 2012 · San Francisco Declaration on Research Assessment · general recommendation and research outputs · — <https://sfdora.org/read/?trk=public_profile__reactions-text>",
+   "url": "https://sfdora.org/read/?trk=public_profile__reactions-text",
+   "decision": "rewrite",
+   "record": "docs/collaboration/RESEARCH/2026-12-14-chatterine-work-voca-research-grounding-slice2.md"
+  },
+  "R:xvo0032:irrelevant#7": {
+   "citation": "Venville et al. 2013 · Scientists Reflect on Why They Chose to Study Science · abstract and forced choices · — <https://espace.curtin.edu.au/bitstream/handle/20.500.11937/36018/199073_199073.pdf?sequence=2#page=2>",
+   "url": "https://espace.curtin.edu.au/bitstream/handle/20.500.11937/36018/199073_199073.pdf?sequence=2#page=2",
+   "decision": "rewrite",
+   "record": "docs/collaboration/RESEARCH/2026-12-14-chatterine-work-voca-research-grounding-slice2.md"
+  },
+  "R:xvo0032:matters#4": {
+   "citation": "Inside Higher Ed 2022 · Journal Prestige Is Still Important in How Scholars Judge One Another · THE poll, opening · — <https://www.insidehighered.com/news/2022/08/04/journal-prestige-still-important-how-scholars-judge-one-another>",
+   "url": "https://www.insidehighered.com/news/2022/08/04/journal-prestige-still-important-how-scholars-judge-one-another",
+   "decision": "rewrite",
+   "record": "docs/collaboration/RESEARCH/2026-12-14-chatterine-work-voca-research-grounding-slice2.md"
+  },
+  "R:xvo0032:matters#5": {
+   "citation": "DORA 2012 · San Francisco Declaration on Research Assessment · general recommendation and research outputs · — <https://sfdora.org/read/?trk=public_profile__reactions-text>",
+   "url": "https://sfdora.org/read/?trk=public_profile__reactions-text",
+   "decision": "rewrite",
+   "record": "docs/collaboration/RESEARCH/2026-12-14-chatterine-work-voca-research-grounding-slice2.md"
+  },
+  "R:xvo0033:allies#4": {
+   "citation": "Chai & Halevy 2026 · Cooperative Environments Bolster Feelings of Autonomy · abstract · — <https://pubmed.ncbi.nlm.nih.gov/41706885/>",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/41706885/",
+   "decision": "rewrite",
+   "record": "docs/collaboration/RESEARCH/2026-12-14-chatterine-work-voca-research-grounding-slice1.md"
+  },
+  "R:xvo0033:allies#5": {
+   "citation": "Chai & Halevy 2026 · Cooperative Environments Bolster Feelings of Autonomy · abstract · — <https://pubmed.ncbi.nlm.nih.gov/41706885/>",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/41706885/",
+   "decision": "rewrite",
+   "record": "docs/collaboration/RESEARCH/2026-12-14-chatterine-work-voca-research-grounding-slice1.md"
+  },
+  "R:xvo0033:fellow-travellers#4": {
+   "citation": "Kram & Isabella 1985 · Mentoring Alternatives · peer relationship functions · — <https://www.bu.edu/sph/files/2012/01/Kram_Mentoring-Alternatives.pdf#page=17>",
+   "url": "https://www.bu.edu/sph/files/2012/01/Kram_Mentoring-Alternatives.pdf#page=17",
+   "decision": "rewrite",
+   "record": "docs/collaboration/RESEARCH/2026-12-14-chatterine-work-voca-research-grounding-slice1.md"
+  },
+  "R:xvo0033:fellow-travellers#5": {
+   "citation": "Kram & Isabella 1985 · Mentoring Alternatives · peer relationship functions · — <https://www.bu.edu/sph/files/2012/01/Kram_Mentoring-Alternatives.pdf#page=17>",
+   "url": "https://www.bu.edu/sph/files/2012/01/Kram_Mentoring-Alternatives.pdf#page=17",
+   "decision": "rewrite",
+   "record": "docs/collaboration/RESEARCH/2026-12-14-chatterine-work-voca-research-grounding-slice1.md"
+  },
+  "R:xvo0033:fellow-travellers#6": {
+   "citation": "Kram & Isabella 1985 · Mentoring Alternatives · peer relationship functions · — <https://www.bu.edu/sph/files/2012/01/Kram_Mentoring-Alternatives.pdf#page=17>",
+   "url": "https://www.bu.edu/sph/files/2012/01/Kram_Mentoring-Alternatives.pdf#page=17",
+   "decision": "rewrite",
+   "record": "docs/collaboration/RESEARCH/2026-12-14-chatterine-work-voca-research-grounding-slice1.md"
+  },
+  "R:xvo0033:rivals#4": {
+   "citation": "Heursen 2023 · Does Relative Performance Information Lower Group Morale? · abstract and introduction · — <https://static1.squarespace.com/static/5d2751157a85670001006c9f/t/64351791c4dba827e18188bc/1681201043060/paper_230301.pdf#page=2>",
+   "url": "https://static1.squarespace.com/static/5d2751157a85670001006c9f/t/64351791c4dba827e18188bc/1681201043060/paper_230301.pdf#page=2",
+   "decision": "rewrite",
+   "record": "docs/collaboration/RESEARCH/2026-12-14-chatterine-work-voca-research-grounding-slice1.md"
+  },
+  "R:xvo0033:rivals#5": {
+   "citation": "Kilduff 2014 · Driven to Win · runner study · — <https://journals.sagepub.com/doi/10.1177/1948550614539770>",
+   "url": "https://journals.sagepub.com/doi/10.1177/1948550614539770",
+   "decision": "rewrite",
+   "record": "docs/collaboration/RESEARCH/2026-12-14-chatterine-work-voca-research-grounding-slice1.md"
+  },
+  "R:xvo0034:constraint#4": {
+   "citation": "Pew 2026 · For Working Parents, the Boundary Between Work and Family Is Often Blurred · opening findings · — <https://www.pewresearch.org/social-trends/2026/06/16/for-working-parents-the-boundary-between-work-and-family-is-often-blurred/>",
+   "url": "https://www.pewresearch.org/social-trends/2026/06/16/for-working-parents-the-boundary-between-work-and-family-is-often-blurred/",
+   "decision": "rewrite",
+   "record": "docs/collaboration/RESEARCH/2026-12-14-chatterine-work-voca-research-grounding-slice2.md"
+  },
+  "R:xvo0034:constraint#5": {
+   "citation": "Pew 2026 · For Working Parents, the Boundary Between Work and Family Is Often Blurred · opening findings · — <https://www.pewresearch.org/social-trends/2026/06/16/for-working-parents-the-boundary-between-work-and-family-is-often-blurred/>",
+   "url": "https://www.pewresearch.org/social-trends/2026/06/16/for-working-parents-the-boundary-between-work-and-family-is-often-blurred/",
+   "decision": "rewrite",
+   "record": "docs/collaboration/RESEARCH/2026-12-14-chatterine-work-voca-research-grounding-slice2.md"
+  },
+  "R:xvo0034:part-of-mission#4": {
+   "citation": "Menges et al. 2017 · When Job Performance Is All Relative · family motivation, energy and stress · — <https://selfdeterminationtheory.org/wp-content/uploads/2019/06/2017_MengesGrant_AMJ.pdf#page=1>",
+   "url": "https://selfdeterminationtheory.org/wp-content/uploads/2019/06/2017_MengesGrant_AMJ.pdf#page=1",
+   "decision": "rewrite",
+   "record": "docs/collaboration/RESEARCH/2026-12-14-chatterine-work-voca-research-grounding-slice2.md"
+  },
+  "R:xvo0034:part-of-mission#5": {
+   "citation": "Greenhaus & Powell 2006 · When Work and Family Are Allies · instrumental and affective paths · — <https://journals.aom.org/doi/full/10.5465/amr.2006.19379625>",
+   "url": "https://journals.aom.org/doi/full/10.5465/amr.2006.19379625",
+   "decision": "rewrite",
+   "record": "docs/collaboration/RESEARCH/2026-12-14-chatterine-work-voca-research-grounding-slice2.md"
+  },
+  "R:xvo0034:part-of-mission#6": {
+   "citation": "Menges et al. 2017 · When Job Performance Is All Relative · family motivation, energy and stress · — <https://selfdeterminationtheory.org/wp-content/uploads/2019/06/2017_MengesGrant_AMJ.pdf#page=1>",
+   "url": "https://selfdeterminationtheory.org/wp-content/uploads/2019/06/2017_MengesGrant_AMJ.pdf#page=1",
+   "decision": "rewrite",
+   "record": "docs/collaboration/RESEARCH/2026-12-14-chatterine-work-voca-research-grounding-slice2.md"
+  },
+  "R:xvo0034:responsibility#4": {
+   "citation": "Pew 2026 · For Working Parents, the Boundary Between Work and Family Is Often Blurred · opening findings · — <https://www.pewresearch.org/social-trends/2026/06/16/for-working-parents-the-boundary-between-work-and-family-is-often-blurred/>",
+   "url": "https://www.pewresearch.org/social-trends/2026/06/16/for-working-parents-the-boundary-between-work-and-family-is-often-blurred/",
+   "decision": "rewrite",
+   "record": "docs/collaboration/RESEARCH/2026-12-14-chatterine-work-voca-research-grounding-slice2.md"
+  },
+  "R:xvo0034:responsibility#5": {
+   "citation": "Bright Horizons/Harris 2025 · Parents Face Tough Choices · tradeoffs and methodology · — <https://investors.brighthorizons.com/news-releases/news-release-details/parents-face-tough-choices-career-ambitions-versus-family-needs>",
+   "url": "https://investors.brighthorizons.com/news-releases/news-release-details/parents-face-tough-choices-career-ambitions-versus-family-needs",
+   "decision": "rewrite",
+   "record": "docs/collaboration/RESEARCH/2026-12-14-chatterine-work-voca-research-grounding-slice2.md"
+  }
+ },
+ "uncited": [
+  "R:xvo0006:generalist#1",
+  "R:xvo0006:polymath#1",
+  "R:xvo0006:t-shaped#1",
+  "R:xvo0007:field-or-mobile#1",
+  "R:xvo0014:business-owner#1",
+  "R:xvo0014:employee#1",
+  "R:xvo0014:independent-contractor#1",
+  "R:xvo0025:narrow-range#1",
+  "R:xvo0025:wide-range#1",
+  "R:xvo0031:designated-role#1",
+  "R:xvo0031:voluntary-gift#1",
+  "R:xvo0035:protect-my-way-of-life#1",
+  "R:xvo0035:reorganize-around-work#1",
+  "R:xvo0037:create-something-new#1",
+  "R:xvo0037:maintain-or-execute#1",
+  "R:xvo0037:refine-an-existing-craft#1",
+  "R:xvo0039:leave-paid-work-behind#1",
+  "R:xvo0039:start-a-different-role#1",
+  "R:xvo0040:commercial#1",
+  "R:xvo0040:government#1",
+  "R:xvo0040:nonprofit#1",
+  "R:xvo0041:one-full-time-role#1",
+  "R:xvo0041:one-part-time-role#1",
+  "R:xvo0041:portfolio#1",
+  "R:xvo0042:confidential-pay#1",
+  "R:xvo0042:individual-pay#1",
+  "R:xvo0042:salary-bands#1"
+ ]
+}
