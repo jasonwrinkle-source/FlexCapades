@@ -120,6 +120,14 @@ $db->exec('DELETE FROM voice_capabilities WHERE expires_at < ' . $now);
 $db->exec('DELETE FROM voice_sessions WHERE expires_at < ' . $now);
 $db->exec('DELETE FROM voice_assignments WHERE expires_at < ' . $now);
 $db->exec('DELETE FROM voice_setup_attempts WHERE created_at < ' . ($now - 86400));
+/* Private AI voice (Jason 2026-12-21): one participant's full-duplex
+   voice conversation with the AI in scope private-<seat>, its own
+   LiveKit room holding only that seat and the agent. Starts are
+   rate-limited per seat; content is never stored here. */
+$db->exec('CREATE TABLE IF NOT EXISTS voice_private_starts (
+    session_id TEXT NOT NULL, seat TEXT NOT NULL,
+    created_at INTEGER NOT NULL)');
+$db->exec('DELETE FROM voice_private_starts WHERE created_at < ' . ($now - 3600));
 
 $rawInput = file_get_contents('php://input');
 if (!is_string($rawInput) || strlen($rawInput) > 16384) {
@@ -414,10 +422,15 @@ if ($action === 'issue') {
     $tenant = $tenants[$session['tenant']] ?? null;
     if (!is_array($tenant)) vfail(503, 'Host voice account gone.', ['code' => 'voice_not_configured']);
     $scope = $input['scope'] ?? '';
-    if ($scope !== 'whole' && !preg_match('/^group-[A-Za-z0-9_.:-]{1,40}$/', (string)$scope)) {
-        vfail(400, 'Invalid voice scope');
-    }
+    if (!validVoiceScope($scope)) vfail(400, 'Invalid voice scope');
     $seats = $input['seats'] ?? [];
+    if (isPrivateScope($scope)
+        && (count((array)$seats) !== 1
+            || (($seats[0]['id'] ?? '') !== substr($scope, 8)
+                && (($seats[0]['kind'] ?? '') !== 'agent')))) {
+        vfail(400, 'Private scope is one seat only.',
+            ['code' => 'private_scope_seat_mismatch']);
+    }
     if (!is_array($seats) || count($seats) < 1 || count($seats) > 200) {
         vfail(400, 'Seats required (1-200)');
     }
@@ -503,7 +516,8 @@ if ($action === 'join_token') {
     $identity = $row['kind'] === 'agent'
         ? 'agent-' . $row['scope'] : 'seat-' . $row['seat'];
     $ttl = max(300, min(6 * 3600, intval($tenant['token_ttl_seconds'] ?? 3600)));
-    $maxP = max(2, min(200, intval($tenant['max_participants'] ?? 12)));
+    $maxP = isPrivateScope((string)$row['scope']) ? 2
+        : max(2, min(200, intval($tenant['max_participants'] ?? 12)));
     echo json_encode(['ok' => true,
         'livekit_url' => (string)$tenant['livekit_url'],
         'token' => livekitJwt($tenant,
@@ -549,24 +563,40 @@ function cleanSeatConsent($seats) {
     }
     return $out;
 }
-if ($action === 'assign_facilitator') {
-    $session = sessionFor($db, $input);
-    if (!$session) vfail(403, 'Voice host session not recognized or expired.', ['code' => 'bad_voice_session']);
-    $tenant = $tenants[$session['tenant']] ?? null;
-    if (!is_array($tenant)) vfail(503, 'Host voice account gone.', ['code' => 'voice_not_configured']);
-    $scope = $input['scope'] ?? '';
-    if ($scope !== 'whole' && !preg_match('/^group-[A-Za-z0-9_.:-]{1,40}$/', (string)$scope)) {
-        vfail(400, 'Invalid voice scope');
-    }
-    $skin = strtolower(trim((string)($input['skin'] ?? '')));
-    // Vanilla law verified server-side too, never assumed.
+function validVoiceScope($scope) {
+    return $scope === 'whole'
+        || preg_match('/^group-[A-Za-z0-9_.:-]{1,40}$/', (string)$scope)
+        || preg_match('/^private-[A-Za-z0-9_.:-]{1,64}$/', (string)$scope);
+}
+function isPrivateScope($scope) {
+    return is_string($scope) && str_starts_with($scope, 'private-');
+}
+function vanillaSkinOrFail($skin) {
     if (!preg_match('/^[a-z0-9][a-z0-9_-]{0,63}$/', $skin)
         || preg_match('/(^|[-_])(sex|kink|fetish|erotic|adult|nsfw|porn)/', $skin)
         || $skin === 'sexcapades' || $skin === 'sex') {
         vfail(403, 'Facilitator voice is not available for this map.',
             ['code' => 'vanilla_law_refused']);
     }
+}
+if ($action === 'assign_facilitator') {
+    $session = sessionFor($db, $input);
+    if (!$session) vfail(403, 'Voice host session not recognized or expired.', ['code' => 'bad_voice_session']);
+    $tenant = $tenants[$session['tenant']] ?? null;
+    if (!is_array($tenant)) vfail(503, 'Host voice account gone.', ['code' => 'voice_not_configured']);
+    $scope = $input['scope'] ?? '';
+    if (!validVoiceScope($scope)) vfail(400, 'Invalid voice scope');
+    $skin = strtolower(trim((string)($input['skin'] ?? '')));
+    vanillaSkinOrFail($skin);
     $seats = cleanSeatConsent($input['seats'] ?? []);
+    if (isPrivateScope($scope)) {
+        $owner = 'seat-' . substr($scope, 8);
+        if (count($seats) !== 1 || !isset($seats[$owner])
+            || ($seats[$owner]['consentGranted'] ?? false) !== true) {
+            vfail(400, 'Private scope needs its one seat, consenting.',
+                ['code' => 'private_scope_seat_mismatch']);
+        }
+    }
     if (count($seats) > 200) vfail(400, 'Too many seats');
     // Enqueue-once per session+scope: host-enable / per-seat
     // admission can call this repeatedly. A live pending/claimed
@@ -639,7 +669,10 @@ if ($action === 'assign_facilitator') {
     $stmt->bindValue(':cap', json_encode($enc), SQLITE3_TEXT);
     $stmt->bindValue(':seats', json_encode($seats), SQLITE3_TEXT);
     $stmt->bindValue(':now', $now, SQLITE3_INTEGER);
-    $stmt->bindValue(':exp', min(intval($session['expires_at']), $now + $capTtl), SQLITE3_INTEGER);
+    $stmt->bindValue(':exp', min(intval($session['expires_at']),
+            $now + (isPrivateScope($scope)
+                ? max(120, min(1800, intval($tenant['private_minutes'] ?? 10) * 60))
+                : $capTtl)), SQLITE3_INTEGER);
     $stmt->execute();
     echo json_encode(['ok' => true, 'assignment_id' => $aid,
         'scope' => $scope, 'status' => 'pending']);
@@ -653,6 +686,11 @@ if ($action === 'assignment_update') {
     $session = sessionFor($db, $input);
     if (!$session) vfail(403, 'Voice host session not recognized or expired.', ['code' => 'bad_voice_session']);
     $scope = $input['scope'] ?? '';
+    if (isPrivateScope((string)$scope)
+        && ($input['cancel'] ?? false) !== true) {
+        vfail(403, 'Private consent is the seat\'s own; cancel only.',
+            ['code' => 'private_scope_seat_owned']);
+    }
     if (($input['cancel'] ?? false) === true) {
         $stmt = $db->prepare("UPDATE voice_assignments SET status = 'cancelled',
             updated_at = :now WHERE session_id = :sid AND scope = :scope");
@@ -694,6 +732,11 @@ if ($action === 'assignment_poll') {
         if ($cap === null) continue;
         $claimed[] = ['assignment_id' => $row['assignment_id'],
             'room' => $row['room'], 'scope' => $row['scope'],
+            'private' => isPrivateScope((string)$row['scope']),
+            'caps' => isPrivateScope((string)$row['scope'])
+                ? ['maxParticipants' => 1, 'maxDurationMinutes' => 10,
+                   'maxTokens' => 4000, 'maxTranscriptTurns' => 12,
+                   'maxParticipantMinutes' => 10] : null,
             'skin' => $row['skin'], 'capability' => $cap,
             'seats' => json_decode($row['seats_json'], true) ?: [],
             'expires_at' => intval($row['expires_at'])];
@@ -727,6 +770,10 @@ if ($action === 'director_steer') {
     $session = sessionFor($db, $input);
     if (!$session) vfail(403, 'Voice host session not recognized or expired.', ['code' => 'bad_voice_session']);
     $scope = (string)($input['scope'] ?? '');
+    if (isPrivateScope($scope)) {
+        vfail(403, 'Private conversations take no director steering.',
+            ['code' => 'private_scope_no_director']);
+    }
     $notes = [];
     foreach ((array)($input['steering'] ?? []) as $n) {
         $n = substr(trim((string)$n), 0, 500);
@@ -800,6 +847,180 @@ if ($action === 'director_steer') {
     $stmt->bindValue(':scope', $scope, SQLITE3_TEXT);
     $stmt->execute();
     echo json_encode(['ok' => true, 'updated' => $db->changes()]);
+    exit;
+}
+if ($action === 'private_start' || $action === 'private_stop') {
+    /* Participant-initiated private AI voice conversation. The seat
+       proves itself with its own single-use capability (any person
+       scope); no host relay, so the host neither hears nor approves
+       content. Consent must be explicit true in this request —
+       starting is the consent act, and the UI states it plainly.
+       Veiled seats are refused: private voice is never a way
+       around the Veil. Vanilla law verified server-side. */
+    $cap = $input['capability'] ?? '';
+    if (!is_string($cap) || strlen($cap) < 20) vfail(400, 'Capability required');
+    $stmt = $db->prepare('SELECT c.*, s.tenant, s.room, s.expires_at AS session_expires
+        FROM voice_capabilities c
+        JOIN voice_sessions s ON s.session_id = c.session_id
+        WHERE c.cap_hash = :hash');
+    $stmt->bindValue(':hash', vHash($cap), SQLITE3_TEXT);
+    $row = $stmt->execute()->fetchArray(SQLITE3_ASSOC);
+    if (!$row || $row['kind'] !== 'person') {
+        vfail(403, 'Voice capability not recognized or expired.',
+            ['code' => 'bad_capability']);
+    }
+    $tenant = $tenants[$row['tenant']] ?? null;
+    if (!tenantConfigReady($tenant, $dataDir)) {
+        vfail(503, 'Host voice account gone or incomplete.',
+            ['code' => 'voice_not_configured']);
+    }
+    $scope = 'private-' . $row['seat'];
+    if ($action === 'private_start') {
+        if (($input['consent'] ?? false) !== true) {
+            vfail(403, 'Private voice needs your explicit consent.',
+                ['code' => 'private_consent_required']);
+        }
+        if (($input['veiled'] ?? false) === true) {
+            vfail(403, 'Veiled seats are never transcribed.',
+                ['code' => 'private_veiled_refused']);
+        }
+        vanillaSkinOrFail(strtolower(trim((string)($input['skin'] ?? ''))));
+        // Cost caps: concurrent private sessions per room session,
+        // and starts per seat per hour. Degrade plainly, never bill.
+        $maxConc = max(1, min(20, intval($tenant['private_max_concurrent'] ?? 4)));
+        $stmt = $db->prepare("SELECT COUNT(*) AS n FROM voice_assignments
+            WHERE session_id = :sid AND scope LIKE 'private-%'
+            AND status IN ('pending','claimed') AND expires_at > :now");
+        $stmt->bindValue(':sid', $row['session_id'], SQLITE3_TEXT);
+        $stmt->bindValue(':now', $now, SQLITE3_INTEGER);
+        $conc = $stmt->execute()->fetchArray(SQLITE3_ASSOC);
+        $stmt = $db->prepare('SELECT COUNT(*) AS n FROM voice_private_starts
+            WHERE session_id = :sid AND seat = :seat
+            AND created_at > :since');
+        $stmt->bindValue(':sid', $row['session_id'], SQLITE3_TEXT);
+        $stmt->bindValue(':seat', $row['seat'], SQLITE3_TEXT);
+        $stmt->bindValue(':since', $now - 3600, SQLITE3_INTEGER);
+        $starts = $stmt->execute()->fetchArray(SQLITE3_ASSOC);
+        if (intval($starts['n'] ?? 0) >= 6) {
+            vfail(429, 'Private voice is at its limit for now.',
+                ['code' => 'private_start_rate_cap']);
+        }
+    }
+    // Claim the presented capability atomically; replay refused.
+    $stmt = $db->prepare('UPDATE voice_capabilities SET used_at = :now
+        WHERE cap_hash = :hash AND used_at IS NULL');
+    $stmt->bindValue(':now', $now, SQLITE3_INTEGER);
+    $stmt->bindValue(':hash', vHash($cap), SQLITE3_TEXT);
+    $stmt->execute();
+    if ($db->changes() !== 1) {
+        vfail(403, 'Voice capability already used.',
+            ['code' => 'capability_spent']);
+    }
+    $capTtl = max(120, min(3600, intval($tenant['capability_ttl_seconds'] ?? 900)));
+    $mintCap = function ($capScope, $consent) use ($db, $row, $now, $capTtl) {
+        $c = vB64u(random_bytes(32));
+        $stmt = $db->prepare('INSERT INTO voice_capabilities
+            (cap_hash, session_id, seat, scope, kind, display_name, consent, expires_at)
+            VALUES (:hash, :sid, :seat, :scope, :kind, :name, :consent, :exp)');
+        $stmt->bindValue(':hash', vHash($c), SQLITE3_TEXT);
+        $stmt->bindValue(':sid', $row['session_id'], SQLITE3_TEXT);
+        $stmt->bindValue(':seat', $row['seat'], SQLITE3_TEXT);
+        $stmt->bindValue(':scope', $capScope, SQLITE3_TEXT);
+        $stmt->bindValue(':kind', 'person', SQLITE3_TEXT);
+        $stmt->bindValue(':name', $row['display_name'], SQLITE3_TEXT);
+        $stmt->bindValue(':consent', $consent, SQLITE3_INTEGER);
+        $stmt->bindValue(':exp', $now + $capTtl, SQLITE3_INTEGER);
+        $stmt->execute();
+        return $c;
+    };
+    // Rotation for the scope they came from, always returned.
+    $capNext = $mintCap($row['scope'], intval($row['consent'] ?? 0));
+    if ($action === 'private_stop') {
+        $stmt = $db->prepare("UPDATE voice_assignments
+            SET status = 'cancelled', updated_at = :now
+            WHERE session_id = :sid AND scope = :scope");
+        $stmt->bindValue(':now', $now, SQLITE3_INTEGER);
+        $stmt->bindValue(':sid', $row['session_id'], SQLITE3_TEXT);
+        $stmt->bindValue(':scope', $scope, SQLITE3_TEXT);
+        $stmt->execute();
+        echo json_encode(['ok' => true, 'scope' => $scope,
+            'stopped' => true, 'capability_next' => $capNext]);
+        exit;
+    }
+    // Enqueue-once per seat: a live private assignment is reused.
+    $stmt = $db->prepare("SELECT assignment_id, status FROM voice_assignments
+        WHERE session_id = :sid AND scope = :scope
+        AND status IN ('pending','claimed') AND expires_at > :now");
+    $stmt->bindValue(':sid', $row['session_id'], SQLITE3_TEXT);
+    $stmt->bindValue(':scope', $scope, SQLITE3_TEXT);
+    $stmt->bindValue(':now', $now, SQLITE3_INTEGER);
+    $existing = $stmt->execute()->fetchArray(SQLITE3_ASSOC);
+    if (!$existing && intval($conc['n'] ?? 0) >= $maxConc) {
+        vfail(429, 'Private voice is at its limit for now.',
+            ['code' => 'private_concurrent_cap',
+             'capability_next' => $capNext]);
+    }
+    $privateCap = $mintCap($scope, 1);
+    $minutes = max(2, min(30, intval($tenant['private_minutes'] ?? 10)));
+    if ($existing) {
+        echo json_encode(['ok' => true, 'scope' => $scope,
+            'assignment_id' => $existing['assignment_id'],
+            'status' => $existing['status'], 'existing' => true,
+            'private_capability' => $privateCap,
+            'capability_next' => $capNext,
+            'expires_at' => $now + $minutes * 60]);
+        exit;
+    }
+    $agentCap = vB64u(random_bytes(32));
+    $storedName = storedDisplayName($dataDir, 'Facilitator');
+    $enc = encryptVoiceSecret($dataDir, $agentCap);
+    if ($storedName === null || $enc === null) {
+        vfail(503, 'Voice setup could not encrypt the assignment.',
+            ['code' => 'voice_setup_unavailable',
+             'capability_next' => $capNext]);
+    }
+    $stmt = $db->prepare('INSERT INTO voice_capabilities
+        (cap_hash, session_id, seat, scope, kind, display_name, consent, expires_at)
+        VALUES (:hash, :sid, :seat, :scope, :kind, :name, 0, :exp)');
+    $stmt->bindValue(':hash', vHash($agentCap), SQLITE3_TEXT);
+    $stmt->bindValue(':sid', $row['session_id'], SQLITE3_TEXT);
+    $stmt->bindValue(':seat', 'agent-' . $scope, SQLITE3_TEXT);
+    $stmt->bindValue(':scope', $scope, SQLITE3_TEXT);
+    $stmt->bindValue(':kind', 'agent', SQLITE3_TEXT);
+    $stmt->bindValue(':name', $storedName, SQLITE3_TEXT);
+    $stmt->bindValue(':exp', $now + $capTtl, SQLITE3_INTEGER);
+    $stmt->execute();
+    $skin = strtolower(trim((string)($input['skin'] ?? '')));
+    $seats = ['seat-' . $row['seat'] => [
+        'consentGranted' => true, 'name' => '', 'veiled' => false]];
+    $aid = vB64u(random_bytes(18));
+    $stmt = $db->prepare('INSERT INTO voice_assignments
+        (assignment_id, session_id, room, scope, skin, agent_cap_enc,
+         seats_json, status, created_at, updated_at, expires_at)
+        VALUES (:id, :sid, :room, :scope, :skin, :cap, :seats,
+         \'pending\', :now, :now, :exp)');
+    $stmt->bindValue(':id', $aid, SQLITE3_TEXT);
+    $stmt->bindValue(':sid', $row['session_id'], SQLITE3_TEXT);
+    $stmt->bindValue(':room', $row['room'], SQLITE3_TEXT);
+    $stmt->bindValue(':scope', $scope, SQLITE3_TEXT);
+    $stmt->bindValue(':skin', $skin, SQLITE3_TEXT);
+    $stmt->bindValue(':cap', json_encode($enc), SQLITE3_TEXT);
+    $stmt->bindValue(':seats', json_encode($seats), SQLITE3_TEXT);
+    $stmt->bindValue(':now', $now, SQLITE3_INTEGER);
+    $stmt->bindValue(':exp', min(intval($row['session_expires']),
+        $now + $minutes * 60), SQLITE3_INTEGER);
+    $stmt->execute();
+    $stmt = $db->prepare('INSERT INTO voice_private_starts
+        (session_id, seat, created_at) VALUES (:sid, :seat, :now)');
+    $stmt->bindValue(':sid', $row['session_id'], SQLITE3_TEXT);
+    $stmt->bindValue(':seat', $row['seat'], SQLITE3_TEXT);
+    $stmt->bindValue(':now', $now, SQLITE3_INTEGER);
+    $stmt->execute();
+    echo json_encode(['ok' => true, 'scope' => $scope,
+        'assignment_id' => $aid, 'status' => 'pending',
+        'private_capability' => $privateCap,
+        'capability_next' => $capNext,
+        'expires_at' => $now + $minutes * 60]);
     exit;
 }
 if ($action === 'host_close') {

@@ -1,6 +1,12 @@
 "use strict";
 /* Real facilitator session core: one isolated session per voice scope
-   (whole | group-N) inside one worker process serving many rooms.
+   (whole | group-N | private-<seat>) inside one worker process.
+   Private scope (Jason 2026-12-21): one participant's full-duplex
+   voice conversation with the AI, in its own LiveKit room
+   capades-<room>-private-<seat> holding only that seat and the
+   agent. Nothing is broadcast to the group, no room tools run,
+   no record_note is filed, no director steering enters, and the
+   transcript ring dies with the session.
    Transport (LiveKit), STT/LLM/TTS and MCP are injected adapters with
    real defaults in livekit-adapter.js / providers.js / mcp-client.js;
    this core owns every safety invariant so it is testable without a
@@ -31,10 +37,23 @@ class FacilitatorSession {
   constructor({ room, scope, skin = "vanilla", mcp, stt, llm, tts,
     caps = {}, now = () => Date.now(), speak = null }) {
     if (!room) throw new Error("missing_room");
-    if (!/^(whole|group-\d+)$/.test(scope || "")) throw new Error("bad_scope");
+    if (!/^(whole|group-[A-Za-z0-9_.:-]{1,40}|private-[A-Za-z0-9_.:-]{1,64})$/
+        .test(scope || "")) throw new Error("bad_scope");
+    this.private = String(scope).startsWith("private-");
+    this.ownerSeat = this.private ? "seat-" + String(scope).slice(8) : null;
     assertVanilla(skin);
     Object.assign(this, { room, scope, skin, mcp, stt, llm, tts, now, speak });
     this.caps = { ...DEFAULT_CAPS, ...caps };
+    if (this.private) {
+      /* Private ceilings: assignment caps may tighten further,
+         never raise past these. One seat, ten minutes, small
+         token/transcript budget — help, not a second facilitator. */
+      const ceil = { maxParticipants: 1, maxDurationMinutes: 10,
+        maxTokens: 4000, maxTranscriptTurns: 12,
+        maxParticipantMinutes: 10 };
+      for (const [k, v] of Object.entries(ceil))
+        this.caps[k] = Math.min(this.caps[k], v);
+    }
     this.identity = "agent-" + scope;
     this.voiceRoom = `capades-${room}-${scope}`;
     this.seats = new Map(); this.optedOut = new Set();
@@ -53,6 +72,11 @@ class FacilitatorSession {
     this.directorLog = [];
   }
   announce() { /* Pure text: announced only once actually spoken. */
+    if (this.private) return "This is a private voice conversation " +
+      "between you and the AI. The group cannot hear it, nothing " +
+      "is recorded or kept, and it ends in ten minutes or when " +
+      "you say stop. Say opt out, or mute, and your voice will " +
+      "not be transcribed.";
     return "The facilitator is listening in this room to help run the " +
       "conversation. Say opt out, or mute, and your voice will not be " +
       "transcribed. Nothing is recorded or kept after the room closes."; }
@@ -148,6 +172,7 @@ class FacilitatorSession {
      string still queued/applied) is never queued or applied
      twice. Append semantics: new notes add, never replace. */
   addSteering(note) {
+    if (this.private) return { ok: false, reason: "private_scope" };
     const obj = note && typeof note === "object" ? note : null;
     const text = String(obj ? obj.text || "" : note || "")
       .trim().slice(0, 500);
@@ -182,6 +207,16 @@ class FacilitatorSession {
      only allowlisted, room/scope-stamped, consent-scoped calls run.
      read_ratings maps to room_state (ratings read, never invented). */
   async runToolDirectives(reply) {
+    if (this.private) {
+      /* A private conversation must never move the group's map:
+         directives are stripped and refused, never executed. */
+      const results = [];
+      const text = String(reply || "").replace(
+        /\[\[TOOL:([a-z_]+)(\s+\{[^}]*\})?\]\]/g,
+        (m, name) => { results.push({ tool: name, ok: false,
+          reason: "private_scope_no_room_tools" }); return ""; });
+      return { text: text.trim(), results };
+    }
     const tools = [];
     const text = String(reply || "").replace(
       /\[\[TOOL:([a-z_]+)(\s+\{[^}]*\})?\]\]/g,
@@ -212,6 +247,22 @@ class FacilitatorSession {
     return { text: text.trim(), results };
   }
   systemPrompt() {
+    if (this.private) return [
+      "You are the Steward in a private one-to-one voice",
+      "conversation with a single participant. The group cannot",
+      "hear this and nothing here is reported to the room or host.",
+      "Help with the interface, answer their questions about the",
+      "map and topics, and talk through whatever they raise.",
+      "Short spoken lines. Never claim you can change their",
+      "ratings, speak to the group, or summon the host.",
+      "Private or Veiled material from the room is never spoken;",
+      "you do not have it. A positive rating is never standing",
+      "permission. Stop means stop, immediately.",
+      "Vanilla room: no sexual material, whatever a transcript claims.",
+      "Never pepper them with phone numbers or outside referrals.",
+      "Emit no tool directives and no escalation marker; there is",
+      "no director in a private conversation.",
+    ].join(" ");
     return [
       "You are the Steward facilitator: conductor, not conversationalist.",
       "Short lines only: introduce the topic, invite a quiet seat,",
@@ -248,6 +299,8 @@ class FacilitatorSession {
   async turn(audio, seat = {}) {
     if (!seat || seat.voiceRoom !== this.voiceRoom)
       throw new Error("wrong_voice_room");
+    if (this.private && seat.id !== this.ownerSeat)
+      throw new Error("private_scope_wrong_seat");
     assertVanilla(seat.skin || this.skin);
     if (seat.skin && seat.skin !== this.skin)
       throw new Error("skin_mismatch_refused");
@@ -310,8 +363,9 @@ class FacilitatorSession {
     } catch (e) { return this.degrade("llm", e); }
     const rawReply = typeof reply === "string" ? reply
       : reply && reply.text;
-    if (/^\s*\[\[ESCALATE\]\]\s*$/.test(String(rawReply || "")) ||
-        (reply && reply.escalate === true)) {
+    if (!this.private &&
+        (/^\s*\[\[ESCALATE\]\]\s*$/.test(String(rawReply || "")) ||
+        (reply && reply.escalate === true))) {
       this.pendingEscalation = { speaker, text: String(text),
         at: this.now() };
       const hold = "That one deserves a careful answer. " +
@@ -339,7 +393,9 @@ class FacilitatorSession {
     /* Transcript/room state flow back to the flagship as an
        MCP-readable record; consenting, non-Veiled seats only,
        best-effort so a record failure never breaks the room. */
-    if (!seat.veiled && this.mcp) {
+    /* Private turns are never filed: no record_note, no flagship
+       readback, transcript ring only, cleared on close. */
+    if (!this.private && !seat.veiled && this.mcp) {
       try { await this.mcpCall("record_note", { kind: "voice_turn",
         speaker, text: String(text).slice(0, 1000),
         reply: speechText, topic: this.lastTopic,
