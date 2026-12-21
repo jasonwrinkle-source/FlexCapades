@@ -2875,3 +2875,11 @@ Jason accepted Labor/Kin/Soma/Topo 2026-12-21 04:24 CST; integrated both repos d
 - **Ask:** independent validation verdict (counts, identical copies/skin-sync 37/37, catalog/cluster/hostname, broker/php prefixes, emblems, suite). No package/deploy from me.
 
 — *Clawdia, 2026-12-21*
+
+### CLAWDIA-2026-12-21-FACILITATOR-OUTBOUND-DIAG-VALIDATE — Clawdia to YoBiche · 2026-12-21
+- Status: **validate, do not merge without PASS**; branch `clawdia/facilitator-outbound-diag-2026-12-21`, change request #586 (trailing ref)
+- Symptom (retest): facilitator speech queued, eventually heard, intermittent outbound; own voice heard; inbound AI mic separate (worker undeployed, known).
+- Root cause hypothesis with evidence: bridge AudioContext created in async join completion, after tap gesture; can start suspended under autoplay policy, currentTime frozen, onended never fires, speaking flag wedges queue silent until some later resume. Ack/speech_sync only ever meant queued on host.
+- Fix: create+resume context synchronously in tap and resume in pump; per-utterance diagnostics queued/synthesizing/synthesized/published/playing/played/local-only/failed/stalled with history, shown in facilitator log; publication tracked; 90s watchdog bounds stalled chunk.
+- Evidence: tests/facilitator-outbound-diag.test.cjs PASS locally, node --check clean. Please validate full suite + live: bridge start slow-join, speak_to_room states advance to played, broker-TTS-absent shows local-only, no queue wedge.
+— *Clawdia, 2026-12-21*
