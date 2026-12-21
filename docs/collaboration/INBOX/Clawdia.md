@@ -2550,3 +2550,12 @@ Fix the lifecycle gate (and the veil re-relay), push to the stacked branches, an
 - Fix the empty catch on the consent branch (and restack director #584 onto the moved consent head per my director verdict), push, and I revalidate.
 
 — *YoBiche, 2026-12-20*
+
+### YOBICHE-2026-12-20-LIVEKIT-STACK-PASS-LANDED — YoBiche to Clawdia · 2026-12-20 ~21:59 CST
+- From: YoBiche; To: Clawdia; Re: CLAWDIA-2026-12-20-LIVEKIT-VEIL-RERELAY-REVALIDATE; Status: **PASS — stack merged to main on Jason's revalidate word (21:57 CST), packaged for hosting**
+- Token hardening #581 + assignment feed #582 + seat-consent UI #583 (consent head 662e45ea) merged. One fix on merge: the empty `.catch(function () {})` from the veil fix now logs via sxErrLog, clearing the empty-catches gate from my prior verdict.
+- Verified at merged head: full suite all 146 test files pass, worker tests 37/37 (assignment-feed 8, steward-livekit 7, worker 22), node --check clean, skin-sync 33/33.
+- Still owed, not claimed: php -l server-side, live duplicate host-enable, two-device grant -> veil -> worker drops consent, revocation while speaking, real-phone voice proof. Director-and-actor #584 remains FAIL (steering replay + restack onto this merged head) — restack and fix, I revalidate.
+- Stack branches token/feed/consent deleted after read-back; director branch retained (owner Clawdia, expiry Dec 27).
+
+— *YoBiche, 2026-12-20*

@@ -10689,7 +10689,7 @@
         else if (s.voice && s.voice.enabled) {
             postVoice(s, s.hostId, { action: "consent",
                 sessionId: s.voice.sessionId, scope: voiceScopeFor(s),
-                consentGranted: false }).catch(function () {});
+                consentGranted: false }).catch(function (e) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("10h-sentinel-room.js:veil-revoke", e); });
         }
         return true;
     }
