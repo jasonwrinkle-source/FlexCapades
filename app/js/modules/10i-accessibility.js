@@ -400,6 +400,7 @@
     liveAssertive = region("assertive");
   }
 
+  /* raw timer: fallback only when SexcapadesRuntime.TimerManager is absent (Node); browser routes through TimerManager */
   function sxTimers() {
     var rt = (typeof window !== "undefined" && window.SexcapadesRuntime) ||
       (typeof SexcapadesRuntime !== "undefined" ? SexcapadesRuntime : null);
