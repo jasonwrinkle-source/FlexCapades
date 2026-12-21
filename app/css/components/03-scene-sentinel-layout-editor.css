@@ -597,7 +597,7 @@ body.sx-room-guest-focus #sxSentinelRoom.sx-room-can-control .sx-room-head{displ
    starts and ends at the same x; end labels fixed-width. */
 #sxSentinelRoom .sx-pulse-head{display:flex;align-items:flex-start;gap:8px}
 #sxSentinelRoom .sx-pulse-head>[data-room-pulse-disclosure]{flex:1;min-width:0}
-#sxSentinelRoom .sx-pulse-cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 16px}
+#sxSentinelRoom .sx-pulse-cols{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 12px;width:100%}
 #sxSentinelRoom .sx-pulse-row{display:block;min-width:0}
 #sxSentinelRoom .sx-pulse-row>summary{cursor:pointer}
 @media (max-width:620px){#sxSentinelRoom .sx-pulse-cols{grid-template-columns:minmax(0,1fr)}}
@@ -645,15 +645,15 @@ body.sx-room-guest-focus #sxSentinelRoom.sx-room-can-control .sx-room-head{displ
 #safetyDialog .safety-sections{grid-template-columns:minmax(0,1fr)}
 #safetyDialog #sxSentinelRoom{grid-column:1/-1}
 #safetyDialog #stewardRoom{grid-column:1/-1}
-#sxSentinelRoom [data-room-live]{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px 14px;align-items:start;grid-auto-flow:dense}
-#sxSentinelRoom [data-room-live]>*{min-width:0;margin-top:0;margin-bottom:0}
+#sxSentinelRoom [data-room-live]{display:block;columns:2;column-gap:12px}
+#sxSentinelRoom [data-room-live]>*{min-width:0;margin-top:0;margin-bottom:6px;break-inside:avoid;width:100%}
 #sxSentinelRoom [data-room-live]>[data-room-controls-drawer],
 #sxSentinelRoom [data-room-live]>[data-room-mcp-main],
 #sxSentinelRoom [data-room-live]>[data-room-widget-disclosure],
 #sxSentinelRoom [data-room-live]>[data-room-floor-panel],
 #sxSentinelRoom [data-room-live]>.sx-pulse-head,
 #sxSentinelRoom [data-room-live]>[data-room-identity],
-#sxSentinelRoom [data-room-live]>[data-room-talk-about]{grid-column:1/-1}
+#sxSentinelRoom [data-room-live]>[data-room-talk-about]{column-span:all}
 }
 /* THE two-column root cause (Jason, 2026-12-21): Chrome wraps
    a <details> element's children in a ::details-content box,
@@ -666,3 +666,20 @@ body.sx-room-guest-focus #sxSentinelRoom.sx-room-can-control .sx-room-head{displ
 #sxSentinelRoom [data-room-controls-drawer][open]::details-content,
 #sxSentinelRoom [data-room-pulse-disclosure][open]::details-content,
 #sxSentinelRoom [data-room-details][open]::details-content{display:contents}
+
+/* Tighten session room (Jason, 2026-12-21 screenshot): two
+   columns SIDE BY SIDE, packed, no blank voids. The grid
+   version paired disclosures into rows whose height was the
+   tallest item, scattering short controls (Help, Write,
+   session cards) across half-empty rows; pulse sliders were
+   double-gridded into quarter width. Columns pack each
+   disclosure directly under the previous in its column,
+   gap 12px, every disclosure fills its column width. */
+#sxSentinelRoom .sentinel-disclosure>summary{padding:2px 0}
+#sxSentinelRoom [data-room-live] .safety-row{gap:6px;margin:4px 0}
+#sxSentinelRoom [data-room-live] .safety-hint{margin:2px 0}
+#sxSentinelRoom [data-room-live] textarea{width:100%;box-sizing:border-box}
+#sxSentinelRoom [data-room-live] select{max-width:100%}
+@media(min-width:901px){
+#sxSentinelRoom [data-room-live]>details:not([open]){margin-bottom:2px}
+}

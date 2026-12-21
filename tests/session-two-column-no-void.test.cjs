@@ -16,10 +16,14 @@ assert.match(css03, /#safetyDialog \.safety-sections\{grid-template-columns:minm
   "safety-sections one column, main expands full width");
 assert.match(css03, /#safetyDialog #sxSentinelRoom\{grid-column:1\/-1\}/,
   "room card full width, widget gets freed space");
-assert.match(css03, /\[data-room-live\]\{display:grid;grid-template-columns:minmax\(0,1fr\) minmax\(0,1fr\)/,
-  "live disclosure sections two-column where width allows");
-assert.match(css03, /\[data-room-live\]>\[data-room-widget-disclosure\][\s\S]{0,400}grid-column:1\/-1/,
+assert.match(css03, /\[data-room-live\]\{display:block;columns:2;column-gap:12px\}/,
+  "live disclosures packed in two adjacent columns, no row voids");
+assert.match(css03, /\[data-room-live\]>\*\{[^}]*break-inside:avoid;width:100%\}/,
+  "each disclosure fills its column, packed under the previous");
+assert.match(css03, /\[data-room-live\]>\[data-room-widget-disclosure\][\s\S]{0,400}column-span:all/,
   "topic widget spans both columns");
+assert.match(css03, /\.sx-pulse-cols\{grid-column:1\/-1/,
+  "pulse sliders span disclosure width, not double-gridded quarter");
 assert.match(css03, /\[data-room-controls-drawer\]\[open\]\{display:grid;grid-template-columns:minmax\(0,1fr\) minmax\(0,1fr\)/,
   "room controls drawer itself two-column inside");
 assert.match(css03, /:has\(\.gw-drawer\.is-open\) \.safety-sections\{margin-left:min\(400px,92vw\)\}/,
