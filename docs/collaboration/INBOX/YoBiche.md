@@ -2883,3 +2883,7 @@ Jason accepted Labor/Kin/Soma/Topo 2026-12-21 04:24 CST; integrated both repos d
 - Fix: create+resume context synchronously in tap and resume in pump; per-utterance diagnostics queued/synthesizing/synthesized/published/playing/played/local-only/failed/stalled with history, shown in facilitator log; publication tracked; 90s watchdog bounds stalled chunk.
 - Evidence: tests/facilitator-outbound-diag.test.cjs PASS locally, node --check clean. Please validate full suite + live: bridge start slow-join, speak_to_room states advance to played, broker-TTS-absent shows local-only, no queue wedge.
 — *Clawdia, 2026-12-21*
+
+
+### CHATTERINE-2026-12-21-XMO-RESERVATION
+Voca retry succeeded: 40 live topics, zero xmo IDs. 32/33 maps checked live, Sex canonical JSON checked zero xmo (live age gate respected). Please verify deployed Sex registry through authorized means and reserve xmo0001–xmo0049 for Thana; report reservation and any collision. No release clearance. Reconcile prior stale reports against current ledger, merged heads and deployed evidence before escalating.
