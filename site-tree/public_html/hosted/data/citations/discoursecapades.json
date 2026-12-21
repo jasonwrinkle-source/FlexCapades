@@ -1,0 +1,2047 @@
+{
+ "skin": "discoursecapades",
+ "schema": "citations/1",
+ "generated": "2026-12-21",
+ "generated_from": [
+  "FlexCapades:docs/collaboration/RESEARCH/2026-12-15-clawdia-discourse-research-grounding.md",
+  "skin reason source fields"
+ ],
+ "note": "Per-reason citations parsed from grounding records. Absent reason_id = no stored citation (citation: null); design-hypothesis and unverified reasons are never cited. Evidence class stays on the reason in the skin JSON.",
+ "counts_verified_against_fresh_skin": true,
+ "counts": {
+  "reasons": 355,
+  "cited": 334,
+  "uncited": 21,
+  "stale_record_ids": 0,
+  "excluded": {}
+ },
+ "citations": {
+  "R:xdi0001:truth#1": {
+   "citation": "Wood and Porter, 2019",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-discourse-research-grounding.md"
+  },
+  "R:xdi0001:truth#2": {
+   "citation": "Wood and Porter, 2019",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-discourse-research-grounding.md"
+  },
+  "R:xdi0001:truth#3": {
+   "citation": "Wood and Porter, 2019",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-discourse-research-grounding.md"
+  },
+  "R:xdi0001:understanding#1": {
+   "citation": "Fishkin and Diamond, reported 2020",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-discourse-research-grounding.md"
+  },
+  "R:xdi0001:understanding#2": {
+   "citation": "Fishkin and Diamond, reported 2020",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-discourse-research-grounding.md"
+  },
+  "R:xdi0001:understanding#3": {
+   "citation": "Fishkin and Diamond, reported 2020",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-discourse-research-grounding.md"
+  },
+  "R:xdi0002:coexistence#1": {
+   "citation": "Pew Research Center, 2022",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-discourse-research-grounding.md"
+  },
+  "R:xdi0002:coexistence#2": {
+   "citation": "Pew Research Center, 2022",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-discourse-research-grounding.md"
+  },
+  "R:xdi0002:coexistence#3": {
+   "citation": "Pew Research Center, 2022",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-discourse-research-grounding.md"
+  },
+  "R:xdi0002:convergence#1": {
+   "citation": "referendum of 25 May 2018",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-discourse-research-grounding.md"
+  },
+  "R:xdi0002:convergence#2": {
+   "citation": "referendum of 25 May 2018",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-discourse-research-grounding.md"
+  },
+  "R:xdi0002:convergence#3": {
+   "citation": "referendum of 25 May 2018",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-discourse-research-grounding.md"
+  },
+  "R:xdi0003:advocacy#1": {
+   "citation": "Argyle et al., PNAS, 2025",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-discourse-research-grounding.md"
+  },
+  "R:xdi0003:advocacy#2": {
+   "citation": "Argyle et al., PNAS, 2025",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-discourse-research-grounding.md"
+  },
+  "R:xdi0003:advocacy#3": {
+   "citation": "Argyle et al., PNAS, 2025",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-discourse-research-grounding.md"
+  },
+  "R:xdi0003:exploration#1": {
+   "citation": "Argyle et al., PNAS, 2025",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-discourse-research-grounding.md"
+  },
+  "R:xdi0003:exploration#2": {
+   "citation": "Argyle et al., PNAS, 2025",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-discourse-research-grounding.md"
+  },
+  "R:xdi0003:exploration#3": {
+   "citation": "Argyle et al., PNAS, 2025",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-discourse-research-grounding.md"
+  },
+  "R:xdi0004:argument#1": {
+   "citation": "Moshman & Geil, Thinking & Reasoning, 1998",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-discourse-research-grounding.md"
+  },
+  "R:xdi0004:argument#2": {
+   "citation": "Moshman & Geil, Thinking & Reasoning, 1998",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-discourse-research-grounding.md"
+  },
+  "R:xdi0004:argument#3": {
+   "citation": "Moshman & Geil, Thinking & Reasoning, 1998",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-discourse-research-grounding.md"
+  },
+  "R:xdi0004:practice#1": {
+   "citation": "Roediger & Karpicke, Psychological Science, 2006",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-discourse-research-grounding.md"
+  },
+  "R:xdi0004:practice#2": {
+   "citation": "Roediger & Karpicke, Psychological Science, 2006",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-discourse-research-grounding.md"
+  },
+  "R:xdi0004:practice#3": {
+   "citation": "Roediger & Karpicke, Psychological Science, 2006",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-discourse-research-grounding.md"
+  },
+  "R:xdi0004:reflection#1": {
+   "citation": "Di Stefano, Gino, Pisano & Staats, Harvard Business School Working Paper 14-093, 2014; revised 2023",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-discourse-research-grounding.md"
+  },
+  "R:xdi0004:reflection#2": {
+   "citation": "Di Stefano, Gino, Pisano & Staats, Harvard Business School Working Paper 14-093, 2014; revised 2023",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-discourse-research-grounding.md"
+  },
+  "R:xdi0004:reflection#3": {
+   "citation": "Di Stefano, Gino, Pisano & Staats, Harvard Business School Working Paper 14-093, 2014; revised 2023",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-discourse-research-grounding.md"
+  },
+  "R:xdi0005:constructive-burden#1": {
+   "citation": "2017–2024",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-discourse-research-grounding.md"
+  },
+  "R:xdi0005:constructive-burden#2": {
+   "citation": "2017–2024",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-discourse-research-grounding.md"
+  },
+  "R:xdi0005:constructive-burden#3": {
+   "citation": "2017–2024",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-discourse-research-grounding.md"
+  },
+  "R:xdi0005:constructive-burden#4": {
+   "citation": "2017–2024",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-discourse-research-grounding.md"
+  },
+  "R:xdi0005:independent-critique#1": {
+   "citation": "Beijing Normal University, 2026, preprint - not peer-reviewed, reports scored by an AI",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-discourse-research-grounding.md"
+  },
+  "R:xdi0005:independent-critique#2": {
+   "citation": "Beijing Normal University, 2026, preprint - not peer-reviewed, reports scored by an AI",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-discourse-research-grounding.md"
+  },
+  "R:xdi0005:independent-critique#3": {
+   "citation": "Beijing Normal University, 2026, preprint - not peer-reviewed, reports scored by an AI",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-discourse-research-grounding.md"
+  },
+  "R:xdi0006:improved-justification#1": {
+   "citation": "Fishkin and Diamond, reported 2020",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-discourse-research-grounding.md"
+  },
+  "R:xdi0006:improved-justification#2": {
+   "citation": "Fishkin and Diamond, reported 2020",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-discourse-research-grounding.md"
+  },
+  "R:xdi0006:improved-justification#3": {
+   "citation": "Fishkin and Diamond, reported 2020",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-discourse-research-grounding.md"
+  },
+  "R:xdi0006:relationship-improvement#1": {
+   "citation": "Pettigrew & Tropp, Journal of Personality and Social Psychology, 2006",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-discourse-research-grounding.md"
+  },
+  "R:xdi0006:relationship-improvement#2": {
+   "citation": "Pettigrew & Tropp, Journal of Personality and Social Psychology, 2006",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-discourse-research-grounding.md"
+  },
+  "R:xdi0006:relationship-improvement#3": {
+   "citation": "Pettigrew & Tropp, Journal of Personality and Social Psychology, 2006",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-discourse-research-grounding.md"
+  },
+  "R:xdi0006:relationship-improvement#4": {
+   "citation": "Pettigrew & Tropp, Journal of Personality and Social Psychology, 2006",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-discourse-research-grounding.md"
+  },
+  "R:xdi0007:conciliation#1": {
+   "citation": "Bourget & Chalmers, Philosophers' Imprint, 2023",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-discourse-research-grounding.md"
+  },
+  "R:xdi0007:conciliation#2": {
+   "citation": "Bourget & Chalmers, Philosophers' Imprint, 2023",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-discourse-research-grounding.md"
+  },
+  "R:xdi0007:conciliation#3": {
+   "citation": "Bourget & Chalmers, Philosophers' Imprint, 2023",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-discourse-research-grounding.md"
+  },
+  "R:xdi0007:steadfastness#1": {
+   "citation": "Bourget & Chalmers, Philosophers' Imprint, 2023",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-discourse-research-grounding.md"
+  },
+  "R:xdi0007:steadfastness#2": {
+   "citation": "Bourget & Chalmers, Philosophers' Imprint, 2023",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-discourse-research-grounding.md"
+  },
+  "R:xdi0007:steadfastness#3": {
+   "citation": "Bourget & Chalmers, Philosophers' Imprint, 2023",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-discourse-research-grounding.md"
+  },
+  "R:xdi0008:positive-grounds#1": {
+   "citation": "— (no reliable statistic; holder-voice reason assessed against pole sources above)",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-discourse-research-grounding.md"
+  },
+  "R:xdi0008:positive-grounds#2": {
+   "citation": "— (no reliable statistic; holder-voice reason assessed against pole sources above)",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-discourse-research-grounding.md"
+  },
+  "R:xdi0008:positive-grounds#3": {
+   "citation": "— (no reliable statistic; holder-voice reason assessed against pole sources above)",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-discourse-research-grounding.md"
+  },
+  "R:xdi0008:presumptive-trust#1": {
+   "citation": "General Social Survey, reported by Pew Research Center, 2025",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-discourse-research-grounding.md"
+  },
+  "R:xdi0008:presumptive-trust#2": {
+   "citation": "General Social Survey, reported by Pew Research Center, 2025",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-discourse-research-grounding.md"
+  },
+  "R:xdi0008:presumptive-trust#3": {
+   "citation": "General Social Survey, reported by Pew Research Center, 2025",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-discourse-research-grounding.md"
+  },
+  "R:xdi0009:public-scrutiny#1": {
+   "citation": "Pew Research Center, November 2023",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-discourse-research-grounding.md"
+  },
+  "R:xdi0009:public-scrutiny#2": {
+   "citation": "Pew Research Center, November 2023",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-discourse-research-grounding.md"
+  },
+  "R:xdi0009:public-scrutiny#3": {
+   "citation": "Pew Research Center, November 2023",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-discourse-research-grounding.md"
+  },
+  "R:xdi0009:technical-deference#1": {
+   "citation": "Pew Research Center, November 2023, n=8,842",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-discourse-research-grounding.md"
+  },
+  "R:xdi0009:technical-deference#2": {
+   "citation": "Pew Research Center, November 2023, n=8,842",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-discourse-research-grounding.md"
+  },
+  "R:xdi0009:technical-deference#3": {
+   "citation": "Pew Research Center, November 2023, n=8,842",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-discourse-research-grounding.md"
+  },
+  "R:xdi0010:common-adjudication#1": {
+   "citation": "— (no reliable statistic; holder-voice reason assessed against pole sources above)",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-discourse-research-grounding.md"
+  },
+  "R:xdi0010:common-adjudication#2": {
+   "citation": "— (no reliable statistic; holder-voice reason assessed against pole sources above)",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-discourse-research-grounding.md"
+  },
+  "R:xdi0010:common-adjudication#3": {
+   "citation": "— (no reliable statistic; holder-voice reason assessed against pole sources above)",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-discourse-research-grounding.md"
+  },
+  "R:xdi0010:contextual-insight#1": {
+   "citation": "Todd et al., Journal of Personality and Social Psychology, 2011",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-discourse-research-grounding.md"
+  },
+  "R:xdi0010:contextual-insight#2": {
+   "citation": "Todd et al., Journal of Personality and Social Psychology, 2011",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-discourse-research-grounding.md"
+  },
+  "R:xdi0010:contextual-insight#3": {
+   "citation": "Todd et al., Journal of Personality and Social Psychology, 2011",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-discourse-research-grounding.md"
+  },
+  "R:xdi0011:presumption-of-continuity#1": {
+   "citation": "— (no reliable statistic; holder-voice reason assessed against pole sources above)",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-discourse-research-grounding.md"
+  },
+  "R:xdi0011:presumption-of-continuity#2": {
+   "citation": "— (no reliable statistic; holder-voice reason assessed against pole sources above)",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-discourse-research-grounding.md"
+  },
+  "R:xdi0011:presumption-of-continuity#3": {
+   "citation": "— (no reliable statistic; holder-voice reason assessed against pole sources above)",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-discourse-research-grounding.md"
+  },
+  "R:xdi0011:presumption-of-review#1": {
+   "citation": "— (no reliable statistic; holder-voice reason assessed against pole sources above)",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-discourse-research-grounding.md"
+  },
+  "R:xdi0011:presumption-of-review#2": {
+   "citation": "— (no reliable statistic; holder-voice reason assessed against pole sources above)",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-discourse-research-grounding.md"
+  },
+  "R:xdi0011:presumption-of-review#3": {
+   "citation": "— (no reliable statistic; holder-voice reason assessed against pole sources above)",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-discourse-research-grounding.md"
+  },
+  "R:xdi0012:defender#1": {
+   "citation": "— (no reliable statistic; holder-voice reason assessed against pole sources above)",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-discourse-research-grounding.md"
+  },
+  "R:xdi0012:defender#2": {
+   "citation": "— (no reliable statistic; holder-voice reason assessed against pole sources above)",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-discourse-research-grounding.md"
+  },
+  "R:xdi0012:defender#3": {
+   "citation": "— (no reliable statistic; holder-voice reason assessed against pole sources above)",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-discourse-research-grounding.md"
+  },
+  "R:xdi0012:defender#4": {
+   "citation": "— (no reliable statistic; holder-voice reason assessed against pole sources above)",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-discourse-research-grounding.md"
+  },
+  "R:xdi0012:reformer#1": {
+   "citation": "— (no reliable statistic; holder-voice reason assessed against pole sources above)",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-discourse-research-grounding.md"
+  },
+  "R:xdi0012:reformer#2": {
+   "citation": "— (no reliable statistic; holder-voice reason assessed against pole sources above)",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-discourse-research-grounding.md"
+  },
+  "R:xdi0012:reformer#3": {
+   "citation": "— (no reliable statistic; holder-voice reason assessed against pole sources above)",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-discourse-research-grounding.md"
+  },
+  "R:xdi0012:reformer#4": {
+   "citation": "— (no reliable statistic; holder-voice reason assessed against pole sources above)",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-discourse-research-grounding.md"
+  },
+  "R:xdi0013:formal-argument#1": {
+   "citation": "Zebregs et al., Health Communication, 2015",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-discourse-research-grounding.md"
+  },
+  "R:xdi0013:formal-argument#2": {
+   "citation": "Zebregs et al., Health Communication, 2015",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-discourse-research-grounding.md"
+  },
+  "R:xdi0013:formal-argument#3": {
+   "citation": "Zebregs et al., Health Communication, 2015",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-discourse-research-grounding.md"
+  },
+  "R:xdi0013:narrative#1": {
+   "citation": "Zebregs et al., Health Communication, 2015",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-discourse-research-grounding.md"
+  },
+  "R:xdi0013:narrative#2": {
+   "citation": "Zebregs et al., Health Communication, 2015",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-discourse-research-grounding.md"
+  },
+  "R:xdi0013:narrative#3": {
+   "citation": "Zebregs et al., Health Communication, 2015",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-discourse-research-grounding.md"
+  },
+  "R:xdi0014:charitable-reconstruction#1": {
+   "citation": "— (no reliable statistic; holder-voice reason assessed against pole sources above)",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-discourse-research-grounding.md"
+  },
+  "R:xdi0014:charitable-reconstruction#2": {
+   "citation": "— (no reliable statistic; holder-voice reason assessed against pole sources above)",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-discourse-research-grounding.md"
+  },
+  "R:xdi0014:charitable-reconstruction#3": {
+   "citation": "— (no reliable statistic; holder-voice reason assessed against pole sources above)",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-discourse-research-grounding.md"
+  },
+  "R:xdi0014:literal-accountability#1": {
+   "citation": "— (no reliable statistic; holder-voice reason assessed against pole sources above)",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-discourse-research-grounding.md"
+  },
+  "R:xdi0014:literal-accountability#2": {
+   "citation": "— (no reliable statistic; holder-voice reason assessed against pole sources above)",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-discourse-research-grounding.md"
+  },
+  "R:xdi0014:literal-accountability#3": {
+   "citation": "— (no reliable statistic; holder-voice reason assessed against pole sources above)",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-discourse-research-grounding.md"
+  },
+  "R:xdi0014:literal-accountability#4": {
+   "citation": "— (no reliable statistic; holder-voice reason assessed against pole sources above)",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-discourse-research-grounding.md"
+  },
+  "R:xdi0015:evidence-of-experience#1": {
+   "citation": "Schwarz & Clore, Journal of Personality and Social Psychology, 1983",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-discourse-research-grounding.md"
+  },
+  "R:xdi0015:evidence-of-experience#2": {
+   "citation": "Schwarz & Clore, Journal of Personality and Social Psychology, 1983",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-discourse-research-grounding.md"
+  },
+  "R:xdi0015:evidence-of-experience#3": {
+   "citation": "Schwarz & Clore, Journal of Personality and Social Psychology, 1983",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-discourse-research-grounding.md"
+  },
+  "R:xdi0015:motivation#1": {
+   "citation": "Tannenbaum et al., Psychological Bulletin, 2015",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-discourse-research-grounding.md"
+  },
+  "R:xdi0015:motivation#2": {
+   "citation": "Tannenbaum et al., Psychological Bulletin, 2015",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-discourse-research-grounding.md"
+  },
+  "R:xdi0015:motivation#3": {
+   "citation": "Tannenbaum et al., Psychological Bulletin, 2015",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-discourse-research-grounding.md"
+  },
+  "R:xdi0016:candor#1": {
+   "citation": "Pew Research Center, 2018",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-discourse-research-grounding.md"
+  },
+  "R:xdi0016:candor#2": {
+   "citation": "Pew Research Center, 2018",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-discourse-research-grounding.md"
+  },
+  "R:xdi0016:candor#3": {
+   "citation": "Pew Research Center, 2018",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-discourse-research-grounding.md"
+  },
+  "R:xdi0016:candor#4": {
+   "citation": "Pew Research Center, 2018",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-discourse-research-grounding.md"
+  },
+  "R:xdi0016:restraint#1": {
+   "citation": "Pew Research Center, 2019, n=10,170",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-discourse-research-grounding.md"
+  },
+  "R:xdi0016:restraint#2": {
+   "citation": "Pew Research Center, 2019, n=10,170",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-discourse-research-grounding.md"
+  },
+  "R:xdi0016:restraint#3": {
+   "citation": "Pew Research Center, 2019, n=10,170",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-discourse-research-grounding.md"
+  },
+  "R:xdi0016:restraint#4": {
+   "citation": "Pew Research Center, 2019, n=10,170",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-discourse-research-grounding.md"
+  },
+  "R:xdi0016:restraint#5": {
+   "citation": "Pew Research Center, 2019, n=10,170",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-discourse-research-grounding.md"
+  },
+  "R:xdi0017:challenge#1": {
+   "citation": "pole sources as cited in statistic verdict above",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-discourse-research-grounding.md"
+  },
+  "R:xdi0017:challenge#2": {
+   "citation": "pole sources as cited in statistic verdict above",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-discourse-research-grounding.md"
+  },
+  "R:xdi0017:challenge#3": {
+   "citation": "pole sources as cited in statistic verdict above",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-discourse-research-grounding.md"
+  },
+  "R:xdi0017:refusal#1": {
+   "citation": "Cato Institute/YouGov, Summer 2020, n=2,000",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-discourse-research-grounding.md"
+  },
+  "R:xdi0017:refusal#2": {
+   "citation": "Cato Institute/YouGov, Summer 2020, n=2,000",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-discourse-research-grounding.md"
+  },
+  "R:xdi0017:refusal#3": {
+   "citation": "Cato Institute/YouGov, Summer 2020, n=2,000",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-discourse-research-grounding.md"
+  },
+  "R:xdi0017:refusal#4": {
+   "citation": "Cato Institute/YouGov, Summer 2020, n=2,000",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-discourse-research-grounding.md"
+  },
+  "R:xdi0018:institution#1": {
+   "citation": "2018; CHI, 2020",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-discourse-research-grounding.md"
+  },
+  "R:xdi0018:institution#2": {
+   "citation": "2018; CHI, 2020",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-discourse-research-grounding.md"
+  },
+  "R:xdi0018:institution#3": {
+   "citation": "2018; CHI, 2020",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-discourse-research-grounding.md"
+  },
+  "R:xdi0018:participants#1": {
+   "citation": "Shulman et al., Journal of Language and Social Psychology, 2020",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-discourse-research-grounding.md"
+  },
+  "R:xdi0018:participants#2": {
+   "citation": "Shulman et al., Journal of Language and Social Psychology, 2020",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-discourse-research-grounding.md"
+  },
+  "R:xdi0018:participants#3": {
+   "citation": "Shulman et al., Journal of Language and Social Psychology, 2020",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-discourse-research-grounding.md"
+  },
+  "R:xdi0018:participants#4": {
+   "citation": "Shulman et al., Journal of Language and Social Psychology, 2020",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-discourse-research-grounding.md"
+  },
+  "R:xdi0019:corrective-allocation#1": {
+   "citation": "Karpowitz, Mendelberg and Shaker, 2012",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-discourse-research-grounding.md"
+  },
+  "R:xdi0019:corrective-allocation#2": {
+   "citation": "Karpowitz, Mendelberg and Shaker, 2012",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-discourse-research-grounding.md"
+  },
+  "R:xdi0019:corrective-allocation#3": {
+   "citation": "Karpowitz, Mendelberg and Shaker, 2012",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-discourse-research-grounding.md"
+  },
+  "R:xdi0019:equal-allocation#1": {
+   "citation": "Karpowitz, Mendelberg & Shaker, American Political Science Review, 2012",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-discourse-research-grounding.md"
+  },
+  "R:xdi0019:equal-allocation#2": {
+   "citation": "Karpowitz, Mendelberg & Shaker, American Political Science Review, 2012",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-discourse-research-grounding.md"
+  },
+  "R:xdi0019:equal-allocation#3": {
+   "citation": "Karpowitz, Mendelberg & Shaker, American Political Science Review, 2012",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-discourse-research-grounding.md"
+  },
+  "R:xdi0020:assembly#1": {
+   "citation": "Fishkin, 2009, via Involve",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-discourse-research-grounding.md"
+  },
+  "R:xdi0020:assembly#2": {
+   "citation": "Fishkin, 2009, via Involve",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-discourse-research-grounding.md"
+  },
+  "R:xdi0020:assembly#3": {
+   "citation": "Fishkin, 2009, via Involve",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-discourse-research-grounding.md"
+  },
+  "R:xdi0020:facilitator#1": {
+   "citation": "OECD, 2020",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-discourse-research-grounding.md"
+  },
+  "R:xdi0020:facilitator#2": {
+   "citation": "OECD, 2020",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-discourse-research-grounding.md"
+  },
+  "R:xdi0020:facilitator#3": {
+   "citation": "OECD, 2020",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-discourse-research-grounding.md"
+  },
+  "R:xdi0020:facilitator#4": {
+   "citation": "OECD, 2020",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-discourse-research-grounding.md"
+  },
+  "R:xdi0021:bias-correction#1": {
+   "citation": "Karpowitz, Mendelberg and Shaker, 2012",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-discourse-research-grounding.md"
+  },
+  "R:xdi0021:bias-correction#2": {
+   "citation": "Karpowitz, Mendelberg and Shaker, 2012",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-discourse-research-grounding.md"
+  },
+  "R:xdi0021:bias-correction#3": {
+   "citation": "Karpowitz, Mendelberg and Shaker, 2012",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-discourse-research-grounding.md"
+  },
+  "R:xdi0021:track-record#1": {
+   "citation": "Tetlock, Expert Political Judgment, Princeton, 2005",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-discourse-research-grounding.md"
+  },
+  "R:xdi0021:track-record#2": {
+   "citation": "Tetlock, Expert Political Judgment, Princeton, 2005",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-discourse-research-grounding.md"
+  },
+  "R:xdi0021:track-record#3": {
+   "citation": "Tetlock, Expert Political Judgment, Princeton, 2005",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-discourse-research-grounding.md"
+  },
+  "R:xdi0022:mandated-leadership#1": {
+   "citation": "Peebles, Massey University DBA thesis, 2010",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-discourse-research-grounding.md"
+  },
+  "R:xdi0022:mandated-leadership#2": {
+   "citation": "Peebles, Massey University DBA thesis, 2010",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-discourse-research-grounding.md"
+  },
+  "R:xdi0022:mandated-leadership#3": {
+   "citation": "Peebles, Massey University DBA thesis, 2010",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-discourse-research-grounding.md"
+  },
+  "R:xdi0022:members#1": {
+   "citation": "Peebles, Massey University DBA thesis, 2010",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-discourse-research-grounding.md"
+  },
+  "R:xdi0022:members#2": {
+   "citation": "Peebles, Massey University DBA thesis, 2010",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-discourse-research-grounding.md"
+  },
+  "R:xdi0022:members#3": {
+   "citation": "Peebles, Massey University DBA thesis, 2010",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-discourse-research-grounding.md"
+  },
+  "R:xdi0023:confidentiality#1": {
+   "citation": "Meade & Stasavage, 2008; Social Science Journal, 2017",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-discourse-research-grounding.md"
+  },
+  "R:xdi0023:confidentiality#2": {
+   "citation": "Meade & Stasavage, 2008; Social Science Journal, 2017",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-discourse-research-grounding.md"
+  },
+  "R:xdi0023:confidentiality#3": {
+   "citation": "Meade & Stasavage, 2008; Social Science Journal, 2017",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-discourse-research-grounding.md"
+  },
+  "R:xdi0023:public-accountability#1": {
+   "citation": "— (no reliable statistic; holder-voice reason assessed against pole sources above)",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-discourse-research-grounding.md"
+  },
+  "R:xdi0023:public-accountability#2": {
+   "citation": "— (no reliable statistic; holder-voice reason assessed against pole sources above)",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-discourse-research-grounding.md"
+  },
+  "R:xdi0023:public-accountability#3": {
+   "citation": "— (no reliable statistic; holder-voice reason assessed against pole sources above)",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-discourse-research-grounding.md"
+  },
+  "R:xdi0024:contestability#1": {
+   "citation": "pole sources as cited in statistic verdict above",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-discourse-research-grounding.md"
+  },
+  "R:xdi0024:contestability#2": {
+   "citation": "pole sources as cited in statistic verdict above",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-discourse-research-grounding.md"
+  },
+  "R:xdi0024:contestability#3": {
+   "citation": "pole sources as cited in statistic verdict above",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-discourse-research-grounding.md"
+  },
+  "R:xdi0024:mandate-stability#1": {
+   "citation": "— (no reliable statistic; holder-voice reason assessed against pole sources above)",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-discourse-research-grounding.md"
+  },
+  "R:xdi0024:mandate-stability#2": {
+   "citation": "— (no reliable statistic; holder-voice reason assessed against pole sources above)",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-discourse-research-grounding.md"
+  },
+  "R:xdi0024:mandate-stability#3": {
+   "citation": "— (no reliable statistic; holder-voice reason assessed against pole sources above)",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-discourse-research-grounding.md"
+  },
+  "R:xdi0025:consensus#1": {
+   "citation": "Karpowitz, Mendelberg and Shaker, 2012",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-discourse-research-grounding.md"
+  },
+  "R:xdi0025:consensus#2": {
+   "citation": "Karpowitz, Mendelberg and Shaker, 2012",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-discourse-research-grounding.md"
+  },
+  "R:xdi0025:consensus#3": {
+   "citation": "Karpowitz, Mendelberg and Shaker, 2012",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-discourse-research-grounding.md"
+  },
+  "R:xdi0025:delegation#1": {
+   "citation": "Cloutier, Politics and Governance, 2026; surveys of 97 MPs and 366 staffers, 2023",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-discourse-research-grounding.md"
+  },
+  "R:xdi0025:delegation#2": {
+   "citation": "Cloutier, Politics and Governance, 2026; surveys of 97 MPs and 366 staffers, 2023",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-discourse-research-grounding.md"
+  },
+  "R:xdi0025:delegation#3": {
+   "citation": "Cloutier, Politics and Governance, 2026; surveys of 97 MPs and 366 staffers, 2023",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-discourse-research-grounding.md"
+  },
+  "R:xdi0025:majority#1": {
+   "citation": "referendum of 25 May 2018",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-discourse-research-grounding.md"
+  },
+  "R:xdi0025:majority#2": {
+   "citation": "referendum of 25 May 2018",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-discourse-research-grounding.md"
+  },
+  "R:xdi0025:majority#3": {
+   "citation": "referendum of 25 May 2018",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-discourse-research-grounding.md"
+  },
+  "R:xdi0026:common-reasons#1": {
+   "citation": "— (no reliable statistic; holder-voice reason assessed against pole sources above)",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-discourse-research-grounding.md"
+  },
+  "R:xdi0026:common-reasons#2": {
+   "citation": "— (no reliable statistic; holder-voice reason assessed against pole sources above)",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-discourse-research-grounding.md"
+  },
+  "R:xdi0026:common-reasons#3": {
+   "citation": "— (no reliable statistic; holder-voice reason assessed against pole sources above)",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-discourse-research-grounding.md"
+  },
+  "R:xdi0026:overlapping-reasons#1": {
+   "citation": "— (no reliable statistic; holder-voice reason assessed against pole sources above)",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-discourse-research-grounding.md"
+  },
+  "R:xdi0026:overlapping-reasons#2": {
+   "citation": "— (no reliable statistic; holder-voice reason assessed against pole sources above)",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-discourse-research-grounding.md"
+  },
+  "R:xdi0026:overlapping-reasons#3": {
+   "citation": "— (no reliable statistic; holder-voice reason assessed against pole sources above)",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-discourse-research-grounding.md"
+  },
+  "R:xdi0027:local-discretion#1": {
+   "citation": "Gallup Governance survey, September 2023",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-discourse-research-grounding.md"
+  },
+  "R:xdi0027:local-discretion#2": {
+   "citation": "Gallup Governance survey, September 2023",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-discourse-research-grounding.md"
+  },
+  "R:xdi0027:local-discretion#3": {
+   "citation": "Gallup Governance survey, September 2023",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-discourse-research-grounding.md"
+  },
+  "R:xdi0027:uniform-rule#1": {
+   "citation": "Gallup, 1989",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-discourse-research-grounding.md"
+  },
+  "R:xdi0027:uniform-rule#2": {
+   "citation": "Gallup, 1989",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-discourse-research-grounding.md"
+  },
+  "R:xdi0027:uniform-rule#3": {
+   "citation": "Gallup, 1989",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-discourse-research-grounding.md"
+  },
+  "R:xdi0028:pilot#1": {
+   "citation": "ANU/CSMR, 2018",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-discourse-research-grounding.md"
+  },
+  "R:xdi0028:pilot#2": {
+   "citation": "ANU/CSMR, 2018",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-discourse-research-grounding.md"
+  },
+  "R:xdi0028:pilot#3": {
+   "citation": "ANU/CSMR, 2018",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-discourse-research-grounding.md"
+  },
+  "R:xdi0028:uniform-adoption#1": {
+   "citation": "Harvard People Lab / Journal of Political Economy, 2024",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-discourse-research-grounding.md"
+  },
+  "R:xdi0028:uniform-adoption#2": {
+   "citation": "Harvard People Lab / Journal of Political Economy, 2024",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-discourse-research-grounding.md"
+  },
+  "R:xdi0028:uniform-adoption#3": {
+   "citation": "Harvard People Lab / Journal of Political Economy, 2024",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-discourse-research-grounding.md"
+  },
+  "R:xdi0029:override#1": {
+   "citation": "Monmouth University Poll, April 2021, n=800; Navigator, March 2021",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-discourse-research-grounding.md"
+  },
+  "R:xdi0029:override#2": {
+   "citation": "Monmouth University Poll, April 2021, n=800; Navigator, March 2021",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-discourse-research-grounding.md"
+  },
+  "R:xdi0029:override#3": {
+   "citation": "Monmouth University Poll, April 2021, n=800; Navigator, March 2021",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-discourse-research-grounding.md"
+  },
+  "R:xdi0029:veto#1": {
+   "citation": "Monmouth University Poll, April 2021, n=800; GW/HarrisX, September 2021",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-discourse-research-grounding.md"
+  },
+  "R:xdi0029:veto#2": {
+   "citation": "Monmouth University Poll, April 2021, n=800; GW/HarrisX, September 2021",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-discourse-research-grounding.md"
+  },
+  "R:xdi0029:veto#3": {
+   "citation": "Monmouth University Poll, April 2021, n=800; GW/HarrisX, September 2021",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-discourse-research-grounding.md"
+  },
+  "R:xdi0030:behavioral-compliance#1": {
+   "citation": "Asch, 1951/1956",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-discourse-research-grounding.md"
+  },
+  "R:xdi0030:behavioral-compliance#2": {
+   "citation": "Asch, 1951/1956",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-discourse-research-grounding.md"
+  },
+  "R:xdi0030:behavioral-compliance#3": {
+   "citation": "Asch, 1951/1956",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-discourse-research-grounding.md"
+  },
+  "R:xdi0030:public-endorsement#1": {
+   "citation": "Asch, 1951/1956",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-discourse-research-grounding.md"
+  },
+  "R:xdi0030:public-endorsement#2": {
+   "citation": "Asch, 1951/1956",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-discourse-research-grounding.md"
+  },
+  "R:xdi0030:public-endorsement#3": {
+   "citation": "Asch, 1951/1956",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-discourse-research-grounding.md"
+  },
+  "R:xdi0031:mission-eligibility#1": {
+   "citation": "— (no reliable statistic; holder-voice reason assessed against pole sources above)",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-discourse-research-grounding.md"
+  },
+  "R:xdi0031:mission-eligibility#2": {
+   "citation": "— (no reliable statistic; holder-voice reason assessed against pole sources above)",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-discourse-research-grounding.md"
+  },
+  "R:xdi0031:mission-eligibility#3": {
+   "citation": "— (no reliable statistic; holder-voice reason assessed against pole sources above)",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-discourse-research-grounding.md"
+  },
+  "R:xdi0031:open-eligibility#1": {
+   "citation": "— (no reliable statistic; holder-voice reason assessed against pole sources above)",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-discourse-research-grounding.md"
+  },
+  "R:xdi0031:open-eligibility#2": {
+   "citation": "— (no reliable statistic; holder-voice reason assessed against pole sources above)",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-discourse-research-grounding.md"
+  },
+  "R:xdi0031:open-eligibility#3": {
+   "citation": "— (no reliable statistic; holder-voice reason assessed against pole sources above)",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-discourse-research-grounding.md"
+  },
+  "R:xdi0032:noninterference#1": {
+   "citation": "General Social Survey Stouffer items, reported by Davis, 2008",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-discourse-research-grounding.md"
+  },
+  "R:xdi0032:noninterference#2": {
+   "citation": "General Social Survey Stouffer items, reported by Davis, 2008",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-discourse-research-grounding.md"
+  },
+  "R:xdi0032:noninterference#3": {
+   "citation": "General Social Survey Stouffer items, reported by Davis, 2008",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-discourse-research-grounding.md"
+  },
+  "R:xdi0032:recognition#1": {
+   "citation": "— (no reliable statistic; holder-voice reason assessed against pole sources above)",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-discourse-research-grounding.md"
+  },
+  "R:xdi0032:recognition#2": {
+   "citation": "— (no reliable statistic; holder-voice reason assessed against pole sources above)",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-discourse-research-grounding.md"
+  },
+  "R:xdi0032:recognition#3": {
+   "citation": "— (no reliable statistic; holder-voice reason assessed against pole sources above)",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-discourse-research-grounding.md"
+  },
+  "R:xdi0033:associational-autonomy#1": {
+   "citation": "— (no reliable statistic; holder-voice reason assessed against pole sources above)",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-discourse-research-grounding.md"
+  },
+  "R:xdi0033:associational-autonomy#2": {
+   "citation": "— (no reliable statistic; holder-voice reason assessed against pole sources above)",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-discourse-research-grounding.md"
+  },
+  "R:xdi0033:associational-autonomy#3": {
+   "citation": "— (no reliable statistic; holder-voice reason assessed against pole sources above)",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-discourse-research-grounding.md"
+  },
+  "R:xdi0033:associational-autonomy#4": {
+   "citation": "— (no reliable statistic; holder-voice reason assessed against pole sources above)",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-discourse-research-grounding.md"
+  },
+  "R:xdi0033:external-accountability#1": {
+   "citation": "— (no reliable statistic; holder-voice reason assessed against pole sources above)",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-discourse-research-grounding.md"
+  },
+  "R:xdi0033:external-accountability#2": {
+   "citation": "— (no reliable statistic; holder-voice reason assessed against pole sources above)",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-discourse-research-grounding.md"
+  },
+  "R:xdi0033:external-accountability#3": {
+   "citation": "— (no reliable statistic; holder-voice reason assessed against pole sources above)",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-discourse-research-grounding.md"
+  },
+  "R:xdi0034:freedom-to-leave#1": {
+   "citation": "Pew Religious Landscape Study, 2015, n=35,071",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-discourse-research-grounding.md"
+  },
+  "R:xdi0034:freedom-to-leave#2": {
+   "citation": "Pew Religious Landscape Study, 2015, n=35,071",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-discourse-research-grounding.md"
+  },
+  "R:xdi0034:freedom-to-leave#3": {
+   "citation": "Pew Religious Landscape Study, 2015, n=35,071",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-discourse-research-grounding.md"
+  },
+  "R:xdi0034:loyalty#1": {
+   "citation": "— (no reliable statistic; holder-voice reason assessed against pole sources above)",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-discourse-research-grounding.md"
+  },
+  "R:xdi0034:loyalty#2": {
+   "citation": "— (no reliable statistic; holder-voice reason assessed against pole sources above)",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-discourse-research-grounding.md"
+  },
+  "R:xdi0034:loyalty#3": {
+   "citation": "— (no reliable statistic; holder-voice reason assessed against pole sources above)",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-discourse-research-grounding.md"
+  },
+  "R:xdi0035:common-institution#1": {
+   "citation": "pole sources as cited in statistic verdict above",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-discourse-research-grounding.md"
+  },
+  "R:xdi0035:common-institution#2": {
+   "citation": "pole sources as cited in statistic verdict above",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-discourse-research-grounding.md"
+  },
+  "R:xdi0035:common-institution#3": {
+   "citation": "pole sources as cited in statistic verdict above",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-discourse-research-grounding.md"
+  },
+  "R:xdi0035:parallel-institutions#1": {
+   "citation": "pole sources as cited in statistic verdict above",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-discourse-research-grounding.md"
+  },
+  "R:xdi0035:parallel-institutions#2": {
+   "citation": "pole sources as cited in statistic verdict above",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-discourse-research-grounding.md"
+  },
+  "R:xdi0035:parallel-institutions#3": {
+   "citation": "pole sources as cited in statistic verdict above",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-discourse-research-grounding.md"
+  },
+  "R:xdi0036:collective-authorization#1": {
+   "citation": "— (no reliable statistic; holder-voice reason assessed against pole sources above)",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-discourse-research-grounding.md"
+  },
+  "R:xdi0036:collective-authorization#2": {
+   "citation": "— (no reliable statistic; holder-voice reason assessed against pole sources above)",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-discourse-research-grounding.md"
+  },
+  "R:xdi0036:collective-authorization#3": {
+   "citation": "— (no reliable statistic; holder-voice reason assessed against pole sources above)",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-discourse-research-grounding.md"
+  },
+  "R:xdi0036:individual-discretion#1": {
+   "citation": "— (no reliable statistic; holder-voice reason assessed against pole sources above)",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-discourse-research-grounding.md"
+  },
+  "R:xdi0036:individual-discretion#2": {
+   "citation": "— (no reliable statistic; holder-voice reason assessed against pole sources above)",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-discourse-research-grounding.md"
+  },
+  "R:xdi0036:individual-discretion#3": {
+   "citation": "— (no reliable statistic; holder-voice reason assessed against pole sources above)",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-discourse-research-grounding.md"
+  },
+  "R:xdi0037:consent#1": {
+   "citation": "Rosenzweig & Wilson, Studies in Comparative International Development, 2022",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-discourse-research-grounding.md"
+  },
+  "R:xdi0037:consent#2": {
+   "citation": "Rosenzweig & Wilson, Studies in Comparative International Development, 2022",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-discourse-research-grounding.md"
+  },
+  "R:xdi0037:consent#3": {
+   "citation": "Rosenzweig & Wilson, Studies in Comparative International Development, 2022",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-discourse-research-grounding.md"
+  },
+  "R:xdi0037:consent#4": {
+   "citation": "Rosenzweig & Wilson, Studies in Comparative International Development, 2022",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-discourse-research-grounding.md"
+  },
+  "R:xdi0037:relationship#1": {
+   "citation": "Rosenzweig & Wilson, Studies in Comparative International Development, 2022; n=502",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-discourse-research-grounding.md"
+  },
+  "R:xdi0037:relationship#2": {
+   "citation": "Rosenzweig & Wilson, Studies in Comparative International Development, 2022; n=502",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-discourse-research-grounding.md"
+  },
+  "R:xdi0037:relationship#3": {
+   "citation": "Rosenzweig & Wilson, Studies in Comparative International Development, 2022; n=502",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-discourse-research-grounding.md"
+  },
+  "R:xdi0038:impartiality#1": {
+   "citation": "pole sources as cited in statistic verdict above",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-discourse-research-grounding.md"
+  },
+  "R:xdi0038:impartiality#2": {
+   "citation": "pole sources as cited in statistic verdict above",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-discourse-research-grounding.md"
+  },
+  "R:xdi0038:impartiality#3": {
+   "citation": "pole sources as cited in statistic verdict above",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-discourse-research-grounding.md"
+  },
+  "R:xdi0038:partiality#1": {
+   "citation": "Small, Loewenstein & Slovic, 2007, n=159",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-discourse-research-grounding.md"
+  },
+  "R:xdi0038:partiality#2": {
+   "citation": "Small, Loewenstein & Slovic, 2007, n=159",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-discourse-research-grounding.md"
+  },
+  "R:xdi0038:partiality#3": {
+   "citation": "Small, Loewenstein & Slovic, 2007, n=159",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-discourse-research-grounding.md"
+  },
+  "R:xdi0039:mutuality#1": {
+   "citation": "Oosterbeek, Sloof & van de Kuilen, 2004",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-discourse-research-grounding.md"
+  },
+  "R:xdi0039:mutuality#2": {
+   "citation": "Oosterbeek, Sloof & van de Kuilen, 2004",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-discourse-research-grounding.md"
+  },
+  "R:xdi0039:mutuality#3": {
+   "citation": "Oosterbeek, Sloof & van de Kuilen, 2004",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-discourse-research-grounding.md"
+  },
+  "R:xdi0039:unconditional-aid#1": {
+   "citation": "pole sources as cited in statistic verdict above",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-discourse-research-grounding.md"
+  },
+  "R:xdi0039:unconditional-aid#2": {
+   "citation": "pole sources as cited in statistic verdict above",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-discourse-research-grounding.md"
+  },
+  "R:xdi0039:unconditional-aid#3": {
+   "citation": "pole sources as cited in statistic verdict above",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-discourse-research-grounding.md"
+  },
+  "R:xdi0039:unconditional-aid#4": {
+   "citation": "pole sources as cited in statistic verdict above",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-discourse-research-grounding.md"
+  },
+  "R:xdi0040:earned-trust#1": {
+   "citation": "Games and Economic Behavior, 1995",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-discourse-research-grounding.md"
+  },
+  "R:xdi0040:earned-trust#2": {
+   "citation": "Games and Economic Behavior, 1995",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-discourse-research-grounding.md"
+  },
+  "R:xdi0040:earned-trust#3": {
+   "citation": "Games and Economic Behavior, 1995",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-discourse-research-grounding.md"
+  },
+  "R:xdi0040:extended-trust#1": {
+   "citation": "General Social Survey, reported by Pew Research Center, 2025",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-discourse-research-grounding.md"
+  },
+  "R:xdi0040:extended-trust#2": {
+   "citation": "General Social Survey, reported by Pew Research Center, 2025",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-discourse-research-grounding.md"
+  },
+  "R:xdi0040:extended-trust#3": {
+   "citation": "General Social Survey, reported by Pew Research Center, 2025",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-discourse-research-grounding.md"
+  },
+  "R:xdi0040:extended-trust#4": {
+   "citation": "General Social Survey, reported by Pew Research Center, 2025",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-discourse-research-grounding.md"
+  },
+  "R:xdi0041:individual-independence#1": {
+   "citation": "Pew Global Attitudes Project, 2011",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-discourse-research-grounding.md"
+  },
+  "R:xdi0041:individual-independence#2": {
+   "citation": "Pew Global Attitudes Project, 2011",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-discourse-research-grounding.md"
+  },
+  "R:xdi0041:individual-independence#3": {
+   "citation": "Pew Global Attitudes Project, 2011",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-discourse-research-grounding.md"
+  },
+  "R:xdi0041:individual-independence#4": {
+   "citation": "Pew Global Attitudes Project, 2011",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-discourse-research-grounding.md"
+  },
+  "R:xdi0041:shared-identity#1": {
+   "citation": "Tajfel et al., 1971",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-discourse-research-grounding.md"
+  },
+  "R:xdi0041:shared-identity#2": {
+   "citation": "Tajfel et al., 1971",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-discourse-research-grounding.md"
+  },
+  "R:xdi0041:shared-identity#3": {
+   "citation": "Tajfel et al., 1971",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-discourse-research-grounding.md"
+  },
+  "R:xdi0042:individuals#1": {
+   "citation": "Pew Research Center, April 2017, n=1,501",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-discourse-research-grounding.md"
+  },
+  "R:xdi0042:individuals#2": {
+   "citation": "Pew Research Center, April 2017, n=1,501",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-discourse-research-grounding.md"
+  },
+  "R:xdi0042:individuals#3": {
+   "citation": "Pew Research Center, April 2017, n=1,501",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-discourse-research-grounding.md"
+  },
+  "R:xdi0042:individuals#4": {
+   "citation": "Pew Research Center, April 2017, n=1,501",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-discourse-research-grounding.md"
+  },
+  "R:xdi0042:institutions#1": {
+   "citation": "Pew Research Center, April 2017, n=1,501",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-discourse-research-grounding.md"
+  },
+  "R:xdi0042:institutions#2": {
+   "citation": "Pew Research Center, April 2017, n=1,501",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-discourse-research-grounding.md"
+  },
+  "R:xdi0042:institutions#3": {
+   "citation": "Pew Research Center, April 2017, n=1,501",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-discourse-research-grounding.md"
+  },
+  "R:xdi0043:disengagement#1": {
+   "citation": "Pew Research Center, 2022",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-discourse-research-grounding.md"
+  },
+  "R:xdi0043:disengagement#2": {
+   "citation": "Pew Research Center, 2022",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-discourse-research-grounding.md"
+  },
+  "R:xdi0043:disengagement#3": {
+   "citation": "Pew Research Center, 2022",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-discourse-research-grounding.md"
+  },
+  "R:xdi0043:further-engagement#1": {
+   "citation": "Fishkin and Diamond, reported 2020",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-discourse-research-grounding.md"
+  },
+  "R:xdi0043:further-engagement#2": {
+   "citation": "Fishkin and Diamond, reported 2020",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-discourse-research-grounding.md"
+  },
+  "R:xdi0043:further-engagement#3": {
+   "citation": "Fishkin and Diamond, reported 2020",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-discourse-research-grounding.md"
+  },
+  "R:xdi0043:further-engagement#4": {
+   "citation": "Fishkin and Diamond, reported 2020",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-discourse-research-grounding.md"
+  },
+  "R:xdi0044:restorative-response#1": {
+   "citation": "Sherman and Strang, 2007",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-discourse-research-grounding.md"
+  },
+  "R:xdi0044:restorative-response#2": {
+   "citation": "Sherman and Strang, 2007",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-discourse-research-grounding.md"
+  },
+  "R:xdi0044:restorative-response#3": {
+   "citation": "Sherman and Strang, 2007",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-discourse-research-grounding.md"
+  },
+  "R:xdi0044:restorative-response#4": {
+   "citation": "Sherman and Strang, 2007",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-discourse-research-grounding.md"
+  },
+  "R:xdi0044:sanctions#1": {
+   "citation": "Nagin, Deterrence in the Twenty-First Century, 2013; National Institute of Justice, 2016",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-discourse-research-grounding.md"
+  },
+  "R:xdi0044:sanctions#2": {
+   "citation": "Nagin, Deterrence in the Twenty-First Century, 2013; National Institute of Justice, 2016",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-discourse-research-grounding.md"
+  },
+  "R:xdi0044:sanctions#3": {
+   "citation": "Nagin, Deterrence in the Twenty-First Century, 2013; National Institute of Justice, 2016",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-discourse-research-grounding.md"
+  },
+  "R:xdi0045:protected-distance#1": {
+   "citation": "Fetzer Institute, 2010, n=1,000",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-discourse-research-grounding.md"
+  },
+  "R:xdi0045:protected-distance#2": {
+   "citation": "Fetzer Institute, 2010, n=1,000",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-discourse-research-grounding.md"
+  },
+  "R:xdi0045:protected-distance#3": {
+   "citation": "Fetzer Institute, 2010, n=1,000",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-discourse-research-grounding.md"
+  },
+  "R:xdi0045:renewed-relationship#1": {
+   "citation": "Fetzer Institute, Survey of Love and Forgiveness, 2010, n=1,000",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-discourse-research-grounding.md"
+  },
+  "R:xdi0045:renewed-relationship#2": {
+   "citation": "Fetzer Institute, Survey of Love and Forgiveness, 2010, n=1,000",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-discourse-research-grounding.md"
+  },
+  "R:xdi0045:renewed-relationship#3": {
+   "citation": "Fetzer Institute, Survey of Love and Forgiveness, 2010, n=1,000",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-discourse-research-grounding.md"
+  },
+  "R:xdi0046:procedural-fairness#1": {
+   "citation": "Brett, Barsness & Goldberg, Negotiation Journal, 1996",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-discourse-research-grounding.md"
+  },
+  "R:xdi0046:procedural-fairness#2": {
+   "citation": "Brett, Barsness & Goldberg, Negotiation Journal, 1996",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-discourse-research-grounding.md"
+  },
+  "R:xdi0046:procedural-fairness#3": {
+   "citation": "Brett, Barsness & Goldberg, Negotiation Journal, 1996",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-discourse-research-grounding.md"
+  },
+  "R:xdi0046:settlement#1": {
+   "citation": "Michigan State Court Administrative Office, 2010",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-discourse-research-grounding.md"
+  },
+  "R:xdi0046:settlement#2": {
+   "citation": "Michigan State Court Administrative Office, 2010",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-discourse-research-grounding.md"
+  },
+  "R:xdi0046:settlement#3": {
+   "citation": "Michigan State Court Administrative Office, 2010",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-discourse-research-grounding.md"
+  },
+  "R:xdi0046:understanding#1": {
+   "citation": "Michigan State Court Administrative Office, 2010",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-discourse-research-grounding.md"
+  },
+  "R:xdi0046:understanding#2": {
+   "citation": "Michigan State Court Administrative Office, 2010",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-discourse-research-grounding.md"
+  },
+  "R:xdi0046:understanding#3": {
+   "citation": "Michigan State Court Administrative Office, 2010",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-discourse-research-grounding.md"
+  },
+  "R:xdi0047:conditional-retention#1": {
+   "citation": "— (no reliable statistic; holder-voice reason assessed against pole sources above)",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-discourse-research-grounding.md"
+  },
+  "R:xdi0047:conditional-retention#2": {
+   "citation": "— (no reliable statistic; holder-voice reason assessed against pole sources above)",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-discourse-research-grounding.md"
+  },
+  "R:xdi0047:conditional-retention#3": {
+   "citation": "— (no reliable statistic; holder-voice reason assessed against pole sources above)",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-discourse-research-grounding.md"
+  },
+  "R:xdi0047:removal#1": {
+   "citation": "pole sources as cited in statistic verdict above",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-discourse-research-grounding.md"
+  },
+  "R:xdi0047:removal#2": {
+   "citation": "pole sources as cited in statistic verdict above",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-discourse-research-grounding.md"
+  },
+  "R:xdi0047:removal#3": {
+   "citation": "pole sources as cited in statistic verdict above",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-discourse-research-grounding.md"
+  },
+  "R:xdi0048:external-voice#1": {
+   "citation": "Ethics & Compliance Initiative, Global Business Ethics Survey, 2018",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-discourse-research-grounding.md"
+  },
+  "R:xdi0048:external-voice#2": {
+   "citation": "Ethics & Compliance Initiative, Global Business Ethics Survey, 2018",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-discourse-research-grounding.md"
+  },
+  "R:xdi0048:external-voice#3": {
+   "citation": "Ethics & Compliance Initiative, Global Business Ethics Survey, 2018",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-discourse-research-grounding.md"
+  },
+  "R:xdi0048:internal-voice#1": {
+   "citation": "Ethics & Compliance Initiative, Global Business Ethics Survey, 2018",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-discourse-research-grounding.md"
+  },
+  "R:xdi0048:internal-voice#2": {
+   "citation": "Ethics & Compliance Initiative, Global Business Ethics Survey, 2018",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-discourse-research-grounding.md"
+  },
+  "R:xdi0048:internal-voice#3": {
+   "citation": "Ethics & Compliance Initiative, Global Business Ethics Survey, 2018",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-discourse-research-grounding.md"
+  },
+  "R:xdi0049:end#1": {
+   "citation": "Mastroianni et al., PNAS, 2021",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-discourse-research-grounding.md"
+  },
+  "R:xdi0049:end#2": {
+   "citation": "Mastroianni et al., PNAS, 2021",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-discourse-research-grounding.md"
+  },
+  "R:xdi0049:end#3": {
+   "citation": "Mastroianni et al., PNAS, 2021",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-discourse-research-grounding.md"
+  },
+  "R:xdi0049:end#4": {
+   "citation": "Mastroianni et al., PNAS, 2021",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-discourse-research-grounding.md"
+  },
+  "R:xdi0049:persist#1": {
+   "citation": "Wood and Porter, 2019",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-discourse-research-grounding.md"
+  },
+  "R:xdi0049:persist#2": {
+   "citation": "Wood and Porter, 2019",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-discourse-research-grounding.md"
+  },
+  "R:xdi0049:persist#3": {
+   "citation": "Wood and Porter, 2019",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-discourse-research-grounding.md"
+  },
+  "R:xdi0050:engage#1": {
+   "citation": "YouGov, October 2014, n=1,125",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-discourse-research-grounding.md"
+  },
+  "R:xdi0050:engage#2": {
+   "citation": "YouGov, October 2014, n=1,125",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-discourse-research-grounding.md"
+  },
+  "R:xdi0050:engage#3": {
+   "citation": "YouGov, October 2014, n=1,125",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-discourse-research-grounding.md"
+  },
+  "R:xdi0050:exclude#1": {
+   "citation": "YouGov, October 2014, n=1,125",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-discourse-research-grounding.md"
+  },
+  "R:xdi0050:exclude#2": {
+   "citation": "YouGov, October 2014, n=1,125",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-discourse-research-grounding.md"
+  },
+  "R:xdi0050:exclude#3": {
+   "citation": "YouGov, October 2014, n=1,125",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-discourse-research-grounding.md"
+  },
+  "R:xdi0051:failure#1": {
+   "citation": "Gallup, 2024",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-discourse-research-grounding.md"
+  },
+  "R:xdi0051:failure#2": {
+   "citation": "Gallup, 2024",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-discourse-research-grounding.md"
+  },
+  "R:xdi0051:verdict#1": {
+   "citation": "pole sources as cited in statistic verdict above",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-discourse-research-grounding.md"
+  },
+  "R:xdi0051:verdict#2": {
+   "citation": "pole sources as cited in statistic verdict above",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-discourse-research-grounding.md"
+  },
+  "R:xdi0051:verdict#3": {
+   "citation": "pole sources as cited in statistic verdict above",
+   "url": null,
+   "decision": "keep",
+   "record": "docs/collaboration/RESEARCH/2026-12-15-clawdia-discourse-research-grounding.md"
+  }
+ },
+ "uncited": [
+  "R:xdi0015:bracket-emotion-in-inquiry#1",
+  "R:xdi0015:bracket-emotion-in-inquiry#2",
+  "R:xdi0015:bracket-emotion-in-inquiry#3",
+  "R:xdi0019:contextual-allocation#1",
+  "R:xdi0019:contextual-allocation#2",
+  "R:xdi0019:contextual-allocation#3",
+  "R:xdi0025:sortition#1",
+  "R:xdi0025:sortition#2",
+  "R:xdi0025:sortition#3",
+  "R:xdi0025:supermajority#1",
+  "R:xdi0025:supermajority#2",
+  "R:xdi0025:supermajority#3",
+  "R:xdi0045:civil-coexistence#1",
+  "R:xdi0045:civil-coexistence#2",
+  "R:xdi0045:civil-coexistence#3",
+  "R:xdi0047:temporary-suspension#1",
+  "R:xdi0047:temporary-suspension#2",
+  "R:xdi0047:temporary-suspension#3",
+  "R:xdi0049:pause-moderate-change-format#1",
+  "R:xdi0049:pause-moderate-change-format#2",
+  "R:xdi0049:pause-moderate-change-format#3"
+ ]
+}

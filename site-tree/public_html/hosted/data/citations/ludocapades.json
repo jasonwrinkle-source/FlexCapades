@@ -1,0 +1,610 @@
+{
+ "skin": "ludocapades",
+ "schema": "citations/1",
+ "generated": "2026-12-21",
+ "generated_from": [
+  "capades-skins:independent-research/clawdia-six-philia-revisions-2026-12-20/grounding/ludo-grounding.json",
+  "skin reason source fields"
+ ],
+ "note": "Per-reason citations parsed from grounding records. Absent reason_id = no stored citation (citation: null); design-hypothesis and unverified reasons are never cited. Evidence class stays on the reason in the skin JSON.",
+ "counts_verified_against_fresh_skin": true,
+ "counts": {
+  "reasons": 183,
+  "cited": 81,
+  "uncited": 102,
+  "stale_record_ids": 0,
+  "excluded": {}
+ },
+ "citations": {
+  "R:xlu0009:one-and-done#1": {
+   "citation": "holder-voice: https://itch.io/post/14507218",
+   "url": "https://itch.io/post/14507218",
+   "decision": "holder-voice",
+   "record": "skin reason source field"
+  },
+  "R:xlu0009:one-and-done#2": {
+   "citation": "holder-voice: https://www.resetera.com/threads/times-where-an-rpg-forced-you-to-shut-up-and-grind.709325/page-3",
+   "url": "https://www.resetera.com/threads/times-where-an-rpg-forced-you-to-shut-up-and-grind.709325/page-3",
+   "decision": "holder-voice",
+   "record": "skin reason source field"
+  },
+  "R:xlu0009:one-and-done#3": {
+   "citation": "holder-voice: https://www.neogaf.com/threads/when-i-finish-a-game-i-move-on.701038/",
+   "url": "https://www.neogaf.com/threads/when-i-finish-a-game-i-move-on.701038/",
+   "decision": "holder-voice",
+   "record": "skin reason source field"
+  },
+  "R:xlu0010:opacity-to-probe#1": {
+   "citation": "holder-voice: https://unmappedworlds.com/posts/ugh-im-too-good-at-reading-games/",
+   "url": "https://unmappedworlds.com/posts/ugh-im-too-good-at-reading-games/",
+   "decision": "holder-voice",
+   "record": "skin reason source field"
+  },
+  "R:xlu0010:opacity-to-probe#2": {
+   "citation": "holder-voice: https://www.polygon.com/gta-5-mount-chiliad-mystery-unsolvable-broke-fans/",
+   "url": "https://www.polygon.com/gta-5-mount-chiliad-mystery-unsolvable-broke-fans/",
+   "decision": "holder-voice",
+   "record": "skin reason source field"
+  },
+  "R:xlu0010:opacity-to-probe#3": {
+   "citation": "holder-voice: https://www.polygon.com/gta-5-mount-chiliad-mystery-unsolvable-broke-fans/",
+   "url": "https://www.polygon.com/gta-5-mount-chiliad-mystery-unsolvable-broke-fans/",
+   "decision": "holder-voice",
+   "record": "skin reason source field"
+  },
+  "R:xlu0011:fixed-intended-difficulty#1": {
+   "citation": "holder-voice: https://grauwacht.substack.com/p/against-the-extermination-of-hard",
+   "url": "https://grauwacht.substack.com/p/against-the-extermination-of-hard",
+   "decision": "holder-voice",
+   "record": "skin reason source field"
+  },
+  "R:xlu0011:fixed-intended-difficulty#2": {
+   "citation": "holder-voice: https://www.resetera.com/threads/i-always-play-on-normal-difficulty-because-i-assume-that-devs-optimize-for-that-setting-the-most.134175/",
+   "url": "https://www.resetera.com/threads/i-always-play-on-normal-difficulty-because-i-assume-that-devs-optimize-for-that-setting-the-most.134175/",
+   "decision": "holder-voice",
+   "record": "skin reason source field"
+  },
+  "R:xlu0011:fixed-intended-difficulty#3": {
+   "citation": "holder-voice: https://www.resetera.com/threads/i-always-play-on-normal-difficulty-because-i-assume-that-devs-optimize-for-that-setting-the-most.134175/",
+   "url": "https://www.resetera.com/threads/i-always-play-on-normal-difficulty-because-i-assume-that-devs-optimize-for-that-setting-the-most.134175/",
+   "decision": "holder-voice",
+   "record": "skin reason source field"
+  },
+  "R:xlu0012:one-winner#1": {
+   "citation": "holder-voice: https://tabletopgamesblog.com/2021/11/16/all-tied-up-topic-discussion/",
+   "url": "https://tabletopgamesblog.com/2021/11/16/all-tied-up-topic-discussion/",
+   "decision": "holder-voice",
+   "record": "skin reason source field"
+  },
+  "R:xlu0012:one-winner#2": {
+   "citation": "holder-voice: https://tabletopgamesblog.com/2021/11/16/all-tied-up-topic-discussion/",
+   "url": "https://tabletopgamesblog.com/2021/11/16/all-tied-up-topic-discussion/",
+   "decision": "holder-voice",
+   "record": "skin reason source field"
+  },
+  "R:xlu0012:one-winner#3": {
+   "citation": "holder-voice: https://zamith.substack.com/p/why-some-gamers-cant-stand-playing",
+   "url": "https://zamith.substack.com/p/why-some-gamers-cant-stand-playing",
+   "decision": "holder-voice",
+   "record": "skin reason source field"
+  },
+  "R:xlu0013:a-caller#1": {
+   "citation": "holder-voice: https://forums-archive.eveonline.com/default.aspx?g=posts&m=1367322",
+   "url": "https://forums-archive.eveonline.com/default.aspx?g=posts&m=1367322",
+   "decision": "holder-voice",
+   "record": "skin reason source field"
+  },
+  "R:xlu0013:a-caller#2": {
+   "citation": "holder-voice: https://humboldtathletics.com/news/2013/4/30/ROWING_0430135857.aspx",
+   "url": "https://humboldtathletics.com/news/2013/4/30/ROWING_0430135857.aspx",
+   "decision": "holder-voice",
+   "record": "skin reason source field"
+  },
+  "R:xlu0013:a-caller#3": {
+   "citation": "holder-voice: https://humboldtathletics.com/news/2013/4/30/ROWING_0430135857.aspx",
+   "url": "https://humboldtathletics.com/news/2013/4/30/ROWING_0430135857.aspx",
+   "decision": "holder-voice",
+   "record": "skin reason source field"
+  },
+  "R:xlu0014:equal-footing#1": {
+   "citation": "holder-voice: https://www.chess.com/blog/sunnynguye/is-chess-really-a-fair-game",
+   "url": "https://www.chess.com/blog/sunnynguye/is-chess-really-a-fair-game",
+   "decision": "holder-voice",
+   "record": "skin reason source field"
+  },
+  "R:xlu0014:equal-footing#2": {
+   "citation": "holder-voice: https://forum.square-enix.com/ffxiv/threads/506942-Healing-MSQ-Duties-Is-Incredibly-Dull?mode=hybrid",
+   "url": "https://forum.square-enix.com/ffxiv/threads/506942-Healing-MSQ-Duties-Is-Incredibly-Dull?mode=hybrid",
+   "decision": "holder-voice",
+   "record": "skin reason source field"
+  },
+  "R:xlu0014:equal-footing#3": {
+   "citation": "holder-voice: https://forum.square-enix.com/ffxiv/printthread.php?t=79849&pp=40",
+   "url": "https://forum.square-enix.com/ffxiv/printthread.php?t=79849&pp=40",
+   "decision": "holder-voice",
+   "record": "skin reason source field"
+  },
+  "R:xlu0018:known-group-only#1": {
+   "citation": "holder-voice: https://bht-club-game.com/roast-responsibly-friendly-trash-talk-guide/",
+   "url": "https://bht-club-game.com/roast-responsibly-friendly-trash-talk-guide/",
+   "decision": "holder-voice",
+   "record": "skin reason source field"
+  },
+  "R:xlu0018:known-group-only#2": {
+   "citation": "holder-voice: https://steamcommunity.com/app/2183900/discussions/0/4852156831398431915",
+   "url": "https://steamcommunity.com/app/2183900/discussions/0/4852156831398431915",
+   "decision": "holder-voice",
+   "record": "skin reason source field"
+  },
+  "R:xlu0018:known-group-only#3": {
+   "citation": "holder-voice: https://www.fitbizhouse.com/2026/10/how-to-host-game-night-adults-will.html",
+   "url": "https://www.fitbizhouse.com/2026/10/how-to-host-game-night-adults-will.html",
+   "decision": "holder-voice",
+   "record": "skin reason source field"
+  },
+  "R:xlu0019:identical-start#1": {
+   "citation": "holder-voice: https://thesandtrap.com/forums/topic/83884-league-tournament-opponent-preference/",
+   "url": "https://thesandtrap.com/forums/topic/83884-league-tournament-opponent-preference/",
+   "decision": "holder-voice",
+   "record": "skin reason source field"
+  },
+  "R:xlu0019:identical-start#2": {
+   "citation": "holder-voice: https://forums.golfmonthly.com/threads/the-ideal-handicap-system.10233/",
+   "url": "https://forums.golfmonthly.com/threads/the-ideal-handicap-system.10233/",
+   "decision": "holder-voice",
+   "record": "skin reason source field"
+  },
+  "R:xlu0019:identical-start#3": {
+   "citation": "holder-voice: https://nickvasquezmd.substack.com/p/losing-sucks",
+   "url": "https://nickvasquezmd.substack.com/p/losing-sucks",
+   "decision": "holder-voice",
+   "record": "skin reason source field"
+  },
+  "R:xlu0021:rules-as-written#1": {
+   "citation": "holder-voice: https://www.extensis.com/extensis-blog/how-to-win-at-monopoly-and-workflow-process",
+   "url": "https://www.extensis.com/extensis-blog/how-to-win-at-monopoly-and-workflow-process",
+   "decision": "holder-voice",
+   "record": "skin reason source field"
+  },
+  "R:xlu0021:rules-as-written#2": {
+   "citation": "holder-voice: https://boardgamegeek.com/thread/510787/article/19095477",
+   "url": "https://boardgamegeek.com/thread/510787/article/19095477",
+   "decision": "holder-voice",
+   "record": "skin reason source field"
+  },
+  "R:xlu0021:rules-as-written#3": {
+   "citation": "holder-voice: https://www.meepletheque.com/en/blog/board-game-house-rules",
+   "url": "https://www.meepletheque.com/en/blog/board-game-house-rules",
+   "decision": "holder-voice",
+   "record": "skin reason source field"
+  },
+  "R:xlu0032:structure-to-improvise-against#1": {
+   "citation": "holder-voice: https://thecreativeindependent.com/people/theater-writer-director-and-dancer-mathieu-leroux-on-how-constraints-allow-for-freedom/",
+   "url": "https://thecreativeindependent.com/people/theater-writer-director-and-dancer-mathieu-leroux-on-how-constraints-allow-for-freedom/",
+   "decision": "holder-voice",
+   "record": "skin reason source field"
+  },
+  "R:xlu0032:structure-to-improvise-against#2": {
+   "citation": "holder-voice: https://www.linkedin.com/posts/fundamental-improv_linkedin-carousel-10-slides-upfront-moves-activity-7491726421770313728-g80f",
+   "url": "https://www.linkedin.com/posts/fundamental-improv_linkedin-carousel-10-slides-upfront-moves-activity-7491726421770313728-g80f",
+   "decision": "holder-voice",
+   "record": "skin reason source field"
+  },
+  "R:xlu0032:structure-to-improvise-against#3": {
+   "citation": "holder-voice: https://www.smoothiewars.com/blog/dealing-with-alpha-gamers-guide",
+   "url": "https://www.smoothiewars.com/blog/dealing-with-alpha-gamers-guide",
+   "decision": "holder-voice",
+   "record": "skin reason source field"
+  },
+  "R:xlu0037:neutral-appreciation#1": {
+   "citation": "holder-voice: https://www.si.com/more-sports/2011/03/30/neutral-fans",
+   "url": "https://www.si.com/more-sports/2011/03/30/neutral-fans",
+   "decision": "holder-voice",
+   "record": "skin reason source field"
+  },
+  "R:xlu0037:neutral-appreciation#2": {
+   "citation": "holder-voice: https://www.si.com/more-sports/2011/03/30/neutral-fans",
+   "url": "https://www.si.com/more-sports/2011/03/30/neutral-fans",
+   "decision": "holder-voice",
+   "record": "skin reason source field"
+  },
+  "R:xlu0037:neutral-appreciation#3": {
+   "citation": "holder-voice: https://www.kristinhansonwrites.com/blog/2021/06/16/sports-neutrality-can-be-nice",
+   "url": "https://www.kristinhansonwrites.com/blog/2021/06/16/sports-neutrality-can-be-nice",
+   "decision": "holder-voice",
+   "record": "skin reason source field"
+  },
+  "R:xlu0038:dabbling#1": {
+   "citation": "holder-voice: https://www.habidu.com/news/adhd-hobby-hopping/",
+   "url": "https://www.habidu.com/news/adhd-hobby-hopping/",
+   "decision": "holder-voice",
+   "record": "skin reason source field"
+  },
+  "R:xlu0038:dabbling#2": {
+   "citation": "holder-voice: https://alexisbenini.com/blog/yes-i-have-a-lot-of-hobbies",
+   "url": "https://alexisbenini.com/blog/yes-i-have-a-lot-of-hobbies",
+   "decision": "holder-voice",
+   "record": "skin reason source field"
+  },
+  "R:xlu0038:dabbling#3": {
+   "citation": "holder-voice: https://static1.squarespace.com/static/66aefc7e6820d6154635dc28/t/67d4d86af840c064e0972b6e/1742002297721/MF06_092-94+Confessions+of+a+serial+hobbyist.pdf",
+   "url": "https://static1.squarespace.com/static/66aefc7e6820d6154635dc28/t/67d4d86af840c064e0972b6e/1742002297721/MF06_092-94+Confessions+of+a+serial+hobbyist.pdf",
+   "decision": "holder-voice",
+   "record": "skin reason source field"
+  },
+  "R:xlu0040:monetizing-the-pastime#1": {
+   "citation": "holder-voice: https://www.watch-me-paint.com/tag/sales/",
+   "url": "https://www.watch-me-paint.com/tag/sales/",
+   "decision": "holder-voice",
+   "record": "skin reason source field"
+  },
+  "R:xlu0040:monetizing-the-pastime#2": {
+   "citation": "holder-voice: https://www.thelittlefrugalhouse.com/selling-at-craft-fairs-tips-tricks-from-an-expert/",
+   "url": "https://www.thelittlefrugalhouse.com/selling-at-craft-fairs-tips-tricks-from-an-expert/",
+   "decision": "holder-voice",
+   "record": "skin reason source field"
+  },
+  "R:xlu0040:monetizing-the-pastime#3": {
+   "citation": "holder-voice: https://www.artlune.com/post/the-real-cost-of-creative-work-why-we-undervalue-what-matters",
+   "url": "https://www.artlune.com/post/the-real-cost-of-creative-work-why-we-undervalue-what-matters",
+   "decision": "holder-voice",
+   "record": "skin reason source field"
+  },
+  "R:xlu0041:chance-decides#1": {
+   "citation": "holder-voice: https://boardgamegeek.com/thread/2834514/luck-in-strategy-games",
+   "url": "https://boardgamegeek.com/thread/2834514/luck-in-strategy-games",
+   "decision": "holder-voice",
+   "record": "skin reason source field"
+  },
+  "R:xlu0041:chance-decides#2": {
+   "citation": "holder-voice: https://www.gamedeveloper.com/design/design-101-the-role-of-randomness",
+   "url": "https://www.gamedeveloper.com/design/design-101-the-role-of-randomness",
+   "decision": "holder-voice",
+   "record": "skin reason source field"
+  },
+  "R:xlu0041:chance-decides#3": {
+   "citation": "holder-voice: https://boardgamegeek.com/thread/2834514/luck-in-strategy-games",
+   "url": "https://boardgamegeek.com/thread/2834514/luck-in-strategy-games",
+   "decision": "holder-voice",
+   "record": "skin reason source field"
+  },
+  "R:xlu0041:skill-decides#1": {
+   "citation": "holder-voice: https://boardgamegeek.com/thread/2834514/luck-in-strategy-games",
+   "url": "https://boardgamegeek.com/thread/2834514/luck-in-strategy-games",
+   "decision": "holder-voice",
+   "record": "skin reason source field"
+  },
+  "R:xlu0041:skill-decides#2": {
+   "citation": "holder-voice: https://boardgamegeek.com/thread/2834514/luck-in-strategy-games",
+   "url": "https://boardgamegeek.com/thread/2834514/luck-in-strategy-games",
+   "decision": "holder-voice",
+   "record": "skin reason source field"
+  },
+  "R:xlu0041:skill-decides#3": {
+   "citation": "holder-voice: https://chessacademy.live/yated-interview",
+   "url": "https://chessacademy.live/yated-interview",
+   "decision": "holder-voice",
+   "record": "skin reason source field"
+  },
+  "R:xlu0042:bluffing#1": {
+   "citation": "holder-voice: https://www.pokerlistings.com/news/davidi-kitai-im-a-perfectionist-in-poker-but-not-at-all-in-life-85753",
+   "url": "https://www.pokerlistings.com/news/davidi-kitai-im-a-perfectionist-in-poker-but-not-at-all-in-life-85753",
+   "decision": "holder-voice",
+   "record": "skin reason source field"
+  },
+  "R:xlu0042:bluffing#2": {
+   "citation": "holder-voice: https://www.chrismoneymaker.com/first-hand-wsop-experiences/the-best-hands-ive-seen-at-the-wsop/",
+   "url": "https://www.chrismoneymaker.com/first-hand-wsop-experiences/the-best-hands-ive-seen-at-the-wsop/",
+   "decision": "holder-voice",
+   "record": "skin reason source field"
+  },
+  "R:xlu0042:bluffing#3": {
+   "citation": "holder-voice: https://engagedfamilygaming.com/board-game-definition-of-the-week-bluffing/",
+   "url": "https://engagedfamilygaming.com/board-game-definition-of-the-week-bluffing/",
+   "decision": "holder-voice",
+   "record": "skin reason source field"
+  },
+  "R:xlu0042:open-information#1": {
+   "citation": "holder-voice: https://boardgamegeek.com/collection/items/thing/38159/page/69?rated=1&sort=rating&sortdir=asc",
+   "url": "https://boardgamegeek.com/collection/items/thing/38159/page/69?rated=1&sort=rating&sortdir=asc",
+   "decision": "holder-voice",
+   "record": "skin reason source field"
+  },
+  "R:xlu0042:open-information#2": {
+   "citation": "holder-voice: https://mechanicsofmagic.com/2026/04/10/critical-play-response-among-us/",
+   "url": "https://mechanicsofmagic.com/2026/04/10/critical-play-response-among-us/",
+   "decision": "holder-voice",
+   "record": "skin reason source field"
+  },
+  "R:xlu0042:open-information#3": {
+   "citation": "holder-voice: https://boardgamegeek.com/collection/items/thing/38159?comment=1&sort=rating&sortdir=asc",
+   "url": "https://boardgamegeek.com/collection/items/thing/38159?comment=1&sort=rating&sortdir=asc",
+   "decision": "holder-voice",
+   "record": "skin reason source field"
+  },
+  "R:xlu0043:finish-what-we-started#1": {
+   "citation": "holder-voice: https://www.skeletoncodemachine.com/p/garbage-time",
+   "url": "https://www.skeletoncodemachine.com/p/garbage-time",
+   "decision": "holder-voice",
+   "record": "skin reason source field"
+  },
+  "R:xlu0043:finish-what-we-started#2": {
+   "citation": "holder-voice: https://www.nba-live.com/tff-5-reasons-ragequit/",
+   "url": "https://www.nba-live.com/tff-5-reasons-ragequit/",
+   "decision": "holder-voice",
+   "record": "skin reason source field"
+  },
+  "R:xlu0043:finish-what-we-started#3": {
+   "citation": "holder-voice: https://forum.boardgamearena.com/viewtopic.php?t=51800",
+   "url": "https://forum.boardgamearena.com/viewtopic.php?t=51800",
+   "decision": "holder-voice",
+   "record": "skin reason source field"
+  },
+  "R:xlu0043:quit-when-done#1": {
+   "citation": "holder-voice: https://forum.boardgamearena.com/viewtopic.php?t=4275&sid=d13ea58f7e0bcd0859e072c84d12f539",
+   "url": "https://forum.boardgamearena.com/viewtopic.php?t=4275&sid=d13ea58f7e0bcd0859e072c84d12f539",
+   "decision": "holder-voice",
+   "record": "skin reason source field"
+  },
+  "R:xlu0043:quit-when-done#2": {
+   "citation": "holder-voice: https://boardgamesguide.com/board-game-falls-flat-group-guide/",
+   "url": "https://boardgamesguide.com/board-game-falls-flat-group-guide/",
+   "decision": "holder-voice",
+   "record": "skin reason source field"
+  },
+  "R:xlu0043:quit-when-done#3": {
+   "citation": "holder-voice: https://forum.boardgamearena.com/viewtopic.php?t=51800",
+   "url": "https://forum.boardgamearena.com/viewtopic.php?t=51800",
+   "decision": "holder-voice",
+   "record": "skin reason source field"
+  },
+  "R:xlu0044:just-a-player#1": {
+   "citation": "holder-voice: https://www.meeplemountain.com/articles/its-not-the-teach-its-the-reteach/",
+   "url": "https://www.meeplemountain.com/articles/its-not-the-teach-its-the-reteach/",
+   "decision": "holder-voice",
+   "record": "skin reason source field"
+  },
+  "R:xlu0044:just-a-player#2": {
+   "citation": "holder-voice: https://www.bjarkethebard.com/blog/other-side",
+   "url": "https://www.bjarkethebard.com/blog/other-side",
+   "decision": "holder-voice",
+   "record": "skin reason source field"
+  },
+  "R:xlu0044:just-a-player#3": {
+   "citation": "holder-voice: https://entyselyfe.com/how-to-host-a-party-without-disappearing/",
+   "url": "https://entyselyfe.com/how-to-host-a-party-without-disappearing/",
+   "decision": "holder-voice",
+   "record": "skin reason source field"
+  },
+  "R:xlu0044:teaching-and-hosting#1": {
+   "citation": "holder-voice: https://thehtn.com/game-on-westchester-coach-makes-mah-jongg-easy-and-social/",
+   "url": "https://thehtn.com/game-on-westchester-coach-makes-mah-jongg-easy-and-social/",
+   "decision": "holder-voice",
+   "record": "skin reason source field"
+  },
+  "R:xlu0044:teaching-and-hosting#2": {
+   "citation": "holder-voice: https://thehtn.com/game-on-westchester-coach-makes-mah-jongg-easy-and-social/",
+   "url": "https://thehtn.com/game-on-westchester-coach-makes-mah-jongg-easy-and-social/",
+   "decision": "holder-voice",
+   "record": "skin reason source field"
+  },
+  "R:xlu0044:teaching-and-hosting#3": {
+   "citation": "holder-voice: https://www.growthengineering.co.uk/feynman-technique/",
+   "url": "https://www.growthengineering.co.uk/feynman-technique/",
+   "decision": "holder-voice",
+   "record": "skin reason source field"
+  },
+  "R:xlu0045:physical-play#1": {
+   "citation": "holder-voice: https://run.outsideonline.com/news/running-thinking-and-writing/?scope=anon",
+   "url": "https://run.outsideonline.com/news/running-thinking-and-writing/?scope=anon",
+   "decision": "holder-voice",
+   "record": "skin reason source field"
+  },
+  "R:xlu0045:physical-play#2": {
+   "citation": "holder-voice: https://lareviewofbooks.org/article/democracys-concrete-court/",
+   "url": "https://lareviewofbooks.org/article/democracys-concrete-court/",
+   "decision": "holder-voice",
+   "record": "skin reason source field"
+  },
+  "R:xlu0045:physical-play#3": {
+   "citation": "holder-voice: https://runociety.substack.com/p/william-goodge-the-art-of-suffering",
+   "url": "https://runociety.substack.com/p/william-goodge-the-art-of-suffering",
+   "decision": "holder-voice",
+   "record": "skin reason source field"
+  },
+  "R:xlu0045:table-and-screen-play#1": {
+   "citation": "holder-voice: https://doubletaponair.com/greg-morioni-adapts-real-board-games-for-blind-players-with-a-pen-friend-and-spreadsheets/",
+   "url": "https://doubletaponair.com/greg-morioni-adapts-real-board-games-for-blind-players-with-a-pen-friend-and-spreadsheets/",
+   "decision": "holder-voice",
+   "record": "skin reason source field"
+  },
+  "R:xlu0045:table-and-screen-play#2": {
+   "citation": "holder-voice: https://www.wargamer.com/warhammer-40k/tournaments-in-a-wheelchair",
+   "url": "https://www.wargamer.com/warhammer-40k/tournaments-in-a-wheelchair",
+   "decision": "holder-voice",
+   "record": "skin reason source field"
+  },
+  "R:xlu0045:table-and-screen-play#3": {
+   "citation": "holder-voice: https://apex.suburbanlivingmag.com/tabletop-games-are-a-win-for-building-community-and-personal-well-being/",
+   "url": "https://apex.suburbanlivingmag.com/tabletop-games-are-a-win-for-building-community-and-personal-well-being/",
+   "decision": "holder-voice",
+   "record": "skin reason source field"
+  },
+  "R:xlu0046:real-stakes#1": {
+   "citation": "holder-voice: https://www.pokerstrategy.com/news/world-of-poker/Could-you-return-to-Play-Money_88703/",
+   "url": "https://www.pokerstrategy.com/news/world-of-poker/Could-you-return-to-Play-Money_88703/",
+   "decision": "holder-voice",
+   "record": "skin reason source field"
+  },
+  "R:xlu0046:real-stakes#2": {
+   "citation": "holder-voice: https://www.cardplayer.com/poker-news/20193-poker-strategy-with-gavin-griffin-greener-pastures",
+   "url": "https://www.cardplayer.com/poker-news/20193-poker-strategy-with-gavin-griffin-greener-pastures",
+   "decision": "holder-voice",
+   "record": "skin reason source field"
+  },
+  "R:xlu0046:real-stakes#3": {
+   "citation": "holder-voice: https://www.pokerstrategy.com/news/world-of-poker/Are-winners-at-Play-Money-still-fish-at-micro-stakes_90342/",
+   "url": "https://www.pokerstrategy.com/news/world-of-poker/Are-winners-at-Play-Money-still-fish-at-micro-stakes_90342/",
+   "decision": "holder-voice",
+   "record": "skin reason source field"
+  },
+  "R:xlu0046:stakes-free-play#1": {
+   "citation": "holder-voice: https://pmc.ncbi.nlm.nih.gov/articles/PMC12400524/",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12400524/",
+   "decision": "holder-voice",
+   "record": "skin reason source field"
+  },
+  "R:xlu0046:stakes-free-play#2": {
+   "citation": "holder-voice: https://www.homepokerledger.com/guides/when-someone-cannot-pay",
+   "url": "https://www.homepokerledger.com/guides/when-someone-cannot-pay",
+   "decision": "holder-voice",
+   "record": "skin reason source field"
+  },
+  "R:xlu0046:stakes-free-play#3": {
+   "citation": "holder-voice: https://sigma.world/news/lived-experience-in-safer-gambling-turns-punters-into-protectors/",
+   "url": "https://sigma.world/news/lived-experience-in-safer-gambling-turns-punters-into-protectors/",
+   "decision": "holder-voice",
+   "record": "skin reason source field"
+  },
+  "R:xlu0047:across-generations#1": {
+   "citation": "holder-voice: https://momschoiceawards.com/blog/interview-with-moms-choice-award-winner-linda-pelnik/",
+   "url": "https://momschoiceawards.com/blog/interview-with-moms-choice-award-winner-linda-pelnik/",
+   "decision": "holder-voice",
+   "record": "skin reason source field"
+  },
+  "R:xlu0047:across-generations#2": {
+   "citation": "holder-voice: https://thomaspencek1.substack.com/p/a-little-room-to-linger",
+   "url": "https://thomaspencek1.substack.com/p/a-little-room-to-linger",
+   "decision": "holder-voice",
+   "record": "skin reason source field"
+  },
+  "R:xlu0047:across-generations#3": {
+   "citation": "holder-voice: https://www.caringbridge.org/site/1ba24eb5-8a90-11f0-8769-0f91395d8ad7/post/436b1475-b02c-4c59-91c7-f95a2e06bea1",
+   "url": "https://www.caringbridge.org/site/1ba24eb5-8a90-11f0-8769-0f91395d8ad7/post/436b1475-b02c-4c59-91c7-f95a2e06bea1",
+   "decision": "holder-voice",
+   "record": "skin reason source field"
+  },
+  "R:xlu0047:peers-only#1": {
+   "citation": "holder-voice: https://www.instagram.com/reel/DXwdbK1geuF/",
+   "url": "https://www.instagram.com/reel/DXwdbK1geuF/",
+   "decision": "holder-voice",
+   "record": "skin reason source field"
+  },
+  "R:xlu0047:peers-only#2": {
+   "citation": "holder-voice: https://www.linkedin.com/posts/mondo-davis_boardgames-boardgamedesign-gamedesign-activity-7425262821812215809-W3JR",
+   "url": "https://www.linkedin.com/posts/mondo-davis_boardgames-boardgamedesign-gamedesign-activity-7425262821812215809-W3JR",
+   "decision": "holder-voice",
+   "record": "skin reason source field"
+  },
+  "R:xlu0047:peers-only#3": {
+   "citation": "holder-voice: https://forums.cdprojektred.com/index.php?threads/how-long-till-i-get-to-play-people-of-my-level-again.9180621/",
+   "url": "https://forums.cdprojektred.com/index.php?threads/how-long-till-i-get-to-play-people-of-my-level-again.9180621/",
+   "decision": "holder-voice",
+   "record": "skin reason source field"
+  }
+ },
+ "uncited": [
+  "R:xlu0001:hidden-corners#1",
+  "R:xlu0001:hidden-corners#2",
+  "R:xlu0002:complete-set#1",
+  "R:xlu0002:complete-set#2",
+  "R:xlu0003:another-world#1",
+  "R:xlu0003:another-world#2",
+  "R:xlu0003:another-world#3",
+  "R:xlu0003:another-world#4",
+  "R:xlu0004:thinking-ahead#1",
+  "R:xlu0004:thinking-ahead#2",
+  "R:xlu0005:fast-excitement#1",
+  "R:xlu0005:fast-excitement#2",
+  "R:xlu0006:play-outdoors#1",
+  "R:xlu0006:play-outdoors#2",
+  "R:xlu0007:personal-best#1",
+  "R:xlu0007:personal-best#2",
+  "R:xlu0007:rival#1",
+  "R:xlu0007:rival#2",
+  "R:xlu0008:standing-rematch#1",
+  "R:xlu0008:standing-rematch#2",
+  "R:xlu0009:many-attempts#1",
+  "R:xlu0009:many-attempts#2",
+  "R:xlu0009:many-attempts#3",
+  "R:xlu0010:readable-failure#1",
+  "R:xlu0010:readable-failure#2",
+  "R:xlu0011:adjustable-difficulty#1",
+  "R:xlu0011:adjustable-difficulty#2",
+  "R:xlu0012:one-result#1",
+  "R:xlu0012:one-result#2",
+  "R:xlu0013:private-decisions#1",
+  "R:xlu0013:private-decisions#2",
+  "R:xlu0014:complementary-roles#1",
+  "R:xlu0014:complementary-roles#2",
+  "R:xlu0015:my-own-pace#1",
+  "R:xlu0015:my-own-pace#2",
+  "R:xlu0015:my-own-pace#3",
+  "R:xlu0016:solitaire-puzzles#1",
+  "R:xlu0016:solitaire-puzzles#2",
+  "R:xlu0016:solitaire-puzzles#3",
+  "R:xlu0016:solitaire-puzzles#4",
+  "R:xlu0017:table-for-one#1",
+  "R:xlu0017:table-for-one#2",
+  "R:xlu0017:table-for-one#3",
+  "R:xlu0018:pickup-games#1",
+  "R:xlu0018:pickup-games#2",
+  "R:xlu0019:leveling-the-field#1",
+  "R:xlu0019:leveling-the-field#2",
+  "R:xlu0020:shorter-game#1",
+  "R:xlu0020:shorter-game#2",
+  "R:xlu0021:local-variations#1",
+  "R:xlu0021:local-variations#2",
+  "R:xlu0022:blank-canvas#1",
+  "R:xlu0022:blank-canvas#2",
+  "R:xlu0022:scarce-materials#1",
+  "R:xlu0022:scarce-materials#2",
+  "R:xlu0023:shared-build#1",
+  "R:xlu0023:shared-build#2",
+  "R:xlu0024:audience-for-a-creation#1",
+  "R:xlu0024:audience-for-a-creation#2",
+  "R:xlu0025:inclusive-joke#1",
+  "R:xlu0025:inclusive-joke#2",
+  "R:xlu0026:private-amusement#1",
+  "R:xlu0026:private-amusement#2",
+  "R:xlu0027:trading-barbs#1",
+  "R:xlu0027:trading-barbs#2",
+  "R:xlu0028:being-the-punchline#1",
+  "R:xlu0028:being-the-punchline#2",
+  "R:xlu0029:reframing-a-chore#1",
+  "R:xlu0029:reframing-a-chore#2",
+  "R:xlu0030:wordplay#1",
+  "R:xlu0030:wordplay#2",
+  "R:xlu0031:whimsy#1",
+  "R:xlu0031:whimsy#2",
+  "R:xlu0032:room-for-improvisation#1",
+  "R:xlu0032:room-for-improvisation#2",
+  "R:xlu0033:live-crowd#1",
+  "R:xlu0033:live-crowd#2",
+  "R:xlu0033:watching-to-learn#1",
+  "R:xlu0033:watching-to-learn#2",
+  "R:xlu0033:watching-to-unwind#1",
+  "R:xlu0033:watching-to-unwind#2",
+  "R:xlu0034:ready-task#1",
+  "R:xlu0034:ready-task#2",
+  "R:xlu0034:ready-task#3",
+  "R:xlu0034:ready-task#4",
+  "R:xlu0034:ready-task#5",
+  "R:xlu0035:currency-rewards#1",
+  "R:xlu0035:currency-rewards#2",
+  "R:xlu0035:currency-rewards#3",
+  "R:xlu0036:keeping-up#1",
+  "R:xlu0036:keeping-up#2",
+  "R:xlu0036:unbroken-streak#1",
+  "R:xlu0036:unbroken-streak#2",
+  "R:xlu0036:unbroken-streak#3",
+  "R:xlu0037:cheering-a-side#1",
+  "R:xlu0037:cheering-a-side#2",
+  "R:xlu0038:serious-pursuit#1",
+  "R:xlu0038:serious-pursuit#2",
+  "R:xlu0039:club-of-regulars#1",
+  "R:xlu0039:club-of-regulars#2",
+  "R:xlu0040:keeping-it-unpaid#1",
+  "R:xlu0040:keeping-it-unpaid#2"
+ ]
+}

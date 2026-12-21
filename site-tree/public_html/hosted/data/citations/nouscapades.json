@@ -1,0 +1,1198 @@
+{
+ "skin": "nouscapades",
+ "schema": "citations/1",
+ "generated": "2026-12-21",
+ "generated_from": [
+  "FlexCapades:docs/collaboration/RESEARCH/2026-12-14-chatterine-work-nous-research-grounding-slice1.md",
+  "FlexCapades:docs/collaboration/RESEARCH/2026-12-14-chatterine-work-nous-research-grounding-slice2.md",
+  "FlexCapades:docs/collaboration/RESEARCH/2026-12-14-chatterine-work-nous-research-grounding-slice3.md",
+  "skin reason source fields"
+ ],
+ "note": "Per-reason citations parsed from grounding records. Absent reason_id = no stored citation (citation: null); design-hypothesis and unverified reasons are never cited. Evidence class stays on the reason in the skin JSON.",
+ "counts_verified_against_fresh_skin": true,
+ "counts": {
+  "reasons": 509,
+  "cited": 133,
+  "uncited": 376,
+  "stale_record_ids": 72,
+  "excluded": {}
+ },
+ "citations": {
+  "R:xno0001:brain-like-organization#1": {
+   "citation": "Keijzer 2015 · Moving and sensing without input and output · sensorimotor organization · — <https://link.springer.com/article/10.1007/s10539-015-9483-1>",
+   "url": "https://link.springer.com/article/10.1007/s10539-015-9483-1",
+   "decision": "rewrite",
+   "record": "docs/collaboration/RESEARCH/2026-12-14-chatterine-work-nous-research-grounding-slice1.md"
+  },
+  "R:xno0001:brain-like-organization#2": {
+   "citation": "Lyon et al. 2021 · Reframing cognition · Table 1 capacities · — <https://royalsocietypublishing.org/doi/pdf/10.1098/rstb.2019.0750#page=6>",
+   "url": "https://royalsocietypublishing.org/doi/pdf/10.1098/rstb.2019.0750#page=6",
+   "decision": "rewrite",
+   "record": "docs/collaboration/RESEARCH/2026-12-14-chatterine-work-nous-research-grounding-slice1.md"
+  },
+  "R:xno0001:needs-a-brain#1": {
+   "citation": "Taiz et al. 2019 · Plants Neither Possess nor Require Consciousness · abstract, neural requirements · — <https://pubmed.ncbi.nlm.nih.gov/31279732/>",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/31279732/",
+   "decision": "rewrite",
+   "record": "docs/collaboration/RESEARCH/2026-12-14-chatterine-work-nous-research-grounding-slice1.md"
+  },
+  "R:xno0001:needs-a-brain#2": {
+   "citation": "Mallatt et al. 2021 · Debunking a myth, plant consciousness · evidence criteria · — <https://link.springer.com/article/10.1007/s00709-020-01579-w>",
+   "url": "https://link.springer.com/article/10.1007/s00709-020-01579-w",
+   "decision": "rewrite",
+   "record": "docs/collaboration/RESEARCH/2026-12-14-chatterine-work-nous-research-grounding-slice1.md"
+  },
+  "R:xno0001:needs-only-a-problem#1": {
+   "citation": "Lyon et al. 2021 · Reframing cognition · Table 1 capacities · — <https://royalsocietypublishing.org/doi/pdf/10.1098/rstb.2019.0750#page=6>",
+   "url": "https://royalsocietypublishing.org/doi/pdf/10.1098/rstb.2019.0750#page=6",
+   "decision": "rewrite",
+   "record": "docs/collaboration/RESEARCH/2026-12-14-chatterine-work-nous-research-grounding-slice1.md"
+  },
+  "R:xno0001:needs-only-a-problem#2": {
+   "citation": "Levin 2022 · Technological Approach to Mind Everywhere · figure on problem spaces · — <https://pmc.ncbi.nlm.nih.gov/articles/PMC8988303/pdf/#page=13>",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8988303/pdf/#page=13",
+   "decision": "rewrite",
+   "record": "docs/collaboration/RESEARCH/2026-12-14-chatterine-work-nous-research-grounding-slice1.md"
+  },
+  "R:xno0002:reach-in-space#1": {
+   "citation": "Tolchinsky et al. 2025 · Temporal depth in a coherent self and in depersonalization · Fig. 1 · — <https://public-pages-files-2025.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2025.1585315/pdf#page=5>",
+   "url": "https://public-pages-files-2025.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2025.1585315/pdf#page=5",
+   "decision": "rewrite",
+   "record": "docs/collaboration/RESEARCH/2026-12-14-chatterine-work-nous-research-grounding-slice1.md"
+  },
+  "R:xno0002:reach-in-space#2": {
+   "citation": "Tolchinsky et al. 2025 · Temporal depth in a coherent self and in depersonalization · Fig. 1 · — <https://public-pages-files-2025.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2025.1585315/pdf#page=5>",
+   "url": "https://public-pages-files-2025.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2025.1585315/pdf#page=5",
+   "decision": "rewrite",
+   "record": "docs/collaboration/RESEARCH/2026-12-14-chatterine-work-nous-research-grounding-slice1.md"
+  },
+  "R:xno0002:reach-in-space#3": {
+   "citation": "Tolchinsky et al. 2025 · Temporal depth in a coherent self and in depersonalization · Fig. 1 · — <https://public-pages-files-2025.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2025.1585315/pdf#page=5>",
+   "url": "https://public-pages-files-2025.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2025.1585315/pdf#page=5",
+   "decision": "rewrite",
+   "record": "docs/collaboration/RESEARCH/2026-12-14-chatterine-work-nous-research-grounding-slice1.md"
+  },
+  "R:xno0002:reach-in-time#1": {
+   "citation": "Tolchinsky et al. 2025 · Temporal depth in a coherent self and in depersonalization · Fig. 1 · — <https://public-pages-files-2025.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2025.1585315/pdf#page=5>",
+   "url": "https://public-pages-files-2025.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2025.1585315/pdf#page=5",
+   "decision": "rewrite",
+   "record": "docs/collaboration/RESEARCH/2026-12-14-chatterine-work-nous-research-grounding-slice1.md"
+  },
+  "R:xno0002:reach-in-time#2": {
+   "citation": "Tolchinsky et al. 2025 · Temporal depth in a coherent self and in depersonalization · Fig. 1 · — <https://public-pages-files-2025.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2025.1585315/pdf#page=5>",
+   "url": "https://public-pages-files-2025.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2025.1585315/pdf#page=5",
+   "decision": "rewrite",
+   "record": "docs/collaboration/RESEARCH/2026-12-14-chatterine-work-nous-research-grounding-slice1.md"
+  },
+  "R:xno0002:reach-in-time#3": {
+   "citation": "Tolchinsky et al. 2025 · Temporal depth in a coherent self and in depersonalization · Fig. 1 · — <https://public-pages-files-2025.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2025.1585315/pdf#page=5>",
+   "url": "https://public-pages-files-2025.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2025.1585315/pdf#page=5",
+   "decision": "rewrite",
+   "record": "docs/collaboration/RESEARCH/2026-12-14-chatterine-work-nous-research-grounding-slice1.md"
+  },
+  "R:xno0003:body-plan-space#1": {
+   "citation": "Vandenberg et al. 2012 · Normalized Shape and Location · abstract on morphology · — <https://pmc.ncbi.nlm.nih.gov/articles/PMC3428595/>",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3428595/",
+   "decision": "rewrite",
+   "record": "docs/collaboration/RESEARCH/2026-12-14-chatterine-work-nous-research-grounding-slice1.md"
+  },
+  "R:xno0003:body-plan-space#2": {
+   "citation": "Levin 2022 · Technological Approach to Mind Everywhere · figure on problem spaces · — <https://pmc.ncbi.nlm.nih.gov/articles/PMC8988303/pdf/#page=13>",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8988303/pdf/#page=13",
+   "decision": "rewrite",
+   "record": "docs/collaboration/RESEARCH/2026-12-14-chatterine-work-nous-research-grounding-slice1.md"
+  },
+  "R:xno0003:gene-expression-space#1": {
+   "citation": "Levin Lab n.d. · Research · overview, problem spaces · — <https://drmichaellevin.org/research/>",
+   "url": "https://drmichaellevin.org/research/",
+   "decision": "rewrite",
+   "record": "docs/collaboration/RESEARCH/2026-12-14-chatterine-work-nous-research-grounding-slice1.md"
+  },
+  "R:xno0003:gene-expression-space#2": {
+   "citation": "Levin 2022 · Technological Approach to Mind Everywhere · figure on problem spaces · — <https://pmc.ncbi.nlm.nih.gov/articles/PMC8988303/pdf/#page=13>",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8988303/pdf/#page=13",
+   "decision": "rewrite",
+   "record": "docs/collaboration/RESEARCH/2026-12-14-chatterine-work-nous-research-grounding-slice1.md"
+  },
+  "R:xno0003:ordinary-3d-space#1": {
+   "citation": "Levin 2022 · Technological Approach to Mind Everywhere · figure on problem spaces · — <https://pmc.ncbi.nlm.nih.gov/articles/PMC8988303/pdf/#page=13>",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8988303/pdf/#page=13",
+   "decision": "rewrite",
+   "record": "docs/collaboration/RESEARCH/2026-12-14-chatterine-work-nous-research-grounding-slice1.md"
+  },
+  "R:xno0003:ordinary-3d-space#2": {
+   "citation": "Moravec 1988 via Stony Brook AI · Moravec’s Paradox · sensory and motor skills slide · — <https://ai.stonybrook.edu/sites/ai.stonybrook.edu/files/drupalfiles/basicpage/zador%20slides-compressed.pdf#page=4>",
+   "url": "https://ai.stonybrook.edu/sites/ai.stonybrook.edu/files/drupalfiles/basicpage/zador%20slides-compressed.pdf#page=4",
+   "decision": "rewrite",
+   "record": "docs/collaboration/RESEARCH/2026-12-14-chatterine-work-nous-research-grounding-slice1.md"
+  },
+  "R:xno0003:physiological-space#1": {
+   "citation": "Levin 2022 · Technological Approach to Mind Everywhere · figure on problem spaces · — <https://pmc.ncbi.nlm.nih.gov/articles/PMC8988303/pdf/#page=13>",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8988303/pdf/#page=13",
+   "decision": "rewrite",
+   "record": "docs/collaboration/RESEARCH/2026-12-14-chatterine-work-nous-research-grounding-slice1.md"
+  },
+  "R:xno0003:physiological-space#2": {
+   "citation": "Levin 2022 · Technological Approach to Mind Everywhere · figure on problem spaces · — <https://pmc.ncbi.nlm.nih.gov/articles/PMC8988303/pdf/#page=13>",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8988303/pdf/#page=13",
+   "decision": "rewrite",
+   "record": "docs/collaboration/RESEARCH/2026-12-14-chatterine-work-nous-research-grounding-slice1.md"
+  },
+  "R:xno0004:proto-memory#1": {
+   "citation": "Tulving 2002 · Episodic Memory, From Mind to Brain · abstract, mental time travel · — <https://www.annualreviews.org/content/journals/10.1146/annurev.psych.53.100901.135114>",
+   "url": "https://www.annualreviews.org/content/journals/10.1146/annurev.psych.53.100901.135114",
+   "decision": "rewrite",
+   "record": "docs/collaboration/RESEARCH/2026-12-14-chatterine-work-nous-research-grounding-slice1.md"
+  },
+  "R:xno0004:proto-memory#2": {
+   "citation": "Boisseau et al. 2016 · Habituation in non-neural organisms · stimulus specificity and recovery · — <https://pmc.ncbi.nlm.nih.gov/articles/PMC4855389/>",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4855389/",
+   "decision": "rewrite",
+   "record": "docs/collaboration/RESEARCH/2026-12-14-chatterine-work-nous-research-grounding-slice1.md"
+  },
+  "R:xno0004:real-memory#1": {
+   "citation": "Shomrat & Levin 2013 · An automated training paradigm reveals long-term memory in planarians · abstract · — <https://pubmed.ncbi.nlm.nih.gov/23821717/>",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/23821717/",
+   "decision": "rewrite",
+   "record": "docs/collaboration/RESEARCH/2026-12-14-chatterine-work-nous-research-grounding-slice1.md"
+  },
+  "R:xno0004:real-memory#2": {
+   "citation": "Boisseau et al. 2016 · Habituation in non-neural organisms · stimulus specificity and recovery · — <https://pmc.ncbi.nlm.nih.gov/articles/PMC4855389/>",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4855389/",
+   "decision": "rewrite",
+   "record": "docs/collaboration/RESEARCH/2026-12-14-chatterine-work-nous-research-grounding-slice1.md"
+  },
+  "R:xno0004:storage-only#1": {
+   "citation": "Tulving 2002 · Episodic Memory, From Mind to Brain · abstract, mental time travel · — <https://www.annualreviews.org/content/journals/10.1146/annurev.psych.53.100901.135114>",
+   "url": "https://www.annualreviews.org/content/journals/10.1146/annurev.psych.53.100901.135114",
+   "decision": "rewrite",
+   "record": "docs/collaboration/RESEARCH/2026-12-14-chatterine-work-nous-research-grounding-slice1.md"
+  },
+  "R:xno0004:storage-only#2": {
+   "citation": "Tulving 2002 · Episodic Memory, From Mind to Brain · abstract, mental time travel · — <https://www.annualreviews.org/content/journals/10.1146/annurev.psych.53.100901.135114>",
+   "url": "https://www.annualreviews.org/content/journals/10.1146/annurev.psych.53.100901.135114",
+   "decision": "rewrite",
+   "record": "docs/collaboration/RESEARCH/2026-12-14-chatterine-work-nous-research-grounding-slice1.md"
+  },
+  "R:xno0005:all-the-way-down#1": {
+   "citation": "Levin 2022 · Technological Approach to Mind Everywhere · figure on problem spaces · — <https://pmc.ncbi.nlm.nih.gov/articles/PMC8988303/pdf/#page=13>",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8988303/pdf/#page=13",
+   "decision": "rewrite",
+   "record": "docs/collaboration/RESEARCH/2026-12-14-chatterine-work-nous-research-grounding-slice1.md"
+  },
+  "R:xno0005:all-the-way-down#2": {
+   "citation": "Levin 2022 · Technological Approach to Mind Everywhere · figure on problem spaces · — <https://pmc.ncbi.nlm.nih.gov/articles/PMC8988303/pdf/#page=13>",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8988303/pdf/#page=13",
+   "decision": "rewrite",
+   "record": "docs/collaboration/RESEARCH/2026-12-14-chatterine-work-nous-research-grounding-slice1.md"
+  },
+  "R:xno0005:bottoms-out-at-cells#1": {
+   "citation": "Lyon et al. 2021 · Reframing cognition · Table 1 capacities · — <https://royalsocietypublishing.org/doi/pdf/10.1098/rstb.2019.0750#page=6>",
+   "url": "https://royalsocietypublishing.org/doi/pdf/10.1098/rstb.2019.0750#page=6",
+   "decision": "rewrite",
+   "record": "docs/collaboration/RESEARCH/2026-12-14-chatterine-work-nous-research-grounding-slice1.md"
+  },
+  "R:xno0005:bottoms-out-at-cells#2": {
+   "citation": "Lyon et al. 2021 · Reframing cognition · Table 1 capacities · — <https://royalsocietypublishing.org/doi/pdf/10.1098/rstb.2019.0750#page=6>",
+   "url": "https://royalsocietypublishing.org/doi/pdf/10.1098/rstb.2019.0750#page=6",
+   "decision": "rewrite",
+   "record": "docs/collaboration/RESEARCH/2026-12-14-chatterine-work-nous-research-grounding-slice1.md"
+  },
+  "R:xno0005:stops-at-brains#1": {
+   "citation": "Taiz et al. 2019 · Plants Neither Possess nor Require Consciousness · abstract, neural requirements · — <https://pubmed.ncbi.nlm.nih.gov/31279732/>",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/31279732/",
+   "decision": "rewrite",
+   "record": "docs/collaboration/RESEARCH/2026-12-14-chatterine-work-nous-research-grounding-slice1.md"
+  },
+  "R:xno0005:stops-at-brains#2": {
+   "citation": "Mallatt et al. 2021 · Debunking a myth, plant consciousness · evidence criteria · — <https://link.springer.com/article/10.1007/s00709-020-01579-w>",
+   "url": "https://link.springer.com/article/10.1007/s00709-020-01579-w",
+   "decision": "rewrite",
+   "record": "docs/collaboration/RESEARCH/2026-12-14-chatterine-work-nous-research-grounding-slice1.md"
+  },
+  "R:xno0006:a-few-kinds#1": {
+   "citation": "Neisser 1988 · Five kinds of self-knowledge · abstract · — <https://www.tandfonline.com/doi/full/10.1080/09515088808572924>",
+   "url": "https://www.tandfonline.com/doi/full/10.1080/09515088808572924",
+   "decision": "rewrite",
+   "record": "docs/collaboration/RESEARCH/2026-12-14-chatterine-work-nous-research-grounding-slice1.md"
+  },
+  "R:xno0006:a-few-kinds#2": {
+   "citation": "Neisser 1988 · Five kinds of self-knowledge · abstract · — <https://www.tandfonline.com/doi/full/10.1080/09515088808572924>",
+   "url": "https://www.tandfonline.com/doi/full/10.1080/09515088808572924",
+   "decision": "rewrite",
+   "record": "docs/collaboration/RESEARCH/2026-12-14-chatterine-work-nous-research-grounding-slice1.md"
+  },
+  "R:xno0006:a-spectrum#1": {
+   "citation": "Tolchinsky et al. 2025 · Temporal depth in a coherent self and in depersonalization · Fig. 1 · — <https://public-pages-files-2025.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2025.1585315/pdf#page=5>",
+   "url": "https://public-pages-files-2025.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2025.1585315/pdf#page=5",
+   "decision": "rewrite",
+   "record": "docs/collaboration/RESEARCH/2026-12-14-chatterine-work-nous-research-grounding-slice1.md"
+  },
+  "R:xno0006:a-spectrum#2": {
+   "citation": "Tolchinsky et al. 2025 · Temporal depth in a coherent self and in depersonalization · Fig. 1 · — <https://public-pages-files-2025.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2025.1585315/pdf#page=5>",
+   "url": "https://public-pages-files-2025.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2025.1585315/pdf#page=5",
+   "decision": "rewrite",
+   "record": "docs/collaboration/RESEARCH/2026-12-14-chatterine-work-nous-research-grounding-slice1.md"
+  },
+  "R:xno0006:a-switch#1": {
+   "citation": "Stanford Encyclopedia of Philosophy n.d. · Personal Identity · fission and persistence · — <https://plato.stanford.edu/entries/identity-personal/>",
+   "url": "https://plato.stanford.edu/entries/identity-personal/",
+   "decision": "rewrite",
+   "record": "docs/collaboration/RESEARCH/2026-12-14-chatterine-work-nous-research-grounding-slice1.md"
+  },
+  "R:xno0006:a-switch#2": {
+   "citation": "Stanford Encyclopedia of Philosophy n.d. · Personal Identity · fission and persistence · — <https://plato.stanford.edu/entries/identity-personal/>",
+   "url": "https://plato.stanford.edu/entries/identity-personal/",
+   "decision": "rewrite",
+   "record": "docs/collaboration/RESEARCH/2026-12-14-chatterine-work-nous-research-grounding-slice1.md"
+  },
+  "R:xno0007:every-level-real#1": {
+   "citation": "Levin Lab n.d. · Machine or Living? · introduction · — <https://www.levinlab.dev/machine-or-living>",
+   "url": "https://www.levinlab.dev/machine-or-living",
+   "decision": "rewrite",
+   "record": "docs/collaboration/RESEARCH/2026-12-14-chatterine-work-nous-research-grounding-slice1.md"
+  },
+  "R:xno0007:every-level-real#2": {
+   "citation": "Levin 2019 · The Computational Boundary of a Self · abstract on integration · — <https://pubmed.ncbi.nlm.nih.gov/31920779/>",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/31920779/",
+   "decision": "rewrite",
+   "record": "docs/collaboration/RESEARCH/2026-12-14-chatterine-work-nous-research-grounding-slice1.md"
+  },
+  "R:xno0007:one-real-level#1": {
+   "citation": "Stanford Encyclopedia of Philosophy n.d. · Personal Identity · fission and persistence · — <https://plato.stanford.edu/entries/identity-personal/>",
+   "url": "https://plato.stanford.edu/entries/identity-personal/",
+   "decision": "rewrite",
+   "record": "docs/collaboration/RESEARCH/2026-12-14-chatterine-work-nous-research-grounding-slice1.md"
+  },
+  "R:xno0007:one-real-level#2": {
+   "citation": "Stanford Encyclopedia of Philosophy n.d. · Personal Identity · fission and persistence · — <https://plato.stanford.edu/entries/identity-personal/>",
+   "url": "https://plato.stanford.edu/entries/identity-personal/",
+   "decision": "rewrite",
+   "record": "docs/collaboration/RESEARCH/2026-12-14-chatterine-work-nous-research-grounding-slice1.md"
+  },
+  "R:xno0007:some-levels-real#1": {
+   "citation": "Fulda 2023 · Agential autonomy and biological individuality · individuation criterion · — <https://pubmed.ncbi.nlm.nih.gov/37317487/>",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/37317487/",
+   "decision": "rewrite",
+   "record": "docs/collaboration/RESEARCH/2026-12-14-chatterine-work-nous-research-grounding-slice1.md"
+  },
+  "R:xno0007:some-levels-real#2": {
+   "citation": "Levin 2019 · The Computational Boundary of a Self · abstract on integration · — <https://pubmed.ncbi.nlm.nih.gov/31920779/>",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/31920779/",
+   "decision": "rewrite",
+   "record": "docs/collaboration/RESEARCH/2026-12-14-chatterine-work-nous-research-grounding-slice1.md"
+  },
+  "R:xno0008:the-bioelectric-boundary#1": {
+   "citation": "Levin 2019 · The Computational Boundary of a Self · abstract on integration · — <https://pubmed.ncbi.nlm.nih.gov/31920779/>",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/31920779/",
+   "decision": "rewrite",
+   "record": "docs/collaboration/RESEARCH/2026-12-14-chatterine-work-nous-research-grounding-slice1.md"
+  },
+  "R:xno0008:the-bioelectric-boundary#2": {
+   "citation": "Levin 2019 · The Computational Boundary of a Self · abstract on integration · — <https://pubmed.ncbi.nlm.nih.gov/31920779/>",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/31920779/",
+   "decision": "framing",
+   "record": "docs/collaboration/RESEARCH/2026-12-14-chatterine-work-nous-research-grounding-slice1.md"
+  },
+  "R:xno0008:the-skin#1": {
+   "citation": "Neisser 1988 · Five kinds of self-knowledge · abstract · — <https://www.tandfonline.com/doi/full/10.1080/09515088808572924>",
+   "url": "https://www.tandfonline.com/doi/full/10.1080/09515088808572924",
+   "decision": "rewrite",
+   "record": "docs/collaboration/RESEARCH/2026-12-14-chatterine-work-nous-research-grounding-slice1.md"
+  },
+  "R:xno0008:the-skin#2": {
+   "citation": "Botvinick & Cohen 1998 · Rubber hands feel touch that eyes see · p.756 · — <https://petit.ucdavis.edu/sites/g/files/dgvnsk13046/files/inline-files/botvinik%20cohen%20rubber%20hand.pdf#page=1>",
+   "url": "https://petit.ucdavis.edu/sites/g/files/dgvnsk13046/files/inline-files/botvinik%20cohen%20rubber%20hand.pdf#page=1",
+   "decision": "rewrite",
+   "record": "docs/collaboration/RESEARCH/2026-12-14-chatterine-work-nous-research-grounding-slice1.md"
+  },
+  "R:xno0008:the-story#1": {
+   "citation": "Singer et al. 2013 · Self-defining memories, scripts, and the life story · abstract · — <https://pubmed.ncbi.nlm.nih.gov/22925032/>",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/22925032/",
+   "decision": "rewrite",
+   "record": "docs/collaboration/RESEARCH/2026-12-14-chatterine-work-nous-research-grounding-slice1.md"
+  },
+  "R:xno0008:the-story#2": {
+   "citation": "Tippett, Prebble & Addis 2018 · The Persistence of the Self over Time · abstract · — <https://pubmed.ncbi.nlm.nih.gov/29515473/>",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/29515473/",
+   "decision": "rewrite",
+   "record": "docs/collaboration/RESEARCH/2026-12-14-chatterine-work-nous-research-grounding-slice1.md"
+  },
+  "R:xno0009:both-are#1": {
+   "citation": "Lewis 1983 · Survival and Identity · pp.55–77 branching · — <https://academic.oup.com/book/36015/chapter-abstract/313258160>",
+   "url": "https://academic.oup.com/book/36015/chapter-abstract/313258160",
+   "decision": "rewrite",
+   "record": "docs/collaboration/RESEARCH/2026-12-14-chatterine-work-nous-research-grounding-slice1.md"
+  },
+  "R:xno0009:both-are#2": {
+   "citation": "Lewis 1983 · Survival and Identity · pp.55–77 branching · — <https://academic.oup.com/book/36015/chapter-abstract/313258160>",
+   "url": "https://academic.oup.com/book/36015/chapter-abstract/313258160",
+   "decision": "rewrite",
+   "record": "docs/collaboration/RESEARCH/2026-12-14-chatterine-work-nous-research-grounding-slice1.md"
+  },
+  "R:xno0009:neither-is-the-original#1": {
+   "citation": "Stanford Encyclopedia of Philosophy n.d. · Personal Identity · fission and persistence · — <https://plato.stanford.edu/entries/identity-personal/>",
+   "url": "https://plato.stanford.edu/entries/identity-personal/",
+   "decision": "rewrite",
+   "record": "docs/collaboration/RESEARCH/2026-12-14-chatterine-work-nous-research-grounding-slice1.md"
+  },
+  "R:xno0009:neither-is-the-original#2": {
+   "citation": "Stanford Encyclopedia of Philosophy n.d. · Personal Identity and Ethics · division · — <https://plato.stanford.edu/archives/sum2006/entries/identity-ethics/>",
+   "url": "https://plato.stanford.edu/archives/sum2006/entries/identity-ethics/",
+   "decision": "rewrite",
+   "record": "docs/collaboration/RESEARCH/2026-12-14-chatterine-work-nous-research-grounding-slice1.md"
+  },
+  "R:xno0009:the-question-is-broken#1": {
+   "citation": "Stanford Encyclopedia of Philosophy n.d. · Personal Identity and Ethics · division · — <https://plato.stanford.edu/archives/sum2006/entries/identity-ethics/>",
+   "url": "https://plato.stanford.edu/archives/sum2006/entries/identity-ethics/",
+   "decision": "rewrite",
+   "record": "docs/collaboration/RESEARCH/2026-12-14-chatterine-work-nous-research-grounding-slice1.md"
+  },
+  "R:xno0009:the-question-is-broken#2": {
+   "citation": "Stanford Encyclopedia of Philosophy n.d. · Personal Identity and Ethics · division · — <https://plato.stanford.edu/archives/sum2006/entries/identity-ethics/>",
+   "url": "https://plato.stanford.edu/archives/sum2006/entries/identity-ethics/",
+   "decision": "rewrite",
+   "record": "docs/collaboration/RESEARCH/2026-12-14-chatterine-work-nous-research-grounding-slice1.md"
+  },
+  "R:xno0010:as-big-as-its-goals#1": {
+   "citation": "Levin Lab n.d. · Machine or Living? · introduction · — <https://www.levinlab.dev/machine-or-living>",
+   "url": "https://www.levinlab.dev/machine-or-living",
+   "decision": "rewrite",
+   "record": "docs/collaboration/RESEARCH/2026-12-14-chatterine-work-nous-research-grounding-slice1.md"
+  },
+  "R:xno0010:as-big-as-its-goals#2": {
+   "citation": "Tolchinsky et al. 2025 · Temporal depth in a coherent self and in depersonalization · Fig. 1 · — <https://public-pages-files-2025.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2025.1585315/pdf#page=5>",
+   "url": "https://public-pages-files-2025.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2025.1585315/pdf#page=5",
+   "decision": "rewrite",
+   "record": "docs/collaboration/RESEARCH/2026-12-14-chatterine-work-nous-research-grounding-slice1.md"
+  },
+  "R:xno0010:as-big-as-its-goals#3": {
+   "citation": "Tolchinsky et al. 2025 · Temporal depth in a coherent self and in depersonalization · Fig. 1 · — <https://public-pages-files-2025.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2025.1585315/pdf#page=5>",
+   "url": "https://public-pages-files-2025.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2025.1585315/pdf#page=5",
+   "decision": "rewrite",
+   "record": "docs/collaboration/RESEARCH/2026-12-14-chatterine-work-nous-research-grounding-slice1.md"
+  },
+  "R:xno0010:fixed-by-the-body#1": {
+   "citation": "Gibson 1979 · The Theory of Affordances · niche and animal-relative opportunities · — <https://web.eecs.umich.edu/~stellayu/teach/2023action/papers/1979gibsonAffordance.pdf#page=2>",
+   "url": "https://web.eecs.umich.edu/~stellayu/teach/2023action/papers/1979gibsonAffordance.pdf#page=2",
+   "decision": "rewrite",
+   "record": "docs/collaboration/RESEARCH/2026-12-14-chatterine-work-nous-research-grounding-slice1.md"
+  },
+  "R:xno0010:fixed-by-the-body#2": {
+   "citation": "Gibson 1979 · The Theory of Affordances · niche and animal-relative opportunities · — <https://web.eecs.umich.edu/~stellayu/teach/2023action/papers/1979gibsonAffordance.pdf#page=2>",
+   "url": "https://web.eecs.umich.edu/~stellayu/teach/2023action/papers/1979gibsonAffordance.pdf#page=2",
+   "decision": "rewrite",
+   "record": "docs/collaboration/RESEARCH/2026-12-14-chatterine-work-nous-research-grounding-slice1.md"
+  },
+  "R:xno0010:fixed-by-the-body#3": {
+   "citation": "Gibson 1979 · The Theory of Affordances · niche and animal-relative opportunities · — <https://web.eecs.umich.edu/~stellayu/teach/2023action/papers/1979gibsonAffordance.pdf#page=2>",
+   "url": "https://web.eecs.umich.edu/~stellayu/teach/2023action/papers/1979gibsonAffordance.pdf#page=2",
+   "decision": "framing",
+   "record": "docs/collaboration/RESEARCH/2026-12-14-chatterine-work-nous-research-grounding-slice1.md"
+  },
+  "R:xno0011:a-pattern-that-persists#1": {
+   "citation": "APS Framework n.d. · Autopoiesis · definition · — <https://apsframework.org/glossary/autopoiesis/>",
+   "url": "https://apsframework.org/glossary/autopoiesis/",
+   "decision": "rewrite",
+   "record": "docs/collaboration/RESEARCH/2026-12-14-chatterine-work-nous-research-grounding-slice1.md"
+  },
+  "R:xno0011:a-pattern-that-persists#2": {
+   "citation": "Trifonov 2011 · Vocabulary of definitions of life suggests a definition · abstract · — <https://pubmed.ncbi.nlm.nih.gov/21875147/>",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/21875147/",
+   "decision": "rewrite",
+   "record": "docs/collaboration/RESEARCH/2026-12-14-chatterine-work-nous-research-grounding-slice1.md"
+  },
+  "R:xno0011:goal-pursuit#1": {
+   "citation": "Tolchinsky et al. 2025 · Temporal depth in a coherent self and in depersonalization · Fig. 1 · — <https://public-pages-files-2025.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2025.1585315/pdf#page=5>",
+   "url": "https://public-pages-files-2025.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2025.1585315/pdf#page=5",
+   "decision": "rewrite",
+   "record": "docs/collaboration/RESEARCH/2026-12-14-chatterine-work-nous-research-grounding-slice1.md"
+  },
+  "R:xno0011:goal-pursuit#2": {
+   "citation": "Lyon et al. 2021 · Reframing cognition · Table 1 capacities · — <https://royalsocietypublishing.org/doi/pdf/10.1098/rstb.2019.0750#page=6>",
+   "url": "https://royalsocietypublishing.org/doi/pdf/10.1098/rstb.2019.0750#page=6",
+   "decision": "rewrite",
+   "record": "docs/collaboration/RESEARCH/2026-12-14-chatterine-work-nous-research-grounding-slice1.md"
+  },
+  "R:xno0011:reproduction#1": {
+   "citation": "Trifonov 2011 · Vocabulary of definitions of life suggests a definition · abstract · — <https://pubmed.ncbi.nlm.nih.gov/21875147/>",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/21875147/",
+   "decision": "rewrite",
+   "record": "docs/collaboration/RESEARCH/2026-12-14-chatterine-work-nous-research-grounding-slice1.md"
+  },
+  "R:xno0011:reproduction#2": {
+   "citation": "NASA Astrobiology n.d. · Defining Life, Q&A with Gerald Joyce · individual vs population · — <https://astrobiology.nasa.gov/news/defining-life-qa-with-scientist-gerald-joyce/>",
+   "url": "https://astrobiology.nasa.gov/news/defining-life-qa-with-scientist-gerald-joyce/",
+   "decision": "rewrite",
+   "record": "docs/collaboration/RESEARCH/2026-12-14-chatterine-work-nous-research-grounding-slice1.md"
+  },
+  "R:xno0011:responsiveness#1": {
+   "citation": "NASA n.d. · How can we tell if something is alive? · traits · — <https://science.nasa.gov/astrobiology/learning-resources/alp/alive-or-not/>",
+   "url": "https://science.nasa.gov/astrobiology/learning-resources/alp/alive-or-not/",
+   "decision": "rewrite",
+   "record": "docs/collaboration/RESEARCH/2026-12-14-chatterine-work-nous-research-grounding-slice1.md"
+  },
+  "R:xno0011:responsiveness#2": {
+   "citation": "NASA n.d. · How can we tell if something is alive? · traits · — <https://science.nasa.gov/astrobiology/learning-resources/alp/alive-or-not/>",
+   "url": "https://science.nasa.gov/astrobiology/learning-resources/alp/alive-or-not/",
+   "decision": "rewrite",
+   "record": "docs/collaboration/RESEARCH/2026-12-14-chatterine-work-nous-research-grounding-slice1.md"
+  },
+  "R:xno0011:self-maintenance#1": {
+   "citation": "APS Framework n.d. · Autopoiesis · definition · — <https://apsframework.org/glossary/autopoiesis/>",
+   "url": "https://apsframework.org/glossary/autopoiesis/",
+   "decision": "rewrite",
+   "record": "docs/collaboration/RESEARCH/2026-12-14-chatterine-work-nous-research-grounding-slice1.md"
+  },
+  "R:xno0011:self-maintenance#2": {
+   "citation": "APS Framework n.d. · Autopoiesis · definition · — <https://apsframework.org/glossary/autopoiesis/>",
+   "url": "https://apsframework.org/glossary/autopoiesis/",
+   "decision": "rewrite",
+   "record": "docs/collaboration/RESEARCH/2026-12-14-chatterine-work-nous-research-grounding-slice1.md"
+  },
+  "R:xno0012:a-third-kind#2": {
+   "citation": "Gumuskaya et al. 2023 preprint · Motile Living Biobots · abstract, dimensions · — <https://www.biorxiv.org/content/10.1101/2022.08.04.502707v1.full.pdf#page=2>",
+   "url": "https://www.biorxiv.org/content/10.1101/2022.08.04.502707v1.full.pdf#page=2",
+   "decision": "rewrite",
+   "record": "docs/collaboration/RESEARCH/2026-12-14-chatterine-work-nous-research-grounding-slice1.md"
+  },
+  "R:xno0012:machine#1": {
+   "citation": "Anthrobots team n.d. · Read the Fact Sheet · origin and intended uses · — <https://www.anthrobots.info/work/visuals>",
+   "url": "https://www.anthrobots.info/work/visuals",
+   "decision": "rewrite",
+   "record": "docs/collaboration/RESEARCH/2026-12-14-chatterine-work-nous-research-grounding-slice1.md"
+  },
+  "R:xno0012:machine#2": {
+   "citation": "Gumuskaya et al. 2023 preprint · Motile Living Biobots · abstract, dimensions · — <https://www.biorxiv.org/content/10.1101/2022.08.04.502707v1.full.pdf#page=2>",
+   "url": "https://www.biorxiv.org/content/10.1101/2022.08.04.502707v1.full.pdf#page=2",
+   "decision": "rewrite",
+   "record": "docs/collaboration/RESEARCH/2026-12-14-chatterine-work-nous-research-grounding-slice1.md"
+  },
+  "R:xno0012:organism#1": {
+   "citation": "Gumuskaya et al. 2023 preprint · Motile Living Biobots · abstract, dimensions · — <https://www.biorxiv.org/content/10.1101/2022.08.04.502707v1.full.pdf#page=2>",
+   "url": "https://www.biorxiv.org/content/10.1101/2022.08.04.502707v1.full.pdf#page=2",
+   "decision": "rewrite",
+   "record": "docs/collaboration/RESEARCH/2026-12-14-chatterine-work-nous-research-grounding-slice1.md"
+  },
+  "R:xno0012:organism#2": {
+   "citation": "Fulda 2023 · Agential autonomy and biological individuality · individuation criterion · — <https://pubmed.ncbi.nlm.nih.gov/37317487/>",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/37317487/",
+   "decision": "rewrite",
+   "record": "docs/collaboration/RESEARCH/2026-12-14-chatterine-work-nous-research-grounding-slice1.md"
+  },
+  "R:xno0013:genuinely-new#1": {
+   "citation": "Levin Lab n.d. · Machine or Living? · introduction · — <https://www.levinlab.dev/machine-or-living>",
+   "url": "https://www.levinlab.dev/machine-or-living",
+   "decision": "rewrite",
+   "record": "docs/collaboration/RESEARCH/2026-12-14-chatterine-work-nous-research-grounding-slice1.md"
+  },
+  "R:xno0013:genuinely-new#2": {
+   "citation": "Gumuskaya et al. 2023 preprint · Motile Living Biobots · abstract, dimensions · — <https://www.biorxiv.org/content/10.1101/2022.08.04.502707v1.full.pdf#page=2>",
+   "url": "https://www.biorxiv.org/content/10.1101/2022.08.04.502707v1.full.pdf#page=2",
+   "decision": "rewrite",
+   "record": "docs/collaboration/RESEARCH/2026-12-14-chatterine-work-nous-research-grounding-slice1.md"
+  },
+  "R:xno0013:nature-is-inherited#1": {
+   "citation": "Anthrobots team n.d. · Read the Fact Sheet · origin and intended uses · — <https://www.anthrobots.info/work/visuals>",
+   "url": "https://www.anthrobots.info/work/visuals",
+   "decision": "rewrite",
+   "record": "docs/collaboration/RESEARCH/2026-12-14-chatterine-work-nous-research-grounding-slice1.md"
+  },
+  "R:xno0013:nature-is-inherited#2": {
+   "citation": "Gould & Vrba 1982 · Exaptation · co-option · — <https://www.cambridge.org/core/journals/paleobiology/article/abs/exaptationa-missing-term-in-the-science-of-form/A672662BA208D220B9F9A06DE5D804B8>",
+   "url": "https://www.cambridge.org/core/journals/paleobiology/article/abs/exaptationa-missing-term-in-the-science-of-form/A672662BA208D220B9F9A06DE5D804B8",
+   "decision": "rewrite",
+   "record": "docs/collaboration/RESEARCH/2026-12-14-chatterine-work-nous-research-grounding-slice1.md"
+  },
+  "R:xno0013:new-combinations#1": {
+   "citation": "Gould & Vrba 1982 · Exaptation · co-option · — <https://www.cambridge.org/core/journals/paleobiology/article/abs/exaptationa-missing-term-in-the-science-of-form/A672662BA208D220B9F9A06DE5D804B8>",
+   "url": "https://www.cambridge.org/core/journals/paleobiology/article/abs/exaptationa-missing-term-in-the-science-of-form/A672662BA208D220B9F9A06DE5D804B8",
+   "decision": "rewrite",
+   "record": "docs/collaboration/RESEARCH/2026-12-14-chatterine-work-nous-research-grounding-slice1.md"
+  },
+  "R:xno0013:new-combinations#2": {
+   "citation": "Gould & Vrba 1982 · Exaptation · co-option · — <https://www.cambridge.org/core/journals/paleobiology/article/abs/exaptationa-missing-term-in-the-science-of-form/A672662BA208D220B9F9A06DE5D804B8>",
+   "url": "https://www.cambridge.org/core/journals/paleobiology/article/abs/exaptationa-missing-term-in-the-science-of-form/A672662BA208D220B9F9A06DE5D804B8",
+   "decision": "rewrite",
+   "record": "docs/collaboration/RESEARCH/2026-12-14-chatterine-work-nous-research-grounding-slice1.md"
+  },
+  "R:xno0014:full-standing#1": {
+   "citation": "Bostrom & Yudkowsky 2014 · The Ethics of Artificial Intelligence · sentience and sapience · — <https://bert.stuy.edu/pbrooks/ai/resources/EthicsofAI.pdf#page=8>",
+   "url": "https://bert.stuy.edu/pbrooks/ai/resources/EthicsofAI.pdf#page=8",
+   "decision": "rewrite",
+   "record": "docs/collaboration/RESEARCH/2026-12-14-chatterine-work-nous-research-grounding-slice1.md"
+  },
+  "R:xno0014:full-standing#2": {
+   "citation": "Bostrom & Yudkowsky 2014 · The Ethics of Artificial Intelligence · sentience and sapience · — <https://bert.stuy.edu/pbrooks/ai/resources/EthicsofAI.pdf#page=8>",
+   "url": "https://bert.stuy.edu/pbrooks/ai/resources/EthicsofAI.pdf#page=8",
+   "decision": "rewrite",
+   "record": "docs/collaboration/RESEARCH/2026-12-14-chatterine-work-nous-research-grounding-slice1.md"
+  },
+  "R:xno0014:nothing-special#1": {
+   "citation": "Bostrom & Yudkowsky 2014 · The Ethics of Artificial Intelligence · sentience and sapience · — <https://bert.stuy.edu/pbrooks/ai/resources/EthicsofAI.pdf#page=8>",
+   "url": "https://bert.stuy.edu/pbrooks/ai/resources/EthicsofAI.pdf#page=8",
+   "decision": "rewrite",
+   "record": "docs/collaboration/RESEARCH/2026-12-14-chatterine-work-nous-research-grounding-slice1.md"
+  },
+  "R:xno0014:nothing-special#2": {
+   "citation": "Bostrom & Yudkowsky 2014 · The Ethics of Artificial Intelligence · sentience and sapience · — <https://bert.stuy.edu/pbrooks/ai/resources/EthicsofAI.pdf#page=8>",
+   "url": "https://bert.stuy.edu/pbrooks/ai/resources/EthicsofAI.pdf#page=8",
+   "decision": "rewrite",
+   "record": "docs/collaboration/RESEARCH/2026-12-14-chatterine-work-nous-research-grounding-slice1.md"
+  },
+  "R:xno0014:stewardship#1": {
+   "citation": "Witkowski & Schwitzgebel 2024 · Artificial Life 30(2), 193ff · special obligations p.11 of PDF · — <https://direct.mit.edu/artl/article-pdf/30/2/193/2373796/artl_a_00436.pdf#page=11>",
+   "url": "https://direct.mit.edu/artl/article-pdf/30/2/193/2373796/artl_a_00436.pdf#page=11",
+   "decision": "rewrite",
+   "record": "docs/collaboration/RESEARCH/2026-12-14-chatterine-work-nous-research-grounding-slice1.md"
+  },
+  "R:xno0014:stewardship#2": {
+   "citation": "Long et al. 2024 · Taking AI Welfare Seriously · abstract · — <https://arxiv.org/abs/2411.00986>",
+   "url": "https://arxiv.org/abs/2411.00986",
+   "decision": "rewrite",
+   "record": "docs/collaboration/RESEARCH/2026-12-14-chatterine-work-nous-research-grounding-slice1.md"
+  },
+  "R:xno0015:it-answers-for-itself#1": {
+   "citation": "Bostrom n.d. · Ethical Principles in the Creation of Artificial Minds · joint responsibility · — <https://nickbostrom.com/ethics/aiethics>",
+   "url": "https://nickbostrom.com/ethics/aiethics",
+   "decision": "rewrite",
+   "record": "docs/collaboration/RESEARCH/2026-12-14-chatterine-work-nous-research-grounding-slice1.md"
+  },
+  "R:xno0015:it-answers-for-itself#2": {
+   "citation": "Bostrom n.d. · Ethical Principles in the Creation of Artificial Minds · joint responsibility · — <https://nickbostrom.com/ethics/aiethics>",
+   "url": "https://nickbostrom.com/ethics/aiethics",
+   "decision": "rewrite",
+   "record": "docs/collaboration/RESEARCH/2026-12-14-chatterine-work-nous-research-grounding-slice1.md"
+  },
+  "R:xno0015:its-makers-entirely#1": {
+   "citation": "IEEE 2019 · Ethically Aligned Design · Principle 6 Accountability · — <https://www.jmir.org/2024/1/e60083/PDF#page=13>",
+   "url": "https://www.jmir.org/2024/1/e60083/PDF#page=13",
+   "decision": "rewrite",
+   "record": "docs/collaboration/RESEARCH/2026-12-14-chatterine-work-nous-research-grounding-slice1.md"
+  },
+  "R:xno0015:its-makers-entirely#2": {
+   "citation": "IEEE 2019 · Ethically Aligned Design · Principle 6 Accountability · — <https://www.jmir.org/2024/1/e60083/PDF#page=13>",
+   "url": "https://www.jmir.org/2024/1/e60083/PDF#page=13",
+   "decision": "rewrite",
+   "record": "docs/collaboration/RESEARCH/2026-12-14-chatterine-work-nous-research-grounding-slice1.md"
+  },
+  "R:xno0015:shared#1": {
+   "citation": "Bostrom n.d. · Ethical Principles in the Creation of Artificial Minds · joint responsibility · — <https://nickbostrom.com/ethics/aiethics>",
+   "url": "https://nickbostrom.com/ethics/aiethics",
+   "decision": "rewrite",
+   "record": "docs/collaboration/RESEARCH/2026-12-14-chatterine-work-nous-research-grounding-slice1.md"
+  },
+  "R:xno0015:shared#2": {
+   "citation": "Strasser 2022 · Distributed responsibility in human–machine interactions · abstract · — <https://link.springer.com/article/10.1007/s43681-021-00109-5>",
+   "url": "https://link.springer.com/article/10.1007/s43681-021-00109-5",
+   "decision": "rewrite",
+   "record": "docs/collaboration/RESEARCH/2026-12-14-chatterine-work-nous-research-grounding-slice1.md"
+  },
+  "R:xno0016:both-carry-the-signal#1": {
+   "citation": "Cervera et al. · Bioelectrical coupling in multicellular domains · biochemical interplay, highlights, accessed 2026 · — <https://www.sciencedirect.com/science/article/pii/S156753941830063X>",
+   "url": "https://www.sciencedirect.com/science/article/pii/S156753941830063X",
+   "decision": "rewrite",
+   "record": "docs/collaboration/RESEARCH/2026-12-14-chatterine-work-nous-research-grounding-slice1.md"
+  },
+  "R:xno0016:both-carry-the-signal#2": {
+   "citation": "Cervera et al. · Bioelectrical coupling in multicellular domains · biochemical interplay, highlights, accessed 2026 · — <https://www.sciencedirect.com/science/article/pii/S156753941830063X>",
+   "url": "https://www.sciencedirect.com/science/article/pii/S156753941830063X",
+   "decision": "rewrite",
+   "record": "docs/collaboration/RESEARCH/2026-12-14-chatterine-work-nous-research-grounding-slice1.md"
+  },
+  "R:xno0016:chemistry-is-the-signal#1": {
+   "citation": "Alberts et al. 2002 · General Principles of Cell Communication · receptor classes · — <https://www.ncbi.nlm.nih.gov/books/NBK26813/>",
+   "url": "https://www.ncbi.nlm.nih.gov/books/NBK26813/",
+   "decision": "rewrite",
+   "record": "docs/collaboration/RESEARCH/2026-12-14-chatterine-work-nous-research-grounding-slice1.md"
+  },
+  "R:xno0016:chemistry-is-the-signal#2": {
+   "citation": "Stanford Encyclopedia of Philosophy n.d. · Reductionism in Biology · methodological reduction · — <https://plato.stanford.edu/entries/reduction-biology/>",
+   "url": "https://plato.stanford.edu/entries/reduction-biology/",
+   "decision": "rewrite",
+   "record": "docs/collaboration/RESEARCH/2026-12-14-chatterine-work-nous-research-grounding-slice1.md"
+  },
+  "R:xno0016:voltage-is-a-code#1": {
+   "citation": "Levin 2023 · Bioelectric networks · abstract, scaling · — <https://link.springer.com/article/10.1007/s10071-023-01780-3>",
+   "url": "https://link.springer.com/article/10.1007/s10071-023-01780-3",
+   "decision": "rewrite",
+   "record": "docs/collaboration/RESEARCH/2026-12-14-chatterine-work-nous-research-grounding-slice1.md"
+  },
+  "R:xno0016:voltage-is-a-code#2": {
+   "citation": "Levin 2019 · The Computational Boundary of a Self · abstract on integration · — <https://pubmed.ncbi.nlm.nih.gov/31920779/>",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/31920779/",
+   "decision": "rewrite",
+   "record": "docs/collaboration/RESEARCH/2026-12-14-chatterine-work-nous-research-grounding-slice1.md"
+  },
+  "R:xno0040:proto-cognitive-world-models#1": {
+   "citation": "Li et al. 2023 · Emergent World Representations · abstract, interventions · — <https://arxiv.org/abs/2210.13382>",
+   "url": "https://arxiv.org/abs/2210.13382",
+   "decision": "rewrite",
+   "record": "docs/collaboration/RESEARCH/2026-12-14-chatterine-work-nous-research-grounding-slice1.md"
+  },
+  "R:xno0040:proto-cognitive-world-models#2": {
+   "citation": "Li et al. 2023 · Emergent World Representations · abstract, interventions · — <https://arxiv.org/abs/2210.13382>",
+   "url": "https://arxiv.org/abs/2210.13382",
+   "decision": "rewrite",
+   "record": "docs/collaboration/RESEARCH/2026-12-14-chatterine-work-nous-research-grounding-slice1.md"
+  },
+  "R:xno0040:proto-cognitive-world-models#3": {
+   "citation": "Li et al. 2023 · Emergent World Representations · abstract, interventions · — <https://arxiv.org/abs/2210.13382>",
+   "url": "https://arxiv.org/abs/2210.13382",
+   "decision": "framing",
+   "record": "docs/collaboration/RESEARCH/2026-12-14-chatterine-work-nous-research-grounding-slice1.md"
+  },
+  "R:xno0040:stochastic-parrots#1": {
+   "citation": "Bender & Koller 2020 · Climbing towards NLU · abstract, form vs meaning · — <https://aclanthology.org/2020.acl-main.463/>",
+   "url": "https://aclanthology.org/2020.acl-main.463/",
+   "decision": "rewrite",
+   "record": "docs/collaboration/RESEARCH/2026-12-14-chatterine-work-nous-research-grounding-slice1.md"
+  },
+  "R:xno0040:stochastic-parrots#2": {
+   "citation": "Bender & Koller 2020 · Climbing towards NLU · abstract, form vs meaning · — <https://aclanthology.org/2020.acl-main.463/>",
+   "url": "https://aclanthology.org/2020.acl-main.463/",
+   "decision": "framing",
+   "record": "docs/collaboration/RESEARCH/2026-12-14-chatterine-work-nous-research-grounding-slice1.md"
+  },
+  "R:xno0040:stochastic-parrots#3": {
+   "citation": "Bender & Koller 2020 · Climbing towards NLU · abstract, form vs meaning · — <https://aclanthology.org/2020.acl-main.463/>",
+   "url": "https://aclanthology.org/2020.acl-main.463/",
+   "decision": "rewrite",
+   "record": "docs/collaboration/RESEARCH/2026-12-14-chatterine-work-nous-research-grounding-slice1.md"
+  },
+  "R:xno0042:non-conscious-signaling#1": {
+   "citation": "Taiz et al. 2019 · Plants Neither Possess nor Require Consciousness · abstract, neural requirements · — <https://pubmed.ncbi.nlm.nih.gov/31279732/>",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/31279732/",
+   "decision": "rewrite",
+   "record": "docs/collaboration/RESEARCH/2026-12-14-chatterine-work-nous-research-grounding-slice1.md"
+  },
+  "R:xno0042:non-conscious-signaling#2": {
+   "citation": "Mallatt et al. 2021 · Debunking a myth, plant consciousness · evidence criteria · — <https://link.springer.com/article/10.1007/s00709-020-01579-w>",
+   "url": "https://link.springer.com/article/10.1007/s00709-020-01579-w",
+   "decision": "rewrite",
+   "record": "docs/collaboration/RESEARCH/2026-12-14-chatterine-work-nous-research-grounding-slice1.md"
+  },
+  "R:xno0042:non-conscious-signaling#3": {
+   "citation": "Mallatt et al. 2021 · Debunking a myth, plant consciousness · evidence criteria · — <https://link.springer.com/article/10.1007/s00709-020-01579-w>",
+   "url": "https://link.springer.com/article/10.1007/s00709-020-01579-w",
+   "decision": "rewrite",
+   "record": "docs/collaboration/RESEARCH/2026-12-14-chatterine-work-nous-research-grounding-slice1.md"
+  },
+  "R:xno0042:slow-vegetative-awareness#1": {
+   "citation": "Segundo-Ortin & Calvo 2022 · Consciousness and cognition in plants · abstract, alternative accounts · — <https://pubmed.ncbi.nlm.nih.gov/34558231/>",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/34558231/",
+   "decision": "rewrite",
+   "record": "docs/collaboration/RESEARCH/2026-12-14-chatterine-work-nous-research-grounding-slice1.md"
+  },
+  "R:xno0042:slow-vegetative-awareness#2": {
+   "citation": "Segundo-Ortin & Calvo 2022 · Consciousness and cognition in plants · abstract, alternative accounts · — <https://pubmed.ncbi.nlm.nih.gov/34558231/>",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/34558231/",
+   "decision": "rewrite",
+   "record": "docs/collaboration/RESEARCH/2026-12-14-chatterine-work-nous-research-grounding-slice1.md"
+  },
+  "R:xno0042:slow-vegetative-awareness#3": {
+   "citation": "Mallatt et al. 2021 · Debunking a myth, plant consciousness · evidence criteria · — <https://link.springer.com/article/10.1007/s00709-020-01579-w>",
+   "url": "https://link.springer.com/article/10.1007/s00709-020-01579-w",
+   "decision": "framing",
+   "record": "docs/collaboration/RESEARCH/2026-12-14-chatterine-work-nous-research-grounding-slice1.md"
+  },
+  "R:xno0047:non-physical-form-attractors#1": {
+   "citation": "Levin 2025 preprint · Ingressing Minds · Platonic view · — <https://attachments.are.na/50510643/af865c6fbafc2ebae0f9569ec59087af.pdf?1789622042=#page=11>",
+   "url": "https://attachments.are.na/50510643/af865c6fbafc2ebae0f9569ec59087af.pdf?1789622042=#page=11",
+   "decision": "rewrite",
+   "record": "docs/collaboration/RESEARCH/2026-12-14-chatterine-work-nous-research-grounding-slice1.md"
+  },
+  "R:xno0047:non-physical-form-attractors#2": {
+   "citation": "Levin 2025 preprint · Ingressing Minds · Platonic view · — <https://attachments.are.na/50510643/af865c6fbafc2ebae0f9569ec59087af.pdf?1789622042=#page=11>",
+   "url": "https://attachments.are.na/50510643/af865c6fbafc2ebae0f9569ec59087af.pdf?1789622042=#page=11",
+   "decision": "rewrite",
+   "record": "docs/collaboration/RESEARCH/2026-12-14-chatterine-work-nous-research-grounding-slice1.md"
+  },
+  "R:xno0047:non-physical-form-attractors#3": {
+   "citation": "Levin 2025 preprint · Ingressing Minds · Platonic view · — <https://attachments.are.na/50510643/af865c6fbafc2ebae0f9569ec59087af.pdf?1789622042=#page=11>",
+   "url": "https://attachments.are.na/50510643/af865c6fbafc2ebae0f9569ec59087af.pdf?1789622042=#page=11",
+   "decision": "rewrite",
+   "record": "docs/collaboration/RESEARCH/2026-12-14-chatterine-work-nous-research-grounding-slice1.md"
+  },
+  "R:xno0047:purely-emergent-physical-dynamics#1": {
+   "citation": "Stanford Encyclopedia of Philosophy, n.d. · Nominalism in Metaphysics · arguments against abstract objects · — <https://plato.stanford.edu/archives/spr2015/entries/nominalism-metaphysics/>",
+   "url": "https://plato.stanford.edu/archives/spr2015/entries/nominalism-metaphysics/",
+   "decision": "rewrite",
+   "record": "docs/collaboration/RESEARCH/2026-12-14-chatterine-work-nous-research-grounding-slice1.md"
+  },
+  "R:xno0047:purely-emergent-physical-dynamics#2": {
+   "citation": "Stanford Encyclopedia of Philosophy, n.d. · Nominalism in Metaphysics · arguments against abstract objects · — <https://plato.stanford.edu/archives/spr2015/entries/nominalism-metaphysics/>",
+   "url": "https://plato.stanford.edu/archives/spr2015/entries/nominalism-metaphysics/",
+   "decision": "rewrite",
+   "record": "docs/collaboration/RESEARCH/2026-12-14-chatterine-work-nous-research-grounding-slice1.md"
+  },
+  "R:xno0047:purely-emergent-physical-dynamics#3": {
+   "citation": "Stanford Encyclopedia of Philosophy, n.d. · Nominalism in Metaphysics · arguments against abstract objects · — <https://plato.stanford.edu/archives/spr2015/entries/nominalism-metaphysics/>",
+   "url": "https://plato.stanford.edu/archives/spr2015/entries/nominalism-metaphysics/",
+   "decision": "rewrite",
+   "record": "docs/collaboration/RESEARCH/2026-12-14-chatterine-work-nous-research-grounding-slice1.md"
+  },
+  "R:xno0053:cognition-separate#1": {
+   "citation": "Stanford Encyclopedia of Philosophy n.d. · Functionalism · opening definition · — <https://plato.stanford.edu/entries/functionalism/>",
+   "url": "https://plato.stanford.edu/entries/functionalism/",
+   "decision": "rewrite",
+   "record": "docs/collaboration/RESEARCH/2026-12-14-chatterine-work-nous-research-grounding-slice1.md"
+  },
+  "R:xno0053:cognition-separate#2": {
+   "citation": "Lau & Passingham 2006 · Relative blindsight in normal observers · abstract · — <https://pubmed.ncbi.nlm.nih.gov/17124173/>",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/17124173/",
+   "decision": "rewrite",
+   "record": "docs/collaboration/RESEARCH/2026-12-14-chatterine-work-nous-research-grounding-slice1.md"
+  },
+  "R:xno0053:cognition-separate#3": {
+   "citation": "Lau & Passingham 2006 · Relative blindsight in normal observers · abstract · — <https://pubmed.ncbi.nlm.nih.gov/17124173/>",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/17124173/",
+   "decision": "rewrite",
+   "record": "docs/collaboration/RESEARCH/2026-12-14-chatterine-work-nous-research-grounding-slice1.md"
+  },
+  "R:xno0053:feeling-required#1": {
+   "citation": "Bechara & Damasio 2005 · The Somatic Marker Hypothesis · as-if body loop · — <https://custvena-inteligenca.si/uploads/inteligenca/public/_custom/Antonio_Damasio_the_somatic_marker_hypothesis_NEURO_INSTITUTE_EQ.pdf#page=8>",
+   "url": "https://custvena-inteligenca.si/uploads/inteligenca/public/_custom/Antonio_Damasio_the_somatic_marker_hypothesis_NEURO_INSTITUTE_EQ.pdf#page=8",
+   "decision": "rewrite",
+   "record": "docs/collaboration/RESEARCH/2026-12-14-chatterine-work-nous-research-grounding-slice1.md"
+  },
+  "R:xno0053:feeling-required#2": {
+   "citation": "A. & H. Damasio 2024 · Homeostatic Feelings and the Emergence of Consciousness · abstract · — <https://pubmed.ncbi.nlm.nih.gov/38319678/>",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/38319678/",
+   "decision": "rewrite",
+   "record": "docs/collaboration/RESEARCH/2026-12-14-chatterine-work-nous-research-grounding-slice1.md"
+  },
+  "R:xno0053:feeling-required#3": {
+   "citation": "A. & H. Damasio 2024 · Homeostatic Feelings and the Emergence of Consciousness · abstract · — <https://pubmed.ncbi.nlm.nih.gov/38319678/>",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/38319678/",
+   "decision": "framing",
+   "record": "docs/collaboration/RESEARCH/2026-12-14-chatterine-work-nous-research-grounding-slice1.md"
+  },
+  "R:xno0054:combination-hard#1": {
+   "citation": "Chalmers 2016 · The Combination Problem for Panpsychism · §1 and subject summing · — <https://consc.net/papers/combination.pdf#page=1>",
+   "url": "https://consc.net/papers/combination.pdf#page=1",
+   "decision": "rewrite",
+   "record": "docs/collaboration/RESEARCH/2026-12-14-chatterine-work-nous-research-grounding-slice1.md"
+  },
+  "R:xno0054:combination-hard#2": {
+   "citation": "Chalmers 2016 · The Combination Problem for Panpsychism · §1 and subject summing · — <https://consc.net/papers/combination.pdf#page=1>",
+   "url": "https://consc.net/papers/combination.pdf#page=1",
+   "decision": "rewrite",
+   "record": "docs/collaboration/RESEARCH/2026-12-14-chatterine-work-nous-research-grounding-slice1.md"
+  },
+  "R:xno0054:combination-nonissue#1": {
+   "citation": "Stanford Encyclopedia of Philosophy n.d. · Functionalism · opening definition · — <https://plato.stanford.edu/entries/functionalism/>",
+   "url": "https://plato.stanford.edu/entries/functionalism/",
+   "decision": "rewrite",
+   "record": "docs/collaboration/RESEARCH/2026-12-14-chatterine-work-nous-research-grounding-slice1.md"
+  },
+  "R:xno0054:combination-nonissue#2": {
+   "citation": "Stanford Encyclopedia of Philosophy n.d. · Functionalism · opening definition · — <https://plato.stanford.edu/entries/functionalism/>",
+   "url": "https://plato.stanford.edu/entries/functionalism/",
+   "decision": "rewrite",
+   "record": "docs/collaboration/RESEARCH/2026-12-14-chatterine-work-nous-research-grounding-slice1.md"
+  },
+  "R:xno0054:combination-real#1": {
+   "citation": "Levin 2022 · Technological Approach to Mind Everywhere · figure on problem spaces · — <https://pmc.ncbi.nlm.nih.gov/articles/PMC8988303/pdf/#page=13>",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8988303/pdf/#page=13",
+   "decision": "rewrite",
+   "record": "docs/collaboration/RESEARCH/2026-12-14-chatterine-work-nous-research-grounding-slice1.md"
+  },
+  "R:xno0054:combination-real#2": {
+   "citation": "Levin 2022 · Technological Approach to Mind Everywhere · figure on problem spaces · — <https://pmc.ncbi.nlm.nih.gov/articles/PMC8988303/pdf/#page=13>",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8988303/pdf/#page=13",
+   "decision": "rewrite",
+   "record": "docs/collaboration/RESEARCH/2026-12-14-chatterine-work-nous-research-grounding-slice1.md"
+  },
+  "R:xno0062:proportionate-precaution#3": {
+   "citation": "Long et al. 2024 · Taking AI Welfare Seriously · abstract · — <https://arxiv.org/abs/2411.00986>",
+   "url": "https://arxiv.org/abs/2411.00986",
+   "decision": "rewrite",
+   "record": "docs/collaboration/RESEARCH/2026-12-14-chatterine-work-nous-research-grounding-slice1.md"
+  },
+  "R:xno0062:proportionate-precaution#4": {
+   "citation": "Long et al. 2024 · Taking AI Welfare Seriously · abstract · — <https://arxiv.org/abs/2411.00986>",
+   "url": "https://arxiv.org/abs/2411.00986",
+   "decision": "rewrite",
+   "record": "docs/collaboration/RESEARCH/2026-12-14-chatterine-work-nous-research-grounding-slice1.md"
+  }
+ },
+ "uncited": [
+  "R:xno0002:reach-in-space#4",
+  "R:xno0002:reach-in-time#4",
+  "R:xno0010:as-big-as-its-goals#4",
+  "R:xno0010:fixed-by-the-body#4",
+  "R:xno0012:a-third-kind#1",
+  "R:xno0017:held-as-a-memory#1",
+  "R:xno0017:held-as-a-memory#2",
+  "R:xno0017:read-off-the-genes#1",
+  "R:xno0017:read-off-the-genes#2",
+  "R:xno0017:written-in-both#1",
+  "R:xno0017:written-in-both#2",
+  "R:xno0018:a-smaller-self#1",
+  "R:xno0018:a-smaller-self#2",
+  "R:xno0018:broken-machinery#1",
+  "R:xno0018:broken-machinery#2",
+  "R:xno0018:machinery-a-self-exploits#1",
+  "R:xno0018:machinery-a-self-exploits#2",
+  "R:xno0019:both-doors#1",
+  "R:xno0019:both-doors#2",
+  "R:xno0019:fix-the-hardware#1",
+  "R:xno0019:fix-the-hardware#2",
+  "R:xno0019:fix-the-hardware#3",
+  "R:xno0019:persuade-the-software#1",
+  "R:xno0019:persuade-the-software#2",
+  "R:xno0020:brief-and-trust#1",
+  "R:xno0020:brief-and-trust#2",
+  "R:xno0020:guide-and-check#1",
+  "R:xno0020:guide-and-check#2",
+  "R:xno0020:micromanage#1",
+  "R:xno0020:micromanage#2",
+  "R:xno0021:as-if-goals#1",
+  "R:xno0021:as-if-goals#2",
+  "R:xno0021:literal-goals#1",
+  "R:xno0021:literal-goals#2",
+  "R:xno0021:metaphor#1",
+  "R:xno0021:metaphor#2",
+  "R:xno0022:every-level#1",
+  "R:xno0022:every-level#2",
+  "R:xno0022:only-the-whole-animal#1",
+  "R:xno0022:only-the-whole-animal#2",
+  "R:xno0022:some-levels#1",
+  "R:xno0022:some-levels#2",
+  "R:xno0023:a-bias-not-a-choice#1",
+  "R:xno0023:a-bias-not-a-choice#2",
+  "R:xno0023:a-tiny-real-choice#1",
+  "R:xno0023:a-tiny-real-choice#2",
+  "R:xno0023:a-tiny-real-choice#3",
+  "R:xno0023:choice-needs-a-mind#1",
+  "R:xno0023:choice-needs-a-mind#2",
+  "R:xno0024:a-self-losing-grip#1",
+  "R:xno0024:a-self-losing-grip#2",
+  "R:xno0024:chemistry-that-loosens-grip#1",
+  "R:xno0024:chemistry-that-loosens-grip#2",
+  "R:xno0024:just-chemistry#1",
+  "R:xno0024:just-chemistry#2",
+  "R:xno0025:no-scale-is-privileged#1",
+  "R:xno0025:no-scale-is-privileged#2",
+  "R:xno0025:some-scales-earn-it#1",
+  "R:xno0025:some-scales-earn-it#2",
+  "R:xno0025:the-human-scale-is-real#1",
+  "R:xno0025:the-human-scale-is-real#2",
+  "R:xno0026:a-main-death-and-stragglers#1",
+  "R:xno0026:a-main-death-and-stragglers#2",
+  "R:xno0026:many-deaths#1",
+  "R:xno0026:many-deaths#2",
+  "R:xno0026:many-deaths#3",
+  "R:xno0026:one-event#1",
+  "R:xno0026:one-event#2",
+  "R:xno0026:one-event#3",
+  "R:xno0027:leftovers#1",
+  "R:xno0027:leftovers#2",
+  "R:xno0027:leftovers#3",
+  "R:xno0027:selves-in-their-own-right#1",
+  "R:xno0027:selves-in-their-own-right#2",
+  "R:xno0027:selves-in-their-own-right#3",
+  "R:xno0027:selves-on-parole#1",
+  "R:xno0027:selves-on-parole#2",
+  "R:xno0028:pattern-with-wear#1",
+  "R:xno0028:pattern-with-wear#2",
+  "R:xno0028:replace-the-parts-lose-the-self#1",
+  "R:xno0028:replace-the-parts-lose-the-self#2",
+  "R:xno0028:the-pattern-is-the-self#1",
+  "R:xno0028:the-pattern-is-the-self#2",
+  "R:xno0029:the-goals-go-unpursued#1",
+  "R:xno0029:the-goals-go-unpursued#2",
+  "R:xno0029:the-parts-scatter#1",
+  "R:xno0029:the-parts-scatter#2",
+  "R:xno0029:the-pattern-stops#1",
+  "R:xno0029:the-pattern-stops#2",
+  "R:xno0030:expanding-with-edges#1",
+  "R:xno0030:expanding-with-edges#2",
+  "R:xno0030:expanding-with-edges#3",
+  "R:xno0030:expanding-with-edges#4",
+  "R:xno0030:it-keeps-expanding#1",
+  "R:xno0030:it-keeps-expanding#2",
+  "R:xno0030:it-keeps-expanding#3",
+  "R:xno0030:it-keeps-expanding#4",
+  "R:xno0030:the-circle-is-finished#1",
+  "R:xno0030:the-circle-is-finished#2",
+  "R:xno0030:the-circle-is-finished#3",
+  "R:xno0030:the-circle-is-finished#4",
+  "R:xno0031:a-dim-analogue#1",
+  "R:xno0031:a-dim-analogue#2",
+  "R:xno0031:needs-a-brain-like-ours#1",
+  "R:xno0031:needs-a-brain-like-ours#2",
+  "R:xno0031:scales-with-the-self#1",
+  "R:xno0031:scales-with-the-self#2",
+  "R:xno0032:one-factor-among-several#1",
+  "R:xno0032:one-factor-among-several#2",
+  "R:xno0032:size-is-irrelevant#1",
+  "R:xno0032:size-is-irrelevant#2",
+  "R:xno0032:track-the-minds-size#1",
+  "R:xno0032:track-the-minds-size#2",
+  "R:xno0033:any-substrate-that-models-itself#1",
+  "R:xno0033:any-substrate-that-models-itself#2",
+  "R:xno0033:mind-needs-living-tissue#1",
+  "R:xno0033:mind-needs-living-tissue#2",
+  "R:xno0033:mind-needs-living-tissue#3",
+  "R:xno0033:the-right-organization#1",
+  "R:xno0033:the-right-organization#2",
+  "R:xno0034:a-different-kind-of-thing#1",
+  "R:xno0034:a-different-kind-of-thing#2",
+  "R:xno0034:first-among-selves#1",
+  "R:xno0034:first-among-selves#2",
+  "R:xno0034:one-self-among-many#1",
+  "R:xno0034:one-self-among-many#2",
+  "R:xno0035:should-reach-in-space#1",
+  "R:xno0035:should-reach-in-space#2",
+  "R:xno0035:should-reach-in-space#3",
+  "R:xno0035:should-reach-in-space#4",
+  "R:xno0035:should-reach-in-space#5",
+  "R:xno0035:should-reach-in-time#1",
+  "R:xno0035:should-reach-in-time#2",
+  "R:xno0035:should-reach-in-time#3",
+  "R:xno0035:should-reach-in-time#4",
+  "R:xno0035:should-reach-in-time#5",
+  "R:xno0036:found-and-made#1",
+  "R:xno0036:found-and-made#2",
+  "R:xno0036:meaning-is-found#1",
+  "R:xno0036:meaning-is-found#2",
+  "R:xno0036:meaning-is-made#1",
+  "R:xno0036:meaning-is-made#2",
+  "R:xno0037:purpose-comes-from-above#1",
+  "R:xno0037:purpose-comes-from-above#2",
+  "R:xno0037:purpose-is-generated-at-every-scale#1",
+  "R:xno0037:purpose-is-generated-at-every-scale#2",
+  "R:xno0037:set-above-tuned-below#1",
+  "R:xno0037:set-above-tuned-below#2",
+  "R:xno0038:a-chair-and-a-committee#1",
+  "R:xno0038:a-chair-and-a-committee#2",
+  "R:xno0038:a-committee-that-mostly-agrees#1",
+  "R:xno0038:a-committee-that-mostly-agrees#2",
+  "R:xno0038:one-unified-self#1",
+  "R:xno0038:one-unified-self#2",
+  "R:xno0039:a-confusion-that-dissolves#1",
+  "R:xno0039:a-confusion-that-dissolves#2",
+  "R:xno0039:a-mystery-that-survives#1",
+  "R:xno0039:a-mystery-that-survives#2",
+  "R:xno0039:what-selfhood-feels-like-from-inside#1",
+  "R:xno0039:what-selfhood-feels-like-from-inside#2",
+  "R:xno0040:proto-cognitive-world-models#4",
+  "R:xno0040:stochastic-parrots#4",
+  "R:xno0041:basal-cellular-sentience#1",
+  "R:xno0041:basal-cellular-sentience#2",
+  "R:xno0041:insects-arthropods-included#1",
+  "R:xno0041:insects-arthropods-included#2",
+  "R:xno0041:insects-arthropods-included#3",
+  "R:xno0041:vertebrate-cephalopod-core#1",
+  "R:xno0041:vertebrate-cephalopod-core#2",
+  "R:xno0041:vertebrate-cephalopod-core#3",
+  "R:xno0042:non-conscious-signaling#4",
+  "R:xno0042:slow-vegetative-awareness#4",
+  "R:xno0043:desirable-digital-continuance#1",
+  "R:xno0043:desirable-digital-continuance#2",
+  "R:xno0043:desirable-digital-continuance#3",
+  "R:xno0043:desirable-digital-continuance#4",
+  "R:xno0043:uncanny-copy-trap#1",
+  "R:xno0043:uncanny-copy-trap#2",
+  "R:xno0043:uncanny-copy-trap#3",
+  "R:xno0043:uncanny-copy-trap#4",
+  "R:xno0044:brain-state-without-content#1",
+  "R:xno0044:brain-state-without-content#2",
+  "R:xno0044:brain-state-without-content#3",
+  "R:xno0044:brain-state-without-content#4",
+  "R:xno0044:window-into-ground-of-being#1",
+  "R:xno0044:window-into-ground-of-being#2",
+  "R:xno0044:window-into-ground-of-being#3",
+  "R:xno0044:window-into-ground-of-being#4",
+  "R:xno0045:cognitive-perturbation#1",
+  "R:xno0045:cognitive-perturbation#2",
+  "R:xno0045:cognitive-perturbation#3",
+  "R:xno0045:epistemic-insight-tool#1",
+  "R:xno0045:epistemic-insight-tool#2",
+  "R:xno0045:epistemic-insight-tool#3",
+  "R:xno0045:epistemic-insight-tool#4",
+  "R:xno0046:good-measure#1",
+  "R:xno0046:good-measure#2",
+  "R:xno0046:good-measure#3",
+  "R:xno0046:good-measure#4",
+  "R:xno0046:good-measure#5",
+  "R:xno0046:poor-measure#1",
+  "R:xno0046:poor-measure#2",
+  "R:xno0046:poor-measure#3",
+  "R:xno0046:poor-measure#4",
+  "R:xno0046:poor-measure#5",
+  "R:xno0046:useful-proxy#1",
+  "R:xno0046:useful-proxy#2",
+  "R:xno0047:non-physical-form-attractors#4",
+  "R:xno0047:structural-realism#1",
+  "R:xno0047:structural-realism#2",
+  "R:xno0049:plasticity-leads-genetic-fixation#1",
+  "R:xno0049:plasticity-leads-genetic-fixation#2",
+  "R:xno0049:plasticity-leads-genetic-fixation#3",
+  "R:xno0049:random-mutation-remains-primary#1",
+  "R:xno0049:random-mutation-remains-primary#2",
+  "R:xno0050:embrace-hybrid-collective-minds#1",
+  "R:xno0050:embrace-hybrid-collective-minds#2",
+  "R:xno0050:embrace-hybrid-collective-minds#3",
+  "R:xno0050:guard-individual-biological-boundaries#1",
+  "R:xno0050:guard-individual-biological-boundaries#2",
+  "R:xno0050:guard-individual-biological-boundaries#3",
+  "R:xno0050:guard-individual-biological-boundaries#4",
+  "R:xno0052:irreducible#1",
+  "R:xno0052:irreducible#2",
+  "R:xno0052:reducible#1",
+  "R:xno0052:reducible#2",
+  "R:xno0053:cognition-separate#4",
+  "R:xno0053:feeling-required#4",
+  "R:xno0054:no-micro-experience#1",
+  "R:xno0054:no-micro-experience#2",
+  "R:xno0055:an-illusion#1",
+  "R:xno0055:an-illusion#2",
+  "R:xno0055:an-illusion#3",
+  "R:xno0055:compatible-with-determinism#1",
+  "R:xno0055:compatible-with-determinism#2",
+  "R:xno0055:grounded-in-indeterminacy#1",
+  "R:xno0055:grounded-in-indeterminacy#2",
+  "R:xno0055:grounded-in-indeterminacy#3",
+  "R:xno0055:grounded-in-indeterminacy#4",
+  "R:xno0056:introspection-misrepresents-it#1",
+  "R:xno0056:introspection-misrepresents-it#2",
+  "R:xno0056:introspection-misrepresents-it#3",
+  "R:xno0056:introspection-misrepresents-it#4",
+  "R:xno0056:the-quality-is-real#1",
+  "R:xno0056:the-quality-is-real#2",
+  "R:xno0056:the-quality-is-real#3",
+  "R:xno0056:the-quality-is-real#4",
+  "R:xno0057:a-physical-account-can-suffice#1",
+  "R:xno0057:a-physical-account-can-suffice#2",
+  "R:xno0057:a-physical-account-can-suffice#3",
+  "R:xno0057:a-physical-account-can-suffice#4",
+  "R:xno0057:something-remains-unexplained#1",
+  "R:xno0057:something-remains-unexplained#2",
+  "R:xno0057:something-remains-unexplained#3",
+  "R:xno0057:something-remains-unexplained#4",
+  "R:xno0058:feeling-accompanies-action#1",
+  "R:xno0058:feeling-accompanies-action#2",
+  "R:xno0058:feeling-accompanies-action#3",
+  "R:xno0058:feeling-accompanies-action#4",
+  "R:xno0058:feeling-has-causal-power#1",
+  "R:xno0058:feeling-has-causal-power#2",
+  "R:xno0058:feeling-has-causal-power#3",
+  "R:xno0058:feeling-has-causal-power#4",
+  "R:xno0059:allow-reviewed-creation#1",
+  "R:xno0059:allow-reviewed-creation#2",
+  "R:xno0059:allow-reviewed-creation#3",
+  "R:xno0059:allow-reviewed-creation#4",
+  "R:xno0059:pause-creation#1",
+  "R:xno0059:pause-creation#2",
+  "R:xno0059:pause-creation#3",
+  "R:xno0059:pause-creation#4",
+  "R:xno0060:keep-it-contained#1",
+  "R:xno0060:keep-it-contained#2",
+  "R:xno0060:keep-it-contained#3",
+  "R:xno0060:keep-it-contained#4",
+  "R:xno0060:permit-conditional-release#1",
+  "R:xno0060:permit-conditional-release#2",
+  "R:xno0060:permit-conditional-release#3",
+  "R:xno0060:permit-conditional-release#4",
+  "R:xno0061:will-contract#1",
+  "R:xno0061:will-contract#2",
+  "R:xno0061:will-expand#1",
+  "R:xno0061:will-expand#2",
+  "R:xno0061:will-hold#1",
+  "R:xno0061:will-hold#2",
+  "R:xno0062:no-precaution#1",
+  "R:xno0062:no-precaution#2",
+  "R:xno0062:no-precaution#3",
+  "R:xno0062:no-precaution#4",
+  "R:xno0062:no-precaution#5",
+  "R:xno0062:proportionate-precaution#1",
+  "R:xno0062:proportionate-precaution#2",
+  "R:xno0062:proportionate-precaution#5",
+  "R:xno0062:strong-precaution#1",
+  "R:xno0062:strong-precaution#2",
+  "R:xno0063:conditional#1",
+  "R:xno0063:conditional#2",
+  "R:xno0063:embrace#1",
+  "R:xno0063:embrace#2",
+  "R:xno0063:embrace#3",
+  "R:xno0063:embrace#4",
+  "R:xno0063:embrace#5",
+  "R:xno0063:refuse#1",
+  "R:xno0063:refuse#2",
+  "R:xno0063:refuse#3",
+  "R:xno0063:refuse#4",
+  "R:xno0063:refuse#5",
+  "R:xno0064:agency#1",
+  "R:xno0064:agency#2",
+  "R:xno0064:agency#3",
+  "R:xno0064:agency#4",
+  "R:xno0064:agency#5",
+  "R:xno0064:being-alive#1",
+  "R:xno0064:being-alive#2",
+  "R:xno0064:interests#1",
+  "R:xno0064:interests#2",
+  "R:xno0064:relationships#1",
+  "R:xno0064:relationships#2",
+  "R:xno0064:relationships#3",
+  "R:xno0064:relationships#4",
+  "R:xno0064:relationships#5",
+  "R:xno0064:sentience#1",
+  "R:xno0064:sentience#2",
+  "R:xno0064:sentience#3",
+  "R:xno0064:sentience#4",
+  "R:xno0064:sentience#5",
+  "R:xno0065:collective-agency#1",
+  "R:xno0065:collective-agency#2",
+  "R:xno0065:collective-agency#3",
+  "R:xno0065:collective-agency#4",
+  "R:xno0065:collective-agency#5",
+  "R:xno0065:collective-responsibility#1",
+  "R:xno0065:collective-responsibility#2",
+  "R:xno0065:only-individuals#1",
+  "R:xno0065:only-individuals#2",
+  "R:xno0065:only-individuals#3",
+  "R:xno0065:only-individuals#4",
+  "R:xno0065:only-individuals#5",
+  "R:xno0066:assent-where-possible#1",
+  "R:xno0066:assent-where-possible#2",
+  "R:xno0066:consent-required#1",
+  "R:xno0066:consent-required#2",
+  "R:xno0066:consent-required#3",
+  "R:xno0066:consent-required#4",
+  "R:xno0066:consent-required#5",
+  "R:xno0066:no-say-needed#1",
+  "R:xno0066:no-say-needed#2",
+  "R:xno0066:no-say-needed#3",
+  "R:xno0066:no-say-needed#4",
+  "R:xno0066:no-say-needed#5",
+  "R:xno0067:dualism#1",
+  "R:xno0067:dualism#2",
+  "R:xno0067:dualism#3",
+  "R:xno0067:dualism#4",
+  "R:xno0067:dualism#5",
+  "R:xno0067:panpsychism#1",
+  "R:xno0067:panpsychism#2",
+  "R:xno0067:panpsychism#3",
+  "R:xno0067:panpsychism#4",
+  "R:xno0067:panpsychism#5",
+  "R:xno0067:physicalism#1",
+  "R:xno0067:physicalism#2",
+  "R:xno0067:physicalism#3",
+  "R:xno0067:physicalism#4",
+  "R:xno0067:physicalism#5",
+  "R:xno0067:process#1",
+  "R:xno0067:process#2",
+  "R:xno0067:process#3",
+  "R:xno0067:process#4",
+  "R:xno0067:process#5",
+  "R:xno0068:both#1",
+  "R:xno0068:both#2",
+  "R:xno0068:damage#1",
+  "R:xno0068:damage#2",
+  "R:xno0068:forgetting#1",
+  "R:xno0068:forgetting#2"
+ ]
+}
