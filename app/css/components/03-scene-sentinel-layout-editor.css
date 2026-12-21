@@ -426,14 +426,16 @@ body.sx-room-guest-focus #sxSentinelRoom{grid-column:1/-1}
    layout so roster/approvals/voice/agenda controls take half the
    vertical space. Summary and wide blocks (pending approvals,
    cap/waiting, nested disclosures, receipt textarea) span both
-   columns; narrow screens fall back to one column. */
+   columns; dual column holds on phones too (Jason, 2026-12-21
+   correction: the 620px fallback meant phones only ever saw one
+   column) and only truly narrow screens fall back to one. */
 #sxSentinelRoom [data-room-controls-drawer]{margin-top:6px;border:1px solid var(--line);border-radius:10px;padding:6px;background:var(--panel)}
 #sxSentinelRoom [data-room-controls-drawer]>summary{cursor:pointer;font-size:15px;font-weight:800;color:var(--ink);padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:var(--paper);list-style-position:outside}
 #sxSentinelRoom [data-room-controls-drawer]>summary:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
 #sxSentinelRoom [data-room-controls-drawer][open]{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4px 12px;align-items:start}
 #sxSentinelRoom [data-room-controls-drawer][open]>*{min-width:0;margin-top:0;margin-bottom:0}
 #sxSentinelRoom [data-room-controls-drawer][open]>summary,
-#sxSentinelRoom [data-room-controls-drawer][open]>details,
+#sxSentinelRoom [data-room-controls-drawer][open]>details[open],
 #sxSentinelRoom [data-room-controls-drawer][open]>textarea,
 #sxSentinelRoom [data-room-controls-drawer][open]>[data-room-pending-focus],
 #sxSentinelRoom [data-room-controls-drawer][open]>[data-room-pending-config],
@@ -441,7 +443,14 @@ body.sx-room-guest-focus #sxSentinelRoom{grid-column:1/-1}
 #sxSentinelRoom [data-room-controls-drawer][open]>[data-room-link]{grid-column:1/-1}
 #sxSentinelRoom [data-room-controls-drawer] .safety-row{gap:4px}
 #sxSentinelRoom [data-room-controls-drawer] .safety-hint{line-height:1.3}
+#sxSentinelRoom [data-room-controls-drawer] .action-btn{padding:6px 8px;font-size:13px;min-height:36px;white-space:normal}
+#sxSentinelRoom [data-room-controls-drawer] .safety-field{min-width:0;flex:1 1 100%}
+#sxSentinelRoom [data-room-controls-drawer] select,#sxSentinelRoom [data-room-controls-drawer] input{max-width:100%;min-width:0}
 @media(max-width:620px){
+  #sxSentinelRoom [data-room-controls-drawer][open]{gap:4px 8px;padding:5px}
+  #sxSentinelRoom [data-room-controls-drawer] .action-btn{font-size:12.5px;padding:5px 6px}
+}
+@media(max-width:340px){
   #sxSentinelRoom [data-room-controls-drawer][open]{grid-template-columns:minmax(0,1fr)}
 }
 @media(max-width:620px){

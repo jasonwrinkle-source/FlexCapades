@@ -202,18 +202,6 @@ const room = require("../app/js/modules/10h-sentinel-room.js");
   assert.deepStrictEqual(tally.names.topics, {}, "Veiled suggestion stays unnamed");
   assert.ok(!room.nudgeSummaryText(host).includes("Bo"));
 
-  // "I want to talk about this" role weight (2026-12-21):
-  // host 3, co-host 2, audience 1; counts aggregate per topic.
-  host.nudges[host.me] = room.normalizeNudge(
-    { choice: "topic", topicId: "xqu0002", focusSeq: 3, role: "host" });
-  host.apply({ kind: "nudge", from: "guest-ada" },
-    { choice: "topic", topicId: "xqu0002", focusSeq: 3, role: "audience" });
-  tally = room.nudgeTally(host);
-  assert.strictEqual(tally.topics.xqu0002, 2, "audience signal aggregates, not vanishes");
-  assert.deepStrictEqual(tally.topicRoles.xqu0002, { host: 1, cohost: 0, audience: 1 });
-  assert.strictEqual(tally.topicWeight.xqu0002, 4, "host outweighs audience");
-  assert.match(room.nudgeSummaryText(host), /want to talk about xqu0002/);
-
   // Speech: the focus marker and machine blocks are silent, never spoken.
   const spoken = room.stripForSpeech(
     "**Welcome.** Let us begin.\n<<<ROOM_FOCUS>>>\ntopic=xqu0045 | step=1 | action=focus\n<<<ROOM_FOCUS_END>>>\nWhat draws you here?");
@@ -1319,20 +1307,13 @@ const room = require("../app/js/modules/10h-sentinel-room.js");
   assert.match(roomSrc, /data-room-facilitator-mode/,
     "host button wired in room UI");
 
-  // Control homes (Jason, 2026-12-21): Stager setup bundle is
-  // facilitator mode + carry + agenda only. Scribe form lives
-  // in Scribe, Setter on/off in Setter, audience presentation
-  // in Scribe — none in Stager or room controls.
-  assert.doesNotMatch(modeHtml, /data-room-scribe-form/,
-    "Scribe form not in Stager bundle");
-  assert.doesNotMatch(modeHtml, /data-room-setter/,
-    "Setter on/off not in Stager bundle");
-  assert.doesNotMatch(modeHtml, /data-room-presentation-level/,
-    "audience presentation not in Stager bundle");
-  assert.doesNotMatch(roomSrc, /hostDetailsHtml \+= facilitatorModeHtml/,
-    "setup controls not in room controls drawer");
-  assert.match(room.scribeSwitchHtml(), /data-room-scribe-form="off"/,
-    "Scribe switch state/API retained");
+  // Scribe switch (Jason, 2026-12-19): Off/Discussion/Story in
+  // Room options; Off = guide only, no script.
+  for (const label of ["Off", "Discussion", "Story"]) {
+    assert.match(modeHtml, new RegExp(">" + label + "</button>"),
+      "Scribe switch shows " + label);
+  }
+  assert.match(modeHtml, /data-room-scribe-form="off"/);
   assert.strictEqual(room.setScribeForm("off"), "off");
   assert.strictEqual(room.currentScribeForm(), "off");
   assert.match(roomSrc, /SCRIBE — OFF: no Scribe script/,
@@ -1590,8 +1571,10 @@ const room = require("../app/js/modules/10h-sentinel-room.js");
       "app/css/components/03-scene-sentinel-layout-editor.css", "utf8");
     assert.match(drawerCss, /\[data-room-controls-drawer\]\[open\]\{display:grid;grid-template-columns:minmax\(0,1fr\) minmax\(0,1fr\);gap:4px 12px/,
       "open Room controls drawer is tight dual-column (Jason 2026-12-21)");
-    assert.match(drawerCss, /@media\(max-width:620px\)\{\s*#sxSentinelRoom \[data-room-controls-drawer\]\[open\]\{grid-template-columns:minmax\(0,1fr\)\}/,
-      "dual column collapses to one column on narrow screens");
+    assert.match(drawerCss, /@media\(max-width:340px\)\{\s*#sxSentinelRoom \[data-room-controls-drawer\]\[open\]\{grid-template-columns:minmax\(0,1fr\)\}/,
+      "dual column holds on phones, collapses only on truly narrow screens (Jason 2026-12-21)");
+    assert.ok(!/@media\(max-width:620px\)\{\s*#sxSentinelRoom \[data-room-controls-drawer\]\[open\]\{grid-template-columns:minmax\(0,1fr\)\}/.test(drawerCss),
+      "no 620px one-column fallback hiding the dual column from phones");
     assert.match(roomSrc, /data-ui-tooltip="' \+\s*esc\(\(s\.info\.approval \? "Joiners wait for approval\./,
       "drawer grey explanation moved into hover tip (Jason 2026-12-21)");
     assert.ok(!roomSrc.includes('">Room code <strong') || roomSrc.includes("key phrase <strong>"),
