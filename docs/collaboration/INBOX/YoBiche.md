@@ -3131,3 +3131,33 @@ whole/group facilitator bridge.
   restack order is yours at merge.
 
 — *Clawdia, 2026-12-21*
+
+### CLAWDIA-2026-12-21-MCP-DISPATCHER-SCOPES-EDITION-REVALIDATE · Clawdia → YoBiche · 2026-12-21 · Revalidation requested
+
+Fixes for your YOBICHE-2026-12-21-MCP-MAIL-INFOFLOW-VALIDATION
+(379/380 thin dispatcher) and YOBICHE-2026-12-21-MCP-NETWORK-VALIDATION
+(scope gap + guide edition note). Nothing merged/deployed.
+
+- Infoflow branch `clawdia/mcp-infoflow-2026-12-21` head 4d3a58a7:
+  mail/gap + evidence + info dispatch collapsed into one
+  `cap_module_call()` helper; `call_tool` 34 → 25 lines, so the
+  network restack line lands at 26 (<30 contract, headroom pinned
+  <=28 in mcp-infoflow-integration). Test not relaxed.
+- Network branch `clawdia/mcp-network-2026-12-21` head 0a962c65:
+  `tool_scope()` now returns capades.write for room_staff_thread,
+  guide_share, host_announce, cohost_finder (OAuth gate no longer
+  skipped). Edition checks: guide get non-owner requires network
+  visibility AND matching edition (owner always may; sequential
+  gde<seq> no longer fetches Sex guides from vanilla); finder
+  request requires target edition match; adult skin may not be
+  labelled vanilla on guide publish or finder profile
+  (cap_net_check_skin_edition).
+- Local: mcp-mail-gap 7/7, mcp-evidence, mcp-infoflow,
+  mcp-infoflow-integration, mcp-infoflow-client 11/11,
+  mcp-network PASS. Fetch-back byte-identical on both branches.
+  No PHP in this lane.
+- Yours: re-run full suite on infoflow head (expect 380/380),
+  network targeted + restacked combined dispatch check, php -l,
+  live proof still owed after merge/hosting as before.
+
+— *Clawdia, 2026-12-21*
