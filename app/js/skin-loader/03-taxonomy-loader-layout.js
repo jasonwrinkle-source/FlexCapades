@@ -1155,7 +1155,7 @@
     var archetypes = [], samplesList = [];
     Object.keys(samples).forEach(function (key) {
       var entry = samples[key];
-      if (!entry || !entry.payload || !entry.payload.ratings) return;
+      if (!entry || entry.legacyOnly || !entry.payload || !entry.payload.ratings) return;
       if (entry.kind === "sample") samplesList.push(key);
       else archetypes.push(key);
     });
@@ -1304,12 +1304,12 @@
        all share one. */
     var plainArchetypes = [];
     var stackGroups = {}, stackOrder = [], archStackOrder = [], sampleStackOrder = [];
-    function stackKeyOf(e) { return e && (e.stackKey || e.stack) ? String(e.stackKey || e.stack) : null; }
+    function stackKeyOf(e) { if (e && e.familyKey) return e.familyKey; return e && (e.stackKey || e.stack) ? String(e.stackKey || e.stack) : null; }
     function noteStack(key, e) {
       var sk = stackKeyOf(e);
       if (!sk) return false;
       if (!stackGroups[sk]) {
-        stackGroups[sk] = { name: e.stack || "Stack", keys: [], kind: e.kind === "sample" ? "sample" : "archetype" };
+        stackGroups[sk] = { family: e.familyKey, samples: samples, name: e.family || e.stack || "Stack", keys: [], kind: e.kind === "sample" ? "sample" : "archetype" };
         stackOrder.push(sk);
         (stackGroups[sk].kind === "sample" ? sampleStackOrder : archStackOrder).push(sk);
       }
@@ -1375,7 +1375,7 @@
       else if (sampleEntry) sampleEntry.hidden = false;
     } else {
       if (archStackOrder.length && stackMenusOk) renderKindMenu(menu, archetypes, true, "Archetypes");
-      else addGroup(menu, "Archetypes", archetypes);
+      else addGroup(menu, "Archetypes", plainArchetypes);
       if (sampleStackOrder.length && stackMenusOk) renderKindMenu(menu, samplesList, true, "Samples");
       else addGroup(menu, "Samples", plainSamples);
       if (sampleEntry) sampleEntry.hidden = false;
@@ -1483,6 +1483,57 @@
      (Sw, Ew, Ow, Pw) treats it exactly like the roster submenus —
      the 2026-11-22 roster dismiss fix applies to it by
      construction. */
+  // A family is navigation only. Identity, dates and scoring stay branch-specific.
+  function renderFamily(parent, group, addGroup, samples) {
+    var branches = new Map();
+    group.sorted.forEach(function (key) {
+      var e = samples[key];
+      if (!branches.has(e.stackKey)) branches.set(e.stackKey, []);
+      branches.get(e.stackKey).push(key);
+    });
+    var box = document.createElement("div");
+    box.className = "sample-profile-item";
+    box.style.display = "block";
+    var roots = document.createElement("p");
+    roots.textContent = samples[group.sorted[0]].familyAbout;
+    roots.style.cssText = "white-space:normal;line-height:1.4;padding:0 .75rem";
+    box.appendChild(roots);
+    Array.from(branches.values()).sort(function (a,b) {
+      return samples[a[0]].stack.localeCompare(samples[b[0]].stack);
+    }).forEach(function (keys) {
+      var details = document.createElement("details");
+      var summary = document.createElement("summary");
+      summary.style.cssText = "padding:.7rem;cursor:pointer;font-weight:600;white-space:normal";
+      summary.textContent = samples[keys[0]].stack;
+      details.appendChild(summary);
+      if (keys.length > 1 && typeof window.SX.SX_LOAD_SAMPLES === "function") {
+        var compare = document.createElement("button");
+        compare.type = "button";
+        compare.className = "sample-profile-choice sample-branch-load-all";
+        compare.textContent = "Load this history (" + keys.length + " profiles)";
+        compare.setAttribute("aria-label", "Load " + summary.textContent + " history, oldest first");
+        compare.addEventListener("click", async function () {
+          compare.disabled = true;
+          try {
+            await window.SX.SX_LOAD_SAMPLES(parent, keys.slice());
+          } finally {
+            compare.disabled = false;
+          }
+        });
+        details.appendChild(compare);
+      }
+      keys.forEach(function (key) {
+        var history = document.createElement("p");
+        history.style.cssText = roots.style.cssText;
+        history.textContent = samples[key].history;
+        details.appendChild(history);
+        addGroup(details, null, [key]);
+      });
+      box.appendChild(details);
+    });
+    parent.appendChild(box);
+  }
+
   var stackMenuEls = {};
   function ensureStackEls(sk, samplesMenu) {
     var els = stackMenuEls[sk];
@@ -1554,6 +1605,7 @@
          shell has no separate Archetypes menu). */
       stackOrder.forEach(function (sk) {
         var g = stackGroups[sk];
+        if (g.family) return renderFamily(archMenu || samplesMenu, g, addGroup, g.samples);
         addGroup(g.kind === "sample" ? samplesMenu : (archMenu || samplesMenu), g.name, g.sorted);
       });
       return;
@@ -1562,10 +1614,11 @@
       var group = stackGroups[sk];
       var els = ensureStackEls(sk, samplesMenu);
       els.subStrong.textContent = group.name;
-      els.subSmall.textContent = group.sorted.length + " dated layers";
+      els.subSmall.textContent = group.family ? "Branches and history" : group.sorted.length + " dated layers";
       [els.subMenu].forEach(function (m) {
         m.setAttribute("aria-label", group.name);
         m.querySelectorAll(".sample-profile-choice, .sample-profile-item, .sample-menu-group").forEach(function (b) { b.remove(); });
+        if (group.family) return renderFamily(m, group, addGroup, group.samples);
         addGroup(m, null, group.sorted);
         /* Load whole stack: every layer as its own profile tab, in
            date order, through the same sample-load path a layer

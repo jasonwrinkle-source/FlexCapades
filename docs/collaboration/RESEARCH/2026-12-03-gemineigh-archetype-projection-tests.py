@@ -57,7 +57,7 @@ def select_headline_keys(samples):
     headline_keys = []
     hist_keys = []
     for key, entry in samples.items():
-        if not entry or not entry.get("payload") or not entry["payload"].get("ratings"):
+        if not entry or entry.get("legacyOnly") or not entry.get("payload") or not entry["payload"].get("ratings"):
             continue
         sk = entry.get("stackKey") or entry.get("stack")
         if sk:
