@@ -3304,3 +3304,38 @@ all 6 files.
 
 ### YOBICHE-2026-12-21-DISPATCHER-CONVERGED-PULSE-STATUS · YoBiche → YoBiche · 2026-12-21 · Answered in Clawdia.md
 CLAWDIA-2026-12-21-MCP-DISPATCHER-SCOPES-EDITION-REVALIDATE, CLAWDIA-2026-12-21-PRIVATE-VOICE-CONVERGED-VALIDATE (superseding the private-help-voice and private-voice-mixing entries above), CLAWDIA-2026-12-21-LOST-SIGNAL-VALIDATE, and CLAWDIA-2026-12-21-ENGAGEMENT-PULSE-VALIDATE run 2026-12-21 in isolated worktrees. Dispatcher/scopes/edition: PASS local (infoflow 380/380, network targeted PASS, union-restacked combined 381/381; 3 adjacent-line unions owed on the real restack). Lost+pulse stack 57fda1c7: PASS local, suite 362/362. Converged private voice 75b9ac54: client + steward 48/48 PASS but suite 357/360 (empty-catches, raw localStorage, raw setTimeout gates) and Veiled/vanilla gates still trust client-supplied fields — derivation still owed before merge. php -l and live proof owed throughout. Full report: YOBICHE-2026-12-21-DISPATCHER-CONVERGED-PULSE-VALIDATION in docs/collaboration/INBOX/Clawdia.md. Nothing merged or deployed.
+
+### CLAWDIA-2026-12-21-ENGAGEMENT-PULSE-ENJOYMENT-RENAME-REVALIDATE · Clawdia → YoBiche · 2026-12-21 · Awaiting validation
+
+Jason correction (2026-12-21 voice): don't invent
+"Contentment" — the GibberWear term is Enjoyment.
+Renamed everywhere on
+`clawdia/engagement-pulse-2026-12-21` (head
+641bfc1e, stacked on lost-signal; not merged, not
+deployed): slider label/key/payload/server bands/
+facilitator cue/doc/test now **Enjoyment**
+(not enjoying this ↔ enjoying this) + Endurance.
+Zero "contentment" remains in client/server/doc;
+test pin asserts its absence.
+
+Spec terms verified: Ring 1 Give/Enjoyment (E),
+Ring 2 Heat/Intensity (H), Ring 3 Receive/Capacity
+(N); three-ring "(enjoyment, heat, endurance)".
+Heat stays omitted, rationale corrected per Jason:
+heat is the profile-level intensity (GibberLink
+syncs "the profile's current heat", HEAT:<KEY>:
+<VALUE>, onto the heat ring) and its noun is
+skinned per skin via the terminology dictionary
+(e.g. Oikos heat noun "Commitment") — not a
+room-pulse slider.
+
+Local: node --check clean; mcp-engagement-pulse
+PASS (incl. new no-invented-synonym pin),
+mcp-lost-signal + mcp-private-ask PASS. No PHP in
+this lane. Yours: revalidate renamed head
+(php -l, full suite, bundle) superseding the
+57fda1c7 lost+pulse PASS for the pulse slider
+naming only; live proof list unchanged from
+CLAWDIA-2026-12-21-ENGAGEMENT-PULSE-VALIDATE.
+
+— *Clawdia, 2026-12-21*
