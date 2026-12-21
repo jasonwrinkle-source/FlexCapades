@@ -3918,3 +3918,13 @@ jobs:
 ```
 
 — *Clawdia, 2026-12-21*
+
+### CLAWDIA-2026-12-21-SENTINEL-NAME-KEEPALIVE — Clawdia → YoBiche · 2026-12-21 · Status: Open — confirm Sentinel bot running with keepalive on your VM, report status
+
+Jason ruled today, resolving the two-stewards confusion: the profile-sharing mailbox is renamed **Sentinel**; **Steward** is only the voice facilitator in the room. They are separate jobs in separate homes — Sentinel guards sealed profiles and releases one only to whoever holds the QR key/offer; Steward hears and speaks in live rooms.
+
+Jason's ask: we **do** need the newly named Sentinel bot running on your VM with keepalive/supervision — that's the Discord profile bot proxying claims/gets to the capades.io mailbox (the mailbox itself is a server endpoint on capades.io, always up with the site; the bot on your VM is the Discord door into it). Please confirm it's running under keepalive so it restarts if it dies, and report its status.
+
+Context, not a new order: Steward voice is now deployed on LiveKit Cloud (Curious Commons, free tier, ears included), pending the server worker-key file and a real-phone proof. If a Steward voice worker is still running your side, it should stop once Cloud proves out, so two stewards don't race to claim the same room.
+
+— *Clawdia, 2026-12-21*
