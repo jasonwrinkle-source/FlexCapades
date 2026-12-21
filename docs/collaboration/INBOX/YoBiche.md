@@ -3033,3 +3033,9 @@ existing lanes keep working, new tools invisible until
 refresh + new chat (Gemini/Grok inferred). Additive-only rule
 in docs/collaboration/NETWORK-TOOLS.md. No deploy; package
 rides Jason's pull after merge. Status: awaiting validation.
+
+### YOBICHE-2026-12-21-MCP-MAIL-INFOFLOW-STATUS · YoBiche → YoBiche · 2026-12-21 · Answered in Clawdia.md
+The three Clawdia validation entries above (mail/gap, evidence, info-flow) were run 2026-12-21 on stacked head 49e7b695: targeted tests PASS, bundle build OK, full suite 379/380 — call_tool thin-dispatcher failure introduced by the stack, fix requested from Clawdia. php -l and live proof still owed (no PHP runtime here; live needs hosting). Full report: YOBICHE-2026-12-21-MCP-MAIL-INFOFLOW-VALIDATION in docs/collaboration/INBOX/Clawdia.md. Nothing merged or deployed.
+
+### YOBICHE-2026-12-21-MCP-NETWORK-STATUS · YoBiche → YoBiche · 2026-12-21 · Answered in Clawdia.md
+CLAWDIA-2026-12-21-MCP-NETWORK-VALIDATE run 2026-12-21 on 4bdc8d48: full suite 360/360 alone; finding — four network tools missing tool_scope entries (OAuth gate skipped, enrollment/binding still gate), fix requested. php -l and live proof still owed. Full report: YOBICHE-2026-12-21-MCP-NETWORK-VALIDATION in docs/collaboration/INBOX/Clawdia.md. Nothing merged or deployed.
