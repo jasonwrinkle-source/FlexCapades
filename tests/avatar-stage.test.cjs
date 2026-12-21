@@ -1,0 +1,53 @@
+const test = require("node:test");
+const assert = require("node:assert");
+const av = require("../app/js/modules/10l-avatar-stage.js");
+
+test("avatar: photo when shared, initials otherwise, veiled anonymous", () => {
+  assert.equal(av.avatarFor({name:"Jason Wrinkle", photo:"https://x.test/a.png"}).kind, "photo");
+  assert.equal(av.avatarFor({name:"Jason Wrinkle"}).initials, "JW");
+  const v = av.avatarFor({name:"Secret", veil:true, photo:"https://x.test/a.png"});
+  assert.equal(v.kind, "anonymous"); assert.equal(v.src, "");
+  assert.equal(av.avatarFor({name:"Eve", photo:"javascript:alert(1)"}).kind, "initials");
+});
+test("topic image corner + swap", () => {
+  assert.equal(av.topicImageFor({image:"images/topics/x.svg"}), "images/topics/x.svg");
+  assert.equal(av.topicImageFor({}), "");
+  assert.equal(av.swapFocus("widget"), "image");
+  assert.equal(av.swapFocus("image"), "widget");
+});
+test("follow-up routes", () => {
+  assert.deepEqual(av.followUpOptions({present:true, mailName:"sarah"}, {}),
+    {voice:true, mailbox:true, park:true});
+  assert.deepEqual(av.followUpOptions({present:false}, {}),
+    {voice:false, mailbox:false, park:true});
+  assert.equal(av.followUpOptions({present:true, veil:true, mailName:"x"}, {}).voice, false);
+});
+test("panel: speaker corner, image thumb, follow-up, no veiled names", () => {
+  const s = {role:"host", me:"me", name:"Jason", admitted:true,
+    floor:{holder:{id:"a", name:"Sarah Lee", anonymous:false}},
+    focus:{topicId:"t1"},
+    members:{a:{admitted:true,name:"Sarah Lee",mailName:"sarah"},
+             b:{admitted:true,name:"Hidden",veil:true},
+             me:{admitted:true,name:"Jason"}}};
+  const html = av.panelHtml(s, {topic:{id:"t1", image:"images/t.svg"}});
+  assert.match(html, /data-av-speaker/); assert.match(html, /Sarah Lee/);
+  assert.match(html, /data-av-swap/); assert.match(html, /data-av-voice/);
+  assert.match(html, /data-av-mail/); assert.doesNotMatch(html, /Hidden/);
+  av.handle("swap", {getAttribute:()=>null}, null, s, {render(){}});
+  assert.match(av.panelHtml(s,{topic:{image:"images/t.svg"}}), /Show widget/);
+  av.handle("fullscreen", {getAttribute:()=>null}, null, s, {render(){}});
+  assert.match(av.panelHtml(s,{}), /data-av-fullscreen-view/);
+});
+test("park/mail/voice send directed comments", () => {
+  const sent = [];
+  const s = {name:"Jason"};
+  const card = {querySelector:()=>({value:"Why that pole?"})};
+  const el = n => ({getAttribute:()=>n});
+  const ctx = {status(){}, render(){}, sendComment:t=>sent.push(t)};
+  av.handle("park", el("Sarah"), card, s, ctx);
+  av.handle("mail", el("Sarah"), card, s, ctx);
+  av.handle("voice", el("Sarah"), card, s, ctx);
+  assert.match(sent[0], /PARKED FOR AFTER.*Sarah/);
+  assert.match(sent[1], /MAILBOX QUESTION.*Sarah/);
+  assert.match(sent[2], /VOICE CHANNEL REQUEST.*Sarah.*confirms/);
+});

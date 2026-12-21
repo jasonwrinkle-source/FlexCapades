@@ -7552,6 +7552,21 @@
                             post: mcpPost });
                 }
             }
+            else if (t.matches("[data-av-swap],[data-av-fullscreen],[data-av-fullscreen-close],[data-av-voice],[data-av-park],[data-av-mail]")) {
+                var avAction = t.hasAttribute("data-av-swap") ? "swap"
+                    : t.hasAttribute("data-av-fullscreen") ? "fullscreen"
+                    : t.hasAttribute("data-av-fullscreen-close")
+                        ? "fullscreen-close"
+                    : t.hasAttribute("data-av-voice") ? "voice"
+                    : t.hasAttribute("data-av-park") ? "park" : "mail";
+                if (typeof window !== "undefined" && window.SX &&
+                        window.SX.sxAvatarStage) {
+                    window.SX.sxAvatarStage.handle(avAction, t, card,
+                        ui.session, { status: status,
+                            render: function () { renderLive(true); },
+                            sendComment: sendRoomComment });
+                }
+            }
             else if (t.matches("[data-flow-queue-question]")) {
                 var fqt = card.querySelector("[data-flow-question-text]");
                 var fqa = card.querySelector("[data-flow-question-audience]");
@@ -10544,6 +10559,12 @@
               " (aggregate only, no names) — consider pacing, " +
               "a pause, or a recap.</p>" : "";
         return '<div data-room-private-ask-panel data-room-help-pulse-panel>' +
+            (typeof window !== "undefined" && window.SX &&
+             window.SX.sxAvatarStage
+                ? window.SX.sxAvatarStage.panelHtml(s, { topic:
+                    (s.questions || []).filter(function (q) {
+                        return s.focus && q.id === s.focus.topicId;
+                    })[0] || null }) : "") +
             '<p class="safety-hint"><strong>Help &amp; pulse</strong></p>' +
             pulseCue +
             pulseSliderHtml(s, "enjoyment", "Enjoyment",

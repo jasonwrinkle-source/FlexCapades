@@ -1,0 +1,263 @@
+/* 10l-avatar-stage.js — avatar stage + follow-up (Jason,
+   2026-12-21). The speaking person's avatar surfaces in a
+   corner on everyone's device without obscuring the widget
+   or topic image. A topic image (when the topic carries
+   one) also lives in a corner; tapping the corner swaps
+   widget <-> image focus. Tapping the avatar opens it
+   full-screen. Follow-up with a person after the main
+   session: open a voice channel while they are still in
+   the room (both consent, side-conversation machinery),
+   park a question for after adjournment, or submit it to
+   their mailbox if they have an MCP agent installed.
+   Veiled people are never pictured or named. */
+(function () {
+    "use strict";
+    function esc(v) {
+        return String(v == null ? "" : v).replace(/[&<>"]/g,
+            function (c) { return { "&": "&amp;", "<": "&lt;",
+                ">": "&gt;", '"': "&quot;" }[c]; });
+    }
+    function safeImageUrl(u) {
+        u = String(u || "").trim();
+        if (/^data:image\/(png|jpeg|jpg|gif|webp|svg\+xml);/.test(u))
+            return u.slice(0, 400000);
+        if (/^https:\/\/[^\s"']+$/.test(u)) return u.slice(0, 500);
+        if (/^(images|app\/images)\/[A-Za-z0-9_.\/-]+$/.test(u))
+            return u;
+        return "";
+    }
+    function initials(name) {
+        var parts = String(name || "?").trim().split(/\s+/)
+            .filter(Boolean);
+        if (!parts.length) return "?";
+        return (parts[0][0] +
+            (parts.length > 1 ? parts[parts.length - 1][0] : ""))
+            .toUpperCase();
+    }
+    /* Avatar for a person: photo only when they shared one
+       into the room and are not Veiled; otherwise an
+       initials disc. Veiled = anonymous disc, no name. */
+    function avatarFor(person) {
+        person = person || {};
+        if (person.anonymous || person.veil)
+            return { kind: "anonymous", label: "a participant",
+                initials: "?", src: "" };
+        var src = safeImageUrl(person.avatar || person.photo ||
+            (Array.isArray(person.photos) ? person.photos[0] : ""));
+        var name = String(person.name || "Guest").slice(0, 80);
+        return { kind: src ? "photo" : "initials", label: name,
+            initials: initials(name), src: src };
+    }
+    function topicImageFor(topic) {
+        if (!topic) return "";
+        return safeImageUrl(topic.image || topic.img ||
+            topic.curatedImage || topic.photo || "");
+    }
+    function swapFocus(focus) {
+        return focus === "image" ? "widget" : "image";
+    }
+    /* Follow-up routes for one person. Voice channel needs
+       them still in the room and not Veiled (consent both
+       sides); mailbox needs an MCP agent / mail name on
+       record; parking a question for after always works. */
+    function followUpOptions(person, ctx) {
+        person = person || {}; ctx = ctx || {};
+        var present = !!person.present;
+        var veiled = !!(person.anonymous || person.veil);
+        return {
+            voice: present && !veiled && !person.isSelf,
+            mailbox: !veiled && !person.isSelf &&
+                !!(person.mailName || person.agentInstalled),
+            park: !person.isSelf
+        };
+    }
+    function state(s) {
+        if (!s._av) s._av = { focus: "widget", fullscreen: null };
+        return s._av;
+    }
+    function avatarHtml(person, size, action) {
+        var a = avatarFor(person);
+        var inner = a.kind === "photo"
+            ? '<img src="' + esc(a.src) + '" alt="' +
+              esc(a.label) + '" style="width:100%;height:100%;' +
+              'object-fit:cover;border-radius:50%">'
+            : '<span aria-hidden="true">' + esc(a.initials) +
+              "</span>";
+        return '<button type="button" ' + (action || "") +
+            ' aria-label="' + esc(a.label) + '" title="' +
+            esc(a.label) + '" style="width:' + size + "px;height:" +
+            size + "px;border-radius:50%;overflow:hidden;" +
+            "display:inline-flex;align-items:center;" +
+            "justify-content:center;font-weight:700;padding:0\">" +
+            inner + "</button>";
+    }
+    function panelHtml(s, ctx) {
+        ctx = ctx || {};
+        if (!s || (s.role !== "host" && !s.admitted)) return "";
+        var st = state(s);
+        var holder = s.floor && s.floor.holder;
+        var holderMember = holder && s.members
+            ? s.members[holder.id] : null;
+        var speaker = holder ? {
+            name: holder.name, anonymous: holder.anonymous,
+            veil: holderMember && holderMember.veil,
+            avatar: holderMember && holderMember.avatar,
+            photo: holderMember && holderMember.photo,
+            photos: holderMember && holderMember.photos
+        } : null;
+        var topic = ctx.topic || null;
+        var img = topicImageFor(topic) ||
+            safeImageUrl(s.focus && s.focus.image);
+        var html = '<div data-av-stage style="position:relative;' +
+            'min-height:64px">';
+        /* Corner stage: speaker avatar + topic image/widget
+           thumb, neither obscuring the main widget. */
+        html += '<div data-av-corner style="display:flex;gap:8px;' +
+            'align-items:center;justify-content:space-between">';
+        html += speaker
+            ? '<span data-av-speaker>' +
+              avatarHtml(speaker, 56, "data-av-fullscreen") +
+              ' <strong>' + esc(avatarFor(speaker).label) +
+              "</strong> speaking</span>"
+            : '<span class="safety-hint">Nobody is identified ' +
+              "as speaking right now.</span>";
+        if (img) {
+            html += st.focus === "image"
+                ? '<button type="button" class="action-btn" ' +
+                  'data-av-swap>Show widget</button>'
+                : '<button type="button" data-av-swap ' +
+                  'aria-label="Show topic image" style="padding:0;' +
+                  'border-radius:8px;overflow:hidden">' +
+                  '<img src="' + esc(img) + '" alt="Topic image" ' +
+                  'style="width:72px;height:54px;object-fit:cover;' +
+                  'display:block"></button>';
+        }
+        html += "</div>";
+        if (img && st.focus === "image") {
+            html += '<div data-av-image-focus><img src="' +
+                esc(img) + '" alt="Topic image" style="width:100%;' +
+                'max-height:60vh;object-fit:contain"></div>' +
+                '<p class="safety-hint">Topic image is in focus; ' +
+                "tap Show widget to swap back. The rating widget " +
+                "is unchanged underneath.</p>";
+        }
+        if (st.fullscreen && speaker) {
+            var a = avatarFor(speaker);
+            html += '<div data-av-fullscreen-view role="dialog" ' +
+                'aria-label="' + esc(a.label) + '" style="' +
+                "position:fixed;inset:0;z-index:60;background:" +
+                "rgba(0,0,0,.88);display:flex;flex-direction:" +
+                'column;align-items:center;justify-content:center;' +
+                'gap:12px;color:#fff">' +
+                (a.kind === "photo"
+                    ? '<img src="' + esc(a.src) + '" alt="' +
+                      esc(a.label) + '" style="max-width:92vw;' +
+                      'max-height:76vh;object-fit:contain">'
+                    : avatarHtml(speaker, 180, "")) +
+                "<strong>" + esc(a.label) + "</strong>" +
+                '<button type="button" class="action-btn" ' +
+                "data-av-fullscreen-close>Close</button></div>";
+        }
+        /* Follow-up: people still in the room, by name
+           (Veiled never listed). */
+        var people = Object.keys(s.members || {}).filter(
+            function (id) {
+                var m = s.members[id];
+                return m && m.admitted && id !== s.me && !m.veil &&
+                    m.name;
+            }).map(function (id) {
+                var m = s.members[id];
+                return { id: id, name: m.name, present: true,
+                    mailName: m.mailName,
+                    agentInstalled: !!m.agentInstalled,
+                    avatar: m.avatar, photo: m.photo,
+                    photos: m.photos };
+            });
+        html += '<details data-av-followup><summary>Follow up ' +
+            "with someone</summary>" +
+            '<p class="safety-hint">After the main session, ' +
+            "open a voice channel with someone still in the " +
+            "room (they confirm first), park a question for " +
+            "after adjournment, or send it to their mailbox " +
+            "if they have an MCP agent installed.</p>" +
+            '<textarea data-av-question rows="2" maxlength="500" ' +
+            'style="width:100%" placeholder="Your question" ' +
+            'aria-label="Follow-up question"></textarea>';
+        if (!people.length)
+            html += '<p class="safety-hint">Nobody else is in ' +
+                "the room yet.</p>";
+        people.forEach(function (p) {
+            var opts = followUpOptions(p, {});
+            html += '<div class="safety-row">' +
+                avatarHtml(p, 36, "") + " <strong>" +
+                esc(p.name) + "</strong>" +
+                (opts.voice
+                    ? '<button type="button" class="action-btn" ' +
+                      'data-av-voice="' + esc(p.name) +
+                      '">Voice channel</button>' : "") +
+                (opts.park
+                    ? '<button type="button" class="action-btn" ' +
+                      'data-av-park="' + esc(p.name) +
+                      '">Park question</button>' : "") +
+                (opts.mailbox
+                    ? '<button type="button" class="action-btn" ' +
+                      'data-av-mail="' + esc(p.name) +
+                      '">Send to mailbox</button>' : "") +
+                "</div>";
+        });
+        html += "</details></div>";
+        return html;
+    }
+    function handle(action, el, card, s, ctx) {
+        ctx = ctx || {};
+        var st = state(s);
+        var say = ctx.status || function () {};
+        var render = ctx.render || function () {};
+        var comment = ctx.sendComment || function () {
+            return Promise.resolve(null); };
+        var q = function () {
+            var n = card && card.querySelector("[data-av-question]");
+            return n ? n.value.trim().slice(0, 500) : "";
+        };
+        if (action === "swap") {
+            st.focus = swapFocus(st.focus); render();
+        } else if (action === "fullscreen") {
+            st.fullscreen = true; render();
+        } else if (action === "fullscreen-close") {
+            st.fullscreen = null; render();
+        } else if (action === "voice") {
+            var name = el.getAttribute("data-av-voice");
+            if (ctx.openVoice) ctx.openVoice(name);
+            comment("[VOICE CHANNEL REQUEST] " +
+                (s.name || "A participant") +
+                " would like a side voice channel with " + name +
+                " after the main session for clarification. " +
+                "Open it only if " + name + " confirms; they " +
+                "are still in the room.");
+            say("Asked " + name + " to confirm a voice channel.");
+        } else if (action === "park") {
+            var to = el.getAttribute("data-av-park");
+            if (!q()) { say("Write your question first.", true);
+                return; }
+            comment("[PARKED FOR AFTER] For " + to + ": " + q());
+            say("Parked for after adjournment, for " + to + ".");
+        } else if (action === "mail") {
+            var mto = el.getAttribute("data-av-mail");
+            if (!q()) { say("Write your question first.", true);
+                return; }
+            comment("[MAILBOX QUESTION] For " + mto +
+                " (MCP agent mailbox): " + q());
+            say("Sent toward " + mto + "'s mailbox via their agent.");
+        }
+    }
+    var api = { avatarFor: avatarFor, initials: initials,
+        safeImageUrl: safeImageUrl, topicImageFor: topicImageFor,
+        swapFocus: swapFocus, followUpOptions: followUpOptions,
+        panelHtml: panelHtml, handle: handle };
+    if (typeof window !== "undefined") {
+        window.SX = window.SX || {};
+        window.SX.sxAvatarStage = api;
+    }
+    if (typeof module !== "undefined" && module.exports)
+        module.exports = api;
+})();
