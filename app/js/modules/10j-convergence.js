@@ -11,12 +11,19 @@
    inference; explicit signals only; Veiled never named. */
 (function () {
     "use strict";
+
+    var _sxHelpers = (typeof require === "function")
+        ? require("./10h0-sentinel-helpers.js")
+        : ((typeof window !== "undefined" && window.__SX_SENTINEL_HELPERS) ||
+            (typeof globalThis !== "undefined" && globalThis.__SX_SENTINEL_HELPERS));
+    var sxLocalStore = _sxHelpers.sxLocalStore,
+        sxDisclosureHtml = _sxHelpers.sxDisclosureHtml,
+        sxTooltipAttr = _sxHelpers.sxTooltipAttr;
     var MODES = ["explore", "decide", "repair", "close"];
-    function esc(v) {
-        return String(v == null ? "" : v).replace(/[&<>"]/g,
-            function (c) { return { "&": "&amp;", "<": "&lt;",
-                ">": "&gt;", '"': "&quot;" }[c]; });
-    }
+    /* esc: canonical family escaper from 10h0 (Phase 1
+       slice D). The local copy omitted ' -> &#39;; output is
+       render-identical, safer in attributes. */
+    var esc = _sxHelpers.esc;
     /* Share-of-room lost threshold (mirrors room law). */
     function lostThreshold(admitted) {
         admitted = Math.max(1, admitted || 1);
@@ -57,14 +64,14 @@
             closeProposed: null, closeConfirmed: false,
             repairOpen: false, privateChannel: null, decreeDecided: null };
         try {
-            var raw = window.SexcapadesRuntime.Storage.local.get(storeKey(s));
+            var raw = sxLocalStore().get(storeKey(s));
             if (raw) Object.assign(st, JSON.parse(raw));
         } catch (e) { /* device-local only */ }
         s._conv = st;
         return st;
     }
     function saveState(s) {
-        try { window.SexcapadesRuntime.Storage.local.set(storeKey(s),
+        try { sxLocalStore().set(storeKey(s),
             JSON.stringify(s._conv)); } catch (e) { /* ignore */ }
     }
     function list(items, empty) {
@@ -121,9 +128,14 @@
                     (st.mode === m ? ' aria-pressed="true"' : "") +
                     ">" + m[0].toUpperCase() + m.slice(1) +
                     "</button>"; }).join("") + "</div>" +
-            '<p class="safety-hint">Room mode: <strong>' +
-            esc(st.mode) + "</strong> — carried to the facilitator " +
-            "so it facilitates for this, not past it.</p>";
+            '<p class="safety-hint">Room mode: ' +
+            '<strong tabindex="0" data-ui-tooltip="' +
+            "Carried to the facilitator so it " +
+            'facilitates for this, not past it." ' +
+            'aria-label="Room mode ' + esc(st.mode) +
+            ": carried to the facilitator so it " +
+            'facilitates for this, not past it.">' +
+            esc(st.mode) + "</strong></p>";
         var repair = "";
         if (st.repairOpen && typeof window !== "undefined" &&
                 window.SX && window.SX.sxGroupRepair) {
@@ -155,11 +167,12 @@
             "and a private word belongs in a side " +
             "conversation.";
         var charter = (st.charterConfirmed
-                ? '<p class="safety-hint" data-ui-tooltip="' +
-                  charterTip + '">Consent charter confirmed.</p>'
+                ? '<p class="safety-hint"' +
+                  sxTooltipAttr(charterTip) +
+                  ">Consent charter confirmed.</p>"
                 : '<div class="safety-row"><button type="button" ' +
-                  'class="action-btn" data-conv-charter-confirm ' +
-                  'data-ui-tooltip="' + charterTip + '">' +
+                  'class="action-btn" data-conv-charter-confirm' +
+                  sxTooltipAttr(charterTip) + ">" +
                   "Confirm consent charter</button></div>");
         var carry = "";
         if (st.carryover) {
@@ -191,31 +204,66 @@
                 if (c && c.seatId) spoke[c.seatId] = true; });
             var quiet = members.filter(function (id) {
                 return !spoke[id] && id !== s.me; }).length;
-            aggregate = '<details data-conv-aggregate><summary>' +
-                "Facilitator view</summary>" +
-                '<p class="safety-hint">' + members.length +
-                " admitted · " + quiet + " haven't commented yet " +
-                "(invitation cue only — silence is not a position, " +
-                "nobody is named or pressured) · " +
+            aggregate = sxDisclosureHtml({
+                attrs: "data-conv-aggregate",
+                summaryHtml: "Facilitator view",
+                bodyHtml:
+                '<p class="safety-hint" tabindex="0" ' +
+                'data-ui-tooltip="Invitation cue only — ' +
+                "silence is not a position, nobody is " +
+                'named or pressured." aria-label="' +
+                members.length + " admitted, " + quiet +
+                " have not commented yet. Invitation cue " +
+                "only: silence is not a position, nobody " +
+                'is named or pressured.">' +
+                members.length +
+                " admitted · " + quiet + " haven't commented yet · " +
                 co.parked.length + " parked · " +
                 co.commitments.length + " commitments.</p>" +
-                '<p class="safety-hint">Decided time (when a decree closes): <input type="datetime-local" data-conv-decided-time> <button type="button" class="action-btn" data-conv-decided-set>Set decided time</button><br>Scheduling is voice-only: say candidate dates, the facilitator reads them back, you confirm, then the decree fires and lands here for participants to answer.</p>' +
+                '<p class="safety-hint"><strong tabindex="0" ' +
+                'data-ui-tooltip="Scheduling is voice-only: ' +
+                "say candidate dates, the facilitator reads " +
+                "them back, you confirm, then the decree " +
+                "fires and lands here for participants to " +
+                'answer." aria-label="Decided time, when a ' +
+                "decree closes: scheduling is voice-only. " +
+                "Say candidate dates, the facilitator reads " +
+                "them back, you confirm, then the decree " +
+                "fires and lands here for participants to " +
+                'answer.">Decided time</strong> (when a ' +
+                'decree closes): <input type="datetime-local" ' +
+                'data-conv-decided-time aria-label="Decided ' +
+                'time"> <button type="button" ' +
+                'class="action-btn" data-conv-decided-set>' +
+                "Set decided time</button></p>" +
                 '<div class="safety-row"><button type="button" ' +
                 'class="action-btn" data-conv-propose-close>' +
-                "Propose closing</button></div></details>";
+                "Propose closing</button></div>"});
         }
         var topicId = s.focus && s.focus.topicId;
-        return '<div data-conv-panel>' + modeChip + closePrompt +
-            repair +
-            '<details data-conv-closeout><summary>Close-out — ' +
-            "what we're leaving with</summary>" +
+        var closeout = sxDisclosureHtml({
+            attrs: "data-conv-closeout",
+            summaryHtml: "Close-out — what we're leaving with",
+            bodyHtml:
             "<p class=\"safety-hint\"><strong>Agreements</strong></p>" +
             list(co.agreements, "None recorded yet.") +
             "<p class=\"safety-hint\"><strong>Commitments</strong></p>" +
             list(co.commitments, "None recorded yet.") +
             "<p class=\"safety-hint\"><strong>Parked questions" +
             "</strong></p>" + list(co.parked, "Queue empty.") +
-            '<p class="safety-hint">Next meeting: only if the room wants one — scheduling is not the closing ritual. Decrees are stored server-side and surface here for participants to answer; agents see them next time they connect or check mail (no push to offline agents).</p>' +
+            '<p class="safety-hint"><strong tabindex="0" ' +
+            'data-ui-tooltip="Only if the room wants one — ' +
+            "scheduling is not the closing ritual. Decrees " +
+            "are stored server-side and surface here for " +
+            "participants to answer; agents see them next " +
+            "time they connect or check mail (no push to " +
+            'offline agents)." aria-label="Next meeting: ' +
+            "only if the room wants one. Scheduling is " +
+            "not the closing ritual. Decrees are stored " +
+            "server-side and surface here for participants " +
+            "to answer; agents see them next time they " +
+            "connect or check mail, no push to offline " +
+            'agents.">Next meeting</strong></p>' +
             "<p class=\"safety-hint\"><strong>Changed minds" +
             "</strong></p>" +
             list(co.changedMinds, "None captured yet.") +
@@ -224,7 +272,9 @@
             "Save carryover for next time</button>" +
             '<button type="button" class="action-btn" ' +
             'data-conv-carryover-open>Open carryover</button>' +
-            "</div>" + carry + "</details>" +
+            "</div>" + carry});
+        return '<div data-conv-panel>' + modeChip + closePrompt +
+            repair + closeout +
             (st.decreeDecided && icsFor(st.decreeDecided)
                 ? '<p class="safety-hint"><strong>Decided:</strong> ' +
                   esc(st.decreeDecided.title || "Next session") +
@@ -237,20 +287,28 @@
             charter +
             '<div data-conv-captions></div>' +
             '<div class="safety-row"><button type="button" ' +
-            'class="action-btn" data-conv-captions-toggle ' +
-            'data-ui-tooltip="Accessibility: captions are verbatim text with speaker label only; a Veiled speaker is \u201cA participant\u201d. Preferences stay on this device.">' +
+            'class="action-btn" data-conv-captions-toggle' +
+            sxTooltipAttr("Accessibility: captions are " +
+                "verbatim text with speaker label only; a " +
+                "Veiled speaker is \u201cA participant\u201d. " +
+                "Preferences stay on this device.") + ">" +
             (st.captions ? "Captions on" : "Captions off") +
             "</button></div>" +
             (typeof window !== "undefined" && window.SX &&
              window.SX.sxLifeGroups
                 ? window.SX.sxLifeGroups.panelHtml(s, ctx) : "") +
             '<p class="safety-hint" data-conv-evidence>' +
-            (topicId ? "Reasons on this topic are sourced; " +
-                "ask for the source line any time." :
+            '<button type="button" class="action-btn" ' +
+            'data-conv-evidence-btn data-ui-tooltip="' +
+            (topicId ? "Reasons on this topic are " +
+                "sourced; ask for the source line any time." :
                 "Reasons are sourced per topic.") +
-            ' <button type="button" class="action-btn" ' +
-            'data-conv-evidence-btn>Sources for this topic' +
-            "</button></p>" + aggregate + "</div>";
+            '" aria-label="Sources for this topic: ' +
+            (topicId ? "reasons on this topic are " +
+                "sourced; ask for the source line any time." :
+                "reasons are sourced per topic.") +
+            '">Sources for this topic</button></p>' +
+            aggregate + "</div>";
     }
     function handle(action, el, card, s, ctx) {
         ctx = ctx || {};

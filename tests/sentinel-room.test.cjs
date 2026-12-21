@@ -1368,7 +1368,8 @@ const room = require("../app/js/modules/10h-sentinel-room.js");
     "live config carries off");
   assert.match(roomSrc, /Default ON: independent of Setter/,
     "Scribe defaults on; skipping the view changes nothing");
-  assert.match(roomSrc, /data-room-setter/, "Setter switch beside Scribe");
+  assert.doesNotMatch(roomSrc, /data-room-setter/,
+    "no Setter switch in room controls; Setter pulldown is its home");
   assert.strictEqual(room.setterEnabled(), true, "Setter defaults on");
   assert.strictEqual(room.setSetterEnabled("off"), "off");
   assert.strictEqual(room.setterEnabled(), false);

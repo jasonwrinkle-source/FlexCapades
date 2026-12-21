@@ -17,10 +17,15 @@
            is distribution aggregates with no names or seat IDs. */
         var sxConvLedger = (function () {
             var MAX_EVENTS = 2000;
-            function cleanId(v) {
-                v = String(v == null ? "" : v);
-                return /^[A-Za-z0-9_.:-]{1,80}$/.test(v) ? v : null;
-            }
+            /* cleanId: token variant, shared verbatim from
+               10h0 (Phase 1 slice D); see variant table there. */
+            var cleanId = (typeof require === "function"
+                ? require("./10h0-sentinel-helpers.js")
+                : ((typeof window !== "undefined" &&
+                    window.__SX_SENTINEL_HELPERS) ||
+                   (typeof globalThis !== "undefined" &&
+                    globalThis.__SX_SENTINEL_HELPERS)))
+                .cleanIdToken;
             function cleanSkin(v) {
                 v = String(v == null ? "" : v);
                 return /^[a-z]+capades$/.test(v) ? v : null;

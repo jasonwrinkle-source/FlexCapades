@@ -404,15 +404,21 @@
             return '<div class="safety-row">' +
                 '<button type="button" class="action-btn" ' +
                 'data-group-repair-step="' + escapeHtml(o.id) +
-                '">' + escapeHtml(o.label) + "</button>" +
-                '<span class="safety-hint">' +
-                escapeHtml(o.text) + "</span></div>";
+                '" data-ui-tooltip="' + escapeHtml(o.text) +
+                '" aria-label="' + escapeHtml(o.label) + ": " +
+                escapeHtml(o.text) + '">' +
+                escapeHtml(o.label) + "</button></div>";
         }).join("");
         return '<div data-group-repair-panel>' +
-            '<p class="safety-hint"><strong>Repair options' +
-            "</strong> — just for you. The group will only " +
-            "hear the step you pick, in plain words, with no " +
-            "name attached. Picking none is fine too.</p>" +
+            '<p class="safety-hint"><strong tabindex="0" ' +
+            'data-ui-tooltip="Just for you. The group will ' +
+            "only hear the step you pick, in plain words, " +
+            'with no name attached. Picking none is fine ' +
+            'too." aria-label="Repair options: just for ' +
+            "you. The group will only hear the step you " +
+            "pick, in plain words, with no name attached. " +
+            'Picking none is fine too.">Repair options' +
+            "</strong></p>" +
             buttons +
             '<div class="safety-row"><button type="button" ' +
             'class="action-btn" data-group-repair-let-go>' +

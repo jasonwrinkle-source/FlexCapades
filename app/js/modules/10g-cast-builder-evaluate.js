@@ -700,10 +700,6 @@
                 render();
                 return;
             }
-            if (t && t.matches && t.matches("[data-room-presentation-level]")) {
-                var roomApi = window.SX && window.SX.sxSentinelRoom;
-                if (roomApi && roomApi.setPresentationLevel) roomApi.setPresentationLevel(t.value);
-            }
         });
         panel.addEventListener("click", function (ev) {
             var t = ev.target;
@@ -808,10 +804,16 @@
                 status("Assigned. Breakout start keeps staged groups; unassigned fill the smallest.");
                 return;
             }
-            if (t.matches && t.matches("[data-room-scribe-form]")) {
-                var scribeApi = window.SX && window.SX.sxSentinelRoom;
-                if (scribeApi && scribeApi.setScribeForm) {
-                    scribeApi.setScribeForm(t.getAttribute("data-room-scribe-form"));
+            /* Carry into prompt (Phase 1, 2026-12-21): the
+               buttons render here in Stager (facilitatorModeHtml
+               room-options slot), so the click branch lives here
+               too — it previously sat only in the Session card
+               handler, where the buttons never render, and the
+               Stager buttons were dead. */
+            if (t.matches && t.matches("[data-room-carry]")) {
+                var carryApi = window.SX && window.SX.sxSentinelRoom;
+                if (carryApi && carryApi.setCarry) {
+                    carryApi.setCarry(t.getAttribute("data-room-carry"));
                 }
                 return;
             }

@@ -12,11 +12,16 @@
    Veiled people are never pictured or named. */
 (function () {
     "use strict";
-    function esc(v) {
-        return String(v == null ? "" : v).replace(/[&<>"]/g,
-            function (c) { return { "&": "&amp;", "<": "&lt;",
-                ">": "&gt;", '"': "&quot;" }[c]; });
-    }
+
+    var _sxHelpers = (typeof require === "function")
+        ? require("./10h0-sentinel-helpers.js")
+        : ((typeof window !== "undefined" && window.__SX_SENTINEL_HELPERS) ||
+            (typeof globalThis !== "undefined" && globalThis.__SX_SENTINEL_HELPERS));
+    var sxDisclosureHtml = _sxHelpers.sxDisclosureHtml;
+    /* esc: canonical family escaper from 10h0 (Phase 1
+       slice D). The local copy omitted ' -> &#39;; output is
+       render-identical, safer in attributes. */
+    var esc = _sxHelpers.esc;
     function safeImageUrl(u) {
         u = String(u || "").trim();
         if (/^data:image\/(png|jpeg|jpg|gif|webp|svg\+xml);/.test(u))
@@ -298,22 +303,16 @@
                     avatarVanillaSafe: m.avatarVanillaSafe,
                     photo: m.photo, photos: m.photos };
             });
-        html += '<details data-av-followup><summary>Follow up ' +
-            "with someone</summary>" +
-            '<p class="safety-hint">After the main session, ' +
-            "open a voice channel with someone still in the " +
-            "room (they confirm first), park a question for " +
-            "after adjournment, or send it to their mailbox " +
-            "if they have an MCP agent installed.</p>" +
+        var followupBody = "" +
             '<textarea data-av-question rows="2" maxlength="500" ' +
             'style="width:100%" placeholder="Your question" ' +
             'aria-label="Follow-up question"></textarea>';
         if (!people.length)
-            html += '<p class="safety-hint">Nobody else is in ' +
+            followupBody += '<p class="safety-hint">Nobody else is in ' +
                 "the room yet.</p>";
         people.forEach(function (p) {
             var opts = followUpOptions(p, {});
-            html += '<div class="safety-row">' +
+            followupBody += '<div class="safety-row">' +
                 avatarHtml(p, 36, "", { vanilla: vanilla, skin: ctx.skin, hidden: !!st.hidden[p.id] }) + " <strong>" +
                 esc(p.name) + "</strong>" +
                 (opts.voice
@@ -330,7 +329,23 @@
                       '">Send to mailbox</button>' : "") +
                 "</div>";
         });
-        html += "</details></div>";
+        html += sxDisclosureHtml({
+            attrs: "data-av-followup",
+            summaryAttrs:
+                'data-ui-tooltip="After the main ' +
+                "session, open a voice channel with someone " +
+                "still in the room (they confirm first), park " +
+                "a question for after adjournment, or send it " +
+                "to their mailbox if they have an MCP agent " +
+                'installed." aria-label="Follow up with ' +
+                "someone: after the main session, open a voice " +
+                "channel with someone still in the room (they " +
+                "confirm first), park a question for after " +
+                "adjournment, or send it to their mailbox if " +
+                'they have an MCP agent installed."',
+            summaryHtml: "Follow up with someone",
+            bodyHtml: followupBody
+        }) + "</div>";
         return html;
     }
     function handle(action, el, card, s, ctx) {

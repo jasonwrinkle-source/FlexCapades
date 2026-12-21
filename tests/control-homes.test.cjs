@@ -15,6 +15,14 @@ const bundle = agenda.slice(agenda.indexOf("function facilitatorModeHtml"),
 assert.match(bundle, /data-room-facilitator-mode/);
 assert.match(bundle, /carrySwitchHtml\(\)/);
 assert.doesNotMatch(bundle, /presentationLevelHtml\(\)|setterSwitchHtml\(\)|scribeSwitchHtml\(\)/);
+// Carry buttons render in Stager, so Stager wires their clicks
+// (Phase 1: they were dead — handler sat in Session only).
+assert.match(cast, /\[data-room-carry\][\s\S]{0,200}setCarry\(t\.getAttribute\("data-room-carry"\)\)/,
+  "Carry into prompt wired where it renders (Stager)");
+assert.doesNotMatch(room, /data-room-carry|data-room-setter|data-room-scribe-form/,
+  "no dead switch branches in Session card");
+assert.doesNotMatch(agenda, /function (scribeSwitchHtml|setterSwitchHtml|presentationLevelHtml)/,
+  "unrendered switch renderers deleted, not just uncalled");
 // Room controls: no setup bundle, no breakout presentation copy.
 assert.doesNotMatch(room, /hostDetailsHtml \+= facilitatorModeHtml/);
 assert.doesNotMatch(room, /if \(controls\) html \+= " " \+ presentationLevelHtml/);

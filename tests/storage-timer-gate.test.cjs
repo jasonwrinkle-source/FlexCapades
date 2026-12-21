@@ -90,11 +90,12 @@ const TIMER_REF = /(?<![\w$.])(?:window\.)?(?:setTimeout|setInterval)\b/g;
 
 // Deliberately-raw storage call sites, exact counts per file:
 // shell-head runs before shell-runtime loads; the sentinel drawer
-// sxStore fallbacks and the 10h* sxLocalStore() Node fallbacks are
-// the single raw adapter per file (browser path is Storage.local).
+// sxStore fallbacks are the single raw adapter per file (browser
+// path is Storage.local). The 10h/10j/10k/10l family adapter is
+// sxLocalStore() in 10h0-sentinel-helpers.js (Phase 1 slice D),
+// which reaches localStorage through a resolved reference, so it
+// has no direct window.localStorage call sites to allowlist.
 const STORAGE_ALLOWLIST = {
-  'app/js/modules/10h1-sentinel-door.js': 3,
-  'app/js/modules/10h2-sentinel-agenda.js': 3,
   'app/js/scene-sentinel/01-checkin.js': 3,
   'app/js/scene-sentinel/02-watch-link.js': 3,
   'app/js/shell-head.js': 8

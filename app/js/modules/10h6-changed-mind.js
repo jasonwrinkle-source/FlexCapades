@@ -39,6 +39,11 @@
 (function () {
     "use strict";
 
+    var _sxHelpers = (typeof require === "function")
+        ? require("./10h0-sentinel-helpers.js")
+        : ((typeof window !== "undefined" && window.__SX_SENTINEL_HELPERS) ||
+            (typeof globalThis !== "undefined" && globalThis.__SX_SENTINEL_HELPERS));
+
     var KINDS = ["moved", "learned", "unconvinced"];
     var AUDIENCES = ["private", "host", "group"];
     var MATTERED_TYPES = ["reason", "evidence", "example", "question", "other"];
@@ -51,10 +56,9 @@
         return String(value == null ? "" : value)
             .replace(/\s+/g, " ").trim().slice(0, max || 500);
     }
-    function cleanId(value) {
-        var s = cleanText(value, 160);
-        return /^[A-Za-z0-9][A-Za-z0-9._:-]*$/.test(s) ? s : "";
-    }
+    /* cleanId: slug variant, shared verbatim from 10h0
+       (Phase 1 slice D); see variant table there. */
+    var cleanId = _sxHelpers.cleanIdSlug;
 
     /* Fail-closed normalization: only the ruled fields survive.
        Returns null unless the participant confirmed the entry

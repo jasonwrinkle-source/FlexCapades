@@ -24,6 +24,7 @@ console.log('profile-details-sharing PASS');
 assert(room.includes('ADAPTABLE PRESENTATION'),'adaptable presentation prompt');
 assert(room.includes('SAFEGUARDING MINORS'),'minor safeguarding');
 assert(room.includes('never guess age or ability'),'no inferred age/ability');
-assert(room.includes('data-room-presentation-level'),'presentation control surface');
+assert(!room.includes('data-room-presentation-level'),'dead presentation renderer removed Phase 1');
+assert(room.includes('setPresentationLevel'),'presentation setter stays live for Scribe-view select');
 assert(room.includes('Infer from shared profiles (default)'),'inference default');
 assert(room.includes('explicit control overrides inference'),'override wins');

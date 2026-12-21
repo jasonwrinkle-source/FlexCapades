@@ -31,7 +31,7 @@ assert(cast.includes('data-scribe-form-pulldown'),'Scribe form selector in heade
 assert(cast.lastIndexOf('data-operation-pulldown')<cast.lastIndexOf('data-scribe-form-pulldown'),'operation then form selector');
 assert(html.includes('id="scribeFormField" hidden'),'old Scribe fieldset hidden anchor');
 const room=fs.readFileSync('app/js/modules/10h-sentinel-room.js','utf8');
-assert(room.includes('setSetterEnabled(t.getAttribute("data-room-setter"))'),'one handler one state');
+assert(!room.includes('data-room-setter'),'dead Setter switch renderer/handler removed Phase 1; pulldown is the one home');
 assert(room.includes('SETTER — OFF'),'explicit off in prompt');
 console.log('setter-off PASS');
 assert(html.includes('id="stagerDiscussionDetails"'),'single surface in Stager');

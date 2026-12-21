@@ -18,12 +18,19 @@
    up with strangers, and neither life group dissolves. */
 (function () {
     "use strict";
+
+    var _sxHelpers = (typeof require === "function")
+        ? require("./10h0-sentinel-helpers.js")
+        : ((typeof window !== "undefined" && window.__SX_SENTINEL_HELPERS) ||
+            (typeof globalThis !== "undefined" && globalThis.__SX_SENTINEL_HELPERS));
+    var sxLocalStore = _sxHelpers.sxLocalStore,
+        sxDisclosureHtml = _sxHelpers.sxDisclosureHtml,
+        sxTooltipAttr = _sxHelpers.sxTooltipAttr;
     var MIN_VIABLE = 3;
-    function esc(v) {
-        return String(v == null ? "" : v).replace(/[&<>"]/g,
-            function (c) { return { "&": "&amp;", "<": "&lt;",
-                ">": "&gt;", '"': "&quot;" }[c]; });
-    }
+    /* esc: canonical family escaper from 10h0 (Phase 1
+       slice D). The local copy omitted ' -> &#39;; output is
+       render-identical, safer in attributes. */
+    var esc = _sxHelpers.esc;
     /* Cast planning. Input: full roster keys the host dumped,
        existing life groups [{id,label,memberKeys,guestKeys}]
        (guests personally invited, already admitted), options
@@ -149,8 +156,7 @@
             memberKey: null, view: null, roster: null,
             parkedAfter: [] };
         try {
-            var raw = window.SexcapadesRuntime.Storage.local
-                .get(storeKey(s));
+            var raw = sxLocalStore().get(storeKey(s));
             if (raw) Object.assign(st, JSON.parse(raw));
         } catch (e) { /* ignore */ }
         if (!st.memberKey) {
@@ -161,7 +167,7 @@
         return st;
     }
     function saveState(s) {
-        try { window.SexcapadesRuntime.Storage.local.set(
+        try { sxLocalStore().set(
             storeKey(s), JSON.stringify(s._lg)); }
         catch (e) { /* ignore */ }
     }
@@ -205,19 +211,10 @@
         var st = loadState(s);
         var v = st.view;
         var isHost = s.role === "host";
-        var html = '<details data-lg-panel' +
-            (st.panelOpen || st.congregationId ? " open" : "") +
-            '><summary data-ui-tooltip="Breakouts are the ' +
-            "default. A breakout may become a life group — a " +
-            "persistent group that lives past the event — when " +
-            "the co-host surfaces it and members quietly opt " +
-            "in. Nobody votes on forming; you vote only on " +
-            "when and where to reconvene. Silence is not " +
-            "consent, and leaving is quiet, back to the pool." +
-            '">Breakout groups' +
+        var summaryHtml = "Breakout groups" +
             (st.congregationLabel
-                ? " · " + esc(st.congregationLabel) : "") +
-            "</summary>";
+                ? " · " + esc(st.congregationLabel) : "");
+        var html = "";
         if (isHost && !st.congregationId) {
             html += '<div class="safety-row"><input ' +
                 'data-lg-cong-label placeholder="Congregation / ' +
@@ -247,25 +244,33 @@
                 'data-lg-group-create>Form breakout</button></div>';
         }
         if (v) {
-            html += '<p class="safety-hint"><strong>' +
+            html += '<p class="safety-hint"><strong' +
+                (v.intent_life
+                    ? ' tabindex="0" data-ui-tooltip="This ' +
+                      "breakout is meant to become a life " +
+                      "group — give it the trial (" +
+                      v.trial_sessions + " sessions) before " +
+                      'judging it on one flat night." ' +
+                      'aria-label="' + esc(v.label) +
+                      ": this breakout is meant to become " +
+                      "a life group — give it the trial (" +
+                      v.trial_sessions + " sessions) before " +
+                      'judging it on one flat night."'
+                    : "") + ">" +
                 esc(v.label) + "</strong> · " + esc(v.kind) +
                 " (" + esc(v.group_type || "general") + ")" +
                 " · " + esc(v.status) + " · " + v.member_count +
                 " members · you are " + esc(v.you_are) + "</p>";
-            if (v.intent_life) {
-                html += '<p class="safety-hint">This breakout ' +
-                    "is meant to become a life group — give it " +
-                    "the trial (" + v.trial_sessions +
-                    " sessions) before judging it on one flat " +
-                    "night.</p>";
-            }
             if (v.status === "surfaced" && v.you_are !== "member") {
                 html += '<div class="safety-row"><button ' +
                     'type="button" class="action-btn" ' +
-                    'data-lg-optin>Quietly opt in</button></div>' +
-                    '<p class="safety-hint">Opting in is ' +
-                    "individual and unannounced. Not opting in " +
-                    "needs no reason.</p>";
+                    'data-lg-optin data-ui-tooltip="Opting ' +
+                    "in is individual and unannounced. Not " +
+                    'opting in needs no reason." ' +
+                    'aria-label="Quietly opt in: opting in ' +
+                    "is individual and unannounced. Not " +
+                    'opting in needs no reason.">Quietly ' +
+                    "opt in</button></div>";
             }
             if (v.you_are === "member") {
                 /* Roster pack (Jason, 2026-12-21): members,
@@ -298,10 +303,11 @@
                     s.share.lifegroupShare);
                 html += '<div class="safety-row"><button ' +
                     'type="button" class="action-btn" ' +
-                    'data-lg-share-default data-ui-tooltip="' +
-                    "Life-group default: profiles shared with " +
-                    "the co-host and subgroup members. Opt " +
-                    'out any time; Veiled never shares.">' +
+                    "data-lg-share-default" +
+                    sxTooltipAttr("Life-group default: profiles " +
+                        "shared with the co-host and subgroup " +
+                        "members. Opt out any time; Veiled " +
+                        "never shares.") + ">" +
                     (lgShared
                         ? "Stop sharing with my life group"
                         : "Share with my life group (default)") +
@@ -325,21 +331,33 @@
                 }
             }
             if ((v.candidates || []).length) {
-                html += '<p class="safety-hint"><strong>' +
-                    "Reconvene — vote time and place</strong> " +
-                    "(face-to-face counts; hybrid can mean " +
-                    "everyone at the same place, e.g. Chili's, " +
-                    "same menu, same atmosphere, virtual members " +
-                    "joining from their own table).</p>" +
+                html += '<p class="safety-hint">' +
+                    '<strong tabindex="0" data-ui-tooltip="' +
+                    "Face-to-face counts; hybrid can mean " +
+                    "everyone at the same place, e.g. " +
+                    "Chili's, same menu, same atmosphere, " +
+                    "virtual members joining from their " +
+                    'own table." aria-label="Reconvene — ' +
+                    "vote time and place: face-to-face " +
+                    "counts; hybrid can mean everyone at " +
+                    "the same place, same menu, same " +
+                    "atmosphere, virtual members joining " +
+                    'from their own table.">Reconvene — ' +
+                    "vote time and place</strong></p>" +
                     v.candidates.map(function (c, i) {
                         return candidateHtml(c, i, v.tally);
                     }).join("");
             }
             if (v.spot) {
-                html += '<p class="safety-hint"><strong>Go to: ' +
-                    esc(v.spot) + "</strong> — in person, head " +
-                    "there; virtual, you are already in this " +
-                    "subgroup's room.</p>";
+                html += '<p class="safety-hint">' +
+                    '<strong tabindex="0" data-ui-tooltip="' +
+                    "In person, head there; virtual, you " +
+                    "are already in this subgroup's " +
+                    'room." aria-label="Go to ' +
+                    esc(v.spot) + ": in person, head " +
+                    "there; virtual, you are already in " +
+                    'this subgroup room.">Go to: ' +
+                    esc(v.spot) + "</strong></p>";
             }
             if (v.next_meeting) {
                 html += '<p class="safety-hint">Next meeting: ' +
@@ -368,11 +386,14 @@
                     'data-lg-flag-note placeholder="private note ' +
                     'to host (misfit?)" aria-label="Flag note">' +
                     '<button type="button" class="action-btn" ' +
-                    'data-lg-flag>Flag privately to host' +
-                    "</button></div><p class=\"safety-hint\">" +
-                    "Co-hosts see only this subgroup; the host " +
-                    "sees the whole picture and re-sorts quietly." +
-                    "</p>";
+                    'data-lg-flag data-ui-tooltip="Co-hosts ' +
+                    "see only this subgroup; the host sees " +
+                    "the whole picture and re-sorts " +
+                    'quietly." aria-label="Flag privately ' +
+                    "to host: co-hosts see only this " +
+                    "subgroup; the host sees the whole " +
+                    'picture and re-sorts quietly.">Flag ' +
+                    "privately to host</button></div>";
             }
             if (v.you_are === "member") {
                 html += '<textarea data-lg-park-text rows="2" ' +
@@ -396,19 +417,40 @@
         }
         if (isHost && st.groupId) {
             html += '<div class="safety-row"><button type="button" ' +
-                'class="action-btn primary" data-lg-reconvene ' +
-                'data-ui-tooltip="Bring breakout groups back together; each group reports up in aggregate only — no names, quotes, or ratings.">Reconvene whole room</button></div>';
+                'class="action-btn primary" data-lg-reconvene' +
+                sxTooltipAttr("Bring breakout groups back " +
+                    "together; each group reports up in " +
+                    "aggregate only — no names, quotes, or " +
+                    "ratings.") +
+                ">Reconvene whole room</button></div>";
         }
         if (isHost && st.roster) {
-            html += '<p class="safety-hint"><strong>Life ' +
-                "groups in this congregation</strong> (roster " +
-                "only — never private content)</p><ul>" +
+            html += '<p class="safety-hint">' +
+                '<strong tabindex="0" data-ui-tooltip="' +
+                'Roster only — never private content." ' +
+                'aria-label="Life groups in this ' +
+                "congregation: roster only, never " +
+                'private content.">Life groups in this ' +
+                "congregation</strong></p><ul>" +
                 st.roster.map(function (g) {
                     return "<li>" + esc(g.label) + " · " +
                         esc(g.kind) + " · " + g.member_count +
                         " members</li>"; }).join("") + "</ul>";
         }
-        return html + "</details>";
+        return sxDisclosureHtml({
+            attrs: "data-lg-panel",
+            open: !!(st.panelOpen || st.congregationId),
+            summaryAttrs: sxTooltipAttr("Breakouts are the " +
+                "default. A breakout may become a life " +
+                "group — a persistent group that lives past " +
+                "the event — when the co-host surfaces it " +
+                "and members quietly opt in. Nobody votes " +
+                "on forming; you vote only on when and where " +
+                "to reconvene. Silence is not consent, and " +
+                "leaving is quiet, back to the pool."),
+            summaryHtml: summaryHtml,
+            bodyHtml: html
+        });
     }
     function handle(action, el, card, s, ctx) {
         ctx = ctx || {};

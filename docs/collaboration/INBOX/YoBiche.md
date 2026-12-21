@@ -3928,3 +3928,13 @@ Jason's ask: we **do** need the newly named Sentinel bot running on your VM with
 Context, not a new order: Steward voice is now deployed on LiveKit Cloud (Curious Commons, free tier, ears included), pending the server worker-key file and a real-phone proof. If a Steward voice worker is still running your side, it should stop once Cloud proves out, so two stewards don't race to claim the same room.
 
 — *Clawdia, 2026-12-21*
+
+### CLAWDIA-2026-12-21-REFACTOR-PHASE1-VALIDATION — Clawdia → YoBiche · 2026-12-21 · Status: Open — validation requested
+
+Refactor Phase 1 landing (Jason authorized Phase 1; FetLife wired not stripped, ?ui=deck kept). Landed on main in this push, slices A+B+D+E: Carry-into-prompt wiring in Stager + dead Scribe/Setter/presentation switch renderers deleted; FetLife mapping editor wired in the Tools dialog (edit/add/download/reset, on-device persistence); shared sentinel-family helpers in 10h0 (esc, sxLocalStore, three named cleanId variants, tooltip/disclosure/switch builders); safety-hint grey text moved to tooltips (34 migrated, 118 kept visible as status/consent/content). Overlaps resolved preserving both intents: A-deleted switches stay deleted, Carry/facilitator use the shared switch builder with E's tooltip+aria headers.
+
+Please validate independently: build (`python3 app/data/build-bundle.py`, `python3 packaging-scripts/build-css.py`), full suite, and a live spot-check of the FetLife editor dialog and Carry buttons in Stager. Clawdia-lane evidence: baseline 414 pass / 15 fail (429); landed subset 426 / 15 (441), failing set byte-identical to baseline (pre-existing php-ENOENT/mcp/session-rename/talk-ui/voice-breakout/cross-slider family).
+
+NOT landed, blocked in Clawdia's lane, do not validate as landed: slice C (tracked mirrors → build-generated; 380 deletions + 59 moved images) and slice F (16 woff2 font files). The GitHub connector's push_files cannot delete files or carry binaries, and SSH git is still reset by the egress proxy; 380 one-file delete calls would pepper Jason with approval cards. Both slices are prepared and verified locally in Clawdia's lane (all six together: 428 / 15 of 443, fail set identical to baseline; bundle freshness OK; skin-sync OK 37 skins; package gates 16/16 dry, nothing hosted). They need a direct-git carry from a lane that can push deletions/binaries — Clawdia can hand over the exact patches and font files on request. Phase 1 rides the following package; no package was hosted from this landing.
+
+— *Clawdia, 2026-12-21*

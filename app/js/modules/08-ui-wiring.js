@@ -402,8 +402,35 @@ window.SX.sxInit(function () {
   var addRowEl = SexcapadesRuntime.DOM.byId("fetlifeMapAddRow");
   var countEl = SexcapadesRuntime.DOM.byId("fetlifeMapCount");
   var tableBody = SexcapadesRuntime.DOM.byId("fetlifeMapRows");
+  var downloadBtn = SexcapadesRuntime.DOM.byId("fetlifeMapDownload");
+  var resetBtn = SexcapadesRuntime.DOM.byId("fetlifeMapReset");
+  var editedEl = SexcapadesRuntime.DOM.byId("fetlifeMapEdited");
+  var addTextEl = SexcapadesRuntime.DOM.byId("fetlifeMapAddText");
+  var addBtn = SexcapadesRuntime.DOM.byId("fetlifeMapAddBtn");
+  var editEl = SexcapadesRuntime.DOM.byId("fetlifeMapEdit");
+  var editTitleEl = SexcapadesRuntime.DOM.byId("fetlifeMapEditTitle");
+  var editNameEl = SexcapadesRuntime.DOM.byId("fetlifeMapEditName");
+  var editTargetSearchEl = SexcapadesRuntime.DOM.byId("fetlifeMapEditTargetSearch");
+  var editTargetEl = SexcapadesRuntime.DOM.byId("fetlifeMapEditTarget");
+  var editTargetPathEl = SexcapadesRuntime.DOM.byId("fetlifeMapEditTargetPath");
+  var editSideEl = SexcapadesRuntime.DOM.byId("fetlifeMapEditSide");
+  var editMsgEl = SexcapadesRuntime.DOM.byId("fetlifeMapEditMsg");
+  var editSaveBtn = SexcapadesRuntime.DOM.byId("fetlifeMapEditSave");
+  var editCancelBtn = SexcapadesRuntime.DOM.byId("fetlifeMapEditCancel");
+  var editRemoveBtn = SexcapadesRuntime.DOM.byId("fetlifeMapEditRemove");
+  var editingKey = null;
 
-  function openEditor() { window.SX.sxDialog.open(dlg); renderTable(); }
+  function openEditor() {
+    window.SX.sxDialog.open(dlg);
+    if (window.SX.fetlifeMap) { renderTable(); return; }
+    if (countEl) countEl.textContent = "Loading mappings\u2026";
+    if (window.SX.sxLoadImporters) {
+      window.SX.sxLoadImporters().then(renderTable).catch(function (e) {
+        if (countEl) countEl.textContent = "Mappings could not load.";
+        if (window.SX.sxErrLog) window.SX.sxErrLog("08-ui-wiring:fetlifeMap", e);
+      });
+    }
+  }
   function closeEditor() { window.SX.sxDialog.close(dlg); }
 
   var openBtn = SexcapadesRuntime.DOM.byId("openFetlifeMap");
@@ -421,9 +448,31 @@ window.SX.sxInit(function () {
   function sxEscapeHtml(s) { return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
   function norm(s) { return String(s || "").toLowerCase().replace(/[^a-z0-9]/g, ""); }
 
+  function editedKeys() {
+    var keys = {};
+    if (!window.SX.fetlifeMap || !window.SX.fetlifeMap.editedRows) return keys;
+    window.SX.fetlifeMap.editedRows().forEach(function (r) { keys[r.key] = 1; });
+    return keys;
+  }
+  function syncEdited() {
+    var n = window.SX.fetlifeMap && window.SX.fetlifeMap.editedRows
+      ? window.SX.fetlifeMap.editedRows().length : 0;
+    if (downloadBtn) downloadBtn.disabled = !n;
+    if (resetBtn) resetBtn.disabled = !n;
+    if (editedEl) {
+      editedEl.hidden = !n;
+      editedEl.textContent = n
+        ? n + " edited mapping" + (n === 1 ? "" : "s")
+          + " \u2014 saved on this device and used by FetLife imports."
+        : "";
+    }
+    return n;
+  }
+
   function renderTable() {
     if (!window.SX.fetlifeMap || !tableBody) return;
     var rows = window.SX.fetlifeMap.rows();
+    var edited = editedKeys();
     var q = (searchEl ? searchEl.value : "").trim().toLowerCase();
     var qn = norm(q);
     var rowsHtml = [];
@@ -436,10 +485,17 @@ window.SX.sxInit(function () {
       }
       visible++;
       var side = r.direction === "give" ? "give only" : r.direction === "receive" ? "receive only" : "give + receive";
-      rowsHtml.push('<tr data-flkey="' + sxEscapeHtml(r.key) + '"><td>' + sxEscapeHtml(r.name) + '</td><td>' + sxEscapeHtml(r.label) + '<br><small>' + sxEscapeHtml(r.path) + '</small></td><td>' + side + '</td><td><button type="button" class="action-btn fetlife-map-edit-btn" data-flkey="' + sxEscapeHtml(r.key) + '" data-flname="' + sxEscapeHtml(r.name) + '">Edit</button></td></tr>');
+      var badge = edited[r.key] ? ' <small class="fetlife-map-edited-badge">(edited)</small>' : "";
+      rowsHtml.push('<tr data-flkey="' + sxEscapeHtml(r.key) + '"><td>'
+        + sxEscapeHtml(r.name) + badge + '</td><td>' + sxEscapeHtml(r.label)
+        + '<br><small>' + sxEscapeHtml(r.path) + '</small></td><td>' + side
+        + '</td><td><button type="button" class="action-btn fetlife-map-edit-btn" data-flkey="'
+        + sxEscapeHtml(r.key) + '" data-flname="' + sxEscapeHtml(r.name)
+        + '">Edit</button></td></tr>');
     }
     tableBody.innerHTML = rowsHtml.join("");
     if (countEl) countEl.textContent = visible + " of " + rows.length + " mappings";
+    syncEdited();
   }
 
   var highlightedRow = null;
@@ -460,16 +516,135 @@ window.SX.sxInit(function () {
     }
   }
 
+  function editMsg(text) {
+    if (!editMsgEl) return;
+    editMsgEl.hidden = !text;
+    editMsgEl.textContent = text || "";
+  }
+  function populateTargets(selectedId) {
+    if (!editTargetEl || !window.SX.fetlifeMap) return;
+    var q = (editTargetSearchEl ? editTargetSearchEl.value : "").trim().toLowerCase();
+    var keep = selectedId || editTargetEl.value;
+    var html = [];
+    window.SX.fetlifeMap.targets().forEach(function (t) {
+      var hay = (t.label + " " + t.path + " " + t.kind).toLowerCase();
+      if (q && hay.indexOf(q) === -1 && t.id !== keep) return;
+      html.push('<option value="' + sxEscapeHtml(t.id) + '" data-path="'
+        + sxEscapeHtml(t.path) + '">' + sxEscapeHtml(t.path)
+        + " (" + sxEscapeHtml(t.kind) + ")</option>");
+    });
+    editTargetEl.innerHTML = html.join("");
+    if (keep) editTargetEl.value = keep;
+    syncTargetPath();
+  }
+  function syncTargetPath() {
+    if (!editTargetPathEl || !editTargetEl) return;
+    var opt = editTargetEl.options[editTargetEl.selectedIndex];
+    editTargetPathEl.textContent = opt
+      ? "Maps to " + (opt.getAttribute("data-path") || opt.textContent) : "";
+  }
+  function closeEdit() {
+    editingKey = null;
+    if (editEl) editEl.hidden = true;
+    editMsg("");
+  }
+  function openEdit(name, row) {
+    if (!editEl || !window.SX.fetlifeMap) return;
+    editingKey = row ? row.key : null;
+    if (editTitleEl) editTitleEl.textContent = row ? "Edit mapping" : "Add mapping";
+    if (editNameEl) editNameEl.value = name || "";
+    if (editSideEl) editSideEl.value = row ? (row.direction || "both") : "both";
+    if (editTargetSearchEl) editTargetSearchEl.value = "";
+    if (editRemoveBtn) editRemoveBtn.hidden = !row;
+    editMsg("");
+    editEl.hidden = false;
+    populateTargets(row ? row.id : "");
+    if (editNameEl) editNameEl.focus();
+    editEl.scrollIntoView({ block: "nearest" });
+  }
+  function rowByKey(key) {
+    if (!window.SX.fetlifeMap) return null;
+    var rows = window.SX.fetlifeMap.rows();
+    for (var i = 0; i < rows.length; i++) if (rows[i].key === key) return rows[i];
+    return null;
+  }
+  if (editTargetSearchEl) editTargetSearchEl.addEventListener("input", function () {
+    populateTargets();
+  });
+  if (editTargetEl) editTargetEl.addEventListener("change", syncTargetPath);
+  if (editCancelBtn) editCancelBtn.addEventListener("click", closeEdit);
+  if (editSaveBtn) editSaveBtn.addEventListener("click", function () {
+    if (!window.SX.fetlifeMap) return;
+    var name = (editNameEl ? editNameEl.value : "").trim();
+    var targetId = editTargetEl ? editTargetEl.value : "";
+    if (!name) { editMsg("Enter the FetLife fetish name."); return; }
+    if (!targetId) { editMsg("Choose what it maps to."); return; }
+    var key = window.SX.fetlifeMap.setMapping(
+      name, targetId, editSideEl ? editSideEl.value : "both");
+    if (!key) { editMsg("That mapping could not be saved."); return; }
+    if (editingKey && editingKey !== key) {
+      window.SX.fetlifeMap.removeMapping(editingKey);
+    }
+    closeEdit();
+    if (addRowEl) addRowEl.hidden = true;
+    if (searchEl) searchEl.value = name;
+    renderTable();
+    highlightRow(key);
+    if (resultEl) {
+      resultEl.hidden = false;
+      var saved = rowByKey(key);
+      resultEl.textContent = 'Saved: "' + name + '" \u2192 '
+        + (saved ? saved.label + " \u2014 " + saved.path : targetId);
+    }
+  });
+  if (editRemoveBtn) editRemoveBtn.addEventListener("click", function () {
+    if (!window.SX.fetlifeMap || !editingKey) return;
+    window.SX.fetlifeMap.removeMapping(editingKey);
+    closeEdit();
+    renderTable();
+  });
+  if (addBtn) addBtn.addEventListener("click", function () {
+    openEdit((chooseEl ? chooseEl.value : "").trim(), null);
+  });
+  if (downloadBtn) downloadBtn.addEventListener("click", function () {
+    if (!window.SX.fetlifeMap) return;
+    var edits = window.SX.fetlifeMap.editedRows();
+    if (!edits.length) return;
+    var payload = {
+      kind: "fetlife-mapping-edits",
+      exportedAt: new Date().toISOString(),
+      edits: edits
+    };
+    var blob = new Blob([JSON.stringify(payload, null, 2) + "\n"],
+      { type: "application/json" });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url;
+    a.download = "fetlife-mapping-edits.json";
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    SexcapadesRuntime.TimerManager.setTimeout(function () {
+      URL.revokeObjectURL(url);
+    }, 1000);
+  });
+  if (resetBtn) resetBtn.addEventListener("click", function () {
+    if (!window.SX.fetlifeMap) return;
+    if (window.confirm && !window.confirm(
+      "Reset all FetLife mapping edits back to the shipped table?")) return;
+    window.SX.fetlifeMap.resetMappings();
+    closeEdit();
+    renderTable();
+  });
+
   if (searchEl) searchEl.addEventListener("input", renderTable);
 
-  // Edit button in a row: put that fetish name in the chooser and run the
-  // lookup, so the result line shows where it lands.
+  // Edit button in a row: open the edit panel for that mapping.
   if (tableBody) tableBody.addEventListener("click", function (ev) {
     var btn = ev.target && ev.target.closest ? ev.target.closest(".fetlife-map-edit-btn") : null;
-    if (!btn || !chooseEl) return;
-    chooseEl.value = btn.getAttribute("data-flname") || "";
-    runChooser();
-    chooseEl.focus();
+    if (!btn) return;
+    var row = rowByKey(btn.getAttribute("data-flkey"));
+    openEdit(btn.getAttribute("data-flname") || "", row);
   });
 
   // "Find a FetLife fetish" chooser: look the typed name up with the
@@ -507,7 +682,8 @@ window.SX.sxInit(function () {
         resultEl.hidden = false;
         resultEl.textContent = 'No mapping for "' + term + '".';
       }
-      if (addRowEl) addRowEl.hidden = true;
+      if (addRowEl) addRowEl.hidden = false;
+      if (addTextEl) addTextEl.textContent = 'No mapping for "' + term + '" yet.';
     } else {
       if (addRowEl) addRowEl.hidden = true;
       if (resultEl) {

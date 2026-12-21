@@ -10,6 +10,12 @@
 (function () {
     "use strict";
 
+    var _sxHelpers = (typeof require === "function")
+        ? require("./10h0-sentinel-helpers.js")
+        : ((typeof window !== "undefined" && window.__SX_SENTINEL_HELPERS) ||
+            (typeof globalThis !== "undefined" && globalThis.__SX_SENTINEL_HELPERS));
+    var sxLocalStore = _sxHelpers.sxLocalStore;
+
     function create(deps) {
         var FREE_JOINERS = deps.FREE_JOINERS,
             WINDOW_JOINERS = deps.WINDOW_JOINERS,
@@ -24,22 +30,8 @@
             savePreregistered = deps.savePreregistered,
             sha256Hex = deps.sha256Hex;
 
-    /* Storage/timer migration (2026-12-20): resolve the runtime at
-       call time — in the browser SexcapadesRuntime.Storage (shell-
-       runtime, or the dispatcher fallback); under Node tests, where
-       no runtime is loaded, fall back to the raw window.localStorage
-       the call sites used before. This adapter is the one deliberate
-       raw storage site in this file. */
-    function sxLocalStore() {
-        var rt = (typeof window !== "undefined" && window.SexcapadesRuntime) ||
-            (typeof SexcapadesRuntime !== "undefined" ? SexcapadesRuntime : null);
-        if (rt && rt.Storage && rt.Storage.local) return rt.Storage.local;
-        return {
-            get: function (k) { return window.localStorage.getItem(k); },
-            set: function (k, v) { window.localStorage.setItem(k, v); },
-            remove: function (k) { window.localStorage.removeItem(k); }
-        };
-    }
+    /* sxLocalStore: shared family adapter in
+       10h0-sentinel-helpers.js (Phase 1 slice D). */
     /* ---------- room cap: held at the door (Jason, 2026-12-19) ----------
        Count = UNION of distinct individual identities staged for
        this room (Stager / preregistered entries) and distinct

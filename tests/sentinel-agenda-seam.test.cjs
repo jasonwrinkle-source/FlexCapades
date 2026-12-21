@@ -208,6 +208,6 @@ test("seam 3: bundle order and room re-exports unchanged", () => {
   assert.deepEqual(
     room.extractRoomFocus("<<<ROOM_FOCUS>>>topic=t1<<<ROOM_FOCUS_END>>>"),
     agenda.extractRoomFocus("<<<ROOM_FOCUS>>>topic=t1<<<ROOM_FOCUS_END>>>"));
-  assert.equal(Object.keys(agenda).length, 84,
-               "all 84 section names are returned by create()");
+  assert.equal(Object.keys(agenda).length, 81,
+               "all 81 section names are returned by create() (84 minus 3 unrendered switch renderers removed Phase 1)");
 });

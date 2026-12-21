@@ -127,24 +127,9 @@
     var DOOR_HEARTBEAT_MS = 30000;
     var UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
-    /* Storage/timer migration (2026-12-20): resolve the runtime at
-       call time — in the browser SexcapadesRuntime.Storage (shell-
-       runtime, or the dispatcher fallback); under Node tests, where
-       no runtime is loaded, fall back to the raw window.localStorage
-       the call sites used before. This adapter is the one deliberate
-       raw storage site in this file. */
-    function sxLocalStore() {
-        var rt = (typeof window !== "undefined" && window.SexcapadesRuntime) ||
-            (typeof SexcapadesRuntime !== "undefined" ? SexcapadesRuntime : null);
-        if (rt && rt.Storage && rt.Storage.local) return rt.Storage.local;
-        var ls = (typeof window !== "undefined" && window.localStorage) ||
-            (typeof localStorage !== "undefined" ? localStorage : null);
-        return {
-            get: function (k) { return ls.getItem(k); },
-            set: function (k, v) { ls.setItem(k, v); },
-            remove: function (k) { ls.removeItem(k); }
-        };
-    }
+    /* sxLocalStore: shared family adapter in
+       10h0-sentinel-helpers.js (Phase 1 slice D), aliased
+       below with the other seam-1 helpers. */
     /* Same call-time resolution for timers: TimerManager in the
        browser, raw globals under Node. One-shot UI/debounce and
        facilitator-speech watchdog timers route here; poll/clock
@@ -169,6 +154,7 @@
         randId = _sentinelHelpers.randId, roomCode = _sentinelHelpers.roomCode,
         keyPhrase = _sentinelHelpers.keyPhrase, esc = _sentinelHelpers.esc,
         uniq = _sentinelHelpers.uniq, cloneJson = _sentinelHelpers.cloneJson,
+        sxLocalStore = _sentinelHelpers.sxLocalStore,
         stripForSpeech = _sentinelHelpers.stripForSpeech,
         speakText = _sentinelHelpers.speakText;
 
@@ -316,15 +302,12 @@
         PRESENTATION_LEVELS = _agenda.PRESENTATION_LEVELS,
         currentPresentationLevel = _agenda.currentPresentationLevel,
         presentationLevelText = _agenda.presentationLevelText,
-        presentationLevelHtml = _agenda.presentationLevelHtml,
         setPresentationLevel = _agenda.setPresentationLevel,
         facilitatorModeText = _agenda.facilitatorModeText,
         SCRIBE_FORMS = _agenda.SCRIBE_FORMS,
         currentScribeForm = _agenda.currentScribeForm,
-        scribeSwitchHtml = _agenda.scribeSwitchHtml,
         setScribeForm = _agenda.setScribeForm,
         setterEnabled = _agenda.setterEnabled,
-        setterSwitchHtml = _agenda.setterSwitchHtml,
         setSetterEnabled = _agenda.setSetterEnabled,
         CARRY_MODES = _agenda.CARRY_MODES,
         carryLabels = _agenda.carryLabels,
@@ -1732,11 +1715,16 @@
                 return "<li>Your theme [" + esc(t.stance) +
                     "]: " + esc(t.text) + "</li>";
             }).join("");
-        var html = "<p class=\"safety-hint\"><strong>" +
-            "Breakout synthesis</strong> — only themes a " +
-            "participant consented to carry back, with no " +
-            "name or subgroup attached. Minority themes " +
-            "stand as a minority report.</p>" + themeHtml +
+        var html = "<p class=\"safety-hint\">" +
+            '<strong tabindex="0" data-ui-tooltip="Only ' +
+            "themes a participant consented to carry " +
+            "back, with no name or subgroup attached. " +
+            'Minority themes stand as a minority report." aria-label="' +
+            "Breakout synthesis: only themes a " +
+            "participant consented to carry back, with " +
+            "no name or subgroup attached. Minority " +
+            'themes stand as a minority report.">Breakout synthesis</strong>' +
+            "</p>" + themeHtml +
             (myHtml ? "<ul class=\"gw-link-log\">" + myHtml +
                 "</ul>" : "") +
             "<textarea data-carryback-text rows=\"2\" " +
@@ -1764,11 +1752,16 @@
             "data-carryback-share>Share my themes to the " +
             "whole room</button></div>";
         var d = s.decisionState;
-        html += "<p class=\"safety-hint\"><strong>Decision" +
-            "</strong> — proposal, clarifying questions, " +
-            "reactions, objections, amendments, then decided " +
-            "with an owner and revisit point, or deferred. " +
-            "Dissent stays attached.</p>";
+        html += "<p class=\"safety-hint\">" +
+            '<strong tabindex="0" data-ui-tooltip="' +
+            "Proposal, clarifying questions, reactions, " +
+            "objections, amendments, then decided with " +
+            "an owner and revisit point, or deferred. " +
+            'Dissent stays attached." aria-label="Decision: proposal, ' +
+            "clarifying questions, reactions, " +
+            "objections, amendments, then decided with " +
+            "an owner and revisit point, or deferred. " +
+            'Dissent stays attached.">Decision</strong></p>';
         if (d) {
             var total = DECISION_REACTIONS.reduce(
                 function (n, k) {
@@ -2099,20 +2092,6 @@
             });
         }
         return cfg;
-    }
-    function configAddedTopicIds(config) {
-        var s = ui.session;
-        var current = s && s.agenda ? (s.agenda.topicIds || []) : [];
-        var adds = (config.agenda_add_topic_ids || []).slice();
-        (config.agenda_topic_ids || []).forEach(function (tid) {
-            if (current.indexOf(tid) < 0) adds.push(tid);
-        });
-        (config.timing_steps || []).forEach(function (st) {
-            (st.topic_ids || []).forEach(function (tid) {
-                if (current.indexOf(tid) < 0) adds.push(tid);
-            });
-        });
-        return uniq(adds.filter(function (tid) { return current.indexOf(tid) < 0; }));
     }
     function configNeedsAllow(config) {
         if ("host_assignment" in config) return true; // authority change: host Allow
@@ -7501,18 +7480,12 @@
         }, { passive: true });
         card.addEventListener("click", function (ev) {
             var t = ev.target;
-            if (t.matches("[data-room-scribe-form]")) {
-                setScribeForm(t.getAttribute("data-room-scribe-form"));
-                return;
-            }
-            if (t.matches("[data-room-setter]")) {
-                setSetterEnabled(t.getAttribute("data-room-setter"));
-                return;
-            }
-            if (t.matches("[data-room-carry]")) {
-                setCarry(t.getAttribute("data-room-carry"));
-                return;
-            }
+            /* No Scribe-form / Setter / Carry branches here
+               (Phase 1, 2026-12-21): those controls' one homes
+               are Scribe, Setter, and Stager respectively; their
+               buttons never render in the Session card, so the
+               branches were dead. Carry is wired in Stager
+               (10g), where its buttons render. */
             if (t.matches("[data-room-facilitator-mode]")) {
                 var fm = t.getAttribute("data-room-facilitator-mode");
                 if (ui.session && ui.session.role !== "host" && isCohost(ui.session)) {
@@ -8091,11 +8064,10 @@
                 ui.session._canonicalPacketSelected[t.getAttribute("data-room-canonical-packet")] = !!t.checked;
                 return;
             }
-            if (t.matches("[data-room-presentation-level]")) { setPresentationLevel(t.value); return; }
             if (t.matches("[data-room-split-primary]")) { setSplitSettings({primary:t.value}); return; }
             if (t.matches("[data-room-split-mix]")) { setSplitSettings({mix:t.value}); return; }
             if (t.matches("[data-room-split-size]")) { setSplitSettings({size:Math.max(3,Math.min(20,Number(t.value)||10))}); return; }
-            if (t.matches("[data-room-share-audience],[data-room-share-scope],[data-room-share-veil],[data-room-share-detail],[data-room-share-cohost],[data-room-presentation-level]")) {
+            if (t.matches("[data-room-share-audience],[data-room-share-scope],[data-room-share-veil],[data-room-share-detail],[data-room-share-cohost]")) {
                 var audience = card.querySelector("[data-room-share-audience]");
                 var scope = card.querySelector("[data-room-share-scope]");
                 var veil = card.querySelector("[data-room-share-veil]");
@@ -10735,7 +10707,10 @@
             (commitments
                 ? '<ul class="gw-link-log" data-flow-commitments>' +
                   commitments + "</ul>"
-                : '<p class="safety-hint">None yet — when someone promises something, it is recorded here with their name.</p>') +
+                : '<p class="safety-hint" tabindex="0" ' +
+            'data-ui-tooltip="When someone promises ' +
+            "something, it is recorded here with their " +
+            'name." aria-label="None yet — when someone promises something, it is recorded here with their name.">None yet</p>') +
             '<textarea data-flow-commitment-text rows="2" ' +
             'maxlength="500" style="width:100%" ' +
             'placeholder="I will…" ' +
@@ -10919,11 +10894,6 @@
             anonymous: !!person.anonymous, since: now,
             expiresAt: now + FLOOR_IDLE_MS, at: null };
         state.queue = state.queue.filter(function (q) { return q.id !== person.id; });
-    }
-    function floorGrantNext(state, now) {
-        state.holder = null;
-        var next = state.queue.shift();
-        if (next) floorGrant(state, next, now);
     }
     // Pure arbitration: returns the next state (seq bumped only on
     // an actual change), so the protocol is testable without a room.
@@ -11507,7 +11477,15 @@
         var rows = loadFollowups();
         var due = api ? api.dueRecords(rows, Date.now()) : [];
         var html = '<div data-room-followup style="border:1px solid #1e293b;border-radius:8px;padding:10px;margin:8px 0">' +
-            '<p class="safety-hint" style="margin-top:0"><strong>Steelman + follow-up (host only)</strong> — counters only; restatement words are never stored and nobody is scored.</p>' +
+            '<p class="safety-hint" style="margin-top:0">' +
+            '<strong tabindex="0" data-ui-tooltip="' +
+            "Counters only; restatement words are never " +
+            'stored and nobody is scored." ' +
+            'aria-label="Steelman and follow-up, host ' +
+            "only: counters only; restatement words " +
+            "are never stored and nobody is " +
+            'scored.">Steelman + follow-up (host only)' +
+            "</strong></p>" +
             '<div class="safety-row">' +
             '<button type="button" class="action-btn" data-room-steelman-offered title="Count that a restate-in-your-own-words invitation was offered before a rebuttal. Declining is complete and uncounted.">Steelman offered</button>' +
             '<button type="button" class="action-btn" data-room-steelman-completed title="Count a completed restatement the holder recognized. Only the count is kept.">Restated ✓</button></div>' +
@@ -12914,9 +12892,16 @@
     }
     function groupOverlayTopicHtml(topic) {
         if (!topic || !topic.series.length) {
-            return '<p class="safety-hint">No group-shared positions on ' +
+            return '<p class="safety-hint" tabindex="0" ' +
+                'data-ui-tooltip="Private, host-only and ' +
+                'Veiled ratings never enter the overlay." ' +
+                'aria-label="No group-shared positions on ' +
                 esc(topic ? topic.label : "this topic") +
-                ' yet. Private, host-only and Veiled ratings never enter the overlay.</p>';
+                " yet. Private, host-only and Veiled " +
+                'ratings never enter the overlay.">' +
+                "No group-shared positions on " +
+                esc(topic ? topic.label : "this topic") +
+                " yet.</p>";
         }
         var html = '<p class="safety-hint" style="margin:4px 0"><strong>' +
             esc(topic.label) + '</strong> · ' + topic.contributors +
@@ -14358,9 +14343,16 @@
         if (!s || !s.breakout || s.breakout.phase !== "reconvene") return "";
         var tip = "Proposed topics and breadcrumb reasons from the subgroups filter toward canonical only by explicit opt-in: tick to offer, host ticks again for the candidate packet. Nothing becomes canonical here.";
         var html = '<section data-room-canonical-filter style="border:1px solid #334155;border-radius:8px;padding:10px;margin:8px 0">' +
-            '<p class="safety-hint" style="margin-top:0"><strong data-ui-tooltip="' + tip + '">Filter toward canonical</strong> — ' +
-            "nothing filters up unless you tick it. Ticking offers it to the host " +
-            "for canonical review; it does not make it canonical.</p>";
+            '<p class="safety-hint" style="margin-top:0">' +
+            '<strong tabindex="0" data-ui-tooltip="' + tip +
+            " Nothing filters up unless you tick it. " +
+            "Ticking offers it to the host for canonical " +
+            "review; it does not make it canonical." +
+            '" aria-label="Filter toward canonical: ' +
+            "nothing filters up unless you tick it. " +
+            "Ticking offers it to the host for canonical " +
+            "review; it does not make it " +
+            'canonical.">Filter toward canonical</strong></p>';
         var own = ownCanonicalCandidates(s);
         if (s.role !== "host") {
             if (!own.length) {
@@ -14385,8 +14377,14 @@
             if (!pool[k]) { pool[k] = c; order.push(k); }
         });
         if (!order.length) {
-            return html + '<p class="safety-hint">No candidates offered yet — ' +
-                "each subgroup phone ticks what it offers; nothing arrives by default.</p></section>";
+            return html + '<p class="safety-hint" tabindex="0" ' +
+                'data-ui-tooltip="Each subgroup phone ticks ' +
+                "what it offers; nothing arrives by " +
+                'default." aria-label="No candidates ' +
+                "offered yet: each subgroup phone ticks " +
+                "what it offers; nothing arrives by " +
+                'default.">No candidates offered yet.</p>' +
+                "</section>";
         }
         order.forEach(function (k) {
             var c = pool[k];
@@ -15325,15 +15323,33 @@
                 }).join("") + "</ul>";
         }
         return '<div data-room-comment-panel>' +
-            '<p class="safety-hint"><strong title="Recorded on your device and in your receipt.">Comment to the facilitator</strong> / ' +
-            '<strong title="Only the AI sees it. Not broadcast, not spoken, not shown on the host screen.">Ask the facilitator privately</strong></p>' +
+            '<p class="safety-hint"><strong tabindex="0" ' +
+            'data-ui-tooltip="Recorded on your device and ' +
+            'in your receipt." aria-label="Comment to ' +
+            "the facilitator: recorded on your device " +
+            'and in your receipt.">Comment to the ' +
+            'facilitator</strong> / <strong tabindex="0" ' +
+            'data-ui-tooltip="Only the AI sees it. Not ' +
+            "broadcast, not spoken, not shown on the " +
+            'host screen." ' +
+            'aria-label="Ask the facilitator privately: ' +
+            "only the AI sees " +
+            "it. Not broadcast, not spoken, not shown " +
+            'on the host screen.">Ask the facilitator ' +
+            "privately</strong></p>" +
             list + "</div>";
     }
     function nudgeHtml(s) {
         if (s.role !== "host" && !s.admitted) return "";
         if (isConsoleOnly(s)) {
             return '<div data-room-nudge style="border:1px solid #1e293b;border-radius:8px;padding:10px;margin:8px 0">' +
-                '<p class="safety-hint" style="margin-top:0"><strong>Silent nudge</strong> — counts from rating participants; this console does not vote.</p>' +
+                '<p class="safety-hint" style="margin-top:0">' +
+            '<strong tabindex="0" data-ui-tooltip="' +
+            "Counts from rating participants; this " +
+            'console does not vote." aria-label="Silent ' +
+            "nudge: counts from rating participants; " +
+            'this console does not vote.">Silent nudge' +
+            "</strong></p>" +
                 '<div data-room-nudge-tally>' + nudgeTallyHtml(s) + "</div></div>";
         }
         var mine = s.myNudge && s.myNudge.focusSeq === (s.focusSeq || 0) ? s.myNudge : null;
@@ -15427,11 +15443,19 @@
                 return '<label class="safety-pre-item"><input type="checkbox" data-room-share-detail="' + f + '"' +
                     (consent.detailFields.indexOf(f) >= 0 ? " checked" : "") + '> <span>' + labels[f] + '</span></label>';
             }).join("") + '</div>' +
-            '<p class="safety-hint">Current: <strong>' + esc(shareConsentLabel(
-                Object.assign({}, consent, { veiled: !!s.veil }))) + '</strong>' +
+            '<p class="safety-hint"' +
             (ceiling !== "group" && s.role === "host"
-                ? ' — this room allows host-only opt-ins, so there is no group audience for your own ratings.'
-                : '') + '</p></div>';
+                ? ' tabindex="0" data-ui-tooltip="This ' +
+                  "room allows host-only opt-ins, so " +
+                  "there is no group audience for your " +
+                  'own ratings." aria-label="Current ' +
+                  "sharing: this room allows host-only " +
+                  "opt-ins, so there is no group " +
+                  'audience for your own ratings."'
+                : "") +
+            ">Current: <strong>" + esc(shareConsentLabel(
+                Object.assign({}, consent, { veiled: !!s.veil }))) +
+            "</strong></p></div>";
     }
 
     function sharingScopeHtml(s) {
@@ -15835,10 +15859,25 @@
                     : 'hosted by ' + esc(s.info.hostName || "the host")) + "</p>" +
                 '<p class="safety-hint" data-room-link data-ui-tooltip="The key is in the part after #, which never reaches the server."></p>';
         } else {
-            headerHtml += '<p class="safety-hint">Room <strong>' + esc(s.code) + '</strong> · hosted by ' + esc(s.info.hostName || "the host") + " · " +
-                "your profile relays to the host by default (agenda topics); change or widen sharing with " +
-                (roomShareCeiling(s.info) === "group" ? "host or group" : "host only") +
-                (s.admitted ? "" : " · <strong>waiting for host approval</strong>") + "</p>";
+            headerHtml += '<p class="safety-hint" tabindex="0" ' +
+                'data-ui-tooltip="Your profile relays to ' +
+                "the host by default (agenda topics); " +
+                "change or widen sharing with " +
+                (roomShareCeiling(s.info) === "group"
+                    ? "host or group" : "host only") +
+                '." aria-label="Room ' + esc(s.code) +
+                ", hosted by " + esc(s.info.hostName || "the host") +
+                ". Your profile relays to the host by " +
+                "default, agenda topics; change or widen " +
+                "sharing with " +
+                (roomShareCeiling(s.info) === "group"
+                    ? "host or group" : "host only") +
+                (s.admitted ? "" : ". Waiting for host approval") +
+                '">Room <strong>' + esc(s.code) +
+                "</strong> · hosted by " +
+                esc(s.info.hostName || "the host") +
+                (s.admitted ? "" : " · <strong>waiting for host approval</strong>") +
+                "</p>";
         }
         var identityHtml = identityLineHtml(identity, s) +
             (surfaceNotice(s) ? '<p role="status" data-room-surface>'+esc(surfaceNotice(s))+'</p>' : "");
@@ -15866,9 +15905,20 @@
                 esc(myPrereg.entryId) + '">Confirm: I am ' + esc(myPrereg.entryName || "this expected person") +
                 "</button></div>";
         } else if (myPrereg && myPrereg.status === "bound") {
-            bindingHtml = '<p class="safety-hint" data-room-prereg-bound>Preregistered seat confirmed' +
+            bindingHtml = '<p class="safety-hint" ' +
+                'data-room-prereg-bound tabindex="0" ' +
+                'data-ui-tooltip="One identifier, addressed ' +
+                "once, not a guest beside your own profile. " +
+                'Rejoining recovers this same seat." ' +
+                'aria-label="Preregistered seat confirmed' +
+                (myPrereg.entryName
+                    ? " as " + esc(myPrereg.entryName) : "") +
+                ": one identifier, addressed once, not a " +
+                "guest beside your own profile. Rejoining " +
+                'recovers this same seat.">' +
+                "Preregistered seat confirmed" +
                 (myPrereg.entryName ? " as " + esc(myPrereg.entryName) : "") +
-                " — one identifier, addressed once, not a guest beside your own profile. Rejoining recovers this same seat.</p>";
+                "</p>";
         }
         var isLobby = !s.agenda;
         var lobbyHtml = isLobby
@@ -16036,9 +16086,16 @@
             if (s.role === "host" || s.admitted) {
                 if (isMapTopic(q2.id)) {
                     topicHtml += (foreignRec
-                        ? '<p class="safety-hint" data-room-foreign-home>From ' +
+                        ? '<p class="safety-hint" ' +
+                          'data-room-foreign-home tabindex="0" ' +
+                          'data-ui-tooltip="Rating saves to ' +
+                          'your profile on that map." ' +
+                          'aria-label="From ' +
                           esc(homeMapAddress(foreignRec.skin)) +
-                          ' — rating saves to your profile on that map.</p>' : "") +
+                          ": rating saves to your profile on " +
+                          'that map.">From ' +
+                          esc(homeMapAddress(foreignRec.skin)) +
+                          "</p>" : "") +
                         '<div data-room-canonical-widget data-topic-id="' + esc(q2.id) +
                         '" data-topic-skin="' + esc(q2.skin || roomSkin(s)) + '"></div>' +
                         (isConsoleOnly(s) ? '<p class="safety-hint" data-room-console-widget>Console view — this device is not rating. Participants rate this topic on their phones.</p>' : "");
@@ -16577,7 +16634,11 @@
         focusInstruction: focusInstruction, mandatoryTopicSyncProtocol: mandatoryTopicSyncProtocol,
         FACILITATOR_MODES: FACILITATOR_MODES, normalizeFacilitatorMode: normalizeFacilitatorMode,
         defaultFacilitatorMode: defaultFacilitatorMode, currentFacilitatorMode: currentFacilitatorMode,
-        facilitatorModeText: facilitatorModeText, facilitatorModeHtml: facilitatorModeHtml, agendaPreviewHtml: agendaPreviewHtml, setScribeForm: setScribeForm, currentScribeForm: currentScribeForm, scribeSwitchHtml: scribeSwitchHtml, setterEnabled: setterEnabled, setSetterEnabled: setSetterEnabled, setterSwitchHtml: setterSwitchHtml, currentCarry: currentCarry, setCarry: setCarry, carrySwitchHtml: carrySwitchHtml, carryLabels: carryLabels, sessionZeroDiscussionText: sessionZeroDiscussionText, presentationLevelText: presentationLevelText, presentationLevelHtml: presentationLevelHtml, setPresentationLevel: setPresentationLevel, currentPresentationLevel: currentPresentationLevel,
+        facilitatorModeText: facilitatorModeText, facilitatorModeHtml: facilitatorModeHtml, agendaPreviewHtml: agendaPreviewHtml,
+        setScribeForm: setScribeForm, currentScribeForm: currentScribeForm, setterEnabled: setterEnabled,
+        setSetterEnabled: setSetterEnabled, currentCarry: currentCarry, setCarry: setCarry,
+        carrySwitchHtml: carrySwitchHtml, carryLabels: carryLabels, sessionZeroDiscussionText: sessionZeroDiscussionText,
+        presentationLevelText: presentationLevelText, setPresentationLevel: setPresentationLevel, currentPresentationLevel: currentPresentationLevel,
         setFacilitatorMode: setFacilitatorMode, ensureOwnRecordingProfile: ensureOwnRecordingProfile, collectAgenda: collectAgenda,
         normalizeHostAssignment: normalizeHostAssignment,
         hostAssignmentOf: hostAssignmentOf, isCohost: isCohost,

@@ -11,6 +11,15 @@
 (function () {
     "use strict";
 
+    var _sxHelpers = (typeof require === "function")
+        ? require("./10h0-sentinel-helpers.js")
+        : ((typeof window !== "undefined" && window.__SX_SENTINEL_HELPERS) ||
+            (typeof globalThis !== "undefined" && globalThis.__SX_SENTINEL_HELPERS));
+    var sxLocalStore = _sxHelpers.sxLocalStore,
+        sxDisclosureHtml = _sxHelpers.sxDisclosureHtml,
+        sxSwitchHtml = _sxHelpers.sxSwitchHtml,
+        sxTooltipAttr = _sxHelpers.sxTooltipAttr;
+
     function create(deps) {
         var ackMcpEvent = deps.ackMcpEvent,
             breakoutActive = deps.breakoutActive,
@@ -35,22 +44,8 @@
             topicLabel = deps.topicLabel, ui = deps.ui, uniq = deps.uniq,
             updateReasonPanel = deps.updateReasonPanel;
 
-    /* Storage/timer migration (2026-12-20): resolve the runtime at
-       call time — in the browser SexcapadesRuntime.Storage (shell-
-       runtime, or the dispatcher fallback); under Node tests, where
-       no runtime is loaded, fall back to the raw window.localStorage
-       the call sites used before. This adapter is the one deliberate
-       raw storage site in this file. */
-    function sxLocalStore() {
-        var rt = (typeof window !== "undefined" && window.SexcapadesRuntime) ||
-            (typeof SexcapadesRuntime !== "undefined" ? SexcapadesRuntime : null);
-        if (rt && rt.Storage && rt.Storage.local) return rt.Storage.local;
-        return {
-            get: function (k) { return window.localStorage.getItem(k); },
-            set: function (k, v) { window.localStorage.setItem(k, v); },
-            remove: function (k) { window.localStorage.removeItem(k); }
-        };
-    }
+    /* sxLocalStore: shared family adapter in
+       10h0-sentinel-helpers.js (Phase 1 slice D). */
     /* ---------- agenda + LLM focus contract ---------- */
     // Agenda is the shared source of truth for the bridge. Topic IDs
     // are identity; labels are display only. Steps may be untimed
@@ -1054,14 +1049,30 @@
             '<p class="safety-hint" style="margin-top:0"><strong>◐ Ghost suggestion — unconfirmed.</strong> ' +
             'The Steward inferred this from what you said: ' + esc(proposal.basis) + '</p>' +
             (flankBits.length
-                ? '<p class="safety-hint">Suggested: ' + esc(flankBits.join(" · ")) +
-                  '. The dashed violet ghost sits beside your solid confirmed marker; ' +
-                  'the violet line shows the movement. An unsuggested flank stays exactly as it is.</p>'
+? '<p class="safety-hint"><strong tabindex="0" ' +
+                  'data-ui-tooltip="The dashed violet ghost ' +
+                  "sits beside your solid confirmed marker; " +
+                  "the violet line shows the movement. An " +
+                  "unsuggested flank stays exactly as it " +
+                  'is." aria-label="Suggested: ' +
+                  esc(flankBits.join(" · ")) + ". The dashed " +
+                  "violet ghost sits beside your solid " +
+                  "confirmed marker; the violet line shows " +
+                  "the movement. An unsuggested flank stays " +
+                  'exactly as it is.">Suggested:</strong> ' +
+                  esc(flankBits.join(" · ")) + ".</p>"
                 : '') +
             (reasonBits.length
-                ? '<p class="safety-hint">Inferred influential reasons: ' +
-                  esc(reasonBits.join("; ")) +
-                  '. Tap a pole label to include or exclude any of them before confirming.</p>'
+? '<p class="safety-hint"><strong tabindex="0" ' +
+                  'data-ui-tooltip="Tap a pole label to ' +
+                  "include or exclude any of them before " +
+                  'confirming." aria-label="Inferred ' +
+                  "influential reasons: " +
+                  esc(reasonBits.join("; ")) + ". Tap a pole " +
+                  "label to include or exclude any of them " +
+                  'before confirming.">Inferred influential ' +
+                  "reasons:</strong> " +
+                  esc(reasonBits.join("; ")) + ".</p>"
                 : '') +
             '<p class="safety-hint">' + (proposal.adjusted
                 ? 'Adjusted — Confirm saves your version; Dismiss discards the ghost and the adjustment.'
@@ -1476,13 +1487,10 @@
             : "Presentation level OVERRIDE by the facilitator/subgroup leader: " + PRESENTATION_LEVELS[level] +
               " (presentation_level=" + level + "). This explicit control overrides inference from profiles; present at this level until the leader changes it. Minor safeguarding still applies whenever anyone may be under 18.";
     }
-    function presentationLevelHtml() {
-        var level = currentPresentationLevel();
-        return '<label class="safety-field" title="Audience age/cognitive presentation level. Infer is the default; an explicit choice by the facilitator or subgroup leader overrides inference."><span>Audience presentation</span>' +
-            '<select data-room-presentation-level>' + Object.keys(PRESENTATION_LEVELS).map(function (k) {
-                return '<option value="' + k + '"' + (k === level ? " selected" : "") + '>' + PRESENTATION_LEVELS[k] + '</option>';
-            }).join("") + '</select></label>';
-    }
+    /* Audience presentation lives in the Scribe view select
+       (audiencePresentationSelect); the old room-controls
+       renderer was unrendered and removed Phase 1 2026-12-21.
+       State/setter below remain the live path. */
     function setPresentationLevel(level) {
         if (!PRESENTATION_LEVELS[level]) level = "infer";
         ui.presentationLevel = level;
@@ -1504,8 +1512,8 @@
        not in room controls — room controls are for live
        in-session adjustments, each control one home.
        Off drops every Scribe instruction from the facilitator
-       prompt; the Setter guide still rides. scribeSwitchHtml
-       is retained for API/test compatibility, unrendered. */
+       prompt; the Setter guide still rides. The unrendered
+       switch renderer was removed Phase 1 2026-12-21. */
     var SCRIBE_FORMS = {
         off: { label: "Off", hint: "No Scribe script or document — just the guide." },
         discussion: { label: "Discussion", hint: "Scribe writes/conducts the indaba discussion." },
@@ -1526,16 +1534,6 @@
                 ? "story" : "discussion";
         } catch (e) { return "discussion"; }
     }
-    function scribeSwitchHtml() {
-        var form = currentScribeForm();
-        var btns = Object.keys(SCRIBE_FORMS).map(function (key) {
-            return '<button type="button" class="action-btn' + (key === form ? " primary" : "") +
-                '" data-room-scribe-form="' + key + '" aria-pressed="' + (key === form) +
-                '" title="' + esc(SCRIBE_FORMS[key].hint) + '">' + SCRIBE_FORMS[key].label + "</button>";
-        }).join("");
-        return '<p class="safety-hint"><strong title="Scribe: Off keeps the Setter guide and drops the script/document. Discussion or Story writes.">Scribe</strong></p>' +
-            '<div class="safety-row" role="group" aria-label="Scribe form">' + btns + "</div>";
-    }
     function setScribeForm(form) {
         if (!SCRIBE_FORMS[form]) form = currentScribeForm();
         try {
@@ -1545,12 +1543,6 @@
         } catch (e) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("10h-sentinel-room.js:2877", e); }
         if (ui.promptContext) ui.promptContext.form = form;
         if (typeof document !== "undefined" && document.querySelectorAll) {
-            Array.prototype.forEach.call(
-                document.querySelectorAll("[data-room-scribe-form]"), function (b) {
-                    var on = b.getAttribute("data-room-scribe-form") === form;
-                    b.classList.toggle("primary", on);
-                    b.setAttribute("aria-pressed", String(on));
-                });
             Array.prototype.forEach.call(
                 document.querySelectorAll('input[name="scribeForm"]'), function (r) {
                     r.checked = r.value === form;
@@ -1577,32 +1569,11 @@
             return !(window.SX && window.SX.__sxSetterChoice === "off");
         } catch (e) { return true; }
     }
-    function setterSwitchHtml() {
-        var on = setterEnabled();
-        var btn = function (key, label, hint) {
-            var active = (key === "on") === on;
-            return '<button type="button" class="action-btn' + (active ? " primary" : "") +
-                '" data-room-setter="' + key + '" aria-pressed="' + active +
-                '" title="' + esc(hint) + '">' + label + "</button>";
-        };
-        return '<p class="safety-hint"><strong title="Setter: On carries the scene/session guide and plan. Off drops it; Scribe is independent.">Setter</strong></p>' +
-            '<div class="safety-row" role="group" aria-label="Setter on or off">' +
-            btn("on", "On", "Carry the Setter guide/plan into the room prompt.") +
-            btn("off", "Off", "No Setter guide/plan — Scribe and the map still ride.") + "</div>";
-    }
     function setSetterEnabled(on) {
         on = on !== false && on !== "off";
         try { if (window.SX) window.SX.__sxSetterChoice = on ? "on" : "off"; } catch (e) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("10h-sentinel-room.js:2925", e); }
         if (!ui.promptContext) ui.promptContext = {};
         ui.promptContext.setter = on ? "on" : "off";
-        if (typeof document !== "undefined" && document.querySelectorAll) {
-            Array.prototype.forEach.call(
-                document.querySelectorAll("[data-room-setter]"), function (b) {
-                    var active = (b.getAttribute("data-room-setter") === "on") === on;
-                    b.classList.toggle("primary", active);
-                    b.setAttribute("aria-pressed", String(active));
-                });
-        }
         status("Setter: " + (on ? "On — guide/plan rides." : "Off — no guide/plan; Scribe is independent.") +
             (ui.mcp && ui.mcp.bindingId && !ui.mcp.stopped
                 ? " Sent live to the connected chat AI."
@@ -1641,15 +1612,25 @@
             ["plan", labels.plan + " only", "Carry only the " + labels.plan.toLowerCase() + "; the " + labels.zero.toLowerCase() + " checklist stays out of the prompt."],
             ["zero", labels.zero + " only", "Carry only " + labels.zero.toLowerCase() + ", conducted as an AI discussion — the checklist is the agenda, the document falls out of it."]
         ];
-        var btns = opts.map(function (o) {
-            var active = o[0] === carry;
-            return '<button type="button" class="action-btn' + (active ? " primary" : "") +
-                '" data-room-carry="' + o[0] + '" aria-pressed="' + active +
-                '" title="' + esc(o[2]) + '">' + esc(o[1]) + "</button>";
-        }).join("");
-        return '<p class="safety-hint"><strong title="Which Setter output is swept into the final prompt. ' +
-            esc(labels.zero) + ' alone is conducted as a discussion, not just handed over as a document.">Carry into prompt</strong></p>' +
-            '<div class="safety-row" role="group" aria-label="Carry into prompt">' + btns + "</div>";
+        return sxSwitchHtml({
+            headerHtml:
+                '<p class="safety-hint"><strong tabindex="0" ' +
+                'data-ui-tooltip="Which Setter output is swept ' +
+                "into the final prompt. " + esc(labels.zero) +
+                " alone is conducted as a discussion, not " +
+                'just handed over as a document." ' +
+                'aria-label="Carry into prompt: which Setter ' +
+                "output is swept into the final prompt. " +
+                esc(labels.zero) + " alone is conducted as " +
+                "a discussion, not just handed over as a " +
+                'document.">Carry into prompt</strong></p>',
+            ariaLabel: "Carry into prompt",
+            attr: "data-room-carry",
+            options: opts.map(function (o) {
+                return { key: o[0], label: o[1], hint: o[2],
+                    active: o[0] === carry };
+            })
+        });
     }
     function setCarry(carry) {
         if (CARRY_MODES.indexOf(carry) < 0) carry = currentCarry();
@@ -1705,13 +1686,11 @@
         var at = currentId ? ids.indexOf(currentId) : -1;
         if (at >= 0 && at + 1 < ids.length) nextLabel = topicLabel(ids[at + 1]);
         else if (at < 0 && ids.length) nextLabel = topicLabel(ids[0]);
-        var html = '<details class="sentinel-disclosure" data-room-agenda-preview' +
-            (opts.open ? " open" : "") + '>' +
-            '<summary data-room-agenda-summary data-ui-tooltip="Recommended topics loaded as the agenda."><strong>Agenda — recommended topics</strong> · ' +
-            ids.length + " topics" +
+        var summaryHtml = "<strong>Agenda — recommended " +
+            "topics</strong> · " + ids.length + " topics" +
             (opts.stepLabel ? " · " + esc(opts.stepLabel) : "") +
-            (nextLabel ? " · next: " + esc(nextLabel) : "") + "</summary>" +
-            '<p class="safety-hint" data-room-agenda-live><strong>' + esc(agenda.source || "Room agenda") + '</strong> · ' +
+            (nextLabel ? " · next: " + esc(nextLabel) : "");
+        var html = '<p class="safety-hint" data-room-agenda-live><strong>' + esc(agenda.source || "Room agenda") + '</strong> · ' +
             (agenda.steps || []).length + ' steps · ' + ids.length + ' topics' +
             (agenda.operation ? ' · ' + esc(agenda.operation) : '') + '</p>' +
             '<ol data-room-agenda-steps style="margin:6px 0;padding-left:22px">';
@@ -1746,22 +1725,55 @@
                         : label;
                 }).join(', ') + '</li>';
         }
-        html += '</ol>' + (opts.clock ? '<p class="safety-hint" data-room-clock></p>' : '') + "</details>";
-        return html;
+        html += '</ol>' + (opts.clock ? '<p class="safety-hint" data-room-clock></p>' : '');
+        return sxDisclosureHtml({
+            attrs: 'class="sentinel-disclosure" ' +
+                "data-room-agenda-preview",
+            open: !!opts.open,
+            summaryAttrs: "data-room-agenda-summary" +
+                sxTooltipAttr("Recommended topics loaded as " +
+                    "the agenda."),
+            summaryHtml: summaryHtml,
+            bodyHtml: html
+        });
     }
     function facilitatorModeHtml(opts) {
         var mode = currentFacilitatorMode(ui && ui.promptContext);
-        var btns = Object.keys(FACILITATOR_MODES).map(function (key) {
-            return '<button type="button" class="action-btn' + (key === mode ? " primary" : "") +
-                '" data-room-facilitator-mode="' + key + '" aria-pressed="' + (key === mode) + '">' +
-                FACILITATOR_MODES[key].label + "</button>";
-        }).join("");
         return '<div data-room-facilitator>' +
-            '<p class="safety-hint"><strong data-ui-tooltip="Host setup: these choices shape the room prompt. Participants cannot change them; a co-host may set facilitator mode live, everything else is the host\'s.">Host setup</strong></p>' +
-            '<p class="safety-hint"><strong data-room-facilitator-hint title="' +
-            esc("How the chat AI conducts the room. Guide leads (Setter-active), Moderate holds the sit-down (Scribe), Participate joins as a voice. Changes apply live to a connected chat AI. " + FACILITATOR_MODES[mode].hint) +
-            '">Facilitator mode</strong></p>' +
-            '<div class="safety-row" role="group" aria-label="Facilitator mode">' + btns + "</div>" +
+            sxSwitchHtml({
+                headerHtml:
+                    '<p class="safety-hint"><strong' +
+                    sxTooltipAttr("Host setup: these choices " +
+                        "shape the room prompt. Participants " +
+                        "cannot change them; a co-host may set " +
+                        "facilitator mode live, everything else " +
+                        "is the host's.") +
+                    ">Host setup</strong></p>" +
+                    '<p class="safety-hint"><strong tabindex="0" ' +
+                    'data-room-facilitator-hint data-ui-tooltip="' +
+                    esc("How the chat AI conducts the room. " +
+                        "Guide leads (Setter-active), Moderate " +
+                        "holds the sit-down (Scribe), Participate " +
+                        "joins as a voice. Changes apply live to " +
+                        "a connected chat AI. " +
+                        FACILITATOR_MODES[mode].hint) +
+                    '" aria-label="Facilitator mode: ' +
+                    esc("How the chat AI conducts the room. " +
+                        "Guide leads (Setter-active), Moderate " +
+                        "holds the sit-down (Scribe), Participate " +
+                        "joins as a voice. Changes apply live to " +
+                        "a connected chat AI. " +
+                        FACILITATOR_MODES[mode].hint) +
+                    '">Facilitator mode</strong></p>',
+                ariaLabel: "Facilitator mode",
+                attr: "data-room-facilitator-mode",
+                options: Object.keys(FACILITATOR_MODES)
+                    .map(function (key) {
+                        return { key: key,
+                            labelHtml: FACILITATOR_MODES[key].label,
+                            active: key === mode };
+                    })
+            }) +
             carrySwitchHtml() +
             /* No agenda preview here (Jason, 2026-12-21): the
                unified session-flow surface is the play-by-play
@@ -1853,14 +1865,11 @@
             PRESENTATION_LEVELS: PRESENTATION_LEVELS,
             currentPresentationLevel: currentPresentationLevel,
             presentationLevelText: presentationLevelText,
-            presentationLevelHtml: presentationLevelHtml,
             setPresentationLevel: setPresentationLevel,
             facilitatorModeText: facilitatorModeText,
             SCRIBE_FORMS: SCRIBE_FORMS,
             currentScribeForm: currentScribeForm,
-            scribeSwitchHtml: scribeSwitchHtml,
             setScribeForm: setScribeForm, setterEnabled: setterEnabled,
-            setterSwitchHtml: setterSwitchHtml,
             setSetterEnabled: setSetterEnabled, CARRY_MODES: CARRY_MODES,
             carryLabels: carryLabels, currentCarry: currentCarry,
             carrySwitchHtml: carrySwitchHtml, setCarry: setCarry,

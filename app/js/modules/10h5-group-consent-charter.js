@@ -49,6 +49,11 @@
 (function () {
     "use strict";
 
+    var _sxHelpers = (typeof require === "function")
+        ? require("./10h0-sentinel-helpers.js")
+        : ((typeof window !== "undefined" && window.__SX_SENTINEL_HELPERS) ||
+            (typeof globalThis !== "undefined" && globalThis.__SX_SENTINEL_HELPERS));
+
     var RECORDING = ["off", "transcript", "audio"];
     var QUOTING = ["none", "paraphrase", "verbatim-anonymous",
         "verbatim-attributed"];
@@ -62,9 +67,9 @@
         "allowedTopicIds", "offLimitsTopicIds"];
     var FORBIDDEN = /emotion|affect|mood|sentiment|infer/i;
 
-    function cleanId(v) {
-        return typeof v === "string" && v.trim() ? v.trim() : null;
-    }
+    /* cleanId: trimmed variant, shared verbatim from 10h0
+       (Phase 1 slice D); see variant table there. */
+    var cleanId = _sxHelpers.cleanIdTrimmed;
     function cleanIds(list) {
         var out = [], seen = {};
         (Array.isArray(list) ? list : []).forEach(function (v) {

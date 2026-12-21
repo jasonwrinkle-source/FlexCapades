@@ -68,6 +68,107 @@
         return x == null ? x : JSON.parse(JSON.stringify(x));
     }
 
+    /* ---------- shared family helpers (Phase 1 slice D,
+       2026-12-21): one home for the 10h/10j/10k/10l family.
+       esc above is the canonical escaper (escapes ' as &#39;);
+       the 10j/10k/10l copies omitted ', so migrating them only
+       changes apostrophes inside already-escaped output to the
+       entity form — render-identical, safer in attributes. */
+    /* Storage adapter, verbatim from 10h (the most defensive of
+       the three copies): resolve SexcapadesRuntime.Storage at
+       call time; under Node tests fall back to raw localStorage.
+       This is the one deliberate raw storage site for the family.
+       The 10h1/10h2 copies read window.localStorage directly in
+       each method; this copy also accepts a bare localStorage
+       global — identical in the browser. */
+    function sxLocalStore() {
+        var rt = (typeof window !== "undefined" && window.SexcapadesRuntime) ||
+            (typeof SexcapadesRuntime !== "undefined" ? SexcapadesRuntime : null);
+        if (rt && rt.Storage && rt.Storage.local) return rt.Storage.local;
+        var ls = (typeof window !== "undefined" && window.localStorage) ||
+            (typeof localStorage !== "undefined" ? localStorage : null);
+        return {
+            get: function (k) { return ls.getItem(k); },
+            set: function (k, v) { ls.setItem(k, v); },
+            remove: function (k) { ls.removeItem(k); }
+        };
+    }
+    /* cleanId: three genuinely different semantics existed in
+       the family, so they are NOT unified into one behavior.
+       Each variant is kept verbatim under a name that says what
+       it does; call sites alias the variant they always used.
+       - cleanIdToken (was 10h4 ledger): String-coerces, token
+         charset [A-Za-z0-9_.:-] length 1-80, null on reject.
+       - cleanIdTrimmed (was 10h5 charter): strings only, trims,
+         any non-empty content (spaces/unicode/long), null on
+         reject. Topic ids there are opaque, not tokens.
+       - cleanIdSlug (was 10h6 changed-mind): String-coerces,
+         collapses whitespace, slices to 160, must start
+         alphanumeric then [A-Za-z0-9._:-], "" on reject. */
+    function cleanIdToken(v) {
+        v = String(v == null ? "" : v);
+        return /^[A-Za-z0-9_.:-]{1,80}$/.test(v) ? v : null;
+    }
+    function cleanIdTrimmed(v) {
+        return typeof v === "string" && v.trim() ? v.trim() : null;
+    }
+    function cleanIdSlug(value) {
+        var s = String(value == null ? "" : value)
+            .replace(/\s+/g, " ").trim().slice(0, 160);
+        return /^[A-Za-z0-9][A-Za-z0-9._:-]*$/.test(s) ? s : "";
+    }
+    /* Tooltip attribute: the family hand-rolled
+       data-ui-tooltip="..." with the text sometimes unescaped.
+       Returns the attribute with a leading space, text escaped. */
+    function sxTooltipAttr(text) {
+        return ' data-ui-tooltip="' + esc(text) + '"';
+    }
+    /* Disclosure builder: <details><summary>..</summary>body.
+       attrs/summaryAttrs are raw attribute strings (call sites
+       pass literals); summaryHtml/bodyHtml are already-built
+       HTML. Output is byte-identical to the hand-rolled form:
+       <details ATTRS[ open]><summary SATTRS>SUMMARY</summary>BODY
+       </details>. */
+    function sxDisclosureHtml(opts) {
+        opts = opts || {};
+        return "<details" + (opts.attrs ? " " + opts.attrs : "") +
+            (opts.open ? " open" : "") + "><summary" +
+            (opts.summaryAttrs
+                ? (opts.summaryAttrs[0] === " " ? "" : " ") +
+                  opts.summaryAttrs : "") +
+            ">" + (opts.summaryHtml || "") + "</summary>" +
+            (opts.bodyHtml || "") + "</details>";
+    }
+    /* Switch builder: the safety-hint header + safety-row group
+       of action-btn toggles hand-rolled by the Scribe / Setter /
+       Carry / facilitator-mode switches in 10h2. Byte-identical
+       to those constructions. opts: label (header text, raw),
+       headerTitleHtml (already-escaped title attribute value;
+       omit for a data-ui-tooltip header via headerTooltip),
+       ariaLabel, attr (data attribute name), options:
+       [{key, label, labelHtml, hint, active}] — label is
+       escaped, labelHtml is used raw, hint (optional) becomes
+       the button title, escaped. */
+    function sxSwitchHtml(opts) {
+        opts = opts || {};
+        var btns = (opts.options || []).map(function (o) {
+            return '<button type="button" class="action-btn' +
+                (o.active ? " primary" : "") + '" ' + opts.attr +
+                '="' + o.key + '" aria-pressed="' + !!o.active + '"' +
+                (o.hint != null ? ' title="' + esc(o.hint) + '"' : "") +
+                ">" + (o.labelHtml != null ? o.labelHtml : esc(o.label)) +
+                "</button>";
+        }).join("");
+        var header = opts.headerHtml != null ? opts.headerHtml
+            : '<p class="safety-hint"><strong' +
+              (opts.headerTooltip != null
+                  ? sxTooltipAttr(opts.headerTooltip)
+                  : ' title="' + (opts.headerTitleHtml || "") + '"') +
+              ">" + opts.label + "</strong></p>";
+        return header + '<div class="safety-row" role="group" ' +
+            'aria-label="' + opts.ariaLabel + '">' + btns + "</div>";
+    }
+
 
     /* ---------- speech-safe text ----------
        The focus marker (and every other machine block) is a silent
@@ -112,6 +213,13 @@
         WORDS: WORDS, b64u: b64u, unb64u: unb64u, randId: randId,
         roomCode: roomCode, keyPhrase: keyPhrase, esc: esc,
         uniq: uniq, cloneJson: cloneJson,
+        sxLocalStore: sxLocalStore,
+        cleanIdToken: cleanIdToken,
+        cleanIdTrimmed: cleanIdTrimmed,
+        cleanIdSlug: cleanIdSlug,
+        sxTooltipAttr: sxTooltipAttr,
+        sxDisclosureHtml: sxDisclosureHtml,
+        sxSwitchHtml: sxSwitchHtml,
         stripForSpeech: stripForSpeech, speakText: speakText
     };
     if (typeof window !== "undefined") window.__SX_SENTINEL_HELPERS = api;
