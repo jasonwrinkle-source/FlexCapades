@@ -142,6 +142,7 @@ parts = [
     "10h2-sentinel-agenda.js",
     "10h3-sentinel-receipt.js",
     "10h4-conversational-ledger.js",
+    "10h5-changed-mind.js",
     "10h-sentinel-room.js"
 ]
 
@@ -207,7 +208,7 @@ print("[Bundle] Processing ES modules and bundling into data-bootstrap.js...")
 # rewrites their pack declarations into assignments to those vars
 # and fails the build if any is missing.
 # Sentinel pack (2026-12-20, Jason boot-bundle lazy packs): the room
-# modules (10h0-10h4 seams + 10h room) are standalone window-mediated
+# modules (10h0-10h5 seams + 10h room) are standalone window-mediated
 # IIFEs like the feature pack, so they ship as data-sentinel.js and
 # load on Sentinel/Stager intent, a room-join fragment, or idle
 # prefetch after Stager is interactive — never in the boot script.
@@ -217,6 +218,7 @@ SENTINEL_PARTS = {
     "10h2-sentinel-agenda.js",
     "10h3-sentinel-receipt.js",
     "10h4-conversational-ledger.js",
+    "10h5-changed-mind.js",
     "10h-sentinel-room.js",
 }
 
