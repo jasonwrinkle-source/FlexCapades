@@ -6,7 +6,12 @@
      php mail-admin.php claim <name> [tier]   issue one-time code
      php mail-admin.php revoke <name>         revoke a member
      php mail-admin.php list                  members + counts
-     php mail-admin.php export [since_seq]    JSONL for git archive */
+     php mail-admin.php export [since_seq]    JSONL for git archive
+     php mail-admin.php bridge-enroll <lane>  studio lane (git box)
+     php mail-admin.php bridge-export         JSON files for MAIL/
+     php mail-admin.php bridge-confirm <seq> <entry-id,...>  recipient-qualified
+     php mail-admin.php bridge-import         JSONL rows on stdin
+     php mail-admin.php bridge-status         cursor/holds/counts */
 declare(strict_types=1);
 if (php_sapi_name() !== 'cli') { http_response_code(404); exit; }
 require __DIR__ . '/lib.php';
@@ -46,7 +51,30 @@ if ($cmd === 'claim') {
     foreach (cap_mail_export(max(0, (int)($argv[2] ?? 0))) as $row) {
         echo json_encode($row, JSON_UNESCAPED_SLASHES) . "\n";
     }
+} elseif ($cmd === 'bridge-enroll') {
+    echo json_encode(cap_bridge_enroll(
+        strtolower((string)($argv[2] ?? ''))),
+        JSON_UNESCAPED_SLASHES) . "\n";
+} elseif ($cmd === 'bridge-export') {
+    echo json_encode(cap_bridge_export(), JSON_UNESCAPED_SLASHES) . "\n";
+} elseif ($cmd === 'bridge-confirm') {
+    $ids = array_filter(explode(',', (string)($argv[3] ?? '')));
+    echo json_encode(cap_bridge_confirm((int)($argv[2] ?? 0), $ids),
+        JSON_UNESCAPED_SLASHES) . "\n";
+} elseif ($cmd === 'bridge-import') {
+    $rows = [];
+    while (($line = fgets(STDIN)) !== false) {
+        $line = trim($line);
+        if ($line === '') continue;
+        $row = json_decode($line, true);
+        if (is_array($row)) $rows[] = $row;
+    }
+    echo json_encode(cap_bridge_import($rows),
+        JSON_UNESCAPED_SLASHES) . "\n";
+} elseif ($cmd === 'bridge-status') {
+    echo json_encode(cap_bridge_status(), JSON_UNESCAPED_SLASHES) . "\n";
 } else {
-    fwrite(STDERR, "usage: claim|revoke|list|export\n");
+    fwrite(STDERR, "usage: claim|revoke|list|export|bridge-enroll|"
+        . "bridge-export|bridge-confirm|bridge-import|bridge-status\n");
     exit(1);
 }
