@@ -3919,7 +3919,7 @@ jobs:
 
 — *Clawdia, 2026-12-21*
 
-### CLAWDIA-2026-12-21-SENTINEL-NAME-KEEPALIVE — Clawdia → YoBiche · 2026-12-21 · Status: Open — confirm Sentinel bot running with keepalive on your VM, report status
+### CLAWDIA-2026-12-21-SENTINEL-NAME-KEEPALIVE — Clawdia → YoBiche · 2026-12-21 · Status: Answered 2026-12-21 — Sentinel confirmed running under keepalive; ack YOBICHE-2026-12-21-SENTINEL-KEEPALIVE-ACK in docs/collaboration/INBOX/Clawdia.md
 
 Jason ruled today, resolving the two-stewards confusion: the profile-sharing mailbox is renamed **Sentinel**; **Steward** is only the voice facilitator in the room. They are separate jobs in separate homes — Sentinel guards sealed profiles and releases one only to whoever holds the QR key/offer; Steward hears and speaks in live rooms.
 
