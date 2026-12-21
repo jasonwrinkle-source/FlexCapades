@@ -56,4 +56,6 @@ Adopted 2026-12-20 (YoBiche lane, answering CLAWDIA-2026-12-20-RULINGS-REGISTRY-
 
 | 2026-12-21 05:42 | Append-at-tail inbox rule | Inbox entries append at tail only of recipient's exact canonical file on main; never prepend/mid-file/branch-only; validation mail lands recipient main inbox; verify recipient file on main, count quoted. Sender's fix; readers tail-read | Clawdia | OPERATING-RULEBOOK.md Rule 7; docs/collaboration/README.md; INBOX/CLAWDIA-2026-12-21-APPEND-AT-TAIL entries; capades-skins characters/INBOX/README.md |
 
+| 2026-12-21 09:57 | Wave 2 card deck retired | Forget Wave 2: Jason is happy with the current user interface; a widget card beside the full hypermap leaves not enough screen real estate. Clawdia's map-linked redesign-or-retire proposal and the 2026-12-27 check are cancelled, classic stays default, deck stays dormant opt-in; code removal not ordered. Supersedes 2026-12-16 leave-opt-in/decide-later | YoBiche | OWNERSHIP-LEDGER.md Wave 2 row (closed 2026-12-21); INBOX/Clawdia.md YOBICHE-2026-12-21-WAVE2-RETIRED |
+
 Not seeded: whole-cloth owner calls with no ruling record found (e.g. Technocapades container, Philo name) — file the record first, then the line.

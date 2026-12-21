@@ -13,7 +13,6 @@ Last updated: 2026-12-21 CST (one-time ledger audit: every ownership-ledger row 
 - **Shel's profile copy** for the sync-card fit. Waiting on Shel; yours only to nudge.
 - **The watch track.** Whether GibberWear parks or proceeds is a direction call that is yours to make eventually.
 - **Roster freemium.** After a real purchase exists, confirm the exact Patreon purchase field.
-- **Wave 2 deck** — opt-in, classic default per your 2026-12-16 ruling; Clawdia owes a map-linked redesign or retire recommendation by 2026-12-27, then it is your call.
 
 
 - **LiveKit two-way speech proof** — only when you want it, no clock: token validation is done (your API key/secret tenant setup worked live; facilitator and own voice heard in a real room 2026-12-21). What remains is the worker hearing live microphone audio and answering in conversation, plus the full two-phone protocol (~35–50 min).
