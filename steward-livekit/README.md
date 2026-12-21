@@ -151,3 +151,23 @@ mismatch/absent = nonvoice, never a CDN fallback);
 Chatterine-Work: stopped, handoff complete. Check 2026-12-20
 reconciles ack/ownership; nothing for Jason to do by then
 unless he wants the free LiveKit account investigated sooner.
+
+## Assignment feed (2026-12-20, stacked on token hardening)
+
+Host enabling voice enqueues a facilitator assignment server-side
+(`assign_facilitator` in voice-token.php): agent capability issued
+by the server, encrypted at rest, claimed only by the authenticated
+worker (`assignment_poll`, worker key hash in private
+`voice-worker.json`, key itself worker-env only). Seat consent
+records ride the assignment, explicit true only, default off;
+`assignment_update` revokes/cancels live, host_close cancels.
+Worker polls with `CAPADES_ASSIGNMENT_URL` + `CAPADES_WORKER_KEY`
+(+ optional `CAPADES_WORKER_ID`, `CAPADES_TOKEN_URL`).
+
+Hosting assumption (Jason, 2026-12-20): LiveKit Cloud free Build
+agent hosting — no UDP-egress problem, no paid self-host — with
+LiveKit Inference STT/LLM/TTS credits under the worker's hard
+free-tier caps (degrade to nonvoice, never bill). Provider adapters
+remain swappable BYOK via env. Not deployed; YoBiche validates;
+seat consent UI still owed (records default off until a seat
+explicitly grants), real-phone proof still owed.

@@ -13,9 +13,17 @@
    carrying a secret/key field is refused outright. Free-tier caps
    are hard and enforced live: at cap, voice degrades to nonvoice
    plainly; nothing bills silently. No live claim rides on this
-   until the Dec 22 token-hardening gate (php -l, single-use
-   capability rotation, microphone-only grants, starred name/JWT
-   fixes) passes in YoBiche's voice lane. */
+   until token hardening passes YoBiche validation.
+   Assignment feed (2026-12-20): with CAPADES_ASSIGNMENT_URL +
+   CAPADES_WORKER_KEY set, the worker polls voice-token.php
+   assignment_poll, claims host-enqueued assignments (agent
+   capability issued server-side, never via host phone), and
+   applies consent/cancel updates live. Hosting assumption:
+   LiveKit Cloud free Build agent hosting (no UDP egress problem,
+   no $5/mo self-host) with LiveKit Inference STT/LLM/TTS credits
+   hard-capped by the free-tier caps below; provider adapters
+   stay swappable BYOK via env. File/stdin assignments remain
+   for local testing. */
 const fs = require("node:fs");
 const { FacilitatorSession, assertVanilla, DEFAULT_CAPS } =
   require("./session");
@@ -54,6 +62,17 @@ function verifyTokenClaims(jwt, room, scope, nowMs) {
       sources[0] !== "microphone")
     throw new Error("token_grant_not_microphone_only");
   return c;
+}
+/* Consent normalization: explicit-true only, Veiled never
+   transcribed. Truthy strings/numbers and absent records are off. */
+function cleanSeats(seats) {
+  const out = {};
+  for (const [id, meta] of Object.entries(seats || {})) {
+    const veiled = !!(meta && meta.veiled === true);
+    out[id] = { ...(meta || {}), veiled,
+      consentGranted: !veiled && !!(meta && meta.consentGranted === true) };
+  }
+  return out;
 }
 class WorkerManager {
   constructor({ env = process.env, caps = {}, adapterFactory = null,
@@ -170,10 +189,15 @@ class WorkerManager {
     let adapter = null;
     try {
       const jwt = await this.exchangeCapability(a);
+      /* Live consent map: feed updates mutate it; adapter reads
+         through the function, so revocation lands without rejoin. */
+      const seatMeta = cleanSeats(a.seats || a.seatMeta || {});
       adapter = this.adapterFactory
-        ? this.adapterFactory({ url: a.livekitUrl, token: jwt, session })
+        ? this.adapterFactory({ url: a.livekitUrl, token: jwt, session,
+            seatMeta: (id) => seatMeta[id] })
         : new LiveKitAdapter({ url: a.livekitUrl, token: jwt, session,
-            seatMeta: a.seats || a.seatMeta || null, log: this.log });
+            seatMeta: (id) => seatMeta[id], log: this.log });
+      a._seatMeta = seatMeta;
       await adapter.connect();
     } catch (e) {
       /* Connect/announce/token failure degrades plainly to text;
@@ -185,7 +209,7 @@ class WorkerManager {
       return this.degradeResult(String(e.message || e));
     }
     this.sessions.set(key, { session, adapter, startedAt: this.now(),
-      assignment: a });
+      assignment: a, seatMeta: a._seatMeta || {} });
     this.log("facilitator_joined", session.voiceRoom, session.identity);
     return { ok: true, key, voiceRoom: session.voiceRoom };
   }
@@ -219,6 +243,28 @@ class WorkerManager {
     }
     return stopped;
   }
+  /* Feed update: cancellation stops the session plainly; a seat
+     whose consent is absent/false in the new record is opted out
+     live (audio dropped), consent true re-allows only seats the
+     record explicitly grants. */
+  async applyUpdate(u) {
+    const key = this.key(u.room, u.scope);
+    const s = this.sessions.get(key);
+    if (!s) return { ok: false, reason: "not_running" };
+    if (u.cancelled) { await this.stop(u.room, u.scope);
+      return { ok: true, cancelled: true, key }; }
+    const seats = cleanSeats(u.seats || {});
+    for (const id of Object.keys(s.seatMeta))
+      if (!seats[id] || seats[id].consentGranted !== true)
+        s.session.optOut(id);
+    for (const [id, meta] of Object.entries(seats)) {
+      s.seatMeta[id] = meta;
+      if (meta && meta.consentGranted === true)
+        s.session.optedOut.delete(id);
+      else s.session.optOut(id);
+    }
+    return { ok: true, key };
+  }
   async stop(room, scope) {
     const key = this.key(room, scope); const s = this.sessions.get(key);
     if (!s) return { ok: false, reason: "not_running" };
@@ -239,8 +285,63 @@ class WorkerManager {
       Math.round(this.liveParticipantMinutes() * 10) / 10,
     connections: this.liveConnections(), caps: this.caps }; }
 }
+/* Poll the assignment feed once; returns counts. Fail-closed:
+   bad shape/auth leaves sessions untouched, plain log line. */
+async function pollAssignments(manager, { url, workerKey, workerId,
+    tokenUrl, since = 0, fetchImpl = null } = {}) {
+  const doFetch = fetchImpl || ((...a) => fetch(...a));
+  if (!/^https:\/\//.test(url || "") &&
+      !/^http:\/\/(localhost|127\.0\.0\.1)(:|\/)/.test(url || ""))
+    throw new Error("assignment_url_must_be_https");
+  const r = await doFetch(url, { method: "POST",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify({ action: "assignment_poll",
+      worker_key: workerKey, worker_id: workerId, since }) });
+  if (!r.ok) throw new Error("assignment_poll_http_" + r.status);
+  const j = await r.json();
+  if (!j || j.ok !== true || !Array.isArray(j.assignments))
+    throw new Error("assignment_poll_bad_shape");
+  let started = 0, updated = 0;
+  for (const a of j.assignments) {
+    if (!a || !a.room || !a.scope || !a.skin || !a.capability) continue;
+    const res = await manager.start({ room: a.room, scope: a.scope,
+      skin: a.skin, capability: a.capability,
+      tokenUrl: tokenUrl || url, seats: a.seats || {} })
+      .catch((e) => ({ ok: false, reason: String(e.message) }));
+    if (res.ok && res.existing) {
+      // Duplicate enqueue/poll for a running scope: exactly one
+      // session; fold the seat records in as a live update.
+      await manager.applyUpdate({ room: a.room, scope: a.scope,
+        seats: a.seats || {} }).catch(() => null);
+      updated++;
+    } else if (res.ok) started++;
+    else manager.log("assignment_degraded", a.room, a.scope, res.reason);
+  }
+  for (const u of j.updates || []) {
+    const res = await manager.applyUpdate(u).catch(() => null);
+    if (res && res.ok) updated++;
+  }
+  return { started, updated, serverTime: j.server_time || since };
+}
 async function main() {
   const manager = new WorkerManager();
+  const feedUrl = process.env.CAPADES_ASSIGNMENT_URL;
+  const workerKey = process.env.CAPADES_WORKER_KEY;
+  if (feedUrl && workerKey) {
+    let since = 0;
+    const poll = async () => {
+      try {
+        const r = await pollAssignments(manager, { url: feedUrl,
+          workerKey, workerId: process.env.CAPADES_WORKER_ID || "worker-1",
+          tokenUrl: process.env.CAPADES_TOKEN_URL || feedUrl, since });
+        since = r.serverTime;
+      } catch (e) {
+        console.error("assignment_poll_failed", String(e.message || e));
+      }
+    };
+    await poll();
+    setInterval(poll, 5000).unref();
+  }
   const file = process.env.CAPADES_ASSIGNMENTS;
   const lines = file ? fs.readFileSync(file, "utf8").split("\n")
     : fs.readFileSync(0, "utf8").split("\n");
@@ -262,4 +363,4 @@ async function main() {
 if (require.main === module)
   main().catch((e) => { console.error("worker_fatal", e.message);
     process.exit(1); });
-module.exports = { WorkerManager, FREE_TIER, verifyTokenClaims };
+module.exports = { WorkerManager, FREE_TIER, verifyTokenClaims, pollAssignments };
