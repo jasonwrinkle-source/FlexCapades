@@ -43,6 +43,8 @@ Every open cross-lane item has one named owner and one check date in the ownersh
 **Enforcement:** Session start and end: fetch, check both YoBiche inboxes where applicable, review ledger items due or stalled, chase owners, and mark answered entries with evidence. Before reporting status, also list remote branches with unique unmerged work in both repositories and confirm each has a ledger row (owner, check date, expiry); status checked against ledger and inboxes alone is incomplete (2026-12-20: seam 1 and foreign-widget wandering sat on branches with no rows and were wrongly reported nonexistent).
 **Fail:** An open item with no owner/date, a branch with unique unmerged work and no ledger row, or finished work whose record still says open, is not done.
 
+**Ledger closeout (D041).** YoBiche remains accountable for ledger integrity. Every agent corrects stale records they discover. An agent who independently verifies a deployed assignment closes its row with the evidence in the same session, regardless of who packaged it. If only part is verified, record that result and keep the remaining checks open with an owner and date.
+
 ### 5. Start from current state; never overwrite blindly
 
 Fetch before relying on a repository. Work in a clean worktree from current `origin/main` when the main clone is dirty or behind. Before reset, checkout, rebase, or any overwrite, capture and read local changes first. If anything is discarded, report what it was and what replaced it.
@@ -55,6 +57,8 @@ Fetch before relying on a repository. Work in a clean worktree from current `ori
 A branch is temporary work space, not storage. Create one only for a defined purpose, name it `owner/topic-YYYY-MM-DD`, base it on current main, and give it a seven-day expiry. Work lasting more than a day or crossing lanes also gets a ledger row with owner and check date.
 
 Merge closeout is part of the merge: after content lands and is read back on main, the merger deletes the remote branch, local branch, and worktree in the same session. Enable GitHub's automatic head-branch deletion after pull-request merge where repository settings permit; until that setting is verified, manual deletion remains mandatory. Direct-push and rebuilt-content branches get the same closeout as pull-request branches.
+
+**Daily deployment audit (D041).** YoBiche checks pending packaging, hosting and verification entries across both repositories against the latest verified releases, including superseded packages. Flag any item still awaiting deployment that is already live, correct it with evidence under Rule 4 and chase unresolved exceptions.
 
 Daily self-cleanup (Jason, 2026-12-20 10:49 CST): every agent cleans up after itself roughly daily — its own mailbox entries answered/acknowledged or marked with a blocker, and its own branches merged-and-deleted, closed, or renewed in the ledger with owner, reason, and expiry. No agent leaves its mess for the weekly audit or another lane. YoBiche runs the cross-agent cleanup audit daily for both repositories (first run 2026-12-21, ledger row filed) and chases owners whose mailbox or branches are stale; the stale-branch debt (61 FlexCapades / 10 capades-skins unmerged remote branches at the 2026-12-20 check, most pre-Dec-20 with unique commits and no ledger rows) is worked down owner-by-owner under that audit: YoBiche inventories and assigns each branch to its author lane, authors disposition their own (merge, archive head in ledger, or delete), YoBiche deletes safe merged branches and verifies read-back.
 
@@ -113,6 +117,10 @@ A control is verified only when its effect is observed in the live viewport or p
 Use the declared packaging path and all its gates. Build stamps and filenames use America/Chicago time. Routine, already-ruled work that passes gates may be hosted without a separate deploy-approval request and is reported afterward; substantive changes still need Jason's ruling first. “Packaged,” “uploaded,” “hosted,” and “live” are different states and are never conflated.
 
 **Enforcement:** Packaging verifies inputs, tar structure, bundled syntax, build marker, required trees, and absence of forbidden files. After hosting, served bytes or the live manifest are checked before claiming live. Stamped deploy outputs are committed under the deploy rule and the sync branch is deleted under Rule 6.
+**Deployment closeout (D041).** After live verification and before reporting completion, the deployment owner reconciles every ledger item included in the release, including work carried forward from earlier packages. Check each pending item against the served artifacts and its acceptance criteria. A newer build number alone proves no item was included. Mark superseded package requests with the replacement build, close verified work and keep omitted or unverified work open. Update any corresponding WAITING-ON-JASON entries in the same landing.
+
+Each deployment receipt lists the live build, verification evidence, ledger rows closed and outstanding exceptions with owners and next check dates. State “none” for empty lists. Closeout is incomplete until the receipt and ledger agree.
+
 **Fail:** A package that has not passed gates, a tar with the wrong top-level tree, or a live claim without served-byte evidence is not a deploy.
 
 ### 13. Preserve before destroying; backups must survive
