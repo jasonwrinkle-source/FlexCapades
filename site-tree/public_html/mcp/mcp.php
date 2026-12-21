@@ -893,7 +893,8 @@ function cap_toolsets(): array {
             'reason_source','topic_evidence'],
         'collab' => ['mail_claim','mail_send','mail_inbox','mail_read',
             'mail_ack','mail_thread','gap_report','guide_share',
-            'host_announce','cohost_finder','room_staff_thread','define'],
+            'host_announce','cohost_finder','room_staff_thread','define',
+            'calendar_availability','calendar_decree','calendar_respond'],
         'info' => ['reason_source','topic_evidence','show_visual',
             'room_aggregate','define','session_artifact','list_topics',
             'gap_report'],
@@ -934,6 +935,7 @@ function tools_list(?array $only = null): array {
     $all = [
         ...ix_tools($bindingProp),
         ...cap_mail_tool_defs(),
+        ...cap_calendar_tool_defs(),
         ...cap_evidence_tool_defs(),
         ...cap_info_tool_defs(),
         ...cap_net_tool_defs(),
@@ -1465,6 +1467,9 @@ function tool_scope(string $name): ?string {
         'mail_inbox' => 'capades.read', 'mail_read' => 'capades.read',
         'mail_ack' => 'capades.write', 'mail_thread' => 'capades.read',
         'gap_report' => 'capades.write',
+        'calendar_availability' => 'capades.write',
+        'calendar_decree' => 'capades.write',
+        'calendar_respond' => 'capades.write',
         'reason_source' => 'capades.read', 'topic_evidence' => 'capades.read',
         'show_visual' => 'capades.write', 'room_aggregate' => 'capades.read',
         'define' => 'capades.read', 'session_artifact' => 'capades.read',
@@ -2684,6 +2689,7 @@ function cap_module_call(string $name, array $args, array $auth): ?array {
         'mail_ack','mail_thread','gap_report'], true)) {
         return cap_mail_call($name, $args, $auth);
     }
+    if (in_array($name, ['calendar_availability','calendar_decree','calendar_respond'], true)) return cap_calendar_call($name, $args, $auth);
     if ($name === 'reason_source' || $name === 'topic_evidence') {
         return cap_evidence_call($name, $args);
     }

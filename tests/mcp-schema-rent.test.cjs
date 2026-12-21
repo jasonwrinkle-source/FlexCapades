@@ -25,18 +25,18 @@ async function rpc(query, method) {
   try {
     await new Promise((res) => setTimeout(res, 800));
     const full = await rpc("", "tools/list");
-    assert.strictEqual(full.body.result.tools.length, 43, "default lists all 43");
+    assert.strictEqual(full.body.result.tools.length, 46, "default lists all 46");
     assert.ok(full.bytes < 62000, `tools/list rent budget: ${full.bytes} bytes`);
-    const expect = { room: 30, solo: 9, collab: 12, info: 8 };
+    const expect = { room: 30, solo: 9, collab: 15, info: 8 };
     for (const [set, n] of Object.entries(expect)) {
       const r = await rpc(`?tools=${set}`, "tools/list");
       assert.strictEqual(r.body.result.tools.length, n, `${set} subset`);
       assert.ok(r.bytes < full.bytes, `${set} cheaper than full`);
     }
     const route = await rpc("?route=collab", "tools/list");
-    assert.strictEqual(route.body.result.tools.length, 12, "path-form collab");
+    assert.strictEqual(route.body.result.tools.length, 15, "path-form collab");
     const bogus = await rpc("?tools=bogus", "tools/list");
-    assert.strictEqual(bogus.body.result.tools.length, 43, "unknown set falls back full");
+    assert.strictEqual(bogus.body.result.tools.length, 46, "unknown set falls back full");
     const init = await rpc("?tools=collab", "initialize");
     assert.ok(init.body.result.instructions.length < 1000,
       "subset instructions are short");

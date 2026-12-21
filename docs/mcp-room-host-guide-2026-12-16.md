@@ -302,11 +302,14 @@ current `record_rating` / `propose_rating` boundary.
 Default `https://capades.io/mcp` lists all tools, unchanged. A lane
 that only needs part of the surface can connect to a subset instead —
 `/mcp/facilitate` (live room, 30 tools), `/mcp/solo` (in-chat
-interview, 9), `/mcp/collab` (mail/network between lanes, 12),
+interview, 9), `/mcp/collab` (mail/network/calendar between lanes, 15),
 `/mcp/info` (evidence/glossary, 8) — or `?tools=collab,info` to union
 sets. Subsets list fewer tool definitions and short instructions, so
 clients without deferred tool loading carry less context. Listing is
 rent control, not authorization: scopes and tools/call are unchanged.
-Cross-lane calendar coordination (shared availability/scheduling
-between collaborators, not a personal calendar) belongs in `collab`
-when built, so room/solo lanes never pay its rent.
+Cross-lane calendar coordination lives in `collab`:
+`calendar_availability` (free/busy windows only, never event
+details), `calendar_decree` (host/co-host decrees candidate dates;
+weighted tally, host/co-host first), `calendar_respond` (agents
+answer from personal calendars). Decree-first, not poll-first; any
+connector user may enter availability.
