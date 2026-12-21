@@ -1,7 +1,8 @@
 // Outbound facilitator speech diagnostics (2026-12-21 intermittent
 // playback): queued/synthesizing/synthesized/published/played must
 // be distinguishable, and a suspended AudioContext must not wedge
-// the queue silent.
+// the queue silent. Reworked onto current main 2026-12-21: watchdog
+// routes through the timer manager (sxTimers), never a raw timer.
 const fs = require("fs");
 const assert = require("assert");
 const src = fs.readFileSync("app/js/modules/10h-sentinel-room.js", "utf8");
@@ -17,9 +18,21 @@ assert(toggle.indexOf("new AC0()") < toggle.indexOf("var join = agentCap"),
   "context created before async join");
 assert(src.includes('b.audioCtx.state === "suspended"'),
   "pump resumes suspended context");
-// Watchdog bounds a stalled chunk; publication is tracked.
-assert(src.includes("watchdog"), "stall watchdog present");
+// Watchdog bounds a stalled chunk via the timer manager foundation,
+// not a raw setTimeout (storage-timer gate allowlist stays 14).
+assert(src.includes("watchdog = sxTimers().setTimeout"),
+  "watchdog routes through timer manager");
+assert(!src.includes("watchdog = setTimeout"),
+  "no raw watchdog timer");
+assert(src.includes("tm.clear(watchdog)"), "watchdog cleared via manager");
+// Late synthesis after the watchdog fired must not start playing
+// over the next chunk.
+assert((src.match(/if \(finished\) return;/g) || []).length >= 2,
+  "late-start guarded on finished flag");
+// Publication is tracked; the published label is approximate, not a
+// per-utterance publish acknowledgement, and says so in detail.
 assert(src.includes("b.publication = pub"), "publication tracked");
+assert(src.includes("not a "), "published label caveat present");
 // Log surface shows the state, not just the words.
 assert(src.includes('esc(e.state || "queued")'), "log shows state");
 console.log("facilitator-outbound-diag PASS");
