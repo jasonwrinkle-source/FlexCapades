@@ -30,9 +30,11 @@ const pureSrc =
   extract("var PULSE_TTL_MS", "function notePulse");
 const pure = new Function(pureSrc +
   "; return { lostThreshold, pulseValue, pulseAggregate," +
-  " pulseMedianBand, pulseShareBand, pulseCueDecision };")();
+  " pulseMedianBand, pulseShareBand, pulseCueDecision," +
+  " depthValue, depthAggregate, depthCueDecision };")();
 const { lostThreshold, pulseValue, pulseAggregate,
-  pulseCueDecision } = pure;
+  pulseCueDecision, depthValue, depthAggregate,
+  depthCueDecision } = pure;
 
 pin("unset is not zero",
   pulseValue(null) === null && pulseValue(undefined) === null
@@ -176,5 +178,42 @@ pin("veil retracts heat sharing at once",
   && room.includes("unveiling never silently resumes sharing"));
 pin("clear pulse stops heat sharing",
   /function clearPulse\(\) \{[\s\S]{0,300}s\.shareHeat = false;/.test(room));
+pin("depth value 1-5 or unset",
+  depthValue(null) === null && depthValue(0) === null
+  && depthValue(6) === null && depthValue(3) === 3
+  && depthValue("x") === null);
+pin("depth too deep cues at threshold, below silent",
+  depthCueDecision(depthAggregate([1]), 4) === null
+  && (() => { const d = depthCueDecision(
+    depthAggregate([1, 2]), 4);
+    return d && d.direction === "too_deep"
+      && d.medianBand === "low"; })());
+pin("depth too shallow cues, middle silent",
+  (() => { const d = depthCueDecision(
+    depthAggregate([4, 5]), 4);
+    return d && d.direction === "too_shallow"
+      && d.medianBand === "high"; })()
+  && depthCueDecision(depthAggregate([3, 3]), 4) === null
+  && depthCueDecision(depthAggregate([2, 3, 4]), 6) === null);
+pin("depth half signalling cues despite middle median",
+  (() => { const d = depthCueDecision(
+    depthAggregate([1, 1, 3, 3]), 6);
+    return d && d.direction === "too_deep"; })());
+pin("depth control skinned label/levels in panel",
+  room.includes("data-room-depth")
+  && room.includes("depthControlHtml(s)")
+  && room.includes("__SX_SCRIBE.explicitness")
+  && room.includes("Dissertation defense")
+  && room.includes("going over ")
+  && room.includes("too shallow"));
+pin("depth server bands only + facilitator adjust cue",
+  pulse.includes("'too_deep', 'too_shallow'")
+  && pulse.includes("adjust_depth_rigor")
+  && mcp.includes("Depth cue: desired level is")
+  && mcp.includes("talked over") === false
+  && mcp.includes("going over ")
+  && doc.includes("Depth signal (Jason, 2026-12-21)")
+  && doc.includes("scribeExplicitness"));
 if (failures) { console.error(failures + " failures"); process.exit(1); }
 console.log("mcp-engagement-pulse: PASS");
+

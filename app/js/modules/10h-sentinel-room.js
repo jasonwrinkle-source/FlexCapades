@@ -2727,7 +2727,7 @@
         this.lostSignalAt = 0;          // own "I'm lost" cooldown stamp
         this._lostSeats = {};           // facilitator phone: seat->ts, memory only, never rendered
         this.lostCueAt = 0;             // facilitator phone: last aggregate cue stamp
-        this.myPulse = { enjoyment: null, endurance: null };
+        this.myPulse = { enjoyment: null, endurance: null, depth: null };
         this.shareHeat = false;         // own opt-in: profile Heat in pulse aggregate
         // ^ own Help & pulse sliders; null = UNSET (never zero)
         this._pulseSeats = {};          // facilitator: seat->latest, memory only
@@ -7076,6 +7076,10 @@
                 setShareHeat(!!t.checked);
                 return;
             }
+            if (t.matches("[data-room-depth]")) {
+                setDepth(Number(t.value));
+                return;
+            }
             if (t.matches("[data-room-pulse]")) {
                 setPulse(t.getAttribute("data-room-pulse"),
                     Number(t.value));
@@ -8976,6 +8980,53 @@
             shareBand: pulseShareBand(agg.shareLow),
             drop: !!drop, seats: agg.seats };
     }
+    /* Depth signal (Jason, 2026-12-21): the Scribe's one
+       1-5 control (scribeExplicitness) is skinned per skin
+       -- Sex "Explicitness" (Tame..Extreme), discussion
+       "Depth" (Overview..Dissertation defense; scribeRigor),
+       Dance "Detail" -- plus a separate detail level
+       (concise/balanced/detailed). Surface that control in
+       the room: participants signal the level they WANT.
+       Median desire low = talked over heads, simplify;
+       high = too shallow, raise rigor/detail. Unset until
+       moved; aggregate bands only, same threshold/privacy
+       as pulse. */
+    function depthValue(v) {
+        if (v === null || v === undefined) return null;
+        var n = Number(v);
+        if (!isFinite(n)) return null;
+        n = Math.round(n);
+        return n >= 1 && n <= 5 ? n : null;
+    }
+    function depthAggregate(values) {
+        var vals = (values || []).map(depthValue)
+            .filter(function (v) { return v !== null; })
+            .sort(function (a, b) { return a - b; });
+        if (!vals.length) return null;
+        var mid = Math.floor(vals.length / 2);
+        var median = vals.length % 2 ? vals[mid]
+            : (vals[mid - 1] + vals[mid]) / 2;
+        var low = vals.filter(function (v) { return v <= 2; }).length;
+        var high = vals.filter(function (v) { return v >= 4; }).length;
+        return { seats: vals.length, median: median,
+            shareLow: low / vals.length,
+            shareHigh: high / vals.length };
+    }
+    function depthCueDecision(agg, admitted) {
+        if (!agg) return null;
+        if (agg.seats < lostThreshold(admitted)) return null;
+        var direction = null, share = 0;
+        if (agg.median <= 2 || agg.shareLow >= 0.5) {
+            direction = "too_deep"; share = agg.shareLow;
+        } else if (agg.median >= 4 || agg.shareHigh >= 0.5) {
+            direction = "too_shallow"; share = agg.shareHigh;
+        } else return null;
+        return { direction: direction,
+            medianBand: agg.median <= 2 ? "low"
+                : agg.median >= 4 ? "high" : "mid",
+            shareBand: pulseShareBand(share),
+            seats: agg.seats };
+    }
     function notePulse(seatId, msg) {
         var s = ui.session, m = ui.mcp;
         if (!s || !seatId || !msg) return;
@@ -8989,7 +9040,8 @@
         s._pulseSeats[seatId] = {
             enjoyment: pulseValue(msg.enjoyment),
             endurance: pulseValue(msg.endurance),
-            heat: pulseValue(msg.heat), at: now };
+            heat: pulseValue(msg.heat),
+            depth: depthValue(msg.depth), at: now };
         var admitted = admittedCount(s);
         var cues = {};
         ["enjoyment", "endurance", "heat"].forEach(function (key) {
@@ -9007,11 +9059,19 @@
             }
             if (decision) cues[key] = decision;
         });
+        var depthAgg = depthAggregate(Object.keys(s._pulseSeats)
+            .map(function (id) { return s._pulseSeats[id].depth; }));
+        var depthDecision = depthCueDecision(depthAgg, admitted);
+        if (depthDecision) cues.depth = depthDecision;
         if (!Object.keys(cues).length) return;
         if (now - (s.pulseCueAt || 0) < PULSE_CUE_COOLDOWN_MS) return;
         s.pulseCueAt = now;
         s.pulseCue = cues;
         var words = Object.keys(cues).map(function (key) {
+            if (key === "depth") return "desired depth is " +
+                (cues.depth.direction === "too_deep"
+                    ? "lower (talked over heads)"
+                    : "higher (too shallow)");
             return key +
                 " is " + cues[key].medianBand.replace("_", " ");
         }).join(", ");
@@ -9027,9 +9087,13 @@
                 host_secret: m.hostSecret,
                 seats: seats, admitted: admitted };
             Object.keys(cues).forEach(function (key) {
-                body[key] = { median_band: cues[key].medianBand,
-                    share_band: cues[key].shareBand,
-                    drop: cues[key].drop };
+                body[key] = key === "depth"
+                    ? { direction: cues.depth.direction,
+                        median_band: cues.depth.medianBand,
+                        share_band: cues.depth.shareBand }
+                    : { median_band: cues[key].medianBand,
+                        share_band: cues[key].shareBand,
+                        drop: cues[key].drop };
             });
             mcpPost(body).catch(function () { return null; });
         }
@@ -9053,6 +9117,7 @@
         var payload = { enjoyment: s.myPulse.enjoyment,
             endurance: s.myPulse.endurance,
             heat: heat ? pulseValue(heat.value) : null,
+            depth: depthValue(s.myPulse && s.myPulse.depth),
             at: Date.now() };
         if (s.role === "host" || isBreakoutFacilitator(s)) {
             notePulse(s.me, payload);
@@ -9078,7 +9143,7 @@
         var s = ui.session;
         if (!s || (key !== "enjoyment" && key !== "endurance")) return;
         s.myPulse = s.myPulse ||
-            { enjoyment: null, endurance: null };
+            { enjoyment: null, endurance: null, depth: null };
         s.myPulse[key] = pulseValue(value);
         status("Pulse noted anonymously — only an aggregate " +
             "can cue the facilitator, and only if enough " +
@@ -9089,7 +9154,8 @@
     function clearPulse() {
         var s = ui.session;
         if (!s) return;
-        s.myPulse = { enjoyment: null, endurance: null };
+        s.myPulse = { enjoyment: null, endurance: null,
+            depth: null };
         s.shareHeat = false;
         status("Pulse cleared — unset again, not neutral.");
         sendPulse();
@@ -9148,6 +9214,44 @@
             (unset ? 0 : v) + '" aria-label="' + esc(label) +
             ' pulse slider">' +
             "<span>" + highLabel + "</span></span></label>";
+    }
+    function setDepth(value) {
+        var s = ui.session;
+        if (!s) return;
+        s.myPulse = s.myPulse ||
+            { enjoyment: null, endurance: null, depth: null };
+        s.myPulse.depth = depthValue(value);
+        status("Depth noted anonymously — only an aggregate " +
+            "can cue the facilitator to adjust rigor, and " +
+            "only if enough people signal. Nothing is stored.");
+        sendPulse();
+        renderLive(true);
+    }
+    function depthControlHtml(s) {
+        var ex = (typeof window !== "undefined" &&
+            window.__SX_SCRIBE && window.__SX_SCRIBE.explicitness) ||
+            null;
+        var label = ex && ex.label ? String(ex.label) : "Depth";
+        var levels = ex && Array.isArray(ex.levels) &&
+            ex.levels.length === 5 ? ex.levels
+            : ["Overview", "Engaged", "Thorough", "Rigorous",
+               "Dissertation defense"];
+        var v = s.myPulse ? depthValue(s.myPulse.depth) : null;
+        var unset = v === null;
+        return '<label class="safety-hint" style="display:block">' +
+            "<strong>" + esc(label) + "</strong> " +
+            (unset ? "<em>not set</em>"
+                : esc(v + " \u00b7 " + String(levels[v - 1]))) +
+            '<span style="display:flex;align-items:center;gap:6px">' +
+            "<span>" + esc(String(levels[0])) + "</span>" +
+            '<input type="range" min="1" max="5" step="1" ' +
+            'style="flex:1' + (unset ? ";opacity:.45" : "") + '" ' +
+            'data-room-depth value="' + (unset ? 3 : v) +
+            '" aria-label="Desired ' + esc(label) + ' level">' +
+            "<span>" + esc(String(levels[4])) + "</span></span>" +
+            "The level you want: lower if it is going over " +
+            "your head, higher if it feels too shallow. " +
+            "Aggregate only; nobody is named.</label>";
     }
     function dispatchPrivateAnswerAsHost(pa) {
         var s = ui.session;
@@ -9683,6 +9787,7 @@
                 "not enjoying this", "enjoying this") +
             pulseSliderHtml(s, "endurance", pulseEnduranceNoun(),
                 "running low", "could keep going") +
+            depthControlHtml(s) +
             profileHeatHtml(s) +
             '<div class="safety-row">' +
             '<button type="button" class="action-btn" ' +

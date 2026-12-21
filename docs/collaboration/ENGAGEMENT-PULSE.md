@@ -151,3 +151,24 @@ readout matches profile tab (skinned noun/zone/value,
 group = lower of members); share default off sends
 heat:null; opt-in aggregate bands only; Veiled cannot
 share; no active profile shows no readout.
+
+## Depth signal (Jason, 2026-12-21)
+
+The Scribe's one 1–5 control (`scribeExplicitness`) is skinned
+per skin: Sex **Explicitness** (Tame → Extreme), discussion
+**Depth** (Overview → Dissertation defense; the rigor knob,
+`scribeRigor`), Dance **Detail** (Outline → The stuff of
+legend) — plus a separate detail level
+(concise/balanced/detailed). That control is now surfaced in
+the room's Help & pulse panel with the skin's own label and
+level names: participants signal the level they *want*.
+Unset until moved; missing is not neutral.
+
+Aggregate only, same sealed transport, seat threshold,
+10-minute expiry/cooldown, and bands-only server storage as
+pulse. Median desire ≤2 (or half signalling ≤2) cues
+`too_deep` — talked over heads: facilitator simplifies, plain
+words, lowers Depth/rigor, recaps. Median ≥4 (or half ≥4)
+cues `too_shallow` — raise rigor/detail, strongest
+objections. Middle desire is silent. No names, no exact
+count, Veiled may signal, never ratings/profile/export.

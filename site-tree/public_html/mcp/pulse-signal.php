@@ -22,7 +22,12 @@
    attributed. Never ratings, profile, export, record_note,
    or position aggregates. Facilitator guidance is pacing
    tact only: never name an emotion for a person, never
-   single anyone out. */
+   single anyone out.
+   Depth signal (Jason, 2026-12-21): desired level on the
+   Scribe 1-5 control (Sex Explicitness, discussion Depth/
+   rigor, Dance Detail), aggregated the same way. Server
+   stores direction + bands only: too_deep (talked over
+   heads, simplify) or too_shallow (raise rigor/detail). */
 declare(strict_types=1);
 
 const CAP_PULSE_CUE_COOLDOWN = 600;
@@ -65,10 +70,26 @@ function cap_host_pulse_signal(array &$store, array $room,
             'drop' => !empty($part['drop'])];
         $any = true;
     }
+    $depth = $body['depth'] ?? null;
+    if (is_array($depth)) {
+        if (!cap_pulse_band_ok($depth['direction'] ?? null,
+                ['too_deep', 'too_shallow'])
+            || !cap_pulse_band_ok($depth['median_band'] ?? null,
+                ['low', 'mid', 'high'])
+            || !cap_pulse_band_ok($depth['share_band'] ?? null,
+                ['most', 'half', 'some', 'none'])) {
+            return ['_code' => 400, 'error' => 'invalid_pulse_signal',
+                'error_description' => 'depth bands must be enums'];
+        }
+        $cue['depth'] = ['direction' => $depth['direction'],
+            'median_band' => $depth['median_band'],
+            'share_band' => $depth['share_band']];
+        $any = true;
+    }
     if (!$any) {
         return ['_code' => 400, 'error' => 'invalid_pulse_signal',
             'error_description' =>
-                'host_pulse_signal needs an enjoyment, endurance or heat band'];
+                'host_pulse_signal needs an enjoyment, endurance, heat or depth band'];
     }
     $last = (int)($store['rooms'][$roomId]['pulse_signal']['at_ts'] ?? 0);
     if (time() - $last < CAP_PULSE_CUE_COOLDOWN) {
@@ -87,8 +108,9 @@ function cap_pulse_signal_state(array $room): ?array {
     if (time() - (int)($ps['at_ts'] ?? 0) > CAP_PULSE_CUE_TTL) return null;
     $out = ['cue' => true, 'admitted' => $ps['admitted'] ?? null,
         'at' => $ps['at'] ?? null,
-        'suggestion' => 'pacing_tact_pause_or_recap'];
-    foreach (['enjoyment', 'endurance', 'heat'] as $key) {
+        'suggestion' => isset($ps['depth'])
+            ? 'adjust_depth_rigor' : 'pacing_tact_pause_or_recap'];
+    foreach (['enjoyment', 'endurance', 'heat', 'depth'] as $key) {
         if (isset($ps[$key])) $out[$key] = $ps[$key];
     }
     return $out;

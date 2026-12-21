@@ -1475,7 +1475,26 @@ function tool_room_status(string $name, array $args, array $auth): array {
                     . ')';
             }
         }
-        $pulseText = ' Engagement-pulse cue: '
+        $depthPart = $status['pulse_signal']['depth'] ?? null;
+        $depthText = '';
+        if (is_array($depthPart)) {
+            $depthText = ' Depth cue: desired level is '
+                . ($depthPart['direction'] === 'too_deep'
+                    ? 'lower — the discussion is going over '
+                      . 'heads; simplify, use plain words, lower '
+                      . 'the Depth/rigor (Explicitness on Sex, '
+                      . 'Detail on Dance) and recap'
+                    : 'higher — the discussion feels too '
+                      . 'shallow; raise the Depth/rigor '
+                      . '(Explicitness on Sex, Detail on Dance), '
+                      . 'add detail and strongest objections')
+                . ' (median band ' . $depthPart['median_band']
+                . ', ' . $depthPart['share_band']
+                . ' signalling that way; aggregate only, no '
+                . 'names or exact count exist). Never name or '
+                . 'single out who signalled.';
+        }
+        $pulseText = $pulseParts ? ' Engagement-pulse cue: '
             . implode('; ', $pulseParts)
             . ' (aggregate only, no names or exact count exist; '
             . 'independent of topic ratings). Enjoyment is liking '
@@ -1484,7 +1503,9 @@ function tool_room_status(string $name, array $args, array $auth): array {
             . 'conflate them. Pacing tact only: '
             . 'consider a pause, recap, or gentler pace; never '
             . 'name an emotion for a person, never single anyone '
-            . 'out, never try to identify who signalled.';
+            . 'out, never try to identify who signalled.'
+            : '';
+        $pulseText .= $depthText;
     }
     $flowText = '';
     $flow = $status['flow_ledger'] ?? null;
