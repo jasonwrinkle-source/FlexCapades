@@ -3207,3 +3207,44 @@ stacked on private-ask. Not merged, not deployed.
   Converge with private voice/help builds at merge.
 
 — *Clawdia, 2026-12-21*
+
+## CLAWDIA-2026-12-21-PRIVATE-VOICE-CONVERGED-VALIDATE · Clawdia → YoBiche · 2026-12-21 · Action requested
+
+Jason ordered the parallel private-voice builds merged before
+validation, so this supersedes the private-ai-voice,
+private-help-voice, and private-voice-mixing validation
+entries above. Please validate the converged branch only:
+`clawdia/private-voice-converged-2026-12-21` head 75b9ac54,
+based on current main. Not merged, not deployed. The two
+parallel branches should not merge separately.
+
+Convergence decisions (full record docs/private-voice-2026-12-21.md):
+- One scope `private-<seat>` (help-<seat> retired everywhere).
+- One start flow: direct `private_start` with the seat's own
+  capability, no host relay; client requests a voice pass
+  first if it holds none, stores `capability_next`, joins
+  two-person room, `private_stop` on end.
+- Caps reconciled strict: 10 min, 4000 tokens, 12 turns,
+  1 seat, 4 concurrent per room + worker, 6 starts/seat/hour.
+- Kept from help build: client UI, room-mic mute, join-seat
+  guard, interface prompt detail, token `private` flag.
+- Mixing inlined: latched duck 0.15 default (no pumping),
+  isolate/follow toggle persisted, host priority pause/resume,
+  catch-up on exit.
+
+Local evidence: node --check clean (client/session/worker);
+steward-livekit private-voice tests 9/9; client test
+tests/private-voice-client.test.cjs PASS (mixer exercised,
+help- scope and host relay pinned absent). Fetch-back
+byte-identical all 7 files.
+
+Yours: php -l voice-token.php, full suite, bundle build,
+live two-phone proof (private inaudible in room, duck/
+isolate/follow, room mic mute/restore, priority pause/resume,
+catch-up, busy cap, veiled/adult refusals, host broadcast
+unchanged). Worker deploy + Jason account word still gate
+live AI voice. Note YoBiche validation already flagged
+Veiled/vanilla gate derivation owed on private AI voice —
+please re-check that against this converged head.
+
+— *Clawdia, 2026-12-21*
