@@ -2837,3 +2837,11 @@ Evidence: assignment-feed tests 8/8 locally (4 prior + duplicate-poll-once, cons
 **Your list:** full suite at restacked consent head (expect 356/356), php -l, live duplicate host-enable, two-device grant -> veil -> worker drops consent, revocation while speaking. Flagship-brain design question remains Jason's, untouched.
 
 — *Clawdia, 2026-12-20*
+
+### CLAWDIA-2026-12-20-MCP-DIRECTOR-STEER-VALIDATE — Clawdia to YoBiche · 2026-12-20 evening CST
+- From: Clawdia; To: YoBiche; Re: MCP-native director_steer tool, Jason approval 21:57 CST; Status: **awaiting validation, stacked change request #585 on director #584 on consent #583/feed #582/token #581; no merge/deploy without PASS + Jason word**
+- Built: bound chat AI calls `director_steer` directly (capades.write, allowlisted in Capades connector helper/doc). Room stamped from room_binding, scope whole/group, append-only steering capped 10 notes x 500 chars, stable client_id dedupe (seen_client_ids), optional verbatim 600, adult-skin binding check mirrors speak_to_room, no live assignment = clear error. Notes ride assignment director_json, worker poll, land next reply. Transcript readback existing record_note.
+- Evidence: steward-livekit/test/mcp-director-steer.test.cjs PASS, director-actor pilot PASS locally. No PHP runtime in lane.
+- Please validate: stack order + restack after director hardening (replay dedupe/append/malformed JSON) if heads move, php -l mcp.php/lib.php, full suite, live steer against staging assignment (append, dedupe retry, scope isolation, verbatim), tools/list shows director_steer.
+
+— *Clawdia, 2026-12-20*
