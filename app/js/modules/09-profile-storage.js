@@ -25,6 +25,12 @@ window.SX.sxInit(function () {
 
   var storageEverLoaded = false;
   var isRestoring = false;
+  // In-flight restore, for saves requested while it runs: they
+  // wait for it instead of being refused (Jason, 2026-12-21 —
+  // turning Remember on started the async restore and the save
+  // button's immediate saveNow() failed on isRestoring alone).
+  var restorePromise = null;
+  var restoreDoneResolve = null;
   // Restore fail-safe (2026-12-20 Quest banner): a profile that fails
   // to restore stays in storage untouched. saveNow must never prune
   // it just because it is not open, and the bottom restore prompt
@@ -1643,6 +1649,18 @@ window.SX.sxInit(function () {
     }
   }
 
+  // Save that survives a restore in flight: wait for the restore
+  // to land, then save for real. A plain saveNow() during restore
+  // returns false without attempting anything, which the unsaved-
+  // changes prompt reported as "could not save" (2026-12-21).
+  function saveNowAsync() {
+    if (!isRestoring || !restorePromise) {
+      return Promise.resolve(saveNow());
+    }
+    var settle = function () { return saveNow(); };
+    return restorePromise.then(settle, settle);
+  }
+
   function saveOne(profileId) {
     var api = profilesApi();
     if (!api || !profileId) return false;
@@ -1691,6 +1709,7 @@ window.SX.sxInit(function () {
   window.Sexcapades2xRememberProfiles = {
     stashBundleProfiles: stashBundleProfiles,
     saveNow: saveNow,
+    saveNowAsync: saveNowAsync,
     saveOne: saveOne,
     flush: flushStoredProfiles,
     isEnabled: function () {
@@ -1741,8 +1760,11 @@ window.SX.sxInit(function () {
       showRestoreError(1, [restoreErrorText(unavailable)]);
       return 0;
     }
-    if (isRestoring) return 0;
+    if (isRestoring) return restorePromise || 0;
     isRestoring = true;
+    restorePromise = new Promise(function (resolve) {
+      restoreDoneResolve = resolve;
+    });
     restoreAttempted = true;
     var loaded = 0;
     var failed = 0;
@@ -1811,7 +1833,20 @@ window.SX.sxInit(function () {
       return loaded;
     } finally {
       isRestoring = false;
+      // Restore touches profiles (ingest/activate) and any save
+      // attempted mid-restore was refused, so restored profiles
+      // could sit dirty with no new ratings and prompt on the
+      // next refresh (Jason, 2026-12-21). Persist once here and
+      // clear exactly the restored profiles' dirty marks; a
+      // failed save keeps them dirty and shows its own error.
+      if (rememberEnabled && saveNow() &&
+          api && typeof api.markSaved === "function") {
+        restoredIds.forEach(function (id) { api.markSaved(id); });
+      }
       syncSavedMenu();
+      if (restoreDoneResolve) restoreDoneResolve(loaded);
+      restorePromise = null;
+      restoreDoneResolve = null;
     }
   }
 
@@ -2037,8 +2072,10 @@ window.SX.sxInit(function () {
       rememberEnabled = control.checked;
       writeRememberFlag(rememberEnabled);
       if (rememberEnabled) {
-        loadStoredProfiles();
-        saveNow();
+        // Restore is async; saving synchronously here was refused
+        // by isRestoring every time. Wait for it, then save.
+        Promise.resolve(loadStoredProfiles())
+          .then(function () { saveNow(); });
       } else {
         try { SexcapadesRuntime.Storage.local.remove(storageKey); } catch (error) { if (typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("profile-storage", error); }
         if (saveTimer) {

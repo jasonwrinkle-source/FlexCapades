@@ -16315,68 +16315,141 @@
         s.profileUuid = null;
         s.me = seatIdFor("host", s.code, null).id;
         s.hostId = s.me;
-        keyFromPhrase(rec.phrase, s.code).then(function (key) {
-            s.key = key;
-            return relay({ action: "poll", room: s.code, me: s.me,
-                after: 0, door_latest: true });
-        }).then(function (res) {
-            if (!res.ok) throw res;
-            var infoEnvs = (res.envelopes || []).filter(function (e) {
-                return e.kind === "info";
+        var attempt = 0;
+        /* The relay has lost this room (expired, or the opening
+           info/door posts never landed): the host re-registers
+           the same code under the same seat — relay create by
+           the same host is a heartbeat, and a gone room simply
+           registers again — then re-posts info/door/join below.
+           Without this, restore failed identically on every
+           refresh (Jason, 2026-12-21). A code another host has
+           taken since is unrecoverable: clear the stale record
+           instead of looping on it. */
+        function healLostRoom(lastSeen) {
+            return relay({ action: "create", room: s.code,
+                host: s.me }).then(function (res) {
+                if (!res.ok) {
+                    if (res._status === 409) {
+                        throw { _roomCodeTaken: true };
+                    }
+                    throw res;
+                }
+                s.lastSeen = lastSeen || 0;
+                s.info = { approval: false, distribution: "host",
+                    sharing: { defaultAudience: "private",
+                        maxAudience: "host",
+                        scopes: ["agenda", "all"],
+                        veilOverrides: true },
+                    questions: [], agenda: null,
+                    hostName: s.name, hostConsoleOnly: true,
+                    hostAssignment: { hostSeatId: s.me,
+                        cohostSeatIds: [], seq: 1 } };
+                s.agenda = null;
+                s.questions = [];
+                s.hostAssignment = cloneJson(s.info.hostAssignment);
+                return null;
             });
-            var doorEnvs = (res.envelopes || []).filter(function (e) {
-                return e.kind === "door";
+        }
+        function tryRestore() {
+            attempt++;
+            return keyFromPhrase(rec.phrase, s.code).then(function (key) {
+                s.key = key;
+                return relay({ action: "poll", room: s.code, me: s.me,
+                    after: 0, door_latest: true });
+            }).then(function (res) {
+                if (!res.ok) {
+                    if (res._status === 404) return healLostRoom(0);
+                    throw res;
+                }
+                var infoEnvs = (res.envelopes || []).filter(function (e) {
+                    return e.kind === "info";
+                });
+                var doorEnvs = (res.envelopes || []).filter(function (e) {
+                    return e.kind === "door";
+                });
+                var env = infoEnvs[infoEnvs.length - 1] ||
+                    doorEnvs[doorEnvs.length - 1];
+                if (!env) return healLostRoom(res.last || 0);
+                s.lastSeen = res.last || 0;
+                return open(s.key, env);
+            }).then(function (info) {
+                if (info) {
+                    s.info = info.door ? (s.info || {}) : info;
+                    s.agenda = info.agenda ?
+                        normalizeAgenda(info.agenda) : null;
+                    s.questions = info.questions ||
+                        agendaQuestions(s.agenda);
+                    if (info.hostAssignment) {
+                        applyHostAssignment(s, info.hostAssignment);
+                    }
+                }
+                return makeKeyPair();
+            }).then(function (pair) {
+                s.pair = pair;
+                return exportPub(pair);
+            }).then(function (pub) {
+                s.info = s.info || {};
+                s.info.hostPub = pub;
+                s.info.hostName = s.name;
+                s.info.hostConsoleOnly = true;
+                s.info.questions = s.questions;
+                s.info.agenda = s.agenda;
+                s.share = defaultShareConsent();
+                s.veil = false;
+                s.onNewAdmitted = function () { sendShareSnapshot(s); };
+                ui.session = s;
+                s.onChange = renderLive;
+                s.onError = function (m) { status(m, true); };
+                var self = s.member(s.me);
+                self.name = s.name; self.admitted = true;
+                self.profileUuid = null; self.consoleOnly = true;
+                self.authority = "none";
+                self.share = cloneJson(s.share); self.veil = false;
+                syncRoomCapInfo(s);
+                s.startPolling();
+                return s.post("info", s.info)
+                    .catch(function () { return null; });
+            }).then(function () {
+                return postDoorState(s)
+                    .catch(function () { return null; });
+            }).then(function () {
+                return postJoin(s, {})
+                    .catch(function () { return null; });
+            }).then(function () {
+                ui._restoringRoom = false;
+                renderLive();
+                status("Room " + s.code +
+                    " restored after refresh — you are hosting again.");
+            }).catch(function (err) {
+                if (err && err._roomCodeTaken) {
+                    ui._restoringRoom = false;
+                    clearActiveRoom();
+                    status("Your previous room code is in use by " +
+                        "another host now — start a new room to " +
+                        "continue.", true);
+                    return;
+                }
+                /* Transient relay trouble retries here, in-page,
+                   instead of sending the user through a refresh
+                   that hits the same failure. The record is kept
+                   either way (Jason, 2026-12-21): it expires in
+                   7 days and Leave clears it. */
+                if (attempt < 4) {
+                    status("Restoring your room " + s.code +
+                        "… retrying.");
+                    return new Promise(function (resolve) {
+                        sxTimers().setTimeout(resolve,
+                            1500 * attempt);
+                    }).then(tryRestore);
+                }
+                ui._restoringRoom = false;
+                status("Your previous room could not be restored " +
+                    "— start or join a room to continue. The saved " +
+                    "room record is kept, so reopening this page " +
+                    "tries again.", true);
             });
-            var env = infoEnvs[infoEnvs.length - 1] ||
-                doorEnvs[doorEnvs.length - 1];
-            if (!env) throw { error: "room gone" };
-            s.lastSeen = res.last || 0;
-            return open(s.key, env);
-        }).then(function (info) {
-            s.info = info.door ? (s.info || {}) : info;
-            s.agenda = info.agenda ? normalizeAgenda(info.agenda) : null;
-            s.questions = info.questions || agendaQuestions(s.agenda);
-            if (info.hostAssignment) applyHostAssignment(s, info.hostAssignment);
-            return makeKeyPair();
-        }).then(function (pair) {
-            s.pair = pair;
-            return exportPub(pair);
-        }).then(function (pub) {
-            s.info = s.info || {};
-            s.info.hostPub = pub;
-            s.info.hostName = s.name;
-            s.info.hostConsoleOnly = true;
-            s.info.questions = s.questions;
-            s.info.agenda = s.agenda;
-            s.share = defaultShareConsent();
-            s.veil = false;
-            s.onNewAdmitted = function () { sendShareSnapshot(s); };
-            ui.session = s;
-            s.onChange = renderLive;
-            s.onError = function (m) { status(m, true); };
-            var self = s.member(s.me);
-            self.name = s.name; self.admitted = true;
-            self.profileUuid = null; self.consoleOnly = true;
-            self.authority = "none";
-            self.share = cloneJson(s.share); self.veil = false;
-            syncRoomCapInfo(s);
-            s.startPolling();
-            return s.post("info", s.info).catch(function () { return null; });
-        }).then(function () {
-            return postDoorState(s).catch(function () { return null; });
-        }).then(function () {
-            return postJoin(s, {}).catch(function () { return null; });
-        }).then(function () {
-            ui._restoringRoom = false;
-            renderLive();
-            status("Room " + s.code + " restored after refresh — you are hosting again.");
-        }).catch(function () {
-            ui._restoringRoom = false;
-            /* Keep the record: a transient relay failure on refresh
-               must not erase the only way back (Jason, 2026-12-21).
-               It still expires in 7 days; Leave clears it. */
-            status("Your previous room could not be restored yet — refresh to retry, or start or join a room.", true);
-        });
+        }
+        tryRestore();
     }
 
     /* ---------- boot ---------- */

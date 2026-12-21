@@ -85,11 +85,18 @@
         }
         e.byId("stayWithUnsavedChanges") && e.byId("stayWithUnsavedChanges").addEventListener("click", () => sxCloseModalDialog(Gi)), e.byId("saveUnsavedToMemory") && e.byId("saveUnsavedToMemory").addEventListener("click", () => {
             const e = sxDirtyProfileId(), t = window.SexcapadesRuntime.DOM.byId("rememberProfileCheckbox2x"), n = window.Sexcapades2xRememberProfiles;
-            t && !t.checked && (t.checked = !0, t.dispatchEvent(new Event("change"))), n && "function" == typeof n.saveNow && n.saveNow() ? (e && sxClearProfileDirty(e),
+            // Checking Remember starts an async profile restore;
+            // a synchronous saveNow() right after is refused while
+            // that restore runs, which read as a save failure
+            // (Jason, 2026-12-21). saveNowAsync waits it out.
+            t && !t.checked && (t.checked = !0, t.dispatchEvent(new Event("change")));
+            const done = ok => ok ? (e && sxClearProfileDirty(e),
             sxCloseModalDialog(Gi), sxShowStatusToast("Changes saved to profile memory.")) : sxShowStatusToast("Could not save these changes to profile memory.", {
                 tone: "error",
                 persistent: !0
             });
+            if (n && "function" == typeof n.saveNowAsync) n.saveNowAsync().then(done, () => done(!1));
+            else done(Boolean(n && "function" == typeof n.saveNow && n.saveNow()));
         }), e.byId("exportUnsavedNow") && e.byId("exportUnsavedNow").addEventListener("click", () => {
             const e = sxDirtyProfileId();
             e && (sxCloseModalDialog(Gi), sxOpenProfileExport(e));
