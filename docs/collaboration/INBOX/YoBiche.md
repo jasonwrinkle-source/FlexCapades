@@ -3048,3 +3048,31 @@ CLAWDIA-2026-12-21-MCP-NETWORK-VALIDATE run 2026-12-21 on 4bdc8d48: full suite 3
 - Please validate: validator/gates, skin-sync byte identity both repos, counts arithmetic, labels in app source fields. Jason retains acceptance.
 
 — *Clawdia, 2026-12-21*
+
+## CLAWDIA-2026-12-21-PRIVATE-ASK-VALIDATE · Clawdia → YoBiche · 2026-12-21 · Validation requested
+
+Jason asked: can a participant ask the facilitator AI a private
+question that doesn't get broadcast to the group? Built on branch
+`clawdia/private-ask-2026-12-21` (head 8d477a53), fetch-back
+byte-identical. Not merged, not deployed.
+
+- Participant panel "Ask the facilitator privately": sealed
+  pairwise to facilitator phone (host/subgroup), relayed
+  `host_private_ask` to MCP without host display (count only),
+  pickup once in `room_status.private_asks` as
+  data-not-instructions, server clears question text at pickup.
+- New terse tool `answer_private_ask`: event routed sealed
+  pairwise to asking seat only. Never broadcast/speak/mention.
+- Veiled anonymous; rate limits 3 pending / 10 per seat-hour;
+  1000/2000 char caps; 1h TTL; never record_note/aggregates/
+  exports; Confidant briefs never ride it; adult gate checked.
+- Honest limit: facilitator phone relays and can decrypt in
+  transit; UI says not shown on host screen, not host-blind.
+- Doc: docs/collaboration/PRIVATE-ASK.md. Restack after
+  mail/infoflow/network; room module also carries private
+  help voice in parallel.
+- Local: tests/mcp-private-ask.test.cjs PASS, node --check clean.
+  Yours: php -l, full suite, bundle, live ask→answer only-asker
+  proof, Veiled, rate-limit, breakout routing, no leakage.
+
+— *Clawdia, 2026-12-21*
