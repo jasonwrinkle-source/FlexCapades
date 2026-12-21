@@ -46,16 +46,17 @@ assert.strictEqual(veiledSeat.name, "a participant");
 const client = new room.Session("client");
 client.me = split.groups[1].memberIds[1];
 client.hostId = host.me; client.admitted = true;
+client.voice = room.normalizeVoiceDescriptor({ enabled: true, sessionId: "s1" });
 client.applyBreakoutState(split);
 assert.strictEqual(room.voiceScopeFor(client), "group-2");
-client.apply({ kind: "voice", from: "guest-9" },
-  { capability: "x".repeat(30), scope: "group-2" });
+client.apply({ kind: "voice", to: client.me, from: "guest-9" },
+  { sessionId: "s1", expiresAt: Math.floor(Date.now()/1000)+120, capability: "x".repeat(30), scope: "group-2" });
 assert.strictEqual(client.voiceCapability, null, "non-host capability rejected");
-client.apply({ kind: "voice", from: host.me },
-  { capability: "y".repeat(30), scope: "group-3" });
+client.apply({ kind: "voice", to: client.me, from: host.me },
+  { sessionId: "s1", expiresAt: Math.floor(Date.now()/1000)+120, capability: "y".repeat(30), scope: "group-3" });
 assert.strictEqual(client.voiceCapability, null, "wrong-scope capability rejected");
-client.apply({ kind: "voice", from: host.me },
-  { capability: "z".repeat(30), scope: "group-2" });
+client.apply({ kind: "voice", to: client.me, from: host.me },
+  { sessionId: "s1", expiresAt: Math.floor(Date.now()/1000)+120, capability: "z".repeat(30), scope: "group-2" });
 assert.ok(client.voiceCapability, "own subgroup capability accepted");
 // Reconvene clears subgroup capability; scope returns to whole.
 client.applyBreakoutState(Object.assign({}, split,
