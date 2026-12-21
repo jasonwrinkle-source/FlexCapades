@@ -113,7 +113,7 @@ $db->exec('CREATE TABLE IF NOT EXISTS voice_setup_attempts (
    claims it. Agent capability is issued server-side, encrypted
    at rest, delivered only to the authenticated worker — never
    to the host phone. Seat consent records ride the assignment;
-   absent/false consent means that seat is never transcribed. */
+   group-voice facilitator hearing is inherent; Veiled anonymous. */
 $db->exec('CREATE TABLE IF NOT EXISTS voice_assignments (
     assignment_id TEXT PRIMARY KEY, session_id TEXT NOT NULL,
     room TEXT NOT NULL, scope TEXT NOT NULL, skin TEXT NOT NULL,
@@ -477,10 +477,11 @@ if ($action === 'issue') {
         $name = $kind === 'agent' ? 'Facilitator'
             : substr(trim((string)($seat['name'] ?? 'a participant')), 0, 60);
         if ($name === '') $name = 'a participant';
-        // Mic-transcription consent is explicit per seat and
-        // defaults off; joining voice alone never implies it.
+        // Facilitator hearing is inherent to group voice
+        // (Jason, 2026-12-21): no per-seat toggle. Veiled
+        // seats are heard anonymously (name already veiled
+        // host-side). Vanilla-law gate remains.
         $consent = $kind === 'person'
-            && (($seat['veiled'] ?? false) !== true)
             && isVanillaSkin($gateSkin)
             && (($seat['consent'] ?? false) === true
                 || ($seat['consentGranted'] ?? false) === true) ? 1 : 0;
@@ -586,17 +587,16 @@ function workerAuthorized($dataDir, $input) {
         && hash_equals($hash, vHash($key));
 }
 function cleanSeatConsent($seats) {
-    // Explicit per-seat consent only; anything not exactly true
-    // is off. Names ride only as given (host already veils).
+    // Group-voice facilitator hearing is inherent; the host
+    // record carries it per seat. Names ride only as given
+    // (host already veils Veiled seats to anonymous).
     $out = [];
     foreach ((array)$seats as $seat) {
         if (!is_array($seat) || !vId($seat['id'] ?? '')) continue;
         $veiled = (($seat['veiled'] ?? false) === true);
         $out['seat-' . $seat['id']] = [
-            // Explicit-true only, and Veiled is never transcribed:
-            // veiled forces consent off whatever the record claims.
-            'consentGranted' => !$veiled
-                && (($seat['consentGranted'] ?? false) === true),
+            'consentGranted' =>
+                (($seat['consentGranted'] ?? false) === true),
             'name' => substr(trim((string)($seat['name'] ?? '')), 0, 60),
             'veiled' => $veiled];
     }
@@ -686,7 +686,7 @@ function privateGateSkinOrFail($db, $sessionId, $seat, $sessionSkin) {
             ['code' => 'private_gate_unknown']);
     }
     if (intval($rec['veiled']) === 1) {
-        vfail(403, 'Veiled seats are never transcribed.',
+        vfail(403, 'Private voice needs an unveiled seat.',
             ['code' => 'private_veiled_refused']);
     }
     vanillaSkinOrFail($skin);

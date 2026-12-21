@@ -7585,7 +7585,6 @@
             }
             else if (t.matches("[data-room-voice-toggle]")) toggleVoice();
             else if (t.matches("[data-room-voice-mute]")) toggleVoiceMute();
-            else if (t.matches("[data-room-voice-consent]")) toggleVoiceConsent();
             else if (t.matches("[data-room-voice-help]")) togglePrivateHelp();
             else if (t.matches("[data-room-voice-mix-mode]"))
                 setPrivateMixMode(t.getAttribute("data-room-voice-mix-mode"));
@@ -11140,8 +11139,8 @@
             (voiceOn
                 ? " and publish your microphone into the voice channel; " +
                   "release mutes and clears the identification. " +
-                  "Speaking in the channel is not AI transcription " +
-                  "consent \u2014 that stays the separate Let AI hear me grant."
+                  "The facilitator hears group voice so it does not " +
+                  "talk over you; Veiled seats are heard anonymously."
                 : "; voice is not enabled in this room, so holding " +
                   "dictates a comment to the facilitator and release " +
                   "sends it and clears the identification.") +
@@ -13066,9 +13065,15 @@
         return !!share.veiled;
     }
     function voiceConsentRecord(s, id) {
-        // Host-side record only; explicit true, Veiled forced off.
-        return !!(s && s.voiceConsent && s.voiceConsent[id] === true &&
-            !voiceConsentSeatVeiled(s, id) && voiceConsentVanillaOk(s));
+        // Jason, 2026-12-21: facilitator hearing is inherent to
+        // group voice, not a per-seat option — speaking to the
+        // group means the facilitator hears, or it talks over
+        // people. No toggle. Veiled seats are heard anonymously
+        // (plan name is "a participant"). A private word goes
+        // through side conversation, not whole-room voice.
+        // Vanilla-law gate remains for adult maps.
+        return !!(s && s.members && s.members[id] &&
+            voiceConsentVanillaOk(s));
     }
     function voiceConsentSeats(s, batch) {
         return batch.seats.filter(x => x.kind === "person")
@@ -13099,16 +13104,15 @@
     function recordVoiceConsent(s, id, granted) {
         if (!s || s.role !== "host") return false;
         s.voiceConsent = s.voiceConsent || {};
-        // A seat's own word only; host can never grant for them.
-        s.voiceConsent[id] = granted === true &&
-            !voiceConsentSeatVeiled(s, id) && voiceConsentVanillaOk(s);
+        // Legacy consent messages no longer change anything:
+        // group-voice facilitator hearing is inherent.
+        s.voiceConsent[id] = voiceConsentRecord(s, id);
         relayVoiceConsent(s);
         if (ui.session === s) renderLive(true);
         return s.voiceConsent[id];
     }
-    // Veiling after granting consent revokes it live: the host
-    // clears the seat record and re-relays assignment_update so
-    // the worker drops consentGranted promptly, not at next relay.
+    // Veil transitions re-relay assignment_update promptly so
+    // the worker's attribution switches to/from anonymous.
     function voiceConsentVeilRevoke(s, id) {
         // Any Veil transition relays host-authenticated gate
         // state to the server, consent or not: private voice
@@ -13116,50 +13120,13 @@
         // outlive the transition in either direction.
         if (!s || s.role !== "host") return false;
         s.voiceConsent = s.voiceConsent || {};
-        if (voiceConsentSeatVeiled(s, id)) s.voiceConsent[id] = false;
         relayVoiceConsent(s);
         if (ui.session === s) renderLive(true);
         return true;
     }
-    // Own seat veiling: drop own grant and tell the host at once.
-    function voiceConsentOwnVeilRevoke(s) {
-        if (!s || s.voiceConsentOwn !== true) return false;
-        s.voiceConsentOwn = false;
-        if (s.role === "host") recordVoiceConsent(s, s.me, false);
-        else if (s.voice && s.voice.enabled) {
-            postVoice(s, s.hostId, { action: "consent",
-                sessionId: s.voice.sessionId, scope: voiceScopeFor(s),
-                consentGranted: false }).catch(function (e) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("10h-sentinel-room.js:veil-revoke", e); });
-        }
-        return true;
-    }
-    async function toggleVoiceConsent() {
-        var s = ui.session;
-        if (!s || !s.voice || !s.voice.enabled) return;
-        if (!voiceConsentVanillaOk(s)) {
-            status("Facilitator voice transcription is not available for this map.", true);
-            return;
-        }
-        var granted = !(s.voiceConsentOwn === true);
-        if (granted && (s.veil || voiceConsentSeatVeiled(s, s.me))) {
-            status("Veiled/private seats are never transcribed. Unveil first if you want to grant consent.", true);
-            return;
-        }
-        s.voiceConsentOwn = granted;
-        renderLive(true);
-        try {
-            if (s.role === "host") recordVoiceConsent(s, s.me, granted);
-            else await postVoice(s, s.hostId, { action: "consent",
-                sessionId: s.voice.sessionId, scope: voiceScopeFor(s),
-                consentGranted: granted });
-            status(granted
-                ? "Consent on: the facilitator AI may hear and transcribe your mic to respond. Stop anytime here."
-                : "Consent off: the facilitator AI will not transcribe your mic.");
-        } catch (_) {
-            s.voiceConsentOwn = !granted; renderLive(true);
-            status("Consent change could not reach the host; nothing changed.", true);
-        }
-    }
+    // Own seat veiling changes attribution only; facilitator
+    // hearing in group voice is inherent either way.
+    function voiceConsentOwnVeilRevoke(s) { return false; }
     async function distributeVoiceCapabilities(targetId) {
         var s = ui.session, host = ui.voiceHost;
         if (!s || s.role !== "host" || !host || !normalizeVoiceDescriptor(s.voice) ||
@@ -13200,8 +13167,8 @@
             /* Assignment feed: enqueue facilitator assignment(s)
                server-side. Agent capability is issued by the
                server and claimed only by the authenticated
-               worker; seat consent defaults off (explicit record
-               only, joining voice never implies transcription). */
+               worker; facilitator hearing inherent to group voice;
+               Veiled seats anonymous. */
             await Promise.all(plan.map(function (batch) {
                 return voicePost(s, { action: "assign_facilitator",
                     session_id: host.sessionId, host_secret: host.secret,
@@ -13341,9 +13308,9 @@
        clears speaker identification. Dictation into a comment
        is only the fallback when voice is not enabled or the
        channel/mic fails. Publishing to the room is not AI
-       transcription consent: "Let AI hear me" stays a separate
-       per-seat grant, default off, Veiled forced off, and the
-       host cannot override it. Private help active = no room
+       transcription consent: facilitator hearing is inherent
+       to group voice (Jason, 2026-12-21), Veiled anonymous.
+       Private help active = no room
        mic, so private speech cannot leak into the channel. */
     function voiceChannelScope(s) {
         return s && normalizeVoiceDescriptor(s.voice)
@@ -13514,7 +13481,7 @@
             return;
         }
         if (s.veil || voiceConsentSeatVeiled(s, s.me)) {
-            status("Veiled/private seats are never transcribed. " +
+            status("Private voice needs an unveiled seat. " +
                 "Use text help, or unveil first.", true);
             return;
         }
@@ -14300,37 +14267,14 @@
         html += voiceHtml(s, controls ? "controls" : "main");
         return html + "</p>" + (controls ? canonicalFilterHtml(s) : "");
     }
-    function voiceConsentHtml(s) {
-        if (!voiceConsentVanillaOk(s)) return "";
-        var on = s.voiceConsentOwn === true && !s.veil;
-        return ' <span data-room-voice-consent-wrap>' +
-            '<button type="button" class="action-btn' + (on ? " primary" : "") +
-            '" data-room-voice-consent aria-pressed="' + on + '">' +
-            (on ? "Stop AI transcription" : "Let AI hear me") + "</button>" +
-            '<details><summary>What this means</summary>' +
-            "Off by default. Joining voice or unmuting does not turn this on. " +
-            "If you turn it on, the facilitator AI hears and transcribes your " +
-            "microphone so it can respond in this room; the transcript is used " +
-            "by the facilitator for this session and is not shown to other " +
-            "participants as your words. Veiled/private seats are never " +
-            "transcribed. Stop anytime with the same button; stopping takes " +
-            "effect live.</details></span>";
-    }
     function voiceConsentHostHtml(s) {
         if (s.role !== "host" || !voiceConsentVanillaOk(s)) return "";
-        var rows = [];
-        voicePlanFor(s).forEach(function (batch) {
-            voiceConsentSeats(s, batch).forEach(function (seat) {
-                rows.push(esc(seat.name) + ": " +
-                    (seat.veiled ? "Veiled — never transcribed"
-                        : seat.consentGranted ? "AI transcription on"
-                        : "AI transcription off"));
-            });
-        });
-        if (!rows.length) return "";
-        return ' <span data-room-voice-consent-host>Seat consent ' +
-            "(each seat decides; host cannot override): " +
-            rows.join(" · ") + "</span>";
+        return ' <span data-room-voice-consent-host ' +
+            'data-ui-tooltip="Speaking in group voice means the ' +
+            'facilitator hears it, so it does not talk over people. ' +
+            'Veiled seats are heard anonymously. A private word ' +
+            'belongs in a side conversation, not group voice.">' +
+            "Facilitator hears group voice; Veiled anonymous</span>";
     }
     function voiceHtml(s, surface) {
         var controls = surface === "controls";
@@ -14373,11 +14317,16 @@
         var label = scope === "whole" ? "whole-room voice" : "subgroup voice";
         return ' <span data-room-voice><button type="button" class="action-btn' +
             (joined ? " primary" : "") + '" data-room-voice-toggle ' +
-            'title="Join or leave ' + label + ' on this phone. The facilitator voice is piped into this room only.">' +
-            (joined ? "Leave voice" : "Join " + label) + '</button>' +
+            'data-ui-tooltip="Join or leave ' + label + ' on this phone. ' +
+            'Speaking to the group means the facilitator hears you ' +
+            'too, so it does not talk over you — there is no ' +
+            'separate AI-hearing switch. Veiled seats are heard ' +
+            'anonymously. For a private word, use a side ' +
+            'conversation instead of group voice.">' +
+            (joined ? "Leave voice" : "Join " + label +
+                " (facilitator hears)") + '</button>' +
             (joined ? '<button type="button" class="action-btn" data-room-voice-mute>' +
                 (ui.voiceRoom.muted ? "Unmute" : "Mute") + '</button>' : "") +
-            voiceConsentHtml(s) +
             (voiceConsentVanillaOk(s) && s.admitted &&
                 !voiceConsentSeatVeiled(s, s.me)
                 ? ' <button type="button" class="action-btn' +

@@ -148,7 +148,12 @@
             "summary only — most restrictive until everyone " +
             "confirms a change. Anyone may tighten, pause, or " +
             "stop at any time, no reason owed. Veiled material " +
-            "is never recorded, quoted, or carried out.</p>" +
+            "is never recorded, quoted, or carried out. Group " +
+            "voice is heard live by the facilitator so it does " +
+            "not talk over anyone — that is hearing, not " +
+            "recording; Veiled seats are heard anonymously, " +
+            "and a private word belongs in a side " +
+            "conversation.</p>" +
             (st.charterConfirmed
                 ? '<p class="safety-hint">You confirmed this ' +
                   "charter.</p>"

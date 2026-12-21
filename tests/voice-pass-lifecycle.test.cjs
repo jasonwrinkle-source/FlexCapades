@@ -65,7 +65,7 @@ async function fixture({admitted=true}={}) {
     const s=api._ui.session=new api.Session(role);
     s.code="K7QX";
     s.voice=api.normalizeVoiceDescriptor({enabled:true,sessionId:"s1"});
-    s.info={distribution:"everyone",sharing:{maxAudience:"group"},voice:s.voice};
+    s.info={distribution:"everyone",sharing:{maxAudience:"group"},voice:s.voice,skin:"questcapades"};
     return api;
   }
   const H=f.H=device("host"), P=f.P=device("client");
@@ -126,12 +126,12 @@ for(const mode of ["missing","expired","wrong scope"])test(mode+" pass is replac
   await P.toggleVoice();
   assert.equal(connected.length,1);
   // Facilitator assignment enqueued exactly once per scope,
-  // between issue and join, consent default-off for every seat.
+  // between issue and join, facilitator hearing inherent for every seat.
   assert.deepEqual(calls.map(c=>c.action),["issue","assign_facilitator","join_token"]);
   assert.equal(calls.filter(c=>c.action==="assign_facilitator").length,1);
   assert.equal(calls[1].scope,"whole");
   assert(calls[1].seats.length>0);
-  assert(calls[1].seats.every(seat=>seat.consentGranted===false));
+  assert(calls[1].seats.every(seat=>seat.consentGranted===true));
   assert.deepEqual(calls[0].seats.map(x=>x.id),[p.me]);
   assert(calls[2].capability.startsWith("pass-"+p.me));
   assert.equal(p.voiceCapability.capability,"next".repeat(12));
@@ -153,7 +153,7 @@ test("unadmitted, wrong-scope, wrong-session and duplicate requests",async()=>{
   await tick();
   // Duplicate request: one issue + exactly one facilitator enqueue.
   assert.deepEqual(calls.map(c=>c.action),["issue","assign_facilitator"]);
-  assert(calls[1].seats.every(seat=>seat.consentGranted===false));
+  assert(calls[1].seats.every(seat=>seat.consentGranted===true));
 });
 
 test("split excludes unassigned console and reconvene clears scoped passes",async()=>{
@@ -189,19 +189,17 @@ test("unanswered requests stop without connecting or enabling the microphone",{t
   assert(f.statuses.some(s=>s.error));
 });
 
-test("veiling after granting consent re-relays revoke live",async()=>{
+test("veiling re-relays anonymous attribution, hearing inherent",async()=>{
   const {host:h,phone:p,calls}=await fixture();
-  // Seat granted while unveiled; host holds the record.
   h.member(p.me).veil=false;
-  h.voiceConsent={[p.me]:true};
   h.apply({kind:"share",from:p.me,to:h.me},
     {share:{audience:"private",scope:"agenda",veiled:true,seq:1,detailFields:[]}});
   await until(()=>calls.some(c=>c.action==="assignment_update"));
-  assert.equal(h.voiceConsent[p.me],false);
   const update=calls.find(c=>c.action==="assignment_update");
   const seat=update.seats.find(x=>x.id===p.me);
   assert.equal(seat.veiled,true);
-  assert.equal(seat.consentGranted,false);
+  assert.equal(seat.name,"a participant");
+  assert.equal(seat.consentGranted,true);
 });
 
 test("hold-to-talk is the voice floor: press joins+unmutes, release re-mutes",async()=>{
@@ -212,10 +210,9 @@ test("hold-to-talk is the voice floor: press joins+unmutes, release re-mutes",as
   assert.equal(hold.voiceLive,true);
   assert.equal(P._ui.voiceRoom.muted,false);
   assert.deepEqual(microphones,[true]);
-  // Publishing to the room never grants AI transcription consent.
+  // Facilitator hearing is inherent to group voice, no toggle.
   assert(calls.filter(c=>c.action==="assign_facilitator")
-    .every(c=>c.seats.every(seat=>seat.consentGranted===false)));
-  assert(!p.voiceConsentOwn);
+    .every(c=>c.seats.every(seat=>seat.consentGranted===true)));
   P._ui._talkHold=null;
   await P.releaseTalkVoice(hold);
   assert.deepEqual(microphones,[true,false]);
