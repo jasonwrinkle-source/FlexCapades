@@ -10634,6 +10634,21 @@
                     else await postVoice(s, c.seat, pass);
                 }));
             }));
+            /* Assignment feed: enqueue facilitator assignment(s)
+               server-side. Agent capability is issued by the
+               server and claimed only by the authenticated
+               worker; seat consent defaults off (explicit record
+               only, joining voice never implies transcription). */
+            await Promise.all(plan.map(function (batch) {
+                return voicePost(s, { action: "assign_facilitator",
+                    session_id: host.sessionId, host_secret: host.secret,
+                    scope: batch.scope, skin: syncSkinOf(s),
+                    seats: batch.seats.filter(x => x.kind === "person")
+                        .map(x => ({ id: x.id, name: x.name,
+                            consentGranted: !!(s.voiceConsent &&
+                                s.voiceConsent[x.id] === true) })) })
+                    .catch(function () { return null; });
+            }));
             return true;
         } catch (_) {
             if (s === ui.session) status("Voice pass delivery incomplete. Check the host connection and retry Join on the affected device.", true);
