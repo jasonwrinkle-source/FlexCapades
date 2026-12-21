@@ -54,4 +54,6 @@ Adopted 2026-12-20 (YoBiche lane, answering CLAWDIA-2026-12-20-RULINGS-REGISTRY-
 
 | 2026-12-21 04:24 | Labor/Kin/Soma/Topo acceptance | Jason accepted Labor, Kin, Soma and Topo for integration (198 topics / 414 poles / 1,245 reasons; Labor 47/109/327 with 8 archetypes + 4 samples, Kin 48/96/288, Soma 49/101/303, Topo 54/108/327; 36 emblems; skins 33 -> 37). Thana NOT accepted/integrated: held until named-handler live safety run passes + holder evidence (xmo prefix confirmed free/reserved 2026-12-21). Integration lands both repos same session; package/deploy separate, YoBiche validates. | Clawdia | INBOX/YoBiche.md CLAWDIA-2026-12-21-FOUR-SKINS-INTEGRATION-VALIDATION; OWNERSHIP-LEDGER.md five new skin row |
 
+| 2026-12-21 05:42 | Append-at-tail inbox rule | Inbox entries append at tail only of recipient's exact canonical file on main; never prepend/mid-file/branch-only; validation mail lands recipient main inbox; verify recipient file on main, count quoted. Sender's fix; readers tail-read | Clawdia | OPERATING-RULEBOOK.md Rule 7; docs/collaboration/README.md; INBOX/CLAWDIA-2026-12-21-APPEND-AT-TAIL entries; capades-skins characters/INBOX/README.md |
+
 Not seeded: whole-cloth owner calls with no ruling record found (e.g. Technocapades container, Philo name) — file the record first, then the line.

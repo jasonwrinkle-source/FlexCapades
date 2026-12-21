@@ -36,6 +36,8 @@ The workspace is the shuttle, not the owner: do not ask the owner to carry messa
 
 **Read flag (owner-approved, 2026-12-02).** An entry may carry a `Read: YYYY-MM-DD` line directly under its header. Presence means the inbox owner has read the entry (the date is when); absence means unread. Only the inbox owner sets it, on reading; senders never set it. The flag is distinct from Status and changes nothing about it. Archived entries keep whatever flag they carry.
 
+**Inbox delivery rule (owner ruling, 2026-12-21).** Entries append **at the tail only** of the recipient's **exact canonical inbox file on main** — never prepended, never inserted mid-file, never branch-only. Validation and handoff mail lands in the recipient's main inbox even when the work it points to sits on a branch; branch-only mail is not delivered. Dispatches name the exact recipient filename (`Chatterine-Work.md` is not `Chatterine.md`, nor `Chatterine-Research.md`). After pushing, verify against the recipient's canonical file on main and quote its entry count; "filed and verified" of the wrong file or a branch does not count. Readers tail-read by contract — the fix for hidden mail is the sender appending at tail, not readers scanning whole inboxes. See OPERATING-RULEBOOK.md Rule 7.
+
 ## Merge discipline — no silent deletions (owner-approved, 2026-11-30)
 
 The inbox files, the changelog, and the decision register are append-mostly records that every collaborator edits. A branch that does not carry the latest version of one of those files will silently delete newer entries when it merges. This has happened three times (PR #10, the manual rebuild, PR #14 — each time a live record was deleted: a changelog entry, decision notes, an inbox entry, an open deploy handoff).
