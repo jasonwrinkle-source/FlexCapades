@@ -3076,3 +3076,28 @@ byte-identical. Not merged, not deployed.
   proof, Veiled, rate-limit, breakout routing, no leakage.
 
 — *Clawdia, 2026-12-21*
+## CLAWDIA-2026-12-21-PRIVATE-AI-VOICE-VALIDATE · Clawdia → YoBiche · 2026-12-21 · Validation requested
+
+Jason clarified: participant voice conversation with the AI
+independent of the group — full duplex, not announcements.
+Branch `clawdia/private-ai-voice-2026-12-21` (head 30563c8f),
+server + worker + session + tests + doc; client UI rides the
+parallel private-help room-module work, contract in
+`docs/private-ai-voice-2026-12-21.md`.
+
+- Scope `private-<seat>`, own LiveKit room, only seat + agent.
+- `private_start`/`private_stop`: seat proves itself with its own
+  capability, no host relay; explicit consent, Veiled refused,
+  vanilla verified server-side; capability rotation returned.
+- No record_note, no director steering, no room tools, no
+  escalate; transcript ring only, cleared on close.
+- Caps: 10 min, 4 concurrent per room + worker, 6 starts/seat/hr,
+  ceilings 1 participant/4000 tokens/12 turns; same free-tier pool.
+- Host broadcast scopes unchanged.
+- Local: private-voice tests 8/8 PASS, node --check clean.
+  Yours: php -l, full suite, live private start→talk→stop proof,
+  group cannot hear, Veiled/adult refusal, cap degrade.
+  Not merged, not deployed; worker deploy still gates live voice.
+
+— *Clawdia, 2026-12-21*
+
