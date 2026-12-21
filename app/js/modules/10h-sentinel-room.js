@@ -13200,6 +13200,22 @@
             enableVoice(ui.root);
             return;
         }
+        /* Descriptor survived restore but the in-memory host
+           secret did not: re-register once from the remembered
+           key so leave/refresh/re-enable is seamless. Guarded
+           per session so a failure cannot loop; the manual
+           Re-enable / regenerate controls stay visible. */
+        var lostV = normalizeVoiceDescriptor(s.voice);
+        if (voiceHostSessionLost(s, lostV) &&
+            ui._voiceOptOutRoom !== s.code &&
+            rememberedVoiceHostKey()) {
+            var reKey = s.code + ":" + lostV.sessionId;
+            if (ui._voiceReRegisterKey !== reKey) {
+                ui._voiceReRegisterKey = reKey;
+                enableVoice(ui.root);
+                return;
+            }
+        }
         var scope = voiceChannelScope(s);
         if (!scope || (s.role !== "host" && !s.admitted)) return;
         var key = s.code + ":" + s.voice.sessionId + ":" + scope;
@@ -14501,34 +14517,50 @@
                 : "Facilitator not hearing group voice yet — start facilitator voice above") +
             "</span>";
     }
+    function voiceSetupHtml(reEnable) {
+        var remembered = rememberedVoiceHostKey();
+        var remember = voiceRememberEnabled();
+        return ' <span data-room-voice-setup>' +
+            (reEnable ? '<span data-room-voice-key-lost data-ui-tooltip="Voice is on for this room, but this host device no longer holds the host voice session. Re-enable with your host voice key, or regenerate one from your LiveKit details.">Host voice session lost on this device.</span>' : "") +
+            '<input type="text" data-room-voice-key ' +
+            'name="capades-voice-host-key" autocomplete="off" value="' + esc(remembered) + '" ' +
+            'style="-webkit-text-security:disc" placeholder="Host voice key" ' +
+            'aria-label="Host voice key" title="Church/host voice account key. Guests never see it; they just scan and join.">' +
+            '<button type="button" class="action-btn" data-room-voice-enable ' +
+            'title="Turn on remote voice under the host account">' + (reEnable ? "Re-enable voice" : "Enable voice") + '</button>' +
+            '<label title="Stores only the Capades host voice key on this device. Your LiveKit API secret is never stored here.">' +
+            '<input type="checkbox" data-room-voice-remember' + (remember ? " checked" : "") +
+            '> Remember host voice key on this device</label>' +
+            (remembered ? '<button type="button" class="action-btn" data-room-voice-key-forget ' +
+                'title="Remove the remembered host voice key from this device">Forget host voice key</button>' : "") +
+            '<details data-room-voice-lk-setup><summary title="No server access needed: paste your own LiveKit project details once">' + (reEnable ? "Regenerate host key with your LiveKit" : "Set up voice with your LiveKit") + '</summary>' +
+            '<input type="text" data-room-voice-lk-url autocomplete="off" placeholder="wss://your-project.livekit.cloud" aria-label="LiveKit WebSocket URL">' +
+            '<input type="text" data-room-voice-lk-key autocomplete="off" placeholder="LiveKit API key" aria-label="LiveKit API key">' +
+            '<input type="password" data-room-voice-lk-secret autocomplete="new-password" placeholder="LiveKit API secret" aria-label="LiveKit API secret">' +
+            '<button type="button" class="action-btn" data-room-voice-setup-submit ' +
+            'title="Saves your LiveKit details encrypted on the server and gives you a host voice key, shown once">Save LiveKit &amp; get host key</button>' +
+            '<span data-room-voice-key-once hidden><input type="text" readonly data-room-voice-key-out aria-label="Your host voice key, shown once">' +
+            '<button type="button" class="action-btn" data-room-voice-key-copy>Copy host key</button></span>' +
+            '</details></span>';
+    }
+    function voiceHostSessionLost(s, v) {
+        /* The host secret lives only in memory (set at Enable).
+           Refresh / room restore / leave-and-return brings back
+           the voice descriptor from room info but not the
+           secret, so the host cannot issue passes — and the
+           setup/regenerate controls must come back with it
+           (Jason, 2026-12-21). */
+        return !!(s && s.role === "host" && v &&
+            !(typeof ui !== "undefined" && ui.voiceHost &&
+              ui.voiceHost.sessionId === v.sessionId && ui.voiceHost.secret));
+    }
     function voiceHtml(s, surface) {
         var controls = surface === "controls";
         var v = normalizeVoiceDescriptor(s && s.voice);
         var scope = voiceScopeFor(s);
         if (s && s.role === "host" && !v) {
             if (!controls) return "";
-            var remembered = rememberedVoiceHostKey();
-            var remember = voiceRememberEnabled();
-            return ' <span data-room-voice-setup><input type="text" data-room-voice-key ' +
-                'name="capades-voice-host-key" autocomplete="off" value="' + esc(remembered) + '" ' +
-                'style="-webkit-text-security:disc" placeholder="Host voice key" ' +
-                'aria-label="Host voice key" title="Church/host voice account key. Guests never see it; they just scan and join.">' +
-                '<button type="button" class="action-btn" data-room-voice-enable ' +
-                'title="Turn on remote voice under the host account">Enable voice</button>' +
-                '<label title="Stores only the Capades host voice key on this device. Your LiveKit API secret is never stored here.">' +
-                '<input type="checkbox" data-room-voice-remember' + (remember ? " checked" : "") +
-                '> Remember host voice key on this device</label>' +
-                (remembered ? '<button type="button" class="action-btn" data-room-voice-key-forget ' +
-                    'title="Remove the remembered host voice key from this device">Forget host voice key</button>' : "") +
-                '<details data-room-voice-lk-setup><summary title="No server access needed: paste your own LiveKit project details once">Set up voice with your LiveKit</summary>' +
-                '<input type="text" data-room-voice-lk-url autocomplete="off" placeholder="wss://your-project.livekit.cloud" aria-label="LiveKit WebSocket URL">' +
-                '<input type="text" data-room-voice-lk-key autocomplete="off" placeholder="LiveKit API key" aria-label="LiveKit API key">' +
-                '<input type="password" data-room-voice-lk-secret autocomplete="new-password" placeholder="LiveKit API secret" aria-label="LiveKit API secret">' +
-                '<button type="button" class="action-btn" data-room-voice-setup-submit ' +
-                'title="Saves your LiveKit details encrypted on the server and gives you a host voice key, shown once">Save LiveKit &amp; get host key</button>' +
-                '<span data-room-voice-key-once hidden><input type="text" readonly data-room-voice-key-out aria-label="Your host voice key, shown once">' +
-                '<button type="button" class="action-btn" data-room-voice-key-copy>Copy host key</button></span>' +
-                '</details></span>';
+            return voiceSetupHtml(false);
         }
         if (!v || !scope) return "";
         if (controls) {
@@ -14536,7 +14568,8 @@
                 ? ' <span data-room-voice-controls>' + facilitatorBridgeHtml(s) +
                     voiceConsentHostHtml(s) +
                     (s.role === "host"
-                        ? ' <button type="button" class="action-btn" data-room-voice-disable data-ui-tooltip="Voice is on by default; this opts this room out.">Turn voice off</button>'
+                        ? ' <button type="button" class="action-btn" data-room-voice-disable data-ui-tooltip="Voice is on by default; this opts this room out.">Turn voice off</button>' +
+                          (voiceHostSessionLost(s, v) ? voiceSetupHtml(true) : "")
                         : "") + '</span>'
                 : "";
         }
@@ -16661,7 +16694,8 @@
         voiceScopeFor: voiceScopeFor, voicePlanFor: voicePlanFor,
         voiceRoomName: voiceRoomName,
         normalizeVoiceDescriptor: normalizeVoiceDescriptor,
-        voiceHtml: voiceHtml, facilitatorBridgeHtml: facilitatorBridgeHtml,
+        voiceHtml: voiceHtml, voiceSetupHtml: voiceSetupHtml,
+        voiceHostSessionLost: voiceHostSessionLost, facilitatorBridgeHtml: facilitatorBridgeHtml,
         queueFacilitatorSpeech: queueFacilitatorSpeech, speechChunks: speechChunks,
         normalizeTabletop: normalizeTabletop, acceptTabletop: acceptTabletop,
         dispatchTabletopAsHost: dispatchTabletopAsHost,
