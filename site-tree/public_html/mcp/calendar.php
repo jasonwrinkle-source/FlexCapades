@@ -1,5 +1,6 @@
 <?php
-/* Cross-lane calendar coordination (2026-12-21, Jason). Not a personal
+/* Calendar specialization of propose-collect.php (shared tally/
+   answer core). Cross-lane calendar coordination (2026-12-21, Jason). Not a personal
    calendar: communication BETWEEN calendars/lanes. Decree-first, not
    poll-first: host/co-host decrees candidate dates, agents answer
    availability from personal calendars automatically; host/co-host
@@ -75,19 +76,23 @@ function cap_cal_availability(array $auth, array $args): array {
     return ['availability' => $out];
 }
 function cap_cal_tally(array $d): array {
-    $weights = ['host' => 3, 'cohost' => 2, 'participant' => 1];
-    $tally = [];
-    foreach ($d['candidates'] as $i => $c) {
-        $score = 0; $yes = 0; $no = 0;
-        foreach ($d['responses'] as $r) {
-            $a = $r['answers'][$i] ?? null;
-            if ($a === 'yes') { $score += $weights[$r['role']] ?? 1; $yes++; }
-            elseif ($a === 'maybe') { $score += ($weights[$r['role']] ?? 1) / 2; }
-            elseif ($a === 'no') { $no++; }
-        }
-        $tally[] = $c + ['weighted_score' => $score, 'yes' => $yes, 'no' => $no];
+    // Calendar is propose-and-collect specialized for meeting times:
+    // same weighted tally core (host x3, cohost x2, maybe half).
+    return array_map(fn($t) => array_diff_key($t, ['maybe' => 0]),
+        cap_pc_tally($d['candidates'], $d['responses']));
+}
+function cap_cal_coverage(array $d): array {
+    $out = [];
+    foreach ($d['responses'] as $r) {
+        if ($r['role'] !== 'cohost') continue;
+        $out[] = ['label' => $r['label'],
+            'absent_ok' => !empty($r['absent_ok']),
+            'substitute' => $r['substitute'] ?? '',
+            'merge_plan' => $r['merge_plan'] ?? '',
+            'precludes' => empty($r['absent_ok'])
+                && empty($r['substitute']) && empty($r['merge_plan'])];
     }
-    return $tally;
+    return $out;
 }
 function cap_cal_decree(array $auth, array $args): array {
     $id = cap_cal_identity($auth, $args);
@@ -101,6 +106,7 @@ function cap_cal_decree(array $auth, array $args): array {
                 'by' => $d['by_label'], 'role' => $d['role'],
                 'invitees' => $d['invitees'],
                 'candidates' => cap_cal_tally($d),
+                'coverage' => cap_cal_coverage($d),
                 'responses' => count($d['responses'])];
         }
         return ['decrees' => $out];
@@ -153,17 +159,10 @@ function cap_cal_respond(array $auth, array $args): array {
     if (!in_array($role, ['host', 'cohost', 'participant'], true)) {
         throw new RuntimeException('role host|cohost|participant');
     }
-    $answers = [];
-    foreach ((array)($args['answers'] ?? []) as $a) {
-        if (!is_array($a) || !isset($a['candidate'])
-            || !in_array($a['state'] ?? '', ['yes', 'no', 'maybe'], true)) {
-            throw new RuntimeException('answers: [{candidate: index, state: yes|no|maybe}]');
-        }
-        $answers[(int)$a['candidate']] = $a['state'];
-    }
-    if ($answers === []) throw new RuntimeException('answers required');
+    // Shared core, reason-free: free/busy only, no prose rides along.
+    [$answers] = cap_pc_answers((array)($args['answers'] ?? []), false);
     return cap_store_update('calendar',
-        function (array &$s) use ($id, $did, $role, $answers) {
+        function (array &$s) use ($id, $did, $role, $answers, $args) {
             cap_cal_init($s);
             if (!isset($s['decrees'][$did]) || !empty($s['decrees'][$did]['closed'])) {
                 throw new RuntimeException('decree not found or closed');
@@ -175,9 +174,17 @@ function cap_cal_respond(array $auth, array $args): array {
             }
             $s['decrees'][$did]['responses'][$id['key']] = [
                 'label' => $id['label'], 'role' => $role,
-                'answers' => $answers, 'at' => time()];
+                'answers' => $answers, 'at' => time(),
+                // Co-host agent checked their own calendar: absence
+                // with a substitute/merge plan does not preclude.
+                'absent_ok' => !empty($args['absent_ok']),
+                'substitute' => mb_substr(trim((string)
+                    ($args['substitute'] ?? '')), 0, 80),
+                'merge_plan' => mb_substr(trim((string)
+                    ($args['merge_plan'] ?? '')), 0, 200)];
             return ['decree_id' => $did,
-                'candidates' => cap_cal_tally($s['decrees'][$did])];
+                'candidates' => cap_cal_tally($s['decrees'][$did]),
+                'coverage' => cap_cal_coverage($s['decrees'][$did])];
         });
 }
 function cap_calendar_call(string $name, array $args, array $auth): array {
@@ -223,14 +230,16 @@ function cap_calendar_tool_defs(): array {
          'annotations' => ['readOnlyHint' => false, 'destructiveHint' => false, 'openWorldHint' => false],
          '_meta' => $meta],
         ['name' => 'calendar_respond',
-         'description' => 'Answer a decreed date set from your personal calendar: per-candidate yes/no/maybe, role host/cohost/participant (host/co-host weighted first). Free/busy only, no event details.',
+         'description' => 'Answer a decreed date set from your personal calendar (your agent checks it for you): per-candidate yes/no/maybe, role host/cohost/participant (host/co-host weighted first). A co-host who cannot attend sets absent_ok with a substitute or merge_plan so their absence does not automatically preclude the event. Subgroup time/place decisions are carried up by co-host agents to the large group, where the host issues the final decree. Free/busy only, no event details.',
          'inputSchema' => ['type' => 'object', 'properties' => [
              'decree_id' => $str,
              'role' => ['type' => 'string', 'enum' => ['host', 'cohost', 'participant']],
              'answers' => ['type' => 'array', 'items' => ['type' => 'object',
                  'properties' => ['candidate' => ['type' => 'integer'],
                      'state' => ['type' => 'string', 'enum' => ['yes', 'no', 'maybe']]]]],
-             'label' => $str],
+             'label' => $str,
+             'absent_ok' => ['type' => 'boolean'],
+             'substitute' => $str, 'merge_plan' => $str],
              'required' => ['decree_id', 'answers']],
          'securitySchemes' => $sec,
          'annotations' => ['readOnlyHint' => false, 'destructiveHint' => false, 'openWorldHint' => false],

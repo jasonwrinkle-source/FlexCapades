@@ -868,6 +868,7 @@ function tools_list(): array {
         ...ix_tools($bindingProp),
         ...cap_mail_tool_defs(),
         ...cap_calendar_tool_defs(),
+        ...cap_propose_collect_tool_defs(),
         ...cap_life_group_tool_defs(),
         ...cap_evidence_tool_defs(),
         ...cap_info_tool_defs(),
@@ -1402,6 +1403,7 @@ function tool_scope(string $name): ?string {
         'calendar_decree' => 'capades.write',
         'calendar_respond' => 'capades.write',
         'life_group' => 'capades.write',
+        'propose_collect' => 'capades.write',
         'reason_source' => 'capades.read', 'topic_evidence' => 'capades.read',
         'show_visual' => 'capades.write', 'room_aggregate' => 'capades.read',
         'define' => 'capades.read', 'session_artifact' => 'capades.read',
@@ -2623,6 +2625,7 @@ function cap_module_call(string $name, array $args, array $auth): ?array {
     }
     if (in_array($name, ['calendar_availability','calendar_decree','calendar_respond'], true)) return cap_calendar_call($name, $args, $auth);
     if ($name === 'life_group') return cap_life_group_call($args, $auth);
+    if ($name === 'propose_collect') return cap_propose_collect_call($args, $auth);
     if ($name === 'reason_source' || $name === 'topic_evidence') {
         return cap_evidence_call($name, $args);
     }

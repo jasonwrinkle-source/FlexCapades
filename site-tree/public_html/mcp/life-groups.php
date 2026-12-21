@@ -578,14 +578,26 @@ function cap_lg_action(array $body): array {
             $token = cap_token(24);
             $expires = time() + 4 * 3600;
             $s['groups'][$gid]['agent_invites'][cap_hash($token)] = [
-                'role' => 'subsession-facilitator',
+                'role' => 'cohost-agent', 'phase' => 'large_room',
+                'cohost_status' => 'pending',
                 'expires_at' => $expires, 'used' => false];
+            $s['groups'][$gid]['cohost_agent_status'] = 'pending';
             $touch();
             return ['invite_token' => $token,
-                'role' => 'subsession-facilitator',
-                'group_id' => $gid, 'expires_at' => $expires,
-                'note' => 'scoped to this subsession only; expires '
-                    . 'with the session; no whole-room powers'];
+                'role' => 'cohost-agent', 'group_id' => $gid,
+                'expires_at' => $expires,
+                'cohost_status' => 'pending',
+                'copy_prompt' => 'You are invited as a co-host agent. '
+                    . 'Connect the Capades connector and call life_group '
+                    . 'action=agent_redeem with group_id ' . $gid
+                    . ' and invite_token ' . $token . '. You join bound '
+                    . 'in the large room before the split; at breakout '
+                    . 'your scope narrows to your subgroup; at reconvene '
+                    . 'it widens again and you report up aggregate '
+                    . 'themes only — never names, quotes, ratings, or '
+                    . 'Veiled content from your subgroup.',
+                'note' => 'co-host is pending until their agent joins '
+                    . 'via this copy-prompt; only then confirmed'];
         }
         if ($action === 'lg_agent_redeem') {
             $token = (string)($body['invite_token'] ?? '');
@@ -596,11 +608,53 @@ function cap_lg_action(array $body): array {
                 return cap_lg_err('invite invalid, used, or expired');
             }
             $s['groups'][$gid]['agent_invites'][$h]['used'] = true;
+            $s['groups'][$gid]['agent_invites'][$h]['cohost_status']
+                = 'confirmed';
+            $s['groups'][$gid]['cohost_agent_status'] = 'confirmed';
+            $s['groups'][$gid]['agent_phase'] = 'large_room';
             $touch();
             return ['role' => $inv['role'], 'group_id' => $gid,
                 'label' => $g['label'],
                 'expires_at' => $inv['expires_at'],
-                'scope' => 'this subsession only'];
+                'cohost_status' => 'confirmed',
+                'phase' => 'large_room',
+                'scope' => 'bound in the large room before the split; '
+                    . 'breakout narrows to your subgroup'];
+        }
+        if ($action === 'lg_agent_phase') {
+            if (!$isCohost && !$isHost) {
+                return cap_lg_err('co-host/host moves agent phase');
+            }
+            if (($g['cohost_agent_status'] ?? '') !== 'confirmed') {
+                return cap_lg_err('co-host agent not confirmed yet');
+            }
+            $phase = (string)($body['phase'] ?? '');
+            if (!in_array($phase, ['breakout', 'reconvene'], true)) {
+                return cap_lg_err('phase breakout|reconvene');
+            }
+            $s['groups'][$gid]['agent_phase'] = $phase;
+            $out = ['phase' => $phase, 'group_id' => $gid,
+                'scope' => $phase === 'breakout'
+                    ? 'narrowed to your subgroup only'
+                    : 'widened to the large room'];
+            if ($phase === 'reconvene') {
+                // Anonymized aggregate report-up: themes only.
+                $themes = [];
+                foreach ((array)($body['themes'] ?? []) as $t) {
+                    if (is_string($t)) $themes[] = mb_substr($t, 0, 120);
+                    if (count($themes) >= 10) break;
+                }
+                $report = ['themes' => $themes,
+                    'pulse_shape' => mb_substr(
+                        (string)($body['pulse_shape'] ?? ''), 0, 200),
+                    'at' => time()];
+                $s['groups'][$gid]['aggregate_reports'][] = $report;
+                $out['aggregate_report'] = $report;
+                $out['note'] = 'aggregate themes only — never names, '
+                    . 'quotes, ratings, or Veiled content';
+            }
+            $touch();
+            return $out;
         }
         return cap_lg_err('unknown life-group action');
     });
@@ -630,13 +684,13 @@ function cap_life_group_tool_defs(): array {
     $str = ['type' => 'string'];
     return [[
         'name' => 'life_group',
-        'description' => 'Persistent life groups (Jason 2026-12-21): breakouts are the default and temporary; a breakout may become a life group when the co-host surfaces the possibility by judgement and members individually opt in quietly — there is NO vote on forming, silence is not consent, leaving is unobtrusive back to the general pool. Records live server-side tied to a congregation/assembly (membership opt-ins only, carryover, commitments, next meeting time/place, shared-profile consents); members rejoin via link/QR join_token; the congregation host sees a roster only, never private content. Visitors are guest seats admitted only when personally invited by a member/co-host (never assigned by the cast builder; no carryover/profile access, no membership implied). Users vote only on reconvene time/place (candidates may be in-person, virtual, or hybrid semi-shared, e.g. everyone at the same restaurant); subgroups deliberate, the large group/host culminates. Park a question for after adjournment addressed to a person or the facilitator. Co-host may mint a scoped, expiring subsession-facilitator agent invite. Physical spots: host defines tables/rooms/corners with capacity (spots_set), cast assigns each subgroup a spot (spot_assign), phones show where to physically go, virtual members join that subgroup room, life groups keep a preferred spot week to week. Group types split by dimension (age, processing level, general): a person may belong to one life group per type, and cast pairing respects the type whose split is running. Host decrees physical spots; co-hosts shepherd. Host holds full roster and runs cast builder as arbiter; co-hosts see own subgroup roster only, flag misfits privately to host, host re-sorts quietly with no public rejection. Actions: congregation_create, group_create, roster, surface, optin, leave, guest_admit, get, update, vote, culminate, park, parked, agent_invite, agent_redeem.',
+        'description' => 'Persistent life groups (Jason 2026-12-21): breakouts are the default and temporary; a breakout may become a life group when the co-host surfaces the possibility by judgement and members individually opt in quietly — there is NO vote on forming, silence is not consent, leaving is unobtrusive back to the general pool. Records live server-side tied to a congregation/assembly (membership opt-ins only, carryover, commitments, next meeting time/place, shared-profile consents); members rejoin via link/QR join_token; the congregation host sees a roster only, never private content. Visitors are guest seats admitted only when personally invited by a member/co-host (never assigned by the cast builder; no carryover/profile access, no membership implied). Users vote only on reconvene time/place (candidates may be in-person, virtual, or hybrid semi-shared, e.g. everyone at the same restaurant); subgroups deliberate, the large group/host culminates. Park a question for after adjournment addressed to a person or the facilitator. Co-host invitation is a copy-prompt for their agent: the agent joins bound in the large room before the split, breakout narrows its scope to the subgroup, reconvene widens it again with an anonymized aggregate report-up (themes/pulse shape only, never names/quotes/ratings/Veiled). The co-host is pending until their agent actually joins via the copy-prompt; only then confirmed (agent_invite/agent_redeem/agent_phase). Physical spots: host defines tables/rooms/corners with capacity (spots_set), cast assigns each subgroup a spot (spot_assign), phones show where to physically go, virtual members join that subgroup room, life groups keep a preferred spot week to week. Group types split by dimension (age, processing level, general): a person may belong to one life group per type, and cast pairing respects the type whose split is running. Host decrees physical spots; co-hosts shepherd. Host holds full roster and runs cast builder as arbiter; co-hosts see own subgroup roster only, flag misfits privately to host, host re-sorts quietly with no public rejection. Actions: congregation_create, group_create, roster, surface, optin, leave, guest_admit, get, update, vote, culminate, park, parked, agent_invite, agent_redeem.',
         'inputSchema' => ['type' => 'object', 'properties' => [
             'action' => ['type' => 'string', 'enum' => [
                 'congregation_create', 'group_create', 'roster',
                 'surface', 'optin', 'leave', 'guest_admit', 'get',
                 'update', 'vote', 'culminate', 'park', 'parked', 'spots_set', 'spot_assign', 'full_roster', 'flags', 'resort', 'subgroup_roster', 'flag_misfit',
-                'agent_invite', 'agent_redeem']],
+                'agent_invite', 'agent_redeem', 'agent_phase']],
             'congregation_id' => $str, 'group_id' => $str,
             'label' => $str, 'host_key' => $str,
             'cohost_key' => $str, 'join_token' => $str,
@@ -663,7 +717,9 @@ function cap_life_group_tool_defs(): array {
                         'yes', 'no', 'maybe']]]]],
             'candidate' => ['type' => 'integer'],
             'text' => $str, 'to' => $str,
-            'invite_token' => $str, 'spot' => $str,
+            'invite_token' => $str, 'spot' => $str, 'phase' => $str,
+            'themes' => ['type' => 'array', 'items' => $str],
+            'pulse_shape' => $str,
             'preferred' => ['type' => 'boolean'],
             'group_type' => $str, 'from_group_id' => $str,
             'to_group_id' => $str, 'note' => $str,

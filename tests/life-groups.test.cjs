@@ -145,7 +145,20 @@ test("server: persistent record lifecycle via php", () => {
       'group_id'=>$g['group_id'],'cohost_key'=>$g['cohost_key']]);
     $red = cap_lg_action(['action'=>'lg_agent_redeem',
       'group_id'=>$g['group_id'],'invite_token'=>$inv['invite_token']]);
-    assert($red['role'] === 'subsession-facilitator');
+    assert($inv['cohost_status'] === 'pending');
+    assert(strpos($inv['copy_prompt'], 'agent_redeem') !== false);
+    assert($red['role'] === 'cohost-agent');
+    assert($red['cohost_status'] === 'confirmed');
+    assert($red['phase'] === 'large_room');
+    $ph = cap_lg_action(['action'=>'lg_agent_phase',
+      'group_id'=>$g['group_id'],'cohost_key'=>$g['cohost_key'],
+      'phase'=>'breakout']);
+    assert(strpos($ph['scope'], 'narrowed') !== false);
+    $ph = cap_lg_action(['action'=>'lg_agent_phase',
+      'group_id'=>$g['group_id'],'cohost_key'=>$g['cohost_key'],
+      'phase'=>'reconvene','themes'=>['trust surfaced'],
+      'pulse_shape'=>'capacity dipping']);
+    assert($ph['aggregate_report']['themes'][0] === 'trust surfaced');
     $again = cap_lg_action(['action'=>'lg_agent_redeem',
       'group_id'=>$g['group_id'],'invite_token'=>$inv['invite_token']]);
     assert(isset($again['error']));
