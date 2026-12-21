@@ -30,6 +30,14 @@
  *     The facilitator agent joins the same voice room with identity
  *     agent-<scope> (issue with kind=agent, host session only), so
  *     its voice is piped to that subgroup — and only that subgroup.
+ *  Private help (Jason 2026-12-21): scope help-<seat> is a separate
+ *  two-person LiveKit room (that seat + agent-help-<seat>) so a
+ *  participant poking at the interface gets a private voice channel
+ *  to the help AI instead of monopolizing/broadcasting to the room.
+ *  Host broadcast stays the whole/group scope facilitator bridge.
+ *  Help requires that seat's explicit mic consent, vanilla skin,
+ *  non-Veiled seat; max 2 participants in token metadata and a
+ *  per-session cap on concurrent live help assignments.
  *
  * Caps come from tenant config: max_participants per voice room,
  * session TTL, token TTL. No names, ratings or profiles are stored
@@ -64,6 +72,17 @@ function vId($v, $max = 80) {
 }
 function vB64u($bin) { return rtrim(strtr(base64_encode($bin), '+/', '-_'), '='); }
 function vHash($s) { return hash('sha256', (string)$s); }
+function vHelpSeat($scope) {
+    return is_string($scope)
+        && preg_match('/^help-([A-Za-z0-9_-]{1,64})$/', $scope, $m)
+        ? $m[1] : null;
+}
+function vValidScope($scope) {
+    return $scope === 'whole'
+        || (is_string($scope)
+            && preg_match('/^group-[A-Za-z0-9_.:-]{1,40}$/', $scope))
+        || vHelpSeat($scope) !== null;
+}
 
 $canonicalDataDir = dirname(dirname(dirname(__DIR__))) . '/capades-data';
 $legacyDataDir = dirname(dirname(dirname(dirname(__DIR__)))) . '/capades-data';
@@ -254,7 +273,8 @@ function livekitJwt($tenant, $secret, $roomName, $identity, $displayName, $ttl, 
         'metadata' => json_encode(['capades' => true,
             'max_participants' => $maxParticipants,
             'consent' => $consent === true,
-            'kind' => $kind, 'scope' => $scope]),
+            'kind' => $kind, 'scope' => $scope,
+            'private_help' => vHelpSeat($scope) !== null]),
     ];
     $body = vB64u(json_encode($claims));
     $sig = vB64u(hash_hmac('sha256', $header . '.' . $body,
@@ -414,9 +434,7 @@ if ($action === 'issue') {
     $tenant = $tenants[$session['tenant']] ?? null;
     if (!is_array($tenant)) vfail(503, 'Host voice account gone.', ['code' => 'voice_not_configured']);
     $scope = $input['scope'] ?? '';
-    if ($scope !== 'whole' && !preg_match('/^group-[A-Za-z0-9_.:-]{1,40}$/', (string)$scope)) {
-        vfail(400, 'Invalid voice scope');
-    }
+    if (!vValidScope($scope)) vfail(400, 'Invalid voice scope');
     $seats = $input['seats'] ?? [];
     if (!is_array($seats) || count($seats) < 1 || count($seats) > 200) {
         vfail(400, 'Seats required (1-200)');
@@ -424,6 +442,21 @@ if ($action === 'issue') {
     $maxP = max(2, min(200, intval($tenant['max_participants'] ?? 12)));
     if ($scope !== 'whole' && count($seats) > $maxP) {
         vfail(400, 'Subgroup voice room is capped at ' . $maxP . ' seats.', ['code' => 'voice_room_cap']);
+    }
+    $helpSeat = vHelpSeat($scope);
+    if ($helpSeat !== null) {
+        // Private help: exactly the named seat, person kind only
+        // (agent capability comes from assign_facilitator server-
+        // side), explicit mic consent required. Nobody else can
+        // be issued into this room, host included.
+        $only = count($seats) === 1 && is_array($seats[0]) ? $seats[0] : null;
+        if (!$only || ($only['id'] ?? '') !== $helpSeat
+            || (($only['kind'] ?? 'person') !== 'person')
+            || !(($only['consent'] ?? false) === true
+                || ($only['consentGranted'] ?? false) === true)) {
+            vfail(403, 'Private help is one consenting seat only.',
+                ['code' => 'private_help_refused']);
+        }
     }
     $capTtl = max(120, min(3600, intval($tenant['capability_ttl_seconds'] ?? 900)));
     $out = [];
@@ -503,7 +536,8 @@ if ($action === 'join_token') {
     $identity = $row['kind'] === 'agent'
         ? 'agent-' . $row['scope'] : 'seat-' . $row['seat'];
     $ttl = max(300, min(6 * 3600, intval($tenant['token_ttl_seconds'] ?? 3600)));
-    $maxP = max(2, min(200, intval($tenant['max_participants'] ?? 12)));
+    $maxP = vHelpSeat((string)$row['scope']) !== null ? 2
+        : max(2, min(200, intval($tenant['max_participants'] ?? 12)));
     echo json_encode(['ok' => true,
         'livekit_url' => (string)$tenant['livekit_url'],
         'token' => livekitJwt($tenant,
@@ -555,9 +589,7 @@ if ($action === 'assign_facilitator') {
     $tenant = $tenants[$session['tenant']] ?? null;
     if (!is_array($tenant)) vfail(503, 'Host voice account gone.', ['code' => 'voice_not_configured']);
     $scope = $input['scope'] ?? '';
-    if ($scope !== 'whole' && !preg_match('/^group-[A-Za-z0-9_.:-]{1,40}$/', (string)$scope)) {
-        vfail(400, 'Invalid voice scope');
-    }
+    if (!vValidScope($scope)) vfail(400, 'Invalid voice scope');
     $skin = strtolower(trim((string)($input['skin'] ?? '')));
     // Vanilla law verified server-side too, never assumed.
     if (!preg_match('/^[a-z0-9][a-z0-9_-]{0,63}$/', $skin)
@@ -568,6 +600,30 @@ if ($action === 'assign_facilitator') {
     }
     $seats = cleanSeatConsent($input['seats'] ?? []);
     if (count($seats) > 200) vfail(400, 'Too many seats');
+    $helpSeat = vHelpSeat($scope);
+    if ($helpSeat !== null) {
+        $rec = $seats['seat-' . $helpSeat] ?? null;
+        if (count($seats) !== 1 || !$rec
+            || ($rec['consentGranted'] ?? false) !== true
+            || ($rec['veiled'] ?? false) === true) {
+            vfail(403, 'Private help needs that seat consenting, non-Veiled.',
+                ['code' => 'private_help_refused']);
+        }
+        // Concurrency cap: help sessions cost worker/agent minutes;
+        // a room cannot spawn unbounded private channels.
+        $stmt = $db->prepare("SELECT COUNT(*) AS n FROM voice_assignments
+            WHERE session_id = :sid AND scope LIKE 'help-%'
+            AND scope != :scope AND status IN ('pending','claimed')
+            AND expires_at > :now");
+        $stmt->bindValue(':sid', $session['session_id'], SQLITE3_TEXT);
+        $stmt->bindValue(':scope', $scope, SQLITE3_TEXT);
+        $stmt->bindValue(':now', $now, SQLITE3_INTEGER);
+        $live = $stmt->execute()->fetchArray(SQLITE3_ASSOC);
+        if ($live && intval($live['n']) >= 4) {
+            vfail(429, 'Private voice help is busy; try again shortly.',
+                ['code' => 'private_help_busy']);
+        }
+    }
     // Enqueue-once per session+scope: host-enable / per-seat
     // admission can call this repeatedly. A live pending/claimed
     // assignment is returned as-is (seat records merged, new
@@ -601,7 +657,8 @@ if ($action === 'assign_facilitator') {
     // Issue the agent capability server-side; it is encrypted at
     // rest and returned only to the authenticated worker on claim.
     $cap = vB64u(random_bytes(32));
-    $storedName = storedDisplayName($dataDir, 'Facilitator');
+    $storedName = storedDisplayName($dataDir,
+        $helpSeat !== null ? 'Private help' : 'Facilitator');
     $enc = encryptVoiceSecret($dataDir, $cap);
     if ($storedName === null || $enc === null) {
         vfail(503, 'Voice setup could not encrypt the assignment.',

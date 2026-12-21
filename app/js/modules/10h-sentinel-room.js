@@ -3411,6 +3411,19 @@
                             msg.consentGranted === true);
                     } else if (msg.action === "request" && ui.session === this &&
                         voiceEligible(this, env.from, msg.scope)) voiceAfterAdmission(this, env.from);
+                    else if (msg.action === "help_request" && ui.session === this &&
+                        msg.scope === "help-" + env.from &&
+                        msg.consentGranted === true)
+                        issuePrivateHelp(this, env.from);
+                    else if (msg.action === "help_end" && ui.session === this &&
+                        msg.scope === "help-" + env.from)
+                        cancelPrivateHelp(this, env.from);
+                } else if (env.from === this.hostId && this.admitted &&
+                    msg.scope && msg.scope === "help-" + this.me &&
+                    validVoicePass(msg, descriptor.sessionId, msg.scope)) {
+                    this.voiceHelpCapability = { capability: msg.capability,
+                        sessionId: msg.sessionId, scope: msg.scope,
+                        expiresAt: msg.expiresAt };
                 } else if (env.from === this.hostId && this.admitted &&
                     msg.scope && msg.scope === voiceScopeFor(this) && validVoicePass(msg, descriptor.sessionId, msg.scope)) {
                     this.voiceCapability = { capability: msg.capability, sessionId: msg.sessionId,
@@ -6605,6 +6618,7 @@
             else if (t.matches("[data-room-voice-toggle]")) toggleVoice();
             else if (t.matches("[data-room-voice-mute]")) toggleVoiceMute();
             else if (t.matches("[data-room-voice-consent]")) toggleVoiceConsent();
+            else if (t.matches("[data-room-voice-help]")) togglePrivateHelp();
             else if (t.matches("[data-room-facilitator-bridge]")) toggleFacilitatorBridge();
             else if (t.closest && t.closest("[data-room-mcp-copy]")) copyMcpPrompt(card, t.closest("[data-room-mcp-copy]"));
             else if (t.closest && t.closest("[data-room-interview-me]")) copyMcpPrompt(card, t.closest("[data-room-interview-me]"));
@@ -10601,8 +10615,11 @@
         var key = await pairwiseKey(s.pair.privateKey, peer);
         if (ui.session !== s || !s.voice || s.voice.sessionId !== body.sessionId ||
             publicId(peer) !== publicId(directPeer(s, id)) ||
-            (s.role === "host" ? !voiceEligible(s, id, body.scope) :
-                !s.admitted || s.hostId !== id || voiceScopeFor(s) !== body.scope)) throw Error("Voice seat changed");
+            (s.role === "host" ? !(voiceEligible(s, id, body.scope) ||
+                    body.scope === "help-" + id) :
+                !s.admitted || s.hostId !== id ||
+                    (voiceScopeFor(s) !== body.scope &&
+                     body.scope !== "help-" + s.me))) throw Error("Voice seat changed");
         return s.post("voice", body, id, key);
     }
     function voiceAfterAdmission(s, id) {
@@ -10770,6 +10787,7 @@
         }
     }
     function leaveVoiceRoom() {
+        if (ui.voiceHelp) endPrivateHelp(true);
         var vr = ui.voiceRoom;
         ui.voiceRoom = null;
         if (vr && vr.room && typeof vr.room.disconnect === "function") {
@@ -10867,6 +10885,158 @@
             if (ui.voiceRoom === vr) { vr.muted = !vr.muted; renderLive(true); }
         } catch (_) { status("Microphone change failed. Check permission or leave voice.", true); }
         finally { vr.changing = false; }
+    }
+
+    /* Private voice help (Jason 2026-12-21): a participant poking
+       at the interface gets a private two-person voice room
+       (help-<seat>: them + help agent only) instead of
+       monopolizing or broadcasting to the room channel. Host
+       broadcast remains the whole/group facilitator bridge.
+       Co-hosts use the same private path as participants.
+       Room audio ducks and the room mic mutes while help is
+       active, so help speech cannot leak into the room. */
+    function privateHelpScope(s) {
+        return s && /^[A-Za-z0-9_-]{1,64}$/.test(String(s.me || ""))
+            ? "help-" + s.me : null;
+    }
+    async function issuePrivateHelp(s, seatId) {
+        var host = ui.voiceHost;
+        if (!s || s.role !== "host" || !host || !s.voice ||
+            host.sessionId !== s.voice.sessionId) return false;
+        var scope = "help-" + seatId;
+        var m = s.members && s.members[seatId];
+        if (!m || !m.admitted || voiceConsentSeatVeiled(s, seatId) ||
+            !voiceConsentVanillaOk(s)) return false;
+        var name = String(m.name || "a participant").slice(0, 60);
+        try {
+            var res = await voicePost(s, { action: "issue",
+                session_id: host.sessionId, host_secret: host.secret,
+                scope: scope, seats: [{ id: seatId, kind: "person",
+                    name: name, consent: true }] });
+            if (!res.ok || !Array.isArray(res.capabilities)) return false;
+            var c = res.capabilities[0];
+            var asg = await voicePost(s, { action: "assign_facilitator",
+                session_id: host.sessionId, host_secret: host.secret,
+                scope: scope, skin: syncSkinOf(s),
+                seats: [{ id: seatId, name: name, veiled: false,
+                    consentGranted: true }] });
+            if (!asg.ok) {
+                if (seatId === s.me) status(asg.error ||
+                    "Private voice help is unavailable.", true);
+                return false;
+            }
+            var pass = { capability: c.capability, scope: scope,
+                sessionId: host.sessionId, expiresAt: c.expires_at };
+            if (seatId === s.me) s.voiceHelpCapability = pass;
+            else await postVoice(s, seatId, pass);
+            return true;
+        } catch (_) { return false; }
+    }
+    async function cancelPrivateHelp(s, seatId) {
+        var host = ui.voiceHost;
+        if (!s || s.role !== "host" || !host || !s.voice) return;
+        await voicePost(s, { action: "assignment_update",
+            session_id: host.sessionId, host_secret: host.secret,
+            scope: "help-" + seatId, cancel: true }).catch(() => null);
+    }
+    function setRoomAudioDucked(duck) {
+        document.querySelectorAll("[data-room-voice-audio]")
+            .forEach(function (el) { el.volume = duck ? 0.15 : 1; });
+    }
+    async function endPrivateHelp(notify) {
+        var s = ui.session, h = ui.voiceHelp;
+        ui.voiceHelp = null;
+        if (h && h.room) { try { h.room.disconnect(); } catch (_) {} }
+        document.querySelectorAll("[data-room-help-audio]")
+            .forEach(function (el) { el.remove(); });
+        setRoomAudioDucked(false);
+        if (h && h.roomMicWasOn && ui.voiceRoom && !ui.voiceRoom.muted) {
+            try { await ui.voiceRoom.room.localParticipant
+                .setMicrophoneEnabled(true); } catch (_) {}
+        }
+        if (notify && s && s.voice) {
+            if (s.role === "host") cancelPrivateHelp(s, s.me);
+            else postVoice(s, s.hostId, { action: "help_end",
+                sessionId: s.voice.sessionId,
+                scope: privateHelpScope(s) }).catch(() => null);
+        }
+        if (s) renderLive(true);
+    }
+    async function togglePrivateHelp() {
+        var s = ui.session;
+        if (!s || !s.voice || !s.voice.enabled || !s.admitted) return;
+        if (ui.voiceHelp) {
+            await endPrivateHelp(true);
+            status("Private voice help ended. The room could not hear it.");
+            return;
+        }
+        if (!voiceConsentVanillaOk(s)) {
+            status("Private voice help is not available for this map.", true);
+            return;
+        }
+        if (s.veil || voiceConsentSeatVeiled(s, s.me)) {
+            status("Veiled/private seats are never transcribed. " +
+                "Use text help, or unveil first.", true);
+            return;
+        }
+        var scope = privateHelpScope(s), sid = s.voice.sessionId;
+        if (!scope) { status("Private voice help unavailable.", true); return; }
+        status("Starting private voice help — just you and the help " +
+            "AI; the room cannot hear it. Your mic will be on in " +
+            "that private channel only.");
+        try {
+            s.voiceHelpCapability = null;
+            if (s.role === "host") await issuePrivateHelp(s, s.me);
+            else await postVoice(s, s.hostId, { action: "help_request",
+                sessionId: sid, scope: scope, consentGranted: true });
+            for (var tick = 0; tick < 50 &&
+                    !validVoicePass(s.voiceHelpCapability, sid, scope); tick++)
+                await new Promise(resolve => setTimeout(resolve, 200));
+            if (!validVoicePass(s.voiceHelpCapability, sid, scope)) {
+                status("Private voice help could not start. Keep the " +
+                    "host online and retry.", true);
+                return;
+            }
+            var cap = s.voiceHelpCapability; s.voiceHelpCapability = null;
+            var res = await voicePost(s, { action: "join_token",
+                capability: cap.capability });
+            if (!res.ok || res.scope !== scope ||
+                res.voice_room !== voiceRoomName(s.code, scope)) {
+                status(res.error || "Private voice help refused.", true);
+                return;
+            }
+            var LK = await loadLivekitClient();
+            var room = new LK.Room({ adaptiveStream: true, dynacast: true });
+            if (LK.RoomEvent && LK.RoomEvent.TrackSubscribed) {
+                room.on(LK.RoomEvent.TrackSubscribed, function (track) {
+                    if (track && track.kind === "audio" && track.attach) {
+                        var el = track.attach();
+                        el.setAttribute("data-room-help-audio", "");
+                        document.body.appendChild(el);
+                    }
+                });
+                room.on(LK.RoomEvent.TrackUnsubscribed, function (track) {
+                    if (track && track.detach)
+                        track.detach().forEach(function (el) { el.remove(); });
+                });
+            }
+            await room.connect(res.livekit_url, res.token);
+            var roomMicWasOn = !!(ui.voiceRoom && !ui.voiceRoom.muted);
+            if (roomMicWasOn) {
+                try { await ui.voiceRoom.room.localParticipant
+                    .setMicrophoneEnabled(false); } catch (_) {}
+            }
+            setRoomAudioDucked(true);
+            ui.voiceHelp = { room: room, scope: scope,
+                roomMicWasOn: roomMicWasOn };
+            await room.localParticipant.setMicrophoneEnabled(true);
+            renderLive(true);
+            status("Private voice help on. Ask about the interface; " +
+                "the room cannot hear us.");
+        } catch (_) {
+            await endPrivateHelp(true);
+            status("Private voice help failed to start.", true);
+        }
     }
 
     /* Facilitator voice bridge (Jason, 2026-12-19): the bound LLM
@@ -11594,7 +11764,17 @@
             (joined ? "Leave voice" : "Join " + label) + '</button>' +
             (joined ? '<button type="button" class="action-btn" data-room-voice-mute>' +
                 (ui.voiceRoom.muted ? "Unmute" : "Mute") + '</button>' : "") +
-            voiceConsentHtml(s) + '</span>';
+            voiceConsentHtml(s) +
+            (voiceConsentVanillaOk(s) && s.admitted &&
+                !voiceConsentSeatVeiled(s, s.me)
+                ? ' <button type="button" class="action-btn' +
+                    (ui.voiceHelp ? " primary" : "") +
+                    '" data-room-voice-help title="Private voice help ' +
+                    'about the interface, just you and the help AI. ' +
+                    'The room cannot hear it.">' +
+                    (ui.voiceHelp ? "End private help"
+                        : "Private voice help") + '</button>' : "") +
+            '</span>';
     }
     function rosterInviteButton(s,id,gate) {
         var m=s.members[id];

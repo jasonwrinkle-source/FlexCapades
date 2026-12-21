@@ -1,6 +1,11 @@
 "use strict";
 /* Real facilitator session core: one isolated session per voice scope
-   (whole | group-N) inside one worker process serving many rooms.
+   (whole | group-N | help-<seat>) inside one worker process.
+   help-<seat> (Jason 2026-12-21) is a private two-person channel:
+   that seat + this agent only, for interface help that must not
+   broadcast to or monopolize the room. Host broadcast remains
+   whole/group scope. Help turns are never recorded to the
+   flagship and room tools are disabled in help scope.
    Transport (LiveKit), STT/LLM/TTS and MCP are injected adapters with
    real defaults in livekit-adapter.js / providers.js / mcp-client.js;
    this core owns every safety invariant so it is testable without a
@@ -31,10 +36,17 @@ class FacilitatorSession {
   constructor({ room, scope, skin = "vanilla", mcp, stt, llm, tts,
     caps = {}, now = () => Date.now(), speak = null }) {
     if (!room) throw new Error("missing_room");
-    if (!/^(whole|group-\d+)$/.test(scope || "")) throw new Error("bad_scope");
+    const helpMatch = /^help-([A-Za-z0-9_-]{1,64})$/.exec(scope || "");
+    if (scope !== "whole" && !/^group-\d+$/.test(scope || "") && !helpMatch)
+      throw new Error("bad_scope");
+    this.privateHelp = !!helpMatch;
+    this.helpSeatId = helpMatch ? "seat-" + helpMatch[1] : null;
     assertVanilla(skin);
     Object.assign(this, { room, scope, skin, mcp, stt, llm, tts, now, speak });
-    this.caps = { ...DEFAULT_CAPS, ...caps };
+    this.caps = { ...DEFAULT_CAPS, ...caps,
+      ...(this.privateHelp ? { maxParticipants: 2,
+        maxDurationMinutes: Math.min(caps.maxDurationMinutes || 30, 30),
+        maxTokens: Math.min(caps.maxTokens || 6000, 6000) } : {}) };
     this.identity = "agent-" + scope;
     this.voiceRoom = `capades-${room}-${scope}`;
     this.seats = new Map(); this.optedOut = new Set();
@@ -53,6 +65,10 @@ class FacilitatorSession {
     this.directorLog = [];
   }
   announce() { /* Pure text: announced only once actually spoken. */
+    if (this.privateHelp) return "This is private voice help, just " +
+      "between you and me. The room cannot hear us. I can hear and " +
+      "transcribe your microphone to help with the interface. Say " +
+      "stop, or end private help, anytime. Nothing is recorded.";
     return "The facilitator is listening in this room to help run the " +
       "conversation. Say opt out, or mute, and your voice will not be " +
       "transcribed. Nothing is recorded or kept after the room closes."; }
@@ -88,6 +104,8 @@ class FacilitatorSession {
   joinSeat(seat) {
     if (!seat || !seat.id || /^agent-/.test(String(seat.id)))
       return { ok: false, fallback: "nonvoice", reason: "bad_seat" };
+    if (this.privateHelp && seat.id !== this.helpSeatId)
+      return { ok: false, fallback: "nonvoice", reason: "private_help_other_seat" };
     if (this.seats.size >= this.caps.maxParticipants &&
         !this.seats.has(seat.id))
       return { ok: false, fallback: "nonvoice", reason: "participant_cap" };
@@ -212,6 +230,18 @@ class FacilitatorSession {
     return { text: text.trim(), results };
   }
   systemPrompt() {
+    if (this.privateHelp) return [
+      "You are private voice help for one participant, speaking",
+      "only to them. The room cannot hear this channel.",
+      "Help with the interface: joining, widgets, sliders, poles,",
+      "reasons, veiling, sharing choices, finding controls.",
+      "Short plain steps, one at a time. Never speak for the room,",
+      "never relay their words to the host or room, never ask for",
+      "ratings or private material. If they need the host, tell",
+      "them how to get the host's attention in the room.",
+      "Stop means stop, immediately. Vanilla room: no sexual",
+      "material. No phone numbers or outside referrals.",
+    ].join(" ");
     return [
       "You are the Steward facilitator: conductor, not conversationalist.",
       "Short lines only: introduce the topic, invite a quiet seat,",
@@ -241,7 +271,8 @@ class FacilitatorSession {
     let out = String(text || "").trim().slice(0, this.caps.maxReplyChars);
     out = out.split(/(?<=[.!?])\s+/)
       .filter((s) => !REFERRAL.test(s)).join(" ").trim();
-    return out || "Let's keep going together.";
+    return out || (this.privateHelp ? "Tell me what you see on screen."
+      : "Let's keep going together.");
   }
   /* One spoken turn. Refusals (isolation/consent/vanilla) throw before
      any provider sees audio; provider failures degrade to text. */
@@ -251,6 +282,11 @@ class FacilitatorSession {
     assertVanilla(seat.skin || this.skin);
     if (seat.skin && seat.skin !== this.skin)
       throw new Error("skin_mismatch_refused");
+    if (this.privateHelp && seat.id !== this.helpSeatId) {
+      this.counters.droppedNoConsent += 1;
+      return { dropped: true, reason: "private_help_other_seat",
+        voiceRoom: this.voiceRoom };
+    }
     if (seat.optedOut || this.optedOut.has(seat.id) ||
         seat.consentGranted !== true) {
       this.counters.droppedNoConsent += 1;
@@ -323,7 +359,9 @@ class FacilitatorSession {
       return { voiceRoom: this.voiceRoom, escalated: true,
         speechText: hold, pendingEscalation: this.pendingEscalation };
     }
-    const directed = await this.runToolDirectives(rawReply);
+    const directed = this.privateHelp
+      ? { text: String(rawReply || "").replace(/\[\[TOOL:[^\]]*\]\]/g, ""), results: [] }
+      : await this.runToolDirectives(rawReply);
     const speechText = this.sanitizeReply(directed.text);
     for (const n of this.steering) n.applied = true;
     this.tokensUsed += Math.ceil((String(text).length +
@@ -339,7 +377,7 @@ class FacilitatorSession {
     /* Transcript/room state flow back to the flagship as an
        MCP-readable record; consenting, non-Veiled seats only,
        best-effort so a record failure never breaks the room. */
-    if (!seat.veiled && this.mcp) {
+    if (!this.privateHelp && !seat.veiled && this.mcp) {
       try { await this.mcpCall("record_note", { kind: "voice_turn",
         speaker, text: String(text).slice(0, 1000),
         reply: speechText, topic: this.lastTopic,

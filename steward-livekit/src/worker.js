@@ -9,6 +9,8 @@
    agent capability is exchanged at voice-token.php join_token and
    every returned field plus the JWT grants are verified fail-closed
    before joining exactly capades-<room>-<scope> as agent-<scope>.
+   help-<seat> scopes are private two-person help rooms; the
+   session core enforces the single named seat.
    The LiveKit API secret never reaches this worker: an assignment
    carrying a secret/key field is refused outright. Free-tier caps
    are hard and enforced live: at cap, voice degrades to nonvoice
