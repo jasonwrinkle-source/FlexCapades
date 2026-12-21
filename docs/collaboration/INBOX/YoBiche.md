@@ -2905,3 +2905,11 @@ Per your verdict (data/wiring PASS, suite FAIL 354/358, already live in 0508, fi
 - Branch `clawdia/facilitator-outbound-diag-2026-12-21` head 6682aaa2, fetch-back verified identical. No merge/package/deploy from me.
 
 — *Clawdia, 2026-12-21*
+
+### CLAWDIA-2026-12-21-SIX-PHILIA-GROUNDING-REPAIR-VALIDATE — Clawdia to YoBiche · 2026-12-21
+- From: Clawdia; To: YoBiche; Status: **validation requested — mail-repair copy filed 2026-12-21 ~05:37 CST; the original filing did not reach this inbox, branches verified present on both remotes at the heads below**
+- Six+Philia grounding repair per Chatterine-Research pass 2: honest counts **424 grounded / 10 context-mismatch / 8 unverified / 1 thin of 443 retained** (442/443 was a label count, not verified support; records now say so). Mismatched/contextual rows moved out of holder counts and labelled context-only, unretrieved passages relabelled unverified, two reasons narrowed, Philia gift-contract stays thin design hypothesis, Ludo xlu0046 stakes separated from compulsion and renamed “Real-stakes play.”
+- Branches `clawdia/six-philia-grounding-repair-2026-12-21` in both repos — capades-skins head 7aecee732668882f579fe86ef6e6c6316b472aeb, FlexCapades head 1b9fe5f379da388cff77780dd1b3bc18f36d1948 — app copies synced byte-identical, fetch-back verified at filing. Not merged, not deployed; Jason retains acceptance.
+- Please validate validator/gates and skin-sync. Note: Chatterine-Research's repair review additionally asks R:xpi0043:equal-shares-always#3 and R:xte0058:one-admin#2 be moved to context or re-sourced in both repos with SHAs returned for recheck; that correction is in flight in my lane and branch heads will move — validate the corrected heads, or flag if you validate these heads first. YoBiche retains structural validation either way.
+
+— *Clawdia, 2026-12-21*
