@@ -55,7 +55,7 @@
             carryover: null, followThrough: {},
             charterConfirmed: false, captions: false,
             closeProposed: null, closeConfirmed: false,
-            repairOpen: false, privateChannel: null, decreeDraft: null };
+            repairOpen: false, privateChannel: null };
         try {
             var raw = window.SexcapadesRuntime.Storage.local.get(storeKey(s));
             if (raw) Object.assign(st, JSON.parse(raw));
@@ -175,22 +175,7 @@
                 "nobody is named or pressured) · " +
                 co.parked.length + " parked · " +
                 co.commitments.length + " commitments.</p>" +
-                '<textarea data-conv-decree-text rows="2" maxlength="500" ' +
-                'style="width:100%" placeholder="Candidate dates, ' +
-                'spoken or typed — e.g. Tue 7pm, Thu 7pm" ' +
-                'aria-label="Candidate dates"></textarea>' +
-                (st.decreeDraft
-                    ? '<p class="safety-hint"><strong>Read back:</strong> ' +
-                      esc(st.decreeDraft) + " — confirm before the " +
-                      "decree fires.</p>" +
-                      '<div class="safety-row"><button type="button" ' +
-                      'class="action-btn" data-conv-decree-confirm>' +
-                      "Confirm decree</button>" +
-                      '<button type="button" class="action-btn" ' +
-                      'data-conv-decree-cancel>Not yet</button></div>'
-                    : '<div class="safety-row"><button type="button" ' +
-                      'class="action-btn" data-conv-decree>Decree ' +
-                      "candidate dates</button></div>") +
+                '<p class="safety-hint">Scheduling is voice-only: say candidate dates, the facilitator reads them back, you confirm, then the decree fires and lands here for participants to answer.</p>' +
                 '<div class="safety-row"><button type="button" ' +
                 'class="action-btn" data-conv-propose-close>' +
                 "Propose closing</button></div></details>";
@@ -206,7 +191,7 @@
             list(co.commitments, "None recorded yet.") +
             "<p class=\"safety-hint\"><strong>Parked questions" +
             "</strong></p>" + list(co.parked, "Queue empty.") +
-            '<p class="safety-hint">Next meeting: only if the room wants one — scheduling is not the closing ritual.</p>' +
+            '<p class="safety-hint">Next meeting: only if the room wants one — scheduling is not the closing ritual. Decrees are stored server-side and surface here for participants to answer; agents see them next time they connect or check mail (no push to offline agents).</p>' +
             "<p class=\"safety-hint\"><strong>Changed minds" +
             "</strong></p>" +
             list(co.changedMinds, "None captured yet.") +
@@ -346,28 +331,6 @@
                 (s.focus && s.focus.topicId
                     ? " (" + s.focus.topicId + ")" : "") + ".");
             say("Asked the facilitator for sources.");
-        } else if (action === "decree") {
-            var dt = card && card.querySelector(
-                "[data-conv-decree-text]");
-            var draft = dt ? dt.value.trim() : "";
-            if (!draft) { say("Say or type the candidate " +
-                "dates first.", true); return; }
-            st.decreeDraft = draft.slice(0, 500);
-            saveState(s); render();
-            comment("[DECREE READ-BACK] Host proposes: " +
-                st.decreeDraft + ". Read this back and wait " +
-                "for host confirmation; do NOT fire " +
-                "calendar_decree yet. If a breakout needs the " +
-                "date first, decree before breakout.");
-        } else if (action === "decree-confirm") {
-            var confirmed = st.decreeDraft;
-            st.decreeDraft = null; saveState(s); render();
-            comment("[DECREE CONFIRMED] Host confirmed: " +
-                confirmed + ". Fire calendar_decree now with " +
-                "these candidates.");
-            say("Decree confirmed — facilitator fires it now.");
-        } else if (action === "decree-cancel") {
-            st.decreeDraft = null; saveState(s); render();
         } else if (action === "propose-close") {
             var co2 = closeOutData(s, st);
             var proposal = closureProposal({

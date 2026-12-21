@@ -7506,7 +7506,7 @@
             else if (t.matches("[data-room-im-lost]")) {
                 sendLostSignal();
             }
-            else if (t.matches("[data-conv-misheard],[data-conv-private-channel],[data-conv-mode],[data-conv-changed],[data-conv-carryover-save],[data-conv-carryover-open],[data-conv-follow],[data-conv-charter-confirm],[data-conv-captions-toggle],[data-conv-evidence-btn],[data-conv-decree],[data-conv-decree-confirm],[data-conv-decree-cancel],[data-conv-propose-close],[data-conv-close-confirm],[data-conv-close-decline],[data-group-repair-step],[data-group-repair-let-go]")) {
+            else if (t.matches("[data-conv-misheard],[data-conv-private-channel],[data-conv-mode],[data-conv-changed],[data-conv-carryover-save],[data-conv-carryover-open],[data-conv-follow],[data-conv-charter-confirm],[data-conv-captions-toggle],[data-conv-evidence-btn],[data-conv-propose-close],[data-conv-close-confirm],[data-conv-close-decline],[data-group-repair-step],[data-group-repair-let-go]")) {
                 var convAction = t.hasAttribute("data-conv-misheard") ? "misheard"
                     : t.hasAttribute("data-conv-private-channel") ? "private-channel"
                     : t.hasAttribute("data-conv-mode") ? "mode"
@@ -7517,9 +7517,6 @@
                     : t.hasAttribute("data-conv-charter-confirm") ? "charter-confirm"
                     : t.hasAttribute("data-conv-captions-toggle") ? "captions-toggle"
                     : t.hasAttribute("data-conv-evidence-btn") ? "evidence"
-                    : t.hasAttribute("data-conv-decree") ? "decree"
-                    : t.hasAttribute("data-conv-decree-confirm") ? "decree-confirm"
-                    : t.hasAttribute("data-conv-decree-cancel") ? "decree-cancel"
                     : t.hasAttribute("data-conv-propose-close") ? "propose-close"
                     : t.hasAttribute("data-conv-close-confirm") ? "close-confirm"
                     : t.hasAttribute("data-conv-close-decline") ? "close-decline"
