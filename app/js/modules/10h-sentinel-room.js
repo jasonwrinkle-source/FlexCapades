@@ -3399,7 +3399,11 @@
                 if (!descriptor || !descriptor.sessionId || env.to !== this.me ||
                     msg.sessionId !== descriptor.sessionId) break;
                 if (this.role === "host") {
-                    if (msg.action === "request" && ui.session === this &&
+                    if (msg.action === "consent" && ui.session === this &&
+                        voiceEligible(this, env.from, msg.scope)) {
+                        recordVoiceConsent(this, env.from,
+                            msg.consentGranted === true);
+                    } else if (msg.action === "request" && ui.session === this &&
                         voiceEligible(this, env.from, msg.scope)) voiceAfterAdmission(this, env.from);
                 } else if (env.from === this.hostId && this.admitted &&
                     msg.scope && msg.scope === voiceScopeFor(this) && validVoicePass(msg, descriptor.sessionId, msg.scope)) {
@@ -6594,6 +6598,7 @@
             }
             else if (t.matches("[data-room-voice-toggle]")) toggleVoice();
             else if (t.matches("[data-room-voice-mute]")) toggleVoiceMute();
+            else if (t.matches("[data-room-voice-consent]")) toggleVoiceConsent();
             else if (t.matches("[data-room-facilitator-bridge]")) toggleFacilitatorBridge();
             else if (t.closest && t.closest("[data-room-mcp-copy]")) copyMcpPrompt(card, t.closest("[data-room-mcp-copy]"));
             else if (t.closest && t.closest("[data-room-interview-me]")) copyMcpPrompt(card, t.closest("[data-room-interview-me]"));
@@ -10374,7 +10379,9 @@
     }
 
     /* Voice runtime: token service + LiveKit client adapter.
-       Joining voice is the consent; mic live, Mute one tap.
+       Joining voice is NOT transcription consent: each seat
+       grants/revokes facilitator mic transcription separately,
+       default off, stop anytime (seat consent UI 2026-12-20).
        The vendored LiveKit client (2.26.3) lazy-loads only on
        Join, and only after its fetched bytes match the pinned
        SHA-256 (same pin as steward-livekit/src/client-provider.js).
@@ -10604,6 +10611,85 @@
         record.promise = distributeVoiceCapabilities(id).finally(function () { record.busy = false; });
         return record.promise;
     }
+    function voiceConsentVanillaOk(s) {
+        var skin = syncSkinOf(s);
+        return /^[a-z0-9][a-z0-9_-]{0,63}$/.test(skin) &&
+            !/(^|[-_])(sex|kink|fetish|erotic|adult|nsfw|porn)/.test(skin) &&
+            skin !== "sexcapades" && skin !== "sex";
+    }
+    function voiceConsentSeatVeiled(s, id) {
+        var m = s && s.members && s.members[id];
+        if (!m || m.veil) return true;
+        var share = normalizeShareConsent(m.share, s.info);
+        return !!share.veiled;
+    }
+    function voiceConsentRecord(s, id) {
+        // Host-side record only; explicit true, Veiled forced off.
+        return !!(s && s.voiceConsent && s.voiceConsent[id] === true &&
+            !voiceConsentSeatVeiled(s, id) && voiceConsentVanillaOk(s));
+    }
+    function voiceConsentSeats(s, batch) {
+        return batch.seats.filter(x => x.kind === "person")
+            .map(x => ({ id: x.id, name: x.name,
+                veiled: voiceConsentSeatVeiled(s, x.id),
+                consentGranted: voiceConsentRecord(s, x.id) }));
+    }
+    async function relayVoiceConsent(s) {
+        var host = ui.voiceHost;
+        if (!s || s.role !== "host" || !host || !s.voice ||
+            host.sessionId !== s.voice.sessionId) return false;
+        var plan = voicePlanFor(s);
+        await Promise.all(plan.map(async function (batch) {
+            var seats = voiceConsentSeats(s, batch);
+            var res = await voicePost(s, { action: "assignment_update",
+                session_id: host.sessionId, host_secret: host.secret,
+                scope: batch.scope, seats: seats }).catch(() => null);
+            if (!res || !res.ok || !res.updated) {
+                await voicePost(s, { action: "assign_facilitator",
+                    session_id: host.sessionId, host_secret: host.secret,
+                    scope: batch.scope, skin: syncSkinOf(s),
+                    seats: seats }).catch(() => null);
+            }
+        }));
+        return true;
+    }
+    function recordVoiceConsent(s, id, granted) {
+        if (!s || s.role !== "host") return false;
+        s.voiceConsent = s.voiceConsent || {};
+        // A seat's own word only; host can never grant for them.
+        s.voiceConsent[id] = granted === true &&
+            !voiceConsentSeatVeiled(s, id) && voiceConsentVanillaOk(s);
+        relayVoiceConsent(s);
+        if (ui.session === s) renderLive(true);
+        return s.voiceConsent[id];
+    }
+    async function toggleVoiceConsent() {
+        var s = ui.session;
+        if (!s || !s.voice || !s.voice.enabled) return;
+        if (!voiceConsentVanillaOk(s)) {
+            status("Facilitator voice transcription is not available for this map.", true);
+            return;
+        }
+        var granted = !(s.voiceConsentOwn === true);
+        if (granted && (s.veil || voiceConsentSeatVeiled(s, s.me))) {
+            status("Veiled/private seats are never transcribed. Unveil first if you want to grant consent.", true);
+            return;
+        }
+        s.voiceConsentOwn = granted;
+        renderLive(true);
+        try {
+            if (s.role === "host") recordVoiceConsent(s, s.me, granted);
+            else await postVoice(s, s.hostId, { action: "consent",
+                sessionId: s.voice.sessionId, scope: voiceScopeFor(s),
+                consentGranted: granted });
+            status(granted
+                ? "Consent on: the facilitator AI may hear and transcribe your mic to respond. Stop anytime here."
+                : "Consent off: the facilitator AI will not transcribe your mic.");
+        } catch (_) {
+            s.voiceConsentOwn = !granted; renderLive(true);
+            status("Consent change could not reach the host; nothing changed.", true);
+        }
+    }
     async function distributeVoiceCapabilities(targetId) {
         var s = ui.session, host = ui.voiceHost;
         if (!s || s.role !== "host" || !host || !normalizeVoiceDescriptor(s.voice) ||
@@ -10643,10 +10729,7 @@
                 return voicePost(s, { action: "assign_facilitator",
                     session_id: host.sessionId, host_secret: host.secret,
                     scope: batch.scope, skin: syncSkinOf(s),
-                    seats: batch.seats.filter(x => x.kind === "person")
-                        .map(x => ({ id: x.id, name: x.name,
-                            consentGranted: !!(s.voiceConsent &&
-                                s.voiceConsent[x.id] === true) })) })
+                    seats: voiceConsentSeats(s, batch) })
                     .catch(function () { return null; });
             }));
             return true;
@@ -11328,6 +11411,38 @@
         html += voiceHtml(s, controls ? "controls" : "main");
         return html + "</p>" + (controls ? canonicalFilterHtml(s) : "");
     }
+    function voiceConsentHtml(s) {
+        if (!voiceConsentVanillaOk(s)) return "";
+        var on = s.voiceConsentOwn === true && !s.veil;
+        return ' <span data-room-voice-consent-wrap>' +
+            '<button type="button" class="action-btn' + (on ? " primary" : "") +
+            '" data-room-voice-consent aria-pressed="' + on + '">' +
+            (on ? "Stop AI transcription" : "Let AI hear me") + "</button>" +
+            '<details><summary>What this means</summary>' +
+            "Off by default. Joining voice or unmuting does not turn this on. " +
+            "If you turn it on, the facilitator AI hears and transcribes your " +
+            "microphone so it can respond in this room; the transcript is used " +
+            "by the facilitator for this session and is not shown to other " +
+            "participants as your words. Veiled/private seats are never " +
+            "transcribed. Stop anytime with the same button; stopping takes " +
+            "effect live.</details></span>";
+    }
+    function voiceConsentHostHtml(s) {
+        if (s.role !== "host" || !voiceConsentVanillaOk(s)) return "";
+        var rows = [];
+        voicePlanFor(s).forEach(function (batch) {
+            voiceConsentSeats(s, batch).forEach(function (seat) {
+                rows.push(esc(seat.name) + ": " +
+                    (seat.veiled ? "Veiled — never transcribed"
+                        : seat.consentGranted ? "AI transcription on"
+                        : "AI transcription off"));
+            });
+        });
+        if (!rows.length) return "";
+        return ' <span data-room-voice-consent-host>Seat consent ' +
+            "(each seat decides; host cannot override): " +
+            rows.join(" · ") + "</span>";
+    }
     function voiceHtml(s, surface) {
         var controls = surface === "controls";
         var v = normalizeVoiceDescriptor(s && s.voice);
@@ -11360,7 +11475,8 @@
         if (!v || !scope) return "";
         if (controls) {
             return (s.role === "host" || isBreakoutFacilitator(s))
-                ? ' <span data-room-voice-controls>' + facilitatorBridgeHtml(s) + '</span>'
+                ? ' <span data-room-voice-controls>' + facilitatorBridgeHtml(s) +
+                    voiceConsentHostHtml(s) + '</span>'
                 : "";
         }
         var joined = !!(typeof ui !== "undefined" && ui.voiceRoom &&
@@ -11372,7 +11488,7 @@
             (joined ? "Leave voice" : "Join " + label) + '</button>' +
             (joined ? '<button type="button" class="action-btn" data-room-voice-mute>' +
                 (ui.voiceRoom.muted ? "Unmute" : "Mute") + '</button>' : "") +
-            '</span>';
+            voiceConsentHtml(s) + '</span>';
     }
     function rosterInviteButton(s,id,gate) {
         var m=s.members[id];
