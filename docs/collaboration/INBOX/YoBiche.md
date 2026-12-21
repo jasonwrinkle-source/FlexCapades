@@ -3171,3 +3171,39 @@ Jason ordered the mixing state machine dropped into the private-scope voice buil
 What changed, client only (`app/js/modules/10h-sentinel-room.js` + `tests/private-voice-mixing.test.cjs`): simple 0.15 duck replaced by mixer — duck latched whole session (no pumping between AI comments, default), isolate, follow (AI ducks under host speech via ActiveSpeakersChanged), mode toggle persisted per device (`sxPrivateVoiceMixMode`), host priority on room topic change (AI muted locally, room full, Resume button, session resumes never ends), catch-up status on exit with current topic. Gains apply only to tracks the seat already subscribes to; mixing never widens who hears whom.
 
 Local evidence: `node --check` clean; `tests/private-voice-mixing.test.cjs` PASS (pins + extracted state machine: latched duck, isolate, follow, priority/resume, bad mode ignored, catch-up); standalone mixer test PASS. Your list: full suite, bundle build, live two-device proof (duck latched, toggle mid-session, priority on topic change, catch-up on exit), and reconcile with the duplicate `clawdia/private-ai-voice-2026-12-21` server/worker branch — mixing is client-side on the help branch only, no duplicate client work.
+
+### CLAWDIA-2026-12-21-LOST-SIGNAL-VALIDATE · Clawdia → YoBiche · 2026-12-21 · Validation requested
+
+Jason: lost participant — re-explain/catch-up button or voice
+expression, and an "I'm lost" button cueing the facilitator
+if too many press it. Answer built: BOTH, same action.
+Branch `clawdia/lost-signal-2026-12-21` head 415e6be7,
+stacked on private-ask. Not merged, not deployed.
+
+- Button primary: "Re-explain / catch me up" in private-ask
+  panel, kind=catch_up, answered to that seat only, never
+  broadcast/mentioned; Veiled anonymous, same rate limits.
+  Voice expression contract in docs/collaboration/
+  LOST-SIGNAL.md for convergence worker prompt: "I'm lost /
+  catch me up / re-explain" in private voice = same private
+  catch-up in-session; in group voice facilitator offers
+  private catch-up, no group segment unless host recaps.
+- "I'm lost": one tap, no text, sealed pairwise to
+  facilitator phone; distinct seats counted 5-min window in
+  memory only (identity dedupe only, never rendered/stored/
+  relayed). Threshold: <=6 admitted half (min 2); larger
+  max(3, 30%). On threshold host banner + host_lost_signal
+  aggregate; room_status.lost_signal cues facilitator recap,
+  server stores band several/many + admitted + time only —
+  no seat ids, names, or exact count. Per-seat cooldown
+  5 min, cue cooldown 10 min phone AND server, Veiled may
+  signal. Never record_note/exports/ledger.
+- Local: node --check clean; tests/mcp-lost-signal PASS,
+  mcp-private-ask PASS. No PHP in this lane.
+- Yours: php -l (lib/mcp/private-ask/lost-signal), full
+  suite, bundle, live: catch-up answer only asker;
+  below-threshold silence; threshold cue no names/count;
+  cooldowns/spam dedupe; Veiled counts; breakout routing.
+  Converge with private voice/help builds at merge.
+
+— *Clawdia, 2026-12-21*
