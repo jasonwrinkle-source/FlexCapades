@@ -8,7 +8,7 @@ const {createRequire} = require("node:module");
 const {compileFunction} = require("node:vm");
 const file = require.resolve("../app/js/modules/10h-sentinel-room.js");
 const source = fs.readFileSync(file, "utf8").replace("module.exports = api;", `
-    module.exports = Object.assign(api, {toggleVoice, toggleVoiceMute, distributeVoiceCapabilities});
+    module.exports = Object.assign(api, {toggleVoice, toggleVoiceMute, distributeVoiceCapabilities, holdTalkVoice, releaseTalkVoice, voiceChannelScope});
     relay = hooks.relay;
     voicePost = hooks.voicePost;
     loadLivekitClient = hooks.client;
@@ -202,4 +202,46 @@ test("veiling after granting consent re-relays revoke live",async()=>{
   const seat=update.seats.find(x=>x.id===p.me);
   assert.equal(seat.veiled,true);
   assert.equal(seat.consentGranted,false);
+});
+
+test("hold-to-talk is the voice floor: press joins+unmutes, release re-mutes",async()=>{
+  const {P,phone:p,calls,microphones}=await fixture();
+  assert.equal(P.voiceChannelScope(p),"whole");
+  const hold={}; P._ui._talkHold=hold;
+  assert.equal(await P.holdTalkVoice(hold),true);
+  assert.equal(hold.voiceLive,true);
+  assert.equal(P._ui.voiceRoom.muted,false);
+  assert.deepEqual(microphones,[true]);
+  // Publishing to the room never grants AI transcription consent.
+  assert(calls.filter(c=>c.action==="assign_facilitator")
+    .every(c=>c.seats.every(seat=>seat.consentGranted===false)));
+  assert(!p.voiceConsentOwn);
+  P._ui._talkHold=null;
+  await P.releaseTalkVoice(hold);
+  assert.deepEqual(microphones,[true,false]);
+  assert.equal(P._ui.voiceRoom.muted,true);
+  // A latched Unmute from before the hold survives release.
+  await P.toggleVoiceMute();
+  const hold2={}; P._ui._talkHold=hold2;
+  assert.equal(await P.holdTalkVoice(hold2),true);
+  assert.equal(hold2.wasMuted,false);
+  P._ui._talkHold=null;
+  await P.releaseTalkVoice(hold2);
+  assert.equal(microphones.at(-1),true);
+  assert.equal(P._ui.voiceRoom.muted,false);
+  // Private help active: room mic never opens from hold-to-talk.
+  P._ui.voiceHelp={};
+  const hold3={}; P._ui._talkHold=hold3;
+  assert.equal(await P.holdTalkVoice(hold3),false);
+  assert.equal(hold3.voiceLive,undefined);
+  P._ui.voiceHelp=null; P._ui._talkHold=null;
+  // Voice not enabled: no channel scope, dictation fallback path.
+  const saved=p.voice; p.voice=null;
+  assert.equal(P.voiceChannelScope(p),null);
+  p.voice=saved;
+  const src=fs.readFileSync(file,"utf8");
+  assert.match(src,/Dictating a comment instead \(fallback\)/);
+  assert.match(src,/Speaking \\u2014 release to mute/);
+  assert(!src.includes("identifies me as speaking"),
+    "short hold-to-talk label; explanation in tooltip");
 });

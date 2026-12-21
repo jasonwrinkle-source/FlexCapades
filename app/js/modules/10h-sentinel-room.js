@@ -7795,14 +7795,16 @@
                 setSharing({ audience: "private", scope: ui.session.share.scope, veiled: ui.session.veil });
             }
         });
-        /* One talk control (Jason, 2026-12-18): Hold to talk IS
-           tap-to-identify. Press/hold claims the speaker toggle
-           (steals from whoever held it) and dictates the comment;
-           release ends dictation, sends it, and clears the
-           speaker state. No second button. Document-level release
-           listeners survive the live re-render that claiming
-           triggers; the transcript is kept on the hold object for
-           the same reason. Keyboard: hold Space/Enter. */
+        /* One talk control (Jason, 2026-12-18; voice floor
+           2026-12-21): Hold to talk IS tap-to-identify and,
+           when the host has enabled voice, the voice-channel
+           floor — press claims identification and publishes
+           the mic, release mutes and clears identification.
+           Dictation into a comment is the fallback only when
+           voice is not enabled or the channel/mic fails, and
+           says so. Document-level release listeners survive
+           the live re-render that claiming triggers.
+           Keyboard: hold Space/Enter. */
         var endTalkHold = function () {
             var hold = ui._talkHold;
             if (!hold) return;
@@ -7811,6 +7813,7 @@
             document.removeEventListener("pointercancel", endTalkHold, true);
             window.removeEventListener("blur", endTalkHold);
             if (hold.rec) { try { hold.rec.stop(); } catch (e) { /* already stopped */ } }
+            if (hold.voiceLive) releaseTalkVoice(hold);
             tapFloor("release");
             var text = (hold.text || "").trim();
             var pauseCmd = pauseCommandOf(text);
@@ -7822,24 +7825,13 @@
             }, 350);
             renderLive(true);
         };
-        var startTalkHold = function (ev) {
-            var t = ev.target && ev.target.closest
-                ? ev.target.closest("[data-room-talk]") : null;
-            if (!t || ui._talkHold) return;
-            if (!ui.session) return;
-            if (ui.session.role !== "host" && !ui.session.admitted) {
-                status("Wait for host approval before identifying yourself as speaking.", true);
-                return;
-            }
-            ev.preventDefault();
-            var hold = ui._talkHold = { rec: null, text: "", dictating: false };
-            document.addEventListener("pointerup", endTalkHold, true);
-            document.addEventListener("pointercancel", endTalkHold, true);
-            window.addEventListener("blur", endTalkHold);
-            tapFloor("claim");
+        var startDictationFallback = function (hold, why) {
+            if (ui._talkHold !== hold) return;
             var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
             if (!SR) {
-                status("Speech recognition is not available in this browser — you are identified while you hold; type the comment instead.", true);
+                status(why + " Speech recognition is not available in this " +
+                    "browser — you are identified while you hold; " +
+                    "type the comment instead.", true);
                 renderLive(true);
                 return;
             }
@@ -7848,19 +7840,53 @@
                 rec.interimResults = true;
                 rec.onresult = function (e) {
                     var txt = "";
-                    for (var i = 0; i < e.results.length; i++) txt += e.results[i][0].transcript;
+                    for (var i = 0; i < e.results.length; i++)
+                        txt += e.results[i][0].transcript;
                     hold.text = txt;
                     var cta = card.querySelector("[data-room-comment-text]");
                     if (cta) cta.value = txt;
                 };
                 rec.onerror = function () {
                     hold.dictating = false;
-                    status("Hold to talk could not hear that — type the comment instead.", true);
+                    status("Hold to talk could not hear that — " +
+                        "type the comment instead.", true);
                     renderLive(true);
                 };
                 rec.start();
                 hold.dictating = true;
+                status(why + " Dictating a comment instead (fallback) — " +
+                    "release to send.");
             } catch (e) { hold.rec = null; }
+            renderLive(true);
+        };
+        var startTalkHold = function (ev) {
+            var t = ev.target && ev.target.closest
+                ? ev.target.closest("[data-room-talk]") : null;
+            if (!t || ui._talkHold) return;
+            if (!ui.session) return;
+            if (ui.session.role !== "host" && !ui.session.admitted) {
+                status("Wait for host approval before identifying " +
+                    "yourself as speaking.", true);
+                return;
+            }
+            ev.preventDefault();
+            var hold = ui._talkHold = { rec: null, text: "",
+                dictating: false, voiceLive: false };
+            document.addEventListener("pointerup", endTalkHold, true);
+            document.addEventListener("pointercancel", endTalkHold, true);
+            window.addEventListener("blur", endTalkHold);
+            tapFloor("claim");
+            if (voiceChannelScope(ui.session) && !ui.voiceHelp) {
+                holdTalkVoice(hold).then(function (ok) {
+                    if (!ok && ui._talkHold === hold)
+                        startDictationFallback(hold,
+                            "Voice channel unavailable.");
+                });
+            } else {
+                startDictationFallback(hold, ui.voiceHelp
+                    ? "Private voice is on, so the room channel stays muted."
+                    : "Voice is not enabled in this room.");
+            }
             renderLive(true);
         };
         card.addEventListener("pointerdown", startTalkHold);
@@ -11041,12 +11067,25 @@
         var line = holder
             ? (mine ? "You are identified as speaking." : esc(holder.name) + " is identified as speaking.")
             : "No speaker is identified right now.";
-        /* Short label (Jason, 2026-12-21): what holding does
-           lives in the tooltip/aria-label, not on the button. */
+        var voiceOn = !!voiceChannelScope(s);
         var label = holding
-            ? (ui._talkHold.dictating ? "Listening\u2026 release to send" : "Release to clear")
+            ? (ui._talkHold.joiningVoice ? "Joining voice\u2026 keep holding"
+                : ui._talkHold.voiceLive ? "Speaking \u2014 release to mute"
+                : ui._talkHold.dictating ? "Listening\u2026 release to send"
+                : "Hold to talk")
             : "Hold to talk";
-        var tip = "One control: press and hold to identify yourself as speaking (transfers from whoever was identified \u2014 steal, no waiting) and dictate a comment to the facilitator; release sends the comment and clears the identification. Identification only, not a gag: anyone may speak or comment at any time.";
+        var tip = "Press and hold to identify yourself as speaking" +
+            (holder && !mine ? " (transfers from " + holder.name + ")" : "") +
+            (voiceOn
+                ? " and publish your microphone into the voice channel; " +
+                  "release mutes and clears the identification. " +
+                  "Speaking in the channel is not AI transcription " +
+                  "consent \u2014 that stays the separate Let AI hear me grant."
+                : "; voice is not enabled in this room, so holding " +
+                  "dictates a comment to the facilitator and release " +
+                  "sends it and clears the identification.") +
+            " Identification only, not a gag: anyone may speak or " +
+            "comment at any time.";
         var btn = '<button type="button" class="action-btn primary" data-room-talk aria-pressed="' +
             (mine || holding ? "true" : "false") + '" aria-label="Hold to talk — ' + tip + '" data-ui-tooltip="' + tip + '" style="touch-action:none;user-select:none;-webkit-user-select:none">' +
             label + "</button>";
@@ -13205,15 +13244,71 @@
             return null;
         }
     }
+    async function setVoiceMic(vr, on) {
+        if (!vr || !vr.room || !vr.room.localParticipant) return false;
+        try {
+            await vr.room.localParticipant.setMicrophoneEnabled(on);
+            if (ui.voiceRoom === vr) { vr.muted = !on; renderLive(true); }
+            return true;
+        } catch (_) {
+            status("Microphone change failed. Check permission or leave voice.", true);
+            return false;
+        }
+    }
     async function toggleVoiceMute() {
         var vr = ui.voiceRoom;
         if (!vr || !vr.room || vr.changing) return;
         vr.changing = true;
-        try {
-            await vr.room.localParticipant.setMicrophoneEnabled(vr.muted);
-            if (ui.voiceRoom === vr) { vr.muted = !vr.muted; renderLive(true); }
-        } catch (_) { status("Microphone change failed. Check permission or leave voice.", true); }
+        try { await setVoiceMic(vr, vr.muted); }
         finally { vr.changing = false; }
+    }
+    /* Hold-to-talk voice floor (Jason, 2026-12-21): with the
+       voice channel enabled, holding the talk control IS the
+       floor — press joins voice if needed and publishes the
+       mic into the room/subgroup channel; release re-mutes
+       (restoring a latched Unmute from before the hold) and
+       clears speaker identification. Dictation into a comment
+       is only the fallback when voice is not enabled or the
+       channel/mic fails. Publishing to the room is not AI
+       transcription consent: "Let AI hear me" stays a separate
+       per-seat grant, default off, Veiled forced off, and the
+       host cannot override it. Private help active = no room
+       mic, so private speech cannot leak into the channel. */
+    function voiceChannelScope(s) {
+        return s && normalizeVoiceDescriptor(s.voice)
+            ? voiceScopeFor(s) : null;
+    }
+    async function holdTalkVoice(hold) {
+        var s = ui.session, scope = voiceChannelScope(s);
+        if (!scope || ui.voiceHelp) return false;
+        if (!ui.voiceRoom || ui.voiceRoom.scope !== scope) {
+            hold.joiningVoice = true; renderLive(true);
+            await toggleVoice();
+            hold.joiningVoice = false;
+            if (!ui.voiceRoom || ui.voiceRoom.scope !== scope) return false;
+            if (ui._talkHold !== hold) {
+                status("Joined voice, microphone off. Hold to talk to speak.");
+                renderLive(true);
+                return true;
+            }
+        }
+        var vr = ui.voiceRoom;
+        hold.voiceRoom = vr;
+        hold.wasMuted = vr.muted !== false;
+        if (hold.wasMuted && !(await setVoiceMic(vr, true))) return false;
+        if (ui._talkHold !== hold) {
+            if (hold.wasMuted) await setVoiceMic(vr, false);
+            return true;
+        }
+        hold.voiceLive = true;
+        status("You are speaking in the voice channel — release to mute.");
+        renderLive(true);
+        return true;
+    }
+    async function releaseTalkVoice(hold) {
+        if (!hold.voiceRoom || !hold.wasMuted) return;
+        if (ui.voiceRoom === hold.voiceRoom)
+            await setVoiceMic(hold.voiceRoom, false);
     }
 
     /* Private voice (Jason 2026-12-21): a participant poking
@@ -13465,8 +13560,9 @@
        the facilitator with no speaker-to-mic echo. Browser speech
        synthesis cannot be captured into a track, so it is only a
        local-speakers fallback when no broker audio is available,
-       and is labelled as such. Room speech reaches the LLM as
-       hold-to-talk comments via room_status picked_up_comments. */
+       and is labelled as such. Room speech reaches the LLM through consented-seat
+       transcription; dictated fallback comments and typed
+       comments arrive via room_status picked_up_comments. */
     function facilitatorBridgeState() {
         ui.facilitatorBridge = ui.facilitatorBridge || {
             on: false, room: null, scope: null, audioCtx: null,
@@ -13721,7 +13817,7 @@
                     b.on = true;
                     status("Facilitator voice bridge on — the bound chat AI speaks into " +
                         (scope === "whole" ? "whole-room" : "subgroup") +
-                        " voice via speak_to_room. Join voice yourself to hear it; hold-to-talk comments go back to it through room_status.");
+                        " voice via speak_to_room. Join voice yourself to hear it; typed and dictated-fallback comments go back to it through room_status.");
                     renderLive(true);
                     pumpFacilitatorSpeech();
                     return { ok: true, scope: scope };
