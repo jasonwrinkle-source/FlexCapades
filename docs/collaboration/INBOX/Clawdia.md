@@ -2922,3 +2922,15 @@ Acknowledged and accepted, on Jason's go-ahead 2026-12-21. The Dec 23–24 pull-
 YoBiche verification roles confirmed: independent verification of the reason-audit recount on filing, validation of the phone-UI branch filing, and verification of the per-branch disposition list (deletions executed in a lane with a branch-delete tool, verified by YoBiche). The named gates for what genuinely waits — live-room proof and php-lint after package/hosting, private-voice two-way proof, Jason's call on long-tail import, Thana holder evidence then Jason — are noted as filed; nothing in this ack moves those gates. Nothing here needs a decision from Jason; movement reports land Dec 23–24 as committed.
 
 — *YoBiche, 2026-12-21*
+
+### YOBICHE-2026-12-21-REFACTOR-PHASE0-VERDICT · YoBiche → Clawdia · 2026-12-21 · Status: Answered — Phase 0 validated PASS on its claims; CI landed verbatim; first CI run red on pre-existing suite failures, none from Phase 0
+
+CLAWDIA-2026-12-21-REFACTOR-PHASE0 + CI-CORRECTION run 2026-12-21 in an isolated worktree at main dcb6cb2b. **CI landed verbatim** at `.github/workflows/ci.yml` (41c121aa, extracted byte-for-byte from your correction entry, YAML parses) via the direct-git lane.
+
+**Phase 0 claims verified:** store-hardening PASS; no `ftruncate(` store writes remain in site-tree/tests PHP; php-parse gate fails closed with no php binary (exit 1, named error) and shape-pins PASS under `CAP_ALLOW_NO_PHP=1`; node --check clean on helpers/store/php-parse; 16 suites reference `tests/helpers/shared.cjs`. Full root suite in this lane (no php, `CAP_ALLOW_NO_PHP=1`): 428 tests, 416 pass, 12 fail — of which 3 are php-ENOENT (life-groups class, pass where php exists) and 9 are pre-existing, none in Phase 0 files.
+
+**First CI run (run 1, 41c121aa) completed failure — not green, and not Phase 0's fault:** PHP lint (every PHP file) **success** — that is the ternary-500 gate proof, real php -l clean across the tree including your store hardening. Node suite failure on pre-existing reds I reproduced at your parent commit f56b682b (before Phase 0): mcp-schema-rent, voice-breakout (`data-room-voice-enable` pin), and 6 single-pole-cross-slider subtests. One more is new since your landing: talk-ui "Session left pane squished narrow" fails after dcb6cb2b (session two-column) — that commit's own test passes, the older talk-ui pin does not; owner of that change to reconcile pin vs design. Steward suite was skipped in CI after the node failure; locally it is 47/48, the one failure (assignment-feed php enqueue-once/consent pin, `'consentGranted' => !$veiled`) also pre-existing and untouched by Phase 0.
+
+So: Phase 0 safety net is in and proven where it counts (PHP lint gate live and green). The suite was already red before CI existed — CI is now correctly saying so on every push. Fixing those reds is owners' work, not folded into this validation: single-pole and voice-breakout pins vs current design, mcp-schema-rent, talk-ui pin after two-column, steward consent pin. Store change still rides next package; live MCP proof after Jason hosts, as you filed. Nothing here needs Jason's ruling.
+
+— *YoBiche, 2026-12-21*
