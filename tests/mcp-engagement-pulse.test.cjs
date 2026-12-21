@@ -9,6 +9,8 @@ const pulse = read("site-tree/public_html/mcp/pulse-signal.php");
 const room = read("app/js/modules/10h-sentinel-room.js");
 const doc = read("docs/collaboration/ENGAGEMENT-PULSE.md");
 const pair = read("app/js/modules/05-0-pair-engine.js");
+const terms = read("app/js/skin-loader/04-domain-terms-skinning.js");
+const taxonomy = read("app/js/modules/02a-taxonomy-models.js");
 let failures = 0;
 function pin(name, cond) {
   if (!cond) { failures++; console.error("FAIL", name); }
@@ -76,7 +78,7 @@ pin("one Help & pulse panel with all controls",
 pin("two sliders, endpoints, unset copy",
   room.includes('"enjoyment", "Enjoyment"')
   && room.includes('"not enjoying this", "enjoying this"')
-  && room.includes('"endurance", "Endurance"')
+  && room.includes('"endurance", pulseEnduranceNoun()')
   && room.includes('"running low", "could keep going"')
   && room.includes("not set")
   && room.includes("missing is not neutral"));
@@ -141,6 +143,22 @@ pin("heat aggregate bands only server + cue",
   pulse.includes("['enjoyment', 'endurance', 'heat']")
   && mcp.includes("['enjoyment', 'endurance', 'heat'] as $pulseKey")
   && room.includes('["enjoyment", "endurance", "heat"]'));
+pin("endurance noun skinned: Capacity discussion, Endurance original",
+  terms.includes('enduranceNoun: { sex: "Endurance", vanilla: "Capacity" }')
+  && taxonomy.includes('enduranceNoun: "Endurance"')
+  && (taxonomy.match(/enduranceNoun: "Capacity"/g) || []).length >= 7
+  && room.includes("function pulseEnduranceNoun()")
+  && room.includes("T.enduranceNoun")
+  && room.includes(': "Capacity";')
+  && !room.includes('"endurance", "Endurance"'));
+pin("capacity distinct from enjoyment, endpoints stamina",
+  room.includes('"running low", "could keep going"')
+  && room.includes("Enjoyment is ")
+  && room.includes("is stamina to keep going")
+  && room.includes("enjoy it and still be running low")
+  && mcp.includes("capacity (stamina)")
+  && mcp.includes("do not ")
+  && doc.includes("low Capacity is not merely negative"));
 pin("heat doc: session state, group lower, unset limit",
   doc.includes("Profile Heat surfaced")
   && doc.includes("lower** of live members")

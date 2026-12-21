@@ -52,6 +52,14 @@
     getRatings: { sex: "Hot list · KinkTest · BDSMtest · Yes / No / Maybe · FetLife", vanilla: "Hot list", exact: true },
     heatMax: { sex: "Horndog", vanilla: "Burning" },
     heatMin: { sex: "Turned off", vanilla: "Withdrawn" },
+    /* Pulse ring 3 noun (Jason, 2026-12-21): Endurance is
+       the GibberWear original-context word (enduring
+       degradation/pain); in a discussion room the same
+       signal is stamina, so discussion skins say Capacity.
+       Sex keeps Endurance; a skin JSON terms override may
+       rename the vanilla form. Internal key stays
+       "endurance" everywhere (wire/storage unchanged). */
+    enduranceNoun: { sex: "Endurance", vanilla: "Capacity" },
     /* Session live roles (Jason, 2026-12-12): Sex keeps Dom/sub;
        every other skin Facilitator/Participant. Three keys for case:
        "Dom" / "Sub" capitalized, "sub" mid-sentence. */

@@ -8743,7 +8743,16 @@
        here — no invented synonym (Jason, 2026-12-21);
        Receive/Capacity (N, ring 3), the endurance of
        the three-ring example "(enjoyment, heat, endurance)"
-       RATE 80,60,-20 -> Endurance here. Heat/Intensity (H,
+       RATE 80,60,-20. Its noun is skinned (Jason,
+       2026-12-21): Endurance is the original-context word
+       (enduring degradation/pain); discussion skins say
+       Capacity — stamina to keep going, distinct from
+       Enjoyment (liking this): a seat can enjoy the talk
+       and be running low, or be enduring without enjoying.
+       Terminology dictionary enduranceNoun via
+       __SX_TERMS (Sex "Endurance", discussion "Capacity",
+       skin override allowed); internal key stays
+       "endurance". Heat/Intensity (H,
        ring 2) is the profile-level intensity, its noun
        skinned per skin (terminology dictionary heatNoun,
        e.g. Polis "Engagement", Fores "Devotion"), synced
@@ -8975,18 +8984,24 @@
             "profile tab; shown here, not a discussion slider.</p>" +
             share;
     }
+    function pulseEnduranceNoun() {
+        var T = (typeof window !== "undefined" &&
+            window.__SX_TERMS) || null;
+        return T && typeof T.enduranceNoun === "string" &&
+            T.enduranceNoun ? T.enduranceNoun : "Capacity";
+    }
     function pulseSliderHtml(s, key, label, lowLabel, highLabel) {
         var v = s.myPulse ? s.myPulse[key] : null;
         var unset = v === null || v === undefined;
         return '<label class="safety-hint" style="display:block">' +
-            "<strong>" + label + "</strong> " +
+            "<strong>" + esc(label) + "</strong> " +
             (unset ? "<em>not set</em>" : esc(String(v))) +
             '<span style="display:flex;align-items:center;gap:6px">' +
             "<span>" + lowLabel + "</span>" +
             '<input type="range" min="-100" max="100" step="5" ' +
             'style="flex:1' + (unset ? ";opacity:.45" : "") + '" ' +
             'data-room-pulse="' + key + '" value="' +
-            (unset ? 0 : v) + '" aria-label="' + label +
+            (unset ? 0 : v) + '" aria-label="' + esc(label) +
             ' pulse slider">' +
             "<span>" + highLabel + "</span></span></label>";
     }
@@ -9489,14 +9504,17 @@
             pulseCue +
             pulseSliderHtml(s, "enjoyment", "Enjoyment",
                 "not enjoying this", "enjoying this") +
-            pulseSliderHtml(s, "endurance", "Endurance",
+            pulseSliderHtml(s, "endurance", pulseEnduranceNoun(),
                 "running low", "could keep going") +
             profileHeatHtml(s) +
             '<div class="safety-row">' +
             '<button type="button" class="action-btn" ' +
             'data-room-pulse-clear>Clear pulse</button></div>' +
             '<p class="safety-hint">Pulse is how the discussion ' +
-            'itself is going — not a topic rating. Unset until ' +
+            'itself is going — not a topic rating. Enjoyment is ' +
+            'liking this; ' + esc(pulseEnduranceNoun()) +
+            ' is stamina to keep going — ' +
+            'you can enjoy it and still be running low. Unset until ' +
             'you move a slider; missing is not neutral. Only an ' +
             'aggregate can cue the facilitator, only if enough ' +
             'people signal; nobody is named and nothing is stored.</p>' +
