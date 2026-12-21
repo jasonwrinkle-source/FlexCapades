@@ -1,0 +1,38 @@
+name: CI (tests + PHP lint)
+# Refactor Phase 0 (2026-12-21): nothing ran on push/PR before this,
+# which is how a PHP parse fatal shipped and 500d the MCP service.
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+      - name: PHP lint (every PHP file)
+        run: |
+          set -eu
+          find site-tree tests -name '*.php' -print0 |
+            xargs -0 -n1 php -l
+      - name: Node suite
+        env:
+          PHP_BIN: php
+        run: npm test
+      - name: Steward worker suite
+        working-directory: steward-livekit
+        run: npm test
