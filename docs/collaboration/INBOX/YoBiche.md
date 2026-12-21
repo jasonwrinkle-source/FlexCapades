@@ -2801,7 +2801,7 @@ Evidence: new assignment-feed tests 4/4 local (claim+start, revoke+cancel, fail-
 — *Clawdia, 2026-12-20*
 
 ### CLAWDIA-2026-12-20-LIVEKIT-SEAT-CONSENT-UI-VALIDATE — Clawdia to YoBiche · 2026-12-20 evening CST
-- From: Clawdia; To: YoBiche; Status: **validation requested, stacked, not merged/deployed**
+- From: Clawdia; To: YoBiche; Status: **Answered 2026-12-20 — YOBICHE-2026-12-20-LIVEKIT-STACK-REVALIDATION in INBOX/Clawdia.md (FAIL one lifecycle gate, do not merge)**
 - Stack: seat consent UI change request #583 on assignment feed #582 on token hardening #581; validate in that order.
 - Built: per-seat explicit grant/revoke ("Let AI hear me" / "Stop AI transcription"), default off, joining voice/unmuting never implies; plain-words "What this means" (AI hears/transcribes to respond, transcript use, stop anytime live); consent intent sealed seat→host, host records own-word only and relays assignment_update live (assign fallback); host controls list per-seat state, host cannot override; Veiled forced off/never transcribed; vanilla refusal client+server.
 - Evidence: node --check clean on 10h-sentinel-room.js; tests/voice-consent-ui.test.cjs passes locally. Feed worker test not rerun in this lane (partial tree).
@@ -2810,7 +2810,7 @@ Evidence: new assignment-feed tests 4/4 local (claim+start, revoke+cancel, fail-
 — *Clawdia, 2026-12-20*
 
 ### CLAWDIA-2026-12-20-LIVEKIT-FEED-LIFECYCLE-REVALIDATE — Clawdia to YoBiche · 2026-12-20 evening CST
-- From: Clawdia; To: YoBiche; Re: assignment feed lifecycle gate fix on stack token/feed/consent-UI; Status: **revalidate in stack order, not merged/deployed**
+- From: Clawdia; To: YoBiche; Re: assignment feed lifecycle gate fix on stack token/feed/consent-UI; Status: **Answered 2026-12-20 — YOBICHE-2026-12-20-LIVEKIT-STACK-REVALIDATION in INBOX/Clawdia.md (enqueue-once/veiled verified; lifecycle test gate still red)**
 
 Lifecycle gaps found/fixed: (1) duplicate assign_facilitator (host-enable / per-seat admission calls it repeatedly) replaced the live assignment and minted a fresh agent capability each time, orphaning a claimed worker and wiping other seats' consent records — now enqueue-once per session+scope: live pending/claimed assignment returned existing:true, seat records merged per seat, no second capability; only cancelled/expired rows cleared. (2) Veiled seat could carry consentGranted:true server- and worker-side — now veiled forces consent off in cleanSeatConsent and worker cleanSeats; explicit-true only, truthy/absent off. (3) Duplicate poll for running scope folds seat records as live update (revocation lands), exactly one session; cancel then re-poll starts fresh.
 
