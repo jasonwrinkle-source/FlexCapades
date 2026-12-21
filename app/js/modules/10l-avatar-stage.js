@@ -85,9 +85,17 @@
        filtered down); receiver re-sanitizes. Size-capped so
        a photo cannot bloat the relay envelope. */
     var MAX_AVATAR_CHARS = 200000;
+    var MAX_PHOTOS = 8;
+    var MAX_PHOTOS_TOTAL_CHARS = 800000;
+    var setCache = {};
+    /* Whole photo set (Jason, 2026-12-21): all profile
+       photos travel in the join payload, avatar = first.
+       Per-photo cap, count cap, and total cap so the set
+       cannot bloat the relay; extras past the total are
+       dropped in order, never the avatar. */
     function sanitizeJoinAvatar(raw) {
         if (!raw || typeof raw !== "object") return null;
-        var out = { avatars: {} };
+        var out = { avatars: {}, photos: [] };
         var variants = raw.avatars && typeof raw.avatars === "object"
             ? raw.avatars : {};
         Object.keys(variants).slice(0, 4).forEach(function (k) {
@@ -98,8 +106,49 @@
             if (safe && safe.length <= MAX_AVATAR_CHARS)
                 out.avatars[k] = safe;
         });
+        var total = 0;
+        (Array.isArray(raw.photos) ? raw.photos : [])
+            .slice(0, MAX_PHOTOS).forEach(function (v) {
+                v = String(v || "");
+                if (!v || v.length > MAX_AVATAR_CHARS) return;
+                var safe = safeImageUrl(v);
+                if (!safe || safe.length > MAX_AVATAR_CHARS) return;
+                if (out.photos.length &&
+                    total + safe.length > MAX_PHOTOS_TOTAL_CHARS)
+                    return;
+                total += safe.length;
+                out.photos.push(safe);
+            });
+        if (!Object.keys(out.avatars).length && out.photos.length)
+            out.avatars.default = out.photos[0];
         if (!Object.keys(out.avatars).length) return null;
+        if (!out.photos.length)
+            out.photos = [out.avatars[Object.keys(out.avatars)[0]]];
+        setCache[out.photos[0]] = out.photos.slice();
         out.avatarVanillaSafe = !!raw.avatarVanillaSafe;
+        out.photosVanillaSafe = out.avatarVanillaSafe;
+        return out;
+    }
+    /* Photo set visible in this room: Veiled/flagged/hidden
+       show none; a vanilla room shows the set only when it
+       is vanilla-safe, never the Sex set. */
+    function photosFor(person, opts) {
+        person = person || {}; opts = opts || {};
+        if (person.anonymous || person.veil || person.flagged ||
+            opts.hidden) return [];
+        if (opts.vanilla && !person.avatarVanillaSafe &&
+            !person.photosVanillaSafe) return [];
+        var list = Array.isArray(person.photos) ? person.photos : [];
+        var out = [];
+        list.slice(0, MAX_PHOTOS).forEach(function (v) {
+            var safe = safeImageUrl(v);
+            if (safe) out.push(safe);
+        });
+        if (!out.length) {
+            var a = avatarFor(person, opts);
+            if (a.kind === "photo")
+                out = (setCache[a.src] || [a.src]).slice();
+        }
         return out;
     }
     function topicImageFor(topic) {
@@ -219,9 +268,13 @@
                 'column;align-items:center;justify-content:center;' +
                 'gap:12px;color:#fff">' +
                 (a.kind === "photo"
-                    ? '<img src="' + esc(a.src) + '" alt="' +
-                      esc(a.label) + '" style="max-width:92vw;' +
-                      'max-height:76vh;object-fit:contain">'
+                    ? photosFor(speaker, speakerOpts).map(
+                        function (src) {
+                            return '<img src="' + esc(src) +
+                              '" alt="' + esc(a.label) +
+                              '" style="max-width:92vw;' +
+                              'max-height:76vh;object-fit:contain">';
+                        }).join("")
                     : avatarHtml(speaker, 180, "", speakerOpts)) +
                 "<strong>" + esc(a.label) + "</strong>" +
                 '<button type="button" class="action-btn" ' +
@@ -340,7 +393,7 @@
     }
     var api = { avatarFor: avatarFor, initials: initials,
         safeImageUrl: safeImageUrl, topicImageFor: topicImageFor,
-        swapFocus: swapFocus, followUpOptions: followUpOptions, sanitizeJoinAvatar: sanitizeJoinAvatar, MAX_AVATAR_CHARS: MAX_AVATAR_CHARS,
+        swapFocus: swapFocus, followUpOptions: followUpOptions, sanitizeJoinAvatar: sanitizeJoinAvatar, photosFor: photosFor, MAX_AVATAR_CHARS: MAX_AVATAR_CHARS, MAX_PHOTOS: MAX_PHOTOS, MAX_PHOTOS_TOTAL_CHARS: MAX_PHOTOS_TOTAL_CHARS,
         panelHtml: panelHtml, handle: handle };
     if (typeof window !== "undefined") {
         window.SX = window.SX || {};

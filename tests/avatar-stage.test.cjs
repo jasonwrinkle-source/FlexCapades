@@ -79,11 +79,29 @@ test("default set filters down; vanilla-safe default; profile override", () => {
 });
 test("join avatar sanitize: variant, size cap, junk rejected", () => {
   const ok = av.sanitizeJoinAvatar({avatars:{questcapades:"https://x.test/q.png", "Bad Key":"https://x.test/b.png"}, avatarVanillaSafe:true});
-  assert.deepEqual(ok, {avatars:{questcapades:"https://x.test/q.png"}, avatarVanillaSafe:true});
+  assert.deepEqual(ok, {avatars:{questcapades:"https://x.test/q.png"}, photos:["https://x.test/q.png"], avatarVanillaSafe:true, photosVanillaSafe:true});
   assert.equal(av.sanitizeJoinAvatar({avatars:{default:"data:image/png;base64,"+"a".repeat(200001)}}), null);
   assert.equal(av.sanitizeJoinAvatar({avatars:{default:"javascript:alert(1)"}}), null);
   assert.equal(av.sanitizeJoinAvatar(null), null);
   // receiver variant selection: vanilla room never shows sex variant
   const m = {name:"S", avatars: ok.avatars, avatarVanillaSafe:true};
   assert.equal(av.avatarFor(m,{vanilla:true,skin:"questcapades"}).kind,"photo");
+});
+
+test("whole photo set: caps, avatar first, vanilla gate", () => {
+  const big = "data:image/png;base64," + "a".repeat(150000);
+  const raw = {avatars:{questcapades:"https://x.test/1.png"},
+    photos:["https://x.test/1.png","https://x.test/2.png",
+      "javascript:alert(1)", big, big, big, big, big, big],
+    avatarVanillaSafe:true};
+  const ok = av.sanitizeJoinAvatar(raw);
+  assert.equal(ok.photos[0], "https://x.test/1.png");
+  assert.equal(ok.photos[1], "https://x.test/2.png");
+  assert.ok(ok.photos.length <= 8);
+  assert.ok(ok.photos.reduce((n,s)=>n+s.length,0) <= 800000);
+  const m={name:"S",photos:ok.photos,avatarVanillaSafe:true};
+  assert.deepEqual(av.photosFor(m,{vanilla:true}), ok.photos);
+  assert.deepEqual(av.photosFor({...m,avatarVanillaSafe:false},{vanilla:true}), []);
+  assert.deepEqual(av.photosFor({...m,veil:true},{vanilla:false}), []);
+  assert.deepEqual(av.photosFor(m,{vanilla:false,hidden:true}), []);
 });

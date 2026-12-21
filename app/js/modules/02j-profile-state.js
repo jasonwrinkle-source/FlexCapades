@@ -407,19 +407,26 @@
             getProfileIdentity: (id) => sxProfileIdentity(id),
             getProfileAvatar: (id, skin) => {
                 if (!id) return null;
-                const first = pid => { const r = (dt[pid] || [])[0];
-                    return r && typeof r.data === "string" && r.data.length <= 200000 ? r.data : ""; };
-                const own = first(id);
-                if (own) return { avatars: { [skin || profileSkins[id] || "default"]: own },
+                // Whole photo set (Jason, 2026-12-21): every
+                // profile photo travels, avatar = first.
+                const setOf = pid => (dt[pid] || []).slice(0, 8)
+                    .map(r => r && typeof r.data === "string" &&
+                        r.data.length <= 200000 ? r.data : "")
+                    .filter(Boolean);
+                const own = setOf(id);
+                if (own.length) return {
+                    avatars: { [skin || profileSkins[id] || "default"]: own[0] },
+                    photos: own,
                     avatarVanillaSafe: (profileSkins[id] || skin) !== "sexcapades" };
                 // Global default filters down: same identity's
-                // photo on another profile, vanilla-safe only
-                // when that profile is not the Sex profile.
+                // photo set on another profile, vanilla-safe
+                // only when that profile is not the Sex profile.
                 const uuid = profileUuids[id];
                 const donor = uuid && Object.keys(dt).find(pid =>
-                    pid !== id && profileUuids[pid] === uuid && first(pid));
+                    pid !== id && profileUuids[pid] === uuid && setOf(pid).length);
                 if (!donor) return null;
-                return { avatars: { default: first(donor) },
+                const set = setOf(donor);
+                return { avatars: { default: set[0] }, photos: set,
                     avatarVanillaSafe: profileSkins[donor] !== "sexcapades" };
             },
             getProfileDetails: (id) => id ? { name: wt[id]||'', about: nt[id]||'', terms: it[id]||'', gender: rt[id]||[], pronouns: pz[id]||'', orientation: ot[id]||[], role: st[id]||[], labels: sxSelfLabels[id]||[], age: lt[id]||'', location: ct[id]||'', contact: ut[id]||null } : null,
