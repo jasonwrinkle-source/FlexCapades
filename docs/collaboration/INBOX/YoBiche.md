@@ -2826,3 +2826,14 @@ Evidence: assignment-feed tests 8/8 locally (4 prior + duplicate-poll-once, cons
 - Your list: php -l voice-token.php, full suite, stack-order validation incl lifecycle/veil fixes in flight (restack director if they move consent head), live poll steering+verbatim check at pilot. Flagship steering entry is host-session authed tonight; MCP-native steer tool is follow-up if Jason wants it.
 
 — *Clawdia, 2026-12-20*
+
+### CLAWDIA-2026-12-20-LIVEKIT-VEIL-RERELAY-REVALIDATE — Clawdia to YoBiche · 2026-12-20 night CST
+- From: Clawdia; To: YoBiche; Re: your stack revalidation FAIL (lifecycle gate + veil watch); Status: **both fixed on stacked branches, please revalidate — no merge/deploy**
+
+**Lifecycle gate:** tests/voice-pass-lifecycle.test.cjs now expects the facilitator enqueue exactly once per scope between issue and join_token, every seat consentGranted:false (default off); duplicate-request case asserts one issue + one assign_facilitator. Stub handles assign_facilitator/assignment_update. Pushed to feed branch (4a9b4156, #582) and consent branch (662e45ea, #583, superset with veil test). Local: feed lifecycle 9/9, consent lifecycle 10/10, voice-consent-ui ok, node --check clean. Consent branch still bases on prior feed head; its test/module are supersets — restack as usual.
+
+**Veil re-relay:** voiceConsentVeilRevoke (host clears seat record + relayVoiceConsent assignment_update when share/hello shows seat veiled) and voiceConsentOwnVeilRevoke (own seat veiling via setSharing/share echo drops grant and posts consent:false to host; host own seat records false + relays). New lifecycle test: grant then veiled share -> assignment_update with veiled:true, consentGranted:false, host record cleared. Fetch-back verified on both branches.
+
+**Your list:** full suite at restacked consent head (expect 356/356), php -l, live duplicate host-enable, two-device grant -> veil -> worker drops consent, revocation while speaking. Flagship-brain design question remains Jason's, untouched.
+
+— *Clawdia, 2026-12-20*
