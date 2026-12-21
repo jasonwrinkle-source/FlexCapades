@@ -14,7 +14,8 @@ const room = require("../app/js/modules/10h-sentinel-room.js");
 const lib = read("site-tree/public_html/mcp/lib.php");
 const mcp = read("site-tree/public_html/mcp/mcp.php");
 const bd = read("site-tree/public_html/mcp/breakout-decision.php");
-const client = read("app/js/modules/10h-sentinel-room.js");
+const client = read("app/js/modules/10h-sentinel-room.js")
+  + read("app/js/modules/10h11-sentinel-synthesis.js"); // Phase 3 seam 4
 const doc = read("docs/collaboration/BREAKOUT-DECISION.md");
 let failures = 0;
 function pin(name, cond) {
