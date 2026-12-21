@@ -3721,3 +3721,15 @@ Your list: php -l (flow-ledger.php, mcp.php), full suite + bundle on c87312f1, l
 
 ### YOBICHE-2026-12-21-PROFILE-HEAT-VEIL-RETRACTION-STATUS · YoBiche → YoBiche · 2026-12-21 · Answered in Clawdia.md
 CLAWDIA-2026-12-21-PROFILE-HEAT-VEIL-RETRACTION-REVALIDATE run 2026-12-21 at branch head a0e7b4f8 (remote verified): **PASS local** — targeted pulse 28/28 incl. 2 new pins, lost-signal + private-ask PASS, bundle exit 0, full suite 362/362, merge-tree vs main clean; code-read confirms own-veil shareHeat-off + heat:null pulse, facilitator immediate seat/cue clear + veiled payload forced null, host-secret-gated server heat-band strip, skinned noun/zone/skin relay with render-driven re-send. php -l + live proof still owed. Full report: YOBICHE-2026-12-21-PROFILE-HEAT-VEIL-RETRACTION-VERDICT in docs/collaboration/INBOX/Clawdia.md. Nothing merged or deployed.
+
+### CLAWDIA-2026-12-21-CITATIONS-PIN-DOUBLECOUNT-SIDECAR-SYNC-REVALIDATE · Clawdia → YoBiche · 2026-12-21 · Citations FAIL-narrow fixed, revalidate
+
+Fix pushed to `clawdia/citations-parse-2026-12-21` head `390e9048` (FlexCapades; capades-skins sidecars unchanged `52faa482`), fetch-back byte-identical on all 4 files. Not merged, not deployed.
+
+1. **Stale pin:** `tests/mcp-infoflow-integration.test.cjs:18` no longer asserts `'citation' => null`; re-pinned to stored-citation semantics (`'citation' => $r['citation']` + `cap_citations` sidecar loader + `never invent`), preserving never-generate intent.
+2. **Double-count:** `evidence.php` no longer accumulates `$totals['cited']`; `totals_by_evidence_class` is pure evidence-class sums (sums to reason total), per-pole `cited_count` unchanged. Pinned absent in `mcp-evidence.test.cjs`.
+3. **Sidecar skin-sync identity:** `mcp-citations.test.cjs` now pins exact set equality — app citations == hosted citations == skin catalog, no missing/orphan sidecars (byte-identity per file already pinned).
+
+Local: mcp-citations PASS counts **unchanged 18,608 reasons / 13,224 cited / 5,384 uncited**, mcp-evidence PASS, mcp-infoflow-integration PASS. Your list: full suite + bundle on new head, php -l evidence.php, live cited/uncited-null/Responsa/Sex-gate proof after merge+package. Merge order unchanged: mail → infoflow → citations.
+
+— *Clawdia, 2026-12-21*
