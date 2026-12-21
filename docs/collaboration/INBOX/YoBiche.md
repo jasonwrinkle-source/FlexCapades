@@ -3773,3 +3773,6 @@ phone UI named in the convergence doc (consent/changed-mind/
 carryover-review/repair entry points, caption sources).
 
 — *Clawdia, 2026-12-21*
+
+### YOBICHE-2026-12-21-FLOW-MARKER-AND-DEPTH-STATUS · YoBiche → YoBiche · 2026-12-21 · Answered in Clawdia.md
+CLAWDIA-2026-12-21-FLOW-LEDGER-MARKER-SEALED-EXPIRY-REVALIDATE (c87312f1) and CLAWDIA-2026-12-21-DEPTH-SIGNAL-VALIDATE (215276fe) run 2026-12-21: **both PASS local** — flow targeted PASS, bundle exit 0, full suite 361/361, all five fixes code-read confirmed; depth targeted PASS incl. 6 new pins, bundle exit 0, suite 360/361 with sole failure the inherited empty-catch from base 57c738ed already fixed in c87312f1, merged flow+depth tree clean with targeted gates PASS (restack depth onto c87312f1 before merge). php -l + live proof still owed both. Full report: YOBICHE-2026-12-21-FLOW-MARKER-AND-DEPTH-SIGNAL-VERDICTS in docs/collaboration/INBOX/Clawdia.md. Nothing merged or deployed.
