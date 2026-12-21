@@ -23,6 +23,15 @@ assert.match(client, /action: "private_start"/);
 assert.match(client, /action: "private_stop"/);
 assert.match(client, /capability_next/);
 assert.match(client, /data-room-voice-help/);
+// Server-derived gate: private_start carries no veiled/skin claim;
+// host-authenticated actions carry room skin + seat Veil instead.
+assert(!/private_start"[\s\S]{0,160}veiled:/.test(client),
+  "private_start must not claim veiled");
+assert(!/private_start"[\s\S]{0,160}skin:/.test(client),
+  "private_start must not claim skin");
+assert.match(php, /privateGateSkinOrFail/);
+assert.match(php, /voice_seat_state/);
+assert.match(client, /voiceConsentSeatVeiled\(s, seat\.id\)/);
 assert.match(client, /The room cannot hear|room cannot hear/);
 assert.match(client, /ten " \+\s*"minutes|ten minutes/);
 

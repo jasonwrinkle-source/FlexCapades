@@ -28,8 +28,8 @@ private path as participants; no broadcast rights come with it.
    hidden / refused.
 2. Client ensures it holds a voice pass (requesting one the
    same way Join voice does if needed), then POSTs
-   `{action:"private_start", capability, consent:true,
-   veiled:false, skin}`. No host relay: the seat proves itself
+   `{action:"private_start", capability, consent:true}`.
+   No host relay for content: the seat proves itself
    with its own single-use capability, so the host neither
    hears nor approves content.
 3. Response `{scope, private_capability, capability_next, …}`.
@@ -57,9 +57,14 @@ private path as participants; no broadcast rights come with it.
 
 ## Guardrails and caps (reconciled)
 
-- Consent explicit-true in the start act; Veiled refused
-  server-side and in UI; vanilla law verified server-side
-  and in the worker.
+- Consent explicit-true in the start act. Veil and vanilla
+  are derived server-side from host-authenticated room/seat
+  records (session skin + per-seat Veil state, recorded at
+  host_register / issue / assign / assignment_update and on
+  every Veil transition); private_start veiled/skin claims
+  are ignored, unknown gate state fails closed, and a Veil
+  or adult-skin transition cancels live private assignments.
+  Vanilla law also verified in the worker.
 - Transcript in-memory ring only, cleared on close. No
   `record_note`, no flagship readback, no director steering,
   no room tools, no escalation. Host sees no content and may
@@ -90,5 +95,7 @@ private path as participants; no broadcast rights come with it.
 php -l, full suite, bundle build, live two-phone proof:
 private inaudible in room, duck/isolate/follow levels, room
 mic mute/restore, priority pause/resume, catch-up, busy cap,
-veiled/adult refusals, host broadcast unchanged. Worker
+veiled/adult refusals incl. forged private_start claims and
+mid-session Veil transition cancelling private voice, host
+broadcast unchanged. Worker
 deploy + Jason's account word still gate any live AI voice.

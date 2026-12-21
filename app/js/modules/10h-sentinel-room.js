@@ -2915,8 +2915,9 @@
                 m.authority = m.consoleOnly ? "none"
                     : env.from === this.me ? "enrolled"
                     : claimAuthority(m.profileUuid, m.deviceFp, loadProfileDevices());
+                var veilWas = !!m.veil;
                 m.veil = !!msg.veil;
-                if (m.veil) voiceConsentVeilRevoke(this, env.from);
+                if (m.veil !== veilWas) voiceConsentVeilRevoke(this, env.from);
                 // Preregistered seat binding: participant-confirmed
                 // claim checked against the expected group carried
                 // in room info (host) — mismatch warns, never merges.
@@ -3251,6 +3252,9 @@
                 }
                 m.share = nextShare;
                 m.veil = nextShare.veiled;
+                if (nextShare.veiled !== prevShare.veiled) {
+                    voiceConsentVeilRevoke(this, env.from);
+                }
                 if (nextShare.veiled) {
                     voiceConsentVeilRevoke(this, env.from);
                     if (env.from === this.me) voiceConsentOwnVeilRevoke(this);
@@ -10575,7 +10579,7 @@
         if (!key) key = rememberedVoiceHostKey();
         if (!key) { status("Enter the host voice key first.", true); return Promise.resolve(null); }
         return voicePost(s, { action: "host_register", tenant_key: key,
-            room: s.code, host_seat: s.me }).then(function (res) {
+            room: s.code, host_seat: s.me, skin: syncSkinOf(s) }).then(function (res) {
             if (!res.ok) { status(res.error || "Voice could not be enabled.", true); return null; }
             if (ui.session !== s) return null;
             rememberVoiceHostKey(key);
@@ -10663,7 +10667,8 @@
             var seats = voiceConsentSeats(s, batch);
             var res = await voicePost(s, { action: "assignment_update",
                 session_id: host.sessionId, host_secret: host.secret,
-                scope: batch.scope, seats: seats }).catch(() => null);
+                scope: batch.scope, skin: syncSkinOf(s),
+                seats: seats }).catch(() => null);
             if (!res || !res.ok || !res.updated) {
                 await voicePost(s, { action: "assign_facilitator",
                     session_id: host.sessionId, host_secret: host.secret,
@@ -10687,10 +10692,13 @@
     // clears the seat record and re-relays assignment_update so
     // the worker drops consentGranted promptly, not at next relay.
     function voiceConsentVeilRevoke(s, id) {
-        if (!s || s.role !== "host" || !s.voiceConsent ||
-            s.voiceConsent[id] !== true ||
-            !voiceConsentSeatVeiled(s, id)) return false;
-        s.voiceConsent[id] = false;
+        // Any Veil transition relays host-authenticated gate
+        // state to the server, consent or not: private voice
+        // derives Veil server-side, so stale state must not
+        // outlive the transition in either direction.
+        if (!s || s.role !== "host") return false;
+        s.voiceConsent = s.voiceConsent || {};
+        if (voiceConsentSeatVeiled(s, id)) s.voiceConsent[id] = false;
         relayVoiceConsent(s);
         if (ui.session === s) renderLive(true);
         return true;
@@ -10745,7 +10753,14 @@
             if (!plan.length) return false;
             await Promise.all(plan.map(async function (batch) {
                 var res = await voicePost(s, { action: "issue", session_id: host.sessionId,
-                    host_secret: host.secret, scope: batch.scope, seats: batch.seats });
+                    skin: syncSkinOf(s),
+                    host_secret: host.secret, scope: batch.scope,
+                    seats: batch.seats.map(function (seat) {
+                        return seat.kind === "person"
+                            ? Object.assign({}, seat,
+                                { veiled: voiceConsentSeatVeiled(s, seat.id) })
+                            : seat;
+                    }) });
                 if (!res.ok || !Array.isArray(res.capabilities)) throw Error("Issue failed");
                 await Promise.all(batch.seats.map(async function (seat) {
                     var c = res.capabilities.find(x => x.seat === seat.id && x.kind === seat.kind && x.scope === batch.scope);
@@ -11052,8 +11067,7 @@
             }
             var seatCap = s.voiceCapability; s.voiceCapability = null;
             var started = await voicePost(s, { action: "private_start",
-                capability: seatCap.capability, consent: true,
-                veiled: false, skin: syncSkinOf(s) });
+                capability: seatCap.capability, consent: true });
             if (started && started.capability_next)
                 s.voiceCapability = Object.assign({}, seatCap,
                     { capability: String(started.capability_next) });

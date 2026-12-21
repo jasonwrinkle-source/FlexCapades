@@ -84,6 +84,21 @@ $db->exec('CREATE TABLE IF NOT EXISTS voice_capabilities (
     cap_hash TEXT PRIMARY KEY, session_id TEXT NOT NULL, seat TEXT NOT NULL,
     scope TEXT NOT NULL, kind TEXT NOT NULL, display_name TEXT NOT NULL,
     expires_at INTEGER NOT NULL, used_at INTEGER)');
+$sessionCols = [];
+$colRes = $db->query('PRAGMA table_info(voice_sessions)');
+while ($col = $colRes->fetchArray(SQLITE3_ASSOC)) $sessionCols[] = $col['name'];
+if (!in_array('skin', $sessionCols, true)) {
+    $db->exec("ALTER TABLE voice_sessions ADD COLUMN skin TEXT NOT NULL DEFAULT ''");
+}
+/* Server-derived private-voice gate: room skin and per-seat Veil
+   state are recorded only from host-authenticated room actions
+   (host_register / issue / assign_facilitator /
+   assignment_update). A participant's private_start claims about
+   skin or Veil are ignored entirely. */
+$db->exec('CREATE TABLE IF NOT EXISTS voice_seat_state (
+    session_id TEXT NOT NULL, seat TEXT NOT NULL,
+    veiled INTEGER NOT NULL DEFAULT 1, updated_at INTEGER NOT NULL,
+    PRIMARY KEY (session_id, seat))');
 $capCols = [];
 $colRes = $db->query('PRAGMA table_info(voice_capabilities)');
 while ($col = $colRes->fetchArray(SQLITE3_ASSOC)) $capCols[] = $col['name'];
@@ -120,6 +135,8 @@ $db->exec('DELETE FROM voice_capabilities WHERE expires_at < ' . $now);
 $db->exec('DELETE FROM voice_sessions WHERE expires_at < ' . $now);
 $db->exec('DELETE FROM voice_assignments WHERE expires_at < ' . $now);
 $db->exec('DELETE FROM voice_setup_attempts WHERE created_at < ' . ($now - 86400));
+$db->exec('DELETE FROM voice_seat_state WHERE session_id NOT IN
+    (SELECT session_id FROM voice_sessions)');
 /* Private AI voice (Jason 2026-12-21): one participant's full-duplex
    voice conversation with the AI in scope private-<seat>, its own
    LiveKit room holding only that seat and the agent. Starts are
@@ -386,12 +403,16 @@ if ($action === 'host_register') {
     }
     $room = $input['room'] ?? ''; $hostSeat = $input['host_seat'] ?? '';
     if (!vId($room, 64) || !vId($hostSeat)) vfail(400, 'Invalid room or host seat');
+    $skin = strtolower(trim((string)($input['skin'] ?? '')));
+    if ($skin !== '' && !preg_match('/^[a-z0-9][a-z0-9_-]{0,63}$/', $skin)) {
+        vfail(400, 'Invalid skin');
+    }
     $ttl = max(600, min(12 * 3600, intval($tenant['session_ttl_seconds'] ?? 6 * 3600)));
     $sessionId = vB64u(random_bytes(18));
     $secret = vB64u(random_bytes(32));
     $stmt = $db->prepare('INSERT INTO voice_sessions
-        (session_id, tenant, room, host_seat, secret_hash, created_at, expires_at)
-        VALUES (:id, :tenant, :room, :host, :hash, :now, :exp)');
+        (session_id, tenant, room, host_seat, secret_hash, created_at, expires_at, skin)
+        VALUES (:id, :tenant, :room, :host, :hash, :now, :exp, :skin)');
     $stmt->bindValue(':id', $sessionId, SQLITE3_TEXT);
     $stmt->bindValue(':tenant', $tenantName, SQLITE3_TEXT);
     $stmt->bindValue(':room', $room, SQLITE3_TEXT);
@@ -399,6 +420,7 @@ if ($action === 'host_register') {
     $stmt->bindValue(':hash', vHash($secret), SQLITE3_TEXT);
     $stmt->bindValue(':now', $now, SQLITE3_INTEGER);
     $stmt->bindValue(':exp', $now + $ttl, SQLITE3_INTEGER);
+    $stmt->bindValue(':skin', $skin, SQLITE3_TEXT);
     $stmt->execute();
     echo json_encode(['ok' => true, 'session_id' => $sessionId,
         'host_secret' => $secret, 'expires_at' => $now + $ttl,
@@ -439,6 +461,13 @@ if ($action === 'issue') {
     if ($scope !== 'whole' && count($seats) > $maxP) {
         vfail(400, 'Subgroup voice room is capped at ' . $maxP . ' seats.', ['code' => 'voice_room_cap']);
     }
+    $issueSkin = strtolower(trim((string)($input['skin'] ?? '')));
+    if (!isPrivateScope($scope)) {
+        recordVoiceGate($db, $session['session_id'], $issueSkin,
+            cleanSeatConsent($seats), $now);
+    }
+    $gateSkin = $issueSkin !== '' ? $issueSkin
+        : strtolower(trim((string)($session['skin'] ?? '')));
     $capTtl = max(120, min(3600, intval($tenant['capability_ttl_seconds'] ?? 900)));
     $out = [];
     foreach ($seats as $seat) {
@@ -451,6 +480,8 @@ if ($action === 'issue') {
         // Mic-transcription consent is explicit per seat and
         // defaults off; joining voice alone never implies it.
         $consent = $kind === 'person'
+            && (($seat['veiled'] ?? false) !== true)
+            && isVanillaSkin($gateSkin)
             && (($seat['consent'] ?? false) === true
                 || ($seat['consentGranted'] ?? false) === true) ? 1 : 0;
         $storedName = storedDisplayName($dataDir, $name);
@@ -481,7 +512,8 @@ if ($action === 'issue') {
 if ($action === 'join_token') {
     $cap = $input['capability'] ?? '';
     if (!is_string($cap) || strlen($cap) < 20) vfail(400, 'Capability required');
-    $stmt = $db->prepare('SELECT c.*, s.tenant, s.room FROM voice_capabilities c
+    $stmt = $db->prepare('SELECT c.*, s.tenant, s.room, s.skin AS session_skin
+        FROM voice_capabilities c
         JOIN voice_sessions s ON s.session_id = c.session_id
         WHERE c.cap_hash = :hash');
     $stmt->bindValue(':hash', vHash($cap), SQLITE3_TEXT);
@@ -489,6 +521,12 @@ if ($action === 'join_token') {
     if (!$row) vfail(403, 'Voice capability not recognized or expired.', ['code' => 'bad_capability']);
     $tenant = $tenants[$row['tenant']] ?? null;
     if (!tenantConfigReady($tenant, $dataDir)) vfail(503, 'Host voice account gone or incomplete.', ['code' => 'voice_not_configured']);
+    if ($row['kind'] === 'person' && isPrivateScope((string)$row['scope'])) {
+        // Re-derive at join: a Veil/adult transition after
+        // private_start must not leave a joinable private room.
+        privateGateSkinOrFail($db, $row['session_id'], $row['seat'],
+            $row['session_skin'] ?? '');
+    }
     // Single-use: claim atomically; a replayed capability is
     // refused and the caller must use capability_next instead.
     $stmt = $db->prepare('UPDATE voice_capabilities SET used_at = :now
@@ -572,13 +610,87 @@ function validVoiceScope($scope) {
 function isPrivateScope($scope) {
     return is_string($scope) && str_starts_with($scope, 'private-');
 }
+function isVanillaSkin($skin) {
+    return is_string($skin)
+        && preg_match('/^[a-z0-9][a-z0-9_-]{0,63}$/', $skin)
+        && !preg_match('/(^|[-_])(sex|kink|fetish|erotic|adult|nsfw|porn)/', $skin)
+        && $skin !== 'sexcapades' && $skin !== 'sex';
+}
 function vanillaSkinOrFail($skin) {
-    if (!preg_match('/^[a-z0-9][a-z0-9_-]{0,63}$/', $skin)
-        || preg_match('/(^|[-_])(sex|kink|fetish|erotic|adult|nsfw|porn)/', $skin)
-        || $skin === 'sexcapades' || $skin === 'sex') {
+    if (!isVanillaSkin($skin)) {
         vfail(403, 'Facilitator voice is not available for this map.',
             ['code' => 'vanilla_law_refused']);
     }
+}
+/* Record host-authenticated room gate state. $cleanSeats is
+   cleanSeatConsent() output keyed seat-<id>. A transition to
+   Veiled, or to a non-vanilla skin, cancels any live private
+   assignment it disqualifies — the gate is not start-only. */
+function recordVoiceGate($db, $sessionId, $skin, $cleanSeats, $now) {
+    $skin = strtolower(trim((string)$skin));
+    if (preg_match('/^[a-z0-9][a-z0-9_-]{0,63}$/', $skin)) {
+        $stmt = $db->prepare('UPDATE voice_sessions SET skin = :skin
+            WHERE session_id = :sid');
+        $stmt->bindValue(':skin', $skin, SQLITE3_TEXT);
+        $stmt->bindValue(':sid', $sessionId, SQLITE3_TEXT);
+        $stmt->execute();
+        if (!isVanillaSkin($skin)) {
+            $stmt = $db->prepare("UPDATE voice_assignments
+                SET status = 'cancelled', updated_at = :now
+                WHERE session_id = :sid AND scope LIKE 'private-%'
+                AND status IN ('pending','claimed')");
+            $stmt->bindValue(':now', $now, SQLITE3_INTEGER);
+            $stmt->bindValue(':sid', $sessionId, SQLITE3_TEXT);
+            $stmt->execute();
+        }
+    }
+    foreach ((array)$cleanSeats as $key => $rec) {
+        if (!str_starts_with((string)$key, 'seat-')) continue;
+        $seat = substr((string)$key, 5);
+        if (!vId($seat)) continue;
+        $veiled = (($rec['veiled'] ?? false) === true) ? 1 : 0;
+        $stmt = $db->prepare('INSERT INTO voice_seat_state
+            (session_id, seat, veiled, updated_at)
+            VALUES (:sid, :seat, :veiled, :now)
+            ON CONFLICT(session_id, seat) DO UPDATE SET
+            veiled = excluded.veiled, updated_at = excluded.updated_at');
+        $stmt->bindValue(':sid', $sessionId, SQLITE3_TEXT);
+        $stmt->bindValue(':seat', $seat, SQLITE3_TEXT);
+        $stmt->bindValue(':veiled', $veiled, SQLITE3_INTEGER);
+        $stmt->bindValue(':now', $now, SQLITE3_INTEGER);
+        $stmt->execute();
+        if ($veiled === 1) {
+            $stmt = $db->prepare("UPDATE voice_assignments
+                SET status = 'cancelled', updated_at = :now
+                WHERE session_id = :sid AND scope = :scope
+                AND status IN ('pending','claimed')");
+            $stmt->bindValue(':now', $now, SQLITE3_INTEGER);
+            $stmt->bindValue(':sid', $sessionId, SQLITE3_TEXT);
+            $stmt->bindValue(':scope', 'private-' . $seat, SQLITE3_TEXT);
+            $stmt->execute();
+        }
+    }
+}
+/* Derive the private-voice gate from server records only:
+   session skin + seat Veil state, both host-authenticated.
+   Unknown state fails closed. Returns the server skin. */
+function privateGateSkinOrFail($db, $sessionId, $seat, $sessionSkin) {
+    $stmt = $db->prepare('SELECT veiled FROM voice_seat_state
+        WHERE session_id = :sid AND seat = :seat');
+    $stmt->bindValue(':sid', $sessionId, SQLITE3_TEXT);
+    $stmt->bindValue(':seat', $seat, SQLITE3_TEXT);
+    $rec = $stmt->execute()->fetchArray(SQLITE3_ASSOC);
+    $skin = strtolower(trim((string)$sessionSkin));
+    if (!$rec || $skin === '') {
+        vfail(403, 'Private voice gate state is not established for this seat.',
+            ['code' => 'private_gate_unknown']);
+    }
+    if (intval($rec['veiled']) === 1) {
+        vfail(403, 'Veiled seats are never transcribed.',
+            ['code' => 'private_veiled_refused']);
+    }
+    vanillaSkinOrFail($skin);
+    return $skin;
 }
 if ($action === 'assign_facilitator') {
     $session = sessionFor($db, $input);
@@ -588,8 +700,16 @@ if ($action === 'assign_facilitator') {
     $scope = $input['scope'] ?? '';
     if (!validVoiceScope($scope)) vfail(400, 'Invalid voice scope');
     $skin = strtolower(trim((string)($input['skin'] ?? '')));
-    vanillaSkinOrFail($skin);
     $seats = cleanSeatConsent($input['seats'] ?? []);
+    if (!isPrivateScope($scope)) {
+        recordVoiceGate($db, $session['session_id'], $skin, $seats, $now);
+    }
+    if (isPrivateScope($scope)) {
+        $skin = privateGateSkinOrFail($db, $session['session_id'],
+            substr($scope, 8), $session['skin'] ?? '');
+    } else {
+        vanillaSkinOrFail($skin);
+    }
     if (isPrivateScope($scope)) {
         $owner = 'seat-' . substr($scope, 8);
         if (count($seats) !== 1 || !isset($seats[$owner])
@@ -691,6 +811,10 @@ if ($action === 'assignment_update') {
         && ($input['cancel'] ?? false) !== true) {
         vfail(403, 'Private consent is the seat\'s own; cancel only.',
             ['code' => 'private_scope_seat_owned']);
+    }
+    if (!isPrivateScope((string)$scope)) {
+        recordVoiceGate($db, $session['session_id'],
+            $input['skin'] ?? '', cleanSeatConsent($input['seats'] ?? []), $now);
     }
     if (($input['cancel'] ?? false) === true) {
         $stmt = $db->prepare("UPDATE voice_assignments SET status = 'cancelled',
@@ -857,10 +981,14 @@ if ($action === 'private_start' || $action === 'private_stop') {
        content. Consent must be explicit true in this request —
        starting is the consent act, and the UI states it plainly.
        Veiled seats are refused: private voice is never a way
-       around the Veil. Vanilla law verified server-side. */
+       around the Veil. Veil and vanilla are derived server-side
+       from host-authenticated room/seat records; any veiled or
+       skin fields in this request are ignored. Unknown gate
+       state fails closed. */
     $cap = $input['capability'] ?? '';
     if (!is_string($cap) || strlen($cap) < 20) vfail(400, 'Capability required');
-    $stmt = $db->prepare('SELECT c.*, s.tenant, s.room, s.expires_at AS session_expires
+    $stmt = $db->prepare('SELECT c.*, s.tenant, s.room, s.skin AS session_skin,
+        s.expires_at AS session_expires
         FROM voice_capabilities c
         JOIN voice_sessions s ON s.session_id = c.session_id
         WHERE c.cap_hash = :hash');
@@ -881,11 +1009,8 @@ if ($action === 'private_start' || $action === 'private_stop') {
             vfail(403, 'Private voice needs your explicit consent.',
                 ['code' => 'private_consent_required']);
         }
-        if (($input['veiled'] ?? false) === true) {
-            vfail(403, 'Veiled seats are never transcribed.',
-                ['code' => 'private_veiled_refused']);
-        }
-        vanillaSkinOrFail(strtolower(trim((string)($input['skin'] ?? ''))));
+        $gateSkin = privateGateSkinOrFail($db, $row['session_id'],
+            $row['seat'], $row['session_skin'] ?? '');
         // Cost caps: concurrent private sessions per room session,
         // and starts per seat per hour. Degrade plainly, never bill.
         $maxConc = max(1, min(20, intval($tenant['private_max_concurrent'] ?? 4)));
@@ -991,7 +1116,7 @@ if ($action === 'private_start' || $action === 'private_stop') {
     $stmt->bindValue(':name', $storedName, SQLITE3_TEXT);
     $stmt->bindValue(':exp', $now + $capTtl, SQLITE3_INTEGER);
     $stmt->execute();
-    $skin = strtolower(trim((string)($input['skin'] ?? '')));
+    $skin = $gateSkin;
     $seats = ['seat-' . $row['seat'] => [
         'consentGranted' => true, 'name' => '', 'veiled' => false]];
     $aid = vB64u(random_bytes(18));

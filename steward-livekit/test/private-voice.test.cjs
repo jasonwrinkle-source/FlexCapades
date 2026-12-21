@@ -114,8 +114,17 @@ test("php: private_start contract pins", () => {
       "private_consent_required", "private_veiled_refused",
       "private_concurrent_cap", "private_start_rate_cap",
       "private_scope_no_director", "private_scope_seat_owned",
-      "voice_private_starts", "validVoiceScope"])
+      "voice_private_starts", "validVoiceScope",
+      "voice_seat_state", "recordVoiceGate",
+      "privateGateSkinOrFail", "private_gate_unknown",
+      "session_skin"])
     assert.ok(php.includes(pin), pin);
+  // Gate is server-derived: participant claims are not read.
+  assert.ok(!php.includes("$input['veiled']"),
+    "private_start must not read client veiled claim");
+  const start = php.slice(php.indexOf("$action === 'private_start'"));
+  assert.ok(!start.includes("$input['skin']"),
+    "private_start must not read client skin claim");
 });
 
 test("private: joinSeat refuses other seats (help build guard kept)", () => {
