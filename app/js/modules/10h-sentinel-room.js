@@ -4281,6 +4281,8 @@
                 if (env.from !== this.hostId && !(m && m.admitted)) break;
                 if (nudge.choice === "clear") delete this.nudges[env.from];
                 else this.nudges[env.from] = nudge;
+                if (this.role === "host" && nudge.choice === "topic")
+                    forwardNudgeToMcp(nudge.topicId, env.from, nudge.role, nudge.veiled);
                 if (this.role === "host" || isBreakoutFacilitator(this)) {
                     convRecord(function (ledger, s) {
                         ledger.recordNudge({ choice: nudge.choice,
@@ -7481,7 +7483,7 @@
         card.addEventListener("touchstart", function (ev) {
             var t = ev.target;
             if (!t.closest || !t.closest("[data-room-review-deck]")) { reviewTouch = null; return; }
-            if (t.closest("[data-room-canonical-widget],[data-room-reasons],button,input,select,textarea,details,a")) {
+            if (t.closest("button,input,select,textarea,a,.pw-xs-puck,[data-room-reason]")) {
                 reviewTouch = null; return;
             }
             var touch = ev.changedTouches && ev.changedTouches[0];
@@ -11285,6 +11287,18 @@
             '<div class="safety-row">' + btn + voiceHtml(s, "main") +
             "</div></div>";
     }
+    function forwardNudgeToMcp(topicId, voterId, role, veiled) {
+        var s = ui.session;
+        if (!s || s.role !== "host" || !topicId) return;
+        acceptRoomComment({
+            clientId: "nudge-" + voterId + "-" + topicId + "-" + (s.focusSeq || 0),
+            text: "[suggest topic] " + (veiled ? "A participant" : "Someone") +
+                " wants to talk about: " + topicLabel(topicId) + " (" + topicId + ")" +
+                (role ? " [" + role + " signal]" : ""),
+            topicId: topicId, anonymous: !!veiled, source: "typed",
+            name: veiled ? "a participant" : "Room signal", senderId: voterId
+        });
+    }
     function sendNudge(choice, topicId) {
         var s = ui.session;
         if (!s) return Promise.resolve({ ok: false, error: "no-room" });
@@ -11306,6 +11320,8 @@
         }
         if (nudge.choice === "clear") { delete s.nudges[s.me]; s.myNudge = null; }
         else { s.nudges[s.me] = nudge; s.myNudge = nudge; }
+        if (choice === "topic" && s.role === "host")
+            forwardNudgeToMcp(topicId, s.me, nudge.role, nudge.veiled);
         if (s.role === "host" || isBreakoutFacilitator(s)) {
             convRecord(function (ledger) {
                 ledger.recordNudge({ choice: nudge.choice,

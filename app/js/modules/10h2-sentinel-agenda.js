@@ -1192,21 +1192,17 @@
         if (!s || !s.focus || deck.length < 2 || !shownId) return "";
         var idx = deck.indexOf(shownId);
         var reviewing = shownId !== s.focus.topicId;
-        return '<div data-room-review-nav class="safety-row" aria-label="Local placard review">' +
+        return '<div data-room-review-nav class="safety-row" style="flex-wrap:nowrap;align-items:center" aria-label="Local placard review">' +
             '<button type="button" class="action-btn" data-room-review-prev' +
             (idx <= 0 ? " disabled" : "") + ' aria-label="Previous placard (local review)">‹ Prev</button>' +
-            '<span class="safety-hint" data-room-review-state>' +
-            (reviewing
-                ? "Reviewing locally — room is on " + esc(topicLabel(s.focus.topicId)) +
-                  ". Swiping changes only this device."
-                : "Live topic · swipe or use Prev/Next to review placards locally") +
-            " (" + (idx + 1) + " of " + deck.length + ")</span>" +
-            '<button type="button" class="action-btn" data-room-review-next' +
-            (idx >= deck.length - 1 ? " disabled" : "") + ' aria-label="Next placard (local review)">Next ›</button>' +
             (reviewing
                 ? '<button type="button" class="action-btn primary" data-room-review-live>Return to Live</button>'
                 : "") +
-            "</div>";
+            '<button type="button" class="action-btn" data-room-review-next' +
+            (idx >= deck.length - 1 ? " disabled" : "") + ' aria-label="Next placard (local review)">Next ›</button>' +
+            '<span class="safety-hint" data-room-review-state>' +
+            (reviewing ? "Reviewing locally · " : "") +
+            "(" + (idx + 1) + " of " + deck.length + ")</span></div>";
     }
     function proposedTopicPanelHtml(s, topicId) {
         var rec = proposedTopicRecord(topicId);

@@ -368,3 +368,14 @@
 .pw .pw-tip--overlay button.pw-tip-reason{font-size:15px;line-height:1.45;padding:11px 12px;min-height:52px;touch-action:pan-y}
 .pw .pw-tip--overlay .pw-tip-reason-meta{font-size:13px}
 .pw .pw-tip--overlay .pw-tip-close{width:44px;height:44px;min-height:44px;font-size:22px}
+
+/* Single-pole: no cross (Jason, 2026-12-21). One vertical rail,
+   advocacy disc + receptivity ring pucks offset either side.
+   No horizontal bar/arm; overlapping stages must not swallow
+   the advocacy puck — only pucks take pointer events. */
+.pw-single-vertical .pw-xs-stage::before,.pw-single-vertical .pw-xs-stage::after{display:none!important}
+.pw-single-vertical .pw-xs-arm,.pw-single-vertical .pw-xs-mid,.pw-single-vertical .pw-xs-bubble{display:none!important}
+.pw-single-vertical .pw-xs-stage,.pw-single-vertical .pw-xs-track{pointer-events:none}
+.pw-single-vertical .pw-xs-puck{pointer-events:auto;touch-action:none}
+.pw-single-vertical .pw-xs[data-dir=advocacy]{z-index:3}
+.pw-single-vertical .pw-xs[data-dir=receptivity]{z-index:2}

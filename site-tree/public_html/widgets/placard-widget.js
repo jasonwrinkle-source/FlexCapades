@@ -277,8 +277,7 @@ function singleCrossGeometry(dir, lean, appetite) {
   var app = clampNum(Number(appetite) || 0, -100, 100);
   var ln = clampNum(Number(lean) || 0, -100, 100);
   return {
-    xPx: (dir === "receptivity" ? SINGLE_CROSS.basePx : -SINGLE_CROSS.basePx) +
-      app * SINGLE_CROSS.pxPerAppetite,
+    xPx: (dir === "receptivity" ? SINGLE_CROSS.basePx : -SINGLE_CROSS.basePx),
     topPct: (100 - (ln + 100) / 2),
     color: interestColorAt(ln / 100, dir === "receptivity" ? 0.55 : 1)
   };
@@ -618,8 +617,7 @@ function render(container, topic, topicId, state, opts) {
     arm.appendChild(ghostAppetite);
     var labels = document.createElement("div");
     labels.className = "pw-xs-arm-labels";
-    labels.innerHTML = isSingle
-      ? '<span class="left">← Aversion</span><span class="right">Appetite →</span>'
+    labels.innerHTML = isSingle ? ""
       : '<span class="up">Appetite ↑</span><span class="down">Aversion ↓</span>';
     if (isSingle) puck.setAttribute("aria-orientation", "vertical");
     arm.appendChild(labels);
@@ -865,7 +863,7 @@ function render(container, topic, topicId, state, opts) {
         var hEff = Math.abs(dx) > 10 ? dx - Math.sign(dx) * 10 : 0;
         /* Appetite follows the finger at the puck's own cross
            scale, so the puck stays under the thumb sideways. */
-        var appS = drag.armEngaged ? clamp(drag.startApp + hEff / SINGLE_CROSS.pxPerAppetite, -100, 100) : drag.startApp;
+        var appS = drag.startApp; /* no cross: pucks move vertically only */
         var rawPctS = (drag.startLean + 100) / 2 + (-dy / Math.max(1, drag.rect.height)) * 100;
         if (drag.wasUnrated && !drag.moved) return;
         if (rawPctS < 0 || rawPctS > 100) {
