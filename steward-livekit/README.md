@@ -173,9 +173,23 @@ free-tier caps (degrade to nonvoice, never bill). Inference STT
 adapter landed 2026-12-21 (`test/stt-inference.test.cjs`): on
 LiveKit Cloud agent hosting the platform job token carries
 inference claims; off platform set `LIVEKIT_INFERENCE_API_KEY`/
-`SECRET` in worker env only. Exhausted credits degrade to
-nonvoice. Provider adapters remain swappable BYOK via env.
-Not deployed; YoBiche validates;
+`SECRET` in worker env only. Inference LLM + TTS adapters landed
+2026-12-21 (`test/voice-reply.test.cjs`): LLM via Agents SDK
+`inference.LLM` (legacy model `default` maps to
+`openai/gpt-4.1-mini`; raw-HTTP inference with an empty key was
+the silence bug). TTS via `inference.TTS`, value default
+`inworld/inworld-tts-1.5-mini` (~$15/1M chars Build/Ship), two
+voices — facilitator `Sarah` (replies, verbatim) vs Steward
+housekeeping `Dennis` (announce, holds, degrade), overridable
+via `CAPADES_TTS_VOICE_FACILITATOR`/`_STEWARD`,
+`CAPADES_TTS_MODEL`, `CAPADES_TTS_PROVIDER=livekit-inference`.
+STT + LLM + TTS share one $2.50/mo inference credit pool on the
+free Build plan. Exhausted credits: STT/LLM degrade to nonvoice,
+TTS degrades to the local espeak robot voice (never text-only,
+never bill). Gateway system-default TTS fallback is disabled so
+a pricier model cannot silently eat the pool. Provider adapters
+remain swappable BYOK via env. Deployed to LiveKit Cloud
+2026-12-21 (agent CA_YpZ2844G2ECK, Curious Commons); YoBiche validates;
 seat consent UI still owed (records default off until a seat
 explicitly grants), real-phone proof still owed.
 
@@ -188,9 +202,15 @@ the next reply's system prompt. Transcript turns flow back as
 MCP `record_note` records (consenting, non-Veiled seats only).
 Worker room tools via `[[TOOL:...]]` directives: show_topic,
 highlight_reasons, read_ratings (room_state), allowlisted and
-room/scope-stamped. Escalation: worker replies `[[ESCALATE]]`,
-holds the floor in plain words, flagship line spoken verbatim
-via `verbatim`. MCP-native `director_steer` tool (Jason
+room/scope-stamped. The actor answers every transcribed turn
+itself (steering folded into its system prompt); no flagship
+wake-up or text press is needed. Escalation: worker replies
+`[[ESCALATE]]`, holds the floor in plain words for a bounded
+window (`escalationTimeoutMs`, default 15s), flagship line
+spoken verbatim via `verbatim` if it lands in time — otherwise
+the actor answers the turn itself. Transcript notes do not wake
+the flagship chat (only a user turn does), so an unbounded hold
+was live silence (Jason, 2026-12-21). MCP-native `director_steer` tool (Jason
 2026-12-20 21:57 CST): bound chat AI pushes notes directly
 (room stamped from binding, scope whole/group, append-only,
 10 notes x 500 chars, client_id dedupe, optional verbatim);

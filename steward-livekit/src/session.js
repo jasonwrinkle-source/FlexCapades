@@ -19,7 +19,12 @@ const SEX_SKIN = /(^|[-_])(sex|kink|fetish|erotic|adult|nsfw|porn)/i;
 const REFERRAL = /(hotline|helpline|call\s+(1[- ]?)?\d{3}[- ]\d{3}[- ]\d{4}|988|1-800)/i;
 const DEFAULT_CAPS = { maxParticipants: 12, maxDurationMinutes: 180,
   maxTokens: 20000, maxTurnsPerMinute: 6, maxTranscriptTurns: 24,
-  maxReplyChars: 600, maxParticipantMinutes: 5000 };
+  maxReplyChars: 600, maxParticipantMinutes: 5000,
+  /* Director escalation hold: if no verbatim flagship line lands
+     within this window the actor answers itself (2026-12-21 live
+     bug: transcript notes never wake the flagship chat, so an
+     unbounded hold was silence until Jason pressed in text). */
+  escalationTimeoutMs: 15000 };
 class Degrade extends Error {
   constructor(stage, cause) { super("degrade:" + stage);
     this.stage = stage; this.cause = cause; this.degrade = true; }
@@ -68,6 +73,7 @@ class FacilitatorSession {
        notes land in the next reply; escalation holds the floor
        for a verbatim flagship line. */
     this.steering = []; this.pendingEscalation = null;
+    this.escalationTimer = null;
     this.seenSteeringIds = new Set(); this.seenVerbatimIds = new Set();
     this.directorLog = [];
   }
@@ -80,8 +86,12 @@ class FacilitatorSession {
     return "The facilitator is listening in this room to help run the " +
       "conversation. Say opt out, or mute, and your voice will not be " +
       "transcribed. Nothing is recorded or kept after the room closes."; }
-  async speakText(text) {
-    const speech = this.tts ? await this.tts(text) : null;
+  /* voice: "facilitator" for conversation replies and verbatim
+     director lines, "steward" (default) for housekeeping —
+     announce, holds, degrade/opt-out notices. Two distinct
+     voices so the room can tell conductor from conversation. */
+  async speakText(text, voice = "steward") {
+    const speech = this.tts ? await this.tts(text, { voice }) : null;
     if (!speech || !this.speak) throw new Error("speech_unspoken");
     await this.speak(speech);
     return true;
@@ -189,6 +199,91 @@ class FacilitatorSession {
     if (this.steering.length > 10) this.steering.shift();
     return { ok: true, queued: this.steering.length };
   }
+  clearEscalationTimer() {
+    if (this.escalationTimer) {
+      clearTimeout(this.escalationTimer);
+      this.escalationTimer = null;
+    }
+  }
+  /* Escalation is a bounded hold, never a dead end: transcript
+     notes do not wake the flagship chat (only a user turn does),
+     so if no verbatim director line arrives in time the actor
+     answers the turn itself, steering notes included. A verbatim
+     line landing first cancels the fallback. */
+  armEscalationFallback(seat) {
+    this.clearEscalationTimer();
+    const ms = Math.max(0, Number(this.caps.escalationTimeoutMs) || 0);
+    this.escalationTimer = setTimeout(() => {
+      this.escalationTimer = null;
+      this.escalationFallback(seat).catch(() => null);
+    }, ms);
+    if (this.escalationTimer.unref) this.escalationTimer.unref();
+  }
+  async escalationFallback(seat = {}) {
+    const pending = this.pendingEscalation;
+    if (!pending || this.closed || this.private) return null;
+    this.pendingEscalation = null;
+    this.counters.escalationFallbacks =
+      (this.counters.escalationFallbacks || 0) + 1;
+    let reply;
+    try {
+      reply = await this.llm({
+        system: this.systemPrompt() +
+          " The director did not answer in time. Answer this turn " +
+          "yourself, briefly and plainly. Do not emit [[ESCALATE]].",
+        scope: this.scope, speaker: pending.speaker,
+        text: pending.text,
+        maxTokens: Math.max(1, Math.min(160,
+          this.caps.maxTokens - this.tokensUsed)),
+        transcript: [...this.transcript] });
+    } catch (e) { return this.degrade("llm", e); }
+    const raw = typeof reply === "string" ? reply : reply && reply.text;
+    if (/^\s*\[\[ESCALATE\]\]\s*$/.test(String(raw || "")) ||
+        (reply && reply.escalate === true)) {
+      /* Still no answer from anywhere: say so plainly and keep
+         the conversation moving instead of holding silence. */
+      const line = "I don't have a careful answer for that one " +
+        "yet. Say more about what matters most in it, and " +
+        "we'll work it through together.";
+      this.pushTranscript("facilitator", line);
+      try { await this.speakText(line, "facilitator"); }
+      catch (e) { return { ...this.degrade("tts", e),
+        speechText: line }; }
+      this.counters.spoken += 1;
+      return { voiceRoom: this.voiceRoom, speechText: line,
+        escalationFallback: true };
+    }
+    return this.deliverReply(raw, pending.speaker, pending.text, seat);
+  }
+  /* Speak one actor reply: tool directives, sanitize, TTS,
+     transcript + flagship record. Shared by turn() and the
+     escalation fallback so both paths behave identically. */
+  async deliverReply(rawReply, speaker, text, seat = {}) {
+    const directed = await this.runToolDirectives(rawReply);
+    const speechText = this.sanitizeReply(directed.text);
+    for (const n of this.steering) n.applied = true;
+    this.tokensUsed += Math.ceil((String(text).length +
+      speechText.length) / 4);
+    this.pushTranscript("facilitator", speechText);
+    let speech = null;
+    try {
+      speech = this.tts
+        ? await this.tts(speechText, { voice: "facilitator" }) : null;
+      if (!speech || !this.speak) throw new Error("speech_unspoken");
+      await this.speak(speech);
+    } catch (e) { return { ...this.degrade("tts", e), speechText }; }
+    this.counters.spoken += 1;
+    if (!this.private && !seat.veiled && this.mcp) {
+      try { await this.mcpCall("record_note", { kind: "voice_turn",
+        speaker, text: String(text).slice(0, 1000),
+        reply: speechText, topic: this.lastTopic,
+        tools: directed.results.map((r) => r.tool) }); }
+      catch { this.counters.recordFailed =
+        (this.counters.recordFailed || 0) + 1; }
+    }
+    return { voiceRoom: this.voiceRoom, identity: this.identity,
+      speechText, speech, tools: directed.results };
+  }
   async speakVerbatim(text) {
     const obj = text && typeof text === "object" ? text : null;
     const line = String(obj ? obj.text || "" : text || "")
@@ -199,7 +294,8 @@ class FacilitatorSession {
     if (this.seenVerbatimIds.has(vid))
       return { ok: true, duplicate: true, verbatim: true };
     this.seenVerbatimIds.add(vid);
-    await this.speakText(line);
+    this.clearEscalationTimer();
+    await this.speakText(line, "facilitator");
     this.pushTranscript("facilitator", line);
     this.pendingEscalation = null; this.counters.spoken += 1;
     this.directorLog.push({ kind: "verbatim", text: line });
@@ -288,8 +384,10 @@ class FacilitatorSession {
       "Room tools: emit [[TOOL:show_topic {\"topic\":\"...\"}]], " +
         "[[TOOL:highlight_reasons {}]] or [[TOOL:read_ratings {}]] " +
         "on its own line when the map should move.",
-      "If a turn needs flagship judgment, reply only [[ESCALATE]] " +
-        "and the floor is held for a verbatim director line.",
+      "Answer the turn yourself; the director steers, you speak. " +
+        "Only if a turn truly needs flagship judgment, reply only " +
+        "[[ESCALATE]] and the floor is held briefly for a verbatim " +
+        "director line, after which you answer anyway.",
     ].join(" ");
   }
   sanitizeReply(text) {
@@ -379,37 +477,20 @@ class FacilitatorSession {
       try { await this.speakText(hold); } catch (e) {
         return { ...this.degrade("tts", e), speechText: hold }; }
       this.counters.spoken += 1;
+      /* Bounded hold: verbatim director line wins if it lands in
+         time; otherwise the actor answers itself. */
+      this.armEscalationFallback(seat);
       return { voiceRoom: this.voiceRoom, escalated: true,
         speechText: hold, pendingEscalation: this.pendingEscalation };
     }
-    const directed = await this.runToolDirectives(rawReply);
-    const speechText = this.sanitizeReply(directed.text);
-    for (const n of this.steering) n.applied = true;
-    this.tokensUsed += Math.ceil((String(text).length +
-      speechText.length) / 4);
-    this.pushTranscript("facilitator", speechText);
-    let speech = null;
-    try {
-      speech = this.tts ? await this.tts(speechText) : null;
-      if (!speech || !this.speak) throw new Error("speech_unspoken");
-      await this.speak(speech);
-    } catch (e) { return { ...this.degrade("tts", e), speechText }; }
-    this.counters.spoken += 1;
-    /* Transcript/room state flow back to the flagship as an
-       MCP-readable record; consenting, non-Veiled seats only,
-       best-effort so a record failure never breaks the room. */
-    /* Private turns are never filed: no record_note, no flagship
-       readback, transcript ring only, cleared on close. */
-    if (!this.private && !seat.veiled && this.mcp) {
-      try { await this.mcpCall("record_note", { kind: "voice_turn",
-        speaker, text: String(text).slice(0, 1000),
-        reply: speechText, topic: this.lastTopic,
-        tools: directed.results.map((r) => r.tool) }); }
-      catch { this.counters.recordFailed =
-        (this.counters.recordFailed || 0) + 1; }
-    }
-    return { voiceRoom: this.voiceRoom, identity: this.identity,
-      speechText, speech, tools: directed.results };
+    /* Autonomous actor reply: every transcribed turn is answered
+       by the worker's own LLM (director steering folded in via
+       systemPrompt), no flagship wake-up or text press needed.
+       Transcript/room state flow back to the flagship as an
+       MCP-readable record inside deliverReply; consenting,
+       non-Veiled seats only, best-effort. Private turns are
+       never filed. */
+    return this.deliverReply(rawReply, speaker, String(text), seat);
   }
   pushTranscript(who, text) {
     this.transcript.push({ who, text: String(text).slice(0, 1000) });
@@ -421,7 +502,8 @@ class FacilitatorSession {
       reason: String(cause && cause.message || cause || stage),
       speechText: "Voice facilitation hit a snag; the room continues " +
         "by text and hold-to-talk." }; }
-  close() { this.closed = true; this.transcript = [];
+  close() { this.closed = true; this.clearEscalationTimer();
+    this.pendingEscalation = null; this.transcript = [];
     this.seats.clear(); this.optedOut.clear();
     this.seatJoinedAt.clear(); this.turnTimes = [];
     this.announced = false; this.announceHeard = false; }

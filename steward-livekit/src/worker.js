@@ -359,14 +359,26 @@ async function main() {
   const manager = new WorkerManager();
   const feedUrl = process.env.CAPADES_ASSIGNMENT_URL;
   const workerKey = process.env.CAPADES_WORKER_KEY;
+  /* Startup + poll heartbeat: Cloud logs must prove the worker
+     is actually running and claiming (2026-12-21: agent sat in
+     Scheduling with empty logs and nobody could tell). */
+  console.error("worker_started",
+    process.env.CAPADES_WORKER_ID || "worker-1",
+    feedUrl && workerKey ? "feed" : "file/stdin",
+    "llm:" + (process.env.CAPADES_LLM_PROVIDER || "byok"),
+    "stt:" + (process.env.CAPADES_STT_PROVIDER || "byok"));
   if (feedUrl && workerKey) {
-    let since = 0;
+    let since = 0; let polls = 0;
     const poll = async () => {
       try {
         const r = await pollAssignments(manager, { url: feedUrl,
           workerKey, workerId: process.env.CAPADES_WORKER_ID || "worker-1",
           tokenUrl: process.env.CAPADES_TOKEN_URL || feedUrl, since });
-        since = r.serverTime;
+        since = r.serverTime; polls += 1;
+        if (polls === 1 || r.started || r.updated || polls % 12 === 0)
+          console.error("assignment_poll_ok", "started:" + r.started,
+            "updated:" + r.updated,
+            "rooms:" + manager.status().rooms.join(","));
       } catch (e) {
         console.error("assignment_poll_failed", String(e.message || e));
       }
@@ -375,7 +387,9 @@ async function main() {
     setInterval(poll, 5000).unref();
   }
   const file = process.env.CAPADES_ASSIGNMENTS;
+  // Cloud container: feed mode must never block on stdin.
   const lines = file ? fs.readFileSync(file, "utf8").split("\n")
+    : (feedUrl && workerKey) ? []
     : fs.readFileSync(0, "utf8").split("\n");
   for (const line of lines.filter((l) => l.trim())) {
     let a;
