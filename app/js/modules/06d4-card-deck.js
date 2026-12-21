@@ -237,7 +237,7 @@
                     ["Stager", "Stager — build a compatible group", function () { goClassicView("scout"); }],
                     ["Setter", "Agreements & scene guides", function () { goClassicView("setter"); }],
                     ["Scribe", "Stories from your profiles", function () { goClassicView("scribe"); }],
-                    ["Sentinel", "Plan, room, signals & check-ins", function () { goClassicView("safety"); }],
+                    ["Session", "Plan, room, signals & check-ins", function () { goClassicView("safety"); }],
                     ["Paste back", "Paste a receipt → On Deck", function () {
                         state.tab = "view";
                         closeSheet();

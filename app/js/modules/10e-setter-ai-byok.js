@@ -300,7 +300,7 @@ window.SX.sxInit(function initSceneSetterAi() {
         var totalText = chunkHandler.state.totalText || result.totalText || "";
         // Zero-profile (2026-12-07, reworked): the generated
         // outline is the talk's outline — record it on the selection
-        // so the Steward and the Sentinel read this session's
+        // so the Steward and the Session read this session's
         // outline, never a stale personal guide left in the
         // textarea.
         if (totalText && isMapTalkGen && window.SX.sxMapTalkContext) {
@@ -342,7 +342,7 @@ window.SX.sxInit(function initSceneSetterAi() {
   setterSyncGenerateLabel();
 
   // --------------------------------------------------------------------------
-  // Scene Guide Playback Linking (Setter <-> Sentinel)
+  // Scene Guide Playback Linking (Setter <-> Session)
   // --------------------------------------------------------------------------
   function handleSetterPlayToggle() {
     var st = typeof window.SX.sxGetGuidePlayState === "function" ? window.SX.sxGetGuidePlayState() : null;
@@ -432,7 +432,7 @@ window.SX.sxInit(function initSceneSetterAi() {
     var live = document.getElementById("setterLivePlayStatus");
 
     // Conversation-complete detection: if the scene guide played
-    // through in Sentinel, the e-signature opens (end of conversation).
+    // through in Session, the e-signature opens (end of conversation).
     if (typeof negGuideCheckPlanPlayedThrough === "function") {
       try { negGuideCheckPlanPlayedThrough(st); } catch (_) { window.SX.sxErrLog("03-setter-ai-byok:351", _); }
     }
@@ -468,15 +468,15 @@ window.SX.sxInit(function initSceneSetterAi() {
         live.style.color = "#facc15";
       }
     } else {
-      if (sPlayBtn) sPlayBtn.textContent = setterIsModeration() ? "▶ Run in Sentinel" : "▶ Play in Sentinel";
-      if (pgPlayBtn) pgPlayBtn.textContent = setterIsModeration() ? "▶ Run in Sentinel" : "▶ Play in Sentinel";
-      if (negGuidePlayBtn) negGuidePlayBtn.textContent = setterIsModeration() ? "▶ Run in Sentinel" : "▶ Play in Sentinel";
+      if (sPlayBtn) sPlayBtn.textContent = setterIsModeration() ? "▶ Run in Session" : "▶ Play in Session";
+      if (pgPlayBtn) pgPlayBtn.textContent = setterIsModeration() ? "▶ Run in Session" : "▶ Play in Session";
+      if (negGuidePlayBtn) negGuidePlayBtn.textContent = setterIsModeration() ? "▶ Run in Session" : "▶ Play in Session";
       if (dot) {
         dot.style.background = "#64748b";
         dot.style.boxShadow = "none";
       }
       if (live) {
-        live.textContent = setterIsModeration() ? "Sentinel: Ready to run" : "Sentinel: Ready to play";
+        live.textContent = setterIsModeration() ? "Session: Ready to run" : "Session: Ready to play";
         live.style.color = "#cbd5e1";
       }
     }
@@ -641,7 +641,7 @@ window.SX.sxInit(function initSceneSetterAi() {
       var isMapTalkSig = typeof window.SX.sxZeroProfileActive === "function" && window.SX.sxZeroProfileActive();
       negGuidePlanSigSection.hidden = !(negGuideIsSexSkin() && !isMapTalkSig && negGuideMode === "plan" && negGuideOutputs.plan && negGuideOutputs.plan.trim());
     }
-    // Only the scene guide is timed and playable in Sentinel;
+    // Only the scene guide is timed and playable in Session;
     // the readable version has no timecodes.
     if (negGuidePlayBtn) negGuidePlayBtn.hidden = negGuideMode !== "plan";
     negGuideSyncGenerateLabel();
@@ -759,7 +759,7 @@ window.SX.sxInit(function initSceneSetterAi() {
   /* PDF apparatus removed (Jason, 2026-12-19): Copy + Download (.txt) are the record. jsPDF stays for map export. */
 
   // Scene guide playback (Jason, 2026-11-28): the timed discussion
-  // plan plays in Sentinel like a scene guide. Sentinel's parser
+  // plan plays in Session like a scene guide. Session's parser
   // accepts any step name before the dash and CHECK-IN EVERY is
   // optional (defaults to the panel's 5-min pulse), so the play-side
   // plan needs no format change; the moderation side already carries
@@ -980,12 +980,12 @@ window.SX.sxInit(function initSceneSetterAi() {
   // Conversation-complete gating (Jason, 2026-11-28): the e-signature is
   // the closing step of the conversation, not an "I agree" available any
   // time. The signature unlocks when the scene guide has played
-  // through in Sentinel, or when the participants mark the
+  // through in Session, or when the participants mark the
   // conversation complete by hand (for talks held without the timer).
   // The completion is keyed to the exact text it covers: if the plan or
   // guide text changes afterwards, the completion is void and the
   // conversation must be completed again for the updated text.
-  // Detection note: Sentinel's elapsed clock reads 0 when playback is
+  // Detection note: Session's elapsed clock reads 0 when playback is
   // off, so completion is caught while playing (elapsed at/past the
   // last step's end) or, on stop, from the furthest elapsed observed
   // while playing (within 2s of the end — one poll cycle of slack).
@@ -1016,7 +1016,7 @@ window.SX.sxInit(function initSceneSetterAi() {
     Object.keys(negGuidePlanSigState).forEach(function(n) { delete negGuidePlanSigState[n]; });
     negGuideSignedPlayGuideBaseline = "";
     negGuideAmendments = [];
-    negGuideStewardNoticeText = reasonText || "Scope expanded (Class 3) — active Scene Guide signatures cleared and Sentinel paused. Re-sign before resuming.";
+    negGuideStewardNoticeText = reasonText || "Scope expanded (Class 3) — active Scene Guide signatures cleared and Session paused. Re-sign before resuming.";
     var paused = false;
     if (typeof window.SX.sxPauseGuideIfRunning === "function") {
       try { paused = Boolean(window.SX.sxPauseGuideIfRunning()); } catch (_) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("10e-setter-ai-byok.js:1036", _); }
@@ -1041,7 +1041,7 @@ window.SX.sxInit(function initSceneSetterAi() {
     var signed = negGuideHasAnySignature();
     if (mc === 3) {
       if (signed) {
-        return negGuideVoidSignaturesForScopeExpansion("Scope expanded (Class 3, Rev " + (cfg.revision || 1) + ") — Sexcapades Scene Guide signatures cleared and Sentinel paused. Re-sign before resuming.");
+        return negGuideVoidSignaturesForScopeExpansion("Scope expanded (Class 3, Rev " + (cfg.revision || 1) + ") — Sexcapades Scene Guide signatures cleared and Session paused. Re-sign before resuming.");
       }
       return { signaturesVoided: false, pausedSentinel: false, amendmentLogged: false };
     }
@@ -1085,11 +1085,11 @@ window.SX.sxInit(function initSceneSetterAi() {
   function negGuideCheckPlanPlayedThrough(st) {
     if (!st || typeof negGuideOutputs === "undefined" || !negGuideOutputs) return;
     // Way B adoption (item 65, 2026-11-29): the scene guide was pasted
-    // into Sentinel directly (no BYOK key) rather than generated in
+    // into Session directly (no BYOK key) rather than generated in
     // the negotiation guide, so the guide never learned it — the
     // conversation-record form stayed hidden, the attestation PDF had no
     // content, and auto-detection could never match. Adopt the queued
-    // Sentinel text as the scene guide so the form surfaces, the
+    // Session text as the scene guide so the form surfaces, the
     // attestation can be built, and playback completion is detected.
     // Only when the guide has no plan yet AND a written guide exists (the
     // conversation is about that guide). Never adopt the Setter's
@@ -1229,10 +1229,10 @@ window.SX.sxInit(function initSceneSetterAi() {
     if (opts.locked) {
       // The signature is the closing step: it opens only once the
       // conversation is complete (plan played through in Scene
-      // Sentinel, or marked complete by hand). Show the statement and
+      // Session, or marked complete by hand). Show the statement and
       // the way to complete — no sign inputs yet.
       var lockNote = document.createElement("p");
-      lockNote.textContent = opts.lockedNote || "Sign at the end of the conversation — play the scene guide in Sentinel, or mark the conversation complete below.";
+      lockNote.textContent = opts.lockedNote || "Sign at the end of the conversation — play the scene guide in Session, or mark the conversation complete below.";
       lockNote.style.cssText = "font-size: 12px; color: #fbbf24; margin: 0 0 10px 0;";
       container.appendChild(lockNote);
       var markBtn = document.createElement("button");
@@ -1401,7 +1401,7 @@ window.SX.sxInit(function initSceneSetterAi() {
       title: setterIsModeration() ? "Sign the discussion agreement" : "Sign the negotiation guide",
       statement: negGuideSignatureStatement(false),
       locked: !complete,
-      lockedNote: "Sign at the end of the conversation — play the scene guide in Sentinel, or mark the conversation complete below.",
+      lockedNote: "Sign at the end of the conversation — play the scene guide in Session, or mark the conversation complete below.",
       onMarkComplete: function() { negGuideMarkConversationComplete("guide"); },
       names: names,
       getDocText: function() {
@@ -1462,7 +1462,7 @@ window.SX.sxInit(function initSceneSetterAi() {
       title: "Sign the scene guide",
       statement: negGuideSignatureStatement(true),
       locked: !complete,
-      lockedNote: "Sign at the end of the conversation — play this scene guide in Sentinel, or mark the conversation complete below.",
+      lockedNote: "Sign at the end of the conversation — play this scene guide in Session, or mark the conversation complete below.",
       onMarkComplete: function() { negGuideMarkConversationComplete("plan"); },
       names: names,
       getDocText: function() { return negGuideOutputs.plan || ""; },
@@ -1624,11 +1624,11 @@ window.SX.sxInit(function initSceneSetterAi() {
     }
     function livePlanSteps() {
       // Plan source, smallest sensible default: the guide queued in
-      // Sentinel first (the same plan Sentinel plays), else
+      // Session first (the same plan Session plays), else
       // the generated guide text in the Setter output.
       var play = (typeof window.SX.sxGetGuidePlayState === "function") ? window.SX.sxGetGuidePlayState() : null;
       if (play && Array.isArray(play.steps) && play.steps.length) {
-        return { steps: play.steps, source: "Sentinel", play: play };
+        return { steps: play.steps, source: "Session", play: play };
       }
       if (guideText && guideText.value && typeof window.SX.sxParsePlayGuide === "function") {
         var parsed = window.SX.sxParsePlayGuide(guideText.value);
@@ -1690,7 +1690,7 @@ window.SX.sxInit(function initSceneSetterAi() {
       return (r && (typeof r === "object" || typeof r === "number")) ? r : {};
     }
     /* Canonical widget adapter (owner order 2026-12-15): Scene
-       Sentinel mounts the widget-library widget — the same
+       Session mounts the widget-library widget — the same
        SXPlacardWidget the library page serves, inlined verbatim
        into the app bundle — instead of its old hand-rolled
        per-pole sliders, which ignored the declared shape (a Sage
@@ -1804,7 +1804,7 @@ window.SX.sxInit(function initSceneSetterAi() {
       if (!plan.steps.length) {
         if (liveDisc) liveDisc.open = false;
         controls.hidden = true;
-        statusEl.textContent = "The response form appears here when a timed plan is made in Setter or queued in Sentinel.";
+        statusEl.textContent = "The response form appears here when a timed plan is made in Setter or queued in Session.";
         return;
       }
       live.steps = plan.steps;
@@ -1861,7 +1861,7 @@ window.SX.sxInit(function initSceneSetterAi() {
         wrap.appendChild(picker);
       }
       // Dual-tab question list (2026-12-12, owner ruling): the
-      // session's questions named in order at the top of Sentinel,
+      // session's questions named in order at the top of Session,
       // exact Hot List topic names, current step highlighted, so
       // the person can follow along in the second tab and find
       // each topic in the Hot List. Clicking jumps to that step.
@@ -1909,7 +1909,7 @@ window.SX.sxInit(function initSceneSetterAi() {
         });
         wrap.appendChild(sec);
       });
-      // Mirror Sentinel playback when it is already running;
+      // Mirror Session playback when it is already running;
       // otherwise wait at the first step for Start timer / Next.
       if (plan.play && plan.play.on) {
         live.accum = plan.play.elapsedSec || 0;
@@ -2124,11 +2124,11 @@ window.SX.sxInit(function initSceneSetterAi() {
       var illEl = el("Illustration"); if (illEl) illEl.disabled=false;
       el("Active").hidden=true; el("Start").disabled=false; render();
     }
-    // The room merged into Sentinel (2026-12-12): it is a
-    // card inside the Sentinel view, behind its own disclosure
-    // triangle. Opening the room lands in Sentinel with the room
+    // The room merged into Session (2026-12-12): it is a
+    // card inside the Session view, behind its own disclosure
+    // triangle. Opening the room lands in Session with the room
     // disclosure open; closing collapses the room and stays in
-    // Sentinel. Leaving Sentinel clears the live room (observer
+    // Session. Leaving Session clears the live room (observer
     // below), as leaving the old Steward view did.
     function openRoomView() {
       var safety = document.getElementById("safetyDialog");
@@ -2146,7 +2146,7 @@ window.SX.sxInit(function initSceneSetterAi() {
       if (disc) disc.open = false;
     }
     // Opening the room is an explicit mode switch: leave every
-    // other view so Sentinel is the one view open.
+    // other view so Session is the one view open.
     function closeOtherViews() {
       if (!window.SX.sxDialog || typeof window.SX.sxDialog.closeById !== "function") return;
       ["sceneScoutDialog", "negotiationDialog", "scribeDialog", "scribeChoiceDialog", "outlineDialog"].forEach(function(id) {
@@ -2215,7 +2215,7 @@ window.SX.sxInit(function initSceneSetterAi() {
       base.pipeline = { mode: "one-flush", intermediateLlm: false, stages: [
         { stage: "Setter", status: setterGuideText ? "guide carried" : "no guide text yet", detail: setterGuideText ? "timed guide" : "" },
         { stage: "Scribe", status: scribe ? "details carried" : "no Scribe scope yet", detail: scribe ? (scribe.form || "discussion") : "" },
-        { stage: "Sentinel room", status: "context carried", detail: "no intermediate LLM" },
+        { stage: "Session room", status: "context carried", detail: "no intermediate LLM" },
         { stage: "MCP/voice facilitator", status: "one flush", detail: "evaluate guide + Scribe silently, then start" }
       ]};
       return base;
@@ -2297,7 +2297,7 @@ window.SX.sxInit(function initSceneSetterAi() {
           // which of the four was absent (and a silent-looking room
           // when the missing piece was not obvious).
           var missing=[];
-          if(!text.trim())missing.push(fromSentinel?"a guide queued in Sentinel (or drafted in the Setter)":"a guide in the Setter");
+          if(!text.trim())missing.push(fromSentinel?"a guide queued in Session (or drafted in the Setter)":"a guide in the Setter");
           if(cast.length<1)missing.push("at least one selected participant");
           else if(data.names.length!==cast.length||new Set(data.names).size!==cast.length)missing.push("a distinct name for every participant (two participants share a name — rename one in its profile, then reopen)");
           if(!data.operation)missing.push("an operation");
@@ -2459,7 +2459,7 @@ window.SX.sxInit(function initSceneSetterAi() {
       else status((res&&res.error)||"External Steward reply added; widget stayed put.");
     };
     /* Open-plan-as-phone-room button removed 2026-12-18: the agenda
-       loads by default on entering Sentinel (10h auto-agenda). */
+       loads by default on entering Session (10h auto-agenda). */
     if (el("Review")) el("Review").onclick=function(){ /* dormant: button commented out 2026-12-18 */
       if(!room||!room.proposal||pending||room.confirmed.size!==room.data.names.length)return;
       if(!contextMatches(room))return rejectContext("Disclosure changed or could not be verified; reopen and renew agreement.");
@@ -2596,9 +2596,9 @@ window.SX.sxInit(function initSceneSetterAi() {
     el("Silence").onclick=stopAudio;
     el("Retract").onclick=function(){stop();window.alert("Local conversation cleared. Provider records may remain. Binding limits are unchanged.");};
     el("Stop").onclick=stop;el("Close").onclick=closeKeep;
-    // Leaving Sentinel clears the live room and stops the form
+    // Leaving Session clears the live room and stops the form
     // timer, as leaving the old Steward view did: watch the
-    // Sentinel view's open attribute. clear() never touches it.
+    // Session view's open attribute. clear() never touches it.
     var safetyEl = document.getElementById("safetyDialog");
     if (typeof MutationObserver === "function" && safetyEl) {
       try {
@@ -2614,7 +2614,7 @@ window.SX.sxInit(function initSceneSetterAi() {
     if(a)a.onclick=function(){open(false);};if(b)b.onclick=function(){open(true);};
     var c=document.getElementById("scribeOpenStewardRoom");if(c)c.onclick=function(){open(false,true);};
     // Room entry: former Steward entry points land here, in
-    // Sentinel. Prefers a guide queued in Sentinel, falls
+    // Session. Prefers a guide queued in Session, falls
     // back to the Setter's guide text.
     window.SX.sxOpenStewardRoom = function() { open(true); };
     /* Prepare-a-guide button removed 2026-12-18: it only pointed

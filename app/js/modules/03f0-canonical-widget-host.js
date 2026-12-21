@@ -1,7 +1,7 @@
         /* Canonical widget host (owner order 2026-12-16, Builder 2):
            the one app-side adapter every rating surface mounts --
            placard, Hot List rows + popup, hypermap chip popup, and
-           Sentinel (which keeps its own mount behaviour and
+           Session (which keeps its own mount behaviour and
            calls the seed/write-plan exported here). The renderer is
            SXPlacardWidget, the widget-library files inlined verbatim;
            this module owns only topic info, seeding, per-flank diff
@@ -37,7 +37,7 @@
                 if (cp.length >= 2) lineEnds = [cp[0].label || cp[0].key, cp[cp.length - 1].label || cp[cp.length - 1].key];
             }
             // Canonical widget record (owner order 2026-12-15):
-            // Sentinel mounts the library widget with this
+            // Session mounts the library widget with this
             // pre-loaded topic, built from the registries the skin
             // loader already publishes — no relative skin fetch.
             const catalog = (window.SX && window.SX.SX_SKIN_TOPICS) || [];
@@ -430,7 +430,7 @@
                the primary reason-selection surface. Default storage
                is the person's own profile manual weight on the named
                flank — a tap sends nothing and never moves a rating.
-               A host (Sentinel room) may override both hooks to add
+               A host (Session room) may override both hooks to add
                live Steward highlights and Signal Steward consent. */
             wopts.getReasonState = typeof opts.getReasonState === "function"
                 ? opts.getReasonState
@@ -459,7 +459,7 @@
             container.innerHTML = "";
             // Identity clarity (2026-12-17): every host widget
             // states which profile it records into, in every view
-            // (Sentinel host/guest, Hot List, placard, map). A
+            // (Session host/guest, Hot List, placard, map). A
             // sample/archetype or missing profile says Not
             // recording instead of silently writing nowhere.
             if (!opts.hideIdentity) {

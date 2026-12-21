@@ -1,5 +1,5 @@
 /* ================================================================
-   10h3-sentinel-receipt.js — Sentinel room, seam 4 of the
+   10h3-sentinel-receipt.js — Session room, seam 4 of the
    sentinel-room split (2026-12-20): own export receipt,
    extracted verbatim from 10h-sentinel-room.js. The bodies below
    are unchanged; room-internal names they used arrive through

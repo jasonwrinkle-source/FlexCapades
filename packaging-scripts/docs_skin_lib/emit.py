@@ -502,7 +502,7 @@ TEMPLATE_TAIL = """;
     var payoffPs = document.querySelectorAll(".payoff-intro p");
     var payoffText = "";
     if (s.isSex) {
-      payoffText = "Your saved ratings feed two tools: Scribe turns a profile into a story or scene prompt, and Setter turns two profiles into a plan for negotiating play. Sentinel adds check-in timers and emergency contacts to help keep play safer.";
+      payoffText = "Your saved ratings feed two tools: Scribe turns a profile into a story or scene prompt, and Setter turns two profiles into a plan for negotiating play. Session adds check-in timers and emergency contacts to help keep play safer.";
     } else if (s.prefix === "dance") {
       payoffText = "Your saved ratings feed two tools: Scribe turns a profile into dance and floor reflections, and Setter turns two profiles into a dance partnership plan for tempos, styles, and floor rotation.";
     } else if (s.prefix === "quest") {

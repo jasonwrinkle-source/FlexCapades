@@ -1,8 +1,8 @@
-# Scene Sentinel Room-Code Sync — Design
+# Session Room-Code Sync — Design
 
 Date: 2026-12-12. **Status: DESIGN ONLY — owner-approved as a design item
 2026-12-12 20:25 CST (Jason: room codes are the sweet spot for the time
-being; hotspot route stays in the drawer for large/offline groups; Sentinel
+being; hotspot route stays in the drawer for large/offline groups; Session
 separates into two views, client and host/server). End-to-end encryption
 is a requirement, not an option (ruled 2026-12-12 20:33 CST, §5, §9):
 the relay is blind and never holds readable ratings. No production build
@@ -11,8 +11,8 @@ is authorized by this document.**
 ## 1. What this is
 
 A live session where several people, each on their own phone, rate the same
-sequence of topics in step with a host. The host runs Scene Sentinel in
-**host view**; each participant joins by room code or QR and sees Sentinel
+sequence of topics in step with a host. The host runs Session in
+**host view**; each participant joins by room code or QR and sees Session
 **client view**: the current question as a rating widget, nothing else to
 manage. Ratings gather back to the host as they are confirmed, and land in
 each person's own profile on their own device. Who receives the gathered
@@ -25,7 +25,7 @@ This replaces two dead ends (recorded so they are not re-litigated):
   central-only: a page can connect out, it cannot advertise or serve as a
   GATT host. The watch works because it runs a native app that hosts.
   Browser-to-browser has nobody home to connect to. iOS Safari has no Web
-  Bluetooth at all. (BLE watch taps in Sentinel are unaffected and stay.)
+  Bluetooth at all. (BLE watch taps in Session are unaffected and stay.)
 - **Classic Bluetooth has no web API at all**, and Apple restricts it
   behind its accessory licensing. Native apps on every phone would be
   required. Not a road.
@@ -52,7 +52,7 @@ egress) carry over.
 
 ## 2. The two views
 
-### 2.1 Host view (Sentinel, host/server)
+### 2.1 Host view (Session, host/server)
 
 - **Create room**: one action mints a room code (short, human-typable,
   e.g. 6 characters from an unambiguous alphabet) and shows it large plus
@@ -74,7 +74,7 @@ egress) carry over.
 - **Question list**: the session's ordered questions come from the Scene
   Setter plan (timed steps with their topics) or, without a plan, from a
   Hot List / ladder selection. The host view lists them in order with the
-  current step highlighted — the same ordered list Sentinel's live form
+  current step highlighted — the same ordered list Session's live form
   already shows — and that list is what syncs.
 - **Advance control**: host advances (timer or manual, as today). Advance
   is the sync event: every client moves to the next question together.
@@ -96,7 +96,7 @@ egress) carry over.
 - **End room**: closes the room, final receipt offered (paste-back grammar
   block per person), relay state deleted.
 
-### 2.2 Client view (Sentinel, client)
+### 2.2 Client view (Session, client)
 
 - **Join**: scan QR (preferred — the fragment carries the room key) or
   type the room code plus the key phrase the host shows (§5: the code
@@ -301,9 +301,9 @@ Safari, no library dependency.
 
 - **Client's own profile, on client's device**: authoritative, written
   locally as set (no Save button, saves as moved — same as Hot List).
-- **Host's gathered set**: the host's Sentinel holds each participant's
+- **Host's gathered set**: the host's Session holds each participant's
   shared ratings for the session (compare views, receipts). In shared
-  rooms each client's Sentinel holds the same gathered set for the
+  rooms each client's Session holds the same gathered set for the
   session; in host-only rooms it exists only on the host's device. At End Room
   the host is offered the standard paste-back receipt block per person,
   so gathered ratings can enter On Deck confirmation like any other
@@ -348,7 +348,7 @@ Safari, no library dependency.
    Relay endpoints (create/join/approve/
    decline/publish/submit/poll/end, SQLite, expiry, sealed envelopes
    only), host view in
-   Sentinel (code + QR, approval toggle at creation — off by default,
+   Session (code + QR, approval toggle at creation — off by default,
    profile-distribution toggle beside it — host-only by default, shared
    optional, pending joiners approved/declined from the roster, question
    list from Setter plan or Hot List selection, advance, gathered shared

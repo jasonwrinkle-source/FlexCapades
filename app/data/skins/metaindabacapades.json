@@ -8956,7 +8956,7 @@
    "negotiationTitle": "Discussion agreement",
    "negotiationDesc": "The completed ground rules as a finished, standalone agreement document — not an AI prompt.",
    "playGuideTitle": "Scene guide",
-   "playGuideDesc": "The AI story-guide prompt, with the ground rules embedded as its binding layer. It also carries the standard structured format — elapsed time codes like <strong>[00:00-05:00]</strong> and a fixed activity set — so whichever AI writes the plan, Scene Sentinel can read it back, run its timers, and match check-ins to the scheduled step.",
+   "playGuideDesc": "The AI story-guide prompt, with the ground rules embedded as its binding layer. It also carries the standard structured format — elapsed time codes like <strong>[00:00-05:00]</strong> and a fixed activity set — so whichever AI writes the plan, Scene Session can read it back, run its timers, and match check-ins to the scheduled step.",
    "copyNegotiationGuide": "Copy discussion agreement",
    "downloadNegotiationGuide": "Download discussion agreement (.txt)",
    "copyPlayGuide": "Copy scene guide prompt",

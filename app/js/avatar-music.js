@@ -52,7 +52,7 @@
     "group-compare":   { slug: null, label: "Group compare" },
     "scribe":          { slug: "the-explainer/e1/verse-writers.mp3", label: "Scribe" },
     "scene-setter":    { slug: "the-explainer/e1/verse-writers.mp3", label: "Setter" },
-    "scene-sentinel":  { slug: null, label: "Sentinel" },
+    "scene-sentinel":  { slug: null, label: "Session" },
     "layout-editor":   { slug: null, label: "Layout editor" },
     "about":           { slug: "the-explainer/e1/explainer-fixed-cut.mp3", label: "About" },
     /* match-bowtie live via the active match tab; match-circledot GAP by design; ring rows still reserved */

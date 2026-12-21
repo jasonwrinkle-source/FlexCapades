@@ -10,8 +10,9 @@ const crypto = require("node:crypto");
 
 const root = join(__dirname, "..");
 const raw = readFileSync(join(root, "app/data/skins/sexcapades.json"), "utf8");
+// MD5 re-frozen 2026-12-20 for Scene Session rename in playGuideDesc only.
 assert.equal(crypto.createHash("md5").update(raw).digest("hex"),
-  "bb09c16b8a50cb5a2ede808137b1dfde", "Sex profile-labels MD5");
+  "740d2ddbdecc409b3364b8c3ce311176", "Sex profile-labels MD5");
 const skin = JSON.parse(raw);
 const topics = new Map();
 for (const cat of skin.categories) {

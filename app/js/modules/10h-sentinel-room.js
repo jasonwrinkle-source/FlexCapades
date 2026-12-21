@@ -1,5 +1,5 @@
 /* ================================================================
-   10h-sentinel-room.js — Sentinel room (multi-device).
+   10h-sentinel-room.js — Session room (multi-device).
    Jason's Dec 12 room-code design, built 2026-12-16.
 
    One host phone creates the room, holds the question list, advances
@@ -4064,8 +4064,8 @@
        added to the agenda object, so it cannot leak into the
        sealed room info or the MCP create payload. */
     var SOURCE_PRECEDENCE_TEXT = "One-flush accumulation (explicit): " +
-        "Setter construction, Scribe details, and Sentinel timing are carried together into this single facilitator prompt; " +
-        "no intermediate LLM call is needed between views. Timing precedence only: Sentinel timed plan, else Setter timed plan, " +
+        "Setter construction, Scribe details, and Session timing are carried together into this single facilitator prompt; " +
+        "no intermediate LLM call is needed between views. Timing precedence only: Session timed plan, else Setter timed plan, " +
         "else the Scribe scope's own steps. Agenda topics accumulate (Setter encounter first, then Scribe additions, then map-talk additions); " +
         "Scribe form/brief/illustration ride even when Setter topics are present. Conflict order: binding limits/consent and brief, " +
         "then timed guide sequence/pacing, then Scribe form/delivery, then illustration as material only.";
@@ -4149,11 +4149,11 @@
             ? ctx.pipeline.stages : [];
         var carried = stages.length
             ? stages.map(function (st) { return st.stage + " (" + st.status + (st.detail ? ": " + st.detail : "") + ")"; }).join(" → ")
-            : "Setter construction → Scribe details → Sentinel room → MCP/voice facilitator";
+            : "Setter construction → Scribe details → Session room → MCP/voice facilitator";
         return [
             "ONE-FLUSH PIPELINE EVALUATION — DO THIS ONCE, SILENTLY, BEFORE THE LIVE SESSION",
             "Carried stages: " + carried + ".",
-            "This prompt was built and built locally as it moved through Setter, Scribe, and Sentinel. No intermediate LLM generated a guide, illustration, or evaluation between those stages, and you must not ask the host to go do that now. In this one flush, evaluate the story/discussion guide and the Scribe material together — topic order, timing, voices, form/delivery, brief boundaries, and illustration — before greeting or discussing the first topic. Resolve conflicts in this order: binding limits/consent and the brief first; timed Setter/Sentinel guide for sequence and pacing; Scribe form/delivery for how the talk or story is conducted; illustration as discussion material only, never testimony, a recorded position, or consent.",
+            "This prompt was built and built locally as it moved through Setter, Scribe, and Session. No intermediate LLM generated a guide, illustration, or evaluation between those stages, and you must not ask the host to go do that now. In this one flush, evaluate the story/discussion guide and the Scribe material together — topic order, timing, voices, form/delivery, brief boundaries, and illustration — before greeting or discussing the first topic. Resolve conflicts in this order: binding limits/consent and the brief first; timed Setter/Session guide for sequence and pacing; Scribe form/delivery for how the talk or story is conducted; illustration as discussion material only, never testimony, a recorded position, or consent.",
             "Keep that evaluation internal unless the host explicitly asks to see it. Do not output a separate evaluation, rewritten guide, or illustration first. After the silent evaluation, connect/check room state where the route requires it, synchronize the first topic's widget under the mandatory protocol, then start the live voice/text session."
         ].join("\n");
     }
@@ -4422,11 +4422,11 @@
         var playUsed = !!(play && Array.isArray(play.steps) && play.steps.length);
         var guideUsed = !playUsed && guideSteps.length > 0;
         if (playUsed) {
-            steps = play.steps; sourceParts.push("Sentinel timed plan");
-            candidates.push({ label: "Sentinel timed plan", used: true });
-            stages.push({ stage: "Sentinel", status: "timing carried", detail: steps.length + " timed steps" });
+            steps = play.steps; sourceParts.push("Session timed plan");
+            candidates.push({ label: "Session timed plan", used: true });
+            stages.push({ stage: "Session", status: "timing carried", detail: steps.length + " timed steps" });
         } else if (play && Array.isArray(play.steps) && play.steps.length) {
-            candidates.push({ label: "Sentinel timed plan", used: false });
+            candidates.push({ label: "Session timed plan", used: false });
         }
         if (guideSteps.length || setterGuideText || setterPromptBuilt) {
             candidates.push({ label: "Setter timed plan", used: guideUsed || !!setterGuideText || setterPromptBuilt });
@@ -4621,7 +4621,7 @@
             guideParts.join("\n").indexOf(String(mt.outline).trim()) < 0) {
             guideParts.push("MAP-TALK OUTLINE:\n" + String(mt.outline).trim());
         }
-        stages.push({ stage: "Sentinel room", status: "agenda ready", detail: agenda.topicIds.length + " topics, " + agenda.steps.length + " steps" });
+        stages.push({ stage: "Session room", status: "agenda ready", detail: agenda.topicIds.length + " topics, " + agenda.steps.length + " steps" });
         stages.push({ stage: "MCP/voice facilitator", status: "one flush", detail: "evaluate guide + Scribe silently, then synchronize first widget and start" });
         capturePromptContext({
             skin: skin, source: agenda.source, operation: operation,
@@ -4717,7 +4717,7 @@
             var stages = [];
             if (setterGuideText || !opts.discussionOnly) stages.push({ stage: "Setter", status: "guide carried", detail: steps.length + " steps" });
             if (scribeScopeText || opts.discussionOnly) stages.push({ stage: "Scribe", status: "details carried", detail: (opts.form || (scribe && scribe.form) || "discussion") });
-            stages.push({ stage: "Sentinel room", status: "agenda ready", detail: agenda.topicIds.length + " topics" });
+            stages.push({ stage: "Session room", status: "agenda ready", detail: agenda.topicIds.length + " topics" });
             stages.push({ stage: "MCP/voice facilitator", status: "one flush", detail: "evaluate guide + Scribe silently, then synchronize first widget and start" });
             capturePromptContext({
                 skin: agenda.skin, source: agenda.source,
@@ -5517,7 +5517,7 @@
         var labels = flankLabels();
         var card = el(
             '<section class="safety-card" id="sxSentinelRoom" aria-labelledby="sxRoomTitle">' +
-            '<div class="sx-room-head"><h3 id="sxRoomTitle" data-ui-tooltip="Live room only — start or join in Stager. Sealed on each phone; the relay cannot read it.">Sentinel room — live room</h3>' +
+            '<div class="sx-room-head"><h3 id="sxRoomTitle" data-ui-tooltip="Live room only — start or join in Stager. Sealed on each phone; the relay cannot read it.">Session room — live room</h3>' +
             /* The ONE scan-to-join QR (Jason, 2026-12-19): top-right
                of this heading, fixed-size slot reserved before the
                image resolves so the widget below never shifts when
@@ -5527,7 +5527,7 @@
             '<div data-room-join-qr-top hidden></div></div>' +
             '<div data-room-home>' +
             /* Start/Join live only in Stager (Jason,
-               2026-12-19). Sentinel with no room points there;
+               2026-12-19). Session with no room points there;
                the join entry below surfaces only when Stager's
                Join a room or a room QR/link brings someone here
                to finish joining — the same Join completing, not
@@ -5573,7 +5573,7 @@
     }
 
     // Arrived by QR / join link: #room=CODE&k=KEY (fragment only).
-    // Open Sentinel and look the room up, but do NOT join yet:
+    // Open Session and look the room up, but do NOT join yet:
     // the person first chooses which profile on this device
     // records/comments. An OS-camera scan may land in a browser
     // with none of the installed app's profiles; that state is
@@ -6784,7 +6784,7 @@
             (timed ? " (timed)" : "") + ", " + agenda.topicIds.length + " topic" +
             (agenda.topicIds.length === 1 ? "" : "s") + ". Topic IDs and step order ride sealed into the room.";
         if (ui.promptContext && ui.promptContext.pipeline) {
-            text += " One-flush pipeline: Setter + Scribe + Sentinel context accumulated locally; no intermediate LLM needed.";
+            text += " One-flush pipeline: Setter + Scribe + Session context accumulated locally; no intermediate LLM needed.";
         }
         if (summary) summary.textContent = text;
         status(text);
@@ -11961,7 +11961,7 @@
         });
     }
     function setGuestFocus(on) {
-        // A QR guest lands on the widget, not the whole Sentinel
+        // A QR guest lands on the widget, not the whole Session
         // workbench: GibberWear, guide setup and every other card
         // leave the guest viewport while the room session lasts.
         if (document.body && document.body.classList) {
@@ -12786,7 +12786,7 @@
     /* ---------- boot ---------- */
     function boot() {
         buildUi();
-        /* Agenda by default (Jason, 2026-12-18): entering Sentinel
+        /* Agenda by default (Jason, 2026-12-18): entering Session
            auto-binds the Setter/Scribe plan as the room agenda —
            no Open-plan or Bind button. Quiet when no plan exists;
            never replaces an agenda already live on a topic. */
@@ -12806,7 +12806,7 @@
             if (!ui.root) buildUi();
             maybeAutoJoinFromFragment();
         });
-        // The Sentinel view may be built after this module loads.
+        // The Session view may be built after this module loads.
         if (!document.getElementById("sxSentinelRoom")) {
             var tries = 0;
             var iv = /* raw timer: must survive bfcache/pagehide — boot poll: build sentinel UI */ setInterval(function () {

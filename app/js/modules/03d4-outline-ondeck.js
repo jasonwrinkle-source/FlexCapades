@@ -208,7 +208,7 @@
             const head = document.createElement("summary");
             head.textContent = "Paste back a receipt";
             const lead = document.createElement("p");
-            lead.textContent = "Paste any Flexcapades receipt here — from Setter, Scribe, Sentinel, Interview Me, cartography, or map talk. Explicit and inferred ratings apply at once, shown in the movement log below with undo; only uncertain lines wait for your decision. Your pasted text stays here untouched.";
+            lead.textContent = "Paste any Flexcapades receipt here — from Setter, Scribe, Session, Interview Me, cartography, or map talk. Explicit and inferred ratings apply at once, shown in the movement log below with undo; only uncertain lines wait for your decision. Your pasted text stays here untouched.";
             const text = document.createElement("textarea");
             text.id = "sxOnDeckPastebackText";
             text.rows = 6;

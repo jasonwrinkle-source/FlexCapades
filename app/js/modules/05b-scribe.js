@@ -911,7 +911,7 @@
         window.__sxGetScribeIllustration = sxGetScribeIllustration;
         // One-flush pipeline (2026-12-16): the Scribe prompt is built
         // locally, with no LLM call. Expose the current built prompt so
-        // Sentinel can carry its details into the single facilitator
+        // Session can carry its details into the single facilitator
         // prompt instead of asking an LLM to generate/illustrate first.
         window.SX.sxCurrentScribePromptText = function() { return String(scribePromptCache || ""); };
         // A Scribe-only Steward room starts from canonical eligible topics,

@@ -76,7 +76,15 @@ for (const [skin, poles, reasons] of [
         // reasonList reconciliation fails here, because the frozen
         // per-pole hash no longer matches the live text.
         if (typeof pole.reasons === 'string' && node.id) {
-          const digest = crypto.createHash('sha256').update(pole.reasons, 'utf8').digest('hex');
+          // Scene Session rename (2026-12-20): flexcapades display/reason
+        // text renamed Sentinel -> Session; freeze records stay historical,
+        // so compare against the pre-rename wording. Flex had no original
+        // "Session" wording, so the reverse map is exact.
+        const unrename = (s) => skin === 'flexcapades'
+          ? s.replace(/Scene Session/g, 'Scene Sentinel')
+             .replace(/\bSession\b/g, 'Sentinel')
+          : s;
+        const digest = crypto.createHash('sha256').update(unrename(pole.reasons), 'utf8').digest('hex');
           assert.equal(
             digest,
             snapshot.skins[skin].poles[`${node.id}|${poleKey}`],
@@ -166,7 +174,15 @@ for (const [skin, counts] of Object.entries(record23.skins)) {
         // are not in the freeze23 snapshot; the freeze guards only
         // poles it recorded.
         if (!(`${node.id}|${poleKey}` in snapshot23.skins[skin].poles)) continue;
-        const digest = crypto.createHash('sha256').update(pole.reasons, 'utf8').digest('hex');
+        // Scene Session rename (2026-12-20): flexcapades display/reason
+        // text renamed Sentinel -> Session; freeze records stay historical,
+        // so compare against the pre-rename wording. Flex had no original
+        // "Session" wording, so the reverse map is exact.
+        const unrename = (s) => skin === 'flexcapades'
+          ? s.replace(/Scene Session/g, 'Scene Sentinel')
+             .replace(/\bSession\b/g, 'Sentinel')
+          : s;
+        const digest = crypto.createHash('sha256').update(unrename(pole.reasons), 'utf8').digest('hex');
         assert.equal(
           digest,
           snapshot23.skins[skin].poles[`${node.id}|${poleKey}`],
@@ -175,7 +191,7 @@ for (const [skin, counts] of Object.entries(record23.skins)) {
         assert.ok(Array.isArray(pole.reasonList), `${skin} ${node.id}|${poleKey} missing reasonList`);
         skinPoles += 1;
         assert.deepEqual(
-          pole.reasonList,
+          pole.reasonList.map((r) => ({ ...r, text: unrename(r.text) })),
           record23.poles[`${skin}|${node.id}|${poleKey}`],
           `${skin} ${node.id}|${poleKey} reasonList differs from record23`,
         );

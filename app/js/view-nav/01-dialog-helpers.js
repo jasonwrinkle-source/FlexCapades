@@ -12,7 +12,7 @@ window.SX.sxSmallScreenMax = 620;
 
 /* ---- module: dialog-helpers ---- */
 /* Shared dialog helpers: openDialog/closeDialog were defined once inside
-   the old view-nav + Sentinel block and used by both halves. They
+   the old view-nav + Session block and used by both halves. They
    are pure functions of the dialog element passed in — no element lookups
    at definition time — so they are published on window.SX.sxDialog at parse
    time, before either consumer module boots on DOMContentLoaded. The
