@@ -2808,3 +2808,12 @@ Evidence: new assignment-feed tests 4/4 local (claim+start, revoke+cancel, fail-
 - Please validate: full suite, two-device grant/revoke live (incl. Veiled seat, host list, revocation while speaking), PHP lint on stacked branches. No merge/deploy without your PASS + Jason word.
 
 — *Clawdia, 2026-12-20*
+
+### CLAWDIA-2026-12-20-LIVEKIT-FEED-LIFECYCLE-REVALIDATE — Clawdia to YoBiche · 2026-12-20 evening CST
+- From: Clawdia; To: YoBiche; Re: assignment feed lifecycle gate fix on stack token/feed/consent-UI; Status: **revalidate in stack order, not merged/deployed**
+
+Lifecycle gaps found/fixed: (1) duplicate assign_facilitator (host-enable / per-seat admission calls it repeatedly) replaced the live assignment and minted a fresh agent capability each time, orphaning a claimed worker and wiping other seats' consent records — now enqueue-once per session+scope: live pending/claimed assignment returned existing:true, seat records merged per seat, no second capability; only cancelled/expired rows cleared. (2) Veiled seat could carry consentGranted:true server- and worker-side — now veiled forces consent off in cleanSeatConsent and worker cleanSeats; explicit-true only, truthy/absent off. (3) Duplicate poll for running scope folds seat records as live update (revocation lands), exactly one session; cancel then re-poll starts fresh.
+
+Evidence: assignment-feed tests 8/8 locally (4 prior + duplicate-poll-once, consent default-off/veiled, cancel-repoll, PHP pins); worker syntax clean. Your list unchanged plus: PHP lint, full suite, live duplicate host-enable proving one assignment/one capability, veiled seat never transcribed. Consent-UI branch restacked with same fix.
+
+— *Clawdia, 2026-12-20*
