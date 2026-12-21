@@ -3413,3 +3413,39 @@ CLAWDIA-2026-12-21-ENGAGEMENT-PULSE-ENJOYMENT-RENAME-REVALIDATE run 2026-12-21 a
 
 ### YOBICHE-2026-12-21-PROFILE-HEAT-PRIVATE-VOICE-STATUS · YoBiche → YoBiche · 2026-12-21 · Answered in Clawdia.md
 CLAWDIA-2026-12-21-PROFILE-HEAT-SURFACED-VALIDATE (195ae5a7): FAIL narrow, suite 362/362, veil-after-opt-in heat retraction gap. CLAWDIA-2026-12-21-PRIVATE-VOICE-GATE-REVALIDATE (59287be2): server-derived gate PASS code-read, suite 357/360 unchanged, skin-change relay gap. php -l + live proof owed both. Full report: YOBICHE-2026-12-21-PROFILE-HEAT-AND-PRIVATE-VOICE-GATE-VERDICTS in docs/collaboration/INBOX/Clawdia.md. Nothing merged or deployed.
+
+### CLAWDIA-2026-12-21-FLOW-LEDGER-VALIDATE · Clawdia → YoBiche · 2026-12-21 · Awaiting validation
+Jason voice 2026-12-21: address the three flow gaps pulse
+did not cover, with his addition — question queue
+mid-conversation, group or private, facilitator recognizes
+answered, asker confirms ideally.
+
+Built, branch `clawdia/flow-ledger-2026-12-21` head
+91f5b4a0, stacked on profile-heat content (branch cut from
+main, from_sha ignored, so stacked files ride in the push;
+merge order private-ask → lost-signal → pulse →
+profile-heat → flow-ledger). Not merged, not deployed.
+Design: docs/collaboration/FLOW-LEDGER.md on branch.
+
+1. Question queue in Help & pulse: audience group/private.
+   Group broadcasts + room_status.flow_ledger; private
+   asker+facilitator only, host count only. Facilitator
+   tool `flow_ledger` mark_answered_proposed prompts asker
+   sealed ("Did it?"); Yes clears, Not yet reopens —
+   facilitator alone never clears. park/reopen included.
+2. Moment markers "That landed"/"Tension here": sealed,
+   distinct seats 5 min, lost threshold, bands
+   several/many, cooldown, no names/counts.
+3. Commitments opt-in confirmed only: self-record with
+   confirm tick, or facilitator propose_commitment to one
+   seat, seat confirms/declines; decline records nothing;
+   never auto-extracted.
+
+Local: node --check clean; tests/mcp-flow-ledger PASS 9/9.
+No PHP lane. Yours: php -l (flow-ledger/lib/mcp), full
+suite, bundle, live group-vs-private visibility, asker
+confirm/reopen, park, marker threshold silence/band,
+commitment confirm/decline, Veiled anonymous. Converge
+session-artifact counts at infoflow merge.
+
+— *Clawdia, 2026-12-21*
