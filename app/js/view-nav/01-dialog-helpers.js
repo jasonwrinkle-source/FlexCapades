@@ -71,10 +71,29 @@ window.SX.sxDialog = (function () {
       }
     }
   }
+  /* One app view at a time (Jason, 2026-12-21): a participant
+     phone in Session showed the Hot List stacked on top of it —
+     Interview me / Submit what you've got / Guided Ladder and
+     the first profile chip labelled Host — because opening
+     Session closed the Hot List only through the hash route,
+     and that route change does not always land. Views are
+     exclusive surfaces (every go* navigation already closes
+     the others), so the helper enforces it directly: opening
+     a view closes every other view, whatever path opened it.
+     A participant seat is never shown host/Hot List chrome
+     inside the session room. */
+  function closeOtherViews(d) {
+    Object.keys(VIEW_IDS).forEach(function (id) {
+      if (id === d.id) return;
+      var other = document.getElementById(id);
+      if (other && other.hasAttribute("open") && !other.hidden) closeDialog(other);
+    });
+  }
   function openDialog(d) {
     if (!d) return;
     if (isViewEl(d)) {
       ensureViewOpenProp(d);
+      closeOtherViews(d);
       if (d.hasAttribute("open") && !d.hidden) { syncActiveViewAttr(); return; }
       d.hidden = false;
       d.setAttribute("open", "");
