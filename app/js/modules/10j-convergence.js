@@ -250,6 +250,9 @@
             "with speaker label only; a Veiled speaker is " +
             "\u201cA participant\u201d. Preferences stay on this " +
             "device.</p></details>" +
+            (typeof window !== "undefined" && window.SX &&
+             window.SX.sxLifeGroups
+                ? window.SX.sxLifeGroups.panelHtml(s, ctx) : "") +
             '<p class="safety-hint" data-conv-evidence>' +
             (topicId ? "Reasons on this topic are sourced; " +
                 "ask for the source line any time." :

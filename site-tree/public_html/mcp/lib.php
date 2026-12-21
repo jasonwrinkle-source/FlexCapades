@@ -24,6 +24,7 @@ require_once __DIR__ . '/pulse-signal.php';
 require_once __DIR__ . '/flow-ledger.php';
 require_once __DIR__ . '/breakout-decision.php';
 require_once __DIR__ . '/carryover.php';
+require_once __DIR__ . '/life-groups.php';
 
 const CAP_ISSUER = 'https://capades.io/mcp';
 const CAP_RESOURCE = 'https://capades.io/mcp';
@@ -2725,6 +2726,11 @@ function cap_handle_room(array $body): void {
         catch (Throwable $e) { cap_send_json(403, ['error'=>'interaction_unavailable']); }
     }
     if ($action === 'create') { cap_room_create($body); return; }
+    if (str_starts_with($action, 'lg_')) {
+        $r = cap_lg_action($body);
+        $code = $r['_code'] ?? 200; unset($r['_code']);
+        cap_send_json($code, $r); return;
+    }
 
     if (in_array($action, ['poll', 'ack', 'close', 'host_focus', 'host_comment', 'host_private_ask', 'host_lost_signal', 'host_pulse_signal', 'host_flow_ledger', 'host_breakout_decision', 'host_carryover', 'host_floor', 'host_rating_state', 'host_ghost_state', 'host_config', 'host_tabletop_response', 'host_conversational_counters'], true)) { cap_room_host_action($action, $body); return; }
 

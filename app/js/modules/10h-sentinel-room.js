@@ -7531,6 +7531,26 @@
                             sendComment: sendRoomComment });
                 }
             }
+            else if (t.matches("[data-lg-cong-create],[data-lg-group-create],[data-lg-join],[data-lg-surface],[data-lg-optin],[data-lg-leave],[data-lg-share],[data-lg-vote],[data-lg-culminate],[data-lg-park],[data-lg-agent-invite]")) {
+                var lgAction = t.hasAttribute("data-lg-cong-create") ? "cong-create"
+                    : t.hasAttribute("data-lg-group-create") ? "group-create"
+                    : t.hasAttribute("data-lg-join") ? "join"
+                    : t.hasAttribute("data-lg-surface") ? "surface"
+                    : t.hasAttribute("data-lg-optin") ? "optin"
+                    : t.hasAttribute("data-lg-leave") ? "leave"
+                    : t.hasAttribute("data-lg-share") ? "share"
+                    : t.hasAttribute("data-lg-vote") ? "vote"
+                    : t.hasAttribute("data-lg-culminate") ? "culminate"
+                    : t.hasAttribute("data-lg-park") ? "park"
+                    : "agent-invite";
+                if (typeof window !== "undefined" && window.SX &&
+                        window.SX.sxLifeGroups) {
+                    window.SX.sxLifeGroups.handle(lgAction, t, card,
+                        ui.session, { status: status,
+                            render: function () { renderLive(true); },
+                            post: mcpPost });
+                }
+            }
             else if (t.matches("[data-flow-queue-question]")) {
                 var fqt = card.querySelector("[data-flow-question-text]");
                 var fqa = card.querySelector("[data-flow-question-audience]");
