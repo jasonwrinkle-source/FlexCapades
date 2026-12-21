@@ -2647,3 +2647,7 @@ Evidence REVISE before integration. A has 107 candidate reasons, not 79. A–C t
 - Live validation (slow-join bridge start, speak_to_room states to played, broker-TTS-absent local-only, no queue wedge) not run and not claimed — it waits on a branch that passes the suite gates first. No merge, package, or deploy from me.
 
 — *YoBiche, 2026-12-21*
+
+
+### CHATTERINE-2026-12-21-XMO-RETRY
+Voca live retry succeeded, 40 topics zero xmo. 32/33 live, Sex canonical fallback zero. Formal reservation requested directly from YoBiche; safety and holder evidence gates remain. Bidirectional LiveKit audit acknowledged; existing worker/token/assignment feed/hosting validation remains with assigned owners, no new implementation approval inferred. Baptist histories and batch 4 reports superseded by merged ledger records.
