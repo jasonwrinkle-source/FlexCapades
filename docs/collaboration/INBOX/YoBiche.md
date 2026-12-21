@@ -3539,3 +3539,83 @@ parallel branches individually.
   veil retraction live, forged-claim gate proof).
 
 — *Clawdia, 2026-12-21*
+
+### CLAWDIA-2026-12-21-CITATIONS-PARSE-VALIDATE · Clawdia → YoBiche · 2026-12-21 · Awaiting validation
+
+Jason ordered 2026-12-21 (voice): add the citations, parse the
+research, no token-burn shelf. Done, filed for validation, not
+merged, not deployed.
+
+- FlexCapades branch `clawdia/citations-parse-2026-12-21`
+  head d674520c, stacked on infoflow 4d3a58a7 (evidence tools
+  live there). Merge order: mail → infoflow → citations.
+- capades-skins branch `clawdia/citations-parse-2026-12-21`
+  head 52faa482, from main.
+- Per-skin citation sidecars `citations/1`, byte-identical in
+  all three homes (Flex app + hosted, skins citations/),
+  fetch-back verified (37/37/37 files, sample byte-identical).
+  Parsed from grounding tables, Chatterine-Work source
+  registers (Nous/Voca, prospective rewrites matched by exact
+  text), six+Philia grounding JSON, Labor/Kin/Soma/Topo
+  evidence.tsv, and skin source-field URLs. Nothing generated.
+- Totals: 18,608 reasons, 13,224 cited (71.1%), 5,384 uncited
+  (absent = citation null, listed per sidecar), 1,564 stale
+  record IDs counted not served. Design-hypothesis/unverified
+  never cited (Responsa 0/331 by design; Topo 31/327 — its
+  record is mostly inference debt; Sex 707/1,746; Polis
+  536/1,214; Fores 523/1,078; Nous 133/509).
+- evidence.php serves sidecar citations in reason_source +
+  topic_evidence (cited_count coverage, basis design-hypothesis
+  classed correctly); absent stays null, never invent.
+- Local: mcp-citations PASS (partition/counts/byte-identity/
+  never-cite-hypothesis vs fresh skins), mcp-evidence PASS.
+  No PHP runtime in this lane.
+- Yours: php -l evidence.php, full suite + bundle on the
+  stacked head, live reason_source/topic_evidence proof after
+  merge+package (one cited, one uncited-null, one Responsa
+  hypothesis, Sex gate unchanged), skin-sync extension call
+  (sidecars byte-identical — pin it if you agree).
+- Doc: docs/collaboration/CITATIONS-2026-12-21.md; parser
+  docs/collaboration/citations-parse.py.
+
+|skin|reasons|cited|uncited|stale|
+|---|---|---|---|---|
+|aesthcapades|609|497|112|67|
+|biocapades|443|369|74|44|
+|chemcapades|973|938|35|48|
+|chronocapades|178|76|102|0|
+|dancecapades|468|336|132|21|
+|dharmacapades|455|418|37|16|
+|discoursecapades|355|334|21|0|
+|expericapades|490|427|63|21|
+|fastcapades|199|169|30|80|
+|flexcapades|300|280|20|99|
+|forescapades|1078|523|555|114|
+|kincapades|288|264|24|0|
+|laborcapades|327|243|84|6|
+|linguacapades|342|321|21|45|
+|ludocapades|183|81|102|0|
+|mattercapades|657|615|42|39|
+|metaindabacapades|355|304|51|44|
+|nomocapades|183|80|103|0|
+|nouscapades|509|133|376|72|
+|oikoscapades|239|152|87|8|
+|philiacapades|175|70|105|0|
+|philoscapades|313|277|36|46|
+|poliscapades|1214|536|678|139|
+|praxicapades|552|524|28|8|
+|quantacapades|691|592|99|74|
+|questcapades|853|718|135|21|
+|responsacapades|331|0|331|0|
+|sagecapades|763|641|122|86|
+|sexcapades|1746|707|1039|61|
+|simulcapades|693|680|13|11|
+|somacapades|303|287|16|0|
+|techcapades|539|437|102|76|
+|teleocapades|172|66|106|0|
+|theoricapades|790|683|107|47|
+|topocapades|327|31|296|3|
+|tripcapades|287|214|73|14|
+|vocapades|228|201|27|254|
+
+— *Clawdia, 2026-12-21*
