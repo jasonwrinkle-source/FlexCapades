@@ -1567,8 +1567,14 @@ const room = require("../app/js/modules/10h-sentinel-room.js");
     const drawerAt = roomSrc.indexOf("data-room-controls-drawer");
     assert.ok(drawerAt > -1, "host/co-host Room controls drawer exists");
     assert.match(roomSrc, /summary data-room-controls-summary[^>]*>Room controls/);
-    assert.match(roomSrc, /html = mainPromptHtml \+ topicHtml \+ floorHtml\(s\) \+ topicFinderHtml\(s\) \+ identityHtml \+[\s\S]*agendaPreview[\s\S]*controlsHtml \+ leaveHtml/,
-      "Copy prompt forefront first, then widget, hold-to-talk, Find/Choose, banner, agenda/drawer (Jason 2026-12-20)");
+    const drawerCss = require("fs").readFileSync(
+      "app/css/components/03-scene-sentinel-layout-editor.css", "utf8");
+    assert.match(drawerCss, /\[data-room-controls-drawer\]\[open\]\{display:grid;grid-template-columns:minmax\(0,1fr\) minmax\(0,1fr\);gap:4px 12px/,
+      "open Room controls drawer is tight dual-column (Jason 2026-12-21)");
+    assert.match(drawerCss, /@media\(max-width:620px\)\{\s*#sxSentinelRoom \[data-room-controls-drawer\]\[open\]\{grid-template-columns:minmax\(0,1fr\)\}/,
+      "dual column collapses to one column on narrow screens");
+    assert.match(roomSrc, /html = controlsHtml \+ mainPromptHtml \+ topicHtml \+ floorHtml\(s\) \+ topicFinderHtml\(s\) \+ identityHtml \+[\s\S]*agendaPreview[\s\S]*shareHtml \+ nudge \+ leaveHtml/,
+      "Room controls drawer underneath QR heading for host/co-host, then Copy prompt, widget, hold-to-talk, Find/Choose, banner, agenda (Jason 2026-12-21)");
     assert.match(roomSrc, /facilitatorHtml \+ headerHtml \+ lobbyHtml \+ waitingHtml \+ pendingHtml \+[\s\S]*breakoutHtml\(s, "controls"\)/,
       "QR/header, approvals and voice setup live in drawer");
     assert.match(roomSrc, /data-room-mcp-main[\s\S]*data-room-mcp-copy[^>]*>Copy prompt for AI</,

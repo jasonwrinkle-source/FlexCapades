@@ -9,8 +9,8 @@ let fails = 0;
 const check = (n, c) => { if (!c) { console.error("FAIL:", n); fails++; } };
 
 const room = read("app/js/modules/10h-sentinel-room.js");
-check("prompt panel first on host surface",
-  room.includes("html = mainPromptHtml + topicHtml"));
+check("Room controls drawer underneath QR heading, prompt panel next on host/co-host surface (Jason 2026-12-21)",
+  room.includes("html = controlsHtml + mainPromptHtml + topicHtml"));
 check("copy click via closest", room.includes('t.closest("[data-room-mcp-copy]")'));
 check("interview click via closest", room.includes('t.closest("[data-room-interview-me]")'));
 check("button feedback copied", room.includes('"Copied ✓"'));

@@ -12907,9 +12907,9 @@
             /* One clear Room controls drawer for host and
                co-host alike (Jason, 2026-12-19). Roster,
                approvals, voice setup, agenda and receipt wait
-               behind the drawer — but Copy prompt for AI is the
-               main button and sits forefront at the top of the
-               live room for the host (Jason, 2026-12-19 evening).
+               behind the drawer, which sits underneath the
+               scan-to-join QR heading for host/co-host
+               (Jason, 2026-12-21) — not above the QR.
                The one scan-to-join QR sits top-right of the room
                heading, outside the drawer. A co-host on their
                only phone still rates on the main surface and
@@ -12936,14 +12936,18 @@
                 currentStepIndex: s.focus ? s.focus.stepIndex : -1,
                 stepLabel: s.focus && s.agenda && s.focus.stepIndex >= 0
                     ? "step " + (s.focus.stepIndex + 1) + " of " + s.agenda.steps.length : "" });
-            /* Forefront (Jason, 2026-12-20): Copy prompt / Interview
-               Me first on the host surface — the 440px QR heading,
-               widget, floor and topic finder had pushed the panel
-               below the fold where it looked buried and dead. */
-            html = mainPromptHtml + topicHtml + floorHtml(s) + topicFinderHtml(s) + identityHtml +
+            /* Room controls underneath the QR code for host
+               and co-host (Jason, 2026-12-21 correction: under
+               the QR, not at the very top): the QR heading row
+               (.sx-room-head) renders above this live surface,
+               so the drawer is the first live element, directly
+               beneath the QR, then Copy prompt / Interview Me,
+               widget, floor and the rest. Guests and
+               subgroup-only facilitators keep their order. */
+            html = controlsHtml + mainPromptHtml + topicHtml + floorHtml(s) + topicFinderHtml(s) + identityHtml +
                 agendaPreview + bindingHtml + breakoutHtml(s, "main") +
                 ixHtml(s) + tabletopHtml(s) + commentHtml(s) + whisperHtml(s) +
-                shareHtml + nudge + controlsHtml + leaveHtml;
+                shareHtml + nudge + leaveHtml;
         } else if (isBreakoutFacilitator(s)) {
             /* Subgroup facilitator who is neither host nor co-host
                still needs subgroup prompt, presentation, canonical
