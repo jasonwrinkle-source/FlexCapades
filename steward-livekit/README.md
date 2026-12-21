@@ -72,7 +72,9 @@ never bridged.
   duration/token/rate caps, STT/LLM/TTS failure degrades to
   nonvoice text. `src/facilitator-worker.js` re-exports it.
 - `src/providers.js` — real STT/LLM/TTS adapters, env-configured
-  (`CAPADES_STT_URL`, `CAPADES_LLM_URL`/`CAPADES_LLM_MODEL`
+  (`CAPADES_STT_PROVIDER=livekit-inference` for LiveKit Inference
+  STT, default model `deepgram/nova-3`, or `CAPADES_STT_URL` BYOK;
+  `CAPADES_LLM_URL`/`CAPADES_LLM_MODEL`
   OpenAI-compatible for the BYOK broker, `CAPADES_TTS_URL` or a
   local espeak-ng engine); keys env-only (`CAPADES_*_KEY` /
   `CAPADES_BROKER_KEY`), never repo/chat/logs.
@@ -167,8 +169,13 @@ Worker polls with `CAPADES_ASSIGNMENT_URL` + `CAPADES_WORKER_KEY`
 Hosting assumption (Jason, 2026-12-20): LiveKit Cloud free Build
 agent hosting — no UDP-egress problem, no paid self-host — with
 LiveKit Inference STT/LLM/TTS credits under the worker's hard
-free-tier caps (degrade to nonvoice, never bill). Provider adapters
-remain swappable BYOK via env. Not deployed; YoBiche validates;
+free-tier caps (degrade to nonvoice, never bill). Inference STT
+adapter landed 2026-12-21 (`test/stt-inference.test.cjs`): on
+LiveKit Cloud agent hosting the platform job token carries
+inference claims; off platform set `LIVEKIT_INFERENCE_API_KEY`/
+`SECRET` in worker env only. Exhausted credits degrade to
+nonvoice. Provider adapters remain swappable BYOK via env.
+Not deployed; YoBiche validates;
 seat consent UI still owed (records default off until a seat
 explicitly grants), real-phone proof still owed.
 
