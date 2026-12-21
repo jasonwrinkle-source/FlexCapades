@@ -1257,9 +1257,11 @@
     function voicePlanFor(s) {
         if (!s) return [];
         var admitted = Object.keys(s.members || {}).filter(function (id) {
-            // Console-only seats run the room; rating participants
-            // form subgroups (host person joins from their phone).
-            return s.members[id] && s.members[id].admitted && !s.members[id].consoleOnly && ratingSurface(s,id)===id;
+            // Audio is independent of profile ownership. Only the room host
+            // may listen from a console, and only outside breakouts.
+            var member = s.members[id];
+            return member && member.admitted && (!member.consoleOnly ||
+                (id === s.me && s.role === "host" && !breakoutActive(s)));
         });
         function seat(id) {
             var m = s.members[id];
@@ -2667,7 +2669,7 @@
         this.onError = function () {};
     }
     function directOnly(kind) {
-        return ["whisper","ix-request","ix-offer","profile-sync"].includes(kind);
+        return ["voice","whisper","ix-request","ix-offer","profile-sync"].includes(kind);
     }
     function directPeer(s,id) {
         var member = s.members[id];
@@ -2680,6 +2682,11 @@
         return publicPoint(value);
     }
     function endPrivateSession(s) {
+        if (ui.session === s) {
+            leaveVoiceRoom();
+            ui.voiceHost = ui.voiceAgentCaps = null;
+        }
+        s.voiceCapability = s.voice = null;
         s.directPins = null;
         s.whispers = [];
         s.pair = s.key = null;
@@ -2978,6 +2985,7 @@
                     } else if (wasAdmittedSeat) {
                         m.admitted = true; m.waitingReason = null;
                         postAdmittedRoomState(this, env.from)
+                            .then(() => voiceAfterAdmission(this, env.from))
                             .catch(function (e) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("10h-sentinel-room.js:4732", e); });
                     } else if (!capGate.allowed) {
                         m.admitted = false;
@@ -3385,10 +3393,16 @@
                 break;
             }
             case "voice": {
-                if (env.from !== this.hostId && env.from !== this.me) break;
-                if (msg.capability && msg.scope === voiceScopeFor(this)) {
-                    this.voiceCapability = { capability: String(msg.capability),
-                        scope: msg.scope, expiresAt: msg.expiresAt || null };
+                var descriptor = normalizeVoiceDescriptor(this.voice);
+                if (!descriptor || !descriptor.sessionId || env.to !== this.me ||
+                    msg.sessionId !== descriptor.sessionId) break;
+                if (this.role === "host") {
+                    if (msg.action === "request" && ui.session === this &&
+                        voiceEligible(this, env.from, msg.scope)) voiceAfterAdmission(this, env.from);
+                } else if (env.from === this.hostId && this.admitted &&
+                    msg.scope && msg.scope === voiceScopeFor(this) && validVoicePass(msg, descriptor.sessionId, msg.scope)) {
+                    this.voiceCapability = { capability: msg.capability, sessionId: msg.sessionId,
+                        scope: msg.scope, expiresAt: msg.expiresAt };
                 }
                 break;
             }
@@ -3705,6 +3719,7 @@
         if (this.breakout && next.seq < this.breakout.seq) return false;
         var wasBreakout = breakoutActive(this);
         this.breakout = next;
+        if (ui.session === this && ui.voiceRoom && ui.voiceRoom.scope !== voiceScopeFor(this)) leaveVoiceRoom();
         if (this.voiceCapability && this.voiceCapability.scope !== voiceScopeFor(this)) this.voiceCapability = null;
         if (this.info) this.info.breakout = cloneJson(next);
         if (next.phase === "breakout" && !wasBreakout) {
@@ -3833,6 +3848,7 @@
             .then(function () {
                 if (self.share && self.share.audience === "group" && !self.veil &&
                     typeof self.onNewAdmitted === "function") self.onNewAdmitted([id]);
+                return voiceAfterAdmission(self, id);
             })
             .catch(function (e) { self.onError((e && e.error) || "Could not admit."); });
         this.onChange();
@@ -10463,6 +10479,7 @@
         return voicePost(s, { action: "host_register", tenant_key: key,
             room: s.code, host_seat: s.me }).then(function (res) {
             if (!res.ok) { status(res.error || "Voice could not be enabled.", true); return null; }
+            if (ui.session !== s) return null;
             rememberVoiceHostKey(key);
             if (input) input.value = "";
             ui.voiceHost = { sessionId: res.session_id, secret: res.host_secret };
@@ -10472,7 +10489,8 @@
             if (s.info) s.info.voice = s.voice;
             return s.post("info", s.info).then(function () {
                 return distributeVoiceCapabilities();
-            }).then(function () {
+            }).then(function (ok) {
+                if (!ok) return null;
                 status("Voice on under the host account. Guests join from their phones; subgroups hear only their subgroup.");
                 renderLive(true); return res;
             });
@@ -10481,38 +10499,75 @@
             return null;
         });
     }
-    function distributeVoiceCapabilities() {
-        var s = ui.session;
-        if (!s || s.role !== "host" || !ui.voiceHost ||
-            !normalizeVoiceDescriptor(s.voice)) return Promise.resolve(null);
-        var plan = voicePlanFor(s);
-        return Promise.all(plan.map(function (batch) {
-            return voicePost(s, { action: "issue",
-                session_id: ui.voiceHost.sessionId,
-                host_secret: ui.voiceHost.secret,
-                scope: batch.scope, seats: batch.seats })
-            .then(function (res) {
-                if (!res.ok) throw res;
-                return Promise.all((res.capabilities || []).map(function (c) {
-                    if (c.kind === "agent") {
+    function validVoicePass(cap, sessionId, scope) {
+        return !!(cap && cap.sessionId === sessionId && cap.scope === scope &&
+            typeof cap.capability === "string" && cap.capability &&
+            Number.isFinite(cap.expiresAt) && cap.expiresAt * 1000 > Date.now() + 1000);
+    }
+    function voiceEligible(s, id, scope) {
+        return !!scope && voicePlanFor(s).some(function (batch) {
+            return batch.scope === scope && batch.seats.some(function (seat) {
+                return seat.kind === "person" && seat.id === id;
+            });
+        });
+    }
+    async function postVoice(s, id, body) {
+        var peer = directPeer(s, id);
+        var key = await pairwiseKey(s.pair.privateKey, peer);
+        if (ui.session !== s || !s.voice || s.voice.sessionId !== body.sessionId ||
+            publicId(peer) !== publicId(directPeer(s, id)) ||
+            (s.role === "host" ? !voiceEligible(s, id, body.scope) :
+                !s.admitted || s.hostId !== id || voiceScopeFor(s) !== body.scope)) throw Error("Voice seat changed");
+        return s.post("voice", body, id, key);
+    }
+    function voiceAfterAdmission(s, id) {
+        if (s !== ui.session || !s.voice || !s.voice.enabled || !id) return;
+        var batch = voicePlanFor(s).find(b => b.seats.some(x => x.kind === "person" && x.id === id));
+        if (!batch) return;
+        var recent = s.voiceIssues || (s.voiceIssues = new Map());
+        var last = recent.get(id);
+        var tag = JSON.stringify([s.voice.sessionId, batch.scope, s.breakout && s.breakout.seq]);
+        if (last && last.tag === tag && (last.busy || Date.now() - last.time < 1000)) return last.promise;
+        var record = { tag: tag, time: Date.now(), busy: true };
+        recent.set(id, record);
+        record.promise = distributeVoiceCapabilities(id).finally(function () { record.busy = false; });
+        return record.promise;
+    }
+    async function distributeVoiceCapabilities(targetId) {
+        var s = ui.session, host = ui.voiceHost;
+        if (!s || s.role !== "host" || !host || !normalizeVoiceDescriptor(s.voice) ||
+            host.sessionId !== s.voice.sessionId) return false;
+        try {
+            var plan = voicePlanFor(s);
+            if (targetId) plan = plan.map(b => ({ scope: b.scope,
+                seats: b.seats.filter(x => x.kind === "person" && x.id === targetId) })).filter(b => b.seats.length);
+            if (!plan.length) return false;
+            await Promise.all(plan.map(async function (batch) {
+                var res = await voicePost(s, { action: "issue", session_id: host.sessionId,
+                    host_secret: host.secret, scope: batch.scope, seats: batch.seats });
+                if (!res.ok || !Array.isArray(res.capabilities)) throw Error("Issue failed");
+                await Promise.all(batch.seats.map(async function (seat) {
+                    var c = res.capabilities.find(x => x.seat === seat.id && x.kind === seat.kind && x.scope === batch.scope);
+                    if (!c || !c.capability || ui.session !== s || host !== ui.voiceHost ||
+                        !s.voice || s.voice.sessionId !== host.sessionId ||
+                        !voicePlanFor(s).some(b => b.scope === batch.scope &&
+                            b.seats.some(x => x.id === seat.id && x.kind === seat.kind && x.name === seat.name))) throw Error("Stale issue");
+                    if (seat.kind === "agent") {
                         ui.voiceAgentCaps = ui.voiceAgentCaps || {};
                         ui.voiceAgentCaps[c.scope] = c.capability;
-                        return null;
+                        return;
                     }
-                    if (c.seat === s.me) {
-                        s.voiceCapability = { capability: c.capability,
-                            scope: c.scope, expiresAt: c.expires_at };
-                        return null;
-                    }
-                    return s.post("voice", { capability: c.capability,
-                        scope: c.scope, expiresAt: c.expires_at }, c.seat)
-                        .catch(function () { return null; });
+                    var pass = { capability: c.capability, scope: c.scope, sessionId: host.sessionId, expiresAt: c.expires_at };
+                    if (!validVoicePass(pass, host.sessionId, batch.scope)) throw Error("Invalid pass");
+                    if (c.seat === s.me) s.voiceCapability = pass;
+                    else await postVoice(s, c.seat, pass);
                 }));
-            });
-        })).catch(function (e) {
-            status((e && e.error) || "Voice capabilities could not be issued.", true);
-            return null;
-        });
+            }));
+            return true;
+        } catch (_) {
+            if (s === ui.session) status("Voice pass delivery incomplete. Check the host connection and retry Join on the affected device.", true);
+            return false;
+        }
     }
     function leaveVoiceRoom() {
         var vr = ui.voiceRoom;
@@ -10523,27 +10578,60 @@
     }
     function toggleVoice() {
         var s = ui.session;
-        if (!s) return Promise.resolve(null);
-        var scope = voiceScopeFor(s);
-        if (ui.voiceRoom && ui.voiceRoom.scope === scope) {
+        if (!s || !s.voice || !s.voice.enabled) return Promise.resolve(null);
+        if (s.voiceJoining) return s.voiceJoining;
+        if (ui.voiceRoom) {
             leaveVoiceRoom(); renderLive(true);
             status("Left voice. The room and widgets continue.");
             return Promise.resolve(null);
         }
-        leaveVoiceRoom();
-        var cap = s.voiceCapability;
-        if (!cap || cap.scope !== scope) {
-            status("No voice pass for this scope yet.", true);
-            return Promise.resolve(null);
+        s.voiceJoining = joinVoice(s).finally(function () { s.voiceJoining = null; });
+        return s.voiceJoining;
+    }
+    async function joinVoice(s) {
+        var scope = voiceScopeFor(s), sid = s.voice.sessionId, room;
+        function current() {
+            return ui.session === s && sid && scope && s.voice && s.voice.sessionId === sid &&
+                s.voice.enabled && scope === voiceScopeFor(s) &&
+                (s.role === "host" ? voiceEligible(s, s.me, scope) : s.admitted && !s.rejected);
         }
-        status("Loading voice…");
-        return loadLivekitClient().then(function (LK) {
-            return voicePost(s, { action: "join_token", capability: cap.capability })
-            .then(function (res) {
-            if (!res.ok) { status(res.error || "Voice join refused.", true); return null; }
-            var room = new LK.Room({ adaptiveStream: true, dynacast: true });
-            ui.voiceRoom = { room: room, scope: scope, muted: false,
-                voiceRoom: res.voice_room };
+        if (!current()) { status("Voice requires admission and a current room assignment.", true); return null; }
+        try {
+            var LK, res;
+            for (var attempt = 0; attempt < 3 && current(); attempt++) {
+                if (!validVoicePass(s.voiceCapability, sid, scope)) {
+                    status("Requesting a voice pass from the host (" + (attempt + 1) + "/3)…");
+                    try {
+                        if (s.role === "host") await voiceAfterAdmission(s, s.me);
+                        else await postVoice(s, s.hostId, { action: "request", sessionId: sid, scope: scope });
+                    } catch (_) { /* retry only while this assignment remains current */ }
+                    for (var tick = 0; tick < 20 && current() && !validVoicePass(s.voiceCapability, sid, scope); tick++)
+                        await new Promise(resolve => setTimeout(resolve, 200));
+                }
+                if (!current()) return null;
+                if (!validVoicePass(s.voiceCapability, sid, scope)) continue;
+                status("Joining voice with microphone off…");
+                LK = await loadLivekitClient();
+                if (!current()) return null;
+                var cap = s.voiceCapability;
+                if (!validVoicePass(cap, sid, scope)) continue;
+                s.voiceCapability = null;
+                res = await voicePost(s, { action: "join_token", capability: cap.capability });
+                if (!current()) return null;
+                if (res.ok) break;
+                if (res.code !== "bad_capability") { status(res.error || "Voice join refused.", true); return null; }
+            }
+            if (!res || !res.ok) {
+                if (current()) status("No current voice pass. Keep the host online, check admission, then retry Join.", true);
+                return null;
+            }
+            if (res.scope !== scope || res.voice_room !== voiceRoomName(s.code, scope)) {
+                status("Voice room changed. Check your assignment and retry Join.", true); return null;
+            }
+            if (res.capability_next && !s.voiceCapability) {
+                s.voiceCapability = Object.assign({}, cap, { capability: String(res.capability_next) });
+            }
+            room = new LK.Room({ adaptiveStream: true, dynacast: true });
             if (LK.RoomEvent && LK.RoomEvent.TrackSubscribed) {
                 room.on(LK.RoomEvent.TrackSubscribed, function (track) {
                     if (track && track.kind === "audio" && track.attach) {
@@ -10556,30 +10644,29 @@
                     if (track && track.detach) track.detach().forEach(function (el) { el.remove(); });
                 });
             }
-            return room.connect(res.livekit_url, res.token).then(function () {
-                return room.localParticipant.setMicrophoneEnabled(true);
-            }).then(function () {
-                status(scope === "whole"
-                    ? "In whole-room voice. Mute is one tap."
-                    : "In your subgroup voice room.");
-                renderLive(true); return res;
-            });
-            });
-        }).catch(function (e) {
-            leaveVoiceRoom();
-            status(e && /^livekit_/.test(e.message || "")
+            await room.connect(res.livekit_url, res.token);
+            if (!current()) { room.disconnect(); return null; }
+            ui.voiceRoom = { room: room, scope: scope, muted: true, voiceRoom: res.voice_room };
+            renderLive(true);
+            status("Joined voice. Microphone off until you choose Unmute.");
+            return res;
+        } catch (e) {
+            if (room) room.disconnect();
+            if (ui.session === s) status(e && /^livekit_/.test(e.message || "")
                 ? "Voice client could not be verified; the room continues without voice."
-                : "Voice join failed; check microphone permission and connection.", true);
+                : "Voice join failed. Check your connection and retry Join.", true);
             return null;
-        });
+        }
     }
-    function toggleVoiceMute() {
+    async function toggleVoiceMute() {
         var vr = ui.voiceRoom;
-        if (!vr || !vr.room) return Promise.resolve(null);
-        vr.muted = !vr.muted;
-        return vr.room.localParticipant
-            .setMicrophoneEnabled(!vr.muted)
-            .then(function () { renderLive(true); });
+        if (!vr || !vr.room || vr.changing) return;
+        vr.changing = true;
+        try {
+            await vr.room.localParticipant.setMicrophoneEnabled(vr.muted);
+            if (ui.voiceRoom === vr) { vr.muted = !vr.muted; renderLive(true); }
+        } catch (_) { status("Microphone change failed. Check permission or leave voice.", true); }
+        finally { vr.changing = false; }
     }
 
     /* Facilitator voice bridge (Jason, 2026-12-19): the bound LLM
