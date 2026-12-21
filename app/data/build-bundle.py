@@ -5,7 +5,7 @@
 
 Regenerates every generated output and mirror from source: the data
 bundles (data-bootstrap/sex-tables/data-features/data-scribe/
-data-importers), layout-editor/skin-loader/view-nav/scene-sentinel/
+data-importers/data-sentinel), layout-editor/skin-loader/view-nav/scene-sentinel/
 docs-skin, app.css, the app shells (app/sexcapades-5.0.html and the
 hosted app/gate/companion/guide pages), app-side companion mirrors
 (quickstart/flyer pages and gate/guide/quickstart assets), and the
@@ -206,6 +206,20 @@ print("[Bundle] Processing ES modules and bundling into data-bootstrap.js...")
 # references are predeclared in the bridge (02a1); _pack_transform
 # rewrites their pack declarations into assignments to those vars
 # and fails the build if any is missing.
+# Sentinel pack (2026-12-20, Jason boot-bundle lazy packs): the room
+# modules (10h0-10h4 seams + 10h room) are standalone window-mediated
+# IIFEs like the feature pack, so they ship as data-sentinel.js and
+# load on Sentinel/Stager intent, a room-join fragment, or idle
+# prefetch after Stager is interactive — never in the boot script.
+SENTINEL_PARTS = {
+    "10h0-sentinel-helpers.js",
+    "10h1-sentinel-door.js",
+    "10h2-sentinel-agenda.js",
+    "10h3-sentinel-receipt.js",
+    "10h4-conversational-ledger.js",
+    "10h-sentinel-room.js",
+}
+
 FEATURE_PARTS = {
     "10b-ai-byok-core.js",
     "10c-scribe-story-gen.js",
@@ -645,6 +659,7 @@ def _pack_transform(code, pack, scope_names):
 combined_code = []
 core_modules = []
 feature_code = []
+sentinel_code = []
 scribe_code = []
 importer_code = []
 
@@ -662,7 +677,9 @@ for p in parts:
         code = re.sub(r'^(?:        )?const\s+', 'var ', code, flags=re.MULTILINE)
         code = re.sub(r'^(?:        )?let\s+', 'var ', code, flags=re.MULTILINE)
 
-        if p in FEATURE_PARTS:
+        if p in SENTINEL_PARTS:
+            sentinel_code.append(f"/* --- Module: {p} --- */\n" + code)
+        elif p in FEATURE_PARTS:
             feature_code.append(f"/* --- Module: {p} --- */\n" + code)
         elif p in SCRIBE_PARTS:
             scribe_code.append(f"/* --- Module: {p} --- */\n" + code)
@@ -774,6 +791,19 @@ def _emit_pack(name, filename, chunks, extra_tables=None):
         if os.path.exists(os.path.dirname(pack_th)):
             shutil.copyfile(pack_app, pack_th)
             print(f"[Bundle] Synced {filename} to {pack_th}")
+
+# Sentinel pack bundle (companion to SENTINEL_PARTS above): plain
+# join like the feature pack — every part is a standalone IIFE that
+# registers on window.SX, so no pack-bridge scope is involved.
+sentinel_text = "/* --- TaxoPolemics / Flexcapades Sentinel Pack (lazy) --- */\n" + "\n".join(sentinel_code) + "\n"
+sentinel_app = os.path.join(base_dir, "data-sentinel.js")
+with open(sentinel_app, "w", encoding="utf-8", newline="\n") as sf:
+    sf.write(sentinel_text)
+for th in [target_app_assets, target_qa, target_qa_assets]:
+    sentinel_th = os.path.join(os.path.dirname(th), "data-sentinel.js")
+    if os.path.exists(os.path.dirname(sentinel_th)):
+        shutil.copyfile(sentinel_app, sentinel_th)
+        print(f"[Bundle] Synced data-sentinel.js to {sentinel_th}")
 
 _emit_pack("scribe", "data-scribe.js", scribe_code)
 _emit_pack("importers", "data-importers.js", importer_code, _fetlife_tables)
@@ -931,6 +961,7 @@ _build_num = _marker.group(1)
 # Keep in sync with EXPECTED_MANIFEST_FILES in package-deploy.py.
 _manifest_files = [
     "app.css", "app.js", "vendor/qrcode.min.js", "data-bootstrap.js",
+    "data-sentinel.js",
     "unrated-map-template.js", "skin-catalog.js",
     "images/guide-avatar.jpg", "images/hanky-chart.jpg",
     "images/avatar-1.jpg", "images/avatar-2.jpg", "images/avatar-3.jpg",

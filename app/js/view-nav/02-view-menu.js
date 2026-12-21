@@ -117,6 +117,24 @@ window.SX.sxInit(function () {
     // lazy Scribe pack (05d moved there), so a Sentinel visit kicks
     // that load too — the room must never open against their absence.
     if (window.__sxLoadScribe) { try { window.__sxLoadScribe().catch(function(err) { stewardRoomLoadFailed(err, stewardVisitEpoch); }); } catch (e) { __sxErrLog("sentinel-scribe-load", e); } }
+    /* Sentinel room pack (2026-12-20 lazy packs): the room modules
+       ship in data-sentinel.js, not the boot script. The dialog
+       opens immediately; the room UI builds itself when the pack
+       lands (its boot registers through sxInit, which runs late
+       callbacks at once). A failed load is named in the dialog
+       status line and the next Sentinel open retries — the pack
+       loader resets its promise on failure. */
+    if (window.SX.sxLoadSentinel && !window.SX.sxSentinelRoom) {
+      window.SX.sxLoadSentinel().then(function() {
+        if (stewardVisitEpoch === stewardRoomEpoch && safetyDlg && safetyDlg.open
+            && window.SX.sxSentinelRenderAll) window.SX.sxSentinelRenderAll();
+      }).catch(function(err) {
+        __sxErrLog("sentinel-pack-load", err);
+        if (stewardVisitEpoch === stewardRoomEpoch) {
+          stewardRoomStatus("The room could not be loaded. Check your connection, then reopen Sentinel to retry.");
+        }
+      });
+    }
     openDialog(safetyDlg);
     if (window.SX.sxSentinelNotifInit) window.SX.sxSentinelNotifInit();
     if (window.SX.sxSentinelRenderAll) window.SX.sxSentinelRenderAll();
@@ -251,6 +269,7 @@ window.SX.sxInit(function () {
     // handler, the Scribe pack carries the Steward prompt builders.
     var stewardLoads = [window.__sxLoadFeatures()];
     if (window.__sxLoadScribe) stewardLoads.push(window.__sxLoadScribe());
+    if (window.SX && window.SX.sxLoadSentinel) stewardLoads.push(window.SX.sxLoadSentinel());
     try { Promise.all(stewardLoads).then(function () { stewardRoomFlush(epoch); }, function (err) { stewardRoomLoadFailed(err, epoch); }); }
     catch (e) { stewardRoomLoadFailed(e, epoch); }
   }
@@ -280,6 +299,16 @@ window.SX.sxInit(function () {
     closeSetter();
     closeListViaRoute();
     if (scoutDlg) openDialog(scoutDlg);
+    /* Stager start/join actions live in the Sentinel room pack;
+       preload it as Stager opens so the explicit tap is instant. */
+    /* Data-saver / low-memory: opening Stager must not defeat
+       saveData with an unconditional room-pack preload; the pack
+       loads on the explicit Start/Join tap instead. */
+    var __stagerConn = (typeof navigator !== "undefined" && navigator.connection) || {};
+    if (window.SX && window.SX.sxLoadSentinel && !__stagerConn.saveData
+        && !(navigator.deviceMemory && navigator.deviceMemory <= 2)) {
+      window.SX.sxLoadSentinel().catch(function(err) { __sxErrLog("stager-sentinel-preload", err); });
+    }
     var st = SexcapadesRuntime.DOM.byId("sceneScoutStatus");
     if (window.__sxLoadFeatures && !document.getElementById("castBuilderEvaluatePanel")) {
       if (st) st.textContent = "Loading Stager…";
@@ -349,6 +378,7 @@ window.SX.sxInit(function () {
       var loads = [];
       if (window.__sxLoadFeatures) loads.push(window.__sxLoadFeatures());
       if (window.__sxLoadScribe) loads.push(window.__sxLoadScribe());
+      if (window.SX && window.SX.sxLoadSentinel) loads.push(window.SX.sxLoadSentinel());
       await Promise.all(loads);
     } catch (err) {
       if (window.SX.sxErrLog) window.SX.sxErrLog("steward-room-load", err);

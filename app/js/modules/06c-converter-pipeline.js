@@ -549,9 +549,17 @@
             }
             if (i.startsWith("CAPAUTH1:")) {
                 const env = JSON.parse(i.slice(9));
+                /* verifyDeviceAuth is the Sentinel pack's room API:
+                   load it before judging the code, or a cold first
+                   scan reads as a bad signature (YoBiche 2026-12-20). */
+                if (!(window.SX && window.SX.sxSentinelRoom) && window.SX && window.SX.sxLoadSentinel) {
+                    try { await window.SX.sxLoadSentinel(); }
+                    catch (e) { throw new Error("Room tools could not be loaded to verify this code — check your connection, then scan again."); }
+                }
                 const api = window.SX && window.SX.sxSentinelRoom;
-                const ok = api && api.verifyDeviceAuth
-                    ? await api.verifyDeviceAuth(env && env.profileUuid, env && env.device) : false;
+                if (!api || !api.verifyDeviceAuth)
+                    throw new Error("Room tools unavailable to verify this code — reopen the app, then scan again.");
+                const ok = await api.verifyDeviceAuth(env && env.profileUuid, env && env.device);
                 if (!ok) throw new Error("QR authenticate signature did not verify — device not authenticated.");
                 const o = `Device authenticated for ${env.name || "that profile"} via QR — this device may modify and join as that profile. (The profile itself travels by Discord share or file, not this code.)`;
                 return Sg.open && sxCloseModalDialog(Sg), sxSetImportStatus(o, "success"), sxShowStatusToast(o), null;
@@ -569,11 +577,17 @@
             const api = window.SX && window.SX.sxSentinelRoom;
             if (!pid || !vt[pid]) return;
             if (!api || !api.signDeviceAuth) {
-                if (window.__sxLoadFeatures) await window.__sxLoadFeatures();
+                /* signDeviceAuth is the Sentinel pack's room API. */
+                if (window.SX && window.SX.sxLoadSentinel) {
+                    try { await window.SX.sxLoadSentinel(); }
+                    catch (e) { sxShowStatusToast("Room tools could not be loaded — QR authenticate not started. Check your connection, then tap again."); return; }
+                }
             }
+            const roomApi = window.SX && window.SX.sxSentinelRoom;
+            if (!roomApi || !roomApi.signDeviceAuth) { sxShowStatusToast("Device signing unavailable — QR authenticate not started."); return; }
             const record = sxBuildProfileRecord(pid, true);
             const uuid = record.profileUuid || record.identity && record.identity.id;
-            const device = await (window.SX.sxSentinelRoom || {}).signDeviceAuth(uuid);
+            const device = await roomApi.signDeviceAuth(uuid);
             if (!device) { sxShowStatusToast("Device signing unavailable — QR authenticate not started."); return; }
             const payload = "CAPAUTH1:" + JSON.stringify({ v: 1, profileUuid: uuid, name: wt[pid] || "", device: device });
             const code = (await qrEncode(payload, { width: 900 }))[0];
@@ -602,7 +616,7 @@
         // itself never rides the QR — that frees the sync card.
         async function sxDiscordOfferViaQr(pid) {
             if (!pid || !vt[pid]) return;
-            if (!window.SX.sxSentinelRoom && window.__sxLoadFeatures) await window.__sxLoadFeatures();
+            if (!window.SX.sxSentinelRoom && window.SX.sxLoadSentinel) await window.SX.sxLoadSentinel();
             const api = window.SX.sxSentinelRoom;
             if (!api || !api.signProfileOffer) { sxShowStatusToast("Device signing unavailable — offer not started."); return; }
             const skin = (window.FlexcapadesSkins && window.FlexcapadesSkins.active && window.FlexcapadesSkins.active())
@@ -758,7 +772,7 @@
         }
         async function sxShareToDiscord(pid, opts) {
             opts = opts || {};
-            if (!window.SX.sxSentinelRoom && window.__sxLoadFeatures) await window.__sxLoadFeatures();
+            if (!window.SX.sxSentinelRoom && window.SX.sxLoadSentinel) await window.SX.sxLoadSentinel();
             const api = window.SX.sxSentinelRoom;
             const skin = sxActiveSkin();
             if (/^sex/.test(skin)) throw new Error("Sex-map profiles are never shared via Steward — share that map privately.");
@@ -806,7 +820,7 @@
             sxFlushStewardQueue().catch((e) => { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("06c-converter-pipeline.js:806", e); });
         }, 60000);
         async function sxLoadFromDiscord(code) {
-            if (!window.SX.sxSentinelRoom && window.__sxLoadFeatures) await window.__sxLoadFeatures();
+            if (!window.SX.sxSentinelRoom && window.SX.sxLoadSentinel) await window.SX.sxLoadSentinel();
             const api = window.SX.sxSentinelRoom;
             const token = String(code || "").trim().replace(/^.*profile-offer\/#/, "")
                 .replace(/^\/profile claim code:/, "").trim();
@@ -877,7 +891,7 @@
         })();
         async function sxMintQrKey(pid, opts) {
             opts = opts || {};
-            if (!window.SX.sxSentinelRoom && window.__sxLoadFeatures) await window.__sxLoadFeatures();
+            if (!window.SX.sxSentinelRoom && window.SX.sxLoadSentinel) await window.SX.sxLoadSentinel();
             const api = window.SX.sxSentinelRoom;
             const skin = sxActiveSkin();
             if (/^sex/.test(skin)) throw new Error("Sex-map profiles are never offered via Steward.");
@@ -920,7 +934,7 @@
         // un-revoked key works again unless it has also expired or
         // (temporary) already been claimed.
         async function sxSetQrKeyRevoked(entry, revoked) {
-            if (!window.SX.sxSentinelRoom && window.__sxLoadFeatures) await window.__sxLoadFeatures();
+            if (!window.SX.sxSentinelRoom && window.SX.sxLoadSentinel) await window.SX.sxLoadSentinel();
             const api = window.SX.sxSentinelRoom;
             const signed = await api.signQrKey({ action: "key", keyId: entry.keyId,
                 profileId: entry.profileId, skin: entry.skin, name: "", mode: entry.mode,
@@ -938,7 +952,7 @@
         // someone's app cannot be clawed back (view-until governs
         // those), and the dialog says so plainly.
         async function sxDiscordOwnerAction(pid, action) {
-            if (!window.SX.sxSentinelRoom && window.__sxLoadFeatures) await window.__sxLoadFeatures();
+            if (!window.SX.sxSentinelRoom && window.SX.sxLoadSentinel) await window.SX.sxLoadSentinel();
             const api = window.SX.sxSentinelRoom;
             const record = sxBuildProfileRecord(pid, true);
             const profileId = record.profileUuid || record.identity && record.identity.id;
@@ -1305,7 +1319,7 @@
                         let sealed = null;
                         try { const j = JSON.parse(text); if (j && j.app === "capades-sealed-profile") sealed = j; } catch (e) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("06c-converter-pipeline.js:1306", e); }
                         if (sealed) {
-                            if (!window.SX.sxSentinelRoom && window.__sxLoadFeatures) await window.__sxLoadFeatures();
+                            if (!window.SX.sxSentinelRoom && window.SX.sxLoadSentinel) await window.SX.sxLoadSentinel();
                             const plain = window.SX.sxSentinelRoom && window.SX.sxSentinelRoom.openSealedProfile
                                 ? await window.SX.sxSentinelRoom.openSealedProfile(sealed) : null;
                             if (!plain) throw new Error("This profile is sealed to a different recipient key — only that person's device can open it.");

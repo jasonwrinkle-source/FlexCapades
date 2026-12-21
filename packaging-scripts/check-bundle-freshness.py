@@ -29,7 +29,7 @@ BUILD = os.path.join(ROOT, "app", "data", "build-bundle.py")
 PRIMARY = [
     "app/data/data-bootstrap.js", "app/data/sex-tables.js",
     "app/data/data-features.js", "app/data/data-scribe.js",
-    "app/data/data-importers.js",
+    "app/data/data-importers.js", "app/data/data-sentinel.js",
     "app/js/layout-editor.js", "app/js/skin-loader.js",
     "app/js/view-nav.js", "app/js/scene-sentinel.js",
     "app/js/docs-skin.js", "app/css/app.css",
@@ -49,7 +49,7 @@ PRIMARY = [
 APP_ASSETS = [
     "alias-tables.json", "app.css", "app.js", "avatar-music.js",
     "data-bootstrap.js", "data-features.js", "data-importers.js",
-    "data-scribe.js", "docs-skin.js", "embedded-communities.js",
+    "data-scribe.js", "data-sentinel.js", "docs-skin.js", "embedded-communities.js",
     "fetlife-import.json", "layout-editor.js", "pitch-pitcher-bank.js",
     "pitch-pitcher.js", "scene-sentinel.js", "sex-tables.js",
     "shell-boot.js", "shell-head.js", "shell-overlay.js",
