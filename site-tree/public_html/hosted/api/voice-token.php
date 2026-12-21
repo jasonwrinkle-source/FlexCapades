@@ -33,8 +33,10 @@
  *
  * Caps come from tenant config: max_participants per voice room,
  * session TTL, token TTL. No names, ratings or profiles are stored
- * here: seat ids are the relay's random ids, display name is the
- * participant's own chosen room name or "a participant" if Veiled.
+ * here in plaintext: seat ids are the relay's random ids, display
+ * name is encrypted at rest, mic consent is explicit per seat
+ * (default off), capabilities are single-use with rotation, and
+ * JWTs publish microphone only with metadata updates disabled.
  */
 header('Content-Type: application/json');
 $reqOrigin = $_SERVER['HTTP_ORIGIN'] ?? '';
@@ -82,11 +84,41 @@ $db->exec('CREATE TABLE IF NOT EXISTS voice_capabilities (
     cap_hash TEXT PRIMARY KEY, session_id TEXT NOT NULL, seat TEXT NOT NULL,
     scope TEXT NOT NULL, kind TEXT NOT NULL, display_name TEXT NOT NULL,
     expires_at INTEGER NOT NULL, used_at INTEGER)');
+$capCols = [];
+$colRes = $db->query('PRAGMA table_info(voice_capabilities)');
+while ($col = $colRes->fetchArray(SQLITE3_ASSOC)) $capCols[] = $col['name'];
+if (!in_array('consent', $capCols, true)) {
+    $db->exec('ALTER TABLE voice_capabilities ADD COLUMN consent INTEGER NOT NULL DEFAULT 0');
+}
 $db->exec('CREATE TABLE IF NOT EXISTS voice_setup_attempts (
     ip_hash TEXT NOT NULL, created_at INTEGER NOT NULL)');
+/* Assignment feed (2026-12-20): host enabling voice enqueues a
+   facilitator assignment; the worker (LiveKit Cloud free Build
+   agent hosting assumed, or any host with UDP egress) polls and
+   claims it. Agent capability is issued server-side, encrypted
+   at rest, delivered only to the authenticated worker — never
+   to the host phone. Seat consent records ride the assignment;
+   absent/false consent means that seat is never transcribed. */
+$db->exec('CREATE TABLE IF NOT EXISTS voice_assignments (
+    assignment_id TEXT PRIMARY KEY, session_id TEXT NOT NULL,
+    room TEXT NOT NULL, scope TEXT NOT NULL, skin TEXT NOT NULL,
+    agent_cap_enc TEXT NOT NULL, seats_json TEXT NOT NULL,
+    status TEXT NOT NULL DEFAULT \'pending\',
+    worker_id TEXT, created_at INTEGER NOT NULL,
+    updated_at INTEGER NOT NULL, expires_at INTEGER NOT NULL)');
+/* Director-and-actor (Jason 2026-12-20): flagship steering notes
+   and verbatim escalation lines ride the assignment row and reach
+   the worker on its next poll; steering lands in the next reply. */
+$asgCols = [];
+$colRes = $db->query('PRAGMA table_info(voice_assignments)');
+while ($col = $colRes->fetchArray(SQLITE3_ASSOC)) $asgCols[] = $col['name'];
+if (!in_array('director_json', $asgCols, true)) {
+    $db->exec("ALTER TABLE voice_assignments ADD COLUMN director_json TEXT NOT NULL DEFAULT '{}'");
+}
 $now = time();
 $db->exec('DELETE FROM voice_capabilities WHERE expires_at < ' . $now);
 $db->exec('DELETE FROM voice_sessions WHERE expires_at < ' . $now);
+$db->exec('DELETE FROM voice_assignments WHERE expires_at < ' . $now);
 $db->exec('DELETE FROM voice_setup_attempts WHERE created_at < ' . ($now - 86400));
 
 $rawInput = file_get_contents('php://input');
@@ -143,6 +175,35 @@ function encryptVoiceSecret($dataDir, $secret) {
         'iv' => base64_encode($iv), 'tag' => base64_encode($tag),
         'ct' => base64_encode($ct)];
 }
+function decryptVoiceSecret($dataDir, $enc) {
+    if (!is_array($enc) || ($enc['alg'] ?? '') !== 'aes-256-gcm') return null;
+    $key = voiceMasterKey($dataDir, false);
+    if ($key === null || !function_exists('openssl_decrypt')) return null;
+    $iv = base64_decode((string)($enc['iv'] ?? ''), true);
+    $tag = base64_decode((string)($enc['tag'] ?? ''), true);
+    $ct = base64_decode((string)($enc['ct'] ?? ''), true);
+    if ($iv === false || $tag === false || $ct === false) return null;
+    $plain = openssl_decrypt($ct, 'aes-256-gcm', $key,
+        OPENSSL_RAW_DATA, $iv, $tag, 'capades-voice-v1');
+    return is_string($plain) ? $plain : null;
+}
+function storedDisplayName($dataDir, $name) {
+    // Display names are encrypted at rest (AES-256-GCM, server
+    // master key); the capabilities table never holds plaintext.
+    $enc = encryptVoiceSecret($dataDir, $name);
+    return $enc === null ? null : json_encode($enc);
+}
+function readDisplayName($dataDir, $stored) {
+    $enc = json_decode((string)$stored, true);
+    if (is_array($enc) && ($enc['alg'] ?? '') === 'aes-256-gcm') {
+        $plain = decryptVoiceSecret($dataDir, $enc);
+        return ($plain === null || $plain === '') ? 'a participant' : $plain;
+    }
+    // Legacy plaintext rows issued before hardening; they expire
+    // with their capability and are never written again.
+    $name = trim((string)$stored);
+    return $name === '' ? 'a participant' : $name;
+}
 function tenantLivekitSecret($t, $dataDir) {
     if (!is_array($t)) return '';
     if (!empty($t['livekit_api_secret'])) {
@@ -173,7 +234,7 @@ function tenantConfigReady($t, $dataDir) {
         && strlen($key) >= 8 && stripos($key, 'REPLACE') === false
         && strlen($secret) >= 16 && stripos($secret, 'REPLACE') === false;
 }
-function livekitJwt($tenant, $secret, $roomName, $identity, $displayName, $ttl, $maxParticipants) {
+function livekitJwt($tenant, $secret, $roomName, $identity, $displayName, $ttl, $maxParticipants, $consent = false, $kind = 'person', $scope = 'whole') {
     $header = vB64u(json_encode(['alg' => 'HS256', 'typ' => 'JWT']));
     $claims = [
         'iss' => (string)$tenant['livekit_api_key'],
@@ -185,11 +246,15 @@ function livekitJwt($tenant, $secret, $roomName, $identity, $displayName, $ttl, 
             'roomJoin' => true,
             'room' => $roomName,
             'canPublish' => true,
+            'canPublishSources' => ['microphone'],
             'canSubscribe' => true,
             'canPublishData' => false,
+            'canUpdateOwnMetadata' => false,
         ],
         'metadata' => json_encode(['capades' => true,
-            'max_participants' => $maxParticipants]),
+            'max_participants' => $maxParticipants,
+            'consent' => $consent === true,
+            'kind' => $kind, 'scope' => $scope]),
     ];
     $body = vB64u(json_encode($claims));
     $sig = vB64u(hash_hmac('sha256', $header . '.' . $body,
@@ -369,16 +434,27 @@ if ($action === 'issue') {
         $name = $kind === 'agent' ? 'Facilitator'
             : substr(trim((string)($seat['name'] ?? 'a participant')), 0, 60);
         if ($name === '') $name = 'a participant';
+        // Mic-transcription consent is explicit per seat and
+        // defaults off; joining voice alone never implies it.
+        $consent = $kind === 'person'
+            && (($seat['consent'] ?? false) === true
+                || ($seat['consentGranted'] ?? false) === true) ? 1 : 0;
+        $storedName = storedDisplayName($dataDir, $name);
+        if ($storedName === null) {
+            vfail(503, 'Voice setup could not encrypt the display name.',
+                ['code' => 'voice_setup_unavailable']);
+        }
         $cap = vB64u(random_bytes(32));
         $stmt = $db->prepare('INSERT INTO voice_capabilities
-            (cap_hash, session_id, seat, scope, kind, display_name, expires_at)
-            VALUES (:hash, :sid, :seat, :scope, :kind, :name, :exp)');
+            (cap_hash, session_id, seat, scope, kind, display_name, consent, expires_at)
+            VALUES (:hash, :sid, :seat, :scope, :kind, :name, :consent, :exp)');
         $stmt->bindValue(':hash', vHash($cap), SQLITE3_TEXT);
         $stmt->bindValue(':sid', $session['session_id'], SQLITE3_TEXT);
         $stmt->bindValue(':seat', $seatId, SQLITE3_TEXT);
         $stmt->bindValue(':scope', $scope, SQLITE3_TEXT);
         $stmt->bindValue(':kind', $kind, SQLITE3_TEXT);
-        $stmt->bindValue(':name', $name, SQLITE3_TEXT);
+        $stmt->bindValue(':name', $storedName, SQLITE3_TEXT);
+        $stmt->bindValue(':consent', $consent, SQLITE3_INTEGER);
         $stmt->bindValue(':exp', $now + $capTtl, SQLITE3_INTEGER);
         $stmt->execute();
         $out[] = ['seat' => $seatId, 'kind' => $kind, 'capability' => $cap,
@@ -399,9 +475,29 @@ if ($action === 'join_token') {
     if (!$row) vfail(403, 'Voice capability not recognized or expired.', ['code' => 'bad_capability']);
     $tenant = $tenants[$row['tenant']] ?? null;
     if (!tenantConfigReady($tenant, $dataDir)) vfail(503, 'Host voice account gone or incomplete.', ['code' => 'voice_not_configured']);
-    $stmt = $db->prepare('UPDATE voice_capabilities SET used_at = :now WHERE cap_hash = :hash');
+    // Single-use: claim atomically; a replayed capability is
+    // refused and the caller must use capability_next instead.
+    $stmt = $db->prepare('UPDATE voice_capabilities SET used_at = :now
+        WHERE cap_hash = :hash AND used_at IS NULL');
     $stmt->bindValue(':now', $now, SQLITE3_INTEGER);
     $stmt->bindValue(':hash', vHash($cap), SQLITE3_TEXT);
+    $stmt->execute();
+    if ($db->changes() !== 1) {
+        vfail(403, 'Voice capability already used.', ['code' => 'capability_spent']);
+    }
+    $capTtl = max(120, min(3600, intval($tenant['capability_ttl_seconds'] ?? 900)));
+    $capNext = vB64u(random_bytes(32));
+    $stmt = $db->prepare('INSERT INTO voice_capabilities
+        (cap_hash, session_id, seat, scope, kind, display_name, consent, expires_at)
+        VALUES (:hash, :sid, :seat, :scope, :kind, :name, :consent, :exp)');
+    $stmt->bindValue(':hash', vHash($capNext), SQLITE3_TEXT);
+    $stmt->bindValue(':sid', $row['session_id'], SQLITE3_TEXT);
+    $stmt->bindValue(':seat', $row['seat'], SQLITE3_TEXT);
+    $stmt->bindValue(':scope', $row['scope'], SQLITE3_TEXT);
+    $stmt->bindValue(':kind', $row['kind'], SQLITE3_TEXT);
+    $stmt->bindValue(':name', $row['display_name'], SQLITE3_TEXT);
+    $stmt->bindValue(':consent', intval($row['consent'] ?? 0), SQLITE3_INTEGER);
+    $stmt->bindValue(':exp', $now + $capTtl, SQLITE3_INTEGER);
     $stmt->execute();
     $roomName = 'capades-' . $row['room'] . '-' . $row['scope'];
     $identity = $row['kind'] === 'agent'
@@ -412,16 +508,254 @@ if ($action === 'join_token') {
         'livekit_url' => (string)$tenant['livekit_url'],
         'token' => livekitJwt($tenant,
             tenantLivekitSecret($tenant, $dataDir), $roomName, $identity,
-            (string)$row['display_name'], $ttl, $maxP),
+            readDisplayName($dataDir, $row['display_name']), $ttl, $maxP,
+            intval($row['consent'] ?? 0) === 1, (string)$row['kind'],
+            (string)$row['scope']),
         'voice_room' => $roomName, 'scope' => $row['scope'],
-        'identity' => $identity, 'expires_at' => $now + $ttl]);
+        'identity' => $identity, 'expires_at' => $now + $ttl,
+        'capability_next' => $capNext,
+        'capability_expires_at' => $now + $capTtl]);
     exit;
 }
 
+
+function workerAuthorized($dataDir, $input) {
+    // Worker key hash lives in private voice-worker.json beside
+    // tenant config ({"worker_key_hash":"<sha256 hex>"}); the key
+    // itself is worker-env only, never repo/chat. No file = feed
+    // closed, assignments simply stay pending.
+    $path = $dataDir . '/voice-worker.json';
+    if (!is_readable($path)) return false;
+    $cfg = json_decode((string)file_get_contents($path), true);
+    $hash = is_array($cfg) ? (string)($cfg['worker_key_hash'] ?? '') : '';
+    $key = $input['worker_key'] ?? '';
+    return $hash !== '' && is_string($key) && strlen($key) >= 20
+        && hash_equals($hash, vHash($key));
+}
+function cleanSeatConsent($seats) {
+    // Explicit per-seat consent only; anything not exactly true
+    // is off. Names ride only as given (host already veils).
+    $out = [];
+    foreach ((array)$seats as $seat) {
+        if (!is_array($seat) || !vId($seat['id'] ?? '')) continue;
+        $veiled = (($seat['veiled'] ?? false) === true);
+        $out['seat-' . $seat['id']] = [
+            // Explicit-true only, and Veiled is never transcribed:
+            // veiled forces consent off whatever the record claims.
+            'consentGranted' => !$veiled
+                && (($seat['consentGranted'] ?? false) === true),
+            'name' => substr(trim((string)($seat['name'] ?? '')), 0, 60),
+            'veiled' => $veiled];
+    }
+    return $out;
+}
+if ($action === 'assign_facilitator') {
+    $session = sessionFor($db, $input);
+    if (!$session) vfail(403, 'Voice host session not recognized or expired.', ['code' => 'bad_voice_session']);
+    $tenant = $tenants[$session['tenant']] ?? null;
+    if (!is_array($tenant)) vfail(503, 'Host voice account gone.', ['code' => 'voice_not_configured']);
+    $scope = $input['scope'] ?? '';
+    if ($scope !== 'whole' && !preg_match('/^group-[A-Za-z0-9_.:-]{1,40}$/', (string)$scope)) {
+        vfail(400, 'Invalid voice scope');
+    }
+    $skin = strtolower(trim((string)($input['skin'] ?? '')));
+    // Vanilla law verified server-side too, never assumed.
+    if (!preg_match('/^[a-z0-9][a-z0-9_-]{0,63}$/', $skin)
+        || preg_match('/(^|[-_])(sex|kink|fetish|erotic|adult|nsfw|porn)/', $skin)
+        || $skin === 'sexcapades' || $skin === 'sex') {
+        vfail(403, 'Facilitator voice is not available for this map.',
+            ['code' => 'vanilla_law_refused']);
+    }
+    $seats = cleanSeatConsent($input['seats'] ?? []);
+    if (count($seats) > 200) vfail(400, 'Too many seats');
+    // Enqueue-once per session+scope: host-enable / per-seat
+    // admission can call this repeatedly. A live pending/claimed
+    // assignment is returned as-is (seat records merged, new
+    // record wins per seat) — no second assignment, no second
+    // agent capability minted, claimed worker never orphaned.
+    $stmt = $db->prepare('SELECT assignment_id, seats_json, status
+        FROM voice_assignments WHERE session_id = :sid
+        AND scope = :scope AND status IN (\'pending\', \'claimed\')
+        AND expires_at > :now');
+    $stmt->bindValue(':sid', $session['session_id'], SQLITE3_TEXT);
+    $stmt->bindValue(':scope', $scope, SQLITE3_TEXT);
+    $stmt->bindValue(':now', $now, SQLITE3_INTEGER);
+    $existing = $stmt->execute()->fetchArray(SQLITE3_ASSOC);
+    if ($existing) {
+        $merged = array_merge(
+            json_decode($existing['seats_json'], true) ?: [], $seats);
+        $stmt = $db->prepare('UPDATE voice_assignments
+            SET seats_json = :seats, updated_at = :now
+            WHERE assignment_id = :id');
+        $stmt->bindValue(':seats', json_encode($merged), SQLITE3_TEXT);
+        $stmt->bindValue(':now', $now, SQLITE3_INTEGER);
+        $stmt->bindValue(':id', $existing['assignment_id'], SQLITE3_TEXT);
+        $stmt->execute();
+        echo json_encode(['ok' => true,
+            'assignment_id' => $existing['assignment_id'],
+            'scope' => $scope, 'status' => $existing['status'],
+            'existing' => true]);
+        exit;
+    }
+    $capTtl = max(120, min(3600, intval($tenant['capability_ttl_seconds'] ?? 900)));
+    // Issue the agent capability server-side; it is encrypted at
+    // rest and returned only to the authenticated worker on claim.
+    $cap = vB64u(random_bytes(32));
+    $storedName = storedDisplayName($dataDir, 'Facilitator');
+    $enc = encryptVoiceSecret($dataDir, $cap);
+    if ($storedName === null || $enc === null) {
+        vfail(503, 'Voice setup could not encrypt the assignment.',
+            ['code' => 'voice_setup_unavailable']);
+    }
+    $stmt = $db->prepare('INSERT INTO voice_capabilities
+        (cap_hash, session_id, seat, scope, kind, display_name, consent, expires_at)
+        VALUES (:hash, :sid, :seat, :scope, :kind, :name, 0, :exp)');
+    $stmt->bindValue(':hash', vHash($cap), SQLITE3_TEXT);
+    $stmt->bindValue(':sid', $session['session_id'], SQLITE3_TEXT);
+    $stmt->bindValue(':seat', 'agent-' . $scope, SQLITE3_TEXT);
+    $stmt->bindValue(':scope', $scope, SQLITE3_TEXT);
+    $stmt->bindValue(':kind', 'agent', SQLITE3_TEXT);
+    $stmt->bindValue(':name', $storedName, SQLITE3_TEXT);
+    $stmt->bindValue(':exp', $now + $capTtl, SQLITE3_INTEGER);
+    $stmt->execute();
+    // Clear only dead rows; live ones returned above (enqueue-once).
+    $stmt = $db->prepare('DELETE FROM voice_assignments
+        WHERE session_id = :sid AND scope = :scope
+        AND (status = \'cancelled\' OR expires_at <= $now)');
+    $stmt->bindValue(':sid', $session['session_id'], SQLITE3_TEXT);
+    $stmt->bindValue(':scope', $scope, SQLITE3_TEXT);
+    $stmt->execute();
+    $aid = vB64u(random_bytes(18));
+    $stmt = $db->prepare('INSERT INTO voice_assignments
+        (assignment_id, session_id, room, scope, skin, agent_cap_enc,
+         seats_json, status, created_at, updated_at, expires_at)
+        VALUES (:id, :sid, :room, :scope, :skin, :cap, :seats,
+         \'pending\', :now, :now, :exp)');
+    $stmt->bindValue(':id', $aid, SQLITE3_TEXT);
+    $stmt->bindValue(':sid', $session['session_id'], SQLITE3_TEXT);
+    $stmt->bindValue(':room', $session['room'], SQLITE3_TEXT);
+    $stmt->bindValue(':scope', $scope, SQLITE3_TEXT);
+    $stmt->bindValue(':skin', $skin, SQLITE3_TEXT);
+    $stmt->bindValue(':cap', json_encode($enc), SQLITE3_TEXT);
+    $stmt->bindValue(':seats', json_encode($seats), SQLITE3_TEXT);
+    $stmt->bindValue(':now', $now, SQLITE3_INTEGER);
+    $stmt->bindValue(':exp', min(intval($session['expires_at']), $now + $capTtl), SQLITE3_INTEGER);
+    $stmt->execute();
+    echo json_encode(['ok' => true, 'assignment_id' => $aid,
+        'scope' => $scope, 'status' => 'pending']);
+    exit;
+}
+if ($action === 'assignment_update') {
+    // Host relays seat consent changes / cancellation. Consent
+    // can only be recorded as the seat stated it in-room; the
+    // worker treats absent/false as never transcribe, and a
+    // revocation update opts the seat out live.
+    $session = sessionFor($db, $input);
+    if (!$session) vfail(403, 'Voice host session not recognized or expired.', ['code' => 'bad_voice_session']);
+    $scope = $input['scope'] ?? '';
+    if (($input['cancel'] ?? false) === true) {
+        $stmt = $db->prepare("UPDATE voice_assignments SET status = 'cancelled',
+            updated_at = :now WHERE session_id = :sid AND scope = :scope");
+    } else {
+        $stmt = $db->prepare('UPDATE voice_assignments SET seats_json = :seats,
+            updated_at = :now WHERE session_id = :sid AND scope = :scope
+            AND status != \'cancelled\'');
+        $stmt->bindValue(':seats', json_encode(cleanSeatConsent($input['seats'] ?? [])), SQLITE3_TEXT);
+    }
+    $stmt->bindValue(':now', $now, SQLITE3_INTEGER);
+    $stmt->bindValue(':sid', $session['session_id'], SQLITE3_TEXT);
+    $stmt->bindValue(':scope', (string)$scope, SQLITE3_TEXT);
+    $stmt->execute();
+    echo json_encode(['ok' => true, 'updated' => $db->changes()]);
+    exit;
+}
+if ($action === 'assignment_poll') {
+    if (!workerAuthorized($dataDir, $input)) {
+        vfail(403, 'Worker not recognized.', ['code' => 'bad_worker_key']);
+    }
+    $workerId = vId($input['worker_id'] ?? '', 64) ? $input['worker_id'] : 'worker';
+    $since = intval($input['since'] ?? 0);
+    // Claim pending assignments atomically, oldest first, capped
+    // per poll so one worker cannot drain the queue unboundedly.
+    $claimed = [];
+    $res = $db->query("SELECT * FROM voice_assignments
+        WHERE status = 'pending' AND expires_at > $now
+        ORDER BY created_at ASC LIMIT 20");
+    while ($row = $res->fetchArray(SQLITE3_ASSOC)) {
+        $stmt = $db->prepare("UPDATE voice_assignments SET status = 'claimed',
+            worker_id = :wid, updated_at = :now
+            WHERE assignment_id = :id AND status = 'pending'");
+        $stmt->bindValue(':wid', $workerId, SQLITE3_TEXT);
+        $stmt->bindValue(':now', $now, SQLITE3_INTEGER);
+        $stmt->bindValue(':id', $row['assignment_id'], SQLITE3_TEXT);
+        $stmt->execute();
+        if ($db->changes() !== 1) continue;
+        $cap = decryptVoiceSecret($dataDir, json_decode($row['agent_cap_enc'], true));
+        if ($cap === null) continue;
+        $claimed[] = ['assignment_id' => $row['assignment_id'],
+            'room' => $row['room'], 'scope' => $row['scope'],
+            'skin' => $row['skin'], 'capability' => $cap,
+            'seats' => json_decode($row['seats_json'], true) ?: [],
+            'expires_at' => intval($row['expires_at'])];
+    }
+    // Updates for assignments this worker already claimed:
+    // consent changes and cancellations since its last poll.
+    $updates = [];
+    $stmt = $db->prepare('SELECT * FROM voice_assignments
+        WHERE worker_id = :wid AND updated_at > :since
+        AND status IN (\'claimed\', \'cancelled\') LIMIT 50');
+    $stmt->bindValue(':wid', $workerId, SQLITE3_TEXT);
+    $stmt->bindValue(':since', $since, SQLITE3_INTEGER);
+    $res = $stmt->execute();
+    while ($row = $res->fetchArray(SQLITE3_ASSOC)) {
+        if (in_array($row['assignment_id'], array_column($claimed, 'assignment_id'), true)) continue;
+        $updates[] = ['assignment_id' => $row['assignment_id'],
+            'room' => $row['room'], 'scope' => $row['scope'],
+            'cancelled' => $row['status'] === 'cancelled',
+            'seats' => json_decode($row['seats_json'], true) ?: [],
+            'steering' => (json_decode($row['director_json'] ?? '{}', true)['steering'] ?? []),
+            'verbatim' => (json_decode($row['director_json'] ?? '{}', true)['verbatim'] ?? null)];
+    }
+    echo json_encode(['ok' => true, 'assignments' => $claimed,
+        'updates' => $updates, 'server_time' => $now]);
+    exit;
+}
+
+if ($action === 'director_steer') {
+    // Flagship (via host session) pushes steering notes and/or a
+    // verbatim escalation line; worker picks them up on next poll.
+    $session = sessionFor($db, $input);
+    if (!$session) vfail(403, 'Voice host session not recognized or expired.', ['code' => 'bad_voice_session']);
+    $scope = (string)($input['scope'] ?? '');
+    $notes = [];
+    foreach ((array)($input['steering'] ?? []) as $n) {
+        $n = substr(trim((string)$n), 0, 500);
+        if ($n !== '') $notes[] = $n;
+    }
+    $verbatim = substr(trim((string)($input['verbatim'] ?? '')), 0, 600);
+    $director = ['steering' => array_slice($notes, -10),
+        'verbatim' => $verbatim !== '' ? $verbatim : null];
+    $stmt = $db->prepare('UPDATE voice_assignments
+        SET director_json = :d, updated_at = :now
+        WHERE session_id = :sid AND scope = :scope
+        AND status != \'cancelled\'');
+    $stmt->bindValue(':d', json_encode($director), SQLITE3_TEXT);
+    $stmt->bindValue(':now', $now, SQLITE3_INTEGER);
+    $stmt->bindValue(':sid', $session['session_id'], SQLITE3_TEXT);
+    $stmt->bindValue(':scope', $scope, SQLITE3_TEXT);
+    $stmt->execute();
+    echo json_encode(['ok' => true, 'updated' => $db->changes()]);
+    exit;
+}
 if ($action === 'host_close') {
     $session = sessionFor($db, $input);
     if (!$session) vfail(403, 'Voice host session not recognized.', ['code' => 'bad_voice_session']);
     $stmt = $db->prepare('DELETE FROM voice_capabilities WHERE session_id = :id');
+    $stmt->bindValue(':id', $session['session_id'], SQLITE3_TEXT);
+    $stmt->execute();
+    $stmt = $db->prepare("UPDATE voice_assignments SET status = 'cancelled',
+        updated_at = :now WHERE session_id = :id");
+    $stmt->bindValue(':now', $now, SQLITE3_INTEGER);
     $stmt->bindValue(':id', $session['session_id'], SQLITE3_TEXT);
     $stmt->execute();
     $stmt = $db->prepare('DELETE FROM voice_sessions WHERE session_id = :id');

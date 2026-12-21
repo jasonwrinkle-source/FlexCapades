@@ -35,18 +35,34 @@ function makeStt(env = process.env) {
     return j.text;
   };
 }
+/* Live brain is host-chosen BYOK (CAPADES_LLM_URL/MODEL via the
+   broker or provider direct). LiveKit Inference is pilot-only:
+   CAPADES_LLM_PROVIDER=livekit-inference points at LiveKit's
+   OpenAI-compatible inference endpoint with its key; free credits
+   hard-cap, never bill. Default remains BYOK. */
+function llmConfig(env = process.env) {
+  if (env.CAPADES_LLM_PROVIDER === "livekit-inference")
+    return { url: env.CAPADES_LLM_URL ||
+        "https://api.livekit.cloud/v1/chat/completions",
+      key: env.CAPADES_LIVEKIT_INFERENCE_KEY || "",
+      model: env.CAPADES_LLM_MODEL || "default", pilot: true };
+  return { url: env.CAPADES_LLM_URL || "",
+    key: env.CAPADES_LLM_KEY || env.CAPADES_BROKER_KEY || "",
+    model: env.CAPADES_LLM_MODEL || "default", pilot: false };
+}
 function makeLlm(env = process.env) {
   return async ({ system, speaker, text, transcript, maxTokens }) => {
-    if (!env.CAPADES_LLM_URL) throw new Error("llm_not_configured");
+    const cfg = llmConfig(env);
+    if (!cfg.url) throw new Error("llm_not_configured");
     const messages = [{ role: "system", content: system },
       ...(transcript || []).slice(0, -1).map((t) => ({
         role: t.who === "facilitator" ? "assistant" : "user",
         content: t.who + ": " + t.text })),
       { role: "user", content: speaker + ": " + text }];
-    const r = await fetchOrThrow(env.CAPADES_LLM_URL, { method: "POST",
+    const r = await fetchOrThrow(cfg.url, { method: "POST",
       headers: { "content-type": "application/json",
-        ...authHeaders(env.CAPADES_LLM_KEY || env.CAPADES_BROKER_KEY) },
-      body: JSON.stringify({ model: env.CAPADES_LLM_MODEL || "default",
+        ...authHeaders(cfg.key) },
+      body: JSON.stringify({ model: cfg.model,
         messages, max_tokens: Math.max(1, Math.min(160,
           maxTokens || 160)), temperature: 0.4 }) });
     const j = await r.json();
@@ -86,4 +102,4 @@ function makeTts(env = process.env) {
     return Buffer.from(await r.arrayBuffer());
   };
 }
-module.exports = { makeStt, makeLlm, makeTts, localTts };
+module.exports = { makeStt, makeLlm, makeTts, localTts, llmConfig };

@@ -151,3 +151,42 @@ mismatch/absent = nonvoice, never a CDN fallback);
 Chatterine-Work: stopped, handoff complete. Check 2026-12-20
 reconciles ack/ownership; nothing for Jason to do by then
 unless he wants the free LiveKit account investigated sooner.
+
+## Assignment feed (2026-12-20, stacked on token hardening)
+
+Host enabling voice enqueues a facilitator assignment server-side
+(`assign_facilitator` in voice-token.php): agent capability issued
+by the server, encrypted at rest, claimed only by the authenticated
+worker (`assignment_poll`, worker key hash in private
+`voice-worker.json`, key itself worker-env only). Seat consent
+records ride the assignment, explicit true only, default off;
+`assignment_update` revokes/cancels live, host_close cancels.
+Worker polls with `CAPADES_ASSIGNMENT_URL` + `CAPADES_WORKER_KEY`
+(+ optional `CAPADES_WORKER_ID`, `CAPADES_TOKEN_URL`).
+
+Hosting assumption (Jason, 2026-12-20): LiveKit Cloud free Build
+agent hosting — no UDP-egress problem, no paid self-host — with
+LiveKit Inference STT/LLM/TTS credits under the worker's hard
+free-tier caps (degrade to nonvoice, never bill). Provider adapters
+remain swappable BYOK via env. Not deployed; YoBiche validates;
+seat consent UI still owed (records default off until a seat
+explicitly grants), real-phone proof still owed.
+
+## Director and actor (Jason ruling 2026-12-20 21:47 CST)
+
+Flagship chat AI directs; worker model acts with ears. Steering
+notes (`director_steer` action, host-session authed) ride the
+assignment row, reach the worker on its next poll, and land in
+the next reply's system prompt. Transcript turns flow back as
+MCP `record_note` records (consenting, non-Veiled seats only).
+Worker room tools via `[[TOOL:...]]` directives: show_topic,
+highlight_reasons, read_ratings (room_state), allowlisted and
+room/scope-stamped. Escalation: worker replies `[[ESCALATE]]`,
+holds the floor in plain words, flagship line spoken verbatim
+via director_steer `verbatim`. Live brain host-chosen BYOK
+(CAPADES_LLM_URL/MODEL); LiveKit Inference pilot-only
+(CAPADES_LLM_PROVIDER=livekit-inference). Pilot test:
+steward-livekit/test/director-actor.test.cjs (two steering notes
++ one verbatim escalation). Honest limit: flagship still cannot
+hear or wake itself; per-turn spoken judgment is the worker's,
+flagship judgment arrives as steering between turns.
