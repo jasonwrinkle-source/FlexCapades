@@ -1135,8 +1135,16 @@
         if (!s || !m || !m.bindingId || m.stopped) return Promise.resolve(null);
         var sig = agendaSigOf(s);
         if (sig === (m.agendaSig || "")) return Promise.resolve(null);
-        m.agendaSig = sig; persistMcpBinding();
-        return forwardConfigToMcp();
+        /* Mark sent only after the forward lands: a failed or
+           deduped post must retry on the next poll, not be
+           remembered as delivered (agenda stayed 0, Jason
+           2026-12-21). */
+        return forwardConfigToMcp().then(function (res) {
+            if (res && !res.error) {
+                m.agendaSig = sig; persistMcpBinding();
+            }
+            return res;
+        });
     }
     function forwardConfigToMcp() {
         var s = ui.session;
@@ -1145,10 +1153,20 @@
             return Promise.resolve(null);
         }
         m.configClientSeq = (m.configClientSeq || 0) + 1;
+        persistMcpBinding();
         return mcpPost({
             action: "host_config", binding_id: m.bindingId, room_id: m.bindingId,
             host_secret: m.hostSecret, client_config_seq: m.configClientSeq,
             config: currentRoomConfig()
+        }).then(function (res) {
+            /* Adopt the server's seq so a refresh-reused seq
+               heals instead of being deduped forever. */
+            if (res && Number.isInteger(res.config_client_seq) &&
+                res.config_client_seq > (m.configClientSeq || 0)) {
+                m.configClientSeq = res.config_client_seq;
+                persistMcpBinding();
+            }
+            return res;
         }).catch(function () { return null; });
     }
     function setHostAssignment(cohostSeatIds, opts) {
@@ -4782,7 +4800,9 @@
                 afterSeq: m.afterSeq || 0, bound: !!m.bound,
                 skin: m.skin || null, breakout: m.breakout || null,
                 hostProfileUuid: m.hostProfileUuid || null,
-                agendaSig: m.agendaSig || null, ts: Date.now()
+                agendaSig: m.agendaSig || null,
+                configClientSeq: m.configClientSeq || 0,
+                ts: Date.now()
             }));
             return true;
         } catch (e) { return false; }
@@ -4818,7 +4838,11 @@
             stopReason: "", error: "", lastEventAt: null,
             skin: rec.skin || roomSkin(s), breakout: rec.breakout || null,
             hostProfileUuid: rec.hostProfileUuid || null,
-            agendaSig: rec.agendaSig || null
+            /* Force one agenda re-forward after restore: the
+               persisted sig may claim delivery the server never
+               accepted (existing room X97W2J, Jason 2026-12-21). */
+            agendaSig: null,
+            configClientSeq: rec.configClientSeq || 0
         };
         if (mcpExpired(ui.mcp)) {
             ui.mcp = null; clearMcpBinding(); return false;
