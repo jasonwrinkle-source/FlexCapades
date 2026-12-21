@@ -262,7 +262,8 @@ function livekitJwt($tenant, $secret, $roomName, $identity, $displayName, $ttl, 
         'metadata' => json_encode(['capades' => true,
             'max_participants' => $maxParticipants,
             'consent' => $consent === true,
-            'kind' => $kind, 'scope' => $scope]),
+            'kind' => $kind, 'scope' => $scope,
+            'private' => isPrivateScope((string)$scope)]),
     ];
     $body = vB64u(json_encode($claims));
     $sig = vB64u(hash_hmac('sha256', $header . '.' . $body,
