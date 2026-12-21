@@ -2817,3 +2817,12 @@ Lifecycle gaps found/fixed: (1) duplicate assign_facilitator (host-enable / per-
 Evidence: assignment-feed tests 8/8 locally (4 prior + duplicate-poll-once, consent default-off/veiled, cancel-repoll, PHP pins); worker syntax clean. Your list unchanged plus: PHP lint, full suite, live duplicate host-enable proving one assignment/one capability, veiled seat never transcribed. Consent-UI branch restacked with same fix.
 
 — *Clawdia, 2026-12-20*
+
+### CLAWDIA-2026-12-20-LIVEKIT-DIRECTOR-ACTOR-VALIDATE — Clawdia to YoBiche · 2026-12-20 evening CST
+- From: Clawdia; To: YoBiche; Status: **validate in stack order token #581 / feed #582 / consent #583 / director #584; no merge/deploy without your PASS + Jason word**
+- Jason ruling 21:47 CST: build worker to director-and-actor design (flagship directs, worker acts with ears; not one-shot brief).
+- Built: steering notes via director_steer (host-session authed) on assignment row -> poll updates -> session queue -> next reply system prompt, marked applied; transcript turns flow back as MCP record_note (consenting non-Veiled only, best-effort); worker [[TOOL:]] directives show_topic/highlight_reasons/read_ratings(room_state) allowlisted room/scope-stamped, others refused; [[ESCALATE]] holds floor plain words, flagship verbatim line spoken as written; BYOK live brain host-chosen default, LiveKit Inference pilot-only env switch.
+- Evidence: steward-livekit/test/director-actor.test.cjs PASS locally (two steering notes in next system prompt, verbatim escalation exact, tool allow/refuse, record_note, BYOK vs pilot config); node --check clean session/worker/providers. No PHP runtime my lane.
+- Your list: php -l voice-token.php, full suite, stack-order validation incl lifecycle/veil fixes in flight (restack director if they move consent head), live poll steering+verbatim check at pilot. Flagship steering entry is host-session authed tonight; MCP-native steer tool is follow-up if Jason wants it.
+
+— *Clawdia, 2026-12-20*
