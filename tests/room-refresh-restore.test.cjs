@@ -65,4 +65,12 @@ const loaderSrc = fs.readFileSync(path.join(__dirname,
 assert.match(loaderSrc, /sxActiveRoom\.v1/,
   "loader loads room pack for refresh restore");
 
+assert.match(roomSrc, /refreshJoinProfilePicker\(card\);[\s\S]{0,400}restoreActiveRoom\(\);\s*\n\s*maybeAutoJoinFromFragment/,
+  "restore retries when the Session card is built (boot may precede it — host refresh, 2026-12-21)");
+assert.ok(!/could not be restored[\s\S]{0,200}clearActiveRoom/.test(roomSrc),
+  "transient restore failure keeps the record for retry");
+assert.match(roomSrc, /return "Not connected\.";/,
+  "Connect explanation lives in the tooltip, not inline (2026-12-21)");
+assert.ok(!roomSrc.includes("then connect this room. Guests need only"),
+  "duplicate connect wording combined into one tooltip");
 console.log("room-refresh-restore: ok");

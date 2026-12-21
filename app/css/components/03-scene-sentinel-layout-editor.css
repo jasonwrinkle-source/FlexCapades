@@ -432,15 +432,16 @@ body.sx-room-guest-focus #sxSentinelRoom{grid-column:1/-1}
 #sxSentinelRoom [data-room-controls-drawer]{margin-top:6px;border:1px solid var(--line);border-radius:10px;padding:6px;background:var(--panel)}
 #sxSentinelRoom [data-room-controls-drawer]>summary{cursor:pointer;font-size:15px;font-weight:800;color:var(--ink);padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:var(--paper);list-style-position:outside}
 #sxSentinelRoom [data-room-controls-drawer]>summary:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
-#sxSentinelRoom [data-room-controls-drawer][open]{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4px 12px;align-items:start}
+#sxSentinelRoom [data-room-controls-drawer][open]{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4px 12px;align-items:start;grid-auto-flow:dense}
 #sxSentinelRoom [data-room-controls-drawer][open]>*{min-width:0;margin-top:0;margin-bottom:0}
+/* Only summary + pending decisions span both columns (Jason,
+   2026-12-21: cap/link/open disclosures spanning forced a row
+   break each, leaving empty right halves — the drawer read as
+   single-column on the host screen despite the grid). */
 #sxSentinelRoom [data-room-controls-drawer][open]>summary,
-#sxSentinelRoom [data-room-controls-drawer][open]>details[open],
-#sxSentinelRoom [data-room-controls-drawer][open]>textarea,
 #sxSentinelRoom [data-room-controls-drawer][open]>[data-room-pending-focus],
-#sxSentinelRoom [data-room-controls-drawer][open]>[data-room-pending-config],
-#sxSentinelRoom [data-room-controls-drawer][open]>[data-room-cap],
-#sxSentinelRoom [data-room-controls-drawer][open]>[data-room-link]{grid-column:1/-1}
+#sxSentinelRoom [data-room-controls-drawer][open]>[data-room-pending-config]{grid-column:1/-1}
+#sxSentinelRoom [data-room-controls-drawer] [data-room-link]{overflow-wrap:anywhere}
 #sxSentinelRoom [data-room-controls-drawer] .safety-row{gap:4px}
 #sxSentinelRoom [data-room-controls-drawer] .safety-hint{line-height:1.3}
 #sxSentinelRoom [data-room-controls-drawer] .action-btn{padding:6px 8px;font-size:13px;min-height:36px;white-space:normal}
@@ -557,7 +558,7 @@ body.sx-room-guest-focus #sxSentinelRoom.sx-room-can-control .sx-room-head{displ
 #sxSentinelRoom [data-room-facilitator-contact],
 #sxSentinelRoom [data-room-private-ask-panel],
 #sxSentinelRoom [data-room-nudge],
-#sxSentinelRoom [data-room-details][open]{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4px 12px;align-items:start}
+#sxSentinelRoom [data-room-details][open]{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4px 12px;align-items:start;grid-auto-flow:dense}
 #sxSentinelRoom [data-room-pulse-disclosure][open]>*,
 #sxSentinelRoom [data-room-facilitator-contact]>*,
 #sxSentinelRoom [data-room-private-ask-panel]>*,

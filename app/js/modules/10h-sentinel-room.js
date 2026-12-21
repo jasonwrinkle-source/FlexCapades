@@ -6642,6 +6642,11 @@
         // Prefill the display name from the active profile so a QR
         // join needs no typing at all.
         refreshJoinProfilePicker(card);
+        /* Refresh restore retry (Jason, 2026-12-21): boot() runs
+           before the Session view exists on the host computer, so
+           its restoreActiveRoom() saw no ui.root and gave up for
+           good. Restore here, the moment the card exists. */
+        restoreActiveRoom();
         maybeAutoJoinFromFragment();
     }
 
@@ -10665,21 +10670,24 @@
             '</select>' +
             '<button type="button" class="action-btn" ' +
             'data-flow-queue-question>Queue question</button></div>' +
-            '<p class="safety-hint"><strong data-ui-tooltip="Mark how this moment landed. One tap, anonymous aggregate only — the facilitator sees a band, never names.">How this moment landed</strong></p>' +
+            /* One moment-button family, listed together, buttons
+               separate (Jason, 2026-12-21): That landed / Tension
+               here (one tap, anonymous aggregate) beside I moved /
+               I learned / I am unconvinced (per-topic, because in
+               your words first). */
+            '<p class="safety-hint"><strong data-ui-tooltip="One family: That landed / Tension here are one tap, anonymous aggregate only. I moved / I learned / I am unconvinced attach to the topic on screen — write your because first, recorded in your words, confirmed by you.">How this moment landed' +
+            (s.focus ? " — on this topic: " + esc(topicLabel(s.focus.topicId)) : "") +
+            '</strong></p>' +
             markerCue +
-            '<div class="safety-row">' +
+            '<textarea data-conv-changed-text rows="2" ' +
+            'maxlength="500" style="width:100%" placeholder="' +
+            'Because\u2026 (for I moved / I learned / I am unconvinced)" ' +
+            'aria-label="Changed mind because"></textarea>' +
+            '<div class="safety-row" data-room-moment-buttons>' +
             '<button type="button" class="action-btn" ' +
             'data-flow-marker="agreement">That landed</button>' +
             '<button type="button" class="action-btn" ' +
-            'data-flow-marker="tension">Tension here</button></div>' +
-            '<p class="safety-hint"><strong data-ui-tooltip="Per-topic: attaches to the topic on screen now. Write your because first, then tap the one that fits; recorded in your words, confirmed by you.">On this topic' +
-            (s.focus ? ": " + esc(topicLabel(s.focus.topicId)) : "") +
-            '</strong></p>' +
-            '<textarea data-conv-changed-text rows="2" ' +
-            'maxlength="500" style="width:100%" placeholder="' +
-            'Because\u2026 (your words, confirmed by you)" ' +
-            'aria-label="Changed mind because"></textarea>' +
-            '<div class="safety-row">' +
+            'data-flow-marker="tension">Tension here</button>' +
             '<button type="button" class="action-btn" data-conv-changed="moved">I moved</button>' +
             '<button type="button" class="action-btn" data-conv-changed="learned">I learned</button>' +
             '<button type="button" class="action-btn" data-conv-changed="unconvinced">I am unconvinced</button></div>' +
@@ -12093,7 +12101,7 @@
     }
     function mcpStatusText() {
         var m = ui.mcp;
-        if (!m) return "Not connected. Copy the prompt and paste it into a chat whose host account has the Capades connector (added once) — copying connects the chat AI automatically.";
+        if (!m) return "Not connected.";
         if (m.error && !m.bindingId) return m.error;
         var focus = ui.session && ui.session.focus;
         var focusText = focus
@@ -12112,7 +12120,7 @@
     }
     function mcpStatusTip() {
         var m = ui.mcp, bits = [];
-        if (!m) return "Add the Capades connector once in your chat AI, then connect this room. Guests need only the QR.";
+        if (!m) return "Copy the prompt and paste it into a chat whose host account has the Capades connector (added once) — copying connects this room to the chat AI automatically. Guests need only the QR.";
         if (m.expiresAt) bits.push("Connection expires: " + m.expiresAt + ".");
         if (m.lastEventAt) bits.push("Last topic event: " + m.lastEventAt + ".");
         bits.push("Copying a prompt connects the chat AI automatically; paste it into a chat whose host account has the Capades connector (added once).");
@@ -12138,7 +12146,7 @@
            visible, not sprawling: normal-sized primary button,
            auto width, standard padding/font. Host-only. */
         return '<div class="safety-card" data-room-mcp data-room-mcp-main><div>' +
-            '<h4 data-ui-tooltip="Add the Capades connector once in your chat AI, then connect this room. Guests need only the QR.">Connect chat AI (MCP)</h4>' +
+            '<h4>Connect chat AI (MCP)</h4>' +
             '<p class="safety-hint" data-room-mcp-status role="status" aria-live="polite" data-ui-tooltip="' + esc(mcpStatusTip()) + '">' + esc(mcpStatusText()) + "</p>" +
             '<div class="safety-row">' +
             '<button type="button" class="action-btn primary" data-room-mcp-copy data-ui-tooltip="Copy the room-facilitation prompt: paste into your chat AI and it facilitates this room, moving every phone as topics change.">Facilitate room</button>' +
@@ -16146,7 +16154,7 @@
        session on the same code/seat and re-posting door/info.
        A fresh join fragment wins over the stored record. */
     function restoreActiveRoom() {
-        if (ui.session || ui.pendingJoin) return false;
+        if (ui.session || ui.pendingJoin || ui._restoringRoom) return false;
         var frag = parseFragment();
         if (frag.room && frag.k) return false;
         var rec = readActiveRoom();
@@ -16154,11 +16162,13 @@
         if (window.SX && typeof window.SX.sxOpenSentinel === "function") {
             window.SX.sxOpenSentinel();
         }
+        ui._restoringRoom = true;
         if (rec.role === "host") { restoreHostRoom(rec); return true; }
         setJoinEntryOpen(ui.root, true);
         var codeEl = ui.root.querySelector("[data-room-code]");
         if (codeEl) codeEl.value = rec.code;
         lookupRoom(rec.code, rec.phrase, rec.rawKey, { restore: rec });
+        ui._restoringRoom = false;
         return true;
     }
     function restoreHostRoom(rec) {
@@ -16222,11 +16232,15 @@
         }).then(function () {
             return postJoin(s, {}).catch(function () { return null; });
         }).then(function () {
+            ui._restoringRoom = false;
             renderLive();
             status("Room " + s.code + " restored after refresh — you are hosting again.");
         }).catch(function () {
-            clearActiveRoom();
-            status("Your previous room could not be restored — start or join a room to continue.", true);
+            ui._restoringRoom = false;
+            /* Keep the record: a transient relay failure on refresh
+               must not erase the only way back (Jason, 2026-12-21).
+               It still expires in 7 days; Leave clears it. */
+            status("Your previous room could not be restored yet — refresh to retry, or start or join a room.", true);
         });
     }
 
@@ -16244,6 +16258,7 @@
                 if (!safetyEl.hasAttribute("open")) return;
                 if (!ui.root) buildUi();
                 if (!ui.root) return;
+                if (!ui.session) restoreActiveRoom();
                 if (ui.session && ui.session.role === "host") bindAgendaToRoom({ quiet: true });
                 else if (!ui.session) useAgenda(ui.root, { quiet: true });
             }).observe(safetyEl, { attributes: true, attributeFilter: ["open"] });
@@ -16259,6 +16274,7 @@
             var tries = 0;
             var iv = /* raw timer: must survive bfcache/pagehide — boot poll: build sentinel UI */ setInterval(function () {
                 buildUi();
+                if (!ui.session) restoreActiveRoom();
                 if (document.getElementById("sxSentinelRoom") || ++tries > 40) clearInterval(iv);
             }, 500);
         }
