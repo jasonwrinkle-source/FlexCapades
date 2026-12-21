@@ -55,7 +55,7 @@
             carryover: null, followThrough: {},
             charterConfirmed: false, captions: false,
             closeProposed: null, closeConfirmed: false,
-            repairOpen: false, privateChannel: null };
+            repairOpen: false, privateChannel: null, decreeDecided: null };
         try {
             var raw = window.SexcapadesRuntime.Storage.local.get(storeKey(s));
             if (raw) Object.assign(st, JSON.parse(raw));
@@ -90,6 +90,24 @@
             commitments: commitments, parked: parked,
             changedMinds: st.changedMinds.map(function (e) {
                 return e.kind + ": " + e.because; }) };
+    }
+    function icsFor(decided) {
+        if (!decided || !decided.start) return "";
+        var start = new Date(decided.start);
+        if (isNaN(start)) return "";
+        var end = new Date(start.getTime() + 60 * 60 * 1000);
+        function fmt(d) { return d.toISOString()
+            .replace(/[-:]/g, "").split(".")[0] + "Z"; }
+        var ics = ["BEGIN:VCALENDAR", "VERSION:2.0",
+            "PRODID:-//FlexCapades//Decree//EN", "BEGIN:VEVENT",
+            "UID:" + start.getTime() + "@capades.io",
+            "DTSTAMP:" + fmt(new Date()),
+            "DTSTART:" + fmt(start), "DTEND:" + fmt(end),
+            "SUMMARY:" + String(decided.title ||
+                "FlexCapades session").replace(/\n/g, " "),
+            "END:VEVENT", "END:VCALENDAR"].join("\r\n");
+        return "data:text/calendar;charset=utf-8," +
+            encodeURIComponent(ics);
     }
     function panelHtml(s, ctx) {
         ctx = ctx || {};
@@ -175,7 +193,7 @@
                 "nobody is named or pressured) · " +
                 co.parked.length + " parked · " +
                 co.commitments.length + " commitments.</p>" +
-                '<p class="safety-hint">Scheduling is voice-only: say candidate dates, the facilitator reads them back, you confirm, then the decree fires and lands here for participants to answer.</p>' +
+                '<p class="safety-hint">Decided time (when a decree closes): <input type="datetime-local" data-conv-decided-time> <button type="button" class="action-btn" data-conv-decided-set>Set decided time</button><br>Scheduling is voice-only: say candidate dates, the facilitator reads them back, you confirm, then the decree fires and lands here for participants to answer.</p>' +
                 '<div class="safety-row"><button type="button" ' +
                 'class="action-btn" data-conv-propose-close>' +
                 "Propose closing</button></div></details>";
@@ -211,6 +229,15 @@
             '<button type="button" class="action-btn" ' +
             'data-conv-carryover-open>Open carryover</button>' +
             "</div>" + carry + "</details>" +
+            (st.decreeDecided && icsFor(st.decreeDecided)
+                ? '<p class="safety-hint"><strong>Decided:</strong> ' +
+                  esc(st.decreeDecided.title || "Next session") +
+                  " — " + esc(new Date(st.decreeDecided.start)
+                      .toLocaleString()) +
+                  ' <a class="action-btn" download="flexcapades.ics" href="' +
+                  icsFor(st.decreeDecided) +
+                  '">Add to calendar (.ics)</a></p>'
+                : "") +
             '<details data-conv-charter><summary>Consent charter' +
             "</summary>" + charter + "</details>" +
             '<details data-conv-access><summary>Accessibility' +
@@ -331,6 +358,17 @@
                 (s.focus && s.focus.topicId
                     ? " (" + s.focus.topicId + ")" : "") + ".");
             say("Asked the facilitator for sources.");
+        } else if (action === "decided-set") {
+            var di = card && card.querySelector(
+                "[data-conv-decided-time]");
+            if (!di || !di.value) { say("Pick the decided " +
+                "time first.", true); return; }
+            st.decreeDecided = { title: "FlexCapades session",
+                start: new Date(di.value).toISOString() };
+            saveState(s); render();
+            comment("[DECREE DECIDED] " + st.decreeDecided.start +
+                " — Add-to-calendar .ics is surfaced in the " +
+                "room and close-out card.");
         } else if (action === "propose-close") {
             var co2 = closeOutData(s, st);
             var proposal = closureProposal({
@@ -360,7 +398,7 @@
     var api = { MODES: MODES, lostThreshold: lostThreshold,
         lostAction: lostAction, closureSignals: closureSignals,
         closureProposal: closureProposal, closeOutData: closeOutData,
-        panelHtml: panelHtml, handle: handle,
+        panelHtml: panelHtml, handle: handle, icsFor: icsFor,
         loadState: loadState };
     if (typeof window !== "undefined") {
         window.SX = window.SX || {};
