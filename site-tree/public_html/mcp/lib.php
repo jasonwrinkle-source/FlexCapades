@@ -14,6 +14,7 @@ declare(strict_types=1);
 require_once __DIR__ . '/interactions.php';
 require_once __DIR__ . '/private-ask.php';
 require_once __DIR__ . '/lost-signal.php';
+require_once __DIR__ . '/pulse-signal.php';
 
 const CAP_ISSUER = 'https://capades.io/mcp';
 const CAP_RESOURCE = 'https://capades.io/mcp';
@@ -1869,6 +1870,7 @@ function cap_room_public(array $room, ?int $sinceSeq = null): array {
         'conversational_counters' => $room['conversational_counters'] ?? null,
         'private_ask_sync' => cap_private_ask_sync_state($room),
         'lost_signal' => cap_lost_signal_state($room),
+        'pulse_signal' => cap_pulse_signal_state($room),
         'pending_comments' => array_values(array_filter(
             $room['comments'] ?? [],
             function ($c) { return empty($c['picked_up']); })),
@@ -2583,6 +2585,7 @@ function cap_room_host_action(string $action, array $body): void {
         if ($action === 'host_comment') return cap_host_comment($store, $room, $roomId, $body);
         if ($action === 'host_private_ask') return cap_host_private_ask($store, $room, $roomId, $body);
         if ($action === 'host_lost_signal') return cap_host_lost_signal($store, $room, $roomId, $body);
+        if ($action === 'host_pulse_signal') return cap_host_pulse_signal($store, $room, $roomId, $body);
         if ($action === 'host_floor') return cap_host_floor($store, $room, $roomId, $body);
 
         if ($action === 'host_rating_state') return cap_host_rating_state($store, $room, $roomId, $body);
@@ -2635,10 +2638,10 @@ function cap_handle_room(array $body): void {
     }
     if ($action === 'create') { cap_room_create($body); return; }
 
-    if (in_array($action, ['poll', 'ack', 'close', 'host_focus', 'host_comment', 'host_private_ask', 'host_lost_signal', 'host_floor', 'host_rating_state', 'host_ghost_state', 'host_config', 'host_tabletop_response', 'host_conversational_counters'], true)) { cap_room_host_action($action, $body); return; }
+    if (in_array($action, ['poll', 'ack', 'close', 'host_focus', 'host_comment', 'host_private_ask', 'host_lost_signal', 'host_pulse_signal', 'host_floor', 'host_rating_state', 'host_ghost_state', 'host_config', 'host_tabletop_response', 'host_conversational_counters'], true)) { cap_room_host_action($action, $body); return; }
 
     cap_send_json(400, ['error' => 'invalid_action',
-        'error_description' => 'action must be create, poll, ack, host_focus, host_comment, host_private_ask, host_lost_signal, host_floor, host_rating_state, host_ghost_state, host_config, host_tabletop_response, host_conversational_counters or close']);
+        'error_description' => 'action must be create, poll, ack, host_focus, host_comment, host_private_ask, host_lost_signal, host_pulse_signal, host_floor, host_rating_state, host_ghost_state, host_config, host_tabletop_response, host_conversational_counters or close']);
 }
 
 function cap_room_by_code(array $store, string $code): ?array {

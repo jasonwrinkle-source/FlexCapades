@@ -1425,6 +1425,27 @@ function tool_room_status(string $name, array $args, array $auth): array {
             . 'in plain words, invite private catch-up, never name, '
             . 'count, or try to identify who signalled.';
     }
+    $pulseText = '';
+    if (!empty($status['pulse_signal']['cue'])) {
+        $pulseParts = [];
+        foreach (['contentment', 'endurance'] as $pulseKey) {
+            $pulsePart = $status['pulse_signal'][$pulseKey] ?? null;
+            if (is_array($pulsePart)) {
+                $pulseParts[] = $pulseKey . ' band '
+                    . str_replace('_', ' ', $pulsePart['median_band'])
+                    . ' (' . $pulsePart['share_band'] . ' low'
+                    . (!empty($pulsePart['drop']) ? ', sharp drop' : '')
+                    . ')';
+            }
+        }
+        $pulseText = ' Engagement-pulse cue: '
+            . implode('; ', $pulseParts)
+            . ' (aggregate only, no names or exact count exist; '
+            . 'independent of topic ratings). Pacing tact only: '
+            . 'consider a pause, recap, or gentler pace; never '
+            . 'name an emotion for a person, never single anyone '
+            . 'out, never try to identify who signalled.';
+    }
     $tabletopText = '';
     foreach ($tabletopResponses as $tr) {
         $tabletopText .= ' Tabletop ' . $tr['kind'] . ' response from ' . $tr['name'] . ': '
@@ -1563,7 +1584,7 @@ function tool_room_status(string $name, array $args, array $auth): array {
                     . ', reason_sync=' . $status['reason_sync']['state']
                     . ', focus events to seq ' . $room['seq']
                     . ', host acked to ' . $room['acked_seq'] . '.'
-                    . $participantText . $tabletopText . $floorText . $ghostText . $proposedText . $configText . $paceText . $convText . $commentText . $privateAskText . $lostText]],
+                    . $participantText . $tabletopText . $floorText . $ghostText . $proposedText . $configText . $paceText . $convText . $commentText . $privateAskText . $lostText . $pulseText]],
             'structuredContent' => $status];
 }
 

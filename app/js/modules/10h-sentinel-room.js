@@ -2650,6 +2650,12 @@
         this.lostSignalAt = 0;          // own "I'm lost" cooldown stamp
         this._lostSeats = {};           // facilitator phone: seat->ts, memory only, never rendered
         this.lostCueAt = 0;             // facilitator phone: last aggregate cue stamp
+        this.myPulse = { contentment: null, endurance: null };
+        // ^ own Help & pulse sliders; null = UNSET (never zero)
+        this._pulseSeats = {};          // facilitator: seat->latest, memory only
+        this._pulseBaseline = {};       // facilitator: slider->median baseline
+        this.pulseCueAt = 0;            // facilitator: last pulse cue stamp
+        this.pulseCue = null;           // facilitator: last cue bands only
         this.floor = { holder: null, queue: [], seq: 0 }; // tap-to-identify speaker (host arbitrates)
         this.ghostProposals = {};       // topicId -> own unconfirmed ghost (private)
         this.proposedTopics = {};       // local topicId -> facilitator-proposed record (Tier 1)
@@ -2677,7 +2683,9 @@
         this.onError = function () {};
     }
     function directOnly(kind) {
-        return ["voice","whisper","private-ask","private-answer","lost-signal","ix-request","ix-offer","profile-sync"].includes(kind);
+        return ["voice","whisper","private-ask","private-answer",
+            "lost-signal","pulse","ix-request","ix-offer",
+            "profile-sync"].includes(kind);
     }
     function directPeer(s,id) {
         var member = s.members[id];
@@ -3222,6 +3230,19 @@
                     if (!lsGroup || lsGroup.facilitatorId !== this.me) break;
                 } else if (this.role !== "host") break;
                 noteLostSignal(env.from);
+                break;
+            }
+            case "pulse": {
+                // Aggregate only: latest value per seat in
+                // memory, identity solely to dedupe, never
+                // rendered, stored, or relayed by name.
+                var puSender = this.members[env.from];
+                if (!puSender || !puSender.admitted || env.to !== this.me) break;
+                if (breakoutActive(this)) {
+                    var puGroup = breakoutGroupFor(this, env.from);
+                    if (!puGroup || puGroup.facilitatorId !== this.me) break;
+                } else if (this.role !== "host") break;
+                notePulse(env.from, msg);
                 break;
             }
             case "private-answer": {
@@ -6669,6 +6690,9 @@
             else if (t.matches("[data-room-im-lost]")) {
                 sendLostSignal();
             }
+            else if (t.matches("[data-room-pulse-clear]")) {
+                clearPulse();
+            }
             else if (t.matches("[data-room-send-private-ask]")) {
                 var pta = card.querySelector("[data-room-private-ask-text]");
                 if (pta && pta.value.trim()) { sendPrivateAsk(pta.value); pta.value = ""; }
@@ -6843,6 +6867,11 @@
         card.addEventListener("change", function (ev) {
             var t = ev.target;
             if (!ui.session || !t || !t.matches) return;
+            if (t.matches("[data-room-pulse]")) {
+                setPulse(t.getAttribute("data-room-pulse"),
+                    Number(t.value));
+                return;
+            }
             if (t.matches("[data-room-choose-topic]")) {
                 if (t.value) chooseRoomTopic(t.value);
                 return;
@@ -8625,6 +8654,201 @@
             return { ok: false };
         });
     }
+
+    /* Engagement pulse (Jason, 2026-12-21): how the
+       discussion itself is going, independent of any topic
+       widget or rating. Terms from the GibberWear spec:
+       Enjoyment (E, Give/Enjoyment ring 1) -> Contentment
+       here; Receive/Capacity (N, ring 3), the endurance of
+       the three-ring example "(enjoyment, heat, endurance)"
+       RATE 80,60,-20 -> Endurance here. Heat/Intensity (H,
+       ring 2) is omitted: intensity is topic-side already.
+       Two slim sliders live in the ONE Help & pulse panel
+       with ask/re-explain/lost — no scattered buttons.
+       UNSET until moved: missing is never neutral or zero,
+       same law as ratings. Clear returns to unset.
+       Transport mirrors lost-signal: sealed pairwise kind
+       "pulse" to the facilitator phone, latest value per
+       seat in memory only (identity solely to dedupe),
+       expires ~10 min, Veiled allowed (nothing attributed,
+       rendered, or stored). Aggregate only: median +
+       share-low per slider; a cue fires only with enough
+       distinct seats (lostThreshold) AND a low aggregate
+       (median <= -40 or at least half <= -40) or a sharp
+       drop. Cue carries bands only — no names, no exact
+       count in small rooms — cooldown 10 min. Never in
+       ratings, profile, export, record_note, or position
+       aggregates. Facilitator guidance: pacing tact only,
+       never name an emotion for a person, never single
+       anyone out. */
+    var PULSE_TTL_MS = 10 * 60 * 1000;
+    var PULSE_CUE_COOLDOWN_MS = 10 * 60 * 1000;
+    var PULSE_LOW = -40;
+    var PULSE_DROP = 50;
+    function pulseValue(v) {
+        if (v === null || v === undefined) return null;
+        var n = Number(v);
+        if (!isFinite(n)) return null;
+        return Math.max(-100, Math.min(100, Math.round(n)));
+    }
+    function pulseAggregate(values) {
+        var vals = (values || []).map(pulseValue)
+            .filter(function (v) { return v !== null; })
+            .sort(function (a, b) { return a - b; });
+        if (!vals.length) return null;
+        var mid = Math.floor(vals.length / 2);
+        var median = vals.length % 2 ? vals[mid]
+            : (vals[mid - 1] + vals[mid]) / 2;
+        var low = vals.filter(function (v) {
+            return v <= PULSE_LOW;
+        }).length;
+        return { seats: vals.length, median: median,
+            shareLow: low / vals.length };
+    }
+    function pulseMedianBand(median) {
+        if (median <= -70) return "very_low";
+        if (median <= PULSE_LOW) return "low";
+        if (median < 0) return "dipping";
+        return "steady";
+    }
+    function pulseShareBand(shareLow) {
+        if (shareLow >= 0.75) return "most";
+        if (shareLow >= 0.5) return "half";
+        if (shareLow > 0) return "some";
+        return "none";
+    }
+    function pulseCueDecision(agg, admitted, baselineMedian) {
+        if (!agg) return null;
+        if (agg.seats < lostThreshold(admitted)) return null;
+        var low = agg.median <= PULSE_LOW || agg.shareLow >= 0.5;
+        var drop = baselineMedian !== null &&
+            baselineMedian !== undefined &&
+            baselineMedian - agg.median >= PULSE_DROP &&
+            agg.median <= 0;
+        if (!low && !drop) return null;
+        return { medianBand: pulseMedianBand(agg.median),
+            shareBand: pulseShareBand(agg.shareLow),
+            drop: !!drop, seats: agg.seats };
+    }
+    function notePulse(seatId, msg) {
+        var s = ui.session, m = ui.mcp;
+        if (!s || !seatId || !msg) return;
+        var now = Date.now();
+        s._pulseSeats = s._pulseSeats || {};
+        Object.keys(s._pulseSeats).forEach(function (id) {
+            if (now - s._pulseSeats[id].at > PULSE_TTL_MS) {
+                delete s._pulseSeats[id];
+            }
+        });
+        s._pulseSeats[seatId] = {
+            contentment: pulseValue(msg.contentment),
+            endurance: pulseValue(msg.endurance), at: now };
+        var admitted = admittedCount(s);
+        var cues = {};
+        ["contentment", "endurance"].forEach(function (key) {
+            var vals = Object.keys(s._pulseSeats)
+                .map(function (id) { return s._pulseSeats[id][key]; });
+            var agg = pulseAggregate(vals);
+            if (!agg || agg.seats < lostThreshold(admitted)) return;
+            s._pulseBaseline = s._pulseBaseline || {};
+            var base = s._pulseBaseline[key];
+            var decision = pulseCueDecision(agg, admitted,
+                base ? base.median : null);
+            if (!base || agg.median > base.median ||
+                now - base.at > PULSE_TTL_MS / 2) {
+                s._pulseBaseline[key] = { median: agg.median, at: now };
+            }
+            if (decision) cues[key] = decision;
+        });
+        if (!Object.keys(cues).length) return;
+        if (now - (s.pulseCueAt || 0) < PULSE_CUE_COOLDOWN_MS) return;
+        s.pulseCueAt = now;
+        s.pulseCue = cues;
+        var words = Object.keys(cues).map(function (key) {
+            return (key === "contentment" ? "contentment" : "endurance") +
+                " is " + cues[key].medianBand.replace("_", " ");
+        }).join(", ");
+        status("Room pulse: " + words +
+            " (aggregate only, no names) — consider pacing, " +
+            "a pause, or a recap.");
+        renderLive(true);
+        if (m && m.bindingId && !m.stopped) {
+            var seats = Math.max.apply(null, Object.keys(cues)
+                .map(function (k) { return cues[k].seats; }));
+            var body = { action: "host_pulse_signal",
+                binding_id: m.bindingId, room_id: m.bindingId,
+                host_secret: m.hostSecret,
+                seats: seats, admitted: admitted };
+            Object.keys(cues).forEach(function (key) {
+                body[key] = { median_band: cues[key].medianBand,
+                    share_band: cues[key].shareBand,
+                    drop: cues[key].drop };
+            });
+            mcpPost(body).catch(function () { return null; });
+        }
+    }
+    function sendPulse() {
+        var s = ui.session;
+        if (!s || (s.role !== "host" && !s.admitted)) {
+            return Promise.resolve({ ok: false });
+        }
+        var payload = { contentment: s.myPulse.contentment,
+            endurance: s.myPulse.endurance, at: Date.now() };
+        if (s.role === "host" || isBreakoutFacilitator(s)) {
+            notePulse(s.me, payload);
+            return Promise.resolve({ ok: true });
+        }
+        var puGroup = breakoutActive(s) ? ownBreakoutGroup(s) : null;
+        var puTargetId = puGroup ? puGroup.facilitatorId : s.hostId;
+        var puPub;
+        try { puPub = directPeer(s, puTargetId); } catch (_) { puPub = null; }
+        if (!puPub) {
+            status("Facilitator phone not reachable yet.", true);
+            return Promise.resolve({ ok: false });
+        }
+        return pairwiseKey(s.pair.privateKey, puPub).then(function (k) {
+            return s.post("pulse", payload, puTargetId, k);
+        }).then(function () { return { ok: true }; })
+          .catch(function () {
+            status("Pulse could not send.", true);
+            return { ok: false };
+        });
+    }
+    function setPulse(key, value) {
+        var s = ui.session;
+        if (!s || (key !== "contentment" && key !== "endurance")) return;
+        s.myPulse = s.myPulse ||
+            { contentment: null, endurance: null };
+        s.myPulse[key] = pulseValue(value);
+        status("Pulse noted anonymously — only an aggregate " +
+            "can cue the facilitator, and only if enough " +
+            "people signal. Not a rating; nothing is stored.");
+        sendPulse();
+        renderLive(true);
+    }
+    function clearPulse() {
+        var s = ui.session;
+        if (!s) return;
+        s.myPulse = { contentment: null, endurance: null };
+        status("Pulse cleared — unset again, not neutral.");
+        sendPulse();
+        renderLive(true);
+    }
+    function pulseSliderHtml(s, key, label, lowLabel, highLabel) {
+        var v = s.myPulse ? s.myPulse[key] : null;
+        var unset = v === null || v === undefined;
+        return '<label class="safety-hint" style="display:block">' +
+            "<strong>" + label + "</strong> " +
+            (unset ? "<em>not set</em>" : esc(String(v))) +
+            '<span style="display:flex;align-items:center;gap:6px">' +
+            "<span>" + lowLabel + "</span>" +
+            '<input type="range" min="-100" max="100" step="5" ' +
+            'style="flex:1' + (unset ? ";opacity:.45" : "") + '" ' +
+            'data-room-pulse="' + key + '" value="' +
+            (unset ? 0 : v) + '" aria-label="' + label +
+            ' pulse slider">' +
+            "<span>" + highLabel + "</span></span></label>";
+    }
     function dispatchPrivateAnswerAsHost(pa) {
         var s = ui.session;
         if (!s || !pa || !pa.seat_id || !pa.text) {
@@ -8664,7 +8888,26 @@
             s.privateAskRelayCount
             ? "<p class=\"safety-hint\">" + s.privateAskRelayCount +
               " private question(s) relayed to the facilitator; text is never shown here.</p>" : "");
-        return '<div data-room-private-ask-panel>' +
+        var pulseCue = (s.role === "host" || isBreakoutFacilitator(s)) &&
+            s.pulseCueAt && Date.now() - s.pulseCueAt < PULSE_CUE_COOLDOWN_MS
+            ? "<p class=\"safety-hint\"><strong>Room pulse is low</strong>" +
+              " (aggregate only, no names) — consider pacing, " +
+              "a pause, or a recap.</p>" : "";
+        return '<div data-room-private-ask-panel data-room-help-pulse-panel>' +
+            '<p class="safety-hint"><strong>Help &amp; pulse</strong></p>' +
+            pulseCue +
+            pulseSliderHtml(s, "contentment", "Contentment",
+                "miserable", "content") +
+            pulseSliderHtml(s, "endurance", "Endurance",
+                "running low", "could keep going") +
+            '<div class="safety-row">' +
+            '<button type="button" class="action-btn" ' +
+            'data-room-pulse-clear>Clear pulse</button></div>' +
+            '<p class="safety-hint">Pulse is how the discussion ' +
+            'itself is going — not a topic rating. Unset until ' +
+            'you move a slider; missing is not neutral. Only an ' +
+            'aggregate can cue the facilitator, only if enough ' +
+            'people signal; nobody is named and nothing is stored.</p>' +
             '<p class="safety-hint"><strong>Ask the facilitator privately</strong> — ' +
             "only the AI sees it" + (s.veil ? ", sent anonymously (Veil on)" : "") +
             ". Not broadcast, not spoken, not shown on the host screen. " +

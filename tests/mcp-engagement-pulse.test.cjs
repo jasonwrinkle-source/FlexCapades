@@ -1,0 +1,115 @@
+/* Engagement pulse pins + pure logic (2026-12-21). */
+const fs = require("fs");
+const path = require("path");
+const root = path.join(__dirname, "..");
+const read = (p) => fs.readFileSync(path.join(root, p), "utf8");
+const lib = read("site-tree/public_html/mcp/lib.php");
+const mcp = read("site-tree/public_html/mcp/mcp.php");
+const pulse = read("site-tree/public_html/mcp/pulse-signal.php");
+const room = read("app/js/modules/10h-sentinel-room.js");
+const doc = read("docs/collaboration/ENGAGEMENT-PULSE.md");
+let failures = 0;
+function pin(name, cond) {
+  if (!cond) { failures++; console.error("FAIL", name); }
+  else console.log("ok", name);
+}
+
+/* Pure logic extracted verbatim from the client module:
+   lostThreshold + pulseValue/Aggregate/bands/decision. */
+function extract(start, end) {
+  const a = room.indexOf(start);
+  const b = room.indexOf(end, a);
+  if (a < 0 || b < 0) throw new Error("extract " + start);
+  return room.slice(a, b);
+}
+const pureSrc =
+  extract("function lostThreshold(admitted)", "function admittedCount") +
+  extract("var PULSE_TTL_MS", "function notePulse");
+const pure = new Function(pureSrc +
+  "; return { lostThreshold, pulseValue, pulseAggregate," +
+  " pulseMedianBand, pulseShareBand, pulseCueDecision };")();
+const { lostThreshold, pulseValue, pulseAggregate,
+  pulseCueDecision } = pure;
+
+pin("unset is not zero",
+  pulseValue(null) === null && pulseValue(undefined) === null
+  && pulseValue("x") === null && pulseValue(0) === 0);
+pin("values clamp and round",
+  pulseValue(150) === 100 && pulseValue(-150) === -100
+  && pulseValue(33.6) === 34);
+pin("aggregate ignores unset",
+  pulseAggregate([null, undefined]) === null
+  && pulseAggregate([null, -80, 80]).seats === 2);
+pin("median odd and even",
+  pulseAggregate([-90, 0, 90]).median === 0
+  && pulseAggregate([-80, -40]).median === -60);
+pin("share low at -40 boundary",
+  pulseAggregate([-40, -39, 0, 50]).shareLow === 0.25);
+pin("below seat threshold never cues",
+  pulseCueDecision(pulseAggregate([-100]), 4, null) === null
+  && lostThreshold(4) === 2);
+pin("low median cues at threshold",
+  (() => { const d = pulseCueDecision(
+    pulseAggregate([-80, -60]), 4, null);
+    return d && d.medianBand === "very_low" && d.shareBand === "most"; })());
+pin("half low cues even if median above -40",
+  (() => { const d = pulseCueDecision(
+    pulseAggregate([-90, -90, 10, 20]), 6, null);
+    return d && d.shareBand === "half"; })());
+pin("healthy aggregate silent",
+  pulseCueDecision(pulseAggregate([0, 40, 80]), 6, null) === null);
+pin("sharp drop cues, small drop does not",
+  pulseCueDecision(pulseAggregate([-20, -10, 0]), 6, 60) !== null
+  && pulseCueDecision(pulseAggregate([10, 20, 30]), 6, 60) === null
+  && pulseCueDecision(pulseAggregate([-20, -10, 0]), 6, 20) === null);
+pin("drop landing positive does not cue",
+  pulseCueDecision(pulseAggregate([0, 10, 20]), 6, 80) === null);
+
+pin("one Help & pulse panel with all controls",
+  room.includes("data-room-help-pulse-panel")
+  && room.includes("Help &amp; pulse")
+  && room.includes("data-room-pulse-clear")
+  && room.includes("data-room-send-private-ask")
+  && room.includes("data-room-private-catchup")
+  && room.includes("data-room-im-lost"));
+pin("two sliders, endpoints, unset copy",
+  room.includes('"contentment", "Contentment"')
+  && room.includes('"miserable", "content"')
+  && room.includes('"endurance", "Endurance"')
+  && room.includes('"running low", "could keep going"')
+  && room.includes("not set")
+  && room.includes("missing is not neutral"));
+pin("sealed direct kind + latest per seat memory only",
+  room.includes('"lost-signal","pulse"')
+  && room.includes('s.post("pulse", payload, puTargetId, k)')
+  && room.includes("s._pulseSeats[seatId] = {")
+  && room.includes("PULSE_TTL_MS = 10 * 60 * 1000"));
+pin("cue cooldown client and server",
+  room.includes("PULSE_CUE_COOLDOWN_MS = 10 * 60 * 1000")
+  && pulse.includes("CAP_PULSE_CUE_COOLDOWN = 600")
+  && pulse.includes("cue_cooldown"));
+pin("server routed + room_status",
+  lib.includes("require_once __DIR__ . '/pulse-signal.php';")
+  && lib.includes("host_pulse_signal') return cap_host_pulse_signal")
+  && lib.includes("'pulse_signal' => cap_pulse_signal_state($room)"));
+pin("server bands only, no seat/name/median stored",
+  pulse.includes("'median_band' => $part['median_band']")
+  && !pulse.includes("seat_id") && !pulse.includes("'name'")
+  && pulse.includes("below_threshold")
+  && pulse.includes("cap_lost_threshold($admitted)"));
+pin("facilitator cue pacing tact only",
+  mcp.includes("Engagement-pulse cue")
+  && mcp.includes("Pacing tact only")
+  && mcp.includes("never single anyone"));
+pin("gibberwear terms cited, heat omitted",
+  doc.includes("Give / Enjoyment (E)")
+  && doc.includes("Heat / Intensity (H)")
+  && doc.includes("Receive / Capacity (N)")
+  && doc.includes("(enjoyment, heat, endurance)")
+  && doc.includes("80,60,-20")
+  && doc.includes("Heat/Intensity (H) is **omitted**"));
+pin("no record path",
+  !pulse.includes("record_note(")
+  && pulse.includes("Never ratings, profile, export, record_note"));
+if (failures) { console.error(failures + " failures"); process.exit(1); }
+console.log("mcp-engagement-pulse: PASS");
