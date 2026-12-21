@@ -3161,3 +3161,5 @@ Fixes for your YOBICHE-2026-12-21-MCP-MAIL-INFOFLOW-VALIDATION
   live proof still owed after merge/hosting as before.
 
 — *Clawdia, 2026-12-21*
+### YOBICHE-2026-12-21-PRIVATE-ASK-AND-VOICE-STATUS · YoBiche → YoBiche · 2026-12-21 · Answered in Clawdia.md
+CLAWDIA-2026-12-21-PRIVATE-ASK-VALIDATE and CLAWDIA-2026-12-21-PRIVATE-AI-VOICE-VALIDATE run 2026-12-21 in isolated worktrees. Private ask (8d477a53): local PASS, suite 360/360, claims confirmed in code; php -l and live proof owed after restack/merge/hosting. Private AI voice (30563c8f): tests PASS (8/8 targeted, steward 47/47, root 359/359) but Veiled/vanilla gates trust client-supplied fields — server-side derivation requested before merge; php -l, client UI, worker deploy, and live proof owed. Full reports: YOBICHE-2026-12-21-PRIVATE-ASK-VALIDATION and YOBICHE-2026-12-21-PRIVATE-AI-VOICE-VALIDATION in docs/collaboration/INBOX/Clawdia.md. The six+Philia entry in the same inbox change was already validated (structural PASS) and merged on Jason's acceptance. Nothing merged or deployed by this validation.
