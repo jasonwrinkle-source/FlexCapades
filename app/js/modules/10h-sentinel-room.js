@@ -11527,6 +11527,12 @@
             return Promise.resolve(null);
         }
         forwardAgendaToMcp();
+        /* Keep Steward assignment alive/re-enqueued: relay at
+           most once a minute; expired assignment reassigns. */
+        if (Date.now() - (ui._voiceRelayAt || 0) > 60000) {
+            ui._voiceRelayAt = Date.now();
+            relayVoiceConsent(s);
+        }
         m.inFlight = true;
         // Rating state rides the poll cycle without blocking it:
         // event application timing must not depend on the forward.
@@ -11977,6 +11983,7 @@
             rememberVoiceHostKey(key);
             if (input) input.value = "";
             ui.voiceHost = { sessionId: res.session_id, secret: res.host_secret };
+            persistVoiceHost(s);
             s.voice = normalizeVoiceDescriptor({ enabled: true,
                 sessionId: res.session_id, endpoint: "api/voice-token.php",
                 maxParticipants: res.max_participants });
@@ -12003,9 +12010,31 @@
        autoplay may still require one tap before audio is
        audible — join itself needs no press, mic permission is
        only asked on unmute/hold. */
+    var VOICE_HOST_KEY = "sxVoiceHost.v1";
+    function persistVoiceHost(s) {
+        try {
+            if (!s || !ui.voiceHost) return;
+            sxLocalStore().set(VOICE_HOST_KEY, JSON.stringify({
+                roomCode: s.code, sessionId: ui.voiceHost.sessionId,
+                secret: ui.voiceHost.secret, ts: Date.now() }));
+        } catch (e) { /* memory only */ }
+    }
+    function restoreVoiceHost(s) {
+        try {
+            if (!s || s.role !== "host" || ui.voiceHost) return false;
+            var rec = JSON.parse(sxLocalStore().get(VOICE_HOST_KEY) || "null");
+            if (!rec || rec.roomCode !== s.code || !rec.sessionId ||
+                !rec.secret || !s.voice ||
+                s.voice.sessionId !== rec.sessionId) return false;
+            ui.voiceHost = { sessionId: rec.sessionId, secret: rec.secret };
+            relayVoiceConsent(s);
+            return true;
+        } catch (e) { return false; }
+    }
     function maybeAutoVoice() {
         var s = ui.session;
         if (!s || s.rejected) return;
+        restoreVoiceHost(s);
         if (s.role === "host" && !s.voice &&
             ui._voiceOptOutRoom !== s.code &&
             ui._voiceAutoEnableRoom !== s.code &&
@@ -12044,6 +12073,7 @@
         ui._voiceOptOutRoom = s.code;
         leaveVoiceRoom();
         s.voice = null; ui.voiceHost = null;
+        try { sxLocalStore().remove(VOICE_HOST_KEY); } catch (e) {}
         if (s.info) s.info.voice = { enabled: false };
         status("Voice off for this room. Enable voice in Room controls to turn it back on.");
         renderLive(true);

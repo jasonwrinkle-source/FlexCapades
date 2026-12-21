@@ -849,11 +849,20 @@ if ($action === 'assignment_update') {
         $stmt = $db->prepare("UPDATE voice_assignments SET status = 'cancelled',
             updated_at = :now WHERE session_id = :sid AND scope = :scope");
     } else {
+        /* Jason, 2026-12-21: assignment expires ~15 min after
+           enqueue; relaying consent into the expired claimed row
+           reported updated=1, so the host never re-enqueued and
+           Steward silently stopped hearing. Only live rows
+           update, and a live relay extends the assignment. */
         $stmt = $db->prepare('UPDATE voice_assignments SET seats_json = :seats,
             updated_at = :now,
+            expires_at = MAX(expires_at, MIN(:exp, :now + 900)),
             mcp_bind_enc = COALESCE(:bind, mcp_bind_enc)
             WHERE session_id = :sid AND scope = :scope
-            AND status != \'cancelled\'');
+            AND status IN (\'pending\', \'claimed\')
+            AND expires_at > :now');
+        $stmt->bindValue(':exp', intval($session['expires_at']),
+            SQLITE3_INTEGER);
         $stmt->bindValue(':bind', mcpBindEnc($dataDir, $input), SQLITE3_TEXT);
         $stmt->bindValue(':seats', json_encode(cleanSeatConsent($input['seats'] ?? [])), SQLITE3_TEXT);
     }
