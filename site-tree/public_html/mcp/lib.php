@@ -127,36 +127,55 @@ function cap_b64url(string $raw): string {
 }
 
 /* Locked JSON store in the private dir. $fn receives the decoded
-   array by reference and returns the value to hand back; the store
-   is rewritten atomically-ish under the same lock. */
+   array by reference and returns the value to hand back.
+   Refactor Phase 0 (2026-12-21): writes go to a temp file in the
+   same directory and rename over the store under a dedicated
+   lockfile, so a crash mid-write can never truncate the live
+   store (the old ftruncate-in-place could). Reads take the shared
+   lock, so they never observe a half-renamed state. */
+function cap_store_lock(string $name, bool $exclusive) {
+    $dir = cap_ensure_private();
+    $fh = fopen($dir . '/' . $name . '.lock', 'c');
+    if ($fh === false) throw new RuntimeException('private store unavailable');
+    flock($fh, $exclusive ? LOCK_EX : LOCK_SH);
+    return $fh;
+}
+
 function cap_store_update(string $name, callable $fn) {
     $dir = cap_ensure_private();
     $file = $dir . '/' . $name . '.json';
-    $fh = fopen($file, 'c+');
-    if ($fh === false) throw new RuntimeException('private store unavailable');
-    flock($fh, LOCK_EX);
-    $raw = stream_get_contents($fh);
-    $data = json_decode($raw ?: '', true);
-    if (!is_array($data)) $data = [];
+    $lock = cap_store_lock($name, true);
     try {
+        $raw = is_file($file) ? file_get_contents($file) : '';
+        $data = json_decode($raw ?: '', true);
+        if (!is_array($data)) $data = [];
         $result = $fn($data);
         $encoded = json_encode($data);
-        ftruncate($fh, 0);
-        rewind($fh);
-        fwrite($fh, $encoded === false ? '{}' : $encoded);
-        fflush($fh);
+        $tmp = $file . '.tmp.' . bin2hex(random_bytes(6));
+        if (file_put_contents($tmp, $encoded === false ? '{}' : $encoded,
+                LOCK_EX) === false
+            || !rename($tmp, $file)) {
+            if (is_file($tmp)) unlink($tmp);
+            throw new RuntimeException('private store write failed');
+        }
         return $result;
     } finally {
-        flock($fh, LOCK_UN);
-        fclose($fh);
+        flock($lock, LOCK_UN);
+        fclose($lock);
     }
 }
 
 function cap_store_read(string $name): array {
     $file = cap_private_dir() . '/' . $name . '.json';
     if (!is_file($file)) return [];
-    $data = json_decode((string)file_get_contents($file), true);
-    return is_array($data) ? $data : [];
+    $lock = cap_store_lock($name, false);
+    try {
+        $data = json_decode((string)file_get_contents($file), true);
+        return is_array($data) ? $data : [];
+    } finally {
+        flock($lock, LOCK_UN);
+        fclose($lock);
+    }
 }
 
 function cap_prune_oauth(array &$store): void {

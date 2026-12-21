@@ -80,16 +80,22 @@ if (!is_array($body) || empty($body['action'])) fail('JSON action required');
 $action = (string)$body['action'];
 $nowMs = (int)round(microtime(true) * 1000);
 
-$fh = fopen($storeFile, 'c+');
+/* Refactor Phase 0 (2026-12-21): lock a dedicated lockfile and
+   save via temp file + rename, so a crash mid-write cannot
+   truncate the live store. */
+$fh = fopen($storeFile . '.lock', 'c');
 if (!$fh) fail('store unavailable', 500);
 flock($fh, LOCK_EX);
-$raw = stream_get_contents($fh);
+$raw = is_file($storeFile) ? file_get_contents($storeFile) : '';
 $store = $raw ? json_decode($raw, true) : null;
 if (!is_array($store)) $store = ['profiles' => [], 'keys' => [], 'claims' => [], 'revoked' => []];
-$save = function () use ($fh, &$store) {
-    rewind($fh); ftruncate($fh, 0);
-    fwrite($fh, json_encode($store));
-    fflush($fh);
+$save = function () use ($storeFile, &$store) {
+    $tmp = $storeFile . '.tmp.' . bin2hex(random_bytes(6));
+    if (file_put_contents($tmp, json_encode($store), LOCK_EX) === false
+        || !rename($tmp, $storeFile)) {
+        if (is_file($tmp)) unlink($tmp);
+        fail('store write failed', 500);
+    }
 };
 $done = function (array $out) use ($fh) {
     flock($fh, LOCK_UN); fclose($fh);

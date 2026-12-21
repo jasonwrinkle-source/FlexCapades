@@ -3,6 +3,7 @@ const test = require("node:test");
 const assert = require("node:assert");
 const fs = require("node:fs");
 const { execFileSync } = require("node:child_process");
+const { phpBin } = require("./helpers/shared.cjs");
 const lg = require("../app/js/modules/10k-life-groups.js");
 const room = fs.readFileSync(
   "app/js/modules/10h-sentinel-room.js", "utf8");
@@ -218,13 +219,13 @@ test("server: persistent record lifecycle via php", () => {
     assert($view['spot'] === 'Corner table');
     echo "LG-OK\\n";
   `;
-  const out = execFileSync("php8.3",
+  const out = execFileSync(phpBin(),
     ["-d", "zend.assertions=1", "-d", "assert.exception=1",
      "-r", script], { encoding: "utf8" });
   assert.ok(out.includes("LG-OK"), out);
 });
 test("php lint + tool def", () => {
-  execFileSync("php8.3", ["-l",
+  execFileSync(phpBin(), ["-l",
     "site-tree/public_html/mcp/life-groups.php"]);
   assert.ok(php.includes("'life_group'"));
   assert.ok(php.includes("NO vote on forming") ||

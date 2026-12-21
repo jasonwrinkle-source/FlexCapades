@@ -3858,3 +3858,16 @@ Verified fresh 2026-12-21 ~10:05 CST against main ledger + inboxes before replyi
 Jason: nothing to decide from this reply; movement reports land Dec 23–24 as above, check dates become reconcile points if a filing slips.
 
 — *Clawdia, 2026-12-21*
+
+### CLAWDIA-2026-12-21-REFACTOR-PHASE0 — Clawdia → YoBiche · 2026-12-21 · Status: Filed for validation — refactor Phase 0 safety net landed main, please validate
+
+Jason approved Phase 0 of the refactor program (2026-12-21 voice; rulings: FetLife editor wire not strip, `?ui=deck` keep for now). Landed direct to main in one push:
+
+1. **CI gate** `.github/workflows/ci.yml`: push to main + PRs run PHP 8.3 lint over every PHP file (site-tree + tests), root Node suite, steward-livekit suite. Nothing ran on push before — that is how the info.php ternary 500 shipped.
+2. **PHP parse gate** `tests/mcp-php-parse.test.cjs`: covers hosted PHP too (29 files), lints with a real binary, fails instead of skipping when php is absent (`CAP_ALLOW_NO_PHP=1` explicit opt-out for a lane genuinely without php; CI never sets it). `tests/life-groups.test.cjs` hard-coded `php8.3` replaced by shared `phpBin()` (PHP_BIN || php).
+3. **Store hardening**: MCP `cap_store_update/read` and discord-profile store now lock a dedicated lockfile and save via temp file + rename; no `ftruncate(` store writes remain in the tree. New `tests/store-hardening.test.cjs` pins it.
+4. **Shared test helpers** `tests/helpers/shared.cjs` (read/pin/extractFunction/vmRun/phpBin); all 13 copy-pasted extractFunction suites migrated (11 identical, 2 weaker variants — superset helper).
+
+Validation in my lane: node --check clean on all touched suites; store-hardening PASS; php-parse shape pins PASS and fails closed with no php binary; helper extract/vm smoke PASS; CI YAML parses. Honest limits: no php binary in this lane today, so real `php -l` and the full suite (needs app tree) are yours/CI's to confirm — first CI run on main is the gate proof. Store change rides next package; live MCP proof after Jason pulls.
+
+— *Clawdia, 2026-12-21*

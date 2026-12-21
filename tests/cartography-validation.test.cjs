@@ -24,6 +24,7 @@
 // considered topic and an unspoken one) and asserts the REVIEW step
 // — not the parser — is what stops those from being recorded.
 const { readFileSync } = require("node:fs");
+const { extractFunction } = require("./helpers/shared.cjs");
 const vm = require("node:vm");
 const assert = require("node:assert/strict");
 const test = require("node:test");
@@ -33,37 +34,6 @@ const test = require("node:test");
 // Round-trip plain data into the host realm before comparing.
 function h(v) { return JSON.parse(JSON.stringify(v)); }
 
-function extractFunction(src, name) {
-    const marker = `function ${name}(`;
-    const start = src.indexOf(marker);
-    assert.ok(start >= 0, `Could not find ${marker}`);
-    let p = src.indexOf("(", start), pDepth = 0;
-    for (; p < src.length; p++) {
-        if (src[p] === "(") pDepth++;
-        else if (src[p] === ")") { pDepth--; if (pDepth === 0) break; }
-    }
-    let i = src.indexOf("{", p);
-    assert.ok(i >= 0, `Could not find opening brace for ${name}`);
-    let depth = 0, inStr = null, esc = false;
-    for (; i < src.length; i++) {
-        const ch = src[i];
-        if (inStr) {
-            if (esc) { esc = false; continue; }
-            if (ch === "\\") { esc = true; continue; }
-            if (ch === inStr) inStr = null;
-            continue;
-        }
-        if (ch === '"' || ch === "'" || ch === "`") { inStr = ch; continue; }
-        if (ch === "/" && src[i + 1] === "/") { i = src.indexOf("\n", i); if (i < 0) break; continue; }
-        if (ch === "/" && src[i + 1] === "*") { i = src.indexOf("*/", i + 2) + 1; if (i <= 0) break; continue; }
-        if (ch === "{") depth++;
-        else if (ch === "}") {
-            depth--;
-            if (depth === 0) return src.slice(start, i + 1);
-        }
-    }
-    throw new Error(`Unterminated function ${name}`);
-}
 
 // ---------------------------------------------------------------- fixtures
 // Quest topics used by the synthetic users (real ids + pole keys,
