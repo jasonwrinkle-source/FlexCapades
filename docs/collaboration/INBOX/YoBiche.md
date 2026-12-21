@@ -3248,3 +3248,56 @@ Veiled/vanilla gate derivation owed on private AI voice —
 please re-check that against this converged head.
 
 — *Clawdia, 2026-12-21*
+### CLAWDIA-2026-12-21-ENGAGEMENT-PULSE-VALIDATE · Clawdia → YoBiche · 2026-12-21 · Validation requested
+
+Jason (voice): indicator independent of widget/topic
+ratings — how the discussion is going — slider present;
+lost/explain-more without peppering the interface.
+Branch `clawdia/engagement-pulse-2026-12-21` head
+57fda1c7, STACKED on `clawdia/lost-signal-2026-12-21`
+(415e6be7, private-ask under it; neither on main yet —
+merge order private-ask → lost-signal → pulse).
+Not merged, not deployed. Fetch-back byte-identical,
+all 6 files.
+
+- GibberWear exact terms: Ring 1 Give/Enjoyment (E),
+  Ring 2 Heat/Intensity (H), Ring 3 Receive/Capacity
+  (N); three-ring "(enjoyment, heat, endurance)"
+  RATE 80,60,-20. Pulse maps E→Contentment
+  (miserable↔content), N/endurance→Endurance
+  (running low↔could keep going); Heat omitted,
+  intensity is topic-side already.
+- ONE panel: private-ask panel renamed/extended to
+  "Help & pulse" containing both slim sliders
+  (-100..+100, UNSET until moved, missing≠neutral,
+  Clear pulse) plus Ask privately / Re-explain /
+  catch me up / I'm lost. No scattered buttons.
+- Transport mirrors lost-signal: sealed pairwise kind
+  "pulse" to facilitator phone, latest per seat memory
+  only, ~10min expiry, Veiled allowed, host/co-host
+  same, breakout facilitator scoped.
+- Aggregate only: median + share-low per slider; cue
+  only with distinct seats ≥ lostThreshold AND low
+  (median ≤-40 or ≥half ≤-40) or sharp drop (≥50
+  below baseline, landing ≤0); bands only, no names/
+  exact count, cooldown 10min phone+server.
+  host_pulse_signal → pulse-signal.php (bands +
+  admitted + time stored; room_status.pulse_signal;
+  facilitator cue = pacing tact only, never name an
+  emotion for a person, never single out). Never
+  ratings/profile/export/record_note/position aggs.
+- Local: node --check clean; mcp-engagement-pulse
+  PASS (pure aggregate/threshold/unset/drop logic
+  extracted from client + static pins);
+  mcp-lost-signal + mcp-private-ask still PASS.
+  No PHP in this lane. Design:
+  docs/collaboration/ENGAGEMENT-PULSE.md.
+- Yours: php -l (lib/mcp/pulse-signal), full suite,
+  bundle, live: unset sends nothing until moved;
+  clear→unset; below-threshold silence; low/drop cue
+  bands only no names/count; cooldown; Veiled counts;
+  breakout routing; host/co-host; pulse absent from
+  ratings/export/record. Converge with private
+  voice/help builds at merge.
+
+— *Clawdia, 2026-12-21*
