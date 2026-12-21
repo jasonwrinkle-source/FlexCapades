@@ -10562,7 +10562,7 @@
         return '<div data-room-private-ask-panel data-room-help-pulse-panel>' +
             (typeof window !== "undefined" && window.SX &&
              window.SX.sxAvatarStage
-                ? window.SX.sxAvatarStage.panelHtml(s, { vanilla: roomSkin(s) !== "sexcapades", topic:
+                ? window.SX.sxAvatarStage.panelHtml(s, { vanilla: roomSkin(s) !== "sexcapades", skin: roomSkin(s), topic:
                     (s.questions || []).filter(function (q) {
                         return s.focus && q.id === s.focus.topicId;
                     })[0] || null }) : "") +

@@ -61,3 +61,11 @@ test("vanilla rooms: only vanilla variant, flagged/hidden initials", () => {
   assert.equal(av.avatarFor({...p,flagged:true},{vanilla:true}).kind,"initials");
   assert.equal(av.avatarFor(p,{vanilla:true,hidden:true}).kind,"initials");
 });
+test("avatar set per profile/atlas skin", () => {
+  const p={name:"Sarah Lee",avatar:"https://x.test/global.png",
+    avatars:{questcapades:"https://x.test/quest.png",
+             sexcapades:"https://x.test/sex.png"}};
+  assert.equal(av.avatarFor(p,{vanilla:true,skin:"questcapades"}).src,"https://x.test/quest.png");
+  assert.equal(av.avatarFor(p,{vanilla:true,skin:"dancecapades"}).kind,"initials");
+  assert.equal(av.avatarFor(p,{vanilla:false,skin:"sexcapades"}).src,"https://x.test/sex.png");
+});

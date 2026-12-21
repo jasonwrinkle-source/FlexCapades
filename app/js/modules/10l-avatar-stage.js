@@ -50,10 +50,19 @@
         if (person.anonymous || person.veil)
             return { kind: "anonymous", label: "a participant",
                 initials: "?", src: "" };
+        /* Avatar set per profile/atlas: variants keyed by
+           skin (avatars.questcapades, avatars.sexcapades,
+           avatars.vanilla...), not one global picture. The
+           room's skin variant wins; a vanilla room accepts
+           only its own skin variant or the vanilla variant,
+           never the Sex/default picture. */
         var variants = person.avatars || {};
+        var skinVar = opts.skin ? variants[opts.skin] : "";
         var raw = opts.vanilla
-            ? (variants.vanilla || person.avatarVanilla || "")
-            : (variants.sexcapades || variants.default ||
+            ? (skinVar || variants.vanilla ||
+               person.avatarVanilla || "")
+            : (skinVar || variants.sexcapades ||
+               variants.default ||
                person.avatar || person.photo ||
                (Array.isArray(person.photos)
                    ? person.photos[0] : "") ||
@@ -126,7 +135,7 @@
             photo: holderMember && holderMember.photo,
             photos: holderMember && holderMember.photos
         } : null;
-        var speakerOpts = { vanilla: vanilla,
+        var speakerOpts = { vanilla: vanilla, skin: ctx.skin,
             hidden: !!(holder && st.hidden[holder.id]) };
         var topic = ctx.topic || null;
         var img = topicImageFor(topic) ||
@@ -220,7 +229,7 @@
         people.forEach(function (p) {
             var opts = followUpOptions(p, {});
             html += '<div class="safety-row">' +
-                avatarHtml(p, 36, "", { vanilla: vanilla, hidden: !!st.hidden[p.id] }) + " <strong>" +
+                avatarHtml(p, 36, "", { vanilla: vanilla, skin: ctx.skin, hidden: !!st.hidden[p.id] }) + " <strong>" +
                 esc(p.name) + "</strong>" +
                 (opts.voice
                     ? '<button type="button" class="action-btn" ' +
