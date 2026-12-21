@@ -137,10 +137,12 @@
         var rt = (typeof window !== "undefined" && window.SexcapadesRuntime) ||
             (typeof SexcapadesRuntime !== "undefined" ? SexcapadesRuntime : null);
         if (rt && rt.Storage && rt.Storage.local) return rt.Storage.local;
+        var ls = (typeof window !== "undefined" && window.localStorage) ||
+            (typeof localStorage !== "undefined" ? localStorage : null);
         return {
-            get: function (k) { return window.localStorage.getItem(k); },
-            set: function (k, v) { window.localStorage.setItem(k, v); },
-            remove: function (k) { window.localStorage.removeItem(k); }
+            get: function (k) { return ls.getItem(k); },
+            set: function (k, v) { ls.setItem(k, v); },
+            remove: function (k) { ls.removeItem(k); }
         };
     }
     /* Same call-time resolution for timers: TimerManager in the
@@ -4992,6 +4994,44 @@
         try { sxLocalStore().set("sxRoomSeats", JSON.stringify(store)); } catch (e) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("10h-sentinel-room.js:6674", e); }
         return { id: id, resumed: false };
     }
+    /* Seamless refresh restore (Jason, 2026-12-20): seat ids
+       already persisted, but the active room itself lived only
+       in memory and the join fragment is scrubbed from the
+       address bar on arrival -- so a page refresh dumped host
+       and participants out of the room and manual rejoin was
+       the only way back. Persist the resumable room record
+       (code, role, key material, join choices) on this device
+       only; boot restores it automatically. Leaving or closing
+       the room clears it. The record never leaves the device. */
+    var ACTIVE_ROOM_KEY = "sxActiveRoom.v1";
+    function persistActiveRoom(rec) {
+        try {
+            if (!rec || !rec.code || (!rec.phrase && !rec.rawKey)) return false;
+            sxLocalStore().set(ACTIVE_ROOM_KEY, JSON.stringify({
+                v: 1, code: String(rec.code).toUpperCase(),
+                role: rec.role === "host" ? "host" : "client",
+                phrase: rec.phrase || null, rawKey: rec.rawKey || null,
+                name: rec.name || "", profilePid: rec.profilePid || null,
+                veil: !!rec.veil, privateChoice: !!rec.privateChoice,
+                ts: Date.now()
+            }));
+            return true;
+        } catch (e) { return false; }
+    }
+    function readActiveRoom() {
+        try {
+            var raw = sxLocalStore().get(ACTIVE_ROOM_KEY);
+            var rec = raw ? JSON.parse(raw) : null;
+            if (!rec || !rec.code || (!rec.phrase && !rec.rawKey)) return null;
+            if (Date.now() - (rec.ts || 0) > 7 * 24 * 3600 * 1000) {
+                clearActiveRoom(); return null;
+            }
+            return rec;
+        } catch (e) { return null; }
+    }
+    function clearActiveRoom() {
+        try { sxLocalStore().remove(ACTIVE_ROOM_KEY); } catch (e) { /* gone anyway */ }
+    }
     function memberLabel(s, m) {
         if (!m) return "Guest";
         if (m.veil) return "a participant";
@@ -7188,6 +7228,8 @@
         }).then(function (res) {
             if (!res.ok) throw res;
             ui.session = s;
+            persistActiveRoom({ code: s.code, role: "host",
+                phrase: phrase, name: s.name });
             s.hostAssignment = cloneJson(s.info.hostAssignment);
             s.onChange = renderLive;
             s.onError = function (m) { status(m, true); };
@@ -7252,6 +7294,8 @@
         if (ui.root) refreshJoinProfilePicker(ui.root);
         var s = new Session("client");
         s.code = code;
+        s._joinPhrase = phrase || null;
+        s._joinRawKey = rawKeyB64u || null;
         var keyPromise = rawKeyB64u ? importRoomKey(rawKeyB64u) : keyFromPhrase(phrase, code);
         status("Looking up room " + code + "…");
         keyPromise.then(function (key) {
@@ -7360,6 +7404,25 @@
                 '<label class="safety-pre-item"><input type="checkbox" data-room-veil> <span>Veil: keep my values and completion private — this overrides any sharing choice</span></label>' +
                 '<div class="safety-row"><button type="button" class="action-btn primary" data-room-confirm-join>Join this room</button></div>';
             status(opts.fromQr ? "QR captured. Choose Join as profile, then tap Join this room." : "Choose Join as profile, check the room details, then join.");
+            if (opts.restore) {
+                /* Refresh restore: the join choices were already
+                   made on this device before the reload, so land
+                   back in the seat without a manual rejoin. */
+                var rec = opts.restore;
+                var nameEl = ui.root.querySelector("[data-room-name]");
+                if (nameEl && rec.name) {
+                    nameEl.value = rec.name;
+                    nameEl.setAttribute("data-room-name-explicit", "1");
+                }
+                var sel = ui.root.querySelector("[data-room-join-profile]");
+                if (sel && rec.profilePid) sel.value = rec.profilePid;
+                var veilEl = box.querySelector("[data-room-veil]");
+                if (veilEl) veilEl.checked = !!rec.veil;
+                var privEl = box.querySelector("[data-room-private]");
+                if (privEl) privEl.checked = !!rec.privateChoice;
+                status("Restoring your seat in room " + code + "…");
+                confirmJoin(ui.root);
+            }
         }).catch(function (e) {
             ui.autoJoinCode = null;
             status((e && e.error) || "Could not open that room — check the code and key phrase.", true);
@@ -7490,6 +7553,12 @@
                 preregConfirmed: !!s.preregConfirmed });
         }).then(function () {
             ui.session = s;
+            persistActiveRoom({ code: s.code, role: "client",
+                phrase: s._joinPhrase, rawKey: s._joinRawKey,
+                name: s.name, profilePid: pickedProfile.pid || null,
+                veil: s.veil,
+                privateChoice: !!(card.querySelector("[data-room-private]") &&
+                    card.querySelector("[data-room-private]").checked) });
             ui.pendingJoin = null;
             s.onChange = renderLive;
             s.onError = function (m) { status(m, true); };
@@ -8024,6 +8093,7 @@
        people can return and pick up the prompt to continue with
        their own LLM. Leave remains; closeRoom is dormant. */
     function closeRoom() {
+        clearActiveRoom();
         ixReset(false);
         var s = ui.session;
         if (!s) return;
@@ -8060,6 +8130,7 @@
                 window.SX.sxStats.flush();
             }
         } catch (e) { window.SX.sxErrLog("stats-room-close", e); }
+        clearActiveRoom();
         ixReset(true);
         if (ui.session && ui.session.role === "host") closeMcpBindingServer();
         var s = ui.session;
@@ -12870,9 +12941,100 @@
         }
     }
 
+    /* Refresh restore: a persisted active room rejoins itself
+       at boot -- participant through the ordinary lookup+join
+       path with the stored choices, host by rebuilding the host
+       session on the same code/seat and re-posting door/info.
+       A fresh join fragment wins over the stored record. */
+    function restoreActiveRoom() {
+        if (ui.session || ui.pendingJoin) return false;
+        var frag = parseFragment();
+        if (frag.room && frag.k) return false;
+        var rec = readActiveRoom();
+        if (!rec || !ui.root) return false;
+        if (window.SX && typeof window.SX.sxOpenSentinel === "function") {
+            window.SX.sxOpenSentinel();
+        }
+        if (rec.role === "host") { restoreHostRoom(rec); return true; }
+        setJoinEntryOpen(ui.root, true);
+        var codeEl = ui.root.querySelector("[data-room-code]");
+        if (codeEl) codeEl.value = rec.code;
+        lookupRoom(rec.code, rec.phrase, rec.rawKey, { restore: rec });
+        return true;
+    }
+    function restoreHostRoom(rec) {
+        var s = new Session("host");
+        s.code = rec.code;
+        s.name = rec.name || "Host";
+        s.phrase = rec.phrase;
+        s.ratingParticipation = false;
+        s.profileUuid = null;
+        s.me = seatIdFor("host", s.code, null).id;
+        s.hostId = s.me;
+        keyFromPhrase(rec.phrase, s.code).then(function (key) {
+            s.key = key;
+            return relay({ action: "poll", room: s.code, me: s.me,
+                after: 0, door_latest: true });
+        }).then(function (res) {
+            if (!res.ok) throw res;
+            var infoEnvs = (res.envelopes || []).filter(function (e) {
+                return e.kind === "info";
+            });
+            var doorEnvs = (res.envelopes || []).filter(function (e) {
+                return e.kind === "door";
+            });
+            var env = infoEnvs[infoEnvs.length - 1] ||
+                doorEnvs[doorEnvs.length - 1];
+            if (!env) throw { error: "room gone" };
+            s.lastSeen = res.last || 0;
+            return open(s.key, env);
+        }).then(function (info) {
+            s.info = info.door ? (s.info || {}) : info;
+            s.agenda = info.agenda ? normalizeAgenda(info.agenda) : null;
+            s.questions = info.questions || agendaQuestions(s.agenda);
+            if (info.hostAssignment) applyHostAssignment(s, info.hostAssignment);
+            return makeKeyPair();
+        }).then(function (pair) {
+            s.pair = pair;
+            return exportPub(pair);
+        }).then(function (pub) {
+            s.info = s.info || {};
+            s.info.hostPub = pub;
+            s.info.hostName = s.name;
+            s.info.hostConsoleOnly = true;
+            s.info.questions = s.questions;
+            s.info.agenda = s.agenda;
+            s.share = defaultShareConsent();
+            s.veil = false;
+            s.onNewAdmitted = function () { sendShareSnapshot(s); };
+            ui.session = s;
+            s.onChange = renderLive;
+            s.onError = function (m) { status(m, true); };
+            var self = s.member(s.me);
+            self.name = s.name; self.admitted = true;
+            self.profileUuid = null; self.consoleOnly = true;
+            self.authority = "none";
+            self.share = cloneJson(s.share); self.veil = false;
+            syncRoomCapInfo(s);
+            s.startPolling();
+            return s.post("info", s.info).catch(function () { return null; });
+        }).then(function () {
+            return postDoorState(s).catch(function () { return null; });
+        }).then(function () {
+            return postJoin(s, {}).catch(function () { return null; });
+        }).then(function () {
+            renderLive();
+            status("Room " + s.code + " restored after refresh — you are hosting again.");
+        }).catch(function () {
+            clearActiveRoom();
+            status("Your previous room could not be restored — start or join a room to continue.", true);
+        });
+    }
+
     /* ---------- boot ---------- */
     function boot() {
         buildUi();
+        restoreActiveRoom();
         /* Agenda by default (Jason, 2026-12-18): entering Session
            auto-binds the Setter/Scribe plan as the room agenda —
            no Open-plan or Bind button. Quiet when no plan exists;
@@ -12925,6 +13087,8 @@
         maybePostDoorHeartbeat: maybePostDoorHeartbeat,
         roomCapRemovedKeys: roomCapRemovedKeys,
         removeRoomPerson: removeRoomPerson, useRoomWindow: useRoomWindow,
+        persistActiveRoom: persistActiveRoom, readActiveRoom: readActiveRoom,
+        clearActiveRoom: clearActiveRoom, ACTIVE_ROOM_KEY: ACTIVE_ROOM_KEY,
         parseRoomQrPayload: parseRoomQrPayload, acceptRoomQrPayload: acceptRoomQrPayload,
         startRoomQrScan: startRoomQrScan, stopRoomQrScan: stopRoomQrScan,
         openJoinScanner: openJoinScanner, joinProfileOptions: joinProfileOptions,

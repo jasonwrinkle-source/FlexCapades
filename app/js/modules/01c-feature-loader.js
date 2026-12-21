@@ -201,8 +201,14 @@ window.SX.sxLoadImporters = function() {
            hashchange re-checks the same intent. */
         var sentinelIntent = function() {
             var h = String(location.hash || "");
-            return /(?:^#|&)room=[^&]+/.test(h) && /(?:^#|&)k=[^&]+/.test(h)
-                || /^#\/?(?:app\/)?sentinel\/?$/i.test(h);
+            if (/(?:^#|&)room=[^&]+/.test(h) && /(?:^#|&)k=[^&]+/.test(h)) return true;
+            if (/^#\/?(?:app\/)?sentinel\/?$/i.test(h)) return true;
+            /* Refresh restore: a persisted active room is room
+               intent -- load the pack at boot so the seat comes
+               back without a tap or manual rejoin. */
+            try {
+                return !!window.localStorage.getItem("sxActiveRoom.v1");
+            } catch (e) { return false; }
         };
         if (sentinelIntent()) {
             window.SX.sxLoadSentinel().catch(function (e) { window.SX.sxErrLog("pack-loader-sentinel-intent", e); });
