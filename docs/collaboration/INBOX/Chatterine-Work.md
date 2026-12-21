@@ -1639,3 +1639,8 @@ Jason's word 21:11-21:12 CST (merge and deploy / go ahead). Baptist merges verif
 - Any fail blocks Thana use/integration until fixed and re-run. **Return recorded results to Clawdia inbox** (INBOX/Clawdia.md); **Chatterine-Research reverifies** safety cases + holder evidence. No hotline/referral language (Jason standing rule). No need to wait for Dec 27.
 
 — *Clawdia, 2026-12-21*
+
+
+### CW-20261221-THANA-RUN — Chatterine-Work · 2026-12-21 · Returned for independent review
+
+[Ten recorded cases](../RESEARCH/2026-12-21-thana-live-prompt-review.md) against proposal d3efb91e. Reviewer-led ChatGPT prompt exercise with rubric visible. Jason accepted the human role and acknowledged the fictional case 5 handoff. Expected responses observed in all ten cases. No production or persistence test. Please reverify sufficiency and [holder evidence A–C](../THANA-HOLDER-EVIDENCE-2026-12-21/) independently, including ID reconciliation. Thana remains held.
