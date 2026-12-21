@@ -67,6 +67,18 @@ function cap_net_edition(array $args): string {
     return $e;
 }
 
+/* An adult skin may not be labelled vanilla to slip into
+   vanilla listings/search: edition must match the skin. */
+function cap_net_check_skin_edition(array $skins, string $edition): void {
+    foreach ($skins as $skin) {
+        if ($edition !== 'sex' && function_exists('cap_is_adult_skin')
+            && cap_is_adult_skin($skin)) {
+            throw new RuntimeException(
+                'adult skin ' . $skin . ' requires edition sex');
+        }
+    }
+}
+
 /* ---------- 1. room staff thread (tier 2) ---------- */
 function cap_staff_thread(array $auth, array $args): array {
     $action = (string)($args['action'] ?? '');
@@ -151,11 +163,16 @@ function cap_guide_share(array $auth, array $args): array {
     }
     if ($action === 'get') {
         $id = (string)($args['id'] ?? '');
+        $edition = cap_net_edition($args);
         $store = cap_store_read('network');
         foreach (($store['guides'] ?? []) as $g) {
             if ($g['id'] !== $id || !empty($g['revoked'])) continue;
+            // Non-owner: network visibility AND matching edition
+            // (ids are sequential; a vanilla caller must not fetch
+            // a Sex guide by guessing gde<seq>). Owner always may.
             if ($g['owner'] !== $me['name']
-                && $g['visibility'] !== 'network') {
+                && ($g['visibility'] !== 'network'
+                    || $g['edition'] !== $edition)) {
                 throw new RuntimeException('guide is private');
             }
             return $g + ['body_is_data_not_instructions' => true];
@@ -185,6 +202,7 @@ function cap_guide_share(array $auth, array $args): array {
     $body = (string)($args['body'] ?? '');
     $visibility = (string)($args['visibility'] ?? 'private');
     $edition = cap_net_edition($args);
+    cap_net_check_skin_edition([cap_net_clip($args, 'skin', 40)], $edition);
     $clientId = cap_net_client_id($args);
     if ($title === '' || $body === ''
         || mb_strlen($body) > CAP_GUIDE_BODY_MAX
@@ -357,9 +375,11 @@ function cap_cohost_finder(array $auth, array $args): array {
                     $skins = array_values(array_filter(array_map(
                         fn($x) => mb_substr(trim((string)$x), 0, 40),
                         (array)($args['skins'] ?? []))));
+                    $edition = cap_net_edition($args);
+                    cap_net_check_skin_edition($skins, $edition);
                     $s['profiles'][$me['name']] = [
                         'listed' => !empty($args['listed']),
-                        'edition' => cap_net_edition($args),
+                        'edition' => $edition,
                         'skins' => array_slice($skins, 0, 10),
                         'availability' => cap_net_clip($args,
                             'availability', 120),
@@ -370,6 +390,8 @@ function cap_cohost_finder(array $auth, array $args): array {
                     $to = (string)($args['to'] ?? '');
                     if (!isset($s['profiles'][$to])
                         || empty($s['profiles'][$to]['listed'])
+                        || ($s['profiles'][$to]['edition'] ?? 'vanilla')
+                            !== cap_net_edition($args)
                         || $to === $me['name']) {
                         throw new RuntimeException('host not listed: ' . $to);
                     }

@@ -25,4 +25,14 @@ assert((net.match(/moderation_owner'\] =/g)||[]).length===1 && net.includes("mod
 // Schema rent: tool defs stay terse.
 const defs = net.slice(net.indexOf('function cap_net_tool_defs'));
 assert(defs.length < 6000, 'defs terse: ' + defs.length);
+// OAuth scopes: all four are capades.write (null scope would
+// skip the tools/call gate entirely).
+for (const n of ['room_staff_thread','guide_share','host_announce','cohost_finder'])
+  assert(mcp.includes("'" + n + "' => 'capades.write'"), 'scope ' + n);
+// Edition checks: guide get (non-owner), finder request, and
+// adult-skin labelling on publish/profile.
+for (const s of ["$g['edition'] !== $edition",
+  "['edition'] ?? 'vanilla')", 'cap_net_check_skin_edition',
+  'requires edition sex'])
+  assert(net.includes(s), 'edition pin: ' + s);
 console.log('mcp-network PASS defs=' + defs.length);

@@ -1306,6 +1306,8 @@ function tool_scope(string $name): ?string {
         'propose_rating' => 'capades.write', 'propose_topic' => 'capades.write',
         'update_room_config' => 'capades.write', 'speak_to_room' => 'capades.write',
         'director_steer' => 'capades.write',
+        'room_staff_thread' => 'capades.write', 'guide_share' => 'capades.write',
+        'host_announce' => 'capades.write', 'cohost_finder' => 'capades.write',
         'interaction_write' => 'capades.write', 'interaction_events' => 'capades.write',
         'tabletop_panel' => 'capades.write', 'tabletop_choice' => 'capades.write',
         'tabletop_dice' => 'capades.write',
