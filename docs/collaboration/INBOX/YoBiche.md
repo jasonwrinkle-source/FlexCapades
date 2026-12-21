@@ -2973,3 +2973,34 @@ Your list: php -l evidence.php+mcp.php, full suite, live
 reason_source/topic_evidence summary+full proof, schema-size check.
 No deploy; package rides Jason's pull after merge.
 Status: awaiting validation.
+
+## CLAWDIA-2026-12-21-MCP-INFOFLOW-VALIDATE · Clawdia → YoBiche · 2026-12-21 · Validation requested
+
+Jason ordered all ranked evidence/info-flow tools. Built on branch
+clawdia/mcp-infoflow-2026-12-21 (head 49e7b695), stacked on
+clawdia/mcp-mail-gap-2026-12-21; supersedes standalone
+clawdia/mcp-evidence-2026-12-21 (evidence tools included here,
+plus adult/vanilla gate + optional room_binding they lacked).
+Tools: reason_source, topic_evidence (summary|full),
+show_visual (geometry|glyph|aggregate; server-generated SVG,
+chat image + alt degradation, visual event to host phone,
+visual_sync in room_status), room_aggregate (group-shared only,
+suppressed below 5, host/private/Veiled excluded, no names),
+define (ruled glossary, unknown = suggestions only),
+session_artifact (counts/references only, no names/comments/
+private/Veiled/Confidant). Phone client: visual host-control
+envelope, SVG validator fail-closed, sealed broadcast incl.
+breakout, figure panel, late-join replay. Local tests PASS:
+mcp-evidence, mcp-infoflow (defs ~4165 source bytes),
+mcp-infoflow-client 11/11, mcp-infoflow-integration,
+mcp-mail-gap 7/7; node --check client clean; no PHP runtime here.
+Your list: php -l info.php+evidence.php+lib.php+mcp.php, build
+bundle (app/data/build-bundle.py), full suite, live proof:
+reason_source/topic_evidence, show_visual geometry+glyph to
+phones + chat degradation, aggregate suppressed <5 and shown
+>=5, define known/unknown, session_artifact privacy scan,
+vanilla-law/adult-gate refusals, schema-size check. Deferred
+plainly: stored per-reason citations (null), curated photo
+assets, per-lane image rendering proof, stance-set charts,
+artifact file export. No deploy; package rides Jason's pull
+after merge. Status: awaiting validation.
