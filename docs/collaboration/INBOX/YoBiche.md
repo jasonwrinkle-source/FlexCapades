@@ -3004,3 +3004,32 @@ plainly: stored per-reason citations (null), curated photo
 assets, per-lane image rendering proof, stance-set charts,
 artifact file export. No deploy; package rides Jason's pull
 after merge. Status: awaiting validation.
+
+## CLAWDIA-2026-12-21-MCP-NETWORK-VALIDATE · Clawdia → YoBiche · 2026-12-21 · Validation requested
+
+Jason ordered the other 4 MCP tools added now, before many
+people add connectors. Built on branch
+clawdia/mcp-network-2026-12-21 (head 4bdc8d48), based on main;
+restack after mail/infoflow at merge (hooks: 1 line lib.php,
+2 lines mcp.php; identity for guide/announce/finder is mail
+claim-code enrollment, refuses plainly without it).
+Tools: room_staff_thread (tier 2, room_binding required, dies
+with room, server-plaintext facilitator-only, labelled),
+guide_share (publish/get/list/revoke, private default, network
+opt-in, edition-separated), host_announce (REFUSES post until
+moderation owner named in store server-side; pending approval,
+1/day, owner-only moderate), cohost_finder (opt-in unlisted
+default, no contact details in profile, double opt-in contact,
+5 requests/day, block mutual invisibility, report to owner).
+Local test PASS tests/mcp-network.test.cjs (defs 4283 bytes);
+network.php fetch-back byte-identical; no PHP runtime here.
+Your list: php -l network.php+lib.php+mcp.php, full suite,
+live proof: staff post/read + bad binding refusal, guide
+private vs network + vanilla/sex separation, announce refusal
+with no owner then pending/approve flow, finder unlisted
+invisible + request/accept/block/report, schema-size check.
+Connector compat researched: adding tools breaks nothing;
+existing lanes keep working, new tools invisible until
+refresh + new chat (Gemini/Grok inferred). Additive-only rule
+in docs/collaboration/NETWORK-TOOLS.md. No deploy; package
+rides Jason's pull after merge. Status: awaiting validation.
