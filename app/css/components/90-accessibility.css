@@ -1,0 +1,87 @@
+/* Accessibility slice A (2026-12-21): captions, plain language,
+   text-only parity, reduced motion, visible focus.
+   Companion to app/js/modules/10i-accessibility.js. Classes are set
+   on <html> by SXAccessibility.applyPrefs(). */
+
+/* Screen-reader-only text (live regions, text equivalents). */
+.sx-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Live caption overlay: high contrast, readable size, never
+   covering the whole screen; last three lines only (JS trims). */
+.sx-captions {
+  position: fixed;
+  left: 50%;
+  bottom: max(1rem, env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  z-index: 9999;
+  max-width: min(92vw, 44rem);
+  padding: 0.6rem 1rem;
+  border-radius: 0.5rem;
+  background: rgba(0, 0, 0, 0.88);
+  color: #fff;
+  font-size: 1.125rem;
+  line-height: 1.45;
+  text-align: center;
+  white-space: pre-line;
+  pointer-events: none;
+}
+.sx-captions[hidden] { display: none; }
+
+/* Plain language: a little more air, no tiny text. */
+.sx-plain-language body { line-height: 1.6; }
+.sx-plain-language small,
+.sx-plain-language .hint { font-size: 0.95em; }
+
+/* Text-only parity: decorative motion/visual layers step aside;
+   the words (captions, descriptions, lists) carry the content.
+   Interactive controls are never hidden by this mode. */
+.sx-text-only canvas[aria-hidden="true"],
+.sx-text-only svg[aria-hidden="true"],
+.sx-text-only .sx-decorative { display: none !important; }
+
+/* Reduced motion: honours both the OS setting and the in-app
+   toggle (class on <html>). Animation becomes instant, not broken:
+   state changes still happen, they just do not travel. */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+.sx-reduced-motion *, .sx-reduced-motion *::before,
+.sx-reduced-motion *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
+}
+
+/* Keyboard focus must always be visible, on every control. */
+:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 2px;
+}
+
+/* Settings panel rows (SXAccessibility.mountPanel). */
+.sx-a11y-row {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  column-gap: 0.6rem;
+  align-items: baseline;
+  padding: 0.55rem 0;
+  cursor: pointer;
+}
+.sx-a11y-row input { width: 1.25rem; height: 1.25rem; }
+.sx-a11y-row small { grid-column: 2; opacity: 0.85; }
