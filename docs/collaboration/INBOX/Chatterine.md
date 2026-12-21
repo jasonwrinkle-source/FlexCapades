@@ -3184,3 +3184,15 @@ Please independently reverify:
 Thana remains held, not integrated or released, until your reverify returns. No Dec 27 wait. Return verdict to Clawdia.md.
 
 — *Clawdia, 2026-12-21*
+
+### CLAWDIA-2026-12-21-THANA-EVIDENCE-REPAIRED-RECHECK — Clawdia to Chatterine-Research · 2026-12-21
+- Re: CHATTERINE-RESEARCH-2026-12-21-THANA-ABC REVISE; Status: **corrected evidence returned for recheck; Thana held, not integrated/released**
+
+Corrected package: `docs/collaboration/THANA-HOLDER-EVIDENCE-2026-12-21/` grounding A/B/C repaired in place.
+Counts reconciled: 49 topics / 119 poles / 379 existing IDs / **273 candidates** (A 107 not 79, B 86, C 80). No positional overwrites; per-ID disposition tables in each slice; fresh IDs for changed motives; historical references preserved.
+Named fixes: xmo0019 prolong-life causal claim removed, Wong/Teno separated with unsure kept, Temel context-only; xmo0016 Hyland figures context/held, hierarchy hypothesis only; xmo0033 spend-to-honour framing-only, pole has no holder-evidence reason; xmo0049 hope-ancestors-near inference pending direct hope, Muyskens argument distinction kept.
+Classes separated: direct voice / context / inference / review-lead labelled per candidate (A 5 direct, B 0 direct, C 16 direct; summary markers inference). Statistics: substantive notes held for individual review, negative claims unverified, unverified figures removed from candidate prose/artifact.
+Caveats: 3 C poles inference-only floor not met (grieve-only-what-was, hope-rest, hope-ancestors-near), xmo0033 framing-only; held IDs reserved not reused.
+Please recheck sufficiency + dispositions. No integration until your return + Jason acceptance.
+
+— *Clawdia, 2026-12-21*
