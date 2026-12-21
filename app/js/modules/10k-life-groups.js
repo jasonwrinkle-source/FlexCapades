@@ -41,6 +41,15 @@
         var present = {};
         roster.forEach(function (k) { present[k] = true; });
         var claimed = {};
+        /* Split dimension: when the age split runs, age life
+           groups pair; processing groups do not constrain it.
+           One life group per type per person. */
+        if (opts.splitType) {
+            lifeGroups = (lifeGroups || []).filter(function (g) {
+                return (g.type || g.group_type || "general") ===
+                    opts.splitType;
+            });
+        }
         var life = (lifeGroups || []).map(function (g) {
             var members = (g.memberKeys || []).map(String)
                 .filter(function (k) {
@@ -216,7 +225,10 @@
         }
         if (isHost && st.congregationId && !st.groupId) {
             html += '<div class="safety-row"><input ' +
-                'data-lg-group-label placeholder="Breakout label" ' +
+                'data-lg-group-type placeholder="type: age, ' +
+                'processing, general" aria-label="Group type">' +
+                '<input data-lg-group-label ' +
+                'placeholder="Breakout label" ' +
                 'aria-label="Breakout label"><label>' +
                 '<input type="checkbox" data-lg-intent> meant ' +
                 "to become a life group</label>" +
@@ -235,6 +247,7 @@
         if (v) {
             html += '<p class="safety-hint"><strong>' +
                 esc(v.label) + "</strong> · " + esc(v.kind) +
+                " (" + esc(v.group_type || "general") + ")" +
                 " · " + esc(v.status) + " · " + v.member_count +
                 " members · you are " + esc(v.you_are) + "</p>";
             if (v.intent_life) {
@@ -388,6 +401,8 @@
                 congregation_id: st.congregationId,
                 host_key: st.hostKey,
                 label: val("[data-lg-group-label]") || "Breakout",
+                group_type: val("[data-lg-group-type]") ||
+                    "general",
                 intent_life: checked("[data-lg-intent]"),
                 trial_sessions: 4 }).then(function (r) {
                     if (r && r.group_id) {

@@ -140,7 +140,7 @@ test("server: persistent record lifecycle via php", () => {
     assert(!isset($roster['groups'][0]['carryover']));
     assert($roster['spots'][0]['label'] === 'Corner table');
     cap_lg_action(['action'=>'lg_spot_assign','group_id'=>$g['group_id'],
-      'cohost_key'=>$g['cohost_key'],'spot'=>'Corner table','preferred'=>true]);
+      'host_key'=>$c['host_key'],'spot'=>'Corner table','preferred'=>true]);
     $inv = cap_lg_action(['action'=>'lg_agent_invite',
       'group_id'=>$g['group_id'],'cohost_key'=>$g['cohost_key']]);
     $red = cap_lg_action(['action'=>'lg_agent_redeem',
@@ -149,6 +149,22 @@ test("server: persistent record lifecycle via php", () => {
     $again = cap_lg_action(['action'=>'lg_agent_redeem',
       'group_id'=>$g['group_id'],'invite_token'=>$inv['invite_token']]);
     assert(isset($again['error']));
+    $g2 = cap_lg_action(['action'=>'lg_group_create',
+      'congregation_id'=>$c['congregation_id'],'host_key'=>$c['host_key'],
+      'label'=>'Age group','group_type'=>'age']);
+    cap_lg_action(['action'=>'lg_surface','group_id'=>$g2['group_id'],
+      'cohost_key'=>$g2['cohost_key']]);
+    $age = cap_lg_action(['action'=>'lg_optin','group_id'=>$g2['group_id'],
+      'join_token'=>$g2['join_token'],'member_key'=>'seat-aaa','label'=>'Ana']);
+    assert(!isset($age['error'])); // different type: fine
+    $g3 = cap_lg_action(['action'=>'lg_group_create',
+      'congregation_id'=>$c['congregation_id'],'host_key'=>$c['host_key'],
+      'label'=>'Other general']);
+    cap_lg_action(['action'=>'lg_surface','group_id'=>$g3['group_id'],
+      'cohost_key'=>$g3['cohost_key']]);
+    $dupe = cap_lg_action(['action'=>'lg_optin','group_id'=>$g3['group_id'],
+      'join_token'=>$g3['join_token'],'member_key'=>'seat-aaa','label'=>'Ana']);
+    assert(isset($dupe['error'])); // second general life group refused
     cap_lg_action(['action'=>'lg_leave','group_id'=>$g['group_id'],
       'member_key'=>'seat-bbb']);
     $view = cap_lg_action(['action'=>'lg_get','group_id'=>$g['group_id'],
@@ -168,4 +184,16 @@ test("php lint + tool def", () => {
   assert.ok(php.includes("'life_group'"));
   assert.ok(php.includes("NO vote on forming") ||
     php.includes("no vote on forming"));
+});
+
+test("cast: split type filters pairing", () => {
+  const plan = lg.planCast(["a","b","c","d","e","f"],
+    [{ id: "age1", label: "Age", type: "age",
+       memberKeys: ["a","b","c"] },
+     { id: "proc1", label: "Proc", type: "processing",
+       memberKeys: ["a","d","e"] }],
+    { size: 3, splitType: "age" });
+  const life = plan.sessions.filter(s => s.kind === "life");
+  assert.equal(life.length, 1);
+  assert.deepEqual(life[0].memberKeys, ["a","b","c"]);
 });

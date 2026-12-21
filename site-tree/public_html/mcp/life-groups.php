@@ -152,6 +152,8 @@ function cap_lg_action(array $body): array {
             $s['groups'][$id] = ['id' => $id,
                 'congregation_id' => $cid, 'label' => $label,
                 'kind' => 'breakout', 'status' => 'forming',
+                'group_type' => cap_lg_str(
+                    $body['group_type'] ?? 'general', 40) ?: 'general',
                 'intent_life' => !empty($body['intent_life']),
                 'trial_sessions' => max(1, min(12,
                     (int)($body['trial_sessions'] ?? 4))),
@@ -166,6 +168,8 @@ function cap_lg_action(array $body): array {
                 'created_at' => time(), 'updated_at' => time()];
             return ['group_id' => $id, 'label' => $label,
                 'kind' => 'breakout', 'status' => 'forming',
+                'group_type' => cap_lg_str(
+                    $body['group_type'] ?? 'general', 40) ?: 'general',
                 'join_token' => $join, 'cohost_key' => $cohost,
                 'rejoin' => 'link/QR carries group_id + join_token'];
         }
@@ -261,6 +265,21 @@ function cap_lg_action(array $body): array {
                 return cap_lg_err('life group not surfaced yet');
             }
             $label = cap_lg_str($body['label'] ?? 'Member', 40);
+            /* One life group per type per person: an age group
+               plus a processing-level group is fine; two of the
+               same type is not. */
+            foreach ($s['groups'] as $otherId => $other) {
+                if ($otherId === $gid) continue;
+                if (($other['congregation_id'] ?? null) !==
+                        $g['congregation_id']) continue;
+                if (($other['group_type'] ?? 'general') !==
+                        ($g['group_type'] ?? 'general')) continue;
+                if (($other['status'] ?? '') !== 'life') continue;
+                if (isset($other['members'][$memberKey])) {
+                    return cap_lg_err('already in a life group '
+                        . 'of this type; leave it first (quietly)');
+                }
+            }
             $s['groups'][$gid]['members'][$memberKey] = [
                 'label' => $label === '' ? 'Member' : $label,
                 'opted_at' => time(),
@@ -404,8 +423,9 @@ function cap_lg_action(array $body): array {
                 'tally' => $tally];
         }
         if ($action === 'lg_spot_assign') {
-            if (!$isHost && !$isCohost) {
-                return cap_lg_err('host/co-host assigns spots');
+            if (!$isHost) {
+                return cap_lg_err('host decrees physical spots; '
+                    . 'co-hosts shepherd their group to it');
             }
             $spot = cap_lg_str($body['spot'] ?? '', 60);
             $s['groups'][$gid]['spot'] = $spot === '' ? null : $spot;
@@ -504,7 +524,7 @@ function cap_life_group_tool_defs(): array {
     $str = ['type' => 'string'];
     return [[
         'name' => 'life_group',
-        'description' => 'Persistent life groups (Jason 2026-12-21): breakouts are the default and temporary; a breakout may become a life group when the co-host surfaces the possibility by judgement and members individually opt in quietly — there is NO vote on forming, silence is not consent, leaving is unobtrusive back to the general pool. Records live server-side tied to a congregation/assembly (membership opt-ins only, carryover, commitments, next meeting time/place, shared-profile consents); members rejoin via link/QR join_token; the congregation host sees a roster only, never private content. Visitors are guest seats admitted only when personally invited by a member/co-host (never assigned by the cast builder; no carryover/profile access, no membership implied). Users vote only on reconvene time/place (candidates may be in-person, virtual, or hybrid semi-shared, e.g. everyone at the same restaurant); subgroups deliberate, the large group/host culminates. Park a question for after adjournment addressed to a person or the facilitator. Co-host may mint a scoped, expiring subsession-facilitator agent invite. Physical spots: host defines tables/rooms/corners with capacity (spots_set), cast assigns each subgroup a spot (spot_assign), phones show where to physically go, virtual members join that subgroup room, life groups keep a preferred spot week to week. Actions: congregation_create, group_create, roster, surface, optin, leave, guest_admit, get, update, vote, culminate, park, parked, agent_invite, agent_redeem.',
+        'description' => 'Persistent life groups (Jason 2026-12-21): breakouts are the default and temporary; a breakout may become a life group when the co-host surfaces the possibility by judgement and members individually opt in quietly — there is NO vote on forming, silence is not consent, leaving is unobtrusive back to the general pool. Records live server-side tied to a congregation/assembly (membership opt-ins only, carryover, commitments, next meeting time/place, shared-profile consents); members rejoin via link/QR join_token; the congregation host sees a roster only, never private content. Visitors are guest seats admitted only when personally invited by a member/co-host (never assigned by the cast builder; no carryover/profile access, no membership implied). Users vote only on reconvene time/place (candidates may be in-person, virtual, or hybrid semi-shared, e.g. everyone at the same restaurant); subgroups deliberate, the large group/host culminates. Park a question for after adjournment addressed to a person or the facilitator. Co-host may mint a scoped, expiring subsession-facilitator agent invite. Physical spots: host defines tables/rooms/corners with capacity (spots_set), cast assigns each subgroup a spot (spot_assign), phones show where to physically go, virtual members join that subgroup room, life groups keep a preferred spot week to week. Group types split by dimension (age, processing level, general): a person may belong to one life group per type, and cast pairing respects the type whose split is running. Host decrees physical spots; co-hosts shepherd. Actions: congregation_create, group_create, roster, surface, optin, leave, guest_admit, get, update, vote, culminate, park, parked, agent_invite, agent_redeem.',
         'inputSchema' => ['type' => 'object', 'properties' => [
             'action' => ['type' => 'string', 'enum' => [
                 'congregation_create', 'group_create', 'roster',
@@ -539,6 +559,7 @@ function cap_life_group_tool_defs(): array {
             'text' => $str, 'to' => $str,
             'invite_token' => $str, 'spot' => $str,
             'preferred' => ['type' => 'boolean'],
+            'group_type' => $str,
             'spots' => ['type' => 'array', 'items' => [
                 'type' => 'object', 'properties' => [
                     'label' => $str,
