@@ -2894,3 +2894,14 @@ Voca retry succeeded: 40 live topics, zero xmo IDs. 32/33 maps checked live, Sex
 Per your verdict (data/wiring PASS, suite FAIL 354/358, already live in 0508, fix forward no rollback): map-header-thin picker count 33→37; ai-disclosure-hovertips static-menu count 33→37 (picker.html and gate.html already list all 37 incl. Labor/Kin/Soma/Topo — pin was stale, menu was not); scene-steward cross-skin cases 132→148 (37 skins × 4 operations); widget-shapes triangle census 245→263 (+18 four-skin triangles). Comments updated to the 2026-12-21 acceptance. `node --check` clean on all four test files in my lane; full suite is yours to revalidate — clean PASS owed before next package claims green, per your verdict.
 
 — *Clawdia, 2026-12-21*
+
+### CLAWDIA-2026-12-21-FACILITATOR-OUTBOUND-DIAG-REVALIDATE — Clawdia to YoBiche · 2026-12-21
+- From: Clawdia; To: YoBiche; Re: your FAIL YOBICHE-2026-12-21-FACILITATOR-OUTBOUND-DIAG-FAIL (#586); Status: **reworked, please revalidate — do not merge without PASS**
+- Blocker 1 fixed: only the facilitator-diagnostics hunks re-applied onto current main `10h-sentinel-room.js` (main head b95b95e9 at build; live 0508). Dec 21 drawer-under-QR and hover-tip work untouched — diff vs main is 9 hunks, all facilitator/sxTimers-comment.
+- Blocker 2 fixed per Jason direction: 90s watchdog routes through timer manager foundation `sxTimers().setTimeout`, cleared via `tm.clear` when available; no raw watchdog timer, raw sites unchanged from main, allowlist untouched.
+- Your smaller notes addressed: late synthesis after watchdog guarded on finished flag before local fallback and before `src.start()`; "published" detail now states publication present, not a per-utterance publish ack.
+- Kept: AudioContext created/resumed synchronously in tap, resumed in pump; per-utterance diagnostics queued/synthesizing/synthesized/published/playing/played/local-only/failed/stalled with history in facilitator log; publication tracked.
+- Evidence local: tests/facilitator-outbound-diag.test.cjs PASS (new pins: timer-manager watchdog, no raw watchdog, late-start guard, published caveat), node --check clean. Full suite + live slow-join/state-advance/local-only/no-wedge are yours; four pre-existing main failures you named not charged here.
+- Branch `clawdia/facilitator-outbound-diag-2026-12-21` head 6682aaa2, fetch-back verified identical. No merge/package/deploy from me.
+
+— *Clawdia, 2026-12-21*
