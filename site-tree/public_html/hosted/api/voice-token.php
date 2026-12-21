@@ -733,8 +733,32 @@ if ($action === 'director_steer') {
         if ($n !== '') $notes[] = $n;
     }
     $verbatim = substr(trim((string)($input['verbatim'] ?? '')), 0, 600);
-    $director = ['steering' => array_slice($notes, -10),
-        'verbatim' => $verbatim !== '' ? $verbatim : null];
+    // Append, never replace: read the live row, add new notes with
+    // ids so poll replay dedupes worker-side; verbatim carries an
+    // id for the same reason. Malformed stored JSON degrades to
+    // an empty director record, never a crash.
+    $sel = $db->prepare('SELECT director_json FROM voice_assignments
+        WHERE session_id = :sid AND scope = :scope
+        AND status != \'cancelled\'');
+    $sel->bindValue(':sid', $session['session_id'], SQLITE3_TEXT);
+    $sel->bindValue(':scope', $scope, SQLITE3_TEXT);
+    $row = $sel->execute()->fetchArray(SQLITE3_ASSOC);
+    $prev = $row ? json_decode($row['director_json'] ?? '{}', true) : null;
+    if (!is_array($prev)) $prev = [];
+    $steering = [];
+    foreach ((array)($prev['steering'] ?? []) as $old) {
+        if (is_array($old) && isset($old['text']))
+            $steering[] = ['id' => (string)($old['id'] ?? ''),
+                'text' => substr((string)$old['text'], 0, 500)];
+        elseif (is_string($old) && $old !== '')
+            $steering[] = ['id' => 'legacy-' . md5($old), 'text' => $old];
+    }
+    foreach ($notes as $n)
+        $steering[] = ['id' => bin2hex(random_bytes(8)), 'text' => $n];
+    $director = ['steering' => array_slice($steering, -10),
+        'verbatim' => $verbatim !== ''
+            ? ['id' => bin2hex(random_bytes(8)), 'text' => $verbatim]
+            : ($prev['verbatim'] ?? null)];
     $stmt = $db->prepare('UPDATE voice_assignments
         SET director_json = :d, updated_at = :now
         WHERE session_id = :sid AND scope = :scope

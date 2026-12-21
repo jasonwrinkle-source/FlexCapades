@@ -265,9 +265,10 @@ class WorkerManager {
     }
     /* Director-and-actor: steering notes queue for the next
        reply; a verbatim line is spoken as written. */
-    for (const note of u.steering || [])
+    for (const note of Array.isArray(u.steering) ? u.steering : [])
       s.session.addSteering(note);
-    if (u.verbatim)
+    if (u.verbatim && (typeof u.verbatim === "string" ||
+        typeof u.verbatim === "object"))
       await s.session.speakVerbatim(u.verbatim).catch(() => null);
     return { ok: true, key };
   }
@@ -304,7 +305,9 @@ async function pollAssignments(manager, { url, workerKey, workerId,
     body: JSON.stringify({ action: "assignment_poll",
       worker_key: workerKey, worker_id: workerId, since }) });
   if (!r.ok) throw new Error("assignment_poll_http_" + r.status);
-  const j = await r.json();
+  let j;
+  try { j = await r.json(); }
+  catch { throw new Error("assignment_poll_bad_json"); }
   if (!j || j.ok !== true || !Array.isArray(j.assignments))
     throw new Error("assignment_poll_bad_shape");
   let started = 0, updated = 0;

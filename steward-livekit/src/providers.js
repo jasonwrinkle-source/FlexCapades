@@ -30,8 +30,11 @@ function makeStt(env = process.env) {
       headers: { "content-type": "audio/wav",
         ...authHeaders(env.CAPADES_STT_KEY || env.CAPADES_BROKER_KEY) },
       body });
-    const j = await r.json();
-    if (typeof j.text !== "string") throw new Error("stt_bad_response");
+    let j;
+    try { j = await r.json(); }
+    catch { throw new Error("stt_bad_response"); }
+    if (!j || typeof j.text !== "string")
+      throw new Error("stt_bad_response");
     return j.text;
   };
 }
@@ -65,8 +68,10 @@ function makeLlm(env = process.env) {
       body: JSON.stringify({ model: cfg.model,
         messages, max_tokens: Math.max(1, Math.min(160,
           maxTokens || 160)), temperature: 0.4 }) });
-    const j = await r.json();
-    const out = j.choices && j.choices[0] && j.choices[0].message &&
+    let j;
+    try { j = await r.json(); }
+    catch { throw new Error("llm_bad_response"); }
+    const out = j && j.choices && j.choices[0] && j.choices[0].message &&
       j.choices[0].message.content;
     if (!out) throw new Error("llm_bad_response");
     return out;

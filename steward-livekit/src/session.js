@@ -49,6 +49,7 @@ class FacilitatorSession {
        notes land in the next reply; escalation holds the floor
        for a verbatim flagship line. */
     this.steering = []; this.pendingEscalation = null;
+    this.seenSteeringIds = new Set(); this.seenVerbatimIds = new Set();
     this.directorLog = [];
   }
   announce() { /* Pure text: announced only once actually spoken. */
@@ -142,16 +143,35 @@ class FacilitatorSession {
       return "rate_cap";
     return null;
   }
+  /* Replay dedupe: poll re-delivers the assignment row every
+     cycle, so notes carry ids; a seen id (or identical legacy
+     string still queued/applied) is never queued or applied
+     twice. Append semantics: new notes add, never replace. */
   addSteering(note) {
-    const text = String(note || "").trim().slice(0, 500);
+    const obj = note && typeof note === "object" ? note : null;
+    const text = String(obj ? obj.text || "" : note || "")
+      .trim().slice(0, 500);
     if (!text) return { ok: false, reason: "empty_note" };
-    this.steering.push({ text, at: this.now(), applied: false });
+    const id = obj && obj.id ? String(obj.id).slice(0, 80) : null;
+    if (id && this.seenSteeringIds.has(id))
+      return { ok: true, duplicate: true, queued: this.steering.length };
+    if (!id && this.steering.some((n) => n.text === text))
+      return { ok: true, duplicate: true, queued: this.steering.length };
+    if (id) this.seenSteeringIds.add(id);
+    this.steering.push({ id, text, at: this.now(), applied: false });
     if (this.steering.length > 10) this.steering.shift();
     return { ok: true, queued: this.steering.length };
   }
   async speakVerbatim(text) {
-    const line = String(text || "").trim().slice(0, this.caps.maxReplyChars);
+    const obj = text && typeof text === "object" ? text : null;
+    const line = String(obj ? obj.text || "" : text || "")
+      .trim().slice(0, this.caps.maxReplyChars);
     if (!line) return { ok: false, reason: "empty_line" };
+    const vid = obj && obj.id ? String(obj.id).slice(0, 80)
+      : "legacy:" + line;
+    if (this.seenVerbatimIds.has(vid))
+      return { ok: true, duplicate: true, verbatim: true };
+    this.seenVerbatimIds.add(vid);
     await this.speakText(line);
     this.pushTranscript("facilitator", line);
     this.pendingEscalation = null; this.counters.spoken += 1;
@@ -165,10 +185,20 @@ class FacilitatorSession {
     const tools = [];
     const text = String(reply || "").replace(
       /\[\[TOOL:([a-z_]+)(\s+\{[^}]*\})?\]\]/g,
-      (m, name, json) => { tools.push({ name,
-        args: json ? JSON.parse(json) : {} }); return ""; });
+      (m, name, json) => {
+        /* Malformed model JSON degrades: directive stripped,
+           tool refused plainly, spoken reply continues. */
+        let args = {}, malformed = false;
+        if (json) { try { args = JSON.parse(json); }
+          catch { malformed = true; }
+          if (!args || typeof args !== "object" ||
+              Array.isArray(args)) malformed = true; }
+        tools.push({ name, args: malformed ? {} : args, malformed });
+        return ""; });
     const results = [];
     for (const t of tools.slice(0, 3)) {
+      if (t.malformed) { results.push({ tool: t.name, ok: false,
+        reason: "malformed_tool_json" }); continue; }
       const tool = t.name === "read_ratings" ? "room_state" : t.name;
       if (!["show_topic","highlight_reasons","room_state"].includes(tool)) {
         results.push({ tool: t.name, ok: false, reason: "not_director_tool" });

@@ -49,5 +49,30 @@ const { llmConfig } = require("../src/providers");
     CAPADES_LLM_MODEL: "flagship" }).pilot, false);
   assert.equal(llmConfig({ CAPADES_LLM_PROVIDER:
     "livekit-inference" }).pilot, true);
+  // Replay dedupe: poll re-delivery never re-queues/re-applies.
+  const note = { id: "n1", text: "hold the recap" };
+  assert.equal(s.addSteering(note).duplicate, undefined);
+  assert.equal(s.addSteering(note).duplicate, true);
+  assert.equal(s.addSteering({ id: "n1", text: "hold the recap" })
+    .duplicate, true);
+  assert.equal(s.addSteering("hold the recap").duplicate, true);
+  reply = "Recapping.";
+  r = await s.turn("audio", seat);
+  assert.match(systems[systems.length - 1], /hold the recap/);
+  assert.equal(s.addSteering(note).duplicate, true,
+    "applied note replay still deduped");
+  // Verbatim replay spoken once.
+  const vline = { id: "v1", text: "Director line, once only." };
+  await s.speakVerbatim(vline);
+  const spokenCount = spoken.length;
+  r = await s.speakVerbatim(vline);
+  assert.equal(r.duplicate, true);
+  assert.equal(spoken.length, spokenCount);
+  // Malformed model tool JSON degrades, reply still spoken.
+  reply = "Still here. [[TOOL:show_topic {topic: broken}]]";
+  r = await s.turn("audio", seat);
+  assert.match(r.speechText, /Still here/);
+  assert.equal(r.tools[0].ok, false);
+  assert.equal(r.tools[0].reason, "malformed_tool_json");
   console.log("director-actor pilot PASS");
 })().catch((e) => { console.error(e); process.exit(1); });
