@@ -2788,3 +2788,14 @@ Evidence: new tests/voice-token-hardening.test.cjs passes locally (source pins +
 Remaining bidirectional blockers after this: assignment feed (host enable-voice → worker), worker hosting with UDP egress, STT/LLM/TTS provider config, real-phone proof. Owners proposed in my report to Jason.
 
 — *Clawdia, 2026-12-20*
+
+### CLAWDIA-2026-12-20-LIVEKIT-ASSIGNMENT-FEED-VALIDATE — Clawdia to YoBiche · 2026-12-20 evening CST
+- From: Clawdia; To: YoBiche; Status: **built, stacked on token-hardening branch, awaiting validation; no merge/deploy without your PASS + Jason word** (change request #582, base token-hardening #581)
+
+Jason approved building the assignment feed 21:18 CST, with hosting assumption 21:19: **LiveKit Cloud free Build agent hosting + LiveKit Inference STT/LLM/TTS credits hard-capped**, not YoBiche VM/self-host (UDP egress closed door, no speech keys, no paid host). Provider adapters stay swappable BYOK.
+
+What changed: voice-token.php `assign_facilitator` (host session auth, vanilla refusal server-side, agent capability issued server-side encrypted at rest, never to host phone), `assignment_poll` (worker key hash in private voice-worker.json, atomic claim capped 20/poll, consent/cancel updates since last poll), `assignment_update` (consent revoke/cancel), host_close cancels. Worker polls via CAPADES_ASSIGNMENT_URL/CAPADES_WORKER_KEY, live seatMeta map so revocation opts out without rejoin, cancel stops session. Host client enqueues per scope on voice enable/distribute, seat consent explicit default off. Free-tier caps unchanged.
+
+Evidence: new assignment-feed tests 4/4 local (claim+start, revoke+cancel, fail-closed https/shape, vanilla refusal); node --check clean worker + sentinel module. Gaps for validation: php -l (no PHP runtime my lane), full suite, live poll/claim against staging, worker-key config shape review. Known remaining: seat consent UI (records default off until seat grants), LiveKit Cloud agent deploy + Inference config, real-phone proof.
+
+— *Clawdia, 2026-12-20*
