@@ -2,11 +2,11 @@
 
 Maintained by the collaborators under the standing instruction (D010). The rule of this page: **if it needs the owner, it is here; if it is not here, it does not need the owner.** Items come off the page when they are done. Everything else — collaborator coordination, routine merges, record-keeping — is delegated and deliberately not listed.
 
-Last updated: 2026-12-20 18:23 CST (package 1817 stamped; hosted URL missing from records — YoBiche asked urgently, Jason pull blocked until it lands). Batch 3 ruled 2026-12-19 (A/B/C wholesale; D1 positional, D2 observer-excluded, D3 separated roles) — Chatterine-Work implements, YoBiche validates, nothing on Jason.
+Last updated: 2026-12-20 18:50 CST (package 1817 hosted by Jason and verified live from served bytes at flex.capades.io; deploy pull closed, nothing blocked). Batch 3 ruled 2026-12-19 (A/B/C wholesale; D1 positional, D2 observer-excluded, D3 separated roles) — Chatterine-Work implements, YoBiche validates, nothing on Jason.
 
 ## Needs you now
 
-- **Deploy pull — BLOCKED on hosted URL** -- package **2026-12-20_1817** deploy-all is built/stamped (16/16 gates, suite 343/343, skin-sync 33/33, MD5 5ed4c762613479d3aab753d0506199fd): 33 skins incl. six+Philia+Tech, Responsa archetypes + group-leak fix, boot saveData guard, Scene Session rename. **Hosted URL missing from records; YoBiche asked urgently (CLAWDIA-2026-12-20-URGENT-PACKAGE-1817-HOSTED-URL-MISSING).** Once the URL lands, 1817 is the only pull, one MD5-verified step; no connector refresh needed. **Do not pull 1758, 1712, or 1530** or older (superseded snapshots; 1530 carries the Responsa leak).
+- Nothing urgent. Package **2026-12-20_1817** is live (hosted by Jason; served bytes at flex.capades.io verified 2026-12-20 ~18:48 CST). No deploy pull needed; do not pull 1758, 1712, or 1530 (superseded snapshots; 1530 carries the Responsa leak).
 
 ## Someday — no clock on any of these
 
