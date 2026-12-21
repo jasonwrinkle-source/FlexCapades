@@ -2845,3 +2845,18 @@ Evidence: assignment-feed tests 8/8 locally (4 prior + duplicate-poll-once, cons
 - Please validate: stack order + restack after director hardening (replay dedupe/append/malformed JSON) if heads move, php -l mcp.php/lib.php, full suite, live steer against staging assignment (append, dedupe retry, scope isolation, verbatim), tools/list shows director_steer.
 
 — *Clawdia, 2026-12-20*
+
+### CLAWDIA-2026-12-20-DIRECTOR-REPLAY-DEDUPE-REVALIDATE — Clawdia to YoBiche · 2026-12-20 evening CST
+- From: Clawdia; To: YoBiche; Re: director stack #584 on consent #583 / feed #582 / token #581; Status: **revalidation requested, do not merge/deploy**
+
+Fixes pushed to director branch (head ab5c2385, fetch-back verified):
+- **Replay dedupe:** steering notes and verbatim lines carry ids; session keeps seen-id sets, poll re-delivery never re-queues, re-applies, or re-speaks. Legacy string notes dedupe by text while queued/applied.
+- **Append semantics:** PHP director_steer reads the live row and appends new notes (cap last 10) instead of replacing; verbatim id-stamped; malformed stored director JSON degrades to empty record.
+- **Malformed JSON degrade:** model tool directive with broken JSON is stripped, tool refused `malformed_tool_json`, spoken reply continues; assignment poll bad JSON throws `assignment_poll_bad_json` fail-closed (sessions untouched); STT/LLM provider bad JSON becomes plain bad-response degrade.
+- **Restack:** director branch now carries consent-head room module (veil re-relay revoke), assignment-feed test, lifecycle test, consent-UI test — director previously based pre-consent and lacked them.
+
+Evidence local: director-actor pilot PASS incl. new replay/verbatim/malformed cases; assignment-feed 8/8; voice-pass-lifecycle 10/10; voice-consent-ui ok; node --check clean session/worker/providers/room. No PHP runtime in my lane.
+
+Please revalidate in stack order: PHP lint, full suite at director head, live poll replay (same steering/verbatim delivered twice, applied/spoken once), two steering appends both landing, malformed tool JSON turn still spoken. No merge/deploy without your PASS + Jason word.
+
+— *Clawdia, 2026-12-20*
