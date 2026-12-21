@@ -19,13 +19,19 @@ From `GIBBERWEAR_RATINGS_WIDGET_SPECIFICATION.md` rings and
 
 Mapping to the room pulse:
 
-- Enjoyment (E) → **Contentment** slider
-  (miserable ↔ content).
+- Enjoyment (E) → **Enjoyment** slider
+  (not enjoying this ↔ enjoying this). The GibberWear
+  term is kept as-is; no invented synonym (Jason,
+  2026-12-21).
 - Receive/Capacity (N) / endurance → **Endurance** slider
   (running low ↔ could keep going).
-- Heat/Intensity (H) is **omitted**: intensity is already
-  topic-side in the widget; the pulse is about the
-  discussion, not the topic.
+- Heat/Intensity (H) is **omitted**: heat is the
+  profile-level intensity — GibberLink syncs "the
+  profile's current heat" (`HEAT:<KEY>:<VALUE>`) onto
+  the heat ring — and its noun is **skinned** per skin
+  via the terminology dictionary (e.g. Oikos heat noun
+  "Commitment"). It is not a room-pulse slider; the
+  pulse is about the discussion, not the profile.
 
 ## Design
 

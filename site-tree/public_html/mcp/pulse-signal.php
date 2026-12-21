@@ -1,10 +1,12 @@
 <?php
 /* Engagement pulse (Jason, 2026-12-21): how the discussion
    itself is going, independent of topic widgets/ratings.
-   Terms from the GibberWear spec: Enjoyment (E) becomes
-   Contentment; Receive/Capacity (N), the endurance of the
+   Terms from the GibberWear spec: Enjoyment (E) stays
+   Enjoyment (no invented synonym, Jason 2026-12-21);
+   Receive/Capacity (N), the endurance of the
    three-ring example "(enjoyment, heat, endurance)", becomes
-   Endurance. Heat/Intensity (H) omitted: topic-side already.
+   Endurance. Heat/Intensity (H) omitted: heat is the
+   profile-level intensity, noun skinned per skin.
    The facilitator phone aggregates latest-per-seat values in
    memory only and relays ONLY when enough distinct seats
    signalled and the aggregate is low or sharply dropped.
@@ -42,7 +44,7 @@ function cap_host_pulse_signal(array &$store, array $room,
     $cue = ['cue' => true, 'admitted' => $admitted,
         'at' => gmdate('c'), 'at_ts' => time()];
     $any = false;
-    foreach (['contentment', 'endurance'] as $key) {
+    foreach (['enjoyment', 'endurance'] as $key) {
         $part = $body[$key] ?? null;
         if (!is_array($part)) continue;
         if (!cap_pulse_band_ok($part['median_band'] ?? null,
@@ -60,7 +62,7 @@ function cap_host_pulse_signal(array &$store, array $room,
     if (!$any) {
         return ['_code' => 400, 'error' => 'invalid_pulse_signal',
             'error_description' =>
-                'host_pulse_signal needs a contentment or endurance band'];
+                'host_pulse_signal needs a enjoyment or endurance band'];
     }
     $last = (int)($store['rooms'][$roomId]['pulse_signal']['at_ts'] ?? 0);
     if (time() - $last < CAP_PULSE_CUE_COOLDOWN) {
@@ -80,7 +82,7 @@ function cap_pulse_signal_state(array $room): ?array {
     $out = ['cue' => true, 'admitted' => $ps['admitted'] ?? null,
         'at' => $ps['at'] ?? null,
         'suggestion' => 'pacing_tact_pause_or_recap'];
-    foreach (['contentment', 'endurance'] as $key) {
+    foreach (['enjoyment', 'endurance'] as $key) {
         if (isset($ps[$key])) $out[$key] = $ps[$key];
     }
     return $out;

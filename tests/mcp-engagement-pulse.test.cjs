@@ -73,8 +73,8 @@ pin("one Help & pulse panel with all controls",
   && room.includes("data-room-private-catchup")
   && room.includes("data-room-im-lost"));
 pin("two sliders, endpoints, unset copy",
-  room.includes('"contentment", "Contentment"')
-  && room.includes('"miserable", "content"')
+  room.includes('"enjoyment", "Enjoyment"')
+  && room.includes('"not enjoying this", "enjoying this"')
   && room.includes('"endurance", "Endurance"')
   && room.includes('"running low", "could keep going"')
   && room.includes("not set")
@@ -101,13 +101,22 @@ pin("facilitator cue pacing tact only",
   mcp.includes("Engagement-pulse cue")
   && mcp.includes("Pacing tact only")
   && mcp.includes("never single anyone"));
+pin("enjoyment kept, no invented synonym",
+  !room.toLowerCase().includes("contentment")
+  && !pulse.toLowerCase().includes("contentment")
+  && !mcp.toLowerCase().includes("contentment")
+  && !doc.toLowerCase().includes("contentment")
+  && room.includes('"enjoyment", "Enjoyment"')
+  && pulse.includes("['enjoyment', 'endurance']"));
 pin("gibberwear terms cited, heat omitted",
   doc.includes("Give / Enjoyment (E)")
   && doc.includes("Heat / Intensity (H)")
   && doc.includes("Receive / Capacity (N)")
   && doc.includes("(enjoyment, heat, endurance)")
   && doc.includes("80,60,-20")
-  && doc.includes("Heat/Intensity (H) is **omitted**"));
+  && doc.includes("Heat/Intensity (H) is **omitted**")
+  && doc.includes("profile-level intensity")
+  && doc.includes("skinned"));
 pin("no record path",
   !pulse.includes("record_note(")
   && pulse.includes("Never ratings, profile, export, record_note"));

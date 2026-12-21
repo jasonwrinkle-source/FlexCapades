@@ -2650,7 +2650,7 @@
         this.lostSignalAt = 0;          // own "I'm lost" cooldown stamp
         this._lostSeats = {};           // facilitator phone: seat->ts, memory only, never rendered
         this.lostCueAt = 0;             // facilitator phone: last aggregate cue stamp
-        this.myPulse = { contentment: null, endurance: null };
+        this.myPulse = { enjoyment: null, endurance: null };
         // ^ own Help & pulse sliders; null = UNSET (never zero)
         this._pulseSeats = {};          // facilitator: seat->latest, memory only
         this._pulseBaseline = {};       // facilitator: slider->median baseline
@@ -8658,11 +8658,15 @@
     /* Engagement pulse (Jason, 2026-12-21): how the
        discussion itself is going, independent of any topic
        widget or rating. Terms from the GibberWear spec:
-       Enjoyment (E, Give/Enjoyment ring 1) -> Contentment
-       here; Receive/Capacity (N, ring 3), the endurance of
+       Enjoyment (E, Give/Enjoyment ring 1) stays Enjoyment
+       here — no invented synonym (Jason, 2026-12-21);
+       Receive/Capacity (N, ring 3), the endurance of
        the three-ring example "(enjoyment, heat, endurance)"
        RATE 80,60,-20 -> Endurance here. Heat/Intensity (H,
-       ring 2) is omitted: intensity is topic-side already.
+       ring 2) is omitted: heat is the profile-level
+       intensity, its noun skinned per skin (terminology
+       dictionary, e.g. Oikos "Commitment"), synced as the
+       profile's current heat — not a room-pulse slider.
        Two slim sliders live in the ONE Help & pulse panel
        with ask/re-explain/lost — no scattered buttons.
        UNSET until moved: missing is never neutral or zero,
@@ -8741,11 +8745,11 @@
             }
         });
         s._pulseSeats[seatId] = {
-            contentment: pulseValue(msg.contentment),
+            enjoyment: pulseValue(msg.enjoyment),
             endurance: pulseValue(msg.endurance), at: now };
         var admitted = admittedCount(s);
         var cues = {};
-        ["contentment", "endurance"].forEach(function (key) {
+        ["enjoyment", "endurance"].forEach(function (key) {
             var vals = Object.keys(s._pulseSeats)
                 .map(function (id) { return s._pulseSeats[id][key]; });
             var agg = pulseAggregate(vals);
@@ -8765,7 +8769,7 @@
         s.pulseCueAt = now;
         s.pulseCue = cues;
         var words = Object.keys(cues).map(function (key) {
-            return (key === "contentment" ? "contentment" : "endurance") +
+            return (key === "enjoyment" ? "enjoyment" : "endurance") +
                 " is " + cues[key].medianBand.replace("_", " ");
         }).join(", ");
         status("Room pulse: " + words +
@@ -8792,7 +8796,7 @@
         if (!s || (s.role !== "host" && !s.admitted)) {
             return Promise.resolve({ ok: false });
         }
-        var payload = { contentment: s.myPulse.contentment,
+        var payload = { enjoyment: s.myPulse.enjoyment,
             endurance: s.myPulse.endurance, at: Date.now() };
         if (s.role === "host" || isBreakoutFacilitator(s)) {
             notePulse(s.me, payload);
@@ -8816,9 +8820,9 @@
     }
     function setPulse(key, value) {
         var s = ui.session;
-        if (!s || (key !== "contentment" && key !== "endurance")) return;
+        if (!s || (key !== "enjoyment" && key !== "endurance")) return;
         s.myPulse = s.myPulse ||
-            { contentment: null, endurance: null };
+            { enjoyment: null, endurance: null };
         s.myPulse[key] = pulseValue(value);
         status("Pulse noted anonymously — only an aggregate " +
             "can cue the facilitator, and only if enough " +
@@ -8829,7 +8833,7 @@
     function clearPulse() {
         var s = ui.session;
         if (!s) return;
-        s.myPulse = { contentment: null, endurance: null };
+        s.myPulse = { enjoyment: null, endurance: null };
         status("Pulse cleared — unset again, not neutral.");
         sendPulse();
         renderLive(true);
@@ -8896,8 +8900,8 @@
         return '<div data-room-private-ask-panel data-room-help-pulse-panel>' +
             '<p class="safety-hint"><strong>Help &amp; pulse</strong></p>' +
             pulseCue +
-            pulseSliderHtml(s, "contentment", "Contentment",
-                "miserable", "content") +
+            pulseSliderHtml(s, "enjoyment", "Enjoyment",
+                "not enjoying this", "enjoying this") +
             pulseSliderHtml(s, "endurance", "Endurance",
                 "running low", "could keep going") +
             '<div class="safety-row">' +
