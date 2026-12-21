@@ -2615,6 +2615,82 @@
         });
     }
 
+    /* ---------- facilitator visual (display only) ----------
+       A geometry/glyph/aggregate SVG the facilitator shows on
+       every phone for the current topic. Display only: no
+       input, no links out, no script. Validated on the host
+       before broadcast, again on every phone before storing,
+       and again at render, so a sealed envelope alone never
+       puts unvetted markup on a participant screen. */
+    var VISUAL_KINDS = ["geometry", "glyph", "aggregate"];
+    var VISUAL_SVG_MAX = 60000;
+    function visualSvgSafe(svg) {
+        if (typeof svg !== "string") return false;
+        if (svg.length > VISUAL_SVG_MAX) return false;
+        var text = svg.trim();
+        if (!text) return false;
+        if (!/^<svg[\s>]/i.test(text)) return false;
+        if (!/<\/svg>$/i.test(text)) return false;
+        if (/<!\[CDATA\[/i.test(text)) return false;
+        var banned = /<\s*(script|foreignObject|iframe|object|embed|link|meta|base|form|style|animate|set|handler|listener|a|audio|video)\b/i;
+        if (banned.test(text)) return false;
+        if (/\bon[a-z]+\s*=/i.test(text)) return false;
+        // Entity-decode a probe so &#106;avascript: cannot slip
+        // past the scheme checks the browser would decode.
+        var probe = text
+            .replace(/&#x([0-9a-f]+);?/gi, function (m, hex) {
+                return String.fromCharCode(parseInt(hex, 16));
+            })
+            .replace(/&#(\d+);?/g, function (m, dec) {
+                return String.fromCharCode(parseInt(dec, 10));
+            })
+            .replace(/[\t\n\r]/g, "");
+        if (/javascript\s*:/i.test(probe)) return false;
+        if (/vbscript\s*:/i.test(probe)) return false;
+        if (/data\s*:\s*text\/html/i.test(probe)) return false;
+        // References stay inside the drawing: fragment-only
+        // href/src and url(#...) fills. No external fetch,
+        // no navigation, no javascript: href in any quoting.
+        var refRe = /(?:xlink:)?(?:href|src)\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>]+))/gi;
+        var ref;
+        while ((ref = refRe.exec(probe)) !== null) {
+            var target = String(ref[1] || ref[2] || ref[3] || "").trim();
+            if (target && target.charAt(0) !== "#") return false;
+        }
+        var urlRe = /url\(\s*['"]?([^'")]*)/gi;
+        var url;
+        while ((url = urlRe.exec(probe)) !== null) {
+            var fill = String(url[1] || "").trim();
+            if (fill && fill.charAt(0) !== "#") return false;
+        }
+        if (/expression\s*\(/i.test(probe)) return false;
+        // No overlaying the room UI from inside the drawing.
+        if (/position\s*:\s*(fixed|absolute)/i.test(probe)) {
+            return false;
+        }
+        return true;
+    }
+    function validateVisual(raw) {
+        if (!raw || typeof raw !== "object") return null;
+        var kind = String(raw.kind || "");
+        var topicId = String(raw.topicId || raw.topic_id || "");
+        var skin = raw.skin ? String(raw.skin) : null;
+        if (skin && !/^[a-z]+capades$/.test(skin)) return null;
+        if (kind === "clear") {
+            if (topicId && !/^[A-Za-z0-9_.:-]{1,80}$/.test(topicId)) {
+                return null;
+            }
+            return { kind: "clear", skin: skin, topicId: topicId,
+                alt: "", svg: "" };
+        }
+        if (VISUAL_KINDS.indexOf(kind) < 0) return null;
+        if (!/^[A-Za-z0-9_.:-]{1,80}$/.test(topicId)) return null;
+        if (!visualSvgSafe(raw.svg)) return null;
+        return { kind: kind, skin: skin, topicId: topicId,
+            alt: String(raw.alt || "").trim().slice(0, 500),
+            svg: String(raw.svg).trim() };
+    }
+
     /* ---------- room session ---------- */
     function Session(role) {
         this.surfaceSeq = Date.now();
@@ -2640,6 +2716,7 @@
         this.nudges = {};               // voter id -> latest nudge at its focusSeq
         this.reasonHighlights = {};     // topicId -> {topicId, seq, source, reasons[]}
         this.reasonHighlightSeq = 0;
+        this.visual = null;             // facilitator visual for current topic (display only)
         this._flashReasonKeys = {};     // topicId|reasonId|flank -> expiry ms
         this.myNudge = null;
         this.comments = [];             // host: received push-to-talk comments
@@ -2845,7 +2922,8 @@
         // sealing alone does not prove a control envelope came from
         // the host. Clients accept info/admit/reject/roster/step/
         // focus only from the host identity learned from room info.
-        var hostControl = ["info", "door", "admit", "reject", "roster", "step", "focus", "reasons"].indexOf(env.kind) >= 0;
+        var hostControl = ["info", "door", "admit", "reject", "roster",
+            "step", "focus", "reasons", "visual"].indexOf(env.kind) >= 0;
         if (this.role === "client" && hostControl && this.hostId && env.from !== this.hostId) return;
         if (this.role === "host" && hostControl && env.from !== this.me) return;
         switch (env.kind) {
@@ -2887,6 +2965,8 @@
                     this.voice = normalizeVoiceDescriptor(msg.voice);
                     if (msg.focus && !breakoutActive(this)) this.applyFocus(msg.focus);
                     if (msg.reasonHighlights) this.applyReasonHighlights(msg.reasonHighlights);
+                    if (msg.visual === null) this.visual = null;
+                    else if (msg.visual) this.applyVisual(msg.visual);
                     if (msg.floor && !breakoutActive(this)) this.applyFloorState(msg.floor);
                 }
                 break;
@@ -3225,6 +3305,11 @@
             case "reasons":
                 this.applyReasonHighlights(msg.reasonHighlights || msg);
                 break;
+            case "visual":
+                // Host authority checked above; markup vetted
+                // again here. kind "clear" empties the panel.
+                this.applyVisual(msg.visual || msg);
+                break;
             case "share": {
                 m = this.member(env.from);
                 if (env.from !== this.hostId && !m.admitted && env.from !== this.me) break;
@@ -3430,6 +3515,7 @@
                     if (msg.agenda) this.agenda = normalizeAgenda(msg.agenda);
                     if (msg.questions) this.questions = msg.questions;
                 } else if (msg.action === "focus" || msg.action === "reasons" ||
+                           msg.action === "visual" ||
                            msg.action === "floor") {
                     // Scoped control: only my subgroup's facilitator
                     // moves my phone; other subgroups are untouched.
@@ -3453,6 +3539,11 @@
                     }
                     if (msg.reasonHighlights) {
                         this.applyReasonHighlights(msg.reasonHighlights);
+                    }
+                    if (msg.action === "visual" &&
+                        msg.visual !== undefined) {
+                        if (msg.visual === null) this.visual = null;
+                        else this.applyVisual(msg.visual);
                     }
                     if (msg.action === "floor" && msg.floor) {
                         this.applyFloorState(msg.floor);
@@ -3634,6 +3725,22 @@
     Session.prototype.currentReasonHighlights = function () {
         var topicId = this.focus && this.focus.topicId;
         return topicId ? (this.reasonHighlights[topicId] || null) : null;
+    };
+    Session.prototype.applyVisual = function (raw) {
+        var visual = validateVisual(raw);
+        if (!visual) return false;
+        if (visual.kind === "clear") {
+            this.visual = null;
+            return true;
+        }
+        // Vanilla law on the receiving phone too: a visual for
+        // a skin that may not surface in this room is dropped,
+        // whoever sealed it.
+        var skin = roomSkin(this);
+        if (visual.skin && skin &&
+            !wanderingAllowed(skin, visual.skin)) return false;
+        this.visual = visual;
+        return true;
     };
     Session.prototype.applyReasonHighlights = function (raw) {
         var msg = validateReasonHighlights(raw);
@@ -7367,7 +7474,8 @@
             var chain = Promise.resolve();
             (s._lookupEnvelopes || []).forEach(function (env) {
                 if (info.door) return;
-                if (["step", "focus", "roster", "reasons"].indexOf(env.kind) < 0) return;
+                if (["step", "focus", "roster", "reasons", "visual"]
+                    .indexOf(env.kind) < 0) return;
                 chain = chain.then(function () {
                     return open(s.key, env).then(function (msg) { s.apply(env, msg); }).catch(function (e) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("10h-sentinel-room.js:9200", e); });
                 });
@@ -10080,6 +10188,69 @@
                     .then(function () { return res; });
             });
         }
+        if (ev.type === "visual" || ev.kind === "visual") {
+            var rawVisual = (ev.visual && typeof ev.visual === "object")
+                ? ev.visual : ev;
+            var visualTopicId = String(rawVisual.topicId ||
+                rawVisual.topic_id || topicId || "");
+            var visual = validateVisual(Object.assign({}, rawVisual, {
+                topicId: visualTopicId,
+                skin: rawVisual.skin || ev.skin || skin
+            }));
+            if (!visual || (visual.kind !== "clear" && topicId &&
+                visual.topicId && topicId !== visual.topicId)) {
+                updateMcpPanel();
+                return ackMcpEvent(seq, "rejected-invalid-visual");
+            }
+            // Vanilla law for ev.skin ran above; the visual's
+            // own skin must clear the same gate.
+            if (visual.skin && skin &&
+                !wanderingAllowed(skin, visual.skin)) {
+                status("Vanilla law: a vanilla room may never " +
+                    "surface a Sex topic; visual did not show.", true);
+                updateMcpPanel();
+                return ackMcpEvent(seq, "rejected-vanilla-law");
+            }
+            // A visual belongs to the topic on the phones now.
+            // Clearing is always safe, whatever moved since.
+            if (visual.kind !== "clear" &&
+                (!s.focus || s.focus.topicId !== visual.topicId)) {
+                status("Facilitator sent a visual for a topic " +
+                    "that is not on the phones; nothing was shown.", true);
+                updateMcpPanel();
+                return ackMcpEvent(seq, "rejected-not-current-topic");
+            }
+            s.visual = visual.kind === "clear" ? null : visual;
+            if (s.role === "host" && s.info) {
+                s.info.visual = s.visual;
+            }
+            renderLive(true);
+            updateMcpPanel();
+            var postVisual = (breakoutActive(s) &&
+                isBreakoutFacilitator(s))
+                ? s.post("breakout", { action: "visual",
+                    groupId: ownBreakoutGroup(s).id, visual: visual })
+                : s.post("visual", { visual: visual });
+            return postVisual.then(function () {
+                status(visual.kind === "clear"
+                    ? "Facilitator visual cleared on every phone."
+                    : "Facilitator visual shown on every phone.");
+                updateMcpPanel();
+                return ackMcpEvent(seq, "applied")
+                    .then(function () {
+                        return { ok: true, visual: s.visual };
+                    });
+            }).catch(function (e) {
+                status((e && e.error) ||
+                    "Could not broadcast the facilitator visual.", true);
+                updateMcpPanel();
+                return ackMcpEvent(seq, "error")
+                    .then(function () {
+                        return { ok: false,
+                            error: "broadcast-failed", visual: visual };
+                    });
+            });
+        }
         if (ev.type === "reasons" || ev.kind === "reasons") {
             var highlights = normalizeReasonHighlights({
                 topicId: topicId, mode: ev.mode || "add",
@@ -12419,6 +12590,34 @@
         try { return window.__sxGetReasonWeights(pid, topicId) || {}; }
         catch (e) { return {}; }
     }
+    function visualPanelHtml(s) {
+        if (!s || !s.visual ||
+            (s.role !== "host" && !s.admitted)) return "";
+        // Re-validate at render: stored state is never trusted
+        // as markup, however it arrived.
+        var visual = validateVisual(s.visual);
+        if (!visual || visual.kind === "clear") return "";
+        // A visual for another topic (focus moved, or this
+        // phone is locally reviewing) never sits under the
+        // wrong widget; with no topic shown it still displays.
+        var shownId = displayedTopicId(s);
+        if (shownId && visual.topicId !== shownId) return "";
+        if (!shownId && s.focus &&
+            visual.topicId !== s.focus.topicId) return "";
+        var svgHtml = /<svg[^>]*\sstyle\s*=/i.test(visual.svg)
+            ? visual.svg
+            : visual.svg.replace(/^<svg/i,
+                '<svg style="max-width:100%;height:auto;' +
+                'display:block"');
+        return '<figure data-room-visual data-visual-kind="' +
+            esc(visual.kind) + '" data-visual-topic="' +
+            esc(visual.topicId) + '" ' +
+            'style="border:1px solid #1e293b;border-radius:8px;' +
+            'padding:10px;margin:8px 0">' + svgHtml +
+            '<figcaption class="safety-hint">' +
+            esc(visual.alt || "Facilitator visual") +
+            '</figcaption></figure>';
+    }
     function reasonPanelHtml(s, topicId) {
         /* Reasons live ONLY in the pole tap overlay (Jason
            2026-12-19, triple-duplication cut): no All Reasons
@@ -12666,12 +12865,25 @@
         // phone with a silently disabled widget.
         var identity = syncOwnIdentity(s);
         var pid = identity.pid;
+        var visualSig = null;
+        if (s.visual && s.visual.svg) {
+            var visualHash = 5381;
+            for (var vi = 0; vi < s.visual.svg.length; vi++) {
+                visualHash = ((visualHash << 5) + visualHash +
+                    s.visual.svg.charCodeAt(vi)) | 0;
+            }
+            visualSig = [s.visual.kind, s.visual.topicId,
+                s.visual.alt, s.visual.svg.length, visualHash];
+        } else if (s.visual) {
+            visualSig = [s.visual.kind, s.visual.topicId];
+        }
         var sig = JSON.stringify({
             privateWords: (s.whispers || []).length,
             role: s.role, cohost: isCohost(s), consoleOnly: isConsoleOnly(s),
             admitted: !!s.admitted, rejected: !!s.rejected,
             step: s.step, focus: s.focus, pending: s.pendingFocus,
             pendingConfig: s.pendingConfig, breakout: s.breakout, voice: s.voice,
+            visual: visualSig,
             agenda: s.agenda, questions: s.questions, pid: pid,
             identity: [identity.name, identity.uuid, identity.recording, identity.reason],
             mcpBinding: ui.mcp && ui.mcp.bindingId ? ui.mcp.bindingId : null,
@@ -12919,6 +13131,7 @@
                 ? "When your group is in, start the first topic — or invite the Steward and let it meander."
                 : "Waiting for the host or Steward to focus the first topic…") + "</p>";
             topicHtml += groupOverlayHtml(s);
+            topicHtml += visualPanelHtml(s);
         } else {
             var stepLabel = !reviewing && s.focus && s.agenda && s.focus.stepIndex >= 0
                 ? "Step " + (s.focus.stepIndex + 1) + " of " + s.agenda.steps.length + " · "
@@ -12940,8 +13153,10 @@
                     topicHtml += ghostPanelHtml(s, q2.id);
                     topicHtml += groupOverlayHtml(s);
                     topicHtml += reasonPanelHtml(s, q2.id);
+                    topicHtml += visualPanelHtml(s);
                 } else {
                     topicHtml += '<p class="safety-hint">This step has no map topic, so there is no widget to rate.</p>';
+                    topicHtml += visualPanelHtml(s);
                 }
             }
             topicHtml += "</div>";
@@ -13354,6 +13569,8 @@
         recordBreadcrumbAsHost: recordBreadcrumbAsHost,
         applyReasonHighlightsAsHost: applyReasonHighlightsAsHost,
         reasonPanelHtml: reasonPanelHtml,
+        validateVisual: validateVisual,
+        visualPanelHtml: visualPanelHtml,
         toggleInfluentialReason: toggleInfluentialReason,
         undiscussedReasonPicks: undiscussedReasonPicks,
         signalUndiscussedReasons: signalUndiscussedReasons,
