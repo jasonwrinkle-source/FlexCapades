@@ -1651,6 +1651,83 @@ function cap_speech_sync_state(array $room): array {
 }
 
 
+/* MCP-native director steer (Jason 2026-12-20): the bound chat
+   AI (flagship/director) pushes steering notes directly onto the
+   live facilitator assignment for its bound room + scope; the
+   worker picks them up on its next poll and they land in its next
+   reply. Append-only, capped 10 notes x 500 chars, deduped by
+   stable client_id; optional verbatim line spoken as written.
+   Room is stamped from the binding, never caller-supplied. */
+function cap_director_steer(string $roomCode, string $scope,
+        array $notes, string $verbatim, string $clientId): array {
+    if (!class_exists('SQLite3')) {
+        return ['ok' => false, 'error' => 'voice store unavailable'];
+    }
+    $candidates = [cap_private_dir() . '/../capades-data/voice_lane.db',
+        dirname(cap_private_dir()) . '/capades-data/voice_lane.db',
+        dirname(dirname(cap_private_dir())) . '/capades-data/voice_lane.db'];
+    $dbFile = null;
+    foreach ($candidates as $c) if (is_file($c)) { $dbFile = $c; break; }
+    if ($dbFile === null) {
+        return ['ok' => false,
+            'error' => 'no live facilitator assignment for this room/scope'];
+    }
+    $db = new SQLite3($dbFile);
+    $db->busyTimeout(5000);
+    $now = time();
+    $stmt = $db->prepare('SELECT assignment_id, director_json
+        FROM voice_assignments WHERE room = :room AND scope = :scope
+        AND status != \'cancelled\' AND expires_at > :now');
+    $stmt->bindValue(':room', $roomCode, SQLITE3_TEXT);
+    $stmt->bindValue(':scope', $scope, SQLITE3_TEXT);
+    $stmt->bindValue(':now', $now, SQLITE3_INTEGER);
+    $res = $stmt->execute();
+    $updated = 0; $deduped = false; $queued = 0;
+    while ($row = $res->fetchArray(SQLITE3_ASSOC)) {
+        $director = json_decode($row['director_json'] ?? '{}', true);
+        if (!is_array($director)) $director = [];
+        $seen = is_array($director['seen_client_ids'] ?? null)
+            ? $director['seen_client_ids'] : [];
+        if ($clientId !== '' && in_array($clientId, $seen, true)) {
+            $deduped = true; $updated++; continue;
+        }
+        $steering = [];
+        foreach ((array)($director['steering'] ?? []) as $n) {
+            $n = is_array($n) ? (string)($n['text'] ?? '') : (string)$n;
+            $n = substr(trim($n), 0, 500);
+            if ($n !== '') $steering[] = $n;
+        }
+        foreach ($notes as $n) {
+            $n = substr(trim((string)$n), 0, 500);
+            if ($n !== '' && !in_array($n, $steering, true)) {
+                $steering[] = $n;
+            }
+        }
+        $steering = array_slice($steering, -10);
+        $queued = count($steering);
+        if ($clientId !== '') $seen[] = $clientId;
+        $director = ['steering' => $steering,
+            'verbatim' => $verbatim !== '' ? substr($verbatim, 0, 600)
+                : ($director['verbatim'] ?? null),
+            'seen_client_ids' => array_slice($seen, -50)];
+        $up = $db->prepare('UPDATE voice_assignments
+            SET director_json = :d, updated_at = :now
+            WHERE assignment_id = :id');
+        $up->bindValue(':d', json_encode($director), SQLITE3_TEXT);
+        $up->bindValue(':now', $now, SQLITE3_INTEGER);
+        $up->bindValue(':id', $row['assignment_id'], SQLITE3_TEXT);
+        $up->execute();
+        $updated += $db->changes();
+    }
+    if ($updated === 0) {
+        return ['ok' => false,
+            'error' => 'no live facilitator assignment for this room/scope'];
+    }
+    return ['ok' => true, 'updated' => $updated, 'deduped' => $deduped,
+        'queued_notes' => $queued, 'room' => $roomCode, 'scope' => $scope];
+}
+
+
 /* Tabletop first slice (Jason kickoff 2026-12-19): private panels,
    choices with free text, dice requests. No character sheets.
    The DM addresses one exact seat (room_status.participants.seats)

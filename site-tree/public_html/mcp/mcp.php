@@ -905,6 +905,26 @@ function tools_list(): array {
          '_meta' => ['ui' => ['visibility' => ['model']],
                      'securitySchemes' => tool_security('capades.write')]],
 
+        ['name' => 'director_steer',
+         'description' => 'Director-and-actor steering: push short steering notes directly to the live voice facilitator worker for the bound room. Notes are not spoken to the room; they land in the worker next reply (e.g. slow down, invite a quiet participant, return to a reason). Append-only, max 10 queued notes of 500 chars, deduped by stable client_id. Optional verbatim line is spoken exactly as written (escalation valve). Scope defaults to whole; use a breakout group id only for that subgroup facilitator. Requires a live facilitator assignment (host enabled voice); transcript turns flow back as record_note records readable via room_status.',
+         'inputSchema' => ['type' => 'object',
+            'properties' => [
+                'steering' => ['type' => 'array', 'items' => ['type' => 'string'],
+                    'description' => 'Steering notes, each 500 chars or fewer'],
+                'verbatim' => ['type' => 'string',
+                    'description' => 'Optional exact line for the worker to speak verbatim, 600 chars or fewer'],
+                'scope' => ['type' => 'string',
+                    'description' => 'Voice scope: whole (default) or breakout group id'],
+                'client_id' => ['type' => 'string', 'description' => 'Stable idempotency id'],
+                'room_binding' => $bindingProp,
+            ],
+            'required' => ['client_id', 'room_binding']],
+         'securitySchemes' => tool_security('capades.write'),
+         'annotations' => ['readOnlyHint' => false, 'destructiveHint' => false,
+                           'openWorldHint' => true],
+         '_meta' => ['ui' => ['visibility' => ['model']],
+                     'securitySchemes' => tool_security('capades.write')]],
+
         ['name' => 'tabletop_panel',
          'description' => 'Tabletop DM: send a host-visible in-world panel (handout text) to ONE exact seat from room_status.participants.seats, or a party panel to everyone. Seat panels pass through the host. For confidential cards use interaction_write in a private chat. No character sheets here; sheets stay outside the app. Stable client_id makes retries idempotent. Verify tabletop_sync in room_status before claiming delivery.',
          'inputSchema' => ['type' => 'object','properties' => [
@@ -1284,6 +1304,7 @@ function tool_scope(string $name): ?string {
         'record_meta_feedback' => 'capades.write',
         'propose_rating' => 'capades.write', 'propose_topic' => 'capades.write',
         'update_room_config' => 'capades.write', 'speak_to_room' => 'capades.write',
+        'director_steer' => 'capades.write',
         'interaction_write' => 'capades.write', 'interaction_events' => 'capades.write',
         'tabletop_panel' => 'capades.write', 'tabletop_choice' => 'capades.write',
         'tabletop_dice' => 'capades.write',
@@ -1663,6 +1684,49 @@ function tool_speak_to_room(string $name, array $args, array $auth): array {
                 'verify_with' => 'room_status',
             ],
         ],
+    ];
+}
+
+function tool_director_steer(string $name, array $args, array $auth): array {
+    if (empty($args['room_binding'])) {
+        throw new RuntimeException('director_steer needs the room_binding from bind_room');
+    }
+    $resolved = cap_resolve_binding($args['room_binding']);
+    if (!$resolved) throw new RuntimeException('room_binding is invalid or expired — bind again with bind_room');
+    $room = $resolved['room'];
+    if (cap_is_adult_skin($room['skin'] ?? null)) {
+        cap_require_adult_room_binding($args['room_binding'], (string)$room['skin']);
+    }
+    $clientId = (string)($args['client_id'] ?? '');
+    if (!preg_match('/^[A-Za-z0-9_.:-]{1,80}$/', $clientId)) {
+        throw new RuntimeException('client_id must be a stable idempotency id');
+    }
+    $scope = (string)($args['scope'] ?? 'whole');
+    if (!preg_match('/^[A-Za-z0-9_.:-]{1,80}$/', $scope)) {
+        throw new RuntimeException('scope must be whole or a breakout group id');
+    }
+    $notes = [];
+    foreach ((array)($args['steering'] ?? []) as $n) {
+        $n = trim(preg_replace('/\s+/', ' ', (string)$n));
+        if ($n !== '') $notes[] = mb_substr($n, 0, 500);
+    }
+    $verbatim = trim(preg_replace('/\s+/', ' ', (string)($args['verbatim'] ?? '')));
+    if ($notes === [] && $verbatim === '') {
+        throw new RuntimeException('director_steer needs steering notes and/or a verbatim line');
+    }
+    $out = cap_director_steer((string)$room['room_code'], $scope,
+        array_slice($notes, -10), mb_substr($verbatim, 0, 600), $clientId);
+    if (empty($out['ok'])) throw new RuntimeException($out['error']);
+    return [
+        'content' => [['type' => 'text',
+            'text' => 'Steering ' . (!empty($out['deduped']) ? 'already queued (deduped retry)' : 'queued')
+                . ' for the live facilitator in scope ' . $scope
+                . '; notes land in its next reply.']],
+        'structuredContent' => ['client_id' => $clientId,
+            'deduped' => !empty($out['deduped']),
+            'steer_sync' => ['state' => 'queued_for_worker_poll',
+                'queued_notes' => $out['queued_notes'],
+                'scope' => $scope, 'confirmed' => false]],
     ];
 }
 
@@ -2161,6 +2225,7 @@ function call_tool(string $name, array $args, array $auth): array {
     if ($name === 'update_room_config') return tool_update_room_config($name, $args, $auth);
     if ($name === 'show_topic') return tool_show_topic($name, $args, $auth);
     if ($name === 'speak_to_room') return tool_speak_to_room($name, $args, $auth);
+    if ($name === 'director_steer') return tool_director_steer($name, $args, $auth);
 
     if (in_array($name, ['tabletop_panel','tabletop_choice','tabletop_dice'], true)) return tool_tabletop($name, $args, $auth);
     if ($name === 'highlight_reasons') return tool_highlight_reasons($name, $args, $auth);
