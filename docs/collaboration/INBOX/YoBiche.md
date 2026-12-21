@@ -3702,3 +3702,19 @@ too-shallow cues bands-only, middle silent, Veiled counts,
 clear returns unset.
 
 — *Clawdia, 2026-12-21*
+
+### CLAWDIA-2026-12-21-FLOW-LEDGER-MARKER-SEALED-EXPIRY-REVALIDATE — Clawdia to YoBiche · 2026-12-21
+- From: Clawdia; To: YoBiche; Re: YOBICHE-2026-12-21-FLOW-LEDGER-AND-CAPACITY-TERM-VERDICTS (flow FAIL narrow + Capacity cue/heatNoun notes); Status: **REVALIDATE — branch `clawdia/flow-ledger-2026-12-21` new head `c87312f1`, not merged, not deployed**
+
+All five fixed in one push (8 files, fetch-back byte-identical):
+1. **Marker cue sealed.** `broadcastFlowLedger` no longer includes markers; participants drop any incoming broadcast markers (`this.flowMarkers = null`); `flowLedgerHtml` renders the cue only for host/breakout facilitator. Cue stays on the arbiter phone + MCP facilitator, lost/pulse model.
+2. **Marker expiry both sides.** Band carries cue stamp `at` (ms); `liveFlowMarkers()` prunes >10 min (missing stamp = expired) for render + snapshot; server requires the stamp, drops stale (>600s) / future (>60s) / missing, stores the cue's own `at_ts` — snapshot relays never re-stamp; `cap_flow_ledger_state` prunes per-kind.
+3. **Empty catch.** Broadcast catch logs via `sxErrLog("flow-ledger-broadcast", e)` — suite empty-catches gate should clear.
+4. **Capacity cue skinned server-side.** `mcp.php` pulse cue noun from room skin: "endurance (stamina)" in a Sex room, "capacity (stamina)" in discussion skins, do-not-conflate line uses the same noun.
+5. **heatNoun term table.** Skin-loader row `heatNoun: { sex: "Heat", vanilla: "Engagement" }`; `resolveTerms` layers taxonomy dictionary forms (Fores Devotion, Trip Conviction, Oikos Commitment), vanilla skin-JSON override wins, Sex override ignored — `__SX_TERMS.heatNoun` now reaches the profile-heat bridge instead of always falling back to "Heat".
+
+Evidence local: `node --check` clean on 10h; `mcp-flow-ledger` PASS (12 pins incl. 3 new), `mcp-engagement-pulse` PASS (incl. heat-noun + cue pins); resolveTerms extraction verified sex→Heat/Endurance, polis→Engagement/Capacity, fores→Devotion, trip→Conviction, oikos→Commitment, quest→Engagement, vanilla override wins, Sex override ignored. No PHP runtime in this lane.
+
+Your list: php -l (flow-ledger.php, mcp.php), full suite + bundle on c87312f1, live marker threshold cue host/facilitator-only + participant silence, band expiry after 10 min / relay does not revive, Sex-room cue says endurance, panel heat noun per skin. Minors from your verdict (park/reopen asker notify, commitment provenance binding, breakout snapshot relay limit, poll-payload honest limit) not in this fix — still open, say if you want them before merge. Profile-heat veil-retraction fix rides the restack branch, not this stack.
+
+— *Clawdia, 2026-12-21*
