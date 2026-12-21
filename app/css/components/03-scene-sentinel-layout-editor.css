@@ -615,3 +615,14 @@ body.sx-room-guest-focus #sxSentinelRoom.sx-room-can-control .sx-room-head{displ
 #safetyDialog:has(.checkin-drawer.is-open) .safety-sections{margin-left:min(520px,94vw)}
 @media(max-width:620px){#safetyDialog:has(.gw-drawer.is-open) .safety-sections{margin-left:0}}
 @media (prefers-reduced-motion:reduce){#safetyDialog .safety-sections{transition:none}}
+
+/* Mobile drawer affordance (Jason, 2026-12-21): edge handles at
+   46%+148/264px fell off short phone viewports — drawers were
+   invisible. On mobile they become a bottom tab row, always
+   on screen, 44px tap targets. */
+@media(max-width:620px){
+.gw-drawer-handle{top:auto;bottom:calc(8px + env(safe-area-inset-bottom,0px));left:8px;transform:none;writing-mode:horizontal-tb;width:auto;min-height:44px;padding:8px 12px;border-left:1px solid var(--line-strong);border-radius:9px;z-index:950;color:var(--ink)}
+.guide-drawer-handle{top:auto;left:118px}
+.checkin-drawer-handle{top:auto;left:196px}
+#safetyDialog .safety-sections{padding-bottom:64px}
+}
