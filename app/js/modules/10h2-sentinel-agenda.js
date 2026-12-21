@@ -1502,12 +1502,14 @@
         return FACILITATOR_MODES[mode].prompt +
             "\nThis mode is live host-chosen state (facilitator_mode=" + mode + "). Stay in it until room_status config shows the host changed it live (Guide/Moderate/Participate button or update_room_config); no fresh prompt is needed, and do not drift into another mode on your own.\n" + presentationLevelText();
     }
-    /* Scribe switch (Jason, 2026-12-19): Off / Discussion /
-       Story, plainly in Stager Room options and the Room
-       controls drawer — nobody should have to click through
-       Scribe to say "just the guide, not the script".
+    /* Scribe form state (Jason, 2026-12-21 control homes):
+       Off / Discussion / Story lives ONLY in Scribe (its
+       profile-strip pulldown + form radios). Not in Stager,
+       not in room controls — room controls are for live
+       in-session adjustments, each control one home.
        Off drops every Scribe instruction from the facilitator
-       prompt; the Setter guide still rides. */
+       prompt; the Setter guide still rides. scribeSwitchHtml
+       is retained for API/test compatibility, unrendered. */
     var SCRIBE_FORMS = {
         off: { label: "Off", hint: "No Scribe script or document — just the guide." },
         discussion: { label: "Discussion", hint: "Scribe writes/conducts the indaba discussion." },
@@ -1566,7 +1568,9 @@
         forwardConfigToMcp();
         return form;
     }
-    /* Setter switch (Jason, 2026-12-19): independent of Scribe,
+    /* Setter switch state (Jason, 2026-12-21 control homes):
+       on/off lives ONLY in Setter (its profile-strip pulldown),
+       not Stager, not Session/room controls. Independent of Scribe,
        both on by default. Off drops the Setter guide/plan from
        the facilitator prompt; Scribe still writes from map and
        ratings. Both off still leaves a meaningful prompt: skin,
@@ -1696,7 +1700,7 @@
             return '<section data-room-agenda-preview><p class="safety-hint"><strong>Agenda — recommended topics</strong><br>' +
                 (setterEnabled()
                     ? "No Setter/Scribe plan yet. Stage profiles in Stager; the plan loads automatically when the room starts — or open Setter to shape it."
-                    : "Setter is off, so no recommended topics are carried. Turn Setter on in Stager to load a plan.") +
+                    : "Setter is off, so no recommended topics are carried. Turn Setter on in Setter to load a plan.") +
                 "</p></section>";
         }
         var currentId = opts.currentTopicId || null;
@@ -1760,8 +1764,8 @@
             '<p class="safety-hint"><strong data-room-facilitator-hint title="' +
             esc("How the chat AI conducts the room. Guide leads (Setter-active), Moderate holds the sit-down (Scribe), Participate joins as a voice. Changes apply live to a connected chat AI. " + FACILITATOR_MODES[mode].hint) +
             '">Facilitator mode</strong></p>' +
-            '<div class="safety-row" role="group" aria-label="Facilitator mode">' + btns + presentationLevelHtml() + "</div>" +
-            setterSwitchHtml() + carrySwitchHtml() + scribeSwitchHtml() +
+            '<div class="safety-row" role="group" aria-label="Facilitator mode">' + btns + "</div>" +
+            carrySwitchHtml() +
             (opts && opts.hideAgendaPreview ? "" : agendaPreviewHtml(
                 (ui.session && ui.session.agenda) || ui.pendingAgenda ||
                 (function () { try { return collectAgenda(); } catch (e) { return null; } })(),

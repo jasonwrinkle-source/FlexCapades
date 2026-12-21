@@ -2445,11 +2445,17 @@
             choice: choice,
             topicId: topicId,
             focusSeq: Number.isFinite(focusSeq) ? focusSeq : 0,
-            veiled: !!msg.veiled
+            veiled: !!msg.veiled,
+            // "I want to talk about this" weight (Jason,
+            // 2026-12-21): host > co-host > audience; Veiled
+            // stays anonymous regardless of role tag.
+            role: ["host", "cohost", "audience"].indexOf(msg.role) >= 0
+                ? msg.role : "audience"
         };
     }
     function nudgeTally(s) {
-        var tally = { stay: 0, next: 0, topics: {}, voters: 0, admitted: 0,
+        var tally = { stay: 0, next: 0, topics: {}, topicRoles: {},
+            topicWeight: {}, voters: 0, admitted: 0,
             namesAllowed: !!(s && s.info && roomShareCeiling(s.info) === "group"),
             names: { stay: [], next: [], topics: {} } };
         if (!s) return tally;
@@ -2472,6 +2478,12 @@
                 if (name) tally.names[n.choice].push(name);
             } else if (n.choice === "topic" && n.topicId) {
                 tally.topics[n.topicId] = (tally.topics[n.topicId] || 0) + 1;
+                var role = ["host", "cohost"].indexOf(n.role) >= 0 ? n.role : "audience";
+                tally.topicRoles[n.topicId] = tally.topicRoles[n.topicId] ||
+                    { host: 0, cohost: 0, audience: 0 };
+                tally.topicRoles[n.topicId][role]++;
+                tally.topicWeight[n.topicId] = (tally.topicWeight[n.topicId] || 0) +
+                    (role === "host" ? 3 : role === "cohost" ? 2 : 1);
                 if (name) {
                     tally.names.topics[n.topicId] = tally.names.topics[n.topicId] || [];
                     tally.names.topics[n.topicId].push(name);
@@ -2484,9 +2496,15 @@
         var t = nudgeTally(s);
         if (!t.voters) return "Silent nudge: no votes yet on the current topic.";
         var parts = ["stay " + t.stay, "next " + t.next];
-        Object.keys(t.topics).sort(function (a, b) { return t.topics[b] - t.topics[a]; })
+        Object.keys(t.topics).sort(function (a, b) {
+                return (t.topicWeight[b] || 0) - (t.topicWeight[a] || 0);
+            })
             .forEach(function (tid) {
-                parts.push("suggest " + tid + " — " + topicLabel(tid) + " ×" + t.topics[tid]);
+                var r = t.topicRoles[tid] || {};
+                parts.push("want to talk about " + tid + " — " + topicLabel(tid) +
+                    " ×" + t.topics[tid] + " (host " + (r.host || 0) +
+                    ", co-host " + (r.cohost || 0) +
+                    ", audience " + (r.audience || 0) + ")");
             });
         var line = "Silent nudge on current topic: " + parts.join(", ") +
             " (" + t.voters + " of " + t.admitted + " admitted voted).";
@@ -4395,7 +4413,11 @@
                     advance(msg.dir === -1 ? -1 : 1);
                 } else if (msg.action === "focus_topic") {
                     var qid = String(msg.topicId || "");
-                    if (this.questions.some(function (q) { return q.id === qid; })) {
+                    // Co-host selection is host-strong (Jason,
+                    // 2026-12-21): same focusTopic path as host,
+                    // including adding an outside-agenda topic to
+                    // the agenda. Audience selection never does.
+                    if (qid) {
                         focusTopic(qid, { source: "cohost",
                             stepIndex: agendaStepForTopic(this.agenda, qid) });
                     }
@@ -7455,14 +7477,11 @@
             else if (t.matches("[data-room-allow-focus]")) allowPendingFocus();
             else if (t.matches("[data-room-reject-focus]")) rejectPendingFocus();
             else if (t.matches("[data-room-timer]")) toggleAgendaTimer();
-            else if (t.matches("[data-room-find-result]")) {
-                chooseRoomTopic(t.getAttribute("data-room-find-result"));
-            }
             else if (t.matches("[data-room-suggest-facilitator]")) {
                 var shownTid = displayedTopicId(ui.session);
                 if (shownTid) {
                     sendNudge("topic", shownTid);
-                    status("Suggested " + topicLabel(shownTid) + " to the facilitator.");
+                    status("Signalled: you want to talk about " + topicLabel(shownTid) + ".");
                 }
             }
             else if (t.matches("[data-room-nudge-stay]")) sendNudge("stay");
@@ -7853,22 +7872,6 @@
             if (ev.key !== " " && ev.key !== "Enter") return;
             if (ui._talkHold) { ev.preventDefault(); endTalkHold(); }
         });
-        card.addEventListener("input", function (ev) {
-            var t = ev.target;
-            if (!t || !t.matches || !t.matches("[data-room-find-topic]")) return;
-            var box = card.querySelector("[data-room-find-results]");
-            if (!box) return;
-            var q = String(t.value || "").trim().toLowerCase();
-            if (!q) { box.innerHTML = ""; return; }
-            var hits = topicCatalog().filter(function (topic) {
-                return String(topic.label || topic.id).toLowerCase().indexOf(q) >= 0;
-            }).slice(0, 12);
-            box.innerHTML = hits.length ? hits.map(function (topic) {
-                return '<button type="button" class="action-btn" data-room-find-result="' +
-                    esc(topic.id) + '" style="display:block;width:100%;text-align:left;margin-top:4px">' +
-                    esc(topic.label || topic.id) + "</button>";
-            }).join("") : '<p class="safety-hint">No topic matches.</p>';
-        });
         card.addEventListener("change", function (ev) {
             var t = ev.target;
             if (!ui.session || !t || !t.matches) return;
@@ -7883,10 +7886,6 @@
             if (t.matches("[data-room-pulse]")) {
                 setPulse(t.getAttribute("data-room-pulse"),
                     Number(t.value));
-                return;
-            }
-            if (t.matches("[data-room-choose-topic]")) {
-                if (t.value) chooseRoomTopic(t.value);
                 return;
             }
             if (t.matches("[data-room-voice-remember]")) {
@@ -11042,14 +11041,14 @@
         var line = holder
             ? (mine ? "You are identified as speaking." : esc(holder.name) + " is identified as speaking.")
             : "No speaker is identified right now.";
+        /* Short label (Jason, 2026-12-21): what holding does
+           lives in the tooltip/aria-label, not on the button. */
         var label = holding
-            ? (ui._talkHold.dictating ? "Listening\u2026 release to send" : "You are speaking \u2014 release to clear")
-            : mine ? "Hold to talk \u2014 you are identified; release clears"
-            : holder ? "Hold to talk \u2014 identifies me as speaking (transfers from " + esc(holder.name) + ")"
-            : "Hold to talk \u2014 identifies me as speaking";
+            ? (ui._talkHold.dictating ? "Listening\u2026 release to send" : "Release to clear")
+            : "Hold to talk";
         var tip = "One control: press and hold to identify yourself as speaking (transfers from whoever was identified \u2014 steal, no waiting) and dictate a comment to the facilitator; release sends the comment and clears the identification. Identification only, not a gag: anyone may speak or comment at any time.";
         var btn = '<button type="button" class="action-btn primary" data-room-talk aria-pressed="' +
-            (mine || holding ? "true" : "false") + '" data-ui-tooltip="' + tip + '" style="touch-action:none;user-select:none;-webkit-user-select:none">' +
+            (mine || holding ? "true" : "false") + '" aria-label="Hold to talk — ' + tip + '" data-ui-tooltip="' + tip + '" style="touch-action:none;user-select:none;-webkit-user-select:none">' +
             label + "</button>";
         return '<div data-room-floor-panel style="margin:8px 0">' +
             '<div class="safety-row">' + btn + "</div></div>";
@@ -11066,7 +11065,9 @@
             return Promise.resolve({ ok: false, error: "not-admitted" });
         }
         var nudge = normalizeNudge({ choice: choice, topicId: topicId,
-            focusSeq: s.focusSeq || 0, veiled: !!s.veil });
+            focusSeq: s.focusSeq || 0, veiled: !!s.veil,
+            role: s.role === "host" ? "host"
+                : isCohost(s) ? "cohost" : "audience" });
         if (!nudge) {
             status("That nudge could not be read; nothing was sent.", true);
             return Promise.resolve({ ok: false, error: "invalid-nudge" });
@@ -14092,10 +14093,9 @@
         }
         if (breakoutActive(s) && isBreakoutFacilitator(s) && s.role !== "host") {
             /* Subgroup copy is that facilitator's main button:
-               main surface, full-width; presentation stays in
-               Room controls (Jason, 2026-12-19). */
-            if (controls) html += " " + presentationLevelHtml();
-            else html += ' <button type="button" class="action-btn primary" data-room-breakout-copy style="margin-top:8px" data-ui-tooltip="Your subgroup prompt; moves only your subgroup.">Copy subgroup prompt for AI</button>' +
+               main surface, full-width. Audience presentation
+               lives in Scribe only (Jason, 2026-12-21). */
+            if (!controls) html += ' <button type="button" class="action-btn primary" data-room-breakout-copy style="margin-top:8px" data-ui-tooltip="Your subgroup prompt; moves only your subgroup.">Copy subgroup prompt for AI</button>' +
                 '<textarea data-room-breakout-fallback hidden readonly rows="6" style="width:100%" aria-label="Subgroup chat AI prompt for manual copy"></textarea>';
         }
         if (controls && s.role === "host" && breakoutActive(s)) {
@@ -14298,8 +14298,15 @@
         }
         if (!t.voters) return html + '<p class="safety-hint">No nudges yet on this topic.</p>';
         var parts = ["stay " + t.stay, "next " + t.next];
-        Object.keys(t.topics).sort(function (a, b) { return t.topics[b] - t.topics[a]; })
-            .forEach(function (tid) { parts.push(esc(topicLabel(tid)) + " ×" + t.topics[tid]); });
+        Object.keys(t.topics).sort(function (a, b) {
+                return (t.topicWeight[b] || 0) - (t.topicWeight[a] || 0);
+            })
+            .forEach(function (tid) {
+                var r = t.topicRoles[tid] || {};
+                parts.push("talk about " + esc(topicLabel(tid)) + " ×" + t.topics[tid] +
+                    " (host " + (r.host || 0) + " · co-host " + (r.cohost || 0) +
+                    " · audience " + (r.audience || 0) + ")");
+            });
         html += '<p class="safety-hint" data-room-nudge-counts><strong>Nudge:</strong> ' +
             parts.join(" · ") + " (" + t.voters + " of " + t.admitted + " voted)" +
             (t.namesAllowed ? "" : " — names withheld") + "</p>";
@@ -14853,34 +14860,23 @@
         }).join("") + '</div>';
     }
 
-    /* Find + Choose a topic (Jason 2026-12-19): complementary,
-       below the widget, both present in portrait (Find squeezed,
-       entry scrolls internally, results pop below). Choosing a
-       result shows that topic's widget on this device; host /
-       co-host moves the room, anyone else gets a floating
-       Suggest-to-facilitator button. */
+    /* Find + Choose a topic: the TOP header set is the one
+       set (Jason, 2026-12-21, superseding the below-widget
+       duplicate of 2026-12-19). Top selection acts in the room
+       by role via chooseRoomTopic. All that remains here is the
+       floating Suggest button for a participant reviewing a
+       topic the room is not on. */
     function topicFinderHtml(s) {
         if (s.role !== "host" && !s.admitted) return "";
-        var catalog = topicCatalog().slice().sort(function (a, b) {
-            return String(a.label || a.id).localeCompare(String(b.label || b.id));
-        });
-        if (!catalog.length) return "";
-        var reviewing = s.focus && displayedTopicId(s) &&
-            displayedTopicId(s) !== s.focus.topicId;
-        return '<div data-room-topic-finder style="margin:10px 0">' +
-            '<div style="display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:6px">' +
-            '<input type="search" data-room-find-topic placeholder="Find a topic" aria-label="Find a topic" autocomplete="off" style="min-width:0;min-height:44px">' +
-            '<select data-room-choose-topic aria-label="Choose a topic" style="min-width:0;min-height:44px">' +
-            '<option value="">Choose a topic\u2026</option>' +
-            catalog.map(function (t) {
-                return '<option value="' + esc(t.id) + '">' + esc(t.label || t.id) + "</option>";
-            }).join("") + "</select></div>" +
-            '<div data-room-find-results></div>' +
-            (reviewing && s.role !== "host"
-                ? '<button type="button" class="action-btn primary" data-room-suggest-facilitator ' +
-                  'style="position:fixed;right:14px;bottom:14px;z-index:998;box-shadow:0 8px 22px #0000008c">' +
-                  "Suggest topic to facilitator</button>" : "") +
-            "</div>";
+        var shown = displayedTopicId(s);
+        if (!shown || isConsoleOnly(s)) return "";
+        var mine = s.myNudge && s.myNudge.focusSeq === (s.focusSeq || 0) &&
+            s.myNudge.choice === "topic" && s.myNudge.topicId === shown;
+        return '<div data-room-talk-about style="margin:8px 0">' +
+            '<button type="button" class="action-btn primary" data-room-suggest-facilitator aria-pressed="' +
+            !!mine + '" data-ui-tooltip="Signal to the facilitator and host that you want to talk about this topic. ' +
+            'Host and co-host signals weigh more; audience signals count together per topic. Veiled stays anonymous.">' +
+            "I want to talk about this</button></div>";
     }
     function chooseRoomTopic(topicId) {
         var s = ui.session;
@@ -15634,7 +15630,6 @@
                     }).join("") + '</select></label>' +
                     '<button type="button" class="action-btn" data-room-focus-topic>Show on every phone</button></div>';
             }
-            hostDetailsHtml += facilitatorModeHtml({ hideAgendaPreview: true });
         }
         {
             leaveHtml = '<div class="safety-row"><button type="button" class="action-btn" data-room-leave data-ui-tooltip="Leave only; the room persists for return.">Leave room</button></div>';

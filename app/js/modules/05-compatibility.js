@@ -229,6 +229,28 @@
             const scope = e.byId("scribeEncounterScope");
             if (scope) scope.hidden = "discussion" !== form || Boolean(scribeEncounterHandoff);
         }
+        // Audience presentation lives in Scribe only (Jason,
+        // 2026-12-21 control homes); same stored state the room
+        // prompt reads (sxPresentationLevel).
+        const audiencePresentationSelect = e.byId("audiencePresentationSelect");
+        if (audiencePresentationSelect) {
+            const syncAudiencePresentation = () => {
+                let v = "infer";
+                try {
+                    const api = window.SX && window.SX.sxSentinelRoom;
+                    if (api && api.currentPresentationLevel) v = api.currentPresentationLevel();
+                    else v = SexcapadesRuntime.Storage.local.get("sxPresentationLevel") || "infer";
+                } catch (_) { /* storage unavailable: keep Infer */ }
+                if ([...audiencePresentationSelect.options].some(o => o.value === v)) audiencePresentationSelect.value = v;
+            };
+            syncAudiencePresentation();
+            audiencePresentationSelect.addEventListener("focus", syncAudiencePresentation);
+            audiencePresentationSelect.addEventListener("change", () => {
+                const api = window.SX && window.SX.sxSentinelRoom;
+                if (api && api.setPresentationLevel) api.setPresentationLevel(audiencePresentationSelect.value);
+                else { try { SexcapadesRuntime.Storage.local.set("sxPresentationLevel", audiencePresentationSelect.value); } catch (_) { /* storage unavailable: choice applies this session only via select */ } }
+            });
+        }
         document.querySelectorAll('input[name="scribeForm"], input[name="scribeDelivery"]').forEach(r => {
             r.addEventListener("change", () => {
                 if (!r.checked) return;

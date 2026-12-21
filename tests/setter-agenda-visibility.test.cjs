@@ -58,7 +58,8 @@ assert.doesNotMatch(src, /breakoutHtml\(s, "controls"\) \+\s*agendaHtml/,
 // Pre-launch: facilitator/room-options html carries the preview;
 // Sentinel drawer suppresses the duplicate.
 assert.match(src, /hideAgendaPreview \? "" : agendaPreviewHtml\(/);
-assert.match(src, /facilitatorModeHtml\(\{ hideAgendaPreview: true \}\)/);
+assert.doesNotMatch(src, /hostDetailsHtml \+= facilitatorModeHtml/,
+  "control homes 2026-12-21: setup bundle out of room controls");
 // Focus handler: host focuses, co-host sends intent.
 assert.match(src, /data-room-agenda-focus[\s\S]{0,300}sendCohostIntent\("focus_topic"/);
 

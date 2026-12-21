@@ -202,6 +202,18 @@ const room = require("../app/js/modules/10h-sentinel-room.js");
   assert.deepStrictEqual(tally.names.topics, {}, "Veiled suggestion stays unnamed");
   assert.ok(!room.nudgeSummaryText(host).includes("Bo"));
 
+  // "I want to talk about this" role weight (2026-12-21):
+  // host 3, co-host 2, audience 1; counts aggregate per topic.
+  host.nudges[host.me] = room.normalizeNudge(
+    { choice: "topic", topicId: "xqu0002", focusSeq: 3, role: "host" });
+  host.apply({ kind: "nudge", from: "guest-ada" },
+    { choice: "topic", topicId: "xqu0002", focusSeq: 3, role: "audience" });
+  tally = room.nudgeTally(host);
+  assert.strictEqual(tally.topics.xqu0002, 2, "audience signal aggregates, not vanishes");
+  assert.deepStrictEqual(tally.topicRoles.xqu0002, { host: 1, cohost: 0, audience: 1 });
+  assert.strictEqual(tally.topicWeight.xqu0002, 4, "host outweighs audience");
+  assert.match(room.nudgeSummaryText(host), /want to talk about xqu0002/);
+
   // Speech: the focus marker and machine blocks are silent, never spoken.
   const spoken = room.stripForSpeech(
     "**Welcome.** Let us begin.\n<<<ROOM_FOCUS>>>\ntopic=xqu0045 | step=1 | action=focus\n<<<ROOM_FOCUS_END>>>\nWhat draws you here?");
@@ -1307,13 +1319,20 @@ const room = require("../app/js/modules/10h-sentinel-room.js");
   assert.match(roomSrc, /data-room-facilitator-mode/,
     "host button wired in room UI");
 
-  // Scribe switch (Jason, 2026-12-19): Off/Discussion/Story in
-  // Room options; Off = guide only, no script.
-  for (const label of ["Off", "Discussion", "Story"]) {
-    assert.match(modeHtml, new RegExp(">" + label + "</button>"),
-      "Scribe switch shows " + label);
-  }
-  assert.match(modeHtml, /data-room-scribe-form="off"/);
+  // Control homes (Jason, 2026-12-21): Stager setup bundle is
+  // facilitator mode + carry + agenda only. Scribe form lives
+  // in Scribe, Setter on/off in Setter, audience presentation
+  // in Scribe — none in Stager or room controls.
+  assert.doesNotMatch(modeHtml, /data-room-scribe-form/,
+    "Scribe form not in Stager bundle");
+  assert.doesNotMatch(modeHtml, /data-room-setter/,
+    "Setter on/off not in Stager bundle");
+  assert.doesNotMatch(modeHtml, /data-room-presentation-level/,
+    "audience presentation not in Stager bundle");
+  assert.doesNotMatch(roomSrc, /hostDetailsHtml \+= facilitatorModeHtml/,
+    "setup controls not in room controls drawer");
+  assert.match(room.scribeSwitchHtml(), /data-room-scribe-form="off"/,
+    "Scribe switch state/API retained");
   assert.strictEqual(room.setScribeForm("off"), "off");
   assert.strictEqual(room.currentScribeForm(), "off");
   assert.match(roomSrc, /SCRIBE — OFF: no Scribe script/,

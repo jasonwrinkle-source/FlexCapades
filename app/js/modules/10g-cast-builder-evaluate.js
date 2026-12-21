@@ -1615,7 +1615,9 @@
             }
             var sig = profiles.map(function (x) {
                 return x.id + ":" + x.name + ":" + (x.active ? 1 : 0) + (x.selected ? "s" : "") + ":" + x.about;
-            }).join("|") + "#" + curOp + "#" + curPurpose;
+            }).join("|") + "#" + curOp + "#" + curPurpose +
+                "#" + ((window.SX && window.SX.__sxSetterChoice) || "on") +
+                "#" + ((document.querySelector('input[name="scribeForm"]:checked') || {}).value || "");
             if (strip.getAttribute("data-chip-sig") === sig) return;
             strip.setAttribute("data-chip-sig", sig);
             strip.innerHTML = (opPulldown
@@ -1636,7 +1638,7 @@
                           (o[0] === curPurpose ? " selected" : "") + ">" + o[1] + "</option>";
                   }).join("") + "</select>"
                 : "") +
-            (anchorId === "negotiationProfiles" && !purposeOptions
+            (anchorId === "negotiationProfiles"
                 ? '<select class="sx-operation-pulldown sx-purpose-pulldown" data-setter-onoff aria-label="Setter on or off" title="Setter — On carries the guide and plan. Off drops them; Scribe is independent.">' +
                   [["on","Setter on"],["off","Off"]].map(function (o) {
                       var cur = (window.SX.__sxSetterChoice === "off") ? "off" : "on";

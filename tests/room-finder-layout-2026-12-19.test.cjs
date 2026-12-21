@@ -3,8 +3,8 @@ const read=p=>fs.readFileSync(p,'utf8');
 test('room finder below widget, talk under widget, banner demoted',()=>{
  const s=read('app/js/modules/10h-sentinel-room.js');
  assert.match(s,/html = topicHtml \+ floorHtml\(s\) \+ topicFinderHtml\(s\) \+ identityHtml/);
- assert.match(s,/data-room-find-topic/);assert.match(s,/data-room-choose-topic/);
- assert.match(s,/Suggest topic to facilitator/);assert.match(s,/data-room-find-result/);
+ assert.doesNotMatch(s,/data-room-find-topic/);assert.doesNotMatch(s,/data-room-choose-topic/);
+ assert.match(s,/I want to talk about this/);
  assert.doesNotMatch(s,/>Your widget</);assert.doesNotMatch(s,/Who is speaking<\/strong>/);
  assert.doesNotMatch(s,/profile <code>/);assert.match(s,/Rating as <strong>/);
  assert.match(s,/data-room-join-qr-top/);assert.match(s,/copyPromptForAi/);

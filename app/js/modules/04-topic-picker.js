@@ -603,6 +603,16 @@ zlRenderRows(), t.length ? sxHighlightPickerItem(Math.max(0, t.findIndex(e => e.
             sxRefreshPickerButton();
             if (!ql.value) return;
             const id = ql.value;
+            /* Top Find/Choose is the one set (Jason, 2026-12-21):
+               in Session with a live room, choosing acts in the
+               room by role (host moves it, co-host suggests via
+               intent, participant reviews + Suggest button) —
+               painting the hidden hypermap did nothing visible. */
+            const safety = document.getElementById("safetyDialog");
+            const room = window.SX && window.SX.sxSentinelRoom;
+            if (safety && safety.open && !safety.hidden && room &&
+                room.roomSessionState && room.roomSessionState() &&
+                room.chooseRoomTopic) { room.chooseRoomTopic(id); return; }
             const rec = (typeof sxNodeById === "function" ? sxNodeById(id) : null) || null;
             const branch = rec && rec.branch || "";
             if (branch && !rn.has(branch)) rn.add(branch);
