@@ -1484,6 +1484,12 @@ function tool_room_status(string $name, array $args, array $auth): array {
         'agenda_clock' => $pace['clock'],
         'picked_up_pace_events' => $pace['pace_events'],
         'tabletop_responses' => $tabletopResponses];
+    $speechText = '';
+    foreach (($status['speech_sync']['recent_spoken'] ?? []) as $sp) {
+        $speechText .= ' Facilitator spoke to room (seq '
+            . (int)$sp['seq'] . ', ' . $sp['state'] . '): "'
+            . $sp['text'] . '".';
+    }
     $commentText = '';
     foreach ($picked as $c) {
         $commentText .= ' Push-to-talk comment from ' . $c['name']
@@ -1774,7 +1780,7 @@ function tool_room_status(string $name, array $args, array $auth): array {
                     . ', visual_sync=' . ($status['visual_sync']['state'] ?? 'none')
                     . ', focus events to seq ' . $room['seq']
                     . ', host acked to ' . $room['acked_seq'] . '.'
-                    . $participantText . $tabletopText . $floorText . $ghostText . $proposedText . $configText . $paceText . $convText . $commentText . $privateAskText . $lostText . $pulseText . $flowText . $bdText]],
+                    . $participantText . $tabletopText . $floorText . $ghostText . $proposedText . $configText . $paceText . $convText . $speechText . $commentText . $privateAskText . $lostText . $pulseText . $flowText . $bdText]],
             'structuredContent' => $status];
 }
 

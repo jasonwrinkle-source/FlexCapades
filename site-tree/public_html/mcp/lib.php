@@ -1733,6 +1733,7 @@ function cap_record_speech_event(string $bindingToken, array $payload): ?array {
 
 function cap_speech_sync_state(array $room): array {
     $posted = 0; $queued = 0; $rejected = 0; $latest = null;
+    $recent = [];
     foreach (($room['events'] ?? []) as $event) {
         if (($event['type'] ?? '') !== 'speech') continue;
         $posted++; $latest = $event;
@@ -1741,7 +1742,19 @@ function cap_speech_sync_state(array $room): array {
         elseif ($decision === 'reject' || $decision === 'superseded'
             || (is_string($decision) && str_starts_with($decision, 'rejected-')))
             $rejected++;
+        /* Jason, 2026-12-21: speak_to_room was heard in the room
+           but invisible in the facilitator text chat. Carry the
+           recent spoken lines in speech_sync so every room_status
+           sync shows the exchange, not just counts. */
+        $recent[] = ['seq' => (int)($event['seq'] ?? 0),
+            'text' => (string)($event['speech']['text'] ?? ''),
+            'state' => $decision === 'approve'
+                ? 'queued_on_host_device'
+                : ($decision === null
+                    ? 'posted_pending_host_ack' : 'rejected'),
+            'at' => $event['at'] ?? null];
     }
+    $recent = array_slice($recent, -10);
     $state = 'none';
     if ($latest !== null) {
         $decision = $room['decisions'][(string)($latest['seq'] ?? '')] ?? null;
@@ -1752,6 +1765,7 @@ function cap_speech_sync_state(array $room): array {
     return ['state' => $state, 'posted_count' => $posted,
         'queued_count' => $queued, 'rejected_count' => $rejected,
         'latest_seq' => $latest['seq'] ?? null,
+        'recent_spoken' => $recent,
         'heard_proof' => false];
 }
 
@@ -2582,15 +2596,29 @@ function cap_host_config(array &$store, array $room, string $roomId, array $body
     }
     foreach (['guide_text', 'brief'] as $k) unset($hostConfig[$k]);
     $clientSeq = (int)($body['client_config_seq'] ?? 0);
-    if ($clientSeq > 0
-        && $clientSeq <= (int)($room['config_client_seq'] ?? 0)) {
-        return cap_room_public($room) + ['deduped' => true];
+    $storedSeq = (int)($room['config_client_seq'] ?? 0);
+    if ($clientSeq > 0 && $clientSeq <= $storedSeq) {
+        /* Jason, 2026-12-21: after a host refresh the client seq
+           restarted at 1, so every re-forward (agenda included)
+           was silently deduped and facilitator-side agenda stayed
+           0. A stale seq carrying a DIFFERENT config is a reused
+           seq, not a retry: apply it and advance past stored. */
+        $current = is_array($room['config'] ?? null)
+            ? $room['config'] : [];
+        unset($current['guide_text'], $current['brief']);
+        if ($hostConfig == $current) {
+            return cap_room_public($room) + ['deduped' => true,
+                'config_client_seq' => $storedSeq];
+        }
+        $clientSeq = $storedSeq + 1;
     }
     cap_apply_config_to_room($store['rooms'][$roomId], $hostConfig);
     if ($clientSeq > 0) {
         $store['rooms'][$roomId]['config_client_seq'] = $clientSeq;
     }
-    return cap_room_public($store['rooms'][$roomId]);
+    return cap_room_public($store['rooms'][$roomId])
+        + ['config_client_seq' =>
+            (int)($store['rooms'][$roomId]['config_client_seq'] ?? 0)];
 }
 
 function cap_host_ack(array &$store, array $room, string $roomId, array $body): array {
