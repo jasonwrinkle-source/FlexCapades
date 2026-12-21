@@ -293,7 +293,9 @@ test("ChatGPT timeout fix: single UI registration, never-blank shell, local-firs
     assert.ok(mcp.includes("meta.error||out.error"), "shell displays structured errors");
     // show_topic errors carry structuredContent/_meta error so the
     // iframe can say why (age-gated Sex, unknown topic, bad binding).
-    assert.ok(mcp.includes("'error' => $e->getMessage()"), "structured show_topic error");
+    assert.ok(mcp.includes("'error' => $error"), "structured show_topic error");
+    assert.ok(mcp.includes("$error = cap_directory_error_message($e->getMessage())"),
+        "directory edition scrubs the structured error");
     assert.ok(mcp.includes("age-gated or unknown topic"), "Sex age-gate error reaches widget");
     // Local-first widget/skin reads: no cold-cache self-fetch latency.
     assert.ok(mcp.includes("function read_local_or_cached"), "local-first helper");

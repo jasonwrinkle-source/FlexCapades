@@ -27,6 +27,41 @@ require_once __DIR__ . '/carryover.php';
 const CAP_ISSUER = 'https://capades.io/mcp';
 const CAP_RESOURCE = 'https://capades.io/mcp';
 const CAP_RESOURCE_ALIASES = ['https://capades.io/mcp', 'https://mcp.capades.io/mcp'];
+/* Directory edition (2026-12-21): the general-audience connector
+   surface proposed for public directories, routed under
+   /directory/... (canonical resource on the mcp host). Edition is
+   set only by routing (cap_route in mcp.php); anything unset or
+   unrecognized is the full edition, so existing clients are
+   unaffected. Directory tokens, bindings and resources are bound
+   to this edition and never cross to the full surface. */
+const CAP_DIRECTORY_RESOURCE = 'https://mcp.capades.io/directory/mcp';
+const CAP_DIRECTORY_RESOURCE_ALIASES = [
+    'https://mcp.capades.io/directory/mcp',
+    'https://capades.io/directory/mcp',
+];
+function cap_edition(): string {
+    return (($GLOBALS['CAP_EDITION'] ?? 'full') === 'directory')
+        ? 'directory' : 'full';
+}
+function cap_is_directory(): bool { return cap_edition() === 'directory'; }
+function cap_resource_aliases(): array {
+    return cap_is_directory()
+        ? CAP_DIRECTORY_RESOURCE_ALIASES : CAP_RESOURCE_ALIASES;
+}
+/* Directory error scrub: a handler message that names anything
+   outside the general-audience surface collapses to one plain
+   refusal. Unknown-tool wording passes through unchanged so a
+   non-allowlisted tool is indistinguishable from a nonexistent
+   one. */
+function cap_directory_error_message(string $message): string {
+    if (!cap_is_directory()) return $message;
+    if (strpos($message, 'unknown tool:') === 0) return $message;
+    if (preg_match('/sex|kink|explicitness|e-sign|give\/receive|age-gat|adult/i',
+            $message)) {
+        return 'that request is not available on this edition';
+    }
+    return $message;
+}
 const CAP_SCOPES = ['capades.read', 'capades.write'];
 /* Some MCP clients (notably Grok) add conventional identity scopes
    even though Capades issues no ID token or identity claims. Accept
@@ -39,6 +74,11 @@ const CAP_COMPAT_SCOPES = ['openid', 'profile', 'email', 'offline_access',
 function cap_request_issuer(): string {
     $host = strtolower((string)($_SERVER['HTTP_HOST'] ?? ''));
     $host = preg_replace('/:\d+$/', '', $host);
+    if (cap_is_directory()) {
+        return $host === 'mcp.capades.io'
+            ? CAP_DIRECTORY_RESOURCE
+            : 'https://capades.io/directory/mcp';
+    }
     return $host === 'mcp.capades.io'
         ? 'https://mcp.capades.io/mcp' : CAP_ISSUER;
 }
@@ -195,7 +235,8 @@ function cap_protected_resource_metadata(): array {
         'scopes_supported' => CAP_SCOPES,
         'bearer_methods_supported' => ['header'],
         'resource_name' => 'Capades topic widgets',
-        'resource_documentation' => 'https://capades.io/mcp/',
+        'resource_documentation' => cap_is_directory()
+            ? 'https://capades.io/' : 'https://capades.io/mcp/',
     ];
 }
 
@@ -212,7 +253,8 @@ function cap_authorization_server_metadata(): array {
         'scopes_supported' => CAP_SCOPES,
         'client_id_metadata_document_supported' => true,
         'authorization_response_iss_parameter_supported' => true,
-        'service_documentation' => 'https://capades.io/mcp/',
+        'service_documentation' => cap_is_directory()
+            ? 'https://capades.io/' : 'https://capades.io/mcp/',
     ];
 }
 
@@ -225,10 +267,14 @@ function cap_www_authenticate(string $scope, string $error = ''): string {
         return '"' . str_replace(['\\', '"'], ['\\\\', '\\"'],
             preg_replace('/[^\x20-\x7E]/', '', $v)) . '"';
     };
-    $origin = cap_request_issuer() === 'https://mcp.capades.io/mcp'
+    $issuer = cap_request_issuer();
+    $origin = strpos($issuer, 'https://mcp.capades.io') === 0
         ? 'https://mcp.capades.io' : 'https://capades.io';
+    $metadataPath = cap_is_directory()
+        ? '/directory/.well-known/oauth-protected-resource/mcp'
+        : '/.well-known/oauth-protected-resource/mcp';
     $challenge = 'Bearer resource_metadata='
-        . $quote($origin . '/.well-known/oauth-protected-resource/mcp')
+        . $quote($origin . $metadataPath)
         . ', scope=' . $quote($scope);
     if ($error !== '') $challenge .= ', error=' . $quote($error);
     return $challenge;
@@ -376,7 +422,9 @@ function cap_parse_scopes($raw): ?array {
 
 function cap_valid_resource($raw): bool {
     if ($raw === null || $raw === '') return true; // default audience
-    return in_array(rtrim((string)$raw, '/'), CAP_RESOURCE_ALIASES, true);
+    // Edition-bound: the directory resource is valid only on
+    // directory routes, the full resources only on full routes.
+    return in_array(rtrim((string)$raw, '/'), cap_resource_aliases(), true);
 }
 
 function cap_authorize_redirect(string $redirectUri, array $params, ?string $issuer = null): void {
@@ -398,7 +446,8 @@ function cap_anon_cookie_subject(): ?string {
 function cap_set_anon_cookie(string $subject): void {
     $mac = cap_b64url(hash_hmac('sha256', $subject, cap_server_secret(), true));
     setcookie('capades_anon', $subject . '.' . $mac, [
-        'expires' => time() + 31536000, 'path' => '/mcp',
+        'expires' => time() + 31536000,
+        'path' => cap_is_directory() ? '/directory/mcp' : '/mcp',
         'secure' => true, 'httponly' => true, 'samesite' => 'Lax',
     ]);
 }
@@ -444,12 +493,14 @@ function cap_handle_authorize(): void {
     $scopes = cap_parse_scopes($params['scope'] ?? null);
     if ($scopes === null) $fail('invalid_scope', 'supported scopes: ' . implode(' ', CAP_SCOPES));
     if (!cap_valid_resource($params['resource'] ?? null)) {
-        $fail('invalid_target', 'resource must be ' . CAP_RESOURCE);
+        $fail('invalid_target', 'resource must be '
+            . (cap_is_directory() ? cap_request_resource() : CAP_RESOURCE));
     }
     $signed = [
         'client_id' => $clientId, 'redirect_uri' => $redirectUri,
         'code_challenge' => $challenge, 'scope' => implode(' ', $scopes),
         'state' => $state, 'resource' => isset($params['resource']) && (string)$params['resource'] !== '' ? rtrim((string)$params['resource'], '/') : cap_request_resource(),
+        'edition' => cap_edition(),
     ];
 
     if ($_SERVER['REQUEST_METHOD'] === 'POST') {
@@ -473,7 +524,8 @@ function cap_handle_authorize(): void {
                 'redirect_uri' => $signed['redirect_uri'],
                 'code_challenge' => $signed['code_challenge'],
                 'subject' => $subject, 'scopes' => $scopes,
-                'resource' => $signed['resource'], 'iss' => cap_request_issuer(), 'exp' => time() + CAP_CODE_TTL,
+                'resource' => $signed['resource'], 'iss' => cap_request_issuer(),
+                'edition' => cap_edition(), 'exp' => time() + CAP_CODE_TTL,
             ];
             return null;
         });
@@ -520,9 +572,12 @@ function cap_handle_authorize(): void {
         . 'so the ratings you set on widgets stay yours and nobody else\'s.</p>'
         . '<p>' . $clientName . ' is asking to:</p><ul>' . $scopeLines . '</ul>'
         . '<p>Your ratings are never sent to the AI except when you ask for '
-        . 'your own ratings or an export. The Sex map works only inside an '
-        . 'age-gated adult room created by a host who passed the 18+ gate; '
-        . 'it is not available as a solo chat map.</p>'
+        . 'your own ratings or an export. '
+        . (cap_is_directory()
+            ? 'This edition covers general-audience maps and rooms only.</p>'
+            : 'The Sex map works only inside an '
+              . 'age-gated adult room created by a host who passed the 18+ gate; '
+              . 'it is not available as a solo chat map.</p>')
         . '<form method="post" action="' . cap_request_issuer() . '/authorize">' . $hidden
         . '<button class="approve" name="decision" value="approve" type="submit">Approve — link anonymously</button>'
         . '<button name="decision" value="deny" type="submit">No thanks</button>'
@@ -535,16 +590,19 @@ function cap_handle_authorize(): void {
 function cap_issue_tokens(array &$store, string $subject, string $clientId,
                           array $scopes, string $family,
                           string $resource = CAP_RESOURCE,
-                          string $issuer = CAP_ISSUER): array {
+                          string $issuer = CAP_ISSUER,
+                          string $edition = 'full'): array {
     $access = cap_token(32);
     $refresh = cap_token(32);
     $store['access'][cap_hash($access)] = [
         'subject' => $subject, 'client_id' => $clientId, 'scopes' => $scopes,
-        'aud' => $resource, 'iss' => $issuer, 'exp' => time() + CAP_ACCESS_TTL,
+        'aud' => $resource, 'iss' => $issuer, 'edition' => $edition,
+        'exp' => time() + CAP_ACCESS_TTL,
     ];
     $store['refresh'][cap_hash($refresh)] = [
         'subject' => $subject, 'client_id' => $clientId, 'scopes' => $scopes,
-        'aud' => $resource, 'iss' => $issuer, 'family' => $family, 'exp' => time() + CAP_REFRESH_TTL,
+        'aud' => $resource, 'iss' => $issuer, 'edition' => $edition,
+        'family' => $family, 'exp' => time() + CAP_REFRESH_TTL,
     ];
     return [
         'access_token' => $access, 'token_type' => 'Bearer',
@@ -563,7 +621,8 @@ function cap_handle_token(): void {
     $clientId = (string)($body['client_id'] ?? '');
     if (!cap_valid_resource($body['resource'] ?? null)) {
         cap_send_json(400, ['error' => 'invalid_target',
-            'error_description' => 'resource must be ' . CAP_RESOURCE]);
+            'error_description' => 'resource must be '
+                . (cap_is_directory() ? cap_request_resource() : CAP_RESOURCE)]);
     }
     if ($grant === 'authorization_code') {
         $code = (string)($body['code'] ?? '');
@@ -573,6 +632,7 @@ function cap_handle_token(): void {
             $row = $store['codes'][cap_hash($code)] ?? null;
             unset($store['codes'][cap_hash($code)]); // single use, win or lose
             if (!is_array($row) || ($row['exp'] ?? 0) < time()) return ['error' => 'invalid_grant'];
+            if (($row['edition'] ?? 'full') !== cap_edition()) return ['error' => 'invalid_grant'];
             if ($clientId !== '' && $clientId !== $row['client_id']) return ['error' => 'invalid_grant'];
             if (($body['redirect_uri'] ?? null) !== null
                 && (string)$body['redirect_uri'] !== $row['redirect_uri']) return ['error' => 'invalid_grant'];
@@ -582,7 +642,7 @@ function cap_handle_token(): void {
             }
             return cap_issue_tokens($store, $row['subject'], $row['client_id'],
                 $row['scopes'], cap_uuid(), $row['resource'] ?? CAP_RESOURCE,
-                $row['iss'] ?? CAP_ISSUER);
+                $row['iss'] ?? CAP_ISSUER, $row['edition'] ?? 'full');
         });
         cap_send_json(isset($result['error']) ? 400 : 200, $result);
     }
@@ -604,6 +664,7 @@ function cap_handle_token(): void {
                     'error_description' => 'refresh token reuse detected; family revoked'];
             }
             if (($row['exp'] ?? 0) < time()) return ['error' => 'invalid_grant'];
+            if (($row['edition'] ?? 'full') !== cap_edition()) return ['error' => 'invalid_grant'];
             if ($clientId !== '' && $clientId !== $row['client_id']) return ['error' => 'invalid_grant'];
             $store['refresh'][$key]['revoked_at'] = time(); // rotation
             // Bundle normalization: a pre-bundle narrow refresh token
@@ -611,7 +672,7 @@ function cap_handle_token(): void {
             // bundle so the client updates its stored scope.
             return cap_issue_tokens($store, $row['subject'], $row['client_id'],
                 CAP_SCOPES, $row['family'], $row['aud'] ?? CAP_RESOURCE,
-                $row['iss'] ?? CAP_ISSUER);
+                $row['iss'] ?? CAP_ISSUER, $row['edition'] ?? 'full');
         });
         cap_send_json(isset($result['error']) ? 400 : 200, $result);
     }
@@ -638,14 +699,22 @@ function cap_authenticate(): ?array {
     $token = cap_bearer_token();
     if ($token === '') return null;
     $cfg = cap_config();
-    if (!empty($cfg['token']) && hash_equals((string)$cfg['token'], $token)) {
-        return ['kind' => 'legacy', 'subject' => null, 'scopes' => CAP_SCOPES];
+    if (!cap_is_directory()
+        && !empty($cfg['token']) && hash_equals((string)$cfg['token'], $token)) {
+        return ['kind' => 'legacy', 'subject' => null, 'scopes' => CAP_SCOPES,
+            'edition' => 'full'];
     }
     $store = cap_store_read('oauth');
     $row = $store['access'][cap_hash($token)] ?? null;
     if (!is_array($row) || ($row['exp'] ?? 0) < time()) return null;
-    if (!in_array($row['aud'] ?? '', CAP_RESOURCE_ALIASES, true)
-        || !in_array($row['iss'] ?? '', CAP_RESOURCE_ALIASES, true)) return null;
+    // Edition binding: a directory-minted token never authenticates
+    // on the full endpoint, and a full token never on directory.
+    // Rows minted before edition binding read as full (their aud/iss
+    // are full aliases, which the alias check below also enforces).
+    $rowEdition = $row['edition'] ?? 'full';
+    if ($rowEdition !== cap_edition()) return null;
+    if (!in_array($row['aud'] ?? '', cap_resource_aliases(), true)
+        || !in_array($row['iss'] ?? '', cap_resource_aliases(), true)) return null;
     /* Bundle normalization at enforcement: Capades is one connector
        permission bundle, and every authorization since 2026-12-17
        consents to both scopes on the consent page. A token stored
@@ -656,7 +725,8 @@ function cap_authenticate(): ?array {
        Write tools still require their own person-level authorization
        semantics (room bind secret, explicit rating authorization,
        ghost confirmation); the scope is not that gate. */
-    return ['kind' => 'oauth', 'subject' => $row['subject'], 'scopes' => CAP_SCOPES];
+    return ['kind' => 'oauth', 'subject' => $row['subject'],
+        'scopes' => CAP_SCOPES, 'edition' => $rowEdition];
 }
 
 /* ---------- rooms: host phone capability endpoints ---------- */
@@ -917,6 +987,9 @@ function cap_config_needs_allow(array $room, array $config): bool {
 function cap_config_public($config): ?array {
     if (!is_array($config)) return null;
     $out = $config;
+    // Directory edition never surfaces this field, even when the
+    // host set it from the phone (the write path rejects it too).
+    if (cap_is_directory()) unset($out['explicitness']);
     foreach (['guide_text', 'brief'] as $k) {
         if (array_key_exists($k, $out)) {
             $out[$k . '_chars'] = mb_strlen((string)$out[$k]);
@@ -1923,7 +1996,7 @@ function cap_pickup_tabletop_responses(string $roomId): array {
 }
 
 function cap_room_public(array $room, ?int $sinceSeq = null): array {
-    return [
+    $public = [
         'room_id' => $room['room_id'], 'room_code' => $room['room_code'],
         'skin' => $room['skin'], 'agenda' => $room['agenda'],
         'adult_only' => cap_is_adult_skin($room['skin'] ?? null),
@@ -1959,6 +2032,27 @@ function cap_room_public(array $room, ?int $sinceSeq = null): array {
             $room['comments'] ?? [],
             function ($c) { return empty($c['picked_up']); })),
     ];
+    if (cap_is_directory()) {
+        // General-audience surface: drop adult-gate fields and
+        // identifiers the directory tools do not need, and the
+        // sync blocks for tools the directory edition does not
+        // offer. Host-phone endpoints run full edition, untouched.
+        foreach (['adult_only', 'age_gate_attested_18_plus',
+                  'host_profile_uuid', 'room_id', 'tabletop_sync',
+                  'private_ask_sync', 'flow_ledger',
+                  'breakout_decision', 'carryover'] as $k) {
+            unset($public[$k]);
+        }
+        if (is_array($public['agenda'] ?? null)) {
+            $public['agenda'] = array_values(array_filter(
+                $public['agenda'],
+                function ($item) {
+                    return !is_array($item)
+                        || !cap_is_adult_skin($item['skin'] ?? null);
+                }));
+        }
+    }
+    return $public;
 }
 
 /* Push-to-talk comments (2026-12-16): phones send addressed
@@ -2747,15 +2841,28 @@ function cap_bind_room(string $roomCode, string $bindSecret, ?string $subject): 
             $roomCode, $bindSecret, $subject, $bindingToken) {
         cap_prune_rooms($store);
         $room = cap_room_by_code($store, strtoupper(trim($roomCode)));
-        if (!$room || !hash_equals($room['bind_secret_hash'], cap_hash($bindSecret))) {
-            throw new RuntimeException('room not found or bind_secret wrong — ask the host for the current room code and bind secret');
-        }
-        if (!cap_room_age_gate_ok($room)) {
-            throw new RuntimeException('this Sex room has no 18+ age-gate attestation; '
-                . 'the host must pass the age gate and create a fresh room');
+        if (cap_is_directory()) {
+            // One refusal for every failure — bad code, wrong
+            // secret, or a room this edition does not serve — so
+            // the response confirms nothing about the room.
+            if (!$room
+                || !hash_equals($room['bind_secret_hash'], cap_hash($bindSecret))
+                || cap_is_adult_skin($room['skin'] ?? null)
+                || !cap_room_age_gate_ok($room)) {
+                throw new RuntimeException('room not available on this edition');
+            }
+        } else {
+            if (!$room || !hash_equals($room['bind_secret_hash'], cap_hash($bindSecret))) {
+                throw new RuntimeException('room not found or bind_secret wrong — ask the host for the current room code and bind secret');
+            }
+            if (!cap_room_age_gate_ok($room)) {
+                throw new RuntimeException('this Sex room has no 18+ age-gate attestation; '
+                    . 'the host must pass the age gate and create a fresh room');
+            }
         }
         $store['bindings'][cap_hash($bindingToken)] = [
             'room_id' => $room['room_id'], 'subject' => $subject,
+            'edition' => cap_edition(),
             'created_at' => time(), 'expires_at' => $room['expires_at'],
         ];
         return ['room_binding' => $bindingToken, 'room' => $room];
@@ -2768,9 +2875,15 @@ function cap_resolve_binding($bindingToken): ?array {
     $store = cap_store_read('rooms');
     $binding = $store['bindings'][cap_hash($bindingToken)] ?? null;
     if (!is_array($binding) || ($binding['expires_at'] ?? 0) < time()) return null;
+    // Bindings are edition-bound like tokens (legacy rows = full);
+    // a binding minted on one edition resolves only there.
+    if (($binding['edition'] ?? 'full') !== cap_edition()) return null;
     $room = $store['rooms'][$binding['room_id']] ?? null;
     if (!is_array($room) || ($room['status'] ?? '') !== 'open'
         || ($room['expires_at'] ?? 0) < time()) return null;
+    if (cap_is_directory() && cap_is_adult_skin($room['skin'] ?? null)) {
+        return null;
+    }
     return ['binding' => $binding, 'room' => $room];
 }
 

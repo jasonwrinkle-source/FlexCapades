@@ -86,7 +86,7 @@ test("pre-bundle narrow tokens are normalized at authentication and refresh", ()
   // token through disconnect/reconnect without re-authorizing: the
   // stored narrow scopes must not keep bind/write broken.
   assert.ok(lib.includes(
-    "return ['kind' => 'oauth', 'subject' => $row['subject'], 'scopes' => CAP_SCOPES];"),
+    "'scopes' => CAP_SCOPES, 'edition' => $rowEdition];"),
     "authentication treats any valid token as the bundle");
   assert.ok(!lib.includes("'scopes' => $row['scopes']"),
     "stored narrow scopes never reach enforcement");
@@ -99,7 +99,7 @@ test("mcp.capades.io metadata and unauthenticated challenge trigger OAuth", () =
   assert.ok(lib.includes("'resource' => cap_request_resource()"));
   assert.ok(lib.includes("'authorization_servers' => [cap_request_issuer()]"));
   assert.ok(lib.includes("'issuer' => cap_request_issuer()"));
-  assert.ok(lib.includes("in_array($row['aud'] ?? '', CAP_RESOURCE_ALIASES, true)"));
+  assert.ok(lib.includes("in_array($row['aud'] ?? '', cap_resource_aliases(), true)"));
   assert.ok(mcp.includes("$HTTP_STATUS = $auth === null ? 401 : 403;"));
   assert.ok(mcp.includes("cap_send_json($HTTP_STATUS,"));
 });

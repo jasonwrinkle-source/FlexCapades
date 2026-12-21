@@ -12,6 +12,15 @@ RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
 RewriteRule ^mcp$ mcp.php [L]
 RewriteRule ^(authorize|token|register|room)/?$ mcp.php?route=$1 [L,QSA]
 RewriteRule ^\.well-known/(oauth-protected-resource|oauth-authorization-server|openid-configuration)(/mcp)?/?$ mcp.php?route=.well-known/$1 [L,QSA]
+RewriteRule ^\.well-known/openai-apps-challenge/?$ mcp.php?route=.well-known/openai-apps-challenge [L,QSA]
+
+# Directory edition (2026-12-21): general-audience endpoint
+# https://mcp.capades.io/directory/mcp with its own OAuth and
+# discovery routes. edition=directory only ever restricts.
+RewriteRule ^directory/mcp$ mcp.php?edition=directory&route=mcp [L,QSA]
+RewriteRule ^directory/mcp/(authorize|token|register)/?$ mcp.php?edition=directory&route=$1 [L,QSA]
+RewriteRule ^directory/\.well-known/(oauth-protected-resource|oauth-authorization-server|openid-configuration)(/.*)?$ mcp.php?edition=directory&route=.well-known/$1 [L,QSA]
+RewriteRule ^directory/\.well-known/openai-apps-challenge/?$ mcp.php?edition=directory&route=.well-known/openai-apps-challenge [L,QSA]
 
 # Library and private material are never web-readable. (Secrets live
 # outside the docroot in ../../mcp-private/ regardless.)

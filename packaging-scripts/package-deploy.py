@@ -688,7 +688,8 @@ def verify_mcp(tar, names):
                    "securitySchemes", "mcp/www_authenticate",
                    "oauth-protected-resource", "capades.read",
                    "capades.write", "cap_require_adult_room_binding",
-                   "age-gated adult room"):
+                   "age-gated adult room", "cap_directory_tools",
+                   "CAP_DIRECTORY_TOOLS", "cap_directory_gate"):
         if needle not in mcp_php:
             raise AssertionError(f"mcp.php lacks {needle}")
     lib_php = tar.extractfile(
@@ -696,7 +697,8 @@ def verify_mcp(tar, names):
     for needle in ("https://capades.io/mcp", "code_challenge",
                    "refresh_token", "client_id_metadata_document_supported",
                    "profile_uuid", "host_secret", "bind_secret",
-                   "age_gate_attested_18_plus", "age_gate_required"):
+                   "age_gate_attested_18_plus", "age_gate_required",
+                   "CAP_DIRECTORY_RESOURCE", "cap_edition"):
         if needle not in lib_php:
             raise AssertionError(f"mcp/lib.php lacks {needle}")
     if "sexcapades is held out" in mcp_php or "sexcapades is held out" in lib_php:
@@ -707,7 +709,8 @@ def verify_mcp(tar, names):
     root_ht = tar.extractfile(
         "capades.io/public_html/.htaccess").read().decode("utf-8")
     for needle in ("^mcp$", "oauth-protected-resource",
-                   "oauth-authorization-server"):
+                   "oauth-authorization-server",
+                   "^directory/mcp$"):
         if needle not in root_ht:
             raise AssertionError(f"root .htaccess lacks MCP route {needle}")
 
