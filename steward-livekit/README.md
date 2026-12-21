@@ -175,7 +175,7 @@ explicitly grants), real-phone proof still owed.
 ## Director and actor (Jason ruling 2026-12-20 21:47 CST)
 
 Flagship chat AI directs; worker model acts with ears. Steering
-notes (`director_steer` action, host-session authed) ride the
+notes ride the
 assignment row, reach the worker on its next poll, and land in
 the next reply's system prompt. Transcript turns flow back as
 MCP `record_note` records (consenting, non-Veiled seats only).
@@ -183,7 +183,11 @@ Worker room tools via `[[TOOL:...]]` directives: show_topic,
 highlight_reasons, read_ratings (room_state), allowlisted and
 room/scope-stamped. Escalation: worker replies `[[ESCALATE]]`,
 holds the floor in plain words, flagship line spoken verbatim
-via director_steer `verbatim`. Live brain host-chosen BYOK
+via `verbatim`. MCP-native `director_steer` tool (Jason
+2026-12-20 21:57 CST): bound chat AI pushes notes directly
+(room stamped from binding, scope whole/group, append-only,
+10 notes x 500 chars, client_id dedupe, optional verbatim);
+host-session `director_steer` action remains as fallback. Live brain host-chosen BYOK
 (CAPADES_LLM_URL/MODEL); LiveKit Inference pilot-only
 (CAPADES_LLM_PROVIDER=livekit-inference). Pilot test:
 steward-livekit/test/director-actor.test.cjs (two steering notes
