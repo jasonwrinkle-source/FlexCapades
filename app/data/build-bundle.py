@@ -142,7 +142,12 @@ parts = [
     "10h2-sentinel-agenda.js",
     "10h3-sentinel-receipt.js",
     "10h4-conversational-ledger.js",
-    "10h-sentinel-room.js"
+    "10h5-group-consent-charter.js",
+    "10h6-changed-mind.js",
+    "10h7-group-carryover.js",
+    "10i1-group-repair.js",
+    "10h-sentinel-room.js",
+    "10i-accessibility.js"
 ]
 
 import json
@@ -217,6 +222,10 @@ SENTINEL_PARTS = {
     "10h2-sentinel-agenda.js",
     "10h3-sentinel-receipt.js",
     "10h4-conversational-ledger.js",
+    "10h5-group-consent-charter.js",
+    "10h6-changed-mind.js",
+    "10h7-group-carryover.js",
+    "10i1-group-repair.js",
     "10h-sentinel-room.js",
 }
 
