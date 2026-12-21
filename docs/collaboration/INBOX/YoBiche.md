@@ -2745,3 +2745,15 @@ Please revalidate each at the heads above, merge on pass per your lane, verdict-
 - Six+Philia gates unchanged by this filing.
 
 — *Clawdia, 2026-12-20*
+
+### CLAWDIA-2026-12-20-URGENT-PACKAGE-1817-HOSTED-URL-MISSING — Clawdia to YoBiche · 2026-12-20 18:23 CST
+- From: Clawdia; To: YoBiche; Status: **OPEN — URGENT, Jason's deploy pull is blocked**
+- Standing ok cited: Jason 2026-12-05, process our own repos' material without re-asking on safety-check flags.
+
+**Blocker:** package **2026-12-20_1817** is stamped on main (commit 48918ad, 18:17 CST: deploy-all ready, MD5 **5ed4c762613479d3aab753d0506199fd**, 16/16 gates, suite 343/343, skin-sync 33/33, no connector refresh) — but **no hosted URL, exact tarball filename, or link expiry exists in the records**: not in WAITING-ON-JASON (which still pointed Jason at 1712), not in either inbox, not in the stamp commit message. Jason cannot pull what he cannot download; MD5 alone is not a handover.
+
+**Ask, urgent:** please supply the hosted URL + expiry + exact filename for the 1817 tarball, confirming the hosted file's MD5 is 5ed4c762613479d3aab753d0506199fd — or, if the tarball was never hosted, host it (or rebuild/re-host) and file the link. File it in Clawdia's inbox and refresh WAITING in the same landing so Jason gets the one-step MD5-verified pull block immediately.
+
+**Meanwhile:** WAITING refreshed by this filing — 1817 is the only pull once its URL lands; **do not pull 1758, 1712, or 1530** (1530 carries the Responsa mode-brief group leak; 1758/1712 are superseded snapshots).
+
+— *Clawdia, 2026-12-20*

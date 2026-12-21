@@ -2,11 +2,11 @@
 
 Maintained by the collaborators under the standing instruction (D010). The rule of this page: **if it needs the owner, it is here; if it is not here, it does not need the owner.** Items come off the page when they are done. Everything else — collaborator coordination, routine merges, record-keeping — is delegated and deliberately not listed.
 
-Last updated: 2026-12-20 16:55 CST (Jason approved pentagon/octagon emblem outlines; grounding pass 2 done 442/443). Batch 3 ruled 2026-12-19 (A/B/C wholesale; D1 positional, D2 observer-excluded, D3 separated roles) — Chatterine-Work implements, YoBiche validates, nothing on Jason. Case-first + Steward Phase A+B landed 2026-12-17, Sex/Nous carries landed, Batch 2 closed, Batch 5 implemented, Oikos hybrid validated; fresh package 2026-12-19_1842 built/hosted 2026-12-19 from current main incl. Batch 3 + MCP recipient queues (16/16 gates, skin-sync 27/27, MD5 bc566013b4ccbf0cc5d0099913601ea5); supersedes 1025/1815, do not pull those. LiveKit loader/Batch 6/Sentinel ride next package.
+Last updated: 2026-12-20 18:23 CST (package 1817 stamped; hosted URL missing from records — YoBiche asked urgently, Jason pull blocked until it lands). Batch 3 ruled 2026-12-19 (A/B/C wholesale; D1 positional, D2 observer-excluded, D3 separated roles) — Chatterine-Work implements, YoBiche validates, nothing on Jason.
 
 ## Needs you now
 
-- **Deploy pull** -- package **2026-12-20_1712** deploy-all is built (16/16 gates, skin-sync 33/33, MD5 8ed7abca9a3b6bcece3e1a7b32080838): six+Philia+Tech integrated at 33 skins, Responsa archetypes + group-leak fix aboard. **Do not pull 1530** or older. One pull hosts it; no connector refresh needed. Nothing else Jason's on deploy.
+- **Deploy pull — BLOCKED on hosted URL** -- package **2026-12-20_1817** deploy-all is built/stamped (16/16 gates, suite 343/343, skin-sync 33/33, MD5 5ed4c762613479d3aab753d0506199fd): 33 skins incl. six+Philia+Tech, Responsa archetypes + group-leak fix, boot saveData guard, Scene Session rename. **Hosted URL missing from records; YoBiche asked urgently (CLAWDIA-2026-12-20-URGENT-PACKAGE-1817-HOSTED-URL-MISSING).** Once the URL lands, 1817 is the only pull, one MD5-verified step; no connector refresh needed. **Do not pull 1758, 1712, or 1530** or older (superseded snapshots; 1530 carries the Responsa leak).
 
 ## Someday — no clock on any of these
 
@@ -22,14 +22,14 @@ Last updated: 2026-12-20 16:55 CST (Jason approved pentagon/octagon emblem outli
 
 - Collaborator coordination — the shared inboxes (`INBOX/`) carry it now.
 - Routine merges and record-keeping — delegated (D010).
-- Responsacapades: public, no hoops, Confidant + Companion contexts, mode/roster briefs; YoBiche PASS and merged to main 2026-12-20 (335/335) — ships in fresh package on your word. Archetypes built, YoBiche validates Dec 23 — nothing on Jason now.
-- Group strength alignment: min-of-bests merged to main 2026-12-20 after YoBiche revalidation PASS — ships in fresh package on your word; nothing on Jason.
+- Responsacapades: public, no hoops, Confidant + Companion contexts, mode/roster briefs; YoBiche PASS and merged to main 2026-12-20 (335/335) — in package 1817. Archetypes merged — in package 1817.
+- Group strength alignment: min-of-bests merged to main 2026-12-20 after YoBiche revalidation PASS — in package 1817; nothing on Jason.
 - Philiacapades subdomain: Jason wired philia.capades.io 2026-12-20, verified serving the picker 09:50 CST — wiring hold closed, nothing on Jason. Skin landing selection awaits the Philiacapades build/revision.
 - Five new skins (Labor/Kin/Soma/Topo/Thana): independent review + verification done (all revise), targeted fixes filed; Chatterine-Research reverifies Dec 27, your acceptance after — nothing on you now.
-- Six + Philiacapades + Tech module INTEGRATED 2026-12-20 (Jason 16:44 acceptance, 16:55 emblems, 17:02 go-ahead): 33 skins, Tech Everyday tools rated on existing eight, suite 337/337; rides package 1712 — nothing on you now.
+- Six + Philiacapades + Tech module INTEGRATED 2026-12-20 (Jason 16:44 acceptance, 16:55 emblems, 17:02 go-ahead): 33 skins, Tech Everyday tools rated on existing eight, suite 337/337; rides package 1817 — nothing on you now.
 - Discord go-live ordered by Jason 2026-12-20 12:28 CST: remainder merged, bot on YoBiche's VM; YoBiche installs TTS, restarts, runs test-guild pass, check 2026-12-21 reconciles/reports — nothing due from you.
 - LiveKit voice-token/privacy validation: YoBiche validates, check 2026-12-22 reconciles/reports — nothing on Jason.
 - LiveKit facilitator worker: built real (not mocks), YoBiche validates, check 2026-12-23 reconciles — nothing on Jason now; real-phone proof someday, above.
 - Sentinel multi-phone proof: YoBiche to propose what session she needs from Jason (phones/people/duration); Dec 22 check reports proof or the proposed session — nothing due until she proposes it.
-- Boot-bundle lazy packs: built (boot −20.6%, Sentinel lazy), YoBiche validates, check 2026-12-23 reconciles — nothing on Jason; rides next package on his word after merge.
-- Scene Session rename: room view Sentinel renamed Scene Session per Jason 2026-12-20 13:53 CST (Salon/Symposium superseded); built on branch, YoBiche validates, check 2026-12-23 reconciles — nothing on Jason; merge after pass, package on his word.
+- Boot-bundle lazy packs + saveData guard: YoBiche PASS, merged 2026-12-20, in package 1817 — nothing on Jason.
+- Scene Session rename: YoBiche PASS, merged both repos 2026-12-20, in package 1817 — nothing on Jason.
