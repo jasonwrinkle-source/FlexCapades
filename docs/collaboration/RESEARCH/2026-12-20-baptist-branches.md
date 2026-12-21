@@ -2,9 +2,9 @@
 
 Chatterine-Work · 2026-12-20 · JASON-2026-12-20-BAPTIST
 
-## Why ten branches?
+## Population evidence
 
-A five-place cutoff would lose meaningful distinctions. The [2020 U.S. Religion Census national table at ARDA](https://thearda.com/us-religion/census/congregational-membership?t=4&y=2020) gives these US adherent counts for Baptist-family rows with figures, descending. The units include children and other adherents beyond formal members. They are not respondents in an adult survey.
+The [2020 U.S. Religion Census national table at ARDA](https://thearda.com/us-religion/census/congregational-membership?t=4&y=2020) gives these US adherent counts for Baptist-family rows with figures, descending. The units include children and other adherents beyond formal members. They are not respondents in an adult survey.
 
 | Body | Adherents |
 |---|---:|
@@ -22,34 +22,64 @@ Fourth to fifth falls 79.8%. Fifth to sixth falls only 11.3%. Sixth to seventh f
 
 [Pew’s 2023–24 US adult survey](https://www.pewresearch.org/religious-landscape-study/region/united-states/) reports Southern Baptist Convention at 4% and evangelical Independent Baptist at 3% in rounded results. Independent is a category spanning multiple networks. [Pew’s detailed report](https://www.pewresearch.org/religion/2025/02/26/decline-of-christianity-in-the-us-has-slowed-may-have-leveled-off/) gives ABCUSA and NBC USA each 1.0%, NBCA 0.4% and Progressive National below 0.3%. Smaller estimates, category overlap across classification schemes and survey uncertainty preclude an exact crosswalk. Do not pool these shares with census totals.
 
-## Editorial rule and provenance
 
-Include the six largest reported bodies above, Free Will for its distinctive teaching on apostasy, an independent fellowship as a bounded example of a broad survey category, Primitive for the missions dispute and Particular for the inherited English confession. This is a first selection. The American Baptist Association is distinct from ABCUSA. Neither it nor Full Gospel is silently folded into another branch.
 
-Open **Archetypes → Baptist → branch**. One history paragraph precedes each loadable card. Dates in the narrative describe historical events. Only a dated confession receives a historical rating date. Today’s illustrative cards do not retroactively assign modern ratings to founding meetings.
+## Five histories
 
-Each entry in [the Fores catalog](../../../app/data/skins/forescapades.json) carries source links. The 1609 Amsterdam reference is one starting point. The [BWA Congress message, paragraph 10](https://baptistworld.org/bwa-resolutions/2005-bwa-world-congress-message-from-the-centenary-congress/) and [Baptist–Anglican dialogue on Baptist identity](https://baptistworld.org/wp-content/uploads/2021/01/Baptist-Anglican-Dialogue.pdf#page=21) inform the illustrative shared starting positions on believer baptism and local governance. They are not a binding creed for all Baptists.
+The menu covers Southern, American, Old School Primitive, Free Will and Progressive National Baptists. These five examples highlight contrasts in confessional authority, cooperation, perseverance, worship and public witness. Selection reflects historical coverage and theological range. Population alone would yield a different list.
 
-## Evidence and limits of interpretation
+Select a dated profile or use **Load this history** to load that branch from earliest to present. Each entry has its own ratings. Silence leaves a topic unanswered. The historical sources vary in scope from a single resolution to a confession. Comparing two entries cannot establish a reversal on a topic covered by only one of them. Local examples describe the named community only. A current profile is an editorial snapshot, never a prediction about a member.
 
-The eight new examples cover 153 profile–topic pairs, up from 22. Each rated pole has a source, passage and scope under `ratingEvidence`. Some topics contain two supported poles. Receptivity and unrelated poles remain absent. None of the scores measures a respondent’s personal convictions or the percentage of adherents who agree.
+The Southern founding split over slavery in 1845 is context for the first 1925 statement. The American Baptist name change in 1950 is context for the same convention. The 2009 Progressive National entry uses an amended text and cannot establish the exact wording in 1962.
 
-* **Named source.** A fellowship, congregation, convention or board speaks within its own remit. A board supporting female pastors, for example, does not establish the practice of every congregation. Flint River supplies the Primitive example. The Mississippi worship account is regional.
-* **Historical model.** [The confessional history](https://equip.sbts.edu/publications/magazine/a-confessing-people-a-brief-history-of-baptist-confessions-of-faith/) relates NBC USA to a modified New Hampshire text. The linked 1853 version models that inheritance. It cannot establish the precise wording of a later adaptation.
-* **Alliance example.** The [BWA directory](https://baptistworld.org/members/) lists National Baptist Convention of America International, National Missionary and Progressive National separately. For these three profiles the 2005 Congress message supplies a shared illustrative voice. Directory membership alone implies no assent. The example for [National Missionary](https://www.nmbca.org/who-we-are) uses Alliance positions and a general Baptist description of communion. No scored pole is claimed as a distinctive official doctrine of that convention. Its documented mission priorities appear in the narrative. For NBCA, see [§2.01 and the commissions on orthodoxy and social justice](https://nbcainc.com/wp-content/uploads/2026/10/nbca-constitution-and-bylaws.pdf). For Progressive, separate resolutions describe capital punishment and freedom to leave or change religion.
-* **Tradition example.** The NMBCA reference article describes a common understanding of communion. The card uses it illustratively and leaves frequency open.
+The existing Southern 1963 and 2000 ratings are unchanged. The other four branches retain their existing current ratings. The broad Baptist fallback, 1689 antecedent, Independent example and three other National examples remain available by their legacy keys only.
 
-The numbers are editorial settings for these constructed examples. A direct fit generally uses 90, a historical or approximate match 75, and an illustrative Alliance position 60. These weights are judgment calls. The linked documents contain no numerical scale. A nearby pole may include details beyond a source’s exact wording. In particular a commitment to the resurrection does not resolve every question about its manner, and the interpretation of women’s leadership concerns pastoral eligibility. Do not use this small sample to infer a person’s membership.
+## Additional ratings
 
-**Questions deliberately left open.** Naming original sin alone does not establish inherited guilt and baptismal removal. The Free Will statement locates accountability after inherited inclination. Primitive election does not settle reprobation. Both Primitive and Free Will sources include foot washing, so the two-ordinance pole would misrepresent them. A shared confession of Christ’s return does not determine a millennial timetable. No topic was added to force a match.
+Each row maps one passage to the listed Fores poles. The new profiles use 90 for a direct source mapping or 75 for an interpretive example. These values express editorial emphasis. Each new payload has a corresponding ratingEvidence register by topic and pole.
 
-## Migration and checks
+| Branch and date | Passage | Topic and pole |
+|---|---|---|
+| Southern Baptist · 1925 | [1925 • I–II, Scripture and God](https://bfm.sbc.net/comparison-chart/) | xfo0015 → Written text alone<br>xfo0017 → Scripture is without error<br>xfo0108 → One God<br>xfo0007 → One God in three persons |
+| Southern Baptist · 1925 | [1925 • IV–VI and VIII, salvation](https://bfm.sbc.net/comparison-chart/) | xfo0009 → True God and true man<br>xfo0010 → Conceived by the Holy Spirit<br>xfo0024 → Sola Fide (Faith Alone)<br>xfo0075 → Repentance & faith in Christ (direct)<br>xfo0115 → Open to all the saved |
+| Southern Baptist · 1925 | [1925 • XI, perseverance](https://bfm.sbc.net/comparison-chart/) | xfo0028 → Cannot be lost (eternal security) |
+| Southern Baptist · 1925 | [1925 • XII–XIII, church and ordinances](https://bfm.sbc.net/comparison-chart/) | xfo0031 → People of God in congregations<br>xfo0036 → Believer's baptism only<br>xfo0081 → Baptism / faith in Christ<br>xfo0120 → Symbolic testimony<br>xfo0037 → Memorial and symbol only |
+| Southern Baptist · 1925 | [1925 • XIV, Lord’s Day](https://bfm.sbc.net/comparison-chart/) | xfo0074 → Sunday<br>xfo0048 → Strict halakhic / Sabbatarian rest |
+| Southern Baptist · 1925 | [1925 • XVII, return of Christ](https://bfm.sbc.net/comparison-chart/) | xfo0059 → Literal visible return |
+| Southern Baptist · 1925 | [1925 • religious liberty](https://bfm.sbc.net/comparison-chart/) | xfo0092 → Strict Secular Separation |
+| Southern Baptist · present | [I–II, Scripture, Trinity and Christ](https://bfm.sbc.net/bfm2000/) | xfo0015 → Written text alone<br>xfo0017 → Scripture is without error<br>xfo0108 → One God<br>xfo0007 → One God in three persons<br>xfo0009 → True God and true man<br>xfo0010 → Conceived by the Holy Spirit<br>xfo0011 → Christ truly rose bodily<br>xfo0027 → Satisfaction (vicarious atonement)<br>xfo0030 → Christ alone Mediator |
+| Southern Baptist · present | [IV–V, salvation and perseverance](https://bfm.sbc.net/bfm2000/) | xfo0075 → Repentance & faith in Christ (direct)<br>xfo0115 → Open to all the saved<br>xfo0028 → Cannot be lost (eternal security) |
+| Southern Baptist · present | [VI, church and ministry](https://bfm.sbc.net/bfm2000/) | xfo0031 → One Church across many bodies<br>xfo0031 → People of God in congregations<br>xfo0032 → Congregational<br>xfo0033 → Leadership reserved to men<br>xfo0035 → Two sacraments (or ordinances) |
+| Southern Baptist · present | [VII, membership and ordinances](https://bfm.sbc.net/bfm2000/) | xfo0081 → Baptism / faith in Christ<br>xfo0036 → Believer's baptism only<br>xfo0120 → Symbolic testimony<br>xfo0037 → Memorial and symbol only |
+| Southern Baptist · present | [VIII, Lord’s Day](https://bfm.sbc.net/bfm2000/) | xfo0074 → Sunday |
+| Southern Baptist · present | [X, last things](https://bfm.sbc.net/bfm2000/) | xfo0059 → Literal visible return<br>xfo0061 → Eternal conscious torment |
+| Southern Baptist · present | [XVII, religious liberty](https://bfm.sbc.net/bfm2000/) | xfo0092 → Strict Secular Separation |
+| Southern Baptist · present | [XVIII, family](https://bfm.sbc.net/bfm2000/) | xfo0039 → One man and one woman<br>xfo0121 → Reserved strictly to formal marriage |
+| American Baptist Churches USA · 1907 | [Our History • formation of the Northern Baptist Convention, 1907](https://www.abc-usa.org/our-history) | xfo0032 → Congregational |
+| American Baptist Churches USA · 1922 | [Buffalo substitute motion and vote](https://equip.sbts.edu/magazine-2/1922-northern-baptists-lose-their-confession/) | xfo0015 → Written text alone |
+| American Baptist Churches USA · 1958 | [Capital punishment • adoption history, p. 2, and operative resolution](https://www.abc-usa.org/wp-content/uploads/2019/02/Capital-Punishment.pdf) | xfo0045 → The death penalty is inadmissible |
+| American Baptist Churches USA · 1972 | [Our History • 1972 reorganization and congregation-centered mission](https://www.abc-usa.org/our-history) | xfo0031 → People of God in congregations |
+| Primitive Baptist · 1832 | [Scriptural authority for order and practice](https://pbokc.org/blackrock/) | xfo0015 → Written text alone |
+| Primitive Baptist · 1832 | [Mission societies • equal voice in calling ministers](https://pbokc.org/blackrock/) | xfo0032 → Congregational |
+| Primitive Baptist · 1832 | [Protracted meetings • regeneration by the Spirit](https://pbokc.org/blackrock/) | xfo0025 → Irresistible grace |
+| Primitive Baptist · 1900 | [I–II, Scripture and Trinity](https://www.reformedontheweb.com/confessions/fulton-confession.pdf) | xfo0015 → Written text alone<br>xfo0016 → The canon is the Christian Bible<br>xfo0108 → One God<br>xfo0007 → One God in three persons |
+| Primitive Baptist · 1900 | [VIII §2, incarnation](https://www.reformedontheweb.com/confessions/fulton-confession.pdf) | xfo0009 → True God and true man<br>xfo0010 → Conceived by the Holy Spirit |
+| Primitive Baptist · 1900 | [X §1 and XI §§1–2, calling and justification](https://www.reformedontheweb.com/confessions/fulton-confession.pdf) | xfo0025 → Irresistible grace<br>xfo0024 → Sola Fide (Faith Alone) |
+| Primitive Baptist · 1900 | [XVII §1, perseverance](https://www.reformedontheweb.com/confessions/fulton-confession.pdf) | xfo0028 → Cannot be lost (eternal security) |
+| Primitive Baptist · 1900 | [XXIX §§1–3, baptism](https://primitivebaptist.net/Articles/Historical-Confessions/fulton-confession-1900.pdf#page=31) | xfo0036 → Believer's baptism only<br>xfo0120 → Symbolic testimony |
+| Primitive Baptist · 2017 | [Closing paragraphs on congregations, elders and worship](https://mississippiencyclopedia.org/entries/primitive-baptists/) | xfo0031 → People of God in congregations<br>xfo0032 → Congregational<br>xfo0054 → Voices only, no instruments |
+| Free Will Baptist · 1969 | [Appendix XIII, July 1969, §§1–4](https://nafwb.org/site/wp-content/uploads/2022/10/2016-FWB-Treatise.pdf) | xfo0024 → Sola Fide (Faith Alone)<br>xfo0028 → Lost only by final apostasy |
+| Free Will Baptist · 1979 | [Appendix I, July 1979, verbal inspiration and authority](https://nafwb.org/site/wp-content/uploads/2022/10/2016-FWB-Treatise.pdf) | xfo0015 → Written text alone<br>xfo0017 → Scripture is without error |
+| Free Will Baptist · 2008 | [Appendix IV §I, July 2008, marriage and family](https://nafwb.org/site/wp-content/uploads/2022/10/2016-FWB-Treatise.pdf) | xfo0039 → One man and one woman<br>xfo0043 → Traditional man–woman marriage only<br>xfo0121 → Reserved strictly to formal marriage |
+| Progressive National Baptist · 1961 | [African American Baptists • origins of PNBC in 1961](https://equip.sbts.edu/publications/magazine/a-confessing-people-a-brief-history-of-baptist-confessions-of-faith/) | xfo0092 → Strict Secular Separation |
+| Progressive National Baptist · 2009 | [Preamble, p. 2, as amended August 2009](https://www.pnbc.org/assets/uploads/2019/02/PNBC_ConstitutionByLaws.pdf) | xfo0015 → Written text alone<br>xfo0032 → Congregational |
+| Progressive National Baptist · 2023 | [Capital punishment resolution, p. 3, item iv](https://pnbc.org/wp-content/uploads/2023/09/PNBC-2023-Resolution-on-the-American-Capital-Punishment-System.pdf#page=2) | xfo0045 → The death penalty is inadmissible |
+| Progressive National Baptist · 2023 | [Religious freedom resolution, p. 2, first resolve](https://pnbc.org/wp-content/uploads/2023/09/RESOLUTION-ON-RELIGIOUS-FREEDOM-AND-WHITE-CHRISTIAN-NATIONALISM.pdf#page=1) | xfo0122 → Full civil freedom of conscience |
 
-The old for-baptist key and its entire payload remain available for reference resolution. Its legacyOnly flag removes it from new selections and headline projection. The 1689, 1963 and 2000 keys retain their ratings and profile names. The first now belongs to Particular and the latter pair to Southern. Their ratings are inherited editorial work, without a fresh pole-by-pole audit. No saved profile is rewritten. Family grouping affects navigation only. Branch stacks continue to govern comparisons. The family offers no bulk load.
+## Earlier rating register
 
-Run node tests/baptist-menu.test.cjs and python3 tests/baptist-navigation.py with Playwright Chromium. The browser harness isolates the production menu renderer with a simulated outer shell. Verify the full app on a phone before release. The catalog and renderer belong in the same release.
+The original register below covers both retained current entries and archived examples. Its inclusion records provenance and does not expand the active menu.
 
-## Rating register
 
 Chatterine-Work · 2026-12-20. Topic IDs refer to Fores. Open the cited passage to review each editorial mapping.
 

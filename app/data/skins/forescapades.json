@@ -42444,10 +42444,8 @@
       "stackKey": "for-baptist-1689",
       "kind": "archetype",
       "skin": "forescapades",
-      "familyKey": "for-baptist",
-      "family": "Baptist",
-      "familyAbout": "English exiles gathered in Amsterdam in 1609. Two recurring convictions are baptism following personal faith and local congregational government. Branches differ over how churches cooperate and who may lead. These examples cannot identify an individual’s affiliation.",
-      "history": "1689 · The Second London Confession places baptism after a profession of faith. This English Reformed witness predates the US conventions."
+      "history": "1689 · The Second London Confession places baptism after a profession of faith. This English Reformed witness predates the US conventions.",
+      "legacyOnly": true
     },
     "for-mennonite-1527": {
       "about": "From Mennonite — Schleitheim Confession.",
@@ -56018,7 +56016,7 @@
       "skin": "forescapades",
       "familyKey": "for-baptist",
       "family": "Baptist",
-      "familyAbout": "English exiles gathered in Amsterdam in 1609. Two recurring convictions are baptism following personal faith and local congregational government. Branches differ over how churches cooperate and who may lead. These examples cannot identify an individual’s affiliation.",
+      "familyAbout": "English exiles gathered in Amsterdam in 1609. Two recurring convictions are baptism following personal faith and local congregational government. Branches differ over how churches cooperate and who may lead. These examples cannot identify an individual’s affiliation. Open a branch for dated viewpoints. A blank question means the source leaves it open.",
       "history": "2000 · The revised Article VI limits the pastorate to men. Compare the earlier wording without treating its silence as an endorsement."
     },
     "for-jewish-1565": {
@@ -68899,7 +68897,7 @@
       "skin": "forescapades",
       "familyKey": "for-baptist",
       "family": "Baptist",
-      "familyAbout": "English exiles gathered in Amsterdam in 1609. Two recurring convictions are baptism following personal faith and local congregational government. Branches differ over how churches cooperate and who may lead. These examples cannot identify an individual’s affiliation.",
+      "familyAbout": "English exiles gathered in Amsterdam in 1609. Two recurring convictions are baptism following personal faith and local congregational government. Branches differ over how churches cooperate and who may lead. These examples cannot identify an individual’s affiliation. Open a branch for dated viewpoints. A blank question means the source leaves it open.",
       "history": "1963 · Article VI describes local congregations and names pastors and deacons without the later restriction on the office of pastor."
     },
     "for-catholic-1965": {
@@ -78419,15 +78417,15 @@
             }
           }
         },
-        "aboutMe": "1832 · The Black Rock Address challenged the use of mission societies. This Old School example favors unaccompanied singing. Other Primitive bodies have distinct histories. This Old School example draws on Flint River’s articles and a Mississippi account of worship. God’s call takes effect and the elect endure. The congregation governs itself, yet a minister must receive the laying on of hands to administer ordinances. Foot washing joins baptism and the Supper. These are illustrative positions. Blank questions carry no stance."
+        "aboutMe": "Present · This Old School example favors unaccompanied singing. Other Primitive bodies have distinct histories. This Old School example draws on Flint River’s articles and a Mississippi account of worship. God’s call takes effect and the elect endure. The congregation governs itself, yet a minister must receive the laying on of hands to administer ordinances. Foot washing joins baptism and the Supper. These are illustrative positions. Blank questions carry no stance."
       },
       "stack": "Primitive Baptist",
       "stackKey": "for-baptist-primitive",
       "familyKey": "for-baptist",
       "family": "Baptist",
-      "familyAbout": "English exiles gathered in Amsterdam in 1609. Two recurring convictions are baptism following personal faith and local congregational government. Branches differ over how churches cooperate and who may lead. These examples cannot identify an individual’s affiliation.",
-      "history": "1832 · The Black Rock Address challenged the use of mission societies. This Old School example favors unaccompanied singing. Other Primitive bodies have distinct histories. This Old School example draws on Flint River’s articles and a Mississippi account of worship. God’s call takes effect and the elect endure. The congregation governs itself, yet a minister must receive the laying on of hands to administer ordinances. Foot washing joins baptism and the Supper.",
-      "about": "1832 · The Black Rock Address challenged the use of mission societies. This Old School example favors unaccompanied singing. Other Primitive bodies have distinct histories. This Old School example draws on Flint River’s articles and a Mississippi account of worship. God’s call takes effect and the elect endure. The congregation governs itself, yet a minister must receive the laying on of hands to administer ordinances. Foot washing joins baptism and the Supper. These are illustrative positions. Blank questions carry no stance.",
+      "familyAbout": "English exiles gathered in Amsterdam in 1609. Two recurring convictions are baptism following personal faith and local congregational government. Branches differ over how churches cooperate and who may lead. These examples cannot identify an individual’s affiliation. Open a branch for dated viewpoints. A blank question means the source leaves it open.",
+      "history": "Present · This Old School example favors unaccompanied singing. Other Primitive bodies have distinct histories. This Old School example draws on Flint River’s articles and a Mississippi account of worship. God’s call takes effect and the elect endure. The congregation governs itself, yet a minister must receive the laying on of hands to administer ordinances. Foot washing joins baptism and the Supper.",
+      "about": "Present · This Old School example favors unaccompanied singing. Other Primitive bodies have distinct histories. This Old School example draws on Flint River’s articles and a Mississippi account of worship. God’s call takes effect and the elect endure. The congregation governs itself, yet a minister must receive the laying on of hands to administer ordinances. Foot washing joins baptism and the Supper. These are illustrative positions. Blank questions carry no stance.",
       "links": [
         {
           "label": "Flint River • articles of faith",
@@ -78671,15 +78669,15 @@
             }
           }
         },
-        "aboutMe": "1907 · Northern Baptist Convention. 1950 · American Baptist Convention. 1972 · ABCUSA. This example follows the Home Mission Societies’ 2023 affirmation of women pastors. This American Baptist example reads Scripture in community and leaves room for disagreement without requiring a binding human creed. It follows the Home Mission Societies on women pastors and the General Board’s opposition to capital punishment. These are illustrative positions. Blank questions carry no stance."
+        "aboutMe": "Present · This American Baptist example reads Scripture in community and leaves room for disagreement without requiring a binding human creed. It follows the Home Mission Societies on women pastors and the General Board’s opposition to capital punishment. These are illustrative positions. Blank questions carry no stance."
       },
       "stack": "American Baptist Churches USA",
       "stackKey": "for-baptist-american",
       "familyKey": "for-baptist",
       "family": "Baptist",
-      "familyAbout": "English exiles gathered in Amsterdam in 1609. Two recurring convictions are baptism following personal faith and local congregational government. Branches differ over how churches cooperate and who may lead. These examples cannot identify an individual’s affiliation.",
-      "history": "1907 · Northern Baptist Convention. 1950 · American Baptist Convention. 1972 · ABCUSA. This example follows the Home Mission Societies’ 2023 affirmation of women pastors. This American Baptist example reads Scripture in community and leaves room for disagreement without requiring a binding human creed. It follows the Home Mission Societies on women pastors and the General Board’s opposition to capital punishment.",
-      "about": "1907 · Northern Baptist Convention. 1950 · American Baptist Convention. 1972 · ABCUSA. This example follows the Home Mission Societies’ 2023 affirmation of women pastors. This American Baptist example reads Scripture in community and leaves room for disagreement without requiring a binding human creed. It follows the Home Mission Societies on women pastors and the General Board’s opposition to capital punishment. These are illustrative positions. Blank questions carry no stance.",
+      "familyAbout": "English exiles gathered in Amsterdam in 1609. Two recurring convictions are baptism following personal faith and local congregational government. Branches differ over how churches cooperate and who may lead. These examples cannot identify an individual’s affiliation. Open a branch for dated viewpoints. A blank question means the source leaves it open.",
+      "history": "Present · This American Baptist example reads Scripture in community and leaves room for disagreement without requiring a binding human creed. It follows the Home Mission Societies on women pastors and the General Board’s opposition to capital punishment.",
+      "about": "Present · This American Baptist example reads Scripture in community and leaves room for disagreement without requiring a binding human creed. It follows the Home Mission Societies on women pastors and the General Board’s opposition to capital punishment. These are illustrative positions. Blank questions carry no stance.",
       "links": [
         {
           "label": "ABCUSA • We Are American Baptists",
@@ -79002,9 +79000,6 @@
       },
       "stack": "Independent Baptist",
       "stackKey": "for-baptist-independent",
-      "familyKey": "for-baptist",
-      "family": "Baptist",
-      "familyAbout": "English exiles gathered in Amsterdam in 1609. Two recurring convictions are baptism following personal faith and local congregational government. Branches differ over how churches cooperate and who may lead. These examples cannot identify an individual’s affiliation.",
       "history": "1950 · The Baptist Bible Fellowship International organized cooperation among autonomous churches. Its inerrancy position illustrates one network within a much broader label. This fellowship links local self-government with cooperation in missions. It teaches that believers persevere and expects a visible return of Christ. Its rules for pastors and deacons describe the BBFI example alone.",
       "about": "1950 · The Baptist Bible Fellowship International organized cooperation among autonomous churches. Its inerrancy position illustrates one network within a much broader label. This fellowship links local self-government with cooperation in missions. It teaches that believers persevere and expects a visible return of Christ. Its rules for pastors and deacons describe the BBFI example alone. These are illustrative positions. Blank questions carry no stance.",
       "links": [
@@ -79219,7 +79214,8 @@
             "scope": "named-source"
           }
         }
-      }
+      },
+      "legacyOnly": true
     },
     "for-baptist-national-usa": {
       "name": "National Baptist • USA",
@@ -79361,9 +79357,6 @@
       },
       "stack": "National Baptist Convention, USA",
       "stackKey": "for-baptist-national-usa",
-      "familyKey": "for-baptist",
-      "family": "Baptist",
-      "familyAbout": "English exiles gathered in Amsterdam in 1609. Two recurring convictions are baptism following personal faith and local congregational government. Branches differ over how churches cooperate and who may lead. These examples cannot identify an individual’s affiliation.",
       "history": "1895 · Three organizations united. 1915 · A dispute over control of publishing divided the convention. The USA line connects local congregations through national work in missions and discipleship. Its articles draw on the New Hampshire confession. This example uses the 1853 New Hampshire confession as a historical model. The USA convention adapted that text. The model joins a free gospel invitation with perseverance and places baptism before church privileges and the Supper. Local practice can differ.",
       "about": "1895 · Three organizations united. 1915 · A dispute over control of publishing divided the convention. The USA line connects local congregations through national work in missions and discipleship. Its articles draw on the New Hampshire confession. This example uses the 1853 New Hampshire confession as a historical model. The USA convention adapted that text. The model joins a free gospel invitation with perseverance and places baptism before church privileges and the Supper. Local practice can differ. These are illustrative positions. Blank questions carry no stance.",
       "links": [
@@ -79537,7 +79530,8 @@
             "scope": "alliance-example"
           }
         }
-      }
+      },
+      "legacyOnly": true
     },
     "for-baptist-national-america": {
       "name": "National Baptist • America",
@@ -79656,9 +79650,6 @@
       },
       "stack": "National Baptist Convention of America",
       "stackKey": "for-baptist-national-america",
-      "familyKey": "for-baptist",
-      "family": "Baptist",
-      "familyAbout": "English exiles gathered in Amsterdam in 1609. Two recurring convictions are baptism following personal faith and local congregational government. Branches differ over how churches cooperate and who may lead. These examples cannot identify an individual’s affiliation.",
       "history": "1915 · The publishing dispute produced a separate convention. Christian education and publishing remained important ways to cooperate while congregations governed themselves. The convention’s mission statement identifies baptized believers and affirms the death, burial and resurrection of Jesus. Its commissions address both doctrinal disagreement and social justice. Shared theology here models a Baptist World Alliance participant. Alliance statements do not bind the convention or its churches.",
       "about": "1915 · The publishing dispute produced a separate convention. Christian education and publishing remained important ways to cooperate while congregations governed themselves. The convention’s mission statement identifies baptized believers and affirms the death, burial and resurrection of Jesus. Its commissions address both doctrinal disagreement and social justice. Shared theology here models a Baptist World Alliance participant. Alliance statements do not bind the convention or its churches. These are illustrative positions. Blank questions carry no stance.",
       "links": [
@@ -79825,7 +79816,8 @@
             "scope": "alliance-example"
           }
         }
-      }
+      },
+      "legacyOnly": true
     },
     "for-baptist-national-missionary": {
       "name": "National Missionary Baptist • America",
@@ -79938,9 +79930,6 @@
       },
       "stack": "National Missionary Baptist Convention of America",
       "stackKey": "for-baptist-national-missionary",
-      "familyKey": "for-baptist",
-      "family": "Baptist",
-      "familyAbout": "English exiles gathered in Amsterdam in 1609. Two recurring convictions are baptism following personal faith and local congregational government. Branches differ over how churches cooperate and who may lead. These examples cannot identify an individual’s affiliation.",
       "history": "1988 · A further division over the National Baptist Publishing Board led to this convention. The name refers to this specific body, not everyone using “Missionary Baptist.” The convention links evangelism and Bible teaching with economic development and mental health education. Its public mission does not settle disputed teachings about election, ordination or the last days. Shared theology here models a Baptist World Alliance participant. Alliance statements do not bind the convention or its churches.",
       "about": "1988 · A further division over the National Baptist Publishing Board led to this convention. The name refers to this specific body, not everyone using “Missionary Baptist.” The convention links evangelism and Bible teaching with economic development and mental health education. Its public mission does not settle disputed teachings about election, ordination or the last days. Shared theology here models a Baptist World Alliance participant. Alliance statements do not bind the convention or its churches. These are illustrative positions. Blank questions carry no stance.",
       "links": [
@@ -80092,7 +80081,8 @@
             "scope": "tradition-example"
           }
         }
-      }
+      },
+      "legacyOnly": true
     },
     "for-baptist-progressive": {
       "name": "Progressive National Baptist • civil rights",
@@ -80207,15 +80197,15 @@
             }
           }
         },
-        "aboutMe": "1961 · Organizers in Cincinnati gave civil and human rights a central place in their work. Its Women in Ministry initiative supports women serving as pastors. The convention’s Women in Ministry initiative supports female pastors. Its 2023 resolutions call for abolition of capital punishment and protect the freedom to choose no religion. Shared theology here models a Baptist World Alliance participant. Alliance statements do not bind the convention or its churches. These are illustrative positions. Blank questions carry no stance."
+        "aboutMe": "Present · The convention’s Women in Ministry initiative supports female pastors. Its 2023 resolutions call for abolition of capital punishment and protect the freedom to choose no religion. Shared theology here models a Baptist World Alliance participant. Alliance statements do not bind the convention or its churches. These are illustrative positions. Blank questions carry no stance."
       },
       "stack": "Progressive National Baptist",
       "stackKey": "for-baptist-progressive",
       "familyKey": "for-baptist",
       "family": "Baptist",
-      "familyAbout": "English exiles gathered in Amsterdam in 1609. Two recurring convictions are baptism following personal faith and local congregational government. Branches differ over how churches cooperate and who may lead. These examples cannot identify an individual’s affiliation.",
-      "history": "1961 · Organizers in Cincinnati gave civil and human rights a central place in their work. Its Women in Ministry initiative supports women serving as pastors. The convention’s Women in Ministry initiative supports female pastors. Its 2023 resolutions call for abolition of capital punishment and protect the freedom to choose no religion. Shared theology here models a Baptist World Alliance participant. Alliance statements do not bind the convention or its churches.",
-      "about": "1961 · Organizers in Cincinnati gave civil and human rights a central place in their work. Its Women in Ministry initiative supports women serving as pastors. The convention’s Women in Ministry initiative supports female pastors. Its 2023 resolutions call for abolition of capital punishment and protect the freedom to choose no religion. Shared theology here models a Baptist World Alliance participant. Alliance statements do not bind the convention or its churches. These are illustrative positions. Blank questions carry no stance.",
+      "familyAbout": "English exiles gathered in Amsterdam in 1609. Two recurring convictions are baptism following personal faith and local congregational government. Branches differ over how churches cooperate and who may lead. These examples cannot identify an individual’s affiliation. Open a branch for dated viewpoints. A blank question means the source leaves it open.",
+      "history": "Present · The convention’s Women in Ministry initiative supports female pastors. Its 2023 resolutions call for abolition of capital punishment and protect the freedom to choose no religion. Shared theology here models a Baptist World Alliance participant. Alliance statements do not bind the convention or its churches.",
+      "about": "Present · The convention’s Women in Ministry initiative supports female pastors. Its 2023 resolutions call for abolition of capital punishment and protect the freedom to choose no religion. Shared theology here models a Baptist World Alliance participant. Alliance statements do not bind the convention or its churches. These are illustrative positions. Blank questions carry no stance.",
       "links": [
         {
           "label": "BWA • US member directory",
@@ -80571,15 +80561,15 @@
             }
           }
         },
-        "aboutMe": "1935 · Two streams joined to form the National Association. Its account of perseverance distinguishes deliberate rejection of faith from a moment of weakness. Grace makes salvation possible for everyone in this example. A person can reject faith deliberately. A lapse alone does not amount to apostasy. Foot washing is a third ordinance, and the association distinguishes a visible return from the disputed timing of the millennium. These are illustrative positions. Blank questions carry no stance."
+        "aboutMe": "Present · Grace makes salvation possible for everyone in this example. A person can reject faith deliberately. A lapse alone does not amount to apostasy. Foot washing is a third ordinance, and the association distinguishes a visible return from the disputed timing of the millennium. These are illustrative positions. Blank questions carry no stance."
       },
       "stack": "Free Will Baptist",
       "stackKey": "for-baptist-free-will",
       "familyKey": "for-baptist",
       "family": "Baptist",
-      "familyAbout": "English exiles gathered in Amsterdam in 1609. Two recurring convictions are baptism following personal faith and local congregational government. Branches differ over how churches cooperate and who may lead. These examples cannot identify an individual’s affiliation.",
-      "history": "1935 · Two streams joined to form the National Association. Its account of perseverance distinguishes deliberate rejection of faith from a moment of weakness. Grace makes salvation possible for everyone in this example. A person can reject faith deliberately. A lapse alone does not amount to apostasy. Foot washing is a third ordinance, and the association distinguishes a visible return from the disputed timing of the millennium.",
-      "about": "1935 · Two streams joined to form the National Association. Its account of perseverance distinguishes deliberate rejection of faith from a moment of weakness. Grace makes salvation possible for everyone in this example. A person can reject faith deliberately. A lapse alone does not amount to apostasy. Foot washing is a third ordinance, and the association distinguishes a visible return from the disputed timing of the millennium. These are illustrative positions. Blank questions carry no stance.",
+      "familyAbout": "English exiles gathered in Amsterdam in 1609. Two recurring convictions are baptism following personal faith and local congregational government. Branches differ over how churches cooperate and who may lead. These examples cannot identify an individual’s affiliation. Open a branch for dated viewpoints. A blank question means the source leaves it open.",
+      "history": "Present · Grace makes salvation possible for everyone in this example. A person can reject faith deliberately. A lapse alone does not amount to apostasy. Foot washing is a third ordinance, and the association distinguishes a visible return from the disputed timing of the millennium.",
+      "about": "Present · Grace makes salvation possible for everyone in this example. A person can reject faith deliberately. A lapse alone does not amount to apostasy. Foot washing is a third ordinance, and the association distinguishes a visible return from the disputed timing of the millennium. These are illustrative positions. Blank questions carry no stance.",
       "links": [
         {
           "label": "NAFWB • What We Believe",
@@ -80823,6 +80813,1552 @@
           "ancestral-sin-inherited": {
             "source": "https://nafwb.org/site/about/what-we-believe/",
             "passage": "Man • fallen nature and personal accountability",
+            "scope": "named-source"
+          }
+        }
+      }
+    },
+    "for-baptist-southern-1925": {
+      "name": "Baptist Faith and Message (1925)",
+      "count": 19,
+      "kind": "archetype",
+      "skin": "forescapades",
+      "emblem": "images/emblems/for-baptist.svg",
+      "date": "1925",
+      "payload": {
+        "app": "capades",
+        "version": 16,
+        "skin": "forescapades",
+        "noFlash": true,
+        "archetype": "Baptist Faith and Message (1925)",
+        "profileName": "Baptist Faith and Message (1925)",
+        "aboutMe": "1925 · Slavery shaped the 1845 split that formed the SBC. Its 1925 statement calls for Sunday rest from secular work except for necessity and mercy. Compare the present emphasis on conscience. Scope is limited to the cited passages. Other topics remain unanswered.",
+        "ratings": {
+          "xfo0015": {
+            "advocacy": {
+              "written-text-alone": 90,
+              "intensity": 90
+            }
+          },
+          "xfo0017": {
+            "advocacy": {
+              "scripture-is-without-error": 90,
+              "intensity": 90
+            }
+          },
+          "xfo0108": {
+            "advocacy": {
+              "one-god": 90,
+              "intensity": 90
+            }
+          },
+          "xfo0007": {
+            "advocacy": {
+              "one-god-in-three-persons": 90,
+              "intensity": 90
+            }
+          },
+          "xfo0009": {
+            "advocacy": {
+              "true-god-and-true-man": 90,
+              "intensity": 90
+            }
+          },
+          "xfo0010": {
+            "advocacy": {
+              "conceived-by-the-holy-spirit": 90,
+              "intensity": 90
+            }
+          },
+          "xfo0024": {
+            "advocacy": {
+              "made-right-by-faith-alone": 90,
+              "intensity": 90
+            }
+          },
+          "xfo0075": {
+            "advocacy": {
+              "repentance-and-faith-in-christ-direct": 90,
+              "intensity": 90
+            }
+          },
+          "xfo0115": {
+            "advocacy": {
+              "open-to-all": 90,
+              "intensity": 90
+            }
+          },
+          "xfo0028": {
+            "advocacy": {
+              "cannot-be-lost-eternal-security": 90,
+              "intensity": 90
+            }
+          },
+          "xfo0031": {
+            "advocacy": {
+              "people-of-god-in-congregations": 90,
+              "intensity": 90
+            }
+          },
+          "xfo0036": {
+            "advocacy": {
+              "believers-baptism-only": 90,
+              "intensity": 90
+            }
+          },
+          "xfo0081": {
+            "advocacy": {
+              "baptism-faith-in-christ": 90,
+              "intensity": 90
+            }
+          },
+          "xfo0120": {
+            "advocacy": {
+              "symbolic-testimony-only": 90,
+              "intensity": 90
+            }
+          },
+          "xfo0037": {
+            "advocacy": {
+              "memorial-and-symbol-only": 90,
+              "intensity": 90
+            }
+          },
+          "xfo0074": {
+            "advocacy": {
+              "sunday": 90,
+              "intensity": 90
+            }
+          },
+          "xfo0048": {
+            "advocacy": {
+              "strict-halakhic-sabbatarian-rest": 90,
+              "intensity": 90
+            }
+          },
+          "xfo0059": {
+            "advocacy": {
+              "literal-visible-return": 90,
+              "intensity": 90
+            }
+          },
+          "xfo0092": {
+            "advocacy": {
+              "strict-secular-separation": 90,
+              "intensity": 90
+            }
+          }
+        }
+      },
+      "stack": "Southern Baptist",
+      "stackKey": "for-baptist-southern",
+      "familyKey": "for-baptist",
+      "family": "Baptist",
+      "familyAbout": "English exiles gathered in Amsterdam in 1609. Two recurring convictions are baptism following personal faith and local congregational government. Branches differ over how churches cooperate and who may lead. These examples cannot identify an individual’s affiliation. Open a branch for dated viewpoints. A blank question means the source leaves it open.",
+      "history": "1925 · Slavery shaped the 1845 split that formed the SBC. Its 1925 statement calls for Sunday rest from secular work except for necessity and mercy. Compare the present emphasis on conscience.",
+      "about": "1925 · Slavery shaped the 1845 split that formed the SBC. Its 1925 statement calls for Sunday rest from secular work except for necessity and mercy. Compare the present emphasis on conscience. Scope is limited to the cited passages. Other topics remain unanswered.",
+      "links": [
+        {
+          "label": "1925 • I–II, Scripture and God",
+          "url": "https://bfm.sbc.net/comparison-chart/"
+        },
+        {
+          "label": "SBC • 1995 resolution on origins",
+          "url": "https://www.sbc.net/resource-library/resolutions/resolution-on-racial-reconciliation-on-the-150th-anniversary-of-the-southern-baptist-convention/"
+        }
+      ],
+      "ratingEvidence": {
+        "xfo0015": {
+          "written-text-alone": {
+            "source": "https://bfm.sbc.net/comparison-chart/",
+            "passage": "1925 • I–II, Scripture and God",
+            "scope": "named-source"
+          }
+        },
+        "xfo0017": {
+          "scripture-is-without-error": {
+            "source": "https://bfm.sbc.net/comparison-chart/",
+            "passage": "1925 • I–II, Scripture and God",
+            "scope": "named-source"
+          }
+        },
+        "xfo0108": {
+          "one-god": {
+            "source": "https://bfm.sbc.net/comparison-chart/",
+            "passage": "1925 • I–II, Scripture and God",
+            "scope": "named-source"
+          }
+        },
+        "xfo0007": {
+          "one-god-in-three-persons": {
+            "source": "https://bfm.sbc.net/comparison-chart/",
+            "passage": "1925 • I–II, Scripture and God",
+            "scope": "named-source"
+          }
+        },
+        "xfo0009": {
+          "true-god-and-true-man": {
+            "source": "https://bfm.sbc.net/comparison-chart/",
+            "passage": "1925 • IV–VI and VIII, salvation",
+            "scope": "named-source"
+          }
+        },
+        "xfo0010": {
+          "conceived-by-the-holy-spirit": {
+            "source": "https://bfm.sbc.net/comparison-chart/",
+            "passage": "1925 • IV–VI and VIII, salvation",
+            "scope": "named-source"
+          }
+        },
+        "xfo0024": {
+          "made-right-by-faith-alone": {
+            "source": "https://bfm.sbc.net/comparison-chart/",
+            "passage": "1925 • IV–VI and VIII, salvation",
+            "scope": "named-source"
+          }
+        },
+        "xfo0075": {
+          "repentance-and-faith-in-christ-direct": {
+            "source": "https://bfm.sbc.net/comparison-chart/",
+            "passage": "1925 • IV–VI and VIII, salvation",
+            "scope": "named-source"
+          }
+        },
+        "xfo0115": {
+          "open-to-all": {
+            "source": "https://bfm.sbc.net/comparison-chart/",
+            "passage": "1925 • IV–VI and VIII, salvation",
+            "scope": "named-source"
+          }
+        },
+        "xfo0028": {
+          "cannot-be-lost-eternal-security": {
+            "source": "https://bfm.sbc.net/comparison-chart/",
+            "passage": "1925 • XI, perseverance",
+            "scope": "named-source"
+          }
+        },
+        "xfo0031": {
+          "people-of-god-in-congregations": {
+            "source": "https://bfm.sbc.net/comparison-chart/",
+            "passage": "1925 • XII–XIII, church and ordinances",
+            "scope": "named-source"
+          }
+        },
+        "xfo0036": {
+          "believers-baptism-only": {
+            "source": "https://bfm.sbc.net/comparison-chart/",
+            "passage": "1925 • XII–XIII, church and ordinances",
+            "scope": "named-source"
+          }
+        },
+        "xfo0081": {
+          "baptism-faith-in-christ": {
+            "source": "https://bfm.sbc.net/comparison-chart/",
+            "passage": "1925 • XII–XIII, church and ordinances",
+            "scope": "named-source"
+          }
+        },
+        "xfo0120": {
+          "symbolic-testimony-only": {
+            "source": "https://bfm.sbc.net/comparison-chart/",
+            "passage": "1925 • XII–XIII, church and ordinances",
+            "scope": "named-source"
+          }
+        },
+        "xfo0037": {
+          "memorial-and-symbol-only": {
+            "source": "https://bfm.sbc.net/comparison-chart/",
+            "passage": "1925 • XII–XIII, church and ordinances",
+            "scope": "named-source"
+          }
+        },
+        "xfo0074": {
+          "sunday": {
+            "source": "https://bfm.sbc.net/comparison-chart/",
+            "passage": "1925 • XIV, Lord’s Day",
+            "scope": "named-source"
+          }
+        },
+        "xfo0048": {
+          "strict-halakhic-sabbatarian-rest": {
+            "source": "https://bfm.sbc.net/comparison-chart/",
+            "passage": "1925 • XIV, Lord’s Day",
+            "scope": "named-source"
+          }
+        },
+        "xfo0059": {
+          "literal-visible-return": {
+            "source": "https://bfm.sbc.net/comparison-chart/",
+            "passage": "1925 • XVII, return of Christ",
+            "scope": "named-source"
+          }
+        },
+        "xfo0092": {
+          "strict-secular-separation": {
+            "source": "https://bfm.sbc.net/comparison-chart/",
+            "passage": "1925 • religious liberty",
+            "scope": "named-source"
+          }
+        }
+      }
+    },
+    "for-baptist-southern": {
+      "name": "Southern Baptist • current statement",
+      "count": 26,
+      "kind": "archetype",
+      "skin": "forescapades",
+      "emblem": "images/emblems/for-baptist.svg",
+      "date": "present",
+      "payload": {
+        "app": "capades",
+        "version": 16,
+        "skin": "forescapades",
+        "noFlash": true,
+        "archetype": "Southern Baptist • current statement",
+        "profileName": "Southern Baptist • current statement",
+        "aboutMe": "Present · The current text treats pastor, elder and overseer as one office limited to men. It leaves decisions about Sunday activities to the believer’s conscience. Scope is limited to the cited passages. Other topics remain unanswered.",
+        "ratings": {
+          "xfo0015": {
+            "advocacy": {
+              "written-text-alone": 90,
+              "intensity": 90
+            }
+          },
+          "xfo0017": {
+            "advocacy": {
+              "scripture-is-without-error": 90,
+              "intensity": 90
+            }
+          },
+          "xfo0108": {
+            "advocacy": {
+              "one-god": 90,
+              "intensity": 90
+            }
+          },
+          "xfo0007": {
+            "advocacy": {
+              "one-god-in-three-persons": 90,
+              "intensity": 90
+            }
+          },
+          "xfo0009": {
+            "advocacy": {
+              "true-god-and-true-man": 90,
+              "intensity": 90
+            }
+          },
+          "xfo0010": {
+            "advocacy": {
+              "conceived-by-the-holy-spirit": 90,
+              "intensity": 90
+            }
+          },
+          "xfo0011": {
+            "advocacy": {
+              "christ-truly-rose-bodily": 90,
+              "intensity": 90
+            }
+          },
+          "xfo0027": {
+            "advocacy": {
+              "satisfaction-vicarious-atonement": 90,
+              "intensity": 90
+            }
+          },
+          "xfo0030": {
+            "advocacy": {
+              "christ-alone-mediator": 90,
+              "intensity": 90
+            }
+          },
+          "xfo0075": {
+            "advocacy": {
+              "repentance-and-faith-in-christ-direct": 90,
+              "intensity": 90
+            }
+          },
+          "xfo0115": {
+            "advocacy": {
+              "open-to-all": 90,
+              "intensity": 90
+            }
+          },
+          "xfo0028": {
+            "advocacy": {
+              "cannot-be-lost-eternal-security": 90,
+              "intensity": 90
+            }
+          },
+          "xfo0031": {
+            "advocacy": {
+              "one-church-across-many-bodies": 90,
+              "intensity": 90,
+              "people-of-god-in-congregations": 90
+            }
+          },
+          "xfo0032": {
+            "advocacy": {
+              "congregational": 90,
+              "intensity": 90
+            }
+          },
+          "xfo0033": {
+            "advocacy": {
+              "leadership-reserved-to-men": 90,
+              "intensity": 90
+            }
+          },
+          "xfo0035": {
+            "advocacy": {
+              "two-sacraments-or-ordinances": 90,
+              "intensity": 90
+            }
+          },
+          "xfo0081": {
+            "advocacy": {
+              "baptism-faith-in-christ": 90,
+              "intensity": 90
+            }
+          },
+          "xfo0036": {
+            "advocacy": {
+              "believers-baptism-only": 90,
+              "intensity": 90
+            }
+          },
+          "xfo0120": {
+            "advocacy": {
+              "symbolic-testimony-only": 90,
+              "intensity": 90
+            }
+          },
+          "xfo0037": {
+            "advocacy": {
+              "memorial-and-symbol-only": 90,
+              "intensity": 90
+            }
+          },
+          "xfo0074": {
+            "advocacy": {
+              "sunday": 90,
+              "intensity": 90
+            }
+          },
+          "xfo0059": {
+            "advocacy": {
+              "literal-visible-return": 90,
+              "intensity": 90
+            }
+          },
+          "xfo0061": {
+            "advocacy": {
+              "hell-is-eternal": 90,
+              "intensity": 90
+            }
+          },
+          "xfo0092": {
+            "advocacy": {
+              "strict-secular-separation": 90,
+              "intensity": 90
+            }
+          },
+          "xfo0039": {
+            "advocacy": {
+              "one-man-and-one-woman": 90,
+              "intensity": 90
+            }
+          },
+          "xfo0121": {
+            "advocacy": {
+              "reserved-to-formal-marriage": 90,
+              "intensity": 90
+            }
+          }
+        }
+      },
+      "stack": "Southern Baptist",
+      "stackKey": "for-baptist-southern",
+      "familyKey": "for-baptist",
+      "family": "Baptist",
+      "familyAbout": "English exiles gathered in Amsterdam in 1609. Two recurring convictions are baptism following personal faith and local congregational government. Branches differ over how churches cooperate and who may lead. These examples cannot identify an individual’s affiliation. Open a branch for dated viewpoints. A blank question means the source leaves it open.",
+      "history": "Present · The current text treats pastor, elder and overseer as one office limited to men. It leaves decisions about Sunday activities to the believer’s conscience.",
+      "about": "Present · The current text treats pastor, elder and overseer as one office limited to men. It leaves decisions about Sunday activities to the believer’s conscience. Scope is limited to the cited passages. Other topics remain unanswered.",
+      "links": [
+        {
+          "label": "I–II, Scripture, Trinity and Christ",
+          "url": "https://bfm.sbc.net/bfm2000/"
+        }
+      ],
+      "ratingEvidence": {
+        "xfo0015": {
+          "written-text-alone": {
+            "source": "https://bfm.sbc.net/bfm2000/",
+            "passage": "I–II, Scripture, Trinity and Christ",
+            "scope": "named-source"
+          }
+        },
+        "xfo0017": {
+          "scripture-is-without-error": {
+            "source": "https://bfm.sbc.net/bfm2000/",
+            "passage": "I–II, Scripture, Trinity and Christ",
+            "scope": "named-source"
+          }
+        },
+        "xfo0108": {
+          "one-god": {
+            "source": "https://bfm.sbc.net/bfm2000/",
+            "passage": "I–II, Scripture, Trinity and Christ",
+            "scope": "named-source"
+          }
+        },
+        "xfo0007": {
+          "one-god-in-three-persons": {
+            "source": "https://bfm.sbc.net/bfm2000/",
+            "passage": "I–II, Scripture, Trinity and Christ",
+            "scope": "named-source"
+          }
+        },
+        "xfo0009": {
+          "true-god-and-true-man": {
+            "source": "https://bfm.sbc.net/bfm2000/",
+            "passage": "I–II, Scripture, Trinity and Christ",
+            "scope": "named-source"
+          }
+        },
+        "xfo0010": {
+          "conceived-by-the-holy-spirit": {
+            "source": "https://bfm.sbc.net/bfm2000/",
+            "passage": "I–II, Scripture, Trinity and Christ",
+            "scope": "named-source"
+          }
+        },
+        "xfo0011": {
+          "christ-truly-rose-bodily": {
+            "source": "https://bfm.sbc.net/bfm2000/",
+            "passage": "I–II, Scripture, Trinity and Christ",
+            "scope": "named-source"
+          }
+        },
+        "xfo0027": {
+          "satisfaction-vicarious-atonement": {
+            "source": "https://bfm.sbc.net/bfm2000/",
+            "passage": "I–II, Scripture, Trinity and Christ",
+            "scope": "named-source"
+          }
+        },
+        "xfo0030": {
+          "christ-alone-mediator": {
+            "source": "https://bfm.sbc.net/bfm2000/",
+            "passage": "I–II, Scripture, Trinity and Christ",
+            "scope": "named-source"
+          }
+        },
+        "xfo0075": {
+          "repentance-and-faith-in-christ-direct": {
+            "source": "https://bfm.sbc.net/bfm2000/",
+            "passage": "IV–V, salvation and perseverance",
+            "scope": "named-source"
+          }
+        },
+        "xfo0115": {
+          "open-to-all": {
+            "source": "https://bfm.sbc.net/bfm2000/",
+            "passage": "IV–V, salvation and perseverance",
+            "scope": "named-source"
+          }
+        },
+        "xfo0028": {
+          "cannot-be-lost-eternal-security": {
+            "source": "https://bfm.sbc.net/bfm2000/",
+            "passage": "IV–V, salvation and perseverance",
+            "scope": "named-source"
+          }
+        },
+        "xfo0031": {
+          "one-church-across-many-bodies": {
+            "source": "https://bfm.sbc.net/bfm2000/",
+            "passage": "VI, church and ministry",
+            "scope": "named-source"
+          },
+          "people-of-god-in-congregations": {
+            "source": "https://bfm.sbc.net/bfm2000/",
+            "passage": "VI, church and ministry",
+            "scope": "named-source"
+          }
+        },
+        "xfo0032": {
+          "congregational": {
+            "source": "https://bfm.sbc.net/bfm2000/",
+            "passage": "VI, church and ministry",
+            "scope": "named-source"
+          }
+        },
+        "xfo0033": {
+          "leadership-reserved-to-men": {
+            "source": "https://bfm.sbc.net/bfm2000/",
+            "passage": "VI, church and ministry",
+            "scope": "named-source"
+          }
+        },
+        "xfo0035": {
+          "two-sacraments-or-ordinances": {
+            "source": "https://bfm.sbc.net/bfm2000/",
+            "passage": "VI, church and ministry",
+            "scope": "named-source"
+          }
+        },
+        "xfo0081": {
+          "baptism-faith-in-christ": {
+            "source": "https://bfm.sbc.net/bfm2000/",
+            "passage": "VII, membership and ordinances",
+            "scope": "named-source"
+          }
+        },
+        "xfo0036": {
+          "believers-baptism-only": {
+            "source": "https://bfm.sbc.net/bfm2000/",
+            "passage": "VII, membership and ordinances",
+            "scope": "named-source"
+          }
+        },
+        "xfo0120": {
+          "symbolic-testimony-only": {
+            "source": "https://bfm.sbc.net/bfm2000/",
+            "passage": "VII, membership and ordinances",
+            "scope": "named-source"
+          }
+        },
+        "xfo0037": {
+          "memorial-and-symbol-only": {
+            "source": "https://bfm.sbc.net/bfm2000/",
+            "passage": "VII, membership and ordinances",
+            "scope": "named-source"
+          }
+        },
+        "xfo0074": {
+          "sunday": {
+            "source": "https://bfm.sbc.net/bfm2000/",
+            "passage": "VIII, Lord’s Day",
+            "scope": "named-source"
+          }
+        },
+        "xfo0059": {
+          "literal-visible-return": {
+            "source": "https://bfm.sbc.net/bfm2000/",
+            "passage": "X, last things",
+            "scope": "named-source"
+          }
+        },
+        "xfo0061": {
+          "hell-is-eternal": {
+            "source": "https://bfm.sbc.net/bfm2000/",
+            "passage": "X, last things",
+            "scope": "named-source"
+          }
+        },
+        "xfo0092": {
+          "strict-secular-separation": {
+            "source": "https://bfm.sbc.net/bfm2000/",
+            "passage": "XVII, religious liberty",
+            "scope": "named-source"
+          }
+        },
+        "xfo0039": {
+          "one-man-and-one-woman": {
+            "source": "https://bfm.sbc.net/bfm2000/",
+            "passage": "XVIII, family",
+            "scope": "named-source"
+          }
+        },
+        "xfo0121": {
+          "reserved-to-formal-marriage": {
+            "source": "https://bfm.sbc.net/bfm2000/",
+            "passage": "XVIII, family",
+            "scope": "named-source"
+          }
+        }
+      }
+    },
+    "for-baptist-american-1907": {
+      "name": "Northern Baptist • cooperation (1907)",
+      "count": 1,
+      "kind": "archetype",
+      "skin": "forescapades",
+      "emblem": "images/emblems/for-baptist.svg",
+      "date": "1907",
+      "payload": {
+        "app": "capades",
+        "version": 16,
+        "skin": "forescapades",
+        "noFlash": true,
+        "archetype": "Northern Baptist • cooperation (1907)",
+        "profileName": "Northern Baptist • cooperation (1907)",
+        "aboutMe": "1907 · The founding convention coordinated existing societies while preserving the authority of local congregations. Scope is limited to the cited passages. Other topics remain unanswered.",
+        "ratings": {
+          "xfo0032": {
+            "advocacy": {
+              "congregational": 75,
+              "intensity": 75
+            }
+          }
+        }
+      },
+      "stack": "American Baptist Churches USA",
+      "stackKey": "for-baptist-american",
+      "familyKey": "for-baptist",
+      "family": "Baptist",
+      "familyAbout": "English exiles gathered in Amsterdam in 1609. Two recurring convictions are baptism following personal faith and local congregational government. Branches differ over how churches cooperate and who may lead. These examples cannot identify an individual’s affiliation. Open a branch for dated viewpoints. A blank question means the source leaves it open.",
+      "history": "1907 · The founding convention coordinated existing societies while preserving the authority of local congregations.",
+      "about": "1907 · The founding convention coordinated existing societies while preserving the authority of local congregations. Scope is limited to the cited passages. Other topics remain unanswered.",
+      "links": [
+        {
+          "label": "Our History • formation of the Northern Baptist Convention, 1907",
+          "url": "https://www.abc-usa.org/our-history"
+        }
+      ],
+      "ratingEvidence": {
+        "xfo0032": {
+          "congregational": {
+            "source": "https://www.abc-usa.org/our-history",
+            "passage": "Our History • formation of the Northern Baptist Convention, 1907",
+            "scope": "historical-model"
+          }
+        }
+      }
+    },
+    "for-baptist-american-1922": {
+      "name": "Northern Baptist • Buffalo vote (1922)",
+      "count": 1,
+      "kind": "archetype",
+      "skin": "forescapades",
+      "emblem": "images/emblems/for-baptist.svg",
+      "date": "1922",
+      "payload": {
+        "app": "capades",
+        "version": 16,
+        "skin": "forescapades",
+        "noFlash": true,
+        "archetype": "Northern Baptist • Buffalo vote (1922)",
+        "profileName": "Northern Baptist • Buffalo vote (1922)",
+        "aboutMe": "1922 · Delegates chose the New Testament as sufficient for faith and practice over a motion to adopt the New Hampshire confession. The vote did not settle disagreements about interpreting Scripture. Scope is limited to the cited passages. Other topics remain unanswered.",
+        "ratings": {
+          "xfo0015": {
+            "advocacy": {
+              "written-text-alone": 75,
+              "intensity": 75
+            }
+          }
+        }
+      },
+      "stack": "American Baptist Churches USA",
+      "stackKey": "for-baptist-american",
+      "familyKey": "for-baptist",
+      "family": "Baptist",
+      "familyAbout": "English exiles gathered in Amsterdam in 1609. Two recurring convictions are baptism following personal faith and local congregational government. Branches differ over how churches cooperate and who may lead. These examples cannot identify an individual’s affiliation. Open a branch for dated viewpoints. A blank question means the source leaves it open.",
+      "history": "1922 · Delegates chose the New Testament as sufficient for faith and practice over a motion to adopt the New Hampshire confession. The vote did not settle disagreements about interpreting Scripture.",
+      "about": "1922 · Delegates chose the New Testament as sufficient for faith and practice over a motion to adopt the New Hampshire confession. The vote did not settle disagreements about interpreting Scripture. Scope is limited to the cited passages. Other topics remain unanswered.",
+      "links": [
+        {
+          "label": "Buffalo substitute motion and vote",
+          "url": "https://equip.sbts.edu/magazine-2/1922-northern-baptists-lose-their-confession/"
+        }
+      ],
+      "ratingEvidence": {
+        "xfo0015": {
+          "written-text-alone": {
+            "source": "https://equip.sbts.edu/magazine-2/1922-northern-baptists-lose-their-confession/",
+            "passage": "Buffalo substitute motion and vote",
+            "scope": "historical-model"
+          }
+        }
+      }
+    },
+    "for-baptist-american-1958": {
+      "name": "American Baptist • capital punishment (1958)",
+      "count": 1,
+      "kind": "archetype",
+      "skin": "forescapades",
+      "emblem": "images/emblems/for-baptist.svg",
+      "date": "1958",
+      "payload": {
+        "app": "capades",
+        "version": 16,
+        "skin": "forescapades",
+        "noFlash": true,
+        "archetype": "American Baptist • capital punishment (1958)",
+        "profileName": "American Baptist • capital punishment (1958)",
+        "aboutMe": "1958 · Renamed American Baptist Convention in 1950, the body called for abolition in a resolution traced to 1958 and 1966. The linked text incorporates later revisions. Scope is limited to the cited passages. Other topics remain unanswered.",
+        "ratings": {
+          "xfo0045": {
+            "advocacy": {
+              "the-death-penalty-is-inadmissible": 75,
+              "intensity": 75
+            }
+          }
+        }
+      },
+      "stack": "American Baptist Churches USA",
+      "stackKey": "for-baptist-american",
+      "familyKey": "for-baptist",
+      "family": "Baptist",
+      "familyAbout": "English exiles gathered in Amsterdam in 1609. Two recurring convictions are baptism following personal faith and local congregational government. Branches differ over how churches cooperate and who may lead. These examples cannot identify an individual’s affiliation. Open a branch for dated viewpoints. A blank question means the source leaves it open.",
+      "history": "1958 · Renamed American Baptist Convention in 1950, the body called for abolition in a resolution traced to 1958 and 1966. The linked text incorporates later revisions.",
+      "about": "1958 · Renamed American Baptist Convention in 1950, the body called for abolition in a resolution traced to 1958 and 1966. The linked text incorporates later revisions. Scope is limited to the cited passages. Other topics remain unanswered.",
+      "links": [
+        {
+          "label": "Capital punishment • adoption history, p. 2, and operative resolution",
+          "url": "https://www.abc-usa.org/wp-content/uploads/2019/02/Capital-Punishment.pdf"
+        },
+        {
+          "label": "ABCUSA • convention names",
+          "url": "https://www.abc-usa.org/our-history"
+        }
+      ],
+      "ratingEvidence": {
+        "xfo0045": {
+          "the-death-penalty-is-inadmissible": {
+            "source": "https://www.abc-usa.org/wp-content/uploads/2019/02/Capital-Punishment.pdf",
+            "passage": "Capital punishment • adoption history, p. 2, and operative resolution",
+            "scope": "historical-model"
+          }
+        }
+      }
+    },
+    "for-baptist-american-1972": {
+      "name": "American Baptist Churches USA • reorganization (1972)",
+      "count": 1,
+      "kind": "archetype",
+      "skin": "forescapades",
+      "emblem": "images/emblems/for-baptist.svg",
+      "date": "1972",
+      "payload": {
+        "app": "capades",
+        "version": 16,
+        "skin": "forescapades",
+        "noFlash": true,
+        "archetype": "American Baptist Churches USA • reorganization (1972)",
+        "profileName": "American Baptist Churches USA • reorganization (1972)",
+        "aboutMe": "1972 · The 1972 reorganization emphasized the congregation as the center of mission. The new name does not establish a new creed. Scope is limited to the cited passages. Other topics remain unanswered.",
+        "ratings": {
+          "xfo0031": {
+            "advocacy": {
+              "people-of-god-in-congregations": 75,
+              "intensity": 75
+            }
+          }
+        }
+      },
+      "stack": "American Baptist Churches USA",
+      "stackKey": "for-baptist-american",
+      "familyKey": "for-baptist",
+      "family": "Baptist",
+      "familyAbout": "English exiles gathered in Amsterdam in 1609. Two recurring convictions are baptism following personal faith and local congregational government. Branches differ over how churches cooperate and who may lead. These examples cannot identify an individual’s affiliation. Open a branch for dated viewpoints. A blank question means the source leaves it open.",
+      "history": "1972 · The 1972 reorganization emphasized the congregation as the center of mission. The new name does not establish a new creed.",
+      "about": "1972 · The 1972 reorganization emphasized the congregation as the center of mission. The new name does not establish a new creed. Scope is limited to the cited passages. Other topics remain unanswered.",
+      "links": [
+        {
+          "label": "Our History • 1972 reorganization and congregation-centered mission",
+          "url": "https://www.abc-usa.org/our-history"
+        }
+      ],
+      "ratingEvidence": {
+        "xfo0031": {
+          "people-of-god-in-congregations": {
+            "source": "https://www.abc-usa.org/our-history",
+            "passage": "Our History • 1972 reorganization and congregation-centered mission",
+            "scope": "historical-model"
+          }
+        }
+      }
+    },
+    "for-baptist-primitive-1832": {
+      "name": "Primitive Baptist • Black Rock Address (1832)",
+      "count": 3,
+      "kind": "archetype",
+      "skin": "forescapades",
+      "emblem": "images/emblems/for-baptist.svg",
+      "date": "1832",
+      "payload": {
+        "app": "capades",
+        "version": 16,
+        "skin": "forescapades",
+        "noFlash": true,
+        "archetype": "Primitive Baptist • Black Rock Address (1832)",
+        "profileName": "Primitive Baptist • Black Rock Address (1832)",
+        "aboutMe": "1832 · The authors challenged mission societies that concentrated decisions in a few officers. They appealed to Scripture for church order and attributed regeneration to the Spirit alone. Scope is limited to the cited passages. Other topics remain unanswered.",
+        "ratings": {
+          "xfo0015": {
+            "advocacy": {
+              "written-text-alone": 90,
+              "intensity": 90
+            }
+          },
+          "xfo0032": {
+            "advocacy": {
+              "congregational": 90,
+              "intensity": 90
+            }
+          },
+          "xfo0025": {
+            "advocacy": {
+              "irresistible-grace": 90,
+              "intensity": 90
+            }
+          }
+        }
+      },
+      "stack": "Primitive Baptist",
+      "stackKey": "for-baptist-primitive",
+      "familyKey": "for-baptist",
+      "family": "Baptist",
+      "familyAbout": "English exiles gathered in Amsterdam in 1609. Two recurring convictions are baptism following personal faith and local congregational government. Branches differ over how churches cooperate and who may lead. These examples cannot identify an individual’s affiliation. Open a branch for dated viewpoints. A blank question means the source leaves it open.",
+      "history": "1832 · The authors challenged mission societies that concentrated decisions in a few officers. They appealed to Scripture for church order and attributed regeneration to the Spirit alone.",
+      "about": "1832 · The authors challenged mission societies that concentrated decisions in a few officers. They appealed to Scripture for church order and attributed regeneration to the Spirit alone. Scope is limited to the cited passages. Other topics remain unanswered.",
+      "links": [
+        {
+          "label": "Scriptural authority for order and practice",
+          "url": "https://pbokc.org/blackrock/"
+        }
+      ],
+      "ratingEvidence": {
+        "xfo0015": {
+          "written-text-alone": {
+            "source": "https://pbokc.org/blackrock/",
+            "passage": "Scriptural authority for order and practice",
+            "scope": "named-source"
+          }
+        },
+        "xfo0032": {
+          "congregational": {
+            "source": "https://pbokc.org/blackrock/",
+            "passage": "Mission societies • equal voice in calling ministers",
+            "scope": "named-source"
+          }
+        },
+        "xfo0025": {
+          "irresistible-grace": {
+            "source": "https://pbokc.org/blackrock/",
+            "passage": "Protracted meetings • regeneration by the Spirit",
+            "scope": "named-source"
+          }
+        }
+      }
+    },
+    "for-baptist-primitive-1900": {
+      "name": "Primitive Baptist • Fulton confession (1900)",
+      "count": 11,
+      "kind": "archetype",
+      "skin": "forescapades",
+      "emblem": "images/emblems/for-baptist.svg",
+      "date": "1900",
+      "payload": {
+        "app": "capades",
+        "version": 16,
+        "skin": "forescapades",
+        "noFlash": true,
+        "archetype": "Primitive Baptist • Fulton confession (1900)",
+        "profileName": "Primitive Baptist • Fulton confession (1900)",
+        "aboutMe": "1900 · The Fulton assembly received a version of the earlier London confession with explanatory notes. It linked effectual calling to justification and perseverance. The English text remains a separate historical record. Scope is limited to the cited passages. Other topics remain unanswered.",
+        "ratings": {
+          "xfo0015": {
+            "advocacy": {
+              "written-text-alone": 90,
+              "intensity": 90
+            }
+          },
+          "xfo0016": {
+            "advocacy": {
+              "the-canon-is-the-christian-bible": 90,
+              "intensity": 90
+            }
+          },
+          "xfo0108": {
+            "advocacy": {
+              "one-god": 90,
+              "intensity": 90
+            }
+          },
+          "xfo0007": {
+            "advocacy": {
+              "one-god-in-three-persons": 90,
+              "intensity": 90
+            }
+          },
+          "xfo0009": {
+            "advocacy": {
+              "true-god-and-true-man": 90,
+              "intensity": 90
+            }
+          },
+          "xfo0010": {
+            "advocacy": {
+              "conceived-by-the-holy-spirit": 90,
+              "intensity": 90
+            }
+          },
+          "xfo0025": {
+            "advocacy": {
+              "irresistible-grace": 90,
+              "intensity": 90
+            }
+          },
+          "xfo0024": {
+            "advocacy": {
+              "made-right-by-faith-alone": 90,
+              "intensity": 90
+            }
+          },
+          "xfo0028": {
+            "advocacy": {
+              "cannot-be-lost-eternal-security": 90,
+              "intensity": 90
+            }
+          },
+          "xfo0036": {
+            "advocacy": {
+              "believers-baptism-only": 90,
+              "intensity": 90
+            }
+          },
+          "xfo0120": {
+            "advocacy": {
+              "symbolic-testimony-only": 90,
+              "intensity": 90
+            }
+          }
+        }
+      },
+      "stack": "Primitive Baptist",
+      "stackKey": "for-baptist-primitive",
+      "familyKey": "for-baptist",
+      "family": "Baptist",
+      "familyAbout": "English exiles gathered in Amsterdam in 1609. Two recurring convictions are baptism following personal faith and local congregational government. Branches differ over how churches cooperate and who may lead. These examples cannot identify an individual’s affiliation. Open a branch for dated viewpoints. A blank question means the source leaves it open.",
+      "history": "1900 · The Fulton assembly received a version of the earlier London confession with explanatory notes. It linked effectual calling to justification and perseverance. The English text remains a separate historical record.",
+      "about": "1900 · The Fulton assembly received a version of the earlier London confession with explanatory notes. It linked effectual calling to justification and perseverance. The English text remains a separate historical record. Scope is limited to the cited passages. Other topics remain unanswered.",
+      "links": [
+        {
+          "label": "I–II, Scripture and Trinity",
+          "url": "https://www.reformedontheweb.com/confessions/fulton-confession.pdf"
+        },
+        {
+          "label": "XXIX §§1–3, baptism",
+          "url": "https://primitivebaptist.net/Articles/Historical-Confessions/fulton-confession-1900.pdf#page=31"
+        }
+      ],
+      "ratingEvidence": {
+        "xfo0015": {
+          "written-text-alone": {
+            "source": "https://www.reformedontheweb.com/confessions/fulton-confession.pdf",
+            "passage": "I–II, Scripture and Trinity",
+            "scope": "named-source"
+          }
+        },
+        "xfo0016": {
+          "the-canon-is-the-christian-bible": {
+            "source": "https://www.reformedontheweb.com/confessions/fulton-confession.pdf",
+            "passage": "I–II, Scripture and Trinity",
+            "scope": "named-source"
+          }
+        },
+        "xfo0108": {
+          "one-god": {
+            "source": "https://www.reformedontheweb.com/confessions/fulton-confession.pdf",
+            "passage": "I–II, Scripture and Trinity",
+            "scope": "named-source"
+          }
+        },
+        "xfo0007": {
+          "one-god-in-three-persons": {
+            "source": "https://www.reformedontheweb.com/confessions/fulton-confession.pdf",
+            "passage": "I–II, Scripture and Trinity",
+            "scope": "named-source"
+          }
+        },
+        "xfo0009": {
+          "true-god-and-true-man": {
+            "source": "https://www.reformedontheweb.com/confessions/fulton-confession.pdf",
+            "passage": "VIII §2, incarnation",
+            "scope": "named-source"
+          }
+        },
+        "xfo0010": {
+          "conceived-by-the-holy-spirit": {
+            "source": "https://www.reformedontheweb.com/confessions/fulton-confession.pdf",
+            "passage": "VIII §2, incarnation",
+            "scope": "named-source"
+          }
+        },
+        "xfo0025": {
+          "irresistible-grace": {
+            "source": "https://www.reformedontheweb.com/confessions/fulton-confession.pdf",
+            "passage": "X §1 and XI §§1–2, calling and justification",
+            "scope": "named-source"
+          }
+        },
+        "xfo0024": {
+          "made-right-by-faith-alone": {
+            "source": "https://www.reformedontheweb.com/confessions/fulton-confession.pdf",
+            "passage": "X §1 and XI §§1–2, calling and justification",
+            "scope": "named-source"
+          }
+        },
+        "xfo0028": {
+          "cannot-be-lost-eternal-security": {
+            "source": "https://www.reformedontheweb.com/confessions/fulton-confession.pdf",
+            "passage": "XVII §1, perseverance",
+            "scope": "named-source"
+          }
+        },
+        "xfo0036": {
+          "believers-baptism-only": {
+            "source": "https://primitivebaptist.net/Articles/Historical-Confessions/fulton-confession-1900.pdf#page=31",
+            "passage": "XXIX §§1–3, baptism",
+            "scope": "named-source"
+          }
+        },
+        "xfo0120": {
+          "symbolic-testimony-only": {
+            "source": "https://primitivebaptist.net/Articles/Historical-Confessions/fulton-confession-1900.pdf#page=31",
+            "passage": "XXIX §§1–3, baptism",
+            "scope": "named-source"
+          }
+        }
+      }
+    },
+    "for-baptist-primitive-2017": {
+      "name": "Primitive Baptist • Mississippi practice (2017)",
+      "count": 3,
+      "kind": "archetype",
+      "skin": "forescapades",
+      "emblem": "images/emblems/for-baptist.svg",
+      "date": "2017",
+      "payload": {
+        "app": "capades",
+        "version": 16,
+        "skin": "forescapades",
+        "noFlash": true,
+        "archetype": "Primitive Baptist • Mississippi practice (2017)",
+        "profileName": "Primitive Baptist • Mississippi practice (2017)",
+        "aboutMe": "2017 · A regional account records locally chosen elders, a cappella hymns and foot washing alongside communion. The date identifies the published observation. Scope is limited to the cited passages. Other topics remain unanswered.",
+        "ratings": {
+          "xfo0031": {
+            "advocacy": {
+              "people-of-god-in-congregations": 75,
+              "intensity": 75
+            }
+          },
+          "xfo0032": {
+            "advocacy": {
+              "congregational": 75,
+              "intensity": 75
+            }
+          },
+          "xfo0054": {
+            "advocacy": {
+              "voices-only-no-instruments": 75,
+              "intensity": 75
+            }
+          }
+        }
+      },
+      "stack": "Primitive Baptist",
+      "stackKey": "for-baptist-primitive",
+      "familyKey": "for-baptist",
+      "family": "Baptist",
+      "familyAbout": "English exiles gathered in Amsterdam in 1609. Two recurring convictions are baptism following personal faith and local congregational government. Branches differ over how churches cooperate and who may lead. These examples cannot identify an individual’s affiliation. Open a branch for dated viewpoints. A blank question means the source leaves it open.",
+      "history": "2017 · A regional account records locally chosen elders, a cappella hymns and foot washing alongside communion. The date identifies the published observation.",
+      "about": "2017 · A regional account records locally chosen elders, a cappella hymns and foot washing alongside communion. The date identifies the published observation. Scope is limited to the cited passages. Other topics remain unanswered.",
+      "links": [
+        {
+          "label": "Closing paragraphs on congregations, elders and worship",
+          "url": "https://mississippiencyclopedia.org/entries/primitive-baptists/"
+        }
+      ],
+      "ratingEvidence": {
+        "xfo0031": {
+          "people-of-god-in-congregations": {
+            "source": "https://mississippiencyclopedia.org/entries/primitive-baptists/",
+            "passage": "Closing paragraphs on congregations, elders and worship",
+            "scope": "historical-model"
+          }
+        },
+        "xfo0032": {
+          "congregational": {
+            "source": "https://mississippiencyclopedia.org/entries/primitive-baptists/",
+            "passage": "Closing paragraphs on congregations, elders and worship",
+            "scope": "historical-model"
+          }
+        },
+        "xfo0054": {
+          "voices-only-no-instruments": {
+            "source": "https://mississippiencyclopedia.org/entries/primitive-baptists/",
+            "passage": "Closing paragraphs on congregations, elders and worship",
+            "scope": "historical-model"
+          }
+        }
+      }
+    },
+    "for-baptist-free-will-1969": {
+      "name": "Free Will Baptist • perseverance (1969)",
+      "count": 2,
+      "kind": "archetype",
+      "skin": "forescapades",
+      "emblem": "images/emblems/for-baptist.svg",
+      "date": "1969",
+      "payload": {
+        "app": "capades",
+        "version": 16,
+        "skin": "forescapades",
+        "noFlash": true,
+        "archetype": "Free Will Baptist • perseverance (1969)",
+        "profileName": "Free Will Baptist • perseverance (1969)",
+        "aboutMe": "1969 · The national association formed in 1935. Its 1969 appendix grounds salvation in faith and recognizes that believers can cease to trust Christ. It also allows for repentance and restoration. Scope is limited to the cited passages. Other topics remain unanswered.",
+        "ratings": {
+          "xfo0024": {
+            "advocacy": {
+              "made-right-by-faith-alone": 90,
+              "intensity": 90
+            }
+          },
+          "xfo0028": {
+            "advocacy": {
+              "lost-only-by-final-apostasy": 90,
+              "intensity": 90
+            }
+          }
+        }
+      },
+      "stack": "Free Will Baptist",
+      "stackKey": "for-baptist-free-will",
+      "familyKey": "for-baptist",
+      "family": "Baptist",
+      "familyAbout": "English exiles gathered in Amsterdam in 1609. Two recurring convictions are baptism following personal faith and local congregational government. Branches differ over how churches cooperate and who may lead. These examples cannot identify an individual’s affiliation. Open a branch for dated viewpoints. A blank question means the source leaves it open.",
+      "history": "1969 · The national association formed in 1935. Its 1969 appendix grounds salvation in faith and recognizes that believers can cease to trust Christ. It also allows for repentance and restoration.",
+      "about": "1969 · The national association formed in 1935. Its 1969 appendix grounds salvation in faith and recognizes that believers can cease to trust Christ. It also allows for repentance and restoration. Scope is limited to the cited passages. Other topics remain unanswered.",
+      "links": [
+        {
+          "label": "Appendix XIII, July 1969, §§1–4",
+          "url": "https://nafwb.org/site/wp-content/uploads/2022/10/2016-FWB-Treatise.pdf"
+        }
+      ],
+      "ratingEvidence": {
+        "xfo0024": {
+          "made-right-by-faith-alone": {
+            "source": "https://nafwb.org/site/wp-content/uploads/2022/10/2016-FWB-Treatise.pdf",
+            "passage": "Appendix XIII, July 1969, §§1–4",
+            "scope": "named-source"
+          }
+        },
+        "xfo0028": {
+          "lost-only-by-final-apostasy": {
+            "source": "https://nafwb.org/site/wp-content/uploads/2022/10/2016-FWB-Treatise.pdf",
+            "passage": "Appendix XIII, July 1969, §§1–4",
+            "scope": "named-source"
+          }
+        }
+      }
+    },
+    "for-baptist-free-will-1979": {
+      "name": "Free Will Baptist • inspiration (1979)",
+      "count": 2,
+      "kind": "archetype",
+      "skin": "forescapades",
+      "emblem": "images/emblems/for-baptist.svg",
+      "date": "1979",
+      "payload": {
+        "app": "capades",
+        "version": 16,
+        "skin": "forescapades",
+        "noFlash": true,
+        "archetype": "Free Will Baptist • inspiration (1979)",
+        "profileName": "Free Will Baptist • inspiration (1979)",
+        "aboutMe": "1979 · A 1979 appendix applies inerrancy even to claims about history and the natural world. The accompanying discussion of tongues does not decide every question about spiritual gifts. Scope is limited to the cited passages. Other topics remain unanswered.",
+        "ratings": {
+          "xfo0015": {
+            "advocacy": {
+              "written-text-alone": 90,
+              "intensity": 90
+            }
+          },
+          "xfo0017": {
+            "advocacy": {
+              "scripture-is-without-error": 90,
+              "intensity": 90
+            }
+          }
+        }
+      },
+      "stack": "Free Will Baptist",
+      "stackKey": "for-baptist-free-will",
+      "familyKey": "for-baptist",
+      "family": "Baptist",
+      "familyAbout": "English exiles gathered in Amsterdam in 1609. Two recurring convictions are baptism following personal faith and local congregational government. Branches differ over how churches cooperate and who may lead. These examples cannot identify an individual’s affiliation. Open a branch for dated viewpoints. A blank question means the source leaves it open.",
+      "history": "1979 · A 1979 appendix applies inerrancy even to claims about history and the natural world. The accompanying discussion of tongues does not decide every question about spiritual gifts.",
+      "about": "1979 · A 1979 appendix applies inerrancy even to claims about history and the natural world. The accompanying discussion of tongues does not decide every question about spiritual gifts. Scope is limited to the cited passages. Other topics remain unanswered.",
+      "links": [
+        {
+          "label": "Appendix I, July 1979, verbal inspiration and authority",
+          "url": "https://nafwb.org/site/wp-content/uploads/2022/10/2016-FWB-Treatise.pdf"
+        }
+      ],
+      "ratingEvidence": {
+        "xfo0015": {
+          "written-text-alone": {
+            "source": "https://nafwb.org/site/wp-content/uploads/2022/10/2016-FWB-Treatise.pdf",
+            "passage": "Appendix I, July 1979, verbal inspiration and authority",
+            "scope": "named-source"
+          }
+        },
+        "xfo0017": {
+          "scripture-is-without-error": {
+            "source": "https://nafwb.org/site/wp-content/uploads/2022/10/2016-FWB-Treatise.pdf",
+            "passage": "Appendix I, July 1979, verbal inspiration and authority",
+            "scope": "named-source"
+          }
+        }
+      }
+    },
+    "for-baptist-free-will-2008": {
+      "name": "Free Will Baptist • marriage (2008)",
+      "count": 3,
+      "kind": "archetype",
+      "skin": "forescapades",
+      "emblem": "images/emblems/for-baptist.svg",
+      "date": "2008",
+      "payload": {
+        "app": "capades",
+        "version": 16,
+        "skin": "forescapades",
+        "noFlash": true,
+        "archetype": "Free Will Baptist • marriage (2008)",
+        "profileName": "Free Will Baptist • marriage (2008)",
+        "aboutMe": "2008 · The 2008 appendix defines marriage as a lifelong union of a man and a woman and reserves sexual intimacy for that union. Scope is limited to the cited passages. Other topics remain unanswered.",
+        "ratings": {
+          "xfo0039": {
+            "advocacy": {
+              "one-man-and-one-woman": 90,
+              "intensity": 90
+            }
+          },
+          "xfo0043": {
+            "advocacy": {
+              "marriage-man-and-woman-only": 90,
+              "intensity": 90
+            }
+          },
+          "xfo0121": {
+            "advocacy": {
+              "reserved-to-formal-marriage": 90,
+              "intensity": 90
+            }
+          }
+        }
+      },
+      "stack": "Free Will Baptist",
+      "stackKey": "for-baptist-free-will",
+      "familyKey": "for-baptist",
+      "family": "Baptist",
+      "familyAbout": "English exiles gathered in Amsterdam in 1609. Two recurring convictions are baptism following personal faith and local congregational government. Branches differ over how churches cooperate and who may lead. These examples cannot identify an individual’s affiliation. Open a branch for dated viewpoints. A blank question means the source leaves it open.",
+      "history": "2008 · The 2008 appendix defines marriage as a lifelong union of a man and a woman and reserves sexual intimacy for that union.",
+      "about": "2008 · The 2008 appendix defines marriage as a lifelong union of a man and a woman and reserves sexual intimacy for that union. Scope is limited to the cited passages. Other topics remain unanswered.",
+      "links": [
+        {
+          "label": "Appendix IV §I, July 2008, marriage and family",
+          "url": "https://nafwb.org/site/wp-content/uploads/2022/10/2016-FWB-Treatise.pdf"
+        }
+      ],
+      "ratingEvidence": {
+        "xfo0039": {
+          "one-man-and-one-woman": {
+            "source": "https://nafwb.org/site/wp-content/uploads/2022/10/2016-FWB-Treatise.pdf",
+            "passage": "Appendix IV §I, July 2008, marriage and family",
+            "scope": "named-source"
+          }
+        },
+        "xfo0043": {
+          "marriage-man-and-woman-only": {
+            "source": "https://nafwb.org/site/wp-content/uploads/2022/10/2016-FWB-Treatise.pdf",
+            "passage": "Appendix IV §I, July 2008, marriage and family",
+            "scope": "named-source"
+          }
+        },
+        "xfo0121": {
+          "reserved-to-formal-marriage": {
+            "source": "https://nafwb.org/site/wp-content/uploads/2022/10/2016-FWB-Treatise.pdf",
+            "passage": "Appendix IV §I, July 2008, marriage and family",
+            "scope": "named-source"
+          }
+        }
+      }
+    },
+    "for-baptist-progressive-1961": {
+      "name": "Progressive National • founding (1961)",
+      "count": 1,
+      "kind": "archetype",
+      "skin": "forescapades",
+      "emblem": "images/emblems/for-baptist.svg",
+      "date": "1961",
+      "payload": {
+        "app": "capades",
+        "version": 16,
+        "skin": "forescapades",
+        "noFlash": true,
+        "archetype": "Progressive National • founding (1961)",
+        "profileName": "Progressive National • founding (1961)",
+        "aboutMe": "1961 · The founding movement emphasized civil rights and religious liberty free of government imposition. The rating captures this principle alone. Scope is limited to the cited passages. Other topics remain unanswered.",
+        "ratings": {
+          "xfo0092": {
+            "advocacy": {
+              "strict-secular-separation": 75,
+              "intensity": 75
+            }
+          }
+        }
+      },
+      "stack": "Progressive National Baptist",
+      "stackKey": "for-baptist-progressive",
+      "familyKey": "for-baptist",
+      "family": "Baptist",
+      "familyAbout": "English exiles gathered in Amsterdam in 1609. Two recurring convictions are baptism following personal faith and local congregational government. Branches differ over how churches cooperate and who may lead. These examples cannot identify an individual’s affiliation. Open a branch for dated viewpoints. A blank question means the source leaves it open.",
+      "history": "1961 · The founding movement emphasized civil rights and religious liberty free of government imposition. The rating captures this principle alone.",
+      "about": "1961 · The founding movement emphasized civil rights and religious liberty free of government imposition. The rating captures this principle alone. Scope is limited to the cited passages. Other topics remain unanswered.",
+      "links": [
+        {
+          "label": "African American Baptists • origins of PNBC in 1961",
+          "url": "https://equip.sbts.edu/publications/magazine/a-confessing-people-a-brief-history-of-baptist-confessions-of-faith/"
+        }
+      ],
+      "ratingEvidence": {
+        "xfo0092": {
+          "strict-secular-separation": {
+            "source": "https://equip.sbts.edu/publications/magazine/a-confessing-people-a-brief-history-of-baptist-confessions-of-faith/",
+            "passage": "African American Baptists • origins of PNBC in 1961",
+            "scope": "historical-model"
+          }
+        }
+      }
+    },
+    "for-baptist-progressive-2009": {
+      "name": "Progressive National • constitutional text (2009)",
+      "count": 2,
+      "kind": "archetype",
+      "skin": "forescapades",
+      "emblem": "images/emblems/for-baptist.svg",
+      "date": "2009",
+      "payload": {
+        "app": "capades",
+        "version": 16,
+        "skin": "forescapades",
+        "noFlash": true,
+        "archetype": "Progressive National • constitutional text (2009)",
+        "profileName": "Progressive National • constitutional text (2009)",
+        "aboutMe": "2009 · The constitution adopted in 1962 is shown in its 2009 amended edition. Its preamble links New Testament sufficiency for church order to majority rule. Scope is limited to the cited passages. Other topics remain unanswered.",
+        "ratings": {
+          "xfo0015": {
+            "advocacy": {
+              "written-text-alone": 90,
+              "intensity": 90
+            }
+          },
+          "xfo0032": {
+            "advocacy": {
+              "congregational": 90,
+              "intensity": 90
+            }
+          }
+        }
+      },
+      "stack": "Progressive National Baptist",
+      "stackKey": "for-baptist-progressive",
+      "familyKey": "for-baptist",
+      "family": "Baptist",
+      "familyAbout": "English exiles gathered in Amsterdam in 1609. Two recurring convictions are baptism following personal faith and local congregational government. Branches differ over how churches cooperate and who may lead. These examples cannot identify an individual’s affiliation. Open a branch for dated viewpoints. A blank question means the source leaves it open.",
+      "history": "2009 · The constitution adopted in 1962 is shown in its 2009 amended edition. Its preamble links New Testament sufficiency for church order to majority rule.",
+      "about": "2009 · The constitution adopted in 1962 is shown in its 2009 amended edition. Its preamble links New Testament sufficiency for church order to majority rule. Scope is limited to the cited passages. Other topics remain unanswered.",
+      "links": [
+        {
+          "label": "Preamble, p. 2, as amended August 2009",
+          "url": "https://www.pnbc.org/assets/uploads/2019/02/PNBC_ConstitutionByLaws.pdf"
+        }
+      ],
+      "ratingEvidence": {
+        "xfo0015": {
+          "written-text-alone": {
+            "source": "https://www.pnbc.org/assets/uploads/2019/02/PNBC_ConstitutionByLaws.pdf",
+            "passage": "Preamble, p. 2, as amended August 2009",
+            "scope": "named-source"
+          }
+        },
+        "xfo0032": {
+          "congregational": {
+            "source": "https://www.pnbc.org/assets/uploads/2019/02/PNBC_ConstitutionByLaws.pdf",
+            "passage": "Preamble, p. 2, as amended August 2009",
+            "scope": "named-source"
+          }
+        }
+      }
+    },
+    "for-baptist-progressive-2023": {
+      "name": "Progressive National • public resolutions (2023)",
+      "count": 2,
+      "kind": "archetype",
+      "skin": "forescapades",
+      "emblem": "images/emblems/for-baptist.svg",
+      "date": "2023",
+      "payload": {
+        "app": "capades",
+        "version": 16,
+        "skin": "forescapades",
+        "noFlash": true,
+        "archetype": "Progressive National • public resolutions (2023)",
+        "profileName": "Progressive National • public resolutions (2023)",
+        "aboutMe": "2023 · Two resolutions defend the freedom to choose no religion and call for abolition of state and federal capital punishment. Scope is limited to the cited passages. Other topics remain unanswered.",
+        "ratings": {
+          "xfo0045": {
+            "advocacy": {
+              "the-death-penalty-is-inadmissible": 90,
+              "intensity": 90
+            }
+          },
+          "xfo0122": {
+            "advocacy": {
+              "full-civil-freedom-to-leave": 90,
+              "intensity": 90
+            }
+          }
+        }
+      },
+      "stack": "Progressive National Baptist",
+      "stackKey": "for-baptist-progressive",
+      "familyKey": "for-baptist",
+      "family": "Baptist",
+      "familyAbout": "English exiles gathered in Amsterdam in 1609. Two recurring convictions are baptism following personal faith and local congregational government. Branches differ over how churches cooperate and who may lead. These examples cannot identify an individual’s affiliation. Open a branch for dated viewpoints. A blank question means the source leaves it open.",
+      "history": "2023 · Two resolutions defend the freedom to choose no religion and call for abolition of state and federal capital punishment.",
+      "about": "2023 · Two resolutions defend the freedom to choose no religion and call for abolition of state and federal capital punishment. Scope is limited to the cited passages. Other topics remain unanswered.",
+      "links": [
+        {
+          "label": "Capital punishment resolution, p. 3, item iv",
+          "url": "https://pnbc.org/wp-content/uploads/2023/09/PNBC-2023-Resolution-on-the-American-Capital-Punishment-System.pdf#page=2"
+        },
+        {
+          "label": "Religious freedom resolution, p. 2, first resolve",
+          "url": "https://pnbc.org/wp-content/uploads/2023/09/RESOLUTION-ON-RELIGIOUS-FREEDOM-AND-WHITE-CHRISTIAN-NATIONALISM.pdf#page=1"
+        }
+      ],
+      "ratingEvidence": {
+        "xfo0045": {
+          "the-death-penalty-is-inadmissible": {
+            "source": "https://pnbc.org/wp-content/uploads/2023/09/PNBC-2023-Resolution-on-the-American-Capital-Punishment-System.pdf#page=2",
+            "passage": "Capital punishment resolution, p. 3, item iv",
+            "scope": "named-source"
+          }
+        },
+        "xfo0122": {
+          "full-civil-freedom-to-leave": {
+            "source": "https://pnbc.org/wp-content/uploads/2023/09/RESOLUTION-ON-RELIGIOUS-FREEDOM-AND-WHITE-CHRISTIAN-NATIONALISM.pdf#page=1",
+            "passage": "Religious freedom resolution, p. 2, first resolve",
             "scope": "named-source"
           }
         }

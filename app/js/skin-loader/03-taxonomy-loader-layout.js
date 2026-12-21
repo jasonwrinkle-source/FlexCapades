@@ -1506,6 +1506,22 @@
       summary.style.cssText = "padding:.7rem;cursor:pointer;font-weight:600;white-space:normal";
       summary.textContent = samples[keys[0]].stack;
       details.appendChild(summary);
+      if (keys.length > 1 && typeof window.SX.SX_LOAD_SAMPLES === "function") {
+        var compare = document.createElement("button");
+        compare.type = "button";
+        compare.className = "sample-profile-choice sample-branch-load-all";
+        compare.textContent = "Load this history (" + keys.length + " profiles)";
+        compare.setAttribute("aria-label", "Load " + summary.textContent + " history, oldest first");
+        compare.addEventListener("click", async function () {
+          compare.disabled = true;
+          try {
+            await window.SX.SX_LOAD_SAMPLES(parent, keys.slice());
+          } finally {
+            compare.disabled = false;
+          }
+        });
+        details.appendChild(compare);
+      }
       keys.forEach(function (key) {
         var history = document.createElement("p");
         history.style.cssText = roots.style.cssText;
