@@ -1573,6 +1573,12 @@ const room = require("../app/js/modules/10h-sentinel-room.js");
       "open Room controls drawer is tight dual-column (Jason 2026-12-21)");
     assert.match(drawerCss, /@media\(max-width:620px\)\{\s*#sxSentinelRoom \[data-room-controls-drawer\]\[open\]\{grid-template-columns:minmax\(0,1fr\)\}/,
       "dual column collapses to one column on narrow screens");
+    assert.match(roomSrc, /data-ui-tooltip="' \+\s*esc\(\(s\.info\.approval \? "Joiners wait for approval\./,
+      "drawer grey explanation moved into hover tip (Jason 2026-12-21)");
+    assert.ok(!roomSrc.includes('">Room code <strong') || roomSrc.includes("key phrase <strong>"),
+      "room code and key phrase stay visible, explanation in tip");
+    assert.match(roomSrc, /data-room-link data-ui-tooltip="The key is in the part after #/,
+      "join-link explanation is a hover tip, link itself stays visible");
     assert.match(roomSrc, /html = controlsHtml \+ mainPromptHtml \+ topicHtml \+ floorHtml\(s\) \+ topicFinderHtml\(s\) \+ identityHtml \+[\s\S]*agendaPreview[\s\S]*shareHtml \+ nudge \+ leaveHtml/,
       "Room controls drawer underneath QR heading for host/co-host, then Copy prompt, widget, hold-to-talk, Find/Choose, banner, agenda (Jason 2026-12-21)");
     assert.match(roomSrc, /facilitatorHtml \+ headerHtml \+ lobbyHtml \+ waitingHtml \+ pendingHtml \+[\s\S]*breakoutHtml\(s, "controls"\)/,

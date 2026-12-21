@@ -12641,14 +12641,18 @@
             return;
         }
         if (canControlRoom(s)) {
-            headerHtml += '<p class="safety-hint">Room code <strong style="font-size:1.4em">' + esc(s.code) + '</strong> · ' +
-                (s.role === "host" && s.phrase ? 'key phrase <strong>' + esc(s.phrase) + '</strong>'
-                    : s.role === "host" ? '<strong>Host controls inherited</strong> — the QR at the top and the link below still join this room'
-                    : 'hosted by ' + esc(s.info.hostName || "the host")) + '<br>' +
-                (s.info.approval ? "Joiners wait for approval. " : "Roster guests require host approval. Open rooms admit up to capacity. ") +
+            /* Grey explanation lives in the hover tip, not as
+               visible drawer text (Jason, 2026-12-21); code, key
+               phrase and link stay visible — they are the info. */
+            headerHtml += '<p class="safety-hint" data-ui-tooltip="' +
+                esc((s.info.approval ? "Joiners wait for approval. " : "Roster guests require host approval. Open rooms admit up to capacity. ") +
                 "Client profiles relay to the host by default (agenda topics) and load here; participants may go private/Veil or share wider with " +
-                (roomShareCeiling(s.info) === "group" ? "the whole group." : "the host only.") + "</p>" +
-                '<p class="safety-hint" data-room-link></p>';
+                (roomShareCeiling(s.info) === "group" ? "the whole group." : "the host only.")) +
+                '">Room code <strong style="font-size:1.4em">' + esc(s.code) + '</strong> · ' +
+                (s.role === "host" && s.phrase ? 'key phrase <strong>' + esc(s.phrase) + '</strong>'
+                    : s.role === "host" ? '<strong>Host controls inherited</strong>'
+                    : 'hosted by ' + esc(s.info.hostName || "the host")) + "</p>" +
+                '<p class="safety-hint" data-room-link data-ui-tooltip="The key is in the part after #, which never reaches the server."></p>';
         } else {
             headerHtml += '<p class="safety-hint">Room <strong>' + esc(s.code) + '</strong> · hosted by ' + esc(s.info.hostName || "the host") + " · " +
                 "your profile relays to the host by default (agenda topics); change or widen sharing with " +
@@ -12735,9 +12739,9 @@
             agendaHtml += '</ol><p class="safety-hint" data-room-clock></p>';
         }
         var dupSeats = duplicateProfileSeats(s);
-        rosterHtml = '<p class="safety-hint"><strong data-ui-tooltip="Actual joined seats; plan profiles are source material until they join.">Live in this room</strong>' +
+        rosterHtml = '<p class="safety-hint"><strong data-ui-tooltip="Actual joined seats; plan profiles are source material until they join.' +
             (dupSeats.length ? ' Multiple enrolled devices sync as one profile.' : '') +
-            '</p><ul class="gw-link-log" data-room-members>' + membersHtml(s, labels) + "</ul>";
+            '">Live in this room</strong></p><ul class="gw-link-log" data-room-members>' + membersHtml(s, labels) + "</ul>";
         var waitingHtml = "";
         var waitingCount = 0;
         if (s.role === "host" || isCohost(s)) {
@@ -12746,10 +12750,9 @@
                 return id !== s.me && !s.members[id].admitted;
             });
             waitingCount = waiting.length;
-            waitingHtml = '<div data-room-cap><p class="safety-hint"><strong>' +
+            waitingHtml = '<div data-room-cap><p class="safety-hint" data-ui-tooltip="Distinct people staged or admitted count once; a second device with the same profile and a console-only host consume no extra slot. Members never pay — the host or organization does."><strong>' +
                 esc(roomCapSummaryText(capState)) + '</strong> ' +
-                (capState.roster ? 'Guests inside cap: '+capState.guestCount+' / '+capState.guestLimit+'. ' : '') +
-                'Distinct people staged or admitted count once; a second device with the same profile and a console-only host consume no extra slot. Members never pay — the host or organization does.</p>';
+                (capState.roster ? 'Guests inside cap: '+capState.guestCount+' / '+capState.guestLimit+'.' : '') + '</p>';
             if (waiting.length) {
                 waitingHtml += '<div data-room-waiting><p class="safety-hint"><strong>Waiting at the door</strong></p><ul class="gw-link-log">' +
                     waiting.map(function (id) {
@@ -12872,12 +12875,11 @@
         var nudge = nudgeHtml(s);
         var shareHtml = sharingHtml(s);
         if (!isConsoleOnly(s)) receiptHtml += '<div class="safety-row">' +
-            '<button type="button" class="action-btn" data-room-own-receipt data-ui-tooltip="Your own room-topic ratings only; unrated stays absent."' +
+            '<button type="button" class="action-btn" data-room-own-receipt data-ui-tooltip="' +
+            (identity.recording ? "Your own room-topic ratings only; unrated stays absent."
+                : "Not recording — load your own profile to export a receipt.") + '"' +
             (identity.recording ? "" : " disabled") +
             ">Copy my room receipt</button></div>" +
-            (isConsoleOnly(s)
-                ? '<p class="safety-hint">Console only — this device has no rating profile or receipt.</p>'
-                : identity.recording ? "" : '<p class="safety-hint">Not recording — load your own profile to export a receipt.</p>') +
             '<textarea data-room-receipt-fallback hidden readonly rows="6" style="width:100%" aria-label="Your room receipt for manual copy"></textarea>';
         if (s.role === "host" || isCohost(s)) {
             var timed = s.role === "host" && s.agenda && s.agenda.steps.some(function (st) { return st.start != null; });
@@ -12918,8 +12920,9 @@
                 (s.pendingFocus ? 1 : 0) + (s.pendingConfig ? 1 : 0);
             var mainPromptHtml = s.role === "host" ? mcpPanelHtml(s) : "";
             var facilitatorHtml = s.role === "host" ? ""
-                : '<p class="safety-hint" data-room-cohost-facilitator>Connect chat AI is a host control' +
-                  (isBreakoutFacilitator(s) ? " — your subgroup prompt is on the main surface." : ".") + "</p>";
+                : '<p class="safety-hint" data-room-cohost-facilitator data-ui-tooltip="Connect chat AI is a host control' +
+                  (isBreakoutFacilitator(s) ? " — your subgroup prompt is on the main surface." : ".") +
+                  '"><strong>Connect chat AI</strong> · host control</p>';
             var controlsHtml =
                 '<details class="sentinel-disclosure" data-room-controls-drawer' +
                 (controlsWasOpen ? " open" : "") + '>' +
@@ -13101,7 +13104,7 @@
         if (canControlRoom(s)) {
             joinLink(s).then(function (link) {
                 var linkEl = live.querySelector("[data-room-link]");
-                if (linkEl) linkEl.textContent = "Join link (the key is in the part after #, which never reaches the server): " + link;
+                if (linkEl) linkEl.textContent = "Join link: " + link;
             });
         }
     }
