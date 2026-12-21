@@ -48,7 +48,7 @@ assert.ok(topics > 1900, "census covers the corpus");
 assert.equal(Object.keys(census).filter(k => k.endsWith("-> notice")).length, 0,
   "no declared shape falls back to the notice");
 assert.equal(census["triangle -> triangle"], 263); // +18 Labor/Kin/Soma/Topo triangles, 2026-12-21
-assert.equal(census["trilinear-line -> cross"], 766); // +93 five skins +21 Tech Everyday tools, 2026-12-20
+assert.equal(census["trilinear-line -> cross"], 815); // +49 Labor/Kin/Soma/Topo (Kin 2, Soma 46, Topo 1), 2026-12-21
 assert.equal(census["nonad-radar -> nonad-radar"], 1); // Dietary Identity 9 poles, Jason 2026-12-17
 
 // Quest anchors stay triangle, pole order unchanged.
