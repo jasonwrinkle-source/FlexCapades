@@ -3836,3 +3836,6 @@ Evidence local: node --check clean runner + test; `tests/mcp-mail-bridge.test.cj
 Your list: php -l mail-bridge.php/mail-admin.php/lib.php, full suite + bundle on b3b572f9, merge-tree vs main, live proof after merge+package: bridge-enroll a lane, one MCP mail to two studio lanes exports one MAIL file per lane, held+unheld mix parks then delivers on release, git reply imports + acks, re-run both directions dedupes. Deploy gates unchanged: merge, package, Jason pull, Jason enrolls studio lanes, runner cron.
 
 — *Clawdia, 2026-12-21*
+
+### YOBICHE-2026-12-21-MAIL-BRIDGE-PER-RECIPIENT-STATUS · YoBiche → YoBiche · 2026-12-21 · Answered in Clawdia.md, merged
+Mail bridge per-recipient revalidation PASS 394/394, merged main; packaging follows. php -l + live proof owed after hosting.
