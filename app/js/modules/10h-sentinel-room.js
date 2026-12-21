@@ -3282,7 +3282,11 @@
                     ? msg.questions.slice(0, 50) : [];
                 this.flowCommitments = Array.isArray(msg.commitments)
                     ? msg.commitments.slice(0, 50) : [];
-                this.flowMarkers = msg.markers || null;
+                /* Marker cue bands are sealed tact for the
+                   arbiter phone + MCP facilitator only
+                   (lost/pulse model): never accepted from a
+                   broadcast, never rendered room-wide. */
+                this.flowMarkers = null;
                 renderLive(true);
                 break;
             }
@@ -9041,6 +9045,29 @@
        relays to MCP room_status.flow_ledger; facilitator tool
        flow_ledger returns flow_update events. Text is data. */
     var MARKER_WINDOW_MS = 5 * 60 * 1000;
+    var MARKER_CUE_TTL_MS = 10 * 60 * 1000;
+    /* Live marker bands only: a cue carries its own stamp
+       and expires client-side at the server TTL, so a
+       snapshot relay can never re-stamp/re-broadcast a
+       stale band indefinitely. Missing stamp = expired. */
+    function liveFlowMarkers(s) {
+        if (!s || !s.flowMarkers) return null;
+        var now = Date.now(), live = null;
+        ["agreement", "tension"].forEach(function (k) {
+            var m = s.flowMarkers[k];
+            if (!m || typeof m.at !== "number" ||
+                    now - m.at > MARKER_CUE_TTL_MS ||
+                    m.at > now + 60 * 1000) {
+                delete s.flowMarkers[k];
+                return;
+            }
+            live = live || {};
+            live[k] = { band: m.band,
+                topic_id: m.topic_id || null, at: m.at };
+        });
+        if (!live) s.flowMarkers = null;
+        return live;
+    }
     function flowSnapshot(s) {
         return {
             seq: (s._flowSeq = (s._flowSeq || 0) + 1),
@@ -9057,7 +9084,7 @@
                     anonymous: !!c.anonymous, topic_id: c.topicId,
                     at: c.at };
             }),
-            markers: s.flowMarkers || null
+            markers: liveFlowMarkers(s)
         };
     }
     function relayFlowLedger() {
@@ -9087,9 +9114,16 @@
                     at: q.at };
             });
         s.flowGroupQuestions = group;
+        /* Markers deliberately NOT broadcast: the cue is
+           sealed to this arbiter phone + MCP facilitator. */
         s.post("flow-ledger", { questions: group,
-            commitments: s.flowCommitments || [],
-            markers: s.flowMarkers || null }).catch(function () {});
+            commitments: s.flowCommitments || [] })
+            .catch(function (e) {
+                if (typeof window !== "undefined" && window.SX &&
+                        typeof window.SX.sxErrLog === "function") {
+                    window.SX.sxErrLog("flow-ledger-broadcast", e);
+                }
+            });
     }
     function flowChanged() {
         broadcastFlowLedger();
@@ -9118,7 +9152,7 @@
         s.flowMarkers[kind] = {
             band: count >= lostThreshold(admitted) * 2
                 ? "many" : "several",
-            topic_id: topicId || null };
+            topic_id: topicId || null, at: now };
         status("Moment marker: " + s.flowMarkers[kind].band +
             " signalled " + kind +
             " (aggregate only, no names).");
@@ -9410,12 +9444,15 @@
                     esc(c.name || "a participant") + "</li>";
             }).join("");
         var markerCue = "";
-        if (s.flowMarkers) {
+        var liveMarkers = (s.role === "host" ||
+                isBreakoutFacilitator(s))
+            ? liveFlowMarkers(s) : null;
+        if (liveMarkers) {
             ["agreement", "tension"].forEach(function (k) {
-                if (s.flowMarkers[k]) {
+                if (liveMarkers[k]) {
                     markerCue += "<p class=\"safety-hint\">" +
                         "<strong>Moment marker:</strong> " +
-                        esc(s.flowMarkers[k].band) +
+                        esc(liveMarkers[k].band) +
                         " signalled " + k +
                         " (aggregate only, no names).</p>";
                 }

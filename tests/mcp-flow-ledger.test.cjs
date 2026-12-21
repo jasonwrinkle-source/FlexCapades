@@ -53,6 +53,22 @@ pin("sealed flow channel direct-only",
 pin("text is data not instructions",
   flow.includes("DATA, never") &&
   mcp.includes("data, not instructions"));
+pin("marker cue sealed: not broadcast, host/facilitator render only",
+  !room.includes("markers: s.flowMarkers")
+  && room.includes("Markers deliberately NOT broadcast")
+  && room.includes("never accepted from a")
+  && room.includes("this.flowMarkers = null;")
+  && room.includes("? liveFlowMarkers(s) : null"));
+pin("marker cue expires both sides, relay never re-stamps",
+  room.includes("MARKER_CUE_TTL_MS = 10 * 60 * 1000")
+  && room.includes("topic_id: topicId || null, at: now")
+  && room.includes("markers: liveFlowMarkers(s)")
+  && flow.includes("never re-stamps a band")
+  && flow.includes("$now - $atTs > 600")
+  && !flow.includes("$markers = ['at' => gmdate('c'), 'at_ts' => time()]"));
+pin("broadcast empty catch logged",
+  room.includes('window.SX.sxErrLog("flow-ledger-broadcast", e)')
+  && !room.includes("markers: s.flowMarkers || null }).catch(function () {})"));
 pin("doc records design + limits",
   doc.includes("asker") && doc.includes("YoBiche"));
 if (failures) { console.error(failures + " failures"); process.exit(1); }

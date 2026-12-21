@@ -38,13 +38,21 @@ Mapping to the room pulse:
   Capacity is stamina to keep going — a seat can enjoy
   the talk and be running low, or endure without
   enjoying; low Capacity is not merely negative
-  Enjoyment. The facilitator cue says "capacity
-  (stamina)" and carries the same do-not-conflate line.
+  Enjoyment. The facilitator cue noun is skinned the
+  same way server-side ("endurance (stamina)" in a Sex
+  room, "capacity (stamina)" in discussion skins) and
+  carries the same do-not-conflate line.
 - Heat/Intensity (H): heat is the profile-level intensity — GibberLink syncs "the profile's current
   heat" (`HEAT:<KEY>:<VALUE>`) onto the heat ring — and
   its noun is **skinned** per skin via the terminology
   dictionary `heatNoun` (Sex "Heat", Polis "Engagement",
-  Fores "Devotion"). Jason, 2026-12-21: surface it. It
+  Fores "Devotion", Trip "Conviction", Oikos
+  "Commitment") — now a skin-loader term-table row
+  (`sex: "Heat"`, `vanilla: "Engagement"`, per-skin
+  dictionary forms layered in `resolveTerms`, skin JSON
+  override allowed) so `__SX_TERMS.heatNoun` actually
+  reaches the panel bridge instead of always falling
+  back to "Heat". Jason, 2026-12-21: surface it. It
   is not a discussion slider; it is shown read-only in
   the panel as the third ring (below).
 

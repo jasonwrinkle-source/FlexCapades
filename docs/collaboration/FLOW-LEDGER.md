@@ -39,7 +39,15 @@ commitments from `flow_ledger` when infoflow lands.
   facilitator phone, distinct seats in 5 minutes, cue only
   at lost-signal threshold, bands several/many, 10-minute
   cooldown, topic stamped. No names, no exact counts,
-  never individual sentiment.
+  never individual sentiment. The cue band itself is
+  sealed tact: it is **not** in the `flow-ledger`
+  broadcast, participants never render it (host/breakout
+  facilitator only, like lost/pulse cues), and incoming
+  broadcast markers are dropped. Each band carries its
+  cue timestamp and expires after 10 minutes on the
+  phone and the server; snapshot relays never re-stamp
+  it, so it cannot persist in `room_status` indefinitely
+  (YoBiche FAIL-narrow fix, 2026-12-21).
 - **Commitments.** Opt-in confirmed only: seat writes own
   commitment + ticks "This is my commitment — record it",
   or facilitator `propose_commitment` to one seat and the

@@ -87,16 +87,30 @@ function cap_host_flow_ledger(array &$store, array $room,
             'at' => is_string($c['at'] ?? null) ? $c['at'] : gmdate('c'),
         ];
     }
+    /* Marker bands carry the cue's own timestamp (ms epoch
+       from the arbiter phone) and expire 600s after it on
+       BOTH sides: a snapshot relay never re-stamps a band,
+       so it cannot persist in room_status indefinitely.
+       Missing/stale/future stamps are dropped, not revived. */
     $markers = null;
     if (is_array($raw['markers'] ?? null)) {
-        $markers = ['at' => gmdate('c'), 'at_ts' => time()];
+        $now = time();
+        $markers = ['at' => null, 'at_ts' => 0];
         foreach (['agreement', 'tension'] as $k) {
             $band = $raw['markers'][$k]['band'] ?? null;
-            if (in_array($band, ['several', 'many'], true)) {
-                $markers[$k] = ['band' => $band,
-                    'topic_id' => cap_flow_id_ok(
-                        $raw['markers'][$k]['topic_id'] ?? null)
-                        ? $raw['markers'][$k]['topic_id'] : null];
+            $atMs = $raw['markers'][$k]['at'] ?? null;
+            if (!in_array($band, ['several', 'many'], true)
+                || !is_numeric($atMs)) continue;
+            $atTs = intdiv((int)$atMs, 1000);
+            if ($now - $atTs > 600 || $atTs > $now + 60) continue;
+            $markers[$k] = ['band' => $band,
+                'topic_id' => cap_flow_id_ok(
+                    $raw['markers'][$k]['topic_id'] ?? null)
+                    ? $raw['markers'][$k]['topic_id'] : null,
+                'at' => gmdate('c', $atTs), 'at_ts' => $atTs];
+            if ($atTs > $markers['at_ts']) {
+                $markers['at_ts'] = $atTs;
+                $markers['at'] = gmdate('c', $atTs);
             }
         }
         if (!isset($markers['agreement'])
@@ -120,11 +134,19 @@ function cap_flow_ledger_state(array $room): ?array {
         elseif ($q['status'] === 'answered_proposed') $proposed++;
     }
     $markers = $fl['markers'] ?? null;
-    if (is_array($markers)
-        && time() - (int)($markers['at_ts'] ?? 0) > 600) {
-        $markers = null;
+    if (is_array($markers)) {
+        foreach (['agreement', 'tension'] as $k) {
+            if (!isset($markers[$k])) continue;
+            if (time() - (int)($markers[$k]['at_ts'] ?? 0) > 600) {
+                unset($markers[$k]);
+            } else {
+                unset($markers[$k]['at_ts']);
+            }
+        }
+        if (!isset($markers['agreement'])
+            && !isset($markers['tension'])) $markers = null;
+        else unset($markers['at_ts']);
     }
-    if (is_array($markers)) unset($markers['at_ts']);
     return [
         'questions' => array_values(array_filter(
             $fl['questions'] ?? [],

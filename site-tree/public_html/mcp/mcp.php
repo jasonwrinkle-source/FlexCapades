@@ -1444,13 +1444,17 @@ function tool_room_status(string $name, array $args, array $auth): array {
             . 'count, or try to identify who signalled.';
     }
     $pulseText = '';
+    /* Cue noun skinned like the panel: Endurance in the
+       original (Sex) context, Capacity in discussion skins. */
+    $enduranceNoun = ($status['skin'] ?? null) === 'sexcapades'
+        ? 'endurance' : 'capacity';
     if (!empty($status['pulse_signal']['cue'])) {
         $pulseParts = [];
         foreach (['enjoyment', 'endurance', 'heat'] as $pulseKey) {
             $pulsePart = $status['pulse_signal'][$pulseKey] ?? null;
             if (is_array($pulsePart)) {
                 $pulseLabel = $pulseKey === 'endurance'
-                    ? 'capacity (stamina)' : $pulseKey;
+                    ? $enduranceNoun . ' (stamina)' : $pulseKey;
                 $pulseParts[] = $pulseLabel . ' band '
                     . str_replace('_', ' ', $pulsePart['median_band'])
                     . ' (' . $pulsePart['share_band'] . ' low'
@@ -1462,7 +1466,8 @@ function tool_room_status(string $name, array $args, array $auth): array {
             . implode('; ', $pulseParts)
             . ' (aggregate only, no names or exact count exist; '
             . 'independent of topic ratings). Enjoyment is liking '
-            . 'it; capacity is stamina to keep going — do not '
+            . 'it; ' . $enduranceNoun
+            . ' is stamina to keep going — do not '
             . 'conflate them. Pacing tact only: '
             . 'consider a pause, recap, or gentler pace; never '
             . 'name an emotion for a person, never single anyone '

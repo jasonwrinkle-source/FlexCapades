@@ -156,9 +156,17 @@ pin("capacity distinct from enjoyment, endpoints stamina",
   && room.includes("Enjoyment is ")
   && room.includes("is stamina to keep going")
   && room.includes("enjoy it and still be running low")
-  && mcp.includes("capacity (stamina)")
+  && mcp.includes("$enduranceNoun . ' (stamina)'")
+  && mcp.includes("=== 'sexcapades'")
+  && mcp.includes("? 'endurance' : 'capacity'")
   && mcp.includes("do not ")
   && doc.includes("low Capacity is not merely negative"));
+pin("heat noun in term table, per-skin dictionary forms",
+  terms.includes('heatNoun: { sex: "Heat", vanilla: "Engagement" }')
+  && terms.includes('forescapades: "Devotion"')
+  && terms.includes('tripcapades: "Conviction"')
+  && terms.includes('oikoscapades: "Commitment"')
+  && terms.includes("terms.heatNoun = SX_HEAT_NOUN_BY_SKIN[skinId]"));
 pin("heat doc: session state, group lower, unset limit",
   doc.includes("Profile Heat surfaced")
   && doc.includes("lower** of live members")

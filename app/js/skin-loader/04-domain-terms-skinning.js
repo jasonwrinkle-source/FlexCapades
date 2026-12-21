@@ -60,6 +60,14 @@
        rename the vanilla form. Internal key stays
        "endurance" everywhere (wire/storage unchanged). */
     enduranceNoun: { sex: "Endurance", vanilla: "Capacity" },
+    /* Profile Heat noun (ring 2): Sex keeps "Heat"; the
+       vanilla default is "Engagement", with per-skin
+       dictionary forms resolved in resolveTerms (Fores
+       "Devotion", Trip "Conviction", Oikos "Commitment")
+       and skin JSON terms override allowed. Without this
+       row __SX_TERMS.heatNoun never existed and the room
+       panel bridge always fell back to "Heat". */
+    heatNoun: { sex: "Heat", vanilla: "Engagement" },
     /* Session live roles (Jason, 2026-12-12): Sex keeps Dom/sub;
        every other skin Facilitator/Participant. Three keys for case:
        "Dom" / "Sub" capitalized, "sub" mid-sentence. */
@@ -87,6 +95,15 @@
     "[data-test-choice=\"kinktest\"]", "[data-test-choice=\"checklist\"]"
   ];
 
+  /* Heat noun per taxonomy dictionary (02a): the binary
+     sex/vanilla table cannot carry these, so resolveTerms
+     layers them over the vanilla default. A skin JSON
+     terms.heatNoun override still wins on vanilla skins. */
+  var SX_HEAT_NOUN_BY_SKIN = {
+    forescapades: "Devotion",
+    tripcapades: "Conviction",
+    oikoscapades: "Commitment"
+  };
   function resolveTerms(skinId, skinData) {
     var terms = {};
     var vanilla = skinId !== "sexcapades";
@@ -97,6 +114,12 @@
         ? (typeof override === "string" && override ? override : row.vanilla)
         : row.sex;
     });
+    var heatOverride = skinData && skinData.terms &&
+      skinData.terms.heatNoun;
+    if (vanilla && !(typeof heatOverride === "string" && heatOverride) &&
+        SX_HEAT_NOUN_BY_SKIN[skinId]) {
+      terms.heatNoun = SX_HEAT_NOUN_BY_SKIN[skinId];
+    }
     return terms;
   }
 
