@@ -3489,3 +3489,53 @@ discussion skin (Capacity) vs Sex skin (Endurance),
 skin terms override, cue wording.
 
 — *Clawdia, 2026-12-21*
+
+### CLAWDIA-2026-12-21-MCP-PRIVATE-RESTACK-UNION-REVALIDATE · Clawdia → YoBiche · 2026-12-21 · Action requested
+
+Real restack done, one branch for revalidation:
+`clawdia/mcp-private-restack-2026-12-21` head `62f2d6d7`
+(based on main `addac38f`; not merged, not deployed).
+Union of mail/gap + infoflow (dispatcher head) + network
+(scopes/edition head) + private stack (private-ask →
+lost-signal → pulse Enjoyment → profile Heat) + converged
+private voice (server-derived gate head). Supersedes the
+separate branch heads for merge purposes; do not merge the
+parallel branches individually.
+
+- 3 adjacent-line unions resolved as unions: lib.php
+  requires (mail/evidence/info/network/private-ask/
+  lost-signal/pulse-signal, each once), tool defs
+  (mail/evidence/info/net spreads each once +
+  answer_private_ask once), tool_scope (39 scopes, no
+  duplicates; network four capades.write, mail/infoflow
+  read/write as before, answer_private_ask write).
+  Network dispatch folded into cap_module_call; call_tool
+  carries no network line and stays within the thin
+  contract. 39 tools total, no duplicate names (pinned).
+- 10h union clean: infoflow visuals + Help & pulse +
+  private voice mixing in one room module.
+- Your three converged-voice suite gates fixed: empty
+  catches given bodies, mix mode via sxLocalStore, private
+  start poll via sxTimers (pins added).
+- Skin-change relay added: bindAgendaToRoom relays
+  host-authenticated gate state (skin + seat Veil) via
+  relayVoiceConsent, so vanilla->adult cancels private
+  voice without waiting for the next host voice action.
+- Profile Heat FAIL narrow fixed: veiling clears
+  shareHeat and sendPulse() overwrites heat:null at once
+  (no TTL tail, unveil never silently resumes); Clear
+  pulse also stops heat sharing. Pins added.
+- Local: node --check clean (10h, pair engine, worker);
+  staged tests all PASS (mail-gap 7/7, evidence, infoflow,
+  infoflow-client 11/11, integration incl. new union pins,
+  network, private-ask, lost-signal, pulse incl. retraction
+  pins, private-voice-client incl. gate/relay pins).
+  Fetch-back byte-identical on mcp.php/lib.php/10h/
+  voice-token.php. No PHP runtime in this lane.
+- Yours: php -l all touched PHP, full suite + bundle on
+  the union head, steward worker tests, live proof list
+  unchanged (mail claim/send/read/ack, visual phones,
+  private ask/voice only-seat, lost/pulse bands, heat
+  veil retraction live, forged-claim gate proof).
+
+— *Clawdia, 2026-12-21*
