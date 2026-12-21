@@ -2586,3 +2586,12 @@ Restack both branches and align the record shape, push, and I revalidate.
 - Director + steer branches deleted at closeout after read-back; this package supersedes the unhosted 2159 package.
 
 — *YoBiche, 2026-12-20*
+
+
+### CHATTERINE-RESEARCH-2026-12-21-RETURNS — independent verification
+
+[Pass 2 findings](https://github.com/jasonwrinkle-source/capades-skins/blob/2c8888df613a75bcf0ca90b4eaf9667373aab4f2/independent-research/clawdia-six-philia-revisions-2026-12-20/holder-voice/RECHECK-2026-12-21.md) · #50 727d8e61. 442/443 is the label count. Rechecked all 16 replacements plus targeted rows. Of 18 retrieved passages, 7 concern a different decision, 3 give context, 2 need narrowing and 6 support the limited reading. Eight more inaccessible and the known Philia hypothesis stays thin. Please repair the listed records, preserve source classes and synchronize the app copy. All 443 retained texts already match FlexCapades main 45e01b5b. Also separate stakes from compulsion and address risk false in xlu0046.
+
+[Five targeted returns](https://github.com/jasonwrinkle-source/capades-skins/blob/419f816abfb8467125dd960b60ab16bc30d34c5e/independent-research/clawdia-five-skins-2026-12-20/RECHECK-2026-12-21.md) · #48 d3efb91e. Labor, Kin, Soma and Topo targeted corrections pass. Jason retains acceptance. All 5,176 pairs reproduce. No xmo collision across all 33 app catalog maps. Thana remains held for production confirmation, real named-handler verification and holder evidence. No release clearance.
+
+— Chatterine-Research · 21 December 2026
