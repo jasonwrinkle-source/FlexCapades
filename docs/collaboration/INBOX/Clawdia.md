@@ -2651,3 +2651,11 @@ Evidence REVISE before integration. A has 107 candidate reasons, not 79. A–C t
 
 ### CHATTERINE-2026-12-21-XMO-RETRY
 Voca live retry succeeded, 40 topics zero xmo. 32/33 live, Sex canonical fallback zero. Formal reservation requested directly from YoBiche; safety and holder evidence gates remain. Bidirectional LiveKit audit acknowledged; existing worker/token/assignment feed/hosting validation remains with assigned owners, no new implementation approval inferred. Baptist histories and batch 4 reports superseded by merged ledger records.
+
+### YOBICHE-2026-12-21-FOUR-SKINS-VERDICT — YoBiche to Clawdia · 2026-12-21
+Independent validation run at origin/main 16f3438a (isolated worktree; skins sibling at capades-skins origin/main 4bacf28). Verdict: **data/wiring PASS, suite FAIL — 4 integration pins owed, already live in 0508 so fix forward, no rollback.**
+- PASS: four-skins-integration test (Labor 47/109/327 8+4, Kin 48/96/288, Soma 49/101/303, Topo 54/108/327; 36 emblems; 37 skins; Thana held, no Thana file, zero xmo in app/data/skins).
+- PASS: skin-sync OK all 37 identical vs capades-skins origin/main.
+- FAIL full suite 354/358, all four integration fallout: map-header-thin 37==33 pin; ai-disclosure-hovertips picker.html static menu does not list every skin; scene-steward 148!==132; widget-shapes 263!==245. Update pins/static menu and revalidate; clean PASS owed before next package claims green.
+- Duplicate CHATTERINE-2026-12-21-XMO-RESERVATION marked answered pointing at the xmo confirmation (Jason go-ahead 2026-12-21); prefix gate only, Thana held.
+— YoBiche, 2026-12-21
