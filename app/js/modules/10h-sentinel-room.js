@@ -11245,8 +11245,13 @@
         var btn = '<button type="button" class="action-btn primary" data-room-talk aria-pressed="' +
             (mine || holding ? "true" : "false") + '" aria-label="Hold to talk — ' + tip + '" data-ui-tooltip="' + tip + '" style="touch-action:none;user-select:none;-webkit-user-select:none">' +
             label + "</button>";
+        /* Join voice beside Hold to talk (Jason, 2026-12-21: he
+           could not find it — host main surface never rendered it,
+           only the bridge in controls). Same button also lives in
+           Room controls for every role. */
         return '<div data-room-floor-panel style="margin:8px 0">' +
-            '<div class="safety-row">' + btn + "</div></div>";
+            '<div class="safety-row">' + btn + voiceHtml(s, "main") +
+            "</div></div>";
     }
     function sendNudge(choice, topicId) {
         var s = ui.session;
@@ -14332,10 +14337,7 @@
         var controls = surface === "controls";
         var tip = "Subgroups of about ten, each with its own facilitator chat AI. Ratings pool only from group-shared opt-ins; private, host-only and Veiled ratings never enter a subgroup prompt or the pooled overlay.";
         if (!s.breakout) {
-            if (!controls) {
-                var vh = voiceHtml(s, "main");
-                return vh ? '<p class="safety-hint" data-room-breakout>' + vh + '</p>' : "";
-            }
+            if (!controls) return ""; /* join voice lives by Hold to talk */
             if (s.role !== "host") {
                 return '<p class="safety-hint" data-room-breakout-controls>Subgroups and voice setup are host controls. Join voice from the main room surface when the host enables it.</p>';
             }
@@ -14367,7 +14369,7 @@
         if (controls && s.role === "host" && breakoutActive(s)) {
             html += ' <button type="button" class="action-btn primary" data-room-breakout-reconvene data-ui-tooltip="Whole room together; pooled shape in the overlay.">Reconvene whole room</button>';
         }
-        html += voiceHtml(s, controls ? "controls" : "main");
+        if (controls) html += voiceHtml(s, "controls");
         if (!controls && breakoutActive(s) && s.role !== "host" && !s.veil) {
             var bConsent = normalizeShareConsent(s.share, s.info);
             html += '<span data-room-breakout-sharing> Profile sharing' +
@@ -15969,7 +15971,9 @@
                 facilitatorHtml + headerHtml + lobbyHtml + waitingHtml + pendingHtml +
                 hostHtml + hostDetailsHtml + breakoutHtml(s, "controls") +
                 expectedHtml + rosterHtml + identityDetailsHtml(identity) +
-                sharingScopeHtml(s) + receiptHtml + "</details>";
+                sharingScopeHtml(s) + receiptHtml +
+                '<div class="safety-row">' + voiceHtml(s, "main") + "</div>" +
+                leaveHtml + "</details>";
             var agendaPreview = agendaPreviewHtml(s.agenda, {
                 focusable: true, clock: true, open: agendaWasOpen,
                 currentTopicId: s.focus ? s.focus.topicId : null,
@@ -15989,7 +15993,7 @@
             html = controlsHtml + mainPromptHtml + topicHtml + floorHtml(s) + pulseHtml(s) + topicFinderHtml(s) + identityHtml +
                 bindingHtml + breakoutHtml(s, "main") +
                 ixHtml(s) + tabletopHtml(s) + facilitatorContactHtml(s) + whisperHtml(s) +
-                shareHtml + nudge + leaveHtml;
+                shareHtml + nudge;
         } else if (isBreakoutFacilitator(s)) {
             /* Subgroup facilitator who is neither host nor co-host
                still needs subgroup prompt, presentation, canonical
@@ -16000,11 +16004,12 @@
                 '<summary data-room-controls-summary data-ui-tooltip="Subgroup prompt, voice bridge and room details.">Room controls</summary>' +
                 breakoutHtml(s, "controls") + headerHtml + agendaHtml + expectedHtml +
                 rosterHtml + identityDetailsHtml(identity) + sharingScopeHtml(s) +
-                receiptHtml + "</details>";
+                receiptHtml + '<div class="safety-row">' + voiceHtml(s, "main") +
+                "</div>" + leaveHtml + "</details>";
             html = topicHtml + floorHtml(s) + pulseHtml(s) + topicFinderHtml(s) + identityHtml +
                 lobbyHtml + bindingHtml + breakoutHtml(s, "main") +
                 ixHtml(s) + tabletopHtml(s) + facilitatorContactHtml(s) + whisperHtml(s) +
-                shareHtml + nudge + subgroupControls + leaveHtml;
+                shareHtml + nudge + subgroupControls;
         } else {
             // Guest phone: the current widget is the page. Only the
             // participant's own controls stay out — rate, rating
@@ -16030,13 +16035,14 @@
                     '</p></div>' + leaveHtml;
             } else html = topicHtml + floorHtml(s) + pulseHtml(s) + topicFinderHtml(s) + identityHtml +
                 lobbyHtml + bindingHtml + breakoutHtml(s, "main") + waitingHtml +
-                ixHtml(s) + tabletopHtml(s) + facilitatorContactHtml(s) + whisperHtml(s) + shareHtml + nudge + leaveHtml +
-                '<details class="sentinel-disclosure" data-room-details' +
+                ixHtml(s) + tabletopHtml(s) + facilitatorContactHtml(s) + whisperHtml(s) + shareHtml + nudge +
+                '<details class="sentinel-disclosure" data-room-controls-drawer data-room-details' +
                 (detailsWasOpen ? " open" : "") + '>' +
-                '<summary>Room details</summary>' +
+                '<summary data-room-controls-summary data-ui-tooltip="Your room controls: join voice, roster, sharing, receipt, leave. Room setup is host/co-host only.">Room controls · Audience</summary>' +
                 (s.admitted ? headerHtml : "") + agendaHtml + expectedHtml + rosterHtml +
                 identityDetailsHtml(identity) + sharingScopeHtml(s) +
-                receiptHtml + "</details>";
+                receiptHtml + '<div class="safety-row">' + voiceHtml(s, "main") +
+                "</div>" + leaveHtml + "</details>";
         }
         if (ixLocal) ixDrafts(live);
         var prevText = live.querySelector("[data-room-whisper-text]");

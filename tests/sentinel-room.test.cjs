@@ -1631,7 +1631,7 @@ const room = require("../app/js/modules/10h-sentinel-room.js");
       "room-cap waiting explanation is a hover tip (Jason 2026-12-21)");
     assert.ok(!roomSrc.includes('<p class="safety-hint">At the 25-person window cap'),
       "church-cap grey paragraph moved into the link hover tip");
-    assert.match(roomSrc, /html = controlsHtml \+ mainPromptHtml \+ topicHtml \+ floorHtml\(s\) \+ pulseHtml\(s\) \+ topicFinderHtml\(s\) \+ identityHtml \+[\s\S]*facilitatorContactHtml\(s\)[\s\S]*shareHtml \+ nudge \+ leaveHtml/,
+    assert.match(roomSrc, /html = controlsHtml \+ mainPromptHtml \+ topicHtml \+ floorHtml\(s\) \+ pulseHtml\(s\) \+ topicFinderHtml\(s\) \+ identityHtml \+[\s\S]*facilitatorContactHtml\(s\)[\s\S]*shareHtml \+ nudge;/,
       "Room controls drawer underneath QR heading for host/co-host, then Copy prompt, widget, hold-to-talk, pulse below widget, Find/Choose, banner; agenda lives in guide drawer (Jason 2026-12-21)");
     assert.ok(!/agendaPreview \+ shareHtml|identityHtml \+[\s\S]{0,200}agendaPreview/.test(roomSrc),
       "agenda preview no longer duplicated on main surface");
