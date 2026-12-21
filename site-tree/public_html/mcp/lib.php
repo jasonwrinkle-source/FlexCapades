@@ -2586,6 +2586,7 @@ function cap_room_host_action(string $action, array $body): void {
         if ($action === 'host_private_ask') return cap_host_private_ask($store, $room, $roomId, $body);
         if ($action === 'host_lost_signal') return cap_host_lost_signal($store, $room, $roomId, $body);
         if ($action === 'host_pulse_signal') return cap_host_pulse_signal($store, $room, $roomId, $body);
+        if ($action === 'host_pulse_heat_retract') return cap_host_pulse_heat_retract($store, $room, $roomId, $body);
         if ($action === 'host_floor') return cap_host_floor($store, $room, $roomId, $body);
 
         if ($action === 'host_rating_state') return cap_host_rating_state($store, $room, $roomId, $body);
@@ -2638,10 +2639,10 @@ function cap_handle_room(array $body): void {
     }
     if ($action === 'create') { cap_room_create($body); return; }
 
-    if (in_array($action, ['poll', 'ack', 'close', 'host_focus', 'host_comment', 'host_private_ask', 'host_lost_signal', 'host_pulse_signal', 'host_floor', 'host_rating_state', 'host_ghost_state', 'host_config', 'host_tabletop_response', 'host_conversational_counters'], true)) { cap_room_host_action($action, $body); return; }
+    if (in_array($action, ['poll', 'ack', 'close', 'host_focus', 'host_comment', 'host_private_ask', 'host_lost_signal', 'host_pulse_signal', 'host_pulse_heat_retract', 'host_floor', 'host_rating_state', 'host_ghost_state', 'host_config', 'host_tabletop_response', 'host_conversational_counters'], true)) { cap_room_host_action($action, $body); return; }
 
     cap_send_json(400, ['error' => 'invalid_action',
-        'error_description' => 'action must be create, poll, ack, host_focus, host_comment, host_private_ask, host_lost_signal, host_pulse_signal, host_floor, host_rating_state, host_ghost_state, host_config, host_tabletop_response, host_conversational_counters or close']);
+        'error_description' => 'action must be create, poll, ack, host_focus, host_comment, host_private_ask, host_lost_signal, host_pulse_signal, host_pulse_heat_retract, host_floor, host_rating_state, host_ghost_state, host_config, host_tabletop_response, host_conversational_counters or close']);
 }
 
 function cap_room_by_code(array $store, string $code): ?array {

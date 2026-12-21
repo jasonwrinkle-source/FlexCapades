@@ -2930,7 +2930,10 @@
                     : env.from === this.me ? "enrolled"
                     : claimAuthority(m.profileUuid, m.deviceFp, loadProfileDevices());
                 m.veil = !!msg.veil;
-                if (m.veil) voiceConsentVeilRevoke(this, env.from);
+                if (m.veil) {
+                    voiceConsentVeilRevoke(this, env.from);
+                    retractPulseHeat(this, env.from);
+                }
                 // Preregistered seat binding: participant-confirmed
                 // claim checked against the expected group carried
                 // in room info (host) — mismatch warns, never merges.
@@ -3326,7 +3329,11 @@
                 m.veil = nextShare.veiled;
                 if (nextShare.veiled) {
                     voiceConsentVeilRevoke(this, env.from);
-                    if (env.from === this.me) voiceConsentOwnVeilRevoke(this);
+                    retractPulseHeat(this, env.from);
+                    if (env.from === this.me) {
+                        this.shareHeat = false;
+                        voiceConsentOwnVeilRevoke(this);
+                    }
                 }
                 if (env.from === this.me) {
                     this.share = nextShare;
@@ -8334,7 +8341,17 @@
         s.shareSeq = next.seq;
         s.share = next;
         s.veil = next.veiled;
-        if (next.veiled) voiceConsentOwnVeilRevoke(s);
+        if (next.veiled) {
+            // Veiling retracts shared Heat at once: opt-in off
+            // and an immediate heat:null pulse overwrites the
+            // facilitator's latest-per-seat copy; the share
+            // envelope below also clears it facilitator-side
+            // even if this pulse is lost.
+            s.shareHeat = false;
+            retractPulseHeat(s, s.me);
+            voiceConsentOwnVeilRevoke(s);
+            sendPulse();
+        }
         var self = s.member(s.me);
         self.share = cloneJson(next);
         self.veil = next.veiled;
@@ -8758,10 +8775,22 @@
                 delete s._pulseSeats[id];
             }
         });
+        var seatMember = s.members && s.members[seatId];
+        var seatVeiled = !!(seatMember && seatMember.veil) ||
+            (seatId === s.me && s.veil);
         s._pulseSeats[seatId] = {
             enjoyment: pulseValue(msg.enjoyment),
             endurance: pulseValue(msg.endurance),
-            heat: pulseValue(msg.heat), at: now };
+            // Veiled never shares Heat, even if a stale or
+            // forged payload still carries a value.
+            heat: seatVeiled ? null : pulseValue(msg.heat),
+            heatNoun: seatVeiled ? null
+                : pulseHeatLabel(msg.heatNoun),
+            heatZone: seatVeiled ? null
+                : pulseHeatLabel(msg.heatZone),
+            heatSkin: seatVeiled ? null
+                : pulseHeatLabel(msg.heatSkin),
+            at: now };
         var admitted = admittedCount(s);
         var cues = {};
         ["enjoyment", "endurance", "heat"].forEach(function (key) {
@@ -8783,8 +8812,10 @@
         if (now - (s.pulseCueAt || 0) < PULSE_CUE_COOLDOWN_MS) return;
         s.pulseCueAt = now;
         s.pulseCue = cues;
+        var heatLabel = pulseHeatCueLabel(s);
         var words = Object.keys(cues).map(function (key) {
-            return key +
+            return (key === "heat" && heatLabel.noun
+                    ? heatLabel.noun : key) +
                 " is " + cues[key].medianBand.replace("_", " ");
         }).join(", ");
         status("Room pulse: " + words +
@@ -8802,8 +8833,63 @@
                 body[key] = { median_band: cues[key].medianBand,
                     share_band: cues[key].shareBand,
                     drop: cues[key].drop };
+                if (key === "heat") {
+                    // Skinned noun/zone/skin ride the relay so
+                    // a skin change renames the cue; bands only
+                    // for values, labels are skin vocabulary.
+                    body.heat.noun = heatLabel.noun;
+                    body.heat.zone = heatLabel.zone;
+                    body.heat.skin = heatLabel.skin;
+                }
             });
             mcpPost(body).catch(function () { return null; });
+        }
+    }
+    function pulseHeatLabel(v) {
+        var t = String(v == null ? "" : v).trim().slice(0, 40);
+        return /^[A-Za-z][A-Za-z '\-]*$/.test(t) ? t : null;
+    }
+    function pulseHeatCueLabel(s) {
+        var out = { noun: null, zone: null, skin: null };
+        Object.keys(s._pulseSeats || {}).forEach(function (id) {
+            var seat = s._pulseSeats[id];
+            if (!seat || seat.heat === null ||
+                seat.heat === undefined) return;
+            if (!out.noun && seat.heatNoun) out.noun = seat.heatNoun;
+            if (!out.zone && seat.heatZone) out.zone = seat.heatZone;
+            if (!out.skin && seat.heatSkin) out.skin = seat.heatSkin;
+        });
+        return out;
+    }
+    /* Veil retraction: drop this seat's Heat from the
+       facilitator aggregate immediately (not at TTL), drop
+       any live heat cue, and tell the server to strip the
+       heat band from a relayed cue. Enjoyment/Endurance
+       pulse is untouched: Veiled seats may still signal. */
+    function retractPulseHeat(s, seatId) {
+        if (!s || !seatId) return;
+        var had = false;
+        if (s._pulseSeats && s._pulseSeats[seatId] &&
+            s._pulseSeats[seatId].heat !== null &&
+            s._pulseSeats[seatId].heat !== undefined) {
+            s._pulseSeats[seatId].heat = null;
+            s._pulseSeats[seatId].heatNoun = null;
+            s._pulseSeats[seatId].heatZone = null;
+            s._pulseSeats[seatId].heatSkin = null;
+            had = true;
+        }
+        if (s.pulseCue && s.pulseCue.heat) {
+            delete s.pulseCue.heat;
+            had = true;
+        }
+        if (!had) return;
+        var m = ui.mcp;
+        if (m && m.bindingId && !m.stopped &&
+            (s.role === "host" || isBreakoutFacilitator(s))) {
+            mcpPost({ action: "host_pulse_heat_retract",
+                binding_id: m.bindingId, room_id: m.bindingId,
+                host_secret: m.hostSecret })
+                .catch(function () { return null; });
         }
     }
     function ownProfileHeat(s) {
@@ -8825,6 +8911,9 @@
         var payload = { enjoyment: s.myPulse.enjoyment,
             endurance: s.myPulse.endurance,
             heat: heat ? pulseValue(heat.value) : null,
+            heatNoun: heat ? pulseHeatLabel(heat.noun) : null,
+            heatZone: heat ? pulseHeatLabel(heat.zone) : null,
+            heatSkin: heat ? pulseHeatLabel(roomSkin(s)) : null,
             at: Date.now() };
         if (s.role === "host" || isBreakoutFacilitator(s)) {
             notePulse(s.me, payload);
@@ -8880,6 +8969,19 @@
     function profileHeatHtml(s) {
         var heat = ownProfileHeat(s);
         if (!heat) return "";
+        // Skin change renames noun/zone: if the readout's
+        // skin vocabulary moved since the last relay and
+        // Heat sharing is on, re-send at once so the
+        // facilitator aggregate and cue use the new labels.
+        var heatKey = [roomSkin(s), heat.noun, heat.zone,
+            heat.value].join("|");
+        if (s._heatRelayKey !== heatKey) {
+            var firstHeatRender = !s._heatRelayKey;
+            s._heatRelayKey = heatKey;
+            if (!firstHeatRender && s.shareHeat && !s.veil) {
+                sendPulse();
+            }
+        }
         var noun = esc(String(heat.noun || "Heat"));
         var share = s.veil
             ? '<p class="safety-hint">Veil is on: your ' + noun +

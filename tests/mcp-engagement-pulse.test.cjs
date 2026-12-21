@@ -145,5 +145,20 @@ pin("heat doc: session state, group lower, unset limit",
   doc.includes("Profile Heat surfaced")
   && doc.includes("lower** of live members")
   && doc.includes("conflates unset with 0"));
+pin("veiling retracts shared heat immediately",
+  room.includes("function retractPulseHeat(s, seatId)")
+  && room.includes("retractPulseHeat(this, env.from)")
+  && room.includes("s.shareHeat = false;")
+  && room.includes("seatVeiled ? null : pulseValue(msg.heat)")
+  && pulse.includes("cap_host_pulse_heat_retract")
+  && lib.includes("host_pulse_heat_retract")
+  && room.includes('action: "host_pulse_heat_retract"'));
+pin("skin change updates noun/zone relay",
+  room.includes("heatNoun: heat ? pulseHeatLabel(heat.noun) : null")
+  && room.includes("heatZone: heat ? pulseHeatLabel(heat.zone) : null")
+  && room.includes("heatSkin: heat ? pulseHeatLabel(roomSkin(s)) : null")
+  && room.includes("s._heatRelayKey !== heatKey")
+  && pulse.includes("foreach (['noun', 'zone', 'skin'] as $label)")
+  && mcp.includes("$pulsePart['noun']"));
 if (failures) { console.error(failures + " failures"); process.exit(1); }
 console.log("mcp-engagement-pulse: PASS");

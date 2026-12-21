@@ -1431,7 +1431,10 @@ function tool_room_status(string $name, array $args, array $auth): array {
         foreach (['enjoyment', 'endurance', 'heat'] as $pulseKey) {
             $pulsePart = $status['pulse_signal'][$pulseKey] ?? null;
             if (is_array($pulsePart)) {
-                $pulseParts[] = $pulseKey . ' band '
+                $pulseLabel = $pulseKey === 'heat'
+                    && !empty($pulsePart['noun'])
+                    ? $pulsePart['noun'] : $pulseKey;
+                $pulseParts[] = $pulseLabel . ' band '
                     . str_replace('_', ' ', $pulsePart['median_band'])
                     . ' (' . $pulsePart['share_band'] . ' low'
                     . (!empty($pulsePart['drop']) ? ', sharp drop' : '')

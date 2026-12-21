@@ -59,6 +59,18 @@ function cap_host_pulse_signal(array &$store, array $room,
         $cue[$key] = ['median_band' => $part['median_band'],
             'share_band' => $part['share_band'],
             'drop' => !empty($part['drop'])];
+        if ($key === 'heat') {
+            // Skinned noun/zone/skin labels ride the relay so
+            // a skin change renames the cue. Labels only,
+            // strict charset, never values or names.
+            foreach (['noun', 'zone', 'skin'] as $label) {
+                $v = $part[$label] ?? null;
+                if (is_string($v) && strlen($v) <= 40
+                    && preg_match("/^[A-Za-z][A-Za-z '\-]*$/", $v)) {
+                    $cue[$key][$label] = $v;
+                }
+            }
+        }
         $any = true;
     }
     if (!$any) {
@@ -88,4 +100,25 @@ function cap_pulse_signal_state(array $room): ?array {
         if (isset($ps[$key])) $out[$key] = $ps[$key];
     }
     return $out;
+}
+
+/* Veil retraction: a seat veiling strips Heat from any
+   relayed cue immediately, not at TTL. If Heat was the
+   only band, the cue itself goes. */
+function cap_host_pulse_heat_retract(array &$store, array $room,
+        string $roomId, array $body): array {
+    $ps = $store['rooms'][$roomId]['pulse_signal'] ?? null;
+    if (!is_array($ps) || !isset($ps['heat'])) {
+        return ['pulse_signal' => ['cue' => !empty($ps['cue']),
+            'heat_retracted' => false]];
+    }
+    unset($store['rooms'][$roomId]['pulse_signal']['heat']);
+    $left = $store['rooms'][$roomId]['pulse_signal'];
+    if (!isset($left['enjoyment']) && !isset($left['endurance'])) {
+        unset($store['rooms'][$roomId]['pulse_signal']);
+        return ['pulse_signal' => ['cue' => false,
+            'heat_retracted' => true]];
+    }
+    return ['pulse_signal' => ['cue' => true,
+        'heat_retracted' => true]];
 }

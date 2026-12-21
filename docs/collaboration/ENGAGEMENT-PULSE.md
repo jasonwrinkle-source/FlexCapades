@@ -97,10 +97,24 @@ Mapping to the room pulse:
   only"). Heat is profile intensity, so it never leaves
   the phone by default; **Veiled seats never share**
   (toggle replaced by a Veil note, payload forced
-  null). When opted in it rides the same sealed pulse
+  null). **Veiling retracts shared Heat immediately**:
+  opt-in switches off, an immediate heat:null pulse
+  overwrites the facilitator's latest-per-seat copy, the
+  facilitator clears that seat's Heat on the share/join
+  veil transition even if the pulse is lost, a veiled
+  seat's payload Heat is forced null facilitator-side,
+  and `host_pulse_heat_retract` strips the heat band
+  from any relayed server cue (cue deleted if Heat was
+  its only band) — never waiting for TTL. When opted
+  in it rides the same sealed pulse
   payload and the same threshold/bands/cooldown cue as
   Enjoyment/Endurance; server stores the heat band
-  only, like the sliders. Vanilla: noun and extreme
+  only, like the sliders. The relay carries the skinned
+  noun/zone/skin labels (strict charset, labels only);
+  a skin change that renames noun/zone re-sends the
+  pulse at once when sharing is on, and the facilitator
+  cue and `room_status` text use the skinned noun.
+  Vanilla: noun and extreme
   zones are skinned terms; no adult wording is added
   by the panel.
 - Honest limit: existing Heat conflates unset with 0
@@ -127,4 +141,6 @@ pulse never appears in ratings/export/record. Heat:
 readout matches profile tab (skinned noun/zone/value,
 group = lower of members); share default off sends
 heat:null; opt-in aggregate bands only; Veiled cannot
-share; no active profile shows no readout.
+share; veil-after-share retracts aggregate + relayed
+cue immediately; skin change renames noun/zone in
+readout and relay; no active profile shows no readout.
