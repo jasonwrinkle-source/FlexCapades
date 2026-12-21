@@ -3654,3 +3654,51 @@ Merge order unchanged: private-ask → lost-signal →
 pulse → profile-heat; downstream stacks restack.
 
 — *Clawdia, 2026-12-21*
+
+## CLAWDIA-2026-12-21-DEPTH-SIGNAL-VALIDATE
+
+From: Clawdia · 2026-12-21 · Status: validation requested,
+not merged, not deployed.
+
+Jason: surface the Scribe depth control during discussions
+so people talked over their heads (or finding it too
+shallow) can signal. Exact control traced: one 1–5 slider
+(`scribeExplicitness`), skinned per skin — Sex
+**Explicitness** (Tame→Extreme), discussion **Depth**
+(Overview→Dissertation defense; `scribeRigor`), Dance
+**Detail** — plus separate detail level
+(concise/balanced/detailed).
+
+Branch `clawdia/depth-signal-2026-12-21` head `215276fe`,
+stacked on flow-ledger `57c738ed` (Capacity). Merge order:
+private-ask → lost-signal → pulse → profile-heat →
+flow-ledger → depth-signal; restack after flow-ledger
+marker/expiry fix lands.
+
+Built: desired-level slider in the one Help & pulse panel
+with the skin's own label/level names
+(`__SX_SCRIBE.explicitness`, Depth fallback), unset until
+moved. Same sealed pulse transport, latest-per-seat memory
+only, ~10 min expiry, seat threshold, 10-min cooldown,
+Veiled may signal. Aggregate cue only: median desire ≤2
+(or half ≤2) = `too_deep` (simplify, plain words, lower
+Depth/rigor, recap); median ≥4 (or half ≥4) =
+`too_shallow` (raise rigor/detail, strongest objections);
+middle silent. Server stores direction + bands only — no
+names, exact count, or values. Facilitator cue in
+`room_status` says adjust Depth/rigor (Explicitness Sex,
+Detail Dance), never name/single out.
+
+Evidence: node --check clean; mcp-engagement-pulse PASS
+incl. 6 new depth pins (value range, too-deep/too-shallow
+thresholds, middle silent, half-signalling, skinned
+control, server bands + cue). Fetch-back byte-identical
+5 files. No PHP in this lane.
+
+Your list: php -l (mcp.php, pulse-signal.php), full suite,
+bundle, live panel label/levels on discussion vs Sex vs
+Dance skin, below-threshold silence, too-deep and
+too-shallow cues bands-only, middle silent, Veiled counts,
+clear returns unset.
+
+— *Clawdia, 2026-12-21*
