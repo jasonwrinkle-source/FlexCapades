@@ -10883,7 +10883,8 @@
     function facilitatorBridgeState() {
         ui.facilitatorBridge = ui.facilitatorBridge || {
             on: false, room: null, scope: null, audioCtx: null,
-            dest: null, queue: [], speaking: false, log: [], seen: {}
+            dest: null, queue: [], speaking: false, log: [], seen: {},
+            publication: null, diagSeq: 0
         };
         return ui.facilitatorBridge;
     }
@@ -10916,9 +10917,14 @@
         if (!text) return { ok: false, error: "empty-speech" };
         if (clientId && b.seen[clientId]) return { ok: true, deduped: true };
         if (clientId) b.seen[clientId] = 1;
-        b.log.push({ text: text.slice(0, 1200), at: new Date().toISOString() });
+        var diag = { id: ++b.diagSeq, clientId: clientId || null,
+            text: text.slice(0, 1200), at: new Date().toISOString(),
+            state: "queued", bridgeOn: !!b.on, chunks: 0, playedChunks: 0,
+            history: [{ state: "queued", at: new Date().toISOString() }] };
+        b.log.push(diag);
         if (b.log.length > 20) b.log = b.log.slice(-20);
-        speechChunks(text).forEach(function (c) { b.queue.push(c); });
+        speechChunks(text).forEach(function (c) {
+            diag.chunks++; b.queue.push({ text: c, diag: diag }); });
         if (!b.on) {
             status("Facilitator sent words for the room — start the facilitator voice bridge to speak them into voice.");
             renderLive(true);
@@ -10965,35 +10971,80 @@
             return pcm16ToBuffer(ctx, bytes, rate);
         }).catch(function () { return null; });
     }
+    function facilitatorDiag(diag, state, detail) {
+        if (!diag) return;
+        diag.state = state;
+        diag.history.push({ state: state, at: new Date().toISOString(),
+            detail: detail || null });
+        if (diag.history.length > 12) diag.history = diag.history.slice(-12);
+    }
     function pumpFacilitatorSpeech() {
         var b = facilitatorBridgeState();
         if (ui.session && ui.session.pauseState &&
             ui.session.pauseState.paused) return;
         if (!b.on || b.speaking || !b.queue.length) return;
-        var text = b.queue.shift();
+        var item = b.queue.shift();
+        var text = typeof item === "string" ? item : item.text;
+        var diag = typeof item === "string" ? null : item.diag;
         b.speaking = true;
-        var done = function () {
+        var finished = false;
+        var watchdog = null;
+        var done = function (state, detail) {
+            if (finished) return;
+            finished = true;
+            if (watchdog) clearTimeout(watchdog);
+            if (diag) {
+                if (state === "played") {
+                    diag.playedChunks++;
+                    facilitatorDiag(diag,
+                        diag.playedChunks >= diag.chunks ? "played" : "playing",
+                        detail);
+                } else facilitatorDiag(diag, state || "played", detail);
+            }
             b.speaking = false;
+            renderLive(true);
             pumpFacilitatorSpeech();
         };
+        // A suspended AudioContext freezes currentTime: onended
+        // never fires and the queue wedges silent. Bound every
+        // chunk so one stall cannot mute the facilitator forever.
+        watchdog = setTimeout(function () {
+            done("stalled", "watchdog: chunk did not finish");
+        }, 90000);
         if (!b.audioCtx || !b.dest) {
-            // Local-speakers fallback only: remote guests do not
-            // hear browser synthesis. Never pretend otherwise.
-            if (!speakText(text, done)) done();
+            facilitatorDiag(diag, "local-only", "no bridge audio graph");
+            if (!speakText(text, function () { done("local-only"); }))
+                done("failed", "local synthesis unavailable");
             return;
         }
-        facilitatorTtsBuffer(b.audioCtx, text).then(function (buf) {
+        facilitatorDiag(diag, "synthesizing");
+        // Resume inside the pump: the context may have been created
+        // after the tap gesture expired (async join), starting
+        // suspended under autoplay policy.
+        var resume = b.audioCtx.state === "suspended" && b.audioCtx.resume
+            ? b.audioCtx.resume() : Promise.resolve();
+        resume.then(function () {
+            return facilitatorTtsBuffer(b.audioCtx, text);
+        }).then(function (buf) {
             if (!buf) {
                 status("Facilitator voice: no broker TTS audio (Gemini key at ai-keys.capades.io?) — speaking on this device's speakers only; remote guests will not hear it.", true);
-                if (!speakText(text, done)) done();
+                facilitatorDiag(diag, "local-only", "broker TTS returned no audio");
+                if (!speakText(text, function () { done("local-only"); }))
+                    done("failed", "local synthesis unavailable");
                 return;
             }
+            facilitatorDiag(diag, "synthesized",
+                Math.round(buf.duration * 1000) + "ms audio");
             var src = b.audioCtx.createBufferSource();
             src.buffer = buf;
             src.connect(b.dest);
-            src.onended = done;
+            src.onended = function () { done("played"); };
+            facilitatorDiag(diag, b.publication ? "published" : "playing",
+                "ctx=" + b.audioCtx.state);
             src.start();
-        }).catch(done);
+        }).catch(function (e) {
+            done("failed", String((e && e.message) || e || "tts error"));
+        });
     }
     function stopFacilitatorBridge() {
         var b = facilitatorBridgeState();
@@ -11001,7 +11052,7 @@
         if (b.room && typeof b.room.disconnect === "function") {
             try { b.room.disconnect(); } catch (e) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("10h-sentinel-room.js:12259", e); }
         }
-        b.room = null; b.scope = null; b.dest = null;
+        b.room = null; b.scope = null; b.dest = null; b.publication = null;
         if (b.audioCtx && b.audioCtx.close) {
             try { b.audioCtx.close(); } catch (e) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("10h-sentinel-room.js:12263", e); }
         }
@@ -11031,6 +11082,16 @@
             return Promise.resolve(null);
         }
         status("Starting facilitator voice bridge…");
+        // Create and resume the AudioContext synchronously inside
+        // the tap: after the async join the gesture has expired
+        // and the context can start suspended, silently freezing
+        // every queued chunk (intermittent outbound, 2026-12-21).
+        var AC0 = window.AudioContext || window.webkitAudioContext;
+        if (AC0 && !b.audioCtx) {
+            b.audioCtx = new AC0();
+            if (b.audioCtx.state === "suspended" && b.audioCtx.resume)
+                b.audioCtx.resume();
+        }
         var join = agentCap
             ? loadLivekitClient().then(function (LK) {
                 return voicePost(s, { action: "join_token",
@@ -11047,7 +11108,9 @@
         return join.then(function (joined) {
             var AC = window.AudioContext || window.webkitAudioContext;
             if (!AC) throw new Error("WebAudio unavailable on this device");
-            b.audioCtx = new AC();
+            if (!b.audioCtx) b.audioCtx = new AC();
+            if (b.audioCtx.state === "suspended" && b.audioCtx.resume)
+                b.audioCtx.resume();
             b.dest = b.audioCtx.createMediaStreamDestination();
             b.room = agentCap ? joined.room : null;
             b.scope = scope;
@@ -11056,7 +11119,8 @@
             if (joined.LK.Track && joined.LK.Track.Source)
                 opts.source = joined.LK.Track.Source.Microphone;
             return joined.room.localParticipant.publishTrack(track, opts)
-                .then(function () {
+                .then(function (pub) {
+                    b.publication = pub || null;
                     b.on = true;
                     status("Facilitator voice bridge on — the bound chat AI speaks into " +
                         (scope === "whole" ? "whole-room" : "subgroup") +
@@ -11080,7 +11144,8 @@
             ? '<details data-room-facilitator-speech-log><summary>Facilitator words (' +
               b.log.length + ')</summary><ul class="gw-link-log">' +
               b.log.slice(-5).map(function (e) {
-                  return "<li>" + esc(e.text) + "</li>"; }).join("") +
+                  return "<li>[" + esc(e.state || "queued") + "] " +
+                      esc(e.text) + "</li>"; }).join("") +
               "</ul></details>"
             : "";
         return ' <button type="button" class="action-btn' + (b.on ? " primary" : "") +
@@ -12641,18 +12706,14 @@
             return;
         }
         if (canControlRoom(s)) {
-            /* Grey explanation lives in the hover tip, not as
-               visible drawer text (Jason, 2026-12-21); code, key
-               phrase and link stay visible — they are the info. */
-            headerHtml += '<p class="safety-hint" data-ui-tooltip="' +
-                esc((s.info.approval ? "Joiners wait for approval. " : "Roster guests require host approval. Open rooms admit up to capacity. ") +
-                "Client profiles relay to the host by default (agenda topics) and load here; participants may go private/Veil or share wider with " +
-                (roomShareCeiling(s.info) === "group" ? "the whole group." : "the host only.")) +
-                '">Room code <strong style="font-size:1.4em">' + esc(s.code) + '</strong> · ' +
+            headerHtml += '<p class="safety-hint">Room code <strong style="font-size:1.4em">' + esc(s.code) + '</strong> · ' +
                 (s.role === "host" && s.phrase ? 'key phrase <strong>' + esc(s.phrase) + '</strong>'
-                    : s.role === "host" ? '<strong>Host controls inherited</strong>'
-                    : 'hosted by ' + esc(s.info.hostName || "the host")) + "</p>" +
-                '<p class="safety-hint" data-room-link data-ui-tooltip="The key is in the part after #, which never reaches the server."></p>';
+                    : s.role === "host" ? '<strong>Host controls inherited</strong> — the QR at the top and the link below still join this room'
+                    : 'hosted by ' + esc(s.info.hostName || "the host")) + '<br>' +
+                (s.info.approval ? "Joiners wait for approval. " : "Roster guests require host approval. Open rooms admit up to capacity. ") +
+                "Client profiles relay to the host by default (agenda topics) and load here; participants may go private/Veil or share wider with " +
+                (roomShareCeiling(s.info) === "group" ? "the whole group." : "the host only.") + "</p>" +
+                '<p class="safety-hint" data-room-link></p>';
         } else {
             headerHtml += '<p class="safety-hint">Room <strong>' + esc(s.code) + '</strong> · hosted by ' + esc(s.info.hostName || "the host") + " · " +
                 "your profile relays to the host by default (agenda topics); change or widen sharing with " +
@@ -12739,9 +12800,9 @@
             agendaHtml += '</ol><p class="safety-hint" data-room-clock></p>';
         }
         var dupSeats = duplicateProfileSeats(s);
-        rosterHtml = '<p class="safety-hint"><strong data-ui-tooltip="Actual joined seats; plan profiles are source material until they join.' +
+        rosterHtml = '<p class="safety-hint"><strong data-ui-tooltip="Actual joined seats; plan profiles are source material until they join.">Live in this room</strong>' +
             (dupSeats.length ? ' Multiple enrolled devices sync as one profile.' : '') +
-            '">Live in this room</strong></p><ul class="gw-link-log" data-room-members>' + membersHtml(s, labels) + "</ul>";
+            '</p><ul class="gw-link-log" data-room-members>' + membersHtml(s, labels) + "</ul>";
         var waitingHtml = "";
         var waitingCount = 0;
         if (s.role === "host" || isCohost(s)) {
@@ -12750,11 +12811,12 @@
                 return id !== s.me && !s.members[id].admitted;
             });
             waitingCount = waiting.length;
-            waitingHtml = '<div data-room-cap><p class="safety-hint" data-ui-tooltip="Distinct people staged or admitted count once; a second device with the same profile and a console-only host consume no extra slot. Members never pay — the host or organization does."><strong>' +
+            waitingHtml = '<div data-room-cap><p class="safety-hint"><strong>' +
                 esc(roomCapSummaryText(capState)) + '</strong> ' +
-                (capState.roster ? 'Guests inside cap: '+capState.guestCount+' / '+capState.guestLimit+'.' : '') + '</p>';
+                (capState.roster ? 'Guests inside cap: '+capState.guestCount+' / '+capState.guestLimit+'. ' : '') +
+                'Distinct people staged or admitted count once; a second device with the same profile and a console-only host consume no extra slot. Members never pay — the host or organization does.</p>';
             if (waiting.length) {
-                waitingHtml += '<div data-room-waiting><p class="safety-hint"><strong data-ui-tooltip="Leave them waiting, free a slot below, or raise the cap — then tap Admit. Nobody already in is kicked out.">Waiting at the door</strong></p><ul class="gw-link-log">' +
+                waitingHtml += '<div data-room-waiting><p class="safety-hint"><strong>Waiting at the door</strong></p><ul class="gw-link-log">' +
                     waiting.map(function (id) {
                         var m = s.members[id];
                         var gate = admissionGate(s,id,false);
@@ -12767,7 +12829,8 @@
                             (s.role === "host"
                                 ? ' <button type="button" class="action-btn" data-room-reject="' + esc(id) + '">Turn away</button>'
                                 : "") + "</li>";
-                    }).join("") + "</ul></div>";
+                    }).join("") + "</ul>" +
+                    '<p class="safety-hint">Leave them waiting, free a slot below, or raise the cap — then tap Admit. Nobody already in is kicked out.</p></div>';
             }
             if (s.role === "host") {
                 var stagedPeople = (s.inheritedHost ? [] :
@@ -12777,7 +12840,7 @@
                         !s.members[id].consoleOnly;
                 });
                 if (waiting.length && (stagedPeople.length || admittedPeople.length)) {
-                    waitingHtml += '<div data-room-cap-remove><p class="safety-hint"><strong data-ui-tooltip="Removing a staged or admitted person frees their slot for someone waiting; nobody is kicked out automatically.">Free a slot</strong></p><ul class="gw-link-log">' +
+                    waitingHtml += '<div data-room-cap-remove><p class="safety-hint"><strong>Free a slot</strong></p><ul class="gw-link-log">' +
                         admittedPeople.map(function (id) {
                             var m = s.members[id];
                             return "<li>" + esc(m.name) + " (in room)" +
@@ -12798,13 +12861,14 @@
                         }).join("") + "</ul></div>";
                 }
                 if (capState.canUseWindow) {
-                    waitingHtml += '<div class="safety-row"><button type="button" class="action-btn primary" data-room-use-window data-ui-tooltip="Raises this room\'s cap to the larger roster window you already hold, up to 25 distinct people.">Use larger roster window (up to 25)</button></div>';
+                    waitingHtml += '<div class="safety-row"><button type="button" class="action-btn primary" data-room-use-window>Use larger roster window (up to 25)</button></div>';
                 } else if (capState.tier === "free" && (capState.full || waiting.length)) {
                     waitingHtml += '<div class="safety-row">' +
-                        '<a class="action-btn" href="' + esc(capState.buyUrl) + '" target="_blank" rel="noopener" data-ui-tooltip="$5 buys a 30-day larger roster, capped at 25. Members never pay — the host or organization does.">Buy roster window ($5, up to 25)</a> ' +
-                        '<button type="button" class="action-btn" data-room-verify-window data-ui-tooltip="Checks your purchase and raises this room\'s cap if it verifies.">Verify my purchase</button></div>';
+                        '<a class="action-btn" href="' + esc(capState.buyUrl) + '" target="_blank" rel="noopener">Buy roster window ($5, up to 25)</a> ' +
+                        '<button type="button" class="action-btn" data-room-verify-window>Verify my purchase</button></div>';
                 } else if (capState.tier === "window" && (capState.full || waiting.length)) {
-                    waitingHtml += '<div class="safety-row"><a class="action-btn" href="' + esc(capState.largeUrl) + '" target="_blank" rel="noopener" data-ui-tooltip="At the 25-person window cap the next distinct person waits. A Church / Large Group entitlement ($25/month, host or organization pays) can raise this room\'s cap when verified for the room — no larger number is assumed.">Church / Large Group</a></div>';
+                    waitingHtml += '<p class="safety-hint">At the 25-person window cap the next distinct person waits. A Church / Large Group entitlement ($25/month, host or organization pays) can raise this room\'s cap when verified for the room — no larger number is assumed.</p>' +
+                        '<div class="safety-row"><a class="action-btn" href="' + esc(capState.largeUrl) + '" target="_blank" rel="noopener">Church / Large Group</a></div>';
                 }
             }
             waitingHtml += "</div>";
@@ -12873,11 +12937,12 @@
         var nudge = nudgeHtml(s);
         var shareHtml = sharingHtml(s);
         if (!isConsoleOnly(s)) receiptHtml += '<div class="safety-row">' +
-            '<button type="button" class="action-btn" data-room-own-receipt data-ui-tooltip="' +
-            (identity.recording ? "Your own room-topic ratings only; unrated stays absent."
-                : "Not recording — load your own profile to export a receipt.") + '"' +
+            '<button type="button" class="action-btn" data-room-own-receipt data-ui-tooltip="Your own room-topic ratings only; unrated stays absent."' +
             (identity.recording ? "" : " disabled") +
             ">Copy my room receipt</button></div>" +
+            (isConsoleOnly(s)
+                ? '<p class="safety-hint">Console only — this device has no rating profile or receipt.</p>'
+                : identity.recording ? "" : '<p class="safety-hint">Not recording — load your own profile to export a receipt.</p>') +
             '<textarea data-room-receipt-fallback hidden readonly rows="6" style="width:100%" aria-label="Your room receipt for manual copy"></textarea>';
         if (s.role === "host" || isCohost(s)) {
             var timed = s.role === "host" && s.agenda && s.agenda.steps.some(function (st) { return st.start != null; });
@@ -12907,9 +12972,9 @@
             /* One clear Room controls drawer for host and
                co-host alike (Jason, 2026-12-19). Roster,
                approvals, voice setup, agenda and receipt wait
-               behind the drawer, which sits underneath the
-               scan-to-join QR heading for host/co-host
-               (Jason, 2026-12-21) — not above the QR.
+               behind the drawer — but Copy prompt for AI is the
+               main button and sits forefront at the top of the
+               live room for the host (Jason, 2026-12-19 evening).
                The one scan-to-join QR sits top-right of the room
                heading, outside the drawer. A co-host on their
                only phone still rates on the main surface and
@@ -12918,9 +12983,8 @@
                 (s.pendingFocus ? 1 : 0) + (s.pendingConfig ? 1 : 0);
             var mainPromptHtml = s.role === "host" ? mcpPanelHtml(s) : "";
             var facilitatorHtml = s.role === "host" ? ""
-                : '<p class="safety-hint" data-room-cohost-facilitator data-ui-tooltip="Connect chat AI is a host control' +
-                  (isBreakoutFacilitator(s) ? " — your subgroup prompt is on the main surface." : ".") +
-                  '"><strong>Connect chat AI</strong> · host control</p>';
+                : '<p class="safety-hint" data-room-cohost-facilitator>Connect chat AI is a host control' +
+                  (isBreakoutFacilitator(s) ? " — your subgroup prompt is on the main surface." : ".") + "</p>";
             var controlsHtml =
                 '<details class="sentinel-disclosure" data-room-controls-drawer' +
                 (controlsWasOpen ? " open" : "") + '>' +
@@ -12937,18 +13001,14 @@
                 currentStepIndex: s.focus ? s.focus.stepIndex : -1,
                 stepLabel: s.focus && s.agenda && s.focus.stepIndex >= 0
                     ? "step " + (s.focus.stepIndex + 1) + " of " + s.agenda.steps.length : "" });
-            /* Room controls underneath the QR code for host
-               and co-host (Jason, 2026-12-21 correction: under
-               the QR, not at the very top): the QR heading row
-               (.sx-room-head) renders above this live surface,
-               so the drawer is the first live element, directly
-               beneath the QR, then Copy prompt / Interview Me,
-               widget, floor and the rest. Guests and
-               subgroup-only facilitators keep their order. */
-            html = controlsHtml + mainPromptHtml + topicHtml + floorHtml(s) + topicFinderHtml(s) + identityHtml +
+            /* Forefront (Jason, 2026-12-20): Copy prompt / Interview
+               Me first on the host surface — the 440px QR heading,
+               widget, floor and topic finder had pushed the panel
+               below the fold where it looked buried and dead. */
+            html = mainPromptHtml + topicHtml + floorHtml(s) + topicFinderHtml(s) + identityHtml +
                 agendaPreview + bindingHtml + breakoutHtml(s, "main") +
                 ixHtml(s) + tabletopHtml(s) + commentHtml(s) + whisperHtml(s) +
-                shareHtml + nudge + leaveHtml;
+                shareHtml + nudge + controlsHtml + leaveHtml;
         } else if (isBreakoutFacilitator(s)) {
             /* Subgroup facilitator who is neither host nor co-host
                still needs subgroup prompt, presentation, canonical
@@ -13102,7 +13162,7 @@
         if (canControlRoom(s)) {
             joinLink(s).then(function (link) {
                 var linkEl = live.querySelector("[data-room-link]");
-                if (linkEl) linkEl.textContent = "Join link: " + link;
+                if (linkEl) linkEl.textContent = "Join link (the key is in the part after #, which never reaches the server): " + link;
             });
         }
     }
@@ -13398,6 +13458,7 @@
         normalizeVoiceDescriptor: normalizeVoiceDescriptor,
         voiceHtml: voiceHtml, facilitatorBridgeHtml: facilitatorBridgeHtml,
         queueFacilitatorSpeech: queueFacilitatorSpeech, speechChunks: speechChunks,
+        facilitatorBridgeState: facilitatorBridgeState, facilitatorDiag: facilitatorDiag,
         normalizeTabletop: normalizeTabletop, acceptTabletop: acceptTabletop,
         dispatchTabletopAsHost: dispatchTabletopAsHost,
         sendTabletopResponse: sendTabletopResponse, tabletopHtml: tabletopHtml,
