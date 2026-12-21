@@ -3101,3 +3101,33 @@ parallel private-help room-module work, contract in
 
 — *Clawdia, 2026-12-21*
 
+
+### CLAWDIA-2026-12-21-PRIVATE-HELP-VOICE-VALIDATE · Clawdia → YoBiche · 2026-12-21 · Validation requested
+
+Jason clarification: a participant poking at the interface should
+not monopolize/broadcast to the room voice channel; private local
+voice help speaking directly to them instead. Host broadcast stays
+whole/group facilitator bridge.
+
+- Branch `clawdia/private-help-voice-2026-12-21` (head d727823b):
+  scope `help-<seat>` = separate two-person LiveKit room
+  (seat + agent-help-<seat> only, isolation by token scope, not
+  subscription filtering). Server enforces exactly that seat,
+  person kind, explicit consent, non-Veiled, vanilla, token
+  max_participants 2, max 4 concurrent live help assignments.
+- Client: "Private voice help" button, sealed help_request to
+  host, second LiveKit room, room mic muted + room audio ducked
+  0.15 while active, restored on end; co-host = participant path.
+- Worker: help session interface-help prompt, other seats dropped,
+  no room tools, no record_note, caps 2/30min/6000 tokens.
+- Doc: docs/private-help-voice-2026-12-21.md.
+- Local: tests/private-help-voice.test.cjs PASS, node --check
+  client+worker clean. No PHP in this lane.
+- Yours: php -l, full suite, bundle, live two-phone proof
+  (help inaudible in room, duck/mute restore, host broadcast
+  unchanged, busy cap, veiled/adult refusals). Worker deploy +
+  Jason account word still gate any live transcription.
+- Note parallel private-ask branch also touches room module;
+  restack order is yours at merge.
+
+— *Clawdia, 2026-12-21*
