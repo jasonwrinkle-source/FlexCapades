@@ -80,6 +80,28 @@
         return { kind: src ? "photo" : "initials", label: name,
             initials: initials(name), src: src };
     }
+    /* Join-payload avatar: sender selects ONE variant for
+       this room (per-profile override, else global default
+       filtered down); receiver re-sanitizes. Size-capped so
+       a photo cannot bloat the relay envelope. */
+    var MAX_AVATAR_CHARS = 200000;
+    function sanitizeJoinAvatar(raw) {
+        if (!raw || typeof raw !== "object") return null;
+        var out = { avatars: {} };
+        var variants = raw.avatars && typeof raw.avatars === "object"
+            ? raw.avatars : {};
+        Object.keys(variants).slice(0, 4).forEach(function (k) {
+            if (!/^[a-z0-9_-]{1,40}$/.test(k)) return;
+            var v = String(variants[k] || "");
+            if (v.length > MAX_AVATAR_CHARS) return;
+            var safe = safeImageUrl(v);
+            if (safe && safe.length <= MAX_AVATAR_CHARS)
+                out.avatars[k] = safe;
+        });
+        if (!Object.keys(out.avatars).length) return null;
+        out.avatarVanillaSafe = !!raw.avatarVanillaSafe;
+        return out;
+    }
     function topicImageFor(topic) {
         if (!topic) return "";
         return safeImageUrl(topic.image || topic.img ||
@@ -318,7 +340,7 @@
     }
     var api = { avatarFor: avatarFor, initials: initials,
         safeImageUrl: safeImageUrl, topicImageFor: topicImageFor,
-        swapFocus: swapFocus, followUpOptions: followUpOptions,
+        swapFocus: swapFocus, followUpOptions: followUpOptions, sanitizeJoinAvatar: sanitizeJoinAvatar, MAX_AVATAR_CHARS: MAX_AVATAR_CHARS,
         panelHtml: panelHtml, handle: handle };
     if (typeof window !== "undefined") {
         window.SX = window.SX || {};

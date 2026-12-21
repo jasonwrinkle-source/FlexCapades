@@ -405,6 +405,23 @@
             },
             getProfileUuid: (id) => sxProfileUuid(id),
             getProfileIdentity: (id) => sxProfileIdentity(id),
+            getProfileAvatar: (id, skin) => {
+                if (!id) return null;
+                const first = pid => { const r = (dt[pid] || [])[0];
+                    return r && typeof r.data === "string" && r.data.length <= 200000 ? r.data : ""; };
+                const own = first(id);
+                if (own) return { avatars: { [skin || profileSkins[id] || "default"]: own },
+                    avatarVanillaSafe: (profileSkins[id] || skin) !== "sexcapades" };
+                // Global default filters down: same identity's
+                // photo on another profile, vanilla-safe only
+                // when that profile is not the Sex profile.
+                const uuid = profileUuids[id];
+                const donor = uuid && Object.keys(dt).find(pid =>
+                    pid !== id && profileUuids[pid] === uuid && first(pid));
+                if (!donor) return null;
+                return { avatars: { default: first(donor) },
+                    avatarVanillaSafe: profileSkins[donor] !== "sexcapades" };
+            },
             getProfileDetails: (id) => id ? { name: wt[id]||'', about: nt[id]||'', terms: it[id]||'', gender: rt[id]||[], pronouns: pz[id]||'', orientation: ot[id]||[], role: st[id]||[], labels: sxSelfLabels[id]||[], age: lt[id]||'', location: ct[id]||'', contact: ut[id]||null } : null,
             findProfileByUuid: (uuid, opts) => sxFindProfileByUuid(uuid, opts),
             createIdentityProfile: (identity, opts) => sxCreateIdentityProfile(identity, opts),

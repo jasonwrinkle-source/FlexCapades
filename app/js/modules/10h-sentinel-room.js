@@ -408,6 +408,18 @@
         try { return sanitizeProfileDetails(store.getProfileDetails(pid), consent.detailFields); }
         catch (e) { return {}; }
     }
+    function ownJoinAvatar(s, consent) {
+        consent = normalizeShareConsent(consent, s && s.info);
+        if (consent.veiled || consent.audience === "private" || (s && s.veil)) return null;
+        var pid = typeof ownProfileId === "function" ? ownProfileId() : null;
+        var store = typeof window !== "undefined" ? window.FlexcapadesStore : null;
+        if (!pid || !store || typeof store.getProfileAvatar !== "function") return null;
+        try {
+            var raw = store.getProfileAvatar(pid, roomSkin(s));
+            var api = typeof window !== "undefined" && window.SX && window.SX.sxAvatarStage;
+            return api && api.sanitizeJoinAvatar ? api.sanitizeJoinAvatar(raw) : null;
+        } catch (e) { return null; }
+    }
     function defaultShareConsent() {
         return { audience: "private", scope: "agenda", veiled: false, seq: 0, detailFields: [] };
     }
@@ -503,6 +515,9 @@
         m.done = {};
         m.profile = null;
         m.details = null;
+        m.avatars = null; m.avatar = null; m.photo = null;
+        m.photos = null; m.avatarVanilla = null;
+        m.avatarVanillaSafe = false;
     }
     /* Host interface auto-load (Jason, 2026-12-19): a client
        profile relayed within its sharing extent loads into the
@@ -4195,6 +4210,12 @@
                     ratings: mergedRatings };
                 // Only the signed join path can assign a participant identity.
                 m.details = sanitizeProfileDetails(incoming.details, profileShare.detailFields);
+                var avApi = typeof window !== "undefined" && window.SX && window.SX.sxAvatarStage;
+                var joinAv = avApi && avApi.sanitizeJoinAvatar
+                    ? avApi.sanitizeJoinAvatar(incoming.avatar) : null;
+                if (joinAv) { m.avatars = joinAv.avatars;
+                    m.avatarVanillaSafe = joinAv.avatarVanillaSafe; }
+                else if (replace) { m.avatars = null; m.avatarVanillaSafe = false; }
                 Object.keys(filtered).forEach(function (tid) {
                     m.ratings[tid] = cloneJson(filtered[tid]);
                     m.done[tid] = true;
@@ -9293,7 +9314,7 @@
                     profile: { name: s.name,
                         fullName: (ownProfileIdentity() || {}).name || s.name,
                         uuid: s.profileUuid || null,
-                        ratings: part, details: i === 0 ? ownProfileDetails(consent) : {} },
+                        ratings: part, details: i === 0 ? ownProfileDetails(consent) : {}, avatar: i === 0 ? ownJoinAvatar(s, consent) : null },
                     share: cloneJson(consent),
                     chunk: { index: i, count: chunks.length }
                 });

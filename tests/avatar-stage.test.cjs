@@ -77,3 +77,13 @@ test("default set filters down; vanilla-safe default; profile override", () => {
   const o={...p,avatars:{default:"https://x.test/default.png",questcapades:"https://x.test/quest.png"}};
   assert.equal(av.avatarFor(o,{vanilla:true,skin:"questcapades"}).src,"https://x.test/quest.png");
 });
+test("join avatar sanitize: variant, size cap, junk rejected", () => {
+  const ok = av.sanitizeJoinAvatar({avatars:{questcapades:"https://x.test/q.png", "Bad Key":"https://x.test/b.png"}, avatarVanillaSafe:true});
+  assert.deepEqual(ok, {avatars:{questcapades:"https://x.test/q.png"}, avatarVanillaSafe:true});
+  assert.equal(av.sanitizeJoinAvatar({avatars:{default:"data:image/png;base64,"+"a".repeat(200001)}}), null);
+  assert.equal(av.sanitizeJoinAvatar({avatars:{default:"javascript:alert(1)"}}), null);
+  assert.equal(av.sanitizeJoinAvatar(null), null);
+  // receiver variant selection: vanilla room never shows sex variant
+  const m = {name:"S", avatars: ok.avatars, avatarVanillaSafe:true};
+  assert.equal(av.avatarFor(m,{vanilla:true,skin:"questcapades"}).kind,"photo");
+});
