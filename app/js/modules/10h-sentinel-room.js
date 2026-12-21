@@ -10811,7 +10811,7 @@
             '<p class="safety-hint" data-room-facilitator-privacy>Comment = host &amp; facilitator see it' +
             (s.veil ? " (anonymous, Veil on)" : " as " + esc(s.name || "you")) +
             ' · Ask privately = only the AI sees it, never the host screen.</p>' +
-            privateAskHtml(s) + '</section></details>';
+            '</section></details>' + privateAskHtml(s);
     }
 
     /* LLM as context-sensitive help (Jason, 2026-12-19): a
@@ -13803,7 +13803,14 @@
         speechChunks(text).forEach(function (c) {
             diag.chunks++; b.queue.push({ text: c, diag: diag }); });
         if (!b.on) {
-            status("Facilitator sent words for the room — start the facilitator voice bridge to speak them into voice.");
+            var s0 = ui.session;
+            if (s0 && normalizeVoiceDescriptor(s0.voice) &&
+                ((ui.voiceAgentCaps && ui.voiceAgentCaps[voiceScopeFor(s0)]) ||
+                 (ui.voiceRoom && ui.voiceRoom.scope === voiceScopeFor(s0)))) {
+                toggleFacilitatorBridge();
+            } else {
+                status("Facilitator sent words for the room — start the facilitator voice bridge (Room controls \u00b7 Host \u2192 Voice) to speak them into voice.");
+            }
             renderLive(true);
             return { ok: true, queued: true, bridgeOn: false };
         }
@@ -14389,7 +14396,7 @@
             }
             return '<p class="safety-hint" data-room-breakout-controls>' +
                 '<button type="button" class="action-btn" data-room-breakout-start data-ui-tooltip="' + tip + '">Split into breakout groups (5-10)</button>' +
-                voiceHtml(s, "controls") + '</p>';
+                '</p>';
         }
         var own = ownBreakoutGroup(s);
         var html = '<p class="safety-hint" data-room-breakout><strong data-ui-tooltip="' + tip + '">' +
@@ -14415,7 +14422,6 @@
         if (controls && s.role === "host" && breakoutActive(s)) {
             html += ' <button type="button" class="action-btn primary" data-room-breakout-reconvene data-ui-tooltip="Whole room together; pooled shape in the overlay.">Reconvene whole room</button>';
         }
-        if (controls) html += voiceHtml(s, "controls");
         if (!controls && breakoutActive(s) && s.role !== "host" && !s.veil) {
             var bConsent = normalizeShareConsent(s.share, s.info);
             html += '<span data-room-breakout-sharing> Profile sharing' +
@@ -16022,7 +16028,8 @@
                 hostHtml + hostDetailsHtml + breakoutHtml(s, "controls") +
                 expectedHtml + rosterHtml + identityDetailsHtml(identity) +
                 sharingScopeHtml(s) + receiptHtml +
-                '<div class="safety-row">' + voiceHtml(s, "main") + "</div>" +
+                '<div data-room-voice-controls-block><strong data-ui-tooltip="LiveKit voice and facilitator voice for this room.">Voice</strong>' + voiceHtml(s, "controls") +
+                '<div class="safety-row">' + voiceHtml(s, "main") + "</div></div>" +
                 leaveHtml + "</details>";
             var agendaPreview = agendaPreviewHtml(s.agenda, {
                 focusable: true, clock: true, open: agendaWasOpen,
@@ -16052,7 +16059,7 @@
                 '<details class="sentinel-disclosure" data-room-controls-drawer' +
                 (controlsWasOpen ? " open" : "") + '>' +
                 '<summary data-room-controls-summary data-ui-tooltip="Subgroup prompt, voice bridge and room details.">Room controls</summary>' +
-                breakoutHtml(s, "controls") + headerHtml + agendaHtml + expectedHtml +
+                breakoutHtml(s, "controls") + headerHtml + expectedHtml +
                 rosterHtml + identityDetailsHtml(identity) + sharingScopeHtml(s) +
                 receiptHtml + '<div class="safety-row">' + voiceHtml(s, "main") +
                 "</div>" + leaveHtml + "</details>";
@@ -16089,11 +16096,14 @@
                 '<details class="sentinel-disclosure" data-room-controls-drawer data-room-details' +
                 (detailsWasOpen ? " open" : "") + '>' +
                 '<summary data-room-controls-summary data-ui-tooltip="Your room controls: join voice, roster, sharing, receipt, leave. Room setup is host/co-host only.">Room controls · Audience</summary>' +
-                (s.admitted ? headerHtml : "") + agendaHtml + expectedHtml + rosterHtml +
+                (s.admitted ? headerHtml : "") + expectedHtml + rosterHtml +
                 identityDetailsHtml(identity) + sharingScopeHtml(s) +
                 receiptHtml + '<div class="safety-row">' + voiceHtml(s, "main") +
                 "</div>" + leaveHtml + "</details>";
         }
+        if (!playByPlayHtml && agendaHtml) playByPlayHtml = agendaHtml;
+        var agendaSlotEl2 = document.getElementById("gwRoomAgendaSlot");
+        if (agendaSlotEl2) agendaSlotEl2.innerHTML = playByPlayHtml;
         if (ixLocal) ixDrafts(live);
         var prevText = live.querySelector("[data-room-whisper-text]");
         var prevTarget = live.querySelector("[data-room-whisper-target]");

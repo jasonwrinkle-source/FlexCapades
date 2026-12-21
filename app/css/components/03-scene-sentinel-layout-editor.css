@@ -602,3 +602,13 @@ body.sx-room-guest-focus #sxSentinelRoom.sx-room-can-control .sx-room-head{displ
 #sxSentinelRoom .sx-pulse-track>span:first-child{text-align:right}
 #sxSentinelRoom .sx-pulse-track>input{width:100%;min-width:0}
 #sxSentinelRoom .sx-ix-card{border:1px solid var(--line);border-radius:8px;padding:8px;margin:8px 0}
+
+/* Left drawers reserve no void (Jason, 2026-12-21): collapsed,
+   interface uses full width; open, content shrinks/reflows
+   beside the slide-in instead of sitting under it. */
+#safetyDialog .safety-sections{transition:margin-left .24s ease}
+#safetyDialog:has(.gw-drawer.is-open) .safety-sections{margin-left:min(400px,92vw)}
+#safetyDialog:has(.guide-drawer.is-open) .safety-sections,
+#safetyDialog:has(.checkin-drawer.is-open) .safety-sections{margin-left:min(520px,94vw)}
+@media(max-width:620px){#safetyDialog:has(.gw-drawer.is-open) .safety-sections{margin-left:0}}
+@media (prefers-reduced-motion:reduce){#safetyDialog .safety-sections{transition:none}}

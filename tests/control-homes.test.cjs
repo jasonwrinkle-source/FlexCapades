@@ -145,3 +145,20 @@ console.log("control-homes sharing: ok");
     "roster pack with members/co-host/shared state");
 }
 console.log("control-homes lifegroup sharing: ok");
+{
+  const room = read("app/js/modules/10h-sentinel-room.js");
+  const guide = read("app/js/scene-sentinel/03-guide.js");
+  const views = read("app/html/03-views.html");
+  const css = read("app/css/components/03-scene-sentinel-layout-editor.css");
+  assert.ok(room.includes("agendaSlotEl2.innerHTML = playByPlayHtml"),
+    "agenda/play-by-play inserted into guide drawer slot");
+  assert.ok(!guide.includes("gwGuideSteps.appendChild") && !views.includes('id="gwGuideSteps"'),
+    "no bottom repeat of guide steps");
+  assert.ok(room.includes("'</section></details>' + privateAskHtml(s)"),
+    "Help disclosure sibling of Contact, not nested");
+  assert.ok(room.includes("data-room-voice-controls-block"),
+    "voice controls labelled block in Room controls");
+  assert.ok(css.includes(":has(.gw-drawer.is-open) .safety-sections"),
+    "open left drawer reflows content, collapsed reserves no void");
+}
+console.log("control-homes guide/help/voice/drawer: ok");

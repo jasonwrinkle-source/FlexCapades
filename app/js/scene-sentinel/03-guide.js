@@ -193,18 +193,7 @@
     var mtOutline = (!g.text && (typeof window.SX.sxZeroProfileActive === "function") && window.SX.sxZeroProfileActive() && window.SX.sxMapTalkContext && window.SX.sxMapTalkContext.outline) ? String(window.SX.sxMapTalkContext.outline) : "";
     if (gwGuideInput && document.activeElement !== gwGuideInput && (!gwGuideInput.value || gwGuideInput.value === (g.text || "") || (mtOutline && gwGuideInput.value === mtOutline))) gwGuideInput.value = g.text || mtOutline || "";
     if (gwGuidePulseSel && document.activeElement !== gwGuidePulseSel) gwGuidePulseSel.value = String(g.pulseMin || 5);
-    if (gwGuideSteps) {
-      gwGuideSteps.innerHTML = "";
-      g.steps.forEach(function (st) {
-        var row = document.createElement("div"); row.className = "gw-guide-step";
-        var tm = document.createElement("time"); tm.textContent = guideFmtClock(st.start) + "–" + guideFmtClock(st.end);
-        var act = document.createElement("strong"); act.textContent = st.activity;
-        var nt = document.createElement("span"); nt.textContent = st.note || "";
-        row.appendChild(tm); row.appendChild(act); if (st.note) row.appendChild(nt);
-        gwGuideSteps.appendChild(row);
-      });
-      gwGuideSteps.hidden = !g.steps.length;
-    }
+    /* Steps once, in play-by-play Coming up; no bottom repeat (Jason, 2026-12-21). */
     if (gwGuideStatus && !guidePlay.on) {
       // Not-ready state (2026-12-07, reworked): when no outline is
       // queued but a zero-profile selection is in effect, name the
