@@ -529,10 +529,14 @@ function cleanSeatConsent($seats) {
     $out = [];
     foreach ((array)$seats as $seat) {
         if (!is_array($seat) || !vId($seat['id'] ?? '')) continue;
+        $veiled = (($seat['veiled'] ?? false) === true);
         $out['seat-' . $seat['id']] = [
-            'consentGranted' => (($seat['consentGranted'] ?? false) === true),
+            // Explicit-true only, and Veiled is never transcribed:
+            // veiled forces consent off whatever the record claims.
+            'consentGranted' => !$veiled
+                && (($seat['consentGranted'] ?? false) === true),
             'name' => substr(trim((string)($seat['name'] ?? '')), 0, 60),
-            'veiled' => (($seat['veiled'] ?? false) === true)];
+            'veiled' => $veiled];
     }
     return $out;
 }
@@ -555,6 +559,35 @@ if ($action === 'assign_facilitator') {
     }
     $seats = cleanSeatConsent($input['seats'] ?? []);
     if (count($seats) > 200) vfail(400, 'Too many seats');
+    // Enqueue-once per session+scope: host-enable / per-seat
+    // admission can call this repeatedly. A live pending/claimed
+    // assignment is returned as-is (seat records merged, new
+    // record wins per seat) — no second assignment, no second
+    // agent capability minted, claimed worker never orphaned.
+    $stmt = $db->prepare('SELECT assignment_id, seats_json, status
+        FROM voice_assignments WHERE session_id = :sid
+        AND scope = :scope AND status IN (\'pending\', \'claimed\')
+        AND expires_at > :now');
+    $stmt->bindValue(':sid', $session['session_id'], SQLITE3_TEXT);
+    $stmt->bindValue(':scope', $scope, SQLITE3_TEXT);
+    $stmt->bindValue(':now', $now, SQLITE3_INTEGER);
+    $existing = $stmt->execute()->fetchArray(SQLITE3_ASSOC);
+    if ($existing) {
+        $merged = array_merge(
+            json_decode($existing['seats_json'], true) ?: [], $seats);
+        $stmt = $db->prepare('UPDATE voice_assignments
+            SET seats_json = :seats, updated_at = :now
+            WHERE assignment_id = :id');
+        $stmt->bindValue(':seats', json_encode($merged), SQLITE3_TEXT);
+        $stmt->bindValue(':now', $now, SQLITE3_INTEGER);
+        $stmt->bindValue(':id', $existing['assignment_id'], SQLITE3_TEXT);
+        $stmt->execute();
+        echo json_encode(['ok' => true,
+            'assignment_id' => $existing['assignment_id'],
+            'scope' => $scope, 'status' => $existing['status'],
+            'existing' => true]);
+        exit;
+    }
     $capTtl = max(120, min(3600, intval($tenant['capability_ttl_seconds'] ?? 900)));
     // Issue the agent capability server-side; it is encrypted at
     // rest and returned only to the authenticated worker on claim.
@@ -576,9 +609,10 @@ if ($action === 'assign_facilitator') {
     $stmt->bindValue(':name', $storedName, SQLITE3_TEXT);
     $stmt->bindValue(':exp', $now + $capTtl, SQLITE3_INTEGER);
     $stmt->execute();
-    // One live assignment per session+scope: replace any prior.
+    // Clear only dead rows; live ones returned above (enqueue-once).
     $stmt = $db->prepare('DELETE FROM voice_assignments
-        WHERE session_id = :sid AND scope = :scope');
+        WHERE session_id = :sid AND scope = :scope
+        AND (status = \'cancelled\' OR expires_at <= $now)');
     $stmt->bindValue(':sid', $session['session_id'], SQLITE3_TEXT);
     $stmt->bindValue(':scope', $scope, SQLITE3_TEXT);
     $stmt->execute();

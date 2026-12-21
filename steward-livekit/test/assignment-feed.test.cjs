@@ -78,3 +78,70 @@ test("sex-map assignment refused vanilla law", async () => {
     skin: "sexcapades", capability: "c",
     tokenUrl: "https://capades.io/x" }), /vanilla_law/);
 });
+test("duplicate poll enqueues once, folds seats as update", async () => {
+  const m = manager();
+  const payload = (seats) => async () => ({ ok: true,
+    json: async () => ({ ok: true, server_time: 1, updates: [],
+      assignments: [{ room: "K7QX", scope: "whole", skin: "quest",
+        capability: "agent-cap", seats }] }) });
+  const opts = { url: "https://capades.io/api/voice-token.php",
+    workerKey: "w".repeat(24), workerId: "worker-1" };
+  const r1 = await pollAssignments(m, { ...opts,
+    fetchImpl: payload({ "seat-a": { consentGranted: true } }) });
+  const r2 = await pollAssignments(m, { ...opts,
+    fetchImpl: payload({ "seat-a": { consentGranted: false },
+      "seat-b": { consentGranted: true } }) });
+  assert.strictEqual(r1.started, 1);
+  assert.strictEqual(r2.started, 0);
+  assert.strictEqual(m.sessions.size, 1);
+  const entry = m.sessions.get("K7QX:whole");
+  assert.ok(entry.session.optedOut.has("seat-a"), "revoke folded live");
+  assert.strictEqual(entry.seatMeta["seat-b"].consentGranted, true);
+  await m.stopAll();
+});
+test("consent default off: truthy, absent, veiled never granted", async () => {
+  const m = manager();
+  await m.start({ room: "K7QX", scope: "whole", skin: "quest",
+    capability: "agent-cap",
+    tokenUrl: "https://capades.io/api/voice-token.php",
+    seats: { "seat-a": { consentGranted: "yes" },
+      "seat-b": {}, "seat-c": { consentGranted: 1 },
+      "seat-d": { consentGranted: true, veiled: true },
+      "seat-e": { consentGranted: true } } });
+  const meta = m.sessions.get("K7QX:whole").seatMeta;
+  for (const id of ["seat-a", "seat-b", "seat-c", "seat-d"])
+    assert.strictEqual(meta[id].consentGranted, false, id);
+  assert.strictEqual(meta["seat-e"].consentGranted, true);
+  await m.applyUpdate({ room: "K7QX", scope: "whole",
+    seats: { "seat-e": { consentGranted: true, veiled: true } } });
+  assert.strictEqual(meta["seat-e"].consentGranted, false);
+  assert.ok(m.sessions.get("K7QX:whole").session.optedOut.has("seat-e"));
+  await m.stopAll();
+});
+test("cancel then re-poll starts fresh session", async () => {
+  const m = manager();
+  const opts = { url: "https://capades.io/api/voice-token.php",
+    workerKey: "w".repeat(24), workerId: "worker-1" };
+  const assign = async () => ({ ok: true, json: async () => ({
+    ok: true, server_time: 1, updates: [], assignments: [{
+      room: "K7QX", scope: "whole", skin: "quest",
+      capability: "agent-cap", seats: {} }] }) });
+  await pollAssignments(m, { ...opts, fetchImpl: assign });
+  await m.applyUpdate({ room: "K7QX", scope: "whole", cancelled: true });
+  assert.strictEqual(m.sessions.size, 0);
+  const r = await pollAssignments(m, { ...opts, fetchImpl: assign });
+  assert.strictEqual(r.started, 1);
+  assert.strictEqual(m.sessions.size, 1);
+  await m.stopAll();
+});
+test("php enqueue-once + consent pins", () => {
+  const fs = require("node:fs");
+  const php = fs.readFileSync(require("node:path").join(__dirname,
+    "../../site-tree/public_html/hosted/api/voice-token.php"), "utf8");
+  assert.match(php, /Enqueue-once per session\+scope/);
+  assert.match(php, /'existing' => true/);
+  assert.match(php, /status IN \(\\'pending\\', \\'claimed\\'\)/);
+  assert.ok(!php.includes("replace any prior"),
+    "duplicate enqueue must not replace live assignment");
+  assert.match(php, /'consentGranted' => !\$veiled/);
+});

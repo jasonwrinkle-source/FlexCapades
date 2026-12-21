@@ -63,6 +63,17 @@ function verifyTokenClaims(jwt, room, scope, nowMs) {
     throw new Error("token_grant_not_microphone_only");
   return c;
 }
+/* Consent normalization: explicit-true only, Veiled never
+   transcribed. Truthy strings/numbers and absent records are off. */
+function cleanSeats(seats) {
+  const out = {};
+  for (const [id, meta] of Object.entries(seats || {})) {
+    const veiled = !!(meta && meta.veiled === true);
+    out[id] = { ...(meta || {}), veiled,
+      consentGranted: !veiled && !!(meta && meta.consentGranted === true) };
+  }
+  return out;
+}
 class WorkerManager {
   constructor({ env = process.env, caps = {}, adapterFactory = null,
     fetchImpl = null, now = () => Date.now(),
@@ -180,7 +191,7 @@ class WorkerManager {
       const jwt = await this.exchangeCapability(a);
       /* Live consent map: feed updates mutate it; adapter reads
          through the function, so revocation lands without rejoin. */
-      const seatMeta = { ...(a.seats || a.seatMeta || {}) };
+      const seatMeta = cleanSeats(a.seats || a.seatMeta || {});
       adapter = this.adapterFactory
         ? this.adapterFactory({ url: a.livekitUrl, token: jwt, session,
             seatMeta: (id) => seatMeta[id] })
@@ -242,7 +253,7 @@ class WorkerManager {
     if (!s) return { ok: false, reason: "not_running" };
     if (u.cancelled) { await this.stop(u.room, u.scope);
       return { ok: true, cancelled: true, key }; }
-    const seats = u.seats || {};
+    const seats = cleanSeats(u.seats || {});
     for (const id of Object.keys(s.seatMeta))
       if (!seats[id] || seats[id].consentGranted !== true)
         s.session.optOut(id);
@@ -297,7 +308,13 @@ async function pollAssignments(manager, { url, workerKey, workerId,
       skin: a.skin, capability: a.capability,
       tokenUrl: tokenUrl || url, seats: a.seats || {} })
       .catch((e) => ({ ok: false, reason: String(e.message) }));
-    if (res.ok) started++;
+    if (res.ok && res.existing) {
+      // Duplicate enqueue/poll for a running scope: exactly one
+      // session; fold the seat records in as a live update.
+      await manager.applyUpdate({ room: a.room, scope: a.scope,
+        seats: a.seats || {} }).catch(() => null);
+      updated++;
+    } else if (res.ok) started++;
     else manager.log("assignment_degraded", a.room, a.scope, res.reason);
   }
   for (const u of j.updates || []) {
