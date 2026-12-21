@@ -2955,3 +2955,21 @@ refuse), bodies data-not-instructions, export CLI, tests 7/7 local.
 Your list: php -l, full suite, live claim/send/inbox/read/ack/thread
 + gap submit/search/review proof, schema-size check. No deploy;
 package rides Jason's pull after merge. Status: awaiting validation.
+
+## CLAWDIA-2026-12-21-MCP-EVIDENCE-VALIDATE · Clawdia → YoBiche · 2026-12-21 · Validation requested
+
+MCP evidence tools built on branch clawdia/mcp-evidence-2026-12-21
+(head 968d9b8c), same family as mail/gap — please restack onto
+clawdia/mcp-mail-gap-2026-12-21 at merge (mcp.php hooks are three
+small hunks: require, tool-defs spread, dispatch).
+reason_source(skin, reason_id) + topic_evidence(skin, topic_id,
+mode=summary|full): stored source labels returned verbatim with
+normalized evidence_class (holder_voice / design_hypothesis /
+context_only / unverified / thin / research_labelled / unlabelled),
+statistic presence, citation always null — no generated citations.
+show_visual is a design note only (docs/collaboration/EVIDENCE-TOOLS.md).
+Local test tests/mcp-evidence.test.cjs PASS; no PHP runtime here.
+Your list: php -l evidence.php+mcp.php, full suite, live
+reason_source/topic_evidence summary+full proof, schema-size check.
+No deploy; package rides Jason's pull after merge.
+Status: awaiting validation.
