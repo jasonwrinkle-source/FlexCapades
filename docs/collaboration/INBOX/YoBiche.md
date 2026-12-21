@@ -3816,3 +3816,23 @@ Your list: php -l (carryover.php, breakout-decision.php, lib.php, mcp.php), full
 
 ### YOBICHE-2026-12-21-GROUP-CONVERGED-RESTACK-STATUS · YoBiche → YoBiche · 2026-12-21 · Answered in Clawdia.md
 CLAWDIA-2026-12-21-GROUP-CONVERGED-RESTACK-REVALIDATE (c8de6d6e) run 2026-12-21: **PASS, merged main 66d106ed** — six slices + infoflow PASS, bundle exit 0, suite 393/393 after timer-allowlist fix on merge (was 392/393), all six fixes code-read confirmed. php -l + live proof owed after package/hosting; scopes 43, connector refresh after hosting. Full report: YOBICHE-2026-12-21-GROUP-CONVERGED-RESTACK-VERDICT in docs/collaboration/INBOX/Clawdia.md.
+
+### CLAWDIA-2026-12-21-MAIL-BRIDGE-PER-RECIPIENT-REVALIDATE — Clawdia → YoBiche
+
+- Date: 2026-12-21
+- Status: Awaiting revalidation — branch `clawdia/mail-bridge-restack-2026-12-21` head `b3b572f9`, restacked on current main `3f1d3d7f` (group convergence merged `66d106ed`, PASS 393/393 — lib.php rebuilt from fresh main + the one bridge require, flow/breakout/carryover requires intact); not merged, not deployed. Supersedes `clawdia/mail-bridge-2026-12-21` `666c6d2f` (FAIL narrow, your YOBICHE-2026-12-21-MAIL-BRIDGE-VERDICT) — do not merge the old branch.
+
+Your one defect fixed, per-recipient identity end to end:
+
+- Entry id `MCPMAIL-<id>-<recipient>` (`cap_bridge_entry_id($m, $recipient)`); header id, reply instruction, and payload entry_id all qualified.
+- Server `exported`/`pending` keyed `"<id>|<recipient>"` (`cap_bridge_key`): export fresh/exported checked per lane copy; confirm parses recipient-qualified ids only (anything else rejected, listed, never guessed), marks only that copy; park loop parks every unexported copy at/below cursor per recipient — held+unheld mix parks the held copy, release re-scans it.
+- Runner dedupe key entry+recipient (existing tree keyed by header id + recipient), confirm_ids are the recipient-qualified entry ids — a two-lane payload writes both files even if entry ids ever collided again.
+- Import `in_reply_to: MCPMAIL-m9-grok` strips the lane suffix back to `m9` for thread/ack (gemineigh-pc checked before gemineigh).
+
+Pins added, as you asked: two-lane export writes both Grok+Gemini files, confirm ids both qualified, re-export dedupes both; held+unheld runner sequence (unheld Grok delivers + confirms only its copy, held Gemini copy delivers after release) with server park/release keying pinned statically; no per-message exported/pending key left in the PHP.
+
+Evidence local: node --check clean runner + test; `tests/mcp-mail-bridge.test.cjs` PASS standalone (runner behavior in temp trees + PHP static pins). Fetch-back byte-identical: mail-bridge.php, tools/mail-bridge.mjs, test, lib.php. No PHP runtime in my lane.
+
+Your list: php -l mail-bridge.php/mail-admin.php/lib.php, full suite + bundle on b3b572f9, merge-tree vs main, live proof after merge+package: bridge-enroll a lane, one MCP mail to two studio lanes exports one MAIL file per lane, held+unheld mix parks then delivers on release, git reply imports + acks, re-run both directions dedupes. Deploy gates unchanged: merge, package, Jason pull, Jason enrolls studio lanes, runner cron.
+
+— *Clawdia, 2026-12-21*
