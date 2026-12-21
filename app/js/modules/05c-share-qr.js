@@ -954,10 +954,10 @@
             sxDrawWrappedLines(h, o, 72, 98, 760, 62, 2), await c(28, "Building card front", "Creating the Discord QR key…");
             // Sync card = Discord QR key (2026-12-19): the front code is
             // a permanent, revocable QR key — scanning loads the current
-            // profile from Discord (Steward), images included, instead
+            // profile from Discord (Sentinel), images included, instead
             // of carrying the whole profile in numbered codes. Sex-map
             // and blind/reveal cards keep the app-scan code (vanilla
-            // law; reveal carries no identity). If Steward is
+            // law; reveal carries no identity). If Sentinel is
             // unreachable the key still mints and its push retries.
             let sxDiscordKey = null;
             const sxCardSkin = String(window.SX.SX_ACTIVE_SKIN || "").toLowerCase();
@@ -977,7 +977,7 @@
             const v = await sxRenderSingleQr(b, 720);
             h.fillStyle = "#fff", h.fillRect(76, 236, 748, 748), h.imageSmoothingEnabled = !1, 
             h.drawImage(v, 100, 260, 700, 700), h.imageSmoothingEnabled = !0, h.textAlign = "center", 
-            h.fillStyle = g, h.font = `700 32px ${l}`, h.fillText(sxDiscordKey ? "Scan to load via Steward" : "Scan to import this card", 450, 996), 
+            h.fillStyle = g, h.font = `700 32px ${l}`, h.fillText(sxDiscordKey ? "Scan to load via Sentinel" : "Scan to import this card", 450, 996), 
             h.font = `600 24px ${l}`, h.fillStyle = m, h.fillText(sxDiscordKey ? "capades.io/profile-offer · permanent QR key" : b, 450, 1054);
             await window.SX.sxLoadImporters();
             const sxCardProfile = sxSerializeCardPayload(e, u, o, i, a);
@@ -1070,7 +1070,7 @@
                 })), await new Promise(e => t.setTimeout(e, 0));
             }
             const L = P.length, T = M.columns, F = Math.ceil(L / T), N = sxDiscordKey ? 760 : M.size, _ = 2 === L ? 0 : 48, D = N + 58, R = Math.max(650, Math.min(780, C + 34)), O = R + 56;
-            $.fillStyle = g, $.textAlign = "left", $.font = `700 32px ${l}`, $.fillText(sxDiscordKey ? "Load via Steward" : "Profile data", 72, R), 
+            $.fillStyle = g, $.textAlign = "left", $.font = `700 32px ${l}`, $.fillText(sxDiscordKey ? "Load via Sentinel" : "Profile data", 72, R), 
             $.fillStyle = m, $.font = `500 20px ${l}`, $.fillText(sxDiscordKey ? "One permanent QR key — current profile, images included." : `Scan all ${L} numbered codes in any order.`, sxDiscordKey ? 430 : 280, R + 8), 
             P.forEach((e, t) => {
                 const n = Math.floor(t / T), i = t % T, a = Math.min(T, L - n * T), r = a * N + (a - 1) * _, o = (S.width - r) / 2 + i * (N + _), s = O + n * D;

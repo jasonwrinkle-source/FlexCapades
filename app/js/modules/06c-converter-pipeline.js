@@ -539,10 +539,10 @@
             }
             const offerMatch = i.match(/profile-offer\/#([A-Za-z0-9_-]+)/);
             if (offerMatch) {
-                // Load via Steward: the sync card itself. Steward seals
+                // Load via Sentinel: the sync card itself. Sentinel seals
                 // the profile to this device and it imports in one step.
                 const got = await sxLoadFromDiscord(offerMatch[1]);
-                const msg = `Loaded ${got.name || "profile"} via Steward QR key.`;
+                const msg = `Loaded ${got.name || "profile"} via Sentinel QR key.`;
                 Sg.open && sxCloseModalDialog(Sg);
                 sxSetImportStatus(msg, "success"), sxShowStatusToast(msg);
                 return got.id;
@@ -610,7 +610,7 @@
         window.SX.sxQrAuthenticate = sxQrAuthenticate;
         // Discord profile offer QR (2026-12-19): ONE code joins the
         // Discord skin channel and offers the profile already shared
-        // with Steward, sealed to the recipient's public key when one
+        // with Sentinel, sealed to the recipient's public key when one
         // is pasted (only that person can claim/open it), or as a
         // one-time bearer offer for a sync-card handout. The profile
         // itself never rides the QR — that frees the sync card.
@@ -631,11 +631,11 @@
             dlg.className = "sx-qr-sync-dialog";
             dlg.innerHTML = `<h2>Discord profile offer QR</h2>
                 <p>One code: scanning joins the capades.io Discord and offers this
-                ${skin} profile — already shared with Steward via /profile share —
+                ${skin} profile — already shared with Sentinel via /profile share —
                 sealed to the recipient. Paste their recipient key (from their
                 Edit profile) and only that person can claim it. Leave it blank
                 for a one-time bearer offer, e.g. printed on a sync card.
-                First time: register your signing key with Steward (/profile key).</p>
+                First time: register your signing key with Sentinel (/profile key).</p>
                 <label>Recipient key (optional)<input type="text" data-offer-key autocomplete="off"/></label>
                 <p><button type="button" data-offer-make class="action-btn primary">Make offer QR</button>
                 <button type="button" data-offer-copy-keys>Copy my key codes</button></p>
@@ -650,7 +650,7 @@
             dlg.querySelector("[data-offer-copy-keys]").addEventListener("click", async () => {
                 const codes = await api.deviceKeyCodes();
                 const text = `signing-key: ${codes.signing || ""}\nrecipient-key: ${codes.recipient || ""}`;
-                try { await navigator.clipboard.writeText(text); status.textContent = "Key codes copied — register with Steward: /profile key"; }
+                try { await navigator.clipboard.writeText(text); status.textContent = "Key codes copied — register with Sentinel: /profile key"; }
                 catch (e) { status.textContent = text; }
             });
             dlg.querySelector("[data-offer-make]").addEventListener("click", async () => {
@@ -677,16 +677,16 @@
         }
         window.SX.sxDiscordOfferViaQr = sxDiscordOfferViaQr;
 
-        // Share via Steward / Load via Steward / QR keys (2026-12-19):
+        // Share via Sentinel / Load via Sentinel / QR keys (2026-12-19):
         // preferred sharing path. Share pushes the profile (avatar +
-        // attached images inside) directly to Steward's mailbox over
+        // attached images inside) directly to Sentinel's mailbox over
         // HTTPS, device-signed; auto-update re-pushes on change. QR
         // keys are many per profile: permanent sync-card keys
         // (reusable, revocable, different cards) and temporary
         // phone-display keys (hours, one claim). Minting pushes the
-        // key to Steward at once; pushes queue in local storage and
-        // retry while Steward/the VM is down. Load via Steward is
-        // the sync card itself: scan/paste a QR key, Steward seals
+        // key to Sentinel at once; pushes queue in local storage and
+        // retry while Sentinel/the VM is down. Load via Sentinel is
+        // the sync card itself: scan/paste a QR key, Sentinel seals
         // the profile to this device, it imports in one step. No
         // recipient text key needed — the QR key is the secret, and
         // an optional recipient key key-seals it to one person so a
@@ -704,7 +704,7 @@
         }
         // Sharing window (2026-12-19): the owner's standing terms,
         // set in Edit profile, surfaced in About, used as the
-        // defaults in the Share via Steward dialog.
+        // defaults in the Share via Sentinel dialog.
         const SX_SHARING_WINDOW_KEY = "sxSharingWindowV1";
         function sxSharingWindow() {
             const w = sxLocalJson(SX_SHARING_WINDOW_KEY, {});
@@ -740,10 +740,10 @@
                 headers: { "content-type": "application/json" },
                 body: JSON.stringify(payload) });
             const j = await r.json().catch(() => null);
-            if (!r.ok || !j || !j.ok) throw new Error((j && j.error) || ("Steward mailbox failed (" + r.status + ")"));
+            if (!r.ok || !j || !j.ok) throw new Error((j && j.error) || ("Sentinel mailbox failed (" + r.status + ")"));
             return j;
         }
-        // Retry queue: signed pushes survive Steward/VM downtime and
+        // Retry queue: signed pushes survive Sentinel/VM downtime and
         // flush on load, on reconnect, and after every new push.
         async function sxFlushStewardQueue() {
             const queue = sxLocalJson(SX_PUSH_QUEUE_KEY, []);
@@ -762,7 +762,7 @@
                 const queue = sxLocalJson(SX_PUSH_QUEUE_KEY, []);
                 queue.push(payload);
                 sxSaveLocalJson(SX_PUSH_QUEUE_KEY, queue.slice(-50));
-                throw new Error("Steward unreachable — queued, will retry automatically (" + e.message + ")");
+                throw new Error("Sentinel unreachable — queued, will retry automatically (" + e.message + ")");
             }
         }
         window.addEventListener("online", () => { sxFlushStewardQueue().catch((e) => { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("06c-converter-pipeline.js:754", e); }); });
@@ -775,7 +775,7 @@
             if (!window.SX.sxSentinelRoom && window.SX.sxLoadSentinel) await window.SX.sxLoadSentinel();
             const api = window.SX.sxSentinelRoom;
             const skin = sxActiveSkin();
-            if (/^sex/.test(skin)) throw new Error("Sex-map profiles are never shared via Steward — share that map privately.");
+            if (/^sex/.test(skin)) throw new Error("Sex-map profiles are never shared via Sentinel — share that map privately.");
             const record = sxBuildProfileRecord(pid, false);
             const profileId = record.profileUuid || record.identity && record.identity.id;
             const plainJson = JSON.stringify(record);
@@ -786,7 +786,7 @@
             const autoUpdate = opts.autoUpdate != null ? !!opts.autoUpdate : mine.autoUpdate !== false;
             const viewUntil = opts.viewUntil != null ? Number(opts.viewUntil) || 0
                 : Number(mine.viewUntil) || 0;
-            // Encrypted at rest with Steward too: the mailbox stores
+            // Encrypted at rest with Sentinel too: the mailbox stores
             // ciphertext; claims seal that envelope to the recipient.
             const profileJson = JSON.stringify(await window.SX.sxProfileCrypto
                 .encrypt(record, { viewUntil, skin }));
@@ -876,7 +876,7 @@
                 try {
                     sxSetImportStatus("Loading the profile from that QR code…", "busy");
                     const got = await sxLoadFromDiscord(m[1]);
-                    const msg = `Loaded ${got.name || "profile"} via Steward QR code.`;
+                    const msg = `Loaded ${got.name || "profile"} via Sentinel QR code.`;
                     sxSetImportStatus(msg, "success"), sxShowStatusToast(msg);
                 } catch (e) {
                     const msg = "That QR code did not load: " + (e.message || e);
@@ -894,7 +894,7 @@
             if (!window.SX.sxSentinelRoom && window.SX.sxLoadSentinel) await window.SX.sxLoadSentinel();
             const api = window.SX.sxSentinelRoom;
             const skin = sxActiveSkin();
-            if (/^sex/.test(skin)) throw new Error("Sex-map profiles are never offered via Steward.");
+            if (/^sex/.test(skin)) throw new Error("Sex-map profiles are never offered via Sentinel.");
             const record = sxBuildProfileRecord(pid, true);
             const profileId = record.profileUuid || record.identity && record.identity.id;
             const mode = opts.mode === "permanent" ? "permanent" : "temporary";
@@ -930,7 +930,7 @@
         }
         window.SX.sxMintQrKey = sxMintQrKey;
         // Revoke and un-revoke are the same signed key registration
-        // with the flag flipped — Steward tracks the latest. An
+        // with the flag flipped — Sentinel tracks the latest. An
         // un-revoked key works again unless it has also expired or
         // (temporary) already been claimed.
         async function sxSetQrKeyRevoked(entry, revoked) {
@@ -947,7 +947,7 @@
         window.SX.sxRevokeQrKey = entry => sxSetQrKeyRevoked(entry, true);
         window.SX.sxUnrevokeQrKey = entry => sxSetQrKeyRevoked(entry, false);
         // Revocation + claim list (2026-12-19): who got copies, and
-        // pulling the whole share back. Revoking deletes Steward's
+        // pulling the whole share back. Revoking deletes Sentinel's
         // copy and revokes every QR key; copies already loaded into
         // someone's app cannot be clawed back (view-until governs
         // those), and the dialog says so plainly.
@@ -978,7 +978,7 @@
         }
         window.SX.sxRevokeDiscordShare = sxRevokeDiscordShare;
         // Un-revoke the share: re-push the current profile under the
-        // saved terms. Steward's tombstone only lets the same device
+        // saved terms. Sentinel's tombstone only lets the same device
         // key restore it; QR keys stay revoked until un-revoked one
         // by one, so restoring the share alone reopens nothing.
         async function sxRestoreDiscordShare(pid) {
@@ -991,8 +991,8 @@
                 autoUpdate: mine.autoUpdate !== false });
         }
         window.SX.sxRestoreDiscordShare = sxRestoreDiscordShare;
-        // One dialog: Share via Steward (preferred), QR keys tap-through
-        // (permanent cards + temporary), Load via Steward.
+        // One dialog: Share via Sentinel (preferred), QR keys tap-through
+        // (permanent cards + temporary), Load via Sentinel.
         async function sxDiscordShareDialog(pid) {
             if (!pid || !vt[pid]) return;
             const record = sxBuildProfileRecord(pid, true);
@@ -1000,7 +1000,7 @@
             const settings = (sxLocalJson(SX_DISCORD_SHARE_KEY, {}))[profileId] || {};
             const dlg = document.createElement("dialog");
             dlg.className = "sx-qr-sync-dialog";
-            dlg.innerHTML = `<h2>Share via Steward</h2>
+            dlg.innerHTML = `<h2>Share via Sentinel</h2>
                 <p data-key-intro>Point the other phone's camera at this code.
                 It loads this profile in one tap — no copying, no Discord login.</p>
                 <img alt="QR key code" style="width:min(80vw,420px);height:auto;display:none;margin:0 auto"/>
@@ -1012,19 +1012,19 @@
                     <option value="private">Private — load only with a QR key</option>
                     <option value="server">Server — members can /profile get</option>
                 </select></label>
-                <label>Your Discord user ID (optional, binds Steward's key list to you)
+                <label>Your Discord user ID (optional, binds Sentinel's key list to you)
                     <input type="text" data-share-discord-id autocomplete="off" inputmode="numeric"/></label>
-                <label><input type="checkbox" data-share-auto/> Auto-update Steward when this profile changes</label>
+                <label><input type="checkbox" data-share-auto/> Auto-update Sentinel when this profile changes</label>
                 <label>Shared copy viewable until <select data-share-view-until>
                     <option value="0">No expiry</option>
                     <option value="24">1 day</option>
                     <option value="168">7 days</option>
                     <option value="720">30 days</option>
                 </select></label>
-                <p>Steward stores the profile encrypted. After the view
-                window, Steward stops serving it and the app refuses to
+                <p>Sentinel stores the profile encrypted. After the view
+                window, Sentinel stops serving it and the app refuses to
                 open copies already loaded.</p>
-                <p><button type="button" data-share-go class="action-btn">Share via Steward</button></p>
+                <p><button type="button" data-share-go class="action-btn">Share via Sentinel</button></p>
                 <h3>QR keys</h3>
                 <div data-key-list></div>
                 <p><button type="button" data-key-prev>‹ Prev key</button>
@@ -1050,17 +1050,17 @@
                 <h3>Who got copies</h3>
                 <div data-claim-list>Not checked yet.</div>
                 <p><button type="button" data-claims-go class="action-btn">Who got copies?</button>
-                <button type="button" data-revoke-share>Revoke Steward share</button>
+                <button type="button" data-revoke-share>Revoke Sentinel share</button>
                 <button type="button" data-restore-share>Restore share (un-revoke)</button></p>
-                <p>Revoking deletes Steward's copy and revokes every QR key.
+                <p>Revoking deletes Sentinel's copy and revokes every QR key.
                 Copies already loaded into someone's app cannot be clawed
                 back — a view-until window is what governs those.
                 Restoring re-shares under your saved terms; QR keys stay
                 revoked until you un-revoke them one by one.</p>
-                <h3>Load via Steward</h3>
+                <h3>Load via Sentinel</h3>
                 <label>Paste a QR key instead (fallback)
                     <input type="text" data-load-code autocomplete="off"/></label>
-                <p><button type="button" data-load-go class="action-btn">Load via Steward</button></p>
+                <p><button type="button" data-load-go class="action-btn">Load via Sentinel</button></p>
                 </details>
                 <p class="sx-offer-status" role="status"></p>
                 <div><button type="button" data-share-close>Done</button></div>`;
@@ -1112,7 +1112,7 @@
                         : k.exp < Date.now() ? ", expired — make a new QR code below"
                         : k.mode === "temporary"
                         ? ", expires " + new Date(k.exp).toLocaleString() : ", permanent") +
-                    (k.pushed === false ? " · Steward push queued (retrying)" : " · tracked by Steward");
+                    (k.pushed === false ? " · Sentinel push queued (retrying)" : " · tracked by Sentinel");
                 dlg.dataset.shownKeyId = k.keyId;
             }
             dlg.querySelector("[data-key-prev]").addEventListener("click", () => { shown--; renderKeys(); });
@@ -1130,7 +1130,7 @@
                         discordUserId: dlg.querySelector("[data-share-discord-id]").value,
                         viewUntil: vuH ? Date.now() + vuH * 3600000 : 0,
                         autoUpdate: dlg.querySelector("[data-share-auto]").checked });
-                    status.textContent = "Shared to Discord (" + out.scope + ") — Steward has the current copy" +
+                    status.textContent = "Shared to Discord (" + out.scope + ") — Sentinel has the current copy" +
                         (dlg.querySelector("[data-share-auto]").checked ? " and auto-update is on." : ".");
                 } catch (e) { status.textContent = e.message; }
             });
@@ -1151,7 +1151,7 @@
                     await renderKeys();
                     status.textContent = entry.pushed
                         ? "Ready — point the other phone's camera at the code."
-                        : "Code ready; Steward push queued — it retries automatically. " + entry.pushError;
+                        : "Code ready; Sentinel push queued — it retries automatically. " + entry.pushError;
                 } catch (e) { status.textContent = e.message; }
             }
             // Clear new-key path (Jason, 2026-12-19): a temporary
@@ -1162,7 +1162,7 @@
             dlg.querySelector("[data-key-new]").addEventListener("click", async () => {
                 await mint("temporary");
             });
-            // Mark one-claim keys Steward says were claimed, so a
+            // Mark one-claim keys Sentinel says were claimed, so a
             // used code reads USED instead of looking active. Best
             // effort: an unshared profile simply has no claims yet.
             async function refreshClaimedKeys() {
@@ -1179,7 +1179,7 @@
                         return k;
                     });
                     if (changed) { sxSaveLocalJson(SX_QR_KEYS_KEY, keys); await renderKeys(); }
-                } catch (e) { /* not shared yet / Steward down */ }
+                } catch (e) { /* not shared yet / Sentinel down */ }
             }
             dlg.querySelector("[data-key-permanent]").addEventListener("click", () => mint("permanent"));
             dlg.querySelector("[data-key-temporary]").addEventListener("click", () => mint("temporary"));
@@ -1188,7 +1188,7 @@
                 const k = keys[Math.max(0, Math.min(shown, keys.length - 1))];
                 if (!k) return;
                 await sxRevokeQrKey(k);
-                status.textContent = "Revoked " + k.label + " — Steward refuses it now.";
+                status.textContent = "Revoked " + k.label + " — Sentinel refuses it now.";
                 renderKeys();
             });
             dlg.querySelector("[data-key-unrevoke]").addEventListener("click", async () => {
@@ -1196,7 +1196,7 @@
                 const k = keys[Math.max(0, Math.min(shown, keys.length - 1))];
                 if (!k) return;
                 await window.SX.sxUnrevokeQrKey(k);
-                status.textContent = "Un-revoked " + k.label + " — Steward honors it again" +
+                status.textContent = "Un-revoked " + k.label + " — Sentinel honors it again" +
                     (k.exp < Date.now() ? ", though it has expired." : ".");
                 renderKeys();
             });
@@ -1204,13 +1204,13 @@
                 status.textContent = "Restoring Discord share…";
                 try {
                     await sxRestoreDiscordShare(pid);
-                    status.textContent = "Share restored — Steward has the current copy again. QR keys remain as they were.";
+                    status.textContent = "Share restored — Sentinel has the current copy again. QR keys remain as they were.";
                     await renderKeys();
                 } catch (e) { status.textContent = e.message; }
             });
             dlg.querySelector("[data-claims-go]").addEventListener("click", async () => {
                 const list = dlg.querySelector("[data-claim-list]");
-                list.textContent = "Checking with Steward…";
+                list.textContent = "Checking with Sentinel…";
                 try {
                     const claims = await sxDiscordClaims(pid);
                     list.style.whiteSpace = "pre-line";
@@ -1227,7 +1227,7 @@
                 status.textContent = "Revoking Discord share…";
                 try {
                     const out = await sxRevokeDiscordShare(pid);
-                    status.textContent = "Revoked — Steward deleted its copy and revoked " +
+                    status.textContent = "Revoked — Sentinel deleted its copy and revoked " +
                         out.revokedKeys + " QR key(s). Loaded copies stay governed by their view window.";
                     await renderKeys();
                 } catch (e) { status.textContent = e.message; }

@@ -19,7 +19,7 @@ details{margin-top:2rem;color:#aeb8c0}
 <main>
 <h1>A profile was offered to you</h1>
 <p id="offer-line">Someone offered you their Capades profile. It is not in
-this QR code — Steward holds it and seals it to your device when you load it.</p>
+this QR code — Sentinel holds it and seals it to your device when you load it.</p>
 <p><a class="btn" id="load-btn" href="#">Load this profile</a></p>
 <p>No copying, no Discord login. One tap opens the map and the profile
 loads itself.</p>
@@ -29,7 +29,7 @@ loads itself.</p>
 <ol>
 <li><a href="https://discord.gg/7Be3HVd26B" rel="noopener">Join the capades.io Discord</a>
 and open the channel for this map.</li>
-<li>Copy the claim command below and run it there. Steward replies
+<li>Copy the claim command below and run it there. Sentinel replies
 privately with the sealed profile file.</li>
 </ol>
 <p><button id="copy-claim" type="button">Copy claim command</button></p>
@@ -55,12 +55,12 @@ privately with the sealed profile file.</li>
       skin = String(offer.skin || "").toLowerCase();
       document.getElementById("offer-line").textContent =
         (offer.name || "Someone") + " offered you their " + skin +
-        " profile. Steward holds it and will seal it to your device" +
+        " profile. Sentinel holds it and will seal it to your device" +
         (offer.recipientPub
           ? " — only your device can open it."
           : " when you load it.");
     }
-  } catch (e) { /* Steward verifies the code; this page only carries it. */ }
+  } catch (e) { /* Sentinel verifies the code; this page only carries it. */ }
   // One tap into the right map; the app loads the profile from the
   // fragment itself. The key never reaches a server in the URL.
   var prefix = skin.replace(/capades$/, "");

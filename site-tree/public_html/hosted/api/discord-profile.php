@@ -1,8 +1,8 @@
 <?php
-// Steward mailbox (2026-12-19): the app pushes a device-signed profile
-// here directly over HTTPS ("Share via Steward" — preferred path, no
-// manual export/upload), Steward.bot proxies claims/gets/keys from
-// Discord, and "Load via Steward" claims a QR key in-app. The bot runs
+// Sentinel mailbox (2026-12-19): the app pushes a device-signed profile
+// here directly over HTTPS ("Share via Sentinel" — preferred path, no
+// manual export/upload), the Discord bot proxies claims/gets/keys from
+// Discord, and "Load via Sentinel" claims a QR key in-app. The bot runs
 // outbound-only on a VM, so this endpoint is its mailbox; profile bytes
 // are only released sealed to a recipient key (claim/load) or under an
 // explicit server scope (fetch-discord). Sex-map profiles are refused
@@ -113,7 +113,7 @@ if ($action === 'share') {
     $ts = (int)($body['ts'] ?? 0);
     if (!$profileId || !$skin || !$profileJson) fail('profileId, skin, profileJson required');
     if (strlen($profileJson) > 8 * 1024 * 1024) fail('profile too large (8 MB max)');
-    foreach ($skins as $s) if (preg_match('/^sex/', $s)) fail('vanilla-law: Sex-map profiles are never shared via Steward');
+    foreach ($skins as $s) if (preg_match('/^sex/', $s)) fail('vanilla-law: Sex-map profiles are never shared via Sentinel');
     if (abs($nowMs - $ts) > 10 * 60 * 1000) fail('share signature window expired — retry');
     $signingPub = (array)($body['signingPub'] ?? []);
     $viewUntil = (int)($body['viewUntil'] ?? 0);
@@ -147,7 +147,7 @@ if ($action === 'key') {
     // Register/revoke one QR key. Multiple keys per profile: permanent
     // sync-card keys (reusable, revocable) and temporary phone-display
     // keys (hours, one claim). Pushed by the app as soon as minted;
-    // the app queues and retries while Steward/the VM is down.
+    // the app queues and retries while Sentinel/the VM is down.
     $keyId = (string)($body['keyId'] ?? '');
     $profileId = (string)($body['profileId'] ?? '');
     $skin = strtolower((string)($body['skin'] ?? ''));
@@ -207,14 +207,14 @@ if ($action === 'claim' || $action === 'load') {
     $profile = $store['profiles'][$offer['profileId']] ?? null;
     if ($profile && !empty($profile['viewUntil']) && $nowMs > (int)$profile['viewUntil'])
         fail('that shared profile view window has expired — ask its owner for a fresh share', 403);
-    if (!$profile) fail('that profile has not been shared via Steward yet — its owner uses Share via Steward first', 404);
+    if (!$profile) fail('that profile has not been shared via Sentinel yet — its owner uses Share via Sentinel first', 404);
     if (pubFp($profile['signingPub'] ?? null) !== pubFp((array)$offer['ownerPub'])) {
         fail('that offer was not signed by the shared profile device — nothing shared', 403);
     }
     $keyRec = null;
     if (!empty($offer['keyId'])) {
         $keyRec = $store['keys'][$offer['keyId']] ?? null;
-        if (!$keyRec) fail('Steward does not know that QR key yet — its owner device may still be retrying the push', 404);
+        if (!$keyRec) fail('Sentinel does not know that QR key yet — its owner device may still be retrying the push', 404);
         if (!empty($keyRec['revoked'])) fail('that QR key was revoked by its owner', 403);
         if (empty($keyRec['reusable']) && (int)($keyRec['claims'] ?? 0) >= 1) {
             fail('that QR key was already claimed — ask for a fresh one', 403);
@@ -249,7 +249,7 @@ if ($action === 'claim' || $action === 'load') {
 }
 
 if ($action === 'fetch-discord') {
-    // Steward /profile get fallback for app-shared profiles. Only
+    // Sentinel /profile get fallback for app-shared profiles. Only
     // server-scope profiles leave this way; private ones need a QR key.
     $discordUserId = preg_replace('/\D/', '', (string)($body['discordUserId'] ?? ''));
     foreach ($store['profiles'] as $p) {
@@ -272,7 +272,7 @@ if ($action === 'fetch-discord') {
 }
 
 if ($action === 'key-index') {
-    // Steward tracking: QR-key metadata only — never tokens or profiles.
+    // Sentinel tracking: QR-key metadata only — never tokens or profiles.
     $discordUserId = preg_replace('/\D/', '', (string)($body['discordUserId'] ?? ''));
     $keys = [];
     foreach ($store['keys'] as $k) {
@@ -288,7 +288,7 @@ if ($action === 'key-index') {
 
 if ($action === 'revoke-share' || $action === 'claims') {
     // Owner-only, device-signed: revoke the whole Discord share
-    // (Steward deletes its copy and revokes every QR key; copies
+    // (Sentinel deletes its copy and revokes every QR key; copies
     // already loaded cannot be clawed back), or list who got copies.
     $profileId = (string)($body['profileId'] ?? '');
     $ts = (int)($body['ts'] ?? 0);
@@ -324,7 +324,7 @@ if ($action === 'revoke-share' || $action === 'claims') {
 }
 
 if ($action === 'claims-discord') {
-    // Steward /profile claims: copies of profiles bound to this
+    // Sentinel /profile claims: copies of profiles bound to this
     // Discord user (metadata only, newest first).
     $discordUserId = preg_replace('/\D/', '', (string)($body['discordUserId'] ?? ''));
     $mine = [];

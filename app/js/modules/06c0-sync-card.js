@@ -228,7 +228,7 @@
                     };
                 }(String(t || "")); else if ("json" === n) try {
                     i = JSON.parse(String(t || ""));
-                    // Encrypted exports and Steward shares arrive as
+                    // Encrypted exports and Sentinel shares arrive as
                     // the AES-GCM envelope (2026-12-19): decrypt
                     // before validation, or the envelope itself is
                     // rejected as "not a valid current Capades

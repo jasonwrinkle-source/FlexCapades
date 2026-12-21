@@ -42,7 +42,7 @@ const profileDir = process.env.CAPADES_PROFILE_DIR ||
 const profiles = new ProfileStore(profileDir);
 const offers = new OfferStore(profileDir);
 const tiers = new TierStore(join(profileDir, '..'));
-// Steward mailbox: "Share via Steward" pushes from the app land here
+// Sentinel mailbox: "Share via Sentinel" pushes from the app land here
 // (the bot is outbound-only, so capades.io holds the mailbox and this
 // bot proxies claims, gets, and QR-key tracking from Discord).
 const mailboxUrl = process.env.CAPADES_MAILBOX_URL ||
@@ -52,7 +52,7 @@ async function mailbox(payload) {
     headers: { 'content-type': 'application/json' },
     body: JSON.stringify(payload), signal: AbortSignal.timeout(20000) });
   const j = await r.json().catch(() => null);
-  if (!r.ok || !j?.ok) throw new Error(j?.error || `Steward mailbox failed (${r.status})`);
+  if (!r.ok || !j?.ok) throw new Error(j?.error || `Sentinel mailbox failed (${r.status})`);
   return j;
 }
 // Profile reply with the avatar as embed thumbnail (attachment://).
@@ -123,7 +123,7 @@ export const commands = [
     .addSubcommand(s => s.setName('list').setDescription('Profiles shared with this server'))
     .addSubcommand(s => s.setName('delete').setDescription('Delete your stored profile and picture'))
     .addSubcommand(s => s.setName('claims').setDescription('Who got copies of your shared profile'))
-    .addSubcommand(s => s.setName('revoke').setDescription('Revoke your Discord share: delete Steward copy, stop serving'))
+    .addSubcommand(s => s.setName('revoke').setDescription('Revoke your Discord share: delete Sentinel copy, stop serving'))
     .addSubcommand(s => s.setName('unrevoke').setDescription('Un-revoke: restore server sharing, or how to restore a revoked share'))
     .addSubcommand(s => s.setName('key').setDescription('Register your app device keys (from Edit profile) for QR offers')
       .addStringOption(o => o.setName('signing-key').setDescription('Your signing key code — authorizes your QR offers'))
@@ -131,7 +131,7 @@ export const commands = [
     .addSubcommand(s => s.setName('claim').setDescription('Claim a profile offered by QR code, sealed to your key')
       .addStringOption(o => o.setName('code').setDescription('Offer code from the QR landing page').setRequired(true))
       .addStringOption(o => o.setName('key').setDescription('Your recipient key code (only for bearer sync-card offers)')))
-    .addSubcommand(s => s.setName('keys').setDescription('Your QR keys Steward tracks (permanent cards + temporary)'))
+    .addSubcommand(s => s.setName('keys').setDescription('Your QR keys Sentinel tracks (permanent cards + temporary)'))
     .addSubcommand(s => s.setName('offer').setDescription('Offer your stored profile to a member, sealed to their registered key')
       .addUserOption(o => o.setName('user').setDescription('Recipient member').setRequired(true))
       .addStringOption(o => o.setName('skin').setDescription('Map to offer (default: first stored map)'))),
@@ -453,10 +453,10 @@ async function profileCommand(ix, sub) {
       try {
         const got = await mailbox({ action: 'fetch-discord', discordUserId: target.id, claimerDiscordUserId: ix.user.id });
         const buf = Buffer.from(got.profileJson, 'utf8');
-        return ix.reply({ content: `**${got.name}** [${(got.skins || [got.skin]).join(', ')}] — shared via Steward from the app. Save the file, then in the app: + → Scan / Import.`,
+        return ix.reply({ content: `**${got.name}** [${(got.skins || [got.skin]).join(', ')}] — shared via Sentinel from the app. Save the file, then in the app: + → Scan / Import.`,
           files: [new AttachmentBuilder(buf, { name: 'profile.capadesio' })], ephemeral: true });
       } catch { /* fall through to the plain message */ }
-      return ix.reply({ content: target.id === ix.user.id ? 'No profile stored yet — Share via Steward in the app, or /profile share here.' : 'That member has not shared a profile here.', ephemeral: true });
+      return ix.reply({ content: target.id === ix.user.id ? 'No profile stored yet — Share via Sentinel in the app, or /profile share here.' : 'That member has not shared a profile here.', ephemeral: true });
     }
     if (!canFetch(record, ix.user.id)) return ix.reply({ content: 'That profile is private — only its owner can fetch it.', ephemeral: true });
     if (target.id !== ix.user.id)
@@ -492,7 +492,7 @@ async function profileCommand(ix, sub) {
     const offer = parseOfferToken(ix.options.getString('code'));
     const record = await profiles.findByProfileId(guildId, offer.profileId, offer.skin);
     if (!record) {
-      // App-shared profile: Steward's mailbox holds it and seals the claim.
+      // App-shared profile: Sentinel's mailbox holds it and seals the claim.
       const supplied0 = ix.options.getString('key');
       const recipientPub0 = offer.recipientPub || (supplied0 ? parseKeyCode(supplied0) : null);
       if (!recipientPub0) throw new Error('add key:<your recipient key code from Edit profile> so it seals to you');
@@ -505,7 +505,7 @@ async function profileCommand(ix, sub) {
     }
     const ownerKeys = await offers.keysFor(guildId, record.ownerId);
     if (!ownerKeys?.signingPub || pubFingerprint(ownerKeys.signingPub) !== pubFingerprint(offer.ownerPub)) {
-      throw new Error('the profile owner has not registered this signing key with Steward (/profile key) — nothing shared');
+      throw new Error('the profile owner has not registered this signing key with Sentinel (/profile key) — nothing shared');
     }
     let recipientPub = offer.recipientPub || null;
     const supplied = ix.options.getString('key');
@@ -554,8 +554,8 @@ async function profileCommand(ix, sub) {
       ` · ${k.claims} claim${k.claims === 1 ? '' : 's'}` +
       (k.mode === 'temporary' && k.exp ? ` · expires ${new Date(k.exp).toLocaleString()}` : ''));
     await ix.editReply(lines.length
-      ? `QR keys Steward tracks for you:\n${lines.join('\n')}\nMint, revoke, and un-revoke them in the app: Edit profile → Share via Steward → QR keys.`
-      : 'No QR keys tracked for you yet — mint them in the app: Edit profile → Share via Steward → QR keys. (Bind your Discord user ID there so Steward can list yours.)');
+      ? `QR keys Sentinel tracks for you:\n${lines.join('\n')}\nMint, revoke, and un-revoke them in the app: Edit profile → Share via Sentinel → QR keys.`
+      : 'No QR keys tracked for you yet — mint them in the app: Edit profile → Share via Sentinel → QR keys. (Bind your Discord user ID there so Sentinel can list yours.)');
   } else if (sub === 'claims') {
     await ix.deferReply({ ephemeral: true });
     const record = await profiles.load(guildId, ix.user.id);
@@ -574,8 +574,8 @@ async function profileCommand(ix, sub) {
   } else if (sub === 'revoke') {
     const gone = await profiles.remove(guildId, ix.user.id);
     await ix.reply({ content: gone
-      ? 'Revoked — Steward deleted its stored copy and will serve no more. Copies already loaded cannot be clawed back; a view-until window governs those. App-shared copies: revoke in Edit profile → Share via Steward.'
-      : 'Nothing stored to revoke. App-shared copies: revoke in Edit profile → Share via Steward.', ephemeral: true });
+      ? 'Revoked — Sentinel deleted its stored copy and will serve no more. Copies already loaded cannot be clawed back; a view-until window governs those. App-shared copies: revoke in Edit profile → Share via Sentinel.'
+      : 'Nothing stored to revoke. App-shared copies: revoke in Edit profile → Share via Sentinel.', ephemeral: true });
   } else if (sub === 'unrevoke') {
     const record = await profiles.load(guildId, ix.user.id).catch(() => null);
     if (record && record.scope !== 'server') {
@@ -584,7 +584,7 @@ async function profileCommand(ix, sub) {
     } else if (record) {
       await ix.reply({ content: 'Your stored profile is already shared with the server — nothing to un-revoke.', ephemeral: true });
     } else {
-      await ix.reply({ content: 'No stored copy to un-revoke: revoking deleted it. Re-share with /profile share, or restore an app share in Edit profile → Share via Steward → Restore share (un-revoke). QR keys un-revoke there too, one by one.', ephemeral: true });
+      await ix.reply({ content: 'No stored copy to un-revoke: revoking deleted it. Re-share with /profile share, or restore an app share in Edit profile → Share via Sentinel → Restore share (un-revoke). QR keys un-revoke there too, one by one.', ephemeral: true });
     }
   } else if (sub === 'delete') {
     const gone = await profiles.remove(guildId, ix.user.id);

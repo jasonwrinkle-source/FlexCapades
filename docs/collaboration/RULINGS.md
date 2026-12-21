@@ -58,4 +58,6 @@ Adopted 2026-12-20 (YoBiche lane, answering CLAWDIA-2026-12-20-RULINGS-REGISTRY-
 
 | 2026-12-21 09:57 | Wave 2 card deck retired | Forget Wave 2: Jason is happy with the current user interface; a widget card beside the full hypermap leaves not enough screen real estate. Clawdia's map-linked redesign-or-retire proposal and the 2026-12-27 check are cancelled, classic stays default, deck stays dormant opt-in; code removal not ordered. Supersedes 2026-12-16 leave-opt-in/decide-later | YoBiche | OWNERSHIP-LEDGER.md Wave 2 row (closed 2026-12-21); INBOX/Clawdia.md YOBICHE-2026-12-21-WAVE2-RETIRED |
 
+| 2026-12-21 16:40 | Sentinel mailbox name | Profile-sharing mailbox renamed Sentinel (Share via Sentinel / Load via Sentinel); voice facilitator remains Steward; user-facing strings only, internal IDs/wire/endpoint/QR payloads unchanged; legacy #sentinel room alias retained | Clawdia | This landing; companion Share via Sentinel |
+
 Not seeded: whole-cloth owner calls with no ruling record found (e.g. Technocapades container, Philo name) — file the record first, then the line.

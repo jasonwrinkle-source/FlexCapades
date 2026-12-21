@@ -1,4 +1,5 @@
-// Share via Steward / Load via Steward / QR keys (2026-12-19).
+// Share via Sentinel / Load via Sentinel / QR keys (mailbox renamed
+// Sentinel 2026-12-21, Jason; voice facilitator remains Steward).
 // Labels only: endpoint, QR payloads, signed formats and bot
 // commands are preserved; direct QR load needs no Discord login.
 const assert = require('node:assert/strict');
@@ -11,19 +12,19 @@ const about = readFileSync(join(root, 'app/js/modules/06d3-profile-about.js'), '
 const card = readFileSync(join(root, 'app/js/modules/05c-share-qr.js'), 'utf8');
 const php = readFileSync(join(root, 'site-tree/public_html/hosted/api/discord-profile.php'), 'utf8');
 const bot = readFileSync(join(root, 'discord-bot/src/bot.js'), 'utf8');
-assert.match(conv, /Share via Steward/, 'preferred share dialog');
-assert.match(conv, /Load via Steward/, 'load path');
+assert.match(conv, /Share via Sentinel/, 'preferred share dialog');
+assert.match(conv, /Load via Sentinel/, 'load path');
 assert.match(conv, /Mint permanent sync-card key/, 'permanent keys');
 assert.match(conv, /Mint temporary key/, 'temporary keys');
 assert.match(conv, /data-key-prev/, 'tap through keys');
-assert.match(conv, /sxStewardPushQueueV1/, 'retry queue while Steward down');
-assert.match(conv, /Auto-update Steward/, 'auto-update toggle');
+assert.match(conv, /sxStewardPushQueueV1/, 'retry queue while Sentinel down');
+assert.match(conv, /Auto-update Sentinel/, 'auto-update toggle');
 assert.match(conv, /sxLoadFromDiscord\(offerMatch\[1\]\)/, 'sync card scan loads in one step');
 assert.match(room, /capades-discord-share-v1/, 'signed share push');
 assert.match(room, /capades-qr-key-v1/, 'signed key registration');
 assert.match(room, /capades-profile-offer-v2/, 'v2 QR key token');
-assert.match(about, /"Share via Steward"/, 'button in Edit profile');
-assert.match(card, /Scan to load via Steward/, 'sync card front is Steward QR key');
+assert.match(about, /"Share via Sentinel"/, 'button in Edit profile');
+assert.match(card, /Scan to load via Sentinel/, 'sync card front is Sentinel QR key');
 assert.match(card, /permanent QR key/, 'sync card permanent key');
 assert.match(card, /sxMintQrKey\(e, \{ mode: "permanent", label: "Sync card" \}\)/, 'generator mints permanent key');
 assert.match(php, /action === 'share'/, 'mailbox share');
@@ -31,7 +32,7 @@ assert.match(php, /action === 'key'/, 'mailbox key registry');
 assert.match(php, /action === 'claim' \|\| \$action === 'load'/, 'mailbox claim/load');
 assert.match(php, /revoked/, 'revocation honoured');
 assert.match(php, /vanilla-law/, 'Sex refused');
-assert.match(bot, /setName\('keys'\)/, 'Steward /profile keys tracking');
+assert.match(bot, /setName\('keys'\)/, 'Sentinel /profile keys tracking');
 assert.match(bot, /action: 'claim'/, 'bot proxies mailbox claim');
 assert.match(bot, /if \(!offer\.reusable\) await offers\.claimNonce/, 'reusable keys not burned');
 
@@ -39,7 +40,7 @@ assert.match(bot, /if \(!offer\.reusable\) await offers\.claimNonce/, 'reusable 
 for (const [name, src] of [['converter', conv], ['about', about],
     ['card', card], ['bot', bot], ['php', php]]) {
   assert.doesNotMatch(src,
-    /Share to Discord|Load from Discord|load from Discord|Revoke Discord share/,
+    /Share to Discord|Load from Discord|load from Discord|Revoke Discord share|Share via Steward|Load via Steward|Revoke Steward share/,
     name + ': old label remains');
 }
 // Preserved contracts, byte-for-byte.
@@ -117,4 +118,4 @@ console.log('discord-share-load: ok');
 // sxImportNumberedQr offer branch) and uploaded sync-card image
 // path (sxImportEmbeddedQr filter) both accept the front QR key.
 assert.match(conv, /sxScanProfileQrImage\(Rx\)[\s\S]*sxImportNumberedQr\(e\)/, 'sync-card camera scanner routes QR keys to import');
-assert.match(conv, /offerMatch[\s\S]*sxLoadFromDiscord\(offerMatch\[1\]\)/, 'sync-card QR key loads via Steward');
+assert.match(conv, /offerMatch[\s\S]*sxLoadFromDiscord\(offerMatch\[1\]\)/, 'sync-card QR key loads via Sentinel');

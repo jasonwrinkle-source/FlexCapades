@@ -44,7 +44,7 @@ decipher.setAuthTag(raw.subarray(raw.length - 16));
 const pt = Buffer.concat([decipher.update(raw.subarray(0, raw.length - 16)), decipher.final()]);
 assert.equal(JSON.parse(pt).profileName, 'Jason', 'round-trip');
 assert(conv2.includes('Who got copies'), 'claim list in dialog');
-assert(conv2.includes('data-revoke-share>Revoke Steward share</button>'), 'revocation in dialog');
+assert(conv2.includes('data-revoke-share>Revoke Sentinel share</button>'), 'revocation in dialog');
 assert.match(conv2, /querySelector\("\[data-revoke-share\]"\)\.addEventListener\("click",[^}]+await sxRevokeDiscordShare\(pid\)/, 'revocation button calls the share handler');
 assert(php.includes("action === 'revoke-share'"), 'mailbox revocation');
 assert(php.includes("'claims'"), 'mailbox claim list');
