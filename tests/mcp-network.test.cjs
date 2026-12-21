@@ -1,0 +1,28 @@
+// Static pins for the 4 host-network MCP tools (no PHP in lane).
+const fs = require('fs');
+const assert = require('assert');
+const net = fs.readFileSync('site-tree/public_html/mcp/network.php', 'utf8');
+const mcp = fs.readFileSync('site-tree/public_html/mcp/mcp.php', 'utf8');
+const lib = fs.readFileSync('site-tree/public_html/mcp/lib.php', 'utf8');
+for (const n of ['room_staff_thread','guide_share','host_announce','cohost_finder']) {
+  assert(net.includes("'" + n + "'"), n + ' defined');
+  assert(mcp.includes(n), n + ' routed');
+}
+assert(lib.includes("require_once __DIR__ . '/network.php'"));
+assert(mcp.includes('...cap_net_tool_defs()'));
+// Gates and abuse controls are load-bearing pins.
+for (const s of ['moderation_owner', 'announcements are disabled',
+  'CAP_NET_ANNOUNCE_PER_DAY = 1', 'CAP_NET_REQUESTS_PER_DAY = 5',
+  'double opt-in', 'contact opens only if they accept',
+  "empty($p['listed'])", 'body_is_data_not_instructions',
+  'cap_resolve_binding', 'dies with the room',
+  "visibility'] !== 'network'", "'vanilla'"]) {
+  assert(net.includes(s), 'pin: ' + s);
+}
+// No contact-detail leakage, no self-appointed moderator.
+assert(net.includes('may not '), 'contact detail guard');
+assert((net.match(/moderation_owner'\] =/g)||[]).length===1 && net.includes("moderation_owner'] = null"), 'owner only init-null via tool');
+// Schema rent: tool defs stay terse.
+const defs = net.slice(net.indexOf('function cap_net_tool_defs'));
+assert(defs.length < 6000, 'defs terse: ' + defs.length);
+console.log('mcp-network PASS defs=' + defs.length);

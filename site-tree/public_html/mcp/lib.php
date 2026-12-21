@@ -12,6 +12,7 @@
    solo Sex tool calls stay closed. */
 declare(strict_types=1);
 require_once __DIR__ . '/interactions.php';
+require_once __DIR__ . '/network.php';
 
 const CAP_ISSUER = 'https://capades.io/mcp';
 const CAP_RESOURCE = 'https://capades.io/mcp';
