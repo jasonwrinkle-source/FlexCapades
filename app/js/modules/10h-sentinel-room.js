@@ -3708,6 +3708,7 @@
         var stepIndex = Number.isInteger(focus.stepIndex)
             ? focus.stepIndex : agendaStepForTopic(this.agenda, focus.topicId);
         if (focus.skin && !wanderingAllowed(roomSkin(this), focus.skin)) return false;
+        var prevTopicId = this.focus && this.focus.topicId;
         noteLiveFocus(this, focus);
         this.focus = {
             topicId: focus.topicId, skin: focus.skin || roomSkin(this),
@@ -3723,6 +3724,10 @@
         var qi = this.questions.findIndex(function (q) { return q.id === focus.topicId; });
         if (qi >= 0) this.step = qi;
         else if (stepIndex >= 0) this.step = stepIndex;
+        if (prevTopicId && prevTopicId !== focus.topicId &&
+            typeof ui !== "undefined" && ui.session === this &&
+            ui.voiceHelp && typeof privateMixPriority === "function")
+            privateMixPriority("the room moved to a new topic");
         return true;
     };
     Session.prototype.applyBreakoutState = function (raw) {
@@ -6605,6 +6610,14 @@
             else if (t.matches("[data-room-voice-toggle]")) toggleVoice();
             else if (t.matches("[data-room-voice-mute]")) toggleVoiceMute();
             else if (t.matches("[data-room-voice-consent]")) toggleVoiceConsent();
+            else if (t.matches("[data-room-voice-help]")) togglePrivateHelp();
+            else if (t.matches("[data-room-voice-mix-mode]"))
+                setPrivateMixMode(t.getAttribute("data-room-voice-mix-mode"));
+            else if (t.matches("[data-room-voice-mix-resume]")) {
+                privateMixDispatch("host_priority_clear");
+                status("Private help resumed.");
+                renderLive(true);
+            }
             else if (t.matches("[data-room-facilitator-bridge]")) toggleFacilitatorBridge();
             else if (t.closest && t.closest("[data-room-mcp-copy]")) copyMcpPrompt(card, t.closest("[data-room-mcp-copy]"));
             else if (t.closest && t.closest("[data-room-interview-me]")) copyMcpPrompt(card, t.closest("[data-room-interview-me]"));
@@ -10770,6 +10783,7 @@
         }
     }
     function leaveVoiceRoom() {
+        if (ui.voiceHelp) endPrivateHelp(true);
         var vr = ui.voiceRoom;
         ui.voiceRoom = null;
         if (vr && vr.room && typeof vr.room.disconnect === "function") {
@@ -10867,6 +10881,246 @@
             if (ui.voiceRoom === vr) { vr.muted = !vr.muted; renderLive(true); }
         } catch (_) { status("Microphone change failed. Check permission or leave voice.", true); }
         finally { vr.changing = false; }
+    }
+
+    /* Private voice (Jason 2026-12-21): a participant poking
+       at the interface gets a private two-person voice room
+       (private-<seat>: them + AI only) instead of
+       monopolizing or broadcasting to the room channel. Host
+       broadcast remains the whole/group facilitator bridge.
+       Co-hosts use the same private path as participants.
+       Room audio ducks and the room mic mutes while help is
+       active, so help speech cannot leak into the room. */
+    function privateHelpScope(s) {
+        return s && /^[A-Za-z0-9_-]{1,64}$/.test(String(s.me || ""))
+            ? "private-" + s.me : null;
+    }
+    /* Private voice mixing (Jason 2026-12-21): duck latched by
+       default — room/host held at 0.15 for the WHOLE private
+       session, never pumping back up between AI comments (that
+       in-between audibility is the confusing follow-along).
+       Isolate mutes the room; Follow keeps the room full and
+       ducks the AI under host speech. Host priority pauses the
+       AI locally and brings the room full until resumed; the
+       private session resumes, never ends. Leaving offers
+       catch-up. Mode toggle persists per device; participant's
+       own ears, participant's choice. Mixing only sets levels
+       on tracks this seat already subscribes to — it never
+       widens who hears whom. */
+    var PRIVATE_MIX_MODES = ["duck", "isolate", "follow"];
+    function privateMixMode() {
+        try {
+            var m = localStorage.getItem("sxPrivateVoiceMixMode");
+            return PRIVATE_MIX_MODES.indexOf(m) >= 0 ? m : "duck";
+        } catch (_) { return "duck"; }
+    }
+    function createPrivateMixer(mode) {
+        var st = { mode: PRIVATE_MIX_MODES.indexOf(mode) >= 0 ? mode : "duck",
+            active: false, aiSpeaking: false, hostSpeaking: false,
+            priority: false, awaySince: null, awayTopic: null };
+        function gains() {
+            if (!st.active) return { host: 1, ai: 0, aiPaused: false };
+            if (st.priority) return { host: 1, ai: 0, aiPaused: true };
+            if (st.mode === "isolate") return { host: 0, ai: 1, aiPaused: false };
+            if (st.mode === "follow")
+                return { host: 1, ai: st.hostSpeaking ? 0.2 : 1, aiPaused: false };
+            return { host: 0.15, ai: 1, aiPaused: false };
+        }
+        function dispatch(ev, now) {
+            var catchup = false;
+            if (ev === "enter_private") { st.active = true; st.awaySince = now || Date.now(); }
+            else if (ev === "leave_private") {
+                catchup = st.active && st.awaySince != null;
+                st.active = false; st.aiSpeaking = false;
+                st.priority = false; st.awaySince = null;
+            }
+            else if (ev === "ai_speaking") st.aiSpeaking = true;
+            else if (ev === "ai_silent") st.aiSpeaking = false;
+            else if (ev === "host_speaking") st.hostSpeaking = true;
+            else if (ev === "host_silent") st.hostSpeaking = false;
+            else if (ev === "host_priority") st.priority = true;
+            else if (ev === "host_priority_clear") st.priority = false;
+            else if (ev && PRIVATE_MIX_MODES.indexOf(ev.setMode) >= 0) st.mode = ev.setMode;
+            var g = gains(); g.mode = st.mode; g.catchup = catchup;
+            g.priority = st.priority; return g;
+        }
+        return { dispatch: dispatch, gains: gains, state: st };
+    }
+    function applyPrivateMix(g) {
+        document.querySelectorAll("[data-room-voice-audio]")
+            .forEach(function (el) { el.volume = g.host; });
+        document.querySelectorAll("[data-room-private-audio]")
+            .forEach(function (el) { el.volume = g.ai; });
+    }
+    function privateMixDispatch(ev) {
+        var h = ui.voiceHelp;
+        if (!h || !h.mixer) return null;
+        var g = h.mixer.dispatch(ev);
+        applyPrivateMix(g);
+        return g;
+    }
+    function setPrivateMixMode(mode) {
+        if (PRIVATE_MIX_MODES.indexOf(mode) < 0) return;
+        try { localStorage.setItem("sxPrivateVoiceMixMode", mode); } catch (_) {}
+        privateMixDispatch({ setMode: mode });
+        renderLive(true);
+    }
+    function privateMixPriority(reason) {
+        if (!ui.voiceHelp) return;
+        privateMixDispatch("host_priority");
+        status("Room needs you: " + reason +
+            ". Private help paused — tap Resume private voice to continue.", true);
+        renderLive(true);
+    }
+    async function endPrivateHelp(notify) {
+        var s = ui.session, h = ui.voiceHelp;
+        ui.voiceHelp = null;
+        if (h && h.room) { try { h.room.disconnect(); } catch (_) {} }
+        document.querySelectorAll("[data-room-private-audio]")
+            .forEach(function (el) { el.remove(); });
+        var mixOut = h && h.mixer ? h.mixer.dispatch("leave_private") : null;
+        applyPrivateMix({ host: 1, ai: 0 });
+        if (mixOut && mixOut.catchup && s) {
+            var topicNow = s.focus && s.focus.topicId
+                ? " Current topic: " + s.focus.topicId + "." : "";
+            status("Back with the room." + topicNow +
+                " Anything the room covered while you were in " +
+                "private help is in the room state above.");
+        }
+        if (h && h.roomMicWasOn && ui.voiceRoom && !ui.voiceRoom.muted) {
+            try { await ui.voiceRoom.room.localParticipant
+                .setMicrophoneEnabled(true); } catch (_) {}
+        }
+        if (notify && s && s.voice && s.voiceCapability) {
+            var stopCap = s.voiceCapability; s.voiceCapability = null;
+            voicePost(s, { action: "private_stop",
+                capability: stopCap.capability }).then(function (res) {
+                if (res && res.capability_next && !s.voiceCapability)
+                    s.voiceCapability = Object.assign({}, stopCap,
+                        { capability: String(res.capability_next) });
+            }).catch(() => null);
+        }
+        if (s) renderLive(true);
+    }
+    async function togglePrivateHelp() {
+        var s = ui.session;
+        if (!s || !s.voice || !s.voice.enabled || !s.admitted) return;
+        if (ui.voiceHelp) {
+            await endPrivateHelp(true);
+            status("Private voice ended. The room could not hear it.");
+            return;
+        }
+        if (!voiceConsentVanillaOk(s)) {
+            status("Private voice is not available for this map.", true);
+            return;
+        }
+        if (s.veil || voiceConsentSeatVeiled(s, s.me)) {
+            status("Veiled/private seats are never transcribed. " +
+                "Use text help, or unveil first.", true);
+            return;
+        }
+        var scope = privateHelpScope(s), sid = s.voice.sessionId;
+        if (!scope) { status("Private voice unavailable.", true); return; }
+        status("Starting private voice — just you and the AI; " +
+            "the room cannot hear it, nothing is recorded, ten " +
+            "minutes. Your mic will be on in that private " +
+            "channel only.");
+        try {
+            /* Converged start (2026-12-21): direct private_start
+               with the seat's own capability — no host relay, so
+               the host neither hears nor approves content. If the
+               seat holds no voice pass yet, request one the same
+               way Join voice does, then spend it on private_start
+               and keep capability_next for group voice. */
+            var groupScope = voiceScopeFor(s);
+            for (var attempt = 0; attempt < 3 &&
+                    !validVoicePass(s.voiceCapability, sid, groupScope);
+                    attempt++) {
+                try {
+                    if (s.role === "host") await voiceAfterAdmission(s, s.me);
+                    else await postVoice(s, s.hostId,
+                        { action: "request", sessionId: sid, scope: groupScope });
+                } catch (_) {}
+                for (var tick = 0; tick < 20 &&
+                        !validVoicePass(s.voiceCapability, sid, groupScope); tick++)
+                    await new Promise(resolve => setTimeout(resolve, 200));
+            }
+            if (!validVoicePass(s.voiceCapability, sid, groupScope)) {
+                status("Private voice could not start. Keep the " +
+                    "host online and retry.", true);
+                return;
+            }
+            var seatCap = s.voiceCapability; s.voiceCapability = null;
+            var started = await voicePost(s, { action: "private_start",
+                capability: seatCap.capability, consent: true,
+                veiled: false, skin: syncSkinOf(s) });
+            if (started && started.capability_next)
+                s.voiceCapability = Object.assign({}, seatCap,
+                    { capability: String(started.capability_next) });
+            if (!started || !started.ok || started.scope !== scope ||
+                !started.private_capability) {
+                status((started && started.error) ||
+                    "Private voice refused.", true);
+                return;
+            }
+            var cap = { capability: started.private_capability };
+            var res = await voicePost(s, { action: "join_token",
+                capability: cap.capability });
+            if (!res.ok || res.scope !== scope ||
+                res.voice_room !== voiceRoomName(s.code, scope)) {
+                status(res.error || "Private voice refused.", true);
+                return;
+            }
+            var LK = await loadLivekitClient();
+            var room = new LK.Room({ adaptiveStream: true, dynacast: true });
+            if (LK.RoomEvent && LK.RoomEvent.TrackSubscribed) {
+                room.on(LK.RoomEvent.TrackSubscribed, function (track) {
+                    if (track && track.kind === "audio" && track.attach) {
+                        var el = track.attach();
+                        el.setAttribute("data-room-private-audio", "");
+                        document.body.appendChild(el);
+                        if (ui.voiceHelp && ui.voiceHelp.mixer)
+                            applyPrivateMix(ui.voiceHelp.mixer.gains());
+                    }
+                });
+                room.on(LK.RoomEvent.TrackUnsubscribed, function (track) {
+                    if (track && track.detach)
+                        track.detach().forEach(function (el) { el.remove(); });
+                });
+            }
+            await room.connect(res.livekit_url, res.token);
+            var roomMicWasOn = !!(ui.voiceRoom && !ui.voiceRoom.muted);
+            if (roomMicWasOn) {
+                try { await ui.voiceRoom.room.localParticipant
+                    .setMicrophoneEnabled(false); } catch (_) {}
+            }
+            ui.voiceHelp = { room: room, scope: scope,
+                roomMicWasOn: roomMicWasOn,
+                mixer: createPrivateMixer(privateMixMode()) };
+            privateMixDispatch("enter_private");
+            if (LK.RoomEvent && LK.RoomEvent.ActiveSpeakersChanged) {
+                room.on(LK.RoomEvent.ActiveSpeakersChanged, function (sp) {
+                    var aiOn = (sp || []).some(function (x) {
+                        return x && x.identity !== room.localParticipant.identity;
+                    });
+                    privateMixDispatch(aiOn ? "ai_speaking" : "ai_silent");
+                });
+                if (ui.voiceRoom && ui.voiceRoom.room)
+                    ui.voiceRoom.room.on(
+                        LK.RoomEvent.ActiveSpeakersChanged, function (sp) {
+                            if (!ui.voiceHelp) return;
+                            privateMixDispatch((sp || []).length
+                                ? "host_speaking" : "host_silent");
+                        });
+            }
+            await room.localParticipant.setMicrophoneEnabled(true);
+            renderLive(true);
+            status("Private voice on. Ask about the interface or anything else; " +
+                "the room cannot hear us.");
+        } catch (_) {
+            await endPrivateHelp(true);
+            status("Private voice failed to start.", true);
+        }
     }
 
     /* Facilitator voice bridge (Jason, 2026-12-19): the bound LLM
@@ -11594,7 +11848,36 @@
             (joined ? "Leave voice" : "Join " + label) + '</button>' +
             (joined ? '<button type="button" class="action-btn" data-room-voice-mute>' +
                 (ui.voiceRoom.muted ? "Unmute" : "Mute") + '</button>' : "") +
-            voiceConsentHtml(s) + '</span>';
+            voiceConsentHtml(s) +
+            (voiceConsentVanillaOk(s) && s.admitted &&
+                !voiceConsentSeatVeiled(s, s.me)
+                ? ' <button type="button" class="action-btn' +
+                    (ui.voiceHelp ? " primary" : "") +
+                    '" data-room-voice-help title="Private voice ' +
+                    'about the interface, just you and the AI. ' +
+                    'The room cannot hear it.">' +
+                    (ui.voiceHelp ? "End private voice"
+                        : "Private voice") + '</button>' +
+                    (ui.voiceHelp && ui.voiceHelp.mixer
+                        ? ' <span data-room-voice-mix title="Private ' +
+                          'with AI — room ' +
+                          (ui.voiceHelp.mixer.state.priority ? "full (priority)"
+                              : ui.voiceHelp.mixer.state.mode === "isolate" ? "muted"
+                              : ui.voiceHelp.mixer.state.mode === "follow" ? "full"
+                              : "ducked") + '">' +
+                          PRIVATE_MIX_MODES.map(function (m) {
+                              return '<button type="button" class="action-btn' +
+                                  (ui.voiceHelp.mixer.state.mode === m ? " primary" : "") +
+                                  '" data-room-voice-mix-mode="' + m + '">' +
+                                  m.charAt(0).toUpperCase() + m.slice(1) +
+                                  '</button>';
+                          }).join("") +
+                          (ui.voiceHelp.mixer.state.priority
+                              ? '<button type="button" class="action-btn primary" ' +
+                                'data-room-voice-mix-resume>Resume private voice</button>'
+                              : "") + '</span>'
+                        : "") : "") +
+            '</span>';
     }
     function rosterInviteButton(s,id,gate) {
         var m=s.members[id];

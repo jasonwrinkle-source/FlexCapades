@@ -31,7 +31,11 @@ const { LiveKitAdapter } = require("./livekit-adapter");
 const { makeStt, makeLlm, makeTts } = require("./providers");
 const { McpClient } = require("./mcp-client");
 const FREE_TIER = { maxRooms: 20, maxConcurrentConnections: 100,
-  maxParticipantMinutes: 5000, maxAgentMinutes: 1000 };
+  maxParticipantMinutes: 5000, maxAgentMinutes: 1000,
+  /* Private one-to-one AI conversations share the same hard
+     free-tier pool; at most this many at once across all rooms,
+     so private help can never starve the group facilitator. */
+  maxPrivateSessions: 4 };
 function decodeJwtClaims(jwt) {
   const parts = String(jwt || "").split(".");
   if (parts.length !== 3) throw new Error("join_token_bad_jwt");
@@ -144,7 +148,16 @@ class WorkerManager {
       total += 1 + s.session.seats.size;
     return total;
   }
-  capHit() {
+  privateCount() {
+    let n = 0;
+    for (const s of this.sessions.values())
+      if (String(s.session.scope).startsWith("private-")) n += 1;
+    return n;
+  }
+  capHit(scope) {
+    if (String(scope || "").startsWith("private-") &&
+        this.privateCount() >= this.caps.maxPrivateSessions)
+      return "private_session_cap";
     if (this.sessions.size >= this.caps.maxRooms) return "room_cap";
     if (this.liveAgentMinutes() >= this.caps.maxAgentMinutes)
       return "agent_minutes_cap";
@@ -171,9 +184,19 @@ class WorkerManager {
         throw new Error("secret_must_not_reach_worker");
     if (a.livekitUrl && !/^wss:\/\//.test(a.livekitUrl))
       throw new Error("livekit_url_must_be_wss");
+    if (String(a.scope || "").startsWith("private-")) {
+      /* Exactly one seat - the owner - with explicit consent.
+         Any other shape is refused before a token is exchanged. */
+      const owner = "seat-" + String(a.scope).slice(8);
+      const seats = cleanSeats(a.seats || a.seatMeta || {});
+      const ids = Object.keys(seats);
+      if (ids.length !== 1 || ids[0] !== owner ||
+          seats[owner].consentGranted !== true)
+        throw new Error("private_scope_seat_mismatch");
+    }
     const key = this.key(a.room, a.scope);
     if (this.sessions.has(key)) return { ok: true, existing: true, key };
-    const cap = this.capHit();
+    const cap = this.capHit(a.scope);
     if (cap) return this.degradeResult(cap);
     /* Assignment caps may only tighten the defaults, never raise. */
     const caps = {};
