@@ -4514,6 +4514,10 @@
                 if (msg.replyTo && (msg.question || !this.whispers.some(function (w) {
                     return w.mine && w.question && w.from === env.from && w.clientId === msg.replyTo;
                 }))) break;
+                if (wFromAuthority && wText.indexOf("\uD83D\uDD07") === 0 &&
+                    typeof ui !== "undefined" && ui.voiceRoom && !ui.voiceRoom.muted) {
+                    setVoiceMic(ui.voiceRoom, false);
+                }
                 this.whispers.push({ clientId: msg.clientId || null, from: env.from,
                     question: !!msg.question, replyTo: msg.replyTo || null,
                     name: this.members[env.from] && !this.members[env.from].veil
@@ -7828,6 +7832,18 @@
                 advanceDecisionStage(t.getAttribute(
                     "data-decision-advance"));
             }
+            else if (t.matches("[data-room-mod-mute]")) {
+                var muteId = t.getAttribute("data-room-mod-mute");
+                if (ui.session.floor && ui.session.floor.holder &&
+                    ui.session.floor.holder.id === muteId)
+                    handleFloorIntent("release", muteId);
+                sendWhisper(muteId, "\uD83D\uDD07 Muted by the moderator — your microphone is off. You can unmute yourself.", false);
+            }
+            else if (t.matches("[data-room-mod-nudge]")) {
+                var nudgeParts = String(t.getAttribute("data-room-mod-nudge") || "").split("|");
+                sendWhisper(nudgeParts[0], nudgeParts.slice(1).join("|"), false);
+                status("Silent nudge sent — only they see it.");
+            }
             else if (t.matches("[data-room-pulse-clear]")) {
                 ev.preventDefault(); ev.stopPropagation();
                 clearPulse();
@@ -7977,7 +7993,7 @@
                 };
                 rec.start();
                 hold.dictating = true;
-                status(why + " Dictating a comment instead (fallback) — " +
+                if (why) status(why + " Dictating a comment instead (fallback) — " +
                     "release to send.");
             } catch (e) { hold.rec = null; }
             renderLive(true);
@@ -8000,8 +8016,15 @@
             window.addEventListener("blur", endTalkHold);
             tapFloor("claim");
             if (voiceChannelScope(ui.session) && !ui.voiceHelp) {
+                /* Facilitator hearing (Jason, 2026-12-21): voice
+                   alone never reached the facilitator. Transcribe
+                   alongside the voice hold; release sends the
+                   transcript as a comment the facilitator picks
+                   up. Vanilla-law gate still bars adult skins. */
+                if (voiceConsentVanillaOk(ui.session))
+                    startDictationFallback(hold, "");
                 holdTalkVoice(hold).then(function (ok) {
-                    if (!ok && ui._talkHold === hold)
+                    if (!ok && ui._talkHold === hold && !hold.rec)
                         startDictationFallback(hold,
                             "Voice channel unavailable.");
                 });
@@ -10657,7 +10680,8 @@
                 }
             });
         }
-        return '<p class="safety-hint"><strong data-ui-tooltip="Queue a question mid-conversation for the group, or privately. If discussion answers it, the facilitator marks it and you confirm before it clears.">Question queue</strong></p>' +
+        return '<details class="sentinel-disclosure" data-room-write-disclosure><summary data-ui-tooltip="Text entry lives here: queue a question, mark a moment, record a commitment."><strong>Write</strong></summary>' +
+            '<p class="safety-hint"><strong data-ui-tooltip="Queue a question mid-conversation for the group, or privately. If discussion answers it, the facilitator marks it and you confirm before it clears.">Question queue</strong></p>' +
             ((s.role === "host" || isBreakoutFacilitator(s)) &&
                 privateCount
                 ? '<p class="safety-hint">' + privateCount +
@@ -10718,7 +10742,7 @@
             '<button type="button" class="action-btn" ' +
             'data-ui-tooltip="Records this as your commitment, under your name, for follow-through. One click is the confirmation." ' +
             'data-flow-record-commitment>' +
-            'Record commitment</button></div>';
+            'Record commitment</button></div></details>';
     }
     function privateAskHtml(s) {
         if (s.role !== "host" && !s.admitted) return "";
@@ -14451,12 +14475,15 @@
     }
     function voiceConsentHostHtml(s) {
         if (s.role !== "host" || !voiceConsentVanillaOk(s)) return "";
+        var bridgeOn = !!(ui.facilitatorBridge && ui.facilitatorBridge.on);
         return ' <span data-room-voice-consent-host ' +
-            'data-ui-tooltip="Speaking in group voice means the ' +
-            'facilitator hears it, so it does not talk over people. ' +
-            'Veiled seats are heard anonymously. A private word ' +
-            'belongs in a side conversation, not group voice.">' +
-            "Facilitator hears group voice; Veiled anonymous</span>";
+            'data-ui-tooltip="' + (bridgeOn
+                ? "Facilitator voice bridge is on: hold-to-talk speech is transcribed for the facilitator so it does not talk over people. Veiled seats are heard anonymously."
+                : "Facilitator voice bridge is off: the facilitator is not hearing group voice yet. Start facilitator voice in this Voice block. When on, Veiled seats are heard anonymously.") + '">' +
+            (bridgeOn
+                ? "Facilitator hearing group voice; Veiled anonymous"
+                : "Facilitator not hearing group voice yet — start facilitator voice above") +
+            "</span>";
     }
     function voiceHtml(s, surface) {
         var controls = surface === "controls";
@@ -14552,7 +14579,16 @@
         var html = "";
         /* Order is the assignment (Jason, 2026-12-18): Host
            first, checked Co-hosts next, then everyone else. */
-        orderedMemberIds(s).forEach(function (id) {
+        var speakerRank = {};
+        if (s.floor && s.floor.holder) speakerRank[s.floor.holder.id] = 0;
+        ((s.floor && s.floor.queue) || []).forEach(function (q, i) {
+            if (speakerRank[q.id] == null) speakerRank[q.id] = 1 + i;
+        });
+        orderedMemberIds(s).sort(function (x, y) {
+            var rx = speakerRank[x] == null ? 1000 : speakerRank[x];
+            var ry = speakerRank[y] == null ? 1000 : speakerRank[y];
+            return rx - ry;
+        }).forEach(function (id) {
             var m = s.members[id];
             if (!m.admitted || ratingSurface(s,id)!==id) return;
             var topicId = s.focus ? s.focus.topicId : (s.step >= 0 && s.questions[s.step] ? s.questions[s.step].id : null);
@@ -14609,6 +14645,14 @@
                 var ref=!m.veil && packMember(s,m.profileUuid);
                 if (ref) html+=" · read-only roster reference · last seen "+
                     esc(ref.row.lastSeen ? new Date(ref.row.lastSeen).toLocaleString() : "unknown");
+            }
+            if ((s.role === "host" || isCohost(s)) && id !== s.me && m.admitted) {
+                var tap = ' style="min-height:44px;min-width:44px"';
+                html += ' <span data-room-mod-controls>' +
+                    '<button type="button" class="action-btn"' + tap + ' data-room-mod-mute="' + esc(id) + '" data-ui-tooltip="Mute this seat\u2019s microphone and clear speaker identification. They can unmute themselves.">Mute</button>' +
+                    '<button type="button" class="action-btn"' + tap + ' data-room-mod-nudge="' + esc(id) + '|Please keep on topic." data-ui-tooltip="Silent private nudge, only they see it.">On topic</button>' +
+                    '<button type="button" class="action-btn"' + tap + ' data-room-mod-nudge="' + esc(id) + '|Please wrap up soon." data-ui-tooltip="Silent private nudge, only they see it.">Wrap up</button>' +
+                    '<button type="button" class="action-btn"' + tap + ' data-room-mod-nudge="' + esc(id) + '|Please let others speak." data-ui-tooltip="Silent private nudge, only they see it.">Let others speak</button></span>';
             }
             html += "</li>";
         });
@@ -14748,15 +14792,14 @@
                         esc(m && !m.veil ? m.name : "a participant") + "</option>";
                 }).join("") + "</select></label></div>";
         }
-        return '<div data-room-whisper-panel>' +
-            '<p class="safety-hint"><strong data-ui-tooltip="Sealed to one phone; never broadcast.">Private word</strong></p>' +
+        return '<details class="sentinel-disclosure" data-room-whisper-disclosure><summary data-ui-tooltip="Sealed to one phone; never broadcast."><strong>Private word</strong></summary><div data-room-whisper-panel>' +
             list + compose +
             '<textarea data-room-whisper-text rows="2" maxlength="1000" style="width:100%" ' +
             'placeholder="' + (targets.length ? "Only they will read this" : "Private reply to the host / co-host / facilitator") +
             '" aria-label="Private word"></textarea>' +
             '<div class="safety-row"><button type="button" class="action-btn" data-room-send-whisper>Send private word</button>' +
             (targets.length ? '<button type="button" class="action-btn" data-room-send-whisper data-private-question>Ask privately</button>' : "") +
-            '</div><small>Type or paste a question here. Replies stay between these two devices and are not sent to AI.</small></div>';
+            '</div><small>Type or paste a question here. Replies stay between these two devices and are not sent to AI.</small></div></details>';
     }
     /* Tabletop first slice (2026-12-19): DM panels/choices/dice.
        Seat items sealed pairwise to that phone; party room-sealed.
@@ -15828,9 +15871,9 @@
             agendaHtml += '</ol><p class="safety-hint" data-room-clock></p>';
         }
         var dupSeats = duplicateProfileSeats(s);
-        rosterHtml = '<p class="safety-hint"><strong data-ui-tooltip="Actual joined seats; plan profiles are source material until they join.' +
+        rosterHtml = '<details class="sentinel-disclosure" data-room-live-disclosure><summary data-ui-tooltip="Actual joined seats, speaker first; plan profiles are source material until they join.' +
             (dupSeats.length ? ' Multiple enrolled devices sync as one profile.' : '') +
-            '">Live in this room</strong></p><ul class="gw-link-log" data-room-members>' + membersHtml(s, labels) + "</ul>";
+            '"><strong>Live in this room</strong></summary><ul class="gw-link-log" data-room-members>' + membersHtml(s, labels) + "</ul></details>";
         var waitingHtml = "";
         var waitingCount = 0;
         if (s.role === "host" || isCohost(s)) {

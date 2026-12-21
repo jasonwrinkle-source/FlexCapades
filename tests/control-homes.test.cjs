@@ -117,8 +117,8 @@ console.log("control-homes room-options: ok");
   assert.ok(room.includes(">Facilitate room</button>") && room.includes(">Interview me</button>"),
     "Connect buttons carry only the difference");
   assert.ok(!room.includes("What this means"), "What-this-means disclosure removed");
-  assert.ok(!room.includes("Let AI hear me") && room.includes("Facilitator hears group voice"),
-    "Let AI hear me toggle removed by Jason ruling; hearing inherent to group voice");
+  assert.ok(!room.includes("Let AI hear me") && room.includes("Facilitator not hearing group voice yet") && room.includes("Facilitator hearing group voice"),
+    "Let AI hear me removed; hearing copy reflects actual bridge state");
   assert.ok(room.includes("Connection expires:") && room.includes("mcpStatusTip"),
     "expires/last-event in tooltip");
   assert.ok(room.includes("How it\\u2019s going") || room.includes("How it’s going"), "pulse renamed");
