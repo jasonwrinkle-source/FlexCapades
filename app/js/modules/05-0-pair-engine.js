@@ -517,6 +517,32 @@
         function sxHeatZone(v) {
             return v >= 75 ? sxTerm("heatMax") : v >= 25 ? "Hot" : v >= 1 ? "Warm" : 0 === v ? "Neutral" : v <= -75 ? sxTerm("heatMin") : v <= -25 ? "Chilled" : "Cooling";
         }
+        /* Own profile Heat for the room Help & pulse panel
+           (Jason, 2026-12-21: surface the profile's Heat
+           level). Read-only bridge: Heat stays SESSION state
+           set on the profile tab (heat popover), never written
+           into a profile, and this exposes only the ACTIVE
+           profile's display value (group = lower of members),
+           its zone, and the skinned heat noun (terminology
+           dictionary heatNoun via __SX_TERMS, e.g. Polis
+           "Engagement", Fores "Devotion"; fallback "Heat").
+           No active profile -> null, panel shows nothing.
+           Sharing beyond this device is the room panel's
+           explicit opt-in, never this bridge. */
+        function sxOwnProfileHeat() {
+            if (!Mt || !vt[Mt]) return null;
+            const v = sxHeatDisplayFor(Mt);
+            const T = (typeof window !== "undefined" &&
+                window.__SX_TERMS) || null;
+            const noun = T && typeof T.heatNoun === "string" &&
+                T.heatNoun ? T.heatNoun : "Heat";
+            return { value: v, zone: sxHeatZone(v), noun: noun,
+                isGroup: sxIsGroup(Mt) };
+        }
+        if (typeof window !== "undefined") {
+            window.SX = window.SX || {};
+            window.SX.sxOwnProfileHeat = sxOwnProfileHeat;
+        }
         let sxCtx = null, sxAudio = null, sxBuzzTarget = null;
         const sxBuzzFired = new Set;
         function sxCompareContext() {

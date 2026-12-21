@@ -2651,6 +2651,7 @@
         this._lostSeats = {};           // facilitator phone: seat->ts, memory only, never rendered
         this.lostCueAt = 0;             // facilitator phone: last aggregate cue stamp
         this.myPulse = { enjoyment: null, endurance: null };
+        this.shareHeat = false;         // own opt-in: profile Heat in pulse aggregate
         // ^ own Help & pulse sliders; null = UNSET (never zero)
         this._pulseSeats = {};          // facilitator: seat->latest, memory only
         this._pulseBaseline = {};       // facilitator: slider->median baseline
@@ -6867,6 +6868,10 @@
         card.addEventListener("change", function (ev) {
             var t = ev.target;
             if (!ui.session || !t || !t.matches) return;
+            if (t.matches("[data-room-heat-share]")) {
+                setShareHeat(!!t.checked);
+                return;
+            }
             if (t.matches("[data-room-pulse]")) {
                 setPulse(t.getAttribute("data-room-pulse"),
                     Number(t.value));
@@ -8663,10 +8668,19 @@
        Receive/Capacity (N, ring 3), the endurance of
        the three-ring example "(enjoyment, heat, endurance)"
        RATE 80,60,-20 -> Endurance here. Heat/Intensity (H,
-       ring 2) is omitted: heat is the profile-level
-       intensity, its noun skinned per skin (terminology
-       dictionary, e.g. Oikos "Commitment"), synced as the
-       profile's current heat — not a room-pulse slider.
+       ring 2) is the profile-level intensity, its noun
+       skinned per skin (terminology dictionary heatNoun,
+       e.g. Polis "Engagement", Fores "Devotion"), synced
+       as the profile's current heat. Jason, 2026-12-21:
+       surface it — the panel shows your own profile Heat
+       (skinned noun, zone, value; read-only, set on the
+       profile tab) as the third ring beside the sliders.
+       It joins the facilitator aggregate ONLY on explicit
+       per-seat opt-in (default off, Veiled never shares):
+       Heat is profile/session intensity, not discussion
+       pulse, so nobody's level leaves their phone by
+       default, and the aggregate cue is bands only like
+       the sliders.
        Two slim sliders live in the ONE Help & pulse panel
        with ask/re-explain/lost — no scattered buttons.
        UNSET until moved: missing is never neutral or zero,
@@ -8746,10 +8760,11 @@
         });
         s._pulseSeats[seatId] = {
             enjoyment: pulseValue(msg.enjoyment),
-            endurance: pulseValue(msg.endurance), at: now };
+            endurance: pulseValue(msg.endurance),
+            heat: pulseValue(msg.heat), at: now };
         var admitted = admittedCount(s);
         var cues = {};
-        ["enjoyment", "endurance"].forEach(function (key) {
+        ["enjoyment", "endurance", "heat"].forEach(function (key) {
             var vals = Object.keys(s._pulseSeats)
                 .map(function (id) { return s._pulseSeats[id][key]; });
             var agg = pulseAggregate(vals);
@@ -8769,7 +8784,7 @@
         s.pulseCueAt = now;
         s.pulseCue = cues;
         var words = Object.keys(cues).map(function (key) {
-            return (key === "enjoyment" ? "enjoyment" : "endurance") +
+            return key +
                 " is " + cues[key].medianBand.replace("_", " ");
         }).join(", ");
         status("Room pulse: " + words +
@@ -8791,13 +8806,26 @@
             mcpPost(body).catch(function () { return null; });
         }
     }
+    function ownProfileHeat(s) {
+        try {
+            if (typeof window !== "undefined" && window.SX &&
+                typeof window.SX.sxOwnProfileHeat === "function") {
+                return window.SX.sxOwnProfileHeat();
+            }
+        } catch (_) { /* no bridge: no readout, no share */ }
+        return null;
+    }
     function sendPulse() {
         var s = ui.session;
         if (!s || (s.role !== "host" && !s.admitted)) {
             return Promise.resolve({ ok: false });
         }
+        var heat = (s.shareHeat && !s.veil)
+            ? ownProfileHeat(s) : null;
         var payload = { enjoyment: s.myPulse.enjoyment,
-            endurance: s.myPulse.endurance, at: Date.now() };
+            endurance: s.myPulse.endurance,
+            heat: heat ? pulseValue(heat.value) : null,
+            at: Date.now() };
         if (s.role === "host" || isBreakoutFacilitator(s)) {
             notePulse(s.me, payload);
             return Promise.resolve({ ok: true });
@@ -8837,6 +8865,39 @@
         status("Pulse cleared — unset again, not neutral.");
         sendPulse();
         renderLive(true);
+    }
+    function setShareHeat(on) {
+        var s = ui.session;
+        if (!s) return;
+        s.shareHeat = !!on && !s.veil;
+        status(s.shareHeat
+            ? "Profile Heat will ride the anonymous pulse " +
+              "aggregate only — bands, no names, nothing stored."
+            : "Profile Heat stays on this device.");
+        sendPulse();
+        renderLive(true);
+    }
+    function profileHeatHtml(s) {
+        var heat = ownProfileHeat(s);
+        if (!heat) return "";
+        var noun = esc(String(heat.noun || "Heat"));
+        var share = s.veil
+            ? '<p class="safety-hint">Veil is on: your ' + noun +
+              ' never leaves this device.</p>'
+            : '<label class="safety-hint" style="display:block">' +
+              '<input type="checkbox" data-room-heat-share' +
+              (s.shareHeat ? " checked" : "") + '> Share my ' +
+              noun + ' in the anonymous aggregate only ' +
+              '(off by default; bands only, nobody named, ' +
+              'nothing stored)</label>';
+        return '<p class="safety-hint" data-room-profile-heat>' +
+            "<strong>" + noun + "</strong> " +
+            esc(String(heat.zone)) + " (" +
+            esc(String(heat.value)) + ")" +
+            (heat.isGroup ? " — group level, lower of members" : "") +
+            " · your profile's current level, set on your " +
+            "profile tab; shown here, not a discussion slider.</p>" +
+            share;
     }
     function pulseSliderHtml(s, key, label, lowLabel, highLabel) {
         var v = s.myPulse ? s.myPulse[key] : null;
@@ -8904,6 +8965,7 @@
                 "not enjoying this", "enjoying this") +
             pulseSliderHtml(s, "endurance", "Endurance",
                 "running low", "could keep going") +
+            profileHeatHtml(s) +
             '<div class="safety-row">' +
             '<button type="button" class="action-btn" ' +
             'data-room-pulse-clear>Clear pulse</button></div>' +

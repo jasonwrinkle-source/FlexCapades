@@ -8,6 +8,7 @@ const mcp = read("site-tree/public_html/mcp/mcp.php");
 const pulse = read("site-tree/public_html/mcp/pulse-signal.php");
 const room = read("app/js/modules/10h-sentinel-room.js");
 const doc = read("docs/collaboration/ENGAGEMENT-PULSE.md");
+const pair = read("app/js/modules/05-0-pair-engine.js");
 let failures = 0;
 function pin(name, cond) {
   if (!cond) { failures++; console.error("FAIL", name); }
@@ -107,18 +108,42 @@ pin("enjoyment kept, no invented synonym",
   && !mcp.toLowerCase().includes("contentment")
   && !doc.toLowerCase().includes("contentment")
   && room.includes('"enjoyment", "Enjoyment"')
-  && pulse.includes("['enjoyment', 'endurance']"));
-pin("gibberwear terms cited, heat omitted",
+  && pulse.includes("['enjoyment', 'endurance', 'heat']"));
+pin("gibberwear terms cited, heat surfaced",
   doc.includes("Give / Enjoyment (E)")
   && doc.includes("Heat / Intensity (H)")
   && doc.includes("Receive / Capacity (N)")
   && doc.includes("(enjoyment, heat, endurance)")
   && doc.includes("80,60,-20")
-  && doc.includes("Heat/Intensity (H) is **omitted**")
+  && doc.includes("surface it")
   && doc.includes("profile-level intensity")
   && doc.includes("skinned"));
 pin("no record path",
   !pulse.includes("record_note(")
   && pulse.includes("Never ratings, profile, export, record_note"));
+
+pin("profile heat bridge read-only, skinned noun",
+  pair.includes("window.SX.sxOwnProfileHeat = sxOwnProfileHeat")
+  && pair.includes("sxHeatDisplayFor(Mt)")
+  && pair.includes("T.heatNoun")
+  && pair.includes('noun: noun'));
+pin("heat readout in panel, third ring",
+  room.includes("data-room-profile-heat")
+  && room.includes("profileHeatHtml(s)")
+  && room.includes("ownProfileHeat(s)"));
+pin("heat share opt-in default off, veiled never",
+  room.includes("this.shareHeat = false")
+  && room.includes("s.shareHeat = !!on && !s.veil")
+  && room.includes("(s.shareHeat && !s.veil)")
+  && room.includes("data-room-heat-share")
+  && room.includes("never leaves this device"));
+pin("heat aggregate bands only server + cue",
+  pulse.includes("['enjoyment', 'endurance', 'heat']")
+  && mcp.includes("['enjoyment', 'endurance', 'heat'] as $pulseKey")
+  && room.includes('["enjoyment", "endurance", "heat"]'));
+pin("heat doc: session state, group lower, unset limit",
+  doc.includes("Profile Heat surfaced")
+  && doc.includes("lower** of live members")
+  && doc.includes("conflates unset with 0"));
 if (failures) { console.error(failures + " failures"); process.exit(1); }
 console.log("mcp-engagement-pulse: PASS");

@@ -1428,7 +1428,7 @@ function tool_room_status(string $name, array $args, array $auth): array {
     $pulseText = '';
     if (!empty($status['pulse_signal']['cue'])) {
         $pulseParts = [];
-        foreach (['enjoyment', 'endurance'] as $pulseKey) {
+        foreach (['enjoyment', 'endurance', 'heat'] as $pulseKey) {
             $pulsePart = $status['pulse_signal'][$pulseKey] ?? null;
             if (is_array($pulsePart)) {
                 $pulseParts[] = $pulseKey . ' band '

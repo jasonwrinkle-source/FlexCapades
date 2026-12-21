@@ -25,13 +25,13 @@ Mapping to the room pulse:
   2026-12-21).
 - Receive/Capacity (N) / endurance → **Endurance** slider
   (running low ↔ could keep going).
-- Heat/Intensity (H) is **omitted**: heat is the
-  profile-level intensity — GibberLink syncs "the
-  profile's current heat" (`HEAT:<KEY>:<VALUE>`) onto
-  the heat ring — and its noun is **skinned** per skin
-  via the terminology dictionary (e.g. Oikos heat noun
-  "Commitment"). It is not a room-pulse slider; the
-  pulse is about the discussion, not the profile.
+- Heat/Intensity (H): heat is the profile-level intensity — GibberLink syncs "the profile's current
+  heat" (`HEAT:<KEY>:<VALUE>`) onto the heat ring — and
+  its noun is **skinned** per skin via the terminology
+  dictionary `heatNoun` (Sex "Heat", Polis "Engagement",
+  Fores "Devotion"). Jason, 2026-12-21: surface it. It
+  is not a discussion slider; it is shown read-only in
+  the panel as the third ring (below).
 
 ## Design
 
@@ -76,13 +76,45 @@ Mapping to the room pulse:
   name an emotion for a person, never single anyone out,
   never try to identify who signalled.
 
+## Profile Heat surfaced (Jason, 2026-12-21)
+
+- Where Heat lives: per-person **session** state
+  (`sxcv.heat`, sessionStorage, -100..+100, default 0),
+  set by the heat popover on the profile tab; never
+  written into a profile. Group Heat defaults to the
+  **lower** of live members' heats; couples always show
+  that computed lower value. Zones: heatMax term
+  (≥75, Sex "Horndog" / vanilla "Burning"), Hot, Warm,
+  Neutral, Cooling, Chilled, heatMin term (≤-75, Sex
+  "Turned off" / vanilla "Withdrawn").
+- Panel readout: own active profile's Heat — skinned
+  noun, zone, value — via read-only bridge
+  `window.SX.sxOwnProfileHeat()` (05-0-pair-engine);
+  no active profile, no readout. Read-only here; the
+  profile tab remains where it is set.
+- Facilitator aggregate: **opt-in per seat, default
+  off** ("Share my Heat in the anonymous aggregate
+  only"). Heat is profile intensity, so it never leaves
+  the phone by default; **Veiled seats never share**
+  (toggle replaced by a Veil note, payload forced
+  null). When opted in it rides the same sealed pulse
+  payload and the same threshold/bands/cooldown cue as
+  Enjoyment/Endurance; server stores the heat band
+  only, like the sliders. Vanilla: noun and extreme
+  zones are skinned terms; no adult wording is added
+  by the panel.
+- Honest limit: existing Heat conflates unset with 0
+  ("Neutral") — the readout shows the session value
+  as-is; distinguishing unset is profile-tab work, not
+  invented here.
+
 ## Stacking
 
 Built stacked on `clawdia/lost-signal-2026-12-21`
 (private-ask + lost-signal), which was not on main when
 this was filed. Merge order: private-ask → lost-signal →
-engagement pulse; converge with the private voice/help
-builds at merge.
+engagement pulse → profile-heat; converge with the
+private voice/help builds at merge.
 
 ## Validation owed (YoBiche)
 
@@ -91,4 +123,8 @@ live: unset slider sends nothing until moved; clear
 returns to unset; below-threshold silence; low aggregate
 cue bands only, no names/count; sharp-drop cue; cooldown;
 Veiled counts; breakout routing; host/co-host signalling;
-pulse never appears in ratings/export/record.
+pulse never appears in ratings/export/record. Heat:
+readout matches profile tab (skinned noun/zone/value,
+group = lower of members); share default off sends
+heat:null; opt-in aggregate bands only; Veiled cannot
+share; no active profile shows no readout.

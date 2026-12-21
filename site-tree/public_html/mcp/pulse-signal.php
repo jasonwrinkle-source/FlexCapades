@@ -5,8 +5,10 @@
    Enjoyment (no invented synonym, Jason 2026-12-21);
    Receive/Capacity (N), the endurance of the
    three-ring example "(enjoyment, heat, endurance)", becomes
-   Endurance. Heat/Intensity (H) omitted: heat is the
-   profile-level intensity, noun skinned per skin.
+   Endurance. Heat/Intensity (H) is the profile-level
+   intensity, noun skinned per skin; surfaced in the room
+   panel (Jason, 2026-12-21) and relayed here ONLY as an
+   opt-in aggregate band — default off, Veiled never.
    The facilitator phone aggregates latest-per-seat values in
    memory only and relays ONLY when enough distinct seats
    signalled and the aggregate is low or sharply dropped.
@@ -44,7 +46,7 @@ function cap_host_pulse_signal(array &$store, array $room,
     $cue = ['cue' => true, 'admitted' => $admitted,
         'at' => gmdate('c'), 'at_ts' => time()];
     $any = false;
-    foreach (['enjoyment', 'endurance'] as $key) {
+    foreach (['enjoyment', 'endurance', 'heat'] as $key) {
         $part = $body[$key] ?? null;
         if (!is_array($part)) continue;
         if (!cap_pulse_band_ok($part['median_band'] ?? null,
@@ -62,7 +64,7 @@ function cap_host_pulse_signal(array &$store, array $room,
     if (!$any) {
         return ['_code' => 400, 'error' => 'invalid_pulse_signal',
             'error_description' =>
-                'host_pulse_signal needs a enjoyment or endurance band'];
+                'host_pulse_signal needs an enjoyment, endurance or heat band'];
     }
     $last = (int)($store['rooms'][$roomId]['pulse_signal']['at_ts'] ?? 0);
     if (time() - $last < CAP_PULSE_CUE_COOLDOWN) {
@@ -82,7 +84,7 @@ function cap_pulse_signal_state(array $room): ?array {
     $out = ['cue' => true, 'admitted' => $ps['admitted'] ?? null,
         'at' => $ps['at'] ?? null,
         'suggestion' => 'pacing_tact_pause_or_recap'];
-    foreach (['enjoyment', 'endurance'] as $key) {
+    foreach (['enjoyment', 'endurance', 'heat'] as $key) {
         if (isset($ps[$key])) $out[$key] = $ps[$key];
     }
     return $out;
