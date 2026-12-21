@@ -145,7 +145,8 @@ console.log("control-homes room-options: ok");
 }
 console.log("control-homes audit pile: ok");
 {
-  const room = read("app/js/modules/10h-sentinel-room.js");
+  const room = read("app/js/modules/10h-sentinel-room.js")
+    + read("app/js/modules/10h9-sentinel-share-consent.js"); // Phase 3 seam 2
   assert.ok(room.includes("cohostOptIn") && room.includes("data-room-share-cohost"),
     "co-host sharing opt-in only");
   assert.ok(room.includes("data-room-breakout-sharing"),

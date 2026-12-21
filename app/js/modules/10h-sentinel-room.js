@@ -233,6 +233,69 @@
         syncRoomCapTokens = _door.syncRoomCapTokens,
         capTokenForKey = _door.capTokenForKey;
 
+    /* Phase 3 seam 2 (2026-12-21): share consent / privacy
+       ceilings live in 10h9-sentinel-share-consent.js, loaded
+       before this module in the bundle and required directly
+       under Node. Bodies moved verbatim; deps passed in (later
+       function declarations hoist), api destructured back under
+       the same names. */
+    var _sentinelShare = (typeof require === "function")
+        ? require("./10h9-sentinel-share-consent.js")
+        : ((typeof window !== "undefined" && window.__SX_SENTINEL_SHARE_CONSENT) ||
+            (typeof globalThis !== "undefined" && globalThis.__SX_SENTINEL_SHARE_CONSENT));
+    var _share = _sentinelShare.create({
+        ownProfileId: ownProfileId, cloneJson: cloneJson,
+        uniq: uniq, isCohost: isCohost,
+        admissionGate: admissionGate
+    });
+    var PROFILE_DETAIL_FIELDS = _share.PROFILE_DETAIL_FIELDS,
+        sanitizeProfileDetails = _share.sanitizeProfileDetails,
+        ownProfileDetails = _share.ownProfileDetails,
+        ownJoinAvatar = _share.ownJoinAvatar,
+        defaultShareConsent = _share.defaultShareConsent,
+        defaultJoinShareConsent = _share.defaultJoinShareConsent,
+        roomShareCeiling = _share.roomShareCeiling,
+        normalizeShareConsent = _share.normalizeShareConsent,
+        agendaTopicIds = _share.agendaTopicIds,
+        shareScopeAllows = _share.shareScopeAllows,
+        shareRecipientAllows = _share.shareRecipientAllows,
+        shareAllowsTopic = _share.shareAllowsTopic,
+        clearSharedMember = _share.clearSharedMember,
+        hostLoadClientProfile = _share.hostLoadClientProfile,
+        hostClearLoadedClientProfile = _share.hostClearLoadedClientProfile,
+        shareConsentLabel = _share.shareConsentLabel;
+
+    /* Phase 3 seam 3 (2026-12-21): breakout planning live in
+       10h10-sentinel-breakout.js, loaded before this module in the bundle and
+       required directly under Node. Bodies moved verbatim; deps
+       passed in, api destructured back under the same names. */
+    var _sentinelBreakout = (typeof require === "function")
+        ? require("./10h10-sentinel-breakout.js")
+        : ((typeof window !== "undefined" && window.__SX_SENTINEL_BREAKOUT) ||
+            (typeof globalThis !== "undefined" && globalThis.__SX_SENTINEL_BREAKOUT));
+    var _sentinelBreakoutApi = _sentinelBreakout.create({ cloneJson: cloneJson, uniq: uniq, sxLocalStore: sxLocalStore, normalizeShareConsent: normalizeShareConsent, shareScopeAllows: shareScopeAllows, buildGroupOverlay: buildGroupOverlay, flankLabels: flankLabels, flattenRatingLeaves: flattenRatingLeaves, ratingSurface: ratingSurface });
+    var         BREAKOUT_DEFAULT_SIZE = _sentinelBreakoutApi.BREAKOUT_DEFAULT_SIZE,
+        STAGED_GROUP_KEY = _sentinelBreakoutApi.STAGED_GROUP_KEY,
+        GROUP_STRATEGIES = _sentinelBreakoutApi.GROUP_STRATEGIES,
+        normalizeBreakout = _sentinelBreakoutApi.normalizeBreakout,
+        breakoutActive = _sentinelBreakoutApi.breakoutActive,
+        breakoutGroupFor = _sentinelBreakoutApi.breakoutGroupFor,
+        ownBreakoutGroup = _sentinelBreakoutApi.ownBreakoutGroup,
+        isBreakoutFacilitator = _sentinelBreakoutApi.isBreakoutFacilitator,
+        breakoutAgeBand = _sentinelBreakoutApi.breakoutAgeBand,
+        breakoutViewScore = _sentinelBreakoutApi.breakoutViewScore,
+        normalizeStagedGroupPlan = _sentinelBreakoutApi.normalizeStagedGroupPlan,
+        loadStagedGroupPlan = _sentinelBreakoutApi.loadStagedGroupPlan,
+        saveStagedGroupPlan = _sentinelBreakoutApi.saveStagedGroupPlan,
+        balancedSplitKeys = _sentinelBreakoutApi.balancedSplitKeys,
+        selfProvidedLevel = _sentinelBreakoutApi.selfProvidedLevel,
+        strategySplitEntries = _sentinelBreakoutApi.strategySplitEntries,
+        assignStagedGroup = _sentinelBreakoutApi.assignStagedGroup,
+        planBreakoutGroups = _sentinelBreakoutApi.planBreakoutGroups,
+        breakoutWithMember = _sentinelBreakoutApi.breakoutWithMember,
+        breakoutWithoutMember = _sentinelBreakoutApi.breakoutWithoutMember,
+        breakoutAggregateText = _sentinelBreakoutApi.breakoutAggregateText;
+
     /* Seam 3 (2026-12-20): agenda + LLM focus contract lives in
        10h2-sentinel-agenda.js, loaded before this module in the
        bundle and required directly under Node. The bodies moved
@@ -380,38 +443,6 @@
         copyOwnReceipt = _receipt.copyOwnReceipt,
         copyTextWithFallback = _receipt.copyTextWithFallback,
         ratingSummary = _receipt.ratingSummary;
-
-    /* Phase 3 seam 2 (2026-12-21): share consent / privacy
-       ceilings live in 10h9-sentinel-share-consent.js, loaded
-       before this module in the bundle and required directly
-       under Node. Bodies moved verbatim; deps passed in (later
-       function declarations hoist), api destructured back under
-       the same names. */
-    var _sentinelShare = (typeof require === "function")
-        ? require("./10h9-sentinel-share-consent.js")
-        : ((typeof window !== "undefined" && window.__SX_SENTINEL_SHARE_CONSENT) ||
-            (typeof globalThis !== "undefined" && globalThis.__SX_SENTINEL_SHARE_CONSENT));
-    var _share = _sentinelShare.create({
-        ownProfileId: ownProfileId, cloneJson: cloneJson,
-        uniq: uniq, isCohost: isCohost,
-        admissionGate: admissionGate
-    });
-    var PROFILE_DETAIL_FIELDS = _share.PROFILE_DETAIL_FIELDS,
-        sanitizeProfileDetails = _share.sanitizeProfileDetails,
-        ownProfileDetails = _share.ownProfileDetails,
-        ownJoinAvatar = _share.ownJoinAvatar,
-        defaultShareConsent = _share.defaultShareConsent,
-        defaultJoinShareConsent = _share.defaultJoinShareConsent,
-        roomShareCeiling = _share.roomShareCeiling,
-        normalizeShareConsent = _share.normalizeShareConsent,
-        agendaTopicIds = _share.agendaTopicIds,
-        shareScopeAllows = _share.shareScopeAllows,
-        shareRecipientAllows = _share.shareRecipientAllows,
-        shareAllowsTopic = _share.shareAllowsTopic,
-        clearSharedMember = _share.clearSharedMember,
-        hostLoadClientProfile = _share.hostLoadClientProfile,
-        hostClearLoadedClientProfile = _share.hostClearLoadedClientProfile,
-        shareConsentLabel = _share.shareConsentLabel;
 
     /* ---------- host-leaves inheritance (Jason, 2026-12-18) ----------
        When the host leaves, the earliest admitted remaining seat
@@ -655,37 +686,6 @@
         }
         return successorId;
     }
-
-    /* Phase 3 seam 3 (2026-12-21): breakout planning live in
-       10h10-sentinel-breakout.js, loaded before this module in the bundle and
-       required directly under Node. Bodies moved verbatim; deps
-       passed in, api destructured back under the same names. */
-    var _sentinelBreakout = (typeof require === "function")
-        ? require("./10h10-sentinel-breakout.js")
-        : ((typeof window !== "undefined" && window.__SX_SENTINEL_BREAKOUT) ||
-            (typeof globalThis !== "undefined" && globalThis.__SX_SENTINEL_BREAKOUT));
-    var _sentinelBreakoutApi = _sentinelBreakout.create({ cloneJson: cloneJson, uniq: uniq, sxLocalStore: sxLocalStore, normalizeShareConsent: normalizeShareConsent, buildGroupOverlay: buildGroupOverlay, flankLabels: flankLabels, flattenRatingLeaves: flattenRatingLeaves, ratingSurface: ratingSurface });
-    var         BREAKOUT_DEFAULT_SIZE = _sentinelBreakoutApi.BREAKOUT_DEFAULT_SIZE,
-        STAGED_GROUP_KEY = _sentinelBreakoutApi.STAGED_GROUP_KEY,
-        GROUP_STRATEGIES = _sentinelBreakoutApi.GROUP_STRATEGIES,
-        normalizeBreakout = _sentinelBreakoutApi.normalizeBreakout,
-        breakoutActive = _sentinelBreakoutApi.breakoutActive,
-        breakoutGroupFor = _sentinelBreakoutApi.breakoutGroupFor,
-        ownBreakoutGroup = _sentinelBreakoutApi.ownBreakoutGroup,
-        isBreakoutFacilitator = _sentinelBreakoutApi.isBreakoutFacilitator,
-        breakoutAgeBand = _sentinelBreakoutApi.breakoutAgeBand,
-        breakoutViewScore = _sentinelBreakoutApi.breakoutViewScore,
-        normalizeStagedGroupPlan = _sentinelBreakoutApi.normalizeStagedGroupPlan,
-        loadStagedGroupPlan = _sentinelBreakoutApi.loadStagedGroupPlan,
-        saveStagedGroupPlan = _sentinelBreakoutApi.saveStagedGroupPlan,
-        balancedSplitKeys = _sentinelBreakoutApi.balancedSplitKeys,
-        selfProvidedLevel = _sentinelBreakoutApi.selfProvidedLevel,
-        strategySplitEntries = _sentinelBreakoutApi.strategySplitEntries,
-        assignStagedGroup = _sentinelBreakoutApi.assignStagedGroup,
-        planBreakoutGroups = _sentinelBreakoutApi.planBreakoutGroups,
-        breakoutWithMember = _sentinelBreakoutApi.breakoutWithMember,
-        breakoutWithoutMember = _sentinelBreakoutApi.breakoutWithoutMember,
-        breakoutAggregateText = _sentinelBreakoutApi.breakoutAggregateText;
 
     /* Phase 3 seam 4 (2026-12-21): breakout synthesis live in
        10h11-sentinel-synthesis.js, loaded before this module in the bundle and
@@ -1135,16 +1135,8 @@
         if (!s || !m || !m.bindingId || m.stopped) return Promise.resolve(null);
         var sig = agendaSigOf(s);
         if (sig === (m.agendaSig || "")) return Promise.resolve(null);
-        /* Mark sent only after the forward lands: a failed or
-           deduped post must retry on the next poll, not be
-           remembered as delivered (agenda stayed 0, Jason
-           2026-12-21). */
-        return forwardConfigToMcp().then(function (res) {
-            if (res && !res.error) {
-                m.agendaSig = sig; persistMcpBinding();
-            }
-            return res;
-        });
+        m.agendaSig = sig; persistMcpBinding();
+        return forwardConfigToMcp();
     }
     function forwardConfigToMcp() {
         var s = ui.session;
@@ -1153,20 +1145,10 @@
             return Promise.resolve(null);
         }
         m.configClientSeq = (m.configClientSeq || 0) + 1;
-        persistMcpBinding();
         return mcpPost({
             action: "host_config", binding_id: m.bindingId, room_id: m.bindingId,
             host_secret: m.hostSecret, client_config_seq: m.configClientSeq,
             config: currentRoomConfig()
-        }).then(function (res) {
-            /* Adopt the server's seq so a refresh-reused seq
-               heals instead of being deduped forever. */
-            if (res && Number.isInteger(res.config_client_seq) &&
-                res.config_client_seq > (m.configClientSeq || 0)) {
-                m.configClientSeq = res.config_client_seq;
-                persistMcpBinding();
-            }
-            return res;
         }).catch(function () { return null; });
     }
     function setHostAssignment(cohostSeatIds, opts) {
@@ -4800,9 +4782,7 @@
                 afterSeq: m.afterSeq || 0, bound: !!m.bound,
                 skin: m.skin || null, breakout: m.breakout || null,
                 hostProfileUuid: m.hostProfileUuid || null,
-                agendaSig: m.agendaSig || null,
-                configClientSeq: m.configClientSeq || 0,
-                ts: Date.now()
+                agendaSig: m.agendaSig || null, ts: Date.now()
             }));
             return true;
         } catch (e) { return false; }
@@ -4838,11 +4818,7 @@
             stopReason: "", error: "", lastEventAt: null,
             skin: rec.skin || roomSkin(s), breakout: rec.breakout || null,
             hostProfileUuid: rec.hostProfileUuid || null,
-            /* Force one agenda re-forward after restore: the
-               persisted sig may claim delivery the server never
-               accepted (existing room X97W2J, Jason 2026-12-21). */
-            agendaSig: null,
-            configClientSeq: rec.configClientSeq || 0
+            agendaSig: rec.agendaSig || null
         };
         if (mcpExpired(ui.mcp)) {
             ui.mcp = null; clearMcpBinding(); return false;

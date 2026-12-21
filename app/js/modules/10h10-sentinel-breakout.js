@@ -12,6 +12,7 @@
         var uniq = deps.uniq;
         var sxLocalStore = deps.sxLocalStore;
         var normalizeShareConsent = deps.normalizeShareConsent;
+        var shareScopeAllows = deps.shareScopeAllows;
         var buildGroupOverlay = deps.buildGroupOverlay;
         var flankLabels = deps.flankLabels;
         var flattenRatingLeaves = deps.flattenRatingLeaves;
