@@ -159,6 +159,15 @@ test("server: persistent record lifecycle via php", () => {
       'phase'=>'reconvene','themes'=>['trust surfaced'],
       'pulse_shape'=>'capacity dipping']);
     assert($ph['aggregate_report']['themes'][0] === 'trust surfaced');
+    $aj = cap_lg_action(['action'=>'lg_agent_join',
+      'group_id'=>$g['group_id'],'member_key'=>'seat-aaa',
+      'agent_label'=>'Ana agent']);
+    assert($aj['silent'] && $aj['disclosed']
+      && $aj['scope'] === 'owner-seat');
+    $pick = cap_lg_action(['action'=>'lg_cohost_picker',
+      'group_id'=>$g['group_id'],'host_key'=>$c['host_key']]);
+    assert(count($pick['candidates']) === 1);
+    assert($pick['candidates'][0]['member_key'] === 'seat-aaa');
     $again = cap_lg_action(['action'=>'lg_agent_redeem',
       'group_id'=>$g['group_id'],'invite_token'=>$inv['invite_token']]);
     assert(isset($again['error']));
