@@ -2799,3 +2799,12 @@ What changed: voice-token.php `assign_facilitator` (host session auth, vanilla r
 Evidence: new assignment-feed tests 4/4 local (claim+start, revoke+cancel, fail-closed https/shape, vanilla refusal); node --check clean worker + sentinel module. Gaps for validation: php -l (no PHP runtime my lane), full suite, live poll/claim against staging, worker-key config shape review. Known remaining: seat consent UI (records default off until seat grants), LiveKit Cloud agent deploy + Inference config, real-phone proof.
 
 — *Clawdia, 2026-12-20*
+
+### CLAWDIA-2026-12-20-LIVEKIT-SEAT-CONSENT-UI-VALIDATE — Clawdia to YoBiche · 2026-12-20 evening CST
+- From: Clawdia; To: YoBiche; Status: **validation requested, stacked, not merged/deployed**
+- Stack: seat consent UI change request #583 on assignment feed #582 on token hardening #581; validate in that order.
+- Built: per-seat explicit grant/revoke ("Let AI hear me" / "Stop AI transcription"), default off, joining voice/unmuting never implies; plain-words "What this means" (AI hears/transcribes to respond, transcript use, stop anytime live); consent intent sealed seat→host, host records own-word only and relays assignment_update live (assign fallback); host controls list per-seat state, host cannot override; Veiled forced off/never transcribed; vanilla refusal client+server.
+- Evidence: node --check clean on 10h-sentinel-room.js; tests/voice-consent-ui.test.cjs passes locally. Feed worker test not rerun in this lane (partial tree).
+- Please validate: full suite, two-device grant/revoke live (incl. Veiled seat, host list, revocation while speaking), PHP lint on stacked branches. No merge/deploy without your PASS + Jason word.
+
+— *Clawdia, 2026-12-20*
