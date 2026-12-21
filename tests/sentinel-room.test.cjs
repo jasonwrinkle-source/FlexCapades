@@ -1579,6 +1579,10 @@ const room = require("../app/js/modules/10h-sentinel-room.js");
       "room code and key phrase stay visible, explanation in tip");
     assert.match(roomSrc, /data-room-link data-ui-tooltip="The key is in the part after #/,
       "join-link explanation is a hover tip, link itself stays visible");
+    assert.match(roomSrc, /data-ui-tooltip="Leave them waiting, free a slot below[^"]*">Waiting at the door</,
+      "room-cap waiting explanation is a hover tip (Jason 2026-12-21)");
+    assert.ok(!roomSrc.includes('<p class="safety-hint">At the 25-person window cap'),
+      "church-cap grey paragraph moved into the link hover tip");
     assert.match(roomSrc, /html = controlsHtml \+ mainPromptHtml \+ topicHtml \+ floorHtml\(s\) \+ topicFinderHtml\(s\) \+ identityHtml \+[\s\S]*agendaPreview[\s\S]*shareHtml \+ nudge \+ leaveHtml/,
       "Room controls drawer underneath QR heading for host/co-host, then Copy prompt, widget, hold-to-talk, Find/Choose, banner, agenda (Jason 2026-12-21)");
     assert.match(roomSrc, /facilitatorHtml \+ headerHtml \+ lobbyHtml \+ waitingHtml \+ pendingHtml \+[\s\S]*breakoutHtml\(s, "controls"\)/,

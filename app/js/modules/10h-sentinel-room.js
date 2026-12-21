@@ -12754,7 +12754,7 @@
                 esc(roomCapSummaryText(capState)) + '</strong> ' +
                 (capState.roster ? 'Guests inside cap: '+capState.guestCount+' / '+capState.guestLimit+'.' : '') + '</p>';
             if (waiting.length) {
-                waitingHtml += '<div data-room-waiting><p class="safety-hint"><strong>Waiting at the door</strong></p><ul class="gw-link-log">' +
+                waitingHtml += '<div data-room-waiting><p class="safety-hint"><strong data-ui-tooltip="Leave them waiting, free a slot below, or raise the cap — then tap Admit. Nobody already in is kicked out.">Waiting at the door</strong></p><ul class="gw-link-log">' +
                     waiting.map(function (id) {
                         var m = s.members[id];
                         var gate = admissionGate(s,id,false);
@@ -12767,8 +12767,7 @@
                             (s.role === "host"
                                 ? ' <button type="button" class="action-btn" data-room-reject="' + esc(id) + '">Turn away</button>'
                                 : "") + "</li>";
-                    }).join("") + "</ul>" +
-                    '<p class="safety-hint">Leave them waiting, free a slot below, or raise the cap — then tap Admit. Nobody already in is kicked out.</p></div>';
+                    }).join("") + "</ul></div>";
             }
             if (s.role === "host") {
                 var stagedPeople = (s.inheritedHost ? [] :
@@ -12778,7 +12777,7 @@
                         !s.members[id].consoleOnly;
                 });
                 if (waiting.length && (stagedPeople.length || admittedPeople.length)) {
-                    waitingHtml += '<div data-room-cap-remove><p class="safety-hint"><strong>Free a slot</strong></p><ul class="gw-link-log">' +
+                    waitingHtml += '<div data-room-cap-remove><p class="safety-hint"><strong data-ui-tooltip="Removing a staged or admitted person frees their slot for someone waiting; nobody is kicked out automatically.">Free a slot</strong></p><ul class="gw-link-log">' +
                         admittedPeople.map(function (id) {
                             var m = s.members[id];
                             return "<li>" + esc(m.name) + " (in room)" +
@@ -12799,14 +12798,13 @@
                         }).join("") + "</ul></div>";
                 }
                 if (capState.canUseWindow) {
-                    waitingHtml += '<div class="safety-row"><button type="button" class="action-btn primary" data-room-use-window>Use larger roster window (up to 25)</button></div>';
+                    waitingHtml += '<div class="safety-row"><button type="button" class="action-btn primary" data-room-use-window data-ui-tooltip="Raises this room\'s cap to the larger roster window you already hold, up to 25 distinct people.">Use larger roster window (up to 25)</button></div>';
                 } else if (capState.tier === "free" && (capState.full || waiting.length)) {
                     waitingHtml += '<div class="safety-row">' +
-                        '<a class="action-btn" href="' + esc(capState.buyUrl) + '" target="_blank" rel="noopener">Buy roster window ($5, up to 25)</a> ' +
-                        '<button type="button" class="action-btn" data-room-verify-window>Verify my purchase</button></div>';
+                        '<a class="action-btn" href="' + esc(capState.buyUrl) + '" target="_blank" rel="noopener" data-ui-tooltip="$5 buys a 30-day larger roster, capped at 25. Members never pay — the host or organization does.">Buy roster window ($5, up to 25)</a> ' +
+                        '<button type="button" class="action-btn" data-room-verify-window data-ui-tooltip="Checks your purchase and raises this room\'s cap if it verifies.">Verify my purchase</button></div>';
                 } else if (capState.tier === "window" && (capState.full || waiting.length)) {
-                    waitingHtml += '<p class="safety-hint">At the 25-person window cap the next distinct person waits. A Church / Large Group entitlement ($25/month, host or organization pays) can raise this room\'s cap when verified for the room — no larger number is assumed.</p>' +
-                        '<div class="safety-row"><a class="action-btn" href="' + esc(capState.largeUrl) + '" target="_blank" rel="noopener">Church / Large Group</a></div>';
+                    waitingHtml += '<div class="safety-row"><a class="action-btn" href="' + esc(capState.largeUrl) + '" target="_blank" rel="noopener" data-ui-tooltip="At the 25-person window cap the next distinct person waits. A Church / Large Group entitlement ($25/month, host or organization pays) can raise this room\'s cap when verified for the room — no larger number is assumed.">Church / Large Group</a></div>';
                 }
             }
             waitingHtml += "</div>";
