@@ -5566,7 +5566,7 @@
             ? Number(length) : 30;
         var sessionTarget = Math.max(4, Math.min(24,
             Math.round(sessionMinutes / 2.5)));
-        if (!steps.length && form !== "story" && !explicitScopeIds.length &&
+        if (!steps.length && form !== "story" && explicitScopeIds.length < 2 &&
             topicIds.length < sessionTarget) {
             var catalogIdSet = {};
             (catalog || []).forEach(function (t) {
@@ -12244,6 +12244,11 @@
             updateMcpPanel();
             status(ui.mcp.error, true);
             return Promise.resolve(null);
+        }
+        if (s.role === "host" && (!s.agenda || !s.agenda.topicIds.length)) {
+            var boundAgenda = collectAgenda();
+            if (boundAgenda) { s.agenda = boundAgenda; s.questions = agendaQuestions(boundAgenda); s.lobby = false;
+                if (s.info) { s.info.agenda = boundAgenda; s.info.questions = s.questions; s.info.lobby = false; } }
         }
         var payload = mcpCreatePayload(s, identity.uuid || null);
         status("Connecting chat AI…");

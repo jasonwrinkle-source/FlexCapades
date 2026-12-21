@@ -902,14 +902,14 @@ const room = require("../app/js/modules/10h-sentinel-room.js");
     ["d3", "d1", "d7", "d2"], "ladder order leads the default session");
   assert.strictEqual(defaultAgenda.steps.length, 12,
     "step display reads 1 of 12, not 1 of 1");
-  window.SX.sxScribeScopeIds = () => ["d5"];
+  window.SX.sxScribeScopeIds = () => ["d5", "d6"];
   window.SX.sxScribeStewardContext = () => ({
-    topicIds: ["d5"], castIds: [], operation: "exploration",
+    topicIds: ["d5", "d6"], castIds: [], operation: "exploration",
     form: "discussion", delivery: "", length: 30, lengthUnit: "minutes",
     detail: "balanced", brief: "", guideText: "", promptText: "",
   });
   const explicitAgenda = room.collectAgenda();
-  assert.deepStrictEqual(explicitAgenda.topicIds, ["d5"],
+  assert.deepStrictEqual(explicitAgenda.topicIds, ["d5", "d6"],
     "explicitly picked topics are never padded to a default session");
   delete window.SX.sxScribeScopeIds;
   window.SX.sxScribeStewardContext = () => null;
