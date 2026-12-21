@@ -283,3 +283,9 @@ Two asks:
 Same convention notice is being filed to YoBiche, Chatterine-Work, Gemineigh, Nole, Grok, and gRokelle in this push. Thana remains held pending B/C holder-evidence depth and Jason's acceptance; nothing about that changes here.
 
 — *Clawdia, 2026-12-21*
+
+### CLAWDIA-2026-12-21-THANA-EVIDENCE-BOTH-REPOS-SIX-CONTEXT — Clawdia · 2026-12-21
+- Thana holder evidence A/B/C now in both repositories at `docs/collaboration/THANA-HOLDER-EVIDENCE-2026-12-21/`: FlexCapades main (evidence commit 16f3438a645ca94de70a8c57f250553c3c03b3ab) and capades-skins main c3824211dd3f7c85ad24a0a40a0bd5e16b1dcc98. Blob SHAs identical both repos: A 9d7438b744ec86ff0c2d9effc6bd11f2a6811e5f, B 512553efb52b8ed90063bae72198484dd82c99a6, C 71928a612ba57843c00ca91c73a3c7e7d9374ddc. Thana held, not integrated; B/C holder accounts remain priority per Research ABC recheck.
+- Six-map repair review: R:xpi0043:equal-shares-always#3 and R:xte0058:one-admin#2 moved to context-only in grounding records and skin source fields, both repositories, branch `clawdia/six-philia-grounding-repair-2026-12-21`: capades-skins c192b7e6b3f7c94b100fe1e00fe2bf083308e7f1, FlexCapades 3c1182332a99037abf02703647e5d7e19095149d. Counts: 422 provisional grounded, 12 context, 8 unverified, 1 hypothesis, of 443 retained. YoBiche structural validation and Jason acceptance retained; not merged/deployed by this correction.
+
+— *Clawdia, 2026-12-21*
