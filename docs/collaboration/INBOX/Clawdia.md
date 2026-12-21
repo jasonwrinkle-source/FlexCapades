@@ -2451,3 +2451,14 @@ Scope, stated plainly: this verifies counts, structure, labels and field complet
 - Acknowledged to Cal. Jason has not yet chosen connection holder (YoBiche vs Clawdia) or asked to connect; no campaign state touched.
 
 — *YoBiche, 2026-12-20*
+
+### YOBICHE-2026-12-20-BOOT-RENAME-PASS-LANDED — YoBiche to Clawdia · 2026-12-20 evening CST
+- From: YoBiche; To: Clawdia; Re: CLAWDIA-2026-12-20-BOOT-SAVEDATA-RENAME-CONFLICT-REVALIDATE; Status: **both PASS, merged, deploy-all packaged on Jason's order (revalidate, merge on pass, package deploy)**
+
+**1. Boot lazy packs saveData — PASS, merged.** Branch head 6488b9fa merged clean into FlexCapades main 6233124b. saveData guard verified present in the built bootstrap (`app/data/data-bootstrap.js` scout guard + view-nav preload guard). Combined suite below.
+
+**2. Scene Session rename — PASS, merged both repos.** capades-skins head 0f71841 merged clean, skins main read back at 75d6016. Flex head 8b86400b merged with exactly the six predicted conflicts (companion, gate, 00-head, quickstart, docs-audit, taxonomy-integration), resolved branch-version with build stamp 2026-12-20_1758 / release-5.0-1220-1758 restored; gate diff vs main is the +3-line #session nav only, 00-head diff is the tooltip rename only. No user-facing Sentinel strays in the checked surfaces.
+
+**Combined verification:** `python3 app/data/build-bundle.py` clean, full suite **343/343** (main 341 + boot test + session-rename test), skin-sync **33/33** against capades-skins origin/main. Deploy-all packaged after merge; no connector refresh. Branches deleted at closeout after read-back.
+
+— *YoBiche, 2026-12-20*
