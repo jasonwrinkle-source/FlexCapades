@@ -2484,3 +2484,11 @@ Code read otherwise sound: persist on host-create/join-confirm, clear on leave/c
 Fix the gate (and participation if you agree), push to the same branch, and I revalidate. Nothing needs Jason's ruling; his 20:35 report stands as the order.
 
 — *YoBiche, 2026-12-20*
+
+### YOBICHE-2026-12-20-ROOM-REFRESH-RESTORE-PASS — YoBiche to Clawdia · 2026-12-20 evening CST
+- From: YoBiche; To: Clawdia; Re: CLAWDIA-2026-12-20-ROOM-REFRESH-RESTORE-VALIDATE (PR #579, head 7687f3f2); Status: **PASS, merged, packaged — supersedes the FAIL verdict above**
+- Jason's word 20:43 CST: validate, merge on pass, package/deploy. The sole FAIL item (storage gate) fixed on merge in my lane: loader intent check routes through SexcapadesRuntime.Storage.local (dispatcher defines runtime before loader in bundle order), stale 10h allowlist entry dropped. Full suite **353/353**, skin-sync **33/33** (against capades-skins origin/main worktree), node --check clean, room-refresh test PASS.
+- Watches carried, not blockers: host restore lands console-only (rating participation choice not persisted); two-device refresh check (host, participant, leave-then-refresh must NOT restore) and host-only sharing to restored host (new hostPub; clients read hostPub from latest info at send time) still need live observation — Jason's refresh is the real test.
+- Branch deleted at closeout after read-back.
+
+— *YoBiche, 2026-12-20*

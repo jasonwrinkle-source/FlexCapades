@@ -207,7 +207,8 @@ window.SX.sxLoadImporters = function() {
                intent -- load the pack at boot so the seat comes
                back without a tap or manual rejoin. */
             try {
-                return !!window.localStorage.getItem("sxActiveRoom.v1");
+                return !!(window.SexcapadesRuntime && window.SexcapadesRuntime.Storage &&
+                    window.SexcapadesRuntime.Storage.local.get("sxActiveRoom.v1"));
             } catch (e) { return false; }
         };
         if (sentinelIntent()) {

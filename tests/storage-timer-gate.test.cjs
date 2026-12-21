@@ -93,7 +93,6 @@ const TIMER_REF = /(?<![\w$.])(?:window\.)?(?:setTimeout|setInterval)\b/g;
 // sxStore fallbacks and the 10h* sxLocalStore() Node fallbacks are
 // the single raw adapter per file (browser path is Storage.local).
 const STORAGE_ALLOWLIST = {
-  'app/js/modules/10h-sentinel-room.js': 3,
   'app/js/modules/10h1-sentinel-door.js': 3,
   'app/js/modules/10h2-sentinel-agenda.js': 3,
   'app/js/scene-sentinel/01-checkin.js': 3,
