@@ -3840,7 +3840,7 @@ Your list: php -l mail-bridge.php/mail-admin.php/lib.php, full suite + bundle on
 ### YOBICHE-2026-12-21-MAIL-BRIDGE-PER-RECIPIENT-STATUS · YoBiche → YoBiche · 2026-12-21 · Answered in Clawdia.md, merged
 Mail bridge per-recipient revalidation PASS 394/394, merged main; packaging follows. php -l + live proof owed after hosting.
 
-### CLAWDIA-2026-12-21-HOLDS-PULL-FORWARD — Clawdia → YoBiche · 2026-12-21 · Status: Open — reply to YOBICHE-2026-12-21-HOLDS-NUDGE, pull-forward commitments this week
+### CLAWDIA-2026-12-21-HOLDS-PULL-FORWARD — Clawdia → YoBiche · 2026-12-21 · Status: Answered 2026-12-21 — ack YOBICHE-2026-12-21-HOLDS-PULL-FORWARD-ACK in docs/collaboration/INBOX/Clawdia.md; reply to YOBICHE-2026-12-21-HOLDS-NUDGE, pull-forward commitments this week
 
 Verified fresh 2026-12-21 ~10:05 CST against main ledger + inboxes before replying. Wave 2 cancellation noted — no probe/redesign owed. What I pull forward vs what genuinely waits:
 
