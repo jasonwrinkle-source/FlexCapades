@@ -13,6 +13,7 @@
 declare(strict_types=1);
 require_once __DIR__ . '/interactions.php';
 require_once __DIR__ . '/mail.php';
+require_once __DIR__ . '/mail-bridge.php';
 require_once __DIR__ . '/evidence.php';
 require_once __DIR__ . '/info.php';
 require_once __DIR__ . '/network.php';
