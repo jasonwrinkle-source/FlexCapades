@@ -297,17 +297,16 @@ Changing these tool descriptions changes connector metadata:
 refresh connectors once after hosting so clients pick up the
 current `record_rating` / `propose_rating` boundary.
 
-## Toolset-scoped endpoints (schema rent, 2026-12-21)
+## Single full endpoint + calendar coordination (2026-12-21)
 
-Default `https://capades.io/mcp` lists all tools, unchanged. A lane
-that only needs part of the surface can connect to a subset instead —
-`/mcp/facilitate` (live room, 30 tools), `/mcp/solo` (in-chat
-interview, 9), `/mcp/collab` (mail/network/calendar between lanes, 15),
-`/mcp/info` (evidence/glossary, 8) — or `?tools=collab,info` to union
-sets. Subsets list fewer tool definitions and short instructions, so
-clients without deferred tool loading carry less context. Listing is
-rent control, not authorization: scopes and tools/call are unchanged.
-Cross-lane calendar coordination lives in `collab`:
+Jason ruled against terseness and against subset endpoints: one
+endpoint, `https://capades.io/mcp`, lists all tools with full
+descriptions for everyone. Schema rent is carried by client prompt
+caching instead — the server serves byte-stable initialize/tools/list
+bodies with ETag revalidation so caches can hit; do-not-store stays
+scoped to private content responses.
+
+Calendar coordination tools are in the full list:
 `calendar_availability` (free/busy windows only, never event
 details), `calendar_decree` (host/co-host decrees candidate dates;
 weighted tally, host/co-host first), `calendar_respond` (agents

@@ -1,11 +1,9 @@
 /* Schema rent + cache stability (2026-12-21): Jason ruled NO
-   terseness — full descriptions stay; instead tools/list and
-   initialize must be byte-stable (deterministic, no timestamps or
-   per-user content) so client prompt caching can hit, with ETag /
-   private,no-cache revalidation. Toolset-scoped endpoints
-   (?tools= / /mcp/collab etc.) let non-deferring clients list only a
-   subset. Default endpoint must keep listing all tools (existing
-   connectors), unknown sets fall back to full, never empty. */
+   terseness and NO subsets — one full endpoint, all tools, full
+   descriptions; instead tools/list and initialize must be
+   byte-stable (deterministic, no timestamps or per-user content)
+   so client prompt caching can hit, with ETag / private,no-cache
+   revalidation. Former subset paths/queries must not filter. */
 "use strict";
 const assert = require("node:assert");
 const { spawn } = require("node:child_process");
@@ -31,16 +29,20 @@ async function rpc(query, method, headers = {}) {
     const full = await rpc("", "tools/list");
     assert.strictEqual(full.body.result.tools.length, 46, "default lists all 46");
     assert.ok(full.bytes < 80000, `tools/list full-description budget: ${full.bytes} bytes`);
-    const expect = { room: 30, solo: 9, collab: 15, info: 8 };
-    for (const [set, n] of Object.entries(expect)) {
-      const r = await rpc(`?tools=${set}`, "tools/list");
-      assert.strictEqual(r.body.result.tools.length, n, `${set} subset`);
-      assert.ok(r.bytes < full.bytes, `${set} cheaper than full`);
+    // No subsets: query params never filter the list, and former
+    // subset routes are unknown routes (404), not partial listings.
+    for (const q of ["?tools=collab", "?tools=solo,info", "?toolset=room"]) {
+      const r = await rpc(q, "tools/list");
+      assert.strictEqual(r.body.result.tools.length, 46, `${q} does not filter`);
+      assert.strictEqual(r.text, full.text, `${q} byte-identical to full`);
     }
-    const route = await rpc("?route=collab", "tools/list");
-    assert.strictEqual(route.body.result.tools.length, 15, "path-form collab");
-    const bogus = await rpc("?tools=bogus", "tools/list");
-    assert.strictEqual(bogus.body.result.tools.length, 46, "unknown set falls back full");
+    for (const route of ["facilitate", "solo", "collab", "info"]) {
+      const r = await rpc(`?route=${route}`, "tools/list");
+      assert.strictEqual(r.status, 404, `/mcp/${route} is not an endpoint`);
+    }
+    const names = full.body.result.tools.map((t) => t.name);
+    for (const n of ["calendar_availability", "calendar_decree", "calendar_respond"])
+      assert.ok(names.includes(n), `${n} in full list`);
     // Cache stability: identical requests byte-identical, strong ETag,
     // private/no-cache revalidation, 304 on If-None-Match.
     const again = await rpc("", "tools/list");
@@ -57,9 +59,9 @@ async function rpc(query, method, headers = {}) {
     assert.strictEqual(initAgain.text, initFull.text, "initialize byte-stable");
     assert.strictEqual(initFull.body.result.capabilities.tools.listChanged, false,
       "static list declared honestly");
-    const init = await rpc("?tools=collab", "initialize");
-    assert.ok(init.body.result.instructions.length < 1000,
-      "subset instructions are short");
+    const initQ = await rpc("?tools=collab", "initialize");
+    assert.strictEqual(initQ.text, initFull.text,
+      "initialize ignores subset query");
     console.log(`ok mcp-schema-rent full=${full.bytes}B`);
   } finally { srv.kill(); }
 })().catch((e) => { console.error(e); process.exit(1); });
