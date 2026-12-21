@@ -297,8 +297,11 @@ function localTts(text) {
    the limits, robot fallback). Value default inworld-tts-1.5-mini
    (~$15/1M chars on Build/Ship) to stretch the shared $2.50/mo
    inference credit pool that STT + LLM + TTS all draw from.
-   Two distinct voices: facilitator (conversation replies,
-   verbatim director lines) vs Steward housekeeping (announce,
+   Two distinct female voices (Jason 2026-12-21: warm/sultry
+   timbre, vanilla-appropriate delivery, content unchanged):
+   facilitator Selene, soft/flirtatious (conversation replies,
+   verbatim director lines) vs Steward Victoria, silky British
+   housekeeping (announce,
    degrade, opt-out). Quota/429/any inference failure degrades to
    local espeak robot voice — never to text-only, never bills
    past the hard-capped credits. Gateway system-default fallback
@@ -312,8 +315,8 @@ function ttsConfig(env = process.env) {
       : (env.CAPADES_TTS_URL ? "byok-url" : "local"),
     model: env.CAPADES_TTS_MODEL || INFERENCE_TTS_DEFAULT_MODEL,
     voices: {
-      facilitator: env.CAPADES_TTS_VOICE_FACILITATOR || "Sarah",
-      steward: env.CAPADES_TTS_VOICE_STEWARD || "Dennis" },
+      facilitator: env.CAPADES_TTS_VOICE_FACILITATOR || "Selene",
+      steward: env.CAPADES_TTS_VOICE_STEWARD || "Victoria" },
     sampleRate: 16000, pilot: inference };
 }
 function pcm16ToWav(pcm, sampleRate = 16000) {

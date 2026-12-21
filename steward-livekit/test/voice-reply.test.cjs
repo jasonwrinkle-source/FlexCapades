@@ -59,11 +59,11 @@ test("inference TTS: two voices, wav out", async () => {
     } }),
     localTts: async () => Buffer.from("robot"),
   });
-  assert.equal(ttsConfig({}).voices.facilitator, "Sarah");
-  assert.equal(ttsConfig({}).voices.steward, "Dennis");
+  assert.equal(ttsConfig({}).voices.facilitator, "Selene");
+  assert.equal(ttsConfig({}).voices.steward, "Victoria");
   const a = await tts("reply", { voice: "facilitator" });
   const b = await tts("announce", { voice: "steward" });
-  assert.deepEqual(seen, ["Sarah:reply", "Dennis:announce"]);
+  assert.deepEqual(seen, ["Selene:reply", "Victoria:announce"]);
   assert.equal(a.toString("ascii", 0, 4), "RIFF");
   assert.equal(b.toString("ascii", 0, 4), "RIFF");
   assert.equal(tts.stats.inference, 2);

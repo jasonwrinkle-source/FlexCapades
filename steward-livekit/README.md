@@ -179,8 +179,8 @@ inference claims; off platform set `LIVEKIT_INFERENCE_API_KEY`/
 `openai/gpt-4.1-mini`; raw-HTTP inference with an empty key was
 the silence bug). TTS via `inference.TTS`, value default
 `inworld/inworld-tts-1.5-mini` (~$15/1M chars Build/Ship), two
-voices — facilitator `Sarah` (replies, verbatim) vs Steward
-housekeeping `Dennis` (announce, holds, degrade), overridable
+voices — facilitator `Selene` (replies, verbatim) vs Steward
+housekeeping `Victoria` (announce, holds, degrade), overridable
 via `CAPADES_TTS_VOICE_FACILITATOR`/`_STEWARD`,
 `CAPADES_TTS_MODEL`, `CAPADES_TTS_PROVIDER=livekit-inference`.
 STT + LLM + TTS share one $2.50/mo inference credit pool on the
