@@ -27,4 +27,14 @@ for (const f of [ev, info]) {
   for (const line of f.split('\n'))
     assert(line.length <= 500, 'line >500 chars');
 }
+// Thin dispatcher: module routing lives in cap_module_call, and
+// call_tool keeps headroom for the network line at restack.
+assert(mcp.includes('function cap_module_call('), 'module helper');
+const fnLines = (src, name) => {
+  const start = src.indexOf(`function ${name}(`);
+  const next = src.indexOf('\nfunction ', start + 1);
+  return src.slice(start, next === -1 ? src.length : next).split('\n').length;
+};
+assert(fnLines(mcp, 'call_tool') <= 28,
+  'call_tool thin + network headroom: ' + fnLines(mcp, 'call_tool'));
 console.log('mcp-infoflow-integration PASS');

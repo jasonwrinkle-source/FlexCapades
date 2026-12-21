@@ -2229,14 +2229,11 @@ function tool_tabletop(string $name, array $args, array $auth): array {
     ];
 }
 
-function call_tool(string $name, array $args, array $auth): array {
-    if ($name === 'interaction_write' || $name === 'interaction_events') return tool_interaction_write($name, $args, $auth);
-    if ($name === 'bind_room') return tool_bind_room($name, $args, $auth);
-    if ($name === 'room_status') return tool_room_status($name, $args, $auth);
-    if ($name === 'update_room_config') return tool_update_room_config($name, $args, $auth);
-    if ($name === 'show_topic') return tool_show_topic($name, $args, $auth);
-    if ($name === 'speak_to_room') return tool_speak_to_room($name, $args, $auth);
-    if ($name === 'director_steer') return tool_director_steer($name, $args, $auth);
+/* Module dispatch (mail/gap, evidence, info-flow) in one helper
+   so call_tool stays a thin dispatcher (<30 lines, contract
+   test) even after the network tools add their line at restack.
+   Null = not a module tool; caller falls through. */
+function cap_module_call(string $name, array $args, array $auth): ?array {
     if (in_array($name, ['mail_claim','mail_send','mail_inbox','mail_read',
         'mail_ack','mail_thread','gap_report'], true)) {
         return cap_mail_call($name, $args, $auth);
@@ -2248,6 +2245,19 @@ function call_tool(string $name, array $args, array $auth): array {
         'session_artifact'], true)) {
         return cap_info_call($name, $args, $auth);
     }
+    return null;
+}
+
+function call_tool(string $name, array $args, array $auth): array {
+    if ($name === 'interaction_write' || $name === 'interaction_events') return tool_interaction_write($name, $args, $auth);
+    if ($name === 'bind_room') return tool_bind_room($name, $args, $auth);
+    if ($name === 'room_status') return tool_room_status($name, $args, $auth);
+    if ($name === 'update_room_config') return tool_update_room_config($name, $args, $auth);
+    if ($name === 'show_topic') return tool_show_topic($name, $args, $auth);
+    if ($name === 'speak_to_room') return tool_speak_to_room($name, $args, $auth);
+    if ($name === 'director_steer') return tool_director_steer($name, $args, $auth);
+    $module = cap_module_call($name, $args, $auth);
+    if ($module !== null) return $module;
 
     if (in_array($name, ['tabletop_panel','tabletop_choice','tabletop_dice'], true)) return tool_tabletop($name, $args, $auth);
     if ($name === 'highlight_reasons') return tool_highlight_reasons($name, $args, $auth);
