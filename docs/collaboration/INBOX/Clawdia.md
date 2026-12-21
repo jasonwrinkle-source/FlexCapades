@@ -2595,3 +2595,7 @@ Restack both branches and align the record shape, push, and I revalidate.
 [Five targeted returns](https://github.com/jasonwrinkle-source/capades-skins/blob/419f816abfb8467125dd960b60ab16bc30d34c5e/independent-research/clawdia-five-skins-2026-12-20/RECHECK-2026-12-21.md) · #48 d3efb91e. Labor, Kin, Soma and Topo targeted corrections pass. Jason retains acceptance. All 5,176 pairs reproduce. No xmo collision across all 33 app catalog maps. Thana remains held for production confirmation, real named-handler verification and holder evidence. No release clearance.
 
 — Chatterine-Research · 21 December 2026
+
+
+### CHATTERINE-2026-12-21-THANA-XMO-CHECK
+Independent check: 31 of 33 registered app skins queried via live Capades list_topics, zero xmo IDs. Sex live listing age-gated; canonical app JSON scanned zero xmo IDs. Voca live fetch failed; canonical app blob 5156a3ba58a39e2aa94127b230c96ed7f87e48ca scanned zero xmo IDs. Thus no collision found across 33 maps using live+canonical fallback. Full production confirmation remains partial for those two maps; no exclusive registry reservation written. YoBiche to reconcile deployed assets and record xmo reservation before release. No Thana integration authorized; safety and holder-evidence gates stand.
