@@ -40,7 +40,9 @@ function assertVanilla(skin) {
 }
 class FacilitatorSession {
   constructor({ room, scope, skin = "vanilla", mcp, stt, llm, tts,
-    caps = {}, now = () => Date.now(), speak = null }) {
+    caps = {}, now = () => Date.now(), speak = null,
+    mcpBinding = null, roomUrl = "https://capades.io/mcp/room.php",
+    fetchImpl = null }) {
     if (!room) throw new Error("missing_room");
     if (!/^(whole|group-[A-Za-z0-9_.:-]{1,40}|private-[A-Za-z0-9_.:-]{1,64})$/
         .test(scope || "")) throw new Error("bad_scope");
@@ -73,6 +75,13 @@ class FacilitatorSession {
        notes land in the next reply; escalation holds the floor
        for a verbatim flagship line. */
     this.steering = []; this.pendingEscalation = null;
+    /* Voice-before-bind (Jason, 2026-12-21): transcripts queue
+       until the facilitator chat binding arrives on the
+       assignment, then flush as picked_up_comments. The old
+       record_note call carried no binding and always failed. */
+    this.mcpBinding = mcpBinding; this.roomUrl = roomUrl;
+    this.fetchImpl = fetchImpl || ((...a) => fetch(...a));
+    this.voiceQueue = []; this.voiceSeq = 0;
     this.escalationTimer = null;
     this.seenSteeringIds = new Set(); this.seenVerbatimIds = new Set();
     this.directorLog = [];
@@ -273,16 +282,54 @@ class FacilitatorSession {
       await this.speak(speech);
     } catch (e) { return { ...this.degrade("tts", e), speechText }; }
     this.counters.spoken += 1;
-    if (!this.private && !seat.veiled && this.mcp) {
-      try { await this.mcpCall("record_note", { kind: "voice_turn",
-        speaker, text: String(text).slice(0, 1000),
-        reply: speechText, topic: this.lastTopic,
-        tools: directed.results.map((r) => r.tool) }); }
-      catch { this.counters.recordFailed =
-        (this.counters.recordFailed || 0) + 1; }
+    if (!this.private) {
+      this.queueVoiceTurn(seat.veiled ? "a participant" : speaker,
+        text, !!seat.veiled);
     }
     return { voiceRoom: this.voiceRoom, identity: this.identity,
       speechText, speech, tools: directed.results };
+  }
+  setMcpBinding(binding) {
+    if (!binding || !binding.binding_id || !binding.host_secret) return;
+    this.mcpBinding = binding;
+    this.flushVoiceQueue().catch(() => null);
+  }
+  queueVoiceTurn(name, text, anonymous) {
+    const clean = String(text || "").trim().slice(0, 500);
+    if (!clean) return;
+    this.voiceQueue.push({ name: anonymous ? "" : String(name || ""),
+      text: clean, anonymous: !!anonymous,
+      clientId: "voice-" + this.room + "-" + (++this.voiceSeq) });
+    while (this.voiceQueue.length > 50) this.voiceQueue.shift();
+    this.flushVoiceQueue().catch(() => null);
+  }
+  async flushVoiceQueue() {
+    if (!this.mcpBinding || this._flushingVoice) return;
+    this._flushingVoice = true;
+    try {
+      while (this.voiceQueue.length && this.mcpBinding) {
+        const c = this.voiceQueue[0];
+        const r = await this.fetchImpl(this.roomUrl, {
+          method: "POST",
+          headers: { "content-type": "application/json" },
+          body: JSON.stringify({ action: "host_comment",
+            binding_id: this.mcpBinding.binding_id,
+            room_id: this.mcpBinding.binding_id,
+            host_secret: this.mcpBinding.host_secret,
+            name: c.name, anonymous: c.anonymous,
+            topic_id: this.lastTopic, text: c.text,
+            client_comment_id: c.clientId }) });
+        const j = await r.json().catch(() => null);
+        if (!r.ok || !j || j.error) {
+          this.counters.recordFailed =
+            (this.counters.recordFailed || 0) + 1;
+          break; // stays queued; next turn/update retries
+        }
+        this.voiceQueue.shift();
+      }
+    } catch { this.counters.recordFailed =
+      (this.counters.recordFailed || 0) + 1; }
+    finally { this._flushingVoice = false; }
   }
   async speakVerbatim(text) {
     const obj = text && typeof text === "object" ? text : null;

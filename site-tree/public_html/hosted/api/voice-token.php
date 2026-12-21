@@ -130,6 +130,31 @@ while ($col = $colRes->fetchArray(SQLITE3_ASSOC)) $asgCols[] = $col['name'];
 if (!in_array('director_json', $asgCols, true)) {
     $db->exec("ALTER TABLE voice_assignments ADD COLUMN director_json TEXT NOT NULL DEFAULT '{}'");
 }
+/* Facilitator chat binding (Jason, 2026-12-21): voice may start
+   before the chat LLM binds; the binding rides the assignment
+   (encrypted at rest, worker-only on claim/update) so queued
+   voice transcripts flush to the facilitator whenever it binds. */
+if (!in_array('mcp_bind_enc', $asgCols, true)) {
+    $db->exec("ALTER TABLE voice_assignments ADD COLUMN mcp_bind_enc TEXT");
+}
+function mcpBindEnc($dataDir, $input) {
+    $b = $input['mcp_binding'] ?? null;
+    if (!is_array($b)) return null;
+    $id = (string)($b['binding_id'] ?? '');
+    $secret = (string)($b['host_secret'] ?? '');
+    if (!preg_match('/^[A-Za-z0-9_.:-]{1,128}$/', $id) ||
+        strlen($secret) < 8 || strlen($secret) > 256) return null;
+    $enc = encryptVoiceSecret($dataDir,
+        json_encode(['binding_id' => $id, 'host_secret' => $secret]));
+    return $enc === null ? null : json_encode($enc);
+}
+function mcpBindDec($dataDir, $row) {
+    if (empty($row['mcp_bind_enc'])) return null;
+    $plain = decryptVoiceSecret($dataDir,
+        json_decode($row['mcp_bind_enc'], true));
+    $b = $plain === null ? null : json_decode($plain, true);
+    return is_array($b) && !empty($b['binding_id']) ? $b : null;
+}
 $now = time();
 $db->exec('DELETE FROM voice_capabilities WHERE expires_at < ' . $now);
 $db->exec('DELETE FROM voice_sessions WHERE expires_at < ' . $now);
@@ -736,8 +761,10 @@ if ($action === 'assign_facilitator') {
         $merged = array_merge(
             json_decode($existing['seats_json'], true) ?: [], $seats);
         $stmt = $db->prepare('UPDATE voice_assignments
-            SET seats_json = :seats, updated_at = :now
+            SET seats_json = :seats, updated_at = :now,
+            mcp_bind_enc = COALESCE(:bind, mcp_bind_enc)
             WHERE assignment_id = :id');
+        $stmt->bindValue(':bind', mcpBindEnc($dataDir, $input), SQLITE3_TEXT);
         $stmt->bindValue(':seats', json_encode($merged), SQLITE3_TEXT);
         $stmt->bindValue(':now', $now, SQLITE3_INTEGER);
         $stmt->bindValue(':id', $existing['assignment_id'], SQLITE3_TEXT);
@@ -779,9 +806,11 @@ if ($action === 'assign_facilitator') {
     $aid = vB64u(random_bytes(18));
     $stmt = $db->prepare('INSERT INTO voice_assignments
         (assignment_id, session_id, room, scope, skin, agent_cap_enc,
-         seats_json, status, created_at, updated_at, expires_at)
+         seats_json, status, created_at, updated_at, expires_at,
+         mcp_bind_enc)
         VALUES (:id, :sid, :room, :scope, :skin, :cap, :seats,
-         \'pending\', :now, :now, :exp)');
+         \'pending\', :now, :now, :exp, :bind)');
+    $stmt->bindValue(':bind', mcpBindEnc($dataDir, $input), SQLITE3_TEXT);
     $stmt->bindValue(':id', $aid, SQLITE3_TEXT);
     $stmt->bindValue(':sid', $session['session_id'], SQLITE3_TEXT);
     $stmt->bindValue(':room', $session['room'], SQLITE3_TEXT);
@@ -821,8 +850,11 @@ if ($action === 'assignment_update') {
             updated_at = :now WHERE session_id = :sid AND scope = :scope");
     } else {
         $stmt = $db->prepare('UPDATE voice_assignments SET seats_json = :seats,
-            updated_at = :now WHERE session_id = :sid AND scope = :scope
+            updated_at = :now,
+            mcp_bind_enc = COALESCE(:bind, mcp_bind_enc)
+            WHERE session_id = :sid AND scope = :scope
             AND status != \'cancelled\'');
+        $stmt->bindValue(':bind', mcpBindEnc($dataDir, $input), SQLITE3_TEXT);
         $stmt->bindValue(':seats', json_encode(cleanSeatConsent($input['seats'] ?? [])), SQLITE3_TEXT);
     }
     $stmt->bindValue(':now', $now, SQLITE3_INTEGER);
@@ -863,6 +895,7 @@ if ($action === 'assignment_poll') {
                    'maxTokens' => 4000, 'maxTranscriptTurns' => 12,
                    'maxParticipantMinutes' => 10] : null,
             'skin' => $row['skin'], 'capability' => $cap,
+            'mcp_binding' => mcpBindDec($dataDir, $row),
             'seats' => json_decode($row['seats_json'], true) ?: [],
             'expires_at' => intval($row['expires_at'])];
     }
@@ -880,6 +913,7 @@ if ($action === 'assignment_poll') {
         $updates[] = ['assignment_id' => $row['assignment_id'],
             'room' => $row['room'], 'scope' => $row['scope'],
             'cancelled' => $row['status'] === 'cancelled',
+            'mcp_binding' => mcpBindDec($dataDir, $row),
             'seats' => json_decode($row['seats_json'], true) ?: [],
             'steering' => (json_decode($row['director_json'] ?? '{}', true)['steering'] ?? []),
             'verbatim' => (json_decode($row['director_json'] ?? '{}', true)['verbatim'] ?? null)];

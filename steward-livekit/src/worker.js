@@ -207,6 +207,9 @@ class WorkerManager {
       scope: a.scope, skin: a.skin,
       mcp: new McpClient({ url: this.env.CAPADES_MCP_URL ||
         "https://capades.io/mcp", token: this.env.CAPADES_MCP_TOKEN }),
+      mcpBinding: a.mcp_binding || null,
+      roomUrl: this.env.CAPADES_ROOM_URL ||
+        "https://capades.io/mcp/room.php",
       stt: makeStt(this.env), llm: makeLlm(this.env),
       tts: makeTts(this.env), caps, now: this.now });
     let adapter = null;
@@ -288,6 +291,7 @@ class WorkerManager {
     }
     /* Director-and-actor: steering notes queue for the next
        reply; a verbatim line is spoken as written. */
+    if (u.mcp_binding) s.session.setMcpBinding(u.mcp_binding);
     for (const note of Array.isArray(u.steering) ? u.steering : [])
       s.session.addSteering(note);
     if (u.verbatim && (typeof u.verbatim === "string" ||
@@ -338,12 +342,14 @@ async function pollAssignments(manager, { url, workerKey, workerId,
     if (!a || !a.room || !a.scope || !a.skin || !a.capability) continue;
     const res = await manager.start({ room: a.room, scope: a.scope,
       skin: a.skin, capability: a.capability,
+      mcp_binding: a.mcp_binding || null,
       tokenUrl: tokenUrl || url, seats: a.seats || {} })
       .catch((e) => ({ ok: false, reason: String(e.message) }));
     if (res.ok && res.existing) {
       // Duplicate enqueue/poll for a running scope: exactly one
       // session; fold the seat records in as a live update.
       await manager.applyUpdate({ room: a.room, scope: a.scope,
+        mcp_binding: a.mcp_binding || null,
         seats: a.seats || {} }).catch(() => null);
       updated++;
     } else if (res.ok) started++;

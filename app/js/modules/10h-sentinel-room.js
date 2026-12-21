@@ -2278,6 +2278,21 @@
             return { ok: true, config: currentRoomConfig() };
         });
     }
+    function agendaSigOf(s) {
+        var a = s && s.agenda;
+        return a ? JSON.stringify([a.topicIds || [],
+            (a.steps || []).map(function (st) {
+                return [st.start, st.end, st.topicIds || []];
+            })]) : "";
+    }
+    function forwardAgendaToMcp() {
+        var s = ui.session, m = ui.mcp;
+        if (!s || !m || !m.bindingId || m.stopped) return Promise.resolve(null);
+        var sig = agendaSigOf(s);
+        if (sig === (m.agendaSig || "")) return Promise.resolve(null);
+        m.agendaSig = sig; persistMcpBinding();
+        return forwardConfigToMcp();
+    }
     function forwardConfigToMcp() {
         var s = ui.session;
         var m = ui.mcp;
@@ -6036,6 +6051,76 @@
     function clearActiveRoom() {
         try { sxLocalStore().remove(ACTIVE_ROOM_KEY); } catch (e) { /* gone anyway */ }
     }
+    /* Facilitator chat binding continuity (Jason, 2026-12-21):
+       refresh restored room+LiveKit but ui.mcp lived only in
+       memory, so the bound chat LLM was orphaned. Persist the
+       binding on this device only, keyed to the room code;
+       restore reattaches polling/flushes. Disconnect, expiry,
+       leave and close clear it. Secrets never leave the device
+       except to the room/voice services that already hold them. */
+    var MCP_BIND_KEY = "sxMcpBinding.v1";
+    function persistMcpBinding() {
+        var s = ui.session, m = ui.mcp;
+        try {
+            if (!s || !m || !m.bindingId || !m.hostSecret ||
+                !m.bindingCode || m.stopped) return false;
+            sxLocalStore().set(MCP_BIND_KEY, JSON.stringify({
+                v: 1, roomCode: s.code, bindingId: m.bindingId,
+                hostSecret: m.hostSecret, bindingCode: m.bindingCode,
+                expiresAt: m.expiresAt || null,
+                mcpRoomCode: m.mcpRoomCode || s.code,
+                serverContract: !!m.serverContract,
+                afterSeq: m.afterSeq || 0, bound: !!m.bound,
+                skin: m.skin || null, breakout: m.breakout || null,
+                hostProfileUuid: m.hostProfileUuid || null,
+                agendaSig: m.agendaSig || null, ts: Date.now()
+            }));
+            return true;
+        } catch (e) { return false; }
+    }
+    function readMcpBinding(roomCode) {
+        try {
+            var raw = sxLocalStore().get(MCP_BIND_KEY);
+            var rec = raw ? JSON.parse(raw) : null;
+            if (!rec || !rec.bindingId || !rec.hostSecret ||
+                !rec.bindingCode || rec.roomCode !== roomCode) return null;
+            if (Date.now() - (rec.ts || 0) > 7 * 24 * 3600 * 1000) {
+                clearMcpBinding(); return null;
+            }
+            return rec;
+        } catch (e) { return null; }
+    }
+    function clearMcpBinding() {
+        try { sxLocalStore().remove(MCP_BIND_KEY); } catch (e) { /* gone */ }
+    }
+    function restoreMcpBinding() {
+        var s = ui.session;
+        if (!s || (s.role !== "host" && !isBreakoutFacilitator(s))) return false;
+        if (ui.mcp && ui.mcp.bindingId && !ui.mcp.stopped) return true;
+        var rec = readMcpBinding(s.code);
+        if (!rec) return false;
+        ui.mcp = {
+            bindingId: rec.bindingId, hostSecret: rec.hostSecret,
+            bindingCode: rec.bindingCode, expiresAt: rec.expiresAt,
+            mcpRoomCode: rec.mcpRoomCode || s.code,
+            serverContract: !!rec.serverContract,
+            afterSeq: rec.afterSeq || 0, timer: null, polling: false,
+            inFlight: false, bound: !!rec.bound, stopped: false,
+            stopReason: "", error: "", lastEventAt: null,
+            skin: rec.skin || roomSkin(s), breakout: rec.breakout || null,
+            hostProfileUuid: rec.hostProfileUuid || null,
+            agendaSig: rec.agendaSig || null
+        };
+        if (mcpExpired(ui.mcp)) {
+            ui.mcp = null; clearMcpBinding(); return false;
+        }
+        flushCommentsToMcp(); flushGhostStatesToMcp();
+        forwardConfigToMcp(); forwardFloorToMcp(true);
+        forwardRatingStateToMcp(true); relayVoiceConsent(s);
+        startMcpPolling(); updateMcpPanel();
+        status("Facilitator chat reconnected after refresh — same binding, no re-paste needed.");
+        return true;
+    }
     function memberLabel(s, m) {
         if (!m) return "Guest";
         if (m.veil) return "a participant";
@@ -8411,6 +8496,7 @@
         }
         if (s.agenda && JSON.stringify(s.agenda) === JSON.stringify(agenda)) {
             ui.pendingAgenda = agenda;
+            forwardAgendaToMcp();
             return Promise.resolve(agenda);
         }
         s.agenda = agenda;
@@ -8436,6 +8522,10 @@
         }).then(function () {
             return s.broadcastRoster();
         }).then(function () {
+            /* Agenda bound/topped-up after the chat binding was
+               created must reach the facilitator (Jason,
+               2026-12-21: agenda 0 facilitator-side). */
+            forwardAgendaToMcp();
             renderLive(true);
             if (!opts.quiet) status("Setter/Scribe plan loaded as the agenda: " +
                 agenda.topicIds.length + " topics.");
@@ -9362,7 +9452,7 @@
        people can return and pick up the prompt to continue with
        their own LLM. Leave remains; closeRoom is dormant. */
     function closeRoom() {
-        clearActiveRoom();
+        clearActiveRoom(); clearMcpBinding();
         ixReset(false);
         var s = ui.session;
         if (!s) return;
@@ -9399,7 +9489,7 @@
                 window.SX.sxStats.flush();
             }
         } catch (e) { window.SX.sxErrLog("stats-room-close", e); }
-        clearActiveRoom();
+        clearActiveRoom(); clearMcpBinding();
         ixReset(true);
         if (ui.session && ui.session.role === "host") closeMcpBindingServer();
         var s = ui.session;
@@ -12297,6 +12387,8 @@
                 breakout: payload.breakout || null,
                 hostProfileUuid: payload.host_profile_uuid || null
             };
+            persistMcpBinding();
+            relayVoiceConsent(s);
             renderLive(true);
             if (!opts.quiet) status(payload.breakout
                 ? "Subgroup chat AI connection ready. Paste the copied prompt into your chat — it moves only your subgroup's phones."
@@ -12701,6 +12793,7 @@
             stopMcpBinding("the connection expired. Copy the prompt again to reconnect the chat AI.");
             return Promise.resolve(null);
         }
+        forwardAgendaToMcp();
         m.inFlight = true;
         // Rating state rides the poll cycle without blocking it:
         // event application timing must not depend on the forward.
@@ -12757,7 +12850,9 @@
                     return applyMcpEvent(ev);
                 });
             });
-            return chain.then(function () { updateMcpPanel(); return res; });
+            return chain.then(function () {
+                persistMcpBinding(); updateMcpPanel(); return res;
+            });
         }).catch(function () {
             m.inFlight = false;
             if (ui.session === s && ui.mcp === m && !m.stopped) {
@@ -12801,6 +12896,7 @@
         }).catch(function () { return null; });
     }
     function stopMcpBinding(reason) {
+        clearMcpBinding();
         ixReset(true);
         var m = ui.mcp;
         stopMcpPolling();
@@ -13291,14 +13387,19 @@
         var plan = voicePlanFor(s);
         await Promise.all(plan.map(async function (batch) {
             var seats = voiceConsentSeats(s, batch);
+            var bind = ui.mcp && ui.mcp.bindingId && !ui.mcp.stopped
+                ? { binding_id: ui.mcp.bindingId,
+                    host_secret: ui.mcp.hostSecret } : null;
             var res = await voicePost(s, { action: "assignment_update",
                 session_id: host.sessionId, host_secret: host.secret,
                 scope: batch.scope, skin: syncSkinOf(s),
+                mcp_binding: bind,
                 seats: seats }).catch(() => null);
             if (!res || !res.ok || !res.updated) {
                 await voicePost(s, { action: "assign_facilitator",
                     session_id: host.sessionId, host_secret: host.secret,
                     scope: batch.scope, skin: syncSkinOf(s),
+                    mcp_binding: bind,
                     seats: seats }).catch(() => null);
             }
         }));
@@ -13376,6 +13477,10 @@
                 return voicePost(s, { action: "assign_facilitator",
                     session_id: host.sessionId, host_secret: host.secret,
                     scope: batch.scope, skin: syncSkinOf(s),
+                    mcp_binding: ui.mcp && ui.mcp.bindingId &&
+                        !ui.mcp.stopped
+                        ? { binding_id: ui.mcp.bindingId,
+                            host_secret: ui.mcp.hostSecret } : null,
                     seats: voiceConsentSeats(s, batch) })
                     .catch(function () { return null; });
             }));
@@ -16507,6 +16612,7 @@
                     .catch(function () { return null; });
             }).then(function () {
                 ui._restoringRoom = false;
+                restoreMcpBinding();
                 renderLive();
                 status("Room " + s.code +
                     " restored after refresh — you are hosting again.");
@@ -16602,6 +16708,9 @@
         removeRoomPerson: removeRoomPerson, useRoomWindow: useRoomWindow,
         persistActiveRoom: persistActiveRoom, readActiveRoom: readActiveRoom,
         clearActiveRoom: clearActiveRoom, ACTIVE_ROOM_KEY: ACTIVE_ROOM_KEY,
+        persistMcpBinding: persistMcpBinding, readMcpBinding: readMcpBinding,
+        clearMcpBinding: clearMcpBinding, restoreMcpBinding: restoreMcpBinding,
+        MCP_BIND_KEY: MCP_BIND_KEY, forwardAgendaToMcp: forwardAgendaToMcp,
         parseRoomQrPayload: parseRoomQrPayload, acceptRoomQrPayload: acceptRoomQrPayload,
         startRoomQrScan: startRoomQrScan, stopRoomQrScan: stopRoomQrScan,
         openJoinScanner: openJoinScanner, joinProfileOptions: joinProfileOptions,
