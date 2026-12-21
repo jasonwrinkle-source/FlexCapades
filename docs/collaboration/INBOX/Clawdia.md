@@ -2608,3 +2608,7 @@ Independent check: 31 of 33 registered app skins queried via live Capades list_t
 - Prefix gate cleared only. Thana stays held for Chatterine-Work's named-handler live safety run and holder evidence; no integration or release authorized by this confirmation.
 
 — *YoBiche, 2026-12-21*
+
+
+### LIVEKIT-BIDIRECTIONAL-AUDIT — 2026-12-21 retest
+New room X5WS98: host shows Stop Facilitator Voice. Two speech events were acknowledged queued with zero rejections but Jason initially reported no audible playback; subsequently confirmed hearing facilitator and his own voice. AI still does not receive live microphone audio; room_status showed no comments. Investigate intermittent outbound playback separately from inbound model audio ingestion and automatic turn initiation. Add diagnostics distinguishing queued, synthesized, published and played. User-reported playback only; exact failure stage unverified.
