@@ -626,3 +626,43 @@ body.sx-room-guest-focus #sxSentinelRoom.sx-room-can-control .sx-room-head{displ
 .checkin-drawer-handle{top:auto;left:196px}
 #safetyDialog .safety-sections{padding-bottom:64px}
 }
+
+/* Session layout, no reserved void + two columns (Jason,
+   2026-12-21, repeated): the old >=901px grid reserved a
+   290-360px left column for cards that now live in off-canvas
+   drawers, so with drawers closed the room/widget sat squeezed
+   in the right pane beside a void, and every disclosure read
+   single-column. Now: safety-sections is ONE column, the room
+   card takes the full width (widget gets the space the drawers
+   freed), steward card flows below it full width. Opening a
+   left drawer still shrinks main via the margin-left rules
+   above; closing it expands main back to full width.
+   Inside the room, the live surface is a two-column grid where
+   width allows: disclosure sections sit side by side, while
+   the controls drawer (itself two-column inside), Connect
+   chat AI, topic widget, floor and pulse span both columns. */
+@media(min-width:901px){
+#safetyDialog .safety-sections{grid-template-columns:minmax(0,1fr)}
+#safetyDialog #sxSentinelRoom{grid-column:1/-1}
+#safetyDialog #stewardRoom{grid-column:1/-1}
+#sxSentinelRoom [data-room-live]{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px 14px;align-items:start;grid-auto-flow:dense}
+#sxSentinelRoom [data-room-live]>*{min-width:0;margin-top:0;margin-bottom:0}
+#sxSentinelRoom [data-room-live]>[data-room-controls-drawer],
+#sxSentinelRoom [data-room-live]>[data-room-mcp-main],
+#sxSentinelRoom [data-room-live]>[data-room-widget-disclosure],
+#sxSentinelRoom [data-room-live]>[data-room-floor-panel],
+#sxSentinelRoom [data-room-live]>.sx-pulse-head,
+#sxSentinelRoom [data-room-live]>[data-room-identity],
+#sxSentinelRoom [data-room-live]>[data-room-talk-about]{grid-column:1/-1}
+}
+/* THE two-column root cause (Jason, 2026-12-21): Chrome wraps
+   a <details> element's children in a ::details-content box,
+   so display:grid on the details itself produced exactly two
+   grid items — summary (full span) and that content box
+   (half width, everything stacked single-column inside it).
+   The CSS text pinned as "two-column" for days while Jason
+   saw one column. display:contents on ::details-content
+   makes the real children the grid items. */
+#sxSentinelRoom [data-room-controls-drawer][open]::details-content,
+#sxSentinelRoom [data-room-pulse-disclosure][open]::details-content,
+#sxSentinelRoom [data-room-details][open]::details-content{display:contents}
