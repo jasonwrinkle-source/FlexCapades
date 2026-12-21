@@ -37,7 +37,7 @@ test("skin picker: action maps across top, then clusters in three columns", () =
   const menu = { innerHTML: "" };
   ctx.SX.SX_RENDER_SKIN_MENU(menu, "flexcapades");
   const ids = [...menu.innerHTML.matchAll(/data-skin="([^"]+)"/g)].map(m => m[1]);
-  assert.equal(ids.length, 33); // Ludo/Chrono/Philia/Teleo/Nomo picker-visible (Jason 2026-12-20)
+  assert.equal(ids.length, 37); // +Labor/Kin/Soma/Topo picker-visible (Jason accepted 2026-12-21)
   assert.deepEqual(ids.slice(0, 3), ["dancecapades", "questcapades", "sexcapades"]);
   // Five clusters (Jason, 2026-12-20): action on top, then science,
   // belief, society, everyday — each skin under its own header.
