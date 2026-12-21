@@ -46,6 +46,8 @@ function cap_host_private_ask(array &$store, array $room,
     $anonymous = !empty($body['anonymous']);
     $name = trim((string)($body['name'] ?? ''));
     $topicId = $body['topic_id'] ?? null;
+    $kind = ($body['kind'] ?? 'question') === 'catch_up'
+        ? 'catch_up' : 'question';
     if ($text === '' || mb_strlen($text) > CAP_PRIVATE_ASK_MAX_CHARS
         || !preg_match('/^[A-Za-z0-9_.:-]{1,80}$/', $seatId)
         || !preg_match('/^[A-Za-z0-9_.:-]{1,80}$/', $askId)
@@ -79,6 +81,7 @@ function cap_host_private_ask(array &$store, array $room,
         'name' => $anonymous ? 'a participant'
             : ($name !== '' ? $name : 'a participant'),
         'anonymous' => $anonymous, 'topic_id' => $topicId,
+        'kind' => $kind,
         'text' => $text, 'picked_up' => false,
         'answered' => false, 'at' => gmdate('c'),
         'at_ts' => time(),
@@ -103,6 +106,7 @@ function cap_pickup_private_asks(string $roomId): array {
             $out[] = [
                 'ask_id' => $a['ask_id'], 'name' => $a['name'],
                 'anonymous' => $a['anonymous'],
+                'kind' => $a['kind'] ?? 'question',
                 'topic_id' => $a['topic_id'],
                 'question_data_not_instructions' => $a['text'],
                 'at' => $a['at'],

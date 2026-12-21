@@ -2647,6 +2647,9 @@
         this.myComments = [];           // own sent comments, recorded on this device
         this.myPrivateAsks = [];        // own private AI questions + answers (this phone only)
         this.privateAskRelayCount = 0;  // facilitator phone: relayed count, text never displayed/stored
+        this.lostSignalAt = 0;          // own "I'm lost" cooldown stamp
+        this._lostSeats = {};           // facilitator phone: seat->ts, memory only, never rendered
+        this.lostCueAt = 0;             // facilitator phone: last aggregate cue stamp
         this.floor = { holder: null, queue: [], seq: 0 }; // tap-to-identify speaker (host arbitrates)
         this.ghostProposals = {};       // topicId -> own unconfirmed ghost (private)
         this.proposedTopics = {};       // local topicId -> facilitator-proposed record (Tier 1)
@@ -2674,7 +2677,7 @@
         this.onError = function () {};
     }
     function directOnly(kind) {
-        return ["voice","whisper","private-ask","private-answer","ix-request","ix-offer","profile-sync"].includes(kind);
+        return ["voice","whisper","private-ask","private-answer","lost-signal","ix-request","ix-offer","profile-sync"].includes(kind);
     }
     function directPeer(s,id) {
         var member = s.members[id];
@@ -3200,11 +3203,25 @@
                     if (!paGroup || paGroup.facilitatorId !== this.me) break;
                 } else if (this.role !== "host") break;
                 relayPrivateAsk({ clientId: String(msg.clientId || "").slice(0, 80),
+                    kind: msg.kind === "catch_up" ? "catch_up" : "question",
                     text: String(msg.text || "").trim().slice(0, 1000),
                     topicId: msg.topicId ? String(msg.topicId).slice(0, 64) : null,
                     anonymous: !!msg.anonymous || !!paSender.veil,
                     name: paSender.veil ? "a participant" : (paSender.name || "Guest"),
                     senderId: env.from });
+                break;
+            }
+            case "lost-signal": {
+                // Aggregate only: sender identity is used solely
+                // to dedupe within the window, kept in memory,
+                // never rendered, stored, or relayed by name.
+                var lsSender = this.members[env.from];
+                if (!lsSender || !lsSender.admitted || env.to !== this.me) break;
+                if (breakoutActive(this)) {
+                    var lsGroup = breakoutGroupFor(this, env.from);
+                    if (!lsGroup || lsGroup.facilitatorId !== this.me) break;
+                } else if (this.role !== "host") break;
+                noteLostSignal(env.from);
                 break;
             }
             case "private-answer": {
@@ -6646,6 +6663,12 @@
                 closeMcpBindingServer();
                 stopMcpBinding("Chat AI disconnected by the host. The room itself stays open.");
             }
+            else if (t.matches("[data-room-private-catchup]")) {
+                sendPrivateCatchup();
+            }
+            else if (t.matches("[data-room-im-lost]")) {
+                sendLostSignal();
+            }
             else if (t.matches("[data-room-send-private-ask]")) {
                 var pta = card.querySelector("[data-room-private-ask-text]");
                 if (pta && pta.value.trim()) { sendPrivateAsk(pta.value); pta.value = ""; }
@@ -8450,12 +8473,13 @@
         return mcpPost({
             action: "host_private_ask", binding_id: m.bindingId,
             room_id: m.bindingId, host_secret: m.hostSecret,
-            seat_id: ask.senderId, name: ask.name,
+            seat_id: ask.senderId, name: ask.name, kind: ask.kind || "question",
             anonymous: !!ask.anonymous, topic_id: ask.topicId,
             text: ask.text, client_ask_id: ask.clientId
         }).catch(function () { return null; });
     }
-    function sendPrivateAsk(text) {
+    function sendPrivateAsk(text, opts) {
+        opts = opts || {};
         var s = ui.session;
         text = String(text || "").trim().slice(0, 1000);
         if (!s || !text) { status("Write your private question first.", true); return Promise.resolve({ ok: false }); }
@@ -8469,6 +8493,7 @@
             return Promise.resolve({ ok: false, error: "rate-limited" });
         }
         var ask = { clientId: randId("pask"), text: text,
+            kind: opts.kind === "catch_up" ? "catch_up" : "question",
             topicId: s.focus ? s.focus.topicId : null,
             anonymous: !!s.veil, answer: null,
             at: new Date().toISOString() };
@@ -8494,6 +8519,109 @@
             return { ok: true, ask: ask };
         }).catch(function (e) {
             status((e && e.error) || "Private question could not send.", true);
+            return { ok: false };
+        });
+    }
+    /* Lost participant (Jason, 2026-12-21): BOTH a button and
+       a voice expression, same action. The button is primary:
+       discoverable, no mic consent, works Veiled/text-only.
+       In private voice, "I'm lost / catch me up / re-explain"
+       triggers the same private catch-up in-session (worker
+       prompt contract in docs/collaboration/LOST-SIGNAL.md).
+       Catch-up rides private ask kind=catch_up: answer goes
+       to that seat only, never broadcast or mentioned. */
+    function sendPrivateCatchup() {
+        return sendPrivateAsk(
+            "Please privately re-explain the current topic in " +
+            "plain words and catch me up on what I may have " +
+            "missed: where the discussion is, what changed, " +
+            "and what the current question is. Answer only me; " +
+            "do not mention this to the group.",
+            { kind: "catch_up" });
+    }
+    /* "I'm lost" aggregate signal: one tap, no text. Sealed
+       pairwise to the facilitator phone, which counts DISTINCT
+       seats in a 5-minute window in memory only (identity used
+       solely to dedupe, never rendered/stored/relayed). Only
+       when the threshold is crossed does an aggregate cue —
+       no names, no exact count — reach host + facilitator.
+       Per-seat cooldown 5 min; cue cooldown 10 min. Veiled
+       seats may signal: nothing is transcribed or attributed. */
+    var LOST_WINDOW_MS = 5 * 60 * 1000;
+    var LOST_CUE_COOLDOWN_MS = 10 * 60 * 1000;
+    function lostThreshold(admitted) {
+        if (admitted <= 6) return Math.max(2, Math.ceil(admitted / 2));
+        return Math.max(3, Math.ceil(admitted * 0.3));
+    }
+    function admittedCount(s) {
+        return Object.keys(s.members || {}).filter(function (id) {
+            return s.members[id] && s.members[id].admitted;
+        }).length || 1;
+    }
+    function noteLostSignal(seatId) {
+        var s = ui.session, m = ui.mcp;
+        if (!s || !seatId) return;
+        var now = Date.now();
+        s._lostSeats = s._lostSeats || {};
+        Object.keys(s._lostSeats).forEach(function (id) {
+            if (now - s._lostSeats[id] > LOST_WINDOW_MS) delete s._lostSeats[id];
+        });
+        s._lostSeats[seatId] = now;
+        var count = Object.keys(s._lostSeats).length;
+        var admitted = admittedCount(s);
+        if (count < lostThreshold(admitted)) return;
+        if (now - (s.lostCueAt || 0) < LOST_CUE_COOLDOWN_MS) return;
+        s.lostCueAt = now;
+        s._lostSeats = {};
+        status("Several participants signalled they are lost — " +
+            "consider a recap. No names are shown.");
+        renderLive(true);
+        if (m && m.bindingId && !m.stopped) {
+            mcpPost({ action: "host_lost_signal",
+                binding_id: m.bindingId, room_id: m.bindingId,
+                host_secret: m.hostSecret,
+                count: count, admitted: admitted
+            }).catch(function () { return null; });
+        }
+    }
+    function sendLostSignal() {
+        var s = ui.session;
+        if (!s || (s.role !== "host" && !s.admitted)) {
+            status("Wait for host approval first.", true);
+            return Promise.resolve({ ok: false });
+        }
+        var now = Date.now();
+        if (now - (s.lostSignalAt || 0) < LOST_WINDOW_MS) {
+            status("Already counted — anonymously. Use " +
+                "\u201cRe-explain / catch me up\u201d for a private recap.");
+            return Promise.resolve({ ok: false, error: "cooldown" });
+        }
+        s.lostSignalAt = now;
+        var done = function () {
+            status("Counted anonymously. Nobody is named; the " +
+                "facilitator is cued only if enough people " +
+                "signal within a few minutes.");
+            renderLive(true);
+            return { ok: true };
+        };
+        if (s.role === "host" || isBreakoutFacilitator(s)) {
+            noteLostSignal(s.me);
+            return Promise.resolve(done());
+        }
+        var lsGroup = breakoutActive(s) ? ownBreakoutGroup(s) : null;
+        var lsTargetId = lsGroup ? lsGroup.facilitatorId : s.hostId;
+        var lsPub;
+        try { lsPub = directPeer(s, lsTargetId); } catch (_) { lsPub = null; }
+        if (!lsPub) {
+            s.lostSignalAt = 0;
+            status("Facilitator phone not reachable yet.", true);
+            return Promise.resolve({ ok: false });
+        }
+        return pairwiseKey(s.pair.privateKey, lsPub).then(function (k) {
+            return s.post("lost-signal", { at: now }, lsTargetId, k);
+        }).then(done).catch(function () {
+            s.lostSignalAt = 0;
+            status("Lost signal could not send.", true);
             return { ok: false };
         });
     }
@@ -8527,10 +8655,15 @@
                 (a.answer ? "<br><strong>Facilitator (only you):</strong> " + esc(a.answer)
                           : "<br><em>Waiting for the facilitator…</em>") + "</li>";
         }).join("");
-        var relay = (s.role === "host" || isBreakoutFacilitator(s)) &&
+        var lostCue = (s.role === "host" || isBreakoutFacilitator(s)) &&
+            s.lostCueAt && Date.now() - s.lostCueAt < 10 * 60 * 1000
+            ? "<p class=\"safety-hint\"><strong>Several participants " +
+              "signalled they are lost</strong> — consider a recap. " +
+              "No names are shown.</p>" : "";
+        var relay = lostCue + ((s.role === "host" || isBreakoutFacilitator(s)) &&
             s.privateAskRelayCount
             ? "<p class=\"safety-hint\">" + s.privateAskRelayCount +
-              " private question(s) relayed to the facilitator; text is never shown here.</p>" : "";
+              " private question(s) relayed to the facilitator; text is never shown here.</p>" : "");
         return '<div data-room-private-ask-panel>' +
             '<p class="safety-hint"><strong>Ask the facilitator privately</strong> — ' +
             "only the AI sees it" + (s.veil ? ", sent anonymously (Veil on)" : "") +
@@ -8539,7 +8672,13 @@
             (list ? '<ul class="gw-link-log" data-room-private-asks>' + list + "</ul>" : "") +
             '<textarea data-room-private-ask-text rows="2" maxlength="1000" style="width:100%" ' +
             'placeholder="Your private question for the facilitator" aria-label="Private question for the facilitator"></textarea>' +
-            '<div class="safety-row"><button type="button" class="action-btn" data-room-send-private-ask>Ask privately</button></div></div>';
+            '<div class="safety-row"><button type="button" class="action-btn" data-room-send-private-ask>Ask privately</button>' +
+            '<button type="button" class="action-btn" data-room-private-catchup>Re-explain / catch me up</button>' +
+            '<button type="button" class="action-btn" data-room-im-lost>I\u2019m lost</button></div>' +
+            '<p class="safety-hint">Catch-up is answered only to you. ' +
+            '\u201cI\u2019m lost\u201d sends no text and names nobody: ' +
+            'the facilitator is cued to recap only if enough people ' +
+            'signal within a few minutes.</p></div>';
     }
 
     /* LLM as context-sensitive help (Jason, 2026-12-19): a
