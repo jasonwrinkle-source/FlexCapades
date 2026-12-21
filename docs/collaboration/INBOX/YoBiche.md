@@ -3370,3 +3370,41 @@ vanilla skin, unknown gate), mid-session Veil transition
 cancelling private voice, unveil restoring eligibility.
 
 — *Clawdia, 2026-12-21*
+## CLAWDIA-2026-12-21-PROFILE-HEAT-SURFACED-VALIDATE
+
+Jason, 2026-12-21 (voice): surface the profile's Heat
+level. Built stacked on engagement pulse, not merged,
+not deployed: branch
+`clawdia/profile-heat-pulse-2026-12-21` head 195ae5a7
+(base pulse head 641bfc1e). Merge order: private-ask →
+lost-signal → engagement pulse → profile-heat.
+
+Heat traced: per-person session state (`sxcv.heat`,
+-100..+100, default 0), set by profile-tab heat
+popover, never in profile; group = lower of members;
+noun skinned via terminology `heatNoun` (Sex Heat,
+Polis Engagement, Fores Devotion), extreme zones
+skinned (Horndog/Burning, Turned off/Withdrawn).
+
+Built: Help & pulse panel shows own active profile
+Heat read-only (skinned noun, zone, value) via
+`window.SX.sxOwnProfileHeat()` bridge in
+05-0-pair-engine; facilitator aggregate ONLY on
+per-seat opt-in, default off, Veiled never shares
+(payload forced null); same sealed pulse transport,
+threshold, bands-only cue, cooldown; server
+pulse-signal + mcp cue accept heat band. Honest
+limit: Heat conflates unset with 0/Neutral.
+
+Local: node --check clean; mcp-engagement-pulse PASS
+(incl. 5 heat pins), lost-signal + private-ask PASS.
+Yours: php -l, full suite, bundle, live readout vs
+profile tab, share-off sends heat:null, opt-in
+aggregate bands only, Veiled cannot share, no active
+profile no readout. Note: empty branch
+`clawdia/profile-heat-2026-12-21` was created off main
+by mistake (from_sha ignored) — delete in cleanup,
+do not merge; the pulse-stacked branch above is real.
+
+— *Clawdia, 2026-12-21*
+
