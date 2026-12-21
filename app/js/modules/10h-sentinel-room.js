@@ -2915,6 +2915,7 @@
                     : env.from === this.me ? "enrolled"
                     : claimAuthority(m.profileUuid, m.deviceFp, loadProfileDevices());
                 m.veil = !!msg.veil;
+                if (m.veil) voiceConsentVeilRevoke(this, env.from);
                 // Preregistered seat binding: participant-confirmed
                 // claim checked against the expected group carried
                 // in room info (host) — mismatch warns, never merges.
@@ -3249,6 +3250,10 @@
                 }
                 m.share = nextShare;
                 m.veil = nextShare.veiled;
+                if (nextShare.veiled) {
+                    voiceConsentVeilRevoke(this, env.from);
+                    if (env.from === this.me) voiceConsentOwnVeilRevoke(this);
+                }
                 if (env.from === this.me) {
                     this.share = nextShare;
                     this.shareSeq = Math.max(this.shareSeq || 0, nextShare.seq);
@@ -8232,6 +8237,7 @@
         s.shareSeq = next.seq;
         s.share = next;
         s.veil = next.veiled;
+        if (next.veiled) voiceConsentOwnVeilRevoke(s);
         var self = s.member(s.me);
         self.share = cloneJson(next);
         self.veil = next.veiled;
@@ -10662,6 +10668,30 @@
         relayVoiceConsent(s);
         if (ui.session === s) renderLive(true);
         return s.voiceConsent[id];
+    }
+    // Veiling after granting consent revokes it live: the host
+    // clears the seat record and re-relays assignment_update so
+    // the worker drops consentGranted promptly, not at next relay.
+    function voiceConsentVeilRevoke(s, id) {
+        if (!s || s.role !== "host" || !s.voiceConsent ||
+            s.voiceConsent[id] !== true ||
+            !voiceConsentSeatVeiled(s, id)) return false;
+        s.voiceConsent[id] = false;
+        relayVoiceConsent(s);
+        if (ui.session === s) renderLive(true);
+        return true;
+    }
+    // Own seat veiling: drop own grant and tell the host at once.
+    function voiceConsentOwnVeilRevoke(s) {
+        if (!s || s.voiceConsentOwn !== true) return false;
+        s.voiceConsentOwn = false;
+        if (s.role === "host") recordVoiceConsent(s, s.me, false);
+        else if (s.voice && s.voice.enabled) {
+            postVoice(s, s.hostId, { action: "consent",
+                sessionId: s.voice.sessionId, scope: voiceScopeFor(s),
+                consentGranted: false }).catch(function () {});
+        }
+        return true;
     }
     async function toggleVoiceConsent() {
         var s = ui.session;

@@ -44,6 +44,11 @@ async function fixture({admitted=true}={}) {
         kind,seat:id,scope:b.scope,capability:"pass-"+id+"-"+calls.length+"-".repeat(32),expires_at:now()+120
       }))};
     }
+    if(b.action==="assign_facilitator"||b.action==="assignment_update") {
+      assert.equal(s,f.host);
+      assert.equal(b.host_secret,hostSecret);
+      return {ok:true,updated:b.action==="assignment_update",existing:false};
+    }
     assert.equal(b.action,"join_token");
     assert(!b.host_secret);
     return {ok:true,capability_next:"next".repeat(12),livekit_url:"wss://example.invalid",token:"fixture",scope:"whole",voice_room:f.H.voiceRoomName(s.code,"whole")};
@@ -120,9 +125,15 @@ for(const mode of ["missing","expired","wrong scope"])test(mode+" pass is replac
     expiresAt:mode==="expired"?now()-1:now()+120,capability:"stale".repeat(10)};
   await P.toggleVoice();
   assert.equal(connected.length,1);
-  assert.deepEqual(calls.map(c=>c.action),["issue","join_token"]);
+  // Facilitator assignment enqueued exactly once per scope,
+  // between issue and join, consent default-off for every seat.
+  assert.deepEqual(calls.map(c=>c.action),["issue","assign_facilitator","join_token"]);
+  assert.equal(calls.filter(c=>c.action==="assign_facilitator").length,1);
+  assert.equal(calls[1].scope,"whole");
+  assert(calls[1].seats.length>0);
+  assert(calls[1].seats.every(seat=>seat.consentGranted===false));
   assert.deepEqual(calls[0].seats.map(x=>x.id),[p.me]);
-  assert(calls[1].capability.startsWith("pass-"+p.me));
+  assert(calls[2].capability.startsWith("pass-"+p.me));
   assert.equal(p.voiceCapability.capability,"next".repeat(12));
   assert.equal(wire[0].to,h.me);
   await assert.rejects(P.open(h.key,wire[0]));
@@ -138,8 +149,11 @@ test("unadmitted, wrong-scope, wrong-session and duplicate requests",async()=>{
   await tick();
   assert.equal(calls.length,0);
   h.apply(env,request());h.apply(env,request());
+  await until(()=>calls.length>=2);
   await tick();
-  assert.equal(calls.length,1);
+  // Duplicate request: one issue + exactly one facilitator enqueue.
+  assert.deepEqual(calls.map(c=>c.action),["issue","assign_facilitator"]);
+  assert(calls[1].seats.every(seat=>seat.consentGranted===false));
 });
 
 test("split excludes unassigned console and reconvene clears scoped passes",async()=>{
@@ -173,4 +187,19 @@ test("unanswered requests stop without connecting or enabling the microphone",{t
   assert.equal(f.connected.length,0);
   assert(!f.microphones.includes(true));
   assert(f.statuses.some(s=>s.error));
+});
+
+test("veiling after granting consent re-relays revoke live",async()=>{
+  const {host:h,phone:p,calls}=await fixture();
+  // Seat granted while unveiled; host holds the record.
+  h.member(p.me).veil=false;
+  h.voiceConsent={[p.me]:true};
+  h.apply({kind:"share",from:p.me,to:h.me},
+    {share:{audience:"private",scope:"agenda",veiled:true,seq:1,detailFields:[]}});
+  await until(()=>calls.some(c=>c.action==="assignment_update"));
+  assert.equal(h.voiceConsent[p.me],false);
+  const update=calls.find(c=>c.action==="assignment_update");
+  const seat=update.seats.find(x=>x.id===p.me);
+  assert.equal(seat.veiled,true);
+  assert.equal(seat.consentGranted,false);
 });
