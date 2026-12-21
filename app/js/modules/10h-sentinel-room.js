@@ -2645,6 +2645,8 @@
         this.comments = [];             // host: received push-to-talk comments
         this.whispers = [];             // private host/cofacilitator <-> participant words (pairwise sealed, never broadcast)
         this.myComments = [];           // own sent comments, recorded on this device
+        this.myPrivateAsks = [];        // own private AI questions + answers (this phone only)
+        this.privateAskRelayCount = 0;  // facilitator phone: relayed count, text never displayed/stored
         this.floor = { holder: null, queue: [], seq: 0 }; // tap-to-identify speaker (host arbitrates)
         this.ghostProposals = {};       // topicId -> own unconfirmed ghost (private)
         this.proposedTopics = {};       // local topicId -> facilitator-proposed record (Tier 1)
@@ -2672,7 +2674,7 @@
         this.onError = function () {};
     }
     function directOnly(kind) {
-        return ["voice","whisper","ix-request","ix-offer","profile-sync"].includes(kind);
+        return ["voice","whisper","private-ask","private-answer","ix-request","ix-offer","profile-sync"].includes(kind);
     }
     function directPeer(s,id) {
         var member = s.members[id];
@@ -3186,6 +3188,38 @@
                 if (acceptRoomComment(cmt)) {
                     status("Comment from " + cmt.name + ": " + cmt.text);
                 }
+                break;
+            }
+            case "private-ask": {
+                // Relay only: facilitator phone forwards to MCP,
+                // never displays or stores the question text.
+                var paSender = this.members[env.from];
+                if (!paSender || !paSender.admitted || env.to !== this.me) break;
+                if (breakoutActive(this)) {
+                    var paGroup = breakoutGroupFor(this, env.from);
+                    if (!paGroup || paGroup.facilitatorId !== this.me) break;
+                } else if (this.role !== "host") break;
+                relayPrivateAsk({ clientId: String(msg.clientId || "").slice(0, 80),
+                    text: String(msg.text || "").trim().slice(0, 1000),
+                    topicId: msg.topicId ? String(msg.topicId).slice(0, 64) : null,
+                    anonymous: !!msg.anonymous || !!paSender.veil,
+                    name: paSender.veil ? "a participant" : (paSender.name || "Guest"),
+                    senderId: env.from });
+                break;
+            }
+            case "private-answer": {
+                if (env.to !== this.me) break;
+                var paFromAuthority = env.from === this.hostId ||
+                    (breakoutActive(this) && ownBreakoutGroup(this) &&
+                     env.from === ownBreakoutGroup(this).facilitatorId);
+                if (!paFromAuthority) break;
+                var paMine = (this.myPrivateAsks || []).find(function (a) {
+                    return a.clientId === msg.askId && !a.answer;
+                });
+                if (!paMine) break;
+                paMine.answer = String(msg.text || "").slice(0, 2000);
+                status("The facilitator answered your private question — only you can see it.");
+                renderLive(true);
                 break;
             }
             case "step":
@@ -6612,6 +6646,11 @@
                 closeMcpBindingServer();
                 stopMcpBinding("Chat AI disconnected by the host. The room itself stays open.");
             }
+            else if (t.matches("[data-room-send-private-ask]")) {
+                var pta = card.querySelector("[data-room-private-ask-text]");
+                if (pta && pta.value.trim()) { sendPrivateAsk(pta.value); pta.value = ""; }
+                else status("Write your private question first.", true);
+            }
             else if (t.matches("[data-room-send-comment]")) {
                 var cta = card.querySelector("[data-room-comment-text]");
                 if (cta && cta.value.trim()) { sendRoomComment(cta.value, { source: "typed" }); cta.value = ""; }
@@ -8387,6 +8426,122 @@
     }
 
 
+
+    /* Private ask (Jason, 2026-12-21): participant asks the
+       bound facilitator AI privately. Sealed pairwise to the
+       facilitator phone, relayed to MCP without host display,
+       picked up once in room_status, answered via
+       answer_private_ask, routed sealed back to this seat only.
+       Never broadcast, never spoken, never record_note. The
+       facilitator phone is the relay and can decrypt in transit;
+       UI copy says so plainly. Veiled askers anonymous. */
+    function relayPrivateAsk(ask) {
+        var s = ui.session, m = ui.mcp;
+        if (!s || !ask.clientId || !ask.text) return Promise.resolve(null);
+        s._privateAskRelayed = s._privateAskRelayed || {};
+        if (s._privateAskRelayed[ask.clientId]) return Promise.resolve(null);
+        s._privateAskRelayed[ask.clientId] = true;
+        s.privateAskRelayCount = (s.privateAskRelayCount || 0) + 1;
+        if (!m || !m.bindingId || m.stopped) {
+            s._privateAskQueue = s._privateAskQueue || [];
+            s._privateAskQueue.push(ask);
+            return Promise.resolve(null);
+        }
+        return mcpPost({
+            action: "host_private_ask", binding_id: m.bindingId,
+            room_id: m.bindingId, host_secret: m.hostSecret,
+            seat_id: ask.senderId, name: ask.name,
+            anonymous: !!ask.anonymous, topic_id: ask.topicId,
+            text: ask.text, client_ask_id: ask.clientId
+        }).catch(function () { return null; });
+    }
+    function sendPrivateAsk(text) {
+        var s = ui.session;
+        text = String(text || "").trim().slice(0, 1000);
+        if (!s || !text) { status("Write your private question first.", true); return Promise.resolve({ ok: false }); }
+        if (s.role !== "host" && !s.admitted) {
+            status("Wait for host approval before asking.", true);
+            return Promise.resolve({ ok: false });
+        }
+        var pending = (s.myPrivateAsks || []).filter(function (a) { return !a.answer; }).length;
+        if (pending >= 3) {
+            status("Three private questions are already waiting for an answer.", true);
+            return Promise.resolve({ ok: false, error: "rate-limited" });
+        }
+        var ask = { clientId: randId("pask"), text: text,
+            topicId: s.focus ? s.focus.topicId : null,
+            anonymous: !!s.veil, answer: null,
+            at: new Date().toISOString() };
+        s.myPrivateAsks = s.myPrivateAsks || [];
+        s.myPrivateAsks.push(ask);
+        var send;
+        if (s.role === "host" || isBreakoutFacilitator(s)) {
+            send = relayPrivateAsk(Object.assign({}, ask, {
+                name: ask.anonymous ? "a participant" : (s.name || "Guest"),
+                senderId: s.me }));
+        } else {
+            var paGroup = breakoutActive(s) ? ownBreakoutGroup(s) : null;
+            var paTargetId = paGroup ? paGroup.facilitatorId : s.hostId;
+            var paPub;
+            try { paPub = directPeer(s, paTargetId); } catch (_) { paPub = null; }
+            send = paPub ? pairwiseKey(s.pair.privateKey, paPub).then(function (k) {
+                return s.post("private-ask", ask, paTargetId, k);
+            }) : Promise.reject({ error: "facilitator phone not reachable yet" });
+        }
+        return send.then(function () {
+            status("Private question sent to the facilitator AI only — not shown to the group or the host screen.");
+            renderLive(true);
+            return { ok: true, ask: ask };
+        }).catch(function (e) {
+            status((e && e.error) || "Private question could not send.", true);
+            return { ok: false };
+        });
+    }
+    function dispatchPrivateAnswerAsHost(pa) {
+        var s = ui.session;
+        if (!s || !pa || !pa.seat_id || !pa.text) {
+            return Promise.resolve({ ok: false, error: "invalid-private-answer" });
+        }
+        if (pa.seat_id === s.me) {
+            var mine = (s.myPrivateAsks || []).find(function (a) {
+                return a.clientId === pa.ask_id && !a.answer;
+            });
+            if (mine) mine.answer = String(pa.text).slice(0, 2000);
+            renderLive(true);
+            return Promise.resolve({ ok: true });
+        }
+        var pub;
+        try { pub = directPeer(s, pa.seat_id); } catch (_) { pub = null; }
+        if (!pub) return Promise.resolve({ ok: false, error: "seat-unreachable" });
+        return pairwiseKey(s.pair.privateKey, pub).then(function (k) {
+            return s.post("private-answer",
+                { askId: pa.ask_id, text: String(pa.text).slice(0, 2000) },
+                pa.seat_id, k);
+        }).then(function () { return { ok: true }; })
+          .catch(function () { return { ok: false, error: "route-failed" }; });
+    }
+    function privateAskHtml(s) {
+        if (s.role !== "host" && !s.admitted) return "";
+        var list = (s.myPrivateAsks || []).slice(-5).map(function (a) {
+            return "<li>You asked privately: " + esc(a.text) +
+                (a.answer ? "<br><strong>Facilitator (only you):</strong> " + esc(a.answer)
+                          : "<br><em>Waiting for the facilitator…</em>") + "</li>";
+        }).join("");
+        var relay = (s.role === "host" || isBreakoutFacilitator(s)) &&
+            s.privateAskRelayCount
+            ? "<p class=\"safety-hint\">" + s.privateAskRelayCount +
+              " private question(s) relayed to the facilitator; text is never shown here.</p>" : "";
+        return '<div data-room-private-ask-panel>' +
+            '<p class="safety-hint"><strong>Ask the facilitator privately</strong> — ' +
+            "only the AI sees it" + (s.veil ? ", sent anonymously (Veil on)" : "") +
+            ". Not broadcast, not spoken, not shown on the host screen. " +
+            "The facilitator phone relays it sealed.</p>" + relay +
+            (list ? '<ul class="gw-link-log" data-room-private-asks>' + list + "</ul>" : "") +
+            '<textarea data-room-private-ask-text rows="2" maxlength="1000" style="width:100%" ' +
+            'placeholder="Your private question for the facilitator" aria-label="Private question for the facilitator"></textarea>' +
+            '<div class="safety-row"><button type="button" class="action-btn" data-room-send-private-ask>Ask privately</button></div></div>';
+    }
+
     /* LLM as context-sensitive help (Jason, 2026-12-19): a
        click-to-help pick forwards the clicked context to the
        connected facilitator as a HELP REQUEST comment on the
@@ -10014,6 +10169,14 @@
             updateMcpPanel();
             return ackMcpEvent(seq, metaRes.ok ? "applied" : "rejected-" + (metaRes.error || "meta"))
                 .then(function () { return metaRes; });
+        }
+        if (ev.type === "private_answer" || ev.kind === "private_answer") {
+            return dispatchPrivateAnswerAsHost(ev.private_answer || ev).then(function (res) {
+                updateMcpPanel();
+                return ackMcpEvent(seq, res && res.ok ? "applied"
+                    : "rejected-" + ((res && res.error) || "private-answer"))
+                    .then(function () { return res; });
+            });
         }
         if (ev.type === "speech" || ev.kind === "speech") {
             var speechRes = queueFacilitatorSpeech(ev.speech || ev);
@@ -13023,7 +13186,7 @@
                subgroup-only facilitators keep their order. */
             html = controlsHtml + mainPromptHtml + topicHtml + floorHtml(s) + topicFinderHtml(s) + identityHtml +
                 agendaPreview + bindingHtml + breakoutHtml(s, "main") +
-                ixHtml(s) + tabletopHtml(s) + commentHtml(s) + whisperHtml(s) +
+                ixHtml(s) + tabletopHtml(s) + commentHtml(s) + privateAskHtml(s) + whisperHtml(s) +
                 shareHtml + nudge + leaveHtml;
         } else if (isBreakoutFacilitator(s)) {
             /* Subgroup facilitator who is neither host nor co-host
@@ -13038,7 +13201,7 @@
                 receiptHtml + "</details>";
             html = topicHtml + floorHtml(s) + topicFinderHtml(s) + identityHtml +
                 lobbyHtml + bindingHtml + breakoutHtml(s, "main") +
-                ixHtml(s) + tabletopHtml(s) + commentHtml(s) + whisperHtml(s) +
+                ixHtml(s) + tabletopHtml(s) + commentHtml(s) + privateAskHtml(s) + whisperHtml(s) +
                 shareHtml + nudge + subgroupControls + leaveHtml;
         } else {
             // Guest phone: the current widget is the page. Only the
@@ -13065,7 +13228,7 @@
                     '</p></div>' + leaveHtml;
             } else html = topicHtml + floorHtml(s) + topicFinderHtml(s) + identityHtml +
                 lobbyHtml + bindingHtml + breakoutHtml(s, "main") + waitingHtml +
-                ixHtml(s) + tabletopHtml(s) + commentHtml(s) + whisperHtml(s) + shareHtml + nudge + leaveHtml +
+                ixHtml(s) + tabletopHtml(s) + commentHtml(s) + privateAskHtml(s) + whisperHtml(s) + shareHtml + nudge + leaveHtml +
                 '<details class="sentinel-disclosure" data-room-details' +
                 (detailsWasOpen ? " open" : "") + '>' +
                 '<summary>Room details</summary>' +
