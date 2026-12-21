@@ -7,6 +7,7 @@
 const assert = require("node:assert");
 const fs = require("node:fs");
 const room = require("../app/js/modules/10h-sentinel-room.js");
+const agendaSrc = fs.readFileSync("app/js/modules/10h2-sentinel-agenda.js", "utf8");
 const src = fs.readFileSync("app/js/modules/10h-sentinel-room.js", "utf8") +
   fs.readFileSync("app/js/modules/10h2-sentinel-agenda.js", "utf8"); // seam 3: agenda/focus moved out
 
@@ -50,14 +51,17 @@ assert.doesNotMatch(preview, /data-room-agenda-focus/);
 // Empty state explains itself instead of vanishing.
 assert.match(room.agendaPreviewHtml(null, {}), /Agenda — recommended topics/);
 
-// Placement: host main surface after Copy prompt, NOT in the drawer.
-assert.match(src, /html = controlsHtml \+ mainPromptHtml \+ topicHtml[\s\S]*agendaPreview \+ bindingHtml/,
-  "Room controls drawer underneath QR heading (Jason 2026-12-21), agenda preview on host main surface after widget");
+// Placement (Jason, 2026-12-21): agenda merged into the
+// play-by-play drawer — same steps, one home, Back/Next with it.
+assert.match(src, /playByPlayHtml = playByPlayNavHtml \+ agendaPreview/);
+assert.match(src, /gwRoomAgendaSlot/);
+assert.doesNotMatch(src, /agendaPreview \+ bindingHtml/,
+  "agenda disclosure duplicate off the main surface");
 assert.doesNotMatch(src, /breakoutHtml\(s, "controls"\) \+\s*agendaHtml/,
   "agenda no longer buried in Room controls drawer");
 // Pre-launch: facilitator/room-options html carries the preview;
 // Sentinel drawer suppresses the duplicate.
-assert.match(src, /hideAgendaPreview \? "" : agendaPreviewHtml\(/);
+assert.doesNotMatch(agendaSrc, /hideAgendaPreview/, "Stager agenda stage retired; drawer is the one flow surface");
 assert.doesNotMatch(src, /hostDetailsHtml \+= facilitatorModeHtml/,
   "control homes 2026-12-21: setup bundle out of room controls");
 // Focus handler: host focuses, co-host sends intent.

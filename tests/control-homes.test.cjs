@@ -34,4 +34,114 @@ assert.match(picker, /room\.chooseRoomTopic\(id\)/,
   "top Choose wired to act in the room");
 assert.match(picker, /room\.chooseRoomTopic\(e\.id\)/,
   "top Find wired to act in the room");
+assert.match(room, /data-room-pulse-disclosure/, "pulse under own disclosure");
+assert.doesNotMatch(room, /Pulse is how the discussion ' \+/,
+  "pulse explanation in tooltip, not grey text");
+assert.match(room, /data-room-pulse-clear>Clear pulse/, "clear pulse retained");
+const viewsHtml = read("app/html/03-views.html");
+assert.ok(viewsHtml.indexOf('id="gwJournalTitle"') > viewsHtml.indexOf('id="gwGuideDrawerPanel"'),
+  "scene journal & aftercare in unified play-by-play flow drawer");
+assert.match(viewsHtml, /id="gwRoomAgendaSlot"/, "agenda slot in play-by-play");
 console.log("control-homes: ok");
+
+/* Disclosure triangles + pulse placement + facilitator contact
+   grouping (Jason, 2026-12-21). */
+{
+  const room = read("app/js/modules/10h-sentinel-room.js");
+  assert.ok(room.includes("data-room-qr-disclosure"), "QR under disclosure triangle");
+  assert.ok(room.includes('sxLocalStore().get("sxQrDisclosureOpen") !== "0"'),
+    "QR open by default for host, remembered per device (Jason 2026-12-21)");
+  assert.ok(room.includes("data-room-widget-disclosure"), "widget under disclosure triangle");
+  assert.ok(room.includes('sxLocalStore().get("sxWidgetDisclosureOpen") !== "0"'),
+    "widget open by default, remembered per device");
+  assert.ok(room.includes("topicHtml + floorHtml(s) + pulseHtml(s) + topicFinderHtml(s)"),
+    "pulse surfaces right below the widget");
+  assert.ok(room.includes("function pulseHtml(s)"), "pulse extracted from Help panel");
+  assert.ok(room.includes("data-room-facilitator-contact"),
+    "comment + private ask grouped in one facilitator-contact area");
+  assert.ok(room.includes("data-room-facilitator-text data-room-comment-text data-room-private-ask-text"),
+    "one shared text entry; button chooses ask-privately vs comment");
+  assert.ok(room.includes("data-room-facilitator-privacy"),
+    "privacy distinction stated at the send buttons");
+  assert.strictEqual((room.match(/<textarea data-room-facilitator-text/g) || []).length, 1,
+    "exactly one facilitator text field");
+}
+console.log("control-homes disclosures/pulse/contact: ok");
+{
+  const css = read("app/css/components/03-scene-sentinel-layout-editor.css");
+  for (const sel of ["data-room-pulse-disclosure][open]", "data-room-facilitator-contact]",
+                     "data-room-private-ask-panel]", "data-room-nudge]",
+                     "data-room-details][open]"]) {
+    assert.ok(css.includes(sel), "two-column layout covers " + sel);
+  }
+  assert.ok(css.includes("grid-template-columns:minmax(0,1fr) minmax(0,1fr)"),
+    "dual-column grid present");
+}
+console.log("control-homes two-column: ok");
+{
+  const room = read("app/js/modules/10h-sentinel-room.js");
+  assert.ok(room.includes('sxLocalStore().get("sxPulseDisclosureOpen") !== "0"'),
+    "pulse open by default, remembered");
+  assert.ok(room.includes("data-room-facilitator-disclosure"),
+    "facilitator contact under disclosure, closed by default");
+  assert.ok(room.includes("data-room-nudge-disclosure"),
+    "silent nudge under disclosure, closed by default");
+}
+console.log("control-homes defaults: ok");
+{
+  const room = read("app/js/modules/10h-sentinel-room.js");
+  assert.ok(room.includes("Commitments made in this session"), "commitments label plain");
+  assert.ok(room.includes("None yet — when someone promises something"), "commitments empty state");
+  assert.ok(!room.includes("data-flow-commitment-confirm"), "no confirm checkbox: one button records");
+  assert.ok(room.includes("Record commitment</button>"), "single Record commitment button");
+}
+console.log("control-homes commitments: ok");
+{
+  const room = read("app/js/modules/10h-sentinel-room.js");
+  const stager = read("app/js/modules/10g-cast-builder-evaluate.js");
+  assert.ok(stager.includes("<summary>Room options</summary>"), "Room options in Stager");
+  assert.ok(!room.includes("<summary>Room options</summary>"),
+    "no Room options duplicate in Session; Session keeps live Room controls only");
+}
+console.log("control-homes room-options: ok");
+{
+  const room = read("app/js/modules/10h-sentinel-room.js");
+  const conv = read("app/js/modules/10j-convergence.js");
+  const lg = read("app/js/modules/10k-life-groups.js");
+  assert.ok(room.includes(">Facilitate room</button>") && room.includes(">Interview me</button>"),
+    "Connect buttons carry only the difference");
+  assert.ok(!room.includes("What this means"), "What-this-means disclosure removed");
+  assert.ok(!room.includes("Let AI hear me") && room.includes("Facilitator hears group voice"),
+    "Let AI hear me toggle removed by Jason ruling; hearing inherent to group voice");
+  assert.ok(room.includes("Connection expires:") && room.includes("mcpStatusTip"),
+    "expires/last-event in tooltip");
+  assert.ok(room.includes("How it\\u2019s going") || room.includes("How it’s going"), "pulse renamed");
+  assert.ok(room.includes("data-room-help-disclosure"), "Help own disclosure");
+  assert.ok(room.includes("sx-pulse-track"), "pulse sliders justified grid");
+  assert.ok(room.includes('data-conv-changed="moved"'), "moved/learned with moment buttons");
+  assert.ok(!conv.includes('data-conv-changed="') && !conv.includes("data-conv-charter>") && !conv.includes("data-conv-access>"),
+    "closeout no longer buries moved; charter/accessibility single buttons");
+  assert.ok(conv.includes("write your because in the"), "because error names its control");
+  assert.ok(lg.includes("Breakout groups") && !lg.includes("Rejoin via"),
+    "Breakout groups heading, rejoin block removed");
+  assert.ok(lg.includes("congregationLabel") && lg.includes("data-lg-reconvene"),
+    "congregation name shown/editable; reconvene control");
+}
+console.log("control-homes audit pile: ok");
+{
+  const room = read("app/js/modules/10h-sentinel-room.js");
+  assert.ok(room.includes("cohostOptIn") && room.includes("data-room-share-cohost"),
+    "co-host sharing opt-in only");
+  assert.ok(room.includes("data-room-breakout-sharing"),
+    "sharing choices surface when breakout groups form");
+  assert.ok(room.includes('audience: "host"'), "host is default sharing audience");
+}
+console.log("control-homes sharing: ok");
+{
+  const room = read("app/js/modules/10h-sentinel-room.js");
+  const lg = read("app/js/modules/10k-life-groups.js");
+  assert.ok(room.includes("lifegroupShare"), "life-group sharing default flag");
+  assert.ok(lg.includes("Life-group roster") && lg.includes("data-lg-share-default"),
+    "roster pack with members/co-host/shared state");
+}
+console.log("control-homes lifegroup sharing: ok");

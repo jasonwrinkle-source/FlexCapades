@@ -127,6 +127,7 @@
 <button class="action-btn gw-rate-btn" data-dom-rate="0" type="button" data-ui-tooltip="Record a negative check-in.">Not enjoying</button>
 </div>
 </div>
+
 </section>
 </div>
 <div class="gw-drawer-wrap guide-drawer-wrap">
@@ -159,6 +160,18 @@
 </div>
 <span class="gw-live-label">Coming up</span>
 <ol class="gw-dom-list" id="gwDomList"></ol>
+<div id="gwRoomAgendaSlot"></div>
+<details class="sentinel-disclosure" data-sentinel-hide="journal"><summary>Scene journal &amp; aftercare</summary>
+<section aria-labelledby="gwJournalTitle" class="safety-card">
+<h3 id="gwJournalTitle">Scene journal &amp; aftercare</h3>
+<div class="safety-row">
+<button class="action-btn" id="gwExportBtn" type="button" data-ui-tooltip="Download the check-in journal as text.">Download journal (.txt)</button>
+<button class="action-btn" id="gwClearBtn" type="button" data-ui-tooltip="Clear the check-in journal.">Clear journal</button>
+</div>
+<div class="gw-aftercare" id="gwAftercareList"></div>
+<p class="safety-empty" id="gwJournalEmpty">No check-ins yet this scene. Start the listener above and signals from the watch will appear here.</p>
+</section>
+</details>
 </div>
 </div>
 </section>
@@ -310,17 +323,7 @@
 <button type="button" class="action-btn" id="stewardRoomStop" data-ui-tooltip="Stop and end the room session.">Stop / end room</button>
 </details>
 </section>
-<details class="sentinel-disclosure" data-sentinel-hide="journal"><summary>Scene journal &amp; aftercare</summary>
-<section aria-labelledby="gwJournalTitle" class="safety-card">
-<h3 id="gwJournalTitle">Scene journal &amp; aftercare</h3>
-<div class="safety-row">
-<button class="action-btn" id="gwExportBtn" type="button" data-ui-tooltip="Download the check-in journal as text.">Download journal (.txt)</button>
-<button class="action-btn" id="gwClearBtn" type="button" data-ui-tooltip="Clear the check-in journal.">Clear journal</button>
-</div>
-<div class="gw-aftercare" id="gwAftercareList"></div>
-<p class="safety-empty" id="gwJournalEmpty">No check-ins yet this scene. Start the listener above and signals from the watch will appear here.</p>
-</section>
-</details>
+
 </div>
 </div>
 </section>

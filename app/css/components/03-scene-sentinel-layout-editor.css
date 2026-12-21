@@ -547,3 +547,57 @@ body.sx-room-guest-focus #sxSentinelRoom.sx-room-can-control .sx-room-head{displ
 @media(max-width:620px){
   #sxSentinelRoom [data-room-join-qr-top]{width:min(200px,52%)}
 }
+
+/* Every control section follows the two-column layout (Jason,
+   2026-12-21: not just the room controls drawer — the whole pile
+   of recently added controls). Wide blocks span both columns;
+   buttons and sliders pair up. One column only under 340px,
+   same as the drawer. Widget and QR stay full width. */
+#sxSentinelRoom [data-room-pulse-disclosure][open],
+#sxSentinelRoom [data-room-facilitator-contact],
+#sxSentinelRoom [data-room-private-ask-panel],
+#sxSentinelRoom [data-room-nudge],
+#sxSentinelRoom [data-room-details][open]{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4px 12px;align-items:start}
+#sxSentinelRoom [data-room-pulse-disclosure][open]>*,
+#sxSentinelRoom [data-room-facilitator-contact]>*,
+#sxSentinelRoom [data-room-private-ask-panel]>*,
+#sxSentinelRoom [data-room-nudge]>*,
+#sxSentinelRoom [data-room-details][open]>*{min-width:0;margin-top:0;margin-bottom:0}
+#sxSentinelRoom [data-room-pulse-disclosure][open]>summary,
+#sxSentinelRoom [data-room-details][open]>summary,
+#sxSentinelRoom [data-room-facilitator-contact]>textarea,
+#sxSentinelRoom [data-room-facilitator-contact]>[data-room-comment-panel],
+#sxSentinelRoom [data-room-facilitator-contact]>[data-room-facilitator-privacy],
+#sxSentinelRoom [data-room-facilitator-contact]>[data-room-private-ask-panel],
+#sxSentinelRoom [data-room-private-ask-panel]>p,
+#sxSentinelRoom [data-room-private-ask-panel]>ul,
+#sxSentinelRoom [data-room-nudge]>p,
+#sxSentinelRoom [data-room-nudge]>[data-room-nudge-tally]{grid-column:1/-1}
+#sxSentinelRoom [data-room-pulse-disclosure] .action-btn,
+#sxSentinelRoom [data-room-facilitator-contact] .action-btn,
+#sxSentinelRoom [data-room-private-ask-panel] .action-btn,
+#sxSentinelRoom [data-room-nudge] .action-btn{padding:6px 8px;font-size:13px;min-height:36px;white-space:normal}
+@media(max-width:620px){
+  #sxSentinelRoom [data-room-pulse-disclosure][open],
+  #sxSentinelRoom [data-room-facilitator-contact],
+  #sxSentinelRoom [data-room-private-ask-panel],
+  #sxSentinelRoom [data-room-nudge],
+  #sxSentinelRoom [data-room-details][open]{gap:4px 8px}
+}
+@media(max-width:340px){
+  #sxSentinelRoom [data-room-pulse-disclosure][open],
+  #sxSentinelRoom [data-room-facilitator-contact],
+  #sxSentinelRoom [data-room-private-ask-panel],
+  #sxSentinelRoom [data-room-nudge],
+  #sxSentinelRoom [data-room-details][open]{grid-template-columns:minmax(0,1fr)}
+}
+
+/* Pulse sliders justified grid (Jason, 2026-12-21): every track
+   starts and ends at the same x; end labels fixed-width. */
+#sxSentinelRoom .sx-pulse-head{display:flex;align-items:flex-start;gap:8px}
+#sxSentinelRoom .sx-pulse-head>[data-room-pulse-disclosure]{flex:1;min-width:0}
+#sxSentinelRoom .sx-pulse-row{display:block;grid-column:1/-1}
+#sxSentinelRoom .sx-pulse-track{display:grid;grid-template-columns:7.5em minmax(0,1fr) 7.5em;align-items:center;gap:6px}
+#sxSentinelRoom .sx-pulse-track>span:first-child{text-align:right}
+#sxSentinelRoom .sx-pulse-track>input{width:100%;min-width:0}
+#sxSentinelRoom .sx-ix-card{border:1px solid var(--line);border-radius:8px;padding:8px;margin:8px 0}

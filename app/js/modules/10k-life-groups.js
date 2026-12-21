@@ -205,16 +205,19 @@
         var st = loadState(s);
         var v = st.view;
         var isHost = s.role === "host";
-        var html = '<details data-lg-panel><summary>Life group' +
-            "</summary>";
-        html += '<p class="safety-hint">Breakouts are the ' +
+        var html = '<details data-lg-panel' +
+            (st.panelOpen || st.congregationId ? " open" : "") +
+            '><summary data-ui-tooltip="Breakouts are the ' +
             "default. A breakout may become a life group — a " +
             "persistent group that lives past the event — when " +
             "the co-host surfaces it and members quietly opt " +
             "in. Nobody votes on forming; you vote only on " +
             "when and where to reconvene. Silence is not " +
             "consent, and leaving is quiet, back to the pool." +
-            "</p>";
+            '">Breakout groups' +
+            (st.congregationLabel
+                ? " · " + esc(st.congregationLabel) : "") +
+            "</summary>";
         if (isHost && !st.congregationId) {
             html += '<div class="safety-row"><input ' +
                 'data-lg-cong-label placeholder="Congregation / ' +
@@ -222,6 +225,14 @@
                 '<button type="button" class="action-btn" ' +
                 'data-lg-cong-create>Set up congregation</button>' +
                 "</div>";
+        }
+        if (isHost && st.congregationId) {
+            html += '<div class="safety-row"><label>Congregation ' +
+                '<input data-lg-cong-rename value="' +
+                esc(st.congregationLabel || "") +
+                '" aria-label="Congregation name"></label>' +
+                '<button type="button" class="action-btn" ' +
+                'data-lg-cong-rename-save>Save name</button></div>';
         }
         if (isHost && st.congregationId && !st.groupId) {
             html += '<div class="safety-row"><input ' +
@@ -234,15 +245,6 @@
                 "to become a life group</label>" +
                 '<button type="button" class="action-btn" ' +
                 'data-lg-group-create>Form breakout</button></div>';
-        }
-        if (!st.groupId) {
-            html += '<div class="safety-row"><input ' +
-                'data-lg-join-id placeholder="Life-group id" ' +
-                'aria-label="Life group id"><input ' +
-                'data-lg-join-token placeholder="Join code" ' +
-                'aria-label="Join code"><button type="button" ' +
-                'class="action-btn" data-lg-join>Rejoin via ' +
-                "link/QR code</button></div>";
         }
         if (v) {
             html += '<p class="safety-hint"><strong>' +
@@ -266,6 +268,44 @@
                     "needs no reason.</p>";
             }
             if (v.you_are === "member") {
+                /* Roster pack (Jason, 2026-12-21): members,
+                   co-host, and shared profiles per the
+                   life-group default / opt-out. */
+                var pack = (s.breakout && s.breakout.groups || [])
+                    .filter(function (g) {
+                        return g.memberIds &&
+                            g.memberIds.indexOf(s.me) >= 0; })[0];
+                if (pack) {
+                    html += '<p class="safety-hint"><strong>' +
+                        "Life-group roster</strong></p><ul>" +
+                        pack.memberIds.map(function (id) {
+                            var m = s.members && s.members[id];
+                            var shared = m && m.share &&
+                                (m.share.lifegroupShare ||
+                                 m.share.audience === "group");
+                            return "<li>" + esc(m ? (m.name ||
+                                "a participant") : "a participant") +
+                                (id === pack.facilitatorId
+                                    ? " (co-host)" : "") +
+                                (id === s.me ? " (you)" : "") +
+                                (m && m.veil ? " · Veiled"
+                                    : shared ? " · profile shared"
+                                    : " · profile not shared") +
+                                "</li>";
+                        }).join("") + "</ul>";
+                }
+                var lgShared = !!(s.share &&
+                    s.share.lifegroupShare);
+                html += '<div class="safety-row"><button ' +
+                    'type="button" class="action-btn" ' +
+                    'data-lg-share-default data-ui-tooltip="' +
+                    "Life-group default: profiles shared with " +
+                    "the co-host and subgroup members. Opt " +
+                    'out any time; Veiled never shares.">' +
+                    (lgShared
+                        ? "Stop sharing with my life group"
+                        : "Share with my life group (default)") +
+                    "</button></div>";
                 html += '<div class="safety-row"><button ' +
                     'type="button" class="action-btn" ' +
                     'data-lg-share>' +
@@ -354,6 +394,11 @@
                             "</li>"; }).join("") + "</ul>";
             }
         }
+        if (isHost && st.groupId) {
+            html += '<div class="safety-row"><button type="button" ' +
+                'class="action-btn primary" data-lg-reconvene ' +
+                'data-ui-tooltip="Bring breakout groups back together; each group reports up in aggregate only — no names, quotes, or ratings.">Reconvene whole room</button></div>';
+        }
         if (isHost && st.roster) {
             html += '<p class="safety-hint"><strong>Life ' +
                 "groups in this congregation</strong> (roster " +
@@ -403,10 +448,45 @@
                     if (r && r.congregation_id) {
                         st.congregationId = r.congregation_id;
                         st.hostKey = r.host_key;
+                        st.congregationLabel =
+                            val("[data-lg-cong-label]") ||
+                            "Congregation";
+                        st.panelOpen = true;
                         saveState(s); render();
-                        say("Congregation set up.");
+                        say("Congregation \u201c" +
+                            st.congregationLabel +
+                            "\u201d set up. Form a breakout " +
+                            "group below.");
                     } else done(r);
                 });
+        } else if (action === "share-default") {
+            var on = !(s.share && s.share.lifegroupShare);
+            if (ctx.setSharing) ctx.setSharing({
+                audience: on ? "host" : "private",
+                scope: (s.share && s.share.scope) || "agenda",
+                detailFields: (s.share &&
+                    s.share.detailFields) || [],
+                cohostOptIn: on, lifegroupShare: on,
+                veiled: !!s.veil });
+            st.panelOpen = true; saveState(s);
+            say(on ? "Sharing with your life group " +
+                    "(co-host + subgroup)."
+                  : "Opted out — profile no longer shared " +
+                    "with your life group.");
+        } else if (action === "cong-rename-save") {
+            st.congregationLabel = val("[data-lg-cong-rename]") ||
+                st.congregationLabel;
+            st.panelOpen = true; saveState(s); render();
+            say("Congregation name saved: " +
+                st.congregationLabel);
+        } else if (action === "reconvene") {
+            st.panelOpen = true; saveState(s); render();
+            say("Reconvening: breakout groups come back " +
+                "together; aggregate report-up only.");
+            if (ctx.sendComment) ctx.sendComment(
+                "[RECONVENE] Host reconvenes the whole room " +
+                "from breakout groups. Each co-host agent " +
+                "reports up in aggregate only.");
         } else if (action === "group-create") {
             post({ action: "lg_group_create",
                 congregation_id: st.congregationId,

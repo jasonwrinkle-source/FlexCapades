@@ -70,9 +70,9 @@ pin("sharp drop cues, small drop does not",
 pin("drop landing positive does not cue",
   pulseCueDecision(pulseAggregate([0, 10, 20]), 6, 80) === null);
 
-pin("one Help & pulse panel with all controls",
+pin("Help disclosure separate from pulse, controls present",
   room.includes("data-room-help-pulse-panel")
-  && room.includes("Help &amp; pulse")
+  && room.includes("data-room-help-disclosure")
   && room.includes("data-room-pulse-clear")
   && room.includes("data-room-send-private-ask")
   && room.includes("data-room-private-catchup")

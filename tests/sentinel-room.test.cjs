@@ -1048,7 +1048,7 @@ const room = require("../app/js/modules/10h-sentinel-room.js");
     "app/css/components/03-scene-sentinel-layout-editor.css", "utf8");
   assert.match(roomSrc, /data-room-details/);
   assert.match(roomSrc, /sx-room-guest-focus/);
-  const guestHtmlAt = roomSrc.indexOf('topicHtml + floorHtml(s) + topicFinderHtml(s) + identityHtml');
+  const guestHtmlAt = roomSrc.indexOf('topicHtml + floorHtml(s) + pulseHtml(s) + topicFinderHtml(s) + identityHtml');
   assert.ok(guestHtmlAt > -1 && guestHtmlAt <
     roomSrc.indexOf("data-room-details", guestHtmlAt),
     "guest topic/widget renders before Room details disclosure");
@@ -1061,7 +1061,7 @@ const room = require("../app/js/modules/10h-sentinel-room.js");
   assert.deepStrictEqual(
     room.defaultJoinShareConsent({ distribution: "host" }, "host-1", {}),
     { audience: "host", scope: "agenda", veiled: false, seq: 1,
-      hostId: "host-1", detailFields: [] },
+      hostId: "host-1", detailFields: [], cohostOptIn: false, lifegroupShare: false },
     "join default: host audience, agenda scope, no detail fields");
   assert.strictEqual(room.defaultJoinShareConsent(
     { distribution: "group" }, "host-1", {}).audience, "host",
@@ -1080,7 +1080,7 @@ const room = require("../app/js/modules/10h-sentinel-room.js");
   assert.deepStrictEqual(
     room.normalizeShareConsent({ audience: "group", scope: "all", seq: 4 },
       { distribution: "host" }),
-    { audience: "private", scope: "all", veiled: false, seq: 4, detailFields: [] },
+    { audience: "private", scope: "all", veiled: false, seq: 4, detailFields: [], cohostOptIn: false, lifegroupShare: false },
     "group choice fails closed in a host-only room");
   assert.strictEqual(room.normalizeShareConsent(
     { audience: "group", scope: "all", veiled: true, seq: 5 },
@@ -1631,12 +1631,14 @@ const room = require("../app/js/modules/10h-sentinel-room.js");
       "room-cap waiting explanation is a hover tip (Jason 2026-12-21)");
     assert.ok(!roomSrc.includes('<p class="safety-hint">At the 25-person window cap'),
       "church-cap grey paragraph moved into the link hover tip");
-    assert.match(roomSrc, /html = controlsHtml \+ mainPromptHtml \+ topicHtml \+ floorHtml\(s\) \+ topicFinderHtml\(s\) \+ identityHtml \+[\s\S]*agendaPreview[\s\S]*shareHtml \+ nudge \+ leaveHtml/,
-      "Room controls drawer underneath QR heading for host/co-host, then Copy prompt, widget, hold-to-talk, Find/Choose, banner, agenda (Jason 2026-12-21)");
+    assert.match(roomSrc, /html = controlsHtml \+ mainPromptHtml \+ topicHtml \+ floorHtml\(s\) \+ pulseHtml\(s\) \+ topicFinderHtml\(s\) \+ identityHtml \+[\s\S]*facilitatorContactHtml\(s\)[\s\S]*shareHtml \+ nudge \+ leaveHtml/,
+      "Room controls drawer underneath QR heading for host/co-host, then Copy prompt, widget, hold-to-talk, pulse below widget, Find/Choose, banner; agenda lives in guide drawer (Jason 2026-12-21)");
+    assert.ok(!/agendaPreview \+ shareHtml|identityHtml \+[\s\S]{0,200}agendaPreview/.test(roomSrc),
+      "agenda preview no longer duplicated on main surface");
     assert.match(roomSrc, /facilitatorHtml \+ headerHtml \+ lobbyHtml \+ waitingHtml \+ pendingHtml \+[\s\S]*breakoutHtml\(s, "controls"\)/,
       "QR/header, approvals and voice setup live in drawer");
-    assert.match(roomSrc, /data-room-mcp-main[\s\S]*data-room-mcp-copy[^>]*>Copy prompt for AI</,
-      "main button labelled Copy prompt for AI");
+    assert.match(roomSrc, /data-room-mcp-main[\s\S]*data-room-mcp-copy[^>]*>Facilitate room</,
+      "main button labelled Facilitate room");
     assert.match(roomSrc, /var mainPromptHtml = s\.role === "host" \? mcpPanelHtml\(s\) : "";/,
       "copy prompt forefront for host only; co-host/guest gain no authority");
     assert.match(roomSrc, /function mcpPanelHtml\(s\) \{\s*\n\s*if \(!s \|\| s\.role !== "host"\) return "";/,

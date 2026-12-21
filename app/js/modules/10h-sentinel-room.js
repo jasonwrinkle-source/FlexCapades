@@ -468,6 +468,18 @@
         out.detailFields = (Array.isArray(raw.detailFields) ? raw.detailFields : [])
             .filter(function (f) { return PROFILE_DETAIL_FIELDS.indexOf(f) >= 0; });
         if (veiled || audience === "private") out.detailFields = [];
+        /* Co-hosts receive shared profile/ratings ONLY on
+           explicit opt-in (Jason, 2026-12-21): host is the
+           default audience with opt-out; co-hosts are less
+           tied to the organization, so never by default. */
+        out.cohostOptIn = !veiled && audience !== "private" &&
+            raw.cohostOptIn === true;
+        /* Life-group reversal (Jason, 2026-12-21): once a
+           breakout becomes a life group, profiles are shared
+           by default with the co-host and subgroup members.
+           Opt-out/revocation preserved; Veiled never. */
+        out.lifegroupShare = !veiled && audience !== "private" &&
+            raw.lifegroupShare === true;
         return out;
     }
     function agendaTopicIds(s) {
@@ -496,7 +508,17 @@
         var senderAdmitted = senderId === s.hostId || !!(sender && sender.admitted);
         if (!senderAdmitted) return false;
         if (consent.audience === "host") {
-            if (s.role !== "host") return false;
+            if (s.role !== "host") {
+                if (consent.cohostOptIn === true && isCohost(s))
+                    return true;
+                if (consent.lifegroupShare === true &&
+                        s.breakout && breakoutActive(s)) {
+                    var mine = ownBreakoutGroup(s);
+                    return !!(mine && mine.memberIds &&
+                        mine.memberIds.indexOf(senderId) >= 0);
+                }
+                return false;
+            }
             if (consent.hostId) return consent.hostId === s.me;
             // Legacy consent named no host; after a succession it
             // cannot be assumed to mean the new host.
@@ -597,7 +619,8 @@
         consent = normalizeShareConsent(consent, null);
         if (consent.veiled) return "Veiled — private";
         if (consent.audience === "private") return "private";
-        return "sharing with " + (consent.audience === "group" ? "the group" : "the host & facilitator") +
+        return "sharing with " + (consent.audience === "group" ? "the group"
+            : "the host & facilitator" + (consent.cohostOptIn ? " + co-hosts (opted in)" : "")) +
             " · " + (consent.scope === "all" ? "all-map" : "agenda topics") +
             (consent.detailFields.length ? " · profile: " + consent.detailFields.join(", ") : "");
     }
@@ -6574,7 +6597,7 @@
                rating starts. Tap to enlarge for scanning. The old
                copies beside Connect chat AI and big under Room
                controls were the same join link — both removed. */
-            '<div data-room-join-qr-top hidden></div></div>' +
+            '<details class="sentinel-disclosure" data-room-qr-disclosure hidden><summary data-ui-tooltip="Join QR for this room. Collapsed once the room is running; open it when someone needs to join.">Join QR</summary><div data-room-join-qr-top hidden></div></details></div>' +
             '<div data-room-home>' +
             /* Start/Join live only in Stager (Jason,
                2026-12-19). Session with no room points there;
@@ -7362,6 +7385,25 @@
         card.querySelector("[data-room-qr-scan]").addEventListener("click", function () {
             startRoomQrScan(card);
         });
+        var agendaSlotEl = document.getElementById("gwRoomAgendaSlot");
+        if (agendaSlotEl && !agendaSlotEl._sxWired) {
+            agendaSlotEl._sxWired = true;
+            agendaSlotEl.addEventListener("click", function (ev) {
+                var t = ev.target;
+                if (!t || !t.matches || !ui.session) return;
+                if (t.matches("[data-room-advance]")) {
+                    if (ui.session.role === "host") advance();
+                    else sendCohostIntent("advance", { dir: 1 });
+                } else if (t.matches("[data-room-back]")) {
+                    if (ui.session.role === "host") advance(-1);
+                    else sendCohostIntent("advance", { dir: -1 });
+                } else if (t.matches("[data-room-agenda-focus]")) {
+                    var tid = t.getAttribute("data-room-agenda-focus");
+                    if (tid && ui.session.role === "host") focusTopic(tid, { source: "host" });
+                    else if (tid) sendCohostIntent("focus_topic", { topicId: tid });
+                }
+            });
+        }
         card.addEventListener("click", function (ev) {
             var slot = ev.target && ev.target.closest
                 ? ev.target.closest("[data-room-join-qr-top]") : null;
@@ -7631,7 +7673,7 @@
                             sendComment: sendRoomComment });
                 }
             }
-            else if (t.matches("[data-lg-cong-create],[data-lg-group-create],[data-lg-join],[data-lg-surface],[data-lg-optin],[data-lg-leave],[data-lg-share],[data-lg-vote],[data-lg-culminate],[data-lg-park],[data-lg-agent-invite],[data-lg-flag]")) {
+            else if (t.matches("[data-lg-cong-create],[data-lg-group-create],[data-lg-join],[data-lg-surface],[data-lg-optin],[data-lg-leave],[data-lg-share],[data-lg-vote],[data-lg-culminate],[data-lg-park],[data-lg-agent-invite],[data-lg-flag],[data-lg-cong-rename-save],[data-lg-reconvene],[data-lg-share-default]")) {
                 var lgAction = t.hasAttribute("data-lg-cong-create") ? "cong-create"
                     : t.hasAttribute("data-lg-group-create") ? "group-create"
                     : t.hasAttribute("data-lg-join") ? "join"
@@ -7643,12 +7685,17 @@
                     : t.hasAttribute("data-lg-culminate") ? "culminate"
                     : t.hasAttribute("data-lg-park") ? "park"
                     : t.hasAttribute("data-lg-flag") ? "flag"
+                    : t.hasAttribute("data-lg-cong-rename-save") ? "cong-rename-save"
+                    : t.hasAttribute("data-lg-reconvene") ? "reconvene"
+                    : t.hasAttribute("data-lg-share-default") ? "share-default"
                     : "agent-invite";
                 if (typeof window !== "undefined" && window.SX &&
                         window.SX.sxLifeGroups) {
                     window.SX.sxLifeGroups.handle(lgAction, t, card,
                         ui.session, { status: status,
                             render: function () { renderLive(true); },
+                            sendComment: sendRoomComment,
+                            setSharing: setSharing,
                             post: mcpPost });
                 }
             }
@@ -7690,9 +7737,8 @@
             }
             else if (t.matches("[data-flow-record-commitment]")) {
                 var fct = card.querySelector("[data-flow-commitment-text]");
-                var fcc = card.querySelector("[data-flow-commitment-confirm]");
-                if (fct) recordCommitment(fct.value, !!(fcc && fcc.checked)).then(function (res) {
-                    if (res.ok) { fct.value = ""; if (fcc) fcc.checked = false; }
+                if (fct) recordCommitment(fct.value, true).then(function (res) {
+                    if (res.ok) fct.value = "";
                 });
             }
             else if (t.matches("[data-flow-commitment-response]")) {
@@ -7851,6 +7897,14 @@
                 else status("Choose your expected seat first, or stay unregistered — joining as yourself is fine.");
             }
             else if (t.matches("[data-room-own-receipt]")) copyOwnReceipt(card);
+            else if (t.matches("[data-room-share-choice]")) {
+                var choice = t.getAttribute("data-room-share-choice");
+                var curShare = normalizeShareConsent(ui.session.share, ui.session.info);
+                setSharing({ audience: choice === "cohost" ? "host" : choice,
+                    scope: curShare.scope, detailFields: curShare.detailFields,
+                    lifegroupShare: choice !== "private" && curShare.lifegroupShare,
+                    cohostOptIn: choice === "cohost", veiled: false });
+            }
             else if (t.matches("[data-room-share-revoke]")) {
                 setSharing({ audience: "private", scope: ui.session.share.scope, veiled: ui.session.veil });
             }
@@ -8007,13 +8061,15 @@
             if (t.matches("[data-room-split-primary]")) { setSplitSettings({primary:t.value}); return; }
             if (t.matches("[data-room-split-mix]")) { setSplitSettings({mix:t.value}); return; }
             if (t.matches("[data-room-split-size]")) { setSplitSettings({size:Math.max(3,Math.min(20,Number(t.value)||10))}); return; }
-            if (t.matches("[data-room-share-audience],[data-room-share-scope],[data-room-share-veil],[data-room-share-detail],[data-room-presentation-level]")) {
+            if (t.matches("[data-room-share-audience],[data-room-share-scope],[data-room-share-veil],[data-room-share-detail],[data-room-share-cohost],[data-room-presentation-level]")) {
                 var audience = card.querySelector("[data-room-share-audience]");
                 var scope = card.querySelector("[data-room-share-scope]");
                 var veil = card.querySelector("[data-room-share-veil]");
+                var cohostBox = card.querySelector("[data-room-share-cohost]");
                 setSharing({
                     audience: audience ? audience.value : "private",
                     scope: scope ? scope.value : "agenda",
+                    cohostOptIn: !!(cohostBox && cohostBox.checked),
                     veiled: !!(veil && veil.checked),
                     detailFields: Array.prototype.map.call(
                         card.querySelectorAll("[data-room-share-detail]:checked"),
@@ -10070,14 +10126,13 @@
               noun + ' in the anonymous aggregate only ' +
               '(off by default; bands only, nobody named, ' +
               'nothing stored)</label>';
-        return '<p class="safety-hint" data-room-profile-heat>' +
+        return '<p class="safety-hint" data-room-profile-heat ' +
+            'data-ui-tooltip="Your profile\u2019s current ' + noun +
+            ' level, set on your profile tab' +
+            (heat.isGroup ? "; group level, lower of members" : "") +
+            '. Shown here for context — it is not a discussion slider and not a summary of the sliders above.">' +
             "<strong>" + noun + "</strong> " +
-            esc(String(heat.zone)) + " (" +
-            esc(String(heat.value)) + ")" +
-            (heat.isGroup ? " — group level, lower of members" : "") +
-            " · your profile's current level, set on your " +
-            "profile tab; shown here, not a discussion slider.</p>" +
-            share;
+            esc(String(heat.zone)) + "</p>" + share;
     }
     function pulseEnduranceNoun() {
         var T = (typeof window !== "undefined" &&
@@ -10088,10 +10143,10 @@
     function pulseSliderHtml(s, key, label, lowLabel, highLabel) {
         var v = s.myPulse ? s.myPulse[key] : null;
         var unset = v === null || v === undefined;
-        return '<label class="safety-hint" style="display:block">' +
+        return '<label class="safety-hint sx-pulse-row">' +
             "<strong>" + esc(label) + "</strong> " +
             (unset ? "<em>not set</em>" : esc(String(v))) +
-            '<span style="display:flex;align-items:center;gap:6px">' +
+            '<span class="sx-pulse-track">' +
             "<span>" + lowLabel + "</span>" +
             '<input type="range" min="-100" max="100" step="5" ' +
             'style="flex:1' + (unset ? ";opacity:.45" : "") + '" ' +
@@ -10123,20 +10178,19 @@
                "Dissertation defense"];
         var v = s.myPulse ? depthValue(s.myPulse.depth) : null;
         var unset = v === null;
-        return '<label class="safety-hint" style="display:block">' +
+        return '<label class="safety-hint sx-pulse-row" ' +
+            'data-ui-tooltip="The level you want: lower if it is going over your head, higher if it feels too shallow. Aggregate only; nobody is named.">' +
             "<strong>" + esc(label) + "</strong> " +
             (unset ? "<em>not set</em>"
                 : esc(v + " \u00b7 " + String(levels[v - 1]))) +
-            '<span style="display:flex;align-items:center;gap:6px">' +
+            '<span class="sx-pulse-track">' +
             "<span>" + esc(String(levels[0])) + "</span>" +
             '<input type="range" min="1" max="5" step="1" ' +
             'style="flex:1' + (unset ? ";opacity:.45" : "") + '" ' +
             'data-room-depth value="' + (unset ? 3 : v) +
             '" aria-label="Desired ' + esc(label) + ' level">' +
             "<span>" + esc(String(levels[4])) + "</span></span>" +
-            "The level you want: lower if it is going over " +
-            "your head, higher if it feels too shallow. " +
-            "Aggregate only; nobody is named.</label>";
+            "</label>";
     }
     function dispatchPrivateAnswerAsHost(pa) {
         var s = ui.session;
@@ -10437,8 +10491,8 @@
             return Promise.resolve({ ok: false });
         }
         if (!confirmed) {
-            status("Tick the confirm box — commitments are " +
-                "recorded only when you confirm them.", true);
+            status("Commitments are recorded only by the " +
+                "person who made them.", true);
             return Promise.resolve({ ok: false });
         }
         return sendFlow({ kind: "commitment",
@@ -10587,11 +10641,7 @@
                 }
             });
         }
-        return '<p class="safety-hint"><strong>Question queue' +
-            '</strong> — queue a question mid-conversation for ' +
-            'the group, or privately. If discussion answers ' +
-            'it, the facilitator marks it and <em>you</em> ' +
-            'confirm before it clears.</p>' +
+        return '<p class="safety-hint"><strong data-ui-tooltip="Queue a question mid-conversation for the group, or privately. If discussion answers it, the facilitator marks it and you confirm before it clears.">Question queue</strong></p>' +
             ((s.role === "host" || isBreakoutFacilitator(s)) &&
                 privateCount
                 ? '<p class="safety-hint">' + privateCount +
@@ -10615,34 +10665,41 @@
             '</select>' +
             '<button type="button" class="action-btn" ' +
             'data-flow-queue-question>Queue question</button></div>' +
-            '<p class="safety-hint"><strong>Moments</strong> — ' +
-            'one tap, anonymous aggregate only.</p>' +
+            '<p class="safety-hint"><strong data-ui-tooltip="Mark how this moment landed. One tap, anonymous aggregate only — the facilitator sees a band, never names.">How this moment landed</strong></p>' +
             markerCue +
             '<div class="safety-row">' +
             '<button type="button" class="action-btn" ' +
             'data-flow-marker="agreement">That landed</button>' +
             '<button type="button" class="action-btn" ' +
             'data-flow-marker="tension">Tension here</button></div>' +
-            '<p class="safety-hint"><strong>Commitments</strong>' +
-            ' — recorded only when you confirm; nobody is ' +
-            'volunteered.</p>' +
+            '<p class="safety-hint"><strong data-ui-tooltip="Per-topic: attaches to the topic on screen now. Write your because first, then tap the one that fits; recorded in your words, confirmed by you.">On this topic' +
+            (s.focus ? ": " + esc(topicLabel(s.focus.topicId)) : "") +
+            '</strong></p>' +
+            '<textarea data-conv-changed-text rows="2" ' +
+            'maxlength="500" style="width:100%" placeholder="' +
+            'Because\u2026 (your words, confirmed by you)" ' +
+            'aria-label="Changed mind because"></textarea>' +
+            '<div class="safety-row">' +
+            '<button type="button" class="action-btn" data-conv-changed="moved">I moved</button>' +
+            '<button type="button" class="action-btn" data-conv-changed="learned">I learned</button>' +
+            '<button type="button" class="action-btn" data-conv-changed="unconvinced">I am unconvinced</button></div>' +
+            '<p class="safety-hint"><strong data-ui-tooltip="Promises people made in this session, and any carried over from before — who promised what. Recorded only by the person who made it; nobody is volunteered.">Commitments made in this session</strong></p>' +
             (proposals
                 ? '<ul class="gw-link-log">' + proposals +
                   "</ul>" : "") +
             (commitments
                 ? '<ul class="gw-link-log" data-flow-commitments>' +
-                  commitments + "</ul>" : "") +
+                  commitments + "</ul>"
+                : '<p class="safety-hint">None yet — when someone promises something, it is recorded here with their name.</p>') +
             '<textarea data-flow-commitment-text rows="2" ' +
             'maxlength="500" style="width:100%" ' +
-            'placeholder="My commitment" ' +
+            'placeholder="I will…" ' +
             'aria-label="My commitment"></textarea>' +
-            '<label class="safety-hint" style="display:block">' +
-            '<input type="checkbox" data-flow-commitment-confirm> ' +
-            'This is my commitment — record it</label>' +
             '<div class="safety-row">' +
             '<button type="button" class="action-btn" ' +
+            'data-ui-tooltip="Records this as your commitment, under your name, for follow-through. One click is the confirmation." ' +
             'data-flow-record-commitment>' +
-            'Record my commitment</button></div>';
+            'Record commitment</button></div>';
     }
     function privateAskHtml(s) {
         if (s.role !== "host" && !s.admitted) return "";
@@ -10672,47 +10729,78 @@
                     (s.questions || []).filter(function (q) {
                         return s.focus && q.id === s.focus.topicId;
                     })[0] || null }) : "") +
-            '<p class="safety-hint"><strong>Help &amp; pulse</strong></p>' +
-            pulseCue +
-            pulseSliderHtml(s, "enjoyment", "Enjoyment",
-                "not enjoying this", "enjoying this") +
-            pulseSliderHtml(s, "endurance", pulseEnduranceNoun(),
-                "running low", "could keep going") +
-            depthControlHtml(s) +
-            profileHeatHtml(s) +
-            '<div class="safety-row">' +
-            '<button type="button" class="action-btn" ' +
-            'data-room-pulse-clear>Clear pulse</button></div>' +
-            '<p class="safety-hint">Pulse is how the discussion ' +
-            'itself is going — not a topic rating. Enjoyment is ' +
-            'liking this; ' + esc(pulseEnduranceNoun()) +
-            ' is stamina to keep going — ' +
-            'you can enjoy it and still be running low. Unset until ' +
-            'you move a slider; missing is not neutral. Only an ' +
-            'aggregate can cue the facilitator, only if enough ' +
-            'people signal; nobody is named and nothing is stored.</p>' +
-            '<p class="safety-hint"><strong>Ask the facilitator privately</strong> — ' +
-            "only the AI sees it" + (s.veil ? ", sent anonymously (Veil on)" : "") +
-            ". Not broadcast, not spoken, not shown on the host screen. " +
-            "The facilitator phone relays it sealed.</p>" + relay +
+            '<details class="sentinel-disclosure" data-room-help-disclosure>' +
+            '<summary data-ui-tooltip="Help in this room: ask the facilitator privately, catch up, signal you are lost. How the discussion itself is going lives in How it\u2019s going, right below the widget."><strong>Help</strong></summary>' +
+            pulseCue + relay +
             (list ? '<ul class="gw-link-log" data-room-private-asks>' + list + "</ul>" : "") +
-            '<textarea data-room-private-ask-text rows="2" maxlength="1000" style="width:100%" ' +
-            'placeholder="Your private question for the facilitator" aria-label="Private question for the facilitator"></textarea>' +
-            '<div class="safety-row"><button type="button" class="action-btn" data-room-send-private-ask>Ask privately</button>' +
-            '<button type="button" class="action-btn" data-room-private-catchup>Re-explain / catch me up</button>' +
-            '<button type="button" class="action-btn" data-room-im-lost>I\u2019m lost</button>' +
+            '<div class="safety-row"><button type="button" class="action-btn" data-room-private-catchup data-ui-tooltip="Catch-up is answered only to you.">Re-explain / catch me up</button>' +
+            '<button type="button" class="action-btn" data-room-im-lost data-ui-tooltip="Sends no text and names nobody: the facilitator is cued to recap only if enough people signal within a few minutes.">I\u2019m lost</button>' +
             '<button type="button" class="action-btn" data-conv-misheard>You didn\u2019t get me</button>' +
-            '<button type="button" class="action-btn" data-conv-private-channel>Side conversation</button></div>' +
-            '<p class="safety-hint">Catch-up is answered only to you. ' +
-            '\u201cI\u2019m lost\u201d sends no text and names nobody: ' +
-            'the facilitator is cued to recap only if enough people ' +
-            'signal within a few minutes.</p>' +
+            '<button type="button" class="action-btn" data-conv-private-channel>Side conversation</button></div></details>' +
             flowLedgerHtml(s) + breakoutDecisionHtml(s) +
             (typeof window !== "undefined" && window.SX &&
              window.SX.sxConvergence
                 ? window.SX.sxConvergence.panelHtml(s,
                     { isFacilitator: isBreakoutFacilitator(s) })
                 : "") + '</div>';
+    }
+
+    /* Pulse surfaces right below the widget under its own
+       disclosure triangle (Jason, 2026-12-21) — not buried in
+       the Help panel below the comments. */
+    function pulseHtml(s) {
+        if (s.role !== "host" && !s.admitted) return "";
+        var pulseOpen = ui._pulseDisclosureOpen;
+        if (pulseOpen == null) {
+            try { pulseOpen = sxLocalStore().get("sxPulseDisclosureOpen") !== "0"; }
+            catch (e) { pulseOpen = true; }
+        }
+        return '<div class="sx-pulse-head"><details class="sentinel-disclosure" data-room-pulse-disclosure' +
+            (pulseOpen ? " open" : "") + '>' +
+            '<summary data-ui-tooltip="How the discussion itself is going, not a topic rating. Pulse is how the discussion itself is going — not a topic rating. Enjoyment is liking this; ' +
+            esc(pulseEnduranceNoun()) +
+            ' is stamina to keep going — you can enjoy it and still be running low. Unset until you move a slider; missing is not neutral. Only an aggregate can cue the facilitator, only if enough people signal; nobody is named and nothing is stored."><strong>How it\u2019s going</strong></summary>' +
+            pulseSliderHtml(s, "enjoyment", "Enjoyment",
+                "not enjoying this", "enjoying this") +
+            pulseSliderHtml(s, "endurance", pulseEnduranceNoun(),
+                "running low", "could keep going") +
+            depthControlHtml(s) +
+            profileHeatHtml(s) + '</details>' +
+            '<button type="button" class="action-btn" data-ui-tooltip="Clear your pulse sliders back to unset. Missing is not neutral; nobody is named and nothing is stored." ' +
+            'data-room-pulse-clear>Clear pulse</button></div>';
+    }
+
+    /* One grouped facilitator-contact area (Jason, 2026-12-21):
+       comment and private ask share ONE text entry — type once,
+       the button chooses the channel, and the privacy line at
+       the buttons makes the distinction unmistakable at the
+       send moment. The shared field carries both legacy data
+       attributes so existing send/draft handlers read it. */
+    function facilitatorContactHtml(s) {
+        if (s.role !== "host" && !s.admitted) return "";
+        var contactOpen = false;
+        try { contactOpen = sxLocalStore().get("sxFacilitatorDisclosureOpen") === "1"; } catch (e) { /* storage unavailable: default stands */ }
+        return '<details class="sentinel-disclosure" data-room-facilitator-disclosure' +
+            (contactOpen ? " open" : "") +
+            '><summary data-ui-tooltip="Comment (host and facilitator see it) or ask privately (only the AI sees it) — one field, the button chooses.">Contact the facilitator</summary>' +
+            '<section data-room-facilitator-contact aria-label="Contact the facilitator">' +
+            commentHtml(s) +
+            '<textarea data-room-facilitator-text data-room-comment-text data-room-private-ask-text rows="2" maxlength="1000" style="width:100%" ' +
+            'placeholder="Type once — then choose how it is sent" aria-label="Message for the facilitator"></textarea>' +
+            '<div class="safety-row">' +
+            '<button type="button" class="action-btn primary" data-room-send-comment ' +
+            'data-ui-tooltip="Comment: the host and facilitator see it' +
+            (s.veil ? ", sent anonymously (Veil on)" : ", sent as " + esc(s.name || "you")) +
+            '. Recorded on your device and in your receipt.">Send comment</button>' +
+            '<button type="button" class="action-btn" data-room-send-private-ask ' +
+            'data-ui-tooltip="Private ask: only the AI sees it' +
+            (s.veil ? ", sent anonymously (Veil on)" : "") +
+            '. Not broadcast, not spoken, not shown on the host screen. The facilitator phone relays it sealed.">Ask privately</button>' +
+            '</div>' +
+            '<p class="safety-hint" data-room-facilitator-privacy>Comment = host &amp; facilitator see it' +
+            (s.veil ? " (anonymous, Veil on)" : " as " + esc(s.name || "you")) +
+            ' · Ask privately = only the AI sees it, never the host screen.</p>' +
+            privateAskHtml(s) + '</section></details>';
     }
 
     /* LLM as context-sensitive help (Jason, 2026-12-19): a
@@ -12019,9 +12107,15 @@
         if (m.serverContract && m.mcpRoomCode) {
             bits.push("MCP room code: " + m.mcpRoomCode + " (the connection secret rides in the copied prompt).");
         } else if (m.bindingCode) bits.push("Connection code: " + m.bindingCode + ".");
-        if (m.expiresAt) bits.push("Expires: " + m.expiresAt + ".");
-        if (m.lastEventAt) bits.push("Last topic event: " + m.lastEventAt + ".");
         if (m.error) bits.push(m.error);
+        return bits.join(" ");
+    }
+    function mcpStatusTip() {
+        var m = ui.mcp, bits = [];
+        if (!m) return "Add the Capades connector once in your chat AI, then connect this room. Guests need only the QR.";
+        if (m.expiresAt) bits.push("Connection expires: " + m.expiresAt + ".");
+        if (m.lastEventAt) bits.push("Last topic event: " + m.lastEventAt + ".");
+        bits.push("Copying a prompt connects the chat AI automatically; paste it into a chat whose host account has the Capades connector (added once).");
         return bits.join(" ");
     }
     function updateMcpPanel() {
@@ -12029,7 +12123,8 @@
         // widget under someone's finger.
         if (!ui.root) return;
         var statusEl = ui.root.querySelector("[data-room-mcp-status]");
-        if (statusEl) statusEl.textContent = mcpStatusText();
+        if (statusEl) { statusEl.textContent = mcpStatusText();
+            statusEl.setAttribute("data-ui-tooltip", mcpStatusTip()); }
         var copyBtn = ui.root.querySelector("[data-room-mcp-copy]");
         if (copyBtn) copyBtn.disabled = false; // copy auto-creates the binding
         var stopBtn = ui.root.querySelector("[data-room-mcp-stop]");
@@ -12044,10 +12139,10 @@
            auto width, standard padding/font. Host-only. */
         return '<div class="safety-card" data-room-mcp data-room-mcp-main><div>' +
             '<h4 data-ui-tooltip="Add the Capades connector once in your chat AI, then connect this room. Guests need only the QR.">Connect chat AI (MCP)</h4>' +
-            '<p class="safety-hint" data-room-mcp-status role="status" aria-live="polite">' + esc(mcpStatusText()) + "</p>" +
+            '<p class="safety-hint" data-room-mcp-status role="status" aria-live="polite" data-ui-tooltip="' + esc(mcpStatusTip()) + '">' + esc(mcpStatusText()) + "</p>" +
             '<div class="safety-row">' +
-            '<button type="button" class="action-btn primary" data-room-mcp-copy data-ui-tooltip="Connects automatically; paste into your chat AI.">Copy prompt for AI</button>' +
-            '<button type="button" class="action-btn primary" data-room-interview-me data-ui-tooltip="Copies the MCP-bound interview prompt.">Interview Me</button>' +
+            '<button type="button" class="action-btn primary" data-room-mcp-copy data-ui-tooltip="Copy the room-facilitation prompt: paste into your chat AI and it facilitates this room, moving every phone as topics change.">Facilitate room</button>' +
+            '<button type="button" class="action-btn primary" data-room-interview-me data-ui-tooltip="Copy the interview prompt: paste into your chat AI and it interviews you, gathering your ratings one topic at a time.">Interview me</button>' +
             '<button type="button" class="action-btn" data-room-mcp-stop' +
             (ui.mcp && ui.mcp.bindingId && !ui.mcp.stopped ? "" : " hidden") + ">Disconnect chat AI</button>" +
             "</div>" +
@@ -14237,12 +14332,12 @@
                 return '<p class="safety-hint" data-room-breakout-controls>Subgroups and voice setup are host controls. Join voice from the main room surface when the host enables it.</p>';
             }
             return '<p class="safety-hint" data-room-breakout-controls>' +
-                '<button type="button" class="action-btn" data-room-breakout-start data-ui-tooltip="' + tip + '">Split into subgroups (5-10)</button>' +
+                '<button type="button" class="action-btn" data-room-breakout-start data-ui-tooltip="' + tip + '">Split into breakout groups (5-10)</button>' +
                 voiceHtml(s, "controls") + '</p>';
         }
         var own = ownBreakoutGroup(s);
         var html = '<p class="safety-hint" data-room-breakout><strong data-ui-tooltip="' + tip + '">' +
-            (breakoutActive(s) ? "Subgroups" : "Reconvened") + "</strong>";
+            (breakoutActive(s) ? "Breakout groups" : "Reconvened") + "</strong>";
         if (own) {
             var names = own.memberIds.map(function (id) {
                 var m = s.members[id];
@@ -14252,7 +14347,7 @@
             }).join(", ");
             html += " · " + esc(own.label) + ": " + names;
         } else if (s.role === "host") {
-            html += " · " + s.breakout.groups.length + " subgroups";
+            html += " · " + s.breakout.groups.length + " breakout groups";
         }
         if (breakoutActive(s) && isBreakoutFacilitator(s) && s.role !== "host") {
             /* Subgroup copy is that facilitator's main button:
@@ -14265,6 +14360,21 @@
             html += ' <button type="button" class="action-btn primary" data-room-breakout-reconvene data-ui-tooltip="Whole room together; pooled shape in the overlay.">Reconvene whole room</button>';
         }
         html += voiceHtml(s, controls ? "controls" : "main");
+        if (!controls && breakoutActive(s) && s.role !== "host" && !s.veil) {
+            var bConsent = normalizeShareConsent(s.share, s.info);
+            html += '<span data-room-breakout-sharing> Profile sharing' +
+                (bConsent.lifegroupShare
+                    ? " (life group: shared with co-host + subgroup by default; Private opts out)" : "") + ': ' +
+                '<button type="button" class="action-btn" data-room-share-choice="host" data-ui-tooltip="Default: shared with the host for full use. Opt out with Private.">Host' +
+                (bConsent.audience === "host" && !bConsent.cohostOptIn ? " \u2713" : "") + '</button>' +
+                '<button type="button" class="action-btn" data-room-share-choice="cohost" data-ui-tooltip="Opt in: also share with co-hosts. They never receive it by default.">+ Co-hosts' +
+                (bConsent.cohostOptIn ? " \u2713" : "") + '</button>' +
+                (roomShareCeiling(s.info) === "group"
+                    ? '<button type="button" class="action-btn" data-room-share-choice="group" data-ui-tooltip="Opt in: share with the whole group.">Whole group' +
+                      (bConsent.audience === "group" ? " \u2713" : "") + '</button>' : "") +
+                '<button type="button" class="action-btn" data-room-share-choice="private" data-ui-tooltip="Opt out: share nothing; revokes the shared copy.">Private' +
+                (bConsent.audience === "private" ? " \u2713" : "") + '</button></span>';
+        }
         return html + "</p>" + (controls ? canonicalFilterHtml(s) : "");
     }
     function voiceConsentHostHtml(s) {
@@ -14858,14 +14968,14 @@
     }
     function ixContent(x) {
         if (!x || !x.cards) return '<button class="action-btn" type="button" data-ix-action="join">Open session cards</button>';
-        var html = (x.group ? '<h3>Subgroup cards</h3>' : '<h3>Session cards</h3>') + '<p>Replies go to the card creator’s chat, including anyone who can see it. Shared answers are visible to everyone who joins. Party content is visible to the service. Private cards require a local facilitator bridge. Cards expire at session close. Copies in chat may remain.</p>' +
+        var html = (x.group ? '<h3 data-ui-tooltip="Interactive cards your subgroup facilitator sent. Answer inside each card below — the card itself is not a button. Replies go to the card creator’s chat; shared answers are visible to everyone who joins; cards expire at session close.">Subgroup cards</h3>' : '<h3 data-ui-tooltip="Interactive cards the facilitator sent to this room. Answer inside each card below — the card itself is not a button. Replies go to the card creator’s chat, including anyone who can see it; shared answers are visible to everyone who joins; party content is visible to the service; private cards require a local facilitator bridge; cards expire at session close; copies in chat may remain.">Session cards</h3>') +
             '<button class="action-btn" type="button" data-ix-action="leave">Disconnect cards</button>' +
             '<details><summary>🔒 Private AI connection</summary><p>For browser-only questions, use Private word. The optional AI connection needs a local bridge. Only give this public invitation to the intended facilitator using the local bridge. Compare the verification code directly before sharing sensitive replies. Their AI provider can read replies.</p><code style="overflow-wrap:anywhere">' +
             esc(x.endpoint && x.endpoint.id) + '</code>' +
             (x.verify ? '<p>Compare on both devices</p><code>'+esc(x.verify)+'</code><p><button type="button" data-ix-action="verify">Show verification QR</button></p>' : '')+'</details>';
         ["recipient","party"].forEach(function (scope) {
             x.cards[scope].forEach(function (c,index) {
-                html += '<section data-ix-draft="'+scope+'-'+esc(c.id)+'-'+Number(c.revision)+'" data-ix-scope="'+scope+'" data-ix-index="'+index+'"><h4>'+
+                html += '<section class="sx-ix-card" data-ix-draft="'+scope+'-'+esc(c.id)+'-'+Number(c.revision)+'" data-ix-scope="'+scope+'" data-ix-index="'+index+'"><h4>'+
                     (scope === "recipient" ? "🔒 Private · " : "Party · ") + esc(c.title) + '</h4><p>'+esc(c.text)+'</p>';
                 var open = c.status === "open" && !c.answered;
                 if (c.kind === "map" && c.points && c.points.length) {
@@ -15048,14 +15158,9 @@
                 }).join("") + "</ul>";
         }
         return '<div data-room-comment-panel>' +
-            '<p class="safety-hint"><strong title="Recorded on your device and in your receipt.">Comment to the facilitator</strong> — ' +
-            (s.veil ? "sent anonymously (Veil on)" : "sent as " + esc(s.name || "you")) +
-            "</p>" + list +
-            '<textarea data-room-comment-text rows="2" maxlength="500" style="width:100%" ' +
-            'placeholder="Type a comment, or use Hold to talk above" aria-label="Comment to the facilitator"></textarea>' +
-            '<div class="safety-row">' +
-            '<button type="button" class="action-btn primary" data-room-send-comment>Send comment</button>' +
-            "</div></div>";
+            '<p class="safety-hint"><strong title="Recorded on your device and in your receipt.">Comment to the facilitator</strong> / ' +
+            '<strong title="Only the AI sees it. Not broadcast, not spoken, not shown on the host screen.">Ask the facilitator privately</strong></p>' +
+            list + "</div>";
     }
     function nudgeHtml(s) {
         if (s.role !== "host" && !s.admitted) return "";
@@ -15144,6 +15249,8 @@
             '<select data-room-share-audience>' + audienceOptions + '</select></label>' +
             '<label class="safety-pre-item"><input type="checkbox" data-room-share-veil' +
             (s.veil ? " checked" : "") + '> <span>Veil — private values + completion</span></label>' +
+            '<label class="safety-pre-item" data-ui-tooltip="Co-hosts are less tied to the organization, so they receive your shared profile and ratings only if you opt in here. Host sharing is the default; opt out above any time."><input type="checkbox" data-room-share-cohost' +
+            (consent.cohostOptIn ? " checked" : "") + '> <span>Also share with co-hosts (opt-in)</span></label>' +
             '<button type="button" class="action-btn" data-room-share-revoke' +
             (consent.audience === "private" && !s.veil ? " disabled" : "") +
             '>Revoke sharing</button></div>' +
@@ -15396,6 +15503,15 @@
         var s = ui.session;
         var show = !!(s && canControlRoom(s));
         card.classList.toggle("sx-room-can-control", show);
+        var qrDisc = card.querySelector("[data-room-qr-disclosure]");
+        if (qrDisc && !qrDisc._wired) {
+            qrDisc._wired = true;
+            try { qrDisc.open = sxLocalStore().get("sxQrDisclosureOpen") !== "0"; } catch (e) { /* storage unavailable: default stands */ }
+            qrDisc.addEventListener("toggle", function () {
+                try { sxLocalStore().set("sxQrDisclosureOpen", qrDisc.open ? "1" : "0"); } catch (e) { /* storage unavailable: default stands */ }
+            });
+        }
+        if (qrDisc) qrDisc.hidden = !show;
         if (!show) {
             slot.hidden = true;
             slot.classList.remove("is-enlarged");
@@ -15504,7 +15620,25 @@
             live.querySelector("[data-room-details]").open);
         var agendaWasOpen = !!(live.querySelector("[data-room-agenda-preview]") &&
             live.querySelector("[data-room-agenda-preview]").open);
+        if (!live._widgetDiscWired) {
+            live._widgetDiscWired = true;
+            live.addEventListener("toggle", function (ev) {
+                if (!ev.target || !ev.target.matches) return;
+                var key = ev.target.matches("[data-room-widget-disclosure]")
+                    ? "sxWidgetDisclosureOpen"
+                    : ev.target.matches("[data-room-pulse-disclosure]")
+                    ? "sxPulseDisclosureOpen"
+                    : ev.target.matches("[data-room-facilitator-disclosure]")
+                    ? "sxFacilitatorDisclosureOpen" : null;
+                if (key) {
+                    try { sxLocalStore().set(key, ev.target.open ? "1" : "0"); } catch (e) { /* storage unavailable: default stands */ }
+                }
+            }, true);
+        }
+        ui._pulseDisclosureOpen = !!(live.querySelector("[data-room-pulse-disclosure]") &&
+            live.querySelector("[data-room-pulse-disclosure]").open);
         var html = "";
+        var playByPlayNavHtml = "", playByPlayHtml = "";
         var headerHtml = "", agendaHtml = "", rosterHtml = "",
             pendingHtml = "", topicHtml = "", receiptHtml = "",
             hostHtml = "", leaveHtml = "";
@@ -15512,6 +15646,11 @@
             html += '<p class="safety-hint">The host did not admit you to this room.</p>' +
                 '<div class="safety-row"><button type="button" class="action-btn" data-room-leave>Back</button></div>';
             live.innerHTML = html;
+        /* Agenda + Back/Next: one home, the play-by-play drawer
+           (Jason, 2026-12-21). The agenda disclosure and the
+           play-by-play were the same steps twice. */
+        var agendaSlot = document.getElementById("gwRoomAgendaSlot");
+        if (agendaSlot) agendaSlot.innerHTML = playByPlayHtml;
             return;
         }
         if (canControlRoom(s)) {
@@ -15747,7 +15886,11 @@
             }
             topicHtml += "</div>";
         }
-        var nudge = nudgeHtml(s);
+        var nudgeInner = nudgeHtml(s);
+        var nudge = nudgeInner
+            ? '<details class="sentinel-disclosure" data-room-nudge-disclosure>' +
+              '<summary data-ui-tooltip="Sealed, host-only counts, no names. Advises — never moves the widget itself.">Silent nudge</summary>' +
+              nudgeInner + "</details>" : "";
         var shareHtml = sharingHtml(s);
         if (!isConsoleOnly(s)) receiptHtml += '<div class="safety-row">' +
             '<button type="button" class="action-btn" data-room-own-receipt data-ui-tooltip="' +
@@ -15758,7 +15901,10 @@
             '<textarea data-room-receipt-fallback hidden readonly rows="6" style="width:100%" aria-label="Your room receipt for manual copy"></textarea>';
         if (s.role === "host" || isCohost(s)) {
             var timed = s.role === "host" && s.agenda && s.agenda.steps.some(function (st) { return st.start != null; });
-            hostHtml += '<div class="safety-row">' +
+            /* Back / Next live on the play-by-play (Jason,
+               2026-12-21), rendered into the guide drawer slot
+               below with the agenda — one home for the steps. */
+            playByPlayNavHtml = '<div class="safety-row">' +
                 '<button type="button" class="action-btn" data-room-back>Back</button>' +
                 '<button type="button" class="action-btn primary" data-room-advance>' +
                 (!q2 ? "Start first topic" : (s.step >= s.questions.length - 1 ? "Last topic" : "Next topic")) + "</button>" +
@@ -15778,6 +15924,14 @@
         }
         {
             leaveHtml = '<div class="safety-row"><button type="button" class="action-btn" data-room-leave data-ui-tooltip="Leave only; the room persists for return.">Leave room</button></div>';
+        }
+        if (topicHtml) {
+            var widgetOpen = true;
+            try { widgetOpen = sxLocalStore().get("sxWidgetDisclosureOpen") !== "0"; } catch (e) { /* storage unavailable: default stands */ }
+            topicHtml = '<details class="sentinel-disclosure" data-room-widget-disclosure' +
+                (widgetOpen ? " open" : "") +
+                '><summary data-ui-tooltip="The current topic widget. Collapse it to make room; your rating is kept.">Topic widget</summary>' +
+                topicHtml + "</details>";
         }
         if (canControlRoom(s)) {
             /* One clear Room controls drawer for host and
@@ -15800,7 +15954,8 @@
             var controlsHtml =
                 '<details class="sentinel-disclosure" data-room-controls-drawer' +
                 (controlsWasOpen ? " open" : "") + '>' +
-                '<summary data-room-controls-summary data-ui-tooltip="Roster, approvals, voice and facilitator setup.">Room controls' +
+                '<summary data-room-controls-summary data-ui-tooltip="Roster, approvals, voice and facilitator setup. Host and co-host only — participants cannot change room setup.">Room controls · ' +
+                (s.role === "host" ? "Host" : "Co-host") +
                 (attention ? ' <strong>(' + attention + ' waiting)</strong>' : '') +
                 '</summary>' +
                 facilitatorHtml + headerHtml + lobbyHtml + waitingHtml + pendingHtml +
@@ -15821,9 +15976,11 @@
                beneath the QR, then Copy prompt / Interview Me,
                widget, floor and the rest. Guests and
                subgroup-only facilitators keep their order. */
-            html = controlsHtml + mainPromptHtml + topicHtml + floorHtml(s) + topicFinderHtml(s) + identityHtml +
-                agendaPreview + bindingHtml + breakoutHtml(s, "main") +
-                ixHtml(s) + tabletopHtml(s) + commentHtml(s) + privateAskHtml(s) + whisperHtml(s) +
+            playByPlayHtml = playByPlayNavHtml + agendaPreview +
+                '<div data-room-flow-signals>' + nudgeTallyHtml(s) + "</div>";
+            html = controlsHtml + mainPromptHtml + topicHtml + floorHtml(s) + pulseHtml(s) + topicFinderHtml(s) + identityHtml +
+                bindingHtml + breakoutHtml(s, "main") +
+                ixHtml(s) + tabletopHtml(s) + facilitatorContactHtml(s) + whisperHtml(s) +
                 shareHtml + nudge + leaveHtml;
         } else if (isBreakoutFacilitator(s)) {
             /* Subgroup facilitator who is neither host nor co-host
@@ -15836,9 +15993,9 @@
                 breakoutHtml(s, "controls") + headerHtml + agendaHtml + expectedHtml +
                 rosterHtml + identityDetailsHtml(identity) + sharingScopeHtml(s) +
                 receiptHtml + "</details>";
-            html = topicHtml + floorHtml(s) + topicFinderHtml(s) + identityHtml +
+            html = topicHtml + floorHtml(s) + pulseHtml(s) + topicFinderHtml(s) + identityHtml +
                 lobbyHtml + bindingHtml + breakoutHtml(s, "main") +
-                ixHtml(s) + tabletopHtml(s) + commentHtml(s) + privateAskHtml(s) + whisperHtml(s) +
+                ixHtml(s) + tabletopHtml(s) + facilitatorContactHtml(s) + whisperHtml(s) +
                 shareHtml + nudge + subgroupControls + leaveHtml;
         } else {
             // Guest phone: the current widget is the page. Only the
@@ -15863,9 +16020,9 @@
                         ? "Nobody already in is kicked out. The host can free a slot or use a larger roster, then admit you. Room content stays hidden while you wait."
                         : "Room content stays hidden until the host admits you.") +
                     '</p></div>' + leaveHtml;
-            } else html = topicHtml + floorHtml(s) + topicFinderHtml(s) + identityHtml +
+            } else html = topicHtml + floorHtml(s) + pulseHtml(s) + topicFinderHtml(s) + identityHtml +
                 lobbyHtml + bindingHtml + breakoutHtml(s, "main") + waitingHtml +
-                ixHtml(s) + tabletopHtml(s) + commentHtml(s) + privateAskHtml(s) + whisperHtml(s) + shareHtml + nudge + leaveHtml +
+                ixHtml(s) + tabletopHtml(s) + facilitatorContactHtml(s) + whisperHtml(s) + shareHtml + nudge + leaveHtml +
                 '<details class="sentinel-disclosure" data-room-details' +
                 (detailsWasOpen ? " open" : "") + '>' +
                 '<summary>Room details</summary>' +

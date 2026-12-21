@@ -73,7 +73,7 @@ assert.deepStrictEqual(
 assert.strictEqual(room.normalizeVoiceDescriptor({ enabled: false }), null);
 const plainHost = makeHost(3);
 assert.match(room.breakoutHtml(plainHost, "controls"), /data-room-voice-enable/);
-assert.match(room.breakoutHtml(plainHost, "controls"), /Split into subgroups \(5-10\)/);
+assert.match(room.breakoutHtml(plainHost, "controls"), /Split into breakout groups \(5-10\)/);
 host.voice = room.normalizeVoiceDescriptor({ enabled: true, sessionId: "s1" });
 assert.match(room.breakoutHtml(host, "main"), /Join subgroup voice/);
 

@@ -42,7 +42,7 @@ pin("markers aggregate bands only",
   room.includes("lostThreshold(admitted)"));
 pin("commitments confirmed only, decline records nothing",
   flow.includes("empty($c['confirmed'])") &&
-  room.includes("data-flow-commitment-confirm") &&
+  room.includes("data-flow-record-commitment") && !room.includes("data-flow-commitment-confirm") &&
   room.includes("commitment_response") &&
   room.includes("Declined — nothing recorded") &&
   flow.includes("propose_commitment"));

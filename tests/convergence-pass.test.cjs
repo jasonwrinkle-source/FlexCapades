@@ -29,8 +29,8 @@ test("panel surfaces all convergence sections", () => {
     focus: { topicId: "xqu0002" } };
   const html = conv.panelHtml(s, {});
   for (const marker of ["data-conv-mode-chip",
-      "data-conv-closeout", "data-conv-charter",
-      "data-conv-access", "data-conv-evidence",
+      "data-conv-closeout", "data-conv-charter-confirm",
+      "data-conv-captions-toggle", "data-conv-evidence",
       "data-conv-aggregate", "data-conv-propose-close",
       "Ship it", "Why?"])
     assert.ok(html.includes(marker), marker);

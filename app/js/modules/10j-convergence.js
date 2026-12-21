@@ -143,7 +143,7 @@
                     'class="action-btn" data-conv-close-decline>' +
                     "Keep going</button></div>" : "");
         }
-        var charter = '<p class="safety-hint">Recording off, ' +
+        var charterTip = "Consent charter: recording off, " +
             "quoting none, contact in-room only, carry-out agreed " +
             "summary only — most restrictive until everyone " +
             "confirms a change. Anyone may tighten, pause, or " +
@@ -153,13 +153,14 @@
             "not talk over anyone — that is hearing, not " +
             "recording; Veiled seats are heard anonymously, " +
             "and a private word belongs in a side " +
-            "conversation.</p>" +
-            (st.charterConfirmed
-                ? '<p class="safety-hint">You confirmed this ' +
-                  "charter.</p>"
+            "conversation.";
+        var charter = (st.charterConfirmed
+                ? '<p class="safety-hint" data-ui-tooltip="' +
+                  charterTip + '">Consent charter confirmed.</p>'
                 : '<div class="safety-row"><button type="button" ' +
-                  'class="action-btn" data-conv-charter-confirm>' +
-                  "Confirm charter</button></div>");
+                  'class="action-btn" data-conv-charter-confirm ' +
+                  'data-ui-tooltip="' + charterTip + '">' +
+                  "Confirm consent charter</button></div>");
         var carry = "";
         if (st.carryover) {
             carry = list(st.carryover.items.map(function (i) {
@@ -218,16 +219,6 @@
             "<p class=\"safety-hint\"><strong>Changed minds" +
             "</strong></p>" +
             list(co.changedMinds, "None captured yet.") +
-            '<div class="safety-row">' +
-            ["moved", "learned", "unconvinced"].map(function (k) {
-                return '<button type="button" class="action-btn" ' +
-                    'data-conv-changed="' + k + '">I ' +
-                    (k === "unconvinced" ? "am unconvinced" : k) +
-                    "</button>"; }).join("") + "</div>" +
-            '<textarea data-conv-changed-text rows="2" ' +
-            'maxlength="500" style="width:100%" placeholder="' +
-            'Because… (your words, confirmed by you)" ' +
-            'aria-label="Changed mind because"></textarea>' +
             '<div class="safety-row"><button type="button" ' +
             'class="action-btn" data-conv-carryover-save>' +
             "Save carryover for next time</button>" +
@@ -243,18 +234,13 @@
                   icsFor(st.decreeDecided) +
                   '">Add to calendar (.ics)</a></p>'
                 : "") +
-            '<details data-conv-charter><summary>Consent charter' +
-            "</summary>" + charter + "</details>" +
-            '<details data-conv-access><summary>Accessibility' +
-            "</summary><div data-conv-captions></div>" +
+            charter +
+            '<div data-conv-captions></div>' +
             '<div class="safety-row"><button type="button" ' +
-            'class="action-btn" data-conv-captions-toggle>' +
+            'class="action-btn" data-conv-captions-toggle ' +
+            'data-ui-tooltip="Accessibility: captions are verbatim text with speaker label only; a Veiled speaker is \u201cA participant\u201d. Preferences stay on this device.">' +
             (st.captions ? "Captions on" : "Captions off") +
             "</button></div>" +
-            '<p class="safety-hint">Captions are verbatim text ' +
-            "with speaker label only; a Veiled speaker is " +
-            "\u201cA participant\u201d. Preferences stay on this " +
-            "device.</p></details>" +
             (typeof window !== "undefined" && window.SX &&
              window.SX.sxLifeGroups
                 ? window.SX.sxLifeGroups.panelHtml(s, ctx) : "") +
@@ -299,7 +285,12 @@
             var ta = card && card.querySelector(
                 "[data-conv-changed-text]");
             var because = ta ? ta.value.trim() : "";
-            if (!because) { say("Add your because first.", true);
+            if (!because) {
+                say("For I moved / I learned / I am unconvinced " +
+                    "on this topic: write your because in the " +
+                    "box above those buttons first.", true);
+                if (ta) { ta.scrollIntoView({ block: "center" });
+                    ta.focus(); ta.style.outline = "2px solid #f59e0b"; }
                 return; }
             var entry = { kind: el.getAttribute("data-conv-changed"),
                 because: because.slice(0, 500), confirmed: true,

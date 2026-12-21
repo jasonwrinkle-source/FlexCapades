@@ -1761,17 +1761,16 @@
                 FACILITATOR_MODES[key].label + "</button>";
         }).join("");
         return '<div data-room-facilitator>' +
+            '<p class="safety-hint"><strong data-ui-tooltip="Host setup: these choices shape the room prompt. Participants cannot change them; a co-host may set facilitator mode live, everything else is the host\'s.">Host setup</strong></p>' +
             '<p class="safety-hint"><strong data-room-facilitator-hint title="' +
             esc("How the chat AI conducts the room. Guide leads (Setter-active), Moderate holds the sit-down (Scribe), Participate joins as a voice. Changes apply live to a connected chat AI. " + FACILITATOR_MODES[mode].hint) +
             '">Facilitator mode</strong></p>' +
             '<div class="safety-row" role="group" aria-label="Facilitator mode">' + btns + "</div>" +
             carrySwitchHtml() +
-            (opts && opts.hideAgendaPreview ? "" : agendaPreviewHtml(
-                (ui.session && ui.session.agenda) || ui.pendingAgenda ||
-                (function () { try { return collectAgenda(); } catch (e) { return null; } })(),
-                { focusable: !!(ui.session && (ui.session.role === "host" || isCohost(ui.session))),
-                  currentTopicId: ui.session && ui.session.focus ? ui.session.focus.topicId : null,
-                  currentStepIndex: ui.session && ui.session.focus ? ui.session.focus.stepIndex : -1 })) +
+            /* No agenda preview here (Jason, 2026-12-21): the
+               unified session-flow surface is the play-by-play
+               drawer; recommended topics live there, not as a
+               parallel Stager stage. */
             "</div>";
     }
     function setFacilitatorMode(mode) {
