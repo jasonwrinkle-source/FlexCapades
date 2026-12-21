@@ -80,8 +80,14 @@ console.log("control-homes disclosures/pulse/contact: ok");
 console.log("control-homes two-column: ok");
 {
   const room = read("app/js/modules/10h-sentinel-room.js");
-  assert.ok(room.includes('sxLocalStore().get("sxPulseDisclosureOpen") !== "0"'),
-    "pulse open by default, remembered");
+  assert.ok(room.includes("ui._pulseDisclosureOpen !== false"),
+    "How it's going expanded by default");
+  assert.ok(room.includes("sx-pulse-cols") && room.includes("data-room-pulse-item"),
+    "pulse two columns, each item a disclosure");
+  assert.ok(room.includes("outline-trilinear-slider-row"),
+    "pulse reuses single-puck slider styling, no cross/advocacy semantics");
+  assert.ok(room.lastIndexOf("data-room-pulse-clear") < room.indexOf("sx-pulse-cols"),
+    "Clear pulse beside heading");
   assert.ok(room.includes("data-room-facilitator-disclosure"),
     "facilitator contact under disclosure, closed by default");
   assert.ok(room.includes("data-room-nudge-disclosure"),

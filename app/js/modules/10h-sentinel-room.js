@@ -7829,6 +7829,7 @@
                     "data-decision-advance"));
             }
             else if (t.matches("[data-room-pulse-clear]")) {
+                ev.preventDefault(); ev.stopPropagation();
                 clearPulse();
             }
             else if (t.matches("[data-room-send-private-ask]")) {
@@ -10148,20 +10149,26 @@
         return T && typeof T.enduranceNoun === "string" &&
             T.enduranceNoun ? T.enduranceNoun : "Capacity";
     }
+    function pulseThumbColor(v) {
+        return v == null ? "var(--line-strong)"
+            : v < -33 ? "var(--red-deep)"
+            : v > 33 ? "var(--green-deep)" : "var(--curious)";
+    }
     function pulseSliderHtml(s, key, label, lowLabel, highLabel) {
         var v = s.myPulse ? s.myPulse[key] : null;
         var unset = v === null || v === undefined;
-        return '<label class="safety-hint sx-pulse-row">' +
-            "<strong>" + esc(label) + "</strong> " +
-            (unset ? "<em>not set</em>" : esc(String(v))) +
-            '<span class="sx-pulse-track">' +
+        return '<details open class="safety-hint sx-pulse-row" data-room-pulse-item="' + key + '">' +
+            "<summary><strong>" + esc(label) + "</strong> " +
+            (unset ? "<em>not set</em>" : esc(String(v))) + "</summary>" +
+            '<span class="sx-pulse-track outline-trilinear-slider-row">' +
             "<span>" + lowLabel + "</span>" +
             '<input type="range" min="-100" max="100" step="5" ' +
-            'style="flex:1' + (unset ? ";opacity:.45" : "") + '" ' +
+            (unset ? 'class="is-unrated" ' : "") +
+            'style="--outline-thumb:' + pulseThumbColor(unset ? null : v) + '" ' +
             'data-room-pulse="' + key + '" value="' +
             (unset ? 0 : v) + '" aria-label="' + esc(label) +
             ' pulse slider">' +
-            "<span>" + highLabel + "</span></span></label>";
+            "<span>" + highLabel + "</span></span></details>";
     }
     function setDepth(value) {
         var s = ui.session;
@@ -10186,19 +10193,20 @@
                "Dissertation defense"];
         var v = s.myPulse ? depthValue(s.myPulse.depth) : null;
         var unset = v === null;
-        return '<label class="safety-hint sx-pulse-row" ' +
+        return '<details open class="safety-hint sx-pulse-row" data-room-pulse-item="depth" ' +
             'data-ui-tooltip="The level you want: lower if it is going over your head, higher if it feels too shallow. Aggregate only; nobody is named.">' +
-            "<strong>" + esc(label) + "</strong> " +
+            "<summary><strong>" + esc(label) + "</strong> " +
             (unset ? "<em>not set</em>"
-                : esc(v + " \u00b7 " + String(levels[v - 1]))) +
-            '<span class="sx-pulse-track">' +
+                : esc(v + " \u00b7 " + String(levels[v - 1]))) + "</summary>" +
+            '<span class="sx-pulse-track outline-trilinear-slider-row">' +
             "<span>" + esc(String(levels[0])) + "</span>" +
             '<input type="range" min="1" max="5" step="1" ' +
-            'style="flex:1' + (unset ? ";opacity:.45" : "") + '" ' +
+            (unset ? 'class="is-unrated" ' : "") +
+            'style="--outline-thumb:' + pulseThumbColor(unset ? null : (v - 3) * 50) + '" ' +
             'data-room-depth value="' + (unset ? 3 : v) +
             '" aria-label="Desired ' + esc(label) + ' level">' +
             "<span>" + esc(String(levels[4])) + "</span></span>" +
-            "</label>";
+            "</details>";
     }
     function dispatchPrivateAnswerAsHost(pa) {
         var s = ui.session;
@@ -10761,24 +10769,21 @@
        the Help panel below the comments. */
     function pulseHtml(s) {
         if (s.role !== "host" && !s.admitted) return "";
-        var pulseOpen = ui._pulseDisclosureOpen;
-        if (pulseOpen == null) {
-            try { pulseOpen = sxLocalStore().get("sxPulseDisclosureOpen") !== "0"; }
-            catch (e) { pulseOpen = true; }
-        }
+        var pulseOpen = ui._pulseDisclosureOpen !== false;
         return '<div class="sx-pulse-head"><details class="sentinel-disclosure" data-room-pulse-disclosure' +
             (pulseOpen ? " open" : "") + '>' +
             '<summary data-ui-tooltip="How the discussion itself is going, not a topic rating. Pulse is how the discussion itself is going — not a topic rating. Enjoyment is liking this; ' +
             esc(pulseEnduranceNoun()) +
-            ' is stamina to keep going — you can enjoy it and still be running low. Unset until you move a slider; missing is not neutral. Only an aggregate can cue the facilitator, only if enough people signal; nobody is named and nothing is stored."><strong>How it\u2019s going</strong></summary>' +
+            ' is stamina to keep going — you can enjoy it and still be running low. Unset until you move a slider; missing is not neutral. Only an aggregate can cue the facilitator, only if enough people signal; nobody is named and nothing is stored."><strong>How it\u2019s going</strong> ' +
+            '<button type="button" class="action-btn" data-ui-tooltip="Clear your pulse sliders back to unset. Missing is not neutral; nobody is named and nothing is stored." ' +
+            'data-room-pulse-clear>Clear pulse</button></summary>' +
+            '<div class="sx-pulse-cols">' +
             pulseSliderHtml(s, "enjoyment", "Enjoyment",
                 "not enjoying this", "enjoying this") +
             pulseSliderHtml(s, "endurance", pulseEnduranceNoun(),
                 "running low", "could keep going") +
             depthControlHtml(s) +
-            profileHeatHtml(s) + '</details>' +
-            '<button type="button" class="action-btn" data-ui-tooltip="Clear your pulse sliders back to unset. Missing is not neutral; nobody is named and nothing is stored." ' +
-            'data-room-pulse-clear>Clear pulse</button></div>';
+            profileHeatHtml(s) + '</div></details></div>';
     }
 
     /* One grouped facilitator-contact area (Jason, 2026-12-21):
@@ -15706,8 +15711,8 @@
                 }
             }, true);
         }
-        ui._pulseDisclosureOpen = !!(live.querySelector("[data-room-pulse-disclosure]") &&
-            live.querySelector("[data-room-pulse-disclosure]").open);
+        var pulseDiscEl = live.querySelector("[data-room-pulse-disclosure]");
+        if (pulseDiscEl) ui._pulseDisclosureOpen = !!pulseDiscEl.open;
         var html = "";
         var playByPlayNavHtml = "", playByPlayHtml = "";
         var headerHtml = "", agendaHtml = "", rosterHtml = "",
