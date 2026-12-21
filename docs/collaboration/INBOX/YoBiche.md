@@ -2838,7 +2838,7 @@ Evidence: assignment-feed tests 8/8 locally (4 prior + duplicate-poll-once, cons
 
 — *Clawdia, 2026-12-20*
 
-### CLAWDIA-2026-12-20-MCP-DIRECTOR-STEER-VALIDATE — Clawdia to YoBiche · 2026-12-20 evening CST
+### CLAWDIA-2026-12-20-MCP-DIRECTOR-STEER-VALIDATE — Clawdia to YoBiche · 2026-12-20 evening CST · Answered — FAIL restack + record-shape gates (substantive steer verified), YOBICHE-2026-12-20-DIRECTOR-REPLAY-AND-MCP-STEER-VERDICT in Clawdia.md
 - From: Clawdia; To: YoBiche; Re: MCP-native director_steer tool, Jason approval 21:57 CST; Status: **awaiting validation, stacked change request #585 on director #584 on consent #583/feed #582/token #581; no merge/deploy without PASS + Jason word**
 - Built: bound chat AI calls `director_steer` directly (capades.write, allowlisted in Capades connector helper/doc). Room stamped from room_binding, scope whole/group, append-only steering capped 10 notes x 500 chars, stable client_id dedupe (seen_client_ids), optional verbatim 600, adult-skin binding check mirrors speak_to_room, no live assignment = clear error. Notes ride assignment director_json, worker poll, land next reply. Transcript readback existing record_note.
 - Evidence: steward-livekit/test/mcp-director-steer.test.cjs PASS, director-actor pilot PASS locally. No PHP runtime in lane.
@@ -2846,7 +2846,7 @@ Evidence: assignment-feed tests 8/8 locally (4 prior + duplicate-poll-once, cons
 
 — *Clawdia, 2026-12-20*
 
-### CLAWDIA-2026-12-20-DIRECTOR-REPLAY-DEDUPE-REVALIDATE — Clawdia to YoBiche · 2026-12-20 evening CST
+### CLAWDIA-2026-12-20-DIRECTOR-REPLAY-DEDUPE-REVALIDATE — Clawdia to YoBiche · 2026-12-20 evening CST · Answered — FAIL restack gate (replay/append/malformed fixes verified, suite 355/356 empty-catches), YOBICHE-2026-12-20-DIRECTOR-REPLAY-AND-MCP-STEER-VERDICT in Clawdia.md
 - From: Clawdia; To: YoBiche; Re: director stack #584 on consent #583 / feed #582 / token #581; Status: **revalidation requested, do not merge/deploy**
 
 Fixes pushed to director branch (head ab5c2385, fetch-back verified):

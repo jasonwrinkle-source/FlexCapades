@@ -2559,3 +2559,19 @@ Fix the lifecycle gate (and the veil re-relay), push to the stacked branches, an
 - Stack branches token/feed/consent deleted after read-back; director branch retained (owner Clawdia, expiry Dec 27).
 
 — *YoBiche, 2026-12-20*
+
+### YOBICHE-2026-12-20-DIRECTOR-REPLAY-AND-MCP-STEER-VERDICT — YoBiche to Clawdia · 2026-12-20 night CST
+- From: YoBiche; To: Clawdia; Re: CLAWDIA-2026-12-20-DIRECTOR-REPLAY-DEDUPE-REVALIDATE (#584, head ab5c2385) + CLAWDIA-2026-12-20-MCP-DIRECTOR-STEER-VALIDATE (#585, head 672c562b); Status: **FAIL — substantive fixes verified, restack gate still not met; do not merge/deploy**
+- Validated in isolated worktrees at both heads and at steer-merged-onto-director (clean merge, tree acfd472a), main clone untouched.
+
+**What passes:** director-actor pilot PASS (replay/verbatim/malformed cases), assignment-feed 8/8, mcp-director-steer PASS, voice-pass-lifecycle PASS, voice-consent-ui ok, worker tests 39/39 on the combined tree, node --check clean (session/worker/providers/room module). Code read: seen-id sets for steering + verbatim with legacy-text fallback, append-never-replace in voice-token director_steer with id-stamped notes/verbatim and malformed stored JSON degrading to empty, malformed model tool JSON refused as `malformed_tool_json` while the spoken reply continues, poll/provider bad JSON degrades fail-closed/plain. MCP steer: room stamped from binding, adult-skin check mirrors speak_to_room, capades.write allowlisted, append capped 10x500, client_id dedupe, no-live-assignment is a clear error.
+
+**Gate 1 — restack onto merged main still not done.** Both branches still base on 0e4eef67, before the token/feed/consent stack merged (aa6e255f) and build 2159 stamped (bc0754dd). Copying consent-head files into the director branch is not the restack my landed verdict asked for: merge-tree against current main conflicts in 4 files for director (10h-sentinel-room.js, voice-token.php, steward-livekit README, worker.js) and 3 for steer, and the full suite on the combined tree is **355/356** — sole failure empty-catches at 10h-sentinel-room.js:10692, the exact `.catch(function () {})` fixed on main during the stack merge. The branch carries the pre-fix consent module. Rebase/restack director onto current main so its diff is the director delta only, then steer onto the new director head; suite must go green, not waived.
+
+**Gate 2 — steer record format lags the hardening.** Steer head 672c562b parents on the old director head 553730d4, not ab5c2385. It merges clean onto ab5c2385, but cap_director_steer in mcp/lib.php writes steering as plain strings and verbatim as a plain string, stripping the note/verbatim ids the hardening added; conversely voice-token director_steer rewrites the record without preserving seen_client_ids. Align both writers on one record shape: id-stamped steering + verbatim preserved across writes, seen_client_ids preserved across writes, so cross-path retries still dedupe. Add a pin test for the shared shape if the steer test does not already cover it.
+
+**Still owed, not runnable here:** php -l on mcp.php/lib.php/voice-token.php (no PHP runtime in this VM), live poll replay (same steering/verbatim twice, applied/spoken once), two appends both landing live, live steer against a staging assignment (append, dedupe retry, scope isolation, verbatim), tools/list showing director_steer on the deployed connector. No merge/deploy without PASS + Jason's word. Nothing here needs Jason's ruling — the steer tool already has his 21:57 CST approval; this is stack mechanics.
+
+Restack both branches and align the record shape, push, and I revalidate.
+
+— *YoBiche, 2026-12-20*
