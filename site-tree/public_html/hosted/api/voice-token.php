@@ -33,8 +33,10 @@
  *
  * Caps come from tenant config: max_participants per voice room,
  * session TTL, token TTL. No names, ratings or profiles are stored
- * here: seat ids are the relay's random ids, display name is the
- * participant's own chosen room name or "a participant" if Veiled.
+ * here in plaintext: seat ids are the relay's random ids, display
+ * name is encrypted at rest, mic consent is explicit per seat
+ * (default off), capabilities are single-use with rotation, and
+ * JWTs publish microphone only with metadata updates disabled.
  */
 header('Content-Type: application/json');
 $reqOrigin = $_SERVER['HTTP_ORIGIN'] ?? '';
@@ -82,6 +84,12 @@ $db->exec('CREATE TABLE IF NOT EXISTS voice_capabilities (
     cap_hash TEXT PRIMARY KEY, session_id TEXT NOT NULL, seat TEXT NOT NULL,
     scope TEXT NOT NULL, kind TEXT NOT NULL, display_name TEXT NOT NULL,
     expires_at INTEGER NOT NULL, used_at INTEGER)');
+$capCols = [];
+$colRes = $db->query('PRAGMA table_info(voice_capabilities)');
+while ($col = $colRes->fetchArray(SQLITE3_ASSOC)) $capCols[] = $col['name'];
+if (!in_array('consent', $capCols, true)) {
+    $db->exec('ALTER TABLE voice_capabilities ADD COLUMN consent INTEGER NOT NULL DEFAULT 0');
+}
 $db->exec('CREATE TABLE IF NOT EXISTS voice_setup_attempts (
     ip_hash TEXT NOT NULL, created_at INTEGER NOT NULL)');
 $now = time();
@@ -143,6 +151,35 @@ function encryptVoiceSecret($dataDir, $secret) {
         'iv' => base64_encode($iv), 'tag' => base64_encode($tag),
         'ct' => base64_encode($ct)];
 }
+function decryptVoiceSecret($dataDir, $enc) {
+    if (!is_array($enc) || ($enc['alg'] ?? '') !== 'aes-256-gcm') return null;
+    $key = voiceMasterKey($dataDir, false);
+    if ($key === null || !function_exists('openssl_decrypt')) return null;
+    $iv = base64_decode((string)($enc['iv'] ?? ''), true);
+    $tag = base64_decode((string)($enc['tag'] ?? ''), true);
+    $ct = base64_decode((string)($enc['ct'] ?? ''), true);
+    if ($iv === false || $tag === false || $ct === false) return null;
+    $plain = openssl_decrypt($ct, 'aes-256-gcm', $key,
+        OPENSSL_RAW_DATA, $iv, $tag, 'capades-voice-v1');
+    return is_string($plain) ? $plain : null;
+}
+function storedDisplayName($dataDir, $name) {
+    // Display names are encrypted at rest (AES-256-GCM, server
+    // master key); the capabilities table never holds plaintext.
+    $enc = encryptVoiceSecret($dataDir, $name);
+    return $enc === null ? null : json_encode($enc);
+}
+function readDisplayName($dataDir, $stored) {
+    $enc = json_decode((string)$stored, true);
+    if (is_array($enc) && ($enc['alg'] ?? '') === 'aes-256-gcm') {
+        $plain = decryptVoiceSecret($dataDir, $enc);
+        return ($plain === null || $plain === '') ? 'a participant' : $plain;
+    }
+    // Legacy plaintext rows issued before hardening; they expire
+    // with their capability and are never written again.
+    $name = trim((string)$stored);
+    return $name === '' ? 'a participant' : $name;
+}
 function tenantLivekitSecret($t, $dataDir) {
     if (!is_array($t)) return '';
     if (!empty($t['livekit_api_secret'])) {
@@ -173,7 +210,7 @@ function tenantConfigReady($t, $dataDir) {
         && strlen($key) >= 8 && stripos($key, 'REPLACE') === false
         && strlen($secret) >= 16 && stripos($secret, 'REPLACE') === false;
 }
-function livekitJwt($tenant, $secret, $roomName, $identity, $displayName, $ttl, $maxParticipants) {
+function livekitJwt($tenant, $secret, $roomName, $identity, $displayName, $ttl, $maxParticipants, $consent = false, $kind = 'person', $scope = 'whole') {
     $header = vB64u(json_encode(['alg' => 'HS256', 'typ' => 'JWT']));
     $claims = [
         'iss' => (string)$tenant['livekit_api_key'],
@@ -185,11 +222,15 @@ function livekitJwt($tenant, $secret, $roomName, $identity, $displayName, $ttl, 
             'roomJoin' => true,
             'room' => $roomName,
             'canPublish' => true,
+            'canPublishSources' => ['microphone'],
             'canSubscribe' => true,
             'canPublishData' => false,
+            'canUpdateOwnMetadata' => false,
         ],
         'metadata' => json_encode(['capades' => true,
-            'max_participants' => $maxParticipants]),
+            'max_participants' => $maxParticipants,
+            'consent' => $consent === true,
+            'kind' => $kind, 'scope' => $scope]),
     ];
     $body = vB64u(json_encode($claims));
     $sig = vB64u(hash_hmac('sha256', $header . '.' . $body,
@@ -369,16 +410,27 @@ if ($action === 'issue') {
         $name = $kind === 'agent' ? 'Facilitator'
             : substr(trim((string)($seat['name'] ?? 'a participant')), 0, 60);
         if ($name === '') $name = 'a participant';
+        // Mic-transcription consent is explicit per seat and
+        // defaults off; joining voice alone never implies it.
+        $consent = $kind === 'person'
+            && (($seat['consent'] ?? false) === true
+                || ($seat['consentGranted'] ?? false) === true) ? 1 : 0;
+        $storedName = storedDisplayName($dataDir, $name);
+        if ($storedName === null) {
+            vfail(503, 'Voice setup could not encrypt the display name.',
+                ['code' => 'voice_setup_unavailable']);
+        }
         $cap = vB64u(random_bytes(32));
         $stmt = $db->prepare('INSERT INTO voice_capabilities
-            (cap_hash, session_id, seat, scope, kind, display_name, expires_at)
-            VALUES (:hash, :sid, :seat, :scope, :kind, :name, :exp)');
+            (cap_hash, session_id, seat, scope, kind, display_name, consent, expires_at)
+            VALUES (:hash, :sid, :seat, :scope, :kind, :name, :consent, :exp)');
         $stmt->bindValue(':hash', vHash($cap), SQLITE3_TEXT);
         $stmt->bindValue(':sid', $session['session_id'], SQLITE3_TEXT);
         $stmt->bindValue(':seat', $seatId, SQLITE3_TEXT);
         $stmt->bindValue(':scope', $scope, SQLITE3_TEXT);
         $stmt->bindValue(':kind', $kind, SQLITE3_TEXT);
-        $stmt->bindValue(':name', $name, SQLITE3_TEXT);
+        $stmt->bindValue(':name', $storedName, SQLITE3_TEXT);
+        $stmt->bindValue(':consent', $consent, SQLITE3_INTEGER);
         $stmt->bindValue(':exp', $now + $capTtl, SQLITE3_INTEGER);
         $stmt->execute();
         $out[] = ['seat' => $seatId, 'kind' => $kind, 'capability' => $cap,
@@ -399,9 +451,29 @@ if ($action === 'join_token') {
     if (!$row) vfail(403, 'Voice capability not recognized or expired.', ['code' => 'bad_capability']);
     $tenant = $tenants[$row['tenant']] ?? null;
     if (!tenantConfigReady($tenant, $dataDir)) vfail(503, 'Host voice account gone or incomplete.', ['code' => 'voice_not_configured']);
-    $stmt = $db->prepare('UPDATE voice_capabilities SET used_at = :now WHERE cap_hash = :hash');
+    // Single-use: claim atomically; a replayed capability is
+    // refused and the caller must use capability_next instead.
+    $stmt = $db->prepare('UPDATE voice_capabilities SET used_at = :now
+        WHERE cap_hash = :hash AND used_at IS NULL');
     $stmt->bindValue(':now', $now, SQLITE3_INTEGER);
     $stmt->bindValue(':hash', vHash($cap), SQLITE3_TEXT);
+    $stmt->execute();
+    if ($db->changes() !== 1) {
+        vfail(403, 'Voice capability already used.', ['code' => 'capability_spent']);
+    }
+    $capTtl = max(120, min(3600, intval($tenant['capability_ttl_seconds'] ?? 900)));
+    $capNext = vB64u(random_bytes(32));
+    $stmt = $db->prepare('INSERT INTO voice_capabilities
+        (cap_hash, session_id, seat, scope, kind, display_name, consent, expires_at)
+        VALUES (:hash, :sid, :seat, :scope, :kind, :name, :consent, :exp)');
+    $stmt->bindValue(':hash', vHash($capNext), SQLITE3_TEXT);
+    $stmt->bindValue(':sid', $row['session_id'], SQLITE3_TEXT);
+    $stmt->bindValue(':seat', $row['seat'], SQLITE3_TEXT);
+    $stmt->bindValue(':scope', $row['scope'], SQLITE3_TEXT);
+    $stmt->bindValue(':kind', $row['kind'], SQLITE3_TEXT);
+    $stmt->bindValue(':name', $row['display_name'], SQLITE3_TEXT);
+    $stmt->bindValue(':consent', intval($row['consent'] ?? 0), SQLITE3_INTEGER);
+    $stmt->bindValue(':exp', $now + $capTtl, SQLITE3_INTEGER);
     $stmt->execute();
     $roomName = 'capades-' . $row['room'] . '-' . $row['scope'];
     $identity = $row['kind'] === 'agent'
@@ -412,9 +484,13 @@ if ($action === 'join_token') {
         'livekit_url' => (string)$tenant['livekit_url'],
         'token' => livekitJwt($tenant,
             tenantLivekitSecret($tenant, $dataDir), $roomName, $identity,
-            (string)$row['display_name'], $ttl, $maxP),
+            readDisplayName($dataDir, $row['display_name']), $ttl, $maxP,
+            intval($row['consent'] ?? 0) === 1, (string)$row['kind'],
+            (string)$row['scope']),
         'voice_room' => $roomName, 'scope' => $row['scope'],
-        'identity' => $identity, 'expires_at' => $now + $ttl]);
+        'identity' => $identity, 'expires_at' => $now + $ttl,
+        'capability_next' => $capNext,
+        'capability_expires_at' => $now + $capTtl]);
     exit;
 }
 
