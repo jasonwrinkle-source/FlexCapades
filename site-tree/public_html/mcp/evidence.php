@@ -1,9 +1,10 @@
 <?php
 /* Evidence tools (Jason 2026-12-21): reason_source + topic_evidence.
-   Stored reason `source` fields are evidence-CLASS labels, not
-   citations. These tools return the label verbatim, classify it,
-   and never generate a citation: citation is always null until
-   per-reason citations are stored in skin data. */
+   Stored reason `source` fields are evidence-CLASS labels. Citations
+   come from per-skin sidecars (hosted/data/citations/<skin>.json)
+   parsed from the grounding records; absent reason_id means no
+   stored citation and citation stays null. Never generate one.
+   Design-hypothesis/unverified reasons are never cited. */
 
 function cap_evidence_class($label): string {
     $l = strtolower(trim((string)($label ?? '')));
@@ -26,7 +27,7 @@ function cap_evidence_tool_defs(): array {
             'openWorldHint' => false];
     return [
         ['name' => 'reason_source',
-         'description' => 'Evidence class of one stored reason by exact reason_id. Returns stored label verbatim; citation is null — never invent one. Cite the class honestly (holder voice vs design hypothesis vs context).',
+         'description' => 'Evidence class + stored citation of one reason by exact reason_id, from grounding-record sidecars. Citation null means none stored — never invent one. Cite class honestly (holder voice vs design hypothesis vs context).',
          'inputSchema' => ['type' => 'object',
             'properties' => ['skin' => $skin,
                 'room_binding' => ['type' => 'string'],
@@ -36,7 +37,7 @@ function cap_evidence_tool_defs(): array {
          'securitySchemes' => tool_security('capades.read'),
          'annotations' => $ann],
         ['name' => 'topic_evidence',
-         'description' => 'Evidence summary for one topic: per-pole reason counts by evidence class and statistic presence. mode=full adds reason texts+classes. No citations are stored; never invent any.',
+         'description' => 'Evidence summary for one topic: per-pole reason counts by evidence class, citation coverage, statistic presence. mode=full adds reason texts+classes+citations. Never invent a citation.',
          'inputSchema' => ['type' => 'object',
             'properties' => ['skin' => $skin,
                 'room_binding' => ['type' => 'string'],
@@ -49,7 +50,22 @@ function cap_evidence_tool_defs(): array {
     ];
 }
 
-function cap_evidence_pole_rows(array $topic): array {
+function cap_citations(string $skin): array {
+    static $cache = [];
+    if (isset($cache[$skin])) return $cache[$skin];
+    $out = [];
+    try {
+        $json = read_local_or_cached(
+            [__DIR__ . '/../hosted/data/citations/' . $skin . '.json'],
+            'https://flex.capades.io/hosted/data/citations/' . $skin . '.json',
+            'citations-' . $skin . '.json', 3600);
+        $d = json_decode($json, true);
+        if (is_array($d['citations'] ?? null)) $out = $d['citations'];
+    } catch (Throwable $e) { $out = []; }
+    return $cache[$skin] = $out;
+}
+
+function cap_evidence_pole_rows(array $topic, array $cites = []): array {
     $rows = [];
     foreach (($topic['poles'] ?? []) as $pole) {
         $key = (string)($pole['key'] ?? '');
@@ -62,8 +78,10 @@ function cap_evidence_pole_rows(array $topic): array {
                 'id' => (string)($r['id'] ?? ''),
                 'text' => (string)($r['text'] ?? ''),
                 'stored_source_label' => $r['source'] ?? null,
-                'evidence_class' => cap_evidence_class($r['source'] ?? null),
-                'citation' => null,
+                'evidence_class' => (($r['basis'] ?? '') === 'design hypothesis')
+                    ? 'design_hypothesis'
+                    : cap_evidence_class($r['source'] ?? null),
+                'citation' => $cites[(string)($r['id'] ?? '')] ?? null,
             ];
         }
         $stat = isset($res['statistic']) ? (string)$res['statistic'] : null;
@@ -100,7 +118,7 @@ function cap_evidence_call(string $name, array $args): array {
         $rid = (string)($args['reason_id'] ?? '');
         if ($rid === '') throw new RuntimeException('reason_id required');
         foreach (collect_topics(load_skin($skin)) as $topic) {
-            foreach (cap_evidence_pole_rows($topic) as $row) {
+            foreach (cap_evidence_pole_rows($topic, cap_citations($skin)) as $row) {
                 foreach ($row['reasons'] as $r) {
                     if ($r['id'] !== $rid) continue;
                     $out = [
@@ -113,8 +131,10 @@ function cap_evidence_call(string $name, array $args): array {
                         'statistic' => $row['statistic'],
                         'has_statistic' => $row['has_statistic'],
                         'topic_source_pointer' => $topic['source'] ?? null,
-                        'citation' => null,
-                        'note' => 'Stored label is an evidence class, not a citation. Do not invent a citation.',
+                        'citation' => $r['citation'],
+                        'note' => $r['citation']
+                            ? 'Citation parsed from grounding records; class is the stored label. A context/hypothesis class is not holder research.'
+                            : 'No stored citation for this reason. Do not invent one.',
                     ];
                     return ['content' => [['type' => 'text',
                         'text' => json_encode($out)]],
@@ -130,17 +150,18 @@ function cap_evidence_call(string $name, array $args): array {
         $topic = find_topic($skin, $topicId);
         if (!$topic) throw new RuntimeException('topic not found: ' . $topicId);
         $poles = []; $totals = [];
-        foreach (cap_evidence_pole_rows($topic) as $row) {
-            $counts = [];
+        foreach (cap_evidence_pole_rows($topic, cap_citations($skin)) as $row) {
+            $counts = []; $cited = 0;
             foreach ($row['reasons'] as $r) {
                 $c = $r['evidence_class'];
                 $counts[$c] = ($counts[$c] ?? 0) + 1;
                 $totals[$c] = ($totals[$c] ?? 0) + 1;
+                if ($r['citation']) { $cited++; $totals['cited'] = ($totals['cited'] ?? 0) + 1; }
             }
             $p = [
                 'pole_key' => $row['pole_key'],
                 'pole_label' => $row['pole_label'],
-                'reason_count' => count($row['reasons']),
+                'reason_count' => count($row['reasons']), 'cited_count' => $cited,
                 'by_evidence_class' => $counts,
                 'has_statistic' => $row['has_statistic'],
                 'statistic' => $row['statistic'],
@@ -160,8 +181,7 @@ function cap_evidence_call(string $name, array $args): array {
             'totals_by_evidence_class' => $totals,
             'poles' => $poles,
             'topic_source_pointer' => $topic['source'] ?? null,
-            'citation' => null,
-            'note' => 'Classes are stored labels, not citations. Design-hypothesis/context reasons must not be presented as holder research.',
+            'note' => 'Citations parsed from grounding records; absent = none stored, never invent. Design-hypothesis/context reasons must not be presented as holder research.',
         ];
         return ['content' => [['type' => 'text',
             'text' => json_encode($out)]],

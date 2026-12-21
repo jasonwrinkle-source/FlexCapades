@@ -10,8 +10,12 @@ assert(mcp.includes("cap_evidence_call($name, $args)"));
 for(const n of ['reason_source','topic_evidence'])assert(ev.includes(`'name' => '${n}'`),n);
 for(const c of ['holder_voice','design_hypothesis','context_only','unverified','thin','research_labelled','unlabelled'])
   assert(ev.includes(`'${c}'`),c);
-assert(ev.includes("'citation' => null"));
-assert(!/https?:\/\//.test(ev),'no generated citation URLs');
+assert(ev.includes('cap_citations'),'sidecar loader');
+assert(ev.includes('hosted/data/citations/'),'sidecar path');
+assert(ev.includes("'citation' => $r['citation']"),'serves stored citation');
+assert(ev.includes('cited_count'),'coverage counts');
+assert(!/https?:\/\/(?!flex\.capades\.io\/hosted\/data\/citations)/.test(ev),
+  'no generated citation URLs');
 assert(ev.includes("'summary', 'full'")||ev.includes("['summary', 'full']"));
 assert(ev.length<9000,'terse module');
 console.log('mcp-evidence PASS');
