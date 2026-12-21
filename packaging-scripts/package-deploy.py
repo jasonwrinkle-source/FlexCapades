@@ -625,15 +625,22 @@ def verify_talk_pipeline(tar, app_html):
     Scribe under "Optional preparation") must survive merges and
     packaging, the flowbar and duplicate
     Start/Join doors must stay gone, and classic layout stays
-    retired. Verify packaged bytes, not just source files."""
+    retired. Verify packaged bytes, not just source files.
+    Boot lazy packs (2026-12-20) moved the room modules into the
+    lazy data-sentinel.js pack, so the room needles (and the retired
+    surfaces) are checked there too, not only in the bootstrap."""
     boot = tar.extractfile(
         "capades.io/public_html/hosted/app-assets/data-bootstrap.js"
+    ).read().decode("utf-8")
+    sentinel_pack = tar.extractfile(
+        "capades.io/public_html/hosted/app-assets/data-sentinel.js"
     ).read().decode("utf-8")
     for needle in ("06d5-talk-ui", "sxTalkUi", "VIEW_SECTIONS",
                    "Optional preparation", "Map & Rate", "Utility",
                    "Stager", "Setter", "Scribe", "Session",
                    "No room yet. Start or join in Stager."):
-        if needle not in boot and needle not in app_html:
+        if (needle not in boot and needle not in app_html
+                and needle not in sentinel_pack):
             raise AssertionError(
                 f"Selector regression: packaged app lacks {needle}")
     for retired in ("Scene flow", "0 \u00b7 Stager", "1 \u00b7 Setter",
@@ -642,7 +649,7 @@ def verify_talk_pipeline(tar, app_html):
                     "Continue to Scribe", "Continue to Room",
                     "sx-pipeline", "data-pipeline",
                     "data-room-shell", "data-room-join-open"):
-        if retired in boot or retired in app_html:
+        if retired in boot or retired in app_html or retired in sentinel_pack:
             raise AssertionError(
                 f"Retired surface resurfaced in packaged app: {retired}")
     app_css = tar.extractfile(
