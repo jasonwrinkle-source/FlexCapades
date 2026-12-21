@@ -15,7 +15,10 @@ for (const s of ["require_once __DIR__ . '/evidence.php'",
 // Evidence gate: adult/vanilla on both evidence tools.
 assert(ev.includes('cap_evidence_gate($skin, $args[\'room_binding\'] ?? null)'));
 assert(ev.includes('cap_require_adult_room_binding'));
-assert(ev.includes("'citation' => null"), 'no generated citations');
+// Citations are stored sidecar entries or null; never generated.
+assert(ev.includes("'citation' => $r['citation']"), 'stored citation served');
+assert(ev.includes('cap_citations'), 'sidecar loader');
+assert(ev.includes('never invent'), 'no generated citations');
 // Info tools present, threshold + guardrails pinned.
 for (const n of ['show_visual', 'room_aggregate', 'define', 'session_artifact'])
   assert(info.includes(`'name' => '${n}'`), n);

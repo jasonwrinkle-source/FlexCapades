@@ -14,6 +14,7 @@ assert(ev.includes('cap_citations'),'sidecar loader');
 assert(ev.includes('hosted/data/citations/'),'sidecar path');
 assert(ev.includes("'citation' => $r['citation']"),'serves stored citation');
 assert(ev.includes('cited_count'),'coverage counts');
+assert(!ev.includes("$totals['cited']"),'totals_by_evidence_class pure class sums, no cited double-count');
 assert(!/https?:\/\/(?!flex\.capades\.io\/hosted\/data\/citations)/.test(ev),
   'no generated citation URLs');
 assert(ev.includes("'summary', 'full'")||ev.includes("['summary', 'full']"));

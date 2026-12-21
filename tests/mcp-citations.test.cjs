@@ -5,6 +5,13 @@ const fs=require('fs'),assert=require('assert'),path=require('path');
 const skins=fs.readdirSync('app/data/skins').filter(f=>f.endsWith('.json'))
   .map(f=>f.replace(/\.json$/,'')).sort();
 assert(skins.length>=37,'catalog skins '+skins.length);
+// Skin-sync identity: sidecar sets exactly match the skin catalog in
+// both homes — no missing, no orphan sidecars.
+for(const dir of ['app/data/citations','site-tree/public_html/hosted/data/citations']){
+  const sidecars=fs.readdirSync(dir).filter(f=>f.endsWith('.json'))
+    .map(f=>f.replace(/\.json$/,'')).sort();
+  assert.deepStrictEqual(sidecars,skins,dir+' sidecar set == skin catalog');
+}
 let tot={reasons:0,cited:0,uncited:0};
 for(const skin of skins){
   const a=fs.readFileSync(`app/data/citations/${skin}.json`,'utf8');

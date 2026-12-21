@@ -156,7 +156,7 @@ function cap_evidence_call(string $name, array $args): array {
                 $c = $r['evidence_class'];
                 $counts[$c] = ($counts[$c] ?? 0) + 1;
                 $totals[$c] = ($totals[$c] ?? 0) + 1;
-                if ($r['citation']) { $cited++; $totals['cited'] = ($totals['cited'] ?? 0) + 1; }
+                if ($r['citation']) $cited++; // totals: pure class sums
             }
             $p = [
                 'pole_key' => $row['pole_key'],
