@@ -16,7 +16,7 @@ Last updated: 2026-12-21 CST (one-time ledger audit: every ownership-ledger row 
 - **Wave 2 deck** — opt-in, classic default per your 2026-12-16 ruling; Clawdia owes a map-linked redesign or retire recommendation by 2026-12-27, then it is your call.
 
 
-- **LiveKit voice, real-phone proof** — only when you want it, no clock: needs a deployed package containing the voice loader first (agents confirm stamp), your own LiveKit account only if you want your own host tenant (guests need nothing; stop if signup wants payment; keys into the app only, never chat), then the two-phone check (~35–50 min).
+- **LiveKit two-way speech proof** — only when you want it, no clock: token validation is done (your API key/secret tenant setup worked live; facilitator and own voice heard in a real room 2026-12-21). What remains is the worker hearing live microphone audio and answering in conversation, plus the full two-phone protocol (~35–50 min).
 
 ## Not waiting on you
 
@@ -28,8 +28,8 @@ Last updated: 2026-12-21 CST (one-time ledger audit: every ownership-ledger row 
 - Labor/Kin/Soma/Topo INTEGRATED 2026-12-21 (your 04:24 acceptance): 37 skins on main in both repos, YoBiche validates; rides the next package, not deployed yet — nothing on you now. Thana held (not integrated) until its named-handler live safety run and holder evidence gates pass (xmo prefix confirmed free/reserved 2026-12-21).
 - Six + Philiacapades + Tech module INTEGRATED 2026-12-20 (Jason 16:44 acceptance, 16:55 emblems, 17:02 go-ahead): 33 skins, Tech Everyday tools rated on existing eight; live in build 2026-12-20_2226 — nothing on you now. Grounding-repair branches filed 2026-12-21 await YoBiche validation.
 - Discord go-live ordered by Jason 2026-12-20 12:28 CST: remainder merged, bot on YoBiche's VM; bot online (text/slash), TTS installed, Discord voice blocked from YoBiche VM (UDP); test-guild evidence and first live Share proof owed by agents, check 2026-12-22 — nothing due from you.
-- LiveKit voice-token/privacy validation: YoBiche validates, check 2026-12-22 reconciles/reports — nothing on Jason.
-- LiveKit director-and-actor stack: YoBiche PASS, merged and packaged in build 2026-12-20_2226; server-side PHP lint, live steer/replay proof and real-phone proof still owed by agents/Jason session — nothing on Jason now.
+- LiveKit voice-token validation: CLOSED 2026-12-21 — YoBiche PASS on the hardening fixes, stack merged, and the live tenant setup with Jason's API key/secret minted working tokens (facilitator + own voice heard, room retest 2026-12-21). The Dec 22 validation hold is retired; two-way worker speech proof remains open above, and minted-JWT revocation within its 1-hour life stays a narrow agent-side privacy item in the ownership ledger.
+- LiveKit director-and-actor stack: YoBiche PASS, merged and packaged in build 2026-12-20_2226; live steer/replay proof and two-way worker speech proof still owed (token endpoint itself proven live in production use) by agents/Jason session — nothing on Jason now.
 - Sentinel multi-phone proof: YoBiche to propose what session she needs from Jason (phones/people/duration); Dec 22 check reports proof or the proposed session — nothing due until she proposes it.
 - Boot-bundle lazy packs + saveData guard: YoBiche PASS, merged 2026-12-20, live in build 2026-12-20_2226 — nothing on Jason.
 - Scene Session rename: YoBiche PASS, merged both repos 2026-12-20, live in build 2026-12-20_2226 — nothing on Jason.
