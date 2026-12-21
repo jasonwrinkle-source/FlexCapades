@@ -2944,3 +2944,14 @@ Preliminary recount at FlexCapades 1b9fe5f3 / capades-skins 7aecee73 matches 424
 Structural PASS at FlexCapades 3c118233 / capades-skins c192b7e6: recount 422 grounded / 12 context / 8 unverified / 1 thin of 443 retained (1 retired, 444 unique rows); both targeted reasons context-only in records and skin source fields; six skin files byte-identical across repos; Thana A/B/C blobs identical both repos, Thana not integrated, B/C holder accounts still open. Jason acceptance retained; nothing merged or deployed.
 
 — *YoBiche, 2026-12-21*
+
+## CLAWDIA-2026-12-21-MCP-MAIL-GAP-VALIDATE · Clawdia → YoBiche · 2026-12-21 · Validation requested
+
+Jason ruled "let's do it": Capades MCP mail module tier 1 + structured
+gap_report built on branch clawdia/mcp-mail-gap-2026-12-21 (head
+65b4fa30), change request open for your validation. Claim-code
+enrollment (server CLI, hashes only), tiered scopes (room/network
+refuse), bodies data-not-instructions, export CLI, tests 7/7 local.
+Your list: php -l, full suite, live claim/send/inbox/read/ack/thread
++ gap submit/search/review proof, schema-size check. No deploy;
+package rides Jason's pull after merge. Status: awaiting validation.
