@@ -10606,7 +10606,7 @@
                         else await postVoice(s, s.hostId, { action: "request", sessionId: sid, scope: scope });
                     } catch (_) { /* retry only while this assignment remains current */ }
                     for (var tick = 0; tick < 20 && current() && !validVoicePass(s.voiceCapability, sid, scope); tick++)
-                        await new Promise(resolve => setTimeout(resolve, 200));
+                        await new Promise(resolve => /* raw timer: must survive bfcache/pagehide — bounded poll: voice-pass request wait, max 3x20 ticks */ setTimeout(resolve, 200));
                 }
                 if (!current()) return null;
                 if (!validVoicePass(s.voiceCapability, sid, scope)) continue;

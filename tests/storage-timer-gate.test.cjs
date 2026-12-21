@@ -123,7 +123,7 @@ const TIMER_ALLOWLIST = {
   'app/js/modules/10e-setter-ai-byok.js': 7,
   'app/js/modules/10f-guided-socratic.js': 1,
   'app/js/modules/10g-cast-builder-evaluate.js': 2,
-  'app/js/modules/10h-sentinel-room.js': 13,
+  'app/js/modules/10h-sentinel-room.js': 14,
   'app/js/scene-sentinel/02-watch-link.js': 2,
   'app/js/scene-sentinel/03-guide.js': 1,
   'app/js/shell-boot.js': 1,
