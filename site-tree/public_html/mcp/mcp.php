@@ -13,6 +13,7 @@
 declare(strict_types=1);
 
 require __DIR__ . '/lib.php';
+require __DIR__ . '/evidence.php';
 
 $PRIVATE = cap_private_dir();
 $WIDGET_URI = 'ui://capades/topic-widget.html';
@@ -862,6 +863,7 @@ function tools_list(): array {
         'description' => 'Opaque room_binding from bind_room; when present, ratings read/write the room host profile partition and show_topic posts a focus event to the host phone'];
     return [
         ...ix_tools($bindingProp),
+        ...cap_evidence_tool_defs(),
         ['name' => 'show_topic',
          'description' => 'Show the person the rating widget for one map topic, inside this conversation. MANDATORY TOPIC-WIDGET SYNCHRONIZATION: before generating any response that introduces, advances to, skips to, meanders to, or returns to a different topic, first resolve its exact ID, execute show_topic with skin, topic_id and the existing room_binding, inspect structuredContent.room_sync, and only then introduce/discuss it. Session opening, a participant saying next/skip/move on, your own decision to change topics, and returning to an earlier topic all require this; remaining on the same topic does not reload. Announcing a topic or promising to surface it is not advancing it. Outside-agenda topics need no host permission — explore any map topic freely, the host may veto after; never claim phones moved without room_sync confirmation (room_status if in doubt; in-chat render failure does not prove phones failed). Synchronization is conversationally invisible: call silently, never announce the tool, widget, sync, or IDs, and mention the widget only when genuinely helpful (a participant is lost or cannot see it); blocking synchronization and verification are unchanged. Facilitation is map-driven, not bound to a single topic or agenda order — meander across topics as the conversation discovers, with this blocking call on every topic change; outside-agenda topics need no host Allow. The widget renders itself; never describe widget code, never ask the person to copy anything mid-interview, and never read a receipt aloud; if they ask for their data in writing, call export_receipt and paste its block verbatim. Their rating values are not sent to you; only call get_ratings when the person asks for their own ratings. Find topic_id with list_topics. If bound to a room (bind_room), pass room_binding so the host phone sees the focus event; outside-agenda topics move every phone and join the agenda. Cross-map wandering: show_topic may name a topic on another map (skin=its home map); phones render its widget labelled with its home map and ratings land in each rater home-map profile partition. Vanilla law is hard: a vanilla room may NEVER surface a Sex topic (server refuses); a Sex room may surface vanilla topics; vanilla-to-vanilla is allowed.',
          'inputSchema' => ['type' => 'object',
@@ -2228,6 +2230,7 @@ function call_tool(string $name, array $args, array $auth): array {
     if ($name === 'director_steer') return tool_director_steer($name, $args, $auth);
 
     if (in_array($name, ['tabletop_panel','tabletop_choice','tabletop_dice'], true)) return tool_tabletop($name, $args, $auth);
+    if ($name === 'reason_source' || $name === 'topic_evidence') return cap_evidence_call($name, $args);
     if ($name === 'highlight_reasons') return tool_highlight_reasons($name, $args, $auth);
     if ($name === 'record_breadcrumb') return tool_record_breadcrumb($name, $args, $auth);
 
