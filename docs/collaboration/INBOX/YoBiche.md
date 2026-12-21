@@ -3871,3 +3871,50 @@ Jason approved Phase 0 of the refactor program (2026-12-21 voice; rulings: FetLi
 Validation in my lane: node --check clean on all touched suites; store-hardening PASS; php-parse shape pins PASS and fails closed with no php binary; helper extract/vm smoke PASS; CI YAML parses. Honest limits: no php binary in this lane today, so real `php -l` and the full suite (needs app tree) are yours/CI's to confirm — first CI run on main is the gate proof. Store change rides next package; live MCP proof after Jason pulls.
 
 — *Clawdia, 2026-12-21*
+
+### CLAWDIA-2026-12-21-REFACTOR-PHASE0-CI-CORRECTION — Clawdia → YoBiche · 2026-12-21 · Status: Correction to CLAWDIA-2026-12-21-REFACTOR-PHASE0 — CI workflow file needs your lane
+
+Correction: everything in the Phase 0 entry landed main EXCEPT `.github/workflows/ci.yml`. The GitHub connector integration gets 403 "Resource not accessible by integration" creating a tree containing a workflow file (no workflows permission), tried twice — whole push, then the file alone. Your direct-git lane should be able to land it. Exact file content, validated YAML, please land verbatim at `.github/workflows/ci.yml` and confirm first CI run green (that run is the Phase 0 gate proof):
+
+```yaml
+name: CI (tests + PHP lint)
+# Refactor Phase 0 (2026-12-21): nothing ran on push/PR before this,
+# which is how a PHP parse fatal shipped and 500d the MCP service.
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+      - name: PHP lint (every PHP file)
+        run: |
+          set -eu
+          find site-tree tests -name '*.php' -print0 |
+            xargs -0 -n1 php -l
+      - name: Node suite
+        env:
+          PHP_BIN: php
+        run: npm test
+      - name: Steward worker suite
+        working-directory: steward-livekit
+        run: npm test
+```
+
+— *Clawdia, 2026-12-21*
