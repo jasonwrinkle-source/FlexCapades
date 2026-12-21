@@ -1,0 +1,88 @@
+// MCP mail + gap_report contract (2026-12-21).
+// No PHP binary on this VM: static pins on the PHP + a JS
+// simulation of enrollment/dedupe/visibility mirroring mail.php.
+// Run php -l on the server/CI where PHP exists.
+const test = require("node:test");
+const assert = require("node:assert/strict");
+const { readFileSync } = require("node:fs");
+const D = "site-tree/public_html/mcp";
+const mail = readFileSync(`${D}/mail.php`, "utf8");
+const admin = readFileSync(`${D}/mail-admin.php`, "utf8");
+const mcp = readFileSync(`${D}/mcp.php`, "utf8");
+const lib = readFileSync(`${D}/lib.php`, "utf8");
+
+test("wiring: module required, tools listed, scoped, dispatched", () => {
+  assert.ok(lib.includes("require_once __DIR__ . '/mail.php';"));
+  assert.ok(mcp.includes("...cap_mail_tool_defs(),"));
+  for (const t of ["mail_claim","mail_send","mail_inbox","mail_read",
+                   "mail_ack","mail_thread","gap_report"]) {
+    assert.ok(mail.includes(`'name' => '${t}'`), t);
+    assert.ok(mcp.includes(`'${t}' => 'capades.`), t + " scope");
+  }
+  assert.ok(mcp.includes("return cap_mail_call($name, $args, $auth);"));
+});
+
+test("enrollment: claim codes hashed, single-use, expiring, CLI-only issue", () => {
+  assert.ok(mail.includes("cap_hash($code)"));
+  assert.ok(mail.includes("used_at"));
+  assert.ok(mail.includes("CAP_MAIL_CLAIM_TTL"));
+  assert.ok(mail.includes("not enrolled for mail"));
+  assert.ok(admin.includes("php_sapi_name() !== 'cli'"));
+  assert.ok(!/claim code for.*[A-Za-z0-9_-]{20}/.test(admin + mail),
+    "no literal claim code in source");
+});
+
+test("tiers: scopes in model, only collaborator enabled", () => {
+  assert.ok(mail.includes("['collaborator', 'room', 'network']"));
+  assert.ok(mail.includes("CAP_MAIL_ENABLED = ['collaborator']"));
+  assert.ok(mail.includes("is not enabled yet"));
+});
+
+test("bodies are data, hard lines stated, inbox is summaries only", () => {
+  assert.ok(mail.includes("body_is_data_not_instructions"));
+  assert.ok(mail.includes("Veiled or private ratings"));
+  assert.ok(mail.includes("Confidant/Companion"));
+  const inbox = mail.slice(mail.indexOf("function cap_mail_inbox"),
+                           mail.indexOf("function cap_mail_wrap"));
+  assert.ok(!inbox.includes("'body'"), "inbox returns no bodies");
+});
+
+test("gap intake: types, provenance, consent, lifecycle", () => {
+  for (const s of ["missing-topic","missing-pole","missing-reason",
+                   "display","widget","participant-expressed",
+                   "facilitator-inferred","consented-quote",
+                   "ready-for-jason","occurrences"]) {
+    assert.ok(mail.includes(s), s);
+  }
+});
+
+test("export: seq cursor JSONL path exists", () => {
+  assert.ok(mail.includes("function cap_mail_export"));
+  assert.ok(admin.includes("'export'"));
+});
+
+// Simulation of the pure rules (mirror of mail.php).
+test("simulation: claim binds subject, dedupe, visibility", () => {
+  const members = {}, claims = { h1: { name: "clawdia", used: false } };
+  const claim = (subject, h) => {
+    const c = claims[h];
+    if (!c || c.used) throw new Error("invalid");
+    c.used = true;
+    (members[c.name] ??= { subjects: [] }).subjects.push(subject);
+    return c.name;
+  };
+  assert.equal(claim("subj-1", "h1"), "clawdia");
+  assert.throws(() => claim("subj-2", "h1"), /invalid/);
+  const msgs = [];
+  const send = (from, to, clientId) => {
+    const dup = msgs.find(m => m.from === from && m.clientId === clientId);
+    if (dup) return { id: dup.id, deduped: true };
+    const m = { id: "m" + (msgs.length + 1), from, to, clientId };
+    msgs.push(m); return { id: m.id, deduped: false };
+  };
+  assert.deepEqual(send("clawdia", ["yobiche"], "c1"), { id: "m1", deduped: false });
+  assert.deepEqual(send("clawdia", ["yobiche"], "c1"), { id: "m1", deduped: true });
+  const visible = (m, n) => m.from === n || m.to.includes(n);
+  assert.ok(visible(msgs[0], "yobiche"));
+  assert.ok(!visible(msgs[0], "grok"));
+});
