@@ -3657,6 +3657,8 @@
                     this.questions = msg.questions || agendaQuestions(this.agenda);
                     if (msg.breakout) this.applyBreakoutState(msg.breakout);
                     this.voice = normalizeVoiceDescriptor(msg.voice);
+                    if (!this.voice && ui.session === this && ui.voiceRoom)
+                        leaveVoiceRoom();
                     if (msg.focus && !breakoutActive(this)) this.applyFocus(msg.focus);
                     if (msg.reasonHighlights) this.applyReasonHighlights(msg.reasonHighlights);
                     if (msg.visual === null) this.visual = null;
@@ -7612,7 +7614,8 @@
             else if (t.matches("[data-room-breakout-copy]")) copyMcpPrompt(card, t);
             else if (t.matches("[data-room-canonical-offer]")) offerCanonicalCandidates();
             else if (t.matches("[data-room-canonical-copy]")) copyCanonicalPacket(card);
-            else if (t.matches("[data-room-voice-enable]")) enableVoice(card);
+            else if (t.matches("[data-room-voice-enable]")) { ui._voiceOptOutRoom = null; enableVoice(card); }
+            else if (t.matches("[data-room-voice-disable]")) disableVoice();
             else if (t.matches("[data-room-voice-setup-submit]")) setupVoice(card);
             else if (t.matches("[data-room-voice-key-copy]")) {
                 var out = card.querySelector("[data-room-voice-key-out]");
@@ -13126,6 +13129,47 @@
             return null;
         });
     }
+    /* Voice on by default (Jason, 2026-12-21): the channel
+       exists without an audience button press. Host device
+       auto-enables from its remembered host key (the one thing
+       that cannot be conjured: a LiveKit account/key must exist
+       once); admitted seats auto-join muted listening, mic only
+       on hold/unmute. Host opt-out: Turn voice off. Audience
+       Leave voice is respected for that channel. Browser
+       autoplay may still require one tap before audio is
+       audible — join itself needs no press, mic permission is
+       only asked on unmute/hold. */
+    function maybeAutoVoice() {
+        var s = ui.session;
+        if (!s || s.rejected) return;
+        if (s.role === "host" && !s.voice &&
+            ui._voiceOptOutRoom !== s.code &&
+            ui._voiceAutoEnableRoom !== s.code &&
+            rememberedVoiceHostKey()) {
+            ui._voiceAutoEnableRoom = s.code;
+            enableVoice(ui.root);
+            return;
+        }
+        var scope = voiceChannelScope(s);
+        if (!scope || (s.role !== "host" && !s.admitted)) return;
+        var key = s.code + ":" + s.voice.sessionId + ":" + scope;
+        if (ui._voiceManualLeave === key || ui._voiceAutoJoinKey === key) return;
+        if (ui.voiceRoom && ui.voiceRoom.scope === scope) return;
+        ui._voiceAutoJoinKey = key;
+        toggleVoice();
+    }
+    function disableVoice() {
+        var s = ui.session;
+        if (!s || s.role !== "host") return Promise.resolve(null);
+        ui._voiceOptOutRoom = s.code;
+        leaveVoiceRoom();
+        s.voice = null; ui.voiceHost = null;
+        if (s.info) s.info.voice = { enabled: false };
+        status("Voice off for this room. Enable voice in Room controls to turn it back on.");
+        renderLive(true);
+        return s.info ? s.post("info", s.info).catch(function () { return null; })
+            : Promise.resolve(null);
+    }
     function validVoicePass(cap, sessionId, scope) {
         return !!(cap && cap.sessionId === sessionId && cap.scope === scope &&
             typeof cap.capability === "string" && cap.capability &&
@@ -13303,6 +13347,8 @@
         if (!s || !s.voice || !s.voice.enabled) return Promise.resolve(null);
         if (s.voiceJoining) return s.voiceJoining;
         if (ui.voiceRoom) {
+            ui._voiceManualLeave = s.code + ":" +
+                (s.voice && s.voice.sessionId) + ":" + ui.voiceRoom.scope;
             leaveVoiceRoom(); renderLive(true);
             status("Left voice. The room and widgets continue.");
             return Promise.resolve(null);
@@ -14429,7 +14475,10 @@
         if (controls) {
             return (s.role === "host" || isBreakoutFacilitator(s))
                 ? ' <span data-room-voice-controls>' + facilitatorBridgeHtml(s) +
-                    voiceConsentHostHtml(s) + '</span>'
+                    voiceConsentHostHtml(s) +
+                    (s.role === "host"
+                        ? ' <button type="button" class="action-btn" data-room-voice-disable data-ui-tooltip="Voice is on by default; this opts this room out.">Turn voice off</button>'
+                        : "") + '</span>'
                 : "";
         }
         var joined = !!(typeof ui !== "undefined" && ui.voiceRoom &&
@@ -15568,6 +15617,7 @@
             return;
         }
         setGuestFocus(s.role !== "host");
+        maybeAutoVoice();
         updateJoinQrTop();
         home.hidden = true;
         live.hidden = false;
