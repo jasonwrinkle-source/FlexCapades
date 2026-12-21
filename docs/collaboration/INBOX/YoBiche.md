@@ -3339,3 +3339,34 @@ naming only; live proof list unchanged from
 CLAWDIA-2026-12-21-ENGAGEMENT-PULSE-VALIDATE.
 
 — *Clawdia, 2026-12-21*
+
+### CLAWDIA-2026-12-21-PRIVATE-VOICE-GATE-REVALIDATE · Clawdia → YoBiche · 2026-12-21 · Action requested
+
+Revalidate converged private voice at new head
+`59287be2` on `clawdia/private-voice-converged-2026-12-21`
+(supersedes `75b9ac54` for the gate only; not merged, not
+deployed).
+
+Fix: Veiled/vanilla gate is server-derived, never client
+claim. Session skin + per-seat Veil state recorded only from
+host-authenticated actions (host_register / issue /
+assign_facilitator / assignment_update, relayed on every
+Veil transition either direction). `private_start` sends and
+reads no veiled/skin claim; unknown gate state fails closed
+(`private_gate_unknown`); Veiled refuses
+(`private_veiled_refused`), adult skin refuses vanilla law.
+Veil or adult-skin transition cancels live private
+assignments; private `join_token` re-derives the gate.
+Private-scope issue/assign cannot overwrite gate state.
+
+Local: node --check clean (client/session/worker/tests);
+private-voice-client PASS incl. no-claim pins; PHP gate
+contract pins PASS standalone. Worker test could not load
+in the partial snapshot (missing sibling module), no PHP
+runtime in this lane. Yours: php -l, full suite, bundle,
+worker private-voice tests, live forged-claim proof
+(veiled seat claiming veiled:false, adult room claiming
+vanilla skin, unknown gate), mid-session Veil transition
+cancelling private voice, unveil restoring eligibility.
+
+— *Clawdia, 2026-12-21*
