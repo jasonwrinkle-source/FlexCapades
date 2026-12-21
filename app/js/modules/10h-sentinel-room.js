@@ -3721,6 +3721,7 @@
         var stepIndex = Number.isInteger(focus.stepIndex)
             ? focus.stepIndex : agendaStepForTopic(this.agenda, focus.topicId);
         if (focus.skin && !wanderingAllowed(roomSkin(this), focus.skin)) return false;
+        var prevTopicId = this.focus && this.focus.topicId;
         noteLiveFocus(this, focus);
         this.focus = {
             topicId: focus.topicId, skin: focus.skin || roomSkin(this),
@@ -3736,6 +3737,10 @@
         var qi = this.questions.findIndex(function (q) { return q.id === focus.topicId; });
         if (qi >= 0) this.step = qi;
         else if (stepIndex >= 0) this.step = stepIndex;
+        if (prevTopicId && prevTopicId !== focus.topicId &&
+            typeof ui !== "undefined" && ui.session === this &&
+            ui.voiceHelp && typeof privateMixPriority === "function")
+            privateMixPriority("the room moved to a new topic");
         return true;
     };
     Session.prototype.applyBreakoutState = function (raw) {
@@ -6619,6 +6624,13 @@
             else if (t.matches("[data-room-voice-mute]")) toggleVoiceMute();
             else if (t.matches("[data-room-voice-consent]")) toggleVoiceConsent();
             else if (t.matches("[data-room-voice-help]")) togglePrivateHelp();
+            else if (t.matches("[data-room-voice-mix-mode]"))
+                setPrivateMixMode(t.getAttribute("data-room-voice-mix-mode"));
+            else if (t.matches("[data-room-voice-mix-resume]")) {
+                privateMixDispatch("host_priority_clear");
+                status("Private help resumed.");
+                renderLive(true);
+            }
             else if (t.matches("[data-room-facilitator-bridge]")) toggleFacilitatorBridge();
             else if (t.closest && t.closest("[data-room-mcp-copy]")) copyMcpPrompt(card, t.closest("[data-room-mcp-copy]"));
             else if (t.closest && t.closest("[data-room-interview-me]")) copyMcpPrompt(card, t.closest("[data-room-interview-me]"));
@@ -10939,9 +10951,82 @@
             session_id: host.sessionId, host_secret: host.secret,
             scope: "help-" + seatId, cancel: true }).catch(() => null);
     }
-    function setRoomAudioDucked(duck) {
+    /* Private voice mixing (Jason 2026-12-21): duck latched by
+       default — room/host held at 0.15 for the WHOLE private
+       session, never pumping back up between AI comments (that
+       in-between audibility is the confusing follow-along).
+       Isolate mutes the room; Follow keeps the room full and
+       ducks the AI under host speech. Host priority pauses the
+       AI locally and brings the room full until resumed; the
+       private session resumes, never ends. Leaving offers
+       catch-up. Mode toggle persists per device; participant's
+       own ears, participant's choice. Mixing only sets levels
+       on tracks this seat already subscribes to — it never
+       widens who hears whom. */
+    var PRIVATE_MIX_MODES = ["duck", "isolate", "follow"];
+    function privateMixMode() {
+        try {
+            var m = localStorage.getItem("sxPrivateVoiceMixMode");
+            return PRIVATE_MIX_MODES.indexOf(m) >= 0 ? m : "duck";
+        } catch (_) { return "duck"; }
+    }
+    function createPrivateMixer(mode) {
+        var st = { mode: PRIVATE_MIX_MODES.indexOf(mode) >= 0 ? mode : "duck",
+            active: false, aiSpeaking: false, hostSpeaking: false,
+            priority: false, awaySince: null, awayTopic: null };
+        function gains() {
+            if (!st.active) return { host: 1, ai: 0, aiPaused: false };
+            if (st.priority) return { host: 1, ai: 0, aiPaused: true };
+            if (st.mode === "isolate") return { host: 0, ai: 1, aiPaused: false };
+            if (st.mode === "follow")
+                return { host: 1, ai: st.hostSpeaking ? 0.2 : 1, aiPaused: false };
+            return { host: 0.15, ai: 1, aiPaused: false };
+        }
+        function dispatch(ev, now) {
+            var catchup = false;
+            if (ev === "enter_private") { st.active = true; st.awaySince = now || Date.now(); }
+            else if (ev === "leave_private") {
+                catchup = st.active && st.awaySince != null;
+                st.active = false; st.aiSpeaking = false;
+                st.priority = false; st.awaySince = null;
+            }
+            else if (ev === "ai_speaking") st.aiSpeaking = true;
+            else if (ev === "ai_silent") st.aiSpeaking = false;
+            else if (ev === "host_speaking") st.hostSpeaking = true;
+            else if (ev === "host_silent") st.hostSpeaking = false;
+            else if (ev === "host_priority") st.priority = true;
+            else if (ev === "host_priority_clear") st.priority = false;
+            else if (ev && PRIVATE_MIX_MODES.indexOf(ev.setMode) >= 0) st.mode = ev.setMode;
+            var g = gains(); g.mode = st.mode; g.catchup = catchup;
+            g.priority = st.priority; return g;
+        }
+        return { dispatch: dispatch, gains: gains, state: st };
+    }
+    function applyPrivateMix(g) {
         document.querySelectorAll("[data-room-voice-audio]")
-            .forEach(function (el) { el.volume = duck ? 0.15 : 1; });
+            .forEach(function (el) { el.volume = g.host; });
+        document.querySelectorAll("[data-room-help-audio]")
+            .forEach(function (el) { el.volume = g.ai; });
+    }
+    function privateMixDispatch(ev) {
+        var h = ui.voiceHelp;
+        if (!h || !h.mixer) return null;
+        var g = h.mixer.dispatch(ev);
+        applyPrivateMix(g);
+        return g;
+    }
+    function setPrivateMixMode(mode) {
+        if (PRIVATE_MIX_MODES.indexOf(mode) < 0) return;
+        try { localStorage.setItem("sxPrivateVoiceMixMode", mode); } catch (_) {}
+        privateMixDispatch({ setMode: mode });
+        renderLive(true);
+    }
+    function privateMixPriority(reason) {
+        if (!ui.voiceHelp) return;
+        privateMixDispatch("host_priority");
+        status("Room needs you: " + reason +
+            ". Private help paused — tap Resume private help to continue.", true);
+        renderLive(true);
     }
     async function endPrivateHelp(notify) {
         var s = ui.session, h = ui.voiceHelp;
@@ -10949,7 +11034,15 @@
         if (h && h.room) { try { h.room.disconnect(); } catch (_) {} }
         document.querySelectorAll("[data-room-help-audio]")
             .forEach(function (el) { el.remove(); });
-        setRoomAudioDucked(false);
+        var mixOut = h && h.mixer ? h.mixer.dispatch("leave_private") : null;
+        applyPrivateMix({ host: 1, ai: 0 });
+        if (mixOut && mixOut.catchup && s) {
+            var topicNow = s.focus && s.focus.topicId
+                ? " Current topic: " + s.focus.topicId + "." : "";
+            status("Back with the room." + topicNow +
+                " Anything the room covered while you were in " +
+                "private help is in the room state above.");
+        }
         if (h && h.roomMicWasOn && ui.voiceRoom && !ui.voiceRoom.muted) {
             try { await ui.voiceRoom.room.localParticipant
                 .setMicrophoneEnabled(true); } catch (_) {}
@@ -11013,6 +11106,8 @@
                         var el = track.attach();
                         el.setAttribute("data-room-help-audio", "");
                         document.body.appendChild(el);
+                        if (ui.voiceHelp && ui.voiceHelp.mixer)
+                            applyPrivateMix(ui.voiceHelp.mixer.gains());
                     }
                 });
                 room.on(LK.RoomEvent.TrackUnsubscribed, function (track) {
@@ -11026,9 +11121,25 @@
                 try { await ui.voiceRoom.room.localParticipant
                     .setMicrophoneEnabled(false); } catch (_) {}
             }
-            setRoomAudioDucked(true);
             ui.voiceHelp = { room: room, scope: scope,
-                roomMicWasOn: roomMicWasOn };
+                roomMicWasOn: roomMicWasOn,
+                mixer: createPrivateMixer(privateMixMode()) };
+            privateMixDispatch("enter_private");
+            if (LK.RoomEvent && LK.RoomEvent.ActiveSpeakersChanged) {
+                room.on(LK.RoomEvent.ActiveSpeakersChanged, function (sp) {
+                    var aiOn = (sp || []).some(function (x) {
+                        return x && x.identity !== room.localParticipant.identity;
+                    });
+                    privateMixDispatch(aiOn ? "ai_speaking" : "ai_silent");
+                });
+                if (ui.voiceRoom && ui.voiceRoom.room)
+                    ui.voiceRoom.room.on(
+                        LK.RoomEvent.ActiveSpeakersChanged, function (sp) {
+                            if (!ui.voiceHelp) return;
+                            privateMixDispatch((sp || []).length
+                                ? "host_speaking" : "host_silent");
+                        });
+            }
             await room.localParticipant.setMicrophoneEnabled(true);
             renderLive(true);
             status("Private voice help on. Ask about the interface; " +
@@ -11773,7 +11884,26 @@
                     'about the interface, just you and the help AI. ' +
                     'The room cannot hear it.">' +
                     (ui.voiceHelp ? "End private help"
-                        : "Private voice help") + '</button>' : "") +
+                        : "Private voice help") + '</button>' +
+                    (ui.voiceHelp && ui.voiceHelp.mixer
+                        ? ' <span data-room-voice-mix title="Private ' +
+                          'with AI — room ' +
+                          (ui.voiceHelp.mixer.state.priority ? "full (priority)"
+                              : ui.voiceHelp.mixer.state.mode === "isolate" ? "muted"
+                              : ui.voiceHelp.mixer.state.mode === "follow" ? "full"
+                              : "ducked") + '">' +
+                          PRIVATE_MIX_MODES.map(function (m) {
+                              return '<button type="button" class="action-btn' +
+                                  (ui.voiceHelp.mixer.state.mode === m ? " primary" : "") +
+                                  '" data-room-voice-mix-mode="' + m + '">' +
+                                  m.charAt(0).toUpperCase() + m.slice(1) +
+                                  '</button>';
+                          }).join("") +
+                          (ui.voiceHelp.mixer.state.priority
+                              ? '<button type="button" class="action-btn primary" ' +
+                                'data-room-voice-mix-resume>Resume private help</button>'
+                              : "") + '</span>'
+                        : "") : "") +
             '</span>';
     }
     function rosterInviteButton(s,id,gate) {
