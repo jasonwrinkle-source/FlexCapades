@@ -842,8 +842,13 @@ const room = require("../app/js/modules/10h-sentinel-room.js");
   window.SX.sxSetterEncounterPlan = () => null;
   window.SX.sxScribeStewardContext = () => null;
   const doorwayAgenda = room.collectAgenda();
-  assert.deepStrictEqual(doorwayAgenda.topicIds, ["t5", "t6", "t7"],
-    "whole-map alone carries ladder doorway topics, capped");
+  // Default session population (Jason, 2026-12-21): whole-map
+  // alone fills a 30-minute session (12 topics), ladder doorway
+  // topics first — never "1 of 1" by default.
+  assert.deepStrictEqual(doorwayAgenda.topicIds,
+    ["t5", "t6", "t7", "t0", "t1", "t2", "t3", "t4", "t8", "t9", "t10", "t11"],
+    "whole-map alone populates a 30-minute default session, ladder first");
+  assert.match(doorwayAgenda.source, /30-minute default session/);
   delete window.SX.sxMapTalkContext;
   delete window.SX.SX_GUIDED_LADDER;
 
@@ -877,6 +882,48 @@ const room = require("../app/js/modules/10h-sentinel-room.js");
   assert.match(recoveredRich, /FORM — Story/);
   delete global.document;
   delete window.SX.SX_GUIDED_LADDER;
+
+  // Default session population (Jason, 2026-12-21): opening a
+  // room with nothing planned pre-fills a 30-minute topic set
+  // (12 topics, guided-ladder order), not 1 of 1. An explicit
+  // topic pick is never padded, and neither is a timed guide.
+  room._ui.topicCatalogOverride = Array.from({ length: 15 }, (_, i) =>
+    ({ id: "d" + i, label: "Default " + i }));
+  window.SX.sxSetterEncounterPlan = () => null;
+  window.SX.sxScribeStewardContext = () => null;
+  window.SX.sxGetGuidePlayState = () => null;
+  window.SX.SX_GUIDED_LADDER = () => ({ phases: [
+    { ids: ["d3", "d1"] }, { ids: ["d7", "d2"] }] });
+  const defaultAgenda = room.collectAgenda();
+  assert.ok(defaultAgenda, "default room opening yields an agenda");
+  assert.strictEqual(defaultAgenda.topicIds.length, 12,
+    "30-minute default session holds 12 topics");
+  assert.deepStrictEqual(defaultAgenda.topicIds.slice(0, 4),
+    ["d3", "d1", "d7", "d2"], "ladder order leads the default session");
+  assert.strictEqual(defaultAgenda.steps.length, 12,
+    "step display reads 1 of 12, not 1 of 1");
+  window.SX.sxScribeScopeIds = () => ["d5"];
+  window.SX.sxScribeStewardContext = () => ({
+    topicIds: ["d5"], castIds: [], operation: "exploration",
+    form: "discussion", delivery: "", length: 30, lengthUnit: "minutes",
+    detail: "balanced", brief: "", guideText: "", promptText: "",
+  });
+  const explicitAgenda = room.collectAgenda();
+  assert.deepStrictEqual(explicitAgenda.topicIds, ["d5"],
+    "explicitly picked topics are never padded to a default session");
+  delete window.SX.sxScribeScopeIds;
+  window.SX.sxScribeStewardContext = () => null;
+  window.SX.sxGetGuidePlayState = () => ({
+    revision: 1,
+    steps: [{ start: 0, end: 1800, activity: "Opening", note: "",
+      topicIds: ["d0"] }],
+  });
+  const timedAgenda = room.collectAgenda();
+  assert.deepStrictEqual(timedAgenda.topicIds, ["d0"],
+    "a timed guide is never padded to a default session");
+  window.SX.sxGetGuidePlayState = () => null;
+  delete window.SX.SX_GUIDED_LADDER;
+  room._ui.topicCatalogOverride = catalog.concat([{ id: "xqu9999", label: "Outside Topic" }]);
 
   // External paste-a-reply route deleted 2026-12-17 (Sentinel
   // cleanup ruling); paste-back receipts remain.
@@ -1307,13 +1354,12 @@ const room = require("../app/js/modules/10h-sentinel-room.js");
   assert.match(roomSrc, /data-room-facilitator-mode/,
     "host button wired in room UI");
 
-  // Scribe switch (Jason, 2026-12-19): Off/Discussion/Story in
-  // Room options; Off = guide only, no script.
-  for (const label of ["Off", "Discussion", "Story"]) {
-    assert.match(modeHtml, new RegExp(">" + label + "</button>"),
-      "Scribe switch shows " + label);
-  }
-  assert.match(modeHtml, /data-room-scribe-form="off"/);
+  // Scribe switch home (Jason, 2026-12-21 control homes):
+  // Off/Discussion/Story lives in Scribe, not room controls;
+  // the room html carries no Scribe form switch. Off state
+  // itself still works: guide only, no script.
+  assert.doesNotMatch(modeHtml, /data-room-scribe-form/,
+    "Scribe form switch is not in room controls");
   assert.strictEqual(room.setScribeForm("off"), "off");
   assert.strictEqual(room.currentScribeForm(), "off");
   assert.match(roomSrc, /SCRIBE — OFF: no Scribe script/,

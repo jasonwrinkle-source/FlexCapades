@@ -5521,6 +5521,67 @@
                 stages.push({ stage: "Recovered built material", status: "agenda synthesized", detail: topicIds.length + " doorway topics" });
             }
         }
+        // Default session population (Jason, 2026-12-21): a room
+        // opened by default must not collapse to "1 of 1". When no
+        // timed guide governs the session, no specific topics were
+        // explicitly picked, and this is not a Scribe story scope,
+        // top the agenda up to a 30-minute session of topics
+        // (minutes default 30; ~2.5 minutes of talk per topic, so
+        // 12 topics — the house doorway size). Collected topics
+        // keep their places first; the rest arrive in guided-
+        // ladder order (first/core/deeper/full), then catalog
+        // order. An explicit pick or a timed plan is never padded.
+        var explicitScopeIds = [];
+        try {
+            if (window.SX && typeof window.SX.sxScribeScopeIds === "function") {
+                explicitScopeIds = window.SX.sxScribeScopeIds() || [];
+            }
+        } catch (e) { explicitScopeIds = []; }
+        var sessionMinutes = lengthUnit === "minutes" && Number(length) > 0
+            ? Number(length) : 30;
+        var sessionTarget = Math.max(4, Math.min(24,
+            Math.round(sessionMinutes / 2.5)));
+        if (!steps.length && form !== "story" && !explicitScopeIds.length &&
+            topicIds.length < sessionTarget) {
+            var catalogIdSet = {};
+            (catalog || []).forEach(function (t) {
+                if (t && t.id) catalogIdSet[t.id] = true;
+            });
+            var mtIdSet = {};
+            ((mt && mt.topicIds) || []).forEach(function (tid) {
+                mtIdSet[tid] = true;
+            });
+            var ladderOrder = [];
+            try {
+                var guided = window.SX &&
+                    typeof window.SX.SX_GUIDED_LADDER === "function"
+                    ? window.SX.SX_GUIDED_LADDER() : null;
+                ((guided && guided.phases) || []).forEach(function (ph) {
+                    ladderOrder = ladderOrder.concat(ph.ids || []);
+                });
+            } catch (e) { ladderOrder = []; }
+            var pool = uniq([].concat(ladderOrder,
+                (mt && mt.topicIds) || [],
+                (catalog || []).map(function (t) { return t && t.id; })));
+            var beforeTopUp = topicIds.length;
+            pool.forEach(function (tid) {
+                if (topicIds.length >= sessionTarget) return;
+                if (!tid || topicIds.indexOf(tid) >= 0) return;
+                if (!catalogIdSet[tid] && !mtIdSet[tid]) return;
+                topicIds.push(tid);
+            });
+            if (topicIds.length > beforeTopUp) {
+                if (!form) form = "discussion";
+                sourceParts.push(sessionMinutes +
+                    "-minute default session");
+                candidates.push({ label: "Default session",
+                    used: true });
+                stages.push({ stage: "Default session",
+                    status: "populated",
+                    detail: topicIds.length + " topics for ~" +
+                        sessionMinutes + " minutes" });
+            }
+        }
         steps = (steps || []).map(function (st) {
             var copy = Object.assign({}, st);
             copy.topicIds = uniq([].concat(copy.topicIds || [], namedTopicsInStep(copy, catalog)));
