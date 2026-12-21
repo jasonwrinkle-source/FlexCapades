@@ -22,7 +22,7 @@ assert.match(css03, /\[data-room-live\]>\*\{[^}]*break-inside:avoid;width:100%\}
   "each disclosure fills its column, packed under the previous");
 assert.match(css03, /\[data-room-live\]>\[data-room-widget-disclosure\][\s\S]{0,400}column-span:all/,
   "topic widget spans both columns");
-assert.match(css03, /\.sx-pulse-cols\{grid-column:1\/-1/,
+assert.match(css03, /\.sx-pulse-stack\{grid-column:1\/-1/,
   "pulse sliders span disclosure width, not double-gridded quarter");
 assert.match(css03, /\[data-room-controls-drawer\]\[open\]\{display:grid;grid-template-columns:minmax\(0,1fr\) minmax\(0,1fr\)/,
   "room controls drawer itself two-column inside");

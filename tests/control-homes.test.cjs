@@ -90,11 +90,13 @@ console.log("control-homes two-column: ok");
   const room = read("app/js/modules/10h-sentinel-room.js");
   assert.ok(room.includes("ui._pulseDisclosureOpen !== false"),
     "How it's going expanded by default");
-  assert.ok(room.includes("sx-pulse-cols") && room.includes("data-room-pulse-item"),
-    "pulse two columns, each item a disclosure");
+  assert.ok(room.includes("sx-pulse-stack") && room.includes("data-room-pulse-item"),
+    "pulse sliders stacked under How it's going");
+  assert.ok(!room.includes("<details open class=\"safety-hint sx-pulse-row\""),
+    "pulse items have no individual disclosure triangles");
   assert.ok(room.includes("outline-trilinear-slider-row"),
     "pulse reuses single-puck slider styling, no cross/advocacy semantics");
-  assert.ok(room.lastIndexOf("data-room-pulse-clear") < room.indexOf("sx-pulse-cols"),
+  assert.ok(room.lastIndexOf("data-room-pulse-clear") < room.indexOf("sx-pulse-stack"),
     "Clear pulse beside heading");
   assert.ok(room.includes("data-room-facilitator-disclosure"),
     "facilitator contact under disclosure, closed by default");

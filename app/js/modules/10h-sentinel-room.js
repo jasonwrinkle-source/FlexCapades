@@ -10244,9 +10244,9 @@
     function pulseSliderHtml(s, key, label, lowLabel, highLabel) {
         var v = s.myPulse ? s.myPulse[key] : null;
         var unset = v === null || v === undefined;
-        return '<details open class="safety-hint sx-pulse-row" data-room-pulse-item="' + key + '">' +
-            "<summary><strong>" + esc(label) + "</strong> " +
-            (unset ? "<em>not set</em>" : esc(String(v))) + "</summary>" +
+        return '<div class="safety-hint sx-pulse-row" data-room-pulse-item="' + key + '">' +
+            "<div><strong>" + esc(label) + "</strong> " +
+            (unset ? "<em>not set</em>" : esc(String(v))) + "</div>" +
             '<span class="sx-pulse-track outline-trilinear-slider-row">' +
             "<span>" + lowLabel + "</span>" +
             '<input type="range" min="-100" max="100" step="5" ' +
@@ -10255,7 +10255,7 @@
             'data-room-pulse="' + key + '" value="' +
             (unset ? 0 : v) + '" aria-label="' + esc(label) +
             ' pulse slider">' +
-            "<span>" + highLabel + "</span></span></details>";
+            "<span>" + highLabel + "</span></span></div>";
     }
     function setDepth(value) {
         var s = ui.session;
@@ -10280,11 +10280,11 @@
                "Dissertation defense"];
         var v = s.myPulse ? depthValue(s.myPulse.depth) : null;
         var unset = v === null;
-        return '<details open class="safety-hint sx-pulse-row" data-room-pulse-item="depth" ' +
+        return '<div class="safety-hint sx-pulse-row" data-room-pulse-item="depth" ' +
             'data-ui-tooltip="The level you want: lower if it is going over your head, higher if it feels too shallow. Aggregate only; nobody is named.">' +
-            "<summary><strong>" + esc(label) + "</strong> " +
+            "<div><strong>" + esc(label) + "</strong> " +
             (unset ? "<em>not set</em>"
-                : esc(v + " \u00b7 " + String(levels[v - 1]))) + "</summary>" +
+                : esc(v + " \u00b7 " + String(levels[v - 1]))) + "</div>" +
             '<span class="sx-pulse-track outline-trilinear-slider-row">' +
             "<span>" + esc(String(levels[0])) + "</span>" +
             '<input type="range" min="1" max="5" step="1" ' +
@@ -10293,7 +10293,7 @@
             'data-room-depth value="' + (unset ? 3 : v) +
             '" aria-label="Desired ' + esc(label) + ' level">' +
             "<span>" + esc(String(levels[4])) + "</span></span>" +
-            "</details>";
+            "</div>";
     }
     function dispatchPrivateAnswerAsHost(pa) {
         var s = ui.session;
@@ -10868,7 +10868,7 @@
             ' is stamina to keep going — you can enjoy it and still be running low. Unset until you move a slider; missing is not neutral. Only an aggregate can cue the facilitator, only if enough people signal; nobody is named and nothing is stored."><strong>How it\u2019s going</strong> ' +
             '<button type="button" class="action-btn" data-ui-tooltip="Clear your pulse sliders back to unset. Missing is not neutral; nobody is named and nothing is stored." ' +
             'data-room-pulse-clear>Clear pulse</button></summary>' +
-            '<div class="sx-pulse-cols">' +
+            '<div class="sx-pulse-stack">' +
             pulseSliderHtml(s, "enjoyment", "Enjoyment",
                 "not enjoying this", "enjoying this") +
             pulseSliderHtml(s, "endurance", pulseEnduranceNoun(),

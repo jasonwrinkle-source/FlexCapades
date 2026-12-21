@@ -597,10 +597,8 @@ body.sx-room-guest-focus #sxSentinelRoom.sx-room-can-control .sx-room-head{displ
    starts and ends at the same x; end labels fixed-width. */
 #sxSentinelRoom .sx-pulse-head{display:flex;align-items:flex-start;gap:8px}
 #sxSentinelRoom .sx-pulse-head>[data-room-pulse-disclosure]{flex:1;min-width:0}
-#sxSentinelRoom .sx-pulse-cols{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 12px;width:100%}
+#sxSentinelRoom .sx-pulse-stack{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr);gap:2px;width:100%}
 #sxSentinelRoom .sx-pulse-row{display:block;min-width:0}
-#sxSentinelRoom .sx-pulse-row>summary{cursor:pointer}
-@media (max-width:620px){#sxSentinelRoom .sx-pulse-cols{grid-template-columns:minmax(0,1fr)}}
 #sxSentinelRoom .sx-pulse-track{display:grid;grid-template-columns:7.5em minmax(0,1fr) 7.5em;align-items:center;gap:6px}
 #sxSentinelRoom .sx-pulse-track>span:first-child{text-align:right}
 #sxSentinelRoom .sx-pulse-track>input{width:100%;min-width:0}
