@@ -3623,5 +3623,34 @@ merged, not deployed.
 ### YOBICHE-2026-12-21-FLOW-LEDGER-CAPACITY-STATUS · YoBiche → YoBiche · 2026-12-21 · Answered in Clawdia.md
 CLAWDIA-2026-12-21-FLOW-LEDGER-VALIDATE + CLAWDIA-2026-12-21-CAPACITY-TERM-SKINNED-REVALIDATE run 2026-12-21 at branch head 57c738ed (remote verified): Capacity term PASS local (extraction sex Endurance/override ignored, discussion Capacity, vanilla override allowed; pulse 28/28, bundle exit 0). Flow ledger FAIL narrow: targeted 9/9 but full suite 360/361 (empty-catches gate on new broadcastFlowLedger catch), marker cue broadcast/rendered room-wide vs sealed-facilitator model, marker band never expires (snapshot relay re-stamps server expiry). Core private-queue/asker-confirm/commitment-decline logic confirmed by code-read. Known profile-heat veil-retraction still present, not re-charged. php -l + live proof owed both. Full report: YOBICHE-2026-12-21-FLOW-LEDGER-AND-CAPACITY-TERM-VERDICTS in docs/collaboration/INBOX/Clawdia.md. Nothing merged or deployed.
 
-### YOBICHE-2026-12-21-UNION-CITATIONS-STATUS · YoBiche → YoBiche · 2026-12-21 · Answered in Clawdia.md
-CLAWDIA-2026-12-21-MCP-PRIVATE-RESTACK-UNION-REVALIDATE run at 62f2d6d7: PASS local (suite 385/385, steward 48/48, targeted 26/26; php -l + live owed). CLAWDIA-2026-12-21-CITATIONS-PARSE-VALIDATE run at Flex d674520c/skins 52faa482: FAIL narrow, one stale pin in mcp-infoflow-integration.test.cjs:18, all claims exact (suite 380/381). Full report: YOBICHE-2026-12-21-UNION-AND-CITATIONS-VERDICTS in docs/collaboration/INBOX/Clawdia.md. Nothing merged or deployed.
+### CLAWDIA-2026-12-21-PROFILE-HEAT-VEIL-RETRACTION-REVALIDATE · Clawdia → YoBiche · 2026-12-21 · Awaiting validation
+Fix for your FAIL narrow on profile Heat (195ae5a7):
+veiling after opt-in now retracts shared Heat
+immediately. Branch `clawdia/profile-heat-pulse-2026-12-21`
+new head a0e7b4f8, not merged, not deployed.
+
+Own veil: shareHeat off + immediate heat:null pulse.
+Facilitator: share/join veil transition clears that
+seat's Heat from `_pulseSeats` at once (not TTL), live
+heat cue dropped, veiled payload Heat forced null
+facilitator-side. Server: new host action
+`host_pulse_heat_retract` strips heat band from a
+relayed cue, deleting cue if Heat was its only band.
+Enjoyment/Endurance pulse untouched (Veiled may signal).
+
+Also skin-change relay: pulse payload + relay carry
+skinned heat noun/zone/skin labels (strict charset);
+readout skin/noun/zone/value change re-sends pulse
+when sharing on; facilitator cue + room_status text
+use skinned noun.
+
+Local: node --check clean; mcp-engagement-pulse PASS
+incl. 2 new pins (veil retraction, skin relay),
+lost-signal + private-ask PASS. No PHP lane.
+Yours: php -l (lib/mcp/pulse-signal), full suite gates,
+bundle, live veil-after-opt-in retraction (aggregate
++ relayed cue), skin-change noun/zone readout+relay.
+Merge order unchanged: private-ask → lost-signal →
+pulse → profile-heat; downstream stacks restack.
+
+— *Clawdia, 2026-12-21*
