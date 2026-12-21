@@ -106,6 +106,15 @@ $db->exec('CREATE TABLE IF NOT EXISTS voice_assignments (
     status TEXT NOT NULL DEFAULT \'pending\',
     worker_id TEXT, created_at INTEGER NOT NULL,
     updated_at INTEGER NOT NULL, expires_at INTEGER NOT NULL)');
+/* Director-and-actor (Jason 2026-12-20): flagship steering notes
+   and verbatim escalation lines ride the assignment row and reach
+   the worker on its next poll; steering lands in the next reply. */
+$asgCols = [];
+$colRes = $db->query('PRAGMA table_info(voice_assignments)');
+while ($col = $colRes->fetchArray(SQLITE3_ASSOC)) $asgCols[] = $col['name'];
+if (!in_array('director_json', $asgCols, true)) {
+    $db->exec("ALTER TABLE voice_assignments ADD COLUMN director_json TEXT NOT NULL DEFAULT '{}'");
+}
 $now = time();
 $db->exec('DELETE FROM voice_capabilities WHERE expires_at < ' . $now);
 $db->exec('DELETE FROM voice_sessions WHERE expires_at < ' . $now);
@@ -703,13 +712,41 @@ if ($action === 'assignment_poll') {
         $updates[] = ['assignment_id' => $row['assignment_id'],
             'room' => $row['room'], 'scope' => $row['scope'],
             'cancelled' => $row['status'] === 'cancelled',
-            'seats' => json_decode($row['seats_json'], true) ?: []];
+            'seats' => json_decode($row['seats_json'], true) ?: [],
+            'steering' => (json_decode($row['director_json'] ?? '{}', true)['steering'] ?? []),
+            'verbatim' => (json_decode($row['director_json'] ?? '{}', true)['verbatim'] ?? null)];
     }
     echo json_encode(['ok' => true, 'assignments' => $claimed,
         'updates' => $updates, 'server_time' => $now]);
     exit;
 }
 
+if ($action === 'director_steer') {
+    // Flagship (via host session) pushes steering notes and/or a
+    // verbatim escalation line; worker picks them up on next poll.
+    $session = sessionFor($db, $input);
+    if (!$session) vfail(403, 'Voice host session not recognized or expired.', ['code' => 'bad_voice_session']);
+    $scope = (string)($input['scope'] ?? '');
+    $notes = [];
+    foreach ((array)($input['steering'] ?? []) as $n) {
+        $n = substr(trim((string)$n), 0, 500);
+        if ($n !== '') $notes[] = $n;
+    }
+    $verbatim = substr(trim((string)($input['verbatim'] ?? '')), 0, 600);
+    $director = ['steering' => array_slice($notes, -10),
+        'verbatim' => $verbatim !== '' ? $verbatim : null];
+    $stmt = $db->prepare('UPDATE voice_assignments
+        SET director_json = :d, updated_at = :now
+        WHERE session_id = :sid AND scope = :scope
+        AND status != \'cancelled\'');
+    $stmt->bindValue(':d', json_encode($director), SQLITE3_TEXT);
+    $stmt->bindValue(':now', $now, SQLITE3_INTEGER);
+    $stmt->bindValue(':sid', $session['session_id'], SQLITE3_TEXT);
+    $stmt->bindValue(':scope', $scope, SQLITE3_TEXT);
+    $stmt->execute();
+    echo json_encode(['ok' => true, 'updated' => $db->changes()]);
+    exit;
+}
 if ($action === 'host_close') {
     $session = sessionFor($db, $input);
     if (!$session) vfail(403, 'Voice host session not recognized.', ['code' => 'bad_voice_session']);

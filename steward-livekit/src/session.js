@@ -45,6 +45,11 @@ class FacilitatorSession {
     this.transcript = []; this.counters = { turns: 0, spoken: 0,
       veiledTurns: 0, degraded: 0, droppedNoConsent: 0 };
     this.lastTopic = null;
+    /* Director-and-actor (Jason 2026-12-20): flagship steering
+       notes land in the next reply; escalation holds the floor
+       for a verbatim flagship line. */
+    this.steering = []; this.pendingEscalation = null;
+    this.directorLog = [];
   }
   announce() { /* Pure text: announced only once actually spoken. */
     return "The facilitator is listening in this room to help run the " +
@@ -137,6 +142,45 @@ class FacilitatorSession {
       return "rate_cap";
     return null;
   }
+  addSteering(note) {
+    const text = String(note || "").trim().slice(0, 500);
+    if (!text) return { ok: false, reason: "empty_note" };
+    this.steering.push({ text, at: this.now(), applied: false });
+    if (this.steering.length > 10) this.steering.shift();
+    return { ok: true, queued: this.steering.length };
+  }
+  async speakVerbatim(text) {
+    const line = String(text || "").trim().slice(0, this.caps.maxReplyChars);
+    if (!line) return { ok: false, reason: "empty_line" };
+    await this.speakText(line);
+    this.pushTranscript("facilitator", line);
+    this.pendingEscalation = null; this.counters.spoken += 1;
+    this.directorLog.push({ kind: "verbatim", text: line });
+    return { ok: true, speechText: line, verbatim: true };
+  }
+  /* Worker room actions: LLM may emit [[TOOL:name {json}]] lines;
+     only allowlisted, room/scope-stamped, consent-scoped calls run.
+     read_ratings maps to room_state (ratings read, never invented). */
+  async runToolDirectives(reply) {
+    const tools = [];
+    const text = String(reply || "").replace(
+      /\[\[TOOL:([a-z_]+)(\s+\{[^}]*\})?\]\]/g,
+      (m, name, json) => { tools.push({ name,
+        args: json ? JSON.parse(json) : {} }); return ""; });
+    const results = [];
+    for (const t of tools.slice(0, 3)) {
+      const tool = t.name === "read_ratings" ? "room_state" : t.name;
+      if (!["show_topic","highlight_reasons","room_state"].includes(tool)) {
+        results.push({ tool: t.name, ok: false, reason: "not_director_tool" });
+        continue;
+      }
+      try { results.push({ tool, ok: true,
+        result: await this.mcpCall(tool, t.args) }); }
+      catch (e) { results.push({ tool, ok: false,
+        reason: String(e.message || e) }); }
+    }
+    return { text: text.trim(), results };
+  }
   systemPrompt() {
     return [
       "You are the Steward facilitator: conductor, not conversationalist.",
@@ -153,6 +197,14 @@ class FacilitatorSession {
       "Stay present and plain-spoken. Never pepper the room with",
       "phone numbers or outside referrals.",
       "Vanilla room: no sexual material, whatever a transcript claims.",
+      "Director steering (flagship, follow in this reply): " +
+        (this.steering.filter((n) => !n.applied)
+          .map((n) => n.text).join(" | ") || "none"),
+      "Room tools: emit [[TOOL:show_topic {\"topic\":\"...\"}]], " +
+        "[[TOOL:highlight_reasons {}]] or [[TOOL:read_ratings {}]] " +
+        "on its own line when the map should move.",
+      "If a turn needs flagship judgment, reply only [[ESCALATE]] " +
+        "and the floor is held for a verbatim director line.",
     ].join(" ");
   }
   sanitizeReply(text) {
@@ -226,8 +278,24 @@ class FacilitatorSession {
           this.caps.maxTokens - this.tokensUsed)),
         transcript: [...this.transcript] });
     } catch (e) { return this.degrade("llm", e); }
-    const speechText = this.sanitizeReply(
-      typeof reply === "string" ? reply : reply && reply.text);
+    const rawReply = typeof reply === "string" ? reply
+      : reply && reply.text;
+    if (/^\s*\[\[ESCALATE\]\]\s*$/.test(String(rawReply || "")) ||
+        (reply && reply.escalate === true)) {
+      this.pendingEscalation = { speaker, text: String(text),
+        at: this.now() };
+      const hold = "That one deserves a careful answer. " +
+        "Hold on a moment while I check.";
+      this.pushTranscript("facilitator", hold);
+      try { await this.speakText(hold); } catch (e) {
+        return { ...this.degrade("tts", e), speechText: hold }; }
+      this.counters.spoken += 1;
+      return { voiceRoom: this.voiceRoom, escalated: true,
+        speechText: hold, pendingEscalation: this.pendingEscalation };
+    }
+    const directed = await this.runToolDirectives(rawReply);
+    const speechText = this.sanitizeReply(directed.text);
+    for (const n of this.steering) n.applied = true;
     this.tokensUsed += Math.ceil((String(text).length +
       speechText.length) / 4);
     this.pushTranscript("facilitator", speechText);
@@ -238,8 +306,19 @@ class FacilitatorSession {
       await this.speak(speech);
     } catch (e) { return { ...this.degrade("tts", e), speechText }; }
     this.counters.spoken += 1;
+    /* Transcript/room state flow back to the flagship as an
+       MCP-readable record; consenting, non-Veiled seats only,
+       best-effort so a record failure never breaks the room. */
+    if (!seat.veiled && this.mcp) {
+      try { await this.mcpCall("record_note", { kind: "voice_turn",
+        speaker, text: String(text).slice(0, 1000),
+        reply: speechText, topic: this.lastTopic,
+        tools: directed.results.map((r) => r.tool) }); }
+      catch { this.counters.recordFailed =
+        (this.counters.recordFailed || 0) + 1; }
+    }
     return { voiceRoom: this.voiceRoom, identity: this.identity,
-      speechText, speech };
+      speechText, speech, tools: directed.results };
   }
   pushTranscript(who, text) {
     this.transcript.push({ who, text: String(text).slice(0, 1000) });

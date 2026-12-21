@@ -263,6 +263,12 @@ class WorkerManager {
         s.session.optedOut.delete(id);
       else s.session.optOut(id);
     }
+    /* Director-and-actor: steering notes queue for the next
+       reply; a verbatim line is spoken as written. */
+    for (const note of u.steering || [])
+      s.session.addSteering(note);
+    if (u.verbatim)
+      await s.session.speakVerbatim(u.verbatim).catch(() => null);
     return { ok: true, key };
   }
   async stop(room, scope) {
