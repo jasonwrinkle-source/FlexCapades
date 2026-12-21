@@ -2734,6 +2734,14 @@
         this._pulseBaseline = {};       // facilitator: slider->median baseline
         this.pulseCueAt = 0;            // facilitator: last pulse cue stamp
         this.pulseCue = null;           // facilitator: last cue bands only
+        this.flowQuestions = [];        // facilitator arbiter: all queued questions
+        this.myFlowQuestions = [];      // own queued questions (group + private)
+        this.flowGroupQuestions = [];   // broadcast group queue view
+        this.flowCommitments = [];      // confirmed commitments only
+        this.myCommitmentProposals = []; // facilitator-proposed, awaiting my confirm
+        this._markerSeats = {};         // facilitator: kind->seat->ts, memory only
+        this.flowMarkers = null;        // aggregate marker cue bands only
+        this._markerCueAt = {};         // facilitator: kind->last cue stamp
         this.floor = { holder: null, queue: [], seq: 0 }; // tap-to-identify speaker (host arbitrates)
         this.ghostProposals = {};       // topicId -> own unconfirmed ghost (private)
         this.proposedTopics = {};       // local topicId -> facilitator-proposed record (Tier 1)
@@ -2762,7 +2770,7 @@
     }
     function directOnly(kind) {
         return ["voice","whisper","private-ask","private-answer",
-            "lost-signal","pulse","ix-request","ix-offer",
+            "lost-signal","pulse","flow","flow-confirm","ix-request","ix-offer",
             "profile-sync"].includes(kind);
     }
     function directPeer(s,id) {
@@ -3325,6 +3333,42 @@
                     if (!puGroup || puGroup.facilitatorId !== this.me) break;
                 } else if (this.role !== "host") break;
                 notePulse(env.from, msg);
+                break;
+            }
+            case "flow": {
+                var flSender = this.members[env.from];
+                if (!flSender || !flSender.admitted || env.to !== this.me) break;
+                if (breakoutActive(this)) {
+                    var flGroup = breakoutGroupFor(this, env.from);
+                    if (!flGroup || flGroup.facilitatorId !== this.me) break;
+                } else if (this.role !== "host") break;
+                applyFlowAsFacilitator(env.from, msg);
+                break;
+            }
+            case "flow-confirm": {
+                if (env.to !== this.me) break;
+                var fcAuth = env.from === this.hostId ||
+                    (breakoutActive(this) && ownBreakoutGroup(this) &&
+                     env.from === ownBreakoutGroup(this).facilitatorId);
+                if (!fcAuth) break;
+                applyFlowConfirm(msg);
+                break;
+            }
+            case "flow-ledger": {
+                var fgAuth = env.from === this.hostId ||
+                    (breakoutActive(this) && ownBreakoutGroup(this) &&
+                     env.from === ownBreakoutGroup(this).facilitatorId);
+                if (!fgAuth) break;
+                this.flowGroupQuestions = Array.isArray(msg.questions)
+                    ? msg.questions.slice(0, 50) : [];
+                this.flowCommitments = Array.isArray(msg.commitments)
+                    ? msg.commitments.slice(0, 50) : [];
+                /* Marker cue bands are sealed tact for the
+                   arbiter phone + MCP facilitator only
+                   (lost/pulse model): never accepted from a
+                   broadcast, never rendered room-wide. */
+                this.flowMarkers = null;
+                renderLive(true);
                 break;
             }
             case "private-answer": {
@@ -6815,6 +6859,42 @@
             else if (t.matches("[data-room-im-lost]")) {
                 sendLostSignal();
             }
+            else if (t.matches("[data-flow-queue-question]")) {
+                var fqt = card.querySelector("[data-flow-question-text]");
+                var fqa = card.querySelector("[data-flow-question-audience]");
+                if (fqt && fqt.value.trim()) {
+                    queueFlowQuestion(fqt.value, fqa ? fqa.value : "group");
+                    fqt.value = "";
+                } else status("Write your question first.", true);
+            }
+            else if (t.matches("[data-flow-marker]")) {
+                sendMarker(t.getAttribute("data-flow-marker"));
+            }
+            else if (t.matches("[data-flow-asker-confirm]")) {
+                var aqid = t.getAttribute("data-qid");
+                var aconf = t.getAttribute("data-flow-asker-confirm") === "yes";
+                var aq = (ui.session.myFlowQuestions || []).find(function (x) { return x.id === aqid; });
+                if (aq) aq.status = aconf ? "answered" : "open";
+                sendFlow({ kind: "asker_confirm", questionId: aqid, confirmed: aconf });
+                status(aconf ? "Marked answered — cleared from the queue." : "Reopened — still queued.");
+                renderLive(true);
+            }
+            else if (t.matches("[data-flow-record-commitment]")) {
+                var fct = card.querySelector("[data-flow-commitment-text]");
+                var fcc = card.querySelector("[data-flow-commitment-confirm]");
+                if (fct) recordCommitment(fct.value, !!(fcc && fcc.checked)).then(function (res) {
+                    if (res.ok) { fct.value = ""; if (fcc) fcc.checked = false; }
+                });
+            }
+            else if (t.matches("[data-flow-commitment-response]")) {
+                var pid = t.getAttribute("data-pid");
+                var pconf = t.getAttribute("data-flow-commitment-response") === "yes";
+                var prop = (ui.session.myCommitmentProposals || []).find(function (x) { return x.id === pid; });
+                ui.session.myCommitmentProposals = (ui.session.myCommitmentProposals || []).filter(function (x) { return x.id !== pid; });
+                sendFlow({ kind: "commitment_response", id: pid, text: prop ? prop.text : "", confirmed: pconf });
+                status(pconf ? "Commitment confirmed and recorded." : "Declined — nothing recorded.");
+                renderLive(true);
+            }
             else if (t.matches("[data-room-pulse-clear]")) {
                 clearPulse();
             }
@@ -8806,7 +8886,16 @@
        here — no invented synonym (Jason, 2026-12-21);
        Receive/Capacity (N, ring 3), the endurance of
        the three-ring example "(enjoyment, heat, endurance)"
-       RATE 80,60,-20 -> Endurance here. Heat/Intensity (H,
+       RATE 80,60,-20. Its noun is skinned (Jason,
+       2026-12-21): Endurance is the original-context word
+       (enduring degradation/pain); discussion skins say
+       Capacity — stamina to keep going, distinct from
+       Enjoyment (liking this): a seat can enjoy the talk
+       and be running low, or be enduring without enjoying.
+       Terminology dictionary enduranceNoun via
+       __SX_TERMS (Sex "Endurance", discussion "Capacity",
+       skin override allowed); internal key stays
+       "endurance". Heat/Intensity (H,
        ring 2) is the profile-level intensity, its noun
        skinned per skin (terminology dictionary heatNoun,
        e.g. Polis "Engagement", Fores "Devotion"), synced
@@ -9039,18 +9128,24 @@
             "profile tab; shown here, not a discussion slider.</p>" +
             share;
     }
+    function pulseEnduranceNoun() {
+        var T = (typeof window !== "undefined" &&
+            window.__SX_TERMS) || null;
+        return T && typeof T.enduranceNoun === "string" &&
+            T.enduranceNoun ? T.enduranceNoun : "Capacity";
+    }
     function pulseSliderHtml(s, key, label, lowLabel, highLabel) {
         var v = s.myPulse ? s.myPulse[key] : null;
         var unset = v === null || v === undefined;
         return '<label class="safety-hint" style="display:block">' +
-            "<strong>" + label + "</strong> " +
+            "<strong>" + esc(label) + "</strong> " +
             (unset ? "<em>not set</em>" : esc(String(v))) +
             '<span style="display:flex;align-items:center;gap:6px">' +
             "<span>" + lowLabel + "</span>" +
             '<input type="range" min="-100" max="100" step="5" ' +
             'style="flex:1' + (unset ? ";opacity:.45" : "") + '" ' +
             'data-room-pulse="' + key + '" value="' +
-            (unset ? 0 : v) + '" aria-label="' + label +
+            (unset ? 0 : v) + '" aria-label="' + esc(label) +
             ' pulse slider">' +
             "<span>" + highLabel + "</span></span></label>";
     }
@@ -9076,6 +9171,489 @@
                 pa.seat_id, k);
         }).then(function () { return { ok: true }; })
           .catch(function () { return { ok: false, error: "route-failed" }; });
+    }
+    /* Flow ledger (Jason, 2026-12-21): question queue (group or
+       private; facilitator recognizes answered -> proposed, ASKER
+       confirms clears / not-yet reopens), agreement/tension
+       moment markers (aggregate bands only, like lost-signal),
+       commitment capture (opt-in confirmed only; facilitator may
+       propose, seat confirms/declines — never auto-extracted,
+       nobody volunteered). One sealed kind "flow" to the
+       facilitator phone (arbiter, like counters); group queue +
+       confirmed commitments broadcast as "flow-ledger"; private
+       questions never broadcast, host sees count only. Snapshot
+       relays to MCP room_status.flow_ledger; facilitator tool
+       flow_ledger returns flow_update events. Text is data. */
+    var MARKER_WINDOW_MS = 5 * 60 * 1000;
+    var MARKER_CUE_TTL_MS = 10 * 60 * 1000;
+    /* Live marker bands only: a cue carries its own stamp
+       and expires client-side at the server TTL, so a
+       snapshot relay can never re-stamp/re-broadcast a
+       stale band indefinitely. Missing stamp = expired. */
+    function liveFlowMarkers(s) {
+        if (!s || !s.flowMarkers) return null;
+        var now = Date.now(), live = null;
+        ["agreement", "tension"].forEach(function (k) {
+            var m = s.flowMarkers[k];
+            if (!m || typeof m.at !== "number" ||
+                    now - m.at > MARKER_CUE_TTL_MS ||
+                    m.at > now + 60 * 1000) {
+                delete s.flowMarkers[k];
+                return;
+            }
+            live = live || {};
+            live[k] = { band: m.band,
+                topic_id: m.topic_id || null, at: m.at };
+        });
+        if (!live) s.flowMarkers = null;
+        return live;
+    }
+    function flowSnapshot(s) {
+        return {
+            seq: (s._flowSeq = (s._flowSeq || 0) + 1),
+            questions: (s.flowQuestions || []).map(function (q) {
+                return { id: q.id, seat_id: q.seatId,
+                    audience: q.audience, status: q.status,
+                    text: q.text, name: q.name,
+                    anonymous: !!q.anonymous, topic_id: q.topicId,
+                    asker_confirmed: !!q.askerConfirmed, at: q.at };
+            }),
+            commitments: (s.flowCommitments || []).map(function (c) {
+                return { id: c.id, text: c.text, confirmed: true,
+                    source: c.source, name: c.name,
+                    anonymous: !!c.anonymous, topic_id: c.topicId,
+                    at: c.at };
+            }),
+            markers: liveFlowMarkers(s)
+        };
+    }
+    function relayFlowLedger() {
+        var s = ui.session, m = ui.mcp;
+        if (!s || (s.role !== "host" && !isBreakoutFacilitator(s)) ||
+            !m || !m.bindingId || m.stopped) {
+            return Promise.resolve(null);
+        }
+        return mcpPost({ action: "host_flow_ledger",
+            binding_id: m.bindingId, room_id: m.bindingId,
+            host_secret: m.hostSecret,
+            flow_ledger: flowSnapshot(s)
+        }).catch(function () { return null; });
+    }
+    function broadcastFlowLedger() {
+        var s = ui.session;
+        if (!s || (s.role !== "host" && !isBreakoutFacilitator(s))) return;
+        var group = (s.flowQuestions || [])
+            .filter(function (q) {
+                return q.audience === "group" &&
+                    q.status !== "answered";
+            })
+            .map(function (q) {
+                return { id: q.id, audience: "group",
+                    status: q.status, text: q.text, name: q.name,
+                    anonymous: !!q.anonymous, topicId: q.topicId,
+                    at: q.at };
+            });
+        s.flowGroupQuestions = group;
+        /* Markers deliberately NOT broadcast: the cue is
+           sealed to this arbiter phone + MCP facilitator. */
+        s.post("flow-ledger", { questions: group,
+            commitments: s.flowCommitments || [] })
+            .catch(function (e) {
+                if (typeof window !== "undefined" && window.SX &&
+                        typeof window.SX.sxErrLog === "function") {
+                    window.SX.sxErrLog("flow-ledger-broadcast", e);
+                }
+            });
+    }
+    function flowChanged() {
+        broadcastFlowLedger();
+        relayFlowLedger();
+        renderLive(true);
+    }
+    function noteMarker(seatId, kind, topicId) {
+        var s = ui.session;
+        if (!s || (kind !== "agreement" && kind !== "tension")) return;
+        var now = Date.now();
+        s._markerSeats = s._markerSeats || {};
+        var seats = s._markerSeats[kind] =
+            s._markerSeats[kind] || {};
+        Object.keys(seats).forEach(function (id) {
+            if (now - seats[id] > MARKER_WINDOW_MS) delete seats[id];
+        });
+        seats[seatId] = now;
+        var count = Object.keys(seats).length;
+        var admitted = admittedCount(s);
+        if (count < lostThreshold(admitted)) return;
+        s._markerCueAt = s._markerCueAt || {};
+        if (now - (s._markerCueAt[kind] || 0) <
+                LOST_CUE_COOLDOWN_MS) return;
+        s._markerCueAt[kind] = now;
+        s.flowMarkers = s.flowMarkers || {};
+        s.flowMarkers[kind] = {
+            band: count >= lostThreshold(admitted) * 2
+                ? "many" : "several",
+            topic_id: topicId || null, at: now };
+        status("Moment marker: " + s.flowMarkers[kind].band +
+            " signalled " + kind +
+            " (aggregate only, no names).");
+        flowChanged();
+    }
+    function applyFlowAsFacilitator(seatId, msg) {
+        var s = ui.session;
+        if (!s || !msg || !seatId) return;
+        var member = s.members[seatId] || {};
+        var anon = !!member.veil;
+        var name = anon ? "a participant"
+            : (member.name || "Guest");
+        if (msg.kind === "marker") {
+            noteMarker(seatId, msg.marker, msg.topicId);
+            return;
+        }
+        if (msg.kind === "question") {
+            var text = String(msg.text || "").trim().slice(0, 500);
+            var id = String(msg.id || "").slice(0, 80);
+            if (!text || !id) return;
+            s.flowQuestions = s.flowQuestions || [];
+            if (s.flowQuestions.some(function (q) {
+                return q.id === id; })) return;
+            var openMine = s.flowQuestions.filter(function (q) {
+                return q.seatId === seatId &&
+                    q.status !== "answered";
+            }).length;
+            if (openMine >= 5) return;
+            s.flowQuestions.push({ id: id, seatId: seatId,
+                audience: msg.audience === "private"
+                    ? "private" : "group",
+                status: "open", text: text, name: name,
+                anonymous: anon,
+                topicId: msg.topicId
+                    ? String(msg.topicId).slice(0, 64) : null,
+                askerConfirmed: false,
+                at: new Date().toISOString() });
+            flowChanged();
+            return;
+        }
+        if (msg.kind === "asker_confirm") {
+            var q = (s.flowQuestions || []).find(function (x) {
+                return x.id === msg.questionId &&
+                    x.seatId === seatId;
+            });
+            if (!q) return;
+            if (msg.confirmed) {
+                q.status = "answered";
+                q.askerConfirmed = true;
+            } else {
+                q.status = "open";
+            }
+            flowChanged();
+            return;
+        }
+        if (msg.kind === "commitment" ||
+                msg.kind === "commitment_response") {
+            if (!msg.confirmed) return; // declined: nothing recorded
+            var ctext = String(msg.text || "").trim().slice(0, 500);
+            var cid = String(msg.id || "").slice(0, 80);
+            if (!ctext || !cid) return;
+            s.flowCommitments = s.flowCommitments || [];
+            if (s.flowCommitments.some(function (c) {
+                return c.id === cid; })) return;
+            s.flowCommitments.push({ id: cid, text: ctext,
+                confirmed: true,
+                source: msg.kind === "commitment_response"
+                    ? "facilitator_proposed_confirmed" : "self",
+                name: name, anonymous: anon,
+                topicId: msg.topicId
+                    ? String(msg.topicId).slice(0, 64) : null,
+                at: new Date().toISOString() });
+            flowChanged();
+        }
+    }
+    function sendFlow(payload) {
+        var s = ui.session;
+        if (!s || (s.role !== "host" && !s.admitted)) {
+            status("Wait for host approval first.", true);
+            return Promise.resolve({ ok: false });
+        }
+        if (s.role === "host" || isBreakoutFacilitator(s)) {
+            applyFlowAsFacilitator(s.me, payload);
+            return Promise.resolve({ ok: true });
+        }
+        var fGroup = breakoutActive(s) ? ownBreakoutGroup(s) : null;
+        var fTargetId = fGroup ? fGroup.facilitatorId : s.hostId;
+        var fPub;
+        try { fPub = directPeer(s, fTargetId); } catch (_) { fPub = null; }
+        if (!fPub) {
+            status("Facilitator phone not reachable yet.", true);
+            return Promise.resolve({ ok: false });
+        }
+        return pairwiseKey(s.pair.privateKey, fPub).then(function (k) {
+            return s.post("flow", payload, fTargetId, k);
+        }).then(function () { return { ok: true }; })
+          .catch(function () {
+            status("Could not send.", true);
+            return { ok: false };
+        });
+    }
+    function queueFlowQuestion(text, audience) {
+        var s = ui.session;
+        text = String(text || "").trim().slice(0, 500);
+        if (!text) {
+            status("Write your question first.", true);
+            return Promise.resolve({ ok: false });
+        }
+        var q = { id: randId("fq"), text: text,
+            audience: audience === "private" ? "private" : "group",
+            status: "open",
+            topicId: s && s.focus ? s.focus.topicId : null,
+            at: new Date().toISOString() };
+        if (s) {
+            s.myFlowQuestions = s.myFlowQuestions || [];
+            s.myFlowQuestions.push(q);
+        }
+        return sendFlow({ kind: "question", id: q.id, text: text,
+            audience: q.audience, topicId: q.topicId })
+        .then(function (res) {
+            if (res.ok) {
+                status(q.audience === "private"
+                    ? "Question queued privately — only you and " +
+                      "the facilitator see it. If discussion " +
+                      "answers it, you will be asked to confirm."
+                    : "Question queued for the group. If " +
+                      "discussion answers it, you will be " +
+                      "asked to confirm before it clears.");
+                renderLive(true);
+            }
+            return res;
+        });
+    }
+    function sendMarker(kind) {
+        var s = ui.session;
+        return sendFlow({ kind: "marker", marker: kind,
+            topicId: s && s.focus ? s.focus.topicId : null })
+        .then(function (res) {
+            if (res.ok) {
+                status("Counted anonymously. The facilitator " +
+                    "sees only an aggregate band if enough " +
+                    "people signal; nobody is named.");
+                renderLive(true);
+            }
+            return res;
+        });
+    }
+    function recordCommitment(text, confirmed) {
+        var s = ui.session;
+        text = String(text || "").trim().slice(0, 500);
+        if (!text) {
+            status("Write the commitment first.", true);
+            return Promise.resolve({ ok: false });
+        }
+        if (!confirmed) {
+            status("Tick the confirm box — commitments are " +
+                "recorded only when you confirm them.", true);
+            return Promise.resolve({ ok: false });
+        }
+        return sendFlow({ kind: "commitment",
+            id: randId("fc"), text: text, confirmed: true,
+            topicId: s && s.focus ? s.focus.topicId : null })
+        .then(function (res) {
+            if (res.ok) {
+                status("Commitment recorded as yours, " +
+                    "confirmed by you.");
+                renderLive(true);
+            }
+            return res;
+        });
+    }
+    function applyFlowConfirm(msg) {
+        var s = ui.session;
+        if (!s || !msg) return;
+        if (msg.type === "answered_proposed") {
+            var q = (s.myFlowQuestions || []).find(function (x) {
+                return x.id === msg.questionId;
+            });
+            if (q) q.status = "answered_proposed";
+            status("The facilitator thinks discussion answered " +
+                "your queued question — confirm in Help & pulse.");
+        } else if (msg.type === "commitment_proposal") {
+            s.myCommitmentProposals =
+                s.myCommitmentProposals || [];
+            if (!s.myCommitmentProposals.some(function (x) {
+                return x.id === msg.proposalId; })) {
+                s.myCommitmentProposals.push({
+                    id: String(msg.proposalId || "").slice(0, 80),
+                    text: String(msg.text || "").slice(0, 500) });
+            }
+            status("The facilitator proposed a commitment for " +
+                "you — confirm or decline in Help & pulse. " +
+                "Nothing is recorded unless you confirm.");
+        }
+        renderLive(true);
+    }
+    function dispatchFlowConfirmAsHost(seatId, payload) {
+        var s = ui.session;
+        if (!s || !seatId) {
+            return Promise.resolve({ ok: false });
+        }
+        if (seatId === s.me) {
+            applyFlowConfirm(payload);
+            return Promise.resolve({ ok: true });
+        }
+        var pub;
+        try { pub = directPeer(s, seatId); } catch (_) { pub = null; }
+        if (!pub) return Promise.resolve({ ok: false });
+        return pairwiseKey(s.pair.privateKey, pub).then(function (k) {
+            return s.post("flow-confirm", payload, seatId, k);
+        }).then(function () { return { ok: true }; })
+          .catch(function () { return { ok: false }; });
+    }
+    /* Facilitator tool event: mark answered-proposed / park /
+       reopen a queued question, or propose a commitment to one
+       seat. Asker/seat confirmation still decides. */
+    function applyFlowUpdateAsHost(fu) {
+        var s = ui.session;
+        if (!s || !fu) return Promise.resolve({ ok: false });
+        if (fu.action === "propose_commitment") {
+            return dispatchFlowConfirmAsHost(fu.seat_id, {
+                type: "commitment_proposal",
+                proposalId: fu.proposal_id || fu.client_id,
+                text: fu.text });
+        }
+        var q = (s.flowQuestions || []).find(function (x) {
+            return x.id === fu.question_id;
+        });
+        if (!q) return Promise.resolve({ ok: false });
+        q.status = fu.action === "park" ? "parked"
+            : fu.action === "reopen" ? "open"
+            : "answered_proposed";
+        flowChanged();
+        if (fu.action === "mark_answered_proposed") {
+            return dispatchFlowConfirmAsHost(q.seatId, {
+                type: "answered_proposed", questionId: q.id,
+                text: q.text });
+        }
+        return Promise.resolve({ ok: true });
+    }
+    function flowLedgerHtml(s) {
+        var mine = (s.myFlowQuestions || [])
+            .filter(function (q) { return q.status !== "answered"; });
+        var group = (s.role === "host" ||
+                isBreakoutFacilitator(s))
+            ? (s.flowQuestions || []).filter(function (q) {
+                return q.audience === "group" &&
+                    q.status !== "answered"; })
+            : (s.flowGroupQuestions || []);
+        var privateCount = (s.flowQuestions || [])
+            .filter(function (q) {
+                return q.audience === "private" &&
+                    q.status !== "answered"; }).length;
+        var groupList = group.map(function (q) {
+            return "<li>[" + esc(q.status) + "] " + esc(q.text) +
+                " — " + esc(q.name || "a participant") + "</li>";
+        }).join("");
+        var mineList = mine.map(function (q) {
+            var confirm = q.status === "answered_proposed"
+                ? "<br><strong>Facilitator thinks discussion " +
+                  "answered this. Did it?</strong> " +
+                  '<button type="button" class="action-btn" ' +
+                  'data-flow-asker-confirm="yes" data-qid="' +
+                  esc(q.id) + '">Yes, answered</button> ' +
+                  '<button type="button" class="action-btn" ' +
+                  'data-flow-asker-confirm="no" data-qid="' +
+                  esc(q.id) + '">Not yet</button>'
+                : "";
+            return "<li>Your " + esc(q.audience) +
+                " question [" + esc(q.status) + "]: " +
+                esc(q.text) + confirm + "</li>";
+        }).join("");
+        var proposals = (s.myCommitmentProposals || [])
+            .map(function (pr) {
+                return "<li>Proposed commitment: " +
+                    esc(pr.text) + "<br>" +
+                    '<button type="button" class="action-btn" ' +
+                    'data-flow-commitment-response="yes" ' +
+                    'data-pid="' + esc(pr.id) +
+                    '">Confirm — record it</button> ' +
+                    '<button type="button" class="action-btn" ' +
+                    'data-flow-commitment-response="no" ' +
+                    'data-pid="' + esc(pr.id) +
+                    '">Decline</button></li>';
+            }).join("");
+        var commitments = (s.flowCommitments || []).map(
+            function (c) {
+                return "<li>" + esc(c.text) + " — " +
+                    esc(c.name || "a participant") + "</li>";
+            }).join("");
+        var markerCue = "";
+        var liveMarkers = (s.role === "host" ||
+                isBreakoutFacilitator(s))
+            ? liveFlowMarkers(s) : null;
+        if (liveMarkers) {
+            ["agreement", "tension"].forEach(function (k) {
+                if (liveMarkers[k]) {
+                    markerCue += "<p class=\"safety-hint\">" +
+                        "<strong>Moment marker:</strong> " +
+                        esc(liveMarkers[k].band) +
+                        " signalled " + k +
+                        " (aggregate only, no names).</p>";
+                }
+            });
+        }
+        return '<p class="safety-hint"><strong>Question queue' +
+            '</strong> — queue a question mid-conversation for ' +
+            'the group, or privately. If discussion answers ' +
+            'it, the facilitator marks it and <em>you</em> ' +
+            'confirm before it clears.</p>' +
+            ((s.role === "host" || isBreakoutFacilitator(s)) &&
+                privateCount
+                ? '<p class="safety-hint">' + privateCount +
+                  ' private queued question(s); text is never ' +
+                  'shown here.</p>' : "") +
+            (groupList
+                ? '<ul class="gw-link-log" data-flow-group-queue>' +
+                  groupList + "</ul>" : "") +
+            (mineList
+                ? '<ul class="gw-link-log" data-flow-my-queue>' +
+                  mineList + "</ul>" : "") +
+            '<textarea data-flow-question-text rows="2" ' +
+            'maxlength="500" style="width:100%" ' +
+            'placeholder="Queue a question" ' +
+            'aria-label="Queue a question"></textarea>' +
+            '<div class="safety-row">' +
+            '<select data-flow-question-audience ' +
+            'aria-label="Question audience">' +
+            '<option value="group">For the group</option>' +
+            '<option value="private">Ask privately</option>' +
+            '</select>' +
+            '<button type="button" class="action-btn" ' +
+            'data-flow-queue-question>Queue question</button></div>' +
+            '<p class="safety-hint"><strong>Moments</strong> — ' +
+            'one tap, anonymous aggregate only.</p>' +
+            markerCue +
+            '<div class="safety-row">' +
+            '<button type="button" class="action-btn" ' +
+            'data-flow-marker="agreement">That landed</button>' +
+            '<button type="button" class="action-btn" ' +
+            'data-flow-marker="tension">Tension here</button></div>' +
+            '<p class="safety-hint"><strong>Commitments</strong>' +
+            ' — recorded only when you confirm; nobody is ' +
+            'volunteered.</p>' +
+            (proposals
+                ? '<ul class="gw-link-log">' + proposals +
+                  "</ul>" : "") +
+            (commitments
+                ? '<ul class="gw-link-log" data-flow-commitments>' +
+                  commitments + "</ul>" : "") +
+            '<textarea data-flow-commitment-text rows="2" ' +
+            'maxlength="500" style="width:100%" ' +
+            'placeholder="My commitment" ' +
+            'aria-label="My commitment"></textarea>' +
+            '<label class="safety-hint" style="display:block">' +
+            '<input type="checkbox" data-flow-commitment-confirm> ' +
+            'This is my commitment — record it</label>' +
+            '<div class="safety-row">' +
+            '<button type="button" class="action-btn" ' +
+            'data-flow-record-commitment>' +
+            'Record my commitment</button></div>';
     }
     function privateAskHtml(s) {
         if (s.role !== "host" && !s.admitted) return "";
@@ -9103,14 +9681,17 @@
             pulseCue +
             pulseSliderHtml(s, "enjoyment", "Enjoyment",
                 "not enjoying this", "enjoying this") +
-            pulseSliderHtml(s, "endurance", "Endurance",
+            pulseSliderHtml(s, "endurance", pulseEnduranceNoun(),
                 "running low", "could keep going") +
             profileHeatHtml(s) +
             '<div class="safety-row">' +
             '<button type="button" class="action-btn" ' +
             'data-room-pulse-clear>Clear pulse</button></div>' +
             '<p class="safety-hint">Pulse is how the discussion ' +
-            'itself is going — not a topic rating. Unset until ' +
+            'itself is going — not a topic rating. Enjoyment is ' +
+            'liking this; ' + esc(pulseEnduranceNoun()) +
+            ' is stamina to keep going — ' +
+            'you can enjoy it and still be running low. Unset until ' +
             'you move a slider; missing is not neutral. Only an ' +
             'aggregate can cue the facilitator, only if enough ' +
             'people signal; nobody is named and nothing is stored.</p>' +
@@ -9127,7 +9708,8 @@
             '<p class="safety-hint">Catch-up is answered only to you. ' +
             '\u201cI\u2019m lost\u201d sends no text and names nobody: ' +
             'the facilitator is cued to recap only if enough people ' +
-            'signal within a few minutes.</p></div>';
+            'signal within a few minutes.</p>' +
+            flowLedgerHtml(s) + '</div>';
     }
 
     /* LLM as context-sensitive help (Jason, 2026-12-19): a
@@ -10763,6 +11345,14 @@
                 updateMcpPanel();
                 return ackMcpEvent(seq, res && res.ok ? "applied"
                     : "rejected-" + ((res && res.error) || "private-answer"))
+                    .then(function () { return res; });
+            });
+        }
+        if (ev.type === "flow_update" || ev.kind === "flow_update") {
+            return applyFlowUpdateAsHost(ev.flow_update || ev).then(function (res) {
+                updateMcpPanel();
+                return ackMcpEvent(seq, res && res.ok ? "applied"
+                    : "rejected-" + ((res && res.error) || "flow-update"))
                     .then(function () { return res; });
             });
         }

@@ -4,8 +4,12 @@
    Terms from the GibberWear spec: Enjoyment (E) stays
    Enjoyment (no invented synonym, Jason 2026-12-21);
    Receive/Capacity (N), the endurance of the
-   three-ring example "(enjoyment, heat, endurance)", becomes
-   Endurance. Heat/Intensity (H) is the profile-level
+   three-ring example "(enjoyment, heat, endurance)": noun
+   skinned client-side (Jason, 2026-12-21) — Endurance in
+   the original context, Capacity (stamina to keep going,
+   distinct from Enjoyment = liking this) in discussion
+   skins; internal key stays "endurance". Heat/Intensity
+   (H) is the profile-level
    intensity, noun skinned per skin; surfaced in the room
    panel (Jason, 2026-12-21) and relayed here ONLY as an
    opt-in aggregate band — default off, Veiled never.

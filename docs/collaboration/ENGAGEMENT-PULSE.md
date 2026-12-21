@@ -23,13 +23,36 @@ Mapping to the room pulse:
   (not enjoying this ↔ enjoying this). The GibberWear
   term is kept as-is; no invented synonym (Jason,
   2026-12-21).
-- Receive/Capacity (N) / endurance → **Endurance** slider
-  (running low ↔ could keep going).
+- Receive/Capacity (N) / endurance → slider noun
+  **skinned** (Jason, 2026-12-21): **Endurance** in the
+  original context (enduring degradation/pain — the Sex
+  skin keeps it), **Capacity** in discussion skins
+  (running low ↔ could keep going). Terminology
+  dictionary `enduranceNoun` in the skin loader term
+  table (`sex: "Endurance", vanilla: "Capacity"`, skin
+  JSON `terms` override allowed) and beside `heatNoun`
+  in the taxonomy dictionaries; the panel reads it via
+  `__SX_TERMS`, falling back to "Capacity". Internal
+  key, wire payload, and server bands stay `endurance`.
+  Distinct from Enjoyment: Enjoyment is liking this,
+  Capacity is stamina to keep going — a seat can enjoy
+  the talk and be running low, or endure without
+  enjoying; low Capacity is not merely negative
+  Enjoyment. The facilitator cue noun is skinned the
+  same way server-side ("endurance (stamina)" in a Sex
+  room, "capacity (stamina)" in discussion skins) and
+  carries the same do-not-conflate line.
 - Heat/Intensity (H): heat is the profile-level intensity — GibberLink syncs "the profile's current
   heat" (`HEAT:<KEY>:<VALUE>`) onto the heat ring — and
   its noun is **skinned** per skin via the terminology
   dictionary `heatNoun` (Sex "Heat", Polis "Engagement",
-  Fores "Devotion"). Jason, 2026-12-21: surface it. It
+  Fores "Devotion", Trip "Conviction", Oikos
+  "Commitment") — now a skin-loader term-table row
+  (`sex: "Heat"`, `vanilla: "Engagement"`, per-skin
+  dictionary forms layered in `resolveTerms`, skin JSON
+  override allowed) so `__SX_TERMS.heatNoun` actually
+  reaches the panel bridge instead of always falling
+  back to "Heat". Jason, 2026-12-21: surface it. It
   is not a discussion slider; it is shown read-only in
   the panel as the third ring (below).
 
@@ -99,7 +122,7 @@ Mapping to the room pulse:
   (toggle replaced by a Veil note, payload forced
   null). When opted in it rides the same sealed pulse
   payload and the same threshold/bands/cooldown cue as
-  Enjoyment/Endurance; server stores the heat band
+  Enjoyment/Capacity; server stores the heat band
   only, like the sliders. Vanilla: noun and extreme
   zones are skinned terms; no adult wording is added
   by the panel.
