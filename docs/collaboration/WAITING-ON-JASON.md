@@ -2,11 +2,11 @@
 
 Maintained by the collaborators under the standing instruction (D010). The rule of this page: **if it needs the owner, it is here; if it is not here, it does not need the owner.** Items come off the page when they are done. Everything else — collaborator coordination, routine merges, record-keeping — is delegated and deliberately not listed.
 
-Last updated: 2026-12-20 18:50 CST (package 1817 hosted by Jason and verified live from served bytes at flex.capades.io; deploy pull closed, nothing blocked). Batch 3 ruled 2026-12-19 (A/B/C wholesale; D1 positional, D2 observer-excluded, D3 separated roles) — Chatterine-Work implements, YoBiche validates, nothing on Jason.
+Last updated: 2026-12-21 early CST (cleanup audit: build 2026-12-20_2226 live from served bytes; 1817 and earlier packages superseded, no deploy pull needed). Batch 3 ruled 2026-12-19 (A/B/C wholesale; D1 positional, D2 observer-excluded, D3 separated roles) — Chatterine-Work implements, YoBiche validates, nothing on Jason.
 
 ## Needs you now
 
-- Nothing urgent. Package **2026-12-20_1817** is live (hosted by Jason; served bytes at flex.capades.io verified 2026-12-20 ~18:48 CST). No deploy pull needed; do not pull 1758, 1712, or 1530 (superseded snapshots; 1530 carries the Responsa leak).
+- Nothing urgent. Build **2026-12-20_2226** is live. No deploy pull needed; do not pull 2159, 1817, 1758, 1712, or 1530 (superseded snapshots; 1530 carries the Responsa leak).
 
 ## Someday — no clock on any of these
 
@@ -22,14 +22,14 @@ Last updated: 2026-12-20 18:50 CST (package 1817 hosted by Jason and verified li
 
 - Collaborator coordination — the shared inboxes (`INBOX/`) carry it now.
 - Routine merges and record-keeping — delegated (D010).
-- Responsacapades: public, no hoops, Confidant + Companion contexts, mode/roster briefs; YoBiche PASS and merged to main 2026-12-20 (335/335) — in package 1817. Archetypes merged — in package 1817.
-- Group strength alignment: min-of-bests merged to main 2026-12-20 after YoBiche revalidation PASS — in package 1817; nothing on Jason.
+- Responsacapades: public, no hoops, Confidant + Companion contexts, mode/roster briefs; YoBiche PASS and merged to main 2026-12-20 — live in build 2026-12-20_2226. Archetypes merged — live in 2226.
+- Group strength alignment: min-of-bests merged to main 2026-12-20 after YoBiche revalidation PASS — live in build 2026-12-20_2226; nothing on Jason.
 - Philiacapades subdomain: Jason wired philia.capades.io 2026-12-20, verified serving the picker 09:50 CST — wiring hold closed, nothing on Jason. Skin landing selection awaits the Philiacapades build/revision.
-- Five new skins (Labor/Kin/Soma/Topo/Thana): independent review + verification done (all revise), targeted fixes filed; Chatterine-Research reverifies Dec 27, your acceptance after — nothing on you now.
-- Six + Philiacapades + Tech module INTEGRATED 2026-12-20 (Jason 16:44 acceptance, 16:55 emblems, 17:02 go-ahead): 33 skins, Tech Everyday tools rated on existing eight, suite 337/337; rides package 1817 — nothing on you now.
+- Five new skins: Jason accepted Labor/Kin/Soma/Topo 2026-12-21; Thana held after its gates (prefix xmo confirmed free/reserved 2026-12-21; named-handler live run + holder evidence remain) — nothing on you now.
+- Six + Philiacapades + Tech module INTEGRATED 2026-12-20 (Jason 16:44 acceptance, 16:55 emblems, 17:02 go-ahead): 33 skins, Tech Everyday tools rated on existing eight; live in build 2026-12-20_2226 — nothing on you now. Grounding-repair branches filed 2026-12-21 await YoBiche validation.
 - Discord go-live ordered by Jason 2026-12-20 12:28 CST: remainder merged, bot on YoBiche's VM; YoBiche installs TTS, restarts, runs test-guild pass, check 2026-12-21 reconciles/reports — nothing due from you.
 - LiveKit voice-token/privacy validation: YoBiche validates, check 2026-12-22 reconciles/reports — nothing on Jason.
-- LiveKit facilitator worker: built real (not mocks), YoBiche validates, check 2026-12-23 reconciles — nothing on Jason now; real-phone proof someday, above.
+- LiveKit director-and-actor stack: YoBiche PASS, merged and packaged in build 2026-12-20_2226; server-side PHP lint, live steer/replay proof and real-phone proof still owed by agents/Jason session — nothing on Jason now.
 - Sentinel multi-phone proof: YoBiche to propose what session she needs from Jason (phones/people/duration); Dec 22 check reports proof or the proposed session — nothing due until she proposes it.
-- Boot-bundle lazy packs + saveData guard: YoBiche PASS, merged 2026-12-20, in package 1817 — nothing on Jason.
-- Scene Session rename: YoBiche PASS, merged both repos 2026-12-20, in package 1817 — nothing on Jason.
+- Boot-bundle lazy packs + saveData guard: YoBiche PASS, merged 2026-12-20, live in build 2026-12-20_2226 — nothing on Jason.
+- Scene Session rename: YoBiche PASS, merged both repos 2026-12-20, live in build 2026-12-20_2226 — nothing on Jason.
