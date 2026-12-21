@@ -245,3 +245,18 @@ test("hold-to-talk is the voice floor: press joins+unmutes, release re-mutes",as
   assert(!src.includes("identifies me as speaking"),
     "short hold-to-talk label; explanation in tooltip");
 });
+
+test("facilitator bridge is audible on the host device (2026-12-21 live bug)",()=>{
+  const src=fs.readFileSync(file,"utf8");
+  // Host cannot hear its own published track: local monitor unless subscribed.
+  assert.match(src,/src\.connect\(b\.audioCtx\.destination\)/);
+  assert.match(src,/var subscribed = !!\(b\.room && ui\.voiceRoom/);
+  // Subscribed audio actually plays, not just attaches paused.
+  assert.match(src,/el\.autoplay = true; el\.playsInline = true;/);
+  assert.match(src,/autoplay policy/);
+  // Agent capability rotation kept so Stop/Start rejoins.
+  assert.match(src,/ui\.voiceAgentCaps\[scope\] = String\(res\.capability_next\)/);
+  // Bridge start joins host voice muted; track enabled/unmuted.
+  assert.match(src,/if \(track\) track\.enabled = true;/);
+  assert.match(src,/Join own voice muted/);
+});

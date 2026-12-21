@@ -94,6 +94,7 @@
         }
         try {
             window.speechSynthesis.cancel();
+            if (window.speechSynthesis.resume) window.speechSynthesis.resume();
             var utt = new window.SpeechSynthesisUtterance(clean);
             var voices = window.speechSynthesis.getVoices() || [];
             var local = voices.filter(function (v) { return v.localService; })[0] || voices[0];

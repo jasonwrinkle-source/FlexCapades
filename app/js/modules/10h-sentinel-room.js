@@ -13284,7 +13284,17 @@
                     if (track && track.kind === "audio" && track.attach) {
                         var el = track.attach();
                         el.setAttribute("data-room-voice-audio", "");
+                        el.autoplay = true; el.playsInline = true;
                         document.body.appendChild(el);
+                        // attach() alone can sit paused under autoplay
+                        // policy when the track arrives after the tap
+                        // gesture expired: facilitator published, host
+                        // heard nothing (2026-12-21 live bug).
+                        if (el.play) el.play().catch(function () {
+                            status("Voice audio is blocked by the browser " +
+                                "autoplay policy — tap Leave voice, then " +
+                                "Join voice again.", true);
+                        });
                     }
                 });
                 room.on(LK.RoomEvent.TrackUnsubscribed, function (track) {
@@ -13566,7 +13576,9 @@
                     if (track && track.kind === "audio" && track.attach) {
                         var el = track.attach();
                         el.setAttribute("data-room-private-audio", "");
+                        el.autoplay = true; el.playsInline = true;
                         document.body.appendChild(el);
+                        if (el.play) el.play().catch(function () { /* mixer/status surfaces it */ });
                         if (ui.voiceHelp && ui.voiceHelp.mixer)
                             applyPrivateMix(ui.voiceHelp.mixer.gains());
                     }
@@ -13789,6 +13801,16 @@
             var src = b.audioCtx.createBufferSource();
             src.buffer = buf;
             src.connect(b.dest);
+            // The synthesizing host device cannot hear its own
+            // published track: with no agent participant (publishing
+            // from the host seat) or before Join voice, nobody on
+            // this device hears the facilitator at all (2026-12-21
+            // live bug). Monitor locally unless this device is
+            // subscribed to the agent track, which would double it.
+            var subscribed = !!(b.room && ui.voiceRoom &&
+                ui.voiceRoom.scope === b.scope);
+            if (!subscribed && b.audioCtx.destination)
+                src.connect(b.audioCtx.destination);
             src.onended = function () { done("played"); };
             facilitatorDiag(diag, b.publication ? "published" : "playing",
                 "ctx=" + b.audioCtx.state +
@@ -13851,6 +13873,12 @@
                 return voicePost(s, { action: "join_token",
                     capability: agentCap }).then(function (res) {
                     if (!res.ok) throw new Error(res.error || "agent join refused");
+                    // join_token spends the agent capability; keep the
+                    // rotated one or Stop/Start can never rejoin.
+                    if (res.capability_next) {
+                        ui.voiceAgentCaps = ui.voiceAgentCaps || {};
+                        ui.voiceAgentCaps[scope] = String(res.capability_next);
+                    }
                     var room = new LK.Room({ adaptiveStream: true, dynacast: true });
                     return room.connect(res.livekit_url, res.token)
                         .then(function () { return { LK: LK, room: room }; });
@@ -13869,18 +13897,29 @@
             b.room = agentCap ? joined.room : null;
             b.scope = scope;
             var track = b.dest.stream.getAudioTracks()[0];
+            if (track) track.enabled = true;
             var opts = { name: "facilitator" };
             if (joined.LK.Track && joined.LK.Track.Source)
                 opts.source = joined.LK.Track.Source.Microphone;
             return joined.room.localParticipant.publishTrack(track, opts)
                 .then(function (pub) {
                     b.publication = pub || null;
+                    if (pub && pub.isMuted && typeof pub.unmute === "function")
+                        pub.unmute();
                     b.on = true;
                     status("Facilitator voice bridge on — the bound chat AI speaks into " +
                         (scope === "whole" ? "whole-room" : "subgroup") +
-                        " voice via speak_to_room. Join voice yourself to hear it; typed and dictated-fallback comments go back to it through room_status.");
+                        " voice via speak_to_room. You hear it on this " +
+                        "device; typed and dictated-fallback comments go " +
+                        "back to it through room_status.");
                     renderLive(true);
                     pumpFacilitatorSpeech();
+                    // Join own voice muted so the host also hears the
+                    // agent track as a participant (and guests' voices);
+                    // local monitor covers the gap until joined.
+                    if (agentCap && (!ui.voiceRoom ||
+                        ui.voiceRoom.scope !== scope))
+                        toggleVoice();
                     return { ok: true, scope: scope };
                 });
         }).catch(function (e) {
