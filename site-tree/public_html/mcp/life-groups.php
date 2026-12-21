@@ -164,6 +164,7 @@ function cap_lg_action(array $body): array {
                 'next_meeting' => null, 'candidates' => [],
                 'votes' => [], 'parked' => [],
                 'agent_invites' => [], 'preferred_spot' => null,
+                'flags' => [],
                 'spot' => null,
                 'created_at' => time(), 'updated_at' => time()];
             return ['group_id' => $id, 'label' => $label,
@@ -187,6 +188,7 @@ function cap_lg_action(array $body): array {
                 // questions, or profile consents.
                 $out[] = ['id' => $g['id'], 'label' => $g['label'],
                     'kind' => $g['kind'], 'status' => $g['status'],
+                    'group_type' => $g['group_type'] ?? 'general',
                     'member_count' => count($g['members']),
                     'guest_count' => count($g['guests'] ?? []),
                     'next_meeting' => $g['next_meeting'] ?? null,
@@ -197,6 +199,76 @@ function cap_lg_action(array $body): array {
                 'spots' => $c['spots'] ?? []];
         }
 
+        if ($action === 'lg_full_roster' ||
+                $action === 'lg_flags' || $action === 'lg_resort') {
+            /* Host is arbiter: only the host sees the whole
+               picture. Co-hosts see their own subgroup only and
+               flag misfits privately; the host re-sorts and the
+               person is moved quietly, no public rejection. */
+            $cid = (string)($body['congregation_id'] ?? '');
+            $c = $s['congregations'][$cid] ?? null;
+            if (!is_array($c) || $hostKey === '' || !hash_equals(
+                    (string)$c['host_key_hash'], cap_hash($hostKey))) {
+                return cap_lg_err('congregation host_key required');
+            }
+            if ($action === 'lg_full_roster') {
+                $out = [];
+                foreach ($s['groups'] as $g) {
+                    if ($g['congregation_id'] !== $cid) continue;
+                    $names = [];
+                    foreach ($g['members'] as $k => $m) {
+                        $names[] = ['member_key' => $k,
+                            'label' => $m['label']];
+                    }
+                    $out[] = ['id' => $g['id'],
+                        'label' => $g['label'],
+                        'group_type' => $g['group_type'] ?? 'general',
+                        'kind' => $g['kind'],
+                        'status' => $g['status'],
+                        'spot' => $g['spot'] ?? null,
+                        'members' => $names];
+                }
+                return ['congregation_id' => $cid, 'groups' => $out,
+                    'spots' => $c['spots'] ?? []];
+            }
+            if ($action === 'lg_flags') {
+                $out = [];
+                foreach ($s['groups'] as $g) {
+                    if ($g['congregation_id'] !== $cid) continue;
+                    foreach (($g['flags'] ?? []) as $f) {
+                        if (($f['status'] ?? 'open') === 'open') {
+                            $out[] = $f + ['group_id' => $g['id'],
+                                'group_label' => $g['label']];
+                        }
+                    }
+                }
+                return ['flags' => $out];
+            }
+            $from = (string)($body['from_group_id'] ?? '');
+            $to = (string)($body['to_group_id'] ?? '');
+            $mk2 = cap_lg_str($body['member_key'] ?? '', 80);
+            if (!isset($s['groups'][$from]['members'][$mk2]) ||
+                    !isset($s['groups'][$to]) ||
+                    $s['groups'][$from]['congregation_id'] !== $cid ||
+                    $s['groups'][$to]['congregation_id'] !== $cid) {
+                return cap_lg_err('member or target group not found');
+            }
+            $rec = $s['groups'][$from]['members'][$mk2];
+            unset($s['groups'][$from]['members'][$mk2]);
+            /* Consent does not travel: profile sharing resets. */
+            $rec['share_profile'] = false;
+            $s['groups'][$to]['members'][$mk2] = $rec;
+            foreach ($s['groups'][$from]['flags'] ?? [] as $i => $f) {
+                if (($f['member_key'] ?? '') === $mk2) {
+                    $s['groups'][$from]['flags'][$i]['status'] =
+                        'resolved';
+                }
+            }
+            return ['moved' => true, 'member_key' => $mk2,
+                'to_group_id' => $to,
+                'note' => 'moved quietly; no announcement, '
+                    . 'no public rejection'];
+        }
         if ($action === 'lg_spots_set') {
             $cid = (string)($body['congregation_id'] ?? '');
             $c = $s['congregations'][$cid] ?? null;
@@ -442,6 +514,40 @@ function cap_lg_action(array $body): array {
                     . 'physically go; virtual members join this '
                     . 'subgroup room'];
         }
+        if ($action === 'lg_subgroup_roster') {
+            if (!$isCohost && !$isHost) {
+                return cap_lg_err('co-host sees own subgroup only');
+            }
+            $names = [];
+            foreach ($g['members'] as $k => $m) {
+                $names[] = ['member_key' => $k,
+                    'label' => $m['label']];
+            }
+            $guests = [];
+            foreach (($g['guests'] ?? []) as $k => $m) {
+                $guests[] = ['member_key' => $k,
+                    'label' => $m['label']];
+            }
+            return ['group_id' => $gid, 'label' => $g['label'],
+                'members' => $names, 'guests' => $guests];
+        }
+        if ($action === 'lg_flag_misfit') {
+            if (!$isCohost) {
+                return cap_lg_err('co-host flags privately to host');
+            }
+            $mk2 = cap_lg_str($body['member_key'] ?? '', 80);
+            if (!isset($g['members'][$mk2])) {
+                return cap_lg_err('not a member of this subgroup');
+            }
+            $s['groups'][$gid]['flags'][] = [
+                'member_key' => $mk2,
+                'label' => $g['members'][$mk2]['label'],
+                'note' => cap_lg_str($body['note'] ?? '', 300),
+                'status' => 'open', 'at' => time()];
+            $touch();
+            return ['flagged' => true,
+                'note' => 'private to host; person not notified'];
+        }
         if ($action === 'lg_park') {
             if (!$isMember) return cap_lg_err('members park questions');
             $text = cap_lg_str($body['text'] ?? '', 500);
@@ -524,12 +630,12 @@ function cap_life_group_tool_defs(): array {
     $str = ['type' => 'string'];
     return [[
         'name' => 'life_group',
-        'description' => 'Persistent life groups (Jason 2026-12-21): breakouts are the default and temporary; a breakout may become a life group when the co-host surfaces the possibility by judgement and members individually opt in quietly — there is NO vote on forming, silence is not consent, leaving is unobtrusive back to the general pool. Records live server-side tied to a congregation/assembly (membership opt-ins only, carryover, commitments, next meeting time/place, shared-profile consents); members rejoin via link/QR join_token; the congregation host sees a roster only, never private content. Visitors are guest seats admitted only when personally invited by a member/co-host (never assigned by the cast builder; no carryover/profile access, no membership implied). Users vote only on reconvene time/place (candidates may be in-person, virtual, or hybrid semi-shared, e.g. everyone at the same restaurant); subgroups deliberate, the large group/host culminates. Park a question for after adjournment addressed to a person or the facilitator. Co-host may mint a scoped, expiring subsession-facilitator agent invite. Physical spots: host defines tables/rooms/corners with capacity (spots_set), cast assigns each subgroup a spot (spot_assign), phones show where to physically go, virtual members join that subgroup room, life groups keep a preferred spot week to week. Group types split by dimension (age, processing level, general): a person may belong to one life group per type, and cast pairing respects the type whose split is running. Host decrees physical spots; co-hosts shepherd. Actions: congregation_create, group_create, roster, surface, optin, leave, guest_admit, get, update, vote, culminate, park, parked, agent_invite, agent_redeem.',
+        'description' => 'Persistent life groups (Jason 2026-12-21): breakouts are the default and temporary; a breakout may become a life group when the co-host surfaces the possibility by judgement and members individually opt in quietly — there is NO vote on forming, silence is not consent, leaving is unobtrusive back to the general pool. Records live server-side tied to a congregation/assembly (membership opt-ins only, carryover, commitments, next meeting time/place, shared-profile consents); members rejoin via link/QR join_token; the congregation host sees a roster only, never private content. Visitors are guest seats admitted only when personally invited by a member/co-host (never assigned by the cast builder; no carryover/profile access, no membership implied). Users vote only on reconvene time/place (candidates may be in-person, virtual, or hybrid semi-shared, e.g. everyone at the same restaurant); subgroups deliberate, the large group/host culminates. Park a question for after adjournment addressed to a person or the facilitator. Co-host may mint a scoped, expiring subsession-facilitator agent invite. Physical spots: host defines tables/rooms/corners with capacity (spots_set), cast assigns each subgroup a spot (spot_assign), phones show where to physically go, virtual members join that subgroup room, life groups keep a preferred spot week to week. Group types split by dimension (age, processing level, general): a person may belong to one life group per type, and cast pairing respects the type whose split is running. Host decrees physical spots; co-hosts shepherd. Host holds full roster and runs cast builder as arbiter; co-hosts see own subgroup roster only, flag misfits privately to host, host re-sorts quietly with no public rejection. Actions: congregation_create, group_create, roster, surface, optin, leave, guest_admit, get, update, vote, culminate, park, parked, agent_invite, agent_redeem.',
         'inputSchema' => ['type' => 'object', 'properties' => [
             'action' => ['type' => 'string', 'enum' => [
                 'congregation_create', 'group_create', 'roster',
                 'surface', 'optin', 'leave', 'guest_admit', 'get',
-                'update', 'vote', 'culminate', 'park', 'parked', 'spots_set', 'spot_assign',
+                'update', 'vote', 'culminate', 'park', 'parked', 'spots_set', 'spot_assign', 'full_roster', 'flags', 'resort', 'subgroup_roster', 'flag_misfit',
                 'agent_invite', 'agent_redeem']],
             'congregation_id' => $str, 'group_id' => $str,
             'label' => $str, 'host_key' => $str,
@@ -559,7 +665,8 @@ function cap_life_group_tool_defs(): array {
             'text' => $str, 'to' => $str,
             'invite_token' => $str, 'spot' => $str,
             'preferred' => ['type' => 'boolean'],
-            'group_type' => $str,
+            'group_type' => $str, 'from_group_id' => $str,
+            'to_group_id' => $str, 'note' => $str,
             'spots' => ['type' => 'array', 'items' => [
                 'type' => 'object', 'properties' => [
                     'label' => $str,

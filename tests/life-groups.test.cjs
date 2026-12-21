@@ -165,6 +165,29 @@ test("server: persistent record lifecycle via php", () => {
     $dupe = cap_lg_action(['action'=>'lg_optin','group_id'=>$g3['group_id'],
       'join_token'=>$g3['join_token'],'member_key'=>'seat-aaa','label'=>'Ana']);
     assert(isset($dupe['error'])); // second general life group refused
+    $sub = cap_lg_action(['action'=>'lg_subgroup_roster',
+      'group_id'=>$g['group_id'],'cohost_key'=>$g['cohost_key']]);
+    assert(count($sub['members']) === 2);
+    $subBad = cap_lg_action(['action'=>'lg_subgroup_roster',
+      'group_id'=>$g['group_id'],'member_key'=>'seat-aaa']);
+    assert(isset($subBad['error']));
+    cap_lg_action(['action'=>'lg_flag_misfit','group_id'=>$g['group_id'],
+      'cohost_key'=>$g['cohost_key'],'member_key'=>'seat-bbb',
+      'note'=>'misfit']);
+    $flags = cap_lg_action(['action'=>'lg_flags',
+      'congregation_id'=>$c['congregation_id'],'host_key'=>$c['host_key']]);
+    assert(count($flags['flags']) === 1);
+    $full = cap_lg_action(['action'=>'lg_full_roster',
+      'congregation_id'=>$c['congregation_id'],'host_key'=>$c['host_key']]);
+    assert(count($full['groups']) >= 3);
+    $moved = cap_lg_action(['action'=>'lg_resort',
+      'congregation_id'=>$c['congregation_id'],'host_key'=>$c['host_key'],
+      'from_group_id'=>$g['group_id'],'to_group_id'=>$g3['group_id'],
+      'member_key'=>'seat-bbb']);
+    assert($moved['moved'] === true);
+    $flags2 = cap_lg_action(['action'=>'lg_flags',
+      'congregation_id'=>$c['congregation_id'],'host_key'=>$c['host_key']]);
+    assert(count($flags2['flags']) === 0);
     cap_lg_action(['action'=>'lg_leave','group_id'=>$g['group_id'],
       'member_key'=>'seat-bbb']);
     $view = cap_lg_action(['action'=>'lg_get','group_id'=>$g['group_id'],

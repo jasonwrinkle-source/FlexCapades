@@ -321,7 +321,18 @@
                     "Culminate scheduling</button>" +
                     '<button type="button" class="action-btn" ' +
                     'data-lg-agent-invite>Invite co-host agent' +
-                    "</button></div>";
+                    "</button></div>" +
+                    '<div class="safety-row"><input ' +
+                    'data-lg-flag-member placeholder="member key" ' +
+                    'aria-label="Member to flag"><input ' +
+                    'data-lg-flag-note placeholder="private note ' +
+                    'to host (misfit?)" aria-label="Flag note">' +
+                    '<button type="button" class="action-btn" ' +
+                    'data-lg-flag>Flag privately to host' +
+                    "</button></div><p class=\"safety-hint\">" +
+                    "Co-hosts see only this subgroup; the host " +
+                    "sees the whole picture and re-sorts quietly." +
+                    "</p>";
             }
             if (v.you_are === "member") {
                 html += '<textarea data-lg-park-text rows="2" ' +
@@ -488,6 +499,17 @@
                           "subsession, expires with it): " +
                           r.invite_token
                         : "Invite failed.", !(r && r.invite_token));
+                });
+        } else if (action === "flag") {
+            post(Object.assign(base(),
+                { action: "lg_flag_misfit",
+                  member_key: val("[data-lg-flag-member]"),
+                  note: val("[data-lg-flag-note]") }))
+                .then(function (r) {
+                    say(r && r.flagged
+                        ? "Flagged privately to the host."
+                        : "Flag failed (co-host of this subgroup " +
+                          "only).", !(r && r.flagged));
                 });
         } else if (action === "roster") {
             post({ action: "lg_roster",
