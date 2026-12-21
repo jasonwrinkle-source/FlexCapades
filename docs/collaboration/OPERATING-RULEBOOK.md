@@ -43,6 +43,8 @@ Every open cross-lane item has one named owner and one check date in the ownersh
 **Enforcement:** Session start and end: fetch, check both YoBiche inboxes where applicable, review ledger items due or stalled, chase owners, and mark answered entries with evidence. Before reporting status, also list remote branches with unique unmerged work in both repositories and confirm each has a ledger row (owner, check date, expiry); status checked against ledger and inboxes alone is incomplete (2026-12-20: seam 1 and foreign-widget wandering sat on branches with no rows and were wrongly reported nonexistent).
 **Fail:** An open item with no owner/date, a branch with unique unmerged work and no ledger row, or finished work whose record still says open, is not done.
 
+**Status reconciliation check (Rules 4, 5, 11, 12).** Before escalating an apparent blocker, compare the latest inbox report with current owner rulings, ledger, merged implementation and available served evidence. Distinguish proposed, implemented, merged, packaged, deployed and verified; mark superseded reports and correct stale ledger entries with evidence. Do not ask Jason to repeat a settled decision. If evidence is missing, name the specific unresolved check and owner rather than treating old reports as current facts.
+
 **Ledger closeout (D041).** YoBiche remains accountable for ledger integrity. Every agent corrects stale records they discover. An agent who independently verifies a deployed assignment closes its row with the evidence in the same session, regardless of who packaged it. If only part is verified, record that result and keep the remaining checks open with an owner and date.
 
 ### 5. Start from current state; never overwrite blindly
