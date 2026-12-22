@@ -185,3 +185,22 @@ test("ed25519 verify: openssl fallback, missing ext distinct error", () => {
   assert.ok(!mail.includes("!function_exists('sodium_crypto_sign_verify_detached')\n        ||"),
     "missing sodium no longer reports as bad signature");
 });
+
+test("ed25519 verify: pure-PHP bcmath fallback pre-8.4 PHP", () => {
+  for (const k of ["function cap_mail_ed25519_verify_pure",
+      "cap_mail_ed25519_verify_pure($sig, $msg, $pub)",
+      "bcpowmod", "27742317777372353535851937790883648493",
+      "if ($r === 1) return true"]) {
+    assert.ok(mail.includes(k), k);
+  }
+  assert.ok(!mail.includes("return $r === -1 ? null : $r === 1"),
+    "openssl false on old PHP no longer reads as bad signature");
+});
+
+test("jason owner code binds authority, agent keeps identity", () => {
+  for (const k of ["owner_bound", "$jasonBound",
+      "owner authority bound to this connector subject",
+      "its own name and gains"]) {
+    assert.ok(mail.includes(k), k);
+  }
+});

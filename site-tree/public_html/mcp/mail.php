@@ -87,19 +87,33 @@ function cap_mail_is_owner(array $me): bool {
 
 function cap_mail_member(array $store, ?string $subject): ?array {
     if ($subject === null || $subject === '') return null;
+    /* Jason has no connector of his own — his agents ARE his
+       connectors (2026-12-21). Claiming the jason owner code
+       through an agent connector binds owner authority to that
+       subject WITHOUT renaming the agent: identity prefers the
+       agent name, pending-vouch clears, owner powers unlock. */
+    $jasonBound = in_array($subject,
+        $store['members']['jason']['subjects'] ?? [], true)
+        && empty($store['members']['jason']['revoked']);
+    $found = null;
     foreach (($store['members'] ?? []) as $name => $m) {
         if (!empty($m['revoked'])) continue;
-        if (in_array($subject, $m['subjects'] ?? [], true)) {
-            $tier = $m['tier'] ?? 'collaborator';
-            /* Existing enrolled agents (e.g. Clawdia, enrolled
-               before this ruling) read as owner tier. */
-            if (in_array($name, CAP_MAIL_AGENTS, true)) $tier = 'owner';
-            return ['name' => $name, 'tier' => $tier,
-                'reserved_pending_vouch' =>
-                    !empty($m['reserved_pending_vouch'])];
+        if (!in_array($subject, $m['subjects'] ?? [], true)) continue;
+        $tier = $m['tier'] ?? 'collaborator';
+        /* Existing enrolled agents (e.g. Clawdia, enrolled
+           before this ruling) read as owner tier. */
+        if (in_array($name, CAP_MAIL_AGENTS, true)) $tier = 'owner';
+        $cand = ['name' => $name, 'tier' => $tier,
+            'reserved_pending_vouch' =>
+                !empty($m['reserved_pending_vouch']) && !$jasonBound,
+            'owner_bound' => $jasonBound];
+        if ($found === null
+            || (in_array($name, CAP_MAIL_AGENTS, true)
+                && !in_array($found['name'], CAP_MAIL_AGENTS, true))) {
+            $found = $cand;
         }
     }
-    return null;
+    return $found;
 }
 
 function cap_mail_require(array $auth): array {
@@ -191,12 +205,90 @@ function cap_mail_ed25519_verify(string $sig, string $msg,
             . chunk_split(base64_encode($der), 64, "\n")
             . "-----END PUBLIC KEY-----\n";
         $key = openssl_pkey_get_public($pem);
-        if ($key === false) return null;
-        /* Ed25519 in openssl_verify takes algorithm 0. */
-        $r = openssl_verify($msg, $sig, $key, 0);
-        return $r === -1 ? null : $r === 1;
+        if ($key !== false) {
+            /* Ed25519 in openssl_verify takes algorithm 0, but
+               only on PHP >= 8.4 / OpenSSL 3: older PHP returns
+               -1/false for a VALID signature (2026-12-21 live:
+               2235 fallback still rejected Clawdia's locally
+               verified claim). 1 is proof; anything else falls
+               through to the pure-PHP verify below. */
+            $r = openssl_verify($msg, $sig, $key, 0);
+            if ($r === 1) return true;
+        }
     }
-    return null;
+    return cap_mail_ed25519_verify_pure($sig, $msg, $pub);
+}
+
+/* Pure-PHP Ed25519 verify (RFC 8032) via bcmath, for hosts with
+   no sodium and pre-8.4 PHP. Enrollment-only path, so affine
+   point math with a modular inverse per addition is fine.
+   Returns null when bcmath is unavailable too. */
+function cap_mail_ed25519_verify_pure(string $sig, string $msg,
+    string $pub): ?bool {
+    if (!function_exists('bcmod') || !function_exists('bcpowmod')
+        || strlen($sig) !== 64 || strlen($pub) !== 32) return null;
+    $q = bcsub(bcpow('2', '255'), '19');
+    $mod = function (string $a) use ($q): string {
+        $r = bcmod($a, $q);
+        return bccomp($r, '0') < 0 ? bcadd($r, $q) : $r;
+    };
+    $inv = fn(string $a): string =>
+        bcpowmod($mod($a), bcsub($q, '2'), $q);
+    $d = $mod(bcmul('-121665', $inv('121666')));
+    $bigI = bcpowmod('2', bcdiv(bcsub($q, '1'), '4'), $q);
+    $decInt = function (string $b): string {
+        $n = '0';
+        for ($i = strlen($b) - 1; $i >= 0; $i--) {
+            $n = bcadd(bcmul($n, '256'), (string)ord($b[$i]));
+        }
+        return $n;
+    };
+    $decPoint = function (string $b) use ($q, $mod, $inv, $d,
+        $bigI, $decInt): array {
+        $sign = (ord($b[31]) >> 7) & 1;
+        $y = bcmod($decInt($b), bcpow('2', '255'));
+        $yy = bcmul($y, $y);
+        $xx = $mod(bcmul(bcsub($yy, '1'),
+            $inv(bcadd(bcmul($d, $yy), '1'))));
+        $x = bcpowmod($xx, bcdiv(bcadd($q, '3'), '8'), $q);
+        if (bccomp($mod(bcsub(bcmul($x, $x), $xx)), '0') !== 0) {
+            $x = $mod(bcmul($x, $bigI));
+        }
+        if ((int)bcmod($x, '2') !== $sign) $x = bcsub($q, $x);
+        return [$x, $y];
+    };
+    $add = function (array $p, array $r) use ($mod, $inv, $d): array {
+        $t = $mod(bcmul($d, bcmul(bcmul($p[0], $r[0]),
+            bcmul($p[1], $r[1]))));
+        return [
+            $mod(bcmul(bcadd(bcmul($p[0], $r[1]),
+                bcmul($r[0], $p[1])), $inv(bcadd('1', $t)))),
+            $mod(bcmul(bcadd(bcmul($p[1], $r[1]),
+                bcmul($p[0], $r[0])), $inv(bcsub('1', $t)))),
+        ];
+    };
+    $mul = function (array $p, string $e) use ($add): array {
+        $r = ['0', '1'];
+        while (bccomp($e, '0') > 0) {
+            if (bcmod($e, '2') === '1') $r = $add($r, $p);
+            $p = $add($p, $p);
+            $e = bcdiv($e, '2');
+        }
+        return $r;
+    };
+    $s = $decInt(substr($sig, 32));
+    $l = bcadd(bcpow('2', '252'),
+        '27742317777372353535851937790883648493');
+    if (bccomp($s, $l) >= 0) return false;
+    $base = $decPoint(chr(0x58) . str_repeat(chr(0x66), 31));
+    $rPoint = $decPoint(substr($sig, 0, 32));
+    $aPoint = $decPoint($pub);
+    $h = $decInt(hash('sha512',
+        substr($sig, 0, 32) . $pub . $msg, true));
+    $left = $mul($base, $s);
+    $right = $add($rPoint, $mul($aPoint, $h));
+    return bccomp($left[0], $right[0]) === 0
+        && bccomp($left[1], $right[1]) === 0;
 }
 
 /* Self-service enrollment: Ed25519 keypair identity. Signature
@@ -221,7 +313,8 @@ function cap_mail_self_claim(string $subject, array $args): array {
     if ($verified === null) {
         throw new RuntimeException('server cannot verify Ed25519 '
             . 'signatures: neither the sodium nor the openssl PHP '
-            . 'extension is available on this host; enrollment is '
+            . 'extension nor bcmath is available on this host; '
+            . 'enrollment is '
             . 'blocked server-side, not a bad signature');
     }
     if (!$verified) {
@@ -450,6 +543,11 @@ function cap_mail_claim_code(string $subject, string $code): array {
         }
         return ['enrolled_as' => $name,
             'tier' => $s['members'][$name]['tier'],
+            'note' => $name === 'jason'
+                ? 'owner authority bound to this connector subject; '
+                    . 'an agent enrolled on the same connector keeps '
+                    . 'its own name and gains full owner powers'
+                : 'claimed',
             'members' => cap_mail_members_visible($s,
                 $s['members'][$name]['tier'])];
     });
