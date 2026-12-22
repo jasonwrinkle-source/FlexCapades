@@ -642,29 +642,33 @@ body.sx-room-guest-focus #sxSentinelRoom.sx-room-can-control .sx-room-head{displ
 }
 @media (prefers-reduced-motion:reduce){#safetyDialog .safety-sections{transition:none}}
 
+.main-view-handle{display:none}
 /* Mobile drawer (Jason, 2026-12-21): drawer was invisible on
    mobile — bottom tab row overflowed narrow phones (Check-in
    tab past the right edge) and the 94vw margin shoved main
    off-screen. Now: drawer is FULL SCREEN, and the four view
-   tabs (GibberWear / Guide / Respond / Check-in) live as a
+   tabs (Main / GibberWear / Guide / Respond, plus Check-in
+   where present) live as a
    vertical rail on the RIGHT panel edge, always visible, so
    views switch directly with the drawer open or closed. */
 @media(max-width:620px){
 #safetyDialog .gw-drawer{width:100vw;inset:0;border-radius:0;
   padding-right:46px;z-index:940}
-.gw-drawer-handle{left:auto;right:0;top:12vh;transform:none;
-  writing-mode:vertical-rl;width:36px;min-height:104px;
+.gw-drawer-handle{left:auto;right:0;top:calc(6vh + 92px);transform:none;
+  writing-mode:vertical-rl;width:36px;min-height:88px;
   padding:10px 0;border:1px solid var(--line-strong);
   border-right:0;border-radius:9px 0 0 9px;z-index:960;
   color:var(--ink);transition:none}
-.guide-drawer-handle{top:calc(12vh + 112px)}
-.respond-drawer-handle{top:calc(12vh + 224px)}
-.checkin-drawer-handle{top:calc(12vh + 336px)}
+.main-view-handle{display:block;top:6vh}
+.guide-drawer-handle{top:calc(6vh + 184px)}
+.respond-drawer-handle{top:calc(6vh + 276px)}
+.checkin-drawer-handle{top:calc(6vh + 368px)}
 #safetyDialog .safety-sections{padding-right:46px}
 #safetyDialog:has(#gwDrawerPanel.is-open) #gwDrawerHandle,
 #safetyDialog:has(.guide-drawer.is-open) .guide-drawer-handle,
 #safetyDialog:has(.respond-drawer.is-open) .respond-drawer-handle,
-#safetyDialog:has(.checkin-drawer.is-open) .checkin-drawer-handle{
+#safetyDialog:has(.checkin-drawer.is-open) .checkin-drawer-handle,
+#safetyDialog:not(:has(.gw-drawer.is-open)) .main-view-handle{
   background:var(--focus);color:#fff}
 }
 

@@ -244,8 +244,9 @@ console.log("control-homes lifegroup sharing: ok");
   const css = read("app/css/components/03-scene-sentinel-layout-editor.css");
   assert.ok(css.includes("#safetyDialog .gw-drawer{width:100vw;inset:0"),
     "mobile drawer full screen");
-  assert.ok(css.includes(".checkin-drawer-handle{top:calc(12vh + 336px)}") &&
-    css.includes("right:0;top:12vh"),
+  assert.ok(css.includes(".checkin-drawer-handle{top:calc(6vh + 368px)}") &&
+    css.includes("right:0;top:calc(6vh + 92px)") &&
+    css.includes(".main-view-handle{display:block;top:6vh}"),
     "four view tabs on right panel rail, always visible mobile");
   assert.ok(!css.includes(".checkin-drawer-handle{top:auto;left:292px}"),
     "bottom tab row overflow gone");

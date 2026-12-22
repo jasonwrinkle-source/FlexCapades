@@ -142,6 +142,17 @@
   sxWireLeftDrawer("safetyCheckinDrawerHandle", "safetyCheckinDrawerPanel",
     "safetyCheckinDrawerBackdrop", "safetyCheckinDrawerClose",
     "check-in — before, during, and after");
+  /* Mobile four views (Jason, 2026-12-21): the main view is
+     itself a tab on the right rail; tapping it closes every
+     drawer and shows main. Desktop hides the Main tab. */
+  var mainViewHandle = SexcapadesRuntime.DOM.byId("gwMainViewHandle");
+  if (mainViewHandle) {
+    mainViewHandle.addEventListener("click", function () {
+      sxLeftDrawers.forEach(function (d) {
+        if (d.open) d.setOpen(false, false);
+      });
+    });
+  }
   var gwPromptEntryId = null;
   function fmtCT(ts) {
     try { return new Date(ts).toLocaleString("en-US", { timeZone: "America/Chicago", month: "short", day: "numeric", hour: "numeric", minute: "2-digit", second: "2-digit" }) + " CT"; }
