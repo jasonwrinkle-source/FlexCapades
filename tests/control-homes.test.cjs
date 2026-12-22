@@ -57,6 +57,18 @@ console.log("control-homes: ok");
 {
   const room = read("app/js/modules/10h-sentinel-room.js");
   assert.ok(room.includes("data-room-qr-disclosure"), "QR under disclosure triangle");
+  // QR + Connect chat AI are part of Host room controls, split
+  // from Audience room controls (Jason 2026-12-21): no floating
+  // QR beside the heading leaving a blank void.
+  assert.ok(room.includes("data-room-qr-slot") &&
+    room.includes("Host room controls") &&
+    room.includes("Audience room controls") &&
+    room.includes("data-room-audience-controls"),
+    "Host/Audience room controls split, QR slot in host drawer");
+  assert.match(room, /data-room-qr-slot[\s\S]{0,80}mainPromptHtml/,
+    "Connect chat AI inside Host room controls beside QR");
+  assert.doesNotMatch(room, /controlsHtml \+ mainPromptHtml/,
+    "Connect chat AI not a separate block under the drawer");
   assert.ok(room.includes('sxLocalStore().get("sxQrDisclosureOpen") !== "0"'),
     "QR open by default for host, remembered per device (Jason 2026-12-21)");
   assert.ok(room.includes("data-room-widget-disclosure"), "widget under disclosure triangle");

@@ -532,8 +532,14 @@ body.sx-room-guest-focus #sxSentinelRoom{grid-column:1/-1}
    card. The slot is reserved at that size before the QR image
    resolves, so the widget below never shifts when rating starts;
    tap the QR to enlarge it near viewport size for scanning. */
-#sxSentinelRoom .sx-room-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+#sxSentinelRoom .sx-room-head{display:flex;align-items:flex-start;gap:12px}
 #sxSentinelRoom .sx-room-head>h3{flex:1 1 auto;min-width:0;margin:0}
+/* QR is part of Room controls (Jason, 2026-12-21): right column
+   of the open controls drawer, spanning rows while controls
+   pack the left column and flow under it — no floating block
+   beside the heading, no blank void left of the QR. */
+#sxSentinelRoom [data-room-controls-drawer][open]>[data-room-qr-slot]{grid-column:2;grid-row:2/span 10;align-self:start}
+#sxSentinelRoom [data-room-qr-slot] [data-room-join-qr-top]{width:min(440px,100%);margin:0 auto}
 #sxSentinelRoom [data-room-join-qr-top]{flex:0 0 auto;width:min(440px,48%);text-align:center}
 #sxSentinelRoom [data-room-join-qr-top][hidden]{display:none}
 #sxSentinelRoom .sx-room-qr-label{display:block;margin:0 0 4px;font-size:13px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
@@ -547,6 +553,7 @@ body.sx-room-guest-focus #sxSentinelRoom .sx-room-head{display:none}
 body.sx-room-guest-focus #sxSentinelRoom.sx-room-can-control .sx-room-head{display:flex}
 @media(max-width:620px){
   #sxSentinelRoom [data-room-join-qr-top]{width:min(200px,52%)}
+  #sxSentinelRoom [data-room-qr-slot] [data-room-join-qr-top]{width:min(200px,100%)}
 }
 
 /* Every control section follows the two-column layout (Jason,

@@ -5396,12 +5396,13 @@
         var card = el(
             '<section class="safety-card" id="sxSentinelRoom" aria-labelledby="sxRoomTitle">' +
             '<div class="sx-room-head"><h3 id="sxRoomTitle" data-ui-tooltip="Live room only — start or join in Stager. Sealed on each phone; the relay cannot read it.">Session room — live room</h3>' +
-            /* The ONE scan-to-join QR (Jason, 2026-12-19): top-right
-               of this heading, fixed-size slot reserved before the
-               image resolves so the widget below never shifts when
-               rating starts. Tap to enlarge for scanning. The old
-               copies beside Connect chat AI and big under Room
-               controls were the same join link — both removed. */
+            /* The ONE scan-to-join QR (Jason, 2026-12-19; moved
+               2026-12-21): part of Room controls, not a floating
+               block beside the heading — the heading row left a
+               blank void left of the QR. This node is its
+               persistent home between renders; renderLive moves
+               it into the controls drawer's QR slot (right
+               column, controls pack the left). Tap to enlarge. */
             '<details class="sentinel-disclosure" data-room-qr-disclosure hidden><summary data-ui-tooltip="Join QR for this room. Collapsed once the room is running; open it when someone needs to join.">Join QR</summary><div data-room-join-qr-top hidden></div></details></div>' +
             '<div data-room-home>' +
             /* Start/Join live only in Stager (Jason,
@@ -7349,7 +7350,7 @@
             status((opts.shellOnly && !agenda
                 ? "Room created — code and QR are live. Guests may join the lobby now; casting and planning are optional depth, and a Setter/Scribe plan loads automatically on entry/start. "
                 : "Room is open" + (agenda ? " with the Setter/Scribe plan loaded as agenda" : "") + ". Show the code, key phrase, or QR to your group. ") +
-                "This host device is console only — the scan-to-join QR is at the top, approvals are in Room controls, choose Rate on this device to rate here, or join from your phone to rate there.");
+                "This host device is console only — the scan-to-join QR is at the top, approvals are in Host room controls, choose Rate on this device to rate here, or join from your phone to rate there.");
             return s;
         });
     }
@@ -10994,11 +10995,11 @@
     }
     function mcpPanelHtml(s) {
         if (!s || s.role !== "host") return "";
-        /* Forefront main action (Jason, 2026-12-19): Copy prompt
-           for AI sits at the top of the live room, never buried in
-           the Room controls drawer. Prominent means up top and
-           visible, not sprawling: normal-sized primary button,
-           auto width, standard padding/font. Host-only. */
+        /* Connect chat AI lives in Room controls (Jason,
+           2026-12-21, superseding the 2026-12-19 forefront
+           placement): top of the drawer's left column beside
+           the QR, drawer defaults open for host. Normal-sized
+           primary buttons, auto width. Host-only. */
         return '<div class="safety-card" data-room-mcp data-room-mcp-main><div>' +
             '<h4>Connect chat AI (MCP)</h4>' +
             '<p class="safety-hint" data-room-mcp-status role="status" aria-live="polite" data-ui-tooltip="' + esc(mcpStatusTip()) + '">' + esc(mcpStatusText()) + "</p>" +
@@ -12075,7 +12076,7 @@
         s.voice = null; ui.voiceHost = null;
         try { sxLocalStore().remove(VOICE_HOST_KEY); } catch (e) {}
         if (s.info) s.info.voice = { enabled: false };
-        status("Voice off for this room. Enable voice in Room controls to turn it back on.");
+        status("Voice off for this room. Enable voice in Host room controls to turn it back on.");
         renderLive(true);
         return s.info ? s.post("info", s.info).catch(function () { return null; })
             : Promise.resolve(null);
@@ -12728,7 +12729,7 @@
                  (ui.voiceRoom && ui.voiceRoom.scope === voiceScopeFor(s0)))) {
                 toggleFacilitatorBridge();
             } else {
-                status("Facilitator sent words for the room — start the facilitator voice bridge (Room controls \u00b7 Host \u2192 Voice) to speak them into voice.");
+                status("Facilitator sent words for the room — start the facilitator voice bridge (Host room controls \u2192 Voice setup) to speak them into voice.");
             }
             renderLive(true);
             return { ok: true, queued: true, bridgeOn: false };
@@ -14674,10 +14675,14 @@
             return;
         }
         ui.renderSig = sig;
-        var controlsWasOpen = !!(live.querySelector("[data-room-controls-drawer]") &&
-            live.querySelector("[data-room-controls-drawer]").open);
+        var controlsDrawerEl = live.querySelector("[data-room-controls-drawer]");
+        var controlsWasOpen = controlsDrawerEl ? !!controlsDrawerEl.open
+            : canControlRoom(s) &&
+              (function () { try { return sxLocalStore().get("sxControlsDrawerOpen") !== "0"; } catch (e) { return true; } })();
         var detailsWasOpen = !!(live.querySelector("[data-room-details]") &&
             live.querySelector("[data-room-details]").open);
+        var audienceWasOpen = !!(live.querySelector("[data-room-audience-controls]") &&
+            live.querySelector("[data-room-audience-controls]").open);
         var agendaWasOpen = !!(live.querySelector("[data-room-agenda-preview]") &&
             live.querySelector("[data-room-agenda-preview]").open);
         if (!live._widgetDiscWired) {
@@ -14689,7 +14694,10 @@
                     : ev.target.matches("[data-room-pulse-disclosure]")
                     ? "sxPulseDisclosureOpen"
                     : ev.target.matches("[data-room-facilitator-disclosure]")
-                    ? "sxFacilitatorDisclosureOpen" : null;
+                    ? "sxFacilitatorDisclosureOpen"
+                    : ev.target.matches("[data-room-controls-drawer]") &&
+                      !ev.target.matches("[data-room-details]")
+                    ? "sxControlsDrawerOpen" : null;
                 if (key) {
                     try { sxLocalStore().set(key, ev.target.open ? "1" : "0"); } catch (e) { /* storage unavailable: default stands */ }
                 }
@@ -14705,6 +14713,9 @@
         if (s.rejected) {
             html += '<p class="safety-hint">The host did not admit you to this room.</p>' +
                 '<div class="safety-row"><button type="button" class="action-btn" data-room-leave>Back</button></div>';
+            var qrHomeEl = card.querySelector(".sx-room-head");
+            var qrDiscHome = card.querySelector("[data-room-qr-disclosure]");
+            if (qrDiscHome && qrHomeEl && qrDiscHome.parentElement !== qrHomeEl) qrHomeEl.appendChild(qrDiscHome);
             live.innerHTML = html;
         /* Agenda + Back/Next: one home, the play-by-play drawer
            (Jason, 2026-12-21). The agenda disclosure and the
@@ -15027,16 +15038,16 @@
                 topicHtml + "</details>";
         }
         if (canControlRoom(s)) {
-            /* One clear Room controls drawer for host and
-               co-host alike (Jason, 2026-12-19). Roster,
-               approvals, voice setup, agenda and receipt wait
-               behind the drawer, which sits underneath the
-               scan-to-join QR heading for host/co-host
-               (Jason, 2026-12-21) — not above the QR.
-               The one scan-to-join QR sits top-right of the room
-               heading, outside the drawer. A co-host on their
-               only phone still rates on the main surface and
-               gains no connection authority. */
+            /* Host and Audience room controls are separate
+               drawers (Jason, 2026-12-21). Host drawer: QR,
+               Connect chat AI, approvals, setup, voice setup —
+               top live block, defaults open; QR is part of it,
+               right column, controls pack the left, no blank
+               void. Audience drawer: the seat's own controls
+               (roster, sharing, receipt, join voice, leave),
+               same drawer guests get. A co-host on their only
+               phone still rates on the main surface and gains
+               no connection authority. */
             var attention = waitingCount +
                 (s.pendingFocus ? 1 : 0) + (s.pendingConfig ? 1 : 0);
             var mainPromptHtml = s.role === "host" ? mcpPanelHtml(s) : "";
@@ -15047,16 +15058,23 @@
             var controlsHtml =
                 '<details class="sentinel-disclosure" data-room-controls-drawer' +
                 (controlsWasOpen ? " open" : "") + '>' +
-                '<summary data-room-controls-summary data-ui-tooltip="Roster, approvals, voice and facilitator setup. Host and co-host only — participants cannot change room setup.">Room controls · ' +
-                (s.role === "host" ? "Host" : "Co-host") +
+                '<summary data-room-controls-summary data-ui-tooltip="QR, Connect chat AI, approvals, voice and facilitator setup. Host and co-host only — participants cannot change room setup.">Host room controls' +
+                (s.role === "host" ? "" : " · Co-host") +
                 (attention ? ' <strong>(' + attention + ' waiting)</strong>' : '') +
                 '</summary>' +
+                '<div data-room-qr-slot></div>' +
+                mainPromptHtml +
                 facilitatorHtml + headerHtml + lobbyHtml + waitingHtml + pendingHtml +
                 hostHtml + hostDetailsHtml + breakoutHtml(s, "controls") +
-                expectedHtml + rosterHtml + identityDetailsHtml(identity) +
+                expectedHtml +
+                '<div data-room-voice-controls-block><strong data-ui-tooltip="LiveKit voice and facilitator voice for this room.">Voice setup</strong>' + voiceHtml(s, "controls") +
+                "</div></details>" +
+                '<details class="sentinel-disclosure" data-room-controls-drawer data-room-audience-controls' +
+                (audienceWasOpen ? " open" : "") + '>' +
+                '<summary data-room-controls-summary data-ui-tooltip="Your own seat controls: roster, sharing, receipt, join voice, leave.">Audience room controls</summary>' +
+                rosterHtml + identityDetailsHtml(identity) +
                 sharingScopeHtml(s) + receiptHtml +
-                '<div data-room-voice-controls-block><strong data-ui-tooltip="LiveKit voice and facilitator voice for this room.">Voice</strong>' + voiceHtml(s, "controls") +
-                '<div class="safety-row">' + voiceHtml(s, "main") + "</div></div>" +
+                '<div class="safety-row">' + voiceHtml(s, "main") + "</div>" +
                 leaveHtml + "</details>";
             var agendaPreview = agendaPreviewHtml(s.agenda, {
                 focusable: true, clock: true, open: agendaWasOpen,
@@ -15064,17 +15082,14 @@
                 currentStepIndex: s.focus ? s.focus.stepIndex : -1,
                 stepLabel: s.focus && s.agenda && s.focus.stepIndex >= 0
                     ? "step " + (s.focus.stepIndex + 1) + " of " + s.agenda.steps.length : "" });
-            /* Room controls underneath the QR code for host
-               and co-host (Jason, 2026-12-21 correction: under
-               the QR, not at the very top): the QR heading row
-               (.sx-room-head) renders above this live surface,
-               so the drawer is the first live element, directly
-               beneath the QR, then Copy prompt / Interview Me,
-               widget, floor and the rest. Guests and
-               subgroup-only facilitators keep their order. */
+            /* Room controls first for host/co-host, QR and
+               Connect chat AI inside it (Jason, 2026-12-21),
+               then widget, floor and the rest.
+               Guests and subgroup-only facilitators keep
+               their order. */
             playByPlayHtml = playByPlayNavHtml + agendaPreview +
                 '<div data-room-flow-signals>' + nudgeTallyHtml(s) + "</div>";
-            html = controlsHtml + mainPromptHtml + topicHtml + floorHtml(s) + pulseHtml(s) + topicFinderHtml(s) + identityHtml +
+            html = controlsHtml + topicHtml + floorHtml(s) + pulseHtml(s) + topicFinderHtml(s) + identityHtml +
                 bindingHtml + breakoutHtml(s, "main") +
                 ixHtml(s) + tabletopHtml(s) + facilitatorContactHtml(s) + whisperHtml(s) +
                 shareHtml + nudge;
@@ -15085,7 +15100,7 @@
             var subgroupControls =
                 '<details class="sentinel-disclosure" data-room-controls-drawer' +
                 (controlsWasOpen ? " open" : "") + '>' +
-                '<summary data-room-controls-summary data-ui-tooltip="Subgroup prompt, voice bridge and room details.">Room controls</summary>' +
+                '<summary data-room-controls-summary data-ui-tooltip="Subgroup prompt, voice bridge and room details.">Host room controls · Subgroup</summary>' +
                 breakoutHtml(s, "controls") + headerHtml + expectedHtml +
                 rosterHtml + identityDetailsHtml(identity) + sharingScopeHtml(s) +
                 receiptHtml + '<div class="safety-row">' + voiceHtml(s, "main") +
@@ -15122,7 +15137,7 @@
                 ixHtml(s) + tabletopHtml(s) + facilitatorContactHtml(s) + whisperHtml(s) + shareHtml + nudge +
                 '<details class="sentinel-disclosure" data-room-controls-drawer data-room-details' +
                 (detailsWasOpen ? " open" : "") + '>' +
-                '<summary data-room-controls-summary data-ui-tooltip="Your room controls: join voice, roster, sharing, receipt, leave. Room setup is host/co-host only.">Room controls · Audience</summary>' +
+                '<summary data-room-controls-summary data-ui-tooltip="Your room controls: join voice, roster, sharing, receipt, leave. Room setup is host/co-host only.">Audience room controls</summary>' +
                 (s.admitted ? headerHtml : "") + expectedHtml + rosterHtml +
                 identityDetailsHtml(identity) + sharingScopeHtml(s) +
                 receiptHtml + '<div class="safety-row">' + voiceHtml(s, "main") +
@@ -15140,7 +15155,17 @@
             if (q && !q.answered) q.draft = field.value;
         });
         live._privateOwner = s.me;
+        /* Rescue the persistent QR node before the rewrite
+           destroys its slot, then move it into the fresh
+           Room controls slot (or back to the heading home
+           when this render has no controls slot). */
+        var qrDiscEl = card.querySelector("[data-room-qr-disclosure]");
+        var headEl = card.querySelector(".sx-room-head");
+        if (qrDiscEl && headEl && qrDiscEl.parentElement !== headEl) headEl.appendChild(qrDiscEl);
         live.innerHTML = html;
+        var qrSlotEl = live.querySelector("[data-room-qr-slot]");
+        if (qrDiscEl && qrSlotEl) qrSlotEl.appendChild(qrDiscEl);
+        updateJoinQrTop();
         var nextText = live.querySelector("[data-room-whisper-text]");
         var nextTarget = live.querySelector("[data-room-whisper-target]");
         if (sameSession && prevTarget && nextTarget) nextTarget.value = prevTarget.value;
