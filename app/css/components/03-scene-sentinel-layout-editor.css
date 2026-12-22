@@ -534,6 +534,8 @@ body.sx-room-guest-focus #sxSentinelRoom{grid-column:1/-1}
 .sx-respond-stack{display:grid;grid-template-columns:minmax(0,1fr);gap:4px}
 .sx-respond-stack>*{min-width:0;margin-top:0;margin-bottom:0}
 .sx-respond-stack textarea{width:100%;box-sizing:border-box}
+/* Carryback theme field + buttons one block, never split by grid flow (Jason, 2026-12-21). */
+#sxSentinelRoom [data-carryback-form]{grid-column:1/-1;display:grid;gap:4px}
 @media (prefers-reduced-motion:reduce){#safetyDialog .respond-drawer{transition:none}}
 
 /* One scan-to-join QR, top-right of the Sentinel room heading

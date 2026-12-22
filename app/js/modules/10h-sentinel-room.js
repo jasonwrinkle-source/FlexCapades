@@ -13026,14 +13026,25 @@
     function facilitatorBridgeHtml(s) {
         if (!s || !normalizeVoiceDescriptor(s.voice)) return "";
         var b = facilitatorBridgeState();
-        var log = b.log.length
-            ? '<details data-room-facilitator-speech-log><summary>Facilitator words (' +
-              b.log.length + ')</summary><ul class="gw-link-log">' +
-              b.log.slice(-5).map(function (e) {
-                  return "<li>[" + esc(e.state || "queued") + "] " +
-                      esc(e.text) + "</li>"; }).join("") +
-              "</ul></details>"
-            : "";
+        /* Always findable (Jason, 2026-12-21): the feed used to
+           vanish entirely when empty, so its home — Host room
+           controls, Voice setup, beside Start facilitator
+           voice — could not be found. */
+        var log = '<details data-room-facilitator-speech-log>' +
+            '<summary data-ui-tooltip="Debug feed: every line the ' +
+            'facilitator sent to be spoken in this room, with its ' +
+            'state (queued, speaking, spoken). Host room controls, ' +
+            'Voice setup.">Facilitator words — debug feed (' +
+            b.log.length + ')</summary>' +
+            (b.log.length
+                ? '<ul class="gw-link-log">' +
+                  b.log.slice(-5).map(function (e) {
+                      return "<li>[" + esc(e.state || "queued") + "] " +
+                          esc(e.text) + "</li>"; }).join("") + "</ul>"
+                : '<p class="safety-hint">Nothing spoken yet — ' +
+                  'lines the facilitator sends to the room appear ' +
+                  'here with their state.</p>') +
+            "</details>";
         return ' <button type="button" class="action-btn' + (b.on ? " primary" : "") +
             '" data-room-facilitator-bridge data-ui-tooltip="Bound chat AI speaks into the voice room from this device.">' +
             (b.on ? "Stop facilitator voice" : "Start facilitator voice") +

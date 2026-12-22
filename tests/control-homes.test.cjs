@@ -220,4 +220,12 @@ console.log("control-homes lifegroup sharing: ok");
   assert.ok(css.includes(":has(.gw-drawer.is-open) .safety-sections"),
     "open left drawer reflows content, collapsed reserves no void");
 }
+  assert.ok(room.includes("Facilitator words — debug feed (") &&
+    room.includes("Nothing spoken yet"),
+    "facilitator words debug feed always findable in Voice setup, empty state labelled");
+  const synth = read("app/js/modules/10h11-sentinel-synthesis.js");
+  assert.ok(synth.includes("data-carryback-form") &&
+    synth.includes("Save theme on my phone") &&
+    synth.includes("data-carryback-feedback"),
+    "carryback theme field+buttons reunited with proximate feedback");
 console.log("control-homes guide/help/voice/drawer: ok");
