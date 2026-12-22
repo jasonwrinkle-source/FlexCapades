@@ -3242,7 +3242,8 @@
                     setVoiceMic(ui.voiceRoom, false);
                 }
                 this.whispers.push({ clientId: msg.clientId || null, from: env.from,
-                    question: !!msg.question, replyTo: msg.replyTo || null,
+                    question: !!msg.question, voiceInvite: !!msg.voiceInvite,
+                    replyTo: msg.replyTo || null,
                     name: this.members[env.from] && !this.members[env.from].veil
                         ? this.members[env.from].name : (env.from === this.hostId ? "Host" : "a participant"),
                     text: wText, mine: false, at: msg.at || null });
@@ -6663,6 +6664,23 @@
                 ev.preventDefault(); ev.stopPropagation();
                 clearPulse();
             }
+            else if (t.matches("[data-room-private-catchup-offer]")) {
+                ui._privateCatchupOffer = false;
+                sendPrivateCatchup();
+                renderLive(true);
+            }
+            else if (t.matches("[data-room-voice-accept]")) {
+                startPairVoice(t.getAttribute("data-room-voice-accept"), true);
+            }
+            else if (t.matches("[data-room-send-message-voice]")) {
+                var vsel = card.querySelector("[data-room-message-target]");
+                var vto = vsel ? vsel.value : "__steward__";
+                if (ui.pairVoice) endPairVoice(true);
+                else if (vto === "__steward__") togglePrivateHelp();
+                else if (vto === "__host_facilitator__")
+                    status("Voice to host + facilitator is the room voice channel.", true);
+                else startPairVoice(vto === "__private_reply__" ? null : vto, false);
+            }
             else if (t.matches("[data-room-send-message],[data-room-send-message-question]")) {
                 var mta = card.querySelector("[data-room-whisper-text]");
                 var msel = card.querySelector("[data-room-message-target]");
@@ -6860,6 +6878,8 @@
             var t = ev.target;
             if (!ui.session || !t || !t.matches) return;
             if (t.matches("[data-room-message-target]")) {
+                var vbtn = card.querySelector("[data-room-send-message-voice]");
+                if (vbtn) vbtn.hidden = t.value === "__host_facilitator__";
                 var qbtn = card.querySelector("[data-room-send-message-question]");
                 if (qbtn) qbtn.hidden = !(t.value !== "__host_facilitator__" &&
                     t.value !== "__steward__" && t.value !== "__private_reply__");
@@ -9701,6 +9721,11 @@
             '<div class="safety-row">' +
             '<button type="button" class="action-btn primary" data-room-send-message ' +
             'data-ui-tooltip="Sends to the recipient chosen above; the line below states exactly who sees it.">Send</button>' +
+            '<button type="button" class="action-btn" data-room-send-message-voice hidden ' +
+            'data-ui-tooltip="Full-duplex private voice with the chosen recipient \u2014 no hold-to-talk. Room audio ducks to background.">' +
+            (ui.pairVoice || ui.voiceHelp ? "End private voice" : "Voice") + '</button>' +
+            (ui._privateCatchupOffer ? '<button type="button" class="action-btn" data-room-private-catchup-offer ' +
+            'data-ui-tooltip="The Steward privately tells you what you missed while away; only you see it.">Catch me up \u2014 what did I miss?</button>' : "") +
             (targets.length ? '<button type="button" class="action-btn" data-room-send-message-question hidden ' +
             'data-ui-tooltip="Private question to that person; their reply stays between your two devices.">Ask privately</button>' : "") +
             '</div>' +
@@ -12588,6 +12613,7 @@
         var mixOut = h && h.mixer ? h.mixer.dispatch("leave_private") : null;
         applyPrivateMix({ host: 1, ai: 0 });
         if (mixOut && mixOut.catchup && s) {
+            ui._privateCatchupOffer = true;
             var topicNow = s.focus && s.focus.topicId
                 ? " Current topic: " + s.focus.topicId + "." : "";
             status("Back with the room." + topicNow +
@@ -12727,6 +12753,136 @@
                 "the room cannot hear us.");
         } catch (_) {
             await endPrivateHelp(true);
+            status("Private voice failed to start.", true);
+        }
+    }
+
+    /* Private-word voice (Jason, 2026-12-21): full-duplex
+       two-seat conversation with the chosen recipient — mic
+       simply on, no hold-to-talk. Scope derived server-side
+       from the two seats (pairwise_start); both unveiled,
+       vanilla map, same caps as private AI voice. Room audio
+       ducks latched (0.15) via the private mixer, exactly as
+       Steward private voice. Invite rides the sealed private
+       word; the other seat accepts from the whisper list. */
+    async function ensureVoicePass(s) {
+        var sid = s.voice.sessionId, groupScope = voiceScopeFor(s);
+        for (var attempt = 0; attempt < 3 &&
+                !validVoicePass(s.voiceCapability, sid, groupScope);
+                attempt++) {
+            try {
+                if (s.role === "host") await voiceAfterAdmission(s, s.me);
+                else await postVoice(s, s.hostId,
+                    { action: "request", sessionId: sid, scope: groupScope });
+            } catch (_) { /* bounded retry */ }
+            for (var tick = 0; tick < 20 &&
+                    !validVoicePass(s.voiceCapability, sid, groupScope); tick++)
+                await new Promise(resolve => sxTimers().setTimeout(resolve, 200));
+        }
+        return validVoicePass(s.voiceCapability, sid, groupScope);
+    }
+    async function endPairVoice(notify) {
+        var s = ui.session, h = ui.pairVoice;
+        ui.pairVoice = null;
+        if (h && h.room) { try { h.room.disconnect(); } catch (e) { /* already gone */ } }
+        document.querySelectorAll("[data-room-private-audio]")
+            .forEach(function (el) { el.remove(); });
+        if (h && h.mixer) h.mixer.dispatch("leave_private");
+        applyPrivateMix({ host: 1, ai: 0 });
+        ui._privateCatchupOffer = true;
+        if (h && h.roomMicWasOn && ui.voiceRoom && !ui.voiceRoom.muted) {
+            try { await ui.voiceRoom.room.localParticipant
+                .setMicrophoneEnabled(true); } catch (e) { /* room mic restore best-effort */ }
+        }
+        if (notify) status("Private voice ended. Catch-up is offered in the message form.");
+        if (s) renderLive(true);
+    }
+    async function startPairVoice(targetId, accepting) {
+        var s = ui.session;
+        if (!s || !s.voice || !s.voice.enabled || !s.admitted) return;
+        if (ui.pairVoice) { await endPairVoice(true); return; }
+        if (!voiceConsentVanillaOk(s)) {
+            status("Private voice is not available for this map.", true); return;
+        }
+        if (s.veil || voiceConsentSeatVeiled(s, s.me)) {
+            status("Private voice needs an unveiled seat.", true); return;
+        }
+        if (!targetId) {
+            var g = breakoutActive(s) ? ownBreakoutGroup(s) : null;
+            targetId = g ? g.facilitatorId : s.hostId;
+        }
+        var peer = s.members[targetId];
+        if (!targetId || targetId === s.me || !peer || peer.veil) {
+            status("That person cannot take a private voice call.", true); return;
+        }
+        status("Starting private voice with " + (peer.name || "them") +
+            " \u2014 full duplex, no hold-to-talk; room audio ducks " +
+            "to background. Nothing is recorded.");
+        try {
+            if (!await ensureVoicePass(s)) {
+                status("Private voice could not start. Keep the host online and retry.", true);
+                return;
+            }
+            var seatCap = s.voiceCapability; s.voiceCapability = null;
+            var started = await voicePost(s, { action: "pairwise_start",
+                capability: seatCap.capability, peer_seat: targetId,
+                consent: true });
+            if (started && started.capability_next)
+                s.voiceCapability = Object.assign({}, seatCap,
+                    { capability: String(started.capability_next) });
+            if (!started || !started.ok || !started.pairwise_capability ||
+                    !/^pair-[a-f0-9]{32}$/.test(started.scope || "")) {
+                status((started && started.error) || "Private voice refused.", true);
+                return;
+            }
+            var res = await voicePost(s, { action: "join_token",
+                capability: started.pairwise_capability });
+            if (!res.ok || res.scope !== started.scope ||
+                    res.voice_room !== voiceRoomName(s.code, started.scope)) {
+                status(res.error || "Private voice refused.", true); return;
+            }
+            var LK = await loadLivekitClient();
+            var room = new LK.Room({ adaptiveStream: true, dynacast: true });
+            if (LK.RoomEvent && LK.RoomEvent.TrackSubscribed) {
+                room.on(LK.RoomEvent.TrackSubscribed, function (track) {
+                    if (track && track.kind === "audio" && track.attach) {
+                        var el = track.attach();
+                        el.setAttribute("data-room-private-audio", "");
+                        el.autoplay = true; el.playsInline = true;
+                        document.body.appendChild(el);
+                        if (el.play) el.play().catch(function () { /* mixer surfaces it */ });
+                        if (ui.pairVoice && ui.pairVoice.mixer)
+                            applyPrivateMix(ui.pairVoice.mixer.gains());
+                    }
+                });
+                room.on(LK.RoomEvent.TrackUnsubscribed, function (track) {
+                    if (track && track.detach)
+                        track.detach().forEach(function (el) { el.remove(); });
+                });
+            }
+            await room.connect(res.livekit_url, res.token);
+            var roomMicWasOn = !!(ui.voiceRoom && !ui.voiceRoom.muted);
+            if (roomMicWasOn) {
+                try { await ui.voiceRoom.room.localParticipant
+                    .setMicrophoneEnabled(false); } catch (e) { /* room mic mute best-effort */ }
+            }
+            ui.pairVoice = { room: room, scope: started.scope, peerId: targetId,
+                roomMicWasOn: roomMicWasOn,
+                mixer: createPrivateMixer(privateMixMode()) };
+            var g2 = ui.pairVoice.mixer.dispatch("enter_private");
+            applyPrivateMix(g2);
+            await room.localParticipant.setMicrophoneEnabled(true);
+            if (!accepting) {
+                await sendWhisper(targetId,
+                    "\uD83C\uDF99 Private voice invite \u2014 full duplex, " +
+                    "just us. Tap Accept private voice to join.",
+                    false, null, true);
+            }
+            renderLive(true);
+            status(accepting ? "Private voice on \u2014 just the two of you."
+                : "Private voice on \u2014 invite sent; waiting for them to accept.");
+        } catch (_) {
+            await endPairVoice(false);
             status("Private voice failed to start.", true);
         }
     }
@@ -13706,7 +13862,7 @@
         }
         return [];
     }
-    function sendWhisper(targetId, text, question, reply) {
+    function sendWhisper(targetId, text, question, reply, voiceInvite) {
         var s = ui.session;
         text = String(text || "").trim().slice(0, 1000);
         if (!s || !text) { status("Write the private word first.", true); return Promise.resolve({ ok: false }); }
@@ -13738,7 +13894,7 @@
         var pub;
         try { pub = directPeer(s,targetId); } catch (_) { pub = null; }
         if (!pub) { status("That phone has no pairwise key yet; nothing was sent.", true); return Promise.resolve({ ok: false }); }
-        var msg = { question: !!question, replyTo: reply ? reply.clientId : null, clientId: randId("whisper"), text: text, at: new Date().toISOString() };
+        var msg = { question: !!question, voiceInvite: !!voiceInvite, replyTo: reply ? reply.clientId : null, clientId: randId("whisper"), text: text, at: new Date().toISOString() };
         return pairwiseKey(s.pair.privateKey, pub).then(function (k) {
             return s.post("whisper", msg, targetId, k);
         }).then(function () {
@@ -13775,6 +13931,8 @@
                 });
                 return "<li>" + (w.mine ? "You → <strong>" + esc(w.name) + "</strong>"
                     : "<strong>" + esc(w.name) + "</strong> → you") + (w.question ? " · Private question" : "") +
+                    (w.voiceInvite && !w.mine ? ' <button type="button" class="action-btn" data-room-voice-accept="' +
+                        esc(w.from) + '">Accept private voice</button>' : "") +
                     (original ? " · Re “"+esc(original.text.slice(0,60))+"”" : "") + ": " + esc(w.text) + response + "</li>";
               }).join("") + "</ul>" : "";
         return list ? '<div data-room-whisper-panel>' + list + "</div>" : "";

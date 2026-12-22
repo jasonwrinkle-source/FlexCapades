@@ -453,6 +453,10 @@ if ($action === 'issue') {
     if (!is_array($tenant)) vfail(503, 'Host voice account gone.', ['code' => 'voice_not_configured']);
     $scope = $input['scope'] ?? '';
     if (!validVoiceScope($scope)) vfail(400, 'Invalid voice scope');
+    if (isPairScope($scope)) {
+        vfail(403, 'Pairwise voice is started by its two seats only.',
+            ['code' => 'pair_scope_seat_only']);
+    }
     $seats = $input['seats'] ?? [];
     if (isPrivateScope($scope)
         && (count((array)$seats) !== 1
@@ -529,7 +533,8 @@ if ($action === 'join_token') {
     if (!$row) vfail(403, 'Voice capability not recognized or expired.', ['code' => 'bad_capability']);
     $tenant = $tenants[$row['tenant']] ?? null;
     if (!tenantConfigReady($tenant, $dataDir)) vfail(503, 'Host voice account gone or incomplete.', ['code' => 'voice_not_configured']);
-    if ($row['kind'] === 'person' && isPrivateScope((string)$row['scope'])) {
+    if ($row['kind'] === 'person' && (isPrivateScope((string)$row['scope'])
+            || isPairScope((string)$row['scope']))) {
         // Re-derive at join: a Veil/adult transition after
         // private_start must not leave a joinable private room.
         privateGateSkinOrFail($db, $row['session_id'], $row['seat'],
@@ -563,7 +568,8 @@ if ($action === 'join_token') {
     $identity = $row['kind'] === 'agent'
         ? 'agent-' . $row['scope'] : 'seat-' . $row['seat'];
     $ttl = max(300, min(6 * 3600, intval($tenant['token_ttl_seconds'] ?? 3600)));
-    $maxP = isPrivateScope((string)$row['scope']) ? 2
+    $maxP = (isPrivateScope((string)$row['scope'])
+            || isPairScope((string)$row['scope'])) ? 2
         : max(2, min(200, intval($tenant['max_participants'] ?? 12)));
     echo json_encode(['ok' => true,
         'livekit_url' => (string)$tenant['livekit_url'],
@@ -612,10 +618,15 @@ function cleanSeatConsent($seats) {
 function validVoiceScope($scope) {
     return $scope === 'whole'
         || preg_match('/^group-[A-Za-z0-9_.:-]{1,40}$/', (string)$scope)
-        || preg_match('/^private-[A-Za-z0-9_.:-]{1,64}$/', (string)$scope);
+        || preg_match('/^private-[A-Za-z0-9_.:-]{1,64}$/', (string)$scope)
+        || preg_match('/^pair-[a-f0-9]{32}$/', (string)$scope);
 }
 function isPrivateScope($scope) {
     return is_string($scope) && str_starts_with($scope, 'private-');
+}
+function isPairScope($scope) {
+    return is_string($scope)
+        && preg_match('/^pair-[a-f0-9]{32}$/', $scope) === 1;
 }
 function isVanillaSkin($skin) {
     return is_string($skin)
@@ -1170,6 +1181,106 @@ if ($action === 'private_start' || $action === 'private_stop') {
     echo json_encode(['ok' => true, 'scope' => $scope,
         'assignment_id' => $aid, 'status' => 'pending',
         'private_capability' => $privateCap,
+        'capability_next' => $capNext,
+        'expires_at' => $now + $minutes * 60]);
+    exit;
+}
+if ($action === 'pairwise_start' || $action === 'pairwise_stop') {
+    /* Private-word voice (Jason, 2026-12-21): full-duplex
+       two-seat conversation, no hold-to-talk, no AI assignment.
+       Each seat proves itself with its own capability and
+       explicit consent; the scope is derived server-side from
+       the two seat ids, so neither seat (nor the host) can mint
+       a room with anyone else. Both seats must be unveiled on a
+       vanilla map (same gate as private AI voice). Caps reuse
+       the private starts-per-hour limit. */
+    $cap = $input['capability'] ?? '';
+    $peer = $input['peer_seat'] ?? '';
+    if (!is_string($cap) || strlen($cap) < 20 || !vId($peer)) {
+        vfail(400, 'Capability and peer_seat required');
+    }
+    $stmt = $db->prepare('SELECT c.*, s.tenant, s.room,
+        s.skin AS session_skin, s.expires_at AS session_expires
+        FROM voice_capabilities c
+        JOIN voice_sessions s ON s.session_id = c.session_id
+        WHERE c.cap_hash = :hash');
+    $stmt->bindValue(':hash', vHash($cap), SQLITE3_TEXT);
+    $row = $stmt->execute()->fetchArray(SQLITE3_ASSOC);
+    if (!$row || $row['kind'] !== 'person' || $peer === $row['seat']) {
+        vfail(403, 'Voice capability not recognized or expired.',
+            ['code' => 'bad_capability']);
+    }
+    $tenant = $tenants[$row['tenant']] ?? null;
+    if (!tenantConfigReady($tenant, $dataDir)) {
+        vfail(503, 'Host voice account gone or incomplete.',
+            ['code' => 'voice_not_configured']);
+    }
+    if ($action === 'pairwise_start') {
+        if (($input['consent'] ?? false) !== true) {
+            vfail(403, 'Private voice needs your explicit consent.',
+                ['code' => 'private_consent_required']);
+        }
+        privateGateSkinOrFail($db, $row['session_id'], $row['seat'],
+            $row['session_skin'] ?? '');
+        privateGateSkinOrFail($db, $row['session_id'], $peer,
+            $row['session_skin'] ?? '');
+        $stmt = $db->prepare('SELECT COUNT(*) AS n
+            FROM voice_private_starts WHERE session_id = :sid
+            AND seat = :seat AND created_at > :since');
+        $stmt->bindValue(':sid', $row['session_id'], SQLITE3_TEXT);
+        $stmt->bindValue(':seat', $row['seat'], SQLITE3_TEXT);
+        $stmt->bindValue(':since', $now - 3600, SQLITE3_INTEGER);
+        $starts = $stmt->execute()->fetchArray(SQLITE3_ASSOC);
+        if (intval($starts['n'] ?? 0) >= 6) {
+            vfail(429, 'Private voice is at its limit for now.',
+                ['code' => 'private_start_rate_cap']);
+        }
+    }
+    $stmt = $db->prepare('UPDATE voice_capabilities SET used_at = :now
+        WHERE cap_hash = :hash AND used_at IS NULL');
+    $stmt->bindValue(':now', $now, SQLITE3_INTEGER);
+    $stmt->bindValue(':hash', vHash($cap), SQLITE3_TEXT);
+    $stmt->execute();
+    if ($db->changes() !== 1) {
+        vfail(403, 'Voice capability already used.',
+            ['code' => 'capability_spent']);
+    }
+    $pair = [$row['seat'], $peer]; sort($pair, SORT_STRING);
+    $scope = 'pair-' . substr(hash('sha256',
+        $row['session_id'] . '|' . implode('|', $pair)), 0, 32);
+    $capTtl = max(120, min(3600,
+        intval($tenant['capability_ttl_seconds'] ?? 900)));
+    $mintCap = function ($capScope) use ($db, $row, $now, $capTtl) {
+        $c = vB64u(random_bytes(32));
+        $stmt = $db->prepare('INSERT INTO voice_capabilities
+            (cap_hash, session_id, seat, scope, kind, display_name,
+             consent, expires_at)
+            VALUES (:hash, :sid, :seat, :scope, :kind, :name, 1, :exp)');
+        $stmt->bindValue(':hash', vHash($c), SQLITE3_TEXT);
+        $stmt->bindValue(':sid', $row['session_id'], SQLITE3_TEXT);
+        $stmt->bindValue(':seat', $row['seat'], SQLITE3_TEXT);
+        $stmt->bindValue(':scope', $capScope, SQLITE3_TEXT);
+        $stmt->bindValue(':kind', 'person', SQLITE3_TEXT);
+        $stmt->bindValue(':name', $row['display_name'], SQLITE3_TEXT);
+        $stmt->bindValue(':exp', $now + $capTtl, SQLITE3_INTEGER);
+        $stmt->execute();
+        return $c;
+    };
+    $capNext = $mintCap($row['scope']);
+    if ($action === 'pairwise_stop') {
+        echo json_encode(['ok' => true, 'scope' => $scope,
+            'stopped' => true, 'capability_next' => $capNext]);
+        exit;
+    }
+    $stmt = $db->prepare('INSERT INTO voice_private_starts
+        (session_id, seat, created_at) VALUES (:sid, :seat, :now)');
+    $stmt->bindValue(':sid', $row['session_id'], SQLITE3_TEXT);
+    $stmt->bindValue(':seat', $row['seat'], SQLITE3_TEXT);
+    $stmt->bindValue(':now', $now, SQLITE3_INTEGER);
+    $stmt->execute();
+    $minutes = max(2, min(30, intval($tenant['private_minutes'] ?? 10)));
+    echo json_encode(['ok' => true, 'scope' => $scope,
+        'pairwise_capability' => $mintCap($scope),
         'capability_next' => $capNext,
         'expires_at' => $now + $minutes * 60]);
     exit;

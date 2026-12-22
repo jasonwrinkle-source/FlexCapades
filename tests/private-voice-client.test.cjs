@@ -73,4 +73,13 @@ assert(client.includes("sxTimers().setTimeout(resolve, 200)"),
   "private start poll via sxTimers");
 assert(/bindAgendaToRoom[\s\S]{0,3000}relayVoiceConsent\(s\);/.test(client),
   "agenda skin change relays voice gate state");
+// Private-word voice: full duplex pair scope, seat-derived server-side.
+assert(php.includes("pairwise_start") && php.includes("isPairScope"));
+assert(php.includes("Pairwise voice is started by its two seats only"));
+assert(client.includes("startPairVoice") && client.includes("data-room-send-message-voice"));
+assert(client.includes("data-room-voice-accept"), "invite accept in whisper list");
+assert(client.includes("full duplex, no hold-to-talk"));
+assert(client.includes("data-room-private-catchup-offer"), "catch-up offered at private voice end");
+assert(client.includes('vto === "__steward__") togglePrivateHelp()'),
+  "Steward voice uses duck-latched private mixer");
 console.log("private-voice-client PASS");
