@@ -445,8 +445,22 @@ body.sx-room-guest-focus #sxSentinelRoom{grid-column:1/-1}
 #sxSentinelRoom [data-room-controls-drawer][open]>summary,
 #sxSentinelRoom [data-room-controls-drawer][open]>[data-room-pending-focus],
 #sxSentinelRoom [data-room-controls-drawer][open]>[data-room-pending-config]{grid-column:1/-1}
+/* Voice setup full width (Jason, 2026-12-22): LiveKit
+   connection, Steward brain and setup fields need the whole
+   drawer width, not one grid column. */
+#sxSentinelRoom [data-room-controls-drawer][open]>[data-room-voice-controls-block]{grid-column:1/-1;width:100%;box-sizing:border-box}
+#sxSentinelRoom [data-room-voice-setup]{display:block;width:100%;box-sizing:border-box}
 #sxSentinelRoom [data-room-controls-drawer] [data-room-link]{overflow-wrap:anywhere}
 #sxSentinelRoom [data-room-controls-drawer] .safety-row{gap:4px}
+/* Audience room controls: one row, no disclosure (Jason,
+   2026-12-22). Nested row/block wrappers dissolve so every
+   control is a direct flex item on the single row; wraps
+   only when the screen is too narrow to hold them. */
+#sxSentinelRoom [data-room-audience-row]{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;margin:4px 0}
+#sxSentinelRoom [data-room-audience-row]>div{display:contents}
+#sxSentinelRoom [data-room-audience-row] .safety-hint{margin:0}
+#sxSentinelRoom [data-room-audience-row] .safety-field{flex:0 1 auto;min-width:0}
+#sxSentinelRoom [data-room-audience-row] .action-btn{padding:6px 8px;font-size:13px;min-height:36px}
 #sxSentinelRoom [data-room-controls-drawer] .safety-hint{line-height:1.3}
 #sxSentinelRoom [data-room-controls-drawer] .action-btn{padding:6px 8px;font-size:13px;min-height:36px;white-space:normal}
 #sxSentinelRoom [data-room-controls-drawer] .safety-field{min-width:0;flex:1 1 100%}

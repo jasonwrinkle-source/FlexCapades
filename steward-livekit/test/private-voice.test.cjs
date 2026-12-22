@@ -28,17 +28,36 @@ test("private scope: own LiveKit room, owner seat only", async () => {
   await assert.rejects(
     () => s.turn("hi", owner(s, { id: "seat-other" })),
     /private_scope_wrong_seat/);
+  const voices = [];
+  s.tts = async (text, opts) => {
+    voices.push(opts.voice); return Buffer.from("wav"); };
   const out = await s.turn("hi", owner(s));
   assert.match(out.speechText, /Tap a pole/);
+  assert.ok(voices.length && voices.every((v) => v === "steward"),
+    "private Steward voice stays Ashley, distinct from room");
 });
 
-test("private: announce and prompt state privacy plainly", () => {
+test("private: short voice intro, full disclaimer in text", async () => {
   const s = priv();
-  assert.match(s.announce(), /private voice conversation/);
-  assert.match(s.announce(), /group cannot hear/);
-  assert.match(s.announce(), /nothing is recorded or kept/);
+  assert.match(s.announce(), /Private Steward voice/);
+  assert.match(s.announce(), /Full privacy note is in text above/);
+  assert.ok(s.announce().length < 110, "voice intro stays very short");
+  assert.doesNotMatch(s.announce(), /ten minutes|opt out/);
   assert.match(s.systemPrompt(), /group cannot/);
   assert.doesNotMatch(s.systemPrompt(), /Room tools/);
+  /* Once per room+seat: a reconnected session for the same
+     private scope does not repeat the intro. */
+  let spoken = 0;
+  const first = priv({ room: "ONCE1",
+    speak: async () => { spoken++; } });
+  await first.announceSpoken();
+  const afterFirst = spoken;
+  assert.ok(afterFirst > 0);
+  const again = priv({ room: "ONCE1",
+    speak: async () => { spoken++; } });
+  const a = await again.announceSpoken();
+  assert.strictEqual(a.deduped, true);
+  assert.strictEqual(spoken, afterFirst);
 });
 
 test("private: no record_note, no room tools, no escalate, no steering",

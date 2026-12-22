@@ -289,7 +289,8 @@ window.SX.sxAiByokCore = (function() {
     return d;
   }
 
-  async function sxBrokerStatus() {
+  async function sxBrokerStatus(force) {
+    if (force) __sxBrokerStatus = null;
     if (__sxBrokerStatus) return __sxBrokerStatus;
     // A failed probe must not latch for the whole page session: after
     // a short cooldown, probe again (on a fresh cache-busted frame).
@@ -376,6 +377,13 @@ window.SX.sxAiByokCore = (function() {
   async function sxBrokerGenerate(opts) {
     var status = await sxBrokerStatus();
     if (opts.signal && opts.signal.aborted) throw new DOMException("Aborted", "AbortError");
+    if (!status || !status.hasKey || !status.hasKey[opts.provider]) {
+      // Stale-cache guard (Jason 2026-12-22, Steward BYOK Gemini):
+      // status is cached for the page session, so a key saved in
+      // Manage AI key / another tab after the first probe read as
+      // "no key" forever. Re-probe once before giving up.
+      status = await sxBrokerStatus(true);
+    }
     if (!status || !status.hasKey || !status.hasKey[opts.provider]) return null;
     var model = opts.model;
     if (opts.provider === "gemini" && (!model || model === "gemini-2.0-flash" || model === "gemini-flash-latest")) {

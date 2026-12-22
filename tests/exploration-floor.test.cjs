@@ -20,6 +20,14 @@ const SCRIBE = read("app/js/modules/05b-scribe.js");
 const PROMPTS = read("app/js/modules/05b2-scribe-prompts.js");
 const SETTER = read("app/js/modules/05d-scene-setter.js");
 const ROOM = read("app/js/modules/10h-sentinel-room.js") +
+  read("app/js/modules/10h52-sentinel-floor-actions.js") +
+  read("app/js/modules/10h45-sentinel-voice-nudge-counters.js") +
+  read("app/js/modules/10h35-sentinel-prompt-text.js") +
+  read("app/js/modules/10h38-sentinel-session.js") +
+  read("app/js/modules/10h39-sentinel-collect-agenda.js") +
+  read("app/js/modules/10h41-sentinel-wire.js") +
+  read("app/js/modules/10h43-sentinel-mcp-binding.js") +
+  read("app/js/modules/10h22-sentinel-floor-render.js") +
   read("app/js/modules/10h2-sentinel-agenda.js"); // seam 3: agenda/focus moved out
 const RELAY = read("site-tree/public_html/hosted/api/relay.php");
 /* Phase 2 slice D: lib.php seams (oauth/rooms/ratings) read as one. */
@@ -122,11 +130,12 @@ test("room agenda carries mode; archetypes are material, not cast", () => {
 
 // Floor arbitration is pure: extract and run it.
 function loadFloor() {
-    const start = ROOM.indexOf("var FLOOR_IDLE_MS");
-    const end = ROOM.indexOf("function floorPersonFor");
+    const FLOOR_SRC = read("app/js/modules/10h52-sentinel-floor-actions.js");
+    const start = FLOOR_SRC.indexOf("var FLOOR_IDLE_MS");
+    const end = FLOOR_SRC.indexOf("function floorPersonFor");
     assert.ok(start >= 0 && end > start);
     const ctx = vm.createContext({ console });
-    vm.runInContext(ROOM.slice(start, end) +
+    vm.runInContext(FLOOR_SRC.slice(start, end) +
         "\nthis.__floor = { applyFloorAction, normalizeFloorState, FLOOR_IDLE_MS };", ctx);
     return ctx.__floor;
 }

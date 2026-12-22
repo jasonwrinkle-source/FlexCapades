@@ -4,7 +4,12 @@ const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const room = require("../app/js/modules/10h-sentinel-room.js");
 const src = fs.readFileSync(
-  "app/js/modules/10h-sentinel-room.js", "utf8");
+  "app/js/modules/10h-sentinel-room.js", "utf8") +
+  fs.readFileSync(
+    "app/js/modules/10h24-sentinel-group-overlay-render.js",
+    "utf8") +
+  fs.readFileSync(
+    "app/js/modules/10h25-sentinel-pulse-render.js", "utf8");
 const voicePhp = fs.readFileSync(
   "site-tree/public_html/hosted/api/voice-token.php", "utf8");
 const flowPhp = fs.readFileSync(
@@ -114,8 +119,7 @@ test("transcript feed intersperses, labels, own steward-alone only", () => {
   assert.match(entries[1].detail, /Veiled\/anonymous/);
   const html = room.transcriptFeedHtml(s);
   assert.match(html, /data-room-transcript-feed/);
-  assert.match(html, /Worker STT frames\/peak\/chunk/);
-  assert.match(html, /Other people.s Steward-alone words never/);
+  assert.doesNotMatch(html, /Worker STT frames/);
   assert.ok(!html.includes("secret"),
     "no steward-alone words on a device that did not ask");
   // Asker's own device: own exchange visible, labelled.

@@ -110,6 +110,21 @@ const untimedWeighted = api.agendaTimingPlan(untimed, {
 assert.strictEqual(untimedWeighted.phases[0].estimateSec, 1800,
   "untimed phases split by summed topic complexity");
 assert.strictEqual(untimedWeighted.phases[1].estimateSec, 1800);
+/* Bookends scale down (Jason 2026-12-22): 5-min Opening/
+   Synthesis in a 30-min session cap at 2 min, excess to topics. */
+const bookend = api.agendaTimingPlan({ steps: [
+  { start: 0, end: 300, activity: "Opening", topicIds: [] },
+  { start: 300, end: 1500, activity: "Exploring the map",
+    topicIds: ["a1"] },
+  { start: 1500, end: 1800, activity: "Synthesis", topicIds: [] }],
+  topicIds: ["a1"], topics: [{ id: "a1", label: "A1" }] }, {});
+assert.ok(bookend.phases[0].estimateSec <= 120,
+  "opening capped, not 5 min");
+assert.ok(bookend.phases[2].estimateSec <= 120,
+  "synthesis capped, not 5 min");
+assert.ok(Math.abs(bookend.phases.reduce(
+  (a, ph) => a + ph.estimateSec, 0) - 1800) < 1,
+  "bookend excess lands in exploring, total preserved");
 console.log("agenda timing plan ok");
 
 // --- Clock: start/resume/pause/reset, voice coupling, guards ---

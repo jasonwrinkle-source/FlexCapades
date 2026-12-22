@@ -64,10 +64,10 @@ test("inference TTS: two voices, wav out", async () => {
     localTts: async () => Buffer.from("robot"),
   });
   assert.equal(ttsConfig({}).voices.facilitator, "Selene");
-  assert.equal(ttsConfig({}).voices.steward, "Victoria");
+  assert.equal(ttsConfig({}).voices.steward, "Ashley");
   const a = await tts("reply", { voice: "facilitator" });
   const b = await tts("announce", { voice: "steward" });
-  assert.deepEqual(seen, ["Selene:reply", "Victoria:announce"]);
+  assert.deepEqual(seen, ["Selene:reply", "Ashley:announce"]);
   assert.equal(a.toString("ascii", 0, 4), "RIFF");
   assert.equal(b.toString("ascii", 0, 4), "RIFF");
   assert.equal(tts.stats.inference, 2);
@@ -105,7 +105,7 @@ function session(llm, caps = {}) {
 }
 const seat = { id: "seat-1", voiceRoom: "capades-r1-whole",
   consentGranted: true };
-test("autonomous reply: transcribed turn answered, facilitator voice",
+test("autonomous room reply: facilitator voice, distinct from steward",
   async () => {
     const { s, spoken } = session(async () => "I think we explore it.");
     const r = await s.turn(Buffer.from("x"), seat);
@@ -144,3 +144,36 @@ test("housekeeping announce uses steward voice", async () => {
   await s.announceSpoken();
   assert.match(spoken[0], /^steward:/);
 });
+
+test("room prompt: discuss topic, not moderation only", () => {
+  const { s } = session(async () => "x");
+  const prompt = s.systemPrompt();
+  assert.match(prompt, /Discuss the topic itself, substantively/);
+  assert.match(prompt, /not a moderation-only announcer/);
+  assert.match(prompt, /Never substitute generic moderation/);
+  assert.doesNotMatch(prompt, /conductor, not conversationalist/);
+  s.topicContext = "Current topic: Lifepath";
+  assert.match(s.systemPrompt(), /Lifepath/);
+});
+
+test("stale British steward env migrates to warm Ashley", () => {
+  assert.equal(ttsConfig({
+    CAPADES_TTS_VOICE_STEWARD: "Victoria" }).voices.steward,
+    "Ashley");
+});
+test("first sentence streams to TTS before LLM finishes",
+  async () => {
+    const { s, spoken } = session(async (args) => {
+      args.onDelta("First sentence here, spoken early. ");
+      assert.deepEqual(spoken,
+        ["facilitator:First sentence here, spoken early."]);
+      args.onDelta("Second sentence follows after.");
+      return "First sentence here, spoken early. " +
+        "Second sentence follows after.";
+    });
+    const r = await s.turn(Buffer.from("x"), seat);
+    assert.match(r.speechText, /Second sentence/);
+    assert.deepEqual(spoken, [
+      "facilitator:First sentence here, spoken early.",
+      "facilitator:Second sentence follows after."]);
+  });

@@ -85,7 +85,10 @@
                 return normalizeShareConsent({ audience: "private",
                     scope: "agenda", veiled: !!opts.veiled, seq: 1 }, info);
             }
-            var consent = normalizeShareConsent({ audience: "host",
+            /* Whole-group sharing default on (Jason, 2026-12-22):
+               joining shares with the whole group, agenda scope;
+               Private/Veil choices above still withhold. */
+            var consent = normalizeShareConsent({ audience: "group",
                 scope: "agenda", veiled: false, seq: 1, detailFields: [] }, info);
             if (hostId) consent.hostId = hostId;
             return consent;
@@ -99,7 +102,7 @@
             raw = raw && typeof raw === "object" ? raw : {};
             var audience = ["private", "host", "group"].indexOf(raw.audience) >= 0
                 ? raw.audience : "private";
-            if (audience === "group" && roomShareCeiling(info) !== "group") audience = "private";
+            if (audience === "group" && roomShareCeiling(info) !== "group") audience = "host";
             var veiled = !!raw.veiled;
             if (veiled) audience = "private";
             var seq = Number(raw.seq);

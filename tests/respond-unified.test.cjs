@@ -5,8 +5,19 @@ const test = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const vm = require("node:vm");
+/* Phase 3 Respond/Transcript seams (2026-12-22): panel
+   rendering lives in 10h17/10h18; read room + seams as one
+   source so these pins follow the bodies. */
 const room = fs.readFileSync(
-  "app/js/modules/10h-sentinel-room.js", "utf8");
+  "app/js/modules/10h-sentinel-room.js", "utf8") +
+  fs.readFileSync(
+    "app/js/modules/10h17-sentinel-transcript-render.js", "utf8") +
+  fs.readFileSync(
+    "app/js/modules/10h18-sentinel-respond-render.js", "utf8") +
+  fs.readFileSync(
+    "app/js/modules/10h20-sentinel-members-render.js", "utf8") +
+  fs.readFileSync(
+    "app/js/modules/10h21-sentinel-sharing-render.js", "utf8");
 const avatar = fs.readFileSync(
   "app/js/modules/10l-avatar-stage.js", "utf8");
 const views = fs.readFileSync("app/html/03-views.html", "utf8");
@@ -54,7 +65,7 @@ test("avatar stage: no follow-up disclosure or comment paths", () => {
 
 test("whisperTargets: audience, admitted non-Veiled, ordered", () => {
   const whisperTargets = extract(
-    "whisperTargets", "sendWhisper", {});
+    "whisperTargets", "whisperListHtml", {});
   const s = { role: "audience", admitted: true, me: "me",
     floor: { holder: { id: "zoe" } },
     _lastSpoken: { bob: 200, amy: 100 },
@@ -101,9 +112,17 @@ test("Steward-alone privacy preserved in copy and routing", () => {
   const privacy = extract(
     "respondPrivacyText", "messageHtml", {});
   assert.match(privacy("__steward__", {}),
-    /never relayed to host or facilitator AI/);
+    /never relayed to them/);
   assert.match(privacy("__steward__", {}),
     /anonymized aggregate signal/);
+  assert.match(privacy("__steward__", {}),
+    /full privacy note/);
+  assert.match(privacy("__steward__", {}),
+    /Nothing is recorded or kept/);
+  assert.match(privacy("__steward__", {}),
+    /ends in ten minutes/);
+  assert.ok(room.includes("data-room-steward-disclaimer"),
+    "full disclaimer written above Steward thread");
   assert.ok(room.includes('mto === "__steward__"'));
   assert.ok(room.includes("sendPrivateAsk(mtext)"));
 });

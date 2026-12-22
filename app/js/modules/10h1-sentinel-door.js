@@ -178,6 +178,16 @@
             if (k && !keys[k]) { keys[k] = true; admittedKeys.push(k); }
             else if (k && admittedKeys.indexOf(k) < 0) admittedKeys.push(k);
         });
+        /* Host counts toward the cap (Jason, 2026-12-22): the
+           console-only host seat is still one distinct person.
+           Deduped if the host also holds an admitted seat. */
+        var hostMember = s.hostId && s.members ? s.members[s.hostId] : null;
+        if (hostMember) {
+            var hostKey = hostMember.profileUuid
+                ? "uuid:" + String(hostMember.profileUuid).toLowerCase()
+                : "seat:" + String(s.hostId);
+            if (!keys[hostKey]) { keys[hostKey] = true; admittedKeys.push(hostKey); }
+        }
         var waiting = Object.keys(s.members || {}).filter(function (id) {
             var m = s.members[id];
             return m && !m.admitted && id !== s.me;

@@ -295,6 +295,34 @@
             if (timed && sessionLength == null && !ph.loose) return ph.end - ph.start;
             return totalSec * weights[i] / weightSum;
         });
+        /* Opening/Closing/Synthesis scale (Jason, 2026-12-22:
+           5 min bookends excessive): cap topicless bookend
+           phases at ~8% of the session, max 2 min, and give
+           the excess to phases that carry topics. */
+        if (totalSec != null && base.every(function (b) { return b != null; })) {
+            var cap = Math.min(120, Math.max(60, totalSec * 0.08));
+            var excess = 0;
+            rawPhases.forEach(function (ph, i) {
+                if (!ph.topicIds.length &&
+                        /^(opening|closing|synthesis)\b/i.test(ph.activity || "") &&
+                        base[i] > cap) {
+                    excess += base[i] - cap; base[i] = cap;
+                }
+            });
+            var topicIdx = rawPhases.map(function (ph, i) { return i; })
+                .filter(function (i) { return rawPhases[i].topicIds.length; });
+            var topicBase = topicIdx.reduce(function (a, i) {
+                return a + base[i]; }, 0);
+            if (excess > 0 && topicIdx.length && topicBase > 0) {
+                topicIdx.forEach(function (i) {
+                    base[i] += excess * base[i] / topicBase;
+                });
+            } else if (excess > 0 && topicIdx.length) {
+                topicIdx.forEach(function (i) {
+                    base[i] += excess / topicIdx.length;
+                });
+            }
+        }
         var currentStep = Number.isInteger(opts.currentStepIndex)
             ? opts.currentStepIndex
             : agendaStepForTopic(agenda, opts.currentTopicId);

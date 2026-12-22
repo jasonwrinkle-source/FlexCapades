@@ -102,33 +102,65 @@ function makeInferenceStt(env = process.env, deps = {}) {
       const { AudioFrame } = require("@livekit/rtc-node");
       return new AudioFrame(slice, sampleRate, 1, slice.length); });
     const finals = []; let interim = "";
+    /* Early exit: final transcript arrives long before the
+       inference stream closes (live 2026-12-22 turn_timing
+       stt_ms 4400-8000 for <2s audio — collect-until-close
+       was most of the 20s lag). Resolve 250ms after the
+       last final (grace for a trailing segment), or when
+       the stream ends, whichever first. */
+    let graceTimer = null, settle, collectError = null;
+    const done = new Promise((r) => { settle = r; });
+    const armGrace = () => { clearTimeout(graceTimer);
+      graceTimer = setTimeout(settle, deps.finalGraceMs ?? 100); };
     const collect = (async () => {
-      for await (const ev of stream) {
-        const text = ev && ev.alternatives && ev.alternatives[0] &&
-          ev.alternatives[0].text;
-        if (typeof text !== "string" || !text) continue;
-        if (ev.type === 2) finals.push(text.trim());
-        else if (ev.type === 1) interim = text.trim();
-      }
+      try {
+        for await (const ev of stream) {
+          const text = ev && ev.alternatives && ev.alternatives[0] &&
+            ev.alternatives[0].text;
+          if (typeof text !== "string" || !text) continue;
+          if (ev.type === 2) { finals.push(text.trim()); armGrace(); }
+          else if (ev.type === 1) interim = text.trim();
+        }
+      } catch (e) { collectError = e; }
+      finally { settle(); }
     })();
+    collect.catch(() => {});
     const frameSize = Math.floor(sampleRate / 50); /* 20ms */
     for (let i = 0; i < pcm.length; i += frameSize)
-      stream.pushFrame(frameOf(pcm.subarray(i, i + frameSize)));
+      /* Copy: rtc-node AudioFrame.protoInfo() points native
+         code at data.buffer ignoring byteOffset, so subarray
+         views all read from the utterance start — STT heard
+         the first 20ms looped (stt_bad_response snags) and
+         TTS published the same buzz. Fresh buffer per frame. */
+      stream.pushFrame(frameOf(Int16Array.from(
+        pcm.subarray(i, i + frameSize))));
+    /* Trailing silence so endpointing emits a final for short
+       utterances instead of nothing (live stt_bad_response
+       snags on ~1s turns, 2026-12-22). */
+    const silence = new Int16Array(frameSize);
+    for (let i = 0; i < 5; i++) stream.pushFrame(frameOf(silence)); /* 100ms */
     if (stream.flush) stream.flush();
     stream.endInput();
     let timer;
     try {
-      await Promise.race([collect, new Promise((_, reject) => {
+      await Promise.race([done, new Promise((_, reject) => {
         timer = setTimeout(() => reject(new Error("stt_timeout")),
-          deps.timeoutMs || 20000); })]);
+          deps.timeoutMs || 8000); })]);
     } catch (e) {
       const msg = String(e && e.message || e);
       if (/429|quota|credit|insufficient|rate.?limit/i.test(msg))
         throw new Error("stt_credits_exhausted");
       throw e;
-    } finally { clearTimeout(timer); }
+    } finally { clearTimeout(timer); clearTimeout(graceTimer); }
+    if (collectError && !finals.length && !interim) {
+      const msg = String(collectError.message || collectError);
+      if (/429|quota|credit|insufficient|rate.?limit/i.test(msg))
+        throw new Error("stt_credits_exhausted");
+      throw collectError; }
     const text = finals.filter(Boolean).join(" ") || interim;
-    if (!text) throw new Error("stt_bad_response");
+    /* No transcript = no speech heard, not a provider snag:
+       return empty and the session drops it silently instead
+       of announcing "hit a snag (stt: stt_bad_response)". */
     return text;
   };
 }
@@ -164,6 +196,18 @@ function makeStt(env = process.env, deps = {}) {
    Free credits hard-cap, never bill; exhausted credits degrade
    to nonvoice plainly. Default remains BYOK. */
 const INFERENCE_LLM_DEFAULT_MODEL = "openai/gpt-4.1-mini";
+/* Host-chosen Steward brain (Jason 2026-12-22: mini is
+   "pretty stupid"; selector in room setup). Inference ids
+   verified in LiveKit catalog 2026-12-22; BYOK custom ids
+   pass through for the worker-env endpoint/key — browser
+   broker keys never travel to the worker. */
+const STEWARD_INFERENCE_MODELS = [
+  "openai/gpt-4.1-mini", "openai/gpt-5-mini",
+  "openai/gpt-4.1", "openai/gpt-5"];
+function cleanStewardModel(m) {
+  const s = String(m || "").trim().slice(0, 120);
+  return /^[A-Za-z0-9][A-Za-z0-9._:\/-]*$/.test(s) ? s : "";
+}
 function llmConfig(env = process.env) {
   if (env.CAPADES_LLM_PROVIDER === "livekit-inference") {
     const model = env.CAPADES_LLM_MODEL;
@@ -192,10 +236,12 @@ function llmMessages({ system, speaker, text, transcript }) {
       content: t.who + ": " + t.text })),
     { role: "user", content: speaker + ": " + text }];
 }
-let inferenceLlmClient = null;
-function loadInferenceLlm(env, deps = {}) {
-  if (deps.createLlm) return deps.createLlm(env);
-  if (inferenceLlmClient) return inferenceLlmClient;
+let inferenceLlmClients = {};
+function loadInferenceLlm(env, deps = {}, modelOverride) {
+  if (deps.createLlm) return deps.createLlm(env, modelOverride);
+  const wantModel = modelOverride || llmConfig(env).model;
+  if (inferenceLlmClients[wantModel])
+    return inferenceLlmClients[wantModel];
   let agents;
   try { agents = require("@livekit/agents"); }
   catch { throw new Error("llm_sdk_not_installed"); }
@@ -203,8 +249,8 @@ function loadInferenceLlm(env, deps = {}) {
   catch { /* already initialized */ }
   const cfg = llmConfig(env);
   try {
-    inferenceLlmClient = new agents.inference.LLM({
-      model: cfg.model,
+    inferenceLlmClients[wantModel] = new agents.inference.LLM({
+      model: wantModel,
       modelOptions: { temperature: 0.4 },
       ...(cfg.key && cfg.secret
         ? { apiKey: cfg.key, apiSecret: cfg.secret } : {}) });
@@ -213,12 +259,14 @@ function loadInferenceLlm(env, deps = {}) {
       throw new Error("llm_not_configured");
     throw e;
   }
-  inferenceLlmClient._capadesAgents = agents;
-  return inferenceLlmClient;
+  inferenceLlmClients[wantModel]._capadesAgents = agents;
+  return inferenceLlmClients[wantModel];
 }
 function makeInferenceLlm(env = process.env, deps = {}) {
-  return async ({ system, speaker, text, transcript, maxTokens }) => {
-    const client = loadInferenceLlm(env, deps);
+  return async ({ system, speaker, text, transcript, maxTokens,
+      onDelta, model }) => {
+    const client = loadInferenceLlm(env, deps,
+      cleanStewardModel(model));
     const agents = deps.agents || client._capadesAgents ||
       require("@livekit/agents");
     const chatCtx = agents.llm.ChatContext.empty();
@@ -227,19 +275,20 @@ function makeInferenceLlm(env = process.env, deps = {}) {
     let out = "";
     try {
       const stream = client.chat({ chatCtx,
-        extraKwargs: { max_tokens: Math.max(1, Math.min(160,
-          maxTokens || 160)) } });
+        extraKwargs: { max_tokens: Math.max(1, Math.min(100,
+          maxTokens || 100)) } });
       let timer;
       const collect = (async () => {
         for await (const chunk of stream) {
           const delta = chunk && chunk.delta && chunk.delta.content;
-          if (typeof delta === "string") out += delta;
+          if (typeof delta === "string") { out += delta;
+            if (onDelta) try { onDelta(delta); } catch {} }
         }
       })();
       try {
         await Promise.race([collect, new Promise((_, reject) => {
           timer = setTimeout(() => reject(new Error("llm_timeout")),
-            deps.timeoutMs || 20000); })]);
+            deps.timeoutMs || 12000); })]);
       } finally { clearTimeout(timer); }
     } catch (e) {
       const msg = String(e && e.message || e);
@@ -254,13 +303,14 @@ function makeInferenceLlm(env = process.env, deps = {}) {
 function makeLlm(env = process.env, deps = {}) {
   if (llmConfig(env).provider === "livekit-inference")
     return makeInferenceLlm(env, deps);
-  return async ({ system, speaker, text, transcript, maxTokens }) => {
+  return async ({ system, speaker, text, transcript, maxTokens,
+      model }) => {
     const cfg = llmConfig(env);
     if (!cfg.url) throw new Error("llm_not_configured");
     const r = await fetchOrThrow(cfg.url, { method: "POST",
       headers: { "content-type": "application/json",
         ...authHeaders(cfg.key) },
-      body: JSON.stringify({ model: cfg.model,
+      body: JSON.stringify({ model: cleanStewardModel(model) || cfg.model,
         messages: llmMessages({ system, speaker, text, transcript }),
         max_tokens: Math.max(1, Math.min(160,
           maxTokens || 160)), temperature: 0.4 }) });
@@ -297,10 +347,16 @@ function localTts(text) {
    the limits, robot fallback). Value default inworld-tts-1.5-mini
    (~$15/1M chars on Build/Ship) to stretch the shared $2.50/mo
    inference credit pool that STT + LLM + TTS all draw from.
+   2026-12-22 live: inworld-tts-1.5-mini is not in the LiveKit
+   Inference catalog (retired) — every synthesis errored on the
+   websocket, SDK retried ~4x over ~6s, then espeak robot. That
+   was both the horrible voice AND most of the 10-27s lag.
+   Current catalog: inworld-tts-2 / inworld-tts-2-flash; flash
+   is the low-latency value pick. Legacy env values migrate.
    Two distinct female voices (Jason 2026-12-21: warm/sultry
    timbre, vanilla-appropriate delivery, content unchanged):
    facilitator Selene, soft/flirtatious (conversation replies,
-   verbatim director lines) vs Steward Victoria, silky British
+   verbatim director lines) vs Steward Ashley, warm natural American female (Jason 2026-12-22: British voice too snotty)
    housekeeping (announce,
    degrade, opt-out). Quota/429/any inference failure degrades to
    local espeak robot voice — never to text-only, never bills
@@ -308,15 +364,25 @@ function localTts(text) {
    is disabled so a pricier model can't silently eat the pool;
    our fallback is the free robot. Credentials as STT/LLM: job
    token on Cloud hosting, else inference key/secret in env. */
-const INFERENCE_TTS_DEFAULT_MODEL = "inworld/inworld-tts-1.5-mini";
+const INFERENCE_TTS_DEFAULT_MODEL = "inworld/inworld-tts-2-flash";
+const RETIRED_TTS_MODELS = new Set(["inworld/inworld-tts-1.5-mini",
+  "inworld/inworld-tts-1.5-max", "inworld/inworld-tts-1",
+  "inworld/inworld-tts-1-max"]);
 function ttsConfig(env = process.env) {
   const inference = env.CAPADES_TTS_PROVIDER === "livekit-inference";
   return { provider: inference ? "livekit-inference"
       : (env.CAPADES_TTS_URL ? "byok-url" : "local"),
-    model: env.CAPADES_TTS_MODEL || INFERENCE_TTS_DEFAULT_MODEL,
+    model: RETIRED_TTS_MODELS.has(env.CAPADES_TTS_MODEL)
+      ? INFERENCE_TTS_DEFAULT_MODEL
+      : (env.CAPADES_TTS_MODEL || INFERENCE_TTS_DEFAULT_MODEL),
     voices: {
       facilitator: env.CAPADES_TTS_VOICE_FACILITATOR || "Selene",
-      steward: env.CAPADES_TTS_VOICE_STEWARD || "Victoria" },
+      /* Victoria (British) retired by Jason 2026-12-22:
+         too snotty. Migrate stale env to Ashley, warm
+         natural American female. */
+      steward: !env.CAPADES_TTS_VOICE_STEWARD ||
+        env.CAPADES_TTS_VOICE_STEWARD === "Victoria"
+        ? "Ashley" : env.CAPADES_TTS_VOICE_STEWARD },
     sampleRate: 16000, pilot: inference };
 }
 function pcm16ToWav(pcm, sampleRate = 16000) {
@@ -368,6 +434,14 @@ function loadInferenceTts(env, voice, deps = {}) {
 async function inferenceTts(env, text, voice, deps = {}) {
   const client = loadInferenceTts(env, voice, deps);
   const frames = []; let sampleRate = ttsConfig(env).sampleRate;
+  /* Same stream-close lag as STT: frames finish, close
+     trails seconds. Resolve after 150ms with no new frame
+     once audio has started (synth streams faster than
+     realtime; a 150ms gap means done). */
+  let idleTimer = null, settleTts, collectError = null;
+  const ttsDone = new Promise((r) => { settleTts = r; });
+  const armIdle = () => { clearTimeout(idleTimer);
+    idleTimer = setTimeout(settleTts, deps.idleMs ?? 150); };
   const collect = (async () => {
     /* Inference TTS synthesize() throws ChunkedStream-not-
        implemented (live 2026-12-22); streaming API only. */
@@ -378,38 +452,58 @@ async function inferenceTts(env, text, voice, deps = {}) {
       if (!frame || !frame.data) continue;
       if (frame.sampleRate) sampleRate = frame.sampleRate;
       const ch = Math.max(1, frame.channels || 1);
-      if (ch === 1) frames.push(...frame.data);
+      /* Float frames (-1..1) cast straight to Int16 are
+         near-silence garbage; scale them. */
+      const isFloat = frame.data instanceof Float32Array;
+      const val = (v) => isFloat
+        ? Math.max(-32768, Math.min(32767, Math.round(v * 32767)))
+        : v;
+      if (ch === 1) for (const v of frame.data) frames.push(val(v));
       else for (let i = 0; i + ch <= frame.data.length; i += ch)
-        frames.push(frame.data[i]);
+        frames.push(val(frame.data[i]));
+      armIdle();
     }
-  })();
+  })().then(settleTts, (e) => { collectError = e; settleTts(); });
   let timer;
   try {
-    await Promise.race([collect, new Promise((_, reject) => {
+    await Promise.race([ttsDone, new Promise((_, reject) => {
       timer = setTimeout(() => reject(new Error("tts_timeout")),
-        deps.timeoutMs || 20000); })]);
+        deps.timeoutMs || 8000); })]);
   } catch (e) {
     const msg = String(e && e.message || e);
     if (/429|quota|credit|insufficient|rate.?limit/i.test(msg))
       throw new Error("tts_credits_exhausted");
     throw e;
-  } finally { clearTimeout(timer); }
-  if (!frames.length) throw new Error("tts_bad_response");
+  } finally { clearTimeout(timer); clearTimeout(idleTimer); }
+  if (!frames.length) {
+    const msg = String(collectError && collectError.message ||
+      collectError || "");
+    if (/429|quota|credit|insufficient|rate.?limit/i.test(msg))
+      throw new Error("tts_credits_exhausted");
+    throw collectError || new Error("tts_bad_response"); }
   return pcm16ToWav(Int16Array.from(frames), sampleRate);
 }
 function makeTts(env = process.env, deps = {}) {
   const local = deps.localTts || localTts;
   const stats = { inference: 0, fallback: 0, byok: 0,
     lastFallbackReason: null, voicesUsed: {} };
+  let inferenceDownUntil = 0;
   const tts = async (text, opts = {}) => {
     const cfg = ttsConfig(env);
     const kind = opts.voice === "facilitator"
       ? "facilitator" : "steward";
     if (cfg.provider === "livekit-inference") {
       const voice = cfg.voices[kind];
+      /* Circuit breaker: a dead inference TTS costs ~6s of SDK
+         websocket retries per line before robot fallback
+         (live 2026-12-22). One failure -> robot immediately
+         for 60s, then probe again. */
+      if (Date.now() < inferenceDownUntil) {
+        stats.fallback += 1; return local(text); }
       try {
         const wav = await inferenceTts(env, text, voice, deps);
         stats.inference += 1;
+        if (deps.log) deps.log("tts_voice", kind + ":" + voice);
         stats.voicesUsed[kind + ":" + voice] =
           (stats.voicesUsed[kind + ":" + voice] || 0) + 1;
         return wav;
@@ -417,6 +511,7 @@ function makeTts(env = process.env, deps = {}) {
         /* Credits gone or provider down: robot voice, plainly.
            Speech never degrades to text-only over TTS quota. */
         stats.fallback += 1;
+        inferenceDownUntil = Date.now() + 60000;
         stats.lastFallbackReason = String(e.message || e);
         /* Visible degrade: robot voice, with the reason logged,
            never a silent quality drop. */
@@ -440,4 +535,5 @@ function makeTts(env = process.env, deps = {}) {
 module.exports = { makeStt, makeInferenceStt, makeLlm,
   makeInferenceLlm, makeTts, localTts,
   llmConfig, sttConfig, ttsConfig, wavToPcm16, pcm16ToWav,
-  INFERENCE_LLM_DEFAULT_MODEL, INFERENCE_TTS_DEFAULT_MODEL };
+  INFERENCE_LLM_DEFAULT_MODEL, INFERENCE_TTS_DEFAULT_MODEL,
+  STEWARD_INFERENCE_MODELS, cleanStewardModel };

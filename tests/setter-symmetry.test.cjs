@@ -26,7 +26,7 @@ assert(!/<details class="setter-documents-details[^>]* open/.test(html),'Documen
 console.log('documents-closed PASS');
 const cast=fs.readFileSync('app/js/modules/10g-cast-builder-evaluate.js','utf8');
 assert(cast.includes('["off","Off"],["campaign"'),'Off in Quest purpose pulldown');
-assert(cast.includes('data-setter-onoff'),'fallback Off surface without purpose selector');
+assert(!cast.includes('data-setter-onoff'),'no redundant Setter on/off; purpose Off is the switch');
 assert(cast.includes('data-scribe-form-pulldown'),'Scribe form selector in header strip');
 assert(cast.lastIndexOf('data-operation-pulldown')<cast.lastIndexOf('data-scribe-form-pulldown'),'operation then form selector');
 assert(html.includes('id="scribeFormField" hidden'),'old Scribe fieldset hidden anchor');

@@ -3,8 +3,14 @@ const test = require("node:test");
 const assert = require("node:assert");
 const fs = require("node:fs");
 const conv = require("../app/js/modules/10j-convergence.js");
+/* Phase 3 Respond/Transcript seams (2026-12-22): read
+   room + seam modules as one source. */
 const room = fs.readFileSync(
-  "app/js/modules/10h-sentinel-room.js", "utf8");
+  "app/js/modules/10h-sentinel-room.js", "utf8") +
+  fs.readFileSync(
+    "app/js/modules/10h17-sentinel-transcript-render.js", "utf8") +
+  fs.readFileSync(
+    "app/js/modules/10h18-sentinel-respond-render.js", "utf8");
 const bundle = fs.readFileSync("app/data/build-bundle.py", "utf8");
 
 test("lost: single -> private clarify, share -> restate", () => {

@@ -36,7 +36,7 @@ for(const [cap,limit] of [[5,2],[25,5],[100,20]]) test("bounded guests inside ca
     await h.broadcastRoster();
     assert.ok(!h.posts.some(p=>p.kind==="admit" && p.to===m.id));
     assert.ok(!h.posts.filter(p=>p.kind==="roster"&&!p.to).some(p=>p.msg.members.some(x=>x.id===m.id)));
-    assert.equal(r.roomCapState(h).count,limit+1);
+    assert.equal(r.roomCapState(h).count,limit+2); // staged + guests + host
     assert.equal(r.roomCapState(h).guestCount,limit);
     assert.equal(r.loadPreregistered().length,1);
     assert.equal(r.inviteRosterMember(h,m.id),true);
@@ -52,7 +52,7 @@ test("enrolled devices share one seat, last rating moves it, snapshots do not",a
     assert.equal(b.admitted,false);
     assert.ok(h.admit(b.id));
     await new Promise(resolve=>setTimeout(resolve,10));
-    assert.equal(r.roomCapState(h).count,1);
+    assert.equal(r.roomCapState(h).count,2); // member + host
     assert.equal(r.buildParticipantsSnapshot(h).seats.filter(x=>!x.console_only).length,1);
     const msg={skin:h.info.skin,profileUuid:uuid(1),ratingClaim:true,seq:1,entries:[{topicId:"q",rating:1,ts:1}]};
     h.apply({kind:"profile-sync",from:b.id},msg);
@@ -143,6 +143,6 @@ test("unrostered open door, named guest policy and full roster do not grant spar
     assert.equal(over.waitingReason,"room-full");
     assert.equal(h.admit(over.id),false);
     assert.equal(r.inviteRosterMember(h,over.id),false);
-    assert.equal(r.roomCapState(h).count,5);
+    assert.equal(r.roomCapState(h).count,6); // 4 staged + guest + host
     assert.equal(r.roomCapState(h).guestCount,1);
 });

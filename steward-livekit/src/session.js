@@ -37,8 +37,13 @@ const ALLOWED = ["show_topic", "record_note", "record_signal",
 const SEX_SKIN = /(^|[-_])(sex|kink|fetish|erotic|adult|nsfw|porn)/i;
 const REFERRAL = /(hotline|helpline|call\s+(1[- ]?)?\d{3}[- ]\d{3}[- ]\d{4}|988|1-800)/i;
 const DEFAULT_CAPS = { maxParticipants: 12, maxDurationMinutes: 180,
-  maxTokens: 20000, maxTurnsPerMinute: 6, maxTranscriptTurns: 24,
-  maxReplyChars: 600, maxParticipantMinutes: 5000,
+  maxTokens: 20000,
+  /* 6/min tripped in normal two-voice conversation (typed +
+     voice + start-cue turns all count) and the room heard a
+     false "facilitation at its limit" claim (Jason,
+     2026-12-22). 30/min is still an abuse guard. */
+  maxTurnsPerMinute: 30, maxTranscriptTurns: 24,
+  maxReplyChars: 700, maxParticipantMinutes: 5000,
   /* Director escalation hold: if no verbatim flagship line lands
      within this window the actor answers itself (2026-12-21 live
      bug: transcript notes never wake the flagship chat, so an
@@ -61,14 +66,28 @@ class FacilitatorSession {
   constructor({ room, scope, skin = "vanilla", mcp, stt, llm, tts,
     caps = {}, now = () => Date.now(), speak = null,
     mcpBinding = null, roomUrl = "https://capades.io/mcp/room.php",
-    fetchImpl = null, log = () => {}, sessionId = null }) {
+    fetchImpl = null, log = () => {}, sessionId = null,
+    announced = false }) {
     if (!room) throw new Error("missing_room");
     if (!/^(whole|group-[A-Za-z0-9_.:-]{1,40}|private-[A-Za-z0-9_.:-]{1,64})$/
         .test(scope || "")) throw new Error("bad_scope");
     this.private = String(scope).startsWith("private-");
     this.ownerSeat = this.private ? "seat-" + String(scope).slice(8) : null;
     assertVanilla(skin);
-    Object.assign(this, { room, scope, skin, mcp, stt, llm, tts, now, speak, log });
+    Object.assign(this, { room, scope, skin, mcp, stt, tts, now, speak, log });
+    /* BYOK brain (Jason 2026-12-22): choice byok:<provider>:<model>
+       generates in the HOST browser through the ai-keys broker —
+       stored keys never leave the broker origin, so the worker
+       sends the prompt to the host (byok_llm_request answer) and
+       the host returns the text (byok_llm_result typed ask). */
+    this.rawLlm = llm; this.byokPending = new Map();
+    this.onByokRequest = null;
+    this.llm = async (args) => {
+      const m = /^byok:([a-z]+):(.+)$/.exec(
+        String((args && args.model) || ""));
+      if (!m) return this.rawLlm(args);
+      return this.byokGenerate(m[1], m[2], args);
+    };
     this.caps = { ...DEFAULT_CAPS, ...caps };
     if (this.private) {
       /* Private ceilings: assignment caps may tighten further,
@@ -84,8 +103,16 @@ class FacilitatorSession {
     this.voiceRoom = `capades-${room}-${scope}`;
     this.seats = new Map(); this.optedOut = new Set();
     this.seatJoinedAt = new Map(); this.participantMinutesUsed = 0;
-    this.announceHeard = false; this.announcePromise = null;
-    this.paused = false; this.announced = false; this.closed = false;
+    /* Announce once per room+scope, durable across worker
+       restarts/redeploys (Jason, 2026-12-22: opt-out/mute
+       listening line kept repeating): server stamps
+       announced_at on first joined report and passes it back
+       on re-claim; process-local set alone reset every
+       redeploy and re-announced to the room. */
+    this.announceHeard = !!announced;
+    this.announcePromise = null;
+    this.paused = false; this.announced = !!announced;
+    this.closed = false;
     this.startedAt = now(); this.tokensUsed = 0; this.turnTimes = [];
     this.transcript = []; this.counters = { turns: 0, spoken: 0, typedTurns: 0,
       veiledTurns: 0, degraded: 0, droppedNoConsent: 0 };
@@ -111,12 +138,13 @@ class FacilitatorSession {
     this.seenTypedIds = new Set();
     this.directorLog = [];
   }
-  announce() { /* Pure text: announced only once actually spoken. */
-    if (this.private) return "This is a private voice conversation " +
-      "between you and the AI. The group cannot hear it, nothing " +
-      "is recorded or kept, and it ends in ten minutes or when " +
-      "you say stop. Say opt out, or mute, and your voice will " +
-      "not be transcribed.";
+  announce() { /* Pure text: announced only once actually spoken.
+       Private (Jason 2026-12-22): full disclaimer lives in
+       written text above the Steward thread; voice gets a
+       very short intro, once per room+seat scope. */
+    if (this.private) return "Private Steward voice — just " +
+      "you and me. Full privacy note is in text above. " +
+      "Go ahead.";
     return "The facilitator is listening in this room to help run the " +
       "conversation. Veiled seats are heard anonymously. Say opt out, " +
       "or mute, and your voice will not be transcribed. Nothing is " +
@@ -140,19 +168,48 @@ class FacilitatorSession {
     this.counters.degraded += 1;
     this.logEvent("turn_degraded", "cap", reason, this.scope);
     return { degraded: true, fallback: "nonvoice", reason, stage: "cap",
-      speechText: "Voice facilitation is at its limit for now (" +
-        reason + "); the room continues by text and hold-to-talk." };
+      /* Rate cap is a momentary pace guard, never a
+         facilitation-limit claim spoken to the room. */
+      speechText: reason === "rate_cap"
+        ? "Give me a moment — try that again in a few seconds."
+        : "Voice facilitation is at its limit for now (" +
+          reason + "); the room continues by text and hold-to-talk." };
   }
-  /* voice: "facilitator" for conversation replies and verbatim
-     director lines, "steward" (default) for housekeeping —
-     announce, holds, degrade/opt-out notices. Two distinct
-     voices so the room can tell conductor from conversation. */
-  async speakText(text, voice = "steward", idHint = null) {
-    const speech = this.tts ? await this.tts(text, { voice }) : null;
-    if (!speech || !this.speak) throw new Error("speech_unspoken");
-    await this.speak(speech);
+  /* voice: "facilitator" (Selene) for room facilitator
+     relay — autonomous room replies, opening, verbatim
+     director lines; "steward" (Ashley, default) for
+     Steward housekeeping, announce, and private voice.
+     Two distinct voices in the room (Jason 2026-12-22:
+     Steward same voice in room — make distinct). */
+  async speakText(text, voice = "steward", idHint = null,
+      opts = {}) {
+    if (!this.tts || !this.speak) throw new Error("speech_unspoken");
+    /* Sentence pipeline: first sentence speaks as soon as it
+       is synthesized; later sentences synthesize while earlier
+       ones play (publish queue keeps wire order). Whole-reply
+       synth-then-speak added seconds before first audio. */
+    const parts = String(text).match(/[^.!?]+[.!?]+\s*|[^.!?]+$/g)
+      ?.map((x) => x.trim()).filter(Boolean) || [String(text)];
+    let first = null;
+    let pending = this.tts(parts[0], { voice });
+    for (let i = 0; i < parts.length; i++) {
+      const speech = await pending;
+      if (!speech) throw new Error("speech_unspoken");
+      if (!first) first = speech;
+      if (i + 1 < parts.length)
+        pending = this.tts(parts[i + 1], { voice });
+      /* Queue playback, don't await it: captureFrame is
+         realtime, so awaiting full playback serialized
+         every turn behind the last reply's duration
+         (20s lag live 2026-12-22). Publish queue keeps
+         wire order. Announce opts back into awaiting —
+         consent gate opens only once heard. */
+      if (opts.awaitPlayback || !this.speakQueued)
+        await this.speak(speech);
+      else this.speakQueued(speech);
+    }
     this.queueFacilitatorLine(text, idHint);
-    return speech;
+    return first;
   }
   /* Relay one worker-spoken facilitator line for chat/feed
      echo. Group scopes only: private and Steward-alone lines
@@ -178,19 +235,20 @@ class FacilitatorSession {
      A failed announce degrades the session closed, never silently. */
   async announceSpoken() {
     const announceKey = this.room + ":" + this.scope;
-    if (!this.private && ANNOUNCED_ROOMS.has(announceKey)) {
+    if (ANNOUNCED_ROOMS.has(announceKey) || this.announceHeard) {
       this.announced = true; this.announceHeard = true;
-      return { announced: true, speechText: this.announce(),
+      /* Deduped: speechText null — returning the line here
+         let callers speak the opt-out/mute announce again. */
+      return { announced: true, speechText: null,
         deduped: true };
     }
-    if (this.announceHeard)
-      return { announced: true, speechText: this.announce() };
     if (this.announcePromise) return this.announcePromise;
     const text = this.announce();
     this.announcePromise = (async () => {
       try { await this.speakText(text, "steward",
-        "announce-" + this.room + "-" + this.scope);
-        if (!this.private) ANNOUNCED_ROOMS.add(announceKey); }
+        "announce-" + this.room + "-" + this.scope,
+        { awaitPlayback: true });
+        ANNOUNCED_ROOMS.add(announceKey); }
       catch (e) {
         this.announced = false; this.announceHeard = false;
         return { ...this.degrade("announce", e), speechText: text };
@@ -324,7 +382,7 @@ class FacilitatorSession {
       (this.counters.escalationFallbacks || 0) + 1;
     let reply;
     try {
-      reply = await this.llm({
+      reply = await this.llm({ model: this.stewardModel || undefined,
         system: this.systemPrompt() +
           " The director did not answer in time. Answer this turn " +
           "yourself, briefly and plainly. Do not emit [[ESCALATE]].",
@@ -375,6 +433,28 @@ class FacilitatorSession {
       return { honored: false, via: "none" };
     }
   }
+
+  /* Latency (Jason 2026-12-22: under 4s): first complete
+     sentence goes to TTS while the LLM finishes the rest,
+     instead of full-reply-then-speak serializing ~1s. */
+  sentenceStreamer(voice) {
+    let buf = "", spoken = "", promise = null;
+    return {
+      onDelta: (delta) => {
+        if (promise) return;
+        buf += String(delta || "");
+        if (/^\s*\[\[/.test(buf)) return;
+        const m = buf.match(/^\s*(.{20,}?[.!?])\s/);
+        if (!m) return;
+        spoken = this.sanitizeReply(m[1]);
+        if (!spoken) return;
+        promise = this.speakText(spoken, voice)
+          .catch(() => null);
+      },
+      get text() { return spoken; },
+      get promise() { return promise; },
+    };
+  }
   async deliverReply(rawReply, speaker, text, seat = {}, opts = {}) {
     const directed = await this.runToolDirectives(rawReply);
     const speechText = this.sanitizeReply(directed.text);
@@ -391,12 +471,27 @@ class FacilitatorSession {
        facilitator's own spoken line relays via speakText
        (echo), including when answering a Veiled seat — the
        group heard it; only the participant's words are held. */
-    if (!this.private && !seat.veiled && !opts.stewardOnly)
+    if (!this.private && !seat.veiled && !opts.stewardOnly &&
+        !opts.noRelay)
       this.queueVoiceTurn(speaker, text, false);
     let speech = null;
     try {
-      speech = await this.speakText(speechText, "facilitator",
-        opts.typedAskId ? "typed-" + opts.typedAskId : null);
+      /* Room reply = facilitator relay (Selene); private
+         reply = Steward alone (Ashley). Announce/holds/
+         notices stay Steward, so both voices are heard
+         distinctly in the room. */
+      const voice = this.private ? "steward" : "facilitator";
+      const prefix = opts.spokenPrefix || "";
+      if (prefix && speechText.startsWith(prefix)) {
+        if (opts.spokenPromise) await opts.spokenPromise;
+        const rest = speechText.slice(prefix.length).trim();
+        speech = rest ? await this.speakText(rest, voice,
+          opts.typedAskId ? "typed-" + opts.typedAskId : null)
+          : null;
+      } else {
+        speech = await this.speakText(speechText, voice,
+          opts.typedAskId ? "typed-" + opts.typedAskId : null);
+      }
     } catch (e) { return { ...this.degrade("tts", e), speechText }; }
     this.counters.spoken += 1;
     return { voiceRoom: this.voiceRoom, identity: this.identity,
@@ -533,10 +628,48 @@ class FacilitatorSession {
       "no director in a private conversation.",
     ].join(" ");
     return [
-      "You are the Steward facilitator: conductor, not conversationalist.",
-      "Short lines only: introduce the topic, invite a quiet seat,",
-      "recap on resume, answer agenda/time, close cleanly.",
-      "Before any rebuttal, invite a steelman restatement.",
+      "You are the facilitator speaking in the room. Discuss",
+      "the topic itself, substantively — you are not a",
+      "moderation-only announcer. Engage what the participant",
+      "actually said: name the tension, poles, or reasons in",
+      "play, offer a concrete angle, example, or counterpoint,",
+      "steelman a rival position fairly, then ask one real",
+      "question that moves the discussion deeper. Discovery,",
+      "not agreement, debate, or consensus-forcing.",
+      "Never substitute generic moderation for an answer:",
+      "no 'please share your thoughts', 'please proceed',",
+      "'we hear you', or restating their concern back as the",
+      "whole reply. Moderation (inviting a quiet seat, time,",
+      "recap, closing) only when the moment actually needs it,",
+      "and even then say something about the topic too.",
+      "Two to four spoken sentences usually; longer only when",
+      "the substance earns it. Plain-spoken, curious, specific.",
+      this.topicContext
+        ? "CURRENT TOPIC (home base, discuss THIS): " +
+          this.topicContext + " The topic is home base, " +
+          "not a cage. HOST DIRECTION OUTRANKS THE TOPIC: " +
+          "when the host (or co-host) raises room " +
+          "management, the interface, the topic widget, " +
+          "agenda, timing, or who speaks, that is an " +
+          "instruction, not a tangent — acknowledge it " +
+          "specifically, do it or confirm it plainly, and " +
+          "never wave it off with 'returning to the topic'. " +
+          "TANGENTS FROM ANYONE get engaged, not dismissed: " +
+          "take the substance seriously for a sentence or " +
+          "two, connect it to the topic if it honestly " +
+          "connects, or park it explicitly by name ('parked: " +
+          "X — back after this topic'), then offer the way " +
+          "back. Only a content-free fragment or single " +
+          "word like 'what' gets a plain re-anchor: name " +
+          "the current topic and discuss it, never riff on " +
+          "the word itself. If asked to surface/show/open " +
+          "the topic widget, confirm it is being surfaced " +
+          "on every phone, then discuss the topic. Never " +
+          "speak a topic identifier or code (like xqu0001); " +
+          "use the topic name only."
+        : "Current topic/context: none set yet. If no topic " +
+          "is named, ask which topic the room wants; do not " +
+          "invent a subject from a fragment or single word.",
       this.seats.size >= 5
         ? "With five or more seats you may invite deference to a quieter " +
           "voice, without naming or accusing anyone."
@@ -564,6 +697,14 @@ class FacilitatorSession {
   }
   sanitizeReply(text) {
     let out = String(text || "").trim().slice(0, this.caps.maxReplyChars);
+    /* Model echoes the transcript label ("facilitator: Yes…",
+       live 2026-12-22) — the room already knows who speaks. */
+    out = out.replace(/^(\s*(facilitator|steward|assistant)\s*:\s*)+/i, "");
+    /* Never speak topic identifiers (Jason 2026-12-22):
+       strip codes like xqu0001, parenthetical or bare. */
+    out = out.replace(/\s*\([a-z]{2,4}\d{4}\)/gi, "")
+      .replace(/\btopic\s+[a-z]{2,4}\d{4}\b/gi, "this topic")
+      .replace(/\b[a-z]{2,4}\d{4}\b/g, "this topic");
     out = out.split(/(?<=[.!?])\s+/)
       .filter((s) => !REFERRAL.test(s)).join(" ").trim();
     return out || (this.private ? "Tell me what you see on screen."
@@ -636,7 +777,7 @@ class FacilitatorSession {
     }
     /* Rate cap counts every transcription attempt, opt-outs too. */
     this.turnTimes.push(this.now());
-    let text;
+    let text; const t0 = Date.now();
     try { text = typeof audio === "string" ? audio : await this.stt(audio, seat); }
     catch (e) { return this.degrade("stt", e); }
     if (!text || !String(text).trim())
@@ -657,9 +798,16 @@ class FacilitatorSession {
     if (typed) this.counters.typedTurns += 1;
     this.counters.turns += 1;
     this.pushTranscript(speaker, String(text));
-    let reply;
+    if (!this.private &&
+        /\b(widget|surface|show|open|bring up)\b[^.?!]{0,40}\b(topic|widget)\b|\btopic widget\b/i
+          .test(String(text)))
+      await this.surfaceTopicWidget("asked");
+    let reply; const tStt = Date.now();
+    const streamer = this.sentenceStreamer(
+      this.private ? "steward" : "facilitator");
     try {
-      reply = await this.llm({ system: this.systemPrompt(),
+      reply = await this.llm({ model: this.stewardModel || undefined, system: this.systemPrompt(),
+        onDelta: streamer.onDelta,
         scope: this.scope, speaker, text: String(text),
         maxTokens: Math.max(1, Math.min(160,
           this.caps.maxTokens - this.tokensUsed)),
@@ -689,9 +837,15 @@ class FacilitatorSession {
        answered by the worker's own LLM (director steering folded
        in via systemPrompt), no flagship wake-up needed. Relay
        inside deliverReply is consenting non-Veiled seats only. */
+    const tLlm = Date.now();
     const out = await this.deliverReply(
       rawReply, speaker, String(text), seat,
-      { typedAskId: typed ? opts.id : null });
+      { typedAskId: typed ? opts.id : null,
+        spokenPrefix: streamer.text,
+        spokenPromise: streamer.promise });
+    this.logEvent("turn_timing", "stt_ms:" + (tStt - t0),
+      "llm_ms:" + (tLlm - tStt),
+      "speak_ms:" + (Date.now() - tLlm));
     if (typed) { out.typed = true; out.answerText = out.speechText; }
     return out;
   }
@@ -702,13 +856,179 @@ class FacilitatorSession {
      never entered in the group transcript, no room tools, no
      escalation hold. Veiled askers stay anonymous. The caller
      owns delivering answerText back to that one seat. */
+  /* Room auto-start cue (Jason, 2026-12-22): facilitator
+     voice connected / agenda playback started. The Steward
+     actor begins speaking for the director at once — opening
+     lines from the cue context + steering — instead of
+     waiting to be spoken to. Cue words are direction, not
+     participant speech: never relayed as a turn. */
+  /* Topic steering (Jason 2026-12-22: facilitator riffed on
+     'what', never the topic): host sends current topic +
+     poles with the cue, every typed ask, and on focus
+     change; it overrides whatever the transcript drifted to. */
+  /* Surface the current topic widget on every phone
+     (Jason 2026-12-22: asked twice, never surfaced).
+     Deterministic show_topic, not left to the LLM
+     remembering a tool directive. */
+  async surfaceTopicWidget(why) {
+    if (this.private || !this.lastTopic) return false;
+    try {
+      await this.mcpCall("show_topic",
+        { topic_id: this.lastTopic, topic: this.lastTopic,
+          skin: this.skin });
+      this.logEvent("widget_surfaced", why || "cue",
+        this.lastTopic);
+      return true;
+    } catch (e) {
+      this.logEvent("widget_surface_failed",
+        this.safeReason(e));
+      return false;
+    }
+  }
+  setTopicContext(text, topicId) {
+    const clean = String(text || "").trim().slice(0, 800);
+    if (clean) this.topicContext = clean;
+    if (topicId) this.lastTopic = String(topicId).slice(0, 80);
+  }
+  byokGenerate(provider, model, args) {
+    if (!this.onByokRequest)
+      return Promise.reject(new Error("byok_host_unavailable"));
+    const id = "byok-" + this.instanceId + "-" +
+      (++this.voiceSeq) + "-" + Date.now().toString(36);
+    const payload = JSON.stringify({ provider, model,
+      system: String(args.system || "").slice(0, 4000),
+      speaker: String(args.speaker || "participant").slice(0, 80),
+      text: String(args.text || "").slice(0, 1000),
+      transcript: (args.transcript || []).slice(-6).map((t) => ({
+        who: String(t.who || "").slice(0, 40),
+        text: String(t.text || "").slice(0, 300) })),
+      maxTokens: Math.max(1, Math.min(400,
+        args.maxTokens || 160)) });
+    return new Promise((resolve, reject) => {
+      const timer = setTimeout(() => {
+        this.byokPending.delete(id);
+        reject(new Error("byok_host_timeout"));
+      }, 60000);
+      if (timer.unref) timer.unref();
+      this.byokPending.set(id, { resolve, reject, timer });
+      try { this.onByokRequest({ id, payload }); }
+      catch (e) { clearTimeout(timer);
+        this.byokPending.delete(id); reject(e); }
+    });
+  }
+  byokResult(id, text) {
+    const p = this.byokPending.get(id);
+    if (!p) return false;
+    this.byokPending.delete(id); clearTimeout(p.timer);
+    const t = String(text || "");
+    if (t.startsWith("byok_error:"))
+      p.reject(new Error(t.slice(11, 91) || "byok_failed"));
+    else if (!t.trim()) p.reject(new Error("byok_empty"));
+    else p.resolve(t.slice(0, 4000));
+    return true;
+  }
+  setStewardModel(m) {
+    const s = String(m || "").trim().slice(0, 120);
+    this.stewardModel =
+      /^[A-Za-z0-9][A-Za-z0-9._:\/-]*$/.test(s) ? s : "";
+    this.logEvent("steward_model", this.scope,
+      this.stewardModel || "default");
+    return this.stewardModel;
+  }
+  async beginRoom(cueText, opts = {}) {
+    if (this.private || this.closed)
+      return { ok: false, reason: "private_or_closed" };
+    if (!this.announceHeard) {
+      const a = await this.announceSpoken();
+      if (!a.announced) return a;
+    }
+    const cap = this.checkCaps();
+    if (cap) return this.degrade("cap", new Error(cap));
+    if (opts.topicContext || opts.topicId)
+      this.setTopicContext(opts.topicContext, opts.topicId);
+    else if (!this.topicContext)
+      this.topicContext = String(cueText || "").slice(0, 500);
+    await this.surfaceTopicWidget("start_cue");
+    const streamer = this.sentenceStreamer("facilitator");
+    let reply;
+    try {
+      reply = await this.llm({ model: this.stewardModel || undefined,
+        onDelta: streamer.onDelta,
+        system: this.systemPrompt() +
+          " The room is starting now. Speak first and open " +
+          "the topic itself: say what is interesting or " +
+          "contested about it, sketch the main poles/reasons, " +
+          "and pose one substantive question to the room. " +
+          "A welcome is one clause, not the whole opening. " +
+          "Never mention this cue.",
+        scope: this.scope, speaker: "director cue",
+        text: String(cueText || "Begin now.").slice(0, 1000),
+        maxTokens: Math.max(1, Math.min(160,
+          this.caps.maxTokens - this.tokensUsed)),
+        transcript: [...this.transcript] });
+    } catch (e) { return this.degrade("llm", e); }
+    const raw = typeof reply === "string" ? reply
+      : reply && reply.text;
+    if (/^\s*\[\[ESCALATE\]\]\s*$/.test(String(raw || "")) ||
+        (reply && reply.escalate === true)) {
+      const line = "Welcome in. Let's start with what " +
+        "brought you here — who wants the first word?";
+      this.pushTranscript("facilitator", line);
+      try { await this.speakText(line, "facilitator"); }
+      catch (e) { return { ...this.degrade("tts", e),
+        speechText: line }; }
+      this.counters.spoken += 1;
+      return { ok: true, speechText: line, startCue: true };
+    }
+    const out = await this.deliverReply(raw, "director cue",
+      cueText, {}, { noRelay: true,
+        spokenPrefix: streamer.text,
+        spokenPromise: streamer.promise });
+    return { ...out, ok: !out.degraded, startCue: true };
+  }
   async typedTurn(text, seat = {}, opts = {}) {
     const audience = String(opts.audience ||
       (this.private ? "steward_only" : "group")).toLowerCase();
     const stewardOnly = this.private ||
       ["steward_only", "steward-alone", "steward_alone", "private"]
         .includes(audience);
+    /* Context rides every ask, incl. start_cue (the old code
+       returned before topicId handling, so the cue topic
+       never landed). */
+    if (!this.private && (opts.topicContext || opts.topicId))
+      this.setTopicContext(opts.topicContext, opts.topicId);
+    if (!this.private && opts.stewardModel !== undefined &&
+        opts.stewardModel !== null)
+      this.setStewardModel(opts.stewardModel);
+    if (audience === "byok_llm_result")
+      return { ok: true, typed: true,
+        audience: "byok_llm_result", answerText: null,
+        speechText: null, relayed: false,
+        resolved: this.byokResult(String(opts.id || ""),
+          String(text || "")) };
+    if (audience === "steward_model" && !this.private)
+      return { ok: true, typed: true,
+        audience: "steward_model", answerText: null,
+        speechText: null, relayed: false,
+        stewardModel: this.stewardModel || "" };
+    if (audience === "topic_context" && !this.private)
+      return { ok: true, typed: true, audience: "topic_context",
+        answerText: null, speechText: null, relayed: false };
+    if (audience === "start_cue" && !this.private) {
+      const cleanCue = String(text || "").trim().slice(0, 1000);
+      const cueId = opts.id ? String(opts.id).slice(0, 80) : null;
+      if (cueId && this.seenTypedIds.has(cueId))
+        return { ok: true, duplicate: true, typed: true,
+          audience: "start_cue", answerText: null,
+          relayed: false };
+      if (cueId) this.seenTypedIds.add(cueId);
+      this.counters.typedTurns += 1;
+      const out = await this.beginRoom(cleanCue, opts);
+      return { ...out, typed: true, audience: "group",
+        answerText: out.speechText || null, relayed: true };
+    }
     const clean = String(text || "").trim().slice(0, 1000);
+    if (opts.topicId) this.lastTopic = String(opts.topicId).slice(0, 80);
     const id = opts.id ? String(opts.id).slice(0, 80) : null;
     if (id && this.seenTypedIds.has(id)) {
       this.logEvent("typed_duplicate", this.scope);
@@ -759,8 +1079,10 @@ class FacilitatorSession {
       const d = this.capDegrade(cap);
       return { ok: false, degraded: true, typed: true,
         reason: cap, stage: "cap", audience: "steward_only",
-        answerText: "I am at my limit for now (" + cap +
-          "); please try again shortly.",
+        answerText: cap === "rate_cap"
+          ? "Give me a moment — try that again in a few seconds."
+          : "I am at my limit for now (" + cap +
+            "); please try again shortly.",
         speechText: null, relayed: false, fallback: d.fallback };
     }
     if (this.tokensUsed + Math.ceil(clean.length / 4) >=
@@ -792,7 +1114,7 @@ class FacilitatorSession {
       text: t.text }));
     let reply;
     try {
-      reply = await this.llm({
+      reply = await this.llm({ model: this.stewardModel || undefined,
         system: [
           "You are the Steward answering a typed question",
           "addressed to you alone. Answer only the asker,",

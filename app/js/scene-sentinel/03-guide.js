@@ -62,8 +62,7 @@
       gwNowCount = SexcapadesRuntime.DOM.byId("gwNowCount"), gwNowProgress = SexcapadesRuntime.DOM.byId("gwNowProgress"),
       gwNextActivity = SexcapadesRuntime.DOM.byId("gwNextActivity"), gwNextNote = SexcapadesRuntime.DOM.byId("gwNextNote"),
       gwSceneClock = SexcapadesRuntime.DOM.byId("gwSceneClock"), gwPulseStatus = SexcapadesRuntime.DOM.byId("gwPulseStatus"),
-      gwDomList = SexcapadesRuntime.DOM.byId("gwDomList"),
-      gwPlayBtn = SexcapadesRuntime.DOM.byId("gwPlayBtn"), gwPauseBtn = SexcapadesRuntime.DOM.byId("gwPauseBtn"), gwStopBtn = SexcapadesRuntime.DOM.byId("gwStopBtn");
+      gwPlayBtn = SexcapadesRuntime.DOM.byId("gwPlayBtn"), gwStopBtn = SexcapadesRuntime.DOM.byId("gwStopBtn");
   var guidePlay = { on: false, paused: false, startedAt: 0, pausedAt: 0, pausedAccum: 0, stepIdx: -1, nextPulseAt: 0, pulses: 0 };
   function guideElapsedSec() {
     if (!guidePlay.on) return 0;
@@ -193,7 +192,7 @@
     var mtOutline = (!g.text && (typeof window.SX.sxZeroProfileActive === "function") && window.SX.sxZeroProfileActive() && window.SX.sxMapTalkContext && window.SX.sxMapTalkContext.outline) ? String(window.SX.sxMapTalkContext.outline) : "";
     if (gwGuideInput && document.activeElement !== gwGuideInput && (!gwGuideInput.value || gwGuideInput.value === (g.text || "") || (mtOutline && gwGuideInput.value === mtOutline))) gwGuideInput.value = g.text || mtOutline || "";
     if (gwGuidePulseSel && document.activeElement !== gwGuidePulseSel) gwGuidePulseSel.value = String(g.pulseMin || 5);
-    /* Steps once, in play-by-play Coming up; no bottom repeat (Jason, 2026-12-21). */
+    /* Steps once, in the agenda; no Coming up repeat (Jason, 2026-12-22). */
     if (gwGuideStatus && !guidePlay.on) {
       // Not-ready state (2026-12-07, reworked): when no outline is
       // queued but a zero-profile selection is in effect, name the
@@ -226,19 +225,10 @@
     if (gwNextActivity) gwNextActivity.textContent = nxt ? (guideFmtClock(nxt.start) + " — " + nxt.activity) : "Nothing after this step";
     if (gwNextNote) gwNextNote.textContent = nxt ? (nxt.note || "") : "";
     if (gwPulseStatus && !guidePlay.on) gwPulseStatus.textContent = (guideIsMapTalk() ? "Progress check" : "Check-in pulse") + ": armed when playback starts — every " + g.pulseMin + " min, plus at every step change. The app holds the timer; the watch holds none.";
-    if (gwDomList) {
-      gwDomList.innerHTML = "";
-      steps.forEach(function (st, i2) {
-        var li = document.createElement("li");
-        li.textContent = guideFmtClock(st.start) + " " + st.activity;
-        if (i2 === idx) li.setAttribute("data-active", "true");
-        else if (guidePlay.on && elapsed >= st.end) li.setAttribute("data-done", "true");
-        gwDomList.appendChild(li);
-      });
-    }
-    if (gwPlayBtn) gwPlayBtn.disabled = guidePlay.on && !guidePlay.paused;
-    if (gwPlayBtn) gwPlayBtn.textContent = guidePlay.paused ? "Resume playback" : "Start playback";
-    if (gwPauseBtn) gwPauseBtn.disabled = !guidePlay.on || guidePlay.paused;
+    /* No Coming up list (Jason, 2026-12-22): the agenda below is the one timed list; guide step times duplicated it and disagreed. */
+    if (gwPlayBtn) gwPlayBtn.disabled = false;
+    if (gwPlayBtn) gwPlayBtn.textContent = guidePlay.on && !guidePlay.paused ? "⏸ Pause" : guidePlay.paused ? "▶ Resume playback" : "▶ Start playback";
+    if (gwPlayBtn) gwPlayBtn.setAttribute("aria-label", guidePlay.on && !guidePlay.paused ? "Pause playback" : guidePlay.paused ? "Resume playback" : "Start playback");
     if (gwStopBtn) gwStopBtn.disabled = !guidePlay.on;
   }
   function guideTick() {
@@ -571,7 +561,10 @@
     save(); renderGuidePlayback();
   });
   if (gwPlayBtn) gwPlayBtn.addEventListener("click", function () {
-    if (guidePlay.paused) {
+    if (guidePlay.on && !guidePlay.paused) {
+      guidePlay.paused = true;
+      guidePlay.pausedAt = nowMs();
+    } else if (guidePlay.paused) {
       guidePlay.pausedAccum += nowMs() - guidePlay.pausedAt;
       guidePlay.paused = false;
       guidePlay.nextPulseAt = nowMs() + state.guide.pulseMin * 60000;
@@ -580,13 +573,13 @@
       guidePlay.nextPulseAt = nowMs() + state.guide.pulseMin * 60000;
       guideFirePulse(guideIsMapTalk() ? "talk start" : "scene start");
     }
+    /* Agenda playback is the cue: Steward starts speaking
+       for the director (Jason, 2026-12-22). */
+    if (guidePlay.on && !guidePlay.paused &&
+        typeof window.SX.sxCueRoomStart === "function")
+      window.SX.sxCueRoomStart("agenda-playback");
     renderGuidePlayback();
     if (typeof window.SX.sxRenderStewardLiveListening === "function") window.SX.sxRenderStewardLiveListening();
-  });
-  if (gwPauseBtn) gwPauseBtn.addEventListener("click", function () {
-    if (!guidePlay.on || guidePlay.paused) return;
-    guidePlay.paused = true; guidePlay.pausedAt = nowMs();
-    renderGuidePlayback();
   });
   if (gwStopBtn) gwStopBtn.addEventListener("click", function () {
     guidePlay.on = false; guidePlay.paused = false; guidePlay.stepIdx = -1;
@@ -852,7 +845,7 @@
 
   window.SX.sxToggleGuidePlay = function () {
     if (guidePlay.on && !guidePlay.paused) {
-      if (gwPauseBtn) gwPauseBtn.click();
+      if (gwPlayBtn) gwPlayBtn.click();
     } else {
       if (gwPlayBtn) gwPlayBtn.click();
       // Resuming from the Setter enters Session too — the plan the

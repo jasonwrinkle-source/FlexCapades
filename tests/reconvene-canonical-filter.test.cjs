@@ -7,7 +7,9 @@
 const assert = require("node:assert");
 const fs = require("node:fs");
 const room = require("../app/js/modules/10h-sentinel-room.js");
-const src = fs.readFileSync("app/js/modules/10h-sentinel-room.js", "utf8");
+const src = fs.readFileSync("app/js/modules/10h-sentinel-room.js", "utf8") +
+  fs.readFileSync("app/js/modules/10h43-sentinel-mcp-binding.js", "utf8") +
+  fs.readFileSync("app/js/modules/10h32-sentinel-canonical.js", "utf8");
 
 const topic = room.normalizeCanonicalCandidate({
   kind: "topic", id: "local:abcd1234efgh", name: "Evening prayer",

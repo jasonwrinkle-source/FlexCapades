@@ -1041,7 +1041,20 @@ const room = require("../app/js/modules/10h-sentinel-room.js");
   const fs = require("node:fs");
   const roomSrc = fs.readFileSync("app/js/modules/10h-sentinel-room.js", "utf8") +
     // Seam 3 (2026-12-20): agenda/focus bodies live in the agenda module.
-    fs.readFileSync("app/js/modules/10h2-sentinel-agenda.js", "utf8");
+    fs.readFileSync("app/js/modules/10h2-sentinel-agenda.js", "utf8") +
+    // Panel render seams (2026-12-22): voice/members/sharing/floor.
+    fs.readFileSync("app/js/modules/10h19-sentinel-voice-render.js", "utf8") +
+    fs.readFileSync("app/js/modules/10h20-sentinel-members-render.js", "utf8") +
+    fs.readFileSync("app/js/modules/10h21-sentinel-sharing-render.js", "utf8") +
+    fs.readFileSync("app/js/modules/10h22-sentinel-floor-render.js", "utf8") +
+    // Next panels seam (2026-12-22): tabletop/breakout/identity/
+    // reason/consent/follow-up+MCP.
+    fs.readFileSync("app/js/modules/10h26-sentinel-tabletop-render.js", "utf8") +
+    fs.readFileSync("app/js/modules/10h27-sentinel-breakout-render.js", "utf8") +
+    fs.readFileSync("app/js/modules/10h28-sentinel-identity-render.js", "utf8") +
+    fs.readFileSync("app/js/modules/10h29-sentinel-reason-render.js", "utf8") +
+    fs.readFileSync("app/js/modules/10h30-sentinel-consent-render.js", "utf8") +
+    fs.readFileSync("app/js/modules/10h31-sentinel-followup-mcp-render.js", "utf8");
   // Seam 2 (2026-12-20): room cap / door bodies live in the door module.
   const roomAndDoorSrc = roomSrc +
     fs.readFileSync("app/js/modules/10h1-sentinel-door.js", "utf8");
@@ -1057,16 +1070,16 @@ const room = require("../app/js/modules/10h-sentinel-room.js");
 
   // ---- Rating sharing: client profile relays to host by
   // default within allowed extent; wider opt-in, Veil, revoke ----
-  assert.match(roomSrc, /data-ui-tooltip="Relayed to the host by default/, "rating-sharing explanation lives in tooltip");
+  assert.match(roomSrc, /data-ui-tooltip="Shared with the whole group by default/, "rating-sharing explanation lives in tooltip");
   assert.ok(!roomSrc.includes("<strong>Rating sharing</strong> — private by default"), "no rating-sharing explanation in body");
   assert.deepStrictEqual(
     room.defaultJoinShareConsent({ distribution: "host" }, "host-1", {}),
     { audience: "host", scope: "agenda", veiled: false, seq: 1,
       hostId: "host-1", detailFields: [], cohostOptIn: false, lifegroupShare: false },
-    "join default: host audience, agenda scope, no detail fields");
+    "join default in host-ceiling room: host audience, agenda scope");
   assert.strictEqual(room.defaultJoinShareConsent(
-    { distribution: "group" }, "host-1", {}).audience, "host",
-    "never group by default, even in a group room");
+    { sharing: { maxAudience: "group" } }, "host-1", {}).audience, "group",
+    "whole-group sharing default on");
   assert.strictEqual(room.defaultJoinShareConsent(
     { distribution: "host" }, "host-1", { privateChoice: true }).audience,
     "private", "Private tick at join stops the relay");
@@ -1081,8 +1094,8 @@ const room = require("../app/js/modules/10h-sentinel-room.js");
   assert.deepStrictEqual(
     room.normalizeShareConsent({ audience: "group", scope: "all", seq: 4 },
       { distribution: "host" }),
-    { audience: "private", scope: "all", veiled: false, seq: 4, detailFields: [], cohostOptIn: false, lifegroupShare: false },
-    "group choice fails closed in a host-only room");
+    { audience: "host", scope: "all", veiled: false, seq: 4, detailFields: [], cohostOptIn: false, lifegroupShare: false },
+    "group choice downgrades to host in a host-only room");
   assert.strictEqual(room.normalizeShareConsent(
     { audience: "group", scope: "all", veiled: true, seq: 5 },
     { distribution: "everyone" }).audience, "private", "Veil overrides group sharing");

@@ -199,7 +199,9 @@ const tick = () => new Promise(r => setImmediate(r));
     // coverage lives in sentinel-room.test.cjs; this pins the
     // wiring the bridge depends on.
     {
-        const roomSrc = readFileSync("app/js/modules/10h-sentinel-room.js", "utf8");
+        const roomSrc = readFileSync("app/js/modules/10h-sentinel-room.js", "utf8") +
+          // Follow-up/MCP panel seam (2026-12-22).
+          readFileSync("app/js/modules/10h31-sentinel-followup-mcp-render.js", "utf8");
         const room = require("../app/js/modules/10h-sentinel-room.js");
         assert.equal(room.MCP_ROOM_URL, "https://capades.io/mcp/room.php");
         assert.equal(room.MCP_POLL_MS, 2000);

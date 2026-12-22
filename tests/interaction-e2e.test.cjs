@@ -89,8 +89,61 @@ test("browser question and targeted answer use only the sealed phone relay, with
         require("node:fs").readFileSync("app/js/modules/10h10-sentinel-breakout.js","utf8")+
         require("node:fs").readFileSync("app/js/modules/10h9-sentinel-share-consent.js","utf8")+
         require("node:fs").readFileSync("app/js/modules/10h8-sentinel-crypto.js","utf8")+
+        require("node:fs").readFileSync("app/js/modules/10h4-conversational-ledger.js","utf8")+
+        require("node:fs").readFileSync("app/js/modules/10h5-group-consent-charter.js","utf8")+
+        require("node:fs").readFileSync("app/js/modules/10h6-changed-mind.js","utf8")+
+        require("node:fs").readFileSync("app/js/modules/10h7-group-carryover.js","utf8")+
+        require("node:fs").readFileSync("app/js/modules/10h12-sentinel-arrange.js","utf8")+
+        require("node:fs").readFileSync("app/js/modules/10h13-sentinel-voice-runtime.js","utf8")+
+        require("node:fs").readFileSync("app/js/modules/10h14-sentinel-agenda-play.js","utf8")+
+        require("node:fs").readFileSync("app/js/modules/10h15-sentinel-livekit.js","utf8")+
+        require("node:fs").readFileSync("app/js/modules/10h16-sentinel-guide-render.js","utf8")+
+        require("node:fs").readFileSync("app/js/modules/10h17-sentinel-transcript-render.js","utf8")+
+        require("node:fs").readFileSync("app/js/modules/10h18-sentinel-respond-render.js","utf8")+
+        require("node:fs").readFileSync("app/js/modules/10h19-sentinel-voice-render.js","utf8")+
+        require("node:fs").readFileSync("app/js/modules/10h20-sentinel-members-render.js","utf8")+
+        require("node:fs").readFileSync("app/js/modules/10h21-sentinel-sharing-render.js","utf8")+
+        require("node:fs").readFileSync("app/js/modules/10h22-sentinel-floor-render.js","utf8")+
+        require("node:fs").readFileSync("app/js/modules/10h23-sentinel-live-panels.js","utf8")+
+        require("node:fs").readFileSync("app/js/modules/10h24-sentinel-group-overlay-render.js","utf8")+
+        require("node:fs").readFileSync("app/js/modules/10h25-sentinel-pulse-render.js","utf8")+
+        require("node:fs").readFileSync("app/js/modules/10h26-sentinel-tabletop-render.js","utf8")+
+        require("node:fs").readFileSync("app/js/modules/10h27-sentinel-breakout-render.js","utf8")+
+        require("node:fs").readFileSync("app/js/modules/10h28-sentinel-identity-render.js","utf8")+
+        require("node:fs").readFileSync("app/js/modules/10h29-sentinel-reason-render.js","utf8")+
+        require("node:fs").readFileSync("app/js/modules/10h30-sentinel-consent-render.js","utf8")+
+        require("node:fs").readFileSync("app/js/modules/10h31-sentinel-followup-mcp-render.js","utf8")+
+        require("node:fs").readFileSync("app/js/modules/10h32-sentinel-canonical.js","utf8")+
+        require("node:fs").readFileSync("app/js/modules/10h33-sentinel-whisper-tabletop.js","utf8")+
+        require("node:fs").readFileSync("app/js/modules/10h34-sentinel-reason-actions.js","utf8")+
+        require("node:fs").readFileSync("app/js/modules/10h35-sentinel-prompt-text.js","utf8")+
+        require("node:fs").readFileSync("app/js/modules/10h36-sentinel-config.js","utf8")+
+        require("node:fs").readFileSync("app/js/modules/10h37-sentinel-profile-sync.js","utf8")+
+        require("node:fs").readFileSync("app/js/modules/10h38-sentinel-session.js","utf8")+
+        require("node:fs").readFileSync("app/js/modules/10h39-sentinel-collect-agenda.js","utf8")+
+        require("node:fs").readFileSync("app/js/modules/10h40-sentinel-join.js","utf8")+
+        require("node:fs").readFileSync("app/js/modules/10h41-sentinel-wire.js","utf8")+
+        require("node:fs").readFileSync("app/js/modules/10h42-sentinel-flow.js","utf8")+
+        require("node:fs").readFileSync("app/js/modules/10h43-sentinel-mcp-binding.js","utf8")+
+        require("node:fs").readFileSync("app/js/modules/10h44-sentinel-host-assignment.js","utf8")+
+        require("node:fs").readFileSync("app/js/modules/10h45-sentinel-voice-nudge-counters.js","utf8")+
+        require("node:fs").readFileSync("app/js/modules/10h46-sentinel-own-profile-prereg.js","utf8")+
+        require("node:fs").readFileSync("app/js/modules/10h47-sentinel-build-ui-device.js","utf8")+
+        require("node:fs").readFileSync("app/js/modules/10h48-sentinel-start-lookup-join.js","utf8")+
+        require("node:fs").readFileSync("app/js/modules/10h49-sentinel-focus-advance.js","utf8")+
+        require("node:fs").readFileSync("app/js/modules/10h50-sentinel-share-comment-private.js","utf8")+
+        require("node:fs").readFileSync("app/js/modules/10h51-sentinel-lost-pulse.js","utf8")+
+        require("node:fs").readFileSync("app/js/modules/10h52-sentinel-floor-actions.js","utf8")+
+        require("node:fs").readFileSync("app/js/modules/10h53-sentinel-followup-pause-llm.js","utf8")+
+        require("node:fs").readFileSync("app/js/modules/10h54-sentinel-captions-breakout.js","utf8")+
+        require("node:fs").readFileSync("app/js/modules/10h55-sentinel-live-core.js","utf8")+
+        require("node:fs").readFileSync("app/js/modules/10h56-sentinel-wiring-a.js","utf8")+
+        require("node:fs").readFileSync("app/js/modules/10h57-sentinel-wiring-b.js","utf8")+
+        require("node:fs").readFileSync("app/js/modules/10h58-sentinel-wiring-c.js","utf8")+
+        require("node:fs").readFileSync("app/js/modules/10h59-sentinel-wiring-d.js","utf8")+
+        require("node:fs").readFileSync("app/js/modules/10h60-sentinel-export-api.js","utf8")+
         require("node:fs").readFileSync("app/js/modules/10h-sentinel-room.js","utf8")
-            .replace("module.exports = api;","module.exports = {api,sendWhisper,messageHtml};");
+            .replace("module.exports = api;","module.exports = {api,sendWhisper:_scope.sendWhisper,messageHtml:_scope.messageHtml};");
     const envelopes=[];
     const context={module:{exports:{}},crypto,TextEncoder,TextDecoder,URL,btoa,atob,
         fetch:async (url,req)=>{

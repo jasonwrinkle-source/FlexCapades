@@ -159,6 +159,16 @@ class WorkerManager {
       this.pendingRepend.filter((r) => r.at > now);
     return due;
   }
+  flushTypedAnswersSoon() {
+    const url = this.env.CAPADES_ASSIGNMENT_URL;
+    const workerKey = this.env.CAPADES_WORKER_KEY;
+    if (!url || !workerKey || !this.pendingTypedAnswers.length)
+      return;
+    postTypedAnswers(this, { url, workerKey,
+      fetchImpl: this.fetchImpl })
+      .catch((e) => this.log("typed_answer_post_failed",
+        String(e.message || e)));
+  }
   queueTypedAskAck(sessionId, scope, id) {
     if (!sessionId || !id) return;
     if (!this.pendingTypedAskAcks.some((a) =>
@@ -254,9 +264,17 @@ class WorkerManager {
     return null;
   }
   degradeResult(reason) {
+    /* Limit claims carry the reason + counted usage (Jason,
+       2026-12-22: dashboard read 3198/5000 participant
+       minutes while the room heard a limit claim — the
+       claim must be checkable against the dashboard). */
     return { ok: false, fallback: "nonvoice", reason,
-      message: "Facilitator voice is at its limit; the room " +
-        "continues by text and hold-to-talk." };
+      message: "Facilitator voice is at its limit (" + reason +
+        "; agent " + Math.round(this.liveAgentMinutes()) +
+        "/" + this.caps.maxAgentMinutes + " min, participant " +
+        Math.round(this.liveParticipantMinutes()) + "/" +
+        this.caps.maxParticipantMinutes +
+        " min); the room continues by text and hold-to-talk." };
   }
   /* Single-flight start (2026-12-22 live): concurrent polls
      both passed the existing check (sessions set only after
@@ -315,7 +333,20 @@ class WorkerManager {
         "https://capades.io/mcp/room.php",
       stt: makeStt(this.env), llm: makeLlm(this.env),
       tts: makeTts(this.env, { log: this.log }),
-      caps, now: this.now, log: this.log });
+      caps, now: this.now, log: this.log,
+      announced: a.announced === true });
+    session.onByokRequest = (req) => {
+      queueTypedAnswers(this, postableTypedAnswers(
+        [{ id: req.id, seat_id: "seat-host",
+           audience: "byok_llm_request",
+           answerText: req.payload, relayed: false }],
+        { room: a.room, scope: a.scope,
+          sessionId: a.session_id || null }));
+      this.log("byok_llm_request", a.scope, req.id);
+      /* Post now, not at poll end: the host cannot generate
+         until it sees the request. */
+      this.flushTypedAnswersSoon();
+    };
     let adapter = null;
     try {
       const jwt = await this.exchangeCapability(a);
@@ -348,7 +379,7 @@ class WorkerManager {
     const asks = typedAsksOf(a);
     if (asks.length || (a.steering || []).length || a.verbatim) {
       const r = await this.applyUpdate({ room: a.room,
-        scope: a.scope, seats: a.seats || a.seatMeta || {},
+        scope: a.scope, session_id: a.session_id || null, seats: a.seats || a.seatMeta || {},
         steering: a.steering || [],
         verbatim: a.verbatim || null,
         typed_asks: asks }).catch((e) => {
@@ -453,10 +484,18 @@ class WorkerManager {
       if (veiled) delete seat.name;
       const audience = a.audience ||
         (u.private_asks || u.privateAsks ? "steward_only" : "group");
+      const runAsk = async () => {
       try {
         const r = await s.session.typedTurn(
           a.text || a.question || "", seat,
           { audience, anonymous: veiled,
+            topicId: a.topic_id || a.topicId || null,
+            topicContext: a.topic_context ||
+              a.topicContext || null,
+            stewardModel: a.steward_model !== undefined
+              ? a.steward_model
+              : (a.stewardModel !== undefined
+                ? a.stewardModel : null),
             id: a.id || a.client_ask_id || a.clientId });
         if (r.audience !== "steward_only" &&
             s.adapter && s.adapter.handleResult)
@@ -464,22 +503,49 @@ class WorkerManager {
         else if (r.degraded || r.dropped)
           this.log("typed_degraded", key, r.stage || "",
             r.reason || "");
-        answers.push({ id: a.id || a.client_ask_id ||
+        return { id: a.id || a.client_ask_id ||
             a.clientId || null, seat_id: seatId,
           audience: r.audience || audience,
           answerText: r.answerText || r.speechText || null,
           degraded: !!r.degraded, dropped: !!r.dropped,
           duplicate: !!r.duplicate, reason: r.reason || null,
-          relayed: r.relayed === true });
+          relayed: r.relayed === true };
       } catch (e) {
         const why = String(e.message || e);
         this.log("typed_failed", key, why);
-        answers.push({ id: a.id || a.client_ask_id ||
+        return { id: a.id || a.client_ask_id ||
             a.clientId || null, seat_id: seatId,
           audience, degraded: true, reason: why,
           answerText: "I hit a snag answering that (" + why +
-            "). Please try again.", relayed: false });
+            "). Please try again.", relayed: false };
       }
+      };
+      /* BYOK deadlock (Jason, 2026-12-22): a BYOK typed/
+         start-cue turn waits on the host browser, whose
+         result arrives as a typed ask in a later poll — but
+         this poll is single-flight and was awaiting the turn,
+         so the result could never land and every BYOK turn
+         hit byok_host_timeout. Run BYOK asks in background;
+         answer posts when it lands. Poll stays free. */
+      const model = a.steward_model !== undefined
+        ? a.steward_model
+        : (a.stewardModel !== undefined ? a.stewardModel
+          : s.session.stewardModel);
+      const byokTurn = /^byok:/.test(String(model || "")) &&
+        !["byok_llm_result", "steward_model", "topic_context"]
+          .includes(audience);
+      if (byokTurn) {
+        runAsk().then((ans) => {
+          queueTypedAnswers(this, postableTypedAnswers([ans],
+            { room: u.room, scope: u.scope,
+              sessionId: u.session_id || null }));
+          this.flushTypedAnswersSoon();
+        }).catch((e) => this.log("typed_failed", key,
+          String(e.message || e)));
+        answers.push({ id: a.id || a.client_ask_id ||
+            a.clientId || null, seat_id: seatId, audience,
+          answerText: null, duplicate: true, relayed: false });
+      } else answers.push(await runAsk());
     }
     return answers.length
       ? { ok: true, key, answers } : { ok: true, key };
@@ -528,10 +594,13 @@ function postableTypedAnswers(answers, { room, scope, sessionId }) {
     if (!TYPED_ID_RE.test(id) || !TYPED_ID_RE.test(seatId) ||
         !text || a.duplicate) continue;
     const audience = a.audience === "steward_only"
-      ? "steward_only" : "group";
+      ? "steward_only"
+      : a.audience === "byok_llm_request"
+      ? "byok_llm_request" : "group";
     out.push({ room: room || null, scope: scope || "whole",
       session_id: sessionId || null, id, seat_id: seatId, audience,
-      answerText: text.slice(0, 2000),
+      answerText: text.slice(0,
+        audience === "byok_llm_request" ? 12000 : 2000),
       relayed: audience === "steward_only" ? false
         : a.relayed === true });
   }
@@ -697,13 +766,14 @@ async function pollAssignments(manager, { url, workerKey, workerId,
       mcp_binding: a.mcp_binding || null,
       steering: a.steering || [], verbatim: a.verbatim || null,
       typed_asks: typedAsksOf(a),
+      session_id: a.session_id || null,
       tokenUrl: tokenUrl || url, seats: a.seats || {} })
       .catch((e) => ({ ok: false, reason: String(e.message) }));
     if (res.ok && res.existing) {
       // Duplicate enqueue/poll for a running scope: exactly one
       // session; fold the seat records in as a live update.
       const upd = await manager.applyUpdate({ room: a.room,
-        scope: a.scope, mcp_binding: a.mcp_binding || null,
+        scope: a.scope, session_id: a.session_id || null, mcp_binding: a.mcp_binding || null,
         steering: a.steering || [],
         verbatim: a.verbatim || null,
         typed_asks: typedAsksOf(a),
@@ -813,7 +883,7 @@ function startPollingManager({ env = process.env,
     } finally { polling = false; }
   };
   poll();
-  const timer = setInterval(poll, 5000);
+  const timer = setInterval(poll, 1000); /* typed asks/cues: 5s poll was pure lag */
   if (timer.unref) timer.unref();
   const caps = setInterval(() => {
     mgr.enforceCaps().catch((e) =>

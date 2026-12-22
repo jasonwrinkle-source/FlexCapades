@@ -4,7 +4,16 @@ const assert = require("assert");
 const fs = require("fs");
 const read = p => fs.readFileSync(p, "utf8");
 const agenda = read("app/js/modules/10h2-sentinel-agenda.js");
-const room = read("app/js/modules/10h-sentinel-room.js");
+const room = read("app/js/modules/10h-sentinel-room.js") +
+  read("app/js/modules/10h17-sentinel-transcript-render.js") +
+  read("app/js/modules/10h18-sentinel-respond-render.js") +
+  read("app/js/modules/10h19-sentinel-voice-render.js") +
+  read("app/js/modules/10h20-sentinel-members-render.js") +
+  read("app/js/modules/10h21-sentinel-sharing-render.js") +
+  read("app/js/modules/10h22-sentinel-floor-render.js") +
+  read("app/js/modules/10h23-sentinel-live-panels.js") +
+  read("app/js/modules/10h24-sentinel-group-overlay-render.js") +
+  read("app/js/modules/10h25-sentinel-pulse-render.js");
 const cast = read("app/js/modules/10g-cast-builder-evaluate.js");
 const views = read("app/html/03-views.html");
 const compat = read("app/js/modules/05-compatibility.js");
@@ -28,7 +37,7 @@ assert.doesNotMatch(room, /hostDetailsHtml \+= facilitatorModeHtml/);
 assert.doesNotMatch(room, /if \(controls\) html \+= " " \+ presentationLevelHtml/);
 // Homes: Setter pulldown in Setter strip (all skins), Scribe
 // pulldown in Scribe strip, audience presentation in Scribe view.
-assert.match(cast, /anchorId === "negotiationProfiles"\s*\n\s*\? '<select[^>]*data-setter-onoff/);
+assert.doesNotMatch(cast, /data-setter-onoff/, "no redundant Setter on/off; purpose Off is the switch");
 assert.match(cast, /anchorId === "scribeChoiceProfiles"[\s\S]{0,200}data-scribe-form-pulldown/);
 assert.match(views, /id="audiencePresentationSelect"/);
 assert.match(compat, /audiencePresentationSelect[\s\S]{0,600}sxPresentationLevel/);
@@ -55,7 +64,16 @@ console.log("control-homes: ok");
 /* Disclosure triangles + pulse placement + facilitator contact
    grouping (Jason, 2026-12-21). */
 {
-  const room = read("app/js/modules/10h-sentinel-room.js");
+  const room = read("app/js/modules/10h-sentinel-room.js") +
+  read("app/js/modules/10h17-sentinel-transcript-render.js") +
+  read("app/js/modules/10h18-sentinel-respond-render.js") +
+  read("app/js/modules/10h19-sentinel-voice-render.js") +
+  read("app/js/modules/10h20-sentinel-members-render.js") +
+  read("app/js/modules/10h21-sentinel-sharing-render.js") +
+  read("app/js/modules/10h22-sentinel-floor-render.js") +
+  read("app/js/modules/10h23-sentinel-live-panels.js") +
+  read("app/js/modules/10h24-sentinel-group-overlay-render.js") +
+  read("app/js/modules/10h25-sentinel-pulse-render.js");
   assert.ok(room.includes("data-room-qr-disclosure") &&
     !room.includes("<summary data-ui-tooltip=\"Join QR") &&
     !room.includes("Session room — live room</h3>"),
@@ -68,6 +86,11 @@ console.log("control-homes: ok");
     room.includes("Audience room controls") &&
     room.includes("data-room-audience-controls"),
     "Host/Audience room controls split, QR slot in host drawer");
+  // Audience controls one row, no disclosure (Jason 2026-12-22).
+  assert.ok((room.match(/data-room-audience-row/g) || []).length >= 2 &&
+    !room.includes("data-room-audience-controls' +") &&
+    !/data-room-details' \+\s*\(detailsWasOpen/.test(room),
+    "Audience room controls one row, no disclosure triangle");
   assert.match(room, /data-room-qr-slot[\s\S]{0,80}mainPromptHtml/,
     "Connect chat AI inside Host room controls beside QR");
   assert.doesNotMatch(room, /controlsHtml \+ mainPromptHtml/,
@@ -93,7 +116,7 @@ console.log("control-homes: ok");
   assert.ok(!room.includes("data-room-conversation-drawer"),
     "no Conversation disclosure in main column");
   assert.ok(room.includes("function respondHtml(s)") &&
-    room.includes("messageHtml(s, true)") && room.includes('flowLedgerHtml(s, "queue") + wrapUpHtml(s)') && room.includes('breakoutDecisionHtml(s, "carryback")') && !room.includes("data-room-write-disclosure") && !room.includes("followupHtml(s) + '</div>'") &&
+    room.includes("messageHtml(s, true)") && room.includes('flowLedgerHtml(s, "queue") + wrapUpHtml(s)') && room.includes('breakoutDecisionHtml(s, "carryback", "history")') && !room.includes("data-room-write-disclosure") && !room.includes("followupHtml(s) + '</div>'") &&
     room.includes('getElementById("gwRespondSlot")'),
     "response forms render into Respond side drawer slot");
   assert.ok(room.includes("pulseHtml(s) +\n            privateAskHtml(s)"),
@@ -131,7 +154,16 @@ console.log("control-homes disclosures/pulse/contact: ok");
 }
 console.log("control-homes two-column: ok");
 {
-  const room = read("app/js/modules/10h-sentinel-room.js");
+  const room = read("app/js/modules/10h-sentinel-room.js") +
+  read("app/js/modules/10h17-sentinel-transcript-render.js") +
+  read("app/js/modules/10h18-sentinel-respond-render.js") +
+  read("app/js/modules/10h19-sentinel-voice-render.js") +
+  read("app/js/modules/10h20-sentinel-members-render.js") +
+  read("app/js/modules/10h21-sentinel-sharing-render.js") +
+  read("app/js/modules/10h22-sentinel-floor-render.js") +
+  read("app/js/modules/10h23-sentinel-live-panels.js") +
+  read("app/js/modules/10h24-sentinel-group-overlay-render.js") +
+  read("app/js/modules/10h25-sentinel-pulse-render.js");
   assert.ok(room.includes("ui._pulseDisclosureOpen !== false"),
     "How it's going expanded by default");
   assert.ok(room.includes("sx-pulse-stack") && room.includes("data-room-pulse-item"),
@@ -144,12 +176,21 @@ console.log("control-homes two-column: ok");
     "Clear pulse beside heading");
   assert.ok(room.includes("data-room-facilitator-disclosure"),
     "facilitator contact under disclosure, closed by default");
-  assert.ok(room.includes("data-room-nudge-disclosure"),
-    "silent nudge under disclosure, closed by default");
+  assert.ok(!room.includes("data-room-nudge-disclosure"),
+    "silent nudge open, no disclosure (Jason 2026-12-22)");
 }
 console.log("control-homes defaults: ok");
 {
-  const room = read("app/js/modules/10h-sentinel-room.js");
+  const room = read("app/js/modules/10h-sentinel-room.js") +
+  read("app/js/modules/10h17-sentinel-transcript-render.js") +
+  read("app/js/modules/10h18-sentinel-respond-render.js") +
+  read("app/js/modules/10h19-sentinel-voice-render.js") +
+  read("app/js/modules/10h20-sentinel-members-render.js") +
+  read("app/js/modules/10h21-sentinel-sharing-render.js") +
+  read("app/js/modules/10h22-sentinel-floor-render.js") +
+  read("app/js/modules/10h23-sentinel-live-panels.js") +
+  read("app/js/modules/10h24-sentinel-group-overlay-render.js") +
+  read("app/js/modules/10h25-sentinel-pulse-render.js");
   assert.ok(room.includes("Commitments made in this session"), "commitments label plain");
   assert.ok(room.includes("None yet — when someone promises something"), "commitments empty state");
   assert.ok(!room.includes("data-flow-commitment-confirm"), "no confirm checkbox: one button records");
@@ -157,7 +198,16 @@ console.log("control-homes defaults: ok");
 }
 console.log("control-homes commitments: ok");
 {
-  const room = read("app/js/modules/10h-sentinel-room.js");
+  const room = read("app/js/modules/10h-sentinel-room.js") +
+  read("app/js/modules/10h17-sentinel-transcript-render.js") +
+  read("app/js/modules/10h18-sentinel-respond-render.js") +
+  read("app/js/modules/10h19-sentinel-voice-render.js") +
+  read("app/js/modules/10h20-sentinel-members-render.js") +
+  read("app/js/modules/10h21-sentinel-sharing-render.js") +
+  read("app/js/modules/10h22-sentinel-floor-render.js") +
+  read("app/js/modules/10h23-sentinel-live-panels.js") +
+  read("app/js/modules/10h24-sentinel-group-overlay-render.js") +
+  read("app/js/modules/10h25-sentinel-pulse-render.js");
   const stager = read("app/js/modules/10g-cast-builder-evaluate.js");
   assert.ok(stager.includes("<summary>Room options</summary>"), "Room options in Stager");
   assert.ok(!room.includes("<summary>Room options</summary>"),
@@ -165,7 +215,16 @@ console.log("control-homes commitments: ok");
 }
 console.log("control-homes room-options: ok");
 {
-  const room = read("app/js/modules/10h-sentinel-room.js");
+  const room = read("app/js/modules/10h-sentinel-room.js") +
+  read("app/js/modules/10h17-sentinel-transcript-render.js") +
+  read("app/js/modules/10h18-sentinel-respond-render.js") +
+  read("app/js/modules/10h19-sentinel-voice-render.js") +
+  read("app/js/modules/10h20-sentinel-members-render.js") +
+  read("app/js/modules/10h21-sentinel-sharing-render.js") +
+  read("app/js/modules/10h22-sentinel-floor-render.js") +
+  read("app/js/modules/10h23-sentinel-live-panels.js") +
+  read("app/js/modules/10h24-sentinel-group-overlay-render.js") +
+  read("app/js/modules/10h25-sentinel-pulse-render.js");
   const conv = read("app/js/modules/10j-convergence.js");
   const lg = read("app/js/modules/10k-life-groups.js");
   assert.ok(room.includes(">Facilitate room</button>") && room.includes(">Interview me</button>"),
@@ -176,7 +235,7 @@ console.log("control-homes room-options: ok");
   assert.ok(room.includes("Connection expires:") && room.includes("mcpStatusTip"),
     "expires/last-event in tooltip");
   assert.ok(room.includes("How it\\u2019s going") || room.includes("How it’s going"), "pulse renamed");
-  assert.ok(room.includes("data-room-help-disclosure"), "Help own disclosure");
+  assert.ok(room.includes("data-room-help-panel") && !room.includes("data-room-help-disclosure") && !room.includes("<strong>Help</strong>"), "Help always visible, no disclosure or heading");
   assert.ok(room.includes("sx-pulse-track"), "pulse sliders justified grid");
   assert.ok(room.includes('data-conv-changed="moved"'), "moved/learned with moment buttons");
   assert.ok(!conv.includes('data-conv-changed="') && !conv.includes("data-conv-charter>") && !conv.includes("data-conv-access>"),
@@ -190,7 +249,8 @@ console.log("control-homes room-options: ok");
 console.log("control-homes audit pile: ok");
 {
   const room = read("app/js/modules/10h-sentinel-room.js")
-    + read("app/js/modules/10h9-sentinel-share-consent.js"); // Phase 3 seam 2
+    + read("app/js/modules/10h9-sentinel-share-consent.js"); // Phase 3 seam 
+    + read("app/js/modules/10h21-sentinel-sharing-render.js");
   assert.ok(room.includes("cohostOptIn") && room.includes("data-room-share-cohost"),
     "co-host sharing opt-in only");
   assert.ok(room.includes("data-room-breakout-sharing"),
@@ -199,7 +259,16 @@ console.log("control-homes audit pile: ok");
 }
 console.log("control-homes sharing: ok");
 {
-  const room = read("app/js/modules/10h-sentinel-room.js");
+  const room = read("app/js/modules/10h-sentinel-room.js") +
+  read("app/js/modules/10h17-sentinel-transcript-render.js") +
+  read("app/js/modules/10h18-sentinel-respond-render.js") +
+  read("app/js/modules/10h19-sentinel-voice-render.js") +
+  read("app/js/modules/10h20-sentinel-members-render.js") +
+  read("app/js/modules/10h21-sentinel-sharing-render.js") +
+  read("app/js/modules/10h22-sentinel-floor-render.js") +
+  read("app/js/modules/10h23-sentinel-live-panels.js") +
+  read("app/js/modules/10h24-sentinel-group-overlay-render.js") +
+  read("app/js/modules/10h25-sentinel-pulse-render.js");
   const lg = read("app/js/modules/10k-life-groups.js");
   assert.ok(room.includes("lifegroupShare"), "life-group sharing default flag");
   assert.ok(lg.includes("Life-group roster") && lg.includes("data-lg-share-default"),
@@ -207,7 +276,16 @@ console.log("control-homes sharing: ok");
 }
 console.log("control-homes lifegroup sharing: ok");
 {
-  const room = read("app/js/modules/10h-sentinel-room.js");
+  const room = read("app/js/modules/10h-sentinel-room.js") +
+  read("app/js/modules/10h17-sentinel-transcript-render.js") +
+  read("app/js/modules/10h18-sentinel-respond-render.js") +
+  read("app/js/modules/10h19-sentinel-voice-render.js") +
+  read("app/js/modules/10h20-sentinel-members-render.js") +
+  read("app/js/modules/10h21-sentinel-sharing-render.js") +
+  read("app/js/modules/10h22-sentinel-floor-render.js") +
+  read("app/js/modules/10h23-sentinel-live-panels.js") +
+  read("app/js/modules/10h24-sentinel-group-overlay-render.js") +
+  read("app/js/modules/10h25-sentinel-pulse-render.js");
   const guide = read("app/js/scene-sentinel/03-guide.js");
   const views = read("app/html/03-views.html");
   const css = read("app/css/components/03-scene-sentinel-layout-editor.css");
@@ -257,7 +335,16 @@ console.log("control-homes lifegroup sharing: ok");
     "bottom tab row overflow gone");
 }
 {
-  const room = read("app/js/modules/10h-sentinel-room.js");
+  const room = read("app/js/modules/10h-sentinel-room.js") +
+  read("app/js/modules/10h17-sentinel-transcript-render.js") +
+  read("app/js/modules/10h18-sentinel-respond-render.js") +
+  read("app/js/modules/10h19-sentinel-voice-render.js") +
+  read("app/js/modules/10h20-sentinel-members-render.js") +
+  read("app/js/modules/10h21-sentinel-sharing-render.js") +
+  read("app/js/modules/10h22-sentinel-floor-render.js") +
+  read("app/js/modules/10h23-sentinel-live-panels.js") +
+  read("app/js/modules/10h24-sentinel-group-overlay-render.js") +
+  read("app/js/modules/10h25-sentinel-pulse-render.js");
   assert.ok(room.includes("data-room-consent-popup") &&
     room.includes("data-conv-charter-confirm") &&
     !room.includes("consentCharterHtml()"),
@@ -267,7 +354,16 @@ console.log("control-homes guide/help/voice/drawer: ok");
 
 /* 2026-12-21 late batch: drawer tabs, captions, wording. */
 {
-  const room = read("app/js/modules/10h-sentinel-room.js");
+  const room = read("app/js/modules/10h-sentinel-room.js") +
+  read("app/js/modules/10h17-sentinel-transcript-render.js") +
+  read("app/js/modules/10h18-sentinel-respond-render.js") +
+  read("app/js/modules/10h19-sentinel-voice-render.js") +
+  read("app/js/modules/10h20-sentinel-members-render.js") +
+  read("app/js/modules/10h21-sentinel-sharing-render.js") +
+  read("app/js/modules/10h22-sentinel-floor-render.js") +
+  read("app/js/modules/10h23-sentinel-live-panels.js") +
+  read("app/js/modules/10h24-sentinel-group-overlay-render.js") +
+  read("app/js/modules/10h25-sentinel-pulse-render.js");
   const css = read("app/css/components/03-scene-sentinel-layout-editor.css");
   const watch = read("app/js/scene-sentinel/02-watch-link.js");
   assert.ok(watch.includes("sx-drawer-switching") &&

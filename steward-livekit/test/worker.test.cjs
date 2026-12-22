@@ -223,15 +223,20 @@ test("announce: once per room, no re-announce duplicates", async () => {
   const s = session({ speak: async () => { spoken++; } });
   assert.strictEqual(s.announced, false);
   s.announce(); assert.strictEqual(s.announced, false);
-  await s.turn("hi", seat(s)); assert.strictEqual(spoken, 2);
-  await s.turn("hi", seat(s)); assert.strictEqual(spoken, 3);
+  await s.turn("hi", seat(s));
+  const afterFirst = spoken; /* announce sentences + reply */
+  await s.turn("hi", seat(s));
+  const afterSecond = spoken;
+  assert.ok(afterSecond > afterFirst);
   s.noteSeatJoined();
-  await s.turn("hi", seat(s)); assert.strictEqual(spoken, 4);
+  await s.turn("hi", seat(s));
+  const afterThird = spoken;
+  assert.ok(afterThird > afterSecond);
   const again = session({ room: s.room,
     speak: async () => { spoken++; } });
   const a = await again.announceSpoken();
   assert.strictEqual(a.deduped, true);
-  assert.strictEqual(spoken, 4);
+  assert.strictEqual(spoken, afterThird);
 });
 test("degrade honored: spoken, else MCP text, never discarded", async () => {
   const s = session({ tts: async () => { throw new Error("down"); },

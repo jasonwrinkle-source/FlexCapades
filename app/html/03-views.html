@@ -138,7 +138,7 @@
 <div class="gw-drawer-head"><h3 id="gwGuideDrawerTitle">Play-by-play &amp; scene guide</h3><button type="button" class="gw-drawer-close" id="gwGuideDrawerClose" aria-label="Close play-by-play and scene guide" data-ui-tooltip="Close the guide drawer.">×</button></div>
 <section aria-labelledby="gwDomPanelTitle" class="safety-card gw-dom-panel" id="gwDomPanel">
 <h3 id="gwDomPanelTitle">Play-by-play</h3>
-<p class="safety-status" id="gwDomEmpty">No guide queued yet — queue a scene guide below and the play-by-play (now/next, scene clock, Start/Pause/Stop, coming-up steps) appears here. No room needs to be live for this.</p>
+<p class="safety-status" id="gwDomEmpty">No guide queued yet — queue a scene guide below and the play-by-play (now, scene clock, Start/Pause/Stop, agenda) appears here. No room needs to be live for this.</p>
 <div class="gw-dom-grid">
 <div class="gw-dom-now">
 <span class="gw-live-label">Now</span>
@@ -146,21 +146,15 @@
 <span class="gw-dom-note" id="gwNowNote"></span>
 <span class="gw-dom-count" id="gwNowCount"></span>
 <div class="gw-dom-progress"><span id="gwNowProgress"></span></div>
-<span class="gw-live-label">Next</span>
-<strong class="gw-dom-next" id="gwNextActivity">—</strong>
-<span class="gw-dom-note" id="gwNextNote"></span>
 </div>
 <div class="gw-dom-side">
 <span class="gw-live-label">Scene clock</span>
 <strong class="gw-dom-activity" id="gwSceneClock">0:00</strong>
 <span class="gw-dom-note" id="gwPulseStatus">Check-in pulse: not armed.</span>
 <div class="safety-row">
-<button class="action-btn primary" disabled="" id="gwPlayBtn" type="button" data-ui-tooltip="Start playback.">Start playback</button>
-<button class="action-btn" disabled="" id="gwPauseBtn" type="button" data-ui-tooltip="Pause playback; you can resume from here.">Pause</button>
-<button class="action-btn" disabled="" id="gwStopBtn" type="button" data-ui-tooltip="Stop the current generation or playback.">Stop</button>
+<button class="action-btn primary" disabled="" id="gwPlayBtn" type="button" aria-label="Start playback" data-ui-tooltip="Start playback; tap again to pause.">▶ Start playback</button>
+<button class="action-btn" disabled="" id="gwStopBtn" type="button" aria-label="Stop playback" data-ui-tooltip="Stop playback.">⏹ Stop</button>
 </div>
-<span class="gw-live-label">Coming up</span>
-<ol class="gw-dom-list" id="gwDomList"></ol>
 <div id="gwRoomAgendaSlot"></div>
 <details class="sentinel-disclosure" data-sentinel-hide="journal"><summary>Scene journal &amp; aftercare</summary>
 <section aria-labelledby="gwJournalTitle" class="safety-card">
@@ -814,8 +808,8 @@
 <h2 id="appAboutTitle">About Sex.Capades.IO</h2>
 <div class="app-about-header-meta">
 <div class="app-about-version-cluster">
-<span class="app-about-version">Version 5.0 · Build 2026-12-22_0135</span>
-<span class="app-about-version app-about-buildtag">release-5.0-1222-0135</span>
+<span class="app-about-version">Version 5.0 · Build 2026-12-22_1132</span>
+<span class="app-about-version app-about-buildtag">release-5.0-1222-1132</span>
 <label class="remember-profile-label"><input id="rememberProfileCheckbox2x" type="checkbox"/><span>Remember this tab's profiles on this device</span></label>
 <button class="flush-profiles-btn" id="flushProfilesBtn2x" title="Clear all saved profiles from this device" type="button">Flush profiles</button>
 </div>

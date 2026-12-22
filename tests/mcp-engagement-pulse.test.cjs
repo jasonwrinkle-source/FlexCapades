@@ -10,7 +10,9 @@ const lib = read("site-tree/public_html/mcp/lib.php")
     + "\n" + read("site-tree/public_html/mcp/lib-ratings.php");
 const mcp = read("site-tree/public_html/mcp/mcp.php");
 const pulse = read("site-tree/public_html/mcp/pulse-signal.php");
-const room = read("app/js/modules/10h-sentinel-room.js");
+const room = read("app/js/modules/10h-sentinel-room.js")
+  + read("app/js/modules/10h18-sentinel-respond-render.js")
+  + read("app/js/modules/10h25-sentinel-pulse-render.js");
 const doc = read("docs/collaboration/ENGAGEMENT-PULSE.md");
 const pair = read("app/js/modules/05-0-pair-engine.js");
 const terms = read("app/js/skin-loader/04-domain-terms-skinning.js");
@@ -74,9 +76,11 @@ pin("sharp drop cues, small drop does not",
 pin("drop landing positive does not cue",
   pulseCueDecision(pulseAggregate([0, 10, 20]), 6, 80) === null);
 
-pin("Help disclosure separate from pulse, controls present",
+pin("Help always visible separate from pulse, no disclosure/heading, controls present",
   room.includes("data-room-help-pulse-panel")
-  && room.includes("data-room-help-disclosure")
+  && room.includes("data-room-help-panel")
+  && !room.includes("data-room-help-disclosure")
+  && !room.includes("<strong>Help</strong>")
   && room.includes("data-room-pulse-clear")
   && room.includes("data-room-send-message")
   && room.includes("data-room-private-catchup")

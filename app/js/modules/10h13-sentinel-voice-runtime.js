@@ -158,6 +158,9 @@
             var apiSecret = secretEl ? secretEl.value.trim() : "";
             if (secretEl) secretEl.value = ""; // never keep it in the page
             if (!/^wss:\/\//.test(url) || !apiKey || !apiSecret) {
+                var setupDetails = card.querySelector("[data-room-voice-lk-setup]");
+                if (setupDetails) setupDetails.open = true;
+                if (urlEl && !url) urlEl.focus();
                 status("Enter your LiveKit wss:// URL, API key and API secret.", true);
                 return Promise.resolve(null);
             }

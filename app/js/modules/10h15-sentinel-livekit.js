@@ -1,0 +1,2163 @@
+/* ================================================================
+   10h15-sentinel-livekit.js — Session room, Phase 3 seam 7
+   (2026-12-22): LiveKit voice lane — enable/disable, consent
+   relay, typed asks, join/mic/hold-to-talk, private help and
+   pair voice, facilitator bridge speech — extracted verbatim
+   from 10h-sentinel-room.js. Loaded before 10h in the bundle;
+   required directly under Node.
+   ================================================================ */
+(function () {
+    "use strict";
+
+    function create(deps) {
+        var agendaClockFromVoice = deps.agendaClockFromVoice;
+        var agentCapMeta = deps.agentCapMeta;
+        var agentCapStale = deps.agentCapStale;
+        var breakoutActive = deps.breakoutActive;
+        var directPeer = deps.directPeer;
+        var dispatchPrivateAnswerAsHost = deps.dispatchPrivateAnswerAsHost;
+        var echoFacilitatorWords = deps.echoFacilitatorWords;
+        var el = deps.el;
+        var focusTopic = deps.focusTopic;
+        var loadLivekitClient = deps.loadLivekitClient;
+        var normalizeVoiceDescriptor = deps.normalizeVoiceDescriptor;
+        var noteProviderDegrade = deps.noteProviderDegrade;
+        var ownBreakoutGroup = deps.ownBreakoutGroup;
+        var rememberVoiceHostKey = deps.rememberVoiceHostKey;
+        var rememberedVoiceHostKey = deps.rememberedVoiceHostKey;
+        var renderLive = deps.renderLive;
+        var restoreMcpBinding = deps.restoreMcpBinding;
+        var sendWhisper = deps.sendWhisper;
+        var setVoiceButtonError = deps.setVoiceButtonError;
+        var status = deps.status;
+        var sxTimers = deps.sxTimers;
+        var syncSkinOf = deps.syncSkinOf;
+        var topicLabel = deps.topicLabel;
+        var ui = deps.ui;
+        var normalizeShareConsent = deps.normalizeShareConsent;
+        var pairwiseKey = deps.pairwiseKey;
+        var publicId = deps.publicId;
+        var speakText = deps.speakText;
+        var stripForSpeech = deps.stripForSpeech;
+        var sxLocalStore = deps.sxLocalStore;
+        var voiceHostSessionLost = deps.voiceHostSessionLost;
+        var voicePlanFor = deps.voicePlanFor;
+        var voicePost = deps.voicePost;
+        var voiceRoomName = deps.voiceRoomName;
+        var voiceScopeFor = deps.voiceScopeFor;
+
+    /* Voice runtime (LiveKit client, token endpoint, remembered
+       host key, setup, beside-button errors, agent caps):
+       Phase 3 seam 5, 10h13-sentinel-voice-runtime.js. */
+    function enableVoice(card) {
+        var s = ui.session;
+        if (!s || s.role !== "host") return Promise.resolve(null);
+        /* Jason 2026-12-22 (room 6ZH5WY): Enable looked dead.
+           Voice was in fact joined live, but the button stayed
+           "Enable voice" after success, so every tap silently
+           re-registered a fresh session and churned the passes
+           the room was using. Already-on is a state, not a
+           re-register; auto-enable and a manual tap also raced
+           two registrations. Single-flight + already-on guard,
+           visible progress, and a beside-button error when
+           pass delivery fails instead of a silent null. */
+        var curV = normalizeVoiceDescriptor(s.voice);
+        if (curV && ui.voiceHost &&
+                ui.voiceHost.sessionId === curV.sessionId &&
+                ui.voiceHost.secret) {
+            status("Voice is already enabled for this room.");
+            renderLive(true);
+            return Promise.resolve(null);
+        }
+        if (ui._voiceEnabling) return ui._voiceEnabling;
+        var input = card && card.querySelector("[data-room-voice-key]");
+        var key = input ? input.value.trim() : "";
+        if (!key) key = rememberedVoiceHostKey();
+        ui._voiceEnableError = null;
+        if (!key) {
+            setVoiceButtonError("enable",
+                "Enter the host voice key first.");
+            return Promise.resolve(null);
+        }
+        status("Enabling voice\u2026");
+        ui._voiceEnabling = voicePost(s, { action: "host_register", tenant_key: key,
+            room: s.code, host_seat: s.me, skin: syncSkinOf(s) }).then(function (res) {
+            if (!res.ok) {
+                setVoiceButtonError("enable",
+                    res.error || "Voice could not be enabled.");
+                return null;
+            }
+            if (ui.session !== s) return null;
+            rememberVoiceHostKey(key);
+            if (input) input.value = "";
+            ui.voiceHost = { sessionId: res.session_id, secret: res.host_secret };
+            persistVoiceHost(s);
+            s.voice = normalizeVoiceDescriptor({ enabled: true,
+                sessionId: res.session_id, endpoint: "api/voice-token.php",
+                maxParticipants: res.max_participants });
+            if (s.info) s.info.voice = s.voice;
+            return s.post("info", s.info).then(function () {
+                return distributeVoiceCapabilities();
+            }).then(function (ok) {
+                if (!ok) {
+                    setVoiceButtonError("enable",
+                        "Voice registered, but voice passes " +
+                        "could not be delivered. Tap Enable " +
+                        "voice to retry.");
+                    return null;
+                }
+                status("Voice on under the host account. Guests join from their phones; subgroups hear only their subgroup.");
+                renderLive(true); return res;
+            });
+        }).catch(function () {
+            setVoiceButtonError("enable",
+                "Voice service unreachable; the room " +
+                "continues without voice.");
+            return null;
+        }).finally(function () {
+            ui._voiceEnabling = null;
+        });
+        return ui._voiceEnabling;
+    }
+    /* Voice on by default (Jason, 2026-12-21): the channel
+       exists without an audience button press. Host device
+       auto-enables from its remembered host key (the one thing
+       that cannot be conjured: a LiveKit account/key must exist
+       once); admitted seats auto-join muted listening, mic only
+       on hold/unmute. Host opt-out: Turn voice off. Audience
+       Leave voice is respected for that channel. Browser
+       autoplay may still require one tap before audio is
+       audible — join itself needs no press, mic permission is
+       only asked on unmute/hold. */
+    var VOICE_HOST_KEY = "sxVoiceHost.v1";
+    function persistVoiceHost(s) {
+        try {
+            if (!s || !ui.voiceHost) return;
+            sxLocalStore().set(VOICE_HOST_KEY, JSON.stringify({
+                roomCode: s.code, sessionId: ui.voiceHost.sessionId,
+                secret: ui.voiceHost.secret, ts: Date.now() }));
+        } catch (e) { /* memory only */ }
+    }
+    function restoreVoiceHost(s) {
+        try {
+            if (!s || s.role !== "host" || ui.voiceHost) return false;
+            var rec = JSON.parse(sxLocalStore().get(VOICE_HOST_KEY) || "null");
+            if (!rec || rec.roomCode !== s.code || !rec.sessionId ||
+                !rec.secret || !s.voice ||
+                s.voice.sessionId !== rec.sessionId) return false;
+            ui.voiceHost = { sessionId: rec.sessionId, secret: rec.secret };
+            relayVoiceConsent(s);
+            return true;
+        } catch (e) { return false; }
+    }
+    function maybeAutoVoice() {
+        var s = ui.session;
+        if (!s || s.rejected) return;
+        /* Facilitator connection survives refresh/reconnect
+           (Jason, 2026-12-21): reattach the persisted chat
+           binding on every render path, not only host-room
+           restore; no-ops once bound. */
+        restoreMcpBinding();
+        restoreVoiceHost(s);
+        /* Facilitator assignment heartbeat (Jason, 2026-12-21:
+           facilitator not hearing room speech): the server
+           assignment expires ~15 min after the last relay and
+           relays otherwise fire only on consent/veil events,
+           so a quiet room (or a host refresh) let it lapse and
+           the worker left — facilitator deaf while voice looked
+           on. While host voice is enabled, re-relay every
+           4 minutes; assignment_update extends expiry and
+           re-creates via assign_facilitator if already gone. */
+        if (s.role === "host" && s.voice && ui.voiceHost &&
+            Date.now() - (ui._voiceRelayAt || 0) > 240000) {
+            ui._voiceRelayAt = Date.now();
+            relayVoiceConsent(s);
+        }
+        if (!ui._byokRelayTimer &&
+            typeof setInterval === "function") {
+            /* BYOK brain round-trip: host must fetch generation
+               requests and return results promptly, not on the
+               4-minute heartbeat. */
+            ui._byokRelayTimer = setInterval(function () {
+                var cur = ui.session;
+                if (cur && cur.role === "host" && cur.voice &&
+                    ui.voiceHost &&
+                    parseStewardByok(stewardModelChoice()))
+                    relayVoiceConsent(cur);
+            }, 1500);
+        }
+        if (!ui._voiceRelayTimer &&
+            typeof setInterval === "function") {
+            ui._voiceRelayTimer = setInterval(function () {
+                var cur = ui.session;
+                if (cur && cur.role === "host" && cur.voice &&
+                    ui.voiceHost) {
+                    ui._voiceRelayAt = Date.now();
+                    relayVoiceConsent(cur);
+                }
+            }, 240000);
+        }
+        if (!ui._voiceOnlineHook && typeof window !== "undefined" &&
+            window.addEventListener) {
+            ui._voiceOnlineHook = true;
+            window.addEventListener("online", function () {
+                ui._voiceAutoJoinAt = 0;
+                ui._voiceAutoEnableAt = 0;
+                restoreMcpBinding();
+                relayVoiceConsent(ui.session);
+                maybeAutoVoice();
+            });
+        }
+        if (s.role === "host" && !s.voice &&
+            ui._voiceOptOutRoom !== s.code &&
+            rememberedVoiceHostKey() &&
+            Date.now() - (ui._voiceAutoEnableAt || 0) > 30000) {
+            /* Guard is a throttle, not a one-shot: a failed
+               auto-enable (refresh during relay trouble) must
+               retry, or voice/facilitator never come back. */
+            ui._voiceAutoEnableRoom = s.code;
+            ui._voiceAutoEnableAt = Date.now();
+            enableVoice(ui.root);
+            return;
+        }
+        /* Descriptor survived restore but the in-memory host
+           secret did not: re-register once from the remembered
+           key so leave/refresh/re-enable is seamless. Guarded
+           per session so a failure cannot loop; the manual
+           Re-enable / regenerate controls stay visible. */
+        var lostV = normalizeVoiceDescriptor(s.voice);
+        if (voiceHostSessionLost(s, lostV) &&
+            ui._voiceOptOutRoom !== s.code &&
+            rememberedVoiceHostKey()) {
+            var reKey = s.code + ":" + lostV.sessionId;
+            if (Date.now() - (ui._voiceAutoEnableAt || 0) > 30000) {
+                ui._voiceReRegisterKey = reKey;
+                ui._voiceAutoEnableAt = Date.now();
+                enableVoice(ui.root);
+                return;
+            }
+        }
+        /* Facilitator bridge survives refresh: if it was on for
+           this room on this device, restart it once voice is
+           back (agent capability or own joined room present). */
+        if (s.role === "host" && s.voice &&
+            !facilitatorBridgeState().on &&
+            facilitatorBridgeWanted(s.code) &&
+            Date.now() - (ui._bridgeAutoAt || 0) > 30000) {
+            var bScope = voiceScopeFor(s);
+            var bCap = ui.voiceAgentCaps &&
+                ui.voiceAgentCaps[bScope];
+            var bOwn = ui.voiceRoom &&
+                ui.voiceRoom.scope === bScope;
+            if (bCap || bOwn) {
+                ui._bridgeAutoAt = Date.now();
+                toggleFacilitatorBridge();
+            }
+        }
+        var scope = voiceChannelScope(s);
+        if (!scope || (s.role !== "host" && !s.admitted)) return;
+        var key = s.code + ":" + s.voice.sessionId + ":" + scope;
+        if (ui._voiceManualLeave === key) return;
+        if (ui.voiceRoom && ui.voiceRoom.scope === scope) return;
+        if (ui._voiceAutoJoinKey === key &&
+            Date.now() - (ui._voiceAutoJoinAt || 0) < 15000) return;
+        ui._voiceAutoJoinKey = key;
+        ui._voiceAutoJoinAt = Date.now();
+        toggleVoice();
+    }
+    function disableVoice() {
+        var s = ui.session;
+        if (!s || s.role !== "host") return Promise.resolve(null);
+        ui._voiceOptOutRoom = s.code;
+        leaveVoiceRoom();
+        s.voice = null; ui.voiceHost = null;
+        try { sxLocalStore().remove(VOICE_HOST_KEY); } catch (e) {}
+        if (s.info) s.info.voice = { enabled: false };
+        status("Voice off for this room. Enable voice in Host room controls to turn it back on.");
+        renderLive(true);
+        return s.info ? s.post("info", s.info).catch(function () { return null; })
+            : Promise.resolve(null);
+    }
+    function validVoicePass(cap, sessionId, scope) {
+        return !!(cap && cap.sessionId === sessionId && cap.scope === scope &&
+            typeof cap.capability === "string" && cap.capability &&
+            Number.isFinite(cap.expiresAt) && cap.expiresAt * 1000 > Date.now() + 1000);
+    }
+    function voiceEligible(s, id, scope) {
+        return !!scope && voicePlanFor(s).some(function (batch) {
+            return batch.scope === scope && batch.seats.some(function (seat) {
+                return seat.kind === "person" && seat.id === id;
+            });
+        });
+    }
+    async function postVoice(s, id, body) {
+        var peer = directPeer(s, id);
+        var key = await pairwiseKey(s.pair.privateKey, peer);
+        if (ui.session !== s || !s.voice || s.voice.sessionId !== body.sessionId ||
+            publicId(peer) !== publicId(directPeer(s, id)) ||
+            (s.role === "host" ? !voiceEligible(s, id, body.scope) :
+                !s.admitted || s.hostId !== id || voiceScopeFor(s) !== body.scope)) throw Error("Voice seat changed");
+        return s.post("voice", body, id, key);
+    }
+    function voiceAfterAdmission(s, id) {
+        if (s !== ui.session || !s.voice || !s.voice.enabled || !id) return;
+        var batch = voicePlanFor(s).find(b => b.seats.some(x => x.kind === "person" && x.id === id));
+        if (!batch) return;
+        var recent = s.voiceIssues || (s.voiceIssues = new Map());
+        var last = recent.get(id);
+        var tag = JSON.stringify([s.voice.sessionId, batch.scope, s.breakout && s.breakout.seq]);
+        if (last && last.tag === tag && (last.busy || Date.now() - last.time < 1000)) return last.promise;
+        var record = { tag: tag, time: Date.now(), busy: true };
+        recent.set(id, record);
+        record.promise = distributeVoiceCapabilities(id).finally(function () { record.busy = false; });
+        return record.promise;
+    }
+    function voiceConsentVanillaOk(s) {
+        var skin = syncSkinOf(s);
+        return /^[a-z0-9][a-z0-9_-]{0,63}$/.test(skin) &&
+            !/(^|[-_])(sex|kink|fetish|erotic|adult|nsfw|porn)/.test(skin) &&
+            skin !== "sexcapades" && skin !== "sex";
+    }
+    function voiceConsentSeatVeiled(s, id) {
+        var m = s && s.members && s.members[id];
+        if (!m || m.veil) return true;
+        var share = normalizeShareConsent(m.share, s.info);
+        return !!share.veiled;
+    }
+    function voiceConsentRecord(s, id) {
+        // Jason, 2026-12-21: facilitator hearing is inherent to
+        // group voice, not a per-seat option — speaking to the
+        // group means the facilitator hears, or it talks over
+        // people. No toggle. Veiled seats are heard anonymously
+        // (plan name is "a participant"). A private word goes
+        // through side conversation, not whole-room voice.
+        // Vanilla-law gate remains for adult maps.
+        return !!(s && s.members && s.members[id] &&
+            voiceConsentVanillaOk(s));
+    }
+    function voiceConsentSeats(s, batch) {
+        return batch.seats.filter(x => x.kind === "person")
+            .map(x => ({ id: x.id, name: x.name,
+                veiled: voiceConsentSeatVeiled(s, x.id),
+                consentGranted: voiceConsentRecord(s, x.id) }));
+    }
+    /* Typed Steward asks (2026-12-21): stable ask ids ride
+       the assignment feed (start/update/duplicate-poll all
+       dedupe worker-side by id). Steward-alone answers come
+       back relayed:false through the sealed return channel
+       and route pairwise to the asker only — never rendered,
+       logged, echoed, or broadcast on the host. Group answers
+       are spoken by the worker; their text echoes in chat
+       and the transcript feed. */
+    /* Current-topic steering for the voice worker (Jason
+       2026-12-22: facilitator riffed on 'what', never the
+       topic). Focus topic, else first agenda topic — looked
+       up in the catalog, NOT only s.questions (agenda topics
+       absent there dropped the topic from the start cue).
+       Carries label, question, poles so replies discuss the
+       actual map topic. */
+    function roomTopicContext(s) {
+        if (!s) return null;
+        var tid = s.focus && s.focus.topicId ? s.focus.topicId
+            : (s.agenda && s.agenda.topicIds &&
+                s.agenda.topicIds.length
+                ? s.agenda.topicIds[0] : null);
+        if (!tid) return null;
+        /* Name only, never the identifier: the worker
+           speaks what it is given (Jason 2026-12-22). */
+        var label = topicLabel(tid);
+        var parts = ["Topic: " +
+            (label && label !== tid ? label
+                : "the current map topic") + "."];
+        try {
+            var info = window.SX &&
+                typeof window.SX.sxCanonicalTopicInfo ===
+                    "function"
+                ? window.SX.sxCanonicalTopicInfo(tid) : null;
+            var q = info && (info.question ||
+                (info.topic && info.topic.question));
+            if (q) parts.push("Question: " +
+                String(q).slice(0, 200));
+            var poles = info && info.topic &&
+                Array.isArray(info.topic.poles) &&
+                info.topic.poles.length
+                ? info.topic.poles
+                : (info && info.poles) || [];
+            var labels = poles.map(function (pp) {
+                return pp && (pp.label || pp.key); })
+                .filter(Boolean);
+            if (!labels.length && info && info.topic &&
+                    (info.topic.give_label ||
+                        info.topic.receive_label))
+                labels = [info.topic.give_label,
+                    info.topic.receive_label].filter(Boolean);
+            if (labels.length) parts.push("Poles: " +
+                labels.join(" / ") + ".");
+        } catch (e) { /* label alone still steers */ }
+        var next = ((s.agenda && s.agenda.topicIds) || [])
+            .filter(function (id) { return id !== tid; })
+            .slice(0, 3).map(topicLabel);
+        if (next.length) parts.push("Coming up: " +
+            next.join(", ") + ".");
+        return { topicId: tid,
+            text: parts.join(" ").slice(0, 800) };
+    }
+    /* Steward brain selector (Jason 2026-12-22): room
+       setup, host only. Choice stored on host device,
+       relayed like topic_context; worker applies per
+       session. BYOK custom id rides worker-env endpoint/
+       key — browser broker keys never travel. */
+    var STEWARD_MODELS = [
+        ["", "Default (worker setting)"],
+        ["openai/gpt-4.1-mini", "GPT-4.1 mini — cheap, fast"],
+        ["openai/gpt-5-mini", "GPT-5 mini — smarter"],
+        ["openai/gpt-4.1", "GPT-4.1 — full"],
+        ["openai/gpt-5", "GPT-5 — flagship, slower/pricier"],
+        ["__custom__", "BYOK — ai-keys broker keys…"]];
+    function stewardModelChoice() {
+        try { return String(sxLocalStore()
+            .get("sxStewardModel") || ""); }
+        catch (e) { return ""; }
+    }
+    function setStewardModelChoice(m) {
+        var s = String(m || "").trim().slice(0, 120);
+        if (!/^[A-Za-z0-9][A-Za-z0-9._:\/-]*$/.test(s)) s = "";
+        try { sxLocalStore().set("sxStewardModel", s);
+            /* Remember provider+model on this device
+               separately (Jason 2026-12-22), so switching
+               brain away and back restores the BYOK pick. */
+            if (/^byok:[a-z]+:.+$/.test(s))
+                sxLocalStore().set("sxStewardByok", s); }
+        catch (e) { /* session still relays below */ }
+        var sess = ui.session;
+        if (sess) { sess._stewardModelSent = {};
+            if (sess.role === "host") relayVoiceConsent(sess); }
+        return s;
+    }
+    /* BYOK brain (Jason 2026-12-22): provider + model variant
+       chosen here; generation runs in this browser through the
+       ai-keys broker with its stored keys — keys never leave
+       the broker origin. Worker sends byok_llm_request, host
+       answers byok_llm_result with the generated text. */
+    function parseStewardByok(m) {
+        var x = /^byok:([a-z]+):(.+)$/.exec(String(m || ""));
+        return x ? { provider: x[1], model: x[2] } : null;
+    }
+    function stewardByokChoice(provider, model) {
+        return "byok:" + provider + ":" + model;
+    }
+    function rememberedStewardByok() {
+        try { return parseStewardByok(
+            sxLocalStore().get("sxStewardByok")); }
+        catch (e) { return null; }
+    }
+    var byokHandled = {};
+    function handleByokRequest(ans, scope) {
+        if (byokHandled[ans.id]) return;
+        byokHandled[ans.id] = true;
+        var req = null;
+        try { req = JSON.parse(ans.answerText); } catch (e) {}
+        var core = window.SX && window.SX.sxAiByokCore;
+        var done = function (text) {
+            queueTypedAsk({ id: ans.id,
+                audience: "byok_llm_result", scope: scope,
+                text: String(text || "byok_error:byok_empty")
+                    .slice(0, 3900) });
+            relayVoiceConsent(ui.session);
+        };
+        if (!req || !core || !core.sxBrokerGenerate)
+            return done("byok_error:byok_broker_unavailable");
+        var msgs = (req.transcript || []).map(function (t) {
+            return { role: t.who === "facilitator"
+                ? "assistant" : "user",
+                content: t.who + ": " + t.text }; });
+        msgs.push({ role: "user", content:
+            (req.speaker || "participant") + ": " + req.text });
+        /* Jason 2026-12-22: Gemini key "not serving". This path
+           skipped the legacy-key migration Scribe/Setter run,
+           dropped the system prompt for Gemini (broker needs
+           useGeminiSystemInstruction), and capped output at
+           160 tokens — Gemini thinking models spend that
+           thinking and return empty, mislabelled no-key. */
+        var gen = function () {
+            return core.sxBrokerGenerate({
+                provider: req.provider, model: req.model,
+                systemPrompt: req.system || "",
+                useGeminiSystemInstruction: true,
+                messages: msgs, temperature: 0.4,
+                maxTokens: Math.max(req.maxTokens || 160,
+                    req.provider === "gemini" ? 1024 : 400) });
+        };
+        (core.sxMigrateLocalKeysToBroker
+            ? core.sxMigrateLocalKeysToBroker()
+            : Promise.resolve()).then(gen).then(function (r) {
+            if (!r)
+                return done("byok_error:no_" + req.provider +
+                    "_key_in_broker");
+            if (!r.totalText)
+                return done("byok_error:byok_empty_reply");
+            done(r.totalText);
+        }).catch(function (e) {
+            done("byok_error:" + String(
+                (e && e.message) || "byok_generate_failed")
+                .replace(/[^A-Za-z0-9 _.:-]/g, "")
+                .slice(0, 80)); });
+    }
+    function queueTypedAsk(ask) {
+        var s = ui.session;
+        if (!s || !ask || !ask.id || !ask.text) return false;
+        s._typedAskQueue = s._typedAskQueue || [];
+        if (s._typedAskQueue.some(function (a) {
+                return a.id === ask.id;
+            })) return false;
+        s._typedAskQueue.push({
+            id: String(ask.id).slice(0, 80),
+            seat_id: ask.seat_id || ask.senderId || s.me,
+            audience: ask.audience === "steward_only"
+                ? "steward_only"
+                : ask.audience === "start_cue"
+                ? "start_cue"
+                : ask.audience === "steward_model"
+                ? "steward_model"
+                : ask.audience === "byok_llm_result"
+                ? "byok_llm_result" : "group",
+            steward_model: ask.steward_model !== undefined
+                ? ask.steward_model : stewardModelChoice(),
+            anonymous: !!ask.anonymous,
+            topic_id: ask.topic_id || ask.topicId ||
+                (roomTopicContext(s) || {}).topicId || null,
+            topic_context: ask.topic_context ||
+                (roomTopicContext(s) || {}).text || "",
+            scope: ask.scope || voiceScopeFor(s) || "whole",
+            text: String(ask.text).slice(0,
+                ask.audience === "byok_llm_result" ? 3900 : 1000)
+        });
+        if (s.role === "host" &&
+                /\b(widget|surface|show|open|bring up)\b[^.?!]{0,40}\b(topic|widget)\b|\btopic widget\b/i
+                    .test(String(ask.text || "")))
+            surfaceTopicWidget();
+        if (s.role === "host") {
+            relayVoiceConsent(s);
+            /* Answer fetch follow-ups: the worker answers on
+               its next poll; re-relay shortly to collect the
+               sealed return instead of waiting for heartbeat. */
+            [4000, 12000, 25000, 40000].forEach(function (ms) {
+                var timer = sxTimers().setTimeout(function () {
+                    if (ui.session === s) relayVoiceConsent(s);
+                }, ms);
+                if (timer && typeof timer.unref === "function") {
+                    timer.unref();
+                }
+            });
+        }
+        return true;
+    }
+    /* Room auto-start (Jason, 2026-12-22): facilitator voice
+       connected, or agenda playback started, is the cue for
+       the Steward (actor) to begin speaking for the director
+       instead of waiting in silence. One cue per scope per
+       90s so bridge + playback together open once. The cue
+       rides the typed-ask channel marked start_cue: not
+       participant words, never relayed as such. */
+    /* Surface the topic widget (Jason 2026-12-22: asked
+       twice, never surfaced): focus the current/first
+       agenda topic so every phone shows its widget, and
+       open the widget disclosure on this device. */
+    function surfaceTopicWidget() {
+        var s = ui.session;
+        if (!s || s.role !== "host") return false;
+        try { sxLocalStore().set(
+            "sxWidgetDisclosureOpen", "1"); }
+        catch (e) { /* default open stands */ }
+        var ctx = roomTopicContext(s);
+        if (ctx && (!s.focus ||
+                s.focus.topicId !== ctx.topicId))
+            focusTopic(ctx.topicId, { source: "host" });
+        else renderLive(true);
+        return !!ctx;
+    }
+    function cueRoomStart(source) {
+        var s = ui.session;
+        if (!s || s.role !== "host" || !s.voice ||
+                !s.voice.enabled) return false;
+        surfaceTopicWidget();
+        var scope = voiceScopeFor(s) || "whole";
+        var now = Date.now();
+        s._roomStartCueAt = s._roomStartCueAt || {};
+        if (now - (s._roomStartCueAt[scope] || 0) < 90000)
+            return false;
+        s._roomStartCueAt[scope] = now;
+        var ctx = roomTopicContext(s);
+        var text = "Begin now (" + source + "). " +
+            (ctx ? ctx.text + " " : "") +
+            "Open by discussing the topic itself: what is " +
+            "interesting or contested about it, the main " +
+            "poles and reasons, and one substantive question " +
+            "for the room. Welcome is one clause only — no " +
+            "generic moderation. Do not wait to be spoken to.";
+        return queueTypedAsk({
+            id: "startcue-" + scope + "-" + now,
+            audience: "start_cue", scope: scope,
+            topic_id: ctx ? ctx.topicId : null,
+            topic_context: ctx ? ctx.text : "",
+            text: text });
+    }
+    function typedAsksForScope(s, scope) {
+        var asks = (s._typedAskQueue || []).filter(
+            function (a) {
+                return !a.scope || a.scope === scope;
+            }).map(function (a) {
+                return { id: a.id, seat_id: a.seat_id,
+                    audience: a.audience,
+                    anonymous: a.anonymous,
+                    topic_id: a.topic_id,
+                    topic_context: a.topic_context || "",
+                    steward_model: a.steward_model !== undefined
+                        ? a.steward_model
+                        : stewardModelChoice(),
+                    text: a.text };
+            });
+        /* Focus/agenda moved since last relay: silent context
+           update so voice turns re-anchor on the new topic
+           without waiting for a typed ask. Cleared only when
+           the relay confirms (clearSentTypedAsks). */
+        var ctx = roomTopicContext(s);
+        s._topicCtxSent = s._topicCtxSent || {};
+        if (ctx && s._topicCtxSent[scope] !== ctx.text) {
+            s._topicCtxPending = s._topicCtxPending || {};
+            if (!s._topicCtxPending[scope] ||
+                    s._topicCtxPending[scope].topic_context !==
+                        ctx.text)
+                s._topicCtxPending[scope] = {
+                    id: "topicctx-" + scope + "-" +
+                        ctx.topicId + "-" + Date.now(),
+                    seat_id: s.me, audience: "topic_context",
+                    anonymous: false, topic_id: ctx.topicId,
+                    topic_context: ctx.text,
+                    text: ctx.text };
+            asks.push(s._topicCtxPending[scope]);
+        }
+        var model = stewardModelChoice();
+        s._stewardModelSent = s._stewardModelSent || {};
+        if (s.role === "host" &&
+                s._stewardModelSent[scope] !== model) {
+            s._stewardModelPending =
+                s._stewardModelPending || {};
+            if (!s._stewardModelPending[scope] ||
+                    s._stewardModelPending[scope]
+                        .steward_model !== model)
+                s._stewardModelPending[scope] = {
+                    id: "stewardmodel-" + scope + "-" +
+                        Date.now(),
+                    seat_id: s.me,
+                    audience: "steward_model",
+                    anonymous: false, topic_id: null,
+                    topic_context: "",
+                    steward_model: model,
+                    text: "steward_model:" +
+                        (model || "default") };
+            asks.push(s._stewardModelPending[scope]);
+        }
+        return asks;
+    }
+    function clearSentTypedAsks(s, sent) {
+        var ids = {};
+        (sent || []).forEach(function (a) { ids[a.id] = true; });
+        if (s._topicCtxPending) {
+            s._topicCtxSent = s._topicCtxSent || {};
+            Object.keys(s._topicCtxPending).forEach(
+                function (scope) {
+                    var pend = s._topicCtxPending[scope];
+                    if (pend && ids[pend.id]) {
+                        s._topicCtxSent[scope] =
+                            pend.topic_context;
+                        delete s._topicCtxPending[scope];
+                    }
+                });
+        }
+        if (s._stewardModelPending) {
+            s._stewardModelSent = s._stewardModelSent || {};
+            Object.keys(s._stewardModelPending).forEach(
+                function (scope) {
+                    var pend = s._stewardModelPending[scope];
+                    if (pend && ids[pend.id]) {
+                        s._stewardModelSent[scope] =
+                            pend.steward_model;
+                        delete s._stewardModelPending[scope];
+                    }
+                });
+        }
+        s._typedAskQueue = (s._typedAskQueue || []).filter(
+            function (a) { return !ids[a.id]; });
+    }
+    function processTypedAnswers(answers, scope) {
+        var s = ui.session;
+        if (!s || !Array.isArray(answers)) return 0;
+        var handled = 0;
+        var ackIds = [];
+        var jobs = [];
+        answers.forEach(function (ans) {
+            if (!ans || !ans.id || !ans.answerText) return;
+            handled++;
+            if (ans.audience === "byok_llm_request") {
+                handleByokRequest(ans, scope);
+                ackIds.push(ans.id);
+                return;
+            }
+            if (ans.audience === "steward_only") {
+                if (ans.relayed === true) {
+                    /* Refused outright, never routed; ack so
+                       the poison row stops replaying. */
+                    ackIds.push(ans.id);
+                    return;
+                }
+                /* Sealed to the asker only. No status text,
+                   no feed, no chat, no log of the words.
+                   Ack only after routing succeeds — unacked
+                   answers replay instead of being lost. */
+                jobs.push(dispatchPrivateAnswerAsHost({
+                    seat_id: ans.seat_id, ask_id: ans.id,
+                    text: ans.answerText
+                }).then(function (res) {
+                    if (res && res.ok) ackIds.push(ans.id);
+                }).catch(function () { return null; }));
+                return;
+            }
+            s._typedGroupAnswers = s._typedGroupAnswers || [];
+            if (!s._typedGroupAnswers.some(function (a) {
+                    return a.id === ans.id;
+                })) {
+                s._typedGroupAnswers.push({ id: ans.id,
+                    text: String(ans.answerText).slice(0, 2000),
+                    at: new Date().toISOString() });
+            }
+            echoFacilitatorWords({ id: ans.id,
+                clientId: "typed-" + ans.id,
+                text: String(ans.answerText).slice(0, 1200),
+                at: new Date().toISOString() });
+            ackIds.push(ans.id);
+        });
+        if (handled) renderLive(true);
+        Promise.all(jobs).then(function () {
+            var host = ui.voiceHost;
+            if (!ackIds.length || !host || !s.voice ||
+                    host.sessionId !== s.voice.sessionId) return;
+            return voicePost(s, {
+                action: "typed_answers_ack",
+                session_id: host.sessionId,
+                host_secret: host.secret,
+                scope: scope || voiceScopeFor(s) || "whole",
+                typed_answer_acks: ackIds
+            }).catch(function () { return null; });
+        }).catch(function () { return null; });
+        return handled;
+    }
+    /* Worker-spoken facilitator lines (2026-12-21): relayed
+       via host_comment, surfaced on the host MCP poll as
+       facilitator_lines. Echo in chat (broadcast to every
+       phone by echoFacilitatorWords) and the transcript
+       feed, deduped by the worker's unique client id.
+       Echo only — never re-synthesized. */
+    function echoWorkerFacilitatorLines(lines) {
+        var s = ui.session;
+        if (!s || !Array.isArray(lines)) return 0;
+        s._workerFacilitatorLines =
+            s._workerFacilitatorLines || [];
+        var added = 0;
+        lines.forEach(function (line) {
+            if (!line || !line.client_comment_id ||
+                    !line.text) return;
+            if (s._workerFacilitatorLines.some(function (x) {
+                    return x.id === line.client_comment_id;
+                })) return;
+            var rec = { id: line.client_comment_id,
+                text: String(line.text).slice(0, 1200),
+                at: line.at || new Date().toISOString() };
+            s._workerFacilitatorLines.push(rec);
+            if (s._workerFacilitatorLines.length > 30)
+                s._workerFacilitatorLines =
+                    s._workerFacilitatorLines.slice(-30);
+            echoFacilitatorWords({ id: rec.id,
+                clientId: rec.id, text: rec.text,
+                at: rec.at });
+            added++;
+        });
+        if (added) renderLive(true);
+        return added;
+    }
+    async function relayVoiceConsent(s) {
+        var host = ui.voiceHost;
+        if (!s || s.role !== "host" || !host || !s.voice ||
+            host.sessionId !== s.voice.sessionId) return false;
+        var plan = voicePlanFor(s);
+        await Promise.all(plan.map(async function (batch) {
+            var seats = voiceConsentSeats(s, batch);
+            var bind = ui.mcp && ui.mcp.bindingId && !ui.mcp.stopped
+                ? { binding_id: ui.mcp.bindingId,
+                    host_secret: ui.mcp.hostSecret } : null;
+            var typedAsks = typedAsksForScope(s, batch.scope);
+            var res = await voicePost(s, { action: "assignment_update",
+                session_id: host.sessionId, host_secret: host.secret,
+                scope: batch.scope, skin: syncSkinOf(s),
+                mcp_binding: bind, typed_asks: typedAsks,
+                seats: seats }).catch(() => null);
+            if (res && res.ok) {
+                clearSentTypedAsks(s, typedAsks);
+                processTypedAnswers(res.typed_answers, batch.scope);
+            }
+            if (!res || !res.ok || !res.updated) {
+                var res2 = await voicePost(s, { action: "assign_facilitator",
+                    session_id: host.sessionId, host_secret: host.secret,
+                    scope: batch.scope, skin: syncSkinOf(s),
+                    mcp_binding: bind, typed_asks: typedAsks,
+                    seats: seats }).catch(() => null);
+                if (res2 && res2.ok) {
+                    clearSentTypedAsks(s, typedAsks);
+                    processTypedAnswers(res2.typed_answers, batch.scope);
+                }
+            }
+        }));
+        return true;
+    }
+    function recordVoiceConsent(s, id, granted) {
+        if (!s || s.role !== "host") return false;
+        s.voiceConsent = s.voiceConsent || {};
+        // Legacy consent messages no longer change anything:
+        // group-voice facilitator hearing is inherent.
+        s.voiceConsent[id] = voiceConsentRecord(s, id);
+        relayVoiceConsent(s);
+        if (ui.session === s) renderLive(true);
+        return s.voiceConsent[id];
+    }
+    // Veil transitions re-relay assignment_update promptly so
+    // the worker's attribution switches to/from anonymous.
+    function voiceConsentVeilRevoke(s, id) {
+        // Any Veil transition relays host-authenticated gate
+        // state to the server, consent or not: private voice
+        // derives Veil server-side, so stale state must not
+        // outlive the transition in either direction.
+        if (!s || s.role !== "host") return false;
+        s.voiceConsent = s.voiceConsent || {};
+        relayVoiceConsent(s);
+        if (ui.session === s) renderLive(true);
+        return true;
+    }
+    // Own seat veiling changes attribution only; facilitator
+    // hearing in group voice is inherent either way.
+    function voiceConsentOwnVeilRevoke(s) { return false; }
+    async function distributeVoiceCapabilities(targetId) {
+        var s = ui.session, host = ui.voiceHost;
+        if (!s || s.role !== "host" || !host || !normalizeVoiceDescriptor(s.voice) ||
+            host.sessionId !== s.voice.sessionId) return false;
+        try {
+            var plan = voicePlanFor(s);
+            if (targetId) plan = plan.map(b => ({ scope: b.scope,
+                seats: b.seats.filter(x => x.kind === "person" && x.id === targetId) })).filter(b => b.seats.length);
+            if (!plan.length) return false;
+            await Promise.all(plan.map(async function (batch) {
+                var res = await voicePost(s, { action: "issue", session_id: host.sessionId,
+                    skin: syncSkinOf(s),
+                    host_secret: host.secret, scope: batch.scope,
+                    seats: batch.seats.map(function (seat) {
+                        return seat.kind === "person"
+                            ? Object.assign({}, seat, {
+                                /* 2026-12-21 live break: issue
+                                   seats carried no consent, so
+                                   every token said consent:false
+                                   and the worker dropped audio. */
+                                consentGranted:
+                                    voiceConsentRecord(s, seat.id),
+                                veiled: voiceConsentSeatVeiled(s, seat.id) })
+                            : seat;
+                    }) });
+                if (!res.ok || !Array.isArray(res.capabilities)) throw Error("Issue failed");
+                await Promise.all(batch.seats.map(async function (seat) {
+                    var c = res.capabilities.find(x => x.seat === seat.id && x.kind === seat.kind && x.scope === batch.scope);
+                    if (!c || !c.capability || ui.session !== s || host !== ui.voiceHost ||
+                        !s.voice || s.voice.sessionId !== host.sessionId ||
+                        !voicePlanFor(s).some(b => b.scope === batch.scope &&
+                            b.seats.some(x => x.id === seat.id && x.kind === seat.kind && x.name === seat.name))) throw Error("Stale issue");
+                    if (seat.kind === "agent") {
+                        ui.voiceAgentCaps = ui.voiceAgentCaps || {};
+                        ui.voiceAgentCaps[c.scope] = c.capability;
+                        ui.voiceAgentCapMeta =
+                            ui.voiceAgentCapMeta || {};
+                        ui.voiceAgentCapMeta[c.scope] = {
+                            expiresAt: c.expires_at || null,
+                            issuedAt: Date.now(), spent: false
+                        };
+                        return;
+                    }
+                    var pass = { capability: c.capability, scope: c.scope, sessionId: host.sessionId, expiresAt: c.expires_at };
+                    if (!validVoicePass(pass, host.sessionId, batch.scope)) throw Error("Invalid pass");
+                    if (c.seat === s.me) s.voiceCapability = pass;
+                    else await postVoice(s, c.seat, pass);
+                }));
+            }));
+            /* Assignment feed: enqueue facilitator assignment(s)
+               server-side. Agent capability is issued by the
+               server and claimed only by the authenticated
+               worker; facilitator hearing inherent to group voice;
+               Veiled seats anonymous. */
+            await Promise.all(plan.map(function (batch) {
+                var typedAsks = typedAsksForScope(s, batch.scope);
+                return voicePost(s, { action: "assign_facilitator",
+                    session_id: host.sessionId, host_secret: host.secret,
+                    scope: batch.scope, skin: syncSkinOf(s),
+                    typed_asks: typedAsks,
+                    mcp_binding: ui.mcp && ui.mcp.bindingId &&
+                        !ui.mcp.stopped
+                        ? { binding_id: ui.mcp.bindingId,
+                            host_secret: ui.mcp.hostSecret } : null,
+                    seats: voiceConsentSeats(s, batch) })
+                    .then(function (res) {
+                        if (res && res.ok) {
+                            clearSentTypedAsks(s, typedAsks);
+                            processTypedAnswers(
+                                res.typed_answers, batch.scope);
+                        }
+                        return res;
+                    })
+                    .catch(function () { return null; });
+            }));
+            return true;
+        } catch (_) {
+            if (s === ui.session) status("Voice pass delivery incomplete. Check the host connection and retry Join on the affected device.", true);
+            return false;
+        }
+    }
+    function leaveVoiceRoom() {
+        if (ui.voiceHelp) endPrivateHelp(true);
+        var vr = ui.voiceRoom;
+        if (vr) vr.manualLeave = true;
+        ui.voiceRoom = null;
+        if (vr && vr.room && typeof vr.room.disconnect === "function") {
+            try { vr.room.disconnect(); } catch (e) { /* already gone */ }
+        }
+    }
+    function toggleVoice() {
+        var s = ui.session;
+        ui._voiceJoinError = null;
+        if (!s || !s.voice || !s.voice.enabled) {
+            setVoiceButtonError("join",
+                "Voice is not enabled for this room yet.");
+            return Promise.resolve(null);
+        }
+        if (s.voiceJoining) return s.voiceJoining;
+        if (ui.voiceRoom) {
+            ui._voiceManualLeave = s.code + ":" +
+                (s.voice && s.voice.sessionId) + ":" + ui.voiceRoom.scope;
+            leaveVoiceRoom(); renderLive(true);
+            status("Left voice. The room and widgets continue.");
+            return Promise.resolve(null);
+        }
+        s.voiceJoining = joinVoice(s).finally(function () { s.voiceJoining = null; });
+        return s.voiceJoining;
+    }
+    async function joinVoice(s) {
+        var scope = voiceScopeFor(s), sid = s.voice.sessionId, room;
+        function current() {
+            return ui.session === s && sid && scope && s.voice && s.voice.sessionId === sid &&
+                s.voice.enabled && scope === voiceScopeFor(s) &&
+                (s.role === "host" ? voiceEligible(s, s.me, scope) : s.admitted && !s.rejected);
+        }
+        if (!current()) {
+            setVoiceButtonError("join",
+                "Voice requires admission and a current " +
+                "room assignment.");
+            return null;
+        }
+        try {
+            var LK, res;
+            for (var attempt = 0; attempt < 3 && current(); attempt++) {
+                if (!validVoicePass(s.voiceCapability, sid, scope)) {
+                    status("Requesting a voice pass from the host (" + (attempt + 1) + "/3)…");
+                    try {
+                        if (s.role === "host") await voiceAfterAdmission(s, s.me);
+                        else await postVoice(s, s.hostId, { action: "request", sessionId: sid, scope: scope });
+                    } catch (_) { /* retry only while this assignment remains current */ }
+                    for (var tick = 0; tick < 20 && current() && !validVoicePass(s.voiceCapability, sid, scope); tick++)
+                        await new Promise(resolve => /* raw timer: must survive bfcache/pagehide — bounded poll: voice-pass request wait, max 3x20 ticks */ setTimeout(resolve, 200));
+                }
+                if (!current()) return null;
+                if (!validVoicePass(s.voiceCapability, sid, scope)) continue;
+                status("Joining voice with microphone off…");
+                LK = await loadLivekitClient();
+                if (!current()) return null;
+                var cap = s.voiceCapability;
+                if (!validVoicePass(cap, sid, scope)) continue;
+                s.voiceCapability = null;
+                res = await voicePost(s, { action: "join_token", capability: cap.capability });
+                if (!current()) return null;
+                if (res.ok) break;
+                if (res.code !== "bad_capability") {
+                    setVoiceButtonError("join",
+                        res.error || "Voice join refused.");
+                    return null;
+                }
+            }
+            if (!res || !res.ok) {
+                if (current()) setVoiceButtonError("join",
+                    "No current voice pass. Keep the host " +
+                    "online, check admission, then retry Join.");
+                return null;
+            }
+            if (res.scope !== scope || res.voice_room !== voiceRoomName(s.code, scope)) {
+                setVoiceButtonError("join",
+                    "Voice room changed. Check your " +
+                    "assignment and retry Join.");
+                return null;
+            }
+            if (res.capability_next && !s.voiceCapability) {
+                s.voiceCapability = Object.assign({}, cap, { capability: String(res.capability_next) });
+            }
+            room = new LK.Room({ adaptiveStream: true, dynacast: true });
+            if (LK.RoomEvent && LK.RoomEvent.TrackSubscribed) {
+                room.on(LK.RoomEvent.TrackSubscribed, function (track, publication, participant) {
+                    /* Own facilitator bridge track arrives back
+                       delayed over the clean local monitor:
+                       double audio, farting stutter tail on host
+                       speakers (Jason, 2026-12-22). Host hears
+                       the monitor; never attach our own bridge
+                       track. Guests (bridge off) still attach. */
+                    if (participant &&
+                            /^facilitator-/.test(String(
+                                participant.identity || "")) &&
+                            facilitatorBridgeState().on)
+                        return;
+                    if (track && track.kind === "audio" && track.attach) {
+                        var el = track.attach();
+                        el.setAttribute("data-room-voice-audio", "");
+                        el.autoplay = true; el.playsInline = true;
+                        document.body.appendChild(el);
+                        // attach() alone can sit paused under autoplay
+                        // policy when the track arrives after the tap
+                        // gesture expired: facilitator published, host
+                        // heard nothing (2026-12-21 live bug).
+                        if (el.play) el.play().catch(function () {
+                            status("Voice audio is blocked by the browser " +
+                                "autoplay policy — tap Leave voice, then " +
+                                "Join voice again.", true);
+                        });
+                    }
+                });
+                room.on(LK.RoomEvent.TrackUnsubscribed, function (track) {
+                    if (track && track.detach) track.detach().forEach(function (el) { el.remove(); });
+                });
+            }
+            await room.connect(res.livekit_url, res.token);
+            if (!current()) { room.disconnect(); return null; }
+            ui.voiceRoom = { room: room, scope: scope, muted: true, voiceRoom: res.voice_room };
+            ui._voiceReconnects = 0;
+            if (LK.RoomEvent && LK.RoomEvent.Disconnected) {
+                var vrRef = ui.voiceRoom;
+                room.on(LK.RoomEvent.Disconnected, function () {
+                    if (vrRef.manualLeave || ui.voiceRoom !== vrRef) return;
+                    /* Dropped connection: clear the stale room so
+                       auto-join can rejoin (it previously saw a
+                       matching scope forever and never retried),
+                       re-relay the facilitator assignment, and
+                       rejoin with backoff. Manual leave and
+                       opt-out are still respected. */
+                    ui.voiceRoom = null;
+                    ui._voiceAutoJoinAt = 0;
+                    ui._voiceReconnects = (ui._voiceReconnects || 0) + 1;
+                    status("Voice connection dropped — reconnecting…");
+                    renderLive(true);
+                    var delay = Math.min(30000,
+                        2000 * ui._voiceReconnects);
+                    setTimeout(function () {
+                        restoreMcpBinding();
+                        relayVoiceConsent(ui.session);
+                        maybeAutoVoice();
+                    }, delay);
+                });
+                if (LK.RoomEvent.Reconnected) {
+                    room.on(LK.RoomEvent.Reconnected, function () {
+                        ui._voiceReconnects = 0;
+                        restoreMcpBinding();
+                        relayVoiceConsent(ui.session);
+                        status("Voice reconnected — facilitator " +
+                            "connection restored.");
+                        renderLive(true);
+                    });
+                }
+            }
+            renderLive(true);
+            status("Joined voice. Microphone off until you choose Unmute.");
+            return res;
+        } catch (e) {
+            if (room) room.disconnect();
+            if (ui.session === s) status(e && /^livekit_/.test(e.message || "")
+                ? "Voice client could not be verified; the room continues without voice."
+                : "Voice join failed. Check your connection and retry Join.", true);
+            return null;
+        }
+    }
+    async function setVoiceMic(vr, on) {
+        if (!vr || !vr.room || !vr.room.localParticipant) return false;
+        try {
+            await vr.room.localParticipant.setMicrophoneEnabled(on);
+            if (ui.voiceRoom === vr) { vr.muted = !on; renderLive(true); }
+            return true;
+        } catch (_) {
+            status("Microphone change failed. Check permission or leave voice.", true);
+            return false;
+        }
+    }
+    async function toggleVoiceMute() {
+        var vr = ui.voiceRoom;
+        if (!vr || !vr.room || vr.changing) return;
+        vr.changing = true;
+        try { await setVoiceMic(vr, vr.muted); }
+        finally { vr.changing = false; }
+    }
+    /* Hold-to-talk voice floor (Jason, 2026-12-21): with the
+       voice channel enabled, holding the talk control IS the
+       floor — press joins voice if needed and publishes the
+       mic into the room/subgroup channel; release re-mutes
+       (restoring a latched Unmute from before the hold) and
+       clears speaker identification. Dictation into a comment
+       is only the fallback when voice is not enabled or the
+       channel/mic fails. Publishing to the room is not AI
+       transcription consent: facilitator hearing is inherent
+       to group voice (Jason, 2026-12-21), Veiled anonymous.
+       Private help active = no room
+       mic, so private speech cannot leak into the channel. */
+    function voiceChannelScope(s) {
+        return s && normalizeVoiceDescriptor(s.voice)
+            ? voiceScopeFor(s) : null;
+    }
+    async function holdTalkVoice(hold) {
+        var s = ui.session, scope = voiceChannelScope(s);
+        if (!scope || ui.voiceHelp) return false;
+        if (!ui.voiceRoom || ui.voiceRoom.scope !== scope) {
+            hold.joiningVoice = true; renderLive(true);
+            await toggleVoice();
+            hold.joiningVoice = false;
+            if (!ui.voiceRoom || ui.voiceRoom.scope !== scope) return false;
+            if (ui._talkHold !== hold) {
+                status("Joined voice, microphone off. Hold to talk to speak.");
+                renderLive(true);
+                return true;
+            }
+        }
+        var vr = ui.voiceRoom;
+        hold.voiceRoom = vr;
+        hold.wasMuted = vr.muted !== false;
+        if (hold.wasMuted && !(await setVoiceMic(vr, true))) return false;
+        if (ui._talkHold !== hold) {
+            if (hold.wasMuted) await setVoiceMic(vr, false);
+            return true;
+        }
+        hold.voiceLive = true;
+        status("You are speaking in the voice channel — release to mute.");
+        renderLive(true);
+        return true;
+    }
+    async function releaseTalkVoice(hold) {
+        if (!hold.voiceRoom || !hold.wasMuted) return;
+        if (ui.voiceRoom === hold.voiceRoom)
+            await setVoiceMic(hold.voiceRoom, false);
+    }
+
+    /* Private voice (Jason 2026-12-21): a participant poking
+       at the interface gets a private two-person voice room
+       (private-<seat>: them + AI only) instead of
+       monopolizing or broadcasting to the room channel. Host
+       broadcast remains the whole/group facilitator bridge.
+       Co-hosts use the same private path as participants.
+       Room audio ducks and the room mic mutes while help is
+       active, so help speech cannot leak into the room. */
+    function privateHelpScope(s) {
+        return s && /^[A-Za-z0-9_-]{1,64}$/.test(String(s.me || ""))
+            ? "private-" + s.me : null;
+    }
+    /* Private voice mixing (Jason 2026-12-21): duck latched by
+       default — room/host held at 0.15 for the WHOLE private
+       session, never pumping back up between AI comments (that
+       in-between audibility is the confusing follow-along).
+       Isolate mutes the room; Follow keeps the room full and
+       ducks the AI under host speech. Host priority pauses the
+       AI locally and brings the room full until resumed; the
+       private session resumes, never ends. Leaving offers
+       catch-up. Mode toggle persists per device; participant's
+       own ears, participant's choice. Mixing only sets levels
+       on tracks this seat already subscribes to — it never
+       widens who hears whom. */
+    var PRIVATE_MIX_MODES = ["duck", "isolate", "follow"];
+    function privateMixMode() {
+        try {
+            var m = sxLocalStore().get("sxPrivateVoiceMixMode");
+            return PRIVATE_MIX_MODES.indexOf(m) >= 0 ? m : "duck";
+        } catch (_) { return "duck"; }
+    }
+    function createPrivateMixer(mode) {
+        var st = { mode: PRIVATE_MIX_MODES.indexOf(mode) >= 0 ? mode : "duck",
+            active: false, aiSpeaking: false, hostSpeaking: false,
+            priority: false, awaySince: null, awayTopic: null };
+        function gains() {
+            if (!st.active) return { host: 1, ai: 0, aiPaused: false };
+            if (st.priority) return { host: 1, ai: 0, aiPaused: true };
+            if (st.mode === "isolate") return { host: 0, ai: 1, aiPaused: false };
+            if (st.mode === "follow")
+                return { host: 1, ai: st.hostSpeaking ? 0.2 : 1, aiPaused: false };
+            return { host: 0.15, ai: 1, aiPaused: false };
+        }
+        function dispatch(ev, now) {
+            var catchup = false;
+            if (ev === "enter_private") { st.active = true; st.awaySince = now || Date.now(); }
+            else if (ev === "leave_private") {
+                catchup = st.active && st.awaySince != null;
+                st.active = false; st.aiSpeaking = false;
+                st.priority = false; st.awaySince = null;
+            }
+            else if (ev === "ai_speaking") st.aiSpeaking = true;
+            else if (ev === "ai_silent") st.aiSpeaking = false;
+            else if (ev === "host_speaking") st.hostSpeaking = true;
+            else if (ev === "host_silent") st.hostSpeaking = false;
+            else if (ev === "host_priority") st.priority = true;
+            else if (ev === "host_priority_clear") st.priority = false;
+            else if (ev && PRIVATE_MIX_MODES.indexOf(ev.setMode) >= 0) st.mode = ev.setMode;
+            var g = gains(); g.mode = st.mode; g.catchup = catchup;
+            g.priority = st.priority; return g;
+        }
+        return { dispatch: dispatch, gains: gains, state: st };
+    }
+    function applyPrivateMix(g) {
+        document.querySelectorAll("[data-room-voice-audio]")
+            .forEach(function (el) { el.volume = g.host; });
+        document.querySelectorAll("[data-room-private-audio]")
+            .forEach(function (el) { el.volume = g.ai; });
+    }
+    function privateMixDispatch(ev) {
+        var h = ui.voiceHelp;
+        if (!h || !h.mixer) return null;
+        var g = h.mixer.dispatch(ev);
+        applyPrivateMix(g);
+        return g;
+    }
+    function setPrivateMixMode(mode) {
+        if (PRIVATE_MIX_MODES.indexOf(mode) < 0) return;
+        try { sxLocalStore().set("sxPrivateVoiceMixMode", mode); } catch (e) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("10h-sentinel-room.js:private-mix-mode", e); }
+        privateMixDispatch({ setMode: mode });
+        renderLive(true);
+    }
+    function privateMixPriority(reason) {
+        if (!ui.voiceHelp) return;
+        privateMixDispatch("host_priority");
+        status("Room needs you: " + reason +
+            ". Private help paused — tap Resume private voice to continue.", true);
+        renderLive(true);
+    }
+    async function endPrivateHelp(notify) {
+        var s = ui.session, h = ui.voiceHelp;
+        ui.voiceHelp = null;
+        if (h && h.room) { try { h.room.disconnect(); } catch (e) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("10h-sentinel-room.js:private-disconnect", e); } }
+        document.querySelectorAll("[data-room-private-audio]")
+            .forEach(function (el) { el.remove(); });
+        var mixOut = h && h.mixer ? h.mixer.dispatch("leave_private") : null;
+        applyPrivateMix({ host: 1, ai: 0 });
+        if (mixOut && mixOut.catchup && s) {
+            ui._privateCatchupOffer = true;
+            var topicNow = s.focus && s.focus.topicId
+                ? " Current topic: " + s.focus.topicId + "." : "";
+            status("Back with the room." + topicNow +
+                " Anything the room covered while you were in " +
+                "private help is in the room state above.");
+        }
+        if (h && h.roomMicWasOn && ui.voiceRoom && !ui.voiceRoom.muted) {
+            try { await ui.voiceRoom.room.localParticipant
+                .setMicrophoneEnabled(true); } catch (e) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("10h-sentinel-room.js:private-mic-restore", e); }
+        }
+        if (notify && s && s.voice && s.voiceCapability) {
+            var stopCap = s.voiceCapability; s.voiceCapability = null;
+            voicePost(s, { action: "private_stop",
+                capability: stopCap.capability }).then(function (res) {
+                if (res && res.capability_next && !s.voiceCapability)
+                    s.voiceCapability = Object.assign({}, stopCap,
+                        { capability: String(res.capability_next) });
+            }).catch(() => null);
+        }
+        if (s) renderLive(true);
+    }
+    async function togglePrivateHelp() {
+        var s = ui.session;
+        if (!s || !s.voice || !s.voice.enabled) {
+            status("Private voice is not enabled in this " +
+                "room yet — enable voice first.", true);
+            return; }
+        if (!s.admitted && s.role !== "host") {
+            status("Wait for host approval before private " +
+                "voice.", true);
+            return; }
+        if (ui.voiceHelp) {
+            await endPrivateHelp(true);
+            status("Private voice ended. The room could not hear it.");
+            return;
+        }
+        if (!voiceConsentVanillaOk(s)) {
+            status("Private voice is not available for this map.", true);
+            return;
+        }
+        /* Veiled seat may still talk privately to Steward,
+           heard anonymously (Jason, 2026-12-22): one seat,
+           one device, full-duplex, not text-only. */
+        var scope = privateHelpScope(s), sid = s.voice.sessionId;
+        if (!scope) { status("Private voice unavailable.", true); return; }
+        status("Starting private Steward voice. Full " +
+            "privacy note is in text above the Steward " +
+            "thread; your mic will be on in that private " +
+            "channel only.");
+        try {
+            /* Converged start (2026-12-21): direct private_start
+               with the seat's own capability — no host relay, so
+               the host neither hears nor approves content. If the
+               seat holds no voice pass yet, request one the same
+               way Join voice does, then spend it on private_start
+               and keep capability_next for group voice. */
+            var groupScope = voiceScopeFor(s);
+            for (var attempt = 0; attempt < 3 &&
+                    !validVoicePass(s.voiceCapability, sid, groupScope);
+                    attempt++) {
+                try {
+                    if (s.role === "host") await voiceAfterAdmission(s, s.me);
+                    else await postVoice(s, s.hostId,
+                        { action: "request", sessionId: sid, scope: groupScope });
+                } catch (_) { /* retry: voice-pass request, bounded attempts */ }
+                for (var tick = 0; tick < 20 &&
+                        !validVoicePass(s.voiceCapability, sid, groupScope); tick++)
+                    await new Promise(resolve => sxTimers().setTimeout(resolve, 200));
+            }
+            if (!validVoicePass(s.voiceCapability, sid, groupScope)) {
+                status("Private voice could not start. Keep the " +
+                    "host online and retry.", true);
+                return;
+            }
+            var seatCap = s.voiceCapability; s.voiceCapability = null;
+            var started = await voicePost(s, { action: "private_start",
+                capability: seatCap.capability, consent: true });
+            if (started && started.capability_next)
+                s.voiceCapability = Object.assign({}, seatCap,
+                    { capability: String(started.capability_next) });
+            if (!started || !started.ok || started.scope !== scope ||
+                !started.private_capability) {
+                status((started && started.error) ||
+                    "Private voice refused.", true);
+                return;
+            }
+            var cap = { capability: started.private_capability };
+            var res = await voicePost(s, { action: "join_token",
+                capability: cap.capability });
+            if (!res.ok || res.scope !== scope ||
+                res.voice_room !== voiceRoomName(s.code, scope)) {
+                status(res.error || "Private voice refused.", true);
+                return;
+            }
+            var LK = await loadLivekitClient();
+            var room = new LK.Room({ adaptiveStream: true, dynacast: true });
+            if (LK.RoomEvent && LK.RoomEvent.TrackSubscribed) {
+                room.on(LK.RoomEvent.TrackSubscribed, function (track) {
+                    if (track && track.kind === "audio" && track.attach) {
+                        var el = track.attach();
+                        el.setAttribute("data-room-private-audio", "");
+                        el.autoplay = true; el.playsInline = true;
+                        document.body.appendChild(el);
+                        if (el.play) el.play().catch(function () { /* mixer/status surfaces it */ });
+                        if (ui.voiceHelp && ui.voiceHelp.mixer)
+                            applyPrivateMix(ui.voiceHelp.mixer.gains());
+                    }
+                });
+                room.on(LK.RoomEvent.TrackUnsubscribed, function (track) {
+                    if (track && track.detach)
+                        track.detach().forEach(function (el) { el.remove(); });
+                });
+            }
+            await room.connect(res.livekit_url, res.token);
+            var roomMicWasOn = !!(ui.voiceRoom && !ui.voiceRoom.muted);
+            if (roomMicWasOn) {
+                try { await ui.voiceRoom.room.localParticipant
+                    .setMicrophoneEnabled(false); } catch (e) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("10h-sentinel-room.js:private-mic-mute", e); }
+            }
+            ui.voiceHelp = { room: room, scope: scope,
+                roomMicWasOn: roomMicWasOn,
+                mixer: createPrivateMixer(privateMixMode()) };
+            privateMixDispatch("enter_private");
+            if (LK.RoomEvent && LK.RoomEvent.ActiveSpeakersChanged) {
+                room.on(LK.RoomEvent.ActiveSpeakersChanged, function (sp) {
+                    var aiOn = (sp || []).some(function (x) {
+                        return x && x.identity !== room.localParticipant.identity;
+                    });
+                    privateMixDispatch(aiOn ? "ai_speaking" : "ai_silent");
+                });
+                if (ui.voiceRoom && ui.voiceRoom.room)
+                    ui.voiceRoom.room.on(
+                        LK.RoomEvent.ActiveSpeakersChanged, function (sp) {
+                            if (!ui.voiceHelp) return;
+                            privateMixDispatch((sp || []).length
+                                ? "host_speaking" : "host_silent");
+                        });
+            }
+            await room.localParticipant.setMicrophoneEnabled(true);
+            renderLive(true);
+            status("Private voice on. Ask about the interface or anything else; " +
+                "the room cannot hear us.");
+        } catch (e) {
+            await endPrivateHelp(true);
+            status("Private voice failed to start" +
+                (e && e.message ? ": " + e.message : "") +
+                ".", true);
+        }
+    }
+
+    /* Private-word voice (Jason, 2026-12-21): full-duplex
+       two-seat conversation with the chosen recipient — mic
+       simply on, no hold-to-talk. Scope derived server-side
+       from the two seats (pairwise_start); both unveiled,
+       vanilla map, same caps as private AI voice. Room audio
+       ducks latched (0.15) via the private mixer, exactly as
+       Steward private voice. Invite rides the sealed private
+       word; the other seat accepts from the whisper list. */
+    async function ensureVoicePass(s) {
+        var sid = s.voice.sessionId, groupScope = voiceScopeFor(s);
+        for (var attempt = 0; attempt < 3 &&
+                !validVoicePass(s.voiceCapability, sid, groupScope);
+                attempt++) {
+            try {
+                if (s.role === "host") await voiceAfterAdmission(s, s.me);
+                else await postVoice(s, s.hostId,
+                    { action: "request", sessionId: sid, scope: groupScope });
+            } catch (_) { /* bounded retry */ }
+            for (var tick = 0; tick < 20 &&
+                    !validVoicePass(s.voiceCapability, sid, groupScope); tick++)
+                await new Promise(resolve => sxTimers().setTimeout(resolve, 200));
+        }
+        return validVoicePass(s.voiceCapability, sid, groupScope);
+    }
+    async function endPairVoice(notify) {
+        var s = ui.session, h = ui.pairVoice;
+        ui.pairVoice = null;
+        if (h && h.room) { try { h.room.disconnect(); } catch (e) { /* already gone */ } }
+        document.querySelectorAll("[data-room-private-audio]")
+            .forEach(function (el) { el.remove(); });
+        if (h && h.mixer) h.mixer.dispatch("leave_private");
+        applyPrivateMix({ host: 1, ai: 0 });
+        ui._privateCatchupOffer = true;
+        if (h && h.roomMicWasOn && ui.voiceRoom && !ui.voiceRoom.muted) {
+            try { await ui.voiceRoom.room.localParticipant
+                .setMicrophoneEnabled(true); } catch (e) { /* room mic restore best-effort */ }
+        }
+        if (notify) status("Private voice ended. Catch-up is offered in the message form.");
+        if (s) renderLive(true);
+    }
+    async function startPairVoice(targetId, accepting) {
+        var s = ui.session;
+        if (!s || !s.voice || !s.voice.enabled) {
+            status("Private voice is not enabled in this " +
+                "room yet — enable voice first.", true);
+            return; }
+        if (!s.admitted && s.role !== "host") {
+            status("Wait for host approval before private " +
+                "voice.", true);
+            return; }
+        if (ui.voiceHelp) await endPrivateHelp(true);
+        if (ui.pairVoice) { await endPairVoice(true); return; }
+        if (!voiceConsentVanillaOk(s)) {
+            status("Private voice is not available for this map.", true); return;
+        }
+        if (s.veil || voiceConsentSeatVeiled(s, s.me)) {
+            status("Private voice needs an unveiled seat.", true); return;
+        }
+        if (!targetId) {
+            var g = breakoutActive(s) ? ownBreakoutGroup(s) : null;
+            targetId = g ? g.facilitatorId : s.hostId;
+        }
+        var peer = s.members[targetId];
+        if (!targetId || targetId === s.me || !peer || peer.veil) {
+            status("That person cannot take a private voice call.", true); return;
+        }
+        status("Starting private voice with " + (peer.name || "them") +
+            " \u2014 full duplex, no hold-to-talk; room audio ducks " +
+            "to background. Nothing is recorded.");
+        try {
+            if (!await ensureVoicePass(s)) {
+                status("Private voice could not start. Keep the host online and retry.", true);
+                return;
+            }
+            var seatCap = s.voiceCapability; s.voiceCapability = null;
+            var started = await voicePost(s, { action: "pairwise_start",
+                capability: seatCap.capability, peer_seat: targetId,
+                consent: true });
+            if (started && started.capability_next)
+                s.voiceCapability = Object.assign({}, seatCap,
+                    { capability: String(started.capability_next) });
+            if (!started || !started.ok || !started.pairwise_capability ||
+                    !/^pair-[a-f0-9]{32}$/.test(started.scope || "")) {
+                status((started && started.error) || "Private voice refused.", true);
+                return;
+            }
+            var res = await voicePost(s, { action: "join_token",
+                capability: started.pairwise_capability });
+            if (!res.ok || res.scope !== started.scope ||
+                    res.voice_room !== voiceRoomName(s.code, started.scope)) {
+                status(res.error || "Private voice refused.", true); return;
+            }
+            var LK = await loadLivekitClient();
+            var room = new LK.Room({ adaptiveStream: true, dynacast: true });
+            if (LK.RoomEvent && LK.RoomEvent.TrackSubscribed) {
+                room.on(LK.RoomEvent.TrackSubscribed, function (track) {
+                    if (track && track.kind === "audio" && track.attach) {
+                        var el = track.attach();
+                        el.setAttribute("data-room-private-audio", "");
+                        el.autoplay = true; el.playsInline = true;
+                        document.body.appendChild(el);
+                        if (el.play) el.play().catch(function () { /* mixer surfaces it */ });
+                        if (ui.pairVoice && ui.pairVoice.mixer)
+                            applyPrivateMix(ui.pairVoice.mixer.gains());
+                    }
+                });
+                room.on(LK.RoomEvent.TrackUnsubscribed, function (track) {
+                    if (track && track.detach)
+                        track.detach().forEach(function (el) { el.remove(); });
+                });
+            }
+            await room.connect(res.livekit_url, res.token);
+            var roomMicWasOn = !!(ui.voiceRoom && !ui.voiceRoom.muted);
+            if (roomMicWasOn) {
+                try { await ui.voiceRoom.room.localParticipant
+                    .setMicrophoneEnabled(false); } catch (e) { /* room mic mute best-effort */ }
+            }
+            ui.pairVoice = { room: room, scope: started.scope, peerId: targetId,
+                roomMicWasOn: roomMicWasOn,
+                mixer: createPrivateMixer(privateMixMode()) };
+            var g2 = ui.pairVoice.mixer.dispatch("enter_private");
+            applyPrivateMix(g2);
+            await room.localParticipant.setMicrophoneEnabled(true);
+            if (!accepting) {
+                await sendWhisper(targetId,
+                    "\uD83C\uDF99 Private voice invite \u2014 full duplex, " +
+                    "just us. Tap Accept private voice to join.",
+                    false, null, true);
+            }
+            renderLive(true);
+            status(accepting ? "Private voice on \u2014 just the two of you."
+                : "Private voice on \u2014 invite sent; waiting for them to accept.");
+        } catch (e) {
+            await endPairVoice(false);
+            status("Private voice failed to start" +
+                (e && e.message ? ": " + e.message : "") +
+                ".", true);
+        }
+    }
+
+    /* Facilitator voice bridge (Jason, 2026-12-19): the bound LLM
+       in another tab is not a LiveKit participant, and its chat
+       prose never reaches this device — only MCP tool calls do.
+       speak_to_room events land here; the host device synthesizes
+       them (broker Gemini TTS, results-only: the key never leaves
+       ai-keys.capades.io) and publishes the audio as a track from
+       the agent-<scope> participant, so the whole voice room hears
+       the facilitator with no speaker-to-mic echo. Browser speech
+       synthesis cannot be captured into a track, so it is only a
+       local-speakers fallback when no broker audio is available,
+       and is labelled as such. Room speech reaches the LLM through consented-seat
+       transcription; dictated fallback comments and typed
+       comments arrive via room_status picked_up_comments. */
+    var BRIDGE_WANTED_KEY = "sxFacilitatorBridge.v1";
+    function facilitatorBridgeWanted(roomCode) {
+        try {
+            var rec = JSON.parse(
+                sxLocalStore().get(BRIDGE_WANTED_KEY) || "null");
+            return !!(rec && rec.roomCode === roomCode && rec.on);
+        } catch (e) { return false; }
+    }
+    function setFacilitatorBridgeWanted(roomCode, on) {
+        try {
+            if (on) sxLocalStore().set(BRIDGE_WANTED_KEY,
+                JSON.stringify({ roomCode: roomCode, on: true,
+                    ts: Date.now() }));
+            else sxLocalStore().remove(BRIDGE_WANTED_KEY);
+        } catch (e) { /* memory only */ }
+    }
+    function facilitatorBridgeState() {
+        ui.facilitatorBridge = ui.facilitatorBridge || {
+            on: false, room: null, scope: null, audioCtx: null,
+            dest: null, queue: [], speaking: false, log: [], seen: {},
+            publication: null, diagSeq: 0, starting: null
+        };
+        return ui.facilitatorBridge;
+    }
+    function speechChunks(text) {
+        var clean = stripForSpeech(text).slice(0, 4000);
+        if (!clean) return [];
+        var parts = clean.match(/[^.!?…]+[.!?…]+["')\]]*\s*|[^.!?…]+$/g) || [clean];
+        parts = parts.flatMap(function (part) {
+            var out = [];
+            while (part.length > 600) {
+                var cut = part.lastIndexOf(" ", 600);
+                if (cut < 200) cut = 600;
+                out.push(part.slice(0, cut)); part = part.slice(cut);
+            }
+            if (part) out.push(part);
+            return out;
+        });
+        var chunks = [], cur = "";
+        parts.forEach(function (part) {
+            if ((cur + part).length > 600 && cur) { chunks.push(cur.trim()); cur = part; }
+            else cur += part;
+        });
+        if (cur.trim()) chunks.push(cur.trim());
+        return chunks.filter(Boolean);
+    }
+    function queueFacilitatorSpeech(payload) {
+        var b = facilitatorBridgeState();
+        var text = String((payload && payload.text) || "").trim();
+        var clientId = String((payload && payload.client_id) || "");
+        if (!text) return { ok: false, error: "empty-speech" };
+        if (clientId && b.seen[clientId]) return { ok: true, deduped: true };
+        if (clientId) b.seen[clientId] = 1;
+        var diag = { id: ++b.diagSeq, clientId: clientId || null,
+            text: text.slice(0, 1200), at: new Date().toISOString(),
+            state: "queued", bridgeOn: !!b.on, chunks: 0, playedChunks: 0,
+            history: [{ state: "queued", at: new Date().toISOString() }] };
+        b.log.push(diag);
+        if (b.log.length > 20) b.log = b.log.slice(-20);
+        speechChunks(text).forEach(function (c) {
+            diag.chunks++; b.queue.push({ text: c, diag: diag }); });
+        if (!b.on) {
+            var s0 = ui.session;
+            if (s0 && normalizeVoiceDescriptor(s0.voice) &&
+                ((ui.voiceAgentCaps && ui.voiceAgentCaps[voiceScopeFor(s0)]) ||
+                 (ui.voiceRoom && ui.voiceRoom.scope === voiceScopeFor(s0)))) {
+                toggleFacilitatorBridge();
+            } else {
+                status("Chat facilitator sent words — start facilitator voice (Host room controls \u2192 Voice setup) to speak them from this device. Steward hearing is separate.");
+            }
+            renderLive(true);
+            return { ok: true, queued: true, bridgeOn: false };
+        }
+        pumpFacilitatorSpeech();
+        renderLive(true);
+        return { ok: true, queued: true, bridgeOn: true };
+    }
+    function base64ToBytes(b64) {
+        var bin = atob(String(b64 || ""));
+        var bytes = new Uint8Array(bin.length);
+        for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+        return bytes;
+    }
+    function pcm16ToBuffer(ctx, bytes, sampleRate) {
+        var n = Math.floor(bytes.length / 2);
+        var buf = ctx.createBuffer(1, n, sampleRate || 24000);
+        var ch = buf.getChannelData(0);
+        var view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
+        for (var i = 0; i < n; i++) ch[i] = view.getInt16(i * 2, true) / 32768;
+        return buf;
+    }
+    function facilitatorTtsBuffer(ctx, text) {
+        var core = (typeof window !== "undefined" && window.SX &&
+            window.SX.sxAiByokCore) || null;
+        if (!core || typeof core.sxBrokerTts !== "function")
+            return Promise.resolve(null);
+        var payload = { contents: [{ role: "user", parts: [{ text: text }] }],
+            generationConfig: { responseModalities: ["AUDIO"],
+                speechConfig: { voiceConfig: { prebuiltVoiceConfig:
+                    { voiceName: "Aoede" } } } } };
+        return core.sxBrokerTts({ model: "gemini-2.5-flash-preview-tts",
+            payload: payload }).then(function (res) {
+            if (!res || !res.data) return null;
+            var bytes = base64ToBytes(res.data);
+            var mime = String(res.mimeType || "");
+            if (/wav|mpeg|mp3|ogg/i.test(mime)) {
+                return ctx.decodeAudioData(bytes.buffer.slice(
+                    bytes.byteOffset, bytes.byteOffset + bytes.byteLength));
+            }
+            var rate = 24000, m = mime.match(/rate=(\d+)/);
+            if (m) rate = Math.max(8000, Math.min(96000, Number(m[1])));
+            return pcm16ToBuffer(ctx, bytes, rate);
+        }).catch(function () { return null; });
+    }
+    function facilitatorDiag(diag, state, detail) {
+        if (!diag) return;
+        diag.state = state;
+        diag.history.push({ state: state, at: new Date().toISOString(),
+            detail: detail || null });
+        if (state === "played-local" ||
+                state === "published-unconfirmed" ||
+                state === "local-only") {
+            echoFacilitatorWords(diag);
+        }
+        if (diag.history.length > 12) diag.history = diag.history.slice(-12);
+    }
+    function pumpFacilitatorSpeech() {
+        var b = facilitatorBridgeState();
+        if (ui.session && ui.session.pauseState &&
+            ui.session.pauseState.paused) return;
+        if (!b.on || b.speaking || !b.queue.length) return;
+        var item = b.queue.shift();
+        var text = typeof item === "string" ? item : item.text;
+        var diag = typeof item === "string" ? null : item.diag;
+        b.speaking = true;
+        var finished = false;
+        var watchdog = null;
+        var done = function (state, detail) {
+            if (finished) return;
+            finished = true;
+            if (watchdog != null) {
+                var tm = sxTimers();
+                if (typeof tm.clear === "function") tm.clear(watchdog);
+                else clearTimeout(watchdog);
+                watchdog = null;
+            }
+            if (diag) {
+                if (state === "played-local" ||
+                        state === "published-unconfirmed") {
+                    diag.playedChunks++;
+                    facilitatorDiag(diag,
+                        diag.playedChunks >= diag.chunks
+                            ? state : "playing",
+                        detail);
+                } else facilitatorDiag(diag, state || "failed", detail);
+            }
+            b.speaking = false;
+            renderLive(true);
+            pumpFacilitatorSpeech();
+        };
+        // A suspended AudioContext freezes currentTime: onended
+        // never fires and the queue wedges silent. Bound every
+        // chunk so one stall cannot mute the facilitator forever.
+        watchdog = sxTimers().setTimeout(function () {
+            watchdog = null;
+            done("stalled", "watchdog: chunk did not finish");
+        }, 90000);
+        if (!b.audioCtx || !b.dest) {
+            facilitatorDiag(diag, "local-only", "no bridge audio graph");
+            if (!speakText(text, function () { done("local-only"); }))
+                done("failed", "local synthesis unavailable");
+            return;
+        }
+        facilitatorDiag(diag, "synthesizing");
+        // Resume inside the pump: the context may have been created
+        // after the tap gesture expired (async join), starting
+        // suspended under autoplay policy.
+        var resume = b.audioCtx.state === "suspended" && b.audioCtx.resume
+            ? b.audioCtx.resume() : Promise.resolve();
+        resume.then(function () {
+            return facilitatorTtsBuffer(b.audioCtx, text);
+        }).then(function (buf) {
+            if (finished) return;
+            if (!buf) {
+                noteProviderDegrade("Facilitator voice " +
+                    "degraded: no broker TTS audio — " +
+                    "speaking on this device's speakers " +
+                    "only; remote guests will not hear it.");
+                facilitatorDiag(diag, "local-only", "broker TTS returned no audio");
+                if (!speakText(text, function () { done("local-only"); }))
+                    done("failed", "local synthesis unavailable");
+                return;
+            }
+            facilitatorDiag(diag, "synthesized",
+                Math.round(buf.duration * 1000) + "ms audio");
+            var src = b.audioCtx.createBufferSource();
+            src.buffer = buf;
+            src.connect(b.dest);
+            // The synthesizing host device cannot hear its own
+            // published track: with no agent participant (publishing
+            // from the host seat) or before Join voice, nobody on
+            // this device hears the facilitator at all (2026-12-21
+            // live bug). Monitor locally unless this device is
+            // subscribed to the agent track, which would double it.
+            /* Subscribed means an agent track publication is
+               actually subscribed on this device, not merely
+               that voice is joined in the same scope: scope
+               equality suppressed the local monitor while no
+               agent audio arrived (2026-12-21 23:18, caption
+               and Respond showed the line, Jason heard
+               nothing, state said played). */
+            var subscribed = false;
+            try {
+                var rp = ui.voiceRoom && ui.voiceRoom.room &&
+                    ui.voiceRoom.room.remoteParticipants;
+                var parts = rp && (typeof rp.values ===
+                    "function" ? Array.from(rp.values()) :
+                    Object.values(rp));
+                (parts || []).forEach(function (part) {
+                    var pubs = part && part.trackPublications;
+                    var list = pubs && (typeof pubs.values ===
+                        "function" ? Array.from(pubs.values()) :
+                        Object.values(pubs));
+                    (list || []).forEach(function (pub) {
+                        /* Only the facilitator bridge track
+                           itself doubles the monitor; the
+                           Steward agent track subscribed must
+                           not suppress it (2026-12-22 live:
+                           Stop+hearing, facilitator inaudible). */
+                        if (pub && pub.isSubscribed &&
+                                /facilitator/i.test(
+                                    String(part.identity || "") +
+                                    " " + String(pub.trackName ||
+                                        pub.name || "")))
+                            subscribed = true;
+                    });
+                });
+            } catch (e) { subscribed = false; }
+            var monitor = !subscribed && !!b.audioCtx.destination;
+            if (monitor) src.connect(b.audioCtx.destination);
+            src.onended = function () {
+                /* Played != heard. Only a running context with
+                   a local monitor confirms hearing on this
+                   device; a published track is unconfirmed
+                   until a participant hears it. */
+                if (monitor && b.audioCtx &&
+                        b.audioCtx.state === "running")
+                    done("played-local",
+                        "heard on this device (local monitor)");
+                else done("published-unconfirmed",
+                    "published to voice room; hearing not " +
+                    "confirmed on this device");
+            };
+            facilitatorDiag(diag, "playing",
+                "ctx=" + b.audioCtx.state +
+                "; monitor=" + (monitor ? "local" : "none") +
+                "; agent-subscribed=" + subscribed +
+                (b.publication ? "; publication present, not a " +
+                    "per-utterance publish ack" : ""));
+            if (finished) return;
+            src.start();
+        }).catch(function (e) {
+            done("failed", String((e && e.message) || e || "tts error"));
+        });
+    }
+    function stopFacilitatorBridge() {
+        var b = facilitatorBridgeState();
+        b.on = false; b.speaking = false;
+        /* Own-room stop must unpublish the stale facilitator
+           track from the host seat's room; disconnecting only
+           the agent room left it published (2026-12-21). */
+        if (b.publishRoom && b.publication) {
+            try {
+                var lp = b.publishRoom.localParticipant;
+                var track = b.publication.track ||
+                    b.publishedTrack || null;
+                if (lp && track &&
+                        typeof lp.unpublishTrack === "function") {
+                    lp.unpublishTrack(track);
+                }
+            } catch (e) { /* track already gone */ }
+        }
+        if (b.publishedTrack &&
+                typeof b.publishedTrack.stop === "function") {
+            try { b.publishedTrack.stop(); } catch (e) {}
+        }
+        if (b.room && typeof b.room.disconnect === "function") {
+            try { b.room.disconnect(); } catch (e) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("10h-sentinel-room.js:12259", e); }
+        }
+        b.room = null; b.publishRoom = null;
+        b.publishedTrack = null;
+        b.scope = null; b.dest = null; b.publication = null;
+        if (b.audioCtx && b.audioCtx.close) {
+            try { b.audioCtx.close(); } catch (e) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("10h-sentinel-room.js:12263", e); }
+        }
+        b.audioCtx = null;
+        if (typeof window !== "undefined" && window.speechSynthesis)
+            window.speechSynthesis.cancel();
+    }
+    function toggleFacilitatorBridge(opts) {
+        opts = opts || {};
+        var s = ui.session;
+        var b = facilitatorBridgeState();
+        /* Error beside the button persists until this tap. */
+        ui._facilitatorVoiceError = null;
+        /* Single-flight start: auto-restart and a manual tap
+           racing both spent the same single-use agent
+           capability; the loser died "already used"
+           (2026-12-21 23:18). */
+        if (b.starting) return b.starting;
+        if (b.on) {
+            setFacilitatorBridgeWanted(s && s.code, false);
+            stopFacilitatorBridge();
+            agendaClockFromVoice("voice-stop");
+            status("Facilitator voice bridge off. " +
+                "Agenda clock paused. Queued words stay " +
+                "in the log.");
+            renderLive(true);
+            return Promise.resolve(null);
+        }
+        if (!s || !normalizeVoiceDescriptor(s.voice)) {
+            setVoiceButtonError("facilitator",
+                "Enable voice first, then start the " +
+                "facilitator bridge.");
+            return Promise.resolve(null);
+        }
+        var scope = voiceScopeFor(s);
+        var agentCap = ui.voiceAgentCaps && ui.voiceAgentCaps[scope];
+        var ownRoom = ui.voiceRoom && ui.voiceRoom.scope === scope
+            ? ui.voiceRoom.room : null;
+        /* Expired/spent agent capability: reissue once via
+           distributeVoiceCapabilities, then retry Start once.
+           This was the 15-minute restart death: the spent cap
+           was retried forever with the error at the bottom. */
+        if (agentCap && agentCapStale(scope) && !opts.retried &&
+                s.role === "host") {
+            status("Facilitator pass expired — reissuing…");
+            return distributeVoiceCapabilities().then(function (ok) {
+                if (!ok || agentCapStale(scope)) {
+                    setVoiceButtonError("facilitator",
+                        "Facilitator pass expired and reissue " +
+                        "failed. Re-Enable voice as host, " +
+                        "then Start facilitator voice again.");
+                    return null;
+                }
+                return toggleFacilitatorBridge({ retried: true });
+            });
+        }
+        if (!agentCap && !ownRoom) {
+            setVoiceButtonError("facilitator",
+                "Join voice first (or re-Enable voice as " +
+                "host) so the facilitator has a voice room " +
+                "to speak into.");
+            return Promise.resolve(null);
+        }
+        status("Starting facilitator voice bridge…");
+        // Create and resume the AudioContext synchronously inside
+        // the tap: after the async join the gesture has expired
+        // and the context can start suspended, silently freezing
+        // every queued chunk (intermittent outbound, 2026-12-21).
+        var AC0 = window.AudioContext || window.webkitAudioContext;
+        if (AC0 && !b.audioCtx) {
+            b.audioCtx = new AC0();
+            if (b.audioCtx.state === "suspended" && b.audioCtx.resume)
+                b.audioCtx.resume();
+        }
+        var join = agentCap
+            ? loadLivekitClient().then(function (LK) {
+                return voicePost(s, { action: "join_token",
+                    capability: agentCap }).then(function (res) {
+                    if (!res.ok) {
+                        var err = new Error(res.error ||
+                            "agent join refused");
+                        err.code = res.code || null;
+                        throw err;
+                    }
+                    // join_token spends the agent capability; keep the
+                    // rotated one or Stop/Start can never rejoin.
+                    ui.voiceAgentCapMeta =
+                        ui.voiceAgentCapMeta || {};
+                    if (res.capability_next) {
+                        ui.voiceAgentCaps = ui.voiceAgentCaps || {};
+                        ui.voiceAgentCaps[scope] = String(res.capability_next);
+                        ui.voiceAgentCapMeta[scope] = {
+                            expiresAt: res.expires_at ||
+                                (agentCapMeta(scope) || {})
+                                    .expiresAt || null,
+                            issuedAt: Date.now(), spent: false
+                        };
+                    } else {
+                        ui.voiceAgentCapMeta[scope] = {
+                            expiresAt: (agentCapMeta(scope) || {})
+                                .expiresAt || null,
+                            issuedAt: Date.now(), spent: true
+                        };
+                    }
+                    var room = new LK.Room({ adaptiveStream: true, dynacast: true });
+                    if (LK.RoomEvent && LK.RoomEvent.Disconnected) {
+                        room.on(LK.RoomEvent.Disconnected, function () {
+                            var bb = facilitatorBridgeState();
+                            if (!bb.on || bb.room !== room) return;
+                            bb.on = false; bb.room = null;
+                            bb.publishRoom = null;
+                            bb.publishedTrack = null;
+                            bb.publication = null; bb.dest = null;
+                            agendaClockFromVoice("voice-stop");
+                            status("Facilitator voice connection " +
+                                "dropped — reconnecting…");
+                            renderLive(true);
+                            ui._bridgeAutoAt = 0;
+                            setTimeout(maybeAutoVoice, 3000);
+                        });
+                    }
+                    return room.connect(res.livekit_url, res.token)
+                        .then(function () { return { LK: LK, room: room }; });
+                });
+              })
+            : loadLivekitClient().then(function (LK) {
+                return { LK: LK, room: ownRoom };
+              });
+        b.starting = join.then(function (joined) {
+            var AC = window.AudioContext || window.webkitAudioContext;
+            if (!AC) throw new Error("WebAudio unavailable on this device");
+            if (!b.audioCtx) b.audioCtx = new AC();
+            if (b.audioCtx.state === "suspended" && b.audioCtx.resume)
+                b.audioCtx.resume();
+            b.dest = b.audioCtx.createMediaStreamDestination();
+            b.room = agentCap ? joined.room : null;
+            b.publishRoom = joined.room;
+            b.scope = scope;
+            var track = b.dest.stream.getAudioTracks()[0];
+            if (track) track.enabled = true;
+            b.publishedTrack = track || null;
+            var opts2 = { name: "facilitator" };
+            if (joined.LK.Track && joined.LK.Track.Source)
+                opts2.source = joined.LK.Track.Source.Microphone;
+            return joined.room.localParticipant.publishTrack(track, opts2)
+                .then(function (pub) {
+                    b.publication = pub || null;
+                    if (pub && pub.isMuted && typeof pub.unmute === "function")
+                        pub.unmute();
+                    b.on = true;
+                    ui._providerDegrade = null;
+                    setFacilitatorBridgeWanted(s.code, true);
+                    agendaClockFromVoice("voice-start");
+                    cueRoomStart("facilitator-voice-connected");
+                    status("Facilitator voice bridge on — the bound chat AI speaks into " +
+                        (scope === "whole" ? "whole-room" : "subgroup") +
+                        " voice via speak_to_room. Agenda clock " +
+                        "running. You hear it on this device; " +
+                        "typed and dictated-fallback comments " +
+                        "go back to it through room_status.");
+                    renderLive(true);
+                    pumpFacilitatorSpeech();
+                    // Join own voice muted so the host also hears the
+                    // agent track as a participant (and guests' voices);
+                    // local monitor covers the gap until joined.
+                    if (agentCap && (!ui.voiceRoom ||
+                        ui.voiceRoom.scope !== scope))
+                        toggleVoice();
+                    return { ok: true, scope: scope };
+                });
+        }).catch(function (e) {
+            stopFacilitatorBridge();
+            var code = e && e.code;
+            var stale = code === "bad_capability" ||
+                code === "capability_spent" ||
+                /bad_capability|capability_spent|expired|spent|already used/i.test(
+                    String((e && e.message) || ""));
+            if (stale && agentCap && !opts.retried &&
+                    s.role === "host") {
+                ui.voiceAgentCapMeta = ui.voiceAgentCapMeta || {};
+                ui.voiceAgentCapMeta[scope] = {
+                    expiresAt: null, issuedAt: Date.now(),
+                    spent: true
+                };
+                status("Facilitator pass was spent — " +
+                    "reissuing and retrying once…");
+                return distributeVoiceCapabilities()
+                    .then(function (ok) {
+                        if (!ok) {
+                            setVoiceButtonError("facilitator",
+                                "Facilitator pass spent and " +
+                                "reissue failed. Re-Enable " +
+                                "voice as host, then Start " +
+                                "facilitator voice again.");
+                            return null;
+                        }
+                        return toggleFacilitatorBridge(
+                            { retried: true });
+                    });
+            }
+            /* Cancelled connection (duplicate-identity kick /
+               room disconnecting mid-connect, 2026-12-21
+               23:45): capability_next was stored, retry once
+               with a fresh room instead of dying degraded. */
+            if (/cancelled|canceled/i.test(
+                    String((e && e.message) || "")) &&
+                    !opts.retried) {
+                status("Facilitator connection cancelled — " +
+                    "retrying once…");
+                return toggleFacilitatorBridge(
+                    { retried: true });
+            }
+            setVoiceButtonError("facilitator",
+                "Facilitator bridge could not start: " +
+                ((e && e.message) || "unknown error") +
+                ". Tap Start facilitator voice to retry.");
+            noteProviderDegrade(
+                "Facilitator voice degraded: " +
+                ((e && e.message) || "unknown error") +
+                " — the room continues by text.");
+            return null;
+        }).then(function (r) {
+            b.starting = null;
+            return r;
+        }, function (e) {
+            b.starting = null;
+            throw e;
+        });
+        return b.starting;
+    }
+
+        return {
+            BRIDGE_WANTED_KEY: BRIDGE_WANTED_KEY,
+            PRIVATE_MIX_MODES: PRIVATE_MIX_MODES,
+            VOICE_HOST_KEY: VOICE_HOST_KEY,
+            applyPrivateMix: applyPrivateMix,
+            base64ToBytes: base64ToBytes,
+            clearSentTypedAsks: clearSentTypedAsks,
+            createPrivateMixer: createPrivateMixer,
+            cueRoomStart: cueRoomStart,
+            disableVoice: disableVoice,
+            distributeVoiceCapabilities: distributeVoiceCapabilities,
+            echoWorkerFacilitatorLines: echoWorkerFacilitatorLines,
+            enableVoice: enableVoice,
+            endPairVoice: endPairVoice,
+            endPrivateHelp: endPrivateHelp,
+            ensureVoicePass: ensureVoicePass,
+            facilitatorBridgeState: facilitatorBridgeState,
+            facilitatorBridgeWanted: facilitatorBridgeWanted,
+            facilitatorDiag: facilitatorDiag,
+            facilitatorTtsBuffer: facilitatorTtsBuffer,
+            holdTalkVoice: holdTalkVoice,
+            joinVoice: joinVoice,
+            leaveVoiceRoom: leaveVoiceRoom,
+            maybeAutoVoice: maybeAutoVoice,
+            pcm16ToBuffer: pcm16ToBuffer,
+            persistVoiceHost: persistVoiceHost,
+            postVoice: postVoice,
+            privateHelpScope: privateHelpScope,
+            privateMixDispatch: privateMixDispatch,
+            privateMixMode: privateMixMode,
+            privateMixPriority: privateMixPriority,
+            processTypedAnswers: processTypedAnswers,
+            pumpFacilitatorSpeech: pumpFacilitatorSpeech,
+            queueFacilitatorSpeech: queueFacilitatorSpeech,
+            queueTypedAsk: queueTypedAsk,
+            recordVoiceConsent: recordVoiceConsent,
+            relayVoiceConsent: relayVoiceConsent,
+            releaseTalkVoice: releaseTalkVoice,
+            restoreVoiceHost: restoreVoiceHost,
+            roomTopicContext: roomTopicContext,
+            setFacilitatorBridgeWanted: setFacilitatorBridgeWanted,
+            setPrivateMixMode: setPrivateMixMode,
+            setVoiceMic: setVoiceMic,
+            speechChunks: speechChunks,
+            STEWARD_MODELS: STEWARD_MODELS,
+            stewardModelChoice: stewardModelChoice,
+            parseStewardByok: parseStewardByok,
+            stewardByokChoice: stewardByokChoice,
+            rememberedStewardByok: rememberedStewardByok,
+            setStewardModelChoice: setStewardModelChoice,
+            startPairVoice: startPairVoice,
+            stopFacilitatorBridge: stopFacilitatorBridge,
+            surfaceTopicWidget: surfaceTopicWidget,
+            toggleFacilitatorBridge: toggleFacilitatorBridge,
+            togglePrivateHelp: togglePrivateHelp,
+            toggleVoice: toggleVoice,
+            toggleVoiceMute: toggleVoiceMute,
+            typedAsksForScope: typedAsksForScope,
+            validVoicePass: validVoicePass,
+            voiceAfterAdmission: voiceAfterAdmission,
+            voiceChannelScope: voiceChannelScope,
+            voiceConsentOwnVeilRevoke: voiceConsentOwnVeilRevoke,
+            voiceConsentRecord: voiceConsentRecord,
+            voiceConsentSeatVeiled: voiceConsentSeatVeiled,
+            voiceConsentSeats: voiceConsentSeats,
+            voiceConsentVanillaOk: voiceConsentVanillaOk,
+            voiceConsentVeilRevoke: voiceConsentVeilRevoke,
+            voiceEligible: voiceEligible
+        };
+    }
+    var api = { create: create };
+    if (typeof window !== "undefined") window.__SX_SENTINEL_LIVEKIT = api;
+    if (typeof globalThis !== "undefined") globalThis.__SX_SENTINEL_LIVEKIT = api;
+    if (typeof module !== "undefined" && module.exports) module.exports = api;
+})();

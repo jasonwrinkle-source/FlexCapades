@@ -4,7 +4,16 @@
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const { readFileSync } = require("node:fs");
-const ROOM = readFileSync("app/js/modules/10h-sentinel-room.js", "utf8");
+const ROOM = readFileSync("app/js/modules/10h-sentinel-room.js", "utf8")
+  + readFileSync("app/js/modules/10h44-sentinel-host-assignment.js", "utf8")
+  + readFileSync("app/js/modules/10h46-sentinel-own-profile-prereg.js", "utf8")
+  + readFileSync("app/js/modules/10h48-sentinel-start-lookup-join.js", "utf8")
+  + readFileSync("app/js/modules/10h49-sentinel-focus-advance.js", "utf8")
+  + readFileSync("app/js/modules/10h20-sentinel-members-render.js", "utf8")
+  + readFileSync("app/js/modules/10h36-sentinel-config.js", "utf8")
+  + readFileSync("app/js/modules/10h38-sentinel-session.js", "utf8")
+  + readFileSync("app/js/modules/10h52-sentinel-floor-actions.js", "utf8")
+  + readFileSync("app/js/modules/10h33-sentinel-whisper-tabletop.js", "utf8");
 const STAGER = readFileSync("app/js/modules/10g-cast-builder-evaluate.js", "utf8");
 /* Phase 2 slice D: lib.php seams (oauth/rooms/ratings) read as one. */
 const LIB = readFileSync("site-tree/public_html/mcp/lib.php", "utf8")

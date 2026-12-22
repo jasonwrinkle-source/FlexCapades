@@ -4,8 +4,14 @@
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
+/* Phase 3 Respond/Transcript seams (2026-12-22): read
+   room + seam modules as one source. */
 const room = fs.readFileSync(
-  "app/js/modules/10h-sentinel-room.js", "utf8");
+  "app/js/modules/10h-sentinel-room.js", "utf8") +
+  fs.readFileSync(
+    "app/js/modules/10h17-sentinel-transcript-render.js", "utf8") +
+  fs.readFileSync(
+    "app/js/modules/10h18-sentinel-respond-render.js", "utf8");
 const views = fs.readFileSync("app/html/03-views.html", "utf8");
 const wire = fs.readFileSync(
   "app/js/scene-sentinel/02-watch-link.js", "utf8");

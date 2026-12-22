@@ -150,6 +150,16 @@ if (!in_array('claimed_at', $asgCols, true)) {
 if (!in_array('joined_at', $asgCols, true)) {
     $db->exec('ALTER TABLE voice_assignments ADD COLUMN joined_at INTEGER');
 }
+/* Announce-once durable (Jason, 2026-12-22): the facilitator
+   listening / opt-out / mute line repeated after every worker
+   restart because dedupe was process-local. announced_at
+   stamps on the first joined report (announce is spoken in
+   connect, before the running report) and survives re-pend;
+   claim payload carries it so a re-claimed session never
+   re-announces to a room that already heard it. */
+if (!in_array('announced_at', $asgCols, true)) {
+    $db->exec('ALTER TABLE voice_assignments ADD COLUMN announced_at INTEGER');
+}
 $db->exec('CREATE TABLE IF NOT EXISTS voice_typed_answers (
     session_id TEXT NOT NULL, scope TEXT NOT NULL,
     answer_id TEXT NOT NULL, seat_id TEXT NOT NULL,
@@ -187,14 +197,35 @@ function cleanTypedAsks($input) {
             ?? $ask['senderId'] ?? '');
         $text = trim((string)($ask['text'] ?? ''));
         if (!vId($id) || !vId($seat) || $text === '') continue;
+        /* BYOK result (Jason 2026-12-22): host-generated text
+           returning to the worker. Dropping this audience to
+           'group' (the old whitelist) meant the worker treated
+           the generated reply as a participant turn and the
+           pending BYOK generation timed out every time. */
         $audience = ($ask['audience'] ?? '') === 'steward_only'
-            ? 'steward_only' : 'group';
+            ? 'steward_only'
+            : (($ask['audience'] ?? '') === 'start_cue'
+                ? 'start_cue'
+                : (($ask['audience'] ?? '') === 'topic_context'
+                    ? 'topic_context'
+                    : (($ask['audience'] ?? '') === 'steward_model'
+                        ? 'steward_model'
+                        : (($ask['audience'] ?? '')
+                            === 'byok_llm_result'
+                            ? 'byok_llm_result' : 'group'))));
         $out[] = ['id' => $id, 'seat_id' => $seat,
             'audience' => $audience,
             'anonymous' => !empty($ask['anonymous']),
             'topic_id' => vId($ask['topic_id'] ?? '', 64)
                 ? $ask['topic_id'] : null,
-            'text' => mb_substr($text, 0, 1000)];
+            'topic_context' => mb_substr(trim((string)
+                ($ask['topic_context'] ?? '')), 0, 800),
+            'steward_model' => preg_match(
+                '/^[A-Za-z0-9][A-Za-z0-9._:\/-]{0,119}$/',
+                (string)($ask['steward_model'] ?? ''))
+                ? (string)$ask['steward_model'] : '',
+            'text' => mb_substr($text, 0,
+                $audience === 'byok_llm_result' ? 3900 : 1000)];
     }
     return $out;
 }
@@ -263,15 +294,22 @@ function storeTypedAnswers($db, $dataDir, $sessionId, $scope,
         $seat = (string)($ans['seat_id'] ?? $ans['seatId'] ?? '');
         $text = trim((string)($ans['answerText']
             ?? $ans['text'] ?? ''));
+        /* BYOK request (Jason 2026-12-22): worker->host
+           generation request. Same whitelist bug as above:
+           stored as 'group', the host never recognised it,
+           never generated, worker hit byok_host_timeout. */
         $audience = ($ans['audience'] ?? '') === 'steward_only'
-            ? 'steward_only' : 'group';
+            ? 'steward_only'
+            : (($ans['audience'] ?? '') === 'byok_llm_request'
+                ? 'byok_llm_request' : 'group');
         if (!vId($id) || !vId($seat) || $text === '') continue;
         /* A Steward-alone answer that claims it was relayed
            is refused outright: relayed:false is the contract. */
         if ($audience === 'steward_only'
             && ($ans['relayed'] ?? false) === true) continue;
         $enc = encryptVoiceSecret($dataDir,
-            mb_substr($text, 0, 2000));
+            mb_substr($text, 0,
+                $audience === 'byok_llm_request' ? 12000 : 2000));
         if ($enc === null) continue;
         $stmt = $db->prepare('INSERT OR IGNORE INTO
             voice_typed_answers (session_id, scope, answer_id,
@@ -335,7 +373,8 @@ function fetchTypedAnswers($db, $dataDir, $sessionId, $scope) {
             'seat_id' => $row['seat_id'],
             'audience' => $row['audience'],
             'answerText' => $text,
-            'relayed' => $row['audience'] !== 'steward_only'];
+            'relayed' => $row['audience'] !== 'steward_only'
+                && $row['audience'] !== 'byok_llm_request'];
     }
     return $out;
 }
@@ -1312,7 +1351,9 @@ if ($action === 'assignment_poll') {
             0, 50) as $aid) {
         if (!is_string($aid) || !vId($aid, 64)) continue;
         $stmt = $db->prepare("UPDATE voice_assignments
-            SET joined_at = :now WHERE assignment_id = :id
+            SET joined_at = :now,
+            announced_at = COALESCE(announced_at, :now)
+            WHERE assignment_id = :id
             AND worker_id = :wid AND status = 'claimed'");
         $stmt->bindValue(':now', $now, SQLITE3_INTEGER);
         $stmt->bindValue(':id', $aid, SQLITE3_TEXT);
@@ -1398,6 +1439,7 @@ if ($action === 'assignment_poll') {
             'seats' => json_decode((string)$row['seats_json'], true) ?: [],
             'typed_asks' => typedAsksDec($dataDir, $row),
             'session_id' => $row['session_id'],
+            'announced' => !empty($row['announced_at']),
             'expires_at' => intval($row['expires_at'])];
     }
     // Updates for assignments this worker already claimed:
