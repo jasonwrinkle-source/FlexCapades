@@ -30,10 +30,18 @@ test("panel surfaces all convergence sections", () => {
   const html = conv.panelHtml(s, {});
   for (const marker of ["data-conv-mode-chip",
       "data-conv-closeout", "data-conv-charter-confirm",
-      "data-conv-captions-toggle", "data-conv-evidence",
+      "data-conv-captions-toggle", "data-conv-parked-visible",
       "data-conv-aggregate", "data-conv-propose-close",
       "Ship it", "Why?"])
     assert.ok(html.includes(marker), marker);
+  assert.ok(!html.includes("data-conv-closeout open"),
+    "closeout disclosure closed initially");
+  assert.ok(html.indexOf("data-conv-parked-visible") <
+    html.indexOf("data-conv-closeout"),
+    "parked questions visible outside closeout");
+  s._conv.mode = "close";
+  assert.ok(conv.panelHtml(s, {}).includes("data-conv-closeout open"),
+    "closeout auto-opens at wrap-up");
 });
 test("room wires misheard beside lost + panel + bundle", () => {
   assert.ok(room.includes("data-conv-misheard"));

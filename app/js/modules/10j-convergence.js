@@ -241,8 +241,23 @@
                 "Propose closing</button></div>"});
         }
         var topicId = s.focus && s.focus.topicId;
+        /* Closeout timing (Jason, 2026-12-21): parked
+           questions stay visible as they accumulate; the
+           rest of close-out hides in a disclosure that is
+           closed initially and auto-opens for everyone at
+           wrap-up (close mode, closing proposed, or
+           close-out confirmed). */
+        var wrapUp = st.mode === "close" || !!st.closeProposed ||
+            !!st.closeConfirmed;
+        var parkedVisible = co.parked.length
+            ? '<div data-conv-parked-visible>' +
+              '<p class="safety-hint"><strong>Parked ' +
+              'questions (' + co.parked.length + ')</strong></p>' +
+              list(co.parked, "Queue empty.") + "</div>"
+            : "";
         var closeout = sxDisclosureHtml({
             attrs: "data-conv-closeout",
+            open: wrapUp,
             summaryHtml: "Close-out — what we're leaving with",
             bodyHtml:
             "<p class=\"safety-hint\"><strong>Agreements</strong></p>" +
@@ -274,7 +289,7 @@
             'data-conv-carryover-open>Open carryover</button>' +
             "</div>" + carry});
         return '<div data-conv-panel>' + modeChip + closePrompt +
-            repair + closeout +
+            repair + parkedVisible + closeout +
             (st.decreeDecided && icsFor(st.decreeDecided)
                 ? '<p class="safety-hint"><strong>Decided:</strong> ' +
                   esc(st.decreeDecided.title || "Next session") +
