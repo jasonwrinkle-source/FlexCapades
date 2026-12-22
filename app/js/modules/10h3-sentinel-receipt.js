@@ -95,6 +95,14 @@
                 lines.push("advisory: " + t.id + " | For Jason’s review only. No settings changed.");
             lines.push("topic: " + t.id + " | " + (t.label || t.id) + " | " + parts.join(" | "));
         });
+        /* Sources viewed during the session, agent-readable;
+           individual during, whole-group receipt after (Jason,
+           2026-12-21). */
+        (opts.sources || []).forEach(function (src) {
+            if (src && src.reasonId) lines.push("source: " + src.reasonId +
+                " | topic: " + (src.topicId || "room") + " | " +
+                String(src.citation || "no stored citation").replace(/\n/g, " "));
+        });
         (opts.comments || []).forEach(function (c) {
             if (c && c.text) lines.push("comment: " + (c.topicId || "room") +
                 " | " + String(c.text).replace(/\n/g, " "));
@@ -141,7 +149,7 @@
             return buildOwnReceipt({
                 skin: skin, profileName: identity.name || s.name,
                 profileId: identity.uuid || identity.pid, labels: flankLabels(),
-                comments: s.myComments || [], topics: topics.map(function (t) {
+                comments: s.myComments || [], sources: s._viewedSources || [], topics: topics.map(function (t) {
                     return { id: t.id, label: t.label, skin: t.skin, rating: ownRatingRecord(t.id, t.skin) };
                 })
             });

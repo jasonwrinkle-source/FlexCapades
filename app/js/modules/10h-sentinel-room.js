@@ -3390,6 +3390,10 @@
         if (!next) return false;
         if (next.seq < ((this.floor && this.floor.seq) || 0)) return false;
         this.floor = next;
+        if (next.holder && next.holder.id) {
+            this._lastSpoken = this._lastSpoken || {};
+            this._lastSpoken[next.holder.id] = Date.now();
+        }
         return true;
     };
     Session.prototype.applyFocus = function (focus) {
@@ -6366,6 +6370,17 @@
             if (!ui.session) return;
             if (t.matches("[data-room-rate-here]")) { setRatingParticipation(true); return; }
             if (t.matches("[data-room-console-only]")) { setRatingParticipation(false); return; }
+            if (t.matches("[data-room-followup-speaker]")) {
+                openMessageTo(ui.session,
+                    t.getAttribute("data-room-followup-speaker"));
+                return;
+            }
+            if (t.matches("[data-room-private-question]")) {
+                /* Private question shortcut into the unified hub:
+                   same form, Steward AI preselected. */
+                openMessageTo(ui.session, "__steward__");
+                return;
+            }
             if (t.matches("[data-room-sources-toggle]")) {
                 ev.preventDefault(); ev.stopPropagation();
                 var panel = ui.root && ui.root.querySelector("[data-room-sources-panel]");
@@ -6374,6 +6389,19 @@
                     t.setAttribute("aria-expanded", String(!panel.hidden));
                     var disc = t.closest("[data-room-widget-disclosure]");
                     if (disc && !panel.hidden) disc.open = true;
+                    if (!panel.hidden && ui.session) {
+                        /* Viewed sources logged into wrap-up for
+                           later follow-up + receipt (Jason). */
+                        var viewed = ui.session._viewedSources =
+                            ui.session._viewedSources || [];
+                        panel.querySelectorAll("[data-source-for]").forEach(function (el) {
+                            var rid = el.getAttribute("data-source-for");
+                            if (rid && !viewed.some(function (v) { return v.reasonId === rid; }))
+                                viewed.push({ reasonId: rid,
+                                    topicId: ui.session.focus ? ui.session.focus.topicId : null,
+                                    citation: el.textContent.trim(), at: Date.now() });
+                        });
+                    }
                 }
                 return;
             }
@@ -8993,12 +9021,14 @@
         if (!s || (s.role !== "host" && !s.admitted)) {
             return Promise.resolve({ ok: false });
         }
-        var heat = (s.shareHeat && !s.veil)
-            ? ownProfileHeat(s) : null;
-        var payload = { enjoyment: s.myPulse.enjoyment,
-            endurance: s.myPulse.endurance,
+        /* Engagement/Heat: anonymous aggregate only, no explicit
+           opt-in option (Jason, 2026-12-21); Veiled never shares. */
+        var heat = !s.veil ? ownProfileHeat(s) : null;
+        var stale = pulseStale(s);
+        var payload = { enjoyment: stale ? null : s.myPulse.enjoyment,
+            endurance: stale ? null : s.myPulse.endurance,
             heat: heat ? pulseValue(heat.value) : null,
-            depth: depthValue(s.myPulse && s.myPulse.depth),
+            depth: stale ? null : depthValue(s.myPulse && s.myPulse.depth),
             at: Date.now() };
         if (s.role === "host" || isBreakoutFacilitator(s)) {
             notePulse(s.me, payload);
@@ -9020,12 +9050,37 @@
             return { ok: false };
         });
     }
+    function pulseStale(s) {
+        return !!(s && s.myPulse && s.myPulse.focusSeq != null &&
+            s.myPulse.focusSeq !== (s.focusSeq || 0) &&
+            (s.myPulse.enjoyment != null || s.myPulse.endurance != null ||
+             s.myPulse.depth != null));
+    }
+    function syncPulseToGibberWear(s) {
+        /* Sync Enjoyment/Capacity/Depth with GibberWear when it
+           is active (Jason, 2026-12-21): mirror locally + event;
+           nothing leaves the device. */
+        try {
+            var active = (typeof window !== "undefined" &&
+                (window.__SX_GW_ACTIVE ||
+                 document.querySelector("#gwDrawerPanel")));
+            if (!active || !s || !s.myPulse) return;
+            var mirror = { enjoyment: s.myPulse.enjoyment,
+                capacity: s.myPulse.endurance,
+                depth: depthValue(s.myPulse.depth), at: Date.now() };
+            sxLocalStore().set("sxGibberWearPulse", JSON.stringify(mirror));
+            document.dispatchEvent(new CustomEvent("sx-pulse-sync",
+                { detail: mirror }));
+        } catch (e) { /* GibberWear absent: pulse stands alone */ }
+    }
     function setPulse(key, value) {
         var s = ui.session;
         if (!s || (key !== "enjoyment" && key !== "endurance")) return;
         s.myPulse = s.myPulse ||
             { enjoyment: null, endurance: null, depth: null };
         s.myPulse[key] = pulseValue(value);
+        s.myPulse.focusSeq = s.focusSeq || 0; s.myPulse.at = Date.now();
+        syncPulseToGibberWear(s);
         status("Pulse noted anonymously — only an aggregate " +
             "can cue the facilitator, and only if enough " +
             "people signal. Not a rating; nothing is stored.");
@@ -9060,12 +9115,7 @@
         var share = s.veil
             ? '<p class="safety-hint">Veil is on: your ' + noun +
               ' never leaves this device.</p>'
-            : '<label class="safety-hint" style="display:block">' +
-              '<input type="checkbox" data-room-heat-share' +
-              (s.shareHeat ? " checked" : "") + '> Share my ' +
-              noun + ' in the anonymous aggregate only ' +
-              '(off by default; bands only, nobody named, ' +
-              'nothing stored)</label>';
+            : '<p class="safety-hint">Rides the anonymous aggregate only — bands, nobody named, nothing stored.</p>';
         return '<p class="safety-hint" data-room-profile-heat ' +
             'data-ui-tooltip="Your profile\u2019s current ' + noun +
             ' level, set on your profile tab' +
@@ -9107,6 +9157,8 @@
         s.myPulse = s.myPulse ||
             { enjoyment: null, endurance: null, depth: null };
         s.myPulse.depth = depthValue(value);
+        s.myPulse.focusSeq = s.focusSeq || 0; s.myPulse.at = Date.now();
+        syncPulseToGibberWear(s);
         status("Depth noted anonymously — only an aggregate " +
             "can cue the facilitator to adjust rigor, and " +
             "only if enough people signal. Nothing is stored.");
@@ -9712,7 +9764,11 @@
             ' is stamina to keep going — you can enjoy it and still be running low. Unset until you move a slider; missing is not neutral. Only an aggregate can cue the facilitator, only if enough people signal; nobody is named and nothing is stored."><strong>How it\u2019s going</strong> ' +
             '<button type="button" class="action-btn" data-ui-tooltip="Clear your pulse sliders back to unset. Missing is not neutral; nobody is named and nothing is stored." ' +
             'data-room-pulse-clear>Clear pulse</button></summary>' +
-            '<div class="sx-pulse-stack">' +
+            (pulseStale(s)
+                ? '<p class="safety-hint" data-room-pulse-stale>From the previous topic — faded, not cleared. Move a slider to refresh; nothing is asked of you.</p>'
+                : "") +
+            '<div class="sx-pulse-stack"' +
+            (pulseStale(s) ? ' style="opacity:.55"' : "") + '>' +
             pulseSliderHtml(s, "enjoyment", "Enjoyment",
                 "not enjoying this", "enjoying this") +
             pulseSliderHtml(s, "endurance", pulseEnduranceNoun(),
@@ -9828,6 +9884,8 @@
             (ui.pairVoice || ui.voiceHelp ? "End private voice" : "Voice") + '</button>' +
             (ui._privateCatchupOffer ? '<button type="button" class="action-btn" data-room-private-catchup-offer ' +
             'data-ui-tooltip="The Steward privately tells you what you missed while away; only you see it.">Catch me up \u2014 what did I miss?</button>' : "") +
+            '<button type="button" class="action-btn" data-room-private-question ' +
+            'data-ui-tooltip="Private question shortcut into this same form: Steward AI preselected, words never relayed.">Private question</button>' +
             (targets.length ? '<button type="button" class="action-btn" data-room-send-message-question hidden ' +
             'data-ui-tooltip="Private question to that person; their reply stays between your two devices.">Ask privately</button>' : "") +
             '</div>' +
@@ -13837,9 +13895,18 @@
             if (speakerRank[q.id] == null) speakerRank[q.id] = 1 + i;
         });
         orderedMemberIds(s).sort(function (x, y) {
+            /* Audience sort (Jason, 2026-12-21): current speaker,
+               then last-spoken first, then alphabetical for
+               those who have not spoken. */
             var rx = speakerRank[x] == null ? 1000 : speakerRank[x];
             var ry = speakerRank[y] == null ? 1000 : speakerRank[y];
-            return rx - ry;
+            if (rx !== ry && (rx < 1000 || ry < 1000)) return rx - ry;
+            var lx = (s._lastSpoken || {})[x] || 0;
+            var ly = (s._lastSpoken || {})[y] || 0;
+            if (lx || ly) return ly - lx;
+            var nx = String((s.members[x] || {}).name || x).toLowerCase();
+            var ny = String((s.members[y] || {}).name || y).toLowerCase();
+            return nx < ny ? -1 : nx > ny ? 1 : 0;
         }).forEach(function (id) {
             var m = s.members[id];
             if (!m.admitted || ratingSurface(s,id)!==id) return;
@@ -13905,6 +13972,10 @@
                     '<button type="button" class="action-btn"' + tap + ' data-room-mod-nudge="' + esc(id) + '|Please keep on topic." data-ui-tooltip="Silent private nudge, only they see it.">On topic</button>' +
                     '<button type="button" class="action-btn"' + tap + ' data-room-mod-nudge="' + esc(id) + '|Please wrap up soon." data-ui-tooltip="Silent private nudge, only they see it.">Wrap up</button>' +
                     '<button type="button" class="action-btn"' + tap + ' data-room-mod-nudge="' + esc(id) + '|Please let others speak." data-ui-tooltip="Silent private nudge, only they see it.">Let others speak</button></span>';
+            }
+            if (id !== s.me && m.admitted) {
+                html += ' <button type="button" class="action-btn" data-room-followup-speaker="' +
+                    esc(id) + '" data-ui-tooltip="Follow up privately: opens the message form with this person preselected and the current topic attached.">Follow up</button>';
             }
             html += "</li>";
         });
@@ -14713,10 +14784,61 @@
             var cites = (data && data.citations) || {};
             document.querySelectorAll("[data-source-for]").forEach(function (el) {
                 var c = cites[el.getAttribute("data-source-for")];
-                el.textContent = c && c.citation ? c.citation
+                var text = c && c.citation ? String(c.citation)
                     : "No stored citation for this reason.";
+                el.innerHTML = text.split(/(https?:\/\/[^\s;,)]+)/g).map(function (part) {
+                    return /^https?:\/\//.test(part)
+                        ? '<a href="' + esc(part) + '" target="_blank" rel="noopener noreferrer">' + esc(part) + "</a>"
+                        : esc(part);
+                }).join("");
             });
         });
+    }
+    function speakerBarHtml(s) {
+        /* Around the speaking avatar in the topic widget (Jason,
+           2026-12-21): direct nudges host/co-host only; audience
+           wrap-up is the private aggregate signal; follow-up
+           opens the unified message form preselected. */
+        var holder = s && s.floor && s.floor.holder;
+        if (!holder || holder.id === s.me) return "";
+        var initial = esc(String(holder.name || "?").slice(0, 1).toUpperCase());
+        var mod = s.role === "host" || isCohost(s);
+        var btns = mod
+            ? '<button type="button" class="action-btn" data-room-mod-nudge="' + esc(holder.id) +
+              '|Please keep on topic." data-ui-tooltip="Silent private nudge, only they see it.">On topic</button>' +
+              '<button type="button" class="action-btn" data-room-mod-nudge="' + esc(holder.id) +
+              '|Please wrap up soon." data-ui-tooltip="Silent private nudge, only they see it.">Wrap up</button>' +
+              '<button type="button" class="action-btn" data-room-mod-nudge="' + esc(holder.id) +
+              '|Please let others speak." data-ui-tooltip="Silent private nudge, only they see it.">Let others speak</button>'
+            : '<button type="button" class="action-btn" data-room-nudge-wrapup ' +
+              'data-ui-tooltip="Private aggregate signal: host and facilitator see only how many want to wrap up, never who.">Wrap up</button>';
+        return '<div class="safety-row" data-room-speaker-bar>' +
+            '<span aria-hidden="true" style="display:inline-flex;width:36px;height:36px;border-radius:50%;' +
+            'align-items:center;justify-content:center;background:var(--surface-2,#334155);font-weight:700">' +
+            initial + '</span><strong>' + esc(holder.name) + ' is speaking</strong>' + btns +
+            '<button type="button" class="action-btn" data-room-followup-speaker="' + esc(holder.id) +
+            '" data-ui-tooltip="Follow up privately: message form, this person preselected, current topic attached.">Follow up</button></div>';
+    }
+    function openMessageTo(s, personId) {
+        var handle = document.querySelector(".respond-drawer-handle");
+        var panel = document.querySelector(".respond-drawer");
+        if (handle && panel && !panel.classList.contains("open") &&
+            panel.hidden !== false) handle.click();
+        else if (handle && panel && getComputedStyle(panel).visibility === "hidden") handle.click();
+        var disc = document.querySelector("[data-room-facilitator-disclosure]");
+        if (disc) disc.open = true;
+        var sel = document.querySelector("[data-room-message-target]");
+        if (sel && personId) {
+            sel.value = personId;
+            sel.dispatchEvent(new Event("change", { bubbles: true }));
+        }
+        var text = document.querySelector("[data-room-whisper-text]");
+        if (text) {
+            var topic = s && s.focus ? topicLabel(s.focus.topicId) : "";
+            if (topic && !text.value)
+                text.value = "[Follow-up on " + topic + "] ";
+            text.focus();
+        }
     }
     function sourcesDisclosureHtml(s, topicId, skin) {
         var hl = s && s.reasonHighlights && s.reasonHighlights[topicId];
@@ -14738,8 +14860,7 @@
         return '<section data-room-sources-panel hidden style="grid-column:1/-1;width:100%" aria-label="Sources for this topic">' +
             '<p class="safety-hint"><strong>Sources for this topic</strong> — reasons actively being discussed.</p>' +
             body +
-            '<p class="safety-hint"><button type="button" class="action-btn" data-conv-evidence-btn ' +
-            'data-ui-tooltip="Ask the facilitator AI to give the source line aloud.">Ask facilitator for sources</button></p></section>';
+            '</section>';
     }
     function reasonPanelHtml(s, topicId) {
         /* Reasons live ONLY in the pole tap overlay (Jason
@@ -15349,6 +15470,7 @@
                         '" data-topic-skin="' + esc(q2.skin || roomSkin(s)) + '"></div>' +
                         (isConsoleOnly(s) ? '<p class="safety-hint" data-room-console-widget>Console view — this device is not rating. Participants rate this topic on their phones.</p>' : "");
                     topicHtml += sourcesDisclosureHtml(s, q2.id, q2.skin || roomSkin(s));
+                    topicHtml += speakerBarHtml(s);
                     topicHtml += proposedTopicPanelHtml(s, q2.id);
                     topicHtml += ghostPanelHtml(s, q2.id);
                     topicHtml += groupOverlayHtml(s);
@@ -15447,7 +15569,7 @@
                 '<summary data-room-controls-summary data-ui-tooltip="Your own seat controls: sharing, receipt, join or leave voice, unmute, leave room.">Audience room controls</summary>' +
                 identityDetailsHtml(identity) +
                 sharingScopeHtml(s) + bringAgentHtml(s) + receiptHtml +
-                '<div class="safety-row">' + voiceHtml(s, "main") + "</div>" +
+                '<div class="safety-row">' + voiceHtml(s, "main") + '<button type="button" class="action-btn" data-conv-captions-toggle data-ui-tooltip="Captions: verbatim text with speaker label only; a Veiled speaker is a participant. Preference stays on this device.">Captions</button>' +  "</div>" +
                 leaveHtml + "</details>";
             var agendaPreview = agendaPreviewHtml(s.agenda, {
                 focusable: true, clock: true, open: agendaWasOpen,
@@ -15476,7 +15598,7 @@
                 '<summary data-room-controls-summary data-ui-tooltip="Subgroup prompt, voice bridge and room details.">Host room controls · Subgroup</summary>' +
                 breakoutHtml(s, "controls") + headerHtml + expectedHtml +
                 rosterHtml + identityDetailsHtml(identity) + sharingScopeHtml(s) +
-                receiptHtml + '<div class="safety-row">' + voiceHtml(s, "main") +
+                receiptHtml + '<div class="safety-row">' + voiceHtml(s, "main") + '<button type="button" class="action-btn" data-conv-captions-toggle data-ui-tooltip="Captions: verbatim text with speaker label only; a Veiled speaker is a participant. Preference stays on this device.">Captions</button>' + 
                 "</div>" + leaveHtml + "</details>";
             html = topicHtml + floorHtml(s) + pulsePairHtml(s) + topicFinderHtml(s) + identityHtml +
                 lobbyHtml + bindingHtml + breakoutHtml(s, "main") +

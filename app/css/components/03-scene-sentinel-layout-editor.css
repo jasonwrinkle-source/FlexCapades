@@ -745,3 +745,10 @@ body.sx-room-guest-focus #sxSentinelRoom.sx-room-can-control .sx-room-head{displ
 
 /* Live in this room full width (Jason, 2026-12-21) */
 #sxSentinelRoom [data-room-live-disclosure]{grid-column:1/-1;width:100%;box-sizing:border-box}
+
+/* Mobile scroll (Jason, 2026-12-21): How's it going open must
+   not trap scroll / trigger pull-refresh. */
+html,body{overscroll-behavior-y:contain}
+#sxSentinelRoom [data-room-live]{overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;touch-action:pan-y}
+#sxSentinelRoom .sx-pulse-stack,#sxSentinelRoom [data-room-pulse-disclosure]{touch-action:pan-y;overscroll-behavior:contain}
+.respond-drawer,.gw-drawer-panel{overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}

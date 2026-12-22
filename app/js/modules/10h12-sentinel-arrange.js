@@ -220,8 +220,12 @@
         document.querySelectorAll(
             "#sxSentinelRoom [data-room-live] details, " +
             "#sxSentinelRoom [data-room-live] section, " +
+            "#sxSentinelRoom .sentinel-disclosure, " +
             ".respond-drawer [data-room-respond-forms], " +
-            "#gwGuideDrawerPanel, #gwDrawerPanel").forEach(function (c) {
+            ".respond-drawer .sentinel-disclosure, " +
+            ".respond-drawer details, .respond-drawer section, " +
+            "#gwGuideDrawerPanel, #gwDrawerPanel, " +
+            "#gwGuideDrawerPanel details, #gwDrawerPanel details").forEach(function (c) {
             if (c.children && c.children.length > 1) out.push(c);
         });
         return out;
