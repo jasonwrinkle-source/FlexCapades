@@ -90,6 +90,23 @@
     function setOpen(next, focusBack) {
       var open = !!next;
       if (open) {
+        /* Switching tabs swaps content in place (Jason,
+           2026-12-21): no close-then-reopen slide, and the tab
+           stack stays riding the drawer edge. Transitions are
+           suppressed for the swap frame only. */
+        var switching = sxLeftDrawers.some(function (other) {
+          return other !== drawer && other.open;
+        });
+        if (switching && document.documentElement) {
+          document.documentElement.classList.add(
+            "sx-drawer-switching");
+          requestAnimationFrame(function () {
+            requestAnimationFrame(function () {
+              document.documentElement.classList.remove(
+                "sx-drawer-switching");
+            });
+          });
+        }
         sxLeftDrawers.forEach(function (other) {
           if (other !== drawer && other.open) other.setOpen(false, false);
         });

@@ -56,7 +56,10 @@ console.log("control-homes: ok");
    grouping (Jason, 2026-12-21). */
 {
   const room = read("app/js/modules/10h-sentinel-room.js");
-  assert.ok(room.includes("data-room-qr-disclosure"), "QR under disclosure triangle");
+  assert.ok(room.includes("data-room-qr-disclosure") &&
+    !room.includes("<summary data-ui-tooltip=\"Join QR") &&
+    !room.includes("Session room — live room</h3>"),
+    "QR always visible, no disclosure; Session room heading removed");
   // QR + Connect chat AI are part of Host room controls, split
   // from Audience room controls (Jason 2026-12-21): no floating
   // QR beside the heading leaving a blank void.
@@ -69,8 +72,8 @@ console.log("control-homes: ok");
     "Connect chat AI inside Host room controls beside QR");
   assert.doesNotMatch(room, /controlsHtml \+ mainPromptHtml/,
     "Connect chat AI not a separate block under the drawer");
-  assert.ok(room.includes('sxLocalStore().get("sxQrDisclosureOpen") !== "0"'),
-    "QR open by default for host, remembered per device (Jason 2026-12-21)");
+  assert.ok(!room.includes("sxQrDisclosureOpen"),
+    "QR never hides: no disclosure state to remember (Jason 2026-12-21)");
   assert.ok(room.includes("data-room-widget-disclosure"), "widget under disclosure triangle");
   assert.ok(room.includes('sxLocalStore().get("sxWidgetDisclosureOpen") !== "0"'),
     "widget open by default, remembered per device");
@@ -220,10 +223,11 @@ console.log("control-homes lifegroup sharing: ok");
   assert.ok(css.includes(":has(.gw-drawer.is-open) .safety-sections"),
     "open left drawer reflows content, collapsed reserves no void");
 }
-  assert.ok(room.includes("Transcript — debug ") &&
+  assert.ok(room.includes("data-room-unified-feed") &&
     room.includes("data-room-transcript-feed") &&
-    room.includes("Nothing yet"),
-    "interspersed transcript debug feed always findable in Voice setup, empty state labelled");
+    room.includes("Nothing yet") &&
+    !room.includes("data-room-facilitator-speech-log"),
+    "ONE interspersed feed in Respond; no second transcript in Voice setup");
   const synth = read("app/js/modules/10h11-sentinel-synthesis.js");
   assert.ok(synth.includes("data-carryback-form") &&
     synth.includes("Save theme on my phone") &&
@@ -254,9 +258,30 @@ console.log("control-homes lifegroup sharing: ok");
 }
 {
   const room = read("app/js/modules/10h-sentinel-room.js");
-  assert.ok(room.includes("data-room-consent-charter") &&
-    room.includes("Joining confirms nothing") &&
-    (room.match(/consentCharterHtml\(\)/g) || []).length >= 3,
-    "consent charter explained in Audience room controls");
+  assert.ok(room.includes("data-room-consent-popup") &&
+    room.includes("data-conv-charter-confirm") &&
+    !room.includes("consentCharterHtml()"),
+    "consent charter popup on join; disclosure copies removed from controls");
 }
 console.log("control-homes guide/help/voice/drawer: ok");
+
+/* 2026-12-21 late batch: drawer tabs, captions, wording. */
+{
+  const room = read("app/js/modules/10h-sentinel-room.js");
+  const css = read("app/css/components/03-scene-sentinel-layout-editor.css");
+  const watch = read("app/js/scene-sentinel/02-watch-link.js");
+  assert.ok(watch.includes("sx-drawer-switching") &&
+    css.includes("html.sx-drawer-switching"),
+    "drawer tab switch swaps in place, no close/reopen slide");
+  assert.ok(css.includes("background:var(--paper-2)") &&
+    !css.includes("color-mix(in srgb,var(--focus) 34%,var(--panel))"),
+    "active drawer tab = drawer page shade, not glowing cyan");
+  assert.ok(!room.includes("this phone"), "copy: this device, not this phone");
+  assert.ok(room.includes("data-conv-captions-toggle") &&
+    room.includes("pushCaption(ftText") &&
+    room.includes("Works without joining voice"),
+    "captions beside Join voice, fed without voice join");
+  assert.equal((room.match(/data-conv-captions-toggle/g) || []).length, 3,
+    "one captions toggle (wire + button), duplicates removed");
+}
+console.log("control-homes late batch: ok");

@@ -100,8 +100,9 @@ const room = require("../app/js/modules/10h-sentinel-room.js");
   assert.match(stagerSrc, /joining did not start/,
     "failed leave surfaces plainly and does not half-join");
 
-  // Agenda bridge: timed Setter steps keep exact topic IDs; encounter
-  // topics spread into steps; questions are unique and in step order.
+  // Agenda bridge: timed Setter steps keep exact topic IDs;
+  // unplaced topics are NOT forced into phases (Jason
+  // 2026-12-21); questions are unique.
   const catalog = [
     { id: "xqu0001", label: "Your seat" },
     { id: "xqu0076", label: "Character Mortality" },
@@ -117,7 +118,7 @@ const room = require("../app/js/modules/10h-sentinel-room.js");
   }, catalog);
   assert.deepStrictEqual(agenda.topicIds, ["xqu0001", "xqu0076", "xqu0010"]);
   assert.strictEqual(room.agendaStepForTopic(agenda, "xqu0001"), 0);
-  assert.ok(room.agendaStepForTopic(agenda, "xqu0076") >= 0);
+  assert.strictEqual(room.agendaStepForTopic(agenda, "xqu0076"), -1);
   assert.deepStrictEqual(room.agendaQuestions(agenda).map((q) => q.id).sort(),
     ["xqu0001", "xqu0010", "xqu0076"]);
 

@@ -29,8 +29,7 @@ test("panel surfaces all convergence sections", () => {
     focus: { topicId: "xqu0002" } };
   const html = conv.panelHtml(s, {});
   for (const marker of ["data-conv-mode-chip",
-      "data-conv-closeout", "data-conv-charter-confirm",
-      "data-conv-captions-toggle", "data-conv-parked-visible",
+      "data-conv-closeout", "data-conv-parked-visible",
       "data-conv-aggregate", "data-conv-propose-close",
       "Ship it", "Why?"])
     assert.ok(html.includes(marker), marker);
@@ -49,4 +48,23 @@ test("room wires misheard beside lost + panel + bundle", () => {
   assert.ok(room.includes("sxConvergence.panelHtml"));
   assert.ok(room.includes("data-conv-close-confirm"));
   assert.equal(bundle.split("10j-convergence.js").length - 1, 2);
+});
+
+test("mode: audience sees, host/co-host controls; charter/captions homes moved", () => {
+  const s = { role: "guest", code: "TEST2", members: {},
+    flowCommitments: [], flowGroupQuestions: [], focus: null };
+  const audience = conv.panelHtml(s, {});
+  assert.ok(audience.includes("Conversation mode:"));
+  assert.ok(audience.includes("set by host/co-host"));
+  assert.ok(!audience.includes("data-conv-mode=\""),
+    "audience gets no mode buttons");
+  assert.ok(!audience.includes("data-conv-charter-confirm"),
+    "charter confirm lives in the join popup, not the panel");
+  assert.ok(!audience.includes("data-conv-captions-toggle"),
+    "captions toggle lives beside Join voice, not the panel");
+  const host = conv.panelHtml(s, { canControlMode: true });
+  for (const m of ["explore", "decide", "repair", "close"])
+    assert.ok(host.includes('data-conv-mode="' + m + '"'), m);
+  assert.ok(!conv.charterTipText().includes("in-room"),
+    "charter wording carries no room framing");
 });

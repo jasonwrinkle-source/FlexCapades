@@ -121,21 +121,44 @@
         var st = loadState(s);
         var isHost = s.role === "host" || !!ctx.isFacilitator;
         var co = closeOutData(s, st);
-        var modeChip = '<div class="safety-row" data-conv-mode-chip>' +
-            MODES.map(function (m) {
-                return '<button type="button" class="action-btn" ' +
-                    'data-conv-mode="' + m + '"' +
-                    (st.mode === m ? ' aria-pressed="true"' : "") +
-                    ">" + m[0].toUpperCase() + m.slice(1) +
-                    "</button>"; }).join("") + "</div>" +
-            '<p class="safety-hint">Room mode: ' +
+        /* Room mode (Jason, 2026-12-21): who sees / who
+           controls was unclear. Everyone sees the mode; only
+           host/co-host (ctx.canControlMode) changes it. The
+           facilitator conducts for the mode. State is still
+           per-device plus a [ROOM MODE] comment to the
+           facilitator — not yet shared room state. */
+        var MODE_HINTS = {
+            explore: "open exploration — map the territory, no decision forced",
+            decide: "converge on a decision the group can own",
+            repair: "slow down and repair misunderstanding or harm before building on it",
+            close: "wrap up — agreements, commitments, parked questions"
+        };
+        var canMode = !!ctx.canControlMode;
+        var modeChip = '<div data-conv-mode-chip>' +
+            (canMode
+                ? '<div class="safety-row">' + MODES.map(function (m) {
+                    return '<button type="button" class="action-btn" ' +
+                        'data-conv-mode="' + m + '"' +
+                        (st.mode === m ? ' aria-pressed="true"' : "") +
+                        sxTooltipAttr("Conversation mode — " +
+                            MODE_HINTS[m] + ". Host/co-host sets " +
+                            "it; everyone sees it; the facilitator " +
+                            "conducts for it.") + ">" +
+                        m[0].toUpperCase() + m.slice(1) +
+                        "</button>"; }).join("") + "</div>"
+                : "") +
+            '<p class="safety-hint">Conversation mode: ' +
             '<strong tabindex="0" data-ui-tooltip="' +
-            "Carried to the facilitator so it " +
-            'facilitates for this, not past it." ' +
-            'aria-label="Room mode ' + esc(st.mode) +
-            ": carried to the facilitator so it " +
-            'facilitates for this, not past it.">' +
-            esc(st.mode) + "</strong></p>";
+            esc(MODE_HINTS[st.mode] || "") +
+            ". Set by the host/co-host; everyone sees it; " +
+            'the facilitator conducts for it." ' +
+            'aria-label="Conversation mode ' + esc(st.mode) +
+            ": " + esc(MODE_HINTS[st.mode] || "") +
+            '. Set by the host/co-host; everyone sees it.">' +
+            esc(st.mode[0].toUpperCase() + st.mode.slice(1)) +
+            "</strong>" +
+            (canMode ? "" : " · set by host/co-host") +
+            "</p></div>";
         var repair = "";
         if (st.repairOpen && typeof window !== "undefined" &&
                 window.SX && window.SX.sxGroupRepair) {
@@ -155,25 +178,6 @@
                     'class="action-btn" data-conv-close-decline>' +
                     "Keep going</button></div>" : "");
         }
-        var charterTip = "Consent charter: recording off, " +
-            "quoting none, contact in-room only, carry-out agreed " +
-            "summary only — most restrictive until everyone " +
-            "confirms a change. Anyone may tighten, pause, or " +
-            "stop at any time, no reason owed. Veiled material " +
-            "is never recorded, quoted, or carried out. Group " +
-            "voice is heard live by the facilitator so it does " +
-            "not talk over anyone — that is hearing, not " +
-            "recording; Veiled seats are heard anonymously, " +
-            "and a private word belongs in a side " +
-            "conversation.";
-        var charter = (st.charterConfirmed
-                ? '<p class="safety-hint"' +
-                  sxTooltipAttr(charterTip) +
-                  ">Consent charter confirmed.</p>"
-                : '<div class="safety-row"><button type="button" ' +
-                  'class="action-btn" data-conv-charter-confirm' +
-                  sxTooltipAttr(charterTip) + ">" +
-                  "Confirm consent charter</button></div>");
         var carry = "";
         if (st.carryover) {
             carry = list(st.carryover.items.map(function (i) {
@@ -299,16 +303,6 @@
                   icsFor(st.decreeDecided) +
                   '">Add to calendar (.ics)</a></p>'
                 : "") +
-            charter +
-            '<div data-conv-captions></div>' +
-            '<div class="safety-row"><button type="button" ' +
-            'class="action-btn" data-conv-captions-toggle' +
-            sxTooltipAttr("Accessibility: captions are " +
-                "verbatim text with speaker label only; a " +
-                "Veiled speaker is \u201cA participant\u201d. " +
-                "Preferences stay on this device.") + ">" +
-            (st.captions ? "Captions on" : "Captions off") +
-            "</button></div>" +
             (typeof window !== "undefined" && window.SX &&
              window.SX.sxLifeGroups
                 ? window.SX.sxLifeGroups.panelHtml(s, ctx) : "") +
@@ -322,6 +316,10 @@
         var comment = ctx.sendComment || function () {
             return Promise.resolve({ ok: false }); };
         if (action === "mode") {
+            if (!ctx.canControlMode) {
+                say("Conversation mode is set by the host/co-host; everyone sees it.");
+                return;
+            }
             st.mode = el.getAttribute("data-conv-mode");
             saveState(s); render();
             comment("[ROOM MODE] " + st.mode);
@@ -456,7 +454,20 @@
             comment("[CLOSE DECLINED] Keeping going.");
         }
     }
-    var api = { MODES: MODES, lostThreshold: lostThreshold,
+    function charterTipText() {
+        return "Consent charter — consent, not rules: recording off, " +
+            "quoting none, contact only as agreed, carry-out agreed " +
+            "summary only — most restrictive until everyone " +
+            "confirms a change. Anyone may tighten, pause, or " +
+            "stop at any time, no reason owed. Veiled material " +
+            "is never recorded, quoted, or carried out. Group " +
+            "voice is heard live by the facilitator so it does " +
+            "not talk over anyone — that is hearing, not " +
+            "recording; Veiled seats are heard anonymously, " +
+            "and a private word belongs in a side " +
+            "conversation.";
+    }
+    var api = { MODES: MODES, charterTipText: charterTipText, lostThreshold: lostThreshold,
         lostAction: lostAction, closureSignals: closureSignals,
         closureProposal: closureProposal, closeOutData: closeOutData,
         panelHtml: panelHtml, handle: handle, icsFor: icsFor,

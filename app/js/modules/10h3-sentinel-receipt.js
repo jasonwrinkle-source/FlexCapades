@@ -5,7 +5,7 @@
    are unchanged; room-internal names they used arrive through
    create(deps) from the room module, which destructures the
    returned api back into its own scope. The receipt carries only
-   this phone's own active-profile ratings on the room topics —
+   this device's own active-profile ratings on the room topics —
    Veiled/host-only material never enters it. Loaded immediately
    before 10h in the bundle; required directly under Node tests.
    ================================================================ */

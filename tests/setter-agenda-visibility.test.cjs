@@ -35,11 +35,11 @@ assert.match(live, /3 topics · step 1 of 2 · next: Care/);
 assert.match(live, /data-room-agenda-focus="t2"/, "recommended topic tappable to focus");
 assert.match(live, /aria-current="step"/, "current step marked");
 assert.match(live, /data-room-agenda-focus="t3"/, "every recommended topic listed");
-// Unstepped topics list under Also recommended (raw agenda shape).
+// Unstepped topics list expanded under Agenda topics (raw agenda shape).
 const loose = room.agendaPreviewHtml(
   { source: "Setter", topicIds: ["a", "b"], steps: [{ activity: "Open", topicIds: ["a"] }] },
   { focusable: true });
-assert.match(loose, /Also recommended/);
+assert.match(loose, /Agenda topics/);
 assert.match(loose, /data-room-agenda-focus="b"/);
 assert.match(live, /data-room-clock/, "agenda clock rides the preview");
 

@@ -51,7 +51,7 @@ const agenda = agendaModule.create({
   updateReasonPanel: noop,
 });
 
-test("seam 3 agenda: normalizeAgenda dedupes, labels, spreads unplaced", () => {
+test("seam 3 agenda: normalizeAgenda dedupes, labels, unplaced stay unplaced", () => {
   const out = agenda.normalizeAgenda({
     skin: "questcapades", source: "Guide",
     steps: [
@@ -64,8 +64,11 @@ test("seam 3 agenda: normalizeAgenda dedupes, labels, spreads unplaced", () => {
   assert.equal(out.version, 1);
   assert.equal(out.mode, "co_explore");
   assert.deepEqual(out.steps[0].topicIds, ["t1"]);
-  // Unplaced t3 is spread into a timed step, never dropped.
-  assert.deepEqual(out.steps[1].topicIds, ["t2", "t3"]);
+  // Unplaced t3 is NOT forced into a phase (Jason,
+  // 2026-12-21: phases are unrelated to agenda topics);
+  // it stays in the flat list, never dropped.
+  assert.deepEqual(out.steps[1].topicIds, ["t2"]);
+  assert.ok(out.topicIds.includes("t3"));
   assert.deepEqual(out.topics.map((t) => t.label), ["Three", "One", "Two"]);
   // No steps: one untimed step per topic.
   const flat = agenda.normalizeAgenda({ topicIds: ["t1", "t2"] }, []);

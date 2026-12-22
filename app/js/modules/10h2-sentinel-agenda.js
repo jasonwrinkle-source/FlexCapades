@@ -83,25 +83,14 @@
                 return { start: null, end: null, activity: labels[tid] || tid, note: "", topicIds: [tid] };
             });
         }
-        // Encounter topics not already placed in a timed step are
-        // spread by elapsed-time share, matching the one-device
-        // Steward response form. Named step topics stay where the
-        // guide put them; nothing is dropped.
-        var placed = {};
-        steps.forEach(function (st) { st.topicIds.forEach(function (tid) { placed[tid] = true; }); });
-        var unplaced = topicIds.filter(function (tid) { return !placed[tid]; });
-        if (unplaced.length && steps.length) {
-            var timed = steps.every(function (st) { return st.start != null && st.end != null && st.end > st.start; });
-            var total = timed ? Math.max(1, steps[steps.length - 1].end) : steps.length;
-            unplaced.forEach(function (tid, i) {
-                var at = ((i + 0.5) / unplaced.length) * total;
-                var si = timed
-                    ? steps.findIndex(function (st) { return at >= st.start && at < st.end; })
-                    : Math.min(steps.length - 1, Math.floor(at));
-                if (si < 0) si = at < (steps[0].start || 0) ? 0 : steps.length - 1;
-                steps[si].topicIds.push(tid);
-            });
-        }
+        /* Topics the guide did not place in a step stay
+           unplaced (Jason, 2026-12-21): phases are the Setter
+           plan's timed activities (Session zero / Campaign /
+           Debrief and kin) — unrelated to the agenda topics.
+           Spreading topics into phases by time share forced a
+           nesting that is not real. Coming up lists unplaced
+           topics expanded under their own heading; only topics
+           the guide itself named in a step nest there. */
         return {
             version: 1,
             skin: raw.skin || null,
@@ -197,7 +186,7 @@
                 topicIds: (st.topicIds || []).slice(), loose: false };
         });
         if (loose.length) {
-            rawPhases.push({ stepIndex: null, activity: "Also recommended",
+            rawPhases.push({ stepIndex: null, activity: "Agenda topics",
                 note: "", start: null, end: null, topicIds: loose, loose: true });
         }
         var timed = steps.length > 0 && steps.every(function (st) {
@@ -444,7 +433,7 @@
             return decide(true, "local-preview", "row poke previews locally");
         }
         if (action === "return-live" && gesture === "tap") {
-            return decide(true, "return-local", "tap returns this phone to live");
+            return decide(true, "return-local", "tap returns this device to live");
         }
         if (kind === "audience") {
             if (gesture === "voice") {
@@ -1627,7 +1616,7 @@
         return setLocalReview(s, deck[next]);
     }
     /* Play-by-play preview vs Focus (Jason, 2026-12-21): poking a
-       Coming up row — host or audience — previews on this phone
+       Coming up row — host or audience — previews on this device
        only and never spoils/moves the room. The deliberate Focus
        action on the previewed topic broadcasts and reallocates
        the remaining timings. */
@@ -2505,7 +2494,7 @@
                               esc(t.topicId) + '"' +
                               ' data-room-topic-state="' + t.state + '"' +
                               (cur ? ' aria-current="true"' : '') +
-                              ' title="Preview on this phone only">' +
+                              ' title="Preview on this device only">' +
                               text + '</button>'
                             : '<span data-room-topic-state="' +
                               t.state + '">' + text + '</span>';

@@ -686,7 +686,7 @@
             }
             // Announce the new authority so every phone accepts
             // host controls from this seat and pairwise payloads
-            // seal to this phone's key from here on.
+            // seal to this device's key from here on.
             syncRoomCapInfo(s);
             if (s.key && s.code && typeof s.post === "function") {
                 s._successionPromise = relay({ action: "claim_host",
@@ -812,7 +812,7 @@
        the same fields; guests are read-only and never see a config
        control. The host phone re-validates every field, regenerates
        the plan locally from its own prompt context (profiles and
-       ratings never leave this phone), and broadcasts the lean
+       ratings never leave this device), and broadcasts the lean
        agenda sealed. Consent-weakening writes (guide/brief replacement, raising
        explicitness) and host_assignment authority changes wait
        for the host Allow tap; agenda add/reorder/remove never
@@ -2145,7 +2145,7 @@
         this.roomMessages = [];         // whole-room text (broadcast, admitted only)
         this.whispers = [];             // private host/cofacilitator <-> participant words (pairwise sealed, never broadcast)
         this.myComments = [];           // own sent comments, recorded on this device
-        this.myPrivateAsks = [];        // own private AI questions + answers (this phone only)
+        this.myPrivateAsks = [];        // own private AI questions + answers (this device only)
         this.privateAskRelayCount = 0;  // facilitator phone: relayed count, text never displayed/stored
         this.lostSignalAt = 0;          // own "I'm lost" cooldown stamp
         this._lostSeats = {};           // facilitator phone: seat->ts, memory only, never rendered
@@ -2178,7 +2178,7 @@
         this.hostAssignment = null;     // {hostSeatId, cohostSeatIds, seq} seat IDs only
         this._cohostPreselectApplied = {};
         this.breakout = null;           // subgroup assignment state (host-broadcast)
-        this.breadcrumbs = [];          // confirmed discoveries on this phone
+        this.breadcrumbs = [];          // confirmed discoveries on this device
         this.canonicalCandidates = {};  // host: key -> offered candidate (reconvene filter-up)
         this._canonicalOwnSelected = {};   // own explicit opt-ins, by candidate key
         this._canonicalPacketSelected = {}; // host explicit opt-ins for the packet
@@ -2738,6 +2738,12 @@
                     text: rmText, mine: env.from === this.me });
                 if (this.roomMessages.length > 50)
                     this.roomMessages = this.roomMessages.slice(-50);
+                pushCaption(rmText,
+                    (rmSender && rmSender.veil)
+                        ? "A participant"
+                        : (env.from === this.hostId ? "Host"
+                        : (rmSender.name || "Guest")),
+                    msg.clientId || null);
                 break;
             }
             case "private-ask": {
@@ -2803,6 +2809,8 @@
                     clientId: msg.clientId || null,
                     name: "Facilitator", text: ftText,
                     facilitator: true, at: msg.at || null });
+                pushCaption(ftText, "Facilitator",
+                    msg.clientId || null);
                 if (this.roomMessages.length > 50) {
                     this.roomMessages =
                         this.roomMessages.slice(-50);
@@ -3326,7 +3334,7 @@
                 break;
             case "tabletop": {
                 // DM panel/choice/dice from host/facilitator only.
-                // Seat items arrive pairwise sealed to this phone;
+                // Seat items arrive pairwise sealed to this device;
                 // party items room-sealed. Anyone else is dropped.
                 var tGroup = breakoutActive(this) ? ownBreakoutGroup(this) : null;
                 var tAuthority = env.from === this.hostId ||
@@ -3355,7 +3363,7 @@
                 break;
             }
             case "whisper": {
-                // Private word: pairwise sealed to this phone
+                // Private word: pairwise sealed to this device
                 // only. Any admitted seat may send one (the
                 // unified Respond follow-up is audience-to-
                 // audience too, Jason 2026-12-21); unadmitted
@@ -5243,13 +5251,13 @@
             if (claimed.profileUuid && uuid && claimed.profileUuid !== uuid) {
                 return { status: "mismatch", entry: claimed,
                     warning: "Profile mismatch: the expected seat for " + claimed.name +
-                        " carries a different profile ID than the profile active on this phone. " +
+                        " carries a different profile ID than the profile active on this device. " +
                         "Nothing was merged and no ratings moved. Switch to the expected profile, or join as yourself and tell the host." };
             }
             if (claimed.profileUuid && !uuid) {
                 return { status: "mismatch", entry: claimed,
                     warning: "Profile mismatch: the expected seat for " + claimed.name +
-                        " carries a profile ID, but this phone has no profile ID to match it. Nothing was merged." };
+                        " carries a profile ID, but this device has no profile ID to match it. Nothing was merged." };
             }
             if (!claim.confirmed && !(claimed.localOnly && claimed.profileUuid && uuid && claimed.profileUuid === uuid)) {
                 return { status: "match-unconfirmed", entry: claimed,
@@ -5295,7 +5303,7 @@
         if (byName) {
             return { status: "mismatch", entry: byName,
                 warning: "Profile mismatch: an expected seat for " + byName.name +
-                    " carries a different profile ID than the profile active on this phone. " +
+                    " carries a different profile ID than the profile active on this device. " +
                     "Nothing was merged and no ratings moved." };
         }
         return { status: list.length ? "unregistered" : "none", entry: null, warning: "" };
@@ -5582,8 +5590,11 @@
         if (!host || document.getElementById("sxSentinelRoom")) return;
         var labels = flankLabels();
         var card = el(
-            '<section class="safety-card" id="sxSentinelRoom" aria-labelledby="sxRoomTitle">' +
-            '<div class="sx-room-head"><h3 id="sxRoomTitle" data-ui-tooltip="Live room only — start or join in Stager. Sealed on each phone; the relay cannot read it.">Session room — live room</h3>' +
+            /* No "Session room — live room" heading (Jason,
+               2026-12-21): wasted space. The head row remains
+               only as the QR node's persistent home. */
+            '<section class="safety-card" id="sxSentinelRoom" aria-label="Live room">' +
+            '<div class="sx-room-head">' +
             /* The ONE scan-to-join QR (Jason, 2026-12-19; moved
                2026-12-21): part of Room controls, not a floating
                block beside the heading — the heading row left a
@@ -5591,7 +5602,9 @@
                persistent home between renders; renderLive moves
                it into the controls drawer's QR slot (right
                column, controls pack the left). Tap to enlarge. */
-            '<details class="sentinel-disclosure" data-room-qr-disclosure hidden><summary data-ui-tooltip="Join QR for this room. Collapsed once the room is running; open it when someone needs to join.">Join QR</summary><div data-room-join-qr-top hidden></div></details></div>' +
+            /* QR never hides (Jason, 2026-12-21): no disclosure,
+               always visible to host/co-host. */
+            '<div data-room-qr-disclosure hidden><div data-room-join-qr-top hidden></div></div></div>' +
             '<div data-room-home>' +
             /* Start/Join live only in Stager (Jason,
                2026-12-19). Session with no room points there;
@@ -6777,6 +6790,8 @@
                         window.SX.sxConvergence) {
                     window.SX.sxConvergence.handle(convAction, t, card,
                         ui.session, { status: status,
+                            canControlMode: !!(ui.session &&
+                                canControlRoom(ui.session)),
                             render: function () { renderLive(true); },
                             sendComment: sendRoomComment });
                 }
@@ -8731,7 +8746,7 @@
                 status(tid === (s.focus && s.focus.topicId)
                     ? "Back on the live topic here."
                     : "Previewing " + topicLabel(tid) +
-                      " on this phone only — the room " +
+                      " on this device only — the room " +
                       "has not moved.");
                 renderLive(true);
             }
@@ -9116,7 +9131,7 @@
             renderLive(true);
             return Object.assign({ ok: true, share: cloneJson(next) }, res || {});
         }).catch(function (e) {
-            status((e && e.error) || "Sharing choice saved on this phone, but the room copy could not update.", true);
+            status((e && e.error) || "Sharing choice saved on this device, but the room copy could not update.", true);
             renderLive(true);
             return { ok: false, error: (e && e.error) || "share-send-failed", share: cloneJson(next) };
         });
@@ -10512,7 +10527,8 @@
             (typeof window !== "undefined" && window.SX &&
              window.SX.sxConvergence
                 ? window.SX.sxConvergence.panelHtml(s,
-                    { isFacilitator: isBreakoutFacilitator(s) })
+                    { isFacilitator: isBreakoutFacilitator(s),
+                      canControlMode: canControlRoom(s) })
                 : "") + '</div>';
     }
 
@@ -10709,12 +10725,12 @@
         return '<section data-room-facilitator-contact ' +
             'aria-label="Respond: message, question queue, ' +
             'park, or private word">' +
-            commentHtml(s) + ((s.roomMessages || []).length
-                ? '<ul class="gw-link-log" data-room-messages>' +
-                  s.roomMessages.slice(-10).map(function (m) {
-                      return "<li><strong>" + esc(m.name) +
-                          "</strong>: " + esc(m.text) + "</li>";
-                  }).join("") + "</ul>" : "") +
+            /* The ONE interspersed feed (Jason, 2026-12-21):
+               facilitator words, room chat, Steward-received
+               and typed answers in time order, here in
+               Respond — no second transcript in Voice setup. */
+            '<div data-room-unified-feed>' +
+            transcriptFeedHtml(s) + "</div>" +
             whisperListHtml(s) +
             '<textarea data-room-facilitator-text data-room-comment-text data-room-private-ask-text data-room-whisper-text rows="2" maxlength="1000" ' +
             'style="width:100%" placeholder="Write once — ' +
@@ -10998,7 +11014,7 @@
        2026-12-19: host-only means host and facilitator only —
        each shared entry carries its audience so host-audience
        values are never disclosed to the group); private and
-       Veiled ratings never leave this phone toward the
+       Veiled ratings never leave this device toward the
        facilitator. Breakout subgroup snapshots stay group-only:
        host-audience consent was given to the room host, not a
        subgroup facilitator. Completion counts cover those
@@ -11208,9 +11224,22 @@
            could not find it — host main surface never rendered it,
            only the bridge in controls). Same button also lives in
            Room controls for every role. */
+        /* Captions beside Join voice (Jason, 2026-12-21),
+           visible regardless of voice join — not buried in
+           audience controls. */
+        var capBtn = '<button type="button" class="action-btn' +
+            (captionsOn() ? " primary" : "") +
+            '" data-conv-captions-toggle aria-pressed="' +
+            (captionsOn() ? "true" : "false") +
+            '" data-ui-tooltip="Captions: verbatim text with ' +
+            'speaker label only; a Veiled speaker is a ' +
+            'participant. Works without joining voice. ' +
+            'Preference stays on this device.">' +
+            (captionsOn() ? "Captions on" : "Captions") +
+            "</button>";
         return '<div data-room-floor-panel style="margin:8px 0">' +
             '<div class="safety-row">' + btn + voiceHtml(s, "main") +
-            "</div></div>";
+            capBtn + "</div></div>";
     }
     function forwardNudgeToMcp(topicId, voterId, role, veiled) {
         var s = ui.session;
@@ -14828,7 +14857,7 @@
        consent verdict (named vs Veiled-anonymous) and
        host_comment ack; facilitator lines carry TTS/chunk
        state. Worker STT frames/peak/chunk verdicts do not
-       reach this phone — the feed says so instead of
+       reach this device — the feed says so instead of
        inventing them. Steward-alone typed asks/answers are
        NEVER entered here. */
     function transcriptFeedEntries(s) {
@@ -14890,17 +14919,42 @@
                     "in chat"
             });
         });
+        /* Whole-room chat joins the same feed (Jason,
+           2026-12-21): one interspersed source in Respond,
+           not facilitator words left and transcript right.
+           Facilitator echoes already represented by a worker
+           or typed entry are not duplicated. */
+        var represented = {};
+        (s && s._workerFacilitatorLines || []).forEach(
+            function (a) { represented[a.id] = true; });
+        (s && s._typedGroupAnswers || []).forEach(
+            function (a) { represented["typed-" + a.id] = true; });
+        (s && s.roomMessages || []).forEach(function (m) {
+            if (m.clientId && represented[m.clientId]) return;
+            if (m.facilitator && entries.some(function (e) {
+                    return e.who === "Facilitator" &&
+                        e.text === m.text; })) return;
+            entries.push({
+                at: m.at || null,
+                who: m.name || "Guest",
+                source: m.facilitator ? "facilitator" : "room chat",
+                text: m.text || "",
+                detail: m.facilitator
+                    ? "echoed in chat"
+                    : "whole-room text"
+            });
+        });
         return entries.sort(function (x, y) {
             return String(x.at || "").localeCompare(
                 String(y.at || ""));
-        }).slice(-12);
+        }).slice(-30);
     }
     function transcriptFeedHtml(s) {
         var entries = transcriptFeedEntries(s);
         var gap = '<p class="safety-hint" ' +
             'data-room-transcript-gap>Worker STT ' +
             'frames/peak/chunk verdicts do not reach this ' +
-            'phone; shown where client data exists. ' +
+            'device; shown where client data exists. ' +
             'Steward-alone words never appear here.</p>';
         if (!entries.length) {
             return '<p class="safety-hint">Nothing yet — ' +
@@ -14921,10 +14975,35 @@
        playing / local-only), its exact words land in the
        chat list on every phone — never just "spoke".
        Steward-alone answers never pass through here. */
+    /* Captions work without joining voice (Jason,
+       2026-12-21): facilitator echoes and whole-room text
+       feed the caption bus on every admitted device, voice
+       joined or not. Veiled speakers stay "A participant"
+       (the accessibility layer enforces it); Steward-alone
+       never passes through here. */
+    function pushCaption(text, speaker, id) {
+        try {
+            var ax = typeof window !== "undefined" &&
+                window.SXAccessibility;
+            if (ax && ax.captions && ax.captions.push && text) {
+                ax.captions.push({ text: String(text),
+                    speaker: speaker || "", id: id || null });
+            }
+        } catch (e) { /* captions are best-effort */ }
+    }
+    function captionsOn() {
+        try {
+            var ax = typeof window !== "undefined" &&
+                window.SXAccessibility;
+            return !!(ax && ax.getPrefs && ax.getPrefs().captions);
+        } catch (e) { return false; }
+    }
     function echoFacilitatorWords(diag) {
         var s = ui.session;
         if (!s || !diag || diag.echoed || !diag.text) return;
         diag.echoed = true;
+        pushCaption(diag.text, "Facilitator",
+            diag.clientId || ("fac-" + diag.id));
         var clientId = diag.clientId ||
             ("fac-" + diag.id);
         s.roomMessages = s.roomMessages || [];
@@ -14953,22 +15032,11 @@
            vanish entirely when empty, so its home — Host room
            controls, Voice setup, beside Start facilitator
            voice — could not be found. */
-        var count = transcriptFeedEntries(s).length;
-        var log = '<details data-room-facilitator-speech-log>' +
-            '<summary data-ui-tooltip="Debug feed: ' +
-            'Steward-received transcripts and facilitator ' +
-            'spoken lines interspersed in time order, ' +
-            'source-labelled, with consent/TTS/host_comment ' +
-            'detail where this phone has it. Host room ' +
-            'controls, Voice setup.">Transcript — debug ' +
-            'feed (' + count + ')</summary>' +
-            transcriptFeedHtml(s) +
-            "</details>";
         return ' <button type="button" class="action-btn' + (b.on ? " primary" : "") +
             '" data-room-facilitator-bridge data-ui-tooltip="Bound chat AI speaks into the voice room from this device.">' +
             (b.on ? "Stop facilitator voice" : "Start facilitator voice") +
             "</button>" + voiceButtonErrorHtml("facilitator") +
-            providerDegradeHtml() + log;
+            providerDegradeHtml();
     }
     /* Breakout UI budget: one line. Host gets split/reconvene;
        a subgroup facilitator gets copy-prompt; everyone else sees
@@ -15202,7 +15270,7 @@
         if (s.role !== "host") {
             if (!own.length) {
                 return html + '<p class="safety-hint">No proposed topics or ' +
-                    "breadcrumb reasons on this phone to offer.</p></section>";
+                    "breadcrumb reasons on this device to offer.</p></section>";
             }
             own.forEach(function (c) {
                 html += '<label class="safety-hint" style="display:block">' +
@@ -15258,7 +15326,7 @@
             return Promise.resolve(null);
         }
         if (!s.info || !s.info.hostPub || !s.pair) {
-            status("Host key unavailable — candidates stay on this phone.", true);
+            status("Host key unavailable — candidates stay on this device.", true);
             return Promise.resolve(null);
         }
         var own = ownBreakoutGroup(s);
@@ -15270,7 +15338,7 @@
                 (picked.length === 1 ? "" : "s") + " sealed to the host for canonical review.");
             return picked;
         }).catch(function (e) {
-            status((e && e.error) || "Candidates could not send; they stay on this phone.", true);
+            status((e && e.error) || "Candidates could not send; they stay on this device.", true);
             return null;
         });
     }
@@ -15422,7 +15490,7 @@
         var label = scope === "whole" ? "whole-room voice" : "subgroup voice";
         return ' <span data-room-voice><button type="button" class="action-btn' +
             (joined ? " primary" : "") + '" data-room-voice-toggle ' +
-            'data-ui-tooltip="Join or leave ' + label + ' on this phone. ' +
+            'data-ui-tooltip="Join or leave ' + label + ' on this device. ' +
             'Speaking to the group means the facilitator hears you ' +
             'too, so it does not talk over you — there is no ' +
             'separate AI-hearing switch. Veiled seats are heard ' +
@@ -16174,33 +16242,6 @@
         status("Showing " + topicLabel(topicId) + " on this device. " +
             "Suggest it to the facilitator to bring the room here.");
     }
-    function commentHtml(s) {
-        if (s.role !== "host" && !s.admitted) return "";
-        var list = "";
-        if (s.role === "host" && (s.comments || []).length) {
-            list = '<ul class="gw-link-log" data-room-comments>' +
-                s.comments.slice(-10).map(function (c) {
-                    return "<li><strong>" + esc(c.name) + "</strong>: " + esc(c.text) + "</li>";
-                }).join("") + "</ul>";
-        } else if ((s.myComments || []).length) {
-            list = '<ul class="gw-link-log" data-room-comments>' +
-                s.myComments.slice(-5).map(function (c) {
-                    return "<li>You: " + esc(c.text) + "</li>";
-                }).join("") + "</ul>";
-        }
-        if (!list) return "";
-        return '<div data-room-comment-panel>' +
-            '<p class="safety-hint"><strong tabindex="0" ' +
-            'data-ui-tooltip="Host + facilitator comments ' +
-            "are recorded on your device and in your " +
-            'receipt. Steward-alone words are never ' +
-            'relayed and never listed here." ' +
-            'aria-label="Host and facilitator comments: ' +
-            "recorded on your device and in your receipt. " +
-            "Steward-alone words are never relayed and " +
-            'never listed here.">Host + facilitator ' +
-            "comments</strong></p>" + list + "</div>";
-    }
     function nudgeHtml(s) {
         if (s.role !== "host" && !s.admitted) return "";
         if (isConsoleOnly(s)) {
@@ -16692,13 +16733,6 @@
         var show = !!(s && canControlRoom(s));
         card.classList.toggle("sx-room-can-control", show);
         var qrDisc = card.querySelector("[data-room-qr-disclosure]");
-        if (qrDisc && !qrDisc._wired) {
-            qrDisc._wired = true;
-            try { qrDisc.open = sxLocalStore().get("sxQrDisclosureOpen") !== "0"; } catch (e) { /* storage unavailable: default stands */ }
-            qrDisc.addEventListener("toggle", function () {
-                try { sxLocalStore().set("sxQrDisclosureOpen", qrDisc.open ? "1" : "0"); } catch (e) { /* storage unavailable: default stands */ }
-            });
-        }
         if (qrDisc) qrDisc.hidden = !show;
         if (!show) {
             slot.hidden = true;
@@ -16729,37 +16763,43 @@
                 }).catch(function () { /* link + code still work */ });
         });
     }
-    /* Consent charter explained (Jason, 2026-12-21): plain
-       words in Audience room controls, where every seat can
-       find it — not only a tooltip on the confirm button. */
-    function consentCharterHtml() {
-        return '<details class="sentinel-disclosure" ' +
-            'data-room-consent-charter>' +
-            '<summary data-ui-tooltip="What the group has ' +
-            'agreed about recording, quoting, contact and ' +
-            'what leaves the room.">Consent charter</summary>' +
-            '<p class="safety-hint">The consent charter is ' +
-            'the group\'s explicit agreement for this session: ' +
-            'recording, quoting, contact, topic boundaries, ' +
-            'pause/stop, and what may be carried out of the ' +
-            'room.</p>' +
-            '<p class="safety-hint">Defaults are the most ' +
-            'restrictive: recording off, quoting none, ' +
-            'contact in-room only, carry-out agreed summary ' +
-            'only. Joining confirms nothing.</p>' +
-            '<p class="safety-hint">Loosening any term takes ' +
-            'effect only when everyone confirms that exact ' +
-            'version. Tightening is immediate and unilateral: ' +
-            'anyone may narrow a boundary, pause, or stop at ' +
-            'any time, no reason owed. Resuming after a pause ' +
-            'needs everyone\'s fresh confirmation.</p>' +
-            '<p class="safety-hint">Veiled material is never ' +
-            'recorded, quoted, contact-shared, or carried ' +
-            'out. Group voice is heard live by the ' +
-            'facilitator so it does not talk over anyone — ' +
-            'that is hearing, not recording; Veiled seats ' +
-            'are heard anonymously, and a private word ' +
-            'belongs in a side conversation.</p></details>';
+    /* Consent charter popup (Jason, 2026-12-21): audience
+       confirms on joining, before the room — not a disclosure
+       buried in Audience room controls (removed there), and
+       no "room" wording: this is consent, not room rules.
+       Grey charter text; the Confirm button carries the
+       whole charter as its hover. What the original button
+       did: set charterConfirmed on this device and posted a
+       [CHARTER] comment to host + facilitator — kept. */
+    function consentCharterPopupHtml(s) {
+        if (!s || (s.role !== "host" && !s.admitted)) return "";
+        var conv = typeof window !== "undefined" && window.SX &&
+            window.SX.sxConvergence;
+        if (!conv || !conv.loadState) return "";
+        if (conv.loadState(s).charterConfirmed) return "";
+        var tip = conv.charterTipText ? conv.charterTipText() : "";
+        return '<div class="sx-consent-popup" data-room-consent-popup ' +
+            'role="dialog" aria-modal="true" ' +
+            'aria-label="Consent charter">' +
+            '<div class="sx-consent-card">' +
+            '<h3>Consent charter</h3>' +
+            '<p class="safety-hint">Consent, not rules. ' +
+            'Recording off, quoting none, contact only as ' +
+            'agreed, carry-out agreed summary only — most ' +
+            'restrictive until everyone confirms a change.</p>' +
+            '<p class="safety-hint">Anyone may tighten a ' +
+            'boundary, pause, or stop at any time, no reason ' +
+            'owed. Loosening takes effect only when everyone ' +
+            'confirms that exact version. Veiled material is ' +
+            'never recorded, quoted, or carried out.</p>' +
+            '<p class="safety-hint">Group voice is heard live ' +
+            'by the facilitator so it does not talk over ' +
+            'anyone — hearing, not recording. Veiled seats ' +
+            'are heard anonymously.</p>' +
+            '<div class="safety-row"><button type="button" ' +
+            'class="action-btn primary" data-conv-charter-confirm ' +
+            'data-ui-tooltip="' + esc(tip) + '">Confirm</button>' +
+            '</div></div></div>';
     }
     function renderLive(force) {
         if (ixLocal && !ixAllowed(ixLocal.session)) ixReset(true);
@@ -17261,9 +17301,8 @@
                 (audienceWasOpen ? " open" : "") + '>' +
                 '<summary data-room-controls-summary data-ui-tooltip="Your own seat controls: sharing, receipt, join or leave voice, unmute, leave room.">Audience room controls</summary>' +
                 identityDetailsHtml(identity) +
-                consentCharterHtml() +
                 sharingScopeHtml(s) + bringAgentHtml(s) + receiptHtml +
-                '<div class="safety-row">' + voiceHtml(s, "main") + '<button type="button" class="action-btn" data-conv-captions-toggle data-ui-tooltip="Captions: verbatim text with speaker label only; a Veiled speaker is a participant. Preference stays on this device.">Captions</button>' +  "</div>" +
+                '<div class="safety-row">' + voiceHtml(s, "main") +  "</div>" +
                 leaveHtml + "</details>";
             var agendaPreview = agendaPreviewHtml(s.agenda,
                 agendaPreviewOpts(s, agendaWasOpen));
@@ -17290,8 +17329,8 @@
                 '<summary data-room-controls-summary data-ui-tooltip="Subgroup prompt, voice bridge and room details.">Host room controls · Subgroup</summary>' +
                 breakoutHtml(s, "controls") + headerHtml + expectedHtml +
                 rosterHtml + identityDetailsHtml(identity) +
-                consentCharterHtml() + sharingScopeHtml(s) +
-                receiptHtml + '<div class="safety-row">' + voiceHtml(s, "main") + '<button type="button" class="action-btn" data-conv-captions-toggle data-ui-tooltip="Captions: verbatim text with speaker label only; a Veiled speaker is a participant. Preference stays on this device.">Captions</button>' + 
+                sharingScopeHtml(s) +
+                receiptHtml + '<div class="safety-row">' + voiceHtml(s, "main") + 
                 "</div>" + leaveHtml + "</details>";
             html = topicHtml + floorHtml(s) + pulsePairHtml(s) + topicFinderHtml(s) + identityHtml +
                 lobbyHtml + bindingHtml + breakoutHtml(s, "main") +
@@ -17327,7 +17366,7 @@
                 (detailsWasOpen ? " open" : "") + '>' +
                 '<summary data-room-controls-summary data-ui-tooltip="Your room controls: join voice, roster, sharing, receipt, leave. Room setup is host/co-host only.">Audience room controls</summary>' +
                 (s.admitted ? headerHtml : "") + expectedHtml +
-                identityDetailsHtml(identity) + consentCharterHtml() +
+                identityDetailsHtml(identity) +
                 sharingScopeHtml(s) + bringAgentHtml(s) +
                 receiptHtml + '<div class="safety-row">' + voiceHtml(s, "main") +
                 "</div>" + leaveHtml + "</details>";
@@ -17367,7 +17406,7 @@
         var qrDiscEl = card.querySelector("[data-room-qr-disclosure]");
         var headEl = card.querySelector(".sx-room-head");
         if (qrDiscEl && headEl && qrDiscEl.parentElement !== headEl) headEl.appendChild(qrDiscEl);
-        live.innerHTML = html;
+        live.innerHTML = consentCharterPopupHtml(s) + html;
         var respondSlotEl = document.getElementById("gwRespondSlot");
         if (respondSlotEl) respondSlotEl.innerHTML = respondHtml(s) ||
             '<p class="safety-hint">Join a room and the response forms appear here.</p>';

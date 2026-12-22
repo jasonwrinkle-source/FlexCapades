@@ -813,22 +813,28 @@ html,body{overscroll-behavior-y:contain}
    the drawer's right edge, so the merged side is the left border;
    mobile rail tabs merge on their left edge into the full-screen
    drawer. */
-.gw-drawer-handle{opacity:.62}
-.gw-drawer-handle:hover{opacity:.9}
+.gw-drawer-handle{opacity:.55}
+.gw-drawer-handle:hover{opacity:.85}
+/* Tab switch swaps in place (Jason, 2026-12-21): no slide. */
+html.sx-drawer-switching #safetyDialog .gw-drawer,
+html.sx-drawer-switching .gw-drawer-handle{transition:none!important}
 #safetyDialog:has(#gwDrawerPanel.is-open) #gwDrawerHandle,
 #safetyDialog:has(.guide-drawer.is-open) .guide-drawer-handle,
 #safetyDialog:has(.respond-drawer.is-open) .respond-drawer-handle,
 #safetyDialog:has(.checkin-drawer.is-open) .checkin-drawer-handle{
   opacity:1;font-weight:900;color:var(--ink);
-  background:color-mix(in srgb,var(--focus) 34%,var(--panel));
-  border:2px solid var(--focus);border-left-color:transparent;
-  box-shadow:4px 0 10px color-mix(in srgb,var(--focus) 45%,transparent);
+  /* Same shade as the drawer page (Jason, 2026-12-21) — the
+     folder tab merges with its page. NOT glowing cyan: cyan
+     is the multi-selected state only. */
+  background:var(--paper-2);
+  border:1px solid var(--line-strong);border-left-color:transparent;
+  box-shadow:none;
   z-index:965}
 #safetyDialog:has(#gwDrawerPanel.is-open) #gwDrawerHandle:after,
 #safetyDialog:has(.guide-drawer.is-open) .guide-drawer-handle:after,
 #safetyDialog:has(.respond-drawer.is-open) .respond-drawer-handle:after,
 #safetyDialog:has(.checkin-drawer.is-open) .checkin-drawer-handle:after{
-  content:" \2713";color:var(--focus);font-weight:900}
+  content:" \2713";color:var(--muted);font-weight:900}
 @media(max-width:620px){
 #safetyDialog:has(#gwDrawerPanel.is-open) #gwDrawerHandle,
 #safetyDialog:has(.guide-drawer.is-open) .guide-drawer-handle,
@@ -836,8 +842,15 @@ html,body{overscroll-behavior-y:contain}
 #safetyDialog:has(.checkin-drawer.is-open) .checkin-drawer-handle,
 #safetyDialog:not(:has(.gw-drawer.is-open)) .main-view-handle{
   opacity:1;font-weight:900;color:var(--ink);
-  background:color-mix(in srgb,var(--focus) 34%,var(--panel));
-  border:2px solid var(--focus);border-right-color:transparent;
-  box-shadow:-4px 0 10px color-mix(in srgb,var(--focus) 45%,transparent)}
+  background:var(--paper-2);
+  border:1px solid var(--line-strong);border-right-color:transparent;
+  box-shadow:none}
 #safetyDialog:not(:has(.gw-drawer.is-open)) .main-view-handle{opacity:1}
 }
+
+/* Consent charter popup (Jason, 2026-12-21): shown on joining,
+   before the room, not buried in controls. Grey charter text,
+   one Confirm button carrying the full text as hover. */
+.sx-consent-popup{position:fixed;inset:0;z-index:1200;display:grid;place-items:center;background:rgba(0,0,0,.55);padding:16px}
+.sx-consent-card{max-width:520px;width:100%;background:var(--paper-2);color:var(--ink);border:1px solid var(--line-strong);border-radius:14px;padding:18px;box-shadow:0 18px 44px rgba(0,0,0,.5)}
+.sx-consent-card .safety-hint{color:var(--muted)}
