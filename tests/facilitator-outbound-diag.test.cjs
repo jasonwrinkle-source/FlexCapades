@@ -94,3 +94,7 @@ for (const top of ["10vh", "26vh", "42vh", "58vh", "74vh"])
   assert(css.includes("top:" + top), "tab rail in viewport " + top);
 assert(!css.includes("calc(46% + 380px)"),
   "transcript tab not below viewport");
+assert(css.includes("Mobile is just tabs, not a drawer"),
+  "mobile tab bar model");
+assert(css.includes("bottom:0") && css.includes("16.66vw"),
+  "mobile all tabs in bottom bar");
