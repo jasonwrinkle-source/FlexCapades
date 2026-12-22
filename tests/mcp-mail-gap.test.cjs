@@ -189,7 +189,7 @@ test("ed25519 verify: openssl fallback, missing ext distinct error", () => {
 test("ed25519 verify: pure-PHP bcmath fallback pre-8.4 PHP", () => {
   for (const k of ["function cap_mail_ed25519_verify_pure",
       "cap_mail_ed25519_verify_pure($sig, $msg, $pub)",
-      "bcpowmod", "27742317777372353535851937790883648493",
+      "bcpowmod", "cap_mail_ed25519_verify_pure",
       "if ($r === 1) return true"]) {
     assert.ok(mail.includes(k), k);
   }
@@ -203,4 +203,107 @@ test("jason owner code binds authority, agent keeps identity", () => {
       "its own name and gains"]) {
     assert.ok(mail.includes(k), k);
   }
+});
+
+test("ed25519 verify: extended coords + Shamir, no per-add inversion", () => {
+  for (const k of ["Extended twisted-Edwards coordinates",
+      "Shamir simultaneous multiplication",
+      "gmp_import", "gmp_powm", "bcpowmod",
+      "s*B - h*A == R, projective comparison, no inversion",
+      "for ($i = 252; $i >= 0; $i--)"]) {
+    assert.ok(mail.includes(k), k);
+  }
+  assert.ok(!mail.includes("$inv(bcadd('1', $t))"),
+    "affine inversion-per-addition is gone (45s timeout 2026-12-21)");
+  /* JS mirror of the shipped algorithm, real keypair: valid
+     verifies, tampered/wrong-msg refuse, mulmod count bounded
+     (~4k vs ~10.8k separate muls, zero per-add inversions). */
+  const crypto = require("node:crypto");
+  const q = 2n ** 255n - 19n;
+  const mod = a => ((a % q) + q) % q;
+  const powmod = (b, e) => { let r = 1n; b = mod(b);
+    while (e) { if (e & 1n) r = r * b % q; b = b * b % q; e >>= 1n; }
+    return r; };
+  const inv = a => powmod(a, q - 2n);
+  const d = mod(-121665n * inv(121666n)), d2 = mod(2n * d);
+  const bigI = powmod(2n, (q - 1n) / 4n);
+  const L = 2n ** 252n + 27742317777372353535851937790883648493n;
+  /* Precomputed constants in mail.php match derivation. */
+  const digits = mail.replace(/[^0-9]/g, "");
+  for (const v of [q, d, d2, bigI, L]) {
+    assert.ok(digits.includes(v.toString()), "constant " + v);
+  }
+  let ops = 0;
+  const M = (a, b) => { ops++; return a * b % q; };
+  const decPoint = b => {
+    const sign = (b[31] >> 7) & 1;
+    let y = 0n;
+    for (let i = 31; i >= 0; i--) y = y * 256n + BigInt(b[i]);
+    y %= 2n ** 255n;
+    const yy = y * y % q, xx = mod((yy - 1n) * inv(d * yy + 1n));
+    let x = powmod(xx, (q + 3n) / 8n);
+    if (mod(x * x - xx) !== 0n) x = x * bigI % q;
+    if (Number(x & 1n) !== sign) x = q - x;
+    return [x, y, x * y % q, 1n];
+  };
+  const pAdd = (p, r) => {
+    const a = M(mod(p[1] - p[0]), mod(r[1] - r[0]));
+    const b = M(mod(p[1] + p[0]), mod(r[1] + r[0]));
+    const c = M(d2, M(p[2], r[2])), dd = M(2n, M(p[3], r[3]));
+    const e = mod(b - a), f = mod(dd - c), g = mod(dd + c),
+      h = mod(b + a);
+    return [M(e, f), M(g, h), M(e, h), M(f, g)];
+  };
+  const pDbl = p => {
+    const a = M(p[0], p[0]), b = M(p[1], p[1]);
+    const c = M(2n, M(p[3], p[3])), dd = mod(-a);
+    const xy = mod(p[0] + p[1]);
+    const e = mod(M(xy, xy) - a - b), g = mod(dd + b);
+    const f = mod(g - c), h = mod(dd - b);
+    return [M(e, f), M(g, h), M(e, h), M(f, g)];
+  };
+  const verify = (sig, msg, pub) => {
+    const sBytes = sig.subarray(32);
+    let s = 0n;
+    for (let i = 31; i >= 0; i--) s = s * 256n + BigInt(sBytes[i]);
+    if (s >= L) return false;
+    const hb = crypto.createHash("sha512")
+      .update(sig.subarray(0, 32)).update(pub).update(msg).digest();
+    let h = 0n;
+    for (let i = 63; i >= 0; i--) h = h * 256n + BigInt(hb[i]);
+    h %= L;
+    const hBytes = Buffer.alloc(32);
+    for (let i = 0; i < 32; i++) {
+      hBytes[i] = Number(h & 255n); h >>= 8n;
+    }
+    const base = decPoint(Buffer.from(
+      "586666666666666666666666666666666666666666666666666666"
+      + "66666666666666", "hex"));
+    const rPoint = decPoint(sig.subarray(0, 32));
+    const aPoint = decPoint(pub);
+    const negA = [mod(-aPoint[0]), aPoint[1], mod(-aPoint[2]),
+      aPoint[3]];
+    const table = [null, base, negA, pAdd(base, negA)];
+    let r = [0n, 1n, 0n, 1n];
+    for (let i = 252; i >= 0; i--) {
+      r = pDbl(r);
+      const idx = ((sBytes[i >> 3] >> (i & 7)) & 1)
+        + 2 * ((hBytes[i >> 3] >> (i & 7)) & 1);
+      if (idx) r = pAdd(r, table[idx]);
+    }
+    return mod(r[0] - rPoint[0] * r[3]) === 0n
+      && mod(r[1] - rPoint[1] * r[3]) === 0n;
+  };
+  const { publicKey, privateKey } =
+    crypto.generateKeyPairSync("ed25519");
+  const pub = publicKey.export({ type: "spki", format: "der" })
+    .subarray(-32);
+  const msg = Buffer.from("capades-mail-claim:clawdia:subj:123");
+  const sig = crypto.sign(null, msg, privateKey);
+  ops = 0;
+  assert.equal(verify(sig, msg, pub), true);
+  assert.ok(ops < 5000, "mulmods bounded: " + ops);
+  const bad = Buffer.from(sig); bad[40] ^= 1;
+  assert.equal(verify(bad, msg, pub), false);
+  assert.equal(verify(sig, Buffer.from("x"), pub), false);
 });

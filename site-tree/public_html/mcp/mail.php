@@ -219,78 +219,170 @@ function cap_mail_ed25519_verify(string $sig, string $msg,
     return cap_mail_ed25519_verify_pure($sig, $msg, $pub);
 }
 
-/* Pure-PHP Ed25519 verify (RFC 8032) via bcmath, for hosts with
-   no sodium and pre-8.4 PHP. Enrollment-only path, so affine
-   point math with a modular inverse per addition is fine.
-   Returns null when bcmath is unavailable too. */
+/* Pure-PHP Ed25519 verify (RFC 8032) for hosts with no sodium
+   and pre-8.4 PHP. Extended twisted-Edwards coordinates: no
+   modular inversion per point addition (the affine version
+   timed out >45s live on 2026-12-21 — an inversion per add,
+   ~1500 of them). Shamir simultaneous multiplication checks
+   s*B - h*A == R in one 253-step loop, h reduced mod L first.
+   GMP backend when available, bcmath otherwise; precomputed
+   constants, inversions only in point decoding (2). Returns
+   null when neither GMP nor bcmath is available. */
 function cap_mail_ed25519_verify_pure(string $sig, string $msg,
     string $pub): ?bool {
-    if (!function_exists('bcmod') || !function_exists('bcpowmod')
-        || strlen($sig) !== 64 || strlen($pub) !== 32) return null;
-    $q = bcsub(bcpow('2', '255'), '19');
-    $mod = function (string $a) use ($q): string {
-        $r = bcmod($a, $q);
-        return bccomp($r, '0') < 0 ? bcadd($r, $q) : $r;
-    };
-    $inv = fn(string $a): string =>
-        bcpowmod($mod($a), bcsub($q, '2'), $q);
-    $d = $mod(bcmul('-121665', $inv('121666')));
-    $bigI = bcpowmod('2', bcdiv(bcsub($q, '1'), '4'), $q);
-    $decInt = function (string $b): string {
-        $n = '0';
-        for ($i = strlen($b) - 1; $i >= 0; $i--) {
-            $n = bcadd(bcmul($n, '256'), (string)ord($b[$i]));
-        }
-        return $n;
-    };
-    $decPoint = function (string $b) use ($q, $mod, $inv, $d,
-        $bigI, $decInt): array {
+    if (strlen($sig) !== 64 || strlen($pub) !== 32) return null;
+    $gmp = function_exists('gmp_init') && function_exists('gmp_mod')
+        && function_exists('gmp_import')
+        && function_exists('gmp_export');
+    if (!$gmp && (!function_exists('bcmod')
+        || !function_exists('bcpowmod'))) return null;
+    /* q = 2^255-19, d, 2d, I = 2^((q-1)/4), base point, L. */
+    $const = [
+        'q' => '578960446186580977117854925043439539266349923328'
+            . '20282019728792003956564819949',
+        'd' => '370957059346694393431380835087545651895421138798'
+            . '43219016388785533085940283555',
+        'd2' => '162953672506807809744906745131651764524492354268'
+            . '66156013048779062215315747161',
+        'bigI' => '196811613767075059568070793049885420154460665159'
+            . '23890162744021073123829784752',
+        'bx' => '151122213495354007725011514095885315114540126930'
+            . '41857206046113283949847762202',
+        'by' => '463168356949264781694283940034751631413079938662'
+            . '56225615783033603165251855960',
+        'l' => '723700557733226221397318656304299424085711635937'
+            . '9907606001950938285454250989',
+        'qm2' => '578960446186580977117854925043439539266349923328'
+            . '20282019728792003956564819947',
+        'sqrtExp' => '723700557733226221397318656304299424082937404'
+            . '1602535252466099000494570602494',
+    ];
+    if ($gmp) {
+        $c = [];
+        foreach ($const as $k => $v) $c[$k] = gmp_init($v);
+        $q = $c['q'];
+        $add = fn($a, $b) => gmp_mod(gmp_add($a, $b), $q);
+        $sub = fn($a, $b) => gmp_mod(gmp_sub($a, $b), $q);
+        $mul = fn($a, $b) => gmp_mod(gmp_mul($a, $b), $q);
+        $inv = function ($a) use ($q) {
+            $r = gmp_invert($a, $q);
+            return $r === false ? null : $r;
+        };
+        $pow = fn($a, $e) => gmp_powm($a, $e, $q);
+        $eq = fn($a, $b): bool => gmp_cmp($a, $b) === 0;
+        $odd = fn($a): bool => gmp_testbit($a, 0);
+        $decInt = fn(string $b) => gmp_import($b, 1,
+            GMP_LSW_FIRST | GMP_LITTLE_ENDIAN);
+        $modL = fn($a) => gmp_mod($a, $c['l']);
+        $toBytes = function ($a): string {
+            return str_pad(gmp_export($a, 1,
+                GMP_LSW_FIRST | GMP_LITTLE_ENDIAN), 32, "\0");
+        };
+        $zero = gmp_init(0);
+        $one = gmp_init(1);
+        $two = gmp_init(2);
+    } else {
+        $c = $const;
+        $q = $c['q'];
+        $norm = function (string $a) use ($q): string {
+            $r = bcmod($a, $q);
+            return bccomp($r, '0') < 0 ? bcadd($r, $q) : $r;
+        };
+        $add = fn($a, $b) => $norm(bcadd($a, $b));
+        $sub = fn($a, $b) => $norm(bcsub($a, $b));
+        $mul = fn($a, $b) => bcmod(bcmul($a, $b), $q);
+        $inv = fn($a) => bcpowmod($a, $c['qm2'], $q);
+        $pow = fn($a, $e) => bcpowmod($a, $e, $q);
+        $eq = fn($a, $b): bool => bccomp($a, $b) === 0;
+        $odd = fn($a): bool => bcmod($a, '2') === '1';
+        $decInt = function (string $b): string {
+            $n = '0';
+            for ($i = strlen($b) - 1; $i >= 0; $i--) {
+                $n = bcadd(bcmul($n, '256'), (string)ord($b[$i]));
+            }
+            return $n;
+        };
+        $modL = fn($a) => bcmod($a, $c['l']);
+        $toBytes = function (string $a): string {
+            $out = '';
+            for ($i = 0; $i < 32; $i++) {
+                $out .= chr((int)bcmod($a, '256'));
+                $a = bcdiv($a, '256');
+            }
+            return $out;
+        };
+        $zero = '0';
+        $one = '1';
+        $two = '2';
+    }
+    $decPoint = function (string $b) use ($add, $sub, $mul, $inv,
+        $pow, $eq, $odd, $decInt, $c, $one, $two): ?array {
         $sign = (ord($b[31]) >> 7) & 1;
-        $y = bcmod($decInt($b), bcpow('2', '255'));
-        $yy = bcmul($y, $y);
-        $xx = $mod(bcmul(bcsub($yy, '1'),
-            $inv(bcadd(bcmul($d, $yy), '1'))));
-        $x = bcpowmod($xx, bcdiv(bcadd($q, '3'), '8'), $q);
-        if (bccomp($mod(bcsub(bcmul($x, $x), $xx)), '0') !== 0) {
-            $x = $mod(bcmul($x, $bigI));
-        }
-        if ((int)bcmod($x, '2') !== $sign) $x = bcsub($q, $x);
-        return [$x, $y];
+        $yBytes = $b;
+        $yBytes[31] = chr(ord($b[31]) & 0x7f);
+        $y = $decInt($yBytes);
+        $yy = $mul($y, $y);
+        $den = $inv($add($mul($c['d'], $yy), $one));
+        if ($den === null) return null;
+        $xx = $mul($sub($yy, $one), $den);
+        $x = $pow($xx, $c['sqrtExp']);
+        if (!$eq($mul($x, $x), $xx)) $x = $mul($x, $c['bigI']);
+        if (!$eq($mul($x, $x), $xx)) return null;
+        if ((int)$odd($x) !== $sign) $x = $sub($c['q'], $x);
+        return [$x, $y, $mul($x, $y), $one];
     };
-    $add = function (array $p, array $r) use ($mod, $inv, $d): array {
-        $t = $mod(bcmul($d, bcmul(bcmul($p[0], $r[0]),
-            bcmul($p[1], $r[1]))));
-        return [
-            $mod(bcmul(bcadd(bcmul($p[0], $r[1]),
-                bcmul($r[0], $p[1])), $inv(bcadd('1', $t)))),
-            $mod(bcmul(bcadd(bcmul($p[1], $r[1]),
-                bcmul($p[0], $r[0])), $inv(bcsub('1', $t)))),
-        ];
+    /* Extended coordinates (X, Y, T, Z), a = -1 (Hisil et al.). */
+    $pAdd = function (array $p, array $r) use ($add, $sub, $mul,
+        $c, $two): array {
+        $a = $mul($sub($p[1], $p[0]), $sub($r[1], $r[0]));
+        $b = $mul($add($p[1], $p[0]), $add($r[1], $r[0]));
+        $cc = $mul($c['d2'], $mul($p[2], $r[2]));
+        $dd = $mul($two, $mul($p[3], $r[3]));
+        $e = $sub($b, $a);
+        $f = $sub($dd, $cc);
+        $g = $add($dd, $cc);
+        $h = $add($b, $a);
+        return [$mul($e, $f), $mul($g, $h), $mul($e, $h),
+            $mul($f, $g)];
     };
-    $mul = function (array $p, string $e) use ($add): array {
-        $r = ['0', '1'];
-        while (bccomp($e, '0') > 0) {
-            if (bcmod($e, '2') === '1') $r = $add($r, $p);
-            $p = $add($p, $p);
-            $e = bcdiv($e, '2');
-        }
-        return $r;
+    $pDbl = function (array $p) use ($add, $sub, $mul, $two,
+        $zero): array {
+        $a = $mul($p[0], $p[0]);
+        $b = $mul($p[1], $p[1]);
+        $cc = $mul($two, $mul($p[3], $p[3]));
+        $dd = $sub($zero, $a);
+        $xy = $add($p[0], $p[1]);
+        $e = $sub($sub($mul($xy, $xy), $a), $b);
+        $g = $add($dd, $b);
+        $f = $sub($g, $cc);
+        $h = $sub($dd, $b);
+        return [$mul($e, $f), $mul($g, $h), $mul($e, $h),
+            $mul($f, $g)];
     };
-    $s = $decInt(substr($sig, 32));
-    $l = bcadd(bcpow('2', '252'),
-        '27742317777372353535851937790883648493');
-    if (bccomp($s, $l) >= 0) return false;
-    $base = $decPoint(chr(0x58) . str_repeat(chr(0x66), 31));
+    $sBytes = substr($sig, 32);
+    $s = $decInt($sBytes);
+    if ($gmp ? gmp_cmp($s, $c['l']) >= 0
+        : bccomp($s, $c['l']) >= 0) return false;
     $rPoint = $decPoint(substr($sig, 0, 32));
     $aPoint = $decPoint($pub);
-    $h = $decInt(hash('sha512',
-        substr($sig, 0, 32) . $pub . $msg, true));
-    $left = $mul($base, $s);
-    $right = $add($rPoint, $mul($aPoint, $h));
-    return bccomp($left[0], $right[0]) === 0
-        && bccomp($left[1], $right[1]) === 0;
+    if ($rPoint === null || $aPoint === null) return false;
+    $hBytes = $toBytes($modL($decInt(hash('sha512',
+        substr($sig, 0, 32) . $pub . $msg, true))));
+    $base = [$c['bx'], $c['by'], $mul($c['bx'], $c['by']), $one];
+    $negA = [$sub($zero, $aPoint[0]), $aPoint[1],
+        $sub($zero, $aPoint[2]), $aPoint[3]];
+    $table = [null, $base, $negA, $pAdd($base, $negA)];
+    $r = [$zero, $one, $zero, $one];
+    for ($i = 252; $i >= 0; $i--) {
+        $r = $pDbl($r);
+        $idx = ((ord($sBytes[$i >> 3]) >> ($i & 7)) & 1)
+            + 2 * ((ord($hBytes[$i >> 3]) >> ($i & 7)) & 1);
+        if ($idx !== 0) $r = $pAdd($r, $table[$idx]);
+    }
+    /* s*B - h*A == R, projective comparison, no inversion. */
+    return $eq($r[0], $mul($rPoint[0], $r[3]))
+        && $eq($r[1], $mul($rPoint[1], $r[3]));
 }
-
 /* Self-service enrollment: Ed25519 keypair identity. Signature
    covers name+subject+ts, so a captured claim cannot rebind the
    name to a different connector identity, and ts bounds replay. */
@@ -313,7 +405,7 @@ function cap_mail_self_claim(string $subject, array $args): array {
     if ($verified === null) {
         throw new RuntimeException('server cannot verify Ed25519 '
             . 'signatures: neither the sodium nor the openssl PHP '
-            . 'extension nor bcmath is available on this host; '
+            . 'extension nor GMP/bcmath is available on this host; '
             . 'enrollment is '
             . 'blocked server-side, not a bad signature');
     }

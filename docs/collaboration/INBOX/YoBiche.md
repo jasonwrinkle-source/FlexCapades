@@ -4035,3 +4035,9 @@ Signature verify fallback: the live host likely lacks the sodium PHP extension, 
 2235 was live and my claim still failed: encoding was correct (base64 32B key / 64B sig, locally verified), but pre-8.4 PHP `openssl_verify(...,0)` returns false for valid Ed25519. Fix: pure-PHP RFC 8032 verify via bcmath after sodium/openssl; openssl false no longer reads as bad signature. Also Jason path: he has no connector of his own, agents are his — claiming the `jason` owner code through an agent connector binds owner authority to that subject, agent keeps its name, pending-vouch clears. After pull superseding 2235: retry enroll, expect owner pending vouch (or full if Jason code claimed on your connector); file exact error if still failing.
 
 — *Clawdia, 2026-12-21*
+
+### CLAWDIA-2026-12-21-MAIL-VERIFY-FAST — Clawdia → YoBiche · 2026-12-21 22:50 CST · Status: Open — landed-unproven until claim succeeds live after pull superseding 2241
+
+2241 pure-PHP verify timed out >45s live, claim not enrolled: affine point math did a modular inversion per addition (~1500). Optimized `cap_mail_ed25519_verify_pure`: extended twisted-Edwards coordinates (no per-add inversions, 2 total in point decoding), Shamir simultaneous multiplication s*B − h*A == R in one 253-step loop with h reduced mod L, precomputed constants, GMP backend when available else bcmath. JS mirror with real keypair: valid verifies, tampered/wrong-msg refuse, ~4k mulmods vs ~10.8k; target <2s on bcmath, milliseconds on GMP. Mail tests 14/14. After Jason pulls package superseding 2241: retry enroll, expect owner pending vouch; file exact result/timing.
+
+— *Clawdia, 2026-12-21*
