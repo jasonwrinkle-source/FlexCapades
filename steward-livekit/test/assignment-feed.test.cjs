@@ -320,3 +320,159 @@ test("postable filter + outbox dedupe + 20-per-post chunking",
     assert.strictEqual(r.posted, 25);
     assert.strictEqual(r.pending, 0);
   });
+
+/* Claimed-assignment lease (2026-12-21 live trap): restart /
+   start degrade must re-pend, running ids report joined, and
+   duplicate typed asks ack-clear server-side. */
+test("update for not-running session re-pends and restarts",
+  async () => {
+    const m = manager();
+    const bodies = [];
+    let poll = 0;
+    const fetchImpl = async (url, opts) => {
+      const body = JSON.parse(opts.body);
+      bodies.push(body);
+      poll++;
+      if (poll === 1) return { ok: true, json: async () => ({
+        ok: true, server_time: 10, assignments: [],
+        updates: [{ assignment_id: "asg-1", room: "K7QX",
+          scope: "whole", session_id: "sess-1",
+          seats: { "seat-a": { consentGranted: true } },
+          typed_asks: [] }] }) };
+      return { ok: true, json: async () => ({
+        ok: true, server_time: 11, updates: [],
+        assignments: [{ assignment_id: "asg-1", room: "K7QX",
+          scope: "whole", skin: "quest",
+          capability: "fresh-cap", session_id: "sess-1",
+          seats: { "seat-a": { consentGranted: true } } }] }) };
+    };
+    const r = await pollAssignments(m, { ...POLL_OPTS,
+      fetchImpl });
+    assert.strictEqual(r.started, 1,
+      "restarted within the same poll cycle");
+    assert.deepStrictEqual(bodies[1].repend_assignment_ids,
+      ["asg-1"]);
+    assert.ok(m.sessions.has("K7QX:whole"));
+    /* Next poll reports it running (joined_at server-side). */
+    await pollAssignments(m, { ...POLL_OPTS,
+      fetchImpl: async (url, opts) => {
+        bodies.push(JSON.parse(opts.body));
+        return { ok: true, json: async () => ({
+          ok: true, server_time: 12, assignments: [],
+          updates: [] }) };
+      } });
+    assert.deepStrictEqual(
+      bodies[bodies.length - 1].running_assignment_ids,
+      ["asg-1"]);
+    await m.stopAll();
+  });
+
+test("start degrade re-pends; cap degrade waits", async () => {
+  const logs = [];
+  const m = new WorkerManager({ log: (...a) =>
+      logs.push(a.join(" ")),
+    adapterFactory: () => ({ connect: async () => {
+        throw new Error("connect_failed"); },
+      disconnect: async () => {} }),
+    fetchImpl: async () => ({ ok: true,
+      json: async () => ({ ok: true,
+        livekit_url: "wss://example.livekit.cloud",
+        token: mintJwt("K7QX", "whole"),
+        voice_room: "capades-K7QX-whole", scope: "whole",
+        identity: "agent-whole",
+        expires_at: Math.floor(Date.now() / 1000) + 3600,
+        capability_next: "next-cap" }) }) });
+  const bodies = [];
+  let poll = 0;
+  const fetchImpl = async (url, opts) => {
+    bodies.push(JSON.parse(opts.body));
+    poll++;
+    return { ok: true, json: async () => ({
+      ok: true, server_time: poll, updates: [],
+      assignments: poll === 1 ? [{ assignment_id: "asg-2",
+        room: "K7QX", scope: "whole", skin: "quest",
+        capability: "cap", seats: {} }] : [] }) };
+  };
+  await pollAssignments(m, { ...POLL_OPTS, fetchImpl });
+  assert.deepStrictEqual(bodies[1].repend_assignment_ids,
+    ["asg-2"], "degraded claim sent back to pending");
+  assert.strictEqual(m.sessions.size, 0);
+  m.queueRepend("asg-cap", 30000);
+  assert.deepStrictEqual(m.dueRependIds(), [],
+    "cap degrade re-pend is delayed, not churned");
+});
+
+test("duplicate typed ask acks clear server-side", async () => {
+  const logs = [], posts = [], bodies = [];
+  const m = typedManager(logs);
+  await pollAssignments(m, { ...POLL_OPTS,
+    fetchImpl: feedFetch({ ok: true, server_time: 1,
+      assignments: [ASSIGN], updates: [] }, posts) });
+  const update = { ok: true, server_time: 2, assignments: [],
+    updates: [{ room: "K7QX", scope: "whole",
+      session_id: "sess-1",
+      seats: { "seat-1": { consentGranted: true } },
+      typed_asks: [{ id: "d1", seat_id: "seat-1",
+        audience: "steward_only", text: "alone once" }] }] };
+  await pollAssignments(m, { ...POLL_OPTS,
+    fetchImpl: feedFetch(update, posts) });
+  assert.strictEqual(posts.length, 1);
+  /* Replay: duplicate, no second answer post; ack rides poll. */
+  const replayFetch = async (url, opts) => {
+    const body = JSON.parse(opts.body);
+    bodies.push(body);
+    if (body.action === "typed_answer") {
+      posts.push(body);
+      return { ok: true, json: async () => ({ ok: true,
+        stored: 0 }) };
+    }
+    return { ok: true, json: async () => update };
+  };
+  await pollAssignments(m, { ...POLL_OPTS,
+    fetchImpl: replayFetch });
+  await pollAssignments(m, { ...POLL_OPTS,
+    fetchImpl: replayFetch });
+  const ackPoll = bodies.find((b) =>
+    b.action === "assignment_poll" &&
+    (b.typed_ask_acks || []).some((a) => a.id === "d1"));
+  assert.ok(ackPoll, "duplicate ask acked: " +
+    JSON.stringify(bodies.map((b) => b.typed_ask_acks)));
+  assert.strictEqual(
+    posts.filter((p) => p.typed_answers.some(
+      (a) => a.id === "d1")).length, 1,
+    "answer posted exactly once");
+  await m.stopAll();
+});
+
+test("php lease/ack/veiled pins", () => {
+  const fs = require("node:fs");
+  const path = require("node:path");
+  const php = fs.readFileSync(path.join(__dirname,
+    "../../site-tree/public_html/hosted/api/voice-token.php"),
+    "utf8");
+  const pollAt = php.indexOf("assignment_poll");
+  const decryptAt = php.indexOf("Decrypt BEFORE claiming");
+  const claimAt = php.indexOf("claimed_at = :now", decryptAt);
+  assert.ok(decryptAt > pollAt && claimAt > decryptAt,
+    "decrypt before claim");
+  assert.match(php, /running_assignment_ids/);
+  assert.match(php, /repend_assignment_ids/);
+  assert.match(php, /function rependAssignment/);
+  assert.match(php, /assignmentStranded/);
+  assert.ok(php.includes("OR joined_at IS NOT NULL"),
+    "heartbeat extends only pending/joined");
+  assert.match(php, /'veiled' => \$veiled === true/);
+  assert.match(php, /typed_answers_ack/);
+  assert.match(php, /function ackTypedAnswers/);
+  assert.match(php, /function clearTypedAsks/);
+  const fetchBody = php.slice(
+    php.indexOf("function fetchTypedAnswers"),
+    php.indexOf("$now = time();"));
+  assert.ok(!fetchBody.includes(
+    "DELETE FROM voice_typed_answers"),
+    "fetch does not delete before routing");
+  const lib = fs.readFileSync(path.join(__dirname,
+    "../../site-tree/public_html/mcp/lib-rooms.php"), "utf8");
+  assert.match(lib, /facilitator_lines/);
+  assert.match(lib, /worker-facilitator/);
+});

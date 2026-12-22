@@ -1335,6 +1335,23 @@ function cap_room_public(array $room, ?int $sinceSeq = null): array {
         'pending_comments' => array_values(array_filter(
             $room['comments'] ?? [],
             function ($c) { return empty($c['picked_up']); })),
+        /* Worker-spoken facilitator lines (2026-12-21): relayed
+           by the voice worker via host_comment, surfaced here
+           on every host poll (picked_up or not) so the host
+           phone echoes them in chat + transcript feed. Echo
+           only — never re-synthesized. */
+        'facilitator_lines' => array_slice(array_values(
+            array_map(function ($c) {
+                return ['client_comment_id' =>
+                        $c['client_comment_id'] ?? '',
+                    'at' => $c['at'] ?? null,
+                    'text' => $c['text'] ?? '',
+                    'topic_id' => $c['topic_id'] ?? null];
+            }, array_filter($room['comments'] ?? [],
+                function ($c) {
+                    return ($c['source'] ?? '')
+                        === 'worker-facilitator';
+                }))), -20),
     ];
 }
 
@@ -1574,7 +1591,15 @@ function cap_host_comment(array &$store, array $room, string $roomId, array $bod
     $anonymous = !empty($body['anonymous']);
     $topicId = $body['topic_id'] ?? null;
     $clientId = (string)($body['client_comment_id'] ?? '');
-    if ($text === '' || mb_strlen($text) > 500
+    /* Source-labelled relay: participant voice transcripts vs
+       worker-spoken facilitator lines (echo path). Facilitator
+       lines may run to the worker reply cap (600) and beyond
+       for announce lines; participant comments stay 500. */
+    $source = in_array($body['source'] ?? '',
+        ['voice', 'worker-facilitator', 'typed', 'dictated'],
+        true) ? $body['source'] : null;
+    $maxText = $source === 'worker-facilitator' ? 1200 : 500;
+    if ($text === '' || mb_strlen($text) > $maxText
         || mb_strlen($name) > 80
         || ($topicId !== null && (!is_string($topicId)
             || !preg_match('/^[A-Za-z0-9_.:-]{1,64}$/', $topicId)))
@@ -1589,8 +1614,13 @@ function cap_host_comment(array &$store, array $room, string $roomId, array $bod
     }
     $comment = [
         'client_comment_id' => $clientId, 'at' => gmdate('c'),
-        'name' => $anonymous ? 'a participant' : ($name !== '' ? $name : 'a participant'),
-        'anonymous' => $anonymous, 'topic_id' => $topicId,
+        'name' => $source === 'worker-facilitator'
+            ? 'Facilitator'
+            : ($anonymous ? 'a participant'
+                : ($name !== '' ? $name : 'a participant')),
+        'anonymous' => $source === 'worker-facilitator'
+            ? false : $anonymous,
+        'topic_id' => $topicId, 'source' => $source,
         'text' => $text, 'picked_up' => false,
     ];
     $store['rooms'][$roomId]['comments'][] = $comment;

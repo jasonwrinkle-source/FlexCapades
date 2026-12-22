@@ -534,6 +534,18 @@ body.sx-room-guest-focus #sxSentinelRoom{grid-column:1/-1}
 .sx-respond-stack{display:grid;grid-template-columns:minmax(0,1fr);gap:4px}
 .sx-respond-stack>*{min-width:0;margin-top:0;margin-bottom:0}
 .sx-respond-stack textarea{width:100%;box-sizing:border-box}
+/* Respond drawer is ONE column, flush left (Jason, 2026-12-21
+   screenshot): the generic two-column facilitator-contact grid
+   put To beside the transcript and How this moment landed /
+   Commitments in a half column. Inside the drawer every block
+   spans full width; To + Send share one row under the message. */
+#safetyDialog .respond-drawer [data-room-facilitator-contact]{display:grid;grid-template-columns:minmax(0,1fr);gap:4px;align-items:start;text-align:left}
+#safetyDialog .respond-drawer [data-room-facilitator-contact]>*{grid-column:1/-1;min-width:0;margin-top:0;margin-bottom:0}
+#safetyDialog .respond-drawer [data-room-flow-ledger],
+#safetyDialog .respond-drawer [data-room-wrapup]{text-align:left;justify-self:stretch}
+#safetyDialog .respond-drawer [data-room-respond-send-row]{display:flex;flex-wrap:wrap;gap:6px;align-items:end;justify-content:flex-start}
+#safetyDialog .respond-drawer [data-room-respond-send-row] .safety-field{flex:1 1 180px;min-width:0}
+#safetyDialog .respond-drawer [data-room-respond-send-row] select{width:100%}
 /* Carryback theme field + buttons one block, never split by grid flow (Jason, 2026-12-21). */
 #sxSentinelRoom [data-carryback-form]{grid-column:1/-1;display:grid;gap:4px}
 @media (prefers-reduced-motion:reduce){#safetyDialog .respond-drawer{transition:none}}

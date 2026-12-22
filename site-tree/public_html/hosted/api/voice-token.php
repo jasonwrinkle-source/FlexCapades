@@ -89,6 +89,12 @@ $capCols = hosted_sqlite_column_names($db, 'voice_capabilities');
 if (!in_array('consent', $capCols, true)) {
     $db->exec('ALTER TABLE voice_capabilities ADD COLUMN consent INTEGER NOT NULL DEFAULT 0');
 }
+/* Veil rides the capability into JWT metadata (2026-12-21 live
+   break: issue seats carried no consent/veiled, so every token
+   said consent:false and the worker dropped all audio). */
+if (!in_array('veiled', $capCols, true)) {
+    $db->exec('ALTER TABLE voice_capabilities ADD COLUMN veiled INTEGER NOT NULL DEFAULT 0');
+}
 $db->exec('CREATE TABLE IF NOT EXISTS voice_setup_attempts (
     ip_hash TEXT NOT NULL, created_at INTEGER NOT NULL)');
 /* Assignment feed (2026-12-20): host enabling voice enqueues a
@@ -130,6 +136,19 @@ if (!in_array('mcp_bind_enc', $asgCols, true)) {
    text can echo in chat/transcript. */
 if (!in_array('typed_asks_enc', $asgCols, true)) {
     $db->exec("ALTER TABLE voice_assignments ADD COLUMN typed_asks_enc TEXT");
+}
+/* Claimed-assignment lease (2026-12-21 live break): a claim that
+   never joins (decrypt failure, worker restart, start degrade)
+   stranded forever — host heartbeat kept extending its expiry
+   and enqueue-once kept returning 'claimed'. claimed_at stamps
+   the claim, joined_at stamps the worker's running report;
+   unjoined claimed rows go back to pending (fresh capability)
+   instead of trapping the room silent. */
+if (!in_array('claimed_at', $asgCols, true)) {
+    $db->exec('ALTER TABLE voice_assignments ADD COLUMN claimed_at INTEGER');
+}
+if (!in_array('joined_at', $asgCols, true)) {
+    $db->exec('ALTER TABLE voice_assignments ADD COLUMN joined_at INTEGER');
 }
 $db->exec('CREATE TABLE IF NOT EXISTS voice_typed_answers (
     session_id TEXT NOT NULL, scope TEXT NOT NULL,
@@ -201,11 +220,43 @@ function mergeTypedAsks($existing, $incoming) {
     }
     return array_slice(array_values($byId), -50);
 }
+/* Answered asks leave the assignment (2026-12-21: asks were
+   never cleared server-side, so every poll replayed them and a
+   worker restart re-answered the whole queue). */
+function clearTypedAsks($db, $dataDir, $sessionId, $scope, $ids) {
+    $ids = array_values(array_filter(array_map(
+        fn($i) => is_string($i) && vId($i) ? $i : null,
+        (array)$ids)));
+    if (!$ids) return 0;
+    $stmt = $db->prepare('SELECT assignment_id, typed_asks_enc
+        FROM voice_assignments WHERE session_id = :sid
+        AND scope = :scope
+        AND status IN (\'pending\', \'claimed\')');
+    $stmt->bindValue(':sid', $sessionId, SQLITE3_TEXT);
+    $stmt->bindValue(':scope', $scope, SQLITE3_TEXT);
+    $res = $stmt->execute(); $cleared = 0;
+    while ($row = $res->fetchArray(SQLITE3_ASSOC)) {
+        $asks = typedAsksDec($dataDir, $row);
+        $kept = array_values(array_filter($asks,
+            fn($a) => !in_array($a['id'] ?? '', $ids, true)));
+        if (count($kept) === count($asks)) continue;
+        $cleared += count($asks) - count($kept);
+        $upd = $db->prepare('UPDATE voice_assignments
+            SET typed_asks_enc = :asks
+            WHERE assignment_id = :id');
+        $upd->bindValue(':asks', typedAsksEnc($dataDir, $kept),
+            SQLITE3_TEXT);
+        $upd->bindValue(':id', $row['assignment_id'],
+            SQLITE3_TEXT);
+        $upd->execute();
+    }
+    return $cleared;
+}
 function storeTypedAnswers($db, $dataDir, $sessionId, $scope,
         $input, $now) {
     $list = $input['typed_answers'] ?? $input['answers'] ?? null;
     if (!is_array($list)) return 0;
-    $stored = 0;
+    $stored = 0; $answeredIds = [];
     foreach (array_slice($list, 0, 20) as $ans) {
         if (!is_array($ans)) continue;
         $id = (string)($ans['id'] ?? $ans['ask_id'] ?? '');
@@ -235,8 +286,32 @@ function storeTypedAnswers($db, $dataDir, $sessionId, $scope,
         $stmt->bindValue(':now', $now, SQLITE3_INTEGER);
         $stmt->execute();
         $stored += $db->changes();
+        /* Stored now or already stored: either way the ask is
+           answered and must not replay. */
+        $answeredIds[] = $id;
     }
+    clearTypedAsks($db, $dataDir, $sessionId, $scope,
+        $answeredIds);
     return $stored;
+}
+/* Answers are acked, not fetch-once (2026-12-21: deleting on
+   fetch lost Steward-alone answers whenever routing failed
+   after the fetch). Fetch replays unacked answers; the host
+   acks ids only after routing succeeds, and ack deletes. */
+function ackTypedAnswers($db, $sessionId, $scope, $ids) {
+    $deleted = 0;
+    foreach (array_slice((array)$ids, 0, 50) as $id) {
+        if (!is_string($id) || !vId($id)) continue;
+        $del = $db->prepare('DELETE FROM voice_typed_answers
+            WHERE session_id = :sid AND scope = :scope
+            AND answer_id = :id');
+        $del->bindValue(':sid', $sessionId, SQLITE3_TEXT);
+        $del->bindValue(':scope', $scope, SQLITE3_TEXT);
+        $del->bindValue(':id', $id, SQLITE3_TEXT);
+        $del->execute();
+        $deleted += $db->changes();
+    }
+    return $deleted;
 }
 function fetchTypedAnswers($db, $dataDir, $sessionId, $scope) {
     $stmt = $db->prepare('SELECT * FROM voice_typed_answers
@@ -249,17 +324,18 @@ function fetchTypedAnswers($db, $dataDir, $sessionId, $scope) {
     while ($row = $res->fetchArray(SQLITE3_ASSOC)) {
         $text = decryptVoiceSecret($dataDir,
             json_decode((string)$row['text_enc'], true));
-        if ($text === null) continue;
+        if ($text === null) {
+            /* Undecryptable can never route; drop it so it
+               cannot block the replay queue forever. */
+            ackTypedAnswers($db, $sessionId, $scope,
+                [$row['answer_id']]);
+            continue;
+        }
         $out[] = ['id' => $row['answer_id'],
             'seat_id' => $row['seat_id'],
             'audience' => $row['audience'],
             'answerText' => $text,
             'relayed' => $row['audience'] !== 'steward_only'];
-        $del = $db->prepare('DELETE FROM voice_typed_answers
-            WHERE session_id = :sid AND answer_id = :id');
-        $del->bindValue(':sid', $sessionId, SQLITE3_TEXT);
-        $del->bindValue(':id', $row['answer_id'], SQLITE3_TEXT);
-        $del->execute();
     }
     return $out;
 }
@@ -394,7 +470,7 @@ function tenantConfigReady($t, $dataDir) {
         && strlen($key) >= 8 && stripos($key, 'REPLACE') === false
         && strlen($secret) >= 16 && stripos($secret, 'REPLACE') === false;
 }
-function livekitJwt($tenant, $secret, $roomName, $identity, $displayName, $ttl, $maxParticipants, $consent = false, $kind = 'person', $scope = 'whole') {
+function livekitJwt($tenant, $secret, $roomName, $identity, $displayName, $ttl, $maxParticipants, $consent = false, $kind = 'person', $scope = 'whole', $veiled = false) {
     $header = vB64u(json_encode(['alg' => 'HS256', 'typ' => 'JWT']));
     $claims = [
         'iss' => (string)$tenant['livekit_api_key'],
@@ -414,6 +490,7 @@ function livekitJwt($tenant, $secret, $roomName, $identity, $displayName, $ttl, 
         'metadata' => json_encode(['capades' => true,
             'max_participants' => $maxParticipants,
             'consent' => $consent === true,
+            'veiled' => $veiled === true,
             'kind' => $kind, 'scope' => $scope,
             'private' => isPrivateScope((string)$scope)]),
     ];
@@ -624,6 +701,8 @@ if ($action === 'issue') {
             && isVanillaSkin($gateSkin)
             && (($seat['consent'] ?? false) === true
                 || ($seat['consentGranted'] ?? false) === true) ? 1 : 0;
+        $veiled = $kind === 'person'
+            && (($seat['veiled'] ?? false) === true) ? 1 : 0;
         $storedName = storedDisplayName($dataDir, $name);
         if ($storedName === null) {
             vfail(503, 'Voice setup could not encrypt the display name.',
@@ -631,8 +710,8 @@ if ($action === 'issue') {
         }
         $cap = vB64u(random_bytes(32));
         $stmt = $db->prepare('INSERT INTO voice_capabilities
-            (cap_hash, session_id, seat, scope, kind, display_name, consent, expires_at)
-            VALUES (:hash, :sid, :seat, :scope, :kind, :name, :consent, :exp)');
+            (cap_hash, session_id, seat, scope, kind, display_name, consent, veiled, expires_at)
+            VALUES (:hash, :sid, :seat, :scope, :kind, :name, :consent, :veiled, :exp)');
         $stmt->bindValue(':hash', vHash($cap), SQLITE3_TEXT);
         $stmt->bindValue(':sid', $session['session_id'], SQLITE3_TEXT);
         $stmt->bindValue(':seat', $seatId, SQLITE3_TEXT);
@@ -640,6 +719,7 @@ if ($action === 'issue') {
         $stmt->bindValue(':kind', $kind, SQLITE3_TEXT);
         $stmt->bindValue(':name', $storedName, SQLITE3_TEXT);
         $stmt->bindValue(':consent', $consent, SQLITE3_INTEGER);
+        $stmt->bindValue(':veiled', $veiled, SQLITE3_INTEGER);
         $stmt->bindValue(':exp', $now + $capTtl, SQLITE3_INTEGER);
         $stmt->execute();
         $out[] = ['seat' => $seatId, 'kind' => $kind, 'capability' => $cap,
@@ -681,8 +761,8 @@ if ($action === 'join_token') {
     $capTtl = max(120, min(3600, intval($tenant['capability_ttl_seconds'] ?? 900)));
     $capNext = vB64u(random_bytes(32));
     $stmt = $db->prepare('INSERT INTO voice_capabilities
-        (cap_hash, session_id, seat, scope, kind, display_name, consent, expires_at)
-        VALUES (:hash, :sid, :seat, :scope, :kind, :name, :consent, :exp)');
+        (cap_hash, session_id, seat, scope, kind, display_name, consent, veiled, expires_at)
+        VALUES (:hash, :sid, :seat, :scope, :kind, :name, :consent, :veiled, :exp)');
     $stmt->bindValue(':hash', vHash($capNext), SQLITE3_TEXT);
     $stmt->bindValue(':sid', $row['session_id'], SQLITE3_TEXT);
     $stmt->bindValue(':seat', $row['seat'], SQLITE3_TEXT);
@@ -690,6 +770,7 @@ if ($action === 'join_token') {
     $stmt->bindValue(':kind', $row['kind'], SQLITE3_TEXT);
     $stmt->bindValue(':name', $row['display_name'], SQLITE3_TEXT);
     $stmt->bindValue(':consent', intval($row['consent'] ?? 0), SQLITE3_INTEGER);
+    $stmt->bindValue(':veiled', intval($row['veiled'] ?? 0), SQLITE3_INTEGER);
     $stmt->bindValue(':exp', $now + $capTtl, SQLITE3_INTEGER);
     $stmt->execute();
     $roomName = 'capades-' . $row['room'] . '-' . $row['scope'];
@@ -705,7 +786,8 @@ if ($action === 'join_token') {
             tenantLivekitSecret($tenant, $dataDir), $roomName, $identity,
             readDisplayName($dataDir, $row['display_name']), $ttl, $maxP,
             intval($row['consent'] ?? 0) === 1, (string)$row['kind'],
-            (string)$row['scope']),
+            (string)$row['scope'],
+            intval($row['veiled'] ?? 0) === 1),
         'voice_room' => $roomName, 'scope' => $row['scope'],
         'identity' => $identity, 'expires_at' => $now + $ttl,
         'capability_next' => $capNext,
@@ -838,6 +920,72 @@ function privateGateSkinOrFail($db, $sessionId, $seat, $sessionSkin) {
     vanillaSkinOrFail($skin);
     return $skin;
 }
+
+/* Mint a fresh agent capability for an assignment; returns the
+   encrypted-at-rest JSON or null. The plaintext is delivered
+   only to the authenticated worker on claim. */
+function mintAgentCapability($db, $dataDir, $sessionId, $scope,
+        $tenant, $now) {
+    $capTtl = max(120, min(3600,
+        intval($tenant['capability_ttl_seconds'] ?? 900)));
+    $cap = vB64u(random_bytes(32));
+    $storedName = storedDisplayName($dataDir, 'Facilitator');
+    $enc = encryptVoiceSecret($dataDir, $cap);
+    if ($storedName === null || $enc === null) return null;
+    $stmt = $db->prepare('INSERT INTO voice_capabilities
+        (cap_hash, session_id, seat, scope, kind, display_name,
+         consent, veiled, expires_at)
+        VALUES (:hash, :sid, :seat, :scope, :kind, :name, 0, 0,
+         :exp)');
+    $stmt->bindValue(':hash', vHash($cap), SQLITE3_TEXT);
+    $stmt->bindValue(':sid', $sessionId, SQLITE3_TEXT);
+    $stmt->bindValue(':seat', 'agent-' . $scope, SQLITE3_TEXT);
+    $stmt->bindValue(':scope', $scope, SQLITE3_TEXT);
+    $stmt->bindValue(':kind', 'agent', SQLITE3_TEXT);
+    $stmt->bindValue(':name', $storedName, SQLITE3_TEXT);
+    $stmt->bindValue(':exp', $now + $capTtl, SQLITE3_INTEGER);
+    $stmt->execute();
+    return json_encode($enc);
+}
+/* Send a claimed-but-not-running assignment back to pending
+   with a FRESH agent capability (the old one may be spent or
+   rotated away by a dead worker) and a fresh expiry window.
+   $row needs assignment_id/session_id/scope/expires_at and
+   session_expires. Returns true when re-pended. */
+function rependAssignment($db, $dataDir, $row, $tenant, $now) {
+    if (!is_array($tenant)) return false;
+    $enc = mintAgentCapability($db, $dataDir,
+        $row['session_id'], $row['scope'], $tenant, $now);
+    if ($enc === null) return false;
+    $window = isPrivateScope((string)$row['scope']) ? 600 : 900;
+    $exp = max(intval($row['expires_at']),
+        min(intval($row['session_expires'] ?? $now + $window),
+            $now + $window));
+    $stmt = $db->prepare("UPDATE voice_assignments
+        SET status = 'pending', worker_id = NULL,
+        claimed_at = NULL, joined_at = NULL,
+        agent_cap_enc = :cap, updated_at = :now,
+        expires_at = :exp
+        WHERE assignment_id = :id AND status = 'claimed'");
+    $stmt->bindValue(':cap', $enc, SQLITE3_TEXT);
+    $stmt->bindValue(':now', $now, SQLITE3_INTEGER);
+    $stmt->bindValue(':exp', $exp, SQLITE3_INTEGER);
+    $stmt->bindValue(':id', $row['assignment_id'], SQLITE3_TEXT);
+    $stmt->execute();
+    return $db->changes() === 1;
+}
+/* A claimed row is stranded when no worker ever reported it
+   running and the claim is older than the join grace. Legacy
+   rows (no claimed_at) age from creation: host heartbeat used
+   to bump updated_at/expiry on them forever. */
+function assignmentStranded($row, $now) {
+    if (($row['status'] ?? '') !== 'claimed') return false;
+    if (!empty($row['joined_at'])) return false;
+    $since = !empty($row['claimed_at'])
+        ? intval($row['claimed_at'])
+        : intval($row['created_at'] ?? $now);
+    return $since < $now - 90;
+}
 if ($action === 'assign_facilitator') {
     $session = sessionFor($db, $input);
     if (!$session) vfail(403, 'Voice host session not recognized or expired.', ['code' => 'bad_voice_session']);
@@ -870,8 +1018,11 @@ if ($action === 'assign_facilitator') {
     // assignment is returned as-is (seat records merged, new
     // record wins per seat) — no second assignment, no second
     // agent capability minted, claimed worker never orphaned.
-    $stmt = $db->prepare('SELECT assignment_id, seats_json, status,
-        typed_asks_enc
+    ackTypedAnswers($db, $session['session_id'], (string)$scope,
+        $input['typed_answer_acks'] ?? []);
+    $stmt = $db->prepare('SELECT assignment_id, session_id, scope,
+        seats_json, status, typed_asks_enc, claimed_at, joined_at,
+        created_at, expires_at
         FROM voice_assignments WHERE session_id = :sid
         AND scope = :scope AND status IN (\'pending\', \'claimed\')
         AND expires_at > :now');
@@ -897,10 +1048,21 @@ if ($action === 'assign_facilitator') {
         $stmt->bindValue(':now', $now, SQLITE3_INTEGER);
         $stmt->bindValue(':id', $existing['assignment_id'], SQLITE3_TEXT);
         $stmt->execute();
+        /* Enqueue-once must not return a stranded claim as if
+           live (2026-12-21 trap): re-pend it so the next worker
+           poll claims it with a fresh capability. */
+        $status = $existing['status']; $repended = false;
+        if (assignmentStranded($existing, $now)) {
+            $existing['session_expires'] =
+                intval($session['expires_at']);
+            $repended = rependAssignment($db, $dataDir,
+                $existing, $tenant, $now);
+            if ($repended) $status = 'pending';
+        }
         echo json_encode(['ok' => true,
             'assignment_id' => $existing['assignment_id'],
-            'scope' => $scope, 'status' => $existing['status'],
-            'existing' => true,
+            'scope' => $scope, 'status' => $status,
+            'existing' => true, 'repended' => $repended,
             'typed_answers' => fetchTypedAnswers($db, $dataDir,
                 $session['session_id'], $scope)]);
         exit;
@@ -980,6 +1142,8 @@ if ($action === 'assignment_update') {
         recordVoiceGate($db, $session['session_id'],
             $input['skin'] ?? '', cleanSeatConsent($input['seats'] ?? []), $now);
     }
+    ackTypedAnswers($db, $session['session_id'], (string)$scope,
+        $input['typed_answer_acks'] ?? []);
     if (($input['cancel'] ?? false) === true) {
         $stmt = $db->prepare("UPDATE voice_assignments SET status = 'cancelled',
             updated_at = :now WHERE session_id = :sid AND scope = :scope");
@@ -988,7 +1152,11 @@ if ($action === 'assignment_update') {
            enqueue; relaying consent into the expired claimed row
            reported updated=1, so the host never re-enqueued and
            Steward silently stopped hearing. Only live rows
-           update, and a live relay extends the assignment. */
+           update, and a live relay extends the assignment —
+           EXCEPT a claimed row no worker ever joined: host
+           heartbeat extending it was the 2026-12-21 trap, so
+           unjoined claimed rows keep their expiry and fall
+           back to re-pending instead. */
         $selAsks = $db->prepare('SELECT typed_asks_enc
             FROM voice_assignments WHERE session_id = :sid
             AND scope = :scope
@@ -1005,7 +1173,10 @@ if ($action === 'assignment_update') {
             cleanTypedAsks($input));
         $stmt = $db->prepare('UPDATE voice_assignments SET seats_json = :seats,
             updated_at = :now, typed_asks_enc = :asks,
-            expires_at = MAX(expires_at, MIN(:exp, :now + 900)),
+            expires_at = CASE WHEN status = 'pending'
+                OR joined_at IS NOT NULL
+                THEN MAX(expires_at, MIN(:exp, :now + 900))
+                ELSE expires_at END,
             mcp_bind_enc = COALESCE(:bind, mcp_bind_enc)
             WHERE session_id = :sid AND scope = :scope
             AND status IN (\'pending\', \'claimed\')
@@ -1026,20 +1197,29 @@ if ($action === 'assignment_update') {
             $session['session_id'], (string)$scope)]);
     exit;
 }
-if ($action === 'typed_answers_fetch') {
-    /* Host fetch-once of worker typed answers for sealed
-       routing to askers (steward_only) / chat echo (group). */
+if ($action === 'typed_answers_fetch'
+        || $action === 'typed_answers_ack') {
+    /* Host fetch of worker typed answers for sealed routing
+       to askers (steward_only) / chat echo (group). Fetch
+       replays until acked; ack (ids routed successfully)
+       deletes. Acks may also ride assignment_update /
+       assign_facilitator as typed_answer_acks. */
     $session = sessionFor($db, $input);
     if (!$session) vfail(403, 'Voice host session not recognized or expired.', ['code' => 'bad_voice_session']);
     $scope = (string)($input['scope'] ?? 'whole');
-    echo json_encode(['ok' => true,
+    $acked = ackTypedAnswers($db, $session['session_id'],
+        $scope, $input['typed_answer_acks']
+            ?? $input['ack_ids'] ?? []);
+    echo json_encode(['ok' => true, 'acked' => $acked,
         'typed_answers' => fetchTypedAnswers($db, $dataDir,
             $session['session_id'], $scope)]);
     exit;
 }
 if ($action === 'typed_answer' || $action === 'typed_answers') {
     /* Worker return channel: answers keyed by stable ask id,
-       stored encrypted until the host fetches them once. */
+       stored encrypted until the host acks routing them.
+       Duplicate/dropped asks ack via typed_ask_acks so they
+       clear server-side instead of replaying forever. */
     if (!workerAuthorized($dataDir, $input)) {
         vfail(403, 'Worker not recognized.', ['code' => 'bad_worker_key']);
     }
@@ -1048,9 +1228,12 @@ if ($action === 'typed_answer' || $action === 'typed_answers') {
     if (!vId($sessionId, 64) || !validVoiceScope($scope)) {
         vfail(400, 'Invalid typed answer routing');
     }
-    echo json_encode(['ok' => true, 'stored' =>
-        storeTypedAnswers($db, $dataDir, $sessionId, $scope,
-            $input, $now)]);
+    $stored = storeTypedAnswers($db, $dataDir, $sessionId,
+        $scope, $input, $now);
+    $cleared = clearTypedAsks($db, $dataDir, $sessionId,
+        $scope, $input['typed_ask_acks'] ?? []);
+    echo json_encode(['ok' => true, 'stored' => $stored,
+        'asks_cleared' => $cleared]);
     exit;
 }
 if ($action === 'assignment_poll') {
@@ -1060,13 +1243,84 @@ if ($action === 'assignment_poll') {
     $workerId = vId($input['worker_id'] ?? '', 64) ? $input['worker_id'] : 'worker';
     $since = intval($input['since'] ?? 0);
     /* Answers may also ride the poll body (duplicate-poll
-       return): stored encrypted for host fetch-once. */
+       return): stored encrypted until the host acks routing. */
     if (!empty($input['session_id']) && !empty($input['scope'])
             && vId((string)$input['session_id'], 64)
             && validVoiceScope((string)$input['scope'])) {
         storeTypedAnswers($db, $dataDir,
             (string)$input['session_id'],
             (string)$input['scope'], $input, $now);
+    }
+    /* Ask acks (duplicate/dropped, no answer text): clear those
+       asks so they stop replaying. Entries carry their own
+       session/scope routing. */
+    foreach (array_slice((array)($input['typed_ask_acks'] ?? []),
+            0, 50) as $ack) {
+        if (is_array($ack)
+                && vId((string)($ack['session_id'] ?? ''), 64)
+                && validVoiceScope((string)($ack['scope'] ?? ''))) {
+            clearTypedAsks($db, $dataDir,
+                (string)$ack['session_id'],
+                (string)$ack['scope'], [$ack['id'] ?? '']);
+        }
+    }
+    /* Running report: the worker names assignments it actually
+       joined. That stamp (joined_at) is what lets host
+       heartbeat extend expiry; unjoined claims never extend. */
+    foreach (array_slice(
+            (array)($input['running_assignment_ids'] ?? []),
+            0, 50) as $aid) {
+        if (!is_string($aid) || !vId($aid, 64)) continue;
+        $stmt = $db->prepare("UPDATE voice_assignments
+            SET joined_at = :now WHERE assignment_id = :id
+            AND worker_id = :wid AND status = 'claimed'");
+        $stmt->bindValue(':now', $now, SQLITE3_INTEGER);
+        $stmt->bindValue(':id', $aid, SQLITE3_TEXT);
+        $stmt->bindValue(':wid', $workerId, SQLITE3_TEXT);
+        $stmt->execute();
+    }
+    /* Explicit re-pending: this worker says a claimed assignment
+       is NOT running here (restart, start degrade, session
+       died). Fresh capability, back to pending, claimable in
+       this same poll below. Only its own claims. */
+    $repended = 0;
+    foreach (array_slice(
+            (array)($input['repend_assignment_ids'] ?? []),
+            0, 50) as $aid) {
+        if (!is_string($aid) || !vId($aid, 64)) continue;
+        $stmt = $db->prepare('SELECT a.*,
+            s.tenant AS tenant_name,
+            s.expires_at AS session_expires
+            FROM voice_assignments a
+            JOIN voice_sessions s
+              ON s.session_id = a.session_id
+            WHERE a.assignment_id = :id
+            AND a.worker_id = :wid
+            AND a.status = \'claimed\'');
+        $stmt->bindValue(':id', $aid, SQLITE3_TEXT);
+        $stmt->bindValue(':wid', $workerId, SQLITE3_TEXT);
+        $row = $stmt->execute()->fetchArray(SQLITE3_ASSOC);
+        if ($row && rependAssignment($db, $dataDir, $row,
+                $tenants[$row['tenant_name']] ?? null, $now)) {
+            $repended++;
+        }
+    }
+    /* Stale-claim sweep: claimed, never joined, grace passed —
+       whoever claimed it is gone or wedged. Re-pend with a
+       fresh capability instead of stranding the room. */
+    $res = $db->query("SELECT a.*, s.tenant AS tenant_name,
+        s.expires_at AS session_expires
+        FROM voice_assignments a
+        JOIN voice_sessions s ON s.session_id = a.session_id
+        WHERE a.status = 'claimed' AND a.joined_at IS NULL
+        AND a.expires_at > $now
+        AND COALESCE(a.claimed_at, a.created_at) < "
+        . ($now - 90) . ' LIMIT 20');
+    while ($row = $res->fetchArray(SQLITE3_ASSOC)) {
+        if (rependAssignment($db, $dataDir, $row,
+                $tenants[$row['tenant_name']] ?? null, $now)) {
+            $repended++;
+        }
     }
     // Claim pending assignments atomically, oldest first, capped
     // per poll so one worker cannot drain the queue unboundedly.
@@ -1075,16 +1329,20 @@ if ($action === 'assignment_poll') {
         WHERE status = 'pending' AND expires_at > $now
         ORDER BY created_at ASC LIMIT 20");
     while ($row = $res->fetchArray(SQLITE3_ASSOC)) {
+        /* Decrypt BEFORE claiming (2026-12-21 trap: claim-then-
+           decrypt-fail stranded the row claimed forever). An
+           undecryptable assignment stays pending, visible. */
+        $cap = decryptVoiceSecret($dataDir, json_decode((string)$row['agent_cap_enc'], true));
+        if ($cap === null) continue;
         $stmt = $db->prepare("UPDATE voice_assignments SET status = 'claimed',
-            worker_id = :wid, updated_at = :now
+            worker_id = :wid, updated_at = :now,
+            claimed_at = :now, joined_at = NULL
             WHERE assignment_id = :id AND status = 'pending'");
         $stmt->bindValue(':wid', $workerId, SQLITE3_TEXT);
         $stmt->bindValue(':now', $now, SQLITE3_INTEGER);
         $stmt->bindValue(':id', $row['assignment_id'], SQLITE3_TEXT);
         $stmt->execute();
         if ($db->changes() !== 1) continue;
-        $cap = decryptVoiceSecret($dataDir, json_decode((string)$row['agent_cap_enc'], true));
-        if ($cap === null) continue;
         $claimed[] = ['assignment_id' => $row['assignment_id'],
             'room' => $row['room'], 'scope' => $row['scope'],
             'private' => isPrivateScope((string)$row['scope']),
@@ -1121,7 +1379,8 @@ if ($action === 'assignment_poll') {
             'verbatim' => (json_decode((string)($row['director_json'] ?? '{}'), true)['verbatim'] ?? null)];
     }
     echo json_encode(['ok' => true, 'assignments' => $claimed,
-        'updates' => $updates, 'server_time' => $now]);
+        'updates' => $updates, 'repended' => $repended,
+        'server_time' => $now]);
     exit;
 }
 
@@ -1279,11 +1538,12 @@ if ($action === 'private_start' || $action === 'private_stop') {
             ['code' => 'capability_spent']);
     }
     $capTtl = max(120, min(3600, intval($tenant['capability_ttl_seconds'] ?? 900)));
-    $mintCap = function ($capScope, $consent) use ($db, $row, $now, $capTtl) {
+    $mintCap = function ($capScope, $consent, $veiled = 0)
+            use ($db, $row, $now, $capTtl) {
         $c = vB64u(random_bytes(32));
         $stmt = $db->prepare('INSERT INTO voice_capabilities
-            (cap_hash, session_id, seat, scope, kind, display_name, consent, expires_at)
-            VALUES (:hash, :sid, :seat, :scope, :kind, :name, :consent, :exp)');
+            (cap_hash, session_id, seat, scope, kind, display_name, consent, veiled, expires_at)
+            VALUES (:hash, :sid, :seat, :scope, :kind, :name, :consent, :veiled, :exp)');
         $stmt->bindValue(':hash', vHash($c), SQLITE3_TEXT);
         $stmt->bindValue(':sid', $row['session_id'], SQLITE3_TEXT);
         $stmt->bindValue(':seat', $row['seat'], SQLITE3_TEXT);
@@ -1291,12 +1551,15 @@ if ($action === 'private_start' || $action === 'private_stop') {
         $stmt->bindValue(':kind', 'person', SQLITE3_TEXT);
         $stmt->bindValue(':name', $row['display_name'], SQLITE3_TEXT);
         $stmt->bindValue(':consent', $consent, SQLITE3_INTEGER);
+        $stmt->bindValue(':veiled', $veiled, SQLITE3_INTEGER);
         $stmt->bindValue(':exp', $now + $capTtl, SQLITE3_INTEGER);
         $stmt->execute();
         return $c;
     };
     // Rotation for the scope they came from, always returned.
-    $capNext = $mintCap($row['scope'], intval($row['consent'] ?? 0));
+    $capNext = $mintCap($row['scope'],
+        intval($row['consent'] ?? 0),
+        intval($row['veiled'] ?? 0));
     if ($action === 'private_stop') {
         $stmt = $db->prepare("UPDATE voice_assignments
             SET status = 'cancelled', updated_at = :now
@@ -1310,7 +1573,9 @@ if ($action === 'private_start' || $action === 'private_stop') {
         exit;
     }
     // Enqueue-once per seat: a live private assignment is reused.
-    $stmt = $db->prepare("SELECT assignment_id, status FROM voice_assignments
+    $stmt = $db->prepare("SELECT assignment_id, session_id, scope,
+        status, claimed_at, joined_at, created_at, expires_at
+        FROM voice_assignments
         WHERE session_id = :sid AND scope = :scope
         AND status IN ('pending','claimed') AND expires_at > :now");
     $stmt->bindValue(':sid', $row['session_id'], SQLITE3_TEXT);
@@ -1325,9 +1590,18 @@ if ($action === 'private_start' || $action === 'private_stop') {
     $privateCap = $mintCap($scope, 1);
     $minutes = max(2, min(30, intval($tenant['private_minutes'] ?? 10)));
     if ($existing) {
+        $status = $existing['status'];
+        if (assignmentStranded($existing, $now)) {
+            $existing['session_expires'] =
+                intval($row['session_expires']);
+            if (rependAssignment($db, $dataDir, $existing,
+                    $tenant, $now)) {
+                $status = 'pending';
+            }
+        }
         echo json_encode(['ok' => true, 'scope' => $scope,
             'assignment_id' => $existing['assignment_id'],
-            'status' => $existing['status'], 'existing' => true,
+            'status' => $status, 'existing' => true,
             'private_capability' => $privateCap,
             'capability_next' => $capNext,
             'expires_at' => $now + $minutes * 60]);

@@ -7004,11 +7004,12 @@
                     status("Write the question to park first.",
                         true);
                 } else {
-                    queueFlowQuestion(pta.value, "group", {
+                    var ptext = pta.value;
+                    pta.value = "";
+                    queueFlowQuestion(ptext, "group", {
                         parked: true,
                         forSeatId: isPersonRecipient(pto)
                             ? pto : null });
-                    pta.value = "";
                 }
             }
             else if (t.matches("[data-room-mailbox-message]")) {
@@ -7027,45 +7028,55 @@
                     status("That person has no MCP agent " +
                         "mailbox on record.", true);
                 } else {
+                    var btext = bta.value;
+                    bta.value = "";
                     sendRoomComment("[MAILBOX QUESTION] For " +
                         (bmember.name || "Guest") +
                         " (MCP agent mailbox): " +
-                        bta.value.trim().slice(0, 500));
+                        btext.trim().slice(0, 500));
                     status("Sent toward " +
                         (bmember.name || "Guest") +
                         "'s mailbox via their agent.");
-                    bta.value = "";
                 }
             }
-            else if (t.matches("[data-room-send-message],[data-room-send-message-question]")) {
+            else if (t.matches("[data-room-send-message]")) {
                 var mta = card.querySelector("[data-room-whisper-text]");
                 var msel = card.querySelector("[data-room-message-target]");
                 var mto = msel ? msel.value : "__host_facilitator__";
                 if (!mta || !mta.value.trim()) {
                     status("Write the message first.", true);
-                } else if (mto === "__whole_room__") {
-                    sendWholeRoomMessage(mta.value); mta.value = "";
-                } else if (mto === "__host_facilitator__") {
-                    sendRoomComment(mta.value, { source: "typed" }); mta.value = "";
-                } else if (mto === "__question_queue__") {
-                    queueFlowQuestion(mta.value, "group"); mta.value = "";
-                } else if (mto === "__question_queue_private__") {
-                    queueFlowQuestion(mta.value, "private"); mta.value = "";
-                } else if (mto === "__park__") {
-                    queueFlowQuestion(mta.value, "group",
-                        { parked: true });
-                    mta.value = "";
-                } else if (mto === "__steward__") {
-                    sendPrivateAsk(mta.value); mta.value = "";
-                } else {
+                } else if (mto === "__private_reply__" ||
+                        isPersonRecipient(mto)) {
                     var mdraft = mta.value, mowner = ui.session;
                     t.disabled = true;
                     sendWhisper(mto === "__private_reply__" ? null : mto, mdraft,
-                        t.hasAttribute("data-room-send-message-question")).then(function (result) {
+                        false).then(function (result) {
                         t.disabled = false;
                         var mfield = card.querySelector("[data-room-whisper-text]");
                         if (result.ok && mowner === ui.session && mfield && mfield.value === mdraft) mfield.value = "";
                     });
+                } else {
+                    /* Clear BEFORE dispatch (Jason, 2026-12-21:
+                       message stayed after send): dispatch
+                       re-renders, and render restores the
+                       pre-render draft into the fresh field,
+                       so clearing the old node afterwards
+                       cleared nothing visible. */
+                    var mtext = mta.value;
+                    mta.value = "";
+                    if (mto === "__whole_room__")
+                        sendWholeRoomMessage(mtext);
+                    else if (mto === "__host_facilitator__")
+                        sendRoomComment(mtext, { source: "typed" });
+                    else if (mto === "__question_queue__")
+                        queueFlowQuestion(mtext, "group");
+                    else if (mto === "__question_queue_private__")
+                        queueFlowQuestion(mtext, "private");
+                    else if (mto === "__park__")
+                        queueFlowQuestion(mtext, "group",
+                            { parked: true });
+                    else if (mto === "__steward__")
+                        sendPrivateAsk(mtext);
                 }
             }
             else if (t.matches("[data-private-answer]")) {
@@ -7255,8 +7266,6 @@
                 show("[data-room-send-message-voice]",
                     t.value === "__steward__" || person ||
                     t.value === "__private_reply__");
-                show("[data-room-send-message-question]",
-                    person);
                 show("[data-room-park-message]",
                     person ||
                     t.value === "__question_queue__");
@@ -10644,11 +10653,6 @@
     }
     function messageHtml(s) {
         if (s.role !== "host" && !s.admitted) return "";
-        var contactOpen = false;
-        try {
-            contactOpen = sxLocalStore()
-                .get("sxFacilitatorDisclosureOpen") === "1";
-        } catch (e) { /* storage unavailable: default stands */ }
         var targets = whisperTargets(s);
         var fixed = ["__whole_room__", "__host_facilitator__",
             "__steward__", "__question_queue__",
@@ -10699,20 +10703,10 @@
         var hide = function (show) {
             return show ? "" : " hidden";
         };
-        return '<details class="sentinel-disclosure" ' +
-            "data-room-facilitator-disclosure " +
-            "data-room-respond-disclosure" +
-            (contactOpen ? " open" : "") +
-            '><summary data-ui-tooltip="One Respond form: ' +
-            "Whole room, Host + facilitator AI (both see " +
-            "it), Steward AI alone (words never relayed; " +
-            "anonymized aggregate signal only), question " +
-            "queue for the group or privately, park for " +
-            "wrap-up, or a private word to one person — " +
-            "with voice, park, and mailbox actions for " +
-            'that person.">Respond — message, queue, park, ' +
-            "or follow up</summary>" +
-            '<section data-room-facilitator-contact ' +
+        /* No inner disclosure (Jason, 2026-12-21 screenshot):
+           the Respond drawer is the one surface; a disclosure
+           inside it was redundant. */
+        return '<section data-room-facilitator-contact ' +
             'aria-label="Respond: message, question queue, ' +
             'park, or private word">' +
             commentHtml(s) + ((s.roomMessages || []).length
@@ -10722,23 +10716,25 @@
                           "</strong>: " + esc(m.text) + "</li>";
                   }).join("") + "</ul>" : "") +
             whisperListHtml(s) +
-            '<div class="safety-row">' +
-            '<label class="safety-field"><span>To</span>' +
-            '<select data-room-message-target ' +
-            'data-room-whisper-target ' +
-            'aria-label="Respond recipient">' +
-            options + "</select></label></div>" +
             '<textarea data-room-facilitator-text data-room-comment-text data-room-private-ask-text data-room-whisper-text rows="2" maxlength="1000" ' +
             'style="width:100%" placeholder="Write once — ' +
             "the recipient decides: room, host + facilitator, " +
             "Steward alone, question queue, park for " +
             'wrap-up, or a private word" ' +
             'aria-label="Respond message"></textarea>' +
-            '<div class="safety-row">' +
+            /* To + Send on one row under the message (Jason,
+               2026-12-21 screenshot: To sat beside the
+               transcript in the two-column grid). */
+            '<div class="safety-row" data-room-respond-send-row>' +
+            '<label class="safety-field"><span>To</span>' +
+            '<select data-room-message-target ' +
+            'data-room-whisper-target ' +
+            'aria-label="Respond recipient">' +
+            options + "</select></label>" +
             '<button type="button" class="action-btn primary" ' +
             "data-room-send-message " +
             'data-ui-tooltip="Sends to the recipient chosen ' +
-            'above; the line below states exactly who ' +
+            'here; the line below states exactly who ' +
             'sees it.">Send</button>' +
             '<button type="button" class="action-btn" ' +
             "data-room-send-message-voice" +
@@ -10756,17 +10752,6 @@
                   "tells you what you missed while away; " +
                   'only you see it.">Catch me up — what ' +
                   "did I miss?</button>" : "") +
-            '<button type="button" class="action-btn" ' +
-            "data-room-private-question " +
-            'data-ui-tooltip="Private question shortcut ' +
-            "into this same form: Steward AI alone " +
-            'preselected, words never relayed.">' +
-            "Private question</button>" +
-            '<button type="button" class="action-btn" ' +
-            "data-room-send-message-question" + hide(person) +
-            ' data-ui-tooltip="Private question to that ' +
-            "person; their reply stays between your two " +
-            'devices.">Ask privately</button>' +
             '<button type="button" class="action-btn" ' +
             "data-room-park-message" +
             hide(person ||
@@ -10787,7 +10772,7 @@
             "data-room-message-privacy>" +
             esc(respondPrivacyText(selected, s)) + "</p>" +
             flowLedgerHtml(s) + wrapUpHtml(s) +
-            "</section></details>";
+            "</section>";
     }
 
     /* LLM as context-sensitive help (Jason, 2026-12-19): a
@@ -12720,6 +12705,7 @@
                 return null;
             }
             m.error = "";
+            echoWorkerFacilitatorLines(res.facilitator_lines);
             if (res.expires_at) m.expiresAt = res.expires_at;
             if (res.bound === true || res.status === "bound" ||
                 Number(res.bound_clients) > 0) m.bound = true;
@@ -13547,21 +13533,32 @@
         s._typedAskQueue = (s._typedAskQueue || []).filter(
             function (a) { return !ids[a.id]; });
     }
-    function processTypedAnswers(answers) {
+    function processTypedAnswers(answers, scope) {
         var s = ui.session;
         if (!s || !Array.isArray(answers)) return 0;
         var handled = 0;
+        var ackIds = [];
+        var jobs = [];
         answers.forEach(function (ans) {
             if (!ans || !ans.id || !ans.answerText) return;
             handled++;
             if (ans.audience === "steward_only") {
-                if (ans.relayed === true) return;
+                if (ans.relayed === true) {
+                    /* Refused outright, never routed; ack so
+                       the poison row stops replaying. */
+                    ackIds.push(ans.id);
+                    return;
+                }
                 /* Sealed to the asker only. No status text,
-                   no feed, no chat, no log of the words. */
-                dispatchPrivateAnswerAsHost({
+                   no feed, no chat, no log of the words.
+                   Ack only after routing succeeds — unacked
+                   answers replay instead of being lost. */
+                jobs.push(dispatchPrivateAnswerAsHost({
                     seat_id: ans.seat_id, ask_id: ans.id,
                     text: ans.answerText
-                });
+                }).then(function (res) {
+                    if (res && res.ok) ackIds.push(ans.id);
+                }).catch(function () { return null; }));
                 return;
             }
             s._typedGroupAnswers = s._typedGroupAnswers || [];
@@ -13576,9 +13573,55 @@
                 clientId: "typed-" + ans.id,
                 text: String(ans.answerText).slice(0, 1200),
                 at: new Date().toISOString() });
+            ackIds.push(ans.id);
         });
         if (handled) renderLive(true);
+        Promise.all(jobs).then(function () {
+            var host = ui.voiceHost;
+            if (!ackIds.length || !host || !s.voice ||
+                    host.sessionId !== s.voice.sessionId) return;
+            return voicePost(s, {
+                action: "typed_answers_ack",
+                session_id: host.sessionId,
+                host_secret: host.secret,
+                scope: scope || voiceScopeFor(s) || "whole",
+                typed_answer_acks: ackIds
+            }).catch(function () { return null; });
+        }).catch(function () { return null; });
         return handled;
+    }
+    /* Worker-spoken facilitator lines (2026-12-21): relayed
+       via host_comment, surfaced on the host MCP poll as
+       facilitator_lines. Echo in chat (broadcast to every
+       phone by echoFacilitatorWords) and the transcript
+       feed, deduped by the worker's unique client id.
+       Echo only — never re-synthesized. */
+    function echoWorkerFacilitatorLines(lines) {
+        var s = ui.session;
+        if (!s || !Array.isArray(lines)) return 0;
+        s._workerFacilitatorLines =
+            s._workerFacilitatorLines || [];
+        var added = 0;
+        lines.forEach(function (line) {
+            if (!line || !line.client_comment_id ||
+                    !line.text) return;
+            if (s._workerFacilitatorLines.some(function (x) {
+                    return x.id === line.client_comment_id;
+                })) return;
+            var rec = { id: line.client_comment_id,
+                text: String(line.text).slice(0, 1200),
+                at: line.at || new Date().toISOString() };
+            s._workerFacilitatorLines.push(rec);
+            if (s._workerFacilitatorLines.length > 30)
+                s._workerFacilitatorLines =
+                    s._workerFacilitatorLines.slice(-30);
+            echoFacilitatorWords({ id: rec.id,
+                clientId: rec.id, text: rec.text,
+                at: rec.at });
+            added++;
+        });
+        if (added) renderLive(true);
+        return added;
     }
     async function relayVoiceConsent(s) {
         var host = ui.voiceHost;
@@ -13598,7 +13641,7 @@
                 seats: seats }).catch(() => null);
             if (res && res.ok) {
                 clearSentTypedAsks(s, typedAsks);
-                processTypedAnswers(res.typed_answers);
+                processTypedAnswers(res.typed_answers, batch.scope);
             }
             if (!res || !res.ok || !res.updated) {
                 var res2 = await voicePost(s, { action: "assign_facilitator",
@@ -13608,7 +13651,7 @@
                     seats: seats }).catch(() => null);
                 if (res2 && res2.ok) {
                     clearSentTypedAsks(s, typedAsks);
-                    processTypedAnswers(res2.typed_answers);
+                    processTypedAnswers(res2.typed_answers, batch.scope);
                 }
             }
         }));
@@ -13655,8 +13698,14 @@
                     host_secret: host.secret, scope: batch.scope,
                     seats: batch.seats.map(function (seat) {
                         return seat.kind === "person"
-                            ? Object.assign({}, seat,
-                                { veiled: voiceConsentSeatVeiled(s, seat.id) })
+                            ? Object.assign({}, seat, {
+                                /* 2026-12-21 live break: issue
+                                   seats carried no consent, so
+                                   every token said consent:false
+                                   and the worker dropped audio. */
+                                consentGranted:
+                                    voiceConsentRecord(s, seat.id),
+                                veiled: voiceConsentSeatVeiled(s, seat.id) })
                             : seat;
                     }) });
                 if (!res.ok || !Array.isArray(res.capabilities)) throw Error("Issue failed");
@@ -13703,7 +13752,7 @@
                         if (res && res.ok) {
                             clearSentTypedAsks(s, typedAsks);
                             processTypedAnswers(
-                                res.typed_answers);
+                                res.typed_answers, batch.scope);
                         }
                         return res;
                     })
@@ -14813,6 +14862,23 @@
                     " · chunks " + (e.playedChunks || 0) +
                     "/" + (e.chunks || 0) +
                     (last.detail ? " · TTS: " + last.detail : "")
+            });
+        });
+        (s && s._workerFacilitatorLines || []).forEach(
+            function (a) {
+            /* Typed group answers already feed via their own
+               entry below (same words, typed-<id>). */
+            if (String(a.id).indexOf("typed-") === 0 &&
+                    (s._typedGroupAnswers || []).some(
+                        function (t) {
+                            return "typed-" + t.id === a.id;
+                        })) return;
+            entries.push({
+                at: a.at || null, who: "Facilitator",
+                source: "worker facilitator",
+                text: a.text || "",
+                detail: "spoken by the voice worker; " +
+                    "echoed in chat"
             });
         });
         (s && s._typedGroupAnswers || []).forEach(function (a) {
@@ -16382,9 +16448,6 @@
                 typeof getComputedStyle === "function" &&
                 getComputedStyle(panel).visibility === "hidden")
             handle.click();
-        var disc = document.querySelector(
-            "[data-room-respond-disclosure]");
-        if (disc) disc.open = true;
         var sel = document.querySelector(
             "[data-room-message-target]");
         if (sel && personId) {
@@ -17893,6 +17956,7 @@
         queueTypedAsk: queueTypedAsk,
         typedAsksForScope: typedAsksForScope,
         processTypedAnswers: processTypedAnswers,
+        echoWorkerFacilitatorLines: echoWorkerFacilitatorLines,
         agentCapStale: agentCapStale,
         groupPositionsSummaryTip: groupPositionsSummaryTip,
         _setMcpTransport: function (fn) { ui.mcpTransport = fn; },

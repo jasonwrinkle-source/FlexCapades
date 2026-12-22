@@ -111,7 +111,8 @@ test("browser question and targeted answer use only the sealed phone relay, with
     guest.info={hostPub:await room.exportPub(host.pair)};
     host.members[guest.me]={admitted:true,name:"Guest",pub:await room.exportPub(guest.pair)};
     room._ui.session=host;
-    assert.match(messageHtml(host),/Ask privately/);
+    assert.doesNotMatch(messageHtml(host),/Ask privately/);
+    assert.match(messageHtml(host),/Private word:/);
     assert.match(messageHtml(host),/Steward/);
     assert.match(messageHtml(host),/Host \+ facilitator/);
     assert.ok((await sendWhisper(guest.me,"<sample-secret>",true)).ok);

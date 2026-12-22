@@ -20,7 +20,13 @@
    the asker only — never spoken to the room, never queued,
    never entered in the group transcript; every provider degrade
    and drop logs stage + reason and carries a visible line, so
-   failure is never silence. */
+   failure is never silence.
+   Facilitator echo (2026-12-21): every worker-spoken group
+   line relays via host_comment (source worker-facilitator,
+   unique per-session-instance client id) so the host phone
+   echoes it in chat + transcript feed. Veiled participant
+   text still never relays; Steward-alone and private lines
+   never relay. */
 const ALLOWED = ["show_topic", "record_note", "record_signal",
   "room_state", "advance_topic", "highlight_reasons", "speak_to_room"];
 const SEX_SKIN = /(^|[-_])(sex|kink|fetish|erotic|adult|nsfw|porn)/i;
@@ -50,7 +56,7 @@ class FacilitatorSession {
   constructor({ room, scope, skin = "vanilla", mcp, stt, llm, tts,
     caps = {}, now = () => Date.now(), speak = null,
     mcpBinding = null, roomUrl = "https://capades.io/mcp/room.php",
-    fetchImpl = null, log = () => {} }) {
+    fetchImpl = null, log = () => {}, sessionId = null }) {
     if (!room) throw new Error("missing_room");
     if (!/^(whole|group-[A-Za-z0-9_.:-]{1,40}|private-[A-Za-z0-9_.:-]{1,64})$/
         .test(scope || "")) throw new Error("bad_scope");
@@ -90,6 +96,11 @@ class FacilitatorSession {
     this.mcpBinding = mcpBinding; this.roomUrl = roomUrl;
     this.fetchImpl = fetchImpl || ((...a) => fetch(...a));
     this.voiceQueue = []; this.voiceSeq = 0;
+    /* Unique per session instance: relay client ids must not
+       collide across worker restarts (server dedupes on them,
+       and a reused id silently ate the line). */
+    this.instanceId = sessionId ||
+      require("node:crypto").randomUUID().slice(0, 8);
     this.escalationTimer = null;
     this.seenSteeringIds = new Set(); this.seenVerbatimIds = new Set();
     this.seenTypedIds = new Set();
@@ -131,11 +142,31 @@ class FacilitatorSession {
      director lines, "steward" (default) for housekeeping —
      announce, holds, degrade/opt-out notices. Two distinct
      voices so the room can tell conductor from conversation. */
-  async speakText(text, voice = "steward") {
+  async speakText(text, voice = "steward", idHint = null) {
     const speech = this.tts ? await this.tts(text, { voice }) : null;
     if (!speech || !this.speak) throw new Error("speech_unspoken");
     await this.speak(speech);
-    return true;
+    this.queueFacilitatorLine(text, idHint);
+    return speech;
+  }
+  /* Relay one worker-spoken facilitator line for chat/feed
+     echo. Group scopes only: private and Steward-alone lines
+     never pass through speakText/deliverReply relay. */
+  queueFacilitatorLine(text, idHint = null) {
+    if (this.private) return;
+    const clean = String(text || "").trim().slice(0, 1200);
+    if (!clean) return;
+    const clientId = idHint
+      ? String(idHint).replace(/[^A-Za-z0-9_.:-]/g, "-")
+          .slice(0, 80)
+      : "fac-" + this.instanceId + "-" + (++this.voiceSeq);
+    if (this.voiceQueue.some((q) => q.clientId === clientId))
+      return;
+    this.voiceQueue.push({ name: "Facilitator", text: clean,
+      anonymous: false, source: "worker-facilitator",
+      clientId });
+    while (this.voiceQueue.length > 50) this.voiceQueue.shift();
+    this.flushVoiceQueue().catch(() => null);
   }
   /* Announce is not done until it is spoken: the text is synthesized
      and published, and turn() refuses audio until that succeeds.
@@ -146,7 +177,8 @@ class FacilitatorSession {
     if (this.announcePromise) return this.announcePromise;
     const text = this.announce();
     this.announcePromise = (async () => {
-      try { await this.speakText(text); }
+      try { await this.speakText(text, "steward",
+        "announce-" + this.instanceId); }
       catch (e) {
         this.announced = false; this.announceHeard = false;
         return { ...this.degrade("announce", e), speechText: text };
@@ -331,20 +363,23 @@ class FacilitatorSession {
     this.tokensUsed += Math.ceil((String(text).length +
       speechText.length) / 4);
     this.pushTranscript("facilitator", speechText);
-    let speech = null;
-    try {
-      speech = this.tts
-        ? await this.tts(speechText, { voice: "facilitator" }) : null;
-      if (!speech || !this.speak) throw new Error("speech_unspoken");
-      await this.speak(speech);
-    } catch (e) { return { ...this.degrade("tts", e), speechText }; }
-    this.counters.spoken += 1;
-    /* Relay to the flagship record: consenting, non-Veiled group
-       seats only. Veiled words are answered in the room and
-       counted in aggregate, never filed or relayed verbatim;
-       private and Steward-alone words never leave the asker. */
+    /* Relay participant words to the flagship record BEFORE
+       speaking, so order holds and a TTS failure does not eat
+       them: consenting, non-Veiled group seats only. Veiled
+       words are answered in the room and counted in aggregate,
+       never filed or relayed verbatim; private and
+       Steward-alone words never leave the asker. The
+       facilitator's own spoken line relays via speakText
+       (echo), including when answering a Veiled seat — the
+       group heard it; only the participant's words are held. */
     if (!this.private && !seat.veiled && !opts.stewardOnly)
       this.queueVoiceTurn(speaker, text, false);
+    let speech = null;
+    try {
+      speech = await this.speakText(speechText, "facilitator",
+        opts.typedAskId ? "typed-" + opts.typedAskId : null);
+    } catch (e) { return { ...this.degrade("tts", e), speechText }; }
+    this.counters.spoken += 1;
     return { voiceRoom: this.voiceRoom, identity: this.identity,
       speechText, speech, tools: directed.results };
   }
@@ -357,8 +392,9 @@ class FacilitatorSession {
     const clean = String(text || "").trim().slice(0, 500);
     if (!clean) return;
     this.voiceQueue.push({ name: anonymous ? "" : String(name || ""),
-      text: clean, anonymous: !!anonymous,
-      clientId: "voice-" + this.room + "-" + (++this.voiceSeq) });
+      text: clean, anonymous: !!anonymous, source: "voice",
+      clientId: "voice-" + this.instanceId + "-" +
+        (++this.voiceSeq) });
     while (this.voiceQueue.length > 50) this.voiceQueue.shift();
     this.flushVoiceQueue().catch(() => null);
   }
@@ -376,6 +412,7 @@ class FacilitatorSession {
             room_id: this.mcpBinding.binding_id,
             host_secret: this.mcpBinding.host_secret,
             name: c.name, anonymous: c.anonymous,
+            source: c.source || "voice",
             topic_id: this.lastTopic, text: c.text,
             client_comment_id: c.clientId }) });
         const j = await r.json().catch(() => null);
@@ -406,7 +443,8 @@ class FacilitatorSession {
       return { ok: true, duplicate: true, verbatim: true };
     this.seenVerbatimIds.add(vid);
     this.clearEscalationTimer();
-    await this.speakText(line, "facilitator");
+    await this.speakText(line, "facilitator",
+      "verbatim-" + vid);
     this.pushTranscript("facilitator", line);
     this.pendingEscalation = null; this.counters.spoken += 1;
     this.directorLog.push({ kind: "verbatim", text: line });
@@ -629,7 +667,8 @@ class FacilitatorSession {
        in via systemPrompt), no flagship wake-up needed. Relay
        inside deliverReply is consenting non-Veiled seats only. */
     const out = await this.deliverReply(
-      rawReply, speaker, String(text), seat);
+      rawReply, speaker, String(text), seat,
+      { typedAskId: typed ? opts.id : null });
     if (typed) { out.typed = true; out.answerText = out.speechText; }
     return out;
   }
@@ -664,7 +703,7 @@ class FacilitatorSession {
           speechText: null, relayed: false };
       }
       if (id) this.seenTypedIds.add(id);
-      return this.turn(clean, seat, { typed: true });
+      return this.turn(clean, seat, { typed: true, id });
     }
     const fail = (reason, answerText) => {
       this.logEvent("typed_dropped", reason, this.scope);

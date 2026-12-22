@@ -84,7 +84,8 @@ test("one Respond surface: recipients, actions, no Write", () => {
   assert.ok(room.includes("data-room-park-message"));
   assert.ok(room.includes("data-room-mailbox-message"));
   assert.ok(room.includes("data-room-send-message-voice"));
-  assert.ok(room.includes("data-room-send-message-question"));
+  assert.ok(!room.includes("data-room-send-message-question"),
+    "Ask privately duplicate removed");
   assert.ok(room.includes("flowLedgerHtml(s) + wrapUpHtml(s)"),
     "queue + wrap-up inside the one Respond disclosure");
   assert.ok(!room.includes("data-room-write-disclosure"));
@@ -104,7 +105,7 @@ test("Steward-alone privacy preserved in copy and routing", () => {
   assert.match(privacy("__steward__", {}),
     /anonymized aggregate signal/);
   assert.ok(room.includes('mto === "__steward__"'));
-  assert.ok(room.includes("sendPrivateAsk(mta.value)"));
+  assert.ok(room.includes("sendPrivateAsk(mtext)"));
 });
 
 test("park feeds flow queue: parked, addressed, broadcast", () => {
@@ -161,4 +162,38 @@ test("follow-up preselect works for audience, Veiled gated", () => {
   /* audience send/receive of private words admitted */
   assert.ok(room.includes("var wAdmitted ="));
   assert.ok(!room.includes("if (msg.question && !wFromAuthority)"));
+});
+
+test("Respond drawer UI: no inner disclosure, To+Send row, clear", () => {
+  const css = fs.readFileSync(
+    "app/css/components/03-scene-sentinel-layout-editor.css",
+    "utf8");
+  assert.ok(!room.includes("data-room-respond-disclosure"),
+    "disclosure inside drawer removed");
+  assert.ok(!room.includes('">Private question</button>'),
+    "Private question duplicate removed");
+  assert.ok(!room.includes("Ask privately</button>"),
+    "Ask privately duplicate removed");
+  const row = room.indexOf("data-room-respond-send-row");
+  const textarea = room.indexOf("data-room-whisper-text rows");
+  const to = room.indexOf("data-room-message-target", row);
+  const send = room.indexOf("data-room-send-message ", row);
+  assert.ok(textarea >= 0 && row > textarea,
+    "send row sits under the message, not beside transcript");
+  assert.ok(to > row && send > to,
+    "To and Send share the row, To first");
+  assert.ok(room.includes('var mtext = mta.value;\n                    mta.value = "";'),
+    "message clears before dispatch re-render");
+  assert.ok(css.includes(
+    ".respond-drawer [data-room-facilitator-contact]{" +
+    "display:grid;grid-template-columns:minmax(0,1fr)"),
+    "drawer single column");
+  assert.ok(css.includes("[data-room-flow-ledger]"),
+    "moment/commitments flush left rule present");
+  assert.ok(room.includes("consentGranted:\n                                    voiceConsentRecord(s, seat.id)"),
+    "issue seats carry consentGranted");
+  assert.ok(room.includes("echoWorkerFacilitatorLines(res.facilitator_lines)"),
+    "worker lines echo from host poll");
+  assert.ok(room.includes('"typed_answers_ack"'),
+    "typed answers acked after routing");
 });

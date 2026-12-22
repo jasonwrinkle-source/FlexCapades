@@ -36,4 +36,20 @@ assert(src.includes("not a "), "published label caveat present");
 // Log surface shows the state, not just the words.
 assert(src.includes('"state " + (e.state || "queued")'),
   "transcript feed shows facilitator state");
+
+// Worker-spoken lines echo in chat + feed (2026-12-21): relayed
+// via host_comment, surfaced as facilitator_lines on host poll,
+// deduped by client id, feed-labelled worker facilitator.
+assert(src.includes("echoWorkerFacilitatorLines"), "worker echo helper");
+assert(src.includes("res.facilitator_lines"), "poll surfaces lines");
+assert(src.includes('"worker facilitator"'), "feed source label");
+assert(src.includes("_workerFacilitatorLines"), "dedupe store");
+const sessionSrc = fs.readFileSync(
+  "steward-livekit/src/session.js", "utf8");
+assert(sessionSrc.includes("queueFacilitatorLine"),
+  "worker relays spoken lines");
+assert(sessionSrc.includes('"worker-facilitator"'),
+  "relay source labelled");
+assert(sessionSrc.includes("instanceId"),
+  "unique per-session relay ids");
 console.log("facilitator-outbound-diag PASS");

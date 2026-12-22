@@ -149,8 +149,14 @@ test("veiled: heard anonymously, identity nowhere, never relayed", async () => {
     .includes("Real Name"));
   assert.ok(s.transcript.every((t) => t.who !== "Real Name"));
   assert.strictEqual(s.counters.veiledTurns, 1);
-  assert.strictEqual(s.voiceQueue.length, 0,
-    "veiled words are not relayed to the flagship record");
+  assert.ok(!s.voiceQueue.some((q) =>
+      q.text.includes("my question") ||
+      q.text.includes("Real Name")),
+    "veiled words/name are not relayed to the flagship record");
+  assert.ok(s.voiceQueue.some((q) =>
+      q.source === "worker-facilitator" &&
+      q.text.includes("Answer for you")),
+    "facilitator's own spoken line relays for echo");
   const cleaned = cleanSeats({ "seat-9": { consentGranted: true,
     veiled: true, name: "Real Name",
     nameSharedScopes: ["group-2"] } });
@@ -315,8 +321,18 @@ test("worker applyUpdate: typed asks answered, alone never relayed", async () =>
   assert.ok(!logs.join("\n").includes("alone words xyzzy"),
     "steward-alone text never reaches logs");
   assert.ok(!logs.join("\n").includes("Real Name"));
-  assert.ok(entry.session.voiceQueue.length === 0,
+  assert.ok(!entry.session.voiceQueue.some((q) =>
+      q.text.includes("next topic") ||
+      q.text.includes("alone words") ||
+      q.text.includes("Real Name")),
     "veiled typed words are not relayed either");
+  assert.ok(entry.session.voiceQueue.some((q) =>
+      q.clientId === "typed-t1" &&
+      q.source === "worker-facilitator"),
+    "typed group answer relays once, typed-<id> for dedupe");
+  assert.ok(!entry.session.voiceQueue.some((q) =>
+      q.clientId === "typed-t2"),
+    "steward-alone answer never relays");
   await m.stopAll();
 });
 
@@ -350,4 +366,47 @@ test("guide prompt: propose advance, host authorizes; discussed free",
     assert.match(src, /propose the " \+\s*"advance; the host authorizes it/);
     assert.match(src, /topics already discussed is free/);
     assert.match(src, /Advancing to a new topic is propose-only/);
+  });
+
+test("facilitator echo relay: order, unique session ids, exclusions",
+  async () => {
+    const s = session();
+    s.setMcpBinding({ binding_id: "b1", host_secret: "secret-123" });
+    const posted = [];
+    s.fetchImpl = async (url, opts) => {
+      posted.push(JSON.parse(opts.body));
+      return { ok: true, json: async () => ({ ok: true }) };
+    };
+    await s.turn("hello steward",
+      seat(s, { name: "Jason", nameSharedScopes: ["group-2"] }));
+    await tick(30);
+    const kinds = posted.map((b) => b.source + ":" + b.name);
+    assert.ok(kinds.indexOf("voice:Jason") >= 0, kinds.join(","));
+    assert.ok(kinds.indexOf("voice:Jason") <
+      kinds.lastIndexOf("worker-facilitator:Facilitator"),
+      "participant words relay before the reply");
+    const ids = posted.map((b) => b.client_comment_id);
+    assert.strictEqual(new Set(ids).size, ids.length,
+      "relay ids unique");
+    assert.ok(ids.every((id) => id.includes(s.instanceId) ||
+      id.startsWith("announce-")), ids.join(","));
+    /* A second session instance never reuses relay ids. */
+    const s2 = session();
+    assert.notStrictEqual(s2.instanceId, s.instanceId);
+    s2.queueFacilitatorLine("Again.");
+    s.queueFacilitatorLine("Again.");
+    assert.notStrictEqual(s2.voiceQueue[0].clientId,
+      s.voiceQueue[s.voiceQueue.length - 1].clientId);
+    /* Private scope: nothing relays, ever. */
+    const priv = new FacilitatorSession({ room: "K7QX",
+      scope: "private-abc", skin: "quest",
+      mcp: { call: async () => ({}) },
+      stt: async () => "hi", llm: async () => "Private line.",
+      tts: async (t) => Buffer.from(t), speak: async () => {} });
+    priv.setMcpBinding({ binding_id: "b1",
+      host_secret: "secret-123" });
+    await priv.turn("hi", { id: "seat-abc",
+      voiceRoom: priv.voiceRoom, consentGranted: true });
+    assert.strictEqual(priv.voiceQueue.length, 0,
+      "private facilitator lines never relay");
   });

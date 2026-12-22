@@ -32,7 +32,14 @@
    is retry-safe: failures stay in a bounded in-memory outbox and
    re-post on later polls; the PHP store is INSERT OR IGNORE on
    (session_id, answer_id), so a re-post never duplicates. Answer
-   words are never logged — counts and reason codes only. */
+   words are never logged — counts and reason codes only.
+   Claimed-assignment lease (2026-12-21): every poll reports
+   running assignment ids (joined_at server-side); a start
+   degrade or an update for a session this worker is not
+   running queues the assignment for re-pending (fresh
+   capability server-side) instead of stranding it claimed.
+   Duplicate/dropped typed asks ack server-side so they clear
+   instead of replaying after a restart. */
 const fs = require("node:fs");
 const { FacilitatorSession, assertVanilla, DEFAULT_CAPS } =
   require("./session");
@@ -123,6 +130,37 @@ class WorkerManager {
     /* Typed answers awaiting post-back (see header). Bounded;
        words live here only until the PHP channel accepts them. */
     this.pendingTypedAnswers = [];
+    this.pendingRepend = []; /* {id, at} due-time queue */
+    this.pendingTypedAskAcks = []; /* {session_id, scope, id} */
+  }
+  queueRepend(id, delayMs = 0) {
+    if (!id) return;
+    const at = this.now() + delayMs;
+    const old = this.pendingRepend.find((r) => r.id === id);
+    if (old) old.at = Math.min(old.at, at);
+    else this.pendingRepend.push({ id, at });
+  }
+  dueRependIds() {
+    const now = this.now();
+    const due = this.pendingRepend
+      .filter((r) => r.at <= now).map((r) => r.id);
+    this.pendingRepend =
+      this.pendingRepend.filter((r) => r.at > now);
+    return due;
+  }
+  queueTypedAskAck(sessionId, scope, id) {
+    if (!sessionId || !id) return;
+    if (!this.pendingTypedAskAcks.some((a) =>
+        a.session_id === sessionId && a.scope === scope &&
+        a.id === id))
+      this.pendingTypedAskAcks.push(
+        { session_id: sessionId, scope: scope || "whole", id });
+  }
+  runningAssignmentIds() {
+    const ids = [];
+    for (const s of this.sessions.values())
+      if (s.assignmentId) ids.push(s.assignmentId);
+    return ids;
   }
   key(room, scope) { return room + ":" + scope; }
   async exchangeCapability(a) {
@@ -273,7 +311,8 @@ class WorkerManager {
       return this.degradeResult(String(e.message || e));
     }
     this.sessions.set(key, { session, adapter, startedAt: this.now(),
-      assignment: a, seatMeta: a._seatMeta || {} });
+      assignment: a, assignmentId: a.assignment_id || null,
+      seatMeta: a._seatMeta || {} });
     this.log("facilitator_joined", session.voiceRoom, session.identity);
     const out = { ok: true, key, voiceRoom: session.voiceRoom };
     /* Typed questions riding the assignment are answered now,
@@ -520,6 +559,9 @@ async function postTypedAnswers(manager, { url, workerKey,
             bytes + n > 12000)) break;
         chunk.push(e); bytes += n;
       }
+      const acks = manager.pendingTypedAskAcks.filter((a) =>
+        a.session_id === chunk[0].session_id &&
+        a.scope === chunk[0].scope);
       let ok = false, why = "";
       try {
         const r = await doFetch(url, { method: "POST",
@@ -530,7 +572,8 @@ async function postTypedAnswers(manager, { url, workerKey,
             scope: chunk[0].scope,
             typed_answers: chunk.map((e) => ({ id: e.id,
               seat_id: e.seat_id, audience: e.audience,
-              answerText: e.answerText, relayed: e.relayed })) }) });
+              answerText: e.answerText, relayed: e.relayed })),
+            typed_ask_acks: acks.map((a) => a.id) }) });
         if (!r.ok) why = "typed_answer_http_" + r.status;
         else {
           const j = await r.json().catch(() => null);
@@ -550,6 +593,9 @@ async function postTypedAnswers(manager, { url, workerKey,
       const done = new Set(chunk);
       manager.pendingTypedAnswers =
         manager.pendingTypedAnswers.filter((p) => !done.has(p));
+      const ackDone = new Set(acks);
+      manager.pendingTypedAskAcks =
+        manager.pendingTypedAskAcks.filter((a) => !ackDone.has(a));
       posted += chunk.length;
       rest = rest.slice(chunk.length);
     }
@@ -558,8 +604,12 @@ async function postTypedAnswers(manager, { url, workerKey,
 }
 /* Poll the assignment feed once; returns counts. Fail-closed:
    bad shape/auth leaves sessions untouched, plain log line. */
+const CAP_DEGRADE_REASONS = new Set(["room_cap",
+  "agent_minutes_cap", "participant_minutes_cap",
+  "connection_cap", "private_session_cap"]);
 async function pollAssignments(manager, { url, workerKey, workerId,
-    tokenUrl, since = 0, fetchImpl = null } = {}) {
+    tokenUrl, since = 0, fetchImpl = null,
+    _rependRetry = false } = {}) {
   const doFetch = fetchImpl || ((...a) => fetch(...a));
   if (!/^https:\/\//.test(url || "") &&
       !/^http:\/\/(localhost|127\.0\.0\.1)(:|\/)/.test(url || ""))
@@ -572,16 +622,33 @@ async function pollAssignments(manager, { url, workerKey, workerId,
       { url, workerKey, fetchImpl: doFetch });
     answersPosted += flushed.posted;
   }
+  /* Lease report + re-pending + ask acks ride the poll: what
+     is running here, what must go back to pending, and which
+     duplicate/dropped asks clear server-side. Sent entries
+     retire only on an ok poll response. */
+  const rependIds = manager.dueRependIds();
+  const askAcks = [...manager.pendingTypedAskAcks];
   const r = await doFetch(url, { method: "POST",
     headers: { "content-type": "application/json" },
     body: JSON.stringify({ action: "assignment_poll",
-      worker_key: workerKey, worker_id: workerId, since }) });
-  if (!r.ok) throw new Error("assignment_poll_http_" + r.status);
+      worker_key: workerKey, worker_id: workerId, since,
+      running_assignment_ids: manager.runningAssignmentIds(),
+      repend_assignment_ids: rependIds,
+      typed_ask_acks: askAcks }) });
+  if (!r.ok) {
+    for (const id of rependIds) manager.queueRepend(id);
+    throw new Error("assignment_poll_http_" + r.status);
+  }
   let j;
   try { j = await r.json(); }
   catch { throw new Error("assignment_poll_bad_json"); }
-  if (!j || j.ok !== true || !Array.isArray(j.assignments))
+  if (!j || j.ok !== true || !Array.isArray(j.assignments)) {
+    for (const id of rependIds) manager.queueRepend(id);
     throw new Error("assignment_poll_bad_shape");
+  }
+  const ackSent = new Set(askAcks);
+  manager.pendingTypedAskAcks =
+    manager.pendingTypedAskAcks.filter((a) => !ackSent.has(a));
   let started = 0, updated = 0;
   /* session_id routing from this payload also backfills outbox
      entries queued before their session_id was known. */
@@ -595,10 +662,17 @@ async function pollAssignments(manager, { url, workerKey, workerId,
     route(room, scope, sessionId);
     queueTypedAnswers(manager, postableTypedAnswers(answers,
       { room, scope, sessionId }));
+    /* Duplicate/dropped asks produce no postable answer; ack
+       them so the server clears them instead of replaying. */
+    for (const a of Array.isArray(answers) ? answers : [])
+      if (a && a.id && (a.duplicate || a.dropped ||
+          !a.answerText))
+        manager.queueTypedAskAck(sessionId, scope, a.id);
   };
   for (const a of j.assignments) {
     if (!a || !a.room || !a.scope || !a.skin || !a.capability) continue;
     const res = await manager.start({ room: a.room, scope: a.scope,
+      assignment_id: a.assignment_id || null,
       skin: a.skin, capability: a.capability,
       mcp_binding: a.mcp_binding || null,
       steering: a.steering || [], verbatim: a.verbatim || null,
@@ -624,7 +698,14 @@ async function pollAssignments(manager, { url, workerKey, workerId,
       if (res.answers)
         collect(res.answers, a.room, a.scope, a.session_id);
     }
-    else manager.log("assignment_degraded", a.room, a.scope, res.reason);
+    else {
+      manager.log("assignment_degraded", a.room, a.scope, res.reason);
+      /* Start degrade must not strand the claim: re-pend it
+         (cap degrades wait, so a full worker does not churn
+         fresh capabilities every poll). */
+      manager.queueRepend(a.assignment_id,
+        CAP_DEGRADE_REASONS.has(res.reason) ? 30000 : 0);
+    }
   }
   for (const u of j.updates || []) {
     const res = await manager.applyUpdate(u)
@@ -632,6 +713,14 @@ async function pollAssignments(manager, { url, workerKey, workerId,
         u && u.room, u && u.scope, String(e.message || e));
         return null; });
     if (res && res.ok) updated++;
+    else if (res && res.reason === "not_running" && u &&
+        !u.cancelled) {
+      /* Restart / dead session: updates alone can never
+         restart it (no capability rides them). Re-pend so
+         the next claim carries a fresh capability. */
+      manager.log("assignment_not_running", u.room, u.scope);
+      manager.queueRepend(u.assignment_id);
+    }
     if (res && res.answers && res.answers.length)
       collect(res.answers, u.room, u.scope, u.session_id);
     else if (u) route(u.room, u.scope, u.session_id);
@@ -646,9 +735,24 @@ async function pollAssignments(manager, { url, workerKey, workerId,
       manager.log("typed_answers_pending",
         "count:" + flushed.pending);
   }
+  const serverTime = j.server_time || since;
+  /* Re-pending queued during THIS poll (degrade/not_running)
+     goes out immediately in one bounded follow-up poll, so
+     restart lands in seconds, not at the next interval. */
+  if (!_rependRetry && manager.pendingRepend.some(
+      (x) => x.at <= manager.now())) {
+    const again = await pollAssignments(manager, { url,
+      workerKey, workerId, tokenUrl, since: serverTime,
+      fetchImpl: doFetch, _rependRetry: true });
+    return { started: started + again.started,
+      updated: updated + again.updated,
+      answersPosted: answersPosted + again.answersPosted,
+      answersPending: again.answersPending,
+      serverTime: again.serverTime };
+  }
   return { started, updated, answersPosted,
     answersPending: manager.pendingTypedAnswers.length,
-    serverTime: j.server_time || since };
+    serverTime };
 }
 async function main() {
   const manager = new WorkerManager();
