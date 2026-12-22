@@ -228,4 +228,16 @@ console.log("control-homes lifegroup sharing: ok");
     synth.includes("Save theme on my phone") &&
     synth.includes("data-carryback-feedback"),
     "carryback theme field+buttons reunited with proximate feedback");
+{
+  const css = read("app/css/components/03-scene-sentinel-layout-editor.css");
+  assert.ok(!/#sxSentinelRoom \[data-room-live\]\{[^}]*overflow-y:auto/.test(css) &&
+    !/#sxSentinelRoom \[data-room-live\]\{[^}]*overscroll-behavior:contain/.test(css),
+    "room surface is not a scroll container (1957 trap: wheel/touch never chained to .safety-sections)");
+  assert.ok(css.includes("html,body{overscroll-behavior-y:contain}") &&
+    css.includes("#safetyDialog .safety-sections{overscroll-behavior:contain"),
+    "pull-refresh stopped at root, real scroller contained");
+  assert.ok(css.includes("#safetyDialog:has(.respond-drawer.is-open) .gw-drawer-handle,") && css.includes("left:min(520px,94vw)}") &&
+    css.includes("#safetyDialog:has(.gw-drawer.is-open) .gw-drawer-handle{left:min(400px,92vw)}"),
+    "drawer tabs roll out with the open drawer, not pinned at left edge");
+}
 console.log("control-homes guide/help/voice/drawer: ok");

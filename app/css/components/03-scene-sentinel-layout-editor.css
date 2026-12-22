@@ -746,9 +746,27 @@ body.sx-room-guest-focus #sxSentinelRoom.sx-room-can-control .sx-room-head{displ
 /* Live in this room full width (Jason, 2026-12-21) */
 #sxSentinelRoom [data-room-live-disclosure]{grid-column:1/-1;width:100%;box-sizing:border-box}
 
-/* Mobile scroll (Jason, 2026-12-21): How's it going open must
-   not trap scroll / trigger pull-refresh. */
+/* Mobile scroll (Jason, 2026-12-21; fixed same night): pull-refresh
+   is stopped at the root only. The room surface must NOT be its own
+   scroll container: overflow-y:auto + overscroll-behavior:contain
+   on [data-room-live] (which has no bounded height — .safety-sections
+   is the real scroller) swallowed wheel/touch instead of chaining
+   to .safety-sections, so the session room would not scroll at all.
+   Drawers keep contain: they are bounded fixed panels. */
 html,body{overscroll-behavior-y:contain}
-#sxSentinelRoom [data-room-live]{overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;touch-action:pan-y}
-#sxSentinelRoom .sx-pulse-stack,#sxSentinelRoom [data-room-pulse-disclosure]{touch-action:pan-y;overscroll-behavior:contain}
+#safetyDialog .safety-sections{overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
 .respond-drawer,.gw-drawer-panel{overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+
+/* Drawer tabs roll out with the drawer (Jason, 2026-12-21): when a
+   left drawer opens, its tab stack rides the drawer's outer edge
+   into the blank vertical bar beside it instead of staying pinned
+   at the left edge over the drawer content. Tabs stay visible for
+   direct switching; mobile keeps the bottom tab row. */
+.gw-drawer-handle{transition:left .24s ease}
+@media(min-width:621px){
+#safetyDialog:has(.gw-drawer.is-open) .gw-drawer-handle{left:min(400px,92vw)}
+#safetyDialog:has(.guide-drawer.is-open) .gw-drawer-handle,
+#safetyDialog:has(.respond-drawer.is-open) .gw-drawer-handle,
+#safetyDialog:has(.checkin-drawer.is-open) .gw-drawer-handle{left:min(520px,94vw)}
+}
+@media (prefers-reduced-motion:reduce){.gw-drawer-handle{transition:none}}
