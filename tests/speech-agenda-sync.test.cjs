@@ -6,7 +6,11 @@ const assert = require("node:assert");
 const fs = require("node:fs");
 const path = require("node:path");
 const read = (p) => fs.readFileSync(path.join(__dirname, "..", p), "utf8");
-const lib = read("site-tree/public_html/mcp/lib.php");
+/* Phase 2 slice D: lib.php seams (oauth/rooms/ratings) read as one. */
+const lib = read("site-tree/public_html/mcp/lib.php")
+    + "\n" + read("site-tree/public_html/mcp/lib-oauth.php")
+    + "\n" + read("site-tree/public_html/mcp/lib-rooms.php")
+    + "\n" + read("site-tree/public_html/mcp/lib-ratings.php");
 const mcp = read("site-tree/public_html/mcp/mcp.php");
 const room = read("app/js/modules/10h-sentinel-room.js");
 

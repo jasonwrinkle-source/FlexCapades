@@ -28,7 +28,7 @@ async function rpc(query, method, headers = {}) {
     await new Promise((res) => setTimeout(res, 800));
     const full = await rpc("", "tools/list");
     assert.strictEqual(full.body.result.tools.length, 48, "default lists all 48");
-    assert.ok(full.bytes < 82000 /* +propose_collect 2026-12-21: 80232 measured, full descriptions kept */, `tools/list full-description budget: ${full.bytes} bytes`);
+    assert.ok(full.bytes < 83000 /* +propose_collect 2026-12-21: 80232 measured; +mail self-service enrollment 2026-12-21: 82355 measured, full descriptions kept (Jason: no terseness) */, `tools/list full-description budget: ${full.bytes} bytes`);
     // No subsets: query params never filter the list, and former
     // subset routes are unknown routes (404), not partial listings.
     for (const q of ["?tools=collab", "?tools=solo,info", "?toolset=room"]) {
