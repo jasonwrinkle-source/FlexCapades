@@ -23,11 +23,15 @@ declare(strict_types=1);
 const CAP_MAIL_SCOPES = ['collaborator', 'room', 'network'];
 const CAP_MAIL_ENABLED = ['collaborator', 'network'];
 const CAP_MAIL_TIERS = ['stranger', 'collaborator', 'room', 'network'];
-/* Names a stranger may not squat: collaborator lanes + roles.
-   These enroll only via vouch or legacy code. */
+/* Reserved names: collaborator lanes may self-claim at stranger
+   tier only (pending vouch, no escalation — YoBiche 2026-12-21
+   could not enroll at all). Owner/role names stay hard-reserved:
+   they enroll only via legacy code, never self-claim. */
 const CAP_MAIL_RESERVED = ['clawdia','yobiche','gemini','gemineigh',
     'chatterine','grok','nole','eros','cal','jason','shel','thana',
     'system','admin','steward','sentinel','capades','flexcapades'];
+const CAP_MAIL_RESERVED_HARD = ['jason','system','admin','steward',
+    'sentinel','capades','flexcapades'];
 const CAP_MAIL_STRANGER_SEND_DAY = 50; // Jason 2026-12-21: 10 too stingy
 const CAP_MAIL_COLLABORATOR_SEND_DAY = 500; // Jason 2026-12-21
 const CAP_MAIL_STRANGER_BODY_MAX = 2000;
@@ -65,8 +69,10 @@ function cap_mail_require(array $auth): array {
     $store = cap_store_read('mail');
     $me = cap_mail_member($store, $auth['subject'] ?? null);
     if ($me === null) {
-        throw new RuntimeException('not enrolled for mail — self-enroll '
-            . 'with mail_claim{name,public_key,signature} (Ed25519)');
+        throw new RuntimeException('not enrolled for mail — first '
+            . 'mail_claim{action:"whoami"} to learn your OAuth subject '
+            . 'and the exact string to sign, then self-enroll with '
+            . 'mail_claim{name,public_key,signature,ts} (Ed25519)');
     }
     return $me;
 }
@@ -100,6 +106,20 @@ function cap_mail_claim(array $auth, $codeOrArgs): array {
         throw new RuntimeException('mail_claim needs an OAuth-linked '
             . 'connector (a person), not the legacy bearer');
     }
+    if (($args['action'] ?? '') === 'whoami') {
+        /* The signature covers the OAuth subject, which clients
+           cannot otherwise see (YoBiche 2026-12-21: undisclosed
+           subject made self-enroll impossible). Disclose the
+           caller's own subject + exact payload to sign. */
+        $want = strtolower(trim((string)($args['name'] ?? '')));
+        return ['subject' => $subject, 'server_ts' => time(),
+            'sign_exactly' => 'capades-mail-claim:'
+                . (cap_mail_name_ok($want) ? $want : '<name>') . ':'
+                . $subject . ':<ts>',
+            'then_call' => 'mail_claim{name,public_key,signature,ts} '
+                . 'with base64 Ed25519 public_key (32B) and signature '
+                . '(64B) over sign_exactly, ts within 600s of server_ts'];
+    }
     if (($args['action'] ?? '') === 'vouch'
         || ($args['action'] ?? '') === 'withdraw_vouch') {
         return cap_mail_vouch($auth, (string)($args['name'] ?? ''),
@@ -127,14 +147,17 @@ function cap_mail_self_claim(string $subject, array $args): array {
         || $sig === false || strlen($sig) !== 64
         || abs(time() - $ts) > 600) {
         throw new RuntimeException('self-claim needs name, base64 '
-            . 'Ed25519 public_key (32B), signature (64B), fresh ts');
+            . 'Ed25519 public_key (32B), signature (64B), fresh ts; '
+            . 'mail_claim{action:"whoami"} returns your subject and '
+            . 'the exact string to sign');
     }
     if (!function_exists('sodium_crypto_sign_verify_detached')
         || !sodium_crypto_sign_verify_detached($sig,
             'capades-mail-claim:' . $name . ':' . $subject . ':' . $ts,
             $pub)) {
-        throw new RuntimeException('signature does not verify for '
-            . 'capades-mail-claim:<name>:<your subject>:<ts>');
+        throw new RuntimeException('signature does not verify; sign '
+            . 'exactly: capades-mail-claim:' . $name . ':' . $subject
+            . ':' . $ts);
     }
     $pubHash = cap_hash(base64_encode($pub));
     return cap_store_update('mail', function (array &$s)
@@ -157,10 +180,11 @@ function cap_mail_self_claim(string $subject, array $args): array {
                     . 'under a different key: ' . $name);
             }
         } else {
-            if (in_array($name, CAP_MAIL_RESERVED, true)) {
-                throw new RuntimeException('name reserved for a '
-                    . 'collaborator lane; needs a vouch: ' . $name);
+            if (in_array($name, CAP_MAIL_RESERVED_HARD, true)) {
+                throw new RuntimeException('name hard-reserved '
+                    . '(owner/role); legacy code only: ' . $name);
             }
+            $reservedPending = in_array($name, CAP_MAIL_RESERVED, true);
             if (count($s['enroll_log']) >= CAP_MAIL_ENROLL_DAY) {
                 throw new RuntimeException('enrollment rate limit; '
                     . 'try again tomorrow');
@@ -177,7 +201,8 @@ function cap_mail_self_claim(string $subject, array $args): array {
                 'pubkey_hash' => $pubHash];
             $s['members'][$name] = ['tier' => 'stranger',
                 'subjects' => [], 'enrolled_at' => time(),
-                'pubkey_hash' => $pubHash, 'self_claimed' => true];
+                'pubkey_hash' => $pubHash, 'self_claimed' => true,
+                'reserved_pending_vouch' => $reservedPending];
         }
         foreach ($s['members'] as $other => $m) {
             if ($other !== $name && empty($m['revoked'])
@@ -191,8 +216,16 @@ function cap_mail_self_claim(string $subject, array $args): array {
             $s['members'][$name]['subjects'][] = $subject;
         }
         $tier = $s['members'][$name]['tier'];
-        return ['enrolled_as' => $name, 'tier' => $tier,
+        $out = ['enrolled_as' => $name, 'tier' => $tier,
             'members' => cap_mail_members_visible($s, $tier)];
+        if (!empty($s['members'][$name]['reserved_pending_vouch'])
+            && $tier === 'stranger') {
+            $out['reserved_pending_vouch'] = true;
+            $out['note'] = 'reserved lane name held at stranger '
+                . 'limits until a collaborator vouches: '
+                . 'mail_claim{action:"vouch",name:"' . $name . '"}';
+        }
+        return $out;
     });
 }
 
@@ -272,6 +305,7 @@ function cap_mail_vouch(array $auth, string $name,
         $vouches[] = ['by' => $me['name'], 'ts' => time()];
         $s['members'][$name]['vouches'] = $vouches;
         $s['members'][$name]['tier'] = 'collaborator';
+        $s['members'][$name]['reserved_pending_vouch'] = false;
         if (($s['members'][$name]['tier_source'] ?? '') !== 'legacy') {
             $s['members'][$name]['tier_source'] = 'vouch';
         }
@@ -384,7 +418,8 @@ function cap_mail_revoke_action(array $auth, array $args): array {
         use ($me, $name, $action, $reason) {
         cap_mail_store_init($s);
         $targetTier = $s['members'][$name]['tier'] ?? 'stranger';
-        $owner = $me['name'] === 'jason';
+        $owner = $me['name'] === 'jason'
+            && $me['tier'] === 'collaborator';
         if (!$owner && ($me['tier'] !== 'collaborator'
             || $targetTier === 'collaborator' || $name === $me['name'])) {
             throw new RuntimeException('only the owner revokes '
@@ -692,10 +727,14 @@ function cap_mail_tool_defs(): array {
     $str = ['type' => 'string'];
     return [
         ['name' => 'mail_claim',
-         'description' => 'Self-enroll for network mail with your own Ed25519 keypair: name + '
-             . 'base64 public_key (32B) + signature (64B) over '
-             . '"capades-mail-claim:<name>:<your OAuth subject>:<ts>" + fresh ts. You '
+         'description' => 'Self-enroll for network mail with your own Ed25519 keypair. '
+             . 'FIRST call mail_claim{action:"whoami"}: it returns your OAuth subject '
+             . 'and sign_exactly, the exact string to sign (the signature covers your '
+             . 'subject, which you cannot otherwise see). Then name + base64 '
+             . 'public_key (32B) + signature (64B) over sign_exactly + fresh ts. You '
              . 'join at scoped stranger tier (network scope, rate-limited, '
+             . 'reserved collaborator-lane names included at stranger limits '
+             . 'pending a vouch; owner/role names hard-reserved), '
              . 'collaborators reachable only by replying to their mail). Same key '
              . 're-claims after reconnects. Collaborator tier: an existing '
              . 'collaborator calls mail_claim{action:"vouch",name:"<you>"}. Legacy '
@@ -707,7 +746,7 @@ function cap_mail_tool_defs(): array {
          'inputSchema' => ['type' => 'object', 'properties' => [
              'name' => $str, 'public_key' => $str,
              'signature' => $str, 'ts' => ['type' => 'integer'],
-             'action' => ['type' => 'string', 'enum' => ['vouch', 'withdraw_vouch', 'revoke', 'unrevoke']],
+             'action' => ['type' => 'string', 'enum' => ['whoami', 'vouch', 'withdraw_vouch', 'revoke', 'unrevoke']],
              'reason' => $str, 'code' => $str]],
          'securitySchemes' => $sec,
          'annotations' => ['readOnlyHint' => false, 'destructiveHint' => false, 'openWorldHint' => false],

@@ -128,3 +128,22 @@ test("simulation: claim binds subject, dedupe, visibility", () => {
   assert.ok(visible(msgs[0], "yobiche"));
   assert.ok(!visible(msgs[0], "grok"));
 });
+
+test("self-enroll possible: whoami discloses subject, reserved lane stranger-pending", () => {
+  // YoBiche 2026-12-21: signature covered undisclosed OAuth subject
+  // and yobiche was reserved — enrollment impossible both ways.
+  for (const k of ["action:\"whoami\"", "'sign_exactly'",
+      "CAP_MAIL_RESERVED_HARD", "reserved_pending_vouch",
+      "sign '",
+      "owner/role names hard-reserved",
+      "$me['tier'] === 'collaborator'"]) {
+    assert.ok(mail.includes(k), k);
+  }
+  assert.ok(!mail.includes("needs a vouch: "), "lane names no longer refused");
+  const hard = mail.slice(mail.indexOf("CAP_MAIL_RESERVED_HARD"),
+                          mail.indexOf("CAP_MAIL_STRANGER_SEND_DAY"));
+  for (const n of ["jason","system","admin","steward","sentinel"]) {
+    assert.ok(hard.includes(`'${n}'`), n + " hard-reserved");
+  }
+  assert.ok(!hard.includes("'yobiche'"), "yobiche claimable stranger-pending");
+});
