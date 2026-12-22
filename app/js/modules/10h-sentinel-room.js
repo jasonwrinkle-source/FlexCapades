@@ -6204,6 +6204,12 @@
         card.querySelector("[data-room-qr-scan]").addEventListener("click", function () {
             startRoomQrScan(card);
         });
+        card.addEventListener("input", function (ev) {
+            if (ev.target && ev.target.matches &&
+                ev.target.matches("[data-carryback-text]") && ui.session) {
+                ui.session._carrybackDraft = ev.target.value;
+            }
+        });
         card.addEventListener("toggle", function (ev) {
             if (ev.target && ev.target.matches &&
                 ev.target.matches("[data-room-facilitator-disclosure]")) {

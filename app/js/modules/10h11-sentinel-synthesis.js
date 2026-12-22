@@ -295,16 +295,32 @@
                     return { ok: false };
                 });
         }
+        /* Proximate feedback (Jason, 2026-12-21): theme buttons
+           looked dead because every outcome went to the room
+           status line at the card bottom, off-screen. Outcomes
+           now also land in a status line directly under the
+           buttons, and survive re-render via the session. */
+        function themeStatus(msg, isError) {
+            var s = ui.session;
+            if (s) s._carrybackFeedback = { msg: msg, err: !!isError };
+            var el = ui.root && ui.root.querySelector &&
+                ui.root.querySelector("[data-carryback-feedback]");
+            if (el) {
+                el.textContent = msg;
+                el.style.color = isError ? "#fca5a5" : "";
+            }
+            status(msg, isError);
+        }
         function addCarrybackTheme(text, stance, consented) {
             var s = ui.session;
             text = String(text || "").trim().slice(0, 500);
             if (!text) {
-                status("Write your theme first.", true);
+                themeStatus("Write your theme in the box above first.", true);
                 return Promise.resolve({ ok: false });
             }
             if (!consented) {
-                status("Tick carryback consent first — nothing " +
-                    "is carried back without it.", true);
+                themeStatus("Tick \u201cCarry this back\u201d first — " +
+                    "nothing is carried back without your consent.", true);
                 return Promise.resolve({ ok: false });
             }
             var theme = normalizeCarrybackTheme({
@@ -313,13 +329,14 @@
                 topicId: s.focus ? s.focus.topicId : null,
                 at: new Date().toISOString() });
             if (!theme) {
-                status("Pick convergence, divergence, or " +
+                themeStatus("Pick convergence, divergence, or " +
                     "minority.", true);
                 return Promise.resolve({ ok: false });
             }
             s.myCarrybackThemes = s.myCarrybackThemes || [];
             s.myCarrybackThemes.push(theme);
-            status(breakoutActive(s)
+            s._carrybackDraft = "";
+            themeStatus(breakoutActive(s)
                 ? "Theme saved on your phone. Share it when " +
                   "the whole room reconvenes."
                 : "Theme saved. Share it to the whole room " +
@@ -334,24 +351,24 @@
                     return Object.assign({ consented: true }, t);
                 });
             if (!mine.length) {
-                status("No carryback theme saved yet.", true);
+                themeStatus("No theme saved yet — write one above and tap Save theme on my phone first.", true);
                 return Promise.resolve({ ok: false });
             }
             if (breakoutActive(s)) {
-                status("Themes cross back at reconvene, " +
-                    "unattributed.", true);
+                themeStatus("Saved. Themes cross back at reconvene, " +
+                    "unattributed — share then.", true);
                 return Promise.resolve({ ok: false });
             }
             if (s.role === "host") {
                 applyCarrybackAsHost({ themes: mine });
-                status("Your theme is in the synthesis, " +
+                themeStatus("Your theme is in the synthesis, " +
                     "unattributed.");
                 return Promise.resolve({ ok: true });
             }
             return sendSealedToHost("carryback",
                 { themes: mine }).then(function (res) {
                     if (res.ok) {
-                        status("Shared to the whole room, " +
+                        themeStatus("Shared to the whole room, " +
                             "unattributed.");
                     }
                     return res;
@@ -495,30 +512,65 @@
                 "</p>" + themeHtml +
                 (myHtml ? "<ul class=\"gw-link-log\">" + myHtml +
                     "</ul>" : "") +
+                '<div data-carryback-form>' +
+                '<p class="safety-hint"><strong tabindex="0" ' +
+                'data-ui-tooltip="A theme is one point from your ' +
+                'breakout, in your own words, that you choose to ' +
+                'carry back to the whole room when everyone ' +
+                'reconvenes. It is shared with no name and no ' +
+                'subgroup attached. Saving keeps it on your phone ' +
+                'only; sharing sends it to the whole room." ' +
+                'aria-label="Carryback theme: one point from your ' +
+                'breakout, in your own words, carried back to the ' +
+                'whole room unattributed. Saving keeps it on your ' +
+                'phone; sharing sends it.">Carryback theme</strong> ' +
+                '— a point to bring back to the whole room</p>' +
+                "<label class=\"safety-hint\">Your theme" +
                 "<textarea data-carryback-text rows=\"2\" " +
                 "maxlength=\"500\" style=\"width:100%\" " +
-                "placeholder=\"A theme to carry back, in your " +
-                "words\" aria-label=\"Carryback theme\">" +
-                "</textarea>" +
+                "placeholder=\"One point from the breakout, in " +
+                "your words\" aria-label=\"Your carryback theme\">" +
+                esc(s._carrybackDraft || "") + "</textarea></label>" +
                 "<div class=\"safety-row\">" +
                 "<select data-carryback-stance " +
-                "aria-label=\"Theme stance\">" +
-                "<option value=\"convergence\">Convergence" +
+                "data-ui-tooltip=\"How this theme sits with the " +
+                "room: convergence = we agree, divergence = we " +
+                "differ, minority = a view few hold that should " +
+                "still be heard. You tag it yourself.\" " +
+                "aria-label=\"Theme stance: convergence, " +
+                "divergence, or minority view\">" +
+                "<option value=\"convergence\">Convergence — we agree" +
                 "</option>" +
-                "<option value=\"divergence\">Divergence" +
+                "<option value=\"divergence\">Divergence — we differ" +
                 "</option>" +
                 "<option value=\"minority\">Minority view" +
                 "</option></select>" +
-                "<label class=\"safety-hint\">" +
+                "<label class=\"safety-hint\" " +
+                "data-ui-tooltip=\"Consent: only ticked themes are " +
+                "carried back, and they arrive with no name and " +
+                "no subgroup attached.\">" +
                 "<input type=\"checkbox\" " +
                 "data-carryback-consent> Carry this back to " +
                 "the whole room, unattributed</label></div>" +
                 "<div class=\"safety-row\">" +
                 "<button type=\"button\" class=\"action-btn\" " +
-                "data-carryback-add>Save my theme</button> " +
+                "data-ui-tooltip=\"Save this theme on your phone " +
+                "only. Nothing is sent yet; share it when the " +
+                "whole room reconvenes.\" " +
+                "data-carryback-add>Save theme on my phone</button> " +
                 "<button type=\"button\" class=\"action-btn\" " +
+                "data-ui-tooltip=\"Send your saved themes to the " +
+                "whole room synthesis, with no name and no " +
+                "subgroup attached. Minority themes stand as a " +
+                "minority report.\" " +
                 "data-carryback-share>Share my themes to the " +
-                "whole room</button></div>";
+                "whole room</button></div>" +
+                '<p class="safety-status" role="status" ' +
+                'data-carryback-feedback' +
+                (s._carrybackFeedback && s._carrybackFeedback.err
+                    ? ' style="color:#fca5a5"' : "") + ">" +
+                esc(s._carrybackFeedback
+                    ? s._carrybackFeedback.msg : "") + "</p></div>";
             var d = s.decisionState;
             html += "<p class=\"safety-hint\">" +
                 '<strong tabindex="0" data-ui-tooltip="' +
