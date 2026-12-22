@@ -6648,6 +6648,12 @@
                 renderLive(true);
                 return;
             }
+            if (t.matches("[data-room-transcript-expand]")) {
+                ui._transcriptExpanded =
+                    !ui._transcriptExpanded;
+                renderLive(true);
+                return;
+            }
             if (t.matches("[data-room-sources-toggle]")) {
                 ev.preventDefault(); ev.stopPropagation();
                 var panel = ui.root && ui.root.querySelector("[data-room-sources-panel]");
@@ -7353,6 +7359,15 @@
                     "[data-room-message-privacy]");
                 if (pline) pline.textContent =
                     respondPrivacyText(t.value, ui.session);
+                /* Thread switch rescopes the transcript
+                   above; draft survives the re-render. */
+                var draftField = card.querySelector(
+                    "[data-room-facilitator-text]");
+                var draft = draftField ? draftField.value : "";
+                renderLive(true);
+                var fresh = document.querySelector(
+                    "[data-room-facilitator-text]");
+                if (fresh && draft) fresh.value = draft;
                 return;
             }
             if (t.matches("[data-room-heat-share]")) {
@@ -10682,14 +10697,25 @@
        response. One source (transcriptFeedHtml), two views. */
     function transcriptHtml(s, scope) {
         if (s.role !== "host" && !s.admitted) return "";
-        return '<div data-room-unified-feed>' +
-            transcriptFeedHtml(s, scope) + "</div>";
+        /* Message tab: transcript is the selected
+           Conversation thread (Jason, 2026-12-22) — the
+           same selection that scopes Send. */
+        var thread = scope === "message"
+            ? (ui._respondTarget || "__whole_room__") : null;
+        if (thread === "__private_reply__")
+            thread = s.hostId || thread;
+        return '<div data-room-unified-feed' +
+            (thread ? ' data-room-thread="' + esc(thread) +
+                '"' : "") + '>' +
+            transcriptFeedHtml(s, scope, thread) + "</div>";
     }
-    /* One horizontal tab row switches the Respond surface
-       between the five text fields (Jason, 2026-12-22):
-       Message / Moment / Commitment / Carryback / Decision.
-       Transcript stays above the tabs, always visible, so
-       the conversation is in view whichever field is open. */
+    /* One horizontal tab row at the very top of the panel
+       switches the Respond surface between the five text
+       fields (Jason, 2026-12-22): Message / Moment /
+       Commitment / Carryback / Decision. Below the tabs,
+       the transcript scoped to the selected tab, then
+       that tab's field — conversation in view when
+       sending, surface chosen first. */
     var RESPOND_TABS = [
         ["message", "Message",
             "One compose field; the recipient pulldown routes " +
@@ -10742,11 +10768,21 @@
               ixHtml(s);
         return '<div class="sx-respond-stack" ' +
             'data-room-respond-forms>' +
-            '<section class="sx-respond-transcript" ' +
-            'data-room-respond-transcript ' +
-            'aria-label="Conversation transcript">' +
-            transcriptHtml(s, tab) + '</section>' +
             tabs +
+            '<section class="sx-respond-transcript' +
+            (ui._transcriptExpanded ? " is-expanded" : "") +
+            '" data-room-respond-transcript ' +
+            'aria-label="Conversation transcript">' +
+            '<button type="button" ' +
+            'class="sx-transcript-expand" ' +
+            'data-room-transcript-expand aria-expanded="' +
+            (ui._transcriptExpanded ? "true" : "false") +
+            '" data-ui-tooltip="Make the transcript text ' +
+            'view bigger, or shrink it back.">' +
+            (ui._transcriptExpanded
+                ? "Shrink transcript" : "Expand transcript") +
+            "</button>" +
+            transcriptHtml(s, tab) + '</section>' +
             '<div data-room-respond-surface="' + tab + '">' +
             surface + "</div></div>";
     }
@@ -10891,7 +10927,7 @@
             whisperListHtml(s) +
             '<textarea data-room-facilitator-text data-room-comment-text data-room-private-ask-text data-room-whisper-text rows="2" maxlength="1000" ' +
             'style="width:100%" placeholder="Write once — ' +
-            "the recipient decides: room, host + facilitator, " +
+            "the conversation decides: room, host + facilitator, " +
             "Steward alone, question queue, park for " +
             'wrap-up, or a private word" ' +
             'aria-label="Respond message"></textarea>' +
@@ -10899,16 +10935,20 @@
                2026-12-21 screenshot: To sat beside the
                transcript in the two-column grid). */
             '<div class="safety-row" data-room-respond-send-row>' +
-            '<label class="safety-field"><span>To</span>' +
+            '<label class="safety-field">' +
+            '<span data-ui-tooltip="This selection scopes ' +
+            'both the transcript above and where Send ' +
+            'goes — each conversation is its own thread.">' +
+            'Conversation</span>' +
             '<select data-room-message-target ' +
             'data-room-whisper-target ' +
-            'aria-label="Respond recipient">' +
+            'aria-label="Conversation thread">' +
             options + "</select></label>" +
             '<button type="button" class="action-btn primary" ' +
             "data-room-send-message " +
-            'data-ui-tooltip="Sends to the recipient chosen ' +
-            'here; the line below states exactly who ' +
-            'sees it.">Send</button>' +
+            'data-ui-tooltip="Sends into the conversation ' +
+            'thread chosen here; the line below states ' +
+            'exactly who sees it.">Send</button>' +
             '<button type="button" class="action-btn" ' +
             "data-room-send-message-voice" +
             hide(selected === "__steward__" || person ||
@@ -15115,7 +15155,7 @@
         var entries = [];
         (s && s.comments || []).forEach(function (c) {
             entries.push({
-                at: c.at || null,
+                at: c.at || null, thread: "__host_facilitator__",
                 who: c.name || "a participant",
                 source: c.source === "dictated"
                     ? "browser dictation"
@@ -15133,7 +15173,7 @@
         b.log.forEach(function (e) {
             var last = (e.history || []).slice(-1)[0] || {};
             entries.push({
-                at: e.at || null,
+                at: e.at || null, thread: "__whole_room__",
                 who: "Facilitator",
                 source: "facilitator",
                 text: e.text || "",
@@ -15153,7 +15193,8 @@
                             return "typed-" + t.id === a.id;
                         })) return;
             entries.push({
-                at: a.at || null, who: "Facilitator",
+                at: a.at || null, thread: "__whole_room__",
+                who: "Facilitator",
                 source: "worker facilitator",
                 text: a.text || "",
                 detail: "spoken by the voice worker; " +
@@ -15162,7 +15203,8 @@
         });
         (s && s.myPrivateAsks || []).forEach(function (a) {
             entries.push({
-                at: a.at || null, who: "You",
+                at: a.at || null, thread: "__steward__",
+                who: "You",
                 source: "Steward alone (only you)",
                 text: a.text || "",
                 detail: "your words were never relayed to " +
@@ -15170,7 +15212,8 @@
                     (a.answer ? "" : " · waiting for Steward")
             });
             if (a.answer) entries.push({
-                at: a.answerAt || a.at || null, who: "Steward",
+                at: a.answerAt || a.at || null,
+                thread: "__steward__", who: "Steward",
                 source: "Steward alone (only you)",
                 text: a.answer,
                 detail: "answered to you only; never " +
@@ -15179,7 +15222,8 @@
         });
         (s && s._typedGroupAnswers || []).forEach(function (a) {
             entries.push({
-                at: a.at || null, who: "Facilitator",
+                at: a.at || null, thread: "__whole_room__",
+                who: "Facilitator",
                 source: "typed group answer",
                 text: a.text || "",
                 detail: "spoken to the group; text echoed " +
@@ -15202,13 +15246,44 @@
                     return e.who === "Facilitator" &&
                         e.text === m.text; })) return;
             entries.push({
-                at: m.at || null,
+                at: m.at || null, thread: "__whole_room__",
                 who: m.name || "Guest",
                 source: m.facilitator ? "facilitator" : "room chat",
                 text: m.text || "",
                 detail: m.facilitator
                     ? "echoed in chat"
                     : "whole-room text"
+            });
+        });
+        /* Threads keyed by the Conversation selection
+           (Jason, 2026-12-22): private words thread per
+           person, queued/parked questions per queue. */
+        (s && s.whispers || []).forEach(function (w) {
+            entries.push({
+                at: w.at || null, thread: w.from,
+                who: w.mine ? "You" : (w.name || "a participant"),
+                source: "private word",
+                text: w.text || "",
+                detail: "sealed to one phone; never broadcast"
+            });
+        });
+        var seenQ = {};
+        ((s && s.myFlowQuestions || []).concat(
+            s && s.flowGroupQuestions || [])).forEach(
+            function (q) {
+            if (!q || seenQ[q.id]) return;
+            seenQ[q.id] = true;
+            entries.push({
+                at: q.at || null,
+                thread: q.status === "parked" ? "__park__"
+                    : q.audience === "private"
+                    ? "__question_queue_private__"
+                    : "__question_queue__",
+                who: q.name || "a participant",
+                source: "question queue",
+                text: q.text || "",
+                detail: "[" + (q.status || "open") + "]" +
+                    (q.forName ? " for " + q.forName : "")
             });
         });
         entries.forEach(function (e) {
@@ -15233,11 +15308,13 @@
        lines only (facilitator, whole-room, typed group),
        no host+facilitator comments, no Steward-alone;
        Carryback also unattributed, matching its surface. */
-    function transcriptFeedHtml(s, scope) {
+    function transcriptFeedHtml(s, scope, thread) {
         var entries = transcriptFeedEntries(s).filter(
             function (e) {
+                if (thread) return e.thread === thread;
                 if (!scope || scope === "message") return true;
-                if (e.source === "Steward alone (only you)")
+                if (e.source === "Steward alone (only you)" ||
+                        e.source === "private word")
                     return false;
                 if (scope === "moment" ||
                         scope === "commitment") return true;

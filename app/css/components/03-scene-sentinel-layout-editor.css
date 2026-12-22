@@ -541,6 +541,9 @@ body.sx-room-guest-focus #sxSentinelRoom{grid-column:1/-1}
    stays reachable; Transcript tab remains the full view. */
 .sx-respond-transcript{max-height:38vh;overflow-y:auto;overscroll-behavior:contain;border:1px solid var(--line);border-radius:8px;padding:6px 8px}
 @media (max-width:760px){.sx-respond-transcript{max-height:32vh}}
+.sx-respond-transcript.is-expanded{max-height:72vh}
+@media (max-width:760px){.sx-respond-transcript.is-expanded{max-height:60vh}}
+.sx-transcript-expand{float:right;position:sticky;top:0;font:inherit;font-size:.85em;padding:2px 8px;border:1px solid var(--line);border-radius:6px;background:var(--paper-2,rgba(255,255,255,.08));color:inherit;cursor:pointer}
 /* One horizontal tab row switches the five Respond text
    fields (Jason, 2026-12-22); transcript stays above. */
 .sx-respond-tabs{display:flex;flex-wrap:nowrap;gap:2px;overflow-x:auto;scrollbar-width:none}

@@ -228,10 +228,13 @@ test("Respond: one horizontal tab row, five fields", () => {
     room.includes('breakoutDecisionHtml(s, "decision")'),
     "each tab renders only its own field surface");
   const respond = room.indexOf("function respondHtml");
-  const feed = room.indexOf("data-room-respond-transcript", respond);
-  const tabs = room.indexOf("data-room-respond-surface", respond);
-  assert.ok(feed > respond && tabs > feed,
-    "transcript above tabs, always visible");
+  const stack = room.indexOf("data-room-respond-forms", respond);
+  const tabs = room.indexOf("tabs +", stack);
+  const feed = room.indexOf("data-room-respond-transcript", stack);
+  const surface = room.indexOf("data-room-respond-surface", stack);
+  assert.ok(stack > respond && tabs > stack &&
+    feed > tabs && surface > feed,
+    "tabs at very top, scoped transcript below, field last");
   assert.ok(room.includes("transcriptHtml(s, tab)") &&
     room.includes('e.source === "Steward alone (only you)"'),
     "transcript scoped per tab, Steward-alone only on Message");
@@ -240,4 +243,28 @@ test("Respond: one horizontal tab row, five fields", () => {
     "utf8");
   assert.ok(css.includes(".sx-respond-tabs{display:flex"),
     "horizontal tab row");
+});
+
+test("Conversation threads scope transcript and send", () => {
+  assert.ok(room.includes("Conversation</span>") &&
+    room.includes('aria-label="Conversation thread"'),
+    "To renamed Conversation");
+  assert.ok(room.includes('thread: "__whole_room__"') &&
+    room.includes('thread: "__host_facilitator__"') &&
+    room.includes('thread: "__steward__"') &&
+    room.includes("thread: w.from") &&
+    room.includes('"__question_queue_private__"'),
+    "entries tagged per conversation thread");
+  assert.ok(room.includes("if (thread) return e.thread === thread;") &&
+    room.includes("data-room-thread="),
+    "Message transcript filtered to selected thread");
+});
+
+test("Transcript one expand control, bigger view", () => {
+  assert.equal((room.match(/data-room-transcript-expand/g) || []).length >= 2, true);
+  assert.ok(room.includes("ui._transcriptExpanded") &&
+    room.includes("Expand transcript"));
+  const css = fs.readFileSync(
+    "app/css/components/03-scene-sentinel-layout-editor.css", "utf8");
+  assert.ok(css.includes(".sx-respond-transcript.is-expanded{max-height:72vh}"));
 });
