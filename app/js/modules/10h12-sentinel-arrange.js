@@ -88,7 +88,7 @@
                 col: p.col === 1 || p.col === 2 ? p.col : 0
             });
         });
-        return panels.length ? { version: 1, panels: panels } : null;
+        return (panels.length || raw.nested) ? { version: 1, panels: panels, nested: raw.nested || null } : null;
     }
 
     /* Pure merge: saved order/columns first, panels the layout
@@ -208,10 +208,87 @@
         } else {
             live.classList.remove("sx-arranged");
         }
+        applyNested();
         if (arranging) decorate(live);
+    }
+    /* Nested arrange (Jason, 2026-12-21): outer panels were
+       wrong granularity — items INSIDE panels/drawers drag too,
+       reordering within their own container. Saved per
+       container in the same layout JSON (nested map). */
+    function nestedContainers() {
+        var out = [];
+        document.querySelectorAll(
+            "#sxSentinelRoom [data-room-live] details, " +
+            "#sxSentinelRoom [data-room-live] section, " +
+            ".respond-drawer [data-room-respond-forms], " +
+            "#gwGuideDrawerPanel, #gwDrawerPanel").forEach(function (c) {
+            if (c.children && c.children.length > 1) out.push(c);
+        });
+        return out;
+    }
+    function nestedItems(container) {
+        var seen = {}, out = [];
+        Array.prototype.forEach.call(container.children, function (el) {
+            if (el.hasAttribute("data-arrange-bar") ||
+                el.hasAttribute("data-arrange-handle") ||
+                el.tagName === "SUMMARY" || el.hidden) return;
+            var id = panelId(el, seen);
+            el.setAttribute("data-arrange-nested-id", id);
+            out.push(el);
+        });
+        return out;
+    }
+    function containerKey(c) {
+        return c.id || c.getAttribute("data-arrange-id") ||
+            panelId(c, null);
+    }
+    function applyNested() {
+        var layout = savedLayout();
+        if (!layout || !layout.nested) return;
+        nestedContainers().forEach(function (c) {
+            var order = layout.nested[containerKey(c)];
+            if (!order) return;
+            var items = nestedItems(c), byId = {};
+            items.forEach(function (el) {
+                byId[el.getAttribute("data-arrange-nested-id")] = el; });
+            order.forEach(function (id) {
+                if (byId[id]) c.appendChild(byId[id]); });
+            items.forEach(function (el) {
+                if (order.indexOf(el.getAttribute(
+                    "data-arrange-nested-id")) < 0) c.appendChild(el); });
+        });
+    }
+    function saveNested() {
+        var layout = savedLayout() || { version: 1, panels: [] };
+        layout.nested = layout.nested || {};
+        nestedContainers().forEach(function (c) {
+            layout.nested[containerKey(c)] = nestedItems(c).map(
+                function (el) {
+                    return el.getAttribute("data-arrange-nested-id"); });
+        });
+        try { store().set(STORAGE_KEY, JSON.stringify(layout)); }
+        catch (e) { /* private mode */ }
+    }
+    function decorateNested() {
+        nestedContainers().forEach(function (c) {
+            nestedItems(c).forEach(function (el) {
+                if (el.querySelector(
+                    ":scope > [data-arrange-nested-handle]")) return;
+                var h = document.createElement("button");
+                h.type = "button";
+                h.className = "sx-arrange-handle sx-arrange-nested-handle";
+                h.setAttribute("data-arrange-nested-handle", "");
+                h.setAttribute("data-ui-tooltip",
+                    "Drag to reorder inside this panel.");
+                h.textContent = "\u283f Drag: " + panelLabel(el,
+                    el.getAttribute("data-arrange-nested-id"));
+                el.insertBefore(h, el.firstChild);
+            });
+        });
     }
 
     function decorate(live) {
+        decorateNested();
         panels(live).forEach(function (el) {
             if (el.querySelector(":scope > [data-arrange-handle]")) return;
             var handle = document.createElement("button");
@@ -241,6 +318,7 @@
                 'aria-label="Exported room layout JSON"></textarea>' +
                 '<span data-arrange-note role="status"></span>';
             live.insertBefore(bar, live.firstChild);
+            decorateNested();
             bar.addEventListener("click", function (ev) {
                 if (ev.target.closest("[data-arrange-done]")) setArranging(false);
                 else if (ev.target.closest("[data-arrange-reset]")) reset(live);
@@ -250,7 +328,7 @@
     }
 
     function undecorate(live) {
-        live.querySelectorAll("[data-arrange-handle],[data-arrange-bar]")
+        document.querySelectorAll("[data-arrange-handle],[data-arrange-nested-handle],[data-arrange-bar]")
             .forEach(function (el) { el.remove(); });
     }
 
@@ -305,6 +383,19 @@
     var drag = null;
     document.addEventListener("pointerdown", function (ev) {
         if (!arranging) return;
+        var nhandle = ev.target.closest &&
+            ev.target.closest("[data-arrange-nested-handle]");
+        if (nhandle) {
+            ev.preventDefault();
+            drag = { el: nhandle.parentElement, nested: true,
+                live: liveEl() };
+            drag.el.classList.add("sx-arrange-dragging");
+            if (nhandle.setPointerCapture) {
+                try { nhandle.setPointerCapture(ev.pointerId); }
+                catch (e) { /* ignore */ }
+            }
+            return;
+        }
         var handle = ev.target.closest && ev.target.closest("[data-arrange-handle]");
         if (!handle) return;
         var live = liveEl();
@@ -318,6 +409,21 @@
     });
     document.addEventListener("pointermove", function (ev) {
         if (!drag) return;
+        if (drag.nested) {
+            var parent = drag.el.parentElement;
+            if (!parent) return;
+            var sibs = nestedItems(parent).filter(function (el) {
+                return el !== drag.el; });
+            var beforeN = null;
+            for (var j = 0; j < sibs.length; j++) {
+                var rr = sibs[j].getBoundingClientRect();
+                if (ev.clientY < rr.top + rr.height / 2) {
+                    beforeN = sibs[j]; break; }
+            }
+            if (beforeN) parent.insertBefore(drag.el, beforeN);
+            else parent.appendChild(drag.el);
+            return;
+        }
         var live = drag.live, rect = live.getBoundingClientRect();
         var ratio = rect.width ? (ev.clientX - rect.left) / rect.width : 0.5;
         drag.el.setAttribute("data-arrange-col",
@@ -334,7 +440,7 @@
     function endDrag() {
         if (!drag) return;
         drag.el.classList.remove("sx-arrange-dragging");
-        save(drag.live);
+        if (drag.nested) saveNested(); else save(drag.live);
         note(drag.live, "Saved on this device.");
         drag = null;
     }

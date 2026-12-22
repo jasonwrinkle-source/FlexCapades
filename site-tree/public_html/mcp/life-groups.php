@@ -119,6 +119,29 @@ function cap_lg_action(array $body): array {
         $memberKey = cap_lg_key($body['member_key'] ?? '');
         $gid = (string)($body['group_id'] ?? '');
 
+        if ($action === 'lg_agent_ready' || $action === 'lg_agent_shortlist') {
+            // Session-room agent participant (Jason, 2026-12-21):
+            // agent signals readiness itself via MCP; participant
+            // only, not facilitator/co-host. Shortlist = ready seats.
+            $rc = cap_lg_str($body['room_code'] ?? '', 16);
+            if ($rc === '') return cap_lg_err('room_code required');
+            if (!isset($s['agent_ready']) || !is_array($s['agent_ready']))
+                $s['agent_ready'] = [];
+            if ($action === 'lg_agent_ready') {
+                $seat = cap_lg_key($body['seat_id'] ?? '');
+                if ($seat === '') return cap_lg_err('seat_id required');
+                $s['agent_ready'][$rc][$seat] = [
+                    'seat_id' => $seat,
+                    'name' => cap_lg_str($body['name'] ?? 'participant', 80),
+                    'role' => 'participant', 'ready_at' => time()];
+                return ['agent_ready' => true, 'room_code' => $rc,
+                    'role' => 'participant',
+                    'note' => 'disclosed participant agent; not facilitator or co-host'];
+            }
+            return ['room_code' => $rc, 'cohost_shortlist' =>
+                array_values($s['agent_ready'][$rc] ?? []),
+                'note' => 'only seats whose agent signalled ready'];
+        }
         if ($action === 'lg_congregation_create') {
             $label = cap_lg_str($body['label'] ?? '', 80);
             if ($label === '') return cap_lg_err('label required');
@@ -735,8 +758,8 @@ function cap_life_group_tool_defs(): array {
                 'congregation_create', 'group_create', 'roster',
                 'surface', 'optin', 'leave', 'guest_admit', 'get',
                 'update', 'vote', 'culminate', 'park', 'parked', 'spots_set', 'spot_assign', 'full_roster', 'flags', 'resort', 'subgroup_roster', 'flag_misfit',
-                'agent_invite', 'agent_redeem', 'agent_phase', 'agent_join', 'cohost_picker', 'agent_copy_prompt']],
-            'congregation_id' => $str, 'group_id' => $str,
+                'agent_invite', 'agent_redeem', 'agent_phase', 'agent_join', 'cohost_picker', 'agent_copy_prompt', 'agent_ready', 'agent_shortlist']],
+            'congregation_id' => $str, 'group_id' => $str, 'room_code' => $str, 'seat_id' => $str, 'name' => $str,
             'label' => $str, 'host_key' => $str,
             'cohost_key' => $str, 'join_token' => $str,
             'member_key' => $str, 'invited_by' => $str,

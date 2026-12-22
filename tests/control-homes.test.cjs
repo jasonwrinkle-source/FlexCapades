@@ -90,7 +90,7 @@ console.log("control-homes: ok");
   assert.ok(!room.includes("data-room-conversation-drawer"),
     "no Conversation disclosure in main column");
   assert.ok(room.includes("function respondHtml(s)") &&
-    room.includes("messageHtml(s) + ixHtml(s)") &&
+    room.includes("messageHtml(s) + flowLedgerHtml(s)") && room.includes("breakoutDecisionHtml(s) + ixHtml(s)") && !room.includes("followupHtml(s) + '</div>'") &&
     room.includes('getElementById("gwRespondSlot")'),
     "response forms render into Respond side drawer slot");
   assert.ok(room.includes("pulseHtml(s) +\n            privateAskHtml(s)"),

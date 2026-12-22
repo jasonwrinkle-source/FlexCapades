@@ -6704,6 +6704,23 @@
                     status("Voice to host + facilitator is the room voice channel.", true);
                 else startPairVoice(vto === "__private_reply__" ? null : vto, false);
             }
+            else if (t.matches("[data-room-bring-agent-copy]")) {
+                var bs = ui.session;
+                var prompt = "Join FlexCapades room " + (bs ? bs.code : "") +
+                    " as my agent PARTICIPANT (not facilitator, not co-host), " +
+                    "beside my seat " + (bs ? bs.me : "") + ". Connect the " +
+                    "Capades MCP connector and call life_group with " +
+                    "action=agent_ready, room_code=" + (bs ? bs.code : "") +
+                    ", seat_id=" + (bs ? bs.me : "") + ", name=" +
+                    (bs ? (bs.name || "participant") : "") +
+                    " to signal readiness. Stay silent unless addressed; " +
+                    "never relay Veiled or private content.";
+                if (navigator.clipboard && navigator.clipboard.writeText)
+                    navigator.clipboard.writeText(prompt).then(function () {
+                        status("Agent prompt copied — paste it to your agent.");
+                    });
+                else status(prompt);
+            }
             else if (t.matches("[data-room-send-message],[data-room-send-message-question]")) {
                 var mta = card.querySelector("[data-room-whisper-text]");
                 var msel = card.querySelector("[data-room-message-target]");
@@ -6714,6 +6731,8 @@
                     sendWholeRoomMessage(mta.value); mta.value = "";
                 } else if (mto === "__host_facilitator__") {
                     sendRoomComment(mta.value, { source: "typed" }); mta.value = "";
+                } else if (mto === "__question_queue__") {
+                    queueFlowQuestion(mta.value, "group"); mta.value = "";
                 } else if (mto === "__steward__") {
                     sendPrivateAsk(mta.value); mta.value = "";
                 } else {
@@ -6904,10 +6923,10 @@
             if (!ui.session || !t || !t.matches) return;
             if (t.matches("[data-room-message-target]")) {
                 var vbtn = card.querySelector("[data-room-send-message-voice]");
-                if (vbtn) vbtn.hidden = t.value === "__host_facilitator__" || t.value === "__whole_room__";
+                if (vbtn) vbtn.hidden = t.value === "__host_facilitator__" || t.value === "__whole_room__" || t.value === "__question_queue__";
                 var qbtn = card.querySelector("[data-room-send-message-question]");
                 if (qbtn) qbtn.hidden = !(t.value !== "__host_facilitator__" &&
-                    t.value !== "__steward__" && t.value !== "__whole_room__" && t.value !== "__private_reply__");
+                    t.value !== "__steward__" && t.value !== "__whole_room__" && t.value !== "__question_queue__" && t.value !== "__private_reply__");
                 var pline = card.querySelector("[data-room-message-privacy]");
                 if (pline) pline.textContent =
                     t.value === "__steward__"
@@ -9660,7 +9679,7 @@
             '<button type="button" class="action-btn" data-room-im-lost data-ui-tooltip="Sends no text and names nobody: the facilitator is cued to recap only if enough people signal within a few minutes.">I\u2019m lost</button>' +
             '<button type="button" class="action-btn" data-conv-misheard>You didn\u2019t get me</button>' +
             '<button type="button" class="action-btn" data-conv-private-channel>Side conversation</button></div></details>' +
-            flowLedgerHtml(s) + breakoutDecisionHtml(s) +
+
             (typeof window !== "undefined" && window.SX &&
              window.SX.sxConvergence
                 ? window.SX.sxConvergence.panelHtml(s,
@@ -9709,11 +9728,32 @@
        follow-up panel. Help is NOT here; it stays in main. */
     function respondHtml(s) {
         if (s.role !== "host" && !s.admitted) return "";
+        /* Carryback theme + decision (breakoutDecisionHtml),
+           question queue/moment/commitments (flowLedgerHtml)
+           live here (Jason, 2026-12-21). Separate follow-up
+           form removed: private word to a person covers it. */
         return '<div class="sx-respond-stack" data-room-respond-forms>' +
-            messageHtml(s) + ixHtml(s) +
-            followupHtml(s) + '</div>';
+            messageHtml(s) + flowLedgerHtml(s) +
+            breakoutDecisionHtml(s) + ixHtml(s) + '</div>';
     }
 
+    /* Bring my agent (Jason, 2026-12-21): audience seat brings
+       their own agent as a PARTICIPANT — not facilitator, not
+       co-host. Readiness is signalled by the agent itself via
+       MCP (life_group agent_ready); host co-host shortlist is
+       only seats whose agent signalled ready. */
+    function bringAgentHtml(s) {
+        if (s.role !== "host" && !s.admitted) return "";
+        var ready = (s.agentReady || []).map(function (a) {
+            return "<li>" + esc(a.name || "a participant") +
+                " — agent ready</li>"; }).join("");
+        return '<div data-room-bring-agent>' +
+            '<p class="safety-hint"><strong data-ui-tooltip="Your agent joins as a participant beside your seat — not facilitator, not co-host. It signals readiness itself via MCP; only agent-ready seats reach the host co-host shortlist.">Bring my agent</strong></p>' +
+            '<div class="safety-row"><button type="button" class="action-btn" data-room-bring-agent-copy data-ui-tooltip="Copy a prompt for your agent: join this room as a participant and signal agent-ready via MCP.">Copy agent prompt</button></div>' +
+            (s.role === "host" && ready
+                ? '<p class="safety-hint"><strong>Co-host shortlist (agent-ready)</strong></p><ul class="gw-link-log">' + ready + "</ul>"
+                : "") + "</div>";
+    }
     function sendWholeRoomMessage(text) {
         var s = ui.session;
         text = String(text || "").trim().slice(0, 1000);
@@ -9745,6 +9785,7 @@
         var options = '<option value="__whole_room__">Whole room</option>' +
             '<option value="__host_facilitator__">Host + facilitator AI</option>' +
             '<option value="__steward__">Steward AI</option>' +
+            '<option value="__question_queue__">Question queue (for the group)</option>' +
             (targets.length ? targets.map(function (id) {
                 var m = s.members[id];
                 return '<option value="' + esc(id) + '">Private word: ' +
@@ -15340,7 +15381,7 @@
                 (audienceWasOpen ? " open" : "") + '>' +
                 '<summary data-room-controls-summary data-ui-tooltip="Your own seat controls: roster, sharing, receipt, join voice, leave.">Audience room controls</summary>' +
                 rosterHtml + identityDetailsHtml(identity) +
-                sharingScopeHtml(s) + receiptHtml +
+                sharingScopeHtml(s) + bringAgentHtml(s) + receiptHtml +
                 '<div class="safety-row">' + voiceHtml(s, "main") + "</div>" +
                 leaveHtml + "</details>";
             var agendaPreview = agendaPreviewHtml(s.agenda, {
