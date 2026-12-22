@@ -23,10 +23,10 @@ test("never forwarded to MCP room record", () => {
   assert.ok(!seg.includes("mcpPost") && !seg.includes("host_comment"));
 });
 test("UI panel both host and guest", () => {
-  assert.ok(ROOM.includes("messageHtml(s) +") &&
-    ROOM.includes("breakoutDecisionHtml(s) + ixHtml(s)"),
+  assert.ok(ROOM.includes("messageHtml(s, true)") &&
+    ROOM.includes('breakoutDecisionHtml(s, "decision")'),
     "one merged Respond form in Respond drawer");
-  assert.ok(ROOM.includes("flowLedgerHtml(s) + wrapUpHtml(s)"),
+  assert.ok(ROOM.includes('flowLedgerHtml(s, "queue") + wrapUpHtml(s)'),
     "queue + wrap-up inside the one Respond form");
   assert.ok(ROOM.includes('value="__steward__"'), "Steward AI-alone recipient option");
   assert.ok(ROOM.includes('value="__host_facilitator__"'), "Host + facilitator recipient option");

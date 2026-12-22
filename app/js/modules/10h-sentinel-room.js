@@ -6642,6 +6642,12 @@
                 openMessageTo(ui.session, "__steward__");
                 return;
             }
+            if (t.matches("[data-room-respond-tab]")) {
+                ui._respondTab =
+                    t.getAttribute("data-room-respond-tab");
+                renderLive(true);
+                return;
+            }
             if (t.matches("[data-room-sources-toggle]")) {
                 ev.preventDefault(); ev.stopPropagation();
                 var panel = ui.root && ui.root.querySelector("[data-room-sources-panel]");
@@ -10353,7 +10359,7 @@
         }
         return Promise.resolve({ ok: true });
     }
-    function flowLedgerHtml(s) {
+    function flowLedgerHtml(s, part) {
         var mine = (s.myFlowQuestions || [])
             .filter(function (q) { return q.status !== "answered"; });
         var group = (s.role === "host" ||
@@ -10425,7 +10431,7 @@
            pulldown composer above; this section only shows
            the accumulating queue, moment markers, and
            commitments inside that same Respond surface. */
-        return '<section data-room-flow-ledger ' +
+        var queueHtml = '<section data-room-flow-ledger ' +
             'aria-label="Question queue, moment, commitments">' +
             '<p class="safety-hint"><strong ' +
             'data-ui-tooltip="Queue a question for the group ' +
@@ -10446,6 +10452,10 @@
             (mineList
                 ? '<ul class="gw-link-log" data-flow-my-queue>' +
                   mineList + "</ul>" : "") +
+            "</section>";
+        if (part === "queue") return queueHtml;
+        var momentHtml = '<section data-room-flow-ledger ' +
+            'aria-label="How this moment landed">' +
             /* One moment-button family, listed together, buttons
                separate (Jason, 2026-12-21): That landed / Tension
                here (one tap, anonymous aggregate) beside I moved /
@@ -10467,6 +10477,9 @@
             '<button type="button" class="action-btn" data-conv-changed="moved">I moved</button>' +
             '<button type="button" class="action-btn" data-conv-changed="learned">I learned</button>' +
             '<button type="button" class="action-btn" data-conv-changed="unconvinced">I am unconvinced</button></div>' +
+            '</section>';
+        var commitmentHtml = '<section data-room-flow-ledger ' +
+            'aria-label="Commitments">' +
             '<p class="safety-hint"><strong data-ui-tooltip="Promises people made in this session, and any carried over from before — who promised what. Recorded only by the person who made it; nobody is volunteered.">Commitments made in this session</strong></p>' +
             (proposals
                 ? '<ul class="gw-link-log">' + proposals +
@@ -10487,6 +10500,9 @@
             'data-ui-tooltip="Records this as your commitment, under your name, for follow-through. One click is the confirmation." ' +
             'data-flow-record-commitment>' +
             'Record commitment</button></div></section>';
+        if (part === "moment") return momentHtml;
+        if (part === "commitment") return commitmentHtml;
+        return queueHtml + momentHtml + commitmentHtml;
     }
     /* Wrap-up list (Jason, 2026-12-21): at wrap-up people
        have private words to address and parked questions
@@ -10664,21 +10680,75 @@
        ONE interspersed timed feed above the composer — you
        need to see the conversation when you send the next
        response. One source (transcriptFeedHtml), two views. */
-    function transcriptHtml(s) {
+    function transcriptHtml(s, scope) {
         if (s.role !== "host" && !s.admitted) return "";
         return '<div data-room-unified-feed>' +
-            transcriptFeedHtml(s) + "</div>";
+            transcriptFeedHtml(s, scope) + "</div>";
+    }
+    /* One horizontal tab row switches the Respond surface
+       between the five text fields (Jason, 2026-12-22):
+       Message / Moment / Commitment / Carryback / Decision.
+       Transcript stays above the tabs, always visible, so
+       the conversation is in view whichever field is open. */
+    var RESPOND_TABS = [
+        ["message", "Message",
+            "One compose field; the recipient pulldown routes " +
+            "it: whole room, host + facilitator, Steward " +
+            "alone, question queue, park, or a private word."],
+        ["moment", "Moment",
+            "How this moment landed: That landed / Tension, " +
+            "or I moved / I learned / I am unconvinced with " +
+            "your because."],
+        ["commitment", "Commitment",
+            "Promises made in this session, recorded only " +
+            "by the person who made them."],
+        ["carryback", "Carryback",
+            "A theme from your breakout to carry back to " +
+            "the whole room, unattributed, only with your " +
+            "consent tick."],
+        ["decision", "Decision",
+            "Proposal, clarifying questions, reactions, " +
+            "objections, amendments, dissent stays attached."]];
+    function respondTab(s) {
+        var tab = ui._respondTab || "message";
+        return RESPOND_TABS.some(function (t) {
+            return t[0] === tab; }) ? tab : "message";
     }
     function respondHtml(s) {
         if (s.role !== "host" && !s.admitted) return "";
+        var tab = respondTab(s);
+        var tabs = '<div class="sx-respond-tabs" role="tablist" ' +
+            'aria-label="Respond surface">' +
+            RESPOND_TABS.map(function (t) {
+                return '<button type="button" role="tab" ' +
+                    'class="sx-respond-tab' +
+                    (t[0] === tab ? " is-active" : "") +
+                    '" aria-selected="' +
+                    (t[0] === tab ? "true" : "false") +
+                    '" data-room-respond-tab="' + t[0] +
+                    '" data-ui-tooltip="' + esc(t[2]) + '">' +
+                    t[1] + "</button>";
+            }).join("") + "</div>";
+        var surface = tab === "moment"
+            ? flowLedgerHtml(s, "moment")
+            : tab === "commitment"
+            ? flowLedgerHtml(s, "commitment")
+            : tab === "carryback"
+            ? breakoutDecisionHtml(s, "carryback")
+            : tab === "decision"
+            ? breakoutDecisionHtml(s, "decision")
+            : messageHtml(s, true) +
+              flowLedgerHtml(s, "queue") + wrapUpHtml(s) +
+              ixHtml(s);
         return '<div class="sx-respond-stack" ' +
             'data-room-respond-forms>' +
             '<section class="sx-respond-transcript" ' +
             'data-room-respond-transcript ' +
             'aria-label="Conversation transcript">' +
-            transcriptHtml(s) + '</section>' +
-            messageHtml(s) +
-            breakoutDecisionHtml(s) + ixHtml(s) + '</div>';
+            transcriptHtml(s, tab) + '</section>' +
+            tabs +
+            '<div data-room-respond-surface="' + tab + '">' +
+            surface + "</div></div>";
     }
 
     /* Bring my agent (Jason, 2026-12-21): audience seat brings
@@ -10760,7 +10830,7 @@
             "Park, and mailbox (when available) act on " +
             "this same person.";
     }
-    function messageHtml(s) {
+    function messageHtml(s, bare) {
         if (s.role !== "host" && !s.admitted) return "";
         var targets = whisperTargets(s);
         var fixed = ["__whole_room__", "__host_facilitator__",
@@ -10874,7 +10944,7 @@
             "data-room-facilitator-privacy " +
             "data-room-message-privacy>" +
             esc(respondPrivacyText(selected, s)) + "</p>" +
-            flowLedgerHtml(s) + wrapUpHtml(s) +
+            (bare ? "" : flowLedgerHtml(s) + wrapUpHtml(s)) +
             "</section>";
     }
 
@@ -15155,8 +15225,32 @@
             return x.atMs - y.atMs;
         }).slice(-30);
     }
-    function transcriptFeedHtml(s) {
-        var entries = transcriptFeedEntries(s);
+    /* Transcript scope follows the Respond tab (Jason,
+       2026-12-22), privacy scoped per surface: Message =
+       this device's full view incl. own Steward-alone;
+       Moment/Commitment = conversation without Steward-
+       alone words; Carryback/Decision = group-visible
+       lines only (facilitator, whole-room, typed group),
+       no host+facilitator comments, no Steward-alone;
+       Carryback also unattributed, matching its surface. */
+    function transcriptFeedHtml(s, scope) {
+        var entries = transcriptFeedEntries(s).filter(
+            function (e) {
+                if (!scope || scope === "message") return true;
+                if (e.source === "Steward alone (only you)")
+                    return false;
+                if (scope === "moment" ||
+                        scope === "commitment") return true;
+                return e.source === "facilitator" ||
+                    e.source === "worker facilitator" ||
+                    e.source === "typed group answer" ||
+                    e.source === "room chat";
+            }).map(function (e) {
+                if (scope !== "carryback" ||
+                        e.who === "Facilitator") return e;
+                return Object.assign({}, e,
+                    { who: "a participant" });
+            });
         var gap = '<p class="safety-hint" ' +
             'data-room-transcript-gap>Worker STT ' +
             'frames/peak/chunk verdicts do not reach this ' +

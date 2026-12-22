@@ -475,7 +475,7 @@
             return Promise.resolve({ ok: false,
                 error: "decision-action" });
         }
-        function breakoutDecisionHtml(s) {
+        function breakoutDecisionHtml(s, part) {
             if (s.role !== "host" && !s.admitted) return "";
             var themes = s.carrybackThemes || [];
             var heads = { convergence: "Convergence",
@@ -571,7 +571,9 @@
                     ? ' style="color:#fca5a5"' : "") + ">" +
                 esc(s._carrybackFeedback
                     ? s._carrybackFeedback.msg : "") + "</p></div>";
+            if (part === "carryback") return html;
             var d = s.decisionState;
+            html = part === "decision" ? "" : html;
             html += "<p class=\"safety-hint\">" +
                 '<strong tabindex="0" data-ui-tooltip="' +
                 "Proposal, clarifying questions, reactions, " +

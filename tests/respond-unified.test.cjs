@@ -204,12 +204,40 @@ test("Respond shows timed transcript above composer", () => {
     "utf8");
   const respond = room.indexOf("function respondHtml");
   const feed = room.indexOf("data-room-respond-transcript", respond);
-  const compose = room.indexOf("messageHtml(s)", feed);
+  const compose = room.indexOf("data-room-respond-surface", feed);
   assert.ok(respond >= 0 && feed > respond && compose > feed,
     "transcript section precedes composer in Respond");
-  assert.ok(room.includes("transcriptHtml(s) + '</section>'"),
+  assert.ok(room.includes("transcriptHtml(s, tab) + '</section>'"),
     "Respond reuses the one transcript source");
   assert.ok(css.includes(".sx-respond-transcript{max-height:38vh") &&
     css.includes("@media (max-width:760px){.sx-respond-transcript{max-height:32vh}}"),
     "bounded transcript keeps Send reachable, mobile included");
+});
+
+test("Respond: one horizontal tab row, five fields", () => {
+  for (const tab of ["message", "moment", "commitment",
+      "carryback", "decision"])
+    assert.ok(room.includes('["' + tab + '",'),
+      tab + " tab present");
+  assert.ok(room.includes('data-room-respond-tab="') &&
+    room.includes("ui._respondTab ="),
+    "tab click switches surface");
+  assert.ok(room.includes('flowLedgerHtml(s, "moment")') &&
+    room.includes('flowLedgerHtml(s, "commitment")') &&
+    room.includes('breakoutDecisionHtml(s, "carryback")') &&
+    room.includes('breakoutDecisionHtml(s, "decision")'),
+    "each tab renders only its own field surface");
+  const respond = room.indexOf("function respondHtml");
+  const feed = room.indexOf("data-room-respond-transcript", respond);
+  const tabs = room.indexOf("data-room-respond-surface", respond);
+  assert.ok(feed > respond && tabs > feed,
+    "transcript above tabs, always visible");
+  assert.ok(room.includes("transcriptHtml(s, tab)") &&
+    room.includes('e.source === "Steward alone (only you)"'),
+    "transcript scoped per tab, Steward-alone only on Message");
+  const css = fs.readFileSync(
+    "app/css/components/03-scene-sentinel-layout-editor.css",
+    "utf8");
+  assert.ok(css.includes(".sx-respond-tabs{display:flex"),
+    "horizontal tab row");
 });

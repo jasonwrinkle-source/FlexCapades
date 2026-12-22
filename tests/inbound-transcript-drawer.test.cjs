@@ -30,13 +30,13 @@ test("transcript own drawer and above Respond composer", () => {
   assert.match(views, /id="gwTranscriptDrawerHandle"/);
   assert.match(views, /id="gwTranscriptSlot"/);
   assert.match(wire, /gwTranscriptDrawerHandle/);
-  assert.match(room, /function transcriptHtml\(s\)/);
+  assert.match(room, /function transcriptHtml\(s, scope\)/);
   assert.match(room, /getElementById\("gwTranscriptSlot"\)/);
   const respond = room.slice(room.indexOf("function respondHtml"),
     room.indexOf("function bringAgentHtml"));
   assert.match(respond, /data-room-respond-transcript/);
-  assert.ok(respond.indexOf("transcriptHtml(s)") <
-    respond.indexOf("messageHtml(s)"),
+  assert.ok(respond.indexOf("transcriptHtml(s, tab)") <
+    respond.indexOf("data-room-respond-surface"),
     "conversation visible above composer when sending");
 });
 

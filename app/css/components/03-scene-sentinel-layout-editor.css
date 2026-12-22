@@ -541,6 +541,12 @@ body.sx-room-guest-focus #sxSentinelRoom{grid-column:1/-1}
    stays reachable; Transcript tab remains the full view. */
 .sx-respond-transcript{max-height:38vh;overflow-y:auto;overscroll-behavior:contain;border:1px solid var(--line);border-radius:8px;padding:6px 8px}
 @media (max-width:760px){.sx-respond-transcript{max-height:32vh}}
+/* One horizontal tab row switches the five Respond text
+   fields (Jason, 2026-12-22); transcript stays above. */
+.sx-respond-tabs{display:flex;flex-wrap:nowrap;gap:2px;overflow-x:auto;scrollbar-width:none}
+.sx-respond-tabs::-webkit-scrollbar{display:none}
+.sx-respond-tab{flex:1 1 auto;white-space:nowrap;padding:6px 8px;border:1px solid var(--line);border-bottom:none;border-radius:8px 8px 0 0;background:transparent;color:inherit;opacity:.65;cursor:pointer;font:inherit}
+.sx-respond-tab.is-active{opacity:1;background:var(--paper-2,rgba(255,255,255,.08));font-weight:600}
 /* Respond drawer is ONE column, flush left (Jason, 2026-12-21
    screenshot): the generic two-column facilitator-contact grid
    put To beside the transcript and How this moment landed /
