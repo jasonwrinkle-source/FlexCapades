@@ -1214,11 +1214,16 @@
             (idx <= 0 ? " disabled" : "") + ' aria-label="Previous placard (local review)">‹ Previous</button>' +
             '<button type="button" class="action-btn" data-room-review-next' +
             (idx >= deck.length - 1 ? " disabled" : "") + ' aria-label="Next placard (local review)">Next ›</button>' +
+            /* Morphs to the Live state when live (Jason,
+               2026-12-21): same slot, label says where you
+               are; reviewing turns it into the way back. */
             '<button type="button" class="action-btn' +
             (reviewing ? " primary" : "") +
-            '" data-room-review-live' +
-            (reviewing ? "" : " disabled") +
-            '>Return to Live</button>' +
+            '" data-room-review-live data-room-review-state-btn="' +
+            (reviewing ? "return" : "live") + '"' +
+            (reviewing ? "" : " disabled aria-current=\"true\"") +
+            '>' + (reviewing ? "Return to Live" : "\u25cf Live") +
+            '</button>' +
             '<span class="safety-hint" data-room-review-state>' +
             (reviewing ? "Reviewing locally · " : "") +
             "(" + (idx + 1) + " of " + deck.length + ")</span></div>";
