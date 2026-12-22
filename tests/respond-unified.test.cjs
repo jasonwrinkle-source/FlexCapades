@@ -224,6 +224,9 @@ test("Respond: one horizontal tab row, five fields", () => {
   assert.ok(room.includes('data-room-respond-tab="') &&
     room.includes("ui._respondTab ="),
     "tab click switches surface");
+  assert.ok(room.includes('tabsRow("top")') &&
+    room.includes('tabsRow("bottom")'),
+    "tabs at top and bottom of entry box");
   assert.ok(room.includes('flowLedgerHtml(s, "moment")') &&
     room.includes('flowLedgerHtml(s, "commitment")') &&
     room.includes('breakoutDecisionHtml(s, "carryback")') &&

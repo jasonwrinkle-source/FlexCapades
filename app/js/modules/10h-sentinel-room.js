@@ -10743,18 +10743,25 @@
     function respondHtml(s) {
         if (s.role !== "host" && !s.admitted) return "";
         var tab = respondTab(s);
-        var tabs = '<div class="sx-respond-tabs" role="tablist" ' +
-            'aria-label="Respond surface">' +
-            RESPOND_TABS.map(function (t) {
-                return '<button type="button" role="tab" ' +
-                    'class="sx-respond-tab' +
-                    (t[0] === tab ? " is-active" : "") +
-                    '" aria-selected="' +
-                    (t[0] === tab ? "true" : "false") +
-                    '" data-room-respond-tab="' + t[0] +
-                    '" data-ui-tooltip="' + esc(t[2]) + '">' +
-                    t[1] + "</button>";
-            }).join("") + "</div>";
+        /* Same tab row at the very top AND at the bottom
+           of the entry box (Jason, 2026-12-22) — switch
+           surface from either end; one delegated handler. */
+        var tabsRow = function (where) {
+            return '<div class="sx-respond-tabs" ' +
+                'role="tablist" aria-label="Respond surface (' +
+                where + ')">' +
+                RESPOND_TABS.map(function (t) {
+                    return '<button type="button" role="tab" ' +
+                        'class="sx-respond-tab' +
+                        (t[0] === tab ? " is-active" : "") +
+                        '" aria-selected="' +
+                        (t[0] === tab ? "true" : "false") +
+                        '" data-room-respond-tab="' + t[0] +
+                        '" data-ui-tooltip="' + esc(t[2]) + '">' +
+                        t[1] + "</button>";
+                }).join("") + "</div>";
+        };
+        var tabs = tabsRow("top");
         var surface = tab === "moment"
             ? flowLedgerHtml(s, "moment")
             : tab === "commitment"
@@ -10792,7 +10799,8 @@
             "</button>" +
             transcriptHtml(s, tab) + "</section>" +
             '<div data-room-respond-surface="' + tab + '">' +
-            surface + "</div></div>";
+            surface + "</div>" +
+            tabsRow("bottom") + "</div>";
     }
 
     /* Bring my agent (Jason, 2026-12-21): audience seat brings
