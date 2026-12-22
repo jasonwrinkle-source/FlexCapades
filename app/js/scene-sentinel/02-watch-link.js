@@ -156,9 +156,6 @@
   sxWireLeftDrawer("gwRespondDrawerHandle", "gwRespondDrawerPanel",
     "gwRespondDrawerBackdrop", "gwRespondDrawerClose",
     "respond — conversation response forms");
-  sxWireLeftDrawer("gwTranscriptDrawerHandle", "gwTranscriptDrawerPanel",
-    "gwTranscriptDrawerBackdrop", "gwTranscriptDrawerClose",
-    "transcript — timed interspersed conversation");
   sxWireLeftDrawer("safetyCheckinDrawerHandle", "safetyCheckinDrawerPanel",
     "safetyCheckinDrawerBackdrop", "safetyCheckinDrawerClose",
     "check-in — before, during, and after");

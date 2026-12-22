@@ -520,9 +520,7 @@ body.sx-room-guest-focus #sxSentinelRoom{grid-column:1/-1}
    data-sx-sex-only and vanish on vanilla skins. A due or missed
    check-in lights the handle so the alert cannot hide in a closed
    drawer. */
-.transcript-drawer-handle{top:58vh}
-#safetyDialog .transcript-drawer{width:min(520px,94vw);display:grid;gap:8px;align-content:start}
-.checkin-drawer-handle{top:74vh}
+.checkin-drawer-handle{top:58vh}
 .checkin-drawer-handle[hidden],#safetyDialog .checkin-drawer[hidden],#safetyCheckinDrawerBackdrop[hidden]{display:none}
 .checkin-drawer-handle.is-attention{color:var(--ink);border-color:var(--focus);background:color-mix(in srgb,var(--focus) 28%,var(--panel));animation:checkinDrawerPulse 1.2s ease-in-out infinite}
 @keyframes checkinDrawerPulse{50%{background:color-mix(in srgb,var(--focus) 48%,var(--panel))}}
@@ -673,13 +671,11 @@ body.sx-room-guest-focus #sxSentinelRoom.sx-room-can-control .sx-room-head{displ
 #safetyDialog:has(.gw-drawer.is-open) .safety-sections{margin-left:min(400px,92vw)}
 #safetyDialog:has(.guide-drawer.is-open) .safety-sections,
 #safetyDialog:has(.respond-drawer.is-open) .safety-sections,
-#safetyDialog:has(.transcript-drawer.is-open) .safety-sections,
 #safetyDialog:has(.checkin-drawer.is-open) .safety-sections{margin-left:min(520px,94vw)}
 @media(max-width:620px){
 #safetyDialog:has(.gw-drawer.is-open) .safety-sections,
 #safetyDialog:has(.guide-drawer.is-open) .safety-sections,
 #safetyDialog:has(.respond-drawer.is-open) .safety-sections,
-#safetyDialog:has(.transcript-drawer.is-open) .safety-sections,
 #safetyDialog:has(.checkin-drawer.is-open) .safety-sections{margin-left:0}
 }
 @media (prefers-reduced-motion:reduce){#safetyDialog .safety-sections{transition:none}}
@@ -701,18 +697,17 @@ body.sx-room-guest-focus #sxSentinelRoom.sx-room-can-control .sx-room-head{displ
    no drawer slide from left. */
 .gw-drawer-handle{left:auto;right:0;top:auto;bottom:auto;
   transform:none;transition:none;writing-mode:vertical-rl;
-  width:34px;height:16.66dvh;min-height:0;padding:4px 1px;
+  width:34px;height:20dvh;min-height:0;padding:4px 1px;
   border:1px solid var(--line-strong);border-right:0;
   border-radius:9px 0 0 9px;z-index:990;display:block;
   visibility:visible;color:var(--ink);
   background:var(--panel);opacity:1;font-size:11px;
   letter-spacing:.04em;overflow:hidden;white-space:nowrap}
 .main-view-handle{display:block;top:0}
-#gwDrawerHandle{top:16.66dvh}
-.guide-drawer-handle{top:33.33dvh}
-.respond-drawer-handle{top:50dvh}
-.transcript-drawer-handle{top:66.66dvh}
-.checkin-drawer-handle{top:83.33dvh}
+#gwDrawerHandle{top:20dvh}
+.guide-drawer-handle{top:40dvh}
+.respond-drawer-handle{top:60dvh}
+.checkin-drawer-handle{top:80dvh}
 #safetyDialog .safety-sections{padding-right:38px;padding-bottom:0}
 #safetyDialog .gw-drawer{padding-right:38px;padding-bottom:0;
   transform:none;transition:none;width:100vw;inset:0}
@@ -720,7 +715,6 @@ body.sx-room-guest-focus #sxSentinelRoom.sx-room-can-control .sx-room-head{displ
 #safetyDialog:has(#gwDrawerPanel.is-open) #gwDrawerHandle,
 #safetyDialog:has(.guide-drawer.is-open) .guide-drawer-handle,
 #safetyDialog:has(.respond-drawer.is-open) .respond-drawer-handle,
-#safetyDialog:has(.transcript-drawer.is-open) .transcript-drawer-handle,
 #safetyDialog:has(.checkin-drawer.is-open) .checkin-drawer-handle,
 #safetyDialog:not(:has(.gw-drawer.is-open)) .main-view-handle{
   background:var(--focus);color:#fff}
@@ -844,7 +838,6 @@ html,body{overscroll-behavior-y:contain}
 #safetyDialog:has(.gw-drawer.is-open) .gw-drawer-handle{left:min(400px,92vw)}
 #safetyDialog:has(.guide-drawer.is-open) .gw-drawer-handle,
 #safetyDialog:has(.respond-drawer.is-open) .gw-drawer-handle,
-#safetyDialog:has(.transcript-drawer.is-open) .gw-drawer-handle,
 #safetyDialog:has(.checkin-drawer.is-open) .gw-drawer-handle{left:min(520px,94vw)}
 }
 @media (prefers-reduced-motion:reduce){.gw-drawer-handle{transition:none}}
@@ -864,7 +857,6 @@ html.sx-drawer-switching .gw-drawer-handle{transition:none!important}
 #safetyDialog:has(#gwDrawerPanel.is-open) #gwDrawerHandle,
 #safetyDialog:has(.guide-drawer.is-open) .guide-drawer-handle,
 #safetyDialog:has(.respond-drawer.is-open) .respond-drawer-handle,
-#safetyDialog:has(.transcript-drawer.is-open) .transcript-drawer-handle,
 #safetyDialog:has(.checkin-drawer.is-open) .checkin-drawer-handle{
   opacity:1;font-weight:900;color:var(--ink);
   /* Same shade as the drawer page (Jason, 2026-12-21) — the
@@ -883,7 +875,6 @@ html.sx-drawer-switching .gw-drawer-handle{transition:none!important}
 #safetyDialog:has(#gwDrawerPanel.is-open) #gwDrawerHandle,
 #safetyDialog:has(.guide-drawer.is-open) .guide-drawer-handle,
 #safetyDialog:has(.respond-drawer.is-open) .respond-drawer-handle,
-#safetyDialog:has(.transcript-drawer.is-open) .transcript-drawer-handle,
 #safetyDialog:has(.checkin-drawer.is-open) .checkin-drawer-handle,
 #safetyDialog:not(:has(.gw-drawer.is-open)) .main-view-handle{
   opacity:1;font-weight:900;color:var(--ink);
