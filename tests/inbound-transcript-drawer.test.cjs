@@ -26,28 +26,34 @@ test("hold: render deferred, pointer capture, dictation final waited", () => {
   assert.match(room, /var sendDictated = function/);
 });
 
-test("transcript own drawer, not inside Respond", () => {
+test("transcript own drawer and above Respond composer", () => {
   assert.match(views, /id="gwTranscriptDrawerHandle"/);
   assert.match(views, /id="gwTranscriptSlot"/);
   assert.match(wire, /gwTranscriptDrawerHandle/);
   assert.match(room, /function transcriptHtml\(s\)/);
   assert.match(room, /getElementById\("gwTranscriptSlot"\)/);
-  const msg = room.slice(room.indexOf("function messageHtml"),
-    room.indexOf("function sxHelpRequestToFacilitator"));
-  assert.doesNotMatch(msg, /transcriptFeedHtml/);
+  const respond = room.slice(room.indexOf("function respondHtml"),
+    room.indexOf("function bringAgentHtml"));
+  assert.match(respond, /data-room-respond-transcript/);
+  assert.ok(respond.indexOf("transcriptHtml(s)") <
+    respond.indexOf("messageHtml(s)"),
+    "conversation visible above composer when sending");
 });
 
-test("mobile rail: every tab pinned inside viewport", () => {
+test("mobile tabs: bottom bar, every tab visible", () => {
   const mobile = css.slice(css.indexOf(
-    "Mobile rail (Jason, 2026-12-21 23:29"));
-  for (const [sel, top] of [
-    [".main-view-handle", "8px"], [".guide-drawer-handle", "156px"],
-    [".respond-drawer-handle", "230px"],
-    [".transcript-drawer-handle", "304px"],
-    [".checkin-drawer-handle", "378px"]]) {
+    "Mobile is just tabs, not a drawer"));
+  for (const [sel, left] of [
+    [".main-view-handle", "left:0"],
+    ["#gwDrawerHandle", "left:16.66vw"],
+    [".guide-drawer-handle", "left:33.33vw"],
+    [".respond-drawer-handle", "left:50vw"],
+    [".transcript-drawer-handle", "left:66.66vw"],
+    [".checkin-drawer-handle", "left:83.33vw"]]) {
     assert.ok(mobile.includes(sel + "{") &&
-      mobile.includes("top:" + top), sel + " " + top);
+      mobile.includes(left), sel + " " + left);
   }
+  assert.match(mobile, /bottom:0/);
   assert.match(mobile, /opacity:1/);
   assert.match(mobile, /z-index:990/);
 });

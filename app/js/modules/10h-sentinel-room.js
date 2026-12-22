@@ -10636,9 +10636,11 @@
        No separate Write or follow-up disclosure. Session
        cards (ix) and breakout decision follow. Help is
        NOT here; it stays in main. */
-    /* Transcript own drawer (Jason, 2026-12-21 23:29): the
-       ONE interspersed timed feed lives in its own drawer
-       tab, not inside Respond. */
+    /* Transcript (Jason, 2026-12-21 23:49): its own drawer
+       tab is the full view, but Respond ALSO shows the same
+       ONE interspersed timed feed above the composer — you
+       need to see the conversation when you send the next
+       response. One source (transcriptFeedHtml), two views. */
     function transcriptHtml(s) {
         if (s.role !== "host" && !s.admitted) return "";
         return '<div data-room-unified-feed>' +
@@ -10648,6 +10650,10 @@
         if (s.role !== "host" && !s.admitted) return "";
         return '<div class="sx-respond-stack" ' +
             'data-room-respond-forms>' +
+            '<section class="sx-respond-transcript" ' +
+            'data-room-respond-transcript ' +
+            'aria-label="Conversation transcript">' +
+            transcriptHtml(s) + '</section>' +
             messageHtml(s) +
             breakoutDecisionHtml(s) + ixHtml(s) + '</div>';
     }
@@ -17604,9 +17610,23 @@
         var headEl = card.querySelector(".sx-room-head");
         if (qrDiscEl && headEl && qrDiscEl.parentElement !== headEl) headEl.appendChild(qrDiscEl);
         live.innerHTML = consentCharterPopupHtml(s) + html;
+        var prevRespondFeed = document.querySelector(
+            "[data-room-respond-transcript]");
+        var respondFeedState = prevRespondFeed ? {
+            top: prevRespondFeed.scrollTop,
+            nearBottom: prevRespondFeed.scrollHeight -
+                prevRespondFeed.scrollTop -
+                prevRespondFeed.clientHeight < 48
+        } : null;
         var respondSlotEl = document.getElementById("gwRespondSlot");
         if (respondSlotEl) respondSlotEl.innerHTML = respondHtml(s) ||
             '<p class="safety-hint">Join a room and the response forms appear here.</p>';
+        var nextRespondFeed = document.querySelector(
+            "[data-room-respond-transcript]");
+        if (nextRespondFeed) nextRespondFeed.scrollTop =
+            !respondFeedState || respondFeedState.nearBottom
+                ? nextRespondFeed.scrollHeight
+                : respondFeedState.top;
         var transcriptSlotEl =
             document.getElementById("gwTranscriptSlot");
         if (transcriptSlotEl) transcriptSlotEl.innerHTML =

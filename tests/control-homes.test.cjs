@@ -110,7 +110,7 @@ console.log("control-homes: ok");
   assert.ok(watch.includes('sxWireLeftDrawer("gwRespondDrawerHandle"'),
     "Respond drawer wired non-modal like Guide/GibberWear");
   const css2 = read("app/css/components/03-scene-sentinel-layout-editor.css");
-  assert.ok(css2.includes(".respond-drawer-handle{top:calc(46% + 264px)") &&
+  assert.ok(css2.includes(".respond-drawer-handle{top:42vh") &&
     css2.includes(".respond-drawer.is-open"),
     "Respond handle stacked below Guide, open shrinks main");
   assert.ok(!room.includes("tabletopHtml(s) + messageHtml(s)"),
@@ -171,7 +171,7 @@ console.log("control-homes room-options: ok");
   assert.ok(room.includes(">Facilitate room</button>") && room.includes(">Interview me</button>"),
     "Connect buttons carry only the difference");
   assert.ok(!room.includes("What this means"), "What-this-means disclosure removed");
-  assert.ok(!room.includes("Let AI hear me") && room.includes("Facilitator not hearing group voice yet") && room.includes("Facilitator hearing group voice"),
+  assert.ok(!room.includes("Let AI hear me") && room.includes("No Steward worker or facilitator bridge is hearing group voice yet") && room.includes("Facilitator hearing group voice"),
     "Let AI hear me removed; hearing copy reflects actual bridge state");
   assert.ok(room.includes("Connection expires:") && room.includes("mcpStatusTip"),
     "expires/last-event in tooltip");
@@ -249,10 +249,10 @@ console.log("control-homes lifegroup sharing: ok");
   const css = read("app/css/components/03-scene-sentinel-layout-editor.css");
   assert.ok(css.includes("#safetyDialog .gw-drawer{width:100vw;inset:0"),
     "mobile drawer full screen");
-  assert.ok(css.includes(".checkin-drawer-handle{top:calc(6vh + 368px)}") &&
-    css.includes("right:0;top:calc(6vh + 92px)") &&
-    css.includes(".main-view-handle{display:block;top:6vh}"),
-    "four view tabs on right panel rail, always visible mobile");
+  assert.ok(css.includes("Mobile is just tabs, not a drawer") &&
+    css.includes(".main-view-handle{display:block;left:0}") &&
+    css.includes(".transcript-drawer-handle{left:66.66vw}"),
+    "mobile bottom tab bar, every tab visible");
   assert.ok(!css.includes(".checkin-drawer-handle{top:auto;left:292px}"),
     "bottom tab row overflow gone");
 }

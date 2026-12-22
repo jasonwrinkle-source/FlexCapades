@@ -197,3 +197,19 @@ test("Respond drawer UI: no inner disclosure, To+Send row, clear", () => {
   assert.ok(room.includes('"typed_answers_ack"'),
     "typed answers acked after routing");
 });
+
+test("Respond shows timed transcript above composer", () => {
+  const css = fs.readFileSync(
+    "app/css/components/03-scene-sentinel-layout-editor.css",
+    "utf8");
+  const respond = room.indexOf("function respondHtml");
+  const feed = room.indexOf("data-room-respond-transcript", respond);
+  const compose = room.indexOf("messageHtml(s)", feed);
+  assert.ok(respond >= 0 && feed > respond && compose > feed,
+    "transcript section precedes composer in Respond");
+  assert.ok(room.includes("transcriptHtml(s) + '</section>'"),
+    "Respond reuses the one transcript source");
+  assert.ok(css.includes(".sx-respond-transcript{max-height:38vh") &&
+    css.includes("@media (max-width:760px){.sx-respond-transcript{max-height:32vh}}"),
+    "bounded transcript keeps Send reachable, mobile included");
+});
