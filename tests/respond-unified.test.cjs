@@ -225,9 +225,9 @@ test("Respond: one horizontal tab row, five fields", () => {
   assert.ok(room.includes('data-room-respond-tab="') &&
     room.includes("ui._respondTab ="),
     "tab click switches surface");
-  assert.ok(room.includes('tabsRow("top")') &&
-    room.includes('tabsRow("bottom")'),
-    "tabs at top and bottom of entry box");
+  assert.ok(!room.includes('tabsRow("bottom")') &&
+    room.includes('aria-label="Respond surface">'),
+    "tab bar across top only, no bottom row");
   for (const part of ["moment", "commitment"])
     assert.ok(room.includes('flowLedgerHtml(s, "' + part +
       '", "history")') && room.includes(

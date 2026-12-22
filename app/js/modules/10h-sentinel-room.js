@@ -10747,13 +10747,12 @@
     function respondHtml(s) {
         if (s.role !== "host" && !s.admitted) return "";
         var tab = respondTab(s);
-        /* Same tab row at the very top AND at the bottom
-           of the entry box (Jason, 2026-12-22) — switch
-           surface from either end; one delegated handler. */
-        var tabsRow = function (where) {
+        /* Tab bar across the top only (Jason, 2026-12-22)
+           — no duplicate row at the bottom of the entry
+           box; one delegated handler. */
+        var tabs = (function () {
             return '<div class="sx-respond-tabs" ' +
-                'role="tablist" aria-label="Respond surface (' +
-                where + ')">' +
+                'role="tablist" aria-label="Respond surface">' +
                 RESPOND_TABS.map(function (t) {
                     return '<button type="button" role="tab" ' +
                         'class="sx-respond-tab' +
@@ -10764,8 +10763,7 @@
                         '" data-ui-tooltip="' + esc(t[2]) + '">' +
                         t[1] + "</button>";
                 }).join("") + "</div>";
-        };
-        var tabs = tabsRow("top");
+        })();
         /* History pane (Jason, 2026-12-22): Message shows
            its transcript; every other tab shows its own
            history in that same space — the lists that used
@@ -10817,8 +10815,7 @@
             '<div data-room-respond-history="' + tab + '">' +
             history + "</div></section>" +
             '<div data-room-respond-surface="' + tab + '">' +
-            surface + "</div>" +
-            tabsRow("bottom") + "</div>";
+            surface + "</div></div>";
     }
 
     /* Bring my agent (Jason, 2026-12-21): audience seat brings
