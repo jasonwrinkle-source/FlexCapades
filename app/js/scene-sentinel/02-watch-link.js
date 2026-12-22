@@ -100,8 +100,10 @@
       if ("inert" in panel) panel.inert = !open;
       handle.setAttribute("aria-expanded", open ? "true" : "false");
       handle.setAttribute("aria-label", (open ? "Close " : "Open ") + label);
-      if (backdrop) backdrop.hidden = !open;
-      if (open && closeBtn) closeBtn.focus();
+      /* Non-modal drawer (Jason, 2026-12-21): no backdrop,
+         no focus steal — the right panel stays scrollable
+         and interactive while the drawer is open. */
+      if (backdrop) backdrop.hidden = true;
       else if (!open && focusBack) handle.focus();
     }
     drawer.setOpen = setOpen;
