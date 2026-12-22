@@ -837,6 +837,10 @@ function startDispatchServer(env = process.env) {
     agent: path.join(__dirname, "dispatch.mjs"),
     agentName: "capades-steward",
     production: true,
+    wsURL: env.LIVEKIT_URL,
+    apiKey: env.LIVEKIT_API_KEY || undefined,
+    apiSecret: env.LIVEKIT_API_SECRET || undefined,
+    token: env.LIVEKIT_TOKEN || undefined,
     numIdleProcesses: 1,
     permissions: new agents.WorkerPermissions(
       false, false, false, false, [], true),
@@ -854,6 +858,8 @@ function startDispatchServer(env = process.env) {
         { capades: "steward-dispatch" });
     },
   });
+  if (agents.initializeLogger)
+    agents.initializeLogger({ pretty: false, level: "info" });
   const server = new agents.AgentServer(opts);
   server.run().then(() =>
     console.error("dispatch_registered", "capades-steward"))
