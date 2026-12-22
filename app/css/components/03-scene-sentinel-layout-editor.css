@@ -742,3 +742,6 @@ body.sx-room-guest-focus #sxSentinelRoom.sx-room-can-control .sx-room-head{displ
   #sxSentinelRoom [data-room-live].sx-arranged{grid-template-columns:minmax(0,1fr)}
   #sxSentinelRoom [data-room-live].sx-arranged>*{grid-column:1/-1}
 }
+
+/* Live in this room full width (Jason, 2026-12-21) */
+#sxSentinelRoom [data-room-live-disclosure]{grid-column:1/-1;width:100%;box-sizing:border-box}

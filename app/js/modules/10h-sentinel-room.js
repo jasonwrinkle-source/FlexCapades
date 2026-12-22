@@ -15157,7 +15157,7 @@
             agendaHtml += '</ol><p class="safety-hint" data-room-clock></p>';
         }
         var dupSeats = duplicateProfileSeats(s);
-        rosterHtml = '<details class="sentinel-disclosure" data-room-live-disclosure><summary data-ui-tooltip="Actual joined seats, speaker first; plan profiles are source material until they join.' +
+        rosterHtml = '<details class="sentinel-disclosure" data-room-live-disclosure style="grid-column:1/-1;width:100%"><summary data-ui-tooltip="Actual joined seats, speaker first; plan profiles are source material until they join.' +
             (dupSeats.length ? ' Multiple enrolled devices sync as one profile.' : '') +
             '"><strong>Live in this room</strong></summary><ul class="gw-link-log" data-room-members>' + membersHtml(s, labels) + "</ul></details>";
         var waitingHtml = "";
