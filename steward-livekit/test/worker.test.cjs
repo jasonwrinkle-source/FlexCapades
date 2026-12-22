@@ -6,8 +6,10 @@ const { WorkerManager } = require("../src/worker.js");
 const { LiveKitAdapter, UtteranceChunker, pcmToWav, wavToPcm } =
   require("../src/livekit-adapter.js");
 const { McpClient } = require("../src/mcp-client.js");
+let roomSeq = 0;
 function session(over = {}) {
-  return new FacilitatorSession({ room: "K7QX", scope: "group-2",
+  return new FacilitatorSession({ room: "K7QX" + (++roomSeq),
+    scope: "group-2",
     mcp: { call: async () => ({}) }, stt: async () => "hello room",
     llm: async () => "Welcome. Who would like to begin?",
     tts: async (s) => Buffer.from("wav:" + s),
@@ -216,7 +218,7 @@ test("consent: adapter seatFor never fabricates; metadata strict", () => {
   assert.strictEqual(ad.seatFor({ identity: "seat-3",
     name: "Shown" }).name, undefined);
 });
-test("announce: spoken once, late joiner re-announces, pure text", async () => {
+test("announce: once per room, no re-announce duplicates", async () => {
   let spoken = 0;
   const s = session({ speak: async () => { spoken++; } });
   assert.strictEqual(s.announced, false);
@@ -224,7 +226,12 @@ test("announce: spoken once, late joiner re-announces, pure text", async () => {
   await s.turn("hi", seat(s)); assert.strictEqual(spoken, 2);
   await s.turn("hi", seat(s)); assert.strictEqual(spoken, 3);
   s.noteSeatJoined();
-  await s.turn("hi", seat(s)); assert.strictEqual(spoken, 5);
+  await s.turn("hi", seat(s)); assert.strictEqual(spoken, 4);
+  const again = session({ room: s.room,
+    speak: async () => { spoken++; } });
+  const a = await again.announceSpoken();
+  assert.strictEqual(a.deduped, true);
+  assert.strictEqual(spoken, 4);
 });
 test("degrade honored: spoken, else MCP text, never discarded", async () => {
   const s = session({ tts: async () => { throw new Error("down"); },
@@ -265,9 +272,9 @@ function fakeSdk({ name, identity }) {
 }
 test("room handling fails closed: unnamed, wrong identity, announce", async () => {
   for (const [name, identity] of [[undefined, "agent-group-2"],
-      ["capades-K7QX-group-3", "agent-group-2"],
-      ["capades-K7QX-group-2", "agent-whole"],
-      ["capades-K7QX-group-2", undefined]]) {
+      ["capades-OTHER-group-3", "agent-group-2"],
+      ["capades-OTHER-group-2", "agent-whole"],
+      ["capades-OTHER-group-2", undefined]]) {
     const s = session({ tts: async () => pcmToWav(new Int16Array(160)) });
     const ad = new LiveKitAdapter({ url: "wss://x", token: "t",
       session: s, sdkFactory: async () => fakeSdk({ name, identity }) });

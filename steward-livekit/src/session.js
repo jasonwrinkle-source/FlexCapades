@@ -27,6 +27,11 @@
    echoes it in chat + transcript feed. Veiled participant
    text still never relays; Steward-alone and private lines
    never relay. */
+/* Announce once per room+scope per worker process
+   (Jason, 2026-12-22: 35 duplicate listening lines from
+   session rejoins). Deterministic echo id lets the server
+   dedupe across restarts too. */
+const ANNOUNCED_ROOMS = new Set();
 const ALLOWED = ["show_topic", "record_note", "record_signal",
   "room_state", "advance_topic", "highlight_reasons", "speak_to_room"];
 const SEX_SKIN = /(^|[-_])(sex|kink|fetish|erotic|adult|nsfw|porn)/i;
@@ -172,13 +177,20 @@ class FacilitatorSession {
      and published, and turn() refuses audio until that succeeds.
      A failed announce degrades the session closed, never silently. */
   async announceSpoken() {
+    const announceKey = this.room + ":" + this.scope;
+    if (!this.private && ANNOUNCED_ROOMS.has(announceKey)) {
+      this.announced = true; this.announceHeard = true;
+      return { announced: true, speechText: this.announce(),
+        deduped: true };
+    }
     if (this.announceHeard)
       return { announced: true, speechText: this.announce() };
     if (this.announcePromise) return this.announcePromise;
     const text = this.announce();
     this.announcePromise = (async () => {
       try { await this.speakText(text, "steward",
-        "announce-" + this.instanceId); }
+        "announce-" + this.room + "-" + this.scope);
+        if (!this.private) ANNOUNCED_ROOMS.add(announceKey); }
       catch (e) {
         this.announced = false; this.announceHeard = false;
         return { ...this.degrade("announce", e), speechText: text };
@@ -617,12 +629,10 @@ class FacilitatorSession {
     if (!this.announceHeard) {
       const a = await this.announceSpoken();
       if (!a.announced) return a;
-    } else if (this.pendingReannounce && !typed) {
+    } else if (this.pendingReannounce) {
+      /* No re-announce: once per room (above). Late joiners
+         get the consent charter popup on their own phone. */
       this.pendingReannounce = false;
-      this.speakText(this.announce(), "steward",
-        "reannounce-" + this.instanceId + "-" + Date.now())
-        .catch((e) => this.logEvent("reannounce_failed",
-          this.safeReason(e)));
     }
     /* Rate cap counts every transcription attempt, opt-outs too. */
     this.turnTimes.push(this.now());
