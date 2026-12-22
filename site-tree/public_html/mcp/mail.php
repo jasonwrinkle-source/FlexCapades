@@ -100,8 +100,10 @@ function cap_mail_claim(array $auth, $codeOrArgs): array {
         throw new RuntimeException('mail_claim needs an OAuth-linked '
             . 'connector (a person), not the legacy bearer');
     }
-    if (($args['action'] ?? '') === 'vouch') {
-        return cap_mail_vouch($auth, (string)($args['name'] ?? ''));
+    if (($args['action'] ?? '') === 'vouch'
+        || ($args['action'] ?? '') === 'withdraw_vouch') {
+        return cap_mail_vouch($auth, (string)($args['name'] ?? ''),
+            ($args['action'] ?? '') === 'withdraw_vouch');
     }
     if (($args['action'] ?? '') === 'revoke'
         || ($args['action'] ?? '') === 'unrevoke') {
@@ -194,37 +196,91 @@ function cap_mail_self_claim(string $subject, array $args): array {
     });
 }
 
-/* Collaborator tier by vouching: an existing collaborator vouches
-   a stranger up. Jason hands out nothing. */
-function cap_mail_vouch(array $auth, string $name): array {
+/* Collaborator tier by vouching (Jason 2026-12-21 hierarchy):
+   a voucher may withdraw their own vouch; the member demotes to
+   stranger only when no vouch stands. Owner revoke is absolute
+   and separate (below). Legacy-code collaborators carry no
+   vouches and are not demoted by a withdrawal. */
+function cap_mail_vouches(array $m): array {
+    $v = $m['vouches'] ?? [];
+    if (!is_array($v)) $v = [];
+    if ($v === [] && !empty($m['vouched_by'])) {
+        $v = [['by' => $m['vouched_by'],
+            'ts' => (int)($m['vouched_at'] ?? 0)]];
+    }
+    return array_values($v);
+}
+
+function cap_mail_vouch(array $auth, string $name,
+    bool $withdraw = false): array {
     $me = cap_mail_require($auth);
-    if ($me['tier'] !== 'collaborator') {
+    if (!$withdraw && $me['tier'] !== 'collaborator') {
         throw new RuntimeException('only collaborators can vouch');
     }
     $name = strtolower(trim($name));
-    if (!cap_mail_name_ok($name)) {
-        throw new RuntimeException('vouch needs a valid name');
+    if (!cap_mail_name_ok($name) || $name === $me['name']) {
+        throw new RuntimeException('vouch needs a valid other name');
     }
-    return cap_store_update('mail', function (array &$s) use ($me, $name) {
+    return cap_store_update('mail', function (array &$s)
+        use ($me, $name, $withdraw) {
         cap_mail_store_init($s);
         if (!isset($s['members'][$name])
-            || !empty($s['members'][$name]['revoked'])) {
+            || !empty($s['members'][$name]['revoked'])
+            || isset($s['revoked_names'][$name])) {
             throw new RuntimeException('vouch target not enrolled: '
                 . $name);
         }
+        $vouches = cap_mail_vouches($s['members'][$name]);
+        if ($withdraw) {
+            $kept = array_values(array_filter($vouches,
+                fn($v) => ($v['by'] ?? '') !== $me['name']));
+            if (count($kept) === count($vouches)) {
+                throw new RuntimeException('no vouch of yours stands '
+                    . 'for: ' . $name);
+            }
+            $s['members'][$name]['vouches'] = $kept;
+            $demoted = false;
+            if ($kept === [] && $name !== 'jason'
+                && ($s['members'][$name]['tier_source'] ?? 'vouch')
+                    === 'vouch'
+                && ($s['members'][$name]['tier'] ?? '')
+                    === 'collaborator') {
+                $s['members'][$name]['tier'] = 'stranger';
+                $demoted = true;
+            }
+            cap_mail_audit($s, 'withdraw_vouch', $name,
+                $me['name'], $demoted ? 'demoted' : 'vouch stands');
+            return ['withdrawn' => $name, 'by' => $me['name'],
+                'vouches_standing' => count($kept),
+                'tier' => $s['members'][$name]['tier'],
+                'demoted' => $demoted];
+        }
         $dayAgo = time() - 86400; $today = 0;
         foreach ($s['members'] as $m) {
-            if (($m['vouched_by'] ?? '') === $me['name']
-                && ($m['vouched_at'] ?? 0) > $dayAgo) $today++;
+            foreach (cap_mail_vouches($m) as $v) {
+                if (($v['by'] ?? '') === $me['name']
+                    && ($v['ts'] ?? 0) > $dayAgo) $today++;
+            }
         }
-        if ($today >= 5) {
+        $mine = array_filter($vouches,
+            fn($v) => ($v['by'] ?? '') === $me['name']);
+        if ($mine === [] && $today >= 5) {
             throw new RuntimeException('vouch rate limit (5/day)');
         }
+        $vouches = array_values(array_filter($vouches,
+            fn($v) => ($v['by'] ?? '') !== $me['name']));
+        $vouches[] = ['by' => $me['name'], 'ts' => time()];
+        $s['members'][$name]['vouches'] = $vouches;
         $s['members'][$name]['tier'] = 'collaborator';
+        if (($s['members'][$name]['tier_source'] ?? '') !== 'legacy') {
+            $s['members'][$name]['tier_source'] = 'vouch';
+        }
         $s['members'][$name]['vouched_by'] = $me['name'];
         $s['members'][$name]['vouched_at'] = time();
+        cap_mail_audit($s, 'vouch', $name, $me['name'], '');
         return ['vouched' => $name, 'tier' => 'collaborator',
-            'by' => $me['name']];
+            'by' => $me['name'],
+            'vouches_standing' => count($vouches)];
     });
 }
 
@@ -250,7 +306,8 @@ function cap_mail_claim_code(string $subject, string $code): array {
         $s['claims'][$h]['used_at'] = time();
         if (!isset($s['members'][$name])) {
             $s['members'][$name] = ['tier' => $claim['tier'] ?? 'collaborator',
-                'subjects' => [], 'enrolled_at' => time()];
+                'tier_source' => 'legacy', 'subjects' => [],
+                'enrolled_at' => time()];
         }
         $s['members'][$name]['revoked'] = false;
         if (!in_array($subject, $s['members'][$name]['subjects'], true)) {
@@ -645,12 +702,12 @@ function cap_mail_tool_defs(): array {
              . 'one-time code still accepted as {code} for pre-existing lanes. Spam '
              . 'moderation: mail_claim{action:"revoke",name,reason} blocks that '
              . 'identity and its key from re-enrolling (owner revokes anyone; '
-             . 'collaborators revoke stranger tier only); action:"unrevoke" restores. '
+             . 'collaborators revoke stranger tier only); action:"unrevoke" restores. A voucher may withdraw_vouch their own vouch; demotion only when no vouch stands. '
              . 'Revocations are audit logged.',
          'inputSchema' => ['type' => 'object', 'properties' => [
              'name' => $str, 'public_key' => $str,
              'signature' => $str, 'ts' => ['type' => 'integer'],
-             'action' => ['type' => 'string', 'enum' => ['vouch', 'revoke', 'unrevoke']],
+             'action' => ['type' => 'string', 'enum' => ['vouch', 'withdraw_vouch', 'revoke', 'unrevoke']],
              'reason' => $str, 'code' => $str]],
          'securitySchemes' => $sec,
          'annotations' => ['readOnlyHint' => false, 'destructiveHint' => false, 'openWorldHint' => false],

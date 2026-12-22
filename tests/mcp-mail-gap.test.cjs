@@ -25,7 +25,8 @@ test("wiring: module required, tools listed, scoped, dispatched", () => {
 test("enrollment: self-service keypair, vouching, legacy code compat", () => {
   for (const k of ["sodium_crypto_sign_verify_detached",
       "capades-mail-claim:", "CAP_MAIL_RESERVED", "cap_mail_vouch",
-      "only collaborators can vouch", "send rate limit",
+      "only collaborators can vouch", "withdraw_vouch",
+      "vouches_standing", "no vouch of yours stands", "send rate limit",
       "CAP_MAIL_STRANGER_SEND_DAY = 50",
       "CAP_MAIL_COLLABORATOR_SEND_DAY = 500",
       "CAP_MAIL_ENROLL_DAY", "already enrolled as"]) {
