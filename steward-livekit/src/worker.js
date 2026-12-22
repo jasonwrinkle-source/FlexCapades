@@ -135,7 +135,8 @@ class WorkerManager {
     this.env = env; this.caps = { ...FREE_TIER, ...caps };
     this.adapterFactory = adapterFactory; this.now = now; this.log = log;
     this.fetchImpl = fetchImpl || ((...a) => fetch(...a));
-    this.sessions = new Map(); this.agentMinutesUsed = 0;
+    this.sessions = new Map(); this.starting = new Map();
+    this.agentMinutesUsed = 0;
     this.participantMinutesUsed = 0;
     /* Typed answers awaiting post-back (see header). Bounded;
        words live here only until the PHP channel accepts them. */
@@ -257,7 +258,21 @@ class WorkerManager {
       message: "Facilitator voice is at its limit; the room " +
         "continues by text and hold-to-talk." };
   }
+  /* Single-flight start (2026-12-22 live): concurrent polls
+     both passed the existing check (sessions set only after
+     connect), joined as the same identity, kicked each
+     other, garbled host audio, typed asks hit not_running. */
   async start(a) {
+    const key = a && this.key(a.room, a.scope);
+    if (key && this.starting.has(key))
+      return this.starting.get(key);
+    const run = this.startOnce(a).finally(() => {
+      if (key) this.starting.delete(key);
+    });
+    if (key) this.starting.set(key, run);
+    return run;
+  }
+  async startOnce(a) {
     /* Vanilla law verified, not assumed: skin must be stated. */
     if (!a || !a.skin) throw new Error("missing_skin_vanilla_unverified");
     assertVanilla(a.skin);
@@ -767,7 +782,7 @@ function uniqueWorkerId(env = process.env) {
 }
 /* One polling manager: claim assignments, answer typed
    asks, heartbeat running ids every 5s. Used by the main
-   process and by each dispatched job process. */
+   process only; dispatch jobs just keep it awake. */
 function startPollingManager({ env = process.env,
     manager = null, log = console.error } = {}) {
   const feedUrl = env.CAPADES_ASSIGNMENT_URL;
@@ -776,8 +791,10 @@ function startPollingManager({ env = process.env,
   const mgr = manager || new WorkerManager({ env });
   const workerId = uniqueWorkerId(env);
   let since = 0; let polls = 0; let stopped = false;
+  let polling = false;
   const poll = async () => {
-    if (stopped) return;
+    if (stopped || polling) return;
+    polling = true;
     try {
       const r = await pollAssignments(mgr, { url: feedUrl,
         workerKey, workerId,
@@ -793,7 +810,7 @@ function startPollingManager({ env = process.env,
     } catch (e) {
       log("assignment_poll_failed",
         String(e.message || e));
-    }
+    } finally { polling = false; }
   };
   poll();
   const timer = setInterval(poll, 5000);
