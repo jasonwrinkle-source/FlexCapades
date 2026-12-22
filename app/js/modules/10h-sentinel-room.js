@@ -10813,10 +10813,10 @@
             : tab === "decision"
             ? breakoutDecisionHtml(s, "decision", "history")
             : transcriptHtml(s, tab);
-        /* Queue & parked is its OWN strip below the
-           transcript pane (Jason, 2026-12-22 screenshot):
-           the drag grip belongs to the transcript's
-           bottom-right corner, not to the queue view. */
+        /* Queue & parked is its OWN strip ABOVE the
+           transcript pane (Jason, 2026-12-22): the drag
+           grip belongs to the transcript's bottom-right
+           corner, not to the queue view. */
         var queueStrip = tab === "message"
             ? '<div class="sx-respond-queue" ' +
               'data-room-respond-queue>' +
@@ -10843,7 +10843,7 @@
            button. Dragged height sticks across renders. */
         return '<div class="sx-respond-stack" ' +
             'data-room-respond-forms>' +
-            tabs +
+            tabs + queueStrip +
             '<section class="sx-respond-transcript" ' +
             'data-room-respond-transcript ' +
             (ui._transcriptH ? 'style="flex:0 1 auto;height:' +
@@ -10856,7 +10856,6 @@
             'data-ui-tooltip="Drag to resize the ' +
             (tab === "message" ? "transcript" : "history") +
             ' view, like a text box."></div></section>' +
-            queueStrip +
             '<div data-room-respond-surface="' + tab + '">' +
             surface + "</div></div>";
     }

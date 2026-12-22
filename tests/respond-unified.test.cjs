@@ -292,6 +292,8 @@ test("Transcript drag-resize handle, no Expand button", () => {
     !css.includes(".sx-transcript-expand") &&
     !css.includes(".sx-transcript-resize{position:sticky"),
     "grip absolute bottom-right of transcript pane, not sticky in queue");
+  assert.ok(room.includes("tabs + queueStrip +"),
+    "question queue & parked above transcript");
 });
 
 test("Other tabs: history in transcript space, not above textbox", () => {
