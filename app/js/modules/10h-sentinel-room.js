@@ -6621,9 +6621,21 @@
             var startY = ev.clientY;
             var startH = pane.getBoundingClientRect().height;
             var move = function (e2) {
-                var h = Math.max(80, Math.round(
-                    startH + e2.clientY - startY));
-                pane.style.flex = "none";
+                /* Cap: never bump tabs/compose/Send off
+                   screen (Jason, 2026-12-22). */
+                var stack = pane.parentElement;
+                var others = 0;
+                if (stack) Array.prototype.forEach.call(
+                    stack.children, function (c) {
+                        if (c !== pane) others +=
+                            c.getBoundingClientRect().height;
+                    });
+                var cap = stack ? Math.max(80,
+                    stack.getBoundingClientRect().height -
+                    others - 8) : 9999;
+                var h = Math.min(cap, Math.max(80, Math.round(
+                    startH + e2.clientY - startY)));
+                pane.style.flex = "0 1 auto";
                 pane.style.height = h + "px";
                 ui._transcriptH = h;
             };
@@ -10826,7 +10838,7 @@
             tabs +
             '<section class="sx-respond-transcript" ' +
             'data-room-respond-transcript ' +
-            (ui._transcriptH ? 'style="flex:none;height:' +
+            (ui._transcriptH ? 'style="flex:0 1 auto;height:' +
                 ui._transcriptH + 'px" ' : "") +
             'aria-label="' + (tab === "message" ? "Conversation transcript" : tab + " history") + '">' +
             '<div data-room-respond-history="' + tab + '">' +

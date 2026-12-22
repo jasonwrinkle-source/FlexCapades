@@ -531,16 +531,21 @@ body.sx-room-guest-focus #sxSentinelRoom{grid-column:1/-1}
    scrollable/interactive. NOT a disclosure in the main column.
    Help stays in main, paired with How it's going. */
 .respond-drawer-handle{top:42vh}
-#safetyDialog .respond-drawer{width:min(520px,94vw);display:grid;gap:8px;align-content:start}
+/* Fit the screen, no drawer scroll (Jason, 2026-12-22):
+   drawer is exactly viewport height; transcript takes
+   whatever space is left, scrolling only inside itself. */
+#safetyDialog .respond-drawer{width:min(520px,94vw);display:flex;flex-direction:column;gap:8px;overflow:hidden;height:100dvh;box-sizing:border-box}
 #safetyDialog .respond-drawer .safety-card{grid-column:auto;margin:0}
-.sx-respond-stack{display:flex;flex-direction:column;gap:4px;height:100%;min-height:65vh}
+#gwRespondSlot{flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
+.sx-respond-stack{display:flex;flex-direction:column;gap:4px;flex:1 1 auto;min-height:0}
+.sx-respond-stack>[data-room-respond-surface]{min-height:0;overflow-y:auto}
+.sx-respond-stack>.sx-respond-tabs,.gw-drawer-head{flex:none}
 .sx-respond-stack>*{min-width:0;margin-top:0;margin-bottom:0}
 .sx-respond-stack textarea{width:100%;box-sizing:border-box}
 /* Conversation visible while composing (Jason, 2026-12-21 23:49):
    timed transcript above the Respond composer, bounded so Send
    stays reachable; Transcript tab remains the full view. */
-.sx-respond-transcript{flex:1 1 auto;min-height:120px;height:auto;max-height:none;overflow-y:auto;overscroll-behavior:contain;border:1px solid var(--line);border-radius:8px;padding:6px 8px}
-@media (max-width:760px){.sx-respond-stack{min-height:55vh}}
+.sx-respond-transcript{flex:1 1 auto;min-height:80px;height:auto;max-height:none;overflow-y:auto;overscroll-behavior:contain;border:1px solid var(--line);border-radius:8px;padding:6px 8px}
 /* Drag-resize grip bottom-right, textarea-style (Jason, 2026-12-22); no Expand button. */
 .sx-transcript-resize{position:sticky;bottom:0;margin-left:auto;width:16px;height:16px;cursor:nwse-resize;touch-action:none;background:linear-gradient(135deg,transparent 50%,var(--line) 50%,var(--line) 60%,transparent 60%,transparent 70%,var(--line) 70%,var(--line) 80%,transparent 80%)}
 /* One horizontal tab row switches the five Respond text

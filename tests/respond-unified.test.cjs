@@ -215,6 +215,12 @@ test("Respond transcript typewriter paper above composer", () => {
   assert.ok(css.includes(".sx-respond-transcript{flex:1 1 auto") &&
     css.includes(".sx-respond-stack{display:flex;flex-direction:column"),
     "transcript flex-fills, mobile included");
+  assert.ok(css.includes("overflow:hidden;height:100dvh") &&
+    css.includes("#gwRespondSlot{flex:1 1 auto;min-height:0") &&
+    !css.includes("min-height:65vh"),
+    "fits screen, no drawer scroll, others stay put");
+  assert.ok(room.includes("never bump tabs/compose/Send off"),
+    "drag capped so nothing leaves screen");
 });
 
 test("Respond: one horizontal tab row, five fields", () => {
