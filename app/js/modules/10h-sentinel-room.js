@@ -14422,7 +14422,7 @@
         ui.facilitatorBridge = ui.facilitatorBridge || {
             on: false, room: null, scope: null, audioCtx: null,
             dest: null, queue: [], speaking: false, log: [], seen: {},
-            publication: null, diagSeq: 0
+            publication: null, diagSeq: 0, starting: null
         };
         return ui.facilitatorBridge;
     }
@@ -14521,9 +14521,9 @@
         diag.state = state;
         diag.history.push({ state: state, at: new Date().toISOString(),
             detail: detail || null });
-        if (state === "played" || state === "playing" ||
-                state === "local-only" ||
-                state === "published") {
+        if (state === "played-local" ||
+                state === "published-unconfirmed" ||
+                state === "local-only") {
             echoFacilitatorWords(diag);
         }
         if (diag.history.length > 12) diag.history = diag.history.slice(-12);
@@ -14549,12 +14549,14 @@
                 watchdog = null;
             }
             if (diag) {
-                if (state === "played") {
+                if (state === "played-local" ||
+                        state === "published-unconfirmed") {
                     diag.playedChunks++;
                     facilitatorDiag(diag,
-                        diag.playedChunks >= diag.chunks ? "played" : "playing",
+                        diag.playedChunks >= diag.chunks
+                            ? state : "playing",
                         detail);
-                } else facilitatorDiag(diag, state || "played", detail);
+                } else facilitatorDiag(diag, state || "failed", detail);
             }
             b.speaking = false;
             renderLive(true);
@@ -14604,13 +14606,54 @@
             // this device hears the facilitator at all (2026-12-21
             // live bug). Monitor locally unless this device is
             // subscribed to the agent track, which would double it.
-            var subscribed = !!(b.room && ui.voiceRoom &&
-                ui.voiceRoom.scope === b.scope);
-            if (!subscribed && b.audioCtx.destination)
-                src.connect(b.audioCtx.destination);
-            src.onended = function () { done("played"); };
-            facilitatorDiag(diag, b.publication ? "published" : "playing",
+            /* Subscribed means an agent track publication is
+               actually subscribed on this device, not merely
+               that voice is joined in the same scope: scope
+               equality suppressed the local monitor while no
+               agent audio arrived (2026-12-21 23:18, caption
+               and Respond showed the line, Jason heard
+               nothing, state said played). */
+            var subscribed = false;
+            try {
+                var rp = ui.voiceRoom && ui.voiceRoom.room &&
+                    ui.voiceRoom.room.remoteParticipants;
+                var parts = rp && (typeof rp.values ===
+                    "function" ? Array.from(rp.values()) :
+                    Object.values(rp));
+                (parts || []).forEach(function (part) {
+                    var pubs = part && part.trackPublications;
+                    var list = pubs && (typeof pubs.values ===
+                        "function" ? Array.from(pubs.values()) :
+                        Object.values(pubs));
+                    (list || []).forEach(function (pub) {
+                        if (pub && pub.isSubscribed &&
+                                /agent|facilitator/i.test(
+                                    String(part.identity || "") +
+                                    " " + String(pub.trackName ||
+                                        pub.name || "")))
+                            subscribed = true;
+                    });
+                });
+            } catch (e) { subscribed = false; }
+            var monitor = !subscribed && !!b.audioCtx.destination;
+            if (monitor) src.connect(b.audioCtx.destination);
+            src.onended = function () {
+                /* Played != heard. Only a running context with
+                   a local monitor confirms hearing on this
+                   device; a published track is unconfirmed
+                   until a participant hears it. */
+                if (monitor && b.audioCtx &&
+                        b.audioCtx.state === "running")
+                    done("played-local",
+                        "heard on this device (local monitor)");
+                else done("published-unconfirmed",
+                    "published to voice room; hearing not " +
+                    "confirmed on this device");
+            };
+            facilitatorDiag(diag, "playing",
                 "ctx=" + b.audioCtx.state +
+                "; monitor=" + (monitor ? "local" : "none") +
+                "; agent-subscribed=" + subscribed +
                 (b.publication ? "; publication present, not a " +
                     "per-utterance publish ack" : ""));
             if (finished) return;
@@ -14659,6 +14702,11 @@
         var b = facilitatorBridgeState();
         /* Error beside the button persists until this tap. */
         ui._facilitatorVoiceError = null;
+        /* Single-flight start: auto-restart and a manual tap
+           racing both spent the same single-use agent
+           capability; the loser died "already used"
+           (2026-12-21 23:18). */
+        if (b.starting) return b.starting;
         if (b.on) {
             setFacilitatorBridgeWanted(s && s.code, false);
             stopFacilitatorBridge();
@@ -14769,7 +14817,7 @@
             : loadLivekitClient().then(function (LK) {
                 return { LK: LK, room: ownRoom };
               });
-        return join.then(function (joined) {
+        b.starting = join.then(function (joined) {
             var AC = window.AudioContext || window.webkitAudioContext;
             if (!AC) throw new Error("WebAudio unavailable on this device");
             if (!b.audioCtx) b.audioCtx = new AC();
@@ -14814,7 +14862,8 @@
             stopFacilitatorBridge();
             var code = e && e.code;
             var stale = code === "bad_capability" ||
-                /bad_capability|expired|spent/i.test(
+                code === "capability_spent" ||
+                /bad_capability|capability_spent|expired|spent|already used/i.test(
                     String((e && e.message) || ""));
             if (stale && agentCap && !opts.retried &&
                     s.role === "host") {
@@ -14848,7 +14897,14 @@
                 ((e && e.message) || "unknown error") +
                 " — the room continues by text.");
             return null;
+        }).then(function (r) {
+            b.starting = null;
+            return r;
+        }, function (e) {
+            b.starting = null;
+            throw e;
         });
+        return b.starting;
     }
     /* Interspersed transcript debug feed (Jason, 2026-12-21):
        Steward-received turns and facilitator-spoken lines in
@@ -14944,9 +15000,18 @@
                     : "whole-room text"
             });
         });
+        entries.forEach(function (e) {
+            var t = e.at;
+            e.atMs = typeof t === "number"
+                ? (t < 1e12 ? t * 1000 : t)
+                : (t ? Date.parse(t) : NaN);
+            if (!isFinite(e.atMs)) e.atMs = null;
+        });
         return entries.sort(function (x, y) {
-            return String(x.at || "").localeCompare(
-                String(y.at || ""));
+            if (x.atMs == null && y.atMs == null) return 0;
+            if (x.atMs == null) return -1;
+            if (y.atMs == null) return 1;
+            return x.atMs - y.atMs;
         }).slice(-30);
     }
     function transcriptFeedHtml(s) {
@@ -14964,7 +15029,12 @@
         return '<ul class="gw-link-log" ' +
             'data-room-transcript-feed>' +
             entries.map(function (e) {
-                return "<li>[" + esc(e.source) + "] <strong>" +
+                var when = e.atMs == null ? "time unknown" :
+                    new Date(e.atMs).toLocaleTimeString([], {
+                        hour12: false });
+                return "<li><time>" + esc(when) +
+                    "</time> [" + esc(e.source) +
+                    "] <strong>" +
                     esc(e.who) + "</strong>: " + esc(e.text) +
                     '<br><span class="safety-hint">' +
                     esc(e.detail) + "</span></li>";
@@ -15002,7 +15072,10 @@
         var s = ui.session;
         if (!s || !diag || diag.echoed || !diag.text) return;
         diag.echoed = true;
-        pushCaption(diag.text, "Facilitator",
+        pushCaption(diag.text,
+            diag.state === "published-unconfirmed"
+                ? "Facilitator (hearing not confirmed)"
+                : "Facilitator",
             diag.clientId || ("fac-" + diag.id));
         var clientId = diag.clientId ||
             ("fac-" + diag.id);

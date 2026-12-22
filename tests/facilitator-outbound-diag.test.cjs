@@ -7,7 +7,8 @@ const fs = require("fs");
 const assert = require("assert");
 const src = fs.readFileSync("app/js/modules/10h-sentinel-room.js", "utf8");
 for (const state of ["queued", "synthesizing", "synthesized",
-    "published", "played", "local-only", "failed", "stalled"])
+    "playing", "played-local", "published-unconfirmed",
+    "local-only", "failed", "stalled"])
   assert(src.includes('"' + state + '"'), "diag state " + state);
 assert(src.includes("facilitatorDiag"), "diag helper present");
 assert(src.includes("history:"), "diag history recorded");
@@ -53,3 +54,25 @@ assert(sessionSrc.includes('"worker-facilitator"'),
 assert(sessionSrc.includes("instanceId"),
   "unique per-session relay ids");
 console.log("facilitator-outbound-diag PASS");
+
+// 2026-12-21 23:18 live: bridge double-claim + played!=heard +
+// untimed transcript. Single-flight start, capability_spent
+// reissues, monitor unless agent track actually subscribed,
+// honest hearing states, timestamped interspersed feed.
+assert(src.includes("if (b.starting) return b.starting"),
+  "bridge start single-flight");
+assert(src.includes('code === "capability_spent"'),
+  "spent capability reissues");
+assert(src.includes("already used"),
+  "already-used message treated stale");
+assert(src.includes("pub.isSubscribed"),
+  "subscription checked on publication, not scope");
+assert(src.includes("hearing not confirmed"),
+  "published is not claimed heard");
+assert(src.includes("played-local"),
+  "local hearing confirmed state");
+assert(src.includes("toLocaleTimeString"),
+  "transcript entries timestamped");
+assert(src.includes("e.atMs - y.atMs") ||
+  src.includes("x.atMs - y.atMs"),
+  "transcript sorted by normalized time");
