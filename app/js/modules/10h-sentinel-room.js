@@ -15224,6 +15224,11 @@
         var qrSlotEl = live.querySelector("[data-room-qr-slot]");
         if (qrDiscEl && qrSlotEl) qrSlotEl.appendChild(qrDiscEl);
         updateJoinQrTop();
+        /* Author drag-arrange (10h12): re-apply this device's
+           saved panel order/columns after every rewrite. */
+        if (window.__SX_SENTINEL_ARRANGE && window.__SX_SENTINEL_ARRANGE.apply) {
+            window.__SX_SENTINEL_ARRANGE.apply(live);
+        }
         var nextText = card.querySelector("[data-room-whisper-text]");
         var nextTarget = card.querySelector("[data-room-whisper-target]");
         if (sameSession && prevTarget && nextTarget) nextTarget.value = prevTarget.value;

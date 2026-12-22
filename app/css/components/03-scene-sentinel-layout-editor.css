@@ -719,3 +719,24 @@ body.sx-room-guest-focus #sxSentinelRoom.sx-room-can-control .sx-room-head{displ
 @media(max-width:900px){
   #sxSentinelRoom .sx-pulse-pair{grid-template-columns:minmax(0,1fr)}
 }
+
+/* Author drag-arrange secret mode (Jason, 2026-12-21): only
+   visible in arrange mode; a saved/cemented layout switches the
+   live surface from packed CSS columns to an explicit two-column
+   grid so left/full/right choices hold. Narrow screens stack. */
+#sxSentinelRoom [data-room-live].sx-arranged{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px 12px;align-items:start;columns:auto}
+#sxSentinelRoom [data-room-live].sx-arranged>*{min-width:0;width:auto}
+#sxSentinelRoom [data-room-live].sx-arranged>[data-arrange-col="1"]{grid-column:1}
+#sxSentinelRoom [data-room-live].sx-arranged>[data-arrange-col="2"]{grid-column:2}
+#sxSentinelRoom [data-room-live].sx-arranged>[data-arrange-col="0"],
+#sxSentinelRoom [data-room-live].sx-arranged>[data-arrange-bar]{grid-column:1/-1}
+#sxSentinelRoom [data-room-live].sx-arranging>*{outline:1px dashed var(--line-strong);outline-offset:2px;position:relative}
+#sxSentinelRoom .sx-arrange-handle{position:absolute;top:2px;right:4px;z-index:3;cursor:grab;background:var(--paper-2);color:var(--ink);border:1px solid var(--line-strong);border-radius:6px;padding:2px 8px;font-weight:700;touch-action:none}
+#sxSentinelRoom .sx-arrange-handle:active{cursor:grabbing}
+#sxSentinelRoom .sx-arrange-dragging{opacity:.55}
+#sxSentinelRoom .sx-arrange-bar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;border:1px solid var(--focus);border-radius:8px;padding:8px}
+#sxSentinelRoom .sx-arrange-bar textarea{flex:1 1 100%}
+@media(max-width:900px){
+  #sxSentinelRoom [data-room-live].sx-arranged{grid-template-columns:minmax(0,1fr)}
+  #sxSentinelRoom [data-room-live].sx-arranged>*{grid-column:1/-1}
+}
