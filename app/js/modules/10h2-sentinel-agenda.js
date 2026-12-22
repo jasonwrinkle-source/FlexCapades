@@ -1681,11 +1681,21 @@
                 "</p></section>";
         }
         var currentId = opts.currentTopicId || null;
+        /* Agenda's own labels win over live-catalog lookup:
+           a carried agenda must list its topics by name even
+           when this device's catalog differs (2026-12-21). */
+        var agendaLabels = {};
+        (agenda.topics || []).forEach(function (t) {
+            if (t && t.id && t.label) agendaLabels[t.id] = t.label;
+        });
+        function agendaTopicLabel(tid) {
+            return agendaLabels[tid] || topicLabel(tid);
+        }
         var nextLabel = "";
         var ids = agenda.topicIds || [];
         var at = currentId ? ids.indexOf(currentId) : -1;
-        if (at >= 0 && at + 1 < ids.length) nextLabel = topicLabel(ids[at + 1]);
-        else if (at < 0 && ids.length) nextLabel = topicLabel(ids[0]);
+        if (at >= 0 && at + 1 < ids.length) nextLabel = agendaTopicLabel(ids[at + 1]);
+        else if (at < 0 && ids.length) nextLabel = agendaTopicLabel(ids[0]);
         var summaryHtml = "<strong>Agenda — recommended " +
             "topics</strong> · " + ids.length + " topics" +
             (opts.stepLabel ? " · " + esc(opts.stepLabel) : "") +
@@ -1700,13 +1710,29 @@
                 ' style="border-radius:4px;padding:3px 6px;' + (on ? 'outline:2px solid #38bdf8;background:rgba(56,189,248,.10)' : '') + '">' +
                 (st.start != null ? '[' + fmtClock(st.start) + '\u2013' + fmtClock(st.end) + '] ' : '') +
                 '<strong>' + esc(st.activity) + '</strong>' +
-                ((st.topicIds || []).length ? ' — ' + st.topicIds.map(function (tid) {
-                    var label = esc(topicLabel(tid));
-                    return opts.focusable
-                        ? '<button type="button" class="action-btn" data-room-agenda-focus="' + esc(tid) + '"' +
-                          (tid === currentId ? ' aria-current="true"' : '') + '>' + label + '</button>'
-                        : label;
-                }).join(', ') : '') +
+                /* Topics list properly (Jason, 2026-12-21): one
+                   row per topic numbered by its place in the
+                   whole agenda (N of M topics), not comma-joined
+                   buttons inside a step — with ~10 topics in
+                   3 steps, "step 2 of 3" read as the topic's
+                   place and mismatched the widget. */
+                ((st.topicIds || []).length
+                    ? '<ul data-room-agenda-topics style="list-style:none;margin:4px 0;padding:0;display:grid;gap:4px">' +
+                      st.topicIds.map(function (tid) {
+                        var label = esc(agendaTopicLabel(tid));
+                        var pos = ids.indexOf(tid) + 1;
+                        var cur = tid === currentId;
+                        var text = pos + ' of ' + ids.length +
+                            ' · ' + label + (cur ? ' (current)' : '');
+                        return '<li>' + (opts.focusable
+                            ? '<button type="button" class="action-btn" style="width:100%;text-align:left' +
+                              (cur ? ';outline:2px solid #38bdf8' : '') +
+                              '" data-room-agenda-focus="' + esc(tid) + '"' +
+                              (cur ? ' aria-current="true"' : '') +
+                              '>' + text + '</button>'
+                            : text) + '</li>';
+                      }).join('') + '</ul>'
+                    : '') +
                 (st.note ? '<br><span class="safety-hint">' + esc(st.note) + '</span>' : '') + '</li>';
         });
         /* Topics carried without a step still list as recommended. */
@@ -1716,14 +1742,22 @@
         });
         var loose = ids.filter(function (tid) { return !stepped[tid]; });
         if (loose.length) {
-            html += '<li data-room-agenda-loose><strong>Also recommended</strong> — ' +
+            html += '<li data-room-agenda-loose><strong>Also recommended</strong>' +
+                '<ul data-room-agenda-topics style="list-style:none;margin:4px 0;padding:0;display:grid;gap:4px">' +
                 loose.map(function (tid) {
-                    var label = esc(topicLabel(tid));
-                    return opts.focusable
-                        ? '<button type="button" class="action-btn" data-room-agenda-focus="' + esc(tid) + '"' +
-                          (tid === currentId ? ' aria-current="true"' : '') + '>' + label + '</button>'
-                        : label;
-                }).join(', ') + '</li>';
+                    var label = esc(agendaTopicLabel(tid));
+                    var pos = ids.indexOf(tid) + 1;
+                    var cur = tid === currentId;
+                    var text = pos + ' of ' + ids.length + ' · ' +
+                        label + (cur ? ' (current)' : '');
+                    return '<li>' + (opts.focusable
+                        ? '<button type="button" class="action-btn" style="width:100%;text-align:left' +
+                          (cur ? ';outline:2px solid #38bdf8' : '') +
+                          '" data-room-agenda-focus="' + esc(tid) + '"' +
+                          (cur ? ' aria-current="true"' : '') +
+                          '>' + text + '</button>'
+                        : text) + '</li>';
+                }).join('') + '</ul></li>';
         }
         html += '</ol>' + (opts.clock ? '<p class="safety-hint" data-room-clock></p>' : '');
         return sxDisclosureHtml({

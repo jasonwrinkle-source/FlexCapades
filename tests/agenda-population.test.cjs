@@ -30,3 +30,24 @@ assert.ok(src.includes("ui._agendaBindBusy"),
 assert.ok(src.includes("data-room-agenda-empty"),
   "guide drawer explains empty agenda, never blank");
 console.log("agenda-population ok");
+
+/* Topic list/step mismatch (Jason, 2026-12-21): ~10 topics
+   in 3 steps listed as comma buttons; clicking one read
+   "step 2 of 3" as its place. Rows now carry N of M. */
+const many = room.normalizeAgenda({
+  source: "Guide", steps: [
+    { start: 0, end: 300, activity: "Open", topicIds: [] },
+    { start: 300, end: 900, activity: "Middle", topicIds: [] },
+    { start: 900, end: 1800, activity: "Close", topicIds: [] }],
+  topicIds: Array.from({ length: 10 }, (_, i) => "t" + i),
+}, Array.from({ length: 10 },
+  (_, i) => ({ id: "t" + i, label: i === 6 ? "Superheroes" : "T" + i })));
+const preview = room.agendaPreviewHtml(many,
+  { focusable: true, currentTopicId: "t6", currentStepIndex: 1 });
+assert.ok(preview.includes("7 of 10 · Superheroes (current)"),
+  "topic row carries its place in the whole agenda");
+assert.ok(!preview.includes("</button>,"),
+  "no comma-joined topic buttons");
+assert.strictEqual((preview.match(/data-room-agenda-focus=/g) || []).length,
+  10, "every topic is its own row/button");
+console.log("agenda topic-list ok");

@@ -15670,8 +15670,20 @@
             topicHtml += groupOverlayHtml(s);
             topicHtml += visualPanelHtml(s);
         } else {
-            var stepLabel = !reviewing && s.focus && s.agenda && s.focus.stepIndex >= 0
-                ? "Step " + (s.focus.stepIndex + 1) + " of " + s.agenda.steps.length + " · "
+            /* Topic place first, step second (Jason,
+               2026-12-21): clicking e.g. Superheroes among
+               ~10 topics in 3 steps read "Step 2 of 3" as if
+               that were the topic's place. */
+            var topicPos = s.agenda && s.agenda.topicIds
+                ? s.agenda.topicIds.indexOf(q2.id) : -1;
+            var stepLabel = !reviewing && s.focus && s.agenda
+                ? ((topicPos >= 0
+                    ? "Topic " + (topicPos + 1) + " of " +
+                      s.agenda.topicIds.length + " · " : "") +
+                   (s.focus.stepIndex >= 0 &&
+                    s.agenda.steps.length !== s.agenda.topicIds.length
+                    ? "Step " + (s.focus.stepIndex + 1) + " of " +
+                      s.agenda.steps.length + " · " : ""))
                 : "";
             topicHtml += reviewNavHtml(s, q2.id);
             topicHtml += '<div data-room-review-deck data-reviewing="' + reviewing + '">' +
@@ -15800,8 +15812,16 @@
                 focusable: true, clock: true, open: agendaWasOpen,
                 currentTopicId: s.focus ? s.focus.topicId : null,
                 currentStepIndex: s.focus ? s.focus.stepIndex : -1,
-                stepLabel: s.focus && s.agenda && s.focus.stepIndex >= 0
-                    ? "step " + (s.focus.stepIndex + 1) + " of " + s.agenda.steps.length : "" });
+                stepLabel: s.focus && s.agenda &&
+                    s.agenda.topicIds.indexOf(s.focus.topicId) >= 0
+                    ? "topic " +
+                      (s.agenda.topicIds.indexOf(s.focus.topicId) + 1) +
+                      " of " + s.agenda.topicIds.length +
+                      (s.focus.stepIndex >= 0 &&
+                       s.agenda.steps.length !== s.agenda.topicIds.length
+                        ? ", step " + (s.focus.stepIndex + 1) +
+                          " of " + s.agenda.steps.length : "")
+                    : "" });
             /* Room controls first for host/co-host, QR and
                Connect chat AI inside it (Jason, 2026-12-21),
                then widget, floor and the rest.
