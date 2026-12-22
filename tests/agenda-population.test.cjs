@@ -23,6 +23,29 @@ assert.deepStrictEqual(room.collectAgenda().topicIds,
   ["d5", "d6"], "picked topics are the agenda");
 delete window.SX.sxScribeScopeIds;
 assert.strictEqual(room.collectAgenda().topicIds.length, 12);
+/* Agenda 0 again (FK96W7 vs 23-topic X97W2J): timed steps
+   carrying no topics, explicit scope filtering out, and a
+   story form with no topics must all top up, never null. */
+window.SX.sxGetGuidePlayState = () => ({ revision: 1, steps: [
+  { start: 0, end: 300, activity: "Session zero", topicIds: [] },
+  { start: 300, end: 1500, activity: "Campaign", topicIds: [] },
+  { start: 1500, end: 1800, activity: "Debrief", topicIds: [] }] });
+assert.strictEqual(room.collectAgenda().topicIds.length, 12,
+  "timed steps with no topics top up, not agenda 0");
+window.SX.sxGetGuidePlayState = () => ({ revision: 1, steps: [
+  { start: 0, end: 1800, activity: "Guide", topicIds: ["d1", "d2"] }] });
+assert.deepStrictEqual(room.collectAgenda().topicIds, ["d1", "d2"],
+  "timed plan with topics is never padded");
+window.SX.sxGetGuidePlayState = () => null;
+window.SX.sxScribeScopeIds = () => ["nope1", "nope2"];
+assert.strictEqual(room.collectAgenda().topicIds.length, 12,
+  "explicit scope filtering out tops up, not agenda 0");
+delete window.SX.sxScribeScopeIds;
+window.SX.sxScribeStewardContext = () => ({
+  topicIds: [], form: "story", operation: "exploration" });
+assert.strictEqual(room.collectAgenda().topicIds.length, 12,
+  "story form with no topics tops up, not agenda 0");
+window.SX.sxScribeStewardContext = () => null;
 const src = fs.readFileSync(
   "app/js/modules/10h-sentinel-room.js", "utf8");
 assert.ok(src.includes("ui._agendaBindBusy"),

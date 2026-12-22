@@ -4485,11 +4485,28 @@
                     detail: topicIds.length + " topics" });
             }
         }
+        /* Step-carried topics count before deciding to top up:
+           a timed guide whose steps name topics is a real
+           agenda, not an empty one to pad. */
+        topicIds = uniq(topicIds.concat((steps || []).reduce(
+            function (a, st) { return a.concat(st.topicIds || []); }, [])));
         var sessionMinutes = lengthUnit === "minutes" && Number(length) > 0
             ? Number(length) : 30;
         var sessionTarget = Math.max(4, Math.min(24,
             Math.round(sessionMinutes / 2.5)));
-        if (!steps.length && form !== "story" && explicitScopeIds.length < 2 &&
+        /* Agenda 0 again (Jason, 2026-12-21, room FK96W7 vs
+           23-topic X97W2J): the old guard let three states
+           return null with an empty agenda — timed steps
+           carrying no topics, a story form with no topics,
+           and explicit scope IDs that filtered out against
+           the catalog. An explicit pick or timed plan with
+           topics is never padded; an EMPTY agenda always
+           tops up from the catalog doorway pool. */
+        var explicitPickHeld = explicitScopeIds.length >= 2 &&
+            topicIds.length >= 2;
+        var storyHeld = form === "story" && topicIds.length > 0;
+        var timedHeld = steps.length > 0 && topicIds.length > 0;
+        if (!explicitPickHeld && !storyHeld && !timedHeld &&
             topicIds.length < sessionTarget) {
             var catalogIdSet = {};
             (catalog || []).forEach(function (t) {
@@ -7674,7 +7691,10 @@
         opts = opts || {};
         var s = ui.session;
         if (!s || s.role !== "host") return Promise.resolve(null);
-        if (s.focus) return Promise.resolve(s.agenda || null);
+        /* A live focus never blocks filling an EMPTY agenda
+           (FK96W7): only a populated agenda is left alone. */
+        if (s.focus && s.agenda && s.agenda.topicIds.length)
+            return Promise.resolve(s.agenda);
         var agenda = collectAgenda();
         if (!agenda) {
             if (!opts.quiet) status("No Setter/Scribe plan yet — plan in Setter/Scribe and it loads automatically when you enter or start the room.", true);
@@ -12235,12 +12255,37 @@
         }
         return syncHostFocusToMcp(focus);
     }
+    /* Agenda 0 heal (FK96W7): a binding created while the
+       catalog/plan was not ready carried an empty agenda
+       server-side, and reuse/copy never re-collected, so the
+       facilitator bound agenda 0 while another room bound 23.
+       Every reuse and prompt copy re-collects an empty agenda
+       and forwards it before the prompt is built. */
+    function ensureAgendaForMcp(s) {
+        if (!s || s.role !== "host") return null;
+        if (s.agenda && s.agenda.topicIds.length) return s.agenda;
+        var boundAgenda = collectAgenda();
+        if (boundAgenda) {
+            s.agenda = boundAgenda;
+            s.questions = agendaQuestions(boundAgenda);
+            s.lobby = false;
+            if (s.info) {
+                s.info.agenda = boundAgenda;
+                s.info.questions = s.questions;
+                s.info.lobby = false;
+            }
+            forwardAgendaToMcp();
+        }
+        return boundAgenda;
+    }
     function createMcpBinding(opts) {
         opts = opts || {};
         /* Idempotent: a live binding is reused, and concurrent
            copies share one in-flight creation — never duplicates. */
-        if (ui.mcp && ui.mcp.bindingCode && !ui.mcp.stopped)
+        if (ui.mcp && ui.mcp.bindingCode && !ui.mcp.stopped) {
+            ensureAgendaForMcp(ui.session);
             return Promise.resolve(ui.mcp);
+        }
         if (ui._mcpCreatePromise) return ui._mcpCreatePromise;
         var s = ui.session;
         if (!s || (s.role !== "host" && !isBreakoutFacilitator(s))) {
@@ -12261,11 +12306,7 @@
             status(ui.mcp.error, true);
             return Promise.resolve(null);
         }
-        if (s.role === "host" && (!s.agenda || !s.agenda.topicIds.length)) {
-            var boundAgenda = collectAgenda();
-            if (boundAgenda) { s.agenda = boundAgenda; s.questions = agendaQuestions(boundAgenda); s.lobby = false;
-                if (s.info) { s.info.agenda = boundAgenda; s.info.questions = s.questions; s.info.lobby = false; } }
-        }
+        ensureAgendaForMcp(s);
         var payload = mcpCreatePayload(s, identity.uuid || null);
         status("Connecting chat AI…");
         ui._mcpCreatePromise = mcpPost(payload).then(function (res) {
@@ -12362,6 +12403,7 @@
         var blockedMsg = "Clipboard copy blocked — the chat-AI prompt is shown below; copy it manually into the chat.";
         var fallbackSel = s.role === "host" ? "[data-room-mcp-fallback]" : "[data-room-breakout-fallback]";
         function promptText() {
+            ensureAgendaForMcp(s);
             var m = ui.mcp;
             var text = mcpPromptText(m.bindingCode, m.skin || roomSkin(s), mcpAgendaPayload(s),
                 { serverContract: m.serverContract, roomCode: m.mcpRoomCode,
@@ -16897,7 +16939,7 @@
            whole session. While host has no agenda and no live
            focus, retry quietly at most every 15s; bindAgenda
            itself no-ops when nothing is collectable. */
-        if (s.role === "host" && !s.agenda && !s.focus &&
+        if (s.role === "host" && !(s.agenda && s.agenda.topicIds.length) &&
             !ui._agendaBindBusy &&
             Date.now() - (ui._agendaBindAt || 0) > 15000) {
             ui._agendaBindAt = Date.now();
