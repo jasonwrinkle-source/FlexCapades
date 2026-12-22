@@ -90,7 +90,7 @@ console.log("control-homes: ok");
   assert.ok(!room.includes("data-room-conversation-drawer"),
     "no Conversation disclosure in main column");
   assert.ok(room.includes("function respondHtml(s)") &&
-    room.includes("facilitatorContactHtml(s) + whisperHtml(s) + ixHtml(s)") &&
+    room.includes("messageHtml(s) + ixHtml(s)") &&
     room.includes('getElementById("gwRespondSlot")'),
     "response forms render into Respond side drawer slot");
   assert.ok(room.includes("pulseHtml(s) +\n            privateAskHtml(s)"),
@@ -110,7 +110,7 @@ console.log("control-homes: ok");
   assert.ok(css2.includes(".respond-drawer-handle{top:calc(46% + 264px)") &&
     css2.includes(".respond-drawer.is-open"),
     "Respond handle stacked below Guide, open shrinks main");
-  assert.ok(!room.includes("tabletopHtml(s) + facilitatorContactHtml(s)"),
+  assert.ok(!room.includes("tabletopHtml(s) + messageHtml(s)"),
     "conversation boxes not scattered below tabletop");
   assert.strictEqual((room.match(/<textarea data-room-facilitator-text/g) || []).length, 1,
     "exactly one facilitator text field");

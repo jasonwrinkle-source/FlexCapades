@@ -6663,15 +6663,26 @@
                 ev.preventDefault(); ev.stopPropagation();
                 clearPulse();
             }
-            else if (t.matches("[data-room-send-private-ask]")) {
-                var pta = card.querySelector("[data-room-private-ask-text]");
-                if (pta && pta.value.trim()) { sendPrivateAsk(pta.value); pta.value = ""; }
-                else status("Write your private question first.", true);
-            }
-            else if (t.matches("[data-room-send-comment]")) {
-                var cta = card.querySelector("[data-room-comment-text]");
-                if (cta && cta.value.trim()) { sendRoomComment(cta.value, { source: "typed" }); cta.value = ""; }
-                else status("Write or speak a comment first.", true);
+            else if (t.matches("[data-room-send-message],[data-room-send-message-question]")) {
+                var mta = card.querySelector("[data-room-whisper-text]");
+                var msel = card.querySelector("[data-room-message-target]");
+                var mto = msel ? msel.value : "__host_facilitator__";
+                if (!mta || !mta.value.trim()) {
+                    status("Write the message first.", true);
+                } else if (mto === "__host_facilitator__") {
+                    sendRoomComment(mta.value, { source: "typed" }); mta.value = "";
+                } else if (mto === "__steward__") {
+                    sendPrivateAsk(mta.value); mta.value = "";
+                } else {
+                    var mdraft = mta.value, mowner = ui.session;
+                    t.disabled = true;
+                    sendWhisper(mto === "__private_reply__" ? null : mto, mdraft,
+                        t.hasAttribute("data-room-send-message-question")).then(function (result) {
+                        t.disabled = false;
+                        var mfield = card.querySelector("[data-room-whisper-text]");
+                        if (result.ok && mowner === ui.session && mfield && mfield.value === mdraft) mfield.value = "";
+                    });
+                }
             }
             else if (t.matches("[data-private-answer]")) {
                 var answerId = t.getAttribute("data-private-answer");
@@ -6688,20 +6699,6 @@
                         renderLive(true);
                     });
                 }
-            }
-            else if (t.matches("[data-room-send-whisper]")) {
-                var wta = card.querySelector("[data-room-whisper-text]");
-                var wsel = card.querySelector("[data-room-whisper-target]");
-                if (wta && wta.value.trim()) {
-                    var draft = wta.value, owner = ui.session;
-                    t.disabled = true;
-                    sendWhisper(wsel ? wsel.value : null, draft, t.hasAttribute("data-private-question")).then(function (result) {
-                        t.disabled = false;
-                        var field = card.querySelector("[data-room-whisper-text]");
-                        if (result.ok && owner === ui.session && field && field.value === draft) field.value = "";
-                    });
-                }
-                else status("Write the private word first.", true);
             }
             else if (t.matches("[data-ix-action]")) ixClick(t);
             else if (t.matches("[data-room-tabletop-choice]")) {
@@ -6862,6 +6859,19 @@
         card.addEventListener("change", function (ev) {
             var t = ev.target;
             if (!ui.session || !t || !t.matches) return;
+            if (t.matches("[data-room-message-target]")) {
+                var qbtn = card.querySelector("[data-room-send-message-question]");
+                if (qbtn) qbtn.hidden = !(t.value !== "__host_facilitator__" &&
+                    t.value !== "__steward__" && t.value !== "__private_reply__");
+                var pline = card.querySelector("[data-room-message-privacy]");
+                if (pline) pline.textContent =
+                    t.value === "__steward__"
+                        ? "Steward = AI alone. The host does not see this; only a count reaches the relay phone."
+                    : t.value === "__host_facilitator__"
+                        ? "Host + facilitator = both see it. Recorded on your device and in your receipt."
+                        : "Private word = sealed to that one phone; never broadcast, never sent to AI.";
+                return;
+            }
             if (t.matches("[data-room-heat-share]")) {
                 setShareHeat(!!t.checked);
                 return;
@@ -8524,6 +8534,7 @@
             room_id: m.bindingId, host_secret: m.hostSecret,
             seat_id: ask.senderId, name: ask.name, kind: ask.kind || "question",
             anonymous: !!ask.anonymous, topic_id: ask.topicId,
+            audience: "steward_only",
             text: ask.text, client_ask_id: ask.clientId
         }).catch(function () { return null; });
     }
@@ -8563,7 +8574,7 @@
             }) : Promise.reject({ error: "facilitator phone not reachable yet" });
         }
         return send.then(function () {
-            status("Private question sent to the facilitator AI only — not shown to the group or the host screen.");
+            status("Sent to the Steward (AI alone) — the host does not see it.");
             renderLive(true);
             return { ok: true, ask: ask };
         }).catch(function (e) {
@@ -9652,40 +9663,51 @@
     function respondHtml(s) {
         if (s.role !== "host" && !s.admitted) return "";
         return '<div class="sx-respond-stack" data-room-respond-forms>' +
-            facilitatorContactHtml(s) + whisperHtml(s) + ixHtml(s) +
+            messageHtml(s) + ixHtml(s) +
             followupHtml(s) + '</div>';
     }
 
-    /* One grouped facilitator-contact area (Jason, 2026-12-21):
-       comment and private ask share ONE text entry — type once,
-       the button chooses the channel, and the privacy line at
-       the buttons makes the distinction unmistakable at the
-       send moment. The shared field carries both legacy data
-       attributes so existing send/draft handlers read it. */
-    function facilitatorContactHtml(s) {
+    /* One message form (Jason, 2026-12-21): contact the
+       facilitator and private word are the same form — the
+       recipient pulldown chooses. Host + facilitator = comment
+       (host and facilitator see it). Steward = AI alone, host
+       does not see it (private ask, server-enforced
+       steward_only, count only to the relay phone). A person =
+       private word, sealed pairwise to that phone. Veiled
+       senders stay anonymous on every channel. */
+    function messageHtml(s) {
         if (s.role !== "host" && !s.admitted) return "";
         var contactOpen = false;
         try { contactOpen = sxLocalStore().get("sxFacilitatorDisclosureOpen") === "1"; } catch (e) { /* storage unavailable: default stands */ }
+        var targets = whisperTargets(s);
+        var options = '<option value="__host_facilitator__">Host + facilitator</option>' +
+            '<option value="__steward__">Steward \u2014 AI alone (host does not see)</option>' +
+            (targets.length ? targets.map(function (id) {
+                var m = s.members[id];
+                return '<option value="' + esc(id) + '">Private word: ' +
+                    esc(m && !m.veil ? m.name : "a participant") + "</option>";
+            }).join("")
+            : '<option value="__private_reply__">Private word: host / co-host</option>');
         return '<details class="sentinel-disclosure" data-room-facilitator-disclosure' +
             (contactOpen ? " open" : "") +
-            '><summary data-ui-tooltip="Comment (host and facilitator see it) or ask privately (only the AI sees it) — one field, the button chooses.">Contact the facilitator</summary>' +
-            '<section data-room-facilitator-contact aria-label="Contact the facilitator">' +
-            commentHtml(s) +
-            '<textarea data-room-facilitator-text data-room-comment-text data-room-private-ask-text rows="2" maxlength="1000" style="width:100%" ' +
-            'placeholder="Type once — then choose how it is sent" aria-label="Message for the facilitator"></textarea>' +
+            '><summary data-ui-tooltip="One form: Host + facilitator (both see it), Steward AI alone (host does not see it), or a private word sealed to one person.">Message \u2014 host, Steward, or private word</summary>' +
+            '<section data-room-facilitator-contact aria-label="Message host, Steward, or a person privately">' +
+            commentHtml(s) + whisperListHtml(s) +
+            '<div class="safety-row"><label class="safety-field"><span>To</span>' +
+            '<select data-room-message-target data-room-whisper-target aria-label="Message recipient">' +
+            options + "</select></label></div>" +
+            '<textarea data-room-facilitator-text data-room-comment-text data-room-private-ask-text data-room-whisper-text rows="2" maxlength="1000" style="width:100%" ' +
+            'placeholder="Type once \u2014 the recipient chooses who sees it" aria-label="Message"></textarea>' +
             '<div class="safety-row">' +
-            '<button type="button" class="action-btn primary" data-room-send-comment ' +
-            'data-ui-tooltip="Comment: the host and facilitator see it' +
-            (s.veil ? ", sent anonymously (Veil on)" : ", sent as " + esc(s.name || "you")) +
-            '. Recorded on your device and in your receipt.">Send comment</button>' +
-            '<button type="button" class="action-btn" data-room-send-private-ask ' +
-            'data-ui-tooltip="Private ask: only the AI sees it' +
-            (s.veil ? ", sent anonymously (Veil on)" : "") +
-            '. Not broadcast, not spoken, not shown on the host screen. The facilitator phone relays it sealed.">Ask privately</button>' +
+            '<button type="button" class="action-btn primary" data-room-send-message ' +
+            'data-ui-tooltip="Sends to the recipient chosen above; the line below states exactly who sees it.">Send</button>' +
+            (targets.length ? '<button type="button" class="action-btn" data-room-send-message-question hidden ' +
+            'data-ui-tooltip="Private question to that person; their reply stays between your two devices.">Ask privately</button>' : "") +
             '</div>' +
-            '<p class="safety-hint" data-room-facilitator-privacy>Comment = host &amp; facilitator see it' +
+            '<p class="safety-hint" data-room-facilitator-privacy data-room-message-privacy>' +
+            'Host + facilitator = both see it' +
             (s.veil ? " (anonymous, Veil on)" : " as " + esc(s.name || "you")) +
-            ' · Ask privately = only the AI sees it, never the host screen.</p>' +
+            ' \u00b7 Steward = AI alone, host does not see it \u00b7 Private word = sealed to that one phone.</p>' +
             '</section></details>';
     }
 
@@ -13734,7 +13756,7 @@
         });
     }
 
-    function whisperHtml(s) {
+    function whisperListHtml(s) {
         if (s.role !== "host" && !s.admitted) return "";
         var targets = whisperTargets(s);
         var list = (s.whispers || []).length
@@ -13755,23 +13777,7 @@
                     : "<strong>" + esc(w.name) + "</strong> → you") + (w.question ? " · Private question" : "") +
                     (original ? " · Re “"+esc(original.text.slice(0,60))+"”" : "") + ": " + esc(w.text) + response + "</li>";
               }).join("") + "</ul>" : "";
-        var compose = "";
-        if (targets.length) {
-            compose = '<div class="safety-row"><label class="safety-field"><span>To</span>' +
-                '<select data-room-whisper-target>' + targets.map(function (id) {
-                    var m = s.members[id];
-                    return '<option value="' + esc(id) + '">' +
-                        esc(m && !m.veil ? m.name : "a participant") + "</option>";
-                }).join("") + "</select></label></div>";
-        }
-        return '<details class="sentinel-disclosure" data-room-whisper-disclosure><summary data-ui-tooltip="Sealed to one phone; never broadcast."><strong>Private word</strong></summary><div data-room-whisper-panel>' +
-            list + compose +
-            '<textarea data-room-whisper-text rows="2" maxlength="1000" style="width:100%" ' +
-            'placeholder="' + (targets.length ? "Only they will read this" : "Private reply to the host / co-host / facilitator") +
-            '" aria-label="Private word"></textarea>' +
-            '<div class="safety-row"><button type="button" class="action-btn" data-room-send-whisper>Send private word</button>' +
-            (targets.length ? '<button type="button" class="action-btn" data-room-send-whisper data-private-question>Ask privately</button>' : "") +
-            '</div><small>Type or paste a question here. Replies stay between these two devices and are not sent to AI.</small></div></details>';
+        return list ? '<div data-room-whisper-panel>' + list + "</div>" : "";
     }
     /* Tabletop first slice (2026-12-19): DM panels/choices/dice.
        Seat items sealed pairwise to that phone; party room-sealed.
@@ -14252,12 +14258,11 @@
             'data-ui-tooltip="Recorded on your device and ' +
             'in your receipt." aria-label="Comment to ' +
             "the facilitator: recorded on your device " +
-            'and in your receipt.">Comment to the ' +
-            'facilitator</strong> / <strong tabindex="0" ' +
+            'and in your receipt.">Host + facilitator</strong> / <strong tabindex="0" ' +
             'data-ui-tooltip="Only the AI sees it. Not ' +
             "broadcast, not spoken, not shown on the " +
             'host screen." ' +
-            'aria-label="Ask the facilitator privately: ' +
+            'aria-label="Steward, AI alone: ' +
             "only the AI sees " +
             "it. Not broadcast, not spoken, not shown " +
             'on the host screen.">Ask the facilitator ' +

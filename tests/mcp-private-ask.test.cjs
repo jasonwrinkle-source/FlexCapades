@@ -44,8 +44,18 @@ pin("relay no display", room.includes("privateAskRelayCount")
   && room.includes("text is never shown here"));
 pin("answer routed pairwise", room.includes("dispatchPrivateAnswerAsHost")
   && room.includes('s.post("private-answer"'));
-pin("ui panel", room.includes("Ask the facilitator privately")
-  && room.includes("data-room-send-private-ask"));
+pin("ui panel", room.includes("Steward")
+  && room.includes('value="__steward__"')
+  && room.includes('value="__host_facilitator__"'));
+pin("steward_only forced server-side",
+  mod.includes("'audience' => 'steward_only'")
+  && room.includes('audience: "steward_only"'));
+pin("host sync counts only",
+  mod.includes("function cap_private_ask_sync_state")
+  && !mod.slice(mod.indexOf("function cap_private_ask_sync_state"),
+      mod.indexOf("function cap_answer_private_ask")).includes("['text']"));
+pin("answer text scrubbed after ack",
+  lib.includes("Steward privacy: once the relay acks"));
 pin("no record_note path", !mod.includes("record_note(")
   && mod.includes("never record_note material"));
 if (failures) { console.error(failures + " failures"); process.exit(1); }

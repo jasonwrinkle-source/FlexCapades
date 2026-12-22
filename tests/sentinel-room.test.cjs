@@ -1536,7 +1536,7 @@ const room = require("../app/js/modules/10h-sentinel-room.js");
   assert.ok(!roomSrc.includes("data-room-push-talk"), "no duplicate hold-to-talk button");
   assert.ok(!roomSrc.includes("data-room-close>Close room"), "no Close room button; room persists");
   assert.match(roomSrc, /data-room-leave[^>]*>Leave room/, "Leave remains");
-  assert.match(roomSrc, /data-room-send-comment/);
+  assert.match(roomSrc, /data-room-send-message/);
   assert.match(roomSrc, /SpeechRecognition/, "voice capture with text fallback");
   assert.match(roomSrc, /host_comment/, "host forwards comments to MCP record");
   assert.strictEqual(room.normalizeRoomComment({ text: "  hello   room " }).text, "hello room");

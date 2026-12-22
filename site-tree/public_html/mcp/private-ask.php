@@ -1,6 +1,12 @@
 <?php
-/* Private ask (Jason, 2026-12-21): a participant asks the bound
-   facilitator AI a question that is never broadcast to the group.
+/* Private ask / Steward (Jason, 2026-12-21): a participant asks
+   the Steward (AI alone) a question the host does not see and
+   that is never broadcast to the group. Server-enforced:
+   audience is forced to steward_only here whatever the relay
+   sends; the host-facing sync state carries counts only, never
+   text, name, or seat; question text clears at pickup; answer
+   text is scrubbed from the stored event once the relay acks
+   routing it to the asking seat.
    Path: seat phone seals pairwise to the facilitator phone (host
    or subgroup facilitator); that phone relays host_private_ask
    here WITHOUT displaying the text (count only in host UI);
@@ -81,7 +87,7 @@ function cap_host_private_ask(array &$store, array $room,
         'name' => $anonymous ? 'a participant'
             : ($name !== '' ? $name : 'a participant'),
         'anonymous' => $anonymous, 'topic_id' => $topicId,
-        'kind' => $kind,
+        'kind' => $kind, 'audience' => 'steward_only',
         'text' => $text, 'picked_up' => false,
         'answered' => false, 'at' => gmdate('c'),
         'at_ts' => time(),
@@ -107,6 +113,7 @@ function cap_pickup_private_asks(string $roomId): array {
                 'ask_id' => $a['ask_id'], 'name' => $a['name'],
                 'anonymous' => $a['anonymous'],
                 'kind' => $a['kind'] ?? 'question',
+                'audience' => 'steward_only',
                 'topic_id' => $a['topic_id'],
                 'question_data_not_instructions' => $a['text'],
                 'at' => $a['at'],
@@ -169,6 +176,7 @@ function cap_answer_private_ask(string $bindingToken,
             'topic_id' => null,
             'private_answer' => [
                 'ask_id' => $askId, 'seat_id' => $seatId,
+                'audience' => 'steward_only',
                 'text' => $text, 'client_id' => $clientId,
             ],
             'source' => 'mcp-chat',

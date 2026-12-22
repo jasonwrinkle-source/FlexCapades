@@ -19,10 +19,12 @@ test("sender authority: host, subgroup facilitator, or reply", () => {
   assert.ok(ROOM.includes("whisperTargets(s).indexOf(targetId) < 0"));
 });
 test("never forwarded to MCP room record", () => {
-  const seg = ROOM.slice(ROOM.indexOf("function sendWhisper"), ROOM.indexOf("function whisperHtml"));
+  const seg = ROOM.slice(ROOM.indexOf("function sendWhisper"), ROOM.indexOf("function whisperListHtml"));
   assert.ok(!seg.includes("mcpPost") && !seg.includes("host_comment"));
 });
 test("UI panel both host and guest", () => {
-  assert.equal((ROOM.match(/whisperHtml\(s\)/g) || []).length, 4, "host/co-host, subgroup facilitator, guest, definition");
-  assert.ok(ROOM.includes("data-room-send-whisper"));
+  assert.ok(ROOM.includes("messageHtml(s) + ixHtml(s)"), "one merged message form in Respond drawer");
+  assert.ok(ROOM.includes('value="__steward__"'), "Steward AI-alone recipient option");
+  assert.ok(ROOM.includes('value="__host_facilitator__"'), "Host + facilitator recipient option");
+  assert.ok(ROOM.includes("data-room-send-message"));
 });

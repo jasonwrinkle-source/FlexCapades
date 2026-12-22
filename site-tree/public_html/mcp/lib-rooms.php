@@ -1971,6 +1971,17 @@ function cap_host_ack(array &$store, array $room, string $roomId, array $body): 
     // request the host already moved past.
     if ($seq > 0 && $seq <= $room['seq'] && $prior !== 'superseded') {
         $store['rooms'][$roomId]['decisions'][(string)$seq] = $decision;
+        // Steward privacy: once the relay acks routing a private
+        // answer to its seat, scrub the text server-side so no
+        // later host poll can retrieve it.
+        foreach ($store['rooms'][$roomId]['events'] as $ei => $ev2) {
+            if ((int)($ev2['seq'] ?? 0) === $seq
+                && ($ev2['type'] ?? '') === 'private_answer'
+                && isset($ev2['private_answer']['text'])) {
+                $store['rooms'][$roomId]['events'][$ei]
+                    ['private_answer']['text'] = '';
+            }
+        }
         if ($decision === 'reject') {
             foreach ($store['rooms'][$roomId]['events'] as $ei => $ev2) {
                 if ((int)($ev2['seq'] ?? 0) === $seq
@@ -2091,6 +2102,10 @@ function cap_room_host_action(string $action, array $body): void {
         foreach ($room['events'] as $event) {
             if ($event['seq'] > $since) {
                 $event['decision'] = $room['decisions'][(string)$event['seq']] ?? null;
+                if (($event['type'] ?? '') === 'private_answer'
+                    && $event['decision'] !== null) {
+                    $event['private_answer']['text'] = '';
+                }
                 $events[] = $event;
             }
         }

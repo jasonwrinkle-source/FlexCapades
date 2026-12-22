@@ -90,7 +90,7 @@ test("browser question and targeted answer use only the sealed phone relay, with
         require("node:fs").readFileSync("app/js/modules/10h9-sentinel-share-consent.js","utf8")+
         require("node:fs").readFileSync("app/js/modules/10h8-sentinel-crypto.js","utf8")+
         require("node:fs").readFileSync("app/js/modules/10h-sentinel-room.js","utf8")
-            .replace("module.exports = api;","module.exports = {api,sendWhisper,whisperHtml};");
+            .replace("module.exports = api;","module.exports = {api,sendWhisper,messageHtml};");
     const envelopes=[];
     const context={module:{exports:{}},crypto,TextEncoder,TextDecoder,URL,btoa,atob,
         fetch:async (url,req)=>{
@@ -102,7 +102,7 @@ test("browser question and targeted answer use only the sealed phone relay, with
         }};
     require("node:vm").runInNewContext(src,context);
     context.window={location:{href:"https://example.invalid/"}};
-    const {api:room,sendWhisper,whisperHtml}=context.module.exports;
+    const {api:room,sendWhisper,messageHtml}=context.module.exports;
     const host=new room.Session("host"), guest=new room.Session("client");
     host.pair=await room.makeKeyPair();
     guest.pair=await room.makeKeyPair();
@@ -111,13 +111,15 @@ test("browser question and targeted answer use only the sealed phone relay, with
     guest.info={hostPub:await room.exportPub(host.pair)};
     host.members[guest.me]={admitted:true,name:"Guest",pub:await room.exportPub(guest.pair)};
     room._ui.session=host;
-    assert.match(whisperHtml(host),/Ask privately/);
+    assert.match(messageHtml(host),/Ask privately/);
+    assert.match(messageHtml(host),/Steward/);
+    assert.match(messageHtml(host),/Host \+ facilitator/);
     assert.ok((await sendWhisper(guest.me,"<sample-secret>",true)).ok);
     await guest.handle(envelopes[0]);
     const q=guest.whispers[0];
     assert.equal(q.text,"<sample-secret>");
-    assert.match(whisperHtml(guest),/Reply only to/);
-    assert.doesNotMatch(whisperHtml(guest),/<sample-secret>/);
+    assert.match(messageHtml(guest),/Reply only to/);
+    assert.doesNotMatch(messageHtml(guest),/<sample-secret>/);
     room._ui.session=guest;
     assert.equal((await sendWhisper("other","sample-secret",false,q)).ok,false);
     assert.ok((await sendWhisper(host.me,"sample-secret reply",false,q)).ok);

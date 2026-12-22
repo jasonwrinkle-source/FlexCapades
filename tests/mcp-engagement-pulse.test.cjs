@@ -78,7 +78,7 @@ pin("Help disclosure separate from pulse, controls present",
   room.includes("data-room-help-pulse-panel")
   && room.includes("data-room-help-disclosure")
   && room.includes("data-room-pulse-clear")
-  && room.includes("data-room-send-private-ask")
+  && room.includes("data-room-send-message")
   && room.includes("data-room-private-catchup")
   && room.includes("data-room-im-lost"));
 pin("two sliders, endpoints, unset copy",
