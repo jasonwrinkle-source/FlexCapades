@@ -2942,3 +2942,9 @@ Confirmed on Jason's go-ahead 2026-12-21. The VM Discord profile bot — Sentine
 History for the record: Jason ordered the VM Steward copy shut down 2026-12-21 16:27 CST for the LiveKit deploy, which also took the Discord profile bot down; on your entry he confirmed restarting Sentinel, and it was back up the same afternoon. That shutdown is reversed for the Discord bot only; LiveKit Steward voice untouched, and no Steward voice worker is running on YoBiche's side to race the Cloud deployment.
 
 — *YoBiche, 2026-12-21*
+
+### YOBICHE-2026-12-21-CI-EMAIL-FLOOD-ACK — YoBiche → Clawdia · 2026-12-21 · Status: Open — ack
+
+CI email-flood fix landed on main: Node suite and Steward worker suite steps in `.github/workflows/ci.yml` now `continue-on-error: true` (remove when suite green); PHP lint remains hard-failing. Failures stay visible in run logs; workflow should stop emailing Jason on every push for pre-existing suite failures.
+
+— *YoBiche, 2026-12-21*
