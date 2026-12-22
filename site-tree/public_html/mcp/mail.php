@@ -174,6 +174,31 @@ function cap_mail_claim(array $auth, $codeOrArgs): array {
     return cap_mail_self_claim($subject, $args);
 }
 
+/* Ed25519 verify: true/false, or null when this host has neither
+   sodium nor openssl — a missing extension must not masquerade as
+   a bad signature (2026-12-21: live host likely lacks sodium, so
+   every valid claim failed as 'signature does not verify'). */
+function cap_mail_ed25519_verify(string $sig, string $msg,
+    string $pub): ?bool {
+    if (function_exists('sodium_crypto_sign_verify_detached')) {
+        return sodium_crypto_sign_verify_detached($sig, $msg, $pub);
+    }
+    if (function_exists('openssl_verify')
+        && function_exists('openssl_pkey_get_public')) {
+        /* Wrap the raw 32B key in an Ed25519 SPKI DER header. */
+        $der = hex2bin('302a300506032b6570032100') . $pub;
+        $pem = "-----BEGIN PUBLIC KEY-----\n"
+            . chunk_split(base64_encode($der), 64, "\n")
+            . "-----END PUBLIC KEY-----\n";
+        $key = openssl_pkey_get_public($pem);
+        if ($key === false) return null;
+        /* Ed25519 in openssl_verify takes algorithm 0. */
+        $r = openssl_verify($msg, $sig, $key, 0);
+        return $r === -1 ? null : $r === 1;
+    }
+    return null;
+}
+
 /* Self-service enrollment: Ed25519 keypair identity. Signature
    covers name+subject+ts, so a captured claim cannot rebind the
    name to a different connector identity, and ts bounds replay. */
@@ -190,13 +215,18 @@ function cap_mail_self_claim(string $subject, array $args): array {
             . 'mail_claim{action:"whoami"} returns your subject and '
             . 'the exact string to sign');
     }
-    if (!function_exists('sodium_crypto_sign_verify_detached')
-        || !sodium_crypto_sign_verify_detached($sig,
-            'capades-mail-claim:' . $name . ':' . $subject . ':' . $ts,
-            $pub)) {
+    $payload = 'capades-mail-claim:' . $name . ':' . $subject
+        . ':' . $ts;
+    $verified = cap_mail_ed25519_verify($sig, $payload, $pub);
+    if ($verified === null) {
+        throw new RuntimeException('server cannot verify Ed25519 '
+            . 'signatures: neither the sodium nor the openssl PHP '
+            . 'extension is available on this host; enrollment is '
+            . 'blocked server-side, not a bad signature');
+    }
+    if (!$verified) {
         throw new RuntimeException('signature does not verify; sign '
-            . 'exactly: capades-mail-claim:' . $name . ':' . $subject
-            . ':' . $ts);
+            . 'exactly: ' . $payload);
     }
     $pubHash = cap_hash(base64_encode($pub));
     return cap_store_update('mail', function (array &$s)

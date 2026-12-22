@@ -172,3 +172,16 @@ test("owner tier: Jason agents marked as him, pending powers held", () => {
   assert.equal(fullPowers({ tier: "owner" }), true);
   assert.equal(fullPowers({ tier: "stranger" }), false);
 });
+
+test("ed25519 verify: openssl fallback, missing ext distinct error", () => {
+  for (const k of ["function cap_mail_ed25519_verify",
+      "openssl_verify($msg, $sig, $key, 0)",
+      "302a300506032b6570032100",
+      "neither the sodium nor the openssl PHP",
+      "not a bad signature",
+      "$verified === null"]) {
+    assert.ok(mail.includes(k), k);
+  }
+  assert.ok(!mail.includes("!function_exists('sodium_crypto_sign_verify_detached')\n        ||"),
+    "missing sodium no longer reports as bad signature");
+});
