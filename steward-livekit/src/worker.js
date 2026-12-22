@@ -388,16 +388,8 @@ class WorkerManager {
     const seats = cleanSeats(hasSeats ? u.seats : {});
     /* A Veiled transition in group voice only anonymizes; in a
        private scope it ends the session (server gate parity). */
-    if (s.session.private) {
-      const owner = s.session.ownerSeat;
-      if (seats[owner] && seats[owner].veiled === true) {
-        this.log("facilitator_cap_stop", key,
-          "private_veiled_refused");
-        await this.stop(u.room, u.scope);
-        return { ok: true, cancelled: true, key,
-          reason: "private_veiled_refused" };
-      }
-    }
+    /* Veiled owner stays anonymous in private voice; name
+       already stripped at seat admission. */
     if (hasSeats)
       for (const id of Object.keys(s.seatMeta))
         if (!seats[id] || seats[id].consentGranted !== true)

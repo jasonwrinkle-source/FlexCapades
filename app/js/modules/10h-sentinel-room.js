@@ -11016,13 +11016,12 @@
             'exactly who sees it.">Send</button>' +
             '<button type="button" class="action-btn" ' +
             "data-room-send-message-voice" +
-            hide(selected === "__steward__" || person ||
-                selected === "__private_reply__") +
+            "" +
             ' data-ui-tooltip="Full-duplex private voice ' +
             "with the chosen recipient — no hold-to-talk. " +
             'Room audio ducks to background.">' +
             (ui.pairVoice || ui.voiceHelp
-                ? "End private voice" : "Voice") + "</button>" +
+                ? "End private voice" : "Private voice") + "</button>" +
             (ui._privateCatchupOffer
                 ? '<button type="button" class="action-btn" ' +
                   "data-room-private-catchup-offer " +
@@ -12399,7 +12398,14 @@
         if (m.stopped) head = "Chat AI sync stopped" + (m.stopReason ? ": " + m.stopReason : ".");
         var bits = [head, focusText];
         if (m.serverContract && m.mcpRoomCode) {
-            bits.push("MCP room code: " + m.mcpRoomCode + " (the connection secret rides in the copied prompt).");
+            /* Two codes, one room (Jason, 2026-12-22): people
+               join with the short room code; the chat AI binds
+               with this longer code from the copied prompt.
+               Label both so they never read as two rooms. */
+            var joinCode = ui.session && ui.session.code;
+            bits.push("Same room, two codes: people join with room code " +
+                (joinCode || "?") + "; chat AI code " + m.mcpRoomCode +
+                " is only for the facilitator prompt (secret rides in it).");
         } else if (m.bindingCode) bits.push("Connection code: " + m.bindingCode + ".");
         if (m.error) bits.push(m.error);
         return bits.join(" ");
@@ -14433,11 +14439,9 @@
             status("Private voice is not available for this map.", true);
             return;
         }
-        if (s.veil || voiceConsentSeatVeiled(s, s.me)) {
-            status("Private voice needs an unveiled seat. " +
-                "Use text help, or unveil first.", true);
-            return;
-        }
+        /* Veiled seat may still talk privately to Steward,
+           heard anonymously (Jason, 2026-12-22): one seat,
+           one device, full-duplex, not text-only. */
         var scope = privateHelpScope(s), sid = s.voice.sessionId;
         if (!scope) { status("Private voice unavailable.", true); return; }
         status("Starting private voice — just you and the AI; " +
@@ -14910,8 +14914,13 @@
                         "function" ? Array.from(pubs.values()) :
                         Object.values(pubs));
                     (list || []).forEach(function (pub) {
+                        /* Only the facilitator bridge track
+                           itself doubles the monitor; the
+                           Steward agent track subscribed must
+                           not suppress it (2026-12-22 live:
+                           Stop+hearing, facilitator inaudible). */
                         if (pub && pub.isSubscribed &&
-                                /agent|facilitator/i.test(
+                                /facilitator/i.test(
                                     String(part.identity || "") +
                                     " " + String(pub.trackName ||
                                         pub.name || "")))

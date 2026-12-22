@@ -922,7 +922,7 @@ function recordVoiceGate($db, $sessionId, $skin, $cleanSeats, $now) {
 /* Derive the private-voice gate from server records only:
    session skin + seat Veil state, both host-authenticated.
    Unknown state fails closed. Returns the server skin. */
-function privateGateSkinOrFail($db, $sessionId, $seat, $sessionSkin) {
+function privateGateSkinOrFail($db, $sessionId, $seat, $sessionSkin, $allowVeiled = false) {
     $stmt = $db->prepare('SELECT veiled FROM voice_seat_state
         WHERE session_id = :sid AND seat = :seat');
     $stmt->bindValue(':sid', $sessionId, SQLITE3_TEXT);
@@ -933,7 +933,7 @@ function privateGateSkinOrFail($db, $sessionId, $seat, $sessionSkin) {
         vfail(403, 'Private voice gate state is not established for this seat.',
             ['code' => 'private_gate_unknown']);
     }
-    if (intval($rec['veiled']) === 1) {
+    if (!$allowVeiled && intval($rec['veiled']) === 1) {
         vfail(403, 'Private voice needs an unveiled seat.',
             ['code' => 'private_veiled_refused']);
     }
@@ -1547,8 +1547,10 @@ if ($action === 'private_start' || $action === 'private_stop') {
             vfail(403, 'Private voice needs your explicit consent.',
                 ['code' => 'private_consent_required']);
         }
+        /* Steward private voice: veiled seat heard anonymously,
+           one seat/device full-duplex (Jason, 2026-12-22). */
         $gateSkin = privateGateSkinOrFail($db, $row['session_id'],
-            $row['seat'], $row['session_skin'] ?? '');
+            $row['seat'], $row['session_skin'] ?? '', true);
         // Cost caps: concurrent private sessions per room session,
         // and starts per seat per hour. Degrade plainly, never bill.
         $maxConc = max(1, min(20, intval($tenant['private_max_concurrent'] ?? 4)));

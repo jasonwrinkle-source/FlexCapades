@@ -369,7 +369,11 @@ async function inferenceTts(env, text, voice, deps = {}) {
   const client = loadInferenceTts(env, voice, deps);
   const frames = []; let sampleRate = ttsConfig(env).sampleRate;
   const collect = (async () => {
-    for await (const audio of client.synthesize(text)) {
+    /* Inference TTS synthesize() throws ChunkedStream-not-
+       implemented (live 2026-12-22); streaming API only. */
+    const stream = client.stream();
+    stream.pushText(text); stream.flush(); stream.endInput();
+    for await (const audio of stream) {
       const frame = audio && audio.frame;
       if (!frame || !frame.data) continue;
       if (frame.sampleRate) sampleRate = frame.sampleRate;

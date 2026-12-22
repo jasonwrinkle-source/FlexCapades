@@ -471,7 +471,17 @@ class LiveKitAdapter {
   async publish(audio) {
     if (!this.source) throw new Error("not_connected");
     const { AudioFrame } = this.sdk;
-    const { pcm, sampleRate } = wavToPcm(Buffer.from(audio));
+    let { pcm, sampleRate } = wavToPcm(Buffer.from(audio));
+    /* Source is 16000Hz; espeak fallback wav is 22050Hz and
+       captureFrame rejects the mismatch (live 2026-12-22,
+       announce provider_error loop). Resample linear. */
+    if (sampleRate !== SAMPLE_RATE) {
+      const n = Math.floor(pcm.length * SAMPLE_RATE / sampleRate);
+      const out = new Int16Array(n);
+      for (let i = 0; i < n; i++)
+        out[i] = pcm[Math.floor(i * sampleRate / SAMPLE_RATE)];
+      pcm = out; sampleRate = SAMPLE_RATE;
+    }
     const frameSize = Math.floor(sampleRate / 50); /* 20ms */
     for (let i = 0; i < pcm.length; i += frameSize) {
       const slice = pcm.subarray(i, i + frameSize);

@@ -414,7 +414,11 @@ html.shrink-busy,html.shrink-busy *{cursor:progress!important}
    Steward room and every other Sentinel card leave the viewport
    until the guest leaves; room code/agenda/roster/receipt sit
    behind the Room details disclosure inside the room card. */
-body.sx-room-guest-focus #safetyDialog .safety-sections>*:not(#sxSentinelRoom){display:none!important}
+body.sx-room-guest-focus #safetyDialog .safety-sections>*:not(#sxSentinelRoom):not(.gw-drawer-wrap){display:none!important}
+/* Drawer wraps exempt (Jason, 2026-12-22): guest-focus hid every
+   wrap except Respond (adopted into room card), so mobile showed
+   Respond alone at bottom. All tabs stay: Main/GibberWear/Guide/
+   Respond/Transcript/Check-in (check-in still sex-only). */
 body.sx-room-guest-focus #sxSentinelRoom [data-room-intro],body.sx-room-guest-focus #sxSentinelRoom>h3{display:none}
 body.sx-room-guest-focus #sxSentinelRoom{grid-column:1/-1}
 #sxSentinelRoom [data-room-step]{font-size:19px;line-height:1.25;margin:4px 0}
@@ -688,26 +692,27 @@ body.sx-room-guest-focus #sxSentinelRoom.sx-room-can-control .sx-room-head{displ
 @media(max-width:620px){
 #safetyDialog .gw-drawer{width:100vw;inset:0;border-radius:0;
   padding-right:46px;z-index:940}
-/* Mobile is just tabs, not a drawer (Jason, 2026-12-21
-   23:47): fixed bottom tab bar, every tab visible, no
-   roll-in-from-left animation, no vertical rail. Panel
-   swaps in place above the bar. */
-.gw-drawer-handle{left:auto;right:auto;top:auto;bottom:0;
-  transform:none;transition:none;writing-mode:horizontal-tb;
-  width:16.66vw;height:48px;min-height:48px;padding:4px 1px;
-  border:1px solid var(--line-strong);border-bottom:0;
-  border-radius:9px 9px 0 0;z-index:990;display:block;
+/* Mobile tabs right side (Jason, 2026-12-22): vertical tab
+   rail on right edge, Main is a tab, panels full-screen,
+   no drawer slide from left. */
+.gw-drawer-handle{left:auto;right:0;top:auto;bottom:auto;
+  transform:none;transition:none;writing-mode:vertical-rl;
+  width:34px;height:16.66dvh;min-height:0;padding:4px 1px;
+  border:1px solid var(--line-strong);border-right:0;
+  border-radius:9px 0 0 9px;z-index:990;display:block;
   visibility:visible;color:var(--ink);
-  background:var(--panel);opacity:1;font-size:10.5px;
-  letter-spacing:0;overflow:hidden;white-space:nowrap}
-.main-view-handle{display:block;left:0}
-#gwDrawerHandle{left:16.66vw}
-.guide-drawer-handle{left:33.33vw}
-.respond-drawer-handle{left:50vw}
-.transcript-drawer-handle{left:66.66vw}
-.checkin-drawer-handle{left:83.33vw}
-#safetyDialog .safety-sections{padding-right:0;padding-bottom:56px}
-#safetyDialog .gw-drawer{padding-right:0;padding-bottom:56px}
+  background:var(--panel);opacity:1;font-size:11px;
+  letter-spacing:.04em;overflow:hidden;white-space:nowrap}
+.main-view-handle{display:block;top:0}
+#gwDrawerHandle{top:16.66dvh}
+.guide-drawer-handle{top:33.33dvh}
+.respond-drawer-handle{top:50dvh}
+.transcript-drawer-handle{top:66.66dvh}
+.checkin-drawer-handle{top:83.33dvh}
+#safetyDialog .safety-sections{padding-right:38px;padding-bottom:0}
+#safetyDialog .gw-drawer{padding-right:38px;padding-bottom:0;
+  transform:none;transition:none;width:100vw;inset:0}
+#safetyDialog .gw-drawer:not(.is-open){visibility:hidden}
 #safetyDialog:has(#gwDrawerPanel.is-open) #gwDrawerHandle,
 #safetyDialog:has(.guide-drawer.is-open) .guide-drawer-handle,
 #safetyDialog:has(.respond-drawer.is-open) .respond-drawer-handle,

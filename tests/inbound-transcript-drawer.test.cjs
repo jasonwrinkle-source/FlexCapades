@@ -40,22 +40,25 @@ test("transcript own drawer and typewriter paper above Respond composer", () => 
     "tabs, transcript paper, composer below newest line");
 });
 
-test("mobile tabs: bottom bar, every tab visible", () => {
+test("mobile tabs: right rail, every tab visible, no slide", () => {
   const mobile = css.slice(css.indexOf(
-    "Mobile is just tabs, not a drawer"));
-  for (const [sel, left] of [
-    [".main-view-handle", "left:0"],
-    ["#gwDrawerHandle", "left:16.66vw"],
-    [".guide-drawer-handle", "left:33.33vw"],
-    [".respond-drawer-handle", "left:50vw"],
-    [".transcript-drawer-handle", "left:66.66vw"],
-    [".checkin-drawer-handle", "left:83.33vw"]]) {
+    "Mobile tabs right side"));
+  for (const [sel, top] of [
+    [".main-view-handle", "top:0"],
+    ["#gwDrawerHandle", "top:16.66dvh"],
+    [".guide-drawer-handle", "top:33.33dvh"],
+    [".respond-drawer-handle", "top:50dvh"],
+    [".transcript-drawer-handle", "top:66.66dvh"],
+    [".checkin-drawer-handle", "top:83.33dvh"]]) {
     assert.ok(mobile.includes(sel + "{") &&
-      mobile.includes(left), sel + " " + left);
+      mobile.includes(top), sel + " " + top);
   }
-  assert.match(mobile, /bottom:0/);
+  assert.match(mobile, /right:0/);
+  assert.match(mobile, /transform:none;transition:none;width:100vw/);
   assert.match(mobile, /opacity:1/);
   assert.match(mobile, /z-index:990/);
+  /* guest-focus must not hide drawer wraps (Respond alone bug) */
+  assert.match(css, /:not\(\.gw-drawer-wrap\)/);
 });
 
 test("bridge vs Steward hearing state distinguished", () => {

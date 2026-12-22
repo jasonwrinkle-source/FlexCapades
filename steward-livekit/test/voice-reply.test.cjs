@@ -50,12 +50,16 @@ test("inference LLM quota -> llm_credits_exhausted", async () => {
 test("inference TTS: two voices, wav out", async () => {
   const seen = [];
   const tts = makeTts({ CAPADES_TTS_PROVIDER: "livekit-inference" }, {
-    createTts: (env, voice) => ({ synthesize: (text) => {
-      seen.push(voice + ":" + text);
-      return (async function* () {
+    createTts: (env, voice) => ({ stream: () => {
+      let text = "";
+      const gen = (async function* () {
+        seen.push(voice + ":" + text);
         yield { frame: { data: new Int16Array([100, -100, 200]),
           sampleRate: 16000, channels: 1 } };
       })();
+      gen.pushText = (t) => { text = t; };
+      gen.flush = () => {}; gen.endInput = () => {};
+      return gen;
     } }),
     localTts: async () => Buffer.from("robot"),
   });
@@ -70,9 +74,14 @@ test("inference TTS: two voices, wav out", async () => {
 });
 test("inference TTS quota -> robot fallback, never text", async () => {
   const tts = makeTts({ CAPADES_TTS_PROVIDER: "livekit-inference" }, {
-    createTts: () => ({ synthesize: () => (async function* () {
-      throw new Error("429 insufficient credits");
-    })() }),
+    createTts: () => ({ stream: () => {
+      const gen = (async function* () {
+        throw new Error("429 insufficient credits");
+      })();
+      gen.pushText = () => {}; gen.flush = () => {};
+      gen.endInput = () => {};
+      return gen;
+    } }),
     localTts: async (text) => Buffer.from("robot:" + text),
   });
   const wav = await tts("still speaking", { voice: "facilitator" });
