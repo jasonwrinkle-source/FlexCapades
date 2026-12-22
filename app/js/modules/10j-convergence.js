@@ -297,17 +297,6 @@
             (typeof window !== "undefined" && window.SX &&
              window.SX.sxLifeGroups
                 ? window.SX.sxLifeGroups.panelHtml(s, ctx) : "") +
-            '<p class="safety-hint" data-conv-evidence>' +
-            '<button type="button" class="action-btn" ' +
-            'data-conv-evidence-btn data-ui-tooltip="' +
-            (topicId ? "Reasons on this topic are " +
-                "sourced; ask for the source line any time." :
-                "Reasons are sourced per topic.") +
-            '" aria-label="Sources for this topic: ' +
-            (topicId ? "reasons on this topic are " +
-                "sourced; ask for the source line any time." :
-                "reasons are sourced per topic.") +
-            '">Sources for this topic</button></p>' +
             aggregate + "</div>";
     }
     function handle(action, el, card, s, ctx) {

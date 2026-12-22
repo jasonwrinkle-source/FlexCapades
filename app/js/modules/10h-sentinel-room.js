@@ -1317,7 +1317,7 @@
     function normalizeNudge(msg) {
         if (!msg || typeof msg !== "object") return null;
         var choice = msg.choice;
-        if (["stay", "next", "topic", "clear"].indexOf(choice) < 0) return null;
+        if (["stay", "next", "wrapup", "topic", "clear"].indexOf(choice) < 0) return null;
         var topicId = choice === "topic" ? String(msg.topicId || "") : null;
         if (choice === "topic" && !/^[A-Za-z0-9_.:-]+$/.test(topicId)) return null;
         var focusSeq = Number(msg.focusSeq);
@@ -1334,10 +1334,10 @@
         };
     }
     function nudgeTally(s) {
-        var tally = { stay: 0, next: 0, topics: {}, topicRoles: {},
+        var tally = { stay: 0, next: 0, wrapup: 0, topics: {}, topicRoles: {},
             topicWeight: {}, voters: 0, admitted: 0,
             namesAllowed: !!(s && s.info && roomShareCeiling(s.info) === "group"),
-            names: { stay: [], next: [], topics: {} } };
+            names: { stay: [], next: [], wrapup: [], topics: {} } };
         if (!s) return tally;
         Object.keys(s.members || {}).forEach(function (id) {
             if (s.members[id].admitted && !memberConsoleOnly(s, id)) tally.admitted++;
@@ -1353,7 +1353,7 @@
             var name = tally.namesAllowed && !n.veiled && !(m && m.veil) &&
                     consent.audience === "group" && !consent.veiled
                 ? (m && m.name) || null : null;
-            if (n.choice === "stay" || n.choice === "next") {
+            if (n.choice === "stay" || n.choice === "next" || n.choice === "wrapup") {
                 tally[n.choice]++;
                 if (name) tally.names[n.choice].push(name);
             } else if (n.choice === "topic" && n.topicId) {
@@ -1375,7 +1375,7 @@
     function nudgeSummaryText(s) {
         var t = nudgeTally(s);
         if (!t.voters) return "Silent nudge: no votes yet on the current topic.";
-        var parts = ["stay " + t.stay, "next " + t.next];
+        var parts = ["stay " + t.stay, "next " + t.next, "wrap up " + (t.wrapup||0)];
         Object.keys(t.topics).sort(function (a, b) {
                 return (t.topicWeight[b] || 0) - (t.topicWeight[a] || 0);
             })
@@ -1390,7 +1390,7 @@
             " (" + t.voters + " of " + t.admitted + " admitted voted).";
         if (t.namesAllowed) {
             var named = [];
-            ["stay", "next"].forEach(function (c) {
+            ["stay", "next", "wrapup"].forEach(function (c) {
                 if (t.names[c].length) named.push(c + ": " + t.names[c].join(", "));
             });
             Object.keys(t.names.topics).forEach(function (tid) {
@@ -6366,6 +6366,17 @@
             if (!ui.session) return;
             if (t.matches("[data-room-rate-here]")) { setRatingParticipation(true); return; }
             if (t.matches("[data-room-console-only]")) { setRatingParticipation(false); return; }
+            if (t.matches("[data-room-sources-toggle]")) {
+                ev.preventDefault(); ev.stopPropagation();
+                var panel = ui.root && ui.root.querySelector("[data-room-sources-panel]");
+                if (panel) {
+                    panel.hidden = !panel.hidden;
+                    t.setAttribute("aria-expanded", String(!panel.hidden));
+                    var disc = t.closest("[data-room-widget-disclosure]");
+                    if (disc && !panel.hidden) disc.open = true;
+                }
+                return;
+            }
             if (t.matches("[data-room-signal-reasons]")) { signalUndiscussedReasons(); return; }
             if (t.matches("[data-room-review-prev]")) { stepLocalReview(ui.session, -1); renderLive(true); return; }
             if (t.matches("[data-room-review-next]")) { stepLocalReview(ui.session, 1); renderLive(true); return; }
@@ -6439,6 +6450,7 @@
             }
             else if (t.matches("[data-room-nudge-stay]")) sendNudge("stay");
             else if (t.matches("[data-room-nudge-next]")) sendNudge("next");
+            else if (t.matches("[data-room-nudge-wrapup]")) sendNudge("wrapup");
             else if (t.matches("[data-room-nudge-topic]")) {
                 var nsel = card.querySelector("[data-room-nudge-select]");
                 if (nsel && nsel.value) sendNudge("topic", nsel.value);
@@ -13911,7 +13923,7 @@
             return html; /* counts-to-host explanation rides the Silent nudge heading tip */
         }
         if (!t.voters) return html + '<p class="safety-hint">No nudges yet on this topic.</p>';
-        var parts = ["stay " + t.stay, "next " + t.next];
+        var parts = ["stay " + t.stay, "next " + t.next, "wrap up " + (t.wrapup||0)];
         Object.keys(t.topics).sort(function (a, b) {
                 return (t.topicWeight[b] || 0) - (t.topicWeight[a] || 0);
             })
@@ -14539,7 +14551,10 @@
             '<button type="button" class="action-btn' + (mine && mine.choice === "stay" ? " primary" : "") +
             '" data-room-nudge-stay aria-pressed="' + !!(mine && mine.choice === "stay") + '">Stay here</button>' +
             '<button type="button" class="action-btn' + (mine && mine.choice === "next" ? " primary" : "") +
-            '" data-room-nudge-next aria-pressed="' + !!(mine && mine.choice === "next") + '">Next topic</button>';
+            '" data-room-nudge-next aria-pressed="' + !!(mine && mine.choice === "next") + '">Next topic</button>' +
+            '<button type="button" class="action-btn' + (mine && mine.choice === "wrapup" ? " primary" : "") +
+            '" data-room-nudge-wrapup aria-pressed="' + !!(mine && mine.choice === "wrapup") +
+            '" data-ui-tooltip="Private aggregate signal: host and facilitator see only how many want to wrap up, never who.">Wrap up</button>';
         if (suggestions.length) {
             html += '<label class="safety-field"><span>Suggest a topic</span>' +
                 '<select data-room-nudge-select>' + suggestions.map(function (q) {
@@ -14569,6 +14584,7 @@
         if (tally) tally.innerHTML = nudgeTallyHtml(s);
         var mine = s.myNudge && s.myNudge.focusSeq === (s.focusSeq || 0) ? s.myNudge : null;
         [["[data-room-nudge-stay]", "stay"], ["[data-room-nudge-next]", "next"],
+         ["[data-room-nudge-wrapup]", "wrapup"],
          ["[data-room-nudge-topic]", "topic"]].forEach(function (pair) {
             var btn = ui.root.querySelector(pair[0]);
             if (!btn) return;
@@ -14678,6 +14694,52 @@
             '<figcaption class="safety-hint">' +
             esc(visual.alt || "Facilitator visual") +
             '</figcaption></figure>';
+    }
+
+    /* Sources disclosure inside the topic widget (Jason,
+       2026-12-21): shows sources for reasons actively being
+       discussed (highlighted/discussed), from the stored
+       citation sidecar; absent citation stays absent. */
+    var _citationCache = {};
+    function fillDiscussedSources(skin) {
+        if (!skin || typeof fetch !== "function") return;
+        if (!_citationCache[skin]) {
+            _citationCache[skin] = fetch("../hosted/data/citations/" +
+                encodeURIComponent(skin) + ".json")
+                .then(function (r) { return r.ok ? r.json() : null; })
+                .catch(function () { return null; });
+        }
+        _citationCache[skin].then(function (data) {
+            var cites = (data && data.citations) || {};
+            document.querySelectorAll("[data-source-for]").forEach(function (el) {
+                var c = cites[el.getAttribute("data-source-for")];
+                el.textContent = c && c.citation ? c.citation
+                    : "No stored citation for this reason.";
+            });
+        });
+    }
+    function sourcesDisclosureHtml(s, topicId, skin) {
+        var hl = s && s.reasonHighlights && s.reasonHighlights[topicId];
+        var discussed = ((hl && (hl.currentReasons && hl.currentReasons.length
+            ? hl.currentReasons : hl.reasons)) || [])
+            .filter(function (r) { return r && r.reasonId; });
+        var body;
+        if (!discussed.length) {
+            body = '<p class="safety-hint">No reasons are being discussed yet — sources for discussed reasons appear here as the facilitator takes them up.</p>';
+        } else {
+            body = '<ul class="gw-link-log">' + discussed.map(function (r) {
+                return '<li><strong>' + esc(r.reasonId) + '</strong> (' +
+                    esc(r.flank || "") + (r.state ? " · " + esc(r.state) : "") +
+                    ')<br><span data-source-for="' + esc(r.reasonId) +
+                    '">Loading source\u2026</span></li>';
+            }).join("") + "</ul>";
+            setTimeout(function () { fillDiscussedSources(skin); }, 0);
+        }
+        return '<section data-room-sources-panel hidden style="grid-column:1/-1;width:100%" aria-label="Sources for this topic">' +
+            '<p class="safety-hint"><strong>Sources for this topic</strong> — reasons actively being discussed.</p>' +
+            body +
+            '<p class="safety-hint"><button type="button" class="action-btn" data-conv-evidence-btn ' +
+            'data-ui-tooltip="Ask the facilitator AI to give the source line aloud.">Ask facilitator for sources</button></p></section>';
     }
     function reasonPanelHtml(s, topicId) {
         /* Reasons live ONLY in the pole tap overlay (Jason
@@ -15286,6 +15348,7 @@
                         '<div data-room-canonical-widget data-topic-id="' + esc(q2.id) +
                         '" data-topic-skin="' + esc(q2.skin || roomSkin(s)) + '"></div>' +
                         (isConsoleOnly(s) ? '<p class="safety-hint" data-room-console-widget>Console view — this device is not rating. Participants rate this topic on their phones.</p>' : "");
+                    topicHtml += sourcesDisclosureHtml(s, q2.id, q2.skin || roomSkin(s));
                     topicHtml += proposedTopicPanelHtml(s, q2.id);
                     topicHtml += ghostPanelHtml(s, q2.id);
                     topicHtml += groupOverlayHtml(s);
@@ -15342,7 +15405,9 @@
             try { widgetOpen = sxLocalStore().get("sxWidgetDisclosureOpen") !== "0"; } catch (e) { /* storage unavailable: default stands */ }
             topicHtml = '<details class="sentinel-disclosure" data-room-widget-disclosure' +
                 (widgetOpen ? " open" : "") +
-                '><summary data-ui-tooltip="The current topic widget. Collapse it to make room; your rating is kept.">Topic widget</summary>' +
+                '><summary data-ui-tooltip="The current topic widget. Collapse it to make room; your rating is kept.">Topic widget ' +
+                '<button type="button" class="action-btn" data-room-sources-toggle aria-expanded="false" ' +
+                'data-ui-tooltip="Stored sources for the reasons actively being discussed; absent sources stay absent, never invented.">Sources</button></summary>' +
                 topicHtml + "</details>";
         }
         if (canControlRoom(s)) {
@@ -15374,13 +15439,13 @@
                 mainPromptHtml +
                 facilitatorHtml + headerHtml + lobbyHtml + waitingHtml + pendingHtml +
                 hostHtml + hostDetailsHtml + breakoutHtml(s, "controls") +
-                expectedHtml +
+                expectedHtml + rosterHtml +
                 '<div data-room-voice-controls-block><strong data-ui-tooltip="LiveKit voice and facilitator voice for this room.">Voice setup</strong>' + voiceHtml(s, "controls") +
                 "</div></details>" +
                 '<details class="sentinel-disclosure" data-room-controls-drawer data-room-audience-controls' +
                 (audienceWasOpen ? " open" : "") + '>' +
-                '<summary data-room-controls-summary data-ui-tooltip="Your own seat controls: roster, sharing, receipt, join voice, leave.">Audience room controls</summary>' +
-                rosterHtml + identityDetailsHtml(identity) +
+                '<summary data-room-controls-summary data-ui-tooltip="Your own seat controls: sharing, receipt, join or leave voice, unmute, leave room.">Audience room controls</summary>' +
+                identityDetailsHtml(identity) +
                 sharingScopeHtml(s) + bringAgentHtml(s) + receiptHtml +
                 '<div class="safety-row">' + voiceHtml(s, "main") + "</div>" +
                 leaveHtml + "</details>";
@@ -15446,8 +15511,8 @@
                 '<details class="sentinel-disclosure" data-room-controls-drawer data-room-details' +
                 (detailsWasOpen ? " open" : "") + '>' +
                 '<summary data-room-controls-summary data-ui-tooltip="Your room controls: join voice, roster, sharing, receipt, leave. Room setup is host/co-host only.">Audience room controls</summary>' +
-                (s.admitted ? headerHtml : "") + expectedHtml + rosterHtml +
-                identityDetailsHtml(identity) + sharingScopeHtml(s) +
+                (s.admitted ? headerHtml : "") + expectedHtml +
+                identityDetailsHtml(identity) + sharingScopeHtml(s) + bringAgentHtml(s) +
                 receiptHtml + '<div class="safety-row">' + voiceHtml(s, "main") +
                 "</div>" + leaveHtml + "</details>";
         }
