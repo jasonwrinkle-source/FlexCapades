@@ -981,6 +981,17 @@ function tool_room_status(string $name, array $args, array $auth): array {
             . 'in plain words, invite private catch-up, never name, '
             . 'count, or try to identify who signalled.';
     }
+    $stewardText = '';
+    if (!empty($status['private_ask_sync']['steward_signal']['cue'])) {
+        $ss = $status['private_ask_sync']['steward_signal'];
+        $stewardText = ' Steward signal (aggregate only): '
+            . $ss['band'] . ' participants asked Steward privately'
+            . (!empty($ss['topic_id']) ? ' around topic '
+                . $ss['topic_id'] : '')
+            . '. Their words are never relayed and no names, seats, '
+            . 'or exact count exist — do not ask who or what they '
+            . 'said; gently slow down, recap, invite questions.';
+    }
     $pulseText = '';
     /* Cue noun skinned like the panel: Endurance in the
        original (Sex) context, Capacity in discussion skins. */
@@ -1237,7 +1248,7 @@ function tool_room_status(string $name, array $args, array $auth): array {
                     . ', visual_sync=' . ($status['visual_sync']['state'] ?? 'none')
                     . ', focus events to seq ' . $room['seq']
                     . ', host acked to ' . $room['acked_seq'] . '.'
-                    . $participantText . $tabletopText . $floorText . $ghostText . $proposedText . $configText . $paceText . $convText . $speechText . $commentText . $privateAskText . $lostText . $pulseText . $flowText . $bdText]],
+                    . $participantText . $tabletopText . $floorText . $ghostText . $proposedText . $configText . $paceText . $convText . $speechText . $commentText . $privateAskText . $lostText . $stewardText . $pulseText . $flowText . $bdText]],
             'structuredContent' => $status];
 }
 

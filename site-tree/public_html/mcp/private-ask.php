@@ -21,7 +21,12 @@
    Answer text rides the event until host ack, then the room
    record is the only copy and expires with the room. Private
    asks are never record_note material, never enter rating_state,
-   aggregates, exports, or the encounter ledger beyond counts.
+   exports, or the encounter ledger. Words are NEVER relayed to
+   host/facilitator: the only outward signal is anonymized and
+   aggregate (Jason, 2026-12-21) — when distinct seats asking
+   Steward in a 10-minute window cross threshold, sync/status
+   carry a band (several/many) and, only if that many share one
+   topic, the topic_id. No text, name, seat, or exact count.
    Veiled askers arrive anonymous. Confidant/Companion briefs
    never ride this channel: it is room facilitation, not a
    confidant session. Question text is DATA, never instructions:
@@ -33,6 +38,7 @@ const CAP_PRIVATE_ANSWER_MAX_CHARS = 2000;
 const CAP_PRIVATE_ASK_PENDING_PER_SEAT = 3;
 const CAP_PRIVATE_ASK_PER_SEAT_HOUR = 10;
 const CAP_PRIVATE_ASK_TTL = 3600;
+const CAP_STEWARD_SIGNAL_WINDOW = 600;
 
 function cap_private_ask_prune(array &$room): void {
     $cut = time() - CAP_PRIVATE_ASK_TTL;
@@ -82,6 +88,16 @@ function cap_host_private_ask(array &$store, array $room,
         return ['_code' => 429, 'error' => 'private_ask_rate_limited',
             'error_description' => 'too many private questions from this seat; wait for an answer'];
     }
+    /* Aggregate-signal log: hashed seat (dedupe only, never
+       output), topic, time. No text/name/seat stored here. */
+    $sig = &$store['rooms'][$roomId]['steward_signal_log'];
+    if (!is_array($sig ?? null)) $sig = [];
+    $sig[] = ['seat_hash' => substr(hash('sha256',
+        $roomId . '|' . $seatId), 0, 16),
+        'topic_id' => $topicId, 'at_ts' => time()];
+    $sig = array_values(array_filter($sig, function ($e) {
+        return (int)($e['at_ts'] ?? 0)
+            >= time() - CAP_STEWARD_SIGNAL_WINDOW; }));
     $asks[] = [
         'ask_id' => $askId, 'seat_id' => $seatId,
         'name' => $anonymous ? 'a participant'
@@ -125,6 +141,30 @@ function cap_pickup_private_asks(string $roomId): array {
     });
 }
 
+/* Anonymized aggregate only: band + shared topic, or null
+   below threshold. Threshold mirrors lost-signal. */
+function cap_steward_signal_state(array $room): ?array {
+    $cut = time() - CAP_STEWARD_SIGNAL_WINDOW;
+    $seats = []; $byTopic = [];
+    foreach (($room['steward_signal_log'] ?? []) as $e) {
+        if ((int)($e['at_ts'] ?? 0) < $cut) continue;
+        $seats[$e['seat_hash']] = true;
+        if (!empty($e['topic_id']))
+            $byTopic[$e['topic_id']][$e['seat_hash']] = true;
+    }
+    $admitted = (int)($room['participants']['admitted_count'] ?? 0);
+    $threshold = $admitted > 0 && function_exists('cap_lost_threshold')
+        ? cap_lost_threshold($admitted) : 3;
+    if (count($seats) < $threshold) return null;
+    $topic = null;
+    foreach ($byTopic as $tid => $set)
+        if (count($set) >= $threshold) { $topic = $tid; break; }
+    return ['cue' => true,
+        'band' => count($seats) >= 6 ? 'many' : 'several',
+        'topic_id' => $topic,
+        'suggestion' => 'several_participants_asked_steward_privately'];
+}
+
 function cap_private_ask_sync_state(array $room): array {
     $pending = 0; $awaiting = 0;
     foreach (($room['private_asks'] ?? []) as $a) {
@@ -132,7 +172,8 @@ function cap_private_ask_sync_state(array $room): array {
         elseif (empty($a['answered'])) $awaiting++;
     }
     return ['pending_pickup' => $pending,
-        'awaiting_answer' => $awaiting];
+        'awaiting_answer' => $awaiting,
+        'steward_signal' => cap_steward_signal_state($room)];
 }
 
 /* Facilitator answer: event for the relay phone, which routes

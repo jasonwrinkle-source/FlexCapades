@@ -6886,9 +6886,9 @@
                 var pline = card.querySelector("[data-room-message-privacy]");
                 if (pline) pline.textContent =
                     t.value === "__steward__"
-                        ? "Steward = AI alone. The host does not see this; only a count reaches the relay phone."
+                        ? "Steward AI: your words are never relayed to host or facilitator AI; only an anonymized aggregate signal (several/many, no names) if many ask."
                     : t.value === "__host_facilitator__"
-                        ? "Host + facilitator = both see it. Recorded on your device and in your receipt."
+                        ? "Host + facilitator AI = both see it. Recorded on your device and in your receipt."
                         : "Private word = sealed to that one phone; never broadcast, never sent to AI.";
                 return;
             }
@@ -8594,7 +8594,7 @@
             }) : Promise.reject({ error: "facilitator phone not reachable yet" });
         }
         return send.then(function () {
-            status("Sent to the Steward (AI alone) — the host does not see it.");
+            status("Sent to Steward AI — your words are never relayed.");
             renderLive(true);
             return { ok: true, ask: ask };
         }).catch(function (e) {
@@ -9700,8 +9700,8 @@
         var contactOpen = false;
         try { contactOpen = sxLocalStore().get("sxFacilitatorDisclosureOpen") === "1"; } catch (e) { /* storage unavailable: default stands */ }
         var targets = whisperTargets(s);
-        var options = '<option value="__host_facilitator__">Host + facilitator</option>' +
-            '<option value="__steward__">Steward \u2014 AI alone (host does not see)</option>' +
+        var options = '<option value="__host_facilitator__">Host + facilitator AI</option>' +
+            '<option value="__steward__">Steward AI</option>' +
             (targets.length ? targets.map(function (id) {
                 var m = s.members[id];
                 return '<option value="' + esc(id) + '">Private word: ' +
@@ -9710,7 +9710,7 @@
             : '<option value="__private_reply__">Private word: host / co-host</option>');
         return '<details class="sentinel-disclosure" data-room-facilitator-disclosure' +
             (contactOpen ? " open" : "") +
-            '><summary data-ui-tooltip="One form: Host + facilitator (both see it), Steward AI alone (host does not see it), or a private word sealed to one person.">Message \u2014 host, Steward, or private word</summary>' +
+            '><summary data-ui-tooltip="One form: Host + facilitator AI (both see it), Steward AI (words never relayed; anonymized aggregate signal only), or a private word sealed to one person.">Message \u2014 host, Steward, or private word</summary>' +
             '<section data-room-facilitator-contact aria-label="Message host, Steward, or a person privately">' +
             commentHtml(s) + whisperListHtml(s) +
             '<div class="safety-row"><label class="safety-field"><span>To</span>' +
@@ -9730,9 +9730,9 @@
             'data-ui-tooltip="Private question to that person; their reply stays between your two devices.">Ask privately</button>' : "") +
             '</div>' +
             '<p class="safety-hint" data-room-facilitator-privacy data-room-message-privacy>' +
-            'Host + facilitator = both see it' +
+            'Host + facilitator AI = both see it' +
             (s.veil ? " (anonymous, Veil on)" : " as " + esc(s.name || "you")) +
-            ' \u00b7 Steward = AI alone, host does not see it \u00b7 Private word = sealed to that one phone.</p>' +
+            ' \u00b7 Steward AI = words never relayed, anonymized aggregate signal only \u00b7 Private word = sealed to that one phone.</p>' +
             '</section></details>';
     }
 

@@ -58,5 +58,16 @@ pin("answer text scrubbed after ack",
   lib.includes("Steward privacy: once the relay acks"));
 pin("no record_note path", !mod.includes("record_note(")
   && mod.includes("never record_note material"));
+pin("steward signal aggregate only",
+  mod.includes("function cap_steward_signal_state")
+  && mod.includes("'band' => count($seats) >= 6 ? 'many' : 'several'")
+  && mod.includes("Words are NEVER relayed")
+  && !mod.slice(mod.indexOf("function cap_steward_signal_state"),
+      mod.indexOf("function cap_private_ask_sync_state")).includes("seat_id")
+  && mcp.includes("Steward signal (aggregate only)"));
+pin("labels facilitator AI / Steward AI",
+  room.includes("Host + facilitator AI")
+  && room.includes(">Steward AI</option>")
+  && !room.includes("AI alone (host does not see)"));
 if (failures) { console.error(failures + " failures"); process.exit(1); }
 console.log("mcp-private-ask: PASS");
