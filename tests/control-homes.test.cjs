@@ -251,4 +251,11 @@ console.log("control-homes lifegroup sharing: ok");
   assert.ok(!css.includes(".checkin-drawer-handle{top:auto;left:292px}"),
     "bottom tab row overflow gone");
 }
+{
+  const room = read("app/js/modules/10h-sentinel-room.js");
+  assert.ok(room.includes("data-room-consent-charter") &&
+    room.includes("Joining confirms nothing") &&
+    (room.match(/consentCharterHtml\(\)/g) || []).length >= 3,
+    "consent charter explained in Audience room controls");
+}
 console.log("control-homes guide/help/voice/drawer: ok");

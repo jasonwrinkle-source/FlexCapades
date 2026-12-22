@@ -15200,6 +15200,38 @@
                 }).catch(function () { /* link + code still work */ });
         });
     }
+    /* Consent charter explained (Jason, 2026-12-21): plain
+       words in Audience room controls, where every seat can
+       find it — not only a tooltip on the confirm button. */
+    function consentCharterHtml() {
+        return '<details class="sentinel-disclosure" ' +
+            'data-room-consent-charter>' +
+            '<summary data-ui-tooltip="What the group has ' +
+            'agreed about recording, quoting, contact and ' +
+            'what leaves the room.">Consent charter</summary>' +
+            '<p class="safety-hint">The consent charter is ' +
+            'the group\'s explicit agreement for this session: ' +
+            'recording, quoting, contact, topic boundaries, ' +
+            'pause/stop, and what may be carried out of the ' +
+            'room.</p>' +
+            '<p class="safety-hint">Defaults are the most ' +
+            'restrictive: recording off, quoting none, ' +
+            'contact in-room only, carry-out agreed summary ' +
+            'only. Joining confirms nothing.</p>' +
+            '<p class="safety-hint">Loosening any term takes ' +
+            'effect only when everyone confirms that exact ' +
+            'version. Tightening is immediate and unilateral: ' +
+            'anyone may narrow a boundary, pause, or stop at ' +
+            'any time, no reason owed. Resuming after a pause ' +
+            'needs everyone\'s fresh confirmation.</p>' +
+            '<p class="safety-hint">Veiled material is never ' +
+            'recorded, quoted, contact-shared, or carried ' +
+            'out. Group voice is heard live by the ' +
+            'facilitator so it does not talk over anyone — ' +
+            'that is hearing, not recording; Veiled seats ' +
+            'are heard anonymously, and a private word ' +
+            'belongs in a side conversation.</p></details>';
+    }
     function renderLive(force) {
         if (ixLocal && !ixAllowed(ixLocal.session)) ixReset(true);
         if (ixWaiting && (ixWaiting.session !== ui.session || ixWaiting.group !== ixGroup(ixWaiting.session))) ixWaiting=null;
@@ -15676,6 +15708,7 @@
                 (audienceWasOpen ? " open" : "") + '>' +
                 '<summary data-room-controls-summary data-ui-tooltip="Your own seat controls: sharing, receipt, join or leave voice, unmute, leave room.">Audience room controls</summary>' +
                 identityDetailsHtml(identity) +
+                consentCharterHtml() +
                 sharingScopeHtml(s) + bringAgentHtml(s) + receiptHtml +
                 '<div class="safety-row">' + voiceHtml(s, "main") + '<button type="button" class="action-btn" data-conv-captions-toggle data-ui-tooltip="Captions: verbatim text with speaker label only; a Veiled speaker is a participant. Preference stays on this device.">Captions</button>' +  "</div>" +
                 leaveHtml + "</details>";
@@ -15705,7 +15738,8 @@
                 (controlsWasOpen ? " open" : "") + '>' +
                 '<summary data-room-controls-summary data-ui-tooltip="Subgroup prompt, voice bridge and room details.">Host room controls · Subgroup</summary>' +
                 breakoutHtml(s, "controls") + headerHtml + expectedHtml +
-                rosterHtml + identityDetailsHtml(identity) + sharingScopeHtml(s) +
+                rosterHtml + identityDetailsHtml(identity) +
+                consentCharterHtml() + sharingScopeHtml(s) +
                 receiptHtml + '<div class="safety-row">' + voiceHtml(s, "main") + '<button type="button" class="action-btn" data-conv-captions-toggle data-ui-tooltip="Captions: verbatim text with speaker label only; a Veiled speaker is a participant. Preference stays on this device.">Captions</button>' + 
                 "</div>" + leaveHtml + "</details>";
             html = topicHtml + floorHtml(s) + pulsePairHtml(s) + topicFinderHtml(s) + identityHtml +
@@ -15742,7 +15776,8 @@
                 (detailsWasOpen ? " open" : "") + '>' +
                 '<summary data-room-controls-summary data-ui-tooltip="Your room controls: join voice, roster, sharing, receipt, leave. Room setup is host/co-host only.">Audience room controls</summary>' +
                 (s.admitted ? headerHtml : "") + expectedHtml +
-                identityDetailsHtml(identity) + sharingScopeHtml(s) + bringAgentHtml(s) +
+                identityDetailsHtml(identity) + consentCharterHtml() +
+                sharingScopeHtml(s) + bringAgentHtml(s) +
                 receiptHtml + '<div class="safety-row">' + voiceHtml(s, "main") +
                 "</div>" + leaveHtml + "</details>";
         }
