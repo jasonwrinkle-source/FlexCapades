@@ -216,6 +216,9 @@ test("Respond transcript typewriter paper above composer", () => {
   assert.ok(css.includes(".sx-respond-transcript{position:relative") && css.includes("flex:1 1 auto;min-height:80px") &&
     css.includes(".sx-respond-stack{display:flex;flex-direction:column"),
     "transcript flex-fills, mobile included");
+  assert.ok(css.includes("[data-room-respond-history]>*{flex:1 0 auto") &&
+    css.includes("[data-room-transcript-feed]{margin-top:auto}"),
+    "inner data viewport fills pane, newest at bottom edge");
   assert.ok(css.includes("overflow:hidden;height:100dvh") &&
     css.includes("#gwRespondSlot{flex:1 1 auto;min-height:0") &&
     !css.includes("min-height:65vh"),
