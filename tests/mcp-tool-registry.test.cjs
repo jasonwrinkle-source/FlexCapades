@@ -49,7 +49,7 @@ const harness = spawnSync(phpBin(),
   { encoding: "utf8" });
 assert.strictEqual(harness.status, 0,
   `registry harness: ${harness.stdout} ${harness.stderr}`);
-assert.ok(harness.stdout.includes("ok mcp-tool-registry harness tools=48"),
+assert.ok(harness.stdout.includes("ok mcp-tool-registry harness tools=49"),
   harness.stdout);
 
 /* Source shape: the hand-kept trio is gone from mcp.php; the table
@@ -109,6 +109,6 @@ async function rpc(method, params) {
     assert.strictEqual(unknown.body.result.isError, true, "unknown isError");
     assert.ok(unknown.body.result.content[0].text
       .includes("unknown tool: no_such_tool"), "unknown wording kept");
-    console.log("ok mcp-tool-registry tools=48 byte-stable");
+    console.log("ok mcp-tool-registry tools=49 byte-stable");
   } finally { srv.kill(); }
 })().catch((e) => { console.error(e); process.exit(1); });

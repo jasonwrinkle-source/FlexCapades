@@ -1,0 +1,17 @@
+const fs=require('fs'),path=require('path'),assert=require('assert');
+const root=path.join(__dirname,'..');
+const read=p=>fs.readFileSync(path.join(root,p),'utf8');
+const reg=read('site-tree/public_html/mcp/tool-registry.php');
+const schema=read('site-tree/public_html/mcp/tool-schema.php');
+const mcp=read('site-tree/public_html/mcp/mcp.php');
+const room=read('app/js/modules/10h-sentinel-room.js');
+assert(reg.includes("'room_wait' => ['scope' => 'capades.read', 'handler' => 'tool_room_wait']"),'registry row');
+assert(schema.includes("['name' => 'room_wait'"),'schema def');
+assert(schema.includes('Long-poll echo bridge'),'schema explains echo');
+assert(mcp.includes('function tool_room_wait'),'handler');
+assert(mcp.includes("empty($c['picked_up'])"),'waits on unpicked comments');
+assert(mcp.includes('worker-facilitator'),'waits on spoken lines');
+assert(mcp.includes('min(25'),'wait capped 25s');
+assert(room.includes('ECHO BRIDGE'),'prompt loop instruction');
+assert(room.includes('room_wait(room_binding)'),'prompt names call');
+console.log('mcp-room-wait PASS');

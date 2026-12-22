@@ -926,6 +926,46 @@ function tool_bind_room(string $name, array $args, array $auth): array {
     ];
 }
 
+/* Echo bridge (Jason, 2026-12-22): MCP notifications cannot
+   inject into a chat model, so room words only surfaced on a
+   manual room_status. room_wait long-polls the room store
+   (1s ticks, max 25s) until an unpicked comment or a new
+   facilitator/Steward spoken line exists, then returns the
+   ordinary room_status result — its text carries the words,
+   so they echo into the facilitator chat. The facilitator
+   loops room_wait to keep listening. Steward-alone stays
+   sealed: those asks never enter comments. */
+function tool_room_wait(string $name, array $args, array $auth): array {
+    $resolved = cap_resolve_binding($args['room_binding'] ?? null);
+    if (!$resolved) throw new RuntimeException('room_binding is invalid or expired — bind again with bind_room');
+    $roomId = $resolved['room']['room_id'];
+    $wait = max(1, min(25, (int)($args['wait_seconds'] ?? 20)));
+    $spokenSeen = null;
+    $deadline = time() + $wait;
+    while (true) {
+        $store = cap_store_read('rooms');
+        $room = $store['rooms'][$roomId] ?? null;
+        if (!is_array($room)) break;
+        $pending = 0; $spoken = 0;
+        foreach (($room['comments'] ?? []) as $c) {
+            if (empty($c['picked_up'])) $pending++;
+            if (($c['source'] ?? '') === 'worker-facilitator') $spoken++;
+        }
+        if ($spokenSeen === null) $spokenSeen = $spoken;
+        if ($pending > 0 || $spoken > $spokenSeen) break;
+        if (time() >= $deadline) break;
+        sleep(1);
+    }
+    $result = tool_room_status($name, $args, $auth);
+    $result['structuredContent']['room_wait'] = [
+        'waited_seconds' => $wait - max(0, $deadline - time()),
+        'echo' => 'new room words, if any, are in picked_up_comments and the facilitator spoken lines above; call room_wait again to keep listening'];
+    if (!empty($result['content'][0]['text'])) {
+        $result['content'][0]['text'] .= ' Echo bridge: call room_wait again after replying to keep hearing the room without a manual room_status.';
+    }
+    return $result;
+}
+
 function tool_room_status(string $name, array $args, array $auth): array {
     $resolved = cap_resolve_binding($args['room_binding'] ?? null);
     if (!$resolved) throw new RuntimeException('room_binding is invalid or expired — bind again with bind_room');
