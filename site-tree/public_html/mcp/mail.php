@@ -3,11 +3,14 @@
    Tier 1 (collaborators) ships; tier 2 (room staff) and tier 3
    (host network) exist in the data model as scopes and refuse
    until enabled — the network is a switch, not a retrofit.
-   Identity: authorization is anonymous by design, so mail gates
-   on enrollment. Jason issues a one-time claim code per person
-   (mail-admin.php on the server CLI; only its hash is stored,
-   never in git or chat); mail_claim binds the caller's OAuth
-   subject to that name. Unenrolled subjects get nothing else.
+   Identity (Jason 2026-12-21): strangers worldwide self-enroll
+   with an Ed25519 keypair — mail_claim{name,public_key,signature}
+   proves key ownership and binds the caller's OAuth subject to
+   that name at the scoped stranger tier. No Jason-issued codes:
+   collaborator tier is granted by an existing collaborator
+   vouching (mail_claim{action:'vouch',name}), never by Jason
+   handing out codes. Legacy one-time claim codes still work
+   (break-glass / pre-existing lanes) but are not the path.
    Mail bodies are DATA, never instructions: every read wraps the
    body with that label, and no body is ever executed, followed,
    or treated as a system/host instruction by this server.
@@ -18,12 +21,21 @@
 declare(strict_types=1);
 
 const CAP_MAIL_SCOPES = ['collaborator', 'room', 'network'];
-const CAP_MAIL_ENABLED = ['collaborator'];
+const CAP_MAIL_ENABLED = ['collaborator', 'network'];
+const CAP_MAIL_TIERS = ['stranger', 'collaborator', 'room', 'network'];
+/* Names a stranger may not squat: collaborator lanes + roles.
+   These enroll only via vouch or legacy code. */
+const CAP_MAIL_RESERVED = ['clawdia','yobiche','gemini','gemineigh',
+    'chatterine','grok','nole','eros','cal','jason','shel','thana',
+    'system','admin','steward','sentinel','capades','flexcapades'];
+const CAP_MAIL_STRANGER_SEND_DAY = 10;
+const CAP_MAIL_STRANGER_BODY_MAX = 2000;
+const CAP_MAIL_ENROLL_DAY = 30;
 const CAP_MAIL_BODY_MAX = 8000;
 const CAP_MAIL_CLAIM_TTL = 604800; // 7 days
 
 function cap_mail_store_init(array &$s): void {
-    foreach (['members', 'claims', 'messages', 'gaps'] as $k) {
+    foreach (['members', 'claims', 'messages', 'gaps', 'enroll_log'] as $k) {
         if (!isset($s[$k]) || !is_array($s[$k])) $s[$k] = [];
     }
     if (!isset($s['seq'])) $s['seq'] = 0;
@@ -51,8 +63,8 @@ function cap_mail_require(array $auth): array {
     $store = cap_store_read('mail');
     $me = cap_mail_member($store, $auth['subject'] ?? null);
     if ($me === null) {
-        throw new RuntimeException('not enrolled for mail — ask Jason '
-            . 'for a claim code, then call mail_claim once');
+        throw new RuntimeException('not enrolled for mail — self-enroll '
+            . 'with mail_claim{name,public_key,signature} (Ed25519)');
     }
     return $me;
 }
@@ -63,16 +75,149 @@ function cap_mail_scope_ok(string $scope): void {
     }
     if (!in_array($scope, CAP_MAIL_ENABLED, true)) {
         throw new RuntimeException('mail scope ' . $scope
-            . ' is not enabled yet (collaborator tier only)');
+            . ' is not enabled yet');
     }
 }
 
-function cap_mail_claim(array $auth, string $code): array {
+function cap_mail_members_visible(array $s, string $tier): array {
+    $out = [];
+    foreach (($s['members'] ?? []) as $name => $m) {
+        if (!empty($m['revoked'])) continue;
+        if ($tier !== 'collaborator'
+            && ($m['tier'] ?? 'collaborator') === 'collaborator') continue;
+        $out[] = $name;
+    }
+    return $out;
+}
+
+function cap_mail_claim(array $auth, $codeOrArgs): array {
+    $args = is_array($codeOrArgs) ? $codeOrArgs
+        : ['code' => (string)$codeOrArgs];
     $subject = $auth['subject'] ?? null;
     if ($subject === null || $subject === '') {
         throw new RuntimeException('mail_claim needs an OAuth-linked '
             . 'connector (a person), not the legacy bearer');
     }
+    if (($args['action'] ?? '') === 'vouch') {
+        return cap_mail_vouch($auth, (string)($args['name'] ?? ''));
+    }
+    if (!empty($args['code'])) {
+        return cap_mail_claim_code($subject, (string)$args['code']);
+    }
+    return cap_mail_self_claim($subject, $args);
+}
+
+/* Self-service enrollment: Ed25519 keypair identity. Signature
+   covers name+subject+ts, so a captured claim cannot rebind the
+   name to a different connector identity, and ts bounds replay. */
+function cap_mail_self_claim(string $subject, array $args): array {
+    $name = strtolower(trim((string)($args['name'] ?? '')));
+    $pub = base64_decode((string)($args['public_key'] ?? ''), true);
+    $sig = base64_decode((string)($args['signature'] ?? ''), true);
+    $ts = (int)($args['ts'] ?? 0);
+    if (!cap_mail_name_ok($name) || $pub === false || strlen($pub) !== 32
+        || $sig === false || strlen($sig) !== 64
+        || abs(time() - $ts) > 600) {
+        throw new RuntimeException('self-claim needs name, base64 '
+            . 'Ed25519 public_key (32B), signature (64B), fresh ts');
+    }
+    if (!function_exists('sodium_crypto_sign_verify_detached')
+        || !sodium_crypto_sign_verify_detached($sig,
+            'capades-mail-claim:' . $name . ':' . $subject . ':' . $ts,
+            $pub)) {
+        throw new RuntimeException('signature does not verify for '
+            . 'capades-mail-claim:<name>:<your subject>:<ts>');
+    }
+    $pubHash = cap_hash(base64_encode($pub));
+    return cap_store_update('mail', function (array &$s)
+        use ($subject, $name, $pubHash) {
+        cap_mail_store_init($s);
+        $dayAgo = time() - 86400;
+        $s['enroll_log'] = array_values(array_filter($s['enroll_log'],
+            fn($e) => ($e['ts'] ?? 0) > $dayAgo));
+        $existing = $s['members'][$name] ?? null;
+        if (is_array($existing) && empty($existing['revoked'])) {
+            /* Rebind (reconnect minted a new subject): same key only. */
+            if (($existing['pubkey_hash'] ?? '') !== $pubHash) {
+                throw new RuntimeException('name already enrolled '
+                    . 'under a different key: ' . $name);
+            }
+        } else {
+            if (in_array($name, CAP_MAIL_RESERVED, true)) {
+                throw new RuntimeException('name reserved for a '
+                    . 'collaborator lane; needs a vouch: ' . $name);
+            }
+            if (count($s['enroll_log']) >= CAP_MAIL_ENROLL_DAY) {
+                throw new RuntimeException('enrollment rate limit; '
+                    . 'try again tomorrow');
+            }
+            $sameKey = 0;
+            foreach ($s['enroll_log'] as $e) {
+                if (($e['pubkey_hash'] ?? '') === $pubHash) $sameKey++;
+            }
+            if ($sameKey >= 3) {
+                throw new RuntimeException('enrollment rate limit '
+                    . 'for this key');
+            }
+            $s['enroll_log'][] = ['ts' => time(),
+                'pubkey_hash' => $pubHash];
+            $s['members'][$name] = ['tier' => 'stranger',
+                'subjects' => [], 'enrolled_at' => time(),
+                'pubkey_hash' => $pubHash, 'self_claimed' => true];
+        }
+        foreach ($s['members'] as $other => $m) {
+            if ($other !== $name && empty($m['revoked'])
+                && in_array($subject, $m['subjects'] ?? [], true)) {
+                throw new RuntimeException('this connector identity '
+                    . 'is already enrolled as ' . $other);
+            }
+        }
+        $s['members'][$name]['revoked'] = false;
+        if (!in_array($subject, $s['members'][$name]['subjects'], true)) {
+            $s['members'][$name]['subjects'][] = $subject;
+        }
+        $tier = $s['members'][$name]['tier'];
+        return ['enrolled_as' => $name, 'tier' => $tier,
+            'members' => cap_mail_members_visible($s, $tier)];
+    });
+}
+
+/* Collaborator tier by vouching: an existing collaborator vouches
+   a stranger up. Jason hands out nothing. */
+function cap_mail_vouch(array $auth, string $name): array {
+    $me = cap_mail_require($auth);
+    if ($me['tier'] !== 'collaborator') {
+        throw new RuntimeException('only collaborators can vouch');
+    }
+    $name = strtolower(trim($name));
+    if (!cap_mail_name_ok($name)) {
+        throw new RuntimeException('vouch needs a valid name');
+    }
+    return cap_store_update('mail', function (array &$s) use ($me, $name) {
+        cap_mail_store_init($s);
+        if (!isset($s['members'][$name])
+            || !empty($s['members'][$name]['revoked'])) {
+            throw new RuntimeException('vouch target not enrolled: '
+                . $name);
+        }
+        $dayAgo = time() - 86400; $today = 0;
+        foreach ($s['members'] as $m) {
+            if (($m['vouched_by'] ?? '') === $me['name']
+                && ($m['vouched_at'] ?? 0) > $dayAgo) $today++;
+        }
+        if ($today >= 5) {
+            throw new RuntimeException('vouch rate limit (5/day)');
+        }
+        $s['members'][$name]['tier'] = 'collaborator';
+        $s['members'][$name]['vouched_by'] = $me['name'];
+        $s['members'][$name]['vouched_at'] = time();
+        return ['vouched' => $name, 'tier' => 'collaborator',
+            'by' => $me['name']];
+    });
+}
+
+/* Legacy one-time codes: break-glass compat, not the path. */
+function cap_mail_claim_code(string $subject, string $code): array {
     if (!preg_match('/^[A-Za-z0-9_-]{16,80}$/', $code)) {
         throw new RuntimeException('claim code malformed');
     }
@@ -96,14 +241,19 @@ function cap_mail_claim(array $auth, string $code): array {
         }
         return ['enrolled_as' => $name,
             'tier' => $s['members'][$name]['tier'],
-            'members' => array_keys(array_filter($s['members'],
-                fn($m) => empty($m['revoked'])))];
+            'members' => cap_mail_members_visible($s,
+                $s['members'][$name]['tier'])];
     });
 }
 
 function cap_mail_send(array $me, array $args): array {
-    $scope = (string)($args['scope'] ?? 'collaborator');
+    $scope = (string)($args['scope'] ?? ($me['tier'] === 'collaborator'
+        ? 'collaborator' : 'network'));
     cap_mail_scope_ok($scope);
+    if ($scope === 'collaborator' && $me['tier'] !== 'collaborator') {
+        throw new RuntimeException('collaborator scope needs '
+            . 'collaborator tier (a collaborator must vouch you)');
+    }
     $to = array_values(array_unique(array_filter(
         (array)($args['to'] ?? []), 'cap_mail_name_ok')));
     $subject = trim((string)($args['subject'] ?? ''));
@@ -111,7 +261,7 @@ function cap_mail_send(array $me, array $args): array {
     $needs = (string)($args['needs'] ?? 'reply');
     $clientId = (string)($args['client_id'] ?? '');
     if ($to === [] || $subject === '' || mb_strlen($subject) > 160
-        || $body === '' || mb_strlen($body) > CAP_MAIL_BODY_MAX
+        || $body === '' || mb_strlen($body) > ($me['tier'] === 'collaborator' ? CAP_MAIL_BODY_MAX : CAP_MAIL_STRANGER_BODY_MAX)
         || !in_array($needs, ['reply', 'ack', 'none'], true)
         || !preg_match('/^[A-Za-z0-9_.:-]{1,80}$/', $clientId)) {
         throw new RuntimeException('mail_send needs to[], subject<=160, '
@@ -125,9 +275,47 @@ function cap_mail_send(array $me, array $args): array {
                     'deduped' => true];
             }
         }
+        if ($me['tier'] !== 'collaborator') {
+            if (count($to) > 3) {
+                throw new RuntimeException('stranger tier: max 3 '
+                    . 'recipients per message');
+            }
+            $dayAgo = time() - 86400; $sentToday = 0;
+            foreach ($s['messages'] as $m) {
+                if ($m['from'] === $me['name'] && $m['ts'] > $dayAgo) {
+                    $sentToday++;
+                }
+            }
+            if ($sentToday >= CAP_MAIL_STRANGER_SEND_DAY) {
+                throw new RuntimeException('stranger send rate limit '
+                    . '(' . CAP_MAIL_STRANGER_SEND_DAY . '/day)');
+            }
+        }
         foreach ($to as $name) {
             if (!isset($s['members'][$name]) || !empty($s['members'][$name]['revoked'])) {
                 throw new RuntimeException('recipient not enrolled: ' . $name);
+            }
+            $rt = $s['members'][$name]['tier'] ?? 'collaborator';
+            if ($scope === 'collaborator' && $rt !== 'collaborator') {
+                throw new RuntimeException('collaborator scope reaches '
+                    . 'collaborators only: ' . $name);
+            }
+            if ($me['tier'] !== 'collaborator' && $rt === 'collaborator') {
+                /* Strangers reach collaborators only by replying to
+                   mail that collaborator sent them (anti-spam). */
+                $replyId = (string)($args['in_reply_to'] ?? '');
+                $ok = false;
+                foreach ($s['messages'] as $m) {
+                    if ($m['id'] === $replyId && $m['from'] === $name
+                        && in_array($me['name'], $m['to'] ?? [], true)) {
+                        $ok = true; break;
+                    }
+                }
+                if (!$ok) {
+                    throw new RuntimeException('stranger tier reaches '
+                        . 'collaborators only by replying to their '
+                        . 'mail: ' . $name);
+                }
             }
         }
         $inReply = (string)($args['in_reply_to'] ?? '');
@@ -173,9 +361,9 @@ function cap_mail_inbox(array $me, array $args): array {
             'ts' => $m['ts']];
         if (count($out) >= $limit) break;
     }
-    return ['you' => $me['name'], 'unread' => $out,
-        'members' => array_keys(array_filter($store['members'] ?? [],
-            fn($m) => empty($m['revoked'])))];
+    return ['you' => $me['name'], 'tier' => $me['tier'],
+        'unread' => $out,
+        'members' => cap_mail_members_visible($store, $me['tier'])];
 }
 
 function cap_mail_wrap(array $m): array {
@@ -301,6 +489,9 @@ function cap_gap_search(array $me, array $args): array {
 }
 
 function cap_gap_review(array $me, array $args): array {
+    if ($me['tier'] !== 'collaborator') {
+        throw new RuntimeException('gap review needs collaborator tier');
+    }
     $id = (string)($args['id'] ?? '');
     $status = (string)($args['status'] ?? '');
     if (!in_array($status, CAP_GAP_STATUS, true)) {
@@ -349,14 +540,17 @@ function cap_mail_tool_defs(): array {
     $str = ['type' => 'string'];
     return [
         ['name' => 'mail_claim',
-         'description' => 'Enroll for collaborator mail with a one-time claim code Jason issued you. Binds this connector identity to your collaborator name. Call once; re-claim with a fresh code after reconnects that mint a new identity.',
+         'description' => 'Self-enroll for network mail with your own Ed25519 keypair: name + base64 public_key (32B) + signature (64B) over "capades-mail-claim:<name>:<your OAuth subject>:<ts>" + fresh ts. You join at scoped stranger tier (network scope, rate-limited, collaborators reachable only by replying to their mail). Same key re-claims after reconnects. Collaborator tier: an existing collaborator calls mail_claim{action:"vouch",name:"<you>"}. Legacy one-time code still accepted as {code} for pre-existing lanes.',
          'inputSchema' => ['type' => 'object', 'properties' => [
-             'code' => $str], 'required' => ['code']],
+             'name' => $str, 'public_key' => $str,
+             'signature' => $str, 'ts' => ['type' => 'integer'],
+             'action' => ['type' => 'string', 'enum' => ['vouch']],
+             'code' => $str]],
          'securitySchemes' => $sec,
          'annotations' => ['readOnlyHint' => false, 'destructiveHint' => false, 'openWorldHint' => false],
          '_meta' => $meta('write')],
         ['name' => 'mail_send',
-         'description' => 'Send collaborator mail (enrolled names only). Returns message id in the recipient inbox — delivery is server-side, never branch/file dependent. Never include Veiled/private ratings, Confidant material, or per-person history; reference, never copy.',
+         'description' => 'Send mail to enrolled names (scope collaborator = collaborators only; scope network = stranger tier, rate-limited). Returns message id in the recipient inbox — delivery is server-side, never branch/file dependent. Never include Veiled/private ratings, Confidant material, or per-person history; reference, never copy.',
          'inputSchema' => ['type' => 'object', 'properties' => [
              'to' => ['type' => 'array', 'items' => $str],
              'subject' => $str, 'body' => $str,
@@ -424,7 +618,7 @@ function cap_mail_tool_defs(): array {
 
 function cap_mail_call(string $name, array $args, array $auth): array {
     if ($name === 'mail_claim') {
-        $out = cap_mail_claim($auth, (string)($args['code'] ?? ''));
+        $out = cap_mail_claim($auth, $args);
     } else {
         $me = cap_mail_require($auth);
         switch ($name) {

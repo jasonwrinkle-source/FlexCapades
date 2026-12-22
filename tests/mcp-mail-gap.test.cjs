@@ -22,7 +22,14 @@ test("wiring: module required, tools listed, scoped, dispatched", () => {
   assert.ok(mcp.includes("return cap_mail_call($name, $args, $auth);"));
 });
 
-test("enrollment: claim codes hashed, single-use, expiring, CLI-only issue", () => {
+test("enrollment: self-service keypair, vouching, legacy code compat", () => {
+  for (const k of ["sodium_crypto_sign_verify_detached",
+      "capades-mail-claim:", "CAP_MAIL_RESERVED", "cap_mail_vouch",
+      "only collaborators can vouch", "stranger send rate limit",
+      "CAP_MAIL_ENROLL_DAY", "already enrolled as"]) {
+    assert.ok(mail.includes(k), k);
+  }
+  assert.ok(!mail.includes("ask Jason"), "no Jason-issued codes");
   assert.ok(mail.includes("cap_hash($code)"));
   assert.ok(mail.includes("used_at"));
   assert.ok(mail.includes("CAP_MAIL_CLAIM_TTL"));
@@ -32,9 +39,10 @@ test("enrollment: claim codes hashed, single-use, expiring, CLI-only issue", () 
     "no literal claim code in source");
 });
 
-test("tiers: scopes in model, only collaborator enabled", () => {
+test("tiers: collaborator + network enabled, room still off", () => {
   assert.ok(mail.includes("['collaborator', 'room', 'network']"));
-  assert.ok(mail.includes("CAP_MAIL_ENABLED = ['collaborator']"));
+  assert.ok(mail.includes("CAP_MAIL_ENABLED = ['collaborator', 'network']"));
+  assert.ok(mail.includes("'stranger'"));
   assert.ok(mail.includes("is not enabled yet"));
 });
 

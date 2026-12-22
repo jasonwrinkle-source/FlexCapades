@@ -1,5 +1,8 @@
 <?php
-/* Mail admin — server CLI only (Jason). Never web-reachable:
+/* Mail admin — server CLI only. Enrollment is self-service
+   (keypair) + collaborator vouching; claim codes here are
+   break-glass compat only, Jason hands out nothing routinely.
+   Never web-reachable:
    refuses any non-CLI SAPI. Claim codes are printed once here
    and stored only as hashes; never put a code in git or chat.
    Usage:
