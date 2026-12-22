@@ -12293,6 +12293,31 @@
            restore; no-ops once bound. */
         restoreMcpBinding();
         restoreVoiceHost(s);
+        /* Facilitator assignment heartbeat (Jason, 2026-12-21:
+           facilitator not hearing room speech): the server
+           assignment expires ~15 min after the last relay and
+           relays otherwise fire only on consent/veil events,
+           so a quiet room (or a host refresh) let it lapse and
+           the worker left — facilitator deaf while voice looked
+           on. While host voice is enabled, re-relay every
+           4 minutes; assignment_update extends expiry and
+           re-creates via assign_facilitator if already gone. */
+        if (s.role === "host" && s.voice && ui.voiceHost &&
+            Date.now() - (ui._voiceRelayAt || 0) > 240000) {
+            ui._voiceRelayAt = Date.now();
+            relayVoiceConsent(s);
+        }
+        if (!ui._voiceRelayTimer &&
+            typeof setInterval === "function") {
+            ui._voiceRelayTimer = setInterval(function () {
+                var cur = ui.session;
+                if (cur && cur.role === "host" && cur.voice &&
+                    ui.voiceHost) {
+                    ui._voiceRelayAt = Date.now();
+                    relayVoiceConsent(cur);
+                }
+            }, 240000);
+        }
         if (!ui._voiceOnlineHook && typeof window !== "undefined" &&
             window.addEventListener) {
             ui._voiceOnlineHook = true;

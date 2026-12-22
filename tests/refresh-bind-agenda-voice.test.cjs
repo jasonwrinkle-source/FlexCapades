@@ -76,3 +76,14 @@ const { FacilitatorSession } = require("../steward-livekit/src/session.js");
   assert.strictEqual(s.voiceQueue.length, 0);
   console.log("refresh-bind-agenda-voice ok");
 })().catch((e) => { console.error(e); process.exit(1); });
+
+/* Facilitator assignment heartbeat: relay must repeat while
+   host voice is on, or the 15-min assignment expiry leaves
+   the facilitator deaf in a quiet/refreshed room. */
+assert(src.includes("assignment heartbeat"),
+  "assignment heartbeat present");
+assert(src.includes("ui._voiceRelayTimer") &&
+  src.includes("240000"),
+  "heartbeat timer re-relays every 4 minutes");
+assert(src.includes("relayVoiceConsent(cur)"),
+  "heartbeat relays for the current host session");
