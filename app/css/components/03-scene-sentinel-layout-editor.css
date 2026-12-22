@@ -533,16 +533,16 @@ body.sx-room-guest-focus #sxSentinelRoom{grid-column:1/-1}
 .respond-drawer-handle{top:42vh}
 #safetyDialog .respond-drawer{width:min(520px,94vw);display:grid;gap:8px;align-content:start}
 #safetyDialog .respond-drawer .safety-card{grid-column:auto;margin:0}
-.sx-respond-stack{display:grid;grid-template-columns:minmax(0,1fr);gap:4px}
+.sx-respond-stack{display:flex;flex-direction:column;gap:4px;height:100%;min-height:65vh}
 .sx-respond-stack>*{min-width:0;margin-top:0;margin-bottom:0}
 .sx-respond-stack textarea{width:100%;box-sizing:border-box}
 /* Conversation visible while composing (Jason, 2026-12-21 23:49):
    timed transcript above the Respond composer, bounded so Send
    stays reachable; Transcript tab remains the full view. */
-.sx-respond-transcript{max-height:38vh;overflow-y:auto;overscroll-behavior:contain;border:1px solid var(--line);border-radius:8px;padding:6px 8px}
-@media (max-width:760px){.sx-respond-transcript{max-height:32vh}}
-.sx-respond-transcript.is-expanded{max-height:72vh}
-@media (max-width:760px){.sx-respond-transcript.is-expanded{max-height:60vh}}
+.sx-respond-transcript{flex:1 1 auto;min-height:120px;height:auto;max-height:none;overflow-y:auto;overscroll-behavior:contain;border:1px solid var(--line);border-radius:8px;padding:6px 8px}
+@media (max-width:760px){.sx-respond-stack{min-height:55vh}}
+.sx-respond-transcript.is-expanded{min-height:85vh}
+@media (max-width:760px){.sx-respond-transcript.is-expanded{min-height:75vh}}
 .sx-transcript-expand{float:right;position:sticky;top:0;font:inherit;font-size:.85em;padding:2px 8px;border:1px solid var(--line);border-radius:6px;background:var(--paper-2,rgba(255,255,255,.08));color:inherit;cursor:pointer}
 /* One horizontal tab row switches the five Respond text
    fields (Jason, 2026-12-22); transcript stays above. */

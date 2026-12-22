@@ -198,20 +198,20 @@ test("Respond drawer UI: no inner disclosure, To+Send row, clear", () => {
     "typed answers acked after routing");
 });
 
-test("Respond shows timed transcript above composer", () => {
+test("Respond timed transcript bottom half below composer", () => {
   const css = fs.readFileSync(
     "app/css/components/03-scene-sentinel-layout-editor.css",
     "utf8");
   const respond = room.indexOf("function respondHtml");
   const feed = room.indexOf("data-room-respond-transcript", respond);
-  const compose = room.indexOf("data-room-respond-surface", feed);
-  assert.ok(respond >= 0 && feed > respond && compose > feed,
-    "transcript section precedes composer in Respond");
-  assert.ok(room.includes("transcriptHtml(s, tab) + '</section>'"),
+  const compose = room.indexOf("data-room-respond-surface", respond);
+  assert.ok(respond >= 0 && compose > respond && feed > compose,
+    "composer above bottom-half transcript in Respond");
+  assert.ok(room.includes('transcriptHtml(s, tab) + "</section></div>"'),
     "Respond reuses the one transcript source");
-  assert.ok(css.includes(".sx-respond-transcript{max-height:38vh") &&
-    css.includes("@media (max-width:760px){.sx-respond-transcript{max-height:32vh}}"),
-    "bounded transcript keeps Send reachable, mobile included");
+  assert.ok(css.includes(".sx-respond-transcript{flex:1 1 auto") &&
+    css.includes(".sx-respond-stack{display:flex;flex-direction:column"),
+    "transcript bottom half, mobile included");
 });
 
 test("Respond: one horizontal tab row, five fields", () => {
@@ -233,8 +233,8 @@ test("Respond: one horizontal tab row, five fields", () => {
   const feed = room.indexOf("data-room-respond-transcript", stack);
   const surface = room.indexOf("data-room-respond-surface", stack);
   assert.ok(stack > respond && tabs > stack &&
-    feed > tabs && surface > feed,
-    "tabs at very top, scoped transcript below, field last");
+    surface > tabs && feed > surface,
+    "tabs top, field, scoped transcript bottom half");
   assert.ok(room.includes("transcriptHtml(s, tab)") &&
     room.includes('e.source === "Steward alone (only you)"'),
     "transcript scoped per tab, Steward-alone only on Message");
@@ -266,5 +266,5 @@ test("Transcript one expand control, bigger view", () => {
     room.includes("Expand transcript"));
   const css = fs.readFileSync(
     "app/css/components/03-scene-sentinel-layout-editor.css", "utf8");
-  assert.ok(css.includes(".sx-respond-transcript.is-expanded{max-height:72vh}"));
+  assert.ok(css.includes(".sx-respond-transcript.is-expanded{min-height:85vh}"));
 });

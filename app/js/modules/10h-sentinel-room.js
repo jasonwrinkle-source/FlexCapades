@@ -10766,9 +10766,15 @@
             : messageHtml(s, true) +
               flowLedgerHtml(s, "queue") + wrapUpHtml(s) +
               ixHtml(s);
+        /* Layout (Jason, 2026-12-22): surface tabs at
+           the very top, sub-tabbed message view, then
+           the scoped transcript as the bottom half,
+           expandable bigger. */
         return '<div class="sx-respond-stack" ' +
             'data-room-respond-forms>' +
             tabs +
+            '<div data-room-respond-surface="' + tab + '">' +
+            surface + "</div>" +
             '<section class="sx-respond-transcript' +
             (ui._transcriptExpanded ? " is-expanded" : "") +
             '" data-room-respond-transcript ' +
@@ -10782,9 +10788,7 @@
             (ui._transcriptExpanded
                 ? "Shrink transcript" : "Expand transcript") +
             "</button>" +
-            transcriptHtml(s, tab) + '</section>' +
-            '<div data-room-respond-surface="' + tab + '">' +
-            surface + "</div></div>";
+            transcriptHtml(s, tab) + "</section></div>";
     }
 
     /* Bring my agent (Jason, 2026-12-21): audience seat brings
