@@ -10767,14 +10767,16 @@
               flowLedgerHtml(s, "queue") + wrapUpHtml(s) +
               ixHtml(s);
         /* Layout (Jason, 2026-12-22): surface tabs at
-           the very top, sub-tabbed message view, then
-           the scoped transcript as the bottom half,
+           the very top, then the scoped transcript as
+           paper scrolling out of the message field —
+           advancing typewriter: oldest line at the top
+           of the transcript, newest line at its bottom
+           edge, adjacent to the compose surface below.
+           Transcript flex-fills the space it can get,
            expandable bigger. */
         return '<div class="sx-respond-stack" ' +
             'data-room-respond-forms>' +
             tabs +
-            '<div data-room-respond-surface="' + tab + '">' +
-            surface + "</div>" +
             '<section class="sx-respond-transcript' +
             (ui._transcriptExpanded ? " is-expanded" : "") +
             '" data-room-respond-transcript ' +
@@ -10788,7 +10790,9 @@
             (ui._transcriptExpanded
                 ? "Shrink transcript" : "Expand transcript") +
             "</button>" +
-            transcriptHtml(s, tab) + "</section></div>";
+            transcriptHtml(s, tab) + "</section>" +
+            '<div data-room-respond-surface="' + tab + '">' +
+            surface + "</div></div>";
     }
 
     /* Bring my agent (Jason, 2026-12-21): audience seat brings
@@ -15344,7 +15348,7 @@
                 'Steward-received transcripts and facilitator ' +
                 'lines appear here in time order.</p>' + gap;
         }
-        return '<ul class="gw-link-log" ' +
+        return gap + '<ul class="gw-link-log" ' +
             'data-room-transcript-feed>' +
             entries.map(function (e) {
                 var when = e.atMs == null ? "time unknown" :
@@ -15356,7 +15360,7 @@
                     esc(e.who) + "</strong>: " + esc(e.text) +
                     '<br><span class="safety-hint">' +
                     esc(e.detail) + "</span></li>";
-            }).join("") + "</ul>" + gap;
+            }).join("") + "</ul>";
     }
     /* Chat echo of actual facilitator words (Jason,
        2026-12-21): when a line is actually spoken (played /

@@ -198,20 +198,22 @@ test("Respond drawer UI: no inner disclosure, To+Send row, clear", () => {
     "typed answers acked after routing");
 });
 
-test("Respond timed transcript bottom half below composer", () => {
+test("Respond transcript typewriter paper above composer", () => {
   const css = fs.readFileSync(
     "app/css/components/03-scene-sentinel-layout-editor.css",
     "utf8");
   const respond = room.indexOf("function respondHtml");
   const feed = room.indexOf("data-room-respond-transcript", respond);
   const compose = room.indexOf("data-room-respond-surface", respond);
-  assert.ok(respond >= 0 && compose > respond && feed > compose,
-    "composer above bottom-half transcript in Respond");
-  assert.ok(room.includes('transcriptHtml(s, tab) + "</section></div>"'),
+  assert.ok(respond >= 0 && feed > respond && compose > feed,
+    "transcript paper above composer, newest adjacent compose");
+  assert.ok(room.includes('transcriptHtml(s, tab) + "</section>"'),
     "Respond reuses the one transcript source");
+  assert.ok(room.includes("return x.atMs - y.atMs;"),
+    "oldest line top, newest bottom of transcript");
   assert.ok(css.includes(".sx-respond-transcript{flex:1 1 auto") &&
     css.includes(".sx-respond-stack{display:flex;flex-direction:column"),
-    "transcript bottom half, mobile included");
+    "transcript flex-fills, mobile included");
 });
 
 test("Respond: one horizontal tab row, five fields", () => {
@@ -233,8 +235,8 @@ test("Respond: one horizontal tab row, five fields", () => {
   const feed = room.indexOf("data-room-respond-transcript", stack);
   const surface = room.indexOf("data-room-respond-surface", stack);
   assert.ok(stack > respond && tabs > stack &&
-    surface > tabs && feed > surface,
-    "tabs top, field, scoped transcript bottom half");
+    feed > tabs && surface > feed,
+    "tabs top, scoped transcript paper, field below");
   assert.ok(room.includes("transcriptHtml(s, tab)") &&
     room.includes('e.source === "Steward alone (only you)"'),
     "transcript scoped per tab, Steward-alone only on Message");

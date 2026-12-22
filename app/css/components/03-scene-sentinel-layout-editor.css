@@ -545,7 +545,7 @@ body.sx-room-guest-focus #sxSentinelRoom{grid-column:1/-1}
 @media (max-width:760px){.sx-respond-transcript.is-expanded{min-height:75vh}}
 .sx-transcript-expand{float:right;position:sticky;top:0;font:inherit;font-size:.85em;padding:2px 8px;border:1px solid var(--line);border-radius:6px;background:var(--paper-2,rgba(255,255,255,.08));color:inherit;cursor:pointer}
 /* One horizontal tab row switches the five Respond text
-   fields (Jason, 2026-12-22); transcript stays above. */
+   fields (Jason, 2026-12-22); transcript paper above compose. */
 .sx-respond-tabs{display:flex;flex-wrap:nowrap;gap:2px;overflow-x:auto;scrollbar-width:none}
 .sx-respond-tabs::-webkit-scrollbar{display:none}
 .sx-respond-tab{flex:1 1 auto;white-space:nowrap;padding:6px 8px;border:1px solid var(--line);border-bottom:none;border-radius:8px 8px 0 0;background:transparent;color:inherit;opacity:.65;cursor:pointer;font:inherit}

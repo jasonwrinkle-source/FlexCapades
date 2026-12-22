@@ -26,7 +26,7 @@ test("hold: render deferred, pointer capture, dictation final waited", () => {
   assert.match(room, /var sendDictated = function/);
 });
 
-test("transcript own drawer and below Respond composer", () => {
+test("transcript own drawer and typewriter paper above Respond composer", () => {
   assert.match(views, /id="gwTranscriptDrawerHandle"/);
   assert.match(views, /id="gwTranscriptSlot"/);
   assert.match(wire, /gwTranscriptDrawerHandle/);
@@ -35,9 +35,9 @@ test("transcript own drawer and below Respond composer", () => {
   const respond = room.slice(room.indexOf("function respondHtml"),
     room.indexOf("function bringAgentHtml"));
   assert.match(respond, /data-room-respond-transcript/);
-  assert.ok(respond.indexOf("data-room-respond-surface") <
-    respond.indexOf("transcriptHtml(s, tab)"),
-    "tabs, composer, transcript bottom");
+  assert.ok(respond.indexOf("transcriptHtml(s, tab)") <
+    respond.indexOf("data-room-respond-surface"),
+    "tabs, transcript paper, composer below newest line");
 });
 
 test("mobile tabs: bottom bar, every tab visible", () => {
