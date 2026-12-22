@@ -657,7 +657,7 @@ body.sx-room-guest-focus #sxSentinelRoom.sx-room-can-control .sx-room-head{displ
 #sxSentinelRoom [data-room-live]>[data-room-mcp-main],
 #sxSentinelRoom [data-room-live]>[data-room-widget-disclosure],
 #sxSentinelRoom [data-room-live]>[data-room-floor-panel],
-#sxSentinelRoom [data-room-live]>.sx-pulse-head,
+#sxSentinelRoom [data-room-live]>.sx-pulse-pair,
 #sxSentinelRoom [data-room-live]>[data-room-identity],
 #sxSentinelRoom [data-room-live]>[data-room-talk-about]{column-span:all}
 }
@@ -688,4 +688,16 @@ body.sx-room-guest-focus #sxSentinelRoom.sx-room-can-control .sx-room-head{displ
 #sxSentinelRoom [data-room-live] select{max-width:100%}
 @media(min-width:901px){
 #sxSentinelRoom [data-room-live]>details:not([open]){margin-bottom:2px}
+}
+
+/* How it's going half width + Conversation drawer (Jason,
+   2026-12-21): pulse sliders stacked in the left half, the
+   conversation boxes in their own drawer panel in the right
+   half. Stacks on narrow screens. */
+#sxSentinelRoom .sx-pulse-pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px 12px;align-items:start}
+#sxSentinelRoom .sx-pulse-pair>*{min-width:0}
+#sxSentinelRoom .sx-conversation-stack{display:grid;grid-template-columns:minmax(0,1fr);gap:4px}
+#sxSentinelRoom .sx-conversation-stack>*{min-width:0;margin-top:0;margin-bottom:0}
+@media(max-width:900px){
+  #sxSentinelRoom .sx-pulse-pair{grid-template-columns:minmax(0,1fr)}
 }

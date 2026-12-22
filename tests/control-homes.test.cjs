@@ -74,7 +74,7 @@ console.log("control-homes: ok");
   assert.ok(room.includes("data-room-widget-disclosure"), "widget under disclosure triangle");
   assert.ok(room.includes('sxLocalStore().get("sxWidgetDisclosureOpen") !== "0"'),
     "widget open by default, remembered per device");
-  assert.ok(room.includes("topicHtml + floorHtml(s) + pulseHtml(s) + topicFinderHtml(s)"),
+  assert.ok(room.includes("topicHtml + floorHtml(s) + pulsePairHtml(s) + topicFinderHtml(s)"),
     "pulse surfaces right below the widget");
   assert.ok(room.includes("function pulseHtml(s)"), "pulse extracted from Help panel");
   assert.ok(room.includes("data-room-facilitator-contact"),
@@ -83,6 +83,12 @@ console.log("control-homes: ok");
     "one shared text entry; button chooses ask-privately vs comment");
   assert.ok(room.includes("data-room-facilitator-privacy"),
     "privacy distinction stated at the send buttons");
+  assert.ok(room.includes("data-room-conversation-drawer"),
+    "conversation boxes in own drawer panel paired with pulse");
+  assert.ok(room.includes("facilitatorContactHtml(s) + whisperHtml(s) + ixHtml(s) + followupHtml(s)"),
+    "contact facilitator + follow up with someone inside conversation drawer");
+  assert.ok(!room.includes("tabletopHtml(s) + facilitatorContactHtml(s)"),
+    "conversation boxes not scattered below tabletop");
   assert.strictEqual((room.match(/<textarea data-room-facilitator-text/g) || []).length, 1,
     "exactly one facilitator text field");
 }

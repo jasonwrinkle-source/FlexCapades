@@ -9611,6 +9611,27 @@
             profileHeatHtml(s) + '</div></details></div>';
     }
 
+    /* How it's going at half width, paired with the
+       Conversation drawer (Jason, 2026-12-21): pulse sliders
+       stacked in the left half; the conversation boxes —
+       contact the facilitator (with Help and the question
+       queue inside it), follow up with someone (private
+       word + host follow-up check-ins) — live in their own
+       drawer panel in the right half. */
+    function pulsePairHtml(s) {
+        if (s.role !== "host" && !s.admitted) return "";
+        var convOpen = true;
+        try { convOpen = sxLocalStore().get("sxConversationDrawerOpen") !== "0"; } catch (e) { /* storage unavailable: default stands */ }
+        return '<div class="sx-pulse-pair">' + pulseHtml(s) +
+            '<details class="sentinel-disclosure" data-room-conversation-drawer' +
+            (convOpen ? " open" : "") + '>' +
+            '<summary data-ui-tooltip="The conversation boxes in one drawer: contact the facilitator, question queue, follow up with someone.">' +
+            '<strong>Conversation</strong></summary>' +
+            '<div class="sx-conversation-stack">' +
+            facilitatorContactHtml(s) + whisperHtml(s) + ixHtml(s) + followupHtml(s) +
+            '</div></details></div>';
+    }
+
     /* One grouped facilitator-contact area (Jason, 2026-12-21):
        comment and private ask share ONE text entry — type once,
        the button chooses the channel, and the privacy line at
@@ -14249,7 +14270,6 @@
         if (pausedNow) html += '<span class="safety-hint">Paused — thinking time is not silence.</span>';
         if (mine) html += '<button type="button" class="action-btn" data-room-nudge-clear>Clear my nudge</button>';
         html += '</div><div data-room-nudge-tally>' + nudgeTallyHtml(s) + "</div></div>";
-        html += followupHtml(s);
         return html;
     }
     function updateNudgePanel() {
@@ -14693,6 +14713,8 @@
                     ? "sxWidgetDisclosureOpen"
                     : ev.target.matches("[data-room-pulse-disclosure]")
                     ? "sxPulseDisclosureOpen"
+                    : ev.target.matches("[data-room-conversation-drawer]")
+                    ? "sxConversationDrawerOpen"
                     : ev.target.matches("[data-room-facilitator-disclosure]")
                     ? "sxFacilitatorDisclosureOpen"
                     : ev.target.matches("[data-room-controls-drawer]") &&
@@ -15089,9 +15111,9 @@
                their order. */
             playByPlayHtml = playByPlayNavHtml + agendaPreview +
                 '<div data-room-flow-signals>' + nudgeTallyHtml(s) + "</div>";
-            html = controlsHtml + topicHtml + floorHtml(s) + pulseHtml(s) + topicFinderHtml(s) + identityHtml +
+            html = controlsHtml + topicHtml + floorHtml(s) + pulsePairHtml(s) + topicFinderHtml(s) + identityHtml +
                 bindingHtml + breakoutHtml(s, "main") +
-                ixHtml(s) + tabletopHtml(s) + facilitatorContactHtml(s) + whisperHtml(s) +
+                tabletopHtml(s) +
                 shareHtml + nudge;
         } else if (isBreakoutFacilitator(s)) {
             /* Subgroup facilitator who is neither host nor co-host
@@ -15105,9 +15127,9 @@
                 rosterHtml + identityDetailsHtml(identity) + sharingScopeHtml(s) +
                 receiptHtml + '<div class="safety-row">' + voiceHtml(s, "main") +
                 "</div>" + leaveHtml + "</details>";
-            html = topicHtml + floorHtml(s) + pulseHtml(s) + topicFinderHtml(s) + identityHtml +
+            html = topicHtml + floorHtml(s) + pulsePairHtml(s) + topicFinderHtml(s) + identityHtml +
                 lobbyHtml + bindingHtml + breakoutHtml(s, "main") +
-                ixHtml(s) + tabletopHtml(s) + facilitatorContactHtml(s) + whisperHtml(s) +
+                tabletopHtml(s) +
                 shareHtml + nudge + subgroupControls;
         } else {
             // Guest phone: the current widget is the page. Only the
@@ -15132,9 +15154,9 @@
                         ? "Nobody already in is kicked out. The host can free a slot or use a larger roster, then admit you. Room content stays hidden while you wait."
                         : "Room content stays hidden until the host admits you.") +
                     '</p></div>' + leaveHtml;
-            } else html = topicHtml + floorHtml(s) + pulseHtml(s) + topicFinderHtml(s) + identityHtml +
+            } else html = topicHtml + floorHtml(s) + pulsePairHtml(s) + topicFinderHtml(s) + identityHtml +
                 lobbyHtml + bindingHtml + breakoutHtml(s, "main") + waitingHtml +
-                ixHtml(s) + tabletopHtml(s) + facilitatorContactHtml(s) + whisperHtml(s) + shareHtml + nudge +
+                tabletopHtml(s) + shareHtml + nudge +
                 '<details class="sentinel-disclosure" data-room-controls-drawer data-room-details' +
                 (detailsWasOpen ? " open" : "") + '>' +
                 '<summary data-room-controls-summary data-ui-tooltip="Your room controls: join voice, roster, sharing, receipt, leave. Room setup is host/co-host only.">Audience room controls</summary>' +
