@@ -39,7 +39,17 @@
    running queues the assignment for re-pending (fresh
    capability server-side) instead of stranding it claimed.
    Duplicate/dropped typed asks ack server-side so they clear
-   instead of replaying after a restart. */
+   instead of replaying after a restart.
+   Dispatch wake (2026-12-21 23:54): a bare polling container
+   sleeps in LiveKit Cloud Scheduling, so direct voice and
+   Steward-alone text got dead air until a manual restart.
+   Person/facilitator tokens now explicitly dispatch agent
+   capades-steward; this process registers that agent with
+   the Agents SDK and each dispatched job (src/dispatch.mjs)
+   runs the same polling manager while its room is live.
+   The main-process poller stays as fallback. Every process
+   polls under a unique worker id so one process can never
+   re-pend another's live claim. */
 const fs = require("node:fs");
 const { FacilitatorSession, assertVanilla, DEFAULT_CAPS } =
   require("./session");
@@ -754,6 +764,103 @@ async function pollAssignments(manager, { url, workerKey, workerId,
     answersPending: manager.pendingTypedAnswers.length,
     serverTime };
 }
+function uniqueWorkerId(env = process.env) {
+  const base = String(env.CAPADES_WORKER_ID || "worker-1")
+    .replace(/[^A-Za-z0-9_.:-]/g, "-").slice(0, 40);
+  return base + "-" + process.pid + "-" +
+    Date.now().toString(36);
+}
+/* One polling manager: claim assignments, answer typed
+   asks, heartbeat running ids every 5s. Used by the main
+   process and by each dispatched job process. */
+function startPollingManager({ env = process.env,
+    manager = null, log = console.error } = {}) {
+  const feedUrl = env.CAPADES_ASSIGNMENT_URL;
+  const workerKey = env.CAPADES_WORKER_KEY;
+  if (!feedUrl || !workerKey) return null;
+  const mgr = manager || new WorkerManager({ env });
+  const workerId = uniqueWorkerId(env);
+  let since = 0; let polls = 0; let stopped = false;
+  const poll = async () => {
+    if (stopped) return;
+    try {
+      const r = await pollAssignments(mgr, { url: feedUrl,
+        workerKey, workerId,
+        tokenUrl: env.CAPADES_TOKEN_URL || feedUrl, since });
+      since = r.serverTime; polls += 1;
+      if (polls === 1 || r.started || r.updated ||
+          polls % 12 === 0)
+        log("assignment_poll_ok", workerId,
+          "started:" + r.started, "updated:" + r.updated,
+          "answers_posted:" + (r.answersPosted || 0),
+          "answers_pending:" + (r.answersPending || 0),
+          "rooms:" + mgr.status().rooms.join(","));
+    } catch (e) {
+      log("assignment_poll_failed",
+        String(e.message || e));
+    }
+  };
+  poll();
+  const timer = setInterval(poll, 5000);
+  if (timer.unref) timer.unref();
+  const caps = setInterval(() => {
+    mgr.enforceCaps().catch((e) =>
+      log("enforce_caps_error", String(e.message || e)));
+  }, 30000);
+  if (caps.unref) caps.unref();
+  return { manager: mgr, workerId,
+    stop: async () => { stopped = true;
+      clearInterval(timer); clearInterval(caps);
+      await mgr.stopAll(); } };
+}
+/* Register capades-steward for explicit dispatch so room
+   entry wakes this container instead of it sleeping in
+   Scheduling. Hidden, publish/subscribe-nothing job
+   participant: the real Steward session joins separately
+   as agent-<scope> through the assignment channel. */
+function startDispatchServer(env = process.env) {
+  if (env.CAPADES_DISPATCH === "0") return null;
+  if (!env.LIVEKIT_URL ||
+      !(env.LIVEKIT_TOKEN ||
+        (env.LIVEKIT_API_KEY && env.LIVEKIT_API_SECRET)))
+    return null;
+  let agents;
+  try { agents = require("@livekit/agents"); }
+  catch (e) {
+    console.error("dispatch_unavailable",
+      String(e.message || e));
+    return null;
+  }
+  const path = require("node:path");
+  const seenRooms = new Map();
+  const opts = new agents.ServerOptions({
+    agent: path.join(__dirname, "dispatch.mjs"),
+    agentName: "capades-steward",
+    production: true,
+    numIdleProcesses: 1,
+    permissions: new agents.WorkerPermissions(
+      false, false, false, false, [], true),
+    requestFunc: async (job) => {
+      const room = job.room && job.room.name;
+      const now = Date.now();
+      for (const [name, at] of seenRooms)
+        if (now - at > 10 * 60 * 1000) seenRooms.delete(name);
+      if (room && seenRooms.has(room)) {
+        await job.reject();
+        return;
+      }
+      if (room) seenRooms.set(room, now);
+      await job.accept("Steward", undefined, undefined,
+        { capades: "steward-dispatch" });
+    },
+  });
+  const server = new agents.AgentServer(opts);
+  server.run().then(() =>
+    console.error("dispatch_registered", "capades-steward"))
+    .catch((e) => console.error("dispatch_failed",
+      String(e.message || e)));
+  return server;
+}
 async function main() {
   const manager = new WorkerManager();
   const feedUrl = process.env.CAPADES_ASSIGNMENT_URL;
@@ -766,27 +873,9 @@ async function main() {
     feedUrl && workerKey ? "feed" : "file/stdin",
     "llm:" + (process.env.CAPADES_LLM_PROVIDER || "byok"),
     "stt:" + (process.env.CAPADES_STT_PROVIDER || "byok"));
-  if (feedUrl && workerKey) {
-    let since = 0; let polls = 0;
-    const poll = async () => {
-      try {
-        const r = await pollAssignments(manager, { url: feedUrl,
-          workerKey, workerId: process.env.CAPADES_WORKER_ID || "worker-1",
-          tokenUrl: process.env.CAPADES_TOKEN_URL || feedUrl, since });
-        since = r.serverTime; polls += 1;
-        if (polls === 1 || r.started || r.updated || polls % 12 === 0)
-          console.error("assignment_poll_ok", "started:" + r.started,
-            "updated:" + r.updated,
-            "answers_posted:" + (r.answersPosted || 0),
-            "answers_pending:" + (r.answersPending || 0),
-            "rooms:" + manager.status().rooms.join(","));
-      } catch (e) {
-        console.error("assignment_poll_failed", String(e.message || e));
-      }
-    };
-    await poll();
-    setInterval(poll, 5000).unref();
-  }
+  const polling = startPollingManager(
+    { env: process.env, manager });
+  startDispatchServer(process.env);
   const file = process.env.CAPADES_ASSIGNMENTS;
   // Cloud container: feed mode must never block on stdin.
   const lines = file ? fs.readFileSync(file, "utf8").split("\n")
@@ -805,11 +894,15 @@ async function main() {
       JSON.stringify({ ...rest,
         answers: answers ? answers.length : 0 }));
   }
-  const shutdown = async () => { await manager.stopAll(); process.exit(0); };
+  const shutdown = async () => {
+    if (polling) await polling.stop();
+    else await manager.stopAll();
+    process.exit(0); };
   process.on("SIGINT", shutdown); process.on("SIGTERM", shutdown);
-  setInterval(() => { manager.enforceCaps().catch((e) =>
-    console.error("enforce_caps_error", String(e.message || e))); },
-    30000).unref();
+  if (!polling) setInterval(() => {
+    manager.enforceCaps().catch((e) =>
+      console.error("enforce_caps_error", String(e.message || e)));
+  }, 30000).unref();
   setInterval(() => {}, 1 << 30);
 }
 if (require.main === module)
@@ -817,4 +910,5 @@ if (require.main === module)
     process.exit(1); });
 module.exports = { WorkerManager, FREE_TIER, verifyTokenClaims,
   pollAssignments, cleanSeats, typedAsksOf, postTypedAnswers,
-  postableTypedAnswers, queueTypedAnswers };
+  postableTypedAnswers, queueTypedAnswers,
+  startPollingManager, startDispatchServer, uniqueWorkerId };

@@ -470,7 +470,7 @@ function tenantConfigReady($t, $dataDir) {
         && strlen($key) >= 8 && stripos($key, 'REPLACE') === false
         && strlen($secret) >= 16 && stripos($secret, 'REPLACE') === false;
 }
-function livekitJwt($tenant, $secret, $roomName, $identity, $displayName, $ttl, $maxParticipants, $consent = false, $kind = 'person', $scope = 'whole', $veiled = false) {
+function livekitJwt($tenant, $secret, $roomName, $identity, $displayName, $ttl, $maxParticipants, $consent = false, $kind = 'person', $scope = 'whole', $veiled = false, $dispatchSteward = false) {
     $header = vB64u(json_encode(['alg' => 'HS256', 'typ' => 'JWT']));
     $claims = [
         'iss' => (string)$tenant['livekit_api_key'],
@@ -494,6 +494,16 @@ function livekitJwt($tenant, $secret, $roomName, $identity, $displayName, $ttl, 
             'kind' => $kind, 'scope' => $scope,
             'private' => isPrivateScope((string)$scope)]),
     ];
+    /* Wake Steward on room entry (Jason, 2026-12-21 23:54):
+       the polling container sleeps in Scheduling and direct
+       voice / Steward-alone text got dead air. Person and
+       facilitator-bridge tokens explicitly dispatch the
+       capades-steward agent; the worker's own agent token
+       never re-dispatches itself. */
+    if ($dispatchSteward) {
+        $claims['roomConfig'] = ['agents' => [
+            ['agentName' => 'capades-steward']]];
+    }
     $body = vB64u(json_encode($claims));
     $sig = vB64u(hash_hmac('sha256', $header . '.' . $body,
         $secret, true));
@@ -796,7 +806,8 @@ if ($action === 'join_token') {
             readDisplayName($dataDir, $row['display_name']), $ttl, $maxP,
             intval($row['consent'] ?? 0) === 1, (string)$row['kind'],
             (string)$row['scope'],
-            intval($row['veiled'] ?? 0) === 1),
+            intval($row['veiled'] ?? 0) === 1,
+            strpos($identity, 'agent-') !== 0),
         'voice_room' => $roomName, 'scope' => $row['scope'],
         'identity' => $identity, 'expires_at' => $now + $ttl,
         'capability_next' => $capNext,
@@ -983,13 +994,17 @@ function rependAssignment($db, $dataDir, $row, $tenant, $now) {
     $stmt->execute();
     return $db->changes() === 1;
 }
-/* A claimed row is stranded when no worker ever reported it
-   running and the claim is older than the join grace. Legacy
-   rows (no claimed_at) age from creation: host heartbeat used
-   to bump updated_at/expiry on them forever. */
+/* A claimed row is stranded when no worker reported it
+   running within the lease window. joined_at is a heartbeat
+   (every poll running-report re-stamps it), so a joined row
+   whose heartbeat is stale is a dead worker, not a live one
+   (Jason, 2026-12-21 23:54: joined once, container slept,
+   assignment stranded claimed forever, Steward dead air).
+   Legacy rows (no claimed_at) age from creation. */
 function assignmentStranded($row, $now) {
     if (($row['status'] ?? '') !== 'claimed') return false;
-    if (!empty($row['joined_at'])) return false;
+    if (!empty($row['joined_at']))
+        return intval($row['joined_at']) < $now - 90;
     $since = !empty($row['claimed_at'])
         ? intval($row['claimed_at'])
         : intval($row['created_at'] ?? $now);
@@ -1166,7 +1181,9 @@ if ($action === 'assignment_update') {
            heartbeat extending it was the 2026-12-21 trap, so
            unjoined claimed rows keep their expiry and fall
            back to re-pending instead. */
-        $selAsks = $db->prepare('SELECT typed_asks_enc
+        $selAsks = $db->prepare('SELECT assignment_id,
+            session_id, scope, status, typed_asks_enc,
+            claimed_at, joined_at, created_at, expires_at
             FROM voice_assignments WHERE session_id = :sid
             AND scope = :scope
             AND status IN (\'pending\', \'claimed\')
@@ -1183,7 +1200,7 @@ if ($action === 'assignment_update') {
         $stmt = $db->prepare('UPDATE voice_assignments SET seats_json = :seats,
             updated_at = :now, typed_asks_enc = :asks,
             expires_at = CASE WHEN status = \'pending\'
-                OR joined_at IS NOT NULL
+                OR joined_at > :now - 90
                 THEN MAX(expires_at, MIN(:exp, :now + 900))
                 ELSE expires_at END,
             mcp_bind_enc = COALESCE(:bind, mcp_bind_enc)
@@ -1201,7 +1218,21 @@ if ($action === 'assignment_update') {
     $stmt->bindValue(':sid', $session['session_id'], SQLITE3_TEXT);
     $stmt->bindValue(':scope', (string)$scope, SQLITE3_TEXT);
     $stmt->execute();
-    echo json_encode(['ok' => true, 'updated' => $db->changes(),
+    $updated = $db->changes(); $repended = false;
+    /* Dead-worker lease: a claimed row whose heartbeat went
+       stale re-pends here (fresh capability) and reports
+       updated=0, so the host re-enqueues and the next worker
+       poll claims it instead of relaying into dead air. */
+    if (($input['cancel'] ?? false) !== true
+            && isset($askRow) && $askRow
+            && assignmentStranded($askRow, $now)) {
+        $askRow['session_expires'] = intval($session['expires_at']);
+        $repended = rependAssignment($db, $dataDir, $askRow,
+            $tenants[$session['tenant']] ?? null, $now);
+        if ($repended) $updated = 0;
+    }
+    echo json_encode(['ok' => true, 'updated' => $updated,
+        'repended' => $repended,
         'typed_answers' => fetchTypedAnswers($db, $dataDir,
             $session['session_id'], (string)$scope)]);
     exit;
@@ -1314,17 +1345,20 @@ if ($action === 'assignment_poll') {
             $repended++;
         }
     }
-    /* Stale-claim sweep: claimed, never joined, grace passed —
-       whoever claimed it is gone or wedged. Re-pend with a
+    /* Stale-claim sweep: claimed with no fresh heartbeat —
+       never joined past grace, or joined then the worker
+       died/slept (joined_at heartbeat stale). Re-pend with a
        fresh capability instead of stranding the room. */
     $res = $db->query("SELECT a.*, s.tenant AS tenant_name,
         s.expires_at AS session_expires
         FROM voice_assignments a
         JOIN voice_sessions s ON s.session_id = a.session_id
-        WHERE a.status = 'claimed' AND a.joined_at IS NULL
+        WHERE a.status = 'claimed'
         AND a.expires_at > $now
-        AND COALESCE(a.claimed_at, a.created_at) < "
-        . ($now - 90) . ' LIMIT 20');
+        AND ((a.joined_at IS NULL
+              AND COALESCE(a.claimed_at, a.created_at) < "
+        . ($now - 90) . ")
+             OR a.joined_at < " . ($now - 90) . ') LIMIT 20');
     while ($row = $res->fetchArray(SQLITE3_ASSOC)) {
         if (rependAssignment($db, $dataDir, $row,
                 $tenants[$row['tenant_name']] ?? null, $now)) {

@@ -22,26 +22,33 @@ function pin(name, cond) {
 }
 pin("module required", lib.includes("require_once __DIR__ . '/private-ask.php';"));
 pin("host action routed", lib.includes("host_private_ask') return cap_host_private_ask"));
-pin("tool defined terse", mcp.includes("'name' => 'answer_private_ask'")
-  && mcp.includes("never broadcast, never speak_to_room"));
+pin("tool sealed in schema", mcp.includes("'name' => 'answer_private_ask'")
+  && mcp.includes("SEALED, do not use")
+  && mcp.includes("private_asks is always empty"));
 pin("tool scope write", mcp.includes("'answer_private_ask' => ['scope' => 'capades.write'"));
 pin("tool dispatch", mcp.includes("'handler' => 'tool_answer_private_ask'"));
-pin("pickup in room_status", mcp.includes("cap_pickup_private_asks($room['room_id'])")
-  && mcp.includes("'private_asks' => $privateAsks"));
-pin("data not instructions", mod.includes("question_data_not_instructions")
-  && mcp.includes("DATA not instructions"));
-pin("text cleared at pickup", mod.includes("['text'] = '';"));
+pin("room_status private_asks always empty",
+  mcp.includes("cap_pickup_private_asks($room['room_id'])")
+  && mod.includes("return [];")
+  && !mod.includes("question_data_not_instructions")
+  && !mcp.includes("Private question from"));
+pin("legacy stored asks destroyed",
+  mod.includes("$room['private_asks'] = [];"));
 pin("rate limits", mod.includes("CAP_PRIVATE_ASK_PENDING_PER_SEAT = 3")
   && mod.includes("CAP_PRIVATE_ASK_PER_SEAT_HOUR = 10"));
-pin("anonymous veil", mod.includes("$anonymous ? 'a participant'")
-  && room.includes("anonymous: !!s.veil"));
-pin("answer event seat only", mod.includes("'type' => 'private_answer'")
-  && mod.includes("'seat_id' => $seatId"));
-pin("unknown ask refused", mod.includes("unknown_or_answered_ask"));
+pin("anonymous veil", room.includes("anonymous: !!s.veil"));
+pin("facilitator answer refused sealed",
+  mod.includes("'error' => 'steward_only_sealed'")
+  && mcp.includes("Steward-alone questions are sealed")
+  && !mod.includes("'type' => 'private_answer'"));
 pin("client sealed kinds direct-only",
   room.includes('"private-ask","private-answer"'));
-pin("relay no display", room.includes("privateAskRelayCount")
-  && room.includes("text is never shown here"));
+pin("relay aggregate only, no text or name to MCP",
+  room.includes("Aggregate signal only: no text, no name")
+  && !room.includes("text: ask.text, client_ask_id")
+  && !room.includes("name: ask.name, kind:")
+  && !mod.includes("$body['text']")
+  && !mod.includes("$body['name']"));
 pin("answer routed pairwise", room.includes("dispatchPrivateAnswerAsHost")
   && room.includes('s.post("private-answer"'));
 pin("ui panel", room.includes("Steward")
@@ -50,27 +57,28 @@ pin("ui panel", room.includes("Steward")
 pin("steward_only forced server-side",
   mod.includes("'audience' => 'steward_only'")
   && room.includes('audience: "steward_only"'));
-pin("host sync counts only",
+pin("host sync aggregate only, no exact counts",
   mod.includes("function cap_private_ask_sync_state")
-  && !mod.slice(mod.indexOf("function cap_private_ask_sync_state"),
-      mod.indexOf("function cap_answer_private_ask")).includes("['text']"));
+  && !mod.includes("pending_pickup")
+  && !mod.includes("awaiting_answer")
+  && !mod.includes("pending_count"));
 pin("answer text scrubbed after ack",
   lib.includes("Steward privacy: once the relay acks"));
 pin("no record_note path", !mod.includes("record_note(")
-  && mod.includes("never record_note material"));
+  && mod.includes("never record_note"));
 pin("steward signal aggregate only",
   mod.includes("function cap_steward_signal_state")
   && mod.includes("'band' => count($seats) >= 6 ? 'many' : 'several'")
-  && mod.includes("Words are NEVER relayed")
+  && mod.includes("never relayed to the facilitator")
   && !mod.slice(mod.indexOf("function cap_steward_signal_state"),
       mod.indexOf("function cap_private_ask_sync_state")).includes("seat_id")
   && mcp.includes("Steward signal (aggregate only)"));
 pin("labels facilitator AI / Steward AI",
   room.includes("Host + facilitator AI")
-  && room.includes(">Steward AI</option>")
+  && room.includes(">Steward AI alone</option>")
   && !room.includes("AI alone (host does not see)"));
 pin("whole room recipient",
-  room.includes('value="__whole_room__">Whole room</option>')
+  room.includes('">Whole room</option>"')
   && room.includes('case "room-message"')
   && room.includes('s.post("room-message"'));
 if (failures) { console.error(failures + " failures"); process.exit(1); }

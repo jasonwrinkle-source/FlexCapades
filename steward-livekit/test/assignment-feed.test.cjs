@@ -459,8 +459,11 @@ test("php lease/ack/veiled pins", () => {
   assert.match(php, /repend_assignment_ids/);
   assert.match(php, /function rependAssignment/);
   assert.match(php, /assignmentStranded/);
-  assert.ok(php.includes("OR joined_at IS NOT NULL"),
-    "heartbeat extends only pending/joined");
+  assert.ok(php.includes("OR joined_at > :now - 90"),
+    "heartbeat extends only pending/fresh-joined");
+  assert.ok(php.includes(
+    "intval($row['joined_at']) < $now - 90"),
+    "stale joined heartbeat strands and re-pends");
   assert.match(php, /'veiled' => \$veiled === true/);
   assert.match(php, /typed_answers_ack/);
   assert.match(php, /function ackTypedAnswers/);

@@ -95,7 +95,7 @@ test("review press layer + signal transport wired", () => {
   assert.ok(src.includes("recordAgendaSignal(this, env.from"));
 });
 
-test("transcript feed intersperses, labels, hides steward-alone", () => {
+test("transcript feed intersperses, labels, own steward-alone only", () => {
   const s = { role: "host", members: {}, comments: [
     { name: "Ada", text: "dictated words", source: "dictated",
       anonymous: false, topicId: "t1", forwarded: true,
@@ -115,7 +115,22 @@ test("transcript feed intersperses, labels, hides steward-alone", () => {
   const html = room.transcriptFeedHtml(s);
   assert.match(html, /data-room-transcript-feed/);
   assert.match(html, /Worker STT frames\/peak\/chunk/);
-  assert.match(html, /Steward-alone words never appear/);
+  assert.match(html, /Other people.s Steward-alone words never/);
+  assert.ok(!html.includes("secret"),
+    "no steward-alone words on a device that did not ask");
+  // Asker's own device: own exchange visible, labelled.
+  const mine = { role: "audience", members: {}, comments: [],
+    myPrivateAsks: [{ clientId: "p1", text: "my secret ask",
+      at: "2026-12-21T20:01:00Z",
+      answer: "steward reply only mine",
+      answerAt: "2026-12-21T20:01:30Z" }] };
+  const own = room.transcriptFeedEntries(mine);
+  assert.deepEqual(own.map((e) => e.source),
+    ["Steward alone (only you)", "Steward alone (only you)"]);
+  assert.equal(own[0].who, "You");
+  assert.equal(own[1].who, "Steward");
+  assert.match(room.transcriptFeedHtml(mine),
+    /steward reply only mine/);
 });
 
 test("typed asks: stable-id dedupe, sealed steward answer", async () => {

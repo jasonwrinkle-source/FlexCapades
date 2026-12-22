@@ -2932,11 +2932,14 @@
                      env.from === ownBreakoutGroup(this).facilitatorId);
                 if (!paFromAuthority) break;
                 var paMine = (this.myPrivateAsks || []).find(function (a) {
-                    return a.clientId === msg.askId && !a.answer;
+                    return a.clientId === msg.askId &&
+                        (!a.answer || a.timedOut);
                 });
                 if (!paMine) break;
                 paMine.answer = String(msg.text || "").slice(0, 2000);
-                status("The facilitator answered your private question — only you can see it.");
+                paMine.timedOut = false;
+                paMine.answerAt = new Date().toISOString();
+                status("Steward answered your private question — only you can see it.");
                 renderLive(true);
                 break;
             }
@@ -9322,41 +9325,41 @@
 
 
 
-    /* Private ask (Jason, 2026-12-21): participant asks the
-       bound facilitator AI privately. Sealed pairwise to the
-       facilitator phone, relayed to MCP without host display,
-       picked up once in room_status, answered via
-       answer_private_ask, routed sealed back to this seat only.
-       Never broadcast, never spoken, never record_note. The
-       facilitator phone is the relay and can decrypt in transit;
-       UI copy says so plainly. Veiled askers anonymous. */
+    /* Private ask (Jason, 2026-12-21; sealed 23:54):
+       participant asks Steward AI alone. Words go only to
+       the Steward voice worker (typed-ask channel) and the
+       answer routes sealed back to this seat only. MCP gets
+       an aggregate signal with NO text and NO name, so
+       room_status can never show the facilitator the words,
+       the asker, or an exact count — band only past
+       threshold. Never broadcast, never spoken to the group,
+       never record_note. Veiled askers anonymous. */
     function relayPrivateAsk(ask) {
         var s = ui.session, m = ui.mcp;
         if (!s || !ask.clientId || !ask.text) return Promise.resolve(null);
         s._privateAskRelayed = s._privateAskRelayed || {};
         if (s._privateAskRelayed[ask.clientId]) return Promise.resolve(null);
         s._privateAskRelayed[ask.clientId] = true;
-        s.privateAskRelayCount = (s.privateAskRelayCount || 0) + 1;
         /* Typed Steward-alone ask for the voice worker,
            stable id = client ask id (dedupe end to end).
-           The MCP flagship path below stays; first sealed
-           answer wins, the other is dropped unanswered. */
+           This is the ONLY path the words take. */
         queueTypedAsk({ id: ask.clientId,
             seat_id: ask.senderId, audience: "steward_only",
             anonymous: !!ask.anonymous,
             topic_id: ask.topicId, text: ask.text });
         if (!m || !m.bindingId || m.stopped) {
-            s._privateAskQueue = s._privateAskQueue || [];
-            s._privateAskQueue.push(ask);
             return Promise.resolve(null);
         }
+        /* Aggregate signal only: no text, no name. Seat id
+           rides solely for server-side hashing/dedupe and is
+           never output; facilitator sees band/topic only. */
         return mcpPost({
             action: "host_private_ask", binding_id: m.bindingId,
             room_id: m.bindingId, host_secret: m.hostSecret,
-            seat_id: ask.senderId, name: ask.name, kind: ask.kind || "question",
+            seat_id: ask.senderId, kind: ask.kind || "question",
             anonymous: !!ask.anonymous, topic_id: ask.topicId,
             audience: "steward_only",
-            text: ask.text, client_ask_id: ask.clientId
+            client_ask_id: ask.clientId
         }).catch(function () { return null; });
     }
     function sendPrivateAsk(text, opts) {
@@ -9380,6 +9383,24 @@
             at: new Date().toISOString() };
         s.myPrivateAsks = s.myPrivateAsks || [];
         s.myPrivateAsks.push(ask);
+        /* No dead air (Jason, 2026-12-21 23:54): if Steward
+           has not answered in 45s the asker gets a plain
+           unavailable answer on their own device instead of
+           waiting forever. A late real answer replaces it. */
+        var askTimer = sxTimers().setTimeout(function () {
+            if (ui.session !== s || ask.answer) return;
+            ask.answer = "Steward did not answer just now — " +
+                "it may still be waking up. Ask again in a " +
+                "moment; your words were not relayed to the " +
+                "host or facilitator.";
+            ask.timedOut = true;
+            ask.answerAt = new Date().toISOString();
+            status("Steward did not answer just now — ask again in a moment.", true);
+            renderLive(true);
+        }, 45000);
+        if (askTimer && typeof askTimer.unref === "function") {
+            askTimer.unref();
+        }
         var send;
         if (s.role === "host" || isBreakoutFacilitator(s)) {
             send = relayPrivateAsk(Object.assign({}, ask, {
@@ -9913,9 +9934,14 @@
         }
         if (pa.seat_id === s.me) {
             var mine = (s.myPrivateAsks || []).find(function (a) {
-                return a.clientId === pa.ask_id && !a.answer;
+                return a.clientId === pa.ask_id &&
+                    (!a.answer || a.timedOut);
             });
-            if (mine) mine.answer = String(pa.text).slice(0, 2000);
+            if (mine) {
+                mine.answer = String(pa.text).slice(0, 2000);
+                mine.timedOut = false;
+                mine.answerAt = new Date().toISOString();
+            }
             renderLive(true);
             return Promise.resolve({ ok: true });
         }
@@ -10546,19 +10572,16 @@
     function privateAskHtml(s) {
         if (s.role !== "host" && !s.admitted) return "";
         var list = (s.myPrivateAsks || []).slice(-5).map(function (a) {
-            return "<li>You asked privately: " + esc(a.text) +
-                (a.answer ? "<br><strong>Facilitator (only you):</strong> " + esc(a.answer)
-                          : "<br><em>Waiting for the facilitator…</em>") + "</li>";
+            return "<li>You asked Steward privately: " + esc(a.text) +
+                (a.answer ? "<br><strong>Steward (only you):</strong> " + esc(a.answer)
+                          : "<br><em>Waiting for Steward…</em>") + "</li>";
         }).join("");
         var lostCue = (s.role === "host" || isBreakoutFacilitator(s)) &&
             s.lostCueAt && Date.now() - s.lostCueAt < 10 * 60 * 1000
             ? "<p class=\"safety-hint\"><strong>Several participants " +
               "signalled they are lost</strong> — consider a recap. " +
               "No names are shown.</p>" : "";
-        var relay = lostCue + ((s.role === "host" || isBreakoutFacilitator(s)) &&
-            s.privateAskRelayCount
-            ? "<p class=\"safety-hint\">" + s.privateAskRelayCount +
-              " private question(s) relayed to the facilitator; text is never shown here.</p>" : "");
+        var relay = lostCue;
         var pulseCue = (s.role === "host" || isBreakoutFacilitator(s)) &&
             s.pulseCueAt && Date.now() - s.pulseCueAt < PULSE_CUE_COOLDOWN_MS
             ? "<p class=\"safety-hint\"><strong>Room pulse is low</strong>" +
@@ -10572,7 +10595,7 @@
                         return s.focus && q.id === s.focus.topicId;
                     })[0] || null }) : "") +
             '<details class="sentinel-disclosure" data-room-help-disclosure>' +
-            '<summary data-ui-tooltip="Help in this room: ask the facilitator privately, catch up, signal you are lost. How the discussion itself is going lives in How it\u2019s going, right below the widget."><strong>Help</strong></summary>' +
+            '<summary data-ui-tooltip="Help in this room: ask Steward privately (words never relayed to host or facilitator), catch up, signal you are lost. How the discussion itself is going lives in How it\u2019s going, right below the widget."><strong>Help</strong></summary>' +
             pulseCue + relay +
             (list ? '<ul class="gw-link-log" data-room-private-asks>' + list + "</ul>" : "") +
             '<div class="safety-row"><button type="button" class="action-btn" data-room-private-catchup data-ui-tooltip="Catch-up is answered only to you.">Re-explain / catch me up</button>' +
@@ -13621,7 +13644,7 @@
             /* Answer fetch follow-ups: the worker answers on
                its next poll; re-relay shortly to collect the
                sealed return instead of waiting for heartbeat. */
-            [4000, 12000].forEach(function (ms) {
+            [4000, 12000, 25000, 40000].forEach(function (ms) {
                 var timer = sxTimers().setTimeout(function () {
                     if (ui.session === s) relayVoiceConsent(s);
                 }, ms);
@@ -15012,8 +15035,11 @@
        host_comment ack; facilitator lines carry TTS/chunk
        state. Worker STT frames/peak/chunk verdicts do not
        reach this device — the feed says so instead of
-       inventing them. Steward-alone typed asks/answers are
-       NEVER entered here. */
+       inventing them. Steward-alone words appear ONLY from
+       this device's own myPrivateAsks (the asker's own
+       exchange, labelled only-you); nobody else's ever
+       enter this feed, and the host/group transcript on
+       any other device cannot contain them. */
     function transcriptFeedEntries(s) {
         var b = facilitatorBridgeState();
         var entries = [];
@@ -15062,6 +15088,23 @@
                 text: a.text || "",
                 detail: "spoken by the voice worker; " +
                     "echoed in chat"
+            });
+        });
+        (s && s.myPrivateAsks || []).forEach(function (a) {
+            entries.push({
+                at: a.at || null, who: "You",
+                source: "Steward alone (only you)",
+                text: a.text || "",
+                detail: "your words were never relayed to " +
+                    "host or facilitator" +
+                    (a.answer ? "" : " · waiting for Steward")
+            });
+            if (a.answer) entries.push({
+                at: a.answerAt || a.at || null, who: "Steward",
+                source: "Steward alone (only you)",
+                text: a.answer,
+                detail: "answered to you only; never " +
+                    "broadcast or relayed"
             });
         });
         (s && s._typedGroupAnswers || []).forEach(function (a) {
@@ -15118,7 +15161,9 @@
             'data-room-transcript-gap>Worker STT ' +
             'frames/peak/chunk verdicts do not reach this ' +
             'device; shown where client data exists. ' +
-            'Steward-alone words never appear here.</p>';
+            'Other people\u2019s Steward-alone words never ' +
+            'appear here; your own appear only on this ' +
+            'device.</p>';
         if (!entries.length) {
             return '<p class="safety-hint">Nothing yet — ' +
                 'Steward-received transcripts and facilitator ' +
