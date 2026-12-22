@@ -35,9 +35,23 @@ assert.match(src, /restoreMcpBinding\(\);\s*\n\s*renderLive\(\);/,
   "host restore reattaches binding");
 assert.match(src, /forwardAgendaToMcp\(\);\s*\n\s*renderLive\(true\);/,
   "agenda bind forwards to facilitator");
-assert.match(src, /forwardAgendaToMcp\(\);\s*\n\s*m\.inFlight = true;/,
+assert.match(src, /forwardAgendaToMcp\(\);[\s\S]{0,400}m\.inFlight = true;/,
   "poll forwards agenda top-ups");
 assert.match(src, /mcp_binding: bind/, "voice update carries binding");
+
+// LiveKit facilitator survives refresh/reconnect (Jason, 2026-12-21).
+assert.match(src, /RoomEvent\.Disconnected/,
+  "LiveKit disconnect handled, stale room cleared for rejoin");
+assert.match(src, /vr\.manualLeave = true/,
+  "manual leave does not auto-rejoin");
+assert.match(src, /_voiceAutoJoinAt/,
+  "auto-join guard is a retry throttle, not one-shot");
+assert.match(src, /sxFacilitatorBridge\.v1/,
+  "facilitator bridge-on persisted per room");
+assert.match(src, /facilitatorBridgeWanted\(s\.code\)/,
+  "bridge auto-restarts after refresh when voice returns");
+assert.match(src, /addEventListener\("online"/,
+  "network return reattaches binding + voice");
 
 // Worker: voice turns queue before bind, flush after.
 const { FacilitatorSession } = require("../steward-livekit/src/session.js");

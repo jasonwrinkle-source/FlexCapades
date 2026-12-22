@@ -12287,12 +12287,32 @@
     function maybeAutoVoice() {
         var s = ui.session;
         if (!s || s.rejected) return;
+        /* Facilitator connection survives refresh/reconnect
+           (Jason, 2026-12-21): reattach the persisted chat
+           binding on every render path, not only host-room
+           restore; no-ops once bound. */
+        restoreMcpBinding();
         restoreVoiceHost(s);
+        if (!ui._voiceOnlineHook && typeof window !== "undefined" &&
+            window.addEventListener) {
+            ui._voiceOnlineHook = true;
+            window.addEventListener("online", function () {
+                ui._voiceAutoJoinAt = 0;
+                ui._voiceAutoEnableAt = 0;
+                restoreMcpBinding();
+                relayVoiceConsent(ui.session);
+                maybeAutoVoice();
+            });
+        }
         if (s.role === "host" && !s.voice &&
             ui._voiceOptOutRoom !== s.code &&
-            ui._voiceAutoEnableRoom !== s.code &&
-            rememberedVoiceHostKey()) {
+            rememberedVoiceHostKey() &&
+            Date.now() - (ui._voiceAutoEnableAt || 0) > 30000) {
+            /* Guard is a throttle, not a one-shot: a failed
+               auto-enable (refresh during relay trouble) must
+               retry, or voice/facilitator never come back. */
             ui._voiceAutoEnableRoom = s.code;
+            ui._voiceAutoEnableAt = Date.now();
             enableVoice(ui.root);
             return;
         }
@@ -12306,18 +12326,39 @@
             ui._voiceOptOutRoom !== s.code &&
             rememberedVoiceHostKey()) {
             var reKey = s.code + ":" + lostV.sessionId;
-            if (ui._voiceReRegisterKey !== reKey) {
+            if (Date.now() - (ui._voiceAutoEnableAt || 0) > 30000) {
                 ui._voiceReRegisterKey = reKey;
+                ui._voiceAutoEnableAt = Date.now();
                 enableVoice(ui.root);
                 return;
+            }
+        }
+        /* Facilitator bridge survives refresh: if it was on for
+           this room on this device, restart it once voice is
+           back (agent capability or own joined room present). */
+        if (s.role === "host" && s.voice &&
+            !facilitatorBridgeState().on &&
+            facilitatorBridgeWanted(s.code) &&
+            Date.now() - (ui._bridgeAutoAt || 0) > 30000) {
+            var bScope = voiceScopeFor(s);
+            var bCap = ui.voiceAgentCaps &&
+                ui.voiceAgentCaps[bScope];
+            var bOwn = ui.voiceRoom &&
+                ui.voiceRoom.scope === bScope;
+            if (bCap || bOwn) {
+                ui._bridgeAutoAt = Date.now();
+                toggleFacilitatorBridge();
             }
         }
         var scope = voiceChannelScope(s);
         if (!scope || (s.role !== "host" && !s.admitted)) return;
         var key = s.code + ":" + s.voice.sessionId + ":" + scope;
-        if (ui._voiceManualLeave === key || ui._voiceAutoJoinKey === key) return;
+        if (ui._voiceManualLeave === key) return;
         if (ui.voiceRoom && ui.voiceRoom.scope === scope) return;
+        if (ui._voiceAutoJoinKey === key &&
+            Date.now() - (ui._voiceAutoJoinAt || 0) < 15000) return;
         ui._voiceAutoJoinKey = key;
+        ui._voiceAutoJoinAt = Date.now();
         toggleVoice();
     }
     function disableVoice() {
@@ -12509,6 +12550,7 @@
     function leaveVoiceRoom() {
         if (ui.voiceHelp) endPrivateHelp(true);
         var vr = ui.voiceRoom;
+        if (vr) vr.manualLeave = true;
         ui.voiceRoom = null;
         if (vr && vr.room && typeof vr.room.disconnect === "function") {
             try { vr.room.disconnect(); } catch (e) { /* already gone */ }
@@ -12597,6 +12639,41 @@
             await room.connect(res.livekit_url, res.token);
             if (!current()) { room.disconnect(); return null; }
             ui.voiceRoom = { room: room, scope: scope, muted: true, voiceRoom: res.voice_room };
+            ui._voiceReconnects = 0;
+            if (LK.RoomEvent && LK.RoomEvent.Disconnected) {
+                var vrRef = ui.voiceRoom;
+                room.on(LK.RoomEvent.Disconnected, function () {
+                    if (vrRef.manualLeave || ui.voiceRoom !== vrRef) return;
+                    /* Dropped connection: clear the stale room so
+                       auto-join can rejoin (it previously saw a
+                       matching scope forever and never retried),
+                       re-relay the facilitator assignment, and
+                       rejoin with backoff. Manual leave and
+                       opt-out are still respected. */
+                    ui.voiceRoom = null;
+                    ui._voiceAutoJoinAt = 0;
+                    ui._voiceReconnects = (ui._voiceReconnects || 0) + 1;
+                    status("Voice connection dropped — reconnecting…");
+                    renderLive(true);
+                    var delay = Math.min(30000,
+                        2000 * ui._voiceReconnects);
+                    setTimeout(function () {
+                        restoreMcpBinding();
+                        relayVoiceConsent(ui.session);
+                        maybeAutoVoice();
+                    }, delay);
+                });
+                if (LK.RoomEvent.Reconnected) {
+                    room.on(LK.RoomEvent.Reconnected, function () {
+                        ui._voiceReconnects = 0;
+                        restoreMcpBinding();
+                        relayVoiceConsent(ui.session);
+                        status("Voice reconnected — facilitator " +
+                            "connection restored.");
+                        renderLive(true);
+                    });
+                }
+            }
             renderLive(true);
             status("Joined voice. Microphone off until you choose Unmute.");
             return res;
@@ -13060,6 +13137,22 @@
        and is labelled as such. Room speech reaches the LLM through consented-seat
        transcription; dictated fallback comments and typed
        comments arrive via room_status picked_up_comments. */
+    var BRIDGE_WANTED_KEY = "sxFacilitatorBridge.v1";
+    function facilitatorBridgeWanted(roomCode) {
+        try {
+            var rec = JSON.parse(
+                sxLocalStore().get(BRIDGE_WANTED_KEY) || "null");
+            return !!(rec && rec.roomCode === roomCode && rec.on);
+        } catch (e) { return false; }
+    }
+    function setFacilitatorBridgeWanted(roomCode, on) {
+        try {
+            if (on) sxLocalStore().set(BRIDGE_WANTED_KEY,
+                JSON.stringify({ roomCode: roomCode, on: true,
+                    ts: Date.now() }));
+            else sxLocalStore().remove(BRIDGE_WANTED_KEY);
+        } catch (e) { /* memory only */ }
+    }
     function facilitatorBridgeState() {
         ui.facilitatorBridge = ui.facilitatorBridge || {
             on: false, room: null, scope: null, audioCtx: null,
@@ -13271,6 +13364,7 @@
         var s = ui.session;
         var b = facilitatorBridgeState();
         if (b.on) {
+            setFacilitatorBridgeWanted(s && s.code, false);
             stopFacilitatorBridge();
             status("Facilitator voice bridge off. Queued words stay in the log.");
             renderLive(true);
@@ -13311,6 +13405,19 @@
                         ui.voiceAgentCaps[scope] = String(res.capability_next);
                     }
                     var room = new LK.Room({ adaptiveStream: true, dynacast: true });
+                    if (LK.RoomEvent && LK.RoomEvent.Disconnected) {
+                        room.on(LK.RoomEvent.Disconnected, function () {
+                            var bb = facilitatorBridgeState();
+                            if (!bb.on || bb.room !== room) return;
+                            bb.on = false; bb.room = null;
+                            bb.publication = null; bb.dest = null;
+                            status("Facilitator voice connection " +
+                                "dropped — reconnecting…");
+                            renderLive(true);
+                            ui._bridgeAutoAt = 0;
+                            setTimeout(maybeAutoVoice, 3000);
+                        });
+                    }
                     return room.connect(res.livekit_url, res.token)
                         .then(function () { return { LK: LK, room: room }; });
                 });
@@ -13338,6 +13445,7 @@
                     if (pub && pub.isMuted && typeof pub.unmute === "function")
                         pub.unmute();
                     b.on = true;
+                    setFacilitatorBridgeWanted(s.code, true);
                     status("Facilitator voice bridge on — the bound chat AI speaks into " +
                         (scope === "whole" ? "whole-room" : "subgroup") +
                         " voice via speak_to_room. You hear it on this " +
