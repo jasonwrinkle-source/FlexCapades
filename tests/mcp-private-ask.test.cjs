@@ -69,5 +69,9 @@ pin("labels facilitator AI / Steward AI",
   room.includes("Host + facilitator AI")
   && room.includes(">Steward AI</option>")
   && !room.includes("AI alone (host does not see)"));
+pin("whole room recipient",
+  room.includes('value="__whole_room__">Whole room</option>')
+  && room.includes('case "room-message"')
+  && room.includes('s.post("room-message"'));
 if (failures) { console.error(failures + " failures"); process.exit(1); }
 console.log("mcp-private-ask: PASS");

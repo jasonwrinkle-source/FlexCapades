@@ -2112,6 +2112,7 @@
         this._flashReasonKeys = {};     // topicId|reasonId|flank -> expiry ms
         this.myNudge = null;
         this.comments = [];             // host: received push-to-talk comments
+        this.roomMessages = [];         // whole-room text (broadcast, admitted only)
         this.whispers = [];             // private host/cofacilitator <-> participant words (pairwise sealed, never broadcast)
         this.myComments = [];           // own sent comments, recorded on this device
         this.myPrivateAsks = [];        // own private AI questions + answers (this phone only)
@@ -2684,6 +2685,28 @@
                 if (acceptRoomComment(cmt)) {
                     status("Comment from " + cmt.name + ": " + cmt.text);
                 }
+                break;
+            }
+            case "room-message": {
+                // Whole room (Jason, 2026-12-21): room-sealed
+                // broadcast text. Admitted sender or host only;
+                // Veiled anonymous; shown to everyone admitted.
+                var rmSender = this.members[env.from];
+                if (env.from !== this.hostId &&
+                    (!rmSender || !rmSender.admitted)) break;
+                if (this.role !== "host" && !this.admitted) break;
+                var rmText = String(msg.text || "").trim().slice(0, 1000);
+                if (!rmText) break;
+                this.roomMessages = this.roomMessages || [];
+                if (msg.clientId && this.roomMessages.some(function (m) {
+                    return m.clientId === msg.clientId; })) break;
+                this.roomMessages.push({ clientId: msg.clientId || null,
+                    name: (rmSender && rmSender.veil) ? "a participant"
+                        : (env.from === this.hostId ? "Host"
+                        : (rmSender.name || "Guest")),
+                    text: rmText, mine: env.from === this.me });
+                if (this.roomMessages.length > 50)
+                    this.roomMessages = this.roomMessages.slice(-50);
                 break;
             }
             case "private-ask": {
@@ -6687,6 +6710,8 @@
                 var mto = msel ? msel.value : "__host_facilitator__";
                 if (!mta || !mta.value.trim()) {
                     status("Write the message first.", true);
+                } else if (mto === "__whole_room__") {
+                    sendWholeRoomMessage(mta.value); mta.value = "";
                 } else if (mto === "__host_facilitator__") {
                     sendRoomComment(mta.value, { source: "typed" }); mta.value = "";
                 } else if (mto === "__steward__") {
@@ -6879,14 +6904,16 @@
             if (!ui.session || !t || !t.matches) return;
             if (t.matches("[data-room-message-target]")) {
                 var vbtn = card.querySelector("[data-room-send-message-voice]");
-                if (vbtn) vbtn.hidden = t.value === "__host_facilitator__";
+                if (vbtn) vbtn.hidden = t.value === "__host_facilitator__" || t.value === "__whole_room__";
                 var qbtn = card.querySelector("[data-room-send-message-question]");
                 if (qbtn) qbtn.hidden = !(t.value !== "__host_facilitator__" &&
-                    t.value !== "__steward__" && t.value !== "__private_reply__");
+                    t.value !== "__steward__" && t.value !== "__whole_room__" && t.value !== "__private_reply__");
                 var pline = card.querySelector("[data-room-message-privacy]");
                 if (pline) pline.textContent =
                     t.value === "__steward__"
                         ? "Steward AI: your words are never relayed to host or facilitator AI; only an anonymized aggregate signal (several/many, no names) if many ask."
+                    : t.value === "__whole_room__"
+                        ? "Whole room = everyone admitted sees it" + (ui.session && ui.session.veil ? " (anonymous, Veil on)." : ".")
                     : t.value === "__host_facilitator__"
                         ? "Host + facilitator AI = both see it. Recorded on your device and in your receipt."
                         : "Private word = sealed to that one phone; never broadcast, never sent to AI.";
@@ -9687,6 +9714,21 @@
             followupHtml(s) + '</div>';
     }
 
+    function sendWholeRoomMessage(text) {
+        var s = ui.session;
+        text = String(text || "").trim().slice(0, 1000);
+        if (!s || !text) return;
+        var clientId = "rm-" + Date.now().toString(36) + "-" +
+            Math.random().toString(36).slice(2, 8);
+        s.roomMessages = s.roomMessages || [];
+        s.roomMessages.push({ clientId: clientId, name: "You",
+            text: text, mine: true });
+        s.post("room-message", { text: text, clientId: clientId })
+            .then(function () { status("Sent to the whole room."); })
+            .catch(function () {
+                status("Whole-room message could not send.", true); });
+        renderLive(true);
+    }
     /* One message form (Jason, 2026-12-21): contact the
        facilitator and private word are the same form — the
        recipient pulldown chooses. Host + facilitator = comment
@@ -9700,7 +9742,8 @@
         var contactOpen = false;
         try { contactOpen = sxLocalStore().get("sxFacilitatorDisclosureOpen") === "1"; } catch (e) { /* storage unavailable: default stands */ }
         var targets = whisperTargets(s);
-        var options = '<option value="__host_facilitator__">Host + facilitator AI</option>' +
+        var options = '<option value="__whole_room__">Whole room</option>' +
+            '<option value="__host_facilitator__">Host + facilitator AI</option>' +
             '<option value="__steward__">Steward AI</option>' +
             (targets.length ? targets.map(function (id) {
                 var m = s.members[id];
@@ -9710,9 +9753,15 @@
             : '<option value="__private_reply__">Private word: host / co-host</option>');
         return '<details class="sentinel-disclosure" data-room-facilitator-disclosure' +
             (contactOpen ? " open" : "") +
-            '><summary data-ui-tooltip="One form: Host + facilitator AI (both see it), Steward AI (words never relayed; anonymized aggregate signal only), or a private word sealed to one person.">Message \u2014 host, Steward, or private word</summary>' +
+            '><summary data-ui-tooltip="One form: Whole room (everyone admitted), Host + facilitator AI (both see it), Steward AI (words never relayed; anonymized aggregate signal only), or a private word sealed to one person.">Message \u2014 host, Steward, or private word</summary>' +
             '<section data-room-facilitator-contact aria-label="Message host, Steward, or a person privately">' +
-            commentHtml(s) + whisperListHtml(s) +
+            commentHtml(s) + ((s.roomMessages || []).length
+                ? '<ul class="gw-link-log" data-room-messages>' +
+                  s.roomMessages.slice(-10).map(function (m) {
+                      return "<li><strong>" + esc(m.name) +
+                          "</strong>: " + esc(m.text) + "</li>";
+                  }).join("") + "</ul>" : "") +
+            whisperListHtml(s) +
             '<div class="safety-row"><label class="safety-field"><span>To</span>' +
             '<select data-room-message-target data-room-whisper-target aria-label="Message recipient">' +
             options + "</select></label></div>" +
@@ -9730,7 +9779,7 @@
             'data-ui-tooltip="Private question to that person; their reply stays between your two devices.">Ask privately</button>' : "") +
             '</div>' +
             '<p class="safety-hint" data-room-facilitator-privacy data-room-message-privacy>' +
-            'Host + facilitator AI = both see it' +
+            'Whole room = everyone admitted \u00b7 Host + facilitator AI = both see it' +
             (s.veil ? " (anonymous, Veil on)" : " as " + esc(s.name || "you")) +
             ' \u00b7 Steward AI = words never relayed, anonymized aggregate signal only \u00b7 Private word = sealed to that one phone.</p>' +
             '</section></details>';
