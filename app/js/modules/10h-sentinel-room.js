@@ -795,13 +795,13 @@
         }
         if (!breakoutActive(s)) {
             return [{ scope: "whole", seats: admitted.map(seat)
-                .concat([{ id: "agent-whole", kind: "agent", name: "Facilitator" }]) }];
+                .concat([{ id: "facilitator-whole", kind: "agent", name: "Facilitator" }]) }];
         }
         return s.breakout.groups.map(function (g) {
             return { scope: g.id,
                 seats: g.memberIds.filter(function (id) {
                     return admitted.indexOf(id) >= 0;
-                }).map(seat).concat([{ id: "agent-" + g.id,
+                }).map(seat).concat([{ id: "facilitator-" + g.id,
                     kind: "agent", name: "Facilitator" }]) };
         });
     }
@@ -14967,6 +14967,18 @@
                         return toggleFacilitatorBridge(
                             { retried: true });
                     });
+            }
+            /* Cancelled connection (duplicate-identity kick /
+               room disconnecting mid-connect, 2026-12-21
+               23:45): capability_next was stored, retry once
+               with a fresh room instead of dying degraded. */
+            if (/cancelled|canceled/i.test(
+                    String((e && e.message) || "")) &&
+                    !opts.retried) {
+                status("Facilitator connection cancelled — " +
+                    "retrying once…");
+                return toggleFacilitatorBridge(
+                    { retried: true });
             }
             setVoiceButtonError("facilitator",
                 "Facilitator bridge could not start: " +

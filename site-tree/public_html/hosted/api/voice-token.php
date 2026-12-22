@@ -774,8 +774,17 @@ if ($action === 'join_token') {
     $stmt->bindValue(':exp', $now + $capTtl, SQLITE3_INTEGER);
     $stmt->execute();
     $roomName = 'capades-' . $row['room'] . '-' . $row['scope'];
+    /* Bridge vs worker identities must differ: both joined
+       as agent-<scope>, LiveKit duplicate identity kicked
+       each other, bridge died "room connection has been
+       cancelled" and Stop/Start oscillated (2026-12-21
+       23:45). Worker seat agent-<scope>; host bridge seat
+       facilitator-<scope>. */
     $identity = $row['kind'] === 'agent'
-        ? 'agent-' . $row['scope'] : 'seat-' . $row['seat'];
+        ? (strpos((string)$row['seat'], 'facilitator-') === 0
+            ? 'facilitator-' . $row['scope']
+            : 'agent-' . $row['scope'])
+        : 'seat-' . $row['seat'];
     $ttl = max(300, min(6 * 3600, intval($tenant['token_ttl_seconds'] ?? 3600)));
     $maxP = (isPrivateScope((string)$row['scope'])
             || isPairScope((string)$row['scope'])) ? 2

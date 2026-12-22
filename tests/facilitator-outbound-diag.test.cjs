@@ -76,3 +76,21 @@ assert(src.includes("toLocaleTimeString"),
 assert(src.includes("e.atMs - y.atMs") ||
   src.includes("x.atMs - y.atMs"),
   "transcript sorted by normalized time");
+// 2026-12-21 23:45 cancelled bridge + tab rail off screen:
+// bridge identity distinct from worker agent-<scope>, cancelled
+// retries once, desktop drawer tabs viewport-bound vh rail.
+assert(src.includes('"facilitator-whole"'),
+  "bridge seat distinct from worker agent seat");
+assert(src.includes("connection cancelled"),
+  "cancelled connection retries once");
+const php = fs.readFileSync(
+  "site-tree/public_html/hosted/api/voice-token.php", "utf8");
+assert(php.includes("'facilitator-' . $row['scope']"),
+  "bridge token identity facilitator-scope");
+const css = fs.readFileSync(
+  "app/css/components/03-scene-sentinel-layout-editor.css",
+  "utf8");
+for (const top of ["10vh", "26vh", "42vh", "58vh", "74vh"])
+  assert(css.includes("top:" + top), "tab rail in viewport " + top);
+assert(!css.includes("calc(46% + 380px)"),
+  "transcript tab not below viewport");
