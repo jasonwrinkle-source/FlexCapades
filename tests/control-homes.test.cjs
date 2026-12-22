@@ -83,10 +83,33 @@ console.log("control-homes: ok");
     "one shared text entry; button chooses ask-privately vs comment");
   assert.ok(room.includes("data-room-facilitator-privacy"),
     "privacy distinction stated at the send buttons");
-  assert.ok(room.includes("data-room-conversation-drawer"),
-    "conversation boxes in own drawer panel paired with pulse");
-  assert.ok(room.includes("facilitatorContactHtml(s) + whisperHtml(s) + ixHtml(s) + followupHtml(s)"),
-    "contact facilitator + follow up with someone inside conversation drawer");
+  // Respond SIDE drawer (Jason correction 2026-12-21): response
+  // forms in a left-edge drawer like Guide/GibberWear, NOT a
+  // disclosure triangle in the main column. Help stays in main,
+  // paired opposite How it's going.
+  assert.ok(!room.includes("data-room-conversation-drawer"),
+    "no Conversation disclosure in main column");
+  assert.ok(room.includes("function respondHtml(s)") &&
+    room.includes("facilitatorContactHtml(s) + whisperHtml(s) + ixHtml(s)") &&
+    room.includes('getElementById("gwRespondSlot")'),
+    "response forms render into Respond side drawer slot");
+  assert.ok(room.includes("pulseHtml(s) +\n            privateAskHtml(s)"),
+    "Help paired with How it's going in main, not in drawer");
+  assert.ok(!room.includes("'</section></details>' + privateAskHtml(s)"),
+    "Help not appended inside facilitator contact / drawer");
+  const views2 = read("app/html/03-views.html");
+  assert.ok(views2.includes('id="gwRespondDrawerHandle"') &&
+    views2.includes('id="gwRespondDrawerPanel"') &&
+    views2.includes('id="gwRespondSlot"') &&
+    views2.indexOf('id="gwRespondDrawerHandle"') > views2.indexOf('id="gwGuideDrawerHandle"'),
+    "Respond handle/panel beside Guide/GibberWear drawers");
+  const watch = read("app/js/scene-sentinel/02-watch-link.js");
+  assert.ok(watch.includes('sxWireLeftDrawer("gwRespondDrawerHandle"'),
+    "Respond drawer wired non-modal like Guide/GibberWear");
+  const css2 = read("app/css/components/03-scene-sentinel-layout-editor.css");
+  assert.ok(css2.includes(".respond-drawer-handle{top:calc(46% + 264px)") &&
+    css2.includes(".respond-drawer.is-open"),
+    "Respond handle stacked below Guide, open shrinks main");
   assert.ok(!room.includes("tabletopHtml(s) + facilitatorContactHtml(s)"),
     "conversation boxes not scattered below tabletop");
   assert.strictEqual((room.match(/<textarea data-room-facilitator-text/g) || []).length, 1,
@@ -189,8 +212,9 @@ console.log("control-homes lifegroup sharing: ok");
     "agenda/play-by-play inserted into guide drawer slot");
   assert.ok(!guide.includes("gwGuideSteps.appendChild") && !views.includes('id="gwGuideSteps"'),
     "no bottom repeat of guide steps");
-  assert.ok(room.includes("'</section></details>' + privateAskHtml(s)"),
-    "Help disclosure sibling of Contact, not nested");
+  assert.ok(room.includes("pulseHtml(s) +\n            privateAskHtml(s)") &&
+    !room.includes("'</section></details>' + privateAskHtml(s)"),
+    "Help disclosure in main paired with pulse, not in Respond drawer");
   assert.ok(room.includes("data-room-voice-controls-block"),
     "voice controls labelled block in Room controls");
   assert.ok(css.includes(":has(.gw-drawer.is-open) .safety-sections"),

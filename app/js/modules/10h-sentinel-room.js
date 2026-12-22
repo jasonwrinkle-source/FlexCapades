@@ -5444,6 +5444,14 @@
             '</section>');
         host.insertBefore(card, host.firstElementChild);
         ui.root = card;
+        /* Respond side drawer (Jason, 2026-12-21): static handle/
+           panel beside Guide/GibberWear in the views; adopt the
+           wrap into the room card so the card's delegated click/
+           change handlers wire the response forms inside it.
+           Fixed positioning keeps it on the left edge; listeners
+           wired by the drawer module survive the move. */
+        var respondWrap = document.querySelector(".respond-drawer-wrap");
+        if (respondWrap) card.appendChild(respondWrap);
         wire(card, labels);
         // Prefill the display name from the active profile so a QR
         // join needs no typing at all.
@@ -6196,6 +6204,13 @@
         card.querySelector("[data-room-qr-scan]").addEventListener("click", function () {
             startRoomQrScan(card);
         });
+        card.addEventListener("toggle", function (ev) {
+            if (ev.target && ev.target.matches &&
+                ev.target.matches("[data-room-facilitator-disclosure]")) {
+                try { sxLocalStore().set("sxFacilitatorDisclosureOpen",
+                    ev.target.open ? "1" : "0"); } catch (e) { /* storage unavailable */ }
+            }
+        }, true);
         var agendaSlotEl = document.getElementById("gwRoomAgendaSlot");
         if (agendaSlotEl && !agendaSlotEl._sxWired) {
             agendaSlotEl._sxWired = true;
@@ -9611,25 +9626,28 @@
             profileHeatHtml(s) + '</div></details></div>';
     }
 
-    /* How it's going at half width, paired with the
-       Conversation drawer (Jason, 2026-12-21): pulse sliders
-       stacked in the left half; the conversation boxes —
-       contact the facilitator (with Help and the question
-       queue inside it), follow up with someone (private
-       word + host follow-up check-ins) — live in their own
-       drawer panel in the right half. */
+    /* How it's going at half width, paired with Help in the
+       main surface (Jason, 2026-12-21): pulse sliders stacked
+       in the left half, Help disclosure opposite. The
+       conversation response forms do NOT live here and NOT
+       under a disclosure triangle — they are in the Respond
+       SIDE drawer beside Guide/GibberWear (respondHtml). */
     function pulsePairHtml(s) {
         if (s.role !== "host" && !s.admitted) return "";
-        var convOpen = true;
-        try { convOpen = sxLocalStore().get("sxConversationDrawerOpen") !== "0"; } catch (e) { /* storage unavailable: default stands */ }
         return '<div class="sx-pulse-pair">' + pulseHtml(s) +
-            '<details class="sentinel-disclosure" data-room-conversation-drawer' +
-            (convOpen ? " open" : "") + '>' +
-            '<summary data-ui-tooltip="The conversation boxes in one drawer: contact the facilitator, question queue, follow up with someone.">' +
-            '<strong>Conversation</strong></summary>' +
-            '<div class="sx-conversation-stack">' +
-            facilitatorContactHtml(s) + whisperHtml(s) + ixHtml(s) + followupHtml(s) +
-            '</div></details></div>';
+            privateAskHtml(s) + '</div>';
+    }
+
+    /* Respond drawer contents: every conversation response
+       form — contact the facilitator, follow up with someone
+       (private word + host check-ins), question queue / how
+       this moment landed / commitments / session cards (ix),
+       follow-up panel. Help is NOT here; it stays in main. */
+    function respondHtml(s) {
+        if (s.role !== "host" && !s.admitted) return "";
+        return '<div class="sx-respond-stack" data-room-respond-forms>' +
+            facilitatorContactHtml(s) + whisperHtml(s) + ixHtml(s) +
+            followupHtml(s) + '</div>';
     }
 
     /* One grouped facilitator-contact area (Jason, 2026-12-21):
@@ -9662,7 +9680,7 @@
             '<p class="safety-hint" data-room-facilitator-privacy>Comment = host &amp; facilitator see it' +
             (s.veil ? " (anonymous, Veil on)" : " as " + esc(s.name || "you")) +
             ' · Ask privately = only the AI sees it, never the host screen.</p>' +
-            '</section></details>' + privateAskHtml(s);
+            '</section></details>';
     }
 
     /* LLM as context-sensitive help (Jason, 2026-12-19): a
@@ -14713,8 +14731,6 @@
                     ? "sxWidgetDisclosureOpen"
                     : ev.target.matches("[data-room-pulse-disclosure]")
                     ? "sxPulseDisclosureOpen"
-                    : ev.target.matches("[data-room-conversation-drawer]")
-                    ? "sxConversationDrawerOpen"
                     : ev.target.matches("[data-room-facilitator-disclosure]")
                     ? "sxFacilitatorDisclosureOpen"
                     : ev.target.matches("[data-room-controls-drawer]") &&
@@ -15168,11 +15184,11 @@
         if (!playByPlayHtml && agendaHtml) playByPlayHtml = agendaHtml;
         var agendaSlotEl2 = document.getElementById("gwRoomAgendaSlot");
         if (agendaSlotEl2) agendaSlotEl2.innerHTML = playByPlayHtml;
-        if (ixLocal) ixDrafts(live);
-        var prevText = live.querySelector("[data-room-whisper-text]");
-        var prevTarget = live.querySelector("[data-room-whisper-target]");
+        if (ixLocal) ixDrafts(card);
+        var prevText = card.querySelector("[data-room-whisper-text]");
+        var prevTarget = card.querySelector("[data-room-whisper-target]");
         var sameSession = live._privateOwner === s.me;
-        if (sameSession) live.querySelectorAll("[data-answer-draft]").forEach(function (field) {
+        if (sameSession) card.querySelectorAll("[data-answer-draft]").forEach(function (field) {
             var q = s.whispers.find(function (w) { return w.question && !w.mine && w.clientId === field.dataset.answerDraft; });
             if (q && !q.answered) q.draft = field.value;
         });
@@ -15185,18 +15201,21 @@
         var headEl = card.querySelector(".sx-room-head");
         if (qrDiscEl && headEl && qrDiscEl.parentElement !== headEl) headEl.appendChild(qrDiscEl);
         live.innerHTML = html;
+        var respondSlotEl = document.getElementById("gwRespondSlot");
+        if (respondSlotEl) respondSlotEl.innerHTML = respondHtml(s) ||
+            '<p class="safety-hint">Join a room and the response forms appear here.</p>';
         var qrSlotEl = live.querySelector("[data-room-qr-slot]");
         if (qrDiscEl && qrSlotEl) qrSlotEl.appendChild(qrDiscEl);
         updateJoinQrTop();
-        var nextText = live.querySelector("[data-room-whisper-text]");
-        var nextTarget = live.querySelector("[data-room-whisper-target]");
+        var nextText = card.querySelector("[data-room-whisper-text]");
+        var nextTarget = card.querySelector("[data-room-whisper-target]");
         if (sameSession && prevTarget && nextTarget) nextTarget.value = prevTarget.value;
         if (sameSession && prevText && nextText && !!prevTarget === !!nextTarget) nextText.value = prevText.value;
-        if (sameSession) live.querySelectorAll("[data-answer-draft]").forEach(function (field) {
+        if (sameSession) card.querySelectorAll("[data-answer-draft]").forEach(function (field) {
             var q = s.whispers.find(function (w) { return w.question && !w.mine && w.clientId === field.dataset.answerDraft; });
             if (q && !q.answered) field.value = q.draft || "";
         });
-        if (ixLocal) ixRestore(live);
+        if (ixLocal) ixRestore(card);
 
         var widgetHost = live.querySelector("[data-room-canonical-widget]");
         if (widgetHost && q2) {

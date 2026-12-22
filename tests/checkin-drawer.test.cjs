@@ -30,7 +30,7 @@ assert(wire.includes('sxLeftDrawers'),'shared mutual-exclusion set');
 // Due/missed lights the handle; empty states explain themselves
 assert(checkin.includes('renderCheckinDrawerAttention')&&checkin.includes('is-attention'));
 assert(html.includes('Check-ins are off.')&&html.includes('No post-scene check-ins recorded yet.')&&html.includes('Not ready yet'));
-assert.match(css,/\.checkin-drawer-handle\{top:calc\(46% \+ 264px\)/);
+assert.match(css,/\.checkin-drawer-handle\{top:calc\(46% \+ 380px\)/);
 assert.match(css,/\.checkin-drawer-handle\.is-attention/);
 assert.match(css,/\.checkin-drawer-handle\[hidden\]/);
 console.log('checkin-drawer ok');

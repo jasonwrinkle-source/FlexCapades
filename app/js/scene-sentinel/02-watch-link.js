@@ -136,6 +136,9 @@
   sxWireLeftDrawer("gwGuideDrawerHandle", "gwGuideDrawerPanel",
     "gwGuideDrawerBackdrop", "gwGuideDrawerClose",
     "play-by-play and scene guide");
+  sxWireLeftDrawer("gwRespondDrawerHandle", "gwRespondDrawerPanel",
+    "gwRespondDrawerBackdrop", "gwRespondDrawerClose",
+    "respond — conversation response forms");
   sxWireLeftDrawer("safetyCheckinDrawerHandle", "safetyCheckinDrawerPanel",
     "safetyCheckinDrawerBackdrop", "safetyCheckinDrawerClose",
     "check-in — before, during, and after");

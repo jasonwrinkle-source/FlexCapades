@@ -516,13 +516,25 @@ body.sx-room-guest-focus #sxSentinelRoom{grid-column:1/-1}
    data-sx-sex-only and vanish on vanilla skins. A due or missed
    check-in lights the handle so the alert cannot hide in a closed
    drawer. */
-.checkin-drawer-handle{top:calc(46% + 264px);min-height:104px}
+.checkin-drawer-handle{top:calc(46% + 380px);min-height:104px}
 .checkin-drawer-handle[hidden],#safetyDialog .checkin-drawer[hidden],#safetyCheckinDrawerBackdrop[hidden]{display:none}
 .checkin-drawer-handle.is-attention{color:var(--ink);border-color:var(--focus);background:color-mix(in srgb,var(--focus) 28%,var(--panel));animation:checkinDrawerPulse 1.2s ease-in-out infinite}
 @keyframes checkinDrawerPulse{50%{background:color-mix(in srgb,var(--focus) 48%,var(--panel))}}
 #safetyDialog .checkin-drawer{width:min(520px,94vw);display:grid;gap:8px}
 #safetyDialog .checkin-drawer .safety-card{grid-column:auto;margin:0}
 @media (prefers-reduced-motion:reduce){#safetyDialog .checkin-drawer{transition:none}.checkin-drawer-handle.is-attention{animation:none}}
+/* Respond drawer (Jason, 2026-12-21 correction): the conversation
+   response forms in a SIDE drawer like Guide/GibberWear — left
+   edge handle below Guide, non-modal, right panel stays
+   scrollable/interactive. NOT a disclosure in the main column.
+   Help stays in main, paired with How it's going. */
+.respond-drawer-handle{top:calc(46% + 264px);min-height:104px}
+#safetyDialog .respond-drawer{width:min(520px,94vw);display:grid;gap:8px;align-content:start}
+#safetyDialog .respond-drawer .safety-card{grid-column:auto;margin:0}
+.sx-respond-stack{display:grid;grid-template-columns:minmax(0,1fr);gap:4px}
+.sx-respond-stack>*{min-width:0;margin-top:0;margin-bottom:0}
+.sx-respond-stack textarea{width:100%;box-sizing:border-box}
+@media (prefers-reduced-motion:reduce){#safetyDialog .respond-drawer{transition:none}}
 
 /* One scan-to-join QR, top-right of the Sentinel room heading
    (Jason, 2026-12-19: at least four times as large — there is a
@@ -618,6 +630,7 @@ body.sx-room-guest-focus #sxSentinelRoom.sx-room-can-control .sx-room-head{displ
 #safetyDialog .safety-sections{transition:margin-left .24s ease}
 #safetyDialog:has(.gw-drawer.is-open) .safety-sections{margin-left:min(400px,92vw)}
 #safetyDialog:has(.guide-drawer.is-open) .safety-sections,
+#safetyDialog:has(.respond-drawer.is-open) .safety-sections,
 #safetyDialog:has(.checkin-drawer.is-open) .safety-sections{margin-left:min(520px,94vw)}
 @media(max-width:620px){#safetyDialog:has(.gw-drawer.is-open) .safety-sections{margin-left:0}}
 @media (prefers-reduced-motion:reduce){#safetyDialog .safety-sections{transition:none}}
@@ -629,7 +642,8 @@ body.sx-room-guest-focus #sxSentinelRoom.sx-room-can-control .sx-room-head{displ
 @media(max-width:620px){
 .gw-drawer-handle{top:auto;bottom:calc(8px + env(safe-area-inset-bottom,0px));left:8px;transform:none;writing-mode:horizontal-tb;width:auto;min-height:44px;padding:8px 12px;border-left:1px solid var(--line-strong);border-radius:9px;z-index:950;color:var(--ink)}
 .guide-drawer-handle{top:auto;left:118px}
-.checkin-drawer-handle{top:auto;left:196px}
+.respond-drawer-handle{top:auto;left:196px}
+.checkin-drawer-handle{top:auto;left:292px}
 #safetyDialog .safety-sections{padding-bottom:64px}
 }
 
@@ -690,12 +704,14 @@ body.sx-room-guest-focus #sxSentinelRoom.sx-room-can-control .sx-room-head{displ
 #sxSentinelRoom [data-room-live]>details:not([open]){margin-bottom:2px}
 }
 
-/* How it's going half width + Conversation drawer (Jason,
-   2026-12-21): pulse sliders stacked in the left half, the
-   conversation boxes in their own drawer panel in the right
-   half. Stacks on narrow screens. */
+/* How it's going half width, paired with Help in the main
+   surface (Jason, 2026-12-21): pulse sliders stacked in the
+   left half, Help disclosure opposite. The conversation
+   response forms are NOT here — they live in the Respond
+   side drawer with Guide/GibberWear. Stacks narrow. */
 #sxSentinelRoom .sx-pulse-pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px 12px;align-items:start}
 #sxSentinelRoom .sx-pulse-pair>*{min-width:0}
+#sxSentinelRoom .sx-pulse-pair>[data-room-private-ask-panel]{display:grid;grid-template-columns:minmax(0,1fr);gap:4px;align-content:start}
 #sxSentinelRoom .sx-conversation-stack{display:grid;grid-template-columns:minmax(0,1fr);gap:4px}
 #sxSentinelRoom .sx-conversation-stack>*{min-width:0;margin-top:0;margin-bottom:0}
 @media(max-width:900px){
