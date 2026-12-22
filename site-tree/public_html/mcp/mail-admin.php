@@ -7,7 +7,9 @@
    and stored only as hashes; never put a code in git or chat.
    Usage:
      php mail-admin.php claim <name> [tier]   issue one-time code
-     php mail-admin.php revoke <name>         revoke a member
+     php mail-admin.php revoke <name> [why]   revoke identity+key
+     php mail-admin.php unrevoke <name>       restore identity+key
+     php mail-admin.php audit [n]             revoke/unrevoke log
      php mail-admin.php list                  members + counts
      php mail-admin.php export [since_seq]    JSONL for git archive
      php mail-admin.php bridge-enroll <lane>  studio lane (git box)
@@ -34,13 +36,25 @@ if ($cmd === 'claim') {
             'exp' => time() + CAP_MAIL_CLAIM_TTL, 'used_at' => null];
     });
     echo "claim code for $name ($tier), expires in 7 days, shown once:\n$code\n";
-} elseif ($cmd === 'revoke') {
+} elseif ($cmd === 'revoke' || $cmd === 'unrevoke') {
     $name = strtolower((string)($argv[2] ?? ''));
-    cap_store_update('mail', function (array &$s) use ($name) {
-        cap_mail_store_init($s);
-        if (isset($s['members'][$name])) $s['members'][$name]['revoked'] = true;
+    if (!cap_mail_name_ok($name)) {
+        fwrite(STDERR, "usage: $cmd <name>\n"); exit(1);
+    }
+    $reason = substr((string)($argv[3] ?? ''), 0, 200);
+    $out = cap_store_update('mail', function (array &$s)
+        use ($cmd, $name, $reason) {
+        return $cmd === 'revoke'
+            ? cap_mail_revoke_in_store($s, $name, 'admin-cli', $reason)
+            : cap_mail_unrevoke_in_store($s, $name, 'admin-cli');
     });
-    echo "revoked $name\n";
+    echo json_encode($out, JSON_UNESCAPED_SLASHES) . "\n";
+} elseif ($cmd === 'audit') {
+    $s = cap_store_read('mail');
+    $rows = array_slice($s['audit_log'] ?? [],
+        -max(1, (int)($argv[2] ?? 20)));
+    foreach ($rows as $r) echo json_encode($r,
+        JSON_UNESCAPED_SLASHES) . "\n";
 } elseif ($cmd === 'list') {
     $s = cap_store_read('mail');
     foreach (($s['members'] ?? []) as $name => $m) {
@@ -77,7 +91,7 @@ if ($cmd === 'claim') {
 } elseif ($cmd === 'bridge-status') {
     echo json_encode(cap_bridge_status(), JSON_UNESCAPED_SLASHES) . "\n";
 } else {
-    fwrite(STDERR, "usage: claim|revoke|list|export|bridge-enroll|"
+    fwrite(STDERR, "usage: claim|revoke|unrevoke|audit|list|export|bridge-enroll|"
         . "bridge-export|bridge-confirm|bridge-import|bridge-status\n");
     exit(1);
 }

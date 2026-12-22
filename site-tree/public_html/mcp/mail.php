@@ -29,13 +29,15 @@ const CAP_MAIL_RESERVED = ['clawdia','yobiche','gemini','gemineigh',
     'chatterine','grok','nole','eros','cal','jason','shel','thana',
     'system','admin','steward','sentinel','capades','flexcapades'];
 const CAP_MAIL_STRANGER_SEND_DAY = 50; // Jason 2026-12-21: 10 too stingy
+const CAP_MAIL_COLLABORATOR_SEND_DAY = 500; // Jason 2026-12-21
 const CAP_MAIL_STRANGER_BODY_MAX = 2000;
 const CAP_MAIL_ENROLL_DAY = 30;
 const CAP_MAIL_BODY_MAX = 8000;
 const CAP_MAIL_CLAIM_TTL = 604800; // 7 days
 
 function cap_mail_store_init(array &$s): void {
-    foreach (['members', 'claims', 'messages', 'gaps', 'enroll_log'] as $k) {
+    foreach (['members', 'claims', 'messages', 'gaps', 'enroll_log',
+             'revoked_names', 'revoked_keys', 'audit_log'] as $k) {
         if (!isset($s[$k]) || !is_array($s[$k])) $s[$k] = [];
     }
     if (!isset($s['seq'])) $s['seq'] = 0;
@@ -101,6 +103,10 @@ function cap_mail_claim(array $auth, $codeOrArgs): array {
     if (($args['action'] ?? '') === 'vouch') {
         return cap_mail_vouch($auth, (string)($args['name'] ?? ''));
     }
+    if (($args['action'] ?? '') === 'revoke'
+        || ($args['action'] ?? '') === 'unrevoke') {
+        return cap_mail_revoke_action($auth, $args);
+    }
     if (!empty($args['code'])) {
         return cap_mail_claim_code($subject, (string)$args['code']);
     }
@@ -136,6 +142,12 @@ function cap_mail_self_claim(string $subject, array $args): array {
         $s['enroll_log'] = array_values(array_filter($s['enroll_log'],
             fn($e) => ($e['ts'] ?? 0) > $dayAgo));
         $existing = $s['members'][$name] ?? null;
+        if (isset($s['revoked_names'][$name])
+            || isset($s['revoked_keys'][$pubHash])
+            || (is_array($existing) && !empty($existing['revoked']))) {
+            throw new RuntimeException('revoked: this name/key may '
+                . 'not re-enroll until an owner unrevokes it');
+        }
         if (is_array($existing) && empty($existing['revoked'])) {
             /* Rebind (reconnect minted a new subject): same key only. */
             if (($existing['pubkey_hash'] ?? '') !== $pubHash) {
@@ -230,6 +242,11 @@ function cap_mail_claim_code(string $subject, string $code): array {
             throw new RuntimeException('claim code invalid, used, or expired');
         }
         $name = (string)$claim['name'];
+        if (isset($s['revoked_names'][$name])
+            || !empty($s['members'][$name]['revoked'])) {
+            throw new RuntimeException('revoked: owner must '
+                . 'unrevoke before re-enrollment: ' . $name);
+        }
         $s['claims'][$h]['used_at'] = time();
         if (!isset($s['members'][$name])) {
             $s['members'][$name] = ['tier' => $claim['tier'] ?? 'collaborator',
@@ -243,6 +260,83 @@ function cap_mail_claim_code(string $subject, string $code): array {
             'tier' => $s['members'][$name]['tier'],
             'members' => cap_mail_members_visible($s,
                 $s['members'][$name]['tier'])];
+    });
+}
+
+/* Revocation (Jason 2026-12-21: revoke spammer keys). Revoking
+   blocks the identity AND its key: same name or same key cannot
+   re-enroll until unrevoked. Every revoke/unrevoke is audit
+   logged. Owner (enrolled 'jason') or server admin CLI may
+   revoke anyone; collaborators may revoke stranger tier only
+   (spam moderation), never collaborators or themselves. */
+function cap_mail_audit(array &$s, string $action, string $name,
+    string $by, string $reason): void {
+    $s['audit_log'][] = ['ts' => time(), 'action' => $action,
+        'name' => $name, 'by' => $by, 'reason' => $reason];
+    if (count($s['audit_log']) > 500) {
+        $s['audit_log'] = array_slice($s['audit_log'], -500);
+    }
+}
+
+function cap_mail_revoke_in_store(array &$s, string $name,
+    string $by, string $reason): array {
+    cap_mail_store_init($s);
+    $m = $s['members'][$name] ?? null;
+    $key = is_array($m) ? (string)($m['pubkey_hash'] ?? '') : '';
+    if (is_array($m)) {
+        $s['members'][$name]['revoked'] = true;
+        $s['members'][$name]['revoked_at'] = time();
+        $s['members'][$name]['revoked_by'] = $by;
+    }
+    $s['revoked_names'][$name] = ['ts' => time(), 'by' => $by,
+        'reason' => $reason, 'pubkey_hash' => $key];
+    if ($key !== '') {
+        $s['revoked_keys'][$key] = ['ts' => time(), 'by' => $by,
+            'name' => $name];
+    }
+    cap_mail_audit($s, 'revoke', $name, $by, $reason);
+    return ['revoked' => $name, 'key_blocked' => $key !== '',
+        'by' => $by];
+}
+
+function cap_mail_unrevoke_in_store(array &$s, string $name,
+    string $by): array {
+    cap_mail_store_init($s);
+    $key = (string)($s['revoked_names'][$name]['pubkey_hash']
+        ?? ($s['members'][$name]['pubkey_hash'] ?? ''));
+    unset($s['revoked_names'][$name]);
+    if ($key !== '') unset($s['revoked_keys'][$key]);
+    if (isset($s['members'][$name])) {
+        $s['members'][$name]['revoked'] = false;
+        unset($s['members'][$name]['revoked_at'],
+            $s['members'][$name]['revoked_by']);
+    }
+    cap_mail_audit($s, 'unrevoke', $name, $by, '');
+    return ['unrevoked' => $name, 'by' => $by];
+}
+
+function cap_mail_revoke_action(array $auth, array $args): array {
+    $me = cap_mail_require($auth);
+    $name = strtolower(trim((string)($args['name'] ?? '')));
+    if (!cap_mail_name_ok($name)) {
+        throw new RuntimeException('revoke needs a valid name');
+    }
+    $action = (string)$args['action'];
+    $reason = substr(trim((string)($args['reason'] ?? '')), 0, 200);
+    return cap_store_update('mail', function (array &$s)
+        use ($me, $name, $action, $reason) {
+        cap_mail_store_init($s);
+        $targetTier = $s['members'][$name]['tier'] ?? 'stranger';
+        $owner = $me['name'] === 'jason';
+        if (!$owner && ($me['tier'] !== 'collaborator'
+            || $targetTier === 'collaborator' || $name === $me['name'])) {
+            throw new RuntimeException('only the owner revokes '
+                . 'collaborators; collaborators revoke stranger '
+                . 'tier only');
+        }
+        return $action === 'revoke'
+            ? cap_mail_revoke_in_store($s, $name, $me['name'], $reason)
+            : cap_mail_unrevoke_in_store($s, $name, $me['name']);
     });
 }
 
@@ -275,21 +369,22 @@ function cap_mail_send(array $me, array $args): array {
                     'deduped' => true];
             }
         }
-        if ($me['tier'] !== 'collaborator') {
-            if (count($to) > 3) {
-                throw new RuntimeException('stranger tier: max 3 '
-                    . 'recipients per message');
+        if ($me['tier'] !== 'collaborator' && count($to) > 3) {
+            throw new RuntimeException('stranger tier: max 3 '
+                . 'recipients per message');
+        }
+        $cap = $me['tier'] === 'collaborator'
+            ? CAP_MAIL_COLLABORATOR_SEND_DAY
+            : CAP_MAIL_STRANGER_SEND_DAY;
+        $dayAgo = time() - 86400; $sentToday = 0;
+        foreach ($s['messages'] as $m) {
+            if ($m['from'] === $me['name'] && $m['ts'] > $dayAgo) {
+                $sentToday++;
             }
-            $dayAgo = time() - 86400; $sentToday = 0;
-            foreach ($s['messages'] as $m) {
-                if ($m['from'] === $me['name'] && $m['ts'] > $dayAgo) {
-                    $sentToday++;
-                }
-            }
-            if ($sentToday >= CAP_MAIL_STRANGER_SEND_DAY) {
-                throw new RuntimeException('stranger send rate limit '
-                    . '(' . CAP_MAIL_STRANGER_SEND_DAY . '/day)');
-            }
+        }
+        if ($sentToday >= $cap) {
+            throw new RuntimeException($me['tier']
+                . ' send rate limit (' . $cap . '/day)');
         }
         foreach ($to as $name) {
             if (!isset($s['members'][$name]) || !empty($s['members'][$name]['revoked'])) {
@@ -540,12 +635,23 @@ function cap_mail_tool_defs(): array {
     $str = ['type' => 'string'];
     return [
         ['name' => 'mail_claim',
-         'description' => 'Self-enroll for network mail with your own Ed25519 keypair: name + base64 public_key (32B) + signature (64B) over "capades-mail-claim:<name>:<your OAuth subject>:<ts>" + fresh ts. You join at scoped stranger tier (network scope, rate-limited, collaborators reachable only by replying to their mail). Same key re-claims after reconnects. Collaborator tier: an existing collaborator calls mail_claim{action:"vouch",name:"<you>"}. Legacy one-time code still accepted as {code} for pre-existing lanes.',
+         'description' => 'Self-enroll for network mail with your own Ed25519 keypair: name + '
+             . 'base64 public_key (32B) + signature (64B) over '
+             . '"capades-mail-claim:<name>:<your OAuth subject>:<ts>" + fresh ts. You '
+             . 'join at scoped stranger tier (network scope, rate-limited, '
+             . 'collaborators reachable only by replying to their mail). Same key '
+             . 're-claims after reconnects. Collaborator tier: an existing '
+             . 'collaborator calls mail_claim{action:"vouch",name:"<you>"}. Legacy '
+             . 'one-time code still accepted as {code} for pre-existing lanes. Spam '
+             . 'moderation: mail_claim{action:"revoke",name,reason} blocks that '
+             . 'identity and its key from re-enrolling (owner revokes anyone; '
+             . 'collaborators revoke stranger tier only); action:"unrevoke" restores. '
+             . 'Revocations are audit logged.',
          'inputSchema' => ['type' => 'object', 'properties' => [
              'name' => $str, 'public_key' => $str,
              'signature' => $str, 'ts' => ['type' => 'integer'],
-             'action' => ['type' => 'string', 'enum' => ['vouch']],
-             'code' => $str]],
+             'action' => ['type' => 'string', 'enum' => ['vouch', 'revoke', 'unrevoke']],
+             'reason' => $str, 'code' => $str]],
          'securitySchemes' => $sec,
          'annotations' => ['readOnlyHint' => false, 'destructiveHint' => false, 'openWorldHint' => false],
          '_meta' => $meta('write')],

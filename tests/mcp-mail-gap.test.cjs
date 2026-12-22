@@ -25,8 +25,9 @@ test("wiring: module required, tools listed, scoped, dispatched", () => {
 test("enrollment: self-service keypair, vouching, legacy code compat", () => {
   for (const k of ["sodium_crypto_sign_verify_detached",
       "capades-mail-claim:", "CAP_MAIL_RESERVED", "cap_mail_vouch",
-      "only collaborators can vouch", "stranger send rate limit",
+      "only collaborators can vouch", "send rate limit",
       "CAP_MAIL_STRANGER_SEND_DAY = 50",
+      "CAP_MAIL_COLLABORATOR_SEND_DAY = 500",
       "CAP_MAIL_ENROLL_DAY", "already enrolled as"]) {
     assert.ok(mail.includes(k), k);
   }
@@ -38,6 +39,30 @@ test("enrollment: self-service keypair, vouching, legacy code compat", () => {
   assert.ok(admin.includes("php_sapi_name() !== 'cli'"));
   assert.ok(!/claim code for.*[A-Za-z0-9_-]{20}/.test(admin + mail),
     "no literal claim code in source");
+});
+
+test("revocation: identity+key blocked, audit, unrevoke", () => {
+  for (const k of ["cap_mail_revoke_action", "revoked_names",
+      "revoked_keys", "audit_log", "cap_mail_audit",
+      "not re-enroll until an owner unrevokes",
+      "only the owner revokes", "'revoke', 'unrevoke'"]) {
+    assert.ok(mail.includes(k), k);
+  }
+  for (const k of ["'unrevoke'", "'audit'",
+      "cap_mail_revoke_in_store", "cap_mail_unrevoke_in_store"]) {
+    assert.ok(admin.includes(k), k);
+  }
+  // simulation: revoked name/key cannot re-enroll; unrevoke frees both
+  const revokedNames = new Set(["spammer"]), revokedKeys = new Set(["k1"]);
+  const enroll = (name, key) => {
+    if (revokedNames.has(name) || revokedKeys.has(key))
+      throw new Error("revoked");
+    return name;
+  };
+  assert.throws(() => enroll("spammer", "k2"), /revoked/);
+  assert.throws(() => enroll("newname", "k1"), /revoked/);
+  revokedNames.delete("spammer"); revokedKeys.delete("k1");
+  assert.equal(enroll("spammer", "k1"), "spammer");
 });
 
 test("tiers: collaborator + network enabled, room still off", () => {
