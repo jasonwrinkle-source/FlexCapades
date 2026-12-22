@@ -10374,7 +10374,7 @@
         }
         return Promise.resolve({ ok: true });
     }
-    function flowLedgerHtml(s, part) {
+    function flowLedgerHtml(s, part, zone) {
         var mine = (s.myFlowQuestions || [])
             .filter(function (q) { return q.status !== "answered"; });
         var group = (s.role === "host" ||
@@ -10479,7 +10479,10 @@
             '<p class="safety-hint"><strong data-ui-tooltip="One family: That landed / Tension here are one tap, anonymous aggregate only. I moved / I learned / I am unconvinced attach to the topic on screen — write your because first, recorded in your words, confirmed by you.">How this moment landed' +
             (s.focus ? " — on this topic: " + esc(topicLabel(s.focus.topicId)) : "") +
             '</strong></p>' +
-            markerCue +
+            (zone === "entry" ? "" : markerCue +
+            (markerCue ? "" :
+            '<p class="safety-hint">No moment signals yet.</p>')) +
+            (zone === "history" ? "" :
             '<textarea data-conv-changed-text rows="2" ' +
             'maxlength="500" style="width:100%" placeholder="' +
             'Because\u2026 (for I moved / I learned / I am unconvinced)" ' +
@@ -10491,12 +10494,12 @@
             'data-flow-marker="tension">Tension here</button>' +
             '<button type="button" class="action-btn" data-conv-changed="moved">I moved</button>' +
             '<button type="button" class="action-btn" data-conv-changed="learned">I learned</button>' +
-            '<button type="button" class="action-btn" data-conv-changed="unconvinced">I am unconvinced</button></div>' +
+            '<button type="button" class="action-btn" data-conv-changed="unconvinced">I am unconvinced</button></div>') +
             '</section>';
         var commitmentHtml = '<section data-room-flow-ledger ' +
             'aria-label="Commitments">' +
             '<p class="safety-hint"><strong data-ui-tooltip="Promises people made in this session, and any carried over from before — who promised what. Recorded only by the person who made it; nobody is volunteered.">Commitments made in this session</strong></p>' +
-            (proposals
+            (zone === "entry" ? "" : (proposals
                 ? '<ul class="gw-link-log">' + proposals +
                   "</ul>" : "") +
             (commitments
@@ -10505,7 +10508,8 @@
                 : '<p class="safety-hint" tabindex="0" ' +
             'data-ui-tooltip="When someone promises ' +
             "something, it is recorded here with their " +
-            'name." aria-label="None yet — when someone promises something, it is recorded here with their name.">None yet</p>') +
+            'name." aria-label="None yet — when someone promises something, it is recorded here with their name.">None yet</p>')) +
+            (zone === "history" ? "" :
             '<textarea data-flow-commitment-text rows="2" ' +
             'maxlength="500" style="width:100%" ' +
             'placeholder="I will…" ' +
@@ -10514,7 +10518,7 @@
             '<button type="button" class="action-btn" ' +
             'data-ui-tooltip="Records this as your commitment, under your name, for follow-through. One click is the confirmation." ' +
             'data-flow-record-commitment>' +
-            'Record commitment</button></div></section>';
+            'Record commitment</button></div>') + '</section>';
         if (part === "moment") return momentHtml;
         if (part === "commitment") return commitmentHtml;
         return queueHtml + momentHtml + commitmentHtml;
@@ -10762,17 +10766,30 @@
                 }).join("") + "</div>";
         };
         var tabs = tabsRow("top");
-        var surface = tab === "moment"
-            ? flowLedgerHtml(s, "moment")
+        /* History pane (Jason, 2026-12-22): Message shows
+           its transcript; every other tab shows its own
+           history in that same space — the lists that used
+           to sit above the text box below the transcript.
+           Entry forms stay below the pane. */
+        var history = tab === "moment"
+            ? flowLedgerHtml(s, "moment", "history")
             : tab === "commitment"
-            ? flowLedgerHtml(s, "commitment")
+            ? flowLedgerHtml(s, "commitment", "history")
             : tab === "carryback"
-            ? breakoutDecisionHtml(s, "carryback")
+            ? breakoutDecisionHtml(s, "carryback", "history")
             : tab === "decision"
-            ? breakoutDecisionHtml(s, "decision")
-            : messageHtml(s, true) +
-              flowLedgerHtml(s, "queue") + wrapUpHtml(s) +
-              ixHtml(s);
+            ? breakoutDecisionHtml(s, "decision", "history")
+            : transcriptHtml(s, tab) +
+              flowLedgerHtml(s, "queue") + wrapUpHtml(s);
+        var surface = tab === "moment"
+            ? flowLedgerHtml(s, "moment", "entry")
+            : tab === "commitment"
+            ? flowLedgerHtml(s, "commitment", "entry")
+            : tab === "carryback"
+            ? breakoutDecisionHtml(s, "carryback", "entry")
+            : tab === "decision"
+            ? breakoutDecisionHtml(s, "decision", "entry")
+            : messageHtml(s, true) + ixHtml(s);
         /* Layout (Jason, 2026-12-22): surface tabs at
            the very top, then the scoped transcript as
            paper scrolling out of the message field —
@@ -10787,17 +10804,18 @@
             '<section class="sx-respond-transcript' +
             (ui._transcriptExpanded ? " is-expanded" : "") +
             '" data-room-respond-transcript ' +
-            'aria-label="Conversation transcript">' +
+            'aria-label="' + (tab === "message" ? "Conversation transcript" : tab + " history") + '">' +
             '<button type="button" ' +
             'class="sx-transcript-expand" ' +
             'data-room-transcript-expand aria-expanded="' +
             (ui._transcriptExpanded ? "true" : "false") +
             '" data-ui-tooltip="Make the transcript text ' +
             'view bigger, or shrink it back.">' +
-            (ui._transcriptExpanded
-                ? "Shrink transcript" : "Expand transcript") +
+            (ui._transcriptExpanded ? "Shrink " : "Expand ") +
+            (tab === "message" ? "transcript" : "history") +
             "</button>" +
-            transcriptHtml(s, tab) + "</section>" +
+            '<div data-room-respond-history="' + tab + '">' +
+            history + "</div></section>" +
             '<div data-room-respond-surface="' + tab + '">' +
             surface + "</div>" +
             tabsRow("bottom") + "</div>";

@@ -475,7 +475,7 @@
             return Promise.resolve({ ok: false,
                 error: "decision-action" });
         }
-        function breakoutDecisionHtml(s, part) {
+        function breakoutDecisionHtml(s, part, zone) {
             if (s.role !== "host" && !s.admitted) return "";
             var themes = s.carrybackThemes || [];
             var heads = { convergence: "Convergence",
@@ -509,9 +509,12 @@
                 "participant consented to carry back, with " +
                 "no name or subgroup attached. Minority " +
                 'themes stand as a minority report.">Breakout synthesis</strong>' +
-                "</p>" + themeHtml +
+                "</p>" + (zone === "entry" ? "" : themeHtml +
                 (myHtml ? "<ul class=\"gw-link-log\">" + myHtml +
                     "</ul>" : "") +
+                (themeHtml || myHtml ? "" :
+                '<p class="safety-hint">No carryback themes yet.</p>')) +
+                (zone === "history" ? "" :
                 '<div data-carryback-form>' +
                 '<p class="safety-hint"><strong tabindex="0" ' +
                 'data-ui-tooltip="A theme is one point from your ' +
@@ -570,7 +573,7 @@
                 (s._carrybackFeedback && s._carrybackFeedback.err
                     ? ' style="color:#fca5a5"' : "") + ">" +
                 esc(s._carrybackFeedback
-                    ? s._carrybackFeedback.msg : "") + "</p></div>";
+                    ? s._carrybackFeedback.msg : "") + "</p></div>");
             if (part === "carryback") return html;
             var d = s.decisionState;
             html = part === "decision" ? "" : html;
@@ -584,6 +587,8 @@
                 "objections, amendments, then decided with " +
                 "an owner and revisit point, or deferred. " +
                 'Dissent stays attached.">Decision</strong></p>';
+            if (!d && zone === "history")
+                html += '<p class="safety-hint">No decision open yet.</p>';
             if (d) {
                 var total = DECISION_REACTIONS.reduce(
                     function (n, k) {
@@ -608,7 +613,8 @@
                                 esc(x.name) + "</li>";
                         }).join("") + "</ul>";
                 };
-                html += "<p class=\"safety-hint\" " +
+                html += (zone === "entry" ? "" :
+                    "<p class=\"safety-hint\" " +
                     "data-decision-proposal>[" + esc(d.stage) +
                     "] " + esc(d.proposal) + "<br>Owner: " +
                     esc(d.owner || "unset") + " · Revisit: " +
@@ -618,7 +624,8 @@
                     listHtml("Objections", d.objections) +
                     listHtml("Amendments", d.amendments) +
                     listHtml("Dissent / minority report",
-                        d.dissent) +
+                        d.dissent)) +
+                    (zone === "history" ? "" :
                     "<div class=\"safety-row\">" +
                     DECISION_REACTIONS.map(function (k) {
                         return "<button type=\"button\" " +
@@ -651,8 +658,8 @@
                     "<button type=\"button\" " +
                     "class=\"action-btn\" " +
                     "data-decision-input-send>Add</button>" +
-                    "</div>";
-                if (s.role === "host") {
+                    "</div>");
+                if (s.role === "host" && zone !== "history") {
                     var next = DECISION_STAGES[
                         DECISION_STAGES.indexOf(d.stage) + 1];
                     html += "<div class=\"safety-row\">" +
@@ -679,7 +686,7 @@
                         "Defer</button></div>";
                 }
             }
-            if (s.role === "host") {
+            if (s.role === "host" && zone !== "history") {
                 html += "<textarea data-decision-proposal-text " +
                     "rows=\"2\" maxlength=\"1000\" " +
                     "style=\"width:100%\" placeholder=\"" +

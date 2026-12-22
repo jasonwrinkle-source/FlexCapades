@@ -207,8 +207,9 @@ test("Respond transcript typewriter paper above composer", () => {
   const compose = room.indexOf("data-room-respond-surface", respond);
   assert.ok(respond >= 0 && feed > respond && compose > feed,
     "transcript paper above composer, newest adjacent compose");
-  assert.ok(room.includes('transcriptHtml(s, tab) + "</section>"'),
-    "Respond reuses the one transcript source");
+  assert.ok(room.includes("transcriptHtml(s, tab) +") &&
+    room.includes("data-room-respond-history"),
+    "Message transcript in the history pane");
   assert.ok(room.includes("return x.atMs - y.atMs;"),
     "oldest line top, newest bottom of transcript");
   assert.ok(css.includes(".sx-respond-transcript{flex:1 1 auto") &&
@@ -227,11 +228,16 @@ test("Respond: one horizontal tab row, five fields", () => {
   assert.ok(room.includes('tabsRow("top")') &&
     room.includes('tabsRow("bottom")'),
     "tabs at top and bottom of entry box");
-  assert.ok(room.includes('flowLedgerHtml(s, "moment")') &&
-    room.includes('flowLedgerHtml(s, "commitment")') &&
-    room.includes('breakoutDecisionHtml(s, "carryback")') &&
-    room.includes('breakoutDecisionHtml(s, "decision")'),
-    "each tab renders only its own field surface");
+  for (const part of ["moment", "commitment"])
+    assert.ok(room.includes('flowLedgerHtml(s, "' + part +
+      '", "history")') && room.includes(
+      'flowLedgerHtml(s, "' + part + '", "entry")'),
+      part + " history in pane, entry below");
+  for (const part of ["carryback", "decision"])
+    assert.ok(room.includes('breakoutDecisionHtml(s, "' +
+      part + '", "history")') && room.includes(
+      'breakoutDecisionHtml(s, "' + part + '", "entry")'),
+      part + " history in pane, entry below");
   const respond = room.indexOf("function respondHtml");
   const stack = room.indexOf("data-room-respond-forms", respond);
   const tabs = room.indexOf("tabs +", stack);
@@ -239,10 +245,10 @@ test("Respond: one horizontal tab row, five fields", () => {
   const surface = room.indexOf("data-room-respond-surface", stack);
   assert.ok(stack > respond && tabs > stack &&
     feed > tabs && surface > feed,
-    "tabs top, scoped transcript paper, field below");
+    "tabs top, history pane, field below");
   assert.ok(room.includes("transcriptHtml(s, tab)") &&
     room.includes('e.source === "Steward alone (only you)"'),
-    "transcript scoped per tab, Steward-alone only on Message");
+    "transcript on Message, Steward-alone only there");
   const css = fs.readFileSync(
     "app/css/components/03-scene-sentinel-layout-editor.css",
     "utf8");
@@ -268,8 +274,25 @@ test("Conversation threads scope transcript and send", () => {
 test("Transcript one expand control, bigger view", () => {
   assert.equal((room.match(/data-room-transcript-expand/g) || []).length >= 2, true);
   assert.ok(room.includes("ui._transcriptExpanded") &&
-    room.includes("Expand transcript"));
+    room.includes('tab === "message" ? "transcript" : "history"'));
   const css = fs.readFileSync(
     "app/css/components/03-scene-sentinel-layout-editor.css", "utf8");
   assert.ok(css.includes(".sx-respond-transcript.is-expanded{min-height:85vh}"));
+});
+
+test("Other tabs: history in transcript space, not above textbox", () => {
+  const synth = fs.readFileSync(
+    "app/js/modules/10h11-sentinel-synthesis.js", "utf8");
+  assert.ok(room.includes('zone === "history"') &&
+    room.includes('zone === "entry"'),
+    "moment/commitment split history from entry");
+  assert.ok(synth.includes('zone === "history"') &&
+    synth.includes("No carryback themes yet.") &&
+    synth.includes("No decision open yet."),
+    "carryback/decision history pane with empty state");
+  const respond = room.indexOf("function respondHtml");
+  const hist = room.indexOf("data-room-respond-history", respond);
+  const surface = room.indexOf("data-room-respond-surface", respond);
+  assert.ok(hist > respond && surface > hist,
+    "history pane above entry surface");
 });
