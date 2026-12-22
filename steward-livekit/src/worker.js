@@ -280,7 +280,10 @@ class WorkerManager {
         throw new Error("private_scope_seat_mismatch");
     }
     const key = this.key(a.room, a.scope);
-    if (this.sessions.has(key)) return { ok: true, existing: true, key };
+    const existing = this.sessions.get(key);
+    if (existing && !existing.session.closed)
+      return { ok: true, existing: true, key };
+    if (existing) this.sessions.delete(key); /* closed: restart */
     const cap = this.capHit(a.scope);
     if (cap) return this.degradeResult(cap);
     /* Assignment caps may only tighten the defaults, never raise. */

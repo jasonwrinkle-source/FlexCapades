@@ -1,31 +1,28 @@
 /* Explicit-dispatch entrypoint (2026-12-21 23:54): room
    entry dispatches capades-steward, LiveKit Cloud wakes the
-   container, and this job runs the assignment polling
-   manager for as long as its room is live. The job
+   container and keeps it awake; the MAIN process polling
+   manager is the ONE poller. Job-side polling duplicated
+   it (2026-12-22): two managers claimed the same room,
+   joined as the same agent-<scope> identity, and kicked
+   each other in a rejoin loop — Steward never stayed long
+   enough to answer. The job
    participant itself is hidden and publishes/subscribes
    nothing; the real Steward session joins separately as
    agent-<scope> through the assignment channel, hears the
    room, and answers direct voice + Steward-alone text. */
 import { defineAgent } from "@livekit/agents";
-import { createRequire } from "node:module";
 
-const require = createRequire(import.meta.url);
-const { startPollingManager } = require("./worker.js");
 
 export default defineAgent({
   entry: async (ctx) => {
-    const polling = startPollingManager({ env: process.env });
     console.error("dispatch_job_started",
       ctx.room && ctx.room.name ? ctx.room.name : "room",
-      polling ? polling.workerId : "no-feed");
+      "main-poller");
     let resolveDone;
     const done = new Promise((resolve) => {
       resolveDone = resolve;
     });
-    ctx.addShutdownCallback(async () => {
-      if (polling) await polling.stop();
-      resolveDone();
-    });
+    ctx.addShutdownCallback(async () => { resolveDone(); });
     try {
       await ctx.connect();
     } catch (e) {
@@ -36,6 +33,5 @@ export default defineAgent({
       ctx.room.on("disconnected", () => resolveDone());
     }
     await done;
-    if (polling) await polling.stop();
   },
 });
