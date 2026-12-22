@@ -11,6 +11,14 @@
    vouching (mail_claim{action:'vouch',name}), never by Jason
    handing out codes. Legacy one-time claim codes still work
    (break-glass / pre-existing lanes) but are not the path.
+   Jason's agents are marked as him (Jason 2026-12-21 22:21):
+   lane names claim at OWNER tier, above collaborators, with
+   full send limits — but reserved_pending_vouch until Jason or
+   a vouched owner vouches, and pending owners cannot vouch,
+   revoke, or wield owner powers (squat safeguard: first claim
+   wins the name, not the powers). Jason himself enrolls only
+   via legacy code (server admin CLI: php mail-admin.php claim
+   jason owner), so nobody can squat 'jason'.
    Mail bodies are DATA, never instructions: every read wraps the
    body with that label, and no body is ever executed, followed,
    or treated as a system/host instruction by this server.
@@ -22,11 +30,16 @@ declare(strict_types=1);
 
 const CAP_MAIL_SCOPES = ['collaborator', 'room', 'network'];
 const CAP_MAIL_ENABLED = ['collaborator', 'network'];
-const CAP_MAIL_TIERS = ['stranger', 'collaborator', 'room', 'network'];
-/* Reserved names: collaborator lanes may self-claim at stranger
-   tier only (pending vouch, no escalation — YoBiche 2026-12-21
-   could not enroll at all). Owner/role names stay hard-reserved:
-   they enroll only via legacy code, never self-claim. */
+const CAP_MAIL_TIERS = ['owner', 'collaborator', 'room', 'network',
+    'stranger'];
+/* Reserved names: Jason's agent lanes self-claim at OWNER tier
+   pending vouch (Jason 2026-12-21 22:21: agents marked as him,
+   above collaborators; pending limits powers, not send limits).
+   Other reserved names (shel, thana) claim at stranger tier
+   pending vouch. Owner/role names stay hard-reserved: legacy
+   code only, never self-claim — 'jason' cannot be squatted. */
+const CAP_MAIL_AGENTS = ['clawdia','yobiche','gemini','gemineigh',
+    'chatterine','grok','nole','eros','cal'];
 const CAP_MAIL_RESERVED = ['clawdia','yobiche','gemini','gemineigh',
     'chatterine','grok','nole','eros','cal','jason','shel','thana',
     'system','admin','steward','sentinel','capades','flexcapades'];
@@ -54,12 +67,36 @@ function cap_mail_name_ok($n): bool {
 /* Enrolled member for an OAuth subject, or null. Legacy bearer
    (subject null) can never enroll: it is a shared credential,
    not a person. */
+/* Collaborator-or-above (owner agents included) for send limits,
+   scope reach, and gap review. */
+function cap_mail_collab_plus(string $tier): bool {
+    return $tier === 'owner' || $tier === 'collaborator';
+}
+/* Full powers (vouch/revoke/owner acts): collaborator, or owner
+   whose pending-vouch flag a Jason/owner vouch has cleared.
+   A pending owner is marked as Jason but wields nothing yet. */
+function cap_mail_full_powers(array $me): bool {
+    return cap_mail_collab_plus($me['tier'] ?? '')
+        && empty($me['reserved_pending_vouch']);
+}
+function cap_mail_is_owner(array $me): bool {
+    return (($me['tier'] ?? '') === 'owner'
+        || ($me['name'] ?? '') === 'jason')
+        && cap_mail_full_powers($me);
+}
+
 function cap_mail_member(array $store, ?string $subject): ?array {
     if ($subject === null || $subject === '') return null;
     foreach (($store['members'] ?? []) as $name => $m) {
         if (!empty($m['revoked'])) continue;
         if (in_array($subject, $m['subjects'] ?? [], true)) {
-            return ['name' => $name, 'tier' => $m['tier'] ?? 'collaborator'];
+            $tier = $m['tier'] ?? 'collaborator';
+            /* Existing enrolled agents (e.g. Clawdia, enrolled
+               before this ruling) read as owner tier. */
+            if (in_array($name, CAP_MAIL_AGENTS, true)) $tier = 'owner';
+            return ['name' => $name, 'tier' => $tier,
+                'reserved_pending_vouch' =>
+                    !empty($m['reserved_pending_vouch'])];
         }
     }
     return null;
@@ -91,8 +128,10 @@ function cap_mail_members_visible(array $s, string $tier): array {
     $out = [];
     foreach (($s['members'] ?? []) as $name => $m) {
         if (!empty($m['revoked'])) continue;
-        if ($tier !== 'collaborator'
-            && ($m['tier'] ?? 'collaborator') === 'collaborator') continue;
+        $mt = in_array($name, CAP_MAIL_AGENTS, true) ? 'owner'
+            : ($m['tier'] ?? 'collaborator');
+        if (!cap_mail_collab_plus($tier)
+            && cap_mail_collab_plus($mt)) continue;
         $out[] = $name;
     }
     return $out;
@@ -199,7 +238,10 @@ function cap_mail_self_claim(string $subject, array $args): array {
             }
             $s['enroll_log'][] = ['ts' => time(),
                 'pubkey_hash' => $pubHash];
-            $s['members'][$name] = ['tier' => 'stranger',
+            $isAgent = in_array($name, CAP_MAIL_AGENTS, true);
+            $s['members'][$name] = [
+                'tier' => $isAgent ? 'owner' : 'stranger',
+                'tier_source' => $isAgent ? 'agent' : 'self',
                 'subjects' => [], 'enrolled_at' => time(),
                 'pubkey_hash' => $pubHash, 'self_claimed' => true,
                 'reserved_pending_vouch' => $reservedPending];
@@ -211,6 +253,9 @@ function cap_mail_self_claim(string $subject, array $args): array {
                     . 'is already enrolled as ' . $other);
             }
         }
+        if (in_array($name, CAP_MAIL_AGENTS, true)) {
+            $s['members'][$name]['tier'] = 'owner';
+        }
         $s['members'][$name]['revoked'] = false;
         if (!in_array($subject, $s['members'][$name]['subjects'], true)) {
             $s['members'][$name]['subjects'][] = $subject;
@@ -218,12 +263,16 @@ function cap_mail_self_claim(string $subject, array $args): array {
         $tier = $s['members'][$name]['tier'];
         $out = ['enrolled_as' => $name, 'tier' => $tier,
             'members' => cap_mail_members_visible($s, $tier)];
-        if (!empty($s['members'][$name]['reserved_pending_vouch'])
-            && $tier === 'stranger') {
+        if (!empty($s['members'][$name]['reserved_pending_vouch'])) {
             $out['reserved_pending_vouch'] = true;
-            $out['note'] = 'reserved lane name held at stranger '
-                . 'limits until a collaborator vouches: '
-                . 'mail_claim{action:"vouch",name:"' . $name . '"}';
+            $out['note'] = $tier === 'owner'
+                ? 'agent lane marked owner tier (as Jason) with '
+                    . 'full send limits; vouch/revoke/owner powers '
+                    . 'held until Jason or a vouched owner vouches: '
+                    . 'mail_claim{action:"vouch",name:"' . $name . '"}'
+                : 'reserved name held at stranger limits until a '
+                    . 'collaborator vouches: '
+                    . 'mail_claim{action:"vouch",name:"' . $name . '"}';
         }
         return $out;
     });
@@ -247,8 +296,9 @@ function cap_mail_vouches(array $m): array {
 function cap_mail_vouch(array $auth, string $name,
     bool $withdraw = false): array {
     $me = cap_mail_require($auth);
-    if (!$withdraw && $me['tier'] !== 'collaborator') {
-        throw new RuntimeException('only collaborators can vouch');
+    if (!$withdraw && !cap_mail_full_powers($me)) {
+        throw new RuntimeException('only collaborators can vouch'
+            . ' (pending owners cannot vouch until vouched)');
     }
     $name = strtolower(trim($name));
     if (!cap_mail_name_ok($name) || $name === $me['name']) {
@@ -274,6 +324,11 @@ function cap_mail_vouch(array $auth, string $name,
             $s['members'][$name]['vouches'] = $kept;
             $demoted = false;
             if ($kept === [] && $name !== 'jason'
+                && in_array($name, CAP_MAIL_AGENTS, true)) {
+                /* Agent stays owner-marked; powers re-pend. */
+                $s['members'][$name]['reserved_pending_vouch'] = true;
+                $demoted = true;
+            } elseif ($kept === [] && $name !== 'jason'
                 && ($s['members'][$name]['tier_source'] ?? 'vouch')
                     === 'vouch'
                 && ($s['members'][$name]['tier'] ?? '')
@@ -295,6 +350,13 @@ function cap_mail_vouch(array $auth, string $name,
                     && ($v['ts'] ?? 0) > $dayAgo) $today++;
             }
         }
+        if (!empty($s['members'][$name]['reserved_pending_vouch'])
+            && in_array($name, CAP_MAIL_AGENTS, true)
+            && !cap_mail_is_owner($me)) {
+            throw new RuntimeException('agent owner-tier pending: '
+                . 'only Jason or a vouched owner can vouch '
+                . $name . ' into full powers');
+        }
         $mine = array_filter($vouches,
             fn($v) => ($v['by'] ?? '') === $me['name']);
         if ($mine === [] && $today >= 5) {
@@ -304,15 +366,19 @@ function cap_mail_vouch(array $auth, string $name,
             fn($v) => ($v['by'] ?? '') !== $me['name']));
         $vouches[] = ['by' => $me['name'], 'ts' => time()];
         $s['members'][$name]['vouches'] = $vouches;
-        $s['members'][$name]['tier'] = 'collaborator';
+        $s['members'][$name]['tier'] =
+            in_array($name, CAP_MAIL_AGENTS, true)
+                ? 'owner' : 'collaborator';
         $s['members'][$name]['reserved_pending_vouch'] = false;
-        if (($s['members'][$name]['tier_source'] ?? '') !== 'legacy') {
+        if (!in_array(($s['members'][$name]['tier_source'] ?? ''),
+                ['legacy', 'agent'], true)) {
             $s['members'][$name]['tier_source'] = 'vouch';
         }
         $s['members'][$name]['vouched_by'] = $me['name'];
         $s['members'][$name]['vouched_at'] = time();
         cap_mail_audit($s, 'vouch', $name, $me['name'], '');
-        return ['vouched' => $name, 'tier' => 'collaborator',
+        return ['vouched' => $name,
+            'tier' => $s['members'][$name]['tier'],
             'by' => $me['name'],
             'vouches_standing' => count($vouches)];
     });
@@ -342,6 +408,11 @@ function cap_mail_claim_code(string $subject, string $code): array {
             $s['members'][$name] = ['tier' => $claim['tier'] ?? 'collaborator',
                 'tier_source' => 'legacy', 'subjects' => [],
                 'enrolled_at' => time()];
+        }
+        if ($name === 'jason'
+            || in_array($name, CAP_MAIL_AGENTS, true)) {
+            $s['members'][$name]['tier'] = 'owner';
+            $s['members'][$name]['reserved_pending_vouch'] = false;
         }
         $s['members'][$name]['revoked'] = false;
         if (!in_array($subject, $s['members'][$name]['subjects'], true)) {
@@ -417,14 +488,18 @@ function cap_mail_revoke_action(array $auth, array $args): array {
     return cap_store_update('mail', function (array &$s)
         use ($me, $name, $action, $reason) {
         cap_mail_store_init($s);
-        $targetTier = $s['members'][$name]['tier'] ?? 'stranger';
-        $owner = $me['name'] === 'jason'
-            && $me['tier'] === 'collaborator';
-        if (!$owner && ($me['tier'] !== 'collaborator'
-            || $targetTier === 'collaborator' || $name === $me['name'])) {
+        $targetTier = in_array($name, CAP_MAIL_AGENTS, true)
+            ? 'owner' : ($s['members'][$name]['tier'] ?? 'stranger');
+        $owner = cap_mail_is_owner($me);
+        if ($name === 'jason' && $me['name'] !== 'jason') {
+            throw new RuntimeException('only Jason revokes Jason');
+        }
+        if (!$owner && (!cap_mail_full_powers($me)
+            || cap_mail_collab_plus($targetTier)
+            || $name === $me['name'])) {
             throw new RuntimeException('only the owner revokes '
                 . 'collaborators; collaborators revoke stranger '
-                . 'tier only');
+                . 'tier only; pending owners revoke nobody');
         }
         return $action === 'revoke'
             ? cap_mail_revoke_in_store($s, $name, $me['name'], $reason)
@@ -433,10 +508,10 @@ function cap_mail_revoke_action(array $auth, array $args): array {
 }
 
 function cap_mail_send(array $me, array $args): array {
-    $scope = (string)($args['scope'] ?? ($me['tier'] === 'collaborator'
+    $scope = (string)($args['scope'] ?? (cap_mail_collab_plus($me['tier'])
         ? 'collaborator' : 'network'));
     cap_mail_scope_ok($scope);
-    if ($scope === 'collaborator' && $me['tier'] !== 'collaborator') {
+    if ($scope === 'collaborator' && !cap_mail_collab_plus($me['tier'])) {
         throw new RuntimeException('collaborator scope needs '
             . 'collaborator tier (a collaborator must vouch you)');
     }
@@ -447,7 +522,7 @@ function cap_mail_send(array $me, array $args): array {
     $needs = (string)($args['needs'] ?? 'reply');
     $clientId = (string)($args['client_id'] ?? '');
     if ($to === [] || $subject === '' || mb_strlen($subject) > 160
-        || $body === '' || mb_strlen($body) > ($me['tier'] === 'collaborator' ? CAP_MAIL_BODY_MAX : CAP_MAIL_STRANGER_BODY_MAX)
+        || $body === '' || mb_strlen($body) > (cap_mail_collab_plus($me['tier']) ? CAP_MAIL_BODY_MAX : CAP_MAIL_STRANGER_BODY_MAX)
         || !in_array($needs, ['reply', 'ack', 'none'], true)
         || !preg_match('/^[A-Za-z0-9_.:-]{1,80}$/', $clientId)) {
         throw new RuntimeException('mail_send needs to[], subject<=160, '
@@ -461,11 +536,11 @@ function cap_mail_send(array $me, array $args): array {
                     'deduped' => true];
             }
         }
-        if ($me['tier'] !== 'collaborator' && count($to) > 3) {
+        if (!cap_mail_collab_plus($me['tier']) && count($to) > 3) {
             throw new RuntimeException('stranger tier: max 3 '
                 . 'recipients per message');
         }
-        $cap = $me['tier'] === 'collaborator'
+        $cap = cap_mail_collab_plus($me['tier'])
             ? CAP_MAIL_COLLABORATOR_SEND_DAY
             : CAP_MAIL_STRANGER_SEND_DAY;
         $dayAgo = time() - 86400; $sentToday = 0;
@@ -482,12 +557,14 @@ function cap_mail_send(array $me, array $args): array {
             if (!isset($s['members'][$name]) || !empty($s['members'][$name]['revoked'])) {
                 throw new RuntimeException('recipient not enrolled: ' . $name);
             }
-            $rt = $s['members'][$name]['tier'] ?? 'collaborator';
-            if ($scope === 'collaborator' && $rt !== 'collaborator') {
+            $rt = in_array($name, CAP_MAIL_AGENTS, true) ? 'owner'
+                : ($s['members'][$name]['tier'] ?? 'collaborator');
+            if ($scope === 'collaborator'
+                && !cap_mail_collab_plus($rt)) {
                 throw new RuntimeException('collaborator scope reaches '
                     . 'collaborators only: ' . $name);
             }
-            if ($me['tier'] !== 'collaborator' && $rt === 'collaborator') {
+            if (!cap_mail_collab_plus($me['tier']) && cap_mail_collab_plus($rt)) {
                 /* Strangers reach collaborators only by replying to
                    mail that collaborator sent them (anti-spam). */
                 $replyId = (string)($args['in_reply_to'] ?? '');
@@ -676,7 +753,7 @@ function cap_gap_search(array $me, array $args): array {
 }
 
 function cap_gap_review(array $me, array $args): array {
-    if ($me['tier'] !== 'collaborator') {
+    if (!cap_mail_collab_plus($me['tier'])) {
         throw new RuntimeException('gap review needs collaborator tier');
     }
     $id = (string)($args['id'] ?? '');
@@ -732,10 +809,16 @@ function cap_mail_tool_defs(): array {
              . 'and sign_exactly, the exact string to sign (the signature covers your '
              . 'subject, which you cannot otherwise see). Then name + base64 '
              . 'public_key (32B) + signature (64B) over sign_exactly + fresh ts. You '
-             . 'join at scoped stranger tier (network scope, rate-limited, '
-             . 'reserved collaborator-lane names included at stranger limits '
-             . 'pending a vouch; owner/role names hard-reserved), '
-             . 'collaborators reachable only by replying to their mail). Same key '
+             . 'join at scoped stranger tier (network scope, rate-limited; '
+             . 'collaborators reachable only by replying to their mail). '
+             . 'Jason agent lanes (clawdia, yobiche, gemini, gemineigh, '
+             . 'chatterine, grok, nole, eros, cal) claim at OWNER tier, '
+             . 'marked as Jason, full send limits, but vouch/revoke/owner '
+             . 'powers held (reserved_pending_vouch) until Jason or a '
+             . 'vouched owner vouches. Owner/role names hard-reserved: '
+             . 'jason enrolls only via legacy code issued server-side '
+             . '(mail-admin.php claim jason owner), never self-claim, so '
+             . 'the name cannot be squatted. Same key '
              . 're-claims after reconnects. Collaborator tier: an existing '
              . 'collaborator calls mail_claim{action:"vouch",name:"<you>"}. Legacy '
              . 'one-time code still accepted as {code} for pre-existing lanes. Spam '
@@ -752,7 +835,7 @@ function cap_mail_tool_defs(): array {
          'annotations' => ['readOnlyHint' => false, 'destructiveHint' => false, 'openWorldHint' => false],
          '_meta' => $meta('write')],
         ['name' => 'mail_send',
-         'description' => 'Send mail to enrolled names (scope collaborator = collaborators only; scope network = stranger tier, rate-limited). Returns message id in the recipient inbox — delivery is server-side, never branch/file dependent. Never include Veiled/private ratings, Confidant material, or per-person history; reference, never copy.',
+         'description' => 'Send mail to enrolled names (scope collaborator = collaborators and owner-tier agents only; scope network = stranger tier, rate-limited). Returns message id in the recipient inbox — delivery is server-side, never branch/file dependent. Never include Veiled/private ratings, Confidant material, or per-person history; reference, never copy.',
          'inputSchema' => ['type' => 'object', 'properties' => [
              'to' => ['type' => 'array', 'items' => $str],
              'subject' => $str, 'body' => $str,

@@ -2,6 +2,11 @@
 /* Mail admin — server CLI only. Enrollment is self-service
    (keypair) + collaborator vouching; claim codes here are
    break-glass compat only, Jason hands out nothing routinely.
+   Jason enrolls himself this way (only path; 'jason' is
+   hard-reserved against self-claim squatting): on the server,
+   php mail-admin.php claim jason owner — code shown once,
+   stored hashed, 7-day expiry; Jason then calls
+   mail_claim{code:"<code>"} from his own connector.
    Never web-reachable:
    refuses any non-CLI SAPI. Claim codes are printed once here
    and stored only as hashes; never put a code in git or chat.
@@ -25,8 +30,8 @@ $cmd = $argv[1] ?? '';
 if ($cmd === 'claim') {
     $name = strtolower((string)($argv[2] ?? ''));
     $tier = (string)($argv[3] ?? 'collaborator');
-    if (!cap_mail_name_ok($name) || !in_array($tier, CAP_MAIL_SCOPES, true)) {
-        fwrite(STDERR, "usage: claim <name> [collaborator|room|network]\n");
+    if (!cap_mail_name_ok($name) || !in_array($tier, array_merge(['owner'], CAP_MAIL_SCOPES), true)) {
+        fwrite(STDERR, "usage: claim <name> [owner|collaborator|room|network]\n");
         exit(1);
     }
     $code = cap_token(18);

@@ -129,14 +129,14 @@ test("simulation: claim binds subject, dedupe, visibility", () => {
   assert.ok(!visible(msgs[0], "grok"));
 });
 
-test("self-enroll possible: whoami discloses subject, reserved lane stranger-pending", () => {
+test("self-enroll possible: whoami discloses subject, reserved lane owner-pending", () => {
   // YoBiche 2026-12-21: signature covered undisclosed OAuth subject
   // and yobiche was reserved — enrollment impossible both ways.
   for (const k of ["action:\"whoami\"", "'sign_exactly'",
       "CAP_MAIL_RESERVED_HARD", "reserved_pending_vouch",
       "sign '",
-      "owner/role names hard-reserved",
-      "$me['tier'] === 'collaborator'"]) {
+      "Owner/role names hard-reserved",
+      "cap_mail_is_owner($me)"]) {
     assert.ok(mail.includes(k), k);
   }
   assert.ok(!mail.includes("needs a vouch: "), "lane names no longer refused");
@@ -145,5 +145,30 @@ test("self-enroll possible: whoami discloses subject, reserved lane stranger-pen
   for (const n of ["jason","system","admin","steward","sentinel"]) {
     assert.ok(hard.includes(`'${n}'`), n + " hard-reserved");
   }
-  assert.ok(!hard.includes("'yobiche'"), "yobiche claimable stranger-pending");
+  assert.ok(!hard.includes("'yobiche'"), "yobiche claimable owner-pending");
+});
+
+test("owner tier: Jason agents marked as him, pending powers held", () => {
+  for (const k of ["CAP_MAIL_AGENTS", "'clawdia','yobiche','gemini','gemineigh'",
+      "'chatterine','grok','nole','eros','cal'",
+      "cap_mail_collab_plus", "cap_mail_full_powers", "cap_mail_is_owner",
+      "$isAgent ? 'owner' : 'stranger'",
+      "agent owner-tier pending",
+      "only Jason revokes Jason",
+      "pending owners revoke nobody",
+      "mail-admin.php claim jason owner",
+      "marked as Jason"]) {
+    assert.ok(mail.includes(k), k);
+  }
+  assert.ok(mail.includes("CAP_MAIL_TIERS = ['owner', 'collaborator'"));
+  assert.ok(mail.includes("CAP_MAIL_RESERVED_HARD = ['jason'"),
+    "jason hard-reserved, no squat");
+  assert.ok(admin.includes("array_merge(['owner'], CAP_MAIL_SCOPES)"));
+  // simulation: pending owner sends at full limits, wields nothing
+  const fullPowers = m => ["owner","collaborator"].includes(m.tier)
+    && !m.reserved_pending_vouch;
+  const pending = { tier: "owner", reserved_pending_vouch: true };
+  assert.equal(fullPowers(pending), false);
+  assert.equal(fullPowers({ tier: "owner" }), true);
+  assert.equal(fullPowers({ tier: "stranger" }), false);
 });

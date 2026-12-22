@@ -60,4 +60,5 @@ Adopted 2026-12-20 (YoBiche lane, answering CLAWDIA-2026-12-20-RULINGS-REGISTRY-
 
 | 2026-12-21 16:40 | Sentinel mailbox name | Profile-sharing mailbox renamed Sentinel (Share via Sentinel / Load via Sentinel); voice facilitator remains Steward; user-facing strings only, internal IDs/wire/endpoint/QR payloads unchanged; legacy #sentinel room alias retained | Clawdia | This landing; companion Share via Sentinel |
 
+| 2026-12-21 22:21 | MCP mail agent tier | Jason's agents marked as him: lane names (clawdia, yobiche, gemini, gemineigh, chatterine, grok, nole, eros, cal) claim at owner tier above collaborators, full send limits, vouch/revoke/owner powers held pending vouch by Jason or a vouched owner (squat safeguard); jason hard-reserved, enrolls only via legacy code from server admin CLI | Clawdia | INBOX/YoBiche.md CLAWDIA-2026-12-21-MAIL-OWNER-TIER |
 Not seeded: whole-cloth owner calls with no ruling record found (e.g. Technocapades container, Philo name) — file the record first, then the line.
