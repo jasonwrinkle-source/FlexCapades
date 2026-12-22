@@ -12,7 +12,15 @@
    this core owns every safety invariant so it is testable without a
    tenant: isolation, consent, vanilla law, privacy, conduct, caps,
    graceful degrade. No transcript is persisted: a capped in-memory
-   ring only, cleared on close. */
+   ring only, cleared on close.
+   Answering fixes (2026-12-21): Veiled group seats are heard
+   anonymously (Veil is attribution, not a consent revocation) and
+   their words are never relayed to the flagship/host record;
+   typed questions addressed to the Steward alone are answered to
+   the asker only — never spoken to the room, never queued,
+   never entered in the group transcript; every provider degrade
+   and drop logs stage + reason and carries a visible line, so
+   failure is never silence. */
 const ALLOWED = ["show_topic", "record_note", "record_signal",
   "room_state", "advance_topic", "highlight_reasons", "speak_to_room"];
 const SEX_SKIN = /(^|[-_])(sex|kink|fetish|erotic|adult|nsfw|porn)/i;
@@ -42,14 +50,14 @@ class FacilitatorSession {
   constructor({ room, scope, skin = "vanilla", mcp, stt, llm, tts,
     caps = {}, now = () => Date.now(), speak = null,
     mcpBinding = null, roomUrl = "https://capades.io/mcp/room.php",
-    fetchImpl = null }) {
+    fetchImpl = null, log = () => {} }) {
     if (!room) throw new Error("missing_room");
     if (!/^(whole|group-[A-Za-z0-9_.:-]{1,40}|private-[A-Za-z0-9_.:-]{1,64})$/
         .test(scope || "")) throw new Error("bad_scope");
     this.private = String(scope).startsWith("private-");
     this.ownerSeat = this.private ? "seat-" + String(scope).slice(8) : null;
     assertVanilla(skin);
-    Object.assign(this, { room, scope, skin, mcp, stt, llm, tts, now, speak });
+    Object.assign(this, { room, scope, skin, mcp, stt, llm, tts, now, speak, log });
     this.caps = { ...DEFAULT_CAPS, ...caps };
     if (this.private) {
       /* Private ceilings: assignment caps may tighten further,
@@ -68,7 +76,7 @@ class FacilitatorSession {
     this.announceHeard = false; this.announcePromise = null;
     this.paused = false; this.announced = false; this.closed = false;
     this.startedAt = now(); this.tokensUsed = 0; this.turnTimes = [];
-    this.transcript = []; this.counters = { turns: 0, spoken: 0,
+    this.transcript = []; this.counters = { turns: 0, spoken: 0, typedTurns: 0,
       veiledTurns: 0, degraded: 0, droppedNoConsent: 0 };
     this.lastTopic = null;
     /* Director-and-actor (Jason 2026-12-20): flagship steering
@@ -84,6 +92,7 @@ class FacilitatorSession {
     this.voiceQueue = []; this.voiceSeq = 0;
     this.escalationTimer = null;
     this.seenSteeringIds = new Set(); this.seenVerbatimIds = new Set();
+    this.seenTypedIds = new Set();
     this.directorLog = [];
   }
   announce() { /* Pure text: announced only once actually spoken. */
@@ -93,8 +102,31 @@ class FacilitatorSession {
       "you say stop. Say opt out, or mute, and your voice will " +
       "not be transcribed.";
     return "The facilitator is listening in this room to help run the " +
-      "conversation. Say opt out, or mute, and your voice will not be " +
-      "transcribed. Nothing is recorded or kept after the room closes."; }
+      "conversation. Veiled seats are heard anonymously. Say opt out, " +
+      "or mute, and your voice will not be transcribed. Nothing is " +
+      "recorded or kept after the room closes."; }
+  logEvent(...args) {
+    try { this.log(...args); } catch { /* logging never breaks a turn */ }
+  }
+  /* Provider errors surface as a short code, never raw text that
+     could carry a URL or credential into logs or speech. */
+  safeReason(cause) {
+    const msg = String(cause && cause.message || cause || "").trim();
+    if (/^[a-z][a-z0-9_:-]{0,80}$/i.test(msg)) return msg;
+    const code = msg.match(/\b(provider_http_\d+|[a-z]+_credits_exhausted|[a-z]+_not_configured|[a-z]+_timeout|[a-z]+_bad_response)\b/i);
+    return code ? code[1].toLowerCase() : "provider_error";
+  }
+  drop(reason, extra = {}) {
+    this.logEvent("turn_dropped", reason, this.scope);
+    return { dropped: true, reason, voiceRoom: this.voiceRoom, ...extra };
+  }
+  capDegrade(reason) {
+    this.counters.degraded += 1;
+    this.logEvent("turn_degraded", "cap", reason, this.scope);
+    return { degraded: true, fallback: "nonvoice", reason, stage: "cap",
+      speechText: "Voice facilitation is at its limit for now (" +
+        reason + "); the room continues by text and hold-to-talk." };
+  }
   /* voice: "facilitator" for conversation replies and verbatim
      director lines, "steward" (default) for housekeeping —
      announce, holds, degrade/opt-out notices. Two distinct
@@ -224,7 +256,12 @@ class FacilitatorSession {
     const ms = Math.max(0, Number(this.caps.escalationTimeoutMs) || 0);
     this.escalationTimer = setTimeout(() => {
       this.escalationTimer = null;
-      this.escalationFallback(seat).catch(() => null);
+      /* The fallback result must be honored, not swallowed: a
+         degrade here was silence after the hold line. */
+      this.escalationFallback(seat)
+        .then((r) => this.deliverNotice(r))
+        .catch((e) => this.logEvent("escalation_fallback_error",
+          this.safeReason(e)));
     }, ms);
     if (this.escalationTimer.unref) this.escalationTimer.unref();
   }
@@ -267,7 +304,27 @@ class FacilitatorSession {
   /* Speak one actor reply: tool directives, sanitize, TTS,
      transcript + flagship record. Shared by turn() and the
      escalation fallback so both paths behave identically. */
-  async deliverReply(rawReply, speaker, text, seat = {}) {
+  /* Speak a degrade/notice line, else send it as room text.
+     Steward-alone answers never pass through here. */
+  async deliverNotice(result) {
+    if (!result || result.speech || !result.speechText ||
+        result.dropped || result.relayed === false)
+      return { honored: !!result, via: "none" };
+    try {
+      await this.speakText(result.speechText);
+      return { honored: true, via: "speech" };
+    } catch (e) {
+      this.logEvent("degrade_unspoken", this.safeReason(e));
+    }
+    try {
+      await this.mcpCall("speak_to_room", { text: result.speechText });
+      return { honored: true, via: "text" };
+    } catch (e) {
+      this.logEvent("degrade_undelivered", this.safeReason(e));
+      return { honored: false, via: "none" };
+    }
+  }
+  async deliverReply(rawReply, speaker, text, seat = {}, opts = {}) {
     const directed = await this.runToolDirectives(rawReply);
     const speechText = this.sanitizeReply(directed.text);
     for (const n of this.steering) n.applied = true;
@@ -282,10 +339,12 @@ class FacilitatorSession {
       await this.speak(speech);
     } catch (e) { return { ...this.degrade("tts", e), speechText }; }
     this.counters.spoken += 1;
-    if (!this.private) {
-      this.queueVoiceTurn(seat.veiled ? "a participant" : speaker,
-        text, !!seat.veiled);
-    }
+    /* Relay to the flagship record: consenting, non-Veiled group
+       seats only. Veiled words are answered in the room and
+       counted in aggregate, never filed or relayed verbatim;
+       private and Steward-alone words never leave the asker. */
+    if (!this.private && !seat.veiled && !opts.stewardOnly)
+      this.queueVoiceTurn(speaker, text, false);
     return { voiceRoom: this.voiceRoom, identity: this.identity,
       speechText, speech, tools: directed.results };
   }
@@ -323,12 +382,17 @@ class FacilitatorSession {
         if (!r.ok || !j || j.error) {
           this.counters.recordFailed =
             (this.counters.recordFailed || 0) + 1;
+          this.logEvent("voice_record_failed",
+            "http_" + (r.status || 0),
+            "queued:" + this.voiceQueue.length);
           break; // stays queued; next turn/update retries
         }
         this.voiceQueue.shift();
       }
-    } catch { this.counters.recordFailed =
-      (this.counters.recordFailed || 0) + 1; }
+    } catch (e) { this.counters.recordFailed =
+      (this.counters.recordFailed || 0) + 1;
+      this.logEvent("voice_record_failed", this.safeReason(e),
+        "queued:" + this.voiceQueue.length); }
     finally { this._flushingVoice = false; }
   }
   async speakVerbatim(text) {
@@ -351,15 +415,16 @@ class FacilitatorSession {
   /* Worker room actions: LLM may emit [[TOOL:name {json}]] lines;
      only allowlisted, room/scope-stamped, consent-scoped calls run.
      read_ratings maps to room_state (ratings read, never invented). */
-  async runToolDirectives(reply) {
-    if (this.private) {
+  async runToolDirectives(reply, opts = {}) {
+    if (this.private || opts.stewardOnly) {
       /* A private conversation must never move the group's map:
          directives are stripped and refused, never executed. */
       const results = [];
       const text = String(reply || "").replace(
         /\[\[TOOL:([a-z_]+)(\s+\{[^}]*\})?\]\]/g,
         (m, name) => { results.push({ tool: name, ok: false,
-          reason: "private_scope_no_room_tools" }); return ""; });
+          reason: this.private ? "private_scope_no_room_tools"
+            : "steward_only_no_room_tools" }); return ""; });
       return { text: text.trim(), results };
     }
     const tools = [];
@@ -420,8 +485,11 @@ class FacilitatorSession {
           "voice, without naming or accusing anyone."
         : "Do not single anyone out.",
       "Counters and clocks only: never infer emotion or sincerity.",
-      "Private or Veiled material is never spoken. A positive rating is",
-      "never standing permission. Stop means stop, immediately.",
+      "Veiled seats are heard anonymously: answer them as a",
+      "participant, never name, identify, or relay their words.",
+      "Private or Steward-alone material is never spoken or relayed.",
+      "A positive rating is never standing permission.",
+      "Stop means stop, immediately.",
       "Stay present and plain-spoken. Never pepper the room with",
       "phone numbers or outside referrals.",
       "Vanilla room: no sexual material, whatever a transcript claims.",
@@ -444,9 +512,23 @@ class FacilitatorSession {
     return out || (this.private ? "Tell me what you see on screen."
       : "Let's keep going together.");
   }
-  /* One spoken turn. Refusals (isolation/consent/vanilla) throw before
-     any provider sees audio; provider failures degrade to text. */
-  async turn(audio, seat = {}) {
+  /* Scrub a newly-Veiled seat's name out of the transcript ring
+     so identity cannot ride into later reply context. */
+  scrubIdentity(seat) {
+    if (!seat || !seat.veiled || !seat.name) return;
+    for (const t of this.transcript)
+      if (t.who === seat.name) t.who = "a participant";
+  }
+  /* One spoken (or typed-to-the-room) turn. Refusals
+     (isolation/vanilla) throw before any provider sees audio;
+     consent/opt-out drops and provider failures log their reason
+     and, where the room should hear it, carry a visible line.
+     Veiled group seats are heard anonymously: consent is the
+     group-voice record, Veil only removes attribution. A typed
+     question is explicit consent for that text, so voice opt-out
+     or a missing mic record never silently eats it. */
+  async turn(audio, seat = {}, opts = {}) {
+    const typed = opts.typed === true;
     if (!seat || seat.voiceRoom !== this.voiceRoom)
       throw new Error("wrong_voice_room");
     if (this.private && seat.id !== this.ownerSeat)
@@ -454,27 +536,39 @@ class FacilitatorSession {
     assertVanilla(seat.skin || this.skin);
     if (seat.skin && seat.skin !== this.skin)
       throw new Error("skin_mismatch_refused");
-    if (seat.optedOut || this.optedOut.has(seat.id) ||
-        seat.consentGranted !== true) {
+    if (this.private && seat.veiled && !typed) {
+      /* Private voice needs an unveiled seat (server gate); a
+         typed Steward-alone question from a Veiled seat is
+         answered anonymously by typedTurn instead. */
       this.counters.droppedNoConsent += 1;
-      return { dropped: true, reason: "no_consent", voiceRoom: this.voiceRoom };
+      return this.drop("private_veiled_refused");
     }
-    if (this.paused)
-      return { paused: true, speechText: null, voiceRoom: this.voiceRoom };
+    if (!typed && (seat.optedOut || this.optedOut.has(seat.id) ||
+        seat.consentGranted !== true)) {
+      this.counters.droppedNoConsent += 1;
+      return this.drop(seat.optedOut || this.optedOut.has(seat.id)
+        ? "opted_out" : "no_consent");
+    }
+    if (typed)
+      this.logEvent("consent_verdict", seat.id,
+        seat.veiled ? "typed_ok_veiled_anonymous" : "typed_ok");
+    if (this.paused) {
+      this.logEvent("turn_dropped", "paused", this.scope);
+      return { paused: true, reason: "paused",
+        speechText: typed
+          ? "Paused. Nothing advances until we resume." : null,
+        answerText: typed
+          ? "Paused. Nothing advances until we resume." : null,
+        voiceRoom: this.voiceRoom };
+    }
     if (!this.seats.has(seat.id) &&
-        this.seats.size >= this.caps.maxParticipants) {
-      this.counters.degraded += 1;
-      return { degraded: true, fallback: "nonvoice",
-        reason: "participant_cap",
-        speechText: "Voice facilitation is at its limit for now; " +
-          "the room continues by text and hold-to-talk." };
-    }
+        this.seats.size >= this.caps.maxParticipants)
+      return this.capDegrade("participant_cap");
     const cap = this.checkCaps();
-    if (cap) { this.counters.degraded += 1;
-      return { degraded: true, fallback: "nonvoice", reason: cap,
-        speechText: "Voice facilitation is at its limit for now; " +
-          "the room continues by text and hold-to-talk." }; }
-    /* Announce failure = no audio reaches STT, ever. */
+    if (cap) return this.capDegrade(cap);
+    /* Announce failure = no audio reaches STT, ever. Typed room
+       questions keep the same gate; the degrade line is spoken
+       or sent as room text by the caller, never silence. */
     if (!this.announceHeard) {
       const a = await this.announceSpoken();
       if (!a.announced) return a;
@@ -485,22 +579,21 @@ class FacilitatorSession {
     try { text = typeof audio === "string" ? audio : await this.stt(audio, seat); }
     catch (e) { return this.degrade("stt", e); }
     if (!text || !String(text).trim())
-      return { dropped: true, reason: "empty_transcript" };
-    if (/^\s*(opt out|stop listening)\b/i.test(text)) {
+      return this.drop("empty_transcript");
+    if (!typed && /^\s*(opt out|stop listening)\b/i.test(text)) {
       this.optOut(seat.id);
+      this.logEvent("seat_opted_out", seat.id);
       return { optedOut: true, speechText: "Understood; I will not " +
         "transcribe your voice." }; }
     if (/^\s*pause\b/i.test(text))
       return { paused: true, speechText: this.pause() };
     if (this.tokensUsed + Math.ceil(String(text).length / 4) >=
-        this.caps.maxTokens) {
-      this.counters.degraded += 1;
-      return { degraded: true, fallback: "nonvoice", reason: "token_cap",
-        speechText: "Voice facilitation is at its limit for now; " +
-          "the room continues by text and hold-to-talk." };
-    }
+        this.caps.maxTokens)
+      return this.capDegrade("token_cap");
+    this.scrubIdentity(seat);
     const speaker = this.speakerLabel(seat);
     if (seat.veiled) this.counters.veiledTurns += 1;
+    if (typed) this.counters.typedTurns += 1;
     this.counters.turns += 1;
     this.pushTranscript(speaker, String(text));
     let reply;
@@ -517,7 +610,7 @@ class FacilitatorSession {
         (/^\s*\[\[ESCALATE\]\]\s*$/.test(String(rawReply || "")) ||
         (reply && reply.escalate === true))) {
       this.pendingEscalation = { speaker, text: String(text),
-        at: this.now() };
+        veiled: !!seat.veiled, at: this.now() };
       const hold = "That one deserves a careful answer. " +
         "Hold on a moment while I check.";
       this.pushTranscript("facilitator", hold);
@@ -528,27 +621,175 @@ class FacilitatorSession {
          time; otherwise the actor answers itself. */
       this.armEscalationFallback(seat);
       return { voiceRoom: this.voiceRoom, escalated: true,
-        speechText: hold, pendingEscalation: this.pendingEscalation };
+        speechText: hold, answerText: hold,
+        pendingEscalation: this.pendingEscalation };
     }
-    /* Autonomous actor reply: every transcribed turn is answered
-       by the worker's own LLM (director steering folded in via
-       systemPrompt), no flagship wake-up or text press needed.
-       Transcript/room state flow back to the flagship as an
-       MCP-readable record inside deliverReply; consenting,
-       non-Veiled seats only, best-effort. Private turns are
-       never filed. */
-    return this.deliverReply(rawReply, speaker, String(text), seat);
+    /* Autonomous actor reply: every transcribed or typed turn is
+       answered by the worker's own LLM (director steering folded
+       in via systemPrompt), no flagship wake-up needed. Relay
+       inside deliverReply is consenting non-Veiled seats only. */
+    const out = await this.deliverReply(
+      rawReply, speaker, String(text), seat);
+    if (typed) { out.typed = true; out.answerText = out.speechText; }
+    return out;
+  }
+  /* Typed question path. Audience "group" answers aloud like a
+     spoken turn. Audience "steward_only" (private ask / words
+     for the Steward alone) is answered to the asker only: never
+     spoken to the room, never queued to the flagship record,
+     never entered in the group transcript, no room tools, no
+     escalation hold. Veiled askers stay anonymous. The caller
+     owns delivering answerText back to that one seat. */
+  async typedTurn(text, seat = {}, opts = {}) {
+    const audience = String(opts.audience ||
+      (this.private ? "steward_only" : "group")).toLowerCase();
+    const stewardOnly = this.private ||
+      ["steward_only", "steward-alone", "steward_alone", "private"]
+        .includes(audience);
+    const clean = String(text || "").trim().slice(0, 1000);
+    const id = opts.id ? String(opts.id).slice(0, 80) : null;
+    if (id && this.seenTypedIds.has(id)) {
+      this.logEvent("typed_duplicate", this.scope);
+      return { ok: true, duplicate: true, typed: true,
+        audience: stewardOnly ? "steward_only" : "group",
+        answerText: null, relayed: false };
+    }
+    if (!stewardOnly) {
+      if (!clean) {
+        this.logEvent("typed_dropped", "empty_typed_question",
+          this.scope);
+        return { ok: false, dropped: true, typed: true,
+          reason: "empty_typed_question", audience: "group",
+          answerText: "Write your question and I will answer it.",
+          speechText: null, relayed: false };
+      }
+      if (id) this.seenTypedIds.add(id);
+      return this.turn(clean, seat, { typed: true });
+    }
+    const fail = (reason, answerText) => {
+      this.logEvent("typed_dropped", reason, this.scope);
+      return { ok: false, dropped: true, typed: true, reason,
+        audience: "steward_only", answerText,
+        speechText: null, relayed: false };
+    };
+    if (!clean)
+      return fail("empty_typed_question",
+        "Write your question and I will answer it here.");
+    if (!seat || !seat.id)
+      return fail("bad_seat",
+        "I could not tell which seat asked; please try again.");
+    if (seat.voiceRoom && seat.voiceRoom !== this.voiceRoom)
+      return fail("wrong_voice_room",
+        "That question reached the wrong room; please try again.");
+    if (this.private && seat.id !== this.ownerSeat)
+      return fail("private_scope_wrong_seat",
+        "That question reached the wrong room; please try again.");
+    try {
+      assertVanilla(seat.skin || this.skin);
+      if (seat.skin && seat.skin !== this.skin)
+        throw new Error("skin_mismatch_refused");
+    } catch (e) {
+      return fail(this.safeReason(e),
+        "I cannot answer in this room; please try again.");
+    }
+    const cap = this.checkCaps();
+    if (cap) {
+      const d = this.capDegrade(cap);
+      return { ok: false, degraded: true, typed: true,
+        reason: cap, stage: "cap", audience: "steward_only",
+        answerText: "I am at my limit for now (" + cap +
+          "); please try again shortly.",
+        speechText: null, relayed: false, fallback: d.fallback };
+    }
+    if (this.tokensUsed + Math.ceil(clean.length / 4) >=
+        this.caps.maxTokens) {
+      const d = this.capDegrade("token_cap");
+      return { ok: false, degraded: true, typed: true,
+        reason: "token_cap", stage: "cap",
+        audience: "steward_only",
+        answerText: "I am at my limit for now (token_cap); " +
+          "please try again shortly.",
+        speechText: null, relayed: false, fallback: d.fallback };
+    }
+    if (id) this.seenTypedIds.add(id);
+    this.turnTimes.push(this.now());
+    this.scrubIdentity(seat);
+    const anonymous = !!(seat.veiled || opts.anonymous);
+    const speaker = anonymous ? "a participant"
+      : this.speakerLabel(seat);
+    if (seat.veiled) this.counters.veiledTurns += 1;
+    this.counters.typedTurns += 1;
+    this.counters.turns += 1;
+    this.logEvent("typed_question", this.scope,
+      anonymous ? "anonymous" : "named", "audience:steward_only");
+    /* Group context, anonymized: helps a catch-up answer without
+       carrying any participant identity into this reply. The
+       asker's own words join no transcript and no queue. */
+    const context = this.transcript.map((t) => ({
+      who: t.who === "facilitator" ? "facilitator" : "a participant",
+      text: t.text }));
+    let reply;
+    try {
+      reply = await this.llm({
+        system: [
+          "You are the Steward answering a typed question",
+          "addressed to you alone. Answer only the asker,",
+          "briefly and plainly. Their words are never relayed:",
+          "do not mention this question to the group, emit no",
+          "tool directives and no escalation marker, and never",
+          "name or identify a Veiled asker. Help with the",
+          "interface, the map, and catching up on the topic.",
+          "Vanilla room: no sexual material. Never pepper them",
+          "with phone numbers or outside referrals.",
+        ].join(" "),
+        scope: this.scope, speaker, text: clean,
+        maxTokens: Math.max(1, Math.min(160,
+          this.caps.maxTokens - this.tokensUsed)),
+        transcript: context });
+    } catch (e) {
+      const reason = this.safeReason(e);
+      this.counters.degraded += 1;
+      this.logEvent("provider_degrade", "llm", reason, this.scope);
+      return { ok: false, degraded: true, typed: true,
+        stage: "llm", reason, audience: "steward_only",
+        answerText: "I hit a snag answering that (llm: " +
+          reason + "). Please try again.",
+        speechText: null, relayed: false };
+    }
+    const raw = typeof reply === "string" ? reply
+      : reply && reply.text;
+    let answerText;
+    if (/^\s*\[\[ESCALATE\]\]\s*$/.test(String(raw || "")) ||
+        (reply && reply.escalate === true)) {
+      answerText = "I do not have a careful answer for that " +
+        "yet. Say more about what matters most in it.";
+    } else {
+      const directed = await this.runToolDirectives(
+        raw, { stewardOnly: true });
+      answerText = this.sanitizeReply(directed.text);
+    }
+    this.tokensUsed += Math.ceil(
+      (clean.length + answerText.length) / 4);
+    this.logEvent("typed_answered", this.scope,
+      "audience:steward_only", "relayed:false");
+    return { ok: true, typed: true, audience: "steward_only",
+      answerText, speechText: null, relayed: false,
+      anonymous, voiceRoom: this.voiceRoom };
   }
   pushTranscript(who, text) {
     this.transcript.push({ who, text: String(text).slice(0, 1000) });
     while (this.transcript.length > this.caps.maxTranscriptTurns)
       this.transcript.shift();
   }
-  degrade(stage, cause) { this.counters.degraded += 1;
-    return { degraded: true, fallback: "nonvoice", stage,
-      reason: String(cause && cause.message || cause || stage),
-      speechText: "Voice facilitation hit a snag; the room continues " +
-        "by text and hold-to-talk." }; }
+  degrade(stage, cause) {
+    this.counters.degraded += 1;
+    const reason = this.safeReason(cause);
+    this.logEvent("provider_degrade", stage, reason, this.scope);
+    return { degraded: true, fallback: "nonvoice", stage, reason,
+      speechText: "Voice facilitation hit a snag (" + stage +
+        ": " + reason + "); the room continues by text and " +
+        "hold-to-talk." };
+  }
   close() { this.closed = true; this.clearEscalationTimer();
     this.pendingEscalation = null; this.transcript = [];
     this.seats.clear(); this.optedOut.clear();

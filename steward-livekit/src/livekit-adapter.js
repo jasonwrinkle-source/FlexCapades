@@ -10,7 +10,21 @@
    and local identity are verified fail-closed after connect, and
    the consent announce must be spoken before any transcription.
    The SDK is loaded lazily so core tests and nonvoice degrade
-   never require it. */
+   never require it.
+
+   Utterance flush (2026-12-21 live bug): hold-to-talk release
+   re-mutes the mic, and a muted/unsubscribed track simply stops
+   delivering frames — the old chunker only flushed after 700ms of
+   quiet *frames*, so the buffered utterance sat unanswered
+   forever. Flush now also fires on track mute (hold release),
+   track unsubscribe, participant disconnect, stream end/error,
+   adapter disconnect, and a frame-gap timer for when frames stop
+   with no event at all. Every drop logs its reason with frame
+   count and peak so silence is diagnosable from worker logs.
+   Veiled seats are heard anonymously (UI: "Facilitator hearing
+   group voice; Veiled anonymous"): Veil changes attribution,
+   never consent, and a Veiled seat's name never enters the seat
+   record handed to the session. */
 const SAMPLE_RATE = 16000;
 function pcmToWav(pcm, sampleRate = SAMPLE_RATE, channels = 1) {
   const buf = Buffer.alloc(44 + pcm.length * 2);
@@ -43,29 +57,58 @@ function wavToPcm(buf) {
   for (let i = 0; i < pcm.length; i++) pcm[i] = data.readInt16LE(i * 2);
   return { pcm, sampleRate };
 }
-/* Energy VAD chunker: utterance ends after silenceMs of quiet or at
-   maxMs; pure and unit-tested. */
+/* Energy VAD chunker: utterance ends after silenceMs of quiet, at
+   maxMs, or on an explicit flush(reason) — mute / hold release /
+   unsubscribe / stream end / frame gap. Pure and unit-tested;
+   stats() reports frames/peak/bufferedMs for drop logging. */
 class UtteranceChunker {
   constructor({ threshold = 500, silenceMs = 700, maxMs = 20000,
     sampleRate = SAMPLE_RATE } = {}) {
     Object.assign(this, { threshold, silenceMs, maxMs, sampleRate });
     this.buf = []; this.quiet = 0; this.speaking = false;
+    this.frames = 0; this.peak = 0; this.lastFlush = null;
+  }
+  stats() {
+    return { frames: this.frames, peak: this.peak,
+      bufferedMs: Math.round(
+        this.buf.length / this.sampleRate * 1000),
+      speaking: this.speaking, threshold: this.threshold };
   }
   push(frame) { /* Int16Array -> wav Buffer | null */
     let peak = 0;
     for (const s of frame) peak = Math.max(peak, Math.abs(s));
+    this.frames += 1; this.peak = Math.max(this.peak, peak);
     const ms = frame.length / this.sampleRate * 1000;
     if (peak >= this.threshold) { this.speaking = true; this.quiet = 0; }
     else if (this.speaking) this.quiet += ms;
     if (this.speaking) this.buf.push(...frame);
     const totalMs = this.buf.length / this.sampleRate * 1000;
-    if (this.speaking && (this.quiet >= this.silenceMs ||
-        totalMs >= this.maxMs)) return this.flush();
+    if (this.speaking && this.quiet >= this.silenceMs)
+      return this.flush("silence");
+    if (this.speaking && totalMs >= this.maxMs)
+      return this.flush("max_duration");
     return null;
   }
-  flush() { if (!this.buf.length) return null;
+  flush(reason = "manual") {
+    const stats = this.stats();
+    this.lastFlush = { reason, ...stats };
+    if (!this.buf.length) { this.reset(); return null; }
     const wav = pcmToWav(Int16Array.from(this.buf), this.sampleRate);
-    this.buf = []; this.quiet = 0; this.speaking = false; return wav; }
+    this.reset();
+    return wav;
+  }
+  /* Consent revoked mid-utterance: buffered audio is destroyed,
+     never transcribed; stats come back for the drop log. */
+  discard(reason = "discarded") {
+    const stats = this.stats();
+    this.lastFlush = { reason, ...stats };
+    this.reset();
+    return stats;
+  }
+  reset() {
+    this.buf = []; this.quiet = 0; this.speaking = false;
+    this.frames = 0; this.peak = 0;
+  }
 }
 class LiveKitAdapter {
   /* seatMeta: function(id)->meta, or a plain map id->meta as carried
@@ -73,11 +116,15 @@ class LiveKitAdapter {
      source besides an explicit consent flag in participant metadata;
      absent meta means no consent, never an assumed grant. */
   constructor({ url, token, session, seatMeta = null,
-    log = () => {}, sdkFactory = null }) {
+    log = () => {}, sdkFactory = null, chunkerOpts = null,
+    frameGapMs = 900 }) {
     Object.assign(this, { url, token, session, seatMeta, log,
-      sdkFactory });
+      sdkFactory, chunkerOpts, frameGapMs });
     this.room = null; this.source = null; this.sdk = null;
     this.refusedSeats = new Set();
+    /* Live per-seat audio consumers, so mute/unsubscribe/
+       disconnect events can flush the right chunker. */
+    this.consumers = new Map();
   }
   metaFor(id) {
     const m = typeof this.seatMeta === "function"
@@ -89,12 +136,15 @@ class LiveKitAdapter {
      Identity must be a seat identity from voice-token.php
      (seat-<id>); agent identities and missing ids fail closed.
      The LiveKit display name is never used as a speaker name:
-     naming needs the exact-scope sharing record in meta. */
+     naming needs the exact-scope sharing record in meta. A Veiled
+     seat keeps its consent (heard anonymously) but its name and
+     name-sharing scopes are stripped here, so identity cannot
+     reach the transcript or the reply context. */
   seatFor(participant) {
     const id = participant && participant.identity;
     if (!id || !/^seat-/.test(String(id))) return null;
     const meta = this.metaFor(id);
-    let metadataConsent = false;
+    let metadataConsent = false, metadataVeiled = false;
     if (participant.metadata) {
       try {
         const md = JSON.parse(participant.metadata);
@@ -102,10 +152,35 @@ class LiveKitAdapter {
           (md.scope === undefined || md.scope === this.session.scope) &&
           (md.voiceRoom === undefined ||
             md.voiceRoom === this.session.voiceRoom);
+        metadataVeiled = !!(md && md.veiled === true);
       } catch { metadataConsent = false; }
     }
-    return { id, voiceRoom: this.session.voiceRoom, ...meta,
+    const veiled = meta.veiled === true || metadataVeiled;
+    const seat = { id, voiceRoom: this.session.voiceRoom, ...meta,
+      veiled,
       consentGranted: meta.consentGranted === true || metadataConsent };
+    if (veiled) {
+      delete seat.name;
+      delete seat.nameSharedScopes;
+      delete seat.sharedScopes;
+      delete seat.nameSharedScope;
+    }
+    return seat;
+  }
+  /* One-word consent verdict for logs; never carries a name. */
+  consentVerdict(seat) {
+    if (!seat) return "bad_identity";
+    if (this.session.closed) return "session_closed";
+    if (this.refusedSeats.has(seat.id)) return "refused_seat";
+    if (seat.optedOut || this.session.optedOut.has(seat.id))
+      return "opted_out";
+    if (seat.consentGranted !== true) return "no_consent";
+    return seat.veiled ? "ok_veiled_anonymous" : "ok";
+  }
+  logVerdict(seat, verdict) {
+    this.log("consent_verdict", seat ? seat.id : "unknown", verdict,
+      "veiled:" + !!(seat && seat.veiled),
+      "consent:" + !!(seat && seat.consentGranted === true));
   }
   admit(participant, { announce = true } = {}) {
     const seat = this.seatFor(participant);
@@ -117,12 +192,14 @@ class LiveKitAdapter {
       return null;
     }
     this.refusedSeats.delete(seat.id);
+    this.logVerdict(seat, this.consentVerdict(seat));
     if (announce && this.session.announceHeard) {
       /* Late joiner has not heard the announce: re-announce before
          their audio can be transcribed; failure blocks STT. */
       this.session.noteSeatJoined();
       this.session.announceSpoken().then((a) => {
-        if (!a.announced) this.log("announce_failed", a.stage || "");
+        if (!a.announced) this.log("announce_failed", a.stage || "",
+          a.reason || "");
       }).catch((e) => this.log("announce_failed",
         String(e.message || e)));
     }
@@ -137,19 +214,50 @@ class LiveKitAdapter {
     this.sdk = sdk;
     const room = new sdk.Room();
     this.room = room;
-    room.on(sdk.RoomEvent.TrackSubscribed, (track, _pub, participant) => {
+    const ev = sdk.RoomEvent || {};
+    room.on(ev.TrackSubscribed, (track, _pub, participant) => {
       if (track.kind !== sdk.TrackKind.KIND_AUDIO) return;
       if (participant.identity === this.session.identity) return;
       this.consume(track, participant).catch((e) =>
         this.log("consume_error", String(e.message || e)));
     });
-    room.on(sdk.RoomEvent.ParticipantConnected, (p) => this.admit(p));
-    room.on(sdk.RoomEvent.ParticipantDisconnected, (p) => {
-      this.refusedSeats.delete(p.identity);
-      this.session.leaveSeat(p.identity);
+    /* Hold release re-mutes: flush the buffered utterance instead
+       of waiting for quiet frames that will never arrive. */
+    if (ev.TrackMuted)
+      room.on(ev.TrackMuted, (_pub, participant) => {
+        const id = participant && participant.identity;
+        this.log("track_muted", id || "unknown");
+        this.flushSeat(id, "track_muted_hold_release")
+          .catch((e) => this.log("flush_error",
+            String(e.message || e)));
+      });
+    if (ev.TrackUnsubscribed)
+      room.on(ev.TrackUnsubscribed, (_track, _pub, participant) => {
+        const id = participant && participant.identity;
+        this.log("track_unsubscribed", id || "unknown");
+        this.flushSeat(id, "track_unsubscribed")
+          .catch((e) => this.log("flush_error",
+            String(e.message || e)));
+      });
+    room.on(ev.ParticipantConnected, (p) => this.admit(p));
+    room.on(ev.ParticipantDisconnected, (p) => {
+      /* Flush first: speech already spoken to the group still
+         gets its answer; then the seat leaves. */
+      this.flushSeat(p.identity, "participant_disconnected")
+        .catch((e) => this.log("flush_error",
+          String(e.message || e)))
+        .finally(() => {
+          this.refusedSeats.delete(p.identity);
+          this.session.leaveSeat(p.identity);
+        });
     });
-    if (sdk.RoomEvent.Disconnected)
-      room.on(sdk.RoomEvent.Disconnected, () => this.session.close());
+    if (ev.Disconnected)
+      room.on(ev.Disconnected, () => {
+        this.flushAll("room_disconnected")
+          .catch((e) => this.log("flush_error",
+            String(e.message || e)))
+          .finally(() => this.session.close());
+      });
     await room.connect(this.url, this.token, { autoSubscribe: true });
     /* Fail closed: an unnamed/mismatched room or identity is
        refused, never assumed to be ours. */
@@ -180,17 +288,25 @@ class LiveKitAdapter {
   }
   /* Honor a turn result: degraded / opt-out / pause lines are
      spoken, and if speech itself is down the text goes to the room
-     by MCP speak_to_room. Nothing is silently discarded. */
+     by MCP speak_to_room. Nothing is silently discarded; every
+     drop and degrade logs its stage and reason. */
   async handleResult(result) {
-    if (!result) return { honored: false, reason: "empty" };
+    if (!result) {
+      this.log("turn_dropped", "empty_result");
+      return { honored: false, reason: "empty" };
+    }
     if (result.dropped) {
-      this.log("turn_dropped", result.reason || "");
+      this.log("turn_dropped", result.reason || "unknown");
       return { honored: true, via: "drop" };
     }
-    if (result.speech || !result.speechText)
+    if (result.speech || !result.speechText) {
+      if (result.paused)
+        this.log("turn_dropped", "paused");
       return { honored: true, via: result.speech ? "speech" : "none" };
+    }
     const tag = result.degraded ? "turn_degraded" : "turn_notice";
-    this.log(tag, result.stage || result.reason || "");
+    this.log(tag, result.stage || result.reason || "",
+      result.reason || "");
     try {
       await this.session.speakText(result.speechText);
       return { honored: true, via: "speech" };
@@ -206,27 +322,150 @@ class LiveKitAdapter {
       return { honored: false, via: "none" };
     }
   }
+  /* Deliver one flushed utterance to the session, serialized per
+     seat so a mute-flush and the consume loop cannot overlap
+     replies. Consent is re-checked at delivery time. */
+  deliver(consumer, wav, reason, stats) {
+    consumer.queue = consumer.queue.then(async () => {
+      const seat = this.seatFor(consumer.participant);
+      const verdict = this.consentVerdict(seat);
+      if (!seat || !verdict.startsWith("ok")) {
+        this.log("turn_dropped", verdict, "flush:" + reason,
+          "frames:" + stats.frames, "peak:" + stats.peak,
+          "bufferedMs:" + stats.bufferedMs);
+        return;
+      }
+      if (!this.session.seats.has(seat.id) &&
+          !this.admit(consumer.participant)) {
+        this.log("turn_dropped", "refused_seat", "flush:" + reason,
+          "frames:" + stats.frames, "peak:" + stats.peak);
+        return;
+      }
+      this.log("chunk_flush", seat.id, reason,
+        "frames:" + stats.frames, "peak:" + stats.peak,
+        "bufferedMs:" + stats.bufferedMs,
+        "veiled:" + !!seat.veiled);
+      try {
+        const result = await this.session.turn(wav, seat);
+        if (result && (result.speech || result.speechText) &&
+            !result.dropped)
+          this.log("turn_answered", seat.id,
+            result.degraded ? "degraded" : "spoken");
+        await this.handleResult(result);
+      } catch (e) {
+        const why = String(e.message || e);
+        this.log("turn_error", seat.id, why, "flush:" + reason);
+        /* Isolation refusals stay log-only (never speak into a
+           wrong room); anything else degrades visibly. */
+        if (!/wrong_voice_room|skin|private_scope/.test(why))
+          await this.handleResult({ degraded: true, stage: "turn",
+            reason: why,
+            speechText: "Voice facilitation hit a snag (turn: " +
+              why + "); the room continues by text." })
+            .catch(() => null);
+      }
+    }).catch((e) => this.log("deliver_error",
+      String(e.message || e)));
+    return consumer.queue;
+  }
+  /* Flush one seat's buffered utterance (mute, unsubscribe,
+     disconnect, stream end, frame gap). No buffered speech still
+     logs why: frames seen, peak vs VAD threshold. */
+  flushConsumer(consumer, reason) {
+    if (!consumer) return Promise.resolve();
+    if (consumer.timer) {
+      clearTimeout(consumer.timer);
+      consumer.timer = null;
+    }
+    const stats = consumer.chunker.stats();
+    const wav = consumer.chunker.flush(reason);
+    if (wav) return this.deliver(consumer, wav, reason, stats);
+    if (stats.frames > 0)
+      this.log("turn_dropped", "vad_no_speech", "flush:" + reason,
+        consumer.id, "frames:" + stats.frames,
+        "peak:" + stats.peak, "threshold:" + stats.threshold);
+    return consumer.queue;
+  }
+  flushSeat(id, reason) {
+    return this.flushConsumer(this.consumers.get(id), reason);
+  }
+  async flushAll(reason) {
+    await Promise.all([...this.consumers.values()]
+      .map((c) => this.flushConsumer(c, reason)));
+  }
+  armFrameGapTimer(consumer) {
+    if (consumer.timer) clearTimeout(consumer.timer);
+    consumer.timer = null;
+    if (!consumer.chunker.speaking || !(this.frameGapMs > 0))
+      return;
+    /* Frames stopped mid-utterance with no mute event (muted
+       tracks can go silent): flush rather than strand speech. */
+    consumer.timer = setTimeout(() => {
+      consumer.timer = null;
+      this.flushConsumer(consumer, "frame_gap")
+        .catch((e) => this.log("flush_error",
+          String(e.message || e)));
+    }, this.frameGapMs);
+    if (consumer.timer.unref) consumer.timer.unref();
+  }
   async consume(track, participant) {
     const { AudioStream } = this.sdk;
     const stream = new AudioStream(track, SAMPLE_RATE, 1);
-    let chunker = new UtteranceChunker();
-    for await (const event of stream) {
-      const frame = event.frame || event;
-      const seat = this.seatFor(participant);
-      /* Consent/opt-out/cap gate before buffering: unconsented
-         audio is not retained, chunked, or transcribed. */
-      if (!seat || this.refusedSeats.has(seat.id) ||
-          seat.consentGranted !== true || seat.optedOut ||
-          this.session.optedOut.has(seat.id) || this.session.closed) {
-        chunker = new UtteranceChunker();
-        continue;
+    const consumer = {
+      id: participant && participant.identity,
+      participant,
+      chunker: new UtteranceChunker(this.chunkerOpts || {}),
+      timer: null, queue: Promise.resolve(), lastVerdict: null,
+    };
+    const prior = this.consumers.get(consumer.id);
+    if (prior && prior !== consumer)
+      await this.flushConsumer(prior, "track_replaced");
+    this.consumers.set(consumer.id, consumer);
+    try {
+      for await (const event of stream) {
+        const frame = event.frame || event;
+        if (!frame || !frame.data) continue;
+        const seat = this.seatFor(participant);
+        const verdict = this.consentVerdict(seat);
+        if (verdict !== consumer.lastVerdict) {
+          consumer.lastVerdict = verdict;
+          this.logVerdict(seat, verdict);
+        }
+        /* Consent/opt-out gate before buffering: unconsented
+           audio is not retained, chunked, or transcribed. A
+           revocation mid-utterance destroys the buffer and logs
+           the drop; Veiled is not a revocation. */
+        if (!verdict.startsWith("ok")) {
+          const stats = consumer.chunker.discard(verdict);
+          if (stats.bufferedMs > 0)
+            this.log("turn_dropped", verdict,
+              "frames:" + stats.frames, "peak:" + stats.peak,
+              "bufferedMs:" + stats.bufferedMs);
+          continue;
+        }
+        if (!this.session.seats.has(seat.id) &&
+            !this.admit(participant)) {
+          consumer.lastVerdict = "refused_seat";
+          continue;
+        }
+        const wav = consumer.chunker.push(frame.data);
+        if (wav) {
+          const flush = consumer.chunker.lastFlush || {};
+          await this.deliver(consumer, wav,
+            flush.reason || "silence", flush);
+        } else {
+          this.armFrameGapTimer(consumer);
+        }
       }
-      if (!this.session.seats.has(seat.id) && !this.admit(participant))
-        continue;
-      const wav = chunker.push(frame.data);
-      if (!wav) continue;
-      const result = await this.session.turn(wav, seat);
-      await this.handleResult(result);
+    } catch (e) {
+      this.log("consume_error", consumer.id || "unknown",
+        String(e.message || e));
+    } finally {
+      /* Stream end (unsubscribe, mute teardown, disconnect):
+         whatever speech is buffered still gets answered. */
+      await this.flushConsumer(consumer, "stream_end");
+      if (this.consumers.get(consumer.id) === consumer)
+        this.consumers.delete(consumer.id);
     }
   }
   async publish(audio) {
@@ -241,6 +480,9 @@ class LiveKitAdapter {
     }
   }
   async disconnect() {
+    await this.flushAll("adapter_disconnect")
+      .catch((e) => this.log("flush_error",
+        String(e.message || e)));
     this.session.close(); this.session.speak = null;
     if (this.room) await this.room.disconnect();
   }

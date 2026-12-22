@@ -23,7 +23,16 @@
    no $5/mo self-host) with LiveKit Inference STT/LLM/TTS credits
    hard-capped by the free-tier caps below; provider adapters
    stay swappable BYOK via env. File/stdin assignments remain
-   for local testing. */
+   for local testing.
+   Typed answer post-back (2026-12-21): answers produced while
+   polling (assignment start, duplicate-poll update, feed update)
+   are posted to voice-token.php typed_answer keyed by stable ask
+   id + session_id/scope from the poll payload — Steward-alone
+   answers relayed:false, group answers for chat echo. Posting
+   is retry-safe: failures stay in a bounded in-memory outbox and
+   re-post on later polls; the PHP store is INSERT OR IGNORE on
+   (session_id, answer_id), so a re-post never duplicates. Answer
+   words are never logged — counts and reason codes only. */
 const fs = require("node:fs");
 const { FacilitatorSession, assertVanilla, DEFAULT_CAPS } =
   require("./session");
@@ -67,16 +76,40 @@ function verifyTokenClaims(jwt, room, scope, nowMs) {
     throw new Error("token_grant_not_microphone_only");
   return c;
 }
-/* Consent normalization: explicit-true only, Veiled never
-   transcribed. Truthy strings/numbers and absent records are off. */
+/* Consent normalization: explicit-true only. Truthy
+   strings/numbers and absent records are off. Veiled is
+   attribution, not a consent revocation (UI: "Facilitator
+   hearing group voice; Veiled anonymous"): a Veiled seat with
+   an explicit group-voice record is heard anonymously, and its
+   name / name-sharing scopes are stripped so identity cannot
+   reach the transcript or reply context. Private voice is the
+   exception: it still refuses a Veiled owner, explicitly. */
 function cleanSeats(seats) {
   const out = {};
   for (const [id, meta] of Object.entries(seats || {})) {
     const veiled = !!(meta && meta.veiled === true);
-    out[id] = { ...(meta || {}), veiled,
-      consentGranted: !veiled && !!(meta && meta.consentGranted === true) };
+    const rec = { ...(meta || {}), veiled,
+      consentGranted: !!(meta && meta.consentGranted === true) };
+    if (veiled) {
+      delete rec.name;
+      delete rec.nameSharedScopes;
+      delete rec.sharedScopes;
+      delete rec.nameSharedScope;
+    }
+    out[id] = rec;
   }
   return out;
+}
+function typedAsksOf(src) {
+  if (!src || typeof src !== "object") return [];
+  const list = src.typed_asks || src.typedAsks ||
+    src.private_asks || src.privateAsks ||
+    src.typed_questions || src.typedQuestions;
+  if (Array.isArray(list)) return list;
+  if (src.typed_ask && typeof src.typed_ask === "object")
+    return [src.typed_ask];
+  if (src.typed && typeof src.typed === "object") return [src.typed];
+  return [];
 }
 class WorkerManager {
   constructor({ env = process.env, caps = {}, adapterFactory = null,
@@ -87,6 +120,9 @@ class WorkerManager {
     this.fetchImpl = fetchImpl || ((...a) => fetch(...a));
     this.sessions = new Map(); this.agentMinutesUsed = 0;
     this.participantMinutesUsed = 0;
+    /* Typed answers awaiting post-back (see header). Bounded;
+       words live here only until the PHP channel accepts them. */
+    this.pendingTypedAnswers = [];
   }
   key(room, scope) { return room + ":" + scope; }
   async exchangeCapability(a) {
@@ -191,7 +227,8 @@ class WorkerManager {
       const seats = cleanSeats(a.seats || a.seatMeta || {});
       const ids = Object.keys(seats);
       if (ids.length !== 1 || ids[0] !== owner ||
-          seats[owner].consentGranted !== true)
+          seats[owner].consentGranted !== true ||
+          seats[owner].veiled === true)
         throw new Error("private_scope_seat_mismatch");
     }
     const key = this.key(a.room, a.scope);
@@ -211,7 +248,8 @@ class WorkerManager {
       roomUrl: this.env.CAPADES_ROOM_URL ||
         "https://capades.io/mcp/room.php",
       stt: makeStt(this.env), llm: makeLlm(this.env),
-      tts: makeTts(this.env), caps, now: this.now });
+      tts: makeTts(this.env, { log: this.log }),
+      caps, now: this.now, log: this.log });
     let adapter = null;
     try {
       const jwt = await this.exchangeCapability(a);
@@ -237,7 +275,22 @@ class WorkerManager {
     this.sessions.set(key, { session, adapter, startedAt: this.now(),
       assignment: a, seatMeta: a._seatMeta || {} });
     this.log("facilitator_joined", session.voiceRoom, session.identity);
-    return { ok: true, key, voiceRoom: session.voiceRoom };
+    const out = { ok: true, key, voiceRoom: session.voiceRoom };
+    /* Typed questions riding the assignment are answered now,
+       not left waiting for a voice turn that may never come. */
+    const asks = typedAsksOf(a);
+    if (asks.length || (a.steering || []).length || a.verbatim) {
+      const r = await this.applyUpdate({ room: a.room,
+        scope: a.scope, seats: a.seats || a.seatMeta || {},
+        steering: a.steering || [],
+        verbatim: a.verbatim || null,
+        typed_asks: asks }).catch((e) => {
+          this.log("typed_failed", key, String(e.message || e));
+          return null;
+        });
+      if (r && r.answers) out.answers = r.answers;
+    }
+    return out;
   }
   /* Live cap enforcement, not just at join: sessions past duration /
      participant-minute / token caps stop; aggregate agent-minute or
@@ -279,15 +332,37 @@ class WorkerManager {
     if (!s) return { ok: false, reason: "not_running" };
     if (u.cancelled) { await this.stop(u.room, u.scope);
       return { ok: true, cancelled: true, key }; }
-    const seats = cleanSeats(u.seats || {});
-    for (const id of Object.keys(s.seatMeta))
-      if (!seats[id] || seats[id].consentGranted !== true)
-        s.session.optOut(id);
+    /* Seat records are authoritative only when carried: a
+       typed-only or steering-only update must not read as
+       "everyone revoked consent". */
+    const hasSeats = !!(u.seats && typeof u.seats === "object");
+    const seats = cleanSeats(hasSeats ? u.seats : {});
+    /* A Veiled transition in group voice only anonymizes; in a
+       private scope it ends the session (server gate parity). */
+    if (s.session.private) {
+      const owner = s.session.ownerSeat;
+      if (seats[owner] && seats[owner].veiled === true) {
+        this.log("facilitator_cap_stop", key,
+          "private_veiled_refused");
+        await this.stop(u.room, u.scope);
+        return { ok: true, cancelled: true, key,
+          reason: "private_veiled_refused" };
+      }
+    }
+    if (hasSeats)
+      for (const id of Object.keys(s.seatMeta))
+        if (!seats[id] || seats[id].consentGranted !== true)
+          s.session.optOut(id);
     for (const [id, meta] of Object.entries(seats)) {
       s.seatMeta[id] = meta;
       if (meta && meta.consentGranted === true)
         s.session.optedOut.delete(id);
       else s.session.optOut(id);
+      this.log("consent_verdict", id,
+        meta.consentGranted === true
+          ? (meta.veiled ? "ok_veiled_anonymous" : "ok")
+          : "no_consent",
+        "veiled:" + !!meta.veiled);
     }
     /* Director-and-actor: steering notes queue for the next
        reply; a verbatim line is spoken as written. */
@@ -296,8 +371,59 @@ class WorkerManager {
       s.session.addSteering(note);
     if (u.verbatim && (typeof u.verbatim === "string" ||
         typeof u.verbatim === "object"))
-      await s.session.speakVerbatim(u.verbatim).catch(() => null);
-    return { ok: true, key };
+      await s.session.speakVerbatim(u.verbatim)
+        .catch((e) => this.log("verbatim_failed", key,
+          String(e.message || e)));
+    /* Typed Steward questions: group-audience asks are answered
+       aloud (degrade/pause lines honored via the adapter);
+       Steward-alone asks are answered to the asker only and
+       returned to the caller — never spoken, queued, or logged
+       with their text. */
+    const answers = [];
+    for (const ask of typedAsksOf(u)) {
+      const a = ask && typeof ask === "object" ? ask : {};
+      const rawSeat = String(a.seat_id || a.seatId ||
+        a.senderId || a.seat || "");
+      const seatId = rawSeat.startsWith("seat-")
+        ? rawSeat : "seat-" + rawSeat;
+      const meta = s.seatMeta[seatId] || {};
+      const veiled = meta.veiled === true || a.veiled === true ||
+        a.anonymous === true;
+      const seat = { ...meta, id: seatId,
+        voiceRoom: s.session.voiceRoom, veiled };
+      if (veiled) delete seat.name;
+      const audience = a.audience ||
+        (u.private_asks || u.privateAsks ? "steward_only" : "group");
+      try {
+        const r = await s.session.typedTurn(
+          a.text || a.question || "", seat,
+          { audience, anonymous: veiled,
+            id: a.id || a.client_ask_id || a.clientId });
+        if (r.audience !== "steward_only" &&
+            s.adapter && s.adapter.handleResult)
+          await s.adapter.handleResult(r);
+        else if (r.degraded || r.dropped)
+          this.log("typed_degraded", key, r.stage || "",
+            r.reason || "");
+        answers.push({ id: a.id || a.client_ask_id ||
+            a.clientId || null, seat_id: seatId,
+          audience: r.audience || audience,
+          answerText: r.answerText || r.speechText || null,
+          degraded: !!r.degraded, dropped: !!r.dropped,
+          duplicate: !!r.duplicate, reason: r.reason || null,
+          relayed: r.relayed === true });
+      } catch (e) {
+        const why = String(e.message || e);
+        this.log("typed_failed", key, why);
+        answers.push({ id: a.id || a.client_ask_id ||
+            a.clientId || null, seat_id: seatId,
+          audience, degraded: true, reason: why,
+          answerText: "I hit a snag answering that (" + why +
+            "). Please try again.", relayed: false });
+      }
+    }
+    return answers.length
+      ? { ok: true, key, answers } : { ok: true, key };
   }
   async stop(room, scope) {
     const key = this.key(room, scope); const s = this.sessions.get(key);
@@ -319,6 +445,117 @@ class WorkerManager {
       Math.round(this.liveParticipantMinutes() * 10) / 10,
     connections: this.liveConnections(), caps: this.caps }; }
 }
+/* --- Typed answer post-back -----------------------------------
+   PHP contract (voice-token.php storeTypedAnswers): POST
+   {action:"typed_answer", worker_key, session_id, scope,
+   typed_answers:[{id, seat_id, audience, answerText, relayed}]}
+   -> {ok:true, stored:n}. Ids/seats must match vId, text must be
+   non-empty, a steward_only answer claiming relayed:true is
+   refused server-side, at most 20 answers per post, and the raw
+   body cap is 16384 bytes — so chunk by count AND bytes. */
+const TYPED_ID_RE = /^[A-Za-z0-9_.:-]{1,80}$/;
+const PENDING_TYPED_CAP = 100;
+function postableTypedAnswers(answers, { room, scope, sessionId }) {
+  const out = [];
+  for (const a of Array.isArray(answers) ? answers : []) {
+    if (!a || typeof a !== "object") continue;
+    const id = String(a.id || "");
+    const seatId = String(a.seat_id || a.seatId || "");
+    const text = typeof a.answerText === "string"
+      ? a.answerText.trim() : "";
+    /* Duplicate asks carry no text (already answered once; a
+       failed first post is still in the outbox). Anything the
+       PHP store would silently skip is not queued either. */
+    if (!TYPED_ID_RE.test(id) || !TYPED_ID_RE.test(seatId) ||
+        !text || a.duplicate) continue;
+    const audience = a.audience === "steward_only"
+      ? "steward_only" : "group";
+    out.push({ room: room || null, scope: scope || "whole",
+      session_id: sessionId || null, id, seat_id: seatId, audience,
+      answerText: text.slice(0, 2000),
+      relayed: audience === "steward_only" ? false
+        : a.relayed === true });
+  }
+  return out;
+}
+function queueTypedAnswers(manager, entries) {
+  for (const e of entries) {
+    const dup = manager.pendingTypedAnswers.some((p) =>
+      p.id === e.id && p.scope === e.scope &&
+      (p.session_id === e.session_id || !p.session_id ||
+        !e.session_id));
+    if (!dup) manager.pendingTypedAnswers.push(e);
+  }
+  if (manager.pendingTypedAnswers.length > PENDING_TYPED_CAP) {
+    const dropped = manager.pendingTypedAnswers.length -
+      PENDING_TYPED_CAP;
+    manager.pendingTypedAnswers.splice(0, dropped);
+    manager.log("typed_answers_outbox_trimmed",
+      "count:" + dropped);
+  }
+}
+/* Flush the outbox, grouped by session+scope. Success (ok:true,
+   even stored:0 for already-stored ids) retires entries; any
+   failure keeps them for the next poll. Never logs words. */
+async function postTypedAnswers(manager, { url, workerKey,
+    fetchImpl = null } = {}) {
+  const doFetch = fetchImpl || ((...a) => fetch(...a));
+  let posted = 0;
+  const groups = new Map();
+  for (const e of manager.pendingTypedAnswers) {
+    if (!e.session_id) continue; /* unroutable until a payload
+      for its room+scope carries session_id (backfilled in poll) */
+    const k = e.session_id + "\n" + e.scope;
+    if (!groups.has(k)) groups.set(k, []);
+    groups.get(k).push(e);
+  }
+  for (const entries of groups.values()) {
+    let rest = entries;
+    while (rest.length) {
+      const chunk = [];
+      let bytes = 256; /* envelope + worker key headroom */
+      for (const e of rest) {
+        const n = JSON.stringify(e).length + 1;
+        if (chunk.length && (chunk.length >= 20 ||
+            bytes + n > 12000)) break;
+        chunk.push(e); bytes += n;
+      }
+      let ok = false, why = "";
+      try {
+        const r = await doFetch(url, { method: "POST",
+          headers: { "content-type": "application/json" },
+          body: JSON.stringify({ action: "typed_answer",
+            worker_key: workerKey,
+            session_id: chunk[0].session_id,
+            scope: chunk[0].scope,
+            typed_answers: chunk.map((e) => ({ id: e.id,
+              seat_id: e.seat_id, audience: e.audience,
+              answerText: e.answerText, relayed: e.relayed })) }) });
+        if (!r.ok) why = "typed_answer_http_" + r.status;
+        else {
+          const j = await r.json().catch(() => null);
+          if (j && j.ok === true) ok = true;
+          else why = "typed_answer_bad_shape";
+        }
+      } catch (e) {
+        why = /^[a-z][a-z0-9_:-]{0,80}$/i
+          .test(String(e && e.message || ""))
+          ? String(e.message) : "typed_answer_post_error";
+      }
+      if (!ok) {
+        manager.log("typed_answer_post_failed",
+          chunk[0].scope, "count:" + chunk.length, why);
+        break; /* keep this group queued; try other groups */
+      }
+      const done = new Set(chunk);
+      manager.pendingTypedAnswers =
+        manager.pendingTypedAnswers.filter((p) => !done.has(p));
+      posted += chunk.length;
+      rest = rest.slice(chunk.length);
+    }
+  }
+  return { posted, pending: manager.pendingTypedAnswers.length };
+}
 /* Poll the assignment feed once; returns counts. Fail-closed:
    bad shape/auth leaves sessions untouched, plain log line. */
 async function pollAssignments(manager, { url, workerKey, workerId,
@@ -327,6 +564,14 @@ async function pollAssignments(manager, { url, workerKey, workerId,
   if (!/^https:\/\//.test(url || "") &&
       !/^http:\/\/(localhost|127\.0\.0\.1)(:|\/)/.test(url || ""))
     throw new Error("assignment_url_must_be_https");
+  /* Retry first: answers a previous poll could not post go out
+     before new work, even if this poll then fails. */
+  let answersPosted = 0;
+  if (manager.pendingTypedAnswers.length) {
+    const flushed = await postTypedAnswers(manager,
+      { url, workerKey, fetchImpl: doFetch });
+    answersPosted += flushed.posted;
+  }
   const r = await doFetch(url, { method: "POST",
     headers: { "content-type": "application/json" },
     body: JSON.stringify({ action: "assignment_poll",
@@ -338,28 +583,72 @@ async function pollAssignments(manager, { url, workerKey, workerId,
   if (!j || j.ok !== true || !Array.isArray(j.assignments))
     throw new Error("assignment_poll_bad_shape");
   let started = 0, updated = 0;
+  /* session_id routing from this payload also backfills outbox
+     entries queued before their session_id was known. */
+  const route = (room, scope, sessionId) => {
+    if (!sessionId) return;
+    for (const e of manager.pendingTypedAnswers)
+      if (!e.session_id && e.room === room && e.scope === scope)
+        e.session_id = sessionId;
+  };
+  const collect = (answers, room, scope, sessionId) => {
+    route(room, scope, sessionId);
+    queueTypedAnswers(manager, postableTypedAnswers(answers,
+      { room, scope, sessionId }));
+  };
   for (const a of j.assignments) {
     if (!a || !a.room || !a.scope || !a.skin || !a.capability) continue;
     const res = await manager.start({ room: a.room, scope: a.scope,
       skin: a.skin, capability: a.capability,
       mcp_binding: a.mcp_binding || null,
+      steering: a.steering || [], verbatim: a.verbatim || null,
+      typed_asks: typedAsksOf(a),
       tokenUrl: tokenUrl || url, seats: a.seats || {} })
       .catch((e) => ({ ok: false, reason: String(e.message) }));
     if (res.ok && res.existing) {
       // Duplicate enqueue/poll for a running scope: exactly one
       // session; fold the seat records in as a live update.
-      await manager.applyUpdate({ room: a.room, scope: a.scope,
-        mcp_binding: a.mcp_binding || null,
-        seats: a.seats || {} }).catch(() => null);
+      const upd = await manager.applyUpdate({ room: a.room,
+        scope: a.scope, mcp_binding: a.mcp_binding || null,
+        steering: a.steering || [],
+        verbatim: a.verbatim || null,
+        typed_asks: typedAsksOf(a),
+        seats: a.seats || {} })
+        .catch((e) => { manager.log("assignment_update_failed",
+          a.room, a.scope, String(e.message || e)); return null; });
+      if (upd && upd.answers)
+        collect(upd.answers, a.room, a.scope, a.session_id);
       updated++;
-    } else if (res.ok) started++;
+    } else if (res.ok) {
+      started++;
+      if (res.answers)
+        collect(res.answers, a.room, a.scope, a.session_id);
+    }
     else manager.log("assignment_degraded", a.room, a.scope, res.reason);
   }
   for (const u of j.updates || []) {
-    const res = await manager.applyUpdate(u).catch(() => null);
+    const res = await manager.applyUpdate(u)
+      .catch((e) => { manager.log("assignment_update_failed",
+        u && u.room, u && u.scope, String(e.message || e));
+        return null; });
     if (res && res.ok) updated++;
+    if (res && res.answers && res.answers.length)
+      collect(res.answers, u.room, u.scope, u.session_id);
+    else if (u) route(u.room, u.scope, u.session_id);
   }
-  return { started, updated, serverTime: j.server_time || since };
+  /* Post this poll's answers now — the asker is waiting; a
+     failure leaves them queued for the next poll's retry. */
+  if (manager.pendingTypedAnswers.length) {
+    const flushed = await postTypedAnswers(manager,
+      { url, workerKey, fetchImpl: doFetch });
+    answersPosted += flushed.posted;
+    if (flushed.pending)
+      manager.log("typed_answers_pending",
+        "count:" + flushed.pending);
+  }
+  return { started, updated, answersPosted,
+    answersPending: manager.pendingTypedAnswers.length,
+    serverTime: j.server_time || since };
 }
 async function main() {
   const manager = new WorkerManager();
@@ -384,6 +673,8 @@ async function main() {
         if (polls === 1 || r.started || r.updated || polls % 12 === 0)
           console.error("assignment_poll_ok", "started:" + r.started,
             "updated:" + r.updated,
+            "answers_posted:" + (r.answersPosted || 0),
+            "answers_pending:" + (r.answersPending || 0),
             "rooms:" + manager.status().rooms.join(","));
       } catch (e) {
         console.error("assignment_poll_failed", String(e.message || e));
@@ -403,7 +694,12 @@ async function main() {
     catch { console.error("assignment_bad_json"); continue; }
     const r = await manager.start(a).catch((e) =>
       ({ ok: false, fallback: "nonvoice", reason: String(e.message) }));
-    console.error("assignment", a.room, a.scope, JSON.stringify(r));
+    /* Never log answer words (Steward-alone especially): the
+       result's answers are counted, not printed. */
+    const { answers, ...rest } = r || {};
+    console.error("assignment", a.room, a.scope,
+      JSON.stringify({ ...rest,
+        answers: answers ? answers.length : 0 }));
   }
   const shutdown = async () => { await manager.stopAll(); process.exit(0); };
   process.on("SIGINT", shutdown); process.on("SIGTERM", shutdown);
@@ -415,4 +711,6 @@ async function main() {
 if (require.main === module)
   main().catch((e) => { console.error("worker_fatal", e.message);
     process.exit(1); });
-module.exports = { WorkerManager, FREE_TIER, verifyTokenClaims, pollAssignments };
+module.exports = { WorkerManager, FREE_TIER, verifyTokenClaims,
+  pollAssignments, cleanSeats, typedAsksOf, postTypedAnswers,
+  postableTypedAnswers, queueTypedAnswers };

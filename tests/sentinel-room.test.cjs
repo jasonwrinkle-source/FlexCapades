@@ -971,8 +971,8 @@ const room = require("../app/js/modules/10h-sentinel-room.js");
     /Only then introduce the topic and begin discussing it/,
     /blocking precondition, not a suggestion/,
     /Session opening: surface the first topic before discussing it/,
-    /"next", "skip", or "move on": automatically advance/,
-    /independently decide to change topics, including spontaneous meandering/,
+    /"next", "skip", or "move on": that is a signal, not a command/,
+    /topics already discussed is free/,
     /Returning to a previously discussed topic: surface its widget again/,
     /Remaining on the same topic: do not unnecessarily reload/,
     /Outside-agenda topics preserve host approval/,
@@ -1522,7 +1522,7 @@ const room = require("../app/js/modules/10h-sentinel-room.js");
     "marker/BYOK route carries discovery block too");
   assert.match(roomSrc, /Pacing serves discovery/,
     "Guide pacing softened for discovery");
-  assert.match(roomSrc, /never measure success/);
+  assert.match(roomSrc, /never measures success/);
   assert.match(prompt, /ADDRESSING, BANTER, AND ATTRIBUTION/);
   assert.match(prompt, /Host\/co-host is permission to run the room, not proof that device rates/);
   assert.match(prompt, /Banter and playful references must be sourced/);
@@ -1613,7 +1613,7 @@ const room = require("../app/js/modules/10h-sentinel-room.js");
   {
     const drawerAt = roomSrc.indexOf("data-room-controls-drawer");
     assert.ok(drawerAt > -1, "host/co-host Room controls drawer exists");
-    assert.match(roomSrc, /summary data-room-controls-summary[^>]*>Room controls/);
+    assert.match(roomSrc, /summary data-room-controls-summary[^>]*>Host room controls/);
     const drawerCss = require("fs").readFileSync(
       "app/css/components/03-scene-sentinel-layout-editor.css", "utf8");
     assert.match(drawerCss, /\[data-room-controls-drawer\]\[open\]\{display:grid;grid-template-columns:minmax\(0,1fr\) minmax\(0,1fr\);gap:4px 12px/,
@@ -1632,7 +1632,7 @@ const room = require("../app/js/modules/10h-sentinel-room.js");
       "room-cap waiting explanation is a hover tip (Jason 2026-12-21)");
     assert.ok(!roomSrc.includes('<p class="safety-hint">At the 25-person window cap'),
       "church-cap grey paragraph moved into the link hover tip");
-    assert.match(roomSrc, /html = controlsHtml \+ mainPromptHtml \+ topicHtml \+ floorHtml\(s\) \+ pulseHtml\(s\) \+ topicFinderHtml\(s\) \+ identityHtml \+[\s\S]*facilitatorContactHtml\(s\)[\s\S]*shareHtml \+ nudge;/,
+    assert.match(roomSrc, /html = controlsHtml \+ topicHtml \+ floorHtml\(s\) \+ pulsePairHtml\(s\) \+ topicFinderHtml\(s\) \+ identityHtml \+[\s\S]*shareHtml \+ nudge;/,
       "Room controls drawer underneath QR heading for host/co-host, then Copy prompt, widget, hold-to-talk, pulse below widget, Find/Choose, banner; agenda lives in guide drawer (Jason 2026-12-21)");
     assert.ok(!/agendaPreview \+ shareHtml|identityHtml \+[\s\S]{0,200}agendaPreview/.test(roomSrc),
       "agenda preview no longer duplicated on main surface");
@@ -2098,7 +2098,7 @@ const room = require("../app/js/modules/10h-sentinel-room.js");
     assert.match(libSrc, /relay_room/);
     assert.match(mcpSrc, /picked_up_pace_events/);
     assert.match(mcpSrc, /agenda_clock/);
-    assert.match(roomSrc, /server clock unavailable — host-device timer/i);
+    assert.match(roomSrc, /Server agenda clock unreachable/i);
     assert.match(roomSrc, /applyServerClock\(self, res\.clock\)/);
   }
 

@@ -34,5 +34,6 @@ assert((src.match(/if \(finished\) return;/g) || []).length >= 2,
 assert(src.includes("b.publication = pub"), "publication tracked");
 assert(src.includes("not a "), "published label caveat present");
 // Log surface shows the state, not just the words.
-assert(src.includes('esc(e.state || "queued")'), "log shows state");
+assert(src.includes('"state " + (e.state || "queued")'),
+  "transcript feed shows facilitator state");
 console.log("facilitator-outbound-diag PASS");

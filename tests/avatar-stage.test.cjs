@@ -22,7 +22,7 @@ test("follow-up routes", () => {
     {voice:false, mailbox:false, park:true});
   assert.equal(av.followUpOptions({present:true, veil:true, mailName:"x"}, {}).voice, false);
 });
-test("panel: speaker corner, image thumb, follow-up, no veiled names", () => {
+test("panel: speaker corner, image thumb, no follow-up disclosure, no veiled names", () => {
   const s = {role:"host", me:"me", name:"Jason", admitted:true,
     floor:{holder:{id:"a", name:"Sarah Lee", anonymous:false}},
     focus:{topicId:"t1"},
@@ -31,25 +31,21 @@ test("panel: speaker corner, image thumb, follow-up, no veiled names", () => {
              me:{admitted:true,name:"Jason"}}};
   const html = av.panelHtml(s, {topic:{id:"t1", image:"images/t.svg"}});
   assert.match(html, /data-av-speaker/); assert.match(html, /Sarah Lee/);
-  assert.match(html, /data-av-swap/); assert.match(html, /data-av-voice/);
-  assert.match(html, /data-av-mail/); assert.doesNotMatch(html, /Hidden/);
+  assert.match(html, /data-av-swap/);
+  assert.doesNotMatch(html, /data-av-voice|data-av-mail|data-av-park|Follow up with someone/);
+  assert.doesNotMatch(html, /Hidden/);
   av.handle("swap", {getAttribute:()=>null}, null, s, {render(){}});
   assert.match(av.panelHtml(s,{topic:{image:"images/t.svg"}}), /Show widget/);
   av.handle("fullscreen", {getAttribute:()=>null}, null, s, {render(){}});
   assert.match(av.panelHtml(s,{}), /data-av-fullscreen-view/);
 });
-test("park/mail/voice send directed comments", () => {
+test("park/mail/voice no longer avatar comment paths", () => {
   const sent = [];
-  const s = {name:"Jason"};
-  const card = {querySelector:()=>({value:"Why that pole?"})};
-  const el = n => ({getAttribute:()=>n});
   const ctx = {status(){}, render(){}, sendComment:t=>sent.push(t)};
-  av.handle("park", el("Sarah"), card, s, ctx);
-  av.handle("mail", el("Sarah"), card, s, ctx);
-  av.handle("voice", el("Sarah"), card, s, ctx);
-  assert.match(sent[0], /PARKED FOR AFTER.*Sarah/);
-  assert.match(sent[1], /MAILBOX QUESTION.*Sarah/);
-  assert.match(sent[2], /VOICE CHANNEL REQUEST.*Sarah.*confirms/);
+  for (const action of ["park", "mail", "voice"])
+    av.handle(action, {getAttribute:()=>"Sarah"}, null,
+      {name:"Jason"}, ctx);
+  assert.deepEqual(sent, []);
 });
 test("vanilla rooms: only vanilla variant, flagged/hidden initials", () => {
   const p = {name:"Sarah Lee", avatar:"https://x.test/sex.png",

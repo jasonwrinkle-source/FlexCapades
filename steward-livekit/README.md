@@ -46,7 +46,13 @@ never bridged.
   where `seats` maps seat identity to that seat's own explicit
   mic-consent record (`{consentGranted:true, name,
   nameSharedScopes, veiled}`); absent consent = that seat's
-  audio dropped unbuffered and untranscribed.
+  audio dropped unbuffered and untranscribed. Veiled is
+  attribution, not a consent revocation: a Veiled seat with an
+  explicit group-voice record is heard anonymously (name and
+  name-sharing scopes stripped worker-side), answered in the
+  room, counted in aggregate, and never relayed verbatim to
+  the flagship/host record. Private voice still refuses a
+  Veiled owner.
 - `src/livekit-adapter.js` — real LiveKit participant
   (`@livekit/rtc-node`, `npm install` in this directory): joins
   exactly `capades-<room>-<scope>` as `agent-<scope>`, refuses an
@@ -57,7 +63,14 @@ never bridged.
   before any transcription and re-announces for late joiners,
   participant-cap refusals are honored (that seat is never
   consumed), degrade/opt-out/pause results are spoken or sent
-  as room text via MCP, energy-VAD utterance chunking,
+  as room text via MCP, energy-VAD utterance chunking that
+  flushes on silence, track mute (hold-to-talk release), track
+  unsubscribe, participant disconnect, stream end, and a
+  frame-gap timer when frames simply stop — a muted track
+  delivers no quiet frames, so silence-only flushing stranded
+  utterances unanswered (2026-12-21). Every drop/degrade logs
+  its reason (`turn_dropped`/`turn_degraded`/`provider_degrade`
+  with frames/peak/consent verdict where relevant),
   publishes facilitator speech as microphone-source audio.
 - `src/session.js` — session core owning every invariant:
   wrong/missing voice room refused unconditionally on every skin,
@@ -70,7 +83,16 @@ never bridged.
   counters/clocks only (no emotion/sincerity inference), no
   hotline/referral peppering in prompt or output, participant/
   duration/token/rate caps, STT/LLM/TTS failure degrades to
-  nonvoice text. `src/facilitator-worker.js` re-exports it.
+  nonvoice text with stage + reason in the line and the log.
+  Typed questions (`typedTurn`, or `typed_asks` riding an
+  assignment/update): group-audience asks are answered aloud
+  like a spoken turn (a typed question is explicit consent for
+  that text; voice opt-out never eats it); Steward-alone asks
+  (`audience:"steward_only"`, private asks) are answered to
+  the asker only — never spoken to the room, queued, filed,
+  or entered in the group transcript — and returned to the
+  caller in `answers` for sealed delivery to that seat.
+  `src/facilitator-worker.js` re-exports it.
 - `src/providers.js` — real STT/LLM/TTS adapters, env-configured
   (`CAPADES_STT_PROVIDER=livekit-inference` for LiveKit Inference
   STT, default model `deepgram/nova-3`, or `CAPADES_STT_URL` BYOK;

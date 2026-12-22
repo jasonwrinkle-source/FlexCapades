@@ -414,6 +414,10 @@ function makeTts(env = process.env, deps = {}) {
            Speech never degrades to text-only over TTS quota. */
         stats.fallback += 1;
         stats.lastFallbackReason = String(e.message || e);
+        /* Visible degrade: robot voice, with the reason logged,
+           never a silent quality drop. */
+        if (deps.log) deps.log("tts_fallback",
+          stats.lastFallbackReason, "voice:" + kind);
         return local(text);
       }
     }

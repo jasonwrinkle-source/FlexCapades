@@ -1,15 +1,13 @@
-/* 10l-avatar-stage.js — avatar stage + follow-up (Jason,
-   2026-12-21). The speaking person's avatar surfaces in a
-   corner on everyone's device without obscuring the widget
-   or topic image. A topic image (when the topic carries
-   one) also lives in a corner; tapping the corner swaps
-   widget <-> image focus. Tapping the avatar opens it
-   full-screen. Follow-up with a person after the main
-   session: open a voice channel while they are still in
-   the room (both consent, side-conversation machinery),
-   park a question for after adjournment, or submit it to
-   their mailbox if they have an MCP agent installed.
-   Veiled people are never pictured or named. */
+/* 10l-avatar-stage.js — avatar stage (Jason, 2026-12-21).
+   The speaking person's avatar surfaces in a corner on
+   everyone's device without obscuring the widget or topic
+   image. A topic image (when the topic carries one) also
+   lives in a corner; tapping the corner swaps widget <->
+   image focus. Tapping the avatar opens it full-screen.
+   Follow-up lives in the unified Respond surface (10h):
+   per-recipient voice / park / mailbox actions there, no
+   separate follow-up disclosure here. Veiled people are
+   never pictured or named. */
 (function () {
     "use strict";
 
@@ -17,7 +15,6 @@
         ? require("./10h0-sentinel-helpers.js")
         : ((typeof window !== "undefined" && window.__SX_SENTINEL_HELPERS) ||
             (typeof globalThis !== "undefined" && globalThis.__SX_SENTINEL_HELPERS));
-    var sxDisclosureHtml = _sxHelpers.sxDisclosureHtml;
     /* esc: canonical family escaper from 10h0 (Phase 1
        slice D). The local copy omitted ' -> &#39;; output is
        render-identical, safer in attributes. */
@@ -164,10 +161,12 @@
     function swapFocus(focus) {
         return focus === "image" ? "widget" : "image";
     }
-    /* Follow-up routes for one person. Voice channel needs
+    /* Follow-up routes for one person, consumed by the
+       unified Respond surface per recipient. Voice needs
        them still in the room and not Veiled (consent both
        sides); mailbox needs an MCP agent / mail name on
-       record; parking a question for after always works. */
+       record; parking a question for after always works
+       for a named (non-Veiled) recipient. */
     function followUpOptions(person, ctx) {
         person = person || {}; ctx = ctx || {};
         var present = !!person.present;
@@ -176,7 +175,7 @@
             voice: present && !veiled && !person.isSelf,
             mailbox: !veiled && !person.isSelf &&
                 !!(person.mailName || person.agentInstalled),
-            park: !person.isSelf
+            park: !person.isSelf && !veiled
         };
     }
     function state(s) {
@@ -285,67 +284,7 @@
                 '<button type="button" class="action-btn" ' +
                 "data-av-fullscreen-close>Close</button></div>";
         }
-        /* Follow-up: people still in the room, by name
-           (Veiled never listed). */
-        var people = Object.keys(s.members || {}).filter(
-            function (id) {
-                var m = s.members[id];
-                return m && m.admitted && id !== s.me && !m.veil &&
-                    m.name;
-            }).map(function (id) {
-                var m = s.members[id];
-                return { id: id, name: m.name, present: true,
-                    mailName: m.mailName,
-                    agentInstalled: !!m.agentInstalled,
-                    avatar: m.avatar, avatars: m.avatars,
-                    avatarVanilla: m.avatarVanilla,
-                    flagged: m.avatarFlagged,
-                    avatarVanillaSafe: m.avatarVanillaSafe,
-                    photo: m.photo, photos: m.photos };
-            });
-        var followupBody = "" +
-            '<textarea data-av-question rows="2" maxlength="500" ' +
-            'style="width:100%" placeholder="Your question" ' +
-            'aria-label="Follow-up question"></textarea>';
-        if (!people.length)
-            followupBody += '<p class="safety-hint">Nobody else is in ' +
-                "the room yet.</p>";
-        people.forEach(function (p) {
-            var opts = followUpOptions(p, {});
-            followupBody += '<div class="safety-row">' +
-                avatarHtml(p, 36, "", { vanilla: vanilla, skin: ctx.skin, hidden: !!st.hidden[p.id] }) + " <strong>" +
-                esc(p.name) + "</strong>" +
-                (opts.voice
-                    ? '<button type="button" class="action-btn" ' +
-                      'data-av-voice="' + esc(p.name) +
-                      '">Voice channel</button>' : "") +
-                (opts.park
-                    ? '<button type="button" class="action-btn" ' +
-                      'data-av-park="' + esc(p.name) +
-                      '">Park question</button>' : "") +
-                (opts.mailbox
-                    ? '<button type="button" class="action-btn" ' +
-                      'data-av-mail="' + esc(p.name) +
-                      '">Send to mailbox</button>' : "") +
-                "</div>";
-        });
-        html += sxDisclosureHtml({
-            attrs: "data-av-followup",
-            summaryAttrs:
-                'data-ui-tooltip="After the main ' +
-                "session, open a voice channel with someone " +
-                "still in the room (they confirm first), park " +
-                "a question for after adjournment, or send it " +
-                "to their mailbox if they have an MCP agent " +
-                'installed." aria-label="Follow up with ' +
-                "someone: after the main session, open a voice " +
-                "channel with someone still in the room (they " +
-                "confirm first), park a question for after " +
-                "adjournment, or send it to their mailbox if " +
-                'they have an MCP agent installed."',
-            summaryHtml: "Follow up with someone",
-            bodyHtml: followupBody
-        }) + "</div>";
+        html += "</div>";
         return html;
     }
     function handle(action, el, card, s, ctx) {
@@ -355,10 +294,6 @@
         var render = ctx.render || function () {};
         var comment = ctx.sendComment || function () {
             return Promise.resolve(null); };
-        var q = function () {
-            var n = card && card.querySelector("[data-av-question]");
-            return n ? n.value.trim().slice(0, 500) : "";
-        };
         if (action === "hide") {
             var hid = el.getAttribute("data-av-hide");
             if (s.role === "host" && hid) {
@@ -381,34 +316,17 @@
             st.fullscreen = true; render();
         } else if (action === "fullscreen-close") {
             st.fullscreen = null; render();
-        } else if (action === "voice") {
-            var name = el.getAttribute("data-av-voice");
-            if (ctx.openVoice) ctx.openVoice(name);
-            comment("[VOICE CHANNEL REQUEST] " +
-                (s.name || "A participant") +
-                " would like a side voice channel with " + name +
-                " after the main session for clarification. " +
-                "Open it only if " + name + " confirms; they " +
-                "are still in the room.");
-            say("Asked " + name + " to confirm a voice channel.");
-        } else if (action === "park") {
-            var to = el.getAttribute("data-av-park");
-            if (!q()) { say("Write your question first.", true);
-                return; }
-            comment("[PARKED FOR AFTER] For " + to + ": " + q());
-            say("Parked for after adjournment, for " + to + ".");
-        } else if (action === "mail") {
-            var mto = el.getAttribute("data-av-mail");
-            if (!q()) { say("Write your question first.", true);
-                return; }
-            comment("[MAILBOX QUESTION] For " + mto +
-                " (MCP agent mailbox): " + q());
-            say("Sent toward " + mto + "'s mailbox via their agent.");
         }
     }
     var api = { avatarFor: avatarFor, initials: initials,
         safeImageUrl: safeImageUrl, topicImageFor: topicImageFor,
-        swapFocus: swapFocus, followUpOptions: followUpOptions, sanitizeJoinAvatar: sanitizeJoinAvatar, photosFor: photosFor, MAX_AVATAR_CHARS: MAX_AVATAR_CHARS, MAX_PHOTOS: MAX_PHOTOS, MAX_PHOTOS_TOTAL_CHARS: MAX_PHOTOS_TOTAL_CHARS,
+        swapFocus: swapFocus,
+        followUpOptions: followUpOptions,
+        sanitizeJoinAvatar: sanitizeJoinAvatar,
+        photosFor: photosFor,
+        MAX_AVATAR_CHARS: MAX_AVATAR_CHARS,
+        MAX_PHOTOS: MAX_PHOTOS,
+        MAX_PHOTOS_TOTAL_CHARS: MAX_PHOTOS_TOTAL_CHARS,
         panelHtml: panelHtml, handle: handle };
     if (typeof window !== "undefined") {
         window.SX = window.SX || {};

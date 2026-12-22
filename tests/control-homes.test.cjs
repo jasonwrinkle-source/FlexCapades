@@ -90,7 +90,7 @@ console.log("control-homes: ok");
   assert.ok(!room.includes("data-room-conversation-drawer"),
     "no Conversation disclosure in main column");
   assert.ok(room.includes("function respondHtml(s)") &&
-    room.includes("messageHtml(s) + flowLedgerHtml(s)") && room.includes("breakoutDecisionHtml(s) + ixHtml(s)") && !room.includes("followupHtml(s) + '</div>'") &&
+    room.includes("messageHtml(s) +") && room.includes("flowLedgerHtml(s) + wrapUpHtml(s)") && room.includes("breakoutDecisionHtml(s) + ixHtml(s)") && !room.includes("data-room-write-disclosure") && !room.includes("followupHtml(s) + '</div>'") &&
     room.includes('getElementById("gwRespondSlot")'),
     "response forms render into Respond side drawer slot");
   assert.ok(room.includes("pulseHtml(s) +\n            privateAskHtml(s)"),
@@ -220,9 +220,10 @@ console.log("control-homes lifegroup sharing: ok");
   assert.ok(css.includes(":has(.gw-drawer.is-open) .safety-sections"),
     "open left drawer reflows content, collapsed reserves no void");
 }
-  assert.ok(room.includes("Facilitator words — debug feed (") &&
-    room.includes("Nothing spoken yet"),
-    "facilitator words debug feed always findable in Voice setup, empty state labelled");
+  assert.ok(room.includes("Transcript — debug ") &&
+    room.includes("data-room-transcript-feed") &&
+    room.includes("Nothing yet"),
+    "interspersed transcript debug feed always findable in Voice setup, empty state labelled");
   const synth = read("app/js/modules/10h11-sentinel-synthesis.js");
   assert.ok(synth.includes("data-carryback-form") &&
     synth.includes("Save theme on my phone") &&

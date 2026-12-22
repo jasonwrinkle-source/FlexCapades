@@ -31,7 +31,7 @@ const live = room.agendaPreviewHtml(agenda, {
 });
 assert.match(live, /data-room-agenda-preview/);
 assert.match(live, /Agenda — recommended topics/);
-assert.match(live, /3 topics · step 1 of 2 · next: t2/);
+assert.match(live, /3 topics · step 1 of 2 · next: Care/);
 assert.match(live, /data-room-agenda-focus="t2"/, "recommended topic tappable to focus");
 assert.match(live, /aria-current="step"/, "current step marked");
 assert.match(live, /data-room-agenda-focus="t3"/, "every recommended topic listed");
@@ -53,7 +53,7 @@ assert.match(room.agendaPreviewHtml(null, {}), /Agenda — recommended topics/);
 
 // Placement (Jason, 2026-12-21): agenda merged into the
 // play-by-play drawer — same steps, one home, Back/Next with it.
-assert.match(src, /playByPlayHtml = playByPlayNavHtml \+ agendaPreview/);
+assert.match(src, /playByPlayHtml = agendaPreview \+/);
 assert.match(src, /gwRoomAgendaSlot/);
 assert.doesNotMatch(src, /agendaPreview \+ bindingHtml/,
   "agenda disclosure duplicate off the main surface");
@@ -64,7 +64,10 @@ assert.doesNotMatch(src, /breakoutHtml\(s, "controls"\) \+\s*agendaHtml/,
 assert.doesNotMatch(agendaSrc, /hideAgendaPreview/, "Stager agenda stage retired; drawer is the one flow surface");
 assert.doesNotMatch(src, /hostDetailsHtml \+= facilitatorModeHtml/,
   "control homes 2026-12-21: setup bundle out of room controls");
-// Focus handler: host focuses, co-host sends intent.
-assert.match(src, /data-room-agenda-focus[\s\S]{0,300}sendCohostIntent\("focus_topic"/);
+// Row poke previews locally for everyone; the deliberate
+// Focus-room action moves the room (co-host via intent).
+assert.match(src, /previewAgendaTopic\(s, tid\)/);
+assert.match(src, /data-room-agenda-focus-room[\s\S]{0,400}focusPreviewedRoomTopic/);
+assert.match(src, /sendCohostIntent\("focus_topic"/);
 
 console.log("setter-agenda-visibility: ok");

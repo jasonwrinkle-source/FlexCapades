@@ -119,6 +119,24 @@ if (!in_array('director_json', $asgCols, true)) {
 if (!in_array('mcp_bind_enc', $asgCols, true)) {
     $db->exec("ALTER TABLE voice_assignments ADD COLUMN mcp_bind_enc TEXT");
 }
+/* Typed Steward asks (2026-12-21): typed_asks ride assignment
+   start/update and are delivered on claim/update/duplicate
+   poll; the worker dedupes by stable ask id. Ask text is
+   encrypted at rest. Steward-alone answers return through
+   voice_typed_answers (encrypted, worker-posted, host-fetched
+   once, then deleted) so the host phone can route them sealed
+   pairwise to the asker only — never broadcast, never logged
+   verbatim here. Group answers ride the same return so their
+   text can echo in chat/transcript. */
+if (!in_array('typed_asks_enc', $asgCols, true)) {
+    $db->exec("ALTER TABLE voice_assignments ADD COLUMN typed_asks_enc TEXT");
+}
+$db->exec('CREATE TABLE IF NOT EXISTS voice_typed_answers (
+    session_id TEXT NOT NULL, scope TEXT NOT NULL,
+    answer_id TEXT NOT NULL, seat_id TEXT NOT NULL,
+    audience TEXT NOT NULL, text_enc TEXT NOT NULL,
+    created_at INTEGER NOT NULL,
+    PRIMARY KEY (session_id, answer_id))');
 function mcpBindEnc($dataDir, $input) {
     $b = $input['mcp_binding'] ?? null;
     if (!is_array($b)) return null;
@@ -137,10 +155,120 @@ function mcpBindDec($dataDir, $row) {
     $b = $plain === null ? null : json_decode($plain, true);
     return is_array($b) && !empty($b['binding_id']) ? $b : null;
 }
+function cleanTypedAsks($input) {
+    $list = $input['typed_asks'] ?? $input['typedAsks']
+        ?? $input['private_asks'] ?? $input['privateAsks'] ?? null;
+    if (!is_array($list)) return [];
+    $out = [];
+    foreach (array_slice($list, 0, 10) as $ask) {
+        if (!is_array($ask)) continue;
+        $id = (string)($ask['id'] ?? $ask['client_ask_id']
+            ?? $ask['clientId'] ?? '');
+        $seat = (string)($ask['seat_id'] ?? $ask['seatId']
+            ?? $ask['senderId'] ?? '');
+        $text = trim((string)($ask['text'] ?? ''));
+        if (!vId($id) || !vId($seat) || $text === '') continue;
+        $audience = ($ask['audience'] ?? '') === 'steward_only'
+            ? 'steward_only' : 'group';
+        $out[] = ['id' => $id, 'seat_id' => $seat,
+            'audience' => $audience,
+            'anonymous' => !empty($ask['anonymous']),
+            'topic_id' => vId($ask['topic_id'] ?? '', 64)
+                ? $ask['topic_id'] : null,
+            'text' => mb_substr($text, 0, 1000)];
+    }
+    return $out;
+}
+function typedAsksEnc($dataDir, $asks) {
+    if (!$asks) return null;
+    $enc = encryptVoiceSecret($dataDir,
+        (string)json_encode(array_values($asks)));
+    return $enc === null ? null : json_encode($enc);
+}
+function typedAsksDec($dataDir, $row) {
+    if (empty($row['typed_asks_enc'])) return [];
+    $plain = decryptVoiceSecret($dataDir,
+        json_decode((string)$row['typed_asks_enc'], true));
+    $asks = $plain === null ? null : json_decode($plain, true);
+    return is_array($asks) ? $asks : [];
+}
+function mergeTypedAsks($existing, $incoming) {
+    $byId = [];
+    foreach (array_merge($existing ?: [], $incoming ?: []) as $ask) {
+        if (is_array($ask) && !empty($ask['id'])) {
+            $byId[$ask['id']] = $ask;
+        }
+    }
+    return array_slice(array_values($byId), -50);
+}
+function storeTypedAnswers($db, $dataDir, $sessionId, $scope,
+        $input, $now) {
+    $list = $input['typed_answers'] ?? $input['answers'] ?? null;
+    if (!is_array($list)) return 0;
+    $stored = 0;
+    foreach (array_slice($list, 0, 20) as $ans) {
+        if (!is_array($ans)) continue;
+        $id = (string)($ans['id'] ?? $ans['ask_id'] ?? '');
+        $seat = (string)($ans['seat_id'] ?? $ans['seatId'] ?? '');
+        $text = trim((string)($ans['answerText']
+            ?? $ans['text'] ?? ''));
+        $audience = ($ans['audience'] ?? '') === 'steward_only'
+            ? 'steward_only' : 'group';
+        if (!vId($id) || !vId($seat) || $text === '') continue;
+        /* A Steward-alone answer that claims it was relayed
+           is refused outright: relayed:false is the contract. */
+        if ($audience === 'steward_only'
+            && ($ans['relayed'] ?? false) === true) continue;
+        $enc = encryptVoiceSecret($dataDir,
+            mb_substr($text, 0, 2000));
+        if ($enc === null) continue;
+        $stmt = $db->prepare('INSERT OR IGNORE INTO
+            voice_typed_answers (session_id, scope, answer_id,
+            seat_id, audience, text_enc, created_at)
+            VALUES (:sid, :scope, :id, :seat, :aud, :enc, :now)');
+        $stmt->bindValue(':sid', $sessionId, SQLITE3_TEXT);
+        $stmt->bindValue(':scope', $scope, SQLITE3_TEXT);
+        $stmt->bindValue(':id', $id, SQLITE3_TEXT);
+        $stmt->bindValue(':seat', $seat, SQLITE3_TEXT);
+        $stmt->bindValue(':aud', $audience, SQLITE3_TEXT);
+        $stmt->bindValue(':enc', json_encode($enc), SQLITE3_TEXT);
+        $stmt->bindValue(':now', $now, SQLITE3_INTEGER);
+        $stmt->execute();
+        $stored += $db->changes();
+    }
+    return $stored;
+}
+function fetchTypedAnswers($db, $dataDir, $sessionId, $scope) {
+    $stmt = $db->prepare('SELECT * FROM voice_typed_answers
+        WHERE session_id = :sid AND scope = :scope
+        ORDER BY created_at ASC LIMIT 20');
+    $stmt->bindValue(':sid', $sessionId, SQLITE3_TEXT);
+    $stmt->bindValue(':scope', $scope, SQLITE3_TEXT);
+    $res = $stmt->execute();
+    $out = [];
+    while ($row = $res->fetchArray(SQLITE3_ASSOC)) {
+        $text = decryptVoiceSecret($dataDir,
+            json_decode((string)$row['text_enc'], true));
+        if ($text === null) continue;
+        $out[] = ['id' => $row['answer_id'],
+            'seat_id' => $row['seat_id'],
+            'audience' => $row['audience'],
+            'answerText' => $text,
+            'relayed' => $row['audience'] !== 'steward_only'];
+        $del = $db->prepare('DELETE FROM voice_typed_answers
+            WHERE session_id = :sid AND answer_id = :id');
+        $del->bindValue(':sid', $sessionId, SQLITE3_TEXT);
+        $del->bindValue(':id', $row['answer_id'], SQLITE3_TEXT);
+        $del->execute();
+    }
+    return $out;
+}
 $now = time();
 $db->exec('DELETE FROM voice_capabilities WHERE expires_at < ' . $now);
 $db->exec('DELETE FROM voice_sessions WHERE expires_at < ' . $now);
 $db->exec('DELETE FROM voice_assignments WHERE expires_at < ' . $now);
+$db->exec('DELETE FROM voice_typed_answers WHERE created_at < '
+    . ($now - 3600));
 $db->exec('DELETE FROM voice_setup_attempts WHERE created_at < ' . ($now - 86400));
 $db->exec('DELETE FROM voice_seat_state WHERE session_id NOT IN
     (SELECT session_id FROM voice_sessions)');
@@ -742,7 +870,8 @@ if ($action === 'assign_facilitator') {
     // assignment is returned as-is (seat records merged, new
     // record wins per seat) — no second assignment, no second
     // agent capability minted, claimed worker never orphaned.
-    $stmt = $db->prepare('SELECT assignment_id, seats_json, status
+    $stmt = $db->prepare('SELECT assignment_id, seats_json, status,
+        typed_asks_enc
         FROM voice_assignments WHERE session_id = :sid
         AND scope = :scope AND status IN (\'pending\', \'claimed\')
         AND expires_at > :now');
@@ -753,10 +882,16 @@ if ($action === 'assign_facilitator') {
     if ($existing) {
         $merged = array_merge(
             json_decode((string)$existing['seats_json'], true) ?: [], $seats);
+        $mergedAsks = mergeTypedAsks(
+            typedAsksDec($dataDir, $existing),
+            cleanTypedAsks($input));
         $stmt = $db->prepare('UPDATE voice_assignments
             SET seats_json = :seats, updated_at = :now,
+            typed_asks_enc = :asks,
             mcp_bind_enc = COALESCE(:bind, mcp_bind_enc)
             WHERE assignment_id = :id');
+        $stmt->bindValue(':asks',
+            typedAsksEnc($dataDir, $mergedAsks), SQLITE3_TEXT);
         $stmt->bindValue(':bind', mcpBindEnc($dataDir, $input), SQLITE3_TEXT);
         $stmt->bindValue(':seats', json_encode($merged), SQLITE3_TEXT);
         $stmt->bindValue(':now', $now, SQLITE3_INTEGER);
@@ -765,7 +900,9 @@ if ($action === 'assign_facilitator') {
         echo json_encode(['ok' => true,
             'assignment_id' => $existing['assignment_id'],
             'scope' => $scope, 'status' => $existing['status'],
-            'existing' => true]);
+            'existing' => true,
+            'typed_answers' => fetchTypedAnswers($db, $dataDir,
+                $session['session_id'], $scope)]);
         exit;
     }
     $capTtl = max(120, min(3600, intval($tenant['capability_ttl_seconds'] ?? 900)));
@@ -800,10 +937,13 @@ if ($action === 'assign_facilitator') {
     $stmt = $db->prepare('INSERT INTO voice_assignments
         (assignment_id, session_id, room, scope, skin, agent_cap_enc,
          seats_json, status, created_at, updated_at, expires_at,
-         mcp_bind_enc)
+         mcp_bind_enc, typed_asks_enc)
         VALUES (:id, :sid, :room, :scope, :skin, :cap, :seats,
-         \'pending\', :now, :now, :exp, :bind)');
+         \'pending\', :now, :now, :exp, :bind, :asks)');
     $stmt->bindValue(':bind', mcpBindEnc($dataDir, $input), SQLITE3_TEXT);
+    $stmt->bindValue(':asks',
+        typedAsksEnc($dataDir, cleanTypedAsks($input)),
+        SQLITE3_TEXT);
     $stmt->bindValue(':id', $aid, SQLITE3_TEXT);
     $stmt->bindValue(':sid', $session['session_id'], SQLITE3_TEXT);
     $stmt->bindValue(':room', $session['room'], SQLITE3_TEXT);
@@ -818,7 +958,9 @@ if ($action === 'assign_facilitator') {
                 : $capTtl)), SQLITE3_INTEGER);
     $stmt->execute();
     echo json_encode(['ok' => true, 'assignment_id' => $aid,
-        'scope' => $scope, 'status' => 'pending']);
+        'scope' => $scope, 'status' => 'pending',
+        'typed_answers' => fetchTypedAnswers($db, $dataDir,
+            $session['session_id'], $scope)]);
     exit;
 }
 if ($action === 'assignment_update') {
@@ -847,13 +989,29 @@ if ($action === 'assignment_update') {
            reported updated=1, so the host never re-enqueued and
            Steward silently stopped hearing. Only live rows
            update, and a live relay extends the assignment. */
+        $selAsks = $db->prepare('SELECT typed_asks_enc
+            FROM voice_assignments WHERE session_id = :sid
+            AND scope = :scope
+            AND status IN (\'pending\', \'claimed\')
+            AND expires_at > :now');
+        $selAsks->bindValue(':sid', $session['session_id'],
+            SQLITE3_TEXT);
+        $selAsks->bindValue(':scope', (string)$scope,
+            SQLITE3_TEXT);
+        $selAsks->bindValue(':now', $now, SQLITE3_INTEGER);
+        $askRow = $selAsks->execute()->fetchArray(SQLITE3_ASSOC);
+        $mergedAsks = mergeTypedAsks(
+            $askRow ? typedAsksDec($dataDir, $askRow) : [],
+            cleanTypedAsks($input));
         $stmt = $db->prepare('UPDATE voice_assignments SET seats_json = :seats,
-            updated_at = :now,
+            updated_at = :now, typed_asks_enc = :asks,
             expires_at = MAX(expires_at, MIN(:exp, :now + 900)),
             mcp_bind_enc = COALESCE(:bind, mcp_bind_enc)
             WHERE session_id = :sid AND scope = :scope
             AND status IN (\'pending\', \'claimed\')
             AND expires_at > :now');
+        $stmt->bindValue(':asks',
+            typedAsksEnc($dataDir, $mergedAsks), SQLITE3_TEXT);
         $stmt->bindValue(':exp', intval($session['expires_at']),
             SQLITE3_INTEGER);
         $stmt->bindValue(':bind', mcpBindEnc($dataDir, $input), SQLITE3_TEXT);
@@ -863,7 +1021,36 @@ if ($action === 'assignment_update') {
     $stmt->bindValue(':sid', $session['session_id'], SQLITE3_TEXT);
     $stmt->bindValue(':scope', (string)$scope, SQLITE3_TEXT);
     $stmt->execute();
-    echo json_encode(['ok' => true, 'updated' => $db->changes()]);
+    echo json_encode(['ok' => true, 'updated' => $db->changes(),
+        'typed_answers' => fetchTypedAnswers($db, $dataDir,
+            $session['session_id'], (string)$scope)]);
+    exit;
+}
+if ($action === 'typed_answers_fetch') {
+    /* Host fetch-once of worker typed answers for sealed
+       routing to askers (steward_only) / chat echo (group). */
+    $session = sessionFor($db, $input);
+    if (!$session) vfail(403, 'Voice host session not recognized or expired.', ['code' => 'bad_voice_session']);
+    $scope = (string)($input['scope'] ?? 'whole');
+    echo json_encode(['ok' => true,
+        'typed_answers' => fetchTypedAnswers($db, $dataDir,
+            $session['session_id'], $scope)]);
+    exit;
+}
+if ($action === 'typed_answer' || $action === 'typed_answers') {
+    /* Worker return channel: answers keyed by stable ask id,
+       stored encrypted until the host fetches them once. */
+    if (!workerAuthorized($dataDir, $input)) {
+        vfail(403, 'Worker not recognized.', ['code' => 'bad_worker_key']);
+    }
+    $sessionId = (string)($input['session_id'] ?? '');
+    $scope = (string)($input['scope'] ?? 'whole');
+    if (!vId($sessionId, 64) || !validVoiceScope($scope)) {
+        vfail(400, 'Invalid typed answer routing');
+    }
+    echo json_encode(['ok' => true, 'stored' =>
+        storeTypedAnswers($db, $dataDir, $sessionId, $scope,
+            $input, $now)]);
     exit;
 }
 if ($action === 'assignment_poll') {
@@ -872,6 +1059,15 @@ if ($action === 'assignment_poll') {
     }
     $workerId = vId($input['worker_id'] ?? '', 64) ? $input['worker_id'] : 'worker';
     $since = intval($input['since'] ?? 0);
+    /* Answers may also ride the poll body (duplicate-poll
+       return): stored encrypted for host fetch-once. */
+    if (!empty($input['session_id']) && !empty($input['scope'])
+            && vId((string)$input['session_id'], 64)
+            && validVoiceScope((string)$input['scope'])) {
+        storeTypedAnswers($db, $dataDir,
+            (string)$input['session_id'],
+            (string)$input['scope'], $input, $now);
+    }
     // Claim pending assignments atomically, oldest first, capped
     // per poll so one worker cannot drain the queue unboundedly.
     $claimed = [];
@@ -899,6 +1095,8 @@ if ($action === 'assignment_poll') {
             'skin' => $row['skin'], 'capability' => $cap,
             'mcp_binding' => mcpBindDec($dataDir, $row),
             'seats' => json_decode((string)$row['seats_json'], true) ?: [],
+            'typed_asks' => typedAsksDec($dataDir, $row),
+            'session_id' => $row['session_id'],
             'expires_at' => intval($row['expires_at'])];
     }
     // Updates for assignments this worker already claimed:
@@ -917,6 +1115,8 @@ if ($action === 'assignment_poll') {
             'cancelled' => $row['status'] === 'cancelled',
             'mcp_binding' => mcpBindDec($dataDir, $row),
             'seats' => json_decode((string)$row['seats_json'], true) ?: [],
+            'typed_asks' => typedAsksDec($dataDir, $row),
+            'session_id' => $row['session_id'],
             'steering' => (json_decode((string)($row['director_json'] ?? '{}'), true)['steering'] ?? []),
             'verbatim' => (json_decode((string)($row['director_json'] ?? '{}'), true)['verbatim'] ?? null)];
     }

@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="description" content="Get started with Sexcapades: your first archetype projection in about 3 minutes with the First Ladder, then grow a partner-ready core map in the Hot List." />
+  <meta name="color-scheme" content="light dark" />
+  <meta name="theme-color" content="#0b1014" />
+  <title>Sexcapades Quick Start</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="quickstart-assets/quickstart.css"/>
+<script src="js/docs-skin.js"></script>
+
+</head>
+<body>
+  <main class="page">
+    <section class="intro" aria-labelledby="intro-title">
+      <div class="intro-copy">
+        <p class="eyebrow">Quick start</p>
+        <h1 id="intro-title">A room where a conversation can see itself.</h1>
+        <p class="room-lede"><strong>A room that remembers.</strong> Normally we talk, nod, argue a little, and nobody really knows where anyone stands — or why. Here the room remembers: what you are arguing for, what you are actually hearing, and the reasons underneath. If you have not said, it does not guess; silence stays silence. A couple, a classroom, a game table, one person thinking out loud — same room.</p>
+        <p class="lede">An ordinary conversation is invisible: you remember the loudest line and mistake agreement for sameness. Here the shape goes on the table — where each person stands, what they argue for and what they can hear, which reasons do the work, and where the real gap is. The widget moves with the talk, on every phone at once; the facilitator’s guesses arrive as dashed ghosts to confirm or throw away. Nobody gets flattened into a type, a vote, or a winner.</p>
+        <p class="lede" data-sx-sex-only><strong>Sexcapades maps ~400 kinks.</strong> You rate each one for giving and for receiving; when a partner rates theirs, the app overlays your two maps and colors every topic by how you match.</p><p class="lede" data-sx-vanilla-only><strong>This map covers its topics.</strong> You rate each one on its poles; when a partner rates theirs, the app overlays your two maps and colors every topic by how you match.</p>
+        <div class="actions">
+          <a class="button primary" href="/#app/listview" rel="noopener noreferrer">
+            Start in the Hot list
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <a class="button" href="/hosted/app.html#app/import" rel="noopener noreferrer">Compare hypermaps</a>
+          <div class="dropdown" id="start-dropdown">
+            <button class="button dropdown-trigger" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="start-menu">
+              Start
+              <svg class="caret" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <div class="dropdown-menu" id="start-menu" role="menu">
+              <a href="/#app/listview" rel="noopener noreferrer" role="menuitem">Hot list</a>
+              <a href="/hosted/app.html#app/import" rel="noopener noreferrer" role="menuitem">Import Hypermap</a>
+              <a href="/#app/scan" rel="noopener noreferrer" role="menuitem">Scan</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="map-mark" aria-hidden="true">
+        <svg viewBox="0 0 280 280" role="img">
+          <circle class="orbit" cx="140" cy="140" r="104" fill="none" stroke-width="1" stroke-dasharray="3 8" />
+          <g class="spoke" fill="none" stroke-width="2">
+            <path d="M140 140L140 38"/><path d="M140 140L229 89"/><path d="M140 140L232 191"/><path d="M140 140L140 242"/><path d="M140 140L52 191"/><path d="M140 140L51 89"/>
+          </g>
+          <circle class="core" cx="140" cy="140" r="43" stroke-width="5"/>
+          <circle class="node cyan" cx="140" cy="38" r="15"/>
+          <circle class="node green" cx="229" cy="89" r="15"/>
+          <circle class="node yellow" cx="232" cy="191" r="15"/>
+          <circle class="node cyan" cx="140" cy="242" r="15"/>
+          <circle class="node red" cx="52" cy="191" r="15"/>
+          <circle class="node green" cx="51" cy="89" r="15"/>
+          <circle cx="140" cy="140" r="8" fill="var(--cyan)"/>
+        </svg>
+      </div>
+    </section>
+
+    <section class="steps-section" aria-label="Fastest solo start"><div class="section-heading"><h2>Fastest bang-for-buck solo start</h2><p>Open Session, use <strong>Copy prompt for AI</strong>, and paste it into an LLM. That is a legitimate solo start — no partner, no room, no rating homework first; the conversation itself gathers your positions.</p></div></section>
+    <section class="steps-section" aria-label="Capades connector setup"><div class="section-heading"><h2>Hosting a room? Add the Capades connector once</h2><p>The paste above needs no setup at all. If you want to <strong>host</strong> — your AI moving every phone&rsquo;s widget live as the conversation turns — add the <strong>Capades connector</strong> once, in your own AI account. Guests never set up anything; they scan a QR code. There is no Capades account and no email — the consent page is anonymous. Once it is added, start a chat with the connector switched on and paste the room prompt from <strong>Copy prompt for AI</strong>.</p><p><label for="qs-mcp-llm-select"><strong>Which AI are you connecting?</strong></label> <select id="qs-mcp-llm-select" data-mcp-llm-select><option value="chatgpt" selected>ChatGPT</option><option value="claude">Claude</option><option value="gemini">Gemini</option><option value="grok">Grok *</option><option value="mistral">Mistral Vibe *</option><option value="perplexity">Perplexity</option><option value="muse">Muse</option></select></p>
+<div data-mcp-llm-panel="chatgpt"><p>ChatGPT on the web (not the mobile apps): open <strong>Plugins</strong> &rarr; <strong>Add</strong> &rarr; <strong>Add custom MCP server</strong>. Name it Capades, paste <code>https://capades.io/mcp</code>, choose <strong>OAuth</strong>, accept the risk warning, create and install it. Enable the plugin in your chat and allow its tools.</p></div>
+<div data-mcp-llm-panel="claude" hidden><p>Claude on the web: <strong>Customize &rarr; Connectors</strong> &rarr; <strong>Add</strong> &rarr; <strong>Add custom connector</strong>. Name it Capades, paste <code>https://capades.io/mcp</code>, keep the sign-in settings Claude detects, and complete any Connect step. Switch it on from the <strong>+</strong> menu in your chat.</p></div>
+<div data-mcp-llm-panel="gemini" hidden><p>Gemini on the web: <strong>Settings &rarr; Connected Apps</strong> &rarr; <strong>Add a custom app</strong>, paste <code>https://capades.io/mcp</code>, and follow the sign-in. In your chat, type <strong>@</strong> and pick Capades.</p></div>
+<div data-mcp-llm-panel="grok" hidden><p>On grok.com: <strong>Connectors</strong> &rarr; <strong>New Connector</strong> &rarr; <strong>Custom</strong>, paste <code>https://capades.io/mcp</code>, and complete the authentication Grok asks for.</p></div>
+<div data-mcp-llm-panel="muse" hidden><p>In Muse&rsquo;s connector settings, add a <strong>custom connector</strong> for a remote MCP server, name it Capades, and give it <code>https://capades.io/mcp</code>. Approve the connection and enable the Capades tools in your chat.</p></div>
+<div data-mcp-llm-panel="mistral" hidden><p>Mistral Vibe (formerly Le Chat), free plan included: at chat.mistral.ai open <strong>Connectors</strong> &rarr; <strong>+ Add Connector</strong> &rarr; <strong>Custom MCP Connector</strong> tab, name it Capades, paste <code>https://capades.io/mcp</code>, click <strong>Connect</strong>, and complete the authentication. Enable it from the <strong>+</strong> / Tools menu in your chat.</p></div>
+<div data-mcp-llm-panel="perplexity" hidden><p>Perplexity (Pro, Max, or Enterprise): <strong>Plugins</strong> &rarr; <strong>Add custom &rarr; Add MCP connector &rarr; Remote</strong>, name it Capades, paste <code>https://capades.io/mcp</code>, set Authentication to OAuth and Transport to Streamable HTTP, tick the acknowledgement, <strong>Add as plugin</strong>, then open its card to sign in.</p></div>
+<p>* Preferred for 18+ applications &mdash; Grok and Mistral Vibe publish no blanket ban on adult content between adults, though both still moderate and neither is a guarantee.</p>
+<p><strong>About the warning screens:</strong> every AI service shows its own caution when you add <em>any</em> connector it has not reviewed — that warning is about connectors in general, not about Capades in particular. In plain English, this one can show topics and move widgets in rooms you connect, highlight reasons, propose ghost ratings for people to confirm, and record ratings a person moves or explicitly authorizes. It cannot create an account for you (there are none), read ratings outside connected rooms, or record anything inferred without confirmation. Disconnect it in your AI account at any time and it can do nothing at all. Full per-AI detail is in the <a href="/hosted/companion.html#mcp-connector-setup" rel="noopener noreferrer">Capades Companion</a> — and if you would rather not connect anything yet, the paste-back door above asks for no trust at all: feel the room first, connect later if you want to host.</p></div></section>
+    <section class="steps-section" aria-labelledby="steps-title">
+      <div class="section-heading">
+        <h2 id="steps-title">Three steps</h2>
+        <p class="time">~3 min to first projection · ~20 min to a core map</p>
+      </div>
+
+      <div class="steps">
+        <article class="step">
+          <span class="step-number">01</span>
+          <h3>Open the Hot list</h3>
+          <p>The Hot list opens in <strong>Guided Ladder</strong> mode — one ordered stream organized into real profile phases, with a category tag under every topic. Switch to <strong>By Category</strong> anytime to browse the full outline freely.</p>
+          <p data-sx-sex-only>In By Category view, 7 of the 18 categories split into subcategories (44 in total). Tap any heading (<strong>›</strong>) to expand all of its topics in place.</p>
+          <p data-sx-vanilla-only>In By Category view, categories split into subcategories where applicable. Tap any heading (<strong>›</strong>) to expand all of its topics in place.</p>
+          <p><strong>Already have a sync card?</strong> Use Scan in the app to import it — from the physical card or a QR photo someone sends you. You can also upload any exported file directly (SVG, PNG, PDF, or sync card).</p>
+          <a class="text-link" href="/#app/listview" rel="noopener noreferrer">Go to the Hot list <span aria-hidden="true">→</span></a>
+        </article>
+
+        <article class="step">
+          <span class="step-number">02</span>
+          <h3>Climb the phases at your pace</h3>
+          <p data-sx-sex-only>Every topic has two sliders: <strong>give</strong> sits above the topic’s line, <strong>receive</strong> below it. Drag either one to set how much you want that side of it — the scale runs from Not Interested through Curious about to Want to do, and you can also flag a topic Hard Limit or Fantasy-only.</p>
+          <p data-sx-vanilla-only>Every topic presents its rating sliders or polygon canvas. Drag to set your position and receptivity across each pole or dimension — the scale runs from Not Interested through Curious about to Strongly aligned, and you can also flag Hard Limits or nuanced preferences.</p>
+          <ul>
+            <li id="step2-first-ladder"><strong>Phase 1 — First Ladder:</strong> start with the top greedy-orthogonal topics to unlock your first archetype projection.</li>
+            <li data-sx-sex-only><strong>Phase 2 — Core map:</strong> round-robin fault-line topics balance all 18 categories (3 per category) in about 18 minutes for an accurate projection and partner-ready map.</li>
+            <li data-sx-vanilla-only><strong>Phase 2 — Core map:</strong> round-robin fault-line topics balance every category (3 per category) for an accurate projection and partner-ready map.</li>
+            <li><strong>Phase-aware progress bar:</strong> ticks light up only when you actually finish each phase’s topics, even if you explore out of order in By Category view.</li>
+          </ul>
+        </article>
+
+        <article class="step">
+          <span class="step-number">03</span>
+          <h3>Compare with a partner</h3>
+          <p data-sx-sex-only>Import a partner’s hypermap (step 1) and the app combines both profiles into one: each cross-pairing is scored by fit — your give against their receive, and their give against your receive — and colored by the result. Solo? Scribe generates stories and story guides from just your profile.</p><p data-sx-vanilla-only>Import a partner’s hypermap (step 1) and the app combines both profiles into one: each cross-pairing is scored by fit — your positions against theirs, pole by pole — and colored by the result. Solo? Scribe generates an informed discussion from just your profile.</p>
+          <p>When you’re done rating, use the single centered button in the header to save: with no profile loaded it reads “Create profile from ratings”; with a profile loaded it reads “Submit what you’ve got” and saves edits to that same profile.</p>
+          <div class="legend" aria-label="Comparison color key">
+            <span class="legend-item"><span class="dot green"></span>Overlap</span>
+            <span class="legend-item"><span class="dot yellow"></span>Discuss</span>
+            <span class="legend-item"><span class="dot red"></span>Hard no</span>
+          </div>
+        </article>
+      </div>
+
+      <div class="completion-cta" aria-label="Choose your next step">
+        <a class="button primary next-step" href="/hosted/app.html#app/import" rel="noopener noreferrer">
+          Compare Hypermaps
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+      </div>
+
+      <aside class="normalization-tip" aria-label="Did you know?">
+        <p class="mini-label">Did you know?</p>
+        <p>Every topic has an About button. It shows how common that kink is<span data-sx-sex-only> and links to Reddit, FetLife, and Discord communities for it</span><span data-sx-vanilla-only>.</span></p>
+      </aside>
+
+      <aside class="quick-tips" aria-label="Good to know">
+        <p class="mini-label">Good to know</p>
+        <ul>
+          <li>First Ladder unlocks your first archetype projection; Phase 2 balances every category round-robin to 3 per category; deeper phases and the full map follow in signal order.</li>
+          <li>New in 3.5: touch targets are now a comfortable 44px and dialogs are cleaner throughout.</li>
+        </ul>
+      </aside>
+    </section>
+
+    <section class="phases-section" id="profile-phases" aria-labelledby="phases-title">
+      <div class="section-heading">
+        <h2 id="phases-title">Your profile in phases</h2>
+        <p class="time">Stop at any phase</p>
+      </div>
+      <p class="phases-lede" id="phases-lede">You don’t need to rate the whole map in one sitting. Guided Ladder feeds topics in real phases—matching the ticks on the phase-aware progress bar—so every minute unlocks a clearer profile.</p>
+
+      <div class="phases-grid is-three" id="phases-grid">
+        <article class="phase-card">
+          <div class="phase-head">
+            <span class="phase-num">Phase 01</span>
+            <span class="phase-tag">First Ladder</span>
+          </div>
+          <h3>First archetype projection</h3>
+          <p class="phase-metric">Top topics · ~3 min</p>
+          <p class="phase-body">Rate the top greedy orthogonal topics chosen to separate the map’s archetypes in the fewest steps. Enough for your first “Which archetype am I?” projection.</p>
+        </article>
+        <article class="phase-card">
+          <div class="phase-head">
+            <span class="phase-num">Phase 02</span>
+            <span class="phase-tag">3/cat · round-robin</span>
+          </div>
+          <h3>Accurate projection &amp; core map</h3>
+          <p class="phase-metric">Balanced across all categories</p>
+          <p class="phase-body">Draws the sharpest pole splits (fault lines) round-robin across every category until each branch has 3 topics. Locks in an accurate archetype projection and a partner-ready core map.</p>
+        </article>
+        <article class="phase-card">
+          <div class="phase-head">
+            <span class="phase-num">Phase 03</span>
+            <span class="phase-tag">Full map</span>
+          </div>
+          <h3>Complete map</h3>
+          <p class="phase-metric">All topics</p>
+          <p class="phase-body">Every topic on the map rated down through the popularity and alphabetical tail—maximum Personal Depth Factor and zero blind spots in partner overlays.</p>
+        </article>
+      </div>
+
+      <aside class="cascade-box" aria-label="How Guided Ladder orders topics">
+        <p class="mini-label">How Guided Ladder orders topics</p>
+        <ol class="cascade-steps" id="cascade-list">
+          <li class="cascade-step"><span class="cascade-rank">01</span><div class="cascade-copy"><strong>Greedy orthogonal first ladder</strong> — separates every headline archetype from every other in the fewest ratings.</div></li>
+          <li class="cascade-step"><span class="cascade-rank">02</span><div class="cascade-copy"><strong>Branch round-robin pole splits</strong> — balances every category evenly (to 3/cat, then 6/cat), drawing each branch’s sharpest archetype fault lines first.</div></li>
+          <li class="cascade-step"><span class="cascade-rank">03</span><div class="cascade-copy"><strong>Popularity</strong> — remaining topics ordered globally by community rating volume so widely relevant ones surface first.</div></li>
+          <li class="cascade-step"><span class="cascade-rank">04</span><div class="cascade-copy"><strong>Alphabetical</strong> — deterministic tie-breaker for the long tail so rows never jump while you rate.</div></li>
+        </ol>
+      </aside>
+    </section>
+
+    <section class="payoff" aria-labelledby="doors-title">
+      <div class="payoff-intro">
+        <h2 id="doors-title">Two doors in — and a thirty-second start</h2>
+        <p><strong>Interview Me</strong> is the fast start: straight to the Steward talking about the map, case-first, ghost guesses to confirm. No tour, no rating marathon.</p>
+        <p><strong>Paste-back receipts</strong> are the zero-trust door: talk to any AI anywhere, paste the receipt back, your map updates — no account, no connector, no key. The <strong>Capades connector</strong> is the full-room door: a host adds it once to their own AI chat (no Capades account; anonymous profile; ratings only in rooms they connect; disconnect anytime), and the facilitator can then move every phone’s widget live, and the room setup (Guide/Moderate/Participate, form, operation, agenda order, timing, length) stays live too — change it mid-room without a fresh prompt; only replacing the guide or brief or raising explicitness waits for the host's Allow — exploring topics and agenda changes never do. <strong>Guests set up nothing</strong> — scan the QR, choose which profile on your phone joins, and enter. Already in the app, use <strong>Scan room QR to join</strong> in Stager or Session so your saved profiles are offered instead of a fresh guest. Bringing your own AI key is supported for advanced in-panel generation, but it is not the recommended path; the two doors are.</p>
+        <p><strong>Session</strong> is the room itself: host creates, shares the QR, starts, and steps next/back; guests see the widget, the silent Stay/Next/Suggest nudge, and Leave, with agenda and roster behind one Room details disclosure and the safety suite below as its own section. If the discussion invents a question the map does not have, the facilitator may propose it as a real topic with a real widget, surfacing directly on every phone — the host can veto it, and any participant may afterward promote it into their own local skin, marked “yours.” In a large room the host chooses age/cognitive or viewpoint (complementary, same, or mixed) and a target size, then splits everyone into subgroups, each with its own facilitator chat AI; ratings pool only from group-shared opt-ins, and reconvening brings the whole room back to discuss across groups. At reconvene, proposed topics and breadcrumb reasons found in subgroups filter toward canonical only by explicit opt-in — the holding phone ticks to offer, the host ticks again for a candidate packet — and nothing becomes canonical without the usual review. <strong>Host and co-hosts:</strong> select Host with the radio in Stager (top, Recording-as) and check Co-hosts; in the room, order is Host first, checked co-hosts next. Co-hosts can advance, admit, set facilitator mode, and private-word, and inherit first — never host-only sharing. <strong>Private word:</strong> the host, a checked co-host, or a subgroup cofacilitator can send one participant a sealed private word — a quiet correction instead of a public callout, or private information for one player — and they can reply on the same channel; it is never broadcast and never enters the room record. With a host voice account, guests join remote voice from their phones — whole room together, subgroup-only during breakout, whole room again on reconvene. Free is a roster of up to five and public Discord voice. Past five, a registration window is $5 once for 30 days of enrollment on one roster, aimed at groups of twenty to twenty-five. A private Discord voice room is $5 once for 30 days for smaller groups. Churches and large groups over twenty-five are $25 a month: longer enrollment, a private voice room, and subgroup channels included. The host or organization pays; members never pay individually. Private rooms sit under a collapsed “Private rooms” category and are invisible to non-members, so they do not flood the public channel list; subgroup channels inherit the privacy, reconvening removes them, and an expired window closes the room.</p>
+      </div>
+    </section>
+
+    <section class="payoff" aria-labelledby="payoff-title">
+      <div class="payoff-intro">
+        <h2 id="payoff-title">What you get</h2>
+        <p data-sx-sex-only>Your saved ratings feed two tools: Scribe turns a profile into a story or scene prompt, and Setter turns two profiles into a plan for negotiating play. Session adds check-in timers and emergency contacts to help keep play safer.</p><p data-sx-vanilla-only>Your saved ratings feed two tools: Scribe turns a profile into an informed discussion, and Setter turns two profiles into a discussion agreement.</p>
+      </div>
+
+      <div class="output-examples">
+        <article class="output-example">
+          <p class="mini-label">Example output · Scribe</p>
+          <h3>An opening</h3>
+          <p>Two positions, one question. “The map says we agree here,” she said, “and part here. Let’s start where we part.”</p>
+        </article>
+
+        <article class="output-example">
+          <p class="mini-label">Example output · Setter</p>
+          <h3 data-sx-sex-only>A scene you can actually use</h3><h3 data-sx-vanilla-only>A discussion agreement you can actually use</h3>
+          <ul>
+            <li data-sx-sex-only>Choose a safeword and agree on the pace before you begin.</li><li data-sx-vanilla-only>Agree on ground rules before you begin.</li>
+            <li>Start with the strongest shared interest from both maps.</li>
+            <li data-sx-sex-only>Pause for a check-in before raising the intensity.</li><li data-sx-vanilla-only>Pause for a check-in before moving to a harder topic.</li>
+          </ul>
+        </article>
+      </div>
+
+      <aside class="quick-tips" aria-label="What you can do with your results">
+        <h3 class="take-results-heading"><a href="/hosted/companion.html#share-and-export" rel="noopener noreferrer">Take your results with you.</a></h3>
+        <ul>
+          <li><a class="guide-link" href="/#companion#sharing-and-export" rel="noopener noreferrer"><strong>.CapadesIO (recommended)</strong></a> — preferred for sharing, waving, and backing up your profile; compact JSON data with no scripts, safe to open anywhere.</li>
+          <li><a class="guide-link" href="/#companion#sharing-and-export" rel="noopener noreferrer"><strong>PNG</strong></a> — optional visual snapshot to show your map to a room or archive; your profile is embedded, so keeping the original PNG keeps your profile.</li>
+          <li><a class="guide-link" href="/#companion#sharing-and-export" rel="noopener noreferrer"><strong>SVG / SVGZ</strong></a> — interactive scalable map with hover tooltips that matches the app viewport.</li>
+          <li><a class="guide-link" href="/#companion#sharing-and-export" rel="noopener noreferrer"><strong>PDF</strong></a> — best for printing or sharing as a fixed document.</li>
+          <li><a class="guide-link" href="/#companion#sharing-and-export" rel="noopener noreferrer"><strong>Sync cards</strong></a> — best for handing to someone in person; they scan the QR with the app to import your profile.</li>
+          <li class="important-note"><a class="guide-link" href="/#companion#sharing-safely" rel="noopener noreferrer"><strong>Important:</strong></a> Chat apps (WhatsApp, Telegram, Discord, etc.) strip a PNG’s embedded profile data when it’s sent as a photo. To share an importable profile, send your <strong>.CapadesIO</strong> file (or send the original export as a file attachment, not as a chat-app photo).</li>
+        </ul>
+      </aside>
+    </section>
+
+    <section class="bottom" aria-label="Privacy and resources">
+      <div class="privacy">
+        <p class="mini-label">Privacy</p>
+        <h2>Your map stays with you.</h2>
+        <p><strong>No account.</strong> Your profile lives on your device and is exported in one of several formats when you choose to share. Paste-back asks for no trust at all; the connector, if a host adds it, touches only rooms they bind and can be disconnected anytime.</p>
+      </div>
+
+      <div class="more">
+        <p class="mini-label">Keep exploring</p>
+        <h2>More Sexcapades</h2>
+        <div class="resource-links">
+          <a href="/#app" rel="noopener noreferrer">Full app</a>
+          <a href="/#companion" rel="noopener noreferrer">Full Companion</a>
+        </div>
+      </div>
+    </section>
+
+    <p class="fine-print">Advanced users only: the Layout Editor can rearrange the map’s layout and is easy to make a mess with — open it with Ctrl+Shift+L, or triple-tap the center node on touch screens.</p>
+
+    <footer>
+      <div class="footer-help">
+        <p>Need a hand?</p>
+        <a href="/hosted/faq.html">FAQ &amp; Troubleshooting</a>
+        <p>Confused by a term? See the <a href="/hosted/glossary.html">Sexcapades Glossary</a>.</p>
+        <p>The room has songs, too — culture, not manual: <a href="/songbook/">the Songbook</a>.</p>
+        <a href="mailto:help@sexcapades.io" data-sx-sex-only>✉️ help@sexcapades.io</a>
+        <p class="build-tag">Build 2026-12-21_2128</p>
+      </div>
+      
+    </footer>
+  </main>
+
+  <script defer="" src="quickstart-assets/quickstart.js"></script>
+
+  
+
+<div class="visitor-odometer-wrap" style="text-align:center;margin:20px 0;">
+  <div class="visitor-odometer" title="Unique visitors to Sexcapades" style="display:inline-flex;align-items:center;gap:8px;font-size:0.85rem;color:#a6bbb7;">
+    <div class="odometer-digits" id="odometer-digits-QS" style="display:inline-flex;gap:2px;"></div>
+    <span style="opacity:0.7;">explorers</span>
+  </div>
+</div>
+
+
+
+<script>
+(function(){document.querySelectorAll('[data-mcp-llm-select]').forEach(function(sel){function show(){var v=sel.value;var scope=sel.closest('section')||document;scope.querySelectorAll('[data-mcp-llm-panel]').forEach(function(panel){panel.hidden=panel.getAttribute('data-mcp-llm-panel')!==v;});}sel.addEventListener('change',show);show();});})();
+</script>
+</body>
+</html>

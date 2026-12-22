@@ -334,6 +334,36 @@
     var normalizeAgenda = _agenda.normalizeAgenda,
         agendaQuestions = _agenda.agendaQuestions,
         agendaStepForTopic = _agenda.agendaStepForTopic,
+        formatEstimate = _agenda.formatEstimate,
+        agendaOrderedTopicIds = _agenda.agendaOrderedTopicIds,
+        agendaTimingPlan = _agenda.agendaTimingPlan,
+        reallocateAgendaTimings = _agenda.reallocateAgendaTimings,
+        agendaSessionElapsedSec = _agenda.agendaSessionElapsedSec,
+        createAgendaClockState = _agenda.createAgendaClockState,
+        agendaClockElapsed = _agenda.agendaClockElapsed,
+        agendaActorKind = _agenda.agendaActorKind,
+        agendaClockTransition = _agenda.agendaClockTransition,
+        agendaClockVoiceAction = _agenda.agendaClockVoiceAction,
+        agendaClockStateForSession = _agenda.agendaClockStateForSession,
+        applyAgendaClockToSession = _agenda.applyAgendaClockToSession,
+        agendaClockVoice = _agenda.agendaClockVoice,
+        agendaClockControl = _agenda.agendaClockControl,
+        agendaAdvanceDecision = _agenda.agendaAdvanceDecision,
+        REVIEW_LONG_PRESS_MS = _agenda.REVIEW_LONG_PRESS_MS,
+        classifyPress = _agenda.classifyPress,
+        reviewNavGesture = _agenda.reviewNavGesture,
+        reviewNavGestureHints = _agenda.reviewNavGestureHints,
+        tallyAgendaSignals = _agenda.tallyAgendaSignals,
+        agendaActorForSession = _agenda.agendaActorForSession,
+        agendaPreviewState = _agenda.agendaPreviewState,
+        previewAgendaTopic = _agenda.previewAgendaTopic,
+        clearAgendaPreview = _agenda.clearAgendaPreview,
+        refreshAgendaTimingPlan = _agenda.refreshAgendaTimingPlan,
+        focusPreviewedTopic = _agenda.focusPreviewedTopic,
+        proposeAgendaAdvance = _agenda.proposeAgendaAdvance,
+        authorizeAgendaAdvance = _agenda.authorizeAgendaAdvance,
+        dismissAgendaAdvance = _agenda.dismissAgendaAdvance,
+        recordAgendaSignal = _agenda.recordAgendaSignal,
         FOCUS_OPEN = _agenda.FOCUS_OPEN, FOCUS_CLOSE = _agenda.FOCUS_CLOSE,
         REASONS_OPEN = _agenda.REASONS_OPEN,
         REASONS_CLOSE = _agenda.REASONS_CLOSE,
@@ -2164,6 +2194,7 @@
     function directOnly(kind) {
         return ["voice","whisper","private-ask","private-answer",
             "lost-signal","pulse","flow","flow-confirm","carryback","decision",
+            "agenda-signal",
             "ix-request","ix-offer",
             "profile-sync"].includes(kind);
     }
@@ -2727,6 +2758,72 @@
                     senderId: env.from });
                 break;
             }
+            case "agenda-signal": {
+                /* Aggregate only: sealed pairwise to the host,
+                   latest signal per seat, tally rendered without
+                   names. Never moves the room. */
+                var asSender = this.members[env.from];
+                if (!asSender || !asSender.admitted ||
+                    env.to !== this.me) break;
+                if (breakoutActive(this)) {
+                    var asGroup = breakoutGroupFor(this, env.from);
+                    if (!asGroup ||
+                        asGroup.facilitatorId !== this.me) break;
+                } else if (this.role !== "host") break;
+                if (["ready-to-move", "stay", "return-live"]
+                        .indexOf(msg.signal) < 0) break;
+                recordAgendaSignal(this, env.from, {
+                    signal: msg.signal,
+                    direction: Number(msg.direction) || 0,
+                    targetTopicId: msg.targetTopicId
+                        ? String(msg.targetTopicId).slice(0, 64)
+                        : null
+                });
+                renderLive(true);
+                break;
+            }
+            case "facilitator-text": {
+                /* Chat echo of spoken facilitator words,
+                   host/facilitator authority only. */
+                var ftAuthority = env.from === this.hostId ||
+                    (breakoutActive(this) && ownBreakoutGroup(this) &&
+                     env.from ===
+                         ownBreakoutGroup(this).facilitatorId);
+                if (!ftAuthority) break;
+                if (this.role !== "host" && !this.admitted) break;
+                var ftText = String(msg.text || "")
+                    .trim().slice(0, 1200);
+                if (!ftText) break;
+                this.roomMessages = this.roomMessages || [];
+                if (msg.clientId && this.roomMessages.some(
+                        function (m) {
+                            return m.clientId === msg.clientId;
+                        })) break;
+                this.roomMessages.push({
+                    clientId: msg.clientId || null,
+                    name: "Facilitator", text: ftText,
+                    facilitator: true, at: msg.at || null });
+                if (this.roomMessages.length > 50) {
+                    this.roomMessages =
+                        this.roomMessages.slice(-50);
+                }
+                renderLive(true);
+                break;
+            }
+            case "review-live": {
+                /* Host decree: every phone returns to live.
+                   Local review/preview only is cleared; focus
+                   itself is untouched. */
+                var rlAuthority = env.from === this.hostId ||
+                    (breakoutActive(this) && ownBreakoutGroup(this) &&
+                     env.from ===
+                         ownBreakoutGroup(this).facilitatorId);
+                if (!rlAuthority || !this.admitted &&
+                    this.role !== "host") break;
+                clearAgendaPreview(this);
+                renderLive(true);
+                break;
+            }
             case "lost-signal": {
                 // Aggregate only: sender identity is used solely
                 // to dedupe within the window, kept in memory,
@@ -3197,6 +3294,25 @@
                     if (target && !target.admitted && !admissionGate(this,msg.who,false).manual) this.admit(msg.who);
                 } else if (msg.action === "facilitator_mode") {
                     if (FACILITATOR_MODES[msg.mode]) setFacilitatorMode(msg.mode);
+                } else if (msg.action === "agenda_clock_reset") {
+                    /* Confirm happened on the co-host phone. */
+                    var clockT = agendaClockControl(this, "reset",
+                        { actor: "host", confirmed: true });
+                    if (clockT.ok) {
+                        this._agendaClockHostStarted = false;
+                        relayAgendaClock(this, "reset");
+                        status("Agenda clock reset by co-host.");
+                        renderLive(true);
+                    }
+                } else if (msg.action === "agenda_advance_allow") {
+                    authorizeAgendaAdvance(this).then(function () {
+                        renderLive(true);
+                    });
+                } else if (msg.action === "agenda_advance_dismiss") {
+                    dismissAgendaAdvance(this);
+                    renderLive(true);
+                } else if (msg.action === "bring_all_live") {
+                    bringAllLive();
                 }
                 break;
             }
@@ -3239,24 +3355,24 @@
                 break;
             }
             case "whisper": {
-                // Private word: pairwise sealed to this phone only.
-                // Sender must be the host, my subgroup facilitator,
-                // or (when I am host/facilitator) a participant
-                // replying. Anyone else is dropped, never shown.
+                // Private word: pairwise sealed to this phone
+                // only. Any admitted seat may send one (the
+                // unified Respond follow-up is audience-to-
+                // audience too, Jason 2026-12-21); unadmitted
+                // or unknown senders are dropped, never shown.
+                // Veiled senders arrive as "a participant".
                 if (env.to !== this.me) break;
                 var wText = String(msg.text || "").trim().slice(0, 1000);
                 if (!wText) break;
                 var wGroup = breakoutActive(this) ? ownBreakoutGroup(this) : null;
                 var wFromAuthority = env.from === this.hostId || isCohost(this, env.from) ||
                     (wGroup && env.from === wGroup.facilitatorId);
-                var wReply = (this.role === "host" || isCohost(this) || isBreakoutFacilitator(this)) &&
-                    this.members[env.from] && this.members[env.from].admitted &&
-                    (!breakoutActive(this) || this.role === "host" ||
-                     (wGroup && wGroup.memberIds.indexOf(env.from) >= 0));
-                if (!wFromAuthority && !wReply) break;
+                var wSender = this.members[env.from];
+                var wAdmitted = env.from === this.hostId ||
+                    !!(wSender && wSender.admitted);
+                if (!wAdmitted) break;
                 this.whispers = this.whispers || [];
                 if (msg.clientId && this.whispers.some(function (w) { return w.clientId === msg.clientId; })) break;
-                if (msg.question && !wFromAuthority) break;
                 if (msg.replyTo && (msg.question || !this.whispers.some(function (w) {
                     return w.mine && w.question && w.from === env.from && w.clientId === msg.replyTo;
                 }))) break;
@@ -6295,17 +6411,7 @@
             agendaSlotEl.addEventListener("click", function (ev) {
                 var t = ev.target;
                 if (!t || !t.matches || !ui.session) return;
-                if (t.matches("[data-room-advance]")) {
-                    if (ui.session.role === "host") advance();
-                    else sendCohostIntent("advance", { dir: 1 });
-                } else if (t.matches("[data-room-back]")) {
-                    if (ui.session.role === "host") advance(-1);
-                    else sendCohostIntent("advance", { dir: -1 });
-                } else if (t.matches("[data-room-agenda-focus]")) {
-                    var tid = t.getAttribute("data-room-agenda-focus");
-                    if (tid && ui.session.role === "host") focusTopic(tid, { source: "host" });
-                    else if (tid) sendCohostIntent("focus_topic", { topicId: tid });
-                }
+                handleAgendaControlClick(t);
             });
         }
         card.addEventListener("click", function (ev) {
@@ -6390,6 +6496,84 @@
             stepLocalReview(ui.session, dx < 0 ? 1 : -1);
             renderLive(true);
         }, { passive: true });
+        /* Review-nav press layer (Jason, 2026-12-21): tap =
+           local review for everyone; long-press host/co-host =
+           move-room / bring-all-live decree; long-press
+           audience = aggregate signal. The fill span charges
+           over REVIEW_LONG_PRESS_MS so the layer is visible
+           and deliberate; the click after a long-press is
+           suppressed so it cannot also tap. */
+        var reviewPress = null;
+        function reviewPressControl(t) {
+            if (!t || !t.closest) return null;
+            var btn = t.closest("[data-room-review-prev]," +
+                "[data-room-review-next],[data-room-review-live]");
+            if (!btn || btn.disabled) return null;
+            return { btn: btn,
+                control: btn.matches("[data-room-review-prev]")
+                    ? "previous"
+                    : btn.matches("[data-room-review-next]")
+                    ? "next" : "return-live" };
+        }
+        function endReviewPress(fire) {
+            if (!reviewPress) return;
+            var press = reviewPress;
+            reviewPress = null;
+            if (press.timer != null) clearTimeout(press.timer);
+            var fill = press.btn.querySelector(
+                "[data-room-press-fill]");
+            if (fill) {
+                fill.style.transition = "none";
+                fill.style.width = "0%";
+            }
+            press.btn.removeAttribute("data-room-pressing");
+            if (fire) {
+                ui._reviewSuppressClickUntil = Date.now() + 700;
+                applyReviewNavGesture(press.control,
+                    classifyPress(Date.now() - press.at));
+            }
+        }
+        card.addEventListener("pointerdown", function (ev) {
+            var hit = reviewPressControl(ev.target);
+            if (!hit || !ui.session) return;
+            endReviewPress(false);
+            reviewPress = { btn: hit.btn, control: hit.control,
+                at: Date.now(), timer: null };
+            hit.btn.setAttribute("data-room-pressing", "1");
+            var fill = hit.btn.querySelector(
+                "[data-room-press-fill]");
+            if (fill) {
+                fill.style.display = "block";
+                fill.style.height = "3px";
+                fill.style.background = "currentColor";
+                fill.style.width = "0%";
+                fill.style.transition = "width " +
+                    REVIEW_LONG_PRESS_MS + "ms linear";
+                void fill.offsetWidth;
+                fill.style.width = "100%";
+            }
+            reviewPress.timer = setTimeout(function () {
+                endReviewPress(true);
+            }, REVIEW_LONG_PRESS_MS);
+        });
+        card.addEventListener("pointerup", function () {
+            if (reviewPress &&
+                classifyPress(Date.now() - reviewPress.at) ===
+                    "long-press") {
+                endReviewPress(true);
+            } else endReviewPress(false);
+        });
+        card.addEventListener("pointercancel", function () {
+            endReviewPress(false);
+        });
+        card.addEventListener("pointerleave", function (ev) {
+            if (reviewPress && ev.target === reviewPress.btn) {
+                endReviewPress(false);
+            }
+        }, true);
+        card.addEventListener("contextmenu", function (ev) {
+            if (reviewPressControl(ev.target)) ev.preventDefault();
+        });
         card.addEventListener("click", function (ev) {
             var t = ev.target;
             /* No Scribe-form / Setter / Carry branches here
@@ -6450,22 +6634,26 @@
                 return;
             }
             if (t.matches("[data-room-signal-reasons]")) { signalUndiscussedReasons(); return; }
-            if (t.matches("[data-room-review-prev]")) { stepLocalReview(ui.session, -1); renderLive(true); return; }
-            if (t.matches("[data-room-review-next]")) { stepLocalReview(ui.session, 1); renderLive(true); return; }
-            if (t.matches("[data-room-review-live]")) { setLocalReview(ui.session, null); renderLive(true); return; }
+            if (t.matches("[data-room-review-prev]," +
+                    "[data-room-review-next]," +
+                    "[data-room-review-live]")) {
+                /* Long-press already acted; swallow its click. */
+                if (Date.now() < (ui._reviewSuppressClickUntil || 0)) {
+                    return;
+                }
+                applyReviewNavGesture(
+                    t.matches("[data-room-review-prev]")
+                        ? "previous"
+                        : t.matches("[data-room-review-next]")
+                        ? "next" : "return-live", "tap");
+                return;
+            }
+            if (handleAgendaControlClick(t)) return;
             if (t.matches("[data-room-ghost-confirm]")) { confirmGhost(); return; }
             if (t.matches("[data-room-ghost-dismiss]")) { dismissGhost(); return; }
             var reasonBtn = t.closest ? t.closest("[data-room-reason]") : null;
             if (reasonBtn) { toggleInfluentialReason(reasonBtn); return; }
-            if (t.matches("[data-room-advance]")) {
-                if (ui.session.role === "host") advance();
-                else sendCohostIntent("advance", { dir: 1 });
-            }
-            else if (t.matches("[data-room-back]")) {
-                if (ui.session.role === "host") advance(-1);
-                else sendCohostIntent("advance", { dir: -1 });
-            }
-            else if (t.matches("[data-room-leave]")) leaveRoom();
+            if (t.matches("[data-room-leave]")) leaveRoom();
             else if (t.matches("[data-room-sync-keep]")) resolveSyncConflict(t.getAttribute("data-room-sync-keep"), false);
             else if (t.matches("[data-room-sync-take]")) resolveSyncConflict(t.getAttribute("data-room-sync-take"), true);
             else if (t.matches("[data-room-enroll-device]")) {
@@ -6492,27 +6680,12 @@
                 name: t.getAttribute("data-room-remove-name") });
             else if (t.matches("[data-room-use-window]")) useRoomWindow();
             else if (t.matches("[data-room-verify-window]")) verifyRoomWindow();
-            else if (t.matches("[data-room-focus-topic]")) {
-                var sel = card.querySelector("[data-room-focus-select]");
-                if (sel && sel.value) {
-                    if (ui.session.role === "host") focusTopic(sel.value, { source: "host" });
-                    else sendCohostIntent("focus_topic", { topicId: sel.value });
-                }
-            }
-            else if (t.matches("[data-room-agenda-focus]")) {
-                var agendaTid = t.getAttribute("data-room-agenda-focus");
-                if (agendaTid && ui.session) {
-                    if (ui.session.role === "host") focusTopic(agendaTid, { source: "host" });
-                    else sendCohostIntent("focus_topic", { topicId: agendaTid });
-                }
-            }
             else if (t.matches("[data-room-promote-topic]")) promoteCurrentProposedTopic();
             else if (t.matches("[data-room-veto-topic]")) { convRecord(function (ledger) { ledger.recordProposed({ state: "vetoed" }); }); vetoCurrentProposedTopic(); }
             else if (t.matches("[data-room-allow-config]")) allowPendingConfig();
             else if (t.matches("[data-room-reject-config]")) rejectPendingConfig();
             else if (t.matches("[data-room-allow-focus]")) allowPendingFocus();
             else if (t.matches("[data-room-reject-focus]")) rejectPendingFocus();
-            else if (t.matches("[data-room-timer]")) toggleAgendaTimer();
             else if (t.matches("[data-room-suggest-facilitator]")) {
                 var shownTid = displayedTopicId(ui.session);
                 if (shownTid) {
@@ -6634,14 +6807,11 @@
                             post: mcpPost });
                 }
             }
-            else if (t.matches("[data-av-hide],[data-av-swap],[data-av-fullscreen],[data-av-fullscreen-close],[data-av-voice],[data-av-park],[data-av-mail]")) {
+            else if (t.matches("[data-av-hide],[data-av-swap],[data-av-fullscreen],[data-av-fullscreen-close]")) {
                 var avAction = t.hasAttribute("data-av-hide") ? "hide"
                     : t.hasAttribute("data-av-swap") ? "swap"
                     : t.hasAttribute("data-av-fullscreen") ? "fullscreen"
-                    : t.hasAttribute("data-av-fullscreen-close")
-                        ? "fullscreen-close"
-                    : t.hasAttribute("data-av-voice") ? "voice"
-                    : t.hasAttribute("data-av-park") ? "park" : "mail";
+                    : "fullscreen-close";
                 if (typeof window !== "undefined" && window.SX &&
                         window.SX.sxAvatarStage) {
                     window.SX.sxAvatarStage.handle(avAction, t, card,
@@ -6649,14 +6819,6 @@
                             render: function () { renderLive(true); },
                             sendComment: sendRoomComment });
                 }
-            }
-            else if (t.matches("[data-flow-queue-question]")) {
-                var fqt = card.querySelector("[data-flow-question-text]");
-                var fqa = card.querySelector("[data-flow-question-audience]");
-                if (fqt && fqt.value.trim()) {
-                    queueFlowQuestion(fqt.value, fqa ? fqa.value : "group");
-                    fqt.value = "";
-                } else status("Write your question first.", true);
             }
             else if (t.matches("[data-flow-marker]")) {
                 sendMarker(t.getAttribute("data-flow-marker"));
@@ -6786,7 +6948,19 @@
                 else if (vto === "__steward__") togglePrivateHelp();
                 else if (vto === "__host_facilitator__")
                     status("Voice to host + facilitator is the room voice channel.", true);
-                else startPairVoice(vto === "__private_reply__" ? null : vto, false);
+                else if (vto === "__private_reply__" ||
+                        isPersonRecipient(vto)) {
+                    if (!(ui.session.voice &&
+                            ui.session.voice.enabled))
+                        status("Private voice is not " +
+                            "enabled in this room — send a " +
+                            "private word instead.", true);
+                    else startPairVoice(
+                        vto === "__private_reply__" ? null : vto,
+                        false);
+                }
+                else status("Voice is per person (or Steward " +
+                    "alone) — choose that recipient first.", true);
             }
             else if (t.matches("[data-room-bring-agent-copy]")) {
                 var bs = ui.session;
@@ -6805,6 +6979,64 @@
                     });
                 else status(prompt);
             }
+            else if (t.matches("[data-room-wrapup-text]")) {
+                openMessageTo(ui.session,
+                    t.getAttribute("data-room-wrapup-text"));
+            }
+            else if (t.matches("[data-room-wrapup-voice]")) {
+                if (!ui.pairVoice &&
+                        !(ui.session.voice &&
+                          ui.session.voice.enabled)) {
+                    status("Private voice is not enabled " +
+                        "in this room — text them instead.",
+                        true);
+                } else startPairVoice(
+                    t.getAttribute("data-room-wrapup-voice"),
+                    false);
+            }
+            else if (t.matches("[data-room-park-message]")) {
+                var pta = card.querySelector(
+                    "[data-room-whisper-text]");
+                var psel = card.querySelector(
+                    "[data-room-message-target]");
+                var pto = psel ? psel.value : "__park__";
+                if (!pta || !pta.value.trim()) {
+                    status("Write the question to park first.",
+                        true);
+                } else {
+                    queueFlowQuestion(pta.value, "group", {
+                        parked: true,
+                        forSeatId: isPersonRecipient(pto)
+                            ? pto : null });
+                    pta.value = "";
+                }
+            }
+            else if (t.matches("[data-room-mailbox-message]")) {
+                var bta = card.querySelector(
+                    "[data-room-whisper-text]");
+                var bsel = card.querySelector(
+                    "[data-room-message-target]");
+                var bto = bsel ? bsel.value : "";
+                var bmember = ui.session.members[bto];
+                if (!bta || !bta.value.trim()) {
+                    status("Write your question first.", true);
+                } else if (!isPersonRecipient(bto) ||
+                        !bmember || bmember.veil ||
+                        !(bmember.mailName ||
+                          bmember.agentInstalled)) {
+                    status("That person has no MCP agent " +
+                        "mailbox on record.", true);
+                } else {
+                    sendRoomComment("[MAILBOX QUESTION] For " +
+                        (bmember.name || "Guest") +
+                        " (MCP agent mailbox): " +
+                        bta.value.trim().slice(0, 500));
+                    status("Sent toward " +
+                        (bmember.name || "Guest") +
+                        "'s mailbox via their agent.");
+                    bta.value = "";
+                }
+            }
             else if (t.matches("[data-room-send-message],[data-room-send-message-question]")) {
                 var mta = card.querySelector("[data-room-whisper-text]");
                 var msel = card.querySelector("[data-room-message-target]");
@@ -6817,6 +7049,12 @@
                     sendRoomComment(mta.value, { source: "typed" }); mta.value = "";
                 } else if (mto === "__question_queue__") {
                     queueFlowQuestion(mta.value, "group"); mta.value = "";
+                } else if (mto === "__question_queue_private__") {
+                    queueFlowQuestion(mta.value, "private"); mta.value = "";
+                } else if (mto === "__park__") {
+                    queueFlowQuestion(mta.value, "group",
+                        { parked: true });
+                    mta.value = "";
                 } else if (mto === "__steward__") {
                     sendPrivateAsk(mta.value); mta.value = "";
                 } else {
@@ -7006,20 +7244,29 @@
             var t = ev.target;
             if (!ui.session || !t || !t.matches) return;
             if (t.matches("[data-room-message-target]")) {
-                var vbtn = card.querySelector("[data-room-send-message-voice]");
-                if (vbtn) vbtn.hidden = t.value === "__host_facilitator__" || t.value === "__whole_room__" || t.value === "__question_queue__";
-                var qbtn = card.querySelector("[data-room-send-message-question]");
-                if (qbtn) qbtn.hidden = !(t.value !== "__host_facilitator__" &&
-                    t.value !== "__steward__" && t.value !== "__whole_room__" && t.value !== "__question_queue__" && t.value !== "__private_reply__");
-                var pline = card.querySelector("[data-room-message-privacy]");
+                ui._respondTarget = t.value;
+                var person = isPersonRecipient(t.value);
+                var opt = t.options && t.selectedIndex >= 0
+                    ? t.options[t.selectedIndex] : null;
+                var show = function (sel, on) {
+                    var btn = card.querySelector(sel);
+                    if (btn) btn.hidden = !on;
+                };
+                show("[data-room-send-message-voice]",
+                    t.value === "__steward__" || person ||
+                    t.value === "__private_reply__");
+                show("[data-room-send-message-question]",
+                    person);
+                show("[data-room-park-message]",
+                    person ||
+                    t.value === "__question_queue__");
+                show("[data-room-mailbox-message]",
+                    person && opt &&
+                    opt.getAttribute("data-mailbox") === "1");
+                var pline = card.querySelector(
+                    "[data-room-message-privacy]");
                 if (pline) pline.textContent =
-                    t.value === "__steward__"
-                        ? "Steward AI: your words are never relayed to host or facilitator AI; only an anonymized aggregate signal (several/many, no names) if many ask."
-                    : t.value === "__whole_room__"
-                        ? "Whole room = everyone admitted sees it" + (ui.session && ui.session.veil ? " (anonymous, Veil on)." : ".")
-                    : t.value === "__host_facilitator__"
-                        ? "Host + facilitator AI = both see it. Recorded on your device and in your receipt."
-                        : "Private word = sealed to that one phone; never broadcast, never sent to AI.";
+                    respondPrivacyText(t.value, ui.session);
                 return;
             }
             if (t.matches("[data-room-heat-share]")) {
@@ -8123,6 +8370,366 @@
             relayClock(s, "goto", { step_index: stepIndex }).catch(function (e) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("10h-sentinel-room.js:9643", e); });
         }
     }
+
+    /* ---------- play-by-play integration (Jason, 2026-12-21) ----------
+       Row poke previews locally for everyone; only the deliberate
+       Focus action (host/co-host) moves the room and re-anchors
+       the server clock. The AI proposes an agenda advance; the
+       host authorizes. Sync/meander to a discussed or
+       outside-agenda topic stays free. Audience long-press is an
+       aggregate signal sealed to the host, never a move. */
+    function agendaCanFocusRoom(s) {
+        return agendaActorKind(agendaActorForSession(s)) === "host";
+    }
+    function agendaPreviewOpts(s, open) {
+        var preview = agendaPreviewState(s);
+        var elapsed = agendaSessionElapsedSec(s);
+        var total = null;
+        if (s && s.agenda) {
+            var ends = (s.agenda.steps || [])
+                .map(function (st) { return st.end; })
+                .filter(function (v) { return v != null; });
+            if (ends.length) total = Math.max.apply(null, ends);
+        }
+        return {
+            focusable: true, clock: true, open: !!open,
+            currentTopicId: s.focus ? s.focus.topicId : null,
+            currentStepIndex: s.focus ? s.focus.stepIndex : -1,
+            previewTopicId: preview.topicId,
+            canFocusRoom: agendaCanFocusRoom(s),
+            elapsedSec: elapsed,
+            sessionLengthSec: s.agendaSessionLengthSec || total,
+            pendingAdvance: s.pendingAgendaAdvance
+                ? Object.assign({}, s.pendingAgendaAdvance, {
+                    label: topicLabel(s.pendingAgendaAdvance.topicId) })
+                : null,
+            signalTally: (s.role === "host" ||
+                isBreakoutFacilitator(s))
+                ? tallyAgendaSignals(s.agendaSignals || {}) : null,
+            stepLabel: s.focus && s.agenda &&
+                s.agenda.topicIds.indexOf(s.focus.topicId) >= 0
+                ? "topic " +
+                  (s.agenda.topicIds.indexOf(s.focus.topicId) + 1) +
+                  " of " + s.agenda.topicIds.length +
+                  (s.focus.stepIndex >= 0 &&
+                   s.agenda.steps.length !== s.agenda.topicIds.length
+                    ? ", step " + (s.focus.stepIndex + 1) +
+                      " of " + s.agenda.steps.length : "")
+                : ""
+        };
+    }
+    function agendaClockResetHtml(s) {
+        if (!s || !s.agenda ||
+                (s.role !== "host" && !isCohost(s))) return "";
+        var clock = agendaClockStateForSession(s);
+        return '<div class="safety-row" data-room-agenda-clock-row>' +
+            '<span class="safety-hint" data-room-agenda-clock-state>' +
+            "Agenda clock: " + esc(clock.status) + "</span>" +
+            '<button type="button" class="action-btn" ' +
+            'data-room-agenda-clock-reset ' +
+            'data-ui-tooltip="Reset the agenda clock to zero. ' +
+            'Voice start starts/resumes it; voice stop pauses ' +
+            'it. Reset asks first and never moves the topic.">' +
+            "Reset agenda clock</button></div>";
+    }
+    function relayAgendaClock(s, effect) {
+        /* Mirror a local clock transition to the server clock.
+           Untimed agendas have no server steps: local state only,
+           plainly. Server failure keeps the local clock and says
+           so; it never blocks voice. */
+        if (!s || s.role !== "host" || !s.agenda) {
+            return Promise.resolve(null);
+        }
+        var timed = s.agenda.steps.some(function (st) {
+            return st.start != null && st.end != null;
+        });
+        if (!timed) return Promise.resolve(null);
+        var op = effect === "reset" ? "reset"
+            : effect === "pause" ? "pause"
+            : s.serverClock ? "resume" : "start";
+        var extra = op === "start" ? {
+            steps: clockStepsMetadata(s),
+            start_elapsed: agendaSessionElapsedSec(s) || 0
+        } : {};
+        return relayClock(s, op, extra).then(function (clock) {
+            if (op === "reset") {
+                s.serverClock = null;
+                s.agendaStartedAt = null;
+                s.agendaPausedElapsed = null;
+            }
+            return clock;
+        }).catch(function () {
+            s.clockSource = "local";
+            status("Server agenda clock unreachable — " +
+                "host-device clock kept. It pauses if this " +
+                "tab sleeps.", true);
+            return null;
+        });
+    }
+    function agendaClockFromVoice(voiceEvent) {
+        var s = ui.session;
+        if (!s || s.role !== "host" || !s.agenda) return null;
+        var t = agendaClockVoice(s, voiceEvent);
+        if (!t || !t.ok || t.effect === "noop") return t;
+        if (t.effect === "start" || t.effect === "resume") {
+            s._agendaClockHostStarted = true;
+        }
+        relayAgendaClock(s, t.effect);
+        renderLive(true);
+        return t;
+    }
+    function resetAgendaClock() {
+        var s = ui.session;
+        if (!s || !agendaCanFocusRoom(s)) return Promise.resolve(null);
+        if (s.role !== "host") {
+            return sendCohostIntent("agenda_clock_reset", {});
+        }
+        if (typeof window !== "undefined" && window.confirm &&
+            !window.confirm("Reset the agenda clock to zero? " +
+                "The current topic does not move."))
+            return Promise.resolve(null);
+        var t = agendaClockControl(s, "reset",
+            { actor: "host", confirmed: true });
+        if (!t.ok) {
+            status("Agenda clock reset needs confirmation.", true);
+            return Promise.resolve(t);
+        }
+        s._agendaClockHostStarted = false;
+        return relayAgendaClock(s, "reset").then(function () {
+            status("Agenda clock reset to zero. Start " +
+                "facilitator voice to start it again.");
+            renderLive(true);
+            return t;
+        });
+    }
+    function focusPreviewedRoomTopic(topicId) {
+        var s = ui.session;
+        if (!s || !topicId) return Promise.resolve(null);
+        if (s.role !== "host" && !isBreakoutFacilitator(s)) {
+            if (isCohost(s)) {
+                return sendCohostIntent("focus_topic",
+                    { topicId: topicId });
+            }
+            previewAgendaTopic(s, topicId);
+            renderLive(true);
+            return Promise.resolve(null);
+        }
+        previewAgendaTopic(s, topicId);
+        return focusPreviewedTopic(s, { topicId: topicId })
+            .then(function (res) {
+                if (res && res.ok) {
+                    var stepIndex = agendaStepForTopic(
+                        s.agenda, topicId);
+                    refreshAgendaTimingPlan(s,
+                        { topicId: topicId, stepIndex: stepIndex });
+                    if (s.clockSource === "server" &&
+                        stepIndex >= 0) {
+                        relayClock(s, "goto",
+                            { step_index: stepIndex })
+                            .catch(function () { return null; });
+                    }
+                }
+                renderLive(true);
+                return res;
+            });
+    }
+    /* AI advance gate: forward along the agenda to a topic not
+       yet discussed is a proposal, never a move. Same-topic
+       sync, returning/meandering to a discussed topic, an
+       outside-agenda meander, and the opening surface stay
+       free (existing facilitator freedom). */
+    function aiAgendaAdvanceProposal(s, topicId, opts) {
+        opts = opts || {};
+        if (!s || !topicId || opts.hostAuthorized ||
+            opts.approvedOutside) return null;
+        if (!s.focus || s.focus.topicId === topicId) return null;
+        var ids = agendaOrderedTopicIds(s.agenda);
+        var from = ids.indexOf(s.focus.topicId);
+        var to = ids.indexOf(topicId);
+        if (from < 0 || to <= from) return null;
+        if ((s.focusHistory || []).indexOf(topicId) >= 0) return null;
+        return proposeAgendaAdvance(s, {
+            topicId: topicId,
+            by: opts.source || "ai",
+            reason: opts.reason || ""
+        });
+    }
+    function aiFocusTopic(topicId, opts) {
+        opts = opts || {};
+        var s = ui.session;
+        var proposal = aiAgendaAdvanceProposal(s, topicId, opts);
+        if (!proposal) return focusTopic(topicId, opts);
+        status("Facilitator proposes moving to " +
+            topicLabel(topicId) +
+            " — authorize it in Guide → Coming up. " +
+            "Nothing has moved.");
+        renderLive(true);
+        return Promise.resolve({ ok: false, proposed: true,
+            needsApproval: true, pending: proposal.pending,
+            topicId: topicId });
+    }
+    function sendAgendaSignal(signal) {
+        var s = ui.session;
+        if (!s || !signal || !signal.signal) {
+            return Promise.resolve(null);
+        }
+        if (s.role === "host" || isBreakoutFacilitator(s)) {
+            recordAgendaSignal(s, s.me, signal);
+            renderLive(true);
+            return Promise.resolve({ ok: true });
+        }
+        var group = breakoutActive(s) ? ownBreakoutGroup(s) : null;
+        var targetId = group ? group.facilitatorId : s.hostId;
+        var pub;
+        try { pub = directPeer(s, targetId); } catch (_) { pub = null; }
+        if (!pub) {
+            status("Host phone not reachable for that signal yet.",
+                true);
+            return Promise.resolve(null);
+        }
+        return pairwiseKey(s.pair.privateKey, pub).then(function (k) {
+            return s.post("agenda-signal", {
+                signal: signal.signal,
+                direction: signal.direction || 0,
+                targetTopicId: signal.targetTopicId || null
+            }, targetId, k);
+        }).then(function () {
+            status("Signalled the host in aggregate — " +
+                "no name attached, nothing moved.");
+            return { ok: true };
+        }).catch(function () {
+            status("That signal could not send.", true);
+            return null;
+        });
+    }
+    function bringAllLive() {
+        var s = ui.session;
+        if (!s) return Promise.resolve(null);
+        clearAgendaPreview(s);
+        if (s.role !== "host" && !isBreakoutFacilitator(s)) {
+            if (isCohost(s)) {
+                return sendCohostIntent("bring_all_live", {});
+            }
+            renderLive(true);
+            return Promise.resolve(null);
+        }
+        renderLive(true);
+        return s.post("review-live", {
+            topicId: s.focus ? s.focus.topicId : null,
+            at: Date.now()
+        }).then(function () {
+            status("Every phone brought back to the live topic.");
+            return { ok: true };
+        }).catch(function () {
+            status("Could not broadcast return-to-live.", true);
+            return null;
+        });
+    }
+    function applyReviewNavGesture(control, gesture) {
+        var s = ui.session;
+        if (!s || !s.focus) return Promise.resolve(null);
+        var g = reviewNavGesture({
+            control: control, gesture: gesture,
+            actor: agendaActorForSession(s),
+            orderedIds: reviewDeck(s),
+            liveId: s.focus.topicId,
+            shownId: displayedTopicId(s),
+            clockRunning: agendaClockStateForSession(s)
+                .status === "running"
+        });
+        if (!g.allowed || g.effect === "none") {
+            if (g.reason === "at-start") {
+                status("Already at the first topic.");
+            } else if (g.reason === "at-end") {
+                status("Already at the last topic.");
+            }
+            return Promise.resolve(g);
+        }
+        if (g.effect === "local-preview") {
+            previewAgendaTopic(s, g.targetTopicId);
+            renderLive(true);
+            return Promise.resolve(g);
+        }
+        if (g.effect === "return-local") {
+            clearAgendaPreview(s);
+            renderLive(true);
+            return Promise.resolve(g);
+        }
+        if (g.effect === "aggregate-signal") {
+            return sendAgendaSignal(g).then(function () { return g; });
+        }
+        if (g.effect === "bring-all-live") {
+            return bringAllLive().then(function () { return g; });
+        }
+        if (g.effect === "move-room" && g.targetTopicId) {
+            return focusPreviewedRoomTopic(g.targetTopicId)
+                .then(function () { return g; });
+        }
+        return Promise.resolve(g);
+    }
+    function handleAgendaControlClick(t) {
+        var s = ui.session;
+        if (!t || !t.matches || !s) return false;
+        if (t.matches("[data-room-agenda-focus-room]")) {
+            focusPreviewedRoomTopic(
+                t.getAttribute("data-room-agenda-focus-room"));
+            return true;
+        }
+        if (t.matches("[data-room-agenda-advance-allow]")) {
+            if (s.role === "host" || isBreakoutFacilitator(s)) {
+                authorizeAgendaAdvance(s).then(function (res) {
+                    if (res && res.ok) {
+                        var stepIndex = agendaStepForTopic(
+                            s.agenda, res.focus
+                                ? res.focus.topicId : null);
+                        if (s.clockSource === "server" &&
+                            stepIndex >= 0) {
+                            relayClock(s, "goto",
+                                { step_index: stepIndex })
+                                .catch(function () {
+                                    return null;
+                                });
+                        }
+                    }
+                    renderLive(true);
+                });
+            } else if (isCohost(s)) {
+                sendCohostIntent("agenda_advance_allow", {});
+            }
+            return true;
+        }
+        if (t.matches("[data-room-agenda-advance-dismiss]")) {
+            if (s.role === "host" || isBreakoutFacilitator(s)) {
+                dismissAgendaAdvance(s);
+                status("Advance proposal set aside — " +
+                    "the room stays on this topic.");
+                renderLive(true);
+            } else if (isCohost(s)) {
+                sendCohostIntent("agenda_advance_dismiss", {});
+            }
+            return true;
+        }
+        if (t.matches("[data-room-agenda-clock-reset]")) {
+            resetAgendaClock();
+            return true;
+        }
+        if (t.matches("[data-room-agenda-focus]")) {
+            /* Row poke: local preview only, host and guest
+               alike. Focus room here is the deliberate move. */
+            var tid = t.getAttribute("data-room-agenda-focus");
+            if (tid) {
+                previewAgendaTopic(s, tid);
+                status(tid === (s.focus && s.focus.topicId)
+                    ? "Back on the live topic here."
+                    : "Previewing " + topicLabel(tid) +
+                      " on this phone only — the room " +
+                      "has not moved.");
+                renderLive(true);
+            }
+            return true;
+        }
+        return false;
+    }
     function agendaElapsedSec(s, now) {
         if (!s) return null;
         if (s.agendaPausedElapsed != null) return s.agendaPausedElapsed;
@@ -8179,7 +8786,7 @@
            transition stays unapplied until reconvene. */
         if (breakoutActive(s)) return true;
         s._clockTransitionApplied = seq;
-        if (clock.topic_id && clock.step_index >= 0
+        if (clock.topic_id && clock.step_index >= 0 && clock.running
             && (!s.focus || s.focus.stepIndex !== clock.step_index
                 || s.focus.topicId !== clock.topic_id)) {
             if (s.role === "host") {
@@ -8196,58 +8803,21 @@
         }
         return true;
     }
-    function toggleAgendaTimer() {
-        var s = ui.session;
-        if (!s || s.role !== "host" || !s.agenda) return;
-        var timed = s.agenda.steps.some(function (st) { return st.start != null && st.end != null; });
-        if (!timed) { status("This agenda has no timed steps.", true); return; }
-        var running = s.agendaStartedAt && s.agendaPausedElapsed == null;
-        var op = running ? "pause"
-            : (s.serverClock ? "resume" : "start");
-        var extra = op === "start" ? {
-            steps: clockStepsMetadata(s),
-            start_elapsed: s.agendaPausedElapsed != null
-                ? s.agendaPausedElapsed
-                : ((s.focus && s.agenda.steps[s.focus.stepIndex]
-                    && s.agenda.steps[s.focus.stepIndex].start) || 0)
-        } : {};
-        relayClock(s, op, extra).then(function () {
-            status(op === "pause"
-                ? "Agenda clock paused (server clock)."
-                : "Agenda clock running (server clock — survives this tab sleeping).");
-            renderLive(true);
-            if (!running && !s.focus && s.questions.length) {
-                focusTopic(s.questions[0].id, { source: "host" });
-            }
-        }).catch(function () {
-            /* Fallback: host-device timer, plainly labelled. */
-            s.clockSource = "local";
-            if (running) {
-                s.agendaPausedElapsed = agendaElapsedSec(s);
-            } else {
-                var startAt = s.agendaPausedElapsed;
-                if (startAt == null) {
-                    var st = s.focus && s.agenda.steps[s.focus.stepIndex];
-                    startAt = st && st.start != null ? st.start : 0;
-                }
-                s.agendaStartedAt = Date.now() - startAt * 1000;
-                s.agendaPausedElapsed = null;
-                if (!s.focus && s.questions.length) {
-                    focusTopic(s.questions[0].id, { source: "host" });
-                    return;
-                }
-            }
-            status("Server clock unavailable — host-device timer running. It pauses if this tab sleeps.", true);
-            renderLive(true);
-            if (s.focus) broadcastFocus(s.focus).catch(function (e) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("10h-sentinel-room.js:9762", e); });
-        });
-    }
     function tickAgendaTimer() {
         var s = ui.session;
         /* Server clock transitions arrive via poll; the local tick
            is fallback only, so recovery never double-moves. */
         if (!s || s.clockSource === "server") return;
         if (s.role !== "host" || !s.agenda || !s.agendaStartedAt || s.agendaPausedElapsed != null) return;
+        /* Timer advance only under a clock the host started
+           (voice start or explicit start); a boundary under
+           any other clock state only proposes. */
+        var clockDecision = agendaAdvanceDecision({
+            actor: "timer", action: "advance",
+            clockRunning: agendaClockStateForSession(s)
+                .status === "running" &&
+                s._agendaClockHostStarted !== false });
+        if (!clockDecision.allowed) return;
         var elapsed = agendaElapsedSec(s);
         var idx = s.agenda.steps.findIndex(function (st) {
             return st.start != null && st.end != null && elapsed >= st.start && elapsed < st.end;
@@ -8594,6 +9164,19 @@
         s.comments = s.comments || [];
         if (s.comments.some(function (c) { return c.clientId === comment.clientId; })) return false;
         s.comments.push(comment);
+        /* Group typed question: the voice worker answers
+           aloud when no flagship chat is bound to answer via
+           speak_to_room (both answering would double-speak).
+           Stable id = comment client id. */
+        if (comment.source === "typed" &&
+                !(ui.mcp && ui.mcp.bindingId && !ui.mcp.stopped &&
+                  ui.mcp.bound)) {
+            queueTypedAsk({ id: comment.clientId,
+                seat_id: comment.senderId || s.me,
+                audience: "group",
+                anonymous: !!comment.anonymous,
+                topic_id: comment.topicId, text: comment.text });
+        }
         convRecord(function (ledger) {
             ledger.recordComment({ senderId: comment.senderId,
                 anonymous: !!comment.anonymous, source: comment.source });
@@ -8674,6 +9257,14 @@
         if (s._privateAskRelayed[ask.clientId]) return Promise.resolve(null);
         s._privateAskRelayed[ask.clientId] = true;
         s.privateAskRelayCount = (s.privateAskRelayCount || 0) + 1;
+        /* Typed Steward-alone ask for the voice worker,
+           stable id = client ask id (dedupe end to end).
+           The MCP flagship path below stays; first sealed
+           answer wins, the other is dropped unanswered. */
+        queueTypedAsk({ id: ask.clientId,
+            seat_id: ask.senderId, audience: "steward_only",
+            anonymous: !!ask.anonymous,
+            topic_id: ask.topicId, text: ask.text });
         if (!m || !m.bindingId || m.stopped) {
             s._privateAskQueue = s._privateAskQueue || [];
             s._privateAskQueue.push(ask);
@@ -9301,6 +9892,8 @@
                 return { id: q.id, seat_id: q.seatId,
                     audience: q.audience, status: q.status,
                     text: q.text, name: q.name,
+                    for_seat_id: q.forSeatId || null,
+                    for_name: q.forName || null,
                     anonymous: !!q.anonymous, topic_id: q.topicId,
                     asker_confirmed: !!q.askerConfirmed, at: q.at };
             }),
@@ -9336,6 +9929,8 @@
             .map(function (q) {
                 return { id: q.id, audience: "group",
                     status: q.status, text: q.text, name: q.name,
+                    forSeatId: q.forSeatId || null,
+                    forName: q.forName || null,
                     anonymous: !!q.anonymous, topicId: q.topicId,
                     at: q.at };
             });
@@ -9407,10 +10002,21 @@
                     q.status !== "answered";
             }).length;
             if (openMine >= 5) return;
+            var forMember = msg.forSeatId
+                ? s.members[String(msg.forSeatId).slice(0, 80)]
+                : null;
+            var forSeatId = forMember && forMember.admitted &&
+                    !forMember.veil && msg.forSeatId !== seatId
+                ? String(msg.forSeatId).slice(0, 80) : null;
             s.flowQuestions.push({ id: id, seatId: seatId,
                 audience: msg.audience === "private"
                     ? "private" : "group",
-                status: "open", text: text, name: name,
+                status: msg.status === "parked"
+                    ? "parked" : "open",
+                forSeatId: forSeatId,
+                forName: forSeatId
+                    ? (forMember.name || "Guest") : null,
+                text: text, name: name,
                 anonymous: anon,
                 topicId: msg.topicId
                     ? String(msg.topicId).slice(0, 64) : null,
@@ -9480,16 +10086,32 @@
             return { ok: false };
         });
     }
-    function queueFlowQuestion(text, audience) {
+    /* Park is first-class here (Jason, 2026-12-21): the
+       unified Respond surface parks into this same flow
+       queue with status "parked" (optionally addressed to
+       one admitted non-Veiled person), so parked text
+       accumulates visibly in Respond, rides the group
+       broadcast, and surfaces in close-out / wrap-up.
+       No comment-channel park path remains. */
+    function queueFlowQuestion(text, audience, opts) {
+        opts = opts || {};
         var s = ui.session;
         text = String(text || "").trim().slice(0, 500);
         if (!text) {
             status("Write your question first.", true);
             return Promise.resolve({ ok: false });
         }
+        var forMember = opts.forSeatId && s
+            ? s.members[opts.forSeatId] : null;
+        var forSeatId = forMember && forMember.admitted &&
+                !forMember.veil && opts.forSeatId !== s.me
+            ? opts.forSeatId : null;
         var q = { id: randId("fq"), text: text,
             audience: audience === "private" ? "private" : "group",
-            status: "open",
+            status: opts.parked ? "parked" : "open",
+            forSeatId: forSeatId,
+            forName: forSeatId
+                ? (forMember.name || "Guest") : null,
             topicId: s && s.focus ? s.focus.topicId : null,
             at: new Date().toISOString() };
         if (s) {
@@ -9497,10 +10119,16 @@
             s.myFlowQuestions.push(q);
         }
         return sendFlow({ kind: "question", id: q.id, text: text,
-            audience: q.audience, topicId: q.topicId })
+            audience: q.audience, status: q.status,
+            forSeatId: q.forSeatId, topicId: q.topicId })
         .then(function (res) {
             if (res.ok) {
-                status(q.audience === "private"
+                status(q.status === "parked"
+                    ? "Parked for wrap-up" +
+                      (q.forName ? ", for " + q.forName : "") +
+                      ". It stays visible in Respond and " +
+                      "close-out until addressed."
+                    : q.audience === "private"
                     ? "Question queued privately — only you and " +
                       "the facilitator see it. If discussion " +
                       "answers it, you will be asked to confirm."
@@ -9634,6 +10262,7 @@
                     q.status !== "answered"; }).length;
         var groupList = group.map(function (q) {
             return "<li>[" + esc(q.status) + "] " + esc(q.text) +
+                (q.forName ? " — for " + esc(q.forName) : "") +
                 " — " + esc(q.name || "a participant") + "</li>";
         }).join("");
         var mineList = mine.map(function (q) {
@@ -9648,8 +10277,9 @@
                   esc(q.id) + '">Not yet</button>'
                 : "";
             return "<li>Your " + esc(q.audience) +
-                " question [" + esc(q.status) + "]: " +
-                esc(q.text) + confirm + "</li>";
+                " question [" + esc(q.status) + "]" +
+                (q.forName ? " for " + esc(q.forName) : "") +
+                ": " + esc(q.text) + confirm + "</li>";
         }).join("");
         var proposals = (s.myCommitmentProposals || [])
             .map(function (pr) {
@@ -9684,8 +10314,21 @@
                 }
             });
         }
-        return '<details class="sentinel-disclosure" data-room-write-disclosure><summary data-ui-tooltip="Text entry lives here: queue a question, mark a moment, record a commitment."><strong>Write</strong></summary>' +
-            '<p class="safety-hint"><strong data-ui-tooltip="Queue a question mid-conversation for the group, or privately. If discussion answers it, the facilitator marks it and you confirm before it clears.">Question queue</strong></p>' +
+        /* No separate Write disclosure (Jason, 2026-12-21):
+           queueing/parking happens in the one recipient-
+           pulldown composer above; this section only shows
+           the accumulating queue, moment markers, and
+           commitments inside that same Respond surface. */
+        return '<section data-room-flow-ledger ' +
+            'aria-label="Question queue, moment, commitments">' +
+            '<p class="safety-hint"><strong ' +
+            'data-ui-tooltip="Queue a question for the group ' +
+            'or privately, or park one for wrap-up, from the ' +
+            'recipient pulldown above. If discussion answers ' +
+            'a queued question, the facilitator marks it and ' +
+            'you confirm before it clears. Parked questions ' +
+            'stay visible here and in close-out.">' +
+            "Question queue &amp; parked</strong></p>" +
             ((s.role === "host" || isBreakoutFacilitator(s)) &&
                 privateCount
                 ? '<p class="safety-hint">' + privateCount +
@@ -9697,18 +10340,6 @@
             (mineList
                 ? '<ul class="gw-link-log" data-flow-my-queue>' +
                   mineList + "</ul>" : "") +
-            '<textarea data-flow-question-text rows="2" ' +
-            'maxlength="500" style="width:100%" ' +
-            'placeholder="Queue a question" ' +
-            'aria-label="Queue a question"></textarea>' +
-            '<div class="safety-row">' +
-            '<select data-flow-question-audience ' +
-            'aria-label="Question audience">' +
-            '<option value="group">For the group</option>' +
-            '<option value="private">Ask privately</option>' +
-            '</select>' +
-            '<button type="button" class="action-btn" ' +
-            'data-flow-queue-question>Queue question</button></div>' +
             /* One moment-button family, listed together, buttons
                separate (Jason, 2026-12-21): That landed / Tension
                here (one tap, anonymous aggregate) beside I moved /
@@ -9749,7 +10380,88 @@
             '<button type="button" class="action-btn" ' +
             'data-ui-tooltip="Records this as your commitment, under your name, for follow-through. One click is the confirmation." ' +
             'data-flow-record-commitment>' +
-            'Record commitment</button></div></details>';
+            'Record commitment</button></div></section>';
+    }
+    /* Wrap-up list (Jason, 2026-12-21): at wrap-up people
+       have private words to address and parked questions
+       waiting — one list to work through by voice or text.
+       Counterparts come from this device's private words
+       only (sealed pairwise; nothing here is broadcast or
+       relayed); Veiled counterparts are never named and
+       get no direct voice/text buttons. Parked text is
+       the group flow queue's parked items plus my own. */
+    function wrapUpHtml(s) {
+        if (s.role !== "host" && !s.admitted) return "";
+        var byPerson = {}, order = [];
+        (s.whispers || []).forEach(function (w) {
+            if (!w || !w.from || w.from === s.me) return;
+            if (!byPerson[w.from]) {
+                byPerson[w.from] = { count: 0, last: "",
+                    name: w.name || "a participant" };
+                order.push(w.from);
+            }
+            byPerson[w.from].count += 1;
+            byPerson[w.from].last = String(w.text || "");
+            if (w.name) byPerson[w.from].name = w.name;
+        });
+        var people = order.map(function (id) {
+            var m = s.members[id];
+            var named = m && m.admitted && !m.veil;
+            var label = named ? (m.name || byPerson[id].name)
+                : "a participant";
+            return "<li><strong>" + esc(label) + "</strong> — " +
+                byPerson[id].count + " private word(s)" +
+                (byPerson[id].last
+                    ? ": " + esc(byPerson[id].last.slice(0, 120))
+                    : "") +
+                (named
+                    ? ' <button type="button" class="action-btn" ' +
+                      'data-room-wrapup-voice="' + esc(id) + '" ' +
+                      'data-ui-tooltip="Private voice with ' +
+                      esc(label) + ' — full duplex, they ' +
+                      'confirm by accepting.">Voice</button> ' +
+                      '<button type="button" class="action-btn" ' +
+                      'data-room-wrapup-text="' + esc(id) + '" ' +
+                      'data-ui-tooltip="Text ' + esc(label) +
+                      ' in the Respond composer, preselected.' +
+                      '">Text</button>'
+                    : "") + "</li>";
+        }).join("");
+        var parkedById = {}, parked = [];
+        ((s.flowGroupQuestions || []).concat(
+            s.role === "host" || isBreakoutFacilitator(s)
+                ? (s.flowQuestions || []).filter(function (q) {
+                    return q.audience === "group"; })
+                : []).concat(s.myFlowQuestions || []))
+            .forEach(function (q) {
+                if (!q || q.status !== "parked" ||
+                        parkedById[q.id]) return;
+                parkedById[q.id] = true;
+                parked.push(q);
+            });
+        var parkedList = parked.map(function (q) {
+            return "<li>[parked] " + esc(q.text) +
+                (q.forName ? " — for " + esc(q.forName) : "") +
+                (q.name ? " — " + esc(q.name) : "") + "</li>";
+        }).join("");
+        if (!people && !parkedList) return "";
+        return '<section data-room-wrapup ' +
+            'aria-label="Wrap-up: private words and parked">' +
+            '<p class="safety-hint"><strong ' +
+            'data-ui-tooltip="Private words waiting between ' +
+            'you and one person, plus parked questions. Work ' +
+            'through them at wrap-up by voice or text; ' +
+            'private words stay sealed to the two phones.' +
+            '">Wrap-up — private words &amp; parked</strong></p>' +
+            (people
+                ? '<ul class="gw-link-log" ' +
+                  'data-room-wrapup-private-words>' + people +
+                  "</ul>" : "") +
+            (parkedList
+                ? '<ul class="gw-link-log" ' +
+                  'data-room-wrapup-parked>' + parkedList +
+                  "</ul>" : "") +
+            "</section>";
     }
     function privateAskHtml(s) {
         if (s.role !== "host" && !s.admitted) return "";
@@ -9833,19 +10545,21 @@
             privateAskHtml(s) + '</div>';
     }
 
-    /* Respond drawer contents: every conversation response
-       form — contact the facilitator, follow up with someone
-       (private word + host check-ins), question queue / how
-       this moment landed / commitments / session cards (ix),
-       follow-up panel. Help is NOT here; it stays in main. */
+    /* Respond drawer contents (Jason, 2026-12-21): ONE
+       recipient-pulldown surface (messageHtml) carries
+       whole-room / host+facilitator / Steward-alone /
+       question queue (group or private) / park-for-wrap-up
+       / private word to a person, with per-person voice,
+       park, and mailbox actions, the accumulating queue,
+       moment markers, commitments, and the wrap-up list.
+       No separate Write or follow-up disclosure. Session
+       cards (ix) and breakout decision follow. Help is
+       NOT here; it stays in main. */
     function respondHtml(s) {
         if (s.role !== "host" && !s.admitted) return "";
-        /* Carryback theme + decision (breakoutDecisionHtml),
-           question queue/moment/commitments (flowLedgerHtml)
-           live here (Jason, 2026-12-21). Separate follow-up
-           form removed: private word to a person covers it. */
-        return '<div class="sx-respond-stack" data-room-respond-forms>' +
-            messageHtml(s) + flowLedgerHtml(s) +
+        return '<div class="sx-respond-stack" ' +
+            'data-room-respond-forms>' +
+            messageHtml(s) +
             breakoutDecisionHtml(s) + ixHtml(s) + '</div>';
     }
 
@@ -9881,33 +10595,126 @@
                 status("Whole-room message could not send.", true); });
         renderLive(true);
     }
-    /* One message form (Jason, 2026-12-21): contact the
-       facilitator and private word are the same form — the
-       recipient pulldown chooses. Host + facilitator = comment
-       (host and facilitator see it). Steward = AI alone, host
-       does not see it (private ask, server-enforced
-       steward_only, count only to the relay phone). A person =
-       private word, sealed pairwise to that phone. Veiled
-       senders stay anonymous on every channel. */
+    /* One Respond form (Jason, 2026-12-21): message,
+       question queue, park, and follow-up are the same
+       form — the recipient pulldown chooses. Host +
+       facilitator = comment (both see it). Steward =
+       AI alone, host does not see it (private ask,
+       server-enforced steward_only, count only to the
+       relay phone; words never relayed, anonymized
+       aggregate signal only). Question queue group /
+       private and Park feed the flow queue. A person =
+       private word sealed pairwise to that phone, with
+       Voice (private voice channel, they accept), Park
+       (parked for them at wrap-up), and Send to mailbox
+       (only when they have an MCP agent / mail name)
+       folded in per recipient — the old avatar-stage
+       follow-up disclosure is gone. Veiled senders stay
+       anonymous on every channel; Veiled people are
+       never person recipients. */
+    function isPersonRecipient(value) {
+        return !!value && String(value).indexOf("__") !== 0;
+    }
+    function respondPrivacyText(value, s) {
+        if (value === "__steward__")
+            return "Steward AI alone: your words are never " +
+                "relayed to host or facilitator AI; only an " +
+                "anonymized aggregate signal (several/many, " +
+                "no names) if many ask.";
+        if (value === "__whole_room__")
+            return "Whole room = everyone admitted sees it" +
+                (s && s.veil ? " (anonymous, Veil on)." : ".");
+        if (value === "__host_facilitator__")
+            return "Host + facilitator AI = both see it. " +
+                "Recorded on your device and in your receipt.";
+        if (value === "__question_queue__")
+            return "Question queue (group) = queued visibly " +
+                "for the group; you confirm before it clears " +
+                "as answered.";
+        if (value === "__question_queue_private__")
+            return "Question queue (private) = only you and " +
+                "the facilitator see it; never broadcast.";
+        if (value === "__park__")
+            return "Park = held for wrap-up, visible in " +
+                "Respond and close-out until addressed.";
+        return "Private word = sealed to that one phone; " +
+            "never broadcast, never sent to AI. Voice, " +
+            "Park, and mailbox (when available) act on " +
+            "this same person.";
+    }
     function messageHtml(s) {
         if (s.role !== "host" && !s.admitted) return "";
         var contactOpen = false;
-        try { contactOpen = sxLocalStore().get("sxFacilitatorDisclosureOpen") === "1"; } catch (e) { /* storage unavailable: default stands */ }
+        try {
+            contactOpen = sxLocalStore()
+                .get("sxFacilitatorDisclosureOpen") === "1";
+        } catch (e) { /* storage unavailable: default stands */ }
         var targets = whisperTargets(s);
-        var options = '<option value="__whole_room__">Whole room</option>' +
-            '<option value="__host_facilitator__">Host + facilitator AI</option>' +
-            '<option value="__steward__">Steward AI</option>' +
-            '<option value="__question_queue__">Question queue (for the group)</option>' +
+        var fixed = ["__whole_room__", "__host_facilitator__",
+            "__steward__", "__question_queue__",
+            "__question_queue_private__", "__park__"];
+        var selected = ui._respondTarget;
+        if (fixed.indexOf(selected) < 0 &&
+                targets.indexOf(selected) < 0 &&
+                selected !== "__private_reply__")
+            selected = "__whole_room__";
+        var sel = function (v) {
+            return v === selected ? " selected" : "";
+        };
+        var options =
+            '<option value="__whole_room__"' +
+                sel("__whole_room__") + ">Whole room</option>" +
+            '<option value="__host_facilitator__"' +
+                sel("__host_facilitator__") +
+                ">Host + facilitator AI</option>" +
+            '<option value="__steward__"' + sel("__steward__") +
+                ">Steward AI alone</option>" +
+            '<option value="__question_queue__"' +
+                sel("__question_queue__") +
+                ">Question queue (for the group)</option>" +
+            '<option value="__question_queue_private__"' +
+                sel("__question_queue_private__") +
+                ">Question queue (ask privately)</option>" +
+            '<option value="__park__"' + sel("__park__") +
+                ">Park for wrap-up</option>" +
             (targets.length ? targets.map(function (id) {
-                var m = s.members[id];
-                return '<option value="' + esc(id) + '">Private word: ' +
-                    esc(m && !m.veil ? m.name : "a participant") + "</option>";
+                var m = s.members[id] || {};
+                var mailbox = !!(m.mailName ||
+                    m.agentInstalled);
+                return '<option value="' + esc(id) + '"' +
+                    sel(id) +
+                    (mailbox ? ' data-mailbox="1"' : "") +
+                    ' data-person-name="' +
+                    esc(m.name || "Guest") + '">' +
+                    "Private word: " +
+                    esc(m.name || "Guest") + "</option>";
             }).join("")
-            : '<option value="__private_reply__">Private word: host / co-host</option>');
-        return '<details class="sentinel-disclosure" data-room-facilitator-disclosure' +
+            : '<option value="__private_reply__"' +
+                sel("__private_reply__") +
+                ">Private word: host / co-host</option>");
+        var person = isPersonRecipient(selected);
+        var selMember = person ? s.members[selected] : null;
+        var canMailbox = !!(selMember &&
+            (selMember.mailName || selMember.agentInstalled));
+        var hide = function (show) {
+            return show ? "" : " hidden";
+        };
+        return '<details class="sentinel-disclosure" ' +
+            "data-room-facilitator-disclosure " +
+            "data-room-respond-disclosure" +
             (contactOpen ? " open" : "") +
-            '><summary data-ui-tooltip="One form: Whole room (everyone admitted), Host + facilitator AI (both see it), Steward AI (words never relayed; anonymized aggregate signal only), or a private word sealed to one person.">Message \u2014 host, Steward, or private word</summary>' +
-            '<section data-room-facilitator-contact aria-label="Message host, Steward, or a person privately">' +
+            '><summary data-ui-tooltip="One Respond form: ' +
+            "Whole room, Host + facilitator AI (both see " +
+            "it), Steward AI alone (words never relayed; " +
+            "anonymized aggregate signal only), question " +
+            "queue for the group or privately, park for " +
+            "wrap-up, or a private word to one person — " +
+            "with voice, park, and mailbox actions for " +
+            'that person.">Respond — message, queue, park, ' +
+            "or follow up</summary>" +
+            '<section data-room-facilitator-contact ' +
+            'aria-label="Respond: message, question queue, ' +
+            'park, or private word">' +
             commentHtml(s) + ((s.roomMessages || []).length
                 ? '<ul class="gw-link-log" data-room-messages>' +
                   s.roomMessages.slice(-10).map(function (m) {
@@ -9915,29 +10722,72 @@
                           "</strong>: " + esc(m.text) + "</li>";
                   }).join("") + "</ul>" : "") +
             whisperListHtml(s) +
-            '<div class="safety-row"><label class="safety-field"><span>To</span>' +
-            '<select data-room-message-target data-room-whisper-target aria-label="Message recipient">' +
-            options + "</select></label></div>" +
-            '<textarea data-room-facilitator-text data-room-comment-text data-room-private-ask-text data-room-whisper-text rows="2" maxlength="1000" style="width:100%" ' +
-            'placeholder="Type once \u2014 the recipient chooses who sees it" aria-label="Message"></textarea>' +
             '<div class="safety-row">' +
-            '<button type="button" class="action-btn primary" data-room-send-message ' +
-            'data-ui-tooltip="Sends to the recipient chosen above; the line below states exactly who sees it.">Send</button>' +
-            '<button type="button" class="action-btn" data-room-send-message-voice hidden ' +
-            'data-ui-tooltip="Full-duplex private voice with the chosen recipient \u2014 no hold-to-talk. Room audio ducks to background.">' +
-            (ui.pairVoice || ui.voiceHelp ? "End private voice" : "Voice") + '</button>' +
-            (ui._privateCatchupOffer ? '<button type="button" class="action-btn" data-room-private-catchup-offer ' +
-            'data-ui-tooltip="The Steward privately tells you what you missed while away; only you see it.">Catch me up \u2014 what did I miss?</button>' : "") +
-            '<button type="button" class="action-btn" data-room-private-question ' +
-            'data-ui-tooltip="Private question shortcut into this same form: Steward AI preselected, words never relayed.">Private question</button>' +
-            (targets.length ? '<button type="button" class="action-btn" data-room-send-message-question hidden ' +
-            'data-ui-tooltip="Private question to that person; their reply stays between your two devices.">Ask privately</button>' : "") +
-            '</div>' +
-            '<p class="safety-hint" data-room-facilitator-privacy data-room-message-privacy>' +
-            'Whole room = everyone admitted \u00b7 Host + facilitator AI = both see it' +
-            (s.veil ? " (anonymous, Veil on)" : " as " + esc(s.name || "you")) +
-            ' \u00b7 Steward AI = words never relayed, anonymized aggregate signal only \u00b7 Private word = sealed to that one phone.</p>' +
-            '</section></details>';
+            '<label class="safety-field"><span>To</span>' +
+            '<select data-room-message-target ' +
+            'data-room-whisper-target ' +
+            'aria-label="Respond recipient">' +
+            options + "</select></label></div>" +
+            '<textarea data-room-facilitator-text data-room-comment-text data-room-private-ask-text data-room-whisper-text rows="2" maxlength="1000" ' +
+            'style="width:100%" placeholder="Write once — ' +
+            "the recipient decides: room, host + facilitator, " +
+            "Steward alone, question queue, park for " +
+            'wrap-up, or a private word" ' +
+            'aria-label="Respond message"></textarea>' +
+            '<div class="safety-row">' +
+            '<button type="button" class="action-btn primary" ' +
+            "data-room-send-message " +
+            'data-ui-tooltip="Sends to the recipient chosen ' +
+            'above; the line below states exactly who ' +
+            'sees it.">Send</button>' +
+            '<button type="button" class="action-btn" ' +
+            "data-room-send-message-voice" +
+            hide(selected === "__steward__" || person ||
+                selected === "__private_reply__") +
+            ' data-ui-tooltip="Full-duplex private voice ' +
+            "with the chosen recipient — no hold-to-talk. " +
+            'Room audio ducks to background.">' +
+            (ui.pairVoice || ui.voiceHelp
+                ? "End private voice" : "Voice") + "</button>" +
+            (ui._privateCatchupOffer
+                ? '<button type="button" class="action-btn" ' +
+                  "data-room-private-catchup-offer " +
+                  'data-ui-tooltip="The Steward privately ' +
+                  "tells you what you missed while away; " +
+                  'only you see it.">Catch me up — what ' +
+                  "did I miss?</button>" : "") +
+            '<button type="button" class="action-btn" ' +
+            "data-room-private-question " +
+            'data-ui-tooltip="Private question shortcut ' +
+            "into this same form: Steward AI alone " +
+            'preselected, words never relayed.">' +
+            "Private question</button>" +
+            '<button type="button" class="action-btn" ' +
+            "data-room-send-message-question" + hide(person) +
+            ' data-ui-tooltip="Private question to that ' +
+            "person; their reply stays between your two " +
+            'devices.">Ask privately</button>' +
+            '<button type="button" class="action-btn" ' +
+            "data-room-park-message" +
+            hide(person ||
+                selected === "__question_queue__") +
+            ' data-ui-tooltip="Park this for wrap-up in ' +
+            "the flow queue — visible accumulating in " +
+            "Respond and close-out" +
+            (person ? ", addressed to this person" : "") +
+            '.">Park for wrap-up</button>' +
+            '<button type="button" class="action-btn" ' +
+            "data-room-mailbox-message" + hide(canMailbox) +
+            ' data-ui-tooltip="Send this to that ' +
+            "person's mailbox via their MCP agent." +
+            '">Send to mailbox</button>' +
+            "</div>" +
+            '<p class="safety-hint" ' +
+            "data-room-facilitator-privacy " +
+            "data-room-message-privacy>" +
+            esc(respondPrivacyText(selected, s)) + "</p>" +
+            flowLedgerHtml(s) + wrapUpHtml(s) +
+            "</section></details>";
     }
 
     /* LLM as context-sensitive help (Jason, 2026-12-19): a
@@ -10935,7 +11785,7 @@
         var crumbResult = crumbParsed.delimited
             ? recordBreadcrumbAsHost(crumbParsed.breadcrumb) : null;
         var focusPromise = parsed.delimited
-            ? focusTopic(parsed.focus.topicId, {
+            ? aiFocusTopic(parsed.focus.topicId, {
                 source: opts.source || "steward",
                 stepIndex: parsed.focus.stepIndex,
                 approvedOutside: !!opts.approvedOutside
@@ -10950,7 +11800,7 @@
                 breadcrumbed: !!(crumbResult && crumbResult.ok)
             });
             if (!reasonParsed.delimited) return base;
-            if (res.needsApproval) {
+            if (res.needsApproval || res.proposed) {
                 queuePendingReasonHighlights(reasonParsed.highlights, null,
                     opts.source || "steward-marker");
                 return Object.assign(base, { highlighted: false, highlightsPendingApproval: true });
@@ -11160,6 +12010,15 @@
             bindLine,
             "2. Every topic transition then follows the blocking protocol above with show_topic(skin=\"" + (skin || "<skin>") + "\", topic_id=\"<exact topic ID>\", room_binding=\"" + bindingArg + "\") BEFORE you introduce or discuss the destination topic.",
             "3. A topic outside the agenda below needs no host permission: show_topic moves every phone to it and it joins the agenda; the host may veto after by moving back. Verify room_sync confirmation as usual.",
+            "3a. Advancing FORWARD along the agenda to a topic " +
+            "not yet discussed is a proposal only: show_topic " +
+            "records it, the host authorizes it in Guide, and " +
+            "until then the phones have not moved — do not " +
+            "introduce it as current. A participant saying " +
+            "\"next\", \"skip\", or \"move on\" is a signal, " +
+            "not a command. Synchronizing to the topic being " +
+            "discussed and meandering to a discussed or " +
+            "outside-agenda topic stay free.",
             "4. The host may also advance, jump, or go back directly on the host phone; that updates the same room state, so room_status(room_binding=\"" + bindingArg + "\") then reports the new confirmed_topic_id with room_sync=confirmed. Check room_status before each topic transition and whenever synchronization is in doubt, after pending approval, or if the in-chat widget fails to render; if confirmed_topic_id differs from your conversational topic, the host moved the room — follow the phones, do not overwrite or contradict the host's screen. room_sync.confirmed_topic_id is what the phones show. It also carries aggregate counts only, never names or individual ratings; weigh the silent stay/next/suggest nudge, and never name who voted which way.",
             "5. As you discuss or prompt specific recorded reasons on the confirmed topic, call highlight_reasons before or as you take them up, with exact reason IDs/pole keys and the correct flank. Inspect its result; do not claim phones highlighted reasons until it confirms or room_status reason_sync confirms. Taps are private to each phone and never returned to you unless a person explicitly signals undiscussed picks, which arrives as an [undiscussed influential reason] comment naming only those reasons.",
             "6. Call export_receipt(room_binding=\"" + bindingArg + "\") only when a person asks for a receipt in writing in this chat. Never call it unasked, and never speak a receipt or any machine block aloud — receipts are silent written records.",
@@ -11798,10 +12657,14 @@
                     return ackMcpEvent(seq, ackStatus).then(function () { return res; });
                 });
         }
-        return focusTopic(topicId, { source: "mcp-chat", mcpSeq: seq, skin: ev.skin || skin }).then(function (res) {
+        return aiFocusTopic(topicId, { source: "mcp-chat",
+            mcpSeq: seq, skin: ev.skin || skin })
+            .then(function (res) {
             var ackStatus = res && res.ok ? "applied"
+                : (res && res.proposed
+                    ? "proposed-awaiting-host"
                 : (res && res.needsApproval ? "pending-allow"
-                : (res && res.error === "unknown-topic" ? "rejected-unknown-topic" : "error"));
+                : (res && res.error === "unknown-topic" ? "rejected-unknown-topic" : "error")));
             updateMcpPanel();
             return ackMcpEvent(seq, ackStatus).then(function () { return res; });
         });
@@ -12035,7 +12898,17 @@
                 esc(topic ? topic.label : "this topic") +
                 " yet.</p>";
         }
-        var html = '<p class="safety-hint" style="margin:4px 0"><strong>' +
+        var topicTip = topic.label + ": " + topic.contributors +
+            " group-shared position" +
+            (topic.contributors === 1 ? "" : "s") +
+            " from people who opted in to group sharing. " +
+            "Each row is one pole/flank: dots are individual " +
+            "positions, the tick is their mean, spread is " +
+            "lowest to highest. No reasons are shown here, " +
+            "and opening this changes nothing.";
+        var html = '<p class="safety-hint" style="margin:4px 0" ' +
+            'tabindex="0" data-ui-tooltip="' + esc(topicTip) +
+            '" aria-label="' + esc(topicTip) + '"><strong>' +
             esc(topic.label) + '</strong> · ' + topic.contributors +
             ' group-shared position' + (topic.contributors === 1 ? "" : "s") + '</p>';
         topic.series.forEach(function (series) {
@@ -12043,7 +12916,20 @@
             var pct = function (v) {
                 return Math.max(0, Math.min(100, ((v - lo) / (100 - lo)) * 100));
             };
+            var seriesTip = series.path + " on " + topic.label +
+                ": " + series.n + " group-shared position" +
+                (series.n === 1 ? "" : "s") + ", mean intensity " +
+                series.mean + ", spread " + series.min +
+                " to " + series.max + " on the " +
+                (lo === 0 ? "0 to 100" : "-100 to 100") +
+                " scale for this pole/flank. Dots are " +
+                "individual positions (no names), the tick " +
+                "is the mean; missing means no position, " +
+                "never neutral. Reasons are not shown.";
             html += '<div data-room-overlay-series="' + esc(series.path) +
+                '" tabindex="0" data-ui-tooltip="' +
+                esc(seriesTip) + '" aria-label="' +
+                esc(seriesTip) +
                 '" style="margin:6px 0"><div class="safety-hint" style="display:flex;justify-content:space-between;gap:8px"><span>' +
                 esc(series.path) + '</span><span>n=' + series.n + ' · mean ' + series.mean +
                 ' · spread ' + series.min + '… ' + series.max + '</span></div>' +
@@ -12058,6 +12944,38 @@
                 }).join("") + '</div></div>';
         });
         return html;
+    }
+    function groupPositionsSummaryTip(rest) {
+        var populated = rest.filter(function (t) {
+            return t.series && t.series.length;
+        });
+        var positions = populated.reduce(function (a, t) {
+            return a + (t.contributors || 0);
+        }, 0);
+        var means = [], lows = [], highs = [];
+        populated.forEach(function (t) {
+            t.series.forEach(function (series) {
+                means.push(series.mean);
+                lows.push(series.min);
+                highs.push(series.max);
+            });
+        });
+        var tip = "Group positions on other topics: " +
+            populated.length + " of " + rest.length +
+            " other topics have group-shared positions, " +
+            positions + " position" +
+            (positions === 1 ? "" : "s") + " in the poll";
+        if (means.length) {
+            tip += "; row means " +
+                Math.min.apply(null, means) + " to " +
+                Math.max.apply(null, means) +
+                ", spread " + Math.min.apply(null, lows) +
+                " to " + Math.max.apply(null, highs);
+        }
+        return tip + ". Group-shared opt-ins only; private, " +
+            "host-only and Veiled excluded. No reasons are " +
+            "shown, and opening this changes nothing — " +
+            "no topic moves.";
     }
     function groupOverlayHtml(s) {
         if (!s || (s.role !== "host" && !s.admitted)) return "";
@@ -12077,8 +12995,14 @@
             (current ? groupOverlayTopicHtml(current)
                 : '<p class="safety-hint">No agenda topic yet.</p>') +
             (rest.length
-                ? '<details data-room-overlay-all><summary>Whole agenda shape</summary>' +
-                  rest.map(groupOverlayTopicHtml).join("") + '</details>'
+                ? '<details data-room-overlay-all>' +
+                  '<summary tabindex="0" data-ui-tooltip="' +
+                  esc(groupPositionsSummaryTip(rest)) +
+                  '" aria-label="' +
+                  esc(groupPositionsSummaryTip(rest)) +
+                  '">Group positions on other topics</summary>' +
+                  rest.map(groupOverlayTopicHtml).join("") +
+                  '</details>'
                 : "") +
             '</section>';
     }
@@ -12266,16 +13190,74 @@
             return null;
         });
     }
+    /* Beside-button voice errors (Jason, 2026-12-21): a
+       prerequisite/start failure sits plainly beside the
+       button that was tapped and stays until the next tap —
+       status-line-only errors at the bottom were missed. */
+    function setVoiceButtonError(kind, msg) {
+        if (kind === "facilitator") ui._facilitatorVoiceError = msg;
+        else if (kind === "enable") ui._voiceEnableError = msg;
+        else if (kind === "join") ui._voiceJoinError = msg;
+        if (msg) status(msg, true);
+        renderLive(true);
+    }
+    function voiceButtonErrorHtml(kind) {
+        var msg = kind === "facilitator"
+            ? ui._facilitatorVoiceError
+            : kind === "enable" ? ui._voiceEnableError
+            : ui._voiceJoinError;
+        return msg
+            ? ' <span data-room-voice-error="' + kind +
+              '" role="alert">' + esc(msg) + "</span>"
+            : "";
+    }
+    function providerDegradeHtml() {
+        return ui._providerDegrade
+            ? ' <span data-room-provider-degrade role="alert">' +
+              esc(ui._providerDegrade) + "</span>"
+            : "";
+    }
+    function noteProviderDegrade(msg) {
+        ui._providerDegrade = msg || null;
+        if (msg) status(msg, true);
+        renderLive(true);
+    }
+    /* Agent capability expiry/spent tracking: caps stay bare
+       strings in ui.voiceAgentCaps (existing readers); meta
+       rides beside them so Start can reissue instead of
+       dying on an expired/spent capability. */
+    function agentCapMeta(scope) {
+        return (ui.voiceAgentCapMeta &&
+            ui.voiceAgentCapMeta[scope]) || null;
+    }
+    function agentCapStale(scope) {
+        var cap = ui.voiceAgentCaps && ui.voiceAgentCaps[scope];
+        if (!cap) return false;
+        var meta = agentCapMeta(scope);
+        if (!meta) return false;
+        if (meta.spent) return true;
+        return !!(meta.expiresAt &&
+            Number(meta.expiresAt) * 1000 <= Date.now() + 1000);
+    }
     function enableVoice(card) {
         var s = ui.session;
         if (!s || s.role !== "host") return Promise.resolve(null);
         var input = card && card.querySelector("[data-room-voice-key]");
         var key = input ? input.value.trim() : "";
         if (!key) key = rememberedVoiceHostKey();
-        if (!key) { status("Enter the host voice key first.", true); return Promise.resolve(null); }
+        ui._voiceEnableError = null;
+        if (!key) {
+            setVoiceButtonError("enable",
+                "Enter the host voice key first.");
+            return Promise.resolve(null);
+        }
         return voicePost(s, { action: "host_register", tenant_key: key,
             room: s.code, host_seat: s.me, skin: syncSkinOf(s) }).then(function (res) {
-            if (!res.ok) { status(res.error || "Voice could not be enabled.", true); return null; }
+            if (!res.ok) {
+                setVoiceButtonError("enable",
+                    res.error || "Voice could not be enabled.");
+                return null;
+            }
             if (ui.session !== s) return null;
             rememberVoiceHostKey(key);
             if (input) input.value = "";
@@ -12293,7 +13275,9 @@
                 renderLive(true); return res;
             });
         }).catch(function () {
-            status("Voice service unreachable; the room continues without voice.", true);
+            setVoiceButtonError("enable",
+                "Voice service unreachable; the room " +
+                "continues without voice.");
             return null;
         });
     }
@@ -12506,6 +13490,96 @@
                 veiled: voiceConsentSeatVeiled(s, x.id),
                 consentGranted: voiceConsentRecord(s, x.id) }));
     }
+    /* Typed Steward asks (2026-12-21): stable ask ids ride
+       the assignment feed (start/update/duplicate-poll all
+       dedupe worker-side by id). Steward-alone answers come
+       back relayed:false through the sealed return channel
+       and route pairwise to the asker only — never rendered,
+       logged, echoed, or broadcast on the host. Group answers
+       are spoken by the worker; their text echoes in chat
+       and the transcript feed. */
+    function queueTypedAsk(ask) {
+        var s = ui.session;
+        if (!s || !ask || !ask.id || !ask.text) return false;
+        s._typedAskQueue = s._typedAskQueue || [];
+        if (s._typedAskQueue.some(function (a) {
+                return a.id === ask.id;
+            })) return false;
+        s._typedAskQueue.push({
+            id: String(ask.id).slice(0, 80),
+            seat_id: ask.seat_id || ask.senderId || s.me,
+            audience: ask.audience === "steward_only"
+                ? "steward_only" : "group",
+            anonymous: !!ask.anonymous,
+            topic_id: ask.topic_id || ask.topicId || null,
+            scope: ask.scope || voiceScopeFor(s) || "whole",
+            text: String(ask.text).slice(0, 1000)
+        });
+        if (s.role === "host") {
+            relayVoiceConsent(s);
+            /* Answer fetch follow-ups: the worker answers on
+               its next poll; re-relay shortly to collect the
+               sealed return instead of waiting for heartbeat. */
+            [4000, 12000].forEach(function (ms) {
+                var timer = sxTimers().setTimeout(function () {
+                    if (ui.session === s) relayVoiceConsent(s);
+                }, ms);
+                if (timer && typeof timer.unref === "function") {
+                    timer.unref();
+                }
+            });
+        }
+        return true;
+    }
+    function typedAsksForScope(s, scope) {
+        return (s._typedAskQueue || []).filter(function (a) {
+            return !a.scope || a.scope === scope;
+        }).map(function (a) {
+            return { id: a.id, seat_id: a.seat_id,
+                audience: a.audience,
+                anonymous: a.anonymous,
+                topic_id: a.topic_id, text: a.text };
+        });
+    }
+    function clearSentTypedAsks(s, sent) {
+        var ids = {};
+        (sent || []).forEach(function (a) { ids[a.id] = true; });
+        s._typedAskQueue = (s._typedAskQueue || []).filter(
+            function (a) { return !ids[a.id]; });
+    }
+    function processTypedAnswers(answers) {
+        var s = ui.session;
+        if (!s || !Array.isArray(answers)) return 0;
+        var handled = 0;
+        answers.forEach(function (ans) {
+            if (!ans || !ans.id || !ans.answerText) return;
+            handled++;
+            if (ans.audience === "steward_only") {
+                if (ans.relayed === true) return;
+                /* Sealed to the asker only. No status text,
+                   no feed, no chat, no log of the words. */
+                dispatchPrivateAnswerAsHost({
+                    seat_id: ans.seat_id, ask_id: ans.id,
+                    text: ans.answerText
+                });
+                return;
+            }
+            s._typedGroupAnswers = s._typedGroupAnswers || [];
+            if (!s._typedGroupAnswers.some(function (a) {
+                    return a.id === ans.id;
+                })) {
+                s._typedGroupAnswers.push({ id: ans.id,
+                    text: String(ans.answerText).slice(0, 2000),
+                    at: new Date().toISOString() });
+            }
+            echoFacilitatorWords({ id: ans.id,
+                clientId: "typed-" + ans.id,
+                text: String(ans.answerText).slice(0, 1200),
+                at: new Date().toISOString() });
+        });
+        if (handled) renderLive(true);
+        return handled;
+    }
     async function relayVoiceConsent(s) {
         var host = ui.voiceHost;
         if (!s || s.role !== "host" || !host || !s.voice ||
@@ -12516,17 +13590,26 @@
             var bind = ui.mcp && ui.mcp.bindingId && !ui.mcp.stopped
                 ? { binding_id: ui.mcp.bindingId,
                     host_secret: ui.mcp.hostSecret } : null;
+            var typedAsks = typedAsksForScope(s, batch.scope);
             var res = await voicePost(s, { action: "assignment_update",
                 session_id: host.sessionId, host_secret: host.secret,
                 scope: batch.scope, skin: syncSkinOf(s),
-                mcp_binding: bind,
+                mcp_binding: bind, typed_asks: typedAsks,
                 seats: seats }).catch(() => null);
+            if (res && res.ok) {
+                clearSentTypedAsks(s, typedAsks);
+                processTypedAnswers(res.typed_answers);
+            }
             if (!res || !res.ok || !res.updated) {
-                await voicePost(s, { action: "assign_facilitator",
+                var res2 = await voicePost(s, { action: "assign_facilitator",
                     session_id: host.sessionId, host_secret: host.secret,
                     scope: batch.scope, skin: syncSkinOf(s),
-                    mcp_binding: bind,
+                    mcp_binding: bind, typed_asks: typedAsks,
                     seats: seats }).catch(() => null);
+                if (res2 && res2.ok) {
+                    clearSentTypedAsks(s, typedAsks);
+                    processTypedAnswers(res2.typed_answers);
+                }
             }
         }));
         return true;
@@ -12586,6 +13669,12 @@
                     if (seat.kind === "agent") {
                         ui.voiceAgentCaps = ui.voiceAgentCaps || {};
                         ui.voiceAgentCaps[c.scope] = c.capability;
+                        ui.voiceAgentCapMeta =
+                            ui.voiceAgentCapMeta || {};
+                        ui.voiceAgentCapMeta[c.scope] = {
+                            expiresAt: c.expires_at || null,
+                            issuedAt: Date.now(), spent: false
+                        };
                         return;
                     }
                     var pass = { capability: c.capability, scope: c.scope, sessionId: host.sessionId, expiresAt: c.expires_at };
@@ -12600,14 +13689,24 @@
                worker; facilitator hearing inherent to group voice;
                Veiled seats anonymous. */
             await Promise.all(plan.map(function (batch) {
+                var typedAsks = typedAsksForScope(s, batch.scope);
                 return voicePost(s, { action: "assign_facilitator",
                     session_id: host.sessionId, host_secret: host.secret,
                     scope: batch.scope, skin: syncSkinOf(s),
+                    typed_asks: typedAsks,
                     mcp_binding: ui.mcp && ui.mcp.bindingId &&
                         !ui.mcp.stopped
                         ? { binding_id: ui.mcp.bindingId,
                             host_secret: ui.mcp.hostSecret } : null,
                     seats: voiceConsentSeats(s, batch) })
+                    .then(function (res) {
+                        if (res && res.ok) {
+                            clearSentTypedAsks(s, typedAsks);
+                            processTypedAnswers(
+                                res.typed_answers);
+                        }
+                        return res;
+                    })
                     .catch(function () { return null; });
             }));
             return true;
@@ -12627,7 +13726,12 @@
     }
     function toggleVoice() {
         var s = ui.session;
-        if (!s || !s.voice || !s.voice.enabled) return Promise.resolve(null);
+        ui._voiceJoinError = null;
+        if (!s || !s.voice || !s.voice.enabled) {
+            setVoiceButtonError("join",
+                "Voice is not enabled for this room yet.");
+            return Promise.resolve(null);
+        }
         if (s.voiceJoining) return s.voiceJoining;
         if (ui.voiceRoom) {
             ui._voiceManualLeave = s.code + ":" +
@@ -12646,7 +13750,12 @@
                 s.voice.enabled && scope === voiceScopeFor(s) &&
                 (s.role === "host" ? voiceEligible(s, s.me, scope) : s.admitted && !s.rejected);
         }
-        if (!current()) { status("Voice requires admission and a current room assignment.", true); return null; }
+        if (!current()) {
+            setVoiceButtonError("join",
+                "Voice requires admission and a current " +
+                "room assignment.");
+            return null;
+        }
         try {
             var LK, res;
             for (var attempt = 0; attempt < 3 && current(); attempt++) {
@@ -12670,14 +13779,23 @@
                 res = await voicePost(s, { action: "join_token", capability: cap.capability });
                 if (!current()) return null;
                 if (res.ok) break;
-                if (res.code !== "bad_capability") { status(res.error || "Voice join refused.", true); return null; }
+                if (res.code !== "bad_capability") {
+                    setVoiceButtonError("join",
+                        res.error || "Voice join refused.");
+                    return null;
+                }
             }
             if (!res || !res.ok) {
-                if (current()) status("No current voice pass. Keep the host online, check admission, then retry Join.", true);
+                if (current()) setVoiceButtonError("join",
+                    "No current voice pass. Keep the host " +
+                    "online, check admission, then retry Join.");
                 return null;
             }
             if (res.scope !== scope || res.voice_room !== voiceRoomName(s.code, scope)) {
-                status("Voice room changed. Check your assignment and retry Join.", true); return null;
+                setVoiceButtonError("join",
+                    "Voice room changed. Check your " +
+                    "assignment and retry Join.");
+                return null;
             }
             if (res.capability_next && !s.voiceCapability) {
                 s.voiceCapability = Object.assign({}, cap, { capability: String(res.capability_next) });
@@ -13325,6 +14443,11 @@
         diag.state = state;
         diag.history.push({ state: state, at: new Date().toISOString(),
             detail: detail || null });
+        if (state === "played" || state === "playing" ||
+                state === "local-only" ||
+                state === "published") {
+            echoFacilitatorWords(diag);
+        }
         if (diag.history.length > 12) diag.history = diag.history.slice(-12);
     }
     function pumpFacilitatorSpeech() {
@@ -13383,7 +14506,10 @@
         }).then(function (buf) {
             if (finished) return;
             if (!buf) {
-                status("Facilitator voice: no broker TTS audio (Gemini key at ai-keys.capades.io?) — speaking on this device's speakers only; remote guests will not hear it.", true);
+                noteProviderDegrade("Facilitator voice " +
+                    "degraded: no broker TTS audio — " +
+                    "speaking on this device's speakers " +
+                    "only; remote guests will not hear it.");
                 facilitatorDiag(diag, "local-only", "broker TTS returned no audio");
                 if (!speakText(text, function () { done("local-only"); }))
                     done("failed", "local synthesis unavailable");
@@ -13418,10 +14544,30 @@
     function stopFacilitatorBridge() {
         var b = facilitatorBridgeState();
         b.on = false; b.speaking = false;
+        /* Own-room stop must unpublish the stale facilitator
+           track from the host seat's room; disconnecting only
+           the agent room left it published (2026-12-21). */
+        if (b.publishRoom && b.publication) {
+            try {
+                var lp = b.publishRoom.localParticipant;
+                var track = b.publication.track ||
+                    b.publishedTrack || null;
+                if (lp && track &&
+                        typeof lp.unpublishTrack === "function") {
+                    lp.unpublishTrack(track);
+                }
+            } catch (e) { /* track already gone */ }
+        }
+        if (b.publishedTrack &&
+                typeof b.publishedTrack.stop === "function") {
+            try { b.publishedTrack.stop(); } catch (e) {}
+        }
         if (b.room && typeof b.room.disconnect === "function") {
             try { b.room.disconnect(); } catch (e) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("10h-sentinel-room.js:12259", e); }
         }
-        b.room = null; b.scope = null; b.dest = null; b.publication = null;
+        b.room = null; b.publishRoom = null;
+        b.publishedTrack = null;
+        b.scope = null; b.dest = null; b.publication = null;
         if (b.audioCtx && b.audioCtx.close) {
             try { b.audioCtx.close(); } catch (e) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("10h-sentinel-room.js:12263", e); }
         }
@@ -13429,26 +14575,55 @@
         if (typeof window !== "undefined" && window.speechSynthesis)
             window.speechSynthesis.cancel();
     }
-    function toggleFacilitatorBridge() {
+    function toggleFacilitatorBridge(opts) {
+        opts = opts || {};
         var s = ui.session;
         var b = facilitatorBridgeState();
+        /* Error beside the button persists until this tap. */
+        ui._facilitatorVoiceError = null;
         if (b.on) {
             setFacilitatorBridgeWanted(s && s.code, false);
             stopFacilitatorBridge();
-            status("Facilitator voice bridge off. Queued words stay in the log.");
+            agendaClockFromVoice("voice-stop");
+            status("Facilitator voice bridge off. " +
+                "Agenda clock paused. Queued words stay " +
+                "in the log.");
             renderLive(true);
             return Promise.resolve(null);
         }
         if (!s || !normalizeVoiceDescriptor(s.voice)) {
-            status("Enable voice first, then start the facilitator bridge.", true);
+            setVoiceButtonError("facilitator",
+                "Enable voice first, then start the " +
+                "facilitator bridge.");
             return Promise.resolve(null);
         }
         var scope = voiceScopeFor(s);
         var agentCap = ui.voiceAgentCaps && ui.voiceAgentCaps[scope];
         var ownRoom = ui.voiceRoom && ui.voiceRoom.scope === scope
             ? ui.voiceRoom.room : null;
+        /* Expired/spent agent capability: reissue once via
+           distributeVoiceCapabilities, then retry Start once.
+           This was the 15-minute restart death: the spent cap
+           was retried forever with the error at the bottom. */
+        if (agentCap && agentCapStale(scope) && !opts.retried &&
+                s.role === "host") {
+            status("Facilitator pass expired — reissuing…");
+            return distributeVoiceCapabilities().then(function (ok) {
+                if (!ok || agentCapStale(scope)) {
+                    setVoiceButtonError("facilitator",
+                        "Facilitator pass expired and reissue " +
+                        "failed. Re-Enable voice as host, " +
+                        "then Start facilitator voice again.");
+                    return null;
+                }
+                return toggleFacilitatorBridge({ retried: true });
+            });
+        }
         if (!agentCap && !ownRoom) {
-            status("Join voice first (or re-Enable voice as host) so the facilitator has a voice room to speak into.", true);
+            setVoiceButtonError("facilitator",
+                "Join voice first (or re-Enable voice as " +
+                "host) so the facilitator has a voice room " +
+                "to speak into.");
             return Promise.resolve(null);
         }
         status("Starting facilitator voice bridge…");
@@ -13466,12 +14641,31 @@
             ? loadLivekitClient().then(function (LK) {
                 return voicePost(s, { action: "join_token",
                     capability: agentCap }).then(function (res) {
-                    if (!res.ok) throw new Error(res.error || "agent join refused");
+                    if (!res.ok) {
+                        var err = new Error(res.error ||
+                            "agent join refused");
+                        err.code = res.code || null;
+                        throw err;
+                    }
                     // join_token spends the agent capability; keep the
                     // rotated one or Stop/Start can never rejoin.
+                    ui.voiceAgentCapMeta =
+                        ui.voiceAgentCapMeta || {};
                     if (res.capability_next) {
                         ui.voiceAgentCaps = ui.voiceAgentCaps || {};
                         ui.voiceAgentCaps[scope] = String(res.capability_next);
+                        ui.voiceAgentCapMeta[scope] = {
+                            expiresAt: res.expires_at ||
+                                (agentCapMeta(scope) || {})
+                                    .expiresAt || null,
+                            issuedAt: Date.now(), spent: false
+                        };
+                    } else {
+                        ui.voiceAgentCapMeta[scope] = {
+                            expiresAt: (agentCapMeta(scope) || {})
+                                .expiresAt || null,
+                            issuedAt: Date.now(), spent: true
+                        };
                     }
                     var room = new LK.Room({ adaptiveStream: true, dynacast: true });
                     if (LK.RoomEvent && LK.RoomEvent.Disconnected) {
@@ -13479,7 +14673,10 @@
                             var bb = facilitatorBridgeState();
                             if (!bb.on || bb.room !== room) return;
                             bb.on = false; bb.room = null;
+                            bb.publishRoom = null;
+                            bb.publishedTrack = null;
                             bb.publication = null; bb.dest = null;
+                            agendaClockFromVoice("voice-stop");
                             status("Facilitator voice connection " +
                                 "dropped — reconnecting…");
                             renderLive(true);
@@ -13502,24 +14699,29 @@
                 b.audioCtx.resume();
             b.dest = b.audioCtx.createMediaStreamDestination();
             b.room = agentCap ? joined.room : null;
+            b.publishRoom = joined.room;
             b.scope = scope;
             var track = b.dest.stream.getAudioTracks()[0];
             if (track) track.enabled = true;
-            var opts = { name: "facilitator" };
+            b.publishedTrack = track || null;
+            var opts2 = { name: "facilitator" };
             if (joined.LK.Track && joined.LK.Track.Source)
-                opts.source = joined.LK.Track.Source.Microphone;
-            return joined.room.localParticipant.publishTrack(track, opts)
+                opts2.source = joined.LK.Track.Source.Microphone;
+            return joined.room.localParticipant.publishTrack(track, opts2)
                 .then(function (pub) {
                     b.publication = pub || null;
                     if (pub && pub.isMuted && typeof pub.unmute === "function")
                         pub.unmute();
                     b.on = true;
+                    ui._providerDegrade = null;
                     setFacilitatorBridgeWanted(s.code, true);
+                    agendaClockFromVoice("voice-start");
                     status("Facilitator voice bridge on — the bound chat AI speaks into " +
                         (scope === "whole" ? "whole-room" : "subgroup") +
-                        " voice via speak_to_room. You hear it on this " +
-                        "device; typed and dictated-fallback comments go " +
-                        "back to it through room_status.");
+                        " voice via speak_to_room. Agenda clock " +
+                        "running. You hear it on this device; " +
+                        "typed and dictated-fallback comments " +
+                        "go back to it through room_status.");
                     renderLive(true);
                     pumpFacilitatorSpeech();
                     // Join own voice muted so the host also hears the
@@ -13532,11 +14734,151 @@
                 });
         }).catch(function (e) {
             stopFacilitatorBridge();
-            status("Facilitator bridge could not start: " +
-                ((e && e.message) || "unknown error"), true);
-            renderLive(true);
+            var code = e && e.code;
+            var stale = code === "bad_capability" ||
+                /bad_capability|expired|spent/i.test(
+                    String((e && e.message) || ""));
+            if (stale && agentCap && !opts.retried &&
+                    s.role === "host") {
+                ui.voiceAgentCapMeta = ui.voiceAgentCapMeta || {};
+                ui.voiceAgentCapMeta[scope] = {
+                    expiresAt: null, issuedAt: Date.now(),
+                    spent: true
+                };
+                status("Facilitator pass was spent — " +
+                    "reissuing and retrying once…");
+                return distributeVoiceCapabilities()
+                    .then(function (ok) {
+                        if (!ok) {
+                            setVoiceButtonError("facilitator",
+                                "Facilitator pass spent and " +
+                                "reissue failed. Re-Enable " +
+                                "voice as host, then Start " +
+                                "facilitator voice again.");
+                            return null;
+                        }
+                        return toggleFacilitatorBridge(
+                            { retried: true });
+                    });
+            }
+            setVoiceButtonError("facilitator",
+                "Facilitator bridge could not start: " +
+                ((e && e.message) || "unknown error") +
+                ". Tap Start facilitator voice to retry.");
+            noteProviderDegrade(
+                "Facilitator voice degraded: " +
+                ((e && e.message) || "unknown error") +
+                " — the room continues by text.");
             return null;
         });
+    }
+    /* Interspersed transcript debug feed (Jason, 2026-12-21):
+       Steward-received turns and facilitator-spoken lines in
+       one time-ordered host feed, source-labelled. Client-side
+       data only: browser-dictation/typed comments carry their
+       consent verdict (named vs Veiled-anonymous) and
+       host_comment ack; facilitator lines carry TTS/chunk
+       state. Worker STT frames/peak/chunk verdicts do not
+       reach this phone — the feed says so instead of
+       inventing them. Steward-alone typed asks/answers are
+       NEVER entered here. */
+    function transcriptFeedEntries(s) {
+        var b = facilitatorBridgeState();
+        var entries = [];
+        (s && s.comments || []).forEach(function (c) {
+            entries.push({
+                at: c.at || null,
+                who: c.name || "a participant",
+                source: c.source === "dictated"
+                    ? "browser dictation"
+                    : c.source === "typed" ? "typed"
+                    : "Steward-received",
+                text: c.text || "",
+                detail: "consent: " + (c.anonymous
+                    ? "Veiled/anonymous" : "named") +
+                    (c.topicId ? " · topic " + c.topicId : "") +
+                    " · host_comment " + (c.forwarded
+                        ? "acked by MCP room record"
+                        : "not yet acked")
+            });
+        });
+        b.log.forEach(function (e) {
+            var last = (e.history || []).slice(-1)[0] || {};
+            entries.push({
+                at: e.at || null,
+                who: "Facilitator",
+                source: "facilitator",
+                text: e.text || "",
+                detail: "state " + (e.state || "queued") +
+                    " · chunks " + (e.playedChunks || 0) +
+                    "/" + (e.chunks || 0) +
+                    (last.detail ? " · TTS: " + last.detail : "")
+            });
+        });
+        (s && s._typedGroupAnswers || []).forEach(function (a) {
+            entries.push({
+                at: a.at || null, who: "Facilitator",
+                source: "typed group answer",
+                text: a.text || "",
+                detail: "spoken to the group; text echoed " +
+                    "in chat"
+            });
+        });
+        return entries.sort(function (x, y) {
+            return String(x.at || "").localeCompare(
+                String(y.at || ""));
+        }).slice(-12);
+    }
+    function transcriptFeedHtml(s) {
+        var entries = transcriptFeedEntries(s);
+        var gap = '<p class="safety-hint" ' +
+            'data-room-transcript-gap>Worker STT ' +
+            'frames/peak/chunk verdicts do not reach this ' +
+            'phone; shown where client data exists. ' +
+            'Steward-alone words never appear here.</p>';
+        if (!entries.length) {
+            return '<p class="safety-hint">Nothing yet — ' +
+                'Steward-received transcripts and facilitator ' +
+                'lines appear here in time order.</p>' + gap;
+        }
+        return '<ul class="gw-link-log" ' +
+            'data-room-transcript-feed>' +
+            entries.map(function (e) {
+                return "<li>[" + esc(e.source) + "] <strong>" +
+                    esc(e.who) + "</strong>: " + esc(e.text) +
+                    '<br><span class="safety-hint">' +
+                    esc(e.detail) + "</span></li>";
+            }).join("") + "</ul>" + gap;
+    }
+    /* Chat echo of actual facilitator words (Jason,
+       2026-12-21): when a line is actually spoken (played /
+       playing / local-only), its exact words land in the
+       chat list on every phone — never just "spoke".
+       Steward-alone answers never pass through here. */
+    function echoFacilitatorWords(diag) {
+        var s = ui.session;
+        if (!s || !diag || diag.echoed || !diag.text) return;
+        diag.echoed = true;
+        var clientId = diag.clientId ||
+            ("fac-" + diag.id);
+        s.roomMessages = s.roomMessages || [];
+        if (!s.roomMessages.some(function (m) {
+                return m.clientId === clientId;
+            })) {
+            s.roomMessages.push({ clientId: clientId,
+                name: "Facilitator", text: diag.text,
+                facilitator: true, at: diag.at });
+            if (s.roomMessages.length > 50) {
+                s.roomMessages = s.roomMessages.slice(-50);
+            }
+        }
+        if (s.role === "host" || isBreakoutFacilitator(s)) {
+            s.post("facilitator-text", {
+                clientId: clientId, text: diag.text,
+                at: diag.at
+            }).catch(function () { return null; });
+        }
+        renderLive(true);
     }
     function facilitatorBridgeHtml(s) {
         if (!s || !normalizeVoiceDescriptor(s.voice)) return "";
@@ -13545,25 +14887,22 @@
            vanish entirely when empty, so its home — Host room
            controls, Voice setup, beside Start facilitator
            voice — could not be found. */
+        var count = transcriptFeedEntries(s).length;
         var log = '<details data-room-facilitator-speech-log>' +
-            '<summary data-ui-tooltip="Debug feed: every line the ' +
-            'facilitator sent to be spoken in this room, with its ' +
-            'state (queued, speaking, spoken). Host room controls, ' +
-            'Voice setup.">Facilitator words — debug feed (' +
-            b.log.length + ')</summary>' +
-            (b.log.length
-                ? '<ul class="gw-link-log">' +
-                  b.log.slice(-5).map(function (e) {
-                      return "<li>[" + esc(e.state || "queued") + "] " +
-                          esc(e.text) + "</li>"; }).join("") + "</ul>"
-                : '<p class="safety-hint">Nothing spoken yet — ' +
-                  'lines the facilitator sends to the room appear ' +
-                  'here with their state.</p>') +
+            '<summary data-ui-tooltip="Debug feed: ' +
+            'Steward-received transcripts and facilitator ' +
+            'spoken lines interspersed in time order, ' +
+            'source-labelled, with consent/TTS/host_comment ' +
+            'detail where this phone has it. Host room ' +
+            'controls, Voice setup.">Transcript — debug ' +
+            'feed (' + count + ')</summary>' +
+            transcriptFeedHtml(s) +
             "</details>";
         return ' <button type="button" class="action-btn' + (b.on ? " primary" : "") +
             '" data-room-facilitator-bridge data-ui-tooltip="Bound chat AI speaks into the voice room from this device.">' +
             (b.on ? "Stop facilitator voice" : "Start facilitator voice") +
-            "</button>" + log;
+            "</button>" + voiceButtonErrorHtml("facilitator") +
+            providerDegradeHtml() + log;
     }
     /* Breakout UI budget: one line. Host gets split/reconvene;
        a subgroup facilitator gets copy-prompt; everyone else sees
@@ -13966,6 +15305,7 @@
             'aria-label="Host voice key" title="Church/host voice account key. Guests never see it; they just scan and join.">' +
             '<button type="button" class="action-btn" data-room-voice-enable ' +
             'title="Turn on remote voice under the host account">' + (reEnable ? "Re-enable voice" : "Enable voice") + '</button>' +
+            voiceButtonErrorHtml("enable") +
             '<label title="Stores only the Capades host voice key on this device. Your LiveKit API secret is never stored here.">' +
             '<input type="checkbox" data-room-voice-remember' + (remember ? " checked" : "") +
             '> Remember host voice key on this device</label>' +
@@ -14054,7 +15394,7 @@
                                 'data-room-voice-mix-resume>Resume private voice</button>'
                               : "") + '</span>'
                         : "") : "") +
-            '</span>';
+            voiceButtonErrorHtml("join") + '</span>';
     }
     function rosterInviteButton(s,id,gate) {
         var m=s.members[id];
@@ -14150,9 +15490,9 @@
                     '<button type="button" class="action-btn"' + tap + ' data-room-mod-nudge="' + esc(id) + '|Please wrap up soon." data-ui-tooltip="Silent private nudge, only they see it.">Wrap up</button>' +
                     '<button type="button" class="action-btn"' + tap + ' data-room-mod-nudge="' + esc(id) + '|Please let others speak." data-ui-tooltip="Silent private nudge, only they see it.">Let others speak</button></span>';
             }
-            if (id !== s.me && m.admitted) {
+            if (id !== s.me && m.admitted && !m.veil) {
                 html += ' <button type="button" class="action-btn" data-room-followup-speaker="' +
-                    esc(id) + '" data-ui-tooltip="Follow up privately: opens the message form with this person preselected and the current topic attached.">Follow up</button>';
+                    esc(id) + '" data-ui-tooltip="Follow up in Respond: this person preselected for a private word, voice, park, or mailbox, current topic attached.">Follow up</button>';
             }
             html += "</li>";
         });
@@ -14196,47 +15536,68 @@
         }
         return html;
     }
-    /* Private word (2026-12-18): host/cofacilitator to one
-       participant, sealed pairwise to that phone — a quiet word
-       about hogging the mic or keeping it clean without a public
-       callout, and the channel a DM uses for private information.
-       The participant can reply on the same channel. Never
-       broadcast, never forwarded to the MCP room record. */
+    /* Private word (2026-12-18; unified Respond follow-up
+       2026-12-21): sealed pairwise to one phone — host,
+       co-host, breakout facilitator, or any audience seat
+       following up with another person. Never broadcast,
+       never forwarded to the MCP room record. Person
+       recipients are every admitted non-Veiled seat but
+       yourself, ordered current speaker first, then
+       last-spoken first, then alphabetical. */
     function whisperTargets(s) {
-        if (!s) return [];
-        if (s.role === "host" || isCohost(s)) return orderedMemberIds(s).filter(function (id) {
-            return id !== s.me && s.members[id].admitted; });
-        if (isBreakoutFacilitator(s)) {
-            var g = ownBreakoutGroup(s);
-            return g ? g.memberIds.filter(function (id) { return id !== s.me; }) : [];
-        }
-        return [];
+        if (!s || (s.role !== "host" && !s.admitted)) return [];
+        var holderId = s.floor && s.floor.holder
+            ? s.floor.holder.id : null;
+        return Object.keys(s.members || {}).filter(function (id) {
+            var m = s.members[id];
+            return id !== s.me && m && m.admitted && !m.veil;
+        }).sort(function (x, y) {
+            if (x === holderId) return -1;
+            if (y === holderId) return 1;
+            var lx = (s._lastSpoken || {})[x] || 0;
+            var ly = (s._lastSpoken || {})[y] || 0;
+            if (lx || ly) return ly - lx;
+            var nx = String((s.members[x] || {}).name || x)
+                .toLowerCase();
+            var ny = String((s.members[y] || {}).name || y)
+                .toLowerCase();
+            if (nx !== ny) return nx < ny ? -1 : 1;
+            return x < y ? -1 : x > y ? 1 : 0;
+        });
     }
     function sendWhisper(targetId, text, question, reply, voiceInvite) {
         var s = ui.session;
         text = String(text || "").trim().slice(0, 1000);
         if (!s || !text) { status("Write the private word first.", true); return Promise.resolve({ ok: false }); }
         var isAuthority = s.role === "host" || isCohost(s) || isBreakoutFacilitator(s);
-        var replyTarget = null;
         if (reply) {
-            var currentGroup = breakoutActive(s) ? ownBreakoutGroup(s) : null;
-            if (!s.whispers.includes(reply) || reply.mine || !reply.question || reply.from !== targetId ||
-                !(targetId === s.hostId || isCohost(s,targetId) ||
-                  (currentGroup && targetId === currentGroup.facilitatorId))) {
-                status("The original facilitator is unavailable. Nothing sent.",true);
+            var replyMember = s.members[targetId];
+            if (!s.whispers.includes(reply) || reply.mine ||
+                    !reply.question || reply.from !== targetId ||
+                    !(targetId === s.hostId ||
+                      (replyMember && replyMember.admitted))) {
+                status("The original sender is unavailable. Nothing sent.",true);
                 return Promise.resolve({ok:false});
             }
-        } else if (!isAuthority) {
-            if (question) return Promise.resolve({ok:false});
+        } else if (!targetId) {
+            /* Legacy private-reply fallback: no person
+               chosen, so answer the host / facilitator. */
             var g = breakoutActive(s) ? ownBreakoutGroup(s) : null;
             var lastWhisper = (s.whispers || []).filter(function (w) { return !w.mine; }).slice(-1)[0];
-            replyTarget = g ? g.facilitatorId
+            targetId = g ? g.facilitatorId
                 : (lastWhisper && (lastWhisper.from === s.hostId || isCohost(s, lastWhisper.from))
                     ? lastWhisper.from : s.hostId);
-            targetId = replyTarget;
         }
-        if (!targetId || targetId === s.me ||
-            (isAuthority && whisperTargets(s).indexOf(targetId) < 0)) {
+        var targetMember = s.members[targetId];
+        /* Audience explicit targets must be admitted
+           non-Veiled recipients; authority moderation
+           (mute/nudge) may still reach a Veiled seat. */
+        var allowed = whisperTargets(s).indexOf(targetId) >= 0 ||
+            (isAuthority && targetMember &&
+                targetMember.admitted) ||
+            (reply && targetMember && targetMember.admitted) ||
+            targetId === s.hostId;
+        if (!targetId || targetId === s.me || !allowed) {
             status("That participant is not in your private-word reach.", true);
             return Promise.resolve({ ok: false });
         }
@@ -14761,21 +16122,18 @@
                     return "<li>You: " + esc(c.text) + "</li>";
                 }).join("") + "</ul>";
         }
+        if (!list) return "";
         return '<div data-room-comment-panel>' +
             '<p class="safety-hint"><strong tabindex="0" ' +
-            'data-ui-tooltip="Recorded on your device and ' +
-            'in your receipt." aria-label="Comment to ' +
-            "the facilitator: recorded on your device " +
-            'and in your receipt.">Host + facilitator</strong> / <strong tabindex="0" ' +
-            'data-ui-tooltip="Only the AI sees it. Not ' +
-            "broadcast, not spoken, not shown on the " +
-            'host screen." ' +
-            'aria-label="Steward, AI alone: ' +
-            "only the AI sees " +
-            "it. Not broadcast, not spoken, not shown " +
-            'on the host screen.">Ask the facilitator ' +
-            "privately</strong></p>" +
-            list + "</div>";
+            'data-ui-tooltip="Host + facilitator comments ' +
+            "are recorded on your device and in your " +
+            'receipt. Steward-alone words are never ' +
+            'relayed and never listed here." ' +
+            'aria-label="Host and facilitator comments: ' +
+            "recorded on your device and in your receipt. " +
+            "Steward-alone words are never relayed and " +
+            'never listed here.">Host + facilitator ' +
+            "comments</strong></p>" + list + "</div>";
     }
     function nudgeHtml(s) {
         if (s.role !== "host" && !s.admitted) return "";
@@ -14993,26 +16351,65 @@
             '<span aria-hidden="true" style="display:inline-flex;width:36px;height:36px;border-radius:50%;' +
             'align-items:center;justify-content:center;background:var(--surface-2,#334155);font-weight:700">' +
             initial + '</span><strong>' + esc(holder.name) + ' is speaking</strong>' + btns +
-            '<button type="button" class="action-btn" data-room-followup-speaker="' + esc(holder.id) +
-            '" data-ui-tooltip="Follow up privately: message form, this person preselected, current topic attached.">Follow up</button></div>';
+            (holder.anonymous ||
+                (s.members[holder.id] &&
+                 s.members[holder.id].veil)
+                ? ""
+                : '<button type="button" class="action-btn" ' +
+                  'data-room-followup-speaker="' +
+                  esc(holder.id) +
+                  '" data-ui-tooltip="Follow up in Respond: ' +
+                  "speaker preselected for a private word, " +
+                  'voice, park, or mailbox, current topic ' +
+                  'attached.">Follow up</button>') + "</div>";
     }
+    /* Follow-up preselect (audience included): the person
+       is a recipient option for every admitted seat now,
+       so preselecting the speaker / a roster person /
+       a wrap-up counterpart lands on their private-word
+       option with voice/park/mailbox actions shown.
+       Veiled or unadmitted people are not recipients:
+       say so instead of silently clearing the pulldown. */
     function openMessageTo(s, personId) {
-        var handle = document.querySelector(".respond-drawer-handle");
+        var handle = document.querySelector(
+            ".respond-drawer-handle");
         var panel = document.querySelector(".respond-drawer");
-        if (handle && panel && !panel.classList.contains("open") &&
-            panel.hidden !== false) handle.click();
-        else if (handle && panel && getComputedStyle(panel).visibility === "hidden") handle.click();
-        var disc = document.querySelector("[data-room-facilitator-disclosure]");
+        if (handle && panel &&
+                !panel.classList.contains("open") &&
+                !panel.classList.contains("is-open") &&
+                panel.hidden !== false) handle.click();
+        else if (handle && panel &&
+                typeof getComputedStyle === "function" &&
+                getComputedStyle(panel).visibility === "hidden")
+            handle.click();
+        var disc = document.querySelector(
+            "[data-room-respond-disclosure]");
         if (disc) disc.open = true;
-        var sel = document.querySelector("[data-room-message-target]");
+        var sel = document.querySelector(
+            "[data-room-message-target]");
         if (sel && personId) {
-            sel.value = personId;
-            sel.dispatchEvent(new Event("change", { bubbles: true }));
+            var has = Array.prototype.some.call(
+                sel.options || [], function (o) {
+                    return o.value === personId;
+                });
+            if (has) {
+                ui._respondTarget = personId;
+                sel.value = personId;
+                sel.dispatchEvent(new Event("change",
+                    { bubbles: true }));
+            } else {
+                status("That person is not a private-word " +
+                    "recipient (Veiled or not admitted).",
+                    true);
+            }
         }
-        var text = document.querySelector("[data-room-whisper-text]");
+        var text = document.querySelector(
+            "[data-room-whisper-text]");
         if (text) {
-            var topic = s && s.focus ? topicLabel(s.focus.topicId) : "";
-            if (topic && !text.value)
+            var topic = s && s.focus
+                ? topicLabel(s.focus.topicId) : "";
+            if (topic && !text.value &&
+                    isPersonRecipient(personId))
                 text.value = "[Follow-up on " + topic + "] ";
             text.focus();
         }
@@ -15366,6 +16763,19 @@
             identity: [identity.name, identity.uuid, identity.recording, identity.reason],
             mcpBinding: ui.mcp && ui.mcp.bindingId ? ui.mcp.bindingId : null,
             timer: [s.agendaStartedAt, s.agendaPausedElapsed],
+            agendaPreview: s.agendaPreview || null,
+            pendingAdvance: s.pendingAgendaAdvance || null,
+            agendaSignals: s.agendaSignals || null,
+            localReview: s.localReviewTopicId || null,
+            comments: (s.comments || []).length,
+            roomMessages: (s.roomMessages || []).length,
+            facilitatorLog: facilitatorBridgeState().log.map(
+                function (e) { return [e.id, e.state]; }),
+            facilitatorOn: facilitatorBridgeState().on,
+            voiceErrors: [ui._facilitatorVoiceError || null,
+                ui._voiceEnableError || null,
+                ui._voiceJoinError || null,
+                ui._providerDegrade || null],
             share: s.share, veil: !!s.veil,
             waitingReason: s.waitingReason || null,
             door: s.doorState ? s.doorState.roomCap : null,
@@ -15421,7 +16831,7 @@
         var pulseDiscEl = live.querySelector("[data-room-pulse-disclosure]");
         if (pulseDiscEl) ui._pulseDisclosureOpen = !!pulseDiscEl.open;
         var html = "";
-        var playByPlayNavHtml = "", playByPlayHtml = "";
+        var playByPlayHtml = "";
         var headerHtml = "", agendaHtml = "", rosterHtml = "",
             pendingHtml = "", topicHtml = "", receiptHtml = "",
             hostHtml = "", leaveHtml = "";
@@ -15732,29 +17142,13 @@
             (identity.recording ? "" : " disabled") +
             ">Copy my room receipt</button></div>" +
             '<textarea data-room-receipt-fallback hidden readonly rows="6" style="width:100%" aria-label="Your room receipt for manual copy"></textarea>';
-        if (s.role === "host" || isCohost(s)) {
-            var timed = s.role === "host" && s.agenda && s.agenda.steps.some(function (st) { return st.start != null; });
-            /* Back / Next live on the play-by-play (Jason,
-               2026-12-21), rendered into the guide drawer slot
-               below with the agenda — one home for the steps. */
-            playByPlayNavHtml = '<div class="safety-row">' +
-                '<button type="button" class="action-btn" data-room-back>Back</button>' +
-                '<button type="button" class="action-btn primary" data-room-advance>' +
-                (!q2 ? "Start first topic" : (s.step >= s.questions.length - 1 ? "Last topic" : "Next topic")) + "</button>" +
-                '</div>';
-            var hostDetailsHtml = "";
-            if (timed) {
-                hostDetailsHtml += '<div class="safety-row"><button type="button" class="action-btn" data-room-timer>' +
-                    (s.agendaStartedAt && s.agendaPausedElapsed == null ? "Pause agenda timer" : "Start agenda timer") + "</button></div>";
-            }
-            if (s.questions.length) {
-                hostDetailsHtml += '<div class="safety-row"><label class="safety-field"><span>Focus topic</span>' +
-                    '<select data-room-focus-select>' + s.questions.map(function (q) {
-                        return '<option value="' + esc(q.id) + '"' + (q2 && q.id === q2.id ? ' selected' : '') + '>' + esc(q.label) + '</option>';
-                    }).join("") + '</select></label>' +
-                    '<button type="button" class="action-btn" data-room-focus-topic>Show on every phone</button></div>';
-            }
-        }
+        /* No Back/Next, no Focus-topic pulldown, no Show on
+           every phone, no Start agenda timer button (Jason,
+           2026-12-21): Coming up rows preview locally, Focus
+           room here moves the room, facilitator voice
+           start/stop runs the agenda clock, Reset lives in
+           Guide. hostDetailsHtml stays as the empty slot. */
+        var hostDetailsHtml = "";
         {
             leaveHtml = '<div class="safety-row"><button type="button" class="action-btn" data-room-leave data-ui-tooltip="Leave only; the room persists for return.">Leave room</button></div>';
         }
@@ -15808,27 +17202,17 @@
                 sharingScopeHtml(s) + bringAgentHtml(s) + receiptHtml +
                 '<div class="safety-row">' + voiceHtml(s, "main") + '<button type="button" class="action-btn" data-conv-captions-toggle data-ui-tooltip="Captions: verbatim text with speaker label only; a Veiled speaker is a participant. Preference stays on this device.">Captions</button>' +  "</div>" +
                 leaveHtml + "</details>";
-            var agendaPreview = agendaPreviewHtml(s.agenda, {
-                focusable: true, clock: true, open: agendaWasOpen,
-                currentTopicId: s.focus ? s.focus.topicId : null,
-                currentStepIndex: s.focus ? s.focus.stepIndex : -1,
-                stepLabel: s.focus && s.agenda &&
-                    s.agenda.topicIds.indexOf(s.focus.topicId) >= 0
-                    ? "topic " +
-                      (s.agenda.topicIds.indexOf(s.focus.topicId) + 1) +
-                      " of " + s.agenda.topicIds.length +
-                      (s.focus.stepIndex >= 0 &&
-                       s.agenda.steps.length !== s.agenda.topicIds.length
-                        ? ", step " + (s.focus.stepIndex + 1) +
-                          " of " + s.agenda.steps.length : "")
-                    : "" });
+            var agendaPreview = agendaPreviewHtml(s.agenda,
+                agendaPreviewOpts(s, agendaWasOpen));
             /* Room controls first for host/co-host, QR and
                Connect chat AI inside it (Jason, 2026-12-21),
                then widget, floor and the rest.
                Guests and subgroup-only facilitators keep
                their order. */
-            playByPlayHtml = playByPlayNavHtml + agendaPreview +
-                '<div data-room-flow-signals>' + nudgeTallyHtml(s) + "</div>";
+            playByPlayHtml = agendaPreview +
+                agendaClockResetHtml(s) +
+                '<div data-room-flow-signals>' +
+                nudgeTallyHtml(s) + "</div>";
             html = controlsHtml + topicHtml + floorHtml(s) + pulsePairHtml(s) + topicFinderHtml(s) + identityHtml +
                 bindingHtml + breakoutHtml(s, "main") +
                 tabletopHtml(s) +
@@ -15884,6 +17268,16 @@
                 sharingScopeHtml(s) + bringAgentHtml(s) +
                 receiptHtml + '<div class="safety-row">' + voiceHtml(s, "main") +
                 "</div>" + leaveHtml + "</details>";
+        }
+        if (!playByPlayHtml && s.agenda &&
+                (s.admitted || isBreakoutFacilitator(s))) {
+            /* Guests preview Coming up locally too
+               (canFocusRoom false: no Focus room here, no
+               advance buttons); poking a row never spoils
+               or moves the room. */
+            playByPlayHtml = agendaPreviewHtml(s.agenda,
+                agendaPreviewOpts(s, agendaWasOpen)) +
+                agendaClockResetHtml(s);
         }
         if (!playByPlayHtml && agendaHtml) playByPlayHtml = agendaHtml;
         if (!playByPlayHtml) playByPlayHtml =
@@ -15997,7 +17391,10 @@
             if (!mounted) widgetHost.textContent = q2.label + " — widget library unavailable; rate from the Hot List.";
         }
         var updateClock = function () {
-            var clock = live.querySelector("[data-room-clock]");
+            var slot = document.getElementById("gwRoomAgendaSlot");
+            var clock = (slot &&
+                slot.querySelector("[data-room-clock]")) ||
+                live.querySelector("[data-room-clock]");
             if (!clock || !s.agenda) return;
             var elapsed = agendaElapsedSec(s);
             clock.textContent = elapsed == null ? "" :
@@ -16449,6 +17846,55 @@
         stopMcpPolling: stopMcpPolling,
         stopMcpBinding: stopMcpBinding, roomStateAggregateText: roomStateAggregateText,
         MCP_ROOM_URL: MCP_ROOM_URL, MCP_POLL_MS: MCP_POLL_MS,
+        formatEstimate: formatEstimate,
+        agendaOrderedTopicIds: agendaOrderedTopicIds,
+        agendaTimingPlan: agendaTimingPlan,
+        reallocateAgendaTimings: reallocateAgendaTimings,
+        agendaSessionElapsedSec: agendaSessionElapsedSec,
+        createAgendaClockState: createAgendaClockState,
+        agendaClockElapsed: agendaClockElapsed,
+        agendaActorKind: agendaActorKind,
+        agendaClockTransition: agendaClockTransition,
+        agendaClockVoiceAction: agendaClockVoiceAction,
+        agendaClockStateForSession: agendaClockStateForSession,
+        applyAgendaClockToSession: applyAgendaClockToSession,
+        agendaClockVoice: agendaClockVoice,
+        agendaClockControl: agendaClockControl,
+        agendaAdvanceDecision: agendaAdvanceDecision,
+        REVIEW_LONG_PRESS_MS: REVIEW_LONG_PRESS_MS,
+        classifyPress: classifyPress,
+        reviewNavGesture: reviewNavGesture,
+        reviewNavGestureHints: reviewNavGestureHints,
+        tallyAgendaSignals: tallyAgendaSignals,
+        agendaActorForSession: agendaActorForSession,
+        agendaPreviewState: agendaPreviewState,
+        previewAgendaTopic: previewAgendaTopic,
+        clearAgendaPreview: clearAgendaPreview,
+        refreshAgendaTimingPlan: refreshAgendaTimingPlan,
+        focusPreviewedTopic: focusPreviewedTopic,
+        proposeAgendaAdvance: proposeAgendaAdvance,
+        authorizeAgendaAdvance: authorizeAgendaAdvance,
+        dismissAgendaAdvance: dismissAgendaAdvance,
+        recordAgendaSignal: recordAgendaSignal,
+        agendaPreviewOpts: agendaPreviewOpts,
+        agendaClockResetHtml: agendaClockResetHtml,
+        agendaClockFromVoice: agendaClockFromVoice,
+        resetAgendaClock: resetAgendaClock,
+        focusPreviewedRoomTopic: focusPreviewedRoomTopic,
+        aiAgendaAdvanceProposal: aiAgendaAdvanceProposal,
+        aiFocusTopic: aiFocusTopic,
+        sendAgendaSignal: sendAgendaSignal,
+        bringAllLive: bringAllLive,
+        applyReviewNavGesture: applyReviewNavGesture,
+        handleAgendaControlClick: handleAgendaControlClick,
+        transcriptFeedEntries: transcriptFeedEntries,
+        transcriptFeedHtml: transcriptFeedHtml,
+        echoFacilitatorWords: echoFacilitatorWords,
+        queueTypedAsk: queueTypedAsk,
+        typedAsksForScope: typedAsksForScope,
+        processTypedAnswers: processTypedAnswers,
+        agentCapStale: agentCapStale,
+        groupPositionsSummaryTip: groupPositionsSummaryTip,
         _setMcpTransport: function (fn) { ui.mcpTransport = fn; },
         _ui: ui, _renderLive: renderLive, _boot: boot,
         _copyMcpPrompt: copyMcpPrompt, _setCopyBtnLabel: setCopyBtnLabel, _finishCopyBtn: finishCopyBtn

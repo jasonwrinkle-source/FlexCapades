@@ -62,6 +62,16 @@ function cap_host_flow_ledger(array &$store, array $room,
             'anonymous' => $anon,
             'topic_id' => cap_flow_id_ok($q['topic_id'] ?? null)
                 ? $q['topic_id'] : null,
+            /* Parked-for-a-person addressing (2026-12-21):
+               validated passthrough; anonymous questions
+               never carry a for-seat name. */
+            'for_seat_id' => !$anon
+                && cap_flow_id_ok($q['for_seat_id'] ?? null)
+                ? $q['for_seat_id'] : null,
+            'for_name' => !$anon
+                && cap_flow_id_ok($q['for_seat_id'] ?? null)
+                ? mb_substr(trim((string)(
+                    $q['for_name'] ?? '')), 0, 80) : null,
             'asker_confirmed' => !empty($q['asker_confirmed']),
             'at' => is_string($q['at'] ?? null) ? $q['at'] : gmdate('c'),
         ];

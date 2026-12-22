@@ -1,0 +1,164 @@
+/* Unified Respond (Jason, 2026-12-21): one recipient
+   pulldown; avatar follow-up disclosure gone; audience
+   person recipients; park feeds flow queue; wrap-up list. */
+const test = require("node:test");
+const assert = require("node:assert/strict");
+const fs = require("node:fs");
+const vm = require("node:vm");
+const room = fs.readFileSync(
+  "app/js/modules/10h-sentinel-room.js", "utf8");
+const avatar = fs.readFileSync(
+  "app/js/modules/10l-avatar-stage.js", "utf8");
+const views = fs.readFileSync("app/html/03-views.html", "utf8");
+const av = require("../app/js/modules/10l-avatar-stage.js");
+
+function extract(name, nextName, sandbox) {
+  const start = room.indexOf("function " + name);
+  const end = room.indexOf("function " + nextName, start);
+  assert.ok(start >= 0 && end > start, name + " extractable");
+  vm.runInNewContext(
+    room.slice(start, end) + "\nthis.fn = " + name + ";",
+    sandbox);
+  return sandbox.fn;
+}
+
+test("avatar stage: no follow-up disclosure or comment paths", () => {
+  assert.ok(!avatar.includes("Follow up with someone"));
+  assert.ok(!avatar.includes("data-av-followup"));
+  assert.ok(!avatar.includes("data-av-voice"));
+  assert.ok(!avatar.includes("data-av-park"));
+  assert.ok(!avatar.includes("data-av-mail"));
+  assert.ok(!avatar.includes("PARKED FOR AFTER"));
+  assert.ok(!room.includes("data-av-park"));
+  const s = { role: "host", me: "me", admitted: true,
+    floor: { holder: { id: "a", name: "Sarah Lee" } },
+    members: { a: { admitted: true, name: "Sarah Lee",
+        mailName: "sarah" },
+      b: { admitted: true, name: "Hidden", veil: true },
+      me: { admitted: true, name: "Jason" } } };
+  const html = av.panelHtml(s, {});
+  assert.match(html, /data-av-speaker/);
+  assert.doesNotMatch(html, /Hidden|Follow up/);
+  const sent = [];
+  for (const action of ["park", "mail", "voice"]) {
+    av.handle(action, { getAttribute: () => "Sarah" }, null,
+      { name: "Jason" },
+      { status() {}, render() {},
+        sendComment: (t) => sent.push(t) });
+  }
+  assert.deepEqual(sent, []);
+  assert.equal(av.followUpOptions(
+    { present: true, veil: true, mailName: "x" }, {}).park,
+    false);
+});
+
+test("whisperTargets: audience, admitted non-Veiled, ordered", () => {
+  const whisperTargets = extract(
+    "whisperTargets", "sendWhisper", {});
+  const s = { role: "audience", admitted: true, me: "me",
+    floor: { holder: { id: "zoe" } },
+    _lastSpoken: { bob: 200, amy: 100 },
+    members: {
+      me: { admitted: true, name: "Me" },
+      zoe: { admitted: true, name: "Zoe" },
+      bob: { admitted: true, name: "Bob" },
+      amy: { admitted: true, name: "Amy" },
+      kim: { admitted: true, name: "Kim" },
+      al: { admitted: true, name: "Al" },
+      hidden: { admitted: true, name: "Hidden", veil: true },
+      waiting: { admitted: false, name: "Waiting" } } };
+  /* speaker, last-spoken desc, then alphabetical */
+  assert.deepEqual([...whisperTargets(s)],
+    ["zoe", "bob", "amy", "al", "kim"]);
+  assert.deepEqual([...whisperTargets(
+    { ...s, admitted: false })], []);
+});
+
+test("one Respond surface: recipients, actions, no Write", () => {
+  for (const v of ["__whole_room__", "__host_facilitator__",
+      "__steward__", "__question_queue__",
+      "__question_queue_private__", "__park__"]) {
+    assert.ok(room.includes('value="' + v + '"'), v);
+  }
+  assert.ok(room.includes("Private word: "));
+  assert.ok(room.includes("data-room-park-message"));
+  assert.ok(room.includes("data-room-mailbox-message"));
+  assert.ok(room.includes("data-room-send-message-voice"));
+  assert.ok(room.includes("data-room-send-message-question"));
+  assert.ok(room.includes("flowLedgerHtml(s) + wrapUpHtml(s)"),
+    "queue + wrap-up inside the one Respond disclosure");
+  assert.ok(!room.includes("data-room-write-disclosure"));
+  assert.ok(!room.includes("data-flow-question-text"));
+  assert.ok(!room.includes("data-flow-queue-question"));
+  assert.ok(!room.includes("<strong>Write</strong>"));
+  assert.ok(!views.includes("follow up with someone"));
+  assert.ok(views.includes("Steward alone"));
+  assert.ok(!room.includes("Type once"));
+});
+
+test("Steward-alone privacy preserved in copy and routing", () => {
+  const privacy = extract(
+    "respondPrivacyText", "messageHtml", {});
+  assert.match(privacy("__steward__", {}),
+    /never relayed to host or facilitator AI/);
+  assert.match(privacy("__steward__", {}),
+    /anonymized aggregate signal/);
+  assert.ok(room.includes('mto === "__steward__"'));
+  assert.ok(room.includes("sendPrivateAsk(mta.value)"));
+});
+
+test("park feeds flow queue: parked, addressed, broadcast", () => {
+  assert.ok(room.includes("parked: true"));
+  assert.ok(room.includes('status: opts.parked ? "parked"'));
+  assert.ok(room.includes('msg.status === "parked"'));
+  assert.ok(room.includes("forSeatId: q.forSeatId || null"),
+    "parked addressed-to rides group broadcast");
+  assert.ok(room.includes("for_seat_id: q.forSeatId || null"),
+    "parked addressed-to rides facilitator snapshot");
+  assert.ok(room.includes("Question queue &amp; parked"));
+  assert.ok(room.includes("data-flow-group-queue"),
+    "parked accumulates visibly in Respond");
+});
+
+test("wrap-up list: voice/text per person plus parked text", () => {
+  const esc = (v) => String(v == null ? "" : v)
+    .replace(/&/g, "&amp;").replace(/</g, "&lt;")
+    .replace(/"/g, "&quot;");
+  const wrapUpHtml = extract(
+    "wrapUpHtml", "privateAskHtml",
+    { esc, isBreakoutFacilitator: () => false });
+  const s = { role: "audience", admitted: true, me: "me",
+    members: {
+      sarah: { admitted: true, name: "Sarah Lee" },
+      hidden: { admitted: true, name: "Hidden", veil: true } },
+    whispers: [
+      { from: "sarah", name: "Sarah Lee", text: "that pole?" },
+      { from: "hidden", name: "a participant", text: "quiet" }],
+    flowGroupQuestions: [
+      { id: "q1", status: "parked", text: "Parked text",
+        forName: "Sarah Lee", name: "Jason" },
+      { id: "q2", status: "open", text: "Not parked" }],
+    myFlowQuestions: [
+      { id: "q1", status: "parked", text: "Parked text" }] };
+  const html = wrapUpHtml(s);
+  assert.match(html, /data-room-wrapup-private-words/);
+  assert.match(html, /data-room-wrapup-voice="sarah"/);
+  assert.match(html, /data-room-wrapup-text="sarah"/);
+  assert.match(html, /data-room-wrapup-parked/);
+  assert.match(html, /Parked text — for Sarah Lee/);
+  assert.doesNotMatch(html, /Hidden|Not parked/);
+  assert.equal((html.match(/Parked text/g) || []).length, 1,
+    "parked deduped between broadcast and mine");
+});
+
+test("follow-up preselect works for audience, Veiled gated", () => {
+  assert.ok(room.includes("ui._respondTarget = personId"));
+  assert.ok(room.includes("not a private-word "));
+  assert.ok(room.includes("id !== s.me && m.admitted && !m.veil"),
+    "roster Follow up only for named recipients");
+  assert.ok(room.includes("holder.anonymous"),
+    "speaker Follow up suppressed for Veiled speaker");
+  /* audience send/receive of private words admitted */
+  assert.ok(room.includes("var wAdmitted ="));
+  assert.ok(!room.includes("if (msg.question && !wFromAuthority)"));
+});

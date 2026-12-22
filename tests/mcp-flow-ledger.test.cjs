@@ -38,8 +38,10 @@ pin("asker confirmation decides, facilitator never clears",
   room.includes("Did it?") &&
   !flow.includes("'answered' =>") );
 pin("group vs private audience, private never broadcast",
-  room.includes('value="group">For the group') &&
-  room.includes('value="private">Ask privately') &&
+  room.includes('value="__question_queue__"') &&
+  room.includes("Question queue (for the group)") &&
+  room.includes('value="__question_queue_private__"') &&
+  room.includes("Question queue (ask privately)") &&
   room.includes('q.audience === "group"') &&
   flow.includes("never broadcast"));
 pin("markers aggregate bands only",

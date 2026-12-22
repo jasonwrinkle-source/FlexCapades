@@ -134,6 +134,442 @@
         }
         return -1;
     }
+    /* ---------- play-by-play: Coming up, timings, authority ----------
+       (Jason, 2026-12-21) Guide Coming up merges phases with the
+       ordered agenda topics nested under each phase; estimates are
+       "~" approximations from the phase window, or from the session
+       length split across phases when steps are untimed. Poking a
+       row (host or audience) is local preview only; a deliberate
+       Focus action moves the room and reallocates the remaining
+       timings. The agenda clock is not blind: facilitator/Steward
+       topic changes reallocate what is left instead of the clock
+       marching through stale windows. The AI proposes an advance;
+       the host authorizes it; audience voice never commands. Pure
+       helpers first so 10h only wires gestures/transport. */
+    function formatEstimate(sec) {
+        if (sec == null || !Number.isFinite(Number(sec)) || sec < 0) return "";
+        sec = Number(sec);
+        if (sec < 90) return "~" + Math.max(5, Math.round(sec / 5) * 5) + " sec";
+        var min = Math.round(sec / 60);
+        if (min < 60) return "~" + min + " min";
+        var h = Math.floor(min / 60), m = min % 60;
+        return "~" + h + " h" + (m ? " " + m + " min" : "");
+    }
+    function agendaOrderedTopicIds(agenda) {
+        var ordered = [];
+        ((agenda && agenda.steps) || []).forEach(function (st) {
+            (st.topicIds || []).forEach(function (tid) {
+                if (ordered.indexOf(tid) < 0) ordered.push(tid);
+            });
+        });
+        ((agenda && agenda.topicIds) || []).forEach(function (tid) {
+            if (ordered.indexOf(tid) < 0) ordered.push(tid);
+        });
+        return ordered;
+    }
+    /* Timing plan for Coming up. opts: sessionLengthSec,
+       elapsedSec, currentTopicId, currentStepIndex, reallocate.
+       Without reallocate, phase estimates are their windows (or a
+       session-length split weighted by window/topic count). With
+       reallocate, phases before the current one keep their base
+       estimate as done, and the time actually left
+       (total - elapsed) is re-split over the current and later
+       phases in proportion to their base estimates — jumping
+       ahead compresses what remains, lingering expands nothing
+       past the session end, going back re-opens earlier phases. */
+    function agendaTimingPlan(agenda, opts) {
+        opts = opts || {};
+        agenda = agenda && typeof agenda === "object" ? agenda : {};
+        var steps = Array.isArray(agenda.steps) ? agenda.steps : [];
+        var ids = agendaOrderedTopicIds(agenda);
+        var labels = {};
+        (agenda.topics || []).forEach(function (t) {
+            if (t && t.id) labels[t.id] = t.label || t.name || t.id;
+        });
+        var placed = {};
+        steps.forEach(function (st) {
+            (st.topicIds || []).forEach(function (tid) { placed[tid] = true; });
+        });
+        var loose = ids.filter(function (tid) { return !placed[tid]; });
+        var rawPhases = steps.map(function (st, i) {
+            return { stepIndex: i, activity: st.activity || ("Step " + (i + 1)),
+                note: st.note || "", start: st.start, end: st.end,
+                topicIds: (st.topicIds || []).slice(), loose: false };
+        });
+        if (loose.length) {
+            rawPhases.push({ stepIndex: null, activity: "Also recommended",
+                note: "", start: null, end: null, topicIds: loose, loose: true });
+        }
+        var timed = steps.length > 0 && steps.every(function (st) {
+            return st.start != null && st.end != null && st.end > st.start;
+        });
+        var sessionLength = Number(opts.sessionLengthSec) > 0
+            ? Number(opts.sessionLengthSec) : null;
+        var totalSec = sessionLength != null ? sessionLength
+            : timed ? Math.max.apply(null, steps.map(function (st) { return st.end; }))
+            : null;
+        var weights = rawPhases.map(function (ph) {
+            if (ph.start != null && ph.end != null && ph.end > ph.start) {
+                return ph.end - ph.start;
+            }
+            return Math.max(1, ph.topicIds.length);
+        });
+        var weightSum = weights.reduce(function (a, w) { return a + w; }, 0) || 1;
+        var base = rawPhases.map(function (ph, i) {
+            if (totalSec == null) return null;
+            if (timed && sessionLength == null && !ph.loose) return ph.end - ph.start;
+            return totalSec * weights[i] / weightSum;
+        });
+        var currentStep = Number.isInteger(opts.currentStepIndex)
+            ? opts.currentStepIndex
+            : agendaStepForTopic(agenda, opts.currentTopicId);
+        var elapsed = Number.isFinite(Number(opts.elapsedSec))
+            && opts.elapsedSec != null ? Math.max(0, Number(opts.elapsedSec)) : null;
+        if (currentStep < 0 && elapsed != null && timed) {
+            currentStep = steps.findIndex(function (st) {
+                return elapsed >= st.start && elapsed < st.end;
+            });
+            if (currentStep < 0 && elapsed >= totalSec) currentStep = steps.length - 1;
+        }
+        var estimates = base.slice();
+        var remainingSec = null;
+        if (totalSec != null) {
+            remainingSec = elapsed != null
+                ? Math.max(0, totalSec - elapsed) : totalSec;
+            if (opts.reallocate && currentStep >= 0 && elapsed != null) {
+                var futureIdx = rawPhases.map(function (ph, i) { return i; })
+                    .filter(function (i) {
+                        return rawPhases[i].stepIndex == null ||
+                            rawPhases[i].stepIndex >= currentStep;
+                    });
+                var futureBase = futureIdx.reduce(function (a, i) {
+                    return a + (base[i] || 0);
+                }, 0) || 1;
+                futureIdx.forEach(function (i) {
+                    estimates[i] = remainingSec * (base[i] || 0) / futureBase;
+                });
+            }
+        }
+        var currentPos = opts.currentTopicId
+            ? ids.indexOf(opts.currentTopicId) : -1;
+        var phases = rawPhases.map(function (ph, i) {
+            var state = "upcoming";
+            if (ph.stepIndex != null && currentStep >= 0) {
+                state = ph.stepIndex < currentStep ? "done"
+                    : ph.stepIndex === currentStep ? "current" : "upcoming";
+            }
+            var est = estimates[i];
+            var topics = ph.topicIds.map(function (tid) {
+                var pos = ids.indexOf(tid);
+                var tState = "upcoming";
+                if (currentPos >= 0) {
+                    tState = pos < currentPos ? "done"
+                        : pos === currentPos ? "current" : "upcoming";
+                } else if (state === "done") tState = "done";
+                var tEst = est != null && ph.topicIds.length
+                    ? est / ph.topicIds.length : null;
+                return { topicId: tid, label: labels[tid] || tid,
+                    position: pos + 1, total: ids.length,
+                    stepIndex: ph.stepIndex, state: tState,
+                    estimateSec: tEst, estimateLabel: formatEstimate(tEst) };
+            });
+            return { stepIndex: ph.stepIndex, activity: ph.activity,
+                note: ph.note, loose: ph.loose, state: state,
+                windowStart: ph.start, windowEnd: ph.end,
+                estimateSec: est, estimateLabel: formatEstimate(est),
+                remainingSec: state === "done" ? 0 : est,
+                topics: topics };
+        });
+        return { totalSec: totalSec, elapsedSec: elapsed,
+            remainingSec: remainingSec,
+            remainingLabel: formatEstimate(remainingSec),
+            currentStepIndex: currentStep,
+            currentTopicId: opts.currentTopicId || null,
+            reallocated: !!(opts.reallocate && currentStep >= 0 &&
+                elapsed != null && totalSec != null),
+            source: sessionLength != null ? "session-length"
+                : timed ? "phase-window" : "untimed",
+            phases: phases,
+            topics: phases.reduce(function (a, ph) {
+                return a.concat(ph.topics);
+            }, []) };
+    }
+    function reallocateAgendaTimings(agenda, opts) {
+        return agendaTimingPlan(agenda,
+            Object.assign({}, opts || {}, { reallocate: true }));
+    }
+    function agendaSessionElapsedSec(s, nowMs) {
+        if (!s) return null;
+        if (s.agendaPausedElapsed != null) return s.agendaPausedElapsed;
+        if (!s.agendaStartedAt) return null;
+        return Math.max(0, ((nowMs || Date.now()) - s.agendaStartedAt) / 1000);
+    }
+
+    /* Agenda clock state machine (voice coupling): voice start
+       starts/resumes, voice stop pauses; reset is explicit and
+       confirmed UI-side, never a voice side effect. Pure: 10h
+       mirrors the result to the server clock / local fallback. */
+    function createAgendaClockState() {
+        return { status: "idle", accumulatedSec: 0, startedAtMs: null, seq: 0 };
+    }
+    function agendaClockElapsed(state, nowMs) {
+        if (!state) return 0;
+        var acc = Number(state.accumulatedSec) || 0;
+        if (state.status === "running" && state.startedAtMs != null) {
+            acc += Math.max(0, ((nowMs || Date.now()) - state.startedAtMs) / 1000);
+        }
+        return acc;
+    }
+    function agendaActorKind(actor) {
+        var a = String(actor || "").toLowerCase();
+        if (a === "host" || a === "cohost" || a === "co-host") return "host";
+        if (["ai", "facilitator", "steward", "mcp-chat", "chat-ai",
+             "scribe"].indexOf(a) >= 0) return "ai";
+        if (a === "timer" || a === "clock") return "timer";
+        if (a === "system" || a === "voice") return "system";
+        return "audience";
+    }
+    function agendaClockTransition(state, action, opts) {
+        opts = opts || {};
+        state = state && typeof state === "object"
+            ? state : createAgendaClockState();
+        var now = opts.nowMs || Date.now();
+        var kind = agendaActorKind(opts.actor || "host");
+        function out(ok, next, effect, error) {
+            return { ok: ok, state: next, effect: effect,
+                elapsedSec: agendaClockElapsed(next, now),
+                error: error || null,
+                requiresConfirm: error === "reset-needs-confirm" };
+        }
+        if (kind === "audience" || kind === "ai") {
+            return out(false, state, "denied", "clock-" + kind + "-denied");
+        }
+        if (action === "reset") {
+            if (opts.confirmed !== true) {
+                return out(false, state, "denied", "reset-needs-confirm");
+            }
+            return out(true, { status: "idle", accumulatedSec: 0,
+                startedAtMs: null, seq: (state.seq || 0) + 1 }, "reset");
+        }
+        if (action === "start" || action === "resume") {
+            if (state.status === "running") return out(true, state, "noop");
+            var effect = state.status === "paused" ? "resume" : "start";
+            return out(true, { status: "running",
+                accumulatedSec: Number(state.accumulatedSec) || 0,
+                startedAtMs: now, seq: (state.seq || 0) + 1 }, effect);
+        }
+        if (action === "pause") {
+            if (state.status !== "running") return out(true, state, "noop");
+            return out(true, { status: "paused",
+                accumulatedSec: agendaClockElapsed(state, now),
+                startedAtMs: null, seq: (state.seq || 0) + 1 }, "pause");
+        }
+        return out(false, state, "denied", "unknown-clock-action");
+    }
+    function agendaClockVoiceAction(state, voiceEvent, opts) {
+        var action = voiceEvent === "voice-start" ? "start"
+            : voiceEvent === "voice-stop" ? "pause" : null;
+        if (!action) {
+            return { ok: false, state: state, effect: "denied",
+                error: "unknown-voice-event", requiresConfirm: false,
+                elapsedSec: agendaClockElapsed(state, (opts || {}).nowMs) };
+        }
+        return agendaClockTransition(state, action,
+            Object.assign({}, opts || {}, { actor: "system" }));
+    }
+    /* Session-bound clock: derive from / write back to the fields
+       10h already renders (agendaStartedAt/agendaPausedElapsed),
+       keeping the explicit state on s.agendaClockState. */
+    function agendaClockStateForSession(s, nowMs) {
+        if (s && s.agendaClockState) return s.agendaClockState;
+        if (!s || (!s.agendaStartedAt && s.agendaPausedElapsed == null)) {
+            return createAgendaClockState();
+        }
+        if (s.agendaPausedElapsed != null) {
+            return { status: "paused",
+                accumulatedSec: s.agendaPausedElapsed,
+                startedAtMs: null, seq: 0 };
+        }
+        return { status: "running", accumulatedSec: 0,
+            startedAtMs: s.agendaStartedAt, seq: 0 };
+    }
+    function applyAgendaClockToSession(s, transition, nowMs) {
+        if (!s || !transition || !transition.ok) return transition;
+        var now = nowMs || Date.now();
+        s.agendaClockState = transition.state;
+        if (transition.state.status === "running") {
+            s.agendaStartedAt = now -
+                agendaClockElapsed(transition.state, now) * 1000;
+            s.agendaPausedElapsed = null;
+        } else if (transition.state.status === "paused") {
+            s.agendaPausedElapsed =
+                agendaClockElapsed(transition.state, now);
+        } else {
+            s.agendaStartedAt = null;
+            s.agendaPausedElapsed = null;
+            s.serverClock = null;
+        }
+        return transition;
+    }
+    function agendaClockVoice(s, voiceEvent, opts) {
+        opts = opts || {};
+        var t = agendaClockVoiceAction(
+            agendaClockStateForSession(s), voiceEvent, opts);
+        return applyAgendaClockToSession(s, t, opts.nowMs);
+    }
+    function agendaClockControl(s, action, opts) {
+        opts = opts || {};
+        var t = agendaClockTransition(
+            agendaClockStateForSession(s), action, opts);
+        return applyAgendaClockToSession(s, t, opts.nowMs);
+    }
+
+    /* Advance authority. Preview is anyone's; moving the room is
+       the host's deliberate act (button/long-press/host voice).
+       The AI proposes only — a move needs hostAuthorized. The
+       timer moves only under a clock the host started. Audience
+       voice never commands; audience long-press is an aggregate
+       signal, never a move. */
+    function agendaAdvanceDecision(input) {
+        input = input || {};
+        var kind = agendaActorKind(input.actor);
+        var action = input.action || "advance";
+        var gesture = input.gesture || "button";
+        function decide(allowed, effect, reason, needsAuth) {
+            return { allowed: allowed, effect: effect, actorKind: kind,
+                action: action, gesture: gesture, reason: reason,
+                needsHostAuthorization: !!needsAuth };
+        }
+        if (action === "preview") {
+            return decide(true, "local-preview", "row poke previews locally");
+        }
+        if (action === "return-live" && gesture === "tap") {
+            return decide(true, "return-local", "tap returns this phone to live");
+        }
+        if (kind === "audience") {
+            if (gesture === "voice") {
+                return decide(false, "denied",
+                    "audience voice never commands the agenda");
+            }
+            if (gesture === "long-press") {
+                return decide(true, "aggregate-signal",
+                    "audience long-press is an aggregate signal only");
+            }
+            return decide(true, "local-preview",
+                "audience tap previews locally");
+        }
+        if (kind === "ai") {
+            if (input.hostAuthorized) {
+                return decide(true, "move-room",
+                    "host authorized the AI proposal");
+            }
+            return decide(false, "propose",
+                "AI proposes an advance; the host authorizes it", true);
+        }
+        if (kind === "timer" || kind === "system") {
+            if (input.hostAuthorized || input.clockRunning) {
+                return decide(true, "move-room",
+                    "clock the host started reached its boundary");
+            }
+            return decide(false, "propose",
+                "no host-started clock; boundary only proposes", true);
+        }
+        return decide(true,
+            action === "bring-all-live" ? "bring-all-live" : "move-room",
+            "host deliberate act moves the room");
+    }
+    /* Three-layer Previous/Next/Return-Live: tap = local review
+       for everyone; long-press host = move-room decree (relative
+       to the LIVE topic, not the preview); long-press audience =
+       aggregate ready-to-move/stay signal; Return tap = I return,
+       long-press host = bring every phone back, audience =
+       aggregate. AI gets propose; audience voice is denied. */
+    var REVIEW_LONG_PRESS_MS = 550;
+    function classifyPress(durationMs) {
+        return Number(durationMs) >= REVIEW_LONG_PRESS_MS
+            ? "long-press" : "tap";
+    }
+    function reviewNavGesture(input) {
+        input = input || {};
+        var control = input.control || "next";
+        var gesture = input.gesture || "tap";
+        var ids = input.orderedIds || [];
+        var liveId = input.liveId || null;
+        var shownId = input.shownId || liveId;
+        var dir = control === "previous" ? -1 : 1;
+        function adjacent(fromId) {
+            var i = ids.indexOf(fromId);
+            if (i < 0) return null;
+            var j = i + dir;
+            return j < 0 || j >= ids.length ? null : ids[j];
+        }
+        var action = control === "return-live"
+            ? (gesture === "long-press" ? "bring-all-live" : "return-live")
+            : gesture === "tap" ? "preview" : "advance";
+        var decision = agendaAdvanceDecision({
+            actor: input.actor, action: action, gesture: gesture,
+            hostAuthorized: input.hostAuthorized,
+            clockRunning: input.clockRunning });
+        var out = Object.assign({}, decision, {
+            control: control, targetTopicId: null, signal: null });
+        if (decision.effect === "local-preview") {
+            out.targetTopicId = adjacent(shownId);
+            if (!out.targetTopicId) {
+                out.allowed = false; out.effect = "none";
+                out.reason = dir < 0 ? "at-start" : "at-end";
+            } else if (out.targetTopicId === liveId) {
+                out.effect = "return-local";
+            }
+        } else if (decision.effect === "return-local") {
+            out.targetTopicId = liveId;
+        } else if (decision.effect === "move-room" ||
+                decision.effect === "propose") {
+            out.targetTopicId = control === "return-live"
+                ? liveId : adjacent(liveId);
+            if (!out.targetTopicId) {
+                out.allowed = false; out.effect = "none";
+                out.reason = dir < 0 ? "at-start" : "at-end";
+            }
+        } else if (decision.effect === "bring-all-live") {
+            out.targetTopicId = liveId;
+        } else if (decision.effect === "aggregate-signal") {
+            out.signal = control === "return-live" ? "return-live"
+                : dir > 0 ? "ready-to-move" : "stay";
+            out.direction = control === "return-live" ? 0 : dir;
+            out.targetTopicId = control === "return-live"
+                ? liveId : adjacent(liveId);
+        }
+        return out;
+    }
+    function reviewNavGestureHints(actor) {
+        var host = agendaActorKind(actor) === "host";
+        var press = host ? "long-press moves the room"
+            : "long-press signals the room";
+        return {
+            previous: "Tap: review previous locally · " + press,
+            next: "Tap: review next locally · " + press,
+            returnLive: host
+                ? "Tap: return to live · long-press brings every phone back"
+                : "Tap: return to live · long-press signals return to live"
+        };
+    }
+    function tallyAgendaSignals(signals) {
+        var list = Array.isArray(signals) ? signals
+            : Object.keys(signals || {}).map(function (k) {
+                return signals[k];
+            });
+        var tally = { ready: 0, stay: 0, returnLive: 0, total: 0 };
+        list.forEach(function (sig) {
+            var kind = typeof sig === "string" ? sig : sig && sig.signal;
+            if (kind === "ready-to-move") tally.ready++;
+            else if (kind === "stay") tally.stay++;
+            else if (kind === "return-live") tally.returnLive++;
+            else return;
+            tally.total++;
+        });
+        tally.readyShare = tally.total ? tally.ready / tally.total : 0;
+        return tally;
+    }
     var FOCUS_OPEN = "<<<ROOM_FOCUS>>>";
     var FOCUS_CLOSE = "<<<ROOM_FOCUS_END>>>";
     var REASONS_OPEN = "<<<ROOM_REASONS>>>";
@@ -1150,9 +1586,22 @@
         Object.keys(s.proposedTopics || {}).forEach(add);
         return deck;
     }
+    function isAgendaTopic(s, topicId) {
+        return !!(s && s.agenda &&
+            (s.agenda.topicIds || []).indexOf(topicId) >= 0);
+    }
     function displayedTopicId(s) {
         if (!s) return null;
+        /* Coming up preview (2026-12-21): an agenda topic nobody
+           has visited yet still previews locally. */
+        if (s.agendaPreview && s.agendaPreview.topicId &&
+            (!s.focus || s.agendaPreview.topicId !== s.focus.topicId) &&
+            (isAgendaTopic(s, s.agendaPreview.topicId) ||
+             reviewDeck(s).indexOf(s.agendaPreview.topicId) >= 0 ||
+             isMapTopic(s.agendaPreview.topicId)))
+            return s.agendaPreview.topicId;
         if (s.localReviewTopicId && (reviewDeck(s).indexOf(s.localReviewTopicId) >= 0 ||
+            isAgendaTopic(s, s.localReviewTopicId) ||
             isMapTopic(s.localReviewTopicId)))
             return s.localReviewTopicId;
         return s.focus ? s.focus.topicId : null;
@@ -1161,7 +1610,9 @@
         if (!s) return null;
         if (!topicId || (s.focus && topicId === s.focus.topicId)) {
             s.localReviewTopicId = null;
-        } else if (reviewDeck(s).indexOf(topicId) >= 0 || isMapTopic(topicId)) {
+            s.agendaPreview = null;
+        } else if (reviewDeck(s).indexOf(topicId) >= 0 ||
+            isAgendaTopic(s, topicId) || isMapTopic(topicId)) {
             s.localReviewTopicId = topicId;
         }
         return displayedTopicId(s);
@@ -1174,6 +1625,178 @@
         if (idx < 0) idx = s.focus ? deck.indexOf(s.focus.topicId) : 0;
         var next = Math.max(0, Math.min(deck.length - 1, idx + (dir || 1)));
         return setLocalReview(s, deck[next]);
+    }
+    /* Play-by-play preview vs Focus (Jason, 2026-12-21): poking a
+       Coming up row — host or audience — previews on this phone
+       only and never spoils/moves the room. The deliberate Focus
+       action on the previewed topic broadcasts and reallocates
+       the remaining timings. */
+    function agendaActorForSession(s) {
+        if (!s) return "audience";
+        if (s.role === "host") return "host";
+        if (typeof isCohost === "function" && isCohost(s)) return "cohost";
+        if (typeof isBreakoutFacilitator === "function" &&
+            isBreakoutFacilitator(s)) return "host";
+        return "audience";
+    }
+    function agendaPreviewState(s) {
+        var liveId = s && s.focus ? s.focus.topicId : null;
+        var previewId = s && s.agendaPreview
+            ? s.agendaPreview.topicId : null;
+        if (!previewId || previewId === liveId) previewId = null;
+        return { previewing: !!previewId, topicId: previewId,
+            liveTopicId: liveId,
+            stepIndex: previewId
+                ? agendaStepForTopic(s.agenda, previewId) : -1,
+            canFocusRoom: !!previewId &&
+                agendaActorKind(agendaActorForSession(s)) === "host" };
+    }
+    function previewAgendaTopic(s, topicId) {
+        if (!s || !topicId) return agendaPreviewState(s);
+        if (s.focus && topicId === s.focus.topicId) {
+            s.agendaPreview = null;
+            setLocalReview(s, null);
+            return agendaPreviewState(s);
+        }
+        s.agendaPreview = { topicId: topicId,
+            stepIndex: agendaStepForTopic(s.agenda, topicId),
+            at: Date.now() };
+        /* Local review deck may not carry an agenda topic nobody
+           has visited yet; displayedTopicId also accepts map
+           topics, and the preview record itself is the state 10h
+           renders from either way. */
+        setLocalReview(s, topicId);
+        if (displayedTopicId(s) !== topicId) {
+            s.localReviewTopicId = topicId;
+        }
+        return agendaPreviewState(s);
+    }
+    function clearAgendaPreview(s) {
+        if (!s) return agendaPreviewState(s);
+        s.agendaPreview = null;
+        setLocalReview(s, null);
+        return agendaPreviewState(s);
+    }
+    function refreshAgendaTimingPlan(s, focus, opts) {
+        if (!s || !s.agenda) return null;
+        opts = opts || {};
+        var plan = reallocateAgendaTimings(s.agenda, {
+            currentTopicId: focus ? focus.topicId
+                : s.focus ? s.focus.topicId : null,
+            currentStepIndex: focus && Number.isInteger(focus.stepIndex)
+                ? focus.stepIndex : undefined,
+            elapsedSec: opts.elapsedSec != null ? opts.elapsedSec
+                : agendaSessionElapsedSec(s),
+            sessionLengthSec: opts.sessionLengthSec != null
+                ? opts.sessionLengthSec : s.agendaSessionLengthSec
+        });
+        s.agendaTimingPlan = plan;
+        return plan;
+    }
+    function focusPreviewedTopic(s, opts) {
+        opts = opts || {};
+        if (!s) return Promise.resolve({ ok: false, error: "no-room" });
+        var topicId = opts.topicId ||
+            (s.agendaPreview && s.agendaPreview.topicId) || null;
+        if (!topicId) {
+            return Promise.resolve({ ok: false, error: "no-preview" });
+        }
+        var decision = agendaAdvanceDecision({
+            actor: opts.actor || agendaActorForSession(s),
+            action: "focus", gesture: opts.gesture || "button",
+            hostAuthorized: opts.hostAuthorized,
+            clockRunning: agendaClockStateForSession(s).status === "running"
+        });
+        if (decision.effect === "propose") {
+            var pending = proposeAgendaAdvance(s, {
+                topicId: topicId, by: opts.actor || "ai",
+                reason: opts.reason || "" });
+            return Promise.resolve({ ok: false, proposed: true,
+                decision: decision, pending: pending.pending });
+        }
+        if (!decision.allowed || decision.effect !== "move-room") {
+            return Promise.resolve({ ok: false, decision: decision,
+                error: decision.reason });
+        }
+        var stepIndex = agendaStepForTopic(s.agenda, topicId);
+        var plan = refreshAgendaTimingPlan(s,
+            { topicId: topicId, stepIndex: stepIndex }, opts);
+        if (typeof focusTopic !== "function") {
+            return Promise.resolve({ ok: false, decision: decision,
+                plan: plan, error: "focus-unavailable" });
+        }
+        return Promise.resolve(focusTopic(topicId, {
+            source: opts.source || "host", stepIndex: stepIndex,
+            hostOverride: true
+        })).then(function (res) {
+            var ok = !res || res.ok !== false;
+            if (ok) {
+                s.agendaPreview = null;
+                if (s.pendingAgendaAdvance &&
+                    s.pendingAgendaAdvance.topicId === topicId) {
+                    s.pendingAgendaAdvance = null;
+                }
+            }
+            return { ok: ok, decision: decision, plan: plan, focus: res };
+        });
+    }
+    /* AI advance proposal: stored, never applied, until the host
+       authorizes (or dismisses). One pending proposal at a time;
+       a newer one replaces it and says so. */
+    function proposeAgendaAdvance(s, proposal) {
+        proposal = proposal || {};
+        if (!s || !proposal.topicId) {
+            return { ok: false, error: "no-topic" };
+        }
+        var replaced = !!(s.pendingAgendaAdvance &&
+            s.pendingAgendaAdvance.topicId !== proposal.topicId);
+        s.pendingAgendaAdvance = {
+            topicId: proposal.topicId,
+            stepIndex: agendaStepForTopic(s.agenda, proposal.topicId),
+            by: proposal.by || "ai",
+            reason: String(proposal.reason || "").slice(0, 200),
+            at: Date.now() };
+        return { ok: true, proposed: true, replaced: replaced,
+            pending: s.pendingAgendaAdvance,
+            decision: agendaAdvanceDecision({
+                actor: proposal.by || "ai", action: "advance",
+                gesture: proposal.gesture || "button" }) };
+    }
+    function authorizeAgendaAdvance(s, opts) {
+        opts = opts || {};
+        if (!s || !s.pendingAgendaAdvance) {
+            return Promise.resolve({ ok: false, error: "no-proposal" });
+        }
+        if (agendaActorKind(opts.actor ||
+                agendaActorForSession(s)) !== "host") {
+            return Promise.resolve({ ok: false,
+                error: "host-authorization-required" });
+        }
+        var topicId = s.pendingAgendaAdvance.topicId;
+        return focusPreviewedTopic(s, Object.assign({}, opts, {
+            topicId: topicId, actor: opts.actor || "host",
+            hostAuthorized: true, source: opts.source || "host" }));
+    }
+    function dismissAgendaAdvance(s, opts) {
+        opts = opts || {};
+        if (!s || !s.pendingAgendaAdvance) return { ok: false };
+        if (agendaActorKind(opts.actor ||
+                agendaActorForSession(s)) !== "host") {
+            return { ok: false, error: "host-authorization-required" };
+        }
+        var dismissed = s.pendingAgendaAdvance;
+        s.pendingAgendaAdvance = null;
+        return { ok: true, dismissed: dismissed };
+    }
+    function recordAgendaSignal(s, seatId, signal) {
+        if (!s || !seatId || !signal) return tallyAgendaSignals({});
+        s.agendaSignals = s.agendaSignals || {};
+        s.agendaSignals[seatId] = {
+            signal: signal.signal || signal,
+            direction: signal.direction || 0,
+            targetTopicId: signal.targetTopicId || null,
+            at: Date.now() };
+        return tallyAgendaSignals(s.agendaSignals);
     }
     function noteLiveFocus(s, focus) {
         if (!s || !focus || !focus.topicId) return;
@@ -1188,6 +1811,16 @@
            deliberately NOT cleared here. */
         if (transition) {
             s.localReviewTopicId = null;
+            s.agendaPreview = null;
+            if (s.pendingAgendaAdvance &&
+                s.pendingAgendaAdvance.topicId === focus.topicId) {
+                s.pendingAgendaAdvance = null;
+            }
+            /* Clock not blind (2026-12-21): whoever moved the
+               room — host Focus, facilitator/Steward meander,
+               timer — remaining phase/topic estimates reallocate
+               around where the room actually is now. */
+            refreshAgendaTimingPlan(s, focus);
             // Hypermap follows the talked-about topic (Jason,
             // 2026-12-19): select its branch on every participant's
             // map, camera untouched. Best-effort; widget sync is
@@ -1198,11 +1831,25 @@
             } catch (e) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("10h-sentinel-room.js:2517", e); }
         }
     }
-    function reviewNavHtml(s, shownId) {
+    function reviewNavHtml(s, shownId, opts) {
         var deck = reviewDeck(s);
         if (!s || !s.focus || deck.length < 2 || !shownId) return "";
         var idx = deck.indexOf(shownId);
         var reviewing = shownId !== s.focus.topicId;
+        /* Three-layer gestures (2026-12-21): same buttons, tap =
+           local review, long-press = host decree / audience
+           aggregate. Tooltip names the layer; the press-fill span
+           is what 10h animates while a long-press charges. */
+        var hints = reviewNavGestureHints(
+            (opts && opts.actor) || agendaActorForSession(s));
+        var fill = '<span data-room-press-fill aria-hidden="true"></span>';
+        /* A button disables only when neither layer can act:
+           tap steps from the shown placard, long-press decrees/
+           signals from the live one. */
+        var liveIdx = deck.indexOf(s.focus.topicId);
+        var prevOff = idx <= 0 && liveIdx <= 0;
+        var nextOff = idx >= deck.length - 1 &&
+            liveIdx >= deck.length - 1;
         return '<div data-room-review-nav class="safety-row" style="flex-wrap:nowrap;align-items:center" aria-label="Local placard review">' +
             /* Order Previous, Next, Return to Live (Jason,
                2026-12-21): Return used to appear between Prev
@@ -1211,9 +1858,15 @@
                Return now sits last and stays rendered
                (disabled at live) so nothing moves. */
             '<button type="button" class="action-btn" data-room-review-prev' +
-            (idx <= 0 ? " disabled" : "") + ' aria-label="Previous placard (local review)">‹ Previous</button>' +
+            (prevOff ? " disabled" : "") +
+            ' title="' + esc(hints.previous) + '"' +
+            ' aria-label="Previous placard (local review)">' +
+            fill + '‹ Previous</button>' +
             '<button type="button" class="action-btn" data-room-review-next' +
-            (idx >= deck.length - 1 ? " disabled" : "") + ' aria-label="Next placard (local review)">Next ›</button>' +
+            (nextOff ? " disabled" : "") +
+            ' title="' + esc(hints.next) + '"' +
+            ' aria-label="Next placard (local review)">' +
+            fill + 'Next ›</button>' +
             /* Morphs to the Live state when live (Jason,
                2026-12-21): same slot, label says where you
                are; reviewing turns it into the way back. */
@@ -1227,7 +1880,8 @@
             (reviewing
                 ? ' aria-label="Return to Live"'
                 : " disabled aria-current=\"true\"") +
-            '>' + (reviewing ? "Return" : "\u25cf Live") +
+            ' title="' + esc(hints.returnLive) + '">' + fill +
+            (reviewing ? "Return" : "\u25cf Live") +
             '</button>' +
             '<span class="safety-hint" data-room-review-state>' +
             (reviewing ? "Reviewing locally · " : "") +
@@ -1430,8 +2084,17 @@
             "This is a blocking precondition, not a suggestion. Merely announcing the next topic does not advance it. Never substitute a verbal promise (\"let's move to…\", \"I'll surface…\") for the actual " + (route === "mcp" ? "show_topic call" : "ROOM_FOCUS marker") + ".",
             "Transition rules:",
             "- Session opening: surface the first topic before discussing it.",
-            "- A participant says \"next\", \"skip\", or \"move on\": automatically advance the widget before introducing the destination topic.",
-            "- You independently decide to change topics, including spontaneous meandering: same protocol, no reminder needed.",
+            "- A participant says \"next\", \"skip\", or \"move on\": that is " +
+            "a signal, not a command — audience voice never commands the " +
+            "agenda. Propose the advance; the host authorizes it before " +
+            "the room moves. (Jason, 2026-12-21: the AI proposes an " +
+            "advance, the host authorizes it.) Synchronizing the widget " +
+            "to a topic already being discussed is not an advance.",
+            "- Meandering among, synchronizing to, or returning to " +
+            "topics already discussed is free: same protocol, no host " +
+            "Allow needed. Advancing to a topic not yet discussed, " +
+            "on or off the agenda, is propose-only: propose the " +
+            "advance; the host authorizes it before the room moves.",
             "- Returning to a previously discussed topic: surface its widget again.",
             "- Remaining on the same topic: do not unnecessarily reload its widget.",
             "- Outside-agenda topics preserve host approval: the request may be posted, but until the host Allows it the phones have not moved; do not begin it as the current topic or claim synchronization succeeded.",
@@ -1455,7 +2118,25 @@
        to a connected chat AI — no fresh prompt after changing it. */
     var FACILITATOR_MODES = {
         guide: { label: "Guide", hint: "Setter-active: facilitator leads the guide, pacing and topics.",
-            prompt: "FACILITATOR MODE — GUIDE (Setter-active): you actively lead this session. Work the timed guide/agenda as a guide, not a binding order: facilitation is map-driven, so meander across topics as the conversation discovers (blocking topic synchronization unchanged; outside-agenda topics need no host Allow), ask the questions, keep pacing and check-ins, hold limits and boundaries crisp, and advance topics yourself under the synchronization protocol. Do not take a position of your own and do not become a participant; your job is the conduct of the encounter. Pacing serves discovery: lingering where matching positions hide different reasons is the guide working, not falling behind — compress elsewhere. Completion counts and Stay/Next tallies advise pacing; they never measure success." },
+            prompt: "FACILITATOR MODE — GUIDE (Setter-active): you " +
+            "actively lead this session. Work the timed guide/agenda " +
+            "as a guide, not a binding order: facilitation is " +
+            "map-driven, so meander as the conversation discovers — " +
+            "synchronizing to, returning to, or meandering among " +
+            "topics already discussed is free and needs no host " +
+            "Allow (blocking topic synchronization unchanged). " +
+            "Advancing to a new topic is propose-only: propose the " +
+            "advance; the host authorizes it before the room moves — " +
+            "never move the room on your own authority. Ask the " +
+            "questions, keep " +
+            "pacing and check-ins, hold limits and boundaries crisp. " +
+            "Do not take a position of your own and do not become a " +
+            "participant; your job is the conduct of the encounter. " +
+            "Pacing serves discovery: lingering where matching " +
+            "positions hide different reasons is the guide working, " +
+            "not falling behind — compress elsewhere. Completion " +
+            "counts and Stay/Next tallies advise pacing; they never " +
+            "measure success." },
         moderate: { label: "Moderate", hint: "Scribe sit-down: people talk to each other; facilitator holds the indaba.",
             prompt: "FACILITATOR MODE — MODERATE (Scribe sit-down): the people sit down and talk to each other; you moderate, you do not lead them through a guide. Name the topic, invite each voice to state its position with reasons, steelman every side, name meeting points and gaps, and pose the open question. Intervene to balance airtime, clarify, and synchronize topic changes — otherwise stay out of the way and take no position of your own." },
         participate: { label: "Participate", hint: "Facilitator joins as its own voice, alongside the people.",
@@ -1683,12 +2364,18 @@
             "enough to be quoted back — the document is what falls out of the discussion." +
             (zeroText ? "\n\n" + labels.zero.toUpperCase() + " CHECKLIST (binding layer):\n" + zeroText : "");
     }
-    /* Discoverable agenda view (Steward live feedback,
-       2026-12-19): the agenda existed only inside the closed
-       Room controls drawer, unlabelled as recommended topics,
-       so the host could not locate it after launch. This preview
-       renders on the host main surface in Session and in the
-       Stager room options before launch. */
+    /* Coming up (Jason, 2026-12-21): phases with the ordered
+       agenda topics nested under each, "~" estimates from the
+       phase window or the session length. Row poke = local
+       preview for host and audience alike (the legacy
+       data-room-agenda-focus attr name stays for wiring/tests;
+       its meaning is preview now, never a room move). The
+       deliberate Focus button on the previewed row is the only
+       broadcast. No Back/Next here — poking rows is enough, and
+       Previous/Next live on the topic widget. opts: focusable,
+       clock, open, currentTopicId, currentStepIndex, stepLabel,
+       previewTopicId, canFocusRoom, elapsedSec, sessionLengthSec,
+       pendingAdvance {topicId,label}, signalTally. */
     function agendaPreviewHtml(agenda, opts) {
         opts = opts || {};
         if (!agenda || !(agenda.topicIds || []).length) {
@@ -1699,6 +2386,8 @@
                 "</p></section>";
         }
         var currentId = opts.currentTopicId || null;
+        var previewId = opts.previewTopicId &&
+            opts.previewTopicId !== currentId ? opts.previewTopicId : null;
         /* Agenda's own labels win over live-catalog lookup:
            a carried agenda must list its topics by name even
            when this device's catalog differs (2026-12-21). */
@@ -1709,75 +2398,131 @@
         function agendaTopicLabel(tid) {
             return agendaLabels[tid] || topicLabel(tid);
         }
-        var nextLabel = "";
+        var plan = agendaTimingPlan(agenda, {
+            currentTopicId: currentId,
+            currentStepIndex: opts.currentStepIndex,
+            elapsedSec: opts.elapsedSec,
+            sessionLengthSec: opts.sessionLengthSec,
+            reallocate: opts.elapsedSec != null
+        });
         var ids = agenda.topicIds || [];
+        var nextLabel = "";
         var at = currentId ? ids.indexOf(currentId) : -1;
-        if (at >= 0 && at + 1 < ids.length) nextLabel = agendaTopicLabel(ids[at + 1]);
-        else if (at < 0 && ids.length) nextLabel = agendaTopicLabel(ids[0]);
+        if (at >= 0 && at + 1 < ids.length) {
+            nextLabel = agendaTopicLabel(ids[at + 1]);
+        } else if (at < 0 && ids.length) {
+            nextLabel = agendaTopicLabel(ids[0]);
+        }
         var summaryHtml = "<strong>Agenda — recommended " +
             "topics</strong> · " + ids.length + " topics" +
             (opts.stepLabel ? " · " + esc(opts.stepLabel) : "") +
-            (nextLabel ? " · next: " + esc(nextLabel) : "");
-        var html = '<p class="safety-hint" data-room-agenda-live><strong>' + esc(agenda.source || "Room agenda") + '</strong> · ' +
-            (agenda.steps || []).length + ' steps · ' + ids.length + ' topics' +
-            (agenda.operation ? ' · ' + esc(agenda.operation) : '') + '</p>' +
-            '<ol data-room-agenda-steps style="margin:6px 0;padding-left:22px">';
-        (agenda.steps || []).forEach(function (st, i) {
-            var on = opts.currentStepIndex === i;
-            html += '<li data-room-agenda-step="' + i + '"' + (on ? ' aria-current="step"' : '') +
-                ' style="border-radius:4px;padding:3px 6px;' + (on ? 'outline:2px solid #38bdf8;background:rgba(56,189,248,.10)' : '') + '">' +
-                (st.start != null ? '[' + fmtClock(st.start) + '\u2013' + fmtClock(st.end) + '] ' : '') +
-                '<strong>' + esc(st.activity) + '</strong>' +
+            (nextLabel ? " · next: " + esc(nextLabel) : "") +
+            (plan.remainingLabel && opts.elapsedSec != null
+                ? " · " + plan.remainingLabel + " left" : "");
+        var html = '<p class="safety-hint" data-room-agenda-live><strong>' +
+            esc(agenda.source || "Room agenda") + '</strong> · ' +
+            (agenda.steps || []).length + ' steps · ' + ids.length +
+            ' topics' +
+            (agenda.operation ? ' · ' + esc(agenda.operation) : '') +
+            '</p>' +
+            '<p class="safety-hint" data-room-coming-up><strong>Coming up</strong>' +
+            (plan.totalSec != null
+                ? ' · ' + formatEstimate(plan.totalSec) + ' planned' : '') +
+            (opts.focusable
+                ? ' · tap a topic to preview it here; only Focus moves the room'
+                : '') + '</p>';
+        if (opts.pendingAdvance && opts.pendingAdvance.topicId) {
+            var pend = opts.pendingAdvance;
+            html += '<div data-room-agenda-advance-proposal ' +
+                'style="border:1px solid #92400e;border-radius:8px;' +
+                'padding:8px;margin:6px 0">' +
+                '<p class="safety-hint">Facilitator proposes moving to ' +
+                '<strong>' + esc(pend.label ||
+                    agendaTopicLabel(pend.topicId)) + '</strong>' +
+                (pend.reason ? ' — ' + esc(pend.reason) : '') +
+                '. Nothing moves until the host authorizes it.</p>' +
+                (opts.canFocusRoom
+                    ? '<div class="safety-row">' +
+                      '<button type="button" class="action-btn primary" ' +
+                      'data-room-agenda-advance-allow>Authorize move</button>' +
+                      '<button type="button" class="action-btn" ' +
+                      'data-room-agenda-advance-dismiss>Not yet</button></div>'
+                    : '') + '</div>';
+        }
+        if (opts.signalTally && opts.signalTally.total) {
+            html += '<p class="safety-hint" data-room-agenda-signals>' +
+                opts.signalTally.ready + ' ready to move · ' +
+                opts.signalTally.stay + ' stay' +
+                (opts.signalTally.returnLive
+                    ? ' · ' + opts.signalTally.returnLive +
+                      ' return to live' : '') +
+                ' (aggregate, advisory)</p>';
+        }
+        html += '<ol data-room-agenda-steps style="margin:6px 0;padding-left:22px">';
+        plan.phases.forEach(function (ph) {
+            var on = ph.state === "current";
+            var stepAttr = ph.loose ? ' data-room-agenda-loose'
+                : ' data-room-agenda-step="' + ph.stepIndex + '"';
+            html += '<li' + stepAttr +
+                ' data-room-phase-state="' + ph.state + '"' +
+                (on ? ' aria-current="step"' : '') +
+                ' style="border-radius:4px;padding:3px 6px;' +
+                (on ? 'outline:2px solid #38bdf8;' +
+                    'background:rgba(56,189,248,.10)' : '') +
+                (ph.state === "done" ? ';opacity:.65' : '') + '">' +
+                (ph.windowStart != null
+                    ? '[' + fmtClock(ph.windowStart) + '\u2013' +
+                      fmtClock(ph.windowEnd) + '] ' : '') +
+                '<strong>' + esc(ph.activity) + '</strong>' +
+                (ph.estimateLabel
+                    ? ' <span class="safety-hint" ' +
+                      'data-room-phase-estimate>' + ph.estimateLabel +
+                      '</span>' : '') +
                 /* Topics list properly (Jason, 2026-12-21): one
                    row per topic numbered by its place in the
-                   whole agenda (N of M topics), not comma-joined
-                   buttons inside a step — with ~10 topics in
-                   3 steps, "step 2 of 3" read as the topic's
-                   place and mismatched the widget. */
-                ((st.topicIds || []).length
-                    ? '<ul data-room-agenda-topics style="list-style:none;margin:4px 0;padding:0;display:grid;gap:4px">' +
-                      st.topicIds.map(function (tid) {
-                        var label = esc(agendaTopicLabel(tid));
-                        var pos = ids.indexOf(tid) + 1;
-                        var cur = tid === currentId;
-                        var text = pos + ' of ' + ids.length +
-                            ' · ' + label + (cur ? ' (current)' : '');
-                        return '<li>' + (opts.focusable
-                            ? '<button type="button" class="action-btn" style="width:100%;text-align:left' +
+                   whole agenda (N of M topics), nested under its
+                   phase, with its own ~estimate. */
+                (ph.topics.length
+                    ? '<ul data-room-agenda-topics style="list-style:none;' +
+                      'margin:4px 0;padding:0;display:grid;gap:4px">' +
+                      ph.topics.map(function (t) {
+                        var cur = t.topicId === currentId;
+                        var prev = t.topicId === previewId;
+                        var text = t.position + ' of ' + t.total +
+                            ' · ' + esc(agendaTopicLabel(t.topicId)) +
+                            (cur ? ' (current)' : '') +
+                            (prev ? ' (previewing)' : '') +
+                            (t.estimateLabel
+                                ? ' · ' + t.estimateLabel : '');
+                        var row = opts.focusable
+                            ? '<button type="button" class="action-btn" ' +
+                              'style="width:100%;text-align:left' +
                               (cur ? ';outline:2px solid #38bdf8' : '') +
-                              '" data-room-agenda-focus="' + esc(tid) + '"' +
+                              (prev ? ';outline:2px dashed #a78bfa' : '') +
+                              '" data-room-agenda-focus="' +
+                              esc(t.topicId) + '"' +
+                              ' data-room-agenda-preview-topic="' +
+                              esc(t.topicId) + '"' +
+                              ' data-room-topic-state="' + t.state + '"' +
                               (cur ? ' aria-current="true"' : '') +
-                              '>' + text + '</button>'
-                            : text) + '</li>';
+                              ' title="Preview on this phone only">' +
+                              text + '</button>'
+                            : '<span data-room-topic-state="' +
+                              t.state + '">' + text + '</span>';
+                        if (prev && opts.canFocusRoom) {
+                            row += '<button type="button" ' +
+                                'class="action-btn primary" ' +
+                                'data-room-agenda-focus-room="' +
+                                esc(t.topicId) + '">Focus room here</button>';
+                        }
+                        return '<li>' + row + '</li>';
                       }).join('') + '</ul>'
                     : '') +
-                (st.note ? '<br><span class="safety-hint">' + esc(st.note) + '</span>' : '') + '</li>';
+                (ph.note ? '<br><span class="safety-hint">' +
+                    esc(ph.note) + '</span>' : '') + '</li>';
         });
-        /* Topics carried without a step still list as recommended. */
-        var stepped = {};
-        (agenda.steps || []).forEach(function (st) {
-            (st.topicIds || []).forEach(function (tid) { stepped[tid] = true; });
-        });
-        var loose = ids.filter(function (tid) { return !stepped[tid]; });
-        if (loose.length) {
-            html += '<li data-room-agenda-loose><strong>Also recommended</strong>' +
-                '<ul data-room-agenda-topics style="list-style:none;margin:4px 0;padding:0;display:grid;gap:4px">' +
-                loose.map(function (tid) {
-                    var label = esc(agendaTopicLabel(tid));
-                    var pos = ids.indexOf(tid) + 1;
-                    var cur = tid === currentId;
-                    var text = pos + ' of ' + ids.length + ' · ' +
-                        label + (cur ? ' (current)' : '');
-                    return '<li>' + (opts.focusable
-                        ? '<button type="button" class="action-btn" style="width:100%;text-align:left' +
-                          (cur ? ';outline:2px solid #38bdf8' : '') +
-                          '" data-room-agenda-focus="' + esc(tid) + '"' +
-                          (cur ? ' aria-current="true"' : '') +
-                          '>' + text + '</button>'
-                        : text) + '</li>';
-                }).join('') + '</ul></li>';
-        }
-        html += '</ol>' + (opts.clock ? '<p class="safety-hint" data-room-clock></p>' : '');
+        html += '</ol>' + (opts.clock
+            ? '<p class="safety-hint" data-room-clock></p>' : '');
         return sxDisclosureHtml({
             attrs: 'class="sentinel-disclosure" ' +
                 "data-room-agenda-preview",
@@ -1860,7 +2605,38 @@
         return {
             normalizeAgenda: normalizeAgenda,
             agendaQuestions: agendaQuestions,
-            agendaStepForTopic: agendaStepForTopic, FOCUS_OPEN: FOCUS_OPEN,
+            agendaStepForTopic: agendaStepForTopic,
+            formatEstimate: formatEstimate,
+            agendaOrderedTopicIds: agendaOrderedTopicIds,
+            agendaTimingPlan: agendaTimingPlan,
+            reallocateAgendaTimings: reallocateAgendaTimings,
+            agendaSessionElapsedSec: agendaSessionElapsedSec,
+            createAgendaClockState: createAgendaClockState,
+            agendaClockElapsed: agendaClockElapsed,
+            agendaActorKind: agendaActorKind,
+            agendaClockTransition: agendaClockTransition,
+            agendaClockVoiceAction: agendaClockVoiceAction,
+            agendaClockStateForSession: agendaClockStateForSession,
+            applyAgendaClockToSession: applyAgendaClockToSession,
+            agendaClockVoice: agendaClockVoice,
+            agendaClockControl: agendaClockControl,
+            agendaAdvanceDecision: agendaAdvanceDecision,
+            REVIEW_LONG_PRESS_MS: REVIEW_LONG_PRESS_MS,
+            classifyPress: classifyPress,
+            reviewNavGesture: reviewNavGesture,
+            reviewNavGestureHints: reviewNavGestureHints,
+            tallyAgendaSignals: tallyAgendaSignals,
+            agendaActorForSession: agendaActorForSession,
+            agendaPreviewState: agendaPreviewState,
+            previewAgendaTopic: previewAgendaTopic,
+            clearAgendaPreview: clearAgendaPreview,
+            refreshAgendaTimingPlan: refreshAgendaTimingPlan,
+            focusPreviewedTopic: focusPreviewedTopic,
+            proposeAgendaAdvance: proposeAgendaAdvance,
+            authorizeAgendaAdvance: authorizeAgendaAdvance,
+            dismissAgendaAdvance: dismissAgendaAdvance,
+            recordAgendaSignal: recordAgendaSignal,
+            FOCUS_OPEN: FOCUS_OPEN,
             FOCUS_CLOSE: FOCUS_CLOSE, REASONS_OPEN: REASONS_OPEN,
             REASONS_CLOSE: REASONS_CLOSE, BREADCRUMB_OPEN: BREADCRUMB_OPEN,
             BREADCRUMB_CLOSE: BREADCRUMB_CLOSE,

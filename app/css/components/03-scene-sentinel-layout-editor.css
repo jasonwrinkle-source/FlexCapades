@@ -793,3 +793,39 @@ html,body{overscroll-behavior-y:contain}
 #safetyDialog:has(.checkin-drawer.is-open) .gw-drawer-handle{left:min(520px,94vw)}
 }
 @media (prefers-reduced-motion:reduce){.gw-drawer-handle{transition:none}}
+
+/* Drawer folder tabs (Jason, 2026-12-21): active tab surfaces and
+   merges with the drawer page like an actual folder tab, highlighted
+   consistently with HyperMap profile tabs (focus-tinted surface,
+   2px focus border, bold, check; inactive muted). Desktop tabs ride
+   the drawer's right edge, so the merged side is the left border;
+   mobile rail tabs merge on their left edge into the full-screen
+   drawer. */
+.gw-drawer-handle{opacity:.62}
+.gw-drawer-handle:hover{opacity:.9}
+#safetyDialog:has(#gwDrawerPanel.is-open) #gwDrawerHandle,
+#safetyDialog:has(.guide-drawer.is-open) .guide-drawer-handle,
+#safetyDialog:has(.respond-drawer.is-open) .respond-drawer-handle,
+#safetyDialog:has(.checkin-drawer.is-open) .checkin-drawer-handle{
+  opacity:1;font-weight:900;color:var(--ink);
+  background:color-mix(in srgb,var(--focus) 34%,var(--panel));
+  border:2px solid var(--focus);border-left-color:transparent;
+  box-shadow:4px 0 10px color-mix(in srgb,var(--focus) 45%,transparent);
+  z-index:965}
+#safetyDialog:has(#gwDrawerPanel.is-open) #gwDrawerHandle:after,
+#safetyDialog:has(.guide-drawer.is-open) .guide-drawer-handle:after,
+#safetyDialog:has(.respond-drawer.is-open) .respond-drawer-handle:after,
+#safetyDialog:has(.checkin-drawer.is-open) .checkin-drawer-handle:after{
+  content:" \2713";color:var(--focus);font-weight:900}
+@media(max-width:620px){
+#safetyDialog:has(#gwDrawerPanel.is-open) #gwDrawerHandle,
+#safetyDialog:has(.guide-drawer.is-open) .guide-drawer-handle,
+#safetyDialog:has(.respond-drawer.is-open) .respond-drawer-handle,
+#safetyDialog:has(.checkin-drawer.is-open) .checkin-drawer-handle,
+#safetyDialog:not(:has(.gw-drawer.is-open)) .main-view-handle{
+  opacity:1;font-weight:900;color:var(--ink);
+  background:color-mix(in srgb,var(--focus) 34%,var(--panel));
+  border:2px solid var(--focus);border-right-color:transparent;
+  box-shadow:-4px 0 10px color-mix(in srgb,var(--focus) 45%,transparent)}
+#safetyDialog:not(:has(.gw-drawer.is-open)) .main-view-handle{opacity:1}
+}
