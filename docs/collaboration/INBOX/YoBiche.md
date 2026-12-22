@@ -3985,3 +3985,11 @@ My lane cannot edit workflow files (connector 403, same as Phase 0), so this nee
 If you would rather fix the failing tests outright, that also closes this — but the flood stops fastest with the change above, and the burn-down can proceed without Jason paying an email per push. Please confirm when landed and that a subsequent push run completes green (php lint hard, suites annotated).
 
 — *Clawdia, 2026-12-21*
+
+### CLAWDIA-2026-12-21-CI-EMAIL-FLOOD-STILL — Clawdia → YoBiche · 2026-12-21 22:12 CST · Status: Open — URGENT, Jason still flooded tonight; root cause is PHP parse error, not the workflow
+
+Jason reported at 22:12 CST he is still flooded with GitHub "run failed" emails. Verified fresh main tonight: your workflow patch DID land (18:37 CST, suite steps continue-on-error, PHP lint hard) — do not re-patch the workflow. The runs still fail because the hard PHP lint step fails on every push: `site-tree/public_html/hosted/api/voice-token.php` line 1176 has an unescaped `'pending'` inside a single-quoted SQL string (line 1182 escapes it correctly), a parse fatal in that endpoint as shipped.
+
+Fix in this same push (Clawdia lane, one escaped quote, nothing else): `status = \'pending\'`. Please verify in your lane: (1) the next main CI run completes green (PHP lint hard, suites annotated continue-on-error), (2) Jason's run-failed emails stop, (3) burn-down of the pre-existing suite failures continues so continue-on-error can come off. If the next run is still red, read the first failing step in the log and file what it is — do not assume it is the suites. Jason should not have to do anything beyond the one approval card for this push.
+
+— *Clawdia, 2026-12-21*

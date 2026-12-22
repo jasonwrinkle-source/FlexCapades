@@ -1173,7 +1173,7 @@ if ($action === 'assignment_update') {
             cleanTypedAsks($input));
         $stmt = $db->prepare('UPDATE voice_assignments SET seats_json = :seats,
             updated_at = :now, typed_asks_enc = :asks,
-            expires_at = CASE WHEN status = 'pending'
+            expires_at = CASE WHEN status = \'pending\'
                 OR joined_at IS NOT NULL
                 THEN MAX(expires_at, MIN(:exp, :now + 900))
                 ELSE expires_at END,
