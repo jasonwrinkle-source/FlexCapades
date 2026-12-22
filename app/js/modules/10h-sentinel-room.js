@@ -10534,6 +10534,9 @@
             (mineList
                 ? '<ul class="gw-link-log" data-flow-my-queue>' +
                   mineList + "</ul>" : "") +
+            (!groupList && !mineList && !privateCount
+                ? '<p class="safety-hint" ' +
+                  'data-flow-queue-none>None</p>' : "") +
             "</section>";
         if (part === "queue") return queueHtml;
         var momentHtml = '<section data-room-flow-ledger ' +
