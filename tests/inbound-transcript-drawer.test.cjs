@@ -1,6 +1,6 @@
 /* Inbound hearing + transcript drawer (Jason, 2026-12-21
    23:29): facilitator heard outbound, not hearing him;
-   Respond whole-room transcript; no separate Transcript tab. */
+   Transcript tab kept, full view fills panel. */
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
@@ -26,11 +26,15 @@ test("hold: render deferred, pointer capture, dictation final waited", () => {
   assert.match(room, /var sendDictated = function/);
 });
 
-test("no redundant Transcript drawer; Respond whole-room covers", () => {
-  assert.doesNotMatch(views, /gwTranscriptDrawerHandle|gwTranscriptSlot/);
-  assert.doesNotMatch(wire, /gwTranscriptDrawerHandle/);
-  assert.doesNotMatch(room, /gwTranscriptSlot/);
+test("Transcript drawer kept, full view fills panel", () => {
+  assert.match(views, /id="gwTranscriptDrawerHandle"/);
+  assert.match(views, /id="gwTranscriptSlot"/);
+  assert.match(wire, /gwTranscriptDrawerHandle/);
   assert.match(room, /function transcriptHtml\(s, scope\)/);
+  assert.match(room, /getElementById\("gwTranscriptSlot"\)/);
+  assert.match(css, /\.transcript-drawer\{[^}]*height:100dvh/);
+  assert.match(css, /#gwTranscriptSlot\{flex:1 1 auto;min-height:0/);
+  assert.match(css, /#gwTranscriptSlot \[data-room-transcript-feed\]\{flex:1 1 auto;min-height:0;overflow-y:auto\}/);
   const respond = room.slice(room.indexOf("function respondHtml"),
     room.indexOf("function bringAgentHtml"));
   assert.match(respond, /data-room-respond-transcript/);
@@ -44,10 +48,11 @@ test("mobile tabs: right rail, every tab visible, no slide", () => {
     "Mobile tabs right side"));
   for (const [sel, top] of [
     [".main-view-handle", "top:0"],
-    ["#gwDrawerHandle", "top:20dvh"],
-    [".guide-drawer-handle", "top:40dvh"],
-    [".respond-drawer-handle", "top:60dvh"],
-    [".checkin-drawer-handle", "top:80dvh"]]) {
+    ["#gwDrawerHandle", "top:16.66dvh"],
+    [".guide-drawer-handle", "top:33.33dvh"],
+    [".respond-drawer-handle", "top:50dvh"],
+    [".transcript-drawer-handle", "top:66.66dvh"],
+    [".checkin-drawer-handle", "top:83.33dvh"]]) {
     assert.ok(mobile.includes(sel + "{") &&
       mobile.includes(top), sel + " " + top);
   }

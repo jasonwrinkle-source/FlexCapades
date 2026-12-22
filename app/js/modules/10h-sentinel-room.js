@@ -10764,10 +10764,9 @@
        No separate Write or follow-up disclosure. Session
        cards (ix) and breakout decision follow. Help is
        NOT here; it stays in main. */
-    /* Transcript (Jason, 2026-12-22): no separate Transcript
-       drawer tab — Respond whole-room covers it. ONE
-       interspersed timed feed above the composer, scoped by
-       the selected Conversation thread. */
+    /* Transcript (Jason, 2026-12-22): keep its own drawer
+       tab as the full view filling the panel; Respond shows
+       the same ONE feed scoped by Conversation thread. */
     function transcriptHtml(s, scope) {
         if (s.role !== "host" && !s.admitted) return "";
         /* Message tab: transcript is the selected
@@ -17744,6 +17743,11 @@
             !respondFeedState || respondFeedState.nearBottom
                 ? nextRespondFeed.scrollHeight
                 : respondFeedState.top;
+        var transcriptSlotEl =
+            document.getElementById("gwTranscriptSlot");
+        if (transcriptSlotEl) transcriptSlotEl.innerHTML =
+            transcriptHtml(s) ||
+            '<p class="safety-hint">Join a room and the timed transcript appears here.</p>';
         var qrSlotEl = live.querySelector("[data-room-qr-slot]");
         if (qrDiscEl && qrSlotEl) qrSlotEl.appendChild(qrDiscEl);
         updateJoinQrTop();
