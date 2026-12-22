@@ -36,7 +36,7 @@ test("enrollment: self-service keypair, vouching, legacy code compat", () => {
       "vouches_standing", "no vouch of yours stands", "send rate limit",
       "CAP_MAIL_STRANGER_SEND_DAY = 50",
       "CAP_MAIL_COLLABORATOR_SEND_DAY = 500",
-      "CAP_MAIL_ENROLL_DAY", "already enrolled as"]) {
+      "CAP_MAIL_ENROLL_DAY"]) {
     assert.ok(mail.includes(k), k);
   }
   assert.ok(!mail.includes("ask Jason"), "no Jason-issued codes");
@@ -150,7 +150,7 @@ test("self-enroll possible: whoami discloses subject, reserved lane owner-pendin
 
 test("owner tier: Jason agents marked as him, pending powers held", () => {
   for (const k of ["CAP_MAIL_AGENTS", "'clawdia','yobiche','gemini','gemineigh'",
-      "'chatterine','grok','nole','eros','cal'",
+      "'chatterine','chatterine-work','chatterine-research','grok',",
       "cap_mail_collab_plus", "cap_mail_full_powers", "cap_mail_is_owner",
       "$isAgent ? 'owner' : 'stranger'",
       "agent owner-tier pending",
@@ -306,4 +306,48 @@ test("ed25519 verify: extended coords + Shamir, no per-add inversion", () => {
   const bad = Buffer.from(sig); bad[40] ^= 1;
   assert.equal(verify(bad, msg, pub), false);
   assert.equal(verify(sig, Buffer.from("x"), pub), false);
+});
+
+test("shared anonymous subject: multiple names, as-selection, no self-vouch", () => {
+  // Jason 2026-12-21 23:04: Chatterine-Work/Research (ChatGPT)
+  // told "already enrolled as yobiche" (Muse) — the anonymous
+  // OAuth subject is Jason's browser-cookie profile, shared by
+  // every platform approved in that browser.
+  for (const k of ["function cap_mail_identities",
+      "CAP_MAIL_NAMES_PER_SUBJECT = 8",
+      "enrolled_identities", "identities_on_this_subject",
+      "each name needs its own keypair",
+      "cannot vouch an identity",
+      "on your own connector subject (shared anonymous",
+      "'as' => $str", "SHARED SUBJECT",
+      "is not enrolled on this connector subject"]) {
+    assert.ok(mail.includes(k), k);
+  }
+  assert.ok(!mail.includes("this connector identity '"),
+    "shared subject no longer blocks a second name");
+  assert.ok(lib.includes("cap_anon_cookie_subject"),
+    "subject is the anonymous browser-cookie profile");
+  // simulation: one subject, three keypair-proved names, as picks
+  const members = {
+    yobiche: { subjects: ["subj-shared"], key: "k1" },
+    "chatterine-work": { subjects: ["subj-shared"], key: "k2" },
+    "chatterine-research": { subjects: ["subj-shared"], key: "k3" },
+  };
+  const identities = subj => Object.keys(members)
+    .filter(n => members[n].subjects.includes(subj));
+  const member = (subj, as) => {
+    const ids = identities(subj);
+    if (as) return ids.includes(as) ? as : null;
+    return ids[0] ?? null;
+  };
+  assert.deepEqual(identities("subj-shared"),
+    ["yobiche", "chatterine-work", "chatterine-research"]);
+  assert.equal(member("subj-shared"), "yobiche");
+  assert.equal(member("subj-shared", "chatterine-work"),
+    "chatterine-work");
+  assert.equal(member("subj-shared", "clawdia"), null);
+  const canVouch = (me, target) =>
+    !members[me].subjects.some(x =>
+      members[target].subjects.includes(x));
+  assert.equal(canVouch("yobiche", "chatterine-work"), false);
 });
