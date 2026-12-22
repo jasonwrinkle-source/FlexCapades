@@ -541,9 +541,8 @@ body.sx-room-guest-focus #sxSentinelRoom{grid-column:1/-1}
    stays reachable; Transcript tab remains the full view. */
 .sx-respond-transcript{flex:1 1 auto;min-height:120px;height:auto;max-height:none;overflow-y:auto;overscroll-behavior:contain;border:1px solid var(--line);border-radius:8px;padding:6px 8px}
 @media (max-width:760px){.sx-respond-stack{min-height:55vh}}
-.sx-respond-transcript.is-expanded{min-height:85vh}
-@media (max-width:760px){.sx-respond-transcript.is-expanded{min-height:75vh}}
-.sx-transcript-expand{float:right;position:sticky;top:0;font:inherit;font-size:.85em;padding:2px 8px;border:1px solid var(--line);border-radius:6px;background:var(--paper-2,rgba(255,255,255,.08));color:inherit;cursor:pointer}
+/* Drag-resize grip bottom-right, textarea-style (Jason, 2026-12-22); no Expand button. */
+.sx-transcript-resize{position:sticky;bottom:0;margin-left:auto;width:16px;height:16px;cursor:nwse-resize;touch-action:none;background:linear-gradient(135deg,transparent 50%,var(--line) 50%,var(--line) 60%,transparent 60%,transparent 70%,var(--line) 70%,var(--line) 80%,transparent 80%)}
 /* One horizontal tab row switches the five Respond text
    fields (Jason, 2026-12-22); transcript paper above compose. */
 .sx-respond-tabs{display:flex;flex-wrap:nowrap;gap:2px;overflow-x:auto;scrollbar-width:none}

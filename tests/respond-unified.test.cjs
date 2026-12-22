@@ -271,13 +271,19 @@ test("Conversation threads scope transcript and send", () => {
     "Message transcript filtered to selected thread");
 });
 
-test("Transcript one expand control, bigger view", () => {
-  assert.equal((room.match(/data-room-transcript-expand/g) || []).length >= 2, true);
-  assert.ok(room.includes("ui._transcriptExpanded") &&
-    room.includes('tab === "message" ? "transcript" : "history"'));
+test("Transcript drag-resize handle, no Expand button", () => {
+  assert.ok(!room.includes("data-room-transcript-expand") &&
+    !room.includes("_transcriptExpanded"),
+    "Expand button killed");
+  assert.ok(room.includes("data-room-transcript-resize") &&
+    room.includes("ui._transcriptH"),
+    "drag handle, height sticks across renders");
   const css = fs.readFileSync(
     "app/css/components/03-scene-sentinel-layout-editor.css", "utf8");
-  assert.ok(css.includes(".sx-respond-transcript.is-expanded{min-height:85vh}"));
+  assert.ok(css.includes(".sx-transcript-resize{") &&
+    css.includes("cursor:nwse-resize") &&
+    !css.includes(".sx-transcript-expand"),
+    "grip bottom-right like a textarea");
 });
 
 test("Other tabs: history in transcript space, not above textbox", () => {

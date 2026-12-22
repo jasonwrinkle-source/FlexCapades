@@ -6607,6 +6607,35 @@
         card.addEventListener("contextmenu", function (ev) {
             if (reviewPressControl(ev.target)) ev.preventDefault();
         });
+        /* Transcript drag-resize (Jason, 2026-12-22):
+           handle bottom-right like a textarea; height
+           remembered in ui._transcriptH across renders. */
+        card.addEventListener("pointerdown", function (ev) {
+            var grip = ev.target.closest &&
+                ev.target.closest("[data-room-transcript-resize]");
+            if (!grip) return;
+            var pane = grip.closest(
+                "[data-room-respond-transcript]");
+            if (!pane) return;
+            ev.preventDefault();
+            var startY = ev.clientY;
+            var startH = pane.getBoundingClientRect().height;
+            var move = function (e2) {
+                var h = Math.max(80, Math.round(
+                    startH + e2.clientY - startY));
+                pane.style.flex = "none";
+                pane.style.height = h + "px";
+                ui._transcriptH = h;
+            };
+            var up = function () {
+                document.removeEventListener(
+                    "pointermove", move);
+                document.removeEventListener(
+                    "pointerup", up);
+            };
+            document.addEventListener("pointermove", move);
+            document.addEventListener("pointerup", up);
+        });
         card.addEventListener("click", function (ev) {
             var t = ev.target;
             /* No Scribe-form / Setter / Carry branches here
@@ -6645,12 +6674,6 @@
             if (t.matches("[data-room-respond-tab]")) {
                 ui._respondTab =
                     t.getAttribute("data-room-respond-tab");
-                renderLive(true);
-                return;
-            }
-            if (t.matches("[data-room-transcript-expand]")) {
-                ui._transcriptExpanded =
-                    !ui._transcriptExpanded;
                 renderLive(true);
                 return;
             }
@@ -10794,26 +10817,25 @@
            advancing typewriter: oldest line at the top
            of the transcript, newest line at its bottom
            edge, adjacent to the compose surface below.
-           Transcript flex-fills the space it can get,
-           expandable bigger. */
+           Transcript flex-fills the space it can get;
+           drag handle bottom-right resizes it like a
+           textarea (Jason, 2026-12-22) — no Expand
+           button. Dragged height sticks across renders. */
         return '<div class="sx-respond-stack" ' +
             'data-room-respond-forms>' +
             tabs +
-            '<section class="sx-respond-transcript' +
-            (ui._transcriptExpanded ? " is-expanded" : "") +
-            '" data-room-respond-transcript ' +
+            '<section class="sx-respond-transcript" ' +
+            'data-room-respond-transcript ' +
+            (ui._transcriptH ? 'style="flex:none;height:' +
+                ui._transcriptH + 'px" ' : "") +
             'aria-label="' + (tab === "message" ? "Conversation transcript" : tab + " history") + '">' +
-            '<button type="button" ' +
-            'class="sx-transcript-expand" ' +
-            'data-room-transcript-expand aria-expanded="' +
-            (ui._transcriptExpanded ? "true" : "false") +
-            '" data-ui-tooltip="Make the transcript text ' +
-            'view bigger, or shrink it back.">' +
-            (ui._transcriptExpanded ? "Shrink " : "Expand ") +
-            (tab === "message" ? "transcript" : "history") +
-            "</button>" +
             '<div data-room-respond-history="' + tab + '">' +
-            history + "</div></section>" +
+            history + "</div>" +
+            '<div class="sx-transcript-resize" ' +
+            'data-room-transcript-resize ' +
+            'data-ui-tooltip="Drag to resize the ' +
+            (tab === "message" ? "transcript" : "history") +
+            ' view, like a text box."></div></section>' +
             '<div data-room-respond-surface="' + tab + '">' +
             surface + "</div></div>";
     }
