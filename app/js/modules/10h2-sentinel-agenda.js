@@ -156,6 +156,68 @@
         });
         return ordered;
     }
+
+    /* Topic complexity (Jason, 2026-12-22): estimates weighted
+       by how much there is to talk through — poles and the
+       recorded reasons under them — not split equally. A
+       4-pole topic with 16 reasons gets roughly twice the
+       share of a 1-pole topic with 3. Unknown topics weigh
+       as a typical 2-pole/6-reason topic so they are neither
+       starved nor inflated. Counts come from, in order:
+       opts.complexityByTopic, the agenda topic record, then
+       the live skin catalog + research registry. */
+    function topicComplexity(tid, agendaTopics, opts) {
+        var poles = null, reasons = null;
+        var explicit = opts && opts.complexityByTopic
+            ? opts.complexityByTopic[tid] : null;
+        function take(src) {
+            if (!src || typeof src !== "object") return;
+            if (poles == null) {
+                if (src.poleCount != null && Number.isFinite(Number(src.poleCount))) poles = Number(src.poleCount);
+                else if (Array.isArray(src.poles)) poles = src.poles.length;
+                else if (src.poles != null && Number.isFinite(Number(src.poles))) poles = Number(src.poles);
+                else if (src.type === "give_receive") poles = 2;
+                else if (src.type === "single") poles = 1;
+            }
+            if (reasons == null) {
+                if (src.reasonCount != null && Number.isFinite(Number(src.reasonCount))) reasons = Number(src.reasonCount);
+                else if (Array.isArray(src.reasons)) reasons = src.reasons.length;
+                else if (src.reasons != null && Number.isFinite(Number(src.reasons))) reasons = Number(src.reasons);
+            }
+        }
+        if (Number.isFinite(Number(explicit)) && explicit != null) {
+            return { poles: null, reasons: null,
+                weight: Math.max(0.1, Number(explicit)) };
+        }
+        take(explicit);
+        take((agendaTopics || {})[tid]);
+        if (poles == null || reasons == null) {
+            try {
+                var sx = typeof window !== "undefined" && window.SX;
+                var catalog = sx && sx.SX_SKIN_TOPICS;
+                if (Array.isArray(catalog)) {
+                    take(catalog.filter(function (t) {
+                        return t && t.id === tid; })[0]);
+                }
+                var research = sx && sx.SX_TOPIC_RESEARCH
+                    && sx.SX_TOPIC_RESEARCH[tid];
+                if (research && reasons == null) {
+                    var n = 0, seen = false;
+                    Object.keys(research).forEach(function (k) {
+                        var r = research[k] || {};
+                        if (Array.isArray(r.reasonList)) {
+                            n += r.reasonList.length; seen = true;
+                        } else if (r.reasons) { n += 1; seen = true; }
+                    });
+                    if (seen) reasons = n;
+                }
+            } catch (e) { /* catalog absent: typical weight */ }
+        }
+        var p = poles == null ? 2 : Math.max(1, poles);
+        var r = reasons == null ? 6 : Math.max(0, reasons);
+        return { poles: poles, reasons: reasons,
+            weight: 10 + 6 * p + 2 * r };
+    }
     /* Timing plan for Coming up. opts: sessionLengthSec,
        elapsedSec, currentTopicId, currentStepIndex, reallocate.
        Without reallocate, phase estimates are their windows (or a
@@ -172,8 +234,16 @@
         var steps = Array.isArray(agenda.steps) ? agenda.steps : [];
         var ids = agendaOrderedTopicIds(agenda);
         var labels = {};
+        var agendaTopics = {};
         (agenda.topics || []).forEach(function (t) {
-            if (t && t.id) labels[t.id] = t.label || t.name || t.id;
+            if (t && t.id) {
+                labels[t.id] = t.label || t.name || t.id;
+                agendaTopics[t.id] = t;
+            }
+        });
+        var complexity = {};
+        ids.forEach(function (tid) {
+            complexity[tid] = topicComplexity(tid, agendaTopics, opts);
         });
         var placed = {};
         steps.forEach(function (st) {
@@ -186,8 +256,22 @@
                 topicIds: (st.topicIds || []).slice(), loose: false };
         });
         if (loose.length) {
-            rawPhases.push({ stepIndex: null, activity: "Agenda topics",
-                note: "", start: null, end: null, topicIds: loose, loose: true });
+            /* One agenda only (Jason, 2026-12-22): unplaced
+               topics belong inside Exploring the map, not in a
+               second Agenda topics list after Synthesis. */
+            var exploring = rawPhases.filter(function (ph) {
+                return /exploring/i.test(ph.activity || "");
+            })[0];
+            if (exploring) {
+                loose.forEach(function (tid) {
+                    if (exploring.topicIds.indexOf(tid) < 0) {
+                        exploring.topicIds.push(tid);
+                    }
+                });
+            } else {
+                rawPhases.push({ stepIndex: null, activity: "Agenda topics",
+                    note: "", start: null, end: null, topicIds: loose, loose: true });
+            }
         }
         var timed = steps.length > 0 && steps.every(function (st) {
             return st.start != null && st.end != null && st.end > st.start;
@@ -201,7 +285,9 @@
             if (ph.start != null && ph.end != null && ph.end > ph.start) {
                 return ph.end - ph.start;
             }
-            return Math.max(1, ph.topicIds.length);
+            return ph.topicIds.reduce(function (a, tid) {
+                return a + complexity[tid].weight;
+            }, 0) || 1;
         });
         var weightSum = weights.reduce(function (a, w) { return a + w; }, 0) || 1;
         var base = rawPhases.map(function (ph, i) {
@@ -255,11 +341,17 @@
                     tState = pos < currentPos ? "done"
                         : pos === currentPos ? "current" : "upcoming";
                 } else if (state === "done") tState = "done";
+                var phaseWeight = ph.topicIds.reduce(function (a, id) {
+                    return a + complexity[id].weight;
+                }, 0) || 1;
                 var tEst = est != null && ph.topicIds.length
-                    ? est / ph.topicIds.length : null;
+                    ? est * complexity[tid].weight / phaseWeight : null;
                 return { topicId: tid, label: labels[tid] || tid,
                     position: pos + 1, total: ids.length,
                     stepIndex: ph.stepIndex, state: tState,
+                    poleCount: complexity[tid].poles,
+                    reasonCount: complexity[tid].reasons,
+                    complexityWeight: complexity[tid].weight,
                     estimateSec: tEst, estimateLabel: formatEstimate(tEst) };
             });
             return { stepIndex: ph.stepIndex, activity: ph.activity,
@@ -2408,17 +2500,14 @@
             (nextLabel ? " · next: " + esc(nextLabel) : "") +
             (plan.remainingLabel && opts.elapsedSec != null
                 ? " · " + plan.remainingLabel + " left" : "");
-        var html = '<p class="safety-hint" data-room-agenda-live><strong>' +
-            esc(agenda.source || "Room agenda") + '</strong> · ' +
-            (agenda.steps || []).length + ' steps · ' + ids.length +
-            ' topics' +
-            (agenda.operation ? ' · ' + esc(agenda.operation) : '') +
-            '</p>' +
-            '<p class="safety-hint" data-room-coming-up><strong>Coming up</strong>' +
+        /* One agenda only: summary is the heading; no second
+           source/Coming up header above the same phases. */
+        var html = '<p class="safety-hint" data-room-coming-up>' +
             (plan.totalSec != null
-                ? ' · ' + formatEstimate(plan.totalSec) + ' planned' : '') +
+                ? formatEstimate(plan.totalSec) + ' planned' : '') +
             (opts.focusable
-                ? ' · tap a topic to preview it here; only Focus moves the room'
+                ? (plan.totalSec != null ? ' · ' : '') +
+                  'tap a topic to preview it here; only Focus moves the room'
                 : '') + '</p>';
         if (opts.pendingAdvance && opts.pendingAdvance.topicId) {
             var pend = opts.pendingAdvance;
@@ -2483,6 +2572,12 @@
                             (prev ? ' (previewing)' : '') +
                             (t.estimateLabel
                                 ? ' · ' + t.estimateLabel : '');
+                        var complexityTip = t.poleCount != null
+                            ? 'Estimate weighted by complexity: ' +
+                              t.poleCount + ' poles' +
+                              (t.reasonCount != null
+                                  ? ', ' + t.reasonCount + ' reasons' : '')
+                            : '';
                         var row = opts.focusable
                             ? '<button type="button" class="action-btn" ' +
                               'style="width:100%;text-align:left' +
@@ -2494,10 +2589,15 @@
                               esc(t.topicId) + '"' +
                               ' data-room-topic-state="' + t.state + '"' +
                               (cur ? ' aria-current="true"' : '') +
-                              ' title="Preview on this device only">' +
+                              ' title="Preview on this device only' +
+                              (complexityTip ? '. ' + complexityTip : '') +
+                              '">' +
                               text + '</button>'
                             : '<span data-room-topic-state="' +
-                              t.state + '">' + text + '</span>';
+                              t.state + '"' +
+                              (complexityTip
+                                  ? ' title="' + esc(complexityTip) + '"'
+                                  : '') + '>' + text + '</span>';
                         if (prev && opts.canFocusRoom) {
                             row += '<button type="button" ' +
                                 'class="action-btn primary" ' +

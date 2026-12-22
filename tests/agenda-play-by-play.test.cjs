@@ -88,6 +88,28 @@ assert.strictEqual(plan.remainingSec, 1200);
 const future = plan.phases.reduce((a, p) => a + p.remainingSec, 0);
 assert.ok(Math.abs(future - 1200) < 1,
   "remaining phases share only the time actually left");
+// Complexity weighting: more poles/reasons, bigger share.
+plan = api.agendaTimingPlan(agenda, {
+  complexityByTopic: {
+    t1: { poles: 1, reasons: 3 },
+    t2: { poles: 4, reasons: 16 }
+  }
+});
+assert.ok(plan.topics[1].estimateSec >
+  plan.topics[0].estimateSec * 1.8,
+  "complex topic outweighs simple topic in same phase");
+assert.ok(Math.abs(plan.topics[0].estimateSec +
+  plan.topics[1].estimateSec - 600) < 1,
+  "weighted shares still sum to the phase window");
+assert.strictEqual(plan.topics[1].poleCount, 4);
+assert.strictEqual(plan.topics[1].reasonCount, 16);
+const untimedWeighted = api.agendaTimingPlan(untimed, {
+  sessionLengthSec: 3600,
+  complexityByTopic: { a1: 1, a2: 1, a3: 1, b1: 3 }
+});
+assert.strictEqual(untimedWeighted.phases[0].estimateSec, 1800,
+  "untimed phases split by summed topic complexity");
+assert.strictEqual(untimedWeighted.phases[1].estimateSec, 1800);
 console.log("agenda timing plan ok");
 
 // --- Clock: start/resume/pause/reset, voice coupling, guards ---
@@ -286,7 +308,7 @@ function makeSession(role) {
     signalTally: { ready: 2, stay: 1, returnLive: 0, total: 3 }
   });
   assert.match(html, /data-room-coming-up/);
-  assert.match(html, /Coming up/);
+  assert.doesNotMatch(html, /<strong>Coming up<\/strong>/, "one agenda only, no duplicate header");
   assert.match(html, /data-room-phase-estimate>~20 min</,
     "phase estimate from its window (reallocated share)");
   assert.match(html, /5 of 5 · Topic t5 \(previewing\) · ~/,
@@ -313,7 +335,7 @@ function makeSession(role) {
   const readOnly = api.agendaPreviewHtml(agenda, {});
   assert.doesNotMatch(readOnly, /data-room-agenda-focus/,
     "read-only preview has no poke/Focus buttons");
-  assert.match(readOnly, /Coming up/);
+  assert.doesNotMatch(readOnly, /<strong>Coming up<\/strong>/);
 
   // Review nav: order, hints, press fill.
   const navSession = makeSession("host");

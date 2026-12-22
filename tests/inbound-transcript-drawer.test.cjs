@@ -34,7 +34,10 @@ test("Transcript drawer kept, full view fills panel", () => {
   assert.match(room, /getElementById\("gwTranscriptSlot"\)/);
   assert.match(css, /\.transcript-drawer\{[^}]*height:100dvh/);
   assert.match(css, /#gwTranscriptSlot\{flex:1 1 auto;min-height:0/);
-  assert.match(css, /#gwTranscriptSlot \[data-room-transcript-feed\]\{flex:1 1 auto;min-height:0;overflow-y:auto\}/);
+  assert.match(css, /#gwTranscriptSlot \[data-room-transcript-feed\]\{flex:1 1 auto;min-height:0;max-height:none;height:100%;overflow-y:auto/);
+  assert.match(css,
+    /#safetyDialog:has\(\.transcript-drawer\.is-open\) \.gw-drawer-handle,\n#safetyDialog:has\(\.checkin-drawer\.is-open\) \.gw-drawer-handle\{left:min\(520px,94vw\)\}/,
+    "drawer tabs ride transcript edge, never overlay its text");
   const respond = room.slice(room.indexOf("function respondHtml"),
     room.indexOf("function bringAgentHtml"));
   assert.match(respond, /data-room-respond-transcript/);
