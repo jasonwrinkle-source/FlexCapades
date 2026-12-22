@@ -190,8 +190,15 @@ class FacilitatorSession {
   }
   /* A seat that joins after the announce has not heard it: the next
      turn re-announces before any transcription. */
-  noteSeatJoined() { if (this.announceHeard) {
-    this.announceHeard = false; this.announced = false; } }
+  noteSeatJoined() {
+    /* Late joiner re-announce must not re-close the STT gate
+       (2026-12-21 23:29 inbound deafness): resetting
+       announceHeard made the next turn wait on a fresh TTS
+       announce, and a TTS failure dropped the speech
+       untranscribed. First announce still gates; re-announce
+       is queued non-blocking in turn(). */
+    if (this.announceHeard) this.pendingReannounce = true;
+  }
   joinSeat(seat) {
     if (!seat || !seat.id || /^agent-/.test(String(seat.id)))
       return { ok: false, fallback: "nonvoice", reason: "bad_seat" };
@@ -610,6 +617,12 @@ class FacilitatorSession {
     if (!this.announceHeard) {
       const a = await this.announceSpoken();
       if (!a.announced) return a;
+    } else if (this.pendingReannounce && !typed) {
+      this.pendingReannounce = false;
+      this.speakText(this.announce(), "steward",
+        "reannounce-" + this.instanceId + "-" + Date.now())
+        .catch((e) => this.logEvent("reannounce_failed",
+          this.safeReason(e)));
     }
     /* Rate cap counts every transcription attempt, opt-outs too. */
     this.turnTimes.push(this.now());

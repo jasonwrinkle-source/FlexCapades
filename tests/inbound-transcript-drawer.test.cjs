@@ -1,0 +1,84 @@
+/* Inbound hearing + transcript drawer (Jason, 2026-12-21
+   23:29): facilitator heard outbound, not hearing him;
+   transcript own drawer tab; mobile only Respond tab. */
+const test = require("node:test");
+const assert = require("node:assert/strict");
+const fs = require("node:fs");
+const room = fs.readFileSync(
+  "app/js/modules/10h-sentinel-room.js", "utf8");
+const views = fs.readFileSync("app/html/03-views.html", "utf8");
+const wire = fs.readFileSync(
+  "app/js/scene-sentinel/02-watch-link.js", "utf8");
+const css = fs.readFileSync(
+  "app/css/components/03-scene-sentinel-layout-editor.css",
+  "utf8");
+const session = fs.readFileSync(
+  "steward-livekit/src/session.js", "utf8");
+const { FacilitatorSession } =
+  require("../steward-livekit/src/session.js");
+
+test("hold: render deferred, pointer capture, dictation final waited", () => {
+  assert.match(room, /if \(ui\._talkHold\) \{ ui\._renderAfterTalk/);
+  assert.match(room, /setPointerCapture\(ev\.pointerId\)/);
+  assert.match(room, /hold\.onRecEnd = sendDictated/);
+  assert.match(room, /rec\.onend = function/);
+  assert.match(room, /setTimeout\(sendDictated, 1500\)/);
+  assert.match(room, /var sendDictated = function/);
+});
+
+test("transcript own drawer, not inside Respond", () => {
+  assert.match(views, /id="gwTranscriptDrawerHandle"/);
+  assert.match(views, /id="gwTranscriptSlot"/);
+  assert.match(wire, /gwTranscriptDrawerHandle/);
+  assert.match(room, /function transcriptHtml\(s\)/);
+  assert.match(room, /getElementById\("gwTranscriptSlot"\)/);
+  const msg = room.slice(room.indexOf("function messageHtml"),
+    room.indexOf("function sxHelpRequestToFacilitator"));
+  assert.doesNotMatch(msg, /transcriptFeedHtml/);
+});
+
+test("mobile rail: every tab pinned inside viewport", () => {
+  const mobile = css.slice(css.indexOf(
+    "Mobile rail (Jason, 2026-12-21 23:29"));
+  for (const [sel, top] of [
+    [".main-view-handle", "8px"], [".guide-drawer-handle", "156px"],
+    [".respond-drawer-handle", "230px"],
+    [".transcript-drawer-handle", "304px"],
+    [".checkin-drawer-handle", "378px"]]) {
+    assert.ok(mobile.includes(sel + "{") &&
+      mobile.includes("top:" + top), sel + " " + top);
+  }
+  assert.match(mobile, /opacity:1/);
+  assert.match(mobile, /z-index:990/);
+});
+
+test("bridge vs Steward hearing state distinguished", () => {
+  assert.match(room, /function stewardWorkerPresent\(s\)/);
+  assert.match(room,
+    /Steward hearing group voice; Veiled anonymous \(chat facilitator bridge off\)/);
+  assert.doesNotMatch(room,
+    /Facilitator not hearing group voice yet/);
+});
+
+test("worker re-announce does not re-close STT gate", async () => {
+  assert.match(session, /pendingReannounce = true/);
+  assert.doesNotMatch(session,
+    /noteSeatJoined\(\) \{ if \(this\.announceHeard\) \{\s*this\.announceHeard = false/);
+  let spoken = [];
+  const s = new FacilitatorSession({
+    room: "r1", scope: "whole", skin: "questcapades",
+    mcp: { call: async () => ({}) },
+    stt: async () => "hello steward",
+    llm: async () => "I hear you.",
+    tts: async (t) => Buffer.from(t),
+    speak: async () => {},
+    log: () => {},
+  });
+  s.announceHeard = true; s.announced = true;
+  s.noteSeatJoined();
+  assert.equal(s.announceHeard, true);
+  const seat = { id: "seat-host", voiceRoom: s.voiceRoom,
+    consentGranted: true, skin: "questcapades" };
+  const out = await s.turn(Buffer.alloc(10), seat);
+  assert.equal(out.speechText, "I hear you.");
+});

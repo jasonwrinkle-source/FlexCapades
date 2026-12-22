@@ -7190,17 +7190,39 @@
             document.removeEventListener("pointerup", endTalkHold, true);
             document.removeEventListener("pointercancel", endTalkHold, true);
             window.removeEventListener("blur", endTalkHold);
-            if (hold.rec) { try { hold.rec.stop(); } catch (e) { /* already stopped */ } }
             if (hold.voiceLive) releaseTalkVoice(hold);
             tapFloor("release");
-            var text = (hold.text || "").trim();
-            var pauseCmd = pauseCommandOf(text);
-            if (pauseCmd) { sendPauseRequest(pauseCmd); renderLive(true); return; }
-            if (text) sxTimers().setTimeout(function () {
-                var cta = card.querySelector("[data-room-comment-text]");
-                if (cta && cta.value.trim() === text) cta.value = "";
-                sendRoomComment(text, { source: "dictated" });
-            }, 350);
+            /* Dictation final-result race (2026-12-21 23:29):
+               rec.stop() delivers the final transcript
+               asynchronously in onresult/onend, after release.
+               Capturing hold.text at release sent the interim
+               (often empty) and ate Jason's words. Wait for
+               onend (bounded), then send the latest text once. */
+            var sent = false;
+            var sendDictated = function () {
+                if (sent) return; sent = true;
+                var text = (hold.text || "").trim();
+                var pauseCmd = pauseCommandOf(text);
+                if (pauseCmd) { sendPauseRequest(pauseCmd); return; }
+                if (text) {
+                    var cta = card.querySelector(
+                        "[data-room-comment-text]");
+                    if (cta && cta.value.trim() === text)
+                        cta.value = "";
+                    sendRoomComment(text,
+                        { source: "dictated" });
+                } else if (!hold.voiceLive) {
+                    status("Hold to talk heard nothing — " +
+                        "hold, speak, then release; or type " +
+                        "the comment.", true);
+                }
+            };
+            if (hold.rec && !hold.recEnded) {
+                hold.onRecEnd = sendDictated;
+                try { hold.rec.stop(); } catch (e) {
+                    sendDictated(); }
+                sxTimers().setTimeout(sendDictated, 1500);
+            } else sendDictated();
             renderLive(true);
         };
         var startDictationFallback = function (hold, why) {
@@ -7216,6 +7238,14 @@
             try {
                 var rec = hold.rec = new SR();
                 rec.interimResults = true;
+                rec.continuous = true;
+                try { rec.lang = navigator.language || "en-US"; }
+                catch (e) { /* default lang */ }
+                rec.onend = function () {
+                    hold.recEnded = true;
+                    hold.dictating = false;
+                    if (hold.onRecEnd) hold.onRecEnd();
+                };
                 rec.onresult = function (e) {
                     var txt = "";
                     for (var i = 0; i < e.results.length; i++)
@@ -7248,8 +7278,14 @@
                 return;
             }
             ev.preventDefault();
+            try {
+                if (ev.pointerId != null && t.setPointerCapture)
+                    t.setPointerCapture(ev.pointerId);
+            } catch (e) { /* capture best-effort */ }
             var hold = ui._talkHold = { rec: null, text: "",
                 dictating: false, voiceLive: false };
+            t.textContent = "Listening\u2026 release to send";
+            t.setAttribute("aria-pressed", "true");
             document.addEventListener("pointerup", endTalkHold, true);
             document.addEventListener("pointercancel", endTalkHold, true);
             window.addEventListener("blur", endTalkHold);
@@ -10600,6 +10636,14 @@
        No separate Write or follow-up disclosure. Session
        cards (ix) and breakout decision follow. Help is
        NOT here; it stays in main. */
+    /* Transcript own drawer (Jason, 2026-12-21 23:29): the
+       ONE interspersed timed feed lives in its own drawer
+       tab, not inside Respond. */
+    function transcriptHtml(s) {
+        if (s.role !== "host" && !s.admitted) return "";
+        return '<div data-room-unified-feed>' +
+            transcriptFeedHtml(s) + "</div>";
+    }
     function respondHtml(s) {
         if (s.role !== "host" && !s.admitted) return "";
         return '<div class="sx-respond-stack" ' +
@@ -10745,12 +10789,6 @@
         return '<section data-room-facilitator-contact ' +
             'aria-label="Respond: message, question queue, ' +
             'park, or private word">' +
-            /* The ONE interspersed feed (Jason, 2026-12-21):
-               facilitator words, room chat, Steward-received
-               and typed answers in time order, here in
-               Respond — no second transcript in Voice setup. */
-            '<div data-room-unified-feed>' +
-            transcriptFeedHtml(s) + "</div>" +
             whisperListHtml(s) +
             '<textarea data-room-facilitator-text data-room-comment-text data-room-private-ask-text data-room-whisper-text rows="2" maxlength="1000" ' +
             'style="width:100%" placeholder="Write once — ' +
@@ -14512,7 +14550,7 @@
                  (ui.voiceRoom && ui.voiceRoom.scope === voiceScopeFor(s0)))) {
                 toggleFacilitatorBridge();
             } else {
-                status("Facilitator sent words for the room — start the facilitator voice bridge (Host room controls \u2192 Voice setup) to speak them into voice.");
+                status("Chat facilitator sent words — start facilitator voice (Host room controls \u2192 Voice setup) to speak them from this device. Steward hearing is separate.");
             }
             renderLive(true);
             return { ok: true, queued: true, bridgeOn: false };
@@ -15531,16 +15569,42 @@
         }
         return html + "</p>" + (controls ? canonicalFilterHtml(s) : "");
     }
+    /* Steward worker present in the voice room (agent-<scope>
+       participant subscribed/joined): it hears group voice
+       and answers itself, independent of the chat facilitator
+       bridge. Conflating the two made the UI say "start
+       facilitator voice / not hearing" while Jason was
+       hearing the Steward speak (2026-12-21 23:29). */
+    function stewardWorkerPresent(s) {
+        try {
+            var scope = voiceScopeFor(s);
+            var rp = ui.voiceRoom && ui.voiceRoom.scope === scope &&
+                ui.voiceRoom.room &&
+                ui.voiceRoom.room.remoteParticipants;
+            var parts = rp && (typeof rp.values === "function"
+                ? Array.from(rp.values()) : Object.values(rp));
+            return (parts || []).some(function (part) {
+                return String(part && part.identity || "") ===
+                    "agent-" + scope;
+            });
+        } catch (e) { return false; }
+    }
     function voiceConsentHostHtml(s) {
         if (s.role !== "host" || !voiceConsentVanillaOk(s)) return "";
         var bridgeOn = !!(ui.facilitatorBridge && ui.facilitatorBridge.on);
+        var stewardOn = stewardWorkerPresent(s);
+        var hearing = bridgeOn || stewardOn;
         return ' <span data-room-voice-consent-host ' +
-            'data-ui-tooltip="' + (bridgeOn
-                ? "Facilitator voice bridge is on: hold-to-talk speech is transcribed for the facilitator so it does not talk over people. Veiled seats are heard anonymously."
-                : "Facilitator voice bridge is off: the facilitator is not hearing group voice yet. Start facilitator voice in this Voice block. When on, Veiled seats are heard anonymously.") + '">' +
-            (bridgeOn
-                ? "Facilitator hearing group voice; Veiled anonymous"
-                : "Facilitator not hearing group voice yet — start facilitator voice above") +
+            'data-ui-tooltip="' + (hearing
+                ? (stewardOn && !bridgeOn
+                    ? "Steward voice worker is in the room and hearing group voice; Veiled seats anonymous. Start facilitator voice only adds the bound chat AI speaking from this device."
+                    : "Facilitator hearing group voice; Veiled seats are heard anonymously.")
+                : "No Steward worker or facilitator bridge is hearing group voice yet. Hold-to-talk dictation still reaches the facilitator as a comment.") + '">' +
+            (hearing
+                ? (stewardOn && !bridgeOn
+                    ? "Steward hearing group voice; Veiled anonymous (chat facilitator bridge off)"
+                    : "Facilitator hearing group voice; Veiled anonymous")
+                : "Group voice not being heard yet — hold-to-talk dictation still reaches the facilitator") +
             "</span>";
     }
     function voiceSetupHtml(reEnable) {
@@ -16917,6 +16981,12 @@
             '</div></div></div>';
     }
     function renderLive(force) {
+        /* Hold-to-talk (Jason, 2026-12-21 23:29, facilitator
+           not hearing him): re-rendering replaces the talk
+           button under the finger, firing pointercancel and
+           ending the hold before speech. Defer every render
+           until release; endTalkHold renders then. */
+        if (ui._talkHold) { ui._renderAfterTalk = true; return; }
         if (ixLocal && !ixAllowed(ixLocal.session)) ixReset(true);
         if (ixWaiting && (ixWaiting.session !== ui.session || ixWaiting.group !== ixGroup(ixWaiting.session))) ixWaiting=null;
         var card = ui.root;
@@ -17525,6 +17595,11 @@
         var respondSlotEl = document.getElementById("gwRespondSlot");
         if (respondSlotEl) respondSlotEl.innerHTML = respondHtml(s) ||
             '<p class="safety-hint">Join a room and the response forms appear here.</p>';
+        var transcriptSlotEl =
+            document.getElementById("gwTranscriptSlot");
+        if (transcriptSlotEl) transcriptSlotEl.innerHTML =
+            transcriptHtml(s) ||
+            '<p class="safety-hint">Join a room and the timed transcript appears here.</p>';
         var qrSlotEl = live.querySelector("[data-room-qr-slot]");
         if (qrDiscEl && qrSlotEl) qrSlotEl.appendChild(qrDiscEl);
         updateJoinQrTop();
@@ -18106,6 +18181,8 @@
         handleAgendaControlClick: handleAgendaControlClick,
         transcriptFeedEntries: transcriptFeedEntries,
         transcriptFeedHtml: transcriptFeedHtml,
+        transcriptHtml: transcriptHtml,
+        respondHtml: respondHtml,
         echoFacilitatorWords: echoFacilitatorWords,
         queueTypedAsk: queueTypedAsk,
         typedAsksForScope: typedAsksForScope,
