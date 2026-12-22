@@ -10812,8 +10812,16 @@
             ? breakoutDecisionHtml(s, "carryback", "history")
             : tab === "decision"
             ? breakoutDecisionHtml(s, "decision", "history")
-            : transcriptHtml(s, tab) +
-              flowLedgerHtml(s, "queue") + wrapUpHtml(s);
+            : transcriptHtml(s, tab);
+        /* Queue & parked is its OWN strip below the
+           transcript pane (Jason, 2026-12-22 screenshot):
+           the drag grip belongs to the transcript's
+           bottom-right corner, not to the queue view. */
+        var queueStrip = tab === "message"
+            ? '<div class="sx-respond-queue" ' +
+              'data-room-respond-queue>' +
+              flowLedgerHtml(s, "queue") + wrapUpHtml(s) +
+              "</div>" : "";
         var surface = tab === "moment"
             ? flowLedgerHtml(s, "moment", "entry")
             : tab === "commitment"
@@ -10848,6 +10856,7 @@
             'data-ui-tooltip="Drag to resize the ' +
             (tab === "message" ? "transcript" : "history") +
             ' view, like a text box."></div></section>' +
+            queueStrip +
             '<div data-room-respond-surface="' + tab + '">' +
             surface + "</div></div>";
     }
@@ -17901,7 +17910,7 @@
         if (qrDiscEl && headEl && qrDiscEl.parentElement !== headEl) headEl.appendChild(qrDiscEl);
         live.innerHTML = consentCharterPopupHtml(s) + html;
         var prevRespondFeed = document.querySelector(
-            "[data-room-respond-transcript]");
+            "[data-room-respond-history]");
         var respondFeedState = prevRespondFeed ? {
             top: prevRespondFeed.scrollTop,
             nearBottom: prevRespondFeed.scrollHeight -
@@ -17912,7 +17921,7 @@
         if (respondSlotEl) respondSlotEl.innerHTML = respondHtml(s) ||
             '<p class="safety-hint">Join a room and the response forms appear here.</p>';
         var nextRespondFeed = document.querySelector(
-            "[data-room-respond-transcript]");
+            "[data-room-respond-history]");
         if (nextRespondFeed) nextRespondFeed.scrollTop =
             !respondFeedState || respondFeedState.nearBottom
                 ? nextRespondFeed.scrollHeight

@@ -207,12 +207,13 @@ test("Respond transcript typewriter paper above composer", () => {
   const compose = room.indexOf("data-room-respond-surface", respond);
   assert.ok(respond >= 0 && feed > respond && compose > feed,
     "transcript paper above composer, newest adjacent compose");
-  assert.ok(room.includes("transcriptHtml(s, tab) +") &&
-    room.includes("data-room-respond-history"),
-    "Message transcript in the history pane");
+  assert.ok(room.includes("transcriptHtml(s, tab);") &&
+    room.includes("data-room-respond-history") &&
+    room.includes("data-room-respond-queue"),
+    "Message transcript alone in pane, queue own strip");
   assert.ok(room.includes("return x.atMs - y.atMs;"),
     "oldest line top, newest bottom of transcript");
-  assert.ok(css.includes(".sx-respond-transcript{flex:1 1 auto") &&
+  assert.ok(css.includes(".sx-respond-transcript{position:relative") && css.includes("flex:1 1 auto;min-height:80px") &&
     css.includes(".sx-respond-stack{display:flex;flex-direction:column"),
     "transcript flex-fills, mobile included");
   assert.ok(css.includes("overflow:hidden;height:100dvh") &&
@@ -286,10 +287,11 @@ test("Transcript drag-resize handle, no Expand button", () => {
     "drag handle, height sticks across renders");
   const css = fs.readFileSync(
     "app/css/components/03-scene-sentinel-layout-editor.css", "utf8");
-  assert.ok(css.includes(".sx-transcript-resize{") &&
+  assert.ok(css.includes(".sx-transcript-resize{position:absolute;right:2px;bottom:2px") &&
     css.includes("cursor:nwse-resize") &&
-    !css.includes(".sx-transcript-expand"),
-    "grip bottom-right like a textarea");
+    !css.includes(".sx-transcript-expand") &&
+    !css.includes(".sx-transcript-resize{position:sticky"),
+    "grip absolute bottom-right of transcript pane, not sticky in queue");
 });
 
 test("Other tabs: history in transcript space, not above textbox", () => {

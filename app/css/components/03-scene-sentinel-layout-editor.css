@@ -549,9 +549,11 @@ body.sx-room-guest-focus #sxSentinelRoom{grid-column:1/-1}
 /* Conversation visible while composing (Jason, 2026-12-21 23:49):
    timed transcript above the Respond composer, bounded so Send
    stays reachable; Transcript tab remains the full view. */
-.sx-respond-transcript{flex:1 1 auto;min-height:80px;height:auto;max-height:none;overflow-y:auto;overscroll-behavior:contain;border:1px solid var(--line);border-radius:8px;padding:6px 8px}
+.sx-respond-transcript{position:relative;display:flex;flex-direction:column;flex:1 1 auto;min-height:80px;height:auto;max-height:none;overflow:hidden;border:1px solid var(--line);border-radius:8px;padding:6px 8px}
+.sx-respond-transcript>[data-room-respond-history]{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain}
+.sx-respond-queue{flex:none;max-height:22vh;overflow-y:auto;border:1px solid var(--line);border-radius:8px;padding:4px 8px}
 /* Drag-resize grip bottom-right, textarea-style (Jason, 2026-12-22); no Expand button. */
-.sx-transcript-resize{position:sticky;bottom:0;margin-left:auto;width:16px;height:16px;cursor:nwse-resize;touch-action:none;background:linear-gradient(135deg,transparent 50%,var(--line) 50%,var(--line) 60%,transparent 60%,transparent 70%,var(--line) 70%,var(--line) 80%,transparent 80%)}
+.sx-transcript-resize{position:absolute;right:2px;bottom:2px;z-index:2;width:16px;height:16px;cursor:nwse-resize;touch-action:none;background:linear-gradient(135deg,transparent 50%,var(--line) 50%,var(--line) 60%,transparent 60%,transparent 70%,var(--line) 70%,var(--line) 80%,transparent 80%)}
 /* One horizontal tab row switches the five Respond text
    fields (Jason, 2026-12-22); transcript paper above compose. */
 .sx-respond-tabs{display:flex;flex-wrap:nowrap;gap:2px;overflow-x:auto;scrollbar-width:none}
