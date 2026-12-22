@@ -3,14 +3,18 @@ const test = require("node:test");
 const assert = require("node:assert");
 const fs = require("node:fs");
 const { execFileSync } = require("node:child_process");
+const { phpBin } = require("./helpers/shared.cjs");
 
 test("wiring: flat additive tool, full description, charter", () => {
-  const mcp = fs.readFileSync("site-tree/public_html/mcp/mcp.php", "utf8");
+  /* Phase 2 slice A: endpoint source = mcp.php + tool-schema.php + tool-registry.php. */
+  const mcp = fs.readFileSync("site-tree/public_html/mcp/mcp.php", "utf8")
+    + fs.readFileSync("site-tree/public_html/mcp/tool-schema.php", "utf8")
+    + fs.readFileSync("site-tree/public_html/mcp/tool-registry.php", "utf8");
   const pc = fs.readFileSync(
     "site-tree/public_html/mcp/propose-collect.php", "utf8");
   const cal = fs.readFileSync("site-tree/public_html/mcp/calendar.php", "utf8");
   assert.ok(mcp.includes("cap_propose_collect_tool_defs()"));
-  assert.ok(mcp.includes("'propose_collect' => 'capades.write'"));
+  assert.ok(mcp.includes("'propose_collect' => ['scope' => 'capades.write'"));
   assert.ok(pc.includes("never auto-canonical"));
   assert.ok(pc.includes("aggregate themes only"));
   assert.ok(pc.includes("subject_topics") && pc.includes("skin_draft"));
@@ -91,6 +95,6 @@ test("lifecycle: propose, collect, filter up, rule, aggregate", () => {
     assert(!isset($r['candidates'][0]['maybe']));
     echo "OK";
   `;
-  const out = execFileSync("php", ["-r", script], { encoding: "utf8" });
+  const out = execFileSync(phpBin(), ["-r", script], { encoding: "utf8" });
   assert.ok(out.includes("OK"), out);
 });

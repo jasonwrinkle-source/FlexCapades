@@ -18,7 +18,11 @@ const room=fs.readFileSync(path.join(__dirname,'..','app/js/modules/10h-sentinel
 assert(room.includes('data-room-share-detail'),'per-field UI');
 assert(room.includes('participants.profiles'),'facilitator prompt reads profiles');
 assert(room.includes('details: i === 0 ? ownProfileDetails(consent)'),'snapshot carries consented details');
-const lib=fs.readFileSync(path.join(__dirname,'..','site-tree/public_html/mcp/lib.php'),'utf8');
+/* Phase 2 slice D: lib.php seams (oauth/rooms/ratings) read as one. */
+const lib=fs.readFileSync(path.join(__dirname,'..','site-tree/public_html/mcp/lib.php'),'utf8')
+    + "\n" + fs.readFileSync(path.join(__dirname,'..','site-tree/public_html/mcp/lib-oauth.php'),'utf8')
+    + "\n" + fs.readFileSync(path.join(__dirname,'..','site-tree/public_html/mcp/lib-rooms.php'),'utf8')
+    + "\n" + fs.readFileSync(path.join(__dirname,'..','site-tree/public_html/mcp/lib-ratings.php'),'utf8');
 assert(lib.includes("'profiles' => $profiles"),'server keeps sanitized profiles');
 console.log('profile-details-sharing PASS');
 assert(room.includes('ADAPTABLE PRESENTATION'),'adaptable presentation prompt');

@@ -2,14 +2,21 @@
 const fs = require('fs');
 const assert = require('assert');
 const net = fs.readFileSync('site-tree/public_html/mcp/network.php', 'utf8');
-const mcp = fs.readFileSync('site-tree/public_html/mcp/mcp.php', 'utf8');
-const lib = fs.readFileSync('site-tree/public_html/mcp/lib.php', 'utf8');
+/* Phase 2 slice A: endpoint source = mcp.php + tool-schema.php + tool-registry.php. */
+const mcp = fs.readFileSync('site-tree/public_html/mcp/mcp.php', 'utf8')
+  + fs.readFileSync('site-tree/public_html/mcp/tool-schema.php', 'utf8')
+  + fs.readFileSync('site-tree/public_html/mcp/tool-registry.php', 'utf8');
+/* Phase 2 slice D: lib.php seams (oauth/rooms/ratings) read as one. */
+const lib = fs.readFileSync('site-tree/public_html/mcp/lib.php', 'utf8')
+    + "\n" + fs.readFileSync('site-tree/public_html/mcp/lib-oauth.php', 'utf8')
+    + "\n" + fs.readFileSync('site-tree/public_html/mcp/lib-rooms.php', 'utf8')
+    + "\n" + fs.readFileSync('site-tree/public_html/mcp/lib-ratings.php', 'utf8');
 for (const n of ['room_staff_thread','guide_share','host_announce','cohost_finder']) {
   assert(net.includes("'" + n + "'"), n + ' defined');
   assert(mcp.includes(n), n + ' routed');
 }
 assert(lib.includes("require_once __DIR__ . '/network.php'"));
-assert(mcp.includes('...cap_net_tool_defs()'));
+assert(mcp.includes('cap_net_tool_defs()'));
 // Gates and abuse controls are load-bearing pins.
 for (const s of ['moderation_owner', 'announcements are disabled',
   'CAP_NET_ANNOUNCE_PER_DAY = 1', 'CAP_NET_REQUESTS_PER_DAY = 5',
@@ -28,7 +35,7 @@ assert(defs.length < 6000, 'defs terse: ' + defs.length);
 // OAuth scopes: all four are capades.write (null scope would
 // skip the tools/call gate entirely).
 for (const n of ['room_staff_thread','guide_share','host_announce','cohost_finder'])
-  assert(mcp.includes("'" + n + "' => 'capades.write'"), 'scope ' + n);
+  assert(mcp.includes("'" + n + "' => ['scope' => 'capades.write'"), 'scope ' + n);
 // Edition checks: guide get (non-owner), finder request, and
 // adult-skin labelling on publish/profile.
 for (const s of ["$g['edition'] !== $edition",

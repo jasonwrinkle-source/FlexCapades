@@ -23,7 +23,11 @@ for (const file of phpFiles(path.join(root, "site-tree"))) {
   assert.ok(!text.includes("ftruncate("),
     `${path.relative(root, file)}: no ftruncate-in-place store writes`);
 }
-const lib = read("site-tree/public_html/mcp/lib.php");
+/* Phase 2 slice D: lib.php seams (oauth/rooms/ratings) read as one. */
+const lib = read("site-tree/public_html/mcp/lib.php")
+    + "\n" + read("site-tree/public_html/mcp/lib-oauth.php")
+    + "\n" + read("site-tree/public_html/mcp/lib-rooms.php")
+    + "\n" + read("site-tree/public_html/mcp/lib-ratings.php");
 pin(lib, "function cap_store_lock", "MCP store has a dedicated lockfile");
 pin(lib, "rename($tmp, $file)", "MCP store saves via temp + rename");
 pin(lib, "cap_store_lock($name, false)",

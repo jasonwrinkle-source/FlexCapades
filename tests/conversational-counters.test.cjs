@@ -143,7 +143,11 @@ assert.ok(bundle.indexOf("10h4-conversational-ledger.js") <
   bundle.indexOf('"10h-sentinel-room.js"'), "ledger loads before sentinel room");
 const relay = read("site-tree/public_html/hosted/api/relay.php");
 assert.ok(relay.includes("'repair'"), "relay accepts repair kind");
-const lib = read("site-tree/public_html/mcp/lib.php");
+/* Phase 2 slice D: lib.php seams (oauth/rooms/ratings) read as one. */
+const lib = read("site-tree/public_html/mcp/lib.php")
+    + "\n" + read("site-tree/public_html/mcp/lib-oauth.php")
+    + "\n" + read("site-tree/public_html/mcp/lib-rooms.php")
+    + "\n" + read("site-tree/public_html/mcp/lib-ratings.php");
 for (const needle of ["cap_host_conversational_counters",
   "cap_sanitize_conv_value", "'conversational_counters' =>",
   "sexcapades"]) {

@@ -41,7 +41,11 @@ for(const id of 'xfl0019 xfl0027 xfl0028 xfl0024 xvo0036 xvo0038 xph0002 xfa0033
 assert(topics.get('xvo0018').summaryOnly);
 const store=js('09-profile-storage'), ctx={PROFILE_STORAGE_VERSION:17};
 vm.runInNewContext(store.slice(store.indexOf('function migrateStoredProfilePayload'),store.indexOf('function readStoredProfilePayload')),ctx);
-const php=read('site-tree/public_html/mcp/lib.php');
+/* Phase 2 slice D: lib.php seams (oauth/rooms/ratings) read as one. */
+const php=read('site-tree/public_html/mcp/lib.php')
+    + "\n" + read('site-tree/public_html/mcp/lib-oauth.php')
+    + "\n" + read('site-tree/public_html/mcp/lib-rooms.php')
+    + "\n" + read('site-tree/public_html/mcp/lib-ratings.php');
 assert.deepEqual(php.slice(php.indexOf('const CAP_BATCH6_ARCHIVED_TOPICS'),php.indexOf('function cap_batch6_reading')).match(/x[a-z]{2}\d{4}/g).sort(),[...record.superseded].sort());
 for (const id of record.superseded) {
   const prior={advocacy:{left:-30},receptivity:{right:76}};

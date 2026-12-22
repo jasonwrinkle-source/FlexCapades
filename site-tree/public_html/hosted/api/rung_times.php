@@ -1,4 +1,6 @@
 <?php
+declare(strict_types=1);
+require_once __DIR__ . '/bootstrap.php';
 /**
  * FlexCapades rating pace statistics endpoint
  * GET [?skin=<skin-id>] — returns average rating pace from session_stats events
@@ -9,79 +11,19 @@
  * - Updates stale $TOPIC_TOTAL = 404 -> 370 (Sexcapades current catalog size)
  */
 
-header('Content-Type: application/json');
-header('Access-Control-Allow-Origin: *');
+hosted_json_content_type();
+hosted_cors_wildcard();
 
 $MIN_SESSIONS = 5;
 $TOPIC_TOTAL = 370;
 $BAND_WIDTH = 50;
 
-$PREFIX_TO_SKIN = [
-    'sex'         => 'sexcapades',
-    'flex'        => 'flexcapades',
-    'meta'        => 'flexcapades',
-    'dance'       => 'dancecapades',
-    'quest'       => 'questcapades',
-    'aesth'       => 'aesthcapades',
-    'bio'         => 'biocapades',
-    'chem'        => 'chemcapades',
-    'dharma'      => 'dharmacapades',
-    'discourse'   => 'discoursecapades',
-    'experi'      => 'expericapades',
-    'fast'        => 'fastcapades',
-    'fores'       => 'forescapades',
-    'lingua'      => 'linguacapades',
-    'matter'      => 'mattercapades',
-    'meta-indaba' => 'metaindabacapades',
-    'metaindaba'  => 'metaindabacapades',
-    'nous'        => 'nouscapades',
-    'philo'       => 'philoscapades',
-    'polis'       => 'poliscapades',
-    'praxi'       => 'praxicapades',
-    'quanta'      => 'quantacapades',
-    'sage'        => 'sagecapades',
-    'simul'       => 'simulcapades',
-    'tech'        => 'techcapades',
-    'theori'      => 'theoricapades',
-    'voca'        => 'vocapades',
-    'trip'         => 'tripcapades',
-    'teleo'        => 'teleocapades',
-    'responsa'     => 'responsacapades',
-    'philia'       => 'philiacapades',
-    'oikos'        => 'oikoscapades',
-    'nomo'         => 'nomocapades',
-    'ludo'         => 'ludocapades',
-    'chrono'       => 'chronocapades',
-    'labor'        => 'laborcapades',
-    'kin'          => 'kincapades',
-    'soma'         => 'somacapades',
-    'topo'         => 'topocapades',
-];
-$SKIN_TO_PREFIX = [];
-foreach ($PREFIX_TO_SKIN as $pfx => $sid) {
-    if (!isset($SKIN_TO_PREFIX[$sid])) {
-        $SKIN_TO_PREFIX[$sid] = $pfx;
-    }
-}
+$PREFIX_TO_SKIN = hosted_prefix_to_skin();
+$SKIN_TO_PREFIX = hosted_skin_to_prefix($PREFIX_TO_SKIN);
 
-function normalizeSkinId($raw, $prefixToSkin) {
-    $val = strtolower(substr(trim((string)$raw), 0, 32));
-    if ($val === '' || !preg_match('/^[a-z0-9-]+$/', $val)) {
-        return '';
-    }
-    if (isset($prefixToSkin[$val])) {
-        return $prefixToSkin[$val];
-    }
-    if (in_array($val, $prefixToSkin, true)) {
-        return $val;
-    }
-    return $val;
-}
-
-$dbPath = dirname(dirname(dirname(dirname(__DIR__)))) . '/capades-data/flexcapades_data.db';
+$dbPath = hosted_capades_data_dir() . '/flexcapades_data.db';
 if (!file_exists($dbPath) || filesize($dbPath) === 0) {
-    echo json_encode(['ok' => false, 'error' => 'no data yet', 'total_sessions' => 0]);
-    exit;
+    hosted_json_exit(['ok' => false, 'error' => 'no data yet', 'total_sessions' => 0]);
 }
 
 $filterSkin = normalizeSkinId($_GET['skin'] ?? '', $PREFIX_TO_SKIN);
@@ -90,36 +32,21 @@ if ($filterSkin === '') {
 }
 
 try {
-    $db = new SQLite3($dbPath, SQLITE3_OPEN_READONLY);
+    $db = hosted_sqlite_open($dbPath, SQLITE3_OPEN_READONLY);
 } catch (Exception $e) {
-    echo json_encode(['ok' => false, 'error' => 'db unavailable', 'total_sessions' => 0]);
-    exit;
+    hosted_json_exit(['ok' => false, 'error' => 'db unavailable', 'total_sessions' => 0]);
 }
 
-$tables = [];
-$tres = $db->query("SELECT name FROM sqlite_master WHERE type='table'");
-if ($tres) {
-    while ($trow = $tres->fetchArray(SQLITE3_ASSOC)) {
-        $tables[] = $trow['name'];
-    }
-}
+$tables = hosted_sqlite_table_names($db);
 if (!in_array('events', $tables, true)) {
     $db->close();
-    echo json_encode(['ok' => true, 'enough_data' => false, 'total_sessions' => 0, 'min_required' => $MIN_SESSIONS, 'skin' => $filterSkin]);
-    exit;
+    hosted_json_exit(['ok' => true, 'enough_data' => false, 'total_sessions' => 0, 'min_required' => $MIN_SESSIONS, 'skin' => $filterSkin]);
 }
 
-$eventCols = [];
-$ecols = $db->query("PRAGMA table_info(events)");
-if ($ecols) {
-    while ($ecol = $ecols->fetchArray(SQLITE3_ASSOC)) {
-        $eventCols[] = $ecol['name'];
-    }
-}
+$eventCols = hosted_sqlite_column_names($db, 'events');
 if (!in_array('elapsed_seconds', $eventCols, true) || !in_array('topic_count', $eventCols, true)) {
     $db->close();
-    echo json_encode(['ok' => true, 'enough_data' => false, 'total_sessions' => 0, 'min_required' => $MIN_SESSIONS, 'skin' => $filterSkin]);
-    exit;
+    hosted_json_exit(['ok' => true, 'enough_data' => false, 'total_sessions' => 0, 'min_required' => $MIN_SESSIONS, 'skin' => $filterSkin]);
 }
 
 $totalTopics = 0;
@@ -137,15 +64,8 @@ $where = [
     "(utm_source IS NULL OR utm_source NOT LIKE 'fleet%')"
 ];
 if (in_array('skin', $eventCols, true)) {
-    if ($filterSkin === 'sexcapades') {
-        $where[] = "(skin = 'sexcapades' OR skin = 'sex' OR skin IS NULL OR skin = '')";
-    } elseif ($filterSkin === 'flexcapades') {
-        $where[] = "(skin = 'flexcapades' OR skin = 'flex' OR skin = 'metacapades' OR skin = 'meta')";
-    } else {
-        $safeSkin = SQLite3::escapeString($filterSkin);
-        $safePrefix = SQLite3::escapeString($SKIN_TO_PREFIX[$filterSkin] ?? $filterSkin);
-        $where[] = "(skin = '$safeSkin' OR skin = '$safePrefix')";
-    }
+    $where[] = hosted_skin_where($filterSkin, $SKIN_TO_PREFIX,
+        "(skin = 'sexcapades' OR skin = 'sex' OR skin IS NULL OR skin = '')");
 }
 
 $res = $db->query("SELECT elapsed_seconds, topic_count FROM events WHERE " . implode(' AND ', $where));
@@ -167,8 +87,7 @@ if ($res) {
 $db->close();
 
 if ($totalSessions < $MIN_SESSIONS) {
-    echo json_encode(['ok' => true, 'enough_data' => false, 'total_sessions' => $totalSessions, 'min_required' => $MIN_SESSIONS, 'skin' => $filterSkin]);
-    exit;
+    hosted_json_exit(['ok' => true, 'enough_data' => false, 'total_sessions' => $totalSessions, 'min_required' => $MIN_SESSIONS, 'skin' => $filterSkin]);
 }
 
 $topicsPerMinute = $totalSeconds > 0 ? round($totalTopics / ($totalSeconds / 60), 1) : 0;

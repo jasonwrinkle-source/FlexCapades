@@ -1,10 +1,14 @@
 <?php
 declare(strict_types=1);
 // Always copy the library into a disposable tree. Never open a real store.
+// Copy the WHOLE mcp/ directory (Phase 2 integration): lib.php
+// require_once's fifteen sibling modules plus its oauth/rooms/
+// ratings seams, so a hand-kept file list silently breaks — that
+// is exactly how this script died before it was wired into the suite.
 $dir = sys_get_temp_dir().'/ix-'.bin2hex(random_bytes(8));
 mkdir($dir.'/public/mcp',0700,true);
-foreach (['lib.php','interactions.php'] as $file)
-    copy(__DIR__.'/../site-tree/public_html/mcp/'.$file,$dir.'/public/mcp/'.$file);
+foreach (glob(__DIR__.'/../site-tree/public_html/mcp/*.php') ?: [] as $src)
+    copy($src,$dir.'/public/mcp/'.basename($src));
 require $dir.'/public/mcp/lib.php';
 register_shutdown_function(function () use ($dir) {
     foreach (['mcp-private','public/mcp'] as $sub) {

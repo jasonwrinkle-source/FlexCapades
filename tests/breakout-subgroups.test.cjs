@@ -176,7 +176,11 @@ function makeHost(n) {
 
   // Server contract: breakout metadata sanitized, subgroup config
   // refused both doors, no tool-description change (no refresh).
-  const lib = fs.readFileSync("site-tree/public_html/mcp/lib.php", "utf8");
+  /* Phase 2 slice D: lib.php seams (oauth/rooms/ratings) read as one. */
+  const lib = fs.readFileSync("site-tree/public_html/mcp/lib.php", "utf8")
+      + "\n" + fs.readFileSync("site-tree/public_html/mcp/lib-oauth.php", "utf8")
+      + "\n" + fs.readFileSync("site-tree/public_html/mcp/lib-rooms.php", "utf8")
+      + "\n" + fs.readFileSync("site-tree/public_html/mcp/lib-ratings.php", "utf8");
   const mcp = fs.readFileSync("site-tree/public_html/mcp/mcp.php", "utf8");
   assert.match(lib, /function cap_sanitize_breakout/);
   assert.match(lib, /breakout_config_forbidden/);

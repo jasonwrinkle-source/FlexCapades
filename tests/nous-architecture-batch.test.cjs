@@ -253,7 +253,11 @@ assert.ok(record.nousArchitectureBatch20261216.removedPoles
 // MCP server-side rows: pre-batch Nous ratings on changed topics are
 // archived by omission from reads/exports; new rows stamp the version.
 {
-  const lib = readFileSync(join(root, "site-tree/public_html/mcp/lib.php"), "utf8");
+  /* Phase 2 slice D: lib.php seams (oauth/rooms/ratings) read as one. */
+  const lib = readFileSync(join(root, "site-tree/public_html/mcp/lib.php"), "utf8")
+      + "\n" + readFileSync(join(root, "site-tree/public_html/mcp/lib-oauth.php"), "utf8")
+      + "\n" + readFileSync(join(root, "site-tree/public_html/mcp/lib-rooms.php"), "utf8")
+      + "\n" + readFileSync(join(root, "site-tree/public_html/mcp/lib-ratings.php"), "utf8");
   assert.match(lib, /CAP_TAXONOMY_VERSION = '2026-12-20.2'/);
   assert.match(lib, /'taxonomy_version' => CAP_TAXONOMY_VERSION/);
   assert.match(lib, /cap_is_archived_nous_row\(\$row\)/);

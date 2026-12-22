@@ -12,7 +12,11 @@ const root = path.join(__dirname, '..');
 const read = p => fs.readFileSync(path.join(root, p), 'utf8');
 const bridge = read('site-tree/public_html/mcp/mail-bridge.php');
 const admin = read('site-tree/public_html/mcp/mail-admin.php');
-const lib = read('site-tree/public_html/mcp/lib.php');
+/* Phase 2 slice D: lib.php seams (oauth/rooms/ratings) read as one. */
+const lib = read('site-tree/public_html/mcp/lib.php')
+    + "\n" + read('site-tree/public_html/mcp/lib-oauth.php')
+    + "\n" + read('site-tree/public_html/mcp/lib-rooms.php')
+    + "\n" + read('site-tree/public_html/mcp/lib-ratings.php');
 const doc = read('docs/collaboration/MAIL-BRIDGE.md');
 const mailReadme = read('MAIL/README.md');
 

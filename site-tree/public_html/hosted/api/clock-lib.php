@@ -1,4 +1,5 @@
 <?php
+declare(strict_types=1);
 /* Server agenda clock (Jason, 2026-12-19): the relay owns agenda
  * timing so pacing survives host tab sleep, host death, and host
  * leaving. The server stores ONLY timing/step/topic metadata the
@@ -132,7 +133,7 @@ function clock_state($db, $room, $now = null) {
     $now = $now === null ? microtime(true) : (float)$now;
     $row = clock_row($db, $room);
     if (!$row) return null;
-    $steps = json_decode($row['steps_json'], true);
+    $steps = json_decode((string)$row['steps_json'], true);
     if (!is_array($steps) || !$steps) return null;
     $elapsed = clock_elapsed($row, $now);
     if (!empty($row['running'])) {
@@ -191,7 +192,7 @@ function clock_apply($db, $room, $op, $input, $now = null) {
         return [clock_state($db, $room, $now), null];
     }
     if (!$row) return [null, 'no server clock for this room'];
-    $steps = json_decode($row['steps_json'], true);
+    $steps = json_decode((string)$row['steps_json'], true);
     $elapsed = clock_elapsed($row, $now);
     if ($op === 'pause') {
         $row['base_elapsed'] = $elapsed;
@@ -245,7 +246,7 @@ function clock_pickup_pace($db, $room, $now = null) {
     $events = [];
     $ids = [];
     while ($r = $res->fetchArray(SQLITE3_ASSOC)) {
-        $payload = json_decode($r['payload_json'], true);
+        $payload = json_decode((string)$r['payload_json'], true);
         if (is_array($payload)) $events[] = $payload;
         $ids[] = (int)$r['id'];
     }

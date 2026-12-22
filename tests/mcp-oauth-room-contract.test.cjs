@@ -11,8 +11,17 @@ const { readFileSync, existsSync } = require("node:fs");
 const { createHash } = require("node:crypto");
 
 const MCP_DIR = "site-tree/public_html/mcp";
-const mcp = readFileSync(`${MCP_DIR}/mcp.php`, "utf8");
-const lib = readFileSync(`${MCP_DIR}/lib.php`, "utf8");
+/* Refactor Phase 2 slice A: endpoint source spans mcp.php plus
+   tool-schema.php (inline definitions) and tool-registry.php
+   (scope+handler table); pins below read the three as one. */
+const mcp = readFileSync(`${MCP_DIR}/mcp.php`, "utf8")
+    + "\n" + readFileSync(`${MCP_DIR}/tool-schema.php`, "utf8")
+    + "\n" + readFileSync(`${MCP_DIR}/tool-registry.php`, "utf8");
+/* Phase 2 slice D: lib.php seams (oauth/rooms/ratings) read as one. */
+const lib = readFileSync(`${MCP_DIR}/lib.php`, "utf8")
+    + "\n" + readFileSync(`${MCP_DIR}/lib-oauth.php`, "utf8")
+    + "\n" + readFileSync(`${MCP_DIR}/lib-rooms.php`, "utf8")
+    + "\n" + readFileSync(`${MCP_DIR}/lib-ratings.php`, "utf8");
 const room = readFileSync(`${MCP_DIR}/room.php`, "utf8");
 const mcpHt = readFileSync(`${MCP_DIR}/.htaccess`, "utf8");
 const rootHt = readFileSync("site-tree/public_html/.htaccess", "utf8");
@@ -126,7 +135,7 @@ test("refresh rotation simulation: rotate once, reuse revokes family", () => {
 test("tools: securitySchemes oauth2 + annotations per fixture", () => {
     for (const [tool, scope] of Object.entries(TOOL_SCOPES)) {
         assert.ok(mcp.includes(`'name' => '${tool}'`), `tool ${tool} listed`);
-        assert.ok(mcp.includes(`'${tool}' => '${scope}'`), `tool_scope ${tool}`);
+        assert.ok(mcp.includes(`'${tool}' => ['scope' => '${scope}'`), `registry scope ${tool}`);
         assert.ok(mcp.includes(`tool_security('${scope}')`), `securitySchemes ${scope}`);
     }
     assert.ok(mcp.includes("'type' => 'oauth2'"), "oauth2 scheme type");
@@ -281,7 +290,7 @@ test("ChatGPT timeout fix: single UI registration, never-blank shell, local-firs
     // Dual openai/outputTemplate + ui.resourceUri broke window.openai
     // hydration in ChatGPT (blank iframe -> "app timed out").
     assert.ok(!mcp.includes("'openai/outputTemplate' =>"), "no skybridge outputTemplate on tools");
-    assert.ok(mcp.includes("'resourceUri' => $WIDGET_URI"), "MCP Apps resourceUri kept");
+    assert.ok(mcp.includes("'resourceUri' => $widgetUri"), "MCP Apps resourceUri kept");
     assert.ok(mcp.includes("text/html+skybridge"), "skybridge resource still listed for older hosts");
     // Shell is never blank: placeholder, height reporting, globals
     // polling, plain no-topic message instead of hanging empty.
@@ -350,7 +359,7 @@ test("mandatory topic-widget sync + bind_room token in primary text", () => {
 test("discussed-reason highlights: exact IDs, reason_sync, taps never reported", () => {
     const relay = readFileSync("site-tree/public_html/hosted/api/relay.php", "utf8");
     assert.ok(mcp.includes("'name' => 'highlight_reasons'"), "tool listed");
-    assert.ok(mcp.includes("'highlight_reasons' => 'capades.write'"), "write scope");
+    assert.ok(mcp.includes("'highlight_reasons' => ['scope' => 'capades.write'"), "write scope");
     assert.ok(mcp.includes("function normalize_reason_refs"), "exact-ID validation");
     assert.ok(mcp.includes("unknown reason_id for this topic"), "unknown reason fails whole call");
     assert.ok(mcp.includes("pole_key mismatch for reason_id") && mcp.includes("expected pole_key=") && mcp.includes("silently correct and retry"), "wrong pole rejected with expected key + silent retry");
@@ -369,7 +378,7 @@ test("discussed-reason highlights: exact IDs, reason_sync, taps never reported",
 
 test("breadcrumbs: record_breadcrumb tool, breadcrumb_sync, no focus theft", () => {
     assert.ok(mcp.includes("'name' => 'record_breadcrumb'"), "tool listed");
-    assert.ok(mcp.includes("'record_breadcrumb' => 'capades.write'"), "write scope");
+    assert.ok(mcp.includes("'record_breadcrumb' => ['scope' => 'capades.write'"), "write scope");
     assert.ok(mcp.includes("additional-reason', 'additional-pole', 'additional-topic"),
         "closed classification vocabulary");
     assert.ok(mcp.includes("cap_record_breadcrumb_event((string)$args['room_binding']"));
@@ -382,7 +391,7 @@ test("breadcrumbs: record_breadcrumb tool, breadcrumb_sync, no focus theft", () 
 
 test("live room config Tier 1+2+3: one typed tool, Allow gates, consent keys impossible", () => {
     assert.ok(mcp.includes("'name' => 'update_room_config'"), "tool listed");
-    assert.ok(mcp.includes("'update_room_config' => 'capades.write'"), "write scope");
+    assert.ok(mcp.includes("'update_room_config' => ['scope' => 'capades.write'"), "write scope");
     for (const field of ["facilitator_mode", "form", "operation", "mode", "delivery",
             "presentation", "length_unit", "detail", "explicitness", "timing_steps",
             "agenda_topic_ids", "agenda_add_topic_ids", "agenda_remove_topic_ids",

@@ -1,4 +1,6 @@
 <?php
+declare(strict_types=1);
+require_once __DIR__ . '/bootstrap.php';
 /**
  * Capades voice lane token service (LiveKit), 2026-12-18.
  *
@@ -38,44 +40,30 @@
  * (default off), capabilities are single-use with rotation, and
  * JWTs publish microphone only with metadata updates disabled.
  */
-header('Content-Type: application/json');
-$reqOrigin = $_SERVER['HTTP_ORIGIN'] ?? '';
-if (preg_match('/^https:\/\/([a-z0-9-]+\.)?(sexcapades\.io|capades\.io)$/i', $reqOrigin)) {
-    header('Access-Control-Allow-Origin: ' . $reqOrigin);
-    header('Vary: Origin');
-} else {
-    header('Access-Control-Allow-Origin: https://capades.io');
-}
-header('Access-Control-Allow-Methods: POST, OPTIONS');
-header('Access-Control-Allow-Headers: Content-Type');
-if ($_SERVER['REQUEST_METHOD'] === 'OPTIONS') { http_response_code(200); exit; }
-if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
-    http_response_code(405);
-    echo json_encode(['ok' => false, 'error' => 'POST only']);
-    exit;
-}
-function vfail($code, $msg, $extra = []) {
-    http_response_code($code);
-    echo json_encode(array_merge(['ok' => false, 'error' => $msg], $extra));
-    exit;
-}
+hosted_json_content_type();
+$reqOrigin = hosted_cors_reflected('https://capades.io');
+hosted_cors_methods('POST, OPTIONS');
+hosted_options_exit(200);
+hosted_require_method('POST', ['ok' => false, 'error' => 'POST only']);
+function vfail($code, $msg, $extra = []) { hosted_fail($code, $msg, $extra); }
 function vId($v, $max = 80) {
-    return is_string($v) && preg_match('/^[A-Za-z0-9_.:-]{1,' . $max . '}$/', $v);
+    return hosted_id_matches($v, '/^[A-Za-z0-9_.:-]{1,' . $max . '}$/');
 }
-function vB64u($bin) { return rtrim(strtr(base64_encode($bin), '+/', '-_'), '='); }
+/* (string) cast: json_encode can return false, which weak typing
+   coerced to '' here before strict_types. */
+function vB64u($bin) { return hosted_b64u((string)$bin); }
 function vHash($s) { return hash('sha256', (string)$s); }
 
 $canonicalDataDir = dirname(dirname(dirname(__DIR__))) . '/capades-data';
-$legacyDataDir = dirname(dirname(dirname(dirname(__DIR__)))) . '/capades-data';
+$legacyDataDir = hosted_capades_data_dir();
 $dataDir = $canonicalDataDir;
 $configPath = $dataDir . '/voice-tenants.json';
 if (!is_readable($configPath) && is_readable($legacyDataDir . '/voice-tenants.json')) {
     $dataDir = $legacyDataDir;
     $configPath = $dataDir . '/voice-tenants.json';
 }
-if (!is_dir($dataDir)) mkdir($dataDir, 0700, true);
-$db = new SQLite3($dataDir . '/voice_lane.db');
-$db->busyTimeout(5000);
+hosted_ensure_dir($dataDir, 0700);
+$db = hosted_sqlite_open($dataDir . '/voice_lane.db', null, 5000);
 $db->exec('CREATE TABLE IF NOT EXISTS voice_sessions (
     session_id TEXT PRIMARY KEY, tenant TEXT NOT NULL, room TEXT NOT NULL,
     host_seat TEXT NOT NULL, secret_hash TEXT NOT NULL,
@@ -84,9 +72,7 @@ $db->exec('CREATE TABLE IF NOT EXISTS voice_capabilities (
     cap_hash TEXT PRIMARY KEY, session_id TEXT NOT NULL, seat TEXT NOT NULL,
     scope TEXT NOT NULL, kind TEXT NOT NULL, display_name TEXT NOT NULL,
     expires_at INTEGER NOT NULL, used_at INTEGER)');
-$sessionCols = [];
-$colRes = $db->query('PRAGMA table_info(voice_sessions)');
-while ($col = $colRes->fetchArray(SQLITE3_ASSOC)) $sessionCols[] = $col['name'];
+$sessionCols = hosted_sqlite_column_names($db, 'voice_sessions');
 if (!in_array('skin', $sessionCols, true)) {
     $db->exec("ALTER TABLE voice_sessions ADD COLUMN skin TEXT NOT NULL DEFAULT ''");
 }
@@ -99,9 +85,7 @@ $db->exec('CREATE TABLE IF NOT EXISTS voice_seat_state (
     session_id TEXT NOT NULL, seat TEXT NOT NULL,
     veiled INTEGER NOT NULL DEFAULT 1, updated_at INTEGER NOT NULL,
     PRIMARY KEY (session_id, seat))');
-$capCols = [];
-$colRes = $db->query('PRAGMA table_info(voice_capabilities)');
-while ($col = $colRes->fetchArray(SQLITE3_ASSOC)) $capCols[] = $col['name'];
+$capCols = hosted_sqlite_column_names($db, 'voice_capabilities');
 if (!in_array('consent', $capCols, true)) {
     $db->exec('ALTER TABLE voice_capabilities ADD COLUMN consent INTEGER NOT NULL DEFAULT 0');
 }
@@ -124,9 +108,7 @@ $db->exec('CREATE TABLE IF NOT EXISTS voice_assignments (
 /* Director-and-actor (Jason 2026-12-20): flagship steering notes
    and verbatim escalation lines ride the assignment row and reach
    the worker on its next poll; steering lands in the next reply. */
-$asgCols = [];
-$colRes = $db->query('PRAGMA table_info(voice_assignments)');
-while ($col = $colRes->fetchArray(SQLITE3_ASSOC)) $asgCols[] = $col['name'];
+$asgCols = hosted_sqlite_column_names($db, 'voice_assignments');
 if (!in_array('director_json', $asgCols, true)) {
     $db->exec("ALTER TABLE voice_assignments ADD COLUMN director_json TEXT NOT NULL DEFAULT '{}'");
 }
@@ -145,13 +127,13 @@ function mcpBindEnc($dataDir, $input) {
     if (!preg_match('/^[A-Za-z0-9_.:-]{1,128}$/', $id) ||
         strlen($secret) < 8 || strlen($secret) > 256) return null;
     $enc = encryptVoiceSecret($dataDir,
-        json_encode(['binding_id' => $id, 'host_secret' => $secret]));
+        (string)json_encode(['binding_id' => $id, 'host_secret' => $secret]));
     return $enc === null ? null : json_encode($enc);
 }
 function mcpBindDec($dataDir, $row) {
     if (empty($row['mcp_bind_enc'])) return null;
     $plain = decryptVoiceSecret($dataDir,
-        json_decode($row['mcp_bind_enc'], true));
+        json_decode((string)$row['mcp_bind_enc'], true));
     $b = $plain === null ? null : json_decode($plain, true);
     return is_array($b) && !empty($b['binding_id']) ? $b : null;
 }
@@ -759,7 +741,7 @@ if ($action === 'assign_facilitator') {
     $existing = $stmt->execute()->fetchArray(SQLITE3_ASSOC);
     if ($existing) {
         $merged = array_merge(
-            json_decode($existing['seats_json'], true) ?: [], $seats);
+            json_decode((string)$existing['seats_json'], true) ?: [], $seats);
         $stmt = $db->prepare('UPDATE voice_assignments
             SET seats_json = :seats, updated_at = :now,
             mcp_bind_enc = COALESCE(:bind, mcp_bind_enc)
@@ -894,7 +876,7 @@ if ($action === 'assignment_poll') {
         $stmt->bindValue(':id', $row['assignment_id'], SQLITE3_TEXT);
         $stmt->execute();
         if ($db->changes() !== 1) continue;
-        $cap = decryptVoiceSecret($dataDir, json_decode($row['agent_cap_enc'], true));
+        $cap = decryptVoiceSecret($dataDir, json_decode((string)$row['agent_cap_enc'], true));
         if ($cap === null) continue;
         $claimed[] = ['assignment_id' => $row['assignment_id'],
             'room' => $row['room'], 'scope' => $row['scope'],
@@ -905,7 +887,7 @@ if ($action === 'assignment_poll') {
                    'maxParticipantMinutes' => 10] : null,
             'skin' => $row['skin'], 'capability' => $cap,
             'mcp_binding' => mcpBindDec($dataDir, $row),
-            'seats' => json_decode($row['seats_json'], true) ?: [],
+            'seats' => json_decode((string)$row['seats_json'], true) ?: [],
             'expires_at' => intval($row['expires_at'])];
     }
     // Updates for assignments this worker already claimed:
@@ -923,9 +905,9 @@ if ($action === 'assignment_poll') {
             'room' => $row['room'], 'scope' => $row['scope'],
             'cancelled' => $row['status'] === 'cancelled',
             'mcp_binding' => mcpBindDec($dataDir, $row),
-            'seats' => json_decode($row['seats_json'], true) ?: [],
-            'steering' => (json_decode($row['director_json'] ?? '{}', true)['steering'] ?? []),
-            'verbatim' => (json_decode($row['director_json'] ?? '{}', true)['verbatim'] ?? null)];
+            'seats' => json_decode((string)$row['seats_json'], true) ?: [],
+            'steering' => (json_decode((string)($row['director_json'] ?? '{}'), true)['steering'] ?? []),
+            'verbatim' => (json_decode((string)($row['director_json'] ?? '{}'), true)['verbatim'] ?? null)];
     }
     echo json_encode(['ok' => true, 'assignments' => $claimed,
         'updates' => $updates, 'server_time' => $now]);
@@ -958,7 +940,7 @@ if ($action === 'director_steer') {
     $sel->bindValue(':sid', $session['session_id'], SQLITE3_TEXT);
     $sel->bindValue(':scope', $scope, SQLITE3_TEXT);
     $row = $sel->execute()->fetchArray(SQLITE3_ASSOC);
-    $prev = $row ? json_decode($row['director_json'] ?? '{}', true) : null;
+    $prev = $row ? json_decode((string)($row['director_json'] ?? '{}'), true) : null;
     if (!is_array($prev)) $prev = [];
     /* One record shape shared with the MCP writer
        (cap_director_steer in mcp/lib.php): steering is a list of

@@ -1,4 +1,6 @@
 <?php
+declare(strict_types=1);
+require_once __DIR__ . '/bootstrap.php';
 /**
  * Sexcapades anonymous data collection endpoint
  * 
@@ -14,148 +16,28 @@
  * SQLite upsert: repeat submissions update the same record.
  */
 
-header('Content-Type: application/json');
-$reqOrigin = $_SERVER['HTTP_ORIGIN'] ?? '';
-if (preg_match('/^https:\/\/([a-z0-9-]+\.)?(sexcapades\.io|capades\.io)$/i', $reqOrigin)) {
-    header('Access-Control-Allow-Origin: ' . $reqOrigin);
-    header('Vary: Origin');
-} else {
-    header('Access-Control-Allow-Origin: https://sexcapades.io');
-}
-header('Access-Control-Allow-Methods: POST, GET, OPTIONS');
-header('Access-Control-Allow-Headers: Content-Type');
+hosted_json_content_type();
+hosted_cors_reflected('https://sexcapades.io');
+hosted_cors_methods('POST, GET, OPTIONS');
 
-if ($_SERVER['REQUEST_METHOD'] === 'OPTIONS') {
-    http_response_code(200);
-    exit;
-}
+hosted_options_exit(200);
 
-// Canonical 37-skin prefix <-> ID map (matches app/js/skin-catalog.js) for
-// normalizing incoming `skin` values and inferring active skin from headers.
-$PREFIX_TO_SKIN = [
-    'sex'         => 'sexcapades',
-    'flex'        => 'flexcapades',
-    'meta'        => 'flexcapades',
-    'dance'       => 'dancecapades',
-    'quest'       => 'questcapades',
-    'aesth'       => 'aesthcapades',
-    'bio'         => 'biocapades',
-    'chem'        => 'chemcapades',
-    'dharma'      => 'dharmacapades',
-    'discourse'   => 'discoursecapades',
-    'experi'      => 'expericapades',
-    'fast'        => 'fastcapades',
-    'fores'       => 'forescapades',
-    'lingua'      => 'linguacapades',
-    'matter'      => 'mattercapades',
-    'meta-indaba' => 'metaindabacapades',
-    'metaindaba'  => 'metaindabacapades',
-    'nous'        => 'nouscapades',
-    'philo'       => 'philoscapades',
-    'polis'       => 'poliscapades',
-    'praxi'       => 'praxicapades',
-    'quanta'      => 'quantacapades',
-    'sage'        => 'sagecapades',
-    'simul'       => 'simulcapades',
-    'tech'        => 'techcapades',
-    'theori'      => 'theoricapades',
-    'voca'        => 'vocapades',
-    'trip'         => 'tripcapades',
-    'teleo'        => 'teleocapades',
-    'responsa'     => 'responsacapades',
-    'philia'       => 'philiacapades',
-    'oikos'        => 'oikoscapades',
-    'nomo'         => 'nomocapades',
-    'ludo'         => 'ludocapades',
-    'chrono'       => 'chronocapades',
-    'labor'        => 'laborcapades',
-    'kin'          => 'kincapades',
-    'soma'         => 'somacapades',
-    'topo'         => 'topocapades',
-];
-$SKIN_TO_PREFIX = [];
-foreach ($PREFIX_TO_SKIN as $pfx => $sid) {
-    if (!isset($SKIN_TO_PREFIX[$sid])) {
-        $SKIN_TO_PREFIX[$sid] = $pfx;
-    }
-}
-
-function normalizeSkinId($raw, $prefixToSkin) {
-    $val = strtolower(substr(trim((string)$raw), 0, 32));
-    if ($val === '' || !preg_match('/^[a-z0-9-]+$/', $val)) {
-        return '';
-    }
-    if (isset($prefixToSkin[$val])) {
-        return $prefixToSkin[$val];
-    }
-    if (in_array($val, $prefixToSkin, true)) {
-        return $val;
-    }
-    return $val;
-}
-
-function inferSkinFromHeaders($prefixToSkin) {
-    // 1. Check Referer query string for ?skin=...
-    $referer = $_SERVER['HTTP_REFERER'] ?? '';
-    if ($referer !== '') {
-        $q = parse_url($referer, PHP_URL_QUERY);
-        if (is_string($q) && $q !== '') {
-            parse_str($q, $qp);
-            if (!empty($qp['skin'])) {
-                $norm = normalizeSkinId($qp['skin'], $prefixToSkin);
-                if ($norm !== '') {
-                    return $norm;
-                }
-            }
-        }
-    }
-    // 2. Check Origin, Referer host, and Host header
-    $candidates = [];
-    if (!empty($_SERVER['HTTP_ORIGIN'])) {
-        $h = parse_url($_SERVER['HTTP_ORIGIN'], PHP_URL_HOST);
-        if (is_string($h)) $candidates[] = strtolower($h);
-    }
-    if ($referer !== '') {
-        $h = parse_url($referer, PHP_URL_HOST);
-        if (is_string($h)) $candidates[] = strtolower($h);
-    }
-    if (!empty($_SERVER['HTTP_HOST'])) {
-        $h = strtolower(preg_replace('/:\d+$/', '', $_SERVER['HTTP_HOST']));
-        $candidates[] = $h;
-    }
-    foreach ($candidates as $host) {
-        if ($host === 'sexcapades.io' || $host === 'www.sexcapades.io') {
-            return 'sexcapades';
-        }
-        if ($host === 'capades.io' || $host === 'www.capades.io') {
-            return 'flexcapades';
-        }
-        if (preg_match('/^(?:www\.)?([a-z0-9-]+)\.capades\.io$/', $host, $m)) {
-            $pfx = $m[1];
-            if (isset($prefixToSkin[$pfx])) {
-                return $prefixToSkin[$pfx];
-            }
-        }
-    }
-    return '';
-}
+// Canonical skin prefix <-> ID map lives in bootstrap.php.
+$PREFIX_TO_SKIN = hosted_prefix_to_skin();
+$SKIN_TO_PREFIX = hosted_skin_to_prefix($PREFIX_TO_SKIN);
 
 // get_stats is read-only — allow GET. All write actions require POST.
-$isGetStats = ($_SERVER['REQUEST_METHOD'] === 'GET' && ($_GET['action'] ?? '') === 'get_stats');
-if ($_SERVER['REQUEST_METHOD'] !== 'POST' && !$isGetStats) {
-    http_response_code(405);
-    echo json_encode(['error' => 'POST only (GET allowed for action=get_stats)']);
-    exit;
+$isGetStats = (($_SERVER['REQUEST_METHOD'] ?? '') === 'GET' && ($_GET['action'] ?? '') === 'get_stats');
+if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST' && !$isGetStats) {
+    hosted_json_exit(['error' => 'POST only (GET allowed for action=get_stats)'], 405);
 }
 
 // SQLite DB (auto-created) — stored OUTSIDE public_html so deploys don't overwrite it
 // Path: ~/domains/capades-data/flexcapades_data.db (sibling of the site trees, not inside them)
-$dataDir = dirname(dirname(dirname(dirname(__DIR__)))) . '/capades-data';
-if (!is_dir($dataDir)) {
-    mkdir($dataDir, 0755, true);
-}
+$dataDir = hosted_capades_data_dir();
+hosted_ensure_dir($dataDir, 0755);
 $dbPath = $dataDir . '/flexcapades_data.db';
-$db = new SQLite3($dbPath);
+$db = hosted_sqlite_open($dbPath);
 
 // Create tables if not exist
 $db->exec('CREATE TABLE IF NOT EXISTS surveys (
@@ -192,11 +74,7 @@ $db->exec('CREATE TABLE IF NOT EXISTS unmapped_fetishes (
 $db->exec('CREATE INDEX IF NOT EXISTS idx_unmapped_name ON unmapped_fetishes(fetish_name)');
 
 // Migration: add elapsed_seconds + topic_count columns to events if missing (2026-10-12)
-$eventCols = [];
-$ecols = $db->query("PRAGMA table_info(events)");
-while ($ecol = $ecols->fetchArray(SQLITE3_ASSOC)) {
-    $eventCols[] = $ecol['name'];
-}
+$eventCols = hosted_sqlite_column_names($db, 'events');
 if (!in_array('elapsed_seconds', $eventCols, true)) {
     $db->exec('ALTER TABLE events ADD COLUMN elapsed_seconds INTEGER');
 }
@@ -209,11 +87,7 @@ if (!in_array('skin', $eventCols, true)) {
 }
 
 // Idempotent surveys migrations (2026-10-14, 2026-12-02 pipeline fix)
-$surveyCols = [];
-$scols = $db->query("PRAGMA table_info(surveys)");
-while ($scol = $scols->fetchArray(SQLITE3_ASSOC)) {
-    $surveyCols[] = $scol['name'];
-}
+$surveyCols = hosted_sqlite_column_names($db, 'surveys');
 if (!in_array('profile_uuid', $surveyCols, true)) {
     $db->exec('ALTER TABLE surveys ADD COLUMN profile_uuid TEXT');
 }
@@ -276,10 +150,7 @@ $db->exec('CREATE TABLE IF NOT EXISTS room_close_stats (
 /* Conversational close-out counters (2026-12-20): aggregate only,
    no names/seat IDs/topic IDs/content. Columns added in place so
    existing stores migrate without losing rows. */
-$roomCloseCols = [];
-foreach ($db->query('PRAGMA table_info(room_close_stats)') as $col) {
-    $roomCloseCols[] = $col['name'];
-}
+$roomCloseCols = hosted_sqlite_column_names($db, 'room_close_stats');
 foreach (['conv_floor_turns','conv_identified_seconds','conv_pace_votes',
           'conv_shared_rating_changes','conv_repair_signals',
           'conv_outside_agenda','conv_wandering','conv_vetoed',
@@ -293,7 +164,7 @@ foreach (['conv_floor_turns','conv_identified_seconds','conv_pace_votes',
 }
 
 // Parse input
-$input = json_decode(file_get_contents('php://input'), true);
+$input = hosted_json_body();
 if (!$input) {
     $input = $_POST;
 }
@@ -309,10 +180,8 @@ $uuid = $input['uuid'] ?? '';
 // get_stats is read-only and doesn't need a UUID
 if ($action !== 'get_stats') {
     // Validate UUID (must be non-empty, max 64 chars, alphanumeric + hyphens)
-    if (!preg_match('/^[a-zA-Z0-9-]{1,64}$/', $uuid)) {
-        http_response_code(400);
-        echo json_encode(['error' => 'Invalid UUID']);
-        exit;
+    if (!preg_match('/^[a-zA-Z0-9-]{1,64}$/', (string)$uuid)) {
+        hosted_json_exit(['error' => 'Invalid UUID'], 400);
     }
 }
 
@@ -326,18 +195,14 @@ if ($action === 'survey') {
     if (is_array($rawRatings)) {
         $ratings = json_encode($rawRatings);
         if ($ratings === false) {
-            http_response_code(400);
-            echo json_encode(['error' => 'Invalid ratings JSON']);
-            exit;
+            hosted_json_exit(['error' => 'Invalid ratings JSON'], 400);
         }
     } else {
         $ratings = (string)$rawRatings;
     }
 
     if (strlen($ratings) > 120000) {
-        http_response_code(400);
-        echo json_encode(['error' => 'Ratings too large']);
-        exit;
+        hosted_json_exit(['error' => 'Ratings too large'], 400);
     }
     // If client sends JSON ratings (preferred), validate structure; still tolerate
     // legacy SX Base64URL strings from cached clients during rollout.
@@ -345,9 +210,7 @@ if ($action === 'survey') {
     if ($trimmedRatings !== '' && ($trimmedRatings[0] === '{' || $trimmedRatings[0] === '[')) {
         $decodedRatings = json_decode($ratings, true);
         if (!is_array($decodedRatings)) {
-            http_response_code(400);
-            echo json_encode(['error' => 'Malformed ratings JSON']);
-            exit;
+            hosted_json_exit(['error' => 'Malformed ratings JSON'], 400);
         }
     }
 
@@ -359,9 +222,7 @@ if ($action === 'survey') {
     if ($rawMarks !== null && $rawMarks !== '') {
         if (is_string($rawMarks)) {
             if (strlen($rawMarks) > 30000) {
-                http_response_code(400);
-                echo json_encode(['error' => 'Marks too large']);
-                exit;
+                hosted_json_exit(['error' => 'Marks too large'], 400);
             }
             $decodedMarks = json_decode($rawMarks, true);
         } elseif (is_array($rawMarks)) {
@@ -410,10 +271,10 @@ if ($action === 'survey') {
                     $rid = (string)($r['reason_id'] ?? '');
                     if (!preg_match('/^[a-zA-Z0-9_-]+$/', $rid)) continue;
                     $kept[] = ['reason_id' => $rid,
-                        'pole_key' => substr(preg_replace('/[^a-zA-Z0-9_-]/', '', (string)($r['pole_key'] ?? '')), 0, 64),
-                        'flank' => substr(preg_replace('/[^a-zA-Z0-9_-]/', '', (string)($r['flank'] ?? '')), 0, 16),
+                        'pole_key' => substr((string)preg_replace('/[^a-zA-Z0-9_-]/', '', (string)($r['pole_key'] ?? '')), 0, 64),
+                        'flank' => substr((string)preg_replace('/[^a-zA-Z0-9_-]/', '', (string)($r['flank'] ?? '')), 0, 16),
                         'weight' => max(-100, min(100, intval($r['weight'] ?? 0))),
-                        'source' => substr(preg_replace('/[^a-zA-Z0-9_-]/', '', (string)($r['source'] ?? '')), 0, 24),
+                        'source' => substr((string)preg_replace('/[^a-zA-Z0-9_-]/', '', (string)($r['source'] ?? '')), 0, 24),
                         'discussed' => !empty($r['discussed']) ? 1 : 0];
                 }
                 if ($kept) $cleanReasons[$tid] = $kept;
@@ -435,9 +296,7 @@ if ($action === 'survey') {
 
     // Validate profile_uuid if provided
     if ($profileUuid !== '' && !preg_match('/^[a-zA-Z0-9-]{1,64}$/', $profileUuid)) {
-        http_response_code(400);
-        echo json_encode(['error' => 'Invalid profile UUID']);
-        exit;
+        hosted_json_exit(['error' => 'Invalid profile UUID'], 400);
     }
 
     $skin = normalizeSkinId($input['skin'] ?? '', $PREFIX_TO_SKIN);
@@ -520,13 +379,11 @@ if ($action === 'survey') {
     // Validate event type (whitelist)
     $allowedEvents = ['quickstart_started', 'quickstart_completed', 'qr_sheet_shared', 'gate_passed', 'scan_started', 'session_stats', 'picker_landing', 'engine_landing', 'ghost_confirmed', 'ghost_dismissed', 'room_joined', 'room_rated', 'room_stayed', 'skin_switched'];
     if (!in_array($eventType, $allowedEvents)) {
-        http_response_code(400);
-        echo json_encode(['error' => 'Invalid event type']);
-        exit;
+        hosted_json_exit(['error' => 'Invalid event type'], 400);
     }
     
     // Sanitize UTM (max 128 chars)
-    $utmSource = substr($utmSource, 0, 128);
+    $utmSource = substr((string)$utmSource, 0, 128);
 
     // Skin id (per-skin analytics, 2026-11-18): normalize prefix/full ID,
     // and fall back to Origin/Referer/Host if omitted so events are always
@@ -540,7 +397,7 @@ if ($action === 'survey') {
     $elapsedSeconds = isset($input['elapsed_seconds']) ? max(0, intval($input['elapsed_seconds'])) : null;
     $statTopicCount = isset($input['topic_count']) ? max(0, intval($input['topic_count'])) : null;
     
-    $stamp = function ($k, $n) use ($input) { return substr(preg_replace('/[^a-zA-Z0-9@._>:\/-]/', '', (string)($input[$k] ?? '')), 0, $n); };
+    $stamp = function ($k, $n) use ($input) { return substr((string)preg_replace('/[^a-zA-Z0-9@._>:\/-]/', '', (string)($input[$k] ?? '')), 0, $n); };
     $stmt = $db->prepare('INSERT INTO events (uuid, event_type, utm_source, skin, elapsed_seconds, topic_count, app_build, catalog_version, device_class, entry_view, language, return_interval, skin_path) VALUES (:uuid, :event_type, :utm_source, :skin, :elapsed_seconds, :topic_count, :app_build, :catalog_version, :device_class, :entry_view, :language, :return_interval, :skin_path)');
     $stmt->bindValue(':uuid', $uuid, SQLITE3_TEXT);
     $stmt->bindValue(':event_type', $eventType, SQLITE3_TEXT);
@@ -561,7 +418,7 @@ if ($action === 'survey') {
     
 } elseif ($action === 'exposure' || $action === 'reason_exposure' || $action === 'room_close') {
     $catalogVersion = substr((string)($input['catalog_version'] ?? ''), 0, 64);
-    $cleanId = function ($v, $n = 64) { return substr(preg_replace('/[^a-zA-Z0-9_-]/', '', (string)$v), 0, $n); };
+    $cleanId = function ($v, $n = 64) { return substr((string)preg_replace('/[^a-zA-Z0-9_-]/', '', (string)$v), 0, $n); };
     if ($action === 'room_close') {
         /* Small-room suppression: conversational counters persist
            only for rooms of 5+ admitted seats; below that they
@@ -644,14 +501,12 @@ if ($action === 'survey') {
     // Expects: fetishes = array of {name, list_type} (already decoded from JSON body)
     $fetishes = $input['fetishes'] ?? [];
     if (!is_array($fetishes)) {
-        http_response_code(400);
-        echo json_encode(['error' => 'Invalid fetishes payload']);
-        exit;
+        hosted_json_exit(['error' => 'Invalid fetishes payload'], 400);
     }
     $stmt = $db->prepare('INSERT INTO unmapped_fetishes (fetish_name, list_type) VALUES (:name, :list_type)');
     $count = 0;
     foreach ($fetishes as $f) {
-        $name = trim($f['name'] ?? '');
+        $name = trim((string)($f['name'] ?? ''));
         $listType = $f['list_type'] ?? '';
         if ($name === '' || !in_array($listType, ['into', 'curious'])) continue;
         if (mb_strlen($name) > 200) $name = mb_substr($name, 0, 200);
@@ -683,20 +538,11 @@ if ($action === 'survey') {
         $filterSkin = 'sexcapades';
     }
 
-    if ($filterSkin === 'sexcapades') {
-        // Legacy pre-2026-11-18 Sexcapades events had skin IS NULL or skin = '',
-        // EXCEPT picker_landing / engine_landing rows which were logged with empty
-        // skin from non-Sexcapades skins. Exclude un-skinned landing pings from Sexcapades.
-        $skinWhere = " AND (skin = 'sexcapades' OR skin = 'sex' OR ((skin IS NULL OR skin = '') AND event_type NOT IN ('picker_landing', 'engine_landing')))";
-    } else {
-        $safeSkin = SQLite3::escapeString($filterSkin);
-        $safePrefix = SQLite3::escapeString($SKIN_TO_PREFIX[$filterSkin] ?? $filterSkin);
-        if ($filterSkin === 'flexcapades') {
-            $skinWhere = " AND (skin = 'flexcapades' OR skin = 'flex' OR skin = 'metacapades' OR skin = 'meta')";
-        } else {
-            $skinWhere = " AND (skin = '$safeSkin' OR skin = '$safePrefix')";
-        }
-    }
+    // Legacy pre-2026-11-18 Sexcapades events had skin IS NULL or skin = '',
+    // EXCEPT picker_landing / engine_landing rows which were logged with empty
+    // skin from non-Sexcapades skins. Exclude un-skinned landing pings from Sexcapades.
+    $skinWhere = ' AND ' . hosted_skin_where($filterSkin, $SKIN_TO_PREFIX,
+        "(skin = 'sexcapades' OR skin = 'sex' OR ((skin IS NULL OR skin = '') AND event_type NOT IN ('picker_landing', 'engine_landing')))");
 
     $uniqueVisitors = $db->querySingle("SELECT COUNT(DISTINCT uuid) FROM events WHERE ($notFleet)$skinWhere");
     $gatePasses = $db->querySingle("SELECT COUNT(*) FROM events WHERE event_type = 'gate_passed' AND ($notFleet)$skinWhere");
@@ -714,7 +560,7 @@ if ($action === 'survey') {
     
 } else {
     http_response_code(400);
-    echo json_encode(['error' => 'Invalid action. Use action=survey, action=event, action=unmapped, or action=get_stats']);
+    hosted_json_echo(['error' => 'Invalid action. Use action=survey, action=event, action=unmapped, or action=get_stats']);
 }
 
 $db->close();

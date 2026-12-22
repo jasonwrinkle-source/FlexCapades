@@ -103,7 +103,11 @@ for (const sample of Object.values(skin.samples || {})) {
 {
   const share = readFileSync(join(root, "app/js/modules/05c-share-qr.js"), "utf8");
   assert.match(share, /sxTaxonomyVersion < "2026-12-17\.3" && e\.sk === "sexcapades"/);
-  const lib = readFileSync(join(root, "site-tree/public_html/mcp/lib.php"), "utf8");
+  /* Phase 2 slice D: lib.php seams (oauth/rooms/ratings) read as one. */
+  const lib = readFileSync(join(root, "site-tree/public_html/mcp/lib.php"), "utf8")
+      + "\n" + readFileSync(join(root, "site-tree/public_html/mcp/lib-oauth.php"), "utf8")
+      + "\n" + readFileSync(join(root, "site-tree/public_html/mcp/lib-rooms.php"), "utf8")
+      + "\n" + readFileSync(join(root, "site-tree/public_html/mcp/lib-ratings.php"), "utf8");
   assert.match(lib, /CAP_TAXONOMY_VERSION = '2026-12-20\.2'/);
   assert.match(lib, /cap_is_archived_sex_batch1_row\(\$row\)/);
   for (const tid of archive)

@@ -1,4 +1,6 @@
 <?php
+declare(strict_types=1);
+require_once __DIR__ . '/bootstrap.php';
 /**
  * FlexCapades community completion statistics endpoint
  * GET [?skin=<skin-id>] — returns completion histogram + session depth stats
@@ -12,137 +14,23 @@
  * - Returns top-level bins/bin_labels/avg_topics/topic_total alongside completion.* for full client compatibility
  */
 
-header('Content-Type: application/json');
-$reqOrigin = $_SERVER['HTTP_ORIGIN'] ?? '';
-if (preg_match('/^https:\/\/([a-z0-9-]+\.)?(sexcapades\.io|capades\.io)$/i', $reqOrigin)) {
-    header('Access-Control-Allow-Origin: ' . $reqOrigin);
-    header('Vary: Origin');
-} else {
-    header('Access-Control-Allow-Origin: https://sexcapades.io');
-}
-header('Access-Control-Allow-Methods: GET, OPTIONS');
-header('Access-Control-Allow-Headers: Content-Type');
+hosted_json_content_type();
+hosted_cors_reflected('https://sexcapades.io');
+hosted_cors_methods('GET, OPTIONS');
 
-if ($_SERVER['REQUEST_METHOD'] === 'OPTIONS') {
-    http_response_code(200);
-    exit;
-}
+hosted_options_exit(200);
 
 $MIN_SURVEYS = 20;
 $DEFAULT_TOPIC_TOTAL = 370; // Current Sexcapades catalog size (was stale 404)
 $NUM_BINS = 10;
 
-$PREFIX_TO_SKIN = [
-    'sex'         => 'sexcapades',
-    'flex'        => 'flexcapades',
-    'meta'        => 'flexcapades',
-    'dance'       => 'dancecapades',
-    'quest'       => 'questcapades',
-    'aesth'       => 'aesthcapades',
-    'bio'         => 'biocapades',
-    'chem'        => 'chemcapades',
-    'dharma'      => 'dharmacapades',
-    'discourse'   => 'discoursecapades',
-    'experi'      => 'expericapades',
-    'fast'        => 'fastcapades',
-    'fores'       => 'forescapades',
-    'lingua'      => 'linguacapades',
-    'matter'      => 'mattercapades',
-    'meta-indaba' => 'metaindabacapades',
-    'metaindaba'  => 'metaindabacapades',
-    'nous'        => 'nouscapades',
-    'philo'       => 'philoscapades',
-    'polis'       => 'poliscapades',
-    'praxi'       => 'praxicapades',
-    'quanta'      => 'quantacapades',
-    'sage'        => 'sagecapades',
-    'simul'       => 'simulcapades',
-    'tech'        => 'techcapades',
-    'theori'      => 'theoricapades',
-    'voca'        => 'vocapades',
-    'trip'         => 'tripcapades',
-    'teleo'        => 'teleocapades',
-    'responsa'     => 'responsacapades',
-    'philia'       => 'philiacapades',
-    'oikos'        => 'oikoscapades',
-    'nomo'         => 'nomocapades',
-    'ludo'         => 'ludocapades',
-    'chrono'       => 'chronocapades',
-    'labor'        => 'laborcapades',
-    'kin'          => 'kincapades',
-    'soma'         => 'somacapades',
-    'topo'         => 'topocapades',
-];
-$SKIN_TO_PREFIX = [];
-foreach ($PREFIX_TO_SKIN as $pfx => $sid) {
-    if (!isset($SKIN_TO_PREFIX[$sid])) {
-        $SKIN_TO_PREFIX[$sid] = $pfx;
-    }
-}
+$PREFIX_TO_SKIN = hosted_prefix_to_skin();
+$SKIN_TO_PREFIX = hosted_skin_to_prefix($PREFIX_TO_SKIN);
 
-function normalizeSkinId($raw, $prefixToSkin) {
-    $val = strtolower(substr(trim((string)$raw), 0, 32));
-    if ($val === '' || !preg_match('/^[a-z0-9-]+$/', $val)) {
-        return '';
-    }
-    if (isset($prefixToSkin[$val])) {
-        return $prefixToSkin[$val];
-    }
-    if (in_array($val, $prefixToSkin, true)) {
-        return $val;
-    }
-    return $val;
-}
-
-function inferSkinFromHeaders($prefixToSkin) {
-    $referer = $_SERVER['HTTP_REFERER'] ?? '';
-    if ($referer !== '') {
-        $q = parse_url($referer, PHP_URL_QUERY);
-        if (is_string($q) && $q !== '') {
-            parse_str($q, $qp);
-            if (!empty($qp['skin'])) {
-                $norm = normalizeSkinId($qp['skin'], $prefixToSkin);
-                if ($norm !== '') {
-                    return $norm;
-                }
-            }
-        }
-    }
-    $candidates = [];
-    if (!empty($_SERVER['HTTP_ORIGIN'])) {
-        $h = parse_url($_SERVER['HTTP_ORIGIN'], PHP_URL_HOST);
-        if (is_string($h)) $candidates[] = strtolower($h);
-    }
-    if ($referer !== '') {
-        $h = parse_url($referer, PHP_URL_HOST);
-        if (is_string($h)) $candidates[] = strtolower($h);
-    }
-    if (!empty($_SERVER['HTTP_HOST'])) {
-        $h = strtolower(preg_replace('/:\d+$/', '', $_SERVER['HTTP_HOST']));
-        $candidates[] = $h;
-    }
-    foreach ($candidates as $host) {
-        if ($host === 'sexcapades.io' || $host === 'www.sexcapades.io') {
-            return 'sexcapades';
-        }
-        if ($host === 'capades.io' || $host === 'www.capades.io') {
-            return 'flexcapades';
-        }
-        if (preg_match('/^(?:www\.)?([a-z0-9-]+)\.capades\.io$/', $host, $m)) {
-            $pfx = $m[1];
-            if (isset($prefixToSkin[$pfx])) {
-                return $prefixToSkin[$pfx];
-            }
-        }
-    }
-    return '';
-}
-
-$dataDir = dirname(dirname(dirname(dirname(__DIR__)))) . '/capades-data';
+$dataDir = hosted_capades_data_dir();
 $dbPath = $dataDir . '/flexcapades_data.db';
 if (!file_exists($dbPath) || filesize($dbPath) === 0) {
-    echo json_encode(['ok' => false, 'error' => 'no data yet', 'count' => 0]);
-    exit;
+    hosted_json_exit(['ok' => false, 'error' => 'no data yet', 'count' => 0]);
 }
 
 $filterSkin = normalizeSkinId($_GET['skin'] ?? '', $PREFIX_TO_SKIN);
@@ -154,32 +42,18 @@ if ($filterSkin === '') {
 }
 
 try {
-    $db = new SQLite3($dbPath, SQLITE3_OPEN_READONLY);
+    $db = hosted_sqlite_open($dbPath, SQLITE3_OPEN_READONLY);
 } catch (Exception $e) {
-    echo json_encode(['ok' => false, 'error' => 'db unavailable', 'count' => 0]);
-    exit;
+    hosted_json_exit(['ok' => false, 'error' => 'db unavailable', 'count' => 0]);
 }
 
-$tables = [];
-$tres = $db->query("SELECT name FROM sqlite_master WHERE type='table'");
-if ($tres) {
-    while ($trow = $tres->fetchArray(SQLITE3_ASSOC)) {
-        $tables[] = $trow['name'];
-    }
-}
+$tables = hosted_sqlite_table_names($db);
 if (!in_array('surveys', $tables, true)) {
     $db->close();
-    echo json_encode(['ok' => true, 'enough_data' => false, 'count' => 0, 'min_required' => $MIN_SURVEYS, 'skin' => $filterSkin]);
-    exit;
+    hosted_json_exit(['ok' => true, 'enough_data' => false, 'count' => 0, 'min_required' => $MIN_SURVEYS, 'skin' => $filterSkin]);
 }
 
-$surveyCols = [];
-$scols = $db->query("PRAGMA table_info(surveys)");
-if ($scols) {
-    while ($scol = $scols->fetchArray(SQLITE3_ASSOC)) {
-        $surveyCols[] = $scol['name'];
-    }
-}
+$surveyCols = hosted_sqlite_column_names($db, 'surveys');
 $hasSkin = in_array('skin', $surveyCols, true);
 $hasUtm = in_array('utm_source', $surveyCols, true);
 $hasProfileUuid = in_array('profile_uuid', $surveyCols, true);
@@ -191,19 +65,11 @@ if ($hasUtm) {
     $whereParts[] = "(utm_source IS NULL OR utm_source NOT LIKE 'fleet%')";
 }
 if ($hasSkin) {
-    if ($filterSkin === 'sexcapades') {
-        $whereParts[] = "(skin = 'sexcapades' OR skin = 'sex' OR skin IS NULL OR skin = '')";
-    } elseif ($filterSkin === 'flexcapades') {
-        $whereParts[] = "(skin = 'flexcapades' OR skin = 'flex' OR skin = 'metacapades' OR skin = 'meta')";
-    } else {
-        $safeSkin = SQLite3::escapeString($filterSkin);
-        $safePrefix = SQLite3::escapeString($SKIN_TO_PREFIX[$filterSkin] ?? $filterSkin);
-        $whereParts[] = "(skin = '$safeSkin' OR skin = '$safePrefix')";
-    }
+    $whereParts[] = hosted_skin_where($filterSkin, $SKIN_TO_PREFIX,
+        "(skin = 'sexcapades' OR skin = 'sex' OR skin IS NULL OR skin = '')");
 } elseif ($filterSkin !== 'sexcapades') {
     $db->close();
-    echo json_encode(['ok' => true, 'enough_data' => false, 'count' => 0, 'min_required' => $MIN_SURVEYS, 'skin' => $filterSkin]);
-    exit;
+    hosted_json_exit(['ok' => true, 'enough_data' => false, 'count' => 0, 'min_required' => $MIN_SURVEYS, 'skin' => $filterSkin]);
 }
 
 $selectCols = ['uuid', 'topic_count', 'updated_at'];
@@ -234,8 +100,7 @@ if ($sres) {
 $totalSurveys = count($dedupRows);
 if ($totalSurveys < $MIN_SURVEYS) {
     $db->close();
-    echo json_encode(['ok' => true, 'enough_data' => false, 'count' => $totalSurveys, 'min_required' => $MIN_SURVEYS, 'skin' => $filterSkin]);
-    exit;
+    hosted_json_exit(['ok' => true, 'enough_data' => false, 'count' => $totalSurveys, 'min_required' => $MIN_SURVEYS, 'skin' => $filterSkin]);
 }
 
 $TOPIC_TOTAL = $detectedTotal > 0 ? $detectedTotal : $DEFAULT_TOPIC_TOTAL;
@@ -276,24 +141,11 @@ $multiSum = 0; $multiN = 0;
 $usersWithSessions = 0;
 
 if (in_array('events', $tables, true)) {
-    $eventCols = [];
-    $ecols = $db->query("PRAGMA table_info(events)");
-    if ($ecols) {
-        while ($ecol = $ecols->fetchArray(SQLITE3_ASSOC)) {
-            $eventCols[] = $ecol['name'];
-        }
-    }
+    $eventCols = hosted_sqlite_column_names($db, 'events');
     $evWhere = ["uuid IS NOT NULL", "uuid != ''", "(utm_source IS NULL OR utm_source NOT LIKE 'fleet%')"];
     if (in_array('skin', $eventCols, true)) {
-        if ($filterSkin === 'sexcapades') {
-            $evWhere[] = "(skin = 'sexcapades' OR skin = 'sex' OR ((skin IS NULL OR skin = '') AND event_type NOT IN ('picker_landing', 'engine_landing')))";
-        } elseif ($filterSkin === 'flexcapades') {
-            $evWhere[] = "(skin = 'flexcapades' OR skin = 'flex' OR skin = 'metacapades' OR skin = 'meta')";
-        } else {
-            $safeSkin = SQLite3::escapeString($filterSkin);
-            $safePrefix = SQLite3::escapeString($SKIN_TO_PREFIX[$filterSkin] ?? $filterSkin);
-            $evWhere[] = "(skin = '$safeSkin' OR skin = '$safePrefix')";
-        }
+        $evWhere[] = hosted_skin_where($filterSkin, $SKIN_TO_PREFIX,
+            "(skin = 'sexcapades' OR skin = 'sex' OR ((skin IS NULL OR skin = '') AND event_type NOT IN ('picker_landing', 'engine_landing')))");
     }
     $eres = $db->query("SELECT uuid, COUNT(DISTINCT DATE(created_at)) AS days FROM events WHERE " . implode(' AND ', $evWhere) . " GROUP BY uuid");
     if ($eres) {

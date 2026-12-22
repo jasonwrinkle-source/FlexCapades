@@ -69,7 +69,10 @@ for (const phrase of [
   /outside-agenda topics move freely, host veto after/,
 ]) assert.match(roomSrc, phrase, String(phrase));
 
-const mcp = read("site-tree/public_html/mcp/mcp.php");
+/* Phase 2 slice A: endpoint source = mcp.php + tool-schema.php + tool-registry.php. */
+const mcp = read("site-tree/public_html/mcp/mcp.php")
+  + read("site-tree/public_html/mcp/tool-schema.php")
+  + read("site-tree/public_html/mcp/tool-registry.php")
 for (const phrase of [
   /Synchronization is conversationally invisible/,
   /map-driven, not bound to a single topic or agenda order/,
@@ -149,7 +152,11 @@ vm.runInContext("var PROFILE_STORAGE_VERSION = 18;\n" + storage.slice(migStart, 
 // QR guard + MCP archive lineage.
 assert.match(read("app/js/modules/05c-share-qr.js"),
   /printed before the Polis map was rebuilt/);
-const lib = read("site-tree/public_html/mcp/lib.php");
+/* Phase 2 slice D: lib.php seams (oauth/rooms/ratings) read as one. */
+const lib = read("site-tree/public_html/mcp/lib.php")
+    + "\n" + read("site-tree/public_html/mcp/lib-oauth.php")
+    + "\n" + read("site-tree/public_html/mcp/lib-rooms.php")
+    + "\n" + read("site-tree/public_html/mcp/lib-ratings.php");
 assert.match(lib, /CAP_POLIS_ARCHIVED_TOPICS/);
 assert.match(lib, /cap_is_archived_polis_row\(\$row\)/);
 assert.match(lib, /version < '2026-12-17'/);

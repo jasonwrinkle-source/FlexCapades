@@ -44,18 +44,25 @@ assert.ok(dev.includes("meta: pacing | xqu0076 | dwelt too long"));
 assert.equal(room.developmentExportText({}), "");
 
 // Server contract pins.
-const lib = readFileSync("site-tree/public_html/mcp/lib.php", "utf8");
+/* Phase 2 slice D: lib.php seams (oauth/rooms/ratings) read as one. */
+const lib = readFileSync("site-tree/public_html/mcp/lib.php", "utf8")
+    + "\n" + readFileSync("site-tree/public_html/mcp/lib-oauth.php", "utf8")
+    + "\n" + readFileSync("site-tree/public_html/mcp/lib-rooms.php", "utf8")
+    + "\n" + readFileSync("site-tree/public_html/mcp/lib-ratings.php", "utf8");
 for (const needle of [
   "cap_record_room_note_event", "cap_note_sync_state",
   "'note_sync' => cap_note_sync_state($room, 'note')",
   "'meta_sync' => cap_note_sync_state($room, 'meta_feedback')",
   "'deduped' => true", "cap_room_age_gate_ok($room)",
 ]) assert.ok(lib.includes(needle), `lib carries ${needle}`);
-const mcp = readFileSync("site-tree/public_html/mcp/mcp.php", "utf8");
+/* Phase 2 slice A: endpoint source = mcp.php + tool-schema.php + tool-registry.php. */
+const mcp = readFileSync("site-tree/public_html/mcp/mcp.php", "utf8")
+  + readFileSync("site-tree/public_html/mcp/tool-schema.php", "utf8")
+  + readFileSync("site-tree/public_html/mcp/tool-registry.php", "utf8")
 for (const needle of [
   "'name' => 'record_note'", "'name' => 'record_meta_feedback'",
-  "'record_note' => 'capades.write'",
-  "'record_meta_feedback' => 'capades.write'",
+  "'record_note' => ['scope' => 'capades.write'",
+  "'record_meta_feedback' => ['scope' => 'capades.write'",
   "host-private by default", "Nothing auto-sends off the host device",
   "Paste-back is portable recovery only",
   "cap_require_adult_room_binding($args['room_binding'], $skin)",

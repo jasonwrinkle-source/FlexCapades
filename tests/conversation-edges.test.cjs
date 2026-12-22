@@ -155,7 +155,11 @@ for (const needle of ["data-room-steelman-offered",
   "DEFERENCE:", "PACE:", "STEELMAN IN THE ROOM"]) {
   assert.ok(room.includes(needle), "sentinel wiring has " + needle);
 }
-const lib = read("site-tree/public_html/mcp/lib.php");
+/* Phase 2 slice D: lib.php seams (oauth/rooms/ratings) read as one. */
+const lib = read("site-tree/public_html/mcp/lib.php")
+    + "\n" + read("site-tree/public_html/mcp/lib-oauth.php")
+    + "\n" + read("site-tree/public_html/mcp/lib-rooms.php")
+    + "\n" + read("site-tree/public_html/mcp/lib-ratings.php");
 assert.ok(lib.includes("$clean['steelman']['by_topic']"),
   "mcp whitelist vanilla-filters steelman topics");
 const mcp = read("site-tree/public_html/mcp/mcp.php");

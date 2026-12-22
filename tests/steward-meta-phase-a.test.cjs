@@ -68,14 +68,21 @@ assert.deepEqual(room.sanitizeRatingForSteward(
 assert.equal(room.sanitizeRatingForSteward({ note: "only text" }), null);
 
 // Server contract pins.
-const lib = readFileSync("site-tree/public_html/mcp/lib.php", "utf8");
+/* Phase 2 slice D: lib.php seams (oauth/rooms/ratings) read as one. */
+const lib = readFileSync("site-tree/public_html/mcp/lib.php", "utf8")
+    + "\n" + readFileSync("site-tree/public_html/mcp/lib-oauth.php", "utf8")
+    + "\n" + readFileSync("site-tree/public_html/mcp/lib-rooms.php", "utf8")
+    + "\n" + readFileSync("site-tree/public_html/mcp/lib-ratings.php", "utf8");
 for (const needle of [
   "host_rating_state", "cap_sanitize_rating_state",
   "cap_encounter_ledger", "topic_changed_seq", "changed_topic_ids",
   "'rating_state' => cap_rating_state_public($room, $sinceSeq)",
   "'encounter_ledger' => cap_encounter_ledger($room)",
 ]) assert.ok(lib.includes(needle), `lib carries ${needle}`);
-const mcp = readFileSync("site-tree/public_html/mcp/mcp.php", "utf8");
+/* Phase 2 slice A: endpoint source = mcp.php + tool-schema.php + tool-registry.php. */
+const mcp = readFileSync("site-tree/public_html/mcp/mcp.php", "utf8")
+  + readFileSync("site-tree/public_html/mcp/tool-schema.php", "utf8")
+  + readFileSync("site-tree/public_html/mcp/tool-registry.php", "utf8")
 assert.ok(mcp.includes("rating_state is live completion plus shared ratings"));
 assert.ok(mcp.includes("audience host = host and facilitator only"));
 assert.ok(lib.includes("'host_shared_count'"));

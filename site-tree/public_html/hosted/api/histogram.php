@@ -1,4 +1,6 @@
 <?php
+declare(strict_types=1);
+require_once __DIR__ . '/bootstrap.php';
 /**
  * FlexCapades community ratings histogram endpoint
  * GET ?topic=<topic-id>[&skin=<skin-id>] — returns histogram bins for a topic's ratings
@@ -13,118 +15,15 @@
  * - Aggregates whitelisted markers over the same skin-isolated, non-fleet, deduplicated denominator
  */
 
-header('Content-Type: application/json');
-header('Access-Control-Allow-Origin: *');
+hosted_json_content_type();
+hosted_cors_wildcard();
 
 $MIN_RATINGS = 20;
 $NUM_BINS = 12; // bins across -100 to +100
 $BIN_WIDTH = 200 / $NUM_BINS;
 
-$PREFIX_TO_SKIN = [
-    'sex'         => 'sexcapades',
-    'flex'        => 'flexcapades',
-    'meta'        => 'flexcapades',
-    'dance'       => 'dancecapades',
-    'quest'       => 'questcapades',
-    'aesth'       => 'aesthcapades',
-    'bio'         => 'biocapades',
-    'chem'        => 'chemcapades',
-    'dharma'      => 'dharmacapades',
-    'discourse'   => 'discoursecapades',
-    'experi'      => 'expericapades',
-    'fast'        => 'fastcapades',
-    'fores'       => 'forescapades',
-    'lingua'      => 'linguacapades',
-    'matter'      => 'mattercapades',
-    'meta-indaba' => 'metaindabacapades',
-    'metaindaba'  => 'metaindabacapades',
-    'nous'        => 'nouscapades',
-    'philo'       => 'philoscapades',
-    'polis'       => 'poliscapades',
-    'praxi'       => 'praxicapades',
-    'quanta'      => 'quantacapades',
-    'sage'        => 'sagecapades',
-    'simul'       => 'simulcapades',
-    'tech'        => 'techcapades',
-    'theori'      => 'theoricapades',
-    'voca'        => 'vocapades',
-    'trip'         => 'tripcapades',
-    'teleo'        => 'teleocapades',
-    'responsa'     => 'responsacapades',
-    'philia'       => 'philiacapades',
-    'oikos'        => 'oikoscapades',
-    'nomo'         => 'nomocapades',
-    'ludo'         => 'ludocapades',
-    'chrono'       => 'chronocapades',
-    'labor'        => 'laborcapades',
-    'kin'          => 'kincapades',
-    'soma'         => 'somacapades',
-    'topo'         => 'topocapades',
-];
-$SKIN_TO_PREFIX = [];
-foreach ($PREFIX_TO_SKIN as $pfx => $sid) {
-    if (!isset($SKIN_TO_PREFIX[$sid])) {
-        $SKIN_TO_PREFIX[$sid] = $pfx;
-    }
-}
-
-function normalizeSkinId($raw, $prefixToSkin) {
-    $val = strtolower(substr(trim((string)$raw), 0, 32));
-    if ($val === '' || !preg_match('/^[a-z0-9-]+$/', $val)) {
-        return '';
-    }
-    if (isset($prefixToSkin[$val])) {
-        return $prefixToSkin[$val];
-    }
-    if (in_array($val, $prefixToSkin, true)) {
-        return $val;
-    }
-    return $val;
-}
-
-function inferSkinFromHeaders($prefixToSkin) {
-    $referer = $_SERVER['HTTP_REFERER'] ?? '';
-    if ($referer !== '') {
-        $q = parse_url($referer, PHP_URL_QUERY);
-        if (is_string($q) && $q !== '') {
-            parse_str($q, $qp);
-            if (!empty($qp['skin'])) {
-                $norm = normalizeSkinId($qp['skin'], $prefixToSkin);
-                if ($norm !== '') {
-                    return $norm;
-                }
-            }
-        }
-    }
-    $candidates = [];
-    if (!empty($_SERVER['HTTP_ORIGIN'])) {
-        $h = parse_url($_SERVER['HTTP_ORIGIN'], PHP_URL_HOST);
-        if (is_string($h)) $candidates[] = strtolower($h);
-    }
-    if ($referer !== '') {
-        $h = parse_url($referer, PHP_URL_HOST);
-        if (is_string($h)) $candidates[] = strtolower($h);
-    }
-    if (!empty($_SERVER['HTTP_HOST'])) {
-        $h = strtolower(preg_replace('/:\d+$/', '', $_SERVER['HTTP_HOST']));
-        $candidates[] = $h;
-    }
-    foreach ($candidates as $host) {
-        if ($host === 'sexcapades.io' || $host === 'www.sexcapades.io') {
-            return 'sexcapades';
-        }
-        if ($host === 'capades.io' || $host === 'www.capades.io') {
-            return 'flexcapades';
-        }
-        if (preg_match('/^(?:www\.)?([a-z0-9-]+)\.capades\.io$/', $host, $m)) {
-            $pfx = $m[1];
-            if (isset($prefixToSkin[$pfx])) {
-                return $prefixToSkin[$pfx];
-            }
-        }
-    }
-    return '';
-}
+$PREFIX_TO_SKIN = hosted_prefix_to_skin();
+$SKIN_TO_PREFIX = hosted_skin_to_prefix($PREFIX_TO_SKIN);
 
 /**
  * Extract a single representative numeric score in [-100, 100] per respondent
@@ -215,18 +114,15 @@ function wilson_ci($successes, $n, $z = 1.96) {
 }
 
 // SQLite DB lives OUTSIDE public_html (same location collect.php writes to).
-$dataDir = dirname(dirname(dirname(dirname(__DIR__)))) . '/capades-data';
+$dataDir = hosted_capades_data_dir();
 $dbPath = $dataDir . '/flexcapades_data.db';
 if (!file_exists($dbPath)) {
-    echo json_encode(['ok' => false, 'error' => 'no data yet', 'count' => 0]);
-    exit;
+    hosted_json_exit(['ok' => false, 'error' => 'no data yet', 'count' => 0]);
 }
 
 $topic = $_GET['topic'] ?? '';
 if (!$topic || strlen($topic) > 200 || !preg_match('/^[a-zA-Z0-9_-]+$/', $topic)) {
-    http_response_code(400);
-    echo json_encode(['ok' => false, 'error' => 'missing or invalid topic']);
-    exit;
+    hosted_json_exit(['ok' => false, 'error' => 'missing or invalid topic'], 400);
 }
 
 $filterSkin = normalizeSkinId($_GET['skin'] ?? '', $PREFIX_TO_SKIN);
@@ -238,24 +134,16 @@ if ($filterSkin === '') {
 }
 
 try {
-    $db = new SQLite3($dbPath, SQLITE3_OPEN_READONLY);
+    $db = hosted_sqlite_open($dbPath, SQLITE3_OPEN_READONLY);
 } catch (Exception $e) {
-    echo json_encode(['ok' => false, 'error' => 'db unavailable', 'count' => 0]);
-    exit;
+    hosted_json_exit(['ok' => false, 'error' => 'db unavailable', 'count' => 0]);
 }
 
 // Inspect available columns for backward compatibility with older DBs
-$surveyCols = [];
-$cols = $db->query("PRAGMA table_info(surveys)");
-if ($cols) {
-    while ($col = $cols->fetchArray(SQLITE3_ASSOC)) {
-        $surveyCols[] = $col['name'];
-    }
-}
+$surveyCols = hosted_sqlite_column_names($db, 'surveys');
 if (empty($surveyCols)) {
     $db->close();
-    echo json_encode(['ok' => true, 'enough_data' => false, 'count' => 0, 'min_required' => $MIN_RATINGS, 'skin' => $filterSkin]);
-    exit;
+    hosted_json_exit(['ok' => true, 'enough_data' => false, 'count' => 0, 'min_required' => $MIN_RATINGS, 'skin' => $filterSkin]);
 }
 
 $hasSkin = in_array('skin', $surveyCols, true);
@@ -268,20 +156,12 @@ if ($hasUtm) {
     $whereParts[] = "(utm_source IS NULL OR utm_source NOT LIKE 'fleet%')";
 }
 if ($hasSkin) {
-    if ($filterSkin === 'sexcapades') {
-        $whereParts[] = "(skin = 'sexcapades' OR skin = 'sex' OR skin IS NULL OR skin = '')";
-    } elseif ($filterSkin === 'flexcapades') {
-        $whereParts[] = "(skin = 'flexcapades' OR skin = 'flex' OR skin = 'metacapades' OR skin = 'meta')";
-    } else {
-        $safeSkin = SQLite3::escapeString($filterSkin);
-        $safePrefix = SQLite3::escapeString($SKIN_TO_PREFIX[$filterSkin] ?? $filterSkin);
-        $whereParts[] = "(skin = '$safeSkin' OR skin = '$safePrefix')";
-    }
+    $whereParts[] = hosted_skin_where($filterSkin, $SKIN_TO_PREFIX,
+        "(skin = 'sexcapades' OR skin = 'sex' OR skin IS NULL OR skin = '')");
 } elseif ($filterSkin !== 'sexcapades') {
     // Pre-migration DB without a skin column only holds legacy Sexcapades data
     $db->close();
-    echo json_encode(['ok' => true, 'enough_data' => false, 'count' => 0, 'min_required' => $MIN_RATINGS, 'skin' => $filterSkin]);
-    exit;
+    hosted_json_exit(['ok' => true, 'enough_data' => false, 'count' => 0, 'min_required' => $MIN_RATINGS, 'skin' => $filterSkin]);
 }
 
 $selectCols = ['uuid', 'ratings', 'updated_at'];
@@ -310,7 +190,7 @@ if ($result) {
 
         // Marks aggregation (from the exact same deduplicated skin respondent set)
         if ($hasMarks && !empty($row['marks']) && $row['marks'] !== '{}') {
-            $mm = json_decode($row['marks'], true);
+            $mm = json_decode((string)$row['marks'], true);
             if (is_array($mm) && isset($mm[$topic])) {
                 $v = $mm[$topic];
                 $list = is_array($v) ? $v : [$v];
@@ -325,7 +205,7 @@ if ($result) {
         }
 
         // Ratings aggregation (JSON object keyed by canonical topic ID)
-        $ratings = json_decode($row['ratings'], true);
+        $ratings = json_decode((string)$row['ratings'], true);
         if (!is_array($ratings) || !isset($ratings[$topic])) {
             continue;
         }
@@ -363,8 +243,7 @@ if ($total < $MIN_RATINGS) {
         'skin' => $filterSkin,
     ];
     if ($markersOut !== null) $resp['markers'] = $markersOut;
-    echo json_encode($resp);
-    exit;
+    hosted_json_exit($resp);
 }
 
 $binLabels = [];

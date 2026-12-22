@@ -1,4 +1,6 @@
 <?php
+declare(strict_types=1);
+require_once __DIR__ . '/api/bootstrap.php';
 // Privacy-safe unique visitor counter for Sexcapades
 // Tracks by client-generated UUID only — NO IP addresses stored.
 // The client generates a UUID in localStorage on first visit and sends it here.
@@ -9,22 +11,16 @@
 //  - No wildcard CORS (same-origin requests don't need it)
 //  - Global write throttle: max one file write per second
 //  - Atomic writes via temp file + rename
-header('Content-Type: application/json');
+hosted_json_content_type();
 
 // POST only
-if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
-    http_response_code(405);
-    echo json_encode(['error' => 'POST only']);
-    exit;
-}
+hosted_require_method('POST', ['error' => 'POST only']);
 
 // Same-origin check: must come from sexcapades.io
 $origin = $_SERVER['HTTP_ORIGIN'] ?? $_SERVER['HTTP_REFERER'] ?? '';
 $host = parse_url($origin, PHP_URL_HOST);
 if ($host !== 'sexcapades.io' && $host !== 'www.sexcapades.io') {
-    http_response_code(403);
-    echo json_encode(['error' => 'Forbidden']);
-    exit;
+    hosted_json_exit(['error' => 'Forbidden'], 403);
 }
 
 $dataFile = __DIR__ . '/counter_uuid_data.txt';
@@ -51,7 +47,7 @@ if ($uuid && !preg_match('/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9
 // Load existing UUIDs
 $visitors = [];
 if (file_exists($dataFile)) {
-    $visitors = array_filter(explode("\n", file_get_contents($dataFile)));
+    $visitors = array_filter(explode("\n", (string)file_get_contents($dataFile)));
 }
 
 // Add new UUID if valid, not already counted, and not throttled
@@ -66,4 +62,4 @@ if ($uuid && !in_array($uuid, $visitors, true) && !$throttled) {
 
 $count = count($visitors);
 
-echo json_encode(['visitors' => $count]);
+hosted_json_echo(['visitors' => $count]);

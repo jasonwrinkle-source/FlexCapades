@@ -8,23 +8,19 @@
 // explicit server scope (fetch-discord). Sex-map profiles are refused
 // (vanilla law). Store lives in capades-data/, outside public_html.
 declare(strict_types=1);
-header('Content-Type: application/json');
-header('Access-Control-Allow-Origin: *');
-header('Access-Control-Allow-Methods: POST, OPTIONS');
-header('Access-Control-Allow-Headers: Content-Type');
-if ($_SERVER['REQUEST_METHOD'] === 'OPTIONS') { http_response_code(204); exit; }
-if ($_SERVER['REQUEST_METHOD'] !== 'POST') { http_response_code(405); echo json_encode(['error' => 'POST only']); exit; }
+require_once __DIR__ . '/bootstrap.php';
+hosted_json_content_type();
+hosted_cors_wildcard();
+hosted_cors_methods('POST, OPTIONS');
+hosted_options_exit(204);
+hosted_require_method('POST', ['error' => 'POST only']);
 
-$dataDir = dirname(dirname(dirname(dirname(__DIR__)))) . '/capades-data';
-if (!is_dir($dataDir)) @mkdir($dataDir, 0755, true);
+$dataDir = hosted_capades_data_dir();
+hosted_ensure_dir($dataDir, 0755, true);
 $storeFile = $dataDir . '/discord-profiles.json';
 
-function fail(string $msg, int $code = 400): void {
-    http_response_code($code);
-    echo json_encode(['ok' => false, 'error' => $msg]);
-    exit;
-}
-function b64u(string $bin): string { return rtrim(strtr(base64_encode($bin), '+/', '-_'), '='); }
+function fail(string $msg, int $code = 400): void { hosted_fail($code, $msg); }
+function b64u(string $bin): string { return hosted_b64u($bin); }
 function unb64u(string $s): string {
     $s = strtr(trim($s), '-_', '+/');
     $pad = strlen($s) % 4;
@@ -75,7 +71,7 @@ function sealProfile(string $profileJson, array $recipientPub, string $skin, str
     ];
 }
 
-$body = json_decode((string)file_get_contents('php://input'), true);
+$body = hosted_json_body();
 if (!is_array($body) || empty($body['action'])) fail('JSON action required');
 $action = (string)$body['action'];
 $nowMs = (int)round(microtime(true) * 1000);
@@ -99,7 +95,7 @@ $save = function () use ($storeFile, &$store) {
 };
 $done = function (array $out) use ($fh) {
     flock($fh, LOCK_UN); fclose($fh);
-    echo json_encode(array_merge(['ok' => true], $out));
+    hosted_json_echo(array_merge(['ok' => true], $out));
     exit;
 };
 

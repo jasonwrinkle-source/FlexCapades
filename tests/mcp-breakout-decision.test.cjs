@@ -11,8 +11,15 @@ const path = require("node:path");
 const root = path.join(__dirname, "..");
 const read = (p) => fs.readFileSync(path.join(root, p), "utf8");
 const room = require("../app/js/modules/10h-sentinel-room.js");
-const lib = read("site-tree/public_html/mcp/lib.php");
-const mcp = read("site-tree/public_html/mcp/mcp.php");
+/* Phase 2 slice D: lib.php seams (oauth/rooms/ratings) read as one. */
+const lib = read("site-tree/public_html/mcp/lib.php")
+    + "\n" + read("site-tree/public_html/mcp/lib-oauth.php")
+    + "\n" + read("site-tree/public_html/mcp/lib-rooms.php")
+    + "\n" + read("site-tree/public_html/mcp/lib-ratings.php");
+/* Phase 2 slice A: endpoint source = mcp.php + tool-schema.php + tool-registry.php. */
+const mcp = read("site-tree/public_html/mcp/mcp.php")
+  + read("site-tree/public_html/mcp/tool-schema.php")
+  + read("site-tree/public_html/mcp/tool-registry.php");
 const bd = read("site-tree/public_html/mcp/breakout-decision.php");
 const client = read("app/js/modules/10h-sentinel-room.js")
   + read("app/js/modules/10h11-sentinel-synthesis.js"); // Phase 3 seam 4
@@ -113,7 +120,7 @@ pin("guidance: no attribution, no emotion inference",
 // Tool: terse, write scope, dispatched, deduped events.
 pin("facilitator tool wired",
   mcp.includes("'name' => 'breakout_decision'") &&
-  mcp.includes("'breakout_decision' => 'capades.write'") &&
+  mcp.includes("'breakout_decision' => ['scope' => 'capades.write'") &&
   mcp.includes("tool_breakout_decision") &&
   mcp.includes("propose_decision") &&
   mcp.includes("advance_stage") &&

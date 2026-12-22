@@ -256,8 +256,15 @@ assert.equal(overlay.receptivity, undefined);
   room._ui.topicCatalogOverride = null;
 
   // --- server contract pins ---
-  const mcp = read("site-tree/public_html/mcp/mcp.php");
-  const lib = read("site-tree/public_html/mcp/lib.php");
+  /* Phase 2 slice A: endpoint source = mcp.php + tool-schema.php + tool-registry.php. */
+  const mcp = read("site-tree/public_html/mcp/mcp.php")
+    + read("site-tree/public_html/mcp/tool-schema.php")
+    + read("site-tree/public_html/mcp/tool-registry.php")
+  /* Phase 2 slice D: lib.php seams (oauth/rooms/ratings) read as one. */
+  const lib = read("site-tree/public_html/mcp/lib.php")
+      + "\n" + read("site-tree/public_html/mcp/lib-oauth.php")
+      + "\n" + read("site-tree/public_html/mcp/lib-rooms.php")
+      + "\n" + read("site-tree/public_html/mcp/lib-ratings.php");
   const relay = read("site-tree/public_html/hosted/api/relay.php");
   const client = read("app/js/modules/10h-sentinel-room.js") +
     read("app/js/modules/10h2-sentinel-agenda.js"); // seam 3: agenda/focus moved out
@@ -267,7 +274,7 @@ assert.equal(overlay.receptivity, undefined);
 
   for (const needle of [
     "'name' => 'propose_rating'",
-    "'propose_rating' => 'capades.write'",
+    "'propose_rating' => ['scope' => 'capades.write'",
     "committing unconfirmed inference is not",
     "insufficient_evidence",
     "abstained_insufficient_evidence",

@@ -194,7 +194,11 @@ vm.runInContext("var PROFILE_STORAGE_VERSION = 18;\n" + storage.slice(migStart, 
 {
   const share = readFileSync(join(root, "app/js/modules/05c-share-qr.js"), "utf8");
   assert.match(share, /printed before those map topics were split and merged/);
-  const lib = readFileSync(join(root, "site-tree/public_html/mcp/lib.php"), "utf8");
+  /* Phase 2 slice D: lib.php seams (oauth/rooms/ratings) read as one. */
+  const lib = readFileSync(join(root, "site-tree/public_html/mcp/lib.php"), "utf8")
+      + "\n" + readFileSync(join(root, "site-tree/public_html/mcp/lib-oauth.php"), "utf8")
+      + "\n" + readFileSync(join(root, "site-tree/public_html/mcp/lib-rooms.php"), "utf8")
+      + "\n" + readFileSync(join(root, "site-tree/public_html/mcp/lib-ratings.php"), "utf8");
   assert.match(lib, /CAP_TAXONOMY_VERSION = '2026-12-20.2'/);
   assert.match(lib, /cap_is_archived_geometry_row\(\$row\)/);
   assert.match(lib, /version < '2026-12-17.1'/, "Nous threshold at rulings reconciliation");

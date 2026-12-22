@@ -22,7 +22,11 @@ const SETTER = read("app/js/modules/05d-scene-setter.js");
 const ROOM = read("app/js/modules/10h-sentinel-room.js") +
   read("app/js/modules/10h2-sentinel-agenda.js"); // seam 3: agenda/focus moved out
 const RELAY = read("site-tree/public_html/hosted/api/relay.php");
-const MCP = read("site-tree/public_html/mcp/lib.php");
+/* Phase 2 slice D: lib.php seams (oauth/rooms/ratings) read as one. */
+const MCP = read("site-tree/public_html/mcp/lib.php")
+    + "\n" + read("site-tree/public_html/mcp/lib-oauth.php")
+    + "\n" + read("site-tree/public_html/mcp/lib-rooms.php")
+    + "\n" + read("site-tree/public_html/mcp/lib-ratings.php");
 const MCP_PHP = read("site-tree/public_html/mcp/mcp.php");
 
 function loadCore() {

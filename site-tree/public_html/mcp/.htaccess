@@ -15,7 +15,7 @@ RewriteRule ^\.well-known/(oauth-protected-resource|oauth-authorization-server|o
 
 # Library and private material are never web-readable. (Secrets live
 # outside the docroot in ../../mcp-private/ regardless.)
-<FilesMatch "^(lib|config|interactions)\.php$">
+<FilesMatch "^(lib|config|interactions|lib-oauth|lib-rooms|lib-ratings|tool-registry|tool-schema)\.php$">
     Require all denied
 </FilesMatch>
 Options -Indexes

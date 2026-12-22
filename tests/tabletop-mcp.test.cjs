@@ -26,11 +26,18 @@ assert.strictEqual(other.tabletop.length,1,"party choice lands");
 assert.match(room.tabletopHtml(other),/data-room-tabletop-choice/);
 assert.match(room.tabletopHtml(guest),/Host-visible/);
 // server contract
-const mcp=fs.readFileSync("site-tree/public_html/mcp/mcp.php","utf8");
-const lib=fs.readFileSync("site-tree/public_html/mcp/lib.php","utf8");
+/* Phase 2 slice A: endpoint source = mcp.php + tool-schema.php + tool-registry.php. */
+const mcp=fs.readFileSync("site-tree/public_html/mcp/mcp.php","utf8")
++fs.readFileSync("site-tree/public_html/mcp/tool-schema.php","utf8")
++fs.readFileSync("site-tree/public_html/mcp/tool-registry.php","utf8");
+/* Phase 2 slice D: lib.php seams (oauth/rooms/ratings) read as one. */
+const lib=fs.readFileSync("site-tree/public_html/mcp/lib.php","utf8")
+    + "\n" + fs.readFileSync("site-tree/public_html/mcp/lib-oauth.php","utf8")
+    + "\n" + fs.readFileSync("site-tree/public_html/mcp/lib-rooms.php","utf8")
+    + "\n" + fs.readFileSync("site-tree/public_html/mcp/lib-ratings.php","utf8");
 const relay=fs.readFileSync("site-tree/public_html/hosted/api/relay.php","utf8");
 for(const n of ["tabletop_panel","tabletop_choice","tabletop_dice"]) assert.match(mcp,new RegExp("'name' => '"+n+"'"));
-assert.match(mcp,/'tabletop_dice' => 'capades\.write'/);
+assert.match(mcp,/'tabletop_dice' => \['scope' => 'capades\.write'/);
 assert.match(lib,/cap_record_tabletop_event/);
 assert.match(lib,/first_response_wins/);
 assert.match(lib,/'seats' => \$seats/,"seats reach room_status");

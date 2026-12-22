@@ -61,7 +61,11 @@ const line=vm.runInNewContext('('+ingest.slice(ingest.indexOf('function importDr
 const store=js('09-profile-storage');
 const ctx={PROFILE_STORAGE_VERSION:16};
 vm.runInNewContext(store.slice(store.indexOf('function migrateStoredProfilePayload'),store.indexOf('function readStoredProfilePayload')),ctx);
-const php=read('site-tree/public_html/mcp/lib.php');
+/* Phase 2 slice D: lib.php seams (oauth/rooms/ratings) read as one. */
+const php=read('site-tree/public_html/mcp/lib.php')
+    + "\n" + read('site-tree/public_html/mcp/lib-oauth.php')
+    + "\n" + read('site-tree/public_html/mcp/lib-rooms.php')
+    + "\n" + read('site-tree/public_html/mcp/lib-ratings.php');
 const block=php.slice(php.indexOf('const CAP_BATCH3_ARCHIVED_TOPICS'),php.indexOf('function cap_is_archived_batch3_row'));
 assert.deepEqual(block.match(/x[a-z]{2}\d{4}/g).sort(),changed.sort());
 assert.ok(php.includes('if (cap_is_archived_batch3_row($row)) continue;'));

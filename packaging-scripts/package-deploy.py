@@ -669,6 +669,11 @@ def verify_mcp(tar, names):
     required = [
         "capades.io/public_html/mcp/mcp.php",
         "capades.io/public_html/mcp/lib.php",
+        "capades.io/public_html/mcp/lib-oauth.php",
+        "capades.io/public_html/mcp/lib-rooms.php",
+        "capades.io/public_html/mcp/lib-ratings.php",
+        "capades.io/public_html/mcp/tool-registry.php",
+        "capades.io/public_html/mcp/tool-schema.php",
         "capades.io/public_html/mcp/interactions.php",
         "capades.io/public_html/mcp/room.php",
         "capades.io/public_html/mcp/index.html",
@@ -682,24 +687,41 @@ def verify_mcp(tar, names):
             raise AssertionError(f"Tarball carries private MCP state: {name}")
         if name in ("capades.io/public_html/mcp/config.php",):
             raise AssertionError(f"Tarball carries MCP config/secrets: {name}")
-    mcp_php = tar.extractfile(
-        "capades.io/public_html/mcp/mcp.php").read().decode("utf-8")
+    # Phase 2 slices A+D: endpoint source spans mcp.php plus the
+    # tool-schema/tool-registry files, and the library spans lib.php
+    # plus its oauth/rooms/ratings seams; needles read them as one.
+    def _mcp_text(name):
+        return tar.extractfile(
+            f"capades.io/public_html/mcp/{name}").read().decode("utf-8")
+    mcp_php = "\n".join(_mcp_text(n) for n in
+                         ("mcp.php", "tool-schema.php", "tool-registry.php"))
     for needle in ("export_receipt", "bind_room", "room_status",
                    "securitySchemes", "mcp/www_authenticate",
                    "oauth-protected-resource", "capades.read",
                    "capades.write", "cap_require_adult_room_binding",
                    "age-gated adult room"):
         if needle not in mcp_php:
-            raise AssertionError(f"mcp.php lacks {needle}")
-    lib_php = tar.extractfile(
-        "capades.io/public_html/mcp/lib.php").read().decode("utf-8")
+            raise AssertionError(f"mcp.php/tool-schema/tool-registry lacks {needle}")
+    lib_main = _mcp_text("lib.php")
+    lib_php = "\n".join([lib_main] + [_mcp_text(n) for n in
+                         ("lib-oauth.php", "lib-rooms.php", "lib-ratings.php")])
     # Every module lib.php requires must ship: a missing require is a
     # load-time fatal that 500s the whole MCP endpoint (2026-12-21).
     for mod in re.findall(r"require_once __DIR__ \. '/([a-z0-9-]+\.php)'",
-                          lib_php):
+                          lib_main):
         entry = f"capades.io/public_html/mcp/{mod}"
         if entry not in names:
             raise AssertionError(f"Missing MCP module lib.php requires: {entry}")
+    # Same for the endpoint chain: mcp.php requires tool-registry.php,
+    # which requires tool-schema.php (plain require in mcp.php).
+    for src in ("mcp.php", "tool-registry.php"):
+        for mod in re.findall(
+                r"require(?:_once)? __DIR__ \. '/([a-z0-9-]+\.php)'",
+                _mcp_text(src)):
+            entry = f"capades.io/public_html/mcp/{mod}"
+            if entry not in names:
+                raise AssertionError(
+                    f"Missing MCP module {src} requires: {entry}")
     # PHP 8 rejects unparenthesized nested ternaries at parse time;
     # one in info.php 500d every MCP call (2026-12-21). Reject the
     # shape in any shipped MCP module even where no php binary runs.
@@ -716,12 +738,19 @@ def verify_mcp(tar, names):
                    "profile_uuid", "host_secret", "bind_secret",
                    "age_gate_attested_18_plus", "age_gate_required"):
         if needle not in lib_php:
-            raise AssertionError(f"mcp/lib.php lacks {needle}")
+            raise AssertionError(f"mcp/lib.php seams lack {needle}")
     if "sexcapades is held out" in mcp_php or "sexcapades is held out" in lib_php:
         raise AssertionError("Sex MCP holdout wording remains; adult-room gate expected")
-    for label, text in (("mcp.php", mcp_php), ("mcp/lib.php", lib_php)):
+    for label, text in (("mcp.php+schema/registry", mcp_php),
+                        ("mcp/lib.php+seams", lib_php)):
         if re.search(r"Bearer (?![a-z_]+=)[A-Za-z0-9_\-]{24,}", text):
             raise AssertionError(f"{label} appears to embed a bearer token")
+    # Library/schema modules are never web-readable (Phase 2 A+D).
+    mcp_ht = _mcp_text(".htaccess")
+    for mod in ("lib-oauth", "lib-rooms", "lib-ratings",
+                "tool-registry", "tool-schema"):
+        if mod not in mcp_ht:
+            raise AssertionError(f"mcp/.htaccess does not deny {mod}.php")
     root_ht = tar.extractfile(
         "capades.io/public_html/.htaccess").read().decode("utf-8")
     for needle in ("^mcp$", "oauth-protected-resource",

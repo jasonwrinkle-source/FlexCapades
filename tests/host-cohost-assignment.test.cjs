@@ -6,8 +6,15 @@ const assert = require("node:assert/strict");
 const { readFileSync } = require("node:fs");
 const ROOM = readFileSync("app/js/modules/10h-sentinel-room.js", "utf8");
 const STAGER = readFileSync("app/js/modules/10g-cast-builder-evaluate.js", "utf8");
-const LIB = readFileSync("site-tree/public_html/mcp/lib.php", "utf8");
-const MCP = readFileSync("site-tree/public_html/mcp/mcp.php", "utf8");
+/* Phase 2 slice D: lib.php seams (oauth/rooms/ratings) read as one. */
+const LIB = readFileSync("site-tree/public_html/mcp/lib.php", "utf8")
+    + "\n" + readFileSync("site-tree/public_html/mcp/lib-oauth.php", "utf8")
+    + "\n" + readFileSync("site-tree/public_html/mcp/lib-rooms.php", "utf8")
+    + "\n" + readFileSync("site-tree/public_html/mcp/lib-ratings.php", "utf8");
+/* Phase 2 slice A: endpoint source = mcp.php + tool-schema.php + tool-registry.php. */
+const MCP = readFileSync("site-tree/public_html/mcp/mcp.php", "utf8")
+  + readFileSync("site-tree/public_html/mcp/tool-schema.php", "utf8")
+  + readFileSync("site-tree/public_html/mcp/tool-registry.php", "utf8")
 const RELAY = readFileSync("site-tree/public_html/hosted/api/relay.php", "utf8");
 
 test("Stager explicit Host radio + Co-host checkmarks", () => {

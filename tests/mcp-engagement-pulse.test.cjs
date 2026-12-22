@@ -3,7 +3,11 @@ const fs = require("fs");
 const path = require("path");
 const root = path.join(__dirname, "..");
 const read = (p) => fs.readFileSync(path.join(root, p), "utf8");
-const lib = read("site-tree/public_html/mcp/lib.php");
+/* Phase 2 slice D: lib.php seams (oauth/rooms/ratings) read as one. */
+const lib = read("site-tree/public_html/mcp/lib.php")
+    + "\n" + read("site-tree/public_html/mcp/lib-oauth.php")
+    + "\n" + read("site-tree/public_html/mcp/lib-rooms.php")
+    + "\n" + read("site-tree/public_html/mcp/lib-ratings.php");
 const mcp = read("site-tree/public_html/mcp/mcp.php");
 const pulse = read("site-tree/public_html/mcp/pulse-signal.php");
 const room = read("app/js/modules/10h-sentinel-room.js");

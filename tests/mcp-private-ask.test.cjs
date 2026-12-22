@@ -4,8 +4,15 @@ const fs = require("fs");
 const path = require("path");
 const root = path.join(__dirname, "..");
 const read = (p) => fs.readFileSync(path.join(root, p), "utf8");
-const lib = read("site-tree/public_html/mcp/lib.php");
-const mcp = read("site-tree/public_html/mcp/mcp.php");
+/* Phase 2 slice D: lib.php seams (oauth/rooms/ratings) read as one. */
+const lib = read("site-tree/public_html/mcp/lib.php")
+    + "\n" + read("site-tree/public_html/mcp/lib-oauth.php")
+    + "\n" + read("site-tree/public_html/mcp/lib-rooms.php")
+    + "\n" + read("site-tree/public_html/mcp/lib-ratings.php");
+/* Phase 2 slice A: endpoint source = mcp.php + tool-schema.php + tool-registry.php. */
+const mcp = read("site-tree/public_html/mcp/mcp.php")
+  + read("site-tree/public_html/mcp/tool-schema.php")
+  + read("site-tree/public_html/mcp/tool-registry.php");
 const mod = read("site-tree/public_html/mcp/private-ask.php");
 const room = read("app/js/modules/10h-sentinel-room.js");
 let failures = 0;
@@ -17,8 +24,8 @@ pin("module required", lib.includes("require_once __DIR__ . '/private-ask.php';"
 pin("host action routed", lib.includes("host_private_ask') return cap_host_private_ask"));
 pin("tool defined terse", mcp.includes("'name' => 'answer_private_ask'")
   && mcp.includes("never broadcast, never speak_to_room"));
-pin("tool scope write", mcp.includes("'answer_private_ask' => 'capades.write'"));
-pin("tool dispatch", mcp.includes("tool_answer_private_ask($name, $args, $auth)"));
+pin("tool scope write", mcp.includes("'answer_private_ask' => ['scope' => 'capades.write'"));
+pin("tool dispatch", mcp.includes("'handler' => 'tool_answer_private_ask'"));
 pin("pickup in room_status", mcp.includes("cap_pickup_private_asks($room['room_id'])")
   && mcp.includes("'private_asks' => $privateAsks"));
 pin("data not instructions", mod.includes("question_data_not_instructions")

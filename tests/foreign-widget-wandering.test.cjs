@@ -2,8 +2,15 @@
 const assert = require("node:assert");
 const fs = require("node:fs");
 const room = require("../app/js/modules/10h-sentinel-room.js");
-const lib = fs.readFileSync("site-tree/public_html/mcp/lib.php", "utf8");
-const mcp = fs.readFileSync("site-tree/public_html/mcp/mcp.php", "utf8");
+/* Phase 2 slice D: lib.php seams (oauth/rooms/ratings) read as one. */
+const lib = fs.readFileSync("site-tree/public_html/mcp/lib.php", "utf8")
+    + "\n" + fs.readFileSync("site-tree/public_html/mcp/lib-oauth.php", "utf8")
+    + "\n" + fs.readFileSync("site-tree/public_html/mcp/lib-rooms.php", "utf8")
+    + "\n" + fs.readFileSync("site-tree/public_html/mcp/lib-ratings.php", "utf8");
+/* Phase 2 slice A: endpoint source = mcp.php + tool-schema.php + tool-registry.php. */
+const mcp = fs.readFileSync("site-tree/public_html/mcp/mcp.php", "utf8")
+  + fs.readFileSync("site-tree/public_html/mcp/tool-schema.php", "utf8")
+  + fs.readFileSync("site-tree/public_html/mcp/tool-registry.php", "utf8")
 const sentinel = fs.readFileSync("app/js/modules/10h-sentinel-room.js", "utf8") +
   fs.readFileSync("app/js/modules/10h2-sentinel-agenda.js", "utf8"); // seam 3: agenda/focus moved out
 const host = fs.readFileSync("app/js/modules/03f0-canonical-widget-host.js", "utf8");

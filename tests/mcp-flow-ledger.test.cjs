@@ -5,8 +5,15 @@ const fs = require("fs");
 const path = require("path");
 const root = path.join(__dirname, "..");
 const read = (p) => fs.readFileSync(path.join(root, p), "utf8");
-const lib = read("site-tree/public_html/mcp/lib.php");
-const mcp = read("site-tree/public_html/mcp/mcp.php");
+/* Phase 2 slice D: lib.php seams (oauth/rooms/ratings) read as one. */
+const lib = read("site-tree/public_html/mcp/lib.php")
+    + "\n" + read("site-tree/public_html/mcp/lib-oauth.php")
+    + "\n" + read("site-tree/public_html/mcp/lib-rooms.php")
+    + "\n" + read("site-tree/public_html/mcp/lib-ratings.php");
+/* Phase 2 slice A: endpoint source = mcp.php + tool-schema.php + tool-registry.php. */
+const mcp = read("site-tree/public_html/mcp/mcp.php")
+  + read("site-tree/public_html/mcp/tool-schema.php")
+  + read("site-tree/public_html/mcp/tool-registry.php");
 const flow = read("site-tree/public_html/mcp/flow-ledger.php");
 const room = read("app/js/modules/10h-sentinel-room.js");
 const doc = read("docs/collaboration/FLOW-LEDGER.md");
@@ -21,7 +28,7 @@ pin("server module required + room_status + host action",
   lib.includes("host_flow_ledger"));
 pin("facilitator tool terse, write scope, dispatched",
   mcp.includes("'name' => 'flow_ledger'") &&
-  mcp.includes("'flow_ledger' => 'capades.write'") &&
+  mcp.includes("'flow_ledger' => ['scope' => 'capades.write'") &&
   mcp.includes("tool_flow_ledger") &&
   mcp.includes("mark_answered_proposed"));
 pin("asker confirmation decides, facilitator never clears",

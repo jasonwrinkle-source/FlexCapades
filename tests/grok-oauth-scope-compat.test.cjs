@@ -5,8 +5,14 @@ const test = require("node:test");
 const assert = require("node:assert/strict");
 const { readFileSync } = require("node:fs");
 
-const lib = readFileSync("site-tree/public_html/mcp/lib.php", "utf8");
+/* Phase 2 slice D: lib.php seams (oauth/rooms/ratings) read as one. */
+const lib = readFileSync("site-tree/public_html/mcp/lib.php", "utf8")
+    + "\n" + readFileSync("site-tree/public_html/mcp/lib-oauth.php", "utf8")
+    + "\n" + readFileSync("site-tree/public_html/mcp/lib-rooms.php", "utf8")
+    + "\n" + readFileSync("site-tree/public_html/mcp/lib-ratings.php", "utf8");
 const mcp = readFileSync("site-tree/public_html/mcp/mcp.php", "utf8");
+const registry = readFileSync(
+  "site-tree/public_html/mcp/tool-registry.php", "utf8");
 const guide = readFileSync("docs/mcp-room-host-guide-2026-12-16.md", "utf8");
 
 const CAP_SCOPES = ["capades.read", "capades.write"];
@@ -70,8 +76,8 @@ test("tool discovery and insufficient-scope challenges advertise both scopes", (
   assert.ok(mcp.includes("cap_www_authenticate(implode(' ', CAP_SCOPES), 'insufficient_scope')"));
   assert.ok(mcp.includes("one read/write permission bundle, so a linked connector can bind rooms"));
   // Enforcement classes remain distinct; only the grant is bundled.
-  assert.ok(mcp.includes("'bind_room' => 'capades.write'"));
-  assert.ok(mcp.includes("'show_topic' => 'capades.read'"));
+  assert.ok(registry.includes("'bind_room' => ['scope' => 'capades.write'"));
+  assert.ok(registry.includes("'show_topic' => ['scope' => 'capades.read'"));
 });
 
 test("consent and guide name the full bundle and reconnect path", () => {

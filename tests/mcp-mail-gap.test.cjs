@@ -8,18 +8,25 @@ const { readFileSync } = require("node:fs");
 const D = "site-tree/public_html/mcp";
 const mail = readFileSync(`${D}/mail.php`, "utf8");
 const admin = readFileSync(`${D}/mail-admin.php`, "utf8");
-const mcp = readFileSync(`${D}/mcp.php`, "utf8");
-const lib = readFileSync(`${D}/lib.php`, "utf8");
+/* Phase 2 slice A: endpoint source = mcp.php + tool-schema.php + tool-registry.php. */
+const mcp = readFileSync(`${D}/mcp.php`, "utf8")
+  + readFileSync(`${D}/tool-schema.php`, "utf8")
+  + readFileSync(`${D}/tool-registry.php`, "utf8");
+/* Phase 2 slice D: lib.php seams (oauth/rooms/ratings) read as one. */
+const lib = readFileSync(`${D}/lib.php`, "utf8")
+    + "\n" + readFileSync(`${D}/lib-oauth.php`, "utf8")
+    + "\n" + readFileSync(`${D}/lib-rooms.php`, "utf8")
+    + "\n" + readFileSync(`${D}/lib-ratings.php`, "utf8");
 
 test("wiring: module required, tools listed, scoped, dispatched", () => {
   assert.ok(lib.includes("require_once __DIR__ . '/mail.php';"));
-  assert.ok(mcp.includes("...cap_mail_tool_defs(),"));
+  assert.ok(mcp.includes("cap_mail_tool_defs(),"));
   for (const t of ["mail_claim","mail_send","mail_inbox","mail_read",
                    "mail_ack","mail_thread","gap_report"]) {
     assert.ok(mail.includes(`'name' => '${t}'`), t);
-    assert.ok(mcp.includes(`'${t}' => 'capades.`), t + " scope");
+    assert.ok(mcp.includes(`'${t}' => ['scope' => 'capades.`), t + " scope");
   }
-  assert.ok(mcp.includes("return cap_mail_call($name, $args, $auth);"));
+  assert.ok(mcp.includes("'handler' => 'cap_mail_call'"));
 });
 
 test("enrollment: self-service keypair, vouching, legacy code compat", () => {

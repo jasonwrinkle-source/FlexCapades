@@ -1,4 +1,6 @@
 <?php
+declare(strict_types=1);
+require_once __DIR__ . '/bootstrap.php';
 /**
  * FlexCapades Scene Sentinel room relay (2026-12-16, Dec 12 room-code design).
  *
@@ -41,48 +43,25 @@
  */
 
 require_once __DIR__ . '/clock-lib.php';
-header('Content-Type: application/json');
-$reqOrigin = $_SERVER['HTTP_ORIGIN'] ?? '';
-if (preg_match('/^https:\/\/([a-z0-9-]+\.)?(sexcapades\.io|capades\.io)$/i', $reqOrigin)) {
-    header('Access-Control-Allow-Origin: ' . $reqOrigin);
-    header('Vary: Origin');
-} else {
-    header('Access-Control-Allow-Origin: https://capades.io');
-}
-header('Access-Control-Allow-Methods: POST, OPTIONS');
-header('Access-Control-Allow-Headers: Content-Type');
+hosted_json_content_type();
+hosted_cors_reflected('https://capades.io');
+hosted_cors_methods('POST, OPTIONS');
 
-if ($_SERVER['REQUEST_METHOD'] === 'OPTIONS') {
-    http_response_code(200);
-    exit;
-}
-if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
-    http_response_code(405);
-    echo json_encode(['error' => 'POST only']);
-    exit;
-}
+hosted_options_exit(200);
+hosted_require_method('POST', ['error' => 'POST only']);
 
 $ROOM_TTL_SECONDS = 6 * 3600;
 $MAX_CT_BYTES = 262144; // 256 KB of base64 ciphertext per envelope
 $KINDS = ['info', 'join', 'admit', 'reject', 'step', 'focus', 'rating', 'profile', 'share', 'roster', 'nudge', 'reasons', 'comment', 'floor', 'ghost', 'bye', 'breakout', 'voice', 'whisper', 'cohost', 'tabletop', 'tabletop-response', 'ix-request', 'ix-offer', 'door', 'profile-sync', 'repair', 'pause_request', 'pause_state'];
 
-function fail($code, $msg, $extra = []) {
-    http_response_code($code);
-    echo json_encode(array_merge(['ok' => false, 'error' => $msg], $extra));
-    exit;
-}
-function validId($v) {
-    return is_string($v) && preg_match('/^[A-Za-z0-9-]{4,64}$/', $v);
-}
+function fail($code, $msg, $extra = []) { hosted_fail($code, $msg, $extra); }
+function validId($v) { return hosted_id_matches($v, '/^[A-Za-z0-9-]{4,64}$/'); }
 
 // Same store convention as collect.php: outside public_html, sibling of
 // the site trees, so deploys never overwrite it.
-$dataDir = dirname(dirname(dirname(dirname(__DIR__)))) . '/capades-data';
-if (!is_dir($dataDir)) {
-    mkdir($dataDir, 0755, true);
-}
-$db = new SQLite3($dataDir . '/sentinel_relay.db');
-$db->busyTimeout(5000);
+$dataDir = hosted_capades_data_dir();
+hosted_ensure_dir($dataDir, 0755);
+$db = hosted_sqlite_open($dataDir . '/sentinel_relay.db', null, 5000);
 $db->exec('CREATE TABLE IF NOT EXISTS rooms (
     room TEXT PRIMARY KEY,
     host TEXT NOT NULL,
@@ -170,7 +149,7 @@ $db->exec('DELETE FROM envelopes WHERE room IN (SELECT room FROM rooms WHERE exp
 $db->exec('DELETE FROM room_seats WHERE room IN (SELECT room FROM rooms WHERE expires_at < ' . $now . ')');
 $db->exec('DELETE FROM rooms WHERE expires_at < ' . $now);
 
-$input = json_decode(file_get_contents('php://input'), true);
+$input = hosted_json_body();
 if (!is_array($input)) {
     fail(400, 'JSON body required');
 }
