@@ -1219,10 +1219,15 @@
                are; reviewing turns it into the way back. */
             '<button type="button" class="action-btn' +
             (reviewing ? " primary" : "") +
-            '" data-room-review-live data-room-review-state-btn="' +
+            /* Fixed small width, Return then Live (Jason,
+               2026-12-21): the morph must not resize the nav. */
+            '" style="width:76px;flex:0 0 76px;text-align:center" ' +
+            'data-room-review-live data-room-review-state-btn="' +
             (reviewing ? "return" : "live") + '"' +
-            (reviewing ? "" : " disabled aria-current=\"true\"") +
-            '>' + (reviewing ? "Return to Live" : "\u25cf Live") +
+            (reviewing
+                ? ' aria-label="Return to Live"'
+                : " disabled aria-current=\"true\"") +
+            '>' + (reviewing ? "Return" : "\u25cf Live") +
             '</button>' +
             '<span class="safety-hint" data-room-review-state>' +
             (reviewing ? "Reviewing locally · " : "") +
