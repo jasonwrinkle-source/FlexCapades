@@ -3628,7 +3628,28 @@
     function topicCatalog() {
         if (typeof ui !== "undefined" && ui && ui.topicCatalogOverride) return ui.topicCatalogOverride;
         try {
-            if (window.SX && typeof window.SX.sxMapTalkTopics === "function") return window.SX.sxMapTalkTopics() || [];
+            if (window.SX && typeof window.SX.sxMapTalkTopics === "function") {
+                var mt = window.SX.sxMapTalkTopics() || [];
+                if (mt.length) return mt;
+            }
+        } catch (e) { /* fall through to core catalog */ }
+        /* Agenda root cause (Jason, 2026-12-21, 4th/5th debug):
+           sxMapTalkTopics reads the loaded skin's node registry
+           and returns [] before/without that registry, so
+           collectAgenda's default-session top-up had an empty
+           pool and the agenda silently stayed null. The core
+           skin catalog is the same topic set; use it whenever
+           the map-talk catalog is empty or absent. */
+        try {
+            var core = window.SX && window.SX.SX_SKIN_TOPICS;
+            if (Array.isArray(core) && core.length) {
+                return core.filter(function (t) { return t && t.id; })
+                    .map(function (t) {
+                        return { id: t.id,
+                            label: t.label || t.name || t.id,
+                            branch: t.branch || "" };
+                    });
+            }
         } catch (e) { /* catalog unavailable */ }
         return [];
     }
@@ -4317,6 +4338,29 @@
                 explicitScopeIds = window.SX.sxScribeScopeIds() || [];
             }
         } catch (e) { explicitScopeIds = []; }
+        /* Explicitly picked scope topics ARE the agenda even
+           when no Scribe context was built from them yet;
+           previously they only blocked the default top-up and
+           collectAgenda returned null (proven 2026-12-21). */
+        if (!topicIds.length && explicitScopeIds.length) {
+            var scopeCatalog = {};
+            (catalog || []).forEach(function (t) {
+                if (t && t.id) scopeCatalog[t.id] = true;
+            });
+            var scoped = explicitScopeIds.filter(function (tid) {
+                return scopeCatalog[tid];
+            });
+            if (scoped.length) {
+                topicIds = uniq(scoped);
+                if (!form) form = "discussion";
+                sourceParts.push("Picked topics");
+                candidates.push({ label: "Picked topics",
+                    used: true });
+                stages.push({ stage: "Picked topics",
+                    status: "carried",
+                    detail: topicIds.length + " topics" });
+            }
+        }
         var sessionMinutes = lengthUnit === "minutes" && Number(length) > 0
             ? Number(length) : 30;
         var sessionTarget = Math.max(4, Math.min(24,
@@ -15274,6 +15318,21 @@
             return;
         }
         setGuestFocus(s.role !== "host");
+        /* Agenda retry (Jason, 2026-12-21): binding only on
+           Session-view entry meant one early failure (catalog
+           or plan not ready) left the room agenda-less for the
+           whole session. While host has no agenda and no live
+           focus, retry quietly at most every 15s; bindAgenda
+           itself no-ops when nothing is collectable. */
+        if (s.role === "host" && !s.agenda && !s.focus &&
+            !ui._agendaBindBusy &&
+            Date.now() - (ui._agendaBindAt || 0) > 15000) {
+            ui._agendaBindAt = Date.now();
+            ui._agendaBindBusy = true;
+            bindAgendaToRoom({ quiet: true }).then(function () {
+                ui._agendaBindBusy = false;
+            }, function () { ui._agendaBindBusy = false; });
+        }
         maybeAutoVoice();
         updateJoinQrTop();
         home.hidden = true;
@@ -15807,6 +15866,12 @@
                 "</div>" + leaveHtml + "</details>";
         }
         if (!playByPlayHtml && agendaHtml) playByPlayHtml = agendaHtml;
+        if (!playByPlayHtml) playByPlayHtml =
+            '<p class="safety-hint" data-room-agenda-empty>' +
+            'No session agenda yet — it loads automatically ' +
+            'from your Setter/Scribe plan or picked topics, ' +
+            'or a default session set. Queue a timed scene ' +
+            'guide above for play-by-play.</p>';
         var agendaSlotEl2 = document.getElementById("gwRoomAgendaSlot");
         if (agendaSlotEl2) agendaSlotEl2.innerHTML = playByPlayHtml;
         if (ixLocal) ixDrafts(card);

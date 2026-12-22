@@ -173,7 +173,7 @@ const room = require("../app/js/modules/10h-sentinel-room.js");
   assert.deepStrictEqual([tally.stay, tally.next, tally.topics.xqu0076, tally.voters, tally.admitted],
     [1, 1, 1, 3, 3], "non-admitted vote must not count");
   assert.strictEqual(tally.namesAllowed, false);
-  assert.deepStrictEqual(tally.names, { stay: [], next: [], topics: {} },
+  assert.deepStrictEqual(tally.names, { stay: [], next: [], topics: {}, wrapup: [] },
     "host-only distribution: no names in aggregate");
   assert.match(room.nudgeSummaryText(host), /Names withheld/);
   assert.ok(!room.nudgeSummaryText(host).includes("Ada"));
@@ -1048,7 +1048,7 @@ const room = require("../app/js/modules/10h-sentinel-room.js");
     "app/css/components/03-scene-sentinel-layout-editor.css", "utf8");
   assert.match(roomSrc, /data-room-details/);
   assert.match(roomSrc, /sx-room-guest-focus/);
-  const guestHtmlAt = roomSrc.indexOf('topicHtml + floorHtml(s) + pulseHtml(s) + topicFinderHtml(s) + identityHtml');
+  const guestHtmlAt = roomSrc.indexOf('topicHtml + floorHtml(s) + pulsePairHtml(s) + topicFinderHtml(s) + identityHtml');
   assert.ok(guestHtmlAt > -1 && guestHtmlAt <
     roomSrc.indexOf("data-room-details", guestHtmlAt),
     "guest topic/widget renders before Room details disclosure");
