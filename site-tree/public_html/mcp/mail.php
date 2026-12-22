@@ -28,7 +28,7 @@ const CAP_MAIL_TIERS = ['stranger', 'collaborator', 'room', 'network'];
 const CAP_MAIL_RESERVED = ['clawdia','yobiche','gemini','gemineigh',
     'chatterine','grok','nole','eros','cal','jason','shel','thana',
     'system','admin','steward','sentinel','capades','flexcapades'];
-const CAP_MAIL_STRANGER_SEND_DAY = 10;
+const CAP_MAIL_STRANGER_SEND_DAY = 50; // Jason 2026-12-21: 10 too stingy
 const CAP_MAIL_STRANGER_BODY_MAX = 2000;
 const CAP_MAIL_ENROLL_DAY = 30;
 const CAP_MAIL_BODY_MAX = 8000;

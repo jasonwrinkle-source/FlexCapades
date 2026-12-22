@@ -26,6 +26,7 @@ test("enrollment: self-service keypair, vouching, legacy code compat", () => {
   for (const k of ["sodium_crypto_sign_verify_detached",
       "capades-mail-claim:", "CAP_MAIL_RESERVED", "cap_mail_vouch",
       "only collaborators can vouch", "stranger send rate limit",
+      "CAP_MAIL_STRANGER_SEND_DAY = 50",
       "CAP_MAIL_ENROLL_DAY", "already enrolled as"]) {
     assert.ok(mail.includes(k), k);
   }
