@@ -11062,7 +11062,7 @@
             "with the chosen recipient — no hold-to-talk. " +
             'Room audio ducks to background.">' +
             (ui.pairVoice || ui.voiceHelp
-                ? "End private voice" : "Private voice") + "</button>" +
+                ? "End voice" : "Voice") + "</button>" +
             (ui._privateCatchupOffer
                 ? '<button type="button" class="action-btn" ' +
                   "data-room-private-catchup-offer " +

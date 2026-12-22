@@ -546,14 +546,14 @@ body.sx-room-guest-focus #sxSentinelRoom{grid-column:1/-1}
 #safetyDialog .respond-drawer .safety-card{grid-column:auto;margin:0}
 #gwRespondSlot{flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
 .sx-respond-stack{display:flex;flex-direction:column;gap:4px;flex:1 1 auto;min-height:0}
-.sx-respond-stack>[data-room-respond-surface]{min-height:0;overflow-y:auto}
+.sx-respond-stack>[data-room-respond-surface]{flex:none;min-height:0;overflow-y:auto}
 .sx-respond-stack>.sx-respond-tabs,.gw-drawer-head{flex:none}
 .sx-respond-stack>*{min-width:0;margin-top:0;margin-bottom:0}
 .sx-respond-stack textarea{width:100%;box-sizing:border-box}
 /* Conversation visible while composing (Jason, 2026-12-21 23:49):
    timed transcript above the Respond composer, bounded so Send
    stays reachable; Transcript tab remains the full view. */
-.sx-respond-transcript{position:relative;display:flex;flex-direction:column;flex:1 1 auto;min-height:80px;height:auto;max-height:none;overflow:hidden;border:1px solid var(--line);border-radius:8px;padding:6px 8px}
+.sx-respond-transcript{position:relative;display:flex;flex-direction:column;flex:1 1 0;min-height:0;height:auto;max-height:none;overflow:hidden;border:1px solid var(--line);border-radius:8px;padding:6px 8px}
 .sx-respond-transcript>[data-room-respond-history]{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;display:flex;flex-direction:column}
 .sx-respond-transcript>[data-room-respond-history]>*{flex:1 0 auto;min-height:0;display:flex;flex-direction:column}
 .sx-respond-transcript [data-room-transcript-feed]{margin-top:auto}
@@ -575,8 +575,9 @@ body.sx-room-guest-focus #sxSentinelRoom{grid-column:1/-1}
 #safetyDialog .respond-drawer [data-room-facilitator-contact]>*{grid-column:1/-1;min-width:0;margin-top:0;margin-bottom:0}
 #safetyDialog .respond-drawer [data-room-flow-ledger],
 #safetyDialog .respond-drawer [data-room-wrapup]{text-align:left;justify-self:stretch}
-#safetyDialog .respond-drawer [data-room-respond-send-row]{display:flex;flex-wrap:wrap;gap:6px;align-items:end;justify-content:flex-start}
-#safetyDialog .respond-drawer [data-room-respond-send-row] .safety-field{flex:1 1 180px;min-width:0}
+#safetyDialog .respond-drawer [data-room-respond-send-row]{display:flex;flex-wrap:nowrap;gap:6px;align-items:end;justify-content:flex-start}
+#safetyDialog .respond-drawer [data-room-respond-send-row]>button{flex:none}
+#safetyDialog .respond-drawer [data-room-respond-send-row] .safety-field{flex:1 1 auto;min-width:0}
 #safetyDialog .respond-drawer [data-room-respond-send-row] select{width:100%}
 /* Carryback theme field + buttons one block, never split by grid flow (Jason, 2026-12-21). */
 #sxSentinelRoom [data-carryback-form]{grid-column:1/-1;display:grid;gap:4px}

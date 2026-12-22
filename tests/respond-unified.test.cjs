@@ -213,7 +213,7 @@ test("Respond transcript typewriter paper above composer", () => {
     "Message transcript alone in pane, queue own strip");
   assert.ok(room.includes("return x.atMs - y.atMs;"),
     "oldest line top, newest bottom of transcript");
-  assert.ok(css.includes(".sx-respond-transcript{position:relative") && css.includes("flex:1 1 auto;min-height:80px") &&
+  assert.ok(css.includes(".sx-respond-transcript{position:relative") && css.includes("flex:1 1 0;min-height:0") &&
     css.includes(".sx-respond-stack{display:flex;flex-direction:column"),
     "transcript flex-fills, mobile included");
   assert.ok(css.includes("[data-room-respond-history]>*{flex:1 0 auto") &&
