@@ -634,19 +634,38 @@ body.sx-room-guest-focus #sxSentinelRoom.sx-room-can-control .sx-room-head{displ
 #safetyDialog:has(.guide-drawer.is-open) .safety-sections,
 #safetyDialog:has(.respond-drawer.is-open) .safety-sections,
 #safetyDialog:has(.checkin-drawer.is-open) .safety-sections{margin-left:min(520px,94vw)}
-@media(max-width:620px){#safetyDialog:has(.gw-drawer.is-open) .safety-sections{margin-left:0}}
+@media(max-width:620px){
+#safetyDialog:has(.gw-drawer.is-open) .safety-sections,
+#safetyDialog:has(.guide-drawer.is-open) .safety-sections,
+#safetyDialog:has(.respond-drawer.is-open) .safety-sections,
+#safetyDialog:has(.checkin-drawer.is-open) .safety-sections{margin-left:0}
+}
 @media (prefers-reduced-motion:reduce){#safetyDialog .safety-sections{transition:none}}
 
-/* Mobile drawer affordance (Jason, 2026-12-21): edge handles at
-   46%+148/264px fell off short phone viewports — drawers were
-   invisible. On mobile they become a bottom tab row, always
-   on screen, 44px tap targets. */
+/* Mobile drawer (Jason, 2026-12-21): drawer was invisible on
+   mobile — bottom tab row overflowed narrow phones (Check-in
+   tab past the right edge) and the 94vw margin shoved main
+   off-screen. Now: drawer is FULL SCREEN, and the four view
+   tabs (GibberWear / Guide / Respond / Check-in) live as a
+   vertical rail on the RIGHT panel edge, always visible, so
+   views switch directly with the drawer open or closed. */
 @media(max-width:620px){
-.gw-drawer-handle{top:auto;bottom:calc(8px + env(safe-area-inset-bottom,0px));left:8px;transform:none;writing-mode:horizontal-tb;width:auto;min-height:44px;padding:8px 12px;border-left:1px solid var(--line-strong);border-radius:9px;z-index:950;color:var(--ink)}
-.guide-drawer-handle{top:auto;left:118px}
-.respond-drawer-handle{top:auto;left:196px}
-.checkin-drawer-handle{top:auto;left:292px}
-#safetyDialog .safety-sections{padding-bottom:64px}
+#safetyDialog .gw-drawer{width:100vw;inset:0;border-radius:0;
+  padding-right:46px;z-index:940}
+.gw-drawer-handle{left:auto;right:0;top:12vh;transform:none;
+  writing-mode:vertical-rl;width:36px;min-height:104px;
+  padding:10px 0;border:1px solid var(--line-strong);
+  border-right:0;border-radius:9px 0 0 9px;z-index:960;
+  color:var(--ink);transition:none}
+.guide-drawer-handle{top:calc(12vh + 112px)}
+.respond-drawer-handle{top:calc(12vh + 224px)}
+.checkin-drawer-handle{top:calc(12vh + 336px)}
+#safetyDialog .safety-sections{padding-right:46px}
+#safetyDialog:has(#gwDrawerPanel.is-open) #gwDrawerHandle,
+#safetyDialog:has(.guide-drawer.is-open) .guide-drawer-handle,
+#safetyDialog:has(.respond-drawer.is-open) .respond-drawer-handle,
+#safetyDialog:has(.checkin-drawer.is-open) .checkin-drawer-handle{
+  background:var(--focus);color:#fff}
 }
 
 /* Session layout, no reserved void + two columns (Jason,

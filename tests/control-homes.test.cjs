@@ -240,4 +240,14 @@ console.log("control-homes lifegroup sharing: ok");
     css.includes("#safetyDialog:has(.gw-drawer.is-open) .gw-drawer-handle{left:min(400px,92vw)}"),
     "drawer tabs roll out with the open drawer, not pinned at left edge");
 }
+{
+  const css = read("app/css/components/03-scene-sentinel-layout-editor.css");
+  assert.ok(css.includes("#safetyDialog .gw-drawer{width:100vw;inset:0"),
+    "mobile drawer full screen");
+  assert.ok(css.includes(".checkin-drawer-handle{top:calc(12vh + 336px)}") &&
+    css.includes("right:0;top:12vh"),
+    "four view tabs on right panel rail, always visible mobile");
+  assert.ok(!css.includes(".checkin-drawer-handle{top:auto;left:292px}"),
+    "bottom tab row overflow gone");
+}
 console.log("control-homes guide/help/voice/drawer: ok");
