@@ -51,3 +51,12 @@ assert.ok(!preview.includes("</button>,"),
 assert.strictEqual((preview.match(/data-room-agenda-focus=/g) || []).length,
   10, "every topic is its own row/button");
 console.log("agenda topic-list ok");
+const agendaSrc = fs.readFileSync(
+  "app/js/modules/10h2-sentinel-agenda.js", "utf8");
+const navAt = agendaSrc.indexOf("data-room-review-prev");
+assert.ok(navAt > -1 &&
+  navAt < agendaSrc.indexOf("data-room-review-next", navAt) &&
+  agendaSrc.indexOf("data-room-review-next", navAt) <
+    agendaSrc.indexOf("data-room-review-live", navAt),
+  "topic nav order Previous, Next, Return to Live");
+console.log("topic nav order ok");

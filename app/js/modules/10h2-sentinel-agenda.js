@@ -1204,13 +1204,21 @@
         var idx = deck.indexOf(shownId);
         var reviewing = shownId !== s.focus.topicId;
         return '<div data-room-review-nav class="safety-row" style="flex-wrap:nowrap;align-items:center" aria-label="Local placard review">' +
+            /* Order Previous, Next, Return to Live (Jason,
+               2026-12-21): Return used to appear between Prev
+               and Next only while reviewing, so Next jumped
+               sideways at the first step away from live.
+               Return now sits last and stays rendered
+               (disabled at live) so nothing moves. */
             '<button type="button" class="action-btn" data-room-review-prev' +
-            (idx <= 0 ? " disabled" : "") + ' aria-label="Previous placard (local review)">‹ Prev</button>' +
-            (reviewing
-                ? '<button type="button" class="action-btn primary" data-room-review-live>Return to Live</button>'
-                : "") +
+            (idx <= 0 ? " disabled" : "") + ' aria-label="Previous placard (local review)">‹ Previous</button>' +
             '<button type="button" class="action-btn" data-room-review-next' +
             (idx >= deck.length - 1 ? " disabled" : "") + ' aria-label="Next placard (local review)">Next ›</button>' +
+            '<button type="button" class="action-btn' +
+            (reviewing ? " primary" : "") +
+            '" data-room-review-live' +
+            (reviewing ? "" : " disabled") +
+            '>Return to Live</button>' +
             '<span class="safety-hint" data-room-review-state>' +
             (reviewing ? "Reviewing locally · " : "") +
             "(" + (idx + 1) + " of " + deck.length + ")</span></div>";
