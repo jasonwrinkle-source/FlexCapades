@@ -64,38 +64,47 @@
         var s = ui.session;
         if (!s || !diag || diag.echoed || !diag.text) return;
         diag.echoed = true;
+        var clientId = diag.clientId ||
+            ("fac-" + diag.id);
+        s.roomMessages = s.roomMessages || [];
+        /* Replay guard: same clientId already in the feed
+           = already captioned and broadcast. Re-posting
+           it every poll looped the sentence into every
+           transcript (live 2026-12-23). */
+        if (s.roomMessages.some(function (m) {
+                return m.clientId === clientId;
+            })) return;
         pushCaption(diag.text,
             diag.state === "published-unconfirmed"
                 ? "Facilitator (hearing not confirmed)"
                 : "Facilitator",
             diag.clientId || ("fac-" + diag.id));
-        var clientId = diag.clientId ||
-            ("fac-" + diag.id);
-        s.roomMessages = s.roomMessages || [];
-        if (!s.roomMessages.some(function (m) {
-                return m.clientId === clientId;
-            })) {
-            s.roomMessages.push({ clientId: clientId,
-                name: "Facilitator", text: diag.text,
-                facilitator: true, at: diag.at });
-            if (s.roomMessages.length > 50) {
-                s.roomMessages = s.roomMessages.slice(-50);
-            }
+        s.roomMessages.push({ clientId: clientId,
+            name: "Facilitator", text: diag.text,
+            facilitator: true,
+            at: diag.at || Date.now() });
+        if (s.roomMessages.length > 50) {
+            s.roomMessages = s.roomMessages.slice(-50);
         }
         if (s.role === "host" || isBreakoutFacilitator(s)) {
             s.post("facilitator-text", {
                 clientId: clientId, text: diag.text,
-                at: diag.at
+                at: diag.at || Date.now()
             }).catch(function () { return null; });
         }
         renderLive(true);
     }
     function facilitatorBridgeHtml(s) {
         if (!s || !normalizeVoiceDescriptor(s.voice)) return "";
-        if (ui._voiceTransport === "discord") {
+        if (ui._voiceTransport === "discord" ||
+                ui._voiceTransport === "local" ||
+                ui._voiceTransport == null) {
             return ' <span data-room-facilitator-bridge-off ' +
                 'role="status">LiveKit facilitator voice is ' +
-                'off while Discord voice is selected.</span>' +
+                'off while ' +
+                (ui._voiceTransport === "discord"
+                    ? "Discord" : "Local only") +
+                ' voice is selected.</span>' +
                 providerDegradeHtml();
         }
         var b = facilitatorBridgeState();

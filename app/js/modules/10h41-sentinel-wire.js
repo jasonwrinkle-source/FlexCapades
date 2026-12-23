@@ -958,9 +958,14 @@
             ["[data-room-rate-here]", function (ev, t) { setRatingParticipation(true); return; }],
             ["[data-room-console-only]", function (ev, t) { setRatingParticipation(false); return; }],
             ["[data-room-all-people-stager]", function (ev, t) {
-                /* Escape hatch to full roster moderation
-                   in Stager People; switching views does
+                /* Show all in Stager sits in the Needs
+                   attention disclosure header (Jason,
+                   2026-12-23 12:13): clicking it must
+                   not toggle the disclosure. Escape
+                   hatch to full roster moderation in
+                   Stager People; switching views does
                    not leave or end the live room. */
+                ev.preventDefault(); ev.stopPropagation();
                 var nav = document.querySelector(
                     '[data-view-target="scout"]');
                 if (nav) nav.click();

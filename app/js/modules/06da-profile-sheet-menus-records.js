@@ -415,9 +415,13 @@
             const clearBtn = e.byId("settingsClearConsent");
             if (clearBtn) clearBtn.disabled = !remembered;
             const voiceSel = e.byId("settingsVoiceService");
-            if (voiceSel) voiceSel.value =
-                sxSettingsGet("sxVoiceTransportDefault") ===
-                    "livekit" ? "livekit" : "discord";
+            if (voiceSel) {
+                const savedVoice =
+                    sxSettingsGet("sxVoiceTransportDefault");
+                voiceSel.value = savedVoice === "livekit" ||
+                        savedVoice === "discord"
+                    ? savedVoice : "local";
+            }
             const a11y = e.byId("settingsAccessibility");
             if (a11y && window.SXAccessibility &&
                     window.SXAccessibility.mountPanel)
@@ -450,8 +454,9 @@
             e.byId("settingsVoiceService")
                 .addEventListener("change", ev => {
                     sxSettingsSet("sxVoiceTransportDefault",
-                        ev.target.value === "discord"
-                            ? "discord" : "livekit");
+                        ev.target.value === "discord" ||
+                                ev.target.value === "livekit"
+                            ? ev.target.value : "local");
                 });
         e.byId("settingsFlushCache") &&
             e.byId("settingsFlushCache")

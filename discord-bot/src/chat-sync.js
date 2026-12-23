@@ -9,11 +9,62 @@
 // origin tag and the posted-id set bot.js keeps.
 export const ROOM_ORIGIN_TAG = '[room]';
 export const CHAT_SYNC_MAX_CHARS = 1900; // under Discord's 2000
+// Discord MessageFlags.SuppressNotifications: mirrored
+// room lines land silently — no we-pump ping per line
+// (Jason live 2026-12-23 12:52: ping every message,
+// inconsistently). Numeric so no discord.js import here.
+export const SUPPRESS_NOTIFICATIONS = 4096;
+// ONE destination only: posting to both #general text
+// AND the voice channel's integrated chat doubled every
+// mirror (and its ping). Voice chat wins — that is
+// where people in voice are looking/typing.
+export function pickSyncDestination(textChannel, voiceChannel) {
+  if (voiceChannel && typeof voiceChannel.send === 'function')
+    return voiceChannel;
+  if (textChannel && typeof textChannel.send === 'function')
+    return textChannel;
+  return null;
+}
+// Batch mirror lines arriving in a burst (streamed
+// partials + final) into ONE Discord message per window:
+// one visible entry, zero pings with the silent flag,
+// instead of a message per sentence.
+export class SyncBatcher {
+  constructor({ windowMs = 1500, maxChars = CHAT_SYNC_MAX_CHARS,
+      onFlush, setTimer = setTimeout,
+      clearTimer = clearTimeout } = {}) {
+    this.windowMs = windowMs; this.maxChars = maxChars;
+    this.onFlush = onFlush; this.setTimer = setTimer;
+    this.clearTimer = clearTimer;
+    this.lines = []; this.timer = null;
+  }
+  add(line) {
+    const clean = String(line || '').trim();
+    if (!clean) return;
+    const joined = [...this.lines, clean].join('\n');
+    if (this.lines.length && joined.length > this.maxChars)
+      this.flush();
+    this.lines.push(clean);
+    if (!this.timer) {
+      this.timer = this.setTimer(() => this.flush(),
+        this.windowMs);
+      this.timer?.unref?.();
+    }
+  }
+  flush() {
+    if (this.timer) { this.clearTimer(this.timer);
+      this.timer = null; }
+    if (!this.lines.length) return;
+    const lines = this.lines; this.lines = [];
+    this.onFlush?.(lines);
+  }
+}
 
 const CONTROL_AUDIENCES = new Set(
   ['byok_llm_result', 'byok_llm_partial', 'byok_llm_request',
    'steward_model', 'topic_context', 'voice_choice',
-   'voice_transcript', 'discord_invite']);
+   'voice_transcript', 'discord_invite',
+   'discord_state']);
 
 export function chatSyncEnabled(env = {}) {
   const v = String(env.CAPADES_DISCORD_CHAT_SYNC ?? '')
@@ -139,4 +190,70 @@ export function isSyncChannel(channelId, textChannelId,
   return channelId != null &&
     syncChannelIds(textChannelId, voiceChannelId)
       .includes(String(channelId));
+}
+
+
+// Near-duplicate mirror filter (live 2026-12-23 12:36:
+// facilitator line echoed in Discord text "more or less").
+// Streamed partial mirrors first; the final whole reply
+// then mirrors again with a word/punctuation difference, so
+// exact dedupe missed. Per speaker, sentence-level: drop
+// sentences near-duplicate of one synced inside the window,
+// sync only the genuinely new remainder of a partial+final
+// pair. Short lines match exactly only.
+function syncNormWords(text) {
+  return String(text || '').toLowerCase()
+    .replace(/[^a-z0-9']+/g, ' ').trim().split(/\s+/)
+    .filter(Boolean);
+}
+function syncNearDuplicate(wa, wb) {
+  if (!wa.length || !wb.length) return false;
+  if (wa.join(' ') === wb.join(' ')) return true;
+  const [short, long] = wa.length <= wb.length
+    ? [wa, wb] : [wb, wa];
+  if (short.length < 3) return false;
+  if (short.every((w, i) => long[i] === w ||
+      (i === short.length - 1 && long[i] &&
+        (long[i].startsWith(w) || w.startsWith(long[i])))))
+    return true;
+  const counts = new Map();
+  for (const w of wb) counts.set(w, (counts.get(w) || 0) + 1);
+  let hit = 0;
+  for (const w of wa) {
+    const n = counts.get(w) || 0;
+    if (n > 0) { hit += 1; counts.set(w, n - 1); }
+  }
+  return hit / Math.max(wa.length, wb.length) >= 0.7 ||
+    (short.length >= 5 && hit / short.length >= 0.9);
+}
+export class NearDuplicateSyncFilter {
+  constructor({ windowMs = 45000,
+    now = () => Date.now() } = {}) {
+    this.windowMs = windowMs; this.now = now;
+    this.entries = []; // {name, words, at}
+  }
+  // Returns {text, dropped} — text null when the whole
+  // line already mirrored; otherwise only new sentences.
+  filter(name, text) {
+    const at = this.now();
+    this.entries = this.entries.filter(
+      e => at - e.at <= this.windowMs);
+    const who = String(name || 'Room').toLowerCase();
+    const sents = String(text || '').match(
+      /[^.!?]+[.!?]+["'\u201d\u2019)]?\s*|[^.!?]+$/g)
+      ?.map(x => x.trim()).filter(Boolean) || [];
+    const kept = [], dropped = [];
+    for (const sent of sents) {
+      const words = syncNormWords(sent);
+      if (!words.length) continue;
+      if (this.entries.some(e => e.name === who &&
+          syncNearDuplicate(words, e.words))) {
+        dropped.push(sent); continue;
+      }
+      this.entries.push({ name: who, words, at });
+      kept.push(sent);
+    }
+    return { text: kept.length ? kept.join(' ') : null,
+      dropped };
+  }
 }

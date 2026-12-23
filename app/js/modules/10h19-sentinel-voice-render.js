@@ -40,14 +40,15 @@
         try {
             var stored = sxLocalStore()
                 .get("sxVoiceTransportDefault");
-            if (stored === "discord" || stored === "livekit")
+            if (stored === "discord" || stored === "livekit" ||
+                    stored === "local")
                 ui._voiceTransport = stored;
         } catch (e) { /* in-memory selection stands */ }
-        /* Discord default (Jason, 2026-12-22 22:55):
-           no setup required from the user. An explicit
-           saved/in-memory LiveKit choice stands. */
-        return ui._voiceTransport === "livekit"
-            ? "livekit" : "discord";
+        /* Local only default (Jason, 2026-12-23);
+           explicit saved Discord/LiveKit stands. */
+        return ui._voiceTransport === "livekit" ||
+                ui._voiceTransport === "discord"
+            ? ui._voiceTransport : "local";
     }
 
     /* Steward worker present in the voice room (agent-<scope>
@@ -70,6 +71,40 @@
             });
         } catch (e) { return false; }
     }
+    /* Discord bot real state (Jason 2026-12-23 15:13):
+       selection is not presence. Bot relays claimed/
+       joining/joined(+hearing)/join_failed + ~20s
+       heartbeat; no state or stale state says so plainly
+       instead of "Using Discord voice" regardless. */
+    function discordStateLine() {
+        var ds = ui._discordState;
+        if (!ds || !ds.state)
+            return "Discord voice — waiting for bot to " +
+                "claim and join";
+        var stale = Date.now() - (ds.at || 0) > 45000;
+        var where = ds.channel ? " " + ds.channel : "";
+        var line;
+        if (ds.state === "joined")
+            line = "Discord voice — bot in" + where +
+                (ds.hearing === true ? ", hearing"
+                    : ds.hearing === false
+                        ? ", hearing NOT attached"
+                        : "");
+        else if (ds.state === "joining")
+            line = "Discord voice — bot joining" + where +
+                (ds.attempt > 1
+                    ? " (attempt " + ds.attempt + ")" : "");
+        else if (ds.state === "join_failed")
+            line = "Discord voice — bot join failed, " +
+                "retrying";
+        else if (ds.state === "claimed")
+            line = "Discord voice — bot claimed room, " +
+                "joining";
+        else line = "Discord voice — bot state: " + ds.state;
+        if (stale)
+            line += " (state stale — bot may be down)";
+        return line;
+    }
     function voiceConsentHostHtml(s, service) {
         if (!s || s.role !== "host" ||
                 !voiceConsentVanillaOk(s)) return "";
@@ -82,6 +117,15 @@
         var bridgeOn = !!(ui.facilitatorBridge && ui.facilitatorBridge.on);
         var stewardOn = stewardWorkerPresent(s);
         var hearing = bridgeOn || stewardOn;
+        if (selected === "local") {
+            return ' <span data-room-voice-consent-host ' +
+                'data-room-voice-consent-service="local" ' +
+                'data-ui-tooltip="Local only: no Discord or ' +
+                'LiveKit worker hears or speaks for this ' +
+                'room.">' +
+                'Local only voice — no worker hearing' +
+                "</span>";
+        }
         if (selected === "discord") {
             return ' <span data-room-voice-consent-host ' +
                 'data-room-voice-consent-service="discord" ' +
@@ -89,8 +133,8 @@
                 'voice service. The Steward hears and speaks ' +
                 'in the Discord voice channel; LiveKit group ' +
                 'voice is not the selected service.">' +
-                "Discord voice selected — Steward hears/" +
-                "speaks there; Veiled anonymous" +
+                esc(discordStateLine()) +
+                "; Veiled anonymous" +
                 "</span>";
         }
         return ' <span data-room-voice-consent-host ' +
@@ -200,6 +244,7 @@
                 ? livekitVoiceChoice() : null);
     }
     function voiceVoicesRowHtml() {
+        if (selectedTransport() === "local") return "";
         var discord = selectedTransport() === "discord";
         return '<span data-room-voice-voices-row>' +
             '<strong tabindex="0" data-ui-tooltip="' +
@@ -214,14 +259,29 @@
        Discord/LiveKit blocks to balance — only the
        selected path's setup renders beneath it. */
     function voiceServiceSelectorHtml() {
-        var discord = selectedTransport() === "discord";
+        var selected = selectedTransport();
         return '<span data-room-voice-service-selector ' +
             'role="group" aria-label="Voice service">' +
+            voiceServiceButtonHtml("local", "Local only",
+                selected === "local",
+                "No Discord or LiveKit worker; local " +
+                "dictation and text on this device.") +
             voiceServiceButtonHtml("discord", "Discord",
-                discord, "Discord voice channel.") +
+                selected === "discord",
+                "Discord voice channel.") +
             voiceServiceButtonHtml("livekit", "LiveKit",
-                !discord, "In-app LiveKit voice.") +
+                selected === "livekit",
+                "In-app LiveKit voice.") +
             '</span>';
+    }
+    function localVoiceHtml(s, showConsent) {
+        return '<span data-room-voice-local-setup>' +
+            '<span role="status">Local only — no Discord ' +
+            'or LiveKit worker hears or speaks for this ' +
+            'room. Local dictation and text still work.' +
+            (showConsent
+                ? voiceConsentHostHtml(s, "local") : "") +
+            '</span></span>';
     }
     /* Easy Discord join (Jason, 2026-12-22: button
        preferred; QR removed 23:48 since the button is
@@ -278,7 +338,7 @@
                 'title="Remove the remembered host voice key from this device">Forget host voice key</button>' : "") +
             '<button type="button" class="action-btn" data-room-voice-setup-submit ' +
             'title="Saves your LiveKit details encrypted on the server and gives you a host voice key, shown once">Save LiveKit &amp; get host key</button>' ;
-        var livekitOn = selectedTransport() !== "discord";
+        var livekitOn = selectedTransport() === "livekit";
         return ' <span data-room-voice-setup ' +
             'style="display:block;width:100%;box-sizing:border-box">' +
             voiceServiceSelectorHtml() +
@@ -343,8 +403,11 @@
             '<input type="checkbox" data-room-voice-remember' + (remember ? " checked" : "") +
             '> Remember host voice key on this device</label></span>' +
             '</span></details></span>'
-                : discordBackupHtml(s, showConsent)) +
-            (opts && opts.stager
+                : selectedTransport() === "local"
+                    ? localVoiceHtml(s, showConsent)
+                    : discordBackupHtml(s, showConsent)) +
+            (opts && opts.stager &&
+                    selectedTransport() !== "local"
                 ? stewardModelHtml(s && s.role === "host"
                     ? s : { role: "host" }) +
                   (!s || s.role !== "host"
@@ -507,19 +570,21 @@
        Discord voice setup only (00:23-00:24). */
     function voiceSessionToggleHtml(s) {
         var discordOn = selectedTransport() === "discord";
+        var localOn = selectedTransport() === "local";
         return ' <span data-room-voice-controls ' +
             'data-room-voice-session-toggle>' +
             '<span role="status" data-room-voice-service-status ' +
             'data-ui-tooltip="Voice service is chosen in ' +
             'Stager \u2192 Voice setup.">' +
-            (discordOn ? "Using Discord voice"
+            (localOn ? "Local only voice"
+                : discordOn ? esc(discordStateLine())
                 : "Using LiveKit voice") + "</span>" +
             /* Captions beside Use LiveKit voice, LiveKit
                context only (Jason, 2026-12-23 00:25):
                captions are a LiveKit surface; hidden
                while Discord is selected. One home —
                removed from hold-to-talk floor row. */
-            (!discordOn
+            (!discordOn && !localOn
                 ? '<button type="button" class="action-btn' +
                   (captionsOn() ? " primary" : "") +
                   '" data-conv-captions-toggle aria-pressed="' +
@@ -532,8 +597,7 @@
                   (captionsOn() ? "Captions on" : "Captions") +
                   "</button>" : "") +
             voiceConsentHostHtml(s) +
-            ((s.role === "host" && ui._byokRelayStale &&
-                    parseStewardByok(stewardModelChoice()))
+            ((s.role === "host" && ui._byokRelayStale)
                 ? ' <span role="status" ' +
                   'data-room-byok-relay-stale>Host browser ' +
                   'not answering the BYOK relay — keep this ' +
@@ -570,6 +634,14 @@
         }
         var joined = !!(typeof ui !== "undefined" && ui.voiceRoom &&
             ui.voiceRoom.scope === scope);
+        if (selectedTransport() === "local" && !joined) {
+            return ' <span data-room-voice ' +
+                'data-room-voice-local-selected>' +
+                '<span role="status">Local only voice ' +
+                'selected — no Discord or LiveKit worker ' +
+                'for this room.</span> ' +
+                voiceButtonErrorHtml("join") + '</span>';
+        }
         if (selectedTransport() === "discord" && !joined) {
             return ' <span data-room-voice ' +
                 'data-room-voice-discord-selected>' +

@@ -750,7 +750,8 @@ def verify_mcp(tar, names):
                           "tool-registry.php"))
     for needle in ("export_receipt", "bind_room", "room_status",
                    "securitySchemes", "mcp/www_authenticate",
-                   "oauth-protected-resource", "capades.read",
+                   "oauth-protected-resource", "$eagerAuth", "case 'oauth':",
+                   "capades.read",
                    "capades.write", "cap_require_adult_room_binding",
                    "age-gated adult room"):
         if needle not in mcp_php:
@@ -794,6 +795,8 @@ def verify_mcp(tar, names):
                    "age_gate_attested_18_plus", "age_gate_required"):
         if needle not in lib_php:
             raise AssertionError(f"mcp/lib.php seams lack {needle}")
+    if "cap_store_decode_file" not in lib_php or ".bak" not in lib_php:
+        raise AssertionError("private store backup/restore missing (deploy wipe guard)")
     if "sexcapades is held out" in mcp_php or "sexcapades is held out" in lib_php:
         raise AssertionError("Sex MCP holdout wording remains; adult-room gate expected")
     for label, text in (("mcp.php+schema/registry", mcp_php),
@@ -810,8 +813,9 @@ def verify_mcp(tar, names):
             raise AssertionError(f"mcp/.htaccess does not deny {mod}.php")
     root_ht = tar.extractfile(
         "capades.io/public_html/.htaccess").read().decode("utf-8")
-    for needle in ("^mcp$", "oauth-protected-resource",
-                   "oauth-authorization-server"):
+    for needle in ("^mcp$", "^mcp/oauth/?$", "oauth-protected-resource",
+                   "oauth-authorization-server", "(?:oauth/)?"):
+
         if needle not in root_ht:
             raise AssertionError(f"root .htaccess lacks MCP route {needle}")
 

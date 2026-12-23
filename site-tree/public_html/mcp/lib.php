@@ -147,14 +147,23 @@ function cap_store_lock(string $name, bool $exclusive) {
     return $fh;
 }
 
+function cap_store_decode_file(string $file): ?array {
+    if (!is_file($file)) return null;
+    $data = json_decode((string)file_get_contents($file), true);
+    return is_array($data) ? $data : null;
+}
+
 function cap_store_update(string $name, callable $fn) {
     $dir = cap_ensure_private();
     $file = $dir . '/' . $name . '.json';
     $lock = cap_store_lock($name, true);
     try {
-        $raw = is_file($file) ? file_get_contents($file) : '';
-        $data = json_decode($raw ?: '', true);
-        if (!is_array($data)) $data = [];
+        // Deploy-preservation (2026-12-23): private state lives outside
+        // the deploy tarball. If a mirror-style deploy wiped/corrupted
+        // the live store, recover the last good backup instead of
+        // silently starting empty (which knocked OAuth clients off).
+        $data = cap_store_decode_file($file)
+            ?? cap_store_decode_file($file . '.bak') ?? [];
         $result = $fn($data);
         $encoded = json_encode($data);
         $tmp = $file . '.tmp.' . bin2hex(random_bytes(6));
@@ -164,6 +173,8 @@ function cap_store_update(string $name, callable $fn) {
             if (is_file($tmp)) unlink($tmp);
             throw new RuntimeException('private store write failed');
         }
+        @copy($file, $file . '.bak');
+        @chmod($file . '.bak', 0600);
         return $result;
     } finally {
         flock($lock, LOCK_UN);
@@ -173,11 +184,11 @@ function cap_store_update(string $name, callable $fn) {
 
 function cap_store_read(string $name): array {
     $file = cap_private_dir() . '/' . $name . '.json';
-    if (!is_file($file)) return [];
+    if (!is_file($file) && !is_file($file . '.bak')) return [];
     $lock = cap_store_lock($name, false);
     try {
-        $data = json_decode((string)file_get_contents($file), true);
-        return is_array($data) ? $data : [];
+        return cap_store_decode_file($file)
+            ?? cap_store_decode_file($file . '.bak') ?? [];
     } finally {
         flock($lock, LOCK_UN);
         fclose($lock);

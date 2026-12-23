@@ -277,4 +277,15 @@ test("facilitator never invents mic glitch; failures plain",
     assert.match(d.speechText, /no provider key/);
     assert.match(d.speechText, /not a microphone problem/);
     assert.doesNotMatch(d.speechText, /hit a snag/);
+    // Invented relay diagnosis (live 2026-12-23) stripped,
+    // incl. streamed partials that bypass final sanitize.
+    assert.equal(s.sanitizeReply(
+      "Looks like a relay failure looped that feed. " +
+      "What matters here?"), "What matters here?");
+    assert.equal(s.inventedFailureSentence(
+      "Looks like a relay failure looped that feed."), true);
+    assert.equal(s.inventedFailureSentence(
+      "Holding back can leave a newer GM exposed."), false);
+    assert.match(s.plainFailure("llm", "byok_token_limit"),
+      /hit its token limit/);
   });

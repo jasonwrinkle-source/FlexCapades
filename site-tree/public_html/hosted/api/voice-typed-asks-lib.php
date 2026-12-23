@@ -36,7 +36,12 @@ function cleanTypedAsks($input) {
         ?? $input['private_asks'] ?? $input['privateAsks'] ?? null;
     if (!is_array($list)) return [];
     $out = [];
-    foreach (array_slice($list, 0, 10) as $ask) {
+        /* 50, matching mergeTypedAsks cap: slice(0,10)
+           silently dropped ack/partial/result asks past
+           ten while the host cleared all sent ids —
+           ack lost, watchdog saw a running generation
+           as never-acked (2026-12-23). */
+    foreach (array_slice($list, 0, 50) as $ask) {
         if (!is_array($ask)) continue;
         $id = (string)($ask['id'] ?? $ask['client_ask_id']
             ?? $ask['clientId'] ?? '');
@@ -276,7 +281,9 @@ function storeTypedAnswers($db, $dataDir, $sessionId, $scope,
                 : (($ans['audience'] ?? '') === 'voice_transcript'
                     ? 'voice_transcript'
                     : (($ans['audience'] ?? '') === 'discord_invite'
-                        ? 'discord_invite' : 'group')));
+                        ? 'discord_invite'
+                        : (($ans['audience'] ?? '') === 'discord_state'
+                            ? 'discord_state' : 'group'))));
         if (!vId($id) || !vId($seat) || $text === '') continue;
         /* A Steward-alone answer that claims it was relayed
            is refused outright: relayed:false is the contract. */
@@ -327,9 +334,15 @@ function ackTypedAnswers($db, $sessionId, $scope, $ids) {
     return $deleted;
 }
 function fetchTypedAnswers($db, $dataDir, $sessionId, $scope) {
+    /* BYOK requests first, then oldest, 50 deep: oldest-
+       20 starved a generation request behind unacked
+       transcripts/answers forever — host never acked,
+       repost queued behind the same wall (live
+       2026-12-23 15:04 ack_age -1 heartbeats 0). */
     $stmt = $db->prepare('SELECT * FROM voice_typed_answers
         WHERE session_id = :sid AND scope = :scope
-        ORDER BY created_at ASC LIMIT 20');
+        ORDER BY (audience = \'byok_llm_request\') DESC,
+            created_at ASC LIMIT 50');
     $stmt->bindValue(':sid', $sessionId, SQLITE3_TEXT);
     $stmt->bindValue(':scope', $scope, SQLITE3_TEXT);
     $res = $stmt->execute();

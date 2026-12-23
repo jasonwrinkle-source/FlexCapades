@@ -271,7 +271,8 @@ function cleanVoiceTransport($input, $field, $default) {
         return $default;
     }
     $v = strtolower(trim((string)$input[$field]));
-    if ($v !== 'livekit' && $v !== 'discord') {
+    if ($v !== 'livekit' && $v !== 'discord'
+            && $v !== 'local') {
         vfail(400, 'Unknown voice transport.',
             ['code' => 'bad_transport']);
     }
@@ -279,7 +280,8 @@ function cleanVoiceTransport($input, $field, $default) {
 }
 function assignmentTransport($row) {
     $v = strtolower(trim((string)($row['transport'] ?? '')));
-    return $v === 'discord' ? 'discord' : 'livekit';
+    return $v === 'discord' || $v === 'local'
+        ? $v : 'livekit';
 }
 function cleanSeatConsent($seats) {
     // Group-voice facilitator hearing is inherent; the host

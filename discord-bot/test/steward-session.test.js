@@ -331,11 +331,15 @@ test('BYOK repost: new id, old result ignored, per-turn progress',
   assert.equal(requests.length, 2);
   assert.notEqual(requests[1].id, requests[0].id,
     'repost under a new id (host dedupes handled ids)');
-  assert.equal(handler.retryPending(ctx, 7), 0, 'once only');
+  assert.equal(handler.retryPending(ctx, 7), 1,
+    'second repost (host never acked, 15:04)');
+  assert.equal(requests.length, 3);
+  assert.equal(handler.retryPending(ctx, 7), 0,
+    'twice only');
   await handler.answerAsk(ctx, { id: requests[0].id,
     seat_id: 'seat-host', audience: 'byok_llm_result',
     text: 'Stale lost result.' });
-  await handler.answerAsk(ctx, { id: requests[1].id,
+  await handler.answerAsk(ctx, { id: requests[2].id,
     seat_id: 'seat-host', audience: 'byok_llm_result',
     text: 'Reposted reply.' });
   const r = await pending;

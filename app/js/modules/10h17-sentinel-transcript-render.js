@@ -24,6 +24,45 @@
        exchange, labelled only-you); nobody else's ever
        enter this feed, and the host/group transcript on
        any other device cannot contain them. */
+
+    /* Fuzzy near-duplicate (live 2026-12-23 12:36:
+       facilitator transcript echoed "more or less" —
+       streamed partial vs final whole reply differ by a
+       word/punctuation, exact dedupe missed). Same rule
+       as the bot: normalized equal, word-prefix, or
+       strong token overlap; short lines exact only. */
+    function normWords(t) {
+        return String(t || "").toLowerCase()
+            .replace(/[^a-z0-9']+/g, " ").trim()
+            .split(/\s+/).filter(Boolean);
+    }
+    function nearDuplicate(a, b) {
+        var wa = normWords(a), wb = normWords(b);
+        if (!wa.length || !wb.length) return false;
+        if (wa.join(" ") === wb.join(" ")) return true;
+        var short = wa.length <= wb.length ? wa : wb;
+        var long = wa.length <= wb.length ? wb : wa;
+        if (short.length < 3) return false;
+        var prefix = short.every(function (w, i) {
+            return long[i] === w || (i === short.length - 1 &&
+                long[i] && (long[i].indexOf(w) === 0 ||
+                    w.indexOf(long[i]) === 0));
+        });
+        if (prefix) return true;
+        var counts = {}, hit = 0;
+        wb.forEach(function (w) {
+            counts[w] = (counts[w] || 0) + 1; });
+        wa.forEach(function (w) {
+            if (counts[w] > 0) { hit++; counts[w]--; } });
+        /* Containment: a streamed fragment is often the
+           SUFFIX of the final ("being a better player?"
+           inside the typed whole, live 15:52), so prefix
+           and overlap-of-long both miss it. A >=3-word
+           line almost wholly inside the other is the
+           same line, not a second one. */
+        return hit / Math.max(wa.length, wb.length) >= 0.7 ||
+            (short.length >= 3 && hit / short.length >= 0.9);
+    }
     function transcriptFeedEntries(s) {
         var b = facilitatorBridgeState();
         var entries = [];
@@ -117,8 +156,23 @@
         (s && s.roomMessages || []).forEach(function (m) {
             if (m.clientId && represented[m.clientId]) return;
             if (m.facilitator && entries.some(function (e) {
+                    /* Windowed: an unwindowed match ate a
+                       genuine later repeat and, with the
+                       longer-text transplant below, moved
+                       words across the feed (live 15:27). */
+                    var eat = typeof e.at === "number"
+                        ? (e.at < 1e12 ? e.at * 1000 : e.at)
+                        : Date.parse(e.at || "");
+                    var mat = typeof m.at === "number"
+                        ? (m.at < 1e12 ? m.at * 1000 : m.at)
+                        : Date.parse(m.at || "");
                     return e.who === "Facilitator" &&
-                        e.text === m.text; })) return;
+                        String(m.text || "").length <=
+                            String(e.text || "").length &&
+                        (!isFinite(eat) || !isFinite(mat) ||
+                            Math.abs(mat - eat) <= 120000) &&
+                        nearDuplicate(e.text, m.text);
+                })) return;
             entries.push({
                 at: m.at || null, thread: "__whole_room__",
                 who: m.name || "Guest",
@@ -162,19 +216,87 @@
                     (q.forName ? " for " + q.forName : "")
             });
         });
-        entries.forEach(function (e) {
+        entries.forEach(function (e, i) {
             var t = e.at;
+            e.seq = i;
             e.atMs = typeof t === "number"
                 ? (t < 1e12 ? t * 1000 : t)
                 : (t ? Date.parse(t) : NaN);
             if (!isFinite(e.atMs)) e.atMs = null;
         });
-        return entries.sort(function (x, y) {
-            if (x.atMs == null && y.atMs == null) return 0;
-            if (x.atMs == null) return -1;
-            if (y.atMs == null) return 1;
-            return x.atMs - y.atMs;
-        }).slice(-30);
+        /* Stable order (live 15:27 "jumps around"): equal
+           stamps keep arrival order; unknown stamps go
+           last in arrival order, never first — a missing
+           facilitator at used to teleport that line to
+           the top of the feed on every render. */
+        entries.sort(function (x, y) {
+            if (x.atMs == null && y.atMs == null)
+                return x.seq - y.seq;
+            if (x.atMs == null) return 1;
+            if (y.atMs == null) return -1;
+            return (x.atMs - y.atMs) || (x.seq - y.seq);
+        });
+        /* Loop-back guard (live 2026-12-23): the same
+           words from the same speaker back-to-back from
+           any source/id is one line in the feed. A repeat
+           separated by other speech still shows. */
+        var deduped = [];
+        entries.forEach(function (e) {
+            /* Near-duplicate of a recent same-speaker line
+               (partial vs final, mirror vs typed echo) is
+               one line; keep the longest text. ALL matched
+               fragments go: a final containing three worker
+               partials must collapse all three, not just
+               the nearest (live 15:52). Window: last 8
+               entries / 2 minutes when timestamps exist, so
+               a genuine repeat later still shows. */
+            var matched = [];
+            for (var i = deduped.length - 1;
+                    i >= 0 && i >= deduped.length - 8; i--) {
+                var prev = deduped[i];
+                /* Echo attributed to a human: a Discord-
+                   voice line near-duplicating a recent
+                   Facilitator line is the bot hearing
+                   herself, not the person speaking (15:27). */
+                if (e.source === "Discord voice" &&
+                        prev.who === "Facilitator" &&
+                        (prev.atMs == null || e.atMs == null ||
+                            Math.abs(e.atMs - prev.atMs) <=
+                                120000) &&
+                        nearDuplicate(prev.text, e.text))
+                    return;
+                if (prev.who !== e.who) continue;
+                /* Humans: exact consecutive only — a person
+                   repeating themselves after other speech
+                   is testimony, not echo. */
+                if (i !== deduped.length - 1 &&
+                        prev.who !== "Facilitator" &&
+                        prev.who !== "Steward") continue;
+                if (prev.atMs != null && e.atMs != null &&
+                        Math.abs(e.atMs - prev.atMs) > 120000)
+                    continue;
+                if (nearDuplicate(prev.text, e.text))
+                    matched.push(i);
+            }
+            if (!matched.length) { deduped.push(e); return; }
+            var longest = e;
+            matched.forEach(function (i) {
+                if (String(deduped[i].text || "").length >
+                        String(longest.text || "").length)
+                    longest = deduped[i];
+            });
+            /* Keep the longest IN ITS OWN time slot:
+               transplanting final words into a partial's
+               slot made the reply appear before the
+               question (15:27). */
+            matched.sort(function (a, b) { return b - a; })
+                .forEach(function (i) {
+                    if (deduped[i] !== longest)
+                        deduped.splice(i, 1);
+                });
+            if (longest === e) deduped.push(e);
+        });
+        return deduped.slice(-30);
     }
     /* Transcript scope follows the Respond tab (Jason,
        2026-12-22), privacy scoped per surface: Message =

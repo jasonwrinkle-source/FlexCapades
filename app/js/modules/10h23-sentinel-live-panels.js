@@ -193,11 +193,14 @@
         var liveCount = Object.keys(s.members || {}).filter(function (id) {
             return s.members[id] && s.members[id].admitted;
         }).length;
-        rosterHtml = '<details class="sentinel-disclosure" data-room-live-disclosure style="grid-column:1/-1;width:100%"><summary data-ui-tooltip="Urgent moderation only: current speaker, last 3 speakers, and flagged seats. Presence is not profile sharing: Veiled/private people are live without sharing their profile with the host. Full roster moderation is in Stager People.' +
+        /* Disclosed by default, Show all in Stager in
+           the disclosure header (Jason, 2026-12-23
+           12:13). Button click must not toggle the
+           disclosure — wire handler stops it. */
+        rosterHtml = '<details class="sentinel-disclosure" data-room-live-disclosure open style="grid-column:1/-1;width:100%"><summary data-ui-tooltip="Urgent moderation only: current speaker, last 3 speakers, and flagged seats. Presence is not profile sharing: Veiled/private people are live without sharing their profile with the host. Full roster moderation is in Stager People; switching views does not leave or end the room.' +
             (dupSeats.length ? ' Multiple enrolled devices sync as one profile.' : '') +
-            '"><strong>Needs attention / Recent speakers</strong> (' + modScope.length + ' of ' + liveCount + ' live)</summary>' +
-            '<p class="safety-hint">Everyone else, and full roster moderation, is in Stager People — switching views does not leave or end the room. ' +
-            '<button type="button" class="action-btn" data-room-all-people-stager>All people in Stager</button></p>' +
+            '"><strong>Needs attention / Recent speakers</strong> (' + modScope.length + ' of ' + liveCount + ' live) ' +
+            '<button type="button" class="action-btn" data-room-all-people-stager>Show all in Stager</button></summary>' +
             '<ul class="gw-link-log" data-room-members>' + membersHtml(s, labels, modScope) + "</ul></details>";
         return { identityHtml: identityHtml,
             bindingHtml: bindingHtml, lobbyHtml: lobbyHtml,
@@ -475,11 +478,12 @@
                 '">' +
                 mainPromptHtml +
                 facilitatorHtml + headerHtml + waitingHtml + pendingHtml +
-                breakoutHtml(s, "controls") +
-                /* Leave room beside Split into breakout
-                   groups (Jason, 2026-12-23 00:23); one
-                   home — not repeated in audience row. */
-                leaveHtml +
+                /* Split into breakouts + Leave room on
+                   the same line (Jason, 2026-12-23
+                   12:13); one Leave home — not repeated
+                   in audience row. */
+                '<div class="safety-row" data-room-breakout-leave-row>' +
+                breakoutHtml(s, "controls") + leaveHtml + "</div>" +
                 rosterHtml +
                 '<div data-room-voice-controls-block><strong data-ui-tooltip="Discord voice and LiveKit voice are separate services with separate controls. Choose one for this room.">Voice controls</strong>' + voiceHtml(s, "controls") +
                 "</div></div>" +

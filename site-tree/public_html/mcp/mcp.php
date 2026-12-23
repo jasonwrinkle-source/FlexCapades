@@ -28,7 +28,10 @@ function cap_route(): string {
     $path = '/' . trim($path, '/');
     if (strpos($path, '/mcp/') === 0) $path = substr($path, 4);
     elseif ($path === '/mcp') $path = '/';
-    return trim($path, '/');
+    $route = trim($path, '/');
+    // Some clients insert /oauth/ before authorize/token/register.
+    if (strpos($route, 'oauth/') === 0 && $route !== 'oauth') $route = substr($route, 6);
+    return $route;
 }
 
 $route = cap_route();

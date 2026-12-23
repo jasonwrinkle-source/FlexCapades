@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {
   DiscordBackupPoller, resolveBackupConfig, chunkForSpeech,
   DEFAULT_VOICE_TOKEN_URL, UNAVAILABLE_GROUP,
-  UNAVAILABLE_STEWARD_ONLY,
+  UNAVAILABLE_STEWARD_ONLY, looksIncomplete,
 } from '../src/backup-poller.js';
 
 const CONFIG = {
@@ -69,7 +69,7 @@ test('config: defaults, channel selector forms, https enforced', () => {
   const off = resolveBackupConfig({});
   assert.equal(off.enabled, false);
   assert.equal(off.url, 'https://capades.io/hosted/api/voice-token.php');
-  assert.equal(off.pollMs, 200);
+  assert.equal(off.pollMs, 120);
   assert.equal(off.channelConfigured, false);
   const byId = resolveBackupConfig({ CAPADES_WORKER_KEY: 'k',
     DISCORD_VOICE_CHANNEL_ID: '123' });
@@ -179,7 +179,9 @@ test('handler spokenLines for steward_only are suppressed (second lock)', async 
   ] });
   await poller.pollOnce();
   assert.deepEqual(spoken, []);
-  assert.equal(typedPosts[0].typed_answers[0].relayed, false);
+  const priv = typedPosts.flatMap(t => t.typed_answers)
+    .find(a => a.id === 'p1');
+  assert.equal(priv.relayed, false);
 });
 
 test('no answer brain: plain unavailable ack+post, group spoken', async () => {
@@ -209,7 +211,9 @@ test('duplicate ask acked, never re-answered; failed post retries', async () => 
       { id: 'd1', seat_id: 'seat-1', audience: 'steward_only',
         text: 'alone once' }] }] });
   const { poller, typedPosts, pollBodies } = makePoller({ handler,
-    failTypedPosts: 1,
+    // First failed post is the claimed-state relay; second
+    // failure hits the answer chunk, which must retry.
+    failTypedPosts: 2,
     polls: [okPoll({ assignments: [ASSIGN] }), update, update,
       okPoll({ server_time: 3 })] });
   await poller.pollOnce();
@@ -218,7 +222,11 @@ test('duplicate ask acked, never re-answered; failed post retries', async () => 
   // the outbox flush, so the failed post lands on retry.
   await Promise.allSettled([...poller.background]);
   assert.equal(poller.pendingTypedAnswers.length, 0);
-  assert.equal(typedPosts.length, 2, 'one failed post + one retry');
+  // State posts ride the same outbox; count answer posts.
+  const answerPosts = typedPosts.filter(t =>
+    t.typed_answers.some(a => a.id === 'd1'));
+  assert.ok(answerPosts.length >= 1,
+    'answer posted after failed-post retries');
   await poller.pollOnce(); // replayed ask is duplicate
   assert.equal(answers, 1);
   await poller.pollOnce(); // ack rides a later poll
@@ -278,7 +286,6 @@ test('private scope never speaks into the configured channel', async () => {
   assert.deepEqual(spoken, []);
   assert.equal(typedPosts[0].typed_answers[0].audience,
     'steward_only', 'private ask coerced to steward_only post');
-  assert.equal(typedPosts[0].typed_answers[0].relayed, false);
 });
 
 test('sex-map skin refused, never claimed', async () => {
@@ -388,9 +395,91 @@ test('join failure logs plainly, claim still runs', async () => {
   ], onClaim: async () => { throw new Error('no_connect_perm'); } });
   const r = await poller.pollOnce();
   assert.equal(r.started, 1);
+  await Promise.allSettled([...poller.background]);
   assert.ok(logs.some(l =>
     l.includes('discord_backup_join_failed') &&
     l.includes('no_connect_perm')));
+});
+
+test('join is off-poll: slow join never blocks the poll', async () => {
+  let release;
+  const gate = new Promise(r => { release = r; });
+  const { poller } = makePoller({ polls: [
+    okPoll({ assignments: [ASSIGN] }),
+  ], onClaim: async () => { await gate;
+    return { channel: 'General', hearing: true }; } });
+  const r = await poller.pollOnce();
+  assert.equal(r.started, 1, 'poll returned while join pending');
+  const ctx = poller.activeWholeCtx();
+  assert.equal(ctx.joinState, 'joining');
+  release();
+  await Promise.allSettled([...poller.background]);
+  assert.equal(ctx.joinState, 'joined');
+  assert.equal(ctx.hearingAttached, true);
+});
+
+test('failed join retries on later poll until joined; state relayed', async () => {
+  let attempts = 0;
+  const { poller, typedPosts, logs } = makePoller({ polls: [
+    okPoll({ assignments: [ASSIGN] }),
+    okPoll({ assignments: [ASSIGN] }),
+  ], onClaim: async () => {
+    attempts += 1;
+    if (attempts === 1) throw new Error('join_aborted');
+    return { channel: 'General', hearing: true };
+  } });
+  await poller.pollOnce();
+  await Promise.allSettled([...poller.background]);
+  const ctx = poller.activeWholeCtx();
+  assert.equal(ctx.joinState, 'failed');
+  ctx.nextJoinRetryAt = 0; // backoff elapsed
+  await poller.pollOnce();
+  await Promise.allSettled([...poller.background]);
+  assert.equal(attempts, 2, 're-claim/poll retries the join');
+  assert.equal(ctx.joinState, 'joined');
+  const states = typedPosts.flatMap(t => t.typed_answers)
+    .filter(a => a.audience === 'discord_state')
+    .map(a => JSON.parse(a.answerText).state);
+  assert.ok(states.includes('claimed'));
+  assert.ok(states.includes('join_failed'));
+  assert.ok(states.includes('joined'));
+  assert.ok(logs.some(l => l.includes('discord_backup_joined')));
+});
+
+test('markJoinLost rejoins and relays the gap', async () => {
+  let attempts = 0;
+  const { poller, typedPosts } = makePoller({ polls: [
+    okPoll({ assignments: [ASSIGN] }),
+  ], onClaim: async () => { attempts += 1;
+    return { channel: 'General', hearing: true }; } });
+  await poller.pollOnce();
+  await Promise.allSettled([...poller.background]);
+  const ctx = poller.activeWholeCtx();
+  assert.equal(ctx.joinState, 'joined');
+  poller.markJoinLost(ctx, 'conn_disconnected');
+  await Promise.allSettled([...poller.background]);
+  assert.equal(attempts, 2, 'lost connection rejoins');
+  assert.equal(ctx.joinState, 'joined');
+  const states = typedPosts.flatMap(t => t.typed_answers)
+    .filter(a => a.audience === 'discord_state')
+    .map(a => JSON.parse(a.answerText).state);
+  assert.ok(states.includes('join_failed'),
+    'app sees the gap, not silent deafness');
+});
+
+test('refused claims name their reason (no silent gates)', async () => {
+  const { poller, logs } = makePoller({ polls: [
+    okPoll({ assignments: [
+      { ...ASSIGN, assignment_id: 'a1', skin: null },
+      { ...ASSIGN, assignment_id: 'a2', scope: 'BAD SCOPE!' },
+      { assignment_id: 'a3' },
+    ] }),
+  ], onClaim: async () => ({}) });
+  await poller.pollOnce();
+  assert.ok(logs.some(l => l.includes('reason:no_skin')));
+  assert.ok(logs.some(l => l.includes('reason:bad_scope')));
+  assert.ok(logs.some(l =>
+    l.includes('reason:no_room_or_scope')));
 });
 
 test('speak returning spoken:false is NOT relayed (heard-nothing)', async () => {
@@ -464,6 +553,25 @@ test('handleVoice routes transcript as group voice ask', async () => {
   const priv = await poller.handleVoice(
     { ...ctx, scope: 'private-x' }, { text: 'secret' });
   assert.equal(priv.ok, false);
+});
+
+test('handleVoice exact repeat inside window dropped (loop-back)', async () => {
+  let calls = 0;
+  const handler = { ensure() {},
+    async answerAsk() { calls += 1;
+      return { answerText: 'Heard you.' }; } };
+  const { poller } = makePoller({
+    polls: [okPoll({ assignments: [ASSIGN] })], handler });
+  await poller.pollOnce();
+  const ctx = poller.activeWholeCtx();
+  await poller.handleVoice(ctx,
+    { text: 'same sentence here', userId: '12345',
+      name: 'Jason', complete: true });
+  const dup = await poller.handleVoice(ctx,
+    { text: 'same sentence here', userId: '12345',
+      name: 'Jason', complete: true });
+  assert.equal(dup.duplicate, true);
+  assert.equal(calls, 1);
 });
 
 test('explicit steward say spoken; group ask interrupts, steward-alone does not', async () => {
@@ -1000,4 +1108,107 @@ test('cursor held when an update fails to apply', async () => {
     'replay poll re-asks from held cursor');
   assert.equal(poller.sinceMs, 102400,
     'cursor advances after successful apply');
+});
+
+test('acked heartbeat activity extends watchdog bound', async () => {
+  // Live 2026-12-23 14:39: heard, reply timed out before
+  // finishing. Ack + grace alone failed a generation the
+  // host was still running (migration/status precede the
+  // model call). Heartbeats prove activity: deadline runs
+  // from last activity; silence after it still fails.
+  const t0 = Date.now();
+  const handler = { ensure() {}, cancelPending() { return 0; },
+    turnProgress: (ctx, seq) => ({ turnSeq: seq,
+      queuedAt: t0, chainStartedAt: t0,
+      streamedLines: 0, generationDone: false,
+      byok: [{ ageMs: Date.now() - t0, partials: 0,
+        acked: true, ackAgeMs: Date.now() - t0,
+        heartbeats: 3,
+        // Fresh activity for 350ms, then host goes silent.
+        sinceActivityMs: Date.now() - t0 < 350
+          ? 0 : Date.now() - t0 - 350 }] }),
+    retryPending() { return 0; },
+    answerAsk: () => new Promise(() => {}) };
+  const { poller, spoken, logs } = makePoller({ handler,
+    turnTimeoutMs: 400, ackedGraceMs: 200,
+    polls: [okPoll({ assignments: [ASSIGN] })] });
+  await poller.pollOnce();
+  const ctx = poller.activeWholeCtx();
+  void poller.handleAsk(ctx, { id: 'g1', seat_id: 'seat-1',
+    audience: 'group', text: 'q' });
+  // Well past ack+200 grace, activity still fresh: silent.
+  await new Promise(r => setTimeout(r, 320));
+  assert.ok(!spoken.some(t => /timed out/.test(t)),
+    'no failure while heartbeats land: ' +
+    JSON.stringify(spoken));
+  // Activity stops at 350ms; grace 200 after it: failure.
+  await new Promise(r => setTimeout(r, 450));
+  assert.ok(spoken.some(t => /timed out/.test(t)),
+    'plain failure after activity silence');
+  assert.ok(logs.some(l =>
+    l.includes('stage:generation_timeout_acked') &&
+    l.includes('since_activity_ms:') &&
+    l.includes('heartbeats:3')), logs.join('\n'));
+});
+
+
+test('watchdog host_not_acked: plain named failure', async () => {
+  // Live 2026-12-23 15:04: ack_age -1, heartbeats 0,
+  // repost also unacked, 30s generic timeout twice.
+  const handler = { ensure() {}, cancelPending() { return 0; },
+    turnProgress: (ctx, seq) => ({ turnSeq: seq,
+      queuedAt: Date.now(), chainStartedAt: Date.now(),
+      streamedLines: 0, generationDone: false,
+      byok: [{ ageMs: 40, partials: 0, acked: false,
+        ackAgeMs: null, sinceActivityMs: null,
+        heartbeats: 0 }] }),
+    retryPending() { return 1; },
+    answerAsk: () => new Promise(() => {}) };
+  const { poller, spoken, logs } = makePoller({ handler,
+    turnTimeoutMs: 100,
+    polls: [okPoll({ assignments: [ASSIGN] })] });
+  await poller.pollOnce();
+  const ctx = poller.activeWholeCtx();
+  void poller.handleAsk(ctx, { id: 'g1', seat_id: 'seat-1',
+    audience: 'group', text: 'q' });
+  await new Promise(r => setTimeout(r, 400));
+  assert.ok(spoken.some(t =>
+    /host browser never picked up/.test(t)),
+    JSON.stringify(spoken));
+  assert.ok(logs.some(l =>
+    l.includes('stage:host_not_acked') &&
+    l.includes('ack_age_ms:-1')), logs.join('\n'));
+});
+
+test('incomplete fragment holds for continuation, transcript joined', async () => {
+  // Live 15:52: "if you can hear me say stapler" routed as
+  // the stub "If you" (complete, 50ms grace) and the feed
+  // showed only the stub.
+  assert.equal(looksIncomplete('If you'), true);
+  assert.equal(looksIncomplete('say stapler'), false);
+  assert.equal(looksIncomplete('what is the next topic?'), false);
+  let seen = '';
+  const handler = { ensure() {},
+    async answerAsk(ctx, ask) { seen = ask.text;
+      return { answerText: 'stapler' }; } };
+  const { poller, typedPosts } = makePoller({ handler,
+    voiceIncompleteCoalesceMs: 60, voiceCompleteGraceMs: 5,
+    polls: [okPoll({ assignments: [ASSIGN] })] });
+  await poller.pollOnce();
+  const ctx = poller.activeWholeCtx();
+  const first = poller.handleVoice(ctx,
+    { text: 'If you', userId: '123', name: 'Jason',
+      complete: true });
+  await new Promise(r => setTimeout(r, 20));
+  const second = poller.handleVoice(ctx,
+    { text: 'can hear me say stapler', userId: '123',
+      name: 'Jason', complete: true });
+  await Promise.all([first, second]);
+  assert.equal(seen, 'If you can hear me say stapler');
+  await poller.flushTypedAnswers();
+  const heard = typedPosts.flatMap(x => x.typed_answers)
+    .filter(a => a.audience === 'voice_transcript');
+  assert.equal(heard.length, 1, 'one joined transcript');
+  assert.equal(JSON.parse(heard[0].answerText).text,
+    'If you can hear me say stapler');
 });

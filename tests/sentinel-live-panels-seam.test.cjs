@@ -54,6 +54,18 @@ test("identity panel: lobby + roster for host", () => {
   assert.match(p.lobbyHtml, /Room lobby/);
   assert.match(p.rosterHtml, /Needs attention \/ Recent speakers/);
   assert.match(p.rosterHtml, /<members>/);
+  // Disclosed by default; Show all in Stager button
+  // in the disclosure header (Jason, 2026-12-23 12:13).
+  assert.match(p.rosterHtml,
+    /data-room-live-disclosure open/,
+    "Needs attention disclosed by default");
+  const summary = p.rosterHtml.split("</summary>")[0];
+  assert.match(summary,
+    /data-room-all-people-stager>Show all in Stager<\/button>/,
+    "Show all in Stager in disclosure header");
+  assert.equal(p.rosterHtml.split(
+    "Show all in Stager").length - 1, 1,
+    "exactly one Show all in Stager");
 });
 
 test("door panel: waiting count + cap", () => {
@@ -97,6 +109,11 @@ test("assembly panel: host controls first, guest door", () => {
   assert.ok(h.indexOf("<leave>") <
     h.indexOf("data-room-audience-row"),
     "Leave room not in audience row");
+  // Split + Leave same line (Jason, 2026-12-23 12:13):
+  // one safety-row wraps both.
+  assert.match(h,
+    /data-room-breakout-leave-row><breakout><leave><\/div>/,
+    "Split into breakouts and Leave room same row");
   const guest = { role: "guest", admitted: false, info: {},
     members: {}, me: "b" };
   const g = panels.assemblePanel(guest, parts);

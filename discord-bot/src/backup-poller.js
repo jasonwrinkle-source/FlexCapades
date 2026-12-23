@@ -55,7 +55,7 @@ import { isSyncableRoomLine } from './chat-sync.js';
 
 export const DEFAULT_VOICE_TOKEN_URL =
   'https://capades.io/hosted/api/voice-token.php';
-export const BACKUP_POLL_MS = 200;
+export const BACKUP_POLL_MS = 120;
 export const UNAVAILABLE_GROUP =
   "Discord voice is connected, but the Steward brain choice " +
   "hasn't reached the bot yet — host, re-pick the Steward " +
@@ -197,7 +197,7 @@ export function resolveBackupConfig(env = {}) {
   const guildName = String(env.DISCORD_GUILD_NAME || '').trim();
   const channelName = String(env.DISCORD_VOICE_CHANNEL_NAME ||
     env.DISCORD_CHANNEL_NAME || '').trim();
-  const pollMs = Math.max(150,
+  const pollMs = Math.max(100,
     Math.floor(Number(env.CAPADES_BACKUP_POLL_MS)) || BACKUP_POLL_MS);
   const baseId = String(env.CAPADES_WORKER_ID || 'discord-backup')
     .replace(/[^A-Za-z0-9_.:-]/g, '-').slice(0, 40);
@@ -247,6 +247,36 @@ function typedAsksOf(src) {
   return [];
 }
 
+// A transcript ending on a function word is a cut-off
+// fragment, not a turn (live 15:52: "If you" routed as a
+// complete ask; the continuation never coalesced). Such
+// fragments wait longer for the rest of the sentence and
+// their app transcript posts joined, never as the stub.
+const INCOMPLETE_END = new Set(('if you i we they he she it ' +
+  'the a an and but or so because to of in on for with that ' +
+  'this can could would should do does did are is was were ' +
+  'my your our their me him her them us as at by from than ' +
+  'then when what who how why just like').split(' '));
+export function looksIncomplete(text) {
+  const t = String(text || '').trim();
+  if (!t) return false;
+  if (/[,;:]$/.test(t)) return true;
+  if (/[.!?]$/.test(t)) return false;
+  const words = t.toLowerCase().replace(/[^a-z' ]+/g, ' ')
+    .trim().split(/\s+/).filter(Boolean);
+  if (!words.length) return false;
+  const last = words[words.length - 1];
+  // Strong function words end no sentence at any length;
+  // weak ones (pronouns etc.) only mark a stub when the
+  // fragment is short — "can you hear me" is complete,
+  // "If you" is not.
+  const STRONG = new Set(('if the a an and but or because ' +
+    'to of in on for with that can could would should as at ' +
+    'by from than then when').split(' '));
+  return STRONG.has(last) ||
+    (words.length <= 3 && INCOMPLETE_END.has(last));
+}
+
 export class DiscordBackupPoller {
   // speak(text, ctx) -> plan/anything; injected by bot.js (existing
   // speak/TTS queue into the configured channel). sessionHandler is
@@ -259,8 +289,9 @@ export class DiscordBackupPoller {
     log = (...a) => console.error(...a),
     setIntervalImpl = setInterval, clearIntervalImpl = clearInterval,
     now = () => Date.now(),
-    voiceCoalesceMs = 800, voiceCoalesceMaxMs = 2500,
-    voiceCompleteGraceMs = 150,
+    voiceCoalesceMs = 800, voiceCoalesceMaxMs = 4000,
+    voiceIncompleteCoalesceMs = 1400,
+    voiceCompleteGraceMs = 50,
     turnTimeoutMs = 20000,
     ackedGraceMs = ACKED_GENERATION_GRACE_MS } = {}) {
     this.config = config || resolveBackupConfig(env);
@@ -285,6 +316,8 @@ export class DiscordBackupPoller {
     this.pendingRepend = []; // {id, at}
     this.background = new Set(); // BYOK turns running off-poll
     this.voiceCoalesceMs = voiceCoalesceMs;
+    this.voiceIncompleteCoalesceMs =
+      voiceIncompleteCoalesceMs;
     this.voiceCoalesceMaxMs = voiceCoalesceMaxMs;
     this.voiceCompleteGraceMs = voiceCompleteGraceMs;
     this.turnTimeoutMs = turnTimeoutMs;
@@ -442,6 +475,15 @@ export class DiscordBackupPoller {
       this.since = j.server_time || this.since;
       this.sinceMs = j.server_time_ms || this.sinceMs;
     }
+    // Join retry sweep + state heartbeat: a failed join
+    // retries here even if no new assignment/update ever
+    // arrives; joined state re-emits every ~20s so the
+    // app can tell live from stale.
+    for (const ctx of this.sessions.values()) {
+      if (ctx.joinState !== 'joined') this.kickJoin(ctx);
+      else if (Date.now() - (ctx.discordStateAt || 0) > 20000)
+        this.emitDiscordState(ctx, 'joined');
+    }
     if (this.pendingTypedAnswers.length)
       answersPosted += (await this.flushTypedAnswers()).posted;
     if (this.polls === 1 || started || updated || cancelled ||
@@ -460,9 +502,20 @@ export class DiscordBackupPoller {
   // Claim (or fold a duplicate claim into the running session).
   // LiveKit capability fields on the payload are ignored entirely.
   async applyAssignment(a) {
-    if (!a || !a.room || !a.scope) return { skipped: true };
+    // No silent gates (Jason 2026-12-23 15:13: hearing/reply
+    // a crapshoot): every refused claim names its reason in
+    // the log, so a missing join is diagnosable in one grep.
+    if (!a || !a.room || !a.scope) {
+      this.log('discord_backup_skip_claim',
+        'reason:no_room_or_scope');
+      return { skipped: true };
+    }
     if (a.cancelled) return this.applyUpdate(a);
-    if (!a.skin) return { skipped: true };
+    if (!a.skin) {
+      this.log('discord_backup_skip_claim', a.room, a.scope,
+        'reason:no_skin');
+      return { skipped: true };
+    }
     if (a.transport && a.transport !== 'discord') {
       // Server should never offer this to worker_kind discord; if it
       // does, it is not ours to claim or speak for.
@@ -470,7 +523,11 @@ export class DiscordBackupPoller {
         String(a.transport));
       return { skipped: true };
     }
-    if (!SCOPE_RE.test(String(a.scope))) return { skipped: true };
+    if (!SCOPE_RE.test(String(a.scope))) {
+      this.log('discord_backup_skip_claim', a.room, a.scope,
+        'reason:bad_scope');
+      return { skipped: true };
+    }
     try {
       assertVanillaRoom({ skin: String(a.skin) });
     } catch (e) {
@@ -508,23 +565,107 @@ export class DiscordBackupPoller {
         'room:' + ctx.room, 'scope:' + ctx.scope,
         'session:' + (ctx.sessionId ? 'set' : 'MISSING'),
         ctx.assignmentId || 'no-assignment-id');
-      // Join the Discord channel NOW, on claim — not on first
-      // spoken line. Claimed-but-absent read as dead live
-      // (2026-12-22 General): no join, no log, nothing to hear
-      // until a typed ask happened to route. Private scopes
-      // never join the shared channel.
-      if (!ctx.scope.startsWith('private-') && this.onClaim) {
-        try { await this.onClaim(ctx); }
-        catch (e) {
-          this.log('discord_backup_join_failed', key,
-            String(e.message || e));
-        }
-      }
+      ctx.joinState = 'unjoined';
+      ctx.joinAttempts = 0;
+      ctx.nextJoinRetryAt = 0;
+      this.emitDiscordState(ctx, 'claimed');
     } else if (a.assignment_id) {
       ctx.assignmentId = a.assignment_id; // re-claim: heartbeat new id
     }
+    // Join NOW, on claim — not on first spoken line
+    // (claimed-but-absent read as dead, 2026-12-22) — but
+    // OFF-poll: awaiting a 15-30s join inside the
+    // single-flight poll starved BYOK results/typed asks
+    // in the same batch and stalled the heartbeat, so the
+    // join itself read as way-late and replies timed out
+    // behind it (2026-12-23 15:08). A failed join retries
+    // on later polls/re-claims with backoff until joined:
+    // before, re-claim never rejoined, so one failed or
+    // dropped connection meant hearing dead for the whole
+    // session with the claim looking healthy — the
+    // crapshoot. Private scopes never join shared channel.
+    this.kickJoin(ctx);
     await this.applyPayload(ctx, a);
     return fresh ? { started: true } : { updated: true };
+  }
+
+  // Visible bot state for the app (Jason 2026-12-23
+  // 15:13): claimed/joining/joined(+hearing)/join_failed
+  // ride typed answers like the invite, so the room shows
+  // the bot's real state instead of "Using Discord voice"
+  // whether she is there or not. Heartbeat re-emit in
+  // pollInner lets the app call stale state stale.
+  emitDiscordState(ctx, state, extra = {}) {
+    if (!ctx || ctx.scope.startsWith('private-')) return;
+    ctx.discordState = state;
+    ctx.discordStateAt = Date.now();
+    this.queueExternalAnswer(ctx, {
+      id: 'discord-state-' + ctx.room + '-' +
+        ctx.discordStateAt.toString(36) + '-' +
+        (this.stateSeq = (this.stateSeq || 0) + 1),
+      seat_id: 'seat-discord-bot',
+      audience: 'discord_state',
+      answerText: JSON.stringify({ state,
+        hearing: extra.hearing ?? ctx.hearingAttached ?? null,
+        channel: extra.channel || ctx.discordChannel || null,
+        attempt: ctx.joinAttempts || 0,
+        at: ctx.discordStateAt }),
+      relayed: true });
+  }
+
+  kickJoin(ctx) {
+    if (!ctx || ctx.scope.startsWith('private-') ||
+        !this.onClaim) return;
+    if (ctx.joinState === 'joined' ||
+        ctx.joinState === 'joining') return;
+    if (Date.now() < (ctx.nextJoinRetryAt || 0)) return;
+    ctx.joinState = 'joining';
+    ctx.joinAttempts = (ctx.joinAttempts || 0) + 1;
+    this.emitDiscordState(ctx, 'joining');
+    const run = (async () => {
+      try {
+        const res = await this.onClaim(ctx);
+        if (!this.sessions.has(this.key(ctx.room, ctx.scope)))
+          return; // cancelled mid-join: onCancel owns leaving
+        ctx.joinState = 'joined';
+        ctx.nextJoinRetryAt = 0;
+        if (res && typeof res === 'object') {
+          if (res.channel) ctx.discordChannel = res.channel;
+          if (res.hearing !== undefined)
+            ctx.hearingAttached = res.hearing === true;
+        }
+        this.log('discord_backup_joined', ctx.room, ctx.scope,
+          'attempt:' + ctx.joinAttempts,
+          'hearing:' + (ctx.hearingAttached ?? 'unknown'));
+        this.emitDiscordState(ctx, 'joined');
+      } catch (e) {
+        ctx.joinState = 'failed';
+        const backoff = Math.min(30000,
+          5000 * 2 ** Math.min(3, ctx.joinAttempts - 1));
+        ctx.nextJoinRetryAt = Date.now() + backoff;
+        this.log('discord_backup_join_failed',
+          this.key(ctx.room, ctx.scope),
+          String(e.message || e),
+          'attempt:' + ctx.joinAttempts,
+          'retry_in_ms:' + backoff);
+        this.emitDiscordState(ctx, 'join_failed');
+      }
+    })().finally(() => this.background.delete(run));
+    this.background.add(run);
+  }
+
+  // Connection dropped under a live claim (Discord
+  // disconnect, watchdog destroy, bot moved): bot.js
+  // self-heal calls this so the next poll rejoins and
+  // the app sees the gap instead of silent deafness.
+  markJoinLost(ctx, reason) {
+    if (!ctx || ctx.joinState !== 'joined') return;
+    ctx.joinState = 'failed';
+    ctx.nextJoinRetryAt = 0;
+    this.log('discord_backup_join_lost', ctx.room, ctx.scope,
+      'reason:' + reason);
+    this.emitDiscordState(ctx, 'join_failed');
+    this.kickJoin(ctx);
   }
 
   async applyUpdate(u) {
@@ -846,7 +987,7 @@ export class DiscordBackupPoller {
       // repost once under a new id, then allow a bounded
       // grace. If it never left the chain, name that stage.
       let settled = false;
-      let retried = false;
+      let retried = 0;
       let speechBoundLogged = false;
       let ackSeenAt = null;
       // Unacked failure bound: generic turn bound, extended
@@ -876,11 +1017,18 @@ export class DiscordBackupPoller {
           `streamed_lines:${prog?.streamedLines || 0}`,
           `byok_age_ms:${byok ? byok.ageMs : -1}`,
           `ack_age_ms:${byok?.ackAgeMs ?? -1}`,
+          `since_activity_ms:${byok?.sinceActivityMs ?? -1}`,
+          `heartbeats:${byok?.heartbeats || 0}`,
           `byok_partials:${byok ? byok.partials : 0}`,
           'retried:' + (retried ? 'true' : 'false'),
+          'reposts:' + retried,
           'voice:' + (norm.voice ? 'true' : 'false'));
-        const failText = 'I heard you, but my reply timed out ' +
-          'before it finished. Please ask again.';
+        const failText = stage === 'host_not_acked'
+          ? 'I heard you, but the host browser never ' +
+            'picked up my reply. Keep the room tab open ' +
+            'and focused, then ask again.'
+          : 'I heard you, but my reply timed out ' +
+            'before it finished. Please ask again.';
         const failRun = (async () => {
           const spoken = await this.speakLines(ctx,
             [{ text: failText, voice: 'steward' }])
@@ -935,9 +1083,23 @@ export class DiscordBackupPoller {
           const ackAt = Number.isFinite(ackAgeMs)
             ? now - ackAgeMs
             : (ackSeenAt ??= now);
-          const ackDeadline = ackAt + this.ackedGraceMs;
+          // Activity extends the acked bound (live
+          // 2026-12-23 14:39: heard, then reply timed
+          // out before finishing): host heartbeats /
+          // partials prove generation still running, so
+          // deadline is last activity + grace, never
+          // ack + grace alone. Silence after activity
+          // still fails plainly. Hard cap bounds a
+          // heartbeat that never delivers a reply.
+          const actAgeMs = byok0.sinceActivityMs == null
+            ? NaN : Number(byok0.sinceActivityMs);
+          const lastActivityAt = Number.isFinite(actAgeMs)
+            ? now - actAgeMs : ackAt;
+          const ackDeadline = Math.min(hardCapAt,
+            Math.max(ackAt, lastActivityAt) +
+              this.ackedGraceMs);
           if (now < ackDeadline) {
-            arm(ackDeadline - now);
+            arm(Math.min(ackDeadline - now, 5000));
             return;
           }
           fail(prog, 'generation_timeout_acked');
@@ -949,10 +1111,11 @@ export class DiscordBackupPoller {
         // generation is running: reposting aborted it host-
         // side and restarted from zero — 12s + second
         // generation = live 21.8s llm_ms (2026-12-23).
-        if (!retried && prog?.chainStartedAt &&
+        if (retried < 2 && prog?.chainStartedAt &&
             (prog.byok || []).length &&
-            !prog.byok[0].acked) {
-          retried = true;
+            !prog.byok[0].acked &&
+            (retried === 0 || elapsed >= 10000)) {
+          retried += 1;
           const n = this.sessionHandler?.retryPending?.(
             ctx, norm.turnSeq) || 0;
           this.log('discord_backup_turn_stage', ctx.room,
@@ -962,12 +1125,13 @@ export class DiscordBackupPoller {
             `byok_age_ms:${prog.byok[0].ageMs}`,
             `reposted:${n}`);
           if (n > 0) {
-            // Bounded grace for the reposted generation:
-            // total bound 1.5x, then plain failure — unless
-            // the repost acks, when the acked bound above
-            // takes over (recheck in <=5s to catch the ack).
-            unackedFailAt =
-              startedAt + this.turnTimeoutMs * 1.5;
+            // Unacked bound 15s, not 30 (live 15:04:
+            // two turns burned 30s each on a host that
+            // never picked up). Ack normally lands <1s;
+            // reposts at ~5s and ~10s, then plain named
+            // failure. Ack switches to acked bound.
+            unackedFailAt = startedAt + Math.min(
+              this.turnTimeoutMs * 1.5, 15000);
             arm(Math.min(unackedFailAt - now, 5000));
             return;
           }
@@ -984,7 +1148,10 @@ export class DiscordBackupPoller {
           return;
         }
         fail(prog, prog && !prog.chainStartedAt
-          ? 'chain_blocked' : 'generation_timeout');
+          ? 'chain_blocked'
+          : (prog?.byok || []).length &&
+              !prog.byok[0].acked
+            ? 'host_not_acked' : 'generation_timeout');
       };
       arm(Math.min(this.turnTimeoutMs * 0.6, 5000));
       const run = this.runAsk(ctx, norm)
@@ -1023,7 +1190,7 @@ export class DiscordBackupPoller {
   // opt-out / announce gates in the session core). Private scopes
   // never hear the shared channel.
   async handleVoice(ctx, { text, userId = null, name = null,
-    complete = false } = {}) {
+    complete = false, stage = null, at = null } = {}) {
     const clean = String(text || '').trim();
     if (!clean || !ctx || ctx.scope.startsWith('private-'))
       return { ok: false, reason: 'empty_or_private' };
@@ -1032,28 +1199,31 @@ export class DiscordBackupPoller {
     if (/^\s*(opt out|stop listening)\b/i.test(clean))
       return { ok: true, optedOut: true }; // never transcribed
       // into the app, never answered
+    // Loop-back guard: speaker echo / replay routing the
+    // exact same words from the same speaker again inside
+    // 12s is one turn, not a new ask (live 2026-12-23
+    // repeated-sentence transcript loop). No transcript
+    // post, no facilitator reply to itself.
+    ctx._recentVoice = ctx._recentVoice || new Map();
+    const voiceKey = String(userId || name || 'guest') +
+      '\n' + clean.toLowerCase().replace(/\s+/g, ' ');
+    const voiceNow = Date.now();
+    for (const [k, at] of ctx._recentVoice)
+      if (voiceNow - at > 12000) ctx._recentVoice.delete(k);
+    if (ctx._recentVoice.has(voiceKey)) {
+      this.log('discord_backup_voice_duplicate_dropped',
+        ctx.room, ctx.scope, `chars:${clean.length}`);
+      return { ok: true, duplicate: true };
+    }
+    ctx._recentVoice.set(voiceKey, voiceNow);
     ctx.voiceTurnAt = Date.now();
     this.log('discord_backup_heard', ctx.room, ctx.scope,
       `chars:${clean.length}`);
     this.log('discord_stage', 'stage:hearing_routed',
       ctx.room, ctx.scope, `chars:${clean.length}`);
-    const askId = 'voice-' + Date.now().toString(36) + '-' +
-      Math.random().toString(36).slice(2, 8);
     const seatId = 'seat-discord-' +
       String(userId || 'guest').replace(/[^A-Za-z0-9_.:-]/g, '')
         .slice(-24);
-    // App transcript (Jason 2026-12-22): his Discord-spoken
-    // words must show in the app Respond/Transcript feed, not
-    // only the facilitator's answer. Post the transcript
-    // immediately (before the LLM turn) as its own audience;
-    // host renders + broadcasts it attributed to the speaker.
-    this.queueExternalAnswer(ctx, {
-      id: askId + '-heard', seat_id: seatId,
-      audience: 'voice_transcript',
-      answerText: JSON.stringify({
-        name: String(name || 'a participant').slice(0, 80),
-        text: clean.slice(0, 1000), at: Date.now() }),
-      relayed: true });
     // Coalesce rapid routed fragments from the same speaker
     // into ONE turn (live 23:27: restart churn routed
     // fragments every ~1s; each handleAsk superseded +
@@ -1067,7 +1237,9 @@ export class DiscordBackupPoller {
     let pend = this.voicePending.get(ckey);
     if (!pend) {
       pend = { ctx, seatId, name: name || null, texts: [],
-        firstAt: Date.now(), timer: null, waiters: [] };
+        firstAt: Date.now(), timer: null, waiters: [],
+        heardAt: Number(at) || Number(stage?.speechEndAt) ||
+          Date.now() };
       this.voicePending.set(ckey, pend);
     }
     pend.texts.push(clean);
@@ -1079,6 +1251,18 @@ export class DiscordBackupPoller {
       this.voicePending.delete(ckey);
       clearTimeout(pend.timer);
       const text = pend.texts.join(' ').slice(0, 1000);
+      // App transcript posts at flush, joined: posting each
+      // fragment immediately left the cut-off stub ("If
+      // you") in the feed as if that was all he said.
+      this.queueExternalAnswer(pend.ctx, {
+        id: 'voice-' + Date.now().toString(36) + '-' +
+          Math.random().toString(36).slice(2, 8) + '-heard',
+        seat_id: pend.seatId, audience: 'voice_transcript',
+        answerText: JSON.stringify({
+          name: String(pend.name || 'a participant')
+            .slice(0, 80),
+          text, at: pend.heardAt }),
+        relayed: true });
       this.log('discord_backup_voice_coalesced', ctx.room,
         ctx.scope, `fragments:${pend.texts.length}`,
         `chars:${text.length}`,
@@ -1104,8 +1288,14 @@ export class DiscordBackupPoller {
         });
     };
     clearTimeout(pend.timer);
-    const debounce = complete
-      ? this.voiceCompleteGraceMs : this.voiceCoalesceMs;
+    const incomplete = looksIncomplete(clean);
+    if (incomplete) this.log(
+      'discord_backup_voice_incomplete_hold', ctx.room,
+      ctx.scope, `chars:${clean.length}`);
+    const debounce = incomplete
+      ? this.voiceIncompleteCoalesceMs
+      : complete ? this.voiceCompleteGraceMs
+      : this.voiceCoalesceMs;
     const wait = Math.max(0, Math.min(debounce,
       pend.firstAt + this.voiceCoalesceMaxMs - Date.now()));
     pend.timer = setTimeout(flush, wait);
@@ -1121,7 +1311,7 @@ export class DiscordBackupPoller {
   // answers (spoken + synced back as a Facilitator line)
   // while the ask itself never echoes back to Discord.
   async handleDiscordText(ctx, { text, name = null,
-    userId = null, messageId = null } = {}) {
+    userId = null, messageId = null, at = null } = {}) {
     const clean = String(text || '').trim().slice(0, 1000);
     if (!clean || !ctx || ctx.scope !== 'whole')
       return { ok: false, reason: 'empty_or_not_whole' };
@@ -1156,7 +1346,7 @@ export class DiscordBackupPoller {
       audience: 'voice_transcript',
       answerText: JSON.stringify({
         name: display.slice(0, 80),
-        text: clean, at: Date.now() }),
+        text: clean, at: Number(at) || Date.now() }),
       relayed: true });
     // Prove the transcript actually posted to the server
     // (live 2026-12-23 00:50: Discord text never reached
@@ -1341,7 +1531,9 @@ export class DiscordBackupPoller {
         : a.audience === 'voice_transcript'
         ? 'voice_transcript'
         : a.audience === 'discord_invite'
-        ? 'discord_invite' : 'group';
+        ? 'discord_invite'
+        : a.audience === 'discord_state'
+        ? 'discord_state' : 'group';
       const entry = {
         room: ctx.room, scope: ctx.scope,
         session_id: ctx.sessionId || null,

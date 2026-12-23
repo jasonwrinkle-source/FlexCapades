@@ -3,7 +3,8 @@ import assert from 'node:assert/strict';
 import { hearingEnabled, pcm48StereoToWav16Mono,
   utteranceWorthTranscribing, cleanTranscript,
   whisperArgs, whisperAudioCtx, endpointDecision,
-  pcmTailRatio } from '../src/hearing.js';
+  pcmTailRatio, earlyBargeDecision,
+  isExplicitInterrupt } from '../src/hearing.js';
 
 function tonePcm(seconds = 1, amp = 8000) {
   const frames = Math.floor(48000 * seconds);
@@ -37,6 +38,19 @@ test('transcript cleaning drops hallucinations, keeps speech', () => {
   assert.equal(cleanTranscript('hello hello hello hello hello hello'), '');
   assert.equal(cleanTranscript('  What   topic is next? '),
     'What topic is next?');
+  // Loop-back live 2026-12-23: same full sentence ~10x in
+  // one utterance collapses to one, trailing partial too.
+  const loop = "I don't think I would be in any kind of " +
+    'danger doing that. ';
+  assert.equal(cleanTranscript(
+    loop.repeat(9) + "I don't think I would be in any kind"),
+    loop.trim());
+  // Deliberate double repeat survives.
+  assert.equal(cleanTranscript(loop.repeat(2)), loop.repeat(2).trim());
+  // No-punctuation word cycle collapses.
+  assert.equal(cleanTranscript(
+    'danger doing that today '.repeat(4)),
+    'danger doing that today');
 });
 test('hearing env + whisper args', () => {
   assert.equal(hearingEnabled({}), true);
@@ -111,7 +125,7 @@ test('hearing: speaking start logs, utterance routes, entry cleared', async () =
   opus.push(Buffer.alloc(200));
   await tick(20);
   opus.push(null);
-  await tick(400);
+  await tick(900); // short-utterance hold 760ms
   assert.equal(heard?.text, 'can you hear me');
   assert.equal(heard?.complete, true,
     'silence-ended utterance marked complete (no 800ms debounce)');
@@ -230,7 +244,7 @@ test('echo-level speech over bot does not PCM-barge', async () => {
   opus.push(Buffer.alloc(200));
   await tick(30);
   opus.push(null);
-  await tick(400);
+  await tick(900); // short-utterance hold 760ms
   assert.equal(interrupted, 0);
   assert.ok(logs.some(l => l.includes('echo_transcript')));
 });
@@ -255,7 +269,7 @@ test('continuous speech extends one utterance, no restart churn', async () => {
   opus.push(Buffer.alloc(200));
   await tick(20);
   opus.push(null);
-  await tick(400);
+  await tick(900); // short-utterance hold 760ms
   assert.equal(routed, 1, 'one routed turn for continuous speech');
 });
 
@@ -272,24 +286,31 @@ test('dead stream restart-finalizes and resubscribes', async () => {
 });
 
 test('whisper audio ctx sized to utterance, not 30s window', () => {
-  // Floor 256 (~5.1s window): short turns no longer encode
+  // Floor 192 (~3.84s window): short turns no longer encode
   // the old 512 floor's ~10.2s of positions.
-  assert.equal(whisperAudioCtx(1200), 256);
-  assert.equal(whisperAudioCtx(5000), 320);
+  assert.equal(whisperAudioCtx(1200), 160);
+  assert.equal(whisperAudioCtx(5000), 300);
   assert.ok(whisperAudioCtx(10000) > 512 &&
     whisperAudioCtx(10000) < 1000);
   assert.equal(whisperAudioCtx(30000), 1500);
   const args = whisperArgs({ model: 'm', file: 'a.wav',
     threads: 4, durationMs: 1200 });
   assert.ok(args.includes('--audio-ctx') &&
-    args.includes('256') && args.includes('--no-fallback'));
+    args.includes('160') && args.includes('--no-fallback'));
 });
 
 test('adaptive endpoint: fast on decay/loud/over-bot, hold otherwise', () => {
   assert.equal(endpointDecision({ durationMs: 2000,
     peak: 3000, tailRatio: 0.3 }).reason, 'sentence_decay');
-  assert.equal(endpointDecision({ durationMs: 2000,
-    peak: 9000, tailRatio: 0.9 }).reason, 'loud_complete');
+  // Loud without decay = mid-sentence pause (live 15:52
+  // "If you" cut): hold, never fast-finalize.
+  const loudHold = endpointDecision({ durationMs: 2000,
+    peak: 9000, tailRatio: 0.9 });
+  assert.equal(loudHold.fast, false);
+  assert.equal(loudHold.reason, 'no_decay');
+  assert.ok(loudHold.holdMs >= 500);
+  assert.ok(endpointDecision({ durationMs: 300,
+    peak: 9000, tailRatio: 0.9 }).holdMs >= 700);
   assert.equal(endpointDecision({ durationMs: 300,
     peak: 9000, tailRatio: 0.2 }).reason, 'loud_short_decay');
   assert.equal(endpointDecision({ durationMs: 300,
@@ -333,17 +354,34 @@ test('held endpoint resumes into same utterance, then completes', async () => {
   opus.push(Buffer.alloc(200));
   await tick(20);
   opus.push(null);
-  await tick(700); // second hold expires -> silence_held
+  await tick(900); // second hold (760ms short) expires
   assert.equal(transcribes, 1, 'one utterance, one STT');
   assert.equal(heard?.complete, true);
-  assert.ok(heard?.stage?.endpointMs >= 500,
+  assert.ok(heard?.stage?.endpointMs >= 700,
     'stage endpoint includes the hold');
   assert.ok(logs.some(l =>
     l.includes('discord_hearing_endpoint_resume')));
   assert.equal(deps.streams.size, 0);
 });
 
-test('loud PCM over bot never interrupts; transcript barge does', async () => {
+test('early barge decision gates echo-prone snapshots', () => {
+  const base = { pcmMs: 600, peak: 9000, rms: 3000,
+    botPlaying: true, botAgeMs: 2000, checks: 0 };
+  assert.equal(earlyBargeDecision(base).check, true);
+  assert.equal(earlyBargeDecision(
+    { ...base, pcmMs: 300 }).reason, 'too_short');
+  assert.equal(earlyBargeDecision(
+    { ...base, peak: 1000, rms: 100 }).reason, 'too_quiet');
+  assert.equal(earlyBargeDecision(
+    { ...base, botAgeMs: 100 }).reason, 'bot_just_started');
+  assert.equal(earlyBargeDecision(
+    { ...base, checks: 6 }).reason, 'check_cap');
+  assert.equal(isExplicitInterrupt('Stop.'), true);
+  assert.equal(isExplicitInterrupt('hold on please'), true);
+  assert.equal(isExplicitInterrupt('go on'), false);
+});
+
+test('loud speech over bot early-barges before utterance ends', async () => {
   const conn = fakeConn();
   let interrupted = 0;
   const { deps, logs } = fakeDeps({
@@ -367,14 +405,14 @@ test('loud PCM over bot never interrupts; transcript barge does', async () => {
   const opus = conn.receiver.subscriptions.get('user-1');
   opus.push(Buffer.alloc(200));
   await tick(30);
-  assert.equal(interrupted, 0,
-    'PCM level alone must not cut the reply');
-  assert.ok(logs.some(l =>
-    l.includes('discord_hearing_barge_candidate')));
-  opus.push(null);
-  await tick(400);
   assert.equal(interrupted, 1,
-    'non-echo transcript over the bot still barges in');
+    'early non-echo partial interrupts while still talking');
+  assert.ok(logs.some(l =>
+    l.includes('reason:early_transcript_confirmed')));
+  opus.push(null);
+  await tick(900); // short-utterance hold 760ms
+  assert.equal(interrupted, 1,
+    'final transcript does not interrupt twice');
 });
 
 test('hearing status log: humans/deaf/speaking counts, undeafen on self-deaf', async () => {
@@ -546,4 +584,20 @@ test('hearing status carries raw udp_packets + ssrc_updates', () => {
     l.includes('discord_hearing_status'));
   assert.ok(line2?.includes('udp_packets:unknown'), line2);
   assert.equal(conn2.__capadesHearingStats().udpPackets, null);
+});
+
+test('hallucination stock phrases + implausible density', async () => {
+  const { transcriptPlausible } = await import('../src/hearing.js');
+  assert.equal(cleanTranscript('Thank you so much.'), '');
+  assert.equal(cleanTranscript(
+    'That is my point. Thank you for watching.'),
+    'That is my point.');
+  assert.equal(cleanTranscript('See you next time.'), '');
+  // Fluent sentence from a 400ms noise tail: invented.
+  assert.equal(transcriptPlausible(
+    'the committee decided to postpone the hearing until ' +
+    'next Tuesday morning', 400), false);
+  assert.equal(transcriptPlausible(
+    'what topic is next for us', 2000), true);
+  assert.equal(transcriptPlausible('stop', 300), true);
 });

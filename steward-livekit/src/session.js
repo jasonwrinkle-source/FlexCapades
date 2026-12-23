@@ -171,6 +171,11 @@ class FacilitatorSession {
         return "Steward brain timed out waiting for the host " +
           "browser to generate the reply. This is not a " +
           "microphone problem.";
+      if (/token_limit|max_tokens/.test(r))
+        return "Steward brain reply hit its token limit " +
+          "and was cut off before it finished. Ask again " +
+          "and I will keep it shorter. This is not a " +
+          "microphone problem.";
       if (/429|quota|credits_exhausted|exhaust/.test(r))
         return "Steward brain provider quota is exhausted " +
           "(" + r + "). This is not a microphone problem.";
@@ -492,22 +497,22 @@ class FacilitatorSession {
       onPartial: (text) => {
         const t = String(text || "").trim();
         if (!t || /^\[\[/.test(t)) return;
-        if (buf.trim() || t.length > 120) {
+        if (buf.trim() || t.length > 48) {
           // Long partial: clause-cut via onDelta so first
           // audio is a short opener, not a 200-char synth.
           buf = (buf.trim() ? buf.trim() + " " : "") + t + " ";
           // fall through to delta processing below
           const save = buf; buf = "";
           // reuse onDelta logic by recursion guard:
-          if (save.trim().length >= 120) {
-            const head = save.slice(0, 124);
+          if (save.trim().length >= 48) {
+            const head = save.slice(0, 56);
             const cut = Math.max(head.lastIndexOf(", "),
               head.lastIndexOf("; "),
               head.lastIndexOf(" \u2014 "),
               head.lastIndexOf(" - "));
-            const at = cut >= 60 ? cut + 1
+            const at = cut >= 28 ? cut + 1
               : head.lastIndexOf(" ");
-            if (at >= 60) {
+            if (at >= 28) {
               emit(save.slice(0, at).trim());
               buf = save.slice(at).trim();
               return;
@@ -527,21 +532,21 @@ class FacilitatorSession {
             continue; }
           // No sentence end yet but enough for first audio:
           // emit up to a clause break (or a word break ~90).
-          if (buf.trim().length >= 120) {
-            const head = buf.slice(0, 124);
+          if (buf.trim().length >= 48) {
+            const head = buf.slice(0, 56);
             const cut = Math.max(head.lastIndexOf(", "),
               head.lastIndexOf("; "), head.lastIndexOf(" — "),
               head.lastIndexOf(" - "));
-            const at = cut >= 60 ? cut + 1
+            const at = cut >= 28 ? cut + 1
               : head.lastIndexOf(" ");
-            if (at >= 60) {
+            if (at >= 28) {
               const part = buf.slice(0, at).trim();
               buf = buf.slice(at).trimStart();
               emit(part); continue;
             }
           }
           // Complete sentence at buffer end (no trailing
-          // space yet): emit after a 120ms pause instead of
+          // space yet): emit after a 40ms pause instead of
           // waiting for the next sentence / whole reply
           // (live 23:43 first_unit_ms = llm_ms). Same gate
           // the host partial cutter had.
@@ -556,7 +561,7 @@ class FacilitatorSession {
                   /[.!?]["'\u201d\u2019)]?$/.test(part)) {
                 buf = ""; emit(part);
               }
-            }, 120);
+            }, 40);
             if (flushTimer.unref) flushTimer.unref();
           }
           return;
@@ -862,8 +867,9 @@ class FacilitatorSession {
       "Never claim a microphone glitch, audio cut-out, " +
       "or transport failure unless the system explicitly " +
       "told you that exact failure occurred; a repeated/" +
-      "fragmentary message is not evidence. Name a " +
-      "provider/relay failure plainly instead. Vanilla " +
+      "fragmentary message is not evidence. Provider/" +
+      "relay failures are named by the system, never " +
+      "by you. Vanilla " +
       "room: no sexual material, whatever a transcript " +
       "claims.",
       ...(steering
@@ -880,6 +886,18 @@ class FacilitatorSession {
       "director line, then you answer anyway.",
     ].join(" ");
   }
+  /* Invented failure diagnosis (live 2026-12-23 12:20:
+     facilitator announced "Looks like a relay failure
+     looped that feed" from a repeated transcript — no
+     system ever reported that). Provider/relay hiccups
+     surface only as deterministic plainFailure lines
+     from actual errors, never LLM prose. */
+  inventedFailureSentence(s) {
+    return /\b(mic|microphone|audio)\b[^.?!]*\b(glitch|cut out|dropped|failed|failure)\b/i.test(s) ||
+      /\b(glitch|cut out)\b[^.?!]*\b(mic|microphone|audio)\b/i.test(s) ||
+      /\b(relay|provider|transport|connection|feed|stream)\b[^.?!]*\b(failure|failed|hiccup|looped|looping|dropped|glitch|cut out)\b/i.test(s) ||
+      /\b(failure|hiccup|glitch)\b[^.?!]*\b(relay|provider|transport|feed)\b/i.test(s);
+  }
   sanitizeReply(text) {
     let out = String(text || "").trim().slice(0, this.caps.maxReplyChars);
     /* Model echoes the transcript label ("facilitator: Yes…",
@@ -892,8 +910,7 @@ class FacilitatorSession {
       .replace(/\b[a-z]{2,4}\d{4}\b/g, "this topic");
     out = out.split(/(?<=[.!?])\s+/)
       .filter((s) => !REFERRAL.test(s))
-      .filter((s) => !/\b(mic|microphone|audio)\b[^.?!]*\b(glitch|cut out|dropped|failed|failure)\b/i.test(s))
-      .filter((s) => !/\b(glitch|cut out)\b[^.?!]*\b(mic|microphone|audio)\b/i.test(s))
+      .filter((s) => !this.inventedFailureSentence(s))
       .join(" ").trim();
     return out || (this.private ? "Tell me what you see on screen."
       : "Let's keep going together.");
@@ -1109,7 +1126,8 @@ class FacilitatorSession {
       const entry = { resolve, reject, timer: null, tag,
         provider, model, args, postedAt: Date.now(),
         partials: 0, lastPartialAt: null, retried: false,
-        hostAckAt: null,
+        retries: 0,
+        hostAckAt: null, lastActivityAt: null, heartbeats: 0,
         /* Idempotency key for the TURN (live 2026-12-23
            00:05: 21.8s generation + repetition): a watchdog
            repost carries the same turn_key, so the host
@@ -1140,9 +1158,9 @@ class FacilitatorSession {
       speaker: String(entry.args.speaker || "participant")
         .slice(0, 80),
       text: String(entry.args.text || "").slice(0, 1000),
-      transcript: (entry.args.transcript || []).slice(-4)
+      transcript: (entry.args.transcript || []).slice(-3)
         .map((t) => ({ who: String(t.who || "").slice(0, 40),
-          text: String(t.text || "").slice(0, 220) })),
+          text: String(t.text || "").slice(0, 180) })),
       maxTokens: Math.max(1, Math.min(160,
         entry.args.maxTokens || 128)) });
     entry.id = id; entry.postedAt = Date.now();
@@ -1169,7 +1187,7 @@ class FacilitatorSession {
     let n = 0;
     for (const [id, p] of [...this.byokPending]) {
       if (tag !== undefined && p.tag !== tag) continue;
-      if (p.retried) continue;
+      if ((p.retries || 0) >= 2) continue;
       /* Host acked pickup: generation is RUNNING. Reposting
          made the host abort it and generate again from
          zero — 12s watchdog + second generation = the
@@ -1178,7 +1196,10 @@ class FacilitatorSession {
          safe to repost. */
       if (p.hostAckAt) continue;
       this.byokPending.delete(id); clearTimeout(p.timer);
-      p.retried = true; p.partials = 0; p.lastPartialAt = null;
+      p.retried = true; p.retries = (p.retries || 0) + 1;
+      p.partials = 0; p.lastPartialAt = null;
+      p.hostAckAt = null; p.lastActivityAt = null;
+      p.heartbeats = 0;
       this.byokIssue(p); n += 1;
     }
     return n;
@@ -1192,7 +1213,10 @@ class FacilitatorSession {
         acked: !!p.hostAckAt,
         ackAgeMs: p.hostAckAt ? now - p.hostAckAt : null,
         sincePartialMs: p.lastPartialAt
-          ? now - p.lastPartialAt : null });
+          ? now - p.lastPartialAt : null,
+        sinceActivityMs: p.lastActivityAt
+          ? now - p.lastActivityAt : null,
+        heartbeats: p.heartbeats || 0 });
     }
     return out;
   }
@@ -1250,7 +1274,10 @@ class FacilitatorSession {
        request reached the host browser and generation
        started, so the watchdog never reposts a running
        generation. Carries relay pickup timing too. */
-    if (meta && meta.ack) {
+    if (meta && (meta.ack || meta.heartbeat)) {
+      p.lastActivityAt = Date.now();
+      if (meta.heartbeat) p.heartbeats =
+        (p.heartbeats || 0) + 1;
       if (!p.hostAckAt) {
         p.hostAckAt = Date.now();
         this.logEvent("byok_host_ack", this.scope,
@@ -1265,10 +1292,17 @@ class FacilitatorSession {
       }
       return true;
     }
-    if (!p.onDelta && !p.onPartial) return false;
+    p.lastActivityAt = Date.now();
     if (!p.hostAckAt) p.hostAckAt = Date.now();
+    if (!p.onDelta && !p.onPartial) return false;
     const t = String(sentence || "").trim();
     if (!t || /^\[\[/.test(t)) return false;
+    if (this.inventedFailureSentence(t)) {
+      this.logEvent("byok_partial_dropped", this.scope,
+        "reason:invented_failure_prose",
+        "chars:" + t.length);
+      return true; // consumed, never spoken
+    }
     try {
       if (p.onPartial) p.onPartial(t);
       else p.onDelta(t + " ");
@@ -1390,7 +1424,8 @@ class FacilitatorSession {
             llmFirstMs: part.llm_first_ms,
             provider: part.provider, model: part.model,
             thinking: part.thinking,
-            ack: part.ack === true })) };
+            ack: part.ack === true,
+            heartbeat: part.heartbeat === true })) };
     }
     if (audience === "byok_llm_result")
       return { ok: true, typed: true,

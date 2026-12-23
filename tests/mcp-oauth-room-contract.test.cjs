@@ -15,12 +15,18 @@ const MCP_DIR = "site-tree/public_html/mcp";
    tool-schema.php (inline definitions) and tool-registry.php
    (scope+handler table); pins below read the three as one. */
 const mcp = readFileSync(`${MCP_DIR}/mcp.php`, "utf8")
+  + "\n" + readFileSync(`${MCP_DIR}/mcp-helpers-lib.php`, "utf8")
+  + "\n" + readFileSync(`${MCP_DIR}/mcp-room-tools-lib.php`, "utf8")
+  + "\n" + readFileSync(`${MCP_DIR}/mcp-record-tools-lib.php`, "utf8")
     + "\n" + readFileSync(`${MCP_DIR}/tool-schema.php`, "utf8")
     + "\n" + readFileSync(`${MCP_DIR}/tool-registry.php`, "utf8");
 /* Phase 2 slice D: lib.php seams (oauth/rooms/ratings) read as one. */
 const lib = readFileSync(`${MCP_DIR}/lib.php`, "utf8")
     + "\n" + readFileSync(`${MCP_DIR}/lib-oauth.php`, "utf8")
     + "\n" + readFileSync(`${MCP_DIR}/lib-rooms.php`, "utf8")
+    + "\n" + readFileSync(`${MCP_DIR}/lib-rooms-setup.php`, "utf8")
+    + "\n" + readFileSync(`${MCP_DIR}/lib-rooms-sync.php`, "utf8")
+    + "\n" + readFileSync(`${MCP_DIR}/lib-rooms-host.php`, "utf8")
     + "\n" + readFileSync(`${MCP_DIR}/lib-ratings.php`, "utf8");
 const room = readFileSync(`${MCP_DIR}/room.php`, "utf8");
 const mcpHt = readFileSync(`${MCP_DIR}/.htaccess`, "utf8");
@@ -255,6 +261,24 @@ test("packaging gate includes MCP tree and forbids secrets", () => {
     }
     assert.ok(packager.includes("mcp-private"), "gate forbids private state in tar");
     assert.ok(packager.includes("mcp/config.php"), "gate forbids config in tar");
+    // 2026-12-23 deploy wipe: private OAuth/mail store must recover
+    // from its last-good backup, and /mcp/oauth/* routes must alias.
+    assert.ok(lib.includes("cap_store_decode_file($file . '.bak')"),
+        "store read/update falls back to .bak");
+    assert.ok(mcp.includes("strpos($route, 'oauth/') === 0"),
+        "/mcp/oauth/* route alias");
+    // Main eager-OAuth (2026-12-23): bare /mcp/oauth is its own
+    // endpoint (401 unauth), not an alias prefix — a package built
+    // from a stale tree 404'd it live. Pin route + htaccess + aliases.
+    assert.ok(mcp.includes("case 'oauth':") && mcp.includes("$eagerAuth = true"),
+        "eager-OAuth /mcp/oauth endpoint");
+    assert.ok(lib.includes("CAP_ISSUER_ALIASES")
+        && lib.includes("https://capades.io/mcp/oauth"),
+        "oauth resource/issuer aliases");
+    const rootHt = readFileSync("site-tree/public_html/.htaccess", "utf8");
+    const mcpHt = readFileSync("site-tree/public_html/mcp/.htaccess", "utf8");
+    assert.ok(rootHt.includes("^mcp/oauth/?$"), "root htaccess oauth route");
+    assert.ok(mcpHt.includes("^(mcp/)?oauth/?$"), "mcp htaccess oauth route");
 });
 
 test("PHP structure sanity: balanced braces/parens outside strings/heredoc", () => {

@@ -31,6 +31,7 @@ const { joinVoiceChannel, createAudioPlayer, createAudioResource, AudioPlayerSta
 import { execFile, spawn } from 'node:child_process';
 import { hearingEnabled, pcm48StereoToWav16Mono,
   utteranceWorthTranscribing, cleanTranscript,
+  transcriptPlausible,
   whisperArgs, whisperAudioCtx, receiverFrozenDecision,
   attachDiscordHearing } from './hearing.js';
 // Preloaded, never dynamically imported inside speaking-start:
@@ -50,7 +51,10 @@ import { RecordingSession, recordingDirName, twoQrLinks, inviteOptions,
 import { DiscordBackupPoller, resolveBackupConfig, chunkForSpeech } from './backup-poller.js';
 import { chatSyncEnabled, formatRoomLine, isOwnSyncMessage,
   isSyncChannel, RateLimiter,
-  resolveTextChannelName } from './chat-sync.js';
+  resolveTextChannelName, NearDuplicateSyncFilter,
+  SUPPRESS_NOTIFICATIONS, pickSyncDestination,
+  SyncBatcher }
+  from './chat-sync.js';
 import { isSpeakableChannel, isStageChannel, findSpeakableChannel } from './voice-channel.js';
 import { createStewardSessionHandler } from './steward-session.js';
 import { BACKUP_SPEECH_VERSION, countListeners, waitForListener,
@@ -1174,9 +1178,17 @@ async function transcribePcm(pcm) {
       rmSync(dir, { recursive: true, force: true });
     }
   }
-  const text = cleanTranscript(out);
+  let text = cleanTranscript(out);
+  if (text && !transcriptPlausible(text, durationMs)) {
+    console.log('discord_hearing_discard',
+      'reason:implausible_transcript_density',
+      `duration_ms:${durationMs}`, `chars:${text.length}`,
+      `peak:${peak}`, `rms:${Math.round(rms)}`);
+    text = '';
+  }
   console.log('discord_hearing_transcribed',
     `duration_ms:${durationMs}`, `chars:${text.length}`,
+    `raw_chars:${String(out || '').trim().length}`,
     `peak:${peak}`, `rms:${Math.round(rms)}`,
     `stt_ms:${Date.now() - started}`, 'via:' + via,
     `audio_ctx:${whisperAudioCtx(durationMs)}`);
@@ -1219,9 +1231,9 @@ function attachHearing(conn, channel) {
     // fast silence ends loud/decayed/over-bot turns; an
     // unfinished-looking ending holds +380ms (700 total,
     // vs the old flat 550) for a continuation.
-    silenceMs: Number(process.env.CAPADES_HEARING_SILENCE_MS) || 320,
+    silenceMs: Number(process.env.CAPADES_HEARING_SILENCE_MS) || 240,
     endpointGraceMs:
-      Number(process.env.CAPADES_HEARING_ENDPOINT_GRACE_MS) || 380,
+      Number(process.env.CAPADES_HEARING_ENDPOINT_GRACE_MS) || 300,
     maxMs: Number(process.env.CAPADES_HEARING_MAX_MS) || 30000,
     createDecoder: () => new prism.opus.Decoder(
       { rate: 48000, channels: 2, frameSize: 960 }),
@@ -1231,7 +1243,8 @@ function attachHearing(conn, channel) {
       playing: botSpeakingUntil > Date.now(),
       since: botSpeakingSince, until: botSpeakingUntil }),
     interruptSpeech,
-    isEchoTranscript: t => recentSpeech.isEcho(t),
+    isEchoTranscript: (t, overBot) =>
+      recentSpeech.isEcho(t, { overBot }),
     transcribePcm,
     handleVoice: (ctx, turn) => {
       if (turn?.stage)
@@ -1365,6 +1378,12 @@ const chatSyncInLimiter = new RateLimiter(
 // these so one paste shows where a line died.
 const chatSyncCounts = { received: 0, posted: 0,
   failed: 0, dropped: 0 };
+// Loop-back guard: streamed partial (onLateSpeak) + final
+// remainder (speakLines) + typed-answer echo can mirror
+// the same facilitator sentence to Discord text more
+// than once. Same name+line inside 30s syncs once.
+const chatSyncOutRecent = new NearDuplicateSyncFilter(
+  { windowMs: 45000 });
 function logChatSyncState(state, ...rest) {
   if (chatSyncState === state) return;
   chatSyncState = state;
@@ -1468,47 +1487,58 @@ async function resolveChatSyncChannel(voiceChannel) {
 }
 // Room -> Discord text. Fire-and-forget from the poller;
 // failures log plainly, words never logged.
-async function syncRoomChatToDiscord({ name, text } = {}) {
-  if (!chatSyncOn) return;
-  const content = formatRoomLine(name, text);
+async function flushSyncBatch(lines) {
+  const content = lines.join('\n').slice(0, 1900);
   if (!content) return;
   const channel = chatSyncChannel ||
     await resolveChatSyncChannel(backupChannel);
-  if (!channel) return; // unavailable already logged
-  // Mirror to the text channel AND the voice channel's
-  // integrated chat (where people in voice type), deduped.
-  const destinations = [channel];
-  if (backupChannel && backupChannel.id !== channel.id &&
-      typeof backupChannel.send === 'function')
-    destinations.push(backupChannel);
+  // ONE silent destination (voice chat preferred): the
+  // old both-channels post doubled every mirror and its
+  // notification ping (Jason 2026-12-23 12:52).
+  const dest = pickSyncDestination(channel, backupChannel);
+  if (!dest) return; // unavailable already logged
   if (!chatSyncOutLimiter.allow()) {
     console.error('discord_chat_sync_out_dropped',
       'reason:rate_limited', `chars:${content.length}`);
     return;
   }
-  for (const dest of destinations) {
-    try {
-      const sent = await dest.send({ content,
-        allowedMentions: { parse: [] } });
-      if (sent?.id) {
-        chatSyncPostedIds.add(String(sent.id));
-        if (chatSyncPostedIds.size > 500)
-          chatSyncPostedIds.delete(
-            chatSyncPostedIds.values().next().value);
-      }
-      console.log('discord_chat_sync_out_posted',
-        'channel:' + dest.name,
-        `chars:${content.length}`,
-        `received:${chatSyncCounts.received}`,
-        `posted:${chatSyncCounts.posted}`);
-    } catch (e) {
-      chatSyncCounts.failed += 1;
-      console.error('discord_chat_sync_failed',
-        'reason:send_failed', 'channel:' + dest.name,
-        String(e.message || e),
-        `failed:${chatSyncCounts.failed}`);
+  try {
+    const sent = await dest.send({ content,
+      flags: SUPPRESS_NOTIFICATIONS,
+      allowedMentions: { parse: [] } });
+    if (sent?.id) {
+      chatSyncPostedIds.add(String(sent.id));
+      if (chatSyncPostedIds.size > 500)
+        chatSyncPostedIds.delete(
+          chatSyncPostedIds.values().next().value);
     }
+    console.log('discord_chat_sync_out_posted',
+      'channel:' + dest.name,
+      `chars:${content.length}`, `lines:${lines.length}`,
+      'silent:true',
+      `received:${chatSyncCounts.received}`,
+      `posted:${chatSyncCounts.posted}`);
+  } catch (e) {
+    chatSyncCounts.failed += 1;
+    console.error('discord_chat_sync_failed',
+      'reason:send_failed', 'channel:' + dest.name,
+      String(e.message || e),
+      `failed:${chatSyncCounts.failed}`);
   }
+}
+const chatSyncBatcher = new SyncBatcher({
+  windowMs: 1500,
+  onFlush: lines => { flushSyncBatch(lines).catch(() => {}); } });
+async function syncRoomChatToDiscord({ name, text } = {}) {
+  if (!chatSyncOn) return;
+  const ded = chatSyncOutRecent.filter(name, text);
+  for (const d of ded.dropped)
+    console.log('discord_chat_sync_out_dropped',
+      'reason:near_duplicate_recent', `chars:${d.length}`);
+  if (!ded.text) return;
+  const content = formatRoomLine(name, ded.text);
+  if (!content) return;
+  chatSyncBatcher.add(content);
 }
 // Group lines nobody could hear (empty/deafened channel, bot
 // muted) — replayed once when a listener joins/undeafens or the
@@ -1580,6 +1610,9 @@ async function joinBackupChannel(config) {
   const channel = await resolveBackupChannel(config);
   const conn = await ensureVoiceConnection(channel);
   const hearingAttached = attachHearing(conn, channel);
+  if (hearingEnabled() && !hearingAttached)
+    console.error('discord_hearing_attach_failed', channel.name,
+      'joined but hearing NOT attached; state relayed to app');
   startReceiverWatchdog();
   if (hearingEnabled() && !joinBackupChannel.noticed) {
     joinBackupChannel.noticed = true;
@@ -1647,7 +1680,8 @@ async function joinBackupChannel(config) {
     })().catch(e =>
       console.error('discord steward intro failed:', e.message));
   }
-  return channel;
+  return { channel: channel.name, joined: true,
+    hearing: hearingEnabled() ? !!hearingAttached : false };
 }
 async function startDiscordBackup() {
   let config;
@@ -1992,7 +2026,8 @@ async function startDiscordBackup() {
     onClaim: async ctx => {
       console.log('discord_chat_sync_claim',
         'room:' + ctx.room, 'scope:' + ctx.scope);
-      const channel = await joinBackupChannel(config);
+      const joined = await joinBackupChannel(config);
+      const channel = backupChannel;
       // Re-resolve chat sync on claim: a channel created or
       // permissions fixed since startup picks up here (log
       // only on state change).
@@ -2024,6 +2059,7 @@ async function startDiscordBackup() {
         answerText: JSON.stringify({ url,
           channel: channel.name, kind, at: Date.now() }),
         relayed: true });
+      return joined;
     },
     onCancel: async () => {
       if (backupPoller.sessions.size) return; // still claimed
@@ -2042,6 +2078,49 @@ async function startDiscordBackup() {
     },
   });
   backupPoller.start();
+  // Self-heal (Jason 2026-12-23 15:13 crapshoot): a live
+  // claim whose connection died/was destroyed/bot moved
+  // out of channel used to stay claimed-but-absent until
+  // a spoken line happened to rejoin — hearing dead, app
+  // none the wiser. Every 5s prove conn Ready + bot in
+  // channel + hearing attached; any gap marks join lost
+  // (visible in app) and the poller rejoins with backoff.
+  let selfHealBusy = false;
+  const selfHeal = setInterval(async () => {
+    if (selfHealBusy || !backupPoller || !backupChannel) return;
+    const ctx = backupPoller.activeWholeCtx?.();
+    if (!ctx || ctx.joinState !== 'joined') return;
+    if (recording?.session?.recording &&
+        recording.session.channelId === backupChannel.id) return;
+    const conn = getVoiceConnection(backupChannel.guild.id);
+    const me = backupChannel.guild.members.me;
+    const inChannel = me?.voice?.channelId === backupChannel.id;
+    const ready = conn?.state?.status ===
+      VoiceConnectionStatus.Ready;
+    if (ready && inChannel) {
+      if (hearingEnabled() && !conn.__capadesHearingStats) {
+        console.error('discord_hearing_missing_on_ready_conn',
+          backupChannel.name, 'reattaching');
+        const ok = attachHearing(conn, backupChannel);
+        ctx.hearingAttached = !!ok;
+        backupPoller.emitDiscordState(ctx, 'joined');
+      }
+      return;
+    }
+    selfHealBusy = true;
+    try {
+      console.error('discord_state_self_heal',
+        backupChannel.name,
+        'conn:' + (conn?.state?.status || 'none'),
+        'bot_in_channel:' + inChannel,
+        'action:mark_join_lost_rejoin');
+      backupPoller.markJoinLost(ctx,
+        !conn ? 'no_connection'
+          : !ready ? 'conn_' + conn.state.status
+          : 'bot_not_in_channel');
+    } finally { selfHealBusy = false; }
+  }, 5000);
+  selfHeal.unref?.();
   console.log('discord backup claiming transport=discord assignments; ' +
     (sessionHandler
       ? (sessionHandler.llmConfigured
@@ -2135,7 +2214,8 @@ client.on('messageCreate', async msg => {
       'Discord participant';
     const r = await backupPoller.handleDiscordText(ctx,
       { text, name, userId: msg.author?.id,
-        messageId: msg.id });
+        messageId: msg.id,
+        at: msg.createdTimestamp || Date.now() });
     if (r?.ok && !r.duplicate) {
       chatSyncCounts.posted += 1;
       console.log('discord_chat_sync_posted', where,

@@ -60,6 +60,19 @@ test("transcript seam: thread scope + empty state", () => {
     /Nothing yet/);
 });
 
+test("transcript seam: consecutive duplicate loop collapses", () => {
+  const s = session();
+  s.roomMessages = [
+    { at: 4000, name: "Guest", text: "same line" },
+    { at: 4001, name: "Guest", text: "same line" },
+    { at: 4002, name: "Guest", text: "same line" },
+    { at: 4003, name: "Guest", text: "other" },
+    { at: 4004, name: "Guest", text: "same line" }];
+  const texts = makeApi([]).transcriptFeedEntries(s)
+    .map((e) => e.text);
+  assert.equal(texts.filter((t) => t === "same line").length, 2);
+});
+
 test("transcript seam: bundle order x2; body moved from room", () => {
   const build = fs.readFileSync("app/data/build-bundle.py", "utf8");
   assert.equal((build.match(
@@ -74,4 +87,84 @@ test("transcript seam: bundle order x2; body moved from room", () => {
   assert.ok(!/function transcriptFeedEntries\(/.test(roomSrc));
   assert.ok(!/function transcriptFeedHtml\(/.test(roomSrc));
   assert.match(roomSrc, /transcriptFeedHtml: transcriptFeedHtml/);
+});
+
+
+test("transcript seam: facilitator near-duplicate echo collapses, longer kept", () => {
+  const s = session();
+  s._typedGroupAnswers = [{ id: "a1", at: 5000,
+    text: "That sounds like a real turning point for you." }];
+  s.roomMessages = [
+    { at: 5001, name: "Facilitator", facilitator: true,
+      text: "That sounds like a genuine turning point for you tonight." },
+    { at: 5002, name: "Guest", text: "hmm" }];
+  const texts = makeApi([]).transcriptFeedEntries(s)
+    .filter((e) => e.who === "Facilitator")
+    .map((e) => e.text);
+  assert.equal(texts.length, 1);
+});
+
+test("transcript seam: unknown stamp last, stable equal stamps", () => {
+  const s = { roomMessages: [
+    { at: 1766500005000, name: "Guest", text: "first at five" },
+    { name: "Facilitator", facilitator: true,
+      text: "no stamp line" },
+    { at: 1766500005000, name: "Guest", text: "second at five" },
+    { at: 1766500004000, name: "Guest", text: "earlier" }] };
+  const texts = makeApi([]).transcriptFeedEntries(s)
+    .map((e) => e.text);
+  assert.deepEqual(texts, ["earlier", "first at five",
+    "second at five", "no stamp line"]);
+});
+
+test("transcript seam: Discord-voice echo of facilitator suppressed", () => {
+  const s = { roomMessages: [
+    { at: 1766500005000, name: "Facilitator", facilitator: true,
+      text: "That sounds like a real turning point for you." },
+    { at: 1766500006000, name: "Jason", voice: true,
+      text: "sounds like a real turning point" },
+    { at: 1766500007000, name: "Jason", voice: true,
+      text: "what about orange dice tonight" }] };
+  const texts = makeApi([]).transcriptFeedEntries(s)
+    .map((e) => e.text);
+  assert.equal(texts.length, 2);
+  assert.match(texts[1], /orange dice/);
+});
+
+test("transcript seam: longer final keeps its own time slot", () => {
+  const s = { roomMessages: [
+    { at: 1766500005000, name: "Facilitator", facilitator: true,
+      text: "That sounds like a real turning point." },
+    { at: 1766500006000, name: "Jason", voice: true,
+      text: "hmm wait" },
+    { at: 1766500007000, name: "Facilitator", facilitator: true,
+      text: "That sounds like a real turning point for you tonight." }] };
+  const texts = makeApi([]).transcriptFeedEntries(s)
+    .map((e) => e.text);
+  assert.deepEqual(texts, ["hmm wait",
+    "That sounds like a real turning point for you tonight."]);
+});
+
+test("transcript: worker fragments inside typed final collapse", () => {
+  // Live 15:52: worker partials "being a better player?" /
+  // "Take your time..." / "Stepping behind..." each showed
+  // beside the typed final containing them all.
+  const api = makeApi([]);
+  const full = "What does GMing teach you about being a " +
+    "better player? Take your time, Jason. Stepping " +
+    "behind the " +
+    "screen often shows you just how much work goes into " +
+    "pacing the world. Does knowing the prep burden make " +
+    "you play differently?";
+  const s = { comments: [], myPrivateAsks: [],
+    roomMessages: [], whispers: [], myFlowQuestions: [],
+    _workerFacilitatorLines: [
+      { id: "w1", at: 1700000000000, text: "being a better player?" },
+      { id: "w2", at: 1700000001000, text: "Take your time, Jason." },
+      { id: "w3", at: 1700000001000,
+        text: "Stepping behind the screen often shows you " +
+          "just how much work goes into pacing the world." } ],
+    _typedGroupAnswers: [{ id: "t1", at: 1700000001000, text: full }] };
+  const entries = api.transcriptFeedEntries(s);
+  assert.deepEqual(entries.map((e) => e.text), [full]);
 });

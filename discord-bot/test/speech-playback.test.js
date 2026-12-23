@@ -7,7 +7,7 @@ import {
   UnheardLineQueue, minPlayingMs, maxPlayingMs,
   RecentSpeechDedupe, mergeTinyChunks, padWavSilence,
   redactVoiceDebug, stripStreamedPrefix, StreamCoalescer,
-  wavDurationMs,
+  wavDurationMs, nearDuplicateSentence,
 } from '../src/speech-playback.js';
 
 const human = (id, voice = {}) => ({ id, user: { id, bot: false },
@@ -15,7 +15,7 @@ const human = (id, voice = {}) => ({ id, user: { id, bot: false },
 const bot = id => ({ id, user: { id, bot: true }, voice: {} });
 
 test('speech build stamp exists for old-zip detection', () => {
-  assert.match(BACKUP_SPEECH_VERSION, /udp-proof-31/);
+  assert.match(BACKUP_SPEECH_VERSION, /transcript-order-39/);
 });
 
 test('listeners: bots and deafened humans cannot hear', () => {
@@ -268,7 +268,7 @@ test('playAndWait holds drain margin after idle', async () => {
   assert.equal(r.drainMs, 250);
 });
 
-test('dedupe exact-only + echo detection', () => {
+test('dedupe fuzzy near-duplicate + echo detection', () => {
   const d = new RecentSpeechDedupe();
   const a = d.filterWithDropped(
     ['Chrono Trigger holds up best for me'], 'facilitator');
@@ -276,10 +276,18 @@ test('dedupe exact-only + echo detection', () => {
   const b = d.filterWithDropped(
     ['Chrono Trigger holds up best for me',
      'Chrono Trigger holds up best for you'], 'facilitator');
-  assert.equal(b.dropped.length, 1);
-  assert.equal(b.kept.length, 1);
+  // One word different is the live 12:36 vocal repeat:
+  // both drop, neither re-speaks.
+  assert.equal(b.dropped.length, 2);
+  assert.equal(b.kept.length, 0);
   assert.equal(d.isEcho('chrono trigger holds up best'), true);
   assert.equal(d.isEcho('what about orange dice tonight'), false);
+  // Mangled echo over the bot: lower bar, else it barges
+  // in and cuts the reply off.
+  assert.equal(d.isEcho('chrono trigger holds banana split',
+    { overBot: true }), true);
+  assert.equal(d.isEcho('chrono trigger holds banana split'),
+    false);
 });
 
 test('voice debug redaction strips session secrets', () => {
@@ -366,7 +374,16 @@ test('sentence dedupe across paragraph units, no repeat', () => {
   const c = d.filterWithDropped(
     ['Yes. Here is the short answer first.'], 'facilitator');
   assert.deepEqual(c.kept, ['Yes.'],
-    'short interjection never deduped');
+    'new short interjection kept');
+  // Say-a-word duplication: streamed 1-word sentence then
+  // final repeats it — exact repeat drops.
+  const e = new RecentSpeechDedupe();
+  e.filterWithDropped(['Orange.'], 'facilitator');
+  const f = e.filterWithDropped(
+    ['Orange. And then the discussion continues here.'],
+    'facilitator');
+  assert.deepEqual(f.kept,
+    ['And then the discussion continues here.']);
 });
 
 test('echo: paragraph echo spanning sentences is echo', () => {
@@ -428,4 +445,47 @@ test('wavDurationMs + default pad protects the tail', () => {
   assert.ok(wavDurationMs(padded) >= 1300,
     'head+tail pad at least 300ms, got ' +
     wavDurationMs(padded));
+});
+
+
+test('fuzzy dedupe: near-duplicate final does not re-speak', () => {
+  const d = new RecentSpeechDedupe({ windowMs: 90000 });
+  const first = d.filterWithDropped(
+    ['That sounds like a real turning point for you.'],
+    'facilitator');
+  assert.equal(first.kept.length, 1);
+  // Final whole reply, one word changed + new sentence:
+  const second = d.filterWithDropped(
+    ['That sounds like a genuine turning point for you. ' +
+     'What changed first?'], 'facilitator');
+  assert.deepEqual(second.kept, ['What changed first?']);
+  assert.equal(second.dropped.length, 1);
+  // Clause-cut partial then full sentence:
+  const d2 = new RecentSpeechDedupe({ windowMs: 90000 });
+  d2.filterWithDropped(
+    ['I hear how much this matters'], 'facilitator');
+  assert.deepEqual(d2.filterWithDropped(
+    ['I hear how much this matters to you tonight.'],
+    'facilitator').kept, []);
+  // Genuinely new sentence sharing topic words survives:
+  assert.equal(nearDuplicateSentence(
+    'What changed first for you tonight?',
+    'That sounds like a real turning point for you.'),
+    false);
+  // Short interjections exact only:
+  assert.equal(nearDuplicateSentence('Yes.', 'Yes please.'),
+    false);
+});
+
+test('echo: short fragment over bot is echo, human words pass', () => {
+  const d = new RecentSpeechDedupe();
+  d.filterWithDropped(
+    ['That sounds like a real turning point for you tonight.'],
+    'facilitator');
+  assert.equal(d.isEcho('real turning point',
+    { overBot: true }), true);
+  assert.equal(d.isEcho('orange dice tonight',
+    { overBot: true }), false);
+  // Not over the bot: short repeat may be testimony.
+  assert.equal(d.isEcho('real turning point'), false);
 });

@@ -187,7 +187,7 @@ assert.match(room, /data-room-mod-mute/,
 // urgent/actionable only, full roster in Stager.
 assert.match(room, /Needs attention \/ Recent speakers/);
 assert.match(room, /data-room-all-people-stager/);
-assert.match(room, /All people in Stager/);
+assert.match(room, /Show all in Stager/);
 assert.match(room, /switching views does not leave or end the room/);
 assert.match(stager, /Full roster moderation lives here; Session shows urgent\/recent only/);
 assert.match(stager, /roomApi\.membersHtml\(psess, null\)/,

@@ -62,7 +62,7 @@ function makeLivekit(ui, posts, parked) {
   });
 }
 
-test("app: transport defaults discord, explicit livekit preserved", async () => {
+test("app: transport defaults local, explicit choices preserved", async () => {
   const posts = [];
   const s = { role: "host", me: "seat-a", code: "ROOM1",
     voice: { sessionId: "sess1" }, members: { "seat-a": {} },
@@ -70,10 +70,14 @@ test("app: transport defaults discord, explicit livekit preserved", async () => 
   const ui = { session: s,
     voiceHost: { sessionId: "sess1", secret: "hostsecret" } };
   const api = makeLivekit(ui, posts);
-  assert.equal(api.voiceTransport(), "discord");
+  assert.equal(api.voiceTransport(), "local");
   await api.relayVoiceConsent(s);
   assert.equal(posts.at(-1).action, "assignment_update");
-  assert.equal(posts.at(-1).transport, "discord");
+  assert.equal(posts.at(-1).transport, "local");
+  assert.equal(api.queueTypedAsk({ id: "q1", text: "hi" }),
+    false, "local only queues no worker ask");
+  api.setVoiceTransport("discord");
+  assert.equal(api.voiceTransport(), "discord");
   api.setVoiceTransport("livekit");
   assert.equal(api.voiceTransport(), "livekit");
   api.setVoiceTransport("discord");
@@ -84,7 +88,7 @@ test("app: transport defaults discord, explicit livekit preserved", async () => 
   await new Promise((r) => setImmediate(r));
   assert.equal(posts.at(-1).transport, "discord");
   api.setVoiceTransport("bogus");
-  assert.equal(api.voiceTransport(), "livekit");
+  assert.equal(api.voiceTransport(), "local");
 });
 
 test("app: 429/quota errors point at Discord voice", () => {
@@ -97,7 +101,7 @@ test("app: 429/quota errors point at Discord voice", () => {
     "Voice join refused.");
 });
 
-test("app: segmented service selector, selected setup only, Discord default", () => {
+test("app: segmented service selector, selected setup only, Local only default", () => {
   const ui = {};
   const stub = () => null;
   const api = renderMod.create({
@@ -124,19 +128,26 @@ test("app: segmented service selector, selected setup only, Discord default", ()
     voiceConsentSeatVeiled: () => false,
     PRIVATE_MIX_MODES: []
   });
-  // No saved choice: Discord default (no user setup).
+  // No saved choice: Local only default (Jason 2026-12-23).
   let html = api.voiceSetupHtml(false, false,
     "<livekit-bridge>", { role: "host" }, true);
   assert.doesNotMatch(html, /backup/i);
   assert.match(html,
-    /data-room-voice-service-selector[\s\S]*data-room-voice-transport="discord" aria-pressed="true" disabled[\s\S]*>Discord<\/button>[\s\S]*data-room-voice-transport="livekit" aria-pressed="false"[\s\S]*>LiveKit<\/button>/,
-    "segmented Discord|LiveKit selector, Discord default");
+    /data-room-voice-service-selector[\s\S]*data-room-voice-transport="local" aria-pressed="true" disabled[\s\S]*>Local only<\/button>[\s\S]*data-room-voice-transport="discord" aria-pressed="false"[\s\S]*>Discord<\/button>[\s\S]*data-room-voice-transport="livekit" aria-pressed="false"[\s\S]*>LiveKit<\/button>/,
+    "segmented Local only|Discord|LiveKit selector, Local default");
+  assert.match(html, /data-room-voice-local-setup/);
   assert.doesNotMatch(html,
-    /data-room-voice-service=|data-room-voice-services>|<strong>Discord voice<\/strong>|<strong>LiveKit voice<\/strong>/,
-    "no spelled-out parallel service blocks");
+    /LiveKit connection|<livekit-bridge>|Join the Discord|data-room-voice-voices-row/,
+    "Local only: no worker setup or voices rendered");
+  // Explicit Discord choice preserved; only its setup shows.
+  ui._voiceTransport = "discord";
+  html = api.voiceSetupHtml(false, false,
+    "<livekit-bridge>", { role: "host" }, true);
+  assert.match(html,
+    /data-room-voice-transport="discord" aria-pressed="true" disabled/);
   assert.match(html, /data-room-voice-discord-setup/);
   assert.match(html, /Join the Discord voice channel/);
-  assert.match(html, /Discord voice selected/);
+  assert.match(html, /waiting for bot to claim and join/);
   assert.doesNotMatch(html,
     /LiveKit connection|<livekit-bridge>|data-room-livekit-voice=/,
     "Discord selected: no LiveKit setup rendered");
@@ -183,8 +194,8 @@ test("app: segmented service selector, selected setup only, Discord default", ()
     "../app/js/modules/10h15-sentinel-livekit.js"), "utf8");
   assert.match(lk, /brainRelayFields/);
   assert.match(lk, /livekit_facilitator_voice/);
-  assert.match(lk, /ui\._voiceTransport = "discord"/,
-    "Discord is the no-saved-choice default");
+  assert.match(lk, /ui\._voiceTransport = "local"/,
+    "Local only is the no-saved-choice default");
   const php = fs.readFileSync(path.join(__dirname,
     "../site-tree/public_html/hosted/api/voice-token.php"),
     "utf8");
@@ -235,7 +246,20 @@ test("app: segmented service selector, selected setup only, Discord default", ()
   assert.doesNotMatch(toggle + lkToggle,
     /data-room-voice-transport|Use Discord voice|Use LiveKit voice/,
     "no Discord/LiveKit selector buttons in Session");
-  assert.match(toggle, /Using Discord voice/);
+  // Selection is not presence (Jason 2026-12-23 15:13):
+  // no bot state relayed yet = waiting line, not a claim
+  // she is there; joined+hearing state names it plainly.
+  assert.match(toggle, /waiting for bot to claim and join/);
+  ui._voiceTransport = "discord";
+  ui._discordState = { state: "joined", hearing: true,
+    channel: "General", attempt: 1, at: Date.now() };
+  assert.match(api.voiceHtml({ role: "host" }, "controls"),
+    /bot in General, hearing/);
+  ui._discordState = { state: "join_failed", hearing: null,
+    channel: "General", attempt: 2, at: Date.now() };
+  assert.match(api.voiceHtml({ role: "host" }, "controls"),
+    /bot join failed, retrying/);
+  delete ui._discordState;
   assert.match(html, /data-room-voice-service-selector/,
     "selector's one home is Stager setup");
   assert.equal(
@@ -524,4 +548,21 @@ test("app: BYOK partial cutter streams first sentence at sentence end", async ()
     "And the detail follows."],
     "sentence with trailing space emits immediately");
   cutter.dispose();
+});
+
+test("app: BYOK heartbeat + generation cap starts at generation", () => {
+  // Live 2026-12-23 14:39: heard, reply timed out before
+  // finishing. Ack preceded key migration/broker status;
+  // the 11s cap ran during that preamble and its abort
+  // was swallowed. Heartbeats prove activity to the
+  // watchdog; cap arms only when generation starts.
+  const fs = require("node:fs");
+  const path = require("node:path");
+  const livekit = fs.readFileSync(path.join(__dirname, "..",
+    "app/js/modules/10h15-sentinel-livekit.js"), "utf8");
+  assert.match(livekit, /heartbeat: true, text: ""/);
+  assert.match(livekit, /armGenTimer\(\);\s+return gen\(\);/);
+  assert.match(livekit, /genTimedOut = true;/);
+  assert.match(livekit,
+    /if \(!genTimedOut && byokAbort !== ctl\)/);
 });

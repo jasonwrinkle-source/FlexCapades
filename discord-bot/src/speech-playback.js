@@ -19,7 +19,7 @@
 // Bump on every speech-path change; bot.js logs it at startup and
 // backup start. If Jason's container log lacks this line (or shows
 // an older stamp), he is running an old zip/image — rebuild.
-export const BACKUP_SPEECH_VERSION = '2026-12-23-udp-proof-31';
+export const BACKUP_SPEECH_VERSION = '2026-12-23-endpoint-hold-40';
 
 // Voice-gateway debug lines carry live session material
 // (token, secret_key, session_id) — live 2026-12-22 23:21
@@ -34,6 +34,55 @@ export function redactVoiceDebug(msg) {
       '$1"[redacted]"')
     .replace(/\b(token|secret_key|secretKey|session_id|sessionId|secret|key)\b(\s*[:=]\s*)\S+/gi,
       '$1$2[redacted]');
+}
+
+
+// Fuzzy near-duplicate sentences (live 2026-12-23 12:36:
+// facilitator echoed/duplicated "more or less" in Discord
+// transcript AND vocally). Streamed partials are sanitized
+// sentence-by-sentence, the final whole reply sanitized as
+// one text: a word dropped/added/reordered, punctuation or
+// a truncated clause tail makes exact dedupe miss and the
+// same thought speaks + mirrors twice. Near-duplicate =
+// normalized equal, one a word-prefix of the other (clause
+// cut), or strong token overlap. Short lines (<3 words)
+// only match exactly, so "Yes." / "Thank you." interjections
+// are never fuzzy-swallowed.
+export function normWords(text) {
+  return String(text || '').toLowerCase()
+    .replace(/[^a-z0-9']+/g, ' ').trim().split(/\s+/)
+    .filter(Boolean);
+}
+export function splitSentences(text) {
+  return String(text || '').match(
+    /[^.!?]+[.!?]+["'\u201d\u2019)]?\s*|[^.!?]+$/g)
+    ?.map(x => x.trim()).filter(Boolean) || [];
+}
+export function nearDuplicateSentence(a, b) {
+  const wa = Array.isArray(a) ? a : normWords(a);
+  const wb = Array.isArray(b) ? b : normWords(b);
+  if (!wa.length || !wb.length) return false;
+  if (wa.join(' ') === wb.join(' ')) return true;
+  const [short, long] = wa.length <= wb.length
+    ? [wa, wb] : [wb, wa];
+  if (short.length < 3) return false;
+  // Clause-cut prefix: streamed fragment is the head of
+  // the final sentence (allow last word partial-cut).
+  if (short.every((w, i) => long[i] === w ||
+      (i === short.length - 1 && long[i] &&
+        (long[i].startsWith(w) || w.startsWith(long[i])))))
+    return true;
+  const counts = new Map();
+  for (const w of wb) counts.set(w, (counts.get(w) || 0) + 1);
+  let hit = 0;
+  for (const w of wa) {
+    const n = counts.get(w) || 0;
+    if (n > 0) { hit += 1; counts.set(w, n - 1); }
+  }
+  // Strong overlap of the longer sentence, or near-total
+  // containment of the shorter inside the longer.
+  return hit / Math.max(wa.length, wb.length) >= 0.7 ||
+    (short.length >= 5 && hit / short.length >= 0.9);
 }
 
 // Remainder-only strip: streamed clauses speak live, then
@@ -75,11 +124,9 @@ export function stripStreamedPrefix(finalText, streamedTexts) {
       ?.map(x => x.trim()).filter(Boolean) || [];
     const rest = sents.filter(sent => {
       const w = norm(sent);
-      if (w.length < 3) return true;
-      const set = new Set(w);
-      return !streamedSents.some(pw => pw.length &&
-        pw.filter(x => set.has(x)).length /
-          Math.max(w.length, pw.length) >= 0.8);
+      if (w.length < 1) return false;
+      return !streamedSents.some(pw =>
+        nearDuplicateSentence(w, pw));
     });
     const sentRest = rest.join(' ').trim();
     return wordRest !== null &&
@@ -109,7 +156,9 @@ export class StreamCoalescer {
     if (!text) return;
     if (!this.emittedFirst && !this.pending &&
         (/[.!?]["'\u201d\u2019)]?$/.test(text) ||
-         text.length >= 60)) {
+         text.length >= 40 ||
+         (text.length >= 28 &&
+          /[,;:\u2014-]["'\u201d\u2019)]?$/.test(text)))) {
       // First unit is a complete sentence (Jason 23:30);
       // a phrase fragment waits and merges into its
       // sentence instead of speaking as a phrase.
@@ -548,6 +597,7 @@ export class RecentSpeechDedupe {
   constructor({ windowMs = 25000, now = () => Date.now() } = {}) {
     this.windowMs = windowMs; this.now = now;
     this.seen = new Map(); // key -> at
+    this.entries = []; // {voice, words, at} fuzzy layer
   }
   key(text, voice) {
     return (voice || 'facilitator') + '\n' + String(text || '')
@@ -558,6 +608,8 @@ export class RecentSpeechDedupe {
     const at = this.now();
     for (const [k, t] of this.seen)
       if (at - t > this.windowMs) this.seen.delete(k);
+    this.entries = this.entries.filter(
+      e => at - e.at <= this.windowMs);
     for (const c of chunks || []) {
       // Sentence-level (live 23:38 repeating herself): a
       // streamed opening sentence reappears inside the
@@ -572,10 +624,18 @@ export class RecentSpeechDedupe {
         const k = this.key(sent, voice);
         const words = k.split('\n')[1]?.split(' ')
           .filter(Boolean).length || 0;
-        if (words >= 3 && this.seen.has(k)) {
+        const sentWords = normWords(sent);
+        if (words >= 1 && (this.seen.has(k) ||
+            this.entries.some(e => e.voice ===
+              (voice || 'facilitator') &&
+              nearDuplicateSentence(sentWords, e.words)))) {
           dropped.push(sent); continue;
         }
-        if (words >= 3) this.seen.set(k, at);
+        if (words >= 1) {
+          this.seen.set(k, at);
+          this.entries.push({ voice: voice || 'facilitator',
+            words: sentWords, at });
+        }
         fresh.push(sent);
       }
       if (fresh.length) kept.push(fresh.join(' '));
@@ -587,19 +647,37 @@ export class RecentSpeechDedupe {
   // not a person — routing it interrupts queued speech and
   // generates a reply to itself. Token overlap >= 70% of the
   // transcript's distinct tokens (min 4) against one chunk.
-  isEcho(text) {
+  isEcho(text, opts = {}) {
+    // Over-bot: mangled speaker echo overlaps less; a
+    // missed echo barges in and cuts the reply off
+    // (live cutoffs 2026-12-23). Lower bar only while
+    // the bot is actually speaking.
+    const singleBar = opts.overBot ? 0.5 : 0.7;
+    const unionBar = opts.overBot ? 0.6 : 0.8;
     const toks = [...new Set(String(text || '').toLowerCase()
       .replace(/[^a-z0-9]+/g, ' ').trim().split(' ')
       .filter(t => t.length > 2))];
-    if (toks.length < 4) return false;
     const at = this.now();
     const union = new Set();
+    for (const [k, t] of this.seen) {
+      if (at - t > this.windowMs) continue;
+      for (const w of (k.split('\n')[1]?.split(' ') || []))
+        union.add(w);
+    }
+    // Short echo fragment over the bot ("turning point
+    // tonight" from her own sentence) used to pass as a
+    // human line: every content token just spoken, while
+    // she is speaking, is echo. Explicit interrupts are
+    // checked by the caller before this gate matters.
+    if (toks.length < 4)
+      return !!(opts.overBot && toks.length >= 2 &&
+        toks.every(x => union.has(x)));
     for (const [k, t] of this.seen) {
       if (at - t > this.windowMs) continue;
       const spoken = new Set(k.split('\n')[1]?.split(' ') || []);
       for (const w of spoken) union.add(w);
       const hit = toks.filter(x => spoken.has(x)).length;
-      if (hit / toks.length >= 0.7) return true;
+      if (hit / toks.length >= singleBar) return true;
     }
     // Paragraph units (live 23:52 cut-off): speaker echo of
     // a whole paragraph transcribes as several sentences,
@@ -612,7 +690,7 @@ export class RecentSpeechDedupe {
     // reuses topic words is never swallowed here.
     if (toks.length >= 8) {
       const hit = toks.filter(x => union.has(x)).length;
-      if (hit / toks.length >= 0.8) return true;
+      if (hit / toks.length >= unionBar) return true;
     }
     return false;
   }
@@ -629,5 +707,5 @@ export class RecentSpeechDedupe {
     }
     return kept;
   }
-  clear() { this.seen.clear(); }
+  clear() { this.seen.clear(); this.entries = []; }
 }

@@ -4,7 +4,9 @@ import {
   ROOM_ORIGIN_TAG, chatSyncEnabled, formatRoomLine,
   isOriginTagged, isOwnSyncMessage, isSyncableRoomLine,
   RateLimiter, resolveTextChannelName, syncChannelIds,
-  isSyncChannel,
+  isSyncChannel, NearDuplicateSyncFilter,
+  SUPPRESS_NOTIFICATIONS, pickSyncDestination,
+  SyncBatcher,
 } from '../src/chat-sync.js';
 import {
   DiscordBackupPoller, DEFAULT_VOICE_TOKEN_URL,
@@ -357,3 +359,45 @@ test('poller: no session_id -> chat_sync_failed named',
       l.includes('discord_backup_typed_unroutable')),
       logs.join('\n'));
   });
+
+
+test('sync filter: partial+final near-duplicate mirrors remainder only', () => {
+  const f = new NearDuplicateSyncFilter({ windowMs: 45000 });
+  assert.equal(f.filter('Facilitator',
+    'That sounds like a real turning point for you.').text,
+    'That sounds like a real turning point for you.');
+  const second = f.filter('Facilitator',
+    'That sounds like a genuine turning point for you. ' +
+    'What changed first?');
+  assert.equal(second.text, 'What changed first?');
+  assert.equal(second.dropped.length, 1);
+  // Whole near-duplicate drops entirely; other speaker unaffected.
+  assert.equal(f.filter('Facilitator',
+    'What changed first?').text, null);
+  assert.equal(f.filter('Jason',
+    'What changed first?').text, 'What changed first?');
+});
+
+
+test('silent single-destination batched mirror (ping fix)', () => {
+  assert.equal(SUPPRESS_NOTIFICATIONS, 4096);
+  const text = { id: 't', send() {} };
+  const voice = { id: 'v', send() {} };
+  assert.equal(pickSyncDestination(text, voice), voice);
+  assert.equal(pickSyncDestination(text, null), text);
+  assert.equal(pickSyncDestination(null, null), null);
+  const flushed = [];
+  let timerFn = null;
+  const b = new SyncBatcher({ windowMs: 1500,
+    onFlush: lines => flushed.push(lines),
+    setTimer: fn => { timerFn = fn; return 1; },
+    clearTimer: () => {} });
+  b.add('[room] Facilitator: one');
+  b.add('[room] Facilitator: two');
+  assert.equal(flushed.length, 0, 'burst held for batch');
+  timerFn();
+  assert.deepEqual(flushed,
+    [['[room] Facilitator: one',
+      '[room] Facilitator: two']],
+    'one Discord message per burst');
+});

@@ -69,10 +69,67 @@ export function utteranceWorthTranscribing({ durationMs, peak, rms }) {
 }
 
 const HALLUCINATIONS = new Set([
-  'thank you', 'thanks for watching', 'thank you for watching',
-  'please subscribe', 'subscribe', 'you', 'bye', 'okay', 'ok',
+  'thank you', 'thank you so much', 'thanks', 'thanks for watching',
+  'thank you for watching', 'thanks for listening',
+  'thank you for listening', 'please subscribe', 'subscribe',
+  'like and subscribe', 'please like and subscribe',
+  'see you next time', 'see you in the next video',
+  'subtitles by the amara org community', 'amara org',
+  'copyright', 'all rights reserved', 'you', 'bye', 'okay', 'ok',
   'blank audio', 'silence', 'music', 'applause', 'laughter',
+  'foreign', 'speaking foreign language',
 ]);
+// Whisper loop-back (live 2026-12-23 12:20 CST): one
+// Discord utterance transcribed as the same full sentence
+// ~10 times inside a single transcript entry. The old
+// guard only caught 1-2 unique words. Collapse a run of
+// >=3 consecutive identical sentences (plus a trailing
+// partial prefix of it) to one; a deliberate double
+// repeat for emphasis survives. Also collapse a word
+// cycle repeated >=3 times covering most of the text
+// (no-punctuation loop).
+export function collapseRepeatedSentences(text) {
+  const sents = String(text || '').match(
+    /[^.!?]+[.!?]+["'\u201d\u2019)]?\s*|[^.!?]+$/g)
+    ?.map(x => x.trim()).filter(Boolean) || [];
+  if (sents.length >= 3) {
+    const key = s => s.toLowerCase()
+      .replace(/[^a-z0-9]+/g, ' ').trim();
+    const out = [];
+    for (let i = 0; i < sents.length;) {
+      let j = i + 1;
+      while (j < sents.length &&
+          key(sents[j]) === key(sents[i])) j++;
+      const run = j - i;
+      if (run >= 3) {
+        out.push(sents[i]);
+        // Trailing partial prefix of the looped sentence
+        // is loop tail, not new speech.
+        if (j < sents.length &&
+            key(sents[i]).startsWith(key(sents[j])) &&
+            key(sents[j]).split(' ').length >= 3)
+          j++;
+      } else out.push(...sents.slice(i, j));
+      i = j;
+    }
+    if (out.length < sents.length) return out.join(' ');
+  }
+  const words = String(text || '').trim().split(/\s+/)
+    .filter(Boolean);
+  const bare = words.map(w => w.toLowerCase()
+    .replace(/[^a-z0-9]+/g, ''));
+  for (let p = 4; p <= 20 && p * 3 <= words.length; p++) {
+    const cycle = bare.slice(0, p).join(' ');
+    let covered = 0;
+    while (covered + p <= words.length &&
+        bare.slice(covered, covered + p).join(' ') ===
+          cycle) covered += p;
+    if (covered >= p * 3 &&
+        covered / words.length >= 0.8)
+      return words.slice(0, p).join(' ');
+  }
+  return String(text || '');
+}
 export function cleanTranscript(raw) {
   let text = String(raw ?? '')
     .replace(/\[[^\]]*\]/g, ' ')       // [BLANK_AUDIO] etc.
@@ -86,14 +143,42 @@ export function cleanTranscript(raw) {
   const words = bare.split(' ');
   if (words.length >= 6 &&
       new Set(words).size <= 2) return '';
-  return text.slice(0, 1000);
+  // Trailing stock hallucination glued to real speech
+  // ("...that is my point. Thank you for watching."):
+  // strip only a final known-stock sentence, never words
+  // a person plausibly ended on in context-free form.
+  const sents = collapseRepeatedSentences(text)
+    .match(/[^.!?]+[.!?]+["'\u201d\u2019)]?\s*|[^.!?]+$/g)
+    ?.map(x => x.trim()).filter(Boolean) || [];
+  while (sents.length > 1) {
+    const last = sents[sents.length - 1].toLowerCase()
+      .replace(/[^a-z ]/g, '').replace(/\s+/g, ' ').trim();
+    if (!HALLUCINATIONS.has(last)) break;
+    sents.pop();
+  }
+  return sents.join(' ').slice(0, 1000);
+}
+// Invented-line gate (live 2026-12-23 15:27: transcript
+// "invents things that were never said"): Whisper on
+// noise/echo tails returns fluent sentences at impossible
+// speaking rates for the captured audio. Real speech is
+// ~2-3.5 words/sec; allow fast talk + endpoint trimming,
+// drop only physically implausible density. Short
+// interjections ("stop", "wait") always pass.
+export function transcriptPlausible(text, durationMs) {
+  const words = String(text || '').trim().split(/\s+/)
+    .filter(Boolean).length;
+  if (words <= 2) return true;
+  const sec = Math.max(0, Number(durationMs) || 0) / 1000;
+  if (!sec) return true;
+  return words <= Math.max(4, sec * 5 + 2);
 }
 
 // Whisper encoder cost is set by audio context (1500 = the
 // full 30s window), not utterance length: a 1.2s utterance
 // paid full-window encode, stt_ms 1000-1600 live 23:27.
-// Size the context to the utterance. Floor 256 (~5.1s
-// window, still >2x a short turn plus its 400ms padding):
+// Size the context to the utterance. Floor 192 (~3.84s
+// window, still covers a short turn plus its 400ms padding):
 // the old 512 floor (~10.2s) made every short turn encode
 // double the positions it needed. Verified 2026-12-22:
 // whisper-server (pinned v1.7.4) parses the audio_ctx form
@@ -101,8 +186,8 @@ export function cleanTranscript(raw) {
 // so this is not a CLI-only knob. Cap 1500.
 export function whisperAudioCtx(durationMs) {
   const sec = Math.max(0, Number(durationMs) || 0) / 1000;
-  return Math.min(1500, Math.max(256,
-    Math.ceil((sec + 1.4) / 30 * 1500)));
+  return Math.min(1500, Math.max(160,
+    Math.ceil((sec + 1.0) / 30 * 1500)));
 }
 
 // Adaptive endpoint (latency, Jason 2026-12-22 23:55: still
@@ -123,15 +208,18 @@ export function endpointDecision({ durationMs, peak,
     tailRatio !== undefined && tailRatio <= 0.55;
   if (durationMs >= 700 && decayed)
     return { fast: true, reason: 'sentence_decay' };
-  if (durationMs >= 700 && peak >= 6000)
-    return { fast: true, reason: 'loud_complete' };
   if (peak >= 6000 && decayed)
     return { fast: true, reason: 'loud_short_decay' };
+  // Loud WITHOUT decay is a mid-sentence pause at full
+  // level, not a finished turn: live 15:52 "if you can
+  // hear me say stapler" finalized at "If you" after the
+  // 240ms fast silence (old loud_complete). Hold instead;
+  // only a decayed ending (or over-bot barge) is fast.
   if (durationMs < 700)
-    return { fast: false, reason: 'short' };
+    return { fast: false, reason: 'short', holdMs: 760 };
   if (peak < 2500)
-    return { fast: false, reason: 'quiet' };
-  return { fast: false, reason: 'no_decay' };
+    return { fast: false, reason: 'quiet', holdMs: 560 };
+  return { fast: false, reason: 'no_decay', holdMs: 560 };
 }
 
 // Tail-vs-whole RMS ratio of 48kHz stereo s16le PCM chunks
@@ -221,6 +309,37 @@ export function receiverFrozenDecision({
       attachAgeMs >= 120000)
     return { frozen: true, reason: 'decrypt_failures_stale' };
   return no('healthy_or_waiting');
+}
+
+// Early barge-in decision (Jason live 2026-12-23 12:46:
+// "bot doesn't let herself get interrupted easily... just
+// keeps on talking"). Root: the only interrupt was
+// transcript-confirmed AFTER the human stopped talking
+// (silence endpoint + STT), so a person talking over a
+// paragraph unit waited out their own sentence plus
+// ~600ms before she yielded; PCM level alone never
+// interrupted (speaker echo). Fix: snapshot-transcribe
+// the in-progress utterance at ~500ms over the bot (then
+// every ~650ms), echo-check the partial, and interrupt
+// while the human is still talking. Echo partials match
+// recent speech and never interrupt; no partial is routed.
+export function earlyBargeDecision({ pcmMs = 0, peak = 0,
+    rms = 0, botPlaying = false, botAgeMs = 0,
+    checks = 0 } = {}) {
+  if (!botPlaying) return { check: false, reason: 'bot_quiet' };
+  if (botAgeMs < 150)
+    return { check: false, reason: 'bot_just_started' };
+  if (checks >= 6) return { check: false, reason: 'check_cap' };
+  const dueMs = 350 + checks * 450;
+  if (pcmMs < dueMs)
+    return { check: false, reason: 'too_short' };
+  if (peak < 2000 && rms < 400)
+    return { check: false, reason: 'too_quiet' };
+  return { check: true, reason: 'snapshot_due' };
+}
+export function isExplicitInterrupt(text) {
+  return /^\s*(stop|wait|hold on|no|hang on|pause)\b/i
+    .test(String(text || ''));
 }
 
 // Attach the hearing pipeline to one voice connection.
@@ -473,6 +592,8 @@ export function attachDiscordHearing(conn, channel, deps = {}) {
       started, opusPackets: 0, opusBytes: 0, pcmBytes: 0,
       lastPacketAt: 0, held: false, graceTimer: null,
       barged: false, finalized: false, finalize: null, peak: 0,
+      sumSq: 0, samples: 0, earlyChecks: 0,
+      earlyInFlight: false,
     };
     streams.set(userId, state);
     let capTimer = null, watchdog = null;
@@ -529,7 +650,7 @@ export function attachDiscordHearing(conn, channel, deps = {}) {
             Buffer.concat(chunks));
           const sttMs = Date.now() - sttStarted;
           if (!text) return discard('empty_transcript');
-          if (deps.isEchoTranscript?.(text)) {
+          if (deps.isEchoTranscript?.(text, overBot)) {
             // Bot hearing itself through speakers: routing
             // this interrupts queued fragments and replies
             // to itself (live 2026-12-22 msgs not spoken).
@@ -539,7 +660,8 @@ export function attachDiscordHearing(conn, channel, deps = {}) {
             return;
           }
           if (overBot && !state.barged &&
-              text.trim().split(/\s+/).length >= 2) {
+              (text.trim().split(/\s+/).length >= 2 ||
+               isExplicitInterrupt(text))) {
             state.barged = true;
             log('discord_hearing_barge_in', channel.name,
               'reason:transcript_confirmed',
@@ -600,6 +722,8 @@ export function attachDiscordHearing(conn, channel, deps = {}) {
             overBot: !!(botAtStart.playing || bot.playing),
           })
         : { fast: true, reason: 'grace_off' };
+      const holdMs = Math.max(graceMs,
+        decision.holdMs || 0);
       log('discord_hearing_endpoint', channel.name,
         'decision:' + (decision.fast ? 'fast' : 'hold'),
         'reason:' + decision.reason,
@@ -607,12 +731,12 @@ export function attachDiscordHearing(conn, channel, deps = {}) {
         `peak:${state.peak}`,
         `silence_ms:${silenceMs}`,
         ...(decision.fast ? []
-          : [`grace_ms:${graceMs}`]));
+          : [`grace_ms:${holdMs}`]));
       if (decision.fast) return state.finalize('silence');
       state.held = true;
       clearTimeout(watchdog);
       state.graceTimer = setTimeout(
-        () => state.finalize('silence_held'), graceMs);
+        () => state.finalize('silence_held'), holdMs);
       state.graceTimer.unref?.();
     };
     // Resume a held utterance: new subscription, same
@@ -634,6 +758,54 @@ export function attachDiscordHearing(conn, channel, deps = {}) {
       armWatchdog();
       return true;
     };
+    const maybeEarlyBarge = () => {
+      if (!deps.bargeEnabled || state.barged ||
+          state.finalized || state.earlyInFlight) return;
+      const bot = deps.botSpeaking?.() || {};
+      const rms = state.samples
+        ? Math.sqrt(state.sumSq / state.samples) : 0;
+      const decision = earlyBargeDecision({
+        pcmMs: state.pcmBytes / 192, peak: state.peak, rms,
+        botPlaying: !!bot.playing,
+        botAgeMs: bot.since ? Date.now() - bot.since : 0,
+        checks: state.earlyChecks });
+      if (!decision.check) return;
+      state.earlyChecks += 1;
+      state.earlyInFlight = true;
+      const snapshot = Buffer.concat(chunks.slice());
+      const pcmMs = Math.round(state.pcmBytes / 192);
+      (async () => {
+        try {
+          const text = await deps.transcribePcm(snapshot);
+          if (state.finalized || state.barged) return;
+          const words = String(text || '').trim()
+            .split(/\s+/).filter(Boolean).length;
+          if (!text || words < 2) {
+            log('discord_hearing_barge_early_check',
+              channel.name, 'result:inconclusive',
+              `pcm_ms:${pcmMs}`, `chars:${text?.length || 0}`);
+            return;
+          }
+          if (deps.isEchoTranscript?.(text, true)) {
+            log('discord_hearing_barge_early_check',
+              channel.name, 'result:echo',
+              `pcm_ms:${pcmMs}`, `chars:${text.length}`);
+            return;
+          }
+          state.barged = true;
+          log('discord_hearing_barge_in', channel.name,
+            'reason:early_transcript_confirmed',
+            `pcm_ms:${pcmMs}`, `chars:${text.length}`,
+            `peak:${state.peak}`,
+            `rms:${Math.round(rms)}`);
+          deps.interruptSpeech?.('barge_in_early_transcript');
+        } catch (e) {
+          log('discord_hearing_barge_early_check',
+            channel.name, 'result:stt_failed',
+            `pcm_ms:${pcmMs}`);
+        } finally { state.earlyInFlight = false; }
+      })();
+    };
     const wireSegment = (o, d) => {
       opus = o; decoder = d;
       o.on('data', chunk => {
@@ -648,9 +820,12 @@ export function attachDiscordHearing(conn, channel, deps = {}) {
       d.on('data', chunk => {
       state.pcmBytes += chunk.length;
       for (let i = 0; i + 1 < chunk.length; i += 16) {
-        const v = Math.abs(chunk.readInt16LE(i));
+        const raw = chunk.readInt16LE(i);
+        const v = Math.abs(raw);
         if (v > state.peak) state.peak = v;
+        state.sumSq += raw * raw; state.samples += 1;
       }
+      maybeEarlyBarge();
       if (state.pcmBytes <= 48000 * 4 * 35) chunks.push(chunk);
       // PCM level alone NEVER interrupts (live 23:52
       // replies cut off): paragraph units play 15-20s
@@ -665,10 +840,10 @@ export function attachDiscordHearing(conn, channel, deps = {}) {
       // level echo actually reaches before any PCM gate
       // is ever re-armed.
       const bot = deps.botSpeaking?.() || {};
-      const bargeBytes = 192 * (deps.bargeMs ?? 2000);
+      const bargeBytes = 192 * (deps.bargeMs ?? 700);
       if (deps.bargeEnabled && !state.pcmBargeLogged &&
           bot.playing && state.pcmBytes > bargeBytes &&
-          state.peak >= 12000 &&
+          state.peak >= 6000 &&
           Date.now() - (bot.since || 0) > 500) {
         state.pcmBargeLogged = true;
         log('discord_hearing_barge_candidate', channel.name,
