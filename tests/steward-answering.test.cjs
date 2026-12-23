@@ -6,6 +6,7 @@
    provider degrade visible + logged with reason, drop reasons
    in logs. */
 const { test } = require("node:test");
+const { familySource } = require("./helpers/family-source.cjs");
 const assert = require("node:assert");
 const { FacilitatorSession } =
   require("../steward-livekit/src/session.js");
@@ -173,7 +174,10 @@ test("veiled: heard anonymously, identity nowhere, never relayed", async () => {
 
 test("typed group question: answered aloud despite voice opt-out", async () => {
   const spoken = [];
-  const s = session({ speak: async (a) => spoken.push(a.toString()) });
+  // Unique room/scope: announce is once per room+scope process-wide,
+  // and earlier tests in this file already announced K7QX/group-2.
+  const s = session({ room: "TYPED1", scope: "group-typed",
+    speak: async (a) => spoken.push(a.toString()) });
   s.optOut("seat-1");
   const out = await s.typedTurn("steward, what is next?",
     seat(s, { consentGranted: false }), { audience: "group" });
@@ -357,8 +361,10 @@ test("guide prompt: propose advance, host authorizes; discussed free",
   () => {
     const fs = require("node:fs");
     const path = require("node:path");
-    const src = fs.readFileSync(path.join(__dirname,
-      "../app/js/modules/10h2-sentinel-agenda.js"), "utf8");
+    // Guide prompt lives in the agenda seams; scope there, as the
+    // original enumeration did (the MCP prompt in 10h35 legitimately
+    // carries different outside-agenda wording).
+    const src = familySource("app/js/modules", /^10h2[a-e]?-.*\.js$/);
     assert.ok(!src.includes("advance topics yourself"),
       "guide must not advance on its own authority");
     assert.ok(!src.includes("outside-agenda topics need no host"),

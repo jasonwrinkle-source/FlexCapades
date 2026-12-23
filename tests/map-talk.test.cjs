@@ -79,7 +79,7 @@ const coreCtx = {
 };
 vm.createContext(coreCtx);
 vm.runInContext(readFileSync("app/js/modules/05b0b-prompt-core.js", "utf8"), coreCtx);
-vm.runInContext(readFileSync("app/js/modules/05b3-map-talk.js", "utf8"), coreCtx);
+vm.runInContext((readFileSync("app/js/modules/05b3a-zero-profile-selection.js", "utf8") + readFileSync("app/js/modules/05b3b-zero-profile-pasteback-parse.js", "utf8") + readFileSync("app/js/modules/05b3c-zero-profile-pending-write.js", "utf8")), coreCtx);
 const SX = coreCtx.window.SX;
 
 // 1. Skin: Polis is a stance skin; Sex is an activity skin.
@@ -201,7 +201,7 @@ assert.equal(SX.sxZeroProfileActive(), false, "ending the selection ends the tal
 // The registry is empty here, so every carve-out must be a no-op.
 const decodeSrc = readFileSync("app/js/modules/02o2-stance-scales.js", "utf8");
 const syncSrc = readFileSync("app/js/modules/05b1-sync-compute.js", "utf8");
-const scribeSrc = readFileSync("app/js/modules/05b-scribe.js", "utf8");
+const scribeSrc = (readFileSync("app/js/modules/05ba-scribe-cast-match.js", "utf8") + readFileSync("app/js/modules/05bb-scribe-match-data.js", "utf8") + readFileSync("app/js/modules/05bc-scribe-prompt-dialog.js", "utf8"));
 const carveCtx = {
     window: { SX: { sxMapTalkReference: null, sxErrLog: () => {} } },
     // Personal profile registries (the carve-outs must not touch these).
@@ -305,7 +305,7 @@ assert.equal(carveCtx.sxCastNameText("adam"), "Adam", "single-word user name unc
 // ------------------------------------------------- Steward prompt data (05d)
 // The map-talk branch: cast = archetype voices, names = full recorded
 // names, isModeration true, disclosure names the map talk, one human.
-const setterSrc = readFileSync("app/js/modules/05d-scene-setter.js", "utf8");
+const setterSrc = (readFileSync("app/js/modules/05da-setter-plan.js", "utf8") + readFileSync("app/js/modules/05db-operation-stance.js", "utf8") + readFileSync("app/js/modules/05dc-zero-profile-setter.js", "utf8") + readFileSync("app/js/modules/05dd-steward-prompt.js", "utf8"));
 const stewardCtx = {
     window: { SX: { sxErrLog: () => {} } },
     sxCastFullNameText: id => carveCtx.sxCastFullNameText(id),
@@ -364,7 +364,7 @@ SX.sxMapTalkEnd();
 // ------------------------------------------------ Sentinel outline parse (03)
 // Gap 5: the outline is guide text — the parser reads it exactly as it
 // reads a personal guide (timed steps + CHECK-IN EVERY).
-const guideSrc = readFileSync("app/js/scene-sentinel/03-guide.js", "utf8");
+const guideSrc = (readFileSync("app/js/scene-sentinel/03a-guide-parse-playback.js", "utf8") + readFileSync("app/js/scene-sentinel/03b-guide-hotswap-import-boot.js", "utf8"));
 const sentinelCtx = { window: { SX: { sxErrLog: () => {} } }, SexcapadesRuntime: { DOM: { byId: () => null } } };
 vm.createContext(sentinelCtx);
 vm.runInContext(extractFunction(guideSrc, "guideParseClock"), sentinelCtx);

@@ -70,6 +70,20 @@
         s._conv = st;
         return st;
     }
+    /* Remember consent on this device (Jason, 2026-12-22):
+       opt-in checkbox on the charter popup skips it in
+       future rooms; clearable from the audience row. */
+    var CONSENT_REMEMBER_KEY = "sx_consent_remember_v1";
+    function consentRemembered() {
+        try { return sxLocalStore().get(CONSENT_REMEMBER_KEY) === "1"; }
+        catch (e) { return false; }
+    }
+    function setConsentRemembered(on) {
+        try {
+            if (on) sxLocalStore().set(CONSENT_REMEMBER_KEY, "1");
+            else sxLocalStore().remove(CONSENT_REMEMBER_KEY);
+        } catch (e) { /* device-local only */ }
+    }
     function saveState(s) {
         try { sxLocalStore().set(storeKey(s),
             JSON.stringify(s._conv)); } catch (e) { /* ignore */ }
@@ -398,8 +412,18 @@
             st.followThrough[id] = !st.followThrough[id];
             saveState(s); render();
         } else if (action === "charter-confirm") {
+            var pop = el && el.closest
+                ? el.closest("[data-room-consent-popup]") : null;
+            var rem = pop && pop.querySelector
+                ? pop.querySelector("[data-conv-charter-remember]")
+                : null;
+            if (rem && rem.checked) setConsentRemembered(true);
             st.charterConfirmed = true; saveState(s); render();
             comment("[CHARTER] Confirmed the consent charter.");
+        } else if (action === "charter-clear") {
+            setConsentRemembered(false); render();
+            say("Remembered consent cleared — the charter " +
+                "will ask again next room.");
         } else if (action === "captions-toggle") {
             st.captions = !st.captions; saveState(s);
             var ax = typeof window !== "undefined" &&
@@ -471,7 +495,8 @@
         lostAction: lostAction, closureSignals: closureSignals,
         closureProposal: closureProposal, closeOutData: closeOutData,
         panelHtml: panelHtml, handle: handle, icsFor: icsFor,
-        loadState: loadState };
+        loadState: loadState, consentRemembered: consentRemembered,
+        setConsentRemembered: setConsentRemembered };
     if (typeof window !== "undefined") {
         window.SX = window.SX || {};
         window.SX.sxConvergence = api;

@@ -218,9 +218,9 @@
                 (named
                     ? ' <button type="button" class="action-btn" ' +
                       'data-room-wrapup-voice="' + esc(id) + '" ' +
-                      'data-ui-tooltip="Private voice with ' +
+                      'data-ui-tooltip="Private LiveKit voice with ' +
                       esc(label) + ' — full duplex, they ' +
-                      'confirm by accepting.">Voice</button> ' +
+                      'confirm by accepting.">LiveKit voice</button> ' +
                       '<button type="button" class="action-btn" ' +
                       'data-room-wrapup-text="' + esc(id) + '" ' +
                       'data-ui-tooltip="Text ' + esc(label) +
@@ -497,13 +497,38 @@
         var ready = (s.agentReady || []).map(function (a) {
             return "<li>" + esc(a.name || "a participant") +
                 " — agent ready</li>"; }).join("");
-        /* Renamed (Jason, 2026-12-22): Bring my agent ->
-           Copy prompt, heading dropped, one button. */
+        /* Self-explaining (Jason, 2026-12-22): "Copy
+           prompt" alone explained nothing, and the
+           explanation was tooltip-only (no hover on
+           mobile). Button + one visible helper line:
+           optional, who it is for, where it is pasted,
+           what the agent then does. */
+        /* Remembered-consent clear lives in Settings
+           (gear in About) — one home (Jason,
+           2026-12-22); not in the audience row. */
+        /* Morphing copy button (Jason, 2026-12-22): the
+           host's copy button is the facilitator prompt in
+           Stager; here in Session only audience seats get
+           the personal-agent invite. Host keeps the
+           agent-ready shortlist, no second copy button. */
+        if (s.role === "host") {
+            return ready
+                ? '<div data-room-bring-agent>' +
+                  '<p class="safety-hint"><strong>Co-host shortlist (agent-ready)</strong></p><ul class="gw-link-log">' + ready + "</ul></div>"
+                : "";
+        }
         return '<div data-room-bring-agent>' +
-            '<button type="button" class="action-btn" data-room-bring-agent-copy data-ui-tooltip="Copy a prompt for your agent: it joins as a participant beside your seat — not facilitator, not co-host — and signals agent-ready via MCP. Only agent-ready seats reach the host co-host shortlist.">Copy prompt</button>' +
-            (s.role === "host" && ready
-                ? '<p class="safety-hint"><strong>Co-host shortlist (agent-ready)</strong></p><ul class="gw-link-log">' + ready + "</ul>"
-                : "") + "</div>";
+            '<button type="button" class="action-btn" ' +
+            'data-room-bring-agent-copy ' +
+            'data-room-agent-copy-role="audience" ' +
+            'data-ui-tooltip="' +
+            'Your agent joins beside your seat as a ' +
+            'participant — not facilitator or co-host.">' +
+            'Copy invite for my personal agent (optional)</button>' +
+            '<textarea data-room-agent-fallback hidden ' +
+            'readonly rows="6" style="width:100%" ' +
+            'aria-label="Personal-agent invite for ' +
+            'manual copy"></textarea></div>';
     }
     /* One Respond form (Jason, 2026-12-21): message,
        question queue, park, and follow-up are the same
@@ -641,14 +666,20 @@
             'data-ui-tooltip="Sends into the conversation ' +
             'thread chosen here; the line below states ' +
             'exactly who sees it.">Send</button>' +
-            '<button type="button" class="action-btn" ' +
-            "data-room-send-message-voice" +
-            "" +
-            ' data-ui-tooltip="Full-duplex private voice ' +
-            "with the chosen recipient — no hold-to-talk. " +
-            'Room audio ducks to background.">' +
-            (ui.pairVoice || ui.voiceHelp
-                ? "End voice" : "Voice") + "</button>" +
+            /* Voice button LiveKit/private only — hidden
+               in Discord mode (Jason, 2026-12-23 00:27);
+               End voice stays while a private voice is
+               actually live so it can be ended. */
+            (ui._voiceTransport === "livekit" ||
+                    ui.pairVoice || ui.voiceHelp
+                ? '<button type="button" class="action-btn" ' +
+                  "data-room-send-message-voice" +
+                  ' data-ui-tooltip="Full-duplex private voice ' +
+                  "with the chosen recipient — no hold-to-talk. " +
+                  'Room audio ducks to background.">' +
+                  (ui.pairVoice || ui.voiceHelp
+                      ? "End voice" : "Voice") + "</button>"
+                : "") +
             (ui._privateCatchupOffer
                 ? '<button type="button" class="action-btn" ' +
                   "data-room-private-catchup-offer " +

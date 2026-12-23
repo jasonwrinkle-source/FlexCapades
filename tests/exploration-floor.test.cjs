@@ -15,10 +15,10 @@ const vm = require("node:vm");
 const read = (p) => readFileSync(p, "utf8");
 const CORE = read("app/js/modules/05b0b-prompt-core.js");
 const HTML = read("app/html/03-views.html");
-const COMPAT = read("app/js/modules/05-compatibility.js");
-const SCRIBE = read("app/js/modules/05b-scribe.js");
-const PROMPTS = read("app/js/modules/05b2-scribe-prompts.js");
-const SETTER = read("app/js/modules/05d-scene-setter.js");
+const COMPAT = (read("app/js/modules/05-compat-a-scribe-dialog.js") + read("app/js/modules/05-compat-b-export-share.js"));
+const SCRIBE = (read("app/js/modules/05ba-scribe-cast-match.js") + read("app/js/modules/05bb-scribe-match-data.js") + read("app/js/modules/05bc-scribe-prompt-dialog.js"));
+const PROMPTS = (read("app/js/modules/05b2a-scribe-pole-encounter-text.js") + read("app/js/modules/05b2b-scribe-composers-match-data.js") + read("app/js/modules/05b2c-scribe-research-finishers.js"));
+const SETTER = (read("app/js/modules/05da-setter-plan.js") + read("app/js/modules/05db-operation-stance.js") + read("app/js/modules/05dc-zero-profile-setter.js") + read("app/js/modules/05dd-steward-prompt.js"));
 const ROOM = read("app/js/modules/10h-sentinel-room.js") +
   read("app/js/modules/10h52-sentinel-floor-actions.js") +
   read("app/js/modules/10h45-sentinel-voice-nudge-counters.js") +
@@ -28,14 +28,20 @@ const ROOM = read("app/js/modules/10h-sentinel-room.js") +
   read("app/js/modules/10h41-sentinel-wire.js") +
   read("app/js/modules/10h43-sentinel-mcp-binding.js") +
   read("app/js/modules/10h22-sentinel-floor-render.js") +
-  read("app/js/modules/10h2-sentinel-agenda.js"); // seam 3: agenda/focus moved out
+  (read("app/js/modules/10h2a-sentinel-agenda-core.js") + read("app/js/modules/10h2b-sentinel-agenda-markers.js") + read("app/js/modules/10h2d-sentinel-agenda-preview.js") + read("app/js/modules/10h2c-sentinel-agenda-suggested.js") + read("app/js/modules/10h2e-sentinel-agenda-protocol-config.js") + read("app/js/modules/10h2-sentinel-agenda.js")); // seam 3: agenda/focus moved out
 const RELAY = read("site-tree/public_html/hosted/api/relay.php");
 /* Phase 2 slice D: lib.php seams (oauth/rooms/ratings) read as one. */
 const MCP = read("site-tree/public_html/mcp/lib.php")
     + "\n" + read("site-tree/public_html/mcp/lib-oauth.php")
     + "\n" + read("site-tree/public_html/mcp/lib-rooms.php")
+    + "\n" + read("site-tree/public_html/mcp/lib-rooms-setup.php")
+    + "\n" + read("site-tree/public_html/mcp/lib-rooms-sync.php")
+    + "\n" + read("site-tree/public_html/mcp/lib-rooms-host.php")
     + "\n" + read("site-tree/public_html/mcp/lib-ratings.php");
-const MCP_PHP = read("site-tree/public_html/mcp/mcp.php");
+let MCP_PHP = read("site-tree/public_html/mcp/mcp.php");
+MCP_PHP += "\n" + read("site-tree/public_html/mcp/mcp-helpers-lib.php");
+MCP_PHP += "\n" + read("site-tree/public_html/mcp/mcp-room-tools-lib.php");
+MCP_PHP += "\n" + read("site-tree/public_html/mcp/mcp-record-tools-lib.php");
 
 function loadCore() {
     const window = { SX: { SX_ACTIVE_SKIN: "questcapades", sxErrLog: () => {} } };
@@ -84,7 +90,7 @@ test("control hierarchy: Form in Scribe, operation pulldown at chips", () => {
     assert.doesNotMatch(HTML, /name="setterMode"/);
     assert.doesNotMatch(HTML, /name="setterOperation"/);
     assert.doesNotMatch(HTML, /id="setterOperationField"/);
-    const CAST = read("app/js/modules/10g-cast-builder-evaluate.js");
+    const CAST = (read("app/js/modules/10g0-cast-builder-group-builder.js") + read("app/js/modules/10g-cast-builder-evaluate.js"));
     assert.match(CAST, /data-operation-pulldown/);
     assert.match(CAST, /sxSetOperationFor\(ids, sel\.value\)/);
     assert.ok(CAST.indexOf("data-operation-pulldown") < CAST.indexOf("sx-profile-chip-add"),
@@ -177,7 +183,7 @@ test("floor: hold toggle — claim steals, release clears, legacy tap toggles", 
 
 test("floor wiring: relay kind, host arbitration, MCP forward, protocol", () => {
     assert.match(RELAY, /'floor'/);
-    assert.match(ROOM, /case "floor":/);
+    assert.match(ROOM, /"floor": function \(env, msg\)/);
     assert.match(ROOM, /handleFloorIntent\(String\(msg\.action/);
     assert.match(ROOM, /action: "host_floor"/);
     assert.match(ROOM, /data-room-talk/);

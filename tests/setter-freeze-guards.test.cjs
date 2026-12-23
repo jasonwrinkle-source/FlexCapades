@@ -7,9 +7,9 @@
 const { readFileSync } = require("node:fs");
 const assert = require("node:assert/strict");
 const talk = readFileSync("app/js/modules/06d5-talk-ui.js", "utf8");
-const wiring = readFileSync("app/js/modules/08-ui-wiring.js", "utf8");
-const setterAi = readFileSync("app/js/modules/10e-setter-ai-byok.js", "utf8");
-const entry = readFileSync("app/js/modules/06d1-export-dialog.js", "utf8");
+const wiring = (readFileSync("app/js/modules/08a-ui-wiring-gates-fetlife-editor.js", "utf8") + readFileSync("app/js/modules/08b-ui-wiring-fetlife-table-observers.js", "utf8"));
+const setterAi = ((readFileSync("app/js/modules/10e0a-neg-guide-generate.js", "utf8") + readFileSync("app/js/modules/10e0b-neg-guide-esign-forms.js", "utf8")) + readFileSync("app/js/modules/10e-setter-ai-byok.js", "utf8"));
+const entry = (readFileSync("app/js/modules/06d1a-export-dialog-opener.js", "utf8") + readFileSync("app/js/modules/06d1b-export-pasteback-viewer-crop.js", "utf8"));
 
 assert.match(talk, /closest\("\.view-nav-btn"\)/, "talk-ui body observer ignores mutations outside view buttons");
 assert.match(wiring, /new MutationObserver\(syncAllSoon\)/, "ui-wiring observer coalesces scans per frame");

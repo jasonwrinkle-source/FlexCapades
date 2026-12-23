@@ -1,0 +1,458 @@
+/* Audience room controls: one row, no disclosure (Jason,
+   2026-12-22). Nested row/block wrappers dissolve so every
+   control is a direct flex item on the single row; wraps
+   only when the screen is too narrow to hold them. */
+#sxSentinelRoom [data-room-audience-row]{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;margin:4px 0}
+#sxSentinelRoom [data-room-audience-row]>div{display:contents}
+#sxSentinelRoom [data-room-audience-row] .safety-hint{margin:0}
+#sxSentinelRoom [data-room-audience-row] .safety-field{flex:0 1 auto;min-width:0}
+#sxSentinelRoom [data-room-audience-row] .action-btn{padding:6px 8px;font-size:13px;min-height:36px}
+#sxSentinelRoom [data-room-host-live-strip] .safety-hint{line-height:1.3}
+#sxSentinelRoom [data-room-host-live-strip] .action-btn{padding:6px 8px;font-size:13px;min-height:36px;white-space:normal}
+#sxSentinelRoom [data-room-host-live-strip] .safety-field{min-width:0;flex:1 1 100%}
+#sxSentinelRoom [data-room-host-live-strip] select,#sxSentinelRoom [data-room-host-live-strip] input{max-width:100%;min-width:0}
+@media(max-width:620px){
+  #sxSentinelRoom [data-room-host-live-strip]{gap:4px 8px;padding:5px}
+  #sxSentinelRoom [data-room-host-live-strip] .action-btn{font-size:12.5px;padding:5px 6px}
+}
+@media(max-width:340px){
+  #sxSentinelRoom [data-room-host-live-strip]{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:620px){
+  body.sx-room-guest-focus #safetyDialog .safety-sections{padding:6px}
+  #sxSentinelRoom [data-room-step]{font-size:20px}
+}
+
+/* Discussed reasons (2026-12-16): facilitator highlights shade/flash;
+   every reason is tappable to tag influential in pole selection, discussed or not. */
+#sxSentinelRoom [data-room-reasons]{border:1px solid var(--line);border-radius:8px;padding:8px;margin:8px 0;background:var(--panel)}
+#sxSentinelRoom [data-room-reason-list]{display:grid;gap:8px;max-height:196px;overflow-y:auto;padding-right:2px}
+#sxSentinelRoom [data-room-reason-group]{display:grid;gap:4px}
+#sxSentinelRoom [data-room-reason-pole]{margin:2px 0 0;font-size:12px;font-weight:800;letter-spacing:.03em;text-transform:uppercase;color:var(--muted)}
+#sxSentinelRoom .sx-room-reason{display:grid;grid-template-columns:20px 1fr;gap:2px 7px;width:100%;min-height:40px;padding:7px 9px;border:1px solid var(--line);border-radius:8px;background:var(--paper);color:var(--muted);font:inherit;font-size:13px;line-height:1.35;text-align:left;cursor:pointer}
+#sxSentinelRoom .sx-room-reason [data-room-reason-mark]{grid-row:1/3;text-align:center}
+#sxSentinelRoom .sx-room-reason [data-room-reason-meta]{font-size:11.5px;color:var(--muted)}
+#sxSentinelRoom .sx-room-reason.is-discussed{color:var(--ink);border-color:var(--focus);background:color-mix(in srgb,var(--focus) 14%,var(--panel));cursor:pointer}
+#sxSentinelRoom .sx-room-reason.is-current{border-width:2px;background:color-mix(in srgb,var(--focus) 22%,var(--panel))}
+#sxSentinelRoom .sx-room-reason.is-earlier{opacity:.88;background:color-mix(in srgb,var(--focus) 7%,var(--panel))}
+#sxSentinelRoom .sx-room-reason.is-prompted{border-style:dashed;background:color-mix(in srgb,var(--focus) 8%,var(--panel))}
+#sxSentinelRoom .sx-room-reason.is-influential{border-color:#4caf7d;background:color-mix(in srgb,#4caf7d 18%,var(--panel));color:var(--ink);cursor:pointer}
+#sxSentinelRoom .sx-room-reason.is-flash{animation:sxRoomReasonFlash 1.15s ease-in-out 2}
+#sxSentinelRoom .sx-room-reason:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+#sxSentinelRoom .sx-room-reason:disabled{opacity:.72;cursor:default}
+@keyframes sxRoomReasonFlash{50%{background:color-mix(in srgb,var(--focus) 42%,var(--panel));box-shadow:0 0 0 3px color-mix(in srgb,var(--focus) 35%,transparent)}}
+@media (prefers-reduced-motion:reduce){#sxSentinelRoom .sx-room-reason.is-flash{animation:none;box-shadow:0 0 0 3px color-mix(in srgb,var(--focus) 35%,transparent)}}
+
+/* Joiner QR capture (2026-12-16): scan inside the app; typed
+   code/key phrase is fallback only. */
+#sxSentinelRoom [data-room-typed-fallback]{margin-top:6px;border-top:1px solid var(--line);padding-top:6px}
+#sxSentinelRoom [data-room-typed-fallback]>summary{cursor:pointer;font-size:13px;font-weight:700;color:var(--muted);padding:4px 0}
+#sxSentinelRoom [data-room-qr-panel]{margin:8px 0}
+#sxSentinelRoom [data-room-qr-video]{width:100%;max-height:46vh;border-radius:9px;background:#000;object-fit:cover}
+
+/* GibberWear left slide drawer (Jason, 2026-12-19): NOT a disclosure
+   triangle. Closed, the panel is off-canvas to the left and takes no
+   layout space at all — only the slim edge handle remains. Open, it
+   overlays from the left; the room/widget underneath never reflows. */
+.gw-drawer-wrap{display:contents}
+.gw-drawer-handle{position:fixed;left:0;top:10vh;transform:none;z-index:960;width:26px;min-height:0;height:min(104px,14vh);padding:10px 0;border:1px solid var(--line-strong);border-left:0;border-radius:0 9px 9px 0;background:var(--panel);color:var(--muted);font:inherit;font-size:11.5px;font-weight:800;letter-spacing:.08em;cursor:pointer;writing-mode:vertical-rl;box-shadow:2px 0 10px rgba(0,0,0,.35)}
+.gw-drawer-handle:hover,.gw-drawer-handle:focus-visible{color:var(--ink);outline:2px solid var(--focus);outline-offset:-2px}
+/* Non-modal drawers (Jason, 2026-12-21): backdrop never blocks the right panel. */
+.gw-drawer-backdrop{display:none!important;pointer-events:none}
+.gw-drawer-backdrop[hidden]{display:none}
+#safetyDialog .gw-drawer{position:fixed;left:0;top:0;bottom:0;z-index:900;width:min(400px,92vw);max-height:none;overflow-y:auto;overscroll-behavior:contain;border-radius:0 14px 14px 0;border-left:0;background:var(--paper-2);box-shadow:18px 0 44px rgba(0,0,0,.5);transform:translateX(-105%);visibility:hidden;transition:transform .24s ease,visibility 0s linear .24s;align-content:start}
+#safetyDialog .gw-drawer.is-open{transform:translateX(0);visibility:visible;transition:transform .24s ease}
+.gw-drawer-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.gw-drawer-close{flex:0 0 auto;width:36px;height:36px;min-height:36px;padding:0;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--ink);font-size:20px;line-height:1;cursor:pointer}
+.gw-drawer-close:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){#safetyDialog .gw-drawer{transition:none}}
+/* Play-by-play + scene guide combined drawer (Jason, 2026-12-19):
+   one panel, both contents as sections, own tab next to (below)
+   the GibberWear tab on the left edge. Same off-canvas pattern. */
+.guide-drawer-handle{top:26vh}
+#safetyDialog .guide-drawer{width:min(520px,94vw);display:grid;gap:8px}
+#safetyDialog .guide-drawer .safety-card{grid-column:auto;margin:0}
+#safetyDialog .guide-drawer .gw-dom-grid{grid-template-columns:1fr}
+@media (prefers-reduced-motion:reduce){#safetyDialog .guide-drawer{transition:none}}
+/* Check-in drawer (Jason, 2026-12-20): pre-scene checklist, check-in
+   timer, post-scene check-in collected in time order in their own
+   left drawer below Guide. Sex-only: handle/backdrop/panel carry
+   data-sx-sex-only and vanish on vanilla skins. A due or missed
+   check-in lights the handle so the alert cannot hide in a closed
+   drawer. */
+.transcript-drawer-handle{top:58vh}
+/* Transcript full view fills panel (Jason, 2026-12-22) */
+#safetyDialog .transcript-drawer{width:min(520px,94vw);display:flex;flex-direction:column;gap:8px;height:100dvh;overflow:hidden;box-sizing:border-box}
+#gwTranscriptSlot{flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
+#gwTranscriptSlot [data-room-unified-feed]{flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
+#gwTranscriptSlot [data-room-transcript-feed]{flex:1 1 auto;min-height:0;max-height:none;height:100%;overflow-y:auto;overscroll-behavior:contain;box-sizing:border-box}
+#gwTranscriptSlot>[data-room-unified-feed]{height:100%}
+/* ID-scoped: the generic #safetyDialog .gw-link-log cap
+   (max-height:88px, own scroller) outranks a class-only
+   override, which left Respond showing ~2 messages in a
+   nested 88px scroller while typewriter scroll targeted
+   the outer history pane (Jason, 2026-12-22). The history
+   pane is the ONE scroller; lists inside it grow freely. */
+#safetyDialog .sx-respond-transcript .gw-link-log,
+#safetyDialog .sx-respond-queue .gw-link-log{max-height:none;overflow:visible}
+.checkin-drawer-handle{top:74vh}
+.checkin-drawer-handle[hidden],#safetyDialog .checkin-drawer[hidden],#safetyCheckinDrawerBackdrop[hidden]{display:none}
+.checkin-drawer-handle.is-attention{color:var(--ink);border-color:var(--focus);background:color-mix(in srgb,var(--focus) 28%,var(--panel));animation:checkinDrawerPulse 1.2s ease-in-out infinite}
+@keyframes checkinDrawerPulse{50%{background:color-mix(in srgb,var(--focus) 48%,var(--panel))}}
+#safetyDialog .checkin-drawer{width:min(520px,94vw);display:grid;gap:8px}
+#safetyDialog .checkin-drawer .safety-card{grid-column:auto;margin:0}
+@media (prefers-reduced-motion:reduce){#safetyDialog .checkin-drawer{transition:none}.checkin-drawer-handle.is-attention{animation:none}}
+/* Respond drawer (Jason, 2026-12-21 correction): the conversation
+   response forms in a SIDE drawer like Guide/GibberWear — left
+   edge handle below Guide, non-modal, right panel stays
+   scrollable/interactive. NOT a disclosure in the main column.
+   Help stays in main, paired with How it's going. */
+.respond-drawer-handle{top:42vh}
+/* Fit the screen, no drawer scroll (Jason, 2026-12-22):
+   drawer is exactly viewport height; transcript takes
+   whatever space is left, scrolling only inside itself. */
+#safetyDialog .respond-drawer{width:min(520px,94vw);display:flex;flex-direction:column;gap:8px;overflow:hidden;height:100dvh;box-sizing:border-box}
+#safetyDialog .respond-drawer .safety-card{grid-column:auto;margin:0}
+#gwRespondSlot{flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
+.sx-respond-stack{display:flex;flex-direction:column;gap:4px;flex:1 1 auto;min-height:0}
+.sx-respond-stack>[data-room-respond-surface]{flex:none;min-height:0;overflow-y:auto}
+.sx-respond-stack>.sx-respond-tabs,.gw-drawer-head{flex:none}
+.sx-respond-stack>*{min-width:0;margin-top:0;margin-bottom:0}
+.sx-respond-stack textarea{width:100%;box-sizing:border-box}
+/* Conversation visible while composing (Jason, 2026-12-21 23:49):
+   timed transcript above the Respond composer, bounded so Send
+   stays reachable; Transcript tab remains the full view. */
+.sx-respond-transcript{position:relative;display:flex;flex-direction:column;flex:1 1 0;min-height:0;height:auto;max-height:none;overflow:hidden;border:1px solid var(--line);border-radius:8px;padding:6px 8px}
+.sx-respond-transcript>[data-room-respond-history]{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;display:flex;flex-direction:column}
+.sx-respond-transcript>[data-room-respond-history]>*{flex:1 0 auto;min-height:0;display:flex;flex-direction:column}
+.sx-respond-transcript [data-room-transcript-feed]{margin-top:auto}
+.sx-respond-queue{flex:none;max-height:22vh;overflow-y:auto;border:1px solid var(--line);border-radius:8px;padding:4px 8px}
+/* Drag-resize grip bottom-right, textarea-style (Jason, 2026-12-22); no Expand button. */
+.sx-transcript-resize{position:absolute;right:2px;bottom:2px;z-index:2;width:16px;height:16px;cursor:nwse-resize;touch-action:none;background:linear-gradient(135deg,transparent 50%,var(--line) 50%,var(--line) 60%,transparent 60%,transparent 70%,var(--line) 70%,var(--line) 80%,transparent 80%)}
+/* One horizontal tab row switches the five Respond text
+   fields (Jason, 2026-12-22); transcript paper above compose. */
+.sx-respond-tabs{display:flex;flex-wrap:nowrap;gap:2px;overflow-x:auto;scrollbar-width:none}
+.sx-respond-tabs::-webkit-scrollbar{display:none}
+.sx-respond-tab{flex:1 1 auto;white-space:nowrap;padding:6px 8px;border:1px solid var(--line);border-bottom:none;border-radius:8px 8px 0 0;background:transparent;color:inherit;opacity:.65;cursor:pointer;font:inherit}
+.sx-respond-tab.is-active{opacity:1;background:var(--paper-2,rgba(255,255,255,.08));font-weight:600}
+/* Respond drawer is ONE column, flush left (Jason, 2026-12-21
+   screenshot): the generic two-column facilitator-contact grid
+   put To beside the transcript and How this moment landed /
+   Commitments in a half column. Inside the drawer every block
+   spans full width; To + Send share one row under the message. */
+#safetyDialog .respond-drawer [data-room-facilitator-contact]{display:grid;grid-template-columns:minmax(0,1fr);gap:4px;align-items:start;text-align:left}
+#safetyDialog .respond-drawer [data-room-facilitator-contact]>*{grid-column:1/-1;min-width:0;margin-top:0;margin-bottom:0}
+#safetyDialog .respond-drawer [data-room-flow-ledger],
+#safetyDialog .respond-drawer [data-room-wrapup]{text-align:left;justify-self:stretch}
+#safetyDialog .respond-drawer [data-room-respond-send-row]{display:flex;flex-wrap:nowrap;gap:6px;align-items:end;justify-content:flex-start}
+#safetyDialog .respond-drawer [data-room-respond-send-row]>button{flex:none}
+#safetyDialog .respond-drawer [data-room-respond-send-row] .safety-field{flex:1 1 auto;min-width:0}
+#safetyDialog .respond-drawer [data-room-respond-send-row] select{width:100%}
+/* Carryback theme field + buttons one block, never split by grid flow (Jason, 2026-12-21). */
+#sxSentinelRoom [data-carryback-form]{grid-column:1/-1;display:grid;gap:4px}
+@media (prefers-reduced-motion:reduce){#safetyDialog .respond-drawer{transition:none}}
+
+/* One scan-to-join QR, top-right of the Sentinel room heading
+   (Jason, 2026-12-19: at least four times as large — there is a
+   whole bunch of blank space it could expand into). Sized to fill
+   the blank width beside the heading: desktop up to 440px (the
+   room card is the wide right pane; the heading keeps the
+   other half and stays legible), mobile portrait up to 52% of the
+   card. The slot is reserved at that size before the QR image
+   resolves, so the widget below never shifts when rating starts;
+   tap the QR to enlarge it near viewport size for scanning. */
+#sxSentinelRoom .sx-room-head{display:flex;align-items:flex-start;gap:12px}
+#sxSentinelRoom .sx-room-head>h3{flex:1 1 auto;min-width:0;margin:0}
+/* Room QR out of Session (Jason, 2026-12-22 23:48):
+   scan-to-join QR lives in Stager only. */
+body.sx-room-guest-focus #sxSentinelRoom .sx-room-head{display:none}
+body.sx-room-guest-focus #sxSentinelRoom.sx-room-can-control .sx-room-head{display:flex}
+
+/* Every control section follows the two-column layout (Jason,
+   2026-12-21: not just the room controls drawer — the whole pile
+   of recently added controls). Wide blocks span both columns;
+   buttons and sliders pair up. One column only under 340px,
+   same as the drawer. Widget and QR stay full width. */
+#sxSentinelRoom [data-room-pulse-disclosure][open],
+#sxSentinelRoom [data-room-facilitator-contact],
+#sxSentinelRoom [data-room-private-ask-panel],
+#sxSentinelRoom [data-room-nudge],
+#sxSentinelRoom [data-room-details][open]{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4px 12px;align-items:start;grid-auto-flow:dense}
+#sxSentinelRoom [data-room-pulse-disclosure][open]>*,
+#sxSentinelRoom [data-room-facilitator-contact]>*,
+#sxSentinelRoom [data-room-private-ask-panel]>*,
+#sxSentinelRoom [data-room-nudge]>*,
+#sxSentinelRoom [data-room-details][open]>*{min-width:0;margin-top:0;margin-bottom:0}
+#sxSentinelRoom [data-room-pulse-disclosure][open]>summary,
+#sxSentinelRoom [data-room-details][open]>summary,
+#sxSentinelRoom [data-room-facilitator-contact]>textarea,
+#sxSentinelRoom [data-room-facilitator-contact]>[data-room-comment-panel],
+#sxSentinelRoom [data-room-facilitator-contact]>[data-room-facilitator-privacy],
+#sxSentinelRoom [data-room-facilitator-contact]>[data-room-private-ask-panel],
+#sxSentinelRoom [data-room-private-ask-panel]>p,
+#sxSentinelRoom [data-room-private-ask-panel]>ul,
+#sxSentinelRoom [data-room-nudge]>p,
+#sxSentinelRoom [data-room-nudge]>[data-room-nudge-tally]{grid-column:1/-1}
+#sxSentinelRoom [data-room-pulse-disclosure] .action-btn,
+#sxSentinelRoom [data-room-facilitator-contact] .action-btn,
+#sxSentinelRoom [data-room-private-ask-panel] .action-btn,
+#sxSentinelRoom [data-room-nudge] .action-btn{padding:6px 8px;font-size:13px;min-height:36px;white-space:normal}
+@media(max-width:620px){
+  #sxSentinelRoom [data-room-pulse-disclosure][open],
+  #sxSentinelRoom [data-room-facilitator-contact],
+  #sxSentinelRoom [data-room-private-ask-panel],
+  #sxSentinelRoom [data-room-nudge],
+  #sxSentinelRoom [data-room-details][open]{gap:4px 8px}
+}
+@media(max-width:340px){
+  #sxSentinelRoom [data-room-pulse-disclosure][open],
+  #sxSentinelRoom [data-room-facilitator-contact],
+  #sxSentinelRoom [data-room-private-ask-panel],
+  #sxSentinelRoom [data-room-nudge],
+  #sxSentinelRoom [data-room-details][open]{grid-template-columns:minmax(0,1fr)}
+}
+
+/* Pulse sliders justified grid (Jason, 2026-12-21): every track
+   starts and ends at the same x; end labels fixed-width. */
+#sxSentinelRoom .sx-pulse-head{display:flex;align-items:flex-start;gap:8px}
+#sxSentinelRoom .sx-pulse-head>[data-room-pulse-disclosure]{flex:1;min-width:0}
+#sxSentinelRoom .sx-pulse-stack{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr);gap:2px;width:100%}
+#sxSentinelRoom .sx-pulse-row{display:block;min-width:0}
+#sxSentinelRoom .sx-pulse-track{display:grid;grid-template-columns:7.5em minmax(0,1fr) 7.5em;align-items:center;gap:6px}
+#sxSentinelRoom .sx-pulse-track>span:first-child{text-align:right}
+#sxSentinelRoom .sx-pulse-track>input{width:100%;min-width:0}
+#sxSentinelRoom .sx-ix-card{border:1px solid var(--line);border-radius:8px;padding:8px;margin:8px 0}
+
+/* Left drawers reserve no void (Jason, 2026-12-21): collapsed,
+   interface uses full width; open, content shrinks/reflows
+   beside the slide-in instead of sitting under it. */
+#safetyDialog .safety-sections{transition:margin-left .24s ease}
+#safetyDialog:has(.gw-drawer.is-open) .safety-sections{margin-left:min(400px,92vw)}
+#safetyDialog:has(.guide-drawer.is-open) .safety-sections,
+#safetyDialog:has(.respond-drawer.is-open) .safety-sections,
+#safetyDialog:has(.transcript-drawer.is-open) .safety-sections,
+#safetyDialog:has(.checkin-drawer.is-open) .safety-sections{margin-left:min(520px,94vw)}
+@media(max-width:620px){
+#safetyDialog:has(.gw-drawer.is-open) .safety-sections,
+#safetyDialog:has(.guide-drawer.is-open) .safety-sections,
+#safetyDialog:has(.respond-drawer.is-open) .safety-sections,
+#safetyDialog:has(.transcript-drawer.is-open) .safety-sections,
+#safetyDialog:has(.checkin-drawer.is-open) .safety-sections{margin-left:0}
+}
+@media (prefers-reduced-motion:reduce){#safetyDialog .safety-sections{transition:none}}
+
+.main-view-handle{display:none}
+/* Mobile drawer (Jason, 2026-12-21): drawer was invisible on
+   mobile — bottom tab row overflowed narrow phones (Check-in
+   tab past the right edge) and the 94vw margin shoved main
+   off-screen. Now: drawer is FULL SCREEN, and the four view
+   tabs (Main / GibberWear / Guide / Respond, plus Check-in
+   where present) live as a
+   vertical rail on the RIGHT panel edge, always visible, so
+   views switch directly with the drawer open or closed. */
+@media(max-width:620px){
+#safetyDialog .gw-drawer{width:100vw;inset:0;border-radius:0;
+  padding-right:46px;z-index:940}
+/* Mobile tabs right side (Jason, 2026-12-22): vertical tab
+   rail on right edge, Main is a tab, panels full-screen,
+   no drawer slide from left. */
+.gw-drawer-handle{left:auto;right:0;top:auto;bottom:auto;
+  transform:none;transition:none;writing-mode:vertical-rl;
+  width:34px;height:16.66dvh;min-height:0;padding:4px 1px;
+  border:1px solid var(--line-strong);border-right:0;
+  border-radius:9px 0 0 9px;z-index:990;display:block;
+  visibility:visible;color:var(--ink);
+  background:var(--panel);opacity:1;font-size:11px;
+  letter-spacing:.04em;overflow:hidden;white-space:nowrap}
+.main-view-handle{display:block;top:0}
+#gwDrawerHandle{top:16.66dvh}
+.guide-drawer-handle{top:33.33dvh}
+.respond-drawer-handle{top:50dvh}
+.transcript-drawer-handle{top:66.66dvh}
+.checkin-drawer-handle{top:83.33dvh}
+#safetyDialog .safety-sections{padding-right:38px;padding-bottom:0}
+#safetyDialog .gw-drawer{padding-right:38px;padding-bottom:0;
+  transform:none;transition:none;width:100vw;inset:0}
+#safetyDialog .gw-drawer:not(.is-open){visibility:hidden}
+#safetyDialog:has(#gwDrawerPanel.is-open) #gwDrawerHandle,
+#safetyDialog:has(.guide-drawer.is-open) .guide-drawer-handle,
+#safetyDialog:has(.respond-drawer.is-open) .respond-drawer-handle,
+#safetyDialog:has(.transcript-drawer.is-open) .transcript-drawer-handle,
+#safetyDialog:has(.checkin-drawer.is-open) .checkin-drawer-handle,
+#safetyDialog:not(:has(.gw-drawer.is-open)) .main-view-handle{
+  background:var(--focus);color:#fff}
+}
+
+/* Session layout, no reserved void + two columns (Jason,
+   2026-12-21, repeated): the old >=901px grid reserved a
+   290-360px left column for cards that now live in off-canvas
+   drawers, so with drawers closed the room/widget sat squeezed
+   in the right pane beside a void, and every disclosure read
+   single-column. Now: safety-sections is ONE column, the room
+   card takes the full width (widget gets the space the drawers
+   freed), steward card flows below it full width. Opening a
+   left drawer still shrinks main via the margin-left rules
+   above; closing it expands main back to full width.
+   Inside the room, the live surface is a two-column grid where
+   width allows: disclosure sections sit side by side, while
+   the controls drawer (itself two-column inside), Connect
+   chat AI, topic widget, floor and pulse span both columns. */
+@media(min-width:901px){
+#safetyDialog .safety-sections{grid-template-columns:minmax(0,1fr)}
+#safetyDialog #sxSentinelRoom{grid-column:1/-1}
+#safetyDialog #stewardRoom{grid-column:1/-1}
+#sxSentinelRoom [data-room-live]{display:block;columns:2;column-gap:12px}
+#sxSentinelRoom [data-room-live]>*{min-width:0;margin-top:0;margin-bottom:6px;break-inside:avoid;width:100%}
+#sxSentinelRoom [data-room-live]>[data-room-host-live-strip],
+#sxSentinelRoom [data-room-live]>[data-room-mcp-main],
+#sxSentinelRoom [data-room-live]>[data-room-widget-disclosure],
+#sxSentinelRoom [data-room-live]>[data-room-floor-panel],
+#sxSentinelRoom [data-room-live]>.sx-pulse-pair,
+#sxSentinelRoom [data-room-live]>[data-room-identity],
+#sxSentinelRoom [data-room-live]>[data-room-talk-about]{column-span:all}
+}
+/* THE two-column root cause (Jason, 2026-12-21): Chrome wraps
+   a <details> element's children in a ::details-content box,
+   so display:grid on the details itself produced exactly two
+   grid items — summary (full span) and that content box
+   (half width, everything stacked single-column inside it).
+   The CSS text pinned as "two-column" for days while Jason
+   saw one column. display:contents on ::details-content
+   makes the real children the grid items. */
+#sxSentinelRoom [data-room-pulse-disclosure][open]::details-content,
+#sxSentinelRoom [data-room-details][open]::details-content{display:contents}
+
+/* Tighten session room (Jason, 2026-12-21 screenshot): two
+   columns SIDE BY SIDE, packed, no blank voids. The grid
+   version paired disclosures into rows whose height was the
+   tallest item, scattering short controls (Help, Write,
+   session cards) across half-empty rows; pulse sliders were
+   double-gridded into quarter width. Columns pack each
+   disclosure directly under the previous in its column,
+   gap 12px, every disclosure fills its column width. */
+#sxSentinelRoom .sentinel-disclosure>summary{padding:2px 0}
+#sxSentinelRoom [data-room-live] .safety-row{gap:6px;margin:4px 0}
+#sxSentinelRoom [data-room-live] .safety-hint{margin:2px 0}
+#sxSentinelRoom [data-room-live] textarea{width:100%;box-sizing:border-box}
+#sxSentinelRoom [data-room-live] select{max-width:100%}
+@media(min-width:901px){
+#sxSentinelRoom [data-room-live]>details:not([open]){margin-bottom:2px}
+}
+
+/* How it's going half width, paired with Help in the main
+   surface (Jason, 2026-12-21): pulse sliders stacked in the
+   left half, Help disclosure opposite. The conversation
+   response forms are NOT here — they live in the Respond
+   side drawer with Guide/GibberWear. Stacks narrow. */
+#sxSentinelRoom .sx-pulse-pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px 12px;align-items:start}
+#sxSentinelRoom .sx-pulse-pair>*{min-width:0}
+#sxSentinelRoom .sx-pulse-pair>[data-room-private-ask-panel]{display:grid;grid-template-columns:minmax(0,1fr);gap:4px;align-content:start}
+#sxSentinelRoom .sx-conversation-stack{display:grid;grid-template-columns:minmax(0,1fr);gap:4px}
+#sxSentinelRoom .sx-conversation-stack>*{min-width:0;margin-top:0;margin-bottom:0}
+@media(max-width:900px){
+  #sxSentinelRoom .sx-pulse-pair{grid-template-columns:minmax(0,1fr)}
+}
+
+/* Author drag-arrange secret mode (Jason, 2026-12-21): only
+   visible in arrange mode; a saved/cemented layout switches the
+   live surface from packed CSS columns to an explicit two-column
+   grid so left/full/right choices hold. Narrow screens stack. */
+#sxSentinelRoom [data-room-live].sx-arranged{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px 12px;align-items:start;columns:auto}
+#sxSentinelRoom [data-room-live].sx-arranged>*{min-width:0;width:auto}
+#sxSentinelRoom [data-room-live].sx-arranged>[data-arrange-col="1"]{grid-column:1}
+#sxSentinelRoom [data-room-live].sx-arranged>[data-arrange-col="2"]{grid-column:2}
+#sxSentinelRoom [data-room-live].sx-arranged>[data-arrange-col="0"],
+#sxSentinelRoom [data-room-live].sx-arranged>[data-arrange-bar]{grid-column:1/-1}
+#sxSentinelRoom [data-room-live].sx-arranging>*{outline:1px dashed var(--line-strong);outline-offset:2px;position:relative}
+#sxSentinelRoom .sx-arranging [data-arrange-id],#sxSentinelRoom .sx-arranging [data-arrange-nested-id]{position:relative;outline:2px dashed var(--focus);outline-offset:2px}
+#sxSentinelRoom .sx-arrange-handle{display:block;width:100%;box-sizing:border-box;position:relative;z-index:5;cursor:grab;background:var(--focus);color:#fff;border:0;border-radius:6px;padding:8px 10px;margin:0 0 6px;font-weight:800;text-align:left;touch-action:none}
+.sx-arrange-nested-handle{background:var(--panel)!important;color:var(--ink)!important;border:2px solid var(--focus)!important}
+#sxSentinelRoom .sx-arrange-handle:active{cursor:grabbing}
+#sxSentinelRoom .sx-arrange-dragging{opacity:.55}
+#sxSentinelRoom .sx-arrange-bar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;border:1px solid var(--focus);border-radius:8px;padding:8px}
+#sxSentinelRoom .sx-arrange-bar textarea{flex:1 1 100%}
+@media(max-width:900px){
+  #sxSentinelRoom [data-room-live].sx-arranged{grid-template-columns:minmax(0,1fr)}
+  #sxSentinelRoom [data-room-live].sx-arranged>*{grid-column:1/-1}
+}
+
+/* Live in this room full width (Jason, 2026-12-21) */
+#sxSentinelRoom [data-room-live-disclosure]{grid-column:1/-1;width:100%;box-sizing:border-box}
+
+/* Mobile scroll (Jason, 2026-12-21; fixed same night): pull-refresh
+   is stopped at the root only. The room surface must NOT be its own
+   scroll container: overflow-y:auto + overscroll-behavior:contain
+   on [data-room-live] (which has no bounded height — .safety-sections
+   is the real scroller) swallowed wheel/touch instead of chaining
+   to .safety-sections, so the session room would not scroll at all.
+   Drawers keep contain: they are bounded fixed panels. */
+html,body{overscroll-behavior-y:contain}
+#safetyDialog .safety-sections{overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+.respond-drawer,.gw-drawer-panel{overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+
+/* Drawer tabs roll out with the drawer (Jason, 2026-12-21): when a
+   left drawer opens, its tab stack rides the drawer's outer edge
+   into the blank vertical bar beside it instead of staying pinned
+   at the left edge over the drawer content. Tabs stay visible for
+   direct switching; mobile keeps the bottom tab row. */
+.gw-drawer-handle{transition:left .24s ease}
+@media(min-width:621px){
+#safetyDialog:has(.gw-drawer.is-open) .gw-drawer-handle{left:min(400px,92vw)}
+#safetyDialog:has(.guide-drawer.is-open) .gw-drawer-handle,
+#safetyDialog:has(.respond-drawer.is-open) .gw-drawer-handle,
+#safetyDialog:has(.transcript-drawer.is-open) .gw-drawer-handle,
+#safetyDialog:has(.checkin-drawer.is-open) .gw-drawer-handle{left:min(520px,94vw)}
+}
+@media (prefers-reduced-motion:reduce){.gw-drawer-handle{transition:none}}
+
+/* Drawer folder tabs (Jason, 2026-12-21): active tab surfaces and
+   merges with the drawer page like an actual folder tab, highlighted
+   consistently with HyperMap profile tabs (focus-tinted surface,
+   2px focus border, bold, check; inactive muted). Desktop tabs ride
+   the drawer's right edge, so the merged side is the left border;
+   mobile rail tabs merge on their left edge into the full-screen
+   drawer. */
+.gw-drawer-handle{opacity:.55}
+.gw-drawer-handle:hover{opacity:.85}
+/* Tab switch swaps in place (Jason, 2026-12-21): no slide. */
+html.sx-drawer-switching #safetyDialog .gw-drawer,
+html.sx-drawer-switching .gw-drawer-handle{transition:none!important}
+#safetyDialog:has(#gwDrawerPanel.is-open) #gwDrawerHandle,
+#safetyDialog:has(.guide-drawer.is-open) .guide-drawer-handle,
+#safetyDialog:has(.respond-drawer.is-open) .respond-drawer-handle,
+#safetyDialog:has(.transcript-drawer.is-open) .transcript-drawer-handle,
+#safetyDialog:has(.checkin-drawer.is-open) .checkin-drawer-handle{
+  opacity:1;font-weight:900;color:var(--ink);
+  /* Same shade as the drawer page (Jason, 2026-12-21) — the
+     folder tab merges with its page. NOT glowing cyan: cyan
+     is the multi-selected state only. */
+  background:var(--paper-2);
+  border:1px solid var(--line-strong);border-left-color:transparent;
+  box-shadow:none;
+  z-index:965}
+#safetyDialog:has(#gwDrawerPanel.is-open) #gwDrawerHandle:after,
+#safetyDialog:has(.guide-drawer.is-open) .guide-drawer-handle:after,
+#safetyDialog:has(.respond-drawer.is-open) .respond-drawer-handle:after,
+#safetyDialog:has(.transcript-drawer.is-open) .transcript-drawer-handle:after,
+#safetyDialog:has(.checkin-drawer.is-open) .checkin-drawer-handle:after{
+  content:" \2713";color:var(--muted);font-weight:900}
+@media(max-width:620px){
+#safetyDialog:has(#gwDrawerPanel.is-open) #gwDrawerHandle,
+#safetyDialog:has(.guide-drawer.is-open) .guide-drawer-handle,
+#safetyDialog:has(.respond-drawer.is-open) .respond-drawer-handle,
+#safetyDialog:has(.transcript-drawer.is-open) .transcript-drawer-handle,
+#safetyDialog:has(.checkin-drawer.is-open) .checkin-drawer-handle,
+#safetyDialog:not(:has(.gw-drawer.is-open)) .main-view-handle{
+  opacity:1;font-weight:900;color:var(--ink);
+  background:var(--paper-2);
+  border:1px solid var(--line-strong);border-right-color:transparent;
+  box-shadow:none}
+#safetyDialog:not(:has(.gw-drawer.is-open)) .main-view-handle{opacity:1}
+}
+
+/* Consent charter popup (Jason, 2026-12-21): shown on joining,
+   before the room, not buried in controls. Grey charter text,
+   one Confirm button carrying the full text as hover. */
+.sx-consent-popup{position:fixed;inset:0;z-index:1200;display:grid;place-items:center;background:rgba(0,0,0,.55);padding:16px}
+.sx-consent-card{max-width:520px;width:100%;background:var(--paper-2);color:var(--ink);border:1px solid var(--line-strong);border-radius:14px;padding:18px;box-shadow:0 18px 44px rgba(0,0,0,.5)}
+.sx-consent-card .safety-hint{color:var(--muted)}

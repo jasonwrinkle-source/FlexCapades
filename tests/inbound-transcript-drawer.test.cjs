@@ -2,22 +2,15 @@
    23:29): facilitator heard outbound, not hearing him;
    Transcript tab kept, full view fills panel. */
 const test = require("node:test");
+const { roomSource } = require("./helpers/family-source.cjs");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
 /* Phase 3 Respond/Transcript seams (2026-12-22): read
    room + seam modules as one source. */
-const room = fs.readFileSync(
-  "app/js/modules/10h-sentinel-room.js", "utf8") +
-  fs.readFileSync(
-    "app/js/modules/10h17-sentinel-transcript-render.js", "utf8") +
-  fs.readFileSync(
-    "app/js/modules/10h18-sentinel-respond-render.js", "utf8");
+const room = roomSource();
 const views = fs.readFileSync("app/html/03-views.html", "utf8");
-const wire = fs.readFileSync(
-  "app/js/scene-sentinel/02-watch-link.js", "utf8");
-const css = fs.readFileSync(
-  "app/css/components/03-scene-sentinel-layout-editor.css",
-  "utf8");
+const wire = (fs.readFileSync("app/js/scene-sentinel/02a-watch-journal-drawers.js", "utf8") + fs.readFileSync("app/js/scene-sentinel/02b-watch-mic-ble-link.js", "utf8"));
+const css = (fs.readFileSync("app/css/components/03a-sentinel-gibberwear-layout-editor.css", "utf8") + fs.readFileSync("app/css/components/03b-room-drawers-respond-consent.css", "utf8"));
 const session = fs.readFileSync(
   "steward-livekit/src/session.js", "utf8");
 const { FacilitatorSession } =

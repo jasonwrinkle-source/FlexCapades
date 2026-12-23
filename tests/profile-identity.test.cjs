@@ -121,7 +121,7 @@ function makeCtx(skin) {
 // ---- Ingest: cross-map identity-only, same-map dedupe, fail-closed
 {
     const { ctx, SX } = makeCtx("questcapades");
-    const ingest = read("app/js/modules/06c1-profile-ingest.js");
+    const ingest = (read("app/js/modules/06c1a-import-result.js") + read("app/js/modules/06c1b-import-migrations.js") + read("app/js/modules/06c1c-apply-ratings.js") + read("app/js/modules/06c1d-ingest-dispatch.js"));
     const start = ingest.indexOf("function sxCheckSkinCompatibility(");
     const end = ingest.indexOf("            const a = {};", start);
     assert.ok(start >= 0 && end > start, "ingest identity slice found");
@@ -254,17 +254,17 @@ function makeCtx(skin) {
 
 // ---- Export contract + wiring pins
 {
-    const share = read("app/js/modules/05c-share-qr.js");
+    const share = (read("app/js/modules/05ca-share-qr-codec.js") + read("app/js/modules/05cb0-profile-serialize.js") + read("app/js/modules/05cb-share-export-card.js"));
     assert.match(share, /identity: \(function \(\) \{/, "serializer emits identity");
     assert.match(share, /delete r\.identity; delete r\.profileUuid;/, "blind/reveal strips identity");
-    const ingest = read("app/js/modules/06c1-profile-ingest.js");
+    const ingest = (read("app/js/modules/06c1a-import-result.js") + read("app/js/modules/06c1b-import-migrations.js") + read("app/js/modules/06c1c-apply-ratings.js") + read("app/js/modules/06c1d-ingest-dispatch.js"));
     assert.match(ingest, /sxCreateIdentityProfile\(e, \{/, "ingest cross-map uses identity create");
     assert.match(ingest, /rememberRestore/, "remember-restore bypass is explicit");
-    const storage = read("app/js/modules/09-profile-storage.js");
+    const storage = (read("app/js/modules/09a-profile-storage-migrations.js") + read("app/js/modules/09b-profile-storage-live.js") + read("app/js/modules/09c-profile-storage-menu.js"));
     assert.match(storage, /rememberRestore: true/, "storage restore marks itself");
     const fields = read("app/js/modules/02k-compare-dials.js");
     assert.match(fields, /profileUuids, profileIdentities, sampleProfileFlags/, "identity defaults ride the canonical field list");
-    const about = read("app/js/modules/06d3-profile-about.js");
+    const about = (read("app/js/modules/06d3a-profile-about-projection.js") + read("app/js/modules/06d3b-local-sample-details.js"));
     assert.match(about, /profileDetailsIdentityPromote/, "editor promote-to-defaults wired");
     // Regression 2026-12-16: sxSaveProfileDetails' first parameter is
     // named e (converter kind), shadowing the DOM helper; reading the
@@ -287,7 +287,7 @@ function makeCtx(skin) {
 // ---- Compact QR decode: identity/skin restore, blind ignores pi
 {
     const { ctx } = makeCtx("questcapades");
-    const qr = read("app/js/modules/05c-share-qr.js");
+    const qr = (read("app/js/modules/05ca-share-qr-codec.js") + read("app/js/modules/05cb0-profile-serialize.js") + read("app/js/modules/05cb-share-export-card.js"));
     const start = qr.indexOf("function sxDecodeQrProfile(");
     const end = qr.indexOf("\n        function ", start + 1);
     Object.assign(ctx, { Vw: {}, sxClampVeilLevel: (x) => x || 0, sxNormalizeTimers: () => ({}) });

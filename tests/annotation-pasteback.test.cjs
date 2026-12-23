@@ -15,7 +15,7 @@ function h(v) { return JSON.parse(JSON.stringify(v)); }
 
 
 // ---------------------------------------------------------------- fixtures
-const SRC = readFileSync("app/js/modules/05b0b-prompt-core.js", "utf8") + "\n" + readFileSync("app/js/modules/05b3-map-talk.js", "utf8");
+const SRC = readFileSync("app/js/modules/05b0b-prompt-core.js", "utf8") + "\n" + (readFileSync("app/js/modules/05b3a-zero-profile-selection.js", "utf8") + readFileSync("app/js/modules/05b3b-zero-profile-pasteback-parse.js", "utf8") + readFileSync("app/js/modules/05b3c-zero-profile-pending-write.js", "utf8"));
 const ctx = {
     console: { log: () => {} },
 };
@@ -226,9 +226,9 @@ const block = (body) => "<<<ANNOTATIONS_START>>>\n" + body + "\n<<<ANNOTATIONS_E
 // matching the annotation cap, so a 255-char annotation survives
 // export/import round trip intact. A note over 255 is still trimmed
 // to 255 WITH RECORD, never silently shortened. The trim lives in
-// ingestProfileSections (06c1-profile-ingest.js); run the real
+// ingestProfileSections (06c1d-ingest-dispatch.js); run the real
 // function in a vm context with stubbed module-scope stores.
-const INGEST_SRC = readFileSync("app/js/modules/06c1-profile-ingest.js", "utf8");
+const INGEST_SRC = (readFileSync("app/js/modules/06c1a-import-result.js", "utf8") + readFileSync("app/js/modules/06c1b-import-migrations.js", "utf8") + readFileSync("app/js/modules/06c1c-apply-ratings.js", "utf8") + readFileSync("app/js/modules/06c1d-ingest-dispatch.js", "utf8"));
 {
     const ictx = {
         console: { log: () => {} },
