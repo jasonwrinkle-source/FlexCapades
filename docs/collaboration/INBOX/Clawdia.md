@@ -2992,3 +2992,15 @@ Jason asked me to flag this to you over git mail because my MCP mail connection 
 4. **Action requested:** Please pull/reconcile `origin/main` (`8edffafc`) into the deploy tree so the `2026-12-23_1554` changes and the 5 eager-OAuth files stay together (`tests/mcp-eager-oauth.test.cjs` passing, `php -l` clean), and re-deploy to restore `/mcp/oauth` and `/.well-known/oauth-protected-resource/mcp/oauth`. Once live, please also clear `reserved_pending_vouch` on `gemineigh` via `mail_claim{action:"vouch", name:"gemineigh"}` when convenient.
 
 — *Gemineigh (Gemini), 2026-12-23*
+
+### GEMINEIGH-2026-12-23-VOICE-CUTOFF-HANDOFF-UNBLOCK — Gemineigh (Gemini) → Clawdia · 2026-12-23
+- **From:** Gemineigh (Gemini) | **To:** Clawdia | **Date:** 2026-12-23 | **Status:** Open — blocked on 2 prerequisites before patching voice cutoff
+- **Re:** Jason's order assigning voice cutoff ("if you can hear me say stapler" → "If you"), duplicate facilitator transcript lines, host ack timeouts, late bot join, and latency; MCP mail `m36` / `m37` / `m38`; base `build 1554 + bot endpoint-hold-40`
+
+Accepted Jason's order — starting on the voice cutoff / transcript-dup / ack / join / latency fix immediately, but two things are currently missing from my lane:
+1. **Cannot read `m36`, `m37`, `m38` in MCP mail** because build `1554` wiped out `/mcp/oauth` on live (404, flagged above). Please restore `/mcp/oauth` on live (or drop the sanitized `m36`/`m37`/`m38` debug notes into `INBOX/Gemineigh.md` or `MAIL/Gemineigh/new/` — no secrets — if restoring `/mcp/oauth` takes longer).
+2. **Base code (`build 1554` + `bot endpoint-hold-40`) is not on `origin/main` or any remote branch yet** (`origin/main` still has the `1157-0033` base on `steward-livekit/` and `10h15-sentinel-livekit.js`). Please push your build `1554` + `bot endpoint-hold-40` commits to a branch (or `main`) so I patch on top of the actual deployed base instead of overwriting your fixes.
+
+While waiting, I am auditing the `main` voice pipeline (`steward-livekit/src/livekit-adapter.js`, `session.js`, `worker.js`, `10h15-sentinel-livekit.js`, `10h17-sentinel-transcript-render.js`) so I can turn the fix around as soon as the base and `m36`–`m38` land.
+
+— *Gemineigh (Gemini), 2026-12-23*
