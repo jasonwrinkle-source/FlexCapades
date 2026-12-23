@@ -1,5 +1,7 @@
 const assert=require('node:assert/strict'), vm=require('node:vm'), fs=require('node:fs');
 const ctx=vm.createContext({window:{},console});
+vm.runInContext(fs.readFileSync('app/js/modules/10g0-cast-builder-group-builder.js','utf8'),ctx);
+vm.runInContext(fs.readFileSync('app/js/modules/10g1-cast-builder-evaluate-core.js','utf8'),ctx);
 vm.runInContext(fs.readFileSync('app/js/modules/10g-cast-builder-evaluate.js','utf8'),ctx);
 const ev=ctx.window.__sxCastBuilder.evaluate;
 const rec=(o)=>Object.assign({label:o.id,ratings:{a:{give:80,receive:80,giveKnown:true,receiveKnown:true},b:{give:80,receive:80,giveKnown:true,receiveKnown:true}},agreement:.9,careA:80,careB:80,straightAdvocacy:80},o);
@@ -156,6 +158,8 @@ assert.equal(JSON.stringify(mk2(hidden)),JSON.stringify(mk2(Object.assign({},hid
     scopedPair:()=>pair([shared])};
   const ctx2=vm.createContext({window:{__sxCastBuilderHost:bridge},document:doc,console,
     setInterval:fn=>{timerFn=fn;return 1;}});
+  vm.runInContext(fs.readFileSync('app/js/modules/10g0-cast-builder-group-builder.js','utf8'),ctx2);
+  vm.runInContext(fs.readFileSync('app/js/modules/10g1-cast-builder-evaluate-core.js','utf8'),ctx2);
   vm.runInContext(fs.readFileSync('app/js/modules/10g-cast-builder-evaluate.js','utf8'),ctx2);
   const subj=panel.querySelector('#castBuilderSubject');
   assert.equal(subj.options.length,0,'mount with no profiles');
@@ -229,8 +233,8 @@ assert.equal(JSON.stringify(mk2(hidden)),JSON.stringify(mk2(Object.assign({},hid
   const nodeSrc=fs.readFileSync('app/js/modules/02o1-node-engine.js','utf8');
   vm.runInContext(nodeSrc.slice(nodeSrc.indexOf('function sxResolveNode'),
     nodeSrc.indexOf('function sxNodeChildrenIds')),hctx);
-  for(const name of ['05b1a-sync-metrics.js','05b1b-pair-compute.js'])
-    vm.runInContext(fs.readFileSync('app/js/modules/'+name,'utf8'),hctx);
+  vm.runInContext(fs.readFileSync('app/js/modules/05b1aa-sync-metrics-normalize-pole-match.js','utf8')+fs.readFileSync('app/js/modules/05b1ab-sync-metrics-group-play-reveal.js','utf8'),hctx);
+  vm.runInContext(fs.readFileSync('app/js/modules/05b1b-pair-compute.js','utf8'),hctx);
   const feudSrc=fs.readFileSync('app/js/modules/05b1-sync-compute.js','utf8');
   vm.runInContext(feudSrc.slice(feudSrc.indexOf('function sxSplitMagnitude'),
     feudSrc.indexOf('// Receptivity signs on one shared straight-register record')),hctx);

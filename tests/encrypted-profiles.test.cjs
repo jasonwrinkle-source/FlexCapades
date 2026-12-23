@@ -1,11 +1,11 @@
 // Encrypted profile files + QR lifetime + view expiry (2026-12-19).
 const fs = require('fs'), assert = require('assert');
 const bridge = fs.readFileSync('app/js/modules/02a1-pack-bridge.js', 'utf8');
-const renderer = fs.readFileSync('app/js/modules/06a-export-renderers.js', 'utf8');
-const compat = fs.readFileSync('app/js/modules/05-compatibility.js', 'utf8');
-const shareQr = fs.readFileSync('app/js/modules/05c-share-qr.js', 'utf8');
-const ingest = fs.readFileSync('app/js/modules/06c0-sync-card.js', 'utf8');
-const conv2 = fs.readFileSync('app/js/modules/06c-converter-pipeline.js', 'utf8');
+const renderer = (fs.readFileSync('app/js/modules/06aa-export-pdf-png.js', 'utf8') + fs.readFileSync('app/js/modules/06ab-export-card-hypermap.js', 'utf8'));
+const compat = (fs.readFileSync('app/js/modules/05-compat-a-scribe-dialog.js', 'utf8') + fs.readFileSync('app/js/modules/05-compat-b-export-share.js', 'utf8'));
+const shareQr = (fs.readFileSync('app/js/modules/05ca-share-qr-codec.js', 'utf8') + fs.readFileSync('app/js/modules/05cb-share-export-card.js', 'utf8'));
+const ingest = (fs.readFileSync('app/js/modules/06c0a-sync-card-parse-merge.js', 'utf8') + fs.readFileSync('app/js/modules/06c0b-sync-card-serialize-converter.js', 'utf8'));
+const conv2 = (fs.readFileSync('app/js/modules/06ca-fetlife-stage.js', 'utf8') + fs.readFileSync('app/js/modules/06cb-qr-import.js', 'utf8') + fs.readFileSync('app/js/modules/06cc-sentinel-share.js', 'utf8') + fs.readFileSync('app/js/modules/06cd-import-dispatch.js', 'utf8'));
 const php = fs.readFileSync('site-tree/public_html/hosted/api/discord-profile.php', 'utf8');
 const privacy = fs.readFileSync('site-tree/public_html/hosted/privacy.html', 'utf8');
 assert(bridge.includes('capades-encrypted-profile'), 'envelope kind');
@@ -50,12 +50,12 @@ assert(php.includes("action === 'revoke-share'"), 'mailbox revocation');
 assert(php.includes("'claims'"), 'mailbox claim list');
 console.log('encrypted-profiles ok');
 // Un-revoke + sharing window + About surface (2026-12-19)
-const convU = fs.readFileSync("app/js/modules/06c-converter-pipeline.js", "utf8");
+const convU = (fs.readFileSync("app/js/modules/06ca-fetlife-stage.js", "utf8") + fs.readFileSync("app/js/modules/06cb-qr-import.js", "utf8") + fs.readFileSync("app/js/modules/06cc-sentinel-share.js", "utf8") + fs.readFileSync("app/js/modules/06cd-import-dispatch.js", "utf8"));
 assert.ok(convU.includes("sxUnrevokeQrKey") && convU.includes("sxSetQrKeyRevoked"), "un-revoke key");
 assert.ok(convU.includes("sxRestoreDiscordShare") && convU.includes("Restore share (un-revoke)"), "restore share");
 assert.ok(convU.includes("mine.revokedAt || mine.autoUpdate"), "auto-update skips revoked");
 assert.ok(convU.includes("sxSharingWindow") && convU.includes("sxSharingSummary"), "sharing window/summary");
-const aboutU = fs.readFileSync("app/js/modules/06d3-profile-about.js", "utf8");
+const aboutU = (fs.readFileSync("app/js/modules/06d3a-profile-about-projection.js", "utf8") + fs.readFileSync("app/js/modules/06d3b-local-sample-details.js", "utf8"));
 assert.ok(aboutU.includes("sxRenderSharingSurface") && aboutU.includes("Manage sharing in Edit profile") === false || aboutU.includes("sxRenderSharingSurface"), "about surface");
 assert.ok(aboutU.includes("Sharing window — shared copy viewable"), "edit manages window");
 const htmlU = fs.readFileSync("app/sexcapades-5.0.html", "utf8");

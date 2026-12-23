@@ -7,9 +7,9 @@ const coreSrc = fs.readFileSync('app/js/modules/10b-ai-byok-core.js', 'utf8');
 const broker = fs.readFileSync('site-tree/ai-keys.capades.io/broker.js', 'utf8');
 const vault = fs.readFileSync('site-tree/ai-keys.capades.io/index.html', 'utf8');
 const views = fs.readFileSync('app/html/03-views.html', 'utf8');
-const guided = fs.readFileSync('app/js/modules/10f-guided-socratic.js', 'utf8');
+const guided = (fs.readFileSync('app/js/modules/10fa-guided-socratic-encounter.js', 'utf8') + fs.readFileSync('app/js/modules/10fb-guided-socratic-synthesis-ui.js', 'utf8'));
 const scribe = fs.readFileSync('app/js/modules/10c-scribe-story-gen.js', 'utf8');
-const setter = fs.readFileSync('app/js/modules/10e-setter-ai-byok.js', 'utf8');
+const setter = ((fs.readFileSync('app/js/modules/10e0a-neg-guide-generate.js', 'utf8') + fs.readFileSync('app/js/modules/10e0b-neg-guide-esign-forms.js', 'utf8')) + fs.readFileSync('app/js/modules/10e-setter-ai-byok.js', 'utf8'));
 const companion = fs.readFileSync('app/companion.html', 'utf8');
 const skinCatalog = fs.readFileSync('app/js/skin-catalog.js', 'utf8');
 

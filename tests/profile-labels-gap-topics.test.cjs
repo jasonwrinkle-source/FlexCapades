@@ -67,7 +67,7 @@ assert.equal(JSON.stringify(ctx.sxSuggestedSelfLabels("p1")), '["archetype:brat"
 
 // Import migration archives exact, converts nothing.
 {
-  const ingest = readFileSync(join(root, "app/js/modules/06c1-profile-ingest.js"), "utf8");
+  const ingest = (readFileSync(join(root, "app/js/modules/06c1a-import-result.js"), "utf8") + readFileSync(join(root, "app/js/modules/06c1b-import-migrations.js"), "utf8") + readFileSync(join(root, "app/js/modules/06c1c-apply-ratings.js"), "utf8") + readFileSync(join(root, "app/js/modules/06c1d-ingest-dispatch.js"), "utf8"));
   const start = ingest.indexOf("function sxMigrateSexProfileLabels");
   const end = ingest.indexOf("\n        // Widget-fit shape migration", start);
   const ctx = { console, window: { SX: {} } };
@@ -89,7 +89,7 @@ assert.equal(JSON.stringify(ctx.sxSuggestedSelfLabels("p1")), '["archetype:brat"
 
 // Storage v13 -> v14 same archive.
 {
-  const storage = readFileSync(join(root, "app/js/modules/09-profile-storage.js"), "utf8");
+  const storage = (readFileSync(join(root, "app/js/modules/09a-profile-storage-migrations.js"), "utf8") + readFileSync(join(root, "app/js/modules/09b-profile-storage-live.js"), "utf8") + readFileSync(join(root, "app/js/modules/09c-profile-storage-menu.js"), "utf8"));
   const start = storage.indexOf("function migrateStoredProfilePayload");
   const end = storage.indexOf("\n  function readStoredProfilePayload", start);
   const ctx = { console };
@@ -106,19 +106,22 @@ assert.equal(JSON.stringify(ctx.sxSuggestedSelfLabels("p1")), '["archetype:brat"
 
 // Export/QR/MCP wiring; labels absent from scoring code.
 {
-  const share = readFileSync(join(root, "app/js/modules/05c-share-qr.js"), "utf8");
+  const share = (readFileSync(join(root, "app/js/modules/05ca-share-qr-codec.js"), "utf8") + readFileSync(join(root, "app/js/modules/05cb0-profile-serialize.js"), "utf8") + readFileSync(join(root, "app/js/modules/05cb-share-export-card.js"), "utf8"));
   assert.match(share, /selfDeclaredLabelsNote: "Self-declared labels/);
   assert.match(share, /selfDeclaredLabels: Array\.isArray\(e\.sl\)/);
-  const sync = readFileSync(join(root, "app/js/modules/06c0-sync-card.js"), "utf8");
+  const sync = (readFileSync(join(root, "app/js/modules/06c0a-sync-card-parse-merge.js"), "utf8") + readFileSync(join(root, "app/js/modules/06c0b-sync-card-serialize-converter.js"), "utf8"));
   assert.match(sync, /S\.sl = sxNormalizeSelfLabels/);
   /* Phase 2 slice D: lib.php seams (oauth/rooms/ratings) read as one. */
   const lib = readFileSync(join(root, "site-tree/public_html/mcp/lib.php"), "utf8")
       + "\n" + readFileSync(join(root, "site-tree/public_html/mcp/lib-oauth.php"), "utf8")
       + "\n" + readFileSync(join(root, "site-tree/public_html/mcp/lib-rooms.php"), "utf8")
+      + "\n" + readFileSync(join(root, "site-tree/public_html/mcp/lib-rooms-setup.php"), "utf8")
+      + "\n" + readFileSync(join(root, "site-tree/public_html/mcp/lib-rooms-sync.php"), "utf8")
+      + "\n" + readFileSync(join(root, "site-tree/public_html/mcp/lib-rooms-host.php"), "utf8")
       + "\n" + readFileSync(join(root, "site-tree/public_html/mcp/lib-ratings.php"), "utf8");
   assert.match(lib, /CAP_SEX_LABELS_ARCHIVED_TOPICS/);
   assert.match(lib, /cap_is_archived_sex_labels_row\(\$row\)/);
-  for (const f of ["05-0-pair-engine.js", "05-compatibility.js", "05b1b-pair-compute.js", "05b0-score-terms.js"]) {
+  for (const f of ["05-0-pair-engine.js", "05-compat-a-scribe-dialog.js", "05-compat-b-export-share.js", "05b1b-pair-compute.js", "05b0-score-terms.js"]) {
     const src = readFileSync(join(root, "app/js/modules", f), "utf8");
     assert.ok(!src.includes("sxSelfLabels") && !src.includes("selfDeclaredLabels"),
       `${f}: labels never in scoring/match math`);
@@ -139,10 +142,10 @@ console.log("profile-labels-gap-topics: PASS");
   const profileHtml = readFileSync(join(root, "app/html/04-profile.html"), "utf8");
   assert.ok(!profileHtml.includes("profileSelfLabels"), "checkbox field removed from dialog");
   assert.match(profileHtml, /id="roleFieldLabel">I call myself</, "one field, one name");
-  const share2 = readFileSync(join(root, "app/js/modules/05c-share-qr.js"), "utf8");
+  const share2 = (readFileSync(join(root, "app/js/modules/05ca-share-qr-codec.js"), "utf8") + readFileSync(join(root, "app/js/modules/05cb0-profile-serialize.js"), "utf8") + readFileSync(join(root, "app/js/modules/05cb-share-export-card.js"), "utf8"));
   assert.match(share2, /roles: "sexcapades" ===/, "sex roles stripped from vanilla exports");
   assert.ok(!pickers2.includes('field.hidden = "sexcapades" !== skin'), "labels no longer Sex-only");
-  const about = readFileSync(join(root, "app/js/modules/06d3-profile-about.js"), "utf8");
+  const about = (readFileSync(join(root, "app/js/modules/06d3a-profile-about-projection.js"), "utf8") + readFileSync(join(root, "app/js/modules/06d3b-local-sample-details.js"), "utf8"));
   assert.match(about, /defaultsSticky: promoteIdentity/, "promote choice stored on save");
   assert.match(about, /promote\.checked = Boolean\(Hy && sxProfileIdentity\(Hy\)/, "promote checkbox restored on open");
   const state = readFileSync(join(root, "app/js/modules/02j-profile-state.js"), "utf8");

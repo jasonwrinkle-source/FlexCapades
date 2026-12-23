@@ -38,10 +38,10 @@ assert.match(host, /__sxSetReasonWeight\(pid, topicId, ref\.reasonId, 100, "manu
 assert.match(host, /container\.__sxRefreshPoleTipReasons/);
 
 // --- Sentinel room: demoted list, Signal outside disclosure, wiring ---
-const roomSrc = read("app/js/modules/10h-sentinel-room.js") +
+const roomSrc = require("./helpers/family-source.cjs").roomSource() +
   read("app/js/modules/10h29-sentinel-reason-render.js") +
   read("app/js/modules/10h34-sentinel-reason-actions.js") +
-  read("app/js/modules/10h2-sentinel-agenda.js"); // seam 3: agenda/focus moved out
+  (read("app/js/modules/10h2a-sentinel-agenda-core.js") + read("app/js/modules/10h2b-sentinel-agenda-markers.js") + read("app/js/modules/10h2d-sentinel-agenda-preview.js") + read("app/js/modules/10h2c-sentinel-agenda-suggested.js") + read("app/js/modules/10h2e-sentinel-agenda-protocol-config.js") + read("app/js/modules/10h2-sentinel-agenda.js")); // seam 3: agenda/focus moved out
 assert.ok(!roomSrc.includes("<details data-room-all-reasons>"),
   "All Reasons cut; reasons only in pole tap overlay");
 assert.match(roomSrc, /data-room-signal-reasons/,
@@ -73,6 +73,9 @@ for (const phrase of [
 
 /* Phase 2 slice A: endpoint source = mcp.php + tool-schema.php + tool-registry.php. */
 const mcp = read("site-tree/public_html/mcp/mcp.php")
+  + "\n" + read("site-tree/public_html/mcp/mcp-helpers-lib.php")
+  + "\n" + read("site-tree/public_html/mcp/mcp-room-tools-lib.php")
+  + "\n" + read("site-tree/public_html/mcp/mcp-record-tools-lib.php")
   + read("site-tree/public_html/mcp/tool-schema.php")
   + read("site-tree/public_html/mcp/tool-registry.php")
 for (const phrase of [
@@ -87,7 +90,7 @@ for (const phrase of [
 const core = read("app/js/modules/05b0b-prompt-core.js");
 assert.match(core, /canonical map drive exploration/);
 assert.match(core, /provenance: who said it/);
-const byok = read("app/js/modules/10e-setter-ai-byok.js");
+const byok = ((read("app/js/modules/10e0a-neg-guide-generate.js") + read("app/js/modules/10e0b-neg-guide-esign-forms.js")) + read("app/js/modules/10e-setter-ai-byok.js") + read("app/js/modules/10e1-steward-room.js"));
 assert.match(byok, /Synchronization is conversationally invisible/);
 assert.match(byok, /map-driven, not bound to a single topic or agenda order/);
 const companion = read("app/companion.html");
@@ -99,7 +102,7 @@ assert.match(guide, /pole tips/);
 assert.match(guide, /map-driven/);
 
 // --- Polis unified migration: archive, never average/invent ---
-const ingest = read("app/js/modules/06c1-profile-ingest.js");
+const ingest = (read("app/js/modules/06c1a-import-result.js") + read("app/js/modules/06c1b-import-migrations.js") + read("app/js/modules/06c1c-apply-ratings.js") + read("app/js/modules/06c1d-ingest-dispatch.js"));
 const fnStart = ingest.indexOf("function sxMigratePolisUnified");
 const fnEnd = ingest.indexOf("\n        // Widget-fit shape migration", fnStart);
 assert.ok(fnStart >= 0 && fnEnd > fnStart, "Polis import migration present");
@@ -133,7 +136,7 @@ vm.runInContext(ingest.slice(fnStart, fnEnd), ctx);
   }
 }
 // Storage v10 -> v11.
-const storage = read("app/js/modules/09-profile-storage.js");
+const storage = (read("app/js/modules/09a-profile-storage-migrations.js") + read("app/js/modules/09b-profile-storage-live.js") + read("app/js/modules/09c-profile-storage-menu.js"));
 assert.match(storage, /PROFILE_STORAGE_VERSION = 18/);
 const migStart = storage.indexOf("function migrateStoredProfilePayload");
 const migEnd = storage.indexOf("\n  function readStoredProfilePayload", migStart);
@@ -152,12 +155,15 @@ vm.runInContext("var PROFILE_STORAGE_VERSION = 18;\n" + storage.slice(migStart, 
   assert.equal(out.profiles.p1.data.taxonomyVersion, "2026-12-17");
 }
 // QR guard + MCP archive lineage.
-assert.match(read("app/js/modules/05c-share-qr.js"),
+assert.match((read("app/js/modules/05ca-share-qr-codec.js") + read("app/js/modules/05cb-share-export-card.js")),
   /printed before the Polis map was rebuilt/);
 /* Phase 2 slice D: lib.php seams (oauth/rooms/ratings) read as one. */
 const lib = read("site-tree/public_html/mcp/lib.php")
     + "\n" + read("site-tree/public_html/mcp/lib-oauth.php")
     + "\n" + read("site-tree/public_html/mcp/lib-rooms.php")
+    + "\n" + read("site-tree/public_html/mcp/lib-rooms-setup.php")
+    + "\n" + read("site-tree/public_html/mcp/lib-rooms-sync.php")
+    + "\n" + read("site-tree/public_html/mcp/lib-rooms-host.php")
     + "\n" + read("site-tree/public_html/mcp/lib-ratings.php");
 assert.match(lib, /CAP_POLIS_ARCHIVED_TOPICS/);
 assert.match(lib, /cap_is_archived_polis_row\(\$row\)/);

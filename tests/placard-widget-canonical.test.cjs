@@ -46,7 +46,7 @@ test("canonical widget: disabled opt, flank labels, read-only reasons", () => {
 });
 
 test("Sentinel mounts the canonical embed; bespoke sliders are gone", () => {
-    const src = readFileSync("app/js/modules/10e-setter-ai-byok.js", "utf8");
+    const src = readFileSync("app/js/modules/10e1-steward-room.js", "utf8");
     assert.ok(src.includes("window.SXPlacardWidget.mount(mountHost, opts)"), "mounts canonical widget");
     assert.ok(src.includes("opts.disabled = !pid"), "no-profile mount is disabled");
     assert.ok(src.includes("Not recording — load your profile above"), "not-recording note kept");

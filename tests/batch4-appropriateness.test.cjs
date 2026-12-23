@@ -46,10 +46,10 @@ for (const id of ['xqa0016', 'xqa0071', 'xqa0072'])
   assert(topics.get(id).poles.some(p => p.key.startsWith('evidence-insufficient')), id + ' explicit insufficient');
 // Collaboration middle pole is coopetition; decoder exception removed.
 assert.deepEqual(topics.get('xex0025').poles.map(p => p.key), ['competition', 'coopetition', 'collaboration']);
-for (const f of ['app/js/modules/02o2-stance-scales.js', 'app/js/modules/06c1-profile-ingest.js'])
+for (const f of ['app/js/modules/02o2-stance-scales.js', 'app/js/modules/06c1a-import-result.js', 'app/js/modules/06c1b-import-migrations.js', 'app/js/modules/06c1c-apply-ratings.js', 'app/js/modules/06c1d-ingest-dispatch.js'])
   assert(!read(f).includes('"xex0025" ==='), f + ' decoder exception removed');
 // Migration archives superseded, preserves A/K, idempotent at new version.
-const store = read('app/js/modules/09-profile-storage.js');
+const store = (read('app/js/modules/09a-profile-storage-migrations.js') + read('app/js/modules/09b-profile-storage-live.js') + read('app/js/modules/09c-profile-storage-menu.js'));
 assert.match(store, /PROFILE_STORAGE_VERSION = 18/);
 const ctx = { PROFILE_STORAGE_VERSION: 18 };
 vm.runInNewContext(store.slice(store.indexOf('function migrateStoredProfilePayload'),
@@ -72,6 +72,9 @@ assert.equal(p.ratings.xma0012, 42, 'post-batch rating survives');
 const php = read('site-tree/public_html/mcp/lib.php')
     + "\n" + read('site-tree/public_html/mcp/lib-oauth.php')
     + "\n" + read('site-tree/public_html/mcp/lib-rooms.php')
+    + "\n" + read('site-tree/public_html/mcp/lib-rooms-setup.php')
+    + "\n" + read('site-tree/public_html/mcp/lib-rooms-sync.php')
+    + "\n" + read('site-tree/public_html/mcp/lib-rooms-host.php')
     + "\n" + read('site-tree/public_html/mcp/lib-ratings.php');
 assert.match(php, /CAP_TAXONOMY_VERSION = '2026-12-20\.2'/);
 const block = php.slice(php.indexOf('const CAP_BATCH4_ARCHIVED_TOPICS'),

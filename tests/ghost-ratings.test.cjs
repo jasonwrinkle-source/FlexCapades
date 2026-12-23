@@ -258,16 +258,22 @@ assert.equal(overlay.receptivity, undefined);
   // --- server contract pins ---
   /* Phase 2 slice A: endpoint source = mcp.php + tool-schema.php + tool-registry.php. */
   const mcp = read("site-tree/public_html/mcp/mcp.php")
+    + "\n" + read("site-tree/public_html/mcp/mcp-helpers-lib.php")
+    + "\n" + read("site-tree/public_html/mcp/mcp-room-tools-lib.php")
+    + "\n" + read("site-tree/public_html/mcp/mcp-record-tools-lib.php")
     + read("site-tree/public_html/mcp/tool-schema.php")
     + read("site-tree/public_html/mcp/tool-registry.php")
   /* Phase 2 slice D: lib.php seams (oauth/rooms/ratings) read as one. */
   const lib = read("site-tree/public_html/mcp/lib.php")
       + "\n" + read("site-tree/public_html/mcp/lib-oauth.php")
       + "\n" + read("site-tree/public_html/mcp/lib-rooms.php")
+      + "\n" + read("site-tree/public_html/mcp/lib-rooms-setup.php")
+      + "\n" + read("site-tree/public_html/mcp/lib-rooms-sync.php")
+      + "\n" + read("site-tree/public_html/mcp/lib-rooms-host.php")
       + "\n" + read("site-tree/public_html/mcp/lib-ratings.php");
   const relay = read("site-tree/public_html/hosted/api/relay.php");
-  const client = read("app/js/modules/10h-sentinel-room.js") +
-    read("app/js/modules/10h2-sentinel-agenda.js"); // seam 3: agenda/focus moved out
+  const client = require("./helpers/family-source.cjs").roomSource() +
+    (read("app/js/modules/10h2a-sentinel-agenda-core.js") + read("app/js/modules/10h2b-sentinel-agenda-markers.js") + read("app/js/modules/10h2d-sentinel-agenda-preview.js") + read("app/js/modules/10h2c-sentinel-agenda-suggested.js") + read("app/js/modules/10h2e-sentinel-agenda-protocol-config.js") + read("app/js/modules/10h2-sentinel-agenda.js")); // seam 3: agenda/focus moved out
   const hostCore = read("app/js/modules/03f0-canonical-widget-host.js");
   const widget = read("site-tree/public_html/widgets/placard-widget.js");
   const guide = read("docs/mcp-room-host-guide-2026-12-16.md");
@@ -311,7 +317,7 @@ assert.equal(overlay.receptivity, undefined);
   ]) assert.ok(lib.includes(needle), `lib carries ${needle}`);
   assert.ok(relay.includes("'ghost'"), "relay allows ghost kind");
   for (const needle of [
-    'case "ghost":', '"ghost-proposal"', '"ghost-state"',
+    '"ghost": function (env, msg)', '"ghost-proposal"', '"ghost-state"',
     "participant-not-addressable",
     "pairwiseKey(s.pair.privateKey, member.pub)",
     "deferWrites: function () { return !!ownGhostProposal(q2.id); }",
@@ -345,14 +351,14 @@ assert.equal(overlay.receptivity, undefined);
 });
 
 {
-  const roomSrc = require("node:fs").readFileSync("app/js/modules/10h-sentinel-room.js", "utf8") +
-    require("node:fs").readFileSync("app/js/modules/10h2-sentinel-agenda.js", "utf8"); // seam 3: agenda/focus moved out
+  const roomSrc = require("./helpers/family-source.cjs").roomSource() +
+    (require("node:fs").readFileSync("app/js/modules/10h2a-sentinel-agenda-core.js", "utf8") + require("node:fs").readFileSync("app/js/modules/10h2b-sentinel-agenda-markers.js", "utf8") + require("node:fs").readFileSync("app/js/modules/10h2d-sentinel-agenda-preview.js", "utf8") + require("node:fs").readFileSync("app/js/modules/10h2c-sentinel-agenda-suggested.js", "utf8") + require("node:fs").readFileSync("app/js/modules/10h2e-sentinel-agenda-protocol-config.js", "utf8") + require("node:fs").readFileSync("app/js/modules/10h2-sentinel-agenda.js", "utf8")); // seam 3: agenda/focus moved out
   assert.match(roomSrc, /participant-ambiguous/);
   assert.match(roomSrc, /m\.id === s\.floor\.holder\.id/);
   assert.match(roomSrc, /if \(!updateGhostPanel\(\)\) renderLive\(true\)/);
 }
 {
-  const roomSrc = require("node:fs").readFileSync("app/js/modules/10h-sentinel-room.js", "utf8");
+  const roomSrc = require("./helpers/family-source.cjs").roomSource();
   assert.match(roomSrc, /ensureAddressableRoomName/);
   assert.doesNotMatch(roomSrc, /"Guest-" \+/, "profiles are never renamed Guest-XXXX");
   assert.match(roomSrc, /store\.setProfileName\(identity\.pid, hint\)/, "only a real typed name renames a generic profile");

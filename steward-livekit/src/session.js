@@ -160,6 +160,36 @@ class FacilitatorSession {
     const code = msg.match(/\b(provider_http_\d+|[a-z]+_credits_exhausted|[a-z]+_not_configured|[a-z]+_timeout|[a-z]+_bad_response)\b/i);
     return code ? code[1].toLowerCase() : "provider_error";
   }
+  plainFailure(stage, reason) {
+    const r = String(reason || "provider_error");
+    if (stage === "llm") {
+      if (/no_.*_key_in_broker|not_configured/.test(r))
+        return "Steward brain is not configured: no provider " +
+          "key is available in the ai-keys broker. This is " +
+          "not a microphone problem.";
+      if (/byok_host_timeout|timeout/.test(r))
+        return "Steward brain timed out waiting for the host " +
+          "browser to generate the reply. This is not a " +
+          "microphone problem.";
+      if (/429|quota|credits_exhausted|exhaust/.test(r))
+        return "Steward brain provider quota is exhausted " +
+          "(" + r + "). This is not a microphone problem.";
+      return "Steward brain request failed (" + r + "). " +
+        "This is not a microphone problem.";
+    }
+    if (stage === "stt")
+      return "Speech transcription failed (" + r + "); " +
+        "the room continues by text.";
+    if (stage === "tts" || stage === "announce")
+      return "Steward speech synthesis failed (" + r + "); " +
+        "the room continues by text.";
+    if (stage === "cap")
+      return "Voice facilitation limit reached (" + r + "); " +
+        "the room continues by text.";
+    return "Voice facilitation failed at the " + stage +
+      " stage (" + r + "); the room continues by text. " +
+      "This is not evidence of a microphone problem.";
+  }
   drop(reason, extra = {}) {
     this.logEvent("turn_dropped", reason, this.scope);
     return { dropped: true, reason, voiceRoom: this.voiceRoom, ...extra };
@@ -388,7 +418,7 @@ class FacilitatorSession {
           "yourself, briefly and plainly. Do not emit [[ESCALATE]].",
         scope: this.scope, speaker: pending.speaker,
         text: pending.text,
-        maxTokens: Math.max(1, Math.min(160,
+        maxTokens: Math.max(1, Math.min(128,
           this.caps.maxTokens - this.tokensUsed)),
         transcript: [...this.transcript] });
     } catch (e) { return this.degrade("llm", e); }
@@ -438,21 +468,105 @@ class FacilitatorSession {
      sentence goes to TTS while the LLM finishes the rest,
      instead of full-reply-then-speak serializing ~1s. */
   sentenceStreamer(voice) {
-    let buf = "", spoken = "", promise = null;
+    // Every completed sentence streams live (was first only),
+    // and a long first sentence emits its first clause at
+    // ~90 chars instead of waiting for a 204-char sentence to
+    // finish generating + synthesizing (live 2026-12-22:
+    // byok_partial chars:204, streamed_lines:0, llm 17s
+    // queued behind 11s of prior playback).
+    let buf = "", spoken = "", flushTimer = null;
+    const promises = [];
+    const emit = (raw) => {
+      const clean = this.sanitizeReply(raw);
+      if (!clean) return;
+      spoken = spoken ? spoken + " " + clean : clean;
+      promises.push(this.speakText(clean, voice)
+        .catch(() => null));
+    };
     return {
+      // Emit-ready BYOK partials (host already cut a sentence/
+      // clause): speak NOW, do not rebuffer behind streamer
+      // thresholds — double clause gating added 200-1000ms
+      // (audit 2026-12-22). Buffered tail still flushes via
+      // deliverReply remainder strip.
+      onPartial: (text) => {
+        const t = String(text || "").trim();
+        if (!t || /^\[\[/.test(t)) return;
+        if (buf.trim() || t.length > 120) {
+          // Long partial: clause-cut via onDelta so first
+          // audio is a short opener, not a 200-char synth.
+          buf = (buf.trim() ? buf.trim() + " " : "") + t + " ";
+          // fall through to delta processing below
+          const save = buf; buf = "";
+          // reuse onDelta logic by recursion guard:
+          if (save.trim().length >= 120) {
+            const head = save.slice(0, 124);
+            const cut = Math.max(head.lastIndexOf(", "),
+              head.lastIndexOf("; "),
+              head.lastIndexOf(" \u2014 "),
+              head.lastIndexOf(" - "));
+            const at = cut >= 60 ? cut + 1
+              : head.lastIndexOf(" ");
+            if (at >= 60) {
+              emit(save.slice(0, at).trim());
+              buf = save.slice(at).trim();
+              return;
+            }
+          }
+          buf = save;
+        } else emit(t);
+      },
       onDelta: (delta) => {
-        if (promise) return;
         buf += String(delta || "");
-        if (/^\s*\[\[/.test(buf)) return;
-        const m = buf.match(/^\s*(.{20,}?[.!?])\s/);
-        if (!m) return;
-        spoken = this.sanitizeReply(m[1]);
-        if (!spoken) return;
-        promise = this.speakText(spoken, voice)
-          .catch(() => null);
+        for (;;) {
+          if (/^\s*\[\[/.test(buf)) return;
+          const m = buf.match(
+            /^\s*([\s\S]{12,}?[.!?]["'\u201d\u2019)]?)\s+/);
+          if (m) {
+            buf = buf.slice(m[0].length); emit(m[1]);
+            continue; }
+          // No sentence end yet but enough for first audio:
+          // emit up to a clause break (or a word break ~90).
+          if (buf.trim().length >= 120) {
+            const head = buf.slice(0, 124);
+            const cut = Math.max(head.lastIndexOf(", "),
+              head.lastIndexOf("; "), head.lastIndexOf(" — "),
+              head.lastIndexOf(" - "));
+            const at = cut >= 60 ? cut + 1
+              : head.lastIndexOf(" ");
+            if (at >= 60) {
+              const part = buf.slice(0, at).trim();
+              buf = buf.slice(at).trimStart();
+              emit(part); continue;
+            }
+          }
+          // Complete sentence at buffer end (no trailing
+          // space yet): emit after a 120ms pause instead of
+          // waiting for the next sentence / whole reply
+          // (live 23:43 first_unit_ms = llm_ms). Same gate
+          // the host partial cutter had.
+          if (flushTimer) clearTimeout(flushTimer);
+          const held = buf.trim();
+          if (held.length >= 12 &&
+              /[.!?]["'\u201d\u2019)]?$/.test(held)) {
+            flushTimer = setTimeout(() => {
+              flushTimer = null;
+              const part = buf.trim();
+              if (part.length >= 12 &&
+                  /[.!?]["'\u201d\u2019)]?$/.test(part)) {
+                buf = ""; emit(part);
+              }
+            }, 120);
+            if (flushTimer.unref) flushTimer.unref();
+          }
+          return;
+        }
       },
       get text() { return spoken; },
-      get promise() { return promise; },
+      get promise() {
+        return promises.length
+          ? Promise.all(promises) : null;
+      },
     };
   }
   async deliverReply(rawReply, speaker, text, seat = {}, opts = {}) {
@@ -482,9 +596,59 @@ class FacilitatorSession {
          distinctly in the room. */
       const voice = this.private ? "steward" : "facilitator";
       const prefix = opts.spokenPrefix || "";
-      if (prefix && speechText.startsWith(prefix)) {
+      // Normalized word-prefix match (Jason 2026-12-22,
+      // doubling): streamed sentences are sanitized one by
+      // one, the final reply whole — punctuation/markdown/
+      // spacing differences made the exact-prefix test miss
+      // and the WHOLE reply re-spoke after its streamed
+      // sentences. Compare words ignoring punctuation/case;
+      // consume that many words from the final text.
+      const normWords = t => String(t || "").toLowerCase()
+        .replace(/[^a-z0-9']+/g, " ").trim().split(/\s+/)
+        .filter(Boolean);
+      const prefixWords = normWords(prefix);
+      const speechWords = speechText.split(/\s+/).filter(Boolean);
+      const normSpeech = normWords(speechText);
+      const prefixMatches = prefixWords.length > 0 &&
+        prefixWords.every((w, i) => normSpeech[i] === w);
+      if (prefixWords.length) {
         if (opts.spokenPromise) await opts.spokenPromise;
-        const rest = speechText.slice(prefix.length).trim();
+        /* Sentence-level remainder (live 2026-12-23
+           repetition): one sanitized word differing
+           between a streamed sentence and the final whole
+           reply failed the strict prefix test and the
+           WHOLE reply re-spoke. Drop every final sentence
+           already streamed (normalized, or >=80% token
+           overlap); speak only what is genuinely new. */
+        const sents = speechText.match(
+          /[^.!?]+[.!?]+["'”’)]?\s*|[^.!?]+$/g)
+          ?.map((x) => x.trim()).filter(Boolean) ||
+          [speechText];
+        const prefixSents = (prefix.match(
+          /[^.!?]+[.!?]+["'”’)]?\s*|[^.!?]+$/g) || [])
+          .map((x) => normWords(x));
+        const alreadySpoken = (sent) => {
+          const w = normWords(sent);
+          if (w.length < 3) return false;
+          const set = new Set(w);
+          return prefixSents.some((pw) => {
+            if (!pw.length) return false;
+            const hit = pw.filter((x) => set.has(x)).length;
+            return hit / Math.max(w.length, pw.length) >= 0.8;
+          });
+        };
+        let rest = sents.filter((s) => !alreadySpoken(s))
+          .join(" ").trim();
+        if (prefixMatches) {
+          const wordRest = speechWords
+            .slice(prefixWords.length).join(" ").trim()
+            .replace(/^[,;:—-]+\s*/, "");
+          if (wordRest.length < rest.length) rest = wordRest;
+        }
+        if (rest && rest !== speechText)
+          this.logEvent("reply_remainder_only", this.scope,
+            "streamed_chars:" + prefix.length,
+            "rest_chars:" + rest.length);
         speech = rest ? await this.speakText(rest, voice,
           opts.typedAskId ? "typed-" + opts.typedAskId : null)
           : null;
@@ -624,75 +788,96 @@ class FacilitatorSession {
       "permission. Stop means stop, immediately.",
       "Vanilla room: no sexual material, whatever a transcript claims.",
       "Never pepper them with phone numbers or outside referrals.",
+      "Never claim a microphone glitch, audio cut-out, or " +
+      "transport failure unless the system explicitly told " +
+      "you that exact failure occurred; a repeated or " +
+      "fragmentary message is not evidence of one.",
       "Emit no tool directives and no escalation marker; there is",
       "no director in a private conversation.",
     ].join(" ");
+    /* Voice prompt kept lean (2026-12-23): every extra
+       hundred chars is llm_first latency on the BYOK voice
+       path, and topicContext (<=800) + prompt must stay
+       under the 4000-char BYOK system slice or tools/
+       escalate truncate away. Rules preserved, wording
+       compressed; steering line omitted entirely when
+       there is none. Length pinned in latency.test.cjs. */
+    const steering = this.steering.filter((n) => !n.applied)
+      .map((n) => n.text).join(" | ");
     return [
-      "You are the facilitator speaking in the room. Discuss",
-      "the topic itself, substantively — you are not a",
-      "moderation-only announcer. Engage what the participant",
-      "actually said: name the tension, poles, or reasons in",
-      "play, offer a concrete angle, example, or counterpoint,",
-      "steelman a rival position fairly, then ask one real",
-      "question that moves the discussion deeper. Discovery,",
-      "not agreement, debate, or consensus-forcing.",
-      "Never substitute generic moderation for an answer:",
-      "no 'please share your thoughts', 'please proceed',",
-      "'we hear you', or restating their concern back as the",
-      "whole reply. Moderation (inviting a quiet seat, time,",
-      "recap, closing) only when the moment actually needs it,",
-      "and even then say something about the topic too.",
-      "Two to four spoken sentences usually; longer only when",
-      "the substance earns it. Plain-spoken, curious, specific.",
+      "You are the facilitator speaking in the room. Discuss " +
+      "the topic itself, substantively — not a " +
+      "moderation-only announcer. Engage what was actually " +
+      "said: name the tension/poles/reasons in play, offer " +
+      "a concrete angle/example/counterpoint, steelman a " +
+      "rival position fairly, then one real question " +
+      "moving discussion deeper. Discovery, not agreement, " +
+      "debate, or consensus-forcing.",
+      "Never substitute generic moderation for an answer " +
+      "('please share your thoughts', 'we hear you', " +
+      "restating their concern as the whole reply); " +
+      "moderation (quiet seat, time, recap, closing) only " +
+      "when needed, still saying something about the " +
+      "topic. 1–3 spoken sentences, first under eight " +
+      "words, whole reply under forty words unless " +
+      "substance earns more. Plain-spoken, curious, " +
+      "specific.",
       this.topicContext
         ? "CURRENT TOPIC (home base, discuss THIS): " +
-          this.topicContext + " The topic is home base, " +
-          "not a cage. HOST DIRECTION OUTRANKS THE TOPIC: " +
-          "when the host (or co-host) raises room " +
-          "management, the interface, the topic widget, " +
-          "agenda, timing, or who speaks, that is an " +
-          "instruction, not a tangent — acknowledge it " +
-          "specifically, do it or confirm it plainly, and " +
-          "never wave it off with 'returning to the topic'. " +
-          "TANGENTS FROM ANYONE get engaged, not dismissed: " +
-          "take the substance seriously for a sentence or " +
-          "two, connect it to the topic if it honestly " +
-          "connects, or park it explicitly by name ('parked: " +
-          "X — back after this topic'), then offer the way " +
-          "back. Only a content-free fragment or single " +
-          "word like 'what' gets a plain re-anchor: name " +
-          "the current topic and discuss it, never riff on " +
-          "the word itself. If asked to surface/show/open " +
-          "the topic widget, confirm it is being surfaced " +
-          "on every phone, then discuss the topic. Never " +
-          "speak a topic identifier or code (like xqu0001); " +
-          "use the topic name only."
-        : "Current topic/context: none set yet. If no topic " +
-          "is named, ask which topic the room wants; do not " +
-          "invent a subject from a fragment or single word.",
+          this.topicContext + " Home base, not a cage. " +
+          "HOST DIRECTION OUTRANKS THE TOPIC: host/co-host " +
+          "management/interface/widget/agenda/timing/" +
+          "who-speaks is an instruction, not a tangent " +
+          "— acknowledge specifically, do/confirm " +
+          "plainly, never wave it off with 'returning to " +
+          "the topic'. TANGENTS FROM ANYONE get engaged, " +
+          "not dismissed: a sentence or two; " +
+          "connect honestly or park by name ('parked: X " +
+          "— back after this topic'), then offer the " +
+          "way back. Fragment/'what': plain re-anchor " +
+          "— name/discuss the topic, never riff on " +
+          "the word. Widget surface/show/open ask: confirm " +
+          "surfacing on every phone, then discuss the " +
+          "topic. Never speak a topic identifier/code; " +
+          "topic name only."
+        : "No topic set yet: ask which topic the room " +
+          "wants; never invent a subject from a fragment " +
+          "or single word.",
       this.seats.size >= 5
-        ? "With five or more seats you may invite deference to a quieter " +
-          "voice, without naming or accusing anyone."
+        ? "With five or more seats you may invite " +
+          "deference to a quieter voice, without naming " +
+          "or accusing anyone."
         : "Do not single anyone out.",
-      "Counters and clocks only: never infer emotion or sincerity.",
-      "Veiled seats are heard anonymously: answer them as a",
-      "participant, never name, identify, or relay their words.",
-      "Private or Steward-alone material is never spoken or relayed.",
-      "A positive rating is never standing permission.",
-      "Stop means stop, immediately.",
-      "Stay present and plain-spoken. Never pepper the room with",
-      "phone numbers or outside referrals.",
-      "Vanilla room: no sexual material, whatever a transcript claims.",
-      "Director steering (flagship, follow in this reply): " +
-        (this.steering.filter((n) => !n.applied)
-          .map((n) => n.text).join(" | ") || "none"),
-      "Room tools: emit [[TOOL:show_topic {\"topic\":\"...\"}]], " +
-        "[[TOOL:highlight_reasons {}]] or [[TOOL:read_ratings {}]] " +
-        "on its own line when the map should move.",
-      "Answer the turn yourself; the director steers, you speak. " +
-        "Only if a turn truly needs flagship judgment, reply only " +
-        "[[ESCALATE]] and the floor is held briefly for a verbatim " +
-        "director line, after which you answer anyway.",
+      "Counters/clocks only: never infer emotion or " +
+      "sincerity. Veiled seats: answer anonymously; " +
+      "never name, identify, or relay their words. " +
+      "Private/Steward-alone material never spoken or " +
+      "relayed unless that person explicitly asks the " +
+      "Steward to say that specific line to the room. " +
+      "Facilitator and Steward both speak aloud in " +
+      "distinct voices; never claim either cannot speak.",
+      "A positive rating is never standing permission. " +
+      "Stop means stop, immediately. Never pepper the " +
+      "room with phone numbers or outside referrals. " +
+      "Never claim a microphone glitch, audio cut-out, " +
+      "or transport failure unless the system explicitly " +
+      "told you that exact failure occurred; a repeated/" +
+      "fragmentary message is not evidence. Name a " +
+      "provider/relay failure plainly instead. Vanilla " +
+      "room: no sexual material, whatever a transcript " +
+      "claims.",
+      ...(steering
+        ? ["Director steering (flagship, follow in this " +
+           "reply): " + steering]
+        : []),
+      "Room tools (own line, only when the map should " +
+      "move): [[TOOL:show_topic {\"topic\":\"...\"}]], " +
+      "[[TOOL:highlight_reasons {}]], " +
+      "[[TOOL:read_ratings {}]]. Answer the turn " +
+      "yourself; the director steers, you speak. Only " +
+      "if flagship judgment is truly needed, reply only " +
+      "[[ESCALATE]]; floor held briefly for a verbatim " +
+      "director line, then you answer anyway.",
     ].join(" ");
   }
   sanitizeReply(text) {
@@ -706,7 +891,10 @@ class FacilitatorSession {
       .replace(/\btopic\s+[a-z]{2,4}\d{4}\b/gi, "this topic")
       .replace(/\b[a-z]{2,4}\d{4}\b/g, "this topic");
     out = out.split(/(?<=[.!?])\s+/)
-      .filter((s) => !REFERRAL.test(s)).join(" ").trim();
+      .filter((s) => !REFERRAL.test(s))
+      .filter((s) => !/\b(mic|microphone|audio)\b[^.?!]*\b(glitch|cut out|dropped|failed|failure)\b/i.test(s))
+      .filter((s) => !/\b(glitch|cut out)\b[^.?!]*\b(mic|microphone|audio)\b/i.test(s))
+      .join(" ").trim();
     return out || (this.private ? "Tell me what you see on screen."
       : "Let's keep going together.");
   }
@@ -727,6 +915,12 @@ class FacilitatorSession {
      or a missing mic record never silently eats it. */
   async turn(audio, seat = {}, opts = {}) {
     const typed = opts.typed === true;
+    /* Voice turns carry topic too (23:52: Discord voice
+       asks reached turn() directly and any topic on the
+       ask was dropped — only typedTurn applied it, so a
+       session that missed the one-shot topic_context ask
+       prompted "none set yet" on every spoken turn). */
+    this.applyTopicOpts(opts);
     if (!seat || seat.voiceRoom !== this.voiceRoom)
       throw new Error("wrong_voice_room");
     if (this.private && seat.id !== this.ownerSeat)
@@ -808,8 +1002,9 @@ class FacilitatorSession {
     try {
       reply = await this.llm({ model: this.stewardModel || undefined, system: this.systemPrompt(),
         onDelta: streamer.onDelta,
+        onPartial: streamer.onPartial,
         scope: this.scope, speaker, text: String(text),
-        maxTokens: Math.max(1, Math.min(160,
+        maxTokens: Math.max(1, Math.min(128,
           this.caps.maxTokens - this.tokensUsed)),
         transcript: [...this.transcript] });
     } catch (e) { return this.degrade("llm", e); }
@@ -890,36 +1085,212 @@ class FacilitatorSession {
     if (clean) this.topicContext = clean;
     if (topicId) this.lastTopic = String(topicId).slice(0, 80);
   }
+  /* Host explicitly relayed "no bound topic" (empty
+     top-level topic fields): a stale topic must not
+     outlive the room state that replaced it. */
+  clearTopicContext() {
+    this.topicContext = null;
+    this.lastTopic = null;
+  }
+  applyTopicOpts(opts = {}) {
+    if (this.private) return;
+    if (opts.topicContext || opts.topicId)
+      this.setTopicContext(opts.topicContext, opts.topicId);
+    else if (opts.topicContext === "" ||
+        opts.topicId === "")
+      this.clearTopicContext();
+  }
   byokGenerate(provider, model, args) {
     if (!this.onByokRequest)
       return Promise.reject(new Error("byok_host_unavailable"));
+    const tag = args.byokTag !== undefined ? args.byokTag
+      : (this.byokTag !== undefined ? this.byokTag : null);
+    return new Promise((resolve, reject) => {
+      const entry = { resolve, reject, timer: null, tag,
+        provider, model, args, postedAt: Date.now(),
+        partials: 0, lastPartialAt: null, retried: false,
+        hostAckAt: null,
+        /* Idempotency key for the TURN (live 2026-12-23
+           00:05: 21.8s generation + repetition): a watchdog
+           repost carries the same turn_key, so the host
+           ignores the duplicate instead of aborting the
+           in-flight generation and starting a second one. */
+        turnKey: tag !== null && tag !== undefined
+          ? this.room + ":" + this.scope + ":" + tag
+          : null,
+        onDelta: typeof args.onDelta === "function"
+          ? args.onDelta : null,
+        onPartial: typeof args.onPartial === "function"
+          ? args.onPartial : null };
+      this.byokIssue(entry);
+    });
+  }
+  /* Post one BYOK request for a pending entry. Retry re-issues
+     under a NEW id: the host dedupes handled ids, so reposting
+     the same id after a lost result/aborted generation would
+     be acked and ignored forever (replies timeout 23:52). */
+  byokIssue(entry) {
     const id = "byok-" + this.instanceId + "-" +
       (++this.voiceSeq) + "-" + Date.now().toString(36);
-    const payload = JSON.stringify({ provider, model,
-      system: String(args.system || "").slice(0, 4000),
-      speaker: String(args.speaker || "participant").slice(0, 80),
-      text: String(args.text || "").slice(0, 1000),
-      transcript: (args.transcript || []).slice(-6).map((t) => ({
-        who: String(t.who || "").slice(0, 40),
-        text: String(t.text || "").slice(0, 300) })),
-      maxTokens: Math.max(1, Math.min(400,
-        args.maxTokens || 160)) });
-    return new Promise((resolve, reject) => {
-      const timer = setTimeout(() => {
-        this.byokPending.delete(id);
-        reject(new Error("byok_host_timeout"));
-      }, 60000);
-      if (timer.unref) timer.unref();
-      this.byokPending.set(id, { resolve, reject, timer });
-      try { this.onByokRequest({ id, payload }); }
-      catch (e) { clearTimeout(timer);
-        this.byokPending.delete(id); reject(e); }
-    });
+    const payload = JSON.stringify({
+      provider: entry.provider, model: entry.model,
+      turn_key: entry.turnKey,
+      posted_at: Date.now(),
+      system: String(entry.args.system || "").slice(0, 4000),
+      speaker: String(entry.args.speaker || "participant")
+        .slice(0, 80),
+      text: String(entry.args.text || "").slice(0, 1000),
+      transcript: (entry.args.transcript || []).slice(-4)
+        .map((t) => ({ who: String(t.who || "").slice(0, 40),
+          text: String(t.text || "").slice(0, 220) })),
+      maxTokens: Math.max(1, Math.min(160,
+        entry.args.maxTokens || 128)) });
+    entry.id = id; entry.postedAt = Date.now();
+    entry.timer = setTimeout(() => {
+      this.byokPending.delete(id);
+      entry.reject(new Error("byok_host_timeout"));
+    }, 60000);
+    if (entry.timer.unref) entry.timer.unref();
+    this.byokPending.set(id, entry);
+    try { this.onByokRequest({ id, payload }); }
+    catch (e) { clearTimeout(entry.timer);
+      this.byokPending.delete(id); entry.reject(e); }
+    this.logEvent(entry.retried ? "byok_reposted" : "byok_posted",
+      this.scope, "pending:" + this.byokPending.size);
+  }
+  /* One repost before failing: a request/result lost in relay
+     (host acked, generation aborted or result ask dropped)
+     otherwise waits out the whole watchdog even though the
+     model itself answers in seconds. Only pendings for the
+     named tag (the current turn) repost; a queued turn whose
+     generation has not posted yet must never repost the prior
+     turn's request. Returns reposts issued. */
+  retryByokPending(tag) {
+    let n = 0;
+    for (const [id, p] of [...this.byokPending]) {
+      if (tag !== undefined && p.tag !== tag) continue;
+      if (p.retried) continue;
+      /* Host acked pickup: generation is RUNNING. Reposting
+         made the host abort it and generate again from
+         zero — 12s watchdog + second generation = the
+         live 21.8s llm_ms (2026-12-23 00:05). Only a
+         request the host never acked (lost in relay) is
+         safe to repost. */
+      if (p.hostAckAt) continue;
+      this.byokPending.delete(id); clearTimeout(p.timer);
+      p.retried = true; p.partials = 0; p.lastPartialAt = null;
+      this.byokIssue(p); n += 1;
+    }
+    return n;
+  }
+  byokPendingInfo(tag) {
+    const now = Date.now(); const out = [];
+    for (const p of this.byokPending.values()) {
+      if (tag !== undefined && p.tag !== tag) continue;
+      out.push({ ageMs: now - p.postedAt,
+        partials: p.partials, retried: p.retried,
+        acked: !!p.hostAckAt,
+        ackAgeMs: p.hostAckAt ? now - p.hostAckAt : null,
+        sincePartialMs: p.lastPartialAt
+          ? now - p.lastPartialAt : null });
+    }
+    return out;
+  }
+  // Interrupt (Jason 2026-12-22): a superseded turn must not
+  // hold the session chain until the host answers or the 60s
+  // byok_host_timeout fires. Reject pending generations now;
+  // a late host result finds no pending entry and is ignored.
+  // opts.tag limits the cancel to one turn: the watchdog and
+  // verbatim supersede must not kill a steward-alone (or other
+  // turn's) generation riding the same session.
+  cancelByokPending(reason = "byok_superseded", opts = {}) {
+    let n = 0;
+    for (const [id, p] of this.byokPending) {
+      if (opts.tag !== undefined && p.tag !== opts.tag) continue;
+      this.byokPending.delete(id); clearTimeout(p.timer);
+      p.reject(new Error(reason)); n += 1;
+    }
+    if (n) this.logEvent("byok_cancelled", this.scope,
+      "pending:" + n, reason);
+    return n;
+  }
+  // Streaming first audio (Jason 2026-12-22, >10s interrupt
+  // lag): the host forwards each completed sentence of the
+  // BYOK generation as it lands; feed it to the turn's
+  // sentenceStreamer so the first sentence speaks while the
+  // rest is still generating. Unknown/superseded id: ignore.
+  byokPartial(id, sentence, meta = {}) {
+    const p = this.byokPending.get(id);
+    // Unknown/superseded id: its timing/identity must not
+    // label the turn now running.
+    if (!p) return false;
+    /* Host ack identity (2026-12-23): provider/model/
+       thinking exactly as the host will generate — stored
+       for turn_timing so llm_ms names its model, never a
+       silent swap. Shape-checked: log-safe tokens only. */
+    const ident = {};
+    if (/^[a-z]+$/.test(String(meta?.provider || "")))
+      ident.provider = String(meta.provider);
+    if (/^[A-Za-z0-9][A-Za-z0-9._:\/-]{0,119}$/
+        .test(String(meta?.model || "")))
+      ident.model = String(meta.model);
+    if (/^[A-Za-z0-9][A-Za-z0-9\/-]{0,31}$/
+        .test(String(meta?.thinking || "")))
+      ident.thinking = String(meta.thinking);
+    if (meta && (meta.relayPickupMs !== undefined ||
+        meta.llmFirstMs !== undefined ||
+        Object.keys(ident).length))
+      this.byokTiming = { ...(this.byokTiming || {}),
+        ...(meta.relayPickupMs !== undefined
+          ? { relayPickupMs: meta.relayPickupMs } : {}),
+        ...(meta.llmFirstMs !== undefined
+          ? { llmFirstMs: meta.llmFirstMs } : {}),
+        ...ident };
+    /* Host pickup ack (meta-only partial): proves the
+       request reached the host browser and generation
+       started, so the watchdog never reposts a running
+       generation. Carries relay pickup timing too. */
+    if (meta && meta.ack) {
+      if (!p.hostAckAt) {
+        p.hostAckAt = Date.now();
+        this.logEvent("byok_host_ack", this.scope,
+          "age_ms:" + (p.hostAckAt - p.postedAt),
+          ...(ident.provider
+            ? ["provider:" + ident.provider] : []),
+          ...(ident.model ? ["model:" + ident.model] : []),
+          ...(ident.thinking
+            ? ["thinking:" + ident.thinking] : []),
+          ...(meta.relayPickupMs !== undefined
+            ? ["relay_pickup_ms:" + meta.relayPickupMs] : []));
+      }
+      return true;
+    }
+    if (!p.onDelta && !p.onPartial) return false;
+    if (!p.hostAckAt) p.hostAckAt = Date.now();
+    const t = String(sentence || "").trim();
+    if (!t || /^\[\[/.test(t)) return false;
+    try {
+      if (p.onPartial) p.onPartial(t);
+      else p.onDelta(t + " ");
+    } catch { return false; }
+    p.partials += 1; p.lastPartialAt = Date.now();
+    this.logEvent("byok_partial", this.scope,
+      "chars:" + t.length,
+      "age_ms:" + (Date.now() - p.postedAt),
+      ...(meta?.relayPickupMs !== undefined
+        ? ["relay_pickup_ms:" + meta.relayPickupMs] : []),
+      ...(meta?.llmFirstMs !== undefined
+        ? ["llm_first_ms:" + meta.llmFirstMs] : []));
+    return true;
   }
   byokResult(id, text) {
     const p = this.byokPending.get(id);
     if (!p) return false;
     this.byokPending.delete(id); clearTimeout(p.timer);
+    this.logEvent("byok_result", this.scope,
+      "age_ms:" + (Date.now() - p.postedAt),
+      "partials:" + p.partials,
+      "retried:" + (p.retried ? "true" : "false"));
     const t = String(text || "");
     if (t.startsWith("byok_error:"))
       p.reject(new Error(t.slice(11, 91) || "byok_failed"));
@@ -944,26 +1315,34 @@ class FacilitatorSession {
     }
     const cap = this.checkCaps();
     if (cap) return this.degrade("cap", new Error(cap));
-    if (opts.topicContext || opts.topicId)
-      this.setTopicContext(opts.topicContext, opts.topicId);
-    else if (!this.topicContext)
-      this.topicContext = String(cueText || "").slice(0, 500);
+    /* Cue text is direction, never topic context: storing
+       "Begin now…" as the topic masked a genuinely unset
+       topic behind a CURRENT TOPIC prompt with no topic
+       in it (23:52). No topic relayed = prompt says so
+       plainly and the opening asks for one. */
+    this.applyTopicOpts(opts);
     await this.surfaceTopicWidget("start_cue");
     const streamer = this.sentenceStreamer("facilitator");
     let reply;
     try {
       reply = await this.llm({ model: this.stewardModel || undefined,
         onDelta: streamer.onDelta,
+        onPartial: streamer.onPartial,
         system: this.systemPrompt() +
-          " The room is starting now. Speak first and open " +
-          "the topic itself: say what is interesting or " +
-          "contested about it, sketch the main poles/reasons, " +
-          "and pose one substantive question to the room. " +
+          (this.topicContext
+            ? " The room is starting now. Speak first and open " +
+              "the topic itself: say what is interesting or " +
+              "contested about it, sketch the main poles/reasons, " +
+              "and pose one substantive question to the room. "
+            : " The room is starting now and no topic is set " +
+              "yet: say that plainly in one clause and ask the " +
+              "host to set the first topic (one tap in the " +
+              "room) or name one. Do not invent a subject. ") +
           "A welcome is one clause, not the whole opening. " +
           "Never mention this cue.",
         scope: this.scope, speaker: "director cue",
         text: String(cueText || "Begin now.").slice(0, 1000),
-        maxTokens: Math.max(1, Math.min(160,
+        maxTokens: Math.max(1, Math.min(128,
           this.caps.maxTokens - this.tokensUsed)),
         transcript: [...this.transcript] });
     } catch (e) { return this.degrade("llm", e); }
@@ -995,11 +1374,24 @@ class FacilitatorSession {
     /* Context rides every ask, incl. start_cue (the old code
        returned before topicId handling, so the cue topic
        never landed). */
-    if (!this.private && (opts.topicContext || opts.topicId))
-      this.setTopicContext(opts.topicContext, opts.topicId);
+    this.applyTopicOpts(opts);
     if (!this.private && opts.stewardModel !== undefined &&
         opts.stewardModel !== null)
       this.setStewardModel(opts.stewardModel);
+    if (audience === "byok_llm_partial") {
+      let part = null;
+      try { part = JSON.parse(String(text || "")); } catch {}
+      return { ok: true, typed: true,
+        audience: "byok_llm_partial", answerText: null,
+        speechText: null, relayed: false,
+        resolved: !!(part && this.byokPartial(
+          String(part.for || ""), String(part.text || ""),
+          { relayPickupMs: part.relay_pickup_ms,
+            llmFirstMs: part.llm_first_ms,
+            provider: part.provider, model: part.model,
+            thinking: part.thinking,
+            ack: part.ack === true })) };
+    }
     if (audience === "byok_llm_result")
       return { ok: true, typed: true,
         audience: "byok_llm_result", answerText: null,
@@ -1098,6 +1490,51 @@ class FacilitatorSession {
     if (id) this.seenTypedIds.add(id);
     this.turnTimes.push(this.now());
     this.scrubIdentity(seat);
+    /* Direct Steward message claiming he can't speak (Jason
+       2026-12-22): capability + explicit-say are deterministic,
+       never left to the LLM. A direct answer stays private
+       text; only a line the asker explicitly asks to say to
+       the room is spoken aloud, in the Steward voice — that
+       explicit ask is the consent to relay that one line. */
+    const sayMatch =
+      clean.match(/^say\s*:\s*(.+)$/is) ||
+      clean.match(/^say\s+["\u201c](.+)["\u201d]\.?$/is) ||
+      clean.match(/^(?:please\s+)?(?:announce|tell\s+(?:the\s+)?(?:room|everyone|group))\s+(?:that\s+)?(.+)$/is) ||
+      clean.match(/^(?:please\s+)?say\s+(?!more\b|that again\b|what\b)(.+)$/is);
+    const asksCanSpeak =
+      /\b(?:can|could|are you able to)\b[^.?!]{0,40}\b(?:speak|talk|use your voice)\b/i.test(clean) ||
+      /\bwhy can(?:not|'t) you speak\b/i.test(clean) ||
+      /^\s*speak\s*[.!]?\s*$/i.test(clean);
+    if (sayMatch || asksCanSpeak) {
+      const line = (sayMatch
+        ? String(sayMatch[1]).trim().replace(/^["\u201c]|["\u201d]$/g, "")
+        : "Yes — this is my Steward voice. I can speak aloud " +
+          "in the room.").slice(0, 300);
+      try {
+        await this.speakText(line, "steward",
+          id ? "steward-say-" + id : null);
+      } catch (e) {
+        return { ok: false, degraded: true, typed: true,
+          stage: "tts", reason: this.safeReason(e),
+          audience: "steward_only",
+          answerText: "I tried to speak that aloud and the " +
+            "voice path failed (" + this.safeReason(e) +
+            "). Your direct message itself was not relayed.",
+          speechText: null, relayed: false };
+      }
+      this.counters.spoken += 1;
+      this.logEvent("steward_explicit_say", this.scope,
+        "chars:" + line.length);
+      return { ok: true, typed: true, audience: "steward_only",
+        answerText: sayMatch
+          ? "Said aloud in my Steward voice: \u201c" + line + "\u201d"
+          : "Yes, I can speak — I just did, in my Steward " +
+            "voice. Direct messages to me stay private text " +
+            "unless you ask me to say a specific line to the " +
+            "room (for example: say: hello everyone).",
+        speechText: line, relayed: false, relaySpoken: true,
+        voiceRoom: this.voiceRoom };
+    }
     const anonymous = !!(seat.veiled || opts.anonymous);
     const speaker = anonymous ? "a participant"
       : this.speakerLabel(seat);
@@ -1121,10 +1558,17 @@ class FacilitatorSession {
           "briefly and plainly. Their words are never relayed:",
           "do not mention this question to the group, emit no",
           "tool directives and no escalation marker, and never",
-          "name or identify a Veiled asker. Help with the",
+          "name or identify a Veiled asker. You CAN speak aloud",
+          "in the room in your own Steward voice (housekeeping,",
+          "holds, and any specific line this asker explicitly",
+          "asks you to say to the room); this direct answer itself",
+          "stays private text unless they ask for that relay.",
+          "Never claim you cannot speak. Help with the",
           "interface, the map, and catching up on the topic.",
           "Vanilla room: no sexual material. Never pepper them",
-          "with phone numbers or outside referrals.",
+          "with phone numbers or outside referrals. Never",
+          "claim a microphone glitch or audio cut-out unless",
+          "the system explicitly reported that exact failure.",
         ].join(" "),
         scope: this.scope, speaker, text: clean,
         maxTokens: Math.max(1, Math.min(160,
@@ -1136,8 +1580,8 @@ class FacilitatorSession {
       this.logEvent("provider_degrade", "llm", reason, this.scope);
       return { ok: false, degraded: true, typed: true,
         stage: "llm", reason, audience: "steward_only",
-        answerText: "I hit a snag answering that (llm: " +
-          reason + "). Please try again.",
+        answerText: this.plainFailure("llm", reason) +
+          " Please try again.",
         speechText: null, relayed: false };
     }
     const raw = typeof reply === "string" ? reply
@@ -1170,9 +1614,8 @@ class FacilitatorSession {
     const reason = this.safeReason(cause);
     this.logEvent("provider_degrade", stage, reason, this.scope);
     return { degraded: true, fallback: "nonvoice", stage, reason,
-      speechText: "Voice facilitation hit a snag (" + stage +
-        ": " + reason + "); the room continues by text and " +
-        "hold-to-talk." };
+      speechText: this.plainFailure(stage, reason) +
+        " The room continues by text and hold-to-talk." };
   }
   close() { this.closed = true; this.clearEscalationTimer();
     this.pendingEscalation = null; this.transcript = [];

@@ -1,0 +1,871 @@
+<?php
+declare(strict_types=1);
+/* Host-action and binding helpers (verbatim split from
+ * lib-rooms.php, 2026-12-22; maintainability only, zero
+ * behavior change). Host endpoints (create, the cap_host_*
+ * action handlers, cap_room_host_action, cap_handle_room),
+ * room lookup/bind/resolve, and the MCP-side focus/reason/
+ * breadcrumb event recorders, in their original relative
+ * order. Function declarations only, no top-level statements,
+ * no output. strict_types matches lib-rooms.php, the file
+ * these bodies came from, so call coercion inside them is
+ * unchanged. Required by lib-rooms.php in original order --
+ * do not load directly. */
+
+/* Host endpoints (room.php): create / poll / ack / host_focus / close.
+   host_secret is the capability for poll/ack/close; bind_secret is
+   what the person hands the AI for bind_room. Both are returned
+   once at create and stored only as sha256 hashes. */
+function cap_room_create(array $body): void {
+    $skin = $body['skin'] ?? null;
+    $hostProfile = $body['host_profile_uuid'] ?? null;
+    if (!cap_valid_skin_id($skin)) {
+        cap_send_json(400, ['error' => 'invalid_skin',
+            'error_description' => 'skin must be a map id']);
+    }
+    $ageGateAttested = ($body['age_gate_attested_18_plus'] ?? null) === true;
+    if (cap_is_adult_skin($skin) && !$ageGateAttested) {
+        cap_send_json(403, ['error' => 'age_gate_required',
+            'error_description' => 'Sex rooms require the host phone to pass the 18+ age gate first; '
+                . 'create the room from the age-gated Sex map']);
+    }
+    // Console-only host (2026-12-19): running the room and
+    // connecting the facilitator need no rating profile.
+    // Null is explicit; a supplied value must still be a UUID.
+    if ($hostProfile !== null && !cap_is_uuid($hostProfile)) {
+        cap_send_json(400, ['error' => 'invalid_host_profile_uuid',
+            'error_description' => 'host_profile_uuid must be a UUID or null for a console-only host']);
+    }
+    $agenda = cap_normalize_agenda($body['agenda'] ?? null, $skin);
+    if ($agenda === null) {
+        cap_send_json(400, ['error' => 'invalid_agenda',
+            'error_description' => 'agenda entries are {skin, topic_id}, max 200; Sex topics are refused in a vanilla room (vanilla law)']);
+    }
+    $initialConfig = null;
+    if (isset($body['config'])) {
+        [$initialConfig, $configError] = cap_sanitize_room_config($body['config']);
+        if ($initialConfig === null) {
+            cap_send_json(400, ['error' => 'invalid_config',
+                'error_description' => $configError]);
+        }
+        // Host-originated guide/brief bodies stay on the host
+        // phone; only presence markers may ride the create.
+        foreach (['guide_text', 'brief'] as $k) unset($initialConfig[$k]);
+    }
+    $breakout = null;
+    if (isset($body['breakout'])) {
+        $breakout = cap_sanitize_breakout($body['breakout']);
+        if ($breakout === null) {
+            cap_send_json(400, ['error' => 'invalid_breakout',
+                'error_description' => 'breakout needs parent_room_code, group_id, label and member_count']);
+        }
+        // A subgroup connection carries no whole-room config.
+        $initialConfig = null;
+    }
+    $relayRoom = isset($body['room_code']) && is_string($body['room_code'])
+        && preg_match('/^[A-Za-z0-9-]{4,64}$/', $body['room_code'])
+        ? $body['room_code'] : null;
+    $ttl = isset($body['ttl_seconds']) ? (int)$body['ttl_seconds'] : CAP_ROOM_TTL_DEFAULT;
+    $ttl = max(300, min(CAP_ROOM_TTL_MAX, $ttl));
+    $hostSecret = cap_token(32);
+    $bindSecret = cap_token(24);
+    $room = cap_store_update('rooms', function (array &$store) use (
+            $skin, $hostProfile, $agenda, $ttl, $hostSecret, $bindSecret,
+            $ageGateAttested, $initialConfig, $breakout, $relayRoom) {
+        cap_prune_rooms($store);
+        do { $code = cap_room_code(); } while (cap_room_by_code($store, $code));
+        $room = [
+            'room_id' => cap_uuid(), 'room_code' => $code,
+            'skin' => $skin, 'agenda' => $agenda,
+            'adult_only' => cap_is_adult_skin($skin),
+            'age_gate_attested_18_plus' => cap_is_adult_skin($skin)
+                ? $ageGateAttested : false,
+            'age_gate_attested_at' => cap_is_adult_skin($skin)
+                ? gmdate('c') : null,
+            'host_profile_uuid' => $hostProfile === null ? null : strtolower($hostProfile),
+            'host_secret_hash' => cap_hash($hostSecret),
+            'bind_secret_hash' => cap_hash($bindSecret),
+            'status' => 'open', 'created_at' => time(),
+            'expires_at' => time() + $ttl,
+            'seq' => 0, 'acked_seq' => 0, 'events' => [], 'decisions' => [],
+            'current_focus' => null, 'current_reasons' => null,
+            'config' => $initialConfig, 'config_seq' => 0, 'config_client_seq' => 0,
+            'breakout' => $breakout, 'relay_room' => $relayRoom,
+        ];
+        $store['rooms'][$room['room_id']] = $room;
+        return $room;
+    });
+    cap_send_json(201, cap_room_public($room) + [
+        'host_secret' => $hostSecret, 'bind_secret' => $bindSecret,
+        'bind_hint' => 'Tell the AI: bind_room with room_code ' . $room['room_code']
+            . ' and this bind_secret. Keep host_secret on the host phone only.',
+    ]);
+}
+
+function cap_host_close(array &$store, array $room, string $roomId, array $body): array {
+    $store['rooms'][$roomId]['status'] = 'closed';
+    ix_close($store['rooms'][$roomId]);
+    foreach ($store['bindings'] ?? [] as $k => $b) {
+        if (($b['room_id'] ?? '') === $roomId) unset($store['bindings'][$k]);
+    }
+    return cap_room_public($store['rooms'][$roomId]);
+}
+
+function cap_host_focus(array &$store, array $room, string $roomId, array $body): array {
+    // The host moved the phones directly (advance, jump,
+    // back, timer, or Allow). Record it in the same
+    // canonical state room_status reads, already
+    // approved — no redundant approval for the host's
+    // own move, and no feedback loop: the host poll
+    // skips events whose source is not mcp-chat.
+    $skin = $body['skin'] ?? null;
+    $topicId = $body['topic_id'] ?? null;
+    $source = (string)($body['source'] ?? 'host');
+    $clientSeq = isset($body['client_focus_seq'])
+        ? (int)$body['client_focus_seq'] : null;
+    if (!cap_valid_skin_id($skin) || !cap_wandering_allowed($room, $skin)
+        || !is_string($topicId)
+        || !preg_match('/^[A-Za-z0-9_.:-]{1,64}$/', $topicId)
+        || !in_array($source, ['host', 'timer', 'steward',
+            'external', 'host-allow', 'host-seed'], true)) {
+        return ['_code' => 400, 'error' => 'invalid_focus',
+            'error_description' => 'host_focus needs an allowed map skin (vanilla law: no Sex topic into a vanilla room), an exact topic_id, and a host source'];
+    }
+    // Idempotent retry: a lost response must not mint a
+    // second event for the same host-phone focus.
+    if ($clientSeq !== null) {
+        foreach ($room['events'] as $event) {
+            if (($event['client_focus_seq'] ?? null) === $clientSeq
+                && ($event['topic_id'] ?? null) === $topicId
+                && ($event['source'] ?? 'mcp-chat') !== 'mcp-chat') {
+                return cap_room_public($room)
+                    + ['focus_event' => $event, 'deduped' => true];
+            }
+        }
+    }
+    // A host move supersedes chat requests the host has
+    // not ruled on: the phones are on the host's topic,
+    // and a stale pending request must not later drag
+    // them back. (An Allow posts its own host_focus, so
+    // allowing still lands the outside topic.)
+    foreach ($room['events'] as $event) {
+        if (($event['type'] ?? 'focus') !== 'focus') continue;
+        $k = (string)($event['seq'] ?? '');
+        if (!isset($store['rooms'][$roomId]['decisions'][$k])) {
+            $store['rooms'][$roomId]['decisions'][$k] = 'superseded';
+        }
+    }
+    $event = cap_append_focus_event(
+        $store['rooms'][$roomId], $skin, $topicId, $source, $clientSeq);
+    if (empty($event['in_agenda'])) {
+        // Host-initiated or host-allowed: the topic joins
+        // the agenda, matching the host phone.
+        $store['rooms'][$roomId]['agenda'][] =
+            ['skin' => $skin, 'topic_id' => $topicId];
+    }
+    $store['rooms'][$roomId]['decisions'][(string)$event['seq']] = 'approve';
+    $store['rooms'][$roomId]['acked_seq'] =
+        max($room['acked_seq'], $event['seq']);
+    $store['rooms'][$roomId]['current_focus'] = $event;
+    return cap_room_public($store['rooms'][$roomId])
+        + ['focus_event' => $event];
+}
+
+function cap_host_comment(array &$store, array $room, string $roomId, array $body): array {
+    $text = trim((string)($body['text'] ?? ''));
+    $name = trim((string)($body['name'] ?? ''));
+    $anonymous = !empty($body['anonymous']);
+    $topicId = $body['topic_id'] ?? null;
+    $clientId = (string)($body['client_comment_id'] ?? '');
+    /* Source-labelled relay: participant voice transcripts vs
+       worker-spoken facilitator lines (echo path). Facilitator
+       lines may run to the worker reply cap (600) and beyond
+       for announce lines; participant comments stay 500. */
+    $source = in_array($body['source'] ?? '',
+        ['voice', 'worker-facilitator', 'typed', 'dictated'],
+        true) ? $body['source'] : null;
+    $maxText = $source === 'worker-facilitator' ? 1200 : 500;
+    if ($text === '' || mb_strlen($text) > $maxText
+        || mb_strlen($name) > 80
+        || ($topicId !== null && (!is_string($topicId)
+            || !preg_match('/^[A-Za-z0-9_.:-]{1,64}$/', $topicId)))
+        || !preg_match('/^[A-Za-z0-9_.:-]{1,80}$/', $clientId)) {
+        return ['_code' => 400, 'error' => 'invalid_comment',
+            'error_description' => 'host_comment needs text (1-500 chars), a client_comment_id, and a valid topic_id'];
+    }
+    foreach (($room['comments'] ?? []) as $c) {
+        if (($c['client_comment_id'] ?? '') === $clientId) {
+            return cap_room_public($room) + ['comment' => $c, 'deduped' => true];
+        }
+    }
+    $comment = [
+        'client_comment_id' => $clientId, 'at' => gmdate('c'),
+        'name' => $source === 'worker-facilitator'
+            ? 'Facilitator'
+            : ($anonymous ? 'a participant'
+                : ($name !== '' ? $name : 'a participant')),
+        'anonymous' => $source === 'worker-facilitator'
+            ? false : $anonymous,
+        'topic_id' => $topicId, 'source' => $source,
+        'text' => $text, 'picked_up' => false,
+    ];
+    $store['rooms'][$roomId]['comments'][] = $comment;
+    if (count($store['rooms'][$roomId]['comments']) > 200) {
+        $store['rooms'][$roomId]['comments'] =
+            array_slice($store['rooms'][$roomId]['comments'], -200);
+    }
+    return cap_room_public($store['rooms'][$roomId])
+        + ['comment' => $comment];
+}
+
+function cap_host_floor(array &$store, array $room, string $roomId, array $body): array {
+    /* Tap-to-talk floor (2026-12-16): the host phone is
+       the single arbiter — tap request, seize when free,
+       release passes automatically to the next queued.
+       It forwards each state change here so room_status
+       always names the current speaker and queue.
+       Veiled holders/queue arrive anonymous. Names only;
+       no member ids cross to the facilitator. */
+    $seq = (int)($body['seq'] ?? 0);
+    $person = function ($raw) {
+        if (!is_array($raw)) return null;
+        $anonymous = !empty($raw['anonymous']);
+        $name = trim((string)($raw['name'] ?? ''));
+        if (mb_strlen($name) > 80) return false;
+        $person = ['name' => $anonymous ? 'a participant'
+            : ($name !== '' ? $name : 'a participant'),
+            'anonymous' => $anonymous];
+        if (isset($raw['since']) && is_numeric($raw['since'])) {
+            $person['since'] = (int)$raw['since'];
+        }
+        return $person;
+    };
+    $holder = ($body['holder'] ?? null) === null ? null : $person($body['holder']);
+    $queueRaw = $body['queue'] ?? [];
+    if ($seq < 0 || $holder === false || !is_array($queueRaw)
+        || count($queueRaw) > 20) {
+        return ['_code' => 400, 'error' => 'invalid_floor',
+            'error_description' => 'host_floor needs seq, holder {name, anonymous} or null, and queue of at most 20'];
+    }
+    $queue = [];
+    foreach ($queueRaw as $q) {
+        $qp = $person($q);
+        if ($qp === null || $qp === false) {
+            return ['_code' => 400, 'error' => 'invalid_floor',
+                'error_description' => 'host_floor queue entries are {name, anonymous}'];
+        }
+        $queue[] = $qp;
+    }
+    $participants = null;
+    if (is_array($body['participants'] ?? null)) {
+        $raw = $body['participants'];
+        $host = $person($raw['host'] ?? null);
+        $addressable = [];
+        foreach ((is_array($raw['addressable'] ?? null)
+            ? $raw['addressable'] : []) as $name) {
+            $name = trim((string)$name);
+            if ($name !== '' && mb_strlen($name) <= 80
+                ) {
+                $addressable[] = $name;
+            }
+            if (count($addressable) >= 20) break;
+        }
+        $profiles = [];
+        foreach ((is_array($raw['profiles'] ?? null) ? $raw['profiles'] : []) as $pr) {
+            if (!is_array($pr)) continue;
+            $aud = ($pr['audience'] ?? '') === 'group' ? 'group' : (($pr['audience'] ?? '') === 'host' ? 'host' : null);
+            $nm = trim((string)($pr['name'] ?? ''));
+            if ($aud === null || $nm === '' || !is_array($pr['details'] ?? null)) continue;
+            $d = $pr['details']; $det = [];
+            $str = function ($v, $n) { return mb_substr(trim((string)$v), 0, $n); };
+            $arr = function ($v) use ($str) { $o=[]; foreach ((is_array($v)?$v:[]) as $x) { $x=$str($x,60); if($x!=='')$o[]=$x; if(count($o)>=12)break; } return $o; };
+            if (!empty($d['about'])) $det['about'] = $str($d['about'], 1000);
+            if (is_array($d['basics'] ?? null)) $det['basics'] = ['gender'=>$arr($d['basics']['gender']??[]),'pronouns'=>$str($d['basics']['pronouns']??'',60),'orientation'=>$arr($d['basics']['orientation']??[]),'role'=>$arr($d['basics']['role']??[])];
+            if (!empty($d['labels'])) $det['labels'] = $arr($d['labels']);
+            if (is_array($d['ageLocation'] ?? null)) $det['ageLocation'] = ['age'=>$str($d['ageLocation']['age']??'',10),'location'=>$str($d['ageLocation']['location']??'',120)];
+            if (!empty($d['terms'])) $det['terms'] = $str($d['terms'], 400);
+            if (is_array($d['contact'] ?? null)) { $c=[]; foreach ($d['contact'] as $k=>$v) { if (preg_match('/^[A-Za-z0-9_-]{1,40}$/',(string)$k) && is_string($v)) $c[$k]=$str($v,200); if(count($c)>=12)break; } if($c)$det['contact']=$c; }
+            if ($det) $profiles[] = ['name'=>mb_substr($nm,0,80),'audience'=>$aud,'details'=>$det];
+            if (count($profiles) >= 50) break;
+        }
+        $seats = [];
+        foreach ((is_array($raw['seats'] ?? null) ? $raw['seats'] : []) as $seat) {
+            if (!is_array($seat)) continue;
+            $sid = (string)($seat['seat_id'] ?? '');
+            if (!preg_match('/^[A-Za-z0-9_.:-]{1,80}$/', $sid)) continue;
+            $anon = !empty($seat['anonymous']);
+            $snm = trim((string)($seat['name'] ?? ''));
+            $role = in_array($seat['role'] ?? '', ['host','cohost','participant'], true) ? $seat['role'] : 'participant';
+            $seats[] = ['seat_id'=>$sid,'name'=>$anon?'a participant':($snm!==''?mb_substr($snm,0,80):'a participant'),'anonymous'=>$anon,'role'=>$role,'console_only'=>!empty($seat['console_only'])];
+            if (count($seats) >= 50) break;
+        }
+        $participants = [
+            'seats' => $seats,
+            'profiles' => $profiles,
+            'host' => $host === false ? null : $host,
+            'addressable' => $addressable,
+            'veiled_count' => max(0, min(50, (int)($raw['veiled_count'] ?? 0))),
+            'admitted_count' => max(0, min(50, (int)($raw['admitted_count'] ?? 0))),
+            'distinct_profile_count' => max(0, min(50, (int)($raw['distinct_profile_count'] ?? 0))),
+            'duplicate_profile_seats' => max(0, min(50, (int)($raw['duplicate_profile_seats'] ?? 0))),
+            'pending_count' => max(0, min(50, (int)($raw['pending_count'] ?? 0))),
+            'at' => gmdate('c'),
+        ];
+    }
+    $currentSeq = (int)(($room['floor']['seq'] ?? 0));
+    if ($seq >= $currentSeq) {
+        $store['rooms'][$roomId]['floor'] = [
+            'holder' => $holder, 'queue' => $queue, 'seq' => $seq,
+            'at' => gmdate('c')];
+        if ($participants !== null) {
+            $store['rooms'][$roomId]['participants'] = $participants;
+            ix_prune($store['rooms'][$roomId]);
+        }
+    }
+    return cap_room_public($store['rooms'][$roomId]);
+}
+
+function cap_host_rating_state(array &$store, array $room, string $roomId, array $body): array {
+    $incoming = cap_sanitize_rating_state($body['rating_state'] ?? null);
+    if ($incoming === null) {
+        return ['_code' => 400, 'error' => 'invalid_rating_state',
+            'error_description' => 'host_rating_state needs rating_state {seq, admitted_count, eligible_count, group_shared_count, topics}'];
+    }
+    $current = $room['rating_state'] ?? null;
+    if (is_array($current) && $incoming['seq'] <= (int)($current['seq'] ?? 0)) {
+        return cap_room_public($room) + ['deduped' => true];
+    }
+    // Per-topic change seqs power room_status deltas:
+    // a topic whose entry differs from the previous
+    // snapshot changed at this seq; unchanged topics
+    // keep their earlier change seq.
+    $changedSeq = is_array($current['topic_changed_seq'] ?? null)
+        ? $current['topic_changed_seq'] : [];
+    $prevTopics = is_array($current['topics'] ?? null) ? $current['topics'] : [];
+    foreach ($incoming['topics'] as $tid => $entry) {
+        if (($prevTopics[$tid] ?? null) !== $entry) {
+            $changedSeq[$tid] = $incoming['seq'];
+        }
+    }
+    foreach (array_keys($prevTopics) as $tid) {
+        if (!isset($incoming['topics'][$tid])) {
+            $changedSeq[$tid] = $incoming['seq'];
+        }
+    }
+    $incoming['topic_changed_seq'] = $changedSeq;
+    $incoming['at'] = gmdate('c');
+    $store['rooms'][$roomId]['rating_state'] = $incoming;
+    return cap_room_public($store['rooms'][$roomId]);
+}
+
+/* Conversational counters (Jason 2026-12-20, Clawdia audit):
+   host phone forwards its room-life ledger summary so the MCP
+   facilitator sees the same counters as the host-device
+   facilitator. Whitelist sanitizer: counters/timestamps, fixed
+   choice keys, topic IDs with skin, addressable names only.
+   No content, private, Veiled, or free-text fields survive;
+   seat IDs are dropped; a vanilla room can never carry a Sex
+   topic entry. Activity counters are labelled activity, never
+   emotion; safety signals have no path here. */
+function cap_sanitize_conv_value($value, int $depth) {
+    if ($depth > 5) return null;
+    if (is_bool($value) || $value === null) return $value;
+    if (is_int($value)) return max(-1000000, min(1000000, $value));
+    if (is_float($value)) return is_finite($value) ? round($value, 3) : null;
+    if (is_string($value)) return mb_substr($value, 0, 300);
+    if (!is_array($value)) return null;
+    $out = [];
+    foreach ($value as $k => $v) {
+        if (count($out) >= 80) break;
+        if (is_int($k)) {
+            $clean = cap_sanitize_conv_value($v, $depth + 1);
+            if ($clean !== null || $v === null) $out[] = $clean;
+            continue;
+        }
+        $key = (string)$k;
+        if (!preg_match('/^[A-Za-z0-9_.:-]{1,80}$/', $key)) continue;
+        if (in_array($key, ['id','seat_id','senderId','text','content',
+            'private','privateWord','note_text','transcript'], true)) continue;
+        $clean = cap_sanitize_conv_value($v, $depth + 1);
+        if ($clean !== null || $v === null) $out[$key] = $clean;
+    }
+    return $out;
+}
+function cap_host_conversational_counters(array &$store, array $room, string $roomId, array $body): array {
+    $raw = $body['conversational_counters'] ?? null;
+    if (!is_array($raw) || ($raw['kind'] ?? '') !== 'conversational_counters') {
+        return ['_code' => 400, 'error' => 'invalid_conversational_counters',
+            'error_description' => 'host_conversational_counters needs conversational_counters {kind: conversational_counters, seq, steering, silence, airtime, movement, repair, unasked, activity_counters, steelman, deference, pace}'];
+    }
+    $clean = cap_sanitize_conv_value($raw, 0);
+    if (!is_array($clean)) {
+        return ['_code' => 400, 'error' => 'invalid_conversational_counters',
+            'error_description' => 'conversational counters were not readable'];
+    }
+    // Vanilla law at emission: Sex-topic entries cannot render
+    // for a vanilla room, whatever the host phone sent.
+    if (($room['skin'] ?? '') !== 'sexcapades') {
+        if (is_array($clean['steering']['time_per_topic'] ?? null)) {
+            $clean['steering']['time_per_topic'] = array_values(array_filter(
+                $clean['steering']['time_per_topic'],
+                function ($e) { return !is_array($e) || ($e['skin'] ?? '') !== 'sexcapades'; }));
+        }
+        if (is_array($clean['movement']['by_topic'] ?? null)) {
+            foreach ($clean['movement']['by_topic'] as $tid => $entry) {
+                if (is_array($entry) && ($entry['skin'] ?? '') === 'sexcapades') {
+                    unset($clean['movement']['by_topic'][$tid]);
+                }
+            }
+        }
+        if (is_array($clean['steelman']['by_topic'] ?? null)) {
+            foreach ($clean['steelman']['by_topic'] as $tid => $entry) {
+                if (is_array($entry) && ($entry['skin'] ?? '') === 'sexcapades') {
+                    unset($clean['steelman']['by_topic'][$tid]);
+                }
+            }
+        }
+    }
+    $seq = (int)($clean['seq'] ?? 0);
+    $current = $room['conversational_counters'] ?? null;
+    if (is_array($current) && $seq <= (int)($current['seq'] ?? 0)) {
+        return cap_room_public($room) + ['deduped' => true];
+    }
+    $clean['at'] = gmdate('c');
+    $store['rooms'][$roomId]['conversational_counters'] = $clean;
+    return cap_room_public($store['rooms'][$roomId]);
+}
+
+function cap_host_tabletop_response(array &$store, array $room, string $roomId, array $body): array {
+    $clientId=(string)($body['client_id'] ?? '');
+    $respId=(string)($body['client_response_id'] ?? '');
+    $seatId=(string)($body['seat_id'] ?? '');
+    $name=trim((string)($body['name'] ?? ''));
+    $anonymous=!empty($body['anonymous']);
+    if (!preg_match('/^[A-Za-z0-9_.:-]{1,80}$/',$clientId)
+        || !preg_match('/^[A-Za-z0-9_.:-]{1,80}$/',$respId)
+        || !preg_match('/^[A-Za-z0-9_.:-]{1,80}$/',$seatId)
+        || mb_strlen($name)>80) {
+        return ['_code'=>400,'error'=>'invalid_tabletop_response',
+            'error_description'=>'host_tabletop_response needs client_id, client_response_id, seat_id'];
+    }
+    foreach (($room['tabletop_responses'] ?? []) as $r) {
+        if (($r['client_response_id']??'')===$respId)
+            return cap_room_public($room)+['tabletop_response'=>$r,'deduped'=>true];
+        if (($r['client_id']??'')===$clientId && ($r['seat_id']??'')===$seatId)
+            return cap_room_public($room)+['tabletop_response'=>$r,'deduped'=>true,'first_response_wins'=>true];
+    }
+    $target=null;
+    foreach (($room['events'] ?? []) as $event) {
+        if (($event['type']??'')==='tabletop'&&(($event['tabletop']['client_id']??'')===$clientId)) $target=$event['tabletop'];
+    }
+    if ($target===null) return ['_code'=>400,'error'=>'tabletop_not_found','error_description'=>'no tabletop event with that client_id'];
+    if (($target['audience']??'')==='seat' && ($target['seat_id']??'')!==$seatId)
+        return ['_code'=>403,'error'=>'wrong_seat','error_description'=>'that panel was addressed to another seat'];
+    $resp=['client_id'=>$clientId,'client_response_id'=>$respId,'seat_id'=>$seatId,
+        'name'=>$anonymous?'a participant':($name!==''?$name:'a participant'),
+        'anonymous'=>$anonymous,'kind'=>$target['kind'],'at'=>gmdate('c'),'picked_up'=>false];
+    if ($target['kind']==='choice') {
+        $choiceId=(string)($body['choice_id'] ?? '');
+        $text=trim((string)($body['text'] ?? ''));
+        $valid=false;
+        foreach (($target['options'] ?? []) as $opt) if (($opt['id']??'')===$choiceId) { $valid=true; $resp['choice_label']=$opt['label']; }
+        if ($choiceId!=='' && !$valid) return ['_code'=>400,'error'=>'invalid_choice','error_description'=>'choice_id is not one of the offered options'];
+        if ($choiceId==='' && ($text===''||empty($target['free_text'])))
+            return ['_code'=>400,'error'=>'invalid_choice','error_description'=>'pick an offered choice'.(!empty($target['free_text'])?' or write your own':'')];
+        if (mb_strlen($text)>500) return ['_code'=>400,'error'=>'invalid_choice','error_description'=>'free text is 500 characters or fewer'];
+        $resp['choice_id']=$choiceId!==''?$choiceId:null; $resp['text']=$text;
+    } elseif ($target['kind']==='dice') {
+        $values=$body['values'] ?? null; $mode=(string)($body['mode'] ?? '');
+        if (!is_array($values)||count($values)!==(int)$target['count']
+            || !in_array($mode,['digital','physical'],true)
+            || (($target['mode']??'either')!=='either' && $target['mode']!==$mode))
+            return ['_code'=>400,'error'=>'invalid_roll','error_description'=>'roll needs exactly the requested dice and an allowed mode'];
+        $clean=[];
+        foreach ($values as $v) { $v=(int)$v; if ($v<1||$v>(int)$target['sides']) return ['_code'=>400,'error'=>'invalid_roll','error_description'=>'each die must be within its sides']; $clean[]=$v; }
+        $resp['values']=$clean; $resp['mode']=$mode;
+        $resp['modifier']=(int)$target['modifier'];
+        $resp['total']=array_sum($clean)+(int)$target['modifier'];
+        $resp['notation']=$target['notation'];
+        if (isset($target['target'])) { $resp['target']=$target['target']; $resp['met_target']=$resp['total']>=(int)$target['target']; }
+    } else {
+        return ['_code'=>400,'error'=>'panel_no_response','error_description'=>'panels take no response; use choice or dice'];
+    }
+    $store['rooms'][$roomId]['tabletop_responses'][]=$resp;
+    if (count($store['rooms'][$roomId]['tabletop_responses'])>200)
+        $store['rooms'][$roomId]['tabletop_responses']=array_slice($store['rooms'][$roomId]['tabletop_responses'],-200);
+    return cap_room_public($store['rooms'][$roomId])+['tabletop_response'=>$resp];
+}
+
+function cap_host_ghost_state(array &$store, array $room, string $roomId, array $body): array {
+    /* Participant confirm/dismiss, forwarded by the host
+       phone as a count only: client_id + state, never a
+       name, value, reason, or basis. Only a delivered
+       (not rejected) proposal can change state; the first
+       participant decision wins and retries dedupe. */
+    $clientId = (string)($body['client_id'] ?? '');
+    $ghostState = (string)($body['state'] ?? '');
+    if (!preg_match('/^[A-Za-z0-9_.:-]{1,80}$/', $clientId)
+        || !in_array($ghostState, ['confirmed', 'dismissed'], true)) {
+        return ['_code' => 400, 'error' => 'invalid_ghost_state',
+            'error_description' => 'host_ghost_state needs client_id and state confirmed or dismissed'];
+    }
+    /* Pending host ack still counts: the participant can
+       only confirm/dismiss a ghost the host phone
+       actually delivered, and their answer can race the
+       ack bookkeeping. A rejected/superseded proposal
+       was never shown, so its state cannot change. */
+    $delivered = false;
+    foreach (($room['events'] ?? []) as $event) {
+        if (($event['type'] ?? '') !== 'ghost'
+            || (($event['ghost']['client_id'] ?? '') !== $clientId)) continue;
+        $decision = $room['decisions'][(string)($event['seq'] ?? '')] ?? null;
+        if ($decision !== 'reject' && $decision !== 'superseded') {
+            $delivered = true; break;
+        }
+    }
+    if (!$delivered) {
+        return ['_code' => 400, 'error' => 'ghost_not_delivered',
+            'error_description' => 'no delivered ghost proposal with that client_id'];
+    }
+    $prior = $store['rooms'][$roomId]['ghost_states'][$clientId] ?? null;
+    if ($prior !== null && $prior !== $ghostState) {
+        return ['_code' => 409, 'error' => 'ghost_state_conflict',
+            'error_description' => 'that ghost proposal already has a participant decision'];
+    }
+    $store['rooms'][$roomId]['ghost_states'][$clientId] = $ghostState;
+    return cap_room_public($store['rooms'][$roomId])
+        + ['deduped' => $prior !== null];
+}
+
+function cap_host_config(array &$store, array $room, string $roomId, array $body): array {
+    if (!empty($room['breakout'])) {
+        return ['_code' => 403, 'error' => 'breakout_config_forbidden',
+            'error_description' => 'a subgroup connection cannot write whole-room config'];
+    }
+    /* Host phone forwards its current conduct config
+       (button changes, agenda edits it made itself) so
+       room_status always reads the phones' truth.
+       Guide/brief bodies are stripped: they stay local. */
+    [$hostConfig, $configError] = cap_sanitize_room_config($body['config'] ?? null);
+    if ($hostConfig === null) {
+        return ['_code' => 400, 'error' => 'invalid_config',
+            'error_description' => $configError];
+    }
+    foreach (['guide_text', 'brief'] as $k) unset($hostConfig[$k]);
+    $clientSeq = (int)($body['client_config_seq'] ?? 0);
+    $storedSeq = (int)($room['config_client_seq'] ?? 0);
+    if ($clientSeq > 0 && $clientSeq <= $storedSeq) {
+        /* Jason, 2026-12-21: after a host refresh the client seq
+           restarted at 1, so every re-forward (agenda included)
+           was silently deduped and facilitator-side agenda stayed
+           0. A stale seq carrying a DIFFERENT config is a reused
+           seq, not a retry: apply it and advance past stored. */
+        $current = is_array($room['config'] ?? null)
+            ? $room['config'] : [];
+        unset($current['guide_text'], $current['brief']);
+        if ($hostConfig == $current) {
+            return cap_room_public($room) + ['deduped' => true,
+                'config_client_seq' => $storedSeq];
+        }
+        $clientSeq = $storedSeq + 1;
+    }
+    cap_apply_config_to_room($store['rooms'][$roomId], $hostConfig);
+    if ($clientSeq > 0) {
+        $store['rooms'][$roomId]['config_client_seq'] = $clientSeq;
+    }
+    return cap_room_public($store['rooms'][$roomId])
+        + ['config_client_seq' =>
+            (int)($store['rooms'][$roomId]['config_client_seq'] ?? 0)];
+}
+
+function cap_host_ack(array &$store, array $room, string $roomId, array $body): array {
+    $seq = (int)($body['seq'] ?? 0);
+    $decision = ($body['decision'] ?? 'approve') === 'reject' ? 'reject' : 'approve';
+    $prior = $room['decisions'][(string)$seq] ?? null;
+    // A superseded request stays superseded: a late ack
+    // must not revert the phones' canonical topic to a
+    // request the host already moved past.
+    if ($seq > 0 && $seq <= $room['seq'] && $prior !== 'superseded') {
+        $store['rooms'][$roomId]['decisions'][(string)$seq] = $decision;
+        // Steward privacy: once the relay acks routing a private
+        // answer to its seat, scrub the text server-side so no
+        // later host poll can retrieve it.
+        foreach ($store['rooms'][$roomId]['events'] as $ei => $ev2) {
+            if ((int)($ev2['seq'] ?? 0) === $seq
+                && ($ev2['type'] ?? '') === 'private_answer'
+                && isset($ev2['private_answer']['text'])) {
+                $store['rooms'][$roomId]['events'][$ei]
+                    ['private_answer']['text'] = '';
+            }
+        }
+        if ($decision === 'reject') {
+            foreach ($store['rooms'][$roomId]['events'] as $ei => $ev2) {
+                if ((int)($ev2['seq'] ?? 0) === $seq
+                    && ($ev2['type'] ?? '') === 'config'
+                    && isset($ev2['config'])) {
+                    $store['rooms'][$roomId]['events'][$ei]['config'] =
+                        cap_config_public($ev2['config']);
+                }
+            }
+        }
+        if ($decision === 'approve') {
+            $store['rooms'][$roomId]['acked_seq'] =
+                max($room['acked_seq'], $seq);
+            foreach ($room['events'] as $event) {
+                if ((int)($event['seq'] ?? 0) !== $seq) continue;
+                if (($event['type'] ?? 'focus') === 'reasons') {
+                    $currentReasonSeq = (int)(
+                        $room['current_reasons']['seq'] ?? 0);
+                    if ($seq >= $currentReasonSeq) {
+                        $store['rooms'][$roomId]['current_reasons'] =
+                            ($event['mode'] ?? 'add') === 'clear'
+                            && empty($event['reasons']) ? null : $event;
+                    }
+                } elseif (($event['type'] ?? 'focus') === 'proposed_topic') {
+                    $currentSeq = (int)($room['current_focus']['seq'] ?? 0);
+                    if ($seq >= $currentSeq) {
+                        $store['rooms'][$roomId]['current_focus'] = [
+                            'seq' => $event['seq'], 'type' => 'focus',
+                            'skin' => $event['skin'],
+                            'topic_id' => $event['topic_id'],
+                            'in_agenda' => false,
+                            'source' => 'proposed-topic',
+                        ];
+                    }
+                } elseif (($event['type'] ?? '') === 'config') {
+                    cap_apply_config_to_room(
+                        $store['rooms'][$roomId], $event['config'] ?? []);
+                    $store['rooms'][$roomId]['config_seq'] = $seq;
+                    // Scrub guide/brief bodies from the
+                    // stored event once ruled on.
+                    foreach ($store['rooms'][$roomId]['events'] as $ei => $ev2) {
+                        if ((int)($ev2['seq'] ?? 0) === $seq
+                            && isset($ev2['config'])) {
+                            $store['rooms'][$roomId]['events'][$ei]['config'] =
+                                cap_config_public($ev2['config']);
+                        }
+                    }
+                } elseif (($event['type'] ?? 'focus') === 'focus') {
+                    $currentSeq = (int)($room['current_focus']['seq'] ?? 0);
+                    if ($seq >= $currentSeq) {
+                        $store['rooms'][$roomId]['current_focus'] = $event;
+                    }
+                    // Approved wandering topic joins the
+                    // mixed-map agenda with its home skin.
+                    $inAgenda = false;
+                    foreach ($store['rooms'][$roomId]['agenda'] as $ai) {
+                        if (($ai['skin'] ?? null) === ($event['skin'] ?? null)
+                            && ($ai['topic_id'] ?? null) === ($event['topic_id'] ?? null)) $inAgenda = true;
+                    }
+                    if (!$inAgenda && !empty($event['skin']) && !empty($event['topic_id'])) {
+                        $store['rooms'][$roomId]['agenda'][] = [
+                            'skin' => $event['skin'],
+                            'topic_id' => $event['topic_id']];
+                    }
+                }
+                break;
+            }
+        }
+    }
+    return cap_room_public($store['rooms'][$roomId])
+        + ['decisions' => $store['rooms'][$roomId]['decisions']];
+}
+
+function cap_room_host_action(string $action, array $body): void {
+    $roomId = (string)($body['room_id'] ?? '');
+    $secret = (string)($body['host_secret'] ?? '');
+    $result = cap_store_update('rooms', function (array &$store) use ($action, $roomId, $secret, $body) {
+        cap_prune_rooms($store);
+        $room = $store['rooms'][$roomId] ?? null;
+        if (!is_array($room)
+            || !hash_equals($room['host_secret_hash'], cap_hash($secret))) {
+            return ['_code' => 403, 'error' => 'forbidden',
+                'error_description' => 'unknown room or bad host_secret'];
+        }
+        if ($action === 'close') return cap_host_close($store, $room, $roomId, $body);
+        if ($action === 'host_focus') return cap_host_focus($store, $room, $roomId, $body);
+        if ($action === 'host_comment') return cap_host_comment($store, $room, $roomId, $body);
+        if ($action === 'host_private_ask') return cap_host_private_ask($store, $room, $roomId, $body);
+        if ($action === 'host_lost_signal') return cap_host_lost_signal($store, $room, $roomId, $body);
+        if ($action === 'host_pulse_signal') return cap_host_pulse_signal($store, $room, $roomId, $body);
+        if ($action === 'host_flow_ledger') return cap_host_flow_ledger($store, $room, $roomId, $body);
+        if ($action === 'host_breakout_decision') return cap_host_breakout_decision($store, $room, $roomId, $body);
+        if ($action === 'host_carryover') return cap_host_carryover($store, $room, $roomId, $body);
+        if ($action === 'host_floor') return cap_host_floor($store, $room, $roomId, $body);
+
+        if ($action === 'host_rating_state') return cap_host_rating_state($store, $room, $roomId, $body);
+        if ($action === 'host_conversational_counters') return cap_host_conversational_counters($store, $room, $roomId, $body);
+
+        if ($action === 'host_tabletop_response') return cap_host_tabletop_response($store, $room, $roomId, $body);
+        if ($action === 'host_ghost_state') return cap_host_ghost_state($store, $room, $roomId, $body);
+        if ($action === 'host_config') return cap_host_config($store, $room, $roomId, $body);
+        if ($action === 'ack') return cap_host_ack($store, $room, $roomId, $body);
+        // poll — host heartbeat: sliding expiry, so a room with
+        // the host phone still connected never expires mid-talk.
+        // Throttled to one extension per 10 minutes.
+        if (($room['expires_at'] ?? 0) - time() < CAP_ROOM_TTL_DEFAULT - 600
+            && ($room['status'] ?? '') === 'open') {
+            $room['expires_at'] = time() + CAP_ROOM_TTL_DEFAULT;
+            $store['rooms'][$roomId]['expires_at'] = $room['expires_at'];
+            foreach ($store['bindings'] ?? [] as $k => $b) {
+                if (($b['room_id'] ?? '') === $roomId) {
+                    $store['bindings'][$k]['expires_at'] = $room['expires_at'];
+                }
+            }
+        }
+        $since = (int)($body['since_seq'] ?? 0);
+        $events = [];
+        foreach ($room['events'] as $event) {
+            if ($event['seq'] > $since) {
+                $event['decision'] = $room['decisions'][(string)$event['seq']] ?? null;
+                if (($event['type'] ?? '') === 'private_answer'
+                    && $event['decision'] !== null) {
+                    $event['private_answer']['text'] = '';
+                }
+                $events[] = $event;
+            }
+        }
+        $bound = 0;
+        foreach ($store['bindings'] ?? [] as $b) {
+            if (($b['room_id'] ?? '') === $roomId) $bound++;
+        }
+        return cap_room_public($room) + [
+            'events' => array_slice($events, 0, 100),
+            'bound_clients' => $bound,
+        ];
+    });
+    $code = $result['_code'] ?? 200;
+    unset($result['_code']);
+    cap_send_json($code, $result);
+}
+
+function cap_handle_room(array $body): void {
+    $action = (string)($body['action'] ?? '');
+    if (in_array($action, ['ix_ticket','ix_join','ix_poll','ix_reply','ix_leave','ix_ack','ix_revoke'], true)) {
+        try { cap_send_json(200, ix_phone($body)); }
+        catch (Throwable $e) { cap_send_json(403, ['error'=>'interaction_unavailable']); }
+    }
+    if ($action === 'create') { cap_room_create($body); return; }
+    if (str_starts_with($action, 'lg_')) {
+        $r = cap_lg_action($body);
+        $code = $r['_code'] ?? 200; unset($r['_code']);
+        cap_send_json($code, $r); return;
+    }
+
+    if (in_array($action, ['poll', 'ack', 'close', 'host_focus', 'host_comment', 'host_private_ask', 'host_lost_signal', 'host_pulse_signal', 'host_flow_ledger', 'host_breakout_decision', 'host_carryover', 'host_floor', 'host_rating_state', 'host_ghost_state', 'host_config', 'host_tabletop_response', 'host_conversational_counters'], true)) { cap_room_host_action($action, $body); return; }
+
+    cap_send_json(400, ['error' => 'invalid_action',
+        'error_description' => 'action must be create, poll, ack, host_focus, host_comment, host_private_ask, host_lost_signal, host_pulse_signal, host_flow_ledger, host_breakout_decision, host_carryover, host_floor, host_rating_state, host_ghost_state, host_config, host_tabletop_response, host_conversational_counters or close']);
+}
+
+function cap_room_by_code(array $store, string $code): ?array {
+    foreach (($store['rooms'] ?? []) as $room) {
+        if (($room['room_code'] ?? '') === $code && ($room['status'] ?? '') === 'open'
+            && ($room['expires_at'] ?? 0) > time()) return $room;
+    }
+    return null;
+}
+
+/* bind_room tool: room_code + bind_secret -> opaque room_binding
+   capability (hashed at rest, expires with the room). */
+function cap_bind_room(string $roomCode, string $bindSecret, ?string $subject): array {
+    $bindingToken = cap_token(32);
+    return cap_store_update('rooms', function (array &$store) use (
+            $roomCode, $bindSecret, $subject, $bindingToken) {
+        cap_prune_rooms($store);
+        $room = cap_room_by_code($store, strtoupper(trim($roomCode)));
+        if (!$room || !hash_equals($room['bind_secret_hash'], cap_hash($bindSecret))) {
+            throw new RuntimeException('room not found or bind_secret wrong — ask the host for the current room code and bind secret');
+        }
+        if (!cap_room_age_gate_ok($room)) {
+            throw new RuntimeException('this Sex room has no 18+ age-gate attestation; '
+                . 'the host must pass the age gate and create a fresh room');
+        }
+        $store['bindings'][cap_hash($bindingToken)] = [
+            'room_id' => $room['room_id'], 'subject' => $subject,
+            'created_at' => time(), 'expires_at' => $room['expires_at'],
+        ];
+        return ['room_binding' => $bindingToken, 'room' => $room];
+    });
+}
+
+/* Resolve a room_binding to its room, or null. Read-only. */
+function cap_resolve_binding($bindingToken): ?array {
+    if (!is_string($bindingToken) || $bindingToken === '') return null;
+    $store = cap_store_read('rooms');
+    $binding = $store['bindings'][cap_hash($bindingToken)] ?? null;
+    if (!is_array($binding) || ($binding['expires_at'] ?? 0) < time()) return null;
+    $room = $store['rooms'][$binding['room_id']] ?? null;
+    if (!is_array($room) || ($room['status'] ?? '') !== 'open'
+        || ($room['expires_at'] ?? 0) < time()) return null;
+    return ['binding' => $binding, 'room' => $room];
+}
+
+/* show_topic with a binding records a focus event for the host to
+   poll. Outside-agenda topics still record an event (in_agenda
+   false) — the host approves or rejects via ack; nothing is
+   silently dropped and nothing auto-approves. */
+function cap_record_focus_event(string $bindingToken, string $skin, string $topicId): ?array {
+    return cap_store_update('rooms', function (array &$store) use ($bindingToken, $skin, $topicId) {
+        cap_prune_rooms($store);
+        $binding = $store['bindings'][cap_hash($bindingToken)] ?? null;
+        if (!is_array($binding)) return null;
+        $roomId = $binding['room_id'];
+        if (!isset($store['rooms'][$roomId])
+            || $store['rooms'][$roomId]['status'] !== 'open') return null;
+        $room = &$store['rooms'][$roomId];
+        if (!cap_wandering_allowed($room, $skin)) return null;
+        $event = cap_append_focus_event($room, $skin, $topicId, 'mcp-chat');
+        return $event + ['host_profile_uuid' => $room['host_profile_uuid'],
+                         'room_code' => $room['room_code']];
+    });
+}
+
+/* highlight_reasons with a binding records a reason-highlight
+   event for the host to poll/validate/broadcast/ack. Reason refs
+   were validated against the topic's recorded reasonList by the
+   tool layer; the host validates again. No participant response
+   to a highlight is recorded here. */
+function cap_record_reason_event(string $bindingToken, string $skin,
+        string $topicId, string $mode, array $reasons): ?array {
+    return cap_store_update('rooms', function (array &$store) use (
+            $bindingToken, $skin, $topicId, $mode, $reasons) {
+        cap_prune_rooms($store);
+        $binding = $store['bindings'][cap_hash($bindingToken)] ?? null;
+        if (!is_array($binding)) return null;
+        $roomId = $binding['room_id'];
+        if (!isset($store['rooms'][$roomId])
+            || $store['rooms'][$roomId]['status'] !== 'open') return null;
+        $room = &$store['rooms'][$roomId];
+        if (!cap_wandering_allowed($room, $skin)) return null;
+        $event = cap_append_reason_event($room, $skin, $topicId, $mode, $reasons);
+        return $event + ['room_code' => $room['room_code']];
+    });
+}
+
+function cap_record_breadcrumb_event(string $bindingToken, string $skin,
+        string $topicId, array $breadcrumb): ?array {
+    return cap_store_update('rooms', function (array &$store) use (
+            $bindingToken, $skin, $topicId, $breadcrumb) {
+        cap_prune_rooms($store);
+        $binding = $store['bindings'][cap_hash($bindingToken)] ?? null;
+        if (!is_array($binding)) return null;
+        $roomId = $binding['room_id'];
+        if (!isset($store['rooms'][$roomId])
+            || $store['rooms'][$roomId]['status'] !== 'open') return null;
+        $room = &$store['rooms'][$roomId];
+        if (!cap_wandering_allowed($room, $skin)) return null;
+        $room['seq']++;
+        $event = [
+            'seq' => $room['seq'], 'type' => 'breadcrumb', 'at' => gmdate('c'),
+            'skin' => $skin, 'topic_id' => $topicId,
+            'breadcrumb' => $breadcrumb, 'source' => 'mcp-chat',
+            'host_approval' => 'pending_host_ack',
+        ];
+        $room['events'][] = $event;
+        if (count($room['events']) > 500) {
+            $room['events'] = array_slice($room['events'], -500);
+        }
+        return $event + ['room_code' => $room['room_code']];
+    });
+}

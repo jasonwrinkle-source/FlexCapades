@@ -7,10 +7,16 @@ const read = (p) => fs.readFileSync(path.join(root, p), "utf8");
 const lib = read("site-tree/public_html/mcp/lib.php")
     + "\n" + read("site-tree/public_html/mcp/lib-oauth.php")
     + "\n" + read("site-tree/public_html/mcp/lib-rooms.php")
+    + "\n" + read("site-tree/public_html/mcp/lib-rooms-setup.php")
+    + "\n" + read("site-tree/public_html/mcp/lib-rooms-sync.php")
+    + "\n" + read("site-tree/public_html/mcp/lib-rooms-host.php")
     + "\n" + read("site-tree/public_html/mcp/lib-ratings.php");
-const mcp = read("site-tree/public_html/mcp/mcp.php");
+let mcp = read("site-tree/public_html/mcp/mcp.php");
+mcp += "\n" + read("site-tree/public_html/mcp/mcp-helpers-lib.php");
+mcp += "\n" + read("site-tree/public_html/mcp/mcp-room-tools-lib.php");
+mcp += "\n" + read("site-tree/public_html/mcp/mcp-record-tools-lib.php");
 const pulse = read("site-tree/public_html/mcp/pulse-signal.php");
-const room = read("app/js/modules/10h-sentinel-room.js")
+const room = require("./helpers/family-source.cjs").roomSource()
   + read("app/js/modules/10h18-sentinel-respond-render.js")
   + read("app/js/modules/10h25-sentinel-pulse-render.js");
 const doc = read("docs/collaboration/ENGAGEMENT-PULSE.md");

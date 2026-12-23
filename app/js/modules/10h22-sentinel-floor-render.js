@@ -52,22 +52,12 @@
            could not find it — host main surface never rendered it,
            only the bridge in controls). Same button also lives in
            Room controls for every role. */
-        /* Captions beside Join voice (Jason, 2026-12-21),
-           visible regardless of voice join — not buried in
-           audience controls. */
-        var capBtn = '<button type="button" class="action-btn' +
-            (captionsOn() ? " primary" : "") +
-            '" data-conv-captions-toggle aria-pressed="' +
-            (captionsOn() ? "true" : "false") +
-            '" data-ui-tooltip="Captions: verbatim text with ' +
-            'speaker label only; a Veiled speaker is a ' +
-            'participant. Works without joining voice. ' +
-            'Preference stays on this device.">' +
-            (captionsOn() ? "Captions on" : "Captions") +
-            "</button>";
+        /* Captions moved beside Use LiveKit voice,
+           LiveKit context only (Jason, 2026-12-23
+           00:25) — not on the floor row. */
         return '<div data-room-floor-panel style="margin:8px 0">' +
             '<div class="safety-row">' + btn + voiceHtml(s, "main") +
-            capBtn + "</div></div>";
+            "</div></div>";
     }
         return {
             floorHtml: floorHtml

@@ -14,6 +14,7 @@
 // audited for the same shared-state pattern.
 "use strict";
 const assert = require("node:assert");
+const { roomSource } = require("./helpers/family-source.cjs");
 const fs = require("node:fs");
 const path = require("node:path");
 const root = path.join(__dirname, "..");
@@ -27,6 +28,10 @@ Object.defineProperty(globalThis, "navigator", {
   } } },
   configurable: true,
 });
+// copyMcpPrompt -> collectAgenda reads window.SX (browser global);
+// stub it after require so the shell boot path stays out of Node.
+global.window = { SX: { SX_ACTIVE_SKIN: "questcapades" },
+  location: { hostname: "x" } };
 room._ui.session = { role: "host", agenda: null, questions: [],
   info: { skin: "questcapades" } };
 room._ui.mcp = { bindingCode: "dummy-binding", skin: "questcapades",
@@ -79,18 +84,17 @@ const card = { querySelector: () => null };
 
   // Wiring pins: handlers pass the pressed button; the shared
   // pair-selector label rewrite is gone.
-  const src = read("app/js/modules/10h-sentinel-room.js");
+  const src = roomSource();
   assert.doesNotMatch(src,
     /querySelectorAll\("\[data-room-mcp-copy\],\[data-room-interview-me\]"\)/,
     "no shared pair label updater");
-  assert.match(src, /copyMcpPrompt\(card, t\.closest\("\[data-room-mcp-copy\]"\)\)/);
-  assert.match(src, /copyMcpPrompt\(card, t\.closest\("\[data-room-interview-me\]"\)\)/);
+  assert.match(src, /copyAgentPrompt\("host", card, t\.closest\("\[data-room-mcp-copy\]"\)\)/);
+  assert.match(src, /copyAgentPrompt\("host", card, t\.closest\("\[data-room-interview-me\]"\)\)/);
   assert.match(src, /copyMcpPrompt\(card, t\)/,
     "breakout copy flips only its own button");
   assert.match(src, /copyPromptForAi: function \(pressedBtn\)/);
-  assert.match(read("app/js/modules/10g-cast-builder-evaluate.js"),
-    /copyApi\.copyPromptForAi\(t\)/,
-    "Stager/group copy button passes itself");
+  assert.match(src, /copyAgentPrompt\("host", slot, copyBtn\)/,
+    "Stager Connect buttons pass the pressed button itself");
   assert.match(read("app/js/modules/05b5-interview-me.js"),
     /room\.copyPromptForAi\(pressedBtn\)/,
     "Hot List Interview Me passes its own button");
@@ -100,7 +104,7 @@ const card = { querySelector: () => null };
   // (Copy stance set / Copy prose prompt / Download), Agreements
   // and session-plan headers report through a status line only
   // via sxCopyText and never rewrite a button label.
-  const setter = read("app/js/modules/06d1-export-dialog.js");
+  const setter = (read("app/js/modules/06d1a-export-dialog-opener.js") + read("app/js/modules/06d1b-export-pasteback-viewer-crop.js"));
   for (const id of ["copyOpSet", "copyOpSetProse", "copyNegotiation",
                     "copyNegotiationGuide"]) {
     assert.match(setter, new RegExp('byId\\("' + id + '"\\)'),
@@ -114,7 +118,7 @@ const card = { querySelector: () => null };
   assert.doesNotMatch(byok, /querySelectorAll\([^)]*copy/);
   // NovelAI field copies are exclusive by design: all reset to
   // "Copy", only the pressed field shows "Copied".
-  const compat = read("app/js/modules/05-compatibility.js");
+  const compat = (read("app/js/modules/05-compat-a-scribe-dialog.js") + read("app/js/modules/05-compat-b-export-share.js"));
   assert.match(compat,
     /all\("\[data-copy-novelai\]"\)\.forEach\(e => e\.textContent = "Copy"\), t\.textContent = s \? "Copied" : "Retry"/);
 

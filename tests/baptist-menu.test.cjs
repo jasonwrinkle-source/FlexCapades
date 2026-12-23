@@ -1,5 +1,5 @@
 const fs=require("node:fs"),vm=require("node:vm"),assert=require("node:assert/strict");
-const src=fs.readFileSync("app/js/skin-loader/03-taxonomy-loader-layout.js","utf8");
+const src=fs.readFileSync("app/js/skin-loader/03a-hostname-taxonomy-apply.js","utf8")+fs.readFileSync("app/js/skin-loader/03b-scribe-setter-panels-chips.js","utf8")+fs.readFileSync("app/js/skin-loader/03c-sample-roster-stack-menus.js","utf8");
 const {samples}=JSON.parse(fs.readFileSync("app/data/skins/forescapades.json","utf8"));
 class Element {
   constructor(tag){this.tag=tag;this.children=[];this.style={};this.attrs={};this.classList={remove(){}}}

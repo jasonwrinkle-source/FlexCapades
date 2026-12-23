@@ -30,6 +30,8 @@ PRIMARY = [
     "app/data/data-bootstrap.js", "app/data/sex-tables.js",
     "app/data/data-features.js", "app/data/data-scribe.js",
     "app/data/data-importers.js", "app/data/data-sentinel.js",
+    "app/data/data-talk.js", "app/data/data-deknotter.js",
+    "app/data/data-export.js",
     "app/js/layout-editor.js", "app/js/skin-loader.js",
     "app/js/view-nav.js", "app/js/scene-sentinel.js",
     "app/js/docs-skin.js", "app/css/app.css",
@@ -49,7 +51,8 @@ PRIMARY = [
 APP_ASSETS = [
     "alias-tables.json", "app.css", "app.js", "avatar-music.js",
     "data-bootstrap.js", "data-features.js", "data-importers.js",
-    "data-scribe.js", "data-sentinel.js", "docs-skin.js", "embedded-communities.js",
+    "data-scribe.js", "data-sentinel.js", "data-talk.js", "data-deknotter.js",
+    "data-export.js", "docs-skin.js", "embedded-communities.js",
     "fetlife-import.json", "layout-editor.js", "pitch-pitcher-bank.js",
     "pitch-pitcher.js", "scene-sentinel.js", "sex-tables.js",
     "shell-boot.js", "shell-head.js", "shell-overlay.js",
@@ -66,6 +69,7 @@ GENERATED_DIRS = [
     "site-tree/public_html/hosted/data/skins/",
     "site-tree/public_html/hosted/app-assets/images/",
     "site-tree/public_html/hosted/app-assets/vendor/",
+    "site-tree/public_html/hosted/app-assets/fonts/",
     "site-tree/public_html/qa/",
 ]
 

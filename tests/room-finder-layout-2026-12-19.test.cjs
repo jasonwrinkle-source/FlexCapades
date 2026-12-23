@@ -1,16 +1,18 @@
 const test=require('node:test'),assert=require('node:assert'),fs=require('node:fs');
+const { roomSource } = require("./helpers/family-source.cjs");
 const read=p=>fs.readFileSync(p,'utf8');
 test('room finder below widget, talk under widget, banner demoted',()=>{
- const s=read('app/js/modules/10h-sentinel-room.js');
- assert.match(s,/html = topicHtml \+ floorHtml\(s\) \+ pulseHtml\(s\) \+ topicFinderHtml\(s\) \+ identityHtml/);
+ const s=roomSource();
+ assert.match(s,/html = topicHtml \+ floorHtml\(s\) \+ pulsePairHtml\(s\) \+ topicFinderHtml\(s\) \+ identityHtml/);
  assert.doesNotMatch(s,/data-room-find-topic/);assert.doesNotMatch(s,/data-room-choose-topic/);
  assert.match(s,/I want to talk about this/);
  assert.doesNotMatch(s,/>Your widget</);assert.doesNotMatch(s,/Who is speaking<\/strong>/);
  assert.doesNotMatch(s,/profile <code>/);assert.match(s,/Rating as <strong>/);
- assert.match(s,/data-room-join-qr-top/);assert.match(s,/copyPromptForAi/);
- assert.doesNotMatch(s,/data-room-join-qr-side/); // one QR only, top-right of heading
+ assert.doesNotMatch(s,/data-room-join-qr-top/); // room QR out of Session (Jason 2026-12-22 23:48), Stager is its home
+ assert.match(s,/copyPromptForAi/);
+ assert.doesNotMatch(s,/data-room-join-qr-side/);
  assert.doesNotMatch(s,/<div data-room-qr><\/div>/); // big Room-controls QR removed
- assert.match(s,/Scan to join/);assert.match(s,/updateJoinQrTop/);
+ assert.doesNotMatch(s,/Scan to join/);assert.match(s,/updateJoinQrTop/);
  assert.match(s,/maxlength="500"/); // comment cap intentional, unchanged
 });
 test('search results label-first and tap acts in room',()=>{
@@ -30,20 +32,20 @@ test('desktop poles percent-positioned, interview prominent, gw drawer',()=>{
  assert.doesNotMatch(views,/<details[^>]*gw-drawer/); // not a disclosure triangle
  assert.match(views,/id="gwDrawerHandle"[^>]*aria-expanded="false"[^>]*aria-controls="gwDrawerPanel"/);
  assert.match(views,/id="gwDrawerPanel"/);assert.match(views,/id="gwTitle">GibberWear listener/);
- const gwCss=read('app/css/components/03-scene-sentinel-layout-editor.css');
+ const gwCss=(read('app/css/components/03a-sentinel-gibberwear-layout-editor.css') + read('app/css/components/03b-room-drawers-respond-consent.css'));
  assert.match(gwCss,/\.gw-drawer\{[^}]*position:fixed[^}]*transform:translateX\(-105%\)/);
  assert.match(gwCss,/\.gw-drawer\.is-open\{transform:translateX\(0\)/);
  assert.match(gwCss,/\.gw-drawer-wrap\{display:contents\}/); // no layout space closed
- assert.match(read('app/js/scene-sentinel/02-watch-link.js'),/sxWireLeftDrawer/);
- assert.match(read('app/js/modules/10g-cast-builder-evaluate.js'),/data-group-copy-prompt/);
- assert.match(read('app/js/modules/10g-cast-builder-evaluate.js'),/data-view-target="safety"/);
+ assert.match((read('app/js/scene-sentinel/02a-watch-journal-drawers.js') + read('app/js/scene-sentinel/02b-watch-mic-ble-link.js')),/sxWireLeftDrawer/);
+ assert.match((read('app/js/modules/10g0-cast-builder-group-builder.js') + read('app/js/modules/10g-cast-builder-evaluate.js')),/data-group-connect-ai/);
+ assert.doesNotMatch((read('app/js/modules/10g0-cast-builder-group-builder.js') + read('app/js/modules/10g-cast-builder-evaluate.js')),/data-view-target="safety"/); // hosting stays in Stager; copy opens Session (Jason 2026-12-22)
 });
 test('one paste-back, no windows, interview MCP-first',()=>{
  const hot=read('app/html/02-hot-list.html');
  assert.doesNotMatch(hot,/sxHotListPasteback|Paste by hand/);
  assert.ok(hot.indexOf('interviewMeButton')<hot.indexOf('doneOutlineButton'));
  assert.match(hot,/outline-main-actions/);
- const talk=read('app/js/modules/05b3-map-talk.js');
+ const talk=(read('app/js/modules/05b3a-zero-profile-selection.js') + read('app/js/modules/05b3b-zero-profile-pasteback-parse.js') + read('app/js/modules/05b3c-zero-profile-pending-write.js'));
  assert.match(talk,/return sxClipboardPasteReceipt\(null, null, null\)/);
  assert.match(talk,/No receipt found on the clipboard\./);
  assert.doesNotMatch(talk,/Paste by hand below instead/);
@@ -52,11 +54,10 @@ test('one paste-back, no windows, interview MCP-first',()=>{
  assert.doesNotMatch(read('app/html/03-views.html'),/interviewMeDialog/);
 });
 
-test('scan-to-join QR fills blank heading space, guide drawer combined',()=>{
- const css=read('app/css/components/03-scene-sentinel-layout-editor.css');
- assert.match(css,/\[data-room-join-qr-top\]\{flex:0 0 auto;width:min\(440px,48%\)/);
- assert.match(css,/@media\(max-width:620px\)\{\s*#sxSentinelRoom \[data-room-join-qr-top\]\{width:min\(200px,52%\)\}/);
- assert.match(css,/is-enlarged \.sx-room-qr-btn\{width:min\(760px,92vw,86vh\)\}/);
+test('no scan-to-join QR in Session, guide drawer combined',()=>{
+ const css=(read('app/css/components/03a-sentinel-gibberwear-layout-editor.css') + read('app/css/components/03b-room-drawers-respond-consent.css'));
+ assert.doesNotMatch(css,/data-room-join-qr-top/); // QR out of Session (Jason 2026-12-22 23:48)
+ assert.doesNotMatch(css,/sx-room-qr-btn/);
  const views=read('app/html/03-views.html');
  assert.match(views,/id="gwGuideDrawerHandle"[^>]*aria-expanded="false"[^>]*aria-controls="gwGuideDrawerPanel"/);
  assert.match(views,/id="gwGuideDrawerPanel"/);
@@ -67,8 +68,8 @@ test('scan-to-join QR fills blank heading space, guide drawer combined',()=>{
  assert.match(drawer,/id="gwPlayBtn"/);assert.match(drawer,/id="gwGuideQueueBtn"/);
  assert.doesNotMatch(views,/data-sentinel-hide="dom-panel"/);
  assert.doesNotMatch(views,/data-sentinel-hide="scene-guide"/);
- assert.match(css,/\.guide-drawer-handle\{top:calc\(46% \+ 148px\)/);
- const js=read('app/js/scene-sentinel/02-watch-link.js');
+ assert.match(css,/\.guide-drawer-handle\{top:33\.33dvh\}/); // handle ladder rung
+ const js=(read('app/js/scene-sentinel/02a-watch-journal-drawers.js') + read('app/js/scene-sentinel/02b-watch-mic-ble-link.js'));
  assert.match(js,/sxWireLeftDrawer\("gwDrawerHandle"/);
  assert.match(js,/sxWireLeftDrawer\("gwGuideDrawerHandle"/);
  assert.match(js,/other\.setOpen\(false, false\)/); // opening one closes the other

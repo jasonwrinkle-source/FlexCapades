@@ -180,8 +180,14 @@ function makeHost(n) {
   const lib = fs.readFileSync("site-tree/public_html/mcp/lib.php", "utf8")
       + "\n" + fs.readFileSync("site-tree/public_html/mcp/lib-oauth.php", "utf8")
       + "\n" + fs.readFileSync("site-tree/public_html/mcp/lib-rooms.php", "utf8")
+      + "\n" + fs.readFileSync("site-tree/public_html/mcp/lib-rooms-setup.php", "utf8")
+      + "\n" + fs.readFileSync("site-tree/public_html/mcp/lib-rooms-sync.php", "utf8")
+      + "\n" + fs.readFileSync("site-tree/public_html/mcp/lib-rooms-host.php", "utf8")
       + "\n" + fs.readFileSync("site-tree/public_html/mcp/lib-ratings.php", "utf8");
-  const mcp = fs.readFileSync("site-tree/public_html/mcp/mcp.php", "utf8");
+  let mcp = fs.readFileSync("site-tree/public_html/mcp/mcp.php", "utf8");
+  mcp += "\n" + fs.readFileSync("site-tree/public_html/mcp/mcp-helpers-lib.php", "utf8");
+  mcp += "\n" + fs.readFileSync("site-tree/public_html/mcp/mcp-room-tools-lib.php", "utf8");
+  mcp += "\n" + fs.readFileSync("site-tree/public_html/mcp/mcp-record-tools-lib.php", "utf8");
   assert.match(lib, /function cap_sanitize_breakout/);
   assert.match(lib, /breakout_config_forbidden/);
   assert.match(mcp, /breakout subgroup connection; whole-room config/);
@@ -220,8 +226,7 @@ function makeHost(n) {
   const sizes = stagedPlan.groups.map((g) => g.memberIds.length);
   assert.ok(Math.max(...sizes) - Math.min(...sizes) <= 2,
     "unassigned fill the smallest group, sizes stay balanced");
-  const castSrc = fs.readFileSync(
-    "app/js/modules/10g-cast-builder-evaluate.js", "utf8");
+  const castSrc = (fs.readFileSync("app/js/modules/10g0-cast-builder-group-builder.js", "utf8") + fs.readFileSync("app/js/modules/10g-cast-builder-evaluate.js", "utf8"));
   assert.match(castSrc, /data-breakout-autosplit/, "Stager auto-split button");
   assert.match(castSrc, /data-breakout-chip/, "draggable/tappable name chips");
   assert.match(castSrc, /data-breakout-group/, "group drop/tap targets");
@@ -270,11 +275,134 @@ function makeHost(n) {
     { about: "I am very materialistic and mental" }, "material"), null,
     "no label, no level — never inferred");
   assert.strictEqual(room.selfProvidedLevel(null, "mental"), null);
-  const castSrc2 = fs.readFileSync(
-    "app/js/modules/10g-cast-builder-evaluate.js", "utf8");
+  const castSrc2 = (fs.readFileSync("app/js/modules/10g0-cast-builder-group-builder.js", "utf8") + fs.readFileSync("app/js/modules/10g-cast-builder-evaluate.js", "utf8"));
   assert.match(castSrc2, /data-breakout-strategy/, "strategy selector in Stager");
   assert.match(castSrc2, /Similar views/);
   assert.match(castSrc2, /Material level \(self-provided\)/);
+
+
+  // Presence grouping (Jason, 2026-12-22 22:57): breakout
+  // groups form whether or not users share their (full)
+  // profile. Unshared, partial-scope and Veiled seats are
+  // assigned/moved/reconvened like everyone; profile data
+  // only steers grouping where actually shared.
+  const mixed = makeHost(9);
+  const mids = Object.keys(mixed.members);
+  const setShare = (id, raw) => {
+    mixed.members[id].share =
+      room.normalizeShareConsent(raw, mixed.info);
+  };
+  setShare(mids[1], { audience: "private", seq: 3 });
+  mixed.members[mids[1]].ratings.t1 =
+    { advocacy: { leaning: -99, appetite: 99 } };
+  mixed.members[mids[1]].details =
+    { ageLocation: { age: "17", location: "Secretville" } };
+  setShare(mids[2], { audience: "host", scope: "agenda",
+    detailFields: [], seq: 3, hostId: mixed.me });
+  mixed.members[mids[2]].details =
+    { ageLocation: { age: "70", location: "Hiddenburg" } };
+  mixed.members[mids[3]].veil = true;
+  setShare(mids[3], { audience: "private", veiled: true, seq: 3 });
+  mixed.members[mids[3]].name = "VeiledSecretName";
+  mixed.members[mids[3]].ratings.t1 =
+    { advocacy: { leaning: 99, appetite: 99 } };
+  mixed.members[mids[3]].details =
+    { ageLocation: { age: "17", location: "Veiltown" },
+      about: "material level: 9" };
+  setShare(mids[4], { audience: "group", scope: "agenda",
+    detailFields: ["ageLocation"], seq: 3 });
+  mixed.members[mids[4]].ratings.t1 =
+    { advocacy: { leaning: 50, appetite: 50 } };
+  mixed.members[mids[4]].details =
+    { ageLocation: { age: "30", location: "Shared City" } };
+  assert.deepStrictEqual(
+    room.breakoutSeatIds(mixed).sort(), mids.slice().sort(),
+    "every live seat groupable, shared or not");
+  for (const opts of [{ primary: "viewpoint", mix: "mixed" },
+                      { primary: "viewpoint", mix: "same" },
+                      { primary: "viewpoint", mix: "complementary" },
+                      { primary: "age" }]) {
+    const p = room.planBreakoutGroups(mixed, 3, opts);
+    const placed = p.groups.flatMap((g) => g.memberIds);
+    assert.strictEqual(new Set(placed).size, 9,
+      JSON.stringify(opts) + " places unshared/partial/Veiled");
+    assert.ok(!JSON.stringify(p).includes("Secretville") &&
+      !JSON.stringify(p).includes("VeiledSecretName") &&
+      !JSON.stringify(p).includes("99"),
+      "plan payload carries no private/Veiled data");
+  }
+  // Age grouping ignores unshared age: private 17 and Veiled
+  // 17 are unknown, shared 30 is banded.
+  assert.strictEqual(room.breakoutAgeBand(mixed.members[mids[1]],
+    mixed.members[mids[1]].share), 4);
+  assert.strictEqual(room.breakoutAgeBand(mixed.members[mids[3]],
+    mixed.members[mids[3]].share), 4);
+  assert.strictEqual(room.breakoutAgeBand(mixed.members[mids[4]],
+    mixed.members[mids[4]].share), 1);
+  // Staged manual assignment by seat id (no profile on host).
+  const stagedSeats = room.planBreakoutGroups(mixed, 3, {
+    stagedPlan: { size: 3,
+      groups: [[mids[1], mids[3]], [mids[2]]] } });
+  const sg = (id) => stagedSeats.groups.findIndex(
+    (g) => g.memberIds.includes(id));
+  assert.strictEqual(sg(mids[1]), sg(mids[3]),
+    "unshared + Veiled staged together by seat");
+  assert.notStrictEqual(sg(mids[2]), sg(mids[1]));
+  assert.strictEqual(
+    new Set(stagedSeats.groups.flatMap((g) => g.memberIds)).size, 9);
+  // Live manual move, incl. to a new group; facilitator succeeds.
+  mixed.applyBreakoutState(stagedSeats);
+  const moved = room.moveBreakoutMember(mixed, mids[3], "new");
+  assert.ok(moved.groups.some((g) =>
+    g.memberIds.length === 1 && g.memberIds[0] === mids[3] &&
+    g.facilitatorId === mids[3]), "Veiled seat moves to new group");
+  const facSeat = stagedSeats.groups[0].facilitatorId;
+  const movedFac = room.moveBreakoutMember(mixed, facSeat,
+    stagedSeats.groups[1].id);
+  const oldGroup = movedFac.groups.find(
+    (g) => g.id === stagedSeats.groups[0].id);
+  assert.ok(!oldGroup.memberIds.includes(facSeat));
+  assert.strictEqual(oldGroup.facilitatorId, oldGroup.memberIds[0]);
+  // Co-host move request: host validates + broadcasts state.
+  mixed.applyBreakoutState(stagedSeats);
+  room.applyHostAssignment(mixed,
+    { hostSeatId: mixed.me, cohostSeatIds: [mids[5]],
+      seq: room.hostAssignmentOf(mixed).seq + 1 }, { force: true });
+  const movePosts = [];
+  mixed.post = async (kind, msg) => {
+    movePosts.push([kind, msg]); return { ok: true };
+  };
+  mixed.apply({ kind: "breakout", from: mids[6] },
+    { action: "move", memberId: mids[1],
+      groupId: stagedSeats.groups[1].id });
+  assert.strictEqual(
+    room.breakoutGroupFor(mixed, mids[1]).id,
+    stagedSeats.groups[0].id, "non-co-host move refused");
+  mixed.apply({ kind: "breakout", from: mids[5] },
+    { action: "move", memberId: mids[1],
+      groupId: stagedSeats.groups[1].id });
+  assert.strictEqual(
+    room.breakoutGroupFor(mixed, mids[1]).id,
+    stagedSeats.groups[1].id, "co-host moves unshared seat");
+  assert.ok(movePosts.some(([k, m]) =>
+    k === "breakout" && m.action === "state"),
+    "host broadcasts co-host move");
+  // Host controls render a move select per live seat, labels
+  // only — Veiled name never shows.
+  const moveHtml = room.breakoutHtml(mixed, "controls");
+  assert.strictEqual(
+    (moveHtml.match(/data-room-breakout-move=/g) || []).length, 9,
+    "move control for every live seat");
+  assert.ok(!moveHtml.includes("VeiledSecretName"),
+    "Veiled label only in move controls");
+  // Stager builder: live seats chip by presence.
+  const castLive = fs.readFileSync(
+    "app/js/modules/10g0-cast-builder-group-builder.js", "utf8");
+  assert.match(castLive, /liveBreakoutEntries/,
+    "Stager builder includes live seats");
+  assert.match(castLive, /Needs two\+ people \(profiles or live seats\)/);
+  assert.ok(!castLive.includes("Needs two+ profiles."),
+    "profile count no longer gates breakout builder");
 
   console.log("breakout-subgroups: all assertions passed");
 })().catch((e) => { console.error(e); process.exit(1); });

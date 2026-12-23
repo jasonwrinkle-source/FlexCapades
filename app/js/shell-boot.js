@@ -418,10 +418,6 @@ document.addEventListener('DOMContentLoaded', function () {
   if (m) {
     var build = m.getAttribute('content');
     var span = document.querySelector('.app-about-version');
-    if (build && span) span.textContent = 'Version 5.0 · ' + (tag && tag.indexOf('qa-') === 0 ? 'QA Build ' : 'Build ') + build;
-  }
-  if (t) {
-    var tagSpan = document.querySelector('.app-about-buildtag');
-    if (tag && tagSpan) tagSpan.textContent = tag;
+    if (build && span) span.textContent = 'Version 6.0 · ' + (tag && tag.indexOf('qa-') === 0 ? 'QA Build ' : 'Build ') + build;
   }
 });

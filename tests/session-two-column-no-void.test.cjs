@@ -6,7 +6,7 @@
 // two-column, and open drawers must shrink main.
 const fs = require("fs");
 const assert = require("assert");
-const css03 = fs.readFileSync("app/css/components/03-scene-sentinel-layout-editor.css", "utf8");
+const css03 = (fs.readFileSync("app/css/components/03a-sentinel-gibberwear-layout-editor.css", "utf8") + fs.readFileSync("app/css/components/03b-room-drawers-respond-consent.css", "utf8"));
 const css09 = fs.readFileSync("app/css/components/09-talk-ui.css", "utf8");
 assert.ok(!/minmax\(290px,\s*360px\)/.test(css03 + css09),
   "reserved 290-360px left column is gone (drawer void)");
@@ -24,10 +24,10 @@ assert.match(css03, /\[data-room-live\]>\[data-room-widget-disclosure\][\s\S]{0,
   "topic widget spans both columns");
 assert.match(css03, /\.sx-pulse-stack\{grid-column:1\/-1/,
   "pulse sliders span disclosure width, not double-gridded quarter");
-assert.match(css03, /\[data-room-controls-drawer\]\[open\]\{display:grid;grid-template-columns:minmax\(0,1fr\) minmax\(0,1fr\)/,
-  "room controls drawer itself two-column inside");
+assert.match(css03, /\[data-room-host-live-strip\]\{display:grid;grid-template-columns:minmax\(0,1fr\) minmax\(0,1fr\)/,
+  "host live strip itself two-column inside (shell gutted 2026-12-22)");
 assert.match(css03, /:has\(\.gw-drawer\.is-open\) \.safety-sections\{margin-left:min\(400px,92vw\)\}/,
   "open drawer shrinks main; closed expands (no margin)");
 console.log("session-two-column-no-void ok");
-assert.match(css03, /\[data-room-controls-drawer\]\[open\]::details-content,[\s\S]{0,200}display:contents/,
+assert.match(css03, /\[data-room-pulse-disclosure\]\[open\]::details-content,[\s\S]{0,200}display:contents/,
   "::details-content display:contents — real children are grid items (root cause)");

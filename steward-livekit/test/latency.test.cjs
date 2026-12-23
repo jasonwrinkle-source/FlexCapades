@@ -65,3 +65,135 @@ test("speakText queues playback without awaiting it", async () => {
   assert.equal(queued, 2);
   assert.ok(Date.now() - t0 < 1000);
 });
+
+test("byok repost only when host never acked; turn_key stable",
+  async () => {
+  const { FacilitatorSession } = require("../src/session.js");
+  const s = new FacilitatorSession({ room: "r9", scope: "whole",
+    skin: "vanilla", mcp: null, stt: async () => "x",
+    llm: async () => "y", tts: async () => Buffer.from("wav"),
+    speak: async () => {} });
+  const posted = [];
+  s.onByokRequest = (req) => posted.push(req);
+  s.byokTag = 7;
+  const gen = s.llm({ model: "byok:gemini:gemini-3.8-flash",
+    system: "s", text: "hi", maxTokens: 128 });
+  gen.catch(() => {});
+  assert.equal(posted.length, 1);
+  const payload = JSON.parse(posted[0].payload);
+  assert.equal(payload.turn_key, "r9:whole:7");
+  // Unacked: repost allowed, same turn_key, new id.
+  assert.equal(s.retryByokPending(7), 1);
+  assert.equal(posted.length, 2);
+  assert.notEqual(posted[1].id, posted[0].id);
+  assert.equal(JSON.parse(posted[1].payload).turn_key,
+    "r9:whole:7");
+  // Host ack: generation running, never repost again.
+  assert.equal(s.byokPartial(posted[1].id, "",
+    { ack: true, relayPickupMs: 12 }), true);
+  assert.equal(s.byokPendingInfo(7)[0].acked, true);
+  assert.equal(s.retryByokPending(7), 0);
+  assert.equal(posted.length, 2);
+  s.byokResult(posted[1].id, "one reply only");
+  assert.equal(await gen, "one reply only");
+});
+
+test("byok ack identity: logged + stored, stale ack ignored",
+  async () => {
+  const { FacilitatorSession } = require("../src/session.js");
+  const logs = [];
+  const s = new FacilitatorSession({ room: "r9", scope: "whole",
+    skin: "vanilla", mcp: null, stt: async () => "x",
+    llm: async () => "y", tts: async () => Buffer.from("wav"),
+    speak: async () => {},
+    log: (...a) => logs.push(a.join(" ")) });
+  const posted = [];
+  s.onByokRequest = (req) => posted.push(req);
+  // Stale/unknown ack must not label the running turn.
+  assert.equal(s.byokPartial("byok-stale", "",
+    { ack: true, provider: "gemini",
+      model: "gemini-2.5-flash", thinking: "budget0" }), false);
+  assert.equal(s.byokTiming?.model, undefined);
+  const gen = s.llm({ model: "byok:gemini:gemini-3.8-flash",
+    system: "s", text: "hi", maxTokens: 128 });
+  gen.catch(() => {});
+  // Host ack partial as typedTurn delivers it.
+  const r = await s.typedTurn(JSON.stringify({
+    for: posted[0].id, ack: true, text: "",
+    provider: "gemini", model: "gemini-3.8-flash",
+    thinking: "low", relay_pickup_ms: 42 }),
+    { id: "seat-host" }, { audience: "byok_llm_partial" });
+  assert.equal(r.resolved, true);
+  assert.equal(s.byokTiming.provider, "gemini");
+  assert.equal(s.byokTiming.model, "gemini-3.8-flash");
+  assert.equal(s.byokTiming.thinking, "low");
+  assert.equal(s.byokTiming.relayPickupMs, 42);
+  const ack = logs.find((l) => l.includes("byok_host_ack"));
+  assert.ok(ack && ack.includes("model:gemini-3.8-flash") &&
+    ack.includes("thinking:low"), ack);
+  s.byokResult(posted[0].id, "one reply");
+  assert.equal(await gen, "one reply");
+});
+
+test("voice systemPrompt lean, rules pinned", () => {
+  const { FacilitatorSession } = require("../src/session.js");
+  const mk = (scope, topic) => {
+    const s = new FacilitatorSession({ room: "r1", scope,
+      skin: "vanilla", mcp: null, stt: async () => "x",
+      llm: async () => "y", tts: async () => Buffer.from("w") });
+    if (topic) s.setTopicContext(topic, "t1");
+    return s;
+  };
+  const topic = "Trust (xqu0001): poles reliance vs " +
+    "guardedness; reasons: earned history, betrayal " +
+    "cost, openness.";
+  const withTopic = mk("whole", topic).systemPrompt();
+  const noTopic = mk("whole").systemPrompt();
+  // Was 3381 / 2461 chars (2026-12-23 slice); max topic
+  // (800) must fit the 4000-char BYOK system slice whole,
+  // tools/escalate included.
+  assert.ok(withTopic.length < 2900, withTopic.length);
+  assert.ok(noTopic.length < 2200, noTopic.length);
+  const maxTopic = mk("whole", "T".repeat(800)).systemPrompt();
+  assert.ok(maxTopic.length < 4000, maxTopic.length);
+  assert.match(maxTopic.slice(0, 4000), /\[\[ESCALATE\]\]/);
+  assert.match(maxTopic, /then you answer anyway\.$/);
+  for (const phrase of [
+    /Discuss the topic itself, substantively/,
+    /not a moderation-only announcer/, /steelman/,
+    /Discovery, not agreement/,
+    /Never substitute generic moderation/,
+    /first under eight words/, /under forty words/,
+    /CURRENT TOPIC \(home base, discuss THIS\)/,
+    /HOST DIRECTION OUTRANKS THE TOPIC/,
+    /TANGENTS FROM ANYONE get engaged, not dismissed/,
+    /parked: X — back after this topic/,
+    /never riff on the word/,
+    /surfacing on every phone/,
+    /Never speak a topic identifier\/code/,
+    /Do not single anyone out/,
+    /never infer emotion or sincerity/,
+    /Veiled seats: answer anonymously/,
+    /Private\/Steward-alone material never spoken/,
+    /never claim either cannot speak/,
+    /positive rating is never standing permission/,
+    /Stop means stop, immediately/,
+    /phone numbers or outside referrals/,
+    /Never claim a microphone glitch/,
+    /Vanilla room: no sexual material/,
+    /\[\[TOOL:show_topic/, /\[\[TOOL:highlight_reasons/,
+    /\[\[TOOL:read_ratings/, /\[\[ESCALATE\]\]/,
+  ]) assert.match(withTopic, phrase);
+  assert.match(noTopic, /No topic set yet/);
+  assert.match(noTopic, /never invent a subject/);
+  // Steering-none text gone; real steering still lands.
+  assert.doesNotMatch(withTopic, /Director steering/);
+  const steered = mk("whole", topic);
+  steered.steering.push({ id: "1", text: "Ask about cost.",
+    applied: false });
+  assert.match(steered.systemPrompt(),
+    /Director steering \(flagship, follow in this reply\): Ask about cost\./);
+  const priv = mk("private-seat1").systemPrompt();
+  assert.match(priv, /group cannot/);
+  assert.doesNotMatch(priv, /Room tools/);
+});

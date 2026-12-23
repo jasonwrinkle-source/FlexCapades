@@ -905,7 +905,7 @@
         /* A2 disentangling relocation (2026-12-06): term normalization and
            catalog labels are needed synchronously by core node/outline
            code, so they live in core rather than the lazy importer pack.
-           Moved verbatim from 06c1-profile-ingest.js / 06b-fetlife-importer.js. */
+           Moved verbatim from the 06c1 profile-ingest parts / 06b-fetlife-importer.js. */
         function sxNormalizeTermText(e) {
             return String(e || "").toLowerCase().replace(/&/g, " and ").replace(/[’']/g, "").replace(/[^a-z0-9]+/g, " ").trim().replace(/\s+/g, " ");
         }

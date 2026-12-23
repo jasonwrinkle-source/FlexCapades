@@ -72,6 +72,9 @@ assert.equal(room.sanitizeRatingForSteward({ note: "only text" }), null);
 const lib = readFileSync("site-tree/public_html/mcp/lib.php", "utf8")
     + "\n" + readFileSync("site-tree/public_html/mcp/lib-oauth.php", "utf8")
     + "\n" + readFileSync("site-tree/public_html/mcp/lib-rooms.php", "utf8")
+    + "\n" + readFileSync("site-tree/public_html/mcp/lib-rooms-setup.php", "utf8")
+    + "\n" + readFileSync("site-tree/public_html/mcp/lib-rooms-sync.php", "utf8")
+    + "\n" + readFileSync("site-tree/public_html/mcp/lib-rooms-host.php", "utf8")
     + "\n" + readFileSync("site-tree/public_html/mcp/lib-ratings.php", "utf8");
 for (const needle of [
   "host_rating_state", "cap_sanitize_rating_state",
@@ -81,6 +84,9 @@ for (const needle of [
 ]) assert.ok(lib.includes(needle), `lib carries ${needle}`);
 /* Phase 2 slice A: endpoint source = mcp.php + tool-schema.php + tool-registry.php. */
 const mcp = readFileSync("site-tree/public_html/mcp/mcp.php", "utf8")
+  + "\n" + readFileSync("site-tree/public_html/mcp/mcp-helpers-lib.php", "utf8")
+  + "\n" + readFileSync("site-tree/public_html/mcp/mcp-room-tools-lib.php", "utf8")
+  + "\n" + readFileSync("site-tree/public_html/mcp/mcp-record-tools-lib.php", "utf8")
   + readFileSync("site-tree/public_html/mcp/tool-schema.php", "utf8")
   + readFileSync("site-tree/public_html/mcp/tool-registry.php", "utf8")
 assert.ok(mcp.includes("rating_state is live completion plus shared ratings"));
@@ -91,8 +97,8 @@ assert.ok(mcp.includes("'since_seq'"));
 assert.ok(!mcp.includes("Contains no ratings."), "stale room_status claim retired");
 
 // Client forwarding + prompt pins.
-const client = readFileSync("app/js/modules/10h-sentinel-room.js", "utf8") +
-  readFileSync("app/js/modules/10h2-sentinel-agenda.js", "utf8"); // seam 3: agenda/focus moved out
+const client = require("./helpers/family-source.cjs").roomSource() +
+  (readFileSync("app/js/modules/10h2a-sentinel-agenda-core.js", "utf8") + readFileSync("app/js/modules/10h2b-sentinel-agenda-markers.js", "utf8") + readFileSync("app/js/modules/10h2d-sentinel-agenda-preview.js", "utf8") + readFileSync("app/js/modules/10h2c-sentinel-agenda-suggested.js", "utf8") + readFileSync("app/js/modules/10h2e-sentinel-agenda-protocol-config.js", "utf8") + readFileSync("app/js/modules/10h2-sentinel-agenda.js", "utf8")); // seam 3: agenda/focus moved out
 assert.ok(client.includes('action: "host_rating_state"'));
 assert.ok(client.includes("LIVE RATING STATE"));
 assert.ok(client.includes("encounter_ledger"));

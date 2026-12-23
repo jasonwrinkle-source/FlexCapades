@@ -83,7 +83,7 @@ test("direct room messages require the pairwise key and bound route",async () =>
 test("browser question and targeted answer use only the sealed phone relay, without MCP",async () => {
     const src=require("node:fs").readFileSync("app/js/modules/10h0-sentinel-helpers.js","utf8")+
         require("node:fs").readFileSync("app/js/modules/10h1-sentinel-door.js","utf8")+
-        require("node:fs").readFileSync("app/js/modules/10h2-sentinel-agenda.js","utf8")+
+        (require("node:fs").readFileSync("app/js/modules/10h2a-sentinel-agenda-core.js","utf8") + require("node:fs").readFileSync("app/js/modules/10h2b-sentinel-agenda-markers.js","utf8") + require("node:fs").readFileSync("app/js/modules/10h2d-sentinel-agenda-preview.js","utf8") + require("node:fs").readFileSync("app/js/modules/10h2c-sentinel-agenda-suggested.js","utf8") + require("node:fs").readFileSync("app/js/modules/10h2e-sentinel-agenda-protocol-config.js","utf8") + require("node:fs").readFileSync("app/js/modules/10h2-sentinel-agenda.js","utf8"))+
         require("node:fs").readFileSync("app/js/modules/10h3-sentinel-receipt.js","utf8")+
         require("node:fs").readFileSync("app/js/modules/10h11-sentinel-synthesis.js","utf8")+
         require("node:fs").readFileSync("app/js/modules/10h10-sentinel-breakout.js","utf8")+
@@ -127,7 +127,7 @@ test("browser question and targeted answer use only the sealed phone relay, with
         require("node:fs").readFileSync("app/js/modules/10h43-sentinel-mcp-binding.js","utf8")+
         require("node:fs").readFileSync("app/js/modules/10h44-sentinel-host-assignment.js","utf8")+
         require("node:fs").readFileSync("app/js/modules/10h45-sentinel-voice-nudge-counters.js","utf8")+
-        require("node:fs").readFileSync("app/js/modules/10h46-sentinel-own-profile-prereg.js","utf8")+
+        (require("node:fs").readFileSync("app/js/modules/10h46a-sentinel-own-profile.js","utf8") + require("node:fs").readFileSync("app/js/modules/10h46b-sentinel-preregistration.js","utf8") + require("node:fs").readFileSync("app/js/modules/10h46-sentinel-own-profile-prereg.js","utf8"))+
         require("node:fs").readFileSync("app/js/modules/10h47-sentinel-build-ui-device.js","utf8")+
         require("node:fs").readFileSync("app/js/modules/10h48-sentinel-start-lookup-join.js","utf8")+
         require("node:fs").readFileSync("app/js/modules/10h49-sentinel-focus-advance.js","utf8")+
@@ -136,7 +136,7 @@ test("browser question and targeted answer use only the sealed phone relay, with
         require("node:fs").readFileSync("app/js/modules/10h52-sentinel-floor-actions.js","utf8")+
         require("node:fs").readFileSync("app/js/modules/10h53-sentinel-followup-pause-llm.js","utf8")+
         require("node:fs").readFileSync("app/js/modules/10h54-sentinel-captions-breakout.js","utf8")+
-        require("node:fs").readFileSync("app/js/modules/10h55-sentinel-live-core.js","utf8")+
+        (require("node:fs").readFileSync("app/js/modules/10h55a-sentinel-ix-cards.js","utf8") + require("node:fs").readFileSync("app/js/modules/10h55-sentinel-live-core.js","utf8"))+
         require("node:fs").readFileSync("app/js/modules/10h56-sentinel-wiring-a.js","utf8")+
         require("node:fs").readFileSync("app/js/modules/10h57-sentinel-wiring-b.js","utf8")+
         require("node:fs").readFileSync("app/js/modules/10h58-sentinel-wiring-c.js","utf8")+

@@ -72,15 +72,20 @@ assert.deepStrictEqual(
     maxParticipants: 12 });
 assert.strictEqual(room.normalizeVoiceDescriptor({ enabled: false }), null);
 const plainHost = makeHost(3);
-assert.match(room.breakoutHtml(plainHost, "controls"), /data-room-voice-enable/);
+assert.match(room.breakoutHtml(plainHost, "controls"), /data-room-breakout-controls/);
+assert.ok(require("./helpers/family-source.cjs").roomSource().includes("data-room-voice-enable"), "voice enable lives in voice setup panel");
 assert.match(room.breakoutHtml(plainHost, "controls"), /Split into breakout groups \(5-10\)/);
 host.voice = room.normalizeVoiceDescriptor({ enabled: true, sessionId: "s1" });
-assert.match(room.breakoutHtml(host, "main"), /Join subgroup voice/);
+assert.match(room.breakoutHtml(host, "main"), /Group 1:/); // join voice lives on main surface, not breakout panel
 
 // Server contract: fail closed without tenant config, hashed
 // secrets, scope-bound JWT room, agent identity, caps.
 const php = fs.readFileSync(
-  "site-tree/public_html/hosted/api/voice-token.php", "utf8");
+  "site-tree/public_html/hosted/api/voice-token.php", "utf8") +
+  fs.readFileSync(
+    "site-tree/public_html/hosted/api/voice-token-lib.php", "utf8") +
+  fs.readFileSync(
+    "site-tree/public_html/hosted/api/voice-typed-asks-lib.php", "utf8");
 assert.match(php, /voice_not_configured/);
 assert.match(php, /voice-tenants\.json/);
 assert.match(php, /tenant_key_hash/);
@@ -93,7 +98,7 @@ assert.ok(!php.includes("livekit_api_secret' =>"),
 assert.match(php, /canonicalDataDir/, "canonical private config dir");
 assert.match(php, /legacyDataDir/, "legacy private config fallback");
 assert.match(php, /tenantConfigReady/, "placeholder config fails closed");
-assert.match(php, /mkdir\(\$dataDir, 0700/, "private data dir is 700");
+assert.match(php, /hosted_ensure_dir\(\$dataDir, 0700\)/, "private data dir is 700");
 const template = JSON.parse(fs.readFileSync(
   "site-tree/capades-data/voice-tenants.example.json", "utf8"));
 assert.match(template.jason.livekit_api_secret, /^REPLACE_/,
@@ -123,7 +128,7 @@ assert.match(fs.readFileSync(".gitignore", "utf8"),
   /voice-master\.key/, "master key gitignored");
 assert.match(packager, /voice-master\.key/,
   "packager gate refuses the master key");
-const roomSrc = fs.readFileSync("app/js/modules/10h-sentinel-room.js", "utf8");
+const roomSrc = require("./helpers/family-source.cjs").roomSource();
 assert.match(roomSrc, /data-room-voice-lk-secret/);
 assert.match(roomSrc, /data-room-voice-setup-submit/);
 assert.match(roomSrc, /secretEl\.value = ""/, "secret field cleared before send");
@@ -154,8 +159,8 @@ room.setVoiceRemember(false, "", dev);
 assert.strictEqual(room.rememberedVoiceHostKey(dev), "", "opt-out removes stored key");
 assert.ok(![...dev._map.values()].some((v) => /livekit|secret/i.test(v)),
   "no LiveKit secret in device storage");
-assert.match(room.breakoutHtml(plainHost, "controls"), /Remember host voice key on this device/);
-assert.match(room.breakoutHtml(plainHost, "controls"), /Set up voice with your LiveKit/);
+assert.match(room.voiceSetupHtml(plainHost), /Remember host voice key on this device/);
+assert.match(room.voiceSetupHtml(plainHost), /(Set up voice|Regenerate host key) with your LiveKit/);
 
 // Facilitator voice bridge: speak_to_room queue/chunks/dedupe,
 // bridge UI, agent-cap publish path, broker TTS (results-only),
@@ -172,22 +177,28 @@ assert.strictEqual(room.queueFacilitatorSpeech({ text: "Welcome, everyone.", cli
 assert.strictEqual(room.queueFacilitatorSpeech({ text: "  " }).ok, false);
 const bridgeHost = makeHost(3);
 bridgeHost.voice = room.normalizeVoiceDescriptor({ enabled: true, sessionId: "s1" });
-assert.match(room.breakoutHtml(bridgeHost, "controls"), /data-room-facilitator-bridge/);
-assert.match(room.breakoutHtml(bridgeHost, "controls"), /Start facilitator voice/);
+assert.match(room.facilitatorBridgeHtml(bridgeHost), /data-room-facilitator-bridge/);
+assert.match(room.facilitatorBridgeHtml(bridgeHost), /Start LiveKit facilitator voice/);
 assert.match(roomSrc, /voiceAgentCaps\[scope\]/, "agent capability used for bridge");
 assert.match(roomSrc, /createMediaStreamDestination/, "synthesized audio published as track");
-assert.match(roomSrc, /publishTrack\(track, opts\)/);
+assert.match(roomSrc, /publishTrack\(track, opts2\)/);
 assert.match(roomSrc, /sxBrokerTts/, "broker TTS, key stays at broker");
 assert.match(roomSrc, /remote guests will not hear it/, "fallback labelled honestly");
 assert.match(roomSrc, /speak_to_room/, "prompt instructs speak_to_room");
 /* Phase 2 slice A: endpoint source = mcp.php + tool-schema.php + tool-registry.php. */
 const mcpSrc = fs.readFileSync("site-tree/public_html/mcp/mcp.php", "utf8")
+  + "\n" + fs.readFileSync("site-tree/public_html/mcp/mcp-helpers-lib.php", "utf8")
+  + "\n" + fs.readFileSync("site-tree/public_html/mcp/mcp-room-tools-lib.php", "utf8")
+  + "\n" + fs.readFileSync("site-tree/public_html/mcp/mcp-record-tools-lib.php", "utf8")
     + "\n" + fs.readFileSync("site-tree/public_html/mcp/tool-schema.php", "utf8")
     + "\n" + fs.readFileSync("site-tree/public_html/mcp/tool-registry.php", "utf8");
 /* Phase 2 slice D: lib.php seams (oauth/rooms/ratings) read as one. */
 const libSrc = fs.readFileSync("site-tree/public_html/mcp/lib.php", "utf8")
     + "\n" + fs.readFileSync("site-tree/public_html/mcp/lib-oauth.php", "utf8")
     + "\n" + fs.readFileSync("site-tree/public_html/mcp/lib-rooms.php", "utf8")
+    + "\n" + fs.readFileSync("site-tree/public_html/mcp/lib-rooms-setup.php", "utf8")
+    + "\n" + fs.readFileSync("site-tree/public_html/mcp/lib-rooms-sync.php", "utf8")
+    + "\n" + fs.readFileSync("site-tree/public_html/mcp/lib-rooms-host.php", "utf8")
     + "\n" + fs.readFileSync("site-tree/public_html/mcp/lib-ratings.php", "utf8");
 assert.match(mcpSrc, /'name' => 'speak_to_room'/);
 assert.match(mcpSrc, /'speak_to_room' => \['scope' => 'capades\.write'/);
@@ -210,7 +221,7 @@ assert.strictEqual(room.livekitClientUrl("/"),
   "/hosted/app-assets/vendor/livekit-client.umd.js");
 assert.strictEqual(room.livekitClientUrl("/sexcapades-5.0.html"),
   "vendor/livekit-client.umd.js");
-const src = fs.readFileSync("app/js/modules/10h-sentinel-room.js", "utf8");
+const src = require("./helpers/family-source.cjs").roomSource();
 assert.ok(!/https?:\/\/[^"'\s]*livekit/i.test(src), "no CDN fallback for LiveKit");
 const bundle = fs.readFileSync("app/vendor/livekit-client.umd.js");
 (async () => {

@@ -49,7 +49,7 @@ assert.ok(!interview.includes("list its poles by their labels"),
 assert.ok(interview.includes("Open it case-first"));
 
 // Guided Socratic is conversation mode: pontificating, no ratings.
-const socratic = readFileSync("app/js/modules/10f-guided-socratic.js", "utf8");
+const socratic = (readFileSync("app/js/modules/10fa-guided-socratic-encounter.js", "utf8") + readFileSync("app/js/modules/10fb-guided-socratic-synthesis-ui.js", "utf8"));
 assert.ok(socratic.includes("sxPontificatingInstructionText"));
 
 // Companion describes the case-first tour.

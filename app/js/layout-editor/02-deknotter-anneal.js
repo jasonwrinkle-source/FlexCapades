@@ -420,6 +420,21 @@
     // driver; paint -> tidier.
     async function onDeknotterClick(){
       if(deknotterRunning||deknotterLoopRunning)return;
+      // Deknotter cascade pack gate: the driver ships in the lazy
+      // data-deknotter.js pack, so load it before any feature check
+      // or dk.* call below (the loops and cascade included) - the
+      // checks must see the real object, not the pre-load stub.
+      // Failure reports through the same unavailable status the
+      // feature check uses.
+      try{
+        if(!window.SX||typeof window.SX.sxLoadDeknotter!=="function")throw new Error("deknotter pack loader unavailable");
+        await window.SX.sxLoadDeknotter();
+      }catch(e){
+        __sxErrLog("deknotter-pack-load",e);
+        var packStatusEl=document.getElementById("layoutDeknotterStatus");
+        if(packStatusEl)packStatusEl.innerHTML="<p>The DeKnotter driver is unavailable in this build.</p>";
+        return;
+      }
       var scope=annealScope();
       if(scope.kind==="selected"){runAnnealLoop(scope.branches,true);return}
       if(scope.kind==="all"){runAnnealAllLoop(scope.branches);return}

@@ -261,8 +261,82 @@
                 }
             }
 
+            /* Talk-pack doors (2026-12-22 surface packs): Paste
+               back and Interview Me wire themselves when the lazy
+               talk pack lands (05b3a/05b5, readyState-safe), and
+               the loader starts that load on pointerdown intent.
+               A click that beats the pack — first load on a slow
+               network, or keyboard activation with no pointerdown
+               — would otherwise land on an unwired button and
+               silently do nothing. This core catch-up loads the
+               pack and replays that one click through the pack's
+               own opener (original event, so Interview Me's
+               trusted-click gate still sees the person's click);
+               repeat clicks during the load coalesce. Once the
+               pack wires the button it sets its dataset flag and
+               this handler stands down, so the opener never runs
+               twice for one click. */
+            function wireTalkDoors() {
+                if (!document.getElementById) return;
+                var doors = [
+                    {
+                        id: "sxUniversalPastebackItem",
+                        wiredFlag: "sxPastebackWired",
+                        ready: function () {
+                            return typeof window.SX.sxOpenUniversalPasteback === "function";
+                        },
+                        open: function () {
+                            var menu = menuEl();
+                            if (menu) menu.hidden = true;
+                            return window.SX.sxOpenUniversalPasteback();
+                        },
+                        fail: "Paste back couldn't load — try again in a moment."
+                    },
+                    {
+                        id: "interviewMeButton",
+                        wiredFlag: "sxInterviewMeWired",
+                        ready: function () {
+                            return typeof window.SX.sxInterviewMeOpen === "function";
+                        },
+                        open: function (ev) {
+                            return window.SX.sxInterviewMeOpen(ev);
+                        },
+                        fail: "Interview Me couldn't load — try again in a moment."
+                    }
+                ];
+                doors.forEach(function (door) {
+                    var btn = document.getElementById(door.id);
+                    if (!btn || !btn.addEventListener || btn.__sxTalkDoorCatchUp) return;
+                    btn.__sxTalkDoorCatchUp = true;
+                    var loading = false;
+                    var fail = function (err) {
+                        loading = false;
+                        if (window.SX && typeof window.SX.sxErrLog === "function")
+                            window.SX.sxErrLog("talk-door-load", err);
+                        if (typeof sxShowStatusToast === "function")
+                            sxShowStatusToast(door.fail, { tone: "error" });
+                    };
+                    btn.addEventListener("click", function (ev) {
+                        if (btn.dataset && btn.dataset[door.wiredFlag]) return;
+                        if (loading) return;
+                        if (door.ready()) { door.open(ev); return; }
+                        if (!window.SX || typeof window.SX.sxLoadTalk !== "function") return;
+                        loading = true;
+                        var load;
+                        try { load = window.SX.sxLoadTalk(); }
+                        catch (err) { load = Promise.reject(err); }
+                        load.then(function () {
+                            loading = false;
+                            if (door.ready()) door.open(ev);
+                            else fail(new Error("talk pack loaded without " + door.id + " opener"));
+                        }, fail);
+                    });
+                });
+            }
+
             function boot() {
                 wirePresets();
+                wireTalkDoors();
                 if (!regroup()) {
                     var tries = 20;
                     var timer = /* raw timer: must survive bfcache/pagehide — boot poll: talk regroup */ setInterval(function () {

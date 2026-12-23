@@ -17,12 +17,12 @@ test("relay accepts whisper kind", () => assert.ok(RELAY.includes("'whisper'")))
 test("whisper sealed pairwise to addressed phone only", () => {
   assert.ok(ROOM.includes('s.post("whisper", msg, targetId, k)'));
   assert.ok(ROOM.includes("pairwiseKey(s.pair.privateKey, pub)"));
-  assert.ok(ROOM.includes("if (env.to !== this.me) break;"));
+  assert.ok(ROOM.includes("if (env.to !== this.me) return;"));
 });
 test("sender admitted: audience private words admitted too", () => {
   assert.ok(ROOM.includes("env.from === this.hostId"));
   assert.ok(ROOM.includes("var wAdmitted ="));
-  assert.ok(ROOM.includes("if (!wAdmitted) break;"));
+  assert.ok(ROOM.includes("if (!wAdmitted) return;"));
   assert.ok(ROOM.includes("whisperTargets(s).indexOf(targetId) >= 0"));
 });
 test("never forwarded to MCP room record", () => {

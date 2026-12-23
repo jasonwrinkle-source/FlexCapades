@@ -88,9 +88,22 @@
             var rel = v ? v.endpoint : "api/voice-token.php";
             return new URL(rel, window.location.href).href;
         }
-        function voicePost(s, body) {
+        function voicePost(s, body, timeoutMs) {
+            /* Bounded POST (2026-12-22 host BYOK timeout):
+               a hung fetch wedged the single-flight relay
+               forever — every later relay queued behind it
+               and BYOK requests sat unpicked until the
+               worker timed out. 8s cap, then plain failure.
+               Relay hops pass a tighter cap: assignment_update
+               + assign_facilitator fallback serially at 8s
+               each ate 16s of the worker's 20s reply budget
+               before the model (3-6s) even started. */
             return fetch(voiceEndpoint(s), { method: "POST",
                 headers: { "Content-Type": "application/json" },
+                signal: (typeof AbortSignal !== "undefined" &&
+                    AbortSignal.timeout)
+                    ? AbortSignal.timeout(timeoutMs || 8000)
+                    : undefined,
                 body: JSON.stringify(body) }).then(function (r) {
                 return r.json().catch(function () {
                     return { ok: false, error: "Voice service reply was not readable." };
@@ -157,6 +170,7 @@
             var apiKey = keyEl ? keyEl.value.trim() : "";
             var apiSecret = secretEl ? secretEl.value.trim() : "";
             if (secretEl) secretEl.value = ""; // never keep it in the page
+            if (ui._lkSetupDraft) ui._lkSetupDraft.secret = "";
             if (!/^wss:\/\//.test(url) || !apiKey || !apiSecret) {
                 var setupDetails = card.querySelector("[data-room-voice-lk-setup]");
                 if (setupDetails) setupDetails.open = true;
@@ -170,7 +184,11 @@
             .then(function (res) {
                 apiSecret = "";
                 if (!res.ok) {
-                    status(res.error || "Voice setup could not be saved.", true);
+                    if (ui._lkSetupDraft) ui._lkSetupDraft.open = true;
+                    var failedDetails = card.querySelector("[data-room-voice-lk-setup]");
+                    if (failedDetails) failedDetails.open = true;
+                    if (secretEl) secretEl.focus();
+                    status(res.error || "LiveKit voice setup could not be saved.", true);
                     return null;
                 }
                 var hostKeyEl = card.querySelector("[data-room-voice-key]");
@@ -180,7 +198,7 @@
                 var wrap = card.querySelector("[data-room-voice-key-once]");
                 if (out) out.value = res.host_voice_key || "";
                 if (wrap) wrap.hidden = false;
-                status("Voice account saved. Copy the host voice key into your password manager now — it is shown once — then Enable voice." + (voiceRememberEnabled() ? " It is also remembered on this device." : ""));
+                status("Voice account saved. Copy the host voice key into your password manager now — it is shown once — then Enable LiveKit voice." + (voiceRememberEnabled() ? " It is also remembered on this device." : ""));
                 return res;
             }).catch(function () {
                 apiSecret = "";

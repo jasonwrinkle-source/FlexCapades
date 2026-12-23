@@ -1,16 +1,12 @@
 "use strict";
 const test = require("node:test");
+const { roomSource } = require("./helpers/family-source.cjs");
 const assert = require("node:assert");
 const fs = require("node:fs");
 const conv = require("../app/js/modules/10j-convergence.js");
 /* Phase 3 Respond/Transcript seams (2026-12-22): read
    room + seam modules as one source. */
-const room = fs.readFileSync(
-  "app/js/modules/10h-sentinel-room.js", "utf8") +
-  fs.readFileSync(
-    "app/js/modules/10h17-sentinel-transcript-render.js", "utf8") +
-  fs.readFileSync(
-    "app/js/modules/10h18-sentinel-respond-render.js", "utf8");
+const room = roomSource();
 const bundle = fs.readFileSync("app/data/build-bundle.py", "utf8");
 
 test("lost: single -> private clarify, share -> restate", () => {
@@ -74,3 +70,22 @@ test("mode: audience sees, host/co-host controls; charter/captions homes moved",
   assert.ok(!conv.charterTipText().includes("in-room"),
     "charter wording carries no room framing");
 });
+
+/* Remember consent checkbox + clear (Jason, 2026-12-22). */
+{
+  const fs = require("fs");
+  const conv = fs.readFileSync("app/js/modules/10j-convergence.js", "utf8");
+  const popup = fs.readFileSync("app/js/modules/10h30-sentinel-consent-render.js", "utf8");
+  const respond = fs.readFileSync("app/js/modules/10h18-sentinel-respond-render.js", "utf8");
+  assert.match(popup, /data-conv-charter-remember[^>]*> <span>Remember on this device/);
+  assert.match(popup, /consentRemembered\(\)/);
+  assert.match(conv, /sx_consent_remember_v1/);
+  assert.match(conv, /action === "charter-clear"/);
+  assert.doesNotMatch(respond, /Clear remembered consent/,
+    "clear moved out of audience row into Settings");
+  assert.match(popup, /Clear it anytime in Settings \(gear in About\)/);
+  const views = fs.readFileSync("app/html/03-views.html", "utf8");
+  assert.match(views, /id="settingsClearConsent"[^>]*>Clear remembered consent/,
+    "remembered-consent clear lives in Settings");
+  console.log("convergence consent remember/clear: ok");
+}

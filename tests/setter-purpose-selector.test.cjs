@@ -8,8 +8,8 @@ const test = require("node:test");
 const assert = require("node:assert/strict");
 const { readFileSync } = require("node:fs");
 
-const SETTER = readFileSync("app/js/modules/05d-scene-setter.js", "utf8");
-const CHIPS = readFileSync("app/js/modules/10g-cast-builder-evaluate.js", "utf8");
+const SETTER = (readFileSync("app/js/modules/05da-setter-plan.js", "utf8") + readFileSync("app/js/modules/05db-operation-stance.js", "utf8") + readFileSync("app/js/modules/05dc-zero-profile-setter.js", "utf8") + readFileSync("app/js/modules/05dd-steward-prompt.js", "utf8"));
+const CHIPS = (readFileSync("app/js/modules/10g0-cast-builder-group-builder.js", "utf8") + readFileSync("app/js/modules/10g-cast-builder-evaluate.js", "utf8"));
 
 test("four skins carry purposes, defaults prompt-free", () => {
     for (const skin of ["questcapades", "sexcapades", "forescapades", "dancecapades"])

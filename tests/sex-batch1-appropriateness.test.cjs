@@ -48,7 +48,7 @@ for (const sample of Object.values(skin.samples || {})) {
 // Import migration archives pre-batch ratings, keeps untouched topics,
 // and never touches post-batch or sample profiles.
 {
-  const ingest = readFileSync(join(root, "app/js/modules/06c1-profile-ingest.js"), "utf8");
+  const ingest = (readFileSync(join(root, "app/js/modules/06c1a-import-result.js"), "utf8") + readFileSync(join(root, "app/js/modules/06c1b-import-migrations.js"), "utf8") + readFileSync(join(root, "app/js/modules/06c1c-apply-ratings.js"), "utf8") + readFileSync(join(root, "app/js/modules/06c1d-ingest-dispatch.js"), "utf8"));
   const start = ingest.indexOf("function sxMigrateSexBatch1");
   const end = ingest.indexOf("\n        // Widget-fit shape migration", start);
   assert.ok(start >= 0 && end > start, "sxMigrateSexBatch1 present");
@@ -77,7 +77,7 @@ for (const sample of Object.values(skin.samples || {})) {
 
 // Storage v12 -> v13 runs the same archive.
 {
-  const storage = readFileSync(join(root, "app/js/modules/09-profile-storage.js"), "utf8");
+  const storage = (readFileSync(join(root, "app/js/modules/09a-profile-storage-migrations.js"), "utf8") + readFileSync(join(root, "app/js/modules/09b-profile-storage-live.js"), "utf8") + readFileSync(join(root, "app/js/modules/09c-profile-storage-menu.js"), "utf8"));
   assert.match(storage, /PROFILE_STORAGE_VERSION = 18/);
   const start = storage.indexOf("function migrateStoredProfilePayload");
   const end = storage.indexOf("\n  function readStoredProfilePayload", start);
@@ -101,12 +101,15 @@ for (const sample of Object.values(skin.samples || {})) {
 
 // QR: pre-Batch-1 Sex cards refuse; MCP archive list carries all 88.
 {
-  const share = readFileSync(join(root, "app/js/modules/05c-share-qr.js"), "utf8");
+  const share = (readFileSync(join(root, "app/js/modules/05ca-share-qr-codec.js"), "utf8") + readFileSync(join(root, "app/js/modules/05cb-share-export-card.js"), "utf8"));
   assert.match(share, /sxTaxonomyVersion < "2026-12-17\.3" && e\.sk === "sexcapades"/);
   /* Phase 2 slice D: lib.php seams (oauth/rooms/ratings) read as one. */
   const lib = readFileSync(join(root, "site-tree/public_html/mcp/lib.php"), "utf8")
       + "\n" + readFileSync(join(root, "site-tree/public_html/mcp/lib-oauth.php"), "utf8")
       + "\n" + readFileSync(join(root, "site-tree/public_html/mcp/lib-rooms.php"), "utf8")
+      + "\n" + readFileSync(join(root, "site-tree/public_html/mcp/lib-rooms-setup.php"), "utf8")
+      + "\n" + readFileSync(join(root, "site-tree/public_html/mcp/lib-rooms-sync.php"), "utf8")
+      + "\n" + readFileSync(join(root, "site-tree/public_html/mcp/lib-rooms-host.php"), "utf8")
       + "\n" + readFileSync(join(root, "site-tree/public_html/mcp/lib-ratings.php"), "utf8");
   assert.match(lib, /CAP_TAXONOMY_VERSION = '2026-12-20\.2'/);
   assert.match(lib, /cap_is_archived_sex_batch1_row\(\$row\)/);

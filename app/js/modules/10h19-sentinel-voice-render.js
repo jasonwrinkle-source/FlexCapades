@@ -1,6 +1,6 @@
 /* ================================================================
    10h19-sentinel-voice-render.js — Session room, Phase 3 UI
-   render seam (Voice panel, 2026-12-22): Voice setup (LiveKit connection header, host key,
+   render seam (Voice panel, 2026-12-22): separate Discord/LiveKit voice sections (LiveKit connection, host key,
    setup disclosure), Steward brain/BYOK selector and
    status, voice controls and consent line
    — extracted from 10h-sentinel-room.js. Loaded before 10h in
@@ -29,6 +29,26 @@
         var facilitatorBridgeHtml = deps.facilitatorBridgeHtml;
         var voiceConsentSeatVeiled = deps.voiceConsentSeatVeiled;
         var PRIVATE_MIX_MODES = deps.PRIVATE_MIX_MODES;
+        var DISCORD_VOICES = deps.DISCORD_VOICES;
+        var discordVoiceChoice = deps.discordVoiceChoice;
+        var LIVEKIT_VOICES = deps.LIVEKIT_VOICES;
+        var livekitVoiceChoice = deps.livekitVoiceChoice;
+        var captionsOn = deps.captionsOn ||
+            function () { return false; };
+
+    function selectedTransport() {
+        try {
+            var stored = sxLocalStore()
+                .get("sxVoiceTransportDefault");
+            if (stored === "discord" || stored === "livekit")
+                ui._voiceTransport = stored;
+        } catch (e) { /* in-memory selection stands */ }
+        /* Discord default (Jason, 2026-12-22 22:55):
+           no setup required from the user. An explicit
+           saved/in-memory LiveKit choice stands. */
+        return ui._voiceTransport === "livekit"
+            ? "livekit" : "discord";
+    }
 
     /* Steward worker present in the voice room (agent-<scope>
        participant subscribed/joined): it hears group voice
@@ -50,35 +70,224 @@
             });
         } catch (e) { return false; }
     }
-    function voiceConsentHostHtml(s) {
-        if (s.role !== "host" || !voiceConsentVanillaOk(s)) return "";
+    function voiceConsentHostHtml(s, service) {
+        if (!s || s.role !== "host" ||
+                !voiceConsentVanillaOk(s)) return "";
+        var selected = selectedTransport();
+        /* Jason, 2026-12-22: each service's hearing line
+           lives inside that service's own block — the
+           LiveKit not-heard line in the LiveKit block,
+           never loose below both sections. */
+        if (service && service !== selected) return "";
         var bridgeOn = !!(ui.facilitatorBridge && ui.facilitatorBridge.on);
         var stewardOn = stewardWorkerPresent(s);
         var hearing = bridgeOn || stewardOn;
+        if (selected === "discord") {
+            return ' <span data-room-voice-consent-host ' +
+                'data-room-voice-consent-service="discord" ' +
+                'data-ui-tooltip="Discord is the selected ' +
+                'voice service. The Steward hears and speaks ' +
+                'in the Discord voice channel; LiveKit group ' +
+                'voice is not the selected service.">' +
+                "Discord voice selected — Steward hears/" +
+                "speaks there; Veiled anonymous" +
+                "</span>";
+        }
         return ' <span data-room-voice-consent-host ' +
+            'data-room-voice-consent-service="livekit" ' +
             'data-ui-tooltip="' + (hearing
                 ? (stewardOn && !bridgeOn
-                    ? "Steward voice worker is in the room and hearing group voice; Veiled seats anonymous. Start facilitator voice only adds the bound chat AI speaking from this device."
-                    : "Facilitator hearing group voice; Veiled seats are heard anonymously.")
-                : "No Steward worker or facilitator bridge is hearing group voice yet. Hold-to-talk dictation still reaches the facilitator as a comment.") + '">' +
+                    ? "LiveKit Steward worker is in the room and hearing LiveKit group voice; Veiled seats anonymous. Start LiveKit facilitator voice only adds the bound chat AI speaking from this device."
+                    : "Facilitator hearing LiveKit group voice; Veiled seats are heard anonymously.")
+                : "No LiveKit Steward worker or LiveKit facilitator bridge is hearing LiveKit group voice yet. Hold-to-talk dictation still reaches the facilitator as a comment.") + '">' +
             (hearing
                 ? (stewardOn && !bridgeOn
-                    ? "Steward hearing group voice; Veiled anonymous (chat facilitator bridge off)"
-                    : "Facilitator hearing group voice; Veiled anonymous")
-                : "Group voice not being heard yet — hold-to-talk dictation still reaches the facilitator") +
+                    ? "LiveKit Steward hearing group voice; Veiled anonymous (LiveKit facilitator bridge off)"
+                    : "Facilitator hearing LiveKit group voice; Veiled anonymous")
+                : "LiveKit group voice not being heard yet — hold-to-talk dictation still reaches the facilitator") +
             "</span>";
     }
     function voiceEnableButtonHtml(reEnable) {
         return '<button type="button" class="action-btn" data-room-voice-enable ' +
-            'title="Turn on remote voice under the host account">' +
-            (reEnable ? "Re-enable voice" : "Enable voice") + '</button>' +
+            'title="Turn on LiveKit voice under the host account">' +
+            (reEnable ? "Re-enable LiveKit voice"
+                : "Enable LiveKit voice") + '</button>' +
             voiceButtonErrorHtml("enable");
     }
-    function voiceSetupHtml(reEnable, omitEnable) {
+    /* LiveKit setup draft (Jason, 2026-12-22): the panel
+       re-renders on tab change, which rebuilt this disclosure
+       closed with blank fields and lost what he was typing.
+       Draft + open state live in memory on ui only — the API
+       secret is never written to storage, and setupVoice
+       clears it from the draft on submit. Eye toggles show/
+       hide the masked fields; reveal state also survives
+       re-render. */
+    function lkSetupDraft() {
+        if (!ui._lkSetupDraft)
+            ui._lkSetupDraft = { open: false, url: "",
+                key: "", secret: "", hostKey: null };
+        return ui._lkSetupDraft;
+    }
+    function voiceRevealBtn(which, shown, label) {
+        return '<button type="button" class="action-btn" ' +
+            'data-room-voice-reveal="' + which + '" ' +
+            'aria-pressed="' + (shown ? "true" : "false") + '" ' +
+            'aria-label="' + (shown ? "Hide " : "Show ") + label + '" ' +
+            'title="' + (shown ? "Hide " : "Show ") + label + '">' +
+            /* pointer-events:none (Jason, 2026-12-22): card
+               dispatch matches the click target itself, so a
+               click landing on the eyeball SVG never matched
+               the button and reveal did nothing. */
+            '<svg width="18" height="18" viewBox="0 0 24 24" ' +
+            'style="pointer-events:none" ' +
+            'fill="none" stroke="currentColor" stroke-width="2" ' +
+            'aria-hidden="true"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/>' +
+            '<circle cx="12" cy="12" r="3"/>' +
+            (shown ? '<line x1="3" y1="21" x2="21" y2="3"/>' : "") +
+            '</svg></button>';
+    }
+    /* Discord and LiveKit are peer voice services (Jason,
+       2026-12-22): separate labeled sections, one selected
+       service for the facilitator/Steward assignment. Discord
+       is not a backup and its controls do not live inside the
+       LiveKit setup. State lives on ui._voiceTransport, read
+       by the livekit module's relay; no new cross-module dep. */
+    function voiceServiceButtonHtml(service, label, on, tip) {
+        return '<button type="button" class="action-btn' +
+            (on ? " primary" : "") +
+            '" data-room-voice-transport="' + service +
+            '" aria-pressed="' + (on ? "true" : "false") + '"' +
+            (on ? " disabled" : "") +
+            ' data-ui-tooltip="' + tip + '">' + label +
+            '</button>';
+    }
+    /* Voice selectors, both paths (Jason, 2026-12-22
+       22:54): ONE shared row above the Discord/LiveKit
+       service blocks, equally prominent labeled Discord
+       and LiveKit Facilitator + Steward selects — never
+       buried in one service card looking Discord-only.
+       Female voices only; next spoken line. */
+    function voicePickerHtml(service, voices, cur) {
+        if (!voices || !cur) return "";
+        function picker(role, label) {
+            return '<label data-room-voice-picker ' +
+                'data-ui-tooltip="' + service + ' ' + label +
+                ' voice (female voices). Applies to the ' +
+                'next spoken line.">' + label + ' <select ' +
+                'data-room-' + service.toLowerCase() +
+                '-voice="' + role + '">' +
+                voices.map(function (v) {
+                    return '<option value="' + esc(v[0]) +
+                        '"' + (v[0] === cur[role]
+                            ? " selected" : "") + '>' +
+                        esc(v[1]) + '</option>'; }).join("") +
+                '</select></label>';
+        }
+        return '<span data-room-' +
+            service.toLowerCase() + '-voices ' +
+            'data-room-voice-voices>' +
+            picker("facilitator", "Facilitator") +
+            picker("steward", "Steward") + '</span>';
+    }
+    function discordVoicePickerHtml() {
+        return voicePickerHtml("Discord", DISCORD_VOICES,
+            typeof discordVoiceChoice === "function"
+                ? discordVoiceChoice() : null);
+    }
+    function livekitVoicePickerHtml() {
+        return voicePickerHtml("LiveKit", LIVEKIT_VOICES,
+            typeof livekitVoiceChoice === "function"
+                ? livekitVoiceChoice() : null);
+    }
+    function voiceVoicesRowHtml() {
+        var discord = selectedTransport() === "discord";
+        return '<span data-room-voice-voices-row>' +
+            '<strong tabindex="0" data-ui-tooltip="' +
+            'Facilitator + Steward voices, either path; ' +
+            'options shown for the selected service. ' +
+            'Next spoken line.">Voices</strong>' +
+            (discord ? discordVoicePickerHtml()
+                : livekitVoicePickerHtml()) + '</span>';
+    }
+    /* One compact segmented service selector (Jason,
+       2026-12-22 22:55): no two spelled-out parallel
+       Discord/LiveKit blocks to balance — only the
+       selected path's setup renders beneath it. */
+    function voiceServiceSelectorHtml() {
+        var discord = selectedTransport() === "discord";
+        return '<span data-room-voice-service-selector ' +
+            'role="group" aria-label="Voice service">' +
+            voiceServiceButtonHtml("discord", "Discord",
+                discord, "Discord voice channel.") +
+            voiceServiceButtonHtml("livekit", "LiveKit",
+                !discord, "In-app LiveKit voice.") +
+            '</span>';
+    }
+    /* Easy Discord join (Jason, 2026-12-22: button
+       preferred; QR removed 23:48 since the button is
+       there): one-tap Join button only. Link relayed by
+       the bot on claim (invite, else member channel
+       link); until it lands, no dead button is shown. */
+    function discordJoinHtml() {
+        var inv = ui._discordInvite;
+        if (!inv || !inv.url) return "";
+        return '<span data-room-discord-join ' +
+            'style="display:flex;align-items:center;' +
+            'gap:.6rem;flex-wrap:wrap">' +
+            '<a class="action-btn primary" ' +
+            'data-room-discord-join-btn href="' +
+            esc(inv.url) + '" target="_blank" ' +
+            'rel="noopener" data-ui-tooltip="Open Discord ' +
+            'and join the voice channel the Steward is in' +
+            (inv.channel ? " (" + esc(inv.channel) + ")" : "") +
+            '">Join Discord voice</a></span>';
+    }
+    /* Compact (Jason, 2026-12-22): the Discord card was
+       mostly repeated prose wasting the panel. One head
+       row, one guidance line, the two voice pickers;
+       detail lives in tooltips. */
+    function discordBackupHtml(s, showConsent) {
+        return '<span data-room-voice-discord-setup>' +
+            '<span data-room-voice-discord-guidance ' +
+            'role="status" data-ui-tooltip="Typed asks ' +
+            'and steering still work in this app.">' +
+            'Join the Discord voice channel — Steward ' +
+            'hears/speaks there.' +
+            (showConsent
+                ? voiceConsentHostHtml(s, "discord") : "") +
+            '</span>' + discordJoinHtml() + '</span>';
+    }
+    /* Voice setup + selectors live in Stager (Jason,
+       2026-12-22: setup and selector together, both in
+       Stager; Session keeps only the Discord/LiveKit
+       toggle). opts.stager appends the shared Steward
+       brain incl. BYOK provider/model/Manage AI key, so
+       Stager is the one setup home. */
+    function voiceSetupHtml(reEnable, omitEnable,
+            livekitBridgeHtml, s, showConsent, opts) {
         var remembered = rememberedVoiceHostKey();
         var remember = voiceRememberEnabled();
+        var draft = lkSetupDraft();
+        var reveal = ui._voiceReveal || (ui._voiceReveal = {});
+        var hostKeyVal = draft.hostKey != null
+            ? draft.hostKey : remembered;
+        var buttonsHtml =
+            '<span data-room-voice-key-buttons ' +
+            'style="display:flex;flex-wrap:wrap;align-items:center;gap:.5rem">' +
+            (remembered ? '<button type="button" class="action-btn" data-room-voice-key-forget ' +
+                'title="Remove the remembered host voice key from this device">Forget host voice key</button>' : "") +
+            '<button type="button" class="action-btn" data-room-voice-setup-submit ' +
+            'title="Saves your LiveKit details encrypted on the server and gives you a host voice key, shown once">Save LiveKit &amp; get host key</button>' ;
+        var livekitOn = selectedTransport() !== "discord";
         return ' <span data-room-voice-setup ' +
             'style="display:block;width:100%;box-sizing:border-box">' +
+            voiceServiceSelectorHtml() +
+            voiceVoicesRowHtml() +
+            (livekitOn ? '<span data-room-voice-livekit-setup>' +
+            (showConsent
+                ? voiceConsentHostHtml(s, "livekit") : "") +
+            (livekitBridgeHtml || "") : "") +
+            (livekitOn ?
             /* Jason 2026-12-22: LiveKit connection is a plain
                header row, no disclosure; Remember lives in
                that header beside Enable. */
@@ -88,39 +297,64 @@
             '<span>LiveKit connection</span>' +
             (omitEnable
                 ? '<span data-room-voice-enabled ' +
-                  'data-ui-tooltip="Voice is on for this room ' +
-                  'under the host account.">Voice enabled ' +
+                  'data-ui-tooltip="LiveKit voice is on for ' +
+                  'this room under the host account.">' +
+                  'LiveKit voice enabled ' +
                   '\u2713</span>'
                 : voiceEnableButtonHtml(reEnable)) +
-            '<label title="Stores only the Capades host voice key on this device. Your LiveKit API secret is never stored here.">' +
-            '<input type="checkbox" data-room-voice-remember' + (remember ? " checked" : "") +
-            '> Remember host voice key on this device</label>' +
             '</span>' +
-            (reEnable ? '<span data-room-voice-key-lost data-ui-tooltip="Voice is on for this room, but this host device no longer holds the host voice session. Re-enable with your host voice key, or regenerate one from your LiveKit details.">Host voice session lost on this device.</span>' : "") +
+            (reEnable ? '<span data-room-voice-key-lost data-ui-tooltip="LiveKit voice is on for this room, but this host device no longer holds the host voice session. Re-enable LiveKit voice with your host voice key, or regenerate one from your LiveKit details.">Host voice session lost on this device.</span>' : "") +
+            /* Jason 2026-12-22: the masked host key does not
+               need the whole panel width, and the field should
+               say what it is even when filled. */
+            '<span data-room-voice-key-row ' +
+            'style="display:flex;flex-wrap:wrap;align-items:center;gap:.5rem">' +
+            '<label data-room-voice-key-label ' +
+            'style="display:flex;align-items:center;gap:.5rem;flex:0 1 26rem;max-width:100%">' +
+            '<span>Host voice key</span>' +
             '<input type="text" data-room-voice-key ' +
-            'name="capades-voice-host-key" autocomplete="off" value="' + esc(remembered) + '" ' +
-            'style="-webkit-text-security:disc" placeholder="Host voice key" ' +
-            'aria-label="Host voice key" title="Church/host voice account key. Guests never see it; they just scan and join.">' +
-            '<details data-room-voice-lk-setup><summary title="No server access needed: paste your own LiveKit project details once">' + (reEnable ? "Regenerate host key with your LiveKit" : "Set up voice with your LiveKit") + '</summary>' +
+            'name="capades-voice-host-key" autocomplete="off" value="' + esc(hostKeyVal) + '" ' +
+            'style="flex:0 1 18rem;width:18rem;max-width:100%;min-width:12rem' +
+            (reveal.host ? "" : ";-webkit-text-security:disc") +
+            '" placeholder="Paste host voice key" ' +
+            'aria-label="Host voice key" title="Church/host voice account key. Guests never see it; they just scan and join."></label>' +
+            voiceRevealBtn("host", !!reveal.host,
+                "host voice key") +
+            buttonsHtml + '</span>' +
+            '<details data-room-voice-lk-setup' +
+            (draft.open ? " open" : "") + '><summary title="No server access needed: paste your own LiveKit project details once">' + (reEnable ? "Regenerate host key with your LiveKit" : "Set up LiveKit voice") + '</summary>' +
             /* Jason 2026-12-22: LiveKit setup fields in one
                row, not a column (wraps only when narrow). */
             '<span data-room-voice-lk-setup-row ' +
             'style="display:flex;flex-wrap:wrap;align-items:center;gap:.5rem">' +
-            '<input type="text" data-room-voice-lk-url autocomplete="off" placeholder="wss://your-project.livekit.cloud" aria-label="LiveKit WebSocket URL" style="flex:2 1 16rem;min-width:0">' +
-            '<input type="text" data-room-voice-lk-key autocomplete="off" placeholder="LiveKit API key" aria-label="LiveKit API key" style="flex:1 1 11rem;min-width:0">' +
-            '<input type="password" data-room-voice-lk-secret autocomplete="new-password" placeholder="LiveKit API secret" aria-label="LiveKit API secret" style="flex:1 1 11rem;min-width:0">' +
+            '<input type="text" data-room-voice-lk-url autocomplete="off" value="' + esc(draft.url) + '" placeholder="wss://your-project.livekit.cloud" aria-label="LiveKit WebSocket URL" style="flex:2 1 16rem;min-width:0">' +
+            '<input type="text" data-room-voice-lk-key autocomplete="off" value="' + esc(draft.key) + '" placeholder="LiveKit API key" aria-label="LiveKit API key" style="flex:1 1 11rem;min-width:0">' +
+            '<input type="' + (reveal.secret ? "text" : "password") + '" data-room-voice-lk-secret autocomplete="new-password" value="' + esc(draft.secret) + '" placeholder="LiveKit API secret" aria-label="LiveKit API secret" style="flex:1 1 11rem;min-width:0">' +
+            voiceRevealBtn("secret", !!reveal.secret,
+                "LiveKit API secret") +
             '<span data-room-voice-key-once hidden><input type="text" readonly data-room-voice-key-out aria-label="Your host voice key, shown once">' +
             '<button type="button" class="action-btn" data-room-voice-key-copy>Copy host key</button></span>' +
             '</span>' +
             /* Jason 2026-12-22: Forget + Save on one line
                inside the setup disclosure. */
-            '<span data-room-voice-key-buttons ' +
+            '<span data-room-voice-remember-row ' +
             'style="display:flex;flex-wrap:wrap;align-items:center;gap:.5rem">' +
-            (remembered ? '<button type="button" class="action-btn" data-room-voice-key-forget ' +
-                'title="Remove the remembered host voice key from this device">Forget host voice key</button>' : "") +
-            '<button type="button" class="action-btn" data-room-voice-setup-submit ' +
-            'title="Saves your LiveKit details encrypted on the server and gives you a host voice key, shown once">Save LiveKit &amp; get host key</button>' +
-            '</span></details></span>';
+            '<label title="Stores only the Capades host voice key on this device. Your LiveKit API secret is never stored here.">' +
+            '<input type="checkbox" data-room-voice-remember' + (remember ? " checked" : "") +
+            '> Remember host voice key on this device</label></span>' +
+            '</span></details></span>'
+                : discordBackupHtml(s, showConsent)) +
+            (opts && opts.stager
+                ? stewardModelHtml(s && s.role === "host"
+                    ? s : { role: "host" }) +
+                  (!s || s.role !== "host"
+                    ? ' <span data-room-voice-stager-note ' +
+                      'role="status">Voices and Steward brain ' +
+                      '(BYOK) save on this device now; ' +
+                      'Save/Enable LiveKit need a started ' +
+                      'room.</span>' : "")
+                : "") +
+            '</span>';
     }
     function voiceHostSessionLost(s, v) {
         /* The host secret lives only in memory (set at Enable).
@@ -249,14 +483,69 @@
             ' provider key in the shared ai-keys broker —' +
             ' same dialog as Scribe and Setter.">Manage' +
             ' AI key</button>' +
+            /* Key status on its own line (Jason,
+               2026-12-23 00:33). */
             ' <span data-room-steward-byok-status' +
-            ' role="status">' +
+            ' role="status" style="display:block">' +
             esc(stewardByokStatusText(prov)) + '</span>';
         stewardByokProbe(prov);
-        return ' <span data-room-steward-model-wrap>' +
-            '<label data-ui-tooltip="Brain the voice Steward (LiveKit/Discord) thinks with in this room — not the local chat AI. Inference models draw the shared LiveKit credit; BYOK generates in this browser through your ai-keys broker with its stored keys. Applies to the next Steward reply.">Steward brain ' +
+        return ' <span data-room-steward-model-wrap data-room-voice-shared-controls>' +
+            '<strong>Shared Steward brain</strong> ' +
+            '<span data-room-voice-shared-note>Applies to ' +
+            'whichever voice service is selected.</span> ' +
+            '<label data-ui-tooltip="Brain the voice Steward thinks with in Discord or LiveKit in this room — not the local chat AI. Inference models draw the shared LiveKit credit; BYOK generates in this browser through your ai-keys broker with its stored keys. Applies to the next Steward reply.">Steward brain ' +
             '<select data-room-steward-model>' + opts +
             '</select></label>' + byokHtml + '</span>';
+    }
+    /* Session keeps live status only (Jason,
+       2026-12-23 00:31): Discord/LiveKit selector
+       buttons duplicate Stager — removed here; voice
+       service choice's one home is Stager \u2192 Voice
+       setup. Session shows which service is live,
+       hearing/consent line, LiveKit facilitator
+       bridge. The one Join Discord button lives in
+       Discord voice setup only (00:23-00:24). */
+    function voiceSessionToggleHtml(s) {
+        var discordOn = selectedTransport() === "discord";
+        return ' <span data-room-voice-controls ' +
+            'data-room-voice-session-toggle>' +
+            '<span role="status" data-room-voice-service-status ' +
+            'data-ui-tooltip="Voice service is chosen in ' +
+            'Stager \u2192 Voice setup.">' +
+            (discordOn ? "Using Discord voice"
+                : "Using LiveKit voice") + "</span>" +
+            /* Captions beside Use LiveKit voice, LiveKit
+               context only (Jason, 2026-12-23 00:25):
+               captions are a LiveKit surface; hidden
+               while Discord is selected. One home —
+               removed from hold-to-talk floor row. */
+            (!discordOn
+                ? '<button type="button" class="action-btn' +
+                  (captionsOn() ? " primary" : "") +
+                  '" data-conv-captions-toggle aria-pressed="' +
+                  (captionsOn() ? "true" : "false") +
+                  '" data-ui-tooltip="Captions: verbatim text ' +
+                  'with speaker label only; a Veiled speaker ' +
+                  'is a participant. ' +
+                  'Works without joining voice. ' +
+                  'Preference stays on this device.">' +
+                  (captionsOn() ? "Captions on" : "Captions") +
+                  "</button>" : "") +
+            voiceConsentHostHtml(s) +
+            ((s.role === "host" && ui._byokRelayStale &&
+                    parseStewardByok(stewardModelChoice()))
+                ? ' <span role="status" ' +
+                  'data-room-byok-relay-stale>Host browser ' +
+                  'not answering the BYOK relay — keep this ' +
+                  'tab open and focused, or replies time ' +
+                  'out.</span>' : "") +
+            facilitatorBridgeHtml(s) +
+            ' <span data-room-voice-setup-hint ' +
+            'data-ui-tooltip="LiveKit connection/host key, ' +
+            'Facilitator + Steward voice selectors, and ' +
+            'Steward brain incl. BYOK provider/model and ' +
+            'Manage AI key.">Setup &amp; voices: Stager ' +
+            '\u2192 Voice setup</span></span>';
     }
     function voiceHtml(s, surface) {
         var controls = surface === "controls";
@@ -264,52 +553,57 @@
         var scope = voiceScopeFor(s);
         if (s && s.role === "host" && !v) {
             if (!controls) return "";
-            /* Steward brain + Manage AI key visible during
-               setup too, not only once voice is on. */
-            return voiceSetupHtml(false) + stewardModelHtml(s);
+            return voiceSessionToggleHtml(s);
         }
         if (!v || !scope) return "";
         if (controls) {
-            return (s.role === "host" || isBreakoutFacilitator(s))
-                ? ' <span data-room-voice-controls>' + facilitatorBridgeHtml(s) +
-                    stewardModelHtml(s) + voiceConsentHostHtml(s) +
-                    /* LiveKit connection controls stay findable
-                       for the host after voice is on (Jason,
-                       2026-12-22): host key, LiveKit URL/key/
-                       secret, remember row. They used to vanish
-                       once the session was present, leaving only
-                       Steward brain. Open when session lost. */
-                    (s.role === "host"
-                        ? voiceSetupHtml(
-                              voiceHostSessionLost(s, v),
-                              !voiceHostSessionLost(s, v))
-                        : "") + '</span>'
-                : "";
+            if (s.role !== "host" &&
+                    !isBreakoutFacilitator(s)) return "";
+            return s.role === "host"
+                ? voiceSessionToggleHtml(s)
+                : ' <span data-room-voice-controls>' +
+                  '<section data-room-voice-service=' +
+                  '"livekit" aria-label="LiveKit voice ' +
+                  'controls"><strong>LiveKit voice</strong> ' +
+                  facilitatorBridgeHtml(s) +
+                  '</section></span>';
         }
         var joined = !!(typeof ui !== "undefined" && ui.voiceRoom &&
             ui.voiceRoom.scope === scope);
-        var label = scope === "whole" ? "whole-room voice" : "subgroup voice";
+        if (selectedTransport() === "discord" && !joined) {
+            return ' <span data-room-voice ' +
+                'data-room-voice-discord-selected>' +
+                '<span role="status">Discord voice selected ' +
+                '— LiveKit voice is off for this room.</span> ' +
+                voiceButtonErrorHtml("join") + '</span>';
+        }
+        var label = scope === "whole"
+            ? "LiveKit whole-room voice"
+            : "LiveKit subgroup voice";
         return ' <span data-room-voice><button type="button" class="action-btn' +
             (joined ? " primary" : "") + '" data-room-voice-toggle ' +
-            'data-ui-tooltip="Join or leave ' + label + ' on this device. ' +
+            'data-ui-tooltip="LiveKit control: join or leave ' + label + ' on this device. ' +
             'Speaking to the group means the facilitator hears you ' +
             'too, so it does not talk over you — there is no ' +
             'separate AI-hearing switch. Veiled seats are heard ' +
             'anonymously. For a private word, use a side ' +
             'conversation instead of group voice.">' +
-            (joined ? "Leave voice" : "Join " + label +
-                " (facilitator hears)") + '</button>' +
+            (joined ? "Leave LiveKit voice" : scope === "whole"
+                ? "Join LiveKit whole-room"
+                : "Join LiveKit subgroup") + '</button>' +
             (joined ? '<button type="button" class="action-btn" data-room-voice-mute>' +
-                (ui.voiceRoom.muted ? "Unmute" : "Mute") + '</button>' : "") +
-            (voiceConsentVanillaOk(s) && s.admitted &&
+                (ui.voiceRoom.muted ? "Unmute LiveKit" : "Mute LiveKit") + '</button>' : "") +
+            ((selectedTransport() === "livekit" ||
+                    ui.voiceHelp) &&
+                voiceConsentVanillaOk(s) && s.admitted &&
                 !voiceConsentSeatVeiled(s, s.me)
                 ? ' <button type="button" class="action-btn' +
                     (ui.voiceHelp ? " primary" : "") +
-                    '" data-room-voice-help title="Private voice ' +
+                    '" data-room-voice-help title="Private LiveKit voice ' +
                     'about the interface, just you and the AI. ' +
                     'The room cannot hear it.">' +
-                    (ui.voiceHelp ? "End private voice"
-                        : "Private voice") + '</button>' +
+                    (ui.voiceHelp ? "End private LiveKit voice"
+                        : "Private LiveKit voice") + '</button>' +
                     (ui.voiceHelp && ui.voiceHelp.mixer
                         ? ' <span data-room-voice-mix title="Private ' +
                           'with AI — room ' +
@@ -336,6 +630,7 @@
             voiceConsentHostHtml: voiceConsentHostHtml,
             voiceEnableButtonHtml: voiceEnableButtonHtml,
             voiceSetupHtml: voiceSetupHtml,
+            discordBackupHtml: discordBackupHtml,
             voiceHostSessionLost: voiceHostSessionLost,
             stewardByokStatusText: stewardByokStatusText,
             stewardByokProbe: stewardByokProbe,

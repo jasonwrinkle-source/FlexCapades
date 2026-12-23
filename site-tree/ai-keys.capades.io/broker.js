@@ -166,9 +166,54 @@
     return d.messages.map(function(m) { return { role: m.role, content: m.content }; });
   }
 
+  function geminiThinkingConfig(model) {
+    var m = String(model || '').toLowerCase();
+    // Gemini 3.7/3.8 Flash reject thinkingLevel minimal
+    // (400 INVALID_ARGUMENT; Jason live screenshot
+    // 2026-12-22). Their lowest supported level is low.
+    // Only known minimal-supporting Gemini 3 variants keep
+    // minimal; unknown/future/latest aliases use low so a
+    // model roll-forward cannot recreate the 400.
+    if (/^gemini-3\.[56](?:-|$)/.test(m) ||
+        /flash-lite/.test(m)) {
+      return { thinkingLevel: 'minimal' };
+    }
+    if (/^gemini-[3-9]/.test(m) ||
+        /^gemini-(?:flash|pro)-latest$/.test(m)) {
+      return { thinkingLevel: 'low' };
+    }
+    if (/^gemini-2\.5-.*pro/.test(m)) {
+      // 2.5 Pro cannot disable thinking; use its smallest
+      // documented budget instead of an invalid zero.
+      return { thinkingBudget: 128 };
+    }
+    return { thinkingBudget: 0 };
+  }
+
+  function geminiContents(d) {
+    var out = [];
+    chatMessages(d).forEach(function(m) {
+      var role = m.role === 'assistant' ? 'model' : 'user';
+      // Gemini multi-turn contents must start with user and
+      // alternate roles. Synthetic room transcripts can start
+      // with facilitator/model or repeat a speaker; fold those
+      // into labelled user/model text instead of sending a
+      // shape Gemini rejects.
+      if (!out.length && role === 'model') role = 'user';
+      var last = out[out.length - 1];
+      if (last && last.role === role) {
+        last.parts[0].text += '\n' + m.content;
+      } else {
+        out.push({ role: role,
+          parts: [{ text: m.content }] });
+      }
+    });
+    return out;
+  }
+
   function geminiPayload(d) {
     var payload = {
-      contents: chatMessages(d).map(function(m) { return { role: m.role === 'assistant' ? 'model' : 'user', parts: [{ text: m.content }] }; }),
+      contents: geminiContents(d),
       safetySettings: [
         { category: 'HARM_CATEGORY_SEXUALLY_EXPLICIT', threshold: 'BLOCK_NONE' },
         { category: 'HARM_CATEGORY_HARASSMENT', threshold: 'BLOCK_NONE' },
@@ -181,6 +226,16 @@
       payload.systemInstruction = { parts: [{ text: d.systemPrompt }] };
     }
     if (d.maxTokens) payload.generationConfig.maxOutputTokens = Math.min(8192, d.maxTokens);
+    // Latency (Jason 2026-12-22, interrupt reply >10s): a voice
+    // turn asks for the lowest thinking setting the exact
+    // model supports. This is model-specific: 3.7/3.8 reject
+    // minimal and must receive low on the first request, not
+    // a 400 followed by a slower default-thinking retry.
+    if (d.thinkingBudget === 0 || d.thinkingLevel === 'minimal' ||
+        d.thinkingLevel === 'low') {
+      payload.generationConfig.thinkingConfig =
+        geminiThinkingConfig(d.model);
+    }
     return payload;
   }
 
@@ -218,6 +273,21 @@
           body: JSON.stringify(geminiPayload(d)),
           signal: controller.signal
         });
+        if (resp.status === 400 &&
+            (d.thinkingBudget === 0 || d.thinkingLevel)) {
+          // Safety net only: the first request now sends the
+          // model-supported lowest level. If a future model
+          // still rejects thinkingConfig, retry once without
+          // it rather than failing the voice turn outright.
+          var noThink = Object.assign({}, d);
+          delete noThink.thinkingBudget; delete noThink.thinkingLevel;
+          resp = await fetch(url, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key },
+            body: JSON.stringify(geminiPayload(noThink)),
+            signal: controller.signal
+          });
+        }
         if (resp.status === 401 || resp.status === 404) {
           resp = await fetch(url + '&key=' + encodeURIComponent(key), {
             method: 'POST',

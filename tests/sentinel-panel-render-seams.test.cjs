@@ -10,7 +10,7 @@ const esc = (t) => String(t == null ? "" : t);
 
 const voice = require("../app/js/modules/10h19-sentinel-voice-render.js")
   .create({
-    ui: {}, esc, voiceScopeFor: () => "whole",
+    ui: { _voiceTransport: "livekit" }, esc, voiceScopeFor: () => "whole",
     voiceConsentVanillaOk: () => true,
     voiceButtonErrorHtml: () => "",
     rememberedVoiceHostKey: () => "",
@@ -32,16 +32,64 @@ test("voice seam: setup full width, LiveKit header, Enable", () => {
   assert.match(html, /data-room-voice-setup/);
   assert.match(html, /display:block;width:100%/);
   assert.match(html, /LiveKit connection/);
-  assert.match(html, /Enable voice/);
+  assert.match(html, /Enable LiveKit voice/);
+  assert.match(html, />Discord<\/button>/);
+  assert.match(html, /LiveKit voice/);
+  assert.doesNotMatch(html, /backup/i);
   assert.match(html, /Remember host voice key/);
+  assert.match(html, /data-room-voice-key-label[^>]*>.*?<span>Host voice key<\/span>/s);
+  assert.match(html, /data-room-voice-key[^>]*style="flex:0 1 18rem;width:18rem;max-width:100%;min-width:12rem/);
+  assert.match(html, /placeholder="Paste host voice key"/);
   const controls = voice.voiceHtml({ role: "host" }, "controls");
-  assert.match(controls, /data-room-voice-setup/);
+  // Session keeps live status only; selector/setup/
+  // voices/BYOK are in Stager (Jason, 2026-12-22;
+  // selector buttons out of Session 2026-12-23 00:31).
+  assert.match(controls, /data-room-voice-session-toggle/);
+  assert.match(controls, /Using (Discord|LiveKit) voice/);
+  assert.doesNotMatch(controls,
+    /Use Discord voice|Use LiveKit voice|data-room-voice-transport/);
+  assert.doesNotMatch(controls, /data-room-voice-setup[ >]/);
+  assert.doesNotMatch(controls, /data-room-discord-voice=/);
+  assert.doesNotMatch(controls, /Shared Steward brain/);
+  assert.match(controls, /Stager/);
+});
+
+test("voice seam: LiveKit setup draft/open/eye survive re-render", () => {
+  const ui = { _voiceTransport: "livekit", _lkSetupDraft: { open: true,
+      url: "wss://x.livekit.cloud", key: "APIKEY",
+      secret: "s3cr3t", hostKey: "hostkey" },
+    _voiceReveal: { secret: true } };
+  const v = require("../app/js/modules/10h19-sentinel-voice-render.js")
+    .create({ ui, esc, voiceScopeFor: () => "whole",
+      voiceConsentVanillaOk: () => true,
+      voiceButtonErrorHtml: () => "",
+      rememberedVoiceHostKey: () => "",
+      voiceRememberEnabled: () => false,
+      sxLocalStore: () => ({ get: () => null }),
+      stewardModelChoice: () => "default",
+      parseStewardByok: () => null,
+      rememberedStewardByok: () => null, STEWARD_MODELS: null,
+      normalizeVoiceDescriptor: (x) => x || null,
+      isBreakoutFacilitator: () => false,
+      facilitatorBridgeHtml: () => "",
+      voiceConsentSeatVeiled: () => false, PRIVATE_MIX_MODES: [] });
+  const html = v.voiceSetupHtml(false);
+  assert.match(html, /data-room-voice-lk-setup open/);
+  assert.match(html, /value="wss:\/\/x\.livekit\.cloud"/);
+  assert.match(html, /value="APIKEY"/);
+  assert.match(html, /type="text" data-room-voice-lk-secret[^>]*value="s3cr3t"/);
+  assert.match(html, /value="hostkey"/);
+  assert.match(html, /data-room-voice-reveal="host"/);
+  assert.match(html, /data-room-voice-reveal="secret"/);
+  assert.match(html, /aria-label="Hide LiveKit API secret"/);
+  assert.match(html, /aria-label="Show host voice key"/);
+  assert.match(html,
+    /data-room-voice-reveal="host"[^>]*><svg[^>]*style="pointer-events:none"/,
+    "eyeball SVG is click-through so reveal dispatch matches the button");
 });
 
 test("voice seam: CSS spans both drawer columns", () => {
-  const css = fs.readFileSync(
-    "app/css/components/03-scene-sentinel-layout-editor.css",
-    "utf8");
+  const css = (fs.readFileSync("app/css/components/03a-sentinel-gibberwear-layout-editor.css", "utf8") + fs.readFileSync("app/css/components/03b-room-drawers-respond-consent.css", "utf8"));
   assert.match(css,
     /\[data-room-voice-controls-block\]\{grid-column:1\/-1/);
 });
@@ -98,11 +146,13 @@ const floor = require(
     voiceHtml: () => "<join-voice>"
   });
 
-test("floor seam: hold-to-talk + join voice + captions", () => {
+test("floor seam: hold-to-talk + join voice, no captions", () => {
   const html = floor.floorHtml({ role: "host", me: "a" });
   assert.match(html, /Hold to talk/);
   assert.match(html, /<join-voice>/);
-  assert.match(html, /Captions/);
+  // Captions beside Use LiveKit voice only
+  // (Jason, 2026-12-23 00:25).
+  assert.doesNotMatch(html, /Captions/);
 });
 
 test("panel seams: bundle order x2; bodies moved; lazy deps", () => {
@@ -159,7 +209,9 @@ test("worker: limit claim carries reason + counted usage", () => {
 test("bring agent renamed Copy prompt, no heading", () => {
   const src = fs.readFileSync(
     "app/js/modules/10h18-sentinel-respond-render.js", "utf8");
-  assert.match(src, />Copy prompt<\/button>/);
+  assert.match(src, /Copy invite for my personal agent \(optional\)<\/button>/);
+  assert.doesNotMatch(src, /Paste it to your own AI agent/);
+  assert.match(src, /participant — not facilitator or co-host/);
   assert.ok(!src.includes(">Copy agent prompt</button>"));
   assert.ok(!src.includes(">Bring my agent</strong>"));
 });

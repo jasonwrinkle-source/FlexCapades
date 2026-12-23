@@ -7,11 +7,12 @@
 // the shipped modules and run against the real skin-catalog core, so
 // this fails if a call site drops its group flag again.
 const assert = require("node:assert");
+const { roomSource } = require("./helpers/family-source.cjs");
 const fs = require("node:fs");
 const vm = require("node:vm");
 
-const setterSrc = fs.readFileSync("app/js/modules/06d1-export-dialog.js", "utf8");
-const scribeSrc = fs.readFileSync("app/js/modules/05-compatibility.js", "utf8");
+const setterSrc = (fs.readFileSync("app/js/modules/06d1a-export-dialog-opener.js", "utf8") + fs.readFileSync("app/js/modules/06d1b-export-pasteback-viewer-crop.js", "utf8"));
+const scribeSrc = (fs.readFileSync("app/js/modules/05-compat-a-scribe-dialog.js", "utf8") + fs.readFileSync("app/js/modules/05-compat-b-export-share.js", "utf8"));
 
 // No brief entry may go out without a group decision.
 assert.ok(!setterSrc.includes('SX_RESPONSA_APPEND_BRIEF(text, "setter", {})'),
@@ -31,7 +32,7 @@ assert.ok(scribeSrc.includes(
   "window.__sxResponsaRefreshScribeChip();"),
   "Scribe chip refreshed when the cast is set on open");
 // Host facilitator surface stays group+shared (preserved, not loosened).
-const sentinelSrc = fs.readFileSync("app/js/modules/10h-sentinel-room.js", "utf8");
+const sentinelSrc = roomSource();
 assert.ok(sentinelSrc.includes('SX_RESPONSA_APPEND_BRIEF(text, "stager",') &&
   sentinelSrc.includes("{ group: true, shared: true }"),
   "Stager/host brief stays group+shared facilitator-only");

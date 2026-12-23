@@ -11,8 +11,8 @@ const { readFileSync } = require("node:fs");
 const assert = require("node:assert/strict");
 const test = require("node:test");
 
-const storage = readFileSync("app/js/modules/09-profile-storage.js", "utf8");
-const render = readFileSync("app/js/modules/03d5-outline-render.js", "utf8");
+const storage = (readFileSync("app/js/modules/09a-profile-storage-migrations.js", "utf8") + readFileSync("app/js/modules/09b-profile-storage-live.js", "utf8") + readFileSync("app/js/modules/09c-profile-storage-menu.js", "utf8"));
+const render = (readFileSync("app/js/modules/03d5a-outline-render-guided-hotlist.js", "utf8") + readFileSync("app/js/modules/03d5b-outline-render-open-close-tooltip-arm.js", "utf8"));
 
 test("restore awaits each import before activating", () => {
     assert.ok(storage.includes("async function loadStoredProfiles()"));

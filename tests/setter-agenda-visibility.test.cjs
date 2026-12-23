@@ -5,11 +5,11 @@
    unlabelled. Fix: named Agenda preview on host main surface +
    Stager room options before launch. */
 const assert = require("node:assert");
+const { roomSource } = require("./helpers/family-source.cjs");
 const fs = require("node:fs");
 const room = require("../app/js/modules/10h-sentinel-room.js");
-const agendaSrc = fs.readFileSync("app/js/modules/10h2-sentinel-agenda.js", "utf8");
-const src = fs.readFileSync("app/js/modules/10h-sentinel-room.js", "utf8") +
-  fs.readFileSync("app/js/modules/10h2-sentinel-agenda.js", "utf8"); // seam 3: agenda/focus moved out
+const agendaSrc = roomSource();
+const src = roomSource(); // seam 3: agenda/focus moved out
 
 const agenda = room.normalizeAgenda({
   source: "Setter encounter topics",
@@ -53,7 +53,8 @@ assert.match(room.agendaPreviewHtml(null, {}), /Agenda — recommended topics/);
 
 // Placement (Jason, 2026-12-21): agenda merged into the
 // play-by-play drawer — same steps, one home, Back/Next with it.
-assert.match(src, /playByPlayHtml = agendaPreview \+/);
+assert.match(src, /playByPlayHtml = guidePlayByPlayHtml\(s, agendaWasOpen\)/);
+assert.match(src, /return agendaPreviewHtml\(s\.agenda,[\s\S]{0,120}agendaClockResetHtml\(s\)/, "agenda merged into Guide play-by-play");
 assert.match(src, /gwRoomAgendaSlot/);
 assert.doesNotMatch(src, /agendaPreview \+ bindingHtml/,
   "agenda disclosure duplicate off the main surface");

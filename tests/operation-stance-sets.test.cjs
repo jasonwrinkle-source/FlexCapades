@@ -15,7 +15,7 @@ const read = (p) => fs.readFileSync(p, "utf8");
 // Run the canonical layer itself against stubbed engines: the
 // layer is the one computation both forms render from.
 function loadLayer() {
-  const setter = read("app/js/modules/05d-scene-setter.js");
+  const setter = (read("app/js/modules/05da-setter-plan.js") + read("app/js/modules/05db-operation-stance.js") + read("app/js/modules/05dc-zero-profile-setter.js") + read("app/js/modules/05dd-steward-prompt.js"));
   const start = setter.indexOf("const SX_OPERATION_STANCE_SETS");
   const end = setter.indexOf("window.SX.sxOperationPromptBlock");
   assert.ok(start >= 0 && end > start, "canonical layer present");
@@ -118,7 +118,7 @@ test("no stance sets without two rated profiles; co-explore none", () => {
 });
 
 test("prompts consume the canonical set; Agreements kept", () => {
-  const setter = read("app/js/modules/05d-scene-setter.js");
+  const setter = (read("app/js/modules/05da-setter-plan.js") + read("app/js/modules/05db-operation-stance.js") + read("app/js/modules/05dc-zero-profile-setter.js") + read("app/js/modules/05dd-steward-prompt.js"));
   // Setter moderation session plan + conversation/scene guide +
   // play session plan all read the one block builder.
   assert.ok((setter.match(/sxOperationPromptBlock\(/g) || []).length >= 4,
@@ -135,7 +135,7 @@ test("prompts consume the canonical set; Agreements kept", () => {
   assert.ok(setter.includes("sxStoreOperationStanceSets(t)"),
     "stance sets stored with the guide documents");
   // Scribe explore-each-other prompts consume it too.
-  const scribe = read("app/js/modules/05b2-scribe-prompts.js");
+  const scribe = (read("app/js/modules/05b2a-scribe-pole-encounter-text.js") + read("app/js/modules/05b2b-scribe-composers-match-data.js") + read("app/js/modules/05b2c-scribe-research-finishers.js"));
   assert.ok(scribe.includes("sxOperationPromptBlock(ids, op)"),
     "Scribe discussion prompt consumes canonical set");
   assert.ok(scribe.includes("sxOperationPromptBlock(o, scribeOperation)"),
@@ -186,11 +186,11 @@ test("one stance set surfaces, following the chosen operation", () => {
   assert.ok(html.includes('id="opSetTitle"'), "dynamic title");
   assert.ok(html.includes("following the chosen operation"),
     "pared shape stated in UI");
-  const setter = read("app/js/modules/05d-scene-setter.js");
+  const setter = (read("app/js/modules/05da-setter-plan.js") + read("app/js/modules/05db-operation-stance.js") + read("app/js/modules/05dc-zero-profile-setter.js") + read("app/js/modules/05dd-steward-prompt.js"));
   assert.ok(setter.includes("sxSurfacedOperationStanceSet(ids)"),
     "store renders the chosen operation's set");
   assert.ok(setter.includes('e.byId("opSetBody")'), "one body filled");
-  const dialog = read("app/js/modules/06d1-export-dialog.js");
+  const dialog = (read("app/js/modules/06d1a-export-dialog-opener.js") + read("app/js/modules/06d1b-export-pasteback-viewer-crop.js"));
   assert.ok(dialog.includes('e.byId("copyOpSet")'), "copy handler wired");
   assert.ok(dialog.includes('e.byId("downloadOpSet")'),
     "download handler wired");

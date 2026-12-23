@@ -2,6 +2,7 @@
 // one reasons popover per distinct pole, single-pole vertical track.
 "use strict";
 const assert = require("node:assert/strict");
+const { roomSource } = require("./helpers/family-source.cjs");
 const { readFileSync } = require("node:fs");
 const vm = require("node:vm");
 const room = require("../app/js/modules/10h-sentinel-room.js");
@@ -39,7 +40,7 @@ s.applyFocus({ topicId: "xqu0003", seq: 3 });
 assert.equal(room.displayedTopicId(s), "xqu0001", "same live focus resend keeps review");
 // Return to Live + nav html.
 const nav = room.reviewNavHtml(s, "xqu0001");
-assert.match(nav, /data-room-review-live[^>]*>Return to Live</);
+assert.match(nav, /data-room-review-live[^>]*aria-label="Return to Live"[^>]*>(<span[^>]*><\/span>)?Return</); // morphing fixed-width slot (Jason, 2026-12-21)
 assert.match(nav, /Reviewing locally/);
 room.setLocalReview(s, null);
 assert.equal(room.displayedTopicId(s), "xqu0003", "Return to Live");
@@ -73,13 +74,12 @@ assert.ok(!host.includes('crossSeed(recBag, "receive", "receiveIntensity") || a'
 assert.match(host, /Named sole pole \(monopole\)/, "named sole pole seeds from its pole key");
 
 // --- Sentinel source guards ---
-const roomSrc = readFileSync("app/js/modules/10h-sentinel-room.js", "utf8") +
-  readFileSync("app/js/modules/10h2-sentinel-agenda.js", "utf8"); // seam 3: agenda/focus moved out
+const roomSrc = roomSource(); // seam 3: agenda/focus moved out
 assert.ok(!roomSrc.includes(">All Reasons<"), "All Reasons cut (Jason 2026-12-19)");
 assert.match(roomSrc, /data-room-review-deck/, "swipe deck surface");
 assert.match(roomSrc, /touchstart/, "mobile swipe wired");
 assert.match(roomSrc, /One group per distinct pole/, "reason groups deduped per pole");
 assert.ok(!/data-room-mcp-copy style=/.test(roomSrc), "Copy prompt normal-sized, not full-width oversized");
 assert.ok(!/data-room-breakout-copy style="[^"]*width:100%/.test(roomSrc), "subgroup copy normal-sized");
-assert.match(roomSrc, /data-room-mcp-copy[^>]*>Facilitate room</, "Facilitate room still forefront labelled (Jason 2026-12-21: labels carry only the difference)");
+assert.match(roomSrc, /data-room-mcp-copy[^>]*>Copy facilitator prompt</, "facilitator copy button says what it copies (Jason 2026-12-22)");
 console.log("live-placard-ux ok");

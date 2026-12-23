@@ -5,7 +5,11 @@
 const assert = require("node:assert");
 const fs = require("node:fs");
 const php = fs.readFileSync(
-  "site-tree/public_html/hosted/api/voice-token.php", "utf8");
+  "site-tree/public_html/hosted/api/voice-token.php", "utf8") +
+  fs.readFileSync(
+    "site-tree/public_html/hosted/api/voice-token-lib.php", "utf8") +
+  fs.readFileSync(
+    "site-tree/public_html/hosted/api/voice-typed-asks-lib.php", "utf8");
 
 // Microphone-only publish, no metadata self-update.
 assert.match(php, /'canPublishSources' => \['microphone'\]/);

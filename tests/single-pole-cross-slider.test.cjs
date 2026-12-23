@@ -9,6 +9,7 @@
 // live while dragging. Behavioral in the DOM harness
 // (tests/helpers/widget-dom-harness.cjs), fresh mount per case.
 const test = require("node:test");
+const { roomSource } = require("./helpers/family-source.cjs");
 const assert = require("node:assert/strict");
 const { readFileSync } = require("node:fs");
 const { mountSingle, loadWidget } = require("./helpers/widget-dom-harness.cjs");
@@ -314,7 +315,7 @@ test("source pins: cross wiring present, no new empty catches", () => {
     "puck colour by height, unrated no colour claim");
   assert.ok(js.includes("hEff / SINGLE_CROSS.pxPerAppetite"),
     "appetite drag at puck cross scale");
-  const agenda = readFileSync("app/js/modules/10h2-sentinel-agenda.js", "utf8");
+  const agenda = roomSource();
   assert.ok(agenda.includes("poleAliases"), "alias canonicalization in agenda");
   assert.equal((js.match(/catch\s*\([^)]*\)\s*\{\s*\}/g) || []).length, 3,
     "no new empty catches (3 pre-existing pointer-capture guards)");

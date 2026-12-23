@@ -2,26 +2,19 @@
    pulldown; avatar follow-up disclosure gone; audience
    person recipients; park feeds flow queue; wrap-up list. */
 const test = require("node:test");
+const { roomSource } = require("./helpers/family-source.cjs");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const vm = require("node:vm");
 /* Phase 3 Respond/Transcript seams (2026-12-22): panel
    rendering lives in 10h17/10h18; read room + seams as one
    source so these pins follow the bodies. */
-const room = fs.readFileSync(
-  "app/js/modules/10h-sentinel-room.js", "utf8") +
-  fs.readFileSync(
-    "app/js/modules/10h17-sentinel-transcript-render.js", "utf8") +
-  fs.readFileSync(
-    "app/js/modules/10h18-sentinel-respond-render.js", "utf8") +
-  fs.readFileSync(
-    "app/js/modules/10h20-sentinel-members-render.js", "utf8") +
-  fs.readFileSync(
-    "app/js/modules/10h21-sentinel-sharing-render.js", "utf8");
+const room = roomSource();
 const avatar = fs.readFileSync(
   "app/js/modules/10l-avatar-stage.js", "utf8");
 const views = fs.readFileSync("app/html/03-views.html", "utf8");
 const av = require("../app/js/modules/10l-avatar-stage.js");
+const roomApi = require("../app/js/modules/10h-sentinel-room.js");
 
 function extract(name, nextName, sandbox) {
   const start = room.indexOf("function " + name);
@@ -140,6 +133,45 @@ test("park feeds flow queue: parked, addressed, broadcast", () => {
     "parked accumulates visibly in Respond");
 });
 
+test("facilitator parked prose lands in Question queue & parked", () => {
+  /* Jason, 2026-12-22: typed answer said "parked: what is
+     love — back after this topic" but the queue strip
+     showed None — it renders only flow-ledger entries.
+     Host processing must file the prose park as one. */
+  const posts = [];
+  const s = { role: "host", me: "host-seat", admitted: true,
+    members: { "host-seat": { admitted: true, name: "Host" } },
+    roomMessages: [], comments: [], focus: null,
+    post: (kind, payload) => {
+      posts.push({ kind, payload });
+      return Promise.resolve({ ok: true });
+    } };
+  roomApi._ui.session = s;
+  try {
+    const ans = { id: "g-park-love", seat_id: "guest-1",
+      audience: "group", relayed: true,
+      answerText: "parked: what is love — back after " +
+        "this topic" };
+    roomApi.processTypedAnswers([ans]);
+    roomApi.processTypedAnswers([ans]); /* replay dedupes */
+    assert.equal(s.myFlowQuestions.length, 1);
+    assert.equal(s.myFlowQuestions[0].text, "what is love");
+    assert.equal(s.myFlowQuestions[0].status, "parked");
+    assert.deepEqual(
+      (s.flowGroupQuestions || []).map(
+        (q) => [q.text, q.status]),
+      [["what is love", "parked"]],
+      "visible in the broadcast group queue Respond renders");
+    assert.ok(posts.some((p) => p.kind === "flow-ledger" &&
+      p.payload.questions.some(
+        (q) => q.text === "what is love" &&
+          q.status === "parked")),
+      "parked entry broadcast to every phone");
+  } finally {
+    roomApi._ui.session = null;
+  }
+});
+
 test("wrap-up list: voice/text per person plus parked text", () => {
   const esc = (v) => String(v == null ? "" : v)
     .replace(/&/g, "&amp;").replace(/</g, "&lt;")
@@ -184,9 +216,7 @@ test("follow-up preselect works for audience, Veiled gated", () => {
 });
 
 test("Respond drawer UI: no inner disclosure, To+Send row, clear", () => {
-  const css = fs.readFileSync(
-    "app/css/components/03-scene-sentinel-layout-editor.css",
-    "utf8");
+  const css = (fs.readFileSync("app/css/components/03a-sentinel-gibberwear-layout-editor.css", "utf8") + fs.readFileSync("app/css/components/03b-room-drawers-respond-consent.css", "utf8"));
   assert.ok(!room.includes("data-room-respond-disclosure"),
     "disclosure inside drawer removed");
   assert.ok(!room.includes('">Private question</button>'),
@@ -218,9 +248,7 @@ test("Respond drawer UI: no inner disclosure, To+Send row, clear", () => {
 });
 
 test("Respond transcript typewriter paper above composer", () => {
-  const css = fs.readFileSync(
-    "app/css/components/03-scene-sentinel-layout-editor.css",
-    "utf8");
+  const css = (fs.readFileSync("app/css/components/03a-sentinel-gibberwear-layout-editor.css", "utf8") + fs.readFileSync("app/css/components/03b-room-drawers-respond-consent.css", "utf8"));
   const respond = room.indexOf("function respondHtml");
   const feed = room.indexOf("data-room-respond-transcript", respond);
   const compose = room.indexOf("data-room-respond-surface", respond);
@@ -244,6 +272,11 @@ test("Respond transcript typewriter paper above composer", () => {
     "fits screen, no drawer scroll, others stay put");
   assert.ok(room.includes("never bump tabs/compose/Send off"),
     "drag capped so nothing leaves screen");
+  assert.ok(css.includes("#safetyDialog .gw-link-log{max-height:88px") &&
+    css.includes("#safetyDialog .sx-respond-transcript .gw-link-log") &&
+    css.includes("max-height:none;overflow:visible"),
+    "Respond feed escapes the generic 88px nested-scroller cap " +
+    "(ID specificity), history pane is the one typewriter scroller");
 });
 
 test("Respond: one horizontal tab row, five fields", () => {
@@ -278,9 +311,7 @@ test("Respond: one horizontal tab row, five fields", () => {
   assert.ok(room.includes("transcriptHtml(s, tab)") &&
     room.includes('e.source === "Steward alone (only you)"'),
     "transcript on Message, Steward-alone only there");
-  const css = fs.readFileSync(
-    "app/css/components/03-scene-sentinel-layout-editor.css",
-    "utf8");
+  const css = (fs.readFileSync("app/css/components/03a-sentinel-gibberwear-layout-editor.css", "utf8") + fs.readFileSync("app/css/components/03b-room-drawers-respond-consent.css", "utf8"));
   assert.ok(css.includes(".sx-respond-tabs{display:flex"),
     "horizontal tab row");
 });
@@ -307,8 +338,7 @@ test("Transcript drag-resize handle, no Expand button", () => {
   assert.ok(room.includes("data-room-transcript-resize") &&
     room.includes("ui._transcriptH"),
     "drag handle, height sticks across renders");
-  const css = fs.readFileSync(
-    "app/css/components/03-scene-sentinel-layout-editor.css", "utf8");
+  const css = (fs.readFileSync("app/css/components/03a-sentinel-gibberwear-layout-editor.css", "utf8") + fs.readFileSync("app/css/components/03b-room-drawers-respond-consent.css", "utf8"));
   assert.ok(css.includes(".sx-transcript-resize{position:absolute;right:2px;bottom:2px") &&
     css.includes("cursor:nwse-resize") &&
     !css.includes(".sx-transcript-expand") &&
@@ -319,8 +349,7 @@ test("Transcript drag-resize handle, no Expand button", () => {
 });
 
 test("Other tabs: history in transcript space, not above textbox", () => {
-  const synth = fs.readFileSync(
-    "app/js/modules/10h11-sentinel-synthesis.js", "utf8");
+  const synth = roomSource();
   assert.ok(room.includes('zone === "history"') &&
     room.includes('zone === "entry"'),
     "moment/commitment split history from entry");
@@ -333,4 +362,43 @@ test("Other tabs: history in transcript space, not above textbox", () => {
   const surface = room.indexOf("data-room-respond-surface", respond);
   assert.ok(hist > respond && surface > hist,
     "history pane above entry surface");
+});
+
+test("Enter sends, Shift+Enter newline, IME guard", () => {
+  // Jason, 2026-12-23 00:26: all Respond compose
+  // fields. Source pins on the wire keydown handler.
+  const wire = fs.readFileSync(
+    "app/js/modules/10h41-sentinel-wire.js", "utf8");
+  assert.match(wire,
+    /ev\.key !== "Enter" \|\| ev\.shiftKey \|\|\s*ev\.isComposing \|\| ev\.keyCode === 229/,
+    "Shift+Enter newline; IME Enter never sends");
+  for (const [field, btn] of [
+    ["data-room-facilitator-text", "data-room-send-message"],
+    ["data-flow-commitment-text",
+      "data-flow-record-commitment"],
+    ["data-carryback-text", "data-carryback-add"],
+    ["data-decision-input-text",
+      "data-decision-input-send"]]) {
+    assert.ok(wire.includes(
+      'ev.target.matches("[' + field + ']")') &&
+      wire.includes('"[' + btn + ']"'),
+      field + " Enter -> " + btn);
+  }
+  assert.match(wire, /ev\.preventDefault\(\);\s*btn\.click\(\)/,
+    "Enter clicks the field's send button");
+  assert.match(wire,
+    /ev\.target\.matches\("\[data-conv-changed-text\]"\)/,
+    "moment because-text Enter handled (focus markers)");
+});
+
+test("Respond Voice button hidden in Discord mode", () => {
+  const src = fs.readFileSync(
+    "app/js/modules/10h18-sentinel-respond-render.js",
+    "utf8");
+  assert.match(src,
+    /ui\._voiceTransport === "livekit" \|\|\s*ui\.pairVoice \|\| ui\.voiceHelp/,
+    "Voice only LiveKit or ending live private voice");
+  assert.equal(
+    (src.match(/data-room-send-message-voice/g) || [])
+      .length, 1, "one Voice button home");
 });

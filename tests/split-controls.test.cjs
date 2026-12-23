@@ -1,9 +1,10 @@
 "use strict"; const assert=require("node:assert"); const fs=require("node:fs");
+const { roomSource } = require("./helpers/family-source.cjs");
 const room=require("../app/js/modules/10h-sentinel-room.js");
 function host(n){const s=new room.Session("host");s.hostId=s.me;s.info={distribution:"everyone",sharing:{maxAudience:"group"},skin:"questcapades"};
 s.agenda=room.normalizeAgenda({topicIds:["t1"],topics:[{id:"t1",label:"One"}]});s.questions=room.agendaQuestions(s.agenda);
 const self=s.member(s.me);self.admitted=true;self.share=room.normalizeShareConsent({audience:"group",scope:"agenda",seq:1},s.info);
-for(let i=1;i<n;i++){const m=s.member("g"+i);m.admitted=true;m.share=room.normalizeShareConsent({audience:"group",scope:"agenda",seq:1},s.info);}return s;}
+for(let i=1;i<n;i++){const m=s.member("g"+i);m.admitted=true;m.share=room.normalizeShareConsent({audience:"group",scope:"agenda",seq:1,detailFields:["ageLocation"]},s.info);}return s;}
 const h=host(13);
 // viewpoint scores: g1..g12 spread -90..90
 for(let i=1;i<=12;i++)h.members["g"+i].ratings={t1:{advocacy:{self:-90+(i-1)*16}}};
@@ -22,6 +23,6 @@ assert.strictEqual(age.splitPrimary,"age");
 assert.ok(age.groups[0].memberIds.includes("g1")&&!age.groups[0].memberIds.includes("g12"));
 // size clamp + UI controls present
 assert.strictEqual(room.planBreakoutGroups(h,99,{}).size,20);
-const src=fs.readFileSync("app/js/modules/10h-sentinel-room.js","utf8");
+const src=roomSource();
 for(const k of ["data-room-split-primary","data-room-split-mix","data-room-split-size","Age / cognitive","Complementary","Same viewpoint"])assert.ok(src.includes(k),k);
 console.log("split-controls ok");

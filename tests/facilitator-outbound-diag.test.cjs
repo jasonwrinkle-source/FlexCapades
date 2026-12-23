@@ -4,8 +4,9 @@
 // the queue silent. Reworked onto current main 2026-12-21: watchdog
 // routes through the timer manager (sxTimers), never a raw timer.
 const fs = require("fs");
+const { roomSource } = require("./helpers/family-source.cjs");
 const assert = require("assert");
-const src = fs.readFileSync("app/js/modules/10h-sentinel-room.js", "utf8");
+const src = roomSource();
 for (const state of ["queued", "synthesizing", "synthesized",
     "playing", "played-local", "published-unconfirmed",
     "local-only", "failed", "stalled"])
@@ -59,7 +60,7 @@ console.log("facilitator-outbound-diag PASS");
 // untimed transcript. Single-flight start, capability_spent
 // reissues, monitor unless agent track actually subscribed,
 // honest hearing states, timestamped interspersed feed.
-assert(src.includes("if (b.starting) return b.starting"),
+assert(src.includes("if (b.starting) {"),
   "bridge start single-flight");
 assert(src.includes('code === "capability_spent"'),
   "spent capability reissues");
@@ -81,20 +82,30 @@ assert(src.includes("e.atMs - y.atMs") ||
 // retries once, desktop drawer tabs viewport-bound vh rail.
 assert(src.includes('"facilitator-whole"'),
   "bridge seat distinct from worker agent seat");
-assert(src.includes("connection cancelled"),
-  "cancelled connection retries once");
+assert(src.includes("signalFailed"),
+  "signal websocket failure retries once");
+assert(src.includes("could not reach LiveKit"),
+  "signal failure named plainly");
+assert(src.includes("ui._lkSetupDraft.open = true"),
+  "signal failure opens LiveKit setup recovery");
 const php = fs.readFileSync(
   "site-tree/public_html/hosted/api/voice-token.php", "utf8");
 assert(php.includes("'facilitator-' . $row['scope']"),
   "bridge token identity facilitator-scope");
-const css = fs.readFileSync(
-  "app/css/components/03-scene-sentinel-layout-editor.css",
-  "utf8");
-for (const top of ["10vh", "26vh", "42vh", "58vh", "74vh"])
+const css = (fs.readFileSync("app/css/components/03a-sentinel-gibberwear-layout-editor.css", "utf8") + fs.readFileSync("app/css/components/03b-room-drawers-respond-consent.css", "utf8"));
+for (const top of ["16.66dvh", "33.33dvh", "50dvh", "66.66dvh",
+                   "83.33dvh"])
   assert(css.includes("top:" + top), "tab rail in viewport " + top);
 assert(!css.includes("calc(46% + 380px)"),
   "transcript tab not below viewport");
-assert(css.includes("Mobile is just tabs, not a drawer"),
-  "mobile tab bar model");
-assert(css.includes("bottom:0") && css.includes("16.66vw"),
-  "mobile all tabs in bottom bar");
+assert(css.includes("Mobile tabs right side (Jason, 2026-12-22)"),
+  "mobile right-edge tab rail model");
+assert(css.includes("height:16.66dvh") &&
+  css.includes(".checkin-drawer-handle{top:83.33dvh}"),
+  "mobile all tabs in right rail");
+
+// 2026-12-22 live 1849: Start did nothing — a hung join left
+// b.starting set forever and every later tap returned it silently.
+assert(src.includes("bridge_start_timeout"), "hung bridge start times out");
+assert(src.includes("Starting facilitator voice…"), "starting state visible on button");
+assert(src.includes("bridge_start_superseded"), "late join after timeout cannot resurrect bridge");

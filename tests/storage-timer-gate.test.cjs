@@ -16,73 +16,12 @@
 // Clears are not gated: convention is native clearTimeout/
 // clearInterval stay (same id pool, works for TimerManager ids);
 // TimerManager.clear/t.clear remain where already used.
-const { readdirSync, readFileSync, statSync } = require('node:fs');
-const { join } = require('node:path');
+const { readFileSync } = require('node:fs');
 const vm = require('node:vm');
 const assert = require('node:assert/strict');
 const test = require('node:test');
-
-const GENERATED = new Set([
-  'app/js/layout-editor.js', 'app/js/skin-loader.js',
-  'app/js/view-nav.js', 'app/js/scene-sentinel.js',
-  'app/js/docs-skin.js'
-]);
-
-function jsFiles(dir) {
-  const out = [];
-  for (const name of readdirSync(dir)) {
-    const p = join(dir, name);
-    if (statSync(p).isDirectory()) out.push(...jsFiles(p));
-    else if (name.endsWith('.js') && !GENERATED.has(p)) out.push(p);
-  }
-  return out;
-}
-
-// Blank out comments and string/template literal text (keeping
-// newlines and template ${} code) so mentions in prose or copy
-// never count as call sites.
-function stripCommentsAndStrings(src) {
-  const out = src.split('');
-  const blank = (i) => { if (out[i] !== '\n') out[i] = ' '; };
-  let i = 0;
-  const stack = []; // {type:'template'} | {type:'expr', depth}
-  while (i < src.length) {
-    const c = src[i], d = src[i + 1] || '';
-    const top = stack[stack.length - 1];
-    if (top && top.type === 'template') {
-      if (c === '\\') { blank(i); blank(i + 1); i += 2; continue; }
-      if (c === '`') { blank(i); stack.pop(); i++; continue; }
-      if (c === '$' && d === '{') { blank(i); blank(i + 1); stack.push({ type: 'expr', depth: 1 }); i += 2; continue; }
-      blank(i); i++; continue;
-    }
-    if (c === '/' && d === '/') {
-      while (i < src.length && src[i] !== '\n') blank(i++);
-      continue;
-    }
-    if (c === '/' && d === '*') {
-      blank(i); blank(i + 1); i += 2;
-      while (i < src.length && !(src[i] === '*' && src[i + 1] === '/')) blank(i++);
-      if (i < src.length) { blank(i); blank(i + 1); i += 2; }
-      continue;
-    }
-    if (c === '"' || c === "'") {
-      blank(i++);
-      while (i < src.length && src[i] !== c && src[i] !== '\n') {
-        if (src[i] === '\\') { blank(i); if (i + 1 < src.length) blank(i + 1); i += 2; }
-        else blank(i++);
-      }
-      if (i < src.length && src[i] === c) blank(i++);
-      continue;
-    }
-    if (c === '`') { blank(i); stack.push({ type: 'template' }); i++; continue; }
-    if (top && top.type === 'expr') {
-      if (c === '{') top.depth++;
-      else if (c === '}' && --top.depth === 0) { blank(i); stack.pop(); i++; continue; }
-    }
-    i++;
-  }
-  return out.join('');
-}
+const { jsFiles, stripCommentsAndStrings } =
+  require('./helpers/source-scan.cjs');
 
 const STORAGE_CALL =
   /(?<![\w$.])(?:window\.)?(?:localStorage|sessionStorage)\s*\.\s*(?:getItem|setItem|removeItem|clear|key)\s*\(/g;
@@ -96,8 +35,9 @@ const TIMER_REF = /(?<![\w$.])(?:window\.)?(?:setTimeout|setInterval)\b/g;
 // which reaches localStorage through a resolved reference, so it
 // has no direct window.localStorage call sites to allowlist.
 const STORAGE_ALLOWLIST = {
+  'app/js/modules/10h12-sentinel-arrange.js': 3,
   'app/js/scene-sentinel/01-checkin.js': 3,
-  'app/js/scene-sentinel/02-watch-link.js': 3,
+  'app/js/scene-sentinel/02a-watch-journal-drawers.js': 3,
   'app/js/shell-head.js': 8
 };
 
@@ -110,23 +50,38 @@ const TIMER_ALLOWLIST = {
   'app/js/layout-editor/05-actuators-autofit.js': 4,
   'app/js/modules/01-dispatcher.js': 5,
   'app/js/modules/03e-map-paint.js': 4,
-  'app/js/modules/05b4-conversational-cartography.js': 1,
-  'app/js/modules/06c-converter-pipeline.js': 5,
-  'app/js/modules/06c0-sync-card.js': 2,
-  'app/js/modules/06d1-export-dialog.js': 1,
+  'app/js/modules/05b4b-cartography-answer-lookback.js': 1,
+  'app/js/modules/06c0a-sync-card-parse-merge.js': 2,
+  'app/js/modules/06ca-fetlife-stage.js': 2,
+  'app/js/modules/06cc-sentinel-share.js': 2,
+  'app/js/modules/06cd-import-dispatch.js': 1,
+  'app/js/modules/06d1a-export-dialog-opener.js': 1,
   'app/js/modules/06d4-card-deck.js': 2,
   'app/js/modules/06d5-talk-ui.js': 2,
   'app/js/modules/10a-init-queue.js': 1,
   'app/js/modules/10b-ai-byok-core.js': 3,
   'app/js/modules/10c-scribe-story-gen.js': 2,
-  'app/js/modules/10d-scribe-tts-narration.js': 2,
-  'app/js/modules/10e-setter-ai-byok.js': 7,
-  'app/js/modules/10f-guided-socratic.js': 1,
+  'app/js/modules/10d2-scribe-tts-playback.js': 2,
+  'app/js/modules/10e-setter-ai-byok.js': 3,
+  'app/js/modules/10e0a-neg-guide-generate.js': 1,
+  'app/js/modules/10e1-steward-room.js': 3,
+  'app/js/modules/10fb-guided-socratic-synthesis-ui.js': 1,
   'app/js/modules/10g-cast-builder-evaluate.js': 2,
-  'app/js/modules/10h-sentinel-room.js': 14,
+  'app/js/modules/10h12-sentinel-arrange.js': 1,
+  'app/js/modules/10h15-sentinel-livekit.js': 7,
+  'app/js/modules/10h29-sentinel-reason-render.js': 1,
+  'app/js/modules/10h38-sentinel-session.js': 1,
+  'app/js/modules/10h40-sentinel-join.js': 1,
+  'app/js/modules/10h41-sentinel-wire.js': 1,
+  'app/js/modules/10h43-sentinel-mcp-binding.js': 1,
+  'app/js/modules/10h48-sentinel-start-lookup-join.js': 1,
+  'app/js/modules/10h55-sentinel-live-core.js': 2,
+  'app/js/modules/10h55a-sentinel-ix-cards.js': 3,
+  'app/js/modules/10h56-sentinel-wiring-a.js': 4,
   'app/js/modules/10i-accessibility.js': 4,
-  'app/js/scene-sentinel/02-watch-link.js': 2,
-  'app/js/scene-sentinel/03-guide.js': 1,
+  'app/js/scene-sentinel/02a-watch-journal-drawers.js': 1,
+  'app/js/scene-sentinel/02b-watch-mic-ble-link.js': 1,
+  'app/js/scene-sentinel/03a-guide-parse-playback.js': 1,
   'app/js/shell-boot.js': 1,
   'app/js/shell-overlay.js': 4,
   'app/js/shell-runtime.js': 6,

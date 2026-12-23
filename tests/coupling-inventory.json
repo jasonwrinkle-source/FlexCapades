@@ -1,0 +1,4452 @@
+{
+ "generated": "2026-12-22",
+ "lineage": "build 1437 + coupling freeze (Phase 4)",
+ "filesScanned": 280,
+ "totals": {
+  "windowDunder": {
+   "names": 196,
+   "refs": 611
+  },
+  "globalThisDunder": {
+   "names": 67,
+   "refs": 142
+  },
+  "customWindow": {
+   "names": 92,
+   "refs": 402
+  },
+  "sxMembers": {
+   "names": 414,
+   "refs": 3411
+  },
+  "sxAliasRefs": 9,
+  "registryNames": 216,
+  "exportsMapKeys": 32,
+  "dynamicDunderSites": 5
+ },
+ "frozen": {
+  "windowDunder": {
+   "__SEXCAPADES_AGE_BLOCKED": [
+    "app/js/shell-head.js"
+   ],
+   "__SEXCAPADES_LAYOUT": [
+    "app/js/shell-head.js"
+   ],
+   "__SEXCAPADES_LAYOUT_API": [],
+   "__SEXCAPADES_LAYOUT_BUNDLES": [
+    "app/js/shell-head.js"
+   ],
+   "__SEXCAPADES_LAYOUT_DEFAULTS": [
+    "app/js/shell-head.js"
+   ],
+   "__SEXCAPADES_LAYOUT_FROM_URL": [
+    "app/js/shell-head.js"
+   ],
+   "__SEXCAPADES_LAYOUT_ROUTE": [
+    "app/js/shell-head.js"
+   ],
+   "__SEXCAPADES_LAYOUT_TEST": [
+    "app/js/layout-editor/06-capsules-transfer-sync.js"
+   ],
+   "__SEXCAPADES_LAYOUT_UI": [
+    "app/js/layout-editor/05-actuators-autofit.js"
+   ],
+   "__SEXCAPADES_MEMORY_ONLY": [
+    "app/js/shell-head.js"
+   ],
+   "__SEXCAPADES_START_ROUTE": [
+    "app/js/shell-head.js"
+   ],
+   "__SEXCAPADES_SYNC_ENGINE": [
+    "app/js/modules/05b1-sync-compute.js"
+   ],
+   "__SEXCAPADES_TOPIC_CATALOG": [],
+   "__SX_ACTIVE_SKIN": [],
+   "__SX_ALLOW_DOM_FALLBACK": [],
+   "__SX_CHANGED_MIND": [
+    "app/js/modules/10h6-changed-mind.js"
+   ],
+   "__SX_DOC_SKIN": [],
+   "__SX_GATE_SKINS": [
+    "app/js/skin-catalog.js"
+   ],
+   "__SX_GROUP_CARRYOVER": [],
+   "__SX_GROUP_CONSENT_CHARTER": [
+    "app/js/modules/10h5-group-consent-charter.js"
+   ],
+   "__SX_GW_ACTIVE": [],
+   "__SX_HOSTNAME_SKINS": [
+    "app/js/skin-catalog.js"
+   ],
+   "__SX_INJECT_PRELOAD": [
+    "app/js/skin-catalog.js"
+   ],
+   "__SX_PITCHER_BANK": [],
+   "__SX_RENDER_SKIN_MENU": [
+    "app/js/skin-catalog.js"
+   ],
+   "__SX_RESEARCH_FOR_TOPIC": [],
+   "__SX_RESOLVE_SKIN": [
+    "app/js/skin-catalog.js"
+   ],
+   "__SX_RESPONSA_APPEND_BRIEF": [
+    "app/js/skin-catalog.js"
+   ],
+   "__SX_RESPONSA_APPEND_ROSTER_BRIEF": [
+    "app/js/skin-catalog.js"
+   ],
+   "__SX_RESPONSA_BRIEF": [
+    "app/js/skin-catalog.js"
+   ],
+   "__SX_RESPONSA_BRIEF_TEXT": [
+    "app/js/skin-catalog.js"
+   ],
+   "__SX_RESPONSA_CLEAR_CONTEXT": [
+    "app/js/skin-catalog.js"
+   ],
+   "__SX_RESPONSA_CONTEXTS": [
+    "app/js/skin-catalog.js"
+   ],
+   "__SX_RESPONSA_GET_CONTEXT": [
+    "app/js/skin-catalog.js"
+   ],
+   "__SX_RESPONSA_GET_MODE_CHOICE": [
+    "app/js/skin-catalog.js"
+   ],
+   "__SX_RESPONSA_MODE_LABELS": [
+    "app/js/skin-catalog.js"
+   ],
+   "__SX_RESPONSA_RATING_KEY": [
+    "app/js/skin-catalog.js"
+   ],
+   "__SX_RESPONSA_RENDER_CONTEXT_PICKER": [
+    "app/js/skin-catalog.js"
+   ],
+   "__SX_RESPONSA_RENDER_MODE_CHIP": [
+    "app/js/skin-catalog.js"
+   ],
+   "__SX_RESPONSA_ROSTER_BRIEF_TEXT": [
+    "app/js/skin-catalog.js"
+   ],
+   "__SX_RESPONSA_SET_CONTEXT": [
+    "app/js/skin-catalog.js"
+   ],
+   "__SX_RESPONSA_SET_MODE_CHOICE": [
+    "app/js/skin-catalog.js"
+   ],
+   "__SX_RESPONSA_STORAGE_KEY": [
+    "app/js/skin-catalog.js"
+   ],
+   "__SX_RESPONSA_SUGGEST_MODE": [
+    "app/js/skin-catalog.js"
+   ],
+   "__SX_SCRIBE": [],
+   "__SX_SENTINEL_AGENDA": [
+    "app/js/modules/10h2-sentinel-agenda.js"
+   ],
+   "__SX_SENTINEL_AGENDA_CORE": [
+    "app/js/modules/10h2a-sentinel-agenda-core.js"
+   ],
+   "__SX_SENTINEL_AGENDA_MARKERS": [
+    "app/js/modules/10h2b-sentinel-agenda-markers.js"
+   ],
+   "__SX_SENTINEL_AGENDA_PLAY": [
+    "app/js/modules/10h14-sentinel-agenda-play.js"
+   ],
+   "__SX_SENTINEL_AGENDA_PREVIEW": [
+    "app/js/modules/10h2d-sentinel-agenda-preview.js"
+   ],
+   "__SX_SENTINEL_AGENDA_PROTOCOL_CONFIG": [
+    "app/js/modules/10h2e-sentinel-agenda-protocol-config.js"
+   ],
+   "__SX_SENTINEL_AGENDA_SUGGESTED": [
+    "app/js/modules/10h2c-sentinel-agenda-suggested.js"
+   ],
+   "__SX_SENTINEL_ARRANGE": [
+    "app/js/modules/10h12-sentinel-arrange.js"
+   ],
+   "__SX_SENTINEL_BREAKOUT": [
+    "app/js/modules/10h10-sentinel-breakout.js"
+   ],
+   "__SX_SENTINEL_BREAKOUT_RENDER": [
+    "app/js/modules/10h27-sentinel-breakout-render.js"
+   ],
+   "__SX_SENTINEL_BUILD_UI_DEVICE": [
+    "app/js/modules/10h47-sentinel-build-ui-device.js"
+   ],
+   "__SX_SENTINEL_CANONICAL": [
+    "app/js/modules/10h32-sentinel-canonical.js"
+   ],
+   "__SX_SENTINEL_CAPTIONS_BREAKOUT": [
+    "app/js/modules/10h54-sentinel-captions-breakout.js"
+   ],
+   "__SX_SENTINEL_COLLECT_AGENDA": [
+    "app/js/modules/10h39-sentinel-collect-agenda.js"
+   ],
+   "__SX_SENTINEL_CONFIG": [
+    "app/js/modules/10h36-sentinel-config.js"
+   ],
+   "__SX_SENTINEL_CONSENT_RENDER": [
+    "app/js/modules/10h30-sentinel-consent-render.js"
+   ],
+   "__SX_SENTINEL_CRYPTO": [
+    "app/js/modules/10h8-sentinel-crypto.js"
+   ],
+   "__SX_SENTINEL_DOOR": [
+    "app/js/modules/10h1-sentinel-door.js"
+   ],
+   "__SX_SENTINEL_EXPORT_API": [
+    "app/js/modules/10h60-sentinel-export-api.js"
+   ],
+   "__SX_SENTINEL_FLOOR_ACTIONS": [
+    "app/js/modules/10h52-sentinel-floor-actions.js"
+   ],
+   "__SX_SENTINEL_FLOOR_RENDER": [
+    "app/js/modules/10h22-sentinel-floor-render.js"
+   ],
+   "__SX_SENTINEL_FLOW": [
+    "app/js/modules/10h42-sentinel-flow.js"
+   ],
+   "__SX_SENTINEL_FOCUS_ADVANCE": [
+    "app/js/modules/10h49-sentinel-focus-advance.js"
+   ],
+   "__SX_SENTINEL_FOLLOWUP_MCP_RENDER": [
+    "app/js/modules/10h31-sentinel-followup-mcp-render.js"
+   ],
+   "__SX_SENTINEL_FOLLOWUP_PAUSE_LLM": [
+    "app/js/modules/10h53-sentinel-followup-pause-llm.js"
+   ],
+   "__SX_SENTINEL_GROUP_OVERLAY_RENDER": [
+    "app/js/modules/10h24-sentinel-group-overlay-render.js"
+   ],
+   "__SX_SENTINEL_GUIDE_RENDER": [
+    "app/js/modules/10h16-sentinel-guide-render.js"
+   ],
+   "__SX_SENTINEL_HELPERS": [
+    "app/js/modules/10h0-sentinel-helpers.js"
+   ],
+   "__SX_SENTINEL_HOST_ASSIGNMENT": [
+    "app/js/modules/10h44-sentinel-host-assignment.js"
+   ],
+   "__SX_SENTINEL_IDENTITY_RENDER": [
+    "app/js/modules/10h28-sentinel-identity-render.js"
+   ],
+   "__SX_SENTINEL_IX_CARDS": [
+    "app/js/modules/10h55a-sentinel-ix-cards.js"
+   ],
+   "__SX_SENTINEL_JOIN": [
+    "app/js/modules/10h40-sentinel-join.js"
+   ],
+   "__SX_SENTINEL_LIVEKIT": [
+    "app/js/modules/10h15-sentinel-livekit.js"
+   ],
+   "__SX_SENTINEL_LIVE_CORE": [
+    "app/js/modules/10h55-sentinel-live-core.js"
+   ],
+   "__SX_SENTINEL_LIVE_PANELS": [
+    "app/js/modules/10h23-sentinel-live-panels.js"
+   ],
+   "__SX_SENTINEL_LOST_PULSE": [
+    "app/js/modules/10h51-sentinel-lost-pulse.js"
+   ],
+   "__SX_SENTINEL_MCP_BINDING": [
+    "app/js/modules/10h43-sentinel-mcp-binding.js"
+   ],
+   "__SX_SENTINEL_MEMBERS_RENDER": [
+    "app/js/modules/10h20-sentinel-members-render.js"
+   ],
+   "__SX_SENTINEL_OWN_PROFILE": [
+    "app/js/modules/10h46a-sentinel-own-profile.js"
+   ],
+   "__SX_SENTINEL_OWN_PROFILE_PREREG": [
+    "app/js/modules/10h46-sentinel-own-profile-prereg.js"
+   ],
+   "__SX_SENTINEL_PREREGISTRATION": [
+    "app/js/modules/10h46b-sentinel-preregistration.js"
+   ],
+   "__SX_SENTINEL_PROFILE_SYNC": [
+    "app/js/modules/10h37-sentinel-profile-sync.js"
+   ],
+   "__SX_SENTINEL_PROMPT_TEXT": [
+    "app/js/modules/10h35-sentinel-prompt-text.js"
+   ],
+   "__SX_SENTINEL_PULSE_RENDER": [
+    "app/js/modules/10h25-sentinel-pulse-render.js"
+   ],
+   "__SX_SENTINEL_REASON_ACTIONS": [
+    "app/js/modules/10h34-sentinel-reason-actions.js"
+   ],
+   "__SX_SENTINEL_REASON_RENDER": [
+    "app/js/modules/10h29-sentinel-reason-render.js"
+   ],
+   "__SX_SENTINEL_RECEIPT": [
+    "app/js/modules/10h3-sentinel-receipt.js"
+   ],
+   "__SX_SENTINEL_RESPOND_RENDER": [
+    "app/js/modules/10h18-sentinel-respond-render.js"
+   ],
+   "__SX_SENTINEL_SESSION": [
+    "app/js/modules/10h38-sentinel-session.js"
+   ],
+   "__SX_SENTINEL_SHARE_COMMENT_PRIVATE": [
+    "app/js/modules/10h50-sentinel-share-comment-private.js"
+   ],
+   "__SX_SENTINEL_SHARE_CONSENT": [
+    "app/js/modules/10h9-sentinel-share-consent.js"
+   ],
+   "__SX_SENTINEL_SHARING_RENDER": [
+    "app/js/modules/10h21-sentinel-sharing-render.js"
+   ],
+   "__SX_SENTINEL_START_LOOKUP_JOIN": [
+    "app/js/modules/10h48-sentinel-start-lookup-join.js"
+   ],
+   "__SX_SENTINEL_SYNTHESIS": [
+    "app/js/modules/10h11-sentinel-synthesis.js"
+   ],
+   "__SX_SENTINEL_TABLETOP_RENDER": [
+    "app/js/modules/10h26-sentinel-tabletop-render.js"
+   ],
+   "__SX_SENTINEL_TRANSCRIPT_RENDER": [
+    "app/js/modules/10h17-sentinel-transcript-render.js"
+   ],
+   "__SX_SENTINEL_VOICE_NUDGE_COUNTERS": [
+    "app/js/modules/10h45-sentinel-voice-nudge-counters.js"
+   ],
+   "__SX_SENTINEL_VOICE_RENDER": [
+    "app/js/modules/10h19-sentinel-voice-render.js"
+   ],
+   "__SX_SENTINEL_VOICE_RUNTIME": [
+    "app/js/modules/10h13-sentinel-voice-runtime.js"
+   ],
+   "__SX_SENTINEL_WHISPER_TABLETOP": [
+    "app/js/modules/10h33-sentinel-whisper-tabletop.js"
+   ],
+   "__SX_SENTINEL_WIRE": [
+    "app/js/modules/10h41-sentinel-wire.js"
+   ],
+   "__SX_SENTINEL_WIRING_A": [
+    "app/js/modules/10h56-sentinel-wiring-a.js"
+   ],
+   "__SX_SENTINEL_WIRING_B": [
+    "app/js/modules/10h57-sentinel-wiring-b.js"
+   ],
+   "__SX_SENTINEL_WIRING_C": [
+    "app/js/modules/10h58-sentinel-wiring-c.js"
+   ],
+   "__SX_SENTINEL_WIRING_D": [
+    "app/js/modules/10h59-sentinel-wiring-d.js"
+   ],
+   "__SX_SET_INITIAL_TITLE": [
+    "app/js/skin-catalog.js"
+   ],
+   "__SX_SKINS": [
+    "app/js/skin-catalog.js"
+   ],
+   "__SX_SKIN_CLUSTERS": [
+    "app/js/skin-catalog.js"
+   ],
+   "__SX_SKIN_FOR_HOSTNAME": [
+    "app/js/skin-catalog.js"
+   ],
+   "__SX_SKIN_FROM_URL": [
+    "app/js/skin-catalog.js"
+   ],
+   "__SX_SKIN_IDS": [
+    "app/js/skin-catalog.js"
+   ],
+   "__SX_SKIN_PREFIX": [],
+   "__SX_SKIN_PREFIX_FOR": [
+    "app/js/skin-catalog.js"
+   ],
+   "__SX_SKIN_SUBDOMAIN": [
+    "app/js/skin-catalog.js"
+   ],
+   "__SX_SOCRATIC_REQUEST_TIMEOUT_MS": [],
+   "__SX_STRIP_RESPONSA": [
+    "app/js/skin-catalog.js"
+   ],
+   "__SX_TARGET_SKIN": [
+    "app/js/skin-catalog.js"
+   ],
+   "__SX_TERMS": [],
+   "__loadPdfLibs": [
+    "app/js/shell-runtime.js"
+   ],
+   "__loadQrScanner": [
+    "app/js/shell-runtime.js"
+   ],
+   "__loadScriptOnce": [
+    "app/js/shell-runtime.js"
+   ],
+   "__sexcapades": [],
+   "__sxAiByokCore": [],
+   "__sxAnnealRunning": [
+    "app/js/layout-editor/02-deknotter-anneal.js"
+   ],
+   "__sxAutofitLast": [
+    "app/js/layout-editor/05-actuators-autofit.js"
+   ],
+   "__sxAutofitOnGateDismiss": [
+    "app/js/layout-editor/05-actuators-autofit.js"
+   ],
+   "__sxBootChunkPaint": [
+    "app/js/shell-boot.js"
+   ],
+   "__sxBootFileKey": [
+    "app/js/shell-boot.js"
+   ],
+   "__sxBootFinish": [
+    "app/js/shell-boot.js"
+   ],
+   "__sxBootProgress": [
+    "app/js/shell-boot.js"
+   ],
+   "__sxBootStageLabel": [
+    "app/js/shell-boot.js"
+   ],
+   "__sxBootStreamActive": [
+    "app/js/shell-boot.js"
+   ],
+   "__sxBootStreamDone": [
+    "app/js/shell-boot.js"
+   ],
+   "__sxBootStreamKey": [
+    "app/js/shell-boot.js"
+   ],
+   "__sxBootStreamKeys": [
+    "app/js/shell-boot.js"
+   ],
+   "__sxBootStreamProgress": [
+    "app/js/shell-boot.js"
+   ],
+   "__sxBootStreamStart": [
+    "app/js/shell-boot.js"
+   ],
+   "__sxCastBuilder": [
+    "app/js/modules/10g-cast-builder-evaluate.js"
+   ],
+   "__sxCastBuilderEvaluateCore": [
+    "app/js/modules/10g1-cast-builder-evaluate-core.js"
+   ],
+   "__sxCastBuilderGroupBuilder": [
+    "app/js/modules/10g0-cast-builder-group-builder.js"
+   ],
+   "__sxCastBuilderHost": [
+    "app/js/modules/05b1ab-sync-metrics-group-play-reveal.js"
+   ],
+   "__sxClearReasonWeight": [
+    "app/js/modules/02j-profile-state.js"
+   ],
+   "__sxConversationHistory": [
+    "app/js/modules/02j2-conversation-history.js"
+   ],
+   "__sxCrossingMeasure": [],
+   "__sxCrossingStagedCloud": [],
+   "__sxDialog": [],
+   "__sxErrLog": [
+    "app/js/shell-boot.js",
+    "app/js/shell-head.js"
+   ],
+   "__sxErrQueue": [
+    "app/js/shell-head.js"
+   ],
+   "__sxFirstMapPaint": [
+    "app/js/modules/03e-map-paint.js"
+   ],
+   "__sxFocusBranch": [],
+   "__sxFocusNode": [],
+   "__sxGateLastDismiss": [
+    "app/js/shell-overlay.js"
+   ],
+   "__sxGetActiveNodeKey": [
+    "app/js/layout-editor/04b-metrics-overlap-overlay-scores.js"
+   ],
+   "__sxGetReasonWeights": [
+    "app/js/modules/02j-profile-state.js"
+   ],
+   "__sxGetScribeIllustration": [
+    "app/js/modules/05bb-scribe-match-data.js"
+   ],
+   "__sxGetSkin": [],
+   "__sxGuidedSocratic": [
+    "app/js/modules/10fb-guided-socratic-synthesis-ui.js"
+   ],
+   "__sxInit": [
+    "app/js/shell-boot.js"
+   ],
+   "__sxInitQueue": [
+    "app/js/shell-boot.js"
+   ],
+   "__sxInterimAnchor": [],
+   "__sxIsPseudoProfile": [
+    "app/js/modules/05b1-sync-compute.js"
+   ],
+   "__sxLazyTable": [
+    "app/js/modules/01-dispatcher.js"
+   ],
+   "__sxLoad": [
+    "app/js/shell-overlay.js"
+   ],
+   "__sxLoadFeatures": [],
+   "__sxLoadScribe": [],
+   "__sxLoadSentinel": [
+    "app/js/modules/01c-feature-loader.js"
+   ],
+   "__sxLoadSessionStart": [
+    "app/js/shell-overlay.js"
+   ],
+   "__sxMeta": [
+    "app/js/modules/05b1aa-sync-metrics-normalize-pole-match.js"
+   ],
+   "__sxNegGuide": [
+    "app/js/modules/10e0b-neg-guide-esign-forms.js"
+   ],
+   "__sxNodeTick": [
+    "app/js/shell-overlay.js"
+   ],
+   "__sxNodesStart": [
+    "app/js/shell-overlay.js"
+   ],
+   "__sxOpPackLoading": [
+    "app/js/modules/10g-cast-builder-evaluate.js"
+   ],
+   "__sxParsePlayGuide": [],
+   "__sxPillSessionFinish": [
+    "app/js/shell-overlay.js"
+   ],
+   "__sxPillSessionStart": [
+    "app/js/shell-overlay.js"
+   ],
+   "__sxPlacardRangeAriaWired": [
+    "app/js/modules/03e1a-placard-sync.js"
+   ],
+   "__sxProgressWidget": [
+    "app/js/shell-boot.js"
+   ],
+   "__sxResponsaRefreshScribeChip": [
+    "app/js/modules/05-compat-b-export-share.js"
+   ],
+   "__sxResponsaRefreshSetterChip": [
+    "app/js/modules/06d1b-export-pasteback-viewer-crop.js"
+   ],
+   "__sxResponsaSetterPrompt": [
+    "app/js/modules/06d1b-export-pasteback-viewer-crop.js"
+   ],
+   "__sxRowNumberCache": [
+    "app/js/modules/03d3-outline-rows.js"
+   ],
+   "__sxSceneStewardPromptData": [],
+   "__sxScribeTtsAudioCore": [
+    "app/js/modules/10d0-scribe-tts-audio-core.js"
+   ],
+   "__sxScribeTtsCastScript": [
+    "app/js/modules/10d1-scribe-tts-cast-script.js"
+   ],
+   "__sxScribeTtsOrchestration": [
+    "app/js/modules/10d3-scribe-tts-orchestration.js"
+   ],
+   "__sxScribeTtsPlayback": [
+    "app/js/modules/10d2-scribe-tts-playback.js"
+   ],
+   "__sxSetReasonWeight": [
+    "app/js/modules/02j-profile-state.js"
+   ],
+   "__sxSetScribeIllustration": [
+    "app/js/modules/05bb-scribe-match-data.js"
+   ],
+   "__sxSetterOpening": [
+    "app/js/modules/06d1a-export-dialog-opener.js"
+   ],
+   "__sxSyncMapFontBase": [],
+   "__sxTopicPassesVeil": [
+    "app/js/modules/02o-ratings-scales.js"
+   ]
+  },
+  "globalThisDunder": {
+   "__SX_CHANGED_MIND": [
+    "app/js/modules/10h6-changed-mind.js"
+   ],
+   "__SX_GROUP_CONSENT_CHARTER": [
+    "app/js/modules/10h5-group-consent-charter.js"
+   ],
+   "__SX_SENTINEL_AGENDA": [
+    "app/js/modules/10h2-sentinel-agenda.js"
+   ],
+   "__SX_SENTINEL_AGENDA_CORE": [
+    "app/js/modules/10h2a-sentinel-agenda-core.js"
+   ],
+   "__SX_SENTINEL_AGENDA_MARKERS": [
+    "app/js/modules/10h2b-sentinel-agenda-markers.js"
+   ],
+   "__SX_SENTINEL_AGENDA_PLAY": [
+    "app/js/modules/10h14-sentinel-agenda-play.js"
+   ],
+   "__SX_SENTINEL_AGENDA_PREVIEW": [
+    "app/js/modules/10h2d-sentinel-agenda-preview.js"
+   ],
+   "__SX_SENTINEL_AGENDA_PROTOCOL_CONFIG": [
+    "app/js/modules/10h2e-sentinel-agenda-protocol-config.js"
+   ],
+   "__SX_SENTINEL_AGENDA_SUGGESTED": [
+    "app/js/modules/10h2c-sentinel-agenda-suggested.js"
+   ],
+   "__SX_SENTINEL_ARRANGE": [
+    "app/js/modules/10h12-sentinel-arrange.js"
+   ],
+   "__SX_SENTINEL_BREAKOUT": [
+    "app/js/modules/10h10-sentinel-breakout.js"
+   ],
+   "__SX_SENTINEL_BREAKOUT_RENDER": [
+    "app/js/modules/10h27-sentinel-breakout-render.js"
+   ],
+   "__SX_SENTINEL_BUILD_UI_DEVICE": [
+    "app/js/modules/10h47-sentinel-build-ui-device.js"
+   ],
+   "__SX_SENTINEL_CANONICAL": [
+    "app/js/modules/10h32-sentinel-canonical.js"
+   ],
+   "__SX_SENTINEL_CAPTIONS_BREAKOUT": [
+    "app/js/modules/10h54-sentinel-captions-breakout.js"
+   ],
+   "__SX_SENTINEL_COLLECT_AGENDA": [
+    "app/js/modules/10h39-sentinel-collect-agenda.js"
+   ],
+   "__SX_SENTINEL_CONFIG": [
+    "app/js/modules/10h36-sentinel-config.js"
+   ],
+   "__SX_SENTINEL_CONSENT_RENDER": [
+    "app/js/modules/10h30-sentinel-consent-render.js"
+   ],
+   "__SX_SENTINEL_CRYPTO": [
+    "app/js/modules/10h8-sentinel-crypto.js"
+   ],
+   "__SX_SENTINEL_DOOR": [
+    "app/js/modules/10h1-sentinel-door.js"
+   ],
+   "__SX_SENTINEL_EXPORT_API": [
+    "app/js/modules/10h60-sentinel-export-api.js"
+   ],
+   "__SX_SENTINEL_FLOOR_ACTIONS": [
+    "app/js/modules/10h52-sentinel-floor-actions.js"
+   ],
+   "__SX_SENTINEL_FLOOR_RENDER": [
+    "app/js/modules/10h22-sentinel-floor-render.js"
+   ],
+   "__SX_SENTINEL_FLOW": [
+    "app/js/modules/10h42-sentinel-flow.js"
+   ],
+   "__SX_SENTINEL_FOCUS_ADVANCE": [
+    "app/js/modules/10h49-sentinel-focus-advance.js"
+   ],
+   "__SX_SENTINEL_FOLLOWUP_MCP_RENDER": [
+    "app/js/modules/10h31-sentinel-followup-mcp-render.js"
+   ],
+   "__SX_SENTINEL_FOLLOWUP_PAUSE_LLM": [
+    "app/js/modules/10h53-sentinel-followup-pause-llm.js"
+   ],
+   "__SX_SENTINEL_GROUP_OVERLAY_RENDER": [
+    "app/js/modules/10h24-sentinel-group-overlay-render.js"
+   ],
+   "__SX_SENTINEL_GUIDE_RENDER": [
+    "app/js/modules/10h16-sentinel-guide-render.js"
+   ],
+   "__SX_SENTINEL_HELPERS": [
+    "app/js/modules/10h0-sentinel-helpers.js"
+   ],
+   "__SX_SENTINEL_HOST_ASSIGNMENT": [
+    "app/js/modules/10h44-sentinel-host-assignment.js"
+   ],
+   "__SX_SENTINEL_IDENTITY_RENDER": [
+    "app/js/modules/10h28-sentinel-identity-render.js"
+   ],
+   "__SX_SENTINEL_IX_CARDS": [
+    "app/js/modules/10h55a-sentinel-ix-cards.js"
+   ],
+   "__SX_SENTINEL_JOIN": [
+    "app/js/modules/10h40-sentinel-join.js"
+   ],
+   "__SX_SENTINEL_LIVEKIT": [
+    "app/js/modules/10h15-sentinel-livekit.js"
+   ],
+   "__SX_SENTINEL_LIVE_CORE": [
+    "app/js/modules/10h55-sentinel-live-core.js"
+   ],
+   "__SX_SENTINEL_LIVE_PANELS": [
+    "app/js/modules/10h23-sentinel-live-panels.js"
+   ],
+   "__SX_SENTINEL_LOST_PULSE": [
+    "app/js/modules/10h51-sentinel-lost-pulse.js"
+   ],
+   "__SX_SENTINEL_MCP_BINDING": [
+    "app/js/modules/10h43-sentinel-mcp-binding.js"
+   ],
+   "__SX_SENTINEL_MEMBERS_RENDER": [
+    "app/js/modules/10h20-sentinel-members-render.js"
+   ],
+   "__SX_SENTINEL_OWN_PROFILE": [
+    "app/js/modules/10h46a-sentinel-own-profile.js"
+   ],
+   "__SX_SENTINEL_OWN_PROFILE_PREREG": [
+    "app/js/modules/10h46-sentinel-own-profile-prereg.js"
+   ],
+   "__SX_SENTINEL_PREREGISTRATION": [
+    "app/js/modules/10h46b-sentinel-preregistration.js"
+   ],
+   "__SX_SENTINEL_PROFILE_SYNC": [
+    "app/js/modules/10h37-sentinel-profile-sync.js"
+   ],
+   "__SX_SENTINEL_PROMPT_TEXT": [
+    "app/js/modules/10h35-sentinel-prompt-text.js"
+   ],
+   "__SX_SENTINEL_PULSE_RENDER": [
+    "app/js/modules/10h25-sentinel-pulse-render.js"
+   ],
+   "__SX_SENTINEL_REASON_ACTIONS": [
+    "app/js/modules/10h34-sentinel-reason-actions.js"
+   ],
+   "__SX_SENTINEL_REASON_RENDER": [
+    "app/js/modules/10h29-sentinel-reason-render.js"
+   ],
+   "__SX_SENTINEL_RECEIPT": [
+    "app/js/modules/10h3-sentinel-receipt.js"
+   ],
+   "__SX_SENTINEL_RESPOND_RENDER": [
+    "app/js/modules/10h18-sentinel-respond-render.js"
+   ],
+   "__SX_SENTINEL_SESSION": [
+    "app/js/modules/10h38-sentinel-session.js"
+   ],
+   "__SX_SENTINEL_SHARE_COMMENT_PRIVATE": [
+    "app/js/modules/10h50-sentinel-share-comment-private.js"
+   ],
+   "__SX_SENTINEL_SHARE_CONSENT": [
+    "app/js/modules/10h9-sentinel-share-consent.js"
+   ],
+   "__SX_SENTINEL_SHARING_RENDER": [
+    "app/js/modules/10h21-sentinel-sharing-render.js"
+   ],
+   "__SX_SENTINEL_START_LOOKUP_JOIN": [
+    "app/js/modules/10h48-sentinel-start-lookup-join.js"
+   ],
+   "__SX_SENTINEL_SYNTHESIS": [
+    "app/js/modules/10h11-sentinel-synthesis.js"
+   ],
+   "__SX_SENTINEL_TABLETOP_RENDER": [
+    "app/js/modules/10h26-sentinel-tabletop-render.js"
+   ],
+   "__SX_SENTINEL_TRANSCRIPT_RENDER": [
+    "app/js/modules/10h17-sentinel-transcript-render.js"
+   ],
+   "__SX_SENTINEL_VOICE_NUDGE_COUNTERS": [
+    "app/js/modules/10h45-sentinel-voice-nudge-counters.js"
+   ],
+   "__SX_SENTINEL_VOICE_RENDER": [
+    "app/js/modules/10h19-sentinel-voice-render.js"
+   ],
+   "__SX_SENTINEL_VOICE_RUNTIME": [
+    "app/js/modules/10h13-sentinel-voice-runtime.js"
+   ],
+   "__SX_SENTINEL_WHISPER_TABLETOP": [
+    "app/js/modules/10h33-sentinel-whisper-tabletop.js"
+   ],
+   "__SX_SENTINEL_WIRE": [
+    "app/js/modules/10h41-sentinel-wire.js"
+   ],
+   "__SX_SENTINEL_WIRING_A": [
+    "app/js/modules/10h56-sentinel-wiring-a.js"
+   ],
+   "__SX_SENTINEL_WIRING_B": [
+    "app/js/modules/10h57-sentinel-wiring-b.js"
+   ],
+   "__SX_SENTINEL_WIRING_C": [
+    "app/js/modules/10h58-sentinel-wiring-c.js"
+   ],
+   "__SX_SENTINEL_WIRING_D": [
+    "app/js/modules/10h59-sentinel-wiring-d.js"
+   ]
+  },
+  "customWindow": {
+   "$a": [
+    "app/js/modules/02o-ratings-scales.js"
+   ],
+   "Flexcapades": [
+    "app/js/modules/03e-map-paint.js"
+   ],
+   "FlexcapadesEngine": [
+    "app/js/modules/03e-map-paint.js"
+   ],
+   "FlexcapadesRuntime": [
+    "app/js/modules/01-dispatcher.js",
+    "app/js/shell-runtime.js"
+   ],
+   "FlexcapadesSkins": [
+    "app/js/skin-loader/04-domain-terms-skinning.js"
+   ],
+   "FlexcapadesStore": [
+    "app/js/modules/02j-profile-state.js"
+   ],
+   "Ge": [
+    "app/js/modules/02o-ratings-scales.js"
+   ],
+   "LayoutMetrics": [
+    "app/js/layout-editor/04a-metrics-registry-geometry.js"
+   ],
+   "LiveKitClient": [],
+   "LivekitClient": [],
+   "Oa": [
+    "app/js/modules/02o-ratings-scales.js"
+   ],
+   "QRCode": [],
+   "Qi": [
+    "app/js/modules/02o-ratings-scales.js"
+   ],
+   "Ra": [
+    "app/js/modules/02o-ratings-scales.js"
+   ],
+   "SEXCAPADES_SAMPLE_PROFILES": [
+    "app/js/skin-loader/01-lifecycle-gate.js",
+    "app/js/skin-loader/03a-hostname-taxonomy-apply.js"
+   ],
+   "SXAccessibility": [],
+   "SXActualAnchors": [],
+   "SXActualExperience": [],
+   "SXPlacardWidget": [],
+   "SX_AVATAR_MUSIC": [
+    "app/js/avatar-music.js"
+   ],
+   "SX_AVATAR_MUSIC_TABLE": [
+    "app/js/avatar-music.js"
+   ],
+   "SX_DOMAIN_DICTIONARIES": [
+    "app/js/modules/02a-taxonomy-models.js"
+   ],
+   "SX_MAP_WIDGET_MIN_ZOOM": [
+    "app/js/modules/06-0-viewport-camera.js"
+   ],
+   "SX_SONGBOOK": [
+    "app/js/sx-songbook.js"
+   ],
+   "Sa": [
+    "app/js/modules/02o-ratings-scales.js"
+   ],
+   "Sexcapades2xProfiles": [
+    "app/js/modules/02j-profile-state.js",
+    "app/js/modules/06ec-deknotter-autofit-boot.js"
+   ],
+   "Sexcapades2xRememberProfiles": [
+    "app/js/modules/09b-profile-storage-live.js"
+   ],
+   "SexcapadesRuntime": [
+    "app/js/modules/01-dispatcher.js",
+    "app/js/shell-runtime.js"
+   ],
+   "SpokeGeometry": [
+    "app/js/modules/02f1-spoke-math.js"
+   ],
+   "TaxoPolemics": [
+    "app/js/modules/03e-map-paint.js"
+   ],
+   "TaxoPolemicsEngine": [
+    "app/js/modules/03e-map-paint.js"
+   ],
+   "TaxoPolemicsRuntime": [
+    "app/js/modules/01-dispatcher.js",
+    "app/js/shell-runtime.js"
+   ],
+   "TaxonomyLoader": [
+    "app/js/modules/02a-taxonomy-models.js"
+   ],
+   "Ua": [
+    "app/js/modules/02o-ratings-scales.js"
+   ],
+   "Vi": [
+    "app/js/modules/02o-ratings-scales.js"
+   ],
+   "Xi": [
+    "app/js/modules/02o-ratings-scales.js"
+   ],
+   "Xn": [
+    "app/js/modules/02o-ratings-scales.js"
+   ],
+   "ba": [
+    "app/js/modules/02o-ratings-scales.js"
+   ],
+   "da": [
+    "app/js/modules/02o-ratings-scales.js"
+   ],
+   "ggwave_factory": [],
+   "jsQR": [],
+   "jspdf": [],
+   "ka": [
+    "app/js/modules/02o-ratings-scales.js"
+   ],
+   "la": [
+    "app/js/modules/02o-ratings-scales.js"
+   ],
+   "lastExportSvgMarkup": [
+    "app/js/modules/05-compat-b-export-share.js",
+    "app/js/modules/05cb-share-export-card.js",
+    "app/js/modules/06aa-export-pdf-png.js",
+    "app/js/modules/06ab-export-card-hypermap.js"
+   ],
+   "profileUuids": [],
+   "qn": [
+    "app/js/modules/02o-ratings-scales.js"
+   ],
+   "sxActiveProfileId": [
+    "app/js/modules/02o-ratings-scales.js"
+   ],
+   "sxAnnotationState": [
+    "app/js/modules/02o-ratings-scales.js"
+   ],
+   "sxCenterFitViewport": [
+    "app/js/modules/06-0-viewport-camera.js"
+   ],
+   "sxComparisonActive": [
+    "app/js/modules/02o-ratings-scales.js"
+   ],
+   "sxCreateRosterFromLoaded": [
+    "app/js/modules/06d3b-local-sample-details.js"
+   ],
+   "sxDomainTerm": [
+    "app/js/modules/02a-taxonomy-models.js"
+   ],
+   "sxFilterBucket": [
+    "app/js/modules/02o-ratings-scales.js"
+   ],
+   "sxFlankText": [
+    "app/js/modules/02o-ratings-scales.js"
+   ],
+   "sxFullArcMatchData": [
+    "app/js/modules/05b2b-scribe-composers-match-data.js"
+   ],
+   "sxGetDomainSkin": [
+    "app/js/modules/02a-taxonomy-models.js"
+   ],
+   "sxInterestColor": [
+    "app/js/modules/02o-ratings-scales.js"
+   ],
+   "sxIsStanceSkin": [
+    "app/js/modules/02o1-node-engine.js"
+   ],
+   "sxMapTriadSides": [
+    "app/js/modules/03f1-placement-write.js"
+   ],
+   "sxMapZoomAllowsWidgets": [
+    "app/js/modules/06-0-viewport-camera.js"
+   ],
+   "sxMapZoomRatio": [
+    "app/js/modules/06-0-viewport-camera.js"
+   ],
+   "sxMinusMatchData": [
+    "app/js/modules/05b2b-scribe-composers-match-data.js"
+   ],
+   "sxMoveProfileTab": [
+    "app/js/modules/03d0b-outline-state-progress-milestones-tabs.js"
+   ],
+   "sxNodeAncestorIds": [
+    "app/js/modules/02o1-node-engine.js"
+   ],
+   "sxNodeById": [
+    "app/js/modules/02o-ratings-scales.js"
+   ],
+   "sxNodeChildrenIds": [
+    "app/js/modules/02o1-node-engine.js"
+   ],
+   "sxNodeRecord": [
+    "app/js/modules/02o1-node-engine.js"
+   ],
+   "sxNodeRegistry": [
+    "app/js/modules/02o-ratings-scales.js"
+   ],
+   "sxNodeRollup": [
+    "app/js/modules/02o1-node-engine.js"
+   ],
+   "sxOpenHotListWidgetPopup": [
+    "app/js/modules/03f-polygon-widgets.js"
+   ],
+   "sxPaintPromise": [
+    "app/js/modules/03e-map-paint.js"
+   ],
+   "sxProfileColor": [
+    "app/js/modules/02o-ratings-scales.js"
+   ],
+   "sxProfileDisplayOrderIds": [
+    "app/js/modules/03d0b-outline-state-progress-milestones-tabs.js"
+   ],
+   "sxRatingRecord": [
+    "app/js/modules/02o-ratings-scales.js"
+   ],
+   "sxRebuildTopicPicker": [
+    "app/js/modules/04-topic-picker.js"
+   ],
+   "sxRenderOutlineProfileTabs": [
+    "app/js/modules/03d0b-outline-state-progress-milestones-tabs.js"
+   ],
+   "sxScoringProfileIds": [
+    "app/js/modules/02o-ratings-scales.js"
+   ],
+   "sxSetDomainSkin": [
+    "app/js/modules/02a-taxonomy-models.js"
+   ],
+   "sxSharedCountColor": [
+    "app/js/modules/02o-ratings-scales.js"
+   ],
+   "sxSignedNumber": [
+    "app/js/modules/02o-ratings-scales.js"
+   ],
+   "sxSpokeStemRatingValue": [
+    "app/js/modules/02o-ratings-scales.js"
+   ],
+   "sxStoreMapTriad": [
+    "app/js/modules/03f1-placement-write.js"
+   ],
+   "sxStorePolygon": [
+    "app/js/modules/03f1-placement-write.js"
+   ],
+   "sxStraightMatchData": [
+    "app/js/modules/05b2b-scribe-composers-match-data.js"
+   ],
+   "sxTerm": [
+    "app/js/modules/05b0-score-terms.js"
+   ],
+   "sxTooltipAttrs": [
+    "app/js/modules/02o-ratings-scales.js"
+   ],
+   "sxTopicPoles": [
+    "app/js/modules/02o2-stance-scales.js"
+   ],
+   "sxTopicTooltipAttrs": [
+    "app/js/modules/02o-ratings-scales.js"
+   ],
+   "sxWidgetConfig": [
+    "app/js/modules/02o-ratings-scales.js"
+   ],
+   "sxWritePlacement": [
+    "app/js/modules/03f1-placement-write.js"
+   ],
+   "zi": [
+    "app/js/modules/02o-ratings-scales.js"
+   ]
+  },
+  "dynamicDunder": {
+   "app/js/modules/01-dispatcher.js": 4,
+   "app/js/skin-catalog.js": 1
+  }
+ },
+ "inventory": {
+  "registry": [
+   "SEXCAPADES_COMMUNITY_POPULARITY",
+   "SEXCAPADES_CURRENT_SKIN",
+   "SEXCAPADES_DATA_READY",
+   "SEXCAPADES_DISCORD_GROUPS",
+   "SEXCAPADES_FETLIFE_GROUPS",
+   "SEXCAPADES_LAST_HYPERMAP_EXPORT",
+   "SEXCAPADES_LAYOUT",
+   "SEXCAPADES_LAYOUT_API",
+   "SEXCAPADES_LAYOUT_BUNDLES",
+   "SEXCAPADES_LAYOUT_DEFAULTS",
+   "SEXCAPADES_LAYOUT_FROM_URL",
+   "SEXCAPADES_LAYOUT_ROUTE",
+   "SEXCAPADES_LAYOUT_TEST",
+   "SEXCAPADES_LAYOUT_UI",
+   "SEXCAPADES_MEMORY_ONLY",
+   "SEXCAPADES_POPULARITY_DATA",
+   "SEXCAPADES_PREVALENCE",
+   "SEXCAPADES_PROFILE_SESSION__",
+   "SEXCAPADES_REDDIT_GROUPS",
+   "SEXCAPADES_SET_MAP_DETAIL",
+   "SEXCAPADES_START_ROUTE",
+   "SEXCAPADES_SYNC_ENGINE",
+   "SEXCAPADES_TOPIC_CATALOG",
+   "SX_ACTIVE_SKIN",
+   "SX_ALLOW_DOM_FALLBACK",
+   "SX_ALLOW_LOCAL_SURVEY_POST",
+   "SX_BAKED_POSITIONS",
+   "SX_BLIND",
+   "SX_BOOT_SHOULD_OPEN_MENU",
+   "SX_BOOT_SKIN_READY",
+   "SX_CLEAR_VIEWPORT_PROFILES",
+   "SX_COMMUNITIES_FOR_TOPIC",
+   "SX_EMBLEM_YEAR_TEXT",
+   "SX_EXPORT_BE",
+   "SX_FAULT_LINE_SCORES",
+   "SX_FIRST_LADDER",
+   "SX_FORCE_UNRATED_TREE",
+   "SX_GATE_SKINS",
+   "SX_GUIDED_LADDER",
+   "SX_HAS_GATE_PASS",
+   "SX_HAS_IMPORTERS",
+   "SX_HEADLESS",
+   "SX_HOSTNAME_SKINS",
+   "SX_INDABA_COPY",
+   "SX_INJECT_PRELOAD",
+   "SX_IS_BOOT_SKIN_PENDING",
+   "SX_LOAD_SAMPLES",
+   "SX_LOCAL_SAMPLES",
+   "SX_METER",
+   "SX_METER_FOR_TOPIC",
+   "SX_OPEN_SKIN_MENU",
+   "SX_PAINT_GEN",
+   "SX_PENDING_OUTLINE_BOOT",
+   "SX_PHASE_PROGRESS",
+   "SX_POLE_LINES",
+   "SX_POLE_LINE_FOR",
+   "SX_POLE_READINGS",
+   "SX_POPULARITY_FOR_TOPIC",
+   "SX_RA",
+   "SX_REBUILD_OUTLINE",
+   "SX_RENDER_SKIN_MENU",
+   "SX_RESEARCH_FOR_TOPIC",
+   "SX_RESOLVE_SKIN",
+   "SX_RESTORE_VIEWPORT_PROFILES",
+   "SX_ROLE_LABELS",
+   "SX_ROSTER",
+   "SX_ROSTER_FREEMIUM",
+   "SX_SAMPLE_SUBMENUS",
+   "SX_SAMPLE_YEAR_BADGE",
+   "SX_SCRIBE",
+   "SX_SETTER",
+   "SX_SET_INITIAL_TITLE",
+   "SX_SET_SCRIBE_PANEL",
+   "SX_SET_SETTER_PANEL",
+   "SX_SKINS",
+   "SX_SKIN_CLUSTERS",
+   "SX_SKIN_COMMUNITIES",
+   "SX_SKIN_DESCRIPTIONS",
+   "SX_SKIN_FOR_HOSTNAME",
+   "SX_SKIN_FROM_URL",
+   "SX_SKIN_IDS",
+   "SX_SKIN_LAYOUT_SYNC",
+   "SX_SKIN_POPULARITY",
+   "SX_SKIN_PREFIX",
+   "SX_SKIN_PREFIX_FOR",
+   "SX_SKIN_REFIT",
+   "SX_SKIN_SUBDOMAIN",
+   "SX_SKIN_TOPICS",
+   "SX_SKIN_TOPIC_COUNT",
+   "SX_SKIN_TOPIC_GLYPHS",
+   "SX_SKIN_WIDGETS",
+   "SX_SYNC_OUTLINE_LADDER",
+   "SX_TABLES",
+   "SX_TARGET_SKIN",
+   "SX_TERMS",
+   "SX_TIP_HIDE",
+   "SX_TIP_SHOW",
+   "SX_TOPIC_RESEARCH",
+   "SX_WARM_BOOT_RESTORED",
+   "SX_WHEN_SKIN_READY",
+   "SX_WIRE_SAMPLE_SUBMENU",
+   "fetlifeMap",
+   "loadPdfLibs",
+   "loadQrScanner",
+   "sexcapades",
+   "sxActiveSkinIsSex",
+   "sxAiByokCore",
+   "sxAnalyticsSkin",
+   "sxAnnealActive",
+   "sxAnnealReport",
+   "sxAnnealRunning",
+   "sxAnnealStageState",
+   "sxAnonUuid",
+   "sxAttachTopicToString",
+   "sxAutofitLast",
+   "sxAutofitOnGateDismiss",
+   "sxBootChunkPaint",
+   "sxBootFinish",
+   "sxBootProgress",
+   "sxBuildSceneStewardPrompt",
+   "sxBuildSceneStewardRoomExport",
+   "sxCancelNodeTap",
+   "sxCaptureBakedGeometry",
+   "sxCategoryHits",
+   "sxCloseChunkPaint",
+   "sxCommunitySnapshot",
+   "sxCrossingMeasure",
+   "sxCrossingMeasureExcluded",
+   "sxCrossingStagedCloud",
+   "sxCurrentViewLabel",
+   "sxDialog",
+   "sxDkLog",
+   "sxErrLog",
+   "sxFeaturesLoaded",
+   "sxFetLifeReview",
+   "sxFlushInit",
+   "sxFocusApproximatedBranch",
+   "sxFocusBranch",
+   "sxFocusNode",
+   "sxGetActiveNodeKey",
+   "sxGetGuidePlayState",
+   "sxGetSignedPlayGuideState",
+   "sxGetSkin",
+   "sxHandleGuideRevision",
+   "sxInit",
+   "sxInitFlushed",
+   "sxInitQueue",
+   "sxInterimAnchor",
+   "sxLastBuildMode",
+   "sxLastInterimBranch",
+   "sxLastInterimSnap",
+   "sxLayoutCenterRingScale",
+   "sxListLabel",
+   "sxLoad",
+   "sxLoadFeatures",
+   "sxLoadImporters",
+   "sxLoadScribe",
+   "sxLoadSessionStart",
+   "sxLoadSexTables",
+   "sxMakeArchetypePhoto",
+   "sxNegotiationDiscussionPlanPromptText",
+   "sxNegotiationReadablePromptText",
+   "sxNoCameraAnim",
+   "sxNodeTick",
+   "sxNodesStart",
+   "sxO6",
+   "sxOnDeck",
+   "sxOnDeckClear",
+   "sxOnDeckIndex",
+   "sxOnDeckMembers",
+   "sxOnDeckTotal",
+   "sxOnKey",
+   "sxOnPtr",
+   "sxOpenAiKeyDialog",
+   "sxOpenSentinel",
+   "sxOutlineHits",
+   "sxOutlineViewMode",
+   "sxPanZoomCamera",
+   "sxParsePlayGuide",
+   "sxPauseGuideIfRunning",
+   "sxPillSessionFinish",
+   "sxPillSessionStart",
+   "sxPlayGuidePromptText",
+   "sxPrivateIndabaInput",
+   "sxQueueAndPlayGuide",
+   "sxRings",
+   "sxRouteChunkPaint",
+   "sxRunInit",
+   "sxSceneStewardDisclosure",
+   "sxSceneStewardPromptData",
+   "sxScribeCastNames",
+   "sxScribeNarrate",
+   "sxScribeStewardContext",
+   "sxSendAnalytics",
+   "sxSendEvent",
+   "sxSendGuideToScribe",
+   "sxSentinelNotifInit",
+   "sxSentinelRenderAll",
+   "sxSetOutlineSortMode",
+   "sxSetterEncounterPlan",
+   "sxSetterOperation",
+   "sxSetterParticipantIds",
+   "sxSetterSyncGenerateLabel",
+   "sxSmallScreenMax",
+   "sxStewardEngine",
+   "sxStopFocusZoom",
+   "sxSurveyOptedIn",
+   "sxSyncMapFontBase",
+   "sxSyncOutlineModeButtons",
+   "sxSyncPrivateIndabaButton",
+   "sxSyncScribePresentation",
+   "sxSyncViewButton",
+   "sxToggleGuidePlay",
+   "sxUnmappedShare",
+   "sxZoomFromNavigation",
+   "thRetry"
+  ],
+  "sxMembers": [
+   "SEXCAPADES_COMMUNITY_POPULARITY",
+   "SEXCAPADES_CURRENT_SKIN",
+   "SEXCAPADES_DATA_READY",
+   "SEXCAPADES_DISCORD_GROUPS",
+   "SEXCAPADES_FETLIFE_GROUPS",
+   "SEXCAPADES_LAST_HYPERMAP_EXPORT",
+   "SEXCAPADES_LAYOUT",
+   "SEXCAPADES_LAYOUT_API",
+   "SEXCAPADES_LAYOUT_DEFAULTS",
+   "SEXCAPADES_LAYOUT_FROM_URL",
+   "SEXCAPADES_LAYOUT_ROUTE",
+   "SEXCAPADES_LAYOUT_TEST",
+   "SEXCAPADES_LAYOUT_UI",
+   "SEXCAPADES_MEMORY_ONLY",
+   "SEXCAPADES_POPULARITY_DATA",
+   "SEXCAPADES_PREVALENCE",
+   "SEXCAPADES_PROFILE_SESSION__",
+   "SEXCAPADES_REDDIT_GROUPS",
+   "SEXCAPADES_SET_MAP_DETAIL",
+   "SEXCAPADES_START_ROUTE",
+   "SEXCAPADES_SYNC_ENGINE",
+   "SEXCAPADES_TOPIC_CATALOG",
+   "SX_ACTIVE_SKIN",
+   "SX_ALLOW_DOM_FALLBACK",
+   "SX_ALLOW_LOCAL_SURVEY_POST",
+   "SX_BAKED_POSITIONS",
+   "SX_BLIND",
+   "SX_BOOT_SHOULD_OPEN_MENU",
+   "SX_BOOT_SKIN_READY",
+   "SX_CLEAR_VIEWPORT_PROFILES",
+   "SX_COMMUNITIES_FOR_TOPIC",
+   "SX_EMBLEM_YEAR_TEXT",
+   "SX_EXPORT_BE",
+   "SX_FAULT_LINE_SCORES",
+   "SX_FIRST_LADDER",
+   "SX_FORCE_UNRATED_TREE",
+   "SX_GUIDED_LADDER",
+   "SX_HAS_GATE_PASS",
+   "SX_HAS_IMPORTERS",
+   "SX_HEADLESS",
+   "SX_HOSTNAME_SKINS",
+   "SX_INDABA_COPY",
+   "SX_IS_BOOT_SKIN_PENDING",
+   "SX_LOAD_SAMPLES",
+   "SX_LOCAL_SAMPLES",
+   "SX_METER",
+   "SX_METER_FOR_TOPIC",
+   "SX_OPEN_SKIN_MENU",
+   "SX_PAINT_GEN",
+   "SX_PENDING_OUTLINE_BOOT",
+   "SX_PHASE_PROGRESS",
+   "SX_POLE_LINES",
+   "SX_POLE_LINE_FOR",
+   "SX_POLE_READINGS",
+   "SX_POPULARITY_FOR_TOPIC",
+   "SX_RA",
+   "SX_REBUILD_OUTLINE",
+   "SX_RENDER_SKIN_MENU",
+   "SX_RESEARCH_FOR_TOPIC",
+   "SX_RESOLVE_SKIN",
+   "SX_RESPONSA_APPEND_BRIEF",
+   "SX_RESPONSA_APPEND_ROSTER_BRIEF",
+   "SX_RESPONSA_RENDER_MODE_CHIP",
+   "SX_RESPONSA_STORAGE_KEY",
+   "SX_RESTORE_VIEWPORT_PROFILES",
+   "SX_ROLE_LABELS",
+   "SX_ROSTER",
+   "SX_ROSTER_FREEMIUM",
+   "SX_SAMPLE_SUBMENUS",
+   "SX_SAMPLE_YEAR_BADGE",
+   "SX_SCRIBE",
+   "SX_SETTER",
+   "SX_SET_SCRIBE_PANEL",
+   "SX_SET_SETTER_PANEL",
+   "SX_SKINS",
+   "SX_SKIN_COMMUNITIES",
+   "SX_SKIN_DESCRIPTIONS",
+   "SX_SKIN_FOR_HOSTNAME",
+   "SX_SKIN_FROM_URL",
+   "SX_SKIN_IDS",
+   "SX_SKIN_LAYOUT_SYNC",
+   "SX_SKIN_POPULARITY",
+   "SX_SKIN_PREFIX",
+   "SX_SKIN_PREFIX_FOR",
+   "SX_SKIN_REFIT",
+   "SX_SKIN_SUBDOMAIN",
+   "SX_SKIN_TOPICS",
+   "SX_SKIN_TOPIC_COUNT",
+   "SX_SKIN_TOPIC_GLYPHS",
+   "SX_SKIN_WIDGETS",
+   "SX_STRIP_RESPONSA",
+   "SX_SYNC_OUTLINE_LADDER",
+   "SX_TABLES",
+   "SX_TARGET_SKIN",
+   "SX_TERMS",
+   "SX_TIP_HIDE",
+   "SX_TIP_SHOW",
+   "SX_TOPIC_RESEARCH",
+   "SX_WARM_BOOT_RESTORED",
+   "SX_WHEN_SKIN_READY",
+   "SX_WIRE_SAMPLE_SUBMENU",
+   "State",
+   "__sxCarryChoice",
+   "__sxScribeDeliveryChoice",
+   "__sxScribeFormChoice",
+   "__sxScribeLastForm",
+   "__sxScribeMode",
+   "__sxScribeModeExplicit",
+   "__sxSetterChoice",
+   "fetlifeMap",
+   "loadPdfLibs",
+   "loadQrScanner",
+   "sexcapades",
+   "sxActiveSkinIsSex",
+   "sxAiByokCore",
+   "sxAnalyticsSkin",
+   "sxAnnealActive",
+   "sxAnnealReport",
+   "sxAnnealRunning",
+   "sxAnnealStageState",
+   "sxAnonUuid",
+   "sxApplyCanonicalCandidate",
+   "sxApplyScopeMarking",
+   "sxAskWhyStanceText",
+   "sxAttachTopicToString",
+   "sxAutoCopyPrompt",
+   "sxAvatarStage",
+   "sxBootChunkPaint",
+   "sxBootFinish",
+   "sxBootProgress",
+   "sxBuildMapDiscussionFromDialog",
+   "sxBuildSceneStewardPrompt",
+   "sxBuildSceneStewardRoomExport",
+   "sxBuildZeroProfileScribePrompt",
+   "sxCancelNodeTap",
+   "sxCanonicalTopicInfo",
+   "sxCaptureBakedGeometry",
+   "sxCardDeck",
+   "sxCartographySettledTopicIdsFor",
+   "sxCartographyUserProfiles",
+   "sxCategoryHits",
+   "sxChangedMind",
+   "sxClearAdvocacyReceptivity",
+   "sxClearCanonicalTopic",
+   "sxClearConversationHistory",
+   "sxClearFutureQuestion",
+   "sxClearProfileSkinTag",
+   "sxCloseChunkPaint",
+   "sxColorPoleMentionsIn",
+   "sxCommunitySnapshot",
+   "sxCompactVoiceInstructionText",
+   "sxCompactVoicePositionsText",
+   "sxComposeMapTalkOutline",
+   "sxContextHelp",
+   "sxConvLedger",
+   "sxConvergence",
+   "sxCopyPromptText",
+   "sxCreateBlankProfile",
+   "sxCreateIdentityProfile",
+   "sxCrossingMeasure",
+   "sxCrossingMeasureExcluded",
+   "sxCrossingStagedCloud",
+   "sxCueRoomStart",
+   "sxCurrentScribePromptText",
+   "sxCurrentViewLabel",
+   "sxDialog",
+   "sxDiscardLocalTopic",
+   "sxDiscordClaims",
+   "sxDiscordOfferViaQr",
+   "sxDiscordShareDialog",
+   "sxDkLog",
+   "sxEnableScribeOnVisit",
+   "sxEnsureIdentityProfile",
+   "sxEnsureProfileUuid",
+   "sxErrLog",
+   "sxExplorationContinuityInstruction",
+   "sxExplorationDefaultMode",
+   "sxExportProfileReceipt",
+   "sxFatigueWeight",
+   "sxFeaturesLoaded",
+   "sxFetLifeReview",
+   "sxFindIdentityProfile",
+   "sxFindProfileByUuid",
+   "sxFlushInit",
+   "sxFocusApproximatedBranch",
+   "sxFocusBranch",
+   "sxFocusNode",
+   "sxFollowupCheckins",
+   "sxForeignTopicInfo",
+   "sxFullMapAppendixText",
+   "sxFullMapInstructionText",
+   "sxGetActiveNodeKey",
+   "sxGetGuidePlayState",
+   "sxGetSignedPlayGuideState",
+   "sxGetSkin",
+   "sxGroupRepair",
+   "sxHandleGuideRevision",
+   "sxHandleRatingPaste",
+   "sxHelpFacilitatorConnected",
+   "sxHelpRequestToFacilitator",
+   "sxHistoryDemotion",
+   "sxIdentityFromPayload",
+   "sxInit",
+   "sxInitFlushed",
+   "sxInitQueue",
+   "sxInitialPlaceholderPhoto",
+   "sxInterimAnchor",
+   "sxInterviewMeOpen",
+   "sxIsGeneratedAvatarData",
+   "sxIsLocalTopic",
+   "sxIsNoteShared",
+   "sxIsPromotedLocalTopic",
+   "sxJoinSelection",
+   "sxLandingView",
+   "sxLastBuildMode",
+   "sxLastInterimBranch",
+   "sxLastInterimSnap",
+   "sxLayoutCenterRingScale",
+   "sxLifeGroups",
+   "sxListLabel",
+   "sxLiveApplyActions",
+   "sxLiveWidgetSeed",
+   "sxLiveWidgetWritePlan",
+   "sxLoad",
+   "sxLoadDeknotter",
+   "sxLoadExport",
+   "sxLoadFeatures",
+   "sxLoadFromDiscord",
+   "sxLoadImporters",
+   "sxLoadScribe",
+   "sxLoadSentinel",
+   "sxLoadSessionStart",
+   "sxLoadSexTables",
+   "sxLoadTalk",
+   "sxLocalDedupCandidates",
+   "sxLocalPromotedTopics",
+   "sxLocalTopicInfo",
+   "sxLocalTopicRecord",
+   "sxLocalTopicsForExport",
+   "sxMakeArchetypePhoto",
+   "sxMapSelectActive",
+   "sxMapTalkArchetypes",
+   "sxMapTalkContext",
+   "sxMapTalkKnownPositionsBlock",
+   "sxMapTalkMatchData",
+   "sxMapTalkModerationData",
+   "sxMapTalkOpName",
+   "sxMapTalkOrderItems",
+   "sxMapTalkPending",
+   "sxMapTalkRecordedPoles",
+   "sxMapTalkReference",
+   "sxMapTalkSetterPanelHtml",
+   "sxMapTalkSkin",
+   "sxMapTalkStart",
+   "sxMapTalkStartDefault",
+   "sxMapTalkTopics",
+   "sxMapWatchdogArm",
+   "sxMigrateBatch3",
+   "sxMigrateBatch4",
+   "sxMigrateBatch6",
+   "sxMintQrKey",
+   "sxMountCanonicalWidget",
+   "sxNegotiationDiscussionPlanPromptText",
+   "sxNegotiationReadablePromptText",
+   "sxNoCameraAnim",
+   "sxNodeTick",
+   "sxNodesStart",
+   "sxNormalizeConversationHistory",
+   "sxNormalizeLocalTopic",
+   "sxNormalizeProfileIdentity",
+   "sxNoteSharedState",
+   "sxNoteStrings",
+   "sxO6",
+   "sxOnDeck",
+   "sxOnDeckClear",
+   "sxOnDeckIndex",
+   "sxOnDeckMembers",
+   "sxOnDeckMovementLines",
+   "sxOnDeckTotal",
+   "sxOnKey",
+   "sxOnPtr",
+   "sxOpenAiKeyDialog",
+   "sxOpenList",
+   "sxOpenScout",
+   "sxOpenSentinel",
+   "sxOpenSteward",
+   "sxOpenStewardRoom",
+   "sxOpenUniversalPasteback",
+   "sxOpenZeroProfileScribe",
+   "sxOpenZeroProfileSetter",
+   "sxOperationPromptBlock",
+   "sxOperationProsePromptText",
+   "sxOperationSets",
+   "sxOperationStanceSetText",
+   "sxOutlineHits",
+   "sxOutlineViewMode",
+   "sxOwnProfileHeat",
+   "sxPackLoaded",
+   "sxPanZoomCamera",
+   "sxParsePlayGuide",
+   "sxPauseGuideIfRunning",
+   "sxPillSessionFinish",
+   "sxPillSessionStart",
+   "sxPlayGuidePromptText",
+   "sxPontificatingInstructionText",
+   "sxPredictedAnnotationsInstruction",
+   "sxPredictedRatingsInstruction",
+   "sxPredictedReasonsInstruction",
+   "sxPrepZeroProfileScribeDialog",
+   "sxPrivateIndabaInput",
+   "sxPrivateNoteStrings",
+   "sxProfileAvatarPhoto",
+   "sxProfileCrypto",
+   "sxProfileIdentity",
+   "sxProfileIsSample",
+   "sxProfileSkinTag",
+   "sxProfileUuid",
+   "sxPromoteLocalTopic",
+   "sxPromptAppendOnce",
+   "sxPruneScopeToEligible",
+   "sxQrAuthenticate",
+   "sxQueueAndPlayGuide",
+   "sxRatingWidgetInstructionText",
+   "sxRecordConversationHistory",
+   "sxRecordFutureQuestion",
+   "sxRegisterPack",
+   "sxRegisterRoomTopic",
+   "sxRenderPlacardHistory",
+   "sxRenderPlacardReasons",
+   "sxRenderStewardLiveListening",
+   "sxRestoreDiscordShare",
+   "sxRevokeDiscordShare",
+   "sxRevokeQrKey",
+   "sxRings",
+   "sxRouteChunkPaint",
+   "sxRunInit",
+   "sxSceneStewardDisclosure",
+   "sxSceneStewardPromptData",
+   "sxScopeSelectedIds",
+   "sxScribeCastNames",
+   "sxScribeDelivery",
+   "sxScribeExplicitCeiling",
+   "sxScribeForm",
+   "sxScribeIsDiscussion",
+   "sxScribeIsOff",
+   "sxScribeMode",
+   "sxScribeNarrate",
+   "sxScribeRatingPasteContext",
+   "sxScribeScopeIds",
+   "sxScribeStewardContext",
+   "sxSeedMilestoneBaseline",
+   "sxSelectMapTopic",
+   "sxSendAnalytics",
+   "sxSendEvent",
+   "sxSendGuideToScribe",
+   "sxSentinelNotifInit",
+   "sxSentinelRenderAll",
+   "sxSentinelRoom",
+   "sxSetFlankSource",
+   "sxSetMapSelectMode",
+   "sxSetNoteShared",
+   "sxSetOperationFor",
+   "sxSetOutlineSortMode",
+   "sxSetProfileIdentity",
+   "sxSetScribeForm",
+   "sxSetSetterEnabled",
+   "sxSetSetterPurpose",
+   "sxSetSharingWindow",
+   "sxSetterEncounterPlan",
+   "sxSetterMode",
+   "sxSetterOperation",
+   "sxSetterOperationFor",
+   "sxSetterParticipantIds",
+   "sxSetterPurpose",
+   "sxSetterSyncGenerateLabel",
+   "sxShareToDiscord",
+   "sxSharedNoteStrings",
+   "sxSharingSummary",
+   "sxSharingWindow",
+   "sxSmallScreenMax",
+   "sxStartCompare",
+   "sxStats",
+   "sxSteelmanGroundRuleText",
+   "sxSteelmanText",
+   "sxStewardEngine",
+   "sxStewardLiveMatchTopics",
+   "sxStewardLiveTopicInfo",
+   "sxStopFocusZoom",
+   "sxStorage",
+   "sxStoreMapTalkOutline",
+   "sxSurfacedOperationStanceSet",
+   "sxSurveyOptedIn",
+   "sxSyncDiscussionDetails",
+   "sxSyncGuideBriefLabel",
+   "sxSyncMapFontBase",
+   "sxSyncOperationDocName",
+   "sxSyncOutlineModeButtons",
+   "sxSyncPrivateIndabaButton",
+   "sxSyncScribeOperationField",
+   "sxSyncScribePresentation",
+   "sxSyncViewButton",
+   "sxTalkUi",
+   "sxToggleGuidePlay",
+   "sxToggleScopeNode",
+   "sxTopicReasonList",
+   "sxTranslateSetterDetailsToScribe",
+   "sxUnmappedShare",
+   "sxUnrevokeQrKey",
+   "sxValidProfileUuid",
+   "sxWireMapSelect",
+   "sxZeroProfileActive",
+   "sxZeroProfileSelected",
+   "sxZoomFromNavigation",
+   "thRetry"
+  ],
+  "windowDunder": [
+   {
+    "name": "__SEXCAPADES_AGE_BLOCKED",
+    "refs": 2,
+    "writerFiles": [
+     "app/js/shell-head.js"
+    ],
+    "fileCount": 1
+   },
+   {
+    "name": "__SEXCAPADES_LAYOUT",
+    "refs": 34,
+    "writerFiles": [
+     "app/js/shell-head.js"
+    ],
+    "fileCount": 6
+   },
+   {
+    "name": "__SEXCAPADES_LAYOUT_API",
+    "refs": 48,
+    "writerFiles": [],
+    "fileCount": 8
+   },
+   {
+    "name": "__SEXCAPADES_LAYOUT_BUNDLES",
+    "refs": 2,
+    "writerFiles": [
+     "app/js/shell-head.js"
+    ],
+    "fileCount": 2
+   },
+   {
+    "name": "__SEXCAPADES_LAYOUT_DEFAULTS",
+    "refs": 12,
+    "writerFiles": [
+     "app/js/shell-head.js"
+    ],
+    "fileCount": 3
+   },
+   {
+    "name": "__SEXCAPADES_LAYOUT_FROM_URL",
+    "refs": 1,
+    "writerFiles": [
+     "app/js/shell-head.js"
+    ],
+    "fileCount": 1
+   },
+   {
+    "name": "__SEXCAPADES_LAYOUT_ROUTE",
+    "refs": 3,
+    "writerFiles": [
+     "app/js/shell-head.js"
+    ],
+    "fileCount": 1
+   },
+   {
+    "name": "__SEXCAPADES_LAYOUT_TEST",
+    "refs": 1,
+    "writerFiles": [
+     "app/js/layout-editor/06-capsules-transfer-sync.js"
+    ],
+    "fileCount": 1
+   },
+   {
+    "name": "__SEXCAPADES_LAYOUT_UI",
+    "refs": 28,
+    "writerFiles": [
+     "app/js/layout-editor/05-actuators-autofit.js"
+    ],
+    "fileCount": 3
+   },
+   {
+    "name": "__SEXCAPADES_MEMORY_ONLY",
+    "refs": 3,
+    "writerFiles": [
+     "app/js/shell-head.js"
+    ],
+    "fileCount": 1
+   },
+   {
+    "name": "__SEXCAPADES_START_ROUTE",
+    "refs": 1,
+    "writerFiles": [
+     "app/js/shell-head.js"
+    ],
+    "fileCount": 1
+   },
+   {
+    "name": "__SEXCAPADES_SYNC_ENGINE",
+    "refs": 4,
+    "writerFiles": [
+     "app/js/modules/05b1-sync-compute.js"
+    ],
+    "fileCount": 4
+   },
+   {
+    "name": "__SEXCAPADES_TOPIC_CATALOG",
+    "refs": 1,
+    "writerFiles": [],
+    "fileCount": 1
+   },
+   {
+    "name": "__SX_ACTIVE_SKIN",
+    "refs": 2,
+    "writerFiles": [],
+    "fileCount": 2
+   },
+   {
+    "name": "__SX_ALLOW_DOM_FALLBACK",
+    "refs": 2,
+    "writerFiles": [],
+    "fileCount": 1
+   },
+   {
+    "name": "__SX_CHANGED_MIND",
+    "refs": 1,
+    "writerFiles": [
+     "app/js/modules/10h6-changed-mind.js"
+    ],
+    "fileCount": 1
+   },
+   {
+    "name": "__SX_DOC_SKIN",
+    "refs": 2,
+    "writerFiles": [],
+    "fileCount": 1
+   },
+   {
+    "name": "__SX_GATE_SKINS",
+    "refs": 0,
+    "writerFiles": [
+     "app/js/skin-catalog.js"
+    ],
+    "fileCount": 1
+   },
+   {
+    "name": "__SX_GROUP_CARRYOVER",
+    "refs": 1,
+    "writerFiles": [],
+    "fileCount": 1
+   },
+   {
+    "name": "__SX_GROUP_CONSENT_CHARTER",
+    "refs": 1,
+    "writerFiles": [
+     "app/js/modules/10h5-group-consent-charter.js"
+    ],
+    "fileCount": 1
+   },
+   {
+    "name": "__SX_GW_ACTIVE",
+    "refs": 1,
+    "writerFiles": [],
+    "fileCount": 1
+   },
+   {
+    "name": "__SX_HOSTNAME_SKINS",
+    "refs": 0,
+    "writerFiles": [
+     "app/js/skin-catalog.js"
+    ],
+    "fileCount": 1
+   },
+   {
+    "name": "__SX_INJECT_PRELOAD",
+    "refs": 0,
+    "writerFiles": [
+     "app/js/skin-catalog.js"
+    ],
+    "fileCount": 1
+   },
+   {
+    "name": "__SX_PITCHER_BANK",
+    "refs": 1,
+    "writerFiles": [],
+    "fileCount": 1
+   },
+   {
+    "name": "__SX_RENDER_SKIN_MENU",
+    "refs": 1,
+    "writerFiles": [
+     "app/js/skin-catalog.js"
+    ],
+    "fileCount": 2
+   },
+   {
+    "name": "__SX_RESEARCH_FOR_TOPIC",
+    "refs": 9,
+    "writerFiles": [],
+    "fileCount": 6
+   },
+   {
+    "name": "__SX_RESOLVE_SKIN",
+    "refs": 0,
+    "writerFiles": [
+     "app/js/skin-catalog.js"
+    ],
+    "fileCount": 1
+   },
+   {
+    "name": "__SX_RESPONSA_APPEND_BRIEF",
+    "refs": 0,
+    "writerFiles": [
+     "app/js/skin-catalog.js"
+    ],
+    "fileCount": 1
+   },
+   {
+    "name": "__SX_RESPONSA_APPEND_ROSTER_BRIEF",
+    "refs": 0,
+    "writerFiles": [
+     "app/js/skin-catalog.js"
+    ],
+    "fileCount": 1
+   },
+   {
+    "name": "__SX_RESPONSA_BRIEF",
+    "refs": 0,
+    "writerFiles": [
+     "app/js/skin-catalog.js"
+    ],
+    "fileCount": 1
+   },
+   {
+    "name": "__SX_RESPONSA_BRIEF_TEXT",
+    "refs": 0,
+    "writerFiles": [
+     "app/js/skin-catalog.js"
+    ],
+    "fileCount": 1
+   },
+   {
+    "name": "__SX_RESPONSA_CLEAR_CONTEXT",
+    "refs": 0,
+    "writerFiles": [
+     "app/js/skin-catalog.js"
+    ],
+    "fileCount": 1
+   },
+   {
+    "name": "__SX_RESPONSA_CONTEXTS",
+    "refs": 0,
+    "writerFiles": [
+     "app/js/skin-catalog.js"
+    ],
+    "fileCount": 1
+   },
+   {
+    "name": "__SX_RESPONSA_GET_CONTEXT",
+    "refs": 0,
+    "writerFiles": [
+     "app/js/skin-catalog.js"
+    ],
+    "fileCount": 1
+   },
+   {
+    "name": "__SX_RESPONSA_GET_MODE_CHOICE",
+    "refs": 0,
+    "writerFiles": [
+     "app/js/skin-catalog.js"
+    ],
+    "fileCount": 1
+   },
+   {
+    "name": "__SX_RESPONSA_MODE_LABELS",
+    "refs": 0,
+    "writerFiles": [
+     "app/js/skin-catalog.js"
+    ],
+    "fileCount": 1
+   },
+   {
+    "name": "__SX_RESPONSA_RATING_KEY",
+    "refs": 0,
+    "writerFiles": [
+     "app/js/skin-catalog.js"
+    ],
+    "fileCount": 1
+   },
+   {
+    "name": "__SX_RESPONSA_RENDER_CONTEXT_PICKER",
+    "refs": 0,
+    "writerFiles": [
+     "app/js/skin-catalog.js"
+    ],
+    "fileCount": 1
+   },
+   {
+    "name": "__SX_RESPONSA_RENDER_MODE_CHIP",
+    "refs": 0,
+    "writerFiles": [
+     "app/js/skin-catalog.js"
+    ],
+    "fileCount": 1
+   },
+   {
+    "name": "__SX_RESPONSA_ROSTER_BRIEF_TEXT",
+    "refs": 0,
+    "writerFiles": [
+     "app/js/skin-catalog.js"
+    ],
+    "fileCount": 1
+   },
+   {
+    "name": "__SX_RESPONSA_SET_CONTEXT",
+    "refs": 0,
+    "writerFiles": [
+     "app/js/skin-catalog.js"
+    ],
+    "fileCount": 1
+   },
+   {
+    "name": "__SX_RESPONSA_SET_MODE_CHOICE",
+    "refs": 0,
+    "writerFiles": [
+     "app/js/skin-catalog.js"
+    ],
+    "fileCount": 1
+   },
+   {
+    "name": "__SX_RESPONSA_STORAGE_KEY",
+    "refs": 0,
+    "writerFiles": [
+     "app/js/skin-catalog.js"
+    ],
+    "fileCount": 1
+   },
+   {
+    "name": "__SX_RESPONSA_SUGGEST_MODE",
+    "refs": 0,
+    "writerFiles": [
+     "app/js/skin-catalog.js"
+    ],
+    "fileCount": 1
+   },
+   {
+    "name": "__SX_SCRIBE",
+    "refs": 2,
+    "writerFiles": [],
+    "fileCount": 1
+   },
+   {
+    "name": "__SX_SENTINEL_AGENDA",
+    "refs": 2,
+    "writerFiles": [
+     "app/js/modules/10h2-sentinel-agenda.js"
+    ],
+    "fileCount": 2
+   },
+   {
+    "name": "__SX_SENTINEL_AGENDA_CORE",
+    "refs": 2,
+    "writerFiles": [
+     "app/js/modules/10h2a-sentinel-agenda-core.js"
+    ],
+    "fileCount": 2
+   },
+   {
+    "name": "__SX_SENTINEL_AGENDA_MARKERS",
+    "refs": 2,
+    "writerFiles": [
+     "app/js/modules/10h2b-sentinel-agenda-markers.js"
+    ],
+    "fileCount": 2
+   },
+   {
+    "name": "__SX_SENTINEL_AGENDA_PLAY",
+    "refs": 2,
+    "writerFiles": [
+     "app/js/modules/10h14-sentinel-agenda-play.js"
+    ],
+    "fileCount": 2
+   },
+   {
+    "name": "__SX_SENTINEL_AGENDA_PREVIEW",
+    "refs": 2,
+    "writerFiles": [
+     "app/js/modules/10h2d-sentinel-agenda-preview.js"
+    ],
+    "fileCount": 2
+   },
+   {
+    "name": "__SX_SENTINEL_AGENDA_PROTOCOL_CONFIG",
+    "refs": 2,
+    "writerFiles": [
+     "app/js/modules/10h2e-sentinel-agenda-protocol-config.js"
+    ],
+    "fileCount": 2
+   },
+   {
+    "name": "__SX_SENTINEL_AGENDA_SUGGESTED",
+    "refs": 2,
+    "writerFiles": [
+     "app/js/modules/10h2c-sentinel-agenda-suggested.js"
+    ],
+    "fileCount": 2
+   },
+   {
+    "name": "__SX_SENTINEL_ARRANGE",
+    "refs": 4,
+    "writerFiles": [
+     "app/js/modules/10h12-sentinel-arrange.js"
+    ],
+    "fileCount": 2
+   },
+   {
+    "name": "__SX_SENTINEL_BREAKOUT",
+    "refs": 2,
+    "writerFiles": [
+     "app/js/modules/10h10-sentinel-breakout.js"
+    ],
+    "fileCount": 2
+   },
+   {
+    "name": "__SX_SENTINEL_BREAKOUT_RENDER",
+    "refs": 2,
+    "writerFiles": [
+     "app/js/modules/10h27-sentinel-breakout-render.js"
+    ],
+    "fileCount": 2
+   },
+   {
+    "name": "__SX_SENTINEL_BUILD_UI_DEVICE",
+    "refs": 2,
+    "writerFiles": [
+     "app/js/modules/10h47-sentinel-build-ui-device.js"
+    ],
+    "fileCount": 2
+   },
+   {
+    "name": "__SX_SENTINEL_CANONICAL",
+    "refs": 2,
+    "writerFiles": [
+     "app/js/modules/10h32-sentinel-canonical.js"
+    ],
+    "fileCount": 2
+   },
+   {
+    "name": "__SX_SENTINEL_CAPTIONS_BREAKOUT",
+    "refs": 2,
+    "writerFiles": [
+     "app/js/modules/10h54-sentinel-captions-breakout.js"
+    ],
+    "fileCount": 2
+   },
+   {
+    "name": "__SX_SENTINEL_COLLECT_AGENDA",
+    "refs": 2,
+    "writerFiles": [
+     "app/js/modules/10h39-sentinel-collect-agenda.js"
+    ],
+    "fileCount": 2
+   },
+   {
+    "name": "__SX_SENTINEL_CONFIG",
+    "refs": 2,
+    "writerFiles": [
+     "app/js/modules/10h36-sentinel-config.js"
+    ],
+    "fileCount": 2
+   },
+   {
+    "name": "__SX_SENTINEL_CONSENT_RENDER",
+    "refs": 2,
+    "writerFiles": [
+     "app/js/modules/10h30-sentinel-consent-render.js"
+    ],
+    "fileCount": 2
+   },
+   {
+    "name": "__SX_SENTINEL_CRYPTO",
+    "refs": 2,
+    "writerFiles": [
+     "app/js/modules/10h8-sentinel-crypto.js"
+    ],
+    "fileCount": 2
+   },
+   {
+    "name": "__SX_SENTINEL_DOOR",
+    "refs": 2,
+    "writerFiles": [
+     "app/js/modules/10h1-sentinel-door.js"
+    ],
+    "fileCount": 2
+   },
+   {
+    "name": "__SX_SENTINEL_EXPORT_API",
+    "refs": 2,
+    "writerFiles": [
+     "app/js/modules/10h60-sentinel-export-api.js"
+    ],
+    "fileCount": 2
+   },
+   {
+    "name": "__SX_SENTINEL_FLOOR_ACTIONS",
+    "refs": 2,
+    "writerFiles": [
+     "app/js/modules/10h52-sentinel-floor-actions.js"
+    ],
+    "fileCount": 2
+   },
+   {
+    "name": "__SX_SENTINEL_FLOOR_RENDER",
+    "refs": 2,
+    "writerFiles": [
+     "app/js/modules/10h22-sentinel-floor-render.js"
+    ],
+    "fileCount": 2
+   },
+   {
+    "name": "__SX_SENTINEL_FLOW",
+    "refs": 2,
+    "writerFiles": [
+     "app/js/modules/10h42-sentinel-flow.js"
+    ],
+    "fileCount": 2
+   },
+   {
+    "name": "__SX_SENTINEL_FOCUS_ADVANCE",
+    "refs": 2,
+    "writerFiles": [
+     "app/js/modules/10h49-sentinel-focus-advance.js"
+    ],
+    "fileCount": 2
+   },
+   {
+    "name": "__SX_SENTINEL_FOLLOWUP_MCP_RENDER",
+    "refs": 2,
+    "writerFiles": [
+     "app/js/modules/10h31-sentinel-followup-mcp-render.js"
+    ],
+    "fileCount": 2
+   },
+   {
+    "name": "__SX_SENTINEL_FOLLOWUP_PAUSE_LLM",
+    "refs": 2,
+    "writerFiles": [
+     "app/js/modules/10h53-sentinel-followup-pause-llm.js"
+    ],
+    "fileCount": 2
+   },
+   {
+    "name": "__SX_SENTINEL_GROUP_OVERLAY_RENDER",
+    "refs": 2,
+    "writerFiles": [
+     "app/js/modules/10h24-sentinel-group-overlay-render.js"
+    ],
+    "fileCount": 2
+   },
+   {
+    "name": "__SX_SENTINEL_GUIDE_RENDER",
+    "refs": 2,
+    "writerFiles": [
+     "app/js/modules/10h16-sentinel-guide-render.js"
+    ],
+    "fileCount": 2
+   },
+   {
+    "name": "__SX_SENTINEL_HELPERS",
+    "refs": 13,
+    "writerFiles": [
+     "app/js/modules/10h0-sentinel-helpers.js"
+    ],
+    "fileCount": 13
+   },
+   {
+    "name": "__SX_SENTINEL_HOST_ASSIGNMENT",
+    "refs": 2,
+    "writerFiles": [
+     "app/js/modules/10h44-sentinel-host-assignment.js"
+    ],
+    "fileCount": 2
+   },
+   {
+    "name": "__SX_SENTINEL_IDENTITY_RENDER",
+    "refs": 2,
+    "writerFiles": [
+     "app/js/modules/10h28-sentinel-identity-render.js"
+    ],
+    "fileCount": 2
+   },
+   {
+    "name": "__SX_SENTINEL_IX_CARDS",
+    "refs": 2,
+    "writerFiles": [
+     "app/js/modules/10h55a-sentinel-ix-cards.js"
+    ],
+    "fileCount": 2
+   },
+   {
+    "name": "__SX_SENTINEL_JOIN",
+    "refs": 2,
+    "writerFiles": [
+     "app/js/modules/10h40-sentinel-join.js"
+    ],
+    "fileCount": 2
+   },
+   {
+    "name": "__SX_SENTINEL_LIVEKIT",
+    "refs": 2,
+    "writerFiles": [
+     "app/js/modules/10h15-sentinel-livekit.js"
+    ],
+    "fileCount": 2
+   },
+   {
+    "name": "__SX_SENTINEL_LIVE_CORE",
+    "refs": 2,
+    "writerFiles": [
+     "app/js/modules/10h55-sentinel-live-core.js"
+    ],
+    "fileCount": 2
+   },
+   {
+    "name": "__SX_SENTINEL_LIVE_PANELS",
+    "refs": 2,
+    "writerFiles": [
+     "app/js/modules/10h23-sentinel-live-panels.js"
+    ],
+    "fileCount": 2
+   },
+   {
+    "name": "__SX_SENTINEL_LOST_PULSE",
+    "refs": 2,
+    "writerFiles": [
+     "app/js/modules/10h51-sentinel-lost-pulse.js"
+    ],
+    "fileCount": 2
+   },
+   {
+    "name": "__SX_SENTINEL_MCP_BINDING",
+    "refs": 2,
+    "writerFiles": [
+     "app/js/modules/10h43-sentinel-mcp-binding.js"
+    ],
+    "fileCount": 2
+   },
+   {
+    "name": "__SX_SENTINEL_MEMBERS_RENDER",
+    "refs": 2,
+    "writerFiles": [
+     "app/js/modules/10h20-sentinel-members-render.js"
+    ],
+    "fileCount": 2
+   },
+   {
+    "name": "__SX_SENTINEL_OWN_PROFILE",
+    "refs": 2,
+    "writerFiles": [
+     "app/js/modules/10h46a-sentinel-own-profile.js"
+    ],
+    "fileCount": 2
+   },
+   {
+    "name": "__SX_SENTINEL_OWN_PROFILE_PREREG",
+    "refs": 2,
+    "writerFiles": [
+     "app/js/modules/10h46-sentinel-own-profile-prereg.js"
+    ],
+    "fileCount": 2
+   },
+   {
+    "name": "__SX_SENTINEL_PREREGISTRATION",
+    "refs": 2,
+    "writerFiles": [
+     "app/js/modules/10h46b-sentinel-preregistration.js"
+    ],
+    "fileCount": 2
+   },
+   {
+    "name": "__SX_SENTINEL_PROFILE_SYNC",
+    "refs": 2,
+    "writerFiles": [
+     "app/js/modules/10h37-sentinel-profile-sync.js"
+    ],
+    "fileCount": 2
+   },
+   {
+    "name": "__SX_SENTINEL_PROMPT_TEXT",
+    "refs": 2,
+    "writerFiles": [
+     "app/js/modules/10h35-sentinel-prompt-text.js"
+    ],
+    "fileCount": 2
+   },
+   {
+    "name": "__SX_SENTINEL_PULSE_RENDER",
+    "refs": 2,
+    "writerFiles": [
+     "app/js/modules/10h25-sentinel-pulse-render.js"
+    ],
+    "fileCount": 2
+   },
+   {
+    "name": "__SX_SENTINEL_REASON_ACTIONS",
+    "refs": 2,
+    "writerFiles": [
+     "app/js/modules/10h34-sentinel-reason-actions.js"
+    ],
+    "fileCount": 2
+   },
+   {
+    "name": "__SX_SENTINEL_REASON_RENDER",
+    "refs": 2,
+    "writerFiles": [
+     "app/js/modules/10h29-sentinel-reason-render.js"
+    ],
+    "fileCount": 2
+   },
+   {
+    "name": "__SX_SENTINEL_RECEIPT",
+    "refs": 2,
+    "writerFiles": [
+     "app/js/modules/10h3-sentinel-receipt.js"
+    ],
+    "fileCount": 2
+   },
+   {
+    "name": "__SX_SENTINEL_RESPOND_RENDER",
+    "refs": 2,
+    "writerFiles": [
+     "app/js/modules/10h18-sentinel-respond-render.js"
+    ],
+    "fileCount": 2
+   },
+   {
+    "name": "__SX_SENTINEL_SESSION",
+    "refs": 2,
+    "writerFiles": [
+     "app/js/modules/10h38-sentinel-session.js"
+    ],
+    "fileCount": 2
+   },
+   {
+    "name": "__SX_SENTINEL_SHARE_COMMENT_PRIVATE",
+    "refs": 2,
+    "writerFiles": [
+     "app/js/modules/10h50-sentinel-share-comment-private.js"
+    ],
+    "fileCount": 2
+   },
+   {
+    "name": "__SX_SENTINEL_SHARE_CONSENT",
+    "refs": 2,
+    "writerFiles": [
+     "app/js/modules/10h9-sentinel-share-consent.js"
+    ],
+    "fileCount": 2
+   },
+   {
+    "name": "__SX_SENTINEL_SHARING_RENDER",
+    "refs": 2,
+    "writerFiles": [
+     "app/js/modules/10h21-sentinel-sharing-render.js"
+    ],
+    "fileCount": 2
+   },
+   {
+    "name": "__SX_SENTINEL_START_LOOKUP_JOIN",
+    "refs": 2,
+    "writerFiles": [
+     "app/js/modules/10h48-sentinel-start-lookup-join.js"
+    ],
+    "fileCount": 2
+   },
+   {
+    "name": "__SX_SENTINEL_SYNTHESIS",
+    "refs": 2,
+    "writerFiles": [
+     "app/js/modules/10h11-sentinel-synthesis.js"
+    ],
+    "fileCount": 2
+   },
+   {
+    "name": "__SX_SENTINEL_TABLETOP_RENDER",
+    "refs": 2,
+    "writerFiles": [
+     "app/js/modules/10h26-sentinel-tabletop-render.js"
+    ],
+    "fileCount": 2
+   },
+   {
+    "name": "__SX_SENTINEL_TRANSCRIPT_RENDER",
+    "refs": 2,
+    "writerFiles": [
+     "app/js/modules/10h17-sentinel-transcript-render.js"
+    ],
+    "fileCount": 2
+   },
+   {
+    "name": "__SX_SENTINEL_VOICE_NUDGE_COUNTERS",
+    "refs": 2,
+    "writerFiles": [
+     "app/js/modules/10h45-sentinel-voice-nudge-counters.js"
+    ],
+    "fileCount": 2
+   },
+   {
+    "name": "__SX_SENTINEL_VOICE_RENDER",
+    "refs": 2,
+    "writerFiles": [
+     "app/js/modules/10h19-sentinel-voice-render.js"
+    ],
+    "fileCount": 2
+   },
+   {
+    "name": "__SX_SENTINEL_VOICE_RUNTIME",
+    "refs": 2,
+    "writerFiles": [
+     "app/js/modules/10h13-sentinel-voice-runtime.js"
+    ],
+    "fileCount": 2
+   },
+   {
+    "name": "__SX_SENTINEL_WHISPER_TABLETOP",
+    "refs": 2,
+    "writerFiles": [
+     "app/js/modules/10h33-sentinel-whisper-tabletop.js"
+    ],
+    "fileCount": 2
+   },
+   {
+    "name": "__SX_SENTINEL_WIRE",
+    "refs": 2,
+    "writerFiles": [
+     "app/js/modules/10h41-sentinel-wire.js"
+    ],
+    "fileCount": 2
+   },
+   {
+    "name": "__SX_SENTINEL_WIRING_A",
+    "refs": 2,
+    "writerFiles": [
+     "app/js/modules/10h56-sentinel-wiring-a.js"
+    ],
+    "fileCount": 2
+   },
+   {
+    "name": "__SX_SENTINEL_WIRING_B",
+    "refs": 2,
+    "writerFiles": [
+     "app/js/modules/10h57-sentinel-wiring-b.js"
+    ],
+    "fileCount": 2
+   },
+   {
+    "name": "__SX_SENTINEL_WIRING_C",
+    "refs": 2,
+    "writerFiles": [
+     "app/js/modules/10h58-sentinel-wiring-c.js"
+    ],
+    "fileCount": 2
+   },
+   {
+    "name": "__SX_SENTINEL_WIRING_D",
+    "refs": 2,
+    "writerFiles": [
+     "app/js/modules/10h59-sentinel-wiring-d.js"
+    ],
+    "fileCount": 2
+   },
+   {
+    "name": "__SX_SET_INITIAL_TITLE",
+    "refs": 0,
+    "writerFiles": [
+     "app/js/skin-catalog.js"
+    ],
+    "fileCount": 1
+   },
+   {
+    "name": "__SX_SKINS",
+    "refs": 1,
+    "writerFiles": [
+     "app/js/skin-catalog.js"
+    ],
+    "fileCount": 2
+   },
+   {
+    "name": "__SX_SKIN_CLUSTERS",
+    "refs": 0,
+    "writerFiles": [
+     "app/js/skin-catalog.js"
+    ],
+    "fileCount": 1
+   },
+   {
+    "name": "__SX_SKIN_FOR_HOSTNAME",
+    "refs": 0,
+    "writerFiles": [
+     "app/js/skin-catalog.js"
+    ],
+    "fileCount": 1
+   },
+   {
+    "name": "__SX_SKIN_FROM_URL",
+    "refs": 0,
+    "writerFiles": [
+     "app/js/skin-catalog.js"
+    ],
+    "fileCount": 1
+   },
+   {
+    "name": "__SX_SKIN_IDS",
+    "refs": 0,
+    "writerFiles": [
+     "app/js/skin-catalog.js"
+    ],
+    "fileCount": 1
+   },
+   {
+    "name": "__SX_SKIN_PREFIX",
+    "refs": 2,
+    "writerFiles": [],
+    "fileCount": 1
+   },
+   {
+    "name": "__SX_SKIN_PREFIX_FOR",
+    "refs": 0,
+    "writerFiles": [
+     "app/js/skin-catalog.js"
+    ],
+    "fileCount": 1
+   },
+   {
+    "name": "__SX_SKIN_SUBDOMAIN",
+    "refs": 0,
+    "writerFiles": [
+     "app/js/skin-catalog.js"
+    ],
+    "fileCount": 1
+   },
+   {
+    "name": "__SX_SOCRATIC_REQUEST_TIMEOUT_MS",
+    "refs": 2,
+    "writerFiles": [],
+    "fileCount": 1
+   },
+   {
+    "name": "__SX_STRIP_RESPONSA",
+    "refs": 0,
+    "writerFiles": [
+     "app/js/skin-catalog.js"
+    ],
+    "fileCount": 1
+   },
+   {
+    "name": "__SX_TARGET_SKIN",
+    "refs": 0,
+    "writerFiles": [
+     "app/js/skin-catalog.js"
+    ],
+    "fileCount": 1
+   },
+   {
+    "name": "__SX_TERMS",
+    "refs": 2,
+    "writerFiles": [],
+    "fileCount": 2
+   },
+   {
+    "name": "__loadPdfLibs",
+    "refs": 1,
+    "writerFiles": [
+     "app/js/shell-runtime.js"
+    ],
+    "fileCount": 1
+   },
+   {
+    "name": "__loadQrScanner",
+    "refs": 3,
+    "writerFiles": [
+     "app/js/shell-runtime.js"
+    ],
+    "fileCount": 2
+   },
+   {
+    "name": "__loadScriptOnce",
+    "refs": 4,
+    "writerFiles": [
+     "app/js/shell-runtime.js"
+    ],
+    "fileCount": 1
+   },
+   {
+    "name": "__sexcapades",
+    "refs": 3,
+    "writerFiles": [],
+    "fileCount": 1
+   },
+   {
+    "name": "__sxAiByokCore",
+    "refs": 1,
+    "writerFiles": [],
+    "fileCount": 1
+   },
+   {
+    "name": "__sxAnnealRunning",
+    "refs": 2,
+    "writerFiles": [
+     "app/js/layout-editor/02-deknotter-anneal.js"
+    ],
+    "fileCount": 1
+   },
+   {
+    "name": "__sxAutofitLast",
+    "refs": 5,
+    "writerFiles": [
+     "app/js/layout-editor/05-actuators-autofit.js"
+    ],
+    "fileCount": 1
+   },
+   {
+    "name": "__sxAutofitOnGateDismiss",
+    "refs": 3,
+    "writerFiles": [
+     "app/js/layout-editor/05-actuators-autofit.js"
+    ],
+    "fileCount": 2
+   },
+   {
+    "name": "__sxBootChunkPaint",
+    "refs": 1,
+    "writerFiles": [
+     "app/js/shell-boot.js"
+    ],
+    "fileCount": 1
+   },
+   {
+    "name": "__sxBootFileKey",
+    "refs": 3,
+    "writerFiles": [
+     "app/js/shell-boot.js"
+    ],
+    "fileCount": 1
+   },
+   {
+    "name": "__sxBootFinish",
+    "refs": 3,
+    "writerFiles": [
+     "app/js/shell-boot.js"
+    ],
+    "fileCount": 2
+   },
+   {
+    "name": "__sxBootProgress",
+    "refs": 3,
+    "writerFiles": [
+     "app/js/shell-boot.js"
+    ],
+    "fileCount": 2
+   },
+   {
+    "name": "__sxBootStageLabel",
+    "refs": 3,
+    "writerFiles": [
+     "app/js/shell-boot.js"
+    ],
+    "fileCount": 2
+   },
+   {
+    "name": "__sxBootStreamActive",
+    "refs": 8,
+    "writerFiles": [
+     "app/js/shell-boot.js"
+    ],
+    "fileCount": 1
+   },
+   {
+    "name": "__sxBootStreamDone",
+    "refs": 5,
+    "writerFiles": [
+     "app/js/shell-boot.js"
+    ],
+    "fileCount": 1
+   },
+   {
+    "name": "__sxBootStreamKey",
+    "refs": 3,
+    "writerFiles": [
+     "app/js/shell-boot.js"
+    ],
+    "fileCount": 1
+   },
+   {
+    "name": "__sxBootStreamKeys",
+    "refs": 3,
+    "writerFiles": [
+     "app/js/shell-boot.js"
+    ],
+    "fileCount": 1
+   },
+   {
+    "name": "__sxBootStreamProgress",
+    "refs": 5,
+    "writerFiles": [
+     "app/js/shell-boot.js"
+    ],
+    "fileCount": 1
+   },
+   {
+    "name": "__sxBootStreamStart",
+    "refs": 3,
+    "writerFiles": [
+     "app/js/shell-boot.js"
+    ],
+    "fileCount": 1
+   },
+   {
+    "name": "__sxCastBuilder",
+    "refs": 13,
+    "writerFiles": [
+     "app/js/modules/10g-cast-builder-evaluate.js"
+    ],
+    "fileCount": 3
+   },
+   {
+    "name": "__sxCastBuilderEvaluateCore",
+    "refs": 2,
+    "writerFiles": [
+     "app/js/modules/10g1-cast-builder-evaluate-core.js"
+    ],
+    "fileCount": 2
+   },
+   {
+    "name": "__sxCastBuilderGroupBuilder",
+    "refs": 2,
+    "writerFiles": [
+     "app/js/modules/10g0-cast-builder-group-builder.js"
+    ],
+    "fileCount": 2
+   },
+   {
+    "name": "__sxCastBuilderHost",
+    "refs": 9,
+    "writerFiles": [
+     "app/js/modules/05b1ab-sync-metrics-group-play-reveal.js"
+    ],
+    "fileCount": 4
+   },
+   {
+    "name": "__sxClearReasonWeight",
+    "refs": 10,
+    "writerFiles": [
+     "app/js/modules/02j-profile-state.js"
+    ],
+    "fileCount": 6
+   },
+   {
+    "name": "__sxConversationHistory",
+    "refs": 4,
+    "writerFiles": [
+     "app/js/modules/02j2-conversation-history.js"
+    ],
+    "fileCount": 2
+   },
+   {
+    "name": "__sxCrossingMeasure",
+    "refs": 8,
+    "writerFiles": [],
+    "fileCount": 2
+   },
+   {
+    "name": "__sxCrossingStagedCloud",
+    "refs": 4,
+    "writerFiles": [],
+    "fileCount": 1
+   },
+   {
+    "name": "__sxDialog",
+    "refs": 2,
+    "writerFiles": [],
+    "fileCount": 1
+   },
+   {
+    "name": "__sxErrLog",
+    "refs": 6,
+    "writerFiles": [
+     "app/js/shell-boot.js",
+     "app/js/shell-head.js"
+    ],
+    "fileCount": 2
+   },
+   {
+    "name": "__sxErrQueue",
+    "refs": 7,
+    "writerFiles": [
+     "app/js/shell-head.js"
+    ],
+    "fileCount": 2
+   },
+   {
+    "name": "__sxFirstMapPaint",
+    "refs": 7,
+    "writerFiles": [
+     "app/js/modules/03e-map-paint.js"
+    ],
+    "fileCount": 2
+   },
+   {
+    "name": "__sxFocusBranch",
+    "refs": 4,
+    "writerFiles": [],
+    "fileCount": 2
+   },
+   {
+    "name": "__sxFocusNode",
+    "refs": 4,
+    "writerFiles": [],
+    "fileCount": 2
+   },
+   {
+    "name": "__sxGateLastDismiss",
+    "refs": 2,
+    "writerFiles": [
+     "app/js/shell-overlay.js"
+    ],
+    "fileCount": 1
+   },
+   {
+    "name": "__sxGetActiveNodeKey",
+    "refs": 1,
+    "writerFiles": [
+     "app/js/layout-editor/04b-metrics-overlap-overlay-scores.js"
+    ],
+    "fileCount": 1
+   },
+   {
+    "name": "__sxGetReasonWeights",
+    "refs": 15,
+    "writerFiles": [
+     "app/js/modules/02j-profile-state.js"
+    ],
+    "fileCount": 8
+   },
+   {
+    "name": "__sxGetScribeIllustration",
+    "refs": 7,
+    "writerFiles": [
+     "app/js/modules/05bb-scribe-match-data.js"
+    ],
+    "fileCount": 2
+   },
+   {
+    "name": "__sxGetSkin",
+    "refs": 2,
+    "writerFiles": [],
+    "fileCount": 1
+   },
+   {
+    "name": "__sxGuidedSocratic",
+    "refs": 2,
+    "writerFiles": [
+     "app/js/modules/10fb-guided-socratic-synthesis-ui.js"
+    ],
+    "fileCount": 2
+   },
+   {
+    "name": "__sxInit",
+    "refs": 3,
+    "writerFiles": [
+     "app/js/shell-boot.js"
+    ],
+    "fileCount": 1
+   },
+   {
+    "name": "__sxInitQueue",
+    "refs": 4,
+    "writerFiles": [
+     "app/js/shell-boot.js"
+    ],
+    "fileCount": 1
+   },
+   {
+    "name": "__sxInterimAnchor",
+    "refs": 1,
+    "writerFiles": [],
+    "fileCount": 1
+   },
+   {
+    "name": "__sxIsPseudoProfile",
+    "refs": 5,
+    "writerFiles": [
+     "app/js/modules/05b1-sync-compute.js"
+    ],
+    "fileCount": 3
+   },
+   {
+    "name": "__sxLazyTable",
+    "refs": 1,
+    "writerFiles": [
+     "app/js/modules/01-dispatcher.js"
+    ],
+    "fileCount": 1
+   },
+   {
+    "name": "__sxLoad",
+    "refs": 2,
+    "writerFiles": [
+     "app/js/shell-overlay.js"
+    ],
+    "fileCount": 1
+   },
+   {
+    "name": "__sxLoadFeatures",
+    "refs": 14,
+    "writerFiles": [],
+    "fileCount": 2
+   },
+   {
+    "name": "__sxLoadScribe",
+    "refs": 6,
+    "writerFiles": [],
+    "fileCount": 1
+   },
+   {
+    "name": "__sxLoadSentinel",
+    "refs": 1,
+    "writerFiles": [
+     "app/js/modules/01c-feature-loader.js"
+    ],
+    "fileCount": 1
+   },
+   {
+    "name": "__sxLoadSessionStart",
+    "refs": 3,
+    "writerFiles": [
+     "app/js/shell-overlay.js"
+    ],
+    "fileCount": 2
+   },
+   {
+    "name": "__sxMeta",
+    "refs": 3,
+    "writerFiles": [
+     "app/js/modules/05b1aa-sync-metrics-normalize-pole-match.js"
+    ],
+    "fileCount": 2
+   },
+   {
+    "name": "__sxNegGuide",
+    "refs": 2,
+    "writerFiles": [
+     "app/js/modules/10e0b-neg-guide-esign-forms.js"
+    ],
+    "fileCount": 2
+   },
+   {
+    "name": "__sxNodeTick",
+    "refs": 2,
+    "writerFiles": [
+     "app/js/shell-overlay.js"
+    ],
+    "fileCount": 1
+   },
+   {
+    "name": "__sxNodesStart",
+    "refs": 2,
+    "writerFiles": [
+     "app/js/shell-overlay.js"
+    ],
+    "fileCount": 1
+   },
+   {
+    "name": "__sxOpPackLoading",
+    "refs": 3,
+    "writerFiles": [
+     "app/js/modules/10g-cast-builder-evaluate.js"
+    ],
+    "fileCount": 1
+   },
+   {
+    "name": "__sxParsePlayGuide",
+    "refs": 2,
+    "writerFiles": [],
+    "fileCount": 1
+   },
+   {
+    "name": "__sxPillSessionFinish",
+    "refs": 2,
+    "writerFiles": [
+     "app/js/shell-overlay.js"
+    ],
+    "fileCount": 2
+   },
+   {
+    "name": "__sxPillSessionStart",
+    "refs": 3,
+    "writerFiles": [
+     "app/js/shell-overlay.js"
+    ],
+    "fileCount": 2
+   },
+   {
+    "name": "__sxPlacardRangeAriaWired",
+    "refs": 2,
+    "writerFiles": [
+     "app/js/modules/03e1a-placard-sync.js"
+    ],
+    "fileCount": 1
+   },
+   {
+    "name": "__sxProgressWidget",
+    "refs": 3,
+    "writerFiles": [
+     "app/js/shell-boot.js"
+    ],
+    "fileCount": 2
+   },
+   {
+    "name": "__sxResponsaRefreshScribeChip",
+    "refs": 4,
+    "writerFiles": [
+     "app/js/modules/05-compat-b-export-share.js"
+    ],
+    "fileCount": 2
+   },
+   {
+    "name": "__sxResponsaRefreshSetterChip",
+    "refs": 4,
+    "writerFiles": [
+     "app/js/modules/06d1b-export-pasteback-viewer-crop.js"
+    ],
+    "fileCount": 2
+   },
+   {
+    "name": "__sxResponsaSetterPrompt",
+    "refs": 5,
+    "writerFiles": [
+     "app/js/modules/06d1b-export-pasteback-viewer-crop.js"
+    ],
+    "fileCount": 1
+   },
+   {
+    "name": "__sxRowNumberCache",
+    "refs": 4,
+    "writerFiles": [
+     "app/js/modules/03d3-outline-rows.js"
+    ],
+    "fileCount": 1
+   },
+   {
+    "name": "__sxSceneStewardPromptData",
+    "refs": 1,
+    "writerFiles": [],
+    "fileCount": 1
+   },
+   {
+    "name": "__sxScribeTtsAudioCore",
+    "refs": 2,
+    "writerFiles": [
+     "app/js/modules/10d0-scribe-tts-audio-core.js"
+    ],
+    "fileCount": 2
+   },
+   {
+    "name": "__sxScribeTtsCastScript",
+    "refs": 2,
+    "writerFiles": [
+     "app/js/modules/10d1-scribe-tts-cast-script.js"
+    ],
+    "fileCount": 2
+   },
+   {
+    "name": "__sxScribeTtsOrchestration",
+    "refs": 2,
+    "writerFiles": [
+     "app/js/modules/10d3-scribe-tts-orchestration.js"
+    ],
+    "fileCount": 2
+   },
+   {
+    "name": "__sxScribeTtsPlayback",
+    "refs": 2,
+    "writerFiles": [
+     "app/js/modules/10d2-scribe-tts-playback.js"
+    ],
+    "fileCount": 2
+   },
+   {
+    "name": "__sxSetReasonWeight",
+    "refs": 11,
+    "writerFiles": [
+     "app/js/modules/02j-profile-state.js"
+    ],
+    "fileCount": 6
+   },
+   {
+    "name": "__sxSetScribeIllustration",
+    "refs": 7,
+    "writerFiles": [
+     "app/js/modules/05bb-scribe-match-data.js"
+    ],
+    "fileCount": 3
+   },
+   {
+    "name": "__sxSetterOpening",
+    "refs": 3,
+    "writerFiles": [
+     "app/js/modules/06d1a-export-dialog-opener.js"
+    ],
+    "fileCount": 1
+   },
+   {
+    "name": "__sxSyncMapFontBase",
+    "refs": 4,
+    "writerFiles": [],
+    "fileCount": 2
+   },
+   {
+    "name": "__sxTopicPassesVeil",
+    "refs": 10,
+    "writerFiles": [
+     "app/js/modules/02o-ratings-scales.js"
+    ],
+    "fileCount": 6
+   }
+  ],
+  "globalThisDunder": [
+   {
+    "name": "__SX_CHANGED_MIND",
+    "refs": 1,
+    "writerFiles": [
+     "app/js/modules/10h6-changed-mind.js"
+    ],
+    "fileCount": 1
+   },
+   {
+    "name": "__SX_GROUP_CONSENT_CHARTER",
+    "refs": 1,
+    "writerFiles": [
+     "app/js/modules/10h5-group-consent-charter.js"
+    ],
+    "fileCount": 1
+   },
+   {
+    "name": "__SX_SENTINEL_AGENDA",
+    "refs": 2,
+    "writerFiles": [
+     "app/js/modules/10h2-sentinel-agenda.js"
+    ],
+    "fileCount": 2
+   },
+   {
+    "name": "__SX_SENTINEL_AGENDA_CORE",
+    "refs": 2,
+    "writerFiles": [
+     "app/js/modules/10h2a-sentinel-agenda-core.js"
+    ],
+    "fileCount": 2
+   },
+   {
+    "name": "__SX_SENTINEL_AGENDA_MARKERS",
+    "refs": 2,
+    "writerFiles": [
+     "app/js/modules/10h2b-sentinel-agenda-markers.js"
+    ],
+    "fileCount": 2
+   },
+   {
+    "name": "__SX_SENTINEL_AGENDA_PLAY",
+    "refs": 2,
+    "writerFiles": [
+     "app/js/modules/10h14-sentinel-agenda-play.js"
+    ],
+    "fileCount": 2
+   },
+   {
+    "name": "__SX_SENTINEL_AGENDA_PREVIEW",
+    "refs": 2,
+    "writerFiles": [
+     "app/js/modules/10h2d-sentinel-agenda-preview.js"
+    ],
+    "fileCount": 2
+   },
+   {
+    "name": "__SX_SENTINEL_AGENDA_PROTOCOL_CONFIG",
+    "refs": 2,
+    "writerFiles": [
+     "app/js/modules/10h2e-sentinel-agenda-protocol-config.js"
+    ],
+    "fileCount": 2
+   },
+   {
+    "name": "__SX_SENTINEL_AGENDA_SUGGESTED",
+    "refs": 2,
+    "writerFiles": [
+     "app/js/modules/10h2c-sentinel-agenda-suggested.js"
+    ],
+    "fileCount": 2
+   },
+   {
+    "name": "__SX_SENTINEL_ARRANGE",
+    "refs": 1,
+    "writerFiles": [
+     "app/js/modules/10h12-sentinel-arrange.js"
+    ],
+    "fileCount": 1
+   },
+   {
+    "name": "__SX_SENTINEL_BREAKOUT",
+    "refs": 2,
+    "writerFiles": [
+     "app/js/modules/10h10-sentinel-breakout.js"
+    ],
+    "fileCount": 2
+   },
+   {
+    "name": "__SX_SENTINEL_BREAKOUT_RENDER",
+    "refs": 2,
+    "writerFiles": [
+     "app/js/modules/10h27-sentinel-breakout-render.js"
+    ],
+    "fileCount": 2
+   },
+   {
+    "name": "__SX_SENTINEL_BUILD_UI_DEVICE",
+    "refs": 2,
+    "writerFiles": [
+     "app/js/modules/10h47-sentinel-build-ui-device.js"
+    ],
+    "fileCount": 2
+   },
+   {
+    "name": "__SX_SENTINEL_CANONICAL",
+    "refs": 2,
+    "writerFiles": [
+     "app/js/modules/10h32-sentinel-canonical.js"
+    ],
+    "fileCount": 2
+   },
+   {
+    "name": "__SX_SENTINEL_CAPTIONS_BREAKOUT",
+    "refs": 2,
+    "writerFiles": [
+     "app/js/modules/10h54-sentinel-captions-breakout.js"
+    ],
+    "fileCount": 2
+   },
+   {
+    "name": "__SX_SENTINEL_COLLECT_AGENDA",
+    "refs": 2,
+    "writerFiles": [
+     "app/js/modules/10h39-sentinel-collect-agenda.js"
+    ],
+    "fileCount": 2
+   },
+   {
+    "name": "__SX_SENTINEL_CONFIG",
+    "refs": 2,
+    "writerFiles": [
+     "app/js/modules/10h36-sentinel-config.js"
+    ],
+    "fileCount": 2
+   },
+   {
+    "name": "__SX_SENTINEL_CONSENT_RENDER",
+    "refs": 2,
+    "writerFiles": [
+     "app/js/modules/10h30-sentinel-consent-render.js"
+    ],
+    "fileCount": 2
+   },
+   {
+    "name": "__SX_SENTINEL_CRYPTO",
+    "refs": 2,
+    "writerFiles": [
+     "app/js/modules/10h8-sentinel-crypto.js"
+    ],
+    "fileCount": 2
+   },
+   {
+    "name": "__SX_SENTINEL_DOOR",
+    "refs": 2,
+    "writerFiles": [
+     "app/js/modules/10h1-sentinel-door.js"
+    ],
+    "fileCount": 2
+   },
+   {
+    "name": "__SX_SENTINEL_EXPORT_API",
+    "refs": 2,
+    "writerFiles": [
+     "app/js/modules/10h60-sentinel-export-api.js"
+    ],
+    "fileCount": 2
+   },
+   {
+    "name": "__SX_SENTINEL_FLOOR_ACTIONS",
+    "refs": 2,
+    "writerFiles": [
+     "app/js/modules/10h52-sentinel-floor-actions.js"
+    ],
+    "fileCount": 2
+   },
+   {
+    "name": "__SX_SENTINEL_FLOOR_RENDER",
+    "refs": 2,
+    "writerFiles": [
+     "app/js/modules/10h22-sentinel-floor-render.js"
+    ],
+    "fileCount": 2
+   },
+   {
+    "name": "__SX_SENTINEL_FLOW",
+    "refs": 2,
+    "writerFiles": [
+     "app/js/modules/10h42-sentinel-flow.js"
+    ],
+    "fileCount": 2
+   },
+   {
+    "name": "__SX_SENTINEL_FOCUS_ADVANCE",
+    "refs": 2,
+    "writerFiles": [
+     "app/js/modules/10h49-sentinel-focus-advance.js"
+    ],
+    "fileCount": 2
+   },
+   {
+    "name": "__SX_SENTINEL_FOLLOWUP_MCP_RENDER",
+    "refs": 2,
+    "writerFiles": [
+     "app/js/modules/10h31-sentinel-followup-mcp-render.js"
+    ],
+    "fileCount": 2
+   },
+   {
+    "name": "__SX_SENTINEL_FOLLOWUP_PAUSE_LLM",
+    "refs": 2,
+    "writerFiles": [
+     "app/js/modules/10h53-sentinel-followup-pause-llm.js"
+    ],
+    "fileCount": 2
+   },
+   {
+    "name": "__SX_SENTINEL_GROUP_OVERLAY_RENDER",
+    "refs": 2,
+    "writerFiles": [
+     "app/js/modules/10h24-sentinel-group-overlay-render.js"
+    ],
+    "fileCount": 2
+   },
+   {
+    "name": "__SX_SENTINEL_GUIDE_RENDER",
+    "refs": 2,
+    "writerFiles": [
+     "app/js/modules/10h16-sentinel-guide-render.js"
+    ],
+    "fileCount": 2
+   },
+   {
+    "name": "__SX_SENTINEL_HELPERS",
+    "refs": 13,
+    "writerFiles": [
+     "app/js/modules/10h0-sentinel-helpers.js"
+    ],
+    "fileCount": 13
+   },
+   {
+    "name": "__SX_SENTINEL_HOST_ASSIGNMENT",
+    "refs": 2,
+    "writerFiles": [
+     "app/js/modules/10h44-sentinel-host-assignment.js"
+    ],
+    "fileCount": 2
+   },
+   {
+    "name": "__SX_SENTINEL_IDENTITY_RENDER",
+    "refs": 2,
+    "writerFiles": [
+     "app/js/modules/10h28-sentinel-identity-render.js"
+    ],
+    "fileCount": 2
+   },
+   {
+    "name": "__SX_SENTINEL_IX_CARDS",
+    "refs": 2,
+    "writerFiles": [
+     "app/js/modules/10h55a-sentinel-ix-cards.js"
+    ],
+    "fileCount": 2
+   },
+   {
+    "name": "__SX_SENTINEL_JOIN",
+    "refs": 2,
+    "writerFiles": [
+     "app/js/modules/10h40-sentinel-join.js"
+    ],
+    "fileCount": 2
+   },
+   {
+    "name": "__SX_SENTINEL_LIVEKIT",
+    "refs": 2,
+    "writerFiles": [
+     "app/js/modules/10h15-sentinel-livekit.js"
+    ],
+    "fileCount": 2
+   },
+   {
+    "name": "__SX_SENTINEL_LIVE_CORE",
+    "refs": 2,
+    "writerFiles": [
+     "app/js/modules/10h55-sentinel-live-core.js"
+    ],
+    "fileCount": 2
+   },
+   {
+    "name": "__SX_SENTINEL_LIVE_PANELS",
+    "refs": 2,
+    "writerFiles": [
+     "app/js/modules/10h23-sentinel-live-panels.js"
+    ],
+    "fileCount": 2
+   },
+   {
+    "name": "__SX_SENTINEL_LOST_PULSE",
+    "refs": 2,
+    "writerFiles": [
+     "app/js/modules/10h51-sentinel-lost-pulse.js"
+    ],
+    "fileCount": 2
+   },
+   {
+    "name": "__SX_SENTINEL_MCP_BINDING",
+    "refs": 2,
+    "writerFiles": [
+     "app/js/modules/10h43-sentinel-mcp-binding.js"
+    ],
+    "fileCount": 2
+   },
+   {
+    "name": "__SX_SENTINEL_MEMBERS_RENDER",
+    "refs": 2,
+    "writerFiles": [
+     "app/js/modules/10h20-sentinel-members-render.js"
+    ],
+    "fileCount": 2
+   },
+   {
+    "name": "__SX_SENTINEL_OWN_PROFILE",
+    "refs": 2,
+    "writerFiles": [
+     "app/js/modules/10h46a-sentinel-own-profile.js"
+    ],
+    "fileCount": 2
+   },
+   {
+    "name": "__SX_SENTINEL_OWN_PROFILE_PREREG",
+    "refs": 2,
+    "writerFiles": [
+     "app/js/modules/10h46-sentinel-own-profile-prereg.js"
+    ],
+    "fileCount": 2
+   },
+   {
+    "name": "__SX_SENTINEL_PREREGISTRATION",
+    "refs": 2,
+    "writerFiles": [
+     "app/js/modules/10h46b-sentinel-preregistration.js"
+    ],
+    "fileCount": 2
+   },
+   {
+    "name": "__SX_SENTINEL_PROFILE_SYNC",
+    "refs": 2,
+    "writerFiles": [
+     "app/js/modules/10h37-sentinel-profile-sync.js"
+    ],
+    "fileCount": 2
+   },
+   {
+    "name": "__SX_SENTINEL_PROMPT_TEXT",
+    "refs": 2,
+    "writerFiles": [
+     "app/js/modules/10h35-sentinel-prompt-text.js"
+    ],
+    "fileCount": 2
+   },
+   {
+    "name": "__SX_SENTINEL_PULSE_RENDER",
+    "refs": 2,
+    "writerFiles": [
+     "app/js/modules/10h25-sentinel-pulse-render.js"
+    ],
+    "fileCount": 2
+   },
+   {
+    "name": "__SX_SENTINEL_REASON_ACTIONS",
+    "refs": 2,
+    "writerFiles": [
+     "app/js/modules/10h34-sentinel-reason-actions.js"
+    ],
+    "fileCount": 2
+   },
+   {
+    "name": "__SX_SENTINEL_REASON_RENDER",
+    "refs": 2,
+    "writerFiles": [
+     "app/js/modules/10h29-sentinel-reason-render.js"
+    ],
+    "fileCount": 2
+   },
+   {
+    "name": "__SX_SENTINEL_RECEIPT",
+    "refs": 2,
+    "writerFiles": [
+     "app/js/modules/10h3-sentinel-receipt.js"
+    ],
+    "fileCount": 2
+   },
+   {
+    "name": "__SX_SENTINEL_RESPOND_RENDER",
+    "refs": 2,
+    "writerFiles": [
+     "app/js/modules/10h18-sentinel-respond-render.js"
+    ],
+    "fileCount": 2
+   },
+   {
+    "name": "__SX_SENTINEL_SESSION",
+    "refs": 2,
+    "writerFiles": [
+     "app/js/modules/10h38-sentinel-session.js"
+    ],
+    "fileCount": 2
+   },
+   {
+    "name": "__SX_SENTINEL_SHARE_COMMENT_PRIVATE",
+    "refs": 2,
+    "writerFiles": [
+     "app/js/modules/10h50-sentinel-share-comment-private.js"
+    ],
+    "fileCount": 2
+   },
+   {
+    "name": "__SX_SENTINEL_SHARE_CONSENT",
+    "refs": 2,
+    "writerFiles": [
+     "app/js/modules/10h9-sentinel-share-consent.js"
+    ],
+    "fileCount": 2
+   },
+   {
+    "name": "__SX_SENTINEL_SHARING_RENDER",
+    "refs": 2,
+    "writerFiles": [
+     "app/js/modules/10h21-sentinel-sharing-render.js"
+    ],
+    "fileCount": 2
+   },
+   {
+    "name": "__SX_SENTINEL_START_LOOKUP_JOIN",
+    "refs": 2,
+    "writerFiles": [
+     "app/js/modules/10h48-sentinel-start-lookup-join.js"
+    ],
+    "fileCount": 2
+   },
+   {
+    "name": "__SX_SENTINEL_SYNTHESIS",
+    "refs": 2,
+    "writerFiles": [
+     "app/js/modules/10h11-sentinel-synthesis.js"
+    ],
+    "fileCount": 2
+   },
+   {
+    "name": "__SX_SENTINEL_TABLETOP_RENDER",
+    "refs": 2,
+    "writerFiles": [
+     "app/js/modules/10h26-sentinel-tabletop-render.js"
+    ],
+    "fileCount": 2
+   },
+   {
+    "name": "__SX_SENTINEL_TRANSCRIPT_RENDER",
+    "refs": 2,
+    "writerFiles": [
+     "app/js/modules/10h17-sentinel-transcript-render.js"
+    ],
+    "fileCount": 2
+   },
+   {
+    "name": "__SX_SENTINEL_VOICE_NUDGE_COUNTERS",
+    "refs": 2,
+    "writerFiles": [
+     "app/js/modules/10h45-sentinel-voice-nudge-counters.js"
+    ],
+    "fileCount": 2
+   },
+   {
+    "name": "__SX_SENTINEL_VOICE_RENDER",
+    "refs": 2,
+    "writerFiles": [
+     "app/js/modules/10h19-sentinel-voice-render.js"
+    ],
+    "fileCount": 2
+   },
+   {
+    "name": "__SX_SENTINEL_VOICE_RUNTIME",
+    "refs": 2,
+    "writerFiles": [
+     "app/js/modules/10h13-sentinel-voice-runtime.js"
+    ],
+    "fileCount": 2
+   },
+   {
+    "name": "__SX_SENTINEL_WHISPER_TABLETOP",
+    "refs": 2,
+    "writerFiles": [
+     "app/js/modules/10h33-sentinel-whisper-tabletop.js"
+    ],
+    "fileCount": 2
+   },
+   {
+    "name": "__SX_SENTINEL_WIRE",
+    "refs": 2,
+    "writerFiles": [
+     "app/js/modules/10h41-sentinel-wire.js"
+    ],
+    "fileCount": 2
+   },
+   {
+    "name": "__SX_SENTINEL_WIRING_A",
+    "refs": 2,
+    "writerFiles": [
+     "app/js/modules/10h56-sentinel-wiring-a.js"
+    ],
+    "fileCount": 2
+   },
+   {
+    "name": "__SX_SENTINEL_WIRING_B",
+    "refs": 2,
+    "writerFiles": [
+     "app/js/modules/10h57-sentinel-wiring-b.js"
+    ],
+    "fileCount": 2
+   },
+   {
+    "name": "__SX_SENTINEL_WIRING_C",
+    "refs": 2,
+    "writerFiles": [
+     "app/js/modules/10h58-sentinel-wiring-c.js"
+    ],
+    "fileCount": 2
+   },
+   {
+    "name": "__SX_SENTINEL_WIRING_D",
+    "refs": 2,
+    "writerFiles": [
+     "app/js/modules/10h59-sentinel-wiring-d.js"
+    ],
+    "fileCount": 2
+   }
+  ],
+  "customWindow": [
+   {
+    "name": "$a",
+    "refs": 3,
+    "writerFiles": [
+     "app/js/modules/02o-ratings-scales.js"
+    ],
+    "fileCount": 2
+   },
+   {
+    "name": "Flexcapades",
+    "refs": 1,
+    "writerFiles": [
+     "app/js/modules/03e-map-paint.js"
+    ],
+    "fileCount": 1
+   },
+   {
+    "name": "FlexcapadesEngine",
+    "refs": 5,
+    "writerFiles": [
+     "app/js/modules/03e-map-paint.js"
+    ],
+    "fileCount": 3
+   },
+   {
+    "name": "FlexcapadesRuntime",
+    "refs": 2,
+    "writerFiles": [
+     "app/js/modules/01-dispatcher.js",
+     "app/js/shell-runtime.js"
+    ],
+    "fileCount": 2
+   },
+   {
+    "name": "FlexcapadesSkins",
+    "refs": 24,
+    "writerFiles": [
+     "app/js/skin-loader/04-domain-terms-skinning.js"
+    ],
+    "fileCount": 5
+   },
+   {
+    "name": "FlexcapadesStore",
+    "refs": 63,
+    "writerFiles": [
+     "app/js/modules/02j-profile-state.js"
+    ],
+    "fileCount": 22
+   },
+   {
+    "name": "Ge",
+    "refs": 3,
+    "writerFiles": [
+     "app/js/modules/02o-ratings-scales.js"
+    ],
+    "fileCount": 2
+   },
+   {
+    "name": "LayoutMetrics",
+    "refs": 3,
+    "writerFiles": [
+     "app/js/layout-editor/04a-metrics-registry-geometry.js"
+    ],
+    "fileCount": 2
+   },
+   {
+    "name": "LiveKitClient",
+    "refs": 2,
+    "writerFiles": [],
+    "fileCount": 1
+   },
+   {
+    "name": "LivekitClient",
+    "refs": 2,
+    "writerFiles": [],
+    "fileCount": 1
+   },
+   {
+    "name": "Oa",
+    "refs": 3,
+    "writerFiles": [
+     "app/js/modules/02o-ratings-scales.js"
+    ],
+    "fileCount": 2
+   },
+   {
+    "name": "QRCode",
+    "refs": 11,
+    "writerFiles": [],
+    "fileCount": 4
+   },
+   {
+    "name": "Qi",
+    "refs": 3,
+    "writerFiles": [
+     "app/js/modules/02o-ratings-scales.js"
+    ],
+    "fileCount": 2
+   },
+   {
+    "name": "Ra",
+    "refs": 1,
+    "writerFiles": [
+     "app/js/modules/02o-ratings-scales.js"
+    ],
+    "fileCount": 1
+   },
+   {
+    "name": "SEXCAPADES_SAMPLE_PROFILES",
+    "refs": 28,
+    "writerFiles": [
+     "app/js/skin-loader/01-lifecycle-gate.js",
+     "app/js/skin-loader/03a-hostname-taxonomy-apply.js"
+    ],
+    "fileCount": 15
+   },
+   {
+    "name": "SXAccessibility",
+    "refs": 3,
+    "writerFiles": [],
+    "fileCount": 2
+   },
+   {
+    "name": "SXActualAnchors",
+    "refs": 1,
+    "writerFiles": [],
+    "fileCount": 1
+   },
+   {
+    "name": "SXActualExperience",
+    "refs": 4,
+    "writerFiles": [],
+    "fileCount": 1
+   },
+   {
+    "name": "SXPlacardWidget",
+    "refs": 9,
+    "writerFiles": [],
+    "fileCount": 2
+   },
+   {
+    "name": "SX_AVATAR_MUSIC",
+    "refs": 1,
+    "writerFiles": [
+     "app/js/avatar-music.js"
+    ],
+    "fileCount": 1
+   },
+   {
+    "name": "SX_AVATAR_MUSIC_TABLE",
+    "refs": 1,
+    "writerFiles": [
+     "app/js/avatar-music.js"
+    ],
+    "fileCount": 1
+   },
+   {
+    "name": "SX_DOMAIN_DICTIONARIES",
+    "refs": 1,
+    "writerFiles": [
+     "app/js/modules/02a-taxonomy-models.js"
+    ],
+    "fileCount": 1
+   },
+   {
+    "name": "SX_MAP_WIDGET_MIN_ZOOM",
+    "refs": 2,
+    "writerFiles": [
+     "app/js/modules/06-0-viewport-camera.js"
+    ],
+    "fileCount": 1
+   },
+   {
+    "name": "SX_SONGBOOK",
+    "refs": 6,
+    "writerFiles": [
+     "app/js/sx-songbook.js"
+    ],
+    "fileCount": 2
+   },
+   {
+    "name": "Sa",
+    "refs": 3,
+    "writerFiles": [
+     "app/js/modules/02o-ratings-scales.js"
+    ],
+    "fileCount": 2
+   },
+   {
+    "name": "Sexcapades2xProfiles",
+    "refs": 15,
+    "writerFiles": [
+     "app/js/modules/02j-profile-state.js",
+     "app/js/modules/06ec-deknotter-autofit-boot.js"
+    ],
+    "fileCount": 8
+   },
+   {
+    "name": "Sexcapades2xRememberProfiles",
+    "refs": 10,
+    "writerFiles": [
+     "app/js/modules/09b-profile-storage-live.js"
+    ],
+    "fileCount": 7
+   },
+   {
+    "name": "SexcapadesRuntime",
+    "refs": 30,
+    "writerFiles": [
+     "app/js/modules/01-dispatcher.js",
+     "app/js/shell-runtime.js"
+    ],
+    "fileCount": 17
+   },
+   {
+    "name": "SpokeGeometry",
+    "refs": 1,
+    "writerFiles": [
+     "app/js/modules/02f1-spoke-math.js"
+    ],
+    "fileCount": 1
+   },
+   {
+    "name": "TaxoPolemics",
+    "refs": 1,
+    "writerFiles": [
+     "app/js/modules/03e-map-paint.js"
+    ],
+    "fileCount": 1
+   },
+   {
+    "name": "TaxoPolemicsEngine",
+    "refs": 2,
+    "writerFiles": [
+     "app/js/modules/03e-map-paint.js"
+    ],
+    "fileCount": 1
+   },
+   {
+    "name": "TaxoPolemicsRuntime",
+    "refs": 2,
+    "writerFiles": [
+     "app/js/modules/01-dispatcher.js",
+     "app/js/shell-runtime.js"
+    ],
+    "fileCount": 2
+   },
+   {
+    "name": "TaxonomyLoader",
+    "refs": 14,
+    "writerFiles": [
+     "app/js/modules/02a-taxonomy-models.js"
+    ],
+    "fileCount": 7
+   },
+   {
+    "name": "Ua",
+    "refs": 3,
+    "writerFiles": [
+     "app/js/modules/02o-ratings-scales.js"
+    ],
+    "fileCount": 2
+   },
+   {
+    "name": "Vi",
+    "refs": 3,
+    "writerFiles": [
+     "app/js/modules/02o-ratings-scales.js"
+    ],
+    "fileCount": 2
+   },
+   {
+    "name": "Xi",
+    "refs": 3,
+    "writerFiles": [
+     "app/js/modules/02o-ratings-scales.js"
+    ],
+    "fileCount": 2
+   },
+   {
+    "name": "Xn",
+    "refs": 3,
+    "writerFiles": [
+     "app/js/modules/02o-ratings-scales.js"
+    ],
+    "fileCount": 2
+   },
+   {
+    "name": "ba",
+    "refs": 3,
+    "writerFiles": [
+     "app/js/modules/02o-ratings-scales.js"
+    ],
+    "fileCount": 2
+   },
+   {
+    "name": "da",
+    "refs": 3,
+    "writerFiles": [
+     "app/js/modules/02o-ratings-scales.js"
+    ],
+    "fileCount": 2
+   },
+   {
+    "name": "ggwave_factory",
+    "refs": 2,
+    "writerFiles": [],
+    "fileCount": 1
+   },
+   {
+    "name": "jsQR",
+    "refs": 6,
+    "writerFiles": [],
+    "fileCount": 2
+   },
+   {
+    "name": "jspdf",
+    "refs": 5,
+    "writerFiles": [],
+    "fileCount": 1
+   },
+   {
+    "name": "ka",
+    "refs": 3,
+    "writerFiles": [
+     "app/js/modules/02o-ratings-scales.js"
+    ],
+    "fileCount": 2
+   },
+   {
+    "name": "la",
+    "refs": 3,
+    "writerFiles": [
+     "app/js/modules/02o-ratings-scales.js"
+    ],
+    "fileCount": 2
+   },
+   {
+    "name": "lastExportSvgMarkup",
+    "refs": 13,
+    "writerFiles": [
+     "app/js/modules/05-compat-b-export-share.js",
+     "app/js/modules/05cb-share-export-card.js",
+     "app/js/modules/06aa-export-pdf-png.js",
+     "app/js/modules/06ab-export-card-hypermap.js"
+    ],
+    "fileCount": 4
+   },
+   {
+    "name": "profileUuids",
+    "refs": 3,
+    "writerFiles": [],
+    "fileCount": 1
+   },
+   {
+    "name": "qn",
+    "refs": 3,
+    "writerFiles": [
+     "app/js/modules/02o-ratings-scales.js"
+    ],
+    "fileCount": 2
+   },
+   {
+    "name": "sxActiveProfileId",
+    "refs": 1,
+    "writerFiles": [
+     "app/js/modules/02o-ratings-scales.js"
+    ],
+    "fileCount": 1
+   },
+   {
+    "name": "sxAnnotationState",
+    "refs": 1,
+    "writerFiles": [
+     "app/js/modules/02o-ratings-scales.js"
+    ],
+    "fileCount": 1
+   },
+   {
+    "name": "sxCenterFitViewport",
+    "refs": 3,
+    "writerFiles": [
+     "app/js/modules/06-0-viewport-camera.js"
+    ],
+    "fileCount": 2
+   },
+   {
+    "name": "sxComparisonActive",
+    "refs": 1,
+    "writerFiles": [
+     "app/js/modules/02o-ratings-scales.js"
+    ],
+    "fileCount": 1
+   },
+   {
+    "name": "sxCreateRosterFromLoaded",
+    "refs": 3,
+    "writerFiles": [
+     "app/js/modules/06d3b-local-sample-details.js"
+    ],
+    "fileCount": 2
+   },
+   {
+    "name": "sxDomainTerm",
+    "refs": 1,
+    "writerFiles": [
+     "app/js/modules/02a-taxonomy-models.js"
+    ],
+    "fileCount": 1
+   },
+   {
+    "name": "sxFilterBucket",
+    "refs": 1,
+    "writerFiles": [
+     "app/js/modules/02o-ratings-scales.js"
+    ],
+    "fileCount": 1
+   },
+   {
+    "name": "sxFlankText",
+    "refs": 1,
+    "writerFiles": [
+     "app/js/modules/02o-ratings-scales.js"
+    ],
+    "fileCount": 1
+   },
+   {
+    "name": "sxFullArcMatchData",
+    "refs": 1,
+    "writerFiles": [
+     "app/js/modules/05b2b-scribe-composers-match-data.js"
+    ],
+    "fileCount": 1
+   },
+   {
+    "name": "sxGetDomainSkin",
+    "refs": 1,
+    "writerFiles": [
+     "app/js/modules/02a-taxonomy-models.js"
+    ],
+    "fileCount": 1
+   },
+   {
+    "name": "sxInterestColor",
+    "refs": 1,
+    "writerFiles": [
+     "app/js/modules/02o-ratings-scales.js"
+    ],
+    "fileCount": 1
+   },
+   {
+    "name": "sxIsStanceSkin",
+    "refs": 1,
+    "writerFiles": [
+     "app/js/modules/02o1-node-engine.js"
+    ],
+    "fileCount": 1
+   },
+   {
+    "name": "sxMapTriadSides",
+    "refs": 1,
+    "writerFiles": [
+     "app/js/modules/03f1-placement-write.js"
+    ],
+    "fileCount": 1
+   },
+   {
+    "name": "sxMapZoomAllowsWidgets",
+    "refs": 2,
+    "writerFiles": [
+     "app/js/modules/06-0-viewport-camera.js"
+    ],
+    "fileCount": 1
+   },
+   {
+    "name": "sxMapZoomRatio",
+    "refs": 2,
+    "writerFiles": [
+     "app/js/modules/06-0-viewport-camera.js"
+    ],
+    "fileCount": 1
+   },
+   {
+    "name": "sxMinusMatchData",
+    "refs": 1,
+    "writerFiles": [
+     "app/js/modules/05b2b-scribe-composers-match-data.js"
+    ],
+    "fileCount": 1
+   },
+   {
+    "name": "sxMoveProfileTab",
+    "refs": 7,
+    "writerFiles": [
+     "app/js/modules/03d0b-outline-state-progress-milestones-tabs.js"
+    ],
+    "fileCount": 3
+   },
+   {
+    "name": "sxNodeAncestorIds",
+    "refs": 1,
+    "writerFiles": [
+     "app/js/modules/02o1-node-engine.js"
+    ],
+    "fileCount": 1
+   },
+   {
+    "name": "sxNodeById",
+    "refs": 1,
+    "writerFiles": [
+     "app/js/modules/02o-ratings-scales.js"
+    ],
+    "fileCount": 1
+   },
+   {
+    "name": "sxNodeChildrenIds",
+    "refs": 1,
+    "writerFiles": [
+     "app/js/modules/02o1-node-engine.js"
+    ],
+    "fileCount": 1
+   },
+   {
+    "name": "sxNodeRecord",
+    "refs": 1,
+    "writerFiles": [
+     "app/js/modules/02o1-node-engine.js"
+    ],
+    "fileCount": 1
+   },
+   {
+    "name": "sxNodeRegistry",
+    "refs": 1,
+    "writerFiles": [
+     "app/js/modules/02o-ratings-scales.js"
+    ],
+    "fileCount": 1
+   },
+   {
+    "name": "sxNodeRollup",
+    "refs": 1,
+    "writerFiles": [
+     "app/js/modules/02o1-node-engine.js"
+    ],
+    "fileCount": 1
+   },
+   {
+    "name": "sxOpenHotListWidgetPopup",
+    "refs": 3,
+    "writerFiles": [
+     "app/js/modules/03f-polygon-widgets.js"
+    ],
+    "fileCount": 2
+   },
+   {
+    "name": "sxPaintPromise",
+    "refs": 18,
+    "writerFiles": [
+     "app/js/modules/03e-map-paint.js"
+    ],
+    "fileCount": 4
+   },
+   {
+    "name": "sxProfileColor",
+    "refs": 1,
+    "writerFiles": [
+     "app/js/modules/02o-ratings-scales.js"
+    ],
+    "fileCount": 1
+   },
+   {
+    "name": "sxProfileDisplayOrderIds",
+    "refs": 7,
+    "writerFiles": [
+     "app/js/modules/03d0b-outline-state-progress-milestones-tabs.js"
+    ],
+    "fileCount": 2
+   },
+   {
+    "name": "sxRatingRecord",
+    "refs": 1,
+    "writerFiles": [
+     "app/js/modules/02o-ratings-scales.js"
+    ],
+    "fileCount": 1
+   },
+   {
+    "name": "sxRebuildTopicPicker",
+    "refs": 1,
+    "writerFiles": [
+     "app/js/modules/04-topic-picker.js"
+    ],
+    "fileCount": 1
+   },
+   {
+    "name": "sxRenderOutlineProfileTabs",
+    "refs": 1,
+    "writerFiles": [
+     "app/js/modules/03d0b-outline-state-progress-milestones-tabs.js"
+    ],
+    "fileCount": 1
+   },
+   {
+    "name": "sxScoringProfileIds",
+    "refs": 1,
+    "writerFiles": [
+     "app/js/modules/02o-ratings-scales.js"
+    ],
+    "fileCount": 1
+   },
+   {
+    "name": "sxSetDomainSkin",
+    "refs": 1,
+    "writerFiles": [
+     "app/js/modules/02a-taxonomy-models.js"
+    ],
+    "fileCount": 1
+   },
+   {
+    "name": "sxSharedCountColor",
+    "refs": 1,
+    "writerFiles": [
+     "app/js/modules/02o-ratings-scales.js"
+    ],
+    "fileCount": 1
+   },
+   {
+    "name": "sxSignedNumber",
+    "refs": 1,
+    "writerFiles": [
+     "app/js/modules/02o-ratings-scales.js"
+    ],
+    "fileCount": 1
+   },
+   {
+    "name": "sxSpokeStemRatingValue",
+    "refs": 1,
+    "writerFiles": [
+     "app/js/modules/02o-ratings-scales.js"
+    ],
+    "fileCount": 1
+   },
+   {
+    "name": "sxStoreMapTriad",
+    "refs": 1,
+    "writerFiles": [
+     "app/js/modules/03f1-placement-write.js"
+    ],
+    "fileCount": 1
+   },
+   {
+    "name": "sxStorePolygon",
+    "refs": 1,
+    "writerFiles": [
+     "app/js/modules/03f1-placement-write.js"
+    ],
+    "fileCount": 1
+   },
+   {
+    "name": "sxStraightMatchData",
+    "refs": 1,
+    "writerFiles": [
+     "app/js/modules/05b2b-scribe-composers-match-data.js"
+    ],
+    "fileCount": 1
+   },
+   {
+    "name": "sxTerm",
+    "refs": 1,
+    "writerFiles": [
+     "app/js/modules/05b0-score-terms.js"
+    ],
+    "fileCount": 1
+   },
+   {
+    "name": "sxTooltipAttrs",
+    "refs": 1,
+    "writerFiles": [
+     "app/js/modules/02o-ratings-scales.js"
+    ],
+    "fileCount": 1
+   },
+   {
+    "name": "sxTopicPoles",
+    "refs": 1,
+    "writerFiles": [
+     "app/js/modules/02o2-stance-scales.js"
+    ],
+    "fileCount": 1
+   },
+   {
+    "name": "sxTopicTooltipAttrs",
+    "refs": 1,
+    "writerFiles": [
+     "app/js/modules/02o-ratings-scales.js"
+    ],
+    "fileCount": 1
+   },
+   {
+    "name": "sxWidgetConfig",
+    "refs": 1,
+    "writerFiles": [
+     "app/js/modules/02o-ratings-scales.js"
+    ],
+    "fileCount": 1
+   },
+   {
+    "name": "sxWritePlacement",
+    "refs": 3,
+    "writerFiles": [
+     "app/js/modules/03f1-placement-write.js"
+    ],
+    "fileCount": 2
+   },
+   {
+    "name": "zi",
+    "refs": 3,
+    "writerFiles": [
+     "app/js/modules/02o-ratings-scales.js"
+    ],
+    "fileCount": 2
+   }
+  ]
+ }
+}

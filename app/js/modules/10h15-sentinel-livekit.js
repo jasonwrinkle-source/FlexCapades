@@ -9,6 +9,88 @@
 (function () {
     "use strict";
 
+    /* BYOK partial cutter (latency, Jason 2026-12-22 23:43:
+       llm_first_ms 1549 but first_unit_ms 3392 = whole
+       generation). Root: the sentence regex required trailing
+       whitespace, and the 300ms complete-sentence flush timer
+       sat AFTER a loop that always returned — unreachable. A
+       first sentence ending a delta waited for the next
+       sentence (or the whole reply) before streaming. Now: a
+       sentence with trailing space emits at once; a complete
+       sentence at the buffer end emits after a 70ms pause
+       (was 120; deltas that continue the sentence arrive
+       well inside 70ms, so the longer wait was pure delay
+       on the first-audio path, Jason 2026-12-22 23:55);
+       a long sentence clause-cuts at ~120 chars. */
+    function createByokPartialCutter(emit, opts) {
+        opts = opts || {};
+        var flushMs = opts.flushMs != null ? opts.flushMs : 70;
+        var buf = "", timer = null;
+        function clearTimer() {
+            if (timer) { clearTimeout(timer); timer = null; }
+        }
+        function armFlush() {
+            clearTimer();
+            var held = buf.trim();
+            if (!held || /^\[\[/.test(held)) return;
+            if (!/[.!?]["'\u201d\u2019)]?$/.test(held) ||
+                    held.length < 12) return;
+            timer = setTimeout(function () {
+                timer = null;
+                var part = buf.trim();
+                if (!part || /^\[\[/.test(part)) return;
+                if (!/[.!?]["'\u201d\u2019)]?$/.test(part) ||
+                        part.length < 12) return;
+                buf = "";
+                emit(part);
+            }, flushMs);
+            if (timer && typeof timer.unref === "function")
+                timer.unref();
+        }
+        return {
+            push: function (delta) {
+                buf += String(delta || "");
+                for (;;) {
+                    /* A leading [[TOOL:...]] directive used to
+                       hold the cutter forever: every partial
+                       waited for the whole generation. Strip
+                       the directive token, stream the rest. */
+                    var dir = buf.match(
+                        /^\s*\[\[[^\]]*\]\]\s*/);
+                    if (dir) {
+                        buf = buf.slice(dir[0].length);
+                        continue;
+                    }
+                    if (/^\s*\[\[/.test(buf)) {
+                        clearTimer(); return;
+                    }
+                    var m = buf.match(
+                        /^\s*([\s\S]{12,}?[.!?]["'\u201d\u2019)]?)\s+/);
+                    var part = null;
+                    if (m) {
+                        part = m[1];
+                        buf = buf.slice(m[0].length);
+                    } else if (buf.trim().length >= 120) {
+                        var head = buf.slice(0, 124);
+                        var cut = Math.max(head.lastIndexOf(", "),
+                            head.lastIndexOf("; "),
+                            head.lastIndexOf(" \u2014 "),
+                            head.lastIndexOf(" - "));
+                        var at = cut >= 60 ? cut + 1
+                            : head.lastIndexOf(" ");
+                        if (at < 60) break;
+                        part = buf.slice(0, at).trim();
+                        buf = buf.slice(at).replace(/^\s+/, "");
+                    } else break;
+                    if (part && !/^\s*\[\[/.test(part))
+                        emit(part);
+                }
+                armFlush();
+            },
+            dispose: clearTimer
+        };
+    }
+
     function create(deps) {
         var agendaClockFromVoice = deps.agendaClockFromVoice;
         var agentCapMeta = deps.agentCapMeta;
@@ -23,6 +105,7 @@
         var normalizeVoiceDescriptor = deps.normalizeVoiceDescriptor;
         var noteProviderDegrade = deps.noteProviderDegrade;
         var ownBreakoutGroup = deps.ownBreakoutGroup;
+        var queueFlowQuestion = deps.queueFlowQuestion;
         var rememberVoiceHostKey = deps.rememberVoiceHostKey;
         var rememberedVoiceHostKey = deps.rememberedVoiceHostKey;
         var renderLive = deps.renderLive;
@@ -49,12 +132,235 @@
     /* Voice runtime (LiveKit client, token endpoint, remembered
        host key, setup, beside-button errors, agent caps):
        Phase 3 seam 5, 10h13-sentinel-voice-runtime.js. */
+    /* Discord and LiveKit are peer voice services (Jason,
+       2026-12-22): the facilitator assignment rides the
+       selected service. Host-only, separate Discord and
+       LiveKit control sections; the choice rides every
+       assignment relay so the
+       server routes claims to the matching worker only.
+       Private voice stays LiveKit (server refuses Discord
+       there); vanilla/Veiled rules are unchanged server-side. */
+    function voiceTransport() {
+        /* Default service from Settings (Jason,
+           2026-12-22): a new room starts on the device
+           default; the Session/Stager toggle changes the
+           current room and becomes the new default.
+           The stored value is authoritative on every read:
+           changing Settings while this page is open must not
+           leave a stale in-memory LiveKit selection running
+           on a Discord night. */
+        try {
+            var stored = sxLocalStore()
+                .get("sxVoiceTransportDefault");
+            if (stored === "discord" || stored === "livekit")
+                ui._voiceTransport = stored;
+        } catch (e) { /* fall through to in-memory/default */ }
+        /* Discord default (Jason, 2026-12-22 22:55):
+           requires no setup from the user. Explicit
+           saved LiveKit choice above stands. */
+        if (ui._voiceTransport == null)
+            ui._voiceTransport = "discord";
+        return ui._voiceTransport === "livekit"
+            ? "livekit" : "discord";
+    }
+    function discordVoiceSelected() {
+        return voiceTransport() === "discord";
+    }
+    function livekitVoiceSelected() {
+        return voiceTransport() === "livekit";
+    }
+    /* Transport isolation (Jason, 2026-12-22: "livekit?
+       shouldn't have anything to do with tonight"):
+       selecting Discord stops every LiveKit media path on
+       this device — group room, facilitator bridge (incl.
+       a start already in flight), private help, and pair
+       voice — and clears bridge-wanted/reconnect state so
+       restore/render cannot resurrect it. Assignment relay
+       and host BYOK generation continue: those are how the
+       Discord worker is fed, not LiveKit media. */
+    function stopLiveKitMedia() {
+        var b = facilitatorBridgeState();
+        b._startGen = (b._startGen || 0) + 1;
+        b.queue = [];
+        if (ui.session && ui.session.code)
+            setFacilitatorBridgeWanted(ui.session.code, false);
+        if (b.on || b.starting || b.room || b.publishRoom)
+            stopFacilitatorBridge();
+        if (ui.pairVoice) endPairVoice(false);
+        if (ui.voiceRoom || ui.voiceHelp) leaveVoiceRoom();
+        ui._voiceAutoJoinKey = null;
+        ui._voiceAutoJoinAt = 0;
+        ui._bridgeAutoAt = 0;
+        ui._voiceReconnects = 0;
+    }
+    /* Apply the device default now: render seams read
+       ui._voiceTransport directly, so the toggle must
+       show the default before any relay runs. */
+    voiceTransport();
+    /* Discord voice picker (Jason, 2026-12-22): host picks
+       the two women's voices; choice stored on host device
+       and relayed as a voice_choice control ask (like
+       steward_model) so the Discord bot applies it to the
+       next spoken line. Female Kokoro voices only. */
+    var DISCORD_VOICES = [
+        ["af_heart", "Heart — warm"],
+        ["af_bella", "Bella — bright"],
+        ["af_kore", "Kore — calm"],
+        ["af_sarah", "Sarah — clear, brisk"],
+        ["af_aoede", "Aoede — lively"]];
+    function discordVoiceChoice() {
+        /* Nicole retired (Jason, twice: too slow) — a stored
+           af_nicole steward pick migrates to Sarah because
+           it was the old default, not a deliberate choice. */
+        var out = { facilitator: "af_heart",
+            steward: "af_sarah" };
+        try {
+            var saved = JSON.parse(sxLocalStore()
+                .get("sxDiscordVoices") || "null");
+            ["facilitator", "steward"].forEach(function (r) {
+                if (saved && DISCORD_VOICES.some(function (v) {
+                        return v[0] === saved[r]; }))
+                    out[r] = saved[r];
+            });
+        } catch (e) { /* defaults stand */ }
+        return out;
+    }
+    /* LiveKit voices (Jason, 2026-12-22: compact voice
+       selector on both paths): the two known female
+       Inworld voices, assignable per role. No invented
+       catalog — Selene/Ashley are the pair already proven
+       live; the selector swaps who speaks which role. */
+    var LIVEKIT_VOICES = [
+        ["Selene", "Selene — soft"],
+        ["Ashley", "Ashley — warm"]];
+    function livekitVoiceChoice() {
+        var out = { facilitator: "Selene",
+            steward: "Ashley" };
+        try {
+            var saved = JSON.parse(sxLocalStore()
+                .get("sxLivekitVoices") || "null");
+            ["facilitator", "steward"].forEach(function (r) {
+                if (saved && LIVEKIT_VOICES.some(function (v) {
+                        return v[0] === saved[r]; }))
+                    out[r] = saved[r];
+            });
+        } catch (e) { /* defaults stand */ }
+        return out;
+    }
+    function setLivekitVoiceChoice(role, value) {
+        if (role !== "facilitator" && role !== "steward")
+            return livekitVoiceChoice();
+        var cur = livekitVoiceChoice();
+        if (!LIVEKIT_VOICES.some(function (v) {
+                return v[0] === value; })) return cur;
+        cur[role] = value;
+        try { sxLocalStore().set("sxLivekitVoices",
+            JSON.stringify(cur)); } catch (e) { /* relay */ }
+        var sess = ui.session;
+        if (sess && sess.role === "host")
+            relayVoiceConsent(sess);
+        return cur;
+    }
+    function setDiscordVoiceChoice(role, value) {
+        if (role !== "facilitator" && role !== "steward")
+            return discordVoiceChoice();
+        var cur = discordVoiceChoice();
+        if (!DISCORD_VOICES.some(function (v) {
+                return v[0] === value; })) return cur;
+        cur[role] = value;
+        try { sxLocalStore().set("sxDiscordVoices",
+            JSON.stringify(cur)); } catch (e) { /* relay below */ }
+        var sess = ui.session;
+        if (sess) { sess._discordVoicesSent = {};
+            if (sess.role === "host") relayVoiceConsent(sess); }
+        return cur;
+    }
+    /* Brain + voice picks ride EVERY relay top-level
+       (Jason, 2026-12-22 live break): they used to ride
+       one-shot control asks the bot acked and cleared, so
+       a bot rebuild/reclaim started brainless ("answer
+       brain isn't configured") while this UI showed BYOK
+       selected, and the sent-cache never re-sent. Server
+       stores them on the assignment row and returns them
+       on claim/update. Topic joins them (23:52, build
+       2349: facilitator said no topic set yet): it rode
+       the same one-shot topic_context ask + sent-cache,
+       so a rebuilt/reclaimed worker started topicless
+       and Discord voice turns — which carry no topic of
+       their own — answered from "none set yet" forever.
+       Empty strings are explicit: no bound topic clears
+       any stale topic worker-side. */
+    function brainRelayFields(s) {
+        var voices = discordVoiceChoice();
+        var lk = livekitVoiceChoice();
+        var ctx = s ? roomTopicContext(s) : null;
+        return { steward_model: stewardModelChoice(),
+            facilitator_voice: voices.facilitator,
+            steward_voice: voices.steward,
+            livekit_facilitator_voice: lk.facilitator,
+            livekit_steward_voice: lk.steward,
+            topic_id: ctx ? ctx.topicId : "",
+            topic_context: ctx ? ctx.text : "" };
+    }
+    function setVoiceTransport(t) {
+        var next = t === "discord" ? "discord" : "livekit";
+        if (voiceTransport() === next) {
+            /* Re-selecting Discord also cleans up any stale
+               LiveKit media left running from before. */
+            if (next === "discord") stopLiveKitMedia();
+            return next;
+        }
+        ui._voiceTransport = next;
+        try { sxLocalStore().set("sxVoiceTransportDefault",
+            next); } catch (e) { /* device-local only */ }
+        if (next === "discord") stopLiveKitMedia();
+        if (next === "discord") {
+            status("Discord voice selected — LiveKit voice " +
+                "stopped on this device. The facilitator " +
+                "assignment goes to the Discord worker. Join " +
+                "the Discord voice channel for this room — " +
+                "the Steward hears and speaks there.");
+        } else {
+            status("LiveKit voice selected: the facilitator " +
+                "assignment goes to the LiveKit worker.");
+        }
+        /* Re-relay now so the server cancels the old-transport
+           assignment and enqueues on the new one. */
+        relayVoiceConsent(ui.session);
+        /* Discord has no facilitator bridge to connect, so
+           nothing else cues the Steward to open — toggling
+           on is the cue (90s guard inside cueRoomStart). */
+        if (next === "discord") cueRoomStart("discord-voice");
+        renderLive(true);
+        /* Switching to LiveKit is the only selection that
+           may start LiveKit media; the normal render path
+           (maybeAutoVoice) or an explicit Join/Start does
+           that, never a Discord-selected render. */
+        return next;
+    }
+    /* LiveKit quota/429 failures point at Discord voice instead
+       of dead-ending (minutes exhausted reads as a generic
+       join/enable failure otherwise). */
+    function voiceQuotaHint(msg, httpStatus) {
+        var text = String(msg || "");
+        if (httpStatus === 429 ||
+                /\b429\b|quota|minutes|exhaust|usage limit|rate limit/i
+                    .test(text)) {
+            return "LiveKit stopped: participant minutes " +
+                "are exhausted (429), so this device will " +
+                "not keep retrying LiveKit. Choose Discord " +
+                "voice in Voice controls and join the " +
+                "Discord voice channel." +
+                (text ? " (" + text + ")" : "");
+        }
+        return text;
+    }
     function enableVoice(card) {
         var s = ui.session;
         if (!s || s.role !== "host") return Promise.resolve(null);
         /* Jason 2026-12-22 (room 6ZH5WY): Enable looked dead.
            Voice was in fact joined live, but the button stayed
-           "Enable voice" after success, so every tap silently
+           "Enable LiveKit voice" after success, so every tap silently
            re-registered a fresh session and churned the passes
            the room was using. Already-on is a state, not a
            re-register; auto-enable and a manual tap also raced
@@ -65,7 +371,7 @@
         if (curV && ui.voiceHost &&
                 ui.voiceHost.sessionId === curV.sessionId &&
                 ui.voiceHost.secret) {
-            status("Voice is already enabled for this room.");
+            status("LiveKit voice is already enabled for this room.");
             renderLive(true);
             return Promise.resolve(null);
         }
@@ -79,12 +385,13 @@
                 "Enter the host voice key first.");
             return Promise.resolve(null);
         }
-        status("Enabling voice\u2026");
+        status("Enabling LiveKit voice\u2026");
         ui._voiceEnabling = voicePost(s, { action: "host_register", tenant_key: key,
             room: s.code, host_seat: s.me, skin: syncSkinOf(s) }).then(function (res) {
             if (!res.ok) {
-                setVoiceButtonError("enable",
-                    res.error || "Voice could not be enabled.");
+                setVoiceButtonError("enable", voiceQuotaHint(
+                    res.error || "Voice could not be enabled.",
+                    res._status));
                 return null;
             }
             if (ui.session !== s) return null;
@@ -106,7 +413,7 @@
                         "voice to retry.");
                     return null;
                 }
-                status("Voice on under the host account. Guests join from their phones; subgroups hear only their subgroup.");
+                status("LiveKit voice on under the host account. Guests join from their phones; subgroups hear only their subgroup.");
                 renderLive(true); return res;
             });
         }).catch(function () {
@@ -159,6 +466,11 @@
            restore; no-ops once bound. */
         restoreMcpBinding();
         restoreVoiceHost(s);
+        /* Discord selected: assignment relay/BYOK below may
+           continue for the Discord worker, but no LiveKit
+           media may start or keep running from restore,
+           render, online, or reconnect paths. */
+        if (discordVoiceSelected()) stopLiveKitMedia();
         /* Facilitator assignment heartbeat (Jason, 2026-12-21:
            facilitator not hearing room speech): the server
            assignment expires ~15 min after the last relay and
@@ -173,18 +485,67 @@
             ui._voiceRelayAt = Date.now();
             relayVoiceConsent(s);
         }
+        /* Topic propagation (23:52): focus/agenda moves
+           render but never relayed, so the worker kept
+           prompting the old (or no) topic until the
+           4-minute heartbeat. Relay on bound-topic change
+           from the render path every focus move takes. */
+        if (s.role === "host" && s.voice && ui.voiceHost) {
+            var topicCtx = roomTopicContext(s);
+            var topicKey = topicCtx ? topicCtx.text : "";
+            if (ui._topicRelayedKey !== topicKey) {
+                ui._topicRelayedKey = topicKey;
+                relayVoiceConsent(s);
+            }
+        }
         if (!ui._byokRelayTimer &&
             typeof setInterval === "function") {
             /* BYOK brain round-trip: host must fetch generation
                requests and return results promptly, not on the
                4-minute heartbeat. */
-            ui._byokRelayTimer = setInterval(function () {
+            var byokTick = function () {
+                if (ui._byokRelayLastOkAt &&
+                        Date.now() - ui._byokRelayLastOkAt > 10000 &&
+                        !ui._byokRelayStale) {
+                    ui._byokRelayStale = true;
+                    if (typeof renderLive === "function")
+                        renderLive(true);
+                }
+                /* Pickup cadence 600ms, not every 150ms tick:
+                   each tick during a relay marked it dirty, so
+                   relays ran back-to-back continuously and
+                   hammered the same PHP endpoint the bot polls
+                   every 200ms — relay latency fed itself.
+                   Partial/result queueing relays immediately
+                   regardless; this tick only picks up requests. */
+                if (Date.now() - (ui._byokRelayTickAt || 0) < 600)
+                    return;
+                ui._byokRelayTickAt = Date.now();
                 var cur = ui.session;
                 if (cur && cur.role === "host" && cur.voice &&
                     ui.voiceHost &&
                     parseStewardByok(stewardModelChoice()))
                     relayVoiceConsent(cur);
-            }, 1500);
+            };
+            /* Background-tab throttling stretches setInterval
+               to ~1/min, starving BYOK pickup (host timeout
+               2026-12-22 23:28). A worker timer is not
+               throttled the same way; interval is fallback. */
+            try {
+                var wk = new Worker(URL.createObjectURL(
+                    new Blob(["setInterval(function(){" +
+                        "postMessage(1)},150)"],
+                        { type: "text/javascript" })));
+                wk.onmessage = byokTick;
+                wk.onerror = function () {
+                    ui._byokRelayTimer =
+                        setInterval(byokTick, 150);
+                };
+                ui._byokRelayTimer = wk;
+            } catch (e) {
+                ui._byokRelayTimer = setInterval(byokTick, 150);
+            }
+
         }
         if (!ui._voiceRelayTimer &&
             typeof setInterval === "function") {
@@ -196,6 +557,41 @@
                     relayVoiceConsent(cur);
                 }
             }, 240000);
+        }
+        if (!ui._byokFocusHook && typeof window !== "undefined" &&
+            window.addEventListener) {
+            /* byok_host_timeout root: a backgrounded host tab
+               throttles the 600ms relay timer to ~1/min, so a
+               generation request can sit unpicked until the
+               worker's 60s timeout. Relay immediately when the
+               tab regains focus/visibility. */
+            ui._byokFocusHook = true;
+            var byokRelayNow = function () {
+                var cur = ui.session;
+                if (cur && cur.role === "host" && cur.voice &&
+                    ui.voiceHost)
+                    relayVoiceConsent(cur);
+            };
+            window.addEventListener("focus", byokRelayNow);
+            window.addEventListener("pageshow", byokRelayNow);
+            window.addEventListener("online", byokRelayNow);
+            window.addEventListener("storage", function (e) {
+                if (!e || e.key === "sxByokRelayWake")
+                    byokRelayNow();
+            });
+            try {
+                if (typeof BroadcastChannel === "function") {
+                    ui._byokWakeChannel =
+                        new BroadcastChannel("sx-byok-relay");
+                    ui._byokWakeChannel.onmessage = byokRelayNow;
+                }
+            } catch (e) { /* wake channel optional */ }
+            if (typeof document !== "undefined" &&
+                    document.addEventListener)
+                document.addEventListener("visibilitychange",
+                    function () {
+                        if (!document.hidden) byokRelayNow();
+                    });
         }
         if (!ui._voiceOnlineHook && typeof window !== "undefined" &&
             window.addEventListener) {
@@ -240,7 +636,8 @@
         /* Facilitator bridge survives refresh: if it was on for
            this room on this device, restart it once voice is
            back (agent capability or own joined room present). */
-        if (s.role === "host" && s.voice &&
+        if (livekitVoiceSelected() &&
+            s.role === "host" && s.voice &&
             !facilitatorBridgeState().on &&
             facilitatorBridgeWanted(s.code) &&
             Date.now() - (ui._bridgeAutoAt || 0) > 30000) {
@@ -254,6 +651,7 @@
                 toggleFacilitatorBridge();
             }
         }
+        if (discordVoiceSelected()) return;
         var scope = voiceChannelScope(s);
         if (!scope || (s.role !== "host" && !s.admitted)) return;
         var key = s.code + ":" + s.voice.sessionId + ":" + scope;
@@ -271,9 +669,9 @@
         ui._voiceOptOutRoom = s.code;
         leaveVoiceRoom();
         s.voice = null; ui.voiceHost = null;
-        try { sxLocalStore().remove(VOICE_HOST_KEY); } catch (e) {}
+        try { sxLocalStore().remove(VOICE_HOST_KEY); } catch (e) { /* store unavailable: voice already off in-memory */ }
         if (s.info) s.info.voice = { enabled: false };
-        status("Voice off for this room. Enable voice in Host room controls to turn it back on.");
+        status("LiveKit voice off for this room. Enable LiveKit voice in Stager \u2192 Voice setup to turn it back on.");
         renderLive(true);
         return s.info ? s.post("info", s.info).catch(function () { return null; })
             : Promise.resolve(null);
@@ -351,21 +749,84 @@
        and the transcript feed. */
     /* Current-topic steering for the voice worker (Jason
        2026-12-22: facilitator riffed on 'what', never the
-       topic). Focus topic, else first agenda topic — looked
-       up in the catalog, NOT only s.questions (agenda topics
-       absent there dropped the topic from the start cue).
-       Carries label, question, poles so replies discuss the
-       actual map topic. */
+       topic; 23:52 build 2349: facilitator said no topic
+       set yet in a room with a bound agenda). Bound topic
+       is focus, else the current agenda step, else the
+       first agenda topic — across every shape the agenda
+       actually arrives in (steps carrying topicIds/topics,
+       flat topicIds, topics records, questions), not only
+       normalized agenda.topicIds: a steps-only or
+       topics-only agenda with focus null used to resolve
+       to no topic at all, so nothing ever relayed.
+       Carries label, question, poles so replies discuss
+       the actual map topic. */
+    function topicIdOf(v) {
+        if (!v) return null;
+        if (typeof v === "string") return v || null;
+        return v.topicId || v.topic_id || v.id || null;
+    }
+    function agendaOrderedTopicIds(s) {
+        var out = [], seen = {};
+        function add(v) {
+            var id = topicIdOf(v);
+            if (id && !seen[id]) { seen[id] = true;
+                out.push(id); }
+        }
+        var agenda = (s && s.agenda) || {};
+        (agenda.steps || []).forEach(function (st) {
+            ((st && (st.topicIds || st.topics)) || [])
+                .forEach(add);
+        });
+        (agenda.topicIds || []).forEach(add);
+        (agenda.topics || []).forEach(add);
+        ((s && s.questions) || []).forEach(add);
+        return out;
+    }
+    function boundTopicId(s) {
+        if (!s) return null;
+        var focusId = topicIdOf(s.focus);
+        if (focusId) return focusId;
+        var agenda = s.agenda || {};
+        var steps = agenda.steps || [];
+        var stepIdx = Number.isInteger(agenda.currentStepIndex)
+            ? agenda.currentStepIndex
+            : Number.isInteger(agenda.stepIndex)
+            ? agenda.stepIndex : -1;
+        if (stepIdx >= 0 && steps[stepIdx]) {
+            var inStep = ((steps[stepIdx].topicIds ||
+                steps[stepIdx].topics) || [])
+                .map(topicIdOf).filter(Boolean)[0];
+            if (inStep) return inStep;
+        }
+        /* s.step is the current question index once focus
+           has landed; before any focus it still names where
+           the room sits in the agenda order. */
+        var ordered = agendaOrderedTopicIds(s);
+        if (Number.isInteger(s.step) && s.step >= 0 &&
+                ordered[s.step]) return ordered[s.step];
+        return ordered[0] || null;
+    }
+    function boundTopicLabel(s, tid) {
+        var agenda = (s && s.agenda) || {};
+        var rec = (agenda.topics || []).filter(function (t) {
+            return topicIdOf(t) === tid; })[0] ||
+            ((s && s.questions) || []).filter(function (q) {
+                return topicIdOf(q) === tid; })[0];
+        var label = rec && (rec.label || rec.name);
+        if (label && label !== tid) return label;
+        label = topicLabel(tid);
+        return label && label !== tid ? label : null;
+    }
     function roomTopicContext(s) {
         if (!s) return null;
-        var tid = s.focus && s.focus.topicId ? s.focus.topicId
-            : (s.agenda && s.agenda.topicIds &&
-                s.agenda.topicIds.length
-                ? s.agenda.topicIds[0] : null);
+        var tid = boundTopicId(s);
         if (!tid) return null;
         /* Name only, never the identifier: the worker
-           speaks what it is given (Jason 2026-12-22). */
-        var label = topicLabel(tid);
+           speaks what it is given (Jason 2026-12-22).
+           Agenda/question label first: a bound topic absent
+           from this device's catalog used to lose its name
+           and relay as "the current map topic". */
+        var label = boundTopicLabel(s, tid);
         var parts = ["Topic: " +
             (label && label !== tid ? label
                 : "the current map topic") + "."];
@@ -394,9 +855,12 @@
             if (labels.length) parts.push("Poles: " +
                 labels.join(" / ") + ".");
         } catch (e) { /* label alone still steers */ }
-        var next = ((s.agenda && s.agenda.topicIds) || [])
+        var next = agendaOrderedTopicIds(s)
             .filter(function (id) { return id !== tid; })
-            .slice(0, 3).map(topicLabel);
+            .slice(0, 3)
+            .map(function (id) {
+                return boundTopicLabel(s, id); })
+            .filter(Boolean);
         if (next.length) parts.push("Coming up: " +
             next.join(", ") + ".");
         return { topicId: tid,
@@ -452,13 +916,18 @@
         catch (e) { return null; }
     }
     var byokHandled = {};
+    var byokTurns = {}; /* turn_key -> {id, at} idempotency */
+    var byokAbort = null; /* in-flight host generation */
     function handleByokRequest(ans, scope) {
         if (byokHandled[ans.id]) return;
         byokHandled[ans.id] = true;
         var req = null;
-        try { req = JSON.parse(ans.answerText); } catch (e) {}
+        try { req = JSON.parse(ans.answerText); } catch (e) { /* malformed BYOK request: req stays null, error result below */ }
         var core = window.SX && window.SX.sxAiByokCore;
+        var doneCalled = false;
         var done = function (text) {
+            if (doneCalled) return;
+            doneCalled = true;
             queueTypedAsk({ id: ans.id,
                 audience: "byok_llm_result", scope: scope,
                 text: String(text || "byok_error:byok_empty")
@@ -467,37 +936,158 @@
         };
         if (!req || !core || !core.sxBrokerGenerate)
             return done("byok_error:byok_broker_unavailable");
-        var msgs = (req.transcript || []).map(function (t) {
-            return { role: t.who === "facilitator"
-                ? "assistant" : "user",
-                content: t.who + ": " + t.text }; });
-        msgs.push({ role: "user", content:
-            (req.speaker || "participant") + ": " + req.text });
+        /* Turn idempotency (live 2026-12-23: 21.8s +
+           repetition): a watchdog repost of the SAME turn
+           must not abort the running generation and start
+           a second one. Same turn_key within 90s = ignore;
+           the first generation's partials/result stand. */
+        if (req.turn_key) {
+            var seenTurn = byokTurns[req.turn_key];
+            if (seenTurn && seenTurn.id !== ans.id &&
+                    Date.now() - seenTurn.at < 90000)
+                return;
+            byokTurns[req.turn_key] =
+                { id: ans.id, at: Date.now() };
+        }
+        /* One labelled user message, not synthetic model
+           turns: Gemini multi-turn thinking can require
+           thought signatures we do not have for room
+           transcript lines, and a facilitator-first history
+           is not a valid Gemini opening turn. */
+        var lines = (req.transcript || []).map(function (t) {
+            return t.who + ": " + t.text; });
+        lines.push((req.speaker || "participant") + ": " +
+            req.text);
+        var msgs = [{ role: "user",
+            content: lines.join("\n") }];
         /* Jason 2026-12-22: Gemini key "not serving". This path
            skipped the legacy-key migration Scribe/Setter run,
            dropped the system prompt for Gemini (broker needs
            useGeminiSystemInstruction), and capped output at
            160 tokens — Gemini thinking models spend that
-           thinking and return empty, mislabelled no-key. */
+           thinking and return empty, mislabelled no-key.
+           Interrupt lag >10s (same day): voice turns request
+           the lowest thinking level the exact model supports
+           (Gemini 3.7/3.8: low, not minimal — minimal is a
+           400 there), each completed
+           sentence streams to the worker as byok_llm_partial so
+           first audio plays while the rest generates, and a new
+           request aborts the superseded generation instead of
+           letting it finish ahead of the interrupting reply. */
+        if (byokAbort) { try { byokAbort.abort(); } catch (e) {} }
+        var ctl = (typeof AbortController !== "undefined")
+            ? new AbortController() : null;
+        byokAbort = ctl;
+        var partialN = 0;
+        var hostPickupAt = Date.now();
+        var relayPickupMs = req.posted_at
+            ? Math.max(0, hostPickupAt - req.posted_at)
+            : undefined;
+        var llmFirstAt = null;
+        var emitPartial = function (part) {
+            partialN += 1;
+            queueTypedAsk({ id: ans.id + "-p" + partialN,
+                audience: "byok_llm_partial", scope: scope,
+                text: JSON.stringify({ "for": ans.id,
+                    text: part.slice(0, 500),
+                    relay_pickup_ms: relayPickupMs,
+                    llm_first_ms: llmFirstAt
+                        ? llmFirstAt - hostPickupAt
+                        : undefined }) });
+        };
+        var cutter = createByokPartialCutter(emitPartial);
+        var accumulated = "";
+        var onChunk = function (delta) {
+            if (!llmFirstAt && String(delta || "").trim())
+                llmFirstAt = Date.now();
+            accumulated += String(delta || "");
+            cutter.push(delta);
+        };
+        /* Pickup ack: proves generation started, so the
+           worker watchdog never reposts a running turn.
+           Carries provider/model/thinking exactly as this
+           generation will run them (req.provider/req.model
+           verbatim — no silent model swap; thinking label
+           from core.geminiThinkingConfig, e.g. low /
+           minimal / budget0, non-Gemini "n/a") so
+           byok_host_ack + turn_timing name what generated. */
+        var thinkingCfg = req.provider === "gemini" &&
+            core.geminiThinkingConfig
+            ? core.geminiThinkingConfig(req.model) : null;
+        var thinkingLabel = req.provider !== "gemini"
+            ? "n/a"
+            : thinkingCfg && thinkingCfg.thinkingLevel
+            ? thinkingCfg.thinkingLevel
+            : thinkingCfg &&
+                thinkingCfg.thinkingBudget !== undefined
+            ? "budget" + thinkingCfg.thinkingBudget
+            : "unknown";
+        queueTypedAsk({ id: ans.id + "-ack",
+            audience: "byok_llm_partial", scope: scope,
+            text: JSON.stringify({ "for": ans.id, ack: true,
+                text: "",
+                provider: req.provider, model: req.model,
+                thinking: thinkingLabel,
+                relay_pickup_ms: relayPickupMs }) });
         var gen = function () {
             return core.sxBrokerGenerate({
                 provider: req.provider, model: req.model,
                 systemPrompt: req.system || "",
                 useGeminiSystemInstruction: true,
                 messages: msgs, temperature: 0.4,
-                maxTokens: Math.max(req.maxTokens || 160,
-                    req.provider === "gemini" ? 1024 : 400) });
+                thinkingBudget: 0,
+                signal: ctl ? ctl.signal : undefined,
+                onChunk: onChunk,
+                /* Low thinking still spends output tokens,
+                   but the old Math.max(256, ...) floor made
+                   every voice reply a 256-320 token
+                   generation (live 21.8s). 160 covers
+                   thinking-low + a forty-word reply. */
+                maxTokens: Math.max(160,
+                    Math.min(req.maxTokens || 128, 192)) });
         };
+        /* Bounded generation: voice replies cap at 11s.
+           Text already streamed stands (done with the
+           accumulated reply, remainder strip dedupes);
+           nothing landed = plain byok_error, never a
+           20s+ silent generation. */
+        var genTimer = setTimeout(function () {
+            if (ctl) { try { ctl.abort(); } catch (e) {} }
+            cutter.dispose();
+            if (accumulated.trim().length >= 12)
+                done(accumulated.trim());
+            else
+                done("byok_error:byok_generate_timeout");
+        }, 11000);
+        if (genTimer && genTimer.unref) genTimer.unref();
         (core.sxMigrateLocalKeysToBroker
             ? core.sxMigrateLocalKeysToBroker()
             : Promise.resolve()).then(gen).then(function (r) {
-            if (!r)
+            clearTimeout(genTimer);
+            if (!r) {
+                noteProviderDegrade("Steward brain failed: no " +
+                    req.provider + " key in the ai-keys broker. " +
+                    "This is not a microphone problem.");
                 return done("byok_error:no_" + req.provider +
                     "_key_in_broker");
-            if (!r.totalText)
+            }
+            if (!r.totalText) {
+                noteProviderDegrade("Steward brain failed: " +
+                    req.provider + " returned an empty reply. " +
+                    "This is not a microphone problem.");
                 return done("byok_error:byok_empty_reply");
+            }
+            noteProviderDegrade(null);
             done(r.totalText);
         }).catch(function (e) {
+            clearTimeout(genTimer);
+            cutter.dispose();
+            if (e && e.name === "AbortError") return;
+            noteProviderDegrade("Steward brain failed: " +
+                req.provider + " request was rejected (" +
+                String((e && e.message) || "generate failed")
+                    .slice(0, 120) +
+                "). This is not a microphone problem.");
             done("byok_error:" + String(
                 (e && e.message) || "byok_generate_failed")
                 .replace(/[^A-Za-z0-9 _.:-]/g, "")
@@ -520,7 +1110,9 @@
                 : ask.audience === "steward_model"
                 ? "steward_model"
                 : ask.audience === "byok_llm_result"
-                ? "byok_llm_result" : "group",
+                ? "byok_llm_result"
+                : ask.audience === "byok_llm_partial"
+                ? "byok_llm_partial" : "group",
             steward_model: ask.steward_model !== undefined
                 ? ask.steward_model : stewardModelChoice(),
             anonymous: !!ask.anonymous,
@@ -541,6 +1133,11 @@
             /* Answer fetch follow-ups: the worker answers on
                its next poll; re-relay shortly to collect the
                sealed return instead of waiting for heartbeat. */
+            /* BYOK partials/results relay immediately above and
+               the 600ms pickup tick covers collection; the
+               follow-up ladder per partial stacked relay
+               storms behind the single-flight relay. */
+            if (/^byok_llm_/.test(ask.audience || "")) return true;
             [4000, 12000, 25000, 40000].forEach(function (ms) {
                 var timer = sxTimers().setTimeout(function () {
                     if (ui.session === s) relayVoiceConsent(s);
@@ -610,6 +1207,11 @@
                 return { id: a.id, seat_id: a.seat_id,
                     audience: a.audience,
                     anonymous: a.anonymous,
+                    /* Sender name for Discord chat sync
+                       attribution; null when unknown/Veiled
+                       (queue sites decide). Bot never syncs
+                       anonymous lines regardless. */
+                    name: a.name || null,
                     topic_id: a.topic_id,
                     topic_context: a.topic_context || "",
                     steward_model: a.steward_model !== undefined
@@ -620,17 +1222,29 @@
         /* Focus/agenda moved since last relay: silent context
            update so voice turns re-anchor on the new topic
            without waiting for a typed ask. Cleared only when
-           the relay confirms (clearSentTypedAsks). */
+           the relay confirms (clearSentTypedAsks). Re-sent
+           every 20s even when unchanged (23:52): the ask is
+           acked+cleared worker-side and Discord voice turns
+           carry no topic, so once-ever + sent-cache left a
+           rebuilt/reclaimed bot topicless indefinitely; the
+           cadence re-anchors it with no host action. The
+           durable top-level fields (brainRelayFields) cover
+           claim/update; this covers workers that only read
+           typed asks. */
         var ctx = roomTopicContext(s);
         s._topicCtxSent = s._topicCtxSent || {};
-        if (ctx && s._topicCtxSent[scope] !== ctx.text) {
+        s._topicCtxSentAt = s._topicCtxSentAt || {};
+        if (ctx && (s._topicCtxSent[scope] !== ctx.text ||
+                Date.now() -
+                    (s._topicCtxSentAt[scope] || 0) > 20000)) {
             s._topicCtxPending = s._topicCtxPending || {};
             if (!s._topicCtxPending[scope] ||
                     s._topicCtxPending[scope].topic_context !==
                         ctx.text)
                 s._topicCtxPending[scope] = {
                     id: "topicctx-" + scope + "-" +
-                        ctx.topicId + "-" + Date.now(),
+                        ctx.topicId + "-" + Date.now() +
+                        "-" + (++s._topicCtxSeq || (s._topicCtxSeq = 1)),
                     seat_id: s.me, audience: "topic_context",
                     anonymous: false, topic_id: ctx.topicId,
                     topic_context: ctx.text,
@@ -658,6 +1272,34 @@
                         (model || "default") };
             asks.push(s._stewardModelPending[scope]);
         }
+        if (s.role === "host" &&
+                voiceTransport() === "discord") {
+            var voices = discordVoiceChoice();
+            var vkey = voices.facilitator + "/" +
+                voices.steward;
+            s._discordVoicesSent =
+                s._discordVoicesSent || {};
+            if (s._discordVoicesSent[scope] !== vkey) {
+                s._discordVoicesPending =
+                    s._discordVoicesPending || {};
+                if (!s._discordVoicesPending[scope] ||
+                        s._discordVoicesPending[scope]
+                            ._vkey !== vkey)
+                    s._discordVoicesPending[scope] = {
+                        id: "voicechoice-" + scope + "-" +
+                            Date.now(),
+                        seat_id: s.me,
+                        audience: "voice_choice",
+                        anonymous: false, topic_id: null,
+                        topic_context: "",
+                        facilitator_voice:
+                            voices.facilitator,
+                        steward_voice: voices.steward,
+                        _vkey: vkey,
+                        text: "voice_choice:" + vkey };
+                asks.push(s._discordVoicesPending[scope]);
+            }
+        }
         return asks;
     }
     function clearSentTypedAsks(s, sent) {
@@ -671,6 +1313,9 @@
                     if (pend && ids[pend.id]) {
                         s._topicCtxSent[scope] =
                             pend.topic_context;
+                        s._topicCtxSentAt =
+                            s._topicCtxSentAt || {};
+                        s._topicCtxSentAt[scope] = Date.now();
                         delete s._topicCtxPending[scope];
                     }
                 });
@@ -687,8 +1332,88 @@
                     }
                 });
         }
+        if (s._discordVoicesPending) {
+            s._discordVoicesSent =
+                s._discordVoicesSent || {};
+            Object.keys(s._discordVoicesPending).forEach(
+                function (scope) {
+                    var pend = s._discordVoicesPending[scope];
+                    if (pend && ids[pend.id]) {
+                        s._discordVoicesSent[scope] =
+                            pend._vkey;
+                        delete s._discordVoicesPending[scope];
+                    }
+                });
+        }
         s._typedAskQueue = (s._typedAskQueue || []).filter(
             function (a) { return !ids[a.id]; });
+    }
+    /* Parked-prose bridge (Jason, 2026-12-22): the worker
+       prompt tells the facilitator to park a tangent by name
+       in prose ("parked: X — back after this topic"), but
+       the Respond Question queue & parked strip renders
+       only flow-ledger entries, so a prose park was
+       invisible there. Extract each "parked: X" (up to the
+       em/en dash or sentence end) from group facilitator
+       words the host processes and file it as a real parked
+       flow question, which broadcasts to every phone.
+       Deduped by source answer/line id (replays and the
+       typed+worker double path cannot duplicate), and
+       against an already-visible parked/open entry with
+       the same text. Steward-alone words never reach here:
+       processTypedAnswers routes them sealed before this. */
+    function parkedQuestionsFromFacilitatorText(text) {
+        var out = [], seen = {};
+        var re = /\bparked\s*:\s*([^—–\n.!?]+)/gi, m;
+        while ((m = re.exec(String(text || ""))) !== null) {
+            var q = m[1].trim()
+                .replace(/^["'“”‘’(\[]+/, "")
+                .replace(/["'“”‘’)\],;:]+$/, "").trim();
+            if (q.length < 2 || /^x$/i.test(q)) continue;
+            var key = q.toLowerCase();
+            if (seen[key]) continue;
+            seen[key] = true;
+            out.push(q.slice(0, 500));
+        }
+        return out;
+    }
+    function parkFacilitatorProse(s, sourceId, text) {
+        if (!s || s.role !== "host" || !sourceId ||
+                typeof queueFlowQuestion !== "function")
+            return 0;
+        var parked = parkedQuestionsFromFacilitatorText(text);
+        if (!parked.length) return 0;
+        s._parkedFromFacilitator =
+            s._parkedFromFacilitator || {};
+        var visible = {};
+        ((s.flowQuestions || []).concat(
+            s.flowGroupQuestions || [],
+            s.myFlowQuestions || [])).forEach(function (q) {
+            if (q && q.text && q.status !== "answered")
+                visible[String(q.text).trim().toLowerCase()] =
+                    true;
+        });
+        var added = 0;
+        parked.forEach(function (q) {
+            var key = sourceId + "\n" + q.toLowerCase();
+            if (s._parkedFromFacilitator[key] ||
+                    visible[q.toLowerCase()]) {
+                s._parkedFromFacilitator[key] = true;
+                return;
+            }
+            s._parkedFromFacilitator[key] = true;
+            visible[q.toLowerCase()] = true;
+            /* queueFlowQuestion pushes myFlowQuestions and,
+               on the host, applies + broadcasts the group
+               queue synchronously; failures surface via its
+               own status line. */
+            var p = queueFlowQuestion(q, "group",
+                { parked: true });
+            if (p && typeof p.catch === "function")
+                p.catch(function () { return null; });
+            added++;
+        });
+        return added;
     }
     function processTypedAnswers(answers, scope) {
         var s = ui.session;
@@ -701,6 +1426,61 @@
             handled++;
             if (ans.audience === "byok_llm_request") {
                 handleByokRequest(ans, scope);
+                ackIds.push(ans.id);
+                return;
+            }
+            if (ans.audience === "discord_invite") {
+                /* Easy Discord join (Jason: button preferred;
+                   QR removed 2026-12-22 23:48): bot relays
+                   invite/channel link on claim; card renders
+                   the Join button only. */
+                var inv = null;
+                try { inv = JSON.parse(ans.answerText); }
+                catch (e) { inv = null; }
+                var invUrl = String(inv && inv.url || "");
+                if (/^https:\/\/(discord\.com|discord\.gg)\//.test(invUrl)) {
+                    ui._discordInvite = { url: invUrl,
+                        channel: String(inv.channel || "")
+                            .slice(0, 80) };
+                    renderLive(true);
+                }
+                ackIds.push(ans.id);
+                return;
+            }
+            if (ans.audience === "voice_transcript") {
+                /* Discord voice transcript (Jason 2026-12-22):
+                   the speaker's own words in the app feed,
+                   attributed, before the facilitator answer.
+                   Host broadcasts it as a room message so
+                   guests see it too; voiceTranscript flag stops
+                   it re-queueing as a typed ask. */
+                var vt = null;
+                try { vt = JSON.parse(ans.answerText); }
+                catch (e) { vt = null; }
+                var vtText = String(vt && vt.text ||
+                    ans.answerText || "").slice(0, 1000);
+                var vtName = String(vt && vt.name ||
+                    "a participant").slice(0, 80);
+                var vtAt = vt && vt.at ? vt.at : Date.now();
+                s.roomMessages = s.roomMessages || [];
+                if (vtText && !s.roomMessages.some(
+                        function (m) {
+                            return m.clientId === ans.id;
+                        })) {
+                    s.roomMessages.push({ clientId: ans.id,
+                        name: vtName, text: vtText,
+                        voice: true, at: vtAt });
+                    if (s.roomMessages.length > 50)
+                        s.roomMessages =
+                            s.roomMessages.slice(-50);
+                    if (s.role === "host" &&
+                            typeof s.post === "function")
+                        s.post("room-message", { text: vtText,
+                            clientId: ans.id, at: vtAt,
+                            voiceTranscript: true,
+                            voiceName: vtName })
+                            .catch(function () { return null; });
+                }
                 ackIds.push(ans.id);
                 return;
             }
@@ -735,6 +1515,10 @@
                 clientId: "typed-" + ans.id,
                 text: String(ans.answerText).slice(0, 1200),
                 at: new Date().toISOString() });
+            /* Group words only (steward_only returned
+               sealed above): a prose park becomes a visible
+               parked flow question. */
+            parkFacilitatorProse(s, ans.id, ans.answerText);
             ackIds.push(ans.id);
         });
         if (handled) renderLive(true);
@@ -780,12 +1564,52 @@
             echoFacilitatorWords({ id: rec.id,
                 clientId: rec.id, text: rec.text,
                 at: rec.at });
+            /* Same prose-park bridge as typed answers;
+               worker lines are group facilitator words
+               (host poll), deduped by client_comment_id
+               above and by source id in the bridge. */
+            parkFacilitatorProse(s, rec.id, rec.text);
             added++;
         });
         if (added) renderLive(true);
         return added;
     }
     async function relayVoiceConsent(s) {
+        /* Single-flight + trailing rerun (latency): the
+           150ms BYOK relay timer plus per-partial relays
+           used to stack overlapping assignment_update POSTs;
+           the browser queued them and partial/result pickup
+           waited behind stale relays. One in flight, one
+           trailing rerun carrying the newest queue. */
+        if (ui._relayInFlight) {
+            ui._relayDirty = true;
+            return ui._relayInFlight;
+        }
+        var run = (async function () {
+            var ok = false;
+            do {
+                ui._relayDirty = false;
+                ok = await relayVoiceConsentOnce(s);
+            } while (ui._relayDirty);
+            return ok;
+        })();
+        ui._relayInFlight = run;
+        try {
+            var okRun = await run;
+            ui._byokRelayLastOkAt = Date.now();
+            if (ui._byokRelayStale) {
+                ui._byokRelayStale = false;
+                if (typeof renderLive === "function")
+                    renderLive(true);
+            }
+            return okRun;
+        } catch (e) {
+            ui._byokRelayLastFailAt = Date.now();
+            throw e;
+        } finally { if (ui._relayInFlight === run)
+            ui._relayInFlight = null; }
+    }
+    async function relayVoiceConsentOnce(s) {
         var host = ui.voiceHost;
         if (!s || s.role !== "host" || !host || !s.voice ||
             host.sessionId !== s.voice.sessionId) return false;
@@ -796,21 +1620,28 @@
                 ? { binding_id: ui.mcp.bindingId,
                     host_secret: ui.mcp.hostSecret } : null;
             var typedAsks = typedAsksForScope(s, batch.scope);
-            var res = await voicePost(s, { action: "assignment_update",
+            var res = await voicePost(s, Object.assign({
+                action: "assignment_update",
                 session_id: host.sessionId, host_secret: host.secret,
+                transport: voiceTransport(),
                 scope: batch.scope, skin: syncSkinOf(s),
                 mcp_binding: bind, typed_asks: typedAsks,
-                seats: seats }).catch(() => null);
+                seats: seats }, brainRelayFields(s)), 4000)
+                .catch(() => null);
             if (res && res.ok) {
                 clearSentTypedAsks(s, typedAsks);
                 processTypedAnswers(res.typed_answers, batch.scope);
             }
             if (!res || !res.ok || !res.updated) {
-                var res2 = await voicePost(s, { action: "assign_facilitator",
-                    session_id: host.sessionId, host_secret: host.secret,
+                var res2 = await voicePost(s, Object.assign({
+                    action: "assign_facilitator",
+                    session_id: host.sessionId,
+                    host_secret: host.secret,
+                    transport: voiceTransport(),
                     scope: batch.scope, skin: syncSkinOf(s),
                     mcp_binding: bind, typed_asks: typedAsks,
-                    seats: seats }).catch(() => null);
+                    seats: seats }, brainRelayFields(s)), 4000)
+                    .catch(() => null);
                 if (res2 && res2.ok) {
                     clearSentTypedAsks(s, typedAsks);
                     processTypedAnswers(res2.typed_answers, batch.scope);
@@ -901,15 +1732,19 @@
                Veiled seats anonymous. */
             await Promise.all(plan.map(function (batch) {
                 var typedAsks = typedAsksForScope(s, batch.scope);
-                return voicePost(s, { action: "assign_facilitator",
-                    session_id: host.sessionId, host_secret: host.secret,
+                return voicePost(s, Object.assign({
+                    action: "assign_facilitator",
+                    session_id: host.sessionId,
+                    host_secret: host.secret,
+                    transport: voiceTransport(),
                     scope: batch.scope, skin: syncSkinOf(s),
                     typed_asks: typedAsks,
                     mcp_binding: ui.mcp && ui.mcp.bindingId &&
                         !ui.mcp.stopped
                         ? { binding_id: ui.mcp.bindingId,
                             host_secret: ui.mcp.hostSecret } : null,
-                    seats: voiceConsentSeats(s, batch) })
+                    seats: voiceConsentSeats(s, batch) },
+                    brainRelayFields(s)))
                     .then(function (res) {
                         if (res && res.ok) {
                             clearSentTypedAsks(s, typedAsks);
@@ -944,6 +1779,13 @@
             return Promise.resolve(null);
         }
         if (s.voiceJoining) return s.voiceJoining;
+        if (discordVoiceSelected() && !ui.voiceRoom) {
+            setVoiceButtonError("join",
+                "Discord voice is selected — LiveKit voice " +
+                "will not join. Join the Discord voice " +
+                "channel, or switch to LiveKit voice first.");
+            return Promise.resolve(null);
+        }
         if (ui.voiceRoom) {
             ui._voiceManualLeave = s.code + ":" +
                 (s.voice && s.voice.sessionId) + ":" + ui.voiceRoom.scope;
@@ -957,14 +1799,18 @@
     async function joinVoice(s) {
         var scope = voiceScopeFor(s), sid = s.voice.sessionId, room;
         function current() {
-            return ui.session === s && sid && scope && s.voice && s.voice.sessionId === sid &&
+            return livekitVoiceSelected() &&
+                ui.session === s && sid && scope && s.voice && s.voice.sessionId === sid &&
                 s.voice.enabled && scope === voiceScopeFor(s) &&
                 (s.role === "host" ? voiceEligible(s, s.me, scope) : s.admitted && !s.rejected);
         }
         if (!current()) {
             setVoiceButtonError("join",
-                "Voice requires admission and a current " +
-                "room assignment.");
+                discordVoiceSelected()
+                    ? "Discord voice is selected — LiveKit " +
+                      "voice will not join."
+                    : "Voice requires admission and a current " +
+                      "room assignment.");
             return null;
         }
         try {
@@ -991,8 +1837,9 @@
                 if (!current()) return null;
                 if (res.ok) break;
                 if (res.code !== "bad_capability") {
-                    setVoiceButtonError("join",
-                        res.error || "Voice join refused.");
+                    setVoiceButtonError("join", voiceQuotaHint(
+                        res.error || "Voice join refused.",
+                        res._status));
                     return null;
                 }
             }
@@ -1037,7 +1884,7 @@
                         if (el.play) el.play().catch(function () {
                             status("Voice audio is blocked by the browser " +
                                 "autoplay policy — tap Leave voice, then " +
-                                "Join voice again.", true);
+                                "Join LiveKit voice again.", true);
                         });
                     }
                 });
@@ -1061,8 +1908,15 @@
                        opt-out are still respected. */
                     ui.voiceRoom = null;
                     ui._voiceAutoJoinAt = 0;
+                    if (discordVoiceSelected()) {
+                        status("Discord voice is selected — " +
+                            "LiveKit voice stopped and will " +
+                            "not reconnect.");
+                        renderLive(true);
+                        return;
+                    }
                     ui._voiceReconnects = (ui._voiceReconnects || 0) + 1;
-                    status("Voice connection dropped — reconnecting…");
+                    status("LiveKit voice connection dropped — reconnecting…");
                     renderLive(true);
                     var delay = Math.min(30000,
                         2000 * ui._voiceReconnects);
@@ -1088,9 +1942,14 @@
             return res;
         } catch (e) {
             if (room) room.disconnect();
-            if (ui.session === s) status(e && /^livekit_/.test(e.message || "")
-                ? "Voice client could not be verified; the room continues without voice."
-                : "Voice join failed. Check your connection and retry Join.", true);
+            if (ui.session === s) {
+                var joinMsg = e && /^livekit_/.test(e.message || "")
+                    ? "Voice client could not be verified; the room continues without voice."
+                    : voiceQuotaHint("Voice join failed: " +
+                        ((e && e.message) || "connection error") +
+                        ". Check your connection and retry Join.");
+                setVoiceButtonError("join", joinMsg);
+            }
             return null;
         }
     }
@@ -1130,6 +1989,7 @@
     }
     async function holdTalkVoice(hold) {
         var s = ui.session, scope = voiceChannelScope(s);
+        if (discordVoiceSelected()) return false;
         if (!scope || ui.voiceHelp) return false;
         if (!ui.voiceRoom || ui.voiceRoom.scope !== scope) {
             hold.joiningVoice = true; renderLive(true);
@@ -1225,6 +2085,7 @@
         return { dispatch: dispatch, gains: gains, state: st };
     }
     function applyPrivateMix(g) {
+        if (typeof document === "undefined") return;
         document.querySelectorAll("[data-room-voice-audio]")
             .forEach(function (el) { el.volume = g.host; });
         document.querySelectorAll("[data-room-private-audio]")
@@ -1254,8 +2115,9 @@
         var s = ui.session, h = ui.voiceHelp;
         ui.voiceHelp = null;
         if (h && h.room) { try { h.room.disconnect(); } catch (e) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("10h-sentinel-room.js:private-disconnect", e); } }
-        document.querySelectorAll("[data-room-private-audio]")
-            .forEach(function (el) { el.remove(); });
+        if (typeof document !== "undefined")
+            document.querySelectorAll("[data-room-private-audio]")
+                .forEach(function (el) { el.remove(); });
         var mixOut = h && h.mixer ? h.mixer.dispatch("leave_private") : null;
         applyPrivateMix({ host: 1, ai: 0 });
         if (mixOut && mixOut.catchup && s) {
@@ -1284,7 +2146,7 @@
     async function togglePrivateHelp() {
         var s = ui.session;
         if (!s || !s.voice || !s.voice.enabled) {
-            status("Private voice is not enabled in this " +
+            status("Private LiveKit voice is not enabled in this " +
                 "room yet — enable voice first.", true);
             return; }
         if (!s.admitted && s.role !== "host") {
@@ -1293,19 +2155,25 @@
             return; }
         if (ui.voiceHelp) {
             await endPrivateHelp(true);
-            status("Private voice ended. The room could not hear it.");
+            status("Private LiveKit voice ended. The room could not hear it.");
+            return;
+        }
+        if (discordVoiceSelected()) {
+            status("Discord voice is selected — private " +
+                "LiveKit voice will not start. Switch to " +
+                "LiveKit voice first if you want it.", true);
             return;
         }
         if (!voiceConsentVanillaOk(s)) {
-            status("Private voice is not available for this map.", true);
+            status("Private LiveKit voice is not available for this map.", true);
             return;
         }
         /* Veiled seat may still talk privately to Steward,
            heard anonymously (Jason, 2026-12-22): one seat,
            one device, full-duplex, not text-only. */
         var scope = privateHelpScope(s), sid = s.voice.sessionId;
-        if (!scope) { status("Private voice unavailable.", true); return; }
-        status("Starting private Steward voice. Full " +
+        if (!scope) { status("Private LiveKit voice unavailable.", true); return; }
+        status("Starting private LiveKit Steward voice. Full " +
             "privacy note is in text above the Steward " +
             "thread; your mic will be on in that private " +
             "channel only.");
@@ -1330,7 +2198,7 @@
                     await new Promise(resolve => sxTimers().setTimeout(resolve, 200));
             }
             if (!validVoicePass(s.voiceCapability, sid, groupScope)) {
-                status("Private voice could not start. Keep the " +
+                status("Private LiveKit voice could not start. Keep the " +
                     "host online and retry.", true);
                 return;
             }
@@ -1400,11 +2268,11 @@
             }
             await room.localParticipant.setMicrophoneEnabled(true);
             renderLive(true);
-            status("Private voice on. Ask about the interface or anything else; " +
+            status("Private LiveKit voice on. Ask about the interface or anything else; " +
                 "the room cannot hear us.");
         } catch (e) {
             await endPrivateHelp(true);
-            status("Private voice failed to start" +
+            status("Private LiveKit voice failed to start" +
                 (e && e.message ? ": " + e.message : "") +
                 ".", true);
         }
@@ -1438,8 +2306,9 @@
         var s = ui.session, h = ui.pairVoice;
         ui.pairVoice = null;
         if (h && h.room) { try { h.room.disconnect(); } catch (e) { /* already gone */ } }
-        document.querySelectorAll("[data-room-private-audio]")
-            .forEach(function (el) { el.remove(); });
+        if (typeof document !== "undefined")
+            document.querySelectorAll("[data-room-private-audio]")
+                .forEach(function (el) { el.remove(); });
         if (h && h.mixer) h.mixer.dispatch("leave_private");
         applyPrivateMix({ host: 1, ai: 0 });
         ui._privateCatchupOffer = true;
@@ -1447,13 +2316,13 @@
             try { await ui.voiceRoom.room.localParticipant
                 .setMicrophoneEnabled(true); } catch (e) { /* room mic restore best-effort */ }
         }
-        if (notify) status("Private voice ended. Catch-up is offered in the message form.");
+        if (notify) status("Private LiveKit voice ended. Catch-up is offered in the message form.");
         if (s) renderLive(true);
     }
     async function startPairVoice(targetId, accepting) {
         var s = ui.session;
         if (!s || !s.voice || !s.voice.enabled) {
-            status("Private voice is not enabled in this " +
+            status("Private LiveKit voice is not enabled in this " +
                 "room yet — enable voice first.", true);
             return; }
         if (!s.admitted && s.role !== "host") {
@@ -1462,11 +2331,17 @@
             return; }
         if (ui.voiceHelp) await endPrivateHelp(true);
         if (ui.pairVoice) { await endPairVoice(true); return; }
+        if (discordVoiceSelected()) {
+            status("Discord voice is selected — private " +
+                "LiveKit voice will not start. Switch to " +
+                "LiveKit voice first if you want it.", true);
+            return;
+        }
         if (!voiceConsentVanillaOk(s)) {
-            status("Private voice is not available for this map.", true); return;
+            status("Private LiveKit voice is not available for this map.", true); return;
         }
         if (s.veil || voiceConsentSeatVeiled(s, s.me)) {
-            status("Private voice needs an unveiled seat.", true); return;
+            status("Private LiveKit voice needs an unveiled seat.", true); return;
         }
         if (!targetId) {
             var g = breakoutActive(s) ? ownBreakoutGroup(s) : null;
@@ -1476,12 +2351,12 @@
         if (!targetId || targetId === s.me || !peer || peer.veil) {
             status("That person cannot take a private voice call.", true); return;
         }
-        status("Starting private voice with " + (peer.name || "them") +
+        status("Starting private LiveKit voice with " + (peer.name || "them") +
             " \u2014 full duplex, no hold-to-talk; room audio ducks " +
             "to background. Nothing is recorded.");
         try {
             if (!await ensureVoicePass(s)) {
-                status("Private voice could not start. Keep the host online and retry.", true);
+                status("Private LiveKit voice could not start. Keep the host online and retry.", true);
                 return;
             }
             var seatCap = s.voiceCapability; s.voiceCapability = null;
@@ -1544,7 +2419,7 @@
                 : "Private voice on \u2014 invite sent; waiting for them to accept.");
         } catch (e) {
             await endPairVoice(false);
-            status("Private voice failed to start" +
+            status("Private LiveKit voice failed to start" +
                 (e && e.message ? ": " + e.message : "") +
                 ".", true);
         }
@@ -1614,6 +2489,14 @@
         var text = String((payload && payload.text) || "").trim();
         var clientId = String((payload && payload.client_id) || "");
         if (!text) return { ok: false, error: "empty-speech" };
+        if (discordVoiceSelected()) {
+            status("Discord voice is selected — chat " +
+                "facilitator words were not sent to LiveKit " +
+                "voice. The Discord Steward speaks in the " +
+                "Discord voice channel.", true);
+            return { ok: false,
+                error: "discord-selected-livekit-bridge-off" };
+        }
         if (clientId && b.seen[clientId]) return { ok: true, deduped: true };
         if (clientId) b.seen[clientId] = 1;
         var diag = { id: ++b.diagSeq, clientId: clientId || null,
@@ -1631,7 +2514,7 @@
                  (ui.voiceRoom && ui.voiceRoom.scope === voiceScopeFor(s0)))) {
                 toggleFacilitatorBridge();
             } else {
-                status("Chat facilitator sent words — start facilitator voice (Host room controls \u2192 Voice setup) to speak them from this device. Steward hearing is separate.");
+                status("Chat facilitator sent words — start LiveKit facilitator voice (Voice controls \u2192 LiveKit voice) to speak them from this device. Steward hearing is separate.");
             }
             renderLive(true);
             return { ok: true, queued: true, bridgeOn: false };
@@ -1847,7 +2730,7 @@
         }
         if (b.publishedTrack &&
                 typeof b.publishedTrack.stop === "function") {
-            try { b.publishedTrack.stop(); } catch (e) {}
+            try { b.publishedTrack.stop(); } catch (e) { /* track already stopped */ }
         }
         if (b.room && typeof b.room.disconnect === "function") {
             try { b.room.disconnect(); } catch (e) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("10h-sentinel-room.js:12259", e); }
@@ -1872,21 +2755,32 @@
            racing both spent the same single-use agent
            capability; the loser died "already used"
            (2026-12-21 23:18). */
-        if (b.starting) return b.starting;
+        if (b.starting) {
+            status("Starting LiveKit facilitator voice…");
+            renderLive(true);
+            return b.starting;
+        }
         if (b.on) {
             setFacilitatorBridgeWanted(s && s.code, false);
             stopFacilitatorBridge();
             agendaClockFromVoice("voice-stop");
-            status("Facilitator voice bridge off. " +
+            status("LiveKit facilitator voice bridge off. " +
                 "Agenda clock paused. Queued words stay " +
                 "in the log.");
             renderLive(true);
             return Promise.resolve(null);
         }
+        if (discordVoiceSelected()) {
+            setVoiceButtonError("facilitator",
+                "Discord voice is selected — the LiveKit " +
+                "facilitator bridge will not start. Switch " +
+                "to LiveKit voice first if you want it.");
+            return Promise.resolve(null);
+        }
         if (!s || !normalizeVoiceDescriptor(s.voice)) {
             setVoiceButtonError("facilitator",
-                "Enable voice first, then start the " +
-                "facilitator bridge.");
+                "Enable LiveKit voice first, then start the " +
+                "LiveKit facilitator bridge.");
             return Promise.resolve(null);
         }
         var scope = voiceScopeFor(s);
@@ -1904,8 +2798,8 @@
                 if (!ok || agentCapStale(scope)) {
                     setVoiceButtonError("facilitator",
                         "Facilitator pass expired and reissue " +
-                        "failed. Re-Enable voice as host, " +
-                        "then Start facilitator voice again.");
+                        "failed. Re-enable LiveKit voice as host, " +
+                        "then Start LiveKit facilitator voice again.");
                     return null;
                 }
                 return toggleFacilitatorBridge({ retried: true });
@@ -1913,12 +2807,14 @@
         }
         if (!agentCap && !ownRoom) {
             setVoiceButtonError("facilitator",
-                "Join voice first (or re-Enable voice as " +
-                "host) so the facilitator has a voice room " +
+                "Join LiveKit voice first (or re-enable LiveKit " +
+                "voice as host) so the facilitator has a " +
+                "LiveKit voice room " +
                 "to speak into.");
             return Promise.resolve(null);
         }
-        status("Starting facilitator voice bridge…");
+        status("Starting LiveKit facilitator voice bridge…");
+        renderLive(true);
         // Create and resume the AudioContext synchronously inside
         // the tap: after the async join the gesture has expired
         // and the context can start suspended, silently freezing
@@ -1969,8 +2865,17 @@
                             bb.publishedTrack = null;
                             bb.publication = null; bb.dest = null;
                             agendaClockFromVoice("voice-stop");
-                            status("Facilitator voice connection " +
-                                "dropped — reconnecting…");
+                            if (discordVoiceSelected()) {
+                                status("Discord voice is " +
+                                    "selected — LiveKit " +
+                                    "facilitator voice stopped " +
+                                    "and will not reconnect.");
+                                renderLive(true);
+                                return;
+                            }
+                            status("LiveKit facilitator voice " +
+                                "connection dropped — " +
+                                "reconnecting…");
                             renderLive(true);
                             ui._bridgeAutoAt = 0;
                             setTimeout(maybeAutoVoice, 3000);
@@ -1983,7 +2888,26 @@
             : loadLivekitClient().then(function (LK) {
                 return { LK: LK, room: ownRoom };
               });
-        b.starting = join.then(function (joined) {
+        var startGen = (b._startGen = (b._startGen || 0) + 1);
+        var joinBounded = Promise.race([join,
+            new Promise(function (resolve, reject) {
+                sxTimers().setTimeout(function () {
+                    if (b._startGen === startGen) b._startGen++;
+                    var err = new Error("timed out reaching LiveKit");
+                    err.code = "bridge_start_timeout";
+                    reject(err);
+                }, 20000);
+            })]);
+        b.starting = joinBounded.then(function (joined) {
+            if (b._startGen !== startGen) {
+                if (agentCap && joined.room &&
+                        joined.room.disconnect) {
+                    try { joined.room.disconnect(); } catch (e) {}
+                }
+                var staleErr = new Error("start superseded");
+                staleErr.code = "bridge_start_superseded";
+                throw staleErr;
+            }
             var AC = window.AudioContext || window.webkitAudioContext;
             if (!AC) throw new Error("WebAudio unavailable on this device");
             if (!b.audioCtx) b.audioCtx = new AC();
@@ -2009,7 +2933,7 @@
                     setFacilitatorBridgeWanted(s.code, true);
                     agendaClockFromVoice("voice-start");
                     cueRoomStart("facilitator-voice-connected");
-                    status("Facilitator voice bridge on — the bound chat AI speaks into " +
+                    status("LiveKit facilitator voice bridge on — the bound chat AI speaks into " +
                         (scope === "whole" ? "whole-room" : "subgroup") +
                         " voice via speak_to_room. Agenda clock " +
                         "running. You hear it on this device; " +
@@ -2026,6 +2950,8 @@
                     return { ok: true, scope: scope };
                 });
         }).catch(function (e) {
+            if (e && e.code === "bridge_start_superseded")
+                return null;
             stopFacilitatorBridge();
             var code = e && e.code;
             var stale = code === "bad_capability" ||
@@ -2055,24 +2981,65 @@
                             { retried: true });
                     });
             }
-            /* Cancelled connection (duplicate-identity kick /
-               room disconnecting mid-connect, 2026-12-21
-               23:45): capability_next was stored, retry once
-               with a fresh room instead of dying degraded. */
-            if (/cancelled|canceled/i.test(
-                    String((e && e.message) || "")) &&
-                    !opts.retried) {
-                status("Facilitator connection cancelled — " +
-                    "retrying once…");
+            /* Cancelled / signal-websocket connection
+               (duplicate-identity kick, room disconnecting
+               mid-connect, transient signaling failure):
+               capability_next was stored, retry once with a
+               fresh room instead of dying degraded. */
+            var signalFailed = /signal connection|websocket/i.test(
+                String((e && e.message) || ""));
+            var quotaFailed = /\b429\b|quota|minutes|exhaust|usage limit|rate limit/i
+                .test(String((e && e.message) || ""));
+            if (quotaFailed) {
+                setFacilitatorBridgeWanted(s && s.code, false);
+                setVoiceButtonError("facilitator",
+                    voiceQuotaHint(String(
+                        (e && e.message) || "429")));
+                noteProviderDegrade(
+                    "LiveKit stopped: participant minutes " +
+                    "are exhausted. Discord voice is the " +
+                    "working voice service tonight.");
+                return null;
+            }
+            if ((signalFailed || /cancelled|canceled/i.test(
+                    String((e && e.message) || ""))) &&
+                    !opts.retried &&
+                    livekitVoiceSelected()) {
+                status("Facilitator connection " +
+                    (signalFailed ? "could not reach LiveKit" :
+                        "cancelled") + " — retrying once…");
                 return toggleFacilitatorBridge(
                     { retried: true });
+            }
+            if (signalFailed) {
+                /* A saved URL/key/secret mismatch surfaces only
+                   here, as an opaque websocket error (Jason,
+                   2026-12-22). Open the setup disclosure so the
+                   fix is in front of him, not buried. */
+                ui._lkSetupDraft = ui._lkSetupDraft ||
+                    { open: false, url: "", key: "",
+                      secret: "", hostKey: null };
+                ui._lkSetupDraft.open = true;
+                setVoiceButtonError("facilitator",
+                    "Facilitator bridge could not reach LiveKit " +
+                    "after retrying. The saved LiveKit URL, API " +
+                    "key, or API secret may not match — re-enter " +
+                    "all three from the same LiveKit project in " +
+                    "the LiveKit setup below, Save, Enable " +
+                    "LiveKit voice, then Start LiveKit " +
+                    "facilitator voice.");
+                noteProviderDegrade(
+                    "LiveKit facilitator voice degraded: LiveKit " +
+                    "signaling unreachable — the room " +
+                    "continues by text.");
+                return null;
             }
             setVoiceButtonError("facilitator",
                 "Facilitator bridge could not start: " +
                 ((e && e.message) || "unknown error") +
-                ". Tap Start facilitator voice to retry.");
+                ". Tap Start LiveKit facilitator voice to retry.");
             noteProviderDegrade(
-                "Facilitator voice degraded: " +
+                "LiveKit facilitator voice degraded: " +
                 ((e && e.message) || "unknown error") +
                 " — the room continues by text.");
             return null;
@@ -2083,6 +3050,7 @@
             b.starting = null;
             throw e;
         });
+        renderLive(true);
         return b.starting;
     }
 
@@ -2110,6 +3078,7 @@
             joinVoice: joinVoice,
             leaveVoiceRoom: leaveVoiceRoom,
             maybeAutoVoice: maybeAutoVoice,
+            parkedQuestionsFromFacilitatorText: parkedQuestionsFromFacilitatorText,
             pcm16ToBuffer: pcm16ToBuffer,
             persistVoiceHost: persistVoiceHost,
             postVoice: postVoice,
@@ -2126,6 +3095,7 @@
             releaseTalkVoice: releaseTalkVoice,
             restoreVoiceHost: restoreVoiceHost,
             roomTopicContext: roomTopicContext,
+            boundTopicId: boundTopicId,
             setFacilitatorBridgeWanted: setFacilitatorBridgeWanted,
             setPrivateMixMode: setPrivateMixMode,
             setVoiceMic: setVoiceMic,
@@ -2136,6 +3106,12 @@
             stewardByokChoice: stewardByokChoice,
             rememberedStewardByok: rememberedStewardByok,
             setStewardModelChoice: setStewardModelChoice,
+            DISCORD_VOICES: DISCORD_VOICES,
+            discordVoiceChoice: discordVoiceChoice,
+            setDiscordVoiceChoice: setDiscordVoiceChoice,
+            LIVEKIT_VOICES: LIVEKIT_VOICES,
+            livekitVoiceChoice: livekitVoiceChoice,
+            setLivekitVoiceChoice: setLivekitVoiceChoice,
             startPairVoice: startPairVoice,
             stopFacilitatorBridge: stopFacilitatorBridge,
             surfaceTopicWidget: surfaceTopicWidget,
@@ -2153,10 +3129,17 @@
             voiceConsentSeats: voiceConsentSeats,
             voiceConsentVanillaOk: voiceConsentVanillaOk,
             voiceConsentVeilRevoke: voiceConsentVeilRevoke,
-            voiceEligible: voiceEligible
+            voiceEligible: voiceEligible,
+            voiceQuotaHint: voiceQuotaHint,
+            voiceTransport: voiceTransport,
+            setVoiceTransport: setVoiceTransport,
+            discordVoiceSelected: discordVoiceSelected,
+            livekitVoiceSelected: livekitVoiceSelected,
+            stopLiveKitMedia: stopLiveKitMedia
         };
     }
-    var api = { create: create };
+    var api = { create: create,
+        createByokPartialCutter: createByokPartialCutter };
     if (typeof window !== "undefined") window.__SX_SENTINEL_LIVEKIT = api;
     if (typeof globalThis !== "undefined") globalThis.__SX_SENTINEL_LIVEKIT = api;
     if (typeof module !== "undefined" && module.exports) module.exports = api;

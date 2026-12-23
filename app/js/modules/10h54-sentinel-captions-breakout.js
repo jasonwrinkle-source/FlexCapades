@@ -22,6 +22,8 @@
         var normalizeBreakout = deps.normalizeBreakout;
         var normalizeVoiceDescriptor = deps.normalizeVoiceDescriptor;
         var planBreakoutGroups = deps.planBreakoutGroups;
+        var moveBreakoutMember = deps.moveBreakoutMember;
+        var isCohost = deps.isCohost;
         var providerDegradeHtml = deps.providerDegradeHtml;
         var randId = deps.randId;
         var renderLive = deps.renderLive;
@@ -90,14 +92,22 @@
     }
     function facilitatorBridgeHtml(s) {
         if (!s || !normalizeVoiceDescriptor(s.voice)) return "";
+        if (ui._voiceTransport === "discord") {
+            return ' <span data-room-facilitator-bridge-off ' +
+                'role="status">LiveKit facilitator voice is ' +
+                'off while Discord voice is selected.</span>' +
+                providerDegradeHtml();
+        }
         var b = facilitatorBridgeState();
         /* Always findable (Jason, 2026-12-21): the feed used to
            vanish entirely when empty, so its home — Host room
-           controls, Voice setup, beside Start facilitator
+           controls, Voice controls, beside Start LiveKit facilitator
            voice — could not be found. */
         return ' <button type="button" class="action-btn' + (b.on ? " primary" : "") +
-            '" data-room-facilitator-bridge data-ui-tooltip="Bound chat AI speaks into the voice room from this device.">' +
-            (b.on ? "Stop facilitator voice" : "Start facilitator voice") +
+            '" data-room-facilitator-bridge data-ui-tooltip="LiveKit control: bound chat AI speaks into the LiveKit voice room from this device.">' +
+            (b.on ? "Stop LiveKit facilitator voice"
+                : b.starting ? "Starting LiveKit facilitator voice…"
+                : "Start LiveKit facilitator voice") +
             "</button>" + voiceButtonErrorHtml("facilitator") +
             providerDegradeHtml();
     }
@@ -192,7 +202,49 @@
                 return null;
             });
     }
+        function moveBreakoutSeat(memberId, groupRef) {
+            var s = ui.session;
+            if (!s || !memberId || !groupRef) return Promise.resolve(null);
+            if (s.role === "host") {
+                var next = moveBreakoutMember(s, memberId, groupRef);
+                if (!next) {
+                    status("That seat cannot be moved right now.", true);
+                    return Promise.resolve(null);
+                }
+                s.applyBreakoutState(next);
+                if (s.info) s.info.breakout = cloneJson(next);
+                renderLive(true);
+                return s.post("breakout",
+                    { action: "state", breakout: next })
+                    .then(function () {
+                        status("Moved to " + (next.groups.filter(
+                            function (g) {
+                                return g.memberIds.indexOf(memberId) >= 0;
+                            })[0] || {}).label + ".");
+                        return next;
+                    }).catch(function (e) {
+                        status((e && e.error) ||
+                            "Could not send the group move.", true);
+                        return null;
+                    });
+            }
+            if (isCohost(s)) {
+                return s.post("breakout",
+                    { action: "move", memberId: memberId,
+                      groupId: groupRef }, s.hostId)
+                    .then(function () {
+                        status("Group move sent to the host.");
+                        return true;
+                    }).catch(function (e) {
+                        status((e && e.error) ||
+                            "Could not send the group move.", true);
+                        return null;
+                    });
+            }
+            return Promise.resolve(null);
+        }
         return {
+            moveBreakoutSeat: moveBreakoutSeat,
             pushCaption: pushCaption, captionsOn: captionsOn, echoFacilitatorWords: echoFacilitatorWords,
             facilitatorBridgeHtml: facilitatorBridgeHtml, splitSettings: splitSettings, setSplitSettings: setSplitSettings,
             startBreakout: startBreakout, reconveneBreakout: reconveneBreakout

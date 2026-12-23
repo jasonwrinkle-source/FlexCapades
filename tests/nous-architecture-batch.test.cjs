@@ -112,7 +112,7 @@ for (const sample of samples) {
 }
 
 // Import migration: extract the real function and run it.
-const ingest = readFileSync(join(root, "app/js/modules/06c1-profile-ingest.js"), "utf8");
+const ingest = (readFileSync(join(root, "app/js/modules/06c1a-import-result.js"), "utf8") + readFileSync(join(root, "app/js/modules/06c1b-import-migrations.js"), "utf8") + readFileSync(join(root, "app/js/modules/06c1c-apply-ratings.js"), "utf8") + readFileSync(join(root, "app/js/modules/06c1d-ingest-dispatch.js"), "utf8"));
 const fnStart = ingest.indexOf("function sxMigrateNousArchitectureBatch");
 const fnEnd = ingest.indexOf("\n        // Widget-fit shape migration", fnStart);
 assert.ok(fnStart >= 0 && fnEnd > fnStart, "Nous import migration present");
@@ -186,7 +186,7 @@ function oldProfile(extra = {}) {
 }
 
 // Remembered-profile storage migration: real wrapper shape {data, savedAt}.
-const storage = readFileSync(join(root, "app/js/modules/09-profile-storage.js"), "utf8");
+const storage = (readFileSync(join(root, "app/js/modules/09a-profile-storage-migrations.js"), "utf8") + readFileSync(join(root, "app/js/modules/09b-profile-storage-live.js"), "utf8") + readFileSync(join(root, "app/js/modules/09c-profile-storage-menu.js"), "utf8"));
 assert.match(storage, /PROFILE_STORAGE_VERSION = 18/); // Sex Batch 1 v12->v13
 const migStart = storage.indexOf("function migrateStoredProfilePayload");
 const migEnd = storage.indexOf("\n  function readStoredProfilePayload", migStart);
@@ -224,8 +224,8 @@ assert.ok(record.nousArchitectureBatch20261216.removedPoles
 // refuse loudly instead of decoding positional indices against the
 // rebuilt catalog. Non-Nous legacy cards still decode.
 {
-  const share = readFileSync(join(root, "app/js/modules/05c-share-qr.js"), "utf8");
-  const sync = readFileSync(join(root, "app/js/modules/06c0-sync-card.js"), "utf8");
+  const share = (readFileSync(join(root, "app/js/modules/05ca-share-qr-codec.js"), "utf8") + readFileSync(join(root, "app/js/modules/05cb-share-export-card.js"), "utf8"));
+  const sync = (readFileSync(join(root, "app/js/modules/06c0a-sync-card-parse-merge.js"), "utf8") + readFileSync(join(root, "app/js/modules/06c0b-sync-card-serialize-converter.js"), "utf8"));
   assert.match(sync, /tv: "2026-12-20.2"/, "compact encoder stamps taxonomy version");
   const start = share.indexOf("function sxDecodeQrProfile");
   const end = share.indexOf("\n        async function sxRenderSyncCard", start);
@@ -257,6 +257,9 @@ assert.ok(record.nousArchitectureBatch20261216.removedPoles
   const lib = readFileSync(join(root, "site-tree/public_html/mcp/lib.php"), "utf8")
       + "\n" + readFileSync(join(root, "site-tree/public_html/mcp/lib-oauth.php"), "utf8")
       + "\n" + readFileSync(join(root, "site-tree/public_html/mcp/lib-rooms.php"), "utf8")
+      + "\n" + readFileSync(join(root, "site-tree/public_html/mcp/lib-rooms-setup.php"), "utf8")
+      + "\n" + readFileSync(join(root, "site-tree/public_html/mcp/lib-rooms-sync.php"), "utf8")
+      + "\n" + readFileSync(join(root, "site-tree/public_html/mcp/lib-rooms-host.php"), "utf8")
       + "\n" + readFileSync(join(root, "site-tree/public_html/mcp/lib-ratings.php"), "utf8");
   assert.match(lib, /CAP_TAXONOMY_VERSION = '2026-12-20.2'/);
   assert.match(lib, /'taxonomy_version' => CAP_TAXONOMY_VERSION/);

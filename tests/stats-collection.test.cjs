@@ -29,7 +29,7 @@ const relay = read("site-tree/public_html/hosted/api/relay.php");
 check("relay room-close aggregates", relay.includes("recordRoomCloseStats"));
 check("relay stats store no room code", !/room_close_stats \([^)]*room TEXT/.test(relay));
 
-const survey = read("app/js/modules/06d3-profile-about.js");
+const survey = (read("app/js/modules/06d3a-profile-about-projection.js") + read("app/js/modules/06d3b-local-sample-details.js"));
 check("survey sends reasons", survey.includes("reasons: JSON.stringify(payload.reasons"));
 check("survey reasons veil-filtered", survey.includes("topicAllowed(cid)"));
 

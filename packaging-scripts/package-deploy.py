@@ -35,13 +35,28 @@ SKIN_CHECK = os.path.join(ROOT_DIR, "packaging-scripts", "check-skin-sync.py")
 METAINDABA_SHELL_SYNC = os.path.join(
     ROOT_DIR, "packaging-scripts", "sync-metaindaba-shell.py")
 
+# Keep in sync with _manifest_files in app/data/build-bundle.py.
+# Lazy packs are NOT precached (2026-12-22 lazy-trigger audit):
+# data-sentinel.js (~429KB gzip) downloaded on every install/update
+# for users who never open a room. It runtime-caches on first room
+# intent via the SW fetch handler, so repeat/offline room entry
+# still works; only a first-ever offline room open pays.
+# Fonts (2026-12-22 externalize): only the latin subsets precache via
+# the SW manifest (every subset would undo unicode-range for installed
+# users; the rest runtime-cache on first use), unstamped like images
+# because app.css requests fonts/<name>.woff2 with no query and the SW
+# cache-first match is exact-URL.
 EXPECTED_MANIFEST_FILES = [
     "app.css",
     "app.js",
     "vendor/qrcode.min.js",
-    "data-bootstrap.js", "data-sentinel.js",
+    "data-bootstrap.js",
     "unrated-map-template.js",
     "skin-catalog.js",
+    "fonts/barlow-condensed-500-latin.woff2",
+    "fonts/barlow-condensed-600-latin.woff2",
+    "fonts/barlow-condensed-700-latin.woff2",
+    "fonts/source-sans-3-200-900-latin.woff2",
     "images/guide-avatar.jpg",
     "images/hanky-chart.jpg",
     "images/avatar-1.jpg",
@@ -67,6 +82,8 @@ GENERATED_PRIMARY = [
     "app/data/data-bootstrap.js", "app/data/sex-tables.js",
     "app/data/data-features.js", "app/data/data-scribe.js",
     "app/data/data-importers.js", "app/data/data-sentinel.js",
+    "app/data/data-talk.js", "app/data/data-deknotter.js",
+    "app/data/data-export.js",
     "app/js/layout-editor.js", "app/js/skin-loader.js",
     "app/js/view-nav.js", "app/js/scene-sentinel.js",
     "app/js/docs-skin.js", "app/css/app.css",
@@ -206,6 +223,11 @@ def stage_app_assets(staged_hosted_dir, src_app_html, build_num):
 
     # Copy files
     shutil.copy(os.path.join(ROOT_DIR, "app", "css", "app.css"), os.path.join(app_assets, "app.css"))
+    # External fonts: app.css references url(fonts/<name>.woff2)
+    # relative to itself, so the whole fonts/ source dir stages
+    # beside it (every subset, not only the precached latin ones).
+    shutil.copytree(os.path.join(ROOT_DIR, "app", "css", "fonts"),
+                    os.path.join(app_assets, "fonts"), dirs_exist_ok=True)
     for item in os.listdir(os.path.join(ROOT_DIR, "app", "vendor")):
         s = os.path.join(ROOT_DIR, "app", "vendor", item)
         if os.path.isfile(s):
@@ -256,9 +278,11 @@ def stage_app_assets(staged_hosted_dir, src_app_html, build_num):
         asset_path = os.path.join(app_assets, asset)
         if not os.path.isfile(asset_path):
             raise FileNotFoundError(f"Manifest asset missing from package: {asset}")
-        as_type = "image" if asset.startswith("images/") else ("style" if asset.endswith(".css") else "script")
+        as_type = ("image" if asset.startswith("images/")
+                   else "font" if asset.startswith("fonts/")
+                   else "style" if asset.endswith(".css") else "script")
         url = f"/hosted/app-assets/{asset}"
-        if as_type != "image":
+        if as_type not in ("image", "font"):
             url += f"?v={build_num}"
         manifest_data["files"].append({"url": url, "as": as_type})
 
@@ -618,6 +642,27 @@ def _verify_canonical_widget(tar, names, canonical_js=None, canonical_css=None):
         raise AssertionError("app.css lacks canonical placard-widget.css verbatim")
 
 
+def _verify_app_css_fonts(tar, names):
+    """External-fonts gate (2026-12-22): packaged app.css carries no
+    embedded data:font URI, and every url(fonts/...) it references
+    resolves to a file in the tar beside it — a missing subset would
+    silently fall back to a system font for those glyphs."""
+    app_css = tar.extractfile(
+        "capades.io/public_html/hosted/app-assets/app.css").read().decode("utf-8")
+    if "data:font" in app_css:
+        raise AssertionError("app.css still carries an embedded data:font URI")
+    font_refs = sorted(set(re.findall(r"url\(fonts/([^)]+)\)", app_css)))
+    if not font_refs:
+        raise AssertionError("app.css references no external fonts")
+    for font_name in font_refs:
+        resolved = ("capades.io/public_html/hosted/app-assets/fonts/"
+                    + font_name)
+        if resolved not in names:
+            raise AssertionError(
+                f"app.css references missing font {font_name} "
+                f"(resolved {resolved})")
+
+
 def verify_talk_pipeline(tar, app_html):
     """Regression gate (2026-12-17; Talk-only 2026-12-18; flowbar
     and selector numbers retired 2026-12-19): the unnumbered,
@@ -671,6 +716,12 @@ def verify_mcp(tar, names):
         "capades.io/public_html/mcp/lib.php",
         "capades.io/public_html/mcp/lib-oauth.php",
         "capades.io/public_html/mcp/lib-rooms.php",
+        "capades.io/public_html/mcp/lib-rooms-setup.php",
+        "capades.io/public_html/mcp/lib-rooms-sync.php",
+        "capades.io/public_html/mcp/lib-rooms-host.php",
+        "capades.io/public_html/mcp/mcp-helpers-lib.php",
+        "capades.io/public_html/mcp/mcp-room-tools-lib.php",
+        "capades.io/public_html/mcp/mcp-record-tools-lib.php",
         "capades.io/public_html/mcp/lib-ratings.php",
         "capades.io/public_html/mcp/tool-registry.php",
         "capades.io/public_html/mcp/tool-schema.php",
@@ -694,7 +745,9 @@ def verify_mcp(tar, names):
         return tar.extractfile(
             f"capades.io/public_html/mcp/{name}").read().decode("utf-8")
     mcp_php = "\n".join(_mcp_text(n) for n in
-                         ("mcp.php", "tool-schema.php", "tool-registry.php"))
+                         ("mcp.php", "mcp-helpers-lib.php", "mcp-room-tools-lib.php",
+                          "mcp-record-tools-lib.php", "tool-schema.php",
+                          "tool-registry.php"))
     for needle in ("export_receipt", "bind_room", "room_status",
                    "securitySchemes", "mcp/www_authenticate",
                    "oauth-protected-resource", "capades.read",
@@ -704,7 +757,9 @@ def verify_mcp(tar, names):
             raise AssertionError(f"mcp.php/tool-schema/tool-registry lacks {needle}")
     lib_main = _mcp_text("lib.php")
     lib_php = "\n".join([lib_main] + [_mcp_text(n) for n in
-                         ("lib-oauth.php", "lib-rooms.php", "lib-ratings.php")])
+                         ("lib-oauth.php", "lib-rooms.php", "lib-rooms-setup.php",
+                          "lib-rooms-sync.php", "lib-rooms-host.php",
+                          "lib-ratings.php")])
     # Every module lib.php requires must ship: a missing require is a
     # load-time fatal that 500s the whole MCP endpoint (2026-12-21).
     for mod in re.findall(r"require_once __DIR__ \. '/([a-z0-9-]+\.php)'",
@@ -714,7 +769,7 @@ def verify_mcp(tar, names):
             raise AssertionError(f"Missing MCP module lib.php requires: {entry}")
     # Same for the endpoint chain: mcp.php requires tool-registry.php,
     # which requires tool-schema.php (plain require in mcp.php).
-    for src in ("mcp.php", "tool-registry.php"):
+    for src in ("mcp.php", "tool-registry.php", "lib-rooms.php"):
         for mod in re.findall(
                 r"require(?:_once)? __DIR__ \. '/([a-z0-9-]+\.php)'",
                 _mcp_text(src)):
@@ -747,8 +802,10 @@ def verify_mcp(tar, names):
             raise AssertionError(f"{label} appears to embed a bearer token")
     # Library/schema modules are never web-readable (Phase 2 A+D).
     mcp_ht = _mcp_text(".htaccess")
-    for mod in ("lib-oauth", "lib-rooms", "lib-ratings",
-                "tool-registry", "tool-schema"):
+    for mod in ("lib-oauth", "lib-rooms", "lib-rooms-setup",
+                "lib-rooms-sync", "lib-rooms-host", "lib-ratings",
+                "mcp-helpers-lib", "mcp-room-tools-lib",
+                "mcp-record-tools-lib", "tool-registry", "tool-schema"):
         if mod not in mcp_ht:
             raise AssertionError(f"mcp/.htaccess does not deny {mod}.php")
     root_ht = tar.extractfile(
@@ -842,6 +899,7 @@ def verify_app_tarball(tar_path, build_num):
         with open(os.path.join(ROOT_DIR, "site-tree/public_html/widgets/placard-widget.css"), "rb") as fh:
             _ccss = fh.read()
         _verify_canonical_widget(tar, names, _cjs, _ccss)
+        _verify_app_css_fonts(tar, names)
         verify_talk_pipeline(tar, app_html)
 
     print("All verification gates passed for app package.")
@@ -922,6 +980,7 @@ def verify_all_tarball(tar_path, build_num):
             raise AssertionError(f"version-manifest.json invalid: {man}")
 
         _verify_canonical_widget(tar, names)
+        _verify_app_css_fonts(tar, names)
         verify_talk_pipeline(tar, app_html)
 
         # Broker: every catalog origin allowlisted + cache-stamped script
@@ -948,8 +1007,10 @@ def verify_all_tarball(tar_path, build_num):
         template_text = tar.extractfile(voice_template).read().decode("utf-8")
         if "REPLACE_WITH_LIVEKIT_API_SECRET" not in template_text:
             raise AssertionError("LiveKit template must carry placeholders only")
-        voice_php = tar.extractfile(
-            "capades.io/public_html/hosted/api/voice-token.php").read().decode("utf-8")
+        voice_php = "".join(tar.extractfile(
+            "capades.io/public_html/hosted/api/" + _vf).read().decode("utf-8")
+            for _vf in ("voice-token.php", "voice-token-lib.php",
+                        "voice-typed-asks-lib.php"))
         for needle in ("canonicalDataDir", "legacyDataDir",
                        "tenantConfigReady", "voice-tenants.json",
                        "tenant_setup", "aes-256-gcm", "host_voice_key"):
@@ -1064,7 +1125,7 @@ def main():
     ts = args.timestamp or get_default_timestamp()
     outdir = os.path.join(ROOT_DIR, "deploy-output")
     os.makedirs(outdir, exist_ok=True)
-    tar_name = f"deploy-{args.mode}-v5.0-{ts}-optimized.tar.gz"
+    tar_name = f"deploy-{args.mode}-v6.0-{ts}-optimized.tar.gz"
     out_tar_path = os.path.join(outdir, tar_name)
 
     if not args.skip_bundle:

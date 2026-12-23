@@ -39,12 +39,15 @@ assert.equal(record.added.length,7);
 for(const id of record.added) assert(topics.has(id),id);
 for(const id of 'xfl0019 xfl0027 xfl0028 xfl0024 xvo0036 xvo0038 xph0002 xfa0033'.split(' ')) assert(!topics.has(id));
 assert(topics.get('xvo0018').summaryOnly);
-const store=js('09-profile-storage'), ctx={PROFILE_STORAGE_VERSION:17};
+const store=(js('09a-profile-storage-migrations')+js('09b-profile-storage-live')+js('09c-profile-storage-menu')), ctx={PROFILE_STORAGE_VERSION:17};
 vm.runInNewContext(store.slice(store.indexOf('function migrateStoredProfilePayload'),store.indexOf('function readStoredProfilePayload')),ctx);
 /* Phase 2 slice D: lib.php seams (oauth/rooms/ratings) read as one. */
 const php=read('site-tree/public_html/mcp/lib.php')
     + "\n" + read('site-tree/public_html/mcp/lib-oauth.php')
     + "\n" + read('site-tree/public_html/mcp/lib-rooms.php')
+    + "\n" + read('site-tree/public_html/mcp/lib-rooms-setup.php')
+    + "\n" + read('site-tree/public_html/mcp/lib-rooms-sync.php')
+    + "\n" + read('site-tree/public_html/mcp/lib-rooms-host.php')
     + "\n" + read('site-tree/public_html/mcp/lib-ratings.php');
 assert.deepEqual(php.slice(php.indexOf('const CAP_BATCH6_ARCHIVED_TOPICS'),php.indexOf('function cap_batch6_reading')).match(/x[a-z]{2}\d{4}/g).sort(),[...record.superseded].sort());
 for (const id of record.superseded) {
@@ -66,7 +69,7 @@ assert.equal(dropped.length,2);
 assert.equal(mixed.ratings.xfl0023.advocacy.intensity,25);
 assert(!('dont-care' in mixed.ratings.xfl0023.advocacy));
 assert(!mixed.ratings.xfl0026);
-const metrics=js('05b1a-sync-metrics');
+const metrics=(js('05b1aa-sync-metrics-normalize-pole-match')+js('05b1ab-sync-metrics-group-play-reveal'));
 const meta=vm.runInNewContext('('+metrics.slice(metrics.indexOf('function sxMeta('),metrics.indexOf('window.__sxMeta')).trim()+')',{sxNodeById:id=>topics.get(id)});
 topics.set('synthetic',{summaryOnly:true});
 assert.equal(meta('synthetic',[]),null);
@@ -82,4 +85,4 @@ assert.equal(result.rated,1);
 assert.match(result.text,/advisory: xfl0026 .*Jason/);
 assert(!result.text.includes('xfl0029'));
 assert.deepEqual(opts,before);
-assert.match(read('site-tree/public_html/mcp/mcp.php'),/advisory: For Jason to review/);
+assert.match(read('site-tree/public_html/mcp/mcp-helpers-lib.php'),/advisory: For Jason to review/);

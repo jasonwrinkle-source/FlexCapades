@@ -1,7 +1,7 @@
 const {readFileSync}=require('node:fs');
 const { extractFunction } = require("./helpers/shared.cjs");
 const vm=require('node:vm'); const assert=require('node:assert/strict');
-const src=readFileSync('app/js/modules/05b2-scribe-prompts.js','utf8');
+const src=(readFileSync('app/js/modules/05b2a-scribe-pole-encounter-text.js','utf8')+readFileSync('app/js/modules/05b2b-scribe-composers-match-data.js','utf8')+readFileSync('app/js/modules/05b2c-scribe-research-finishers.js','utf8'));
 
 const context=vm.createContext({window:{SX:{}},sxAliasProfileOneText:x=>x,sxCastNameText:x=>x,tt:{},sxNoteShared:{}});
 const stateSrc=readFileSync('app/js/modules/02j-profile-state.js','utf8');
@@ -76,7 +76,7 @@ assert.doesNotMatch(viewsHtml,/id="setterDetailsWrap"[^>]*\bopen=/);
 const briefIdx=viewsHtml.indexOf('id="scribeBriefDetails"');
 const scribeChipsIdx=viewsHtml.indexOf('id="scribeDetailsChips"');
 assert.ok(scribeChipsIdx>0 && briefIdx>scribeChipsIdx,'scribeDetailsChips must render outside collapsed scribeBriefDetails');
-const loaderSrc=readFileSync('app/js/skin-loader/03-taxonomy-loader-layout.js','utf8');
+const loaderSrc=readFileSync('app/js/skin-loader/03a-hostname-taxonomy-apply.js','utf8')+readFileSync('app/js/skin-loader/03b-scribe-setter-panels-chips.js','utf8')+readFileSync('app/js/skin-loader/03c-sample-roster-stack-menus.js','utf8');
 assert.match(loaderSrc,/Exploratory campfire/);
 assert.match(loaderSrc,/typeof c === "string"/);
 assert.match(loaderSrc,/resolveDetailsChips/);

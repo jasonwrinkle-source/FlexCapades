@@ -8,7 +8,7 @@ const assert = require("node:assert/strict");
 
 const SRC = readFileSync("app/js/modules/06d5-talk-ui.js", "utf8");
 const CSS = readFileSync("app/css/components/09-talk-ui.css", "utf8");
-const BASE_CSS = readFileSync("app/css/components/01-fonts-variables-base.css", "utf8");
+const BASE_CSS = (readFileSync("app/css/components/01ba-variables-shell-profile-export.css", "utf8") + readFileSync("app/css/components/01bb-file-profile-converter-setter.css", "utf8") + readFileSync("app/css/components/01bc-setter-outputs-map-outline.css", "utf8") + readFileSync("app/css/components/01bd-ondeck-outline-profile-chips.css", "utf8"));
 const BUNDLE = readFileSync("app/data/build-bundle.py", "utf8");
 const TAIL = readFileSync("app/html/09-tail.html", "utf8");
 
@@ -231,8 +231,10 @@ assert.ok(VIEWS.indexOf('id="gwListenToggle"') < VIEWS.indexOf('id="gwOutputDisc
 assert.match(VIEWS, />GibberWear monitor<\/summary>/);
 assert.ok(VIEWS.indexOf('id="gwOutputDisclosure"') < VIEWS.indexOf('id="gwMetricE"'),
     "enjoyment/heat/endurance inside GibberWear monitor");
-assert.match(CSS, /grid-template-columns: minmax\(290px, 360px\) minmax\(0, 1fr\)/,
-    "Session left pane squished narrow");
+assert.doesNotMatch(CSS, /grid-template-columns: minmax\(290px, 360px\)/,
+    "reserved left pane retired (Jason, 2026-12-21): no void column");
+assert.match(CSS, /NO reserved left pane/,
+    "one-column room layout is the documented intent");
 assert.ok(VIEWS.indexOf('id="scribeAiDetails"') < VIEWS.indexOf('id="scribeAiPanel"'),
     "AI panel inside its disclosure");
 {
@@ -323,8 +325,10 @@ assert.ok(VIEWS.indexOf('id="gwListenToggle"') < VIEWS.indexOf('id="gwOutputDisc
 assert.match(VIEWS, />GibberWear monitor<\/summary>/);
 assert.ok(VIEWS.indexOf('id="gwOutputDisclosure"') < VIEWS.indexOf('id="gwMetricE"'),
     "enjoyment/heat/endurance inside GibberWear monitor");
-assert.match(CSS, /grid-template-columns: minmax\(290px, 360px\) minmax\(0, 1fr\)/,
-    "Session left pane squished narrow");
+assert.doesNotMatch(CSS, /grid-template-columns: minmax\(290px, 360px\)/,
+    "reserved left pane retired (Jason, 2026-12-21): no void column");
+assert.match(CSS, /NO reserved left pane/,
+    "one-column room layout is the documented intent");
 assert.ok(VIEWS.indexOf('id="scribeAiDetails"') < VIEWS.indexOf('id="scribeAiPanel"'),
     "AI panel inside its disclosure");
 

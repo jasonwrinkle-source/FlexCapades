@@ -72,8 +72,11 @@
                 '">Room code <strong style="font-size:1.4em">' + esc(s.code) + '</strong> · ' +
                 (s.role === "host" && s.phrase ? 'key phrase <strong>' + esc(s.phrase) + '</strong>'
                     : s.role === "host" ? '<strong>Host controls inherited</strong>'
-                    : 'hosted by ' + esc(s.info.hostName || "the host")) + "</p>" +
-                '<p class="safety-hint" data-room-link data-ui-tooltip="The key is in the part after #, which never reaches the server."></p>';
+                    : 'hosted by ' + esc(s.info.hostName || "the host")) + "</p>";
+            /* No full join-link line (Jason, 2026-12-22
+               duplicate QR/codes): the QR encodes that link,
+               and room code + key phrase above are the typed
+               fallback — each shown once, in the live strip. */
         } else {
             headerHtml += '<p class="safety-hint" tabindex="0" ' +
                 'data-ui-tooltip="Your profile relays to ' +
@@ -175,9 +178,27 @@
               }).join(", ") + "</p>"
             : "";
         var dupSeats = duplicateProfileSeats(s);
-        rosterHtml = '<details class="sentinel-disclosure" data-room-live-disclosure style="grid-column:1/-1;width:100%"><summary data-ui-tooltip="Actual joined seats, speaker first; plan profiles are source material until they join.' +
+        /* Session moderation scope (Jason, 2026-12-22
+           22:16): urgent/actionable only — current
+           speaker, last 3 speakers, and flagged seats
+           (new-device/unverified profile claim,
+           preregistered mismatch). Pending door
+           requests stay in the door panel above.
+           Full roster moderation lives in Stager
+           People; the All people button is the escape
+           hatch so a quiet disruptive participant is
+           never unreachable. Switching views does not
+           leave or end the live room. */
+        var modScope = membersHtml.modScopeIds ? membersHtml.modScopeIds(s) : Object.keys(s.members || {});
+        var liveCount = Object.keys(s.members || {}).filter(function (id) {
+            return s.members[id] && s.members[id].admitted;
+        }).length;
+        rosterHtml = '<details class="sentinel-disclosure" data-room-live-disclosure style="grid-column:1/-1;width:100%"><summary data-ui-tooltip="Urgent moderation only: current speaker, last 3 speakers, and flagged seats. Presence is not profile sharing: Veiled/private people are live without sharing their profile with the host. Full roster moderation is in Stager People.' +
             (dupSeats.length ? ' Multiple enrolled devices sync as one profile.' : '') +
-            '"><strong>Live in this room</strong></summary><ul class="gw-link-log" data-room-members>' + membersHtml(s, labels) + "</ul></details>";
+            '"><strong>Needs attention / Recent speakers</strong> (' + modScope.length + ' of ' + liveCount + ' live)</summary>' +
+            '<p class="safety-hint">Everyone else, and full roster moderation, is in Stager People — switching views does not leave or end the room. ' +
+            '<button type="button" class="action-btn" data-room-all-people-stager>All people in Stager</button></p>' +
+            '<ul class="gw-link-log" data-room-members>' + membersHtml(s, labels, modScope) + "</ul></details>";
         return { identityHtml: identityHtml,
             bindingHtml: bindingHtml, lobbyHtml: lobbyHtml,
             expectedHtml: expectedHtml, rosterHtml: rosterHtml };
@@ -273,14 +294,47 @@
             waitingCount: waitingCount, pendingHtml: pendingHtml };
     }
 
+    /* Bound topic when focus has not landed yet (23:52:
+       agenda bound, focus null, phones showed no widget
+       and the facilitator said no topic set): current
+       step, else first agenda topic across steps /
+       topicIds / topics / questions shapes. */
+    function boundTopicIdForPanel(s) {
+        var out = [], seen = {};
+        function add(v) {
+            var id = !v ? null : typeof v === "string" ? v
+                : v.topicId || v.topic_id || v.id;
+            if (id && !seen[id]) { seen[id] = true;
+                out.push(id); }
+        }
+        var agenda = (s && s.agenda) || {};
+        (agenda.steps || []).forEach(function (st) {
+            ((st && (st.topicIds || st.topics)) || [])
+                .forEach(add);
+        });
+        (agenda.topicIds || []).forEach(add);
+        (agenda.topics || []).forEach(add);
+        ((s && s.questions) || []).forEach(add);
+        if (s && Number.isInteger(s.step) && s.step >= 0 &&
+                out[s.step]) return out[s.step];
+        return out[0] || null;
+    }
     function topicPanel(s) {
         var topicHtml = "";
-        var shownId = displayedTopicId(s);
+        var shownId = displayedTopicId(s) ||
+            boundTopicIdForPanel(s);
         var shownQ = shownId ? (s.questions || []).filter(function (x) {
             return x && x.id === shownId; })[0] : null;
         var shownSkin = (s.focus && shownId === s.focus.topicId && s.focus.skin)
             || (shownQ && shownQ.skin) || roomSkin(s);
-        var q2 = shownId ? { id: shownId, label: topicLabel(shownId), skin: shownSkin }
+        var agendaRec = shownId && s.agenda &&
+            (s.agenda.topics || []).filter(function (x) {
+                return x && (x.id === shownId ||
+                    x.topicId === shownId); })[0];
+        var shownLabel = (shownQ && shownQ.label) ||
+            (agendaRec && (agendaRec.label || agendaRec.name)) ||
+            topicLabel(shownId);
+        var q2 = shownId ? { id: shownId, label: shownLabel, skin: shownSkin }
             : (s.step >= 0 ? s.questions[s.step] : null);
         var reviewing = !!(s.focus && shownId && shownId !== s.focus.topicId);
         var foreignRec = q2 ? foreignTopicRecord(q2.id) : null;
@@ -288,9 +342,28 @@
             ensureForeignTopic(q2.skin, q2.id);
         }
         if (!q2) {
-            topicHtml += '<p class="safety-hint">' + (s.role === "host"
-                ? "When your group is in, start the first topic — or invite the Steward and let it meander."
-                : "Waiting for the host or Steward to focus the first topic…") + "</p>";
+            /* Genuinely no bound topic: plain status, and
+               for the host one tap to set the first topic
+               (advance binds the Setter/Scribe agenda if
+               one exists, then focuses its first topic;
+               with no plan it says so plainly). */
+            topicHtml += '<p class="safety-hint" ' +
+                'data-room-no-topic>No topic set yet.' +
+                (s.role === "host"
+                    ? " Set the first topic to open its " +
+                      "widget on every phone."
+                    : " Waiting for the host to set " +
+                      "the first topic.") + "</p>";
+            if (s.role === "host")
+                topicHtml += '<div class="safety-row">' +
+                    '<button type="button" ' +
+                    'class="action-btn primary" ' +
+                    'data-room-set-first-topic ' +
+                    'data-ui-tooltip="Binds the ' +
+                    'Setter/Scribe agenda if one is ' +
+                    'planned and focuses its first ' +
+                    'topic on every phone.">' +
+                    "Set first topic</button></div>";
             topicHtml += groupOverlayHtml(s);
             topicHtml += visualPanelHtml(s);
         } else {
@@ -349,14 +422,11 @@
 
     function assemblePanel(s, p) {
         var identity = p.identity,
-            controlsWasOpen = p.controlsWasOpen,
             waitingCount = p.waitingCount,
             headerHtml = p.headerHtml,
             lobbyHtml = p.lobbyHtml,
             waitingHtml = p.waitingHtml,
             pendingHtml = p.pendingHtml,
-            hostHtml = p.hostHtml,
-            hostDetailsHtml = p.hostDetailsHtml,
             expectedHtml = p.expectedHtml,
             rosterHtml = p.rosterHtml,
             receiptHtml = p.receiptHtml,
@@ -380,25 +450,39 @@
                no connection authority. */
             var attention = waitingCount +
                 (s.pendingFocus ? 1 : 0) + (s.pendingConfig ? 1 : 0);
-            var mainPromptHtml = s.role === "host" ? mcpPanelHtml(s) : "";
+            var mainPromptHtml = s.role === "host"
+                ? mcpPanelHtml(s, { pointer: true }) : "";
             var facilitatorHtml = s.role === "host" ? ""
-                : '<p class="safety-hint" data-room-cohost-facilitator data-ui-tooltip="Connect chat AI is a host control' +
+                : '<p class="safety-hint" data-room-cohost-facilitator data-ui-tooltip="Connect chat AI is host setup in Stager' +
                   (isBreakoutFacilitator(s) ? " — your subgroup prompt is on the main surface." : ".") +
                   '"><strong>Connect chat AI</strong> · host control</p>';
+            /* Host controls shell gutted (Jason,
+               2026-12-22): setup lives in Stager, so Session
+               keeps no Host room controls section — only
+               the live exceptions themselves in one compact
+               strip: join code/key once (room QR lives in
+               Stager only — Jason, 2026-12-22 23:48, out of
+               Session), Connect chat
+               status, door/cap, pending requests, breakout
+               split/reconvene, live roster, voice toggle.
+               No setup hint paragraph; the status lines
+               already point to Stager. */
             var controlsHtml =
-                '<details class="sentinel-disclosure" data-room-controls-drawer' +
-                (controlsWasOpen ? " open" : "") + '>' +
-                '<summary data-room-controls-summary data-ui-tooltip="QR, Connect chat AI, approvals, voice and facilitator setup. Host and co-host only — participants cannot change room setup.">Host room controls' +
-                (s.role === "host" ? "" : " · Co-host") +
-                (attention ? ' <strong>(' + attention + ' waiting)</strong>' : '') +
-                '</summary>' +
-                '<div data-room-qr-slot></div>' +
+                '<div data-room-host-live-strip ' +
+                'aria-label="Host live controls' +
+                (s.role === "host" ? "" : " (co-host)") +
+                (attention ? ", " + attention + " waiting" : "") +
+                '">' +
                 mainPromptHtml +
-                facilitatorHtml + headerHtml + lobbyHtml + waitingHtml + pendingHtml +
-                hostHtml + hostDetailsHtml + breakoutHtml(s, "controls") +
-                expectedHtml + rosterHtml +
-                '<div data-room-voice-controls-block><strong data-ui-tooltip="LiveKit voice and facilitator voice for this room.">Voice setup</strong>' + voiceHtml(s, "controls") +
-                "</div></details>" +
+                facilitatorHtml + headerHtml + waitingHtml + pendingHtml +
+                breakoutHtml(s, "controls") +
+                /* Leave room beside Split into breakout
+                   groups (Jason, 2026-12-23 00:23); one
+                   home — not repeated in audience row. */
+                leaveHtml +
+                rosterHtml +
+                '<div data-room-voice-controls-block><strong data-ui-tooltip="Discord voice and LiveKit voice are separate services with separate controls. Choose one for this room.">Voice controls</strong>' + voiceHtml(s, "controls") +
+                "</div></div>" +
                 /* Audience controls: one row, no disclosure
                    triangle (Jason, 2026-12-22) — few enough
                    controls to sit inline. */
@@ -408,7 +492,7 @@
                 identityDetailsHtml(identity) +
                 sharingScopeHtml(s) + bringAgentHtml(s) + receiptHtml +
                 voiceHtml(s, "main") +
-                leaveHtml + "</div>";
+                "</div>";
             /* Room controls first for host/co-host, QR and
                Connect chat AI inside it (Jason, 2026-12-21),
                then widget, floor and the rest.
@@ -424,14 +508,13 @@
                still needs subgroup prompt, presentation, canonical
                filter and voice bridge — same drawer, subgroup scope. */
             var subgroupControls =
-                '<details class="sentinel-disclosure" data-room-controls-drawer' +
-                (controlsWasOpen ? " open" : "") + '>' +
-                '<summary data-room-controls-summary data-ui-tooltip="Subgroup prompt, voice bridge and room details.">Host room controls · Subgroup</summary>' +
-                breakoutHtml(s, "controls") + headerHtml + expectedHtml +
+                '<div data-room-subgroup-live-strip ' +
+                'aria-label="Subgroup live controls">' +
+                breakoutHtml(s, "controls") + headerHtml +
                 rosterHtml + identityDetailsHtml(identity) +
                 sharingScopeHtml(s) +
-                receiptHtml + '<div class="safety-row">' + voiceHtml(s, "main") + 
-                "</div>" + leaveHtml + "</details>";
+                receiptHtml + '<div class="safety-row">' + voiceHtml(s, "main") +
+                "</div>" + leaveHtml + "</div>";
             html = topicHtml + floorHtml(s) + pulsePairHtml(s) + topicFinderHtml(s) + identityHtml +
                 lobbyHtml + bindingHtml + breakoutHtml(s, "main") +
                 tabletopHtml(s) +

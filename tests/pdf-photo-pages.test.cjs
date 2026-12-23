@@ -6,8 +6,8 @@ const { readFileSync } = require("node:fs");
 const vm = require("node:vm");
 const assert = require("node:assert/strict");
 
-const src = readFileSync("app/js/modules/06a-export-renderers.js", "utf8");
-const dialog = readFileSync("app/js/modules/06d1-export-dialog.js", "utf8");
+const src = (readFileSync("app/js/modules/06aa-export-pdf-png.js", "utf8") + readFileSync("app/js/modules/06ab-export-card-hypermap.js", "utf8"));
+const dialog = (readFileSync("app/js/modules/06d1a-export-dialog-opener.js", "utf8") + readFileSync("app/js/modules/06d1b-export-pasteback-viewer-crop.js", "utf8"));
 
 function extractAsync(src, name) {
     const marker = `async function ${name}(`;

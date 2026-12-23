@@ -52,7 +52,7 @@ test("identity panel: lobby + roster for host", () => {
   const p = panels.identityPanel(host, { uuid: "u" }, {});
   assert.match(p.identityHtml, /<id>/);
   assert.match(p.lobbyHtml, /Room lobby/);
-  assert.match(p.rosterHtml, /Live in this room/);
+  assert.match(p.rosterHtml, /Needs attention \/ Recent speakers/);
   assert.match(p.rosterHtml, /<members>/);
 });
 
@@ -73,18 +73,30 @@ test("topic panel: no topic yet", () => {
 });
 
 test("assembly panel: host controls first, guest door", () => {
-  const parts = { identity: {}, controlsWasOpen: true,
-    waitingCount: 0, headerHtml: "<h>", lobbyHtml: "",
+  const parts = { identity: {}, waitingCount: 0, headerHtml: "<h>", lobbyHtml: "",
     waitingHtml: "", pendingHtml: "", hostHtml: "",
     hostDetailsHtml: "", expectedHtml: "", rosterHtml: "<r>",
     receiptHtml: "", leaveHtml: "<leave>", topicHtml: "<t>",
     identityHtml: "<i>", bindingHtml: "", shareHtml: "",
     nudge: "<n>" };
   const h = panels.assemblePanel(host, parts);
-  assert.ok(h.indexOf("Host room controls") <
+  assert.ok(h.indexOf("data-room-host-live-strip") <
     h.indexOf("<t>"));
-  assert.match(h, /Voice setup/);
+  assert.match(h, /Voice controls/);
   assert.match(h, /data-room-audience-row/);
+  // Leave room beside Split into breakout groups
+  // (Jason, 2026-12-23 00:23): immediately after the
+  // breakout controls, exactly once, not in the
+  // audience row.
+  assert.equal(h.split("<leave>").length - 1, 1,
+    "exactly one Leave room");
+  assert.ok(h.indexOf("<breakout>") <
+    h.indexOf("<leave>") &&
+    h.indexOf("<leave>") < h.indexOf("<r>"),
+    "Leave room right after breakout split controls");
+  assert.ok(h.indexOf("<leave>") <
+    h.indexOf("data-room-audience-row"),
+    "Leave room not in audience row");
   const guest = { role: "guest", admitted: false, info: {},
     members: {}, me: "b" };
   const g = panels.assemblePanel(guest, parts);

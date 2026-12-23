@@ -54,10 +54,10 @@ test("map select mode: wiring and Scribe feed", () => {
   const gesture = read("app/js/modules/06-1-map-widget-gesture.js");
   assert.ok(gesture.includes("sxMapSelectActive"));
   assert.ok(gesture.includes("sxToggleScopeNode(n.id)"));
-  const compat = read("app/js/modules/05-compatibility.js");
+  const compat = (read("app/js/modules/05-compat-a-scribe-dialog.js") + read("app/js/modules/05-compat-b-export-share.js"));
   assert.ok(compat.includes("sxScopeSelectedIds.forEach"));
   assert.ok(compat.includes("sxApplyScopeMarking"));
-  const scribe = read("app/js/modules/05b-scribe.js");
+  const scribe = (read("app/js/modules/05ba-scribe-cast-match.js") + read("app/js/modules/05bb-scribe-match-data.js") + read("app/js/modules/05bc-scribe-prompt-dialog.js"));
   assert.equal((scribe.match(/sxScribeScopeIds\(\)/g) || []).length, 4);
   const css = read("app/css/components/02-hypermap-boot-pill.css");
   assert.ok(css.includes(".sx-scope-selected"));

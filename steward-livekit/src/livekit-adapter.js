@@ -410,8 +410,9 @@ class LiveKitAdapter {
         if (!/wrong_voice_room|skin|private_scope/.test(why))
           await this.handleResult({ degraded: true, stage: "turn",
             reason: why,
-            speechText: "Voice facilitation hit a snag (turn: " +
-              why + "); the room continues by text." })
+            speechText: "Voice facilitation failed (" +
+              why + "); the room continues by text. " +
+              "This is not evidence of a microphone problem." })
             .catch(() => null);
       }
     }).catch((e) => this.log("deliver_error",

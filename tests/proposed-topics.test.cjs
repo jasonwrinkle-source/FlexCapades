@@ -78,12 +78,18 @@ assert.equal(SX.sxRegisterRoomTopic({ id: "local:12345678-1234-1234-1234-1234567
 // --- server contract (static pins; no PHP runtime in VM) ---
 /* Phase 2 slice A: endpoint source = mcp.php + tool-schema.php + tool-registry.php. */
 const mcp = read("site-tree/public_html/mcp/mcp.php")
+  + "\n" + read("site-tree/public_html/mcp/mcp-helpers-lib.php")
+  + "\n" + read("site-tree/public_html/mcp/mcp-room-tools-lib.php")
+  + "\n" + read("site-tree/public_html/mcp/mcp-record-tools-lib.php")
   + read("site-tree/public_html/mcp/tool-schema.php")
   + read("site-tree/public_html/mcp/tool-registry.php")
 /* Phase 2 slice D: lib.php seams (oauth/rooms/ratings) read as one. */
 const lib = read("site-tree/public_html/mcp/lib.php")
     + "\n" + read("site-tree/public_html/mcp/lib-oauth.php")
     + "\n" + read("site-tree/public_html/mcp/lib-rooms.php")
+    + "\n" + read("site-tree/public_html/mcp/lib-rooms-setup.php")
+    + "\n" + read("site-tree/public_html/mcp/lib-rooms-sync.php")
+    + "\n" + read("site-tree/public_html/mcp/lib-rooms-host.php")
     + "\n" + read("site-tree/public_html/mcp/lib-ratings.php");
 assert.ok(mcp.includes("'name' => 'propose_topic'"), "propose_topic tool listed");
 assert.ok(mcp.includes("'propose_topic' => ['scope' => 'capades.write'"), "write scope");
@@ -100,7 +106,7 @@ assert.ok(!mcp.includes("filter_up") && !lib.includes("filter_up"),
   "Tier 3 filter-up not built");
 
 // --- client contract ---
-const room = read("app/js/modules/10h-sentinel-room.js");
+const room = require("./helpers/family-source.cjs").roomSource();
 assert.ok(room.includes('ev.type === "proposed_topic"'), "host applies proposed_topic event");
 assert.ok(room.includes("data-room-veto-topic"), "host veto control");
 assert.ok(room.includes("data-room-promote-topic"), "any participant promote control");
@@ -108,9 +114,9 @@ assert.ok(room.includes("propose_topic(skin="), "facilitator prompt carries the 
 assert.ok(room.includes("Never announce the tool or any ID"), "prompt: no ID announcement");
 const host = read("app/js/modules/03f0-canonical-widget-host.js");
 assert.ok(host.includes("sxLocalTopicInfo"), "canonical host mounts local topics");
-const exp = read("app/js/modules/05c-share-qr.js");
+const exp = (read("app/js/modules/05ca-share-qr-codec.js") + read("app/js/modules/05cb0-profile-serialize.js") + read("app/js/modules/05cb-share-export-card.js"));
 assert.ok(exp.includes("out.localTopics"), "export carries labelled local topics");
-const imp = read("app/js/modules/06c1-profile-ingest.js");
+const imp = (read("app/js/modules/06c1a-import-result.js") + read("app/js/modules/06c1b-import-migrations.js") + read("app/js/modules/06c1c-apply-ratings.js") + read("app/js/modules/06c1d-ingest-dispatch.js"));
 assert.ok(imp.includes("Import it into your local skin too?"), "import opt-in per topic");
 
 console.log("proposed-topics: all assertions passed");

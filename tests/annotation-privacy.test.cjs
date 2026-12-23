@@ -26,7 +26,7 @@ function makeCtx(extra) {
     for (const name of HELPERS) vm.runInContext(extractFunction(STATE_SRC, name), ctx);
     // Version-mix fail-safe (2026-12-12): pack code resolves the
     // note helpers through window.SX via the pack-local guard.
-    const INGEST_GUARD_SRC = readFileSync("app/js/modules/06c1-profile-ingest.js", "utf8");
+    const INGEST_GUARD_SRC = (readFileSync("app/js/modules/06c1a-import-result.js", "utf8") + readFileSync("app/js/modules/06c1b-import-migrations.js", "utf8") + readFileSync("app/js/modules/06c1c-apply-ratings.js", "utf8") + readFileSync("app/js/modules/06c1d-ingest-dispatch.js", "utf8"));
     for (const name of ["sxNoteStringsFailSafe", "sxWarnMixedAppFiles"]) {
         vm.runInContext(extractFunction(INGEST_GUARD_SRC, name), ctx);
     }
@@ -100,7 +100,7 @@ function makeCtx(extra) {
 
 // ---------------------------------------------------------- ingest merge rules
 {
-    const INGEST_SRC = readFileSync("app/js/modules/06c1-profile-ingest.js", "utf8");
+    const INGEST_SRC = (readFileSync("app/js/modules/06c1a-import-result.js", "utf8") + readFileSync("app/js/modules/06c1b-import-migrations.js", "utf8") + readFileSync("app/js/modules/06c1c-apply-ratings.js", "utf8") + readFileSync("app/js/modules/06c1d-ingest-dispatch.js", "utf8"));
     const ctx = makeCtx({
         Ke: new Set(["t1", "t2", "t3"]),
         isCatId: () => false,
@@ -148,7 +148,7 @@ function makeCtx(extra) {
 
 // ---------------------------------------------------------- Map Talk prompt view
 {
-    const MT_SRC = readFileSync("app/js/modules/05b3-map-talk.js", "utf8");
+    const MT_SRC = (readFileSync("app/js/modules/05b3a-zero-profile-selection.js", "utf8") + readFileSync("app/js/modules/05b3b-zero-profile-pasteback-parse.js", "utf8") + readFileSync("app/js/modules/05b3c-zero-profile-pending-write.js", "utf8"));
     const ctx = makeCtx();
     ctx.tt = { p1: { t1: ["SHARED-OK", "PRIVATE-SECRET"], t2: ["VEILED-SECRET"] } };
     ctx.sxNoteShared = { p1: { t1: ["SHARED-OK"], t2: true } };
@@ -187,7 +187,7 @@ function makeCtx(extra) {
 
 // ---------------------------------------------------------- Scribe / Steward selection
 {
-    const SCRIBE_SRC = readFileSync("app/js/modules/05b2-scribe-prompts.js", "utf8");
+    const SCRIBE_SRC = (readFileSync("app/js/modules/05b2a-scribe-pole-encounter-text.js", "utf8") + readFileSync("app/js/modules/05b2b-scribe-composers-match-data.js", "utf8") + readFileSync("app/js/modules/05b2c-scribe-research-finishers.js", "utf8"));
     const ctx = makeCtx({ sxCastNameText: () => "Ada" });
     ctx.tt = { p1: { t1: ["SHARED-OK", "PRIVATE-SECRET"] } };
     ctx.sxNoteShared = { p1: { t1: ["SHARED-OK"] } };
@@ -199,7 +199,7 @@ function makeCtx(extra) {
     const priv = h(ctx.sxPrivateEncounterNotes("p1", ["t1"]));
     assert.deepEqual(priv, [{ topicId: "t1", text: "PRIVATE-SECRET" }]);
 
-    const SETTER_SRC = readFileSync("app/js/modules/05d-scene-setter.js", "utf8");
+    const SETTER_SRC = (readFileSync("app/js/modules/05da-setter-plan.js", "utf8") + readFileSync("app/js/modules/05db-operation-stance.js", "utf8") + readFileSync("app/js/modules/05dc-zero-profile-setter.js", "utf8") + readFileSync("app/js/modules/05dd-steward-prompt.js", "utf8"));
     ctx.sxProfileNotes = ctx.tt;
     ctx.sxTopicPassesVeil = () => true;
     ctx.sxSceneNodeLabel = (tid) => tid;
@@ -212,10 +212,10 @@ function makeCtx(extra) {
 
 // ---------------------------------------------------------- egress source pins
 {
-    const shareSrc = readFileSync("app/js/modules/05c-share-qr.js", "utf8");
+    const shareSrc = (readFileSync("app/js/modules/05ca-share-qr-codec.js", "utf8") + readFileSync("app/js/modules/05cb0-profile-serialize.js", "utf8") + readFileSync("app/js/modules/05cb-share-export-card.js", "utf8"));
     assert.match(shareSrc, /const shared = sxSharedNoteStrings\(e, storedKey\)/);
     assert.match(shareSrc, /notes: includePrivate \? c : sharedNotes/);
-    const syncSrc = readFileSync("app/js/modules/06c0-sync-card.js", "utf8");
+    const syncSrc = (readFileSync("app/js/modules/06c0a-sync-card-parse-merge.js", "utf8") + readFileSync("app/js/modules/06c0b-sync-card-serialize-converter.js", "utf8"));
     assert.match(syncSrc, /sxNoteStringsFailSafe\("sxSharedNoteStrings", pid, e\)\.join\(" "\)/);
     const ondeckSrc = readFileSync("app/js/modules/03d4-outline-ondeck.js", "utf8");
     assert.match(ondeckSrc, /sxWritePendingAnnotation\(profileId, topicId, stored, share\.checked\)/);

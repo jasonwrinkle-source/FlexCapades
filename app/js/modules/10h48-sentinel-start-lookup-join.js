@@ -193,7 +193,7 @@
             status((opts.shellOnly && !agenda
                 ? "Room created — code and QR are live. Guests may join the lobby now; casting and planning are optional depth, and a Setter/Scribe plan loads automatically on entry/start. "
                 : "Room is open" + (agenda ? " with the Setter/Scribe plan loaded as agenda" : "") + ". Show the code, key phrase, or QR to your group. ") +
-                "This host device is console only — the scan-to-join QR is at the top, approvals are in Host room controls, choose Rate on this device to rate here, or join from your phone to rate there.");
+                "This host device is console only — the scan-to-join QR and approvals are in the live strip, choose Rate on this device to rate here, or join from your phone to rate there.");
             return s;
         });
     }

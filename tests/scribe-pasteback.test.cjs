@@ -44,7 +44,7 @@ ctx.window.FlexcapadesStore = {
     markDirty: function () {}
 };
 vm.createContext(ctx);
-vm.runInContext(readFileSync("app/js/modules/05b3-map-talk.js", "utf8"), ctx);
+vm.runInContext((readFileSync("app/js/modules/05b3a-zero-profile-selection.js", "utf8") + readFileSync("app/js/modules/05b3b-zero-profile-pasteback-parse.js", "utf8") + readFileSync("app/js/modules/05b3c-zero-profile-pending-write.js", "utf8")), ctx);
 const SX = ctx.window.SX;
 
 // 1. Valid topics for a personal cast: pole keys come from the
@@ -120,7 +120,7 @@ assert.equal(bad.ratings.invalid, true, "unknown topic rejects the whole block")
 assert.ok(statusEl.textContent.includes("not used"), "the rejection is surfaced");
 
 // ---- wiring (source-level, mirroring the other suites) ----------
-const scribeSrc = readFileSync("app/js/modules/05b-scribe.js", "utf8");
+const scribeSrc = (readFileSync("app/js/modules/05ba-scribe-cast-match.js", "utf8") + readFileSync("app/js/modules/05bb-scribe-match-data.js", "utf8") + readFileSync("app/js/modules/05bc-scribe-prompt-dialog.js", "utf8"));
 assert.ok(scribeSrc.includes("sxScribeRatingPasteSection"),
     "personal Scribe builds the predicted-ratings section");
 assert.ok(scribeSrc.includes("sxScribeRatingPasteContext"),

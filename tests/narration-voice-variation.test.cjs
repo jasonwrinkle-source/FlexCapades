@@ -14,7 +14,7 @@ const assert = require("node:assert/strict");
 function h(v) { return JSON.parse(JSON.stringify(v)); }
 
 
-const src = readFileSync("app/js/modules/10d-scribe-tts-narration.js", "utf8");
+const src = (readFileSync("app/js/modules/10d0-scribe-tts-audio-core.js", "utf8") + readFileSync("app/js/modules/10d1-scribe-tts-cast-script.js", "utf8") + readFileSync("app/js/modules/10d2-scribe-tts-playback.js", "utf8") + readFileSync("app/js/modules/10d3-scribe-tts-orchestration.js", "utf8") + readFileSync("app/js/modules/10d-scribe-tts-narration.js", "utf8"));
 const ctx = {};
 vm.createContext(ctx);
 for (const name of ["sxSpeakerKey", "sxHashSpeakerKey", "sxNarrationVoiceVariation"]) {

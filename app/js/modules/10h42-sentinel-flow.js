@@ -23,6 +23,7 @@
         var messageHtml = deps.messageHtml;
         var ownBreakoutGroup = deps.ownBreakoutGroup;
         var pairwiseKey = deps.pairwiseKey;
+        var queueTypedAsk = deps.queueTypedAsk;
         var randId = deps.randId;
         var renderLive = deps.renderLive;
         var respondPrivacyText = deps.respondPrivacyText;
@@ -438,15 +439,40 @@
         var s = ui.session;
         text = String(text || "").trim().slice(0, 1000);
         if (!s || !text) return;
-        var clientId = "rm-" + Date.now().toString(36) + "-" +
+        var at = Date.now();
+        var clientId = "rm-" + at.toString(36) + "-" +
             Math.random().toString(36).slice(2, 8);
         s.roomMessages = s.roomMessages || [];
+        /* Own-device lines carry their send time (Jason,
+           2026-12-22): without at, Respond showed
+           "time unknown" for exactly his own messages. */
         s.roomMessages.push({ clientId: clientId, name: "You",
-            text: text, mine: true });
-        s.post("room-message", { text: text, clientId: clientId })
+            text: text, mine: true, at: at });
+        /* Discord voice (2026-12-22 live root): whole-room
+           text never queued a typed ask, so the Discord
+           Steward claimed the room and sat silent — claimed,
+           updated, no join/speak. In Discord mode the host's
+           whole-room line IS a group ask for the Steward
+           (no hearing/STT there; typed is the only ear).
+           Guests' whole-room lines queue host-side in the
+           session room-message handler, same client id. */
+        if (s.role === "host" &&
+                ui._voiceTransport === "discord" &&
+                typeof queueTypedAsk === "function")
+            queueTypedAsk({ id: clientId, seat_id: s.me,
+                audience: "group", anonymous: !!s.veil,
+                name: (s.members && s.members[s.me] &&
+                    s.members[s.me].name) || "Host",
+                topic_id: s.focus ? s.focus.topicId : null,
+                text: text });
+        s.post("room-message", { text: text, clientId: clientId,
+                at: at })
             .then(function () { status("Sent to the whole room."); })
-            .catch(function () {
-                status("Whole-room message could not send.", true); });
+            .catch(function (e) {
+                status("Whole-room message could not send: " +
+                    "room relay rejected it (" +
+                    ((e && e._status) || "error") + ": " +
+                    ((e && e.error) || "unknown") + ").", true); });
         renderLive(true);
     }
 

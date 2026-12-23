@@ -30,7 +30,7 @@
                 (!gate.allowed && gate.reason!=="guest-limit")) return "";
         return ' <button type="button" class="action-btn" data-room-invite-roster="'+esc(id)+'">Add to roster</button>';
     }
-    function membersHtml(s, labels) {
+    function membersHtml(s, labels, onlyIds) {
         var html = "";
         /* Order is the assignment (Jason, 2026-12-18): Host
            first, checked Co-hosts next, then everyone else. */
@@ -54,6 +54,7 @@
             return nx < ny ? -1 : nx > ny ? 1 : 0;
         }).forEach(function (id) {
             var m = s.members[id];
+            if (onlyIds && onlyIds.indexOf(id) < 0) return;
             if (!m.admitted || ratingSurface(s,id)!==id) return;
             var topicId = s.focus ? s.focus.topicId : (s.step >= 0 && s.questions[s.step] ? s.questions[s.step].id : null);
             var consent = normalizeShareConsent(m.share, s.info);
@@ -62,7 +63,7 @@
             var mark = "";
             if (topicId && entitled && !m.veil && m.done[topicId]) mark = " · done ✓";
             var vals = "";
-            if (topicId && entitled && !m.veil && m.ratings[topicId] != null) {
+            if (labels && topicId && entitled && !m.veil && m.ratings[topicId] != null) {
                 vals = ratingSummary(m.ratings[topicId], labels);
             }
             var shareMark = "";
@@ -126,6 +127,37 @@
         });
         return html;
     }
+    /* Session moderation scope (Jason, 2026-12-22
+       22:16): current speaker + last 3 speakers +
+       flagged seats (new-device/unverified profile
+       claim, preregistered mismatch). Full roster
+       moderation lives in Stager People. */
+    function modScopeIds(s) {
+        var scope = [];
+        function add(id) {
+            if (id && scope.indexOf(id) < 0) scope.push(id);
+        }
+        if (s.floor && s.floor.holder) add(s.floor.holder.id);
+        var holderId = s.floor && s.floor.holder
+            ? s.floor.holder.id : null;
+        Object.keys(s.members || {}).filter(function (id) {
+            return id !== holderId && (s._lastSpoken || {})[id];
+        }).sort(function (a, b) {
+            return (s._lastSpoken[b] || 0) -
+                (s._lastSpoken[a] || 0);
+        }).slice(0, 3).forEach(add);
+        Object.keys(s.members || {}).forEach(function (id) {
+            var mm = s.members[id];
+            if (mm && mm.admitted && ((mm.profileUuid &&
+                    (mm.authority === "new-device" ||
+                     mm.authority === "unverified")) ||
+                    (mm.prereg &&
+                     mm.prereg.status === "mismatch")))
+                add(id);
+        });
+        return scope;
+    }
+    membersHtml.modScopeIds = modScopeIds;
     /* nudgeTallyHtml: Phase 3 Guide render seam, 10h16-sentinel-guide-render.js (wired below before renderLive). */
     /* Private word (2026-12-18; unified Respond follow-up
        2026-12-21): sealed pairwise to one phone — host,
@@ -188,6 +220,7 @@
         return {
             rosterInviteButton: rosterInviteButton,
             membersHtml: membersHtml,
+            modScopeIds: modScopeIds,
             whisperTargets: whisperTargets,
             whisperListHtml: whisperListHtml
         };

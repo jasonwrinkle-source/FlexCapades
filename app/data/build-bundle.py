@@ -64,11 +64,15 @@ parts = [
     "02n2-deknotter-solver.js",
     "02n3-cascade-steps.js",
     "02n4-cascade-shrink.js",
-    "02n-deknotter-cascade.js",
+    "02na-deknotter-cascade-setup.js",
+    "02nb-deknotter-cascade-shrink-finish.js",
+    "02n5-deknotter-api.js",
     "02p-spoke-selection.js",
-    "02c-layout-solver.js",
+    "02ca-layout-solver-spoke-collision-relief.js",
+    "02cb-layout-solver-footprints-branch-order.js",
     "03a0-midline-tree.js",
-    "03a1-midline-energy.js",
+    "03a1a-midline-energy-eval.js",
+    "03a1b-scc-geometry-build-reprice.js",
     "03a-midline-solver.js",
     "03-map-geometry.js",
     "03c-map-vault.js",
@@ -80,65 +84,115 @@ parts = [
     "03f-polygon-widgets.js",
     "03e0-map-renderers.js",
     "03e4a-paint-preamble.js",
-    "03e4-paint-generator.js",
+    "03e4b-paint-generator-tapers-markup-build.js",
+    "03e4c-paint-generator-splice-settle-stacks.js",
     "03e-map-paint.js",
     "03e1a-placard-sync.js",
     "03e1-mark-dialog.js",
-    "03d0-outline-state.js",
+    "03d0a-outline-state-hotlist-guided-ladder.js",
+    "03d0b-outline-state-progress-milestones-tabs.js",
     "03d1-outline-ladder.js",
     "03d2-outline-timer.js",
     "03d3-outline-rows.js",
     "03d4-outline-ondeck.js",
-    "03d5-outline-render.js",
-    "03d-outline.js",
+    "03d5a-outline-render-guided-hotlist.js",
+    "03d5b-outline-render-open-close-tooltip-arm.js",
+    "03da-outline-drag-profile-load.js",
+    "03db-outline-search-tooltip-tabs.js",
     "04-topic-picker.js",
     "05a-sync-engine.js",
     "05b0-score-terms.js",
     "05b0b-prompt-core.js",
-    "05b1a-sync-metrics.js",
+    "05b1aa-sync-metrics-normalize-pole-match.js",
+    "05b1ab-sync-metrics-group-play-reveal.js",
     "05b1b-pair-compute.js",
     "05b1-sync-compute.js",
-    "05b3-map-talk.js",
-    "05b4-conversational-cartography.js",
+    "05b3a-zero-profile-selection.js",
+    "05b3b-zero-profile-pasteback-parse.js",
+    "05b3c-zero-profile-pending-write.js",
+    "05b4a-cartography-scope-start.js",
+    "05b4b-cartography-answer-lookback.js",
     "05b5-interview-me.js",
-    "05b-scribe.js",
-    "05b2-scribe-prompts.js",
+    "05ba-scribe-cast-match.js",
+    "05bb-scribe-match-data.js",
+    "05bc-scribe-prompt-dialog.js",
+    "05b2a-scribe-pole-encounter-text.js",
+    "05b2b-scribe-composers-match-data.js",
+    "05b2c-scribe-research-finishers.js",
     "05-0-pair-engine.js",
     "05-1-match-tabs.js",
-    "05-compatibility.js",
-    "05d-scene-setter.js",
-    "05c-share-qr.js",
-    "06a-export-renderers.js",
-    "06b-fetlife-importer.js",
+    "05-compat-a-scribe-dialog.js",
+    "05-compat-b-export-share.js",
+    "05da-setter-plan.js",
+    "05db-operation-stance.js",
+    "05dc-zero-profile-setter.js",
+    "05dd-steward-prompt.js",
+    "05ca-share-qr-codec.js",
+    "05cb0-profile-serialize.js",
+    "05cb-share-export-card.js",
+    "06aa-export-pdf-png.js",
+    "06ab-export-card-hypermap.js",
+    "06ba-fetlife-alias-editor.js",
+    "06bb-fetlife-pipeline.js",
     "06-0-viewport-camera.js",
     "06-1-map-widget-gesture.js",
     "06-2-map-pointer.js",
-    "06d1-export-dialog.js",
+    "06d1a-export-dialog-opener.js",
+    "06d1b-export-pasteback-viewer-crop.js",
     "06d2a-identity-pickers.js",
     "06d2-profile-editor.js",
-    "06d3-profile-about.js",
-    "06d-profile-sheet.js",
+    "06d3a-profile-about-projection.js",
+    "06d3b-local-sample-details.js",
+    "06da-profile-sheet-menus-records.js",
+    "06db-profile-sheet-legacy-tabs.js",
     "06d4-card-deck.js",
     "06d5-talk-ui.js",
     "06d6-context-help.js",
-    "06c1-profile-ingest.js",
+    "06c1a-import-result.js",
+    "06c1b-import-migrations.js",
+    "06c1c-apply-ratings.js",
+    "06c1d-ingest-dispatch.js",
     "06c2-profile-converter.js",
-    "06c0-sync-card.js",
-    "06c-converter-pipeline.js",
-    "06e-kinktest-routes.js",
+    "06c0a-sync-card-parse-merge.js",
+    "06c0b-sync-card-serialize-converter.js",
+    "06ca-fetlife-stage.js",
+    "06cb-qr-import.js",
+    "06cc-sentinel-share.js",
+    "06cd-import-dispatch.js",
+    "06ea-kinktest-routes-layout-apply.js",
+    "06eb-layout-api-deknotter-fit.js",
+    "06ec-deknotter-autofit-boot.js",
     "07-header-hug.js",
     "03b-map-interaction.js",
-    "08-ui-wiring.js",
-    "09-profile-storage.js",
+    "08a-ui-wiring-gates-fetlife-editor.js",
+    "08b-ui-wiring-fetlife-table-observers.js",
+    "09a-profile-storage-migrations.js",
+    "09b-profile-storage-live.js",
+    "09c-profile-storage-menu.js",
     "10a-init-queue.js",
     "10b-ai-byok-core.js",
     "10c-scribe-story-gen.js",
+    "10d0-scribe-tts-audio-core.js",
+    "10d1-scribe-tts-cast-script.js",
+    "10d2-scribe-tts-playback.js",
+    "10d3-scribe-tts-orchestration.js",
     "10d-scribe-tts-narration.js",
+    "10e0a-neg-guide-generate.js",
+    "10e0b-neg-guide-esign-forms.js",
     "10e-setter-ai-byok.js",
-    "10f-guided-socratic.js",
+    "10e1-steward-room.js",
+    "10fa-guided-socratic-encounter.js",
+    "10fb-guided-socratic-synthesis-ui.js",
+    "10g0-cast-builder-group-builder.js",
+    "10g1-cast-builder-evaluate-core.js",
     "10g-cast-builder-evaluate.js",
     "10h0-sentinel-helpers.js",
     "10h1-sentinel-door.js",
+    "10h2a-sentinel-agenda-core.js",
+    "10h2b-sentinel-agenda-markers.js",
+    "10h2d-sentinel-agenda-preview.js",
+    "10h2c-sentinel-agenda-suggested.js",
+    "10h2e-sentinel-agenda-protocol-config.js",
     "10h2-sentinel-agenda.js",
     "10h3-sentinel-receipt.js",
     "10h4-conversational-ledger.js",
@@ -183,6 +237,8 @@ parts = [
     "10h43-sentinel-mcp-binding.js",
     "10h44-sentinel-host-assignment.js",
     "10h45-sentinel-voice-nudge-counters.js",
+    "10h46a-sentinel-own-profile.js",
+    "10h46b-sentinel-preregistration.js",
     "10h46-sentinel-own-profile-prereg.js",
     "10h47-sentinel-build-ui-device.js",
     "10h48-sentinel-start-lookup-join.js",
@@ -192,6 +248,7 @@ parts = [
     "10h52-sentinel-floor-actions.js",
     "10h53-sentinel-followup-pause-llm.js",
     "10h54-sentinel-captions-breakout.js",
+    "10h55a-sentinel-ix-cards.js",
     "10h55-sentinel-live-core.js",
     "10h56-sentinel-wiring-a.js",
     "10h57-sentinel-wiring-b.js",
@@ -275,6 +332,11 @@ print("[Bundle] Processing ES modules and bundling into data-bootstrap.js...")
 SENTINEL_PARTS = {
     "10h0-sentinel-helpers.js",
     "10h1-sentinel-door.js",
+    "10h2a-sentinel-agenda-core.js",
+    "10h2b-sentinel-agenda-markers.js",
+    "10h2d-sentinel-agenda-preview.js",
+    "10h2c-sentinel-agenda-suggested.js",
+    "10h2e-sentinel-agenda-protocol-config.js",
     "10h2-sentinel-agenda.js",
     "10h3-sentinel-receipt.js",
     "10h4-conversational-ledger.js",
@@ -319,6 +381,8 @@ SENTINEL_PARTS = {
     "10h43-sentinel-mcp-binding.js",
     "10h44-sentinel-host-assignment.js",
     "10h45-sentinel-voice-nudge-counters.js",
+    "10h46a-sentinel-own-profile.js",
+    "10h46b-sentinel-preregistration.js",
     "10h46-sentinel-own-profile-prereg.js",
     "10h47-sentinel-build-ui-device.js",
     "10h48-sentinel-start-lookup-join.js",
@@ -328,6 +392,7 @@ SENTINEL_PARTS = {
     "10h52-sentinel-floor-actions.js",
     "10h53-sentinel-followup-pause-llm.js",
     "10h54-sentinel-captions-breakout.js",
+    "10h55a-sentinel-ix-cards.js",
     "10h55-sentinel-live-core.js",
     "10h56-sentinel-wiring-a.js",
     "10h57-sentinel-wiring-b.js",
@@ -344,19 +409,83 @@ SENTINEL_PARTS = {
 FEATURE_PARTS = {
     "10b-ai-byok-core.js",
     "10c-scribe-story-gen.js",
+    "10d0-scribe-tts-audio-core.js",
+    "10d1-scribe-tts-cast-script.js",
+    "10d2-scribe-tts-playback.js",
+    "10d3-scribe-tts-orchestration.js",
     "10d-scribe-tts-narration.js",
+    "10e0a-neg-guide-generate.js",
+    "10e0b-neg-guide-esign-forms.js",
     "10e-setter-ai-byok.js",
-    "10f-guided-socratic.js",
+    "10e1-steward-room.js",
+    "10fa-guided-socratic-encounter.js",
+    "10fb-guided-socratic-synthesis-ui.js",
+    "10g0-cast-builder-group-builder.js",
+    "10g1-cast-builder-evaluate-core.js",
     "10g-cast-builder-evaluate.js",
 }
 
-SCRIBE_PARTS = ["05b-scribe.js", "05b2-scribe-prompts.js", "05d-scene-setter.js"]
+SCRIBE_PARTS = ["05ba-scribe-cast-match.js", "05bb-scribe-match-data.js",
+    "05bc-scribe-prompt-dialog.js", "05b2a-scribe-pole-encounter-text.js",
+    "05b2b-scribe-composers-match-data.js", "05b2c-scribe-research-finishers.js",
+    "05da-setter-plan.js", "05db-operation-stance.js",
+    "05dc-zero-profile-setter.js", "05dd-steward-prompt.js"]
 IMPORTER_PARTS = [
-    "06b-fetlife-importer.js",
-    "06c1-profile-ingest.js",
+    "06ba-fetlife-alias-editor.js",
+    "06bb-fetlife-pipeline.js",
+    "06c1a-import-result.js",
+    "06c1b-import-migrations.js",
+    "06c1c-apply-ratings.js",
+    "06c1d-ingest-dispatch.js",
     "06c2-profile-converter.js",
-    "06c0-sync-card.js",
-    "06c-converter-pipeline.js",
+    "06c0a-sync-card-parse-merge.js",
+    "06c0b-sync-card-serialize-converter.js",
+    "06ca-fetlife-stage.js",
+    "06cb-qr-import.js",
+    "06cc-sentinel-share.js",
+    "06cd-import-dispatch.js",
+]
+# Surface packs (2026-12-22 bootstrap surface-pack extraction): three
+# more A2 with(scope) packs carved out of the 939KB-gzip bootstrap,
+# intent-only like the rest (no idle prefetch, no SW precache).
+# - talk: prompt-core + zero-profile + cartography + interview-me.
+#   Standalone IIFEs publishing on window.SX; shipped via the pack
+#   registrar anyway so their typeof-guarded bare core names
+#   (sxAllTopicIds, sxDecodeTopicStance, ...) still resolve through
+#   scope accessors instead of silently flipping false. Co-loaded
+#   with scribe/setter/session/stager surfaces (01c), whose prompt
+#   builders read its exports unguarded.
+# - deknotter: cascade/diagnostics (02n*) + the deknotter API object
+#   (02n5, carved out of 06eb/06ec). The render/solve substrate
+#   (02l1/02l/02m) stays core: first paint reads it synchronously.
+#   Loads on layout-editor anneal/autofit intent.
+# - export: share codec + export renderers (05ca/05cb/06aa/06ab).
+#   Serializers stay core in 05cb0 (local save + importer serialize
+#   synchronously). Co-loaded before importers (sync codec reads);
+#   share-hash intent loads it too.
+TALK_PARTS = [
+    "05b0b-prompt-core.js",
+    "05b3a-zero-profile-selection.js",
+    "05b3b-zero-profile-pasteback-parse.js",
+    "05b3c-zero-profile-pending-write.js",
+    "05b4a-cartography-scope-start.js",
+    "05b4b-cartography-answer-lookback.js",
+    "05b5-interview-me.js",
+]
+DEKNOTTER_PARTS = [
+    "02n1-deknotter-diagnostics.js",
+    "02n2-deknotter-solver.js",
+    "02n3-cascade-steps.js",
+    "02n4-cascade-shrink.js",
+    "02na-deknotter-cascade-setup.js",
+    "02nb-deknotter-cascade-shrink-finish.js",
+    "02n5-deknotter-api.js",
+]
+EXPORT_PARTS = [
+    "05ca-share-qr-codec.js",
+    "05cb-share-export-card.js",
+    "06aa-export-pdf-png.js",
+    "06ab-export-card-hypermap.js",
 ]
 # Names predeclared in 02a1-pack-bridge.js (keep the two lists in sync).
 PACK_SHARED_FUNCTIONS = {
@@ -371,7 +500,7 @@ PACK_SHARED_FUNCTIONS = {
         "sxEncounterMatchData", "sxEncounterPlan", "sxEncounterTopicText",
         "sxMinusMatchData", "sxTopicResearchText", "sxPrivateEncounterNotes",
         "sxPersonalNoteText", "sxIndabaOverlay",
-        # Option B (2026-12-07): 05d-scene-setter.js rides in this pack
+        # Option B (2026-12-07): 05d* scene-setter parts ride in this pack
         # too, so the Setter's synchronous helpers are never core stubs.
         # These are the Setter names core modules still reference bare;
         # every core Setter entry point gates on sxLoadScribe() first.
@@ -387,6 +516,25 @@ PACK_SHARED_FUNCTIONS = {
         "sxWriteTestProgress", "sxOpenResultConverter", "sxInflatePngProfile",
         "sxOpenQrCamera", "sxImportSelectedFile", "sxInstallHypermapLaunchConsumer",
     ],
+    # Talk exports ride window.SX property reads only; no bare
+    # core references, so no bridge stubs.
+    "talk": [],
+    # Sole core caller chain is the solver facade untangle(),
+    # already async (deknotter.run).
+    "deknotter": ["dkRunCascade"],
+    # Names core or the importer pack reference bare. Serializers
+    # (sxSerializeProfileOut/sxShareProfileSubset) are NOT here:
+    # they stayed core in 05cb0. sxImportShareHash is predeclared
+    # with a custom hash-gated stub in the bridge.
+    "export": [
+        "qrEncode", "sxBlobToDataUrl", "sxDecodeBase45",
+        "sxDecodeQrProfile", "sxDrawMapPdfBlob", "sxExportFileNames",
+        "sxExportLiveMapSvg", "sxExportProfileHypermap",
+        "sxExportProfileQrSheet", "sxExportSyncCardPages",
+        "sxExportVisibleMapPdf", "sxExportVisibleMapPng",
+        "sxImportShareHash", "sxLoadImageSrc", "sxRenderSingleQr",
+        "sxShareEnvelope",
+    ],
 }
 PACK_SHARED_STATE = {
     "scribe": [
@@ -398,6 +546,9 @@ PACK_SHARED_STATE = {
         "scribeEncounterHandoff", "scribePrivateScope",
     ],
     "importers": ["Gk", "Xk", "ktPage"],
+    "talk": [],
+    "deknotter": [],
+    "export": ["sxShareLinkToken"],
 }
 
 
@@ -730,7 +881,7 @@ def _pack_scope_names(core_modules):
             elif value == "]":
                 bracket -= 1
             prev = (kind, value)
-        if part_name == "06e-kinktest-routes.js":
+        if part_name == "06ec-deknotter-autofit-boot.js":
             phase = None
     if brace != 0 or paren != 0 or bracket != 0:
         raise SystemExit(f"[Bundle] pack scope scan ended unbalanced: brace={brace} paren={paren} bracket={bracket}")
@@ -783,6 +934,9 @@ feature_code = []
 sentinel_code = []
 scribe_code = []
 importer_code = []
+talk_code = []
+deknotter_code = []
+export_code = []
 
 for p in parts:
     path = os.path.join(src_dir, p)
@@ -806,28 +960,39 @@ for p in parts:
             scribe_code.append(f"/* --- Module: {p} --- */\n" + code)
         elif p in IMPORTER_PARTS:
             importer_code.append(f"/* --- Module: {p} --- */\n" + code)
+        elif p in TALK_PARTS:
+            talk_code.append(f"/* --- Module: {p} --- */\n" + code)
+        elif p in DEKNOTTER_PARTS:
+            deknotter_code.append(f"/* --- Module: {p} --- */\n" + code)
+        elif p in EXPORT_PARTS:
+            export_code.append(f"/* --- Module: {p} --- */\n" + code)
         else:
             combined_code.append(f"/* --- Module: {p} --- */\n" + code)
             core_modules.append((p, code))
 
 _core_scope_names = _pack_scope_names(core_modules)
-_pack_refs = (_pack_referenced_names("\n".join(scribe_code))
-              | _pack_referenced_names("\n".join(importer_code)))
+# Module banners are comments, not references: strip them so a
+# banner filename (06cb-..., 05db-...) cannot mint scope accessors
+# for core locals named cb/db (verbatim split batch, 2026-12-22).
+_all_pack_code = (scribe_code + importer_code + talk_code
+                  + deknotter_code + export_code)
+_pack_refs = _pack_referenced_names(re.sub(
+    r"/\* --- Module: [^ ]+ --- \*/", "", "\n".join(_all_pack_code)))
 _scope_required = ({"e", "t", "n", "yx", "__sxPackUnset"}
-                   | set(PACK_SHARED_FUNCTIONS["scribe"])
-                   | set(PACK_SHARED_FUNCTIONS["importers"])
-                   | set(PACK_SHARED_STATE["scribe"])
-                   | set(PACK_SHARED_STATE["importers"]))
+                   | {name for names in PACK_SHARED_FUNCTIONS.values()
+                      for name in names}
+                   | {name for names in PACK_SHARED_STATE.values()
+                      for name in names})
 # Only locals a pack actually mentions get accessors; forwarding all
 # ~2400 core locals would hand back the A2 boot-bundle saving.
 _scope_names = [name for name in _core_scope_names
                 if name in _pack_refs or name in _scope_required]
 _scope_set = set(_scope_names)
 for _required in (["e", "t", "n", "yx", "__sxPackUnset"]
-                  + PACK_SHARED_FUNCTIONS["scribe"]
-                  + PACK_SHARED_FUNCTIONS["importers"]
-                  + PACK_SHARED_STATE["scribe"]
-                  + PACK_SHARED_STATE["importers"]):
+                  + [name for names in PACK_SHARED_FUNCTIONS.values()
+                     for name in names]
+                  + [name for names in PACK_SHARED_STATE.values()
+                     for name in names]):
     if _required not in _scope_set:
         raise SystemExit(f"[Bundle] pack scope is missing core local {_required}")
 _scope_entries = ",\n            ".join(
@@ -904,6 +1069,10 @@ def _emit_pack(name, filename, chunks, extra_tables=None):
     text += (f"window.SX.sxRegisterPack({json.dumps(name)}, "
              "function(__sxPackScope) { with (__sxPackScope) {\n"
              + code + "} });\n")
+    # Registration marker: the loader's hollow-load check for the
+    # surface packs (a pack that evals without registering is a
+    # failed load, reset for retry — sentinel precedent).
+    text += f"window.SX.__sxPackRegistered_{name} = true;\n"
     pack_app = os.path.join(base_dir, filename)
     with open(pack_app, "w", encoding="utf-8", newline="\n") as pf:
         pf.write(text)
@@ -928,6 +1097,9 @@ for th in [target_app_assets, target_qa, target_qa_assets]:
 
 _emit_pack("scribe", "data-scribe.js", scribe_code)
 _emit_pack("importers", "data-importers.js", importer_code, _fetlife_tables)
+_emit_pack("talk", "data-talk.js", talk_code)
+_emit_pack("deknotter", "data-deknotter.js", deknotter_code)
+_emit_pack("export", "data-export.js", export_code)
 
 template_app = os.path.join(base_dir, "unrated-map-template.js")
 template_app_assets = os.path.join(base_dir, "../../site-tree/public_html/hosted/app-assets/unrated-map-template.js")
@@ -1080,10 +1252,22 @@ if not _marker:
     raise SystemExit("[Bundle] no build marker in app/sexcapades-5.0.html")
 _build_num = _marker.group(1)
 # Keep in sync with EXPECTED_MANIFEST_FILES in package-deploy.py.
+# Lazy packs are NOT precached (2026-12-22 lazy-trigger audit):
+# data-sentinel.js runtime-caches on first room intent instead of
+# downloading for every installed user on every update.
+# Fonts (2026-12-22 externalize): only the latin subsets are
+# precached — precaching every subset would undo unicode-range for
+# installed users; the rest runtime-cache on first use via the SW
+# fetch handler. Font URLs stay unstamped (like images): app.css
+# requests fonts/<name>.woff2 with no query, and the SW matches
+# cache-first on the exact URL, so a ?v= here would never hit.
 _manifest_files = [
     "app.css", "app.js", "vendor/qrcode.min.js", "data-bootstrap.js",
-    "data-sentinel.js",
     "unrated-map-template.js", "skin-catalog.js",
+    "fonts/barlow-condensed-500-latin.woff2",
+    "fonts/barlow-condensed-600-latin.woff2",
+    "fonts/barlow-condensed-700-latin.woff2",
+    "fonts/source-sans-3-200-900-latin.woff2",
     "images/guide-avatar.jpg", "images/hanky-chart.jpg",
     "images/avatar-1.jpg", "images/avatar-2.jpg", "images/avatar-3.jpg",
     "images/avatar-4.jpg", "images/avatar-5.jpg",
@@ -1095,8 +1279,10 @@ _manifest = {"build": _build_num, "files": []}
 for _asset in _manifest_files:
     if not os.path.isfile(os.path.join(_app_assets_dir, _asset)):
         raise SystemExit(f"[Bundle] manifest asset missing: {_asset}")
-    _as = "image" if _asset.startswith("images/") else ("style" if _asset.endswith(".css") else "script")
-    _url = f"/hosted/app-assets/{_asset}" + ("" if _as == "image" else f"?v={_build_num}")
+    _as = ("image" if _asset.startswith("images/")
+           else "font" if _asset.startswith("fonts/")
+           else "style" if _asset.endswith(".css") else "script")
+    _url = f"/hosted/app-assets/{_asset}" + ("" if _as in ("image", "font") else f"?v={_build_num}")
     _manifest["files"].append({"url": _url, "as": _as})
 with open(os.path.join(_app_assets_dir, "version-manifest.json"), "w", encoding="utf-8", newline="\n") as _mf:
     json.dump(_manifest, _mf, indent=2)

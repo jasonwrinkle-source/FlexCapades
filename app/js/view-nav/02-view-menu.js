@@ -340,6 +340,10 @@ window.SX.sxInit(function () {
   })();
 
   function goSetter() {
+    /* Intent, not first-tap: Setter generation/BYOK lives in the
+       features pack; keyboard entry never fires the loader's
+       pointerdown preload, so load it here (2026-12-22). */
+    if (window.__sxLoadFeatures) window.__sxLoadFeatures().catch(function(err) { __sxErrLog("setter-features-load", err); });
     closeMenu();
     if (safetyDlg && safetyDlg.open) closeDialog(safetyDlg);
     closeScout();
@@ -353,6 +357,7 @@ window.SX.sxInit(function () {
   }
 
   function goScribe() {
+    if (window.__sxLoadFeatures) window.__sxLoadFeatures().catch(function(err) { __sxErrLog("scribe-features-load", err); });
     closeMenu();
     if (safetyDlg && safetyDlg.open) closeDialog(safetyDlg);
     closeScout();

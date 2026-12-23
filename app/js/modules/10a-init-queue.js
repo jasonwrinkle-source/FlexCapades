@@ -1,6 +1,6 @@
 // Sexcapades Runtime Patches Entry
 // Most runtime patches have been folded into modular source files in app/js/modules/
-// (01-dispatcher through 09-profile-storage and view-nav.js).
+// (01-dispatcher through the 09 profile-storage parts and view-nav.js).
 // This file serves as the fallback queue gate and houses client-side Gemini BYOK generation for Scribe.
 
 window.SX.sxInitQueue = window.SX.sxInitQueue || [];

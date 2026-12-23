@@ -4,6 +4,7 @@ import {
   RecordingSession, recordingDirName, twoQrLinks, inviteOptions,
   validateRoomUrl, validateDiscordInviteUrl,
   planSpeech, SpeechQueue, findTtsEngine, TTS_MAX_CHARS,
+  inspectTtsAudio, normalizeTtsCmd,
 } from '../src/remainder.js';
 
 const clock = () => { let t = 1000; return () => (t += 10); };
@@ -120,6 +121,88 @@ test('TTS queue: same channel serial, other channels independent', async () => {
 
 test('TTS engine search: first present wins, none is a named step', () => {
   assert.equal(findTtsEngine(n => n === 'flite'), 'flite');
-  assert.equal(findTtsEngine(() => true), 'espeak-ng');
+  assert.equal(findTtsEngine(() => true), 'piper');
+  assert.equal(findTtsEngine(n => n !== 'piper'), 'espeak-ng');
   assert.equal(findTtsEngine(() => false), null);
+});
+
+// ---- heard-nothing (2026-12-22): TTS file proof + cmd path + depth ----
+function wavBuffer({ seconds = 2, amplitude = 8000, sampleRate = 22050 } = {}) {
+  const dataBytes = Math.floor(seconds * sampleRate) * 2;
+  const buf = Buffer.alloc(44 + dataBytes);
+  buf.write('RIFF', 0); buf.writeUInt32LE(36 + dataBytes, 4);
+  buf.write('WAVE', 8); buf.write('fmt ', 12);
+  buf.writeUInt32LE(16, 16); buf.writeUInt16LE(1, 20);
+  buf.writeUInt16LE(1, 22); buf.writeUInt32LE(sampleRate, 24);
+  buf.writeUInt32LE(sampleRate * 2, 28); buf.writeUInt16LE(2, 32);
+  buf.writeUInt16LE(16, 34); buf.write('data', 36);
+  buf.writeUInt32LE(dataBytes, 40);
+  for (let i = 44; i + 1 < buf.length; i += 2)
+    buf.writeInt16LE(amplitude, i);
+  return buf;
+}
+
+test('TTS inspect: wav duration/peak; non-wav bytes only', () => {
+  const info = inspectTtsAudio(wavBuffer({ seconds: 2 }));
+  assert.equal(info.durationMs, 2000);
+  assert.ok(info.maxAmplitude > 1000);
+  assert.ok(info.bytes > 80000);
+  assert.deepEqual(inspectTtsAudio(Buffer.from('not audio'), 999),
+    { bytes: 999, durationMs: null, maxAmplitude: null });
+});
+
+test('TTS plan: empty, blip, and silent files are refused loudly', async () => {
+  const run = async () => '/tmp/line.wav';
+  const base = { text: 'Welcome.', ttsCmd: 'x', run,
+    exists: () => true };
+  const good = await planSpeech({ ...base,
+    statFile: () => ({ size: wavBuffer().length }),
+    readFile: () => wavBuffer() });
+  assert.equal(good.spoken, true);
+  assert.equal(good.durationMs, 2000);
+  assert.ok(good.bytes > 128);
+  await assert.rejects(planSpeech({ ...base,
+    statFile: () => ({ size: 44 }),
+    readFile: () => wavBuffer({ seconds: 0 }) }), /only 44 bytes/);
+  await assert.rejects(planSpeech({ ...base,
+    statFile: () => ({ size: 2000 }),
+    readFile: () => wavBuffer({ seconds: 0.05 }) }), /only 50ms/);
+  await assert.rejects(planSpeech({ ...base,
+    statFile: () => ({ size: wavBuffer().length }),
+    readFile: () => wavBuffer({ amplitude: 0 }) }),
+    /digitally silent/);
+});
+
+test('TTS cmd: repo-root vs Docker adapter path normalized', () => {
+  const inDocker = p => p === 'scripts/tts-adapter.mjs';
+  const fixed = normalizeTtsCmd(
+    'node discord-bot/scripts/tts-adapter.mjs', inDocker);
+  assert.equal(fixed.cmd, 'node scripts/tts-adapter.mjs');
+  assert.match(fixed.note, /not found here/);
+  const atRoot = p => p === 'discord-bot/scripts/tts-adapter.mjs';
+  assert.equal(normalizeTtsCmd('node scripts/tts-adapter.mjs',
+    atRoot).cmd, 'node discord-bot/scripts/tts-adapter.mjs');
+  // Correct-as-is and unrelated commands untouched, no note.
+  assert.deepEqual(normalizeTtsCmd(
+    'node scripts/tts-adapter.mjs', inDocker),
+    { cmd: 'node scripts/tts-adapter.mjs', note: null });
+  assert.deepEqual(normalizeTtsCmd('my-tts --fast', inDocker),
+    { cmd: 'my-tts --fast', note: null });
+  assert.deepEqual(normalizeTtsCmd('', inDocker),
+    { cmd: '', note: null });
+});
+
+test('TTS queue: depth visible, drains after failure too', async () => {
+  const q = new SpeechQueue();
+  let release;
+  const gate = new Promise(r => { release = r; });
+  const a = q.enqueue('General', async () => { await gate; });
+  const b = q.enqueue('General', async () => {
+    throw new Error('boom');
+  });
+  assert.equal(q.depth('General'), 2);
+  release();
+  await a;
+  await assert.rejects(b);
+  assert.equal(q.depth('General'), 0);
 });

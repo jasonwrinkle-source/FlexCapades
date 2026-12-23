@@ -381,9 +381,12 @@
                with this longer code from the copied prompt.
                Label both so they never read as two rooms. */
             var joinCode = ui.session && ui.session.code;
-            bits.push("Same room, two codes: people join with room code " +
-                (joinCode || "?") + "; chat AI code " + m.mcpRoomCode +
-                " is only for the facilitator prompt (secret rides in it).");
+            /* Join code/QR have one home in the live strip;
+               do not repeat the room code here (Jason,
+               2026-12-22 duplicate codes). The chat AI code
+               is a distinct code — label it plainly. */
+            bits.push("Chat AI code " + m.mcpRoomCode +
+                " is only for the facilitator prompt (secret rides in it); people join with the room QR/code above.");
         } else if (m.bindingCode) bits.push("Connection code: " + m.bindingCode + ".");
         if (m.error) bits.push(m.error);
         return bits.join(" ");
@@ -398,15 +401,34 @@
     }
     function updateMcpPanel() {
         // In-place only: a 2s poll must never remount the canonical
-        // widget under someone's finger.
-        if (!ui.root) return;
-        var statusEl = ui.root.querySelector("[data-room-mcp-status]");
-        if (statusEl) { statusEl.textContent = mcpStatusText();
-            statusEl.setAttribute("data-ui-tooltip", mcpStatusTip()); }
-        var copyBtn = ui.root.querySelector("[data-room-mcp-copy]");
-        if (copyBtn) copyBtn.disabled = false; // copy auto-creates the binding
-        var stopBtn = ui.root.querySelector("[data-room-mcp-stop]");
-        if (stopBtn) stopBtn.hidden = !(ui.mcp && ui.mcp.bindingId && !ui.mcp.stopped);
+        // widget under someone's finger. Setup buttons live in
+        // Stager (Jason, 2026-12-22); Session keeps the live
+        // status line — update both homes.
+        var roots = [];
+        if (ui.root) roots.push(ui.root);
+        if (typeof document !== "undefined" &&
+                document.querySelector) {
+            var slot = document.querySelector(
+                "[data-group-connect-ai]");
+            if (slot) roots.push(slot);
+        }
+        roots.forEach(function (root) {
+            var statusEl = root.querySelector(
+                "[data-room-mcp-status]");
+            if (statusEl) {
+                statusEl.textContent = mcpStatusText();
+                statusEl.setAttribute("data-ui-tooltip",
+                    mcpStatusTip());
+            }
+            var copyBtn = root.querySelector(
+                "[data-room-mcp-copy]");
+            // copy auto-creates the binding
+            if (copyBtn) copyBtn.disabled = false;
+            var stopBtn = root.querySelector(
+                "[data-room-mcp-stop]");
+            if (stopBtn) stopBtn.hidden = !(ui.mcp &&
+                ui.mcp.bindingId && !ui.mcp.stopped);
+        });
     }
     // Write a host-phone focus into the canonical MCP room state
     // (host_focus): already approved, so room_status immediately
@@ -607,7 +629,7 @@
         var doneMsg = subgroup
             ? "Subgroup prompt copied. Paste it into your chat AI; it connects to your subgroup and must move your subgroup's phones before discussing a different topic."
             : "Chat-AI prompt copied. Paste it into a chat whose host account has the Capades connector; it connects to the room and must move every phone before discussing a different topic.";
-        var blockedMsg = "Clipboard copy blocked — the chat-AI prompt is shown below; copy it manually into the chat.";
+        var blockedMsg = "Clipboard copy blocked — the chat-AI prompt is shown below; copy it manually into the chat. Staying here so you do not lose it; open Session when you are done.";
         var fallbackSel = s.role === "host" ? "[data-room-mcp-fallback]" : "[data-room-breakout-fallback]";
         function promptText() {
             ensureAgendaForMcp(s);
@@ -635,11 +657,30 @@
            pressedBtn flips; its pair keeps its own label. */
         var setBtnLabel = function (label) { setCopyBtnLabel(pressedBtn, label); };
         var finishBtn = function (ok) { finishCopyBtn(pressedBtn, ok); };
+        /* Copy opens Session (Jason, 2026-12-22): only on
+           a successful copy, so the host can switch tabs
+           to paste into their LLM while FlexCapades
+           settles on Session behind them. A blocked copy
+           stays put with the manual fallback visible.
+           Already on Session: no nav click, no rerender. */
+        var switchToSession = function () {
+            if (typeof document === "undefined" ||
+                    !document.querySelector) return;
+            var nav = document.querySelector(
+                '[data-view-target="safety"]');
+            if (nav && nav.getAttribute("aria-checked") !==
+                    "true") nav.click();
+        };
+        var doneCopy = function (r) {
+            finishBtn(!!(r && r.copied));
+            if (r && r.copied) switchToSession();
+            return r;
+        };
         var m = ui.mcp;
         if (m && m.bindingCode && !m.stopped) {
             setBtnLabel("Copying…");
             return copyTextWithFallback(card, promptText(), fallbackSel, doneMsg, blockedMsg)
-                .then(function (r) { finishBtn(!!(r && r.copied)); return r; });
+                .then(doneCopy);
         }
         /* First copy must create the connection over the network.
            Awaiting that fetch spends the click's clipboard
@@ -665,19 +706,20 @@
             ]).then(function () {
                 finishBtn(true);
                 status(doneMsg);
+                switchToSession();
                 return textPromise.then(function (text) { return { copied: true, text: text }; });
             }).catch(function () {
                 return textPromise.then(function (text) {
                     if (text == null) { finishBtn(false); return null; }
                     return copyTextWithFallback(card, text, fallbackSel, doneMsg, blockedMsg)
-                        .then(function (r) { finishBtn(!!(r && r.copied)); return r; });
+                        .then(doneCopy);
                 });
             });
         }
         return textPromise.then(function (text) {
             if (text == null) { finishBtn(false); return null; }
             return copyTextWithFallback(card, text, fallbackSel, doneMsg, blockedMsg)
-                .then(function (r) { finishBtn(!!(r && r.copied)); return r; });
+                .then(doneCopy);
         });
     }
     function ackMcpEvent(seq, ackStatus) {

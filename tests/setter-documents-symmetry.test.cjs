@@ -36,7 +36,7 @@ test("no Compare settings name collision; intros are truthful", () => {
   assert.ok(!html.includes("each carries the compare-settings stamp"),
     "false Documents intro claim gone");
   assert.ok(html.includes("They do not carry identical contents"));
-  const setter = read("app/js/modules/05d-scene-setter.js");
+  const setter = (read("app/js/modules/05da-setter-plan.js") + read("app/js/modules/05db-operation-stance.js") + read("app/js/modules/05dc-zero-profile-setter.js") + read("app/js/modules/05dd-steward-prompt.js"));
   assert.ok(!setter.includes("idea pool the AI may arrange into a plan"),
     "overstated source-material intro gone");
   assert.ok(setter.includes("instead of this phase grouping"));
@@ -45,14 +45,14 @@ test("no Compare settings name collision; intros are truthful", () => {
 });
 
 test("one shared Compare settings block; dead builder removed", () => {
-  const setter = read("app/js/modules/05d-scene-setter.js");
+  const setter = (read("app/js/modules/05da-setter-plan.js") + read("app/js/modules/05db-operation-stance.js") + read("app/js/modules/05dc-zero-profile-setter.js") + read("app/js/modules/05dd-steward-prompt.js"));
   assert.ok(setter.includes("function sxCompareSettingsBlockHtml(ids)"));
   assert.strictEqual(
     (setter.match(/sxCompareSettingsBlockHtml\(/g) || []).length, 3,
     "definition + discussion panel + map-talk panel");
   assert.ok(!setter.includes("sxDiscussionDataBlock"),
     "uncalled discussion-data builder removed");
-  const dialog = read("app/js/modules/06d1-export-dialog.js");
+  const dialog = (read("app/js/modules/06d1a-export-dialog-opener.js") + read("app/js/modules/06d1b-export-pasteback-viewer-crop.js"));
   assert.ok(dialog.includes("sxCompareSettingsBlockHtml(i.ids)"),
     "play panel uses the same block, not a bare stamp");
   assert.ok(read("app/js/modules/02a1-pack-bridge.js")
@@ -76,7 +76,7 @@ test("help covers Documents and the three blocks", () => {
   }
   const help = read("app/js/modules/06d6-context-help.js");
   assert.ok(help.includes('"view-setter-documents"'));
-  const setter = read("app/js/modules/05d-scene-setter.js");
+  const setter = (read("app/js/modules/05da-setter-plan.js") + read("app/js/modules/05db-operation-stance.js") + read("app/js/modules/05dc-zero-profile-setter.js") + read("app/js/modules/05dd-steward-prompt.js"));
   for (const a of ["view-setter-compare-settings",
     "view-setter-ground-rules", "view-setter-discussion-source"]) {
     assert.ok(setter.includes(`data-help="${a}"`), a + " tagged");
@@ -87,7 +87,7 @@ test("help covers Documents and the three blocks", () => {
 });
 
 test("session plan prompt carries stamp + ground rules (Jason 2026-12-20)", () => {
-  const setter = read("app/js/modules/05d-scene-setter.js");
+  const setter = (read("app/js/modules/05da-setter-plan.js") + read("app/js/modules/05db-operation-stance.js") + read("app/js/modules/05dc-zero-profile-setter.js") + read("app/js/modules/05dd-steward-prompt.js"));
   // the moderation composer is the one prompt copy/download/generate read
   const i = setter.indexOf("function sxComposeSetterModeration");
   const body = setter.slice(i, setter.indexOf("function sxStoreDiscussionAgreement", i));
@@ -97,10 +97,10 @@ test("session plan prompt carries stamp + ground rules (Jason 2026-12-20)", () =
   assert.ok(!body.includes("DISCUSSION DATA") && !body.includes("warmup"),
     "idea pool stays out of the session plan prompt");
   // copy + download + generate all read playGuidePromptText (no divergence)
-  const dialog = read("app/js/modules/06d1-export-dialog.js");
+  const dialog = (read("app/js/modules/06d1a-export-dialog-opener.js") + read("app/js/modules/06d1b-export-pasteback-viewer-crop.js"));
   assert.ok((dialog.match(/playGuidePromptText\(\)/g) || []).length >= 2,
     "copy and download read the same prompt");
-  const byok = read("app/js/modules/10e-setter-ai-byok.js");
+  const byok = ((read("app/js/modules/10e0a-neg-guide-generate.js") + read("app/js/modules/10e0b-neg-guide-esign-forms.js")) + read("app/js/modules/10e-setter-ai-byok.js"));
   assert.ok(byok.includes("sxPlayGuidePromptText()"),
     "generate reads the same prompt");
   // conversation-guide prompt injects the block once, separately

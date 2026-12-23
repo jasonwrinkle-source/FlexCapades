@@ -38,7 +38,7 @@ const research = { support: { reasonList: [
     { id: "R:t:support#4", text: "fourth reason must not show in the tip" } ] } };
 
 // --- Hovertip brief: top 3, plain text, no buttons ---
-const outline = read("app/js/modules/03d5-outline-render.js");
+const outline = (read("app/js/modules/03d5a-outline-render-guided-hotlist.js") + read("app/js/modules/03d5b-outline-render-open-close-tooltip-arm.js"));
 assert.ok(!outline.includes("ui-tooltip--reasons"), "interactive reasons tooltip class is gone");
 assert.ok(!outline.includes("click to select yours"), "multi-select wording is gone");
 const ctx1 = { window: { SX: { SX_RESEARCH_FOR_TOPIC: () => research } }, document: { createElement: el } };
@@ -85,7 +85,7 @@ assert.equal(listEl.children.length, 1, "list re-renders after remove");
 // --- Receipt path wiring ---
 const interview = read("app/js/modules/05b5-interview-me.js");
 assert.ok(interview.includes("sxPredictedReasonsInstruction"), "Interview Me asks for the reasons block");
-const mapTalk = read("app/js/modules/05b3-map-talk.js");
+const mapTalk = (read("app/js/modules/05b3a-zero-profile-selection.js") + read("app/js/modules/05b3b-zero-profile-pasteback-parse.js") + read("app/js/modules/05b3c-zero-profile-pending-write.js"));
 const promptCore = read("app/js/modules/05b0b-prompt-core.js");
 assert.ok(promptCore.includes("Match reasons to what this person actually said"), "prompt matches reasons to the person's words");
 assert.ok(mapTalk.includes("{ confirmed: true }"), "On Deck confirm is an explicit confirmed write");

@@ -3,7 +3,7 @@
    in first viewport; prose in hover tips, controls preserved. */
 const assert = require("node:assert");
 const fs = require("node:fs");
-const js = fs.readFileSync("app/js/modules/10g-cast-builder-evaluate.js", "utf8");
+const js = (fs.readFileSync("app/js/modules/10g0-cast-builder-group-builder.js", "utf8") + fs.readFileSync("app/js/modules/10g-cast-builder-evaluate.js", "utf8"));
 const html = fs.readFileSync("app/html/03-views.html", "utf8");
 const css = fs.readFileSync("app/css/components/09-talk-ui.css", "utf8");
 

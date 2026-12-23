@@ -2,6 +2,7 @@
    Run: node tests/preregistration.test.cjs */
 "use strict";
 const assert = require("node:assert");
+const { roomSource } = require("./helpers/family-source.cjs");
 const fs = require("node:fs");
 const room = require("../app/js/modules/10h-sentinel-room.js");
 
@@ -114,8 +115,8 @@ assert.match(room.identityLineHtml({ recording: false, reason: "sample" }), /Not
 const views = fs.readFileSync("app/html/03-views.html", "utf8");
 const tail = fs.readFileSync("app/html/09-tail.html", "utf8");
 const head = fs.readFileSync("app/html/00-head.html", "utf8");
-const group = fs.readFileSync("app/js/modules/10g-cast-builder-evaluate.js", "utf8");
-const sentinel = fs.readFileSync("app/js/modules/10h-sentinel-room.js", "utf8");
+const group = (fs.readFileSync("app/js/modules/10g0-cast-builder-group-builder.js", "utf8") + fs.readFileSync("app/js/modules/10g-cast-builder-evaluate.js", "utf8"));
+const sentinel = roomSource();
 const widgetHost = fs.readFileSync("app/js/modules/03f0-canonical-widget-host.js", "utf8");
 assert.match(views, /Room \+ QR, profiles \(top is Host\)/); // Stager tooltip shortened 2026-12-20
 assert.match(views, /<h2 class="sr-only" id="sceneScoutTitle"[^>]*>Stager<\/h2>/);
@@ -190,7 +191,7 @@ assert.match(sentinel, /leaveRoom: leaveRoom/);
 assert.match(sentinel, /ui\.leftRoomCode = s\.code/);
 console.log("stager room-trap assertions passed");
 const profileHtml = fs.readFileSync("app/html/04-profile.html", "utf8");
-const profileAbout = fs.readFileSync("app/js/modules/06d3-profile-about.js", "utf8");
+const profileAbout = (fs.readFileSync("app/js/modules/06d3a-profile-about-projection.js", "utf8") + fs.readFileSync("app/js/modules/06d3b-local-sample-details.js", "utf8"));
 assert.match(profileHtml, /id="profileDeviceAuth"/);
 assert.match(profileAbout, /Authenticate this device/);
 assert.match(profileAbout, /Enroll that device/);

@@ -4,6 +4,7 @@
 // in storage, safety handling present-not-referral, safety cannot be rated off, honest copy.
 // Sharing follows ordinary profile/Veiled rules, same as other skins.
 const assert = require("node:assert");
+const { roomSource } = require("./helpers/family-source.cjs");
 const fs = require("node:fs");
 const vm = require("node:vm");
 
@@ -207,9 +208,9 @@ assert.equal(M.SX_RESPONSA_APPEND_BRIEF(composed, "scribe",
 const views = fs.readFileSync("app/html/03-views.html", "utf8");
 assert.ok(views.includes('data-responsa-mode-chip="setter"'));
 assert.ok(views.includes('data-responsa-mode-chip="scribe"'));
-assert.ok(fs.readFileSync("app/js/modules/10g-cast-builder-evaluate.js", "utf8")
+assert.ok((fs.readFileSync("app/js/modules/10g0-cast-builder-group-builder.js", "utf8") + fs.readFileSync("app/js/modules/10g-cast-builder-evaluate.js", "utf8"))
   .includes('data-responsa-mode-chip="stager"'));
-assert.ok(fs.readFileSync("app/js/modules/10h-sentinel-room.js", "utf8")
+assert.ok(roomSource()
   .includes('SX_RESPONSA_APPEND_BRIEF(text, "stager"'));
 
 

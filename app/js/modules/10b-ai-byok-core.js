@@ -72,6 +72,26 @@ window.SX.sxAiByokCore = (function() {
   };
   var ANTHROPIC_VERSION = "2023-06-01";
 
+  function geminiThinkingConfig(model) {
+    var m = String(model || "").toLowerCase();
+    /* Gemini 3.7/3.8 Flash reject thinkingLevel minimal
+       with 400; low is their lowest supported level. Keep
+       minimal only for known supporting variants, and use
+       low for unknown/future/latest aliases. */
+    if (/^gemini-3\.[56](?:-|$)/.test(m) ||
+        /flash-lite/.test(m)) {
+      return { thinkingLevel: "minimal" };
+    }
+    if (/^gemini-[3-9]/.test(m) ||
+        /^gemini-(?:flash|pro)-latest$/.test(m)) {
+      return { thinkingLevel: "low" };
+    }
+    if (/^gemini-2\.5-.*pro/.test(m)) {
+      return { thinkingBudget: 128 };
+    }
+    return { thinkingBudget: 0 };
+  }
+
   function getActiveProvider(providerSelect) {
     return (providerSelect ? providerSelect.value : "gemini") || "gemini";
   }
@@ -417,6 +437,7 @@ window.SX.sxAiByokCore = (function() {
             sxBroker: 1, type: "generate", id: id, provider: opts.provider, model: model,
             systemPrompt: opts.systemPrompt || "", fullPrompt: opts.fullPrompt || "", messages: opts.messages,
             temperature: opts.temperature, maxTokens: opts.maxTokens,
+            thinkingBudget: opts.thinkingBudget,
             useGeminiSystemInstruction: !!opts.useGeminiSystemInstruction
           }, SX_BROKER_ORIGIN);
         } catch (_) { delete __sxBrokerPending[id]; resolve(null); }
@@ -769,6 +790,7 @@ window.SX.sxAiByokCore = (function() {
       var brokerResult = await sxBrokerGenerate({
         provider: prov, model: model, systemPrompt: systemPrompt, fullPrompt: fullPrompt, messages: params.messages,
         temperature: temperature, maxTokens: maxTokens,
+        thinkingBudget: params.thinkingBudget,
         useGeminiSystemInstruction: params.useGeminiSystemInstruction,
         signal: signal, onChunk: onStreamChunk
       });
@@ -975,6 +997,8 @@ window.SX.sxAiByokCore = (function() {
       if (maxTokens) {
         payload.generationConfig.maxOutputTokens = Math.min(8192, maxTokens);
       }
+      /* Thinking config is set per attempt below: fallback
+         models do not all support the same lowest level. */
 
       var effectiveModel = model;
       if (!effectiveModel || effectiveModel === "gemini-2.0-flash" || effectiveModel === "gemini-flash-latest") {
@@ -996,10 +1020,15 @@ window.SX.sxAiByokCore = (function() {
         }
 
         try {
+          var attemptPayload = JSON.parse(JSON.stringify(payload));
+          if (params.thinkingBudget === 0) {
+            attemptPayload.generationConfig.thinkingConfig =
+              geminiThinkingConfig(currentAttemptModel);
+          }
           var gResp = await sxGeminiFetch(streamEndpoint, apiKey, {
             method: "POST",
             headers: { "Content-Type": "application/json" },
-            body: JSON.stringify(payload),
+            body: JSON.stringify(attemptPayload),
             signal: signal
           });
 
@@ -1136,6 +1165,7 @@ window.SX.sxAiByokCore = (function() {
     sxBrokerGetSettings: sxBrokerGetSettings,
     sxBrokerSetSettings: sxBrokerSetSettings,
     sxGeminiFetch: sxGeminiFetch,
+    geminiThinkingConfig: geminiThinkingConfig,
     queryAvailableModels: queryAvailableModels,
     populateModelOptions: populateModelOptions,
     updateKeyUI: updateKeyUI,

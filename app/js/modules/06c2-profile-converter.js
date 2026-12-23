@@ -82,7 +82,7 @@
             71: [ "t0327", "give" ]
         }, lk = new Set([ 2, 6, 7, 10, 17, 18, 19, 23, 24, 25, 26, 27, 29, 31, 32, 33, 35, 38, 40, 43, 44, 46, 47, 48, 52, 53, 56, 59, 60, 61, 63, 65, 68, 69 ]);
         // sxNormalizeTermText + sxStemFetishTokens: defined once in the
-        // import core in 06c1-profile-ingest.js (moved 2026-11-28).
+        // import core in the 06c1 profile-ingest parts (moved 2026-11-28).
         let uk = null;
         function sxResolveAliasTarget(e, t, n) {
             if (!e || !e.id) return null;

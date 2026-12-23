@@ -1,9 +1,9 @@
 const fs=require('fs'),assert=require('assert');
 const html=fs.readFileSync('app/html/05-export.html','utf8');
-const dialog=fs.readFileSync('app/js/modules/06d1-export-dialog.js','utf8');
-const renderer=fs.readFileSync('app/js/modules/06a-export-renderers.js','utf8');
-const ingest=fs.readFileSync('app/js/modules/06c0-sync-card.js','utf8');
-const storage=fs.readFileSync('app/js/modules/09-profile-storage.js','utf8');
+const dialog=(fs.readFileSync('app/js/modules/06d1a-export-dialog-opener.js','utf8') + fs.readFileSync('app/js/modules/06d1b-export-pasteback-viewer-crop.js','utf8'));
+const renderer=(fs.readFileSync('app/js/modules/06aa-export-pdf-png.js','utf8') + fs.readFileSync('app/js/modules/06ab-export-card-hypermap.js','utf8'));
+const ingest=(fs.readFileSync('app/js/modules/06c0a-sync-card-parse-merge.js','utf8') + fs.readFileSync('app/js/modules/06c0b-sync-card-serialize-converter.js','utf8'));
+const storage=(fs.readFileSync('app/js/modules/09a-profile-storage-migrations.js','utf8') + fs.readFileSync('app/js/modules/09b-profile-storage-live.js','utf8') + fs.readFileSync('app/js/modules/09c-profile-storage-menu.js','utf8'));
 // Export: Maps to include, current skin ticked by default, others opt-in.
 assert(html.includes('Maps to include'),'maps fieldset');
 assert(dialog.includes('sxExportMapCandidates'),'candidates same identity');

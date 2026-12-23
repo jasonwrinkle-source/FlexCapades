@@ -1,0 +1,320 @@
+  function savedMenuEl() { return SexcapadesRuntime.DOM.byId("profileSavedMenu"); }
+  function savedChoiceEl() { return SexcapadesRuntime.DOM.byId("loadSavedProfileChoice"); }
+
+  function savedProfileName(entry) {
+    var data = entry && typeof entry === "object" && "data" in entry ? entry.data : entry;
+    var name = data && typeof data.profileName === "string" && data.profileName.trim() ? data.profileName.trim()
+      : data && data.identity && typeof data.identity.defaultName === "string" ? data.identity.defaultName.trim() : "";
+    return name && !/^unknown$/i.test(name) ? name : "Untitled profile";
+  }
+
+  function syncSavedMenu() {
+    var choice = savedChoiceEl();
+    if (!choice) return;
+    var stored = readStoredProfiles();
+    var ids = Object.keys(stored);
+    choice.disabled = ids.length === 0;
+    choice.setAttribute("aria-disabled", String(ids.length === 0));
+    var rows = SexcapadesRuntime.DOM.byId("profileSavedRows");
+    if (!rows) return;
+    rows.textContent = "";
+    var api = profilesApi();
+    ids.forEach(function (profileId) {
+      var name = savedProfileName(stored[profileId]);
+      var loaded = Boolean(api && api.has && api.has(profileId));
+      var row = document.createElement("div");
+      row.className = "saved-profile-row";
+      var load = document.createElement("button");
+      load.type = "button";
+      load.className = "saved-profile-choice";
+      load.setAttribute("role", "menuitem");
+      load.dataset.savedProfile = profileId;
+      load.disabled = loaded;
+      load.setAttribute("aria-disabled", String(loaded));
+      var strong = document.createElement("strong");
+      strong.textContent = name;
+      var small = document.createElement("small");
+      small.textContent = loaded ? "Loaded" : "Saved on this device";
+      load.appendChild(strong);
+      load.appendChild(small);
+      load.addEventListener("click", function () { loadOneSavedProfile(profileId); });
+      var remove = document.createElement("button");
+      remove.type = "button";
+      remove.className = "saved-profile-remove";
+      remove.textContent = "✕";
+      remove.setAttribute("aria-label", "Remove " + name + " from this device");
+      remove.title = "Remove from this device";
+      remove.addEventListener("click", function () { removeOneSavedProfile(profileId); });
+      row.appendChild(load);
+      row.appendChild(remove);
+      rows.appendChild(row);
+    });
+  }
+
+  function closeSavedMenu() {
+    var menu = savedMenuEl();
+    if (menu) {
+      menu.hidden = true;
+      menu.classList.remove("is-submenu");
+    }
+    var choice = savedChoiceEl();
+    if (choice) choice.setAttribute("aria-expanded", "false");
+  }
+
+  function openSavedMenu() {
+    var addMenu = SexcapadesRuntime.DOM.byId("profileAddMenu");
+    var choice = savedChoiceEl();
+    var menu = savedMenuEl();
+    if (!addMenu || addMenu.hidden || !choice || !menu || choice.disabled) return;
+    syncSavedMenu();
+    if (choice.disabled) return;
+    var sampleMenu = SexcapadesRuntime.DOM.byId("profileSampleMenu");
+    if (sampleMenu) sampleMenu.hidden = true;
+    var sampleChoice = SexcapadesRuntime.DOM.byId("loadSampleProfileChoice");
+    if (sampleChoice) sampleChoice.setAttribute("aria-expanded", "false");
+    menu.hidden = false;
+    menu.classList.add("is-submenu");
+    choice.setAttribute("aria-expanded", "true");
+    var addButton = document.querySelector("[data-add-profile]");
+    if (addButton) addButton.setAttribute("aria-expanded", "true");
+    var rect = choice.getBoundingClientRect();
+    var width = menu.offsetWidth;
+    var height = menu.offsetHeight;
+    var left, top;
+    if (window.innerWidth <= (window.SX.sxSmallScreenMax || 620)) {
+      left = Math.max(8, Math.min(window.innerWidth - width - 8, rect.left));
+      var below = rect.bottom + 6;
+      var above = rect.top - height - 6;
+      top = below + height <= window.innerHeight - 8 ? below : above >= 8 ? above : Math.max(8, window.innerHeight - height - 8);
+    } else {
+      left = Math.max(8, Math.min(window.innerWidth - width - 8, rect.right + 6));
+      top = Math.max(8, Math.min(window.innerHeight - height - 8, rect.top));
+    }
+    menu.style.left = left + "px";
+    menu.style.top = top + "px";
+    var first = menu.querySelector(".saved-profile-choice:not(:disabled)");
+    if (first) first.focus({ preventScroll: true });
+  }
+
+  async function loadOneSavedProfile(profileId) {
+    var api = profilesApi();
+    if (!api || !api.importData) return;
+    var stored = readStoredProfiles();
+    var entry = stored[profileId];
+    if (!entry) { syncSavedMenu(); return; }
+    var data = entry && typeof entry === "object" && "data" in entry ? entry.data : entry;
+    if (!data) return;
+    var result = null;
+    try {
+      result = await api.importData(profileId, data, {autoSelect: !0, rememberRestore: true});
+      if (!result) result = await api.importData(profileId, sanitizedRestoreData(data), {autoSelect: !0, rememberRestore: true});
+    } catch (error) { if (typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("profile-import", error); }
+    closeSavedMenu();
+    var addMenu = SexcapadesRuntime.DOM.byId("profileAddMenu");
+    if (addMenu) addMenu.hidden = true;
+    var addButton = document.querySelector("[data-add-profile]");
+    if (addButton) addButton.setAttribute("aria-expanded", "false");
+    if (!result) {
+      failedRestoreIds[profileId] = true;
+      if (typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("profile-import", new Error("Saved profile " + profileId + " could not be loaded (importData returned false)."));
+      showRestoreError(1, [profileId + ": importData returned false"]);
+      return;
+    }
+    delete failedRestoreIds[profileId];
+    var loadedId = typeof result === "string" ? result : profileId;
+    var tab = document.querySelector('[data-view="' + loadedId + '"]');
+    if (tab) tab.click();
+    syncSavedMenu();
+  }
+
+  function removeOneSavedProfile(profileId) {
+    var stored = readStoredProfiles();
+    if (!Object.prototype.hasOwnProperty.call(stored, profileId)) return;
+    delete stored[profileId];
+    try {
+      if (Object.keys(stored).length) {
+        SexcapadesRuntime.Storage.local.set(storageKey, JSON.stringify({ v: PROFILE_STORAGE_VERSION, savedAt: Date.now(), profiles: stored }));
+      } else {
+        SexcapadesRuntime.Storage.local.remove(storageKey);
+      }
+    } catch (error) { if (typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("profile-storage", error); }
+    syncSavedMenu();
+    if (!Object.keys(readStoredProfiles()).length) closeSavedMenu();
+  }
+
+  function setupSavedMenu() {
+    var choice = savedChoiceEl();
+    if (!choice) return;
+    syncSavedMenu();
+    var hoverTimer = 0;
+    function clearHover() {
+      if (hoverTimer) {
+        try { SexcapadesRuntime.TimerManager.clear(hoverTimer); } catch (error) { if (typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("timer-clear", error); }
+        hoverTimer = 0;
+      }
+    }
+    function scheduleClose() {
+      clearHover();
+      hoverTimer = SexcapadesRuntime.TimerManager.setTimeout(function () {
+        var menu = savedMenuEl();
+        var addMenu = SexcapadesRuntime.DOM.byId("profileAddMenu");
+        if (menu && !menu.matches(":hover") && !(addMenu && addMenu.matches(":hover"))) closeSavedMenu();
+      }, 180);
+    }
+    choice.addEventListener("pointerenter", function () { clearHover(); openSavedMenu(); });
+    choice.addEventListener("focus", function () { openSavedMenu(); });
+    choice.addEventListener("click", function (event) { event.preventDefault(); openSavedMenu(); });
+    var sampleChoice = SexcapadesRuntime.DOM.byId("loadSampleProfileChoice");
+    if (sampleChoice) {
+      sampleChoice.addEventListener("pointerenter", closeSavedMenu);
+      sampleChoice.addEventListener("focus", closeSavedMenu);
+      sampleChoice.addEventListener("click", closeSavedMenu);
+    }
+    var addMenu = SexcapadesRuntime.DOM.byId("profileAddMenu");
+    if (addMenu) {
+      addMenu.addEventListener("pointerleave", scheduleClose);
+      addMenu.addEventListener("pointerenter", clearHover);
+      if (window.MutationObserver) {
+        new MutationObserver(function () { if (!addMenu.hidden) syncSavedMenu(); }).observe(addMenu, { attributes: true, attributeFilter: ["hidden"] });
+      }
+    }
+    var menu = savedMenuEl();
+    if (menu) {
+      menu.addEventListener("pointerleave", scheduleClose);
+      menu.addEventListener("pointerenter", clearHover);
+    }
+    var back = SexcapadesRuntime.DOM.byId("backToProfileAddMenuFromSaved");
+    if (back) {
+      back.addEventListener("click", function () {
+        closeSavedMenu();
+        choice.focus({ preventScroll: true });
+      });
+    }
+    var addButton = document.querySelector("[data-add-profile]");
+    if (addButton) {
+      addButton.addEventListener("click", function () {
+        var menuNow = savedMenuEl();
+        if (menuNow && !menuNow.hidden) closeSavedMenu();
+        syncSavedMenu();
+      });
+    }
+    window.addEventListener("pointerdown", function (event) {
+      var menuNow = savedMenuEl();
+      if (!menuNow || menuNow.hidden) return;
+      var addMenuNow = SexcapadesRuntime.DOM.byId("profileAddMenu");
+      if (menuNow.contains(event.target) || addMenuNow && addMenuNow.contains(event.target) || event.target.closest && event.target.closest("[data-add-profile]")) return;
+      closeSavedMenu();
+    }, true);
+    window.addEventListener("keydown", function (event) {
+      if (event.key === "Escape") closeSavedMenu();
+    });
+  }
+
+  var suppressRememberChange = false;
+
+  function init() {
+    var control = checkbox();
+    if (!control) return;
+    control.addEventListener("change", function () {
+      if (suppressRememberChange) return;
+      rememberEnabled = control.checked;
+      writeRememberFlag(rememberEnabled);
+      if (rememberEnabled) {
+        // Restore is async; saving synchronously here was refused
+        // by isRestoring every time. Wait for it, then save.
+        Promise.resolve(loadStoredProfiles())
+          .then(function () { saveNow(); });
+      } else {
+        try { SexcapadesRuntime.Storage.local.remove(storageKey); } catch (error) { if (typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("profile-storage", error); }
+        if (saveTimer) {
+          try { SexcapadesRuntime.TimerManager.clear(saveTimer); } catch (error) { if (typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("timer-clear", error); }
+          saveTimer = null;
+        }
+      }
+    });
+    suppressRememberChange = true;
+    control.checked = false;
+    var storedRememberFlag = null;
+    try { storedRememberFlag = SexcapadesRuntime.Storage.local.get(rememberFlagKey); } catch (error) { if (typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("profile-storage", error); }
+    if (storedRememberFlag === null) {
+      // M1 (usability Wave 1A): first run on this device — remember by
+      // default so anonymous and sample-profile ratings survive a reload
+      // instead of vanishing silently. Storage stays local-only; the
+      // checkbox remains the opt-out and flushes stored profiles.
+      control.checked = true;
+      rememberEnabled = true;
+      writeRememberFlag(true);
+    } else if (readRememberFlag()) {
+      control.checked = true;
+      rememberEnabled = true;
+    }
+    suppressRememberChange = false;
+    if (rememberEnabled) {
+      var restoreTries = 0;
+      var restoreTimer = SexcapadesRuntime.TimerManager.setInterval(function () {
+        restoreTries++;
+        var api = profilesApi();
+        if (api && api.importData) {
+          SexcapadesRuntime.TimerManager.clear(restoreTimer);
+          loadStoredProfiles();
+        } else if (restoreTries > 40) {
+          SexcapadesRuntime.TimerManager.clear(restoreTimer);
+        }
+      }, 100);
+    }
+    var flushButton = SexcapadesRuntime.DOM.byId("flushProfilesBtn2x");
+    if (flushButton) {
+      flushButton.addEventListener("click", function () {
+        flushStoredProfiles();
+        rememberEnabled = false;
+        control.checked = false;
+      });
+    }
+    window.addEventListener("beforeunload", function () { saveNow(true); });
+
+    var previousCount = -1;
+    SexcapadesRuntime.TimerManager.setInterval(function () {
+      if (!rememberEnabled) return;
+      var api = profilesApi();
+      if (!api) return;
+      var count = api.getIds().length;
+      if (count !== previousCount) {
+        previousCount = count;
+        if (saveTimer) SexcapadesRuntime.TimerManager.clear(saveTimer);
+        saveTimer = SexcapadesRuntime.TimerManager.setTimeout(saveNow, 800);
+      }
+    }, 2000);
+
+    SexcapadesRuntime.TimerManager.setTimeout(function () {
+      if (rememberEnabled || restoreAttempted) return;
+      var count = Object.keys(readStoredProfiles()).length;
+      if (count > 0 && !SexcapadesRuntime.DOM.byId("rememberProfilesPrompt")) {
+        var prompt = document.createElement("div");
+        prompt.id = "rememberProfilesPrompt";
+        prompt.style.cssText = "position:fixed;bottom:16px;left:50%;transform:translateX(-50%);z-index:1000;background:var(--paper-2,#222);border:1px solid var(--line-strong,#555);border-radius:8px;padding:10px 14px;display:flex;align-items:center;gap:12px;box-shadow:0 8px 24px rgba(0,0,0,.4);font-size:14px;";
+        var message = document.createElement("span");
+        message.textContent = "Found " + count + " saved profile" + (count === 1 ? "" : "s") + ". Restore " + (count === 1 ? "it" : "each one") + " as " + (count === 1 ? "a separate profile tab?" : "separate profile tabs?");
+        var load = document.createElement("button");
+        load.textContent = count === 1 ? "Restore profile" : "Restore profiles";
+        load.style.cssText = "padding:6px 14px;border-radius:6px;border:1px solid var(--line-strong);background:var(--accent,#4a9);color:#fff;cursor:pointer;font-weight:600;";
+        load.onclick = function () {
+          loadStoredProfiles();
+          prompt.remove();
+        };
+        var dismiss = document.createElement("button");
+        dismiss.textContent = "✕";
+        dismiss.setAttribute("aria-label", "Dismiss");
+        dismiss.style.cssText = "padding:4px 8px;border:0;background:transparent;cursor:pointer;opacity:.6;font-size:16px;";
+        dismiss.onclick = function () { prompt.remove(); };
+        prompt.appendChild(message);
+        prompt.appendChild(load);
+        prompt.appendChild(dismiss);
+        document.body.appendChild(prompt);
+      }
+    }, 2000);
+  }
+
+  setupSavedMenu();
+  init();
+})();
+});

@@ -30,7 +30,7 @@
                     ')<br><span data-source-for="' + esc(r.reasonId) +
                     '">Loading source\u2026</span></li>';
             }).join("") + "</ul>";
-            setTimeout(function () { fillDiscussedSources(skin); }, 0);
+            /* raw timer: next-tick defer so render completes first */ setTimeout(function () { fillDiscussedSources(skin); }, 0);
         }
         return '<section data-room-sources-panel hidden style="grid-column:1/-1;width:100%" aria-label="Sources for this topic">' +
             '<p class="safety-hint"><strong>Sources for this topic</strong> — reasons actively being discussed.</p>' +
