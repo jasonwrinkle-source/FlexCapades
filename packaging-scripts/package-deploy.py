@@ -811,6 +811,10 @@ def verify_mcp(tar, names):
                 "mcp-record-tools-lib", "tool-registry", "tool-schema"):
         if mod not in mcp_ht:
             raise AssertionError(f"mcp/.htaccess does not deny {mod}.php")
+    # Bare /mcp must reach mcp.php, not mod_dir's slash redirect to the
+    # human /mcp/ index (2026-12-23 live break; Jason ruled fix+host).
+    if "DirectorySlash Off" not in mcp_ht:
+        raise AssertionError("mcp/.htaccess lacks DirectorySlash Off")
     root_ht = tar.extractfile(
         "capades.io/public_html/.htaccess").read().decode("utf-8")
     for needle in ("^mcp$", "^mcp/oauth/?$", "oauth-protected-resource",

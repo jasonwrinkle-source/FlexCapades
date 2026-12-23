@@ -6,6 +6,16 @@
 # /authorize, /.well-known/... all land here too).
 RewriteEngine On
 
+# DirectorySlash off for THIS directory only (2026-12-23, Jason ruled
+# fix routing + host): live, mod_dir's slash redirect fired before the
+# document-root ^mcp$ rewrite, so POST https://capades.io/mcp got a 301
+# to /mcp/ (human index.html) and MCP clients broke — while
+# /mcp/oauth and the well-known routes already answered. With the
+# slash redirect off here, bare /mcp reaches the root rewrite ->
+# mcp.php; /mcp/ still serves the human index page via DirectoryIndex.
+# Scoped to this folder so every other directory keeps its redirect.
+DirectorySlash Off
+
 # Apache/CGI strips Authorization unless passed through explicitly.
 RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
 
