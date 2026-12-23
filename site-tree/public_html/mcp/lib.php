@@ -29,7 +29,13 @@ require_once __DIR__ . '/life-groups.php';
 
 const CAP_ISSUER = 'https://capades.io/mcp';
 const CAP_RESOURCE = 'https://capades.io/mcp';
-const CAP_RESOURCE_ALIASES = ['https://capades.io/mcp', 'https://mcp.capades.io/mcp'];
+const CAP_ISSUER_ALIASES = ['https://capades.io/mcp', 'https://mcp.capades.io/mcp'];
+const CAP_RESOURCE_ALIASES = [
+    'https://capades.io/mcp',
+    'https://mcp.capades.io/mcp',
+    'https://capades.io/mcp/oauth',
+    'https://mcp.capades.io/mcp/oauth',
+];
 const CAP_SCOPES = ['capades.read', 'capades.write'];
 /* Some MCP clients (notably Grok) add conventional identity scopes
    even though Capades issues no ID token or identity claims. Accept

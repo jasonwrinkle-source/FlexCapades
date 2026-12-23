@@ -28,8 +28,8 @@ function cap_prune_oauth(array &$store): void {
 
 /* ---------- discovery metadata ---------- */
 
-function cap_protected_resource_metadata(): array {
-    return [
+function cap_protected_resource_metadata(?string $resource = null): array {
+    $meta = [
         'resource' => cap_request_resource(),
         'authorization_servers' => [cap_request_issuer()],
         'scopes_supported' => CAP_SCOPES,
@@ -37,6 +37,8 @@ function cap_protected_resource_metadata(): array {
         'resource_name' => 'Capades topic widgets',
         'resource_documentation' => 'https://capades.io/mcp/',
     ];
+    if ($resource !== null) $meta['resource'] = $resource;
+    return $meta;
 }
 
 function cap_authorization_server_metadata(): array {
@@ -56,7 +58,8 @@ function cap_authorization_server_metadata(): array {
     ];
 }
 
-function cap_www_authenticate(string $scope, string $error = ''): string {
+function cap_www_authenticate(string $scope, string $error = '',
+    string $metadataPath = '/.well-known/oauth-protected-resource/mcp'): string {
     // Keep this header strictly ASCII and minimal: some MCP clients
     // (Grok/reqwest) reject a WWW-Authenticate value containing a
     // UTF-8 em dash in error_description as malformed, which turns a
@@ -68,7 +71,7 @@ function cap_www_authenticate(string $scope, string $error = ''): string {
     $origin = cap_request_issuer() === 'https://mcp.capades.io/mcp'
         ? 'https://mcp.capades.io' : 'https://capades.io';
     $challenge = 'Bearer resource_metadata='
-        . $quote($origin . '/.well-known/oauth-protected-resource/mcp')
+        . $quote($origin . $metadataPath)
         . ', scope=' . $quote($scope);
     if ($error !== '') $challenge .= ', error=' . $quote($error);
     return $challenge;
@@ -82,7 +85,7 @@ function cap_valid_redirect_uri(string $uri): bool {
     if (($p['scheme'] ?? '') === 'https') return true;
     // Loopback http is allowed for native/dev clients (RFC 8252).
     return ($p['scheme'] ?? '') === 'http'
-        && in_array(strtolower($p['host']), ['localhost', '127.0.0.1', '::1'], true);
+        && in_array(strtolower($p['host']), ['localhost', '127.0.0.1', '::1', '[::1]'], true);
 }
 
 function cap_register_client(array $body): void {
@@ -485,7 +488,7 @@ function cap_authenticate(): ?array {
     $row = $store['access'][cap_hash($token)] ?? null;
     if (!is_array($row) || ($row['exp'] ?? 0) < time()) return null;
     if (!in_array($row['aud'] ?? '', CAP_RESOURCE_ALIASES, true)
-        || !in_array($row['iss'] ?? '', CAP_RESOURCE_ALIASES, true)) return null;
+        || !in_array($row['iss'] ?? '', CAP_ISSUER_ALIASES, true)) return null;
     /* Bundle normalization at enforcement: Capades is one connector
        permission bundle, and every authorization since 2026-12-17
        consents to both scopes on the consent page. A token stored

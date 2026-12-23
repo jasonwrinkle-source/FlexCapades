@@ -10,8 +10,9 @@ RewriteEngine On
 RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
 
 RewriteRule ^mcp$ mcp.php [L,QSA]
+RewriteRule ^(mcp/)?oauth/?$ mcp.php?route=oauth [L,QSA]
 RewriteRule ^(authorize|token|register|room)/?$ mcp.php?route=$1 [L,QSA]
-RewriteRule ^\.well-known/(oauth-protected-resource|oauth-authorization-server|openid-configuration)(/mcp)?/?$ mcp.php?route=.well-known/$1 [L,QSA]
+RewriteRule ^\.well-known/(oauth-protected-resource|oauth-authorization-server|openid-configuration)(/mcp(/oauth)?|/oauth)?/?$ mcp.php?route=.well-known/$1$2 [L,QSA]
 
 # Library and private material are never web-readable. (Secrets live
 # outside the docroot in ../../mcp-private/ regardless.)

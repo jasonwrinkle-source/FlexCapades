@@ -9,6 +9,10 @@ Header always set X-Content-Type-Options "nosniff"
 AddType image/svg+xml .svg .svgz
 AddEncoding gzip .svgz
 
+# Webfont MIME type (2026-12-22 fonts externalize: app.css loads
+# app-assets/fonts/*.woff2 instead of embedded data-URIs)
+AddType font/woff2 .woff2
+
 # Branded 404 page
 ErrorDocument 404 /404.html
 
@@ -69,8 +73,9 @@ RewriteRule ^$ /picker.html [L]
 # path-inserted /mcp forms included). /mcp/ itself still serves the
 # human index page; sub-routes are handled by mcp/.htaccess too.
 RewriteRule ^mcp$ /mcp/mcp.php [L,QSA]
+RewriteRule ^mcp/oauth/?$ /mcp/mcp.php?route=oauth [L,QSA]
 RewriteRule ^mcp/(authorize|token|register|room)/?$ /mcp/mcp.php?route=$1 [L,QSA]
-RewriteRule ^\.well-known/(oauth-protected-resource|oauth-authorization-server|openid-configuration)(/mcp)?/?$ /mcp/mcp.php?route=.well-known/$1 [L,QSA]
+RewriteRule ^\.well-known/(oauth-protected-resource|oauth-authorization-server|openid-configuration)(/mcp(/oauth)?)?/?$ /mcp/mcp.php?route=.well-known/$1$2 [L,QSA]
 
 RewriteRule ^favicon\.ico$ /hosted/favicon.ico [L]
 RewriteRule ^app/?$ /hosted/app.html [L]
@@ -107,6 +112,14 @@ RewriteRule ^terms/?$ /hosted/terms.html [L]
   # pointing at the new stamp — still take effect immediately.
   <FilesMatch "\.(js|css)$">
     Header set Cache-Control "public, max-age=31536000, immutable" env=SX_STAMPED_ASSET
+  </FilesMatch>
+  # External fonts (2026-12-22): a woff2 filename names one exact
+  # subset's bytes forever — if a font's bytes ever change, the file
+  # is renamed (01-fonts.css says so), never overwritten in place.
+  # Immutable for a year means repeat boots never revalidate fonts
+  # and a CSS-only deploy no longer re-downloads them.
+  <FilesMatch "\.woff2$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
   </FilesMatch>
   # sw.js exactly (2026-10-20): the service worker script itself must always
   # revalidate, so a browser's worker-update check always reaches the server

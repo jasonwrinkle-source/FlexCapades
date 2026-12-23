@@ -37,14 +37,20 @@ if ($_SERVER['REQUEST_METHOD'] === 'OPTIONS') {
     http_response_code(204);
     exit;
 }
+$eagerAuth = false;
 switch ($route) {
     case '.well-known/oauth-protected-resource':
     case '.well-known/oauth-protected-resource/mcp':
         cap_send_json(200, cap_protected_resource_metadata());
+    case '.well-known/oauth-protected-resource/mcp/oauth':
+    case '.well-known/oauth-protected-resource/oauth':
+        cap_send_json(200, cap_protected_resource_metadata(cap_request_issuer() . '/oauth'));
     case '.well-known/oauth-authorization-server':
     case '.well-known/oauth-authorization-server/mcp':
+    case '.well-known/oauth-authorization-server/mcp/oauth':
     case '.well-known/openid-configuration':
     case '.well-known/openid-configuration/mcp':
+    case '.well-known/openid-configuration/mcp/oauth':
         cap_send_json(200, cap_authorization_server_metadata());
     case 'authorize':
         cap_handle_authorize();
@@ -67,6 +73,10 @@ switch ($route) {
     case 'room':
         require __DIR__ . '/room.php';
         exit;
+    case 'oauth':
+    case 'mcp/oauth':
+        $eagerAuth = true;
+        break; // Eager-OAuth MCP JSON-RPC (401 on unauth connect/initialize)
     case '':
     case 'mcp':
     case 'mcp.php':
@@ -75,12 +85,22 @@ switch ($route) {
         cap_send_json(404, ['error' => 'not_found',
             'error_description' => 'unknown route: ' . $route]);
 }
-if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
-    header('WWW-Authenticate: ' . cap_www_authenticate('capades.read capades.write'));
-    cap_send_json(405, ['error' => 'POST only — this is an MCP endpoint; '
-        . 'discovery at /.well-known/oauth-protected-resource/mcp']);
+$AUTH = cap_authenticate(); // null = anonymous; /mcp gates per tool, /mcp/oauth gates up front
+$METADATA_PATH = $eagerAuth
+    ? '/.well-known/oauth-protected-resource/mcp/oauth'
+    : '/.well-known/oauth-protected-resource/mcp';
+if ($eagerAuth && $AUTH === null) {
+    $err = cap_bearer_token() !== '' ? 'invalid_token' : '';
+    header('WWW-Authenticate: '
+        . cap_www_authenticate(implode(' ', CAP_SCOPES), $err, $METADATA_PATH));
+    cap_send_json(401, ['error' => $err !== '' ? $err : 'unauthorized',
+        'error_description' => 'OAuth 2.1 authorization required']);
 }
-$AUTH = cap_authenticate(); // null = anonymous; tools/call is gated per tool
+if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+    header('WWW-Authenticate: ' . cap_www_authenticate('capades.read capades.write', '', $METADATA_PATH));
+    cap_send_json(405, ['error' => 'POST only — this is an MCP endpoint; '
+        . 'discovery at ' . $METADATA_PATH]);
+}
 $HTTP_STATUS = 200;
 
 require_once __DIR__ . '/mcp-helpers-lib.php';
