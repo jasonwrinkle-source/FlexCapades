@@ -5,7 +5,11 @@ const read = p => fs.readFileSync(p, 'utf8');
 // Display rename: menu + Companion say Session, no standalone Sentinel.
 const tail = read('app/html/09-tail.html');
 assert.ok(tail.includes('data-tooltip-name="Session"'));
-assert.ok(!/(?<![A-Za-z_$])Sentinel(?![A-Za-z_$])/.test(read('app/companion.html')));
+// Sentinel is now the mailbox bot's name (Jason, 2026-12-21);
+// companion may name the bot (Share via Sentinel) but never the
+// room/view, which is Session.
+assert.ok(!/Sentinel (room|view|session)/i.test(read('app/companion.html')));
+assert.ok(read('app/companion.html').includes('Share via Sentinel'));
 // Internal anchors/routes preserved; #session and legacy #sentinel both explicit.
 assert.ok(read('app/companion.html').includes('id="view-sentinel"'));
 const ctx = { window: {}, console };
@@ -15,7 +19,7 @@ assert.equal(ctx.window.SX.sxLandingView('#session', ''), 'sentinel');
 assert.equal(ctx.window.SX.sxLandingView('#sentinel', ''), 'sentinel');
 assert.equal(ctx.window.SX.sxLandingView('#app/session', ''), 'sentinel');
 // Steward bot name untouched.
-assert.ok(read('app/js/modules/05d-scene-setter.js').includes('Steward facilitates'));
+assert.ok((read('app/js/modules/05da-setter-plan.js') + read('app/js/modules/05db-operation-stance.js') + read('app/js/modules/05dc-zero-profile-setter.js') + read('app/js/modules/05dd-steward-prompt.js')).includes('Steward facilitates'));
 
 // --- YoBiche FAIL coverage (2026-12-20): no user-facing Sentinel ---
 const standalone = /(?<![A-Za-z_$/-])Sentinel(?![A-Za-z_$-])/;

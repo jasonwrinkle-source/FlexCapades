@@ -15,15 +15,14 @@
       failure (or a room whose info/door posts never landed)
       and told the user to refresh, which hit the same failure. */
 const assert = require("node:assert");
+const { roomSource } = require("./helpers/family-source.cjs");
 const fs = require("node:fs");
 const path = require("node:path");
 
-const storage = fs.readFileSync(path.join(__dirname,
-  "../app/js/modules/09-profile-storage.js"), "utf8");
+const storage = (fs.readFileSync(path.join(__dirname, "../app/js/modules/09a-profile-storage-migrations.js"), "utf8") + fs.readFileSync(path.join(__dirname, "../app/js/modules/09b-profile-storage-live.js"), "utf8") + fs.readFileSync(path.join(__dirname, "../app/js/modules/09c-profile-storage-menu.js"), "utf8"));
 const scales = fs.readFileSync(path.join(__dirname,
   "../app/js/modules/02o2-stance-scales.js"), "utf8");
-const room = fs.readFileSync(path.join(__dirname,
-  "../app/js/modules/10h-sentinel-room.js"), "utf8");
+const room = roomSource();
 
 // 1a. A save requested during restore waits for the restore,
 //     then actually saves — it is not refused outright.

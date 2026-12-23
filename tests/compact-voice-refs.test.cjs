@@ -56,7 +56,7 @@ function loadBuilder(appendix) {
     vm.createContext(ctx);
     vm.runInContext(readFileSync("app/js/modules/05b0b-prompt-core.js", "utf8"), ctx);
     ctx.window.SX.sxFullMapAppendixText = () => appendix; // fixture stub wins over core
-    vm.runInContext(readFileSync("app/js/modules/05b2-scribe-prompts.js", "utf8"), ctx);
+    vm.runInContext((readFileSync("app/js/modules/05b2a-scribe-pole-encounter-text.js", "utf8") + readFileSync("app/js/modules/05b2b-scribe-composers-match-data.js", "utf8") + readFileSync("app/js/modules/05b2c-scribe-research-finishers.js", "utf8")), ctx);
     return ctx.window.SX;
 }
 

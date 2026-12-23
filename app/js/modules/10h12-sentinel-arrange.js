@@ -43,9 +43,8 @@
         var summaryText = summary ? summary.textContent : "";
         if (el.hasAttribute && el.hasAttribute("data-room-audience-controls")) id = "audience-room-controls";
         else if (el.hasAttribute && el.hasAttribute("data-room-details")) id = "audience-room-controls";
-        else if (el.hasAttribute && el.hasAttribute("data-room-controls-drawer")) {
-            id = /subgroup/i.test(summaryText) ? "subgroup-room-controls" : "host-room-controls";
-        }
+        else if (el.hasAttribute && el.hasAttribute("data-room-host-live-strip")) id = "host-room-controls";
+        else if (el.hasAttribute && el.hasAttribute("data-room-subgroup-live-strip")) id = "subgroup-room-controls";
         else if (el.hasAttribute && el.hasAttribute("data-room-widget-disclosure")) id = "topic-widget";
         else if (el.hasAttribute && el.hasAttribute("data-room-floor-panel")) id = "floor";
         else if (el.classList && el.classList.contains("sx-pulse-pair")) id = "pulse-pair";
@@ -131,7 +130,7 @@
         try {
             var rt = window.SexcapadesRuntime;
             if (rt && rt.Storage && rt.Storage.local) return rt.Storage.local;
-        } catch (e) { /* fall through to localStorage */ }
+        } catch (e) { /* raw storage: fall through to localStorage when runtime absent */ }
         return {
             get: function (k) { return window.localStorage.getItem(k); },
             set: function (k, v) { window.localStorage.setItem(k, v); },
@@ -369,7 +368,7 @@
             a.href = URL.createObjectURL(blob);
             a.download = "room-layout.json";
             a.click();
-            setTimeout(function () { URL.revokeObjectURL(a.href); }, 4000);
+            /* raw timer: one-shot object-URL revoke, must fire even if page hidden */ setTimeout(function () { URL.revokeObjectURL(a.href); }, 4000);
         } catch (e) { /* clipboard/textarea still carry it */ }
     }
 

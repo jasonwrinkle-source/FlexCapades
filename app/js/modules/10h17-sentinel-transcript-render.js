@@ -122,10 +122,12 @@
             entries.push({
                 at: m.at || null, thread: "__whole_room__",
                 who: m.name || "Guest",
-                source: m.facilitator ? "facilitator" : "room chat",
+                source: m.facilitator ? "facilitator"
+                    : m.voice ? "Discord voice" : "room chat",
                 text: m.text || "",
                 detail: m.facilitator
                     ? "echoed in chat"
+                    : m.voice ? "spoken in Discord, transcribed"
                     : "whole-room text"
             });
         });

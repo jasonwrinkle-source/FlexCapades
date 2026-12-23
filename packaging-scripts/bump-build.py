@@ -14,7 +14,7 @@ from datetime import datetime
 # Companion version-bump rule (Jason, 2026-11-16):
 # the Companion's version bumps on a substantial addition/edit; the BUILD part
 # tracks the deploy that carries it, exactly like the app About span.
-VERSION = "5.0"
+VERSION = "6.0"
 
 def app_partials(root):
     """Hand-edited app page. Empty when the split has not been built."""
@@ -93,8 +93,11 @@ def bump(build_num=None, channel="release", files=None):
                          f'<!-- BUILD-MANIFEST {{"build": "{build_num}", "version": "{VERSION}", "channel": "{channel}"}} -->', content, count=1)
         content = re.sub(r'<span class="app-about-version">Version [0-9]+\.[0-9]+ · (?:QA )?Build [^<]*</span>',
                          f'<span class="app-about-version">Version {VERSION} · {label} {build_num}</span>', content, count=1)
-        content = re.sub(r'<span class="app-about-version app-about-buildtag">[^<]*</span>',
-                         f'<span class="app-about-version app-about-buildtag">{build_tag}</span>', content)
+        # Visible About is ONE line (Version · Build); the release
+        # tag lives only in the meta above (Jason 2026-12-22:
+        # redundant version/build/release). Strip any legacy line.
+        content = re.sub(r'\s*<span class="app-about-version app-about-buildtag">[^<]*</span>',
+                         '', content)
         # Companion About stamp. The hand file is app/companion.html. build-html.py
         # writes the hosted copy from it. No-ops on the app files (they
         # carry a <span>, not this <p>); the app patterns above no-op on
@@ -111,8 +114,8 @@ def bump(build_num=None, channel="release", files=None):
         # gate is not in the QA channel.
         content = re.sub(r'<p class="app-about-version">Version [0-9]+\.[0-9]+ · (?:QA )?Build [^<]*</p>',
                          f'<p class="app-about-version">Version {VERSION} · {label} {build_num}</p>', content, count=1)
-        content = re.sub(r'<p class="app-about-version">(?:release|qa)-[^<]*</p>',
-                         f'<p class="app-about-version">{build_tag}</p>', content, count=1)
+        content = re.sub(r'\s*<p class="app-about-version">(?:release|qa)-[^<]*</p>',
+                         '', content, count=1)
         # Quick Start footer stamp (item 67). The footer is a plain
         # <p class="build-tag">Build …</p> in the hosted quickstart (the
         # source; build-html.py mirrors it to app/quickstart.html). It

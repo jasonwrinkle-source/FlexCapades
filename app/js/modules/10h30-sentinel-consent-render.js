@@ -26,6 +26,8 @@
             window.SX.sxConvergence;
         if (!conv || !conv.loadState) return "";
         if (conv.loadState(s).charterConfirmed) return "";
+        if (conv.consentRemembered && conv.consentRemembered())
+            return "";
         var tip = conv.charterTipText ? conv.charterTipText() : "";
         return '<div class="sx-consent-popup" data-room-consent-popup ' +
             'role="dialog" aria-modal="true" ' +
@@ -45,6 +47,7 @@
             'by the facilitator so it does not talk over ' +
             'anyone — hearing, not recording. Veiled seats ' +
             'are heard anonymously.</p>' +
+            '<label class="safety-pre-item" data-ui-tooltip="Skip this charter in future rooms on this device. Clear it anytime in Settings (gear in About)."><input type="checkbox" data-conv-charter-remember> <span>Remember on this device</span></label>' +
             '<div class="safety-row"><button type="button" ' +
             'class="action-btn primary" data-conv-charter-confirm ' +
             'data-ui-tooltip="' + esc(tip) + '">Confirm</button>' +

@@ -8,7 +8,7 @@ const vm = require('node:vm');
 // data. Extract the builder from 05d and run it with stubbed data
 // dependencies, the same pattern as scene-steward.test.cjs.
 
-const setterSrc = readFileSync("app/js/modules/05d-scene-setter.js", "utf8");
+const setterSrc = (readFileSync("app/js/modules/05da-setter-plan.js", "utf8") + readFileSync("app/js/modules/05db-operation-stance.js", "utf8") + readFileSync("app/js/modules/05dc-zero-profile-setter.js", "utf8") + readFileSync("app/js/modules/05dd-steward-prompt.js", "utf8"));
 const exportSrc = extractFunction(setterSrc, "sxBuildSceneStewardRoomExport");
 
 // The builder never reads private notes: static guard.
