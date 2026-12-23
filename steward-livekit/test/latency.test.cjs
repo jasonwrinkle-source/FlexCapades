@@ -197,3 +197,62 @@ test("voice systemPrompt lean, rules pinned", () => {
   assert.match(priv, /group cannot/);
   assert.doesNotMatch(priv, /Room tools/);
 });
+
+test("streamed partial chunks do not emit duplicate host_comment echoes", async () => {
+  const { FacilitatorSession } = require("../src/session.js");
+  const s = new FacilitatorSession({
+    room: "r1", scope: "whole", skin: "vanilla", mcp: null,
+    stt: async () => "hello",
+    llm: async ({ onPartial }) => {
+      onPartial("Take your time.");
+      onPartial("Stepping behind the screen helps.");
+      return "Take your time. Stepping behind the screen helps. What feels hardest?";
+    },
+    tts: async (t) => Buffer.from(t),
+    speak: async () => {},
+    announced: true,
+  });
+  const out = await s.typedTurn("can we talk about trust",
+    { id: "seat-1", voiceRoom: "capades-r1-whole", consentGranted: true },
+    { id: "ask-42", audience: "group" });
+  assert.equal(out.answerText,
+    "Take your time. Stepping behind the screen helps. What feels hardest?");
+  const facLines = s.voiceQueue.filter((q) => q.source === "worker-facilitator");
+  assert.equal(facLines.length, 1,
+    "exactly one canonical facilitator echo, zero partial fragments");
+  assert.equal(facLines[0].clientId, "typed-ask-42");
+  assert.equal(facLines[0].text, out.answerText);
+});
+
+test("byok repost keeps original request id aliased (no repost/ack deadlock)", async () => {
+  const { FacilitatorSession } = require("../src/session.js");
+  const posted = [];
+  const s = new FacilitatorSession({
+    room: "r1", scope: "whole", skin: "vanilla", mcp: null,
+    stt: async () => "x", llm: async () => "unused",
+    tts: async () => Buffer.from("w"), announced: true,
+  });
+  s.onByokRequest = (req) => posted.push(req);
+  const gen = s.llm({ model: "byok:gemini:gemini-3.8-flash",
+    system: "s", speaker: "Jason", text: "say stapler",
+    byokTag: 9, transcript: [] });
+  assert.equal(posted.length, 1);
+  const id1 = posted[0].id;
+  // Watchdog reposts before host ack arrives -> id2 issued,
+  // id1 MUST remain aliased to the same pending entry!
+  assert.equal(s.retryByokPending(9), 1);
+  assert.equal(posted.length, 2);
+  const id2 = posted[1].id;
+  assert.notEqual(id1, id2);
+  assert.equal(s.byokPendingInfo(9).length, 1,
+    "one logical pending entry despite two aliased ids");
+  // Host ack + result arrive for id1 after id2 was posted:
+  assert.equal(s.byokPartial(id1, "", { ack: true,
+    provider: "gemini", model: "gemini-3.8-flash", thinking: "low" }), true);
+  assert.equal(s.byokPendingInfo(9)[0].acked, true);
+  assert.equal(s.byokResult(id1, "Stapler!"), true);
+  assert.equal(await gen, "Stapler!");
+  // Both aliased ids cleared once settled:
+  assert.equal(s.byokResult(id2, "Stapler!"), false);
+  assert.equal(s.byokPending.size, 0);
+});

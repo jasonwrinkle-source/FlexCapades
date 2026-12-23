@@ -1227,7 +1227,7 @@ for _bank_dst in [
 # source; hosted/app-assets copies are mirrors (packaging restages
 # them the same way). Sync here so the served tree is complete from
 # a clean clone without packaging.
-for _src_name, _dst_name in (("images", "images"), ("vendor", "vendor")):
+for _src_name, _dst_name in (("images", "images"), ("vendor", "vendor"), ("css/fonts", "fonts")):
     _src = os.path.join(base_dir, "..", _src_name)
     _dst = os.path.join(base_dir, "../../site-tree/public_html/hosted/app-assets", _dst_name)
     if os.path.isdir(_src):

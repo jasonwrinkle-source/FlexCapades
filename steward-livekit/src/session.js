@@ -243,7 +243,7 @@ class FacilitatorSession {
         await this.speak(speech);
       else this.speakQueued(speech);
     }
-    this.queueFacilitatorLine(text, idHint);
+    if (!opts.skipEcho) this.queueFacilitatorLine(text, idHint);
     return first;
   }
   /* Relay one worker-spoken facilitator line for chat/feed
@@ -485,8 +485,12 @@ class FacilitatorSession {
       const clean = this.sanitizeReply(raw);
       if (!clean) return;
       spoken = spoken ? spoken + " " + clean : clean;
-      promises.push(this.speakText(clean, voice)
-        .catch(() => null));
+      // Streamed audio chunks must NOT post separate partial
+      // host_comment echoes (live 15:52 duplicate partial
+      // fragments beside the whole typed answer). deliverReply
+      // emits ONE canonical final facilitator echo per turn.
+      promises.push(this.speakText(clean, voice, null,
+        { skipEcho: true }).catch(() => null));
     };
     return {
       // Emit-ready BYOK partials (host already cut a sentence/
@@ -655,8 +659,11 @@ class FacilitatorSession {
             "streamed_chars:" + prefix.length,
             "rest_chars:" + rest.length);
         speech = rest ? await this.speakText(rest, voice,
-          opts.typedAskId ? "typed-" + opts.typedAskId : null)
-          : null;
+          null, { skipEcho: true }) : null;
+        // Emit ONE canonical facilitator echo with the complete
+        // final reply (never per-chunk partials).
+        this.queueFacilitatorLine(speechText,
+          opts.typedAskId ? "typed-" + opts.typedAskId : null);
       } else {
         speech = await this.speakText(speechText, voice,
           opts.typedAskId ? "typed-" + opts.typedAskId : null);
@@ -1124,6 +1131,7 @@ class FacilitatorSession {
       : (this.byokTag !== undefined ? this.byokTag : null);
     return new Promise((resolve, reject) => {
       const entry = { resolve, reject, timer: null, tag,
+        ids: new Set(),
         provider, model, args, postedAt: Date.now(),
         partials: 0, lastPartialAt: null, retried: false,
         retries: 0,
@@ -1143,10 +1151,22 @@ class FacilitatorSession {
       this.byokIssue(entry);
     });
   }
+  deleteByokEntry(entry) {
+    if (!entry) return;
+    if (entry.timer) { clearTimeout(entry.timer); entry.timer = null; }
+    if (entry.ids) {
+      for (const eid of entry.ids) this.byokPending.delete(eid);
+      entry.ids.clear();
+    } else if (entry.id) {
+      this.byokPending.delete(entry.id);
+    }
+  }
   /* Post one BYOK request for a pending entry. Retry re-issues
-     under a NEW id: the host dedupes handled ids, so reposting
-     the same id after a lost result/aborted generation would
-     be acked and ignored forever (replies timeout 23:52). */
+     under a NEW id while keeping prior ids aliased to the SAME
+     pending entry: if the host picked up id1 right as the
+     watchdog reposted id2, late acks/partials/results for id1
+     still resolve the turn instead of being dropped while the
+     host ignores id2 (the 2026-12-23 repost/turn_key deadlock). */
   byokIssue(entry) {
     const id = "byok-" + this.instanceId + "-" +
       (++this.voiceSeq) + "-" + Date.now().toString(36);
@@ -1163,29 +1183,32 @@ class FacilitatorSession {
           text: String(t.text || "").slice(0, 180) })),
       maxTokens: Math.max(1, Math.min(160,
         entry.args.maxTokens || 128)) });
+    if (entry.timer) clearTimeout(entry.timer);
     entry.id = id; entry.postedAt = Date.now();
+    if (!entry.ids) entry.ids = new Set();
+    entry.ids.add(id);
     entry.timer = setTimeout(() => {
-      this.byokPending.delete(id);
+      this.deleteByokEntry(entry);
       entry.reject(new Error("byok_host_timeout"));
     }, 60000);
     if (entry.timer.unref) entry.timer.unref();
     this.byokPending.set(id, entry);
     try { this.onByokRequest({ id, payload }); }
-    catch (e) { clearTimeout(entry.timer);
-      this.byokPending.delete(id); entry.reject(e); }
+    catch (e) {
+      this.deleteByokEntry(entry); entry.reject(e);
+    }
     this.logEvent(entry.retried ? "byok_reposted" : "byok_posted",
-      this.scope, "pending:" + this.byokPending.size);
+      this.scope, "pending:" + new Set(this.byokPending.values()).size);
   }
   /* One repost before failing: a request/result lost in relay
-     (host acked, generation aborted or result ask dropped)
      otherwise waits out the whole watchdog even though the
      model itself answers in seconds. Only pendings for the
-     named tag (the current turn) repost; a queued turn whose
-     generation has not posted yet must never repost the prior
-     turn's request. Returns reposts issued. */
+     named tag (the current turn) repost; prior request ids
+     stay aliased to the same entry so a racing ack/result for
+     id1 is never lost. Returns reposts issued. */
   retryByokPending(tag) {
     let n = 0;
-    for (const [id, p] of [...this.byokPending]) {
+    for (const p of new Set(this.byokPending.values())) {
       if (tag !== undefined && p.tag !== tag) continue;
       if ((p.retries || 0) >= 2) continue;
       /* Host acked pickup: generation is RUNNING. Reposting
@@ -1195,18 +1218,14 @@ class FacilitatorSession {
          request the host never acked (lost in relay) is
          safe to repost. */
       if (p.hostAckAt) continue;
-      this.byokPending.delete(id); clearTimeout(p.timer);
       p.retried = true; p.retries = (p.retries || 0) + 1;
-      p.partials = 0; p.lastPartialAt = null;
-      p.hostAckAt = null; p.lastActivityAt = null;
-      p.heartbeats = 0;
       this.byokIssue(p); n += 1;
     }
     return n;
   }
   byokPendingInfo(tag) {
     const now = Date.now(); const out = [];
-    for (const p of this.byokPending.values()) {
+    for (const p of new Set(this.byokPending.values())) {
       if (tag !== undefined && p.tag !== tag) continue;
       out.push({ ageMs: now - p.postedAt,
         partials: p.partials, retried: p.retried,
@@ -1229,9 +1248,9 @@ class FacilitatorSession {
   // turn's) generation riding the same session.
   cancelByokPending(reason = "byok_superseded", opts = {}) {
     let n = 0;
-    for (const [id, p] of this.byokPending) {
+    for (const p of new Set(this.byokPending.values())) {
       if (opts.tag !== undefined && p.tag !== opts.tag) continue;
-      this.byokPending.delete(id); clearTimeout(p.timer);
+      this.deleteByokEntry(p);
       p.reject(new Error(reason)); n += 1;
     }
     if (n) this.logEvent("byok_cancelled", this.scope,
@@ -1320,7 +1339,7 @@ class FacilitatorSession {
   byokResult(id, text) {
     const p = this.byokPending.get(id);
     if (!p) return false;
-    this.byokPending.delete(id); clearTimeout(p.timer);
+    this.deleteByokEntry(p);
     this.logEvent("byok_result", this.scope,
       "age_ms:" + (Date.now() - p.postedAt),
       "partials:" + p.partials,

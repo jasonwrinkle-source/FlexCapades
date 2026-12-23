@@ -204,19 +204,19 @@ export function whisperAudioCtx(durationMs) {
 export function endpointDecision({ durationMs, peak,
     tailRatio, overBot }) {
   if (overBot) return { fast: true, reason: 'over_bot' };
+  // Sub-700ms bursts ("If you" at 350ms, live 15:52) MUST
+  // always hold for continuation — even when loud with a
+  // soft tail decay (natural inter-word breath/drop). Only
+  // over-bot barge-in fast-cuts a short fragment.
+  if (durationMs < 700)
+    return { fast: false, reason: 'short', holdMs: 760 };
   const decayed = tailRatio !== null &&
     tailRatio !== undefined && tailRatio <= 0.55;
   if (durationMs >= 700 && decayed)
     return { fast: true, reason: 'sentence_decay' };
-  if (peak >= 6000 && decayed)
-    return { fast: true, reason: 'loud_short_decay' };
   // Loud WITHOUT decay is a mid-sentence pause at full
-  // level, not a finished turn: live 15:52 "if you can
-  // hear me say stapler" finalized at "If you" after the
-  // 240ms fast silence (old loud_complete). Hold instead;
-  // only a decayed ending (or over-bot barge) is fast.
-  if (durationMs < 700)
-    return { fast: false, reason: 'short', holdMs: 760 };
+  // level, not a finished turn: hold instead; only a
+  // decayed >=700ms ending (or over-bot barge) is fast.
   if (peak < 2500)
     return { fast: false, reason: 'quiet', holdMs: 560 };
   return { fast: false, reason: 'no_decay', holdMs: 560 };
@@ -410,11 +410,22 @@ export function attachDiscordHearing(conn, channel, deps = {}) {
   // unfinished-looking ending holds the utterance open this
   // much longer for a continuation (see endpointDecision).
   const graceMs = deps.endpointGraceMs ?? 380;
+  // Continuous subscription floor (2026-12-23 cutoff fix):
+  // @discordjs/voice AfterSilence at 240-320ms tore down the
+  // Opus stream on every short pause, dropping packets during
+  // drain and stranding held turns whenever SpeakingMap kept
+  // the user active (never re-emitting speaking 'start'). Keep
+  // the receiver subscription alive across silence + hold and
+  // drive endpointing with an in-stream timer instead.
+  const subscribeSilenceMs = deps.subscribeSilenceMs ??
+    Math.max(silenceMs + Math.max(graceMs, 800) + 1200, 2600);
+  const vadFloor = deps.vadFloor ?? 250;
   const maxMs = deps.maxMs ?? 30000;
   const noPacketMs = deps.noPacketMs ?? 2500;
   log('discord hearing attached in', channel.name,
     'whisper:' + (deps.whisperLabel || 'unknown'),
     `silence_ms:${silenceMs}`, `endpoint_grace_ms:${graceMs}`,
+    `subscribe_silence_ms:${subscribeSilenceMs}`,
     `max_ms:${maxMs}`);
   deps.onAttach?.();
   const speakingUsers = () =>
@@ -535,14 +546,18 @@ export function attachDiscordHearing(conn, channel, deps = {}) {
       // stream (no packets inside the extend window)
       // restart-finalizes and resubscribes.
       const existing = streams.get(userId);
-      // Held by the adaptive endpoint: the subscription
-      // already ended, so extend (which assumes a live
-      // subscription) would wait forever. Resume instead:
-      // resubscribe into the SAME utterance.
+      // Held by the adaptive endpoint: if the subscription is
+      // still live (continuous in-stream hold), simply cancel
+      // the hold timer and keep capturing on the same stream;
+      // otherwise resubscribe into the SAME utterance.
       if (existing.held && !existing.finalized) {
         log('discord_hearing_endpoint_resume', channel.name,
           `streams:${streams.size}`,
-          `pcm_ms:${Math.round(existing.pcmBytes / 192)}`);
+          `pcm_ms:${Math.round(existing.pcmBytes / 192)}`,
+          'mode:' + (existing.streamAlive
+            ? 'in_stream_speaking' : 'resubscribe'));
+        if (existing.streamAlive && existing.resumeInStream?.())
+          return;
         if (existing.resume?.()) return;
         existing.finalize('restarted');
       }
@@ -572,7 +587,7 @@ export function attachDiscordHearing(conn, channel, deps = {}) {
       // are dropped by the receiver.
       opus = conn.receiver.subscribe(userId, {
         end: { behavior: deps.afterSilenceBehavior,
-          duration: silenceMs },
+          duration: subscribeSilenceMs },
       });
       decoder = deps.createDecoder();
     } catch (e) {
@@ -590,7 +605,9 @@ export function attachDiscordHearing(conn, channel, deps = {}) {
     const chunks = [];
     const state = {
       started, opusPackets: 0, opusBytes: 0, pcmBytes: 0,
-      lastPacketAt: 0, held: false, graceTimer: null,
+      lastPacketAt: 0, lastVoiceAt: 0, heardVoice: false,
+      held: false, streamAlive: true, graceTimer: null,
+      endpointTimer: null,
       barged: false, finalized: false, finalize: null, peak: 0,
       sumSq: 0, samples: 0, earlyChecks: 0,
       earlyInFlight: false,
@@ -605,16 +622,36 @@ export function attachDiscordHearing(conn, channel, deps = {}) {
         else
           state.finalize('inactivity');
       }, state.opusPackets === 0
-        ? noPacketMs : silenceMs + 2000);
+        ? noPacketMs : subscribeSilenceMs + 2000);
       watchdog.unref?.();
+    };
+    const clearEndpointTimer = () => {
+      if (state.endpointTimer) {
+        clearTimeout(state.endpointTimer);
+        state.endpointTimer = null;
+      }
+    };
+    const armEndpointTimer = () => {
+      clearEndpointTimer();
+      if (state.finalized || state.held || !(silenceMs > 0))
+        return;
+      state.endpointTimer = setTimeout(() => {
+        state.endpointTimer = null;
+        if (!state.finalized && !state.held &&
+            state.pcmBytes > 0)
+          onSilenceEnd({ streamAlive: state.streamAlive });
+      }, silenceMs);
+      state.endpointTimer.unref?.();
     };
     state.finalize = (reason, { transcribe = true } = {}) => {
       if (state.finalized) return;
       state.finalized = true;
       state.held = false;
+      state.streamAlive = false;
       clearTimeout(capTimer);
       clearTimeout(watchdog);
       clearTimeout(state.graceTimer);
+      clearEndpointTimer();
       // Endpoint stage: last speech packet -> finalize.
       // This is the silence the turn actually waited.
       const endpointMs = state.lastPacketAt
@@ -708,11 +745,16 @@ export function attachDiscordHearing(conn, channel, deps = {}) {
     capTimer.unref?.();
     armWatchdog();
     // Fast silence reached: end the turn now, or hold it
-    // open for a continuation (adaptive endpoint). A held
-    // utterance keeps its streams entry; speaking-start
-    // resumes it, grace expiry finalizes it complete.
-    const onSilenceEnd = () => {
-      if (state.finalized || state.held) return;
+    // open for a continuation (adaptive endpoint). When the
+    // subscription is still live (in-stream silence), keep
+    // listening continuously without tearing down Opus so the
+    // very first continuation packet resumes with zero drop
+    // and zero dependence on SpeakingMap re-firing start.
+    const onSilenceEnd = ({ streamAlive = false } = {}) => {
+      if (state.finalized) return;
+      clearEndpointTimer();
+      if (!streamAlive) state.streamAlive = false;
+      if (state.held) return;
       const bot = deps.botSpeaking?.() || {};
       const decision = graceMs > 0
         ? endpointDecision({
@@ -730,6 +772,7 @@ export function attachDiscordHearing(conn, channel, deps = {}) {
         `pcm_ms:${Math.round(state.pcmBytes / 192)}`,
         `peak:${state.peak}`,
         `silence_ms:${silenceMs}`,
+        'stream_alive:' + (streamAlive ? 'true' : 'false'),
         ...(decision.fast ? []
           : [`grace_ms:${holdMs}`]));
       if (decision.fast) return state.finalize('silence');
@@ -739,19 +782,31 @@ export function attachDiscordHearing(conn, channel, deps = {}) {
         () => state.finalize('silence_held'), holdMs);
       state.graceTimer.unref?.();
     };
-    // Resume a held utterance: new subscription, same
-    // chunks/state. Returns false if subscribe failed
-    // (caller restart-finalizes the held audio).
+    state.resumeInStream = () => {
+      if (state.finalized || !state.streamAlive) return false;
+      clearTimeout(state.graceTimer);
+      state.graceTimer = null;
+      state.held = false;
+      armWatchdog();
+      armEndpointTimer();
+      return true;
+    };
+    // Resume a held utterance whose subscription ended: new
+    // subscription, same chunks/state. Returns false if
+    // subscribe failed (caller restart-finalizes held audio).
     state.resume = () => {
       clearTimeout(state.graceTimer);
+      state.graceTimer = null;
       state.held = false;
+      state.streamAlive = true;
       try {
         const o = conn.receiver.subscribe(userId, {
           end: { behavior: deps.afterSilenceBehavior,
-            duration: silenceMs },
+            duration: subscribeSilenceMs },
         });
         wireSegment(o, deps.createDecoder());
       } catch (e) {
+        state.streamAlive = false;
         error('discord_hearing_resume_failed:', e.message);
         return false;
       }
@@ -808,22 +863,49 @@ export function attachDiscordHearing(conn, channel, deps = {}) {
     };
     const wireSegment = (o, d) => {
       opus = o; decoder = d;
+      state.streamAlive = true;
       o.on('data', chunk => {
+      if (state.finalized) return;
       state.opusPackets += 1;
       state.opusBytes += chunk.length;
       state.lastPacketAt = Date.now();
       if (state.opusPackets === 1)
         log('discord_hearing_first_packet', channel.name,
           `after_ms:${Date.now() - started}`);
+      if (state.held && !state.heardVoice) {
+        log('discord_hearing_endpoint_resume', channel.name,
+          `streams:${streams.size}`,
+          `pcm_ms:${Math.round(state.pcmBytes / 192)}`,
+          'mode:in_stream_opus');
+        state.resumeInStream();
+      }
       armWatchdog();
     });
       d.on('data', chunk => {
+      if (state.finalized) return;
       state.pcmBytes += chunk.length;
+      let chunkPeak = 0;
       for (let i = 0; i + 1 < chunk.length; i += 16) {
         const raw = chunk.readInt16LE(i);
         const v = Math.abs(raw);
+        if (v > chunkPeak) chunkPeak = v;
         if (v > state.peak) state.peak = v;
         state.sumSq += raw * raw; state.samples += 1;
+      }
+      const hasVoice = chunkPeak >= vadFloor;
+      if (hasVoice) {
+        state.heardVoice = true;
+        state.lastVoiceAt = Date.now();
+        state.lastPacketAt = state.lastVoiceAt;
+      }
+      if (state.held && (hasVoice || !state.heardVoice)) {
+        log('discord_hearing_endpoint_resume', channel.name,
+          `streams:${streams.size}`,
+          `pcm_ms:${Math.round(state.pcmBytes / 192)}`,
+          'mode:in_stream_pcm');
+        state.resumeInStream();
+      } else if (!state.held && (hasVoice || !state.heardVoice)) {
+        armEndpointTimer();
       }
       maybeEarlyBarge();
       if (state.pcmBytes <= 48000 * 4 * 35) chunks.push(chunk);
@@ -871,7 +953,7 @@ export function attachDiscordHearing(conn, channel, deps = {}) {
           if (!state.held) state.finalize('opus_end');
         }, 250).unref?.();
       });
-      d.on('end', onSilenceEnd);
+      d.on('end', () => onSilenceEnd({ streamAlive: false }));
       o.pipe(d);
     };
     wireSegment(opus, decoder);

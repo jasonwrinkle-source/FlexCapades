@@ -308,7 +308,7 @@ test('opening sentence first_unit tracks partial, not whole llm', async () => {
   handler.close(ctx);
 });
 
-test('BYOK repost: new id, old result ignored, per-turn progress',
+test('BYOK repost: new id, prior id stays aliased for same turn, per-turn progress',
   async () => {
   const handler = createStewardSessionHandler({ env: {}, log: quiet });
   const ctx = CTX(); ctx.turnSeq = 7;
@@ -336,14 +336,20 @@ test('BYOK repost: new id, old result ignored, per-turn progress',
   assert.equal(requests.length, 3);
   assert.equal(handler.retryPending(ctx, 7), 0,
     'twice only');
-  await handler.answerAsk(ctx, { id: requests[0].id,
-    seat_id: 'seat-host', audience: 'byok_llm_result',
-    text: 'Stale lost result.' });
-  await handler.answerAsk(ctx, { id: requests[2].id,
-    seat_id: 'seat-host', audience: 'byok_llm_result',
-    text: 'Reposted reply.' });
+  // Same turn_key: a racing result from the original id
+  // resolves the turn instead of deadlocking against host
+  // turn_key idempotency, and the mirrored repost id is
+  // cleanly ignored once settled (no double-speak).
+  const firstRes = await handler.answerAsk(ctx, {
+    id: requests[0].id, seat_id: 'seat-host',
+    audience: 'byok_llm_result', text: 'First reply.' });
+  const dupRes = await handler.answerAsk(ctx, {
+    id: requests[2].id, seat_id: 'seat-host',
+    audience: 'byok_llm_result', text: 'Duplicate reply.' });
+  assert.equal(firstRes.resolved, true);
+  assert.equal(dupRes.resolved, false);
   const r = await pending;
-  assert.equal(r.answerText, 'Reposted reply.');
+  assert.equal(r.answerText, 'First reply.');
   assert.ok(r.timing.chainWaitMs !== undefined);
   handler.close(ctx);
 });

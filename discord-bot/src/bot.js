@@ -1227,13 +1227,14 @@ function attachHearing(conn, channel) {
     backupChannelId: () => backupChannel?.id,
     memberFor: userId => channel.members?.get?.(userId),
     afterSilenceBehavior: EndBehaviorType.AfterSilence,
-    // Adaptive endpoint (Jason 2026-12-22 23:55): 320ms
-    // fast silence ends loud/decayed/over-bot turns; an
-    // unfinished-looking ending holds +380ms (700 total,
-    // vs the old flat 550) for a continuation.
-    silenceMs: Number(process.env.CAPADES_HEARING_SILENCE_MS) || 240,
+    // Continuous subscription + in-stream endpoint (2026-12-23
+    // cutoff fix): hearing.js keeps the receiver subscription
+    // alive across pauses (>=2.6s) and checks in-stream at
+    // silenceMs (320ms), holding short/non-decayed pauses
+    // seamlessly without tearing down Opus.
+    silenceMs: Number(process.env.CAPADES_HEARING_SILENCE_MS) || 320,
     endpointGraceMs:
-      Number(process.env.CAPADES_HEARING_ENDPOINT_GRACE_MS) || 300,
+      Number(process.env.CAPADES_HEARING_ENDPOINT_GRACE_MS) || 380,
     maxMs: Number(process.env.CAPADES_HEARING_MAX_MS) || 30000,
     createDecoder: () => new prism.opus.Decoder(
       { rate: 48000, channels: 2, frameSize: 960 }),
@@ -2028,37 +2029,36 @@ async function startDiscordBackup() {
         'room:' + ctx.room, 'scope:' + ctx.scope);
       const joined = await joinBackupChannel(config);
       const channel = backupChannel;
-      // Re-resolve chat sync on claim: a channel created or
-      // permissions fixed since startup picks up here (log
-      // only on state change).
-      await resolveChatSyncChannel(channel);
-      // Easy join (Jason 2026-12-22: button preferred, QR
-      // beside it): relay a join link to the host's Discord
-      // card. Prefer a real 1-day invite; if the bot lacks
-      // Create Invite, fall back to the member channel link
-      // (still one tap for anyone already in the server).
-      let url = 'https://discord.com/channels/' +
-        channel.guild.id + '/' + channel.id;
-      let kind = 'channel';
-      try {
-        const invite = await channel.createInvite({
-          maxAge: 86400, maxUses: 0, unique: false,
-          reason: 'Capades room Discord voice join' });
-        if (invite?.url) { url = invite.url; kind = 'invite'; }
-      } catch (e) {
-        console.log('discord invite create failed, ' +
-          'channel link relayed instead:', e.message);
-      }
-      console.log('discord join link relayed', kind,
-        'channel:' + channel.name);
-      backupPoller.queueExternalAnswer(ctx, {
-        id: 'discord-invite-' + ctx.room + '-' +
-          Date.now().toString(36),
-        seat_id: 'seat-discord-bot',
-        audience: 'discord_invite',
-        answerText: JSON.stringify({ url,
-          channel: channel.name, kind, at: Date.now() }),
-        relayed: true });
+      // Voice is already joined + hearing attached; run chat-sync
+      // re-resolve and invite REST call off the join-state critical
+      // path so ctx.joinState='joined' and discord_state='joined'
+      // report immediately without waiting on Discord REST latency.
+      (async () => {
+        try { await resolveChatSyncChannel(channel); }
+        catch (e) { console.error('chat sync resolve failed:', e.message); }
+        let url = 'https://discord.com/channels/' +
+          channel.guild.id + '/' + channel.id;
+        let kind = 'channel';
+        try {
+          const invite = await channel.createInvite({
+            maxAge: 86400, maxUses: 0, unique: false,
+            reason: 'Capades room Discord voice join' });
+          if (invite?.url) { url = invite.url; kind = 'invite'; }
+        } catch (e) {
+          console.log('discord invite create failed, ' +
+            'channel link relayed instead:', e.message);
+        }
+        console.log('discord join link relayed', kind,
+          'channel:' + channel.name);
+        backupPoller.queueExternalAnswer(ctx, {
+          id: 'discord-invite-' + ctx.room + '-' +
+            Date.now().toString(36),
+          seat_id: 'seat-discord-bot',
+          audience: 'discord_invite',
+          answerText: JSON.stringify({ url,
+            channel: channel.name, kind, at: Date.now() }),
+          relayed: true });
+      })().catch(e => console.error('post-join setup failed:', e.message));
       return joined;
     },
     onCancel: async () => {
@@ -2700,12 +2700,15 @@ async function profileCommand(ix, sub) {
 setInterval(() => sweepExpiredPrivateRooms().catch(e => console.error('private sweep', e.message)), 3600e3).unref?.();
 client.once('ready', async () => {
   console.log(`townhall bot ready as ${client.user.tag}; recording gate ${gate.state}; floor ${floor.holder ?? 'open'}; speech_build:${BACKUP_SPEECH_VERSION}`);
+  // Start backup polling immediately on ready — never block
+  // voice room claim/join behind slash-command REST registration.
+  startDiscordBackup().catch(e =>
+    console.error('discord backup start failed:', e.message));
   for (const guild of client.guilds.cache.values()) {
     await guild.commands.set(commands).then(
       () => console.log(`slash commands registered in ${guild.name}: ${commands.map(c => '/' + c.name).join(' ')}`),
       e => console.error(`command registration failed in ${guild.name}:`, e.message));
   }
-  startDiscordBackup();
 });
 // Docker stop / Ctrl-C: stop claiming, leave voice, exit cleanly.
 for (const signal of ['SIGINT', 'SIGTERM']) {
