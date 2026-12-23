@@ -12,21 +12,39 @@
    - data-importers.js: importer pipeline (06b/06c*), same bridge.
    - data-sentinel.js: Sentinel room modules (10h0-10h4 + 10h),
      standalone window-mediated IIFEs like the feature pack
-     (2026-12-20 boot-bundle lazy packs). Loads immediately on a
-     room-join fragment or #sentinel intent, on Sentinel/Stager
-     view intent, and otherwise as an idle background prefetch
-     after boot so the flip into a room is instant when ready —
-     skipped under data-saver / low-memory, where it loads on
-     first real intent instead.
+     (2026-12-20 boot-bundle lazy packs). Loads only on room
+     intent: a room-join fragment, #sentinel, a persisted active
+     room, or Session/Stager view intent (Stager preload still
+     skipped under data-saver / low-memory). No idle prefetch
+     and no service-worker precache (2026-12-22 lazy-trigger
+     audit): room code downloads for room users, not everyone;
+     the SW runtime-caches it on that first intent load, so
+     repeat/offline room entry keeps working.
+   - data-talk.js: prompt-core + zero-profile + cartography +
+     interview-me (2026-12-22 surface packs). Co-loads with the
+     scribe/setter/session/stager surfaces (their prompt builders
+     read its SX exports unguarded) and on Hot List / pasteback /
+     interview intent; map-only sessions never download it.
+   - data-deknotter.js: cascade/diagnostics + deknotter API.
+     Layout-editor anneal/autofit intent only; the render/solve
+     substrate stays in bootstrap for first paint.
+   - data-export.js: share codec + export renderers. Export/
+     share intent, #share= hash, and co-loaded before importers
+     (sync codec reads). Serializers stay core (05cb0).
    - sex-tables.js: Sexcapades-only alias/description tables; a
      session on another skin never downloads them (core reads go
      through the lazy-table proxy in 01-dispatcher).
 
    Each loader injects its pack once and returns a promise for it;
-   a failed load resets so a later call can retry. Features load
-   on first interaction as before. Scribe/importer packs load when
-   the URL or a view target names their surface, and bridge stubs
-   cover any earlier call. Sex tables load for a Sexcapades boot
+   a failed load resets so a later call can retry. Intent only
+   (2026-12-22): no pack loads on a generic first tap/keypress —
+   that loaded features+scribe+importers together (~342KB gzip)
+   for every session that touched the page. Features load with
+   the surface that needs the AI modules (Scribe/Setter, Session/
+   Stager/room intent, or an explicit caller gate); scribe and
+   importer packs load when the URL or a view target names their
+   surface, and bridge stubs cover any earlier call. Sex tables
+   load for a Sexcapades boot
    skin, on switch to Sexcapades (skin-loader), and before the
    importer pack (its alias seeding reads them).
    ================================================================ */
@@ -82,9 +100,11 @@ function __sxLoadPackFile(name, file) {
                    so the next intent retries instead of recursing on a
                    resolved-but-hollow pack (YoBiche 2026-12-20). The
                    room API registers synchronously at pack eval. */
-                if (name === "sentinel" && !(window.SX && window.SX.sxSentinelRoom)) {
+                if ((name === "sentinel" && !(window.SX && window.SX.sxSentinelRoom))
+                        || ((name === "talk" || name === "deknotter" || name === "export")
+                            && !(window.SX && window.SX["__sxPackRegistered_" + name]))) {
                     __sxPackPromises[name] = null;
-                    var hollow = new Error(file + " loaded without registering the room API");
+                    var hollow = new Error(file + " loaded without registering its API");
                     if (window.SX && window.SX.sxErrLog) window.SX.sxErrLog("pack-loader-hollow", hollow);
                     reject(hollow);
                     return;
@@ -114,6 +134,15 @@ window.SX.sxLoadScribe = function() {
 window.SX.sxLoadSentinel = function() {
     return __sxLoadPackFile("sentinel", "data-sentinel.js");
 };
+window.SX.sxLoadTalk = function() {
+    return __sxLoadPackFile("talk", "data-talk.js");
+};
+window.SX.sxLoadDeknotter = function() {
+    return __sxLoadPackFile("deknotter", "data-deknotter.js");
+};
+window.SX.sxLoadExport = function() {
+    return __sxLoadPackFile("export", "data-export.js");
+};
 window.__sxLoadSentinel = window.SX.sxLoadSentinel;
 /* Option B core-safe operation bridge (2026-12-07): the zero-arg
    window.SX.sxSetterOperation lives in the Scribe pack (05d), but
@@ -131,31 +160,51 @@ if (typeof window.SX.sxSetterOperation !== "function") {
     };
 }
 window.SX.sxLoadImporters = function() {
-    return window.SX.sxLoadSexTables().catch(function (e) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("01c-feature-loader.js:110", e); }).then(function() {
+    /* Export pack first: the importer pipeline reads the share
+       codec (sxDecodeBase45, qrEncode, sxShareEnvelope, ...)
+       synchronously through bridge vars, so the real functions
+       must be registered before importer code runs. */
+    return Promise.all([
+        window.SX.sxLoadSexTables().catch(function (e) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("01c-feature-loader.js:110", e); }),
+        window.SX.sxLoadExport()
+    ]).then(function() {
         return __sxLoadPackFile("importers", "data-importers.js");
     });
 };
 (function() {
-    var kickFeatures = function() {
-        window.SX.sxLoadFeatures().catch(function (e) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("01c-feature-loader.js:116", e); });
-        /* A2 packs follow the feature pack's first-interaction pattern:
-           out of the boot bundle, in place before any panel surface
-           can be reached by a second interaction. Bridge stubs cover
-           a first click that reaches a pack function sooner. */
-        window.SX.sxLoadScribe().catch(function (e) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("01c-feature-loader.js:121", e); });
-        window.SX.sxLoadImporters().catch(function (e) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("01c-feature-loader.js:122", e); });
+    var loadQuiet = function(promise, tag) {
+        promise.catch(function (e) {
+            if (typeof window !== "undefined" && window.SX &&
+                    typeof window.SX.sxErrLog === "function")
+                window.SX.sxErrLog(tag, e);
+        });
+    };
+    /* Scribe/Setter surfaces need both packs: the panel/prompts
+       (scribe) and the AI generation/BYOK/TTS modules (features).
+       Importers are not part of that intent. */
+    var loadScribeSurface = function() {
+        loadQuiet(window.SX.sxLoadScribe(), "pack-loader-scribe-intent");
+        loadQuiet(window.SX.sxLoadFeatures(), "pack-loader-features-intent");
+        /* Prompt builders in scribe/features read prompt-core and
+           zero-profile exports unguarded at generation time. */
+        loadQuiet(window.SX.sxLoadTalk(), "pack-loader-talk-intent");
+    };
+    /* Room intent needs the room pack plus the AI modules: host
+       BYOK generation, Manage AI key, and facilitator TTS read
+       the features core synchronously once a room is open, and
+       a QR-join guest never passes a view target that loads it. */
+    var loadRoomSurface = function() {
+        loadQuiet(window.SX.sxLoadSentinel(), "pack-loader-sentinel-intent");
+        loadQuiet(window.SX.sxLoadFeatures(), "pack-loader-features-room");
+        /* Facilitator prompt text reads prompt-core exports. */
+        loadQuiet(window.SX.sxLoadTalk(), "pack-loader-talk-room");
     };
     try {
         var hash = String(location.hash || "");
-        if (/(scribe|setter)/i.test(hash)) {
-            kickFeatures();
-            window.SX.sxLoadScribe().catch(function (e) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("01c-feature-loader.js:128", e); });
-        } else {
-            window.addEventListener("pointerdown", kickFeatures, { once: true });
-            window.addEventListener("keydown", kickFeatures, { once: true });
-        }
+        if (/(scribe|setter)/i.test(hash)) loadScribeSurface();
         if (/#(share=|import|kinktest|load-profile=)/i.test(hash)) {
-            window.SX.sxLoadImporters().catch(function (e) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("01c-feature-loader.js:134", e); });
+            loadQuiet(window.SX.sxLoadImporters(),
+                "pack-loader-importers-intent");
         }
         /* Sexcapades tables only for a Sexcapades session; other skins'
            data arrives in their own skin JSON and nothing else. */
@@ -175,23 +224,56 @@ window.SX.sxLoadImporters = function() {
                     : null;
                 var view = t && t.getAttribute("data-view-target");
                 if (view === "scribe" || view === "setter") {
-                    window.SX.sxLoadScribe().catch(function (e) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("01c-feature-loader.js:154", e); });
-                    kickFeatures();
+                    loadScribeSurface();
                 } else if (view === "safety") {
-                    /* Session room itself: real intent, load now. */
-                    window.SX.sxLoadSentinel().catch(function (e) { window.SX.sxErrLog("pack-loader-sentinel-preload", e); });
+                    /* Session room itself: real intent, load now.
+                       Scribe pack too: Session prompt builders ride
+                       in it and goSafety awaits it. */
+                    loadRoomSurface();
+                    loadQuiet(window.SX.sxLoadScribe(),
+                        "pack-loader-scribe-session");
                 } else if (view === "scout") {
-                    /* Stager is preload only: data-saver and
-                       low-memory devices pay the room pack only on
-                       real room intent, never on a Stager tap. */
+                    /* Stager panel itself lives in the features
+                       pack, so that load is intent, not preload.
+                       The room pack is preload only: data-saver
+                       and low-memory devices pay it only on real
+                       room intent, never on a Stager tap. */
+                    loadQuiet(window.SX.sxLoadFeatures(),
+                        "pack-loader-features-stager");
+                    loadQuiet(window.SX.sxLoadTalk(),
+                        "pack-loader-talk-stager");
                     var scoutConn = navigator.connection || {};
                     if (!scoutConn.saveData
                         && !(navigator.deviceMemory && navigator.deviceMemory <= 2)) {
-                        window.SX.sxLoadSentinel().catch(function (e) { window.SX.sxErrLog("pack-loader-sentinel-preload", e); });
+                        loadQuiet(window.SX.sxLoadSentinel(),
+                            "pack-loader-sentinel-preload");
                     }
                 } else if (view === "import") {
-                    window.SX.sxLoadImporters().catch(function (e) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("01c-feature-loader.js:157", e); });
+                    loadQuiet(window.SX.sxLoadImporters(),
+                        "pack-loader-importers-intent");
+                } else if (view === "list") {
+                    /* Hot List hosts Interview Me, pasteback, and
+                       On Deck pending markers (talk pack). */
+                    loadQuiet(window.SX.sxLoadTalk(),
+                        "pack-loader-talk-list");
                 }
+                /* Surface buttons without a view target: capture
+                   phase, ahead of the click that needs the pack. */
+                var intentEl = ev.target && ev.target.closest
+                    ? ev.target.closest("#sxUniversalPastebackItem, #interviewMeButton")
+                    : null;
+                if (intentEl) loadQuiet(window.SX.sxLoadTalk(),
+                    "pack-loader-talk-button");
+                var exportEl = ev.target && ev.target.closest
+                    ? ev.target.closest("[data-save-profile], #exportUnsavedNow, #milestoneExport, #completionExport, #outlinePayoffCard")
+                    : null;
+                if (exportEl) loadQuiet(window.SX.sxLoadExport(),
+                    "pack-loader-export-button");
+                var dkEl = ev.target && ev.target.closest
+                    ? ev.target.closest("#layoutAnnealBtn, #layoutAutofitBtn")
+                    : null;
+                if (dkEl) loadQuiet(window.SX.sxLoadDeknotter(),
+                    "pack-loader-deknotter-button");
             } catch (e4) { window.SX.sxErrLog("pack-loader-view-preload", e4); }
         }, true);
         /* Sentinel room intent: a join fragment (#room=CODE&k=KEY)
@@ -211,40 +293,9 @@ window.SX.sxLoadImporters = function() {
                     window.SexcapadesRuntime.Storage.local.get("sxActiveRoom.v1"));
             } catch (e) { return false; }
         };
-        if (sentinelIntent()) {
-            window.SX.sxLoadSentinel().catch(function (e) { window.SX.sxErrLog("pack-loader-sentinel-intent", e); });
-        }
+        if (sentinelIntent()) loadRoomSurface();
         window.addEventListener("hashchange", function() {
-            if (sentinelIntent()) {
-                window.SX.sxLoadSentinel().catch(function (e) { window.SX.sxErrLog("pack-loader-sentinel-hashchange", e); });
-            }
+            if (sentinelIntent()) loadRoomSurface();
         });
-        /* Idle background prefetch (Jason, 2026-12-20): Stager is
-           interactive first; the room pack then loads in idle time
-           so flipping into Sentinel/Stager room actions is instant
-           when ready, progressive (load-on-intent above) when not.
-           Data-saver and low-memory devices skip the prefetch and
-           pay the load only on real intent. Interaction does not
-           cancel an in-flight script load, but the idle callback
-           itself yields: it is scheduled after boot with a timeout
-           cap, and requestIdleCallback only runs it in idle time. */
-        var prefetchSentinelIdle = function() {
-            try {
-                if (window.SX.SX_HEADLESS) return;
-                var conn = navigator.connection || {};
-                if (conn.saveData) return;
-                if (navigator.deviceMemory && navigator.deviceMemory <= 2) return;
-                var run = function() {
-                    window.SX.sxLoadSentinel().catch(function (e) { window.SX.sxErrLog("pack-loader-sentinel-idle", e); });
-                };
-                if (typeof window.requestIdleCallback === "function") {
-                    window.requestIdleCallback(run, { timeout: 8000 });
-                } else if (window.SexcapadesRuntime && SexcapadesRuntime.TimerManager) {
-                    SexcapadesRuntime.TimerManager.setTimeout(run, 4000);
-                }
-            } catch (e5) { window.SX.sxErrLog("pack-loader-sentinel-idle-schedule", e5); }
-        };
-        if (document.readyState === "complete") prefetchSentinelIdle();
-        else window.addEventListener("load", prefetchSentinelIdle, { once: true });
     } catch (e) { window.SX.sxErrLog("pack-loader-autoload", e); }
 })();

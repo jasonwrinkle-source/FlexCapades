@@ -6,17 +6,17 @@ const assert = require("node:assert/strict");
 
 
 const ratingsSrc = readFileSync("app/js/modules/02o-ratings-scales.js", "utf8");
-const compatSrc = readFileSync("app/js/modules/05-compatibility.js", "utf8");
-const shareSrc = readFileSync("app/js/modules/05c-share-qr.js", "utf8");
-const syncCardSrc = readFileSync("app/js/modules/06c0-sync-card.js", "utf8");
-const sheetSrc = readFileSync("app/js/modules/06d-profile-sheet.js", "utf8");
-const scribeSrc = readFileSync("app/js/modules/05b-scribe.js", "utf8");
-const aboutSrc = readFileSync("app/js/modules/06d3-profile-about.js", "utf8");
-const renderersSrc = readFileSync("app/js/modules/06a-export-renderers.js", "utf8");
+const compatSrc = (readFileSync("app/js/modules/05-compat-a-scribe-dialog.js", "utf8") + readFileSync("app/js/modules/05-compat-b-export-share.js", "utf8"));
+const shareSrc = (readFileSync("app/js/modules/05ca-share-qr-codec.js", "utf8") + readFileSync("app/js/modules/05cb0-profile-serialize.js", "utf8") + readFileSync("app/js/modules/05cb-share-export-card.js", "utf8"));
+const syncCardSrc = (readFileSync("app/js/modules/06c0a-sync-card-parse-merge.js", "utf8") + readFileSync("app/js/modules/06c0b-sync-card-serialize-converter.js", "utf8"));
+const sheetSrc = (readFileSync("app/js/modules/06da-profile-sheet-menus-records.js", "utf8") + readFileSync("app/js/modules/06db-profile-sheet-legacy-tabs.js", "utf8"));
+const scribeSrc = (readFileSync("app/js/modules/05ba-scribe-cast-match.js", "utf8") + readFileSync("app/js/modules/05bb-scribe-match-data.js", "utf8") + readFileSync("app/js/modules/05bc-scribe-prompt-dialog.js", "utf8"));
+const aboutSrc = (readFileSync("app/js/modules/06d3a-profile-about-projection.js", "utf8") + readFileSync("app/js/modules/06d3b-local-sample-details.js", "utf8"));
+const renderersSrc = (readFileSync("app/js/modules/06aa-export-pdf-png.js", "utf8") + readFileSync("app/js/modules/06ab-export-card-hypermap.js", "utf8"));
 
-// Extract the compact serializer body directly from 06c0-sync-card.js so we test the real code path.
+// Extract the compact serializer body directly from 06c0b-sync-card-serialize-converter.js so we test the real code path.
 const compactStart = syncCardSrc.indexOf('if ("compact" === e) return this.validate("compact", function(');
-assert.ok(compactStart >= 0, "Could not locate compact serializer in 06c0-sync-card.js");
+assert.ok(compactStart >= 0, "Could not locate compact serializer in 06c0b-sync-card-serialize-converter.js");
 const compactFnStart = syncCardSrc.indexOf("function(", compactStart);
 let ci = syncCardSrc.indexOf("{", compactFnStart), cDepth = 0;
 for (; ci < syncCardSrc.length; ci++) {
@@ -158,7 +158,7 @@ const ctx = vm.createContext({
 const stateSrc = readFileSync("app/js/modules/02j-profile-state.js", "utf8");
 // Version-mix fail-safe (2026-12-12): 06c0 resolves the note
 // helpers through window.SX via the pack-local guard in 06c1.
-const ingestSrc = readFileSync("app/js/modules/06c1-profile-ingest.js", "utf8");
+const ingestSrc = (readFileSync("app/js/modules/06c1a-import-result.js", "utf8") + readFileSync("app/js/modules/06c1b-import-migrations.js", "utf8") + readFileSync("app/js/modules/06c1c-apply-ratings.js", "utf8") + readFileSync("app/js/modules/06c1d-ingest-dispatch.js", "utf8"));
 vm.runInContext([
     extractFunction(ingestSrc, "sxNoteStringsFailSafe"),
     extractFunction(ingestSrc, "sxWarnMixedAppFiles"),

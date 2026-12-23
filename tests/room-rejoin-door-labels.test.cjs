@@ -1,5 +1,6 @@
 "use strict";
 const assert = require("node:assert");
+const { roomSource } = require("./helpers/family-source.cjs");
 const fs = require("node:fs");
 const room = require("../app/js/modules/10h-sentinel-room.js");
 
@@ -111,7 +112,7 @@ const room = require("../app/js/modules/10h-sentinel-room.js");
   // door state, lookup asks the relay for the latest door rather
   // than the oldest 200, retries briefly, and distinguishes a room
   // whose host has not posted a door from a wrong code.
-  const roomSrc = fs.readFileSync("app/js/modules/10h-sentinel-room.js", "utf8");
+  const roomSrc = roomSource();
   const relaySrc = fs.readFileSync("site-tree/public_html/hosted/api/relay.php", "utf8");
   assert.match(roomSrc, /DOOR_HEARTBEAT_MS\s*=\s*30000/);
   assert.match(roomSrc, /maybePostDoorHeartbeat\(this\)/,
@@ -133,7 +134,7 @@ const room = require("../app/js/modules/10h-sentinel-room.js");
   // direction, and icons remain translate-only/upright.
   const spokeSrc = fs.readFileSync("app/js/modules/02f-spoke-geometry.js", "utf8");
   const settleSrc = fs.readFileSync("app/js/modules/03e2-settle-engine.js", "utf8");
-  const paintSrc = fs.readFileSync("app/js/modules/03e4-paint-generator.js", "utf8");
+  const paintSrc = (fs.readFileSync("app/js/modules/03e4b-paint-generator-tapers-markup-build.js", "utf8") + fs.readFileSync("app/js/modules/03e4c-paint-generator-splice-settle-stacks.js", "utf8"));
   const rendererSrc = fs.readFileSync("app/js/modules/03e0-map-renderers.js", "utf8");
   assert.match(spokeSrc, /rawI > 90 \? rawI - 180 : rawI < -90 \? rawI \+ 180 : rawI/,
     "group-match chip angle is normalized readable");

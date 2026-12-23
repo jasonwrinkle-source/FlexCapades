@@ -55,20 +55,12 @@
         var labels = flankLabels();
         var card = el(
             /* No "Session room — live room" heading (Jason,
-               2026-12-21): wasted space. The head row remains
-               only as the QR node's persistent home. */
+               2026-12-21): wasted space. Room QR out of
+               Session (Jason, 2026-12-22 23:48): the
+               scan-to-join QR's one home is Stager; Session
+               keeps the join code/key line only. */
             '<section class="safety-card" id="sxSentinelRoom" aria-label="Live room">' +
-            '<div class="sx-room-head">' +
-            /* The ONE scan-to-join QR (Jason, 2026-12-19; moved
-               2026-12-21): part of Room controls, not a floating
-               block beside the heading — the heading row left a
-               blank void left of the QR. This node is its
-               persistent home between renders; renderLive moves
-               it into the controls drawer's QR slot (right
-               column, controls pack the left). Tap to enlarge. */
-            /* QR never hides (Jason, 2026-12-21): no disclosure,
-               always visible to host/co-host. */
-            '<div data-room-qr-disclosure hidden><div data-room-join-qr-top hidden></div></div></div>' +
+            '<div class="sx-room-head"></div>' +
             '<div data-room-home>' +
             /* Start/Join live only in Stager (Jason,
                2026-12-19). Session with no room points there;

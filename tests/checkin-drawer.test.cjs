@@ -1,8 +1,8 @@
 const fs=require('fs'),assert=require('assert');
 const html=fs.readFileSync('app/html/03-views.html','utf8');
-const wire=fs.readFileSync('app/js/scene-sentinel/02-watch-link.js','utf8');
+const wire=(fs.readFileSync('app/js/scene-sentinel/02a-watch-journal-drawers.js', 'utf8') + fs.readFileSync('app/js/scene-sentinel/02b-watch-mic-ble-link.js', 'utf8'));
 const checkin=fs.readFileSync('app/js/scene-sentinel/01-checkin.js','utf8');
-const css=fs.readFileSync('app/css/components/03-scene-sentinel-layout-editor.css','utf8');
+const css=(fs.readFileSync('app/css/components/03a-sentinel-gibberwear-layout-editor.css', 'utf8') + fs.readFileSync('app/css/components/03b-room-drawers-respond-consent.css', 'utf8'));
 // Drawer shell: handle, backdrop, panel, close, aria
 assert.match(html,/id="safetyCheckinDrawerHandle"[^>]*aria-expanded="false"[^>]*aria-controls="safetyCheckinDrawerPanel"/);
 assert.match(html,/id="safetyCheckinDrawerHandle"[^>]*data-sx-sex-only/,'handle Sex-only');
@@ -30,7 +30,7 @@ assert(wire.includes('sxLeftDrawers'),'shared mutual-exclusion set');
 // Due/missed lights the handle; empty states explain themselves
 assert(checkin.includes('renderCheckinDrawerAttention')&&checkin.includes('is-attention'));
 assert(html.includes('Check-ins are off.')&&html.includes('No post-scene check-ins recorded yet.')&&html.includes('Not ready yet'));
-assert.match(css,/\.checkin-drawer-handle\{top:calc\(46% \+ 496px\)/);
+assert.match(css,/\.checkin-drawer-handle\{top:83\.33dvh\}/); // handle ladder: check-in is the last (83.33dvh) rung
 assert.match(css,/\.checkin-drawer-handle\.is-attention/);
 assert.match(css,/\.checkin-drawer-handle\[hidden\]/);
 console.log('checkin-drawer ok');

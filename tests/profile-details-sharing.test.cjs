@@ -13,8 +13,8 @@ c=api.normalizeShareConsent({audience:'group',veiled:true,detailFields:['about']
 assert.deepStrictEqual(c.detailFields,[],'Veil clears details');
 c=api.normalizeShareConsent({audience:'private',detailFields:['about']},null);
 assert.deepStrictEqual(c.detailFields,[],'private clears details');
-const room=fs.readFileSync(path.join(__dirname,'..','app/js/modules/10h-sentinel-room.js'),'utf8')
-  +fs.readFileSync(path.join(__dirname,'..','app/js/modules/10h2-sentinel-agenda.js'),'utf8'); // seam 3: agenda/focus moved out
+const room=require('./helpers/family-source.cjs').roomSource()
+  +(fs.readFileSync(path.join(__dirname,'..', 'app/js/modules/10h2a-sentinel-agenda-core.js'),'utf8') + fs.readFileSync(path.join(__dirname,'..', 'app/js/modules/10h2b-sentinel-agenda-markers.js'),'utf8') + fs.readFileSync(path.join(__dirname,'..', 'app/js/modules/10h2d-sentinel-agenda-preview.js'),'utf8') + fs.readFileSync(path.join(__dirname,'..', 'app/js/modules/10h2c-sentinel-agenda-suggested.js'),'utf8') + fs.readFileSync(path.join(__dirname,'..', 'app/js/modules/10h2e-sentinel-agenda-protocol-config.js'),'utf8') + (fs.readFileSync(path.join(__dirname,'..', 'app/js/modules/10h2a-sentinel-agenda-core.js'),'utf8') + fs.readFileSync(path.join(__dirname,'..', 'app/js/modules/10h2b-sentinel-agenda-markers.js'),'utf8') + fs.readFileSync(path.join(__dirname,'..', 'app/js/modules/10h2d-sentinel-agenda-preview.js'),'utf8') + fs.readFileSync(path.join(__dirname,'..', 'app/js/modules/10h2c-sentinel-agenda-suggested.js'),'utf8') + fs.readFileSync(path.join(__dirname,'..', 'app/js/modules/10h2e-sentinel-agenda-protocol-config.js'),'utf8') + fs.readFileSync(path.join(__dirname,'..', 'app/js/modules/10h2-sentinel-agenda.js'),'utf8'))); // seam 3: agenda/focus moved out
 assert(room.includes('data-room-share-detail'),'per-field UI');
 assert(room.includes('participants.profiles'),'facilitator prompt reads profiles');
 assert(room.includes('details: i === 0 ? ownProfileDetails(consent)'),'snapshot carries consented details');
@@ -22,6 +22,9 @@ assert(room.includes('details: i === 0 ? ownProfileDetails(consent)'),'snapshot 
 const lib=fs.readFileSync(path.join(__dirname,'..','site-tree/public_html/mcp/lib.php'),'utf8')
     + "\n" + fs.readFileSync(path.join(__dirname,'..','site-tree/public_html/mcp/lib-oauth.php'),'utf8')
     + "\n" + fs.readFileSync(path.join(__dirname,'..','site-tree/public_html/mcp/lib-rooms.php'),'utf8')
+    + "\n" + fs.readFileSync(path.join(__dirname,'..','site-tree/public_html/mcp/lib-rooms-setup.php'),'utf8')
+    + "\n" + fs.readFileSync(path.join(__dirname,'..','site-tree/public_html/mcp/lib-rooms-sync.php'),'utf8')
+    + "\n" + fs.readFileSync(path.join(__dirname,'..','site-tree/public_html/mcp/lib-rooms-host.php'),'utf8')
     + "\n" + fs.readFileSync(path.join(__dirname,'..','site-tree/public_html/mcp/lib-ratings.php'),'utf8');
 assert(lib.includes("'profiles' => $profiles"),'server keeps sanitized profiles');
 console.log('profile-details-sharing PASS');

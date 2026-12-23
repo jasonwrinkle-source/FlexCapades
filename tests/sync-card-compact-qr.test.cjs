@@ -10,8 +10,8 @@ const zlib = require("node:zlib");
 const assert = require("node:assert/strict");
 
 
-const syncCardSrc = readFileSync("app/js/modules/06c0-sync-card.js", "utf8");
-const shareSrc = readFileSync("app/js/modules/05c-share-qr.js", "utf8");
+const syncCardSrc = (readFileSync("app/js/modules/06c0a-sync-card-parse-merge.js", "utf8") + readFileSync("app/js/modules/06c0b-sync-card-serialize-converter.js", "utf8"));
+const shareSrc = (readFileSync("app/js/modules/05ca-share-qr-codec.js", "utf8") + readFileSync("app/js/modules/05cb-share-export-card.js", "utf8"));
 const compactStart = syncCardSrc.indexOf('if ("compact" === e) return this.validate("compact", function(');
 assert.ok(compactStart >= 0, "compact serializer located");
 const compactFnStart = syncCardSrc.indexOf("function(", compactStart);

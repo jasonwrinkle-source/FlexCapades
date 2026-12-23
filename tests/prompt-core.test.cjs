@@ -118,7 +118,7 @@ test("cartography look-back: one direction, one contract, one appendix", () => {
     });
     // Extract the look-back builder the way the cartography
     // validation harness does; its shared pieces resolve via SX.
-    const src = readFileSync("app/js/modules/05b4-conversational-cartography.js", "utf8");
+    const src = readFileSync("app/js/modules/05b4a-cartography-scope-start.js", "utf8") + readFileSync("app/js/modules/05b4b-cartography-answer-lookback.js", "utf8");
     const extract = (name) => {
         const s = src.indexOf(`function ${name}(`);
         assert.ok(s >= 0, name);
@@ -146,9 +146,9 @@ test("cartography look-back: one direction, one contract, one appendix", () => {
 });
 
 test("Scribe and Setter surfaces read the core, keep no copies", () => {
-    const scribePrompts = readFileSync("app/js/modules/05b2-scribe-prompts.js", "utf8");
-    const setter = readFileSync("app/js/modules/05d-scene-setter.js", "utf8");
-    const scribe = readFileSync("app/js/modules/05b-scribe.js", "utf8");
+    const scribePrompts = (readFileSync("app/js/modules/05b2a-scribe-pole-encounter-text.js", "utf8") + readFileSync("app/js/modules/05b2b-scribe-composers-match-data.js", "utf8") + readFileSync("app/js/modules/05b2c-scribe-research-finishers.js", "utf8"));
+    const setter = (readFileSync("app/js/modules/05da-setter-plan.js", "utf8") + readFileSync("app/js/modules/05db-operation-stance.js", "utf8") + readFileSync("app/js/modules/05dc-zero-profile-setter.js", "utf8") + readFileSync("app/js/modules/05dd-steward-prompt.js", "utf8"));
+    const scribe = (readFileSync("app/js/modules/05ba-scribe-cast-match.js", "utf8") + readFileSync("app/js/modules/05bb-scribe-match-data.js", "utf8") + readFileSync("app/js/modules/05bc-scribe-prompt-dialog.js", "utf8"));
     assert.ok(scribePrompts.includes("window.SX.SX_INDABA_COPY.steelman"));
     assert.ok(scribePrompts.includes("window.SX.sxCompactVoiceInstructionText()"));
     assert.ok(setter.includes('sxFullMapInstructionText("setter-plan")'));
@@ -173,8 +173,8 @@ test("bundle loads the core before its consumers", () => {
     const bundle = readFileSync("app/data/build-bundle.py", "utf8");
     const coreAt = bundle.indexOf('"05b0b-prompt-core.js"');
     assert.ok(coreAt > 0);
-    for (const consumer of ['"05b3-map-talk.js"', '"05b4-conversational-cartography.js"',
-        '"05b5-interview-me.js"', '"05b-scribe.js"', '"05d-scene-setter.js"']) {
+    for (const consumer of ['"05b3a-zero-profile-selection.js"', '"05b4a-cartography-scope-start.js"', '"05b4b-cartography-answer-lookback.js"',
+        '"05b5-interview-me.js"', '"05ba-scribe-cast-match.js"', '"05bb-scribe-match-data.js"', '"05bc-scribe-prompt-dialog.js"', '"05da-setter-plan.js"']) {
         assert.ok(coreAt < bundle.indexOf(consumer), consumer);
     }
 });

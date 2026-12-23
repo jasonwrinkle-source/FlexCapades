@@ -4,7 +4,10 @@
    through forwarding accessors, so SX.<name> and window.__<name> are always
    the same live slot (reads and writes either way stay in sync). New code
    should use SX.<name>; existing call sites migrate incrementally, and a
-   global may only be retired once no window.__ reference to it remains. */
+   global may only be retired once no window.__ reference to it remains.
+   Phase 4 freeze (2026-12-22): the legacy global surface is inventoried
+   in docs/collaboration/COUPLING-INVENTORY.md and gated by
+   tests/coupling-freeze.test.cjs — no new window.__ names or writers. */
 (function() {
     if (typeof window === "undefined") return;
     var SX = window.SX || window.SexcapadesEngine || {};

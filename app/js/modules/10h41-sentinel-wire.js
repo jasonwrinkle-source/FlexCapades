@@ -105,9 +105,13 @@
         var setSplitSettings = deps.setSplitSettings;
         var setVoiceRemember = deps.setVoiceRemember;
         var setupVoice = deps.setupVoice;
+        var setVoiceTransport = deps.setVoiceTransport;
+        var setDiscordVoiceChoice = deps.setDiscordVoiceChoice;
+        var setLivekitVoiceChoice = deps.setLivekitVoiceChoice;
         var shareCarrybackThemes = deps.shareCarrybackThemes;
         var signalUndiscussedReasons = deps.signalUndiscussedReasons;
         var startBreakout = deps.startBreakout;
+        var moveBreakoutSeat = deps.moveBreakoutSeat;
         var startPairVoice = deps.startPairVoice;
         var startRoomQrScan = deps.startRoomQrScan;
         var status = deps.status;
@@ -199,19 +203,518 @@
         card.querySelector("[data-room-qr-scan]").addEventListener("click", function () {
             startRoomQrScan(card);
         });
+        /* Enter sends, Shift+Enter newline in Respond
+           compose fields (Jason, 2026-12-23 00:26).
+           IME composition Enter confirms the candidate,
+           never sends. Moment because-text has three
+           marker choices, so Enter there only moves
+           focus to them — it cannot choose for you. */
+        card.addEventListener("keydown", function (ev) {
+            if (!ev.target || !ev.target.matches) return;
+            if (ev.key !== "Enter" || ev.shiftKey ||
+                    ev.isComposing || ev.keyCode === 229)
+                return;
+            var sendSel =
+                ev.target.matches("[data-room-facilitator-text]")
+                    ? "[data-room-send-message]"
+                : ev.target.matches("[data-flow-commitment-text]")
+                    ? "[data-flow-record-commitment]"
+                : ev.target.matches("[data-carryback-text]")
+                    ? "[data-carryback-add]"
+                : ev.target.matches("[data-decision-input-text]")
+                    ? "[data-decision-input-send]"
+                : null;
+            if (sendSel) {
+                var btn = card.querySelector(sendSel);
+                if (btn && !btn.disabled) {
+                    ev.preventDefault();
+                    btn.click();
+                }
+                return;
+            }
+            if (ev.target.matches("[data-conv-changed-text]")) {
+                var first = card.querySelector(
+                    "[data-conv-changed]");
+                if (first) {
+                    ev.preventDefault();
+                    first.focus();
+                }
+            }
+        });
         card.addEventListener("input", function (ev) {
-            if (ev.target && ev.target.matches &&
-                ev.target.matches("[data-carryback-text]") && ui.session) {
+            if (!ev.target || !ev.target.matches) return;
+            if (ev.target.matches("[data-carryback-text]") && ui.session) {
                 ui.session._carrybackDraft = ev.target.value;
+            }
+            /* LiveKit setup draft: keep typed values across
+               re-renders/tab changes (memory only). */
+            var lkField = ev.target.matches("[data-room-voice-lk-url]")
+                ? "url" : ev.target.matches("[data-room-voice-lk-key]")
+                ? "key" : ev.target.matches("[data-room-voice-lk-secret]")
+                ? "secret" : ev.target.matches("[data-room-voice-key]")
+                ? "hostKey" : null;
+            if (lkField) {
+                if (!ui._lkSetupDraft)
+                    ui._lkSetupDraft = { open: false, url: "",
+                        key: "", secret: "", hostKey: null };
+                ui._lkSetupDraft[lkField] = ev.target.value;
+                if (lkField !== "hostKey")
+                    ui._lkSetupDraft.open = true;
             }
         });
         card.addEventListener("toggle", function (ev) {
+            if (ev.target && ev.target.matches &&
+                ev.target.matches("[data-room-voice-lk-setup]")) {
+                if (!ui._lkSetupDraft)
+                    ui._lkSetupDraft = { open: false, url: "",
+                        key: "", secret: "", hostKey: null };
+                ui._lkSetupDraft.open = !!ev.target.open;
+            }
             if (ev.target && ev.target.matches &&
                 ev.target.matches("[data-room-facilitator-disclosure]")) {
                 try { sxLocalStore().set("sxFacilitatorDisclosureOpen",
                     ev.target.open ? "1" : "0"); } catch (e) { /* storage unavailable */ }
             }
         }, true);
+        /* Morphing copy button, shared role-aware path
+           (Jason, 2026-12-22): host copies the facilitator
+           prompt (copyMcpPrompt, which opens Session only
+           on a successful copy); audience copies the
+           personal-agent invite and likewise lands on
+           Session only when the copy succeeds. Blocked
+           clipboard: manual fallback shows in place and
+           nothing switches away from it. */
+        function switchToSessionView() {
+            var nav = document.querySelector(
+                '[data-view-target="safety"]');
+            if (nav && nav.getAttribute("aria-checked") !==
+                    "true") nav.click();
+        }
+        function copyAgentPrompt(role, root, btn) {
+            if (role !== "audience")
+                return copyMcpPrompt(root, btn);
+            var bs = ui.session;
+            var prompt = "Join FlexCapades room " +
+                (bs ? bs.code : "") +
+                " as my agent PARTICIPANT (not facilitator, not co-host), " +
+                "beside my seat " + (bs ? bs.me : "") +
+                ". Connect the Capades MCP connector and call life_group with " +
+                "action=agent_ready, room_code=" +
+                (bs ? bs.code : "") + ", seat_id=" +
+                (bs ? bs.me : "") + ", name=" +
+                (bs ? (bs.name || "participant") : "") +
+                " to signal readiness. Stay silent unless addressed; " +
+                "never relay Veiled or private content.";
+            var blocked = function () {
+                var fb = root && root.querySelector
+                    ? root.querySelector(
+                        "[data-room-agent-fallback]")
+                    : null;
+                if (!fb && card.querySelector)
+                    fb = card.querySelector(
+                        "[data-room-agent-fallback]");
+                if (fb) {
+                    fb.value = prompt;
+                    fb.hidden = false;
+                    if (fb.select) fb.select();
+                }
+                status("Clipboard copy blocked — the " +
+                    "personal-agent invite is shown below; " +
+                    "copy it manually. Staying here so " +
+                    "you do not lose it.", true);
+                return { copied: false, text: prompt };
+            };
+            if (typeof navigator !== "undefined" &&
+                    navigator.clipboard &&
+                    navigator.clipboard.writeText) {
+                return navigator.clipboard
+                    .writeText(prompt).then(function () {
+                        status("Agent invite copied — " +
+                            "paste it to your agent.");
+                        switchToSessionView();
+                        return { copied: true,
+                            text: prompt };
+                    }).catch(blocked);
+            }
+            return Promise.resolve(blocked());
+        }
+        /* Stager Connect chat AI (Jason, 2026-12-22):
+           host setup buttons render in Stager, outside
+           this card, so clicks are document-delegated
+           and scoped to the Stager slot. Same copy/stop
+           paths the in-card buttons used; the slot is
+           passed as the card so the manual-copy fallback
+           box is the Stager one. Session keeps only the
+           live status line. */
+        if (!ui._stagerConnectWired) {
+            ui._stagerConnectWired = true;
+            document.addEventListener("click", function (ev) {
+                var t = ev.target;
+                if (!t || !t.closest) return;
+                var slot = t.closest(
+                    "[data-group-connect-ai]");
+                if (!slot) return;
+                var copyBtn = t.closest(
+                    "[data-room-mcp-copy]," +
+                    "[data-room-interview-me]");
+                if (copyBtn) {
+                    copyAgentPrompt("host", slot, copyBtn);
+                    return;
+                }
+                var agentBtn = t.closest(
+                    "[data-room-bring-agent-copy]");
+                if (agentBtn) {
+                    copyAgentPrompt("audience", slot,
+                        agentBtn);
+                    return;
+                }
+                if (t.closest("[data-room-mcp-stop]")) {
+                    closeMcpBindingServer();
+                    stopMcpBinding("Chat AI disconnected " +
+                        "by the host. The room itself " +
+                        "stays open.");
+                }
+            });
+        }
+        /* Stager People full-roster moderation (Jason,
+           2026-12-22 22:16): the same moderation
+           actions Session's scoped list uses, rendered
+           in Stager outside this card, so clicks and
+           the co-host checkbox are document-delegated
+           and scoped to the presence slot. No new
+           powers; Session keeps urgent/recent only. */
+        if (!ui._stagerPeopleWired) {
+            ui._stagerPeopleWired = true;
+            document.addEventListener("click", function (ev) {
+                var t = ev.target;
+                if (!t || !t.closest || !ui.session) return;
+                if (!t.closest("[data-group-live-presence]")) return;
+                var btn;
+                if ((btn = t.closest("[data-room-reject]"))) {
+                    rejectMember(btn.getAttribute("data-room-reject"));
+                } else if ((btn = t.closest("[data-room-enroll-device]"))) {
+                    if (ui.session.role === "host")
+                        ui.session.enrollMemberDevice(
+                            btn.getAttribute("data-room-enroll-device"));
+                } else if ((btn = t.closest("[data-room-invite-roster]"))) {
+                    if (!inviteRosterMember(ui.session,
+                            btn.getAttribute("data-room-invite-roster")))
+                        status("Could not add that profile to this roster.", true);
+                    renderLive(true);
+                } else if ((btn = t.closest("[data-room-mod-mute]"))) {
+                    var muteId = btn.getAttribute("data-room-mod-mute");
+                    if (ui.session.floor && ui.session.floor.holder &&
+                        ui.session.floor.holder.id === muteId)
+                        handleFloorIntent("release", muteId);
+                    sendWhisper(muteId, "\uD83D\uDD07 Muted by the moderator — your microphone is off. You can unmute yourself.", false);
+                } else if ((btn = t.closest("[data-room-mod-nudge]"))) {
+                    var parts = String(btn.getAttribute(
+                        "data-room-mod-nudge") || "").split("|");
+                    sendWhisper(parts[0], parts.slice(1).join("|"), false);
+                    status("Silent nudge sent — only they see it.");
+                } else if ((btn = t.closest("[data-room-followup-speaker]"))) {
+                    openMessageTo(ui.session,
+                        btn.getAttribute("data-room-followup-speaker"));
+                    var nav = document.querySelector(
+                        '[data-view-target="safety"]');
+                    if (nav && nav.getAttribute("aria-checked") !== "true")
+                        nav.click();
+                }
+            });
+            document.addEventListener("change", function (ev) {
+                var t = ev.target;
+                if (!t || !t.closest || !ui.session) return;
+                if (!t.closest("[data-group-live-presence]")) return;
+                if (t.matches && t.matches("[data-room-cohost]")) {
+                    var seatId = t.getAttribute("data-room-cohost");
+                    var ids = hostAssignmentOf(ui.session).cohostSeatIds
+                        .filter(function (id) { return id !== seatId; });
+                    if (t.checked) ids.push(seatId);
+                    setHostAssignment(ids);
+                }
+            });
+        }
+        /* Stager voice setup (Jason, 2026-12-22): setup,
+           voice selectors, and Steward brain/BYOK render in
+           Stager, outside this card, so their handlers are
+           document-delegated and scoped to the Stager slot.
+           BYOK management opens the shared ai-keys dialog
+           Setter/Scribe use — one key store, no duplicate.
+           Pickers/brain save on this device pre-room;
+           Save/Enable LiveKit need a started host room. */
+        if (!ui._stagerVoiceWired) {
+            ui._stagerVoiceWired = true;
+            var stagerRoot = function (ev) {
+                return ev.target && ev.target.closest
+                    ? ev.target.closest(
+                        "[data-group-voice-setup]") : null;
+            };
+            var stagerStatus = function (msg) {
+                status(msg);
+                var el = document.querySelector(
+                    "[data-group-status]");
+                if (el) el.textContent = msg;
+            };
+            var stagerRerender = function (root) {
+                var api = window.SX &&
+                    window.SX.sxSentinelRoom;
+                if (!root || !api || !api.voiceSetupHtml)
+                    return;
+                var sess = ui.session;
+                var host = sess && sess.role === "host"
+                    ? sess : null;
+                var lost = !!(host &&
+                    api.voiceHostSessionLost &&
+                    api.voiceHostSessionLost(host,
+                        api.normalizeVoiceDescriptor &&
+                        api.normalizeVoiceDescriptor(
+                            host.voice)));
+                root.innerHTML = api.voiceSetupHtml(lost,
+                    !!(host && host.voice && !lost), "",
+                    host, !!host, { stager: true });
+            };
+            document.addEventListener("input", function (ev) {
+                if (!stagerRoot(ev) || !ev.target.matches)
+                    return;
+                var f = ev.target.matches(
+                        "[data-room-voice-lk-url]") ? "url"
+                    : ev.target.matches(
+                        "[data-room-voice-lk-key]") ? "key"
+                    : ev.target.matches(
+                        "[data-room-voice-lk-secret]")
+                        ? "secret"
+                    : ev.target.matches("[data-room-voice-key]")
+                        ? "hostKey" : null;
+                if (!f) return;
+                if (!ui._lkSetupDraft)
+                    ui._lkSetupDraft = { open: false, url: "",
+                        key: "", secret: "", hostKey: null };
+                ui._lkSetupDraft[f] = ev.target.value;
+                if (f !== "hostKey")
+                    ui._lkSetupDraft.open = true;
+            });
+            document.addEventListener("toggle", function (ev) {
+                if (!stagerRoot(ev) || !ev.target.matches ||
+                        !ev.target.matches(
+                            "[data-room-voice-lk-setup]"))
+                    return;
+                if (!ui._lkSetupDraft)
+                    ui._lkSetupDraft = { open: false, url: "",
+                        key: "", secret: "", hostKey: null };
+                ui._lkSetupDraft.open = !!ev.target.open;
+            }, true);
+            document.addEventListener("click", function (ev) {
+                var root = stagerRoot(ev);
+                var t = ev.target;
+                if (!root || !t || !t.matches) return;
+                if (t.matches("[data-room-steward-byok-manage]")) {
+                    var byokCur = parseStewardByok(
+                        stewardModelChoice());
+                    var provSel = document.getElementById(
+                        "aiKeyProvider");
+                    if (provSel && byokCur)
+                        provSel.value = byokCur.provider;
+                    ui._stewardByokBroker = null;
+                    if (window.SX.sxOpenAiKeyDialog)
+                        window.SX.sxOpenAiKeyDialog();
+                    return;
+                }
+                if (t.matches("[data-room-voice-transport]")) {
+                    ev.preventDefault();
+                    setVoiceTransport(t.getAttribute(
+                        "data-room-voice-transport"));
+                    stagerRerender(root);
+                    return;
+                }
+                if (t.matches("[data-room-voice-enable]")) {
+                    ev.preventDefault();
+                    if (!ui.session ||
+                            ui.session.role !== "host") {
+                        stagerStatus("Start the room first — " +
+                            "then Enable LiveKit voice here.");
+                        return;
+                    }
+                    ui._voiceOptOutRoom = null;
+                    enableVoice(root);
+                    return;
+                }
+                if (t.matches(
+                        "[data-room-voice-setup-submit]")) {
+                    if (!ui.session ||
+                            ui.session.role !== "host") {
+                        stagerStatus("Start the room first — " +
+                            "then Save LiveKit here. Your " +
+                            "typed details stay in this form.");
+                        return;
+                    }
+                    setupVoice(root);
+                    return;
+                }
+                if (t.matches("[data-room-voice-reveal]")) {
+                    var which = t.getAttribute(
+                        "data-room-voice-reveal");
+                    if (!ui._voiceReveal)
+                        ui._voiceReveal = {};
+                    ui._voiceReveal[which] =
+                        !ui._voiceReveal[which];
+                    var field = root.querySelector(
+                        which === "host"
+                            ? "[data-room-voice-key]"
+                            : "[data-room-voice-lk-secret]");
+                    if (field) {
+                        if (which === "host")
+                            field.style.webkitTextSecurity =
+                                ui._voiceReveal[which]
+                                    ? "none" : "disc";
+                        else field.type =
+                            ui._voiceReveal[which]
+                                ? "text" : "password";
+                        field.focus();
+                    }
+                    t.setAttribute("aria-pressed",
+                        ui._voiceReveal[which]
+                            ? "true" : "false");
+                    return;
+                }
+                if (t.matches("[data-room-voice-key-copy]")) {
+                    var out = root.querySelector(
+                        "[data-room-voice-key-out]");
+                    if (out && out.value &&
+                            navigator.clipboard) {
+                        navigator.clipboard.writeText(
+                            out.value).then(function () {
+                            stagerStatus("Host voice key " +
+                                "copied. Save it in your " +
+                                "password manager.");
+                        }).catch(function () {
+                            out.select(); });
+                    } else if (out) out.select();
+                    return;
+                }
+                if (t.matches("[data-room-voice-key-forget]")) {
+                    forgetVoiceHostKey();
+                    if (ui._lkSetupDraft)
+                        ui._lkSetupDraft.hostKey = "";
+                    var keyInput = root.querySelector(
+                        "[data-room-voice-key]");
+                    if (keyInput) keyInput.value = "";
+                    var rememberBox = root.querySelector(
+                        "[data-room-voice-remember]");
+                    if (rememberBox)
+                        rememberBox.checked = false;
+                    stagerStatus("Host voice key forgotten " +
+                        "on this device.");
+                    return;
+                }
+            });
+            document.addEventListener("change", function (ev) {
+                var root = stagerRoot(ev);
+                var t = ev.target;
+                if (!root || !t || !t.matches) return;
+                if (t.matches("[data-room-discord-voice]")) {
+                    var role = t.getAttribute(
+                        "data-room-discord-voice");
+                    setDiscordVoiceChoice(role, t.value);
+                    stagerStatus((role === "steward"
+                        ? "Steward" : "Facilitator") +
+                        " Discord voice: " +
+                        t.options[t.selectedIndex].text +
+                        " — next spoken line.");
+                    return;
+                }
+                if (t.matches("[data-room-livekit-voice]")) {
+                    var lkRole = t.getAttribute(
+                        "data-room-livekit-voice");
+                    setLivekitVoiceChoice(lkRole, t.value);
+                    stagerStatus((lkRole === "steward"
+                        ? "Steward" : "Facilitator") +
+                        " LiveKit voice: " +
+                        t.options[t.selectedIndex].text +
+                        " — next spoken line.");
+                    return;
+                }
+                if (t.matches("[data-room-steward-model]")) {
+                    if (t.value === "__custom__") {
+                        if (!parseStewardByok(
+                                stewardModelChoice())) {
+                            var rem = rememberedStewardByok();
+                            if (rem) {
+                                setStewardModelChoice(
+                                    stewardByokChoice(
+                                        rem.provider,
+                                        rem.model));
+                            } else {
+                                var core =
+                                    window.SX.sxAiByokCore;
+                                var prov = "gemini";
+                                try {
+                                    var saved = sxLocalStore()
+                                        .get("sx_ai_provider");
+                                    if (saved && core &&
+                                            core.isKnownProvider(
+                                                saved))
+                                        prov = saved;
+                                } catch (e) { /* default */ }
+                                setStewardModelChoice(
+                                    stewardByokChoice(prov,
+                                        core.defaultModelFor(
+                                            prov)));
+                            }
+                        }
+                        stagerStatus("BYOK brain: pick " +
+                            "provider and model — generation " +
+                            "uses your shared ai-keys broker " +
+                            "keys (same as Setter/Scribe).");
+                    } else {
+                        setStewardModelChoice(t.value);
+                        stagerStatus("Steward brain: " +
+                            (t.value || "worker default") +
+                            " — applies to the next reply.");
+                    }
+                    stagerRerender(root);
+                    return;
+                }
+                if (t.matches(
+                        "[data-room-steward-byok-provider]") ||
+                        t.matches(
+                        "[data-room-steward-byok-model]")) {
+                    var wrap = t.closest(
+                        "[data-room-steward-model-wrap]");
+                    var provEl = wrap && wrap.querySelector(
+                        "[data-room-steward-byok-provider]");
+                    var modEl = wrap && wrap.querySelector(
+                        "[data-room-steward-byok-model]");
+                    var core1 = window.SX.sxAiByokCore;
+                    var prov1 = provEl ? provEl.value
+                        : "anthropic";
+                    var mod1 = t.matches(
+                        "[data-room-steward-byok-model]")
+                        ? t.value
+                        : core1.defaultModelFor(prov1);
+                    setStewardModelChoice(
+                        stewardByokChoice(prov1, mod1));
+                    stagerStatus("Steward brain: BYOK " +
+                        prov1 + " " + mod1 +
+                        " via shared ai-keys broker — " +
+                        "next reply.");
+                    stagerRerender(root);
+                    return;
+                }
+                if (t.matches("[data-room-voice-remember]")) {
+                    var voiceKeyInput = root.querySelector(
+                        "[data-room-voice-key]");
+                    setVoiceRemember(!!t.checked,
+                        voiceKeyInput
+                            ? voiceKeyInput.value.trim() : "");
+                    stagerStatus(t.checked
+                        ? "Host voice key will be remembered " +
+                          "on this device."
+                        : "Host voice key removed from " +
+                          "this device.");
+                    return;
+                }
+            });
+        }
         var agendaSlotEl = document.getElementById("gwRoomAgendaSlot");
         if (agendaSlotEl && !agendaSlotEl._sxWired) {
             agendaSlotEl._sxWired = true;
@@ -221,28 +724,6 @@
                 handleAgendaControlClick(t);
             });
         }
-        card.addEventListener("click", function (ev) {
-            var slot = ev.target && ev.target.closest
-                ? ev.target.closest("[data-room-join-qr-top]") : null;
-            if (!slot) return;
-            var enlarged = slot.classList.toggle("is-enlarged");
-            var btn = slot.querySelector(".sx-room-qr-btn");
-            if (btn) {
-                btn.setAttribute("aria-expanded", enlarged ? "true" : "false");
-                btn.setAttribute("aria-label", enlarged
-                    ? "Shrink the QR code to join this room"
-                    : "Enlarge the QR code to join this room");
-            }
-        });
-        document.addEventListener("keydown", function (ev) {
-            if (ev.key !== "Escape" && ev.key !== "Esc") return;
-            var slot = card.querySelector("[data-room-join-qr-top].is-enlarged");
-            if (slot) {
-                slot.classList.remove("is-enlarged");
-                var btn = slot.querySelector(".sx-room-qr-btn");
-                if (btn) { btn.setAttribute("aria-expanded", "false"); btn.focus(); }
-            }
-        });
         card.querySelector("[data-room-qr-stop]").addEventListener("click", function () {
             stopRoomQrScan(card);
             status("Camera stopped.");
@@ -359,7 +840,7 @@
                 void fill.offsetWidth;
                 fill.style.width = "100%";
             }
-            reviewPress.timer = setTimeout(function () {
+            reviewPress.timer = /* raw timer: press-and-hold latch, cleared on release */ setTimeout(function () {
                 endReviewPress(true);
             }, REVIEW_LONG_PRESS_MS);
         });
@@ -422,28 +903,43 @@
             document.addEventListener("pointermove", move);
             document.addEventListener("pointerup", up);
         });
-        card.addEventListener("click", function (ev) {
-            var t = ev.target;
-            /* No Scribe-form / Setter / Carry branches here
-               (Phase 1, 2026-12-21): those controls' one homes
-               are Scribe, Setter, and Stager respectively; their
-               buttons never render in the Session card, so the
-               branches were dead. Carry is wired in Stager
-               (10g), where its buttons render. */
-            if (t.matches("[data-room-facilitator-mode]")) {
+        /* Card click dispatch (2026-12-22): declarative
+           action map replacing the former if/else-if chain,
+           in the EXACT former branch order. Each entry is
+           [selector, handler]: when t.matches(selector) the
+           handler runs and dispatch stops. A [null, step]
+           entry is a custom step in sequence (the session
+           gate, agenda controls, the reason chip, and the
+           two closest() branches): it returns true to stop
+           dispatch, false to fall through to the next entry.
+           No former branch fell through to a later one: the
+           pre-gate and early branches all returned, and the
+           rest was one mutually exclusive else-if chain with
+           nothing after it, so a matched handler always
+           stops. Handler bodies are the former branch bodies
+           verbatim; card is captured from wire(), and ev/t
+           are the click's event and target.
+           No Scribe-form / Setter / Carry branches here
+           (Phase 1, 2026-12-21): those controls' one homes
+           are Scribe, Setter, and Stager respectively; their
+           buttons never render in the Session card, so the
+           branches were dead. Carry is wired in Stager
+           (10g), where its buttons render. */
+        var clickActions = [
+            ["[data-room-facilitator-mode]", function (ev, t) {
                 var fm = t.getAttribute("data-room-facilitator-mode");
                 if (ui.session && ui.session.role !== "host" && isCohost(ui.session)) {
                     sendCohostIntent("facilitator_mode", { mode: fm });
                 } else setFacilitatorMode(fm);
                 return;
-            }
-            if (t.matches("[data-room-confirm-join]")) { confirmJoin(card); return; }
-            if (t.matches("[data-room-go-group]")) {
+            }],
+            ["[data-room-confirm-join]", function (ev, t) { confirmJoin(card); return; }],
+            ["[data-room-go-group]", function (ev, t) {
                 if (window.SX && typeof window.SX.sxOpenScout === "function") window.SX.sxOpenScout();
                 else { var gi = document.querySelector('#viewNavMenu [data-view-target="scout"]'); if (gi) gi.click(); }
                 return;
-            }
-            if (t.matches("[data-room-steward-byok-manage]")) {
+            }],
+            ["[data-room-steward-byok-manage]", function (ev, t) {
                 var byokCur = parseStewardByok(
                     stewardModelChoice());
                 var provSel = document.getElementById(
@@ -454,28 +950,40 @@
                 if (window.SX.sxOpenAiKeyDialog)
                     window.SX.sxOpenAiKeyDialog();
                 return;
-            }
-            if (!ui.session) return;
-            if (t.matches("[data-room-rate-here]")) { setRatingParticipation(true); return; }
-            if (t.matches("[data-room-console-only]")) { setRatingParticipation(false); return; }
-            if (t.matches("[data-room-followup-speaker]")) {
+            }],
+            /* Session gate, in sequence: the four
+               entries above run without a session;
+               everything below requires one. */
+            [null, function () { return !ui.session; }],
+            ["[data-room-rate-here]", function (ev, t) { setRatingParticipation(true); return; }],
+            ["[data-room-console-only]", function (ev, t) { setRatingParticipation(false); return; }],
+            ["[data-room-all-people-stager]", function (ev, t) {
+                /* Escape hatch to full roster moderation
+                   in Stager People; switching views does
+                   not leave or end the live room. */
+                var nav = document.querySelector(
+                    '[data-view-target="scout"]');
+                if (nav) nav.click();
+                return;
+            }],
+            ["[data-room-followup-speaker]", function (ev, t) {
                 openMessageTo(ui.session,
                     t.getAttribute("data-room-followup-speaker"));
                 return;
-            }
-            if (t.matches("[data-room-private-question]")) {
+            }],
+            ["[data-room-private-question]", function (ev, t) {
                 /* Private question shortcut into the unified hub:
                    same form, Steward AI preselected. */
                 openMessageTo(ui.session, "__steward__");
                 return;
-            }
-            if (t.matches("[data-room-respond-tab]")) {
+            }],
+            ["[data-room-respond-tab]", function (ev, t) {
                 ui._respondTab =
                     t.getAttribute("data-room-respond-tab");
                 renderLive(true);
                 return;
-            }
-            if (t.matches("[data-room-sources-toggle]")) {
+            }],
+            ["[data-room-sources-toggle]", function (ev, t) {
                 ev.preventDefault(); ev.stopPropagation();
                 var panel = ui.root && ui.root.querySelector("[data-room-sources-panel]");
                 if (panel) {
@@ -498,11 +1006,9 @@
                     }
                 }
                 return;
-            }
-            if (t.matches("[data-room-signal-reasons]")) { signalUndiscussedReasons(); return; }
-            if (t.matches("[data-room-review-prev]," +
-                    "[data-room-review-next]," +
-                    "[data-room-review-live]")) {
+            }],
+            ["[data-room-signal-reasons]", function (ev, t) { signalUndiscussedReasons(); return; }],
+            ["[data-room-review-prev],[data-room-review-next],[data-room-review-live]", function (ev, t) {
                 /* Long-press already acted; swallow its click. */
                 if (Date.now() < (ui._reviewSuppressClickUntil || 0)) {
                     return;
@@ -513,121 +1019,181 @@
                         : t.matches("[data-room-review-next]")
                         ? "next" : "return-live", "tap");
                 return;
-            }
-            if (handleAgendaControlClick(t)) return;
-            if (t.matches("[data-room-ghost-confirm]")) { confirmGhost(); return; }
-            if (t.matches("[data-room-ghost-dismiss]")) { dismissGhost(); return; }
-            var reasonBtn = t.closest ? t.closest("[data-room-reason]") : null;
-            if (reasonBtn) { toggleInfluentialReason(reasonBtn); return; }
-            if (t.matches("[data-room-leave]")) leaveRoom();
-            else if (t.matches("[data-room-sync-keep]")) resolveSyncConflict(t.getAttribute("data-room-sync-keep"), false);
-            else if (t.matches("[data-room-sync-take]")) resolveSyncConflict(t.getAttribute("data-room-sync-take"), true);
-            else if (t.matches("[data-room-enroll-device]")) {
+            }],
+            /* Agenda controls: handled (truthy) stops
+               dispatch; falsy falls through. */
+            [null, function (ev, t) {
+                return handleAgendaControlClick(t);
+            }],
+            ["[data-room-ghost-confirm]", function (ev, t) { confirmGhost(); return; }],
+            ["[data-room-ghost-dismiss]", function (ev, t) { dismissGhost(); return; }],
+            /* Reason chip (closest, not matches): a hit
+               stops dispatch; no hit falls through. */
+            [null, function (ev, t) {
+                var reasonBtn = t.closest ? t.closest("[data-room-reason]") : null;
+                if (reasonBtn) { toggleInfluentialReason(reasonBtn); return true; }
+                return false;
+            }],
+            ["[data-room-leave]", function (ev, t) { leaveRoom(); }],
+            ["[data-room-sync-keep]", function (ev, t) { resolveSyncConflict(t.getAttribute("data-room-sync-keep"), false); }],
+            ["[data-room-sync-take]", function (ev, t) { resolveSyncConflict(t.getAttribute("data-room-sync-take"), true); }],
+            ["[data-room-enroll-device]", function (ev, t) {
                 if (ui.session.role === "host")
                     ui.session.enrollMemberDevice(t.getAttribute("data-room-enroll-device"));
-            }
-            else if (t.matches("[data-room-invite-roster]")) {
+            }],
+            ["[data-room-invite-roster]", function (ev, t) {
                 if (!inviteRosterMember(ui.session,t.getAttribute("data-room-invite-roster")))
                     status("Could not add that profile to this roster.",true);
                 renderLive(true);
-            }
-            else if (t.matches("[data-room-admit]")) {
+            }],
+            ["[data-room-admit]", function (ev, t) {
                 if (ui.session.role === "host") ui.session.admit(t.getAttribute("data-room-admit"));
                 else sendCohostIntent("admit", { who: t.getAttribute("data-room-admit") });
-            }
-            else if (t.matches("[data-room-reject]")) rejectMember(t.getAttribute("data-room-reject"));
-            else if (t.matches("[data-room-remove-person]")) removeRoomPerson({
+            }],
+            ["[data-room-reject]", function (ev, t) { rejectMember(t.getAttribute("data-room-reject")); }],
+            ["[data-room-remove-person]", function (ev, t) {
+                removeRoomPerson({
                 seatId: t.getAttribute("data-room-remove-person"),
                 profileUuid: t.getAttribute("data-room-remove-uuid") || null,
                 name: t.getAttribute("data-room-remove-name") });
-            else if (t.matches("[data-room-remove-staged]")) removeRoomPerson({
+            }],
+            ["[data-room-remove-staged]", function (ev, t) {
+                removeRoomPerson({
                 entryId: t.getAttribute("data-room-remove-staged"),
                 profileUuid: t.getAttribute("data-room-remove-uuid") || null,
                 name: t.getAttribute("data-room-remove-name") });
-            else if (t.matches("[data-room-use-window]")) useRoomWindow();
-            else if (t.matches("[data-room-verify-window]")) verifyRoomWindow();
-            else if (t.matches("[data-room-promote-topic]")) promoteCurrentProposedTopic();
-            else if (t.matches("[data-room-veto-topic]")) { convRecord(function (ledger) { ledger.recordProposed({ state: "vetoed" }); }); vetoCurrentProposedTopic(); }
-            else if (t.matches("[data-room-allow-config]")) allowPendingConfig();
-            else if (t.matches("[data-room-reject-config]")) rejectPendingConfig();
-            else if (t.matches("[data-room-allow-focus]")) allowPendingFocus();
-            else if (t.matches("[data-room-reject-focus]")) rejectPendingFocus();
-            else if (t.matches("[data-room-suggest-facilitator]")) {
+            }],
+            ["[data-room-use-window]", function (ev, t) { useRoomWindow(); }],
+            ["[data-room-verify-window]", function (ev, t) { verifyRoomWindow(); }],
+            ["[data-room-promote-topic]", function (ev, t) { promoteCurrentProposedTopic(); }],
+            ["[data-room-veto-topic]", function (ev, t) { convRecord(function (ledger) { ledger.recordProposed({ state: "vetoed" }); }); vetoCurrentProposedTopic(); }],
+            ["[data-room-allow-config]", function (ev, t) { allowPendingConfig(); }],
+            ["[data-room-reject-config]", function (ev, t) { rejectPendingConfig(); }],
+            ["[data-room-set-first-topic]", function (ev, t) { advance(1); }],
+            ["[data-room-allow-focus]", function (ev, t) { allowPendingFocus(); }],
+            ["[data-room-reject-focus]", function (ev, t) { rejectPendingFocus(); }],
+            ["[data-room-suggest-facilitator]", function (ev, t) {
                 var shownTid = displayedTopicId(ui.session);
                 if (shownTid) {
                     sendNudge("topic", shownTid);
                     status("Signalled: you want to talk about " + topicLabel(shownTid) + ".");
                 }
-            }
-            else if (t.matches("[data-room-nudge-stay]")) sendNudge("stay");
-            else if (t.matches("[data-room-nudge-next]")) sendNudge("next");
-            else if (t.matches("[data-room-nudge-wrapup]")) sendNudge("wrapup");
-            else if (t.matches("[data-room-nudge-topic]")) {
+            }],
+            ["[data-room-nudge-stay]", function (ev, t) { sendNudge("stay"); }],
+            ["[data-room-nudge-next]", function (ev, t) { sendNudge("next"); }],
+            ["[data-room-nudge-wrapup]", function (ev, t) { sendNudge("wrapup"); }],
+            ["[data-room-nudge-topic]", function (ev, t) {
                 var nsel = card.querySelector("[data-room-nudge-select]");
                 if (nsel && nsel.value) sendNudge("topic", nsel.value);
-            }
-            else if (t.matches("[data-room-nudge-clear]")) sendNudge("clear");
-            else if (t.matches("[data-room-repair]")) sendRepairSignal();
-            else if (t.matches("[data-room-steelman-offered]")) markSteelman("offered");
-            else if (t.matches("[data-room-steelman-completed]")) markSteelman("completed");
-            else if (t.matches("[data-room-followup-schedule]")) scheduleFollowup();
-            else if (t.matches("[data-room-followup-cancel]")) cancelFollowup(t.getAttribute("data-room-followup-cancel"));
-            else if (t.matches("[data-room-followup-return]")) recordFollowupReturn(t.getAttribute("data-room-followup-return"));
-            else if (t.matches("[data-room-pause]")) sendPauseRequest("pause");
-            else if (t.matches("[data-room-resume]")) sendPauseRequest("resume");
-            else if (t.matches("[data-room-breakout-start]")) startBreakout();
-            else if (t.matches("[data-room-breakout-reconvene]")) reconveneBreakout();
-            else if (t.matches("[data-room-breakout-copy]")) copyMcpPrompt(card, t);
-            else if (t.matches("[data-room-canonical-offer]")) offerCanonicalCandidates();
-            else if (t.matches("[data-room-canonical-copy]")) copyCanonicalPacket(card);
-            else if (t.matches("[data-room-voice-enable]")) {
+            }],
+            ["[data-room-nudge-clear]", function (ev, t) { sendNudge("clear"); }],
+            ["[data-room-repair]", function (ev, t) { sendRepairSignal(); }],
+            ["[data-room-steelman-offered]", function (ev, t) { markSteelman("offered"); }],
+            ["[data-room-steelman-completed]", function (ev, t) { markSteelman("completed"); }],
+            ["[data-room-followup-schedule]", function (ev, t) { scheduleFollowup(); }],
+            ["[data-room-followup-cancel]", function (ev, t) { cancelFollowup(t.getAttribute("data-room-followup-cancel")); }],
+            ["[data-room-followup-return]", function (ev, t) { recordFollowupReturn(t.getAttribute("data-room-followup-return")); }],
+            ["[data-room-pause]", function (ev, t) { sendPauseRequest("pause"); }],
+            ["[data-room-resume]", function (ev, t) { sendPauseRequest("resume"); }],
+            ["[data-room-breakout-start]", function (ev, t) { startBreakout(); }],
+            ["[data-room-breakout-reconvene]", function (ev, t) { reconveneBreakout(); }],
+            ["[data-room-breakout-copy]", function (ev, t) { copyMcpPrompt(card, t); }],
+            ["[data-room-canonical-offer]", function (ev, t) { offerCanonicalCandidates(); }],
+            ["[data-room-canonical-copy]", function (ev, t) { copyCanonicalPacket(card); }],
+            ["[data-room-voice-enable]", function (ev, t) {
                 /* Button lives in the LiveKit disclosure header
                    row; clicking it must enable, not toggle. */
                 ev.preventDefault(); ev.stopPropagation();
                 ui._voiceOptOutRoom = null; enableVoice(card);
-            }
-            else if (t.matches("[data-room-voice-disable]")) disableVoice();
-            else if (t.matches("[data-room-voice-setup-submit]")) setupVoice(card);
-            else if (t.matches("[data-room-voice-key-copy]")) {
+            }],
+            ["[data-room-voice-disable]", function (ev, t) { disableVoice(); }],
+            ["[data-room-voice-setup-submit]", function (ev, t) { setupVoice(card); }],
+            ["[data-room-voice-transport]", function (ev, t) {
+                ev.preventDefault(); ev.stopPropagation();
+                setVoiceTransport(
+                    t.getAttribute("data-room-voice-transport"));
+            }],
+            ["[data-room-voice-reveal]", function (ev, t) {
+                var which = t.getAttribute("data-room-voice-reveal");
+                if (!ui._voiceReveal) ui._voiceReveal = {};
+                ui._voiceReveal[which] = !ui._voiceReveal[which];
+                var field = card.querySelector(which === "host"
+                    ? "[data-room-voice-key]"
+                    : "[data-room-voice-lk-secret]");
+                if (field) {
+                    if (which === "host")
+                        field.style.webkitTextSecurity =
+                            ui._voiceReveal[which] ? "none" : "disc";
+                    else field.type = ui._voiceReveal[which]
+                        ? "text" : "password";
+                    field.focus();
+                }
+                t.setAttribute("aria-pressed",
+                    ui._voiceReveal[which] ? "true" : "false");
+                renderLive(true);
+                var again = card.querySelector(which === "host"
+                    ? "[data-room-voice-key]"
+                    : "[data-room-voice-lk-secret]");
+                if (again) again.focus();
+            }],
+            ["[data-room-voice-key-copy]", function (ev, t) {
                 var out = card.querySelector("[data-room-voice-key-out]");
                 if (out && out.value && navigator.clipboard) {
                     navigator.clipboard.writeText(out.value).then(function () {
                         status("Host voice key copied. Save it in your password manager.");
                     }).catch(function () { out.select(); });
                 } else if (out) out.select();
-            }
-            else if (t.matches("[data-room-voice-key-forget]")) {
+            }],
+            ["[data-room-voice-key-forget]", function (ev, t) {
                 forgetVoiceHostKey();
+                if (ui._lkSetupDraft) ui._lkSetupDraft.hostKey = "";
                 var keyInput = card.querySelector("[data-room-voice-key]");
                 if (keyInput) keyInput.value = "";
                 var rememberBox = card.querySelector("[data-room-voice-remember]");
                 if (rememberBox) rememberBox.checked = false;
                 status("Host voice key forgotten on this device.");
-            }
-            else if (t.matches("[data-room-voice-toggle]")) toggleVoice();
-            else if (t.matches("[data-room-voice-mute]")) toggleVoiceMute();
-            else if (t.matches("[data-room-voice-help]")) togglePrivateHelp();
-            else if (t.matches("[data-room-voice-mix-mode]"))
+            }],
+            ["[data-room-voice-toggle]", function (ev, t) { toggleVoice(); }],
+            ["[data-room-voice-mute]", function (ev, t) { toggleVoiceMute(); }],
+            ["[data-room-voice-help]", function (ev, t) { togglePrivateHelp(); }],
+            ["[data-room-voice-mix-mode]", function (ev, t) {
                 setPrivateMixMode(t.getAttribute("data-room-voice-mix-mode"));
-            else if (t.matches("[data-room-voice-mix-resume]")) {
+            }],
+            ["[data-room-voice-mix-resume]", function (ev, t) {
                 privateMixDispatch("host_priority_clear");
                 status("Private help resumed.");
                 renderLive(true);
-            }
-            else if (t.matches("[data-room-facilitator-bridge]")) toggleFacilitatorBridge();
-            else if (t.closest && t.closest("[data-room-mcp-copy]")) copyMcpPrompt(card, t.closest("[data-room-mcp-copy]"));
-            else if (t.closest && t.closest("[data-room-interview-me]")) copyMcpPrompt(card, t.closest("[data-room-interview-me]"));
-            else if (t.matches("[data-room-mcp-stop]")) {
+            }],
+            ["[data-room-facilitator-bridge]", function (ev, t) { toggleFacilitatorBridge(); }],
+            /* closest, not matches: a hit stops
+               dispatch; no hit falls through. */
+            [null, function (ev, t) {
+                if (t.closest && t.closest("[data-room-mcp-copy]")) {
+                    copyAgentPrompt("host", card, t.closest("[data-room-mcp-copy]"));
+                    return true;
+                }
+                return false;
+            }],
+            /* closest, not matches: a hit stops
+               dispatch; no hit falls through. */
+            [null, function (ev, t) {
+                if (t.closest && t.closest("[data-room-interview-me]")) {
+                    copyAgentPrompt("host", card, t.closest("[data-room-interview-me]"));
+                    return true;
+                }
+                return false;
+            }],
+            ["[data-room-mcp-stop]", function (ev, t) {
                 closeMcpBindingServer();
                 stopMcpBinding("Chat AI disconnected by the host. The room itself stays open.");
-            }
-            else if (t.matches("[data-room-private-catchup]")) {
+            }],
+            ["[data-room-private-catchup]", function (ev, t) {
                 sendPrivateCatchup();
-            }
-            else if (t.matches("[data-room-im-lost]")) {
+            }],
+            ["[data-room-im-lost]", function (ev, t) {
                 sendLostSignal();
-            }
-            else if (t.matches("[data-conv-misheard],[data-conv-private-channel],[data-conv-mode],[data-conv-changed],[data-conv-carryover-save],[data-conv-carryover-open],[data-conv-follow],[data-conv-charter-confirm],[data-conv-captions-toggle],[data-conv-evidence-btn],[data-conv-decided-set],[data-conv-propose-close],[data-conv-close-confirm],[data-conv-close-decline],[data-group-repair-step],[data-group-repair-let-go]")) {
+            }],
+            ["[data-conv-misheard],[data-conv-private-channel],[data-conv-mode],[data-conv-changed],[data-conv-carryover-save],[data-conv-carryover-open],[data-conv-follow],[data-conv-charter-confirm],[data-conv-charter-clear],[data-conv-captions-toggle],[data-conv-evidence-btn],[data-conv-decided-set],[data-conv-propose-close],[data-conv-close-confirm],[data-conv-close-decline],[data-group-repair-step],[data-group-repair-let-go]", function (ev, t) {
                 var convAction = t.hasAttribute("data-conv-misheard") ? "misheard"
                     : t.hasAttribute("data-conv-private-channel") ? "private-channel"
                     : t.hasAttribute("data-conv-mode") ? "mode"
@@ -636,6 +1202,7 @@
                     : t.hasAttribute("data-conv-carryover-open") ? "carryover-open"
                     : t.hasAttribute("data-conv-follow") ? "follow"
                     : t.hasAttribute("data-conv-charter-confirm") ? "charter-confirm"
+                    : t.hasAttribute("data-conv-charter-clear") ? "charter-clear"
                     : t.hasAttribute("data-conv-captions-toggle") ? "captions-toggle"
                     : t.hasAttribute("data-conv-evidence-btn") ? "evidence"
                     : t.hasAttribute("data-conv-decided-set") ? "decided-set"
@@ -653,8 +1220,8 @@
                             render: function () { renderLive(true); },
                             sendComment: sendRoomComment });
                 }
-            }
-            else if (t.matches("[data-lg-cong-create],[data-lg-group-create],[data-lg-join],[data-lg-surface],[data-lg-optin],[data-lg-leave],[data-lg-share],[data-lg-vote],[data-lg-culminate],[data-lg-park],[data-lg-agent-invite],[data-lg-flag],[data-lg-cong-rename-save],[data-lg-reconvene],[data-lg-share-default]")) {
+            }],
+            ["[data-lg-cong-create],[data-lg-group-create],[data-lg-join],[data-lg-surface],[data-lg-optin],[data-lg-leave],[data-lg-share],[data-lg-vote],[data-lg-culminate],[data-lg-park],[data-lg-agent-invite],[data-lg-flag],[data-lg-cong-rename-save],[data-lg-reconvene],[data-lg-share-default]", function (ev, t) {
                 var lgAction = t.hasAttribute("data-lg-cong-create") ? "cong-create"
                     : t.hasAttribute("data-lg-group-create") ? "group-create"
                     : t.hasAttribute("data-lg-join") ? "join"
@@ -679,8 +1246,8 @@
                             setSharing: setSharing,
                             post: mcpPost });
                 }
-            }
-            else if (t.matches("[data-av-hide],[data-av-swap],[data-av-fullscreen],[data-av-fullscreen-close]")) {
+            }],
+            ["[data-av-hide],[data-av-swap],[data-av-fullscreen],[data-av-fullscreen-close]", function (ev, t) {
                 var avAction = t.hasAttribute("data-av-hide") ? "hide"
                     : t.hasAttribute("data-av-swap") ? "swap"
                     : t.hasAttribute("data-av-fullscreen") ? "fullscreen"
@@ -692,11 +1259,11 @@
                             render: function () { renderLive(true); },
                             sendComment: sendRoomComment });
                 }
-            }
-            else if (t.matches("[data-flow-marker]")) {
+            }],
+            ["[data-flow-marker]", function (ev, t) {
                 sendMarker(t.getAttribute("data-flow-marker"));
-            }
-            else if (t.matches("[data-flow-asker-confirm]")) {
+            }],
+            ["[data-flow-asker-confirm]", function (ev, t) {
                 var aqid = t.getAttribute("data-qid");
                 var aconf = t.getAttribute("data-flow-asker-confirm") === "yes";
                 var aq = (ui.session.myFlowQuestions || []).find(function (x) { return x.id === aqid; });
@@ -704,14 +1271,14 @@
                 sendFlow({ kind: "asker_confirm", questionId: aqid, confirmed: aconf });
                 status(aconf ? "Marked answered — cleared from the queue." : "Reopened — still queued.");
                 renderLive(true);
-            }
-            else if (t.matches("[data-flow-record-commitment]")) {
+            }],
+            ["[data-flow-record-commitment]", function (ev, t) {
                 var fct = card.querySelector("[data-flow-commitment-text]");
                 if (fct) recordCommitment(fct.value, true).then(function (res) {
                     if (res.ok) fct.value = "";
                 });
-            }
-            else if (t.matches("[data-flow-commitment-response]")) {
+            }],
+            ["[data-flow-commitment-response]", function (ev, t) {
                 var pid = t.getAttribute("data-pid");
                 var pconf = t.getAttribute("data-flow-commitment-response") === "yes";
                 var prop = (ui.session.myCommitmentProposals || []).find(function (x) { return x.id === pid; });
@@ -719,8 +1286,8 @@
                 sendFlow({ kind: "commitment_response", id: pid, text: prop ? prop.text : "", confirmed: pconf });
                 status(pconf ? "Commitment confirmed and recorded." : "Declined — nothing recorded.");
                 renderLive(true);
-            }
-            else if (t.matches("[data-carryback-add]")) {
+            }],
+            ["[data-carryback-add]", function (ev, t) {
                 var cbt = card.querySelector("[data-carryback-text]");
                 var cbs = card.querySelector("[data-carryback-stance]");
                 var cbc = card.querySelector("[data-carryback-consent]");
@@ -732,18 +1299,18 @@
                             if (cbc) cbc.checked = false;
                         }
                     });
-            }
-            else if (t.matches("[data-carryback-share]")) {
+            }],
+            ["[data-carryback-share]", function (ev, t) {
                 shareCarrybackThemes();
-            }
-            else if (t.matches("[data-decision-reaction]")) {
+            }],
+            ["[data-decision-reaction]", function (ev, t) {
                 sendDecisionInput({ kind: "reaction",
                     reaction: t.getAttribute(
                         "data-decision-reaction") });
                 status("Reaction recorded — counts only, " +
                     "no name attached.");
-            }
-            else if (t.matches("[data-decision-input-send]")) {
+            }],
+            ["[data-decision-input-send]", function (ev, t) {
                 var dit = card.querySelector(
                     "[data-decision-input-text]");
                 var dik = card.querySelector(
@@ -757,8 +1324,8 @@
                         anonymous: !!(dia && dia.checked) });
                     dit.value = "";
                 } else status("Write it first.", true);
-            }
-            else if (t.matches("[data-decision-propose]")) {
+            }],
+            ["[data-decision-propose]", function (ev, t) {
                 var dpt = card.querySelector(
                     "[data-decision-proposal-text]");
                 var dpo = card.querySelector(
@@ -768,8 +1335,8 @@
                 if (dpt) proposeDecision(dpt.value,
                     dpo ? dpo.value : "",
                     dpr ? dpr.value : "");
-            }
-            else if (t.matches("[data-decision-owner-save]")) {
+            }],
+            ["[data-decision-owner-save]", function (ev, t) {
                 var dow = card.querySelector(
                     "[data-decision-owner]");
                 var drv = card.querySelector(
@@ -785,36 +1352,36 @@
                             : null;
                     breakoutDecisionChanged();
                 }
-            }
-            else if (t.matches("[data-decision-advance]")) {
+            }],
+            ["[data-decision-advance]", function (ev, t) {
                 advanceDecisionStage(t.getAttribute(
                     "data-decision-advance"));
-            }
-            else if (t.matches("[data-room-mod-mute]")) {
+            }],
+            ["[data-room-mod-mute]", function (ev, t) {
                 var muteId = t.getAttribute("data-room-mod-mute");
                 if (ui.session.floor && ui.session.floor.holder &&
                     ui.session.floor.holder.id === muteId)
                     handleFloorIntent("release", muteId);
                 sendWhisper(muteId, "\uD83D\uDD07 Muted by the moderator — your microphone is off. You can unmute yourself.", false);
-            }
-            else if (t.matches("[data-room-mod-nudge]")) {
+            }],
+            ["[data-room-mod-nudge]", function (ev, t) {
                 var nudgeParts = String(t.getAttribute("data-room-mod-nudge") || "").split("|");
                 sendWhisper(nudgeParts[0], nudgeParts.slice(1).join("|"), false);
                 status("Silent nudge sent — only they see it.");
-            }
-            else if (t.matches("[data-room-pulse-clear]")) {
+            }],
+            ["[data-room-pulse-clear]", function (ev, t) {
                 ev.preventDefault(); ev.stopPropagation();
                 clearPulse();
-            }
-            else if (t.matches("[data-room-private-catchup-offer]")) {
+            }],
+            ["[data-room-private-catchup-offer]", function (ev, t) {
                 ui._privateCatchupOffer = false;
                 sendPrivateCatchup();
                 renderLive(true);
-            }
-            else if (t.matches("[data-room-voice-accept]")) {
+            }],
+            ["[data-room-voice-accept]", function (ev, t) {
                 startPairVoice(t.getAttribute("data-room-voice-accept"), true);
-            }
-            else if (t.matches("[data-room-send-message-voice]")) {
+            }],
+            ["[data-room-send-message-voice]", function (ev, t) {
                 var vsel = card.querySelector("[data-room-message-target]");
                 var vto = vsel ? vsel.value : "__steward__";
                 if (ui.pairVoice) endPairVoice(true);
@@ -823,12 +1390,12 @@
                     endPrivateHelp(true);
                 else if (vto === "__steward__") togglePrivateHelp();
                 else if (vto === "__host_facilitator__")
-                    status("Voice to host + facilitator is the room voice channel.", true);
+                    status("Voice to host + facilitator is the LiveKit room voice channel.", true);
                 else if (vto === "__private_reply__" ||
                         isPersonRecipient(vto)) {
                     if (!(ui.session.voice &&
                             ui.session.voice.enabled))
-                        status("Private voice is not " +
+                        status("Private LiveKit voice is not " +
                             "enabled in this room — send a " +
                             "private word instead.", true);
                     else startPairVoice(
@@ -837,40 +1404,26 @@
                 }
                 else status("Voice is per person (or Steward " +
                     "alone) — choose that recipient first.", true);
-            }
-            else if (t.matches("[data-room-bring-agent-copy]")) {
-                var bs = ui.session;
-                var prompt = "Join FlexCapades room " + (bs ? bs.code : "") +
-                    " as my agent PARTICIPANT (not facilitator, not co-host), " +
-                    "beside my seat " + (bs ? bs.me : "") + ". Connect the " +
-                    "Capades MCP connector and call life_group with " +
-                    "action=agent_ready, room_code=" + (bs ? bs.code : "") +
-                    ", seat_id=" + (bs ? bs.me : "") + ", name=" +
-                    (bs ? (bs.name || "participant") : "") +
-                    " to signal readiness. Stay silent unless addressed; " +
-                    "never relay Veiled or private content.";
-                if (navigator.clipboard && navigator.clipboard.writeText)
-                    navigator.clipboard.writeText(prompt).then(function () {
-                        status("Agent prompt copied — paste it to your agent.");
-                    });
-                else status(prompt);
-            }
-            else if (t.matches("[data-room-wrapup-text]")) {
+            }],
+            ["[data-room-bring-agent-copy]", function (ev, t) {
+                copyAgentPrompt("audience", card, t);
+            }],
+            ["[data-room-wrapup-text]", function (ev, t) {
                 openMessageTo(ui.session,
                     t.getAttribute("data-room-wrapup-text"));
-            }
-            else if (t.matches("[data-room-wrapup-voice]")) {
+            }],
+            ["[data-room-wrapup-voice]", function (ev, t) {
                 if (!ui.pairVoice &&
                         !(ui.session.voice &&
                           ui.session.voice.enabled)) {
-                    status("Private voice is not enabled " +
+                    status("Private LiveKit voice is not enabled " +
                         "in this room — text them instead.",
                         true);
                 } else startPairVoice(
                     t.getAttribute("data-room-wrapup-voice"),
                     false);
-            }
-            else if (t.matches("[data-room-park-message]")) {
+            }],
+            ["[data-room-park-message]", function (ev, t) {
                 var pta = card.querySelector(
                     "[data-room-whisper-text]");
                 var psel = card.querySelector(
@@ -887,8 +1440,8 @@
                         forSeatId: isPersonRecipient(pto)
                             ? pto : null });
                 }
-            }
-            else if (t.matches("[data-room-mailbox-message]")) {
+            }],
+            ["[data-room-mailbox-message]", function (ev, t) {
                 var bta = card.querySelector(
                     "[data-room-whisper-text]");
                 var bsel = card.querySelector(
@@ -914,8 +1467,8 @@
                         (bmember.name || "Guest") +
                         "'s mailbox via their agent.");
                 }
-            }
-            else if (t.matches("[data-room-send-message]")) {
+            }],
+            ["[data-room-send-message]", function (ev, t) {
                 var mta = card.querySelector("[data-room-whisper-text]");
                 var msel = card.querySelector("[data-room-message-target]");
                 var mto = msel ? msel.value : "__host_facilitator__";
@@ -954,8 +1507,8 @@
                     else if (mto === "__steward__")
                         sendPrivateAsk(mtext);
                 }
-            }
-            else if (t.matches("[data-private-answer]")) {
+            }],
+            ["[data-private-answer]", function (ev, t) {
                 var answerId = t.getAttribute("data-private-answer");
                 var answerBox = t.parentNode.querySelector("textarea");
                 var question = ui.session.whispers.find(function (w) {
@@ -970,24 +1523,24 @@
                         renderLive(true);
                     });
                 }
-            }
-            else if (t.matches("[data-ix-action]")) ixClick(t);
-            else if (t.matches("[data-room-tabletop-choice]")) {
+            }],
+            ["[data-ix-action]", function (ev, t) { ixClick(t); }],
+            ["[data-room-tabletop-choice]", function (ev, t) {
                 sendTabletopResponse(t.getAttribute("data-room-tabletop-choice"),
                     { choiceId: t.getAttribute("data-choice-id") });
-            }
-            else if (t.matches("[data-room-tabletop-free-send]")) {
+            }],
+            ["[data-room-tabletop-free-send]", function (ev, t) {
                 var fcid = t.getAttribute("data-room-tabletop-free-send");
                 var fin = card.querySelector('[data-room-tabletop-free="' + fcid + '"]');
                 if (fin && fin.value.trim()) sendTabletopResponse(fcid, { text: fin.value.trim() });
                 else status("Write your own action first.", true);
-            }
-            else if (t.matches("[data-room-tabletop-roll]")) {
+            }],
+            ["[data-room-tabletop-roll]", function (ev, t) {
                 var rcid = t.getAttribute("data-room-tabletop-roll");
                 var ritem = (ui.session.tabletop || []).filter(function(x){ return x.clientId === rcid; })[0];
                 if (ritem) sendTabletopResponse(rcid, { values: rollDigital(ritem), mode: "digital" });
-            }
-            else if (t.matches("[data-room-tabletop-physical-send]")) {
+            }],
+            ["[data-room-tabletop-physical-send]", function (ev, t) {
                 var pcid = t.getAttribute("data-room-tabletop-physical-send");
                 var pin = card.querySelector('[data-room-tabletop-physical="' + pcid + '"]');
                 var pitem = (ui.session.tabletop || []).filter(function(x){ return x.clientId === pcid; })[0];
@@ -996,25 +1549,37 @@
                     vals.every(function(v){ return v >= 1 && v <= pitem.sides; }))
                     sendTabletopResponse(pcid, { values: vals, mode: "physical" });
                 else status("Enter exactly " + (pitem ? pitem.count : "") + " dice, each within its sides.", true);
-            }
-            else if (t.matches("[data-room-refresh-expected]")) refreshExpectedGroupToRoom().then(function () { status("Expected group sent to the room lobby."); });
-            else if (t.matches("[data-room-prereg-confirm]")) confirmPreregBinding(t.getAttribute("data-room-prereg-confirm"));
-            else if (t.matches("[data-room-prereg-confirm-select]")) {
+            }],
+            ["[data-room-refresh-expected]", function (ev, t) { refreshExpectedGroupToRoom().then(function () { status("Expected group sent to the room lobby."); }); }],
+            ["[data-room-prereg-confirm]", function (ev, t) { confirmPreregBinding(t.getAttribute("data-room-prereg-confirm")); }],
+            ["[data-room-prereg-confirm-select]", function (ev, t) {
                 var psel = card.querySelector("[data-room-prereg-select]");
                 if (psel && psel.value) confirmPreregBinding(psel.value);
                 else status("Choose your expected seat first, or stay unregistered — joining as yourself is fine.");
-            }
-            else if (t.matches("[data-room-own-receipt]")) copyOwnReceipt(card);
-            else if (t.matches("[data-room-share-choice]")) {
+            }],
+            ["[data-room-own-receipt]", function (ev, t) { copyOwnReceipt(card); }],
+            ["[data-room-share-choice]", function (ev, t) {
                 var choice = t.getAttribute("data-room-share-choice");
                 var curShare = normalizeShareConsent(ui.session.share, ui.session.info);
                 setSharing({ audience: choice === "cohost" ? "host" : choice,
                     scope: curShare.scope, detailFields: curShare.detailFields,
                     lifegroupShare: choice !== "private" && curShare.lifegroupShare,
                     cohostOptIn: choice === "cohost", veiled: false });
-            }
-            else if (t.matches("[data-room-share-revoke]")) {
+            }],
+            ["[data-room-share-revoke]", function (ev, t) {
                 setSharing({ audience: "private", scope: ui.session.share.scope, veiled: ui.session.veil });
+            }],
+        ];
+        card.addEventListener("click", function (ev) {
+            var t = ev.target;
+            for (var i = 0; i < clickActions.length; i++) {
+                var action = clickActions[i];
+                if (action[0] === null) {
+                    if (action[1](ev, t)) return;
+                } else if (t.matches(action[0])) {
+                    action[1](ev, t);
+                    return;
+                }
             }
         });
         /* One talk control (Jason, 2026-12-18; voice floor
@@ -1149,8 +1714,8 @@
                 });
             } else {
                 startDictationFallback(hold, ui.voiceHelp
-                    ? "Private voice is on, so the room channel stays muted."
-                    : "Voice is not enabled in this room.");
+                    ? "Private LiveKit voice is on, so the LiveKit room channel stays muted."
+                    : "LiveKit voice is not enabled in this room.");
             }
             renderLive(true);
         };
@@ -1197,6 +1762,30 @@
                 var fresh = document.querySelector(
                     "[data-room-facilitator-text]");
                 if (fresh && draft) fresh.value = draft;
+                return;
+            }
+            if (t.matches("[data-room-discord-voice]")) {
+                var role = t.getAttribute(
+                    "data-room-discord-voice");
+                if (typeof setDiscordVoiceChoice ===
+                        "function")
+                    setDiscordVoiceChoice(role, t.value);
+                status((role === "steward" ? "Steward"
+                    : "Facilitator") + " Discord voice: " +
+                    t.options[t.selectedIndex].text +
+                    " — next spoken line.");
+                return;
+            }
+            if (t.matches("[data-room-livekit-voice]")) {
+                var lkRole = t.getAttribute(
+                    "data-room-livekit-voice");
+                if (typeof setLivekitVoiceChoice ===
+                        "function")
+                    setLivekitVoiceChoice(lkRole, t.value);
+                status((lkRole === "steward" ? "Steward"
+                    : "Facilitator") + " LiveKit voice: " +
+                    t.options[t.selectedIndex].text +
+                    " — next spoken line.");
                 return;
             }
             if (t.matches("[data-room-steward-model]")) {
@@ -1289,6 +1878,11 @@
             }
             if (t.matches("[data-room-canonical-packet]")) {
                 ui.session._canonicalPacketSelected[t.getAttribute("data-room-canonical-packet")] = !!t.checked;
+                return;
+            }
+            if (t.matches("[data-room-breakout-move]")) {
+                moveBreakoutSeat(
+                    t.getAttribute("data-room-breakout-move"), t.value);
                 return;
             }
             if (t.matches("[data-room-split-primary]")) { setSplitSettings({primary:t.value}); return; }

@@ -1,4 +1,5 @@
 const { readFileSync } = require("node:fs");
+const { roomSource } = require("./helpers/family-source.cjs");
 const { extractFunction } = require("./helpers/shared.cjs");
 const vm = require("node:vm");
 const assert = require("node:assert/strict");
@@ -199,13 +200,11 @@ const tick = () => new Promise(r => setImmediate(r));
     // coverage lives in sentinel-room.test.cjs; this pins the
     // wiring the bridge depends on.
     {
-        const roomSrc = readFileSync("app/js/modules/10h-sentinel-room.js", "utf8") +
-          // Follow-up/MCP panel seam (2026-12-22).
-          readFileSync("app/js/modules/10h31-sentinel-followup-mcp-render.js", "utf8");
+        const roomSrc = roomSource();
         const room = require("../app/js/modules/10h-sentinel-room.js");
         assert.equal(room.MCP_ROOM_URL, "https://capades.io/mcp/room.php");
         assert.equal(room.MCP_POLL_MS, 2000);
-        assert.match(roomSrc, /Connect chat AI \(MCP\)/);
+        assert.match(roomSrc, /Connect chat AI \(optional, recommended\)/);
         assert.ok(!roomSrc.includes("data-room-mcp-create"), "no separate Create binding button; copy auto-creates");
         // Visible language is Connect/Disconnect chat AI only
         // (Jason, 2026-12-18): "binding" is internal machinery.
@@ -221,14 +220,14 @@ const tick = () => new Promise(r => setImmediate(r));
         assert.match(roomSrc, /data-room-mcp-status/);
         // Connect chat AI is at the top of the host Sentinel room,
         // above the room code / QR header (Jason, 2026-12-18).
-        assert.match(roomSrc, /facilitatorHtml \+ headerHtml \+ lobbyHtml/, "Connect panel inside Room controls drawer");
-        assert.match(roomSrc, /data-room-controls-drawer/, "one Room controls drawer");
+        assert.match(roomSrc, /facilitatorHtml \+ headerHtml \+ waitingHtml/, "Connect status inside host live strip");
+        assert.match(roomSrc, /data-room-host-live-strip/, "one host live strip, no Host controls shell");
         // Panel builder itself refuses non-hosts, so a guest render
         // can never surface binding setup.
-        assert.match(roomSrc, /function mcpPanelHtml\(s\) \{\s*\n\s*if \(!s \|\| s\.role !== "host"\) return "";/);
+        assert.match(roomSrc, /function mcpPanelHtml\(s, opts\) \{\s*\n\s*if \(!s \|\| s\.role !== "host"\) return "";/);
         // MCP events go through the existing focus path, outside
         // agenda still pending the host's Allow.
-        assert.match(roomSrc, /focusTopic\(topicId, \{ source: "mcp-chat", mcpSeq: seq, skin: ev\.skin \|\| skin \}\)/);
+        assert.match(roomSrc, /aiFocusTopic\(topicId, \{ source: "mcp-chat",\s*mcpSeq: seq, skin: ev\.skin \|\| skin \}\)/);
         assert.match(roomSrc, /"pending-allow"/);
         // Acks carry aggregate state only.
         assert.match(roomSrc, /state_text: roomStateAggregateText\(\)/);
