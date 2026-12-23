@@ -149,7 +149,8 @@ test("bundle order + bodies moved out of room", () => {
   /* ix state and renderLive: live-core seam 10h55
      (2026-12-22). */
   const liveCore = fs.readFileSync(
-    "app/js/modules/10h55-sentinel-live-core.js", "utf8");
+    "app/js/modules/10h55a-sentinel-ix-cards.js", "utf8") +
+    fs.readFileSync("app/js/modules/10h55-sentinel-live-core.js", "utf8");
   assert.match(liveCore, /var ixLocal = null, ixWaiting = null;/);
   assert.match(liveCore, /function renderLive\(force\)/);
   assert.doesNotMatch(room, /function renderLive\(force\)/);

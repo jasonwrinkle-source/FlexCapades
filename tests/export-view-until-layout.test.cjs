@@ -1,6 +1,6 @@
 const fs=require('fs'),assert=require('assert');
 const html=fs.readFileSync('app/html/05-export.html','utf8');
-const css=fs.readFileSync('app/css/components/01-fonts-variables-base.css','utf8');
+const css=(fs.readFileSync('app/css/components/01ba-variables-shell-profile-export.css', 'utf8') + fs.readFileSync('app/css/components/01bb-file-profile-converter-setter.css', 'utf8') + fs.readFileSync('app/css/components/01bc-setter-outputs-map-outline.css', 'utf8') + fs.readFileSync('app/css/components/01bd-ondeck-outline-profile-chips.css', 'utf8'));
 // Regression (Jason live, 2026-12-21): "Viewable until" reused the
 // checkbox row class .contact-export-optin (grid 15px 1fr), so its
 // label+grey text landed in the 15px checkbox column, squeezed ~4

@@ -113,7 +113,7 @@ test("map still opens correctly after a Stager landing", () => {
   assert.match(menu, /location\.hash = "#app\/map"/);
   // The map route renders on entry when nothing has painted yet,
   // and reuses the boot paint when it has.
-  const routes = read("app/js/modules/06e-kinktest-routes.js");
+  const routes = (read("app/js/modules/06ea-kinktest-routes-layout-apply.js") + read("app/js/modules/06eb-layout-api-deknotter-fit.js") + read("app/js/modules/06ec-deknotter-autofit-boot.js"));
   assert.match(routes, /function sxFollowMapRoute\(\)/);
   assert.match(routes, /In && In\.children\.length > 0 \|\| sxRouteRender\(\)/);
   // View label follows the open Stager section, not the hash.

@@ -2,8 +2,8 @@ require("./helpers/ensure-bundles.cjs"); // generated bundles: build once if abs
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const vm = require('node:vm');
-const src = fs.readFileSync('app/js/modules/10e-setter-ai-byok.js','utf8');
-const roomCode = src.slice(src.indexOf('(function initStewardRoom()'),src.indexOf('// Negotiation guide panel init'));
+const src = fs.readFileSync('app/js/modules/10e1-steward-room.js','utf8');
+const roomCode = src.slice(src.indexOf('(function initStewardRoom()'),src.lastIndexOf('})();') + 5);
 const nodes = new Map();
 function node(id) {
   if (!nodes.has(id)) {
@@ -225,11 +225,11 @@ function assertCleared(){assert.equal(e('Active').hidden,true);assert.equal(e('C
  // The Setter stores a scene guide and builds negotiation data for a
  // single profile; the Steward room export allows one participant.
  // The Setter's AI guide buttons also accept one profile.
- const setterSrc = fs.readFileSync('app/js/modules/05d-scene-setter.js', 'utf8');
+ const setterSrc = (fs.readFileSync('app/js/modules/05da-setter-plan.js', 'utf8') + fs.readFileSync('app/js/modules/05db-operation-stance.js', 'utf8') + fs.readFileSync('app/js/modules/05dc-zero-profile-setter.js', 'utf8') + fs.readFileSync('app/js/modules/05dd-steward-prompt.js', 'utf8'));
  assert.match(setterSrc, /data = ids\.length >= 1 \? sxSceneNegotiationData\(ids\) : null/);
  assert.match(setterSrc, /return ids\.length >= 1 && sxStoreSceneGuide\(ids\), ids;/);
  assert.match(setterSrc, /d\.castIds\.length < 1\) return "";/);
- const byokSrc = fs.readFileSync('app/js/modules/10e-setter-ai-byok.js', 'utf8');
+ const byokSrc = ((fs.readFileSync('app/js/modules/10e0a-neg-guide-generate.js', 'utf8') + fs.readFileSync('app/js/modules/10e0b-neg-guide-esign-forms.js', 'utf8')) + fs.readFileSync('app/js/modules/10e-setter-ai-byok.js', 'utf8'));
  // A personal Setter still requires at least one profile; a talk about
  // the map legitimately has none (its prompt is the stored outline),
  // so the guard carries a map-talk carve-out (2026-12-11 voices /
@@ -242,16 +242,16 @@ function assertCleared(){assert.equal(e('Active').hidden,true);assert.equal(e('C
  // The Setter dialog itself opens for one profile: its participant
  // resolution, early return, checklist save, chip visibility, and
  // settings save all accept one.
- const exportDlgSrc = fs.readFileSync('app/js/modules/06d1-export-dialog.js', 'utf8');
+ const exportDlgSrc = (fs.readFileSync('app/js/modules/06d1a-export-dialog-opener.js', 'utf8') + fs.readFileSync('app/js/modules/06d1b-export-pasteback-viewer-crop.js', 'utf8'));
  assert.match(exportDlgSrc, /if \(e\.length >= 1\) return e;/);
  assert.match(exportDlgSrc, /if \(n\.length >= 1\) return n;/);
  assert.match(exportDlgSrc, /sxScoringProfileIds\(\)/, "active-profile fallback: deselected active profile still opens Setter");
  assert.match(exportDlgSrc, /if \(t\.length < 1\) return void sxShowStatusToast\(/, "no participants is a visible message, never a silent refusal");
  assert.match(exportDlgSrc, /if \(curIds\.length < 1\) return;/);
- const sheetSrc = fs.readFileSync('app/js/modules/06d-profile-sheet.js', 'utf8');
+ const sheetSrc = (fs.readFileSync('app/js/modules/06da-profile-sheet-menus-records.js', 'utf8') + fs.readFileSync('app/js/modules/06db-profile-sheet-legacy-tabs.js', 'utf8'));
  // #openNegotiation stays hidden on the hypermap toolbar (owner-ordered button removal); Setter opens via the View menu.
  assert.match(sheetSrc, /b && \(b\.hidden = !0\);/);
- const compatSrc = fs.readFileSync('app/js/modules/05-compatibility.js', 'utf8');
+ const compatSrc = (fs.readFileSync('app/js/modules/05-compat-a-scribe-dialog.js', 'utf8') + fs.readFileSync('app/js/modules/05-compat-b-export-share.js', 'utf8'));
  assert.match(compatSrc, /const ids = String\(e\.byId\("negotiationDialog"\)\?\.dataset\.participants \|\| ""\)\.split\(","\)\.filter\(Boolean\);\n            if \(ids\.length < 1\) return;/);
  console.log('PASS: in-app Steward explicit invitation, pass, consent, stop, ephemeral transcript, context-change rejection and preparation recovery');
 })().catch(e=>{console.error(e);process.exitCode=1;});

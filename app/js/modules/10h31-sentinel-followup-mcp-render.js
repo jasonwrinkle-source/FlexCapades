@@ -60,24 +60,40 @@
         });
         return html + "</div>";
     }
-    function mcpPanelHtml(s) {
+    function mcpPanelHtml(s, opts) {
         if (!s || s.role !== "host") return "";
-        /* Connect chat AI lives in Room controls (Jason,
-           2026-12-21, superseding the 2026-12-19 forefront
-           placement): top of the drawer's left column beside
-           the QR, drawer defaults open for host. Normal-sized
-           primary buttons, auto width. Host-only. */
-        return '<div class="safety-card" data-room-mcp data-room-mcp-main><div>' +
-            '<h4>Connect chat AI (MCP)</h4>' +
-            '<p class="safety-hint" data-room-mcp-status role="status" aria-live="polite" data-ui-tooltip="' + esc(mcpStatusTip()) + '">' + esc(mcpStatusText()) + "</p>" +
-            '<div class="safety-row">' +
-            '<button type="button" class="action-btn primary" data-room-mcp-copy data-ui-tooltip="Copy the room-facilitation prompt: paste into your chat AI and it facilitates this room, moving every phone as topics change.">Facilitate room</button>' +
-            '<button type="button" class="action-btn primary" data-room-interview-me data-ui-tooltip="Copy the interview prompt: paste into your chat AI and it interviews you, gathering your ratings one topic at a time.">Interview me</button>' +
+        /* Connect chat AI setup lives in Stager (Jason,
+           2026-12-22, superseding the Room-controls home):
+           host setup with the other host setup. Session
+           keeps only the live status line (pointer mode)
+           so a disconnect is visible in-room; the buttons
+           are Stager-only. Host-only either way. The
+           audience personal-agent invite is a different
+           prompt and stays in Session audience controls. */
+        if (opts && opts.pointer) {
+            return '<p class="safety-hint" ' +
+                'data-room-connect-ai-pointer>' +
+                '<strong>Connect chat AI</strong> · ' +
+                '<span data-room-mcp-status role="status" ' +
+                'aria-live="polite" data-ui-tooltip="' +
+                esc(mcpStatusTip()) + '">' +
+                esc(mcpStatusText()) + "</span>" +
+                ' · setup in Stager</p>';
+        }
+        /* Optional but recommended, explanation in the
+           one concise hovertip only — no grey helper
+           duplicating it (Jason, 2026-12-22 22:52).
+           HOST facilitator prompt, distinct from the
+           audience personal-agent invite. */
+        return '<div class="safety-row" data-room-mcp data-room-mcp-main>' +
+            '<strong tabindex="0" data-ui-tooltip="Copy a prompt, paste into your chat AI. Facilitator: runs the room. Interview: gathers your ratings. Copying opens Session.">Connect chat AI (optional, recommended)</strong>' +
+            '<span class="safety-hint" data-room-mcp-status role="status" aria-live="polite" data-ui-tooltip="' + esc(mcpStatusTip()) + '">' + esc(mcpStatusText()) + "</span>" +
+            '<button type="button" class="action-btn primary" data-room-mcp-copy data-room-agent-copy-role="host" data-ui-tooltip="Facilitate this room.">Copy facilitator prompt</button>' +
+            '<button type="button" class="action-btn primary" data-room-interview-me data-room-agent-copy-role="host" data-ui-tooltip="Gather your ratings.">Copy interview prompt</button>' +
             '<button type="button" class="action-btn" data-room-mcp-stop' +
             (ui.mcp && ui.mcp.bindingId && !ui.mcp.stopped ? "" : " hidden") + ">Disconnect chat AI</button>" +
-            "</div>" +
             '<textarea data-room-mcp-fallback hidden readonly rows="6" style="width:100%" aria-label="Chat AI prompt for manual copy"></textarea>' +
-            '</div></div>';
+            '</div>';
     }
         return {
             followupHtml: followupHtml,

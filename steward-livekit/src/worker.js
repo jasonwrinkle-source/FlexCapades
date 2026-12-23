@@ -335,6 +335,24 @@ class WorkerManager {
       tts: makeTts(this.env, { log: this.log }),
       caps, now: this.now, log: this.log,
       announced: a.announced === true });
+    /* Brain + LiveKit voices durable on the assignment row
+       (Jason, 2026-12-22): a worker restart/reclaim must
+       restore the host BYOK choice and picked voices, not
+       start brainless waiting for a one-shot control ask
+       the host sent-cache will never re-send. */
+    if (a.steward_model !== undefined &&
+        a.steward_model !== null)
+      session.setStewardModel(a.steward_model);
+    /* Topic durable on the row like the brain (23:52):
+       reclaim restores the bound topic name/context
+       before any typed ask or voice turn. */
+    if (a.topic_context || a.topic_id)
+      session.setTopicContext(a.topic_context || null,
+        a.topic_id || null);
+    else if (a.topic_context === "" || a.topic_id === "")
+      session.clearTopicContext();
+    session.tts?.setVoices?.(a.livekit_facilitator_voice,
+      a.livekit_steward_voice);
     session.onByokRequest = (req) => {
       queueTypedAnswers(this, postableTypedAnswers(
         [{ id: req.id, seat_id: "seat-host",
@@ -456,6 +474,16 @@ class WorkerManager {
     }
     /* Director-and-actor: steering notes queue for the next
        reply; a verbatim line is spoken as written. */
+    if (u.steward_model !== undefined &&
+        u.steward_model !== null)
+      s.session.setStewardModel(u.steward_model);
+    if (u.topic_context || u.topic_id)
+      s.session.setTopicContext(u.topic_context || null,
+        u.topic_id || null);
+    else if (u.topic_context === "" || u.topic_id === "")
+      s.session.clearTopicContext();
+    s.session.tts?.setVoices?.(u.livekit_facilitator_voice,
+      u.livekit_steward_voice);
     if (u.mcp_binding) s.session.setMcpBinding(u.mcp_binding);
     for (const note of Array.isArray(u.steering) ? u.steering : [])
       s.session.addSteering(note);
@@ -516,8 +544,9 @@ class WorkerManager {
         return { id: a.id || a.client_ask_id ||
             a.clientId || null, seat_id: seatId,
           audience, degraded: true, reason: why,
-          answerText: "I hit a snag answering that (" + why +
-            "). Please try again.", relayed: false };
+          answerText: "Steward answering failed (" + why +
+            "). This is not evidence of a microphone " +
+            "problem. Please try again.", relayed: false };
       }
       };
       /* BYOK deadlock (Jason, 2026-12-22): a BYOK typed/
@@ -697,7 +726,7 @@ const CAP_DEGRADE_REASONS = new Set(["room_cap",
   "agent_minutes_cap", "participant_minutes_cap",
   "connection_cap", "private_session_cap"]);
 async function pollAssignments(manager, { url, workerKey, workerId,
-    tokenUrl, since = 0, fetchImpl = null,
+    tokenUrl, since = 0, sinceMs = 0, fetchImpl = null,
     _rependRetry = false } = {}) {
   const doFetch = fetchImpl || ((...a) => fetch(...a));
   if (!/^https:\/\//.test(url || "") &&
@@ -719,8 +748,15 @@ async function pollAssignments(manager, { url, workerKey, workerId,
   const askAcks = [...manager.pendingTypedAskAcks];
   const r = await doFetch(url, { method: "POST",
     headers: { "content-type": "application/json" },
+    /* Millisecond cursor (2026-12-23): since/server_time are
+       integer seconds, so a host update landing in the same
+       second as the previous poll compared equal to the
+       cursor and waited for a later-second update. Cursor on
+       since_ms/server_time_ms; since rides along for the
+       server's legacy-row replay fallback and older servers. */
     body: JSON.stringify({ action: "assignment_poll",
       worker_key: workerKey, worker_id: workerId, since,
+      since_ms: sinceMs,
       running_assignment_ids: manager.runningAssignmentIds(),
       repend_assignment_ids: rependIds,
       typed_ask_acks: askAcks }) });
@@ -826,6 +862,7 @@ async function pollAssignments(manager, { url, workerKey, workerId,
         "count:" + flushed.pending);
   }
   const serverTime = j.server_time || since;
+  const serverTimeMs = j.server_time_ms || sinceMs;
   /* Re-pending queued during THIS poll (degrade/not_running)
      goes out immediately in one bounded follow-up poll, so
      restart lands in seconds, not at the next interval. */
@@ -833,16 +870,18 @@ async function pollAssignments(manager, { url, workerKey, workerId,
       (x) => x.at <= manager.now())) {
     const again = await pollAssignments(manager, { url,
       workerKey, workerId, tokenUrl, since: serverTime,
+      sinceMs: serverTimeMs,
       fetchImpl: doFetch, _rependRetry: true });
     return { started: started + again.started,
       updated: updated + again.updated,
       answersPosted: answersPosted + again.answersPosted,
       answersPending: again.answersPending,
-      serverTime: again.serverTime };
+      serverTime: again.serverTime,
+      serverTimeMs: again.serverTimeMs };
   }
   return { started, updated, answersPosted,
     answersPending: manager.pendingTypedAnswers.length,
-    serverTime };
+    serverTime, serverTimeMs };
 }
 function uniqueWorkerId(env = process.env) {
   const base = String(env.CAPADES_WORKER_ID || "worker-1")
@@ -860,7 +899,8 @@ function startPollingManager({ env = process.env,
   if (!feedUrl || !workerKey) return null;
   const mgr = manager || new WorkerManager({ env });
   const workerId = uniqueWorkerId(env);
-  let since = 0; let polls = 0; let stopped = false;
+  let since = 0; let sinceMs = 0;
+  let polls = 0; let stopped = false;
   let polling = false;
   const poll = async () => {
     if (stopped || polling) return;
@@ -868,8 +908,10 @@ function startPollingManager({ env = process.env,
     try {
       const r = await pollAssignments(mgr, { url: feedUrl,
         workerKey, workerId,
-        tokenUrl: env.CAPADES_TOKEN_URL || feedUrl, since });
-      since = r.serverTime; polls += 1;
+        tokenUrl: env.CAPADES_TOKEN_URL || feedUrl, since,
+        sinceMs });
+      since = r.serverTime; sinceMs = r.serverTimeMs;
+      polls += 1;
       if (polls === 1 || r.started || r.updated ||
           polls % 12 === 0)
         log("assignment_poll_ok", workerId,

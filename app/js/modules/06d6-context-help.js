@@ -25,7 +25,6 @@
             /* Major regions per view -> Companion subsection anchor.
                First match wins, most specific first. */
             var REGIONS = [
-                ["[data-room-join-qr-top]", "view-sentinel-qr"],
                 ["#gwGuideDrawerHandle, #gwGuideDrawerPanel", "view-sentinel-guide-drawer"],
                 ["#safetyCheckinDrawerHandle, #safetyCheckinDrawerPanel", "view-sentinel-checkin-drawer"],
                 ["#gwDrawerHandle, #gwDrawerPanel", "view-sentinel-gibberwear"],

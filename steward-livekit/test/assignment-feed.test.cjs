@@ -475,7 +475,107 @@ test("php lease/ack/veiled pins", () => {
     "DELETE FROM voice_typed_answers"),
     "fetch does not delete before routing");
   const lib = fs.readFileSync(path.join(__dirname,
-    "../../site-tree/public_html/mcp/lib-rooms.php"), "utf8");
+    "../../site-tree/public_html/mcp/lib-rooms-sync.php"), "utf8");
   assert.match(lib, /facilitator_lines/);
   assert.match(lib, /worker-facilitator/);
+});
+
+test("poll cursors on since_ms/server_time_ms, not seconds",
+  async () => {
+  // 2026-12-23: second-granularity cursor hid same-second
+  // host updates until a later-second update landed.
+  const m = manager();
+  const bodies = [];
+  const replies = [
+    { ok: true, server_time: 100, server_time_ms: 100400,
+      assignments: [], updates: [] },
+    { ok: true, server_time: 100, server_time_ms: 100600,
+      assignments: [], updates: [] },
+    // Older server: no server_time_ms; ms cursor holds.
+    { ok: true, server_time: 101, assignments: [],
+      updates: [] },
+  ];
+  let i = 0;
+  const fetchImpl = async (url, opts) => {
+    bodies.push(JSON.parse(opts.body));
+    const payload = replies[Math.min(i, replies.length - 1)];
+    i += 1;
+    return { ok: true, json: async () => payload };
+  };
+  const opts = { url: "https://capades.io/api/voice-token.php",
+    workerKey: "w".repeat(24), workerId: "worker-1",
+    fetchImpl };
+  const r1 = await pollAssignments(m, opts);
+  assert.strictEqual(bodies[0].since, 0);
+  assert.strictEqual(bodies[0].since_ms, 0);
+  assert.strictEqual(r1.serverTime, 100);
+  assert.strictEqual(r1.serverTimeMs, 100400);
+  const r2 = await pollAssignments(m, { ...opts,
+    since: r1.serverTime, sinceMs: r1.serverTimeMs });
+  assert.strictEqual(bodies[1].since, 100);
+  assert.strictEqual(bodies[1].since_ms, 100400,
+    "same-second poll advances by ms");
+  assert.strictEqual(r2.serverTimeMs, 100600);
+  const r3 = await pollAssignments(m, { ...opts,
+    since: r2.serverTime, sinceMs: r2.serverTimeMs });
+  assert.strictEqual(bodies[2].since_ms, 100600);
+  assert.strictEqual(r3.serverTime, 101);
+  assert.strictEqual(r3.serverTimeMs, 100600,
+    "no server_time_ms: ms cursor not reset");
+  await m.stopAll();
+});
+
+test("php updated_ms poll-cursor pins", () => {
+  const fs = require("node:fs");
+  const path = require("node:path");
+  const api = (f) => fs.readFileSync(path.join(__dirname,
+    "../../site-tree/public_html/hosted/api/" + f), "utf8");
+  const php = api("voice-token.php");
+  const lib = api("voice-token-lib.php");
+  const mcp = fs.readFileSync(path.join(__dirname,
+    "../../site-tree/public_html/mcp/lib-rooms-sync.php"),
+    "utf8");
+  // Migration + helper.
+  assert.match(php,
+    /ADD COLUMN updated_ms INTEGER/);
+  assert.match(lib, /function nowMs\(\)/);
+  assert.match(lib, /microtime\(true\) \* 1000/);
+  // Every writer that bumps updated_at stamps updated_ms:
+  // counts must match across endpoint, lib, and MCP steer,
+  // so a future unstamped writer fails here instead of
+  // silently going invisible to same-second polls.
+  const count = (s, re) => (s.match(re) || []).length;
+  for (const [name, src] of [["voice-token.php", php],
+      ["voice-token-lib.php", lib],
+      ["lib-rooms-sync.php", mcp]])
+    assert.strictEqual(
+      count(src, /updated_ms = :nowms/g),
+      count(src, /updated_at = :now/g),
+      name + ": every updated_at bump stamps updated_ms");
+  // Inserts stamp too (claim/update cursor starts past them).
+  assert.strictEqual(
+    count(php, /created_at, updated_at, updated_ms/g), 2,
+    "both assignment inserts carry updated_ms");
+  // Poll: ms cursor in, legacy NULL replay fallback,
+  // server_time_ms out, captured before the updates query.
+  assert.match(php, /\$input\['since_ms'\]/);
+  assert.ok(php.includes("updated_ms > :since_ms"),
+    "updates filter on updated_ms > since_ms");
+  assert.ok(php.includes("updated_ms IS NULL"),
+    "legacy rows replay via fallback");
+  assert.ok(php.includes("updated_at >= :since_replay"),
+    "fallback window is updated_at >= since-1");
+  assert.ok(php.includes("$since - 1"),
+    "replay bound is since-1");
+  assert.ok(!php.includes(
+    "worker_id = :wid AND updated_at > :since"),
+    "second-granularity update filter is gone");
+  assert.match(php, /'server_time_ms' => \$serverMs/);
+  const captureAt = php.indexOf("$serverMs = nowMs();");
+  const queryAt = php.indexOf("updated_ms > :since_ms");
+  assert.ok(captureAt > 0 && captureAt < queryAt,
+    "server_time_ms captured before updates query");
+  // MCP steer migrates the column itself (can run first).
+  assert.match(mcp, /PRAGMA table_info\(voice_assignments\)/);
+  assert.match(mcp, /ADD COLUMN updated_ms INTEGER/);
 });
