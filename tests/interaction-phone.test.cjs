@@ -3,8 +3,8 @@ const assert = require("node:assert/strict");
 const {readFileSync} = require("node:fs");
 const vm = require("node:vm");
 const read = name => readFileSync(require("node:path").join(__dirname,"..",name),"utf8");
-const src = read("app/js/modules/10h55-sentinel-live-core.js"); // ix seam
-const functions = src.slice(src.indexOf("    var ixLocal ="),src.indexOf("    function chooseRoomTopic"));
+const src = read("app/js/modules/10h55a-sentinel-ix-cards.js"); // ix seam (split from live-core 2026-12-22)
+const functions = src.slice(src.indexOf("    var ixLocal ="),src.indexOf("        return {"));
 function fixture() {
     const s={me:"guest",role:"client",hostId:"host",admitted:true};
     const ctx={ui:{session:s},esc:v=>String(v).replaceAll("<","&lt;"),

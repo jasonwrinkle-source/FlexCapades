@@ -8,7 +8,7 @@ const { readFileSync } = require("node:fs");
 const assert = require("node:assert/strict");
 const test = require("node:test");
 
-const state = readFileSync("app/js/modules/03d0-outline-state.js", "utf8");
+const state = (readFileSync("app/js/modules/03d0a-outline-state-hotlist-guided-ladder.js", "utf8") + readFileSync("app/js/modules/03d0b-outline-state-progress-milestones-tabs.js", "utf8"));
 const timer = readFileSync("app/js/modules/03d2-outline-timer.js", "utf8");
 
 test("shown-state persists per profile+skin in localStorage", () => {

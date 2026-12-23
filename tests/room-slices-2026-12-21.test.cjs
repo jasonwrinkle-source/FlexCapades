@@ -1,17 +1,16 @@
 "use strict";
 const test = require("node:test");
+const { roomSource } = require("./helpers/family-source.cjs");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const room = require("../app/js/modules/10h-sentinel-room.js");
-const src = fs.readFileSync(
-  "app/js/modules/10h-sentinel-room.js", "utf8") +
-  fs.readFileSync(
-    "app/js/modules/10h24-sentinel-group-overlay-render.js",
-    "utf8") +
-  fs.readFileSync(
-    "app/js/modules/10h25-sentinel-pulse-render.js", "utf8");
+const src = roomSource();
 const voicePhp = fs.readFileSync(
-  "site-tree/public_html/hosted/api/voice-token.php", "utf8");
+  "site-tree/public_html/hosted/api/voice-token.php", "utf8") +
+  fs.readFileSync(
+    "site-tree/public_html/hosted/api/voice-token-lib.php", "utf8") +
+  fs.readFileSync(
+    "site-tree/public_html/hosted/api/voice-typed-asks-lib.php", "utf8");
 const flowPhp = fs.readFileSync(
   "site-tree/public_html/mcp/flow-ledger.php", "utf8");
 
@@ -95,8 +94,9 @@ test("review press layer + signal transport wired", () => {
     "long-press");
   assert.ok(src.includes("data-room-press-fill"));
   assert.ok(src.includes("_reviewSuppressClickUntil"));
-  assert.ok(src.includes('case "agenda-signal"'));
-  assert.ok(src.includes('case "review-live"'));
+  assert.ok(src.includes('"agenda-signal": function'),
+    "agenda-signal dispatch handler (table, not switch)");
+  assert.ok(src.includes('"review-live": function'));
   assert.ok(src.includes("recordAgendaSignal(this, env.from"));
 });
 
@@ -152,7 +152,10 @@ test("typed asks: stable-id dedupe, sealed steward answer", async () => {
       seat_id: "host-seat", audience: "steward_only",
       scope: "whole", text: "secret question" }), false,
       "duplicate stable id deduped");
-    assert.equal(room.typedAsksForScope(s, "whole").length, 1);
+    // Synthetic steward_model/topic_context asks may ride along;
+    // the dedupe claim is pask-1 appears exactly once.
+    assert.equal(room.typedAsksForScope(s, "whole")
+      .filter((a) => a.id === "pask-1").length, 1);
     room.processTypedAnswers([{ id: "pask-1",
       seat_id: "host-seat", audience: "steward_only",
       answerText: "only for you", relayed: false }]);

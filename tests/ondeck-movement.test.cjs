@@ -29,7 +29,7 @@ t=lines.join("\n");
 assert.ok(t.includes("Advocacy this-appeals: +10 → +38 (▲ +28)"),t);
 assert.ok(t.includes("Reason added: quiet joy (inferred) +20 → +50 (▲ +30)"),t);
 // basis preserved into pending (source pin)
-const mt=readFileSync("app/js/modules/05b3-map-talk.js","utf8");
+const mt=(readFileSync("app/js/modules/05b3a-zero-profile-selection.js","utf8") + readFileSync("app/js/modules/05b3b-zero-profile-pasteback-parse.js","utf8") + readFileSync("app/js/modules/05b3c-zero-profile-pending-write.js","utf8"));
 assert.ok(mt.includes("basis: p.basis || null"),"pending keeps basis");
 assert.ok(mt.includes("sxMapTalkRecordedAppetites"),"recorded appetites helper");
 console.log("ondeck-movement ok");

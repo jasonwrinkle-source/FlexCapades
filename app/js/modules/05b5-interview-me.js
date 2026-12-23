@@ -39,8 +39,10 @@
 // interviewer ask what the person is looking at — never invent
 // a position, never begin at question 1 by default.
 //
-// This module is core (data-bootstrap.js) so the Hot List button
-// and dialog work from any view, like conversational cartography.
+// This module rides the lazy talk pack (data-talk.js,
+// 2026-12-22 surface packs); the Hot List button wires
+// whenever the pack lands, before or after DOMContentLoaded,
+// and core (06d5) catches a click that beats the pack.
 
 (function () {
     var SX = window.SX || (window.SX = {});
@@ -496,6 +498,9 @@
         }, true);
         var btn = byId("interviewMeButton");
         if (btn) {
+            // The flag tells core's cold-path catch-up (06d5) the
+            // pack's own listener is in, so it stands down.
+            if (btn.dataset) btn.dataset.sxInterviewMeWired = "1";
             btn.addEventListener("click", sxInterviewMeOpen);
         }
         var copyBtn = byId("interviewMeCopy");

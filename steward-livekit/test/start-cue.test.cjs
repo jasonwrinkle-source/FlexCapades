@@ -82,3 +82,38 @@ const { FacilitatorSession } = require("../src/session");
     "asked surfaces widget");
   console.log("tangent-widget ok");
 })().catch((e) => { console.error(e); process.exit(1); });
+
+/* Topic propagation pins (Jason 23:52 build 2349:
+   facilitator said no topic set yet). Voice turns apply
+   topic opts; cue text never becomes topic context;
+   explicit empty clears a stale topic. */
+(async () => {
+  const systems = [];
+  const s = new FacilitatorSession({ room: "R4", scope: "whole",
+    skin: "quest", mcp: { call: async () => ({ ok: true }) },
+    llm: async (a) => { systems.push(a.system);
+      return "On Trust, then: who goes first?"; },
+    tts: async (t) => Buffer.from(t),
+    speak: async () => {} });
+  s.announceHeard = true;
+  const seat = { id: "seat-1", voiceRoom: s.voiceRoom,
+    consentGranted: true };
+  await s.turn("what is the topic?", seat,
+    { topicId: "xqu0001",
+      topicContext: "Topic: Trust. Poles: earned / given." });
+  assert.match(systems[0], /CURRENT TOPIC \(home base/);
+  assert.match(systems[0], /Topic: Trust/);
+  assert.doesNotMatch(systems[0], /none set yet/);
+  assert.equal(s.lastTopic, "xqu0001");
+  s.clearTopicContext();
+  assert.equal(s.topicContext, null);
+  assert.equal(s.lastTopic, null);
+  await s.typedTurn("Begin now (discord-voice).",
+    { id: "seat-host" },
+    { audience: "start_cue", id: "cue-4" });
+  assert.ok(!s.topicContext,
+    "cue text is direction, never stored as the topic");
+  assert.match(systems[systems.length - 1],
+    /no topic is set yet/);
+  console.log("topic-propagation ok");
+})().catch((e) => { console.error(e); process.exit(1); });

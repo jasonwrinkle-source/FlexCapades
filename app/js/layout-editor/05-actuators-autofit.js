@@ -666,14 +666,29 @@
       res.items.forEach(function(it){if(!it.held)fitted[it.key]=true});
       return{res:res,fitted:fitted};
     }
-    function runAutofit(){
+    async function runAutofit(){
       if(autofitRunning)return;
+      autofitRunning=true;
+      // Deknotter cascade pack gate: computeAutofitPatch/
+      // autofitMeasure ship in the lazy data-deknotter.js pack, so
+      // load it before the feature check and any dk.* call - the
+      // check must see the real object, not the pre-load stub.
+      // Failure reports through the same unavailable status.
+      try{
+        if(!window.SX||typeof window.SX.sxLoadDeknotter!=="function")throw new Error("deknotter pack loader unavailable");
+        await window.SX.sxLoadDeknotter();
+      }catch(e){
+        __sxErrLog("autofit-pack-load",e);
+        autofitRunning=false;
+        autofitStatus("Autofit is unavailable in this build \u2014 the fit driver did not load. Nothing was changed.");
+        return;
+      }
       var btn=document.getElementById("layoutAutofitBtn");
       var api=window.__SEXCAPADES_LAYOUT_API,dk=api&&api.deknotter;
-      if(!dk||typeof dk.computeAutofitPatch!=="function"||typeof dk.autofitMeasure!=="function"){autofitStatus("Autofit is unavailable in this build — the fit driver did not load. Nothing was changed.");return}
-      if(typeof dk.active==="function"&&dk.active()){autofitStatus("Autofit cannot run while an Anneal run is active. Nothing was changed.");return}
+      if(!dk||typeof dk.computeAutofitPatch!=="function"||typeof dk.autofitMeasure!=="function"){autofitRunning=false;autofitStatus("Autofit is unavailable in this build — the fit driver did not load. Nothing was changed.");return}
+      if(typeof dk.active==="function"&&dk.active()){autofitRunning=false;autofitStatus("Autofit cannot run while an Anneal run is active. Nothing was changed.");return}
       var scope=autofitScopeBranches();
-      if(!scope.branches.length){autofitStatus("Nothing to fit yet — no branches have rendered. Open the map first, then press Autofit.");return}
+      if(!scope.branches.length){autofitRunning=false;autofitStatus("Nothing to fit yet — no branches have rendered. Open the map first, then press Autofit.");return}
       autofitRunning=true;
       if(btn){btn.classList.add("is-busy");btn.setAttribute("aria-busy","true")}
       var region=document.getElementById("layoutEditor");if(region)region.setAttribute("aria-busy","true");

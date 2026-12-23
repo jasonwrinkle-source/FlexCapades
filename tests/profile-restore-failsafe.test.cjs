@@ -7,8 +7,8 @@ const test = require("node:test");
 const assert = require("node:assert");
 const fs = require("node:fs");
 const path = require("node:path");
-const storage = fs.readFileSync(path.join(__dirname, "..", "app/js/modules/09-profile-storage.js"), "utf8");
-const ingest = fs.readFileSync(path.join(__dirname, "..", "app/js/modules/06c1-profile-ingest.js"), "utf8");
+const storage = (fs.readFileSync(path.join(__dirname, "..", "app/js/modules/09a-profile-storage-migrations.js"), "utf8") + fs.readFileSync(path.join(__dirname, "..", "app/js/modules/09b-profile-storage-live.js"), "utf8") + fs.readFileSync(path.join(__dirname, "..", "app/js/modules/09c-profile-storage-menu.js"), "utf8"));
+const ingest = (fs.readFileSync(path.join(__dirname, "..", "app/js/modules/06c1a-import-result.js"), "utf8") + fs.readFileSync(path.join(__dirname, "..", "app/js/modules/06c1b-import-migrations.js"), "utf8") + fs.readFileSync(path.join(__dirname, "..", "app/js/modules/06c1c-apply-ratings.js"), "utf8") + fs.readFileSync(path.join(__dirname, "..", "app/js/modules/06c1d-ingest-dispatch.js"), "utf8"));
 
 test("restore error shows detail and does not disable Remember", () => {
   const fn = storage.slice(storage.indexOf("function showRestoreError"), storage.indexOf("function writeStoredProfiles"));

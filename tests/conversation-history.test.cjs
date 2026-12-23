@@ -53,7 +53,7 @@ assert.equal(ctx.sxHistoryRestore('arch',backup,false),false);
 const norm=ctx.sxNormalizeConversationHistory({entries:[{topic:'t9',poles:['a'],reasons:[],source:'manual',at:'2026-01-01T00:00:00Z',with:'Shel',partnerName:'Shel'}]});
 assert.equal(JSON.stringify(norm).includes('Shel'),false);
 // Encounter plan: demotion reorders selection, explicit selection wins, never exclusion
-const planSrc=readFileSync('app/js/modules/05b2-scribe-prompts.js','utf8');
+const planSrc=(readFileSync('app/js/modules/05b2a-scribe-pole-encounter-text.js','utf8')+readFileSync('app/js/modules/05b2b-scribe-composers-match-data.js','utf8')+readFileSync('app/js/modules/05b2c-scribe-research-finishers.js','utf8'));
 const pctx=vm.createContext({console,window:{SX:{}},sxHistoryDemotion:ctx.sxHistoryDemotion,
   sxAliasProfileOneText:x=>x,sxCastNameText:x=>x,tt:{},sxNoteShared:{}});
 vm.runInContext(planSrc,pctx);
@@ -72,7 +72,7 @@ assert.ok(Array.from(p.established,x=>x.id).includes('t0001'));
 p=pctx.sxEncounterPlan(['jason','shel'],'cross',{match:raw,length:5000,unit:'words',historyNow:now});
 assert.equal(p.established.length,3);
 // Serializer/export labels wired
-const ser=readFileSync('app/js/modules/05c-share-qr.js','utf8');
+const ser=(readFileSync('app/js/modules/05ca-share-qr-codec.js','utf8') + readFileSync('app/js/modules/05cb0-profile-serialize.js','utf8') + readFileSync('app/js/modules/05cb-share-export-card.js','utf8'));
 assert.match(ser,/sxHistoryAttach\(out, e/); assert.match(ser,/delete r\.conversationFatigue/);
 const html=readFileSync('app/html/05-export.html','utf8');
 assert.match(html,/Backup \(includes conversation history\)/);

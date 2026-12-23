@@ -54,7 +54,7 @@ const room = require("../app/js/modules/10h-sentinel-room.js");
   assert.strictEqual(room.parseRoomQrPayload("https://example.com/#room=K7QX&k=" + qrKey), null);
   assert.strictEqual(room.parseRoomQrPayload("https://quest.capades.io/#room=K7QX"), null);
   assert.strictEqual(room.parseRoomQrPayload("not a room qr"), null);
-  const qrRoomSrc = require("node:fs").readFileSync("app/js/modules/10h-sentinel-room.js", "utf8");
+  const qrRoomSrc = require("./helpers/family-source.cjs").roomSource();
   assert.match(qrRoomSrc, /data-room-qr-scan[^>]*>Scan QR code/);
   assert.match(qrRoomSrc, /capture="environment" data-room-qr-file/);
   assert.match(qrRoomSrc, /getUserMedia\(\{\s*video: \{ facingMode: \{ ideal: "environment" \} \}/);
@@ -82,7 +82,7 @@ const room = require("../app/js/modules/10h-sentinel-room.js");
   assert.doesNotMatch(qrRoomSrc, /"Guest-" \+/, "no Guest-XXXX profile rename");
   assert.match(qrRoomSrc, /No saved profiles are in this browser\/app/);
   assert.match(qrRoomSrc, /forceNew: pickedProfile\.isNew/);
-  const stagerSrc = require("node:fs").readFileSync("app/js/modules/10g-cast-builder-evaluate.js", "utf8");
+  const stagerSrc = (require("node:fs").readFileSync("app/js/modules/10g0-cast-builder-group-builder.js", "utf8") + require("node:fs").readFileSync("app/js/modules/10g-cast-builder-evaluate.js", "utf8"));
   assert.match(stagerSrc, /data-group-create-room[^>]*>Start room</,
     "Stager carries the one Start room door");
   assert.match(stagerSrc, /data-group-join-qr-scan[^>]*>Join a room</,
@@ -998,7 +998,9 @@ const room = require("../app/js/modules/10h-sentinel-room.js");
   assert.match(room.mandatoryTopicSyncProtocol("mcp", "questcapades", "BIND"),
     /room_sync\.confirmed_topic_id is the actual room state/);
   const byokSrc = require("node:fs").readFileSync(
-    "app/js/modules/10e-setter-ai-byok.js", "utf8");
+    "app/js/modules/10e-setter-ai-byok.js", "utf8") +
+    require("node:fs").readFileSync(
+      "app/js/modules/10e1-steward-room.js", "utf8");
   assert.match(byokSrc, /MANDATORY TOPIC–WIDGET SYNCHRONIZATION: before this reply/);
   assert.ok(!byokSrc.includes("Meander as the conversation leads. End your reply"),
     "BYOK invite weaker wording replaced");
@@ -1039,9 +1041,9 @@ const room = require("../app/js/modules/10h-sentinel-room.js");
   // Guest phone: widget primary, details behind one disclosure,
   // GibberWear/setup cards out of the guest viewport.
   const fs = require("node:fs");
-  const roomSrc = fs.readFileSync("app/js/modules/10h-sentinel-room.js", "utf8") +
+  const roomSrc = require("./helpers/family-source.cjs").roomSource() +
     // Seam 3 (2026-12-20): agenda/focus bodies live in the agenda module.
-    fs.readFileSync("app/js/modules/10h2-sentinel-agenda.js", "utf8") +
+    (fs.readFileSync("app/js/modules/10h2a-sentinel-agenda-core.js", "utf8") + fs.readFileSync("app/js/modules/10h2b-sentinel-agenda-markers.js", "utf8") + fs.readFileSync("app/js/modules/10h2d-sentinel-agenda-preview.js", "utf8") + fs.readFileSync("app/js/modules/10h2c-sentinel-agenda-suggested.js", "utf8") + fs.readFileSync("app/js/modules/10h2e-sentinel-agenda-protocol-config.js", "utf8") + fs.readFileSync("app/js/modules/10h2-sentinel-agenda.js", "utf8")) +
     // Panel render seams (2026-12-22): voice/members/sharing/floor.
     fs.readFileSync("app/js/modules/10h19-sentinel-voice-render.js", "utf8") +
     fs.readFileSync("app/js/modules/10h20-sentinel-members-render.js", "utf8") +
@@ -1058,15 +1060,14 @@ const room = require("../app/js/modules/10h-sentinel-room.js");
   // Seam 2 (2026-12-20): room cap / door bodies live in the door module.
   const roomAndDoorSrc = roomSrc +
     fs.readFileSync("app/js/modules/10h1-sentinel-door.js", "utf8");
-  const cssSrc = fs.readFileSync(
-    "app/css/components/03-scene-sentinel-layout-editor.css", "utf8");
+  const cssSrc = (fs.readFileSync("app/css/components/03a-sentinel-gibberwear-layout-editor.css", "utf8") + fs.readFileSync("app/css/components/03b-room-drawers-respond-consent.css", "utf8"));
   assert.match(roomSrc, /data-room-details/);
   assert.match(roomSrc, /sx-room-guest-focus/);
   const guestHtmlAt = roomSrc.indexOf('topicHtml + floorHtml(s) + pulsePairHtml(s) + topicFinderHtml(s) + identityHtml');
   assert.ok(guestHtmlAt > -1 && guestHtmlAt <
     roomSrc.indexOf("data-room-details", guestHtmlAt),
     "guest topic/widget renders before Room details disclosure");
-  assert.match(cssSrc, /body\.sx-room-guest-focus #safetyDialog \.safety-sections>\*:not\(#sxSentinelRoom\)\{display:none!important\}/);
+  assert.match(cssSrc, /body\.sx-room-guest-focus #safetyDialog \.safety-sections>\*:not\(#sxSentinelRoom\):not\(\.gw-drawer-wrap\)\{display:none!important\}/);
 
   // ---- Rating sharing: client profile relays to host by
   // default within allowed extent; wider opt-in, Veil, revoke ----
@@ -1625,38 +1626,37 @@ const room = require("../app/js/modules/10h-sentinel-room.js");
 
   // ---- Room controls drawer + role/profile separation ----
   {
-    const drawerAt = roomSrc.indexOf("data-room-controls-drawer");
-    assert.ok(drawerAt > -1, "host/co-host Room controls drawer exists");
-    assert.match(roomSrc, /summary data-room-controls-summary[^>]*>Host room controls/);
-    const drawerCss = require("fs").readFileSync(
-      "app/css/components/03-scene-sentinel-layout-editor.css", "utf8");
-    assert.match(drawerCss, /\[data-room-controls-drawer\]\[open\]\{display:grid;grid-template-columns:minmax\(0,1fr\) minmax\(0,1fr\);gap:4px 12px/,
-      "open Room controls drawer is tight dual-column (Jason 2026-12-21)");
-    assert.match(drawerCss, /@media\(max-width:340px\)\{\s*#sxSentinelRoom \[data-room-controls-drawer\]\[open\]\{grid-template-columns:minmax\(0,1fr\)\}/,
+    const drawerAt = roomSrc.indexOf("data-room-host-live-strip");
+    assert.ok(drawerAt > -1, "host/co-host live strip exists");
+    assert.ok(!roomSrc.includes("data-room-controls-drawer"), "Host room controls shell gutted (Jason 2026-12-22)");
+    const drawerCss = (require("fs").readFileSync("app/css/components/03a-sentinel-gibberwear-layout-editor.css", "utf8") + require("fs").readFileSync("app/css/components/03b-room-drawers-respond-consent.css", "utf8"));
+    assert.match(drawerCss, /\[data-room-host-live-strip\]\{display:grid;grid-template-columns:minmax\(0,1fr\) minmax\(0,1fr\);gap:4px 12px/,
+      "host live strip is tight dual-column");
+    assert.match(drawerCss, /@media\(max-width:340px\)\{\s*#sxSentinelRoom \[data-room-host-live-strip\]\{grid-template-columns:minmax\(0,1fr\)\}/,
       "dual column holds on phones, collapses only on truly narrow screens (Jason 2026-12-21)");
-    assert.ok(!/@media\(max-width:620px\)\{\s*#sxSentinelRoom \[data-room-controls-drawer\]\[open\]\{grid-template-columns:minmax\(0,1fr\)\}/.test(drawerCss),
+    assert.ok(!/@media\(max-width:620px\)\{\s*#sxSentinelRoom \[data-room-host-live-strip\]\{grid-template-columns:minmax\(0,1fr\)\}/.test(drawerCss),
       "no 620px one-column fallback hiding the dual column from phones");
     assert.match(roomSrc, /data-ui-tooltip="' \+\s*esc\(\(s\.info\.approval \? "Joiners wait for approval\./,
       "drawer grey explanation moved into hover tip (Jason 2026-12-21)");
     assert.ok(!roomSrc.includes('">Room code <strong') || roomSrc.includes("key phrase <strong>"),
       "room code and key phrase stay visible, explanation in tip");
-    assert.match(roomSrc, /data-room-link data-ui-tooltip="The key is in the part after #/,
-      "join-link explanation is a hover tip, link itself stays visible");
+    assert.ok(!roomSrc.includes("data-room-link"),
+      "full join-link line removed: QR encodes it, code+key phrase typed fallback (Jason 2026-12-22)");
     assert.match(roomSrc, /data-ui-tooltip="Leave them waiting, free a slot below[^"]*">Waiting at the door</,
       "room-cap waiting explanation is a hover tip (Jason 2026-12-21)");
     assert.ok(!roomSrc.includes('<p class="safety-hint">At the 25-person window cap'),
       "church-cap grey paragraph moved into the link hover tip");
     assert.match(roomSrc, /html = controlsHtml \+ topicHtml \+ floorHtml\(s\) \+ pulsePairHtml\(s\) \+ topicFinderHtml\(s\) \+ identityHtml \+[\s\S]*shareHtml \+ nudge;/,
-      "Room controls drawer underneath QR heading for host/co-host, then Copy prompt, widget, hold-to-talk, pulse below widget, Find/Choose, banner; agenda lives in guide drawer (Jason 2026-12-21)");
+      "host live strip first for host/co-host, then widget etc.; agenda lives in guide drawer");
     assert.ok(!/agendaPreview \+ shareHtml|identityHtml \+[\s\S]{0,200}agendaPreview/.test(roomSrc),
       "agenda preview no longer duplicated on main surface");
-    assert.match(roomSrc, /facilitatorHtml \+ headerHtml \+ lobbyHtml \+ waitingHtml \+ pendingHtml \+[\s\S]*breakoutHtml\(s, "controls"\)/,
-      "QR/header, approvals and voice setup live in drawer");
-    assert.match(roomSrc, /data-room-mcp-main[\s\S]*data-room-mcp-copy[^>]*>Facilitate room</,
-      "main button labelled Facilitate room");
-    assert.match(roomSrc, /var mainPromptHtml = s\.role === "host" \? mcpPanelHtml\(s\) : "";/,
-      "copy prompt forefront for host only; co-host/guest gain no authority");
-    assert.match(roomSrc, /function mcpPanelHtml\(s\) \{\s*\n\s*if \(!s \|\| s\.role !== "host"\) return "";/,
+    assert.match(roomSrc, /facilitatorHtml \+ headerHtml \+ waitingHtml \+ pendingHtml \+[\s\S]*breakoutHtml\(s, "controls"\)/,
+      "QR/header, approvals and voice toggle live in strip");
+    assert.match(roomSrc, /data-room-mcp-main[\s\S]*data-room-mcp-copy[^>]*>Copy facilitator prompt</,
+      "main button labelled Copy facilitator prompt");
+    assert.match(roomSrc, /mcpPanelHtml\(s, \{ pointer: true \}\)/,
+      "Session keeps only live chat-AI status; setup in Stager, host only");
+    assert.match(roomSrc, /function mcpPanelHtml\(s, opts\) \{\s*\n\s*if \(!s \|\| s\.role !== "host"\) return "";/,
       "mcp panel itself refuses non-hosts");
     assert.strictEqual((roomSrc.match(/data-room-mcp-copy/g) || []).length >= 2, true);
     assert.ok(!roomSrc.includes(">Copy prompt for chat AI<"),
@@ -1912,7 +1912,7 @@ const room = require("../app/js/modules/10h-sentinel-room.js");
     let h = capHost("CAP1");
     let state = room.roomCapState(h);
     assert.strictEqual(state.cap, 5);
-    assert.strictEqual(state.count, 5, "five staged count, console host + source profiles do not");
+    assert.strictEqual(state.count, 6, "five staged + console host count (2026-12-22 ruling); source profiles do not");
     join(h, "seat-six", 6);
     await new Promise((r) => setTimeout(r, 10));
     assert.strictEqual(h.members["seat-six"].admitted, false, "sixth held at door");
@@ -1926,7 +1926,7 @@ const room = require("../app/js/modules/10h-sentinel-room.js");
     assert.strictEqual(h.admit("seat-one-phone"),true);
     assert.strictEqual(h.members["seat-one-phone"].admitted, true,
       "same profile ID second device consumes no second slot");
-    assert.strictEqual(room.roomCapState(h).count, 5);
+    assert.strictEqual(room.roomCapState(h).count, 6);
     // Roster broadcast: waiting identity not broadcast; co-host direct only.
     h.posts = [];
     await h.broadcastRoster();
@@ -1935,7 +1935,7 @@ const room = require("../app/js/modules/10h-sentinel-room.js");
       "waiting person absent from broadcast roster");
     assert.ok(!("waiting" in bcast.msg), "waiting list never broadcast");
     // Removal frees a slot; explicit admit then works (no auto-admit).
-    room.savePreregistered([1, 2, 3, 4].map((n) => staged(n)));
+    room.savePreregistered([1, 2, 3].map((n) => staged(n))); // 3 staged + host = 4, one slot free
     assert.strictEqual(h.members["seat-six"].admitted, false,
       "slot opening does not auto-admit");
     assert.strictEqual(h.admit("seat-six"), true, "host admits after removal");
@@ -1949,11 +1949,11 @@ const room = require("../app/js/modules/10h-sentinel-room.js");
     assert.strictEqual(h.admit("s3"),true);
     assert.strictEqual(h.admit("s4"),true);
     assert.strictEqual(h.admit("s5"),false,"guest allowance is inside cap");
-    assert.strictEqual(room.roomCapState(h).count,4);
+    assert.strictEqual(room.roomCapState(h).count,5);
     room.savePreregistered([1,2,5].map(n=>staged(n,{roomCode:"CAP2"})));
     join(h,"s5",5,{_deviceFp:"member5"});
     assert.strictEqual(h.admit("s5"),true);
-    assert.strictEqual(room.roomCapState(h).count, 5, "staged+admitted union");
+    assert.strictEqual(room.roomCapState(h).count, 6, "staged+admitted union + console host");
     join(h, "s6", 6);
     assert.strictEqual(h.members.s6.admitted, false, "union cap holds next");
     // Staging/importing after joins over cap: nobody kicked, next held.
@@ -1977,7 +1977,7 @@ const room = require("../app/js/modules/10h-sentinel-room.js");
     h = capHost("CAP25");
     state = room.roomCapState(h);
     assert.strictEqual(state.cap, 25, "window cap respected");
-    assert.strictEqual(state.count, 25);
+    assert.strictEqual(state.count, 26, "25 staged + console host");
     join(h, "seat-26", 26);
     assert.strictEqual(h.members["seat-26"].admitted, false, "26th held at 25");
     assert.strictEqual(h.members["seat-26"].waitingReason, "room-full");
@@ -2094,8 +2094,14 @@ const room = require("../app/js/modules/10h-sentinel-room.js");
     const libSrc = fs.readFileSync("site-tree/public_html/mcp/lib.php", "utf8")
         + "\n" + fs.readFileSync("site-tree/public_html/mcp/lib-oauth.php", "utf8")
         + "\n" + fs.readFileSync("site-tree/public_html/mcp/lib-rooms.php", "utf8")
+        + "\n" + fs.readFileSync("site-tree/public_html/mcp/lib-rooms-setup.php", "utf8")
+        + "\n" + fs.readFileSync("site-tree/public_html/mcp/lib-rooms-sync.php", "utf8")
+        + "\n" + fs.readFileSync("site-tree/public_html/mcp/lib-rooms-host.php", "utf8")
         + "\n" + fs.readFileSync("site-tree/public_html/mcp/lib-ratings.php", "utf8");
-    const mcpSrc = fs.readFileSync("site-tree/public_html/mcp/mcp.php", "utf8");
+    let mcpSrc = fs.readFileSync("site-tree/public_html/mcp/mcp.php", "utf8");
+    mcpSrc += "\n" +     fs.readFileSync("site-tree/public_html/mcp/mcp-helpers-lib.php", "utf8");
+    mcpSrc += "\n" +     fs.readFileSync("site-tree/public_html/mcp/mcp-room-tools-lib.php", "utf8");
+    mcpSrc += "\n" +     fs.readFileSync("site-tree/public_html/mcp/mcp-record-tools-lib.php", "utf8");
     assert.match(relaySrc2, /action === 'clock'/);
     assert.match(relaySrc2, /'clock' => \$admitted \? clock_state/,
       "waiting seats receive no clock state");

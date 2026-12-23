@@ -52,7 +52,21 @@ hosted_require_method('POST', ['error' => 'POST only']);
 
 $ROOM_TTL_SECONDS = 6 * 3600;
 $MAX_CT_BYTES = 262144; // 256 KB of base64 ciphertext per envelope
-$KINDS = ['info', 'join', 'admit', 'reject', 'step', 'focus', 'rating', 'profile', 'share', 'roster', 'nudge', 'reasons', 'comment', 'floor', 'ghost', 'bye', 'breakout', 'voice', 'whisper', 'cohost', 'tabletop', 'tabletop-response', 'ix-request', 'ix-offer', 'door', 'profile-sync', 'repair', 'pause_request', 'pause_state'];
+// Keep this list in lockstep with every Session.post kind and
+// handler kind in app/js/modules/10h*.js. A stale list made the
+// relay return 400 Invalid kind for facilitator-text and
+// room-message broadcasts (Jason screenshot, 2026-12-22), so
+// other phones never received those lines.
+$KINDS = ['info', 'join', 'admit', 'reject', 'step', 'focus',
+    'rating', 'profile', 'share', 'roster', 'nudge', 'reasons',
+    'comment', 'floor', 'ghost', 'bye', 'breakout', 'voice',
+    'whisper', 'cohost', 'tabletop', 'tabletop-response',
+    'ix-request', 'ix-offer', 'door', 'profile-sync', 'repair',
+    'pause_request', 'pause_state', 'agenda-signal',
+    'breakout-decision', 'carryback', 'decision',
+    'facilitator-text', 'flow', 'flow-confirm', 'flow-ledger',
+    'lost-signal', 'private-answer', 'private-ask', 'pulse',
+    'review-live', 'room-message', 'visual'];
 
 function fail($code, $msg, $extra = []) { hosted_fail($code, $msg, $extra); }
 function validId($v) { return hosted_id_matches($v, '/^[A-Za-z0-9-]{4,64}$/'); }

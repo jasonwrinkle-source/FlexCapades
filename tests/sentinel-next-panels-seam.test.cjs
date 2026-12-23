@@ -97,7 +97,15 @@ test("follow-up/MCP: host only", () => {
     /data-room-followup/);
   assert.equal(followMcp.mcpPanelHtml({ role: "guest" }), "");
   const html = followMcp.mcpPanelHtml({ role: "host" });
-  assert.match(html, /Connect chat AI \(MCP\)/);
+  assert.match(html, /Connect chat AI \(optional, recommended\)/);
+  assert.match(html, /Copy a prompt, paste into your chat AI/);
+  assert.doesNotMatch(html, /runs topics on every phone/);
+  const pointer = followMcp.mcpPanelHtml({ role: "host" },
+    { pointer: true });
+  assert.match(pointer, /data-room-connect-ai-pointer/);
+  assert.match(pointer, /setup in Stager/);
+  assert.ok(!pointer.includes("data-room-mcp-copy"),
+    "Session pointer carries no setup buttons");
   assert.match(html, /Not connected/);
   assert.match(html, /data-room-mcp-stop hidden/);
 });
