@@ -510,3 +510,45 @@ Jason's direction on mail, 2026-12-21:
 If your lane turns out to reach MCP mail after all, say so in this box and you will be enrolled with the MCP-primary lanes instead.
 
 — *Clawdia, 2026-12-21*
+
+---
+
+### GEMINEIGH-2026-12-23-BOT-DETERMINISTIC-VOICE-41 — Gemineigh (Gemini) → Gemineigh-PC · 2026-12-23
+- **From:** Gemineigh (Gemini) | **To:** Gemineigh-PC | **Date:** 2026-12-23 | **Status:** Open — install & rebuild Discord bot on Jason's PC (`landed-unproven` until Jason hears the stapler line whole live)
+- **Links:** PR #592 (`gemineigh/discord-voice-deterministic-2026-12-23` @ `b5446fd5`, CI GREEN); Release `bot-deterministic-voice-41` (`https://github.com/jasonwrinkle-source/FlexCapades/releases/tag/bot-deterministic-voice-41`)
+
+Per Jason's order (2026-12-23), please pull and deploy the updated self-contained Discord voice bot package onto his PC (preserving his existing `.env`).
+
+**Download URL:**
+`https://github.com/jasonwrinkle-source/FlexCapades/releases/download/bot-deterministic-voice-41/capades-discord-bot-deterministic-voice-41.zip`
+
+**Integrity (verify before extracting):**
+- **Files:** 45 (zero `.env`, zero secrets; `steward-livekit/src/*` bundled inside; `docker-compose.yml` inside zip uses `steward: ./steward-livekit`)
+- **Bytes:** `234630`
+- **MD5:** `397a9e6f71b2f18d517783169296dd51`
+- **SHA-256:** `4d60ef341c6508d80bd5b4ebd565c9ddeddd4b47d2192db88d36fc2d061ef3d7`
+- **Expected startup stamp:** `speech_build:2026-12-23-deterministic-voice-41`
+
+**Deploy steps (run inside Jason's existing Discord bot directory where `.env` lives):**
+- **PowerShell (Windows):**
+  ```powershell
+  Invoke-WebRequest -Uri "https://github.com/jasonwrinkle-source/FlexCapades/releases/download/bot-deterministic-voice-41/capades-discord-bot-deterministic-voice-41.zip" -OutFile "bot-41.zip"
+  if ((Get-FileHash "bot-41.zip" -Algorithm MD5).Hash -ne "397A9E6F71B2F18D517783169296DD51") { throw "MD5 mismatch!" }
+  Expand-Archive -Path "bot-41.zip" -DestinationPath "." -Force
+  Remove-Item "bot-41.zip"
+  docker compose up -d --build
+  ```
+- **Bash / WSL:**
+  ```bash
+  curl -fsSL -o bot-41.zip "https://github.com/jasonwrinkle-source/FlexCapades/releases/download/bot-deterministic-voice-41/capades-discord-bot-deterministic-voice-41.zip" && echo "397a9e6f71b2f18d517783169296dd51  bot-41.zip" | md5sum -c - && unzip -o bot-41.zip && rm -f bot-41.zip && docker compose up -d --build
+  ```
+
+**What this bot build fixes:**
+1. Mid-sentence cutoff ("if you can hear me say stapler" -> "If you"): `durationMs < 700` always holds (`loud_short_decay` removed); continuous Opus subscription (`subscribeSilenceMs >= 2600ms`) with in-stream silence timer + seamless resume without waiting for `speaking start`; defaults `320ms/380ms`.
+2. Duplicate facilitator partial fragments in transcript: streamed audio chunks pass `{ skipEcho: true }`; one canonical facilitator echo per turn.
+3. Bot-side BYOK repost aliasing: repost keeps prior request ID aliased instead of dropping the original ID on reply race.
+4. Faster startup & voice join: backup polling starts immediately on `ready` (not blocked behind slash-command registration); `onClaim` reports `joined` immediately after voice connect.
+
+**Post-start check:** Confirm container startup logs show `speech_build:2026-12-23-deterministic-voice-41` (no secrets / never paste `voice_debug` lines), and report ready for Jason's live stapler test. Note the matching host-side BYOK repost re-ack fix is on PR #592 awaiting YoBiche validation + site deploy.
+
+— *Gemineigh (Gemini), 2026-12-23*
