@@ -44,7 +44,8 @@ function makeLivekit(ui, posts, parked) {
     rememberVoiceHostKey: stub, rememberedVoiceHostKey: () => "",
     renderLive: stub, restoreMcpBinding: stub, sendWhisper: stub,
     setVoiceButtonError: stub, status: (m) => { ui._status = m; },
-    sxTimers: stub, syncSkinOf: () => "quest",
+    sxTimers: () => ({ setTimeout: () => 0, clearTimeout: () => {} }),
+    syncSkinOf: () => "quest",
     topicLabel: (id) => id, ui, voiceHostSessionLost: stub,
     voicePlanFor: () => [{ scope: "whole", seats: [
       { kind: "person", id: "seat-a", name: "Host" }] }],
@@ -376,6 +377,76 @@ test("app: facilitator parked prose files parked flow question", () => {
     answerText: "parked: secret thing — back later" }]);
   assert.equal(parked.length, 2,
     "steward_only answer never parks");
+});
+
+test("app: BYOK repost with same turn_key re-acks and delivers result without restarting generation", async () => {
+  const s = { role: "host", me: "seat-a", members: {},
+    voice: { enabled: true, sessionId: "vs-1" },
+    roomMessages: [], myPrivateAsks: [],
+    post: () => Promise.resolve({ ok: true }) };
+  const ui = { session: s, voiceHost: { sessionId: "vs-1", secret: "sec" } };
+  let genCalls = 0, resolveGen = null;
+  const origWin = globalThis.window;
+  globalThis.window = {
+    SX: {
+      sxAiByokCore: {
+        sxBrokerGenerate: () => {
+          genCalls += 1;
+          return new Promise((r) => { resolveGen = r; });
+        },
+        geminiThinkingConfig: () => ({ thinkingLevel: "low" }),
+      },
+    },
+  };
+  try {
+    const posts = [];
+    const api = makeLivekit(ui, posts);
+    api.setVoiceTransport("discord");
+    const sentAsks = () => posts.flatMap((p) => p.typed_asks || []);
+    const payload = JSON.stringify({
+      provider: "gemini", model: "gemini-3.8-flash",
+      turn_key: "R1:whole:7", posted_at: Date.now(),
+      system: "sys", speaker: "Jason", text: "say stapler",
+      transcript: [], maxTokens: 128,
+    });
+    // Original request byok-1 starts generation.
+    api.processTypedAnswers([{ id: "byok-1", seat_id: "seat-host",
+      audience: "byok_llm_request", answerText: payload }], "whole");
+    await new Promise((r) => setTimeout(r, 10));
+    assert.equal(genCalls, 1, "one generation started");
+    // Watchdog repost byok-2 arrives with SAME turn_key while generating:
+    // MUST NOT restart generation, MUST re-ack under byok-2!
+    api.processTypedAnswers([{ id: "byok-2", seat_id: "seat-host",
+      audience: "byok_llm_request", answerText: payload }], "whole");
+    await new Promise((r) => setTimeout(r, 10));
+    assert.equal(genCalls, 1, "repost did not restart generation");
+    assert.ok(sentAsks().some((a) =>
+      a.id === "byok-2-ack" && a.audience === "byok_llm_partial"),
+      "host immediately re-acked under repost id byok-2");
+    // When generation finishes, result posts for BOTH byok-1 and byok-2!
+    resolveGen({ totalText: "Stapler!" });
+    await new Promise((r) => setTimeout(r, 10));
+    assert.ok(sentAsks().some((a) =>
+      a.id === "byok-1" && a.audience === "byok_llm_result" &&
+      a.text === "Stapler!"),
+      "result delivered for original id byok-1");
+    assert.ok(sentAsks().some((a) =>
+      a.id === "byok-2" && a.audience === "byok_llm_result" &&
+      a.text === "Stapler!"),
+      "result delivered for repost alias id byok-2");
+    // Late repost byok-3 after completion immediately replays doneText!
+    api.processTypedAnswers([{ id: "byok-3", seat_id: "seat-host",
+      audience: "byok_llm_request", answerText: payload }], "whole");
+    await new Promise((r) => setTimeout(r, 10));
+    assert.equal(genCalls, 1, "completed turn not re-generated");
+    assert.ok(sentAsks().some((a) =>
+      a.id === "byok-3" && a.audience === "byok_llm_result" &&
+      a.text === "Stapler!"),
+      "late repost after completion immediately replayed doneText");
+    api.setVoiceTransport("local");
+  } finally {
+    globalThis.window = origWin;
+  }
 });
 
 const php = requirePhp();

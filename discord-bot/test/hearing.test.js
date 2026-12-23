@@ -311,8 +311,13 @@ test('adaptive endpoint: fast on decay/loud/over-bot, hold otherwise', () => {
   assert.ok(loudHold.holdMs >= 500);
   assert.ok(endpointDecision({ durationMs: 300,
     peak: 9000, tailRatio: 0.9 }).holdMs >= 700);
-  assert.equal(endpointDecision({ durationMs: 300,
-    peak: 9000, tailRatio: 0.2 }).reason, 'loud_short_decay');
+  // Short loud burst with decay ("If you" at 300ms, live 15:52):
+  // MUST hold for continuation, NEVER fast-cut.
+  const shortLoudDecay = endpointDecision({ durationMs: 300,
+    peak: 9000, tailRatio: 0.2 });
+  assert.equal(shortLoudDecay.fast, false);
+  assert.equal(shortLoudDecay.reason, 'short');
+  assert.ok(shortLoudDecay.holdMs >= 700);
   assert.equal(endpointDecision({ durationMs: 300,
     peak: 9000, tailRatio: 0.9, overBot: true }).reason,
     'over_bot');
@@ -600,4 +605,70 @@ test('hallucination stock phrases + implausible density', async () => {
   assert.equal(transcriptPlausible(
     'what topic is next for us', 2000), true);
   assert.equal(transcriptPlausible('stop', 300), true);
+});
+
+test('continuous subscription: mid-sentence pause resumes in-stream without speaking-start', async () => {
+  // Live 15:52 cutoff regression: "if you" -> 100ms pause ->
+  // "can hear me say stapler". Subscription stays alive across
+  // silence + hold (subscribe duration >= 2600ms), so packets
+  // resume seamlessly on the SAME Opus stream even when Discord
+  // SpeakingMap never emits a second speaking 'start'.
+  const conn = fakeConn();
+  let subDuration = null;
+  const origSub = conn.receiver.subscribe.bind(conn.receiver);
+  conn.receiver.subscribe = (uid, opts) => {
+    subDuration = opts?.end?.duration;
+    return origSub(uid, opts);
+  };
+  let heard = null, transcribes = 0, totalPcm = 0;
+  const { deps, logs } = fakeDeps({
+    silenceMs: 60,
+    endpointGraceMs: 250,
+    createDecoder: () => new Transform({
+      transform(chunk, enc, cb) {
+        // Non-zero PCM voice energy (peak 8000, ~40ms per chunk)
+        const b = Buffer.alloc(192 * 40);
+        for (let i = 0; i + 1 < b.length; i += 2)
+          b.writeInt16LE(8000, i);
+        cb(null, b);
+      } }),
+    transcribePcm: async (buf) => {
+      transcribes += 1;
+      totalPcm = buf.length;
+      return 'if you can hear me say stapler';
+    },
+    handleVoice: async (ctx, turn) => {
+      heard = turn; return { pending: true };
+    },
+  });
+  attachDiscordHearing(conn, channel, deps);
+  conn.receiver.speaking.emit('start', 'user-1');
+  assert.ok(subDuration >= 2500,
+    'receiver subscribe duration keeps stream alive: ' + subDuration);
+  const opus = conn.receiver.subscriptions.get('user-1');
+  // First clause: "if you" (~200ms)
+  for (let i = 0; i < 5; i++) opus.push(Buffer.alloc(50));
+  await tick(120); // past silenceMs (60ms) -> enters in-stream hold
+  assert.equal(heard, null, 'short first clause held in-stream');
+  assert.ok(logs.some(l =>
+    l.includes('discord_hearing_endpoint') &&
+    l.includes('decision:hold') &&
+    l.includes('stream_alive:true')));
+  // Second clause arrives on the SAME subscription with NO
+  // second speaking.emit('start')!
+  for (let i = 0; i < 15; i++) opus.push(Buffer.alloc(50));
+  await tick(30);
+  assert.ok(logs.some(l =>
+    l.includes('discord_hearing_endpoint_resume') &&
+    l.includes('mode:in_stream_pcm')));
+  assert.equal(conn.receiver.subscriptions.get('user-1'), opus,
+    'same subscription kept open, no teardown/resubscribe');
+  // Now finish speaking and wait for silence + hold expiry.
+  await tick(900);
+  assert.equal(transcribes, 1, 'one complete STT call');
+  assert.equal(totalPcm, 20 * 192 * 40,
+    'all 20 chunks from both clauses preserved without drop');
+  assert.equal(heard?.text, 'if you can hear me say stapler');
+  assert.equal(heard?.complete, true);
+  assert.equal(deps.streams.size, 0);
 });

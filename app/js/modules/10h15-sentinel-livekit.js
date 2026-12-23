@@ -938,7 +938,7 @@
         catch (e) { return null; }
     }
     var byokHandled = {};
-    var byokTurns = {}; /* turn_key -> {id, at} idempotency */
+    var byokTurns = {}; /* turn_key -> {id, aliasIds, at, ackMeta, doneText} */
     var byokAbort = null; /* in-flight host generation */
     function handleByokRequest(ans, scope) {
         if (byokHandled[ans.id]) return;
@@ -950,31 +950,60 @@
         var heartbeatTimer = null;
         var genTimer = null;
         var genTimedOut = false;
+        var turnRec = null;
         var done = function (text) {
             if (doneCalled) return;
             doneCalled = true;
             if (heartbeatTimer) clearInterval(heartbeatTimer);
             if (genTimer) clearTimeout(genTimer);
-            queueTypedAsk({ id: ans.id,
-                audience: "byok_llm_result", scope: scope,
-                text: String(text || "byok_error:byok_empty")
-                    .slice(0, 3900) });
+            var finalText = String(text || "byok_error:byok_empty")
+                .slice(0, 3900);
+            if (turnRec) turnRec.doneText = finalText;
+            var targets = (turnRec && turnRec.aliasIds &&
+                turnRec.aliasIds.length)
+                ? turnRec.aliasIds.slice() : [ans.id];
+            if (targets.indexOf(ans.id) < 0) targets.unshift(ans.id);
+            targets.forEach(function (tid) {
+                queueTypedAsk({ id: tid,
+                    audience: "byok_llm_result", scope: scope,
+                    text: finalText });
+            });
             relayVoiceConsent(ui.session);
         };
         if (!req || !core || !core.sxBrokerGenerate)
             return done("byok_error:byok_broker_unavailable");
-        /* Turn idempotency (live 2026-12-23: 21.8s +
-           repetition): a watchdog repost of the SAME turn
-           must not abort the running generation and start
-           a second one. Same turn_key within 90s = ignore;
-           the first generation's partials/result stand. */
+        /* Turn idempotency without repost deadlock (2026-12-23):
+           never abort/restart an in-flight generation for the
+           same turn_key, BUT never silently drop a repost either
+           (silent drop caused 30s host_not_acked whenever the
+           bot reposted while generation ran or after a lost
+           result). Re-ack immediately under the repost id, alias
+           it so done() delivers to both ids, or replay doneText
+           immediately if generation already finished. */
         if (req.turn_key) {
             var seenTurn = byokTurns[req.turn_key];
             if (seenTurn && seenTurn.id !== ans.id &&
-                    Date.now() - seenTurn.at < 90000)
+                    Date.now() - seenTurn.at < 90000) {
+                if (seenTurn.doneText !== null) {
+                    queueTypedAsk({ id: ans.id,
+                        audience: "byok_llm_result", scope: scope,
+                        text: seenTurn.doneText });
+                    relayVoiceConsent(ui.session);
+                    return;
+                }
+                if (seenTurn.aliasIds.indexOf(ans.id) < 0)
+                    seenTurn.aliasIds.push(ans.id);
+                queueTypedAsk({ id: ans.id + "-ack",
+                    audience: "byok_llm_partial", scope: scope,
+                    text: JSON.stringify(Object.assign(
+                        { "for": ans.id, ack: true, text: "" },
+                        seenTurn.ackMeta || {})) });
+                relayVoiceConsent(ui.session);
                 return;
-            byokTurns[req.turn_key] =
-                { id: ans.id, at: Date.now() };
+            }
+            turnRec = { id: ans.id, aliasIds: [ans.id],
+                at: Date.now(), ackMeta: null, doneText: null };
+            byokTurns[req.turn_key] = turnRec;
         }
         /* One labelled user message, not synthetic model
            turns: Gemini multi-turn thinking can require
@@ -1049,13 +1078,15 @@
                 thinkingCfg.thinkingBudget !== undefined
             ? "budget" + thinkingCfg.thinkingBudget
             : "unknown";
+        var ackMeta = { provider: req.provider, model: req.model,
+            thinking: thinkingLabel,
+            relay_pickup_ms: relayPickupMs };
+        if (turnRec) turnRec.ackMeta = ackMeta;
         queueTypedAsk({ id: ans.id + "-ack",
             audience: "byok_llm_partial", scope: scope,
-            text: JSON.stringify({ "for": ans.id, ack: true,
-                text: "",
-                provider: req.provider, model: req.model,
-                thinking: thinkingLabel,
-                relay_pickup_ms: relayPickupMs }) });
+            text: JSON.stringify(Object.assign(
+                { "for": ans.id, ack: true, text: "" },
+                ackMeta)) });
         /* Heartbeat while generating (live 2026-12-23
            14:39: heard, reply timed out before it
            finished): ack alone left the worker watchdog
@@ -1068,9 +1099,13 @@
         heartbeatTimer = setInterval(function () {
             if (doneCalled) return;
             heartbeatN += 1;
-            queueTypedAsk({ id: ans.id + "-hb" + heartbeatN,
+            var hbFor = (turnRec && turnRec.aliasIds &&
+                turnRec.aliasIds.length)
+                ? turnRec.aliasIds[turnRec.aliasIds.length - 1]
+                : ans.id;
+            queueTypedAsk({ id: hbFor + "-hb" + heartbeatN,
                 audience: "byok_llm_partial", scope: scope,
-                text: JSON.stringify({ "for": ans.id,
+                text: JSON.stringify({ "for": hbFor,
                     heartbeat: true, text: "" }) });
         }, 3000);
         if (heartbeatTimer && heartbeatTimer.unref)

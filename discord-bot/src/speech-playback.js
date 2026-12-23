@@ -19,7 +19,7 @@
 // Bump on every speech-path change; bot.js logs it at startup and
 // backup start. If Jason's container log lacks this line (or shows
 // an older stamp), he is running an old zip/image — rebuild.
-export const BACKUP_SPEECH_VERSION = '2026-12-23-endpoint-hold-40';
+export const BACKUP_SPEECH_VERSION = '2026-12-23-deterministic-voice-41';
 
 // Voice-gateway debug lines carry live session material
 // (token, secret_key, session_id) — live 2026-12-22 23:21
