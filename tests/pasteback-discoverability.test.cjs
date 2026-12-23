@@ -20,7 +20,7 @@ assert.ok(itemAt < tail.indexOf(">Hypermap</strong>"), "picker item before Hyper
 assert.ok(tail.includes("<strong>Paste back</strong>"), "picker item plainly labelled");
 assert.ok(tail.includes("Paste a receipt → On Deck"), "picker item says where it lands");
 
-const talk = readFileSync("app/js/modules/05b3-map-talk.js", "utf8");
+const talk = (readFileSync("app/js/modules/05b3a-zero-profile-selection.js", "utf8") + readFileSync("app/js/modules/05b3b-zero-profile-pasteback-parse.js", "utf8") + readFileSync("app/js/modules/05b3c-zero-profile-pending-write.js", "utf8"));
 assert.ok(!talk.includes("sx-pasteback-open"), "no header-door wiring remains");
 assert.ok(talk.includes('getElementById("sxUniversalPastebackItem")'),
   "installer wires the static picker item");
@@ -45,7 +45,7 @@ for (const cssPath of [
   assert.ok(!css.includes("pasteback-header-btn"), cssPath + ": no header button style");
   assert.ok(!css.includes("switch paste"), cssPath + ": no paste grid area");
 }
-const css01 = readFileSync("app/css/components/01-fonts-variables-base.css", "utf8");
+const css01 = (readFileSync("app/css/components/01ba-variables-shell-profile-export.css", "utf8") + readFileSync("app/css/components/01bb-file-profile-converter-setter.css", "utf8") + readFileSync("app/css/components/01bc-setter-outputs-map-outline.css", "utf8") + readFileSync("app/css/components/01bd-ondeck-outline-profile-chips.css", "utf8"));
 assert.ok(css01.includes(".sx-ondeck-pasteback"), "On Deck panel styled");
 
 console.log("pasteback-discoverability ok");

@@ -246,8 +246,8 @@ const USERS = [
 ];
 
 // ---------------------------------------------------------------- vm setup
-const mapTalkSrc = readFileSync("app/js/modules/05b0b-prompt-core.js", "utf8") + "\n" + readFileSync("app/js/modules/05b3-map-talk.js", "utf8");
-const cartographySrc = readFileSync("app/js/modules/05b4-conversational-cartography.js", "utf8");
+const mapTalkSrc = readFileSync("app/js/modules/05b0b-prompt-core.js", "utf8") + "\n" + (readFileSync("app/js/modules/05b3a-zero-profile-selection.js", "utf8") + readFileSync("app/js/modules/05b3b-zero-profile-pasteback-parse.js", "utf8") + readFileSync("app/js/modules/05b3c-zero-profile-pending-write.js", "utf8"));
+const cartographySrc = readFileSync("app/js/modules/05b4a-cartography-scope-start.js", "utf8") + readFileSync("app/js/modules/05b4b-cartography-answer-lookback.js", "utf8");
 
 // Stub SX: the fixture topics, the pole lines, the real predicted-
 // ratings instruction (extracted), and a stubbed reasons instruction

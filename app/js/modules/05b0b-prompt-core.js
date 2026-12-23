@@ -7,14 +7,16 @@
 //
 // Before this module the canonical pieces lived wherever they
 // were first written (full map + receipt grammar in
-// 05b3-map-talk.js, indaba copy + compact-voice wording in the
+// the 05b3 zero-profile parts, indaba copy + compact-voice wording in the
 // lazy Scribe pack 05b2), and surfaces that could not wait on a
 // lazy pack carried verbatim fallback copies (Interview Me's
 // steelman), while other surfaces carried near-duplicate
 // variants (full-map-provided wording in the Setter and
 // Interview Me, the ask-why block in both Scribe and Setter).
-// This module is core (data-bootstrap.js), loaded before every
-// consumer, so no surface needs a fallback copy. Wording moved
+// This module heads the lazy talk pack (data-talk.js,
+// 2026-12-22 surface packs), loaded before every consumer in
+// that pack and co-loaded with the surfaces that read it, so no
+// surface needs a fallback copy. Wording moved
 // verbatim; the only harmonization is that former copies now
 // read the one text.
 //
@@ -166,7 +168,7 @@
     }
 
 
-    // Dual-tab companion instruction (see 05b3-map-talk.js for the
+    // Dual-tab companion instruction (see the 05b3 zero-profile parts for the
     // deprecated library-frame surfacing this replaced). Surface
     // varies by flow: Interview Me / map talk / Scribe discussion
     // -> Hot List tab; paste-back confirmation -> On Deck; Setter /

@@ -1,5 +1,5 @@
 const assert=require('node:assert/strict'), fs=require('node:fs'), vm=require('node:vm'), cp=require('node:child_process');
-const src=fs.readFileSync('app/js/modules/06d3-profile-about.js','utf8');
+const src=(fs.readFileSync('app/js/modules/06d3a-profile-about-projection.js','utf8') + fs.readFileSync('app/js/modules/06d3b-local-sample-details.js','utf8'));
 const ctx=vm.createContext({});
 vm.runInContext(src.slice(src.indexOf('function sxProjectionComponents'),src.indexOf('// Profile-to-archetype projection')),ctx);
 const {sxProjectionKernel:k,sxProjectionDispersion:d,sxProjectionComponents:c,sxProjectionReceipts:r,sxProjectionCanonicalCatalog,sxProjectionAnnotationScope,sxProjectionFantasyScope,sxProjectionDisplayQualifier}=ctx;
@@ -141,7 +141,7 @@ console.log('Projection display/privacy, canonical catalog, ancestry and registr
   assert.deepEqual(JSON.parse(JSON.stringify(c2.sxNodeAncestorIds('t','stored',{}))),['sub-one','cat-branch-one']);
   assert.equal(c2.sxTopicPassesVeil('t','G'),true,'empty stored snapshot ignores live same-ID ancestry');
   // Normalizer shape follows evaluated profile, not active third profile.
-  const normSrc=fs.readFileSync('app/js/modules/05b1a-sync-metrics.js','utf8');
+  const normSrc=(fs.readFileSync('app/js/modules/05b1aa-sync-metrics-normalize-pole-match.js','utf8')+fs.readFileSync('app/js/modules/05b1ab-sync-metrics-group-play-reveal.js','utf8'));
   const seen=[], ownKids={t:{id:'t',parentId:'custom'}}; c2.sxWidgetConfig=(id,pid,kids)=>{seen.push([pid,kids]);return pid==='A'&&kids===ownKids?{widget:'trilinear-line',single:false}:{widget:'monopole-slider',single:true};};
   vm.runInContext(extract(normSrc,'sxNormalizeRating'),c2);
   const normalized=c2.sxNormalizeRating({id:'A',importedChildren:ownKids,ratings:{t:{advocacy:{line:80}}}},'t');
@@ -156,7 +156,7 @@ console.log('Projection display/privacy, canonical catalog, ancestry and registr
 }
 
 const corpus=JSON.parse(cp.execFileSync('python3',['tests/projection-corpus-fixture.py'],{maxBuffer:96*1024*1024}));
-const normalizer=fs.readFileSync('app/js/modules/05b1a-sync-metrics.js','utf8');
+const normalizer=(fs.readFileSync('app/js/modules/05b1aa-sync-metrics-normalize-pole-match.js','utf8')+fs.readFileSync('app/js/modules/05b1ab-sync-metrics-group-play-reveal.js','utf8'));
 const line=fs.readFileSync('app/js/modules/02o2-stance-scales.js','utf8');
 vm.runInContext(normalizer.slice(normalizer.indexOf('function sxNormalizeRating'),normalizer.indexOf('function sxAnnotationFor')),ctx);
 vm.runInContext(line.slice(line.indexOf('function sxDeriveTrilinearLine'),line.indexOf('function sxDecodeTopicStance')),ctx);

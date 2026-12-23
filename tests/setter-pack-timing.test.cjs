@@ -6,7 +6,7 @@ const assert = require("node:assert/strict");
 
 // Option B regression pin (2026-12-07, Gemineigh's packaged-QA HOLD
 // on the three-refactor merge): the lazy Scribe pack timing broke
-// Setter. 05d-scene-setter.js sat in core while 20+ helpers it
+// Setter. The 05d scene-setter parts sat in core while 20+ helpers they
 // calls synchronously had moved into data-scribe.js behind
 // sxPackStub, which returns a Promise before the pack loads — so
 // sxSetterOperationDefault() read Boolean(Promise) === true and
@@ -20,17 +20,19 @@ const assert = require("node:assert/strict");
 const buildPy = readFileSync("app/data/build-bundle.py", "utf8");
 const bridgeSrc = readFileSync("app/js/modules/02a1-pack-bridge.js", "utf8");
 const loaderSrc = readFileSync("app/js/modules/01c-feature-loader.js", "utf8");
-const setterSrc = readFileSync("app/js/modules/05d-scene-setter.js", "utf8");
-const scribeSrc = readFileSync("app/js/modules/05b-scribe.js", "utf8");
-const exportSrc = readFileSync("app/js/modules/06d1-export-dialog.js", "utf8");
-const compatSrc = readFileSync("app/js/modules/05-compatibility.js", "utf8");
+const setterSrc = (readFileSync("app/js/modules/05da-setter-plan.js", "utf8") + readFileSync("app/js/modules/05db-operation-stance.js", "utf8") + readFileSync("app/js/modules/05dc-zero-profile-setter.js", "utf8") + readFileSync("app/js/modules/05dd-steward-prompt.js", "utf8"));
+const scribeSrc = (readFileSync("app/js/modules/05ba-scribe-cast-match.js", "utf8") + readFileSync("app/js/modules/05bb-scribe-match-data.js", "utf8") + readFileSync("app/js/modules/05bc-scribe-prompt-dialog.js", "utf8"));
+const exportSrc = (readFileSync("app/js/modules/06d1a-export-dialog-opener.js", "utf8") + readFileSync("app/js/modules/06d1b-export-pasteback-viewer-crop.js", "utf8"));
+const compatSrc = (readFileSync("app/js/modules/05-compat-a-scribe-dialog.js", "utf8") + readFileSync("app/js/modules/05-compat-b-export-share.js", "utf8"));
 const bootstrap = readFileSync("app/data/data-bootstrap.js", "utf8");
 const scribePack = readFileSync("app/data/data-scribe.js", "utf8");
 
 // 1. The Setter module ships in the Scribe pack, not in core.
 const scribeParts = buildPy.match(/SCRIBE_PARTS = \[([^\]]*)\]/);
-assert.ok(scribeParts && scribeParts[1].includes('"05d-scene-setter.js"'),
-    "SCRIBE_PARTS must include 05d-scene-setter.js (Option B)");
+assert.ok(scribeParts && ['"05da-setter-plan.js"', '"05db-operation-stance.js"',
+    '"05dc-zero-profile-setter.js"', '"05dd-steward-prompt.js"']
+    .every(part => scribeParts[1].includes(part)),
+    "SCRIBE_PARTS must include the 05d scene-setter parts (Option B)");
 assert.ok(scribePack.includes("function sxSceneNegotiationData("),
     "data-scribe.js must carry the real Setter implementation");
 assert.ok(!bootstrap.includes("function sxSceneNegotiationData("),

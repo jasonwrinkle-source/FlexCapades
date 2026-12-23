@@ -197,6 +197,20 @@
         // re-render (confirming a row, switching tabs) never eats it;
         // nothing is recorded before On Deck confirmation.
         let __sxOnDeckPasteText = "";
+        // Talk-pack cold path (2026-12-22 surface packs): the paste
+        // handler (SX.sxHandleRatingPaste) lives in the lazy talk
+        // pack, so a paste that lands before the pack arrives must
+        // not drop silently. Focus/paste/input intent loads the
+        // pack; every intent during that one load coalesces into a
+        // single apply of the field's current value when it lands
+        // (the handler auto-applies, so re-invoking per keystroke
+        // would double-apply). Module-level, not panel-level: a
+        // re-render replaces the panel mid-load and must not fork
+        // a second apply. Once the pack is in, input applies
+        // immediately, exactly as before.
+        let __sxOnDeckPasteLoad = null;
+        let __sxOnDeckPasteWantApply = false;
+        let __sxOnDeckClipboardLoad = null;
         function __sxOnDeckPastebackPanel() {
             // Collapsed disclosure (2026-12-14): clipboard button
             // is the main act; the text field takes no real estate
@@ -209,23 +223,69 @@
             head.textContent = "Paste back a receipt";
             const lead = document.createElement("p");
             lead.textContent = "Paste any Flexcapades receipt here — from Setter, Scribe, Session, Interview Me, cartography, or map talk. Explicit and inferred ratings apply at once, shown in the movement log below with undo; only uncertain lines wait for your decision. Your pasted text stays here untouched.";
-            const text = document.createElement("textarea");
+            let text = document.createElement("textarea");
             text.id = "sxOnDeckPastebackText";
             text.rows = 6;
             text.placeholder = "Paste the whole reply, receipt blocks included";
             text.value = __sxOnDeckPasteText;
-            const status = document.createElement("p");
+            let status = document.createElement("p");
             status.id = "sxOnDeckPastebackStatus";
             status.setAttribute("role", "status");
-            const go = document.createElement("div");
+            let go = document.createElement("div");
             go.id = "sxOnDeckPastebackGo";
-            text.addEventListener("input", function () {
+            // A re-render may replace this panel while the talk pack
+            // loads; apply against the live elements (the stash
+            // carries the text across), falling back to this
+            // panel's own when none is mounted.
+            const liveEls = function () {
+                text = document.getElementById("sxOnDeckPastebackText") || text;
+                status = document.getElementById("sxOnDeckPastebackStatus") || status;
+                go = document.getElementById("sxOnDeckPastebackGo") || go;
+            };
+            const applyPaste = function () {
+                liveEls();
                 __sxOnDeckPasteText = text.value;
                 const SX = (typeof window !== "undefined") ? (window.SX || {}) : {};
-                if (typeof SX.sxHandleRatingPaste === "function") {
-                    SX.sxHandleRatingPaste(text.value, [], go, status, null);
-                }
+                if (typeof SX.sxHandleRatingPaste !== "function") return false;
+                SX.sxHandleRatingPaste(text.value, [], go, status, null);
+                return true;
+            };
+            const loadTalkThenApply = function () {
+                const SX = (typeof window !== "undefined") ? (window.SX || {}) : {};
+                if (typeof SX.sxLoadTalk !== "function" || __sxOnDeckPasteLoad) return;
+                let load;
+                try { load = SX.sxLoadTalk(); } catch (err) { load = Promise.reject(err); }
+                __sxOnDeckPasteLoad = load.then(function () {
+                    __sxOnDeckPasteLoad = null;
+                    if (__sxOnDeckPasteWantApply) {
+                        __sxOnDeckPasteWantApply = false;
+                        applyPaste();
+                    }
+                }, function (err) {
+                    __sxOnDeckPasteLoad = null;
+                    __sxOnDeckPasteWantApply = false;
+                    if (typeof SX.sxErrLog === "function") SX.sxErrLog("ondeck-paste-talk-load", err);
+                    liveEls();
+                    status.textContent = "Couldn't load paste-back — your text is kept here; try again in a moment.";
+                });
+            };
+            const pasteIntent = function (wantApply) {
+                const SX = (typeof window !== "undefined") ? (window.SX || {}) : {};
+                if (typeof SX.sxHandleRatingPaste === "function") return;
+                if (wantApply) __sxOnDeckPasteWantApply = true;
+                loadTalkThenApply();
+            };
+            text.addEventListener("input", function () {
+                __sxOnDeckPasteText = text.value;
+                if (!applyPaste()) pasteIntent(true);
             });
+            // Paste fires before the value lands; start the load
+            // then, the coalesced apply reads the value at resolve.
+            text.addEventListener("paste", function () { pasteIntent(true); });
+            // Focus preloads; a field already holding text (stash
+            // from before the pack arrived) catches up on load,
+            // an empty field applies nothing, as when loaded.
+            text.addEventListener("focus", function () { pasteIntent(!!text.value); });
             const clipBtn = document.createElement("button");
             clipBtn.type = "button";
             clipBtn.className = "action-btn primary";
@@ -233,12 +293,38 @@
             clipBtn.textContent = "Paste receipt from clipboard";
             clipBtn.addEventListener("click", function () {
                 const SX2 = (typeof window !== "undefined") ? (window.SX || {}) : {};
-                if (typeof SX2.sxClipboardPasteReceipt === "function") {
-                    SX2.sxClipboardPasteReceipt(status, go, panel);
-                } else {
+                const livePanel = function () {
+                    return document.getElementById("sxOnDeckPasteback") || panel;
+                };
+                const clipboardUnavailable = function () {
+                    liveEls();
                     status.textContent = "Clipboard reading is not available here. Paste by hand below instead.";
-                    panel.open = true;
+                    livePanel().open = true;
+                };
+                if (typeof SX2.sxClipboardPasteReceipt === "function") {
+                    liveEls();
+                    SX2.sxClipboardPasteReceipt(status, go, livePanel());
+                    return;
                 }
+                // Same cold path as the field: the clipboard reader
+                // is in the talk pack too. One load, one read —
+                // repeat clicks while it loads do not stack reads.
+                if (typeof SX2.sxLoadTalk !== "function") { clipboardUnavailable(); return; }
+                if (__sxOnDeckClipboardLoad) return;
+                let load;
+                try { load = SX2.sxLoadTalk(); } catch (err) { load = Promise.reject(err); }
+                __sxOnDeckClipboardLoad = load.then(function () {
+                    __sxOnDeckClipboardLoad = null;
+                    const SX3 = (typeof window !== "undefined") ? (window.SX || {}) : {};
+                    if (typeof SX3.sxClipboardPasteReceipt === "function") {
+                        liveEls();
+                        SX3.sxClipboardPasteReceipt(status, go, livePanel());
+                    } else clipboardUnavailable();
+                }, function (err) {
+                    __sxOnDeckClipboardLoad = null;
+                    if (typeof SX2.sxErrLog === "function") SX2.sxErrLog("ondeck-clipboard-talk-load", err);
+                    clipboardUnavailable();
+                });
             });
             panel.append(head, lead, clipBtn, text, status, go);
             return panel;

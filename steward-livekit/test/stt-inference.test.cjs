@@ -48,7 +48,7 @@ test("inference: final transcripts joined, frames pushed, ended", async () => {
       { type: 2, alternatives: [{ text: "hello room" }] },
       { type: 2, alternatives: [{ text: "again" }] }], seen));
   assert.equal(await stt(wav(1)), "hello room again");
-  assert.equal(seen.samples, 19200); /* 1s speech + 0.2s silence (latency) */
+  assert.equal(seen.samples, 17600); /* 1s speech + 0.1s silence (latency) */
   assert.equal(seen.flushed, true);
   assert.equal(seen.ended, true);
 });

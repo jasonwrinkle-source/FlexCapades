@@ -5,9 +5,9 @@
 const { readFileSync } = require("node:fs");
 const assert = require("node:assert/strict");
 const read = p => readFileSync(p, "utf8");
-const scribe = read("app/js/modules/05b-scribe.js");
-const prompts = read("app/js/modules/05b2-scribe-prompts.js");
-const compat = read("app/js/modules/05-compatibility.js");
+const scribe = (read("app/js/modules/05ba-scribe-cast-match.js") + read("app/js/modules/05bb-scribe-match-data.js") + read("app/js/modules/05bc-scribe-prompt-dialog.js"));
+const prompts = (read("app/js/modules/05b2a-scribe-pole-encounter-text.js") + read("app/js/modules/05b2b-scribe-composers-match-data.js") + read("app/js/modules/05b2c-scribe-research-finishers.js"));
+const compat = (read("app/js/modules/05-compat-a-scribe-dialog.js") + read("app/js/modules/05-compat-b-export-share.js"));
 const html = read("app/html/03-views.html");
 const manual = read("app/companion.html");
 

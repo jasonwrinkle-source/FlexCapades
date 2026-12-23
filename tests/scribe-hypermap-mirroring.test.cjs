@@ -251,9 +251,9 @@ for (const width of [1280, 390]) {
 
 // ---- wiring pins ---------------------------------------------------
 const spoke = read("app/js/modules/02p-spoke-selection.js");
-const compat = read("app/js/modules/05-compatibility.js");
+const compat = (read("app/js/modules/05-compat-a-scribe-dialog.js") + read("app/js/modules/05-compat-b-export-share.js"));
 const vault = read("app/js/modules/03c-map-vault.js");
-const scribe = read("app/js/modules/05b-scribe.js");
+const scribe = (read("app/js/modules/05ba-scribe-cast-match.js") + read("app/js/modules/05bb-scribe-match-data.js") + read("app/js/modules/05bc-scribe-prompt-dialog.js"));
 const gesture = read("app/js/modules/06-1-map-widget-gesture.js");
 const css = read("app/css/components/02-hypermap-boot-pill.css");
 
@@ -276,7 +276,7 @@ assert.match(compat, /dataset\.sxScopeName = name/);
 assert.match(compat, /scope\.open = false;[\s\S]{0,400}sxApplyScopeMarking/);
 
 // Paint + warm-boot re-wire (hence re-mark); vault restore re-marks.
-assert.match(read("app/js/modules/03e4-paint-generator.js"),
+assert.match((read("app/js/modules/03e4b-paint-generator-tapers-markup-build.js") + read("app/js/modules/03e4c-paint-generator-splice-settle-stacks.js")),
   /sxWireMapListeners\(\);/);
 assert.match(vault, /sxWireMapSelect && window\.SX\.sxWireMapSelect\(\)/);
 const restore = vault.slice(vault.indexOf("function sxVaultTryRestore"),
@@ -297,7 +297,7 @@ assert.match(scribe,
   /promptMatchData\.unavailableSelected\?\.length && scribeEncounterHandoff/);
 assert.match(scribe,
   /plan\.unavailableSelected\?\.length && Array\.isArray\(scribeEncounterHandoff\?\.topicIds\)/);
-assert.match(read("app/js/modules/05b2-scribe-prompts.js"),
+assert.match((read("app/js/modules/05b2a-scribe-pole-encounter-text.js") + read("app/js/modules/05b2b-scribe-composers-match-data.js") + read("app/js/modules/05b2c-scribe-research-finishers.js")),
   /const est = \(raw\.established \|\| \[\]\)\.filter\(x => !x\.fantasyOnly\)/);
 
 console.log("scribe-hypermap-mirroring: ok");

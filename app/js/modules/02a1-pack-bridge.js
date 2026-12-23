@@ -83,7 +83,7 @@
         var sxPrivateEncounterNotes = sxPackStub(function() { return window.SX.sxLoadScribe(); }, function() { return sxPrivateEncounterNotes; });
         var sxPersonalNoteText = sxPackStub(function() { return window.SX.sxLoadScribe(); }, function() { return sxPersonalNoteText; });
         var sxIndabaOverlay = sxPackStub(function() { return window.SX.sxLoadScribe(); }, function() { return sxIndabaOverlay; });
-        /* Option B (2026-12-07): 05d-scene-setter.js rides in the
+        /* Option B (2026-12-07): 05d* scene-setter parts ride in the
            Scribe pack, so its core-referenced names are predeclared
            here too. Core Setter entry points gate on sxLoadScribe()
            before touching them; these stubs are only a safety net for
@@ -111,6 +111,45 @@
         var sxOpenQrCamera = sxPackStub(function() { return window.SX.sxLoadImporters(); }, function() { return sxOpenQrCamera; });
         var sxImportSelectedFile = sxPackStub(function() { return window.SX.sxLoadImporters(); }, function() { return sxImportSelectedFile; });
         var sxInstallHypermapLaunchConsumer = function() {};
+        /* Surface packs (2026-12-22): deknotter cascade + export
+           renderers/codec ride the same bridge. Talk needs no
+           stubs (window.SX property reads only). Serializers
+           stayed core (05cb0): local save and the importer
+           serialize synchronously, so they never stub. */
+        var sxShareLinkToken = "";
+        var dkRunCascade = sxPackStub(function() { return window.SX.sxLoadDeknotter(); }, function() { return dkRunCascade; });
+        var qrEncode = sxPackStub(function() { return window.SX.sxLoadExport(); }, function() { return qrEncode; });
+        var sxBlobToDataUrl = sxPackStub(function() { return window.SX.sxLoadExport(); }, function() { return sxBlobToDataUrl; });
+        var sxDecodeBase45 = sxPackStub(function() { return window.SX.sxLoadExport(); }, function() { return sxDecodeBase45; });
+        var sxDecodeQrProfile = sxPackStub(function() { return window.SX.sxLoadExport(); }, function() { return sxDecodeQrProfile; });
+        var sxDrawMapPdfBlob = sxPackStub(function() { return window.SX.sxLoadExport(); }, function() { return sxDrawMapPdfBlob; });
+        var sxExportFileNames = sxPackStub(function() { return window.SX.sxLoadExport(); }, function() { return sxExportFileNames; });
+        var sxExportLiveMapSvg = sxPackStub(function() { return window.SX.sxLoadExport(); }, function() { return sxExportLiveMapSvg; });
+        var sxExportProfileHypermap = sxPackStub(function() { return window.SX.sxLoadExport(); }, function() { return sxExportProfileHypermap; });
+        var sxExportProfileQrSheet = sxPackStub(function() { return window.SX.sxLoadExport(); }, function() { return sxExportProfileQrSheet; });
+        var sxExportSyncCardPages = sxPackStub(function() { return window.SX.sxLoadExport(); }, function() { return sxExportSyncCardPages; });
+        var sxExportVisibleMapPdf = sxPackStub(function() { return window.SX.sxLoadExport(); }, function() { return sxExportVisibleMapPdf; });
+        var sxExportVisibleMapPng = sxPackStub(function() { return window.SX.sxLoadExport(); }, function() { return sxExportVisibleMapPng; });
+        var sxLoadImageSrc = sxPackStub(function() { return window.SX.sxLoadExport(); }, function() { return sxLoadImageSrc; });
+        var sxRenderSingleQr = sxPackStub(function() { return window.SX.sxLoadExport(); }, function() { return sxRenderSingleQr; });
+        var sxShareEnvelope = sxPackStub(function() { return window.SX.sxLoadExport(); }, function() { return sxShareEnvelope; });
+        /* sxImportShareHash is called unconditionally at boot
+           (setTimeout) and on every hashchange, so a plain
+           load-and-reinvoke stub would download the export pack
+           on every boot. No-op unless the fragment actually
+           carries a share token; the loader also loads export
+           on #share= intent, and the real function dedups on
+           sxShareLinkToken, so a queued double-invoke is safe. */
+        var sxImportShareHash = function() {
+            if (!/(?:^#|&)share=/.test(String(location.hash || ""))) return;
+            return window.SX.sxLoadExport().then(function() {
+                if (sxImportShareHash && sxImportShareHash.__sxPackStub !== true
+                        && typeof sxImportShareHash === "function")
+                    return sxImportShareHash();
+                throw new Error("export pack failed to register");
+            });
+        };
+        sxImportShareHash.__sxPackStub = true;
         /* The registrar itself lives in 02h1-pack-registrar.js, inside
            the inner IIFE where the pack fragments originally sat;
            this outer scope cannot see inner locals (migrateNodeKey

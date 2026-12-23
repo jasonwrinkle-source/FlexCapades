@@ -94,9 +94,22 @@
             return !!(breakoutActive(s) && g &&
                 g.facilitatorId === (memberId || s.me));
         }
-        function breakoutAgeBand(member) {
-            var d = member && member.details || {};
-            var text = String(d.ageLocation || d.age || "");
+        function breakoutAgeBand(member, consent) {
+            // Age grouping uses only age the person actually
+            // shared for that detail field. Unshared, private,
+            // partial-scope and Veiled seats are unknown here —
+            // still groupable by presence, never sorted by a
+            // profile they did not share.
+            if (!member || member.veil) return 4;
+            if (consent) {
+                var c = normalizeShareConsent(consent, null);
+                if (c.veiled || c.audience === "private" ||
+                    c.detailFields.indexOf("ageLocation") < 0) return 4;
+            }
+            var d = member.details || {};
+            var rawAge = d.ageLocation && typeof d.ageLocation === "object"
+                ? d.ageLocation.age : (d.ageLocation || d.age);
+            var text = String(rawAge || "");
             var m = text.match(/\b(\d{1,3})\b/);
             if (!m) return 4; // unknown last, never guessed
             var age = Number(m[1]);
@@ -259,6 +272,50 @@
             }
             return normalizeStagedGroupPlan(plan);
         }
+        function breakoutSeatIds(s) {
+            // Presence, not profile sharing, makes a seat
+            // groupable: every admitted non-console seat counts,
+            // shared, partial-scope, unshared or Veiled. A second
+            // device for the same profile is one seat.
+            if (!s) return [];
+            return Object.keys(s.members || {}).filter(function (id) {
+                return s.members[id] && s.members[id].admitted &&
+                    !s.members[id].consoleOnly &&
+                    ratingSurface(s, id) === id;
+            });
+        }
+        function moveBreakoutMember(s, memberId, groupRef) {
+            // Manual host/co-host assignment for every live seat,
+            // regardless of profile sharing. groupRef is a group
+            // id, an index, or "new" for a fresh group.
+            if (!breakoutActive(s) || !memberId ||
+                breakoutSeatIds(s).indexOf(memberId) < 0) return null;
+            var next = cloneJson(s.breakout);
+            var target = null;
+            if (groupRef === "new" ||
+                Number(groupRef) === next.groups.length) {
+                target = { id: "group-" + (next.groups.length + 1),
+                    label: "Group " + (next.groups.length + 1),
+                    facilitatorId: memberId, memberIds: [] };
+                next.groups.push(target);
+            } else {
+                target = next.groups.filter(function (g) {
+                    return g.id === groupRef;
+                })[0] || next.groups[Number(groupRef)] || null;
+            }
+            if (!target) return null;
+            next.groups.forEach(function (g) {
+                g.memberIds = g.memberIds.filter(function (id) {
+                    return id !== memberId;
+                });
+                if (g.facilitatorId === memberId)
+                    g.facilitatorId = g.memberIds[0] || null;
+            });
+            target.memberIds.push(memberId);
+            if (!target.facilitatorId) target.facilitatorId = memberId;
+            next.seq = (next.seq || 0) + 1;
+            return normalizeBreakout(next);
+        }
         function planBreakoutGroups(s, size, opts) {
             if (!s) return null;
             opts = opts || {};
@@ -267,27 +324,37 @@
             size = Math.floor(Number(size));
             if (!Number.isFinite(size) || size < 3) size = BREAKOUT_DEFAULT_SIZE;
             size = Math.min(20, size);
-            var admitted = Object.keys(s.members || {}).filter(function (id) {
-                // Console-only seats run the room; rating participants
-                // form subgroups (host person joins from their phone).
-                return s.members[id] && s.members[id].admitted && !s.members[id].consoleOnly && ratingSurface(s,id)===id;
-            });
+            // Console-only seats run the room; every other live
+            // seat forms subgroups by presence, profile shared
+            // or not (host person joins from their phone).
+            var admitted = breakoutSeatIds(s);
             if (!admitted.length) return null;
             var staged = opts.stagedPlan ? normalizeStagedGroupPlan(opts.stagedPlan)
                 : loadStagedGroupPlan();
             var stagedKeys = {};
             staged.groups.forEach(function (g) { g.forEach(function (k) { stagedKeys[k] = true; }); });
-            var seatKey = function (id) {
+            var seatKeys = function (id) {
                 var m = s.members[id] || {};
-                return m.profileUuid || (m.profile && m.profile.uuid) || id;
+                // Staged plans may key a live seat by seat id
+                // (unshared/Veiled, no profile on host device)
+                // or by shared profile UUID. Either matches.
+                return [id, m.profileUuid,
+                    m.profile && m.profile.uuid].filter(Boolean);
             };
+            var seatKey = function (id) { return seatKeys(id)[1] || id; };
             if (staged.groups.some(function (g) { return g.length; }) &&
-                admitted.some(function (id) { return stagedKeys[seatKey(id)]; })) {
+                admitted.some(function (id) {
+                    return seatKeys(id).some(function (k) {
+                        return stagedKeys[k];
+                    });
+                })) {
                 var stagedGroups = staged.groups.map(function (g, i) {
                     return { id: "group-" + (i + 1), label: "Group " + (i + 1),
                         facilitatorId: null,
                         memberIds: admitted.filter(function (id) {
-                            return g.indexOf(seatKey(id)) >= 0;
+                            return seatKeys(id).some(function (k) {
+                                return g.indexOf(k) >= 0;
+                            });
                         }) };
                 });
                 var placed = {};
@@ -323,28 +390,53 @@
             var host = admitted.indexOf(s.hostId)>=0 ? s.hostId : null;
             var rest = admitted.filter(function(id){return id!==host;});
             var ordered;
-            if (primary === "age") {
-                // Age/cognitive primary: contiguous bands, balanced chunks.
-                ordered = rest.slice().sort(function(a,b){
-                    return breakoutAgeBand(s.members[a]) - breakoutAgeBand(s.members[b]);
+            var fillSmallest = function (ids) {
+                ids.forEach(function (id) {
+                    var target = groups.slice().sort(function (a, b) {
+                        return a.memberIds.length - b.memberIds.length;
+                    })[0];
+                    target.memberIds.push(id);
                 });
-                var all = host ? [host].concat(ordered) : ordered;
-                all.forEach(function(id,idx){
-                    var gi = Math.min(count-1, Math.floor(idx*count/all.length));
+            };
+            if (primary === "age") {
+                // Age/cognitive primary: contiguous bands from
+                // shared age only; unshared age fills smallest
+                // groups by presence, never guessed or excluded.
+                var bandOf = function (id) {
+                    return breakoutAgeBand(s.members[id],
+                        id === s.me ? s.share : s.members[id].share);
+                };
+                var knownAge = rest.filter(function (id) {
+                    return bandOf(id) < 4;
+                }).sort(function (a, b) {
+                    return bandOf(a) - bandOf(b);
+                });
+                var unknownAge = rest.filter(function (id) {
+                    return bandOf(id) >= 4;
+                });
+                if (host) groups[0].memberIds.push(host);
+                knownAge.forEach(function (id, idx) {
+                    var gi = Math.min(count - 1,
+                        Math.floor(idx * count /
+                            Math.max(1, knownAge.length)));
                     groups[gi].memberIds.push(id);
                 });
+                fillSmallest(unknownAge);
             } else {
                 var scored = rest.map(function(id){return {id:id,score:breakoutViewScore(s,id)};});
                 var known = scored.filter(function(x){return x.score!=null;})
                     .sort(function(a,b){return a.score-b.score;});
                 var unknown = scored.filter(function(x){return x.score==null;});
                 if (mix === "same") {
-                    ordered = known.map(function(x){return x.id;}).concat(unknown.map(function(x){return x.id;}));
-                    var all2 = host ? [host].concat(ordered) : ordered;
-                    all2.forEach(function(id,idx){
-                        var gi=Math.min(count-1,Math.floor(idx*count/all2.length));
+                    ordered = known.map(function(x){return x.id;});
+                    if (host) groups[0].memberIds.push(host);
+                    ordered.forEach(function(id,idx){
+                        var gi=Math.min(count-1,Math.floor(idx*count/Math.max(1,ordered.length)));
                         groups[gi].memberIds.push(id);
                     });
+                    // No shared viewpoint: presence-based fill,
+                    // spread across groups, never a leftover bin.
+                    fillSmallest(unknown.map(function(x){return x.id;}));
                 } else {
                     // mixed: round-robin across sorted viewpoints.
                     // complementary: alternate extremes into each group.
@@ -353,12 +445,12 @@
                         var lo=0, hi=known.length-1;
                         while (lo<=hi) { seq.push(known[lo++].id); if(lo<=hi) seq.push(known[hi--].id); }
                     } else seq = known.map(function(x){return x.id;});
-                    seq = seq.concat(unknown.map(function(x){return x.id;}));
                     if (host) groups[0].memberIds.push(host);
                     seq.forEach(function(id,idx){
                         var gi = mix === "complementary"
                             ? Math.floor(idx/2)%count : idx%count;
                         groups[gi].memberIds.push(id); });
+                    fillSmallest(unknown.map(function(x){return x.id;}));
                 }
             }
             groups = groups.filter(function(g){return g.memberIds.length;});
@@ -435,6 +527,8 @@
             selfProvidedLevel: selfProvidedLevel,
             strategySplitEntries: strategySplitEntries,
             assignStagedGroup: assignStagedGroup,
+            breakoutSeatIds: breakoutSeatIds,
+            moveBreakoutMember: moveBreakoutMember,
             planBreakoutGroups: planBreakoutGroups,
             breakoutWithMember: breakoutWithMember,
             breakoutWithoutMember: breakoutWithoutMember,

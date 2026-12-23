@@ -1,4 +1,5 @@
 const test = require("node:test");
+const { roomSource } = require("./helpers/family-source.cjs");
 const assert = require("node:assert");
 const fs = require("fs");
 const read = (p) => fs.readFileSync(p, "utf8");
@@ -40,7 +41,7 @@ test("Scene only as hierarchy header; short names; optional prep flush", () => {
 });
 
 test("chips everywhere but hypermap; Hot List chips unified", () => {
-  const outline = read("app/js/modules/03d0-outline-state.js");
+  const outline = (read("app/js/modules/03d0a-outline-state-hotlist-guided-ladder.js") + read("app/js/modules/03d0b-outline-state-progress-milestones-tabs.js"));
   assert.ok(outline.includes("sx-profile-chip"));
   assert.ok(outline.includes("data-outline-chip-add"));
   assert.ok(outline.includes("data-outline-chip-close"));
@@ -52,7 +53,7 @@ test("minutes unit, no hours, default 30 minutes", () => {
   assert.strictEqual((html.match(/value="minutes"/g) || []).length, 3);
   assert.ok(!html.includes('value="hours"'));
   assert.ok(html.includes('placeholder="30"'));
-  assert.ok(read("app/js/modules/05d-scene-setter.js")
+  assert.ok((read("app/js/modules/05da-setter-plan.js") + read("app/js/modules/05db-operation-stance.js") + read("app/js/modules/05dc-zero-profile-setter.js") + read("app/js/modules/05dd-steward-prompt.js"))
     .includes('lengthUnit: "minutes"'));
 });
 
@@ -65,8 +66,7 @@ test("avatar click plays music again", () => {
 });
 
 test("LLM help request rides host+facilitator channel only", () => {
-  const room = read("app/js/modules/10h-sentinel-room.js") +
-    read("app/js/modules/10h2-sentinel-agenda.js"); // seam 3: agenda/focus moved out
+  const room = roomSource(); // seam 3: agenda/focus moved out
   assert.ok(room.includes("sxHelpRequestToFacilitator"));
   assert.ok(room.includes("[HELP REQUEST]"));
   assert.ok(room.includes("CONTEXT-SENSITIVE HELP"));
@@ -74,7 +74,7 @@ test("LLM help request rides host+facilitator channel only", () => {
 
 test("Session Zero PDF apparatus gone; copy/download in header; one AI set", () => {
   const html = read("app/html/03-views.html");
-  const js = read("app/js/modules/10e-setter-ai-byok.js");
+  const js = ((read("app/js/modules/10e0a-neg-guide-generate.js") + read("app/js/modules/10e0b-neg-guide-esign-forms.js")) + read("app/js/modules/10e-setter-ai-byok.js"));
   assert.ok(!html.includes("negGuideDownloadPdfsBtn"));
   assert.ok(!html.includes("Download PDFs"));
   assert.ok(!js.includes("negGuideDownloadBothPdfs"));

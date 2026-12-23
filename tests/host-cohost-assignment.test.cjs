@@ -6,7 +6,7 @@ const assert = require("node:assert/strict");
 const { readFileSync } = require("node:fs");
 const ROOM = readFileSync("app/js/modules/10h-sentinel-room.js", "utf8")
   + readFileSync("app/js/modules/10h44-sentinel-host-assignment.js", "utf8")
-  + readFileSync("app/js/modules/10h46-sentinel-own-profile-prereg.js", "utf8")
+  + (readFileSync("app/js/modules/10h46a-sentinel-own-profile.js", "utf8") + readFileSync("app/js/modules/10h46b-sentinel-preregistration.js", "utf8") + readFileSync("app/js/modules/10h46-sentinel-own-profile-prereg.js", "utf8"))
   + readFileSync("app/js/modules/10h48-sentinel-start-lookup-join.js", "utf8")
   + readFileSync("app/js/modules/10h49-sentinel-focus-advance.js", "utf8")
   + readFileSync("app/js/modules/10h20-sentinel-members-render.js", "utf8")
@@ -14,14 +14,20 @@ const ROOM = readFileSync("app/js/modules/10h-sentinel-room.js", "utf8")
   + readFileSync("app/js/modules/10h38-sentinel-session.js", "utf8")
   + readFileSync("app/js/modules/10h52-sentinel-floor-actions.js", "utf8")
   + readFileSync("app/js/modules/10h33-sentinel-whisper-tabletop.js", "utf8");
-const STAGER = readFileSync("app/js/modules/10g-cast-builder-evaluate.js", "utf8");
+const STAGER = (readFileSync("app/js/modules/10g0-cast-builder-group-builder.js", "utf8") + readFileSync("app/js/modules/10g-cast-builder-evaluate.js", "utf8"));
 /* Phase 2 slice D: lib.php seams (oauth/rooms/ratings) read as one. */
 const LIB = readFileSync("site-tree/public_html/mcp/lib.php", "utf8")
     + "\n" + readFileSync("site-tree/public_html/mcp/lib-oauth.php", "utf8")
     + "\n" + readFileSync("site-tree/public_html/mcp/lib-rooms.php", "utf8")
+    + "\n" + readFileSync("site-tree/public_html/mcp/lib-rooms-setup.php", "utf8")
+    + "\n" + readFileSync("site-tree/public_html/mcp/lib-rooms-sync.php", "utf8")
+    + "\n" + readFileSync("site-tree/public_html/mcp/lib-rooms-host.php", "utf8")
     + "\n" + readFileSync("site-tree/public_html/mcp/lib-ratings.php", "utf8");
 /* Phase 2 slice A: endpoint source = mcp.php + tool-schema.php + tool-registry.php. */
 const MCP = readFileSync("site-tree/public_html/mcp/mcp.php", "utf8")
+  + "\n" + readFileSync("site-tree/public_html/mcp/mcp-helpers-lib.php", "utf8")
+  + "\n" + readFileSync("site-tree/public_html/mcp/mcp-room-tools-lib.php", "utf8")
+  + "\n" + readFileSync("site-tree/public_html/mcp/mcp-record-tools-lib.php", "utf8")
   + readFileSync("site-tree/public_html/mcp/tool-schema.php", "utf8")
   + readFileSync("site-tree/public_html/mcp/tool-registry.php", "utf8")
 const RELAY = readFileSync("site-tree/public_html/hosted/api/relay.php", "utf8");
@@ -45,13 +51,13 @@ test("order host, cohosts, rest; successor cohost first", () => {
 test("cohost authority bounded, sealed intent to host", () => {
   assert.ok(RELAY.includes("'cohost'"));
   assert.ok(ROOM.includes('s.post("cohost", msg, s.hostId, k)'));
-  assert.ok(ROOM.includes('case "cohost":'));
+  assert.ok(ROOM.includes('"cohost": function (env, msg)'));
   assert.ok(ROOM.includes("!isCohost(this, env.from)"));
   for (const a of ['"advance"', '"focus_topic"', '"admit"', '"facilitator_mode"']) {
     assert.ok(ROOM.includes("msg.action === " + a), a);
   }
   // No assignment/allow/remove action in cohost intent handler.
-  const seg = ROOM.slice(ROOM.indexOf('case "cohost":'), ROOM.indexOf('case "whisper":'));
+  const seg = ROOM.slice(ROOM.indexOf('"cohost": function (env, msg)'), ROOM.indexOf('"whisper": function (env, msg)'));
   assert.ok(!seg.includes("setHostAssignment") && !seg.includes("allowPendingConfig")
     && !seg.includes("rejectMember"));
 });
