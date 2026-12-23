@@ -1,0 +1,25 @@
+# Capades Discord backup bot on Jason's PC (Docker Desktop / Engine).
+# Run from this directory:  docker compose up -d --build
+# Secrets live in ./.env (copy .env.example, fill in, never commit —
+# .env is gitignored). Outbound only: no ports; Discord voice needs
+# outbound UDP, which a home PC has and the agent VM proxy does not.
+services:
+  discord-backup:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      additional_contexts:
+        # Steward session core, reused with no LiveKit dependencies.
+        steward: ../steward-livekit
+    image: capades-discord-backup
+    container_name: capades-discord-backup
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      # Robot-voice TTS out of the box; override in .env for better.
+      CAPADES_TTS_CMD: ${CAPADES_TTS_CMD:-node scripts/tts-adapter.mjs}
+    volumes:
+      # Profiles + consent-gated recordings survive rebuilds.
+      - ./data:/app/discord-bot/data
+    # No ports: gateway/REST/voice are all outbound.

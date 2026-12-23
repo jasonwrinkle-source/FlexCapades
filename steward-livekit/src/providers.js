@@ -488,12 +488,16 @@ function makeTts(env = process.env, deps = {}) {
   const stats = { inference: 0, fallback: 0, byok: 0,
     lastFallbackReason: null, voicesUsed: {} };
   let inferenceDownUntil = 0;
+  /* Host voice picker (Jason, 2026-12-22): per-session
+     override of the env voices, female pair only; the
+     worker sets tts.voices from the assignment payload. */
+  const voiceOverride = {};
   const tts = async (text, opts = {}) => {
     const cfg = ttsConfig(env);
     const kind = opts.voice === "facilitator"
       ? "facilitator" : "steward";
     if (cfg.provider === "livekit-inference") {
-      const voice = cfg.voices[kind];
+      const voice = voiceOverride[kind] || cfg.voices[kind];
       /* Circuit breaker: a dead inference TTS costs ~6s of SDK
          websocket retries per line before robot fallback
          (live 2026-12-22). One failure -> robot immediately
@@ -530,6 +534,14 @@ function makeTts(env = process.env, deps = {}) {
   };
   tts.stats = stats;
   tts.config = ttsConfig(env);
+  tts.voices = voiceOverride;
+  tts.setVoices = (facilitator, steward) => {
+    for (const [kind, v] of [["facilitator", facilitator],
+        ["steward", steward]])
+      if (v === "Selene" || v === "Ashley")
+        voiceOverride[kind] = v;
+    return { ...voiceOverride };
+  };
   return tts;
 }
 module.exports = { makeStt, makeInferenceStt, makeLlm,

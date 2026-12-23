@@ -4,9 +4,9 @@ const vm = require("node:vm");
 const assert = require("node:assert/strict");
 
 
-const setterSrc = readFileSync("app/js/modules/05d-scene-setter.js", "utf8");
-const guideSrc = readFileSync("app/js/scene-sentinel/03-guide.js", "utf8");
-const byokSrc = readFileSync("app/js/modules/10e-setter-ai-byok.js", "utf8");
+const setterSrc = (readFileSync("app/js/modules/05da-setter-plan.js", "utf8") + readFileSync("app/js/modules/05db-operation-stance.js", "utf8") + readFileSync("app/js/modules/05dc-zero-profile-setter.js", "utf8") + readFileSync("app/js/modules/05dd-steward-prompt.js", "utf8"));
+const guideSrc = (readFileSync("app/js/scene-sentinel/03a-guide-parse-playback.js", "utf8") + readFileSync("app/js/scene-sentinel/03b-guide-hotswap-import-boot.js", "utf8"));
+const byokSrc = ((readFileSync("app/js/modules/10e0a-neg-guide-generate.js", "utf8") + readFileSync("app/js/modules/10e0b-neg-guide-esign-forms.js", "utf8")) + readFileSync("app/js/modules/10e-setter-ai-byok.js", "utf8"));
 
 // 1. Test Steward prompt builder + Veil egress strip + Option A closed-world default
 const setterCtx = {
@@ -38,7 +38,7 @@ const stateSrc = readFileSync("app/js/modules/02j-profile-state.js", "utf8");
 ["sxNoteStrings", "sxSharedNoteStrings", "sxPrivateNoteStrings"].forEach(fn => vm.runInContext(extractFunction(stateSrc, fn), setterCtx));
 // Version-mix fail-safe (2026-12-12): 05d resolves the note helpers
 // through window.SX via the pack-local guard defined in 05b2.
-const scribePromptsSrc = readFileSync("app/js/modules/05b2-scribe-prompts.js", "utf8");
+const scribePromptsSrc = (readFileSync("app/js/modules/05b2a-scribe-pole-encounter-text.js", "utf8") + readFileSync("app/js/modules/05b2b-scribe-composers-match-data.js", "utf8") + readFileSync("app/js/modules/05b2c-scribe-research-finishers.js", "utf8"));
 ["sxNoteStringsFailSafe", "sxWarnMixedAppFiles"].forEach(fn => vm.runInContext(extractFunction(scribePromptsSrc, fn), setterCtx));
 setterCtx.window.SX.sxNoteStrings = setterCtx.sxNoteStrings;
 setterCtx.window.SX.sxSharedNoteStrings = setterCtx.sxSharedNoteStrings;

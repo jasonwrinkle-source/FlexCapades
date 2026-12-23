@@ -1,22 +1,14 @@
 // Control homes (Jason, 2026-12-21): each setup control one home;
 // room controls are live in-session only.
 const assert = require("assert");
+const { roomSource, familySource } = require("./helpers/family-source.cjs");
 const fs = require("fs");
 const read = p => fs.readFileSync(p, "utf8");
-const agenda = read("app/js/modules/10h2-sentinel-agenda.js");
-const room = read("app/js/modules/10h-sentinel-room.js") +
-  read("app/js/modules/10h17-sentinel-transcript-render.js") +
-  read("app/js/modules/10h18-sentinel-respond-render.js") +
-  read("app/js/modules/10h19-sentinel-voice-render.js") +
-  read("app/js/modules/10h20-sentinel-members-render.js") +
-  read("app/js/modules/10h21-sentinel-sharing-render.js") +
-  read("app/js/modules/10h22-sentinel-floor-render.js") +
-  read("app/js/modules/10h23-sentinel-live-panels.js") +
-  read("app/js/modules/10h24-sentinel-group-overlay-render.js") +
-  read("app/js/modules/10h25-sentinel-pulse-render.js");
-const cast = read("app/js/modules/10g-cast-builder-evaluate.js");
+const agenda = roomSource();
+const room = roomSource();
+const cast = (read("app/js/modules/10g0-cast-builder-group-builder.js") + read("app/js/modules/10g-cast-builder-evaluate.js"));
 const views = read("app/html/03-views.html");
-const compat = read("app/js/modules/05-compatibility.js");
+const compat = (read("app/js/modules/05-compat-a-scribe-dialog.js") + read("app/js/modules/05-compat-b-export-share.js"));
 
 // Stager bundle: facilitator mode + carry only (plus agenda).
 const bundle = agenda.slice(agenda.indexOf("function facilitatorModeHtml"),
@@ -28,7 +20,12 @@ assert.doesNotMatch(bundle, /presentationLevelHtml\(\)|setterSwitchHtml\(\)|scri
 // (Phase 1: they were dead — handler sat in Session only).
 assert.match(cast, /\[data-room-carry\][\s\S]{0,200}setCarry\(t\.getAttribute\("data-room-carry"\)\)/,
   "Carry into prompt wired where it renders (Stager)");
-assert.doesNotMatch(room, /data-room-carry|data-room-setter|data-room-scribe-form/,
+// Carry legitimately lives in the agenda/Stager config seam
+// (10h2e); the dead-branch pin scopes to the live render seams
+// that draw the Session card, as the original enumeration did.
+const roomRender = familySource("app/js/modules",
+  /^10h(1[6-9]|2\d|3[0-5])-.*\.js$/);
+assert.doesNotMatch(roomRender, /data-room-carry|data-room-setter|data-room-scribe-form/,
   "no dead switch branches in Session card");
 assert.doesNotMatch(agenda, /function (scribeSwitchHtml|setterSwitchHtml|presentationLevelHtml)/,
   "unrendered switch renderers deleted, not just uncalled");
@@ -64,39 +61,29 @@ console.log("control-homes: ok");
 /* Disclosure triangles + pulse placement + facilitator contact
    grouping (Jason, 2026-12-21). */
 {
-  const room = read("app/js/modules/10h-sentinel-room.js") +
-  read("app/js/modules/10h17-sentinel-transcript-render.js") +
-  read("app/js/modules/10h18-sentinel-respond-render.js") +
-  read("app/js/modules/10h19-sentinel-voice-render.js") +
-  read("app/js/modules/10h20-sentinel-members-render.js") +
-  read("app/js/modules/10h21-sentinel-sharing-render.js") +
-  read("app/js/modules/10h22-sentinel-floor-render.js") +
-  read("app/js/modules/10h23-sentinel-live-panels.js") +
-  read("app/js/modules/10h24-sentinel-group-overlay-render.js") +
-  read("app/js/modules/10h25-sentinel-pulse-render.js");
-  assert.ok(room.includes("data-room-qr-disclosure") &&
-    !room.includes("<summary data-ui-tooltip=\"Join QR") &&
+  const room = roomSource();
+  assert.ok(!room.includes("data-room-qr-disclosure") &&
+    !room.includes("data-room-join-qr-top") &&
     !room.includes("Session room — live room</h3>"),
-    "QR always visible, no disclosure; Session room heading removed");
-  // QR + Connect chat AI are part of Host room controls, split
-  // from Audience room controls (Jason 2026-12-21): no floating
-  // QR beside the heading leaving a blank void.
-  assert.ok(room.includes("data-room-qr-slot") &&
-    room.includes("Host room controls") &&
+    "room QR out of Session (Jason 2026-12-22 23:48); heading removed");
+  // Connect chat AI is part of Host room controls, split
+  // from Audience room controls (Jason 2026-12-21).
+  assert.ok(!room.includes("data-room-qr-slot") &&
+    room.includes("data-room-host-live-strip") &&
     room.includes("Audience room controls") &&
     room.includes("data-room-audience-controls"),
-    "Host/Audience room controls split, QR slot in host drawer");
+    "Host live strip / Audience row split, no QR slot in Session");
   // Audience controls one row, no disclosure (Jason 2026-12-22).
   assert.ok((room.match(/data-room-audience-row/g) || []).length >= 2 &&
     !room.includes("data-room-audience-controls' +") &&
     !/data-room-details' \+\s*\(detailsWasOpen/.test(room),
     "Audience room controls one row, no disclosure triangle");
-  assert.match(room, /data-room-qr-slot[\s\S]{0,80}mainPromptHtml/,
-    "Connect chat AI inside Host room controls beside QR");
+  assert.match(room, /data-room-host-live-strip[\s\S]{0,400}mainPromptHtml/,
+    "Connect chat status in host live strip");
   assert.doesNotMatch(room, /controlsHtml \+ mainPromptHtml/,
     "Connect chat AI not a separate block under the drawer");
   assert.ok(!room.includes("sxQrDisclosureOpen"),
-    "QR never hides: no disclosure state to remember (Jason 2026-12-21)");
+    "no QR disclosure state in Session (QR lives in Stager)");
   assert.ok(room.includes("data-room-widget-disclosure"), "widget under disclosure triangle");
   assert.ok(room.includes('sxLocalStore().get("sxWidgetDisclosureOpen") !== "0"'),
     "widget open by default, remembered per device");
@@ -119,7 +106,7 @@ console.log("control-homes: ok");
     room.includes("messageHtml(s, true)") && room.includes('flowLedgerHtml(s, "queue") + wrapUpHtml(s)') && room.includes('breakoutDecisionHtml(s, "carryback", "history")') && !room.includes("data-room-write-disclosure") && !room.includes("followupHtml(s) + '</div>'") &&
     room.includes('getElementById("gwRespondSlot")'),
     "response forms render into Respond side drawer slot");
-  assert.ok(room.includes("pulseHtml(s) +\n            privateAskHtml(s)"),
+  assert.ok(room.includes("pulsePairHtml(s)") && room.includes("pulseHtml(s) +"),
     "Help paired with How it's going in main, not in drawer");
   assert.ok(!room.includes("'</section></details>' + privateAskHtml(s)"),
     "Help not appended inside facilitator contact / drawer");
@@ -129,10 +116,10 @@ console.log("control-homes: ok");
     views2.includes('id="gwRespondSlot"') &&
     views2.indexOf('id="gwRespondDrawerHandle"') > views2.indexOf('id="gwGuideDrawerHandle"'),
     "Respond handle/panel beside Guide/GibberWear drawers");
-  const watch = read("app/js/scene-sentinel/02-watch-link.js");
+  const watch = (read("app/js/scene-sentinel/02a-watch-journal-drawers.js") + read("app/js/scene-sentinel/02b-watch-mic-ble-link.js"));
   assert.ok(watch.includes('sxWireLeftDrawer("gwRespondDrawerHandle"'),
     "Respond drawer wired non-modal like Guide/GibberWear");
-  const css2 = read("app/css/components/03-scene-sentinel-layout-editor.css");
+  const css2 = (read("app/css/components/03a-sentinel-gibberwear-layout-editor.css") + read("app/css/components/03b-room-drawers-respond-consent.css"));
   assert.ok(css2.includes(".respond-drawer-handle{top:42vh") &&
     css2.includes(".respond-drawer.is-open"),
     "Respond handle stacked below Guide, open shrinks main");
@@ -143,7 +130,7 @@ console.log("control-homes: ok");
 }
 console.log("control-homes disclosures/pulse/contact: ok");
 {
-  const css = read("app/css/components/03-scene-sentinel-layout-editor.css");
+  const css = (read("app/css/components/03a-sentinel-gibberwear-layout-editor.css") + read("app/css/components/03b-room-drawers-respond-consent.css"));
   for (const sel of ["data-room-pulse-disclosure][open]", "data-room-facilitator-contact]",
                      "data-room-private-ask-panel]", "data-room-nudge]",
                      "data-room-details][open]"]) {
@@ -154,16 +141,7 @@ console.log("control-homes disclosures/pulse/contact: ok");
 }
 console.log("control-homes two-column: ok");
 {
-  const room = read("app/js/modules/10h-sentinel-room.js") +
-  read("app/js/modules/10h17-sentinel-transcript-render.js") +
-  read("app/js/modules/10h18-sentinel-respond-render.js") +
-  read("app/js/modules/10h19-sentinel-voice-render.js") +
-  read("app/js/modules/10h20-sentinel-members-render.js") +
-  read("app/js/modules/10h21-sentinel-sharing-render.js") +
-  read("app/js/modules/10h22-sentinel-floor-render.js") +
-  read("app/js/modules/10h23-sentinel-live-panels.js") +
-  read("app/js/modules/10h24-sentinel-group-overlay-render.js") +
-  read("app/js/modules/10h25-sentinel-pulse-render.js");
+  const room = roomSource();
   assert.ok(room.includes("ui._pulseDisclosureOpen !== false"),
     "How it's going expanded by default");
   assert.ok(room.includes("sx-pulse-stack") && room.includes("data-room-pulse-item"),
@@ -172,7 +150,7 @@ console.log("control-homes two-column: ok");
     "pulse items have no individual disclosure triangles");
   assert.ok(room.includes("outline-trilinear-slider-row"),
     "pulse reuses single-puck slider styling, no cross/advocacy semantics");
-  assert.ok(room.lastIndexOf("data-room-pulse-clear") < room.indexOf("sx-pulse-stack"),
+  assert.ok(room.indexOf("data-room-pulse-clear") < room.indexOf("sx-pulse-stack"), // first occurrence = render seam; wire handler follows
     "Clear pulse beside heading");
   assert.ok(room.includes("data-room-facilitator-disclosure"),
     "facilitator contact under disclosure, closed by default");
@@ -181,16 +159,7 @@ console.log("control-homes two-column: ok");
 }
 console.log("control-homes defaults: ok");
 {
-  const room = read("app/js/modules/10h-sentinel-room.js") +
-  read("app/js/modules/10h17-sentinel-transcript-render.js") +
-  read("app/js/modules/10h18-sentinel-respond-render.js") +
-  read("app/js/modules/10h19-sentinel-voice-render.js") +
-  read("app/js/modules/10h20-sentinel-members-render.js") +
-  read("app/js/modules/10h21-sentinel-sharing-render.js") +
-  read("app/js/modules/10h22-sentinel-floor-render.js") +
-  read("app/js/modules/10h23-sentinel-live-panels.js") +
-  read("app/js/modules/10h24-sentinel-group-overlay-render.js") +
-  read("app/js/modules/10h25-sentinel-pulse-render.js");
+  const room = roomSource();
   assert.ok(room.includes("Commitments made in this session"), "commitments label plain");
   assert.ok(room.includes("None yet — when someone promises something"), "commitments empty state");
   assert.ok(!room.includes("data-flow-commitment-confirm"), "no confirm checkbox: one button records");
@@ -198,39 +167,21 @@ console.log("control-homes defaults: ok");
 }
 console.log("control-homes commitments: ok");
 {
-  const room = read("app/js/modules/10h-sentinel-room.js") +
-  read("app/js/modules/10h17-sentinel-transcript-render.js") +
-  read("app/js/modules/10h18-sentinel-respond-render.js") +
-  read("app/js/modules/10h19-sentinel-voice-render.js") +
-  read("app/js/modules/10h20-sentinel-members-render.js") +
-  read("app/js/modules/10h21-sentinel-sharing-render.js") +
-  read("app/js/modules/10h22-sentinel-floor-render.js") +
-  read("app/js/modules/10h23-sentinel-live-panels.js") +
-  read("app/js/modules/10h24-sentinel-group-overlay-render.js") +
-  read("app/js/modules/10h25-sentinel-pulse-render.js");
-  const stager = read("app/js/modules/10g-cast-builder-evaluate.js");
+  const room = roomSource();
+  const stager = (read("app/js/modules/10g0-cast-builder-group-builder.js") + read("app/js/modules/10g-cast-builder-evaluate.js"));
   assert.ok(stager.includes("<summary>Room options</summary>"), "Room options in Stager");
   assert.ok(!room.includes("<summary>Room options</summary>"),
     "no Room options duplicate in Session; Session keeps live Room controls only");
 }
 console.log("control-homes room-options: ok");
 {
-  const room = read("app/js/modules/10h-sentinel-room.js") +
-  read("app/js/modules/10h17-sentinel-transcript-render.js") +
-  read("app/js/modules/10h18-sentinel-respond-render.js") +
-  read("app/js/modules/10h19-sentinel-voice-render.js") +
-  read("app/js/modules/10h20-sentinel-members-render.js") +
-  read("app/js/modules/10h21-sentinel-sharing-render.js") +
-  read("app/js/modules/10h22-sentinel-floor-render.js") +
-  read("app/js/modules/10h23-sentinel-live-panels.js") +
-  read("app/js/modules/10h24-sentinel-group-overlay-render.js") +
-  read("app/js/modules/10h25-sentinel-pulse-render.js");
+  const room = roomSource();
   const conv = read("app/js/modules/10j-convergence.js");
   const lg = read("app/js/modules/10k-life-groups.js");
-  assert.ok(room.includes(">Facilitate room</button>") && room.includes(">Interview me</button>"),
-    "Connect buttons carry only the difference");
+  assert.ok(room.includes(">Copy facilitator prompt</button>") && room.includes(">Copy interview prompt</button>"),
+    "Connect copy buttons say what they copy (Jason 2026-12-22)");
   assert.ok(!room.includes("What this means"), "What-this-means disclosure removed");
-  assert.ok(!room.includes("Let AI hear me") && room.includes("No Steward worker or facilitator bridge is hearing group voice yet") && room.includes("Facilitator hearing group voice"),
+  assert.ok(!room.includes("Let AI hear me") && room.includes("No LiveKit Steward worker or LiveKit facilitator bridge is hearing LiveKit group voice yet") && room.includes("Facilitator hearing LiveKit group voice") && room.includes("Discord voice selected"),
     "Let AI hear me removed; hearing copy reflects actual bridge state");
   assert.ok(room.includes("Connection expires:") && room.includes("mcpStatusTip"),
     "expires/last-event in tooltip");
@@ -248,27 +199,25 @@ console.log("control-homes room-options: ok");
 }
 console.log("control-homes audit pile: ok");
 {
-  const room = read("app/js/modules/10h-sentinel-room.js")
-    + read("app/js/modules/10h9-sentinel-share-consent.js"); // Phase 3 seam 
-    + read("app/js/modules/10h21-sentinel-sharing-render.js");
+  const room = roomSource();
   assert.ok(room.includes("cohostOptIn") && room.includes("data-room-share-cohost"),
     "co-host sharing opt-in only");
   assert.ok(room.includes("data-room-breakout-sharing"),
     "sharing choices surface when breakout groups form");
-  assert.ok(room.includes('audience: "host"'), "host is default sharing audience");
+  // Behavior, not pin: whole-group sharing default on (Jason,
+  // 2026-12-22, reversing host-only default); Private/Veil withhold.
+  const roomApi = require("../app/js/modules/10h-sentinel-room.js");
+  assert.strictEqual(roomApi.defaultJoinShareConsent(
+    { distribution: "everyone" }, "host1").audience, "group",
+    "whole group is default sharing audience");
+  assert.strictEqual(roomApi.defaultJoinShareConsent(
+    { distribution: "everyone" }, "host1",
+    { privateChoice: true }).audience, "private",
+    "private choice withholds by default");
 }
 console.log("control-homes sharing: ok");
 {
-  const room = read("app/js/modules/10h-sentinel-room.js") +
-  read("app/js/modules/10h17-sentinel-transcript-render.js") +
-  read("app/js/modules/10h18-sentinel-respond-render.js") +
-  read("app/js/modules/10h19-sentinel-voice-render.js") +
-  read("app/js/modules/10h20-sentinel-members-render.js") +
-  read("app/js/modules/10h21-sentinel-sharing-render.js") +
-  read("app/js/modules/10h22-sentinel-floor-render.js") +
-  read("app/js/modules/10h23-sentinel-live-panels.js") +
-  read("app/js/modules/10h24-sentinel-group-overlay-render.js") +
-  read("app/js/modules/10h25-sentinel-pulse-render.js");
+  const room = roomSource();
   const lg = read("app/js/modules/10k-life-groups.js");
   assert.ok(room.includes("lifegroupShare"), "life-group sharing default flag");
   assert.ok(lg.includes("Life-group roster") && lg.includes("data-lg-share-default"),
@@ -276,24 +225,15 @@ console.log("control-homes sharing: ok");
 }
 console.log("control-homes lifegroup sharing: ok");
 {
-  const room = read("app/js/modules/10h-sentinel-room.js") +
-  read("app/js/modules/10h17-sentinel-transcript-render.js") +
-  read("app/js/modules/10h18-sentinel-respond-render.js") +
-  read("app/js/modules/10h19-sentinel-voice-render.js") +
-  read("app/js/modules/10h20-sentinel-members-render.js") +
-  read("app/js/modules/10h21-sentinel-sharing-render.js") +
-  read("app/js/modules/10h22-sentinel-floor-render.js") +
-  read("app/js/modules/10h23-sentinel-live-panels.js") +
-  read("app/js/modules/10h24-sentinel-group-overlay-render.js") +
-  read("app/js/modules/10h25-sentinel-pulse-render.js");
-  const guide = read("app/js/scene-sentinel/03-guide.js");
+  const room = roomSource();
+  const guide = (read("app/js/scene-sentinel/03a-guide-parse-playback.js") + read("app/js/scene-sentinel/03b-guide-hotswap-import-boot.js"));
   const views = read("app/html/03-views.html");
-  const css = read("app/css/components/03-scene-sentinel-layout-editor.css");
-  assert.ok(room.includes("agendaSlotEl2.innerHTML = playByPlayHtml"),
+  const css = (read("app/css/components/03a-sentinel-gibberwear-layout-editor.css") + read("app/css/components/03b-room-drawers-respond-consent.css"));
+  assert.ok(room.includes("writeGuideSlot(playByPlayHtml)"),
     "agenda/play-by-play inserted into guide drawer slot");
   assert.ok(!guide.includes("gwGuideSteps.appendChild") && !views.includes('id="gwGuideSteps"'),
     "no bottom repeat of guide steps");
-  assert.ok(room.includes("pulseHtml(s) +\n            privateAskHtml(s)") &&
+  assert.ok(room.includes("pulsePairHtml(s)") && room.includes("pulseHtml(s) +") &&
     !room.includes("'</section></details>' + privateAskHtml(s)"),
     "Help disclosure in main paired with pulse, not in Respond drawer");
   assert.ok(room.includes("data-room-voice-controls-block"),
@@ -306,13 +246,13 @@ console.log("control-homes lifegroup sharing: ok");
     room.includes("Nothing yet") &&
     !room.includes("data-room-facilitator-speech-log"),
     "ONE interspersed feed in Respond; no second transcript in Voice setup");
-  const synth = read("app/js/modules/10h11-sentinel-synthesis.js");
+  const synth = roomSource();
   assert.ok(synth.includes("data-carryback-form") &&
     synth.includes("Save theme on my phone") &&
     synth.includes("data-carryback-feedback"),
     "carryback theme field+buttons reunited with proximate feedback");
 {
-  const css = read("app/css/components/03-scene-sentinel-layout-editor.css");
+  const css = (read("app/css/components/03a-sentinel-gibberwear-layout-editor.css") + read("app/css/components/03b-room-drawers-respond-consent.css"));
   assert.ok(!/#sxSentinelRoom \[data-room-live\]\{[^}]*overflow-y:auto/.test(css) &&
     !/#sxSentinelRoom \[data-room-live\]\{[^}]*overscroll-behavior:contain/.test(css),
     "room surface is not a scroll container (1957 trap: wheel/touch never chained to .safety-sections)");
@@ -324,27 +264,19 @@ console.log("control-homes lifegroup sharing: ok");
     "drawer tabs roll out with the open drawer, not pinned at left edge");
 }
 {
-  const css = read("app/css/components/03-scene-sentinel-layout-editor.css");
+  const css = (read("app/css/components/03a-sentinel-gibberwear-layout-editor.css") + read("app/css/components/03b-room-drawers-respond-consent.css"));
   assert.ok(css.includes("#safetyDialog .gw-drawer{width:100vw;inset:0"),
     "mobile drawer full screen");
-  assert.ok(css.includes("Mobile is just tabs, not a drawer") &&
-    css.includes(".main-view-handle{display:block;left:0}") &&
-    css.includes(".transcript-drawer-handle{left:66.66vw}"),
-    "mobile bottom tab bar, every tab visible");
+  assert.ok(css.includes("Mobile tabs right side (Jason, 2026-12-22)") &&
+    css.includes(".main-view-handle{display:block;top:0}") &&
+    css.includes(".transcript-drawer-handle{top:66.66dvh}") &&
+    css.includes(".checkin-drawer-handle{top:83.33dvh}"),
+    "mobile right-edge tab rail, every tab visible");
   assert.ok(!css.includes(".checkin-drawer-handle{top:auto;left:292px}"),
     "bottom tab row overflow gone");
 }
 {
-  const room = read("app/js/modules/10h-sentinel-room.js") +
-  read("app/js/modules/10h17-sentinel-transcript-render.js") +
-  read("app/js/modules/10h18-sentinel-respond-render.js") +
-  read("app/js/modules/10h19-sentinel-voice-render.js") +
-  read("app/js/modules/10h20-sentinel-members-render.js") +
-  read("app/js/modules/10h21-sentinel-sharing-render.js") +
-  read("app/js/modules/10h22-sentinel-floor-render.js") +
-  read("app/js/modules/10h23-sentinel-live-panels.js") +
-  read("app/js/modules/10h24-sentinel-group-overlay-render.js") +
-  read("app/js/modules/10h25-sentinel-pulse-render.js");
+  const room = roomSource();
   assert.ok(room.includes("data-room-consent-popup") &&
     room.includes("data-conv-charter-confirm") &&
     !room.includes("consentCharterHtml()"),
@@ -354,18 +286,9 @@ console.log("control-homes guide/help/voice/drawer: ok");
 
 /* 2026-12-21 late batch: drawer tabs, captions, wording. */
 {
-  const room = read("app/js/modules/10h-sentinel-room.js") +
-  read("app/js/modules/10h17-sentinel-transcript-render.js") +
-  read("app/js/modules/10h18-sentinel-respond-render.js") +
-  read("app/js/modules/10h19-sentinel-voice-render.js") +
-  read("app/js/modules/10h20-sentinel-members-render.js") +
-  read("app/js/modules/10h21-sentinel-sharing-render.js") +
-  read("app/js/modules/10h22-sentinel-floor-render.js") +
-  read("app/js/modules/10h23-sentinel-live-panels.js") +
-  read("app/js/modules/10h24-sentinel-group-overlay-render.js") +
-  read("app/js/modules/10h25-sentinel-pulse-render.js");
-  const css = read("app/css/components/03-scene-sentinel-layout-editor.css");
-  const watch = read("app/js/scene-sentinel/02-watch-link.js");
+  const room = roomSource();
+  const css = (read("app/css/components/03a-sentinel-gibberwear-layout-editor.css") + read("app/css/components/03b-room-drawers-respond-consent.css"));
+  const watch = (read("app/js/scene-sentinel/02a-watch-journal-drawers.js") + read("app/js/scene-sentinel/02b-watch-mic-ble-link.js"));
   assert.ok(watch.includes("sx-drawer-switching") &&
     css.includes("html.sx-drawer-switching"),
     "drawer tab switch swaps in place, no close/reopen slide");
@@ -381,3 +304,99 @@ console.log("control-homes guide/help/voice/drawer: ok");
     "one captions toggle (wire + button), duplicates removed");
 }
 console.log("control-homes late batch: ok");
+
+/* Room-controls audit (Jason, 2026-12-22): personal-agent
+   prompt says what it is + optional; staging expected-group
+   line out of host/subgroup drawers (live roster stays);
+   Connect chat AI is one compact row, room-bound so Session. */
+{
+  const room = roomSource();
+  assert.match(room, /Copy invite for my personal agent \(optional\)/,
+    "personal-agent invite labelled optional");
+  assert.doesNotMatch(room, /Paste it to your own AI agent/,
+    "no grey helper duplicating the audience hovertip");
+  assert.match(room, /Connect chat AI \(optional, recommended\)/,
+    "host chat-AI labelled optional but recommended");
+  assert.doesNotMatch(room, /runs topics on every phone/,
+    "no grey helper duplicating the host hovertip");
+  assert.match(room,
+    /Copy a prompt, paste into your chat AI\. Facilitator: runs the room\. Interview: gathers your ratings\./,
+    "one concise combined hovertip");
+  assert.doesNotMatch(room, /breakoutHtml\(s, "controls"\) \+\s*expectedHtml/,
+    "expected-group staging line out of host drawer");
+  assert.match(room, /Needs attention \/ Recent speakers/,
+    "Session keeps urgent/recent moderation scope");
+  assert.match(room, /All people in Stager/,
+    "full roster moderation escape hatch to Stager People");
+  assert.match(room, /safety-row" data-room-mcp data-room-mcp-main/,
+    "Connect chat AI one compact row");
+  const stager = read(
+    "app/js/modules/10g0-cast-builder-group-builder.js");
+  assert.match(stager, /data-group-connect-ai-box/,
+    "Connect chat AI visible section in Stager");
+  assert.doesNotMatch(stager,
+    /<details[^>]*data-group-(connect-ai|voice-setup)-box|data-group-(connect-ai|voice-setup)-box><summary/,
+    "Connect + voice not under disclosure triangles");
+  assert.match(stager,
+    /data-group-connect-voice-box>[\s\S]*Connect chat AI \(optional, [\s\S]*required for voice\)[\s\S]*Voice setup[\s\S]*data-group-voice-setup>/,
+    "one combined section, Connect first, voice below");
+  assert.match(stager, /data-group-connect-ai>/,
+    "Connect chat AI slot in Stager");
+  assert.match(room, /data-room-connect-ai-pointer/,
+    "Session keeps live status pointer only");
+  assert.match(room, /Copy invite for my personal agent \(optional\)/,
+    "audience personal-agent invite stays in Session");
+  console.log("control-homes room-controls audit: ok");
+}
+{
+  const room = roomSource();
+  assert.match(room, /setup in Stager<\/p>/,
+    "live status points setup to Stager, concise");
+  assert.doesNotMatch(room, /facilitatorHtml \+ headerHtml \+ lobbyHtml/,
+    "lobby staging buttons out of host drawer");
+  console.log("control-homes stager-live-exceptions: ok");
+}
+{
+  /* Settings view (Jason, 2026-12-22): gear in About
+     opens Settings; device choices live there, not in
+     About or the profile dialog. */
+  const views = read("app/html/03-views.html");
+  const profile = read("app/html/04-profile.html");
+  const about = views.slice(views.indexOf('id="appAboutDialog"'),
+    views.indexOf('id="appSettingsDialog"'));
+  const settings = views.slice(
+    views.indexOf('id="appSettingsDialog"'),
+    views.indexOf('id="aiKeyDialog"'));
+  assert.match(about, /id="openAppSettings"[^>]*aria-label="Settings"|aria-label="Settings"[^>]*id="openAppSettings"/,
+    "gear in About opens Settings");
+  assert.doesNotMatch(about, /rememberProfileCheckbox2x|flushProfilesBtn2x|<input|<select/,
+    "no settings controls in About itself");
+  assert.match(settings, /Profiles on this device[\s\S]*rememberProfileCheckbox2x[\s\S]*flushProfilesBtn2x/,
+    "profile device settings live in Settings");
+  assert.doesNotMatch(profile, /rememberProfileCheckbox2x|flushProfilesBtn2x/,
+    "profile dialog no longer carries device settings");
+  assert.match(settings, /id="settingsClearConsent"[^>]*>Clear remembered consent/,
+    "remembered-consent clear lives in Settings");
+  assert.match(settings, /id="settingsVoiceService"><option value="discord" selected>/,
+    "Settings default voice service is Discord");
+  assert.match(settings, /ai-key-manage-btn[^>]*>Manage AI key/,
+    "Manage AI key in Settings (shared dialog)");
+  assert.match(settings, /id="settingsAccessibility"/,
+    "accessibility prefs mount in Settings");
+  assert.match(settings, /id="settingsFlushCache"[^>]*>Flush cache/,
+    "Flush cache in Settings");
+  const wiring = read(
+    "app/js/modules/06da-profile-sheet-menus-records.js");
+  assert.match(wiring, /openAppSettings[\s\S]*sxSyncSettings\(\)[\s\S]*sxOpenModalDialog\(settingsDlg\)/,
+    "gear wired to open Settings");
+  assert.match(wiring, /settingsFlushCache[\s\S]*caches\.delete/,
+    "Flush cache deletes app caches");
+  assert.match(wiring, /sexcapades-v[\s\S]*sexcapades-qa-v/,
+    "Flush cache scoped to app build caches");
+  assert.doesNotMatch(wiring, /caches\.delete\(k\)[\s\S]{0,80}sx-shared-files/,
+    "shared-profile stash survives cache flush");
+  const livekit = read("app/js/modules/10h15-sentinel-livekit.js");
+  assert.match(livekit, /sxVoiceTransportDefault/,
+    "voice default persisted and read at startup");
+  console.log("control-homes settings-view: ok");
+}

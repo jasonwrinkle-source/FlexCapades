@@ -50,27 +50,30 @@ assert.equal(topics.xda0049.type,'give_receive');
 assert.deepEqual(['xch0026','xch0077','xch0078'].flatMap(id=>Object.keys(topics[id].research)),
   ['acid','base','nucleophile','electrophile','reductant','oxidant']);
 const js = file=>read('app/js/modules/'+file+'.js');
-const metrics=js('05b1a-sync-metrics');
+const metrics=(js('05b1aa-sync-metrics-normalize-pole-match')+js('05b1ab-sync-metrics-group-play-reveal'));
 const meta=vm.runInNewContext('('+metrics.slice(metrics.indexOf('function sxMeta('),metrics.indexOf('window.__sxMeta')).trim()+')',{sxNodeById:id=>topics[id]});
 assert.equal(meta('xch0022',[]),null);
 assert.equal(meta('xch0026',[]),topics.xch0026);
-const about=js('06d3-profile-about');
+const about=(js('06d3a-profile-about-projection') + js('06d3b-local-sample-details'));
 assert.match(about,/topicAllowed = cid => cid !== "xch0022"/);
-const ingest=js('06c1-profile-ingest');
+const ingest=(js('06c1a-import-result')+js('06c1b-import-migrations')+js('06c1c-apply-ratings')+js('06c1d-ingest-dispatch'));
 const line=vm.runInNewContext('('+ingest.slice(ingest.indexOf('function importDroppedLine('),ingest.indexOf('function showImportResultDialog(')).trim()+')');
-const store=js('09-profile-storage');
+const store=(js('09a-profile-storage-migrations')+js('09b-profile-storage-live')+js('09c-profile-storage-menu'));
 const ctx={PROFILE_STORAGE_VERSION:16};
 vm.runInNewContext(store.slice(store.indexOf('function migrateStoredProfilePayload'),store.indexOf('function readStoredProfilePayload')),ctx);
 /* Phase 2 slice D: lib.php seams (oauth/rooms/ratings) read as one. */
 const php=read('site-tree/public_html/mcp/lib.php')
     + "\n" + read('site-tree/public_html/mcp/lib-oauth.php')
     + "\n" + read('site-tree/public_html/mcp/lib-rooms.php')
+    + "\n" + read('site-tree/public_html/mcp/lib-rooms-setup.php')
+    + "\n" + read('site-tree/public_html/mcp/lib-rooms-sync.php')
+    + "\n" + read('site-tree/public_html/mcp/lib-rooms-host.php')
     + "\n" + read('site-tree/public_html/mcp/lib-ratings.php');
 const block=php.slice(php.indexOf('const CAP_BATCH3_ARCHIVED_TOPICS'),php.indexOf('function cap_is_archived_batch3_row'));
 assert.deepEqual(block.match(/x[a-z]{2}\d{4}/g).sort(),changed.sort());
 assert.ok(php.includes('if (cap_is_archived_batch3_row($row)) continue;'));
-assert.ok(js('06c1-profile-ingest').includes('window.SX.sxMigrateBatch3(e, parked, dropped)'));
-assert.ok(js('05c-share-qr').includes('sxTaxonomyVersion < "2026-12-19.1"'));
+assert.ok((js('06c1a-import-result')+js('06c1b-import-migrations')+js('06c1c-apply-ratings')+js('06c1d-ingest-dispatch')).includes('window.SX.sxMigrateBatch3(e, parked, dropped)'));
+assert.ok((js('05ca-share-qr-codec')+js('05cb-share-export-card')).includes('sxTaxonomyVersion < "2026-12-19.1"'));
 for (const id of changed) {
   const p={taxonomyVersion:'2026-12-17.4',ratings:{[id]:0,xpr0067:11,xpr0021:22},actualRatings:{[id]:{give:50}},
     notes:{[id]:['prior']},conversationHistory:{entries:[{topic:id}],fatigue:{[id]:1}}};

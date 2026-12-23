@@ -11,6 +11,7 @@
 //     bar: filled disc advocacy, ring receptivity, independent
 //     flanks, coincident pucks still grabbable.
 const test = require("node:test");
+const { roomSource } = require("./helpers/family-source.cjs");
 const assert = require("node:assert/strict");
 const { readFileSync } = require("node:fs");
 
@@ -157,7 +158,7 @@ test("discussed pole pulses continuously; tap stops, re-highlight re-pulses", ()
         "fresh highlight batch re-pulses even after a tap");
     assert.ok(js.includes("highlightSeq: st.highlightSeq != null ? st.highlightSeq : null"),
         "widget reads highlight batch sequence");
-    const room = readFileSync("app/js/modules/10h-sentinel-room.js", "utf8");
+    const room = roomSource();
     assert.ok(room.includes("highlightSeq: cur && cur.seq != null ? cur.seq : null"),
         "room exposes current highlight batch sequence, no new traffic");
     assert.ok(js.includes("if (typeof syncPoleFlash === \"function\") syncPoleFlash();"),
@@ -173,8 +174,7 @@ test("discussed pole pulses continuously; tap stops, re-highlight re-pulses", ()
 });
 
 test("All Reasons cut entirely; signal button remains", () => {
-    const room = readFileSync("app/js/modules/10h-sentinel-room.js", "utf8") +
-        readFileSync("app/js/modules/10h2-sentinel-agenda.js", "utf8"); // seam 3: agenda/focus moved out
+    const room = roomSource(); // seam 3: agenda/focus moved out
     assert.ok(!room.includes("<details data-room-all-reasons>"),
         "All Reasons section cut, trial over");
     assert.ok(!room.includes("data-room-reason-list"),

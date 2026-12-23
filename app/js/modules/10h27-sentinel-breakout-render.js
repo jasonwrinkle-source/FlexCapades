@@ -19,6 +19,8 @@
         var normalizeShareConsent = deps.normalizeShareConsent;
         var roomShareCeiling = deps.roomShareCeiling;
         var canonicalFilterHtml = deps.canonicalFilterHtml;
+        var isCohost = deps.isCohost;
+        var breakoutSeatIds = deps.breakoutSeatIds;
 
     function splitControlsHtml(){var v=splitSettings();
         var opt=function(val,label,cur){return '<option value="'+val+'"'+(val===cur?" selected":"")+'>'+label+'</option>';};
@@ -27,6 +29,11 @@
             (v.primary==="viewpoint"?' <label title="Complementary pairs opposite viewpoints, Same clusters similar viewpoints, Mixed spreads viewpoints evenly."><span>Mix</span> <select data-room-split-mix>'+
             opt("mixed","Mixed",v.mix)+opt("complementary","Complementary",v.mix)+opt("same","Same viewpoint",v.mix)+'</select></label>':"")+
             ' <label title="Target subgroup size, 3-20. Five to ten suits voice subgroups; larger rosters come from the paid large-roster window."><span>Size</span> <input type="number" min="3" max="20" step="1" value="'+v.size+'" data-room-split-size style="width:4em"></label>';}
+    function ownBreakoutGroupFor(s, id) {
+        return (s.breakout.groups || []).filter(function (g) {
+            return g.memberIds.indexOf(id) >= 0;
+        })[0] || null;
+    }
     function breakoutHtml(s, surface) {
         if (!s || (s.role !== "host" && !s.admitted)) return "";
         var controls = surface === "controls";
@@ -63,6 +70,29 @@
         }
         if (controls && s.role === "host" && breakoutActive(s)) {
             html += ' <button type="button" class="action-btn primary" data-room-breakout-reconvene data-ui-tooltip="Whole room together; pooled shape in the overlay.">Reconvene whole room</button>';
+        }
+        if (controls && breakoutActive(s) &&
+                (s.role === "host" || isCohost(s))) {
+            /* Manual assignment for every live seat (Jason,
+               2026-12-22): presence is enough — unshared,
+               partial-scope and Veiled seats move the same way.
+               Labels only; no profile data in the control. */
+            html += '<span data-room-breakout-move-list> Move: ' +
+                breakoutSeatIds(s).map(function (id) {
+                    var m = s.members[id] || {};
+                    var cur = ownBreakoutGroupFor(s, id);
+                    return '<label>' + esc(memberLabel(s, m)) +
+                        ' <select data-room-breakout-move="' + esc(id) +
+                        '" aria-label="Breakout group for ' +
+                        esc(memberLabel(s, m)) + '">' +
+                        s.breakout.groups.map(function (g) {
+                            return '<option value="' + esc(g.id) + '"' +
+                                (cur && cur.id === g.id ? " selected" : "") +
+                                '>' + esc(g.label) + '</option>';
+                        }).join("") +
+                        '<option value="new">New group</option>' +
+                        '</select></label>';
+                }).join(" ") + '</span>';
         }
         if (!controls && breakoutActive(s) && s.role !== "host" && !s.veil) {
             var bConsent = normalizeShareConsent(s.share, s.info);

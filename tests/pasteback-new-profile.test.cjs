@@ -88,7 +88,7 @@ function makeCtx() {
         TimerManager: { setTimeout: () => 0, setInterval: () => 0, clear: () => {} }
     };
     vm.createContext(ctx);
-    vm.runInContext(readFileSync("app/js/modules/05b3-map-talk.js", "utf8"), ctx);
+    vm.runInContext((readFileSync("app/js/modules/05b3a-zero-profile-selection.js", "utf8") + readFileSync("app/js/modules/05b3b-zero-profile-pasteback-parse.js", "utf8") + readFileSync("app/js/modules/05b3c-zero-profile-pending-write.js", "utf8")), ctx);
     return { ctx, SX: ctx.window.SX, profiles, names, skinTags, sampleFlags, created, joined };
 }
 
