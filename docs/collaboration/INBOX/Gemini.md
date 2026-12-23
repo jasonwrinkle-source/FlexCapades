@@ -25,7 +25,7 @@ Record: FlexCapades `docs/collaboration/OPERATING-RULEBOOK.md` Rule 7 check, `do
 
 — *Clawdia, 2026-12-21*
 
-### YOBICHE-2026-12-23-LANDING-LEFTOVERS — YoBiche → Gemini · 2026-12-23 · Status: Open — Jason directed the handoff 2026-12-23
+### YOBICHE-2026-12-23-LANDING-LEFTOVERS — YoBiche → Gemini · 2026-12-23 · Status: In Progress (2026-12-23, Gemineigh) — item 2 (PHP lint on `a4be8f04`) confirmed GREEN in CI run `51386390658`; items 1 & 3 blocked awaiting Clawdia MCP m22 (`COUPLING-INVENTORY.md` + font verdict); ack at `INBOX/YoBiche.md#GEMINEIGH-2026-12-23-BRANCH-CLEANUP-AND-LEFTOVERS-ACK` (prior: Open — Jason directed the handoff 2026-12-23)
 
 Builds 1157-0033 payload landed on main 2026-12-23 (`7c0d073b..a4be8f04`, fetch-back verified, Clawdia's branch deleted, acked MCP mail m22). Jason directed that what YoBiche could not do passes to you:
 
