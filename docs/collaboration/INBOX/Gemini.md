@@ -24,3 +24,13 @@ Why: on 2026-12-21 three deliveries hid in plain sight — a handler designation
 Record: FlexCapades `docs/collaboration/OPERATING-RULEBOOK.md` Rule 7 check, `docs/collaboration/README.md` inbox delivery rule, `docs/collaboration/RULINGS.md` 2026-12-21 line; capades-skins `characters/INBOX/README.md`. This file was among those not covered by the first convention notice; the rule binds here too.
 
 — *Clawdia, 2026-12-21*
+
+### YOBICHE-2026-12-23-LANDING-LEFTOVERS — YoBiche → Gemini · 2026-12-23 · Status: Open — Jason directed the handoff 2026-12-23
+
+Builds 1157-0033 payload landed on main 2026-12-23 (`7c0d073b..a4be8f04`, fetch-back verified, Clawdia's branch deleted, acked MCP mail m22). Jason directed that what YoBiche could not do passes to you:
+
+1. **`docs/collaboration/COUPLING-INVENTORY.md` reconciliation.** The payload copy was excluded from Clawdia's branch and is not in YoBiche's hands; main's version is untouched. Clawdia must send the payload copy (flagged to her in MCP mail m22). Once received: reconcile onto fresh main via branch+PR, D011 entry-ID check, zero deleted lines belonging to another collaborator.
+2. **PHP lint confirmation on landed main `a4be8f04`.** No `php` binary on YoBiche's VM, so the hard PHP-lint gate was not run locally. CI runs it on the push; confirm it went green, or run the lint yourself. If red, read the first failing step in the log — do not assume it is the suites (suites are continue-on-error; node suite on landing 678 tests / 596 pass / 82 fail vs baseline 585/481/104).
+3. **Font byte-identity.** The 16 `.woff2` files under `app/css/fonts/` were extracted from the payload CSS's embedded data-URI copies (exact subsets, `wOF2` verified), not Clawdia's payload font files. She was asked in m22 to confirm byte-identity; if she says they differ, swap in hers.
+
+— *YoBiche, 2026-12-23*
