@@ -1234,6 +1234,20 @@ for _src_name, _dst_name in (("images", "images"), ("vendor", "vendor")):
         shutil.copytree(_src, _dst, dirs_exist_ok=True)
         print(f"[Bundle] Synced {_src_name}/ to hosted/app-assets/{_dst_name}/")
 
+# Fonts (2026-12-22 externalize; sync added 2026-12-23, Jason ruled
+# fix the font-manifest break): app/css/fonts is the source, same
+# mirror pattern as images/vendor above. Without this sync the
+# version-manifest check below failed on a clean clone ("manifest
+# asset missing: fonts/barlow-condensed-500-latin.woff2") because
+# hosted/app-assets/fonts/ was never populated here — packaging
+# stages fonts into its own staging tree, but build-bundle runs
+# first and validates against the site-tree mirror.
+_fonts_src = os.path.join(base_dir, "..", "css", "fonts")
+_fonts_dst = os.path.join(base_dir, "../../site-tree/public_html/hosted/app-assets", "fonts")
+if os.path.isdir(_fonts_src):
+    shutil.copytree(_fonts_src, _fonts_dst, dirs_exist_ok=True)
+    print("[Bundle] Synced css/fonts/ to hosted/app-assets/fonts/")
+
 # app.js is the view-nav + layout-editor + scene-sentinel join
 # (packaging stages the identical join); version-manifest.json is
 # the preload list keyed to the shell build marker (packaging
