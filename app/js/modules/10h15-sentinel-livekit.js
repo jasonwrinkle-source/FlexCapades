@@ -317,6 +317,12 @@
             return next;
         }
         ui._voiceTransport = next;
+        ui._voiceJoinError = null;
+        ui._facilitatorVoiceError = null;
+        if (next !== "discord") {
+            ui._discordState = null;
+            ui._discordInvite = null;
+        }
         try { sxLocalStore().set("sxVoiceTransportDefault",
             next); } catch (e) { /* device-local only */ }
         if (next !== "livekit") stopLiveKitMedia();
@@ -673,7 +679,13 @@
                 toggleFacilitatorBridge();
             }
         }
-        if (discordVoiceSelected()) return;
+        /* Only LiveKit auto-joins a LiveKit room (Jason 2026-12-23:
+           checking only discordVoiceSelected() let Local only fall
+           through to toggleVoice() -> setVoiceButtonError -> renderLive
+           -> maybeAutoVoice -> stopLiveKitMedia clearing the join key ->
+           RangeError stack overflow before Stager could rerender,
+           making Discord -> Local only take two clicks). */
+        if (!livekitVoiceSelected()) return;
         var scope = voiceChannelScope(s);
         if (!scope || (s.role !== "host" && !s.admitted)) return;
         var key = s.code + ":" + s.voice.sessionId + ":" + scope;
@@ -1972,7 +1984,10 @@
         }
         if (!current()) {
             setVoiceButtonError("join",
-                discordVoiceSelected()
+                localVoiceSelected()
+                    ? "Local only voice is selected — LiveKit " +
+                      "voice will not join."
+                    : discordVoiceSelected()
                     ? "Discord voice is selected — LiveKit " +
                       "voice will not join."
                     : "Voice requires admission and a current " +
@@ -2074,8 +2089,10 @@
                        opt-out are still respected. */
                     ui.voiceRoom = null;
                     ui._voiceAutoJoinAt = 0;
-                    if (discordVoiceSelected()) {
-                        status("Discord voice is selected — " +
+                    if (!livekitVoiceSelected()) {
+                        status((localVoiceSelected()
+                            ? "Local only" : "Discord") +
+                            " voice is selected — " +
                             "LiveKit voice stopped and will " +
                             "not reconnect.");
                         renderLive(true);
@@ -2155,7 +2172,7 @@
     }
     async function holdTalkVoice(hold) {
         var s = ui.session, scope = voiceChannelScope(s);
-        if (discordVoiceSelected()) return false;
+        if (!livekitVoiceSelected()) return false;
         if (!scope || ui.voiceHelp) return false;
         if (!ui.voiceRoom || ui.voiceRoom.scope !== scope) {
             hold.joiningVoice = true; renderLive(true);
@@ -2324,8 +2341,10 @@
             status("Private LiveKit voice ended. The room could not hear it.");
             return;
         }
-        if (discordVoiceSelected()) {
-            status("Discord voice is selected — private " +
+        if (!livekitVoiceSelected()) {
+            status((localVoiceSelected()
+                ? "Local only" : "Discord") +
+                " voice is selected — private " +
                 "LiveKit voice will not start. Switch to " +
                 "LiveKit voice first if you want it.", true);
             return;
@@ -2497,8 +2516,10 @@
             return; }
         if (ui.voiceHelp) await endPrivateHelp(true);
         if (ui.pairVoice) { await endPairVoice(true); return; }
-        if (discordVoiceSelected()) {
-            status("Discord voice is selected — private " +
+        if (!livekitVoiceSelected()) {
+            status((localVoiceSelected()
+                ? "Local only" : "Discord") +
+                " voice is selected — private " +
                 "LiveKit voice will not start. Switch to " +
                 "LiveKit voice first if you want it.", true);
             return;
@@ -2655,13 +2676,20 @@
         var text = String((payload && payload.text) || "").trim();
         var clientId = String((payload && payload.client_id) || "");
         if (!text) return { ok: false, error: "empty-speech" };
-        if (discordVoiceSelected()) {
-            status("Discord voice is selected — chat " +
-                "facilitator words were not sent to LiveKit " +
-                "voice. The Discord Steward speaks in the " +
-                "Discord voice channel.", true);
+        if (!livekitVoiceSelected()) {
+            var isLocal = localVoiceSelected();
+            status(isLocal
+                ? "Local only voice is selected — chat " +
+                  "facilitator words were not sent to LiveKit " +
+                  "voice."
+                : "Discord voice is selected — chat " +
+                  "facilitator words were not sent to LiveKit " +
+                  "voice. The Discord Steward speaks in the " +
+                  "Discord voice channel.", true);
             return { ok: false,
-                error: "discord-selected-livekit-bridge-off" };
+                error: isLocal
+                    ? "local-selected-livekit-bridge-off"
+                    : "discord-selected-livekit-bridge-off" };
         }
         if (clientId && b.seen[clientId]) return { ok: true, deduped: true };
         if (clientId) b.seen[clientId] = 1;
@@ -2936,9 +2964,10 @@
             renderLive(true);
             return Promise.resolve(null);
         }
-        if (discordVoiceSelected()) {
+        if (!livekitVoiceSelected()) {
             setVoiceButtonError("facilitator",
-                "Discord voice is selected — the LiveKit " +
+                (localVoiceSelected() ? "Local only" : "Discord") +
+                " voice is selected — the LiveKit " +
                 "facilitator bridge will not start. Switch " +
                 "to LiveKit voice first if you want it.");
             return Promise.resolve(null);
@@ -3031,9 +3060,10 @@
                             bb.publishedTrack = null;
                             bb.publication = null; bb.dest = null;
                             agendaClockFromVoice("voice-stop");
-                            if (discordVoiceSelected()) {
-                                status("Discord voice is " +
-                                    "selected — LiveKit " +
+                            if (!livekitVoiceSelected()) {
+                                status((localVoiceSelected()
+                                    ? "Local only" : "Discord") +
+                                    " voice is selected — LiveKit " +
                                     "facilitator voice stopped " +
                                     "and will not reconnect.");
                                 renderLive(true);

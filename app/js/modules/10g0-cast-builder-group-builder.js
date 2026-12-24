@@ -459,12 +459,28 @@
             }
             var voiceSlot = panel.querySelector("[data-group-voice-setup]");
             var voiceApi0 = window.SX && window.SX.sxSentinelRoom;
-            var vsess0 = voiceApi0 && voiceApi0._ui &&
-                voiceApi0._ui.session;
-            var vsig = vsess0 && vsess0.role === "host"
+            var vui0 = voiceApi0 && voiceApi0._ui;
+            var vsess0 = vui0 && vui0.session;
+            var vtrans0 = "";
+            try {
+                vtrans0 = (window.SexcapadesRuntime &&
+                    window.SexcapadesRuntime.Storage &&
+                    window.SexcapadesRuntime.Storage.local
+                        .get("sxVoiceTransportDefault")) || "";
+            } catch (e) { /* in-memory transport stands */ }
+            if (!vtrans0 && vui0 && vui0._voiceTransport)
+                vtrans0 = vui0._voiceTransport;
+            var vds0 = vui0 && vui0._discordState;
+            var vinv0 = vui0 && vui0._discordInvite;
+            var vsig = (vsess0 && vsess0.role === "host"
                 ? vsess0.code + ":" +
                   ((vsess0.voice && vsess0.voice.sessionId) || "")
-                : "pre-room";
+                : "pre-room") + "|" + (vtrans0 || "local") + "|" +
+                (vds0 ? (vds0.state || "") + ":" +
+                  (vds0.hearing === true ? "1"
+                      : vds0.hearing === false ? "0" : "") + ":" +
+                  (vds0.channel || "") + ":" + (vds0.attempt || 0)
+                    : "") + "|" + ((vinv0 && vinv0.url) || "");
             if (voiceSlot && voiceApi0 && voiceApi0.voiceSetupHtml &&
                     voiceSlot.dataset.voiceSig !== vsig &&
                     !(voiceSlot.contains(document.activeElement) &&

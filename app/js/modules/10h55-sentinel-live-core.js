@@ -234,6 +234,13 @@
                 ui._voiceEnableError || null,
                 ui._voiceJoinError || null,
                 ui._providerDegrade || null],
+            voiceTransport: ui._voiceTransport || null,
+            discordState: ui._discordState
+                ? [ui._discordState.state, ui._discordState.hearing,
+                   ui._discordState.channel, ui._discordState.attempt]
+                : null,
+            discordInvite: ui._discordInvite
+                ? ui._discordInvite.url : null,
             share: s.share, veil: !!s.veil,
             waitingReason: s.waitingReason || null,
             door: s.doorState ? s.doorState.roomCap : null,

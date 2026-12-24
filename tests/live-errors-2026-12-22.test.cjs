@@ -291,3 +291,93 @@ test("facilitator never invents mic glitch; failures plain",
     assert.match(s.plainFailure("llm", "byok_token_limit"),
       /hit its token limit/);
   });
+
+test("Discord -> Local only switches in one call without stack overflow or LiveKit join",
+  async () => {
+    const realSetInterval = global.setInterval;
+    global.setInterval = () => 1;
+    try {
+      const store = new Map([["sxVoiceTransportDefault", "discord"]]);
+      const calls = { load: 0, posts: [], errors: [], renders: 0 };
+      const s = { role: "host", me: "seat-a", code: "ROOM1",
+        admitted: true,
+        voice: { enabled: true, sessionId: "sess1" },
+        members: { "seat-a": { admitted: true } }, info: {} };
+      const ui = { session: s,
+        voiceHost: { sessionId: "sess1", secret: "hostsecret" },
+        _voiceRelayAt: Date.now(),
+        _discordState: { state: "joined", hearing: true, channel: "General", at: Date.now() },
+        _discordInvite: { url: "https://discord.gg/abc123", channel: "General" } };
+      const stub = () => null;
+      let api;
+      const renderLive = () => {
+        calls.renders++;
+        /* Mirrors 10h55 renderLive -> maybeAutoVoice() */
+        api.maybeAutoVoice();
+      };
+      api = livekitMod.create({
+        agendaClockFromVoice: stub, agentCapMeta: stub,
+        agentCapStale: () => false, breakoutActive: () => false,
+        directPeer: stub,
+        dispatchPrivateAnswerAsHost: () => Promise.resolve({ ok: true }),
+        echoFacilitatorWords: stub, el: stub, focusTopic: stub,
+        loadLivekitClient: async () => { calls.load++; return {}; },
+        normalizeVoiceDescriptor: (v) => v || null,
+        noteProviderDegrade: stub, ownBreakoutGroup: stub,
+        queueFlowQuestion: stub,
+        rememberVoiceHostKey: stub, rememberedVoiceHostKey: () => "",
+        renderLive, restoreMcpBinding: stub, sendWhisper: stub,
+        setVoiceButtonError: (kind, msg) => {
+          calls.errors.push([kind, msg]);
+          /* Mirrors 10h13 setVoiceButtonError -> renderLive(true) */
+          renderLive(true);
+        },
+        status: stub, sxTimers: stub, syncSkinOf: () => "quest",
+        topicLabel: (id) => id, ui, voiceHostSessionLost: () => false,
+        voicePlanFor: () => [{ scope: "whole", seats: [
+          { kind: "person", id: "seat-a", name: "Host" }] }],
+        voicePost: (sess, body) => {
+          calls.posts.push(body);
+          return Promise.resolve({ ok: true, updated: 1, typed_answers: [] });
+        },
+        voiceRoomName: (c, sc) => "capades-" + c + "-" + sc,
+        voiceScopeFor: () => "whole",
+        normalizeShareConsent: () => ({}), pairwiseKey: stub,
+        publicId: stub, speakText: () => false,
+        stripForSpeech: (t) => t,
+        sxLocalStore: () => ({
+          get: (k) => (store.has(k) ? store.get(k) : null),
+          set: (k, v) => { store.set(k, String(v)); },
+          remove: (k) => { store.delete(k); }
+        })
+      });
+
+      assert.equal(api.voiceTransport(), "discord");
+      /* One call must not throw RangeError (infinite recursion) */
+      assert.equal(api.setVoiceTransport("local"), "local");
+      await flush();
+      assert.equal(store.get("sxVoiceTransportDefault"), "local");
+      assert.equal(ui._voiceTransport, "local");
+      assert.equal(ui._discordState, null);
+      assert.equal(ui._discordInvite, null);
+      assert.equal(calls.errors.length, 0,
+        "switching to Local only must not trigger a LiveKit join error");
+      assert.equal(calls.load, 0);
+      assert.ok(calls.posts.some(
+        (p) => p.action === "assignment_update" && p.transport === "local"),
+        "relays transport=local immediately to cancel Discord assignment");
+      assert.equal(await api.holdTalkVoice({}), false,
+        "hold-to-talk falls back to local dictation in Local only mode");
+      const speech = api.queueFacilitatorSpeech(
+        { text: "Hello room", client_id: "x2" });
+      assert.equal(speech.ok, false);
+      assert.match(speech.error, /local-selected/);
+      await api.togglePrivateHelp();
+      await api.startPairVoice("seat-b", false);
+      await api.toggleFacilitatorBridge();
+      assert.equal(calls.load, 0,
+        "zero LiveKit loads from any Local only path");
+    } finally {
+      global.setInterval = realSetInterval;
+    }
+  });
