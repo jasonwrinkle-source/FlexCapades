@@ -1,17 +1,17 @@
 const fs = require('fs'), assert = require('assert');
 const read = p => fs.readFileSync(p, 'utf8');
-const mcp = read('site-tree/public_html/mcp/mcp.php');
+const mcp = read('site-tree/public_html/mcp-server/mcp.php');
 /* Phase 2 slice D: lib.php seams (oauth/rooms/ratings) read as one. */
-const lib = read('site-tree/public_html/mcp/lib.php')
-    + "\n" + read('site-tree/public_html/mcp/lib-oauth.php')
-    + "\n" + read('site-tree/public_html/mcp/lib-rooms.php')
-    + "\n" + read('site-tree/public_html/mcp/lib-ratings.php');
-const ev = read('site-tree/public_html/mcp/evidence.php');
-const info = read('site-tree/public_html/mcp/info.php');
+const lib = read('site-tree/public_html/mcp-server/lib.php')
+    + "\n" + read('site-tree/public_html/mcp-server/lib-oauth.php')
+    + "\n" + read('site-tree/public_html/mcp-server/lib-rooms.php')
+    + "\n" + read('site-tree/public_html/mcp-server/lib-ratings.php');
+const ev = read('site-tree/public_html/mcp-server/evidence.php');
+const info = read('site-tree/public_html/mcp-server/info.php');
 // Refactor Phase 2 slice A: definitions join scope+handler in the
 // tool registry; inline definitions live in tool-schema.php.
-const registry = read('site-tree/public_html/mcp/tool-registry.php');
-const schema = read('site-tree/public_html/mcp/tool-schema.php');
+const registry = read('site-tree/public_html/mcp-server/tool-registry.php');
+const schema = read('site-tree/public_html/mcp-server/tool-schema.php');
 // Wiring: mail + evidence + info on one branch family.
 for (const s of ['cap_mail_tool_defs()', 'cap_evidence_tool_defs()',
   'cap_info_tool_defs()', 'cap_evidence_call($name, $args)',

@@ -42,13 +42,13 @@ assert(topics.get('xvo0018').summaryOnly);
 const store=(js('09a-profile-storage-migrations')+js('09b-profile-storage-live')+js('09c-profile-storage-menu')), ctx={PROFILE_STORAGE_VERSION:17};
 vm.runInNewContext(store.slice(store.indexOf('function migrateStoredProfilePayload'),store.indexOf('function readStoredProfilePayload')),ctx);
 /* Phase 2 slice D: lib.php seams (oauth/rooms/ratings) read as one. */
-const php=read('site-tree/public_html/mcp/lib.php')
-    + "\n" + read('site-tree/public_html/mcp/lib-oauth.php')
-    + "\n" + read('site-tree/public_html/mcp/lib-rooms.php')
-    + "\n" + read('site-tree/public_html/mcp/lib-rooms-setup.php')
-    + "\n" + read('site-tree/public_html/mcp/lib-rooms-sync.php')
-    + "\n" + read('site-tree/public_html/mcp/lib-rooms-host.php')
-    + "\n" + read('site-tree/public_html/mcp/lib-ratings.php');
+const php=read('site-tree/public_html/mcp-server/lib.php')
+    + "\n" + read('site-tree/public_html/mcp-server/lib-oauth.php')
+    + "\n" + read('site-tree/public_html/mcp-server/lib-rooms.php')
+    + "\n" + read('site-tree/public_html/mcp-server/lib-rooms-setup.php')
+    + "\n" + read('site-tree/public_html/mcp-server/lib-rooms-sync.php')
+    + "\n" + read('site-tree/public_html/mcp-server/lib-rooms-host.php')
+    + "\n" + read('site-tree/public_html/mcp-server/lib-ratings.php');
 assert.deepEqual(php.slice(php.indexOf('const CAP_BATCH6_ARCHIVED_TOPICS'),php.indexOf('function cap_batch6_reading')).match(/x[a-z]{2}\d{4}/g).sort(),[...record.superseded].sort());
 for (const id of record.superseded) {
   const prior={advocacy:{left:-30},receptivity:{right:76}};
@@ -85,4 +85,4 @@ assert.equal(result.rated,1);
 assert.match(result.text,/advisory: xfl0026 .*Jason/);
 assert(!result.text.includes('xfl0029'));
 assert.deepEqual(opts,before);
-assert.match(read('site-tree/public_html/mcp/mcp-helpers-lib.php'),/advisory: For Jason to review/);
+assert.match(read('site-tree/public_html/mcp-server/mcp-helpers-lib.php'),/advisory: For Jason to review/);

@@ -40,7 +40,7 @@ function fetch_cached(string $url, string $cacheName, int $ttl): string {
 }
 
 /* Local-first reads: on Hostinger this file lives in
-   public_html/mcp/, beside public_html/widgets/ and
+   public_html/mcp-server/, beside public_html/widgets/ and
    public_html/hosted/ — the canonical widget and skin JSON are
    already on disk, so resources/read and show_topic need no
    self-fetch over the network (a cold-cache self-fetch was a

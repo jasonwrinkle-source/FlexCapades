@@ -1,6 +1,6 @@
 /* Tool registry single source (refactor Phase 2, slice A):
    tools/list, the scope gate and tools/call dispatch are generated
-   from site-tree/public_html/mcp/tool-registry.php (one ordered
+   from site-tree/public_html/mcp-server/tool-registry.php (one ordered
    scope+handler table; definitions in tool-schema.php and the
    owning modules). Pins: tools/list byte-identical to the
    pre-registry endpoint (sha256 captured from the base tree before
@@ -54,11 +54,11 @@ assert.ok(harness.stdout.includes("ok mcp-tool-registry harness tools=49"),
 
 /* Source shape: the hand-kept trio is gone from mcp.php; the table
    lives once in the registry, inline definitions in the schema. */
-const mcp = fs.readFileSync(path.join(docroot, "mcp/mcp.php"), "utf8");
+const mcp = fs.readFileSync(path.join(docroot, "mcp-server/mcp.php"), "utf8");
 const registry = fs.readFileSync(
-  path.join(docroot, "mcp/tool-registry.php"), "utf8");
+  path.join(docroot, "mcp-server/tool-registry.php"), "utf8");
 const schema = fs.readFileSync(
-  path.join(docroot, "mcp/tool-schema.php"), "utf8");
+  path.join(docroot, "mcp-server/tool-schema.php"), "utf8");
 assert.ok(!mcp.includes("function cap_module_call("),
   "cap_module_call retired into generated dispatch");
 assert.ok(!mcp.includes("'mail_send' => 'capades.write'"),
@@ -74,7 +74,7 @@ assert.strictEqual(
   "24 inline definitions in tool-schema.php");
 
 async function rpc(method, params) {
-  const r = await fetch(`http://127.0.0.1:${port}/mcp/mcp.php`, {
+  const r = await fetch(`http://127.0.0.1:${port}/mcp-server/mcp.php`, {
     method: "POST", headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ jsonrpc: "2.0", id: 1, method, params }),
   });

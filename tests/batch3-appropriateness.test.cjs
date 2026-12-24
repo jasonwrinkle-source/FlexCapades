@@ -62,13 +62,13 @@ const store=(js('09a-profile-storage-migrations')+js('09b-profile-storage-live')
 const ctx={PROFILE_STORAGE_VERSION:16};
 vm.runInNewContext(store.slice(store.indexOf('function migrateStoredProfilePayload'),store.indexOf('function readStoredProfilePayload')),ctx);
 /* Phase 2 slice D: lib.php seams (oauth/rooms/ratings) read as one. */
-const php=read('site-tree/public_html/mcp/lib.php')
-    + "\n" + read('site-tree/public_html/mcp/lib-oauth.php')
-    + "\n" + read('site-tree/public_html/mcp/lib-rooms.php')
-    + "\n" + read('site-tree/public_html/mcp/lib-rooms-setup.php')
-    + "\n" + read('site-tree/public_html/mcp/lib-rooms-sync.php')
-    + "\n" + read('site-tree/public_html/mcp/lib-rooms-host.php')
-    + "\n" + read('site-tree/public_html/mcp/lib-ratings.php');
+const php=read('site-tree/public_html/mcp-server/lib.php')
+    + "\n" + read('site-tree/public_html/mcp-server/lib-oauth.php')
+    + "\n" + read('site-tree/public_html/mcp-server/lib-rooms.php')
+    + "\n" + read('site-tree/public_html/mcp-server/lib-rooms-setup.php')
+    + "\n" + read('site-tree/public_html/mcp-server/lib-rooms-sync.php')
+    + "\n" + read('site-tree/public_html/mcp-server/lib-rooms-host.php')
+    + "\n" + read('site-tree/public_html/mcp-server/lib-ratings.php');
 const block=php.slice(php.indexOf('const CAP_BATCH3_ARCHIVED_TOPICS'),php.indexOf('function cap_is_archived_batch3_row'));
 assert.deepEqual(block.match(/x[a-z]{2}\d{4}/g).sort(),changed.sort());
 assert.ok(php.includes('if (cap_is_archived_batch3_row($row)) continue;'));

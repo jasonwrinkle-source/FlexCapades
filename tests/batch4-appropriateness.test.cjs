@@ -69,13 +69,13 @@ ctx.sxMigrateBatch4(p, [], p.droppedKeys);
 assert.equal(p.ratings.xma0012, 42, 'post-batch rating survives');
 // MCP archive list matches the 54 superseded topics.
 /* Phase 2 slice D: lib.php seams (oauth/rooms/ratings) read as one. */
-const php = read('site-tree/public_html/mcp/lib.php')
-    + "\n" + read('site-tree/public_html/mcp/lib-oauth.php')
-    + "\n" + read('site-tree/public_html/mcp/lib-rooms.php')
-    + "\n" + read('site-tree/public_html/mcp/lib-rooms-setup.php')
-    + "\n" + read('site-tree/public_html/mcp/lib-rooms-sync.php')
-    + "\n" + read('site-tree/public_html/mcp/lib-rooms-host.php')
-    + "\n" + read('site-tree/public_html/mcp/lib-ratings.php');
+const php = read('site-tree/public_html/mcp-server/lib.php')
+    + "\n" + read('site-tree/public_html/mcp-server/lib-oauth.php')
+    + "\n" + read('site-tree/public_html/mcp-server/lib-rooms.php')
+    + "\n" + read('site-tree/public_html/mcp-server/lib-rooms-setup.php')
+    + "\n" + read('site-tree/public_html/mcp-server/lib-rooms-sync.php')
+    + "\n" + read('site-tree/public_html/mcp-server/lib-rooms-host.php')
+    + "\n" + read('site-tree/public_html/mcp-server/lib-ratings.php');
 assert.match(php, /CAP_TAXONOMY_VERSION = '2026-12-20\.2'/);
 const block = php.slice(php.indexOf('const CAP_BATCH4_ARCHIVED_TOPICS'),
   php.indexOf('function cap_is_archived_batch4_row'));

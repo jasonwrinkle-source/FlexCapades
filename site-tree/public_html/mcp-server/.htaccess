@@ -1,0 +1,24 @@
+# Capades MCP server folder (renamed mcp/ -> mcp-server/ 2026-12-23,
+# Jason ruled option 1: bare /mcp as a real directory made mod_dir's
+# slash redirect fire before the document-root ^mcp$ rewrite on
+# LiteSpeed; DirectorySlash Off did not stop it). Canonical endpoint
+# https://capades.io/mcp — document-root .htaccess rewrites /mcp,
+# /mcp/<route>, and the root well-known routes in here. The
+# mcp.capades.io subdomain retires with this rename.
+RewriteEngine On
+
+# Direct web access to the folder path is not an endpoint; only
+# rewritten canonical /mcp requests belong here. THE_REQUEST is the
+# original request line, so internal rewrites from /mcp pass.
+RewriteCond %{THE_REQUEST} \s/mcp-server/
+RewriteRule .* - [F,L]
+
+# Apache/CGI strips Authorization unless passed through explicitly.
+RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
+
+# Library and private material are never web-readable. (Secrets live
+# outside the docroot in ../../mcp-private/ regardless.)
+<FilesMatch "^(lib|config|interactions|lib-oauth|lib-rooms|lib-rooms-setup|lib-rooms-sync|lib-rooms-host|lib-ratings|mcp-helpers-lib|mcp-room-tools-lib|mcp-record-tools-lib|tool-registry|tool-schema)\.php$">
+    Require all denied
+</FilesMatch>
+Options -Indexes

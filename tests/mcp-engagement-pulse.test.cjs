@@ -4,18 +4,18 @@ const path = require("path");
 const root = path.join(__dirname, "..");
 const read = (p) => fs.readFileSync(path.join(root, p), "utf8");
 /* Phase 2 slice D: lib.php seams (oauth/rooms/ratings) read as one. */
-const lib = read("site-tree/public_html/mcp/lib.php")
-    + "\n" + read("site-tree/public_html/mcp/lib-oauth.php")
-    + "\n" + read("site-tree/public_html/mcp/lib-rooms.php")
-    + "\n" + read("site-tree/public_html/mcp/lib-rooms-setup.php")
-    + "\n" + read("site-tree/public_html/mcp/lib-rooms-sync.php")
-    + "\n" + read("site-tree/public_html/mcp/lib-rooms-host.php")
-    + "\n" + read("site-tree/public_html/mcp/lib-ratings.php");
-let mcp = read("site-tree/public_html/mcp/mcp.php");
-mcp += "\n" + read("site-tree/public_html/mcp/mcp-helpers-lib.php");
-mcp += "\n" + read("site-tree/public_html/mcp/mcp-room-tools-lib.php");
-mcp += "\n" + read("site-tree/public_html/mcp/mcp-record-tools-lib.php");
-const pulse = read("site-tree/public_html/mcp/pulse-signal.php");
+const lib = read("site-tree/public_html/mcp-server/lib.php")
+    + "\n" + read("site-tree/public_html/mcp-server/lib-oauth.php")
+    + "\n" + read("site-tree/public_html/mcp-server/lib-rooms.php")
+    + "\n" + read("site-tree/public_html/mcp-server/lib-rooms-setup.php")
+    + "\n" + read("site-tree/public_html/mcp-server/lib-rooms-sync.php")
+    + "\n" + read("site-tree/public_html/mcp-server/lib-rooms-host.php")
+    + "\n" + read("site-tree/public_html/mcp-server/lib-ratings.php");
+let mcp = read("site-tree/public_html/mcp-server/mcp.php");
+mcp += "\n" + read("site-tree/public_html/mcp-server/mcp-helpers-lib.php");
+mcp += "\n" + read("site-tree/public_html/mcp-server/mcp-room-tools-lib.php");
+mcp += "\n" + read("site-tree/public_html/mcp-server/mcp-record-tools-lib.php");
+const pulse = read("site-tree/public_html/mcp-server/pulse-signal.php");
 const room = require("./helpers/family-source.cjs").roomSource()
   + read("app/js/modules/10h18-sentinel-respond-render.js")
   + read("app/js/modules/10h25-sentinel-pulse-render.js");

@@ -5,15 +5,15 @@ const path = require("path");
 const root = path.join(__dirname, "..");
 const read = (p) => fs.readFileSync(path.join(root, p), "utf8");
 /* Phase 2 slice D: lib.php seams (oauth/rooms/ratings) read as one. */
-const lib = read("site-tree/public_html/mcp/lib.php")
-    + "\n" + read("site-tree/public_html/mcp/lib-oauth.php")
-    + "\n" + read("site-tree/public_html/mcp/lib-rooms.php")
-    + "\n" + read("site-tree/public_html/mcp/lib-ratings.php");
+const lib = read("site-tree/public_html/mcp-server/lib.php")
+    + "\n" + read("site-tree/public_html/mcp-server/lib-oauth.php")
+    + "\n" + read("site-tree/public_html/mcp-server/lib-rooms.php")
+    + "\n" + read("site-tree/public_html/mcp-server/lib-ratings.php");
 /* Phase 2 slice A: endpoint source = mcp.php + tool-schema.php + tool-registry.php. */
-const mcp = read("site-tree/public_html/mcp/mcp.php")
-  + read("site-tree/public_html/mcp/tool-schema.php")
-  + read("site-tree/public_html/mcp/tool-registry.php");
-const mod = read("site-tree/public_html/mcp/private-ask.php");
+const mcp = read("site-tree/public_html/mcp-server/mcp.php")
+  + read("site-tree/public_html/mcp-server/tool-schema.php")
+  + read("site-tree/public_html/mcp-server/tool-registry.php");
+const mod = read("site-tree/public_html/mcp-server/private-ask.php");
 const room = read("app/js/modules/10h-sentinel-room.js");
 let failures = 0;
 function pin(name, cond) {

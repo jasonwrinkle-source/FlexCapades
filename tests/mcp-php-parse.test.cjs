@@ -31,7 +31,7 @@ const files = [
     .map((f) => path.join(__dirname, f)),
 ].sort();
 assert.ok(files.length >= 28, `expected >=28 PHP files, found ${files.length}`);
-assert.ok(files.some((f) => f.endsWith("mcp/info.php")), "info.php present");
+assert.ok(files.some((f) => f.endsWith("mcp-server/info.php")), "info.php present");
 assert.ok(files.some((f) => f.includes("hosted/api/")),
   "hosted PHP covered, not just MCP modules");
 for (const file of files) {
@@ -55,7 +55,7 @@ if (probe.error && probe.error.code === "ENOENT") {
   }
   console.log(`ok mcp-php-parse (${files.length} files linted)`);
 }
-const mcpDir = path.join(root, "site-tree/public_html/mcp");
+const mcpDir = path.join(root, "site-tree/public_html/mcp-server");
 const modules = fs.readdirSync(mcpDir).filter((f) => f.endsWith(".php"));
 const lib = fs.readFileSync(path.join(mcpDir, "lib.php"), "utf8");
 const packager = fs.readFileSync(

@@ -1,7 +1,7 @@
 "use strict";
 /* PHP behavior harness (refactor Phase 2, slice B, 2026-12-21).
    Executes the real PHP entry points — MCP dispatch in
-   site-tree/public_html/mcp/mcp.php and the hosted endpoints
+   site-tree/public_html/mcp-server/mcp.php and the hosted endpoints
    (voice-token.php plus the zero-test-mention completion.php,
    histogram.php, rung_times.php, counter.php) — inside the
    disposable production-shaped tree from helpers/php-harness.cjs,
@@ -28,7 +28,7 @@ if (php === null) {
   let tree, server, seed;
   const api = (name) => `/hosted/api/${name}`;
   const rpc = (method, params, headers) => request(
-    server.base, "/mcp/mcp.php",
+    server.base, "/mcp-server/mcp.php",
     { json: { jsonrpc: "2.0", id: 7, method, params }, headers });
 
   test.before(async () => {
@@ -302,10 +302,10 @@ if (php === null) {
 
   test("MCP dispatch: tools/list, unknown tool, scope refusal",
     async () => {
-      const get = await request(server.base, "/mcp/mcp.php");
+      const get = await request(server.base, "/mcp-server/mcp.php");
       assert.strictEqual(get.status, 405);
       assert.match(get.json.error, /POST only/);
-      const opt = await request(server.base, "/mcp/mcp.php",
+      const opt = await request(server.base, "/mcp-server/mcp.php",
         { method: "OPTIONS" });
       assert.strictEqual(opt.status, 204);
 
@@ -352,14 +352,14 @@ if (php === null) {
 
       const unknownMethod = await rpc("nope/method", {});
       assert.strictEqual(unknownMethod.json.error.code, -32601);
-      const notification = await request(server.base, "/mcp/mcp.php",
+      const notification = await request(server.base, "/mcp-server/mcp.php",
         { json: { jsonrpc: "2.0", method: "nope/method" } });
       assert.strictEqual(notification.status, 202);
-      const parseError = await request(server.base, "/mcp/mcp.php",
+      const parseError = await request(server.base, "/mcp-server/mcp.php",
         { json: "{oops" });
       assert.strictEqual(parseError.status, 400);
       assert.strictEqual(parseError.json.error.code, -32700);
-      const batch = await request(server.base, "/mcp/mcp.php",
+      const batch = await request(server.base, "/mcp-server/mcp.php",
         { json: [
           { jsonrpc: "2.0", id: 1, method: "ping" },
           { jsonrpc: "2.0", id: 2, method: "tools/list" }] });

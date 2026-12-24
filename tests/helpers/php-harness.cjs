@@ -10,13 +10,13 @@
 
    The tree mirrors the production layout because the endpoints
    resolve their private/data directories relative to __DIR__:
-     <tmp>/domains/capades.io/public_html/mcp/*.php
+     <tmp>/domains/capades.io/public_html/mcp-server/*.php
      <tmp>/domains/capades.io/public_html/hosted/counter.php
      <tmp>/domains/capades.io/public_html/hosted/api/*.php
      <tmp>/domains/capades.io/mcp-private/   (lib.php: ../../)
      <tmp>/domains/capades.io/capades-data/  (voice-token canonical)
      <tmp>/domains/capades-data/             (stats DB, voice legacy)
-   Copying the WHOLE mcp/ directory matters: lib.php require_once's
+   Copying the WHOLE mcp-server/ directory matters: lib.php require_once's
    fifteen sibling modules, and interaction-runtime.php's two-file
    copy list is exactly how that script silently broke. */
 "use strict";
@@ -82,8 +82,8 @@ function makeDisposableTree(hostedApi = HOSTED_API) {
     path.join(os.tmpdir(), "capades-php-harness-"));
   const domain = path.join(root, "domains", "capades.io");
   const docroot = path.join(domain, "public_html");
-  const mcpSrc = path.join(ROOT, "site-tree/public_html/mcp");
-  copyInto(mcpSrc, path.join(docroot, "mcp"),
+  const mcpSrc = path.join(ROOT, "site-tree/public_html/mcp-server");
+  copyInto(mcpSrc, path.join(docroot, "mcp-server"),
     fs.readdirSync(mcpSrc).filter((f) => f.endsWith(".php")));
   const hostedSrc = path.join(ROOT, "site-tree/public_html/hosted");
   copyInto(hostedSrc, path.join(docroot, "hosted"), ["counter.php"]);

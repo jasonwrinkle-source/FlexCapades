@@ -10,7 +10,7 @@ const assert = require("node:assert/strict");
 const { readFileSync, existsSync } = require("node:fs");
 const { createHash } = require("node:crypto");
 
-const MCP_DIR = "site-tree/public_html/mcp";
+const MCP_DIR = "site-tree/public_html/mcp-server";
 /* Refactor Phase 2 slice A: endpoint source spans mcp.php plus
    tool-schema.php (inline definitions) and tool-registry.php
    (scope+handler table); pins below read the three as one. */
@@ -86,11 +86,12 @@ test("discovery fixtures: protected-resource + authorization-server metadata", (
     // Well-known routes under /mcp/.well-known/... and at docroot.
     for (const doc of ["oauth-protected-resource", "oauth-authorization-server", "openid-configuration"]) {
         assert.ok(mcp.includes(`.well-known/${doc}`), `mcp.php route ${doc}`);
-        assert.ok(mcpHt.includes(doc), `mcp/.htaccess ${doc}`);
+        assert.ok(rootHt.includes(doc), `root .htaccess ${doc}`);
         assert.ok(rootHt.includes(doc), `root .htaccess ${doc}`);
     }
     assert.ok(rootHt.includes("^mcp$"), "root .htaccess canonical /mcp");
-    assert.ok(mcpHt.includes("^mcp$"), "legacy mcp.capades.io /mcp");
+    assert.ok(rootHt.includes("/mcp-server/mcp.php"), "root rewrites into mcp-server/ (round 3 rename)");
+    assert.ok(mcpHt.includes("THE_REQUEST"), "mcp-server direct-access guard");
     assert.ok(mcpHt.includes("HTTP_AUTHORIZATION"), "Authorization passthrough");
 });
 
@@ -257,10 +258,10 @@ test("packaging gate includes MCP tree and forbids secrets", () => {
     assert.ok(packager.includes("def verify_mcp"), "verify_mcp gate exists");
     assert.ok(packager.includes("verify_mcp(tar, names)"), "gate called in verify-all");
     for (const f of ["mcp.php", "lib.php", "room.php", "index.html", ".htaccess"]) {
-        assert.ok(packager.includes(`capades.io/public_html/mcp/${f}`), `gate requires ${f}`);
+        assert.ok(packager.includes(`capades.io/public_html/mcp-server/${f}`), `gate requires ${f}`);
     }
     assert.ok(packager.includes("mcp-private"), "gate forbids private state in tar");
-    assert.ok(packager.includes("mcp/config.php"), "gate forbids config in tar");
+    assert.ok(packager.includes("mcp-server/config.php"), "gate forbids config in tar");
     // 2026-12-23 deploy wipe: private OAuth/mail store must recover
     // from its last-good backup, and /mcp/oauth/* routes must alias.
     assert.ok(lib.includes("cap_store_decode_file($file . '.bak')"),
@@ -276,9 +277,9 @@ test("packaging gate includes MCP tree and forbids secrets", () => {
         && lib.includes("https://capades.io/mcp/oauth"),
         "oauth resource/issuer aliases");
     const rootHt = readFileSync("site-tree/public_html/.htaccess", "utf8");
-    const mcpHt = readFileSync("site-tree/public_html/mcp/.htaccess", "utf8");
+    const mcpHt = readFileSync("site-tree/public_html/mcp-server/.htaccess", "utf8");
     assert.ok(rootHt.includes("^mcp/oauth/?$"), "root htaccess oauth route");
-    assert.ok(mcpHt.includes("^(mcp/)?oauth/?$"), "mcp htaccess oauth route");
+    assert.ok(mcpHt.includes("THE_REQUEST"), "mcp-server htaccess direct-access guard (round 3 rename)");
 });
 
 test("PHP structure sanity: balanced braces/parens outside strings/heredoc", () => {

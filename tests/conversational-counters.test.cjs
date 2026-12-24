@@ -144,16 +144,16 @@ assert.ok(bundle.indexOf("10h4-conversational-ledger.js") <
 const relay = read("site-tree/public_html/hosted/api/relay.php");
 assert.ok(relay.includes("'repair'"), "relay accepts repair kind");
 /* Phase 2 slice D: lib.php seams (oauth/rooms/ratings) read as one. */
-const lib = read("site-tree/public_html/mcp/lib.php")
-    + "\n" + read("site-tree/public_html/mcp/lib-oauth.php")
-    + "\n" + read("site-tree/public_html/mcp/lib-rooms.php")
-    + "\n" + read("site-tree/public_html/mcp/lib-ratings.php");
+const lib = read("site-tree/public_html/mcp-server/lib.php")
+    + "\n" + read("site-tree/public_html/mcp-server/lib-oauth.php")
+    + "\n" + read("site-tree/public_html/mcp-server/lib-rooms.php")
+    + "\n" + read("site-tree/public_html/mcp-server/lib-ratings.php");
 for (const needle of ["cap_host_conversational_counters",
   "cap_sanitize_conv_value", "'conversational_counters' =>",
   "sexcapades"]) {
   assert.ok(lib.includes(needle), "mcp lib has " + needle);
 }
-const mcp = read("site-tree/public_html/mcp/mcp.php");
+const mcp = read("site-tree/public_html/mcp-server/mcp.php");
 assert.ok(mcp.includes("Conversational counters"), "room_status text carries counters");
 assert.ok(mcp.includes("silence is not a position"), "room_status framing");
 const collect = read("site-tree/public_html/hosted/api/collect.php");

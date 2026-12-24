@@ -12,15 +12,15 @@ const root = path.join(__dirname, "..");
 const read = (p) => fs.readFileSync(path.join(root, p), "utf8");
 const room = require("../app/js/modules/10h-sentinel-room.js");
 /* Phase 2 slice D: lib.php seams (oauth/rooms/ratings) read as one. */
-const lib = read("site-tree/public_html/mcp/lib.php")
-    + "\n" + read("site-tree/public_html/mcp/lib-oauth.php")
-    + "\n" + read("site-tree/public_html/mcp/lib-rooms.php")
-    + "\n" + read("site-tree/public_html/mcp/lib-ratings.php");
+const lib = read("site-tree/public_html/mcp-server/lib.php")
+    + "\n" + read("site-tree/public_html/mcp-server/lib-oauth.php")
+    + "\n" + read("site-tree/public_html/mcp-server/lib-rooms.php")
+    + "\n" + read("site-tree/public_html/mcp-server/lib-ratings.php");
 /* Phase 2 slice A: endpoint source = mcp.php + tool-schema.php + tool-registry.php. */
-const mcp = read("site-tree/public_html/mcp/mcp.php")
-  + read("site-tree/public_html/mcp/tool-schema.php")
-  + read("site-tree/public_html/mcp/tool-registry.php");
-const bd = read("site-tree/public_html/mcp/breakout-decision.php");
+const mcp = read("site-tree/public_html/mcp-server/mcp.php")
+  + read("site-tree/public_html/mcp-server/tool-schema.php")
+  + read("site-tree/public_html/mcp-server/tool-registry.php");
+const bd = read("site-tree/public_html/mcp-server/breakout-decision.php");
 const client = read("app/js/modules/10h-sentinel-room.js")
   + read("app/js/modules/10h11-sentinel-synthesis.js"); // Phase 3 seam 4
 const doc = read("docs/collaboration/BREAKOUT-DECISION.md");

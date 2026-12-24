@@ -199,11 +199,11 @@ test("bridge forwards quorum and polls delivery with the wire ID",async()=>{
     assert.equal(sent[2].host_override,true);
 });
 
-test("local stdio discovery targets the direct PHP route and rejects redirects",()=>{
+test("local stdio discovery targets the canonical endpoint and rejects redirects",()=>{
     const {execFileSync}=require("node:child_process");
     const script=`
         global.fetch=async(url,init)=>{
-            if(url!=="https://capades.io/mcp/mcp.php" || init.redirect!=="error") throw Error();
+            if(url!=="https://capades.io/mcp" || init.redirect!=="error") throw Error();
             return {ok:true,json:async()=>({result:{tools:["bind_room","interaction_write","interaction_events"].map(name=>({
                 name,inputSchema:{properties:{box:{}}}
             }))}})};

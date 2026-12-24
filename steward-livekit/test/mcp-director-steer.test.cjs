@@ -7,9 +7,9 @@ const fs = require("node:fs");
 const path = require("node:path");
 const root = path.join(__dirname, "..", "..");
 const mcp = fs.readFileSync(path.join(root,
-  "site-tree/public_html/mcp/mcp.php"), "utf8");
+  "site-tree/public_html/mcp-server/mcp.php"), "utf8");
 const lib = fs.readFileSync(path.join(root,
-  "site-tree/public_html/mcp/lib.php"), "utf8");
+  "site-tree/public_html/mcp-server/lib.php"), "utf8");
 assert.match(mcp, /'name' => 'director_steer'/);
 assert.match(mcp, /'director_steer' => 'capades\.write'/);
 assert.match(mcp, /tool_director_steer\(\$name, \$args, \$auth\)/);
@@ -28,7 +28,7 @@ assert.match(lib, /no live facilitator assignment/);
    and poll replay dedupes worker-side. */
 const voiceToken = fs.readFileSync(path.join(root,
   "site-tree/public_html/hosted/api/voice-token.php"), "utf8");
-for (const [name, src] of [["mcp/lib.php", lib],
+for (const [name, src] of [["mcp-server/lib.php", lib],
     ["voice-token.php", voiceToken]]) {
   assert.match(src, /'seen_client_ids' => array_slice\(\$seen, -50\)/,
     name + " preserves seen_client_ids");

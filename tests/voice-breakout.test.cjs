@@ -186,20 +186,20 @@ assert.match(roomSrc, /sxBrokerTts/, "broker TTS, key stays at broker");
 assert.match(roomSrc, /remote guests will not hear it/, "fallback labelled honestly");
 assert.match(roomSrc, /speak_to_room/, "prompt instructs speak_to_room");
 /* Phase 2 slice A: endpoint source = mcp.php + tool-schema.php + tool-registry.php. */
-const mcpSrc = fs.readFileSync("site-tree/public_html/mcp/mcp.php", "utf8")
-  + "\n" + fs.readFileSync("site-tree/public_html/mcp/mcp-helpers-lib.php", "utf8")
-  + "\n" + fs.readFileSync("site-tree/public_html/mcp/mcp-room-tools-lib.php", "utf8")
-  + "\n" + fs.readFileSync("site-tree/public_html/mcp/mcp-record-tools-lib.php", "utf8")
-    + "\n" + fs.readFileSync("site-tree/public_html/mcp/tool-schema.php", "utf8")
-    + "\n" + fs.readFileSync("site-tree/public_html/mcp/tool-registry.php", "utf8");
+const mcpSrc = fs.readFileSync("site-tree/public_html/mcp-server/mcp.php", "utf8")
+  + "\n" + fs.readFileSync("site-tree/public_html/mcp-server/mcp-helpers-lib.php", "utf8")
+  + "\n" + fs.readFileSync("site-tree/public_html/mcp-server/mcp-room-tools-lib.php", "utf8")
+  + "\n" + fs.readFileSync("site-tree/public_html/mcp-server/mcp-record-tools-lib.php", "utf8")
+    + "\n" + fs.readFileSync("site-tree/public_html/mcp-server/tool-schema.php", "utf8")
+    + "\n" + fs.readFileSync("site-tree/public_html/mcp-server/tool-registry.php", "utf8");
 /* Phase 2 slice D: lib.php seams (oauth/rooms/ratings) read as one. */
-const libSrc = fs.readFileSync("site-tree/public_html/mcp/lib.php", "utf8")
-    + "\n" + fs.readFileSync("site-tree/public_html/mcp/lib-oauth.php", "utf8")
-    + "\n" + fs.readFileSync("site-tree/public_html/mcp/lib-rooms.php", "utf8")
-    + "\n" + fs.readFileSync("site-tree/public_html/mcp/lib-rooms-setup.php", "utf8")
-    + "\n" + fs.readFileSync("site-tree/public_html/mcp/lib-rooms-sync.php", "utf8")
-    + "\n" + fs.readFileSync("site-tree/public_html/mcp/lib-rooms-host.php", "utf8")
-    + "\n" + fs.readFileSync("site-tree/public_html/mcp/lib-ratings.php", "utf8");
+const libSrc = fs.readFileSync("site-tree/public_html/mcp-server/lib.php", "utf8")
+    + "\n" + fs.readFileSync("site-tree/public_html/mcp-server/lib-oauth.php", "utf8")
+    + "\n" + fs.readFileSync("site-tree/public_html/mcp-server/lib-rooms.php", "utf8")
+    + "\n" + fs.readFileSync("site-tree/public_html/mcp-server/lib-rooms-setup.php", "utf8")
+    + "\n" + fs.readFileSync("site-tree/public_html/mcp-server/lib-rooms-sync.php", "utf8")
+    + "\n" + fs.readFileSync("site-tree/public_html/mcp-server/lib-rooms-host.php", "utf8")
+    + "\n" + fs.readFileSync("site-tree/public_html/mcp-server/lib-ratings.php", "utf8");
 assert.match(mcpSrc, /'name' => 'speak_to_room'/);
 assert.match(mcpSrc, /'speak_to_room' => \['scope' => 'capades\.write'/);
 assert.match(libSrc, /function cap_record_speech_event/);

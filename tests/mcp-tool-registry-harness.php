@@ -9,7 +9,7 @@
    handlers are the real ones via lib.php. */
 declare(strict_types=1);
 
-$mcpDir = __DIR__ . '/../site-tree/public_html/mcp';
+$mcpDir = __DIR__ . '/../site-tree/public_html/mcp-server';
 require $mcpDir . '/lib.php';
 /* Same body as mcp.php's tool_security(); the schema file needs it
    at call time and mcp.php itself cannot be included. */

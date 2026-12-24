@@ -7,7 +7,7 @@ const root = path.join(__dirname, "..");
 const C = require(path.join(root,
   "app/js/modules/10h7-group-carryover.js"));
 const php = fs.readFileSync(path.join(root,
-  "site-tree/public_html/mcp/carryover.php"), "utf8");
+  "site-tree/public_html/mcp-server/carryover.php"), "utf8");
 let failures = 0;
 function pin(name, cond) {
   if (!cond) { failures++; console.error("FAIL", name); }

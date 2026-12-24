@@ -9,7 +9,7 @@ const room = fs.readFileSync(
   "app/js/modules/10h-sentinel-room.js", "utf8");
 const bundle = fs.readFileSync("app/data/build-bundle.py", "utf8");
 const php = fs.readFileSync(
-  "site-tree/public_html/mcp/life-groups.php", "utf8");
+  "site-tree/public_html/mcp-server/life-groups.php", "utf8");
 
 test("cast: life members paired, strangers never assigned in", () => {
   const roster = ["a","b","c","d","x1","x2","x3","x4","x5","x6"];
@@ -94,7 +94,7 @@ test("server: persistent record lifecycle via php", () => {
       return is_file($f) ? (json_decode(file_get_contents($f), true) ?: []) : [];
     }
     define('CAP_SCOPES', ['capades.read','capades.write']);
-    require 'site-tree/public_html/mcp/life-groups.php';
+    require 'site-tree/public_html/mcp-server/life-groups.php';
     $c = cap_lg_action(['action'=>'lg_congregation_create','label'=>'Assembly']);
     $g = cap_lg_action(['action'=>'lg_group_create',
       'congregation_id'=>$c['congregation_id'],'host_key'=>$c['host_key'],
@@ -226,7 +226,7 @@ test("server: persistent record lifecycle via php", () => {
 });
 test("php lint + tool def", () => {
   execFileSync(phpBin(), ["-l",
-    "site-tree/public_html/mcp/life-groups.php"]);
+    "site-tree/public_html/mcp-server/life-groups.php"]);
   assert.ok(php.includes("'life_group'"));
   assert.ok(php.includes("NO vote on forming") ||
     php.includes("no vote on forming"));

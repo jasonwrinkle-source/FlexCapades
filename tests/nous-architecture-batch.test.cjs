@@ -254,13 +254,13 @@ assert.ok(record.nousArchitectureBatch20261216.removedPoles
 // archived by omission from reads/exports; new rows stamp the version.
 {
   /* Phase 2 slice D: lib.php seams (oauth/rooms/ratings) read as one. */
-  const lib = readFileSync(join(root, "site-tree/public_html/mcp/lib.php"), "utf8")
-      + "\n" + readFileSync(join(root, "site-tree/public_html/mcp/lib-oauth.php"), "utf8")
-      + "\n" + readFileSync(join(root, "site-tree/public_html/mcp/lib-rooms.php"), "utf8")
-      + "\n" + readFileSync(join(root, "site-tree/public_html/mcp/lib-rooms-setup.php"), "utf8")
-      + "\n" + readFileSync(join(root, "site-tree/public_html/mcp/lib-rooms-sync.php"), "utf8")
-      + "\n" + readFileSync(join(root, "site-tree/public_html/mcp/lib-rooms-host.php"), "utf8")
-      + "\n" + readFileSync(join(root, "site-tree/public_html/mcp/lib-ratings.php"), "utf8");
+  const lib = readFileSync(join(root, "site-tree/public_html/mcp-server/lib.php"), "utf8")
+      + "\n" + readFileSync(join(root, "site-tree/public_html/mcp-server/lib-oauth.php"), "utf8")
+      + "\n" + readFileSync(join(root, "site-tree/public_html/mcp-server/lib-rooms.php"), "utf8")
+      + "\n" + readFileSync(join(root, "site-tree/public_html/mcp-server/lib-rooms-setup.php"), "utf8")
+      + "\n" + readFileSync(join(root, "site-tree/public_html/mcp-server/lib-rooms-sync.php"), "utf8")
+      + "\n" + readFileSync(join(root, "site-tree/public_html/mcp-server/lib-rooms-host.php"), "utf8")
+      + "\n" + readFileSync(join(root, "site-tree/public_html/mcp-server/lib-ratings.php"), "utf8");
   assert.match(lib, /CAP_TAXONOMY_VERSION = '2026-12-20.2'/);
   assert.match(lib, /'taxonomy_version' => CAP_TAXONOMY_VERSION/);
   assert.match(lib, /cap_is_archived_nous_row\(\$row\)/);

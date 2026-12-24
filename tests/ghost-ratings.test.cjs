@@ -257,20 +257,20 @@ assert.equal(overlay.receptivity, undefined);
 
   // --- server contract pins ---
   /* Phase 2 slice A: endpoint source = mcp.php + tool-schema.php + tool-registry.php. */
-  const mcp = read("site-tree/public_html/mcp/mcp.php")
-    + "\n" + read("site-tree/public_html/mcp/mcp-helpers-lib.php")
-    + "\n" + read("site-tree/public_html/mcp/mcp-room-tools-lib.php")
-    + "\n" + read("site-tree/public_html/mcp/mcp-record-tools-lib.php")
-    + read("site-tree/public_html/mcp/tool-schema.php")
-    + read("site-tree/public_html/mcp/tool-registry.php")
+  const mcp = read("site-tree/public_html/mcp-server/mcp.php")
+    + "\n" + read("site-tree/public_html/mcp-server/mcp-helpers-lib.php")
+    + "\n" + read("site-tree/public_html/mcp-server/mcp-room-tools-lib.php")
+    + "\n" + read("site-tree/public_html/mcp-server/mcp-record-tools-lib.php")
+    + read("site-tree/public_html/mcp-server/tool-schema.php")
+    + read("site-tree/public_html/mcp-server/tool-registry.php")
   /* Phase 2 slice D: lib.php seams (oauth/rooms/ratings) read as one. */
-  const lib = read("site-tree/public_html/mcp/lib.php")
-      + "\n" + read("site-tree/public_html/mcp/lib-oauth.php")
-      + "\n" + read("site-tree/public_html/mcp/lib-rooms.php")
-      + "\n" + read("site-tree/public_html/mcp/lib-rooms-setup.php")
-      + "\n" + read("site-tree/public_html/mcp/lib-rooms-sync.php")
-      + "\n" + read("site-tree/public_html/mcp/lib-rooms-host.php")
-      + "\n" + read("site-tree/public_html/mcp/lib-ratings.php");
+  const lib = read("site-tree/public_html/mcp-server/lib.php")
+      + "\n" + read("site-tree/public_html/mcp-server/lib-oauth.php")
+      + "\n" + read("site-tree/public_html/mcp-server/lib-rooms.php")
+      + "\n" + read("site-tree/public_html/mcp-server/lib-rooms-setup.php")
+      + "\n" + read("site-tree/public_html/mcp-server/lib-rooms-sync.php")
+      + "\n" + read("site-tree/public_html/mcp-server/lib-rooms-host.php")
+      + "\n" + read("site-tree/public_html/mcp-server/lib-ratings.php");
   const relay = read("site-tree/public_html/hosted/api/relay.php");
   const client = require("./helpers/family-source.cjs").roomSource() +
     (read("app/js/modules/10h2a-sentinel-agenda-core.js") + read("app/js/modules/10h2b-sentinel-agenda-markers.js") + read("app/js/modules/10h2d-sentinel-agenda-preview.js") + read("app/js/modules/10h2c-sentinel-agenda-suggested.js") + read("app/js/modules/10h2e-sentinel-agenda-protocol-config.js") + read("app/js/modules/10h2-sentinel-agenda.js")); // seam 3: agenda/focus moved out

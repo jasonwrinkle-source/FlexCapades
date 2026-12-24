@@ -7,12 +7,12 @@ const { phpBin } = require("./helpers/shared.cjs");
 
 test("wiring: flat additive tool, full description, charter", () => {
   /* Phase 2 slice A: endpoint source = mcp.php + tool-schema.php + tool-registry.php. */
-  const mcp = fs.readFileSync("site-tree/public_html/mcp/mcp.php", "utf8")
-    + fs.readFileSync("site-tree/public_html/mcp/tool-schema.php", "utf8")
-    + fs.readFileSync("site-tree/public_html/mcp/tool-registry.php", "utf8");
+  const mcp = fs.readFileSync("site-tree/public_html/mcp-server/mcp.php", "utf8")
+    + fs.readFileSync("site-tree/public_html/mcp-server/tool-schema.php", "utf8")
+    + fs.readFileSync("site-tree/public_html/mcp-server/tool-registry.php", "utf8");
   const pc = fs.readFileSync(
-    "site-tree/public_html/mcp/propose-collect.php", "utf8");
-  const cal = fs.readFileSync("site-tree/public_html/mcp/calendar.php", "utf8");
+    "site-tree/public_html/mcp-server/propose-collect.php", "utf8");
+  const cal = fs.readFileSync("site-tree/public_html/mcp-server/calendar.php", "utf8");
   assert.ok(mcp.includes("cap_propose_collect_tool_defs()"));
   assert.ok(mcp.includes("'propose_collect' => ['scope' => 'capades.write'"));
   assert.ok(pc.includes("never auto-canonical"));
@@ -44,8 +44,8 @@ test("lifecycle: propose, collect, filter up, rule, aggregate", () => {
     }
     function cap_mail_member($s, $sub) { return null; }
     define('CAP_SCOPES', ['capades.read','capades.write']);
-    require 'site-tree/public_html/mcp/propose-collect.php';
-    require 'site-tree/public_html/mcp/calendar.php';
+    require 'site-tree/public_html/mcp-server/propose-collect.php';
+    require 'site-tree/public_html/mcp-server/calendar.php';
     $auth = ['subject' => 'person-1'];
     $auth2 = ['subject' => 'person-2'];
     // map proposal needs labeled depth

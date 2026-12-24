@@ -1,6 +1,6 @@
 const fs = require('fs'), path = require('path'), assert = require('assert');
 const info = fs.readFileSync(path.join(__dirname, '..',
-  'site-tree/public_html/mcp/info.php'), 'utf8');
+  'site-tree/public_html/mcp-server/info.php'), 'utf8');
 
 // Entry points + tools (parent wires defs/call into mcp.php).
 assert(info.includes('function cap_info_tool_defs(): array'));

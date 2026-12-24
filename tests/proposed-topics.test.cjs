@@ -77,20 +77,20 @@ assert.equal(SX.sxRegisterRoomTopic({ id: "local:12345678-1234-1234-1234-1234567
 
 // --- server contract (static pins; no PHP runtime in VM) ---
 /* Phase 2 slice A: endpoint source = mcp.php + tool-schema.php + tool-registry.php. */
-const mcp = read("site-tree/public_html/mcp/mcp.php")
-  + "\n" + read("site-tree/public_html/mcp/mcp-helpers-lib.php")
-  + "\n" + read("site-tree/public_html/mcp/mcp-room-tools-lib.php")
-  + "\n" + read("site-tree/public_html/mcp/mcp-record-tools-lib.php")
-  + read("site-tree/public_html/mcp/tool-schema.php")
-  + read("site-tree/public_html/mcp/tool-registry.php")
+const mcp = read("site-tree/public_html/mcp-server/mcp.php")
+  + "\n" + read("site-tree/public_html/mcp-server/mcp-helpers-lib.php")
+  + "\n" + read("site-tree/public_html/mcp-server/mcp-room-tools-lib.php")
+  + "\n" + read("site-tree/public_html/mcp-server/mcp-record-tools-lib.php")
+  + read("site-tree/public_html/mcp-server/tool-schema.php")
+  + read("site-tree/public_html/mcp-server/tool-registry.php")
 /* Phase 2 slice D: lib.php seams (oauth/rooms/ratings) read as one. */
-const lib = read("site-tree/public_html/mcp/lib.php")
-    + "\n" + read("site-tree/public_html/mcp/lib-oauth.php")
-    + "\n" + read("site-tree/public_html/mcp/lib-rooms.php")
-    + "\n" + read("site-tree/public_html/mcp/lib-rooms-setup.php")
-    + "\n" + read("site-tree/public_html/mcp/lib-rooms-sync.php")
-    + "\n" + read("site-tree/public_html/mcp/lib-rooms-host.php")
-    + "\n" + read("site-tree/public_html/mcp/lib-ratings.php");
+const lib = read("site-tree/public_html/mcp-server/lib.php")
+    + "\n" + read("site-tree/public_html/mcp-server/lib-oauth.php")
+    + "\n" + read("site-tree/public_html/mcp-server/lib-rooms.php")
+    + "\n" + read("site-tree/public_html/mcp-server/lib-rooms-setup.php")
+    + "\n" + read("site-tree/public_html/mcp-server/lib-rooms-sync.php")
+    + "\n" + read("site-tree/public_html/mcp-server/lib-rooms-host.php")
+    + "\n" + read("site-tree/public_html/mcp-server/lib-ratings.php");
 assert.ok(mcp.includes("'name' => 'propose_topic'"), "propose_topic tool listed");
 assert.ok(mcp.includes("'propose_topic' => ['scope' => 'capades.write'"), "write scope");
 assert.ok(mcp.includes("why_no_existing_topic"), "why statement required");

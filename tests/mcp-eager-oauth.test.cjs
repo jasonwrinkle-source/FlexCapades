@@ -8,17 +8,19 @@ const test = require("node:test");
 const assert = require("node:assert/strict");
 const { readFileSync } = require("node:fs");
 
-const mcp = readFileSync("site-tree/public_html/mcp/mcp.php", "utf8");
-const lib = readFileSync("site-tree/public_html/mcp/lib.php", "utf8");
-const oauth = readFileSync("site-tree/public_html/mcp/lib-oauth.php", "utf8");
+const mcp = readFileSync("site-tree/public_html/mcp-server/mcp.php", "utf8");
+const lib = readFileSync("site-tree/public_html/mcp-server/lib.php", "utf8");
+const oauth = readFileSync("site-tree/public_html/mcp-server/lib-oauth.php", "utf8");
 const rootHt = readFileSync("site-tree/public_html/.htaccess", "utf8");
-const mcpHt = readFileSync("site-tree/public_html/mcp/.htaccess", "utf8");
+const mcpHt = readFileSync("site-tree/public_html/mcp-server/.htaccess", "utf8");
 
 test("rewrite rules expose /mcp/oauth and its RFC 9728 well-known path", () => {
-    assert.ok(rootHt.includes("RewriteRule ^mcp/oauth/?$ /mcp/mcp.php?route=oauth [L,QSA]"));
-    assert.ok(rootHt.includes("(/mcp(/oauth)?)?/?$ /mcp/mcp.php?route=.well-known/$1$2 [L,QSA]"));
-    assert.ok(mcpHt.includes("RewriteRule ^(mcp/)?oauth/?$ mcp.php?route=oauth [L,QSA]"));
-    assert.ok(mcpHt.includes("(/mcp(/oauth)?|/oauth)?/?$ mcp.php?route=.well-known/$1$2 [L,QSA]"));
+    assert.ok(rootHt.includes("RewriteRule ^mcp/oauth/?$ /mcp-server/mcp.php?route=oauth [L,QSA]"));
+    assert.ok(rootHt.includes("(/mcp(/oauth)?)?/?$ /mcp-server/mcp.php?route=.well-known/$1$2 [L,QSA]"));
+    // Round 3 rename: folder is mcp-server/, direct access guarded;
+    // canonical routes live in root .htaccess (asserted above).
+    assert.ok(mcpHt.includes("THE_REQUEST"));
+    assert.ok(rootHt.includes("RewriteRule ^mcp$ /mcp-server/mcp.php [L,QSA]"));
 });
 
 test("eager-auth /mcp/oauth challenges unauthenticated connect with 401 and matching PRM", () => {

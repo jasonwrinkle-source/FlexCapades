@@ -712,23 +712,23 @@ def verify_mcp(tar, names):
     the legacy bearer token and all state live server-side in
     capades.io/mcp-private/, outside the docroot and outside git."""
     required = [
-        "capades.io/public_html/mcp/mcp.php",
-        "capades.io/public_html/mcp/lib.php",
-        "capades.io/public_html/mcp/lib-oauth.php",
-        "capades.io/public_html/mcp/lib-rooms.php",
-        "capades.io/public_html/mcp/lib-rooms-setup.php",
-        "capades.io/public_html/mcp/lib-rooms-sync.php",
-        "capades.io/public_html/mcp/lib-rooms-host.php",
-        "capades.io/public_html/mcp/mcp-helpers-lib.php",
-        "capades.io/public_html/mcp/mcp-room-tools-lib.php",
-        "capades.io/public_html/mcp/mcp-record-tools-lib.php",
-        "capades.io/public_html/mcp/lib-ratings.php",
-        "capades.io/public_html/mcp/tool-registry.php",
-        "capades.io/public_html/mcp/tool-schema.php",
-        "capades.io/public_html/mcp/interactions.php",
-        "capades.io/public_html/mcp/room.php",
-        "capades.io/public_html/mcp/index.html",
-        "capades.io/public_html/mcp/.htaccess",
+        "capades.io/public_html/mcp-server/mcp.php",
+        "capades.io/public_html/mcp-server/lib.php",
+        "capades.io/public_html/mcp-server/lib-oauth.php",
+        "capades.io/public_html/mcp-server/lib-rooms.php",
+        "capades.io/public_html/mcp-server/lib-rooms-setup.php",
+        "capades.io/public_html/mcp-server/lib-rooms-sync.php",
+        "capades.io/public_html/mcp-server/lib-rooms-host.php",
+        "capades.io/public_html/mcp-server/mcp-helpers-lib.php",
+        "capades.io/public_html/mcp-server/mcp-room-tools-lib.php",
+        "capades.io/public_html/mcp-server/mcp-record-tools-lib.php",
+        "capades.io/public_html/mcp-server/lib-ratings.php",
+        "capades.io/public_html/mcp-server/tool-registry.php",
+        "capades.io/public_html/mcp-server/tool-schema.php",
+        "capades.io/public_html/mcp-server/interactions.php",
+        "capades.io/public_html/mcp-server/room.php",
+        "capades.io/public_html/mcp-server/index.html",
+        "capades.io/public_html/mcp-server/.htaccess",
     ]
     for req in required:
         if req not in names:
@@ -736,14 +736,14 @@ def verify_mcp(tar, names):
     for name in names:
         if "mcp-private" in name:
             raise AssertionError(f"Tarball carries private MCP state: {name}")
-        if name in ("capades.io/public_html/mcp/config.php",):
+        if name in ("capades.io/public_html/mcp-server/config.php",):
             raise AssertionError(f"Tarball carries MCP config/secrets: {name}")
     # Phase 2 slices A+D: endpoint source spans mcp.php plus the
     # tool-schema/tool-registry files, and the library spans lib.php
     # plus its oauth/rooms/ratings seams; needles read them as one.
     def _mcp_text(name):
         return tar.extractfile(
-            f"capades.io/public_html/mcp/{name}").read().decode("utf-8")
+            f"capades.io/public_html/mcp-server/{name}").read().decode("utf-8")
     mcp_php = "\n".join(_mcp_text(n) for n in
                          ("mcp.php", "mcp-helpers-lib.php", "mcp-room-tools-lib.php",
                           "mcp-record-tools-lib.php", "tool-schema.php",
@@ -765,7 +765,7 @@ def verify_mcp(tar, names):
     # load-time fatal that 500s the whole MCP endpoint (2026-12-21).
     for mod in re.findall(r"require_once __DIR__ \. '/([a-z0-9-]+\.php)'",
                           lib_main):
-        entry = f"capades.io/public_html/mcp/{mod}"
+        entry = f"capades.io/public_html/mcp-server/{mod}"
         if entry not in names:
             raise AssertionError(f"Missing MCP module lib.php requires: {entry}")
     # Same for the endpoint chain: mcp.php requires tool-registry.php,
@@ -774,7 +774,7 @@ def verify_mcp(tar, names):
         for mod in re.findall(
                 r"require(?:_once)? __DIR__ \. '/([a-z0-9-]+\.php)'",
                 _mcp_text(src)):
-            entry = f"capades.io/public_html/mcp/{mod}"
+            entry = f"capades.io/public_html/mcp-server/{mod}"
             if entry not in names:
                 raise AssertionError(
                     f"Missing MCP module {src} requires: {entry}")
@@ -782,7 +782,7 @@ def verify_mcp(tar, names):
     # one in info.php 500d every MCP call (2026-12-21). Reject the
     # shape in any shipped MCP module even where no php binary runs.
     for name in names:
-        if name.startswith("capades.io/public_html/mcp/") \
+        if name.startswith("capades.io/public_html/mcp-server/") \
                 and name.endswith(".php"):
             text = tar.extractfile(name).read().decode("utf-8")
             if re.search(r":\s*\$[A-Za-z_][A-Za-z0-9_]*\s*===?[^?;]*\?",
@@ -800,7 +800,7 @@ def verify_mcp(tar, names):
     if "sexcapades is held out" in mcp_php or "sexcapades is held out" in lib_php:
         raise AssertionError("Sex MCP holdout wording remains; adult-room gate expected")
     for label, text in (("mcp.php+schema/registry", mcp_php),
-                        ("mcp/lib.php+seams", lib_php)):
+                        ("mcp-server/lib.php+seams", lib_php)):
         if re.search(r"Bearer (?![a-z_]+=)[A-Za-z0-9_\-]{24,}", text):
             raise AssertionError(f"{label} appears to embed a bearer token")
     # Library/schema modules are never web-readable (Phase 2 A+D).
@@ -810,20 +810,21 @@ def verify_mcp(tar, names):
                 "mcp-helpers-lib", "mcp-room-tools-lib",
                 "mcp-record-tools-lib", "tool-registry", "tool-schema"):
         if mod not in mcp_ht:
-            raise AssertionError(f"mcp/.htaccess does not deny {mod}.php")
+            raise AssertionError(f"mcp-server/.htaccess does not deny {mod}.php")
     # Bare /mcp must reach mcp.php, not mod_dir's slash redirect to the
-    # human /mcp/ index (2026-12-23 live break; Jason ruled fix+host).
-    if "DirectorySlash Off" not in mcp_ht:
-        raise AssertionError("mcp/.htaccess lacks DirectorySlash Off")
+    # human /mcp/ index (2026-12-23 live break). Round 3 (Jason ruled
+    # option 1): folder renamed mcp/ -> mcp-server/ so /mcp is not a
+    # directory; DirectorySlash rounds 1-2 did not stop it live.
+    if any(n.startswith("capades.io/public_html/mcp/") for n in names):
+        raise AssertionError("tar still carries old public_html/mcp/ folder")
+    if "THE_REQUEST" not in mcp_ht or "/mcp-server/" not in mcp_ht:
+        raise AssertionError("mcp-server/.htaccess lacks direct-access guard")
     root_ht = tar.extractfile(
         "capades.io/public_html/.htaccess").read().decode("utf-8")
-    for needle in ("^mcp$", "^mcp/oauth/?$", "oauth-protected-resource",
-                   "oauth-authorization-server", "(?:oauth/)?",
-                   # Round 2 (2026-12-23): mcp/.htaccess DirectorySlash
-                   # alone did not stop the parent-context redirect
-                   # live; root-level scoped off + AllowNoSlash pin.
-                   "DirectorySlash Off", "REQUEST_URI} == '/mcp'",
-                   "RewriteOptions AllowNoSlash"):
+    for needle in ("^mcp$", "^mcp/$", "^mcp/oauth/?$",
+                   "/mcp-server/mcp.php", "/mcp-server/index.html",
+                   "oauth-protected-resource",
+                   "oauth-authorization-server", "(?:oauth/)?"):
 
         if needle not in root_ht:
             raise AssertionError(f"root .htaccess lacks MCP route {needle}")

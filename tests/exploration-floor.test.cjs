@@ -31,17 +31,17 @@ const ROOM = read("app/js/modules/10h-sentinel-room.js") +
   (read("app/js/modules/10h2a-sentinel-agenda-core.js") + read("app/js/modules/10h2b-sentinel-agenda-markers.js") + read("app/js/modules/10h2d-sentinel-agenda-preview.js") + read("app/js/modules/10h2c-sentinel-agenda-suggested.js") + read("app/js/modules/10h2e-sentinel-agenda-protocol-config.js") + read("app/js/modules/10h2-sentinel-agenda.js")); // seam 3: agenda/focus moved out
 const RELAY = read("site-tree/public_html/hosted/api/relay.php");
 /* Phase 2 slice D: lib.php seams (oauth/rooms/ratings) read as one. */
-const MCP = read("site-tree/public_html/mcp/lib.php")
-    + "\n" + read("site-tree/public_html/mcp/lib-oauth.php")
-    + "\n" + read("site-tree/public_html/mcp/lib-rooms.php")
-    + "\n" + read("site-tree/public_html/mcp/lib-rooms-setup.php")
-    + "\n" + read("site-tree/public_html/mcp/lib-rooms-sync.php")
-    + "\n" + read("site-tree/public_html/mcp/lib-rooms-host.php")
-    + "\n" + read("site-tree/public_html/mcp/lib-ratings.php");
-let MCP_PHP = read("site-tree/public_html/mcp/mcp.php");
-MCP_PHP += "\n" + read("site-tree/public_html/mcp/mcp-helpers-lib.php");
-MCP_PHP += "\n" + read("site-tree/public_html/mcp/mcp-room-tools-lib.php");
-MCP_PHP += "\n" + read("site-tree/public_html/mcp/mcp-record-tools-lib.php");
+const MCP = read("site-tree/public_html/mcp-server/lib.php")
+    + "\n" + read("site-tree/public_html/mcp-server/lib-oauth.php")
+    + "\n" + read("site-tree/public_html/mcp-server/lib-rooms.php")
+    + "\n" + read("site-tree/public_html/mcp-server/lib-rooms-setup.php")
+    + "\n" + read("site-tree/public_html/mcp-server/lib-rooms-sync.php")
+    + "\n" + read("site-tree/public_html/mcp-server/lib-rooms-host.php")
+    + "\n" + read("site-tree/public_html/mcp-server/lib-ratings.php");
+let MCP_PHP = read("site-tree/public_html/mcp-server/mcp.php");
+MCP_PHP += "\n" + read("site-tree/public_html/mcp-server/mcp-helpers-lib.php");
+MCP_PHP += "\n" + read("site-tree/public_html/mcp-server/mcp-room-tools-lib.php");
+MCP_PHP += "\n" + read("site-tree/public_html/mcp-server/mcp-record-tools-lib.php");
 
 function loadCore() {
     const window = { SX: { SX_ACTIVE_SKIN: "questcapades", sxErrLog: () => {} } };

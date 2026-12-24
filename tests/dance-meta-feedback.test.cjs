@@ -72,12 +72,12 @@ for (const phrase of [
 ]) assert.match(roomSrc, phrase, String(phrase));
 
 /* Phase 2 slice A: endpoint source = mcp.php + tool-schema.php + tool-registry.php. */
-const mcp = read("site-tree/public_html/mcp/mcp.php")
-  + "\n" + read("site-tree/public_html/mcp/mcp-helpers-lib.php")
-  + "\n" + read("site-tree/public_html/mcp/mcp-room-tools-lib.php")
-  + "\n" + read("site-tree/public_html/mcp/mcp-record-tools-lib.php")
-  + read("site-tree/public_html/mcp/tool-schema.php")
-  + read("site-tree/public_html/mcp/tool-registry.php")
+const mcp = read("site-tree/public_html/mcp-server/mcp.php")
+  + "\n" + read("site-tree/public_html/mcp-server/mcp-helpers-lib.php")
+  + "\n" + read("site-tree/public_html/mcp-server/mcp-room-tools-lib.php")
+  + "\n" + read("site-tree/public_html/mcp-server/mcp-record-tools-lib.php")
+  + read("site-tree/public_html/mcp-server/tool-schema.php")
+  + read("site-tree/public_html/mcp-server/tool-registry.php")
 for (const phrase of [
   /Synchronization is conversationally invisible/,
   /map-driven, not bound to a single topic or agenda order/,
@@ -158,13 +158,13 @@ vm.runInContext("var PROFILE_STORAGE_VERSION = 18;\n" + storage.slice(migStart, 
 assert.match((read("app/js/modules/05ca-share-qr-codec.js") + read("app/js/modules/05cb-share-export-card.js")),
   /printed before the Polis map was rebuilt/);
 /* Phase 2 slice D: lib.php seams (oauth/rooms/ratings) read as one. */
-const lib = read("site-tree/public_html/mcp/lib.php")
-    + "\n" + read("site-tree/public_html/mcp/lib-oauth.php")
-    + "\n" + read("site-tree/public_html/mcp/lib-rooms.php")
-    + "\n" + read("site-tree/public_html/mcp/lib-rooms-setup.php")
-    + "\n" + read("site-tree/public_html/mcp/lib-rooms-sync.php")
-    + "\n" + read("site-tree/public_html/mcp/lib-rooms-host.php")
-    + "\n" + read("site-tree/public_html/mcp/lib-ratings.php");
+const lib = read("site-tree/public_html/mcp-server/lib.php")
+    + "\n" + read("site-tree/public_html/mcp-server/lib-oauth.php")
+    + "\n" + read("site-tree/public_html/mcp-server/lib-rooms.php")
+    + "\n" + read("site-tree/public_html/mcp-server/lib-rooms-setup.php")
+    + "\n" + read("site-tree/public_html/mcp-server/lib-rooms-sync.php")
+    + "\n" + read("site-tree/public_html/mcp-server/lib-rooms-host.php")
+    + "\n" + read("site-tree/public_html/mcp-server/lib-ratings.php");
 assert.match(lib, /CAP_POLIS_ARCHIVED_TOPICS/);
 assert.match(lib, /cap_is_archived_polis_row\(\$row\)/);
 assert.match(lib, /version < '2026-12-17'/);

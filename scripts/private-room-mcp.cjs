@@ -107,7 +107,7 @@ async function serve() {
     if (!token) throw new Error("Set CAPADES_MCP_TOKEN locally before starting the bridge");
     const rpc=async(method,params)=>{
         // The directory URL may redirect to an HTML page. Never forward a bearer across redirects.
-        const response=await fetch("https://capades.io/mcp/mcp.php",{method:"POST",redirect:"error",
+        const response=await fetch("https://capades.io/mcp",{method:"POST",redirect:"error",
             headers:{Authorization:"Bearer "+token,"Content-Type":"application/json"},
             body:JSON.stringify({jsonrpc:"2.0",id:newId(),method,params}),signal:AbortSignal.timeout(20000)});
         requireValid(response.ok);

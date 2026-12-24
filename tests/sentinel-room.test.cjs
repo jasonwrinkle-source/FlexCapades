@@ -2091,17 +2091,17 @@ const room = require("../app/js/modules/10h-sentinel-room.js");
     const clockSrc = fs.readFileSync(
       "site-tree/public_html/hosted/api/clock-lib.php", "utf8");
     /* Phase 2 slice D: lib.php seams (oauth/rooms/ratings) read as one. */
-    const libSrc = fs.readFileSync("site-tree/public_html/mcp/lib.php", "utf8")
-        + "\n" + fs.readFileSync("site-tree/public_html/mcp/lib-oauth.php", "utf8")
-        + "\n" + fs.readFileSync("site-tree/public_html/mcp/lib-rooms.php", "utf8")
-        + "\n" + fs.readFileSync("site-tree/public_html/mcp/lib-rooms-setup.php", "utf8")
-        + "\n" + fs.readFileSync("site-tree/public_html/mcp/lib-rooms-sync.php", "utf8")
-        + "\n" + fs.readFileSync("site-tree/public_html/mcp/lib-rooms-host.php", "utf8")
-        + "\n" + fs.readFileSync("site-tree/public_html/mcp/lib-ratings.php", "utf8");
-    let mcpSrc = fs.readFileSync("site-tree/public_html/mcp/mcp.php", "utf8");
-    mcpSrc += "\n" +     fs.readFileSync("site-tree/public_html/mcp/mcp-helpers-lib.php", "utf8");
-    mcpSrc += "\n" +     fs.readFileSync("site-tree/public_html/mcp/mcp-room-tools-lib.php", "utf8");
-    mcpSrc += "\n" +     fs.readFileSync("site-tree/public_html/mcp/mcp-record-tools-lib.php", "utf8");
+    const libSrc = fs.readFileSync("site-tree/public_html/mcp-server/lib.php", "utf8")
+        + "\n" + fs.readFileSync("site-tree/public_html/mcp-server/lib-oauth.php", "utf8")
+        + "\n" + fs.readFileSync("site-tree/public_html/mcp-server/lib-rooms.php", "utf8")
+        + "\n" + fs.readFileSync("site-tree/public_html/mcp-server/lib-rooms-setup.php", "utf8")
+        + "\n" + fs.readFileSync("site-tree/public_html/mcp-server/lib-rooms-sync.php", "utf8")
+        + "\n" + fs.readFileSync("site-tree/public_html/mcp-server/lib-rooms-host.php", "utf8")
+        + "\n" + fs.readFileSync("site-tree/public_html/mcp-server/lib-ratings.php", "utf8");
+    let mcpSrc = fs.readFileSync("site-tree/public_html/mcp-server/mcp.php", "utf8");
+    mcpSrc += "\n" +     fs.readFileSync("site-tree/public_html/mcp-server/mcp-helpers-lib.php", "utf8");
+    mcpSrc += "\n" +     fs.readFileSync("site-tree/public_html/mcp-server/mcp-room-tools-lib.php", "utf8");
+    mcpSrc += "\n" +     fs.readFileSync("site-tree/public_html/mcp-server/mcp-record-tools-lib.php", "utf8");
     assert.match(relaySrc2, /action === 'clock'/);
     assert.match(relaySrc2, /'clock' => \$admitted \? clock_state/,
       "waiting seats receive no clock state");

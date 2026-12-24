@@ -5,7 +5,7 @@
 const fs = require("node:fs");
 const assert = require("node:assert/strict");
 const read = (p) => fs.readFileSync(p, "utf8");
-const MCP = "site-tree/public_html/mcp/";
+const MCP = "site-tree/public_html/mcp-server/";
 
 const shim = read(MCP + "lib-rooms.php");
 for (const lib of ["lib-rooms-setup.php", "lib-rooms-sync.php",

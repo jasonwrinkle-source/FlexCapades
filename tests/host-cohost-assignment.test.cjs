@@ -16,20 +16,20 @@ const ROOM = readFileSync("app/js/modules/10h-sentinel-room.js", "utf8")
   + readFileSync("app/js/modules/10h33-sentinel-whisper-tabletop.js", "utf8");
 const STAGER = (readFileSync("app/js/modules/10g0-cast-builder-group-builder.js", "utf8") + readFileSync("app/js/modules/10g-cast-builder-evaluate.js", "utf8"));
 /* Phase 2 slice D: lib.php seams (oauth/rooms/ratings) read as one. */
-const LIB = readFileSync("site-tree/public_html/mcp/lib.php", "utf8")
-    + "\n" + readFileSync("site-tree/public_html/mcp/lib-oauth.php", "utf8")
-    + "\n" + readFileSync("site-tree/public_html/mcp/lib-rooms.php", "utf8")
-    + "\n" + readFileSync("site-tree/public_html/mcp/lib-rooms-setup.php", "utf8")
-    + "\n" + readFileSync("site-tree/public_html/mcp/lib-rooms-sync.php", "utf8")
-    + "\n" + readFileSync("site-tree/public_html/mcp/lib-rooms-host.php", "utf8")
-    + "\n" + readFileSync("site-tree/public_html/mcp/lib-ratings.php", "utf8");
+const LIB = readFileSync("site-tree/public_html/mcp-server/lib.php", "utf8")
+    + "\n" + readFileSync("site-tree/public_html/mcp-server/lib-oauth.php", "utf8")
+    + "\n" + readFileSync("site-tree/public_html/mcp-server/lib-rooms.php", "utf8")
+    + "\n" + readFileSync("site-tree/public_html/mcp-server/lib-rooms-setup.php", "utf8")
+    + "\n" + readFileSync("site-tree/public_html/mcp-server/lib-rooms-sync.php", "utf8")
+    + "\n" + readFileSync("site-tree/public_html/mcp-server/lib-rooms-host.php", "utf8")
+    + "\n" + readFileSync("site-tree/public_html/mcp-server/lib-ratings.php", "utf8");
 /* Phase 2 slice A: endpoint source = mcp.php + tool-schema.php + tool-registry.php. */
-const MCP = readFileSync("site-tree/public_html/mcp/mcp.php", "utf8")
-  + "\n" + readFileSync("site-tree/public_html/mcp/mcp-helpers-lib.php", "utf8")
-  + "\n" + readFileSync("site-tree/public_html/mcp/mcp-room-tools-lib.php", "utf8")
-  + "\n" + readFileSync("site-tree/public_html/mcp/mcp-record-tools-lib.php", "utf8")
-  + readFileSync("site-tree/public_html/mcp/tool-schema.php", "utf8")
-  + readFileSync("site-tree/public_html/mcp/tool-registry.php", "utf8")
+const MCP = readFileSync("site-tree/public_html/mcp-server/mcp.php", "utf8")
+  + "\n" + readFileSync("site-tree/public_html/mcp-server/mcp-helpers-lib.php", "utf8")
+  + "\n" + readFileSync("site-tree/public_html/mcp-server/mcp-room-tools-lib.php", "utf8")
+  + "\n" + readFileSync("site-tree/public_html/mcp-server/mcp-record-tools-lib.php", "utf8")
+  + readFileSync("site-tree/public_html/mcp-server/tool-schema.php", "utf8")
+  + readFileSync("site-tree/public_html/mcp-server/tool-registry.php", "utf8")
 const RELAY = readFileSync("site-tree/public_html/hosted/api/relay.php", "utf8");
 
 test("Stager explicit Host radio + Co-host checkmarks", () => {

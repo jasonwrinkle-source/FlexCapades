@@ -4,13 +4,13 @@ const path = require("path");
 const root = path.join(__dirname, "..");
 const read = (p) => fs.readFileSync(path.join(root, p), "utf8");
 /* Phase 2 slice D: lib.php seams (oauth/rooms/ratings) read as one. */
-const lib = read("site-tree/public_html/mcp/lib.php")
-    + "\n" + read("site-tree/public_html/mcp/lib-oauth.php")
-    + "\n" + read("site-tree/public_html/mcp/lib-rooms.php")
-    + "\n" + read("site-tree/public_html/mcp/lib-ratings.php");
-const mcp = read("site-tree/public_html/mcp/mcp.php");
-const ask = read("site-tree/public_html/mcp/private-ask.php");
-const lost = read("site-tree/public_html/mcp/lost-signal.php");
+const lib = read("site-tree/public_html/mcp-server/lib.php")
+    + "\n" + read("site-tree/public_html/mcp-server/lib-oauth.php")
+    + "\n" + read("site-tree/public_html/mcp-server/lib-rooms.php")
+    + "\n" + read("site-tree/public_html/mcp-server/lib-ratings.php");
+const mcp = read("site-tree/public_html/mcp-server/mcp.php");
+const ask = read("site-tree/public_html/mcp-server/private-ask.php");
+const lost = read("site-tree/public_html/mcp-server/lost-signal.php");
 const room = read("app/js/modules/10h-sentinel-room.js");
 const doc = read("docs/collaboration/LOST-SIGNAL.md");
 let failures = 0;

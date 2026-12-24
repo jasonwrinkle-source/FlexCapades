@@ -5,7 +5,7 @@
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const { readFileSync } = require("node:fs");
-const D = "site-tree/public_html/mcp";
+const D = "site-tree/public_html/mcp-server";
 const mail = readFileSync(`${D}/mail.php`, "utf8");
 const admin = readFileSync(`${D}/mail-admin.php`, "utf8");
 /* Phase 2 slice A: endpoint source = mcp.php + tool-schema.php + tool-registry.php. */

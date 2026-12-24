@@ -1,6 +1,6 @@
 # Capades chat-AI room — host guide (2026-12-16)
 
-One public Capades MCP server (`https://mcp.capades.io/mcp`) creates room
+One public Capades MCP server (`https://capades.io/mcp`) creates room
 bindings for any host. A stranger host needs no Hostinger credentials,
 no Capades account, and no server of their own. The only setup is on
 the host's own LLM account, once: add the Capades connector and allow
@@ -19,7 +19,7 @@ closed triangle; Scribe length is one preset up front with exact
 controls in Advanced options.
 
 1. Host (once, in their LLM account): add connector
-   `https://mcp.capades.io/mcp`. Claude uses the API-key field; ChatGPT,
+   `https://capades.io/mcp`. Claude uses the API-key field; ChatGPT,
    Gemini and Grok use OAuth — the consent page is anonymous (no
    account, no email; it mints an opaque profile ID). Allow the tools
    when asked. Write tools (`show_topic`, `highlight_reasons`, `record_breadcrumb`, `record_rating`,

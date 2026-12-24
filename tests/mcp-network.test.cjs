@@ -1,16 +1,16 @@
 // Static pins for the 4 host-network MCP tools (no PHP in lane).
 const fs = require('fs');
 const assert = require('assert');
-const net = fs.readFileSync('site-tree/public_html/mcp/network.php', 'utf8');
+const net = fs.readFileSync('site-tree/public_html/mcp-server/network.php', 'utf8');
 /* Phase 2 slice A: endpoint source = mcp.php + tool-schema.php + tool-registry.php. */
-const mcp = fs.readFileSync('site-tree/public_html/mcp/mcp.php', 'utf8')
-  + fs.readFileSync('site-tree/public_html/mcp/tool-schema.php', 'utf8')
-  + fs.readFileSync('site-tree/public_html/mcp/tool-registry.php', 'utf8');
+const mcp = fs.readFileSync('site-tree/public_html/mcp-server/mcp.php', 'utf8')
+  + fs.readFileSync('site-tree/public_html/mcp-server/tool-schema.php', 'utf8')
+  + fs.readFileSync('site-tree/public_html/mcp-server/tool-registry.php', 'utf8');
 /* Phase 2 slice D: lib.php seams (oauth/rooms/ratings) read as one. */
-const lib = fs.readFileSync('site-tree/public_html/mcp/lib.php', 'utf8')
-    + "\n" + fs.readFileSync('site-tree/public_html/mcp/lib-oauth.php', 'utf8')
-    + "\n" + fs.readFileSync('site-tree/public_html/mcp/lib-rooms.php', 'utf8')
-    + "\n" + fs.readFileSync('site-tree/public_html/mcp/lib-ratings.php', 'utf8');
+const lib = fs.readFileSync('site-tree/public_html/mcp-server/lib.php', 'utf8')
+    + "\n" + fs.readFileSync('site-tree/public_html/mcp-server/lib-oauth.php', 'utf8')
+    + "\n" + fs.readFileSync('site-tree/public_html/mcp-server/lib-rooms.php', 'utf8')
+    + "\n" + fs.readFileSync('site-tree/public_html/mcp-server/lib-ratings.php', 'utf8');
 for (const n of ['room_staff_thread','guide_share','host_announce','cohost_finder']) {
   assert(net.includes("'" + n + "'"), n + ' defined');
   assert(mcp.includes(n), n + ' routed');

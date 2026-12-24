@@ -12,7 +12,7 @@ const root = path.join(__dirname, "..");
 const docroot = path.join(root, "site-tree/public_html");
 const port = 18791 + Math.floor(Math.random() * 500);
 async function rpc(query, method, headers = {}) {
-  const r = await fetch(`http://127.0.0.1:${port}/mcp/mcp.php${query}`, {
+  const r = await fetch(`http://127.0.0.1:${port}/mcp-server/mcp.php${query}`, {
     method: "POST", headers: { "Content-Type": "application/json", ...headers },
     body: JSON.stringify({ jsonrpc: "2.0", id: 1, method, params: {} }),
   });

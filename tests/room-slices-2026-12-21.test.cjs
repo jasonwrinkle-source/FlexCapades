@@ -12,7 +12,7 @@ const voicePhp = fs.readFileSync(
   fs.readFileSync(
     "site-tree/public_html/hosted/api/voice-typed-asks-lib.php", "utf8");
 const flowPhp = fs.readFileSync(
-  "site-tree/public_html/mcp/flow-ledger.php", "utf8");
+  "site-tree/public_html/mcp-server/flow-ledger.php", "utf8");
 
 function agendaFixture() {
   return room.normalizeAgenda({

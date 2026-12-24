@@ -475,7 +475,7 @@ test("php lease/ack/veiled pins", () => {
     "DELETE FROM voice_typed_answers"),
     "fetch does not delete before routing");
   const lib = fs.readFileSync(path.join(__dirname,
-    "../../site-tree/public_html/mcp/lib-rooms-sync.php"), "utf8");
+    "../../site-tree/public_html/mcp-server/lib-rooms-sync.php"), "utf8");
   assert.match(lib, /facilitator_lines/);
   assert.match(lib, /worker-facilitator/);
 });
@@ -533,7 +533,7 @@ test("php updated_ms poll-cursor pins", () => {
   const php = api("voice-token.php");
   const lib = api("voice-token-lib.php");
   const mcp = fs.readFileSync(path.join(__dirname,
-    "../../site-tree/public_html/mcp/lib-rooms-sync.php"),
+    "../../site-tree/public_html/mcp-server/lib-rooms-sync.php"),
     "utf8");
   // Migration + helper.
   assert.match(php,

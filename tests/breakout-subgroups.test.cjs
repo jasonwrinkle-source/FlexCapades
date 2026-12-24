@@ -177,17 +177,17 @@ function makeHost(n) {
   // Server contract: breakout metadata sanitized, subgroup config
   // refused both doors, no tool-description change (no refresh).
   /* Phase 2 slice D: lib.php seams (oauth/rooms/ratings) read as one. */
-  const lib = fs.readFileSync("site-tree/public_html/mcp/lib.php", "utf8")
-      + "\n" + fs.readFileSync("site-tree/public_html/mcp/lib-oauth.php", "utf8")
-      + "\n" + fs.readFileSync("site-tree/public_html/mcp/lib-rooms.php", "utf8")
-      + "\n" + fs.readFileSync("site-tree/public_html/mcp/lib-rooms-setup.php", "utf8")
-      + "\n" + fs.readFileSync("site-tree/public_html/mcp/lib-rooms-sync.php", "utf8")
-      + "\n" + fs.readFileSync("site-tree/public_html/mcp/lib-rooms-host.php", "utf8")
-      + "\n" + fs.readFileSync("site-tree/public_html/mcp/lib-ratings.php", "utf8");
-  let mcp = fs.readFileSync("site-tree/public_html/mcp/mcp.php", "utf8");
-  mcp += "\n" + fs.readFileSync("site-tree/public_html/mcp/mcp-helpers-lib.php", "utf8");
-  mcp += "\n" + fs.readFileSync("site-tree/public_html/mcp/mcp-room-tools-lib.php", "utf8");
-  mcp += "\n" + fs.readFileSync("site-tree/public_html/mcp/mcp-record-tools-lib.php", "utf8");
+  const lib = fs.readFileSync("site-tree/public_html/mcp-server/lib.php", "utf8")
+      + "\n" + fs.readFileSync("site-tree/public_html/mcp-server/lib-oauth.php", "utf8")
+      + "\n" + fs.readFileSync("site-tree/public_html/mcp-server/lib-rooms.php", "utf8")
+      + "\n" + fs.readFileSync("site-tree/public_html/mcp-server/lib-rooms-setup.php", "utf8")
+      + "\n" + fs.readFileSync("site-tree/public_html/mcp-server/lib-rooms-sync.php", "utf8")
+      + "\n" + fs.readFileSync("site-tree/public_html/mcp-server/lib-rooms-host.php", "utf8")
+      + "\n" + fs.readFileSync("site-tree/public_html/mcp-server/lib-ratings.php", "utf8");
+  let mcp = fs.readFileSync("site-tree/public_html/mcp-server/mcp.php", "utf8");
+  mcp += "\n" + fs.readFileSync("site-tree/public_html/mcp-server/mcp-helpers-lib.php", "utf8");
+  mcp += "\n" + fs.readFileSync("site-tree/public_html/mcp-server/mcp-room-tools-lib.php", "utf8");
+  mcp += "\n" + fs.readFileSync("site-tree/public_html/mcp-server/mcp-record-tools-lib.php", "utf8");
   assert.match(lib, /function cap_sanitize_breakout/);
   assert.match(lib, /breakout_config_forbidden/);
   assert.match(mcp, /breakout subgroup connection; whole-room config/);

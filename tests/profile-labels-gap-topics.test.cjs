@@ -112,13 +112,13 @@ assert.equal(JSON.stringify(ctx.sxSuggestedSelfLabels("p1")), '["archetype:brat"
   const sync = (readFileSync(join(root, "app/js/modules/06c0a-sync-card-parse-merge.js"), "utf8") + readFileSync(join(root, "app/js/modules/06c0b-sync-card-serialize-converter.js"), "utf8"));
   assert.match(sync, /S\.sl = sxNormalizeSelfLabels/);
   /* Phase 2 slice D: lib.php seams (oauth/rooms/ratings) read as one. */
-  const lib = readFileSync(join(root, "site-tree/public_html/mcp/lib.php"), "utf8")
-      + "\n" + readFileSync(join(root, "site-tree/public_html/mcp/lib-oauth.php"), "utf8")
-      + "\n" + readFileSync(join(root, "site-tree/public_html/mcp/lib-rooms.php"), "utf8")
-      + "\n" + readFileSync(join(root, "site-tree/public_html/mcp/lib-rooms-setup.php"), "utf8")
-      + "\n" + readFileSync(join(root, "site-tree/public_html/mcp/lib-rooms-sync.php"), "utf8")
-      + "\n" + readFileSync(join(root, "site-tree/public_html/mcp/lib-rooms-host.php"), "utf8")
-      + "\n" + readFileSync(join(root, "site-tree/public_html/mcp/lib-ratings.php"), "utf8");
+  const lib = readFileSync(join(root, "site-tree/public_html/mcp-server/lib.php"), "utf8")
+      + "\n" + readFileSync(join(root, "site-tree/public_html/mcp-server/lib-oauth.php"), "utf8")
+      + "\n" + readFileSync(join(root, "site-tree/public_html/mcp-server/lib-rooms.php"), "utf8")
+      + "\n" + readFileSync(join(root, "site-tree/public_html/mcp-server/lib-rooms-setup.php"), "utf8")
+      + "\n" + readFileSync(join(root, "site-tree/public_html/mcp-server/lib-rooms-sync.php"), "utf8")
+      + "\n" + readFileSync(join(root, "site-tree/public_html/mcp-server/lib-rooms-host.php"), "utf8")
+      + "\n" + readFileSync(join(root, "site-tree/public_html/mcp-server/lib-ratings.php"), "utf8");
   assert.match(lib, /CAP_SEX_LABELS_ARCHIVED_TOPICS/);
   assert.match(lib, /cap_is_archived_sex_labels_row\(\$row\)/);
   for (const f of ["05-0-pair-engine.js", "05-compat-a-scribe-dialog.js", "05-compat-b-export-share.js", "05b1b-pair-compute.js", "05b0-score-terms.js"]) {

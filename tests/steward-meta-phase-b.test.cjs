@@ -45,13 +45,13 @@ assert.equal(room.developmentExportText({}), "");
 
 // Server contract pins.
 /* Phase 2 slice D: lib.php seams (oauth/rooms/ratings) read as one. */
-const lib = readFileSync("site-tree/public_html/mcp/lib.php", "utf8")
-    + "\n" + readFileSync("site-tree/public_html/mcp/lib-oauth.php", "utf8")
-    + "\n" + readFileSync("site-tree/public_html/mcp/lib-rooms.php", "utf8")
-    + "\n" + readFileSync("site-tree/public_html/mcp/lib-rooms-setup.php", "utf8")
-    + "\n" + readFileSync("site-tree/public_html/mcp/lib-rooms-sync.php", "utf8")
-    + "\n" + readFileSync("site-tree/public_html/mcp/lib-rooms-host.php", "utf8")
-    + "\n" + readFileSync("site-tree/public_html/mcp/lib-ratings.php", "utf8");
+const lib = readFileSync("site-tree/public_html/mcp-server/lib.php", "utf8")
+    + "\n" + readFileSync("site-tree/public_html/mcp-server/lib-oauth.php", "utf8")
+    + "\n" + readFileSync("site-tree/public_html/mcp-server/lib-rooms.php", "utf8")
+    + "\n" + readFileSync("site-tree/public_html/mcp-server/lib-rooms-setup.php", "utf8")
+    + "\n" + readFileSync("site-tree/public_html/mcp-server/lib-rooms-sync.php", "utf8")
+    + "\n" + readFileSync("site-tree/public_html/mcp-server/lib-rooms-host.php", "utf8")
+    + "\n" + readFileSync("site-tree/public_html/mcp-server/lib-ratings.php", "utf8");
 for (const needle of [
   "cap_record_room_note_event", "cap_note_sync_state",
   "'note_sync' => cap_note_sync_state($room, 'note')",
@@ -59,12 +59,12 @@ for (const needle of [
   "'deduped' => true", "cap_room_age_gate_ok($room)",
 ]) assert.ok(lib.includes(needle), `lib carries ${needle}`);
 /* Phase 2 slice A: endpoint source = mcp.php + tool-schema.php + tool-registry.php. */
-const mcp = readFileSync("site-tree/public_html/mcp/mcp.php", "utf8")
-  + "\n" + readFileSync("site-tree/public_html/mcp/mcp-helpers-lib.php", "utf8")
-  + "\n" + readFileSync("site-tree/public_html/mcp/mcp-room-tools-lib.php", "utf8")
-  + "\n" + readFileSync("site-tree/public_html/mcp/mcp-record-tools-lib.php", "utf8")
-  + readFileSync("site-tree/public_html/mcp/tool-schema.php", "utf8")
-  + readFileSync("site-tree/public_html/mcp/tool-registry.php", "utf8")
+const mcp = readFileSync("site-tree/public_html/mcp-server/mcp.php", "utf8")
+  + "\n" + readFileSync("site-tree/public_html/mcp-server/mcp-helpers-lib.php", "utf8")
+  + "\n" + readFileSync("site-tree/public_html/mcp-server/mcp-room-tools-lib.php", "utf8")
+  + "\n" + readFileSync("site-tree/public_html/mcp-server/mcp-record-tools-lib.php", "utf8")
+  + readFileSync("site-tree/public_html/mcp-server/tool-schema.php", "utf8")
+  + readFileSync("site-tree/public_html/mcp-server/tool-registry.php", "utf8")
 for (const needle of [
   "'name' => 'record_note'", "'name' => 'record_meta_feedback'",
   "'record_note' => ['scope' => 'capades.write'",

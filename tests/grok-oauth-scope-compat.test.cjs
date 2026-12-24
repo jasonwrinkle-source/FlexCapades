@@ -6,13 +6,13 @@ const assert = require("node:assert/strict");
 const { readFileSync } = require("node:fs");
 
 /* Phase 2 slice D: lib.php seams (oauth/rooms/ratings) read as one. */
-const lib = readFileSync("site-tree/public_html/mcp/lib.php", "utf8")
-    + "\n" + readFileSync("site-tree/public_html/mcp/lib-oauth.php", "utf8")
-    + "\n" + readFileSync("site-tree/public_html/mcp/lib-rooms.php", "utf8")
-    + "\n" + readFileSync("site-tree/public_html/mcp/lib-ratings.php", "utf8");
-const mcp = readFileSync("site-tree/public_html/mcp/mcp.php", "utf8");
+const lib = readFileSync("site-tree/public_html/mcp-server/lib.php", "utf8")
+    + "\n" + readFileSync("site-tree/public_html/mcp-server/lib-oauth.php", "utf8")
+    + "\n" + readFileSync("site-tree/public_html/mcp-server/lib-rooms.php", "utf8")
+    + "\n" + readFileSync("site-tree/public_html/mcp-server/lib-ratings.php", "utf8");
+const mcp = readFileSync("site-tree/public_html/mcp-server/mcp.php", "utf8");
 const registry = readFileSync(
-  "site-tree/public_html/mcp/tool-registry.php", "utf8");
+  "site-tree/public_html/mcp-server/tool-registry.php", "utf8");
 const guide = readFileSync("docs/mcp-room-host-guide-2026-12-16.md", "utf8");
 
 const CAP_SCOPES = ["capades.read", "capades.write"];
