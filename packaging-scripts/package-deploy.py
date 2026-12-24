@@ -818,7 +818,12 @@ def verify_mcp(tar, names):
     root_ht = tar.extractfile(
         "capades.io/public_html/.htaccess").read().decode("utf-8")
     for needle in ("^mcp$", "^mcp/oauth/?$", "oauth-protected-resource",
-                   "oauth-authorization-server", "(?:oauth/)?"):
+                   "oauth-authorization-server", "(?:oauth/)?",
+                   # Round 2 (2026-12-23): mcp/.htaccess DirectorySlash
+                   # alone did not stop the parent-context redirect
+                   # live; root-level scoped off + AllowNoSlash pin.
+                   "DirectorySlash Off", "REQUEST_URI} == '/mcp'",
+                   "RewriteOptions AllowNoSlash"):
 
         if needle not in root_ht:
             raise AssertionError(f"root .htaccess lacks MCP route {needle}")

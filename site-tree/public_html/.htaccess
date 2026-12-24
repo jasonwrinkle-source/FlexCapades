@@ -72,6 +72,20 @@ RewriteRule ^$ /picker.html [L]
 # (RFC 9728 protected-resource + RFC 8414 authorization-server,
 # path-inserted /mcp forms included). /mcp/ itself still serves the
 # human index page; sub-routes are handled by mcp/.htaccess too.
+#
+# Bare /mcp is also a real directory, so mod_dir's slash redirect
+# (301 to /mcp/, the human index) fires before the ^mcp$ rewrite
+# below and MCP clients break (live-verified 2026-12-23; the
+# DirectorySlash Off inside mcp/.htaccess alone did NOT stop the
+# parent-context redirect — hosted and re-verified still 301).
+# Round 2, root level, narrowly scoped: slash redirect off only
+# when the request URI is exactly /mcp, so every other directory
+# (skin symlinks included) keeps its redirect. AllowNoSlash lets
+# the rewrite rules below apply to that slashless directory URL.
+<If "%{REQUEST_URI} == '/mcp'">
+  DirectorySlash Off
+</If>
+RewriteOptions AllowNoSlash
 RewriteRule ^mcp$ /mcp/mcp.php [L,QSA]
 RewriteRule ^mcp/oauth/?$ /mcp/mcp.php?route=oauth [L,QSA]
 RewriteRule ^mcp/(?:oauth/)?(authorize|token|register|room)/?$ /mcp/mcp.php?route=$1 [L,QSA]
