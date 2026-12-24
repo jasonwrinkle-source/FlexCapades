@@ -86,7 +86,7 @@ Before merging collaboration records, rebase onto current main, read the diff, a
 **Enforcement:** Merge evidence names the diff checked, deletions intended, entry IDs verified, and read-back result. A mismatch is investigated before any retry; never blindly push again.
 **Fail:** An unexplained deletion or unverified write blocks merge or closeout.
 
-**Inbox delivery check (Jason, 2026-12-21).** Inbox entries append at the tail only of the recipient's exact canonical inbox file on main — never prepended, never mid-file, never branch-only. Validation and handoff mail lands in the recipient's main inbox even when the work sits on a branch; branch-only mail is not delivered. Dispatches name the exact recipient filename (`Chatterine-Work.md` is not `Chatterine.md`); verification reads back the recipient's canonical file on main and quotes its entry count. Readers tail-read by contract; a prepended, wrong-file, or branch-only entry is undelivered however true "filed and verified" is of the wrong place. (2026-12-21: all three failures in one morning — wrong Chatterine inbox, branch-only validation entry, prepended return missed by three tail-read box checks. Jason: the fix is the sender's; reading a whole inbox burns tokens.)
+**Inbox delivery check (Jason, 2026-12-24 — supersedes 2026-12-21 tail-append).** One file per message at `INBOX/<RecipientName>/YYYY-MM-DD-<ENTRY-ID>.md` on main, exact recipient name (`Gemineigh-PC` is not `Gemineigh`); branch-only mail is not delivered; readers check their directory for new files; senders verify the file present on main after push. Existing single-file `<Name>.md` inboxes are silently deprecated/frozen 2026-12-24 — untouched, unmerged, undeleted, no new mail into them. ~~2026-12-21: tail-only appends, readers tail-read, count quoted.~~ Tombstoned per Rule 15.
 
 ### 8. One source of truth; generated output is not source
 
@@ -175,7 +175,7 @@ Tombstoned means preserved for history, replaced for action. Do not follow the l
 | Standing order to send collaborator verification to a non-Muse agent | Rule 4 ownership: the named owner verifies; YoBiche verifies work assigned to her lane |
 | Lane assignments in older decisions when the ledger names a newer owner | Rule 4: current ledger owner and date control |
 | New standing rules accumulated in lessons, memory, or inboxes | Rule 15: consolidate into these 15 or tombstone them |
-| Prepending inbox entries, branch-only validation mail, verifying the written file instead of the recipient's | Rule 7 inbox delivery check (Jason, 2026-12-21): tail-only, exact recipient file on main, count quoted |
+| Prepending inbox entries, branch-only validation mail, verifying the written file instead of the recipient's, writing into frozen single-file inboxes | Rule 7 inbox delivery check (Jason, 2026-12-24): one file per message in exact recipient directory on main, verified present after push; old `<Name>.md` frozen |
 
 ## Housekeeping cadence
 
