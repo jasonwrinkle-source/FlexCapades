@@ -1,7 +1,7 @@
 {
  "generated": "2026-12-22",
  "lineage": "build 1437 + coupling freeze (Phase 4)",
- "filesScanned": 280,
+ "filesScanned": 279,
  "totals": {
   "windowDunder": {
    "names": 196,
@@ -13,11 +13,11 @@
   },
   "customWindow": {
    "names": 92,
-   "refs": 402
+   "refs": 405
   },
   "sxMembers": {
    "names": 414,
-   "refs": 3411
+   "refs": 3417
   },
   "sxAliasRefs": 9,
   "registryNames": 216,
@@ -3812,9 +3812,9 @@
    },
    {
     "name": "QRCode",
-    "refs": 11,
+    "refs": 8,
     "writerFiles": [],
-    "fileCount": 4
+    "fileCount": 3
    },
    {
     "name": "Qi",
@@ -3843,9 +3843,9 @@
    },
    {
     "name": "SXAccessibility",
-    "refs": 3,
+    "refs": 6,
     "writerFiles": [],
-    "fileCount": 2
+    "fileCount": 3
    },
    {
     "name": "SXActualAnchors",
@@ -3932,12 +3932,12 @@
    },
    {
     "name": "SexcapadesRuntime",
-    "refs": 30,
+    "refs": 33,
     "writerFiles": [
      "app/js/modules/01-dispatcher.js",
      "app/js/shell-runtime.js"
     ],
-    "fileCount": 17
+    "fileCount": 18
    },
    {
     "name": "SpokeGeometry",
