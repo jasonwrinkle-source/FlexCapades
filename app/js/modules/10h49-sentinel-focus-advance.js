@@ -485,6 +485,7 @@
             s.stopPolling();
             endPrivateSession(s);
             ui.session = null; ui.renderSig = ""; ui.joinEntryOpen = false;
+            ui._discordQrPrompt = null;
             renderLive();
             status(successorId
                 ? "You left the room. It persists, and the next admitted person inherits the host controls — host-only sharing does not transfer."

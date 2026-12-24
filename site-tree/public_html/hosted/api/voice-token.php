@@ -1095,7 +1095,8 @@ if ($action === 'assignment_poll') {
             announced_at = COALESCE(announced_at, :now)
             WHERE assignment_id = :id
             AND worker_id = :wid AND status = 'claimed'
-            AND transport = :kind");
+            AND transport = :kind
+            AND (joined_at IS NULL OR joined_at < :now - 10)");
         $stmt->bindValue(':now', $now, SQLITE3_INTEGER);
         $stmt->bindValue(':id', $aid, SQLITE3_TEXT);
         $stmt->bindValue(':kind', $workerKind, SQLITE3_TEXT);

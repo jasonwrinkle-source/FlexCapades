@@ -336,6 +336,16 @@
                       }).join("") + "</select></label>" +
                       ''
                     : "") +
+                ((ui._discordQrPrompt &&
+                        ui._discordQrPrompt.code === code)
+                    ? '<p class="safety-hint" ' +
+                      'data-room-discord-qr-note><strong>' +
+                      'Discord voice is selected.</strong> ' +
+                      'Join this room first; then you will ' +
+                      'be prompted to open Discord voice. ' +
+                      'The Join Discord voice button stays ' +
+                      'as a fallback.</p>'
+                    : "") +
                 '<label class="safety-pre-item"><input type="checkbox" data-room-private> <span>Private: do not relay my profile to the host</span></label>' +
                 '<label class="safety-pre-item"><input type="checkbox" data-room-veil> <span>Veil: keep my values and completion private — this overrides any sharing choice</span></label>' +
                 '<div class="safety-row"><button type="button" class="action-btn primary" data-room-confirm-join>Join this room</button></div>';
@@ -489,10 +499,25 @@
                 preregConfirmed: !!s.preregConfirmed });
         }).then(function () {
             ui.session = s;
+            /* Room joined: now the Discord prompt may show
+               (single QR, Jason 2026-12-23). Only a QR that
+               carried voice=discord arms it. */
+            var discordPrompt = ui._discordQrPrompt &&
+                ui._discordQrPrompt.code === s.code
+                ? ui._discordQrPrompt : null;
+            if (discordPrompt) {
+                discordPrompt.joined = true;
+                discordPrompt.dismissed = false;
+            }
             persistActiveRoom({ code: s.code, role: "client",
                 phrase: s._joinPhrase, rawKey: s._joinRawKey,
                 name: s.name, profilePid: pickedProfile.pid || null,
                 veil: s.veil,
+                discordVoice: !!discordPrompt,
+                discordUrl: discordPrompt
+                    ? discordPrompt.url : null,
+                discordChannel: discordPrompt
+                    ? discordPrompt.channel : null,
                 privateChoice: !!(card.querySelector("[data-room-private]") &&
                     card.querySelector("[data-room-private]").checked) });
             ui.pendingJoin = null;
@@ -510,10 +535,14 @@
                waiting: the host admit envelope opens the room. */
             s.startPolling();
             renderLive();
-            status(s.waitingReason === "room-full"
+            status((s.waitingReason === "room-full"
                 ? "Room full at " + ((s.info.roomCap || {}).cap || 5) +
                   " — you are waiting at the door. The host can admit you if a slot opens or the cap rises; you can leave any time."
-                : "Waiting for the host to admit you…");
+                : "Waiting for the host to admit you…") +
+                (discordPrompt
+                    ? " Discord voice is selected — use the " +
+                      "Join Discord voice prompt above."
+                    : ""));
         }).catch(function (e) {
             // Join refusals land here in plain words. A full room
             // is not a refusal: the join is stored and held.

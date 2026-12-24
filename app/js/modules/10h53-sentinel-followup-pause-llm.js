@@ -296,7 +296,39 @@
             // which map the guest boots into. Dropping it landed
             // scanners on the default surface instead of the room.
             var base = window.location.origin + window.location.pathname + window.location.search;
-            return base + "#room=" + encodeURIComponent(s.code) + "&k=" + raw;
+            var link = base + "#room=" + encodeURIComponent(s.code) + "&k=" + raw;
+            /* Single QR, two doors (Jason, 2026-12-23): only
+               when Discord voice is the selected service does
+               the room QR also carry the Discord prompt data.
+               The guest joins the room first, then is prompted
+               to open Discord; Local only/LiveKit QRs stay
+               plain room links. The bot-relayed invite rides
+               only if it has landed — the Stager Join Discord
+               voice button remains the fallback either way. */
+            var transport = ui && ui._voiceTransport;
+            try {
+                var stored = sxLocalStore()
+                    .get("sxVoiceTransportDefault");
+                if (stored === "discord" ||
+                        stored === "livekit" ||
+                        stored === "local")
+                    transport = stored;
+            } catch (e) { /* in-memory selection stands */ }
+            if (transport === "discord") {
+                link += "&voice=discord";
+                var inv = ui && ui._discordInvite;
+                var invUrl = String(inv && inv.url || "");
+                if (/^https:\/\/(discord\.com|discord\.gg)\//
+                        .test(invUrl)) {
+                    link += "&discord=" +
+                        encodeURIComponent(invUrl);
+                    if (inv.channel)
+                        link += "&channel=" +
+                            encodeURIComponent(
+                                String(inv.channel).slice(0, 80));
+                }
+            }
+            return link;
         });
     }
 

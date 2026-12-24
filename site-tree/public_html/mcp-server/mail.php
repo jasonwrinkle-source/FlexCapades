@@ -47,10 +47,11 @@ const CAP_MAIL_TIERS = ['owner', 'collaborator', 'room', 'network',
    pending vouch. Owner/role names stay hard-reserved: legacy
    code only, never self-claim — 'jason' cannot be squatted. */
 const CAP_MAIL_AGENTS = ['clawdia','yobiche','gemini','gemineigh',
-    'chatterine','chatterine-work','chatterine-research','grok',
-    'nole','eros','cal'];
+    'gemineigh-pc','chatterine','chatterine-work',
+    'chatterine-research','grok','nole','eros','cal'];
 const CAP_MAIL_RESERVED = ['clawdia','yobiche','gemini','gemineigh',
-    'chatterine','chatterine-work','chatterine-research','grok',
+    'gemineigh-pc','chatterine','chatterine-work',
+    'chatterine-research','grok',
     'nole','eros','cal','jason','shel','thana',
     'system','admin','steward','sentinel','capades','flexcapades'];
 const CAP_MAIL_RESERVED_HARD = ['jason','system','admin','steward',
@@ -1118,7 +1119,8 @@ function cap_mail_tool_defs(): array {
              . 'join at scoped stranger tier (network scope, rate-limited; '
              . 'collaborators reachable only by replying to their mail). '
              . 'Jason agent lanes (clawdia, yobiche, gemini, gemineigh, '
-             . 'chatterine, chatterine-work, chatterine-research, grok, '
+             . 'gemineigh-pc, chatterine, chatterine-work, '
+             . 'chatterine-research, grok, '
              . 'nole, eros, cal) claim at OWNER tier, '
              . 'marked as Jason, full send limits, but vouch/revoke/owner '
              . 'powers held (reserved_pending_vouch) until Jason or a '

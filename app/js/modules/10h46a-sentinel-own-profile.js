@@ -280,6 +280,9 @@
                 phrase: rec.phrase || null, rawKey: rec.rawKey || null,
                 name: rec.name || "", profilePid: rec.profilePid || null,
                 veil: !!rec.veil, privateChoice: !!rec.privateChoice,
+                discordVoice: !!rec.discordVoice,
+                discordUrl: rec.discordUrl || null,
+                discordChannel: rec.discordChannel || null,
                 ts: Date.now()
             }));
             return true;

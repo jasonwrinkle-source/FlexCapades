@@ -302,6 +302,44 @@
             (inv.channel ? " (" + esc(inv.channel) + ")" : "") +
             '">Join Discord voice</a></span>';
     }
+    /* Single-QR Discord prompt (Jason, 2026-12-23): shown to
+       a guest only after they joined the room from a QR that
+       carried voice=discord (Discord selected on the host).
+       Dismissing it, or joining without the QR, leaves the
+       Stager Join Discord voice button above as the fallback
+       — that button is kept, not replaced. */
+    function discordQrPromptHtml(s) {
+        var p = ui._discordQrPrompt;
+        if (!s || s.role === "host" || !p || !p.joined ||
+                p.dismissed || p.code !== s.code) return "";
+        try {
+            if (sxLocalStore().get(
+                    "sxDiscordQrPromptDismissed." + s.code))
+                return "";
+        } catch (e) { /* in-memory dismissal stands */ }
+        var url = String(p.url || "");
+        var valid = /^https:\/\/(discord\.com|discord\.gg)\//
+            .test(url);
+        return '<section data-room-discord-qr-prompt ' +
+            'role="status" aria-live="polite" ' +
+            'style="display:flex;align-items:center;' +
+            'gap:.6rem;flex-wrap:wrap;margin:8px 0">' +
+            '<span><strong>Discord voice is selected ' +
+            'for this room.</strong> You are in the room — ' +
+            'now open Discord voice' +
+            (p.channel ? " (" + esc(p.channel) + ")" : "") +
+            '. The room stays open here.</span>' +
+            (valid
+                ? '<a class="action-btn primary" ' +
+                  'data-room-discord-qr-join-btn href="' +
+                  esc(url) + '" target="_blank" ' +
+                  'rel="noopener">Join Discord voice</a>'
+                : '<span>Ask the host for the Join ' +
+                  'Discord voice button in Stager.</span>') +
+            '<button type="button" class="action-btn" ' +
+            'data-room-discord-qr-dismiss>Not now</button>' +
+            '</section>';
+    }
     /* Compact (Jason, 2026-12-22): the Discord card was
        mostly repeated prose wasting the panel. One head
        row, one guidance line, the two voice pickers;
@@ -703,6 +741,7 @@
             voiceEnableButtonHtml: voiceEnableButtonHtml,
             voiceSetupHtml: voiceSetupHtml,
             discordBackupHtml: discordBackupHtml,
+            discordQrPromptHtml: discordQrPromptHtml,
             voiceHostSessionLost: voiceHostSessionLost,
             stewardByokStatusText: stewardByokStatusText,
             stewardByokProbe: stewardByokProbe,

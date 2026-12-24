@@ -54,6 +54,9 @@
         var sharingScopeHtml = deps.sharingScopeHtml;
         var bringAgentHtml = deps.bringAgentHtml;
         var voiceHtml = deps.voiceHtml;
+        var discordQrPromptHtml =
+            deps.discordQrPromptHtml ||
+            function () { return ""; };
         var floorHtml = deps.floorHtml;
         var pulsePairHtml = deps.pulsePairHtml;
         var topicFinderHtml = deps.topicFinderHtml;
@@ -558,7 +561,11 @@
                 receiptHtml + voiceHtml(s, "main") +
                 leaveHtml + "</div>";
         }
-        return html;
+        /* Single-QR Discord prompt once, at the top, for a
+           guest who joined from a Discord-selected QR —
+           waiting or admitted. Host never sees it; the
+           Stager Join Discord voice button stays fallback. */
+        return discordQrPromptHtml(s) + html;
     }
         return {
             headerPanel: headerPanel,

@@ -566,3 +566,33 @@ test("app: BYOK heartbeat + generation cap starts at generation", () => {
   assert.match(livekit,
     /if \(!genTimedOut && byokAbort !== ctl\)/);
 });
+
+test("app: BYOK idle poll uses read-only typed_answers_fetch and first chunk cuts early", () => {
+  const livekit = fs.readFileSync(path.join(__dirname,
+    "../app/js/modules/10h15-sentinel-livekit.js"), "utf8");
+  const voicePhp = fs.readFileSync(path.join(__dirname,
+    "../site-tree/public_html/hosted/api/voice-token.php"), "utf8");
+  assert.match(livekit, /function fetchByokTypedAnswers\(/);
+  assert.match(livekit, /action:\s*"typed_answers_fetch"/);
+  assert.match(voicePhp, /joined_at IS NULL OR joined_at < :now - 10/);
+
+  const parts = [];
+  const cutter = livekitMod.createByokPartialCutter(
+    (p) => parts.push(p), { flushMs: 25 });
+  cutter.push("That is a really interesting tension, because people often disagree");
+  assert.equal(parts.length, 1, "first long unpunctuated clause cuts early");
+  assert.equal(parts[0], "That is a really interesting tension,");
+  cutter.dispose();
+});
+
+test("app: QR2155 single-QR Discord prompt wired across sentinel modules", () => {
+  const voiceRender = fs.readFileSync(path.join(__dirname,
+    "../app/js/modules/10h19-sentinel-voice-render.js"), "utf8");
+  const joinMod = fs.readFileSync(path.join(__dirname,
+    "../app/js/modules/10h40-sentinel-join.js"), "utf8");
+  const linkMod = fs.readFileSync(path.join(__dirname,
+    "../app/js/modules/10h53-sentinel-followup-pause-llm.js"), "utf8");
+  assert.match(voiceRender, /function discordQrPromptHtml\(/);
+  assert.match(joinMod, /function rememberDiscordQrPrompt\(/);
+  assert.match(linkMod, /&voice=discord/);
+});

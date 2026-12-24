@@ -150,7 +150,8 @@ test("self-enroll possible: whoami discloses subject, reserved lane owner-pendin
 
 test("owner tier: Jason agents marked as him, pending powers held", () => {
   for (const k of ["CAP_MAIL_AGENTS", "'clawdia','yobiche','gemini','gemineigh'",
-      "'chatterine','chatterine-work','chatterine-research','grok',",
+      "'gemineigh-pc','chatterine','chatterine-work',",
+      "'chatterine-research','grok','nole','eros','cal'",
       "cap_mail_collab_plus", "cap_mail_full_powers", "cap_mail_is_owner",
       "$isAgent ? 'owner' : 'stranger'",
       "agent owner-tier pending",

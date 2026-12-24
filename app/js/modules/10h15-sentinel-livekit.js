@@ -24,10 +24,14 @@
        a long sentence clause-cuts at ~64 chars (first-audio latency, Jason 2026-12-23: waiting for a full sentence was the gate after llm_first). */
     function createByokPartialCutter(emit, opts) {
         opts = opts || {};
-        var flushMs = opts.flushMs != null ? opts.flushMs : 40;
-        var buf = "", timer = null;
+        var flushMs = opts.flushMs != null ? opts.flushMs : 25;
+        var buf = "", timer = null, emittedFirst = false;
         function clearTimer() {
             if (timer) { clearTimeout(timer); timer = null; }
+        }
+        function emitPart(part) {
+            emittedFirst = true;
+            emit(part);
         }
         function armFlush() {
             clearTimer();
@@ -42,7 +46,7 @@
                 if (!/[.!?]["'\u201d\u2019)]?$/.test(part) ||
                         part.length < 12) return;
                 buf = "";
-                emit(part);
+                emitPart(part);
             }, flushMs);
             if (timer && typeof timer.unref === "function")
                 timer.unref();
@@ -67,23 +71,26 @@
                     var m = buf.match(
                         /^\s*([\s\S]{12,}?[.!?]["'\u201d\u2019)]?)\s+/);
                     var part = null;
+                    var minLen = emittedFirst ? 48 : 36;
                     if (m) {
                         part = m[1];
                         buf = buf.slice(m[0].length);
-                    } else if (buf.trim().length >= 48) {
-                        var head = buf.slice(0, 56);
+                    } else if (buf.trim().length >= minLen) {
+                        var sliceLen = emittedFirst ? 56 : 44;
+                        var minAt = emittedFirst ? 28 : 20;
+                        var head = buf.slice(0, sliceLen);
                         var cut = Math.max(head.lastIndexOf(", "),
                             head.lastIndexOf("; "),
                             head.lastIndexOf(" \u2014 "),
                             head.lastIndexOf(" - "));
-                        var at = cut >= 28 ? cut + 1
+                        var at = cut >= minAt ? cut + 1
                             : head.lastIndexOf(" ");
-                        if (at < 28) break;
+                        if (at < minAt) break;
                         part = buf.slice(0, at).trim();
                         buf = buf.slice(at).replace(/^\s+/, "");
                     } else break;
                     if (part && !/^\s*\[\[/.test(part))
-                        emit(part);
+                        emitPart(part);
                 }
                 armFlush();
             },
@@ -528,14 +535,14 @@
                     if (typeof renderLive === "function")
                         renderLive(true);
                 }
-                /* Pickup cadence 200ms, not every 150ms tick:
-                   each tick during a relay marked it dirty, so
-                   relays ran back-to-back continuously and
-                   hammered the same PHP endpoint the bot polls
-                   every 200ms — relay latency fed itself.
-                   Partial/result queueing relays immediately
-                   regardless; this tick only picks up requests. */
-                if (Date.now() - (ui._byokRelayTickAt || 0) < 200)
+                /* Pickup cadence 100ms via read-only typed_answers_fetch
+                   when idle (2026-12-23 latency audit): calling full
+                   assignment_update every 200ms wrote SQLite 5x/sec and
+                   forced bot assignment_poll to re-process unchanged rows
+                   5x/sec. Full assignment_update still runs immediately
+                   whenever asks/partials/results are queued, state changes,
+                   or >30s since the last full sync. */
+                if (Date.now() - (ui._byokRelayTickAt || 0) < 100)
                     return;
                 ui._byokRelayTickAt = Date.now();
                 var cur = ui.session;
@@ -550,8 +557,15 @@
                    no local choice. Relay whenever host
                    voice is on. */
                 if (cur && cur.role === "host" && cur.voice &&
-                    ui.voiceHost)
-                    relayVoiceConsent(cur);
+                    ui.voiceHost) {
+                    var needsFull = !ui._lastFullRelayAt ||
+                        (Date.now() - ui._lastFullRelayAt > 30000) ||
+                        voicePlanFor(cur).some(function (b) {
+                            return typedAsksForScope(cur, b.scope).length > 0;
+                        });
+                    if (needsFull) relayVoiceConsent(cur);
+                    else fetchByokTypedAnswers(cur);
+                }
             };
             /* Background-tab throttling stretches setInterval
                to ~1/min, starving BYOK pickup (host timeout
@@ -1819,7 +1833,51 @@
                 }
             }
         }));
+        if (anyOk) ui._lastFullRelayAt = Date.now();
         return anyOk;
+    }
+    async function fetchByokTypedAnswers(s) {
+        if (ui._relayInFlight || ui._byokFetchInFlight) return false;
+        var host = ui.voiceHost;
+        if (!s || s.role !== "host" || !host || !s.voice ||
+            host.sessionId !== s.voice.sessionId) return false;
+        var plan = voicePlanFor(s);
+        var run = (async function () {
+            var anyOk = false;
+            var needFull = false;
+            await Promise.all(plan.map(async function (batch) {
+                var res = await voicePost(s, {
+                    action: "typed_answers_fetch",
+                    session_id: host.sessionId,
+                    host_secret: host.secret,
+                    scope: batch.scope
+                }, 4000).catch(function () { return null; });
+                if (res && res.ok) {
+                    anyOk = true;
+                    processTypedAnswers(res.typed_answers, batch.scope);
+                } else if (res && res._status === 403) {
+                    needFull = true;
+                }
+            }));
+            if (anyOk) {
+                ui._byokRelayLastOkAt = Date.now();
+                if (ui._byokRelayStale) {
+                    ui._byokRelayStale = false;
+                    if (typeof renderLive === "function")
+                        renderLive(true);
+                }
+            } else {
+                ui._byokRelayLastFailAt = Date.now();
+                if (needFull) ui._lastFullRelayAt = 0;
+            }
+            return anyOk;
+        })();
+        ui._byokFetchInFlight = run;
+        try { return await run; }
+        finally {
+            if (ui._byokFetchInFlight === run)
+                ui._byokFetchInFlight = null;
+        }
     }
     function recordVoiceConsent(s, id, granted) {
         if (!s || s.role !== "host") return false;

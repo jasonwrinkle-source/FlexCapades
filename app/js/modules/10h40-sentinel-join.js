@@ -36,12 +36,39 @@
         if (entry) entry.hidden = !open;
         if (noRoom) noRoom.hidden = !!open;
     }
+    /* Single-QR Discord prompt (Jason, 2026-12-23): the room
+       QR carries voice=discord (+ the bot invite) only when
+       Discord is the host's selected voice service. Capture
+       it here; the prompt itself shows only after the guest
+       joins the room, and the Stager Join Discord voice
+       button remains the fallback if it is dismissed or no
+       QR was used. A fresh scan re-arms a dismissed prompt. */
+    function rememberDiscordQrPrompt(code, frag) {
+        if (!frag || frag.voice !== "discord") {
+            ui._discordQrPrompt = null;
+            return;
+        }
+        var url = String(frag.discord || "");
+        if (!/^https:\/\/(discord\.com|discord\.gg)\//.test(url))
+            url = "";
+        ui._discordQrPrompt = {
+            code: String(code || "").toUpperCase(),
+            url: url,
+            channel: String(frag.channel || "").slice(0, 80),
+            joined: false, dismissed: false };
+        try {
+            sxLocalStore().remove(
+                "sxDiscordQrPromptDismissed." +
+                ui._discordQrPrompt.code);
+        } catch (e) { /* dismissal memory is best-effort */ }
+    }
     function maybeAutoJoinFromFragment() {
         var frag = parseFragment();
         if (!frag.room || !frag.k || !ui.root) return false;
         if (ui.session && ui.session.code === frag.room) return false;
         if (ui.autoJoinCode === frag.room) return false;
         ui.autoJoinCode = frag.room;
+        rememberDiscordQrPrompt(frag.room, frag);
         setGuestFocus(true);
         // The fragment carries the room key; take it out of the
         // address bar so a screenshot, reload, or shared URL does
@@ -103,11 +130,22 @@
         var key = String(out.k || "").trim();
         if (!/^[A-Z2-9]{4}$/.test(code)) return null;
         if (!/^[A-Za-z0-9_-]{20,}$/.test(key)) return null;
-        return { code: code, key: key };
+        var parsed = { code: code, key: key };
+        if (out.voice === "discord") {
+            var discordUrl = String(out.discord || "");
+            parsed.voice = "discord";
+            parsed.discord =
+                /^https:\/\/(discord\.com|discord\.gg)\//
+                    .test(discordUrl) ? discordUrl : "";
+            parsed.channel =
+                String(out.channel || "").slice(0, 80);
+        }
+        return parsed;
     }
     function acceptRoomQrPayload(text, card) {
         var parsed = parseRoomQrPayload(text);
         if (!parsed) return false;
+        rememberDiscordQrPrompt(parsed.code, parsed);
         stopRoomQrScan(card);
         card = card || ui.root;
         if (card) {

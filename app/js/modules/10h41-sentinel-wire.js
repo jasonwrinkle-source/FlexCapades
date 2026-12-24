@@ -1113,6 +1113,19 @@
             }],
             ["[data-room-voice-disable]", function (ev, t) { disableVoice(); }],
             ["[data-room-voice-setup-submit]", function (ev, t) { setupVoice(card); }],
+            ["[data-room-discord-qr-dismiss]", function (ev, t) {
+                /* Dismissed prompt: the Stager Join Discord
+                   voice button remains the fallback. */
+                if (ui._discordQrPrompt) {
+                    ui._discordQrPrompt.dismissed = true;
+                    try {
+                        sxLocalStore().set(
+                            "sxDiscordQrPromptDismissed." +
+                            ui._discordQrPrompt.code, "1");
+                    } catch (e) { /* session dismissal stands */ }
+                }
+                renderLive(true);
+            }],
             ["[data-room-voice-transport]", function (ev, t) {
                 ev.preventDefault(); ev.stopPropagation();
                 setVoiceTransport(

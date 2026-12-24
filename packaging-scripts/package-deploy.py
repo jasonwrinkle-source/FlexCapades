@@ -14,6 +14,7 @@ Key improvements:
 
 import argparse
 import datetime
+import gzip
 import hashlib
 import json
 import os
@@ -663,6 +664,27 @@ def _verify_app_css_fonts(tar, names):
                 f"(resolved {resolved})")
 
 
+BOOTSTRAP_GZIP_WARN = 800_000
+BOOTSTRAP_GZIP_MAX = 820_000
+
+
+def verify_pack_sizes(tar):
+    """Gate (2026-12-23, build 2203): keep initial boot pack
+    data-bootstrap.js under the gzip budget so first-load speed
+    never regresses silently."""
+    member = "capades.io/public_html/hosted/app-assets/data-bootstrap.js"
+    raw = tar.extractfile(member).read()
+    gz_size = len(gzip.compress(raw, compresslevel=6))
+    print(f"  pack size: data-bootstrap.js {len(raw):,} B raw / {gz_size:,} B gzip")
+    if gz_size > BOOTSTRAP_GZIP_MAX:
+        raise AssertionError(
+            f"data-bootstrap.js gzip size {gz_size:,} B exceeds "
+            f"BOOTSTRAP_GZIP_MAX ({BOOTSTRAP_GZIP_MAX:,} B)")
+    if gz_size > BOOTSTRAP_GZIP_WARN:
+        print(f"  WARNING: data-bootstrap.js gzip size {gz_size:,} B "
+              f"exceeds BOOTSTRAP_GZIP_WARN ({BOOTSTRAP_GZIP_WARN:,} B)")
+
+
 def verify_talk_pipeline(tar, app_html):
     """Regression gate (2026-12-17; Talk-only 2026-12-18; flowbar
     and selector numbers retired 2026-12-19): the unnumbered,
@@ -914,6 +936,7 @@ def verify_app_tarball(tar_path, build_num):
             _ccss = fh.read()
         _verify_canonical_widget(tar, names, _cjs, _ccss)
         _verify_app_css_fonts(tar, names)
+        verify_pack_sizes(tar)
         verify_talk_pipeline(tar, app_html)
 
     print("All verification gates passed for app package.")
@@ -995,6 +1018,7 @@ def verify_all_tarball(tar_path, build_num):
 
         _verify_canonical_widget(tar, names)
         _verify_app_css_fonts(tar, names)
+        verify_pack_sizes(tar)
         verify_talk_pipeline(tar, app_html)
 
         # Broker: every catalog origin allowlisted + cache-stamped script

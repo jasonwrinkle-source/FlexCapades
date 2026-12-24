@@ -531,6 +531,16 @@
         }
         ui._restoringRoom = true;
         if (rec.role === "host") { restoreHostRoom(rec); return true; }
+        /* Refresh restore keeps the single-QR Discord prompt
+           armed; dismissal memory still suppresses it. */
+        ui._discordQrPrompt = rec.discordVoice ? {
+            code: String(rec.code).toUpperCase(),
+            url: /^https:\/\/(discord\.com|discord\.gg)\//
+                .test(String(rec.discordUrl || ""))
+                ? String(rec.discordUrl) : "",
+            channel: String(rec.discordChannel || "")
+                .slice(0, 80),
+            joined: false, dismissed: false } : null;
         setJoinEntryOpen(ui.root, true);
         var codeEl = ui.root.querySelector("[data-room-code]");
         if (codeEl) codeEl.value = rec.code;

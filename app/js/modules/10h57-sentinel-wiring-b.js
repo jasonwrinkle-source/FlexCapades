@@ -447,6 +447,8 @@
         voiceEnableButtonHtml = _sentinelVoiceRenderApi.voiceEnableButtonHtml,
         voiceSetupHtml = _sentinelVoiceRenderApi.voiceSetupHtml,
         discordBackupHtml = _sentinelVoiceRenderApi.discordBackupHtml,
+        discordQrPromptHtml =
+            _sentinelVoiceRenderApi.discordQrPromptHtml,
         voiceHostSessionLost = _sentinelVoiceRenderApi.voiceHostSessionLost,
         stewardByokStatusText = _sentinelVoiceRenderApi.stewardByokStatusText,
         stewardByokProbe = _sentinelVoiceRenderApi.stewardByokProbe,
@@ -546,7 +548,9 @@
             reasonPanelHtml: reasonPanelHtml, mcpPanelHtml: mcpPanelHtml,
             isBreakoutFacilitator: isBreakoutFacilitator, breakoutHtml: breakoutHtml,
             identityDetailsHtml: identityDetailsHtml, sharingScopeHtml: sharingScopeHtml,
-            bringAgentHtml: bringAgentHtml, voiceHtml: voiceHtml, floorHtml: floorHtml,
+            bringAgentHtml: bringAgentHtml, voiceHtml: voiceHtml,
+            discordQrPromptHtml: discordQrPromptHtml,
+            floorHtml: floorHtml,
             pulsePairHtml: pulsePairHtml, topicFinderHtml: topicFinderHtml,
             tabletopHtml: tabletopHtml
     });
