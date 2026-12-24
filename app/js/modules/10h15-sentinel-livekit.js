@@ -1064,9 +1064,13 @@
            from core.geminiThinkingConfig, e.g. low /
            minimal / budget0, non-Gemini "n/a") so
            byok_host_ack + turn_timing name what generated. */
+        var ackModel = req.provider === "gemini" &&
+            (!req.model || req.model === "gemini-2.0-flash" ||
+                req.model === "gemini-flash-latest")
+            ? "gemini-helium" : req.model;
         var thinkingCfg = req.provider === "gemini" &&
             core.geminiThinkingConfig
-            ? core.geminiThinkingConfig(req.model) : null;
+            ? core.geminiThinkingConfig(ackModel) : null;
         var thinkingLabel = req.provider !== "gemini"
             ? "n/a"
             : thinkingCfg && thinkingCfg.thinkingLevel
@@ -1079,7 +1083,7 @@
             audience: "byok_llm_partial", scope: scope,
             text: JSON.stringify({ "for": ans.id, ack: true,
                 text: "",
-                provider: req.provider, model: req.model,
+                provider: req.provider, model: ackModel,
                 thinking: thinkingLabel,
                 relay_pickup_ms: relayPickupMs }) });
         /* Heartbeat while generating (live 2026-12-23

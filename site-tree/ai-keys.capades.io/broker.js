@@ -297,6 +297,18 @@
             signal: controller.signal
           });
         }
+        if (resp.status === 404 && d.model === 'gemini-helium') {
+          // Safety net: if a user's key does not have gemini-helium
+          // enabled, fall back cleanly to gemini-3.8-flash.
+          var fb = Object.assign({}, d, { model: 'gemini-3.8-flash' });
+          var fbUrl = GEMINI_BASE + '/v1beta/models/' + encodeURIComponent(fb.model) + ':streamGenerateContent?alt=sse';
+          resp = await fetch(fbUrl, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key },
+            body: JSON.stringify(geminiPayload(fb)),
+            signal: controller.signal
+          });
+        }
         if (!resp.ok) {
           var gErr = null;
           try { gErr = await resp.json(); } catch (e) { /* non-JSON error */ }

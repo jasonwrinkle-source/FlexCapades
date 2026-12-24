@@ -35,7 +35,7 @@ window.SX.sxInit(function initScribeGeminiBYOK() {
   var scribeModelOpts = {
     preferredSecondGeminiModel: "gemini-3.7-flash",
     defaultModels: {
-      gemini: ["gemini-flash-latest", "gemini-helium", "gemini-3.7-flash", "gemini-pro-latest"],
+      gemini: ["gemini-helium", "gemini-flash-latest", "gemini-3.7-flash", "gemini-pro-latest"],
       grok: ["grok-2", "grok-2-latest", "grok-beta"],
       openai: ["gpt-4o", "gpt-4o-mini", "gpt-4-turbo"],
       anthropic: ["claude-sonnet-5-5", "claude-opus-5-5", "claude-haiku-5-5"],

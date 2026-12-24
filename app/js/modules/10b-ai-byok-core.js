@@ -11,8 +11,8 @@ window.SX.sxAiByokCore = (function() {
       linkText: "Get free Google AI Studio key ↗",
       label: "Free tier · may train on your data · no adult story · 1M context (fits full-map prompt)",
       warning: "Google Gemini — free tier. On the free tier Google may use your prompts to train its models and people may review them. Adult story content is not allowed. 1M-token context, so a full-map prompt fits.",
-      defaultModels: ["gemini-flash-latest", "gemini-helium", "gemini-3.8-flash", "gemini-3.8-flash-lite", "gemini-3.7-flash", "gemini-pro-latest"],
-      fallbackModels: ["gemini-3.8-flash", "gemini-2.5-flash", "gemini-pro-latest", "gemini-flash-latest"]
+      defaultModels: ["gemini-helium", "gemini-flash-latest", "gemini-3.8-flash", "gemini-3.8-flash-lite", "gemini-3.7-flash", "gemini-pro-latest"],
+      fallbackModels: ["gemini-helium", "gemini-3.8-flash", "gemini-2.5-flash", "gemini-pro-latest", "gemini-flash-latest"]
     },
     grok: {
       placeholder: "Paste xAI Grok API key (xai-...)",
@@ -408,7 +408,7 @@ window.SX.sxAiByokCore = (function() {
     if (!status || !status.hasKey || !status.hasKey[opts.provider]) return null;
     var model = opts.model;
     if (opts.provider === "gemini" && (!model || model === "gemini-2.0-flash" || model === "gemini-flash-latest")) {
-      model = "gemini-3.8-flash";
+      model = "gemini-helium";
     }
     return new Promise(function(resolve, reject) {
       var frame = ensureBrokerFrame();
@@ -575,6 +575,8 @@ window.SX.sxAiByokCore = (function() {
     } else if (provider === "gemini") {
       var prefSecond = (opts && opts.preferredSecondGeminiModel) || "gemini-3.8-flash";
       models.sort(function(a, b) {
+        if (a === "gemini-helium") return -1;
+        if (b === "gemini-helium") return 1;
         if (a === "gemini-flash-latest") return -1;
         if (b === "gemini-flash-latest") return 1;
         if (a === prefSecond) return -1;
@@ -1003,7 +1005,7 @@ window.SX.sxAiByokCore = (function() {
 
       var effectiveModel = model;
       if (!effectiveModel || effectiveModel === "gemini-2.0-flash" || effectiveModel === "gemini-flash-latest") {
-        effectiveModel = "gemini-3.8-flash";
+        effectiveModel = "gemini-helium";
       }
       var fallbackModels = [effectiveModel].concat(PROVIDER_CONFIG.gemini.fallbackModels);
       fallbackModels = fallbackModels.filter(function(item, pos) { return fallbackModels.indexOf(item) === pos; });
