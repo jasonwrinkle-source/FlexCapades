@@ -631,6 +631,22 @@
             : "Chat-AI prompt copied. Paste it into a chat whose host account has the Capades connector; it connects to the room and must move every phone before discussing a different topic.";
         var blockedMsg = "Clipboard copy blocked — the chat-AI prompt is shown below; copy it manually into the chat. Staying here so you do not lose it; open Session when you are done.";
         var fallbackSel = s.role === "host" ? "[data-room-mcp-fallback]" : "[data-room-breakout-fallback]";
+        /* Never a silent copy failure (2026-12-24): when the room
+           service cannot create a binding there is no prompt text
+           to copy, so the manual-copy box itself carries the
+           reason and the retry, visible where "see below" points. */
+        function showCreateFailure() {
+            var liveCard = (ui.root && ui.root.isConnected !== false) ? ui.root : card;
+            var fb = liveCard && liveCard.querySelector ? liveCard.querySelector(fallbackSel) : null;
+            if (!fb && card && card !== liveCard && card.querySelector)
+                fb = card.querySelector(fallbackSel);
+            var why = (ui.mcp && ui.mcp.error) || "Could not reach the MCP room service.";
+            if (fb) {
+                fb.value = why + " No prompt was copied: the prompt carries a connection code the room service must issue first. Check your connection, then press Copy again.";
+                fb.hidden = false;
+            }
+            status(why + " No prompt copied — see below, then press Copy again.", true);
+        }
         function promptText() {
             ensureAgendaForMcp(s);
             var m = ui.mcp;
@@ -710,14 +726,14 @@
                 return textPromise.then(function (text) { return { copied: true, text: text }; });
             }).catch(function () {
                 return textPromise.then(function (text) {
-                    if (text == null) { finishBtn(false); return null; }
+                    if (text == null) { finishBtn(false); showCreateFailure(); return null; }
                     return copyTextWithFallback(card, text, fallbackSel, doneMsg, blockedMsg)
                         .then(doneCopy);
                 });
             });
         }
         return textPromise.then(function (text) {
-            if (text == null) { finishBtn(false); return null; }
+            if (text == null) { finishBtn(false); showCreateFailure(); return null; }
             return copyTextWithFallback(card, text, fallbackSel, doneMsg, blockedMsg)
                 .then(doneCopy);
         });

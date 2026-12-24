@@ -14,7 +14,7 @@
     function create(scope) {
 
     var RELAY_PATH = "api/relay.php";
-    var MCP_ROOM_URL = "https://capades.io/mcp/room.php";
+    var MCP_ROOM_URL = "https://capades.io/mcp/room";
     var MCP_POLL_MS = 2000;
     var FREE_JOINERS = 5;
     var WINDOW_JOINERS = 25;

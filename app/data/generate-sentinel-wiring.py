@@ -128,7 +128,7 @@ LOCALS = {
                       "FREE_JOINERS", "WINDOW_JOINERS", "POLL_MS",
                       "DOOR_HEARTBEAT_MS", "UUID_RE", "sxTimers"], '''\
     var RELAY_PATH = "api/relay.php";
-    var MCP_ROOM_URL = "https://capades.io/mcp/room.php";
+    var MCP_ROOM_URL = "https://capades.io/mcp/room";
     var MCP_POLL_MS = 2000;
     var FREE_JOINERS = 5;
     var WINDOW_JOINERS = 25;

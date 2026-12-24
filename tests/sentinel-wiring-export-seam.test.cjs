@@ -25,7 +25,7 @@ test("wiring stages thread one scope; export api unchanged (418: +membersHtml (2
     .create(scope);
   assert.equal(Object.keys(api).length, 418);
   assert.equal(api._ui, scope.ui);
-  assert.equal(api.MCP_ROOM_URL, "https://capades.io/mcp/room.php");
+  assert.equal(api.MCP_ROOM_URL, "https://capades.io/mcp/room");
   assert.equal(api.FREE_JOINERS, 5);
   assert.equal(typeof api.Session, "function");
   assert.equal(typeof api.copyPromptForAi, "function");

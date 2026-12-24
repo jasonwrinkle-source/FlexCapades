@@ -69,7 +69,7 @@
    connect this room to a Claude/ChatGPT chat through the Capades
    MCP connector. The host phone creates the connection (internal
    binding) at
-   capades.io/mcp/room.php, copies a prompt telling the chat AI to
+   capades.io/mcp/room, copies a prompt telling the chat AI to
    bind_room, then obey the mandatory topic-widget synchronization protocol: show_topic before discussing any different topic.
    That copied prompt is the full Scribe/Setter prompt material —
    full map with poles and reasons, recorded voices, timed steps,

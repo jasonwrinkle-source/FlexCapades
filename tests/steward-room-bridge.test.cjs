@@ -202,7 +202,7 @@ const tick = () => new Promise(r => setImmediate(r));
     {
         const roomSrc = roomSource();
         const room = require("../app/js/modules/10h-sentinel-room.js");
-        assert.equal(room.MCP_ROOM_URL, "https://capades.io/mcp/room.php");
+        assert.equal(room.MCP_ROOM_URL, "https://capades.io/mcp/room");
         assert.equal(room.MCP_POLL_MS, 2000);
         assert.match(roomSrc, /Connect chat AI \(optional, recommended\)/);
         assert.ok(!roomSrc.includes("data-room-mcp-create"), "no separate Create binding button; copy auto-creates");

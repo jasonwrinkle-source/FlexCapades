@@ -314,7 +314,7 @@ const room = require("../app/js/modules/10h-sentinel-room.js");
     }
     return { ok: false, error: "unexpected action" };
   });
-  assert.strictEqual(room.MCP_ROOM_URL, "https://capades.io/mcp/room.php");
+  assert.strictEqual(room.MCP_ROOM_URL, "https://capades.io/mcp/room");
   assert.strictEqual(room.MCP_POLL_MS, 2000);
 
   const binding = await room.createMcpBinding();

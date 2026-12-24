@@ -85,6 +85,11 @@ RewriteRule ^mcp$ /mcp-server/mcp.php [L,QSA]
 RewriteRule ^mcp/$ /mcp-server/index.html [L]
 RewriteRule ^mcp/oauth/?$ /mcp-server/mcp.php?route=oauth [L,QSA]
 RewriteRule ^mcp/(?:oauth/)?(authorize|token|register|room)/?$ /mcp-server/mcp.php?route=$1 [L,QSA]
+# Legacy alias (2026-12-24): builds before the rename posted room
+# calls to /mcp/room.php, which 404ed once the folder moved and
+# copy-prompt failed with "Could not reach the MCP room service".
+# App now posts canonical /mcp/room; keep alias for cached builds.
+RewriteRule ^mcp/room\.php$ /mcp-server/mcp.php?route=room [L,QSA]
 RewriteRule ^\.well-known/(oauth-protected-resource|oauth-authorization-server|openid-configuration)(/mcp(/oauth)?)?/?$ /mcp-server/mcp.php?route=.well-known/$1$2 [L,QSA]
 
 RewriteRule ^favicon\.ico$ /hosted/favicon.ico [L]
