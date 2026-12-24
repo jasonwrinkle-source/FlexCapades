@@ -124,7 +124,7 @@ def bump(build_num=None, channel="release", files=None):
         content = re.sub(r'<p class="build-tag">Build [^<]*</p>',
                          f'<p class="build-tag">Build {build_num}</p>', content, count=1)
 
-        with open(fpath, "w", encoding="utf-8") as fh:
+        with open(fpath, "w", encoding="utf-8", newline="\n") as fh:
             fh.write(content)
 
     if regenerate:

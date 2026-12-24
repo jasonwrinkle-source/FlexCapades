@@ -57,11 +57,13 @@ test("Gemini lowest thinking is model-specific", () => {
     assert.match(src, /geminiThinkingConfig/);
     assert.match(src, /thinkingLevel: ["']minimal["']/);
     assert.match(src, /flash-lite/);
+    assert.match(src, /gemini-helium/);
     assert.match(src,
       /gemini-\[3-9\][\s\S]*?thinkingLevel: ["']low["']/);
     assert.doesNotMatch(src,
       /\/\^gemini-3\/[\s\S]{0,80}thinkingLevel: ["']minimal["']/);
   }
+  assert.match(core, /"gemini-helium"/);
   assert.match(core, /model = "gemini-3\.8-flash"/);
   const lk = read("app/js/modules/10h15-sentinel-livekit.js");
   assert.match(lk, /One labelled user message/);

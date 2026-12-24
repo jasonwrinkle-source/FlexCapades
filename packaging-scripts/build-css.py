@@ -26,7 +26,7 @@ if os.path.exists(app_css_dir):
         # no charset header, and without this the checkmark etc. render
         # as mojibake (Jason, 2026-12-17 picker "âœ“").
         full_css = '@charset "UTF-8";\n' + "\n".join(css_code)
-        with open(app_css_out, "w", encoding="utf-8") as out:
+        with open(app_css_out, "w", encoding="utf-8", newline="\n") as out:
             out.write(full_css)
 
 if os.path.exists(os.path.dirname(target_app_assets)) and os.path.exists(app_css_out):

@@ -175,6 +175,7 @@
     // minimal; unknown/future/latest aliases use low so a
     // model roll-forward cannot recreate the 400.
     if (/^gemini-3\.[56](?:-|$)/.test(m) ||
+        /^gemini-helium(?:-|$)/.test(m) ||
         /flash-lite/.test(m)) {
       return { thinkingLevel: 'minimal' };
     }

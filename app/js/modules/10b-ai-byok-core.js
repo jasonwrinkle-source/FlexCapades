@@ -11,7 +11,7 @@ window.SX.sxAiByokCore = (function() {
       linkText: "Get free Google AI Studio key ↗",
       label: "Free tier · may train on your data · no adult story · 1M context (fits full-map prompt)",
       warning: "Google Gemini — free tier. On the free tier Google may use your prompts to train its models and people may review them. Adult story content is not allowed. 1M-token context, so a full-map prompt fits.",
-      defaultModels: ["gemini-flash-latest", "gemini-3.8-flash", "gemini-3.8-flash-lite", "gemini-3.7-flash", "gemini-pro-latest"],
+      defaultModels: ["gemini-flash-latest", "gemini-helium", "gemini-3.8-flash", "gemini-3.8-flash-lite", "gemini-3.7-flash", "gemini-pro-latest"],
       fallbackModels: ["gemini-3.8-flash", "gemini-2.5-flash", "gemini-pro-latest", "gemini-flash-latest"]
     },
     grok: {
@@ -79,6 +79,7 @@ window.SX.sxAiByokCore = (function() {
        minimal only for known supporting variants, and use
        low for unknown/future/latest aliases. */
     if (/^gemini-3\.[56](?:-|$)/.test(m) ||
+        /^gemini-helium(?:-|$)/.test(m) ||
         /flash-lite/.test(m)) {
       return { thinkingLevel: "minimal" };
     }
