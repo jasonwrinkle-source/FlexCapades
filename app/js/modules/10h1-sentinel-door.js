@@ -260,15 +260,21 @@
         });
         var known = m.profileUuid && loadProfileDevices()[m.profileUuid];
         var protectedId = same || (gate.roster && !gate.guest) || !!(known && known.length);
-        if (gate.allowed && (gate.roster || same) && (!UUID_RE.test(m.profileUuid || "") || m.unnamed ||
+        /* Default rooms admit straight in (Jason 2026-12-25):
+           approval/enrollment/named gates apply ONLY when the
+           host explicitly enabled admission approval. An
+           unenrolled seat still carries no host authority —
+           relay moderation checks are server-side. */
+        var approvalOn = !!(s.info && s.info.approval);
+        if (approvalOn && gate.allowed && (gate.roster || same) && (!UUID_RE.test(m.profileUuid || "") || m.unnamed ||
                 m.consoleOnly || isGenericRoomName(m.name) || m.name === "(joining…)")) {
             gate.allowed=false; gate.reason="named-profile-required";
         }
-        if (gate.allowed && protectedId && m.authority !== "enrolled" &&
+        if (approvalOn && gate.allowed && protectedId && m.authority !== "enrolled" &&
                 !(m.deviceFp && m.authority === "new-device")) {
             gate.allowed=false; gate.reason="enrollment-required";
         }
-        gate.manual = gate.guest || (protectedId && m.authority !== "enrolled");
+        gate.manual = approvalOn && (gate.guest || (protectedId && m.authority !== "enrolled"));
         return gate;
     }
     function inviteRosterMember(s,id) {

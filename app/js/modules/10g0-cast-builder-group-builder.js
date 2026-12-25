@@ -653,8 +653,18 @@
                         var waitingCount = pids.length - admittedCount;
                         presenceSlot.innerHTML = '<p class="safety-hint">Room ' + escHtml(psess.code || "") +
                             ' · ' + admittedCount + ' live' +
-                            (waitingCount ? ' · ' + waitingCount + ' waiting at the door (admit in Session)' : '') +
+                            (waitingCount ? ' · ' + waitingCount + ' waiting at the door — admit or turn away below' : '') +
                             '. Full roster moderation lives here; Session shows urgent/recent only.</p>' +
+                            (waitingCount && psess.role === "host"
+                                ? '<ul class="gw-link-log" data-group-waiting>' +
+                                  pids.filter(function (id) { return id !== psess.me && !psess.members[id].admitted; })
+                                  .map(function (id) { var wm = psess.members[id];
+                                      return '<li>' + escHtml(wm.name || "Guest") + ' — waiting (' +
+                                          escHtml(String(wm.waitingReason || "approval").replace(/-/g, " ")) + ')' +
+                                          ' <button type="button" class="action-btn primary" data-group-admit="' + escHtml(id) + '">Admit</button>' +
+                                          ' <button type="button" class="action-btn" data-group-turn-away="' + escHtml(id) + '">Turn away</button></li>';
+                                  }).join("") + '</ul>'
+                                : '') +
                             (roomApi.membersHtml
                                 ? '<ul class="gw-link-log" data-group-live-members>' +
                                   roomApi.membersHtml(psess, null) + '</ul>'
@@ -927,6 +937,21 @@
                 } else if (tab2) tab2.click();
                 else if (pid2 && window.FlexcapadesStore)
                     window.FlexcapadesStore.setActiveProfileId(pid2);
+                return;
+            }
+            var admitBtn = t.closest ? t.closest("[data-group-admit]") : null;
+            var turnBtn = t.closest ? t.closest("[data-group-turn-away]") : null;
+            if (admitBtn || turnBtn) {
+                var sessApi = window.SX && window.SX.sxSentinelRoom;
+                var sess = sessApi && sessApi._ui && sessApi._ui.session;
+                if (sess && sess.role === "host") {
+                    if (admitBtn) sess.admit(admitBtn.getAttribute("data-group-admit"));
+                    else if (sessApi.rejectMember) sessApi.rejectMember(turnBtn.getAttribute("data-group-turn-away"));
+                    else sess.post("reject", { who: turnBtn.getAttribute("data-group-turn-away") },
+                        turnBtn.getAttribute("data-group-turn-away"));
+                    status(admitBtn ? "Admitted." : "Turned away.");
+                    var ps=panel.querySelector("[data-group-live-presence]"); if(ps) delete ps.dataset.presenceSig; render();
+                }
                 return;
             }
             var addBtn = t.closest ? t.closest("[data-group-add-profile]") : null;

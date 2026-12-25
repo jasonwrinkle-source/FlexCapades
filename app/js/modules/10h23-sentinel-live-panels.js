@@ -543,7 +543,8 @@
                         : doorReason==="guest-limit" ? "Guest places are full. The host can invite you onto the roster."
                         : doorReason==="enrollment-required" ? "This device needs verification before joining."
                         : doorReason==="named-profile-required" ? "Rejoin with a named profile."
-                        : "Waiting for the host to admit you.") +
+                        : doorReason==="guest-approval" ? "Waiting: this room requires host approval for guests — the host admits you from Stager or Session."
+                        : "Waiting for the host to admit you — this room has admission approval on; the host admits you from Stager or Session.") +
                     '</strong></p><p class="safety-hint">' +
                     (doorReason === "room-full"
                         ? "Nobody already in is kicked out. The host can free a slot or use a larger roster, then admit you. Room content stays hidden while you wait."
