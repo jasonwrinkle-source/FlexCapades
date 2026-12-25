@@ -224,7 +224,14 @@
                 const n = e.entry, i = n.branch, a = e.angle, r = n.selected;
                 if ($n && !$n.has(n.catId) && !n.topics.some(e => $n.has(e.id))) continue;
                 Math.cos(a);
-                const o = sxPolarPoint(a, ea.lineStartRadius), o2 = sxPolarPoint(a, ea.spokeStartRadius), s = sxBranchSpokeLength(i), l = sxPolarPoint(a, s), c = sxPolarPoint(a, s - (sxIconRadius(1) - 1.5)), dCat = n.catId, h = n.filter, g = sxSpokeSegment(0, o.x, o.y, l.x, l.y, 0), m = sxSpokeSegment(0, o2.x, o2.y, c.x, c.y, 0).d, y = g.labelD, b = sxFilterBucket(dCat), w = [ "node-group" ], x = ln[sxActiveProfileId()];
+                const o = sxPolarPoint(a, ea.lineStartRadius), o2 = sxPolarPoint(a, ea.spokeStartRadius);
+                /* Spoke length carries the category label (Jason
+                   2026-12-25): normal font, longer spoke — never
+                   enlarged glyphs crowding the nodes. */
+                const catFsEst = sxFontSize(1);
+                const catNeed = ea.spokeStartRadius + (sxIconRadius(1) || 48) +
+                    Za.measure(i.name, catFsEst, "category") + 36;
+                const s = Math.max(sxBranchSpokeLength(i), catNeed), l = sxPolarPoint(a, s), c = sxPolarPoint(a, s - (sxIconRadius(1) - 1.5)), dCat = n.catId, h = n.filter, g = sxSpokeSegment(0, o.x, o.y, l.x, l.y, 0), m = sxSpokeSegment(0, o2.x, o2.y, c.x, c.y, 0).d, y = g.labelD, b = sxFilterBucket(dCat), w = [ "node-group" ], x = ln[sxActiveProfileId()];
                 ("rated" === Sn ? !sxHasRatedBranchTopic(i, sxActiveProfileId()) : "unrated" === Sn && !sxHasUnratedBranchTopic(i, sxActiveProfileId())) && !r && w.push("is-hidden"), 
                 x && x.has(i.name) && !sxIsManualSource(sxActiveProfileId(), dCat) && w.push("import-added");
                 const S = i.topics.some(e => {
@@ -245,7 +252,7 @@
                    so the measured text fits the spoke segment (ring to the
                    icon's inner edge) and never runs over the icon or back
                    into the centre avatar. Leaf fonts are untouched. */
-                let catFs = (sxFontSize(1) * A / 23) * 2.5;
+                let catFs = sxFontSize(1) * A / 23;
                 let catTextW = Za.measure(i.name, catFs, "category");
                 const catSegLen = Math.max(48, (s - (sxIconRadius(1) || 48)) - ea.spokeStartRadius);
                 if (catTextW > catSegLen) {
@@ -280,7 +287,7 @@
                 // inward of that centre. Settle reseats this after the
                 // icon moves.
                 const iconR1 = sxIconRadius(1) || 48, spokeInner = ea.spokeStartRadius, spokeOuter = Math.max(spokeInner + 48, s - iconR1), spokeMid = (spokeInner + spokeOuter) / 2, halfText = catTextW / 2, anchorR = Math.max(spokeInner, Math.min(spokeOuter - Math.min(catTextW, Math.max(8, spokeOuter - spokeInner)), spokeMid - halfText));
-                const j = pr.centerX + Math.cos(a) * anchorR, q = pr.centerY + Math.sin(a) * anchorR, H = Math.atan2(l.y - o.y, l.x - o.x), W = Math.cos(H) < 0, U = W ? -g.ux : g.ux, G = j, K = q, rawZ = 180 * H / Math.PI, z = rawZ > 90 ? rawZ - 180 : rawZ < -90 ? rawZ + 180 : rawZ, /* Branch names follow the spoke midline (Jason, 2026-12-12; supersedes the W1B-5 horizontal seat): rotate by the spoke angle, flipped 180 on the left half so text never reads upside-down. The anchor is the hub-side end of the glyphs on both halves (start on the right, end on the left), so glyphs run outward along the spoke from the anchor. The settle engine preserves this rotate and re-pivots it when it reseats the label. */ V = W ? ' text-anchor="end"' : "", Y = sxIconDiameter(1), X = Y / 2, Z = Y / 24, Q = ge[i.name], J = sxPolarPoint(a, sxBranchSpokeLength(i)), ee = Q ? HubRenderer.renderIcon(dCat, Y, Q, sxTopicTooltipAttrs(dCat, sxNodeRegistry[dCat], C, { tapFirst: !0 }), sxCatDisc ? sxCatDisc.ring : sxCatHeat || Q.color, J.x, J.y, true, false, null, sxCatDisc) : "", te = k(dCat, M, !Rt && sxHasActiveProfileFlag(dCat, Je), !Rt && sxHasActiveProfileFlag(dCat, et), !Rt && Boolean(tt[C]?.[dCat]?.length), J, g.ux, g.uy), ne = j - 11 * g.ux, ie = q - 11 * g.uy, ae = i.risk ? `<text class="risk-mark" x="${ne.toFixed(2)}" y="${ie.toFixed(2)}" dy="-8" text-anchor="middle" transform="rotate(${z.toFixed(2)} ${ne.toFixed(2)} ${ie.toFixed(2)})" aria-hidden="true">*</text>` : "", re = r ? h.hidden : n.topics.length, oe = X + 20, se = HubRenderer.renderBadges(J.x, J.y, re, dCat, -g.ux, -g.uy, oe, true), le = r ? function(e, t, n, i, a, r) {
+                const j = pr.centerX + Math.cos(a) * anchorR, q = pr.centerY + Math.sin(a) * anchorR, H = Math.atan2(l.y - o.y, l.x - o.x), W = Math.cos(H) < 0, U = W ? -g.ux : g.ux, G = j, K = q, rawZ = 180 * H / Math.PI, z = rawZ > 90 ? rawZ - 180 : rawZ < -90 ? rawZ + 180 : rawZ, /* Branch names follow the spoke midline (Jason, 2026-12-12; supersedes the W1B-5 horizontal seat): rotate by the spoke angle, flipped 180 on the left half so text never reads upside-down. The anchor is the hub-side end of the glyphs on both halves (start on the right, end on the left), so glyphs run outward along the spoke from the anchor. The settle engine preserves this rotate and re-pivots it when it reseats the label. */ V = W ? ' text-anchor="end"' : "", Y = sxIconDiameter(1), X = Y / 2, Z = Y / 24, Q = ge[i.name], J = sxPolarPoint(a, s), ee = Q ? HubRenderer.renderIcon(dCat, Y, Q, sxTopicTooltipAttrs(dCat, sxNodeRegistry[dCat], C, { tapFirst: !0 }), sxCatDisc ? sxCatDisc.ring : sxCatHeat || Q.color, J.x, J.y, true, false, null, sxCatDisc) : "", te = k(dCat, M, !Rt && sxHasActiveProfileFlag(dCat, Je), !Rt && sxHasActiveProfileFlag(dCat, et), !Rt && Boolean(tt[C]?.[dCat]?.length), J, g.ux, g.uy), ne = j - 11 * g.ux, ie = q - 11 * g.uy, ae = i.risk ? `<text class="risk-mark" x="${ne.toFixed(2)}" y="${ie.toFixed(2)}" dy="-8" text-anchor="middle" transform="rotate(${z.toFixed(2)} ${ne.toFixed(2)} ${ie.toFixed(2)})" aria-hidden="true">*</text>` : "", re = r ? h.hidden : n.topics.length, oe = X + 20, se = HubRenderer.renderBadges(J.x, J.y, re, dCat, -g.ux, -g.uy, oe, true), le = r ? function(e, t, n, i, a, r) {
                     if (!n) return "";
                     const o = `+${n} more`, s = Math.max(58, 7 * o.length + 16), l = i + s / 2 * Math.abs(a) + 12 * Math.abs(r), c = t + r * l;
                     return `<g class="hidden-count-badge density-count-badge" data-width="${s}" transform="translate(${(e + a * l - s / 2).toFixed(2)} ${(c - 12).toFixed(2)})" role="note" aria-label="${n} more ${1 === n ? "topic" : "topics"} hidden by hypermap density"><rect width="${s}" height="24" rx="7"/><text x="${(s / 2).toFixed(2)}" y="12" text-anchor="middle" dominant-baseline="middle">${o}</text></g>`;

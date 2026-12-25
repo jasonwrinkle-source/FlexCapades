@@ -18,4 +18,5 @@ assert(read('app/js/modules/10g0-cast-builder-group-builder.js').includes('close
 assert(read('app/js/modules/10h18-sentinel-respond-render.js').includes('Note to host only (not facilitator)'));
 assert(read('app/js/modules/10h1-sentinel-door.js').includes('gate.manual = approvalOn'));
 assert(read('app/js/modules/10g0-cast-builder-group-builder.js').includes('data-group-admit'));
+assert(read('app/js/modules/03e4b-paint-generator-tapers-markup-build.js').includes('catNeed'));
 console.log('host-audience 2026-12-25: PASS');
