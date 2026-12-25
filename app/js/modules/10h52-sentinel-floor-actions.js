@@ -288,6 +288,17 @@
         if (s.focus && s.focus.topicId && topicIds.indexOf(s.focus.topicId) < 0) {
             topicIds.push(s.focus.topicId);
         }
+        // Item 10 (Jason 2026-12-25): a phone puck placement on
+        // the live topic must surface even when agenda/focus ids
+        // lag the rating key — include every topic an eligible
+        // sharer actually rated (scope still enforced below).
+        facilitatorMembers.forEach(function (m) {
+            [m.ratings, m.profile && m.profile.ratings].forEach(function (bag) {
+                Object.keys(bag || {}).forEach(function (tid) {
+                    if (topicIds.indexOf(tid) < 0) topicIds.push(tid);
+                });
+            });
+        });
         var topics = {};
         topicIds.forEach(function (tid) {
             var eligible = facilitatorMembers.filter(function (m) {
@@ -296,11 +307,14 @@
             var shared = [];
             var completed = 0;
             eligible.forEach(function (m) {
-                if (m.done && m.done[tid]) completed += 1;
-                var rating = m.ratings && m.ratings[tid] != null
-                    ? sanitizeRatingForSteward(m.ratings[tid]) : null;
-                if (rating != null && m.name) {
-                    shared.push({ name: String(m.name).slice(0, 80),
+                if ((m.done && m.done[tid]) || (m.ratings && m.ratings[tid] != null)
+                    || (m.profile && m.profile.ratings && m.profile.ratings[tid] != null)) completed += 1;
+                var rawRating = m.ratings && m.ratings[tid] != null ? m.ratings[tid]
+                    : (m.profile && m.profile.ratings ? m.profile.ratings[tid] : null);
+                var rating = rawRating != null
+                    ? sanitizeRatingForSteward(rawRating) : null;
+                if (rating != null) {
+                    shared.push({ name: String(m.name || "Guest (unnamed seat)").slice(0, 80),
                         audience: normalizeShareConsent(m.share, s.info).audience,
                         rating: rating });
                 }

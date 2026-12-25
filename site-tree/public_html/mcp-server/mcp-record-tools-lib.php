@@ -346,8 +346,39 @@ function tool_list_topics(string $name, array $args, array $auth): array {
 
 function tool_get_ratings(string $name, array $args, array $auth): array {
     $partition = cap_partition_for($auth, $args['room_binding'] ?? null);
-    if (!empty($partition['room']) && empty($partition['profile_uuid'])) {
-        throw new RuntimeException('console-only host room has no rating profile to read');
+    // Item 10 (Jason 2026-12-25): bound facilitator reads the
+    // room's shared participant ratings (group + host audience)
+    // regardless of a console-only host seat. Private/Veiled
+    // ratings never enter rating_state, so they never surface.
+    if (!empty($partition['room'])) {
+        $room = $partition['room'];
+        $state = is_array($room['rating_state'] ?? null) ? $room['rating_state'] : null;
+        $shared = [];
+        foreach (($state['topics'] ?? []) as $tid => $entry) {
+            foreach (($entry['shared'] ?? []) as $row) {
+                $shared[] = ['topic_id' => $tid,
+                    'name' => $row['name'] ?? 'a participant',
+                    'audience' => $row['audience'] ?? 'group',
+                    'rating' => $row['rating'] ?? null];
+            }
+        }
+        if (!empty($args['topic_id'])) {
+            $shared = array_values(array_filter($shared, function ($r) use ($args) {
+                return $r['topic_id'] === $args['topic_id'];
+            }));
+        }
+        $lines = array_map(function ($r) {
+            return $r['name'] . ' [' . $r['audience'] . '] '
+                . $r['topic_id'] . ': ' . json_encode($r['rating']);
+        }, $shared);
+        $own = !empty($partition['profile_uuid'])
+            ? cap_read_ratings($partition['profile_uuid']) : [];
+        return ['content' => [['type' => 'text',
+                    'text' => $lines ? "Shared participant ratings (group/host audiences only; private and Veiled never surface):\n"
+                        . implode("\n", $lines)
+                        : 'No shared participant ratings have reached the room yet. Participants who share with the group or host appear here; private/Veiled ratings never surface.']],
+                'structuredContent' => ['shared_ratings' => $shared,
+                    'rating_state' => $state, 'ratings' => $own]];
     }
     $includeAdult = !empty($partition['room'])
         && cap_is_adult_skin($partition['room']['skin'] ?? null)
