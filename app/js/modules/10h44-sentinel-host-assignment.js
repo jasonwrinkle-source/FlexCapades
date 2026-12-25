@@ -45,7 +45,8 @@
        the host phone validates/applies), send private words, see
        the nudge aggregate, and inherit first if the host leaves.
        They never receive host-only sharing, never assign roles,
-       never Allow config, and never remove seats. */
+       never Allow config; they may remove participant seats
+       (Jason 2026-12-25), never the host seat. */
     var COHOST_PRESELECT_KEY = "sx_cohost_profiles_v1";
     function validSeatId(v) {
         return typeof v === "string" && /^[A-Za-z0-9_.:-]{1,80}$/.test(v);
@@ -125,6 +126,10 @@
         Object.keys(s.members || {}).forEach(function (id) {
             s.members[id].cohost = next.cohostSeatIds.indexOf(id) >= 0;
         });
+        if (s.role === "host" && s.code && typeof relay === "function") {
+            relay({ action: "set_cohosts", room: s.code, host: s.me,
+                cohosts: next.cohostSeatIds }).catch(function () { return null; });
+        }
         return next;
     }
     function cohostPreselectIds() {

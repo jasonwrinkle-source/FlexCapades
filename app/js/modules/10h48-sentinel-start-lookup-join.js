@@ -129,13 +129,16 @@
         s.hostId = s.me;
         s.name = myName(card);
         s.displayNameExplicit = !!displayNameOverride(card);
-        /* Host device defaults to console only (Jason,
-           2026-12-19): running the room needs no profile, so
-           opening it creates/selects/claims none. The host may
-           explicitly choose Rate on this device, or rate from
-           their phone as a participant seat. */
-        s.ratingParticipation = false;
-        s.profileUuid = null;
+        /* Selected Host profile IS the live host seat (Jason
+           2026-12-25): Stager Host radio makes that profile
+           active/Recording-as, so opening the room rates as
+           them on this device — never Guest console plus a
+           separate same-person seat. Console-only only when
+           no recording profile is selected (sample/none). */
+        var hostIdentity = ownProfileIdentity();
+        s.ratingParticipation = !!hostIdentity.recording;
+        s.profileUuid = hostIdentity.recording ? (hostIdentity.uuid || null) : null;
+        if (hostIdentity.recording && hostIdentity.name) s.name = hostIdentity.name;
         s.me = seatIdFor("host", s.code, null).id;
         s.hostId = s.me;
         var phrase = keyPhrase();
@@ -154,7 +157,7 @@
                 hostPub: pub, questions: questions, lobby: !!opts.shellOnly && !agenda,
                 expectedGroup: publicExpectedGroup(adoptPreregisteredForRoom(s.code)),
                 agenda: agenda, skin: agenda ? agenda.skin : ((window.SX && window.SX.SX_ACTIVE_SKIN) || null),
-                hostName: s.name, hostConsoleOnly: true,
+                hostName: s.name, hostConsoleOnly: !s.ratingParticipation,
                 hostAssignment: { hostSeatId: s.me, cohostSeatIds: [], seq: 1 } };
             s.share = defaultShareConsent();
             s.veil = false;
@@ -170,8 +173,8 @@
             s.onError = function (m) { status(m, true); };
             var self = s.member(s.me);
             self.name = s.name; self.admitted = true;
-            self.profileUuid = null; self.consoleOnly = true;
-            self.authority = "none";
+            self.profileUuid = s.profileUuid; self.consoleOnly = !s.ratingParticipation;
+            self.authority = s.ratingParticipation ? "unverified" : "none";
             self.prereg = { status: "none", entryId: null, entryName: null, warning: "" };
             self.share = cloneJson(s.share); self.veil = false;
             syncRoomCapInfo(s);
@@ -193,7 +196,7 @@
             status((opts.shellOnly && !agenda
                 ? "Room created — code and QR are live. Guests may join the lobby now; casting and planning are optional depth, and a Setter/Scribe plan loads automatically on entry/start. "
                 : "Room is open" + (agenda ? " with the Setter/Scribe plan loaded as agenda" : "") + ". Show the code, key phrase, or QR to your group. ") +
-                "This host device is console only — the scan-to-join QR and approvals are in the live strip, choose Rate on this device to rate here, or join from your phone to rate there.");
+                (s.ratingParticipation ? "You are the host seat and rate as " + s.name + " on this device." : "This host device is console only — choose a Host profile in Stager to rate here, or join from your phone to rate there."));
             return s;
         });
     }

@@ -234,7 +234,9 @@
                 ? "ADULT-ONLY ROOM (18+): this Sex room exists only because the host passed the age gate and every participant phone went through it before joining. If anyone present says they are under 18 or has not passed the gate, stop the Sex discussion at once and tell the host. Client profiles relay to the host by default within the allowed extent; never pressure anyone to share wider, and consent to discuss a topic is never consent to do anything else."
                 : "",
             "",
-            "FACILITATOR VOICE BRIDGE — your chat prose does NOT reach the room by itself. Every reply meant for the room must ALSO be sent with " +
+            opts.voiceScope === "local"
+                ? "LOCAL-ONLY VOICE (room config voice_scope=local): no Discord or LiveKit worker hears or speaks for this room. Do NOT call speak_to_room and do not attempt any Steward/LiveKit voice path. Facilitate in text here; the host reads/relays locally, participants use local dictation/text and their phones for widgets. Check room_status config.voice_scope before any voice action; if it later changes, the host will say so."
+                : "FACILITATOR VOICE BRIDGE — your chat prose does NOT reach the room by itself. Every reply meant for the room must ALSO be sent with " +
                 "speak_to_room(text=<the exact words to say aloud, plain speech, no markdown, no IDs, no machine blocks>, client_id=<stable id>, room_binding=\"" + bindingArg + "\") so the host device synthesizes it into the LiveKit voice room as the Facilitator. Keep each call to a few sentences (split long replies into sequential calls). ECHO BRIDGE — room words do not push into this chat by themselves. " +
                 "After bind_room and after every reply/speak_to_room, call room_wait(room_binding) and keep calling it: it blocks until participant transcripts/comments or facilitator/Steward spoken lines arrive and returns them in its text, so they " +
                 "echo here without anyone typing. On timeout with nothing new, call room_wait again. Before each reply, address picked_up_comments (hold-to-talk transcripts) by sender name. Verify speech_sync in room_status; posted_pending_host_ack means not yet accepted by the host device, and even confirmed means queued on the host device — never claim the room heard you unless the host confirms the bridge is on. Topic changes still require show_topic first, then speak_to_room.",
@@ -653,6 +655,7 @@
             var text = mcpPromptText(m.bindingCode, m.skin || roomSkin(s), mcpAgendaPayload(s),
                 { serverContract: m.serverContract, roomCode: m.mcpRoomCode,
                   consoleOnly: isConsoleOnly(s),
+                  voiceScope: (ui._voiceTransport === "discord" || ui._voiceTransport === "livekit") ? ui._voiceTransport : "local",
                   promptContext: promptContextFor(s.agenda),
                   breakout: subgroup ? { id: subgroup.id, label: subgroup.label } : null });
             // Mode-aware background brief (Jason, 2026-12-20): the

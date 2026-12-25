@@ -182,6 +182,7 @@
         var ctx = ui.promptContext || {};
         var agenda = s && s.agenda;
         var cfg = { facilitator_mode: currentFacilitatorMode(ctx) };
+        try { cfg.voice_scope = (ui._voiceTransport === "discord" || ui._voiceTransport === "livekit") ? ui._voiceTransport : "local"; } catch (e) { cfg.voice_scope = "local"; }
         if (s) {
             var assignment = hostAssignmentOf(s);
             if (assignment.hostSeatId) cfg.host_assignment = {

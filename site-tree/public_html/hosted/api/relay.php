@@ -94,6 +94,15 @@ $db->exec('CREATE TABLE IF NOT EXISTS envelopes (
     created_at INTEGER NOT NULL
 )');
 $db->exec('CREATE INDEX IF NOT EXISTS idx_env_room_id ON envelopes(room, id)');
+$db->exec('CREATE TABLE IF NOT EXISTS room_cohosts (
+    room TEXT NOT NULL, seat TEXT NOT NULL, updated_at INTEGER NOT NULL,
+    PRIMARY KEY (room, seat))');
+$db->exec('CREATE TABLE IF NOT EXISTS moderation_refusals (
+    id INTEGER PRIMARY KEY AUTOINCREMENT, room TEXT NOT NULL,
+    sender TEXT NOT NULL, kind TEXT NOT NULL, recipient TEXT,
+    created_at INTEGER NOT NULL)');
+function isCohostSeat($db,$room,$seat){$s=$db->prepare('SELECT seat FROM room_cohosts WHERE room=:r AND seat=:s');$s->bindValue(':r',$room,SQLITE3_TEXT);$s->bindValue(':s',$seat,SQLITE3_TEXT);return (bool)$s->execute()->fetchArray();}
+function logRefusal($db,$room,$from,$kind,$to,$now){$s=$db->prepare('INSERT INTO moderation_refusals (room,sender,kind,recipient,created_at) VALUES (:r,:f,:k,:t,:n)');$s->bindValue(':r',$room,SQLITE3_TEXT);$s->bindValue(':f',$from,SQLITE3_TEXT);$s->bindValue(':k',$kind,SQLITE3_TEXT);$s->bindValue(':t',$to,$to===null?SQLITE3_NULL:SQLITE3_TEXT);$s->bindValue(':n',$now,SQLITE3_INTEGER);$s->execute();}
 $db->exec('CREATE TABLE IF NOT EXISTS room_seats (
     room TEXT NOT NULL,
     seat TEXT NOT NULL,
@@ -160,6 +169,7 @@ foreach ($expiredRooms as $expiredRoom) recordRoomCloseStats($db, $expiredRoom, 
 $db->exec('DELETE FROM room_clocks WHERE room IN (SELECT room FROM rooms WHERE expires_at < ' . $now . ')');
 $db->exec('DELETE FROM pace_events WHERE room IN (SELECT room FROM rooms WHERE expires_at < ' . $now . ')');
 $db->exec('DELETE FROM envelopes WHERE room IN (SELECT room FROM rooms WHERE expires_at < ' . $now . ')');
+$db->exec('DELETE FROM room_cohosts WHERE room IN (SELECT room FROM rooms WHERE expires_at < ' . $now . ')');
 $db->exec('DELETE FROM room_seats WHERE room IN (SELECT room FROM rooms WHERE expires_at < ' . $now . ')');
 $db->exec('DELETE FROM rooms WHERE expires_at < ' . $now);
 
@@ -223,6 +233,15 @@ if (($action === 'post' || $action === 'poll')
     $stmt->execute();
 }
 
+if ($action === 'set_cohosts') {
+    // Host registers co-host seats server-side (Jason 2026-12-25):
+    // moderation authority is checked here, not by button hiding.
+    if (($input['host'] ?? '') !== $roomRow['host']) fail(403,'Only the host assigns co-hosts.');
+    $list = is_array($input['cohosts'] ?? null) ? array_slice($input['cohosts'],0,20) : [];
+    $db->exec('BEGIN'); $d=$db->prepare('DELETE FROM room_cohosts WHERE room=:r');$d->bindValue(':r',$room,SQLITE3_TEXT);$d->execute();
+    foreach($list as $seat){ if(validId($seat)&&$seat!==$roomRow['host']){$s=$db->prepare('INSERT OR IGNORE INTO room_cohosts (room,seat,updated_at) VALUES (:r,:s,:n)');$s->bindValue(':r',$room,SQLITE3_TEXT);$s->bindValue(':s',$seat,SQLITE3_TEXT);$s->bindValue(':n',$now,SQLITE3_INTEGER);$s->execute();}}
+    $db->exec('COMMIT'); echo json_encode(['ok'=>true]); exit;
+}
 if ($action === 'claim_host') {
     $me = $input['me'] ?? '';
     if (!validId($me)) {
@@ -231,9 +250,12 @@ if ($action === 'claim_host') {
     // Succession only: an already-admitted seat may take the host
     // chair once the old host has left (state 'left'). A waiting
     // seat can never claim its way past the door.
+    $cohostCount = intval($db->querySingle("SELECT COUNT(*) FROM room_cohosts WHERE room='" . SQLite3::escapeString($room) . "'"));
     if (seatState($db, $room, $roomRow['host']) !== 'left'
-        || seatState($db, $room, $me) !== 'admitted') {
-        fail(403, 'Only an admitted seat can succeed a departed host.');
+        || seatState($db, $room, $me) !== 'admitted'
+        || ($cohostCount > 0 && !isCohostSeat($db,$room,$me))) {
+        logRefusal($db,$room,$me,'claim_host',null,$now);
+        fail(403, 'Only a co-host (or, with no co-hosts, an admitted seat) can succeed a departed host.');
     }
     $stmt = $db->prepare('UPDATE rooms SET host = :host WHERE room = :room');
     $stmt->bindValue(':host', $me, SQLITE3_TEXT);
@@ -296,8 +318,20 @@ if ($action === 'post') {
     // until the host admits it; only door/admit/reject reach it.
     $isHost = $from === $roomRow['host'];
     $fromState = $isHost ? 'admitted' : seatState($db, $room, $from);
-    if (in_array($kind, ['admit', 'reject', 'door'], true) && !$isHost) {
-        fail(403, 'Only the host can admit, turn away, or post door state.');
+    $isCohost = !$isHost && isCohostSeat($db,$room,$from);
+    // Server-enforced moderation (Jason 2026-12-25): host/co-host
+    // only; host seat never removable; refusals logged.
+    if ($kind === 'reject' && $to === $roomRow['host']) {
+        logRefusal($db,$room,$from,$kind,$to,$now);
+        fail(403, 'The host seat cannot be removed.');
+    }
+    if (in_array($kind, ['admit','reject'], true) && !$isHost && !$isCohost) {
+        logRefusal($db,$room,$from,$kind,$to,$now);
+        fail(403, 'Only the host or a co-host can admit or remove seats.');
+    }
+    if (in_array($kind, ['door','info','focus','step','cohost'], true) && !$isHost && !$isCohost) {
+        logRefusal($db,$room,$from,$kind,$to,$now);
+        fail(403, 'Only the host or a co-host can post room control state.');
     }
     if (!$isHost && $fromState !== 'admitted'
         && !in_array($kind, ['join', 'bye'], true)) {

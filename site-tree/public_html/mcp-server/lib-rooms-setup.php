@@ -123,12 +123,13 @@ const CAP_CONFIG_ENUMS = [
     'presentation' => ['narrated', 'dramatized'],
     'length_unit' => ['words', 'paragraphs', 'pages', 'minutes', 'chapters'],
     'detail' => ['concise', 'balanced', 'detailed'],
+    'voice_scope' => ['local', 'discord', 'livekit'],
 ];
 const CAP_CONFIG_KEYS = ['facilitator_mode', 'form', 'setter', 'carry', 'operation', 'mode',
     'delivery', 'presentation', 'length', 'length_unit', 'detail',
     'explicitness', 'timing_steps', 'agenda_topic_ids',
     'agenda_add_topic_ids', 'agenda_remove_topic_ids',
-    'guide_text', 'brief', 'host_assignment'];
+    'guide_text', 'brief', 'host_assignment', 'voice_scope'];
 
 function cap_config_topic_ids($raw): ?array {
     if (!is_array($raw) || count($raw) > 200) return null;

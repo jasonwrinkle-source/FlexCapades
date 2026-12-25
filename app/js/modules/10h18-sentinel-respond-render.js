@@ -622,12 +622,14 @@
                     (mailbox ? ' data-mailbox="1"' : "") +
                     ' data-person-name="' +
                     esc(m.name || "Guest") + '">' +
-                    "Private word: " +
+                    (id === s.hostId
+                        ? "Note to host only (not facilitator): "
+                        : "Private word: ") +
                     esc(m.name || "Guest") + "</option>";
             }).join("")
             : '<option value="__private_reply__"' +
                 sel("__private_reply__") +
-                ">Private word: host / co-host</option>");
+                ">Note to host only (not facilitator)</option>");
         var person = isPersonRecipient(selected);
         var selMember = person ? s.members[selected] : null;
         var canMailbox = !!(selMember &&

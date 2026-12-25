@@ -929,7 +929,9 @@
                     window.FlexcapadesStore.setActiveProfileId(pid2);
                 return;
             }
-            if (t.hasAttribute && t.hasAttribute("data-group-add-profile")) {
+            var addBtn = t.closest ? t.closest("[data-group-add-profile]") : null;
+            if (addBtn) {
+                t = addBtn;
                 var menu = panel.querySelector("[data-group-add-menu]");
                 if (menu) {
                     menu.hidden = !menu.hidden;

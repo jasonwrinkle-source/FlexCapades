@@ -327,28 +327,35 @@
 
     function rejectMember(id) {
         var s = ui.session;
-        if (!s || s.role !== "host") return;
-        var wasCohost = isCohost(s, id);
-        delete s.members[id];
-        if (wasCohost) {
-            applyHostAssignment(s, { hostSeatId: s.me,
-                cohostSeatIds: hostAssignmentOf(s).cohostSeatIds
-                    .filter(function (x) { return x !== id; }),
-                seq: hostAssignmentOf(s).seq + 1 }, { force: true });
-            if (s.info) s.info.hostAssignment = cloneJson(hostAssignmentOf(s));
-            forwardConfigToMcp();
+        if (!s || (s.role !== "host" && !isCohost(s))) {
+            status("Only the host or a co-host can remove a seat.", true); return;
         }
-        handleFloorIntent("leave", id);
-        syncRoomCapInfo(s);
-        s.post("reject", { who: id }, id)
-            .then(function () {
-                return s.info ? s.post("info", s.info) : null;
-            })
-            .then(function () { return refreshRoomCap(s); })
-            .then(function () { return s.broadcastRoster(); })
-            .then(function () { renderLive(true); })
-            .catch(function (e) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("10h-sentinel-room.js:9803", e); });
-        renderLive(true);
+        if (!id || id === s.hostId || id === s.me) {
+            status("The host seat cannot be removed.", true); return;
+        }
+        /* Relay confirms authority BEFORE local roster changes
+           (2026-12-25: a participant seat locally deleted the
+           host). Refusal leaves every roster untouched. */
+        s.post("reject", { who: id }, id).then(function () {
+            var wasCohost = isCohost(s, id);
+            delete s.members[id];
+            if (wasCohost && s.role === "host") {
+                applyHostAssignment(s, { hostSeatId: s.me,
+                    cohostSeatIds: hostAssignmentOf(s).cohostSeatIds.filter(function (x) { return x !== id; }),
+                    seq: hostAssignmentOf(s).seq + 1 }, { force: true });
+                if (s.info) s.info.hostAssignment = cloneJson(hostAssignmentOf(s));
+                forwardConfigToMcp();
+            }
+            handleFloorIntent("leave", id);
+            syncRoomCapInfo(s);
+            return (s.role === "host" && s.info ? s.post("info", s.info) : null);
+        }).then(function () { return refreshRoomCap(s); })
+        .then(function () { return s.broadcastRoster(); })
+        .then(function () { renderLive(true); })
+        .catch(function (e) {
+            status("Removal refused by the room relay — nobody was removed. " +
+                ((e && e.error) || ""), true); renderLive(true);
+        });
     }
     /* Remove a PERSON (not just a seat) to free a cap slot:
        their admitted seats and staged entry go, the profile tab

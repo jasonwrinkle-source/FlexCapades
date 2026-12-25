@@ -101,7 +101,7 @@
                     '" title="One tap: enroll this device for ' + esc(memberLabel(s, m)) +
                     '\'s profile. Only do this if it really is them — a shared profile file carries the ID, not authority.">Enroll device</button>';
             }
-            if (s.role === "host" && m.admitted && id !== s.me) {
+            if ((s.role === "host" || isCohost(s)) && m.admitted && id !== s.me && id !== s.hostId) {
                 html += ' <button type="button" class="action-btn" data-room-reject="' + esc(id) +
                     '" title="Remove this seat (for a stale duplicate); their profile and ratings are untouched">Remove seat</button>';
             }
