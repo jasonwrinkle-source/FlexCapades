@@ -300,7 +300,9 @@ function cap_config_sync_state(array $room): array {
     foreach (($room['events'] ?? []) as $event) {
         if (($event['type'] ?? '') !== 'config') continue;
         $latest = $event;
-        if (($room['decisions'][(string)($event['seq'] ?? '')] ?? null) === null) {
+        $evDecision = $room['decisions'][(string)($event['seq'] ?? '')] ?? null;
+        if ($evDecision === null
+            || $evDecision === 'pending-host-authorization') {
             $pending = $event;
         }
     }
@@ -310,7 +312,8 @@ function cap_config_sync_state(array $room): array {
         if ($decision === 'approve') $state = 'confirmed';
         elseif ($decision === 'reject' || $decision === 'superseded') {
             $state = !empty($room['config']) ? 'confirmed' : 'rejected';
-        } elseif (($latest['host_approval'] ?? '') === 'pending') {
+        } elseif ($decision === 'pending-host-authorization'
+            || ($latest['host_approval'] ?? '') === 'pending') {
             $state = 'pending_host_approval';
         } else $state = 'posted_pending_host_ack';
     }

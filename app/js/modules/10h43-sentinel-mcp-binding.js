@@ -744,17 +744,21 @@
     function ackMcpEvent(seq, ackStatus) {
         var m = ui.mcp;
         if (!m || !m.bindingId || seq == null) return Promise.resolve(null);
-        // The room service's ack is the host decision itself
-        // (approve/reject); a pending-allow ack there would read as
-        // approval, so it waits until the host actually rules.
-        if (ackStatus === "pending-allow" && m.serverContract) {
-            return Promise.resolve(null);
-        }
+        /* Bug 13 (2026-12-25): a proposal awaiting host
+           authorization is PENDING, never a reject. Before this,
+           "proposed-awaiting-host" fell through to decision
+           "reject" and room_sync read rejected with no reason,
+           while the phones simply had not moved yet. The server
+           stores pending-host-authorization + the reason; the
+           host's authorize/dismiss sends the final ack. */
+        var pendingAck = ackStatus === "pending-allow" ||
+            ackStatus === "proposed-awaiting-host";
         return mcpPost({
             action: "ack", binding_id: m.bindingId, room_id: m.bindingId,
             host_secret: m.hostSecret,
             seq: seq, status: ackStatus,
-            decision: ackStatus === "applied" ? "approve" : "reject",
+            decision: ackStatus === "applied" ? "approve"
+                : (pendingAck ? "pending" : "reject"),
             state_text: roomStateAggregateText()
         }).then(function (res) {
             if (res && (res.ok === false || res.error) && ui.mcp === m) {
@@ -988,7 +992,10 @@
                 : (res && res.proposed
                     ? "proposed-awaiting-host"
                 : (res && res.needsApproval ? "pending-allow"
-                : (res && res.error === "unknown-topic" ? "rejected-unknown-topic" : "error")));
+                : "rejected-" + String((res && res.error) ||
+                    "advance-failed")
+                    .toLowerCase().replace(/[^a-z0-9]+/g, "-")
+                    .replace(/^-+|-+$/g, "").slice(0, 60)));
             updateMcpPanel();
             return ackMcpEvent(seq, ackStatus).then(function () { return res; });
         });

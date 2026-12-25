@@ -151,8 +151,21 @@ function cap_host_focus(array &$store, array $room, string $roomId, array $body)
     foreach ($room['events'] as $event) {
         if (($event['type'] ?? 'focus') !== 'focus') continue;
         $k = (string)($event['seq'] ?? '');
-        if (!isset($store['rooms'][$roomId]['decisions'][$k])) {
+        $priorDecision = $store['rooms'][$roomId]['decisions'][$k] ?? null;
+        if ($priorDecision === null) {
             $store['rooms'][$roomId]['decisions'][$k] = 'superseded';
+        } elseif ($priorDecision === 'pending-host-authorization') {
+            /* Bug 13: a pending advance proposal the host now
+               moves to IS authorized (approve the original seq);
+               a host move elsewhere supersedes it. Either way it
+               must not linger as pending forever. */
+            $sameTopic = ($event['topic_id'] ?? null) === $topicId
+                && ($event['skin'] ?? null) === $skin;
+            $store['rooms'][$roomId]['decisions'][$k] =
+                $sameTopic ? 'approve' : 'superseded';
+            $store['rooms'][$roomId]['decision_reasons'][$k] =
+                $sameTopic ? 'host-authorized-advance'
+                    : 'host-moved-elsewhere';
         }
     }
     $event = cap_append_focus_event(
@@ -607,13 +620,34 @@ function cap_host_config(array &$store, array $room, string $roomId, array $body
 
 function cap_host_ack(array &$store, array $room, string $roomId, array $body): array {
     $seq = (int)($body['seq'] ?? 0);
-    $decision = ($body['decision'] ?? 'approve') === 'reject' ? 'reject' : 'approve';
+    /* Bug 13 (2026-12-25): "pending" is a real ack state (advance
+       proposal awaiting host authorization), and every non-approve
+       ack carries its reason slug from the host phone's status
+       ("rejected-unknown-topic", "proposed-awaiting-host", ...).
+       Before this, anything not applied stored a bare 'reject'
+       and the reason was discarded. */
+    $rawDecision = (string)($body['decision'] ?? 'approve');
+    $decision = $rawDecision === 'reject' ? 'reject'
+        : ($rawDecision === 'pending'
+            ? 'pending-host-authorization' : 'approve');
+    $status = strtolower(trim((string)($body['status'] ?? '')));
+    $reason = preg_replace('/[^a-z0-9-]+/', '-', $status);
+    $reason = trim((string)$reason, '-');
+    if (str_starts_with($reason, 'rejected-')) {
+        $reason = substr($reason, 9);
+    }
+    if ($reason === '' || strlen($reason) > 80) {
+        $reason = $decision === 'reject' ? 'host-rejected'
+            : ($decision === 'pending-host-authorization'
+                ? 'awaiting-host-authorization' : 'applied');
+    }
     $prior = $room['decisions'][(string)$seq] ?? null;
     // A superseded request stays superseded: a late ack
     // must not revert the phones' canonical topic to a
     // request the host already moved past.
     if ($seq > 0 && $seq <= $room['seq'] && $prior !== 'superseded') {
         $store['rooms'][$roomId]['decisions'][(string)$seq] = $decision;
+        $store['rooms'][$roomId]['decision_reasons'][(string)$seq] = $reason;
         // Steward privacy: once the relay acks routing a private
         // answer to its seat, scrub the text server-side so no
         // later host poll can retrieve it.

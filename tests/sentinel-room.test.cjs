@@ -1494,8 +1494,12 @@ const room = require("../app/js/modules/10h-sentinel-room.js");
     assert.strictEqual(room._ui.promptContext.brief, "Original brief. Limits bind.",
       "brief not weakened before Allow");
     assert.ok(cfgHost.pendingConfig, "pending config held for host");
-    assert.ok(!cfgBodies.some((b) => b.action === "ack" && b.seq === 41),
-      "pending-allow sends no ack on the room service");
+    assert.ok(cfgBodies.some((b) => b.action === "ack" && b.seq === 41
+        && b.decision === "pending" && b.status === "pending-allow"),
+      "pending-allow acks pending (bug 13: never approve/reject)");
+    assert.ok(!cfgBodies.some((b) => b.action === "ack" && b.seq === 41
+        && b.decision !== "pending"),
+      "pending-allow is not ruled on before Allow");
     await room.allowPendingConfig();
     assert.strictEqual(room._ui.promptContext.brief, "Replacement brief.");
     assert.strictEqual(room._ui.promptContext.explicitness, 4);

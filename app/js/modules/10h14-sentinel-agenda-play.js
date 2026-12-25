@@ -227,7 +227,8 @@
         return proposeAgendaAdvance(s, {
             topicId: topicId,
             by: opts.source || "ai",
-            reason: opts.reason || ""
+            reason: opts.reason || "",
+            mcpSeq: opts.mcpSeq == null ? null : opts.mcpSeq
         });
     }
     function aiFocusTopic(topicId, opts) {

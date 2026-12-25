@@ -25,6 +25,14 @@ declare(strict_types=1);
    request. Host-initiated moves write the exact same room record
    show_topic/room_status read, so the facilitator sees manual
    advances instead of falling out of sync with the phones. */
+/* Bug 13 (2026-12-25): an ack carries a reason slug (host
+   dismissed, unknown topic, awaiting authorization...). It is
+   stored beside the decision so room_sync can say WHY, never a
+   bare "rejected". Slugs only: no free text from the host phone. */
+function cap_decision_reason(array $room, $seq): ?string {
+    $reason = $room['decision_reasons'][(string)$seq] ?? null;
+    return is_string($reason) && $reason !== '' ? $reason : null;
+}
 function cap_room_sync_state(array $room): array {
     $confirmed = is_array($room['current_focus'] ?? null)
         ? $room['current_focus'] : null;
@@ -34,28 +42,51 @@ function cap_room_sync_state(array $room): array {
         $latest = $event;
         $decision = $room['decisions'][(string)($event['seq'] ?? '')] ?? null;
         if ($confirmed === null && $decision === 'approve') $confirmed = $event;
-        if ($decision === null) $pending = $event;
+        if ($decision === null
+            || $decision === 'pending-host-authorization') $pending = $event;
     }
     $state = 'no_focus_yet';
     if ($latest !== null) {
         $decision = $room['decisions'][(string)($latest['seq'] ?? '')] ?? null;
         if ($decision === 'approve') $state = 'confirmed';
         elseif ($decision === 'reject') $state = 'rejected';
+        elseif ($decision === 'pending-host-authorization') {
+            $state = 'pending_host_authorization';
+        }
         elseif ($decision === 'superseded') {
             $state = $confirmed !== null ? 'confirmed' : 'rejected';
         }
         else $state = 'posted_pending_host_ack';
     }
-    $pick = function ($e) {
+    $pick = function ($e) use ($room) {
         return $e === null ? null : [
             'seq' => $e['seq'] ?? null, 'skin' => $e['skin'] ?? null,
             'topic_id' => $e['topic_id'] ?? null,
             'in_agenda' => !empty($e['in_agenda']),
             'source' => $e['source'] ?? 'mcp-chat',
+            'decision' => $room['decisions'][(string)($e['seq'] ?? '')] ?? null,
+            'reason' => cap_decision_reason($room, $e['seq'] ?? ''),
         ];
     };
+    $latestReason = $latest === null ? null
+        : cap_decision_reason($room, $latest['seq'] ?? '');
     return [
         'state' => $state,
+        /* Why the latest request has not moved the phones, in
+           plain words the facilitator can act on. Null once
+           confirmed. */
+        'reason' => $state === 'pending_host_authorization'
+            ? 'forward agenda advance is a proposal: the host must '
+                . 'authorize it in Guide before the phones move'
+            : ($state === 'rejected'
+                ? 'host phone rejected the move: '
+                    . ($latestReason ?? 'no reason recorded')
+                : ($state === 'posted_pending_host_ack'
+                    ? 'posted to the host phone, not yet ruled on'
+                    : null)),
+        'rejection_reason' => $state === 'rejected' ? $latestReason : null,
+        'pending_reason' => $state === 'pending_host_authorization'
+            ? $latestReason : null,
         'confirmed_topic_id' => $confirmed['topic_id'] ?? null,
         'confirmed_seq' => $confirmed['seq'] ?? null,
         'confirmed' => $pick($confirmed),
@@ -106,7 +137,9 @@ function cap_reason_sync_state(array $room): array {
     foreach (($room['events'] ?? []) as $event) {
         if (($event['type'] ?? 'focus') !== 'reasons') continue;
         $latest = $event;
-        if (($room['decisions'][(string)($event['seq'] ?? '')] ?? null) === null) {
+        $evDecision = $room['decisions'][(string)($event['seq'] ?? '')] ?? null;
+        if ($evDecision === null
+            || $evDecision === 'pending-host-authorization') {
             $pending = $event;
         }
     }

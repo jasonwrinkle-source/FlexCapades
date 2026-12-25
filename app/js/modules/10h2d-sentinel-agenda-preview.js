@@ -194,7 +194,8 @@
         if (decision.effect === "propose") {
             var pending = proposeAgendaAdvance(s, {
                 topicId: topicId, by: opts.actor || "ai",
-                reason: opts.reason || "" });
+                reason: opts.reason || "",
+                mcpSeq: opts.mcpSeq == null ? null : opts.mcpSeq });
             return Promise.resolve({ ok: false, proposed: true,
                 decision: decision, pending: pending.pending });
         }
@@ -239,6 +240,11 @@
             stepIndex: agendaStepForTopic(s.agenda, proposal.topicId),
             by: proposal.by || "ai",
             reason: String(proposal.reason || "").slice(0, 200),
+            /* Bug 13 (2026-12-25): the MCP seq rides the proposal
+               so authorize/dismiss can ack the ORIGINAL show_topic
+               event; without it that event stayed undecided (or,
+               before this fix, was acked as a bare reject). */
+            mcpSeq: proposal.mcpSeq == null ? null : proposal.mcpSeq,
             at: Date.now() };
         return { ok: true, proposed: true, replaced: replaced,
             pending: s.pendingAgendaAdvance,
@@ -257,9 +263,21 @@
                 error: "host-authorization-required" });
         }
         var topicId = s.pendingAgendaAdvance.topicId;
+        var mcpSeq = s.pendingAgendaAdvance.mcpSeq;
         return focusPreviewedTopic(s, Object.assign({}, opts, {
             topicId: topicId, actor: opts.actor || "host",
-            hostAuthorized: true, source: opts.source || "host" }));
+            hostAuthorized: true, source: opts.source || "host" }))
+            .then(function (res) {
+                /* Final ack for the original show_topic seq, so
+                   room_sync flips pending_host_authorization to
+                   confirmed (or rejected with the reason). */
+                if (mcpSeq != null && typeof ackMcpEvent === "function") {
+                    ackMcpEvent(mcpSeq, res && res.ok ? "applied"
+                        : "rejected-" + ((res && res.error) ||
+                            "advance-failed"));
+                }
+                return res;
+            });
     }
     function dismissAgendaAdvance(s, opts) {
         opts = opts || {};
@@ -270,6 +288,11 @@
         }
         var dismissed = s.pendingAgendaAdvance;
         s.pendingAgendaAdvance = null;
+        if (dismissed.mcpSeq != null &&
+                typeof ackMcpEvent === "function") {
+            ackMcpEvent(dismissed.mcpSeq,
+                "rejected-host-dismissed-advance");
+        }
         return { ok: true, dismissed: dismissed };
     }
     function recordAgendaSignal(s, seatId, signal) {
