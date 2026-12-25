@@ -436,7 +436,12 @@ function tool_room_status(string $name, array $args, array $auth): array {
                 : (string)($holder['name'] ?? 'a participant'))
             : 'none identified')
         . '; identification queue: '
-        . ($queueNames ? implode(', ', $queueNames) : 'empty') . '.';
+        . ($queueNames ? implode(', ', $queueNames) : 'empty')
+        . (is_array($floor['last_speaker'] ?? null)
+            ? '; last speaker (released, attribute their just-sent words to them): '
+                . (!empty($floor['last_speaker']['anonymous']) ? 'anonymous participant'
+                    : (string)($floor['last_speaker']['name'] ?? 'a participant'))
+            : '') . '.';
     return ['content' => [['type' => 'text',
                 'text' => 'Room ' . $room['room_code'] . ' on ' . $room['skin']
                     . ': ' . $room['status'] . ', room_sync=' . $status['room_sync']['state']

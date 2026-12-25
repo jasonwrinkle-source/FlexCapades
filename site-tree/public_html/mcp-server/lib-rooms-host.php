@@ -232,8 +232,13 @@ function cap_host_floor(array &$store, array $room, string $roomId, array $body)
         $anonymous = !empty($raw['anonymous']);
         $name = trim((string)($raw['name'] ?? ''));
         if (mb_strlen($name) > 80) return false;
-        $person = ['name' => $anonymous ? 'a participant'
-            : ($name !== '' ? $name : 'a participant'),
+        $seatId = (string)($raw['seat_id'] ?? '');
+        if ($seatId !== '' && !preg_match('/^[A-Za-z0-9_.:-]{1,80}$/', $seatId)) return false;
+        $guest = !empty($raw['guest']) || $name === '' || $name === 'Guest';
+        $person = ['seat_id' => $seatId !== '' ? $seatId : null,
+            'name' => $anonymous ? 'a participant'
+            : ($guest ? 'Guest (unnamed seat)' : $name),
+            'guest' => $guest && !$anonymous,
             'anonymous' => $anonymous];
         if (isset($raw['since']) && is_numeric($raw['since'])) {
             $person['since'] = (int)$raw['since'];
@@ -241,6 +246,12 @@ function cap_host_floor(array &$store, array $room, string $roomId, array $body)
         return $person;
     };
     $holder = ($body['holder'] ?? null) === null ? null : $person($body['holder']);
+    $lastSpeaker = ($body['last_speaker'] ?? null) === null ? null : $person($body['last_speaker']);
+    if ($lastSpeaker === false) $lastSpeaker = null;
+    if (is_array($lastSpeaker) && isset($body['last_speaker']['released_at'])
+        && is_numeric($body['last_speaker']['released_at'])) {
+        $lastSpeaker['released_at'] = (int)$body['last_speaker']['released_at'];
+    }
     $queueRaw = $body['queue'] ?? [];
     if ($seq < 0 || $holder === false || !is_array($queueRaw)
         || count($queueRaw) > 20) {
@@ -312,10 +323,26 @@ function cap_host_floor(array &$store, array $room, string $roomId, array $body)
             'at' => gmdate('c'),
         ];
     }
+    // Claimer must be an admitted seat in the same snapshot;
+    // an unadmitted/unknown seat claim is refused, never
+    // silently attributed to the host (Jason 2026-12-25).
+    if ($participants !== null && is_array($holder)
+        && !empty($holder['seat_id'])) {
+        $seatIds = array_column($participants['seats'] ?? [], 'seat_id');
+        if (!in_array($holder['seat_id'], $seatIds, true)) {
+            return ['_code' => 403, 'error' => 'floor_claimer_not_admitted',
+                'error_description' => 'floor holder seat_id is not an admitted seat in this room'];
+        }
+    }
+    if ($lastSpeaker === null && is_array($room['floor']['holder'] ?? null)
+        && $holder === null) {
+        $lastSpeaker = $room['floor']['holder'];
+    }
     $currentSeq = (int)(($room['floor']['seq'] ?? 0));
     if ($seq >= $currentSeq) {
         $store['rooms'][$roomId]['floor'] = [
-            'holder' => $holder, 'queue' => $queue, 'seq' => $seq,
+            'holder' => $holder, 'queue' => $queue,
+            'last_speaker' => $lastSpeaker, 'seq' => $seq,
             'at' => gmdate('c')];
         if ($participants !== null) {
             $store['rooms'][$roomId]['participants'] = $participants;

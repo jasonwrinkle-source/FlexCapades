@@ -1268,6 +1268,7 @@
                 if (senderGroup2 && senderGroup2.facilitatorId === this.me &&
                     env.from !== this.me) {
                     var fm2 = this.members[env.from];
+                    if (msg.seat_id && msg.seat_id !== env.from) return;
                     if (fm2 && fm2.admitted) {
                         handleFloorIntent(String(msg.action || ""), env.from);
                     }
@@ -1277,6 +1278,7 @@
             if (this.role === "host") {
                 if (env.from === this.me) return;
                 var fm = this.members[env.from];
+                if (msg.seat_id && msg.seat_id !== env.from) return;
                 if (!fm || !fm.admitted) return;
                 handleFloorIntent(String(msg.action || ""), env.from);
             } else if (env.from === this.hostId && msg.floor) {

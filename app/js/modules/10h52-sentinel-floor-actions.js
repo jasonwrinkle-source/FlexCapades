@@ -60,8 +60,9 @@
         if (!raw || typeof raw !== "object" || !raw.id) return null;
         var anonymous = !!raw.anonymous;
         return { id: String(raw.id).slice(0, 80),
-            name: anonymous ? "a participant" : String(raw.name || "Guest").slice(0, 80),
-            anonymous: anonymous,
+            seat_id: String(raw.seat_id || raw.id).slice(0, 80),
+            name: anonymous ? "a participant" : String(raw.name || "Guest (unnamed seat)").slice(0, 80),
+            guest: !!raw.guest, anonymous: anonymous,
             since: raw.since || null, expiresAt: raw.expiresAt || null,
             at: raw.at || null };
     }
@@ -70,10 +71,12 @@
         var queue = (Array.isArray(raw.queue) ? raw.queue : [])
             .map(normalizeFloorPerson).filter(Boolean).slice(0, 20);
         return { holder: normalizeFloorPerson(raw.holder), queue: queue,
+            lastSpeaker: normalizeFloorPerson(raw.lastSpeaker),
             seq: Math.max(0, Math.floor(Number(raw.seq) || 0)) };
     }
     function floorGrant(state, person, now) {
-        state.holder = { id: person.id, name: person.name,
+        state.holder = { id: person.id, seat_id: person.seat_id || person.id,
+            name: person.name, guest: !!person.guest,
             anonymous: !!person.anonymous, since: now,
             expiresAt: now + FLOOR_IDLE_MS, at: null };
         state.queue = state.queue.filter(function (q) { return q.id !== person.id; });
@@ -83,7 +86,8 @@
     function applyFloorAction(rawState, action, person, opts) {
         opts = opts || {};
         var now = opts.now || Date.now();
-        var state = normalizeFloorState(rawState) || { holder: null, queue: [], seq: 0 };
+        var state = normalizeFloorState(rawState) || { holder: null, queue: [], lastSpeaker: null, seq: 0 };
+        var prevHolder = state.holder;
         var before = JSON.stringify([state.holder && state.holder.id,
             state.queue.map(function (q) { return q.id; })]);
         /* Hold toggle (Jason, 2026-12-18): one speaker at a time,
@@ -118,17 +122,24 @@
         }
         var after = JSON.stringify([state.holder && state.holder.id,
             state.queue.map(function (q) { return q.id; })]);
+        if (prevHolder && (!state.holder || state.holder.id !== prevHolder.id)) {
+            state.lastSpeaker = { id: prevHolder.id, seat_id: prevHolder.seat_id || prevHolder.id,
+                name: prevHolder.name, guest: !!prevHolder.guest,
+                anonymous: !!prevHolder.anonymous, releasedAt: now };
+        }
         if (after !== before) state.seq += 1;
         return state;
     }
     function floorPersonFor(s, memberId) {
         if (memberId === s.me) {
-            return { id: s.me, name: s.veil ? "a participant" : (s.name || "Host"),
-                anonymous: !!s.veil };
+            return { id: s.me, seat_id: s.me, name: s.veil ? "a participant" : (s.name || "Guest (unnamed seat)"),
+                guest: !s.name, anonymous: !!s.veil };
         }
         var m = s.members[memberId] || {};
-        return { id: memberId, name: m.veil ? "a participant" : memberLabel(s, m),
-            anonymous: !!m.veil };
+        var label = memberLabel(s, m);
+        return { id: memberId, seat_id: memberId,
+            name: m.veil ? "a participant" : (label && label !== "Guest" ? label : "Guest (unnamed seat)"),
+            guest: !m.name, anonymous: !!m.veil };
     }
     function buildParticipantsSnapshot(s) {
         var admitted = [], pending = 0;
@@ -203,10 +214,17 @@
             action: "host_floor", binding_id: m.bindingId, room_id: m.bindingId,
             host_secret: m.hostSecret, seq: f.seq, seq: f.seq || 0,
             seq: f.seq || 0,
-            holder: f.holder ? { name: f.holder.name, anonymous: !!f.holder.anonymous,
+            holder: f.holder ? { seat_id: f.holder.seat_id || f.holder.id,
+                name: f.holder.name, guest: !!f.holder.guest,
+                anonymous: !!f.holder.anonymous,
                 since: f.holder.since || null } : null,
+            last_speaker: f.lastSpeaker ? { seat_id: f.lastSpeaker.seat_id || f.lastSpeaker.id,
+                name: f.lastSpeaker.name, guest: !!f.lastSpeaker.guest,
+                anonymous: !!f.lastSpeaker.anonymous,
+                released_at: f.lastSpeaker.releasedAt || null } : null,
             queue: (f.queue || []).map(function (q) {
-                return { name: q.name, anonymous: !!q.anonymous }; }),
+                return { seat_id: q.seat_id || q.id, name: q.name,
+                    guest: !!q.guest, anonymous: !!q.anonymous }; }),
             participants: buildParticipantsSnapshot(s)
         };
         var signature = JSON.stringify([payload.seq, payload.holder,
@@ -392,7 +410,9 @@
         var fPub = fGroup && fTarget ? fTarget.pub : s.info.hostPub;
         if (!fPub) return Promise.resolve({ ok: false, error: "facilitator-not-reachable" });
         return pairwiseKey(s.pair.privateKey, fPub).then(function (k) {
-            return s.post("floor", { action: action }, fTargetId, k);
+            return s.post("floor", { action: action, seat_id: s.me,
+                name: s.veil ? "a participant" : (s.name || "Guest (unnamed seat)"),
+                guest: !s.name, anonymous: !!s.veil }, fTargetId, k);
         }).then(function () {
             status(action === "release" ? "Speaker identification cleared." : "You are identified as speaking — every phone shows it.");
             return { ok: true };
