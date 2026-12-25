@@ -1691,6 +1691,13 @@
             ? focus.stepIndex : agendaStepForTopic(this.agenda, focus.topicId);
         if (focus.skin && !wanderingAllowed(roomSkin(this), focus.skin)) return false;
         var prevTopicId = this.focus && this.focus.topicId;
+        // Item 11/12 (Jason 2026-12-25): same-topic focus echo
+        // converges seq only — never replaces focus/widget state
+        // or resets a rating in progress.
+        if (prevTopicId === focus.topicId && this.focus) {
+            if (Number.isFinite(seq)) this.focus.seq = seq;
+            return false;
+        }
         noteLiveFocus(this, focus);
         this.focus = {
             topicId: focus.topicId, skin: focus.skin || roomSkin(this),

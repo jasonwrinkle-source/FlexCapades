@@ -214,7 +214,11 @@
             privateWords: (s.whispers || []).length,
             role: s.role, cohost: isCohost(s), consoleOnly: isConsoleOnly(s),
             admitted: !!s.admitted, rejected: !!s.rejected,
-            step: s.step, focus: s.focus, pending: s.pendingFocus,
+            step: s.step,
+            // Item 11/12: focus echo (seq/at/source churn, same
+            // topic) must not remount the widget under a finger.
+            focus: s.focus ? [s.focus.topicId, s.focus.skin, s.focus.stepIndex] : null,
+            pending: s.pendingFocus,
             pendingConfig: s.pendingConfig, breakout: s.breakout, voice: s.voice,
             visual: visualSig,
             agenda: s.agenda, questions: s.questions, pid: pid,

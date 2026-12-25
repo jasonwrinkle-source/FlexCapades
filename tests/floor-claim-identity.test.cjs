@@ -13,3 +13,8 @@ test("item10 facilitator reads shared ratings, snapshot includes rated topics",(
  const rec=fs.readFileSync("site-tree/public_html/mcp-server/mcp-record-tools-lib.php","utf8");
  assert.match(rec,/Shared participant ratings/); assert.doesNotMatch(rec,/console-only host room has no rating profile to read/);
  assert.match(floor,/include every topic an eligible/);});
+test("item11/12 focus echo does not remount widget",()=>{
+ const live=fs.readFileSync("app/js/modules/10h55-sentinel-live-core.js","utf8");
+ const sess2=fs.readFileSync("app/js/modules/10h38-sentinel-session.js","utf8");
+ assert.match(live,/focus echo \(seq\/at\/source churn/);
+ assert.match(sess2,/same-topic focus echo/);});
