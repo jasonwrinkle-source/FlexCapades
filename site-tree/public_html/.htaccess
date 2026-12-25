@@ -43,7 +43,7 @@ RewriteRule \.(js|css)$ - [E=SX_STAMPED_ASSET:1]
 # without a manifests/<prefix>.json) fall through to the real /manifest.json
 # (Flex) exactly as before. Internal rewrite ([L], no redirect): the
 # manifest URL stays /manifest.json and the query string is preserved.
-RewriteCond %{HTTP_HOST} ^([a-z]+)\.capades\.io$ [NC]
+RewriteCond %{HTTP_HOST} ^([a-z-]+)\.capades\.io$ [NC]
 RewriteCond %{DOCUMENT_ROOT}/manifests/%1.json -f
 RewriteRule ^manifest\.json$ /manifests/%1.json [L]
 
