@@ -294,7 +294,7 @@ def stage_app_assets(staged_hosted_dir, src_app_html, build_num):
 def catalog_skin_prefixes():
     """Authoritative skin prefixes from app/js/skin-catalog.js.
 
-    SKIN_PREFIXES above is only the 22 manifest/icon skins; the broker
+    SKIN_PREFIXES above is only the 22 icon skins (manifests cover all catalog skins since 2026-12-25); the broker
     allowlist must cover every catalogued map (27), including Trip and
     Oikos, whose omission made the broker silently ignore them.
     """
@@ -423,8 +423,9 @@ def package_all(build_num, out_tar_path, src_app_html):
         manifest_files = [manifest_shared] + [
             os.path.join(manifests_dir, f) for f in os.listdir(manifests_dir) if f.endswith(".json")
         ]
-        if len(manifest_files) - 1 != len(SKIN_PREFIXES):
-            raise ValueError(f"Expected {len(SKIN_PREFIXES)} per-skin manifests, found {len(manifest_files) - 1}")
+        expected_manifests = len(catalog_skin_prefixes())
+        if len(manifest_files) - 1 != expected_manifests:
+            raise ValueError(f"Expected {expected_manifests} per-skin manifests, found {len(manifest_files) - 1}")
 
         for m_path in manifest_files:
             with open(m_path, "r", encoding="utf-8") as f:
@@ -1074,8 +1075,8 @@ def verify_all_tarball(tar_path, build_num):
 
         # Check manifests count and stamping
         skin_manifests = [n for n in names if re.match(r"^capades\.io/public_html/manifests/.*\.json$", n)]
-        if len(skin_manifests) != len(SKIN_PREFIXES):
-            raise AssertionError(f"Per-skin manifest count {len(skin_manifests)} != {len(SKIN_PREFIXES)}")
+        if len(skin_manifests) != len(catalog_skin_prefixes()):
+            raise AssertionError(f"Per-skin manifest count {len(skin_manifests)} != {len(catalog_skin_prefixes())}")
         for sm in skin_manifests:
             sm_txt = tar.extractfile(sm).read().decode("utf-8")
             if "__SX_CACHE__" in sm_txt:
