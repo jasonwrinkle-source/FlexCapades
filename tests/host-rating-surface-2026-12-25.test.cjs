@@ -144,3 +144,11 @@ test("Stager Host selection flips the open room seat to rating", () => {
     "app/js/modules/10h59-sentinel-wiring-d.js", "utf8");
   assert.match(wiring, /ownProfileIdentity: ownProfileIdentity,\n\s+pairwiseKey/);
 });
+
+test("stale persisted consoleOnly does not block host rating (1251)", () => {
+  const core = fs.readFileSync("app/js/modules/10h55-sentinel-live-core.js", "utf8");
+  assert.doesNotMatch(core, /if \(rec\.consoleOnly !== true\)/);
+  assert.match(core, /ignore stale rec\.consoleOnly/);
+  const pre = fs.readFileSync("app/js/modules/10h46b-sentinel-preregistration.js", "utf8");
+  assert.match(pre, /_rec\.consoleOnly = !on/);
+});

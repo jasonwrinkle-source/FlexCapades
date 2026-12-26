@@ -582,13 +582,15 @@
         /* Restored host rates as the pinned / leftmost Host profile
            (Jason, 2026-12-24 m92 + 2026-12-25): refresh must not demote
            the host computer to console-only even if viewing an archetype
-           tab; console-only only when explicitly rec.consoleOnly or no
-           recording profile exists (falling back to ownProfileIdentity). */
+           tab; console-only only when no recording profile exists.
+           A persisted rec.consoleOnly (room created before any profile
+           was loaded on this device/skin) must NOT block rating forever
+           once a profile exists (Jason, 2026-12-26, build 1251). */
         var hostCanRate = false;
         var hostUuid = null;
         var hostPid = null;
         var hostName = "";
-        if (rec.consoleOnly !== true) {
+        { /* derive from loaded profile, ignore stale rec.consoleOnly */
             try {
                 var store = typeof window !== "undefined" && window.FlexcapadesStore;
                 var state = typeof window !== "undefined" && window.SX && window.SX.State;

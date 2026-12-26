@@ -409,6 +409,10 @@
             rememberJoinProfilePid(pick.pid);
         }
         s.ratingParticipation = !!on;
+        try { var _rec = JSON.parse(sxLocalStore().get("sxActiveRoom.v1") || "null");
+            if (_rec && _rec.code === s.code) { _rec.consoleOnly = !on;
+                _rec.profilePid = on ? (s.roomProfilePid || _rec.profilePid || null) : null;
+                sxLocalStore().set("sxActiveRoom.v1", JSON.stringify(_rec)); } } catch (e) {}
         if (!on) {
             s.roomProfilePid = null;
             if (s.role === "host") s.hostProfilePid = null;
