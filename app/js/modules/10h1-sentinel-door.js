@@ -182,7 +182,11 @@
            console-only host seat is still one distinct person.
            Deduped if the host also holds an admitted seat. */
         var hostMember = s.hostId && s.members ? s.members[s.hostId] : null;
-        if (hostMember) {
+        /* Replacing the host seat's own identity (console-only
+           host selecting their Host profile to rate here) is
+           the same distinct person already counted above as a
+           seat: never double-count them against the cap. */
+        if (hostMember && opts.replaceSeatId !== s.hostId) {
             var hostKey = hostMember.profileUuid
                 ? "uuid:" + String(hostMember.profileUuid).toLowerCase()
                 : "seat:" + String(s.hostId);

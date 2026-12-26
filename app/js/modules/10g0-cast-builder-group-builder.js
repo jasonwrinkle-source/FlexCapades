@@ -173,6 +173,25 @@
             var sess = api && api._ui && api._ui.session;
             return sess && sess.role === "host" ? sess : null;
         }
+        /* Selecting Host in Stager while a room is open makes
+           that profile the live host seat's rating profile on
+           this device (Jason, 2026-12-25): activating the tab
+           alone left a console-only (e.g. refresh-restored)
+           host seat not rating, with no surface to rate on.
+           Sample/archetype material never records, so picking
+           one leaves the seat console-only. */
+        function rateAsHostInOpenRoom(profile) {
+            if (!profile || !profile.id || !roomShell()) return;
+            var sc = String(profile.sourceClass || "");
+            if (["archetype-reference", "catalog-sample",
+                 "local-sample", "sample-unverified",
+                 "catalog-reference", "derived-group",
+                 "archetype", "sample"].indexOf(sc) >= 0) return;
+            var api = window.SX && window.SX.sxSentinelRoom;
+            if (api && typeof api.setRatingParticipation === "function") {
+                api.setRatingParticipation(true, profile.id);
+            }
+        }
         var qrForCode = null;
         function renderRoomQr(shell) {
             var slot = panel.querySelector("[data-group-room-qr]");
@@ -1098,6 +1117,7 @@
                 var tab = document.querySelector('#profileTabs button[data-view="' + newHost.id + '"]');
                 if (tab) tab.click();
                 else if (window.FlexcapadesStore) window.FlexcapadesStore.setActiveProfileId(newHost.id);
+                rateAsHostInOpenRoom(newHost);
                 status("Host changed: " + newHost.name + " is now top — Host \u00b7 Recording as " +
                     newHost.name + (roomShell()
                         ? ". The open room announces the host-profile change; ratings already made stay on the profile that made them."
@@ -1164,6 +1184,7 @@
                 var tab2 = document.querySelector('#profileTabs button[data-view="' + hostProfileId + '"]');
                 if (tab2) tab2.click();
                 else if (window.FlexcapadesStore) window.FlexcapadesStore.setActiveProfileId(hostProfileId);
+                rateAsHostInOpenRoom(chosen || { id: hostProfileId });
                 status("Host selected: " + (chosen ? chosen.name : hostProfileId) +
                     " is now top — Host · Recording as " + (chosen ? chosen.name : hostProfileId) +
                     (roomShell() ? ". The open room announces the host-profile change; ratings already made stay on the profile that made them." : "."));

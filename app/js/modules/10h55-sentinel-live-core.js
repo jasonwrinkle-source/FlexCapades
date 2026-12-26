@@ -60,6 +60,7 @@
         var ownBreakoutGroup = deps.ownBreakoutGroup;
         var ownGhostProposal = deps.ownGhostProposal;
         var ownReasonWeights = deps.ownReasonWeights;
+        var ownProfileIdentity = deps.ownProfileIdentity;
         var pairwiseKey = deps.pairwiseKey;
         var parseFragment = deps.parseFragment;
         var postDoorState = deps.postDoorState;
@@ -555,8 +556,18 @@
         s.code = rec.code;
         s.name = rec.name || "Host";
         s.phrase = rec.phrase;
-        s.ratingParticipation = false;
-        s.profileUuid = null;
+        /* Restored host rates as the selected Host /
+           Recording-as profile (Jason, 2026-12-25): refresh
+           must not demote the host computer to console-only.
+           Console-only only when no recording profile is
+           selected (sample/none), same rule as startHost. */
+        var hostIdentity = typeof ownProfileIdentity === "function"
+            ? ownProfileIdentity() : { recording: false };
+        s.ratingParticipation = !!hostIdentity.recording;
+        s.profileUuid = hostIdentity.recording
+            ? (hostIdentity.uuid || null) : null;
+        if (hostIdentity.recording && hostIdentity.name)
+            s.name = hostIdentity.name;
         s.me = seatIdFor("host", s.code, null).id;
         s.hostId = s.me;
         var attempt = 0;
@@ -585,7 +596,7 @@
                         scopes: ["agenda", "all"],
                         veilOverrides: true },
                     questions: [], agenda: null,
-                    hostName: s.name, hostConsoleOnly: true,
+                    hostName: s.name, hostConsoleOnly: !s.ratingParticipation,
                     hostAssignment: { hostSeatId: s.me,
                         cohostSeatIds: [], seq: 1 } };
                 s.agenda = null;
@@ -635,7 +646,7 @@
                 s.info = s.info || {};
                 s.info.hostPub = pub;
                 s.info.hostName = s.name;
-                s.info.hostConsoleOnly = true;
+                s.info.hostConsoleOnly = !s.ratingParticipation;
                 s.info.questions = s.questions;
                 s.info.agenda = s.agenda;
                 s.share = defaultShareConsent();
@@ -646,8 +657,10 @@
                 s.onError = function (m) { status(m, true); };
                 var self = s.member(s.me);
                 self.name = s.name; self.admitted = true;
-                self.profileUuid = null; self.consoleOnly = true;
-                self.authority = "none";
+                self.profileUuid = s.profileUuid;
+                self.consoleOnly = !s.ratingParticipation;
+                self.authority = s.ratingParticipation
+                    ? "unverified" : "none";
                 self.share = cloneJson(s.share); self.veil = false;
                 syncRoomCapInfo(s);
                 s.startPolling();
@@ -664,7 +677,10 @@
                 restoreMcpBinding();
                 renderLive();
                 status("Room " + s.code +
-                    " restored after refresh — you are hosting again.");
+                    " restored after refresh — you are hosting again. " +
+                    (s.ratingParticipation
+                        ? "You rate as " + s.name + " on this device."
+                        : "This host device is console only — choose a Host profile in Stager to rate here."));
             }).catch(function (err) {
                 if (err && err._roomCodeTaken) {
                     ui._restoringRoom = false;

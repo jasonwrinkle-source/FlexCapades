@@ -599,6 +599,7 @@
             normalizeAgenda: normalizeAgenda, nudgeHtml: nudgeHtml, open: open,
             openPrivateCards: openPrivateCards, ownBreakoutGroup: ownBreakoutGroup,
             ownGhostProposal: ownGhostProposal, ownReasonWeights: ownReasonWeights,
+            ownProfileIdentity: ownProfileIdentity,
             pairwiseKey: pairwiseKey, parseFragment: parseFragment, postDoorState: postDoorState,
             postJoin: postJoin, queueCanonicalSend: queueCanonicalSend, randId: randId,
             readActiveRoom: readActiveRoom, reasonHighlightKey: reasonHighlightKey, relay: relay,
