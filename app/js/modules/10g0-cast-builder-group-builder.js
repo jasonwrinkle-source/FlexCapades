@@ -84,7 +84,7 @@
             'copy"></textarea>' +
             '</div></div>' +
             /* Voice setup, same section below Connect:
-               service/setup/selectors/Steward brain/BYOK.
+               service/setup/selectors/voice transport.
                Slot filled from the room api
                (voiceSetupHtml stager mode); handlers are
                document-delegated in the wire module,
@@ -93,7 +93,7 @@
             '<div data-group-voice-setup-box>' +
             '<h5 tabindex="0" data-ui-tooltip="' +
             'Requires the connected MCP LLM above. ' +
-            'Discord/LiveKit, voices, Steward brain ' +
+            'Discord/LiveKit, voices, voice transport ' +
             'incl. BYOK.">Voice setup</h5>' +
             '<div data-group-voice-setup></div>' +
             '</div></section>' +

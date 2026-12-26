@@ -1072,9 +1072,10 @@
         ["openai/gpt-5", "GPT-5 — flagship, slower/pricier"],
         ["__custom__", "BYOK — ai-keys broker keys…"]];
     function stewardModelChoice() {
-        try { return String(sxLocalStore()
-            .get("sxStewardModel") || ""); }
-        catch (e) { return ""; }
+        /* Jason 2026-12-26: brain out of default path.
+           Always "" (no brain) regardless of any stored
+           pick; stored pick + generation code dormant. */
+        return "";
     }
     function setStewardModelChoice(m) {
         var s = String(m || "").trim().slice(0, 120);

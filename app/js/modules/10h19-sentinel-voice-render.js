@@ -538,8 +538,8 @@
                     ? s : { role: "host" }) +
                   (!s || s.role !== "host"
                     ? ' <span data-room-voice-stager-note ' +
-                      'role="status">Voices and Steward brain ' +
-                      '(BYOK) save on this device now; ' +
+                      'role="status">Voices save on this ' +
+                      'device now; ' +
                       'Save/Enable LiveKit need a started ' +
                       'room.</span>' : "")
                 : "") +
@@ -615,8 +615,21 @@
         .catch(function () { done("down"); });
     }
     function stewardModelHtml(s) {
-        if (!s || s.role !== "host" || !STEWARD_MODELS)
-            return "";
+        /* Jason 2026-12-26 12:29-12:30 CST: rip the
+           Steward brain out of the UI/default path.
+           Steward is voice transport (ears/mouth) plus
+           dumb fallback waker only; the facilitator is
+           the one AI. Brain code below stays dormant,
+           reactivatable if MCP events support fails. */
+        if (!s || s.role !== "host") return "";
+        return ' <span data-room-steward-transport-note ' +
+            'data-room-voice-shared-controls role="status">' +
+            '<strong>Steward: voice transport</strong> ' +
+            'Ears and mouth for the facilitator, plus ' +
+            'fallback wake relay. No separate brain, ' +
+            'provider, model, or key — the facilitator ' +
+            'is the one AI in the room.</span>';
+        if (!STEWARD_MODELS) return "";
         var cur = stewardModelChoice();
         var known = STEWARD_MODELS.some(function (m) {
             return m[0] === cur; });
@@ -762,8 +775,7 @@
             ' <span data-room-voice-setup-hint ' +
             'data-ui-tooltip="LiveKit connection/host key, ' +
             'Facilitator + Steward voice selectors, and ' +
-            'Steward brain incl. BYOK provider/model and ' +
-            'Manage AI key.">Setup &amp; voices: Stager ' +
+            'voice transport for the facilitator.">Setup &amp; voices: Stager ' +
             '\u2192 Voice setup</span></span>';
     }
     function voiceHtml(s, surface) {
