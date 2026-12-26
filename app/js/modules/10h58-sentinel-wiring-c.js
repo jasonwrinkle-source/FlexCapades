@@ -97,11 +97,12 @@
             applyDecisionUpdateAsHost = scope.applyDecisionUpdateAsHost,
             forgetVoiceHostKey = scope.forgetVoiceHostKey,
             setVoiceRemember = scope.setVoiceRemember, setupVoice = scope.setupVoice,
-            applyServerClock = scope.applyServerClock, bringAllLive = scope.bringAllLive,
-            relayAgendaClock = scope.relayAgendaClock,
+            applyServerClock = scope.applyServerClock, toggleAgendaClock = scope.toggleAgendaClock,
+            bringAllLive = scope.bringAllLive, relayAgendaClock = scope.relayAgendaClock,
             applyReviewNavGesture = scope.applyReviewNavGesture,
             handleAgendaControlClick = scope.handleAgendaControlClick,
-            aiFocusTopic = scope.aiFocusTopic, LOST_CUE_COOLDOWN_MS = scope.LOST_CUE_COOLDOWN_MS,
+            aiFocusTopic = scope.aiFocusTopic, cueFacilitatorBind = scope.cueFacilitatorBind,
+            LOST_CUE_COOLDOWN_MS = scope.LOST_CUE_COOLDOWN_MS,
             leaveVoiceRoom = scope.leaveVoiceRoom, privateMixPriority = scope.privateMixPriority,
             queueTypedAsk = scope.queueTypedAsk, recordVoiceConsent = scope.recordVoiceConsent,
             setVoiceMic = scope.setVoiceMic, validVoicePass = scope.validVoicePass,
@@ -153,9 +154,7 @@
             acceptRoomComment: function () { return scope.acceptRoomComment.apply(null, arguments); },
             acceptTabletop: acceptTabletop, admissionGate: admissionGate,
             advance: function () { return scope.advance.apply(null, arguments); },
-            agendaClockControl: agendaClockControl,
-            toggleAgendaClock: function () { return scope.toggleAgendaClock.apply(null, arguments); },
-            agendaQuestions: agendaQuestions,
+            agendaClockControl: agendaClockControl, agendaQuestions: agendaQuestions,
             agendaStepForTopic: agendaStepForTopic, applyCarrybackAsHost: applyCarrybackAsHost,
             applyDecisionAsHost: applyDecisionAsHost,
             applyFlowAsFacilitator: function () { return applyFlowAsFacilitator.apply(null, arguments); },
@@ -164,7 +163,7 @@
             applyHostAssignment: function () { return scope.applyHostAssignment.apply(null, arguments); },
             applyPackUpdate: function () { return applyPackUpdate.apply(null, arguments); },
             applyPauseRequest: function () { return scope.applyPauseRequest.apply(null, arguments); },
-            applyServerClock: applyServerClock,
+            applyServerClock: applyServerClock, toggleAgendaClock: toggleAgendaClock,
             breakoutActive: breakoutActive, breakoutGroupFor: breakoutGroupFor,
             breakoutWithMember: breakoutWithMember, breakoutWithoutMember: breakoutWithoutMember,
             moveBreakoutMember: moveBreakoutMember, bringAllLive: bringAllLive,
@@ -502,8 +501,8 @@
             refreshExpectedGroupToRoom: function () { return scope.refreshExpectedGroupToRoom.apply(null, arguments); },
             refreshJoinProfilePicker: refreshJoinProfilePicker,
             rejectMember: function () { return scope.rejectMember.apply(null, arguments); },
-            rejectPendingConfig: rejectPendingConfig,
-            releaseTalkVoice: releaseTalkVoice, rememberJoinProfilePid: rememberJoinProfilePid,
+            rejectPendingConfig: rejectPendingConfig, releaseTalkVoice: releaseTalkVoice,
+            rememberJoinProfilePid: rememberJoinProfilePid,
             removeRoomPerson: function () { return scope.removeRoomPerson.apply(null, arguments); },
             renderLive: function () { return scope.renderLive.apply(null, arguments); },
             resolveSyncConflict: resolveSyncConflict, respondPrivacyText: respondPrivacyText,
@@ -607,13 +606,11 @@
             applyReasonHighlightsAsHost: function () { return scope.applyReasonHighlightsAsHost.apply(null, arguments); },
             applyRoomConfig: applyRoomConfig, breakoutActive: breakoutActive,
             clearMcpBinding: function () { return scope.clearMcpBinding.apply(null, arguments); },
-            collectAgenda: collectAgenda,
-            cueFacilitatorBind: function () { return scope.cueFacilitatorBind.apply(null, arguments); },
-            configNeedsAllow: configNeedsAllow,
+            collectAgenda: collectAgenda, configNeedsAllow: configNeedsAllow,
             configSummaryText: configSummaryText,
             consoleIdentity: function () { return scope.consoleIdentity.apply(null, arguments); },
-            copyTextWithFallback: copyTextWithFallback, currentRoomConfig: currentRoomConfig,
-            dispatchGhostAsHost: dispatchGhostAsHost,
+            copyTextWithFallback: copyTextWithFallback, cueFacilitatorBind: cueFacilitatorBind,
+            currentRoomConfig: currentRoomConfig, dispatchGhostAsHost: dispatchGhostAsHost,
             dispatchPrivateAnswerAsHost: function () { return scope.dispatchPrivateAnswerAsHost.apply(null, arguments); },
             dispatchTabletopAsHost: dispatchTabletopAsHost,
             echoWorkerFacilitatorLines: echoWorkerFacilitatorLines,
@@ -680,7 +677,9 @@
         startMcpPolling = _sentinelMcpBindingApi.startMcpPolling,
         stopMcpPolling = _sentinelMcpBindingApi.stopMcpPolling,
         closeMcpBindingServer = _sentinelMcpBindingApi.closeMcpBindingServer,
-        stopMcpBinding = _sentinelMcpBindingApi.stopMcpBinding;
+        stopMcpBinding = _sentinelMcpBindingApi.stopMcpBinding,
+        reportHostSkinSwitch = _sentinelMcpBindingApi.reportHostSkinSwitch,
+        disconnectFacilitator = _sentinelMcpBindingApi.disconnectFacilitator;
 
         /* Publish this stage's names into the shared scope. */
         scope.Session = Session; scope.directOnly = directOnly; scope.directPeer = directPeer;
@@ -771,9 +770,10 @@
         scope.applyMcpEvent = applyMcpEvent; scope.mcpExpired = mcpExpired;
         scope.pollMcpOnce = pollMcpOnce; scope.startMcpPolling = startMcpPolling;
         scope.stopMcpPolling = stopMcpPolling; scope.closeMcpBindingServer = closeMcpBindingServer;
-        scope.stopMcpBinding = stopMcpBinding; scope._sentinelSession = _sentinelSession;
-        scope._sentinelSessionApi = _sentinelSessionApi; scope._sentinelConfig = _sentinelConfig;
-        scope._sentinelConfigApi = _sentinelConfigApi;
+        scope.stopMcpBinding = stopMcpBinding; scope.reportHostSkinSwitch = reportHostSkinSwitch;
+        scope.disconnectFacilitator = disconnectFacilitator;
+        scope._sentinelSession = _sentinelSession; scope._sentinelSessionApi = _sentinelSessionApi;
+        scope._sentinelConfig = _sentinelConfig; scope._sentinelConfigApi = _sentinelConfigApi;
         scope._sentinelProfileSync = _sentinelProfileSync;
         scope._sentinelProfileSyncApi = _sentinelProfileSyncApi;
         scope._sentinelCollectAgenda = _sentinelCollectAgenda;

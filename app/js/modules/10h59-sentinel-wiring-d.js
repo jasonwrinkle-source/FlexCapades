@@ -271,6 +271,8 @@
         pendingDeviceClaims = _sentinelBuildUiDeviceApi.pendingDeviceClaims,
         enrollPendingDevice = _sentinelBuildUiDeviceApi.enrollPendingDevice,
         authenticateThisDevice = _sentinelBuildUiDeviceApi.authenticateThisDevice,
+        devicePerson = _sentinelBuildUiDeviceApi.devicePerson,
+        enrollDevicePerson = _sentinelBuildUiDeviceApi.enrollDevicePerson,
         deviceAuthText = _sentinelBuildUiDeviceApi.deviceAuthText,
         signDeviceAuth = _sentinelBuildUiDeviceApi.signDeviceAuth,
         verifyDeviceAuth = _sentinelBuildUiDeviceApi.verifyDeviceAuth,
@@ -680,9 +682,9 @@
         scope.roomShellState = roomShellState; scope.roomSessionState = roomSessionState;
         scope.leftRoomCode = leftRoomCode; scope.pendingDeviceClaims = pendingDeviceClaims;
         scope.enrollPendingDevice = enrollPendingDevice;
-        scope.authenticateThisDevice = authenticateThisDevice;
-        scope.deviceAuthText = deviceAuthText; scope.signDeviceAuth = signDeviceAuth;
-        scope.verifyDeviceAuth = verifyDeviceAuth;
+        scope.authenticateThisDevice = authenticateThisDevice; scope.devicePerson = devicePerson;
+        scope.enrollDevicePerson = enrollDevicePerson; scope.deviceAuthText = deviceAuthText;
+        scope.signDeviceAuth = signDeviceAuth; scope.verifyDeviceAuth = verifyDeviceAuth;
         scope.RECIPIENT_IDENTITY_KEY = RECIPIENT_IDENTITY_KEY;
         scope._recipientIdentityPromise = _recipientIdentityPromise;
         scope.recipientIdentity = recipientIdentity; scope.keyCodeOf = keyCodeOf;
@@ -703,13 +705,12 @@
         scope.applyReasonHighlightsAsHost = applyReasonHighlightsAsHost;
         scope.focusTopic = focusTopic;
         scope.queuePendingReasonHighlights = queuePendingReasonHighlights;
-        scope.drainPendingReasonHighlights = drainPendingReasonHighlights;
-        scope.advance = advance; scope.rejectMember = rejectMember;
-        scope.removeRoomPerson = removeRoomPerson; scope.useRoomWindow = useRoomWindow;
-        scope.verifyRoomWindow = verifyRoomWindow; scope.closeRoom = closeRoom;
-        scope.leaveRoom = leaveRoom; scope.postSharePayload = postSharePayload;
-        scope.sendShareSnapshot = sendShareSnapshot; scope.setSharing = setSharing;
-        scope.normalizeRoomComment = normalizeRoomComment;
+        scope.drainPendingReasonHighlights = drainPendingReasonHighlights; scope.advance = advance;
+        scope.rejectMember = rejectMember; scope.removeRoomPerson = removeRoomPerson;
+        scope.useRoomWindow = useRoomWindow; scope.verifyRoomWindow = verifyRoomWindow;
+        scope.closeRoom = closeRoom; scope.leaveRoom = leaveRoom;
+        scope.postSharePayload = postSharePayload; scope.sendShareSnapshot = sendShareSnapshot;
+        scope.setSharing = setSharing; scope.normalizeRoomComment = normalizeRoomComment;
         scope.forwardCommentToMcp = forwardCommentToMcp;
         scope.flushCommentsToMcp = flushCommentsToMcp; scope.acceptRoomComment = acceptRoomComment;
         scope.sendRoomComment = sendRoomComment; scope.relayPrivateAsk = relayPrivateAsk;

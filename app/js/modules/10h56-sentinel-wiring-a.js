@@ -431,8 +431,8 @@
             agendaClockVoice: agendaClockVoice, agendaOrderedTopicIds: agendaOrderedTopicIds,
             agendaPreviewState: agendaPreviewState,
             agendaSessionElapsedSec: agendaSessionElapsedSec,
-            agendaStepForTopic: agendaStepForTopic,
-            breakoutActive: breakoutActive, clearAgendaPreview: clearAgendaPreview,
+            agendaStepForTopic: agendaStepForTopic, breakoutActive: breakoutActive,
+            clearAgendaPreview: clearAgendaPreview,
             directPeer: function () { return scope.directPeer.apply(null, arguments); },
             displayedTopicId: displayedTopicId,
             focusTopic: function () { return scope.focusTopic.apply(null, arguments); },
@@ -440,10 +440,10 @@
             isCohost: function () { return scope.isCohost.apply(null, arguments); },
             ownBreakoutGroup: ownBreakoutGroup, pairwiseKey: pairwiseKey,
             previewAgendaTopic: previewAgendaTopic,
+            sendNudge: function () { return scope.sendNudge.apply(null, arguments); },
             recordAgendaSignal: recordAgendaSignal, reviewDeck: reviewDeck,
             reviewNavGesture: reviewNavGesture,
             sendCohostIntent: function () { return scope.sendCohostIntent.apply(null, arguments); },
-            sendNudge: function () { return scope.sendNudge.apply(null, arguments); },
             tallyAgendaSignals: tallyAgendaSignals,
             topicLabel: function () { return scope.topicLabel.apply(null, arguments); },
             relay: relay
@@ -658,18 +658,15 @@
         scope.providerDegradeHtml = providerDegradeHtml;
         scope.noteProviderDegrade = noteProviderDegrade; scope.agentCapMeta = agentCapMeta;
         scope.agentCapStale = agentCapStale; scope.agendaIsHostActor = agendaIsHostActor;
-        scope.agendaStepLabel = agendaStepLabel;
-        scope.agendaPreviewOpts = agendaPreviewOpts;
+        scope.agendaStepLabel = agendaStepLabel; scope.agendaPreviewOpts = agendaPreviewOpts;
         scope.agendaClockResetHtml = agendaClockResetHtml;
         scope.relayAgendaClock = relayAgendaClock;
         scope.agendaClockFromVoice = agendaClockFromVoice;
-        scope.resetAgendaClock = resetAgendaClock;
+        scope.cueFacilitatorBind = cueFacilitatorBind; scope.toggleAgendaClock = toggleAgendaClock;
+        scope.pauseAgendaClock = pauseAgendaClock; scope.resetAgendaClock = resetAgendaClock;
         scope.suggestTopicToFacilitator = suggestTopicToFacilitator;
-        scope.cueFacilitatorBind = cueFacilitatorBind;
-        scope.toggleAgendaClock = toggleAgendaClock;
-        scope.pauseAgendaClock = pauseAgendaClock; scope.aiFocusTopic = aiFocusTopic;
-        scope.sendAgendaSignal = sendAgendaSignal; scope.bringAllLive = bringAllLive;
-        scope.applyReviewNavGesture = applyReviewNavGesture;
+        scope.aiFocusTopic = aiFocusTopic; scope.sendAgendaSignal = sendAgendaSignal;
+        scope.bringAllLive = bringAllLive; scope.applyReviewNavGesture = applyReviewNavGesture;
         scope.handleAgendaControlClick = handleAgendaControlClick;
         scope.agendaElapsedSec = agendaElapsedSec; scope.serverClockStepAt = serverClockStepAt;
         scope.clockStepsMetadata = clockStepsMetadata; scope.relayClock = relayClock;
