@@ -155,6 +155,31 @@ class El {
     return 264;
   }
   get offsetWidth() { return this.clientWidth; }
+  // Canvas stub for polygon/radar shapes: records stroke
+  // style/width and arc (handle) calls so tests can observe
+  // which flank the stage emphasises after a selector switch.
+  getContext() {
+    if (!this._ctx) {
+      const ops = this._ctxOps = [];
+      const ctx = {
+        lineWidth: 1, strokeStyle: "", fillStyle: "", globalAlpha: 1,
+        clearRect() {}, beginPath() {}, moveTo() {}, lineTo() {},
+        closePath() {}, fill() {}, save() {}, restore() {}, clip() {},
+        drawImage() {}, fillRect() {}, strokeRect() {}, setLineDash() {},
+        putImageData() {},
+        createImageData(w, h) {
+          return { width: w, height: h, data: new Uint8ClampedArray(w * h * 4) };
+        },
+        stroke() {
+          ops.push({ op: "stroke", lineWidth: ctx.lineWidth,
+                     strokeStyle: ctx.strokeStyle });
+        },
+        arc(x, y, r) { ops.push({ op: "arc", x, y, r }); },
+      };
+      this._ctx = ctx;
+    }
+    return this._ctx;
+  }
   getBoundingClientRect() {
     const cls = this.classList;
     if (cls.contains("pw-xs-track")) {

@@ -493,8 +493,14 @@ function render(container, topic, topicId, state, opts) {
      respond to taps and drags, the other flank stays visible
      but locked. Touch proximity NEVER switches the selection
      (the old nearest-puck / alternate-on-coincident picks are
-     gone). */
+     gone). ONE selector only, the smaller centred form, on
+     every shape (Jason 2026-12-25): the duplicate larger
+     full-width selector and the radar stage's own second
+     selector are both gone — the radar reads this same
+     selection directly, so there is nothing to keep in sync
+     but the redraw. */
   var selectedFlank = "advocacy";
+  var shapeRedraw = null;
   function applyFlankSelection() {
     root.setAttribute("data-selected-flank", selectedFlank);
     root.querySelectorAll("[data-flank-select]").forEach(function (b) {
@@ -522,19 +528,17 @@ function render(container, topic, topicId, state, opts) {
     root.querySelectorAll('input[type="range"][data-flank]').forEach(function (input) {
       input.disabled = input.getAttribute("data-flank") !== selectedFlank;
     });
-    root.querySelectorAll("[data-mode]").forEach(function (b) {
-      b.setAttribute("aria-checked",
-        b.getAttribute("data-mode") === selectedFlank ? "true" : "false");
-    });
   }
   function setSelectedFlank(flank) {
     if (flank !== "advocacy" && flank !== "receptivity") return;
     selectedFlank = flank;
     applyFlankSelection();
-    /* Radar mode is the same selection, not a second one. */
-    var modeBtn = root.querySelector('[data-mode="' + flank + '"]');
-    if (modeBtn && modeBtn.getAttribute("aria-checked") !== "true") modeBtn.click();
-    applyFlankSelection();
+    /* Radar sync: the polygon stage has no selector of its
+       own; it draws the selected flank's handles/emphasis
+       from selectedFlank, so switching redraws it at once —
+       the handles move to the newly selected flank without
+       waiting for a drag. */
+    if (shapeRedraw) shapeRedraw();
   }
   root.querySelectorAll("[data-flank-select]").forEach(function (b) {
     b.addEventListener("click", function () {
@@ -1359,12 +1363,10 @@ function render(container, topic, topicId, state, opts) {
     /* Polygon stage: equilateral triangle / regular radar polygon /
        compass square, centred — never stretched full-width. */
     var W = 540, H = shape === "triangle" ? 380 : 400;
+    /* No flank selector in the stage (Jason 2026-12-25): the
+       one smaller sticky selector above the shape serves
+       radar/diamond too; a second one here was the duplicate. */
     host.innerHTML =
-      (isRadar
-        ? '<div class="pw-shape-mode" role="radiogroup" aria-label="Flank being edited">' +
-          '<button type="button" role="radio" data-mode="advocacy" aria-checked="true">● ' + esc(flankLabels.advocacy) + '</button>' +
-          '<button type="button" role="radio" data-mode="receptivity" aria-checked="false">○ ' + esc(flankLabels.receptivity) + '</button></div>'
-        : "") +
       '<div class="pw-stage"><canvas width="' + W + '" height="' + H + '"></canvas>' +
       '<div class="pw-shape-hit" aria-hidden="true"></div>' +
       poles.map(function (p, i) {
@@ -1400,20 +1402,11 @@ function render(container, topic, topicId, state, opts) {
       receptivity: host.querySelector(".pw-ghost-puck-rec")
     };
     var readout = host.querySelector('[data-pw="shape-readout"]');
-    var mode = "advocacy";
     if (isRadar) {
+      /* Radar handles are drawn on the canvas for the sticky
+         selected flank; the DOM pucks stay hidden. */
       puckEls.advocacy.hidden = true;
       puckEls.receptivity.hidden = true;
-      host.querySelectorAll("[data-mode]").forEach(function (b) {
-        b.addEventListener("click", function () {
-          mode = b.getAttribute("data-mode");
-          if (selectedFlank !== mode) { selectedFlank = mode; applyFlankSelection(); }
-          host.querySelectorAll("[data-mode]").forEach(function (x) {
-            x.setAttribute("aria-checked", x === b ? "true" : "false");
-          });
-          draw();
-        });
-      });
     }
 
     /* Geometry, mirroring the app: triangle vertices from
@@ -1595,10 +1588,10 @@ function render(container, topic, topicId, state, opts) {
         });
         ctx.closePath();
         if (f[1]) { ctx.fillStyle = f[1]; ctx.fill(); }
-        ctx.lineWidth = mode === f[0] ? 2.4 : 1.4;
+        ctx.lineWidth = selectedFlank === f[0] ? 2.4 : 1.4;
         ctx.strokeStyle = f[2];
         ctx.stroke();
-        if (mode === f[0]) {
+        if (selectedFlank === f[0]) {
           V.forEach(function (v, k) {
             var s = clamp(st.vals[k], -100, 100) / 100;
             ctx.beginPath();
@@ -1817,6 +1810,9 @@ function render(container, topic, topicId, state, opts) {
       });
     }
     shapeGhostDraw = function () { draw(); };
+    /* The sticky selector's radar sync hook (see
+       setSelectedFlank): switching flank redraws the stage. */
+    shapeRedraw = function () { draw(); };
     function draw(dragPoint) {
       ctx.clearRect(0, 0, W, H);
       var V = shape === "triangle" ? drawTriangle() : isRadar ? drawRadar() : drawCompass();
@@ -1885,7 +1881,7 @@ function render(container, topic, topicId, state, opts) {
       } else if (isRadar) {
         var RV = radarVertices(), v = RV[drag.vertex];
         var dot = (pt.x - v.cx) * Math.cos(v.angle) + (pt.y - v.cy) * Math.sin(v.angle);
-        shapeState[mode].vals[drag.vertex] = clamp(Math.round(dot / v.r * 100), -100, 100);
+        shapeState[drag.flank].vals[drag.vertex] = clamp(Math.round(dot / v.r * 100), -100, 100);
         draw();
       } else {
         var sq = compassSquare();
@@ -1908,15 +1904,14 @@ function render(container, topic, topicId, state, opts) {
          to the other puck never switches it. */
       var flank = selectedFlank;
       if (isRadar) {
-        mode = selectedFlank;
         var V = radarVertices();
         var best = 0, bestD = Infinity;
         V.forEach(function (v, k) {
-          var s = clamp(shapeState[mode].vals[k], -100, 100) / 100;
+          var s = clamp(shapeState[flank].vals[k], -100, 100) / 100;
           var d = Math.hypot(pt.x - (v.cx + (v.x - v.cx) * s), pt.y - (v.cy + (v.y - v.cy) * s));
           if (d < bestD) { bestD = d; best = k; }
         });
-        drag = { id: e.pointerId, vertex: best, outside: false };
+        drag = { id: e.pointerId, flank: flank, vertex: best, outside: false };
       } else {
         drag = { id: e.pointerId, flank: flank, outside: false };
       }

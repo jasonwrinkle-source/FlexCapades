@@ -3,6 +3,10 @@
 // rating gestures never trigger topic swipes, persistent Return to
 // Live while browsing away, intensity pucks cross without snap-back,
 // single-pole puck centres on the bar centreline clamped to track.
+// Item 3 (Jason 2026-12-25): ONE smaller sticky selector on every
+// shape — the duplicate larger full-width form and the radar
+// stage's second selector are gone; radar syncs to the sticky
+// selection (handles/emphasis redraw on switch, no drag needed).
 "use strict";
 const test = require("node:test");
 const assert = require("node:assert/strict");
@@ -93,4 +97,95 @@ test("selector + locked styling present", () => {
   assert.ok(css.includes(".pw-flank-locked{opacity:.55}"));
   assert.ok(css.includes("pointer-events:none;cursor:default"),
     "locked pucks take no pointer events");
+});
+
+test("one smaller selector only: no duplicate larger or radar selector", () => {
+  assert.ok(!js.includes("data-mode"), "radar stage selector removed");
+  assert.ok(!js.includes("pw-shape-mode"), "no second selector markup");
+  assert.ok(!css.includes(".pw-shape-mode"), "no second selector styling");
+  assert.ok(!css.includes(".pw-flank-select button{flex:1"),
+    "larger full-width form removed");
+  assert.ok(!css.includes(".pw-flank-select button{flex:1;min-height:44px}"),
+    "smaller centred form kept (base button height, label width)");
+});
+
+function flankStrokes(ops) {
+  // Radar flank outlines: advocacy green, receptivity blue;
+  // the selected flank strokes thicker (2.4) with handles.
+  const adv = ops.filter((o) => o.op === "stroke" && o.strokeStyle === "#3da874");
+  const rec = ops.filter((o) => o.op === "stroke" && o.strokeStyle === "#38bdf8");
+  return { adv: adv.at(-1), rec: rec.at(-1) };
+}
+
+test("diamond/radar: single sticky selector, radar syncs on switch", async () => {
+  const topic = {
+    id: "xdi0001", name: "Diamond topic", widget: "diamond",
+    poles: ["a", "b", "c", "d"].map((k) => ({ key: k, label: k.toUpperCase() })),
+    question: "Diamond?",
+  };
+  const h = await mountSingle(WIDGET, {
+    topic,
+    mountOpts: {
+      advPoles: "a:80,b:40,c:0,d:20", recPoles: "a:10,b:20,c:30,d:40",
+      advApp: 100, recApp: 100,
+    },
+  });
+  assert.equal(h.root.querySelectorAll("[data-flank-select]").length, 2,
+    "exactly one Advocacy/Receptivity selector (two buttons)");
+  assert.equal(h.root.querySelectorAll("[data-mode]").length, 0,
+    "no duplicate radar selector");
+  assert.equal(h.root.querySelectorAll(".pw-shape-mode").length, 0);
+  const canvas = h.root.querySelector("canvas");
+  assert.ok(canvas, "radar canvas rendered");
+  let s = flankStrokes(canvas._ctxOps);
+  assert.equal(s.adv.lineWidth, 2.4, "advocacy emphasised first");
+  assert.equal(s.rec.lineWidth, 1.4);
+  // Switch via the one sticky selector: radar redraws at once.
+  const mark = canvas._ctxOps.length;
+  h.root.querySelector('[data-flank-select="receptivity"]')
+    .dispatch("click", {});
+  assert.equal(h.root.getAttribute("data-selected-flank"), "receptivity");
+  assert.equal(h.root.querySelector('[data-flank-select="receptivity"]')
+    .getAttribute("aria-checked"), "true");
+  assert.ok(canvas._ctxOps.length > mark,
+    "switch redraws the radar without a drag");
+  s = flankStrokes(canvas._ctxOps.slice(mark));
+  assert.equal(s.rec.lineWidth, 2.4, "receptivity handles/emphasis now");
+  assert.equal(s.adv.lineWidth, 1.4, "advocacy locked flank de-emphasised");
+  // Intensity inputs follow the same selection.
+  assert.equal(h.root.querySelector('[data-intensity="advocacy"]').disabled, true);
+  assert.equal(h.root.querySelector('[data-intensity="receptivity"]').disabled, false);
+  // And back.
+  const mark2 = canvas._ctxOps.length;
+  h.root.querySelector('[data-flank-select="advocacy"]')
+    .dispatch("click", {});
+  s = flankStrokes(canvas._ctxOps.slice(mark2));
+  assert.equal(s.adv.lineWidth, 2.4);
+  assert.equal(s.rec.lineWidth, 1.4);
+});
+
+test("single + star-radar: same one sticky selector, no duplicate", async () => {
+  const single = await mountSingle(WIDGET, {
+    mountOpts: { adv: 0, advApp: 0, rec: 0, recApp: 0 },
+  });
+  assert.equal(single.root.querySelectorAll("[data-flank-select]").length, 2);
+  assert.equal(single.root.querySelectorAll("[data-mode]").length, 0);
+  const star = await mountSingle(WIDGET, {
+    topic: {
+      id: "xst0001", name: "Star topic", widget: "star-radar",
+      poles: ["a", "b", "c", "d", "e"].map((k) => ({ key: k, label: k.toUpperCase() })),
+      question: "Star?",
+    },
+    mountOpts: {
+      advPoles: "a:50,b:50,c:50,d:50,e:50",
+      recPoles: "a:20,b:20,c:20,d:20,e:20", advApp: 100, recApp: 100,
+    },
+  });
+  assert.equal(star.root.querySelectorAll("[data-flank-select]").length, 2,
+    "radar family keeps the one sticky selector");
+  assert.equal(star.root.querySelectorAll("[data-mode]").length, 0);
+  star.root.querySelector('[data-flank-select="receptivity"]')
+    .dispatch("click", {});
+  const s = flankStrokes(star.root.querySelector("canvas")._ctxOps);
+  assert.equal(s.rec.lineWidth, 2.4, "star-radar syncs to sticky selection");
 });
