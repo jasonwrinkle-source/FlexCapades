@@ -735,12 +735,24 @@ function cap_speech_sync_state(array $room): array {
            but invisible in the facilitator text chat. Carry the
            recent spoken lines in speech_sync so every room_status
            sync shows the exchange, not just counts. */
+        /* CHATGPT-2026-12-26-VOICE-1640: a rejected speech event
+           must carry WHY (host ack slug, e.g.
+           discord-selected-livekit-bridge-off), never a bare
+           rejected the facilitator cannot act on. */
+        $rejReason = null;
+        if (is_string($decision) && str_starts_with($decision, 'rejected-')) {
+            $rejReason = substr($decision, strlen('rejected-'));
+        } elseif ($decision === 'reject' || $decision === 'superseded') {
+            $rejReason = cap_decision_reason($room, $event['seq'] ?? '')
+                ?? $decision;
+        }
         $recent[] = ['seq' => (int)($event['seq'] ?? 0),
             'text' => (string)($event['speech']['text'] ?? ''),
             'state' => $decision === 'approve'
                 ? 'queued_on_host_device'
                 : ($decision === null
                     ? 'posted_pending_host_ack' : 'rejected'),
+            'rejection_reason' => $rejReason,
             'at' => $event['at'] ?? null];
     }
     $recent = array_slice($recent, -10);
@@ -751,8 +763,17 @@ function cap_speech_sync_state(array $room): array {
         elseif ($decision === null) $state = 'posted_pending_host_ack';
         else $state = 'rejected';
     }
+    $latestReason = ($state === 'rejected' && $recent !== [])
+        ? ($recent[count($recent) - 1]['rejection_reason'] ?? null)
+        : null;
     return ['state' => $state, 'posted_count' => $posted,
         'queued_count' => $queued, 'rejected_count' => $rejected,
+        'reason' => $state === 'rejected'
+            ? 'host device rejected the speech: '
+                . ($latestReason ?? 'no reason recorded')
+                . ' — the words were not spoken; facilitate in text or have the host switch voice scope live (livekit enables speak_to_room)'
+            : null,
+        'rejection_reason' => $latestReason,
         'latest_seq' => $latest['seq'] ?? null,
         'recent_spoken' => $recent,
         'heard_proof' => false];

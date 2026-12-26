@@ -713,6 +713,9 @@ function tool_speak_to_room(string $name, array $args, array $auth): array {
     if (cap_is_adult_skin($room['skin'] ?? null)) {
         cap_require_adult_room_binding($args['room_binding'], (string)$room['skin']);
     }
+    if (cap_room_voice_scope($room) === 'discord') {
+        throw new RuntimeException('voice_scope is discord: speak_to_room has no speech path in this room — it rides the host-device LiveKit bridge, and the Discord Steward is stopped, so nothing would speak these words in Discord (rejection reason: discord-selected-livekit-bridge-off). Facilitate in text; participants talk in the Discord channel themselves. The host can switch voice scope live to livekit in Stager/Session, then re-read room_status voice_scope before speaking.');
+    }
     if (cap_room_voice_scope($room) === 'local') {
         throw new RuntimeException('voice_scope is local (Local only): speak_to_room is forbidden in this room — no Discord or LiveKit worker hears or speaks here. Facilitate in text; the host can switch voice scope live in Stager/Session, then re-read room_status voice_scope before speaking.');
     }
@@ -757,6 +760,9 @@ function tool_director_steer(string $name, array $args, array $auth): array {
     $room = $resolved['room'];
     if (cap_is_adult_skin($room['skin'] ?? null)) {
         cap_require_adult_room_binding($args['room_binding'], (string)$room['skin']);
+    }
+    if (cap_room_voice_scope($room) === 'discord') {
+        throw new RuntimeException('voice_scope is discord: there is no Steward to steer in this room — the Discord Steward is stopped, so steering would queue silently for a worker that never polls. Facilitate in text; the host can switch voice scope live to livekit in Stager/Session, then re-read room_status voice_scope.');
     }
     if (cap_room_voice_scope($room) === 'local') {
         throw new RuntimeException('voice_scope is local (Local only): there is no Steward to steer in this room. Facilitate in text; the host can switch voice scope live in Stager/Session, then re-read room_status voice_scope.');

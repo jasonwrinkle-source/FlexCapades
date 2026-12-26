@@ -320,11 +320,18 @@ function cap_voice_scope_state(array $room): array {
         'previous_voice_scope' => $room['voice_scope_previous'] ?? null,
         'changed_at' => $room['voice_scope_changed_at'] ?? null,
         'config_revision' => (int)($room['config_revision'] ?? 0),
-        'speak_to_room_allowed' => $scope !== 'local',
-        'steward_allowed' => $scope !== 'local',
+        /* CHATGPT-2026-12-26-VOICE-1640: speak_to_room rides the
+           host-device LiveKit bridge only. Discord scope has no
+           speech path while the Steward bots are stopped (Jason
+           order 2026-12-22) — say so here and refuse server-side
+           with the reason, never accept-then-silently-reject. */
+        'speak_to_room_allowed' => $scope === 'livekit',
+        'steward_allowed' => $scope === 'livekit',
         'instruction' => $scope === 'local'
             ? 'LOCAL ONLY: do not call speak_to_room and do not use any Steward/Discord/LiveKit voice path; facilitate in text. Re-read room_status voice_scope before any voice action — the host may switch it live in the same room.'
-            : 'Voice scope is ' . $scope . ': speak_to_room and the ' . $scope . ' Steward/worker path are enabled for this room. Re-read room_status voice_scope before any voice action — the host may switch it live, and local forbids both.',
+            : ($scope === 'discord'
+                ? 'DISCORD scope: the Discord Steward is stopped, so speak_to_room has no speech path in this room and is refused server-side with that reason; do not call it or director_steer. Facilitate in text; participants talk in the Discord channel themselves. The host may switch voice scope live to livekit, which enables speak_to_room — re-read room_status voice_scope before any voice action.'
+                : 'Voice scope is livekit: speak_to_room and the LiveKit Steward/worker path are enabled for this room. Re-read room_status voice_scope before any voice action — the host may switch it live, and local/discord forbid speak_to_room.'),
     ];
 }
 
