@@ -353,6 +353,9 @@
         ui._voiceTransport = next;
         ui._voiceJoinError = null;
         ui._facilitatorVoiceError = null;
+        if (next === "discord") {
+            restoreDiscordInvite(ui.session && ui.session.code);
+        }
         if (next !== "discord") {
             ui._discordState = null;
             ui._discordInvite = null;
@@ -389,6 +392,9 @@
             var sess = ui.session;
             if (sess.info) {
                 sess.info.voiceScope = next;
+                if (next === "discord" && ui._discordInvite && ui._discordInvite.url) {
+                    sess.info.discordInvite = ui._discordInvite;
+                }
                 if (sess.key && sess.code)
                     sess.post("info", sess.info)
                         .catch(function () { return null; });
@@ -507,6 +513,35 @@
        audible — join itself needs no press, mic permission is
        only asked on unmute/hold. */
     var VOICE_HOST_KEY = "sxVoiceHost.v1";
+    var DISCORD_INVITE_KEY = "sxDiscordInvite.v1";
+    var DISCORD_INVITE_TTL_MS = 24 * 3600 * 1000;
+    function persistDiscordInvite(roomCode, inv) {
+        try {
+            if (!inv || !inv.url || !/^https:\/\/(discord\.com|discord\.gg)\//.test(String(inv.url))) return false;
+            sxLocalStore().set(DISCORD_INVITE_KEY, JSON.stringify({
+                url: String(inv.url),
+                channel: String(inv.channel || "").slice(0, 80),
+                roomCode: roomCode ? String(roomCode).toUpperCase() : null,
+                ts: Date.now()
+            }));
+            return true;
+        } catch (e) { return false; }
+    }
+    function restoreDiscordInvite(roomCode) {
+        try {
+            if (ui._discordInvite && ui._discordInvite.url) return ui._discordInvite;
+            var raw = sxLocalStore().get(DISCORD_INVITE_KEY);
+            if (!raw) return null;
+            var rec = JSON.parse(raw);
+            if (!rec || !rec.url || !/^https:\/\/(discord\.com|discord\.gg)\//.test(String(rec.url))) return null;
+            if (rec.ts && Date.now() - Number(rec.ts) > DISCORD_INVITE_TTL_MS) return null;
+            ui._discordInvite = {
+                url: String(rec.url),
+                channel: String(rec.channel || "").slice(0, 80)
+            };
+            return ui._discordInvite;
+        } catch (e) { return null; }
+    }
     function persistVoiceHost(s) {
         try {
             if (!s || !ui.voiceHost) return;
@@ -523,6 +558,7 @@
                 !rec.secret || !s.voice ||
                 s.voice.sessionId !== rec.sessionId) return false;
             ui.voiceHost = { sessionId: rec.sessionId, secret: rec.secret };
+            if (discordVoiceSelected()) restoreDiscordInvite(s.code);
             relayVoiceConsent(s);
             return true;
         } catch (e) { return false; }
@@ -536,6 +572,7 @@
            restore; no-ops once bound. */
         restoreMcpBinding();
         restoreVoiceHost(s);
+        if (discordVoiceSelected()) restoreDiscordInvite(s.code);
         /* Discord selected: assignment relay/BYOK below may
            continue for the Discord worker, but no LiveKit
            media may start or keep running from restore,
@@ -1621,6 +1658,7 @@
                     ui._discordInvite = { url: invUrl,
                         channel: String(inv.channel || "")
                             .slice(0, 80) };
+                    persistDiscordInvite(s && s.code, ui._discordInvite);
                     /* Phones get the same Join button live
                        (Jason 2026-12-26): the invite rides
                        sealed room info, gated in render by

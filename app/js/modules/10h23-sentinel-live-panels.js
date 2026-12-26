@@ -65,21 +65,24 @@
     function headerPanel(s) {
         var headerHtml = "";
         if (canControlRoom(s)) {
-            /* Grey explanation lives in the hover tip, not as
-               visible drawer text (Jason, 2026-12-21); code, key
-               phrase and link stay visible — they are the info. */
-            headerHtml += '<p class="safety-hint" data-ui-tooltip="' +
+            /* m96 + m97 (Jason, 2026-12-24): Session keeps join code +
+               keyphrase in a compact disclosure header; expanding reveals
+               the scan-to-join QR without taking Session space while closed.
+               Host/co-host only — never exposed to non-joined guests. */
+            headerHtml += '<details class="sentinel-disclosure" data-room-session-qr-disclosure>' +
+                '<summary class="safety-hint" data-ui-tooltip="' +
                 esc((s.info.approval ? "Joiners wait for approval. " : "Open rooms admit up to capacity, no approval needed. ") +
                 "Client profiles relay to the host by default (agenda topics) and load here; participants may go private/Veil or share wider with " +
-                (roomShareCeiling(s.info) === "group" ? "the whole group." : "the host only.")) +
-                '">Room code <strong style="font-size:1.4em">' + esc(s.code) + '</strong> · ' +
-                (s.role === "host" && s.phrase ? 'key phrase <strong>' + esc(s.phrase) + '</strong>'
+                (roomShareCeiling(s.info) === "group" ? "the whole group." : "the host only.") +
+                " Expand to show the scan-to-join QR code.") +
+                '"><strong style="font-size:1.25em">' + esc(s.code) + '</strong> · ' +
+                (s.role === "host" && s.phrase ? '<strong>' + esc(s.phrase) + '</strong>'
                     : s.role === "host" ? '<strong>Host controls inherited</strong>'
-                    : 'hosted by ' + esc(s.info.hostName || "the host")) + "</p>";
-            /* No full join-link line (Jason, 2026-12-22
-               duplicate QR/codes): the QR encodes that link,
-               and room code + key phrase above are the typed
-               fallback — each shown once, in the live strip. */
+                    : 'hosted by ' + esc(s.info.hostName || "the host")) + '</summary>' +
+                '<div data-room-session-qr style="margin-top:8px">' +
+                '<div data-room-session-qr-img aria-label="QR code to join this room"></div>' +
+                '<p class="safety-hint" data-room-session-qr-hint>Scan to join room <strong>' + esc(s.code) + '</strong>.</p>' +
+                '</div></details>';
         } else {
             headerHtml += '<p class="safety-hint" tabindex="0" ' +
                 'data-ui-tooltip="Your profile relays to ' +

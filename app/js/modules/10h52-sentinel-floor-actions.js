@@ -25,6 +25,7 @@
         var memberLabel = deps.memberLabel;
         var normalizeNudge = deps.normalizeNudge;
         var normalizeShareConsent = deps.normalizeShareConsent;
+        var noteLostSignal = deps.noteLostSignal;
         var orderedMemberIds = deps.orderedMemberIds;
         var ownBreakoutGroup = deps.ownBreakoutGroup;
         var ownProfileDetails = deps.ownProfileDetails;
@@ -520,8 +521,12 @@
             convRecord(function (ledger) {
                 ledger.recordRepair({ topicId: s.focus ? s.focus.topicId : null });
             });
-            status("Counted: say that again / I'm lost. Only the count reaches the facilitator.");
-            return Promise.resolve({ ok: true });
+            var forwarded = typeof noteLostSignal === "function"
+                ? !!noteLostSignal(s.me, { hostDirect: true }) : false;
+            status(forwarded
+                ? "Signalled the facilitator: say that again / I'm lost."
+                : "Counted: say that again / I'm lost. Only the count reaches the facilitator.");
+            return Promise.resolve({ ok: true, forwarded: forwarded });
         }
         var rGroup = breakoutActive(s) ? ownBreakoutGroup(s) : null;
         var rTargetId = rGroup ? rGroup.facilitatorId : s.hostId;

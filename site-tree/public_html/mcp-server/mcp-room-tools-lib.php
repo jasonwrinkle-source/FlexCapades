@@ -145,8 +145,10 @@ function tool_room_wait(string $name, array $args, array $auth): array {
            manual room_status. */
         $hostSkinNow = $room['host_skin'] ?? null;
         if ($hostSkinSeen === null) $hostSkinSeen = $hostSkinNow;
+        $lostUnpicked = function_exists('cap_lost_signal_unpicked')
+            ? cap_lost_signal_unpicked($room) : false;
         if ($pending > 0 || $spoken > $spokenSeen
-            || $hostSkinNow !== $hostSkinSeen) break;
+            || $hostSkinNow !== $hostSkinSeen || $lostUnpicked) break;
         if (time() >= $deadline) break;
         sleep(1);
     }
@@ -166,6 +168,9 @@ function tool_room_status(string $name, array $args, array $auth): array {
     $room = $resolved['room'];
     $picked = cap_pickup_comments($room['room_id']);
     $privateAsks = cap_pickup_private_asks($room['room_id']);
+    if (function_exists('cap_pickup_lost_signal')) {
+        cap_pickup_lost_signal($room['room_id']);
+    }
     $pace = cap_pickup_pace($room);
     $tabletopResponses = cap_pickup_tabletop_responses($room['room_id']);
     $sinceSeq = isset($args['since_seq']) ? (int)$args['since_seq'] : null;
@@ -198,11 +203,16 @@ function tool_room_status(string $name, array $args, array $auth): array {
     $privateAskText = '';
     $lostText = '';
     if (!empty($status['lost_signal']['cue'])) {
-        $lostText = ' Lost-signal cue: ' . $status['lost_signal']['band']
-            . ' participants signalled they are lost (aggregate only, '
-            . 'no names or exact count exist). Recap the current topic '
-            . 'in plain words, invite private catch-up, never name, '
-            . 'count, or try to identify who signalled.';
+        $lostBand = (string)($status['lost_signal']['band'] ?? 'several');
+        $lostText = $lostBand === 'host'
+            ? ' Lost-signal cue: the host signalled they are lost — '
+              . 'recap the current topic in plain words immediately, '
+              . 'invite private catch-up, never name, count, or try to identify who signalled.'
+            : ' Lost-signal cue: ' . $lostBand
+              . ' participants signalled they are lost (aggregate only, '
+              . 'no names or exact count exist). Recap the current topic '
+              . 'in plain words, invite private catch-up, never name, '
+              . 'count, or try to identify who signalled.';
     }
     $stewardText = '';
     if (!empty($status['private_ask_sync']['steward_signal']['cue'])) {

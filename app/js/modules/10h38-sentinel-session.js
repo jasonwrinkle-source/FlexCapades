@@ -753,6 +753,7 @@
                 ledger.recordRepair({
                     topicId: s.focus ? s.focus.topicId : null });
             });
+            if (typeof noteLostSignal === "function") noteLostSignal(env.from);
             return;
         },
         "pause_request": function (env, msg) {

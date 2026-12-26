@@ -65,6 +65,12 @@
         var parseFragment = deps.parseFragment;
         var postDoorState = deps.postDoorState;
         var postJoin = deps.postJoin;
+        var profileUuidFor = deps.profileUuidFor || function (pid) {
+            try {
+                var st = typeof window !== "undefined" && window.FlexcapadesStore;
+                return st && typeof st.getProfileUuid === "function" ? st.getProfileUuid(pid) : null;
+            } catch (e) { return null; }
+        };
         var queueCanonicalSend = deps.queueCanonicalSend;
         var randId = deps.randId;
         var readActiveRoom = deps.readActiveRoom;
@@ -140,16 +146,33 @@
         }
         if (ui.root) ui.root.setAttribute("data-room-role", on ? "guest" : "");
     }
-    /* Room QR out of Session (Jason, 2026-12-22 23:48):
-       the scan-to-join QR's one home is Stager. Session
-       keeps the join code/key line only. This stays as
-       the can-control class toggle its callers expect. */
+    /* m96 + m97 (Jason, 2026-12-24): Session header keeps join code +
+       keyphrase in a compact disclosure triangle; expanding reveals the
+       scan-to-join QR for host/co-host only (Stager keeps its own QR home). */
     function updateJoinQrTop() {
         var card = ui.root;
         if (!card) return;
         var s = ui.session;
-        card.classList.toggle("sx-room-can-control",
-            !!(s && canControlRoom(s)));
+        var canControl = !!(s && canControlRoom(s));
+        card.classList.toggle("sx-room-can-control", canControl);
+        var slot = card.querySelector("[data-room-session-qr]");
+        if (!slot || !canControl) return;
+        var imgSlot = slot.querySelector("[data-room-session-qr-img]");
+        if (!imgSlot || typeof joinLink !== "function") return;
+        Promise.resolve(joinLink(s)).then(function (link) {
+            if (!link || ui.session !== s) return;
+            var cacheKey = String(s.code || "") + "|" + String(link);
+            if (imgSlot.getAttribute("data-qr-key") === cacheKey && imgSlot.querySelector("img")) return;
+            imgSlot.setAttribute("data-qr-key", cacheKey);
+            if (typeof window !== "undefined" && window.QRCode &&
+                typeof window.QRCode.toDataURL === "function") {
+                window.QRCode.toDataURL(link, { width: 200, margin: 2 }).then(function (url) {
+                    if (ui.session !== s) return;
+                    if (imgSlot.getAttribute("data-qr-key") !== cacheKey) return;
+                    imgSlot.innerHTML = '<img alt="QR code to join this room" width="200" height="200" src="' + url + '">';
+                }).catch(function () { /* code + key phrase remain visible */ });
+            }
+        }).catch(function () { /* code + key phrase remain visible */ });
     }
     function renderLive(force) {
         /* Hold-to-talk (Jason, 2026-12-21 23:29, facilitator
@@ -556,19 +579,79 @@
         s.code = rec.code;
         s.name = rec.name || "Host";
         s.phrase = rec.phrase;
-        /* Restored host rates as the selected Host /
-           Recording-as profile (Jason, 2026-12-25): refresh
-           must not demote the host computer to console-only.
-           Console-only only when no recording profile is
-           selected (sample/none), same rule as startHost. */
-        var hostIdentity = typeof ownProfileIdentity === "function"
-            ? ownProfileIdentity() : { recording: false };
-        s.ratingParticipation = !!hostIdentity.recording;
-        s.profileUuid = hostIdentity.recording
-            ? (hostIdentity.uuid || null) : null;
-        if (hostIdentity.recording && hostIdentity.name)
-            s.name = hostIdentity.name;
-        s.me = seatIdFor("host", s.code, null).id;
+        /* Restored host rates as the pinned / leftmost Host profile
+           (Jason, 2026-12-24 m92 + 2026-12-25): refresh must not demote
+           the host computer to console-only even if viewing an archetype
+           tab; console-only only when explicitly rec.consoleOnly or no
+           recording profile exists (falling back to ownProfileIdentity). */
+        var hostCanRate = false;
+        var hostUuid = null;
+        var hostPid = null;
+        var hostName = "";
+        if (rec.consoleOnly !== true) {
+            try {
+                var store = typeof window !== "undefined" && window.FlexcapadesStore;
+                var state = typeof window !== "undefined" && window.SX && window.SX.State;
+                var flags = state && typeof state.getSampleFlags === "function"
+                    ? state.getSampleFlags() : null;
+                var comps = state && typeof state.getComparisons === "function"
+                    ? state.getComparisons() : null;
+                var allMap = store && typeof store.getAllProfiles === "function" ? store.getAllProfiles() : null;
+                var candIds = [];
+                if (rec.profilePid && (!allMap || Object.prototype.hasOwnProperty.call(allMap, rec.profilePid))) {
+                    candIds.push(rec.profilePid);
+                }
+                if (typeof document !== "undefined" && document.querySelectorAll) {
+                    Array.prototype.forEach.call(
+                        document.querySelectorAll("#profileTabs [data-profile-tab-id], #profileTabs .profile-tab-button[data-view]"),
+                        function (b) {
+                            var id = b.getAttribute("data-profile-tab-id") || b.getAttribute("data-view");
+                            if (id && candIds.indexOf(id) < 0) candIds.push(id);
+                        });
+                }
+                var activePid = store && typeof store.getActiveProfileId === "function"
+                    ? store.getActiveProfileId() : null;
+                if (activePid && candIds.indexOf(activePid) < 0) candIds.push(activePid);
+                if (allMap && typeof allMap === "object") {
+                    Object.keys(allMap).forEach(function (id) {
+                        if (id && candIds.indexOf(id) < 0) candIds.push(id);
+                    });
+                }
+                var fallbackPid = null;
+                for (var ci = 0; ci < candIds.length; ci++) {
+                    var cid = candIds[ci];
+                    if (!cid || (flags && flags[cid])) continue;
+                    if (comps && comps[cid] && (comps[cid].kind === "group" || comps[cid].isPseudoProfile === true)) continue;
+                    var cu = profileUuidFor(cid) || null;
+                    if (cu) {
+                        hostUuid = cu; hostPid = cid; hostCanRate = true;
+                        break;
+                    }
+                    if (!fallbackPid) fallbackPid = cid;
+                }
+                if (!hostCanRate && fallbackPid) {
+                    hostPid = fallbackPid; hostUuid = null; hostCanRate = true;
+                }
+                if (hostCanRate && hostPid && store && typeof store.getProfileName === "function") {
+                    hostName = String(store.getProfileName(hostPid) || "");
+                }
+            } catch (e) { hostCanRate = false; hostUuid = null; hostPid = null; }
+            if (!hostCanRate && typeof ownProfileIdentity === "function") {
+                var hostIdentity = ownProfileIdentity() || { recording: false };
+                if (hostIdentity.recording) {
+                    hostCanRate = true;
+                    hostUuid = hostIdentity.uuid || null;
+                    hostPid = hostIdentity.pid || null;
+                    hostName = hostIdentity.name || "";
+                }
+            }
+        }
+        s.ratingParticipation = hostCanRate;
+        s.profileUuid = hostCanRate ? hostUuid : null;
+        s.roomProfilePid = hostCanRate ? hostPid : null;
+        s.hostProfilePid = hostCanRate ? hostPid : null;
+        if (hostCanRate && hostName) s.name = hostName;
+        s.me = seatIdFor("host", s.code, hostCanRate ? { uuid: hostUuid, pid: hostPid } : null).id;
         s.hostId = s.me;
         var attempt = 0;
         /* The relay has lost this room (expired, or the opening

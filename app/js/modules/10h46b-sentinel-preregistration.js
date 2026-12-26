@@ -398,14 +398,29 @@
                     typeof window.SX.State.setActiveProfileId === "function")
                     window.SX.State.setActiveProfileId(pick.pid);
             } catch (e) { /* identity check below reports the truth */ }
+            s.roomProfilePid = pick.pid;
+            if (s.role === "host") s.hostProfilePid = pick.pid;
             if (!ownProfileIdentity().recording) {
+                s.roomProfilePid = null;
+                if (s.role === "host") s.hostProfilePid = null;
                 status("Could not activate " + pick.name + " on this device — load your named profile first. Nothing was created for you.", true);
                 return Promise.resolve(null);
             }
             rememberJoinProfilePid(pick.pid);
         }
         s.ratingParticipation = !!on;
+        if (!on) {
+            s.roomProfilePid = null;
+            if (s.role === "host") s.hostProfilePid = null;
+        }
         var identity = syncOwnIdentity(s);
+        if (on && identity && identity.pid && !s.roomProfilePid) {
+            s.roomProfilePid = identity.pid;
+            if (s.role === "host") s.hostProfilePid = identity.pid;
+        }
+        if (typeof window !== "undefined" && window.SX && typeof window.SX.sxRenderProfileTabs === "function") {
+            try { window.SX.sxRenderProfileTabs(); } catch (e) { /* badge refresh optional */ }
+        }
         var self = s.member(s.me);
         self.name = s.name; self.consoleOnly = !on;
         if (s.role==="host" && on && s.profileUuid) {

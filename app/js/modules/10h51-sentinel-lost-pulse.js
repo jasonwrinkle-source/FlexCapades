@@ -31,6 +31,7 @@
        Per-seat cooldown 5 min; cue cooldown 10 min. Veiled
        seats may signal: nothing is transcribed or attributed. */
     var LOST_WINDOW_MS = 5 * 60 * 1000;
+    var HOST_LOST_COOLDOWN_MS = 30 * 1000;
     function lostThreshold(admitted) {
         if (admitted <= 6) return Math.max(2, Math.ceil(admitted / 2));
         return Math.max(3, Math.ceil(admitted * 0.3));
@@ -40,9 +41,14 @@
             return s.members[id] && s.members[id].admitted;
         }).length || 1;
     }
-    function noteLostSignal(seatId) {
+    /* m98 (Jason, 2026-12-24): host console "I'm lost" / "Say that again"
+       must always reach the facilitator immediately (even in a 1-2 person
+       room where the aggregate >=2 threshold previously swallowed it), while
+       multi-guest aggregate privacy thresholds stay unchanged. */
+    function noteLostSignal(seatId, opts) {
         var s = ui.session, m = ui.mcp;
-        if (!s || !seatId) return;
+        if (!s || !seatId) return false;
+        opts = opts || {};
         var now = Date.now();
         s._lostSeats = s._lostSeats || {};
         Object.keys(s._lostSeats).forEach(function (id) {
@@ -51,20 +57,30 @@
         s._lostSeats[seatId] = now;
         var count = Object.keys(s._lostSeats).length;
         var admitted = admittedCount(s);
-        if (count < lostThreshold(admitted)) return;
-        if (now - (s.lostCueAt || 0) < LOST_CUE_COOLDOWN_MS) return;
-        s.lostCueAt = now;
+        var hostDirect = !!(opts.hostDirect ||
+            ((s.role === "host" || isBreakoutFacilitator(s)) && seatId === s.me));
+        if (!hostDirect && admitted > 1 && count < lostThreshold(admitted)) return false;
+        var cooldownMs = hostDirect ? HOST_LOST_COOLDOWN_MS : LOST_CUE_COOLDOWN_MS;
+        var lastCueAt = hostDirect ? (s.hostLostCueAt || 0) : (s.lostCueAt || 0);
+        if (now - lastCueAt < cooldownMs) return false;
+        if (hostDirect) s.hostLostCueAt = now;
+        else s.lostCueAt = now;
         s._lostSeats = {};
-        status("Several participants signalled they are lost — " +
-            "consider a recap. No names are shown.");
+        if (!hostDirect) {
+            status("Several participants signalled they are lost — " +
+                "consider a recap. No names are shown.");
+        }
         renderLive(true);
         if (m && m.bindingId && !m.stopped) {
             mcpPost({ action: "host_lost_signal",
                 binding_id: m.bindingId, room_id: m.bindingId,
                 host_secret: m.hostSecret,
-                count: count, admitted: admitted
+                count: count, admitted: admitted,
+                host_direct: hostDirect
             }).catch(function () { return null; });
+            return true;
         }
+        return false;
     }
     function sendLostSignal() {
         var s = ui.session;
@@ -73,6 +89,19 @@
             return Promise.resolve({ ok: false });
         }
         var now = Date.now();
+        if (s.role === "host" || isBreakoutFacilitator(s)) {
+            if (now - (s.hostLostCueAt || 0) < HOST_LOST_COOLDOWN_MS) {
+                status("Already signalled the facilitator — a recap cue was just sent.");
+                return Promise.resolve({ ok: false, error: "cooldown" });
+            }
+            s.lostSignalAt = now;
+            var posted = noteLostSignal(s.me, { hostDirect: true });
+            status(posted
+                ? "Signalled the facilitator that you're lost — a recap cue is on its way."
+                : "Signalled locally — connect a facilitator in Guide/Session so the recap cue reaches them.");
+            renderLive(true);
+            return Promise.resolve({ ok: true, forwarded: !!posted });
+        }
         if (now - (s.lostSignalAt || 0) < LOST_WINDOW_MS) {
             status("Already counted — anonymously. Use " +
                 "\u201cRe-explain / catch me up\u201d for a private recap.");
@@ -86,10 +115,6 @@
             renderLive(true);
             return { ok: true };
         };
-        if (s.role === "host" || isBreakoutFacilitator(s)) {
-            noteLostSignal(s.me);
-            return Promise.resolve(done());
-        }
         var lsGroup = breakoutActive(s) ? ownBreakoutGroup(s) : null;
         var lsTargetId = lsGroup ? lsGroup.facilitatorId : s.hostId;
         var lsPub;

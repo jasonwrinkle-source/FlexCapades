@@ -306,6 +306,19 @@
     function discordInviteFor(s) {
         var inv = ui._discordInvite ||
             (s && s.info && s.info.discordInvite) || null;
+        if ((!inv || !inv.url) && (!s || s.role === "host")) {
+            try {
+                var raw = sxLocalStore().get("sxDiscordInvite.v1");
+                if (raw) {
+                    var rec = JSON.parse(raw);
+                    if (rec && rec.url &&
+                        (!rec.ts || Date.now() - Number(rec.ts) <= 24 * 3600 * 1000)) {
+                        inv = { url: String(rec.url),
+                            channel: String(rec.channel || "").slice(0, 80) };
+                    }
+                }
+            } catch (e) { /* memory invite only */ }
+        }
         var url = String(inv && inv.url || "");
         if (!/^https:\/\/(discord\.com|discord\.gg)\//.test(url))
             return null;

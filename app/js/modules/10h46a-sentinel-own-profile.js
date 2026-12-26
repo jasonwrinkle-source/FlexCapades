@@ -35,15 +35,39 @@
             updateMcpPanel = deps.updateMcpPanel;
 
     /* ---------- own profile + rating payload ---------- */
+    /* m92 + m80: when connected to a room with a pinned profile
+       (s.roomProfilePid or host's s.hostProfilePid), switching profile
+       tabs changes the editing viewport only — never switches the room's
+       recording/commenting profile, never floods identity updates, and
+       never locks a solo host's widget when viewing an archetype tab. */
+    function pinnedSessionProfileId(store, flags) {
+        var s = ui && ui.session;
+        if (!s || s.ratingParticipation === false) return null;
+        var pinned = s.roomProfilePid ||
+            (s.role === "host" && s.ratingParticipation && s.hostProfilePid ? s.hostProfilePid : null);
+        if (!pinned || (flags && flags[pinned])) return null;
+        var all = store && typeof store.getAllProfiles === "function" ? store.getAllProfiles() : null;
+        if (all && !Object.prototype.hasOwnProperty.call(all, pinned)) return null;
+        return pinned;
+    }
     function ownProfileId() {
         try {
             var store = window.FlexcapadesStore;
-            var pid = store && typeof store.getActiveProfileId === "function" ? store.getActiveProfileId() : null;
-            if (!pid) return null;
             var flags = window.SX && window.SX.State && typeof window.SX.State.getSampleFlags === "function"
                 ? window.SX.State.getSampleFlags() : null;
-            if (flags && flags[pid]) return null; // archetypes/samples are material, never the recorder
-            return pid;
+            var pinned = pinnedSessionProfileId(store, flags);
+            if (pinned) return pinned;
+            var pid = store && typeof store.getActiveProfileId === "function" ? store.getActiveProfileId() : null;
+            if (pid && !(flags && flags[pid])) return pid;
+            var s = ui && ui.session;
+            if (s && s.role === "host" && s.ratingParticipation && s.hostProfilePid &&
+                !(flags && flags[s.hostProfilePid])) {
+                var all = store && typeof store.getAllProfiles === "function" ? store.getAllProfiles() : null;
+                if (!all || Object.prototype.hasOwnProperty.call(all, s.hostProfilePid)) {
+                    return s.hostProfilePid;
+                }
+            }
+            return null; // archetypes/samples are material, never the recorder
         } catch (e) { return null; }
     }
     function ownRatingRecord(topicId, skinId) {
@@ -145,22 +169,24 @@
         return null;
     }
     function ownProfileIdentity() {
-        var rawPid = null, name = "", sample = false;
+        var rawPid = null, name = "", sample = false, pinnedPid = null;
         try {
             var store = window.FlexcapadesStore;
-            rawPid = store && typeof store.getActiveProfileId === "function"
-                ? store.getActiveProfileId() : null;
+            var flags = window.SX && window.SX.State && typeof window.SX.State.getSampleFlags === "function"
+                ? window.SX.State.getSampleFlags() : null;
+            pinnedPid = pinnedSessionProfileId(store, flags);
+            rawPid = pinnedPid || (store && typeof store.getActiveProfileId === "function"
+                ? store.getActiveProfileId() : null);
             if (rawPid && store && typeof store.getProfileName === "function") {
                 name = String(store.getProfileName(rawPid) || "");
             }
-            var flags = window.SX && window.SX.State && typeof window.SX.State.getSampleFlags === "function"
-                ? window.SX.State.getSampleFlags() : null;
             sample = !!(rawPid && flags && flags[rawPid]);
         } catch (e) { rawPid = null; }
         var recording = !!rawPid && !sample;
         return {
             pid: recording ? rawPid : null,
             activePid: rawPid || null,
+            pinned: !!pinnedPid,
             name: name,
             uuid: recording ? profileUuidFor(rawPid) : null,
             sample: sample,
@@ -279,6 +305,7 @@
                 role: rec.role === "host" ? "host" : "client",
                 phrase: rec.phrase || null, rawKey: rec.rawKey || null,
                 name: rec.name || "", profilePid: rec.profilePid || null,
+                consoleOnly: rec.consoleOnly === true,
                 veil: !!rec.veil, privateChoice: !!rec.privateChoice,
                 discordVoice: !!rec.discordVoice,
                 discordUrl: rec.discordUrl || null,

@@ -14,6 +14,7 @@
 declare(strict_types=1);
 
 const CAP_LOST_CUE_COOLDOWN = 600;
+const CAP_HOST_LOST_CUE_COOLDOWN = 30;
 const CAP_LOST_CUE_TTL = 600;
 
 function cap_lost_threshold(int $admitted): int {
@@ -25,29 +26,39 @@ function cap_host_lost_signal(array &$store, array $room,
         string $roomId, array $body): array {
     $count = $body['count'] ?? null;
     $admitted = $body['admitted'] ?? null;
+    $hostDirect = !empty($body['host_direct']);
     if (!is_int($count) || !is_int($admitted)
         || $count < 1 || $admitted < 1 || $count > $admitted
         || $admitted > 1000) {
         return ['_code' => 400, 'error' => 'invalid_lost_signal',
             'error_description' => 'host_lost_signal needs integer count<=admitted'];
     }
-    if ($count < cap_lost_threshold($admitted)) {
+    if (!$hostDirect && $count < cap_lost_threshold($admitted)) {
         return ['lost_signal' => ['cue' => false,
             'reason' => 'below_threshold']];
     }
-    $last = (int)($store['rooms'][$roomId]['lost_signal']['at_ts'] ?? 0);
-    if (time() - $last < CAP_LOST_CUE_COOLDOWN) {
+    $prev = $store['rooms'][$roomId]['lost_signal'] ?? null;
+    $last = (int)(is_array($prev) ? ($prev['at_ts'] ?? 0) : 0);
+    $cooldown = $hostDirect ? CAP_HOST_LOST_CUE_COOLDOWN : CAP_LOST_CUE_COOLDOWN;
+    if (time() - $last < $cooldown) {
         return ['lost_signal' => ['cue' => false,
             'reason' => 'cue_cooldown']];
     }
-    $store['rooms'][$roomId]['lost_signal'] = [
+    $seq = (int)(is_array($prev) ? ($prev['seq'] ?? 0) : 0) + 1;
+    $entry = [
         'cue' => true,
         'band' => $count >= 6 ? 'many' : 'several',
         'admitted' => $admitted,
         'at' => gmdate('c'), 'at_ts' => time(),
+        'seq' => $seq,
+        'picked_up' => false,
     ];
+    if ($hostDirect && $count === 1) {
+        $entry['band'] = 'host';
+    }
+    $store['rooms'][$roomId]['lost_signal'] = $entry;
     return ['lost_signal' => ['cue' => true,
-        'band' => $store['rooms'][$roomId]['lost_signal']['band']]];
+        'band' => $entry['band'], 'seq' => $seq]];
 }
 
 function cap_lost_signal_state(array $room): ?array {
@@ -57,5 +68,26 @@ function cap_lost_signal_state(array $room): ?array {
     return ['cue' => true, 'band' => $ls['band'] ?? 'several',
         'admitted' => $ls['admitted'] ?? null,
         'at' => $ls['at'] ?? null,
+        'seq' => (int)($ls['seq'] ?? 1),
+        'picked_up' => !empty($ls['picked_up']),
         'suggestion' => 'recap_current_topic_plain_words'];
+}
+
+function cap_lost_signal_unpicked(array $room): bool {
+    $ls = $room['lost_signal'] ?? null;
+    if (!is_array($ls) || empty($ls['cue'])) return false;
+    if (!empty($ls['picked_up'])) return false;
+    return (time() - (int)($ls['at_ts'] ?? 0)) <= CAP_LOST_CUE_TTL;
+}
+
+function cap_pickup_lost_signal(string $roomId): ?array {
+    $picked = null;
+    cap_store_update('rooms', function (array &$store) use ($roomId, &$picked) {
+        $ls = $store['rooms'][$roomId]['lost_signal'] ?? null;
+        if (!is_array($ls) || empty($ls['cue'])) return;
+        if (time() - (int)($ls['at_ts'] ?? 0) > CAP_LOST_CUE_TTL) return;
+        $picked = $ls;
+        $store['rooms'][$roomId]['lost_signal']['picked_up'] = true;
+    });
+    return $picked;
 }

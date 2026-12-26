@@ -496,12 +496,17 @@
            recording profile (confirmJoin clears the flag); a
            sample with no tab stays excluded. */
         var tabProfiles = {};
+        var tabOrder = {};
+        var tabIdx = 0;
         safe(function () {
             if (typeof document === "undefined") return null;
             document.querySelectorAll(
                 "#profileTabs [data-profile-tab-id]").forEach(function (el) {
                 var pid = el.getAttribute("data-profile-tab-id");
                 if (!pid) return;
+                if (!Object.prototype.hasOwnProperty.call(tabOrder, pid)) {
+                    tabOrder[pid] = tabIdx++;
+                }
                 var label = el.querySelector("[data-profile-label]");
                 tabProfiles[pid] = String(
                     (label && (label.getAttribute("data-full-label") ||
@@ -538,7 +543,10 @@
             var opt = { pid: pid, name: name.trim() || "Unnamed profile",
                 active: pid === activeId };
             if (sampleFlagged) opt.sampleFlagged = true;
-            if (tabProfiles.hasOwnProperty(pid)) opt.tab = true;
+            if (tabProfiles.hasOwnProperty(pid)) {
+                opt.tab = true;
+                opt.tabIndex = tabOrder[pid];
+            }
             out.push(opt);
         });
         var loadedUuids = {};
@@ -553,11 +561,33 @@
                 out.push(c);
             });
         out.sort(function (a, b) {
+            var aHasTab = typeof a.tabIndex === "number";
+            var bHasTab = typeof b.tabIndex === "number";
+            if (aHasTab !== bHasTab) return aHasTab ? -1 : 1;
+            if (aHasTab && bHasTab && a.tabIndex !== b.tabIndex) return a.tabIndex - b.tabIndex;
             if (a.active !== b.active) return a.active ? -1 : 1;
             if (!!a.saved !== !!b.saved) return a.saved ? 1 : -1;
             return String(a.name).localeCompare(String(b.name));
         });
         return out;
+    }
+    /* m92: leftmost loaded non-sample tab profile is the default room
+       session profile at connect (host and join alike). */
+    function leftmostTabProfile(options) {
+        var list = Array.isArray(options) ? options : joinProfileOptions();
+        var tabbedOwn = list.filter(function (o) {
+            return o && !o.saved && typeof o.tabIndex === "number" && !o.sampleFlagged;
+        }).sort(function (a, b) { return a.tabIndex - b.tabIndex; });
+        if (tabbedOwn.length) return tabbedOwn[0];
+        var loadedOwn = list.filter(function (o) {
+            return o && !o.saved && !o.sampleFlagged;
+        });
+        if (loadedOwn.length) return loadedOwn[0];
+        var tabbedAny = list.filter(function (o) {
+            return o && !o.saved && typeof o.tabIndex === "number";
+        }).sort(function (a, b) { return a.tabIndex - b.tabIndex; });
+        if (tabbedAny.length) return tabbedAny[0];
+        return list[0] || null;
     }
     /* Visible picker diagnostic (Jason, 2026-12-19): after three
        guest-only fixes, the join box itself states what this
@@ -646,9 +676,11 @@
                outrank a named profile (Jason, 2026-12-19). */
             if (prior === "__new__" && options.length &&
                     sel.getAttribute("data-guest-explicit") !== "1") {
+                var leftmost0 = leftmostTabProfile(options);
                 var rem0 = rememberedJoinProfilePid();
-                sel.value = options.some(function (o) { return o.pid === rem0; })
-                    ? rem0 : options[0].pid;
+                sel.value = (leftmost0 && leftmost0.tab ? leftmost0.pid
+                    : (options.some(function (o) { return o.pid === rem0; })
+                        ? rem0 : options[0].pid));
             }
             syncJoinNameFromPicker(card);
             return options;
@@ -660,19 +692,19 @@
                  o.saved ? " (saved on this device)" : "") +
                 (o.sampleFlagged ? " (sample-flagged)" : "") + "</option>";
         }).join("") + '<option value="__new__">Join as guest (new profile)</option>';
-        /* Named profile is the easy default (Jason, 2026-12-19):
-           remembered choice, else active, else first named. Guest
-           sticks only if explicitly chosen while named profiles
-           were on offer — a stale guest value from before profiles
-           loaded must never shadow the person's own profile. */
+        /* m92: leftmost loaded non-sample tab is the connect default;
+           explicit dropdown choice wins for this join attempt, falling
+           back to remembered choice when no profile tabs are mounted. */
         var remembered = rememberedJoinProfilePid();
+        var leftmost = leftmostTabProfile(options);
         if (options.some(function (o) { return o.pid === prior; })) sel.value = prior;
         else if (prior === "__new__" && sel.getAttribute("data-guest-explicit") === "1" && options.length) sel.value = "__new__";
+        else if (leftmost && leftmost.tab) sel.value = leftmost.pid;
         else if (options.some(function (o) { return o.pid === remembered; })) sel.value = remembered;
-        else sel.value = options.length ? options[0].pid : "__new__";
+        else sel.value = leftmost ? leftmost.pid : (options.length ? options[0].pid : "__new__");
         var hint = card.querySelector("[data-room-join-profile-hint]");
         if (hint) hint.textContent = options.length
-            ? "You join, record, and comment as this profile — remembered for next time. Guest is only if none of these is you."
+            ? "You join, record, and comment as this profile — pinned for this session (switching tabs later will not switch your room profile). Guest is only if none of these is you."
             : "No saved profiles are in this browser/app. If your profile lives in the installed Capades app, open that app and use Join a room in Stager there; otherwise join here as a guest with your name.";
         syncJoinNameFromPicker(card);
         return options;
@@ -696,12 +728,13 @@
                 !(value === "__new__" && sel &&
                   sel.getAttribute("data-guest-explicit") === "1")) {
             /* Stale/empty/guest value while a named profile is
-               on offer: the named profile wins, never a silent
-               new guest. Guest requires the explicit tap in
-               this join attempt. */
+               on offer: leftmost tab wins (m92), else remembered,
+               never a silent new guest. */
+            var leftmostPick = leftmostTabProfile(options);
             var rem = rememberedJoinProfilePid();
-            hit = options.filter(function (o) { return o.pid === rem; })[0] ||
-                options[0];
+            hit = (leftmostPick && leftmostPick.tab ? leftmostPick : null) ||
+                options.filter(function (o) { return o.pid === rem; })[0] ||
+                leftmostPick || options[0];
             if (sel) sel.value = hit.pid;
         }
         return hit ? { pid: hit.pid, name: hit.name, isNew: false,
@@ -741,6 +774,7 @@
             roomDisplayNameFor: roomDisplayNameFor, displayNameOverride: displayNameOverride,
             myName: myName, savedJoinProfiles: savedJoinProfiles,
             loadSavedJoinProfile: loadSavedJoinProfile, joinProfileOptions: joinProfileOptions,
+            leftmostTabProfile: leftmostTabProfile,
             joinPickerDiagnostic: joinPickerDiagnostic,
             rememberedJoinProfilePid: rememberedJoinProfilePid,
             rememberJoinProfilePid: rememberJoinProfilePid,

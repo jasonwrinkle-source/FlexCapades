@@ -37,6 +37,12 @@
         var persistActiveRoom = deps.persistActiveRoom;
         var postDoorState = deps.postDoorState;
         var postJoin = deps.postJoin;
+        var profileUuidFor = deps.profileUuidFor || function (pid) {
+            try {
+                var st = typeof window !== "undefined" && window.FlexcapadesStore;
+                return st && typeof st.getProfileUuid === "function" ? st.getProfileUuid(pid) : null;
+            } catch (e) { return null; }
+        };
         var publicExpectedGroup = deps.publicExpectedGroup;
         var refreshJoinProfilePicker = deps.refreshJoinProfilePicker;
         var refreshRoomCap = deps.refreshRoomCap;
@@ -129,17 +135,66 @@
         s.hostId = s.me;
         s.name = myName(card);
         s.displayNameExplicit = !!displayNameOverride(card);
-        /* Selected Host profile IS the live host seat (Jason
-           2026-12-25): Stager Host radio makes that profile
-           active/Recording-as, so opening the room rates as
-           them on this device — never Guest console plus a
-           separate same-person seat. Console-only only when
-           no recording profile is selected (sample/none). */
-        var hostIdentity = ownProfileIdentity();
-        s.ratingParticipation = !!hostIdentity.recording;
-        s.profileUuid = hostIdentity.recording ? (hostIdentity.uuid || null) : null;
-        if (hostIdentity.recording && hostIdentity.name) s.name = hostIdentity.name;
-        s.me = seatIdFor("host", s.code, null).id;
+        /* Host-only seat ratings live (Jason, 2026-12-24 m67 + m80 + m92 + 12-25 Stager Host):
+           bind the leftmost non-sample/non-group profile tab at connect
+           (pinning s.roomProfilePid + s.hostProfilePid) so ratings on the
+           host seat are editable immediately even when solo or viewing an
+           archetype tab, and switching tabs later never changes the room
+           profile. Check all UUID accessors via profileUuidFor; never lock
+           out a solo host whose loaded own profile lacks a UUID accessor. */
+        var hostIdent = null;
+        try {
+            var store = typeof window !== "undefined" && window.FlexcapadesStore;
+            var state = typeof window !== "undefined" && window.SX && window.SX.State;
+            var flags = state && typeof state.getSampleFlags === "function" ? state.getSampleFlags() : {};
+            var comps = state && typeof state.getComparisons === "function" ? state.getComparisons() : {};
+            var tabIds = [];
+            if (typeof document !== "undefined" && document.querySelectorAll) {
+                Array.prototype.forEach.call(
+                    document.querySelectorAll("#profileTabs [data-profile-tab-id], #profileTabs .profile-tab-button[data-view]"),
+                    function (b) {
+                        var id = b.getAttribute("data-profile-tab-id") || b.getAttribute("data-view");
+                        if (id && tabIds.indexOf(id) < 0) tabIds.push(id);
+                    });
+            }
+            var allMap = store && typeof store.getAllProfiles === "function" ? store.getAllProfiles() : null;
+            if (allMap && typeof allMap === "object") {
+                Object.keys(allMap).forEach(function (id) {
+                    if (id && tabIds.indexOf(id) < 0) tabIds.push(id);
+                });
+            }
+            var fallbackNoUuid = null;
+            for (var hi = 0; hi < tabIds.length; hi++) {
+                var cand = tabIds[hi];
+                if (!cand || (flags && flags[cand])) continue;
+                if (comps && comps[cand] && (comps[cand].kind === "group" || comps[cand].isPseudoProfile === true)) continue;
+                var candUuid = profileUuidFor(cand) || null;
+                var candName = store && typeof store.getProfileName === "function"
+                    ? String(store.getProfileName(cand) || "") : "";
+                var recCand = { pid: cand, activePid: cand, name: candName,
+                    uuid: candUuid, sample: false, recording: true, reason: "" };
+                if (candUuid) { hostIdent = recCand; break; }
+                if (!fallbackNoUuid) fallbackNoUuid = recCand;
+            }
+            if (!hostIdent) hostIdent = fallbackNoUuid;
+        } catch (e) { /* fall back to ownProfileIdentity below */ }
+        if (!(hostIdent && hostIdent.recording)) {
+            hostIdent = ownProfileIdentity();
+        }
+        var hostCanRate = !!(hostIdent && hostIdent.recording && hostIdent.pid);
+        if (hostCanRate) {
+            s.ratingParticipation = true;
+            s.profileUuid = hostIdent.uuid || null;
+            s.roomProfilePid = hostIdent.pid || null;
+            s.hostProfilePid = hostIdent.pid || null;
+            if (!s.displayNameExplicit && hostIdent.name) s.name = hostIdent.name;
+        } else {
+            s.ratingParticipation = false;
+            s.profileUuid = null;
+            s.roomProfilePid = null;
+            s.hostProfilePid = null;
+        }
+        s.me = seatIdFor("host", s.code, hostCanRate ? hostIdent : null).id;
         s.hostId = s.me;
         var phrase = keyPhrase();
         s.phrase = phrase;
@@ -170,7 +225,12 @@
             if (!res.ok) throw res;
             ui.session = s;
             persistActiveRoom({ code: s.code, role: "host",
-                phrase: phrase, name: s.name });
+                phrase: phrase, name: s.name,
+                profilePid: s.roomProfilePid || null,
+                consoleOnly: !hostCanRate });
+            if (typeof window !== "undefined" && window.SX && typeof window.SX.sxRenderProfileTabs === "function") {
+                try { window.SX.sxRenderProfileTabs(); } catch (e) { /* badge refresh optional */ }
+            }
             s.hostAssignment = cloneJson(s.info.hostAssignment);
             s.onChange = renderLive;
             s.onError = function (m) { status(m, true); };
@@ -377,7 +437,9 @@
             }
         }).catch(function (e) {
             ui.autoJoinCode = null;
-            status((e && e.error) || "Could not open that room — check the code and key phrase.", true);
+            var lookReason = (e && (e.error || e.message)) || "";
+            if (!lookReason && e && e._status) lookReason = "HTTP " + e._status;
+            status(lookReason || "Could not open that room — check the code and key phrase.", true);
         });
     }
 
@@ -457,21 +519,36 @@
                 if (rawFlags) rawFlags[pickedProfile.pid] = false;
             } catch (e) { /* identity check below reports truth */ }
         }
-        if (pickedProfile.pid) {
-            try {
-                var joinStore = window.FlexcapadesStore;
-                if (joinStore && typeof joinStore.setActiveProfileId === "function")
-                    joinStore.setActiveProfileId(pickedProfile.pid);
-                if (window.SX && window.SX.State &&
-                    typeof window.SX.State.setActiveProfileId === "function")
-                    window.SX.State.setActiveProfileId(pickedProfile.pid);
-            } catch (e) { /* identity check below reports the truth */ }
-        }
+        /* m92: pin the chosen profile on s.roomProfilePid without
+           disturbing the user's editing tab. Only an explicit new-guest
+           join creates and selects a new profile. */
         s.name = myName(card);
         s.displayNameExplicit = !!displayNameOverride(card);
         s.ratingParticipation = true;
-        var joinIdentity = ensureOwnRecordingProfile(s.name,
-            { forceNew: pickedProfile.isNew, createExplicit: pickedProfile.isNew });
+        var joinIdentity = null;
+        if (pickedProfile.pid) {
+            var pickedName = pickedProfile.name || "";
+            try {
+                var joinStore = typeof window !== "undefined" && window.FlexcapadesStore;
+                if (joinStore && typeof joinStore.getProfileName === "function") {
+                    pickedName = String(joinStore.getProfileName(pickedProfile.pid) || pickedName);
+                }
+            } catch (e) { /* pickedProfile.name stands */ }
+            joinIdentity = {
+                pid: pickedProfile.pid,
+                activePid: pickedProfile.pid,
+                name: pickedName,
+                uuid: profileUuidFor(pickedProfile.pid),
+                sample: false,
+                recording: true,
+                reason: ""
+            };
+            s.roomProfilePid = pickedProfile.pid;
+        } else {
+            joinIdentity = ensureOwnRecordingProfile(s.name,
+                { forceNew: pickedProfile.isNew, createExplicit: pickedProfile.isNew });
+            s.roomProfilePid = (joinIdentity && joinIdentity.pid) || null;
+        }
         /* The seat keeps the room display name (derived default
            or explicit override); the profile's full name never
            replaces it. */
@@ -490,11 +567,16 @@
         var veilBox = card.querySelector("[data-room-veil]");
         s.veil = !!(veilBox && veilBox.checked);
         var privateBox = card.querySelector("[data-room-private]");
+        var privateChoice = !!(privateBox && privateBox.checked);
         s.share = defaultJoinShareConsent(s.info, s.hostId,
-            { veiled: s.veil,
-              privateChoice: !!(privateBox && privateBox.checked) });
+            { veiled: s.veil, privateChoice: privateChoice });
         s.shareSeq = s.share.seq;
         s.onNewAdmitted = function () { sendShareSnapshot(s); };
+        /* m95: keep postJoin failure handling separate from post-join UI
+           setup so a post-join render/storage exception can never mask an
+           accepted join as "Join was refused.", and always surface the
+           plain reason (e.error || e.message || HTTP status). */
+        var joinSent = false;
         makeKeyPair().then(function (pair) {
             s.pair = pair;
             return exportPub(pair);
@@ -504,6 +586,7 @@
                 preregEntryId: s.preregEntryId || null,
                 preregConfirmed: !!s.preregConfirmed });
         }).then(function () {
+            joinSent = true;
             ui.session = s;
             /* Room joined: now the Discord prompt may show
                (single QR, Jason 2026-12-23). Only a QR that
@@ -517,15 +600,14 @@
             }
             persistActiveRoom({ code: s.code, role: "client",
                 phrase: s._joinPhrase, rawKey: s._joinRawKey,
-                name: s.name, profilePid: pickedProfile.pid || null,
+                name: s.name, profilePid: s.roomProfilePid || pickedProfile.pid || null,
                 veil: s.veil,
                 discordVoice: !!discordPrompt,
                 discordUrl: discordPrompt
                     ? discordPrompt.url : null,
                 discordChannel: discordPrompt
                     ? discordPrompt.channel : null,
-                privateChoice: !!(card.querySelector("[data-room-private]") &&
-                    card.querySelector("[data-room-private]").checked) });
+                privateChoice: privateChoice });
             ui.pendingJoin = null;
             s.onChange = renderLive;
             s.onError = function (m) { status(m, true); };
@@ -535,25 +617,44 @@
             self.share = cloneJson(s.share); self.veil = s.veil;
             self._joinedOnce = true; self.admitted = false;
             s.admitted = false;
-            s.waitingReason = s.info.roomCap && s.info.roomCap.full
-                ? "room-full" : (s.info.approval ? "approval" : null);
+            s.waitingReason = s.info && s.info.roomCap && s.info.roomCap.full
+                ? "room-full" : (s.info && s.info.approval ? "approval" : null);
             /* No optimistic admission and no profile relay while
                waiting: the host admit envelope opens the room. */
             s.startPolling();
-            renderLive();
+            try {
+                renderLive();
+            } catch (renderErr) {
+                if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") {
+                    window.SX.sxErrLog("10h48-confirmJoin-renderLive", renderErr);
+                }
+            }
+            if (typeof window !== "undefined" && window.SX && typeof window.SX.sxRenderProfileTabs === "function") {
+                try { window.SX.sxRenderProfileTabs(); } catch (e) { /* badge refresh optional */ }
+            }
             status((s.waitingReason === "room-full"
-                ? "Room full at " + ((s.info.roomCap || {}).cap || 5) +
+                ? "Room full at " + (((s.info && s.info.roomCap) || {}).cap || 5) +
                   " — you are waiting at the door. The host can admit you if a slot opens or the cap rises; you can leave any time."
-                : s.info.approval ? "Waiting for the host to admit you…"
+                : s.info && s.info.approval ? "Waiting for the host to admit you…"
                 : "Joining the room…") +
                 (discordPrompt
                     ? " Discord voice is selected — use the " +
                       "Join Discord voice prompt above."
                     : ""));
         }).catch(function (e) {
-            // Join refusals land here in plain words. A full room
-            // is not a refusal: the join is stored and held.
-            var msg = (e && e.error) || "Join was refused.";
+            if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") {
+                window.SX.sxErrLog("10h48-confirmJoin", e);
+            }
+            if (joinSent) {
+                var postReason = (e && (e.error || e.message)) || "display update error";
+                status("Join sent, waiting for the host (" + postReason + ").", true);
+                return;
+            }
+            // Join refusals and failures land here in plain words. A full
+            // room is not a refusal: the join is stored and held.
+            var msg = (e && (e.error || e.message)) || "";
+            if (!msg && e && e._status) msg = "Relay returned HTTP " + e._status + ".";
+            if (!msg) msg = "Join could not complete — check your connection and try again.";
             if (e && e.buy_url) msg += " Buy: " + e.buy_url;
             status(msg, true);
         });
