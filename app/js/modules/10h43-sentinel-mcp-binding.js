@@ -1005,10 +1005,14 @@
             }
             return applyReasonHighlightsAsHost(highlights, { source: "mcp-chat" })
                 .then(function (res) {
+                    /* Distinct slugs (m114): collapsing broadcast
+                       failure / stale / not-host into bare "error"
+                       left reason_sync unable to say why seq 3-4
+                       never confirmed. */
                     var ackStatus = res && res.ok ? "applied"
                         : (res && res.needsApproval ? "pending-allow"
-                        : (res && res.error === "unknown-reason" ? "rejected-unknown-reason"
-                        : (res && res.error === "not-current-topic" ? "rejected-not-current-topic" : "error")));
+                        : "rejected-" + String((res && res.error) || "apply-failed")
+                            .toLowerCase().replace(/[^a-z0-9]+/g, "-"));
                     if (res && res.needsApproval) {
                         queuePendingReasonHighlights(highlights, seq, "mcp-chat");
                     }
@@ -1132,14 +1136,70 @@
                 }
                 return true;
             });
+            /* Cue pacing (m114): a facilitator batch of cues
+               (topic / reasons / visual) sent before speaking
+               used to flash through every phone in one poll
+               tick, all before the words. Pace cue events
+               after the first: each gets a minimum dwell, and
+               while facilitator speech is actually playing the
+               next cue waits for the spoken queue to drain
+               (capped, so a wedged bridge cannot stall cues).
+               Non-cue events are never delayed. */
+            var cueTypes = { focus: 1, reasons: 1, visual: 1,
+                proposed_topic: 1 };
+            var cueCount = events.filter(function (ev) {
+                return cueTypes[ev.type || "focus"];
+            }).length;
+            var cuesApplied = 0;
+            var paceCue = function () {
+                if (cueCount < 2 || cuesApplied < 1) {
+                    return Promise.resolve();
+                }
+                var dwell = Number(ui._cuePaceMs) > 0
+                    ? Number(ui._cuePaceMs) : 1200;
+                var cap = Math.max(dwell, 6000);
+                var started = Date.now();
+                return new Promise(function (resolve) {
+                    var check = function () {
+                        var b = ui.facilitatorBridge;
+                        var speaking = !!(b && b.on &&
+                            (b.speaking || (b.queue || []).length));
+                        var elapsed = Date.now() - started;
+                        if ((elapsed >= dwell && !speaking) ||
+                                elapsed >= cap) resolve();
+                        else setTimeout(check, 100);
+                    };
+                    setTimeout(check, Math.min(dwell, 100));
+                });
+            };
             var chain = Promise.resolve();
             events.forEach(function (ev) {
                 chain = chain.then(function () {
                     if (ui.session !== s || ui.mcp !== m || m.stopped) return null;
-                    // Advance the cursor before applying/acking so a
-                    // refused ack never replays the same topic move.
-                    m.afterSeq = Math.max(m.afterSeq, Number(ev.seq));
-                    return applyMcpEvent(ev);
+                    var isCue = !!cueTypes[ev.type || "focus"];
+                    return (isCue ? paceCue() : Promise.resolve())
+                        .then(function () {
+                            if (ui.session !== s || ui.mcp !== m ||
+                                    m.stopped) return null;
+                            return applyMcpEvent(ev);
+                        })
+                        .catch(function () {
+                            /* One throwing event must not kill the
+                               rest of the batch or vanish unacked
+                               (m114): ack it rejected with a slug
+                               and keep going. */
+                            return ackMcpEvent(Number(ev.seq),
+                                "rejected-apply-error");
+                        })
+                        .then(function (res2) {
+                            if (isCue) cuesApplied++;
+                            /* Cursor advances only after apply+ack
+                               settle, so a crash/reload mid-event
+                               replays it instead of losing it. */
+                            m.afterSeq = Math.max(m.afterSeq,
+                                Number(ev.seq));
+                            return res2;
+                        });
                 });
             });
             return chain.then(function () {

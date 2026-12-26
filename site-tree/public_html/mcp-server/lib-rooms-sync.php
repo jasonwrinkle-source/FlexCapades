@@ -144,7 +144,11 @@ function cap_reason_sync_state(array $room): array {
         $decision = $room['decisions'][(string)($latest['seq'] ?? '')] ?? null;
         if ($decision === 'approve') $state = 'confirmed';
         elseif ($decision === 'reject' || $decision === 'superseded') {
-            $state = $confirmed !== null ? 'confirmed' : 'rejected';
+            /* m114: latest request rejected must say so, even
+               when an older highlight is still confirmed —
+               'confirmed' alone hid the rejection. The older
+               confirmed set stays in 'confirmed' below. */
+            $state = 'rejected';
         } else $state = 'posted_pending_host_ack';
     }
     $pick = function ($e) {
@@ -161,6 +165,8 @@ function cap_reason_sync_state(array $room): array {
         'confirmed' => $pick($confirmed),
         'latest_request' => $pick($latest),
         'pending_request' => $pick($pending),
+        'rejection_reason' => $state === 'rejected' && $latest !== null
+            ? cap_decision_reason($room, $latest['seq'] ?? null) : null,
         'taps_reported' => false,
     ];
 }

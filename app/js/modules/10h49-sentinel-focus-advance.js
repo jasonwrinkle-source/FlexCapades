@@ -119,8 +119,14 @@
             if (discussed) ledger.recordReasonsDiscussed({ count: discussed });
         });
         updateReasonPanel();
-        return broadcastReasonHighlights(s.reasonHighlights[msg.topicId] || {
+        var payload = s.reasonHighlights[msg.topicId] || {
             topicId: msg.topicId, mode: "clear", reasons: [], seq: msg.seq, source: msg.source
+        };
+        /* One retry (m114): a transient relay refusal must not
+           turn a valid highlight into a terminal reject the
+           facilitator reads as stalled ack. */
+        return broadcastReasonHighlights(payload).catch(function () {
+            return broadcastReasonHighlights(payload);
         }).then(function () {
             status(msg.mode === "clear"
                 ? "Discussed-reason highlights cleared on every phone."
@@ -128,7 +134,7 @@
             return { ok: true, highlights: s.reasonHighlights[msg.topicId] || msg };
         }).catch(function (e) {
             status((e && e.error) || "Could not broadcast reason highlights.", true);
-            return { ok: false, error: (e && e.error) || "broadcast-failed", highlights: msg };
+            return { ok: false, error: "broadcast-failed", highlights: msg };
         });
     }
     function focusTopic(topicId, opts) {

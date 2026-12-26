@@ -477,7 +477,7 @@
                 if (!this.voice && ui.session === this && ui.voiceRoom)
                     leaveVoiceRoom();
                 if (msg.focus && !breakoutActive(this)) this.applyFocus(msg.focus);
-                if (msg.reasonHighlights) this.applyReasonHighlights(msg.reasonHighlights);
+                if (msg.reasonHighlights) this.applyReasonHighlightState(msg.reasonHighlights);
                 if (msg.visual === null) this.visual = null;
                 else if (msg.visual) this.applyVisual(msg.visual);
                 if (msg.floor && !breakoutActive(this)) this.applyFloorState(msg.floor);
@@ -1076,7 +1076,7 @@
             }
             if (msg.agendaStartedAt !== undefined) this.agendaStartedAt = msg.agendaStartedAt;
             if (msg.agendaPausedElapsed !== undefined) this.agendaPausedElapsed = msg.agendaPausedElapsed;
-            if (msg.reasonHighlights) this.applyReasonHighlights(msg.reasonHighlights);
+            if (msg.reasonHighlights) this.applyReasonHighlightState(msg.reasonHighlights);
             return;
         },
         "focus": function (env, msg) {
@@ -1095,12 +1095,12 @@
             if (msg.focus) this.applyFocus(msg.focus);
             if (msg.agendaStartedAt !== undefined) this.agendaStartedAt = msg.agendaStartedAt;
             if (msg.agendaPausedElapsed !== undefined) this.agendaPausedElapsed = msg.agendaPausedElapsed;
-            if (msg.reasonHighlights) this.applyReasonHighlights(msg.reasonHighlights);
+            if (msg.reasonHighlights) this.applyReasonHighlightState(msg.reasonHighlights);
             return;
         },
         "reasons": function (env, msg) {
             var m;
-            this.applyReasonHighlights(msg.reasonHighlights || msg);
+            this.applyReasonHighlightState(msg.reasonHighlights || msg);
             return;
         },
         "visual": function (env, msg) {
@@ -1377,7 +1377,7 @@
                     this.applyBreakoutFocus(msg.groupId, msg.focus);
                 }
                 if (msg.reasonHighlights) {
-                    this.applyReasonHighlights(msg.reasonHighlights);
+                    this.applyReasonHighlightState(msg.reasonHighlights);
                 }
                 if (msg.action === "visual" &&
                     msg.visual !== undefined) {
@@ -1631,6 +1631,34 @@
             !wanderingAllowed(skin, visual.skin)) return false;
         this.visual = visual;
         return true;
+    };
+    /* Replay/late-join state (m114, 2026-12-26): room info
+       carries reasonHighlights as a topicId -> highlight MAP
+       (postAdmittedRoomState clones the host's whole map),
+       while focus/reasons envelopes carry ONE highlight.
+       Feeding the map to applyReasonHighlights failed
+       validation (no topicId on the map), so a rejoining or
+       replaying phone silently got no highlights and no
+       running Reasons list. Accept both shapes here, oldest
+       seq first so the stale guard keeps the newest. */
+    Session.prototype.applyReasonHighlightState = function (raw) {
+        if (!raw || typeof raw !== "object") return false;
+        if (raw.topicId || raw.topic_id) {
+            return this.applyReasonHighlights(raw);
+        }
+        var entries = Object.keys(raw).map(function (k) {
+            return raw[k];
+        }).filter(function (v) {
+            return v && typeof v === "object" &&
+                (v.topicId || v.topic_id);
+        }).sort(function (a, b) {
+            return (Number(a.seq) || 0) - (Number(b.seq) || 0);
+        });
+        var ok = false;
+        entries.forEach(function (entry) {
+            if (this.applyReasonHighlights(entry)) ok = true;
+        }, this);
+        return ok;
     };
     Session.prototype.applyReasonHighlights = function (raw) {
         var msg = validateReasonHighlights(raw);

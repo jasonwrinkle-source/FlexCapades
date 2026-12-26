@@ -762,9 +762,16 @@ function cap_host_ack(array &$store, array $room, string $roomId, array $body): 
                 }
             }
         }
-        if ($decision === 'approve') {
+        /* acked_seq = host processed through here (m114):
+           a terminal reject is processed too. Leaving acked
+           behind on reject read as a stalled host (acked 2
+           of latest 4) long after the host had ruled.
+           Pending does not advance it. */
+        if ($decision === 'approve' || $decision === 'reject') {
             $store['rooms'][$roomId]['acked_seq'] =
                 max($room['acked_seq'], $seq);
+        }
+        if ($decision === 'approve') {
             foreach ($room['events'] as $event) {
                 if ((int)($event['seq'] ?? 0) !== $seq) continue;
                 if (($event['type'] ?? 'focus') === 'reasons') {

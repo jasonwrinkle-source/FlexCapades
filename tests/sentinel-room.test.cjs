@@ -546,8 +546,9 @@ const room = require("../app/js/modules/10h-sentinel-room.js");
   assert.match(acks().at(-1).state_text, /Highlighted discussed reasons:/);
   assert.match(acks().at(-1).state_text, /influential-reason tags are private and never reported/);
   let panel = room.reasonPanelHtml(mcpHost, "xqu0076");
-  assert.strictEqual(panel, "",
-    "no All Reasons panel; reasons only in pole tap overlay, signal button only for undiscussed picks");
+  assert.match(panel, /data-room-reasons/,
+    "m107: single running Reasons list auto-reveals on the placard");
+  assert.match(panel, /Plot armour protects investment/);
   const postsBeforeTap = postedKinds.length;
   const bodiesBeforeTap = mcpBodies.length;
   const fakeBtn = (rid, pole, flank, state) => ({
@@ -588,7 +589,10 @@ const room = require("../app/js/modules/10h-sentinel-room.js");
     "R:xqu0076:plot-armored-arcs#2", "plot-armored-arcs", "advocacy", "")), true);
   assert.ok(!reasonWeights["p-host"].xqu0076["R:xqu0076:plot-armored-arcs#2"]);
   panel = room.reasonPanelHtml(mcpHost, "xqu0076");
-  assert.strictEqual(panel, "", "no reason list panel; overlay only");
+  assert.match(panel, /data-room-reasons/,
+    "m107: running list stays for the rest of the topic");
+  assert.ok(!panel.includes("data-room-signal-reasons"),
+    "no signal button once picks are signaled/untagged");
   assert.strictEqual(room.toggleInfluentialReason(fakeBtn(
     "R:xqu0076:plot-armored-arcs#1", "plot-armored-arcs", "advocacy", "discussed")), true);
   assert.ok(!reasonWeights["p-host"].xqu0076["R:xqu0076:plot-armored-arcs#1"],
