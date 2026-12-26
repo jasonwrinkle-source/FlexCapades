@@ -602,7 +602,9 @@
                     return '<li data-group-profile-id="' + escHtml(p.id) + '" draggable="true" ' +
                         'title="Select Host with the radio, check Co-hosts, or drag to reorder. Double-click to edit">' +
                         '<button type="button" class="action-btn" data-group-close-profile="' + escHtml(p.id) +
-                        '" aria-label="Close out ' + escHtml(p.name) + '" title="Close out this profile">\u00d7</button> ' +
+                        '" data-group-close-name="' + escHtml(p.name) +
+                        '" aria-label="Remove ' + escHtml(p.name) + ' from this device only" ' +
+                        'title="Remove from this device only — does not remove anyone from the room">Remove from this device</button> ' +
                         '<label title="Explicitly select Host · Recording as; selecting moves this profile to the top"><input type="radio" name="sx-group-host" data-group-host-profile="' +
                         escHtml(p.id) + '"' + (isHost ? " checked" : "") + '> Host</label> ' +
                         (isHost ? "" :
@@ -968,10 +970,26 @@
             }
             var closeProfile = t.getAttribute("data-group-close-profile");
             if (closeProfile) {
+                /* Item 16 (Jason, 2026-12-25): local-profile removal
+                   vs room-participant removal must be visibly
+                   distinct. This button only closes the profile on
+                   THIS device; a live room seat is untouched. The
+                   room-removal path (removeRoomPerson) sets the
+                   bypass flag so its own confirm is the only one. */
+                var closeName = t.getAttribute("data-group-close-name") || "that profile";
+                var bypass = window.__sxRoomRemovalClose === closeProfile;
+                if (bypass) window.__sxRoomRemovalClose = null;
+                if (!bypass && typeof window.confirm === "function" &&
+                    !window.confirm("Remove " + closeName + " from THIS DEVICE only?\n\n" +
+                        "This closes their profile tab here. It does NOT remove anyone " +
+                        "from the room — a live seat stays in the room. " +
+                        "To remove a person from the room, use \u201cRemove from room\u201d " +
+                        "in the live roster below."))
+                    return;
                 var closeBtn = document.querySelector(
                     '#profileTabs [data-close-profile="' + closeProfile + '"]');
-                if (closeBtn) { closeBtn.click(); status("Profile closed out."); }
-                else status("That profile has no open tab to close.");
+                if (closeBtn) { closeBtn.click(); status(closeName + " removed from this device only — room seats unchanged."); }
+                else status("That profile has no open tab on this device.");
                 SexcapadesRuntime.TimerManager.setTimeout(render, 300);
                 return;
             }

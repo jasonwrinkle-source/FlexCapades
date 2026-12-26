@@ -253,7 +253,7 @@
                             return "<li>" + esc(m.name) + " (in room)" +
                                 ' <button type="button" class="action-btn" data-room-remove-person="' + esc(id) +
                                 '" data-room-remove-uuid="' + esc(m.profileUuid || "") +
-                                '" data-room-remove-name="' + esc(m.name) + '">Remove person</button></li>';
+                                '" data-room-remove-name="' + esc(m.name) + '">Remove from room</button></li>';
                         }).join("") +
                         stagedPeople.filter(function (e) {
                             return !admittedPeople.some(function (id) {
@@ -264,7 +264,7 @@
                             return "<li>" + esc(e.name) + " (staged)" +
                                 ' <button type="button" class="action-btn" data-room-remove-staged="' + esc(e.entryId) +
                                 '" data-room-remove-uuid="' + esc(e.profileUuid || "") +
-                                '" data-room-remove-name="' + esc(e.name) + '">Remove staged</button></li>';
+                                '" data-room-remove-name="' + esc(e.name) + '">Remove staged from room</button></li>';
                         }).join("") + "</ul></div>";
                 }
                 if (capState.canUseWindow) {

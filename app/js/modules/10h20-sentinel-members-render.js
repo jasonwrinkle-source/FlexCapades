@@ -103,7 +103,7 @@
             }
             if ((s.role === "host" || isCohost(s)) && m.admitted && id !== s.me && id !== s.hostId) {
                 html += ' <button type="button" class="action-btn" data-room-reject="' + esc(id) +
-                    '" title="Remove this seat (for a stale duplicate); their profile and ratings are untouched">Remove seat</button>';
+                    '" title="Remove from the ROOM (for a stale duplicate); their profile on their device and ratings are untouched">Remove from room</button>';
             }
             if (id!==s.me && s.role==="host") {
                 html+=rosterInviteButton(s,id,admissionGate(s,id,false));

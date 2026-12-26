@@ -436,6 +436,38 @@
                 line.appendChild(btn);
             });
         }
+
+        /* Device enrollment / person link (item 17, Jason
+           2026-12-25): this device knows whose it is. The first
+           profile created here enrolls the device to that person
+           ID; later new profiles inherit the person ID instead of
+           orphaning, and this device authenticates for them at
+           once. An unenrolled device can instead enroll via an
+           existing profile (Scan or Import / QR authenticate).
+           The link is device-local; it never travels in a profile
+           export as authority. */
+        const SX_DEVICE_PERSON_KEY = "sxDevicePersonV1";
+        function sxDevicePerson() {
+            try {
+                const v = JSON.parse(SexcapadesRuntime.Storage.local.get(SX_DEVICE_PERSON_KEY) || "null");
+                return v && v.personId ? v : null;
+            } catch (e) { return null; }
+        }
+        function sxEnrollDevicePerson(personId, name) {
+            const rec = { personId: personId, name: name || "", enrolledAt: Date.now() };
+            try { SexcapadesRuntime.Storage.local.set(SX_DEVICE_PERSON_KEY, JSON.stringify(rec)); } catch (e) { /* session-only */ }
+            return rec;
+        }
+        function sxAuthenticateNewProfile(uuid) {
+            const run = () => {
+                const api = window.SX && window.SX.sxSentinelRoom;
+                if (api && api.authenticateThisDevice) api.authenticateThisDevice(uuid);
+            };
+            if (window.SX && window.SX.sxSentinelRoom) run();
+            else if (window.SX && window.SX.sxLoadSentinel)
+                window.SX.sxLoadSentinel().then(run).catch(() => {});
+        }
+        window.SX.sxDevicePerson = sxDevicePerson;
         function sxOpenProfileDetails(t = null, n = {}) {
             if (t && vt[t] && t !== ROXY_PROFILE_ID) {
                 const sxTab = sxCurrentTab(), sxAllowed = sxTab ? t === (sxTab.groupId || null) : t === Mt;
@@ -457,7 +489,15 @@
                 const box = e.byId("profileDetailsIdentity"), text = e.byId("profileDetailsIdentityText"), promote = e.byId("profileDetailsIdentityPromote");
                 if (!box || !text || !promote) return;
                 promote.checked = Boolean(Hy && sxProfileIdentity(Hy) && (sxProfileIdentity(Hy).defaultsSticky || (wt[Hy] === sxProfileIdentity(Hy).defaultName && String(nt[Hy] || "") === sxProfileIdentity(Hy).defaultAbout)));
-                if (!Hy) { box.hidden = !0; text.textContent = ""; return; }
+                if (!Hy) {
+                    const dp = sxDevicePerson();
+                    box.hidden = !1;
+                    promote.checked = !0;
+                    text.textContent = dp
+                        ? `This device is enrolled to ${dp.name || "you"} (person ID ${dp.personId}). The new profile links to that person ID — same person, every map, phone and Chromebook — and this device is authenticated for it.`
+                        : "This device is not enrolled to a person yet. Creating this profile enrolls this device to its person ID, so later profiles here link to the same person. Already have a profile on another device? Cancel and use Scan or Import (or QR authenticate in that profile) to enroll this device to it instead.";
+                    return;
+                }
                 const ident = sxProfileIdentity(Hy);
                 box.hidden = !1;
                 text.textContent = ident ? `Profile ID ${ident.id} — the same ID on every map, no account. Default name: ${ident.defaultName || "—"}. Name and About Me above are this map's wording; gender and pronouns carry to other maps as defaults.` : "";
@@ -514,6 +554,7 @@
                 const identBefore = sxProfileIdentity(l);
                 profileIdentities[l] = {
                     id: identBefore ? identBefore.id : sxProfileUuid(l),
+                    personId: identBefore && identBefore.personId ? identBefore.personId : (sxDevicePerson() || {}).personId || (identBefore ? identBefore.id : sxProfileUuid(l)),
                     defaultName: promoteIdentity ? n : identBefore ? identBefore.defaultName : n,
                     defaultAbout: promoteIdentity ? h : identBefore ? identBefore.defaultAbout : h,
                     gender: i.slice(),
@@ -531,7 +572,8 @@
             const y = sxAllocateProfileId(n);
             SX_PROFILE_RECORD_LISTS.forEach(e => e[y] = {}), wt[y] = n, rt[y] = i, ot[y] = a, st[y] = r, sxSelfLabels[y] = sxLabels, pz[y] = q, lt[y] = o, ct[y] = s,
             dt[y] = c, ut[y] = p, nt[y] = h, it[y] = g, vpt[y] = d, vht[y] = !1, profileUuids[y] = makeProfileUuid(), sampleProfileFlags[y] = !1,
-            profileIdentities[y] = { id: profileUuids[y], defaultName: n, defaultAbout: h, gender: i.slice(), pronouns: q, defaultsSticky: promoteIdentity },
+            profileIdentities[y] = { id: profileUuids[y], personId: (sxDevicePerson() || {}).personId || profileUuids[y], defaultName: n, defaultAbout: h, gender: i.slice(), pronouns: q, defaultsSticky: promoteIdentity },
+            sxDevicePerson() || sxEnrollDevicePerson(profileUuids[y], n), sxAuthenticateNewProfile(profileUuids[y]),
             sxTouchProfile(y), sxAdoptDraftRatings(y),
             sxAutoSelect(y), sxActivateProfile(y, {
                 blankStart: !0

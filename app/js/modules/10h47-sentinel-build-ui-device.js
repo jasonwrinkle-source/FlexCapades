@@ -194,10 +194,28 @@
         if (ok) renderLive(true);
         return ok;
     }
+    /* Device-person link (item 17): same key the core profile
+       dialog writes. Authenticating this device for an existing
+       profile enrolls the device to that person when unset, so
+       profiles created later here inherit the person ID. */
+    var DEVICE_PERSON_KEY = "sxDevicePersonV1";
+    function devicePerson() {
+        try {
+            var v = JSON.parse(sxLocalStore().get(DEVICE_PERSON_KEY) || "null");
+            return v && v.personId ? v : null;
+        } catch (e) { return null; }
+    }
+    function enrollDevicePerson(personId, name) {
+        if (!personId) return null;
+        var rec = { personId: personId, name: name || "", enrolledAt: Date.now() };
+        try { sxLocalStore().set(DEVICE_PERSON_KEY, JSON.stringify(rec)); } catch (e) { /* session-only */ }
+        return rec;
+    }
     function authenticateThisDevice(profileUuid) {
         if (!profileUuid) return Promise.resolve(false);
         return deviceIdentity().then(function (id) {
             if (!id) return false;
+            if (!devicePerson()) enrollDevicePerson(profileUuid, "");
             return enrollProfileDevice(profileUuid, devicePubFingerprint(id.pub));
         });
     }
@@ -441,7 +459,7 @@
             el: el, status: status, buildUi: buildUi,
             useAgenda: useAgenda, createRoomShell: createRoomShell, hostJoinLink: hostJoinLink,
             roomShellState: roomShellState, roomSessionState: roomSessionState, leftRoomCode: leftRoomCode,
-            pendingDeviceClaims: pendingDeviceClaims, enrollPendingDevice: enrollPendingDevice, authenticateThisDevice: authenticateThisDevice,
+            pendingDeviceClaims: pendingDeviceClaims, enrollPendingDevice: enrollPendingDevice, authenticateThisDevice: authenticateThisDevice, devicePerson: devicePerson, enrollDevicePerson: enrollDevicePerson,
             deviceAuthText: deviceAuthText, signDeviceAuth: signDeviceAuth, verifyDeviceAuth: verifyDeviceAuth,
             RECIPIENT_IDENTITY_KEY: RECIPIENT_IDENTITY_KEY, _recipientIdentityPromise: _recipientIdentityPromise, recipientIdentity: recipientIdentity,
             keyCodeOf: keyCodeOf, parseRecipientKeyCode: parseRecipientKeyCode, deviceKeyCodes: deviceKeyCodes,

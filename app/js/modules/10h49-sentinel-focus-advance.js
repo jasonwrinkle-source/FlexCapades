@@ -369,7 +369,8 @@
         if (!s || s.role !== "host") return false;
         var name = opts.name || "that person";
         if (typeof window !== "undefined" && window.confirm &&
-            !window.confirm("Remove " + name + " from this room to free a slot? " +
+            !window.confirm("Remove " + name + " FROM THE ROOM to free a slot? " +
+                "This is room removal, not device removal. " +
                 "Their own profile and ratings stay untouched on their device. " +
                 "Anyone waiting still needs you to admit them."))
             return false;
@@ -384,7 +385,14 @@
                 if (e.profileLocalId && typeof document !== "undefined") {
                     var btn = document.querySelector(
                         '[data-group-close-profile="' + e.profileLocalId + '"]');
-                    if (btn) btn.click();
+                    if (btn) {
+                        /* Room removal already confirmed above; the
+                           local-close confirm (item 16) must not
+                           double-ask or block the room path. */
+                        if (typeof window !== "undefined")
+                            window.__sxRoomRemovalClose = e.profileLocalId;
+                        btn.click();
+                    }
                 }
             }
         });
