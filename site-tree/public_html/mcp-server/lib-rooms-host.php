@@ -258,6 +258,11 @@ function cap_host_focus(array &$store, array $room, string $roomId, array $body)
     $store['rooms'][$roomId]['acked_seq'] =
         max($room['acked_seq'], $event['seq']);
     $store['rooms'][$roomId]['current_focus'] = $event;
+    cap_events_queue($roomId, (string)($room['room_code'] ?? ''),
+        'room.advance_confirmed',
+        ['room_code' => (string)($room['room_code'] ?? ''),
+         'skin' => $skin, 'topic_id' => $topicId,
+         'seq' => (int)$event['seq']]);
     return cap_room_public($store['rooms'][$roomId])
         + ['focus_event' => $event];
 }
@@ -430,6 +435,17 @@ function cap_host_floor(array &$store, array $room, string $roomId, array $body)
         $lastSpeaker = $room['floor']['holder'];
     }
     $currentSeq = (int)(($room['floor']['seq'] ?? 0));
+    $priorHolder = $room['floor']['holder'] ?? null;
+    if ($seq > $currentSeq && is_array($holder)
+        && (($priorHolder['seat_id'] ?? null) !== ($holder['seat_id'] ?? null)
+            || ($priorHolder['name'] ?? null) !== ($holder['name'] ?? null))) {
+        cap_events_queue($roomId, (string)($room['room_code'] ?? ''),
+            'room.floor_claimed',
+            ['room_code' => (string)($room['room_code'] ?? ''),
+             'seat_id' => $holder['seat_id'] ?? null,
+             'claimant_name' => (string)($holder['name'] ?? 'a participant'),
+             'seq' => $seq]);
+    }
     if ($seq >= $currentSeq) {
         $store['rooms'][$roomId]['floor'] = [
             'holder' => $holder, 'queue' => $queue,
@@ -799,6 +815,16 @@ function cap_host_ack(array &$store, array $room, string $roomId, array $body): 
                         $store['rooms'][$roomId]['agenda'][] = [
                             'skin' => $event['skin'],
                             'topic_id' => $event['topic_id']];
+                    }
+                    if ($prior !== 'approve' && !empty($event['skin'])
+                        && !empty($event['topic_id'])) {
+                        cap_events_queue($roomId,
+                            (string)($room['room_code'] ?? ''),
+                            'room.advance_confirmed',
+                            ['room_code' => (string)($room['room_code'] ?? ''),
+                             'skin' => (string)$event['skin'],
+                             'topic_id' => (string)$event['topic_id'],
+                             'seq' => $seq]);
                     }
                 }
                 break;

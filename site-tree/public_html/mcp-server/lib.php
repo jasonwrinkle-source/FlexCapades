@@ -202,3 +202,4 @@ function cap_store_read(string $name): array {
 require_once __DIR__ . '/lib-oauth.php';
 require_once __DIR__ . '/lib-rooms.php';
 require_once __DIR__ . '/lib-ratings.php';
+require_once __DIR__ . '/lib-events.php';
