@@ -541,7 +541,8 @@
                     (doorReason === "room-full"
                         ? "Nobody already in is kicked out. The host can free a slot or use a larger roster, then admit you. Room content stays hidden while you wait."
                         : "Room content stays hidden until the host admits you.") +
-                    '</p></div>' + leaveHtml;
+                    '</p><p class="safety-hint">Still waiting after a minute? This device may be running a stale cached build. ' +
+                    '<button type="button" class="action-btn" data-room-waiting-refresh onclick="location.reload()">Refresh this device</button></p></div>' + leaveHtml;
             } else html = topicHtml + floorHtml(s) + pulsePairHtml(s) + topicFinderHtml(s) + identityHtml +
                 lobbyHtml + bindingHtml + breakoutHtml(s, "main") + waitingHtml +
                 tabletopHtml(s) + shareHtml + nudge +
