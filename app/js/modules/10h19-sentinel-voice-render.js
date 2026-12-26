@@ -36,6 +36,21 @@
         var captionsOn = deps.captionsOn ||
             function () { return false; };
 
+    /* The room's voice scope, not this device's default: a
+       guest's own saved transport must never relabel the room
+       the host is running (Jason 2026-12-26 live switch). */
+    function roomVoiceScope(s) {
+        if (s && s.role !== "host" && s.info &&
+                ["local", "discord", "livekit"]
+                    .indexOf(s.info.voiceScope) >= 0)
+            return s.info.voiceScope;
+        return selectedTransport();
+    }
+    function voiceScopeLabel(scope) {
+        return scope === "local" ? "Local only voice"
+            : scope === "discord" ? "Discord voice"
+            : "LiveKit voice";
+    }
     function selectedTransport() {
         try {
             var stored = sxLocalStore()
@@ -288,9 +303,34 @@
        there): one-tap Join button only. Link relayed by
        the bot on claim (invite, else member channel
        link); until it lands, no dead button is shown. */
-    function discordJoinHtml() {
-        var inv = ui._discordInvite;
-        if (!inv || !inv.url) return "";
+    function discordInviteFor(s) {
+        var inv = ui._discordInvite ||
+            (s && s.info && s.info.discordInvite) || null;
+        var url = String(inv && inv.url || "");
+        if (!/^https:\/\/(discord\.com|discord\.gg)\//.test(url))
+            return null;
+        return { url: url,
+            channel: String(inv.channel || "").slice(0, 80) };
+    }
+    /* Join this Discord channel (Jason 2026-12-26): visible
+       on host and phones whenever the room scope is Discord,
+       deep-linking the bot-relayed channel/invite URL. Before
+       the bot relays the link, the button still shows, waiting
+       — a missing button reads as a broken room. */
+    function discordJoinHtml(s) {
+        if (s && roomVoiceScope(s) !== "discord") return "";
+        var inv = discordInviteFor(s);
+        if (!inv)
+            return '<span data-room-discord-join ' +
+                'style="display:flex;align-items:center;' +
+                'gap:.6rem;flex-wrap:wrap">' +
+                '<button type="button" class="action-btn" ' +
+                'data-room-discord-join-waiting disabled ' +
+                'data-ui-tooltip="The Discord bot relays the ' +
+                'channel link when it claims the room; this ' +
+                'button becomes the join link then.">' +
+                'Join this Discord channel — waiting for ' +
+                'bot link\u2026</button></span>';
         return '<span data-room-discord-join ' +
             'style="display:flex;align-items:center;' +
             'gap:.6rem;flex-wrap:wrap">' +
@@ -300,7 +340,9 @@
             'rel="noopener" data-ui-tooltip="Open Discord ' +
             'and join the voice channel the Steward is in' +
             (inv.channel ? " (" + esc(inv.channel) + ")" : "") +
-            '">Join Discord voice</a></span>';
+            '">Join this Discord channel' +
+            (inv.channel ? " (" + esc(inv.channel) + ")" : "") +
+            '</a></span>';
     }
     /* Single-QR Discord prompt (Jason, 2026-12-23): shown to
        a guest only after they joined the room from a QR that
@@ -333,7 +375,7 @@
                 ? '<a class="action-btn primary" ' +
                   'data-room-discord-qr-join-btn href="' +
                   esc(url) + '" target="_blank" ' +
-                  'rel="noopener">Join Discord voice</a>'
+                  'rel="noopener">Join this Discord channel</a>'
                 : '<span>Ask the host for the Join ' +
                   'Discord voice button in Stager.</span>') +
             '<button type="button" class="action-btn" ' +
@@ -353,7 +395,7 @@
             'hears/speaks there.' +
             (showConsent
                 ? voiceConsentHostHtml(s, "discord") : "") +
-            '</span>' + discordJoinHtml() + '</span>';
+            '</span>' + discordJoinHtml(s) + '</span>';
     }
     /* Voice setup + selectors live in Stager (Jason,
        2026-12-22: setup and selector together, both in
@@ -607,13 +649,14 @@
        bridge. The one Join Discord button lives in
        Discord voice setup only (00:23-00:24). */
     function voiceSessionToggleHtml(s) {
-        var discordOn = selectedTransport() === "discord";
-        var localOn = selectedTransport() === "local";
+        var discordOn = roomVoiceScope(s) === "discord";
+        var localOn = roomVoiceScope(s) === "local";
         return ' <span data-room-voice-controls ' +
             'data-room-voice-session-toggle>' +
             '<span role="status" data-room-voice-service-status ' +
-            'data-ui-tooltip="Voice service is chosen in ' +
-            'Stager \u2192 Voice setup.">' +
+            'data-ui-tooltip="Voice scope for this room. ' +
+            'The host can switch it live here or in Stager ' +
+            '\u2192 Voice setup, without a new room.">' +
             (localOn ? "Local only voice"
                 : discordOn ? esc(discordStateLine())
                 : "Using LiveKit voice") + "</span>" +
@@ -634,6 +677,8 @@
                   'Preference stays on this device.">' +
                   (captionsOn() ? "Captions on" : "Captions") +
                   "</button>" : "") +
+            (s.role === "host" ? voiceServiceSelectorHtml() : "") +
+            (discordOn ? discordJoinHtml(s) : "") +
             voiceConsentHostHtml(s) +
             ((s.role === "host" && ui._byokRelayStale)
                 ? ' <span role="status" ' +
@@ -657,7 +702,29 @@
             if (!controls) return "";
             return voiceSessionToggleHtml(s);
         }
-        if (!v || !scope) return "";
+        if (!v || !scope) {
+            /* Guest with no LiveKit descriptor still sees the
+               room's scope and its live changes. */
+            if (s && s.role !== "host" && s.info &&
+                    ["local", "discord", "livekit"]
+                        .indexOf(s.info.voiceScope) >= 0)
+                return ' <span data-room-voice ' +
+                    'data-room-voice-scope="' +
+                    s.info.voiceScope + '"><span role="status">' +
+                    voiceScopeLabel(s.info.voiceScope) +
+                    ' for this room' +
+                    (s.info.voiceScope === "local"
+                        ? " — no Discord or LiveKit worker; " +
+                          "local dictation and text still work."
+                        : s.info.voiceScope === "discord"
+                        ? " — join the channel below."
+                        : " — the host enables it here.") +
+                    '</span>' +
+                    (s.info.voiceScope === "discord"
+                        ? discordJoinHtml(s) : "") +
+                    '</span>';
+            return "";
+        }
         if (controls) {
             if (s.role !== "host" &&
                     !isBreakoutFacilitator(s)) return "";
@@ -672,7 +739,7 @@
         }
         var joined = !!(typeof ui !== "undefined" && ui.voiceRoom &&
             ui.voiceRoom.scope === scope);
-        if (selectedTransport() === "local" && !joined) {
+        if (roomVoiceScope(s) === "local" && !joined) {
             return ' <span data-room-voice ' +
                 'data-room-voice-local-selected>' +
                 '<span role="status">Local only voice ' +
@@ -680,11 +747,12 @@
                 'for this room.</span> ' +
                 voiceButtonErrorHtml("join") + '</span>';
         }
-        if (selectedTransport() === "discord" && !joined) {
+        if (roomVoiceScope(s) === "discord" && !joined) {
             return ' <span data-room-voice ' +
                 'data-room-voice-discord-selected>' +
                 '<span role="status">Discord voice selected ' +
                 '— LiveKit voice is off for this room.</span> ' +
+                discordJoinHtml(s) +
                 voiceButtonErrorHtml("join") + '</span>';
         }
         var label = scope === "whole"

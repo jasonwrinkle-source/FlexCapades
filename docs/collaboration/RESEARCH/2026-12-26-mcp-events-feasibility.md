@@ -78,3 +78,68 @@ Trust notes: event payloads are untrusted data to the client; a room event must 
 - Hostinger limits: https://thatmy.com/hostinger-resource-limits-explained
 - Cloudflare Durable Objects pricing: https://developers.cloudflare.com/durable-objects/platform/pricing/
 - MCP hosting comparison: https://testedmcp.com/guides/host-mcp-server/
+
+## Addendum 2026-12-26 (later): first live events test was INCONCLUSIVE
+
+Correction, appended — the report above stands as written; this addendum
+supersedes any reading of the first live test as a proof. What happened:
+ChatGPT claimed it saw the hold-to-talk (floor_claimed) event, but it heard
+that claim through the room microphone. It did not wake itself. A claim
+heard over voice is not evidence the webhook woke the model: the voice
+stimulus alone explains the response, and the server kept no delivery
+record to check the claim against. Verdict on that test: **inconclusive —
+wake-up not proven, not disproven.**
+
+### Instrumentation now in place
+
+The server logs, per room, in `event-delivery-log` (surfaced to the
+binding holder as `room_status.event_deliveries`, newest 20, plus a text
+summary): `subscription_created`, `subscription_removed`,
+`subscription_verification_failed`, `event_fired` (with
+`matching_subscriptions`), `delivery_skipped` (`skipped_expired`,
+`skipped_binding_inactive`), and every `delivery_attempt` (attempt number,
+HTTP status, outcome `delivered`/`retrying`/`failed`, response excerpt
+≤200 chars, callback host only, timestamps, `event_id`, room `seq`).
+No secret, callback path/query, binding, or private content is logged.
+A `delivered` attempt proves the webhook endpoint answered 2xx. It does
+**not** prove the model woke; only facilitator action with no other
+stimulus proves that.
+
+### Decisive wake test (exact steps)
+
+Preconditions: a room bound to the facilitator chat under test (e.g.
+ChatGPT Work chat), that chat subscribed to `room.floor_claimed` for the
+room (confirm `subscription_created` in `room_status.event_deliveries`),
+one phone joined as a participant, host phone present.
+
+1. Put the facilitator chat idle: no prompt typed, no tool call in
+   flight, and leave it untouched for the whole test. Note the wall-clock
+   time.
+2. Remove every other stimulus: voice scope **Local only** (or Discord/
+   LiveKit fully muted/disconnected), room microphone off or the
+   facilitator device out of earshot, nobody speaks, no chat message, no
+   topic advance, no rating, no other phone action.
+3. On the participant phone only, silently press-and-hold hold-to-talk
+   (floor claim) for ~3 seconds, saying nothing, then release. Note the
+   wall-clock time. This is the sole stimulus.
+4. Watch the facilitator chat without touching it for 2 minutes. Record
+   whether it starts a turn on its own, and if so what it does first
+   (expected: reacts to the floor claim / calls `room_status`).
+5. Afterwards read `room_status.event_deliveries` and match timestamps:
+   `event_fired room.floor_claimed` with `matching_subscriptions ≥ 1`,
+   then `delivery_attempt outcome=delivered` with the same `event_id`/`seq`,
+   at the noted claim time.
+
+Reading the result:
+
+- Facilitator acted unprompted + delivered attempt at claim time =
+  **wake proven** for that client.
+- Delivered attempt, facilitator never acted = webhook delivery works,
+  client wake does not (or its standing instruction does not cover it).
+- `event_fired` with `matching_subscriptions=0`, a `delivery_skipped`, or
+  `failed` attempts = server/subscription side; the client was never
+  given the chance — fix that first, test again.
+- Facilitator acted but no delivered attempt = something else woke it;
+  find the stimulus before claiming anything.
+
+Repeat once with a second silent claim before calling it reliable.

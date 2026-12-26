@@ -170,6 +170,9 @@ function tool_room_status(string $name, array $args, array $auth): array {
     $tabletopResponses = cap_pickup_tabletop_responses($room['room_id']);
     $sinceSeq = isset($args['since_seq']) ? (int)$args['since_seq'] : null;
     $status = cap_room_public($room, $sinceSeq) + ['decisions' => $room['decisions'],
+        'voice_scope' => cap_voice_scope_state($room),
+        'event_deliveries' => cap_events_recent_deliveries(
+            (string)$room['room_id'], 20),
         'picked_up_comments' => $picked,
         'private_asks' => $privateAsks,
         'agenda_clock' => $pace['clock'],
@@ -416,8 +419,33 @@ function tool_room_status(string $name, array $args, array $auth): array {
         . '; vetoed=' . (int)($pt['vetoed_count'] ?? 0) . '.';
     $cfgSync = $status['config_sync'] ?? [];
     $cfg = $status['config'] ?? null;
+    $voiceState = $status['voice_scope'];
+    $voiceText = ' Voice scope: ' . $voiceState['voice_scope']
+        . ($voiceState['previous_voice_scope']
+            ? ' (switched live from '
+                . $voiceState['previous_voice_scope']
+                . ($voiceState['changed_at']
+                    ? ' at ' . $voiceState['changed_at'] : '') . ')'
+            : '')
+        . '; config_revision=' . $voiceState['config_revision']
+        . '. ' . $voiceState['instruction'];
+    $deliveries = $status['event_deliveries'];
+    $deliveryText = ' Event deliveries: '
+        . count($deliveries) . ' recent log entries';
+    if ($deliveries) {
+        $last = $deliveries[count($deliveries) - 1];
+        $deliveryText .= '; latest ' . ($last['kind'] ?? '?')
+            . ' ' . ($last['event_name'] ?? '')
+            . ' outcome=' . ($last['outcome'] ?? '?')
+            . (isset($last['status'])
+                ? ' status=' . (int)$last['status'] : '')
+            . ' at ' . ($last['at'] ?? '?')
+            . ' (full recent log in structuredContent.event_deliveries; a delivered attempt proves the webhook answered, not that the model woke — wake is proven only by the facilitator acting with no other stimulus)';
+    }
+    $deliveryText .= '.';
     $configText = ' Config: state=' . ($cfgSync['state'] ?? 'none')
         . '; config_seq=' . (int)($cfgSync['config_seq'] ?? 0)
+        . '; voice_scope=' . $voiceState['voice_scope']
         . (is_array($cfg)
             ? '; facilitator_mode=' . ($cfg['facilitator_mode'] ?? 'unset')
                 . '; form=' . ($cfg['form'] ?? 'unset')
@@ -499,7 +527,7 @@ function tool_room_status(string $name, array $args, array $auth): array {
                     . ', visual_sync=' . ($status['visual_sync']['state'] ?? 'none')
                     . ', focus events to seq ' . $room['seq']
                     . ', host acked to ' . $room['acked_seq'] . '.'
-                    . $skinSwitchText . $participantText . $tabletopText . $floorText . $ghostText . $proposedText . $configText . $paceText . $convText . $speechText . $commentText . $privateAskText . $lostText . $stewardText . $pulseText . $flowText . $bdText]],
+                    . $skinSwitchText . $voiceText . $deliveryText . $participantText . $tabletopText . $floorText . $ghostText . $proposedText . $configText . $paceText . $convText . $speechText . $commentText . $privateAskText . $lostText . $stewardText . $pulseText . $flowText . $bdText]],
             'structuredContent' => $status];
 }
 
@@ -685,6 +713,9 @@ function tool_speak_to_room(string $name, array $args, array $auth): array {
     if (cap_is_adult_skin($room['skin'] ?? null)) {
         cap_require_adult_room_binding($args['room_binding'], (string)$room['skin']);
     }
+    if (cap_room_voice_scope($room) === 'local') {
+        throw new RuntimeException('voice_scope is local (Local only): speak_to_room is forbidden in this room — no Discord or LiveKit worker hears or speaks here. Facilitate in text; the host can switch voice scope live in Stager/Session, then re-read room_status voice_scope before speaking.');
+    }
     $text = trim(preg_replace('/\s+/', ' ', (string)($args['text'] ?? '')));
     if ($text === '' || mb_strlen($text) > 1200) {
         throw new RuntimeException('text must be the exact words to say aloud, 1-1200 characters; split longer replies into sequential speak_to_room calls');
@@ -726,6 +757,9 @@ function tool_director_steer(string $name, array $args, array $auth): array {
     $room = $resolved['room'];
     if (cap_is_adult_skin($room['skin'] ?? null)) {
         cap_require_adult_room_binding($args['room_binding'], (string)$room['skin']);
+    }
+    if (cap_room_voice_scope($room) === 'local') {
+        throw new RuntimeException('voice_scope is local (Local only): there is no Steward to steer in this room. Facilitate in text; the host can switch voice scope live in Stager/Session, then re-read room_status voice_scope.');
     }
     $clientId = (string)($args['client_id'] ?? '');
     if (!preg_match('/^[A-Za-z0-9_.:-]{1,80}$/', $clientId)) {

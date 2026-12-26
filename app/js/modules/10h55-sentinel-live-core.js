@@ -597,6 +597,9 @@
                         veilOverrides: true },
                     questions: [], agenda: null,
                     hostName: s.name, hostConsoleOnly: !s.ratingParticipation,
+                    voiceScope: (ui._voiceTransport === "discord" ||
+                        ui._voiceTransport === "livekit")
+                        ? ui._voiceTransport : "local",
                     hostAssignment: { hostSeatId: s.me,
                         cohostSeatIds: [], seq: 1 } };
                 s.agenda = null;

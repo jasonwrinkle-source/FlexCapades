@@ -314,9 +314,19 @@
             topic_id: ctx ? ctx.topicId : "",
             topic_context: ctx ? ctx.text : "" };
     }
-    function setVoiceTransport(t) {
+    function setVoiceTransport(t, opts) {
+        opts = opts || {};
         var next = t === "discord" ? "discord"
             : t === "livekit" ? "livekit" : "local";
+        /* Live switch, same room (Jason 2026-12-26): host-only
+           once a room is open. Pre-room selection still sets
+           the device default a new room starts with. */
+        if (ui.session && ui.session.role !== "host" &&
+                !opts.fromConfig) {
+            status("Voice scope is the host's switch — " +
+                "guests see the room's current scope.");
+            return voiceTransport();
+        }
         if (voiceTransport() === next) {
             /* Re-selecting Discord also cleans up any stale
                LiveKit media left running from before. */
@@ -351,6 +361,24 @@
         /* Re-relay now so the server cancels the old-transport
            assignment and enqueues on the new one. */
         relayVoiceConsent(ui.session);
+        /* Same room, live: guests get the new scope in sealed
+           room info, and the server room config updates so
+           room_status voice_scope (and the
+           room.voice_scope_changed event) tell the facilitator
+           before its next voice action. fromConfig: the config
+           apply path already broadcasts + forwards once. */
+        if (!opts.fromConfig && ui.session &&
+                ui.session.role === "host") {
+            var sess = ui.session;
+            if (sess.info) {
+                sess.info.voiceScope = next;
+                if (sess.key && sess.code)
+                    sess.post("info", sess.info)
+                        .catch(function () { return null; });
+            }
+            if (typeof ui._forwardConfigToMcp === "function")
+                ui._forwardConfigToMcp();
+        }
         /* Discord has no facilitator bridge to connect, so
            nothing else cues the Steward to open — toggling
            on is the cue (90s guard inside cueRoomStart). */
@@ -362,6 +390,7 @@
            that, never a Discord-selected render. */
         return next;
     }
+    ui._setVoiceTransport = setVoiceTransport;
     /* LiveKit quota/429 failures point at Discord voice instead
        of dead-ending (minutes exhausted reads as a generic
        join/enable failure otherwise). */
@@ -1575,6 +1604,18 @@
                     ui._discordInvite = { url: invUrl,
                         channel: String(inv.channel || "")
                             .slice(0, 80) };
+                    /* Phones get the same Join button live
+                       (Jason 2026-12-26): the invite rides
+                       sealed room info, gated in render by
+                       voice scope = discord. */
+                    if (s.role === "host" && s.info) {
+                        s.info.discordInvite =
+                            ui._discordInvite;
+                        if (s.key && s.code)
+                            s.post("info", s.info)
+                                .catch(function () {
+                                    return null; });
+                    }
                     renderLive(true);
                 }
                 ackIds.push(ans.id);

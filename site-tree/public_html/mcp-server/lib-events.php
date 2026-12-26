@@ -1,13 +1,23 @@
 <?php
 /* MCP Events extension (SEP-3415), webhook mode only — smallest
    proof (Jason 2026-12-26, feasibility report same date).
-   Two event types: room.floor_claimed, room.advance_confirmed.
+   Event types: room.floor_claimed, room.advance_confirmed,
+   room.voice_scope_changed (host switched Local only / Discord /
+   LiveKit live in the same room, Jason 2026-12-26).
+   Every subscription, firing, skip, and delivery attempt is
+   written to the event-delivery-log store (allowlisted fields
+   only: no secret, no callback path/query, no private content)
+   and surfaced to the binding holder via room_status
+   event_deliveries, so a claimed wake can be checked against
+   what the server actually sent and what answered.
    Payloads are factual signals (room_code, seat, topic, seq) —
    never private content; the model re-reads room_status for truth.
    Subscription is authorized by the facilitator room_binding and
    dies with it (replaced/disconnected binding stops delivery). */
 
-const CAP_EVENT_TYPES = ['room.floor_claimed', 'room.advance_confirmed'];
+const CAP_EVENT_TYPES = ['room.floor_claimed', 'room.advance_confirmed',
+    'room.voice_scope_changed'];
+const CAP_EVENT_LOG_MAX = 500;
 const CAP_EVENT_TTL_DEFAULT_MS = 86400000;      /* 24h */
 const CAP_EVENT_TTL_MAX_MS = 604800000;         /* 7d */
 
@@ -39,6 +49,16 @@ function cap_events_list(): array {
              'topic_id' => ['type' => 'string'],
              'seq' => ['type' => 'integer'],
          ], 'required' => ['room_code', 'skin', 'topic_id', 'seq'],
+            'additionalProperties' => false]],
+        ['name' => 'room.voice_scope_changed',
+         'description' => 'The host switched the room voice scope live (local, discord, or livekit) in the same room. Signal only: call room_status and obey config.voice_scope / voice_scope before any voice action; local forbids speak_to_room and Steward paths.',
+         'delivery' => ['webhook'], 'inputSchema' => $args,
+         'payloadSchema' => ['type' => 'object', 'properties' => [
+             'room_code' => ['type' => 'string'],
+             'voice_scope' => ['type' => 'string'],
+             'previous_voice_scope' => ['type' => ['string', 'null']],
+             'seq' => ['type' => 'integer'],
+         ], 'required' => ['room_code', 'voice_scope', 'seq'],
             'additionalProperties' => false]],
     ]];
 }
@@ -81,6 +101,68 @@ function cap_events_sign(string $secret, string $id, int $ts, string $body): str
     if ($key === false) $key = $secret;
     return 'v1,' . base64_encode(hash_hmac('sha256',
         $id . '.' . $ts . '.' . $body, $key, true));
+}
+
+/* Delivery log (Jason 2026-12-26): the wake test was
+   inconclusive because a claimed sighting could not be
+   separated from room-mic stimulus. This log is the server
+   side of the evidence: subscription created/removed/
+   verification-failed, event fired, delivery skipped (no
+   matching subscription, expired, binding inactive), and
+   every delivery attempt with status, outcome, retry number,
+   timestamps, event id and room seq. Allowlist only — the
+   webhook secret, callback URL path/query (host only), room
+   binding, and any private content never enter an entry.
+   Response bodies are excerpted to 200 chars. */
+function cap_events_log(array $entry): void {
+    $clean = ['at' => gmdate('Y-m-d\TH:i:s\Z'), 'at_epoch' => time()];
+    foreach (['kind', 'event_id', 'event_name', 'room_id',
+            'room_code', 'subscription_id', 'outcome',
+            'callback_host', 'response_excerpt'] as $k) {
+        if (isset($entry[$k]) && is_string($entry[$k])) {
+            $clean[$k] = mb_substr($entry[$k], 0,
+                $k === 'response_excerpt' ? 200 : 120);
+        }
+    }
+    foreach (['seq', 'attempt', 'status', 'matching_subscriptions',
+            'expires_at'] as $k) {
+        if (isset($entry[$k]) && is_numeric($entry[$k])) {
+            $clean[$k] = (int)$entry[$k];
+        }
+    }
+    try {
+        cap_store_update('event-delivery-log',
+            function (array &$store) use ($clean) {
+                $store['entries'][] = $clean;
+                if (count($store['entries']) > CAP_EVENT_LOG_MAX) {
+                    $store['entries'] = array_slice(
+                        $store['entries'], -CAP_EVENT_LOG_MAX);
+                }
+            });
+    } catch (Throwable $e) { /* logging never breaks delivery */ }
+}
+
+function cap_events_callback_host(string $url): string {
+    $host = parse_url($url, PHP_URL_HOST);
+    return is_string($host) ? strtolower($host) : '';
+}
+
+/* Recent log entries for one room, newest last. room_id is
+   stripped: the binding holder already knows their room, and
+   the internal id has no business in a tool result. */
+function cap_events_recent_deliveries(string $roomId,
+        int $limit = 20): array {
+    $entries = cap_store_read('event-delivery-log')['entries'] ?? [];
+    if (!is_array($entries)) return [];
+    $mine = array_values(array_filter($entries,
+        function ($e) use ($roomId) {
+            return is_array($e)
+                && ($e['room_id'] ?? '') === $roomId;
+        }));
+    return array_map(function ($e) {
+        unset($e['room_id']);
+        return $e;
+    }, array_slice($mine, -max(1, min(100, $limit))));
 }
 
 /* One signed POST; no redirects, short timeout. Returns [status, body].
@@ -149,6 +231,12 @@ function cap_events_subscribe(array $params, ?array $auth): array {
     $echo = json_decode((string)$resp, true);
     if ($status < 200 || $status >= 300 || !is_array($echo)
         || !hash_equals($challenge, (string)($echo['challenge'] ?? ''))) {
+        cap_events_log(['kind' => 'subscription_verification_failed',
+            'event_name' => $name, 'room_id' => $roomId,
+            'room_code' => $roomCode, 'subscription_id' => $id,
+            'status' => $status, 'outcome' => 'verification_failed',
+            'callback_host' => cap_events_callback_host($url),
+            'response_excerpt' => (string)$resp]);
         return ['_rpc_error' => [-32015, 'callback verification failed',
             ['reason' => $status === 0 ? 'timeout' : 'challenge_failed']]];
     }
@@ -164,6 +252,12 @@ function cap_events_subscribe(array $params, ?array $auth): array {
             if ((int)($s['expires_at'] ?? 0) < time()) unset($store['subs'][$k]);
         }
     });
+    cap_events_log(['kind' => 'subscription_created',
+        'event_name' => $name, 'room_id' => $roomId,
+        'room_code' => $roomCode, 'subscription_id' => $id,
+        'status' => $status, 'outcome' => 'subscribed',
+        'callback_host' => cap_events_callback_host($url),
+        'expires_at' => $expires]);
     return ['id' => $id,
         'refreshBefore' => gmdate('Y-m-d\TH:i:s\Z', $expires),
         'cursor' => null, 'truncated' => false];
@@ -178,8 +272,16 @@ function cap_events_unsubscribe(array $params, ?array $auth): array {
     $id = 'sub_' . substr(hash('sha256', $principal . '|'
         . (string)($delivery['url'] ?? '') . '|' . $name . '|'
         . $roomCode), 0, 24);
+    $existing = cap_store_read('event-subscriptions')['subs'][$id] ?? null;
     cap_store_update('event-subscriptions',
         function (array &$store) use ($id) { unset($store['subs'][$id]); });
+    cap_events_log(['kind' => 'subscription_removed',
+        'event_name' => $name,
+        'room_id' => is_array($existing)
+            ? (string)($existing['room_id'] ?? '') : '',
+        'room_code' => $roomCode, 'subscription_id' => $id,
+        'outcome' => is_array($existing)
+            ? 'unsubscribed' : 'unsubscribed_unknown']);
     return ['id' => $id, 'unsubscribed' => true];
 }
 
@@ -197,28 +299,74 @@ function cap_events_flush(): void {
     if (!$queue) return;
     if (function_exists('fastcgi_finish_request')) fastcgi_finish_request();
     $subs = cap_store_read('event-subscriptions')['subs'] ?? [];
-    if (!is_array($subs) || !$subs) return;
+    if (!is_array($subs)) $subs = [];
     $rooms = cap_store_read('rooms');
     foreach ($queue as $ev) {
+        $eventId = 'evt_' . substr(hash('sha256', $ev['name'] . '|'
+            . $ev['room_id'] . '|' . ($ev['data']['seq'] ?? '') . '|'
+            . json_encode($ev['data'])), 0, 24);
+        $seq = (int)($ev['data']['seq'] ?? 0);
+        $matching = [];
         foreach ($subs as $sub) {
             if (($sub['name'] ?? '') !== $ev['name']
-                || ($sub['room_id'] ?? '') !== $ev['room_id']
-                || (int)($sub['expires_at'] ?? 0) < time()) continue;
+                || ($sub['room_id'] ?? '') !== $ev['room_id']) continue;
+            if ((int)($sub['expires_at'] ?? 0) < time()) {
+                cap_events_log(['kind' => 'delivery_skipped',
+                    'event_id' => $eventId, 'event_name' => $ev['name'],
+                    'room_id' => $ev['room_id'],
+                    'room_code' => $ev['room_code'], 'seq' => $seq,
+                    'subscription_id' => (string)($sub['id'] ?? ''),
+                    'outcome' => 'skipped_expired',
+                    'callback_host' => cap_events_callback_host(
+                        (string)($sub['url'] ?? ''))]);
+                continue;
+            }
             /* Binding replaced/disconnected stops delivery. */
             $binding = $rooms['bindings'][$sub['binding_hash']] ?? null;
             if (!is_array($binding)
-                || ($binding['status'] ?? 'active') !== 'active') continue;
-            $eventId = 'evt_' . substr(hash('sha256', $ev['name'] . '|'
-                . $ev['room_id'] . '|' . ($ev['data']['seq'] ?? '') . '|'
-                . json_encode($ev['data'])), 0, 24);
+                || ($binding['status'] ?? 'active') !== 'active') {
+                cap_events_log(['kind' => 'delivery_skipped',
+                    'event_id' => $eventId, 'event_name' => $ev['name'],
+                    'room_id' => $ev['room_id'],
+                    'room_code' => $ev['room_code'], 'seq' => $seq,
+                    'subscription_id' => (string)($sub['id'] ?? ''),
+                    'outcome' => 'skipped_binding_inactive',
+                    'callback_host' => cap_events_callback_host(
+                        (string)($sub['url'] ?? ''))]);
+                continue;
+            }
+            $matching[] = $sub;
+        }
+        cap_events_log(['kind' => 'event_fired',
+            'event_id' => $eventId, 'event_name' => $ev['name'],
+            'room_id' => $ev['room_id'],
+            'room_code' => $ev['room_code'], 'seq' => $seq,
+            'matching_subscriptions' => count($matching),
+            'outcome' => $matching ? 'delivering'
+                : 'no_matching_subscription']);
+        foreach ($matching as $sub) {
             $body = json_encode(['eventId' => $eventId,
                 'name' => $ev['name'],
                 'timestamp' => gmdate('Y-m-d\TH:i:s\Z'),
                 'data' => $ev['data'], 'cursor' => null]);
             for ($attempt = 0; $attempt < 3; $attempt++) {
-                [$status] = cap_events_post($sub['url'], $sub['secret'],
-                    $eventId, $sub['id'], $body);
-                if ($status >= 200 && $status < 300) break;
+                [$status, $resp] = cap_events_post($sub['url'],
+                    $sub['secret'], $eventId, $sub['id'], $body);
+                $delivered = $status >= 200 && $status < 300;
+                $terminal = $delivered || $status === 410
+                    || $status === 413 || $attempt === 2;
+                cap_events_log(['kind' => 'delivery_attempt',
+                    'event_id' => $eventId, 'event_name' => $ev['name'],
+                    'room_id' => $ev['room_id'],
+                    'room_code' => $ev['room_code'], 'seq' => $seq,
+                    'subscription_id' => (string)$sub['id'],
+                    'attempt' => $attempt + 1, 'status' => $status,
+                    'outcome' => $delivered ? 'delivered'
+                        : ($terminal ? 'failed' : 'retrying'),
+                    'callback_host' => cap_events_callback_host(
+                        (string)$sub['url']),
+                    'response_excerpt' => (string)$resp]);
+                if ($delivered) break;
                 if ($status === 410 || $status === 413) break;
                 if ($attempt < 2) usleep(200000 * ($attempt + 1));
             }

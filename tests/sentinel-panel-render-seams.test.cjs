@@ -41,13 +41,15 @@ test("voice seam: setup full width, LiveKit header, Enable", () => {
   assert.match(html, /data-room-voice-key[^>]*style="flex:0 1 18rem;width:18rem;max-width:100%;min-width:12rem/);
   assert.match(html, /placeholder="Paste host voice key"/);
   const controls = voice.voiceHtml({ role: "host" }, "controls");
-  // Session keeps live status only; selector/setup/
-  // voices/BYOK are in Stager (Jason, 2026-12-22;
-  // selector buttons out of Session 2026-12-23 00:31).
+  // Session: live status + host scope selector (Jason
+  // 2026-12-26 live switch in Stager/Session, superseding
+  // selector-out-of-Session 2026-12-23); setup/voices/BYOK
+  // stay in Stager.
   assert.match(controls, /data-room-voice-session-toggle/);
   assert.match(controls, /Using (Discord|LiveKit) voice/);
-  assert.doesNotMatch(controls,
-    /Use Discord voice|Use LiveKit voice|data-room-voice-transport/);
+  assert.match(controls, /data-room-voice-transport="local"/);
+  assert.match(controls, /data-room-voice-transport="discord"/);
+  assert.match(controls, /data-room-voice-transport="livekit"/);
   assert.doesNotMatch(controls, /data-room-voice-setup[ >]/);
   assert.doesNotMatch(controls, /data-room-discord-voice=/);
   assert.doesNotMatch(controls, /Shared Steward brain/);

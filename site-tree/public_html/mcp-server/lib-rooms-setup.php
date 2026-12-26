@@ -296,6 +296,38 @@ function cap_config_public($config): ?array {
     return $out;
 }
 
+/* Room voice scope (Jason 2026-12-26): Local only / Discord /
+   LiveKit is live room config, switchable in the same room by
+   the host (Stager/Session) or the bound facilitator
+   (update_room_config, host phone applies). Unset means local:
+   Local only is the default and the fail-closed reading, so a
+   room that never reported a scope never gets a worker. */
+function cap_room_voice_scope(array $room): string {
+    $scope = $room['config']['voice_scope'] ?? null;
+    if (in_array($scope, ['local', 'discord', 'livekit'], true)) {
+        return $scope;
+    }
+    /* Breakout subgroup connections carry no whole-room config;
+       subgroup voice is LiveKit voice, and blocking it here
+       would break a path the parent room already enabled. */
+    return !empty($room['breakout']) ? 'livekit' : 'local';
+}
+
+function cap_voice_scope_state(array $room): array {
+    $scope = cap_room_voice_scope($room);
+    return [
+        'voice_scope' => $scope,
+        'previous_voice_scope' => $room['voice_scope_previous'] ?? null,
+        'changed_at' => $room['voice_scope_changed_at'] ?? null,
+        'config_revision' => (int)($room['config_revision'] ?? 0),
+        'speak_to_room_allowed' => $scope !== 'local',
+        'steward_allowed' => $scope !== 'local',
+        'instruction' => $scope === 'local'
+            ? 'LOCAL ONLY: do not call speak_to_room and do not use any Steward/Discord/LiveKit voice path; facilitate in text. Re-read room_status voice_scope before any voice action — the host may switch it live in the same room.'
+            : 'Voice scope is ' . $scope . ': speak_to_room and the ' . $scope . ' Steward/worker path are enabled for this room. Re-read room_status voice_scope before any voice action — the host may switch it live, and local forbids both.',
+    ];
+}
+
 function cap_config_sync_state(array $room): array {
     $latest = null; $pending = null;
     foreach (($room['events'] ?? []) as $event) {
@@ -332,6 +364,8 @@ function cap_config_sync_state(array $room): array {
         'state' => $state,
         'config' => cap_config_public($room['config'] ?? null),
         'config_seq' => $room['config_seq'] ?? 0,
+        'config_revision' => (int)($room['config_revision'] ?? 0),
+        'voice_scope' => cap_voice_scope_state($room),
         'latest_request' => $pick($latest),
         'pending_request' => $pick($pending),
     ];
@@ -369,7 +403,26 @@ function cap_apply_config_to_room(array &$room, array $config): void {
             unset($config[$k]);
         }
     }
+    $previousScope = cap_room_voice_scope($room);
     $room['config'] = array_merge($current, $config);
+    $room['config_revision'] = (int)($room['config_revision'] ?? 0) + 1;
+    $newScope = cap_room_voice_scope($room);
+    if ($newScope !== $previousScope) {
+        $room['voice_scope_previous'] = $previousScope;
+        $room['voice_scope_changed_at'] = gmdate('c');
+        /* Facilitator wake for the switch itself; room_status
+           voice_scope stays the authority for anyone who was
+           not subscribed or missed the event. */
+        if (!empty($room['room_id']) && function_exists('cap_events_queue')) {
+            cap_events_queue((string)$room['room_id'],
+                (string)($room['room_code'] ?? ''),
+                'room.voice_scope_changed',
+                ['room_code' => (string)($room['room_code'] ?? ''),
+                 'voice_scope' => $newScope,
+                 'previous_voice_scope' => $previousScope,
+                 'seq' => (int)$room['config_revision']]);
+        }
+    }
 }
 
 function cap_record_config_event(string $bindingToken, array $config): ?array {

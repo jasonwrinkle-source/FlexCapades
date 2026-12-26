@@ -11,8 +11,9 @@ const ev = read('site-tree/public_html/mcp-server/lib-events.php');
 const mcp = read('site-tree/public_html/mcp-server/mcp.php');
 const host = read('site-tree/public_html/mcp-server/lib-rooms-host.php');
 
-ok(ev.includes("'room.floor_claimed'") && ev.includes("'room.advance_confirmed'"), 'two event types');
-ok((ev.match(/'delivery' => \['webhook'\]/g) || []).length === 2, 'webhook only');
+ok(ev.includes("'room.floor_claimed'") && ev.includes("'room.advance_confirmed'")
+   && ev.includes("'room.voice_scope_changed'"), 'three event types');
+ok((ev.match(/'delivery' => \['webhook'\]/g) || []).length === 3, 'webhook only');
 ok(ev.includes('claimant_name') && ev.includes('seat_id') && ev.includes('topic_id'), 'factual payload fields');
 ok(!/rating|veiled|private.*text/i.test(ev.split('payloadSchema')[1] || ''), 'no private payload');
 ok(ev.includes("hash_equals($challenge"), 'callback challenge verified constant-time');

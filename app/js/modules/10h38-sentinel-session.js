@@ -446,7 +446,21 @@
                 return;
             }
             if (this.role === "client") {
+                var priorScope = this.info &&
+                    this.info.voiceScope;
                 this.info = msg;
+                if (["local", "discord", "livekit"]
+                        .indexOf(msg.voiceScope) >= 0 &&
+                        priorScope &&
+                        priorScope !== msg.voiceScope &&
+                        typeof status === "function")
+                    status("Voice scope switched live: " +
+                        (msg.voiceScope === "local"
+                            ? "Local only — no Discord or " +
+                              "LiveKit worker for this room."
+                            : msg.voiceScope === "discord"
+                            ? "Discord voice for this room."
+                            : "LiveKit voice for this room."));
                 if (msg.hostAssignment) applyHostAssignment(this, msg.hostAssignment);
                 (msg.proposedTopics || []).forEach(function (t) { registerProposedTopic(t); });
                 this.lobby = !!msg.lobby && !msg.agenda;

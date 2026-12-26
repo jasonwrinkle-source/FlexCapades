@@ -158,6 +158,9 @@
                 expectedGroup: publicExpectedGroup(adoptPreregisteredForRoom(s.code)),
                 agenda: agenda, skin: agenda ? agenda.skin : ((window.SX && window.SX.SX_ACTIVE_SKIN) || null),
                 hostName: s.name, hostConsoleOnly: !s.ratingParticipation,
+                voiceScope: (ui._voiceTransport === "discord" ||
+                    ui._voiceTransport === "livekit")
+                    ? ui._voiceTransport : "local",
                 hostAssignment: { hostSeatId: s.me, cohostSeatIds: [], seq: 1 } };
             s.share = defaultShareConsent();
             s.veil = false;
