@@ -128,7 +128,7 @@
             line += " (state stale — bot may be down)";
         return line;
     }
-    function voiceConsentHostHtml(s, service) {
+    function voiceConsentHostHtml(s, service, omitState) {
         var selected = selectedTransport();
         var allowed = selected === "discord"
             ? discordVoiceAllowed(s)
@@ -158,8 +158,9 @@
                 'voice service. The Steward hears and speaks ' +
                 'in the Discord voice channel; LiveKit group ' +
                 'voice is not the selected service.">' +
-                esc(discordStateLine()) +
-                "; Veiled anonymous" +
+                (omitState ? "Veiled anonymous"
+                    : esc(discordStateLine()) +
+                      "; Veiled anonymous") +
                 "</span>";
         }
         return ' <span data-room-voice-consent-host ' +
@@ -835,7 +836,10 @@
                   (captionsOn() ? "Captions on" : "Captions") +
                   "</button>" : "") +
             (discordOn ? discordJoinHtml(s) : "") +
-            voiceConsentHostHtml(s) +
+            /* One status line (Jason 2026-12-26 14:11):
+               the service status above already carries the
+               Discord state; consent adds only Veiled. */
+            voiceConsentHostHtml(s, null, discordOn) +
             ((s.role === "host" && ui._byokRelayStale)
                 ? ' <span role="status" ' +
                   'data-room-byok-relay-stale>Host browser ' +
@@ -894,6 +898,15 @@
         }
         var joined = !!(typeof ui !== "undefined" && ui.voiceRoom &&
             ui.voiceRoom.scope === scope);
+        /* One button, one status (Jason 2026-12-26 14:11):
+           the host Session already renders the voice-controls
+           block (status + Join Discord) above; the main/
+           audience surface must not repeat either for the
+           host. Guests/co-hosts keep this as their one home. */
+        if (s.role === "host" &&
+                (roomVoiceScope(s) === "local" ||
+                 roomVoiceScope(s) === "discord") && !joined)
+            return "";
         if (roomVoiceScope(s) === "local" && !joined) {
             return ' <span data-room-voice ' +
                 'data-room-voice-local-selected>' +
