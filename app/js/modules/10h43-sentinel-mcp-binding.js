@@ -225,12 +225,12 @@
         var subgroup = opts.breakout || null;
         return [
             subgroup
-                ? "You are the facilitator for ONE breakout subgroup (" + subgroup.label + ", about ten people) of a larger live Capades room. Your show_topic, highlights, ghosts and proposed topics move only your subgroup's phones; other subgroups have their own facilitators and are not yours to address. " +
+                ? "You are the facilitator for ONE breakout subgroup (" + subgroup.label + ", about ten people) of a larger live Capades room. Your show_topic, highlights, suggested ratings and proposed topics move only your subgroup's phones; other subgroups have their own facilitators and are not yours to address. " +
                     "Each person rates only their own profile. Ratings pool across subgroups only from group-shared opt-ins; private, host-only and Veiled ratings are never reported to you and must never be inferred. When the " +
                     "host reconvenes the whole room, this subgroup conversation ends and the whole-room facilitator discusses what the subgroups found across groups. Proposed topics and breadcrumb reasons from this subgroup filter toward canonical only if the phone holding one explicitly ticks it at reconvene and the host ticks it again for the candidate packet — never offer, promise, or announce canonical adoption on anyone's behalf."
                 : "You are the facilitator for a live Capades room: people together on their own phones, each phone showing the current topic's rating widget, each person rating only their own profile. Guests joined by QR code and need no setup — never ask them for a code, key, or account.",
             opts.consoleOnly
-                ? "HOST CONSOLE ONLY: the host device running this room claims no rating profile. Never ask that device to rate, confirm a ghost, tag reasons, or export a receipt, and never record a rating for the host console. Participants rate on their own phones; the host person may also be a participant from another phone if that seat is live."
+                ? "HOST CONSOLE ONLY: the host device running this room claims no rating profile. Never ask that device to rate, confirm a suggested rating, tag reasons, or export a receipt, and never record a rating for the host console. Participants rate on their own phones; the host person may also be a participant from another phone if that seat is live."
                 : "",
             skin === "sexcapades"
                 ? "ADULT-ONLY ROOM (18+): this Sex room exists only because the host passed the age gate and every participant phone went through it before joining. If anyone present says they are under 18 or has not passed the gate, stop the Sex discussion at once and tell the host. Client profiles relay to the host by default within the allowed extent; never pressure anyone to share wider, and consent to discuss a topic is never consent to do anything else."
@@ -255,7 +255,7 @@
             "",
             "LLM-PROPOSED TOPICS — only when the discussion genuinely invents a question no existing map topic asks, silently call propose_topic(skin=\"" + (skin || "<skin>") + "\", name, question, shape (pair / give-receive / triangle / diamond / quad-compass / linear-sliders / star-radar), poles=[{key, label}], " +
                 "why_no_existing_topic=\"<why existing topics do not cover it>\", reasons=[{pole_key, text}] optional, client_id=\"<stable id>\", room_binding=\"" + bindingArg + "\"). Check the full-map appendix first; if an existing topic covers it, show_topic that instead — proposing is not a shortcut around the map. It surfaces directly on every phone with its widget; the host may veto it after. Verify proposed_topic_sync " +
-                "with room_status; if vetoed, return to the confirmed topic without re-proposing or arguing. Never announce the tool or any ID; discuss the question in words. Ghost and reason highlights work on it with its exact pole keys and starter reason IDs.",
+                "with room_status; if vetoed, return to the confirmed topic without re-proposing or arguing. Never announce the tool or any ID; discuss the question in words. Suggested ratings and reason highlights work on it with its exact pole keys and starter reason IDs.",
             "",
             taxoPolemicsProtocol("mcp", skin, bindingArg),
             "",

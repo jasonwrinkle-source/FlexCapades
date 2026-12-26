@@ -443,10 +443,34 @@ function render(container, topic, topicId, state, opts) {
         var v = Number(raw.poles[pole.key]);
         return Number.isFinite(v) ? Math.max(-100, Math.min(100, Math.round(v))) : null;
       });
+      /* Single-pole alias (m110): the server may name the sole pole
+         self/give or its own key while this widget canonicalizes it;
+         a one-entry poles object is that sole pole either way. */
+      if (poles.length === 1 && vals[0] === null) {
+        var sole = Object.keys(raw.poles);
+        if (sole.length === 1) {
+          var sv = Number(raw.poles[sole[0]]);
+          if (Number.isFinite(sv)) vals[0] = Math.max(-100, Math.min(100, Math.round(sv)));
+        }
+      }
       if (vals.some(function (v) { return v === null; })) return null;
       var intensity = Number(raw.intensity);
-      return { poles: vals, intensity: Number.isFinite(intensity)
+      var out = { poles: vals, intensity: Number.isFinite(intensity)
         ? Math.max(-300, Math.min(300, Math.round(intensity))) : 0 };
+      /* Line payload (m110): single/cross draw from leaning+appetite,
+         but a poles+intensity suggestion (the shape the MCP server
+         accepted for monopole topics) carried neither, so the
+         suggested puck never drew. Derive them: sole pole is the
+         leaning; two poles lean by their difference; appetite is
+         the intensity, or the leaning itself when none was sent
+         (never an invented 100). Poles stay for shape drawing. */
+      if (isSingle || isCross) {
+        out.leaning = vals.length === 1 ? vals[0]
+          : Math.max(-100, Math.min(100, Math.round((vals[1] - vals[0]) / 2)));
+        out.appetite = Number.isFinite(intensity)
+          ? Math.max(-100, Math.min(100, Math.round(intensity))) : out.leaning;
+      }
+      return out;
     }
     var leaning = Number(raw.leaning), appetite = Number(raw.appetite);
     if (!Number.isFinite(leaning) || !Number.isFinite(appetite)) return null;
@@ -460,7 +484,7 @@ function render(container, topic, topicId, state, opts) {
     var out = {
       advocacy: normalizeGhostFlank(raw.advocacy || raw.give),
       receptivity: normalizeGhostFlank(raw.receptivity || raw.receive),
-      label: String(raw.label || "Steward inference — unconfirmed").slice(0, 120)
+      label: String(raw.label || "Suggested rating — unconfirmed").slice(0, 120)
     };
     return out.advocacy || out.receptivity ? out : null;
   }
@@ -568,8 +592,8 @@ function render(container, topic, topicId, state, opts) {
   var baseHint = $("hint").innerHTML;
   function updateGhostHint() {
     $("hint").innerHTML = baseHint + (ghostState
-      ? ' <span class="pw-ghost-legend">◐ dashed violet ghost = ' + esc(ghostState.label) +
-        '; the solid marker is your confirmed position. The ghost changes nothing until you confirm it.</span>'
+      ? ' <span class="pw-ghost-legend">◐ dashed violet suggested rating = ' + esc(ghostState.label) +
+        '; the solid marker is your confirmed position. The suggested rating changes nothing until you confirm it.</span>'
       : "");
   }
   updateGhostHint();
@@ -780,7 +804,7 @@ function render(container, topic, topicId, state, opts) {
           ghostPuck.style.left = crossLeft(gGeo.xPx);
           ghostPuck.style.top = gGeo.topPct + "%";
           ghostPuck.style.transform = "translate(-50%,-50%)";
-          ghostPuck.setAttribute("aria-label", (ghostState.label || "Steward inference") +
+          ghostPuck.setAttribute("aria-label", (ghostState.label || "Suggested rating") +
             " for " + (dir === "advocacy" ? flankLabels.advocacy : flankLabels.receptivity) +
             ": provisional, unconfirmed" + (rated
               ? "; movement from your confirmed marker is shown by the violet line"
@@ -850,7 +874,7 @@ function render(container, topic, topicId, state, opts) {
         ghostPuck.style.left = ghostPct + "%";
         ghostPuck.style.transform = "translate(-50%, calc(-50% - " +
           Math.round(clamp(ghost.appetite, -100, 100) * 0.11) + "px))";
-        ghostPuck.setAttribute("aria-label", (ghostState.label || "Steward inference") +
+        ghostPuck.setAttribute("aria-label", (ghostState.label || "Suggested rating") +
           " for " + (dir === "advocacy" ? flankLabels.advocacy : flankLabels.receptivity) +
           ": provisional, unconfirmed" + (rated
             ? "; movement from your confirmed marker is shown by the violet line"
@@ -1160,7 +1184,7 @@ function render(container, topic, topicId, state, opts) {
         else {
           gel.hidden = false;
           gel.style.left = pctOf(g) + "%";
-          gel.setAttribute("aria-label", (ghostState ? ghostState.label : "Steward inference") +
+          gel.setAttribute("aria-label", (ghostState ? ghostState.label : "Suggested rating") +
             " for " + flankLabels[flank] + " " + cfg.label.toLowerCase() +
             ": provisional, unconfirmed");
         }
@@ -1330,8 +1354,8 @@ function render(container, topic, topicId, state, opts) {
           var ghostPct = (clamp(ghost.poles[idx], -100, 100) + 100) / 2;
           tick.hidden = false;
           tick.style.left = ghostPct + "%";
-          tick.setAttribute("aria-label", (ghostState.label || "Steward inference") +
-            ": provisional ghost for " + (poles[idx].label || poles[idx].key) + ", unconfirmed");
+          tick.setAttribute("aria-label", (ghostState.label || "Suggested rating") +
+            ": suggested rating for " + (poles[idx].label || poles[idx].key) + ", unconfirmed");
           if (Math.abs(ghostPct - confirmedPct) > 0.5) {
             move.hidden = false;
             move.style.left = Math.min(confirmedPct, ghostPct) + "%";
@@ -1799,7 +1823,7 @@ function render(container, topic, topicId, state, opts) {
             var size = 24 + Math.min(14, Math.abs(ghost.intensity || 0) / 10);
             el.style.width = size + "px";
             el.style.height = size + "px";
-            el.setAttribute("aria-label", (ghostState.label || "Steward inference") +
+            el.setAttribute("aria-label", (ghostState.label || "Suggested rating") +
               " for " + flankLabels[flank] + ": provisional ghost, unconfirmed" +
               (shapeState[flank].rated === false
                 ? "; no confirmed position on this flank"

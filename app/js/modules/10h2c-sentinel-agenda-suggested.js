@@ -128,6 +128,11 @@
                 Object.keys(proposal.flanks).forEach(function (flank) {
                     var value = proposal.flanks[flank];
                     if (!value.poles) return;
+                    // Sole-pole alias (m110): self/give/named key all
+                    // name the one pole; a one-entry poles object is
+                    // that pole, not an unknown-pole rejection.
+                    if (poleKeys.length === 1 &&
+                        Object.keys(value.poles).length === 1) return;
                     Object.keys(value.poles).forEach(function (key) {
                         if (poleKeys.indexOf(key) < 0) badPole = true;
                     });
@@ -154,7 +159,7 @@
     }
     function ghostWidgetOverlay(proposal) {
         if (!proposal) return null;
-        var overlay = { label: "Steward inference — unconfirmed" };
+        var overlay = { label: "Suggested rating — unconfirmed" };
         if (proposal.flanks.advocacy || proposal.flanks.give) {
             overlay.advocacy = proposal.flanks.advocacy || proposal.flanks.give;
         }
@@ -182,10 +187,10 @@
         } else if (s.focus && s.focus.topicId === proposal.topicId) {
             if (!updateGhostPanel()) renderLive(true);
             updateReasonPanel(true);
-            status("A ghost suggestion is showing beside your confirmed marker — " +
+            status("A suggested rating is showing beside your confirmed marker — " +
                 "confirm, drag to adjust then confirm, or dismiss it. Nothing is recorded yet.");
         } else {
-            status("A ghost suggestion arrived for " + topicLabel(proposal.topicId) +
+            status("A suggested rating arrived for " + topicLabel(proposal.topicId) +
                 "; it will show when that topic is on screen. Nothing is recorded yet.");
         }
         return { ok: true, proposal: proposal };
@@ -197,7 +202,7 @@
         }
         var proposal = validateGhostProposal(raw);
         if (!proposal) {
-            status("Facilitator ghost proposal was rejected — unknown topic, pole, or reason; nothing was shown.", true);
+            status("Facilitator suggested rating was rejected — unknown topic, pole, or reason; nothing was shown.", true);
             return Promise.resolve({ ok: false, error: "invalid-ghost" });
         }
         s._ghostDispatched = s._ghostDispatched || {};
@@ -225,7 +230,7 @@
             })[0] || null;
         }
         if (!member) {
-            status("Ghost proposal could not be delivered — the participant is " +
+            status("Suggested rating could not be delivered — the participant is " +
                 "Veiled, unnamed, not admitted, or ambiguous; nothing was shown.", true);
             return Promise.resolve({ ok: false,
                 error: matches.length > 1 ? "participant-ambiguous"
@@ -240,7 +245,7 @@
         }
         if (!member.pub) {
             delete s._ghostDispatched[proposal.clientId];
-            status("Ghost proposal could not be delivered — that phone has no pairwise key yet; nothing was shown.", true);
+            status("Suggested rating could not be delivered — that phone has no pairwise key yet; nothing was shown.", true);
             return Promise.resolve({ ok: false, error: "participant-not-addressable" });
         }
         return pairwiseKey(s.pair.privateKey, member.pub).then(function (k) {
@@ -249,12 +254,12 @@
         }).then(function () {
             // Host sees delivery only, never the guest's ghost
             // values, reasons, or basis on screen.
-            status("Ghost suggestion delivered privately to its participant; " +
+            status("Suggested rating delivered privately to its participant; " +
                 "nothing is recorded unless they confirm it.");
             return { ok: true, proposal: proposal };
         }).catch(function (e) {
             delete s._ghostDispatched[proposal.clientId];
-            status((e && e.error) || "Ghost suggestion could not be delivered; nothing was shown.", true);
+            status((e && e.error) || "Suggested rating could not be delivered; nothing was shown.", true);
             return { ok: false, error: (e && e.error) || "ghost-send-failed" };
         });
     }
@@ -328,8 +333,8 @@
         if (!found) return false;
         found.included = found.included === false;
         status(found.included
-            ? "Inferred reason included in the ghost proposal — still unconfirmed, nothing recorded."
-            : "Inferred reason excluded from the ghost proposal — nothing recorded.");
+            ? "Inferred reason included in the suggested rating — still unconfirmed, nothing recorded."
+            : "Inferred reason excluded from the suggested rating — nothing recorded.");
         updateGhostPanel();
         updateReasonPanel(true);
         refreshPoleTipReasons();
@@ -342,12 +347,12 @@
         var proposal = ownGhostProposal(topicId);
         if (!proposal) return { ok: false, error: "no-ghost" };
         if (isConsoleOnly(s)) {
-            status("Console only — choose Rate on this device before confirming a ghost rating.", true);
+            status("Console only — choose Rate on this device before confirming a suggested rating.", true);
             return { ok: false, error: "console-only" };
         }
         var identity = ensureOwnRecordingProfile(s.name);
         if (!identity.pid) {
-            status("Not recording — load your own profile before confirming a ghost rating.", true);
+            status("Not recording — load your own profile before confirming a suggested rating.", true);
             return { ok: false, error: "not-recording" };
         }
         var hasRating = !!proposal.adjusted ||
@@ -355,7 +360,7 @@
         var actions = [];
         if (hasRating) {
             if (typeof window === "undefined" || !window.SX || typeof window.SX.sxApplyCanonicalCandidate !== "function") {
-                status("The rating widget is unavailable; the ghost was not confirmed.", true);
+                status("The rating widget is unavailable; the suggested rating was not confirmed.", true);
                 return { ok: false, error: "widget-unavailable" };
             }
             var candidate = proposal.adjusted
@@ -366,7 +371,7 @@
                 foreign ? homeProfilePid(foreign.skin) : identity.pid, candidate,
                 foreign ? { foreignTopic: foreign } : undefined);
             if (actions == null) {
-                status("That ghost could not be applied; nothing was confirmed.", true);
+                status("That suggested rating could not be applied; nothing was confirmed.", true);
                 return { ok: false, error: "apply-failed" };
             }
         }
@@ -382,7 +387,7 @@
             if (typeof window !== "undefined" && window.SX && window.SX.State &&
                 typeof window.SX.State.appendNote === "function") {
                 window.SX.State.appendNote(identity.pid, topicId,
-                    ("[ghost confirmed] Steward inference confirmed by participant" +
+                    ("[suggested rating confirmed] Facilitator inference confirmed by participant" +
                      (proposal.adjusted ? " after adjustment" : "") +
                      "; basis: " + proposal.basis).slice(0, 255), false);
             }
@@ -391,7 +396,7 @@
         sendGhostState(proposal.clientId, "confirmed");
         if (hasRating) queueCanonicalSend(topicId);
         renderLive(true);
-        status("Ghost confirmed — saved to your own profile" +
+        status("Suggested rating confirmed — saved to your own profile" +
             (tagged ? " with " + tagged + " influential reason" +
                 (tagged === 1 ? "" : "s") : "") +
             ". Sharing follows your existing opt-in only.");
@@ -407,7 +412,7 @@
         sendGhostState(proposal.clientId, "dismissed");
         // Remount reverts any provisional adjustment drag.
         renderLive(true);
-        status("Ghost dismissed — nothing was recorded.");
+        status("Suggested rating dismissed — nothing was recorded.");
         return { ok: true };
     }
     function ghostPanelHtml(s, topicId) {
@@ -423,7 +428,9 @@
         var flankBits = Object.keys(proposal.flanks).map(function (flank) {
             var v = proposal.flanks[flank];
             if (v.poles) {
-                return flankName(flank) + ": " + Object.keys(v.poles).map(function (k) {
+                var keys = Object.keys(v.poles);
+                if (keys.length === 1) return flankName(flank) + ": " + v.poles[keys[0]];
+                return flankName(flank) + ": " + keys.map(function (k) {
                     return k + " " + v.poles[k];
                 }).join(" · ");
             }
@@ -440,19 +447,19 @@
             return "◐ " + text + " (" + flankName(r.flank) + ", " +
                 (r.included === false ? "excluded" : "included") + ")";
         });
-        return '<section data-room-ghost aria-label="Ghost suggested rating" ' +
+        return '<section data-room-ghost aria-label="Suggested rating" ' +
             'style="border:2px dashed #c084fc;border-radius:10px;padding:10px;margin:8px 0">' +
-            '<p class="safety-hint" style="margin-top:0"><strong>◐ Ghost suggestion — unconfirmed.</strong> ' +
-            'The Steward inferred this from what you said: ' + esc(proposal.basis) + '</p>' +
+            '<p class="safety-hint" style="margin-top:0"><strong>◐ Suggested rating — unconfirmed.</strong> ' +
+            'The facilitator inferred this from what you said: ' + esc(proposal.basis) + '</p>' +
             (flankBits.length
 ? '<p class="safety-hint"><strong tabindex="0" ' +
-                  'data-ui-tooltip="The dashed violet ghost ' +
+                  'data-ui-tooltip="The dashed violet suggested rating ' +
                   "sits beside your solid confirmed marker; " +
                   "the violet line shows the movement. An " +
                   "unsuggested flank stays exactly as it " +
                   'is." aria-label="Suggested: ' +
                   esc(flankBits.join(" · ")) + ". The dashed " +
-                  "violet ghost sits beside your solid " +
+                  "violet suggested rating sits beside your solid " +
                   "confirmed marker; the violet line shows " +
                   "the movement. An unsuggested flank stays " +
                   'exactly as it is.">Suggested:</strong> ' +
@@ -471,13 +478,13 @@
                   esc(reasonBits.join("; ")) + ".</p>"
                 : '') +
             '<p class="safety-hint">' + (proposal.adjusted
-                ? 'Adjusted — Confirm saves your version; Dismiss discards the ghost and the adjustment.'
+                ? 'Adjusted — Confirm saves your version; Dismiss discards the suggested rating and the adjustment.'
                 : 'Drag the puck to adjust first if you like — dragging alone records nothing.') +
             ' Only Confirm records anything, on your own profile.</p>' +
             '<div class="safety-row">' +
             '<button type="button" class="action-btn primary" data-room-ghost-confirm>' +
-            (proposal.adjusted ? "Confirm my adjusted rating" : "Confirm ghost") + '</button>' +
-            '<button type="button" class="action-btn" data-room-ghost-dismiss>Dismiss ghost</button>' +
+            (proposal.adjusted ? "Confirm my adjusted rating" : "Confirm suggested rating") + '</button>' +
+            '<button type="button" class="action-btn" data-room-ghost-dismiss>Dismiss suggested rating</button>' +
             '</div></section>';
     }
     function updateGhostPanel() {

@@ -333,23 +333,23 @@ function renderGhostBar(){
  var prop=mounted.proposal;
  ghostBar.hidden=false;ghostBar.innerHTML='';
  var head=document.createElement('strong');
- head.textContent='◐ Steward inference — unconfirmed. ';
+ head.textContent='◐ Suggested rating — unconfirmed. ';
  ghostBar.appendChild(head);
  ghostBar.appendChild(document.createTextNode(
-  'The dashed violet ghost is a suggestion from what you said'+(prop.basis?': '+prop.basis:'')+
+  'The dashed violet suggested rating is a suggestion from what you said'+(prop.basis?': '+prop.basis:'')+
   '. Your solid marker is your confirmed position; nothing is recorded until you confirm. '+
   'Drag to adjust first if you like, tap pole labels to include or exclude inferred reasons (◐), or dismiss it.'));
  if(mounted.adjusted){
   var adj=document.createElement('div');
-  adj.textContent='Adjusted — Confirm saves your version, Dismiss discards both the ghost and the adjustment.';
+  adj.textContent='Adjusted — Confirm saves your version, Dismiss discards both the suggested rating and the adjustment.';
   ghostBar.appendChild(adj);
  }
  var confirm=document.createElement('button');
  confirm.type='button';confirm.className='primary';
- confirm.textContent=mounted.adjusted?'Confirm my adjusted rating':'Confirm ghost rating';
+ confirm.textContent=mounted.adjusted?'Confirm my adjusted rating':'Confirm suggested rating';
  confirm.addEventListener('click',confirmGhost);
  var dismiss=document.createElement('button');
- dismiss.type='button';dismiss.textContent='Dismiss ghost';
+ dismiss.type='button';dismiss.textContent='Dismiss suggested rating';
  dismiss.addEventListener('click',dismissGhost);
  ghostBar.appendChild(document.createElement('br'));
  ghostBar.appendChild(confirm);ghostBar.appendChild(dismiss);
@@ -388,6 +388,13 @@ function confirmGhost(){
    if(value.leaning!=null){
     if(bagKey==='advocacy'){detail.adv=value.leaning;detail.advApp=value.appetite;}
     else{detail.rec=value.leaning;detail.recApp=value.appetite;}
+   }else if(value.poles&&Object.keys(value.poles).length===1){
+    /* Sole-pole poles payload (m110): leaning is the pole value,
+       appetite the intensity or the leaning itself. */
+    var soleLean=value.poles[Object.keys(value.poles)[0]];
+    var soleApp=value.intensity!=null?value.intensity:soleLean;
+    if(bagKey==='advocacy'){detail.adv=soleLean;detail.advApp=soleApp;}
+    else{detail.rec=soleLean;detail.recApp=soleApp;}
    }else if(value.intensity!=null){
     if(bagKey==='advocacy')detail.advApp=value.intensity;else detail.recApp=value.intensity;
    }
@@ -405,7 +412,7 @@ function confirmGhost(){
  if(mounted.profileUuid)payload.profile_uuid=mounted.profileUuid;
  mounted.proposal=null;mounted.adjusted=null;renderGhostBar();
  save(payload);
- setStatus('Ghost confirmed — saving your rating.');
+ setStatus('Suggested rating confirmed — saving your rating.');
 }
 function dismissGhost(){
  if(!mounted||!mounted.proposal)return;
@@ -413,7 +420,7 @@ function dismissGhost(){
  mounted.proposal=null;mounted.adjusted=null;
  mountFrom({skin:again.skin,topic:again.topic,seed:again.seed,
   room_binding:again.room_binding,profile_uuid:again.profile_uuid});
- setStatus('Ghost dismissed — nothing was recorded.');
+ setStatus('Suggested rating dismissed — nothing was recorded.');
 }
 function mountFrom(p){if(!p||!p.topic)return;var skin=p.skin||'questcapades',topic=p.topic,seed=p.seed||{};
  mounted={skin:skin,topicId:topic.id,topic:topic,seed:seed,
@@ -570,6 +577,12 @@ function ghost_topic_kind(array $topic): string {
     $keys = array_map(function ($pole) { return (string)($pole['key'] ?? ''); }, $poles);
     if ($type === 'give_receive' || $keys === ['give', 'receive']) return 'give_receive';
     if ($type === 'single') return 'single';
+    /* m110: a one-pole monopole-slider IS a single-pole topic on the
+       phone (placard shapeOf: monopole + 1 pole = single, drawn from
+       leaning+appetite). Classifying it 'shape' here rejected
+       leaning/appetite and accepted poles/intensity, which the phone
+       then could not draw — panel showed, suggested puck missing. */
+    if ($widget === 'monopole-slider' && count($keys) === 1) return 'single';
     if (in_array($widget, ['triangle', 'quad-compass', 'linear-sliders',
             'trilinear-sliders', 'quad-sliders', 'monopole-slider',
             'diamond', 'star-radar', 'hexad-radar', 'heptad-radar',
@@ -665,7 +678,40 @@ function normalize_ghost_proposal(array $topic, array $args, bool $roomBound): a
                     ? ghost_number($raw['intensity'], $flank . ' intensity') : 100];
         } else {
             if (isset($raw['poles'])) {
-                throw new RuntimeException($flank . ' on this topic takes leaning+appetite, not poles');
+                /* Accept poles+intensity on a line topic too and
+                   normalize to leaning/appetite (m110): facilitators
+                   who learned the shape form for a single-pole topic
+                   must not strand an invisible suggestion. Sole pole
+                   is the leaning; two poles lean by difference;
+                   appetite is intensity, else the leaning itself. */
+                $rawPoles = $raw['poles'];
+                if (!is_array($rawPoles) || $rawPoles === []) {
+                    throw new RuntimeException($flank . '.poles must give the pole value(s)');
+                }
+                $vals = [];
+                foreach ($poleKeys as $key) {
+                    if (array_key_exists($key, $rawPoles)) {
+                        $vals[] = ghost_number($rawPoles[$key], $flank . ' pole ' . $key);
+                    }
+                }
+                if (count($vals) !== count($rawPoles) && !(count($poleKeys) === 1 && count($rawPoles) === 1)) {
+                    throw new RuntimeException('unknown pole_key for this topic');
+                }
+                if (count($vals) === 0 && count($rawPoles) === 1) {
+                    $vals[] = ghost_number(reset($rawPoles), $flank . ' pole');
+                }
+                if (count($vals) === 0 || count($vals) > 2) {
+                    throw new RuntimeException($flank . ' on this topic takes leaning+appetite');
+                }
+                $leaning = count($vals) === 1 ? $vals[0]
+                    : (int)round(($vals[1] - $vals[0]) / 2);
+                $flanks[$flank] = [
+                    'leaning' => $leaning,
+                    'appetite' => isset($raw['intensity'])
+                        ? ghost_number($raw['intensity'], $flank . ' intensity')
+                        : $leaning,
+                ];
+                continue;
             }
             if (!isset($raw['leaning']) || !isset($raw['appetite'])) {
                 throw new RuntimeException($flank . ' needs both leaning and appetite, '

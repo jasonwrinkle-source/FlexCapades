@@ -252,8 +252,8 @@ Inference is allowed; committing unconfirmed inference is not.
 The facilitator may call `propose_rating` with a named,
 non-Veiled participant's exact username, flank values grounded
 in that person's attributed testimony (advocacy/receptivity
-separate; give/receive only on give/receive topics; shape topics
-take exact pole values; an unsupported flank is omitted — missing
+separate; give/receive only on give/receive topics; shape topics (2+ poles)
+take exact pole values, line/single-pole topics leaning+appetite; an unsupported flank is omitted — missing
 stays unset, never neutral), exact inferred influential reason
 IDs, a basis naming the testimony, and a stable `client_id`
 (idempotent retries). On thin evidence it abstains — by not
@@ -262,7 +262,7 @@ calling, or `insufficient_evidence=true`, which posts nothing.
 The host phone routes the proposal sealed pairwise (relay kind
 `ghost`) to that participant only; a Veiled, unnamed, absent, or
 ambiguous participant is rejected plainly and nothing is shown.
-On their phone a dashed violet ghost draws beside their solid
+On their phone a dashed violet suggested rating draws beside their solid
 confirmed marker with the movement shown, inferred reasons are
 marked ◐ (tap pole labels to include/exclude), and a quiet
 inline panel offers Confirm / drag-to-adjust-then-confirm /
@@ -276,20 +276,20 @@ and `rating_state`; `room_status.ghost_sync` reports counts only
 (posted / delivered / confirmed-by-participant / dismissed /
 rejected — no values, names, reasons, or basis back to the
 facilitator). A newer proposal for the same person/topic replaces
-the unconfirmed ghost. Sex map: age-gated adult room only.
+the unconfirmed suggested rating. Sex map: age-gated adult room only.
 
 Solo in-chat, `propose_rating` without `room_binding` renders
-the same ghost in the MCP widget beside the person's confirmed
+the same suggested rating in the MCP widget beside the person's confirmed
 marker; Confirm commits through `record_rating`, Dismiss
 commits nothing.
 
 `record_rating` is the commit path for a widget movement or
-ghost confirmation, and the model may also call it when the
+suggested-rating confirmation, and the model may also call it when the
 person explicitly requests or authorizes recording, revising, or
 removing a rating in the authorized profile partition
 (`stance=null` removes it). It must never invent a rating or
 silently create, modify, or remove one. Inferred ratings are
-wanted as ghost suggestions through `propose_rating`, not as
+wanted as suggested ratings through `propose_rating`, not as
 direct commits; a missing rating means no position, never
 neutral.
 

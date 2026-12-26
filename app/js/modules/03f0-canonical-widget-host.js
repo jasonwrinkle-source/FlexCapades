@@ -517,6 +517,33 @@
                 var adv = flanks.advocacy || flanks.give || null;
                 var rec = flanks.receptivity || flanks.receive || null;
                 if (snap.shape === "cross" || snap.single) {
+                    /* Poles+intensity suggestion on a line topic (m110):
+                       derive leaning/appetite exactly as the renderer
+                       draws it, so Confirm saves what was shown. An
+                       omitted flank keeps its confirmed detail (or
+                       stays unset) — never neutral, never invented. */
+                    var lineFlank = function (flank) {
+                        if (!flank) return null;
+                        if (Number.isFinite(flank.leaning)) return flank;
+                        if (flank.poles && typeof flank.poles === "object") {
+                            var vals = snap.keys.map(function (k) {
+                                return Number(flank.poles[k]);
+                            });
+                            if (vals.length === 1 && !Number.isFinite(vals[0])) {
+                                var sole = Object.keys(flank.poles);
+                                if (sole.length === 1) vals[0] = Number(flank.poles[sole[0]]);
+                            }
+                            if (vals.length && vals.every(Number.isFinite)) {
+                                var lean = vals.length === 1 ? vals[0]
+                                    : Math.round((vals[1] - vals[0]) / 2);
+                                return { leaning: lean,
+                                    appetite: Number.isFinite(flank.intensity)
+                                        ? flank.intensity : lean };
+                            }
+                        }
+                        return null;
+                    };
+                    adv = lineFlank(adv); rec = lineFlank(rec);
                     detail = {
                         adv: adv ? adv.leaning : (snap.advDetail ? snap.advDetail.lean : null),
                         advApp: adv ? adv.appetite : (snap.advDetail ? snap.advDetail.app : 0),

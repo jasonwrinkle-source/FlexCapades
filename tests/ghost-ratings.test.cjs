@@ -181,7 +181,8 @@ assert.equal(overlay.receptivity, undefined);
   const own = room.ownGhostProposal("xqu0076");
   assert.ok(own, "host ghost proposal stored");
   const panel = room.ghostPanelHtml(guest, "xqu0076");
-  assert.match(panel, /Ghost suggestion — unconfirmed/);
+  assert.match(panel, /Suggested rating — unconfirmed/);
+  assert.ok(!/ghost/i.test(panel.replace(/data-room-ghost[^" ]*/g, "")), "panel wording says suggested rating, never ghost");
   assert.match(panel, /continuity is what makes a person themselves/);
   assert.match(panel, /◐ Continuity matters/);
   assert.match(panel, /data-room-ghost-confirm/);
@@ -234,7 +235,7 @@ assert.equal(overlay.receptivity, undefined);
   assert.equal(tagged.at(-1).source, "manual");
   assert.ok(!tagged.some((t) => t.reasonId === "R:xqu0076#copy"),
     "excluded inferred reason is not tagged");
-  assert.match(notes.at(-1).text, /\[ghost confirmed\]/);
+  assert.match(notes.at(-1).text, /\[suggested rating confirmed\]/);
   assert.equal(notes.at(-1).shared, false, "provenance note is private");
   assert.deepEqual(host._ghostStateQueue.at(-1),
     { clientId: "g-confirm", state: "confirmed" });
@@ -292,15 +293,15 @@ assert.equal(overlay.receptivity, undefined);
     "a Veiled or unnamed participant cannot be",
     "this is a give/receive topic: propose give and/or receive",
     "missing is no position, never neutral",
-    "Confirm ghost rating",
-    "Ghost dismissed — nothing was recorded",
+    "Confirm suggested rating",
+    "Suggested rating dismissed — nothing was recorded",
     "ghost_confirmed by participant".replace("_", " "),
     "or by the model only when that person explicitly requests or authorizes recording, revising, or removing their rating",
     "Within that explicit authorization the model may record, revise, or remove the rating (stance=null removes it)",
     "Never invent a rating or silently create, modify, or remove one without the person\\'s authorization",
-    "Inference is wanted, but inferred ratings must not be committed here: surface them with propose_rating as a private ghost suggestion",
+    "Inference is wanted, but inferred ratings must not be committed here: surface them with propose_rating as a private suggested rating",
     "This is the required route for inferred ratings",
-    "Use record_rating directly only for a widget movement/ghost confirmation or a change the person explicitly requests or authorizes",
+    "Use record_rating directly only for a widget movement/suggested-rating confirmation or a change the person explicitly requests or authorizes",
     "'detail' => ['type' => ['object', 'null']",
     "preserve unmodified flanks/fields exactly and never fabricate a missing flank",
   ]) assert.ok(mcp.includes(needle), `mcp carries ${needle}`);
@@ -322,8 +323,8 @@ assert.equal(overlay.receptivity, undefined);
     "pairwiseKey(s.pair.privateKey, member.pub)",
     "deferWrites: function () { return !!ownGhostProposal(q2.id); }",
     "sxApplyCanonicalCandidate",
-    "GHOST SUGGESTED RATINGS — inference is wanted; committing unconfirmed inference is not",
-    "Use record_rating directly only for a widget movement/ghost confirmation or when the person explicitly requests or authorizes recording, revising, or removing a rating in the authorized profile; never invent or silently modify/remove one.",
+    "SUGGESTED RATINGS — inference is wanted; committing unconfirmed inference is not",
+    "Use record_rating directly only for a widget movement/suggested-rating confirmation or when the person explicitly requests or authorizes recording, revising, or removing a rating in the authorized profile; never invent or silently modify/remove one.",
     "SPEAKER IDENTIFICATION (hold-to-talk)",
     "Hold to talk",
     "transfers from", // toggle steals immediately, no queue/host-seize button
@@ -335,12 +336,12 @@ assert.equal(overlay.receptivity, undefined);
   ]) assert.ok(hostCore.includes(needle), `canonical host carries ${needle}`);
   for (const needle of [
     "pw-xs-ghost-puck", "is-inferred", "__sxSetGhost",
-    "Steward inference — unconfirmed",
+    "Suggested rating — unconfirmed",
   ]) assert.ok(widget.includes(needle), `widget carries ${needle}`);
 
   for (const needle of [
     "the model may also call it when the\nperson explicitly requests or authorizes recording, revising, or\nremoving a rating in the authorized profile partition",
-    "Inferred ratings are\nwanted as ghost suggestions through `propose_rating`, not as\ndirect commits",
+    "Inferred ratings are\nwanted as suggested ratings through `propose_rating`, not as\ndirect commits",
     "a missing rating means no position, never\nneutral",
   ]) assert.ok(guide.includes(needle), `guide carries ${needle}`);
 
