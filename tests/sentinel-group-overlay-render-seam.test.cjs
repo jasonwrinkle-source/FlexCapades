@@ -62,6 +62,35 @@ test("overlay html: section, mean tick, empty state", () => {
   assert.match(empty, /No group-shared positions on Solo yet/);
 });
 
+test("multi-pole topic: per-pole readout rows not rendered", () => {
+  // Jason 2026-12-25, Teleocapades Reasons to take the next
+  // step (diamond, 4 poles): ~16 advocacy/receptivity pole
+  // rows below the radar, no control surface. Header stays.
+  const poles = ["enjoyment-along-the-way", "chosen-responsibility",
+    "inner-demand", "external-incentive"];
+  const series = [];
+  for (const flank of ["Advocacy", "Receptivity"]) {
+    for (const p of poles) series.push({ path: flank + " · " + p,
+      values: [40], n: 1, mean: 40, min: 40, max: 40 });
+    series.push({ path: flank + " · intensity",
+      values: [40], n: 1, mean: 40, min: 40, max: 40 });
+  }
+  const html = overlay.groupOverlayTopicHtml(
+    { label: "Reasons to take the next step", contributors: 1, series });
+  assert.match(html, /Reasons to take the next step/);
+  assert.match(html, /1 group-shared position/);
+  assert.doesNotMatch(html, /data-room-overlay-series/);
+  assert.doesNotMatch(html, /chosen-responsibility/);
+  // A 2-pole topic keeps its rows.
+  const two = overlay.groupOverlayTopicHtml({ label: "Pair",
+    contributors: 1, series: [
+      { path: "Advocacy · left", values: [10], n: 1, mean: 10, min: 10, max: 10 },
+      { path: "Advocacy · right", values: [20], n: 1, mean: 20, min: 20, max: 20 },
+      { path: "Advocacy · intensity", values: [20], n: 1, mean: 20, min: 20, max: 20 }
+    ] });
+  assert.match(two, /data-room-overlay-series/);
+});
+
 test("summary tip + panel update no-ops without root", () => {
   const tip = overlay.groupPositionsSummaryTip(
     [{ contributors: 2, series: [{ mean: 60, min: 40, max: 80 }] },

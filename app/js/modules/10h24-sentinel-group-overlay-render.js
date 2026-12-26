@@ -105,19 +105,40 @@
                 esc(topic ? topic.label : "this topic") +
                 " yet.</p>";
         }
+        /* Multi-pole topics (Jason, 2026-12-25): the radar and
+           its intensity controls are the surface. The per-pole
+           advocacy/receptivity readout rows below the widget
+           (~16 lines on a 4-pole topic once mirrored leaves
+           flatten) have no control surface and only duplicate
+           the graphic, so they are not rendered. The overlay
+           header and contributor count stay. Detection: three
+           or more distinct pole leaves under the flanks. */
+        var poleNames = {};
+        topic.series.forEach(function (series) {
+            var parts = String(series.path || "").split(" · ");
+            var leaf = parts[parts.length - 1];
+            if (parts.length > 1 && leaf !== "intensity" &&
+                leaf !== "line") poleNames[leaf] = true;
+        });
+        var multiPole = Object.keys(poleNames).length >= 3;
         var topicTip = topic.label + ": " + topic.contributors +
             " group-shared position" +
             (topic.contributors === 1 ? "" : "s") +
             " from people who opted in to group sharing. " +
-            "Each row is one pole/flank: dots are individual " +
-            "positions, the tick is their mean, spread is " +
-            "lowest to highest. No reasons are shown here, " +
+            (multiPole
+                ? "Per-pole rows are not listed under a " +
+                  "multi-pole widget; the graphic is the readout. "
+                : "Each row is one pole/flank: dots are individual " +
+                  "positions, the tick is their mean, spread is " +
+                  "lowest to highest. ") +
+            "No reasons are shown here, " +
             "and opening this changes nothing.";
         var html = '<p class="safety-hint" style="margin:4px 0" ' +
             'tabindex="0" data-ui-tooltip="' + esc(topicTip) +
             '" aria-label="' + esc(topicTip) + '"><strong>' +
             esc(topic.label) + '</strong> · ' + topic.contributors +
             ' group-shared position' + (topic.contributors === 1 ? "" : "s") + '</p>';
+        if (multiPole) return html;
         topic.series.forEach(function (series) {
             var lo = series.values.every(function (v) { return v >= 0; }) ? 0 : -100;
             var pct = function (v) {
