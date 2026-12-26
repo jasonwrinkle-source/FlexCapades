@@ -155,6 +155,9 @@
             updateGhostPanel = _agendaSuggested.updateGhostPanel;
         var _agendaProtocolConfig = _agendaProtocolConfigModule.create({ esc: esc, fmtClock: fmtClock, forwardConfigToMcp: forwardConfigToMcp, renderLive: renderLive, status: status, topicLabel: topicLabel, ui: ui, formatEstimate: formatEstimate, agendaTimingPlan: agendaTimingPlan });
         var ghostProtocol = _agendaProtocolConfig.ghostProtocol,
+            facilitatorPreparationText = _agendaProtocolConfig.facilitatorPreparationText,
+            facilitatorLiveRulesText = _agendaProtocolConfig.facilitatorLiveRulesText,
+            facilitatorReferenceText = _agendaProtocolConfig.facilitatorReferenceText,
             developmentExportText = _agendaProtocolConfig.developmentExportText,
             reasonHighlightProtocol = _agendaProtocolConfig.reasonHighlightProtocol,
             taxoPolemicsProtocol = _agendaProtocolConfig.taxoPolemicsProtocol,
@@ -260,6 +263,9 @@
             promoteCurrentProposedTopic: promoteCurrentProposedTopic,
             vetoCurrentProposedTopic: vetoCurrentProposedTopic,
             ghostProtocol: ghostProtocol,
+            facilitatorPreparationText: facilitatorPreparationText,
+            facilitatorLiveRulesText: facilitatorLiveRulesText,
+            facilitatorReferenceText: facilitatorReferenceText,
             developmentExportText: developmentExportText,
             reasonHighlightProtocol: reasonHighlightProtocol,
             taxoPolemicsProtocol: taxoPolemicsProtocol,

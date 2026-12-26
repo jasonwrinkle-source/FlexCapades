@@ -43,6 +43,9 @@
         var forwardFloorToMcp = deps.forwardFloorToMcp;
         var forwardRatingStateToMcp = deps.forwardRatingStateToMcp;
         var ghostProtocol = deps.ghostProtocol;
+        var facilitatorPreparationText = deps.facilitatorPreparationText;
+        var facilitatorLiveRulesText = deps.facilitatorLiveRulesText;
+        var facilitatorReferenceText = deps.facilitatorReferenceText;
         var hasAgeGatePass = deps.hasAgeGatePass;
         var isBreakoutFacilitator = deps.isBreakoutFacilitator;
         var isConsoleOnly = deps.isConsoleOnly;
@@ -236,6 +239,14 @@
                 ? "ADULT-ONLY ROOM (18+): this Sex room exists only because the host passed the age gate and every participant phone went through it before joining. If anyone present says they are under 18 or has not passed the gate, stop the Sex discussion at once and tell the host. Client profiles relay to the host by default within the allowed extent; never pressure anyone to share wider, and consent to discuss a topic is never consent to do anything else."
                 : "",
             "",
+            facilitatorPreparationText("mcp", topics),
+            "Connect this chat to the room through the Capades MCP connector (part of preparation, before speaking):",
+            bindLine,
+            "",
+            facilitatorLiveRulesText("mcp"),
+            "",
+            facilitatorReferenceText(),
+            "",
             opts.voiceScope === "discord"
                 ? "DISCORD VOICE (room config voice_scope=discord): your chat prose does NOT reach the Discord channel by itself. Every reply meant for the room must ALSO be sent with speak_to_room(text=<exact words aloud, plain speech>, client_id=<stable id>, room_binding=\"" + bindingArg + "\") — it routes through the host local Discord bot, which speaks it in the channel. Verify speech_sync=queued_for_discord_bot in room_status; a refusal naming no live discord assignment means the local bot has not claimed this room — tell the host and facilitate in text meanwhile, never claim the room heard you. Check room_status voice_scope before any voice action: the host may switch it live in the same room (you may also get a room.voice_scope_changed event), and room_status is the authority — local forbids speak_to_room, discord and livekit enable it. After each reply call room_wait and keep calling it to hear participant words."
                 : opts.voiceScope === "local"
@@ -263,8 +274,7 @@
                 ? "WHOLE-ROOM CONFIGURATION IS NOT YOURS: do not call update_room_config during breakout. Conduct, agenda order and guide changes wait for reconvene and the room host."
                 : liveConfigProtocolText(bindingArg),
             "",
-            "Connect this chat to the room through the Capades MCP connector:",
-            bindLine,
+            "Connect/reference steps (binding itself is in Part 1):",
             "2. Every topic transition then follows the blocking protocol above with show_topic(skin=\"" + (skin || "<skin>") + "\", topic_id=\"<exact topic ID>\", room_binding=\"" + bindingArg + "\") BEFORE you introduce or discuss the destination topic.",
             "3. A topic outside the agenda below needs no host permission: show_topic moves every phone to it and it joins the agenda; the host may veto after by moving back. Verify room_sync confirmation as usual.",
             "3a. You control the agenda (Jason, 2026-12-25, " +
@@ -288,13 +298,10 @@
             "",
             "You direct the conversation and may meander as it leads, but every topic change is synchronized first under the protocol above. Do not cut the conversation short or wrap up until the people draw it to a close. A missing rating means \"no position\", never neutral. Never invent a topic ID, a rating, a position, or consent for anyone. Never emit widget HTML or JavaScript; the connector serves the real widget.",
             "",
-            "Room agenda topics (exact IDs):",
-            topics,
-            "",
             richPromptContextText(agenda, opts.promptContext),
             subgroup ? "" : relevantNotesText(agenda),
             "",
-            "Start now: silently do the one-flush pipeline evaluation above, connect to the room, check room_status for the confirmed topic, greet the group briefly, then show_topic the first topic (or re-surface the confirmed current one) and inspect the result BEFORE discussing it."
+            "Start now: do Part 1 preparation silently (including the one-flush pipeline evaluation in Part 3), connect to the room, check room_status for the confirmed topic, greet the group briefly, then show_topic the first topic (or re-surface the confirmed current one) and inspect the result BEFORE discussing it. After that, run from Part 2 and open Part 3 only on its triggers."
         ].join("\n");
     }
     // Aggregate-only room state for MCP acks: counts, current

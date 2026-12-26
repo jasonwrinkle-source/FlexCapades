@@ -301,6 +301,9 @@
         promoteCurrentProposedTopic = _agenda.promoteCurrentProposedTopic,
         vetoCurrentProposedTopic = _agenda.vetoCurrentProposedTopic,
         ghostProtocol = _agenda.ghostProtocol,
+        facilitatorPreparationText = _agenda.facilitatorPreparationText,
+        facilitatorLiveRulesText = _agenda.facilitatorLiveRulesText,
+        facilitatorReferenceText = _agenda.facilitatorReferenceText,
         developmentExportText = _agenda.developmentExportText,
         reasonHighlightProtocol = _agenda.reasonHighlightProtocol,
         taxoPolemicsProtocol = _agenda.taxoPolemicsProtocol,
@@ -598,6 +601,9 @@
         scope.promoteCurrentProposedTopic = promoteCurrentProposedTopic;
         scope.vetoCurrentProposedTopic = vetoCurrentProposedTopic;
         scope.ghostProtocol = ghostProtocol; scope.developmentExportText = developmentExportText;
+        scope.facilitatorPreparationText = facilitatorPreparationText;
+        scope.facilitatorLiveRulesText = facilitatorLiveRulesText;
+        scope.facilitatorReferenceText = facilitatorReferenceText;
         scope.reasonHighlightProtocol = reasonHighlightProtocol;
         scope.taxoPolemicsProtocol = taxoPolemicsProtocol;
         scope.mandatoryTopicSyncProtocol = mandatoryTopicSyncProtocol;

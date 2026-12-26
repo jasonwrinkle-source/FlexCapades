@@ -29,6 +29,9 @@
         var facilitatorModeText = deps.facilitatorModeText;
         var forwardFloorToMcp = deps.forwardFloorToMcp;
         var ghostProtocol = deps.ghostProtocol;
+        var facilitatorPreparationText = deps.facilitatorPreparationText;
+        var facilitatorLiveRulesText = deps.facilitatorLiveRulesText;
+        var facilitatorReferenceText = deps.facilitatorReferenceText;
         var hostAssignmentOf = deps.hostAssignmentOf;
         var isCohost = deps.isCohost;
         var isMapTopic = deps.isMapTopic;
@@ -596,6 +599,12 @@
             ? agenda.topics.map(function (t) { return "- " + t.id + " — " + t.label; }).join("\n")
             : "(No device-room agenda is open yet; use only topic IDs named in the guide/scope.)";
         return [
+            facilitatorPreparationText("marker", topics),
+            "",
+            facilitatorLiveRulesText("marker"),
+            "",
+            facilitatorReferenceText(),
+            "",
             oneFlushPipelineText(null),
             "",
             (opts && opts.skipFacilitatorMode) ? "" : facilitatorModeText(ui && ui.promptContext),

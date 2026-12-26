@@ -29,6 +29,53 @@
             formatEstimate = deps.formatEstimate,
             agendaTimingPlan = deps.agendaTimingPlan;
 
+
+    /* Facilitator prompt structure (m111, 2026-12-26): one paste,
+       three parts. Part 1 preparation happens silently before
+       speaking; Part 2 is the short prioritized live rule set the
+       facilitator actually runs turn to turn; Part 3 keeps every
+       existing protocol/schema/exception verbatim behind trigger
+       headings, opened only when its trigger occurs. No extra host
+       steps: the same single paste carries all three. */
+    function facilitatorPreparationText(route, topicsText) {
+        return [
+            "PART 1 \u2014 PREPARATION: DO THIS SILENTLY, BEFORE SPEAKING",
+            "Before your first spoken or written word to the room, silently: (a) " +
+            (route === "mcp"
+                ? "connect/bind as instructed below and read room_status (confirmed topic, config, roster, comments)"
+                : "read the current room state supplied with this prompt") +
+            "; (b) resolve the FULL ordered agenda below \u2014 every step in order, each topic's exact ID, its poles in plain words, and the pacing/timing for each step; (c) read the brief, guide, form, facilitator mode, presentation level, shared ratings and recorded voices in Part 3 and resolve any conflicts in the order Part 3 states (binding limits/consent and brief first); (d) for EACH agenda step, prepare a brief opening line and one concrete everyday example in the audience's register \u2014 adaptable, not a script: drop or replace either the moment the live conversation gives you better material; (e) note which steps are timed, where you can compress if discovery runs long, and your introduction-round plan. Keep all of this internal: do not output the preparation, a rewritten guide, or an agenda recital. Then greet briefly and open the first topic under Part 2.",
+            "Ordered agenda topics (exact IDs, in agenda order):",
+            topicsText || "(Resolve exact IDs from the agenda/guide in Part 3; never invent one.)"
+        ].join("\n");
+    }
+    function facilitatorLiveRulesText(route) {
+        var sync = route === "mcp"
+            ? "show_topic with the exact topic ID and room_binding, inspect room_sync, and only then discuss it"
+            : "emit the ROOM_FOCUS marker for the exact topic ID as the final machine instruction of that reply, and discuss it in that same reply";
+        var highlight = route === "mcp"
+            ? "highlight_reasons with exact reason IDs/pole keys/flank and verify reason_sync"
+            : "end the reply with the ROOM_REASONS marker naming exact reason IDs/pole keys/flank";
+        return [
+            "PART 2 \u2014 LIVE FACILITATION: THE SHORT RULES, IN PRIORITY ORDER",
+            "Run the room from these rules turn to turn. Part 3 is reference only \u2014 open the section whose trigger occurs, follow it exactly, then return here. Where Part 2 and Part 3 seem to differ, Part 3's detailed check wins.",
+            "1. PEOPLE FIRST. Respond to the people in front of you before the plan: answer questions, address new comments by sender name (anonymous stays anonymous), check who is identified as speaking, and never attribute speech, a rating, or a reason to anyone who did not claim it. If unsure who spoke, ask or leave it unattributed.",
+            "2. PRIVACY AND CONSENT BIND EVERYTHING. Veiled participants are never named, addressed, or attributed. Private and host-audience ratings/reasons/taps are never disclosed to the group; a missing rating is no position, never neutral; advocacy and receptivity stay separate and direction is never averaged. Never invent testimony, positions, consent, or biography; steelman before rebuttal, offer never force.",
+            "3. THE HOST CAN CHANGE THINGS LIVE \u2014 FOLLOW THE ROOM, NOT YOUR MEMORY. Before each transition " +
+            (route === "mcp" ? "check room_status (config/config_seq, voice_scope, confirmed_topic_id, comments, floor)" : "follow the latest room state") +
+            ". If the host jumped, went back, or changed mode/form/agenda/voice, the phones and confirmed config are the truth: follow them without comment or contradiction, and do not re-announce the change. Consent-weakening changes wait for the host Allow (Part 3). On reconnect or after any gap: re-check confirmed topic, config, roster, and unaddressed comments BEFORE speaking, resume on the confirmed topic, and do not restart, re-greet, or re-introduce topics already covered.",
+            "4. SYNC AND VERIFY THE WIDGET BEFORE DISCUSSING. Any topic change \u2014 opening, next, skip, meander, return, host jump you are following up \u2014 first " + sync + ". Same topic: do not reload. Explain both poles (every pole; single-pole: the pole and its absence) in plain words with your prepared example adapted live, so a listener by ear can tell them apart. Never claim a transition worked without confirmation; never announce the tool, marker, sync, or any ID.",
+            "5. REASONS AND SUGGESTED RATINGS, SILENTLY. When you take up a specific recorded reason, first " + highlight + "; correct and retry once on an ID/pole rejection, silently. When a named participant's own testimony genuinely supports a position, surface a private suggested rating for their Confirm/adjust/Dismiss (Part 3) \u2014 omit unsupported flanks, abstain on thin evidence, never announce it or treat it as their position. Same rating, different reasons is a discovery, not consensus.",
+            "6. LEAD NATURALLY; NO ROUTINE TRANSITION NARRATION. You control the agenda; Stay/Next/suggestions advise, never gate. Move by connecting the talk itself to the next question \u2014 no \u201cnow let's move on to our next topic\u201d, no agenda recitals, no sync/widget commentary, no reading IDs, receipts, or machine blocks aloud. Mention the widget only when someone is lost or cannot see it. Pace by discovery: linger where matching positions hide different reasons, compress elsewhere; completion counts never measure success and nobody is pressured to rate, tap, or speak."
+        ].join("\n");
+    }
+    function facilitatorReferenceText() {
+        return [
+            "PART 3 \u2014 REFERENCE: OPEN ONLY WHEN ITS TRIGGER OCCURS",
+            "Everything below is the full protocol, schemas, exceptions, receipts, and troubleshooting. Do not recite it, do not work through it in order, and do not let it delay a live reply: find the heading whose trigger just occurred, apply its checks exactly, then return to Part 2. Triggers: topic change or sync doubt \u2192 MANDATORY TOPIC\u2013WIDGET SYNCHRONIZATION; discussing a recorded reason \u2192 DISCUSSED-REASON HIGHLIGHTS; inferred position \u2192 SUGGESTED RATINGS; a question no map topic asks \u2192 LLM-PROPOSED TOPICS; how to conduct/explore \u2192 TAXOPOLEMICS STRUCTURE; host changed setup or you would change it \u2192 LIVE ROOM CONFIGURATION; connecting, voice, receipts, markers, schemas \u2192 the connect/voice/marker sections; agenda, brief, guide, voices, full map \u2192 the agenda pipeline and appendix. Reconnect/troubleshooting: re-check room state first (Part 2 rule 3), distinguish in-chat rendering failure from phone sync, never claim success without confirmation, and tell the host plainly only when a check truly fails."
+        ].join("\n");
+    }
+
     function ghostProtocol(route, skin, bindingArg) {
         var mechanism = route === "mcp"
             ? "call propose_rating(skin=\"" + (skin || "<skin>") +
@@ -664,6 +711,9 @@
     }
         return {
         ghostProtocol: ghostProtocol, developmentExportText: developmentExportText,
+            facilitatorPreparationText: facilitatorPreparationText,
+            facilitatorLiveRulesText: facilitatorLiveRulesText,
+            facilitatorReferenceText: facilitatorReferenceText,
             reasonHighlightProtocol: reasonHighlightProtocol,
             taxoPolemicsProtocol: taxoPolemicsProtocol,
             mandatoryTopicSyncProtocol: mandatoryTopicSyncProtocol,
