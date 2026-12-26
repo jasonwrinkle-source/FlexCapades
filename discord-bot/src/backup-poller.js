@@ -571,6 +571,18 @@ export class DiscordBackupPoller {
       this.emitDiscordState(ctx, 'claimed');
     } else if (a.assignment_id) {
       ctx.assignmentId = a.assignment_id; // re-claim: heartbeat new id
+      if (ctx.joinState === 'joined') {
+        if (ctx.discordInvite?.url) {
+          this.queueExternalAnswer(ctx, {
+            id: 'discord-invite-' + ctx.room + '-' +
+              Date.now().toString(36),
+            seat_id: 'seat-discord-bot',
+            audience: 'discord_invite',
+            answerText: JSON.stringify(ctx.discordInvite),
+            relayed: true });
+        }
+        this.emitDiscordState(ctx, 'joined');
+      }
     }
     // Join NOW, on claim — not on first spoken line
     // (claimed-but-absent read as dead, 2026-12-22) — but
@@ -608,6 +620,10 @@ export class DiscordBackupPoller {
       answerText: JSON.stringify({ state,
         hearing: extra.hearing ?? ctx.hearingAttached ?? null,
         channel: extra.channel || ctx.discordChannel || null,
+        invite_url: ctx.discordInvite?.url || null,
+        invite_kind: ctx.discordInvite?.kind || null,
+        error: extra.error !== undefined ? extra.error
+          : (state === 'join_failed' ? (ctx.lastJoinError || null) : null),
         attempt: ctx.joinAttempts || 0,
         at: ctx.discordStateAt }),
       relayed: true });
@@ -628,6 +644,7 @@ export class DiscordBackupPoller {
         if (!this.sessions.has(this.key(ctx.room, ctx.scope)))
           return; // cancelled mid-join: onCancel owns leaving
         ctx.joinState = 'joined';
+        ctx.lastJoinError = null;
         ctx.nextJoinRetryAt = 0;
         if (res && typeof res === 'object') {
           if (res.channel) ctx.discordChannel = res.channel;
@@ -640,15 +657,17 @@ export class DiscordBackupPoller {
         this.emitDiscordState(ctx, 'joined');
       } catch (e) {
         ctx.joinState = 'failed';
+        ctx.lastJoinError = String(e.message || e).slice(0, 180);
         const backoff = Math.min(30000,
           5000 * 2 ** Math.min(3, ctx.joinAttempts - 1));
         ctx.nextJoinRetryAt = Date.now() + backoff;
         this.log('discord_backup_join_failed',
           this.key(ctx.room, ctx.scope),
-          String(e.message || e),
+          ctx.lastJoinError,
           'attempt:' + ctx.joinAttempts,
           'retry_in_ms:' + backoff);
-        this.emitDiscordState(ctx, 'join_failed');
+        this.emitDiscordState(ctx, 'join_failed',
+          { error: ctx.lastJoinError });
       }
     })().finally(() => this.background.delete(run));
     this.background.add(run);

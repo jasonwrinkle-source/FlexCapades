@@ -337,21 +337,41 @@ if ($action === 'tenant_setup') {
 }
 
 if ($action === 'host_register') {
-    if (!$tenants) {
-        vfail(503, 'No host voice account yet. Set up voice with your LiveKit details first.',
-            ['code' => 'voice_not_configured']);
-    }
-    $found = tenantForKey($tenants, $input['tenant_key'] ?? '');
-    if (!$found) vfail(403, 'That host voice key was not recognized.', ['code' => 'bad_tenant_key']);
-    [$tenantName, $tenant] = $found;
-    if (!tenantConfigReady($tenant, $dataDir)) {
-        vfail(503, 'Host voice account is incomplete.', ['code' => 'voice_not_configured']);
+    $reqTransport = cleanVoiceTransport($input, 'transport', 'livekit');
+    $found = $tenants ? tenantForKey($tenants, $input['tenant_key'] ?? '') : null;
+    $discordOnly = false;
+    if ($found) {
+        [$tenantName, $tenant] = $found;
+        if (!tenantConfigReady($tenant, $dataDir)) {
+            vfail(503, 'Host voice account is incomplete.', ['code' => 'voice_not_configured']);
+        }
+    } elseif ($reqTransport === 'discord') {
+        if (!is_readable($dataDir . '/voice-worker.json')) {
+            vfail(503, 'Discord voice worker is not configured on this server.',
+                ['code' => 'discord_worker_not_configured']);
+        }
+        if ($reqOrigin !== '' && !preg_match('/^https:\/\/([a-z0-9-]+\.)?(sexcapades\.io|capades\.io)$/i', $reqOrigin)) {
+            vfail(403, 'Discord voice must start from a Capades page.',
+                ['code' => 'bad_origin']);
+        }
+        $tenantName = '__discord__';
+        $tenant = discordVirtualTenant();
+        $discordOnly = true;
+    } else {
+        if (!$tenants) {
+            vfail(503, 'No host voice account yet. Set up voice with your LiveKit details first.',
+                ['code' => 'voice_not_configured']);
+        }
+        vfail(403, 'That host voice key was not recognized.', ['code' => 'bad_tenant_key']);
     }
     $room = $input['room'] ?? ''; $hostSeat = $input['host_seat'] ?? '';
     if (!vId($room, 64) || !vId($hostSeat)) vfail(400, 'Invalid room or host seat');
     $skin = strtolower(trim((string)($input['skin'] ?? '')));
     if ($skin !== '' && !preg_match('/^[a-z0-9][a-z0-9_-]{0,63}$/', $skin)) {
         vfail(400, 'Invalid skin');
+    }
+    if ($discordOnly) {
+        vanillaSkinOrFail($skin);
     }
     $ttl = max(600, min(12 * 3600, intval($tenant['session_ttl_seconds'] ?? 6 * 3600)));
     $sessionId = vB64u(random_bytes(18));
@@ -370,7 +390,8 @@ if ($action === 'host_register') {
     $stmt->execute();
     echo json_encode(['ok' => true, 'session_id' => $sessionId,
         'host_secret' => $secret, 'expires_at' => $now + $ttl,
-        'livekit_url' => (string)$tenant['livekit_url'],
+        'livekit_url' => $discordOnly ? '' : (string)$tenant['livekit_url'],
+        'discord_only' => $discordOnly,
         'max_participants' => max(2, min(200, intval($tenant['max_participants'] ?? 12)))]);
     exit;
 }
@@ -534,11 +555,15 @@ if ($action === 'join_token') {
 if ($action === 'assign_facilitator') {
     $session = sessionFor($db, $input);
     if (!$session) vfail(403, 'Voice host session not recognized or expired.', ['code' => 'bad_voice_session']);
-    $tenant = $tenants[$session['tenant']] ?? null;
+    $tenant = sessionTenantFor($tenants, (string)$session['tenant']);
     if (!is_array($tenant)) vfail(503, 'Host voice account gone.', ['code' => 'voice_not_configured']);
     $scope = $input['scope'] ?? '';
     if (!validVoiceScope($scope)) vfail(400, 'Invalid voice scope');
     $transport = cleanVoiceTransport($input, 'transport', 'livekit');
+    if (($session['tenant'] ?? '') === '__discord__' && $transport === 'livekit') {
+        vfail(403, 'LiveKit voice needs a host voice key first.',
+            ['code' => 'livekit_not_configured']);
+    }
     if ($transport === 'discord' && isPrivateScope($scope)) {
         /* Discord backup is the group facilitator channel; a
            private seat conversation never rides a shared
@@ -986,7 +1011,7 @@ if ($action === 'assignment_update') {
             && assignmentStranded($askRow, $now)) {
         $askRow['session_expires'] = intval($session['expires_at']);
         $repended = rependAssignment($db, $dataDir, $askRow,
-            $tenants[$session['tenant']] ?? null, $now);
+            sessionTenantFor($tenants, (string)$session['tenant']), $now);
         if ($repended) $updated = 0;
     }
     echo json_encode(['ok' => true, 'updated' => $updated,
@@ -1127,7 +1152,7 @@ if ($action === 'assignment_poll') {
         $stmt->bindValue(':wid', $workerId, SQLITE3_TEXT);
         $row = $stmt->execute()->fetchArray(SQLITE3_ASSOC);
         if ($row && rependAssignment($db, $dataDir, $row,
-                $tenants[$row['tenant_name']] ?? null, $now)) {
+                sessionTenantFor($tenants, (string)$row['tenant_name']), $now)) {
             $repended++;
         }
     }
@@ -1148,18 +1173,20 @@ if ($action === 'assignment_poll') {
              OR a.joined_at < " . ($now - 90) . ') LIMIT 20');
     while ($row = $res->fetchArray(SQLITE3_ASSOC)) {
         if (rependAssignment($db, $dataDir, $row,
-                $tenants[$row['tenant_name']] ?? null, $now)) {
+                sessionTenantFor($tenants, (string)$row['tenant_name']), $now)) {
             $repended++;
         }
     }
     // Claim pending assignments atomically, oldest first, capped
     // per poll so one worker cannot drain the queue unboundedly.
+    $maxClaims = array_key_exists('max_claims', $input)
+        ? max(0, min(20, intval($input['max_claims']))) : 20;
     $claimed = [];
-    $res = $db->query("SELECT * FROM voice_assignments
+    $res = $maxClaims > 0 ? $db->query("SELECT * FROM voice_assignments
         WHERE status = 'pending' AND expires_at > $now
         AND transport = '$workerKind'
-        ORDER BY created_at ASC LIMIT 20");
-    while ($row = $res->fetchArray(SQLITE3_ASSOC)) {
+        ORDER BY created_at ASC LIMIT $maxClaims") : false;
+    while ($res && ($row = $res->fetchArray(SQLITE3_ASSOC))) {
         /* Decrypt BEFORE claiming (2026-12-21 trap: claim-then-
            decrypt-fail stranded the row claimed forever). An
            undecryptable assignment stays pending, visible. */

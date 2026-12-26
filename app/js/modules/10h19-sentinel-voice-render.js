@@ -110,8 +110,9 @@
                 (ds.attempt > 1
                     ? " (attempt " + ds.attempt + ")" : "");
         else if (ds.state === "join_failed")
-            line = "Discord voice — bot join failed, " +
-                "retrying";
+            line = "Discord voice — bot join failed" +
+                (ds.error ? " (" + ds.error + ")" : "") +
+                ", retrying";
         else if (ds.state === "claimed")
             line = "Discord voice — bot claimed room, " +
                 "joining";
@@ -333,7 +334,10 @@
     function discordJoinHtml(s) {
         if (s && roomVoiceScope(s) !== "discord") return "";
         var inv = discordInviteFor(s);
-        if (!inv)
+        if (!inv) {
+            var dsWait = ui._discordState;
+            var failNote = dsWait && dsWait.state === "join_failed" && dsWait.error
+                ? " (" + esc(dsWait.error) + ")" : "";
             return '<span data-room-discord-join ' +
                 'style="display:flex;align-items:center;' +
                 'gap:.6rem;flex-wrap:wrap">' +
@@ -347,9 +351,11 @@
                 'the channel yet\u2026</button>' +
                 '<span role="status">The bot is not in ' +
                 'the Discord voice channel yet (no channel ' +
-                'assignment relayed). This becomes the join ' +
+                'assignment relayed).' + failNote +
+                ' This becomes the join ' +
                 'link when the bot joins and relays it.' +
                 '</span></span>';
+        }
         return '<span data-room-discord-join ' +
             'style="display:flex;align-items:center;' +
             'gap:.6rem;flex-wrap:wrap">' +

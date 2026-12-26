@@ -137,6 +137,25 @@ function tenantConfigReady($t, $dataDir) {
         && strlen($key) >= 8 && stripos($key, 'REPLACE') === false
         && strlen($secret) >= 16 && stripos($secret, 'REPLACE') === false;
 }
+/* Discord-only host session virtual tenant (2026-12-26): switching
+   or starting a vanilla room on Discord voice does not use LiveKit
+   and must not require a LiveKit tenant key. This virtual tenant is
+   accepted ONLY for Discord/Local facilitator assignment actions and
+   never passes tenantConfigReady() for LiveKit issue/join_token. */
+function discordVirtualTenant() {
+    return [
+        'discord_only' => true,
+        'max_participants' => 200,
+        'session_ttl_seconds' => 21600,
+        'capability_ttl_seconds' => 900,
+        'token_ttl_seconds' => 3600,
+    ];
+}
+function sessionTenantFor($tenants, $tenantName) {
+    if ($tenantName === '__discord__') return discordVirtualTenant();
+    return isset($tenants[$tenantName]) && is_array($tenants[$tenantName])
+        ? $tenants[$tenantName] : null;
+}
 /* LiveKit setup validation (Jason, 2026-12-22): a pasted
    project URL may carry the signaling /rtc path or a trailing
    slash; room.connect appends its own path, so storing either

@@ -1608,6 +1608,16 @@ async function resolveBackupChannel(config) {
 }
 async function joinBackupChannel(config) {
   const channel = await resolveBackupChannel(config);
+  const perms = channel.permissionsFor?.(client.user);
+  if (perms) {
+    const missing = [];
+    if (!perms.has('Connect')) missing.push('Connect');
+    if (!perms.has('Speak')) missing.push('Speak');
+    if (missing.length) {
+      throw new Error('discord_missing_permission: missing ' +
+        missing.join(' + ') + ' permission in #' + channel.name);
+    }
+  }
   const conn = await ensureVoiceConnection(channel);
   const hearingAttached = attachHearing(conn, channel);
   if (hearingEnabled() && !hearingAttached)
@@ -2050,15 +2060,18 @@ async function startDiscordBackup() {
           'channel link relayed instead:', e.message);
       }
       console.log('discord join link relayed', kind,
-        'channel:' + channel.name);
+        'channel:' + channel.name, 'url:' + url);
+      ctx.discordInvite = { url, channel: channel.name, kind,
+        at: Date.now() };
       backupPoller.queueExternalAnswer(ctx, {
         id: 'discord-invite-' + ctx.room + '-' +
           Date.now().toString(36),
         seat_id: 'seat-discord-bot',
         audience: 'discord_invite',
-        answerText: JSON.stringify({ url,
-          channel: channel.name, kind, at: Date.now() }),
+        answerText: JSON.stringify(ctx.discordInvite),
         relayed: true });
+      if (ctx.joinState === 'joined')
+        backupPoller.emitDiscordState(ctx, 'joined');
       return joined;
     },
     onCancel: async () => {

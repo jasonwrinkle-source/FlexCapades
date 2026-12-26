@@ -334,7 +334,9 @@
             /* Heal (Jason 2026-12-26): host already on this
                transport while phones still show the old scope
                (selected pre-room / missed broadcast) — re-post
-               room info + config so every seat converges. */
+               room info + config so every seat converges, and
+               for Discord ensure the voice session/assignment
+               is actually live so the local bot can claim it. */
             if (!opts.fromConfig && ui.session &&
                     ui.session.role === "host") {
                 var hsess = ui.session;
@@ -346,6 +348,16 @@
                 }
                 if (typeof ui._forwardConfigToMcp === "function")
                     ui._forwardConfigToMcp();
+                if (next === "discord") {
+                    ui._voiceOptOutRoom = null;
+                    ui._voiceAutoEnableAt = 0;
+                    if (!ui.voiceHost || !hsess.voice) {
+                        if (voiceConsentVanillaOk(hsess))
+                            enableVoice(ui.root);
+                    } else {
+                        relayVoiceConsent(hsess);
+                    }
+                }
                 renderLive(true);
             }
             return next;
@@ -354,6 +366,8 @@
         ui._voiceJoinError = null;
         ui._facilitatorVoiceError = null;
         if (next === "discord") {
+            ui._voiceOptOutRoom = null;
+            ui._voiceAutoEnableAt = 0;
             restoreDiscordInvite(ui.session && ui.session.code);
         }
         if (next !== "discord") {
@@ -379,8 +393,21 @@
                 "assignment goes to the LiveKit worker.");
         }
         /* Re-relay now so the server cancels the old-transport
-           assignment and enqueues on the new one. */
-        relayVoiceConsent(ui.session);
+           assignment and enqueues on the new one. If switching
+           to Discord live from Local only (no voiceHost yet),
+           register a Discord voice session immediately without
+           requiring a LiveKit host voice key. */
+        if (ui.session && ui.session.role === "host") {
+            if (next === "discord" && (!ui.voiceHost || !ui.session.voice)) {
+                if (voiceConsentVanillaOk(ui.session))
+                    enableVoice(ui.root);
+            } else if (next === "livekit" && ui.voiceHost &&
+                    ui.voiceHost.discordOnly && rememberedVoiceHostKey()) {
+                enableVoice(ui.root);
+            } else {
+                relayVoiceConsent(ui.session);
+            }
+        }
         /* Same room, live: guests get the new scope in sealed
            room info, and the server room config updates so
            room_status voice_scope (and the
@@ -444,10 +471,16 @@
            visible progress, and a beside-button error when
            pass delivery fails instead of a silent null. */
         var curV = normalizeVoiceDescriptor(s.voice);
+        var forDiscord = discordVoiceSelected();
         if (curV && ui.voiceHost &&
                 ui.voiceHost.sessionId === curV.sessionId &&
-                ui.voiceHost.secret) {
-            status("LiveKit voice is already enabled for this room.");
+                ui.voiceHost.secret &&
+                (forDiscord || !ui.voiceHost.discordOnly)) {
+            if (forDiscord) {
+                relayVoiceConsent(s);
+            } else {
+                status("LiveKit voice is already enabled for this room.");
+            }
             renderLive(true);
             return Promise.resolve(null);
         }
@@ -456,40 +489,63 @@
         var key = input ? input.value.trim() : "";
         if (!key) key = rememberedVoiceHostKey();
         ui._voiceEnableError = null;
-        if (!key) {
+        if (!key && !forDiscord) {
             setVoiceButtonError("enable",
                 "Enter the host voice key first.");
             return Promise.resolve(null);
         }
-        status("Enabling LiveKit voice\u2026");
-        ui._voiceEnabling = voicePost(s, { action: "host_register", tenant_key: key,
+        status(forDiscord ? "Connecting Discord voice\u2026"
+            : "Enabling LiveKit voice\u2026");
+        ui._voiceEnabling = voicePost(s, { action: "host_register",
+            transport: voiceTransport(),
+            tenant_key: key || "",
             room: s.code, host_seat: s.me, skin: syncSkinOf(s) }).then(function (res) {
             if (!res.ok) {
-                setVoiceButtonError("enable", voiceQuotaHint(
-                    res.error || "Voice could not be enabled.",
-                    res._status));
+                var errMsg = voiceQuotaHint(
+                    res.error || (forDiscord
+                        ? "Discord voice assignment could not be registered."
+                        : "Voice could not be enabled."),
+                    res._status);
+                setVoiceButtonError("enable", errMsg);
+                if (forDiscord) {
+                    ui._discordState = { state: "join_failed",
+                        error: errMsg, at: Date.now() };
+                    renderLive(true);
+                }
                 return null;
             }
             if (ui.session !== s) return null;
-            rememberVoiceHostKey(key);
+            if (key) rememberVoiceHostKey(key);
             if (input) input.value = "";
-            ui.voiceHost = { sessionId: res.session_id, secret: res.host_secret };
+            ui.voiceHost = { sessionId: res.session_id,
+                secret: res.host_secret,
+                discordOnly: !!res.discord_only };
             persistVoiceHost(s);
             s.voice = normalizeVoiceDescriptor({ enabled: true,
                 sessionId: res.session_id, endpoint: "api/voice-token.php",
                 maxParticipants: res.max_participants });
-            if (s.info) s.info.voice = s.voice;
+            if (s.info) {
+                s.info.voice = s.voice;
+                s.info.voiceScope = voiceTransport();
+            }
             return s.post("info", s.info).then(function () {
+                if (forDiscord || res.discord_only) {
+                    return relayVoiceConsentOnce(s);
+                }
                 return distributeVoiceCapabilities();
             }).then(function (ok) {
                 if (!ok) {
                     setVoiceButtonError("enable",
-                        "Voice registered, but voice passes " +
-                        "could not be delivered. Tap Enable " +
-                        "voice to retry.");
+                        forDiscord
+                            ? "Discord voice session registered, but the assignment relay failed. Click Discord again to retry."
+                            : "Voice registered, but voice passes " +
+                              "could not be delivered. Tap Enable " +
+                              "voice to retry.");
                     return null;
                 }
-                status("LiveKit voice on under the host account. Guests join from their phones; subgroups hear only their subgroup.");
+                status(forDiscord
+                    ? "Discord voice assignment sent \u2014 waiting for the local bot to join the Discord channel."
+                    : "LiveKit voice on under the host account. Guests join from their phones; subgroups hear only their subgroup.");
                 renderLive(true); return res;
             });
         }).catch(function () {
@@ -547,7 +603,9 @@
             if (!s || !ui.voiceHost) return;
             sxLocalStore().set(VOICE_HOST_KEY, JSON.stringify({
                 roomCode: s.code, sessionId: ui.voiceHost.sessionId,
-                secret: ui.voiceHost.secret, ts: Date.now() }));
+                secret: ui.voiceHost.secret,
+                discordOnly: !!ui.voiceHost.discordOnly,
+                ts: Date.now() }));
         } catch (e) { /* memory only */ }
     }
     function restoreVoiceHost(s) {
@@ -557,7 +615,8 @@
             if (!rec || rec.roomCode !== s.code || !rec.sessionId ||
                 !rec.secret || !s.voice ||
                 s.voice.sessionId !== rec.sessionId) return false;
-            ui.voiceHost = { sessionId: rec.sessionId, secret: rec.secret };
+            ui.voiceHost = { sessionId: rec.sessionId, secret: rec.secret,
+                discordOnly: !!rec.discordOnly };
             if (discordVoiceSelected()) restoreDiscordInvite(s.code);
             relayVoiceConsent(s);
             return true;
@@ -730,7 +789,8 @@
         if (s.role === "host" && !s.voice &&
             !localVoiceSelected() &&
             ui._voiceOptOutRoom !== s.code &&
-            rememberedVoiceHostKey() &&
+            ((discordVoiceSelected() && voiceConsentVanillaOk(s)) ||
+             rememberedVoiceHostKey()) &&
             Date.now() - (ui._voiceAutoEnableAt || 0) > 30000) {
             /* Guard is a throttle, not a one-shot: a failed
                auto-enable (refresh during relay trouble) must
@@ -742,14 +802,16 @@
         }
         /* Descriptor survived restore but the in-memory host
            secret did not: re-register once from the remembered
-           key so leave/refresh/re-enable is seamless. Guarded
-           per session so a failure cannot loop; the manual
-           Re-enable / regenerate controls stay visible. */
+           key (or Discord-only registration) so leave/refresh/
+           re-enable is seamless. Guarded per session so a failure
+           cannot loop; the manual Re-enable / regenerate controls
+           stay visible. */
         var lostV = normalizeVoiceDescriptor(s.voice);
         if (voiceHostSessionLost(s, lostV) &&
             !localVoiceSelected() &&
             ui._voiceOptOutRoom !== s.code &&
-            rememberedVoiceHostKey()) {
+            ((discordVoiceSelected() && voiceConsentVanillaOk(s)) ||
+             rememberedVoiceHostKey())) {
             var reKey = s.code + ":" + lostV.sessionId;
             if (Date.now() - (ui._voiceAutoEnableAt || 0) > 30000) {
                 ui._voiceReRegisterKey = reKey;
@@ -1692,8 +1754,23 @@
                             : ds.hearing === false ? false : null,
                         channel: String(ds.channel || "")
                             .slice(0, 80),
+                        error: ds.error
+                            ? String(ds.error).slice(0, 180) : null,
                         attempt: Number(ds.attempt) || 0,
                         at: Date.now() };
+                    var stateInvUrl = String(ds.invite_url || "");
+                    if (/^https:\/\/(discord\.com|discord\.gg)\//.test(stateInvUrl) &&
+                            (!ui._discordInvite || ui._discordInvite.url !== stateInvUrl)) {
+                        ui._discordInvite = { url: stateInvUrl,
+                            channel: String(ds.channel || "").slice(0, 80) };
+                        persistDiscordInvite(s && s.code, ui._discordInvite);
+                        if (s.role === "host" && s.info) {
+                            s.info.discordInvite = ui._discordInvite;
+                            if (s.key && s.code)
+                                s.post("info", s.info)
+                                    .catch(function () { return null; });
+                        }
+                    }
                     renderLive(true);
                 }
                 ackIds.push(ans.id);
