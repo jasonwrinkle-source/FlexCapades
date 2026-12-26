@@ -27,7 +27,7 @@ Live `voice_lane.db` had `0 voice_sessions` and `0 voice_assignments` while the 
 2. `setVoiceTransport("discord")` did not clear `_voiceOptOutRoom` / `_voiceAutoEnableAt` or register a session when `!ui.voiceHost || !s.voice`.
 3. Bot-side `discord_invite` was emitted only once on claim (not carried in 20s `discord_state` heartbeats or re-emitted on re-claim), and `join_failed` omitted the plain error reason.
 
-### Fixes shipped (build `2026-12-26_1141`, live on `capades.io` + local GPU bot rebuilt)
+### Fixes shipped (build `2026-12-26_1144 (rebased onto 1130)`, live on `capades.io` + local GPU bot rebuilt)
 1. **Server PHP (`site-tree/public_html/hosted/api/voice-token-lib.php`, `voice-token.php`)**:
    - Added `'__discord__'` virtual-tenant `host_register` (`transport: "discord"`, no LiveKit `tenant_key` required; requires `voice-worker.json`, Capades origin, vanilla skin; returns `discord_only: true`).
    - Allowed `'__discord__'` sessions on `assign_facilitator` (`discord`/`local` only; refuses `livekit` with 403 `livekit_not_configured`), `assignment_update`, `typed_answers_fetch`/`ack`, `director_steer`, and `host_close`, while refusing LiveKit `issue`/`join_token`/`private_start`/`pairwise_start`.
@@ -40,8 +40,8 @@ Live `voice_lane.db` had `0 voice_sessions` and `0 voice_assignments` while the 
    - Persists `ctx.discordInvite`, attaches `invite_url`/`invite_kind`/`error` to `discord_state` heartbeats, and re-emits `discord_invite` + `discord_state` on re-claim.
    - Local GPU container already runs serialized FIFO `speech_queue` + `verbatim_queue` + `verbatim` deduped by `id` (`ctx._verbatimChain`), rebuilt & started cleanly on CUDA.
 
-### Live end-to-end proof (2026-12-26, build `2026-12-26_1141`)
-- Verified `https://capades.io/sw.js` serving `2026-12-26_1141` and `php -l` clean on both PHP files.
+### Live end-to-end proof (2026-12-26, build `2026-12-26_1144 (rebased onto 1130)`)
+- Verified `https://capades.io/sw.js` serving `2026-12-26_1144 (rebased onto 1130)` and `php -l` clean on both PHP files.
 - Synthetic room `DIAG99` (`skin: teleocapades`, **no LiveKit `tenant_key`**) against live `https://capades.io/hosted/api/voice-token.php`:
   - `host_register(transport=discord)` -> `ok: true, discord_only: true, livekit_url: ""`.
   - Isolation verified: `issue` refused (`503`), `assign_facilitator(transport=livekit)` refused (`403`).
