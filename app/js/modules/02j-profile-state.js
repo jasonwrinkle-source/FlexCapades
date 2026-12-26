@@ -580,6 +580,9 @@
             if (!defaultName && !id) return null;
             return {
                 id: id,
+                /* Person link (item 17 draft): snapshot's person ID,
+                   carried through export/import; defaults to own id. */
+                personId: sxValidProfileUuid(src.personId) ? String(src.personId).trim().toLowerCase() : id,
                 defaultName: defaultName || "Profile",
                 defaultAbout: sxCleanIdentityAbout(null != src.defaultAbout ? src.defaultAbout : null != src.about ? src.about : null != raw.aboutMe ? raw.aboutMe : ""),
                 gender: sxCleanIdentityGenders(null != src.gender ? src.gender : raw.gender),
@@ -605,6 +608,7 @@
             const stored = profileIdentities[id] && "object" == typeof profileIdentities[id] ? profileIdentities[id] : {};
             return {
                 id: sxProfileUuid(id),
+                personId: sxValidProfileUuid(stored.personId) ? String(stored.personId).trim().toLowerCase() : sxProfileUuid(id),
                 defaultName: sxCleanIdentityName(stored.defaultName || wt[id] || "Profile"),
                 defaultAbout: sxCleanIdentityAbout(null != stored.defaultAbout ? stored.defaultAbout : nt[id] || ""),
                 gender: sxCleanIdentityGenders(rt[id]),

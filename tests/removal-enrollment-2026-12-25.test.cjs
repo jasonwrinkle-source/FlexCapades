@@ -13,7 +13,11 @@ assert(panels.includes('Remove from room')&&panels.includes('Remove staged from 
 assert(advance.includes('FROM THE ROOM')&&advance.includes('__sxRoomRemovalClose'));
 // 17 enrollment inheritance
 assert(details.includes('sxDevicePersonV1')&&details.includes('personId: (sxDevicePerson() || {}).personId || profileUuids[y]'));
-assert(details.includes('sxEnrollDevicePerson(profileUuids[y], n)'));
+assert(details.includes('sxEnrollDevicePerson(profileUuids[y], n, h)'));
 assert(details.includes('not enrolled to a person yet')&&details.includes('Scan or Import'));
 assert(device.includes('devicePerson: devicePerson')&&device.includes('enrollDevicePerson(profileUuid'));
 console.log('removal-enrollment 2026-12-25: PASS');
+const state=fs.readFileSync('app/js/modules/02j-profile-state.js','utf8');
+assert(state.includes('personId: sxValidProfileUuid(src.personId)'),'personId survives identity normalize/export');
+assert(details.includes('pre-filled from the person record'),'About inherits person');
+console.log('person-snapshot linking consistency: PASS');

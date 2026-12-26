@@ -453,8 +453,8 @@
                 return v && v.personId ? v : null;
             } catch (e) { return null; }
         }
-        function sxEnrollDevicePerson(personId, name) {
-            const rec = { personId: personId, name: name || "", enrolledAt: Date.now() };
+        function sxEnrollDevicePerson(personId, name, about) {
+            const rec = { personId: personId, name: name || "", about: about || "", enrolledAt: Date.now() };
             try { SexcapadesRuntime.Storage.local.set(SX_DEVICE_PERSON_KEY, JSON.stringify(rec)); } catch (e) { /* session-only */ }
             return rec;
         }
@@ -493,8 +493,9 @@
                     const dp = sxDevicePerson();
                     box.hidden = !1;
                     promote.checked = !0;
+                    if (dp) { Hg.value = dp.name || ""; im.value = dp.about || ""; }
                     text.textContent = dp
-                        ? `This device is enrolled to ${dp.name || "you"} (person ID ${dp.personId}). The new profile links to that person ID — same person, every map, phone and Chromebook — and this device is authenticated for it.`
+                        ? `This device is enrolled to ${dp.name || "you"} (person ID ${dp.personId}). Name and About are pre-filled from the person record; ratings start blank. The new profile is a new snapshot linked to that person ID — same person, every map, phone and Chromebook — and this device is authenticated for it. Edits here stay in this snapshot.`
                         : "This device is not enrolled to a person yet. Creating this profile enrolls this device to its person ID, so later profiles here link to the same person. Already have a profile on another device? Cancel and use Scan or Import (or QR authenticate in that profile) to enroll this device to it instead.";
                     return;
                 }
@@ -573,7 +574,7 @@
             SX_PROFILE_RECORD_LISTS.forEach(e => e[y] = {}), wt[y] = n, rt[y] = i, ot[y] = a, st[y] = r, sxSelfLabels[y] = sxLabels, pz[y] = q, lt[y] = o, ct[y] = s,
             dt[y] = c, ut[y] = p, nt[y] = h, it[y] = g, vpt[y] = d, vht[y] = !1, profileUuids[y] = makeProfileUuid(), sampleProfileFlags[y] = !1,
             profileIdentities[y] = { id: profileUuids[y], personId: (sxDevicePerson() || {}).personId || profileUuids[y], defaultName: n, defaultAbout: h, gender: i.slice(), pronouns: q, defaultsSticky: promoteIdentity },
-            sxDevicePerson() || sxEnrollDevicePerson(profileUuids[y], n), sxAuthenticateNewProfile(profileUuids[y]),
+            sxDevicePerson() || sxEnrollDevicePerson(profileUuids[y], n, h), sxAuthenticateNewProfile(profileUuids[y]),
             sxTouchProfile(y), sxAdoptDraftRatings(y),
             sxAutoSelect(y), sxActivateProfile(y, {
                 blankStart: !0
