@@ -499,5 +499,10 @@ function cap_authenticate(): ?array {
        Write tools still require their own person-level authorization
        semantics (room bind secret, explicit rating authorization,
        ghost confirmation); the scope is not that gate. */
-    return ['kind' => 'oauth', 'subject' => $row['subject'], 'scopes' => CAP_SCOPES];
+    $clientRow = $store['clients'][$row['client_id'] ?? ''] ?? null;
+    return ['kind' => 'oauth', 'subject' => $row['subject'],
+        'client_id' => $row['client_id'] ?? null,
+        'client_name' => is_array($clientRow)
+            ? ($clientRow['client_name'] ?? null) : null,
+        'scopes' => CAP_SCOPES];
 }

@@ -376,7 +376,7 @@ function cap_record_config_event(string $bindingToken, array $config): ?array {
     return cap_store_update('rooms', function (array &$store) use ($bindingToken, $config) {
         cap_prune_rooms($store);
         $binding = $store['bindings'][cap_hash($bindingToken)] ?? null;
-        if (!is_array($binding)) return null;
+        if (!is_array($binding) || ($binding['status'] ?? 'active') !== 'active') return null;
         $roomId = $binding['room_id'];
         if (!isset($store['rooms'][$roomId])
             || $store['rooms'][$roomId]['status'] !== 'open') return null;

@@ -325,6 +325,8 @@
                 skin: m.skin || null, breakout: m.breakout || null,
                 hostProfileUuid: m.hostProfileUuid || null,
                 agendaSig: m.agendaSig || null,
+                facilitator: m.facilitator || null,
+                aiDisconnected: !!m.aiDisconnected,
                 configClientSeq: m.configClientSeq || 0,
                 ts: Date.now()
             }));
@@ -366,6 +368,8 @@
                persisted sig may claim delivery the server never
                accepted (existing room X97W2J, Jason 2026-12-21). */
             agendaSig: null,
+            facilitator: rec.facilitator || null,
+            aiDisconnected: !!rec.aiDisconnected,
             configClientSeq: rec.configClientSeq || 0
         };
         if (mcpExpired(ui.mcp)) {

@@ -245,7 +245,7 @@ function ix_call(string $name, array $args, array $auth): array {
     return cap_store_update('rooms', function (&$store) use ($name,$args,$auth,$owner) {
         cap_prune_rooms($store);
         $binding = $store['bindings'][$owner] ?? null;
-        ix_require($binding && ($binding['subject'] ?? null) === ($auth['subject'] ?? null));
+        ix_require($binding && ($binding['status'] ?? 'active') === 'active' && ($binding['subject'] ?? null) === ($auth['subject'] ?? null));
         $room =& $store['rooms'][$binding['room_id']];
         ix_require(($room['status'] ?? '') === 'open' && cap_room_age_gate_ok($room));
         ix_prune($room);

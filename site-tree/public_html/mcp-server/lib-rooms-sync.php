@@ -228,7 +228,7 @@ function cap_record_visual_event(string $bindingToken, string $skin,
             $bindingToken, $skin, $topicId, $payload) {
         cap_prune_rooms($store);
         $binding = $store['bindings'][cap_hash($bindingToken)] ?? null;
-        if (!is_array($binding)) return null;
+        if (!is_array($binding) || ($binding['status'] ?? 'active') !== 'active') return null;
         $roomId = $binding['room_id'];
         if (!isset($store['rooms'][$roomId])
             || $store['rooms'][$roomId]['status'] !== 'open') return null;
@@ -408,7 +408,7 @@ function cap_record_room_note_event(string $bindingToken, string $skin,
             $bindingToken, $skin, $type, $topicId, $payload) {
         cap_prune_rooms($store);
         $binding = $store['bindings'][cap_hash($bindingToken)] ?? null;
-        if (!is_array($binding)) return null;
+        if (!is_array($binding) || ($binding['status'] ?? 'active') !== 'active') return null;
         $roomId = $binding['room_id'];
         if (!isset($store['rooms'][$roomId])
             || $store['rooms'][$roomId]['status'] !== 'open') return null;
@@ -490,7 +490,7 @@ function cap_record_ghost_event(string $bindingToken, string $skin,
             $bindingToken, $skin, $topicId, $payload) {
         cap_prune_rooms($store);
         $binding = $store['bindings'][cap_hash($bindingToken)] ?? null;
-        if (!is_array($binding)) return null;
+        if (!is_array($binding) || ($binding['status'] ?? 'active') !== 'active') return null;
         $roomId = $binding['room_id'];
         if (!isset($store['rooms'][$roomId])
             || $store['rooms'][$roomId]['status'] !== 'open') return null;
@@ -585,7 +585,7 @@ function cap_record_proposed_topic_event(string $bindingToken, string $skin,
             $bindingToken, $skin, $topic) {
         cap_prune_rooms($store);
         $binding = $store['bindings'][cap_hash($bindingToken)] ?? null;
-        if (!is_array($binding)) return null;
+        if (!is_array($binding) || ($binding['status'] ?? 'active') !== 'active') return null;
         $roomId = $binding['room_id'];
         if (!isset($store['rooms'][$roomId])
             || $store['rooms'][$roomId]['status'] !== 'open') return null;
@@ -689,7 +689,7 @@ function cap_record_speech_event(string $bindingToken, array $payload): ?array {
             $bindingToken, $payload) {
         cap_prune_rooms($store);
         $binding = $store['bindings'][cap_hash($bindingToken)] ?? null;
-        if (!is_array($binding)) return null;
+        if (!is_array($binding) || ($binding['status'] ?? 'active') !== 'active') return null;
         $roomId = $binding['room_id'];
         if (!isset($store['rooms'][$roomId])
             || $store['rooms'][$roomId]['status'] !== 'open') return null;
@@ -924,7 +924,7 @@ function cap_record_tabletop_event(string $bindingToken, array $payload): ?array
     return cap_store_update('rooms', function (array &$store) use ($bindingToken,$payload) {
         cap_prune_rooms($store);
         $binding=$store['bindings'][cap_hash($bindingToken)] ?? null;
-        if (!is_array($binding)) return null;
+        if (!is_array($binding) || ($binding['status'] ?? 'active') !== 'active') return null;
         $roomId=$binding['room_id'];
         if (!isset($store['rooms'][$roomId])||$store['rooms'][$roomId]['status']!=='open') return null;
         $room=&$store['rooms'][$roomId];
@@ -992,6 +992,7 @@ function cap_room_public(array $room, ?int $sinceSeq = null): array {
         'room_id' => $room['room_id'], 'room_code' => $room['room_code'],
         'skin' => $room['skin'], 'agenda' => $room['agenda'],
         'skin_switch' => cap_skin_switch_state($room),
+        'facilitator' => cap_facilitator_public($room['facilitator'] ?? null),
         'adult_only' => cap_is_adult_skin($room['skin'] ?? null),
         'age_gate_attested_18_plus' => !empty($room['age_gate_attested_18_plus']),
         'host_profile_uuid' => $room['host_profile_uuid'],

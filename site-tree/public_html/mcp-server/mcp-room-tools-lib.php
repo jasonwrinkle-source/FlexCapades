@@ -72,8 +72,11 @@ function tool_interaction_write(string $name, array $args, array $auth): array {
 
 function tool_bind_room(string $name, array $args, array $auth): array {
     $bound = cap_bind_room((string)($args['room_code'] ?? ''),
-        (string)($args['bind_secret'] ?? ''), $auth['subject'] ?? null);
+        (string)($args['bind_secret'] ?? ''), $auth['subject'] ?? null,
+        $args['facilitator_name'] ?? null, $auth['client_name'] ?? null);
     $room = $bound['room'];
+    $facilitator = $bound['facilitator'] ?? null;
+    $replaced = $bound['replaced_facilitator'] ?? null;
     /* Primary text carries the exact token too (2026-12-16,
        Gemini): some hosts surface only content text to the
        model, dropping structuredContent, which left the model
@@ -83,6 +86,16 @@ function tool_bind_room(string $name, array $args, array $auth): array {
         'content' => [['type' => 'text',
             'text' => 'Bound to room ' . $room['room_code'] . ' on ' . $room['skin']
                 . ' (' . count($room['agenda']) . ' agenda topics). '
+                . 'You (' . ($facilitator['name'] ?? 'this AI') . ') are now '
+                . 'the room\'s ONE facilitator'
+                . ($replaced !== null
+                    ? ' — you replaced ' . $replaced . ', who is now '
+                      . 'disconnected and can no longer move the phones'
+                    : '')
+                . '; the host phone shows your name as the bound facilitator. '
+                . 'If a later call returns DISCONNECTED, you were replaced or '
+                . 'the host disconnected you: stop facilitating and do not '
+                . 'rebind unless the host copies you a fresh prompt. '
                 . 'room_binding="' . $bound['room_binding'] . '" — copy that exact token '
                 . 'and pass it as room_binding in every show_topic, highlight_reasons and room_status call; '
                 . 'do not read it aloud. Check room_status skin_switch before transitions: if the host switches maps, it says so explicitly and a new room on the new map is required — this room does not migrate. The host phone sees each focus event and '
@@ -92,6 +105,8 @@ function tool_bind_room(string $name, array $args, array $auth): array {
             'room_code' => $room['room_code'], 'skin' => $room['skin'],
             'agenda' => $room['agenda'],
             'host_profile_uuid' => $room['host_profile_uuid'],
+            'facilitator' => $facilitator,
+            'replaced_facilitator' => $replaced,
             'expires_at' => gmdate('c', $room['expires_at']),
         ],
         '_meta' => ['room_binding' => $bound['room_binding']],

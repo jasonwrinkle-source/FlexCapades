@@ -91,7 +91,7 @@
             '<button type="button" class="action-btn primary" data-room-mcp-copy data-room-agent-copy-role="host" data-ui-tooltip="Facilitate this room.">Copy facilitator prompt</button>' +
             '<button type="button" class="action-btn primary" data-room-interview-me data-room-agent-copy-role="host" data-ui-tooltip="Gather your ratings.">Copy interview prompt</button>' +
             '<button type="button" class="action-btn" data-room-mcp-stop' +
-            (ui.mcp && ui.mcp.bindingId && !ui.mcp.stopped ? "" : " hidden") + ">Disconnect chat AI</button>" +
+            (ui.mcp && ui.mcp.bindingId && !ui.mcp.stopped ? "" : " hidden") + " data-ui-tooltip=\"Disconnect the bound AI facilitator. The room and its code stay; copy the prompt to connect another AI.\">Disconnect AI</button>" +
             '<textarea data-room-mcp-fallback hidden readonly rows="6" style="width:100%" aria-label="Chat AI prompt for manual copy"></textarea>' +
             '</div>';
     }

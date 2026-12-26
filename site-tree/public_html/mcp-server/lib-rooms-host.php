@@ -92,6 +92,7 @@ function cap_room_create(array $body): void {
             'current_focus' => null, 'current_reasons' => null,
             'config' => $initialConfig, 'config_seq' => 0, 'config_client_seq' => 0,
             'breakout' => $breakout, 'relay_room' => $relayRoom,
+            'facilitator' => null, 'facilitator_generation' => 0,
         ];
         $store['rooms'][$room['room_id']] = $room;
         return $room;
@@ -110,6 +111,81 @@ function cap_host_close(array &$store, array $room, string $roomId, array $body)
         if (($b['room_id'] ?? '') === $roomId) unset($store['bindings'][$k]);
     }
     return cap_room_public($store['rooms'][$roomId]);
+}
+
+/* Item 28 (Jason, 2026-12-25): ONE facilitator binding per room.
+   The host may copy the facilitator prompt to more than one LLM to
+   switch: the newest bind wins, every older binding is revoked
+   (tombstoned, so the old facilitator's next tool call gets an
+   explicit disconnected status naming who replaced it, not a bare
+   invalid-token error), and the host phone sees who is bound via
+   cap_room_public.facilitator on every poll. Disconnect AI (host
+   action below) revokes the binding and rotates bind_secret so the
+   disconnected AI cannot silently rebind with the old prompt; the
+   room_code itself never advances on switch or disconnect — only
+   Leave room / Start a new room mints a new code. */
+function cap_facilitator_name_sanitize($name, $fallback): string {
+    $name = is_string($name) ? trim(preg_replace('/[\x00-\x1F\x7F]+/u', ' ', $name)) : '';
+    if ($name === '') $name = is_string($fallback) ? trim($fallback) : '';
+    if ($name === '') $name = 'an AI facilitator';
+    return mb_substr($name, 0, 60);
+}
+
+function cap_facilitator_public($facilitator): ?array {
+    if (!is_array($facilitator) || empty($facilitator['name'])) return null;
+    return [
+        'name' => (string)$facilitator['name'],
+        'client_name' => $facilitator['client_name'] ?? null,
+        'bound_at' => isset($facilitator['bound_at'])
+            ? gmdate('c', (int)$facilitator['bound_at']) : null,
+        'generation' => (int)($facilitator['generation'] ?? 0),
+        'replaced_name' => $facilitator['replaced_name'] ?? null,
+    ];
+}
+
+/* Revoke every active binding for a room; returns the prior
+   facilitator display name (newest first) or null. Tombstones keep
+   the room expiry so the disconnected status stays answerable for
+   the life of the room; cap_prune_rooms reaps them with the room. */
+function cap_revoke_room_bindings(array &$store, string $roomId,
+        string $reason, ?string $replacedBy): ?string {
+    $priorName = null; $priorAt = -1;
+    foreach (($store['bindings'] ?? []) as $k => $b) {
+        if (($b['room_id'] ?? '') !== $roomId) continue;
+        if (($b['status'] ?? 'active') !== 'active') continue;
+        $store['bindings'][$k]['status'] = 'revoked';
+        $store['bindings'][$k]['revoked_reason'] = $reason;
+        $store['bindings'][$k]['replaced_by'] = $replacedBy;
+        $store['bindings'][$k]['revoked_at'] = time();
+        if ((int)($b['created_at'] ?? 0) >= $priorAt) {
+            $priorAt = (int)($b['created_at'] ?? 0);
+            $priorName = $b['facilitator_name'] ?? null;
+        }
+    }
+    return $priorName;
+}
+
+/* Disconnect AI (Stager): revoke the facilitator, rotate the bind
+   secret (the old prompt dies), keep the room, its agenda/seats and
+   its room_code exactly as they are. The fresh bind_secret returns
+   to the host phone only, so the next Copy facilitator prompt
+   carries it under the same room code. */
+function cap_host_disconnect_facilitator(array &$store, array $room,
+        string $roomId, array $body): array {
+    $prior = $store['rooms'][$roomId]['facilitator']['name'] ?? null;
+    $revokedName = cap_revoke_room_bindings($store, $roomId,
+        'host_disconnect', null);
+    $newSecret = cap_token(24);
+    $store['rooms'][$roomId]['bind_secret_hash'] = cap_hash($newSecret);
+    $store['rooms'][$roomId]['facilitator'] = null;
+    $store['rooms'][$roomId]['facilitator_generation'] =
+        (int)($store['rooms'][$roomId]['facilitator_generation'] ?? 0) + 1;
+    return cap_room_public($store['rooms'][$roomId]) + [
+        'bind_secret' => $newSecret,
+        'facilitator' => null,
+        'disconnected_facilitator' => $prior ?? $revokedName,
+        'room_code_unchanged' => true,
+    ];
 }
 
 function cap_host_focus(array &$store, array $room, string $roomId, array $body): array {
@@ -760,6 +836,7 @@ function cap_room_host_action(string $action, array $body): void {
                 'error_description' => 'unknown room or bad host_secret'];
         }
         if ($action === 'close') return cap_host_close($store, $room, $roomId, $body);
+        if ($action === 'host_disconnect_facilitator') return cap_host_disconnect_facilitator($store, $room, $roomId, $body);
         if ($action === 'host_skin_switch') return cap_host_skin_switch($store, $room, $roomId, $body);
         if ($action === 'host_focus') return cap_host_focus($store, $room, $roomId, $body);
         if ($action === 'host_comment') return cap_host_comment($store, $room, $roomId, $body);
@@ -815,7 +892,8 @@ function cap_room_host_action(string $action, array $body): void {
         }
         $bound = 0;
         foreach ($store['bindings'] ?? [] as $b) {
-            if (($b['room_id'] ?? '') === $roomId) $bound++;
+            if (($b['room_id'] ?? '') === $roomId
+                && ($b['status'] ?? 'active') === 'active') $bound++;
         }
         return cap_room_public($room) + [
             'events' => array_slice($events, 0, 100),
@@ -840,10 +918,10 @@ function cap_handle_room(array $body): void {
         cap_send_json($code, $r); return;
     }
 
-    if (in_array($action, ['poll', 'ack', 'close', 'host_focus', 'host_comment', 'host_private_ask', 'host_lost_signal', 'host_pulse_signal', 'host_flow_ledger', 'host_breakout_decision', 'host_carryover', 'host_floor', 'host_rating_state', 'host_ghost_state', 'host_config', 'host_tabletop_response', 'host_conversational_counters', 'host_skin_switch'], true)) { cap_room_host_action($action, $body); return; }
+    if (in_array($action, ['poll', 'ack', 'close', 'host_focus', 'host_comment', 'host_private_ask', 'host_lost_signal', 'host_pulse_signal', 'host_flow_ledger', 'host_breakout_decision', 'host_carryover', 'host_floor', 'host_rating_state', 'host_ghost_state', 'host_config', 'host_tabletop_response', 'host_conversational_counters', 'host_skin_switch', 'host_disconnect_facilitator'], true)) { cap_room_host_action($action, $body); return; }
 
     cap_send_json(400, ['error' => 'invalid_action',
-        'error_description' => 'action must be create, poll, ack, host_focus, host_comment, host_private_ask, host_lost_signal, host_pulse_signal, host_flow_ledger, host_breakout_decision, host_carryover, host_floor, host_rating_state, host_ghost_state, host_config, host_tabletop_response, host_conversational_counters, host_skin_switch or close']);
+        'error_description' => 'action must be create, poll, ack, host_focus, host_comment, host_private_ask, host_lost_signal, host_pulse_signal, host_flow_ledger, host_breakout_decision, host_carryover, host_floor, host_rating_state, host_ghost_state, host_config, host_tabletop_response, host_conversational_counters, host_skin_switch, host_disconnect_facilitator or close']);
 }
 
 function cap_room_by_code(array $store, string $code): ?array {
@@ -855,38 +933,93 @@ function cap_room_by_code(array $store, string $code): ?array {
 }
 
 /* bind_room tool: room_code + bind_secret -> opaque room_binding
-   capability (hashed at rest, expires with the room). */
-function cap_bind_room(string $roomCode, string $bindSecret, ?string $subject): array {
+   capability (hashed at rest, expires with the room). Item 28:
+   one facilitator per room — this bind revokes every older binding
+   for the room (the switch), records who bound for the host phone,
+   and leaves the room_code untouched. */
+function cap_bind_room(string $roomCode, string $bindSecret, ?string $subject,
+        $facilitatorName = null, $clientName = null): array {
     $bindingToken = cap_token(32);
+    $name = cap_facilitator_name_sanitize($facilitatorName, $clientName);
+    $client = is_string($clientName) && trim($clientName) !== ''
+        ? mb_substr(trim($clientName), 0, 60) : null;
     return cap_store_update('rooms', function (array &$store) use (
-            $roomCode, $bindSecret, $subject, $bindingToken) {
+            $roomCode, $bindSecret, $subject, $bindingToken, $name, $client) {
         cap_prune_rooms($store);
         $room = cap_room_by_code($store, strtoupper(trim($roomCode)));
         if (!$room || !hash_equals($room['bind_secret_hash'], cap_hash($bindSecret))) {
-            throw new RuntimeException('room not found or bind_secret wrong — ask the host for the current room code and bind secret');
+            throw new RuntimeException('room not found or bind_secret wrong — ask the host for the current room code and bind secret (after Disconnect AI the host must copy a fresh facilitator prompt; the room code does not change)');
         }
         if (!cap_room_age_gate_ok($room)) {
             throw new RuntimeException('this Sex room has no 18+ age-gate attestation; '
                 . 'the host must pass the age gate and create a fresh room');
         }
-        $store['bindings'][cap_hash($bindingToken)] = [
-            'room_id' => $room['room_id'], 'subject' => $subject,
-            'created_at' => time(), 'expires_at' => $room['expires_at'],
+        $roomId = $room['room_id'];
+        $priorName = $store['rooms'][$roomId]['facilitator']['name'] ?? null;
+        $revokedName = cap_revoke_room_bindings($store, $roomId,
+            'replaced', $name);
+        $replacedName = $priorName ?? $revokedName;
+        $generation = (int)($store['rooms'][$roomId]['facilitator_generation'] ?? 0) + 1;
+        $facilitator = [
+            'name' => $name, 'client_name' => $client,
+            'bound_at' => time(), 'generation' => $generation,
+            'replaced_name' => $replacedName,
         ];
-        return ['room_binding' => $bindingToken, 'room' => $room];
+        $store['rooms'][$roomId]['facilitator'] = $facilitator;
+        $store['rooms'][$roomId]['facilitator_generation'] = $generation;
+        $store['bindings'][cap_hash($bindingToken)] = [
+            'room_id' => $roomId, 'subject' => $subject,
+            'created_at' => time(), 'expires_at' => $room['expires_at'],
+            'status' => 'active', 'facilitator_name' => $name,
+            'client_name' => $client, 'generation' => $generation,
+        ];
+        return ['room_binding' => $bindingToken,
+            'room' => $store['rooms'][$roomId],
+            'facilitator' => cap_facilitator_public($facilitator),
+            'replaced_facilitator' => $replacedName];
     });
 }
 
-/* Resolve a room_binding to its room, or null. Read-only. */
+/* Resolve a room_binding to its room, or null. Read-only. A revoked
+   (replaced/disconnected) binding never resolves. */
 function cap_resolve_binding($bindingToken): ?array {
     if (!is_string($bindingToken) || $bindingToken === '') return null;
     $store = cap_store_read('rooms');
     $binding = $store['bindings'][cap_hash($bindingToken)] ?? null;
     if (!is_array($binding) || ($binding['expires_at'] ?? 0) < time()) return null;
+    if (($binding['status'] ?? 'active') !== 'active') return null;
     $room = $store['rooms'][$binding['room_id']] ?? null;
     if (!is_array($room) || ($room['status'] ?? '') !== 'open'
         || ($room['expires_at'] ?? 0) < time()) return null;
     return ['binding' => $binding, 'room' => $room];
+}
+
+/* Explicit disconnected status for a revoked binding (item 28):
+   the old facilitator learns it was replaced/disconnected, by whom,
+   and that it must not rebind unless the host copies it a fresh
+   prompt. Null when the token is not a known revoked binding. */
+function cap_binding_disconnected_message($bindingToken): ?string {
+    if (!is_string($bindingToken) || $bindingToken === '') return null;
+    $store = cap_store_read('rooms');
+    $binding = $store['bindings'][cap_hash($bindingToken)] ?? null;
+    if (!is_array($binding) || ($binding['status'] ?? 'active') === 'active') {
+        return null;
+    }
+    $room = $store['rooms'][$binding['room_id']] ?? null;
+    $code = is_array($room) ? ($room['room_code'] ?? '') : '';
+    if (($binding['revoked_reason'] ?? '') === 'host_disconnect') {
+        return 'DISCONNECTED: the host pressed Disconnect AI and disconnected '
+            . 'you from room ' . $code . '. You are no longer the facilitator; '
+            . 'stop facilitating and do not call room tools with this '
+            . 'room_binding. Do not rebind unless the host copies you a fresh '
+            . 'facilitator prompt.';
+    }
+    return 'DISCONNECTED: you were replaced as facilitator of room ' . $code
+        . ' by ' . ($binding['replaced_by'] ?? 'another AI')
+        . ' — one facilitator binds a room at a time and the newest bind wins. '
+        . 'Stop facilitating and do not call room tools with this '
+        . 'room_binding. Do not rebind unless the host copies you a fresh '
+        . 'facilitator prompt.';
 }
 
 /* show_topic with a binding records a focus event for the host to
@@ -897,7 +1030,7 @@ function cap_record_focus_event(string $bindingToken, string $skin, string $topi
     return cap_store_update('rooms', function (array &$store) use ($bindingToken, $skin, $topicId) {
         cap_prune_rooms($store);
         $binding = $store['bindings'][cap_hash($bindingToken)] ?? null;
-        if (!is_array($binding)) return null;
+        if (!is_array($binding) || ($binding['status'] ?? 'active') !== 'active') return null;
         $roomId = $binding['room_id'];
         if (!isset($store['rooms'][$roomId])
             || $store['rooms'][$roomId]['status'] !== 'open') return null;
@@ -920,7 +1053,7 @@ function cap_record_reason_event(string $bindingToken, string $skin,
             $bindingToken, $skin, $topicId, $mode, $reasons) {
         cap_prune_rooms($store);
         $binding = $store['bindings'][cap_hash($bindingToken)] ?? null;
-        if (!is_array($binding)) return null;
+        if (!is_array($binding) || ($binding['status'] ?? 'active') !== 'active') return null;
         $roomId = $binding['room_id'];
         if (!isset($store['rooms'][$roomId])
             || $store['rooms'][$roomId]['status'] !== 'open') return null;
@@ -937,7 +1070,7 @@ function cap_record_breadcrumb_event(string $bindingToken, string $skin,
             $bindingToken, $skin, $topicId, $breadcrumb) {
         cap_prune_rooms($store);
         $binding = $store['bindings'][cap_hash($bindingToken)] ?? null;
-        if (!is_array($binding)) return null;
+        if (!is_array($binding) || ($binding['status'] ?? 'active') !== 'active') return null;
         $roomId = $binding['room_id'];
         if (!isset($store['rooms'][$roomId])
             || $store['rooms'][$roomId]['status'] !== 'open') return null;

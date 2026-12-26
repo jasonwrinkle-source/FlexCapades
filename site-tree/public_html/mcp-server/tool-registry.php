@@ -189,6 +189,14 @@ function cap_tool_dispatch(string $widgetUri, string $name,
     if (!isset($registry[$name])) {
         throw new RuntimeException('unknown tool: ' . $name);
     }
+    /* Item 28: a replaced/disconnected facilitator gets its explicit
+       disconnected status on ANY room tool, never a bare invalid
+       token and never a silent success through an optional binding. */
+    if (!empty($args['room_binding'])
+            && function_exists('cap_binding_disconnected_message')) {
+        $disconnected = cap_binding_disconnected_message($args['room_binding']);
+        if ($disconnected !== null) throw new RuntimeException($disconnected);
+    }
     $handler = $registry[$name]['handler'];
     return $handler($name, $args, $auth);
 }

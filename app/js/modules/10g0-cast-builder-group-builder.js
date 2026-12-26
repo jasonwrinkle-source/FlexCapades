@@ -77,8 +77,7 @@
             'data-ui-tooltip="Gather your ratings.">' +
             'Copy interview prompt</button>' +
             '<button type="button" class="action-btn" ' +
-            'data-room-mcp-stop hidden>Disconnect chat ' +
-            'AI</button>' +
+            'data-room-mcp-stop hidden data-ui-tooltip="Disconnect the bound AI facilitator. The room and its code stay; copy the prompt to connect another AI.">Disconnect AI</button>' +
             '<textarea data-room-mcp-fallback hidden ' +
             'readonly rows="6" style="width:100%" ' +
             'aria-label="Chat AI prompt for manual ' +
@@ -410,7 +409,7 @@
                     'interview prompt</button>' +
                     '<button type="button" ' +
                     'class="action-btn" data-room-mcp-stop ' +
-                    'hidden>Disconnect chat AI</button>' +
+                    'hidden data-ui-tooltip="Disconnect the bound AI facilitator. The room and its code stay; copy the prompt to connect another AI.">Disconnect AI</button>' +
                     '<textarea data-room-mcp-fallback ' +
                     'hidden readonly rows="6" ' +
                     'style="width:100%" aria-label=' +

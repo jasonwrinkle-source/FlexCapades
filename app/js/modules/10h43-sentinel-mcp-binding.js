@@ -216,7 +216,7 @@
         var bindLine, bindingArg;
         if (opts.serverContract && opts.roomCode) {
             bindLine = "1. First, call bind_room(room_code=\"" + opts.roomCode +
-                "\", bind_secret=\"" + bindingCode + "\"). It returns an opaque room_binding token — keep it and pass it as room_binding in every later call below. Do this before facilitating, and do not read the bind secret aloud.";
+                "\", bind_secret=\"" + bindingCode + "\", facilitator_name=\"<your own name, e.g. ChatGPT, Grok or Gemini>\"). It returns an opaque room_binding token — keep it and pass it as room_binding in every later call below. Do this before facilitating, and do not read the bind secret aloud. ONE facilitator binds this room at a time: your bind replaces any previous facilitator (the host switching AIs), who is disconnected; the host phone shows your facilitator_name as who is bound. If a later call returns DISCONNECTED, you were replaced or the host pressed Disconnect AI — stop facilitating at once and do not rebind unless the host copies you a fresh prompt.";
             bindingArg = "<room_binding token from bind_room>";
         } else {
             bindLine = "1. First, call bind_room with binding_code \"" + bindingCode + "\". Do this before facilitating, and do not read the code aloud.";
@@ -374,7 +374,14 @@
         var focusText = focus
             ? "Current focus: " + topicLabel(focus.topicId) + " (" + focus.topicId + ")."
             : "Current focus: none yet.";
-        var head = m.bound
+        /* Item 28: host sees WHO is bound; one facilitator at a
+           time, a fresh copy/bind switches and disconnects the old. */
+        var fac = m.facilitator;
+        var head = m.aiDisconnected
+            ? "AI disconnected. The room stays open under the same room code — copy the facilitator prompt to connect another AI."
+            : fac && fac.name
+            ? "Facilitator: " + fac.name + " connected and syncing — its show_topic calls move every phone. One facilitator at a time: copy the prompt to another AI to switch (" + fac.name + " disconnects); the room code does not change."
+            : m.bound
             ? "Chat AI connected and syncing — its show_topic calls move every phone."
             : "Waiting for the chat AI to connect. Paste the copied prompt into the chat.";
         if (m.stopped) head = "Chat AI sync stopped" + (m.stopReason ? ": " + m.stopReason : ".");
@@ -431,7 +438,8 @@
             var stopBtn = root.querySelector(
                 "[data-room-mcp-stop]");
             if (stopBtn) stopBtn.hidden = !(ui.mcp &&
-                ui.mcp.bindingId && !ui.mcp.stopped);
+                ui.mcp.bindingId && !ui.mcp.stopped &&
+                !ui.mcp.aiDisconnected);
         });
     }
     // Write a host-phone focus into the canonical MCP room state
@@ -560,6 +568,7 @@
                 serverContract: !!res.bind_secret,
                 afterSeq: 0, timer: null, polling: false, inFlight: false,
                 bound: false, stopped: false, stopReason: "", error: "",
+                facilitator: null, aiDisconnected: false,
                 lastEventAt: null, skin: payload.skin,
                 breakout: payload.breakout || null,
                 hostProfileUuid: payload.host_profile_uuid || null
@@ -708,6 +717,9 @@
         };
         var m = ui.mcp;
         if (m && m.bindingCode && !m.stopped) {
+            /* Re-copy after Disconnect AI: same room, same room
+               code, fresh bind secret already rotated in. */
+            m.aiDisconnected = false;
             setBtnLabel("Copying…");
             return copyTextWithFallback(card, promptText(), fallbackSel, doneMsg, blockedMsg)
                 .then(doneCopy);
@@ -1069,6 +1081,32 @@
                     cueFacilitatorBind("facilitator-bind");
                 m.bound = true;
             }
+            /* Item 28 switch notice: generation change = a new
+               facilitator bound and replaced the old one. Say who
+               won and who disconnected, visibly, once per switch. */
+            if ("facilitator" in res) {
+                var nextFac = res.facilitator || null;
+                var prevFac = m.facilitator || null;
+                var switched = nextFac && (!prevFac ||
+                    Number(nextFac.generation) !==
+                        Number(prevFac.generation));
+                m.facilitator = nextFac;
+                if (nextFac) { m.bound = true; m.aiDisconnected = false; }
+                else if (prevFac && !m.aiDisconnected) {
+                    m.bound = false;
+                }
+                if (switched) {
+                    var replacedName = nextFac.replaced_name ||
+                        (prevFac && prevFac.name) || null;
+                    status(replacedName && replacedName !== nextFac.name
+                        ? "Facilitator switched: " + nextFac.name +
+                          " is now bound and " + replacedName +
+                          " is disconnected. Room code " +
+                          (m.mcpRoomCode || "") + " unchanged."
+                        : "Facilitator connected: " + nextFac.name +
+                          " is bound to this room.");
+                }
+            }
             var events = (Array.isArray(res.events) ? res.events : [])
                 .filter(function (ev) { return ev && Number(ev.seq) > m.afterSeq; })
                 .sort(function (a, b) { return Number(a.seq) - Number(b.seq); });
@@ -1168,6 +1206,60 @@
         window.SX = window.SX || {};
         window.SX.SX_REPORT_HOST_SKIN_SWITCH = reportHostSkinSwitch;
     }
+    /* Item 28 Disconnect AI (Stager): revoke the facilitator on
+       the server and rotate the bind secret, but keep this room,
+       its room code, agenda and seats — the code advances only on
+       Leave room / Start a new room. Polling continues (host sync);
+       the next Copy facilitator prompt reuses this same room with
+       the fresh secret. The disconnected AI gets an explicit
+       DISCONNECTED status on its next tool call and cannot rebind
+       with the old prompt. */
+    function disconnectFacilitator() {
+        var m = ui.mcp;
+        if (!m || !m.bindingId || m.stopped) {
+            status("No chat AI connection to disconnect.", true);
+            return Promise.resolve(null);
+        }
+        var who = (m.facilitator && m.facilitator.name) || "The chat AI";
+        return mcpPost({
+            action: "host_disconnect_facilitator",
+            binding_id: m.bindingId, room_id: m.bindingId,
+            host_secret: m.hostSecret
+        }).then(function (res) {
+            if (ui.mcp !== m) return res;
+            if (!res || res.error || !res.bind_secret) {
+                status("Disconnect failed: " + mcpErrorText(res,
+                    "the room service did not confirm") +
+                    " — " + who + " may still be bound.", true);
+                updateMcpPanel();
+                return res;
+            }
+            m.bindingCode = res.bind_secret;
+            m.facilitator = null;
+            m.bound = false;
+            m.aiDisconnected = true;
+            m.error = "";
+            if (res.room_code) m.mcpRoomCode = res.room_code;
+            persistMcpBinding();
+            updateMcpPanel();
+            status(who + " disconnected. Room code " +
+                (m.mcpRoomCode || "") +
+                " unchanged — copy the facilitator prompt to " +
+                "connect another AI to this same room.");
+            return res;
+        }).catch(function () {
+            if (ui.mcp === m) {
+                status("Disconnect failed: could not reach the " +
+                    "room service — " + who + " may still be bound.", true);
+                updateMcpPanel();
+            }
+            return null;
+        });
+    }
+    if (typeof window !== "undefined") {
+        window.SX = window.SX || {};
+        window.SX.SX_DISCONNECT_FACILITATOR = disconnectFacilitator;
+    }
     function stopMcpBinding(reason) {
         clearMcpBinding();
         ixReset(true);
@@ -1193,7 +1285,8 @@
             applyMcpEvent: applyMcpEvent, mcpExpired: mcpExpired, pollMcpOnce: pollMcpOnce,
             startMcpPolling: startMcpPolling, stopMcpPolling: stopMcpPolling,
             closeMcpBindingServer: closeMcpBindingServer, stopMcpBinding: stopMcpBinding,
-            reportHostSkinSwitch: reportHostSkinSwitch
+            reportHostSkinSwitch: reportHostSkinSwitch,
+            disconnectFacilitator: disconnectFacilitator
         };
     }
     var api = { create: create };

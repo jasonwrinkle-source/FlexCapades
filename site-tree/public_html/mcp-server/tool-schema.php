@@ -243,11 +243,12 @@ function cap_inline_tool_defs(string $widgetUri, array $bindingProp): array {
          '_meta' => ['ui' => ['visibility' => ['model']],
                      'securitySchemes' => tool_security('capades.read')]],
         ['name' => 'bind_room',
-         'description' => 'Bind this conversation to a Capades room the host created on their phone, before facilitating. The person gives you the room_code and bind_secret shown on the host phone. Returns an opaque room_binding: pass it to every show_topic (mandatory before discussing any different topic; outside-agenda topics need no host Allow), room_status, record_rating via the widget, get_ratings and export_receipt (ratings then belong to the host profile partition).',
+         'description' => 'Bind this conversation to a Capades room the host created on their phone, before facilitating. The person gives you the room_code and bind_secret shown on the host phone. ONE facilitator binds a room at a time: binding replaces any previous facilitator (the host switching LLMs by copying the prompt again) — the replaced AI is disconnected and its room_binding stops working with an explicit DISCONNECTED status; if you ever get DISCONNECTED, stop facilitating and do not rebind unless the host copies you a fresh prompt. Pass facilitator_name as your own name (e.g. ChatGPT, Grok, Gemini) so the host phone shows who is bound. Returns an opaque room_binding: pass it to every show_topic (mandatory before discussing any different topic; outside-agenda topics need no host Allow), room_status, record_rating via the widget, get_ratings and export_receipt (ratings then belong to the host profile partition).',
          'inputSchema' => ['type' => 'object',
             'properties' => [
                 'room_code' => ['type' => 'string', 'description' => 'Short room code from the host phone'],
                 'bind_secret' => ['type' => 'string', 'description' => 'Bind secret from the host phone'],
+                'facilitator_name' => ['type' => 'string', 'description' => 'Your own name as the facilitator (e.g. ChatGPT, Grok, Gemini); shown on the host phone as who is bound'],
             ],
             'required' => ['room_code', 'bind_secret']],
          'securitySchemes' => tool_security('capades.write'),

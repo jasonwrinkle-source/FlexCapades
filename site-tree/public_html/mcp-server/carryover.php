@@ -369,7 +369,7 @@ function cap_carryover_answer(string $bindingToken,
         cap_prune_rooms($store);
         $binding = $store['bindings'][cap_hash($bindingToken)]
             ?? null;
-        if (!is_array($binding)) return null;
+        if (!is_array($binding) || ($binding['status'] ?? 'active') !== 'active') return null;
         $roomId = $binding['room_id'];
         if (!isset($store['rooms'][$roomId])) return null;
         $room = &$store['rooms'][$roomId];

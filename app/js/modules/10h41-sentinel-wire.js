@@ -367,10 +367,10 @@
                     return;
                 }
                 if (t.closest("[data-room-mcp-stop]")) {
-                    closeMcpBindingServer();
-                    stopMcpBinding("Chat AI disconnected " +
-                        "by the host. The room itself " +
-                        "stays open.");
+                    /* Item 28: Disconnect AI revokes only the
+                       facilitator; room + code stay. Never close. */
+                    if (window.SX && window.SX.SX_DISCONNECT_FACILITATOR)
+                        window.SX.SX_DISCONNECT_FACILITATOR();
                 }
             });
         }
@@ -1198,8 +1198,8 @@
                 return false;
             }],
             ["[data-room-mcp-stop]", function (ev, t) {
-                closeMcpBindingServer();
-                stopMcpBinding("Chat AI disconnected by the host. The room itself stays open.");
+                if (window.SX && window.SX.SX_DISCONNECT_FACILITATOR)
+                    window.SX.SX_DISCONNECT_FACILITATOR();
             }],
             ["[data-room-private-catchup]", function (ev, t) {
                 sendPrivateCatchup();
