@@ -331,6 +331,23 @@
             /* Re-selecting Discord also cleans up any stale
                LiveKit media left running from before. */
             if (next !== "livekit") stopLiveKitMedia();
+            /* Heal (Jason 2026-12-26): host already on this
+               transport while phones still show the old scope
+               (selected pre-room / missed broadcast) — re-post
+               room info + config so every seat converges. */
+            if (!opts.fromConfig && ui.session &&
+                    ui.session.role === "host") {
+                var hsess = ui.session;
+                if (hsess.info) {
+                    hsess.info.voiceScope = next;
+                    if (hsess.key && hsess.code)
+                        hsess.post("info", hsess.info)
+                            .catch(function () { return null; });
+                }
+                if (typeof ui._forwardConfigToMcp === "function")
+                    ui._forwardConfigToMcp();
+                renderLive(true);
+            }
             return next;
         }
         ui._voiceTransport = next;

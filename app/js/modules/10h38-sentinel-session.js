@@ -425,7 +425,11 @@
                     skin: msg.skin, approval: !!msg.approval,
                     distribution: msg.distribution || "host",
                     sharing: msg.sharing || (this.info && this.info.sharing),
-                    roomCap: msg.roomCap || (this.info && this.info.roomCap)
+                    roomCap: msg.roomCap || (this.info && this.info.roomCap),
+                    voiceScope: msg.voiceScope ||
+                        (this.info && this.info.voiceScope),
+                    discordInvite: msg.discordInvite ||
+                        (this.info && this.info.discordInvite)
                 });
             }
             return;
@@ -441,7 +445,9 @@
                     hostName: msg.hostName, hostPub: msg.hostPub,
                     skin: msg.skin, approval: !!msg.approval,
                     distribution: msg.distribution,
-                    sharing: msg.sharing, roomCap: msg.roomCap
+                    sharing: msg.sharing, roomCap: msg.roomCap,
+                    voiceScope: msg.voiceScope,
+                    discordInvite: msg.discordInvite
                 });
                 return;
             }

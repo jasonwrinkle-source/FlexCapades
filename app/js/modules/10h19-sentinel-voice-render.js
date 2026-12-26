@@ -326,11 +326,17 @@
                 'gap:.6rem;flex-wrap:wrap">' +
                 '<button type="button" class="action-btn" ' +
                 'data-room-discord-join-waiting disabled ' +
-                'data-ui-tooltip="The Discord bot relays the ' +
-                'channel link when it claims the room; this ' +
-                'button becomes the join link then.">' +
-                'Join this Discord channel — waiting for ' +
-                'bot link\u2026</button></span>';
+                'data-ui-tooltip="The bot is not in the ' +
+                'Discord voice channel yet; this button ' +
+                'becomes the join link when the bot joins ' +
+                'and relays the channel link.">' +
+                'Join this Discord channel — bot not in ' +
+                'the channel yet\u2026</button>' +
+                '<span role="status">The bot is not in ' +
+                'the Discord voice channel yet (no channel ' +
+                'assignment relayed). This becomes the join ' +
+                'link when the bot joins and relays it.' +
+                '</span></span>';
         return '<span data-room-discord-join ' +
             'style="display:flex;align-items:center;' +
             'gap:.6rem;flex-wrap:wrap">' +
@@ -405,6 +411,27 @@
        Stager is the one setup home. */
     function voiceSetupHtml(reEnable, omitEnable,
             livekitBridgeHtml, s, showConsent, opts) {
+        /* Audience (Jason 2026-12-26): voice scope is set by
+           the room connection, never switched or configured
+           by guests. In a live room a non-host sees only the
+           room's scope and, on Discord, the join button. */
+        if (s && s.role && s.role !== "host") {
+            var ascope = roomVoiceScope(s);
+            return ' <span data-room-voice-setup ' +
+                'data-room-voice-audience ' +
+                'data-room-voice-scope="' + ascope + '">' +
+                '<span role="status">' +
+                voiceScopeLabel(ascope) + ' for this room' +
+                (ascope === "local"
+                    ? " \u2014 no Discord or LiveKit worker; " +
+                      "local dictation and text still work."
+                    : ascope === "discord"
+                    ? " \u2014 join the channel below."
+                    : " \u2014 the host enables it here.") +
+                '</span>' +
+                (ascope === "discord"
+                    ? discordJoinHtml(s) : "") + '</span>';
+        }
         var remembered = rememberedVoiceHostKey();
         var remember = voiceRememberEnabled();
         var draft = lkSetupDraft();

@@ -513,7 +513,13 @@
                 vtrans0 = vui0._voiceTransport;
             var vds0 = vui0 && vui0._discordState;
             var vinv0 = vui0 && vui0._discordInvite;
-            var vsig = (vsess0 && vsess0.role === "host"
+            var vsig = (vsess0 && vsess0.role !== "host"
+                ? vsess0.code + ":guest:" +
+                  ((vsess0.info && vsess0.info.voiceScope) || "") +
+                  ":" + ((vsess0.info &&
+                      vsess0.info.discordInvite &&
+                      vsess0.info.discordInvite.url) || "")
+                : vsess0 && vsess0.role === "host"
                 ? vsess0.code + ":" +
                   ((vsess0.voice && vsess0.voice.sessionId) || "")
                 : "pre-room") + "|" + (vtrans0 || "local") + "|" +
@@ -539,7 +545,8 @@
                             voiceApi.normalizeVoiceDescriptor(vhost.voice)));
                     voiceSlot.innerHTML = voiceApi.voiceSetupHtml(
                         vlost, !!(vhost && vhost.voice && !vlost),
-                        "", vhost, !!vhost, { stager: true });
+                        "", vsess || vhost, !!vhost,
+                        { stager: true });
                 }
             }
             var b = window.__sxCastBuilderHost || null;

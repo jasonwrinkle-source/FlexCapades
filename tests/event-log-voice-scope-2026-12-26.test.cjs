@@ -162,7 +162,8 @@ assert.strictEqual(api.normalizeRoomConfig({ voice_scope: "zoom" }), null);
   const guestWaiting = { role: "client", admitted: true, me: "g1",
     info: { voiceScope: "discord" } };
   html = render.voiceHtml(guestWaiting, "main");
-  assert(html.includes("Join this Discord channel — waiting for bot link"),
+  assert(html.includes("Join this Discord channel — bot not in the channel yet") &&
+    html.includes("no channel assignment relayed"),
     "button visible (waiting) before bot relays link");
   const guestLocal = { role: "client", admitted: true, me: "g1",
     info: { voiceScope: "local", discordInvite: invite } };
@@ -170,6 +171,21 @@ assert.strictEqual(api.normalizeRoomConfig({ voice_scope: "zoom" }), null);
   assert(html.includes("Local only voice") &&
     !html.includes("Join this Discord channel"),
     "guest sees Local only, no Discord join, despite own device default");
+  /* Audience Stager: no voice controls, room scope only. */
+  html = render.voiceSetupHtml(false, false, "", guestDiscord,
+    false, { stager: true });
+  assert(!html.includes("data-room-voice-transport") &&
+    !html.includes("data-room-voice-service-selector"),
+    "audience sees no voice-scope selector");
+  assert(html.includes('data-room-voice-audience') &&
+    html.includes("Join this Discord channel"),
+    "audience sees room scope + Discord join only");
+  html = render.voiceSetupHtml(false, false, "", guestLocal,
+    false, { stager: true });
+  assert(html.includes("Local only voice") &&
+    !html.includes("Join this Discord channel") &&
+    !html.includes("data-room-voice-transport"),
+    "audience local room: status only, no controls");
   /* Host Session: selector + join button when discord. */
   gui._voiceTransport = "discord"; gui._discordInvite = invite;
   const host = { role: "host", admitted: true, me: "h1", info: {} };

@@ -469,7 +469,7 @@
                             host.voice)));
                 root.innerHTML = api.voiceSetupHtml(lost,
                     !!(host && host.voice && !lost), "",
-                    host, !!host, { stager: true });
+                    sess || host, !!host, { stager: true });
             };
             document.addEventListener("input", function (ev) {
                 if (!stagerRoot(ev) || !ev.target.matches)
