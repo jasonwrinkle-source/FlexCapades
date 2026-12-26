@@ -372,7 +372,10 @@
     var _sentinelReasonRenderApi = _sentinelReasonRender.create({
         esc: esc, fillDiscussedSources: fillDiscussedSources,
             isConsoleOnly: function () { return scope.isConsoleOnly.apply(null, arguments); },
-            undiscussedReasonPicks: undiscussedReasonPicks
+            undiscussedReasonPicks: undiscussedReasonPicks,
+            topicReasonGroups: function (t) { return scope.topicReasonGroups(t); },
+            ownReasonWeights: function (t) { return scope.ownReasonWeights(t); },
+            reasonHighlightKey: function (r) { return scope.reasonHighlightKey(r); }
     });
     var sourcesDisclosureHtml = _sentinelReasonRenderApi.sourcesDisclosureHtml,
         reasonPanelHtml = _sentinelReasonRenderApi.reasonPanelHtml;

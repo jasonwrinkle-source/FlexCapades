@@ -464,3 +464,4 @@ html.sx-drawer-switching .gw-drawer-handle{transition:none!important}
    false). Ratings already write on drag, so returning never
    discards them. */
 #sxSentinelRoom [data-room-review-nav][data-reviewing="true"]{position:sticky;top:0;z-index:30;background:var(--panel,#202521);padding:6px 4px;border-bottom:1px solid var(--line,#3b423d)}
+#sxSentinelRoom [data-room-reason-pole-label]{font-weight:700}

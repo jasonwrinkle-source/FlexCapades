@@ -156,9 +156,15 @@
         var foreign = foreignTopicRecord(topicId);
         if (foreign) topic = foreign.topic;
         var research = topic && topic.research ? topic.research : {};
-        var poleLabels = {};
-        ((topic && topic.poles) || (info && info.poles) || []).forEach(function (pole) {
-            if (pole && pole.key) poleLabels[pole.key] = pole.label || pole.key;
+        var poleLabels = {}, poleColors = {};
+        var POLE_PALETTE = ["#e06c5a", "#5a8fe0", "#57b47e", "#c9a227",
+            "#9a6ee0", "#e08bb8", "#4fb3b3", "#d97b2f"];
+        ((topic && topic.poles) || (info && info.poles) || []).forEach(function (pole, i) {
+            if (pole && pole.key) {
+                poleLabels[pole.key] = pole.label || pole.key;
+                poleColors[pole.key] = pole.color ||
+                    POLE_PALETTE[i % POLE_PALETTE.length];
+            }
         });
         /* One group per distinct pole (Jason 2026-12-19): a
            single-pole topic's reasons may be filed under both
@@ -204,6 +210,8 @@
                     poleKey: canonicalKey,
                     poleLabel: singlePole ? "This Appeals"
                         : (poleLabels[poleKey] || poleKey),
+                    poleColor: poleColors[poleKey] ||
+                        POLE_PALETTE[groups.length % POLE_PALETTE.length],
                     single: !!singlePole,
                     poleAliases: singlePole
                         ? ["self", "this-appeals", "give", "receive",
