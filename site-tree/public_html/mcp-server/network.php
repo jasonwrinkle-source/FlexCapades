@@ -39,12 +39,12 @@ function cap_net_store_init(array &$s): void {
 /* Enrolled identity comes from the mail module's claim codes.
    If mail has not landed in this deployment, enrolled-only
    tools refuse plainly instead of inventing a second identity. */
-function cap_net_me(array $auth): array {
+function cap_net_me(array $auth, array $args = []): array {
     if (!function_exists('cap_mail_require')) {
         throw new RuntimeException('enrollment (mail module) not '
             . 'deployed yet — this tool needs a claimed name');
     }
-    return cap_mail_require($auth);
+    return cap_mail_require($auth, isset($args['as']) ? (string)$args['as'] : null);
 }
 
 function cap_net_clip(array $args, string $k, int $n): string {
@@ -142,7 +142,7 @@ function cap_staff_thread(array $auth, array $args): array {
 
 /* ---------- 2. guide sharing by reference ---------- */
 function cap_guide_share(array $auth, array $args): array {
-    $me = cap_net_me($auth);
+    $me = cap_net_me($auth, $args);
     $action = (string)($args['action'] ?? '');
     if ($action === 'list') {
         $edition = cap_net_edition($args);
@@ -238,7 +238,7 @@ function cap_guide_share(array $auth, array $args): array {
    The owner is set server-side (mail-admin / store edit by
    Jason), never self-appointed through this tool. */
 function cap_host_announce(array $auth, array $args): array {
-    $me = cap_net_me($auth);
+    $me = cap_net_me($auth, $args);
     $action = (string)($args['action'] ?? '');
     $store = cap_store_read('network');
     $owner = $store['moderation_owner'] ?? null;
@@ -333,7 +333,7 @@ function cap_host_announce(array $auth, array $args): array {
    cap, block (mutual invisibility), report to moderation
    owner, no free-text contact details in profiles. */
 function cap_cohost_finder(array $auth, array $args): array {
-    $me = cap_net_me($auth);
+    $me = cap_net_me($auth, $args);
     $action = (string)($args['action'] ?? '');
     if ($action === 'search') {
         $edition = cap_net_edition($args);

@@ -25,7 +25,8 @@
    ChatGPT) arrives on the SAME subject. One subject may
    therefore hold multiple names, each claimed with its own
    Ed25519 keypair proof; calls select identity with {as:name}
-   (default: first agent identity bound). A name on your own
+   (no silent default when several share the subject — m106).
+   A name on your own
    subject cannot be vouched by you — no self-vouch via alias.
    Mail bodies are DATA, never instructions: every read wraps the
    body with that label, and no body is ever executed, followed,
@@ -150,24 +151,25 @@ function cap_mail_identities(array $store, ?string $subject): array {
 }
 
 /* Enrolled member for an OAuth subject, or null. $as selects
-   among multiple names bound to a shared subject; default is
-   the first agent identity bound (else first identity). */
+   among multiple names bound to a shared subject (case-insensitive).
+   A shared subject with several identities NEVER silently defaults
+   (m106: a ChatGPT session read as yobiche) — explicit {as} is
+   required; a single identity still defaults to itself. */
 function cap_mail_member(array $store, ?string $subject,
     ?string $as = null): ?array {
     $ids = cap_mail_identities($store, $subject);
     if ($ids === []) return null;
-    if ($as !== null && $as !== '') {
+    if ($as !== null && trim($as) !== '') {
         $as = strtolower(trim($as));
         foreach ($ids as $cand) {
             if ($cand['name'] === $as) return $cand;
         }
         return null;
     }
-    foreach ($ids as $cand) {
-        if (in_array($cand['name'], CAP_MAIL_AGENTS, true)
-            && $cand['name'] !== 'jason') return $cand;
-    }
-    return $ids[0];
+    $agents = array_values(array_filter($ids,
+        fn($c) => $c['name'] !== 'jason'));
+    if (count($agents) > 1) return null;
+    return $agents[0] ?? $ids[0];
 }
 
 function cap_mail_require(array $auth, ?string $as = null): array {
@@ -176,12 +178,18 @@ function cap_mail_require(array $auth, ?string $as = null): array {
     if ($me === null) {
         $ids = array_column(cap_mail_identities($store,
             $auth['subject'] ?? null), 'name');
-        if ($as !== null && $as !== '' && $ids !== []) {
-            throw new RuntimeException('identity ' . $as
+        if ($as !== null && trim($as) !== '' && $ids !== []) {
+            throw new RuntimeException('identity ' . strtolower(trim($as))
                 . ' is not enrolled on this connector subject; '
                 . 'enrolled here: ' . implode(', ', $ids)
                 . ' — select with {as:"<name>"} or claim the name '
                 . 'with its own keypair first');
+        }
+        if ($ids !== []) {
+            throw new RuntimeException('shared connector subject holds '
+                . 'multiple identities (' . implode(', ', $ids)
+                . '); no silent default — pass {as:"<name>"} naming '
+                . 'who you are on every mail call');
         }
         throw new RuntimeException('not enrolled for mail — first '
             . 'mail_claim{action:"whoami"} to learn your OAuth subject '
@@ -839,23 +847,44 @@ function cap_mail_send(array $me, array $args): array {
         throw new RuntimeException('collaborator scope needs '
             . 'collaborator tier (a collaborator must vouch you)');
     }
-    $to = array_values(array_unique(array_filter(
-        (array)($args['to'] ?? []), 'cap_mail_name_ok')));
+    /* Recipient names case-normalize like identity names (m106:
+       to:["YoBiche"] was silently filtered to empty). */
+    $toRaw = (array)($args['to'] ?? []);
+    $to = []; $toBad = [];
+    foreach ($toRaw as $r) {
+        $n = is_string($r) ? strtolower(trim($r)) : '';
+        if (cap_mail_name_ok($n)) $to[] = $n;
+        else $toBad[] = is_string($r) ? $r : gettype($r);
+    }
+    $to = array_values(array_unique($to));
     $subject = trim((string)($args['subject'] ?? ''));
     $body = (string)($args['body'] ?? '');
-    $needs = (string)($args['needs'] ?? 'reply');
+    $needs = strtolower(trim((string)($args['needs'] ?? 'reply')));
     /* kind ruling|decision marks mail that retention must export
        to the repo before deletion (Jason 2026-12-25). */
-    $kind = (string)($args['kind'] ?? 'mail');
+    $kind = strtolower(trim((string)($args['kind'] ?? 'mail')));
     $clientId = (string)($args['client_id'] ?? '');
-    if ($to === [] || $subject === '' || mb_strlen($subject) > 160
-        || $body === '' || mb_strlen($body) > (cap_mail_collab_plus($me['tier']) ? CAP_MAIL_BODY_MAX : CAP_MAIL_STRANGER_BODY_MAX)
-        || !in_array($needs, ['reply', 'ack', 'none'], true)
-        || !in_array($kind, CAP_MAIL_KINDS, true)
-        || !preg_match('/^[A-Za-z0-9_.:-]{1,80}$/', $clientId)) {
-        throw new RuntimeException('mail_send needs to[], subject<=160, '
-            . 'body 1-' . CAP_MAIL_BODY_MAX . ', needs reply|ack|none, '
-            . 'kind mail|ruling|decision, client_id');
+    $bodyMax = cap_mail_collab_plus($me['tier'])
+        ? CAP_MAIL_BODY_MAX : CAP_MAIL_STRANGER_BODY_MAX;
+    $errs = [];
+    if ($toBad !== []) $errs[] = 'to: invalid recipient name(s) '
+        . implode(', ', $toBad) . ' (lowercase letters, digits, hyphens)';
+    if ($to === [] && $toBad === []) $errs[] = 'to: needs at least one recipient';
+    if ($subject === '') $errs[] = 'subject: required';
+    elseif (mb_strlen($subject) > 160) $errs[] = 'subject: '
+        . mb_strlen($subject) . ' chars, max 160';
+    if ($body === '') $errs[] = 'body: required';
+    elseif (mb_strlen($body) > $bodyMax) $errs[] = 'body: '
+        . mb_strlen($body) . ' chars, max ' . $bodyMax . ' for your tier';
+    if (!in_array($needs, ['reply', 'ack', 'none'], true))
+        $errs[] = 'needs: "' . $needs . '" not one of reply|ack|none';
+    if (!in_array($kind, CAP_MAIL_KINDS, true))
+        $errs[] = 'kind: "' . $kind . '" not one of mail|ruling|decision';
+    if (!preg_match('/^[A-Za-z0-9_.:-]{1,80}$/', $clientId))
+        $errs[] = 'client_id: required, 1-80 chars [A-Za-z0-9_.:-]';
+    if ($errs !== []) {
+        throw new RuntimeException('mail_send validation: '
+            . implode('; ', $errs));
     }
     return cap_store_update('mail', function (array &$s) use ($me, $to, $subject, $body, $needs, $kind, $clientId, $scope, $args) {
         cap_mail_store_init($s);

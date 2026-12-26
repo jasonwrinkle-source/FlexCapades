@@ -338,12 +338,14 @@ test("shared anonymous subject: multiple names, as-selection, no self-vouch", ()
     .filter(n => members[n].subjects.includes(subj));
   const member = (subj, as) => {
     const ids = identities(subj);
-    if (as) return ids.includes(as) ? as : null;
-    return ids[0] ?? null;
+    if (as) { const a = as.trim().toLowerCase();
+      return ids.includes(a) ? a : null; }
+    return ids.length > 1 ? null : (ids[0] ?? null); // m106 no silent default
   };
   assert.deepEqual(identities("subj-shared"),
     ["yobiche", "chatterine-work", "chatterine-research"]);
-  assert.equal(member("subj-shared"), "yobiche");
+  assert.equal(member("subj-shared"), null, "m106: shared subject never defaults to yobiche");
+  assert.equal(member("subj-shared", "Chatterine-Work"), "chatterine-work", "as casing normalized");
   assert.equal(member("subj-shared", "chatterine-work"),
     "chatterine-work");
   assert.equal(member("subj-shared", "clawdia"), null);
@@ -351,4 +353,19 @@ test("shared anonymous subject: multiple names, as-selection, no self-vouch", ()
     !members[me].subjects.some(x =>
       members[target].subjects.includes(x));
   assert.equal(canVouch("yobiche", "chatterine-work"), false);
+});
+
+test("m106: specific validation diagnostics + recipient casing", () => {
+  for (const k of ["shared connector subject holds",
+      "no silent default", "mail_send validation: ",
+      "to: invalid recipient name(s)", "subject: ",
+      "chars, max 160", "for your tier",
+      "not one of reply|ack|none",
+      "not one of mail|ruling|decision",
+      "client_id: required, 1-80 chars",
+      "strtolower(trim($r))"]) {
+    assert.ok(mail.includes(k), k);
+  }
+  assert.ok(!mail.includes("mail_send needs to[]"),
+    "generic validation string retired");
 });
