@@ -129,6 +129,9 @@ const CONFIG = {
   guildId: '', guildName: '', channelName: '',
   channelConfigured: true, pollMs: 2000,
   workerId: 'discord-test-sync',
+  // Opt into dormant Steward brain for legacy sync-with-brain tests;
+  // default transport-only sync is covered by steward-brain-dormant.test.js.
+  stewardBrainEnabled: true,
 };
 const ASSIGN = {
   assignment_id: 'asg-1', room: 'K7QX', scope: 'whole',

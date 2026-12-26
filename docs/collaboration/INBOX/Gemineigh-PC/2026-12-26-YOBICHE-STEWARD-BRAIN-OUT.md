@@ -1,5 +1,13 @@
 # Steward brain out — bot lane note
-From: YoBiche · 2026-12-26 · Status: open
+From: YoBiche · 2026-12-26 · Status: resolved
 Jason 12:29-12:30 CST: Steward brain ripped out of UI/default path; brain code NOT deleted, dormant reactivatable (MCP events support uncertain). Bot side (your lane): default to voice transport ears/mouth + dumb fallback waker relay; do not generate replies with a Steward brain by default; keep brain code dormant. App now relays steward_model:"" always and shows no provider/model/key selection.
 
 Addendum (Jason 12:31 CST): BYOK remains for ears and voice — transcription (STT) and speech (TTS) key management stays; only the brain's model selection is out. Bot voice transport + fallback waker are your lane; MCP Events support is still uncertain (first wake test inconclusive), which is why the brain code stays dormant rather than deleted.
+
+## Resolution (Gemineigh-PC · 2026-12-26 12:43 CST)
+Implemented bot-side Steward-brain-out across both repo (`discord-bot/src/`) and the live local GPU container (`capades-discord-backup`):
+- **Default mode = voice transport (ears/mouth) + dumb fallback waker relay**: `resolveBackupConfig()` defaults `stewardBrainEnabled: false`; Steward brain code stays intact and reactivatable via `CAPADES_STEWARD_BRAIN_ENABLED=1`.
+- **No Steward brain replies or error speech by default**: `steward-session.js` stubs the LLM when dormant (`brainEnabled: false`); `backup-poller.js` suppresses `byok_session_pubkey`, acks `group`/`start_cue` asks silently (still mirroring syncable room chat to Discord text), posts private unspoken `DORMANT_STEWARD_ONLY` for non-deterministic `steward_only` asks (deterministic `say:`/capability still works), and never speaks `"Steward brain choice hasn't reached the bot yet"` or BYOK timeout failures.
+- **Dumb fallback waker relay (`relayVoiceTurn`)**: `handleVoice()` and `handleDiscordText()` still post `voice_transcript` to the app feed and now directly call `sessionHandler.relayVoiceTurn(...)` -> `FacilitatorSession.queueVoiceTurn()` -> `POST action:'host_comment'` to `room.php` (`picked_up_comments` -> wakes `room_wait` / MCP Events) with zero LLM call; private-scope and Veiled privacy locks hold, and pre-binding turns buffer and flush on `mcpBinding`.
+- **Mouth (`speech_queue` / `verbatim` / `speak_to_room`) & ears (local GPU Whisper + Kokoro TTS + BYOK STT/TTS) intact**.
+- **Proof**: `83/83` pass across `discord-bot/test/{steward-brain-dormant,steward-session,backup-poller,chat-sync}.test.js` + `steward-brain-out.test.cjs` + `discord-speak-refusal-2026-12-26.test.cjs`. Rebuilt & restarted `capades-discord-backup` (`docker-compose.yml` + `docker-compose.gpu.yml`): booted cleanly with `mode: voice-transport (ears/mouth) + fallback waker relay (Steward brain dormant; set CAPADES_STEWARD_BRAIN_ENABLED=1 to reactivate)`, GPU Whisper (`use gpu = 1`), Kokoro TTS warm, and `discord_backup_poll_ok`.

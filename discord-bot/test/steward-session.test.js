@@ -12,6 +12,9 @@ const CTX = () => ({
   mcpBinding: null, stewardModel: null,
 });
 const quiet = () => {};
+// Opt into the dormant Steward brain for brain-path tests; default
+// dormant behavior is verified in steward-brain-dormant.test.js.
+const BRAIN_ENV = { CAPADES_STEWARD_BRAIN_ENABLED: '1' };
 
 test('real session core loads; verbatim collects spoken lines', async () => {
   const handler = createStewardSessionHandler({ env: {}, log: quiet });
@@ -31,7 +34,7 @@ test('real session core loads; verbatim collects spoken lines', async () => {
 });
 
 test('no LLM configured and no BYOK model: unavailable (null)', async () => {
-  const handler = createStewardSessionHandler({ env: {}, log: quiet });
+  const handler = createStewardSessionHandler({ env: BRAIN_ENV, log: quiet });
   const ctx = CTX();
   const r = await handler.answerAsk(ctx, {
     id: 'g1', seat_id: 'seat-1', audience: 'group',
@@ -43,7 +46,7 @@ test('no LLM configured and no BYOK model: unavailable (null)', async () => {
 test('livekit-inference provider is ignored, never loaded', async () => {
   const logs = [];
   const handler = createStewardSessionHandler({
-    env: { CAPADES_LLM_PROVIDER: 'livekit-inference',
+    env: { ...BRAIN_ENV, CAPADES_LLM_PROVIDER: 'livekit-inference',
       CAPADES_LLM_URL: 'https://example.invalid/v1' },
     log: (...a) => logs.push(a.join(' ')) });
   assert.equal(handler.llmConfigured, false);
@@ -52,7 +55,7 @@ test('livekit-inference provider is ignored, never loaded', async () => {
 
 test('group answer spoken via collector; steward_only never collected', async () => {
   const handler = createStewardSessionHandler({
-    env: { CAPADES_LLM_URL: 'https://llm.example/v1' },
+    env: { ...BRAIN_ENV, CAPADES_LLM_URL: 'https://llm.example/v1' },
     log: quiet,
     deps: {
       // Real session core, fake brain: makeLlm is the only seam.
@@ -82,7 +85,7 @@ test('start_cue opens the room through the session core', async () => {
   const handler = createStewardSessionHandler({
     // MCP pointed at a dead local port: widget surfacing must fail
     // soft in-session, and tests must never hit the real endpoint.
-    env: { CAPADES_LLM_URL: 'https://llm.example/v1',
+    env: { ...BRAIN_ENV, CAPADES_LLM_URL: 'https://llm.example/v1',
       CAPADES_MCP_URL: 'http://127.0.0.1:9/mcp' },
     log: quiet,
     deps: { ...realCore(),
@@ -104,7 +107,7 @@ test('start_cue opens the room through the session core', async () => {
 });
 
 test('host BYOK: request posted, result ask resolves the turn', async () => {
-  const handler = createStewardSessionHandler({ env: {}, log: quiet });
+  const handler = createStewardSessionHandler({ env: BRAIN_ENV, log: quiet });
   const ctx = CTX();
   const requests = [];
   handler.setByokPoster((c, req) => requests.push(req));
@@ -170,7 +173,7 @@ test('direct Steward: capability + explicit say speak in steward voice', async (
 
 test('BYOK partial: sentences speak live, none repeated', async () => {
   const live = [];
-  const handler = createStewardSessionHandler({ env: {}, log: quiet,
+  const handler = createStewardSessionHandler({ env: BRAIN_ENV, log: quiet,
     onLateSpeak: async (text, ctx, line) =>
       live.push({ text, voice: line.voice }) });
   const ctx = CTX();
@@ -204,7 +207,7 @@ test('BYOK partial: sentences speak live, none repeated', async () => {
 
 test('streamed playback does not hold chain; long clause streams', async () => {
   const live = [];
-  const handler = createStewardSessionHandler({ env: {}, log: quiet,
+  const handler = createStewardSessionHandler({ env: BRAIN_ENV, log: quiet,
     onLateSpeak: (text, ctx, line) => {
       live.push(text); line.onEnqueued?.();
       return new Promise(() => {}); // playback never ends
@@ -248,7 +251,7 @@ test('streamed playback does not hold chain; long clause streams', async () => {
 
 test('BYOK partial punctuation mismatch does not double-speak', async () => {
   const live = [];
-  const handler = createStewardSessionHandler({ env: {}, log: quiet,
+  const handler = createStewardSessionHandler({ env: BRAIN_ENV, log: quiet,
     onLateSpeak: async (text, ctx, line) =>
       live.push({ text, voice: line.voice }) });
   const ctx = CTX();
@@ -278,7 +281,7 @@ test('BYOK partial punctuation mismatch does not double-speak', async () => {
 
 test('opening sentence first_unit tracks partial, not whole llm', async () => {
   const live = [];
-  const handler = createStewardSessionHandler({ env: {}, log: quiet,
+  const handler = createStewardSessionHandler({ env: BRAIN_ENV, log: quiet,
     onLateSpeak: async (text, ctx, line) => {
       live.push(text); line.onEnqueued?.(); } });
   const ctx = CTX();
@@ -310,7 +313,7 @@ test('opening sentence first_unit tracks partial, not whole llm', async () => {
 
 test('BYOK repost: new id, old result ignored, per-turn progress',
   async () => {
-  const handler = createStewardSessionHandler({ env: {}, log: quiet });
+  const handler = createStewardSessionHandler({ env: BRAIN_ENV, log: quiet });
   const ctx = CTX(); ctx.turnSeq = 7;
   const requests = [];
   handler.setByokPoster((c, req) => requests.push(req));
@@ -349,7 +352,7 @@ test('BYOK repost: new id, old result ignored, per-turn progress',
 });
 
 test('superseded queued turn skipped, chain freed', async () => {
-  const handler = createStewardSessionHandler({ env: {}, log: quiet });
+  const handler = createStewardSessionHandler({ env: BRAIN_ENV, log: quiet });
   const ctx = CTX();
   const requests = [];
   handler.setByokPoster((c, req) => requests.push(req));
@@ -382,7 +385,7 @@ test('superseded queued turn skipped, chain freed', async () => {
 test('topic reaches voice turns and ctx updates (23:52)', async () => {
   const systems = [];
   const handler = createStewardSessionHandler({
-    env: { CAPADES_LLM_URL: 'https://llm.example/v1',
+    env: { ...BRAIN_ENV, CAPADES_LLM_URL: 'https://llm.example/v1',
       CAPADES_MCP_URL: 'http://127.0.0.1:9/mcp' },
     log: quiet,
     deps: { ...realCore(),
@@ -417,7 +420,7 @@ test('topic reaches voice turns and ctx updates (23:52)', async () => {
 
 test('host ack model/thinking ride timing, cleared per turn',
   async () => {
-  const handler = createStewardSessionHandler({ env: {}, log: quiet });
+  const handler = createStewardSessionHandler({ env: BRAIN_ENV, log: quiet });
   const ctx = CTX();
   const requests = [];
   handler.setByokPoster((c, req) => requests.push(req));

@@ -86,14 +86,21 @@ export function createStewardSessionHandler({
       'typed asks get the plain unavailable answer');
     return null;
   }
+  // Jason 2026-12-26 12:29-12:31 CST: Steward brain out of default
+  // path (kept dormant, reactivatable via CAPADES_STEWARD_BRAIN_ENABLED=1).
+  // Default mode is voice transport (ears/mouth) + dumb fallback waker
+  // relay to room.php; BYOK for STT/TTS remains separate and active.
+  const brainEnabled = /^(1|true|yes|on)$/i.test(
+    String(env.CAPADES_STEWARD_BRAIN_ENABLED || '').trim()
+  );
   const inferenceProvider =
     env.CAPADES_LLM_PROVIDER === 'livekit-inference';
-  if (inferenceProvider)
+  if (brainEnabled && inferenceProvider)
     log('discord_backup_llm_inference_ignored',
       'CAPADES_LLM_PROVIDER=livekit-inference is not used on the ' +
       'Discord backup (no LiveKit deps/minutes); set CAPADES_LLM_URL ' +
       'or rely on host BYOK');
-  const llmConfigured = !!env.CAPADES_LLM_URL && !inferenceProvider;
+  const llmConfigured = brainEnabled && !!env.CAPADES_LLM_URL && !inferenceProvider;
   // Never let makeLlm reach for the LiveKit SDK from this process.
   const llmEnv = { ...env };
   if (inferenceProvider) delete llmEnv.CAPADES_LLM_PROVIDER;
@@ -120,7 +127,9 @@ export function createStewardSessionHandler({
       roomUrl: env.CAPADES_ROOM_API_URL ||
         'https://capades.io/mcp/room.php',
       stt: async () => { throw new Error('stt_not_configured'); },
-      llm: core.makeLlm(llmEnv),
+      llm: brainEnabled
+        ? core.makeLlm(llmEnv)
+        : async () => { throw new Error('steward_brain_dormant'); },
       // Voice-tagged identity TTS: the session core already
       // chooses facilitator vs steward per line (Selene/Ashley
       // on LiveKit); carry that choice through the collector
@@ -327,6 +336,7 @@ export function createStewardSessionHandler({
   }
 
   return {
+    brainEnabled,
     llmConfigured,
     setByokPoster(fn) { byokPoster = fn; },
     turnProgress(ctx, turnSeq) {
@@ -353,6 +363,28 @@ export function createStewardSessionHandler({
       const entry = ensure(ctx);
       return serialized(entry,
         () => entry.session.speakVerbatim(verbatim));
+    },
+    // Dumb fallback waker relay (Jason 2026-12-26): posts heard Discord
+    // voice / Discord text straight to room.php (host_comment ->
+    // picked_up_comments -> wakes room_wait & fires MCP Events) with
+    // zero Steward-brain LLM generation. Private & Veiled locks held.
+    relayVoiceTurn(ctx, { name = '', text = '', anonymous = false,
+      veiled = false, source = 'voice' } = {}) {
+      if (!ctx || String(ctx.scope || '').startsWith('private-'))
+        return { ok: false, reason: 'private_scope' };
+      if (veiled === true)
+        return { ok: false, reason: 'veiled_refused' };
+      const clean = String(text || '').trim().slice(0, 500);
+      if (!clean) return { ok: false, reason: 'empty' };
+      const entry = ensure(ctx);
+      const speaker = anonymous ? '' : String(name || 'a participant').slice(0, 80);
+      entry.session.queueVoiceTurn(speaker, clean, !!anonymous);
+      log('discord_backup_waker_relay', ctx.room, ctx.scope,
+        'source:' + String(source || 'voice'),
+        'binding:' + (entry.session.mcpBinding ? 'set' : 'pending'),
+        `chars:${clean.length}`);
+      return { ok: true, relayedToRoom: !!entry.session.mcpBinding,
+        queued: !entry.session.mcpBinding };
     },
     async answerAsk(ctx, ask) {
       const entry = ensure(ctx);
@@ -381,6 +413,10 @@ export function createStewardSessionHandler({
           .test(ask.text || '') ||
          /\b(?:can|could|are you able to)\b[^.?!]{0,40}\b(?:speak|talk|use your voice)\b/i
           .test(ask.text || ''));
+      if (!brainEnabled && !deterministicSteward) {
+        return { ok: true, dormant: true, answerText: null,
+          speechText: null, spokenLines: [] };
+      }
       if (!deterministicSteward && !llmConfigured &&
           !/^byok:/.test(String(model || ''))) {
         // Plain log so the next live break names itself:

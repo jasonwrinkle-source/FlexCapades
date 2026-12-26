@@ -11,6 +11,9 @@ const CONFIG = {
   url: DEFAULT_VOICE_TOKEN_URL, channelId: 'chan-1',
   guildId: '', guildName: '', channelName: '',
   channelConfigured: true, pollMs: 2000, workerId: 'discord-test-1',
+  // Opt into the dormant Steward brain for these legacy brain-path tests;
+  // default transport-only behavior is covered by steward-brain-dormant.test.js.
+  stewardBrainEnabled: true,
 };
 const ASSIGN = {
   assignment_id: 'asg-1', room: 'K7QX', scope: 'whole',
@@ -68,6 +71,8 @@ function makePoller({ polls, handler = null, failTypedPosts = 0,
 test('config: defaults, channel selector forms, https enforced', () => {
   const off = resolveBackupConfig({});
   assert.equal(off.enabled, false);
+  assert.equal(off.stewardBrainEnabled, false,
+    'Steward brain is dormant by default');
   assert.equal(off.url, 'https://capades.io/hosted/api/voice-token.php');
   assert.equal(off.pollMs, 120);
   assert.equal(off.channelConfigured, false);

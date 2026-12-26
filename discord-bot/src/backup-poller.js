@@ -65,6 +65,10 @@ export const UNAVAILABLE_STEWARD_ONLY =
   "brain choice hasn't reached the bot. Re-pick the Steward " +
   'brain in Voice controls, then ask again. ' +
   'Your question was not relayed.';
+export const DORMANT_STEWARD_ONLY =
+  'Steward is in voice-transport mode (no separate Steward ' +
+  'brain). Speak in Discord or type to the room to reach ' +
+  'the facilitator.';
 
 const TYPED_ID_RE = /^[A-Za-z0-9_.:-]{1,80}$/;
 const SCOPE_RE = /^(whole|group-[A-Za-z0-9_.:-]{1,40}|private-[A-Za-z0-9_.:-]{1,64})$/;
@@ -199,6 +203,9 @@ export function resolveBackupConfig(env = {}) {
     env.DISCORD_CHANNEL_NAME || '').trim();
   const pollMs = Math.max(100,
     Math.floor(Number(env.CAPADES_BACKUP_POLL_MS)) || BACKUP_POLL_MS);
+  const stewardBrainEnabled = /^(1|true|yes|on)$/i.test(
+    String(env.CAPADES_STEWARD_BRAIN_ENABLED || '').trim()
+  );
   const baseId = String(env.CAPADES_WORKER_ID || 'discord-backup')
     .replace(/[^A-Za-z0-9_.:-]/g, '-').slice(0, 40);
   return {
@@ -212,6 +219,7 @@ export function resolveBackupConfig(env = {}) {
     channelConfigured: !!channelId ||
       (!!channelName && (!!guildId || !!guildName)),
     pollMs,
+    stewardBrainEnabled,
     workerId: `${baseId}-${process.pid}-${Date.now().toString(36)}`,
   };
 }
@@ -967,6 +975,31 @@ export class DiscordBackupPoller {
       this.onVoiceChoice?.({
         facilitator: a.facilitator_voice || null,
         steward: a.steward_voice || null });
+    // Steward brain dormant by default (Jason 2026-12-26 12:29-12:31 CST):
+    // transport-only (ears/mouth) + dumb fallback waker relay. Keep brain
+    // code dormant & reactivatable via CAPADES_STEWARD_BRAIN_ENABLED=1.
+    if (!this.brainEnabled() && !CONTROL_AUDIENCES.has(audience)) {
+      if (audience === 'group' || audience === 'start_cue') {
+        this.log('discord_backup_ask_dormant_acked', ctx.room, ctx.scope,
+          'audience:' + audience);
+        if (id) this.queueTypedAskAck(ctx, id);
+        return { ok: true, dormantBrain: true, audience };
+      }
+      if (audience === 'steward_only') {
+        const deterministic =
+          /^\s*(?:please\s+)?(?:say\b|announce\b|tell\s+(?:the\s+)?(?:room|everyone|group)\b|speak\s*[.!]?\s*$)/i
+            .test(norm.text || '') ||
+          /\b(?:can|could|are you able to)\b[^.?!]{0,40}\b(?:speak|talk|use your voice)\b/i
+            .test(norm.text || '');
+        if (!deterministic) {
+          this.log('discord_backup_steward_only_dormant', ctx.room, ctx.scope);
+          this.queueTypedAnswers(ctx, [{
+            id, seat_id: seatId, audience: 'steward_only',
+            answerText: DORMANT_STEWARD_ONLY, relayed: false }]);
+          return { ok: true, dormantBrain: true, audience };
+        }
+      }
+    }
     // Dialog interrupt (Jason 2026-12-22): a new whole-room
     // message cuts off whatever is currently being spoken
     // instead of queueing behind a long reply. Steward-alone
@@ -1304,6 +1337,22 @@ export class DiscordBackupPoller {
         `chars:${text.length}`,
         `waited_ms:${Date.now() - pend.firstAt}`,
         `coalesce_ms:${Date.now() - pend.firstAt}`);
+      if (!this.brainEnabled()) {
+        // Voice-transport + dumb fallback waker relay (Jason 2026-12-26):
+        // forward heard speech straight to room.php (host_comment) so
+        // room_wait / MCP Events wake the facilitator; never invoke a
+        // Steward brain or speak an "unavailable" error line.
+        this.onInterrupt?.('voice_barge_in');
+        const relayed = this.sessionHandler?.relayVoiceTurn?.(pend.ctx, {
+          name: pend.name || 'a participant', text,
+          anonymous: false, source: 'voice' }) || null;
+        this.flushTypedAnswers().catch(() => {});
+        pend.waiters.forEach(w =>
+          w({ ok: true, coalesced: true, dormantBrain: true,
+            relayedToRoom: !!relayed?.relayedToRoom,
+            fragments: pend.texts.length }));
+        return;
+      }
       const ask = {
         id: 'voice-' + Date.now().toString(36) + '-' +
           Math.random().toString(36).slice(2, 8),
@@ -1403,11 +1452,22 @@ export class DiscordBackupPoller {
       this.log('discord_chat_sync_posted', ctx.room,
         ctx.scope, `chars:${clean.length}`,
         `posted:${flushed.posted}`);
+    if (!this.brainEnabled()) {
+      const relayed = this.sessionHandler?.relayVoiceTurn?.(ctx, {
+        name: display, text: clean, anonymous: false,
+        source: 'discord' }) || null;
+      return { ok: true, dormantBrain: true,
+        relayedToRoom: !!relayed?.relayedToRoom };
+    }
     const r = await this.handleAsk(ctx, {
       id: askId, seat_id: seatId, audience: 'group',
       text: clean, voice: false, origin: 'discord',
       name: display, speaker_name: display });
     return { ok: true, ...r };
+  }
+
+  brainEnabled() {
+    return this.config?.stewardBrainEnabled === true;
   }
 
   activeWholeCtx() {

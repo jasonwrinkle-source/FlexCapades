@@ -2135,13 +2135,16 @@ async function startDiscordBackup() {
   }, 5000);
   selfHeal.unref?.();
   console.log('discord backup claiming transport=discord assignments; ' +
-    (sessionHandler
-      ? (sessionHandler.llmConfigured
-        ? 'typed brain: CAPADES_LLM_URL (+ host BYOK)'
-        : 'typed brain: host BYOK only (CAPADES_LLM_URL unset); ' +
-          'other typed asks get the plain unavailable answer')
-      : 'no steward session core; typed asks get the plain ' +
-        'unavailable answer, verbatim still speaks'));
+    (!config.stewardBrainEnabled
+      ? 'mode: voice-transport (ears/mouth) + fallback waker relay ' +
+        '(Steward brain dormant; set CAPADES_STEWARD_BRAIN_ENABLED=1 to reactivate)'
+      : sessionHandler
+        ? (sessionHandler.llmConfigured
+          ? 'typed brain: CAPADES_LLM_URL (+ host BYOK)'
+          : 'typed brain: host BYOK only (CAPADES_LLM_URL unset); ' +
+            'other typed asks get the plain unavailable answer')
+        : 'no steward session core; typed asks get the plain ' +
+          'unavailable answer, verbatim still speaks'));
 }
 
 // Chat sync in: Discord text -> room. Only the resolved
