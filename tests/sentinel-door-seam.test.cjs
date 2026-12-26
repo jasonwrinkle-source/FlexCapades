@@ -117,9 +117,9 @@ test("seam 2 door: guest limit on a staged roster", () => {
   assert.equal(gate.reason, "guest-limit");
 });
 
-test("seam 2 door: admissionGate requires a named profile on a roster", () => {
+test("seam 2 door: admissionGate requires a named profile only with approval on", () => {
   stagedStub = [{ profileUuid: uuid(1) }];
-  const s = { role: "host", code: "K7QX", info: null,
+  const s = { role: "host", code: "K7QX", info: { approval: true },
               me: "host-seat", hostId: "host-seat",
               members: {
                 a: { admitted: false, profileUuid: uuid(1),
@@ -156,4 +156,36 @@ test("seam 2: bundle order and room re-exports unchanged", () => {
                    [5, 25, 100].map(door.guestLimit));
   assert.equal(room.DOOR_HEARTBEAT_MS, 30000);
   assert.equal(room.FREE_JOINERS, 5);
+});
+
+test("default room: staged roster alone never holds a phone joiner (Jason 2026-12-25 21:35)", () => {
+  stagedStub = [{ profileUuid: uuid(1) }, { profileUuid: uuid(2) }];
+  const s = { role: "host", code: "K7QX", info: { approval: false },
+              me: "host-seat", hostId: "host-seat",
+              members: {
+                "host-seat": { admitted: true, profileUuid: uuid(1), name: "Jason" },
+                phone: { admitted: false, profileUuid: uuid(9),
+                         name: "Guest", authority: "none" },
+              } };
+  const gate = door.admissionGate(s, "phone", false);
+  assert.equal(gate.roster, true);
+  assert.equal(gate.guest, true);
+  assert.equal(gate.allowed, true, "guest joins straight in");
+  assert.equal(gate.manual, false, "no manual admit step");
+  stagedStub = [];
+});
+
+test("default room: duplicate same-profile device joins straight in", () => {
+  stagedStub = [{ profileUuid: uuid(1) }];
+  const s = { role: "host", code: "K7QX", info: { approval: false },
+              me: "host-seat", hostId: "host-seat",
+              members: {
+                "host-seat": { admitted: true, profileUuid: uuid(1), name: "Jason" },
+                phone: { admitted: false, profileUuid: uuid(1),
+                         name: "Jason", authority: "none" },
+              } };
+  const gate = door.admissionGate(s, "phone", false);
+  assert.equal(gate.allowed, true);
+  assert.equal(gate.manual, false);
+  stagedStub = [];
 });

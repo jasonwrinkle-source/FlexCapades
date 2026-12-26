@@ -260,27 +260,26 @@
         });
         var known = m.profileUuid && loadProfileDevices()[m.profileUuid];
         var protectedId = same || (gate.roster && !gate.guest) || !!(known && known.length);
-        /* Default rooms admit straight in (Jason 2026-12-25):
-           approval/enrollment/named gates apply ONLY when the
-           host explicitly enabled admission approval — or the
-           room carries a staged roster, which is not a default
-           room (roster rooms require membership, host-approved
-           guest exception). An
-           unenrolled seat still carries no host authority —
-           relay moderation checks are server-side. One
-           exception is identity, not admission: a second seat
-           claiming a profile UUID already admitted, without
-           enrollment proof, waits in every room — otherwise
-           anyone with the room code could duplicate (and
-           speak/rate as) a person already inside. Enrolled
-           same-profile devices still sync as one seat. */
+        /* Default rooms admit straight in (Jason 2026-12-25,
+           reaffirmed 21:35 after a live regression): approval/
+           enrollment/named gates apply ONLY when the host
+           explicitly enabled admission approval. A staged
+           roster is NOT a gate — Stager profiles are adopted
+           into every room, so roster-as-gate made every
+           default room hold phone joiners waiting with no
+           admit control in sight. A second device claiming
+           an already-admitted profile UUID likewise joins
+           straight in and syncs as that person (last device
+           to rate wins); it still carries no host authority —
+           relay moderation checks are server-side. Room-cap
+           fullness remains the only default wait. */
         var approvalOn = !!(s.info && s.info.approval);
-        var gated = approvalOn || gate.roster;
+        var gated = approvalOn;
         if (gated && gate.allowed && (gate.roster || same) && (!UUID_RE.test(m.profileUuid || "") || m.unnamed ||
                 m.consoleOnly || isGenericRoomName(m.name) || m.name === "(joining…)")) {
             gate.allowed=false; gate.reason="named-profile-required";
         }
-        if (((gated && protectedId) || same) && gate.allowed && m.authority !== "enrolled" &&
+        if (gated && protectedId && gate.allowed && m.authority !== "enrolled" &&
                 !(m.deviceFp && m.authority === "new-device")) {
             gate.allowed=false; gate.reason="enrollment-required";
         }

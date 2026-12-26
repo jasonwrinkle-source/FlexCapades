@@ -38,7 +38,7 @@
             '<details class="sentinel-disclosure" data-room-create-box><summary>Room options</summary>' +
             '<div data-group-room-options></div>' +
             '<p class="safety-hint" data-room-agenda-summary></p>' +
-            '<label class="safety-pre-item" title="Off: open rooms admit to capacity; roster guests still need host approval either way."><input type="checkbox" data-room-approval> <span>Host approves each joiner first</span></label>' +
+            '<label class="safety-pre-item" title="Off (default): everyone with the code joins straight in up to capacity. On: joiners wait until you admit them in Stager."><input type="checkbox" data-room-approval> <span>Host approves each joiner first</span></label>' +
             '<label class="safety-pre-item" title="Off: opt-in sharing with host &amp; facilitator only. Ratings are private by default either way — joining never shares them."><input type="checkbox" data-room-everyone> <span>Allow opt-in sharing with whole group</span></label>' +
             '</details>' +
             /* ONE visible Stager section (Jason,

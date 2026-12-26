@@ -69,7 +69,7 @@
                visible drawer text (Jason, 2026-12-21); code, key
                phrase and link stay visible — they are the info. */
             headerHtml += '<p class="safety-hint" data-ui-tooltip="' +
-                esc((s.info.approval ? "Joiners wait for approval. " : "Roster guests require host approval. Open rooms admit up to capacity. ") +
+                esc((s.info.approval ? "Joiners wait for approval. " : "Open rooms admit up to capacity, no approval needed. ") +
                 "Client profiles relay to the host by default (agenda topics) and load here; participants may go private/Veil or share wider with " +
                 (roomShareCeiling(s.info) === "group" ? "the whole group." : "the host only.")) +
                 '">Room code <strong style="font-size:1.4em">' + esc(s.code) + '</strong> · ' +

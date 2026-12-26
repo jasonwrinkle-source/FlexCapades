@@ -328,7 +328,7 @@
                     ? "<strong>Room full at " + esc(info.roomCap.cap) + ".</strong> " +
                       "You can join the waiting line at the door; the host admits you if a slot opens or the cap rises. Nobody already in is kicked out."
                     : info.approval ? "The host approves each joiner before they take part."
-                               : "Open rooms admit up to capacity. Roster guests need host approval.") +
+                               : "Open rooms admit up to capacity — no host approval needed.") +
                 " Room details appear after you are admitted.</p>" +
                 ((info.expectedGroup && info.expectedGroup.length)
                     ? '<label class="safety-field"><span data-ui-tooltip="Confirms your seat; an ID mismatch warns — nothing merges.">Expected group — I am joining as</span>' +
@@ -533,7 +533,7 @@
             self._joinedOnce = true; self.admitted = false;
             s.admitted = false;
             s.waitingReason = s.info.roomCap && s.info.roomCap.full
-                ? "room-full" : "approval";
+                ? "room-full" : (s.info.approval ? "approval" : null);
             /* No optimistic admission and no profile relay while
                waiting: the host admit envelope opens the room. */
             s.startPolling();
@@ -541,7 +541,8 @@
             status((s.waitingReason === "room-full"
                 ? "Room full at " + ((s.info.roomCap || {}).cap || 5) +
                   " — you are waiting at the door. The host can admit you if a slot opens or the cap rises; you can leave any time."
-                : "Waiting for the host to admit you…") +
+                : s.info.approval ? "Waiting for the host to admit you…"
+                : "Joining the room…") +
                 (discordPrompt
                     ? " Discord voice is selected — use the " +
                       "Join Discord voice prompt above."
