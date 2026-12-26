@@ -178,8 +178,8 @@ assert.strictEqual(api.normalizeRoomConfig({ voice_scope: "zoom" }), null);
     !html.includes("data-room-voice-service-selector"),
     "audience sees no voice-scope selector");
   assert(html.includes('data-room-voice-audience') &&
-    html.includes("Join this Discord channel"),
-    "audience sees room scope + Discord join only");
+    !html.includes("Join this Discord channel"),
+    "audience Stager: room scope only, join lives in Session");
   html = render.voiceSetupHtml(false, false, "", guestLocal,
     false, { stager: true });
   assert(html.includes("Local only voice") &&
@@ -203,6 +203,8 @@ assert.strictEqual(api.normalizeRoomConfig({ voice_scope: "zoom" }), null);
     "Stager host control keeps Local/Discord/LiveKit selector");
   assert(html.includes("Join this Discord channel"),
     "host Session carries Discord join button");
+  assert(!stagerHtml.includes("Join this Discord channel"),
+    "host Stager has no duplicate Join Discord button");
 
   /* Host switch path pins: guest broadcast + config forward. */
   const livekit = read("app/js/modules/10h15-sentinel-livekit.js");

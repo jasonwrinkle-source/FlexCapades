@@ -122,8 +122,13 @@ test("Fix 2: Join Discord voice button persists invite across refreshes and show
         livekitVoiceChoice: () => ""
     });
 
-    // Before invite ever arrives, shows waiting notice rather than blank emptiness
-    const pendingHtml = api.voiceSetupHtml(false, false, "", { role: "host" }, false);
+    // Join button's one home is Session (Jason 2026-12-26
+    // 14:15); Stager setup carries no duplicate.
+    const stagerHtml = api.voiceSetupHtml(false, false, "", { role: "host" }, false);
+    assert.doesNotMatch(stagerHtml, /data-room-discord-join/);
+    // Before invite ever arrives, Session shows waiting notice
+    const hostSess = { role: "host", info: { voiceScope: "discord" } };
+    const pendingHtml = api.voiceHtml(hostSess, "controls");
     assert.match(pendingHtml, /data-room-discord-join-waiting/);
 
     // After refresh with cached sxDiscordInvite.v1 in localStorage, restores active Join Discord voice button
@@ -133,7 +138,7 @@ test("Fix 2: Join Discord voice button persists invite across refreshes and show
         roomCode: "ABCD",
         ts: Date.now()
     });
-    const restoredHtml = api.voiceSetupHtml(false, false, "", { role: "host" }, false);
+    const restoredHtml = api.voiceHtml(hostSess, "controls");
     assert.match(restoredHtml, /data-room-discord-join-btn/);
     assert.match(restoredHtml, /https:\/\/discord\.gg\/restored123/);
 });

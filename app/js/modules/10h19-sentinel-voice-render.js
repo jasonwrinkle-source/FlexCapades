@@ -383,7 +383,7 @@
        a guest only after they joined the room from a QR that
        carried voice=discord (Discord selected on the host).
        Dismissing it, or joining without the QR, leaves the
-       Stager Join Discord voice button above as the fallback
+       Session Join Discord button as the fallback
        — that button is kept, not replaced. */
     function discordQrPromptHtml(s) {
         var p = ui._discordQrPrompt;
@@ -411,8 +411,8 @@
                   'data-room-discord-qr-join-btn href="' +
                   esc(url) + '" target="_blank" ' +
                   'rel="noopener">Join this Discord channel</a>'
-                : '<span>Ask the host for the Join ' +
-                  'Discord voice button in Stager.</span>') +
+                : '<span>Use the Join Discord ' +
+                  'button in Session.</span>') +
             '<button type="button" class="action-btn" ' +
             'data-room-discord-qr-dismiss>Not now</button>' +
             '</section>';
@@ -479,11 +479,13 @@
             '<span data-room-voice-discord-guidance ' +
             'role="status" data-ui-tooltip="Typed asks ' +
             'and steering still work in this app.">' +
-            'Join the Discord voice channel — Steward ' +
-            'hears/speaks there.' +
+            'Discord voice channel — Steward ' +
+            'hears/speaks there. Join button lives ' +
+            'in Session (one in the app, Jason ' +
+            '2026-12-26 14:15).' +
             (showConsent
                 ? voiceConsentHostHtml(s, "discord") : "") +
-            '</span>' + discordJoinHtml(s) + '</span>';
+            '</span></span>';
     }
     /* Voice setup + selectors live in Stager (Jason,
        2026-12-22: setup and selector together, both in
@@ -508,11 +510,9 @@
                     ? " \u2014 no Discord or LiveKit worker; " +
                       "local dictation and text still work."
                     : ascope === "discord"
-                    ? " \u2014 join the channel below."
+                    ? " \u2014 join from Session."
                     : " \u2014 the host enables it here.") +
-                '</span>' +
-                (ascope === "discord"
-                    ? discordJoinHtml(s) : "") + '</span>';
+                '</span></span>';
         }
         var remembered = rememberedVoiceHostKey();
         var remember = voiceRememberEnabled();
