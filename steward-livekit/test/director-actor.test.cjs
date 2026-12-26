@@ -26,8 +26,23 @@ const { llmConfig } = require("../src/providers");
   assert.match(systems[0], /wrap this topic/);
   assert.match(r.speechText, /Pressing on cost/);
   assert.equal(r.tools[0].tool, "highlight_reasons");
-  assert.ok(mcpCalls.some(([t]) => t === "record_note"),
-    "transcript flows back as MCP-readable record");
+  /* Transcript relay (voice-before-bind, 2026-12-21):
+     participant words queue for host_comment and flush when
+     the MCP binding lands; no record_note call. */
+  assert.ok(s.voiceQueue.some((q) => q.text === "audio" && q.source === "voice"),
+    "transcript queued for flagship record");
+  const relayed = [];
+  s.fetchImpl = async (url, opts) => {
+    relayed.push(JSON.parse(opts.body));
+    return { ok: true, status: 200,
+      json: async () => ({ ok: true }) };
+  };
+  s.setMcpBinding({ binding_id: "bind-1",
+    host_secret: "test-secret" });
+  await new Promise((r) => setTimeout(r, 20));
+  assert.ok(relayed.some((b) => b.action === "host_comment" &&
+    b.text === "audio"),
+    "transcript flows back as host_comment on bind");
   assert.ok(s.steering.every((n) => n.applied));
   // Escalation: worker holds floor, flagship line verbatim.
   reply = "[[ESCALATE]]";

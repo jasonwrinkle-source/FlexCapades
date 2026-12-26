@@ -447,9 +447,14 @@ test("duplicate typed ask acks clear server-side", async () => {
 test("php lease/ack/veiled pins", () => {
   const fs = require("node:fs");
   const path = require("node:path");
-  const php = fs.readFileSync(path.join(__dirname,
-    "../../site-tree/public_html/hosted/api/voice-token.php"),
-    "utf8");
+  /* Voice-token family: endpoint + libs (carves moved
+     repend/ack/fetch into voice-token-lib.php and
+     voice-typed-asks-lib.php). Same pins. */
+  const php = ["voice-token.php", "voice-token-lib.php",
+    "voice-typed-asks-lib.php"].map((f) => fs.readFileSync(
+    path.join(__dirname,
+      "../../site-tree/public_html/hosted/api/" + f),
+    "utf8")).join("\n");
   const pollAt = php.indexOf("assignment_poll");
   const decryptAt = php.indexOf("Decrypt BEFORE claiming");
   const claimAt = php.indexOf("claimed_at = :now", decryptAt);
@@ -468,9 +473,11 @@ test("php lease/ack/veiled pins", () => {
   assert.match(php, /typed_answers_ack/);
   assert.match(php, /function ackTypedAnswers/);
   assert.match(php, /function clearTypedAsks/);
-  const fetchBody = php.slice(
-    php.indexOf("function fetchTypedAnswers"),
-    php.indexOf("$now = time();"));
+  const fetchAt = php.indexOf("function fetchTypedAnswers");
+  const fetchEnd = php.indexOf("\nfunction ", fetchAt);
+  const fetchBody = php.slice(fetchAt,
+    fetchEnd > fetchAt ? fetchEnd : undefined);
+  assert.ok(fetchBody.length > 100, "fetchTypedAnswers body found");
   assert.ok(!fetchBody.includes(
     "DELETE FROM voice_typed_answers"),
     "fetch does not delete before routing");

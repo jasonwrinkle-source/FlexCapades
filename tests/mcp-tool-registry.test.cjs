@@ -25,8 +25,10 @@ const port = 18941 + Math.floor(Math.random() * 400);
    verified byte-identical tools/list against fresh main before and
    after Phase 2. Any description, schema, order or security-scheme
    change must update this pin deliberately. */
+/* Updated 2026-12-25: 49 tools (+room_wait), 86663 bytes;
+   bind_room description carries facilitator_name/switch rules. */
 const TOOLS_LIST_SHA256 =
-  "15ecf85282a506b4a505f66de3af10119d76dc30a3672233107e70d4033dc437";
+  "f2fcc5739108a50c555372c9833d84e437b68c205616833d8afad5a46db2390c";
 const ORDER = [
   "interaction_write", "interaction_events", "mail_claim", "mail_send",
   "mail_inbox", "mail_read", "mail_ack", "mail_thread", "gap_report",
@@ -37,7 +39,7 @@ const ORDER = [
   "show_topic", "speak_to_room", "answer_private_ask", "flow_ledger",
   "director_steer", "tabletop_panel", "tabletop_choice", "tabletop_dice",
   "record_breadcrumb", "record_note", "record_meta_feedback",
-  "record_rating", "list_topics", "bind_room", "room_status",
+  "record_rating", "list_topics", "bind_room", "room_status", "room_wait",
   "update_room_config", "highlight_reasons", "propose_rating",
   "propose_topic", "get_ratings", "breakout_decision", "carryover_status",
   "answer_parked_question", "export_receipt",
@@ -70,8 +72,8 @@ for (const name of ORDER) {
   assert.strictEqual(rows, 1, `registry row once: ${name}`);
 }
 assert.strictEqual(
-  (schema.match(/\['name' => '[a-z_]+',/g) || []).length, 24,
-  "24 inline definitions in tool-schema.php");
+  (schema.match(/\['name' => '[a-z_]+',/g) || []).length, 25,
+  "25 inline definitions in tool-schema.php (+room_wait echo bridge)");
 
 async function rpc(method, params) {
   const r = await fetch(`http://127.0.0.1:${port}/mcp-server/mcp.php`, {

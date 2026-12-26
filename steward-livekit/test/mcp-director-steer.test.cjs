@@ -6,13 +6,21 @@ const assert = require("node:assert");
 const fs = require("node:fs");
 const path = require("node:path");
 const root = path.join(__dirname, "..", "..");
-const mcp = fs.readFileSync(path.join(root,
-  "site-tree/public_html/mcp-server/mcp.php"), "utf8");
-const lib = fs.readFileSync(path.join(root,
-  "site-tree/public_html/mcp-server/lib.php"), "utf8");
+/* MCP family: endpoint + schema + registry + room tools;
+   lib family: lib.php + lib-rooms-*.php (carves). */
+const mcp = ["mcp.php", "tool-schema.php", "tool-registry.php",
+  "mcp-room-tools-lib.php", "mcp-helpers-lib.php"].map((f) =>
+  fs.readFileSync(path.join(root,
+    "site-tree/public_html/mcp-server/" + f), "utf8")).join("\n");
+const lib = fs.readdirSync(path.join(root,
+    "site-tree/public_html/mcp-server"))
+  .filter((f) => /^lib(-.*)?\.php$/.test(f)).sort()
+  .map((f) => fs.readFileSync(path.join(root,
+    "site-tree/public_html/mcp-server/" + f), "utf8")).join("\n");
 assert.match(mcp, /'name' => 'director_steer'/);
-assert.match(mcp, /'director_steer' => 'capades\.write'/);
-assert.match(mcp, /tool_director_steer\(\$name, \$args, \$auth\)/);
+assert.match(mcp, /'director_steer' => \['scope' => 'capades\.write'/);
+assert.match(mcp, /function tool_director_steer\(string \$name, array \$args, array \$auth\)/);
+assert.match(mcp, /'handler' => 'tool_director_steer'/);
 assert.match(mcp, /cap_director_steer\(\(string\)\$room\['room_code'\]/,
   "room stamped from binding, never caller-supplied");
 assert.match(lib, /function cap_director_steer/);

@@ -126,9 +126,10 @@ test("worker: private concurrency cap degrades plainly", async () => {
 });
 
 test("php: private_start contract pins", () => {
-  const php = fs.readFileSync(path.join(__dirname, "..", "..",
-    "site-tree", "public_html", "hosted", "api", "voice-token.php"),
-    "utf8");
+  const php = ["voice-token.php", "voice-token-lib.php",
+    "voice-typed-asks-lib.php"].map((f) => fs.readFileSync(
+    path.join(__dirname, "..", "..", "site-tree", "public_html",
+      "hosted", "api", f), "utf8")).join("\n");
   for (const pin of ["private_start", "private_stop",
       "private_consent_required", "private_veiled_refused",
       "private_concurrent_cap", "private_start_rate_cap",

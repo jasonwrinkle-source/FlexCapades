@@ -159,8 +159,19 @@ room.setVoiceRemember(false, "", dev);
 assert.strictEqual(room.rememberedVoiceHostKey(dev), "", "opt-out removes stored key");
 assert.ok(![...dev._map.values()].some((v) => /livekit|secret/i.test(v)),
   "no LiveKit secret in device storage");
-assert.match(room.voiceSetupHtml(plainHost), /Remember host voice key on this device/);
-assert.match(room.voiceSetupHtml(plainHost), /(Set up voice|Regenerate host key) with your LiveKit/);
+/* LiveKit setup (remember-key row) renders only when LiveKit
+   is the selected transport; local-only is the default
+   (2026-12-23). Current signature:
+   voiceSetupHtml(reEnable, omitEnable, bridgeHtml, s, ...). */
+room._ui._voiceTransport = "livekit";
+assert.match(room.voiceSetupHtml(false, false, "", plainHost),
+  /Remember host voice key on this device/);
+assert.match(room.voiceSetupHtml(false, false, "", plainHost),
+  /Set up LiveKit voice/);
+assert.match(room.voiceSetupHtml(true, false, "", plainHost),
+  /Regenerate host key with your LiveKit/);
+/* Keep LiveKit selected: facilitator bridge queue below also
+   refuses under local-only/Discord transports. */
 
 // Facilitator voice bridge: speak_to_room queue/chunks/dedupe,
 // bridge UI, agent-cap publish path, broker TTS (results-only),
