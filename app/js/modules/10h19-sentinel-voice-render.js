@@ -627,8 +627,17 @@
             '<strong>Steward: voice transport</strong> ' +
             'Ears and mouth for the facilitator, plus ' +
             'fallback wake relay. No separate brain, ' +
-            'provider, model, or key — the facilitator ' +
-            'is the one AI in the room.</span>';
+            'provider or model — the facilitator ' +
+            'is the one AI in the room. BYOK keys ' +
+            'still serve ears (transcription) and ' +
+            'voice (speech). ' +
+            '<button type="button" class="action-btn" ' +
+            'data-room-steward-byok-manage ' +
+            'data-ui-tooltip="Add, replace, or clear ' +
+            'provider keys in the shared ai-keys ' +
+            'broker — for transcription and speech, ' +
+            'not a Steward brain.">Manage AI key' +
+            '</button></span>';
         if (!STEWARD_MODELS) return "";
         var cur = stewardModelChoice();
         var known = STEWARD_MODELS.some(function (m) {

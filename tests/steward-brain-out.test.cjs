@@ -6,4 +6,5 @@ assert(i>0 && i<render.indexOf('Shared Steward brain'),'transport note returns b
 assert(render.includes('No separate brain'));
 assert(/function stewardModelChoice\(\) \{\s*\/\* Jason 2026-12-26[\s\S]*?return "";\s*\}/.test(live),'default choice no brain');
 assert(live.includes('function handleByokRequest'),'brain code dormant, not deleted');
+assert(render.indexOf('data-room-steward-byok-manage')<render.indexOf('Shared Steward brain'),'Manage AI key kept for STT/TTS');
 console.log('steward-brain-out ok');
