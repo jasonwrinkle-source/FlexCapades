@@ -180,7 +180,7 @@
     var wasOn = guidePlay.on;
     guidePlay.on = false; guidePlay.paused = false;
     guidePlay.stepIdx = -1;
-    if (gwGuideStatus) gwGuideStatus.textContent = guideIsMapTalk() ? "Playback stopped; agenda clock paused. The outline stays queued — Resume clock or a fresh facilitator bind starts it again." : "Playback stopped; agenda clock paused. The guide stays queued — Resume clock or a fresh facilitator bind starts it again.";
+    if (gwGuideStatus) gwGuideStatus.textContent = guideIsMapTalk() ? "Playback stopped; agenda clock paused. The outline stays queued — Resume clock or a fresh Sage bind starts it again." : "Playback stopped; agenda clock paused. The guide stays queued — Resume clock or a fresh Sage bind starts it again.";
     try {
       var room = window.SX && window.SX.sxSentinelRoom;
       if (room && typeof room.pauseAgendaClock === "function")

@@ -459,7 +459,7 @@
                 }
                 s.decisionState.amendments.push({
                     id: randId("amd"), text: text,
-                    name: "facilitator proposal",
+                    name: "Sage proposal",
                     anonymous: false, status: "proposed",
                     at: new Date().toISOString() });
                 breakoutDecisionChanged();

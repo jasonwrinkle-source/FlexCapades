@@ -131,7 +131,7 @@ test("server: persistent record lifecycle via php", () => {
       'group_id'=>$g['group_id'],'host_key'=>$c['host_key']]);
     assert($done['next_meeting']['place'] === "Chili's");
     cap_lg_action(['action'=>'lg_park','group_id'=>$g['group_id'],
-      'member_key'=>'seat-bbb','text'=>'after?','to'=>'facilitator']);
+      'member_key'=>'seat-bbb','text'=>'after?','to'=>'Sage']);
     $parked = cap_lg_action(['action'=>'lg_parked',
       'group_id'=>$g['group_id'],'member_key'=>'seat-aaa']);
     assert(count($parked['parked']) === 1);

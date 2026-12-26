@@ -18,14 +18,14 @@ test("private cards have no broadcast action, markup or voice path",()=>{
     const card={kind:"question",id:"A",title:"<img>",text:"test",revision:1,status:"open",rows:[],released:[]};
     const x={session:s,code:"code",cards:{party:[],recipient:[card]}};
     assert.doesNotMatch(ctx.ixContent(x),/<img>|data-ix-action="party"/);
-    assert.match(ctx.ixContent(x),/data-ix-action="facilitator"/);
+    assert.match(ctx.ixContent(x),/data-ix-action="Sage"/);
     x.cards={party:[card],recipient:[]};
     assert.match(ctx.ixContent(x),/data-ix-action="party"/);
     s.veil=true;
     assert.doesNotMatch(ctx.ixContent(x),/data-ix-action="party"/);
     assert.doesNotMatch(functions,/speak_to_room|localStorage|sessionStorage|console\.|room_status|host_comment|host_tabletop_response/);
 });
-test("whole room, subgroup and changed facilitator each require fresh enrollment",async()=>{
+test("whole room, subgroup and changed Sage each require fresh enrollment",async()=>{
     const {ctx,s}=fixture();
     ctx.ixLocal={session:s,group:null,authority:"host"};
     assert.ok(ctx.ixAllowed(s));

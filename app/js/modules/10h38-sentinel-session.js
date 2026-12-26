@@ -769,8 +769,8 @@
             this.pauseState = { paused: !!(msg && msg.paused),
                 at: (msg && msg.at) || Date.now() };
             status(this.pauseState.paused
-                ? "Paused — the facilitator holds its place. Say \"go on\" or tap Resume when ready."
-                : "Resumed — the facilitator recaps its last point, then continues.");
+                ? "Paused — the Sage holds its place. Say \"go on\" or tap Resume when ready."
+                : "Resumed — the Sage recaps its last point, then continues.");
             renderLive(true);
             return;
         },
@@ -913,10 +913,10 @@
                     })) return;
             this.roomMessages.push({
                 clientId: msg.clientId || null,
-                name: "Facilitator", text: ftText,
+                name: "Sage", text: ftText,
                 facilitator: true,
                 at: msg.at || Date.now() });
-            pushCaption(ftText, "Facilitator",
+            pushCaption(ftText, "Sage",
                 msg.clientId || null);
             if (this.roomMessages.length > 50) {
                 this.roomMessages =
@@ -1356,7 +1356,7 @@
             } else if (msg.action === "focus" || msg.action === "reasons" ||
                        msg.action === "visual" ||
                        msg.action === "floor") {
-                // Scoped control: only my subgroup's facilitator
+                // Scoped control: only my subgroup's Sage
                 // moves my phone; other subgroups are untouched.
                 var ownGroup = ownBreakoutGroup(this);
                 if (!ownGroup || ownGroup.id !== msg.groupId ||
@@ -1495,7 +1495,7 @@
         },
         "tabletop": function (env, msg) {
             var m;
-            // DM panel/choice/dice from host/facilitator only.
+            // DM panel/choice/dice from host/Sage only.
             // Seat items arrive pairwise sealed to this device;
             // party items room-sealed. Anyone else is dropped.
             var tGroup = breakoutActive(this) ? ownBreakoutGroup(this) : null;

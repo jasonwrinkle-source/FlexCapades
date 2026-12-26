@@ -260,7 +260,7 @@
                 }
                 status("Tagged influential in your pole selection, on your own profile. Your rating did not move, and the tap was not sent anywhere." +
                     (discussedEver ? "" :
-                        " It has not been discussed yet — use Signal Steward only if you want the facilitator told."));
+                        " It has not been discussed yet — use Signal Steward only if you want the Sage told."));
             }
         }
         if (ok) { updateReasonPanel(true); refreshPoleTipReasons(); }

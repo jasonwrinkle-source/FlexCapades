@@ -574,7 +574,7 @@
         }
         if (kind === "ai") {
             return decide(true, "move-room",
-                "facilitator controls the agenda; advance moves " +
+                "Sage controls the agenda; advance moves " +
                 "every seat at once");
         }
         if (kind === "timer" || kind === "system") {
@@ -590,8 +590,8 @@
                 "host brings every phone back to the live topic");
         }
         return decide(true, "suggest",
-            "host suggests the move to the facilitator; " +
-            "the facilitator decides");
+            "host suggests the move to the Sage; " +
+            "the Sage decides");
     }
     /* Three-layer Previous/Next/Return-Live: tap = local review
        for everyone; long-press host = suggest that move to the
@@ -660,7 +660,7 @@
     function reviewNavGestureHints(actor) {
         var host = agendaActorKind(actor) === "host";
         var press = host
-            ? "long-press suggests to the facilitator"
+            ? "long-press suggests to the Sage"
             : "long-press signals the room";
         return {
             previous: "Tap: review previous locally · " + press,

@@ -339,7 +339,7 @@ function isVanillaSkin($skin) {
 }
 function vanillaSkinOrFail($skin) {
     if (!isVanillaSkin($skin)) {
-        vfail(403, 'Facilitator voice is not available for this map.',
+        vfail(403, 'Sage voice is not available for this map.',
             ['code' => 'vanilla_law_refused']);
     }
 }
@@ -426,7 +426,7 @@ function mintAgentCapability($db, $dataDir, $sessionId, $scope,
     $capTtl = max(120, min(3600,
         intval($tenant['capability_ttl_seconds'] ?? 900)));
     $cap = vB64u(random_bytes(32));
-    $storedName = storedDisplayName($dataDir, 'Facilitator');
+    $storedName = storedDisplayName($dataDir, 'Sage');
     $enc = encryptVoiceSecret($dataDir, $cap);
     if ($storedName === null || $enc === null) return null;
     $stmt = $db->prepare('INSERT INTO voice_capabilities

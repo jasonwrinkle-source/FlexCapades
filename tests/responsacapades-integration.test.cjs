@@ -179,7 +179,7 @@ assert.equal(M.SX_RESPONSA_BRIEF_TEXT(modeRatings, "confidant", { group: true })
 assert.equal(M.SX_RESPONSA_BRIEF_TEXT(modeRatings, "confidant", { shared: true }), "");
 assert.match(M.SX_RESPONSA_BRIEF_TEXT(modeRatings, "confidant", {}), /Confidant mode/);
 assert.match(M.SX_RESPONSA_BRIEF_TEXT(modeRatings, "research", { group: true }),
-  /Facilitator-only/, "group brief labelled facilitator-only");
+  /Sage-only/, "group brief labelled Sage-only");
 // Companion exclusion mirrors Confidant; new topics brief by label.
 const companionRatings = { "responsa:companion:xra0068": 75,
   "responsa:companion:xra0071": -60, "responsa:confidant:xra0066": 50 };
@@ -226,7 +226,7 @@ const roster = M.SX_RESPONSA_ROSTER_BRIEF_TEXT(cast, "research", {});
 assert.match(roster, /HOW THIS GROUP RESPONDS — Research mode/);
 assert.match(roster, /Shared ground — First move: "Offer a starting point" is welcome across Ana, Ben/);
 assert.match(roster, /Facilitation tension — Quiet: Ana welcome "Room to pause"; Ben welcome "Keep momentum"\. Name it; do not average it away\./);
-assert.match(roster, /Facilitator-only/);
+assert.match(roster, /Sage-only/);
 assert.ok(!roster.includes("Time budget"), "single-person topic is not roster ground; confidant excluded");
 assert.equal(M.SX_RESPONSA_ROSTER_BRIEF_TEXT(cast, "confidant", {}), "",
   "confidant never roster");

@@ -37,7 +37,7 @@
             s.myNudge.choice === "topic" && s.myNudge.topicId === shown;
         return '<div data-room-talk-about style="margin:8px 0">' +
             '<button type="button" class="action-btn primary" data-room-suggest-facilitator aria-pressed="' +
-            !!mine + '" data-ui-tooltip="Signal to the facilitator and host that you want to talk about this topic. ' +
+            !!mine + '" data-ui-tooltip="Signal to the Sage and host that you want to talk about this topic. ' +
             'Host and co-host signals weigh more; audience signals count together per topic. Veiled stays anonymous.">' +
             "I want to talk about this</button></div>";
     }
@@ -66,7 +66,7 @@
             '" data-room-nudge-next aria-pressed="' + !!(mine && mine.choice === "next") + '">Next topic</button>' +
             '<button type="button" class="action-btn' + (mine && mine.choice === "wrapup" ? " primary" : "") +
             '" data-room-nudge-wrapup aria-pressed="' + !!(mine && mine.choice === "wrapup") +
-            '" data-ui-tooltip="Private aggregate signal: host and facilitator see only how many want to wrap up, never who.">Wrap up</button>';
+            '" data-ui-tooltip="Private aggregate signal: host and Sage see only how many want to wrap up, never who.">Wrap up</button>';
         if (suggestions.length) {
             html += '<label class="safety-field"><span>Suggest a topic</span>' +
                 '<select data-room-nudge-select>' + suggestions.map(function (q) {
@@ -77,11 +77,11 @@
                 '<button type="button" class="action-btn' + (mine && mine.choice === "topic" ? " primary" : "") +
                 '" data-room-nudge-topic aria-pressed="' + !!(mine && mine.choice === "topic") + '">Suggest</button>';
         }
-        html += '<button type="button" class="action-btn" data-room-repair title="Explicit signal only: counted in aggregate for the facilitator; no name stored with it, nothing inferred.">Say that again / I\'m lost</button>';
+        html += '<button type="button" class="action-btn" data-room-repair title="Explicit signal only: counted in aggregate for the Sage; no name stored with it, nothing inferred.">Say that again / I\'m lost</button>';
         var pausedNow = !!(s.pauseState && s.pauseState.paused);
         html += pausedNow
-            ? '<button type="button" class="action-btn primary" data-room-resume data-ui-tooltip="Resume: facilitator recaps its last point in one line, then continues. Host may resume over any pause.">Resume — go on</button>'
-            : '<button type="button" class="action-btn" data-room-pause data-ui-tooltip="Pause the facilitator mid-thought to think; it holds its place and the clocks hold. Or say pause while holding Hold to talk.">Pause</button>';
+            ? '<button type="button" class="action-btn primary" data-room-resume data-ui-tooltip="Resume: Sage recaps its last point in one line, then continues. Host may resume over any pause.">Resume — go on</button>'
+            : '<button type="button" class="action-btn" data-room-pause data-ui-tooltip="Pause the Sage mid-thought to think; it holds its place and the clocks hold. Or say pause while holding Hold to talk.">Pause</button>';
         if (pausedNow) html += '<span class="safety-hint">Paused — thinking time is not silence.</span>';
         if (mine) html += '<button type="button" class="action-btn" data-room-nudge-clear>Clear my nudge</button>';
         html += '</div><div data-room-nudge-tally>' + nudgeTallyHtml(s) + "</div></div>";
@@ -113,7 +113,7 @@
             (consent.audience === "private" ? " selected" : "") + '>Private — share nothing</option>';
         if (s.role !== "host") {
             audienceOptions += '<option value="host"' +
-                (consent.audience === "host" ? " selected" : "") + '>Host &amp; facilitator only</option>';
+                (consent.audience === "host" ? " selected" : "") + '>Host &amp; Sage only</option>';
         }
         if (ceiling === "group") {
             audienceOptions += '<option value="group"' +
@@ -133,7 +133,7 @@
             '<button type="button" class="action-btn" data-room-share-revoke' +
             (consent.audience === "private" && !s.veil ? " disabled" : "") +
             '>Revoke sharing</button></div>' +
-            '<div class="safety-row" title="Opt in per field: shared profile details go to the audience above; host-only reaches the host and facilitator, never the group. Fill in your about-me so the facilitator understands its audience.">' +
+            '<div class="safety-row" title="Opt in per field: shared profile details go to the audience above; host-only reaches the host and Sage, never the group. Fill in your about-me so the Sage understands its audience.">' +
             PROFILE_DETAIL_FIELDS.map(function (f) {
                 var labels = { about: "About me", basics: "Gender/pronouns/orientation/role", labels: "I call myself", ageLocation: "Age/location", terms: "Terms", contact: "Contact" };
                 return '<label class="safety-pre-item"><input type="checkbox" data-room-share-detail="' + f + '"' +
@@ -188,7 +188,7 @@
             'style="border:1px solid #1e293b;border-radius:8px;' +
             'padding:10px;margin:8px 0">' + svgHtml +
             '<figcaption class="safety-hint">' +
-            esc(visual.alt || "Facilitator visual") +
+            esc(visual.alt || "Sage visual") +
             '</figcaption></figure>';
     }
 
@@ -214,7 +214,7 @@
               '<button type="button" class="action-btn" data-room-mod-nudge="' + esc(holder.id) +
               '|Please let others speak." data-ui-tooltip="Silent private nudge, only they see it.">Let others speak</button>'
             : '<button type="button" class="action-btn" data-room-nudge-wrapup ' +
-              'data-ui-tooltip="Private aggregate signal: host and facilitator see only how many want to wrap up, never who.">Wrap up</button>';
+              'data-ui-tooltip="Private aggregate signal: host and Sage see only how many want to wrap up, never who.">Wrap up</button>';
         return '<div class="safety-row" data-room-speaker-bar>' +
             '<span aria-hidden="true" style="display:inline-flex;width:36px;height:36px;border-radius:50%;' +
             'align-items:center;justify-content:center;background:var(--surface-2,#334155);font-weight:700">' +

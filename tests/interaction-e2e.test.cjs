@@ -3,7 +3,7 @@ const assert = require("node:assert/strict");
 const api = require("../app/js/modules/10h-sentinel-room.js");
 const {bridge} = require("../scripts/private-room-mcp.cjs");
 
-test("local facilitator encrypts before transport, retries identically, reads only the intended reply", async () => {
+test("local Sage encrypts before transport, retries identically, reads only the intended reply", async () => {
     const endpoint = await api.deviceEndpoint(), x = {endpoint};
     assert.equal(endpoint.privateKey.extractable,false);
     const params = {room_binding:"fixture",audience:"recipient",recipient_code:endpoint.id};
@@ -167,7 +167,7 @@ test("browser question and targeted answer use only the sealed phone relay, with
     assert.doesNotMatch(messageHtml(host),/Ask privately/);
     assert.match(messageHtml(host),/Private word:/);
     assert.match(messageHtml(host),/Steward/);
-    assert.match(messageHtml(host),/Host \+ facilitator/);
+    assert.match(messageHtml(host),/Host \+ Sage/);
     assert.ok((await sendWhisper(guest.me,"<sample-secret>",true)).ok);
     await guest.handle(envelopes[0]);
     const q=guest.whispers[0];

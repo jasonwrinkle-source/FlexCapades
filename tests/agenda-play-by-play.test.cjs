@@ -179,12 +179,12 @@ assert.strictEqual(decide({ actor: "audience", action: "advance",
 assert.strictEqual(decide({ actor: "audience", action: "advance",
   gesture: "long-press" }).effect, "aggregate-signal");
 assert.strictEqual(decide({ actor: "facilitator", action: "advance" })
-  .effect, "move-room", "facilitator controls the agenda");
+  .effect, "move-room", "Sage controls the agenda");
 assert.strictEqual(decide({ actor: "ai", action: "advance" })
   .effect, "move-room", "no host authorization step");
 assert.strictEqual(decide({ actor: "host", action: "advance",
   gesture: "long-press" }).effect, "suggest",
-  "host only suggests to the facilitator");
+  "host only suggests to the Sage");
 assert.strictEqual(decide({ actor: "timer", action: "advance" })
   .allowed, false, "stopped clock timer does not move the room");
 assert.strictEqual(decide({ actor: "timer", action: "advance",
@@ -233,7 +233,7 @@ g = api.reviewNavGesture({ control: "next", gesture: "long-press",
 assert.strictEqual(g.effect, "none");
 assert.strictEqual(g.reason, "at-end");
 assert.match(api.reviewNavGestureHints("host").next,
-  /long-press suggests to the facilitator/);
+  /long-press suggests to the Sage/);
 assert.match(api.reviewNavGestureHints("audience").next,
   /long-press signals/);
 console.log("review nav gestures ok");
@@ -251,7 +251,7 @@ function makeSession(role) {
   let state = api.previewAgendaTopic(host, "t5");
   assert.strictEqual(state.previewing, true);
   assert.strictEqual(state.canFocusRoom, false,
-    "no Focus-room control: facilitator moves the room");
+    "no Focus-room control: Sage moves the room");
   assert.strictEqual(state.canSuggestMove, true);
   assert.strictEqual(api.displayedTopicId(host), "t5",
     "host preview shows locally");
@@ -269,7 +269,7 @@ function makeSession(role) {
   assert.deepStrictEqual(focusCalls.map((c) => c.topicId), ["t5"]);
   assert.strictEqual(focusCalls[0].opts.stepIndex, 2);
   assert.ok(focused.plan && focused.plan.reallocated,
-    "facilitator move reallocates timings");
+    "Sage move reallocates timings");
   assert.strictEqual(host.agendaPreview, null);
 
   const guest = makeSession("guest");
@@ -327,7 +327,7 @@ function makeSession(role) {
     "nested topic row: place, preview state, estimate");
   assert.match(html, /data-room-agenda-preview-topic="t5"/);
   assert.match(html, /data-room-agenda-suggest-topic="t5"/,
-    "Suggest to facilitator on the previewed row");
+    "Suggest to Sage on the previewed row");
   assert.strictEqual(
     (html.match(/data-room-agenda-suggest-topic=/g) || []).length, 1,
     "Suggest only on the previewed row, not every row");
@@ -361,7 +361,7 @@ function makeSession(role) {
     nav.indexOf("data-room-review-next") &&
     nav.indexOf("data-room-review-next") <
     nav.indexOf("data-room-review-live"), "Previous, Next, Return order");
-  assert.match(nav, /long-press suggests to the facilitator/);
+  assert.match(nav, /long-press suggests to the Sage/);
   assert.match(nav, /data-room-press-fill/);
   assert.match(nav, />Return</);
   const guestNav = api.reviewNavHtml(makeSession("guest"), "t3");

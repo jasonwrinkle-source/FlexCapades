@@ -37,7 +37,7 @@
     function breakoutHtml(s, surface) {
         if (!s || (s.role !== "host" && !s.admitted)) return "";
         var controls = surface === "controls";
-        var tip = "Subgroups of about ten, each with its own facilitator chat AI. Ratings pool only from group-shared opt-ins; private, host-only and Veiled ratings never enter a subgroup prompt or the pooled overlay.";
+        var tip = "Subgroups of about ten, each with its own Sage chat AI. Ratings pool only from group-shared opt-ins; private, host-only and Veiled ratings never enter a subgroup prompt or the pooled overlay.";
         if (!s.breakout) {
             if (!controls) return ""; /* join voice lives by Hold to talk */
             if (s.role !== "host") {
@@ -54,7 +54,7 @@
             var names = own.memberIds.map(function (id) {
                 var m = s.members[id];
                 return esc(m ? memberLabel(s, m) : "a participant") +
-                    (id === own.facilitatorId ? " (facilitator)" : "") +
+                    (id === own.facilitatorId ? " (Sage)" : "") +
                     (id === s.me ? " (you)" : "");
             }).join(", ");
             html += " · " + esc(own.label) + ": " + names;

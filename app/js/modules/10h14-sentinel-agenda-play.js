@@ -119,14 +119,14 @@
             '<span class="safety-hint" data-room-agenda-clock-state>' +
             "Agenda clock: " + esc(clock.status) +
             (clock.status === "idle"
-                ? " — starts when the facilitator prompt is " +
-                  "pasted and the facilitator binds" : "") +
+                ? " — starts when the Sage prompt is " +
+                  "pasted and the Sage binds" : "") +
             "</span>" +
             '<button type="button" class="action-btn" ' +
             'data-room-agenda-clock-toggle ' +
             'data-ui-tooltip="Stop pauses the agenda clock and ' +
             'guide playback; Resume continues where it stopped. ' +
-            'The clock starts on its own when the facilitator ' +
+            'The clock starts on its own when the Sage ' +
             'binds — no extra Start press.">' +
             toggleLabel + "</button>" +
             '<button type="button" class="action-btn" ' +
@@ -204,7 +204,7 @@
                     typeof window.SX.sxStartGuidePlayback === "function")
                 window.SX.sxStartGuidePlayback(source || "facilitator-bind");
         } catch (e) { /* guide playback is best-effort beside the clock */ }
-        status("Facilitator bound — agenda clock running. " +
+        status("Sage bound — agenda clock running. " +
             "Stop pauses it.");
         renderLive(true);
         return t;
@@ -272,7 +272,7 @@
         s._facilitatorBindCuedAt = null;
         return relayAgendaClock(s, "reset").then(function () {
             status("Agenda clock reset to zero. It starts again " +
-                "when the facilitator binds, or with Start clock.");
+                "when the Sage binds, or with Start clock.");
             renderLive(true);
             return t;
         });
@@ -293,8 +293,8 @@
         }
         var label = topicLabel(topicId);
         var done = function (res) {
-            status("Suggested to the facilitator: " + label +
-                ". Nothing has moved — the facilitator decides.");
+            status("Suggested to the Sage: " + label +
+                ". Nothing has moved — the Sage decides.");
             renderLive(true);
             return { ok: !!(res && res.ok), suggested: true,
                 topicId: topicId };

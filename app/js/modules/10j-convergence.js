@@ -156,7 +156,7 @@
                         (st.mode === m ? ' aria-pressed="true"' : "") +
                         sxTooltipAttr("Conversation mode — " +
                             MODE_HINTS[m] + ". Host/co-host sets " +
-                            "it; everyone sees it; the facilitator " +
+                            "it; everyone sees it; the Sage " +
                             "conducts for it.") + ">" +
                         m[0].toUpperCase() + m.slice(1) +
                         "</button>"; }).join("") + "</div>"
@@ -165,7 +165,7 @@
             '<strong tabindex="0" data-ui-tooltip="' +
             esc(MODE_HINTS[st.mode] || "") +
             ". Set by the host/co-host; everyone sees it; " +
-            'the facilitator conducts for it." ' +
+            'the Sage conducts for it." ' +
             'aria-label="Conversation mode ' + esc(st.mode) +
             ": " + esc(MODE_HINTS[st.mode] || "") +
             '. Set by the host/co-host; everyone sees it.">' +
@@ -181,7 +181,7 @@
         var closePrompt = "";
         if (st.closeProposed && !st.closeConfirmed) {
             closePrompt = '<p class="safety-hint"><strong>' +
-                "Facilitator proposes closing</strong> (" +
+                "Sage proposes closing</strong> (" +
                 esc(st.closeProposed.reasons.join("; ")) +
                 "). Nothing closes until the host or a co-host " +
                 "confirms.</p>" +
@@ -224,7 +224,7 @@
                 return !spoke[id] && id !== s.me; }).length;
             aggregate = sxDisclosureHtml({
                 attrs: "data-conv-aggregate",
-                summaryHtml: "Facilitator view",
+                summaryHtml: "Sage view",
                 bodyHtml:
                 '<p class="safety-hint" tabindex="0" ' +
                 'data-ui-tooltip="Invitation cue only — ' +
@@ -240,12 +240,12 @@
                 co.commitments.length + " commitments.</p>" +
                 '<p class="safety-hint"><strong tabindex="0" ' +
                 'data-ui-tooltip="Scheduling is voice-only: ' +
-                "say candidate dates, the facilitator reads " +
+                "say candidate dates, the Sage reads " +
                 "them back, you confirm, then the decree " +
                 "fires and lands here for participants to " +
                 'answer." aria-label="Decided time, when a ' +
                 "decree closes: scheduling is voice-only. " +
-                "Say candidate dates, the facilitator reads " +
+                "Say candidate dates, the Sage reads " +
                 "them back, you confirm, then the decree " +
                 "fires and lands here for participants to " +
                 'answer.">Decided time</strong> (when a ' +
@@ -343,7 +343,7 @@
                 "please restate my position back and check it " +
                 "before we build on it.");
             say("Repair options are open below, just for you. " +
-                "The facilitator will restate and check.");
+                "The Sage will restate and check.");
         } else if (action === "repair-step") {
             var step = el.getAttribute("data-group-repair-step");
             st.repairOpen = false; saveState(s); render();
@@ -440,7 +440,7 @@
                 "the reasons on the current topic" +
                 (s.focus && s.focus.topicId
                     ? " (" + s.focus.topicId + ")" : "") + ".");
-            say("Asked the facilitator for sources.");
+            say("Asked the Sage for sources.");
         } else if (action === "decided-set") {
             var di = card && card.querySelector(
                 "[data-conv-decided-time]");
@@ -463,7 +463,7 @@
                 ? proposal.reasons : ["host/facilitator judgement"],
                 at: Date.now() };
             st.closeConfirmed = false; saveState(s); render();
-            comment("[CLOSE PROPOSED] Facilitator proposes " +
+            comment("[CLOSE PROPOSED] Sage proposes " +
                 "closing (" + st.closeProposed.reasons.join("; ") +
                 "). Awaiting host/co-host confirmation; not " +
                 "closing unilaterally.");
@@ -485,7 +485,7 @@
             "confirms a change. Anyone may tighten, pause, or " +
             "stop at any time, no reason owed. Veiled material " +
             "is never recorded, quoted, or carried out. Group " +
-            "voice is heard live by the facilitator so it does " +
+            "voice is heard live by the Sage so it does " +
             "not talk over anyone — that is hearing, not " +
             "recording; Veiled seats are heard anonymously, " +
             "and a private word belongs in a side " +

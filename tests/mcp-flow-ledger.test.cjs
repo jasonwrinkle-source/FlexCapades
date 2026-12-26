@@ -26,12 +26,12 @@ pin("server module required + room_status + host action",
   lib.includes("flow-ledger.php") &&
   lib.includes("'flow_ledger' => cap_flow_ledger_state") &&
   lib.includes("host_flow_ledger"));
-pin("facilitator tool terse, write scope, dispatched",
+pin("Sage tool terse, write scope, dispatched",
   mcp.includes("'name' => 'flow_ledger'") &&
   mcp.includes("'flow_ledger' => ['scope' => 'capades.write'") &&
   mcp.includes("tool_flow_ledger") &&
   mcp.includes("mark_answered_proposed"));
-pin("asker confirmation decides, facilitator never clears",
+pin("asker confirmation decides, Sage never clears",
   flow.includes("answered_proposed") &&
   flow.includes("asker confirms") &&
   room.includes("data-flow-asker-confirm") &&

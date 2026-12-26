@@ -573,7 +573,7 @@
             guideParts.push("MAP-TALK OUTLINE:\n" + String(mt.outline).trim());
         }
         stages.push({ stage: "Session room", status: "agenda ready", detail: agenda.topicIds.length + " topics, " + agenda.steps.length + " steps" });
-        stages.push({ stage: "MCP/voice facilitator", status: "one flush", detail: "evaluate guide + Scribe silently, then synchronize first widget and start" });
+        stages.push({ stage: "MCP/voice Sage", status: "one flush", detail: "evaluate guide + Scribe silently, then synchronize first widget and start" });
         capturePromptContext({
             skin: skin, source: agenda.source, operation: operation,
             mode: agenda.mode,
@@ -669,7 +669,7 @@
             if (setterGuideText || !opts.discussionOnly) stages.push({ stage: "Setter", status: "guide carried", detail: steps.length + " steps" });
             if (scribeScopeText || opts.discussionOnly) stages.push({ stage: "Scribe", status: "details carried", detail: (opts.form || (scribe && scribe.form) || "discussion") });
             stages.push({ stage: "Session room", status: "agenda ready", detail: agenda.topicIds.length + " topics" });
-            stages.push({ stage: "MCP/voice facilitator", status: "one flush", detail: "evaluate guide + Scribe silently, then synchronize first widget and start" });
+            stages.push({ stage: "MCP/voice Sage", status: "one flush", detail: "evaluate guide + Scribe silently, then synchronize first widget and start" });
             capturePromptContext({
                 skin: agenda.skin, source: agenda.source,
                 operation: agenda.operation, mode: agenda.mode,

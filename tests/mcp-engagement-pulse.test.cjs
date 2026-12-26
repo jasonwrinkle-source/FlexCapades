@@ -116,7 +116,7 @@ pin("server bands only, no seat/name/median stored",
   && !pulse.includes("seat_id") && !pulse.includes("'name'")
   && pulse.includes("below_threshold")
   && pulse.includes("cap_lost_threshold($admitted)"));
-pin("facilitator cue pacing tact only",
+pin("Sage cue pacing tact only",
   mcp.includes("Engagement-pulse cue")
   && mcp.includes("Pacing tact only")
   && mcp.includes("never single anyone"));
@@ -220,7 +220,7 @@ pin("depth control skinned label/levels in panel",
   && room.includes("Dissertation defense")
   && room.includes("going over ")
   && room.includes("too shallow"));
-pin("depth server bands only + facilitator adjust cue",
+pin("depth server bands only + Sage adjust cue",
   pulse.includes("'too_deep', 'too_shallow'")
   && pulse.includes("adjust_depth_rigor")
   && mcp.includes("Depth cue: desired level is")

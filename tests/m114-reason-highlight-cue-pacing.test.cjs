@@ -195,7 +195,7 @@ test("m114 server: reject advances acked_seq, reason_sync says rejected", () => 
   assert.match(reasonSync, /\$state = 'rejected';/,
     "latest rejected reads rejected, not confirmed-older");
   assert.match(reasonSync, /'rejection_reason'/,
-    "rejection slug surfaced to facilitator");
+    "rejection slug surfaced to Sage");
   const cfg = fs.readFileSync(path.join(__dirname,
     "../app/js/modules/10h2e-sentinel-agenda-protocol-config.js"), "utf8");
   assert.match(cfg, /CUE PACING — one cue, then speak, then the next cue/);

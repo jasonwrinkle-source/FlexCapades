@@ -28,7 +28,7 @@ assert.match(host, /bind_secret_hash.*cap_hash\(\$newSecret\)/,
   "disconnect rotates bind secret so the old prompt dies");
 assert.match(host, /'room_code_unchanged' => true/);
 assert.match(host, /function cap_binding_disconnected_message/);
-assert.match(host, /DISCONNECTED: you were replaced as facilitator/);
+assert.match(host, /DISCONNECTED: you were replaced as Sage/);
 assert.match(host, /DISCONNECTED: the host pressed Disconnect AI/);
 assert.match(host, /Do not rebind unless the host copies you a fresh/);
 assert.match(host, /\(\$binding\['status'\] \?\? 'active'\) !== 'active'\) return null/,
@@ -40,33 +40,33 @@ assert.doesNotMatch(host, /cap_host_disconnect_facilitator[\s\S]{0,900}room_code
 
 const sync = read("site-tree/public_html/mcp-server/lib-rooms-sync.php");
 assert.match(sync, /'facilitator' => cap_facilitator_public\(\$room\['facilitator'\] \?\? null\)/,
-  "host poll / room_status names the bound facilitator");
+  "host poll / room_status names the bound Sage");
 
 const registry = read("site-tree/public_html/mcp-server/tool-registry.php");
 assert.match(registry, /cap_binding_disconnected_message\(\$args\['room_binding'\]\)/,
-  "any room tool returns the disconnected status to the old facilitator");
+  "any room tool returns the disconnected status to the old Sage");
 
 const tools = read("site-tree/public_html/mcp-server/mcp-room-tools-lib.php");
 assert.match(tools, /\$args\['facilitator_name'\] \?\? null/);
-assert.match(tools, /ONE facilitator/);
+assert.match(tools, /ONE Sage/);
 assert.match(tools, /you replaced/);
 
 const schema = read("site-tree/public_html/mcp-server/tool-schema.php");
 assert.match(schema, /'facilitator_name' => \['type' => 'string'/);
-assert.match(schema, /ONE facilitator binds a room at a time/);
+assert.match(schema, /ONE Sage binds a room at a time/);
 
 const oauth = read("site-tree/public_html/mcp-server/lib-oauth.php");
 assert.match(oauth, /'client_name' => is_array\(\$clientRow\)/,
-  "auth carries the MCP client name as facilitator fallback");
+  "auth carries the MCP client name as Sage fallback");
 
 // ---- client: who bound, switch notice, Disconnect AI ----
 const binding = read("app/js/modules/10h43-sentinel-mcp-binding.js");
 assert.match(binding, /facilitator_name=/,
   "copied prompt asks the AI to name itself at bind");
-assert.match(binding, /ONE facilitator binds this room at a time/);
-assert.match(binding, /"Facilitator: " \+ fac\.name \+ " connected/,
+assert.match(binding, /ONE Sage binds this room at a time/);
+assert.match(binding, /"Sage: " \+ fac\.name \+ " connected/,
   "host status line shows who is bound");
-assert.match(binding, /Facilitator switched: /,
+assert.match(binding, /Sage switched: /,
   "visible switch notice on generation change");
 assert.match(binding, /is disconnected\. Room code /);
 assert.match(binding, /function disconnectFacilitator/);
@@ -145,8 +145,8 @@ assert.match(carry, /__sxCarryChoice = carry/,
   await api.pollMcpOnce();
   assert.strictEqual(ui.mcp.facilitator.name, "ChatGPT",
     "host sees who bound (ChatGPT)");
-  assert.match(api.mcpStatusText(), /Facilitator: ChatGPT connected/);
-  assert.ok(statuses.some(m => /Facilitator connected: ChatGPT/.test(m)),
+  assert.match(api.mcpStatusText(), /Sage: ChatGPT connected/);
+  assert.ok(statuses.some(m => /Sage connected: ChatGPT/.test(m)),
     "visible connect notice");
 
   // Second LLM binds: generation advances, host sees the switch.
@@ -154,9 +154,9 @@ assert.match(carry, /__sxCarryChoice = carry/,
   await api.pollMcpOnce();
   assert.strictEqual(ui.mcp.facilitator.name, "Grok", "second wins on host");
   assert.ok(statuses.some(m =>
-    /Facilitator switched: Grok is now bound and ChatGPT is disconnected\. Room code ROOM28 unchanged/.test(m)),
+    /Sage switched: Grok is now bound and ChatGPT is disconnected\. Room code ROOM28 unchanged/.test(m)),
     "visible switch notice naming winner, loser, unchanged code");
-  assert.match(api.mcpStatusText(), /Facilitator: Grok connected/);
+  assert.match(api.mcpStatusText(), /Sage: Grok connected/);
 
   // Disconnect AI: same room/code, fresh secret, no close action.
   await api.disconnectFacilitator();

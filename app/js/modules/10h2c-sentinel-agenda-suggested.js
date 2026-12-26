@@ -202,7 +202,7 @@
         }
         var proposal = validateGhostProposal(raw);
         if (!proposal) {
-            status("Facilitator suggested rating was rejected — unknown topic, pole, or reason; nothing was shown.", true);
+            status("Sage suggested rating was rejected — unknown topic, pole, or reason; nothing was shown.", true);
             return Promise.resolve({ ok: false, error: "invalid-ghost" });
         }
         s._ghostDispatched = s._ghostDispatched || {};
@@ -387,7 +387,7 @@
             if (typeof window !== "undefined" && window.SX && window.SX.State &&
                 typeof window.SX.State.appendNote === "function") {
                 window.SX.State.appendNote(identity.pid, topicId,
-                    ("[suggested rating confirmed] Facilitator inference confirmed by participant" +
+                    ("[suggested rating confirmed] Sage inference confirmed by participant" +
                      (proposal.adjusted ? " after adjustment" : "") +
                      "; basis: " + proposal.basis).slice(0, 255), false);
             }
@@ -450,7 +450,7 @@
         return '<section data-room-ghost aria-label="Suggested rating" ' +
             'style="border:2px dashed #c084fc;border-radius:10px;padding:10px;margin:8px 0">' +
             '<p class="safety-hint" style="margin-top:0"><strong>◐ Suggested rating — unconfirmed.</strong> ' +
-            'The facilitator inferred this from what you said: ' + esc(proposal.basis) + '</p>' +
+            'The Sage inferred this from what you said: ' + esc(proposal.basis) + '</p>' +
             (flankBits.length
 ? '<p class="safety-hint"><strong tabindex="0" ' +
                   'data-ui-tooltip="The dashed violet suggested rating ' +

@@ -62,14 +62,14 @@
         }
         if (!breakoutActive(s)) {
             return [{ scope: "whole", seats: admitted.map(seat)
-                .concat([{ id: "facilitator-whole", kind: "agent", name: "Facilitator" }]) }];
+                .concat([{ id: "facilitator-whole", kind: "agent", name: "Sage" }]) }];
         }
         return s.breakout.groups.map(function (g) {
             return { scope: g.id,
                 seats: g.memberIds.filter(function (id) {
                     return admitted.indexOf(id) >= 0;
-                }).map(seat).concat([{ id: "facilitator-" + g.id,
-                    kind: "agent", name: "Facilitator" }]) };
+                }).map(seat).concat([{ id: "Sage-" + g.id,
+                    kind: "agent", name: "Sage" }]) };
         });
     }
 

@@ -65,7 +65,7 @@ test("avatar click plays music again", () => {
   assert.ok(read("app/html/00-head.html").includes("Play the verse"));
 });
 
-test("LLM help request rides host+facilitator channel only", () => {
+test("LLM help request rides host+Sage channel only", () => {
   const room = roomSource(); // seam 3: agenda/focus moved out
   assert.ok(room.includes("sxHelpRequestToFacilitator"));
   assert.ok(room.includes("[HELP REQUEST]"));

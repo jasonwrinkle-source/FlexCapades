@@ -45,7 +45,7 @@ pin("aggregate only server store",
 pin("below threshold + cooldown server",
   lost.includes("below_threshold") && lost.includes("cue_cooldown")
   && lost.includes("CAP_LOST_CUE_COOLDOWN = 600"));
-pin("facilitator cue text no identify",
+pin("Sage cue text no identify",
   mcp.includes("Lost-signal cue")
   && mcp.includes("never name, ")
   && mcp.includes("identify who signalled"));

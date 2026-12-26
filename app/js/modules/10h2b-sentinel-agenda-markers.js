@@ -463,7 +463,7 @@
             var identity = ensureOwnRecordingProfile(s.name);
             if (!identity.pid) return { ok: false, error: "not-recording" };
             var prov = note.provenance === "facilitator-observation"
-                ? "facilitator observation" : "participant-confirmed" +
+                ? "Sage observation" : "participant-confirmed" +
                     (note.participant ? " by " + note.participant : "");
             var stored = ("[note] " + note.text + " (" + prov + ", live encounter " +
                 new Date().toISOString().slice(0, 10) + ")").slice(0, 255);

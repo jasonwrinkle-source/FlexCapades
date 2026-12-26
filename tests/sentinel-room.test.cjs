@@ -439,7 +439,7 @@ const room = require("../app/js/modules/10h-sentinel-room.js");
   assert.strictEqual(mcpHost.focus.topicId, "xqu9999",
     "outside-agenda MCP topic moves phones without Allow");
   assert.strictEqual(mcpHost.pendingFocus, undefined,
-    "no pending-focus Allow state (facilitator controls agenda)");
+    "no pending-focus Allow state (Sage controls agenda)");
   assert.ok(mcpHost.agenda.topicIds.includes("xqu9999"),
     "explored topic joins the agenda");
   ack = acks().at(-1);
@@ -570,7 +570,7 @@ const room = require("../app/js/modules/10h-sentinel-room.js");
   assert.strictEqual(reasonWeights["p-host"].xqu0076["R:xqu0076:plot-armored-arcs#2"].weight, 100);
   assert.strictEqual(postedKinds.length, postsBeforeTap, "tap sends no relay envelope");
   assert.strictEqual(mcpBodies.length, bodiesBeforeTap,
-    "undiscussed tap alone sends nothing to facilitator/server — private by default");
+    "undiscussed tap alone sends nothing to Sage/server — private by default");
   panel = room.reasonPanelHtml(mcpHost, "xqu0076");
   assert.match(panel, /data-room-signal-reasons/,
     "explicit Signal Steward consent button offered for undiscussed pick");
@@ -1317,23 +1317,23 @@ const room = require("../app/js/modules/10h-sentinel-room.js");
   mkMember("g-veil", "Veiled Val", { audience: "private", scope: "all", veiled: true, seq: 2 }, true);
   room._ui.session = llmHost;
   const llmState = room.roomStateForLlm();
-  assert.ok(llmState.includes("Group Gia current rating"), "group opt-in reaches facilitator");
-  assert.ok(llmState.includes("Hostonly Hal current rating (host & facilitator only"),
-    "host-audience opt-in reaches facilitator, labelled never-disclose (Jason 2026-12-19)");
+  assert.ok(llmState.includes("Group Gia current rating"), "group opt-in reaches Sage");
+  assert.ok(llmState.includes("Hostonly Hal current rating (host & Sage only"),
+    "host-audience opt-in reaches Sage, labelled never-disclose (Jason 2026-12-19)");
   for (const hidden of ["Private Pam", "Veiled Val"]) {
     assert.ok(!llmState.includes(hidden + " current rating"),
-      hidden + " rating withheld from facilitator");
+      hidden + " rating withheld from Sage");
     const answered = llmState.split("\n").find((l) =>
       l.startsWith("Answered current topic")) || "";
     assert.ok(!answered.includes(hidden),
-      hidden + " completion withheld from facilitator");
+      hidden + " completion withheld from Sage");
   }
   assert.match(room.roomStateAggregateText(), /Shared answered current topic: 2 of 5 admitted/);
 
   // Controls + relay contract.
   const guestControls = room.sharingHtml(sender);
   assert.match(guestControls, /Private — share nothing/);
-  assert.match(guestControls, /Host &amp; facilitator only/);
+  assert.match(guestControls, /Host &amp; Sage only/);
   assert.match(guestControls, /Whole group/);
   // Scope select lives in Room details since 2026-12-17 cleanup.
   assert.ok(!guestControls.includes("data-room-share-scope"));
@@ -1669,8 +1669,8 @@ const room = require("../app/js/modules/10h-sentinel-room.js");
       "agenda preview no longer duplicated on main surface");
     assert.match(roomSrc, /facilitatorHtml \+ headerHtml \+ waitingHtml \+ pendingHtml \+[\s\S]*breakoutHtml\(s, "controls"\)/,
       "QR/header, approvals and voice toggle live in strip");
-    assert.match(roomSrc, /data-room-mcp-main[\s\S]*data-room-mcp-copy[^>]*>Copy facilitator prompt</,
-      "main button labelled Copy facilitator prompt");
+    assert.match(roomSrc, /data-room-mcp-main[\s\S]*data-room-mcp-copy[^>]*>Copy Sage prompt</,
+      "main button labelled Copy Sage prompt");
     assert.match(roomSrc, /mcpPanelHtml\(s, \{ pointer: true \}\)/,
       "Session keeps only live chat-AI status; setup in Stager, host only");
     assert.match(roomSrc, /function mcpPanelHtml\(s, opts\) \{\s*\n\s*if \(!s \|\| s\.role !== "host"\) return "";/,
@@ -1679,7 +1679,7 @@ const room = require("../app/js/modules/10h-sentinel-room.js");
     assert.ok(!roomSrc.includes(">Copy prompt for chat AI<"),
       "old buried label gone; one main button");
     assert.match(roomSrc, /data-room-breakout-copy[^>]*>Copy subgroup prompt for AI</,
-      "subgroup facilitator copy on main surface");
+      "subgroup Sage copy on main surface");
 
     const consoleHost = new room.Session("host");
     consoleHost.code = "CTRL"; consoleHost.hostId = consoleHost.me;
@@ -1720,7 +1720,7 @@ const room = require("../app/js/modules/10h-sentinel-room.js");
       { ok: false, error: "console-only" });
     const payload = room.mcpCreatePayload(consoleHost, null);
     assert.strictEqual(payload.host_profile_uuid, null,
-      "console host connects facilitator without a profile");
+      "console host connects Sage without a profile");
     assert.match(room.mcpPromptText("BIND", "questcapades",
       room.mcpAgendaPayload(consoleHost), { consoleOnly: true }),
       /HOST CONSOLE ONLY/);

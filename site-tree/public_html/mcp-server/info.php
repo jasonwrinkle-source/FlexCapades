@@ -617,11 +617,11 @@ function cap_info_glossary(): array {
         'common ground' => '⊙, the straight operation: what two '
             . 'profiles genuinely share and hold in common, the '
             . 'through-line that does not move.',
-        'steward' => 'Scene Steward: the facilitator role that runs a '
+        'steward' => 'Scene Steward: the Sage role that runs a '
             . 'live session from the Setter plan and Scribe guide. '
             . 'Never run cold, without Setter and Scribe first.',
         'scene session' => 'The live room: every phone follows the '
-            . 'same topic while a facilitator walks the group topic '
+            . 'same topic while a Sage walks the group topic '
             . 'to topic, with agenda and play-by-play drawers.',
         'scene setter' => 'The planner: structure, agenda, ground '
             . 'rules and the session-plan prompt for a real session. '

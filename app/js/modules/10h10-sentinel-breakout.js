@@ -22,7 +22,7 @@
            A large room splits into subgroups of about ten, each with
            its own local voice LLM, then reconvenes. Subgroups live
            inside the same sealed room: assignment is host-broadcast
-           state, each subgroup's facilitator seat holds that group's
+           state, each subgroup's Sage seat holds that group's
            chat-AI connection/prompt, and focus/floor/comments/ghost
            are scoped to the group. Ratings pool only through the
            existing group-shared opt-in — private, host-only and

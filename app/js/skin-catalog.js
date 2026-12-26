@@ -438,7 +438,7 @@
         "Blank topics are unanswered — do not infer them."
     ];
     if (opts.shared || opts.group) {
-      lines.push("Facilitator-only: use this to tailor how you address " +
+      lines.push("Sage-only: use this to tailor how you address " +
         "this person; do not read it aloud or share it with the group.");
     }
     return lines.join("\n");
@@ -527,7 +527,7 @@
     return [
       RESPONSA_ROSTER_MARKER + " — " + RESPONSA_MODE_LABELS[m] + " mode",
       "Roster-level reply style for this cast in this mode only " +
-        "(Responsacapades). Facilitator-only: do not read aloud or " +
+        "(Responsacapades). Sage-only: do not read aloud or " +
         "share with the group. Per-person briefs are separate; " +
         "Confidant/Companion answers and Veiled topics are excluded. Blank " +
         "topics are unanswered — do not infer them. A current " +

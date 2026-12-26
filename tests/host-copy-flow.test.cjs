@@ -46,10 +46,10 @@ assert.doesNotMatch(stager,
   /runs topics on every|gathers your ratings instead|You joined /,
   "no grey helper duplicating the hovertip in Stager");
 assert.match(stager,
-  /Facilitator: runs the room\. Interview: /,
+  /Sage: runs the room\. Interview: /,
   "one concise combined hovertip");
 assert.match(startBlock, /data-room-mcp-copy/,
-  "facilitator copy button surfaced after hosting");
+  "Sage copy button surfaced after hosting");
 // Explicit Session navigation still exists.
 assert.match(read("app/html/09-tail.html"),
   /data-view-target="safety"[^>]*>[\s\S]{0,120}Session/,
@@ -60,7 +60,7 @@ assert.match(stager, /function renderConnectAi/,
   "Stager connect slot morphs by role");
 assert.match(stager,
   /data-room-agent-copy-role="host"[\s\S]{0,400}Copy facilitator prompt/,
-  "after hosting: facilitator prompt label");
+  "after hosting: Sage prompt label");
 assert.match(stager,
   /data-room-agent-copy-role="audience"[\s\S]{0,400}Copy invite for my personal agent/,
   "after joining: personal-agent invite label");
@@ -69,10 +69,10 @@ assert.match(room,
   "Session audience invite reachable");
 assert.match(wire, /function copyAgentPrompt\(role, root, btn\)/,
   "one shared role-aware copy path");
-assert.match(wire, /agent PARTICIPANT \(not facilitator, not co-host\)/,
+assert.match(wire, /agent PARTICIPANT \(not Sage, not co-host\)/,
   "audience prompt stays a participant invite");
-assert.match(room, /Copy facilitator prompt/,
-  "host prompt stays the facilitator prompt");
+assert.match(room, /Copy Sage prompt/,
+  "host prompt stays the Sage prompt");
 assert.match(room, /Copy interview prompt/,
   "interview secondary copy action remains");
 
@@ -116,11 +116,11 @@ api._ui.root = null;
 const card = { querySelector: () => null };
 
 (async () => {
-  const btn = { textContent: "Copy facilitator prompt" };
+  const btn = { textContent: "Copy Sage prompt" };
   const ok = await api._copyMcpPrompt(card, btn);
   assert.strictEqual(ok.copied, true);
   assert.strictEqual(navClicks, 1,
-    "successful facilitator copy opens Session");
+    "successful Sage copy opens Session");
   clipboardOk = false;
   const bad = await api._copyMcpPrompt(card, btn);
   assert.strictEqual(bad.copied, false);
@@ -158,7 +158,7 @@ const card = { querySelector: () => null };
       "live exception kept: " + keep);
   }
   assert.ok(!room.includes("data-room-pending-focus"),
-    "no pending-focus Allow panel (facilitator controls agenda)");
+    "no pending-focus Allow panel (Sage controls agenda)");
   assert.ok(!room.includes("data-room-setup-in-stager"),
     "setup hint paragraph gutted");
 })().catch((e) => { console.error(e); process.exit(1); });

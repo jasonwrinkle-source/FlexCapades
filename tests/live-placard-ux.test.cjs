@@ -81,5 +81,5 @@ assert.match(roomSrc, /touchstart/, "mobile swipe wired");
 assert.match(roomSrc, /One group per distinct pole/, "reason groups deduped per pole");
 assert.ok(!/data-room-mcp-copy style=/.test(roomSrc), "Copy prompt normal-sized, not full-width oversized");
 assert.ok(!/data-room-breakout-copy style="[^"]*width:100%/.test(roomSrc), "subgroup copy normal-sized");
-assert.match(roomSrc, /data-room-mcp-copy[^>]*>Copy facilitator prompt</, "facilitator copy button says what it copies (Jason 2026-12-22)");
+assert.match(roomSrc, /data-room-mcp-copy[^>]*>Copy Sage prompt</, "Sage copy button says what it copies (Jason 2026-12-22)");
 console.log("live-placard-ux ok");

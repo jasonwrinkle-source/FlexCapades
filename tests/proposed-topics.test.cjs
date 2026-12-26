@@ -110,7 +110,7 @@ const room = require("./helpers/family-source.cjs").roomSource();
 assert.ok(room.includes('ev.type === "proposed_topic"'), "host applies proposed_topic event");
 assert.ok(room.includes("data-room-veto-topic"), "host veto control");
 assert.ok(room.includes("data-room-promote-topic"), "any participant promote control");
-assert.ok(room.includes("propose_topic(skin="), "facilitator prompt carries the tool");
+assert.ok(room.includes("propose_topic(skin="), "Sage prompt carries the tool");
 assert.ok(room.includes("Never announce the tool or any ID"), "prompt: no ID announcement");
 const host = read("app/js/modules/03f0-canonical-widget-host.js");
 assert.ok(host.includes("sxLocalTopicInfo"), "canonical host mounts local topics");

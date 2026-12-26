@@ -271,7 +271,7 @@
             if (consent.veiled) return "Veiled — private";
             if (consent.audience === "private") return "private";
             return "sharing with " + (consent.audience === "group" ? "the group"
-                : "the host & facilitator" + (consent.cohostOptIn ? " + co-hosts (opted in)" : "")) +
+                : "the host & Sage" + (consent.cohostOptIn ? " + co-hosts (opted in)" : "")) +
                 " · " + (consent.scope === "all" ? "all-map" : "agenda topics") +
                 (consent.detailFields.length ? " · profile: " + consent.detailFields.join(", ") : "");
         }

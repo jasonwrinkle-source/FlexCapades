@@ -60,7 +60,7 @@ test("agenda preview opts: guest previews, cannot focus room", () => {
   const host = Object.assign({}, guest, { role: "host" });
   const hostOpts = room.agendaPreviewOpts(host, true);
   assert.equal(hostOpts.canFocusRoom, false,
-    "facilitator controls agenda; no Focus-room control");
+    "Sage controls agenda; no Focus-room control");
   assert.equal(hostOpts.canSuggestMove, true);
   assert.match(room.agendaPreviewHtml(agenda, hostOpts),
     /data-room-agenda-suggest-topic="t2"/);
@@ -68,7 +68,7 @@ test("agenda preview opts: guest previews, cannot focus room", () => {
     .includes("Authorize move"));
 });
 
-test("facilitator controls agenda; host suggests (2026-12-25)", () => {
+test("Sage controls agenda; host suggests (2026-12-25)", () => {
   assert.equal(room.aiAgendaAdvanceProposal, undefined,
     "proposal API gone");
   assert.equal(room.proposeAgendaAdvance, undefined);
@@ -178,7 +178,7 @@ test("typed asks: stable-id dedupe, sealed steward answer", async () => {
       audience: "group", answerText: "spoken group words",
       relayed: true }]);
     assert.equal(s.roomMessages.length, 1);
-    assert.equal(s.roomMessages[0].name, "Facilitator");
+    assert.equal(s.roomMessages[0].name, "Sage");
     assert.equal(s.roomMessages[0].text, "spoken group words");
   } finally {
     room._ui.session = null;
@@ -186,7 +186,7 @@ test("typed asks: stable-id dedupe, sealed steward answer", async () => {
   }
 });
 
-test("facilitator restart: stale cap detection + reissue path", () => {
+test("Sage restart: stale cap detection + reissue path", () => {
   room._ui.voiceAgentCaps = { whole: "cap-x" };
   room._ui.voiceAgentCapMeta = { whole: {
     expiresAt: Math.floor(Date.now() / 1000) - 10,

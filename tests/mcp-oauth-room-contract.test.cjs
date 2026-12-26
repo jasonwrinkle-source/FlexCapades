@@ -183,7 +183,7 @@ test("room contract: create/poll/ack/close, hashed secrets, expiry, agenda", () 
     assert.ok(lib.includes("CAP_ROOM_TTL_MAX"), "room expiry capped");
     assert.ok(lib.includes("host_profile_uuid"), "host profile UUID carried");
     assert.ok(lib.includes("host_profile_uuid must be a UUID or null for a console-only host"),
-      "console-only host may connect facilitator with no profile");
+      "console-only host may connect Sage with no profile");
     assert.ok(mcp.includes("console-only host room has no rating profile"),
       "profile tools fail closed for console-only binding");
     assert.ok(lib.includes("cap_normalize_agenda"), "agenda normalized");
@@ -195,11 +195,11 @@ test("room contract: create/poll/ack/close, hashed secrets, expiry, agenda", () 
     assert.ok(lib.includes("function cap_record_focus_event"), "focus events");
     assert.ok(lib.includes("'in_agenda'"), "outside-agenda flagged, still an event");
     assert.ok(lib.includes("'host_approval' => 'not_required'"),
-        "facilitator advance needs no host approval (Jason 2026-12-25)");
+        "Sage advance needs no host approval (Jason 2026-12-25)");
     assert.ok(!lib.includes("'pending_host_authorization'"),
         "no pending_host_authorization topic state");
     assert.ok(mcp.includes("facilitator_controls_agenda"),
-        "show_topic names facilitator agenda control");
+        "show_topic names Sage agenda control");
     assert.ok(mcp.includes("cap_record_focus_event((string)$args['room_binding']"),
         "show_topic records focus event when bound");
 });

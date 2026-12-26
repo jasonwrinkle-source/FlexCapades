@@ -93,8 +93,8 @@ test("sxTooltipAttr: leading space, text escaped", () => {
 test("sxDisclosureHtml: byte-exact vs hand-rolled form", () => {
   assert.equal(
     h.sxDisclosureHtml({ attrs: "data-conv-aggregate",
-      summaryHtml: "Facilitator view", bodyHtml: "<p>x</p>" }),
-    "<details data-conv-aggregate><summary>Facilitator view" +
+      summaryHtml: "Sage view", bodyHtml: "<p>x</p>" }),
+    "<details data-conv-aggregate><summary>Sage view" +
     "</summary><p>x</p></details>");
   assert.equal(
     h.sxDisclosureHtml({ attrs: "data-lg-panel", open: true,
@@ -145,14 +145,14 @@ test("sxSwitchHtml: byte-exact vs hand-rolled switches", () => {
       headerHtml: '<p class="safety-hint"><strong' +
         h.sxTooltipAttr("Host setup.") +
         ">Host setup</strong></p>",
-      ariaLabel: "Facilitator mode",
+      ariaLabel: "Sage mode",
       attr: "data-room-facilitator-mode",
       options: [{ key: "guide", label: "Guide <lead>",
         active: true }] }),
     '<p class="safety-hint"><strong ' +
     'data-ui-tooltip="Host setup.">Host setup</strong></p>' +
     '<div class="safety-row" role="group" ' +
-    'aria-label="Facilitator mode">' +
+    'aria-label="Sage mode">' +
     '<button type="button" class="action-btn primary" ' +
     'data-room-facilitator-mode="guide" aria-pressed="true">' +
     "Guide &lt;lead&gt;</button></div>");

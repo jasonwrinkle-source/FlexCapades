@@ -24,9 +24,9 @@ const CAP_EVENT_TTL_MAX_MS = 604800000;         /* 7d */
 function cap_events_list(): array {
     $args = ['type' => 'object', 'properties' => [
         'room_code' => ['type' => 'string',
-            'description' => 'Room code from the facilitator prompt.'],
+            'description' => 'Room code from the Sage prompt.'],
         'room_binding' => ['type' => 'string',
-            'description' => 'Facilitator room_binding token from bind_room.'],
+            'description' => 'Sage room_binding token from bind_room.'],
     ], 'required' => ['room_code', 'room_binding'],
         'additionalProperties' => false];
     return ['events' => [
@@ -212,7 +212,7 @@ function cap_events_subscribe(array $params, ?array $auth): array {
     $binding = (string)($args['room_binding'] ?? '');
     $roomId = cap_events_authorize($roomCode, $binding);
     if ($roomId === null) {
-        return ['_rpc_error' => [-32001, 'room_binding is not an active facilitator binding for that room']];
+        return ['_rpc_error' => [-32001, 'room_binding is not an active Sage binding for that room']];
     }
     $principal = (string)($auth['profile_uuid'] ?? $auth['subject'] ?? 'anon');
     $id = 'sub_' . substr(hash('sha256', $principal . '|' . $url . '|'

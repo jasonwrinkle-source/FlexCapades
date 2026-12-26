@@ -457,7 +457,7 @@
             (ui.mcp.hostProfileUuid || null) !== (on ? (s.profileUuid || null) : null)) {
             bindingNote = " The connected chat AI was bound " +
                 (ui.mcp.hostProfileUuid ? "to the previous rating profile" : "console-only, with no rating profile") +
-                " — disconnect and copy a fresh prompt before expecting facilitator write-back for this device.";
+                " — disconnect and copy a fresh prompt before expecting Sage write-back for this device.";
         }
         status((on
             ? "This device now rates as " + s.name +

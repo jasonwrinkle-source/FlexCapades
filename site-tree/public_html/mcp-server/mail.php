@@ -1060,7 +1060,7 @@ function cap_mail_thread(array $me, string $threadId): array {
 const CAP_GAP_TYPES = ['missing-topic', 'missing-pole', 'missing-reason',
     'label', 'geometry', 'display', 'widget', 'other'];
 const CAP_GAP_PROVENANCE = ['participant-expressed', 'host-observed',
-    'facilitator-inferred', 'research-discovered', 'designer-proposed'];
+    'Sage-inferred', 'research-discovered', 'designer-proposed'];
 const CAP_GAP_STATUS = ['submitted', 'clustered', 'needs-clarification',
     'research-lead', 'grounding', 'grounded-candidate', 'ready-for-jason',
     'accepted', 'rejected', 'implemented'];

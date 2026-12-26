@@ -100,11 +100,11 @@
         }
         var msg = validateReasonHighlights(raw);
         if (!msg) {
-            status("Facilitator reason highlight was rejected — identifier/pole mismatch or unknown reason; nothing was highlighted. It must correct and retry silently.", true);
+            status("Sage reason highlight was rejected — identifier/pole mismatch or unknown reason; nothing was highlighted. It must correct and retry silently.", true);
             return Promise.resolve({ ok: false, error: "unknown-reason" });
         }
         if (!s.focus || s.focus.topicId !== msg.topicId) {
-            status("Facilitator highlighted reasons for a topic that is not on the phones; nothing was highlighted.", true);
+            status("Sage highlighted reasons for a topic that is not on the phones; nothing was highlighted.", true);
             return Promise.resolve({ ok: false, error: "not-current-topic", highlights: msg });
         }
         msg.source = opts.source || msg.source || "facilitator";
@@ -179,7 +179,7 @@
                 return { id: tid, label: topicLabel(tid), skin: skinById[tid] || roomSkin(s) };
             });
             base.steps.push({ start: null, end: null, activity: topicLabel(topicId),
-                note: "Added by the facilitator during the room.", topicIds: [topicId] });
+                note: "Added by the Sage during the room.", topicIds: [topicId] });
             s.agenda = normalizeAgenda(base, topicCatalog());
             s.questions = agendaQuestions(s.agenda);
             if (s.info) { s.info.agenda = s.agenda; s.info.questions = s.questions; }
@@ -289,7 +289,7 @@
         var stepIndex = agendaStepForTopic(s.agenda, q.id);
         focusTopic(q.id, { source: "host", stepIndex: stepIndex, hostOverride: true });
         /* Manual host move re-anchors the server clock to that
-           step's start (running/paused preserved). Facilitator
+           step's start (running/paused preserved). Sage
            meandering does not re-anchor; the next boundary moves
            the widget and queues a pace event. */
         if (s.clockSource === "server" && stepIndex >= 0) {

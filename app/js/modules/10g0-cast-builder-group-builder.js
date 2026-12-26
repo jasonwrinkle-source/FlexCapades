@@ -39,7 +39,7 @@
             '<div data-group-room-options></div>' +
             '<p class="safety-hint" data-room-agenda-summary></p>' +
             '<label class="safety-pre-item" title="Off (default): everyone with the code joins straight in up to capacity. On: joiners wait until you admit them in Stager."><input type="checkbox" data-room-approval> <span>Host approves each joiner first</span></label>' +
-            '<label class="safety-pre-item" title="Off: opt-in sharing with host &amp; facilitator only. Ratings are private by default either way — joining never shares them."><input type="checkbox" data-room-everyone> <span>Allow opt-in sharing with whole group</span></label>' +
+            '<label class="safety-pre-item" title="Off: opt-in sharing with host &amp; Sage only. Ratings are private by default either way — joining never shares them."><input type="checkbox" data-room-everyone> <span>Allow opt-in sharing with whole group</span></label>' +
             '</details>' +
             /* ONE visible Stager section (Jason,
                2026-12-22 22:52-22:53): Connect chat AI
@@ -55,7 +55,7 @@
             '<div data-group-connect-ai-box>' +
             '<h4 tabindex="0" data-ui-tooltip="' +
             'Copy a prompt, paste into your chat AI. ' +
-            'Facilitator: runs the room. Interview: ' +
+            'Sage: runs the room. Interview: ' +
             'gathers your ratings. Copying opens ' +
             'Session. Voice requires this connected ' +
             'MCP LLM.">Connect chat AI (optional, ' +
@@ -70,14 +70,14 @@
             'primary" data-room-mcp-copy ' +
             'data-room-agent-copy-role="host" ' +
             'data-ui-tooltip="Facilitate this room.">' +
-            'Copy facilitator prompt</button>' +
+            'Copy Sage prompt</button>' +
             '<button type="button" class="action-btn ' +
             'primary" data-room-interview-me ' +
             'data-room-agent-copy-role="host" ' +
             'data-ui-tooltip="Gather your ratings.">' +
             'Copy interview prompt</button>' +
             '<button type="button" class="action-btn" ' +
-            'data-room-mcp-stop hidden data-ui-tooltip="Disconnect the bound AI facilitator. The room and its code stay; copy the prompt to connect another AI.">Disconnect AI</button>' +
+            'data-room-mcp-stop hidden data-ui-tooltip="Disconnect the bound AI Sage. The room and its code stay; copy the prompt to connect another AI.">Disconnect AI</button>' +
             '<textarea data-room-mcp-fallback hidden ' +
             'readonly rows="6" style="width:100%" ' +
             'aria-label="Chat AI prompt for manual ' +
@@ -393,7 +393,7 @@
                     'data-room-agent-copy-role="audience" ' +
                     'data-ui-tooltip="Your agent joins ' +
                     'beside your seat as a participant — ' +
-                    'not facilitator or co-host. Copying ' +
+                    'not Sage or co-host. Copying ' +
                     'opens Session.">' +
                     'Copy invite for my personal agent ' +
                     '(optional)</button>' +
@@ -417,7 +417,7 @@
                     'data-room-mcp-copy ' +
                     'data-room-agent-copy-role="host" ' +
                     'data-ui-tooltip="Facilitate this ' +
-                    'room.">Copy facilitator prompt' +
+                    'room.">Copy Sage prompt' +
                     '</button>' +
                     '<button type="button" ' +
                     'class="action-btn primary" ' +
@@ -428,7 +428,7 @@
                     'interview prompt</button>' +
                     '<button type="button" ' +
                     'class="action-btn" data-room-mcp-stop ' +
-                    'hidden data-ui-tooltip="Disconnect the bound AI facilitator. The room and its code stay; copy the prompt to connect another AI.">Disconnect AI</button>' +
+                    'hidden data-ui-tooltip="Disconnect the bound AI Sage. The room and its code stay; copy the prompt to connect another AI.">Disconnect AI</button>' +
                     '<textarea data-room-mcp-fallback ' +
                     'hidden readonly rows="6" ' +
                     'style="width:100%" aria-label=' +
@@ -657,7 +657,7 @@
                         '<label title="Explicitly select Host · Recording as; selecting moves this profile to the top"><input type="radio" name="sx-group-host" data-group-host-profile="' +
                         escHtml(p.id) + '"' + (isHost ? " checked" : "") + '> Host</label> ' +
                         (isHost ? "" :
-                            '<label title="Checked co-host: assigned live when this person joins/admitted; can advance, admit, set facilitator mode, private-word, inherit first; never receives host-only sharing"><input type="checkbox" data-group-cohost-profile="' +
+                            '<label title="Checked co-host: assigned live when this person joins/admitted; can advance, admit, set Sage mode, private-word, inherit first; never receives host-only sharing"><input type="checkbox" data-group-cohost-profile="' +
                             escHtml(p.id) + '" data-group-cohost-key="' + escHtml(p.uuid || p.id) + '"' +
                             (checked ? " checked" : "") + '> Co-host</label> ') +
                         '<strong data-group-profile-name' + (p.uuid ? ' title="Profile ' + escHtml(p.uuid) + '"' : "") + '>' + escHtml(p.name) + "</strong> (" + escHtml(p.sourceClass || "profile") + ")" +

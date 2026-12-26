@@ -11,7 +11,7 @@ const STAGES = ["10h56-sentinel-wiring-a.js",
   "10h57-sentinel-wiring-b.js", "10h58-sentinel-wiring-c.js",
   "10h59-sentinel-wiring-d.js"];
 
-test("wiring stages thread one scope; export api unchanged (415: facilitator-controls 2026-12-25 -proposal/authorize/dismiss/aiProposal/allow+rejectPendingFocus +suggest/cue/toggle/pauseClock)", () => {
+test("wiring stages thread one scope; export api unchanged (415: Sage-controls 2026-12-25 -proposal/authorize/dismiss/aiProposal/allow+rejectPendingFocus +suggest/cue/toggle/pauseClock)", () => {
   const scope = {};
   for (const f of STAGES)
     require("../app/js/modules/" + f).create(scope);
@@ -31,7 +31,7 @@ test("wiring stages thread one scope; export api unchanged (415: facilitator-con
   assert.equal(typeof api.copyPromptForAi, "function");
 });
 
-test("room module loads; export surface unchanged (415: facilitator-controls 2026-12-25 -proposal/authorize/dismiss/aiProposal/allow+rejectPendingFocus +suggest/cue/toggle/pauseClock)", () => {
+test("room module loads; export surface unchanged (415: Sage-controls 2026-12-25 -proposal/authorize/dismiss/aiProposal/allow+rejectPendingFocus +suggest/cue/toggle/pauseClock)", () => {
   const room = require("../app/js/modules/10h-sentinel-room.js");
   assert.equal(Object.keys(room).length, 415);
   assert.equal(typeof room._renderLive, "function");

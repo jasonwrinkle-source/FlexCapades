@@ -696,7 +696,7 @@ window.SX.sxInit(function initStewardRoomModule() {
         { stage: "Setter", status: setterGuideText ? "guide carried" : "no guide text yet", detail: setterGuideText ? "timed guide" : "" },
         { stage: "Scribe", status: scribe ? "details carried" : "no Scribe scope yet", detail: scribe ? (scribe.form || "discussion") : "" },
         { stage: "Session room", status: "context carried", detail: "no intermediate LLM" },
-        { stage: "MCP/voice facilitator", status: "one flush", detail: "evaluate guide + Scribe silently, then start" }
+        { stage: "MCP/voice Sage", status: "one flush", detail: "evaluate guide + Scribe silently, then start" }
       ]};
       return base;
     }
@@ -886,8 +886,8 @@ window.SX.sxInit(function initStewardRoomModule() {
           "(outside-agenda topics need no host permission; host may veto after), use recognizable reason language verbatim enough that a phone user recognizes it in its pole tip and can multi-select " +
           "it there, with natural paraphrase and illustration around it, breadcrumb only genuinely unmapped discoveries after confirmation, and do not dwell on increasingly narrow " +
           "questions at the expense of exploring the map. Speak so a listener can follow entirely by ear, carrying topic, pole, and reason substance in the discussion itself. Notes, " +
-          "breadcrumbs, and reasons carry provenance — who said it, participant testimony vs facilitator observation/hypothesis vs canonical map material, topic/pole/reason, " +
-          "confirmed vs unconfirmed — and facilitator inference is never participant testimony; private/host-shared/Veiled boundaries unchanged.":"")});
+          "breadcrumbs, and reasons carry provenance — who said it, participant testimony vs Sage observation/hypothesis vs canonical map material, topic/pole/reason, " +
+          "confirmed vs unconfirmed — and Sage inference is never participant testimony; private/host-shared/Veiled boundaries unchanged.":"")});
       messages=messages.reduce(function(a,m){var last=a[a.length-1];if(last&&last.role===m.role)last.content+="\n"+m.content;else a.push(m);return a;},[]);
       while(messages.length>1 && messages[0].role==="assistant")messages.shift();
       if(messages.some(function(m){return m.content.length>24000;}))return status("Recent contributions exceed provider context; shorten your recap or start a new room.");

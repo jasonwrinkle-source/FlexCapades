@@ -11,7 +11,7 @@ function makeApi(log) {
   return mod.create({
     esc: (t) => String(t),
     facilitatorBridgeState: () => ({ log: log || [
-      { at: 2000, text: "facilitator line", state: "played",
+      { at: 2000, text: "Sage line", state: "played",
         playedChunks: 1, chunks: 1, history: [] } ] })
   });
 }
@@ -29,7 +29,7 @@ const session = () => ({
 test("transcript seam: entries time-ordered, threads keyed", () => {
   const entries = makeApi().transcriptFeedEntries(session());
   assert.deepEqual(entries.map((e) => e.text),
-    ["typed comment", "facilitator line", "private q",
+    ["typed comment", "Sage line", "private q",
      "private a", "room hi", "private word", "parked q"]);
   assert.equal(entries[0].thread, "__host_facilitator__");
   assert.equal(entries[2].thread, "__steward__");
@@ -46,7 +46,7 @@ test("transcript seam: scope filters Steward-alone/private out", () => {
   assert.match(moment, /typed comment/);
   const decision = api.transcriptFeedHtml(session(), "decision");
   assert.doesNotMatch(decision, /typed comment|private/);
-  assert.match(decision, /facilitator line/);
+  assert.match(decision, /Sage line/);
   assert.match(decision, /room hi/);
 });
 
@@ -90,12 +90,12 @@ test("transcript seam: bundle order x2; body moved from room", () => {
 });
 
 
-test("transcript seam: facilitator near-duplicate echo collapses, longer kept", () => {
+test("transcript seam: Sage near-duplicate echo collapses, longer kept", () => {
   const s = session();
   s._typedGroupAnswers = [{ id: "a1", at: 5000,
     text: "That sounds like a real turning point for you." }];
   s.roomMessages = [
-    { at: 5001, name: "Facilitator", facilitator: true,
+    { at: 5001, name: "Sage", facilitator: true,
       text: "That sounds like a genuine turning point for you tonight." },
     { at: 5002, name: "Guest", text: "hmm" }];
   const texts = makeApi([]).transcriptFeedEntries(s)
@@ -107,7 +107,7 @@ test("transcript seam: facilitator near-duplicate echo collapses, longer kept", 
 test("transcript seam: unknown stamp last, stable equal stamps", () => {
   const s = { roomMessages: [
     { at: 1766500005000, name: "Guest", text: "first at five" },
-    { name: "Facilitator", facilitator: true,
+    { name: "Sage", facilitator: true,
       text: "no stamp line" },
     { at: 1766500005000, name: "Guest", text: "second at five" },
     { at: 1766500004000, name: "Guest", text: "earlier" }] };
@@ -117,9 +117,9 @@ test("transcript seam: unknown stamp last, stable equal stamps", () => {
     "second at five", "no stamp line"]);
 });
 
-test("transcript seam: Discord-voice echo of facilitator suppressed", () => {
+test("transcript seam: Discord-voice echo of Sage suppressed", () => {
   const s = { roomMessages: [
-    { at: 1766500005000, name: "Facilitator", facilitator: true,
+    { at: 1766500005000, name: "Sage", facilitator: true,
       text: "That sounds like a real turning point for you." },
     { at: 1766500006000, name: "Jason", voice: true,
       text: "sounds like a real turning point" },
@@ -133,11 +133,11 @@ test("transcript seam: Discord-voice echo of facilitator suppressed", () => {
 
 test("transcript seam: longer final keeps its own time slot", () => {
   const s = { roomMessages: [
-    { at: 1766500005000, name: "Facilitator", facilitator: true,
+    { at: 1766500005000, name: "Sage", facilitator: true,
       text: "That sounds like a real turning point." },
     { at: 1766500006000, name: "Jason", voice: true,
       text: "hmm wait" },
-    { at: 1766500007000, name: "Facilitator", facilitator: true,
+    { at: 1766500007000, name: "Sage", facilitator: true,
       text: "That sounds like a real turning point for you tonight." }] };
   const texts = makeApi([]).transcriptFeedEntries(s)
     .map((e) => e.text);

@@ -202,7 +202,7 @@
       // a flag yet.
       var mtCtxLive = (typeof window.SX.sxZeroProfileActive === "function") ? window.SX.sxZeroProfileActive() : false;
       gwGuideStatus.textContent = g.steps.length
-        ? (guideIsMapTalk() ? "Talk outline queued: " : "Scene guide queued: ") + g.steps.length + " timed step" + (g.steps.length === 1 ? "" : "s") + ", " + guideFmtClock(g.steps[g.steps.length - 1].end) + " total, " + (guideIsMapTalk() ? "progress check" : "check-in pulse") + " every " + g.pulseMin + " min. Cued — playback and the scene clock start when the facilitator prompt is pasted and the facilitator binds; no extra Start press." 
+        ? (guideIsMapTalk() ? "Talk outline queued: " : "Scene guide queued: ") + g.steps.length + " timed step" + (g.steps.length === 1 ? "" : "s") + ", " + guideFmtClock(g.steps[g.steps.length - 1].end) + " total, " + (guideIsMapTalk() ? "progress check" : "check-in pulse") + " every " + g.pulseMin + " min. Cued — playback and the scene clock start when the Sage prompt is pasted and the Sage binds; no extra Start press." 
         : (mtCtxLive ? "No talk outline queued — generate one in the Setter first." : "No scene guide queued.");
     }
     if (gwDomPanel) gwDomPanel.hidden = false; /* always visible in Guide drawer: empty state explains itself (Jason 2026-12-20) */
@@ -251,13 +251,13 @@
       if (gwNowActivity && !guidePlay.on)
         gwNowActivity.textContent = roomElapsed != null
           ? (roomPaused ? "Agenda clock paused — Stop held it"
-             : "Agenda running — facilitator controls the agenda")
-          : "Cued — starts when the facilitator binds";
+             : "Agenda running — Sage controls the agenda")
+          : "Cued — starts when the Sage binds";
       if (gwPlayBtn) {
         gwPlayBtn.disabled = true;
         gwPlayBtn.textContent = "▶ Cued";
         gwPlayBtn.setAttribute("aria-label",
-          "Playback cued; starts when the facilitator binds");
+          "Playback cued; starts when the Sage binds");
       }
       if (gwStopBtn) gwStopBtn.disabled = !guidePlay.on;
       return;
@@ -267,19 +267,19 @@
     for (var i = steps.length - 1; i >= 0; i--) { if (elapsed >= steps[i].start && elapsed < steps[i].end) { idx = i; break; } }
     var cur = idx >= 0 ? steps[idx] : null, nxt = idx + 1 < steps.length ? steps[idx + 1] : null;
     if (gwSceneClock) gwSceneClock.textContent = guideFmtClock(elapsed) + (guidePlay.on ? (guidePlay.paused ? " · paused" : " · playing") : " · cued");
-    if (gwNowActivity) gwNowActivity.textContent = !guidePlay.on ? "Cued — paste the facilitator prompt to start" : (cur ? cur.activity : (elapsed < steps[0].start ? "Scene starts at " + guideFmtClock(steps[0].start) : "Guide finished"));
+    if (gwNowActivity) gwNowActivity.textContent = !guidePlay.on ? "Cued — paste the Sage prompt to start" : (cur ? cur.activity : (elapsed < steps[0].start ? "Scene starts at " + guideFmtClock(steps[0].start) : "Guide finished"));
     if (gwNowNote) gwNowNote.textContent = cur ? (cur.note || "") : "";
     if (gwNowCount) gwNowCount.textContent = cur && guidePlay.on ? guideFmtClock(cur.end - elapsed) + " left in this step" : "";
     if (gwNowProgress) gwNowProgress.style.width = cur ? Math.min(100, Math.max(0, (elapsed - cur.start) / Math.max(1, cur.end - cur.start) * 100)) + "%" : "0%";
     if (gwNextActivity) gwNextActivity.textContent = nxt ? (guideFmtClock(nxt.start) + " — " + nxt.activity) : "Nothing after this step";
     if (gwNextNote) gwNextNote.textContent = nxt ? (nxt.note || "") : "";
-    if (gwPulseStatus && !guidePlay.on) gwPulseStatus.textContent = (guideIsMapTalk() ? "Progress check" : "Check-in pulse") + ": armed when playback starts on facilitator bind — every " + g.pulseMin + " min, plus at every step change. The app holds the timer; the watch holds none.";
+    if (gwPulseStatus && !guidePlay.on) gwPulseStatus.textContent = (guideIsMapTalk() ? "Progress check" : "Check-in pulse") + ": armed when playback starts on Sage bind — every " + g.pulseMin + " min, plus at every step change. The app holds the timer; the watch holds none.";
     /* No Coming up list (Jason, 2026-12-22): the agenda below is the one timed list; guide step times duplicated it and disagreed. */
     if (gwPlayBtn) {
       var cued = !guidePlay.on && guideRoomAwaitingBind();
       gwPlayBtn.disabled = cued;
       gwPlayBtn.textContent = guidePlay.on && !guidePlay.paused ? "⏸ Pause" : guidePlay.paused ? "▶ Resume playback" : cued ? "▶ Cued" : "▶ Start playback";
-      gwPlayBtn.setAttribute("aria-label", guidePlay.on && !guidePlay.paused ? "Pause playback" : guidePlay.paused ? "Resume playback" : cued ? "Playback cued; starts when the facilitator binds" : "Start playback");
+      gwPlayBtn.setAttribute("aria-label", guidePlay.on && !guidePlay.paused ? "Pause playback" : guidePlay.paused ? "Resume playback" : cued ? "Playback cued; starts when the Sage binds" : "Start playback");
     }
     if (gwStopBtn) gwStopBtn.disabled = !guidePlay.on;
   }

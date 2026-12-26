@@ -373,7 +373,7 @@
         ? "You are an expert at writing clear, precise, plain-language agreements. Write dry and precise: no playful or spicy language, no softening of limits, no invented terms."
         : (isMod
           ? "You are an expert discussion moderator who creates structured, balanced, moderated scene guides."
-          : "You are an expert negotiation facilitator who writes warm, clear scene guides for a consensual negotiation conversation. Keep every limit, safeword, and stop signal crisp and unambiguous, exactly as agreed.");
+          : "You are an expert negotiation Sage who writes warm, clear scene guides for a consensual negotiation conversation. Keep every limit, safeword, and stop signal crisp and unambiguous, exactly as agreed.");
       var chunkHandler = core.createStreamChunkHandler({
         textEl: negGuideText,
         statusEl: negGuideStatus,

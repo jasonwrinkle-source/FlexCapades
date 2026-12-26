@@ -157,7 +157,7 @@ test("veiled: heard anonymously, identity nowhere, never relayed", async () => {
   assert.ok(s.voiceQueue.some((q) =>
       q.source === "worker-facilitator" &&
       q.text.includes("Answer for you")),
-    "facilitator's own spoken line relays for echo");
+    "Sage's own spoken line relays for echo");
   const cleaned = cleanSeats({ "seat-9": { consentGranted: true,
     veiled: true, name: "Real Name",
     nameSharedScopes: ["group-2"] } });
@@ -357,7 +357,7 @@ test("private scope: veiled voice refused, typed alone answered", async () => {
   assert.strictEqual(typed.relayed, false);
 });
 
-test("guide prompt: facilitator controls agenda; host suggests",
+test("guide prompt: Sage controls agenda; host suggests",
   () => {
     const fs = require("node:fs");
     const path = require("node:path");
@@ -372,7 +372,7 @@ test("guide prompt: facilitator controls agenda; host suggests",
       "advance is not propose-only");
   });
 
-test("facilitator echo relay: order, unique session ids, exclusions",
+test("Sage echo relay: order, unique session ids, exclusions",
   async () => {
     const s = session();
     s.setMcpBinding({ binding_id: "b1", host_secret: "secret-123" });
@@ -412,5 +412,5 @@ test("facilitator echo relay: order, unique session ids, exclusions",
     await priv.turn("hi", { id: "seat-abc",
       voiceRoom: priv.voiceRoom, consentGranted: true });
     assert.strictEqual(priv.voiceQueue.length, 0,
-      "private facilitator lines never relay");
+      "private Sage lines never relay");
   });

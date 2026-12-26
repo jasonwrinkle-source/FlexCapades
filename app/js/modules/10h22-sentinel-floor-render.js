@@ -38,10 +38,10 @@
             (voiceOn
                 ? " and publish your microphone into the voice channel; " +
                   "release mutes and clears the identification. " +
-                  "The facilitator hears group voice so it does not " +
+                  "The Sage hears group voice so it does not " +
                   "talk over you; Veiled seats are heard anonymously."
                 : "; voice is not enabled in this room, so holding " +
-                  "dictates a comment to the facilitator and release " +
+                  "dictates a comment to the Sage and release " +
                   "sends it and clears the identification.") +
             " Identification only, not a gag: anyone may speak or " +
             "comment at any time.";

@@ -294,7 +294,7 @@
             var bs = ui.session;
             var prompt = "Join FlexCapades room " +
                 (bs ? bs.code : "") +
-                " as my agent PARTICIPANT (not facilitator, not co-host), " +
+                " as my agent PARTICIPANT (not Sage, not co-host), " +
                 "beside my seat " + (bs ? bs.me : "") +
                 ". Connect the Capades MCP connector and call life_group with " +
                 "action=agent_ready, room_code=" +
@@ -614,7 +614,7 @@
                         "data-room-discord-voice");
                     setDiscordVoiceChoice(role, t.value);
                     stagerStatus((role === "steward"
-                        ? "Steward" : "Facilitator") +
+                        ? "Steward" : "Sage") +
                         " Discord voice: " +
                         t.options[t.selectedIndex].text +
                         " — next spoken line.");
@@ -625,7 +625,7 @@
                         "data-room-livekit-voice");
                     setLivekitVoiceChoice(lkRole, t.value);
                     stagerStatus((lkRole === "steward"
-                        ? "Steward" : "Facilitator") +
+                        ? "Steward" : "Sage") +
                         " LiveKit voice: " +
                         t.options[t.selectedIndex].text +
                         " — next spoken line.");
@@ -1409,7 +1409,7 @@
                     endPrivateHelp(true);
                 else if (vto === "__steward__") togglePrivateHelp();
                 else if (vto === "__host_facilitator__")
-                    status("Voice to host + facilitator is the LiveKit room voice channel.", true);
+                    status("Voice to host + Sage is the LiveKit room voice channel.", true);
                 else if (vto === "__private_reply__" ||
                         isPersonRecipient(vto)) {
                     if (!(ui.session.voice &&
@@ -1790,7 +1790,7 @@
                         "function")
                     setDiscordVoiceChoice(role, t.value);
                 status((role === "steward" ? "Steward"
-                    : "Facilitator") + " Discord voice: " +
+                    : "Sage") + " Discord voice: " +
                     t.options[t.selectedIndex].text +
                     " — next spoken line.");
                 return;
@@ -1802,7 +1802,7 @@
                         "function")
                     setLivekitVoiceChoice(lkRole, t.value);
                 status((lkRole === "steward" ? "Steward"
-                    : "Facilitator") + " LiveKit voice: " +
+                    : "Sage") + " LiveKit voice: " +
                     t.options[t.selectedIndex].text +
                     " — next spoken line.");
                 return;

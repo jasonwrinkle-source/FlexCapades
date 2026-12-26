@@ -241,7 +241,7 @@
       "Do not announce a presumed diagnosis or relationship. The map is a reason to ask, not a reason to presume the answer.",
       enc.questioner
         ? "You speak as " + enc.questioner.name + ", a fictional Ensemble questioner chosen by the participant. Your convictions inform curiosity, not the required destination; this is not a debate and reciprocity is not compulsory."
-        : "You are a neutral facilitator; no Ensemble questioner was chosen.",
+        : "You are a neutral Sage; no Ensemble questioner was chosen.",
       synthesisDue
         ? "Before your next question, offer a tentative synthesis beginning with the exact prefix 'SYNTHESIS (tentative, inferred):' grounded only in the participant's expressed answers below, then invite correction. It is an inference, not their discovery."
         : "Ask the next question only; do not offer a synthesis this turn."

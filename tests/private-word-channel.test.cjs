@@ -36,6 +36,6 @@ test("UI panel both host and guest", () => {
   assert.ok(ROOM.includes('flowLedgerHtml(s, "queue") + wrapUpHtml(s)'),
     "queue + wrap-up inside the one Respond form");
   assert.ok(ROOM.includes('value="__steward__"'), "Steward AI-alone recipient option");
-  assert.ok(ROOM.includes('value="__host_facilitator__"'), "Host + facilitator recipient option");
+  assert.ok(ROOM.includes('value="__host_facilitator__"'), "Host + Sage recipient option");
   assert.ok(ROOM.includes("data-room-send-message"));
 });

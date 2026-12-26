@@ -77,7 +77,7 @@ function makeHost(n) {
     { action: "focus", groupId: "group-3",
       focus: { topicId: "t2", seq: 5, source: "mcp-chat" } });
   assert.strictEqual(client.focus, null,
-    "another subgroup's facilitator must not move my phone");
+    "another subgroup's Sage must not move my phone");
   client.apply({ kind: "breakout", from: fac2 },
     { action: "focus", groupId: "group-2",
       focus: { topicId: "t2", seq: 1, source: "mcp-chat" } });
@@ -126,11 +126,11 @@ function makeHost(n) {
   facSession.applyBreakoutState(plan);
   const snap = room.buildRatingStateSnapshot(facSession);
   assert.strictEqual(snap.admitted_count, plan.groups[1].memberIds.length,
-    "snapshot covers only the facilitator's subgroup");
+    "snapshot covers only the Sage's subgroup");
   const sharedNames = Object.values(snap.topics)
     .flatMap((t) => t.shared.map((x) => x.name));
   assert.ok(!sharedNames.includes("Person3"),
-    "host-only rating never forwarded to subgroup facilitator");
+    "host-only rating never forwarded to subgroup Sage");
 
   // Subgroup prompt + create payload: scoped, no whole-room config,
   // metadata only (no member names server-side).
@@ -167,7 +167,7 @@ function makeHost(n) {
   assert.ok(!guestHtml.includes("data-room-breakout-reconvene"));
   assert.ok(!guestHtml.includes("data-room-breakout-copy"),
     "non-facilitator guest gets no controls");
-  assert.match(room.breakoutHtml(facSession, "main"), /data-room-breakout-copy[^>]*>Copy subgroup prompt for AI</, "facilitator copy forefront on main surface");
+  assert.match(room.breakoutHtml(facSession, "main"), /data-room-breakout-copy[^>]*>Copy subgroup prompt for AI</, "Sage copy forefront on main surface");
   assert.ok(!room.breakoutHtml(facSession, "controls").includes("data-room-breakout-copy"), "no duplicate copy button in drawer");
   assert.match(room.breakoutHtml(host, "controls"), /data-room-breakout-reconvene/);
   const plainHost = makeHost(3);

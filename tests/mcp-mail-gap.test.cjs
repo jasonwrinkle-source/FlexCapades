@@ -92,7 +92,7 @@ test("bodies are data, hard lines stated, inbox is summaries only", () => {
 test("gap intake: types, provenance, consent, lifecycle", () => {
   for (const s of ["missing-topic","missing-pole","missing-reason",
                    "display","widget","participant-expressed",
-                   "facilitator-inferred","consented-quote",
+                   "Sage-inferred","consented-quote",
                    "ready-for-jason","occurrences"]) {
     assert.ok(mail.includes(s), s);
   }

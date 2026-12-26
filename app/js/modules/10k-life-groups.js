@@ -402,7 +402,7 @@
                     'adjournment" aria-label="Parked question">' +
                     '</textarea><div class="safety-row"><input ' +
                     'data-lg-park-to placeholder="For (person ' +
-                    'or facilitator)" aria-label="Parked for">' +
+                    'or Sage)" aria-label="Parked for">' +
                     '<button type="button" class="action-btn" ' +
                     'data-lg-park>Park for after</button></div>';
             }
@@ -604,7 +604,7 @@
         } else if (action === "park") {
             post(Object.assign(base(), { action: "lg_park",
                 text: val("[data-lg-park-text]"),
-                to: val("[data-lg-park-to]") || "facilitator" }))
+                to: val("[data-lg-park-to]") || "Sage" }))
                 .then(function (r) { done(st.view,
                     "Parked for after adjournment."); });
         } else if (action === "parked") {

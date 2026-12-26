@@ -214,7 +214,7 @@ test("bring agent renamed Copy prompt, no heading", () => {
     "app/js/modules/10h18-sentinel-respond-render.js", "utf8");
   assert.match(src, /Copy invite for my personal agent \(optional\)<\/button>/);
   assert.doesNotMatch(src, /Paste it to your own AI agent/);
-  assert.match(src, /participant — not facilitator or co-host/);
+  assert.match(src, /participant — not Sage or co-host/);
   assert.ok(!src.includes(">Copy agent prompt</button>"));
   assert.ok(!src.includes(">Bring my agent</strong>"));
 });

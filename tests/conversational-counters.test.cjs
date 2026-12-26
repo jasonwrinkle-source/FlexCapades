@@ -136,7 +136,7 @@ for (const needle of ["convLedger", "forwardConvCountersToMcp",
   assert.ok(room.includes(needle), "sentinel wiring has " + needle);
 }
 assert.ok(room.includes("var convLine = convText(s)"),
-  "host-device facilitator surface carries counters");
+  "host-device Sage surface carries counters");
 const bundle = read("app/data/build-bundle.py");
 assert.ok(bundle.includes('"10h4-conversational-ledger.js"'), "ledger in bundle");
 assert.ok(bundle.indexOf("10h4-conversational-ledger.js") <

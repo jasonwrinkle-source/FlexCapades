@@ -384,12 +384,12 @@
                 "work on this device.");
         } else if (next === "discord") {
             status("Discord voice selected — LiveKit voice " +
-                "stopped on this device. The facilitator " +
+                "stopped on this device. The Sage " +
                 "assignment goes to the Discord worker. Join " +
                 "the Discord voice channel for this room — " +
                 "the Steward hears and speaks there.");
         } else {
-            status("LiveKit voice selected: the facilitator " +
+            status("LiveKit voice selected: the Sage " +
                 "assignment goes to the LiveKit worker.");
         }
         /* Re-relay now so the server cancels the old-transport
@@ -2350,7 +2350,7 @@
                         ui._voiceReconnects = 0;
                         restoreMcpBinding();
                         relayVoiceConsent(ui.session);
-                        status("Voice reconnected — facilitator " +
+                        status("Voice reconnected — Sage " +
                             "connection restored.");
                         renderLive(true);
                     });
@@ -2916,10 +2916,10 @@
             var isLocal = localVoiceSelected();
             status(isLocal
                 ? "Local only voice is selected — chat " +
-                  "facilitator words were not sent to LiveKit " +
+                  "Sage words were not sent to LiveKit " +
                   "voice."
                 : "Discord voice is selected — chat " +
-                  "facilitator words were not sent to LiveKit " +
+                  "Sage words were not sent to LiveKit " +
                   "voice. The Discord Steward speaks in the " +
                   "Discord voice channel.", true);
             return { ok: false,
@@ -2944,7 +2944,7 @@
                  (ui.voiceRoom && ui.voiceRoom.scope === voiceScopeFor(s0)))) {
                 toggleFacilitatorBridge();
             } else {
-                status("Chat facilitator sent words — start LiveKit facilitator voice (Voice controls \u2192 LiveKit voice) to speak them from this device. Steward hearing is separate.");
+                status("Chat Sage sent words — start LiveKit Sage voice (Voice controls \u2192 LiveKit voice) to speak them from this device. Steward hearing is separate.");
             }
             renderLive(true);
             return { ok: true, queued: true, bridgeOn: false };
@@ -3060,7 +3060,7 @@
         }).then(function (buf) {
             if (finished) return;
             if (!buf) {
-                noteProviderDegrade("Facilitator voice " +
+                noteProviderDegrade("Sage voice " +
                     "degraded: no broker TTS audio — " +
                     "speaking on this device's speakers " +
                     "only; remote guests will not hear it.");
@@ -3186,7 +3186,7 @@
            capability; the loser died "already used"
            (2026-12-21 23:18). */
         if (b.starting) {
-            status("Starting LiveKit facilitator voice…");
+            status("Starting LiveKit Sage voice…");
             renderLive(true);
             return b.starting;
         }
@@ -3194,7 +3194,7 @@
             setFacilitatorBridgeWanted(s && s.code, false);
             stopFacilitatorBridge();
             agendaClockFromVoice("voice-stop");
-            status("LiveKit facilitator voice bridge off. " +
+            status("LiveKit Sage voice bridge off. " +
                 "Agenda clock paused. Queued words stay " +
                 "in the log.");
             renderLive(true);
@@ -3204,14 +3204,14 @@
             setVoiceButtonError("facilitator",
                 (localVoiceSelected() ? "Local only" : "Discord") +
                 " voice is selected — the LiveKit " +
-                "facilitator bridge will not start. Switch " +
+                "Sage bridge will not start. Switch " +
                 "to LiveKit voice first if you want it.");
             return Promise.resolve(null);
         }
         if (!s || !normalizeVoiceDescriptor(s.voice)) {
             setVoiceButtonError("facilitator",
                 "Enable LiveKit voice first, then start the " +
-                "LiveKit facilitator bridge.");
+                "LiveKit Sage bridge.");
             return Promise.resolve(null);
         }
         var scope = voiceScopeFor(s);
@@ -3224,13 +3224,13 @@
            was retried forever with the error at the bottom. */
         if (agentCap && agentCapStale(scope) && !opts.retried &&
                 s.role === "host") {
-            status("Facilitator pass expired — reissuing…");
+            status("Sage pass expired — reissuing…");
             return distributeVoiceCapabilities().then(function (ok) {
                 if (!ok || agentCapStale(scope)) {
                     setVoiceButtonError("facilitator",
-                        "Facilitator pass expired and reissue " +
+                        "Sage pass expired and reissue " +
                         "failed. Re-enable LiveKit voice as host, " +
-                        "then Start LiveKit facilitator voice again.");
+                        "then Start LiveKit Sage voice again.");
                     return null;
                 }
                 return toggleFacilitatorBridge({ retried: true });
@@ -3239,12 +3239,12 @@
         if (!agentCap && !ownRoom) {
             setVoiceButtonError("facilitator",
                 "Join LiveKit voice first (or re-enable LiveKit " +
-                "voice as host) so the facilitator has a " +
+                "voice as host) so the Sage has a " +
                 "LiveKit voice room " +
                 "to speak into.");
             return Promise.resolve(null);
         }
-        status("Starting LiveKit facilitator voice bridge…");
+        status("Starting LiveKit Sage voice bridge…");
         renderLive(true);
         // Create and resume the AudioContext synchronously inside
         // the tap: after the async join the gesture has expired
@@ -3300,12 +3300,12 @@
                                 status((localVoiceSelected()
                                     ? "Local only" : "Discord") +
                                     " voice is selected — LiveKit " +
-                                    "facilitator voice stopped " +
+                                    "Sage voice stopped " +
                                     "and will not reconnect.");
                                 renderLive(true);
                                 return;
                             }
-                            status("LiveKit facilitator voice " +
+                            status("LiveKit Sage voice " +
                                 "connection dropped — " +
                                 "reconnecting…");
                             renderLive(true);
@@ -3352,7 +3352,7 @@
             var track = b.dest.stream.getAudioTracks()[0];
             if (track) track.enabled = true;
             b.publishedTrack = track || null;
-            var opts2 = { name: "facilitator" };
+            var opts2 = { name: "Sage" };
             if (joined.LK.Track && joined.LK.Track.Source)
                 opts2.source = joined.LK.Track.Source.Microphone;
             return joined.room.localParticipant.publishTrack(track, opts2)
@@ -3365,7 +3365,7 @@
                     setFacilitatorBridgeWanted(s.code, true);
                     agendaClockFromVoice("voice-start");
                     cueRoomStart("facilitator-voice-connected");
-                    status("LiveKit facilitator voice bridge on — the bound chat AI speaks into " +
+                    status("LiveKit Sage voice bridge on — the bound chat AI speaks into " +
                         (scope === "whole" ? "whole-room" : "subgroup") +
                         " voice via speak_to_room. Agenda clock " +
                         "running. You hear it on this device; " +
@@ -3397,16 +3397,16 @@
                     expiresAt: null, issuedAt: Date.now(),
                     spent: true
                 };
-                status("Facilitator pass was spent — " +
+                status("Sage pass was spent — " +
                     "reissuing and retrying once…");
                 return distributeVoiceCapabilities()
                     .then(function (ok) {
                         if (!ok) {
                             setVoiceButtonError("facilitator",
-                                "Facilitator pass spent and " +
+                                "Sage pass spent and " +
                                 "reissue failed. Re-Enable " +
                                 "voice as host, then Start " +
-                                "facilitator voice again.");
+                                "Sage voice again.");
                             return null;
                         }
                         return toggleFacilitatorBridge(
@@ -3437,7 +3437,7 @@
                     String((e && e.message) || ""))) &&
                     !opts.retried &&
                     livekitVoiceSelected()) {
-                status("Facilitator connection " +
+                status("Sage connection " +
                     (signalFailed ? "could not reach LiveKit" :
                         "cancelled") + " — retrying once…");
                 return toggleFacilitatorBridge(
@@ -3453,25 +3453,25 @@
                       secret: "", hostKey: null };
                 ui._lkSetupDraft.open = true;
                 setVoiceButtonError("facilitator",
-                    "Facilitator bridge could not reach LiveKit " +
+                    "Sage bridge could not reach LiveKit " +
                     "after retrying. The saved LiveKit URL, API " +
                     "key, or API secret may not match — re-enter " +
                     "all three from the same LiveKit project in " +
                     "the LiveKit setup below, Save, Enable " +
                     "LiveKit voice, then Start LiveKit " +
-                    "facilitator voice.");
+                    "Sage voice.");
                 noteProviderDegrade(
-                    "LiveKit facilitator voice degraded: LiveKit " +
+                    "LiveKit Sage voice degraded: LiveKit " +
                     "signaling unreachable — the room " +
                     "continues by text.");
                 return null;
             }
             setVoiceButtonError("facilitator",
-                "Facilitator bridge could not start: " +
+                "Sage bridge could not start: " +
                 ((e && e.message) || "unknown error") +
-                ". Tap Start LiveKit facilitator voice to retry.");
+                ". Tap Start LiveKit Sage voice to retry.");
             noteProviderDegrade(
-                "LiveKit facilitator voice degraded: " +
+                "LiveKit Sage voice degraded: " +
                 ((e && e.message) || "unknown error") +
                 " — the room continues by text.");
             return null;

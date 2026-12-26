@@ -121,7 +121,7 @@
                 source: "Steward alone (only you)",
                 text: a.text || "",
                 detail: "your words were never relayed to " +
-                    "host or facilitator" +
+                    "host or Sage" +
                     (a.answer ? "" : " · waiting for Steward")
             });
             if (a.answer) entries.push({
@@ -175,7 +175,7 @@
                 })) return;
             entries.push({
                 at: m.at || null, thread: "__whole_room__",
-                who: m.name || "Guest",
+                who: m.facilitator ? "Facilitator" : (m.name || "Guest"),
                 source: m.facilitator ? "facilitator"
                     : m.voice ? "Discord voice" : "room chat",
                 text: m.text || "",
@@ -328,7 +328,7 @@
             });
         if (!entries.length) {
             return '<p class="safety-hint">Nothing yet — ' +
-                'Steward-received transcripts and facilitator ' +
+                'Steward-received transcripts and Sage ' +
                 'lines appear here in time order.</p>';
         }
         return '<ul class="gw-link-log" ' +
@@ -338,9 +338,9 @@
                     new Date(e.atMs).toLocaleTimeString([], {
                         hour12: false });
                 return "<li><time>" + esc(when) +
-                    "</time> [" + esc(e.source) +
+                    "</time> [" + esc(e.source === "facilitator" ? "Sage" : e.source === "worker facilitator" ? "worker Sage" : e.source) +
                     "] <strong>" +
-                    esc(e.who) + "</strong>: " + esc(e.text) +
+                    esc(e.who === "Facilitator" ? "Sage" : e.who) + "</strong>: " + esc(e.text) +
                     '<br><span class="safety-hint">' +
                     esc(e.detail) + "</span></li>";
             }).join("") + "</ul>";

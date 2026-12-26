@@ -423,7 +423,7 @@
         var fTargetId = fGroup ? fGroup.facilitatorId : s.hostId;
         var fTarget = s.members[fTargetId];
         var fPub = fGroup && fTarget ? fTarget.pub : s.info.hostPub;
-        if (!fPub) return Promise.resolve({ ok: false, error: "facilitator-not-reachable" });
+        if (!fPub) return Promise.resolve({ ok: false, error: "Sage-not-reachable" });
         return pairwiseKey(s.pair.privateKey, fPub).then(function (k) {
             return s.post("floor", { action: action, seat_id: s.me,
                 name: s.veil ? "a participant" : (s.name || "Guest (unnamed seat)"),
@@ -524,19 +524,19 @@
             var forwarded = typeof noteLostSignal === "function"
                 ? !!noteLostSignal(s.me, { hostDirect: true }) : false;
             status(forwarded
-                ? "Signalled the facilitator: say that again / I'm lost."
-                : "Counted: say that again / I'm lost. Only the count reaches the facilitator.");
+                ? "Signalled the Sage: say that again / I'm lost."
+                : "Counted: say that again / I'm lost. Only the count reaches the Sage.");
             return Promise.resolve({ ok: true, forwarded: forwarded });
         }
         var rGroup = breakoutActive(s) ? ownBreakoutGroup(s) : null;
         var rTargetId = rGroup ? rGroup.facilitatorId : s.hostId;
         var rTarget = s.members[rTargetId];
         var rPub = rGroup && rTarget ? rTarget.pub : s.info.hostPub;
-        if (!rPub) return Promise.resolve({ ok: false, error: "facilitator-not-reachable" });
+        if (!rPub) return Promise.resolve({ ok: false, error: "Sage-not-reachable" });
         return pairwiseKey(s.pair.privateKey, rPub).then(function (k) {
             return s.post("repair", { at: Date.now() }, rTargetId, k);
         }).then(function () {
-            status("Counted: say that again / I'm lost. Only the count reaches the facilitator; no name is stored with it.");
+            status("Counted: say that again / I'm lost. Only the count reaches the Sage; no name is stored with it.");
             return { ok: true };
         }).catch(function (e) {
             status((e && e.error) || "Signal could not send.", true);
@@ -544,7 +544,7 @@
         });
     }
     /* Conversation edges (Jason 2026-12-20): steelman marking is
-       host/facilitator only and counters only — the restatement
+       host/Sage only and counters only — the restatement
        words are never stored, nobody is scored, declining is
        complete and uncounted. Follow-up check-ins are opt-in,
        host-scheduled, and live only on this host device: no

@@ -72,7 +72,7 @@ const t0 = 2000000;
   assert.match(s.deference.note, /never as an accusation/);
   assert.match(s.deference.note, /quiet is not deference/);
   const text = l.text(t0 + 110000, { admitted: admitted6 });
-  assert.match(text, /Deference pattern \(host\/facilitator only\)/);
+  assert.match(text, /Deference pattern \(host\/Sage only\)/);
   assert.strictEqual(l.closeOut(t0 + 110000).deference_invite_signal, 0,
     "close-out has no admitted context, so no named pattern persists");
 }

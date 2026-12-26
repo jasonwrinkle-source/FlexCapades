@@ -43,7 +43,7 @@ test("config: normalize rejects unknown keys, summary reads", () => {
   assert.equal(config.normalizeRoomConfig({ nope: 1 }), null);
   const ok = config.normalizeRoomConfig({ facilitator_mode: "guide" });
   assert.equal(ok.facilitator_mode, "guide");
-  assert.match(config.configSummaryText(ok), /facilitator guide/);
+  assert.match(config.configSummaryText(ok), /Sage guide/);
   assert.equal(config.configNeedsAllow({ facilitator_mode: "guide" }),
     false);
 });

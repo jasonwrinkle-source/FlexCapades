@@ -183,7 +183,7 @@ test("All Reasons cut entirely; signal button remains", () => {
     assert.ok(room.includes("data-room-signal-reasons"),
         "Signal Steward consent button remains");
     assert.ok(room.includes("reasons live only in that pole window"),
-        "facilitator prompt matches the cut");
+        "Sage prompt matches the cut");
 });
 
 test("exactly one intensity bar: sync creates once, never appends per draw", () => {

@@ -406,7 +406,7 @@
         forwardConfigToMcp(); forwardFloorToMcp(true);
         forwardRatingStateToMcp(true); relayVoiceConsent(s);
         startMcpPolling(); updateMcpPanel();
-        status("Facilitator chat reconnected after refresh — same binding, no re-paste needed.");
+        status("Sage chat reconnected after refresh — same binding, no re-paste needed.");
         return true;
     }
     function memberLabel(s, m) {

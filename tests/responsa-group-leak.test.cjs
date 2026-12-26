@@ -35,7 +35,7 @@ assert.ok(scribeSrc.includes(
 const sentinelSrc = roomSource();
 assert.ok(sentinelSrc.includes('SX_RESPONSA_APPEND_BRIEF(text, "stager",') &&
   sentinelSrc.includes("{ group: true, shared: true }"),
-  "Stager/host brief stays group+shared facilitator-only");
+  "Stager/host brief stays group+shared Sage-only");
 
 function extract(src, startMarker, endMarker, label) {
   const start = src.indexOf(startMarker);
@@ -144,8 +144,8 @@ SX.SX_RESPONSA_SET_MODE_CHOICE("setter", "research", { skin: "questcapades" });
 state.setterIds = ["me", "other"]; state.participants = "me,other";
 const setterGroup = c.window.__sxResponsaSetterPrompt("SETTER PROMPT");
 assert.match(setterGroup, /Research mode/);
-assert.match(setterGroup, /Facilitator-only/,
-  "group Setter research brief labelled facilitator-only");
+assert.match(setterGroup, /Sage-only/,
+  "group Setter research brief labelled Sage-only");
 
 // Scribe, cast >= 2: private briefs withheld, chips disabled.
 for (const mode of ["confidant", "companion"]) {
@@ -167,10 +167,10 @@ SX.SX_RESPONSA_SET_MODE_CHOICE("scribe", "research", { skin: "questcapades" });
 c.scribeCastIds = ["me", "other"]; c.scribeLeadId = "me";
 const scribeGroup = c.window.__responsaScribePromptForTest();
 assert.match(scribeGroup, /Research mode/);
-assert.match(scribeGroup, /Facilitator-only/,
-  "group Scribe research brief labelled facilitator-only");
+assert.match(scribeGroup, /Sage-only/,
+  "group Scribe research brief labelled Sage-only");
 
 console.log("PASS: Responsa group leak wiring (multi-profile Setter and " +
   "cast>=2 Scribe withhold Confidant/Companion briefs, private chips " +
-  "disabled in group, solo private brief and group facilitator-only " +
+  "disabled in group, solo private brief and group Sage-only " +
   "non-private brief preserved)");

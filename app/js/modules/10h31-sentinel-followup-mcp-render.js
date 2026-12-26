@@ -86,12 +86,12 @@
            HOST facilitator prompt, distinct from the
            audience personal-agent invite. */
         return '<div class="safety-row" data-room-mcp data-room-mcp-main>' +
-            '<strong tabindex="0" data-ui-tooltip="Copy a prompt, paste into your chat AI. Facilitator: runs the room. Interview: gathers your ratings. Copying opens Session.">Connect chat AI (optional, recommended)</strong>' +
+            '<strong tabindex="0" data-ui-tooltip="Copy a prompt, paste into your chat AI. Sage: runs the room. Interview: gathers your ratings. Copying opens Session.">Connect chat AI (optional, recommended)</strong>' +
             '<span class="safety-hint" data-room-mcp-status role="status" aria-live="polite" data-ui-tooltip="' + esc(mcpStatusTip()) + '">' + esc(mcpStatusText()) + "</span>" +
-            '<button type="button" class="action-btn primary" data-room-mcp-copy data-room-agent-copy-role="host" data-ui-tooltip="Facilitate this room.">Copy facilitator prompt</button>' +
+            '<button type="button" class="action-btn primary" data-room-mcp-copy data-room-agent-copy-role="host" data-ui-tooltip="Facilitate this room.">Copy Sage prompt</button>' +
             '<button type="button" class="action-btn primary" data-room-interview-me data-room-agent-copy-role="host" data-ui-tooltip="Gather your ratings.">Copy interview prompt</button>' +
             '<button type="button" class="action-btn" data-room-mcp-stop' +
-            (ui.mcp && ui.mcp.bindingId && !ui.mcp.stopped ? "" : " hidden") + " data-ui-tooltip=\"Disconnect the bound AI facilitator. The room and its code stay; copy the prompt to connect another AI.\">Disconnect AI</button>" +
+            (ui.mcp && ui.mcp.bindingId && !ui.mcp.stopped ? "" : " hidden") + " data-ui-tooltip=\"Disconnect the bound AI Sage. The room and its code stay; copy the prompt to connect another AI.\">Disconnect AI</button>" +
             '<textarea data-room-mcp-fallback hidden readonly rows="6" style="width:100%" aria-label="Chat AI prompt for manual copy"></textarea>' +
             '</div>';
     }

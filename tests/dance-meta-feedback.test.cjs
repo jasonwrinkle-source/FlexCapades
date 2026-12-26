@@ -63,9 +63,9 @@ for (const phrase of [
   /increasingly narrow questions at the expense of exploring the map/,
   /follow entirely by ear/,
   /never read receipts, markers, or IDs aloud/,
-  /participant testimony, your own facilitator observation\/hypothesis, or canonical map material/,
+  /participant testimony, your own Sage observation\/hypothesis, or canonical map material/,
   /confirmed or unconfirmed/,
-  /Never present facilitator inference or a steelman as participant testimony/,
+  /Never present Sage inference or a steelman as participant testimony/,
   /provenance-labelled, capped/,
   /blocking synchronization and verification/i,
   /outside-agenda topics move freely, host veto after/,
@@ -84,7 +84,7 @@ for (const phrase of [
   /pole tips/,
   /follow entirely by ear/,
   /provenance/,
-  /facilitator inference or steelman is never participant testimony/,
+  /Sage inference or steelman is never participant testimony/,
 ]) assert.match(mcp, phrase, "mcp " + phrase);
 
 const core = read("app/js/modules/05b0b-prompt-core.js");

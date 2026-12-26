@@ -70,7 +70,7 @@ ix_phone($a+['action'=>'ix_ack','id'=>'clue','revision'=>1]);
 check_ix(write_ix($private+['op'=>'status','id'=>'clue','expected_revision'=>1,'request_id'=>'st2'])['delivery']==='recipient_acked');
 foreach ([$host,$b] as $other) check_ix(get_cards($other)===['party'=>[],'recipient'=>[]]);
 $answer=['action'=>'ix_reply','op'=>'respond','request_id'=>'answerA',
-    'audience'=>'recipient','id'=>'clue','expected_revision'=>1,'answer'=>'reply-canary','disclose_to'=>'facilitator'];
+    'audience'=>'recipient','id'=>'clue','expected_revision'=>1,'answer'=>'reply-canary','disclose_to'=>'Sage'];
 refused(fn()=>ix_phone($a+['disclose_to'=>'party']+$answer));
 refused(fn()=>ix_phone($a+$answer));
 $sealed=array_diff_key($answer,['answer'=>1])+['box'=>fixture_box('one')];

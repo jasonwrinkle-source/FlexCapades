@@ -157,14 +157,14 @@
             'data-room-voice-consent-service="livekit" ' +
             'data-ui-tooltip="' + (hearing
                 ? (stewardOn && !bridgeOn
-                    ? "LiveKit Steward worker is in the room and hearing LiveKit group voice; Veiled seats anonymous. Start LiveKit facilitator voice only adds the bound chat AI speaking from this device."
-                    : "Facilitator hearing LiveKit group voice; Veiled seats are heard anonymously.")
-                : "No LiveKit Steward worker or LiveKit facilitator bridge is hearing LiveKit group voice yet. Hold-to-talk dictation still reaches the facilitator as a comment.") + '">' +
+                    ? "LiveKit Steward worker is in the room and hearing LiveKit group voice; Veiled seats anonymous. Start LiveKit Sage voice only adds the bound chat AI speaking from this device."
+                    : "Sage hearing LiveKit group voice; Veiled seats are heard anonymously.")
+                : "No LiveKit Steward worker or LiveKit Sage bridge is hearing LiveKit group voice yet. Hold-to-talk dictation still reaches the Sage as a comment.") + '">' +
             (hearing
                 ? (stewardOn && !bridgeOn
-                    ? "LiveKit Steward hearing group voice; Veiled anonymous (LiveKit facilitator bridge off)"
-                    : "Facilitator hearing LiveKit group voice; Veiled anonymous")
-                : "LiveKit group voice not being heard yet — hold-to-talk dictation still reaches the facilitator") +
+                    ? "LiveKit Steward hearing group voice; Veiled anonymous (LiveKit Sage bridge off)"
+                    : "Sage hearing LiveKit group voice; Veiled anonymous")
+                : "LiveKit group voice not being heard yet — hold-to-talk dictation still reaches the Sage") +
             "</span>";
     }
     function voiceEnableButtonHtml(reEnable) {
@@ -246,7 +246,7 @@
         return '<span data-room-' +
             service.toLowerCase() + '-voices ' +
             'data-room-voice-voices>' +
-            picker("facilitator", "Facilitator") +
+            picker("facilitator", "Sage") +
             picker("steward", "Steward") + '</span>';
     }
     function discordVoicePickerHtml() {
@@ -264,7 +264,7 @@
         var discord = selectedTransport() === "discord";
         return '<span data-room-voice-voices-row>' +
             '<strong tabindex="0" data-ui-tooltip="' +
-            'Facilitator + Steward voices, either path; ' +
+            'Sage + Steward voices, either path; ' +
             'options shown for the selected service. ' +
             'Next spoken line.">Voices</strong>' +
             (discord ? discordVoicePickerHtml()
@@ -625,9 +625,9 @@
         return ' <span data-room-steward-transport-note ' +
             'data-room-voice-shared-controls role="status">' +
             '<strong>Steward: voice transport</strong> ' +
-            'Ears and mouth for the facilitator, plus ' +
+            'Ears and mouth for the Sage, plus ' +
             'fallback wake relay. No separate brain, ' +
-            'provider or model — the facilitator ' +
+            'provider or model — the Sage ' +
             'is the one AI in the room. BYOK keys ' +
             'still serve ears (transcription) and ' +
             'voice (speech). ' +
@@ -726,8 +726,8 @@
             '<strong>Shared Steward brain</strong> ' +
             '<span data-room-voice-shared-note>Applies to ' +
             'whichever voice service is selected. ' +
-            'Independent of the facilitator bind — a ' +
-            'ChatGPT facilitator does not change the ' +
+            'Independent of the Sage bind — a ' +
+            'ChatGPT Sage does not change the ' +
             'Steward brain; pick its provider and ' +
             'model here.</span> ' +
             '<label data-ui-tooltip="Brain the voice Steward thinks with in Discord or LiveKit in this room — not the local chat AI. Inference models draw the shared LiveKit credit; BYOK generates in this browser through your ai-keys broker with its stored keys. Applies to the next Steward reply.">Steward brain ' +
@@ -783,8 +783,8 @@
             facilitatorBridgeHtml(s) +
             ' <span data-room-voice-setup-hint ' +
             'data-ui-tooltip="LiveKit connection/host key, ' +
-            'Facilitator + Steward voice selectors, and ' +
-            'voice transport for the facilitator.">Setup &amp; voices: Stager ' +
+            'Sage + Steward voice selectors, and ' +
+            'voice transport for the Sage.">Setup &amp; voices: Stager ' +
             '\u2192 Voice setup</span></span>';
     }
     function voiceHtml(s, surface) {
@@ -854,7 +854,7 @@
         return ' <span data-room-voice><button type="button" class="action-btn' +
             (joined ? " primary" : "") + '" data-room-voice-toggle ' +
             'data-ui-tooltip="LiveKit control: join or leave ' + label + ' on this device. ' +
-            'Speaking to the group means the facilitator hears you ' +
+            'Speaking to the group means the Sage hears you ' +
             'too, so it does not talk over you — there is no ' +
             'separate AI-hearing switch. Veiled seats are heard ' +
             'anonymously. For a private word, use a side ' +

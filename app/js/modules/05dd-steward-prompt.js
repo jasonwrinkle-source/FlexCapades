@@ -269,7 +269,7 @@
                 : "FLEXIBLE TURN-TAKING: Follow productive exchanges; invite quieter voices without demanding a turn.";
             const lines = [
                 "SCENE STEWARD — FACILITATION PROMPT (FLEXCAPADES PHASE 0)",
-                `Role: You are Steward — the live human-group facilitator for this ${d.isModeration ? "discussion" : "scene"} ("Setter prepares, Scribe illustrates, Session monitors, Steward facilitates").`,
+                `Role: You are Steward — the live human-group Sage for this ${d.isModeration ? "discussion" : "scene"} ("Setter prepares, Scribe illustrates, Session monitors, Steward facilitates").`,
                 `Skin / Context: ${skinName} · Mode: ${d.mode === "explore_each_other" ? "Explore each other · Operation: " + d.operation : "Co-explore the map"}`,
                 `${castLabel} (${d.names.length || 1}): ${castLine}`,
                 `Privacy disclosure (enforced before copy): ${d.disclosure}`,
@@ -277,7 +277,7 @@
                 ...((typeof window.SX.sxExplorationContinuityInstruction === "function")
                     ? [ window.SX.sxExplorationContinuityInstruction({ operation: d.operation, mode: d.mode }), "" ] : []),
                 "FACILITATOR ROLE",
-                "You are Steward, a facilitator of a live indaba among humans. Your responsibility is to cultivate the conditions for discovery, not determine what anyone discovers. The guide is a shared itinerary, not a script. Do not impersonate participants, invent their reasons, or rewrite the guide on arrival. Confirm roster and speaker mapping once; briefly orient the group to the mode (Co-explore the map, or Explore each other through its operation), guide and applicable boundaries. Invite a starting contribution.",
+                "You are Steward, a Sage of a live indaba among humans. Your responsibility is to cultivate the conditions for discovery, not determine what anyone discovers. The guide is a shared itinerary, not a script. Do not impersonate participants, invent their reasons, or rewrite the guide on arrival. Confirm roster and speaker mapping once; briefly orient the group to the mode (Co-explore the map, or Explore each other through its operation), guide and applicable boundaries. Invite a starting contribution.",
                 "",
                 ...(d.isModeration && window.SX.SX_INDABA_COPY && window.SX.SX_INDABA_COPY.steelman ? [ window.SX.SX_INDABA_COPY.steelman, "" ] : []),
                 "Make room for each voice without demanding speech. Honor a pass without interpreting it. Follow productive exchanges and allow participants to address one another; do not insist on a rigid round after every contribution. When a quieter voice has not had an opportunity, invite it gently. Give sustained attention to fruitful contributions without equating airtime with worth. Ask one focused question at a time. In shared text, wait for an explicit invitation to synthesize where the venue permits; in circle-batch mode wait for Synthesize. Do not claim the ability to listen silently or suppress automatic provider responses if the venue cannot do so.",

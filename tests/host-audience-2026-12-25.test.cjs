@@ -15,7 +15,7 @@ assert(bind.includes('LOCAL-ONLY VOICE')&&bind.includes('Do NOT call speak_to_ro
 assert(read('app/js/modules/10h36-sentinel-config.js').includes('voice_scope'));
 assert(read('site-tree/public_html/mcp-server/lib-rooms-setup.php').includes("'voice_scope' => ['local'"));
 assert(read('app/js/modules/10g0-cast-builder-group-builder.js').includes('closest("[data-group-add-profile]")'));
-assert(read('app/js/modules/10h18-sentinel-respond-render.js').includes('Note to host only (not facilitator)'));
+assert(read('app/js/modules/10h18-sentinel-respond-render.js').includes('Note to host only (not Sage)'));
 assert(read('app/js/modules/10h1-sentinel-door.js').includes('gate.manual = gated'));
 assert(read('app/js/modules/10g0-cast-builder-group-builder.js').includes('data-group-admit'));
 assert(read('app/js/modules/03e4b-paint-generator-tapers-markup-build.js').includes('catNeed'));

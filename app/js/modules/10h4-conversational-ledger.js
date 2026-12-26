@@ -556,7 +556,7 @@
                             total_seconds: Math.round(pausedMs(now) / 1000),
                             current_seconds: L.pause.paused
                                 ? Math.round((now - L.pause.since) / 1000) : 0,
-                            note: "Anyone may pause the facilitator to think; the pauser or the host resumes with a one-line recap. Room and silence clocks hold while paused. Count and duration only — never who paused or why."
+                            note: "Anyone may pause the Sage to think; the pauser or the host resumes with a one-line recap. Room and silence clocks hold while paused. Count and duration only — never who paused or why."
                         },
                         unasked: {
                             agenda_never_focused: neverFocused,
@@ -699,7 +699,7 @@
                         ", discussed reasons " + s.steelman.reasons_discussed +
                         " (" + s.steelman.reasons_discussed_linked +
                         " linked to a completed restatement). " + s.steelman.note);
-                    lines.push("Deference pattern (host/facilitator only): " +
+                    lines.push("Deference pattern (host/Sage only): " +
                         (s.deference.signal === "invite-quiet-seats"
                             ? "quiet seats " + s.deference.quiet_seats +
                                 " of " + s.deference.admitted_seats +

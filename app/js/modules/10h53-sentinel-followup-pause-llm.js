@@ -186,8 +186,8 @@
         } else return false;
         pauseGateSpeech(s.pauseState.paused);
         status(s.pauseState.paused
-            ? "Paused — facilitator holds its place; clocks hold too."
-            : "Resumed — facilitator recaps its last point, then continues.");
+            ? "Paused — Sage holds its place; clocks hold too."
+            : "Resumed — Sage recaps its last point, then continues.");
         if (s.post) s.post("pause_state",
             { paused: s.pauseState.paused, at: s.pauseState.at });
         renderLive(true);
@@ -208,12 +208,12 @@
         var pTargetId = pGroup ? pGroup.facilitatorId : s.hostId;
         var pTarget = s.members[pTargetId];
         var pPub = pGroup && pTarget ? pTarget.pub : s.info.hostPub;
-        if (!pPub) return Promise.resolve({ ok: false, error: "facilitator-not-reachable" });
+        if (!pPub) return Promise.resolve({ ok: false, error: "Sage-not-reachable" });
         return pairwiseKey(s.pair.privateKey, pPub).then(function (k) {
             return s.post("pause_request", { action: action, at: Date.now() },
                 pTargetId, k);
         }).then(function () {
-            status(action === "pause" ? "Pause sent to the facilitator."
+            status(action === "pause" ? "Pause sent to the Sage."
                 : "Resume sent — recap, then continue.");
             return { ok: true };
         }).catch(function (e) {
@@ -395,7 +395,7 @@
             var m = s.members[id];
             return m && m.admitted && !m.veil ? memberLabel(s, m) : null;
         }).filter(Boolean);
-        if (cohostNames.length) lines.push("Checked co-hosts (explicit host selection; may advance/admit/set facilitator mode/private-word and inherit first, never receive host-only sharing): " + cohostNames.join(", ") + ".");
+        if (cohostNames.length) lines.push("Checked co-hosts (explicit host selection; may advance/admit/set Sage mode/private-word and inherit first, never receive host-only sharing): " + cohostNames.join(", ") + ".");
         lines.push("LIVE participants (actual joined seats; address them by exactly these names; a seat suffix means the same name/profile is joined on more than one device — use the full label so ghosts and comments land on the right phone): " +
             (addressable.join(", ") || "none yet"));
         lines.push("Source profiles named in the Setter/Scribe plan are material, not live participants, unless they also appear in the LIVE list above. Never attribute testimony, a ghost, or a rating to a source profile that has not joined.");
@@ -434,14 +434,14 @@
             });
             var done = groupShared.filter(function (m) { return m.done[focus.topicId]; })
                 .map(function (m) { return m.name; });
-            if (done.length) lines.push("Answered current topic (group / host-&-facilitator opt-ins only): " + done.join(", "));
+            if (done.length) lines.push("Answered current topic (group / host-&-Sage opt-ins only): " + done.join(", "));
             var sharedValues = groupShared.filter(function (m) {
                 return m.ratings[focus.topicId] != null;
             });
             sharedValues.forEach(function (m) {
                 lines.push(m.name + " current rating (" +
                     (normalizeShareConsent(m.share, s.info).audience === "host"
-                        ? "host & facilitator only — never disclose to the group"
+                        ? "host & Sage only — never disclose to the group"
                         : "group-sharing opt-in") + ")" +
                     ratingSummary(m.ratings[focus.topicId], labels));
             });

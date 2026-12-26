@@ -43,7 +43,7 @@ test("relay accepts every app post/handler kind", () => {
   for (const kind of needed)
     assert.ok(accepted.has(kind),
       "relay.php must accept kind " + kind);
-  assert.ok(accepted.has("facilitator-text"));
+  assert.ok(accepted.has("Sage-text"));
   assert.ok(accepted.has("room-message"));
   /* Door protections stay. */
   assert.match(relay,
@@ -262,7 +262,7 @@ test("Discord render hides LiveKit join/private controls", () => {
   assert.doesNotMatch(html, /Private LiveKit voice/);
 });
 
-test("facilitator never invents mic glitch; failures plain",
+test("Sage never invents mic glitch; failures plain",
   () => {
     const s = new FacilitatorSession({ room: "R1",
       scope: "whole", skin: "quest",

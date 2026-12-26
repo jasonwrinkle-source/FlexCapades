@@ -14,7 +14,7 @@ test("lost: single -> private clarify, share -> restate", () => {
   assert.equal(conv.lostAction(6, 20), "restate");
   assert.equal(conv.lostAction(0, 20), "none");
 });
-test("closure: facilitator proposes, never unilateral", () => {
+test("closure: Sage proposes, never unilateral", () => {
   const p = conv.closureProposal({ saturated: true,
     capacityDropping: true, parkedEmpty: true });
   assert.equal(p.propose, true);

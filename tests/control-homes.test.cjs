@@ -91,7 +91,7 @@ console.log("control-homes: ok");
     "pulse surfaces right below the widget");
   assert.ok(room.includes("function pulseHtml(s)"), "pulse extracted from Help panel");
   assert.ok(room.includes("data-room-facilitator-contact"),
-    "comment + private ask grouped in one facilitator-contact area");
+    "comment + private ask grouped in one Sage-contact area");
   assert.ok(room.includes("data-room-facilitator-text data-room-comment-text data-room-private-ask-text"),
     "one shared text entry; button chooses ask-privately vs comment");
   assert.ok(room.includes("data-room-facilitator-privacy"),
@@ -109,7 +109,7 @@ console.log("control-homes: ok");
   assert.ok(room.includes("pulsePairHtml(s)") && room.includes("pulseHtml(s) +"),
     "Help paired with How it's going in main, not in drawer");
   assert.ok(!room.includes("'</section></details>' + privateAskHtml(s)"),
-    "Help not appended inside facilitator contact / drawer");
+    "Help not appended inside Sage contact / drawer");
   const views2 = read("app/html/03-views.html");
   assert.ok(views2.includes('id="gwRespondDrawerHandle"') &&
     views2.includes('id="gwRespondDrawerPanel"') &&
@@ -126,7 +126,7 @@ console.log("control-homes: ok");
   assert.ok(!room.includes("tabletopHtml(s) + messageHtml(s)"),
     "conversation boxes not scattered below tabletop");
   assert.strictEqual((room.match(/<textarea data-room-facilitator-text/g) || []).length, 1,
-    "exactly one facilitator text field");
+    "exactly one Sage text field");
 }
 console.log("control-homes disclosures/pulse/contact: ok");
 {
@@ -153,7 +153,7 @@ console.log("control-homes two-column: ok");
   assert.ok(room.indexOf("data-room-pulse-clear") < room.indexOf("sx-pulse-stack"), // first occurrence = render seam; wire handler follows
     "Clear pulse beside heading");
   assert.ok(room.includes("data-room-facilitator-disclosure"),
-    "facilitator contact under disclosure, closed by default");
+    "Sage contact under disclosure, closed by default");
   assert.ok(!room.includes("data-room-nudge-disclosure"),
     "silent nudge open, no disclosure (Jason 2026-12-22)");
 }
@@ -178,10 +178,10 @@ console.log("control-homes room-options: ok");
   const room = roomSource();
   const conv = read("app/js/modules/10j-convergence.js");
   const lg = read("app/js/modules/10k-life-groups.js");
-  assert.ok(room.includes(">Copy facilitator prompt</button>") && room.includes(">Copy interview prompt</button>"),
+  assert.ok(room.includes(">Copy Sage prompt</button>") && room.includes(">Copy interview prompt</button>"),
     "Connect copy buttons say what they copy (Jason 2026-12-22)");
   assert.ok(!room.includes("What this means"), "What-this-means disclosure removed");
-  assert.ok(!room.includes("Let AI hear me") && room.includes("No LiveKit Steward worker or LiveKit facilitator bridge is hearing LiveKit group voice yet") && room.includes("Facilitator hearing LiveKit group voice") && room.includes("Discord voice selected"),
+  assert.ok(!room.includes("Let AI hear me") && room.includes("No LiveKit Steward worker or LiveKit Sage bridge is hearing LiveKit group voice yet") && room.includes("Sage hearing LiveKit group voice") && room.includes("Discord voice selected"),
     "Let AI hear me removed; hearing copy reflects actual bridge state");
   assert.ok(room.includes("Connection expires:") && room.includes("mcpStatusTip"),
     "expires/last-event in tooltip");
@@ -320,7 +320,7 @@ console.log("control-homes late batch: ok");
   assert.doesNotMatch(room, /runs topics on every phone/,
     "no grey helper duplicating the host hovertip");
   assert.match(room,
-    /Copy a prompt, paste into your chat AI\. Facilitator: runs the room\. Interview: gathers your ratings\./,
+    /Copy a prompt, paste into your chat AI\. Sage: runs the room\. Interview: gathers your ratings\./,
     "one concise combined hovertip");
   assert.doesNotMatch(room, /breakoutHtml\(s, "controls"\) \+\s*expectedHtml/,
     "expected-group staging line out of host drawer");

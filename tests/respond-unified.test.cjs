@@ -127,13 +127,13 @@ test("park feeds flow queue: parked, addressed, broadcast", () => {
   assert.ok(room.includes("forSeatId: q.forSeatId || null"),
     "parked addressed-to rides group broadcast");
   assert.ok(room.includes("for_seat_id: q.forSeatId || null"),
-    "parked addressed-to rides facilitator snapshot");
+    "parked addressed-to rides Sage snapshot");
   assert.ok(room.includes("Question queue &amp; parked"));
   assert.ok(room.includes("data-flow-group-queue"),
     "parked accumulates visibly in Respond");
 });
 
-test("facilitator parked prose lands in Question queue & parked", () => {
+test("Sage parked prose lands in Question queue & parked", () => {
   /* Jason, 2026-12-22: typed answer said "parked: what is
      love — back after this topic" but the queue strip
      showed None — it renders only flow-ledger entries.

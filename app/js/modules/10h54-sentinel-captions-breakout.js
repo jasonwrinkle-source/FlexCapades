@@ -76,11 +76,11 @@
             })) return;
         pushCaption(diag.text,
             diag.state === "published-unconfirmed"
-                ? "Facilitator (hearing not confirmed)"
-                : "Facilitator",
+                ? "Sage (hearing not confirmed)"
+                : "Sage",
             diag.clientId || ("fac-" + diag.id));
         s.roomMessages.push({ clientId: clientId,
-            name: "Facilitator", text: diag.text,
+            name: "Sage", text: diag.text,
             facilitator: true,
             at: diag.at || Date.now() });
         if (s.roomMessages.length > 50) {
@@ -100,7 +100,7 @@
                 ui._voiceTransport === "local" ||
                 ui._voiceTransport == null) {
             return ' <span data-room-facilitator-bridge-off ' +
-                'role="status">LiveKit facilitator voice is ' +
+                'role="status">LiveKit Sage voice is ' +
                 'off while ' +
                 (ui._voiceTransport === "discord"
                     ? "Discord" : "Local only") +
@@ -114,10 +114,10 @@
            voice — could not be found. */
         return ' <button type="button" class="action-btn' + (b.on ? " primary" : "") +
             '" data-room-facilitator-bridge data-ui-tooltip="LiveKit control: bound chat AI speaks into the LiveKit voice room from this device.">' +
-            (b.on ? "Stop LiveKit facilitator voice"
-                : b.starting ? "Starting LiveKit facilitator voice…"
-                : "Start LiveKit facilitator voice") +
-            "</button>" + voiceButtonErrorHtml("facilitator") +
+            (b.on ? "Stop LiveKit Sage voice"
+                : b.starting ? "Starting LiveKit Sage voice…"
+                : "Start LiveKit Sage voice") +
+            "</button>" + voiceButtonErrorHtml("Sage") +
             providerDegradeHtml();
     }
     /* Breakout UI budget: one line. Host gets split/reconvene;
@@ -153,7 +153,7 @@
                 distributeVoiceCapabilities();
                 status("Split into " + plan.groups.length + " subgroup" +
                     (plan.groups.length === 1 ? "" : "s") + " of about " +
-                    plan.size + ". Each subgroup facilitator copies their " +
+                    plan.size + ". Each subgroup Sage copies their " +
                     "subgroup prompt into their own chat AI; ratings pool " +
                     "only from group-shared opt-ins.");
                 return plan;

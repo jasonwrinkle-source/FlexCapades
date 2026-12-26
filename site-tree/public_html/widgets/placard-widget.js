@@ -2388,7 +2388,7 @@ function render(container, topic, topicId, state, opts) {
         el.setAttribute("data-pole-flash", "true");
         var label = el.getAttribute("data-tip-name") || k;
         el.setAttribute("aria-label", label +
-          " — the facilitator is discussing reasons for this pole; tap to see them");
+          " — the Sage is discussing reasons for this pole; tap to see them");
       } else {
         el.removeAttribute("data-pole-flash");
         el.removeAttribute("aria-label");

@@ -71,8 +71,8 @@
     /* Session live roles (Jason, 2026-12-12): Sex keeps Dom/sub;
        every other skin Facilitator/Participant. Three keys for case:
        "Dom" / "Sub" capitalized, "sub" mid-sentence. */
-    roleLead: { sex: "Dom", vanilla: "Facilitator" },
-    roleLeadLower: { sex: "Dom", vanilla: "facilitator" },
+    roleLead: { sex: "Dom", vanilla: "Sage" },
+    roleLeadLower: { sex: "Dom", vanilla: "Sage" },
     roleParticipantCap: { sex: "Sub", vanilla: "Participant" },
     roleParticipant: { sex: "sub", vanilla: "participant" },
     /* Session activity-input placeholder example (Jason, 2026-12-12):

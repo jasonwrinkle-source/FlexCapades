@@ -243,7 +243,7 @@ test("hold-to-talk is the voice floor: press joins+unmutes, release re-mutes",as
     "short hold-to-talk label; explanation in tooltip");
 });
 
-test("facilitator bridge is audible on the host device (2026-12-21 live bug)",()=>{
+test("Sage bridge is audible on the host device (2026-12-21 live bug)",()=>{
   const src=fs.readFileSync(file,"utf8");
   // Host cannot hear its own published track: local monitor unless subscribed.
   assert.match(src,/src\.connect\(b\.audioCtx\.destination\)/);

@@ -135,7 +135,7 @@
         setLocalReview(s, topicId);
         renderLive(true);
         status("Showing " + topicLabel(topicId) + " on this device. " +
-            "Suggest it to the facilitator to bring the room here.");
+            "Suggest it to the Sage to bring the room here.");
     }
     function setGuestFocus(on) {
         // A QR guest lands on the widget, not the whole Session

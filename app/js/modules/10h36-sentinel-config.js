@@ -251,7 +251,7 @@
     }
     function configSummaryText(config) {
         var parts = [];
-        if (config.facilitator_mode) parts.push("facilitator " + config.facilitator_mode);
+        if (config.facilitator_mode) parts.push("Sage " + config.facilitator_mode);
         if (config.reply_mode) parts.push("reply mode " + config.reply_mode);
         if (config.voice_scope) parts.push("voice scope " +
             (config.voice_scope === "local" ? "Local only"
@@ -518,7 +518,7 @@
         });
         status(ids.length
             ? "Co-hosts checked: " + names.join(", ") +
-              ". They can advance topics, admit waiting seats, set facilitator mode, and send private words; host-only sharing stays with you."
+              ". They can advance topics, admit waiting seats, set Sage mode, and send private words; host-only sharing stays with you."
             : "No co-hosts checked.");
         renderLive(true);
         var posts = [];
@@ -549,7 +549,7 @@
             return Promise.resolve({ ok: false, error: "not-cohost" });
         }
         if (breakoutActive(s) && action !== "admit") {
-            status("Co-host whole-room controls pause during breakout; subgroup facilitator controls stay scoped to the subgroup.", true);
+            status("Co-host whole-room controls pause during breakout; subgroup Sage controls stay scoped to the subgroup.", true);
             return Promise.resolve({ ok: false, error: "breakout" });
         }
         if (!s.info || !s.info.hostPub || !s.pair) {
@@ -588,7 +588,7 @@
         if (p.mcpSeq != null) ackMcpEvent(p.mcpSeq, "rejected-by-host");
     }
     function liveConfigProtocolText(bindingArg) {
-        return "LIVE ROOM CONFIGURATION — the setup is live, no fresh prompt needed. room_status carries config + config_seq (the confirmed setup: facilitator mode, form, operation/mode, agenda order, timing, length/detail/presentation/delivery, explicitness, " +
+        return "LIVE ROOM CONFIGURATION — the setup is live, no fresh prompt needed. room_status carries config + config_seq (the confirmed setup: Sage mode, form, operation/mode, agenda order, timing, length/detail/presentation/delivery, explicitness, " +
             "guide/brief presence, reply_mode — default everyday, host-changeable live, voice_scope local/discord/livekit — switchable live in the same room; room_status voice_scope is the authority and local forbids speak_to_room and every Steward path, discord routes speak_to_room via the host local Discord bot, livekit enables that worker path); check it before transitions and before any voice action, because the host may change it live on the host phone — follow the confirmed config over this prompt where they differ. To change conduct yourself, silently call update_room_config(room_binding=\"" +
             (bindingArg || "<room_binding token from bind_room>") +
             "\", only the fields changing) and verify config_sync in room_status before claiming it applied. Consent-weakening changes and host_assignment authority changes wait for the host Allow tap: replacing guide_text/brief (limits live there), raising explicitness, or changing checked co-hosts. host_assignment={host_seat_id, cohost_seat_ids} uses seat IDs from room_status.participants.seats (host seat must match the " +
@@ -608,7 +608,7 @@
             oneFlushPipelineText(null),
             "",
             (opts && opts.skipFacilitatorMode) ? "" : facilitatorModeText(ui && ui.promptContext),
-            "LIVE SETUP: facilitator mode, form, operation, agenda order, timing and length are live host state; the host may change them on the host phone and the current setup rides in room state — follow the latest host setup over this prompt where they differ. Only consent-weakening changes wait for the host Allow: brief/guide replacement or raising explicitness. Agenda add/reorder/remove and exploring any map topic never need an Allow tap.",
+            "LIVE SETUP: Sage mode, form, operation, agenda order, timing and length are live host state; the host may change them on the host phone and the current setup rides in room state — follow the latest host setup over this prompt where they differ. Only consent-weakening changes wait for the host Allow: brief/guide replacement or raising explicitness. Agenda add/reorder/remove and exploring any map topic never need an Allow tap.",
             (opts && opts.skipFacilitatorMode) ? "" : "",
             mandatoryTopicSyncProtocol("marker"),
             "",
@@ -618,7 +618,7 @@
             "",
             taxoPolemicsProtocol("marker"),
             "",
-            "MULTI-DEVICE ROOM FOCUS MARKER — you are the one designated facilitator who may move the shared widget. For every topic transition above, end that reply with exactly one marker on its own lines:",
+            "MULTI-DEVICE ROOM FOCUS MARKER — you are the one designated Sage who may move the shared widget. For every topic transition above, end that reply with exactly one marker on its own lines:",
             FOCUS_OPEN,
             "topic=<exact topic ID> | step=<human step number, if known> | action=focus",
             FOCUS_CLOSE,

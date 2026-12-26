@@ -26,7 +26,7 @@
             .filter(function (r) { return r && r.reasonId; });
         var body;
         if (!discussed.length) {
-            body = '<p class="safety-hint">No reasons are being discussed yet — sources for discussed reasons appear here as the facilitator takes them up.</p>';
+            body = '<p class="safety-hint">No reasons are being discussed yet — sources for discussed reasons appear here as the Sage takes them up.</p>';
         } else {
             body = '<ul class="gw-link-log">' + discussed.map(function (r) {
                 return '<li><strong>' + esc(r.reasonId) + '</strong> (' +

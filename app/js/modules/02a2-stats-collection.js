@@ -193,7 +193,7 @@
                         " minutes · " + (h.topics || 0) + " topics focused" +
                         (h.agendaSteps ? " of " + h.agendaSteps + " agenda steps" : "") +
                         (h.subgroups ? " · " + h.subgroups + " subgroups" : "") +
-                        " · facilitator: " + mix(h.facilitator) + " · operation: " + mix(h.operation) +
+                        " · Sage: " + mix(h.facilitator) + " · operation: " + mix(h.operation) +
                         (h.conversational && h.conversational.sessions
                             ? " Conversational counters across " + h.conversational.sessions +
                               " rooms: " + (h.conversational.floor_turns || 0) + " speaker-identification turns, " +

@@ -91,14 +91,14 @@
         var now = Date.now();
         if (s.role === "host" || isBreakoutFacilitator(s)) {
             if (now - (s.hostLostCueAt || 0) < HOST_LOST_COOLDOWN_MS) {
-                status("Already signalled the facilitator — a recap cue was just sent.");
+                status("Already signalled the Sage — a recap cue was just sent.");
                 return Promise.resolve({ ok: false, error: "cooldown" });
             }
             s.lostSignalAt = now;
             var posted = noteLostSignal(s.me, { hostDirect: true });
             status(posted
-                ? "Signalled the facilitator that you're lost — a recap cue is on its way."
-                : "Signalled locally — connect a facilitator in Guide/Session so the recap cue reaches them.");
+                ? "Signalled the Sage that you're lost — a recap cue is on its way."
+                : "Signalled locally — connect a Sage in Guide/Session so the recap cue reaches them.");
             renderLive(true);
             return Promise.resolve({ ok: true, forwarded: !!posted });
         }
@@ -110,7 +110,7 @@
         s.lostSignalAt = now;
         var done = function () {
             status("Counted anonymously. Nobody is named; the " +
-                "facilitator is cued only if enough people " +
+                "Sage is cued only if enough people " +
                 "signal within a few minutes.");
             renderLive(true);
             return { ok: true };
@@ -121,7 +121,7 @@
         try { lsPub = directPeer(s, lsTargetId); } catch (_) { lsPub = null; }
         if (!lsPub) {
             s.lostSignalAt = 0;
-            status("Facilitator phone not reachable yet.", true);
+            status("Sage phone not reachable yet.", true);
             return Promise.resolve({ ok: false });
         }
         return pairwiseKey(s.pair.privateKey, lsPub).then(function (k) {
@@ -380,7 +380,7 @@
         var puPub;
         try { puPub = directPeer(s, puTargetId); } catch (_) { puPub = null; }
         if (!puPub) {
-            status("Facilitator phone not reachable yet.", true);
+            status("Sage phone not reachable yet.", true);
             return Promise.resolve({ ok: false });
         }
         return pairwiseKey(s.pair.privateKey, puPub).then(function (k) {
@@ -423,7 +423,7 @@
         s.myPulse.focusSeq = s.focusSeq || 0; s.myPulse.at = Date.now();
         syncPulseToGibberWear(s);
         status("Pulse noted anonymously — only an aggregate " +
-            "can cue the facilitator, and only if enough " +
+            "can cue the Sage, and only if enough " +
             "people signal. Not a rating; nothing is stored.");
         sendPulse();
         renderLive(true);
@@ -458,7 +458,7 @@
         s.myPulse.focusSeq = s.focusSeq || 0; s.myPulse.at = Date.now();
         syncPulseToGibberWear(s);
         status("Depth noted anonymously — only an aggregate " +
-            "can cue the facilitator to adjust rigor, and " +
+            "can cue the Sage to adjust rigor, and " +
             "only if enough people signal. Nothing is stored.");
         sendPulse();
         renderLive(true);

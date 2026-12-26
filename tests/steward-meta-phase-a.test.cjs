@@ -42,7 +42,7 @@ waiting.ratings = { xqu0001: { advocacy: { run: 5 } } }; waiting.done = { xqu000
 const snap = room.buildRatingStateSnapshot(host);
 assert.equal(snap.admitted_count, 4, "waiting member not admitted");
 assert.equal(snap.group_shared_count, 1, "group opt-ins counted separately");
-assert.equal(snap.host_shared_count, 1, "host-audience opt-in reaches facilitator");
+assert.equal(snap.host_shared_count, 1, "host-audience opt-in reaches Sage");
 assert.equal(snap.eligible_count, 2, "eligible = group + host-audience opt-ins");
 assert.equal(snap.current_topic_id, "xqu0001");
 assert.deepEqual(snap.topics.xqu0001, {
@@ -90,7 +90,7 @@ const mcp = readFileSync("site-tree/public_html/mcp-server/mcp.php", "utf8")
   + readFileSync("site-tree/public_html/mcp-server/tool-schema.php", "utf8")
   + readFileSync("site-tree/public_html/mcp-server/tool-registry.php", "utf8")
 assert.ok(mcp.includes("rating_state is live completion plus shared ratings"));
-assert.ok(mcp.includes("audience host = host and facilitator only"));
+assert.ok(mcp.includes("audience host = host and Sage only"));
 assert.ok(lib.includes("'host_shared_count'"));
 assert.ok(lib.includes("$aud = ($person['audience'] ?? '') === 'host'"));
 assert.ok(mcp.includes("'since_seq'"));

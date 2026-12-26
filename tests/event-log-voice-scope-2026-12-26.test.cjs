@@ -57,7 +57,7 @@ const setup = read("site-tree/public_html/mcp-server/lib-rooms-setup.php");
 assert(setup.includes("function cap_room_voice_scope"));
 assert(setup.includes("'speak_to_room_allowed' => $scope !== 'local'"));
 assert(setup.includes("'room.voice_scope_changed'"),
-  "switch queues facilitator event");
+  "switch queues Sage event");
 assert(setup.includes("voice_scope_previous") &&
   setup.includes("voice_scope_changed_at") &&
   setup.includes("config_revision"), "change tracked with revision");
@@ -113,7 +113,7 @@ assert.deepStrictEqual(api.normalizeRoomConfig({ voice_scope: "discord" }),
 assert.strictEqual(api.normalizeRoomConfig({ voice_scope: "zoom" }), null);
 (async () => {
   const res = await api.applyRoomConfig({ voice_scope: "discord" });
-  assert(res.ok, "host applies facilitator voice_scope switch");
+  assert(res.ok, "host applies Sage voice_scope switch");
   assert.deepStrictEqual(transportCalls, [["discord", { fromConfig: true }]],
     "transport switched through voice module, same room");
   assert.strictEqual(session.info.voiceScope, "discord",
@@ -121,7 +121,7 @@ assert.strictEqual(api.normalizeRoomConfig({ voice_scope: "zoom" }), null);
   assert(posts.some(([k, m]) => k === "info" && m.voiceScope === "discord"),
     "scope broadcast sealed to guests");
   assert.strictEqual(api.currentRoomConfig().voice_scope, "discord",
-    "forwarded room config reports discord to facilitator");
+    "forwarded room config reports discord to Sage");
   const back = await api.applyRoomConfig({ voice_scope: "local" });
   assert(back.ok && ui._voiceTransport === "local" &&
     session.info.voiceScope === "local", "switch back to Local only live");

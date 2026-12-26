@@ -137,7 +137,7 @@ const bindingModule = require(
   assert.strictEqual(clockSession.agendaStartedAt, null);
   await play.cueFacilitatorBind("test-bind");
   assert.ok(clockSession.agendaStartedAt,
-    "scene/agenda clock starts at facilitator bind");
+    "scene/agenda clock starts at Sage bind");
   assert.strictEqual(clockSession.agendaPausedElapsed, null);
   // A second poll/bind observation must not restart it.
   const startedAt = clockSession.agendaStartedAt;
@@ -197,8 +197,8 @@ const bindingModule = require(
   const ack14 = posts.find((p) => p.action === "ack" && p.seq === 14);
   assert.ok(ack14, "seq 14 acked");
   assert.notStrictEqual(ack14.decision, "pending",
-    "facilitator advance never acks pending host authorization");
-  assert.ok(bindCues >= 1, "first facilitator event cues the clock");
+    "Sage advance never acks pending host authorization");
+  assert.ok(bindCues >= 1, "first Sage event cues the clock");
 
   // Deliberately invalid advance: reason slug rides the ack.
   aiResult = { ok: false, error: "unknown-topic" };
@@ -229,7 +229,7 @@ const bindingModule = require(
     "no host-authorized advance reason");
   assert.ok(tools.includes("facilitator_controls_agenda") &&
     !tools.includes("pending_host_authorization"),
-    "show_topic: facilitator controls, no pending authorization");
+    "show_topic: Sage controls, no pending authorization");
 
   /* Item 14 (Jason, 2026-12-25): introducing a topic means
      explaining both poles in plain terms, not merely naming
@@ -248,8 +248,8 @@ const bindingModule = require(
       "reading the pole labels aloud is not an introduction"),
       route + " prompt forbids label-only introduction");
     assert.ok(/control the agenda/i.test(text),
-      route + " prompt: facilitator controls the agenda");
+      route + " prompt: Sage controls the agenda");
   }
 
-  console.log("ok topic-advance facilitator-controls 2026-12-25");
+  console.log("ok topic-advance Sage-controls 2026-12-25");
 })().catch((e) => { console.error(e); process.exit(1); });

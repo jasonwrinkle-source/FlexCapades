@@ -28,7 +28,7 @@ async function rpc(query, method, headers = {}) {
     await new Promise((res) => setTimeout(res, 800));
     const full = await rpc("", "tools/list");
     assert.strictEqual(full.body.result.tools.length, 49, "default lists all 49");
-    assert.ok(full.bytes < 88000 /* 49 tools, 86663 measured 2026-12-25 (48-tool pin was 82355 on 2026-12-21; descriptions grew with facilitator bind/switch), full descriptions kept (Jason: no terseness) */, `tools/list full-description budget: ${full.bytes} bytes`);
+    assert.ok(full.bytes < 88000 /* 49 tools, 86663 measured 2026-12-25 (48-tool pin was 82355 on 2026-12-21; descriptions grew with Sage bind/switch), full descriptions kept (Jason: no terseness) */, `tools/list full-description budget: ${full.bytes} bytes`);
     // No subsets: query params never filter the list, and former
     // subset routes are unknown routes (404), not partial listings.
     for (const q of ["?tools=collab", "?tools=solo,info", "?toolset=room"]) {

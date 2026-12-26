@@ -152,7 +152,7 @@ test("app: segmented service selector, selected setup only, Local only default",
     /LiveKit connection|<livekit-bridge>|data-room-livekit-voice=/,
     "Discord selected: no LiveKit setup rendered");
   assert.match(html,
-    /data-room-voice-voices-row>[\s\S]*>Voices<\/strong>[\s\S]*data-room-discord-voice="facilitator"[\s\S]*data-room-discord-voice="steward"/,
+    /data-room-voice-voices-row>[\s\S]*>Voices<\/strong>[\s\S]*data-room-discord-voice="Sage"[\s\S]*data-room-discord-voice="steward"/,
     "shared voices row, Discord options");
   assert.match(html, /Sarah — clear, brisk/);
   assert.doesNotMatch(html, /Nicole/);
@@ -174,7 +174,7 @@ test("app: segmented service selector, selected setup only, Local only default",
     /Discord voice selected|Join the Discord voice channel|data-room-discord-voice=/,
     "LiveKit selected: no Discord setup rendered");
   assert.match(html,
-    /data-room-voice-voices-row>[\s\S]*data-room-livekit-voice="facilitator"[\s\S]*data-room-livekit-voice="steward"/,
+    /data-room-voice-voices-row>[\s\S]*data-room-livekit-voice="Sage"[\s\S]*data-room-livekit-voice="steward"/,
     "shared voices row, LiveKit options");
   assert.match(html, /Selene — soft/);
   assert.match(html, /Ashley — warm/);
@@ -328,7 +328,7 @@ test("app: whole-room text queues group ask in Discord mode only", () => {
   assert.equal(queued.length, 1, "LiveKit behavior unchanged");
 });
 
-test("app: facilitator parked prose files parked flow question", () => {
+test("app: Sage parked prose files parked flow question", () => {
   const parked = [];
   const s = { role: "host", me: "seat-a", members: {},
     roomMessages: [], myPrivateAsks: [],

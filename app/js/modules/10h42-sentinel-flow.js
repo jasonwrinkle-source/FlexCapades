@@ -257,7 +257,7 @@
         var fPub;
         try { fPub = directPeer(s, fTargetId); } catch (_) { fPub = null; }
         if (!fPub) {
-            status("Facilitator phone not reachable yet.", true);
+            status("Sage phone not reachable yet.", true);
             return Promise.resolve({ ok: false });
         }
         return pairwiseKey(s.pair.privateKey, fPub).then(function (k) {
@@ -312,7 +312,7 @@
                       "close-out until addressed."
                     : q.audience === "private"
                     ? "Question queued privately — only you and " +
-                      "the facilitator see it. If discussion " +
+                      "the Sage see it. If discussion " +
                       "answers it, you will be asked to confirm."
                     : "Question queued for the group. If " +
                       "discussion answers it, you will be " +
@@ -328,7 +328,7 @@
             topicId: s && s.focus ? s.focus.topicId : null })
         .then(function (res) {
             if (res.ok) {
-                status("Counted anonymously. The facilitator " +
+                status("Counted anonymously. The Sage " +
                     "sees only an aggregate band if enough " +
                     "people signal; nobody is named.");
                 renderLive(true);
@@ -368,7 +368,7 @@
                 return x.id === msg.questionId;
             });
             if (q) q.status = "answered_proposed";
-            status("The facilitator thinks discussion answered " +
+            status("The Sage thinks discussion answered " +
                 "your queued question — confirm in Help & pulse.");
         } else if (msg.type === "commitment_proposal") {
             s.myCommitmentProposals =
@@ -379,7 +379,7 @@
                     id: String(msg.proposalId || "").slice(0, 80),
                     text: String(msg.text || "").slice(0, 500) });
             }
-            status("The facilitator proposed a commitment for " +
+            status("The Sage proposed a commitment for " +
                 "you — confirm or decline in Help & pulse. " +
                 "Nothing is recorded unless you confirm.");
         }

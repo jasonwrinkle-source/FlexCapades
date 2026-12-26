@@ -92,7 +92,7 @@
                 (id === s.me ? " (you)" : "") +
                 (m.admitted ? "" : " · waiting") + esc(preregMark) + esc(shareMark) + esc(mark) + esc(vals);
             if (s.role === "host" && m.admitted && id !== s.me) {
-                html += ' <label title="Checked co-hosts can advance topics, admit waiting seats, set facilitator mode, send private words, and inherit first if you leave. They never receive host-only sharing."><input type="checkbox" data-room-cohost="' +
+                html += ' <label title="Checked co-hosts can advance topics, admit waiting seats, set Sage mode, send private words, and inherit first if you leave. They never receive host-only sharing."><input type="checkbox" data-room-cohost="' +
                     esc(id) + '"' + (isCohost(s, id) ? " checked" : "") + '> Co-host</label>';
             }
             if (s.role === "host" && m.admitted && id !== s.me &&

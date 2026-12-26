@@ -127,7 +127,7 @@ function cap_host_close(array &$store, array $room, string $roomId, array $body)
 function cap_facilitator_name_sanitize($name, $fallback): string {
     $name = is_string($name) ? trim(preg_replace('/[\x00-\x1F\x7F]+/u', ' ', $name)) : '';
     if ($name === '') $name = is_string($fallback) ? trim($fallback) : '';
-    if ($name === '') $name = 'an AI facilitator';
+    if ($name === '') $name = 'an AI Sage';
     return mb_substr($name, 0, 60);
 }
 
@@ -242,7 +242,7 @@ function cap_host_focus(array &$store, array $room, string $roomId, array $body)
             $store['rooms'][$roomId]['decisions'][$k] =
                 $sameTopic ? 'approve' : 'superseded';
             $store['rooms'][$roomId]['decision_reasons'][$k] =
-                $sameTopic ? 'facilitator-advance-applied'
+                $sameTopic ? 'Sage-advance-applied'
                     : 'host-moved-elsewhere';
         }
     }
@@ -297,7 +297,7 @@ function cap_host_comment(array &$store, array $room, string $roomId, array $bod
     $comment = [
         'client_comment_id' => $clientId, 'at' => gmdate('c'),
         'name' => $source === 'worker-facilitator'
-            ? 'Facilitator'
+            ? 'Sage'
             : ($anonymous ? 'a participant'
                 : ($name !== '' ? $name : 'a participant')),
         'anonymous' => $source === 'worker-facilitator'
@@ -981,7 +981,7 @@ function cap_bind_room(string $roomCode, string $bindSecret, ?string $subject,
         cap_prune_rooms($store);
         $room = cap_room_by_code($store, strtoupper(trim($roomCode)));
         if (!$room || !hash_equals($room['bind_secret_hash'], cap_hash($bindSecret))) {
-            throw new RuntimeException('room not found or bind_secret wrong — ask the host for the current room code and bind secret (after Disconnect AI the host must copy a fresh facilitator prompt; the room code does not change)');
+            throw new RuntimeException('room not found or bind_secret wrong — ask the host for the current room code and bind secret (after Disconnect AI the host must copy a fresh Sage prompt; the room code does not change)');
         }
         if (!cap_room_age_gate_ok($room)) {
             throw new RuntimeException('this Sex room has no 18+ age-gate attestation; '
@@ -1042,17 +1042,17 @@ function cap_binding_disconnected_message($bindingToken): ?string {
     $code = is_array($room) ? ($room['room_code'] ?? '') : '';
     if (($binding['revoked_reason'] ?? '') === 'host_disconnect') {
         return 'DISCONNECTED: the host pressed Disconnect AI and disconnected '
-            . 'you from room ' . $code . '. You are no longer the facilitator; '
+            . 'you from room ' . $code . '. You are no longer the Sage; '
             . 'stop facilitating and do not call room tools with this '
             . 'room_binding. Do not rebind unless the host copies you a fresh '
-            . 'facilitator prompt.';
+            . 'Sage prompt.';
     }
-    return 'DISCONNECTED: you were replaced as facilitator of room ' . $code
+    return 'DISCONNECTED: you were replaced as Sage of room ' . $code
         . ' by ' . ($binding['replaced_by'] ?? 'another AI')
-        . ' — one facilitator binds a room at a time and the newest bind wins. '
+        . ' — one Sage binds a room at a time and the newest bind wins. '
         . 'Stop facilitating and do not call room tools with this '
         . 'room_binding. Do not rebind unless the host copies you a fresh '
-        . 'facilitator prompt.';
+        . 'Sage prompt.';
 }
 
 /* show_topic with a binding records a focus event for the host to

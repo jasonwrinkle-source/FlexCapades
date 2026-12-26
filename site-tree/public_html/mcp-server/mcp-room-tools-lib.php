@@ -87,12 +87,12 @@ function tool_bind_room(string $name, array $args, array $auth): array {
             'text' => 'Bound to room ' . $room['room_code'] . ' on ' . $room['skin']
                 . ' (' . count($room['agenda']) . ' agenda topics). '
                 . 'You (' . ($facilitator['name'] ?? 'this AI') . ') are now '
-                . 'the room\'s ONE facilitator'
+                . 'the room\'s ONE Sage'
                 . ($replaced !== null
                     ? ' — you replaced ' . $replaced . ', who is now '
                       . 'disconnected and can no longer move the phones'
                     : '')
-                . '; the host phone shows your name as the bound facilitator. '
+                . '; the host phone shows your name as the bound Sage. '
                 . 'If a later call returns DISCONNECTED, you were replaced or '
                 . 'the host disconnected you: stop facilitating and do not '
                 . 'rebind unless the host copies you a fresh prompt. '
@@ -155,7 +155,7 @@ function tool_room_wait(string $name, array $args, array $auth): array {
     $result = tool_room_status($name, $args, $auth);
     $result['structuredContent']['room_wait'] = [
         'waited_seconds' => $wait - max(0, $deadline - time()),
-        'echo' => 'new room words, if any, are in picked_up_comments and the facilitator spoken lines above; call room_wait again to keep listening'];
+        'echo' => 'new room words, if any, are in picked_up_comments and the Sage spoken lines above; call room_wait again to keep listening'];
     if (!empty($result['content'][0]['text'])) {
         $result['content'][0]['text'] .= ' Echo bridge: call room_wait again after replying to keep hearing the room without a manual room_status.';
     }
@@ -185,7 +185,7 @@ function tool_room_status(string $name, array $args, array $auth): array {
         'tabletop_responses' => $tabletopResponses];
     $speechText = '';
     foreach (($status['speech_sync']['recent_spoken'] ?? []) as $sp) {
-        $speechText .= ' Facilitator spoke to room (seq '
+        $speechText .= ' Sage spoke to room (seq '
             . (int)$sp['seq'] . ', ' . $sp['state'] . '): "'
             . $sp['text'] . '".';
     }
@@ -395,7 +395,7 @@ function tool_room_status(string $name, array $args, array $auth): array {
             . $skinSwitch['room_skin'] . ' topics as if nothing '
             . 'changed, tell the host plainly, and ask them to '
             . 'start a new room on ' . $skinSwitch['host_skin']
-            . ' in Stager and copy a fresh facilitator prompt so '
+            . ' in Stager and copy a fresh Sage prompt so '
             . 'you can bind to it. Until then, cross-map wandering '
             . 'topics from ' . $skinSwitch['host_skin'] . ' may be '
             . 'shown only where vanilla law allows ('
@@ -450,7 +450,7 @@ function tool_room_status(string $name, array $args, array $auth): array {
             . (isset($last['status'])
                 ? ' status=' . (int)$last['status'] : '')
             . ' at ' . ($last['at'] ?? '?')
-            . ' (full recent log in structuredContent.event_deliveries; a delivered attempt proves the webhook answered, not that the model woke — wake is proven only by the facilitator acting with no other stimulus)';
+            . ' (full recent log in structuredContent.event_deliveries; a delivered attempt proves the webhook answered, not that the model woke — wake is proven only by the Sage acting with no other stimulus)';
     }
     $deliveryText .= '.';
     $configText = ' Config: state=' . ($cfgSync['state'] ?? 'none')
@@ -505,7 +505,7 @@ function tool_room_status(string $name, array $args, array $auth): array {
             . '. Steelman: offered ' . (int)($sm['offered'] ?? 0)
             . ', restated ' . (int)($sm['completed'] ?? 0)
             . ' — before answering an opposing reason, invite its restatement in the answerer own words, check its holder recognizes it, only then rebut; offer never force, declining is complete, counters only, no sincerity score.'
-            . ' Deference pattern (facilitator/host only, aggregates only): '
+            . ' Deference pattern (Sage/host only, aggregates only): '
             . (($df['signal'] ?? 'none') === 'invite-quiet-seats'
                 ? 'quiet seats ' . (int)($df['quiet_seats'] ?? 0)
                     . ' — name it only as an open invitation, never an accusation, never single anyone out; passing is complete'
@@ -645,7 +645,7 @@ function tool_show_topic(string $name, array $args, array $auth): array {
                 'seq' => $focus['seq'],
                 'confirmed' => false,
                 'facilitator_controls_agenda' => true,
-                'reason' => 'posted to the host phone; facilitator advance moves every seat once applied, no host approval — room_status room_sync.reason states any blocker or rejection reason',
+                'reason' => 'posted to the host phone; Sage advance moves every seat once applied, no host approval — room_status room_sync.reason states any blocker or rejection reason',
                 'verify_with' => 'room_status',
             ]],
         '_meta' => ['topic' => $topic, 'seed' => $seed,
@@ -694,7 +694,7 @@ function tool_answer_private_ask(string $name, array $args, array $auth): array 
         throw new RuntimeException('room_binding is invalid or expired — bind again with bind_room');
     }
     if (!empty($event['error'])) {
-        throw new RuntimeException('Steward-alone questions are sealed: their words are never relayed to the facilitator and cannot be answered here. Steward answers the asker directly; room_status carries only an anonymized aggregate steward_signal.');
+        throw new RuntimeException('Steward-alone questions are sealed: their words are never relayed to the Sage and cannot be answered here. Steward answers the asker directly; room_status carries only an anonymized aggregate steward_signal.');
     }
     return [
         'content' => [['type' => 'text',
@@ -760,7 +760,7 @@ function tool_speak_to_room(string $name, array $args, array $auth): array {
                     ? ' queued for the local Discord bot (speech_sync=queued_for_discord_bot'
                     : ' posted to the host device (speech_sync=posted_pending_host_ack')
                 . (!empty($event['deduped']) ? ', deduped retry' : '')
-                . ' — verify with room_status; queued_on_host_device is not proof the room heard it, the facilitator voice bridge must be on).']],
+                . ' — verify with room_status; queued_on_host_device is not proof the room heard it, the Sage voice bridge must be on).']],
         'structuredContent' => [
             'client_id' => $clientId,
             'deduped' => !empty($event['deduped']),
@@ -812,7 +812,7 @@ function tool_director_steer(string $name, array $args, array $auth): array {
     return [
         'content' => [['type' => 'text',
             'text' => 'Steering ' . (!empty($out['deduped']) ? 'already queued (deduped retry)' : 'queued')
-                . ' for the live facilitator in scope ' . $scope
+                . ' for the live Sage in scope ' . $scope
                 . '; notes land in its next reply.']],
         'structuredContent' => ['client_id' => $clientId,
             'deduped' => !empty($out['deduped']),

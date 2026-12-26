@@ -811,7 +811,7 @@ function cap_director_steer(string $roomCode, string $scope,
     foreach ($candidates as $c) if (is_file($c)) { $dbFile = $c; break; }
     if ($dbFile === null) {
         return ['ok' => false,
-            'error' => 'no live facilitator assignment for this room/scope'];
+            'error' => 'no live Sage assignment for this room/scope'];
     }
     $db = new SQLite3($dbFile);
     $db->busyTimeout(5000);
@@ -917,7 +917,7 @@ function cap_director_steer(string $roomCode, string $scope,
     }
     if ($updated === 0) {
         return ['ok' => false,
-            'error' => 'no live facilitator assignment for this room/scope'];
+            'error' => 'no live Sage assignment for this room/scope'];
     }
     return ['ok' => true, 'updated' => $updated, 'deduped' => $deduped,
         'queued_notes' => $queued, 'room' => $roomCode, 'scope' => $scope];

@@ -49,7 +49,7 @@
     var STEPS = [
         { id: "pause", label: "Pause",
           privateText: "Hold everything where it is. The " +
-            "facilitator stops, the agenda holds, and we " +
+            "Sage stops, the agenda holds, and we " +
             "resume with a one-line recap when ready.",
           publicText: "We're pausing here for a moment. " +
             "We'll pick up from this same point.",
@@ -67,11 +67,11 @@
             "holder to confirm or correct, and only then let " +
             "the reply proceed. Offer, never force." },
         { id: "mediated-turn", label: "Mediated turns",
-          privateText: "The facilitator runs short, " +
+          privateText: "The Sage runs short, " +
             "uninterrupted turns and paraphrases each one " +
             "neutrally before the next.",
           publicText: "We'll take short turns for a bit, " +
-            "one voice at a time, with the facilitator " +
+            "one voice at a time, with the Sage " +
             "keeping the thread.",
           guidance: "Invite turns one at a time, protect " +
             "each from interruption, paraphrase neutrally, " +

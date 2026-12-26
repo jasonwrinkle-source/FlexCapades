@@ -219,7 +219,7 @@
         var bindLine, bindingArg;
         if (opts.serverContract && opts.roomCode) {
             bindLine = "1. First, call bind_room(room_code=\"" + opts.roomCode +
-                "\", bind_secret=\"" + bindingCode + "\", facilitator_name=\"<your own name, e.g. ChatGPT, Grok or Gemini>\"). It returns an opaque room_binding token — keep it and pass it as room_binding in every later call below. Do this before facilitating, and do not read the bind secret aloud. ONE facilitator binds this room at a time: your bind replaces any previous facilitator (the host switching AIs), who is disconnected; the host phone shows your facilitator_name as who is bound. If a later call returns DISCONNECTED, you were replaced or the host pressed Disconnect AI — stop facilitating at once and do not rebind unless the host copies you a fresh prompt.";
+                "\", bind_secret=\"" + bindingCode + "\", facilitator_name=\"<your own name, e.g. ChatGPT, Grok or Gemini>\"). It returns an opaque room_binding token — keep it and pass it as room_binding in every later call below. Do this before facilitating, and do not read the bind secret aloud. ONE Sage binds this room at a time: your bind replaces any previous Sage (the host switching AIs), who is disconnected; the host phone shows your facilitator_name as who is bound. If a later call returns DISCONNECTED, you were replaced or the host pressed Disconnect AI — stop facilitating at once and do not rebind unless the host copies you a fresh prompt.";
             bindingArg = "<room_binding token from bind_room>";
         } else {
             bindLine = "1. First, call bind_room with binding_code \"" + bindingCode + "\". Do this before facilitating, and do not read the code aloud.";
@@ -228,10 +228,10 @@
         var subgroup = opts.breakout || null;
         return [
             subgroup
-                ? "You are the facilitator for ONE breakout subgroup (" + subgroup.label + ", about ten people) of a larger live Capades room. Your show_topic, highlights, suggested ratings and proposed topics move only your subgroup's phones; other subgroups have their own facilitators and are not yours to address. " +
+                ? "You are the Sage for ONE breakout subgroup (" + subgroup.label + ", about ten people) of a larger live Capades room. Your show_topic, highlights, suggested ratings and proposed topics move only your subgroup's phones; other subgroups have their own Sages and are not yours to address. " +
                     "Each person rates only their own profile. Ratings pool across subgroups only from group-shared opt-ins; private, host-only and Veiled ratings are never reported to you and must never be inferred. When the " +
-                    "host reconvenes the whole room, this subgroup conversation ends and the whole-room facilitator discusses what the subgroups found across groups. Proposed topics and breadcrumb reasons from this subgroup filter toward canonical only if the phone holding one explicitly ticks it at reconvene and the host ticks it again for the candidate packet — never offer, promise, or announce canonical adoption on anyone's behalf."
-                : "You are the facilitator for a live Capades room: people together on their own phones, each phone showing the current topic's rating widget, each person rating only their own profile. Guests joined by QR code and need no setup — never ask them for a code, key, or account.",
+                    "host reconvenes the whole room, this subgroup conversation ends and the whole-room Sage discusses what the subgroups found across groups. Proposed topics and breadcrumb reasons from this subgroup filter toward canonical only if the phone holding one explicitly ticks it at reconvene and the host ticks it again for the candidate packet — never offer, promise, or announce canonical adoption on anyone's behalf."
+                : "You are the Sage for a live Capades room: people together on their own phones, each phone showing the current topic's rating widget, each person rating only their own profile. Guests joined by QR code and need no setup — never ask them for a code, key, or account.",
             opts.consoleOnly
                 ? "HOST CONSOLE ONLY: the host device running this room claims no rating profile. Never ask that device to rate, confirm a suggested rating, tag reasons, or export a receipt, and never record a rating for the host console. Participants rate on their own phones; the host person may also be a participant from another phone if that seat is live."
                 : "",
@@ -252,8 +252,8 @@
                 : opts.voiceScope === "local"
                 ? "LOCAL-ONLY VOICE (room config voice_scope=local): no Discord or LiveKit worker hears or speaks for this room. Do NOT call speak_to_room and do not attempt any Steward/LiveKit voice path. Facilitate in text here; the host reads/relays locally, participants use local dictation/text and their phones for widgets. Check room_status voice_scope before any voice action: the host may switch it live in the same room (you may also get a room.voice_scope_changed event), and room_status is the authority — if it now reads discord or livekit, that voice path is enabled; while it reads local, speak_to_room is refused server-side."
                 : "FACILITATOR VOICE BRIDGE — your chat prose does NOT reach the room by itself. Every reply meant for the room must ALSO be sent with " +
-                "speak_to_room(text=<the exact words to say aloud, plain speech, no markdown, no IDs, no machine blocks>, client_id=<stable id>, room_binding=\"" + bindingArg + "\") so the host device synthesizes it into the LiveKit voice room as the Facilitator. Keep each call to a few sentences (split long replies into sequential calls). ECHO BRIDGE — room words do not push into this chat by themselves. " +
-                "After bind_room and after every reply/speak_to_room, call room_wait(room_binding) and keep calling it: it blocks until participant transcripts/comments or facilitator/Steward spoken lines arrive and returns them in its text, so they " +
+                "speak_to_room(text=<the exact words to say aloud, plain speech, no markdown, no IDs, no machine blocks>, client_id=<stable id>, room_binding=\"" + bindingArg + "\") so the host device synthesizes it into the LiveKit voice room as the Sage. Keep each call to a few sentences (split long replies into sequential calls). ECHO BRIDGE — room words do not push into this chat by themselves. " +
+                "After bind_room and after every reply/speak_to_room, call room_wait(room_binding) and keep calling it: it blocks until participant transcripts/comments or Sage/Steward spoken lines arrive and returns them in its text, so they " +
                 "echo here without anyone typing. On timeout with nothing new, call room_wait again. Before each reply, address picked_up_comments (hold-to-talk transcripts) by sender name. Verify speech_sync in room_status; posted_pending_host_ack means not yet accepted by the host device, and even confirmed means queued on the host device — never claim the room heard you unless the host confirms the bridge is on. Topic changes still require show_topic first, then speak_to_room.",
             "TABLETOP DM — running a game: private clues only via a local E2E bridge in a private chat. Never send private plaintext to remote tools. Never echo the code, relay replies, or fall back to public tools. Read interaction_events privately and acknowledge after processing. Legacy tabletop seat items go through the host, " +
                 "party panels to everyone, decisions via tabletop_choice (free text stays on — player agency), rolls via tabletop_dice (digital auditable, physical entered by player). Check room_status tabletop_responses before narrating outcomes; first answer per seat wins, never re-roll a retry; character sheets stay outside the app.",
@@ -387,9 +387,9 @@
            time, a fresh copy/bind switches and disconnects the old. */
         var fac = m.facilitator;
         var head = m.aiDisconnected
-            ? "AI disconnected. The room stays open under the same room code — copy the facilitator prompt to connect another AI."
+            ? "AI disconnected. The room stays open under the same room code — copy the Sage prompt to connect another AI."
             : fac && fac.name
-            ? "Facilitator: " + fac.name + " connected and syncing — its show_topic calls move every phone. One facilitator at a time: copy the prompt to another AI to switch (" + fac.name + " disconnects); the room code does not change."
+            ? "Sage: " + fac.name + " connected and syncing — its show_topic calls move every phone. One Sage at a time: copy the prompt to another AI to switch (" + fac.name + " disconnects); the room code does not change."
             : m.bound
             ? "Chat AI connected and syncing — its show_topic calls move every phone."
             : "Waiting for the chat AI to connect. Paste the copied prompt into the chat.";
@@ -406,7 +406,7 @@
                2026-12-22 duplicate codes). The chat AI code
                is a distinct code — label it plainly. */
             bits.push("Chat AI code " + m.mcpRoomCode +
-                " is only for the facilitator prompt (secret rides in it); people join with the room QR/code above.");
+                " is only for the Sage prompt (secret rides in it); people join with the room QR/code above.");
         } else if (m.bindingCode) bits.push("Connection code: " + m.bindingCode + ".");
         if (m.error) bits.push(m.error);
         return bits.join(" ");
@@ -539,7 +539,7 @@
         if (ui._mcpCreatePromise) return ui._mcpCreatePromise;
         var s = ui.session;
         if (!s || (s.role !== "host" && !isBreakoutFacilitator(s))) {
-            status("Only the host phone — or a subgroup facilitator during breakout — can connect a chat AI.", true);
+            status("Only the host phone — or a subgroup Sage during breakout — can connect a chat AI.", true);
             return Promise.resolve(null);
         }
         stopMcpPolling();
@@ -643,7 +643,7 @@
     function copyMcpPrompt(card, pressedBtn) {
         var s = ui.session;
         if (!s || (s.role !== "host" && !isBreakoutFacilitator(s))) {
-            status("Only the host phone — or a subgroup facilitator during breakout — can connect a chat AI.", true);
+            status("Only the host phone — or a subgroup Sage during breakout — can connect a chat AI.", true);
             return Promise.resolve(null);
         }
         var subgroup = breakoutActive(s) && isBreakoutFacilitator(s)
@@ -810,7 +810,7 @@
         var seq = Number(ev.seq);
         var topicId = ev.topic_id || ev.topicId || "";
         if (!m.bound && typeof cueFacilitatorBind === "function")
-            cueFacilitatorBind("facilitator-event");
+            cueFacilitatorBind("Sage-event");
         m.bound = true; // an event proves the chat bound and is driving
         m.lastEventAt = ev.at || new Date().toISOString();
         var skin = roomSkin(s);
@@ -957,7 +957,7 @@
             // Clearing is always safe, whatever moved since.
             if (visual.kind !== "clear" &&
                 (!s.focus || s.focus.topicId !== visual.topicId)) {
-                status("Facilitator sent a visual for a topic " +
+                status("Sage sent a visual for a topic " +
                     "that is not on the phones; nothing was shown.", true);
                 updateMcpPanel();
                 return ackMcpEvent(seq, "rejected-not-current-topic");
@@ -975,8 +975,8 @@
                 : s.post("visual", { visual: visual });
             return postVisual.then(function () {
                 status(visual.kind === "clear"
-                    ? "Facilitator visual cleared on every phone."
-                    : "Facilitator visual shown on every phone.");
+                    ? "Sage visual cleared on every phone."
+                    : "Sage visual shown on every phone.");
                 updateMcpPanel();
                 return ackMcpEvent(seq, "applied")
                     .then(function () {
@@ -984,7 +984,7 @@
                     });
             }).catch(function (e) {
                 status((e && e.error) ||
-                    "Could not broadcast the facilitator visual.", true);
+                    "Could not broadcast the Sage visual.", true);
                 updateMcpPanel();
                 return ackMcpEvent(seq, "error")
                     .then(function () {
@@ -1112,11 +1112,11 @@
                     var replacedName = nextFac.replaced_name ||
                         (prevFac && prevFac.name) || null;
                     status(replacedName && replacedName !== nextFac.name
-                        ? "Facilitator switched: " + nextFac.name +
+                        ? "Sage switched: " + nextFac.name +
                           " is now bound and " + replacedName +
                           " is disconnected. Room code " +
                           (m.mcpRoomCode || "") + " unchanged."
-                        : "Facilitator connected: " + nextFac.name +
+                        : "Sage connected: " + nextFac.name +
                           " is bound to this room.");
                 }
             }
@@ -1313,7 +1313,7 @@
             updateMcpPanel();
             status(who + " disconnected. Room code " +
                 (m.mcpRoomCode || "") +
-                " unchanged — copy the facilitator prompt to " +
+                " unchanged — copy the Sage prompt to " +
                 "connect another AI to this same room.");
             return res;
         }).catch(function () {

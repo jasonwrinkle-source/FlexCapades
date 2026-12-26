@@ -118,7 +118,7 @@ pin("guidance: no attribution, no emotion inference",
   bd.includes("minority report is preserved"));
 
 // Tool: terse, write scope, dispatched, deduped events.
-pin("facilitator tool wired",
+pin("Sage tool wired",
   mcp.includes("'name' => 'breakout_decision'") &&
   mcp.includes("'breakout_decision' => ['scope' => 'capades.write'") &&
   mcp.includes("tool_breakout_decision") &&

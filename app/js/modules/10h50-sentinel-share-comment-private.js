@@ -268,12 +268,12 @@
             var cPub = cGroup && cTarget ? cTarget.pub : s.info.hostPub;
             send = cPub ? pairwiseKey(s.pair.privateKey, cPub).then(function (k) {
                 return s.post("comment", comment, cTargetId, k);
-            }) : Promise.reject({ error: "facilitator phone not reachable yet" });
+            }) : Promise.reject({ error: "Sage phone not reachable yet" });
         }
         return send.then(function () {
             status(comment.anonymous
-                ? "Comment sent anonymously to the host and facilitator; recorded on your device."
-                : "Comment sent as " + comment.name + " to the host and facilitator; recorded on your device.");
+                ? "Comment sent anonymously to the host and Sage; recorded on your device."
+                : "Comment sent as " + comment.name + " to the host and Sage; recorded on your device.");
             renderLive(true);
             return { ok: true, comment: comment };
         }).catch(function (e) {
@@ -351,7 +351,7 @@
             ask.answer = "Steward did not answer just now — " +
                 "it may still be waking up. Ask again in a " +
                 "moment; your words were not relayed to the " +
-                "host or facilitator.";
+                "host or Sage.";
             ask.timedOut = true;
             ask.answerAt = new Date().toISOString();
             status("Steward did not answer just now — ask again in a moment.", true);
@@ -372,7 +372,7 @@
             try { paPub = directPeer(s, paTargetId); } catch (_) { paPub = null; }
             send = paPub ? pairwiseKey(s.pair.privateKey, paPub).then(function (k) {
                 return s.post("private-ask", ask, paTargetId, k);
-            }) : Promise.reject({ error: "facilitator phone not reachable yet" });
+            }) : Promise.reject({ error: "Sage phone not reachable yet" });
         }
         return send.then(function () {
             status("Sent to Steward AI — your words are never relayed.");

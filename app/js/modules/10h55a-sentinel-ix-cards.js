@@ -109,7 +109,7 @@
         var authority=ixAuthority(s);
         var pub;
         try { pub=directPeer(s,authority); } catch (_) { pub=null; }
-        if (!pub) { ixWaiting=null; return status("Facilitator unavailable.",true); }
+        if (!pub) { ixWaiting=null; return status("Sage unavailable.",true); }
         pairwiseKey(s.pair.privateKey,pub).then(function (k) {
             return s.post("ix-request",msg,authority,k);
         }).catch(function () { status("Could not request cards.",true); });
@@ -121,7 +121,7 @@
             msg.group !== ixGroup(s) || (m.breakout ? m.breakout.group_id : null) !== ixGroup(s) ||
             (group && group.memberIds.indexOf(seat)<0) ||
             (seat !== s.me && (!target || !target.admitted || !target.pub))) {
-            if (seat === s.me) status("Connect the chat facilitator first.",true);
+            if (seat === s.me) status("Connect the chat Sage first.",true);
             return;
         }
         return forwardFloorToMcp(true).then(function () {
@@ -218,11 +218,11 @@
     }
     function ixContent(x) {
         if (!x || !x.cards) return '<button class="action-btn" type="button" data-ix-action="join">Open session cards</button>';
-        var html = (x.group ? '<h3 data-ui-tooltip="Interactive cards your subgroup facilitator sent. Answer inside each card below — the card itself is not a button. ' +
-            'Replies go to the card creator’s chat; shared answers are visible to everyone who joins; cards expire at session close.">Subgroup cards</h3>' : '<h3 data-ui-tooltip="Interactive cards the facilitator sent to this room. Answer inside each card below — the card itself is not a button. Replies go to the card creator’s chat, including anyone who can see it; shared ' +
-            'answers are visible to everyone who joins; party content is visible to the service; private cards require a local facilitator bridge; cards expire at session close; copies in chat may remain.">Session cards</h3>') +
+        var html = (x.group ? '<h3 data-ui-tooltip="Interactive cards your subgroup Sage sent. Answer inside each card below — the card itself is not a button. ' +
+            'Replies go to the card creator’s chat; shared answers are visible to everyone who joins; cards expire at session close.">Subgroup cards</h3>' : '<h3 data-ui-tooltip="Interactive cards the Sage sent to this room. Answer inside each card below — the card itself is not a button. Replies go to the card creator’s chat, including anyone who can see it; shared ' +
+            'answers are visible to everyone who joins; party content is visible to the service; private cards require a local Sage bridge; cards expire at session close; copies in chat may remain.">Session cards</h3>') +
             '<button class="action-btn" type="button" data-ix-action="leave">Disconnect cards</button>' +
-            '<details><summary>🔒 Private AI connection</summary><p>For browser-only questions, use Private word. The optional AI connection needs a local bridge. Only give this public invitation to the intended facilitator using the local bridge. Compare the verification code directly before sharing sensitive replies. Their AI provider can read replies.</p><code style="overflow-wrap:anywhere">' +
+            '<details><summary>🔒 Private AI connection</summary><p>For browser-only questions, use Private word. The optional AI connection needs a local bridge. Only give this public invitation to the intended Sage using the local bridge. Compare the verification code directly before sharing sensitive replies. Their AI provider can read replies.</p><code style="overflow-wrap:anywhere">' +
             esc(x.endpoint && x.endpoint.id) + '</code>' +
             (x.verify ? '<p>Compare on both devices</p><code>'+esc(x.verify)+'</code><p><button type="button" data-ix-action="verify">Show verification QR</button></p>' : '')+'</details>';
         ["recipient","party"].forEach(function (scope) {
@@ -254,7 +254,7 @@
                 } else if (open) {
                     if (c.kind !== "choice" && c.kind !== "allocation")
                         html += '<label>Your reply <textarea autocomplete="off" maxlength="1000"></textarea></label>';
-                    if (c.release !== "together" && (scope === "recipient" || c.reply_key)) html += '<button type="button" class="action-btn" data-ix-action="facilitator">Send to creator’s chat only</button>';
+                    if (c.release !== "together" && (scope === "recipient" || c.reply_key)) html += '<button type="button" class="action-btn" data-ix-action="Sage">Send to creator’s chat only</button>';
                     if (scope === "party" && !x.session.veil)
                         html += '<button type="button" class="action-btn" data-ix-action="party">Share with everyone</button>';
                 } else if (c.answered && c.status === "open" && c.release === "together") {
@@ -313,7 +313,7 @@
         var request = {op:"respond",id:c.id,expected_revision:c.revision,
             request_id:randId("reply"),audience:scope,disclose_to:op};
         Promise.resolve().then(async function () {
-            if (op === "facilitator") {
+            if (op === "Sage") {
                 if (!c.reply_key || (scope === "recipient" && c.reply_key !== x.peer)) throw new Error();
                 request.box = await devicePack(scope === "party" ? await deviceEndpoint() : x.endpoint,c.reply_key,scope+"-reply",c.id,c.revision,value);
             } else if (op === "party" && scope === "party" && !x.session.veil) request.answer=value;

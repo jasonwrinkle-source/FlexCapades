@@ -273,11 +273,11 @@ const REMAINING_TIER = [
     ["app/js/modules/06da-profile-sheet-menus-records.js",
      "app/js/modules/06db-profile-sheet-legacy-tabs.js"]],
   ["app/js/modules/10e0-neg-guide-esign.js", 1024,
-    "46d9605da1174f436d3f04c5abb109c05c2fec7d43bba5430a6e57ea034cc55d",
+    "3fd355ab7ed0bcc382e57a1f8dca27eb5292032e5e6b6856cbb5e5683b1ab828",
     ["app/js/modules/10e0a-neg-guide-generate.js",
      "app/js/modules/10e0b-neg-guide-esign-forms.js"]],
   ["app/js/modules/10f-guided-socratic.js", 919,
-    "7be2702cf236a4f17b000924c805bd2a6bafcf43e8e4537f977e50c5c2bf078c",
+    "ddb8b4c8560d9401d13bef6b955a44d2b2fca4b4d17e4467b8dfd8706060cab9",
     ["app/js/modules/10fa-guided-socratic-encounter.js",
      "app/js/modules/10fb-guided-socratic-synthesis-ui.js"]],
   ["app/js/modules/08-ui-wiring.js", 898,
@@ -303,7 +303,7 @@ const REMAINING_TIER = [
     ["app/js/scene-sentinel/02a-watch-journal-drawers.js",
      "app/js/scene-sentinel/02b-watch-mic-ble-link.js"]],
   ["app/js/scene-sentinel/03-guide.js", 950,
-    "f3efc86719e8c564f2cda91a270b5e7d114be75999d19600775250d1e3e93836", // pin updated 2026-12-25 item 24 cued playback
+    "a5188dbdd5c9b8d0f4b1ca2b6576bc44b01ba4f16b2bffdcaec707c0051891c8", // pin updated 2026-12-25 item 24 cued playback
     ["app/js/scene-sentinel/03a-guide-parse-playback.js",
      "app/js/scene-sentinel/03b-guide-hotswap-import-boot.js"]],
   ["app/js/skin-loader/05-roster-freemium.js", 739,

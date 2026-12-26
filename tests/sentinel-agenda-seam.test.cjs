@@ -212,7 +212,7 @@ test("seam 3: bundle order and room re-exports unchanged", () => {
     room.extractRoomFocus("<<<ROOM_FOCUS>>>topic=t1<<<ROOM_FOCUS_END>>>"),
     agenda.extractRoomFocus("<<<ROOM_FOCUS>>>topic=t1<<<ROOM_FOCUS_END>>>"));
   assert.equal(Object.keys(agenda).length, 111,
-               "all 111 section names are returned by create() (108 + m111 facilitator preparation/live/reference builders)");
+               "all 111 section names are returned by create() (108 + m111 Sage preparation/live/reference builders)");
   for (const name of ["formatEstimate", "agendaTimingPlan",
                       "agendaClockVoice", "agendaClockControl",
                       "classifyPress", "reviewNavGesture",

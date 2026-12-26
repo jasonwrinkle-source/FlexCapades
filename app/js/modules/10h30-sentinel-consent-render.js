@@ -44,7 +44,7 @@
             'confirms that exact version. Veiled material is ' +
             'never recorded, quoted, or carried out.</p>' +
             '<p class="safety-hint">Group voice is heard live ' +
-            'by the facilitator so it does not talk over ' +
+            'by the Sage so it does not talk over ' +
             'anyone — hearing, not recording. Veiled seats ' +
             'are heard anonymously.</p>' +
             '<label class="safety-pre-item" data-ui-tooltip="Skip this charter in future rooms on this device. Clear it anytime in Settings (gear in About)."><input type="checkbox" data-conv-charter-remember> <span>Remember on this device</span></label>' +

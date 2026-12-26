@@ -50,9 +50,9 @@ pin("asker timeout degrade, late answer replaces",
   room.includes("Steward did not answer just now")
   && room.includes("ask.timedOut = true")
   && room.includes("(!a.answer || a.timedOut)"));
-pin("steward labels, not facilitator, on asker device",
+pin("steward labels, not Sage, on asker device",
   room.includes("Steward (only you)")
   && room.includes("Waiting for Steward")
-  && !room.includes("Waiting for the facilitator"));
+  && !room.includes("Waiting for the Sage"));
 if (failures) { console.error(failures + " failures"); process.exit(1); }
 console.log("steward-responder: PASS");

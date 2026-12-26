@@ -436,7 +436,7 @@ if ($action === 'issue') {
         $seatId = is_array($seat) ? ($seat['id'] ?? '') : '';
         $kind = is_array($seat) && ($seat['kind'] ?? '') === 'agent' ? 'agent' : 'person';
         if (!vId($seatId)) vfail(400, 'Invalid seat');
-        $name = $kind === 'agent' ? 'Facilitator'
+        $name = $kind === 'agent' ? 'Sage'
             : substr(trim((string)($seat['name'] ?? 'a participant')), 0, 60);
         if ($name === '') $name = 'a participant';
         // Facilitator hearing is inherent to group voice
@@ -527,8 +527,8 @@ if ($action === 'join_token') {
        23:45). Worker seat agent-<scope>; host bridge seat
        facilitator-<scope>. */
     $identity = $row['kind'] === 'agent'
-        ? (strpos((string)$row['seat'], 'facilitator-') === 0
-            ? 'facilitator-' . $row['scope']
+        ? (strpos((string)$row['seat'], 'Sage-') === 0
+            ? 'Sage-' . $row['scope']
             : 'agent-' . $row['scope'])
         : 'seat-' . $row['seat'];
     $ttl = max(300, min(6 * 3600, intval($tenant['token_ttl_seconds'] ?? 3600)));
@@ -568,7 +568,7 @@ if ($action === 'assign_facilitator') {
         /* Discord backup is the group facilitator channel; a
            private seat conversation never rides a shared
            Discord channel. */
-        vfail(403, 'Private voice stays on LiveKit; Discord backup is for the group facilitator.',
+        vfail(403, 'Private voice stays on LiveKit; Discord backup is for the group Sage.',
             ['code' => 'discord_private_refused']);
     }
     $skin = strtolower(trim((string)($input['skin'] ?? '')));
@@ -765,7 +765,7 @@ if ($action === 'assign_facilitator') {
     // Issue the agent capability server-side; it is encrypted at
     // rest and returned only to the authenticated worker on claim.
     $cap = vB64u(random_bytes(32));
-    $storedName = storedDisplayName($dataDir, 'Facilitator');
+    $storedName = storedDisplayName($dataDir, 'Sage');
     $enc = encryptVoiceSecret($dataDir, $cap);
     if ($storedName === null || $enc === null) {
         vfail(503, 'Voice setup could not encrypt the assignment.',
@@ -872,7 +872,7 @@ if ($action === 'assignment_update') {
     $scope = $input['scope'] ?? '';
     $transport = cleanVoiceTransport($input, 'transport', null);
     if ($transport === 'discord' && isPrivateScope((string)$scope)) {
-        vfail(403, 'Private voice stays on LiveKit; Discord backup is for the group facilitator.',
+        vfail(403, 'Private voice stays on LiveKit; Discord backup is for the group Sage.',
             ['code' => 'discord_private_refused']);
     }
     if (isPrivateScope((string)$scope)
@@ -1521,7 +1521,7 @@ if ($action === 'private_start' || $action === 'private_stop') {
         exit;
     }
     $agentCap = vB64u(random_bytes(32));
-    $storedName = storedDisplayName($dataDir, 'Facilitator');
+    $storedName = storedDisplayName($dataDir, 'Sage');
     $enc = encryptVoiceSecret($dataDir, $agentCap);
     if ($storedName === null || $enc === null) {
         vfail(503, 'Voice setup could not encrypt the assignment.',

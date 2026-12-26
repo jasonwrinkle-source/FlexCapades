@@ -37,7 +37,7 @@ pin("legacy stored asks destroyed",
 pin("rate limits", mod.includes("CAP_PRIVATE_ASK_PENDING_PER_SEAT = 3")
   && mod.includes("CAP_PRIVATE_ASK_PER_SEAT_HOUR = 10"));
 pin("anonymous veil", room.includes("anonymous: !!s.veil"));
-pin("facilitator answer refused sealed",
+pin("Sage answer refused sealed",
   mod.includes("'error' => 'steward_only_sealed'")
   && mcp.includes("Steward-alone questions are sealed")
   && !mod.includes("'type' => 'private_answer'"));
@@ -69,12 +69,12 @@ pin("no record_note path", !mod.includes("record_note(")
 pin("steward signal aggregate only",
   mod.includes("function cap_steward_signal_state")
   && mod.includes("'band' => count($seats) >= 6 ? 'many' : 'several'")
-  && mod.includes("never relayed to the facilitator")
+  && mod.includes("never relayed to the Sage")
   && !mod.slice(mod.indexOf("function cap_steward_signal_state"),
       mod.indexOf("function cap_private_ask_sync_state")).includes("seat_id")
   && mcp.includes("Steward signal (aggregate only)"));
-pin("labels facilitator AI / Steward AI",
-  room.includes("Host + facilitator AI")
+pin("labels Sage AI / Steward AI",
+  room.includes("Host + Sage AI")
   && room.includes(">Steward AI alone</option>")
   && !room.includes("AI alone (host does not see)"));
 pin("whole room recipient",

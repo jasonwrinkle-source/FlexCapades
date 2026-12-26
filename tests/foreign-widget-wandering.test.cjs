@@ -44,7 +44,7 @@ assert.ok(lib.includes("cap_is_adult_skin($skin) && !cap_is_adult_skin($defaultS
   "agenda creation refuses Sex into vanilla");
 assert.ok(mcp.includes("vanilla law: a vanilla room may never surface"),
   "show_topic/propose paths refuse Sex into vanilla");
-assert.ok(mcp.includes("Cross-map wandering"), "facilitator prompt explains wandering");
+assert.ok(mcp.includes("Cross-map wandering"), "Sage prompt explains wandering");
 
 // Phone: foreign fetch/render/home partition.
 assert.ok(sentinel.includes("/hosted/data/skins/"), "phones fetch home skin data");

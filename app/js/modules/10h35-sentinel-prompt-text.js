@@ -53,7 +53,7 @@
        added to the agenda object, so it cannot leak into the
        sealed room info or the MCP create payload. */
     var SOURCE_PRECEDENCE_TEXT = "One-flush accumulation (explicit): " +
-        "Setter construction, Scribe details, and Session timing are carried together into this single facilitator prompt; " +
+        "Setter construction, Scribe details, and Session timing are carried together into this single Sage prompt; " +
         "no intermediate LLM call is needed between views. Timing precedence only: Session timed plan, else Setter timed plan, " +
         "else the Scribe scope's own steps. Agenda topics accumulate (Setter encounter first, then Scribe additions, then map-talk additions); " +
         "Scribe form/brief/illustration ride even when Setter topics are present. Conflict order: binding limits/consent and brief, " +
@@ -138,7 +138,7 @@
             ? ctx.pipeline.stages : [];
         var carried = stages.length
             ? stages.map(function (st) { return st.stage + " (" + st.status + (st.detail ? ": " + st.detail : "") + ")"; }).join(" → ")
-            : "Setter construction → Scribe details → Session room → MCP/voice facilitator";
+            : "Setter construction → Scribe details → Session room → MCP/voice Sage";
         return [
             "ONE-FLUSH PIPELINE EVALUATION — DO THIS ONCE, SILENTLY, BEFORE THE LIVE SESSION",
             "Carried stages: " + carried + ".",
@@ -179,11 +179,11 @@
             });
             if (own.length) lines.push("- " + (m.name || "a participant") +
                 (consent.audience === "host"
-                    ? " (host & facilitator only — never disclose to the group)" : "") +
+                    ? " (host & Sage only — never disclose to the group)" : "") +
                 ": " + own.join("; "));
         });
         if (!lines.length) return "";
-        return "SHARED RATINGS (group opt-ins, plus host-&-facilitator opt-ins labelled as such and never to be disclosed to the group; private, Veiled and revoked ratings excluded; " +
+        return "SHARED RATINGS (group opt-ins, plus host-&-Sage opt-ins labelled as such and never to be disclosed to the group; private, Veiled and revoked ratings excluded; " +
             "a missing topic or flank is no position, never neutral; flanks separate, never averaged):\n" +
             lines.join("\n");
     }
@@ -253,7 +253,7 @@
         if (stepsText) {
             parts.push("");
             parts.push("TIMED STEPS AND NOTES (the server agenda clock is authoritative for elapsed time and step transitions; pace events queue in room_status picked_up_pace_events for your next turn — nothing wakes or interrupts you, and pickup is not proof you acted. Still a pacing guide, not a script: meander where the conversation leads; " +
-                "the facilitator may explore any map topic without a host Allow tap; check-ins invite adjustment, not compliance):");
+                "the Sage may explore any map topic without a host Allow tap; check-ins invite adjustment, not compliance):");
             parts.push(stepsText);
         }
         if (ctx && ctx.guideText) {

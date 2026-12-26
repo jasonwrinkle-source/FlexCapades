@@ -20,7 +20,7 @@ assert.strictEqual(room.voiceScopeFor(host), "whole");
 let plan = room.voicePlanFor(host);
 assert.strictEqual(plan.length, 1);
 assert.strictEqual(plan[0].scope, "whole");
-assert.strictEqual(plan[0].seats.length, 26, "25 people + facilitator agent");
+assert.strictEqual(plan[0].seats.length, 26, "25 people + Sage agent");
 assert.strictEqual(plan[0].seats.at(-1).kind, "agent");
 
 const split = room.planBreakoutGroups(host, 10);
@@ -29,7 +29,7 @@ plan = room.voicePlanFor(host);
 assert.deepStrictEqual(plan.map((b) => b.scope),
   ["group-1", "group-2", "group-3"]);
 assert.deepStrictEqual(plan.map((b) => b.seats.length), [10, 9, 9],
-  "subgroups 5-10 people plus one facilitator agent each");
+  "subgroups 5-10 people plus one Sage agent each");
 const seatScopes = new Map();
 plan.forEach((b) => b.seats.filter((x) => x.kind === "person")
   .forEach((x) => { assert.ok(!seatScopes.has(x.id)); seatScopes.set(x.id, b.scope); }));
@@ -189,7 +189,7 @@ assert.strictEqual(room.queueFacilitatorSpeech({ text: "  " }).ok, false);
 const bridgeHost = makeHost(3);
 bridgeHost.voice = room.normalizeVoiceDescriptor({ enabled: true, sessionId: "s1" });
 assert.match(room.facilitatorBridgeHtml(bridgeHost), /data-room-facilitator-bridge/);
-assert.match(room.facilitatorBridgeHtml(bridgeHost), /Start LiveKit facilitator voice/);
+assert.match(room.facilitatorBridgeHtml(bridgeHost), /Start LiveKit Sage voice/);
 assert.match(roomSrc, /voiceAgentCaps\[scope\]/, "agent capability used for bridge");
 assert.match(roomSrc, /createMediaStreamDestination/, "synthesized audio published as track");
 assert.match(roomSrc, /publishTrack\(track, opts2\)/);

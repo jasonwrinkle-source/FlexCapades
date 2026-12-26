@@ -51,7 +51,7 @@
         }).join("");
         var mineList = mine.map(function (q) {
             var confirm = q.status === "answered_proposed"
-                ? "<br><strong>Facilitator thinks discussion " +
+                ? "<br><strong>Sage thinks discussion " +
                   "answered this. Did it?</strong> " +
                   '<button type="button" class="action-btn" ' +
                   'data-flow-asker-confirm="yes" data-qid="' +
@@ -109,7 +109,7 @@
             'data-ui-tooltip="Queue a question for the group ' +
             'or privately, or park one for wrap-up, from the ' +
             'recipient pulldown above. If discussion answers ' +
-            'a queued question, the facilitator marks it and ' +
+            'a queued question, the Sage marks it and ' +
             'you confirm before it clears. Parked questions ' +
             'stay visible here and in close-out.">' +
             "Question queue &amp; parked</strong></p>" +
@@ -289,11 +289,11 @@
                     (s.questions || []).filter(function (q) {
                         return s.focus && q.id === s.focus.topicId;
                     })[0] || null }) : "") +
-            '<div data-room-help-panel aria-label="Help" data-ui-tooltip="Help in this room: ask Steward privately (words never relayed to host or facilitator), catch up, signal you are lost. How the discussion itself is going lives in How it\u2019s going, right below the widget.">' +
+            '<div data-room-help-panel aria-label="Help" data-ui-tooltip="Help in this room: ask Steward privately (words never relayed to host or Sage), catch up, signal you are lost. How the discussion itself is going lives in How it\u2019s going, right below the widget.">' +
             pulseCue + relay +
             (list ? '<ul class="gw-link-log" data-room-private-asks>' + list + "</ul>" : "") +
             '<div class="safety-row"><button type="button" class="action-btn" data-room-private-catchup data-ui-tooltip="Catch-up is answered only to you.">Re-explain / catch me up</button>' +
-            '<button type="button" class="action-btn" data-room-im-lost data-ui-tooltip="Sends no text and names nobody: the facilitator is cued to recap only if enough people signal within a few minutes.">I\u2019m lost</button>' +
+            '<button type="button" class="action-btn" data-room-im-lost data-ui-tooltip="Sends no text and names nobody: the Sage is cued to recap only if enough people signal within a few minutes.">I\u2019m lost</button>' +
             '<button type="button" class="action-btn" data-conv-misheard>You didn\u2019t get me</button>' +
             '<button type="button" class="action-btn" data-conv-private-channel>Side conversation</button></div></div>' +
 
@@ -315,7 +315,7 @@
             (pulseOpen ? " open" : "") + '>' +
             '<summary data-ui-tooltip="How the discussion itself is going, not a topic rating. Pulse is how the discussion itself is going — not a topic rating. Enjoyment is liking this; ' +
             esc(pulseEnduranceNoun()) +
-            ' is stamina to keep going — you can enjoy it and still be running low. Unset until you move a slider; missing is not neutral. Only an aggregate can cue the facilitator, only if enough people signal; nobody is named and nothing is stored."><strong>How it\u2019s going</strong> ' +
+            ' is stamina to keep going — you can enjoy it and still be running low. Unset until you move a slider; missing is not neutral. Only an aggregate can cue the Sage, only if enough people signal; nobody is named and nothing is stored."><strong>How it\u2019s going</strong> ' +
             '<button type="button" class="action-btn" data-ui-tooltip="Clear your pulse sliders back to unset. Missing is not neutral; nobody is named and nothing is stored." ' +
             'data-room-pulse-clear>Clear pulse</button></summary>' +
             (pulseStale(s)
@@ -385,7 +385,7 @@
     var RESPOND_TABS = [
         ["message", "Message",
             "One compose field; the recipient pulldown routes " +
-            "it: whole room, host + facilitator, Steward " +
+            "it: whole room, host + Sage, Steward " +
             "alone, question queue, park, or a private word."],
         ["moment", "Moment",
             "How this moment landed: That landed / Tension, " +
@@ -507,7 +507,7 @@
            (gear in About) — one home (Jason,
            2026-12-22); not in the audience row. */
         /* Morphing copy button (Jason, 2026-12-22): the
-           host's copy button is the facilitator prompt in
+           host's copy button is the Sage prompt in
            Stager; here in Session only audience seats get
            the personal-agent invite. Host keeps the
            agent-ready shortlist, no second copy button. */
@@ -523,7 +523,7 @@
             'data-room-agent-copy-role="audience" ' +
             'data-ui-tooltip="' +
             'Your agent joins beside your seat as a ' +
-            'participant — not facilitator or co-host.">' +
+            'participant — not Sage or co-host.">' +
             'Copy invite for my personal agent (optional)</button>' +
             '<textarea data-room-agent-fallback hidden ' +
             'readonly rows="6" style="width:100%" ' +
@@ -554,7 +554,7 @@
         if (value === "__steward__")
             return "Steward AI alone — full privacy note: " +
                 "this is a private conversation between you " +
-                "and the AI. The group, host, and facilitator " +
+                "and the AI. The group, host, and Sage " +
                 "AI cannot hear or read it, and your words are " +
                 "never relayed to them; only an anonymized " +
                 "aggregate signal (several/many, no names, " +
@@ -566,7 +566,7 @@
             return "Whole room = everyone admitted sees it" +
                 (s && s.veil ? " (anonymous, Veil on)." : ".");
         if (value === "__host_facilitator__")
-            return "Host + facilitator AI = both see it. " +
+            return "Host + Sage AI = both see it. " +
                 "Recorded on your device and in your receipt.";
         if (value === "__question_queue__")
             return "Question queue (group) = queued visibly " +
@@ -574,7 +574,7 @@
                 "as answered.";
         if (value === "__question_queue_private__")
             return "Question queue (private) = only you and " +
-                "the facilitator see it; never broadcast.";
+                "the Sage see it; never broadcast.";
         if (value === "__park__")
             return "Park = held for wrap-up, visible in " +
                 "Respond and close-out until addressed.";
@@ -602,7 +602,7 @@
                 sel("__whole_room__") + ">Whole room</option>" +
             '<option value="__host_facilitator__"' +
                 sel("__host_facilitator__") +
-                ">Host + facilitator AI</option>" +
+                ">Host + Sage AI</option>" +
             '<option value="__steward__"' + sel("__steward__") +
                 ">Steward AI alone</option>" +
             '<option value="__question_queue__"' +
@@ -623,13 +623,13 @@
                     ' data-person-name="' +
                     esc(m.name || "Guest") + '">' +
                     (id === s.hostId
-                        ? "Note to host only (not facilitator): "
+                        ? "Note to host only (not Sage): "
                         : "Private word: ") +
                     esc(m.name || "Guest") + "</option>";
             }).join("")
             : '<option value="__private_reply__"' +
                 sel("__private_reply__") +
-                ">Note to host only (not facilitator)</option>");
+                ">Note to host only (not Sage)</option>");
         var person = isPersonRecipient(selected);
         var selMember = person ? s.members[selected] : null;
         var canMailbox = !!(selMember &&
@@ -646,7 +646,7 @@
             whisperListHtml(s) +
             '<textarea data-room-facilitator-text data-room-comment-text data-room-private-ask-text data-room-whisper-text rows="2" maxlength="1000" ' +
             'style="width:100%" placeholder="Write once — ' +
-            "the conversation decides: room, host + facilitator, " +
+            "the conversation decides: room, host + Sage, " +
             "Steward alone, question queue, park for " +
             'wrap-up, or a private word" ' +
             'aria-label="Respond message"></textarea>' +

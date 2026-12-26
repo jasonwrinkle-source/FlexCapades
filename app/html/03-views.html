@@ -138,7 +138,7 @@
 <div class="gw-drawer-head"><h3 id="gwGuideDrawerTitle">Play-by-play &amp; scene guide</h3><button type="button" class="gw-drawer-close" id="gwGuideDrawerClose" aria-label="Close play-by-play and scene guide" data-ui-tooltip="Close the guide drawer.">×</button></div>
 <section aria-labelledby="gwDomPanelTitle" class="safety-card gw-dom-panel" id="gwDomPanel">
 <h3 id="gwDomPanelTitle">Play-by-play</h3>
-<p class="safety-status" id="gwDomEmpty">No guide queued yet — queue a scene guide below and the play-by-play (now, scene clock, Pause/Stop, agenda) appears here. Playback starts when the facilitator binds. No room needs to be live for this.</p>
+<p class="safety-status" id="gwDomEmpty">No guide queued yet — queue a scene guide below and the play-by-play (now, scene clock, Pause/Stop, agenda) appears here. Playback starts when the Sage binds. No room needs to be live for this.</p>
 <div class="gw-dom-grid">
 <div class="gw-dom-now">
 <span class="gw-live-label">Now</span>
@@ -152,7 +152,7 @@
 <strong class="gw-dom-activity" id="gwSceneClock">0:00</strong>
 <span class="gw-dom-note" id="gwPulseStatus">Check-in pulse: not armed.</span>
 <div class="safety-row">
-<button class="action-btn primary" disabled="" id="gwPlayBtn" type="button" aria-label="Playback cued; starts when the facilitator binds" data-ui-tooltip="Playback is cued: it starts when the facilitator prompt is pasted and the facilitator binds. Then this pauses/resumes.">▶ Cued</button>
+<button class="action-btn primary" disabled="" id="gwPlayBtn" type="button" aria-label="Playback cued; starts when the Sage binds" data-ui-tooltip="Playback is cued: it starts when the Sage prompt is pasted and the Sage binds. Then this pauses/resumes.">▶ Cued</button>
 <button class="action-btn" disabled="" id="gwStopBtn" type="button" aria-label="Stop playback" data-ui-tooltip="Stop playback and pause the agenda clock.">⏹ Stop</button>
 </div>
 <div id="gwRoomAgendaSlot"></div>
@@ -188,19 +188,19 @@
 </section>
 </div>
 <div class="gw-drawer-wrap respond-drawer-wrap">
-<button type="button" class="gw-drawer-handle respond-drawer-handle" id="gwRespondDrawerHandle" aria-expanded="false" aria-controls="gwRespondDrawerPanel" aria-label="Open respond — conversation response forms" data-ui-tooltip="Respond — one form: whole room, host + facilitator, Steward alone, question queue, park for wrap-up, or a private word to a person"><span>Respond</span></button>
+<button type="button" class="gw-drawer-handle respond-drawer-handle" id="gwRespondDrawerHandle" aria-expanded="false" aria-controls="gwRespondDrawerPanel" aria-label="Open respond — conversation response forms" data-ui-tooltip="Respond — one form: whole room, host + Sage, Steward alone, question queue, park for wrap-up, or a private word to a person"><span>Respond</span></button>
 <div class="gw-drawer-backdrop" id="gwRespondDrawerBackdrop" hidden></div>
 <section aria-labelledby="gwRespondDrawerTitle" class="safety-card gw-drawer respond-drawer" id="gwRespondDrawerPanel" aria-hidden="true" inert>
 <div class="gw-drawer-head"><h3 id="gwRespondDrawerTitle">Respond</h3><button type="button" class="gw-drawer-close" id="gwRespondDrawerClose" aria-label="Close respond" data-ui-tooltip="Close the respond drawer.">×</button></div>
-<div id="gwRespondSlot"><p class="safety-hint">Join a room and Respond appears here: one recipient pulldown for the whole room, host + facilitator, Steward alone, the question queue, parking for wrap-up, or a private word to a person — plus how this moment landed and commitments.</p></div>
+<div id="gwRespondSlot"><p class="safety-hint">Join a room and Respond appears here: one recipient pulldown for the whole room, host + Sage, Steward alone, the question queue, parking for wrap-up, or a private word to a person — plus how this moment landed and commitments.</p></div>
 </section>
 </div>
 <div class="gw-drawer-wrap transcript-drawer-wrap">
-<button type="button" class="gw-drawer-handle transcript-drawer-handle" id="gwTranscriptDrawerHandle" aria-expanded="false" aria-controls="gwTranscriptDrawerPanel" aria-label="Open transcript — timed interspersed conversation" data-ui-tooltip="Transcript — timed, interspersed: you, Steward, facilitator, room chat"><span>Transcript</span></button>
+<button type="button" class="gw-drawer-handle transcript-drawer-handle" id="gwTranscriptDrawerHandle" aria-expanded="false" aria-controls="gwTranscriptDrawerPanel" aria-label="Open transcript — timed interspersed conversation" data-ui-tooltip="Transcript — timed, interspersed: you, Steward, Sage, room chat"><span>Transcript</span></button>
 <div class="gw-drawer-backdrop" id="gwTranscriptDrawerBackdrop" hidden></div>
 <section aria-labelledby="gwTranscriptDrawerTitle" class="safety-card gw-drawer transcript-drawer" id="gwTranscriptDrawerPanel" aria-hidden="true" inert>
 <div class="gw-drawer-head"><h3 id="gwTranscriptDrawerTitle">Transcript</h3><button type="button" class="gw-drawer-close" id="gwTranscriptDrawerClose" aria-label="Close transcript" data-ui-tooltip="Close the transcript drawer.">×</button></div>
-<div id="gwTranscriptSlot"><p class="safety-hint">Join a room and the timed transcript appears here: hold-to-talk, Steward, facilitator, and room chat in time order.</p></div>
+<div id="gwTranscriptSlot"><p class="safety-hint">Join a room and the timed transcript appears here: hold-to-talk, Steward, Sage, and room chat in time order.</p></div>
 </section>
 </div>
 <div class="gw-drawer-wrap checkin-drawer-wrap">
@@ -305,8 +305,8 @@
 <textarea id="stewardRoomTurn" maxlength="4000" rows="3"></textarea>
 <button type="button" class="action-btn" id="stewardRoomSend" data-ui-tooltip="Add your contribution to the room transcript.">Add contribution</button>
 <button type="button" class="action-btn" id="stewardRoomPass" data-ui-tooltip="Pass this turn without adding a contribution.">Pass</button>
-<button type="button" class="action-btn" id="stewardRoomAsk" data-ui-tooltip="Invite the AI facilitator to respond.">Invite Steward</button>
-<button type="button" class="action-btn" id="stewardRoomSynthesize" data-ui-tooltip="Ask the facilitator to synthesize the discussion so far.">Synthesize</button>
+<button type="button" class="action-btn" id="stewardRoomAsk" data-ui-tooltip="Invite the AI Sage to respond.">Invite Steward</button>
+<button type="button" class="action-btn" id="stewardRoomSynthesize" data-ui-tooltip="Ask the Sage to synthesize the discussion so far.">Synthesize</button>
 <details class="sentinel-disclosure sx-ai-disclosure" id="stewardRoomPastebackDisclosure">
 <summary data-ui-tooltip="Paste + Apply moves every phone; outside-agenda still needs host Allow.">Paste a reply from another AI tab</summary>
 <textarea id="stewardRoomPasteback" rows="5" style="width:100%" placeholder="Paste the AI's reply here"></textarea>
@@ -324,7 +324,7 @@
 <textarea id="stewardRoomSummary" maxlength="4000" rows="2"></textarea>
 <button type="button" class="action-btn primary" id="stewardRoomVoiceInterview" data-ui-tooltip="Hands-free voice interview: speak, the Steward answers aloud, every phone shows the topic widget. The focus marker is silent and never spoken.">Start voice interview</button>
 <button type="button" class="action-btn" id="stewardRoomVoice" data-ui-tooltip="Dictate your contribution by voice.">Dictate contribution</button>
-<button type="button" class="action-btn" id="stewardRoomRead" data-ui-tooltip="Read the latest facilitator reply aloud.">Read latest reply aloud</button>
+<button type="button" class="action-btn" id="stewardRoomRead" data-ui-tooltip="Read the latest Sage reply aloud.">Read latest reply aloud</button>
 <button type="button" class="action-btn" id="stewardRoomSilence" data-ui-tooltip="Stop spoken audio.">Stop audio</button>
 <button type="button" class="action-btn" id="stewardRoomRetract" data-ui-tooltip="Delete the local conversation and close the room.">Clear local conversation and close room</button>
 </div>
