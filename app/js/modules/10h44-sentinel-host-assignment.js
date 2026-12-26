@@ -205,7 +205,6 @@
             s.floor = Object.assign({}, s.floor, { holder: null, queue: [],
                 seq: ((s.floor.seq || 0) + 1) });
         }
-        s.pendingFocus = null;
         if (successorId !== s.me) s.pendingConfig = null;
         s.hostId = successorId;
         s.inheritedHost = successorId === s.me;

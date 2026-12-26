@@ -211,15 +211,13 @@ test("seam 3: bundle order and room re-exports unchanged", () => {
   assert.deepEqual(
     room.extractRoomFocus("<<<ROOM_FOCUS>>>topic=t1<<<ROOM_FOCUS_END>>>"),
     agenda.extractRoomFocus("<<<ROOM_FOCUS>>>topic=t1<<<ROOM_FOCUS_END>>>"));
-  assert.equal(Object.keys(agenda).length, 111,
-               "all 111 section names are returned by create() (81 + 30 play-by-play/clock/advance exports, 2026-12-21)");
+  assert.equal(Object.keys(agenda).length, 108,
+               "all 108 section names are returned by create() (proposal/authorize/dismiss removed 2026-12-25)");
   for (const name of ["formatEstimate", "agendaTimingPlan",
                       "agendaClockVoice", "agendaClockControl",
                       "classifyPress", "reviewNavGesture",
                       "tallyAgendaSignals", "previewAgendaTopic",
-                      "focusPreviewedTopic", "proposeAgendaAdvance",
-                      "authorizeAgendaAdvance",
-                      "dismissAgendaAdvance", "recordAgendaSignal"]) {
+                      "focusPreviewedTopic", "recordAgendaSignal"]) {
     assert.equal(typeof room[name], "function",
                  "room re-exports " + name);
   }

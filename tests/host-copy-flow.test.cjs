@@ -152,11 +152,13 @@ const card = { querySelector: () => null };
     "compact host live strip remains");
   for (const keep of ["data-room-connect-ai-pointer",
       "Waiting at the door",
-      "data-room-pending-focus", "data-room-breakout-start",
+      "data-room-breakout-start",
       "Needs attention / Recent speakers", "Voice controls"]) {
     assert.ok(room.includes(keep),
       "live exception kept: " + keep);
   }
+  assert.ok(!room.includes("data-room-pending-focus"),
+    "no pending-focus Allow panel (facilitator controls agenda)");
   assert.ok(!room.includes("data-room-setup-in-stager"),
     "setup hint paragraph gutted");
 })().catch((e) => { console.error(e); process.exit(1); });

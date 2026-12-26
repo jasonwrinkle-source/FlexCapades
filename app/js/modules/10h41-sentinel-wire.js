@@ -16,7 +16,6 @@
         var advance = deps.advance;
         var advanceDecisionStage = deps.advanceDecisionStage;
         var allowPendingConfig = deps.allowPendingConfig;
-        var allowPendingFocus = deps.allowPendingFocus;
         var applyReviewNavGesture = deps.applyReviewNavGesture;
         var breakoutDecisionChanged = deps.breakoutDecisionChanged;
         var canControlRoom = deps.canControlRoom;
@@ -69,7 +68,6 @@
         var refreshJoinProfilePicker = deps.refreshJoinProfilePicker;
         var rejectMember = deps.rejectMember;
         var rejectPendingConfig = deps.rejectPendingConfig;
-        var rejectPendingFocus = deps.rejectPendingFocus;
         var releaseTalkVoice = deps.releaseTalkVoice;
         var rememberJoinProfilePid = deps.rememberJoinProfilePid;
         var removeRoomPerson = deps.removeRoomPerson;
@@ -1075,8 +1073,6 @@
             ["[data-room-allow-config]", function (ev, t) { allowPendingConfig(); }],
             ["[data-room-reject-config]", function (ev, t) { rejectPendingConfig(); }],
             ["[data-room-set-first-topic]", function (ev, t) { advance(1); }],
-            ["[data-room-allow-focus]", function (ev, t) { allowPendingFocus(); }],
-            ["[data-room-reject-focus]", function (ev, t) { rejectPendingFocus(); }],
             ["[data-room-suggest-facilitator]", function (ev, t) {
                 var shownTid = displayedTopicId(ui.session);
                 if (shownTid) {

@@ -280,14 +280,6 @@
             waitingHtml += "</div>";
         }
         pendingHtml += syncConflictsHtml(s);
-        if (s.role === "host" && s.pendingFocus) {
-            pendingHtml += '<div data-room-pending-focus style="border:1px solid #92400e;border-radius:8px;padding:10px;margin:8px 0">' +
-                '<p class="safety-hint">' + (s.pendingFocus.source === "mcp-chat" ? "Chat AI" : "Steward") +
-                ' wants to bring in <strong>' + esc(s.pendingFocus.label) +
-                '</strong>, outside the agreed agenda. Allow it?</p>' +
-                '<div class="safety-row"><button type="button" class="action-btn primary" data-room-allow-focus>Allow topic</button>' +
-                '<button type="button" class="action-btn" data-room-reject-focus>Keep agenda</button></div></div>';
-        }
         if (s.role === "host" && s.pendingConfig) {
             pendingHtml += '<div data-room-pending-config style="border:1px solid #92400e;border-radius:8px;padding:10px;margin:8px 0">' +
                 '<p class="safety-hint">Chat AI wants to change the room setup: <strong>' +
@@ -455,7 +447,7 @@
                phone still rates on the main surface and gains
                no connection authority. */
             var attention = waitingCount +
-                (s.pendingFocus ? 1 : 0) + (s.pendingConfig ? 1 : 0);
+                (s.pendingConfig ? 1 : 0);
             var mainPromptHtml = s.role === "host"
                 ? mcpPanelHtml(s, { pointer: true }) : "";
             var facilitatorHtml = s.role === "host" ? ""

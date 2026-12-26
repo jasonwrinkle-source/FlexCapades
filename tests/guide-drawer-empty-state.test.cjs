@@ -9,7 +9,8 @@ for(const id of ['gwPlayBtn','gwStopBtn','gwGuideClipboardBtn','gwGuideInput','g
 assert(js.includes('gwDomPanel.hidden = false'),'render keeps panel visible');
 assert(js.includes('gwDomEmpty'),'render toggles empty state');
 assert(!html.includes('id="gwPauseBtn"'),'start/pause combined toggle');
-assert(html.includes('▶ Start playback')&&html.includes('⏹ Stop'),'play/stop symbols');
+assert(html.includes('▶ Cued')&&html.includes('⏹ Stop'),'cued/stop symbols (item 24: no redundant Start)');
+assert(js.includes('sxStartGuidePlayback'),'bind cue starts playback');
 assert(js.includes('⏸ Pause')&&js.includes('sxCueRoomStart'),'pause symbol + agenda cue');
 console.log('guide-drawer-empty-state ok');
 assert(!html.includes('id="gwDomList"')&&!html.includes('>Coming up<'),'no Coming up list: agenda is the one timed list');

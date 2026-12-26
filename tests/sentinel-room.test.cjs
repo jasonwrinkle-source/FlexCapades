@@ -438,7 +438,8 @@ const room = require("../app/js/modules/10h-sentinel-room.js");
   await room.pollMcpOnce();
   assert.strictEqual(mcpHost.focus.topicId, "xqu9999",
     "outside-agenda MCP topic moves phones without Allow");
-  assert.strictEqual(mcpHost.pendingFocus, null);
+  assert.strictEqual(mcpHost.pendingFocus, undefined,
+    "no pending-focus Allow state (facilitator controls agenda)");
   assert.ok(mcpHost.agenda.topicIds.includes("xqu9999"),
     "explored topic joins the agenda");
   ack = acks().at(-1);

@@ -1,8 +1,9 @@
 /* ================================================================
    10h14-sentinel-agenda-play.js — Session room, Phase 3 seam 6
-   (2026-12-22): play-by-play integration — preview/Focus, agenda
-   clock relay/reset, AI advance proposal, agenda signals, review
-   nav gestures, server clock apply, agenda timer tick — extracted
+   (2026-12-22): play-by-play integration — preview, agenda
+   clock relay/reset, facilitator advance, host suggestion,
+   agenda signals, review nav gestures, server clock apply,
+   agenda timer tick — extracted
    verbatim from 10h-sentinel-room.js. Loaded before 10h in the
    bundle; required directly under Node.
    ================================================================ */
@@ -24,22 +25,18 @@
         var agendaPreviewState = deps.agendaPreviewState;
         var agendaSessionElapsedSec = deps.agendaSessionElapsedSec;
         var agendaStepForTopic = deps.agendaStepForTopic;
-        var authorizeAgendaAdvance = deps.authorizeAgendaAdvance;
         var breakoutActive = deps.breakoutActive;
         var clearAgendaPreview = deps.clearAgendaPreview;
         var directPeer = deps.directPeer;
-        var dismissAgendaAdvance = deps.dismissAgendaAdvance;
         var displayedTopicId = deps.displayedTopicId;
-        var focusPreviewedTopic = deps.focusPreviewedTopic;
         var focusTopic = deps.focusTopic;
         var isBreakoutFacilitator = deps.isBreakoutFacilitator;
         var isCohost = deps.isCohost;
         var ownBreakoutGroup = deps.ownBreakoutGroup;
         var pairwiseKey = deps.pairwiseKey;
         var previewAgendaTopic = deps.previewAgendaTopic;
-        var proposeAgendaAdvance = deps.proposeAgendaAdvance;
+        var sendNudge = deps.sendNudge;
         var recordAgendaSignal = deps.recordAgendaSignal;
-        var refreshAgendaTimingPlan = deps.refreshAgendaTimingPlan;
         var reviewDeck = deps.reviewDeck;
         var reviewNavGesture = deps.reviewNavGesture;
         var sendCohostIntent = deps.sendCohostIntent;
@@ -47,15 +44,44 @@
         var topicLabel = deps.topicLabel;
         var relay = deps.relay;
 
-    /* ---------- play-by-play integration (Jason, 2026-12-21) ----------
-       Row poke previews locally for everyone; only the deliberate
-       Focus action (host/co-host) moves the room and re-anchors
-       the server clock. The AI proposes an agenda advance; the
-       host authorizes. Sync/meander to a discussed or
-       outside-agenda topic stays free. Audience long-press is an
-       aggregate signal sealed to the host, never a move. */
-    function agendaCanFocusRoom(s) {
+    /* ---------- play-by-play integration (Jason, 2026-12-21;
+       authority superseded 2026-12-25) ----------
+       Row poke previews locally for everyone. The facilitator
+       controls the agenda: its advance moves every seat at
+       once, host view included, with no host-approval step.
+       The host only suggests a move (long-press Previous/Next
+       sends the suggestion to the facilitator). Audience
+       long-press is an aggregate signal sealed to the host,
+       never a move. Playback/agenda clock are cued: pasting
+       the facilitator prompt / facilitator bind starts them,
+       no extra Start press; Stop pauses. */
+    function agendaIsHostActor(s) {
         return agendaActorKind(agendaActorForSession(s)) === "host";
+    }
+    /* Consistent step numbering (items 21-22, 2026-12-25):
+       every live focus carries its agenda step number, even
+       when the topic sits outside the agenda topic list, so
+       host and phones never drift into an unnumbered view. */
+    function agendaStepLabel(s) {
+        if (!s || !s.focus || !s.agenda) return "";
+        var steps = s.agenda.steps || [];
+        var topicIds = s.agenda.topicIds || [];
+        var stepIndex = Number.isInteger(s.focus.stepIndex)
+            ? s.focus.stepIndex
+            : agendaStepForTopic(s.agenda, s.focus.topicId);
+        var parts = [];
+        if (stepIndex >= 0 && steps.length) {
+            parts.push("step " + (stepIndex + 1) + " of " +
+                steps.length);
+        }
+        var at = topicIds.indexOf(s.focus.topicId);
+        if (at >= 0) {
+            parts.push("topic " + (at + 1) + " of " +
+                topicIds.length);
+        } else if (parts.length) {
+            parts.push("outside the agenda topics");
+        }
+        return parts.join(", ");
     }
     function agendaPreviewOpts(s, open) {
         var preview = agendaPreviewState(s);
@@ -72,40 +98,41 @@
             currentTopicId: s.focus ? s.focus.topicId : null,
             currentStepIndex: s.focus ? s.focus.stepIndex : -1,
             previewTopicId: preview.topicId,
-            canFocusRoom: agendaCanFocusRoom(s),
+            canFocusRoom: false,
+            canSuggestMove: agendaIsHostActor(s),
             elapsedSec: elapsed,
             sessionLengthSec: s.agendaSessionLengthSec || total,
-            pendingAdvance: s.pendingAgendaAdvance
-                ? Object.assign({}, s.pendingAgendaAdvance, {
-                    label: topicLabel(s.pendingAgendaAdvance.topicId) })
-                : null,
             signalTally: (s.role === "host" ||
                 isBreakoutFacilitator(s))
                 ? tallyAgendaSignals(s.agendaSignals || {}) : null,
-            stepLabel: s.focus && s.agenda &&
-                s.agenda.topicIds.indexOf(s.focus.topicId) >= 0
-                ? "topic " +
-                  (s.agenda.topicIds.indexOf(s.focus.topicId) + 1) +
-                  " of " + s.agenda.topicIds.length +
-                  (s.focus.stepIndex >= 0 &&
-                   s.agenda.steps.length !== s.agenda.topicIds.length
-                    ? ", step " + (s.focus.stepIndex + 1) +
-                      " of " + s.agenda.steps.length : "")
-                : ""
+            stepLabel: agendaStepLabel(s)
         };
     }
     function agendaClockResetHtml(s) {
         if (!s || !s.agenda ||
                 (s.role !== "host" && !isCohost(s))) return "";
         var clock = agendaClockStateForSession(s);
+        var toggleLabel = clock.status === "running"
+            ? "Stop clock" : clock.status === "paused"
+            ? "Resume clock" : "Start clock";
         return '<div class="safety-row" data-room-agenda-clock-row>' +
             '<span class="safety-hint" data-room-agenda-clock-state>' +
-            "Agenda clock: " + esc(clock.status) + "</span>" +
+            "Agenda clock: " + esc(clock.status) +
+            (clock.status === "idle"
+                ? " — starts when the facilitator prompt is " +
+                  "pasted and the facilitator binds" : "") +
+            "</span>" +
+            '<button type="button" class="action-btn" ' +
+            'data-room-agenda-clock-toggle ' +
+            'data-ui-tooltip="Stop pauses the agenda clock and ' +
+            'guide playback; Resume continues where it stopped. ' +
+            'The clock starts on its own when the facilitator ' +
+            'binds — no extra Start press.">' +
+            toggleLabel + "</button>" +
             '<button type="button" class="action-btn" ' +
             'data-room-agenda-clock-reset ' +
             'data-ui-tooltip="Reset the agenda clock to zero. ' +
-            'Voice start starts/resumes it; voice stop pauses ' +
-            'it. Reset asks first and never moves the topic.">' +
+            'Reset asks first and never moves the topic.">' +
             "Reset agenda clock</button></div>";
     }
     function relayAgendaClock(s, effect) {
@@ -154,9 +181,80 @@
         renderLive(true);
         return t;
     }
+    /* Facilitator-bind cue (item 24, Jason 2026-12-25):
+       pasting the facilitator prompt is the cue to go. The
+       host phone detects the bind (poll bound_clients / first
+       facilitator event) and starts the agenda/scene clock
+       and any queued guide playback then — no extra button.
+       Starts only from idle, so a deliberate Stop is never
+       undone by a later poll. */
+    function cueFacilitatorBind(source) {
+      try {
+        var s = ui.session;
+        if (!s || s.role !== "host" || !s.agenda) return null;
+        var clock = agendaClockStateForSession(s);
+        if (clock.status !== "idle") return null;
+        var t = agendaClockControl(s, "start", { actor: "host" });
+        if (!t || !t.ok) return t;
+        s._agendaClockHostStarted = true;
+        s._facilitatorBindCuedAt = Date.now();
+        relayAgendaClock(s, t.effect);
+        try {
+            if (typeof window !== "undefined" && window.SX &&
+                    typeof window.SX.sxStartGuidePlayback === "function")
+                window.SX.sxStartGuidePlayback(source || "facilitator-bind");
+        } catch (e) { /* guide playback is best-effort beside the clock */ }
+        status("Facilitator bound — agenda clock running. " +
+            "Stop pauses it.");
+        renderLive(true);
+        return t;
+      } catch (e) {
+        /* The cue must never block the facilitator event
+           that proved the bind. */
+        return null;
+      }
+    }
+    function toggleAgendaClock() {
+        var s = ui.session;
+        if (!s || !agendaIsHostActor(s)) return Promise.resolve(null);
+        if (s.role !== "host" && !isBreakoutFacilitator(s)) {
+            return sendCohostIntent("agenda_clock_toggle", {});
+        }
+        var clock = agendaClockStateForSession(s);
+        var action = clock.status === "running" ? "pause" : "start";
+        var t = agendaClockControl(s, action, { actor: "host" });
+        if (!t || !t.ok) return Promise.resolve(t);
+        if (action === "pause") {
+            try {
+                if (typeof window !== "undefined" && window.SX &&
+                        typeof window.SX.sxPauseGuideIfRunning === "function")
+                    window.SX.sxPauseGuideIfRunning();
+            } catch (e) { /* clock pause stands alone */ }
+            status("Agenda clock stopped — paused where it was. " +
+                "Resume continues it.");
+        } else {
+            s._agendaClockHostStarted = true;
+            try {
+                if (typeof window !== "undefined" && window.SX &&
+                        typeof window.SX.sxStartGuidePlayback === "function")
+                    window.SX.sxStartGuidePlayback("clock-resume");
+            } catch (e) { /* clock resume stands alone */ }
+            status("Agenda clock running.");
+        }
+        return relayAgendaClock(s, t.effect).then(function () {
+            renderLive(true);
+            return t;
+        });
+    }
+    function pauseAgendaClock() {
+        var s = ui.session;
+        if (!s || agendaClockStateForSession(s).status !== "running")
+            return Promise.resolve(null);
+        return toggleAgendaClock();
+    }
     function resetAgendaClock() {
         var s = ui.session;
-        if (!s || !agendaCanFocusRoom(s)) return Promise.resolve(null);
+        if (!s || !agendaIsHostActor(s)) return Promise.resolve(null);
         if (s.role !== "host") {
             return sendCohostIntent("agenda_clock_reset", {});
         }
@@ -171,79 +269,55 @@
             return Promise.resolve(t);
         }
         s._agendaClockHostStarted = false;
+        s._facilitatorBindCuedAt = null;
         return relayAgendaClock(s, "reset").then(function () {
-            status("Agenda clock reset to zero. Start " +
-                "facilitator voice to start it again.");
+            status("Agenda clock reset to zero. It starts again " +
+                "when the facilitator binds, or with Start clock.");
             renderLive(true);
             return t;
         });
     }
-    function focusPreviewedRoomTopic(topicId) {
+    /* Host suggestion (item 23): long-press Previous/Next (or
+       a previewed row's Suggest) sends the suggested topic to
+       the facilitator through the existing suggest-topic
+       nudge channel. Nothing moves here; the facilitator
+       decides and its show_topic moves every seat. */
+    function suggestTopicToFacilitator(topicId) {
         var s = ui.session;
         if (!s || !topicId) return Promise.resolve(null);
-        if (s.role !== "host" && !isBreakoutFacilitator(s)) {
-            if (isCohost(s)) {
-                return sendCohostIntent("focus_topic",
-                    { topicId: topicId });
-            }
+        if (!agendaIsHostActor(s)) {
             previewAgendaTopic(s, topicId);
             renderLive(true);
-            return Promise.resolve(null);
+            return Promise.resolve({ ok: false, suggested: false,
+                error: "host-suggestion-only" });
         }
-        previewAgendaTopic(s, topicId);
-        return focusPreviewedTopic(s, { topicId: topicId })
-            .then(function (res) {
-                if (res && res.ok) {
-                    var stepIndex = agendaStepForTopic(
-                        s.agenda, topicId);
-                    refreshAgendaTimingPlan(s,
-                        { topicId: topicId, stepIndex: stepIndex });
-                    if (s.clockSource === "server" &&
-                        stepIndex >= 0) {
-                        relayClock(s, "goto",
-                            { step_index: stepIndex })
-                            .catch(function () { return null; });
-                    }
-                }
-                renderLive(true);
-                return res;
-            });
+        var label = topicLabel(topicId);
+        var done = function (res) {
+            status("Suggested to the facilitator: " + label +
+                ". Nothing has moved — the facilitator decides.");
+            renderLive(true);
+            return { ok: !!(res && res.ok), suggested: true,
+                topicId: topicId };
+        };
+        if (typeof sendNudge === "function") {
+            return Promise.resolve(sendNudge("topic", topicId,
+                { hostSuggestion: true })).then(done);
+        }
+        recordAgendaSignal(s, s.me, { signal: "suggest-topic",
+            direction: 0, targetTopicId: topicId });
+        return Promise.resolve(done({ ok: true }));
     }
-    /* AI advance gate: forward along the agenda to a topic not
-       yet discussed is a proposal, never a move. Same-topic
-       sync, returning/meandering to a discussed topic, an
-       outside-agenda meander, and the opening surface stay
-       free (existing facilitator freedom). */
-    function aiAgendaAdvanceProposal(s, topicId, opts) {
-        opts = opts || {};
-        if (!s || !topicId || opts.hostAuthorized ||
-            opts.approvedOutside) return null;
-        if (!s.focus || s.focus.topicId === topicId) return null;
-        var ids = agendaOrderedTopicIds(s.agenda);
-        var from = ids.indexOf(s.focus.topicId);
-        var to = ids.indexOf(topicId);
-        if (from < 0 || to <= from) return null;
-        if ((s.focusHistory || []).indexOf(topicId) >= 0) return null;
-        return proposeAgendaAdvance(s, {
-            topicId: topicId,
-            by: opts.source || "ai",
-            reason: opts.reason || "",
-            mcpSeq: opts.mcpSeq == null ? null : opts.mcpSeq
-        });
-    }
+    /* Facilitator advance (item 23): immediate, every seat.
+       focusTopic applies on the host device and broadcasts
+       sealed to every admitted phone, so host and phones land
+       on the same numbered step together. */
     function aiFocusTopic(topicId, opts) {
         opts = opts || {};
-        var s = ui.session;
-        var proposal = aiAgendaAdvanceProposal(s, topicId, opts);
-        if (!proposal) return focusTopic(topicId, opts);
-        status("Facilitator proposes moving to " +
-            topicLabel(topicId) +
-            " — authorize it in Guide → Coming up. " +
-            "Nothing has moved.");
-        renderLive(true);
-        return Promise.resolve({ ok: false, proposed: true,
-            needsApproval: true, pending: proposal.pending,
-            topicId: topicId });
+        return Promise.resolve(focusTopic(topicId, opts))
+            .then(function (res) {
+                if (res && res.ok) renderLive(true);
+                return res;
+            });
     }
     function sendAgendaSignal(signal) {
         var s = ui.session;
@@ -305,10 +379,15 @@
     function applyReviewNavGesture(control, gesture) {
         var s = ui.session;
         if (!s || !s.focus) return Promise.resolve(null);
+        /* Long-press suggestion targets the agenda-adjacent
+           topic (next/previous step), tap review walks the
+           local review deck. */
+        var agendaIds = agendaOrderedTopicIds(s.agenda);
         var g = reviewNavGesture({
             control: control, gesture: gesture,
             actor: agendaActorForSession(s),
-            orderedIds: reviewDeck(s),
+            orderedIds: gesture === "long-press" && agendaIds.length
+                ? agendaIds : reviewDeck(s),
             liveId: s.focus.topicId,
             shownId: displayedTopicId(s),
             clockRunning: agendaClockStateForSession(s)
@@ -338,8 +417,13 @@
         if (g.effect === "bring-all-live") {
             return bringAllLive().then(function () { return g; });
         }
+        if (g.effect === "suggest" && g.targetTopicId) {
+            return suggestTopicToFacilitator(g.targetTopicId)
+                .then(function () { return g; });
+        }
         if (g.effect === "move-room" && g.targetTopicId) {
-            return focusPreviewedRoomTopic(g.targetTopicId)
+            return aiFocusTopic(g.targetTopicId,
+                { source: "facilitator" })
                 .then(function () { return g; });
         }
         return Promise.resolve(g);
@@ -347,43 +431,13 @@
     function handleAgendaControlClick(t) {
         var s = ui.session;
         if (!t || !t.matches || !s) return false;
-        if (t.matches("[data-room-agenda-focus-room]")) {
-            focusPreviewedRoomTopic(
-                t.getAttribute("data-room-agenda-focus-room"));
+        if (t.matches("[data-room-agenda-suggest-topic]")) {
+            suggestTopicToFacilitator(
+                t.getAttribute("data-room-agenda-suggest-topic"));
             return true;
         }
-        if (t.matches("[data-room-agenda-advance-allow]")) {
-            if (s.role === "host" || isBreakoutFacilitator(s)) {
-                authorizeAgendaAdvance(s).then(function (res) {
-                    if (res && res.ok) {
-                        var stepIndex = agendaStepForTopic(
-                            s.agenda, res.focus
-                                ? res.focus.topicId : null);
-                        if (s.clockSource === "server" &&
-                            stepIndex >= 0) {
-                            relayClock(s, "goto",
-                                { step_index: stepIndex })
-                                .catch(function () {
-                                    return null;
-                                });
-                        }
-                    }
-                    renderLive(true);
-                });
-            } else if (isCohost(s)) {
-                sendCohostIntent("agenda_advance_allow", {});
-            }
-            return true;
-        }
-        if (t.matches("[data-room-agenda-advance-dismiss]")) {
-            if (s.role === "host" || isBreakoutFacilitator(s)) {
-                dismissAgendaAdvance(s);
-                status("Advance proposal set aside — " +
-                    "the room stays on this topic.");
-                renderLive(true);
-            } else if (isCohost(s)) {
-                sendCohostIntent("agenda_advance_dismiss", {});
-            }
+        if (t.matches("[data-room-agenda-clock-toggle]")) {
+            toggleAgendaClock();
             return true;
         }
         if (t.matches("[data-room-agenda-clock-reset]")) {
@@ -392,7 +446,8 @@
         }
         if (t.matches("[data-room-agenda-focus]")) {
             /* Row poke: local preview only, host and guest
-               alike. Focus room here is the deliberate move. */
+               alike. The facilitator moves the room; the host
+               suggests by long-pressing Previous/Next. */
             var tid = t.getAttribute("data-room-agenda-focus");
             if (tid) {
                 previewAgendaTopic(s, tid);
@@ -486,14 +541,13 @@
            is fallback only, so recovery never double-moves. */
         if (!s || s.clockSource === "server") return;
         if (s.role !== "host" || !s.agenda || !s.agendaStartedAt || s.agendaPausedElapsed != null) return;
-        /* Timer advance only under a clock the host started
-           (voice start or explicit start); a boundary under
-           any other clock state only proposes. */
+        /* Timer advance only under the running agenda clock
+           (cued at facilitator bind); a stopped clock's
+           boundary does not move the room. */
         var clockDecision = agendaAdvanceDecision({
             actor: "timer", action: "advance",
             clockRunning: agendaClockStateForSession(s)
-                .status === "running" &&
-                s._agendaClockHostStarted !== false });
+                .status === "running" });
         if (!clockDecision.allowed) return;
         var elapsed = agendaElapsedSec(s);
         var idx = s.agenda.steps.findIndex(function (st) {
@@ -507,14 +561,17 @@
     }
 
         return {
-            agendaCanFocusRoom: agendaCanFocusRoom,
+            agendaIsHostActor: agendaIsHostActor,
+            agendaStepLabel: agendaStepLabel,
             agendaPreviewOpts: agendaPreviewOpts,
             agendaClockResetHtml: agendaClockResetHtml,
             relayAgendaClock: relayAgendaClock,
             agendaClockFromVoice: agendaClockFromVoice,
+            cueFacilitatorBind: cueFacilitatorBind,
+            toggleAgendaClock: toggleAgendaClock,
+            pauseAgendaClock: pauseAgendaClock,
             resetAgendaClock: resetAgendaClock,
-            focusPreviewedRoomTopic: focusPreviewedRoomTopic,
-            aiAgendaAdvanceProposal: aiAgendaAdvanceProposal,
+            suggestTopicToFacilitator: suggestTopicToFacilitator,
             aiFocusTopic: aiFocusTopic,
             sendAgendaSignal: sendAgendaSignal,
             bringAllLive: bringAllLive,

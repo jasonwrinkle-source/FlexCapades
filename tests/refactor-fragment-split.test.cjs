@@ -302,8 +302,8 @@ const REMAINING_TIER = [
     "425c6ead6a1615560bd2bf13779e417589a45c0126e7009a029a86b2c810542d",
     ["app/js/scene-sentinel/02a-watch-journal-drawers.js",
      "app/js/scene-sentinel/02b-watch-mic-ble-link.js"]],
-  ["app/js/scene-sentinel/03-guide.js", 879,
-    "9edd77d6a175f4a9b13b27b5c838f8798eb5442d18e957f13b05d4892bee9839",
+  ["app/js/scene-sentinel/03-guide.js", 950,
+    "f3efc86719e8c564f2cda91a270b5e7d114be75999d19600775250d1e3e93836", // pin updated 2026-12-25 item 24 cued playback
     ["app/js/scene-sentinel/03a-guide-parse-playback.js",
      "app/js/scene-sentinel/03b-guide-hotswap-import-boot.js"]],
   ["app/js/skin-loader/05-roster-freemium.js", 739,

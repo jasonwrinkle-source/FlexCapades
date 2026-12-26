@@ -28,6 +28,7 @@
         var configSummaryText = deps.configSummaryText;
         var consoleIdentity = deps.consoleIdentity;
         var copyTextWithFallback = deps.copyTextWithFallback;
+        var cueFacilitatorBind = deps.cueFacilitatorBind;
         var currentRoomConfig = deps.currentRoomConfig;
         var dispatchGhostAsHost = deps.dispatchGhostAsHost;
         var dispatchPrivateAnswerAsHost = deps.dispatchPrivateAnswerAsHost;
@@ -87,9 +88,10 @@
        and do no setup beyond the QR snap. The binding secret stays
        on the host phone; only the binding code rides in the copied
        prompt. Topic events the chat sends back are applied through
-       focusTopic with source "mcp-chat", so an outside-agenda topic
-       still waits for the host's Allow, and every ack carries
-       aggregate state only. */
+       focusTopic with source "mcp-chat" and move every seat at
+       once (facilitator controls the agenda, 2026-12-25; no
+       host-approval step), and every ack carries aggregate
+       state only. Facilitator bind cues the agenda/scene clock. */
     function mcpRoomUrl() {
         try {
             var override = window.localStorage && sxLocalStore().get("sxMcpRoomUrl");
@@ -263,16 +265,20 @@
             bindLine,
             "2. Every topic transition then follows the blocking protocol above with show_topic(skin=\"" + (skin || "<skin>") + "\", topic_id=\"<exact topic ID>\", room_binding=\"" + bindingArg + "\") BEFORE you introduce or discuss the destination topic.",
             "3. A topic outside the agenda below needs no host permission: show_topic moves every phone to it and it joins the agenda; the host may veto after by moving back. Verify room_sync confirmation as usual.",
-            "3a. Advancing FORWARD along the agenda to a topic " +
-            "not yet discussed is a proposal only: show_topic " +
-            "records it, the host authorizes it in Guide, and " +
-            "until then the phones have not moved — do not " +
-            "introduce it as current. A participant saying " +
-            "\"next\", \"skip\", or \"move on\" is a signal, " +
-            "not a command. Synchronizing to the topic being " +
-            "discussed and meandering to a discussed or " +
-            "outside-agenda topic stay free.",
-            "4. The host may also advance, jump, or go back directly on the host phone; that updates the same room state, so room_status(room_binding=\"" + bindingArg + "\") then reports the new confirmed_topic_id with room_sync=confirmed. Check room_status before each topic transition and whenever synchronization is in doubt, after pending approval, or if the in-chat widget fails to render; if confirmed_topic_id differs from your conversational topic, the host " +
+            "3a. You control the agenda (Jason, 2026-12-25, " +
+            "superseding host-authorizes): advancing forward along " +
+            "the agenda to a topic not yet discussed is your " +
+            "decision — show_topic moves every seat at once, host " +
+            "view included, with no host-approval step and no " +
+            "Authorize control. A participant saying \"next\", " +
+            "\"skip\", or \"move on\" is a signal, not a command; " +
+            "the host may suggest a move by long-pressing " +
+            "Previous/Next (it arrives as a suggest-topic signal) — " +
+            "advice to you, never a gate. Pasting this prompt and " +
+            "binding is the cue that starts the agenda/scene clock; " +
+            "follow the play-by-play guide's step numbering and " +
+            "pace from room_status.",
+            "4. The host may also jump or go back directly on the host phone (veto after, set first topic); that updates the same room state, so room_status(room_binding=\"" + bindingArg + "\") then reports the new confirmed_topic_id with room_sync=confirmed. Check room_status before each topic transition and whenever synchronization is in doubt or if the in-chat widget fails to render; if confirmed_topic_id differs from your conversational topic, the host " +
                 "moved the room — follow the phones, do not overwrite or contradict the host's screen. room_sync.confirmed_topic_id is what the phones show. It also carries aggregate counts only, never names or individual ratings; weigh the silent stay/next/suggest nudge, and never name who voted which way.",
             "5. As you discuss or prompt specific recorded reasons on the confirmed topic, call highlight_reasons before or as you take them up, with exact reason IDs/pole keys and the correct flank. Inspect its result; do not claim phones highlighted reasons until " +
                 "it confirms or room_status reason_sync confirms. Taps are private to each phone and never returned to you unless a person explicitly signals undiscussed picks, which arrives as an [undiscussed influential reason] comment naming only those reasons.",
@@ -328,10 +334,6 @@
             ? "Current shared widget topic: " + focus.topicId + " — " + topicLabel(focus.topicId) +
                 " (focus sequence " + focus.seq + ", source " + (focus.source || "host") + ")"
             : "Current shared widget topic: none yet");
-        if (s.pendingFocus) {
-            lines.push("Outside-agenda topic awaiting host Allow: " +
-                s.pendingFocus.topicId + " — " + s.pendingFocus.label);
-        }
         if (focus) {
             var answered = members.filter(function (m) {
                 var consent = normalizeShareConsent(m.share, s.info);
@@ -753,15 +755,12 @@
     function ackMcpEvent(seq, ackStatus) {
         var m = ui.mcp;
         if (!m || !m.bindingId || seq == null) return Promise.resolve(null);
-        /* Bug 13 (2026-12-25): a proposal awaiting host
-           authorization is PENDING, never a reject. Before this,
-           "proposed-awaiting-host" fell through to decision
-           "reject" and room_sync read rejected with no reason,
-           while the phones simply had not moved yet. The server
-           stores pending-host-authorization + the reason; the
-           host's authorize/dismiss sends the final ack. */
-        var pendingAck = ackStatus === "pending-allow" ||
-            ackStatus === "proposed-awaiting-host";
+        /* Pending is a real ack state only for consent-
+           weakening config Allow (and queued reason highlights);
+           topic advance has no pending host-authorization state
+           (2026-12-25). Every non-approve ack carries its reason
+           slug so room_sync can say why, never a bare reject. */
+        var pendingAck = ackStatus === "pending-allow";
         return mcpPost({
             action: "ack", binding_id: m.bindingId, room_id: m.bindingId,
             host_secret: m.hostSecret,
@@ -789,6 +788,8 @@
         if (!s || (s.role !== "host" && !isBreakoutFacilitator(s)) || !m || !ev) return Promise.resolve(null);
         var seq = Number(ev.seq);
         var topicId = ev.topic_id || ev.topicId || "";
+        if (!m.bound && typeof cueFacilitatorBind === "function")
+            cueFacilitatorBind("facilitator-event");
         m.bound = true; // an event proves the chat bound and is driving
         m.lastEventAt = ev.at || new Date().toISOString();
         var skin = roomSkin(s);
@@ -998,13 +999,11 @@
             mcpSeq: seq, skin: ev.skin || skin })
             .then(function (res) {
             var ackStatus = res && res.ok ? "applied"
-                : (res && res.proposed
-                    ? "proposed-awaiting-host"
                 : (res && res.needsApproval ? "pending-allow"
                 : "rejected-" + String((res && res.error) ||
                     "advance-failed")
                     .toLowerCase().replace(/[^a-z0-9]+/g, "-")
-                    .replace(/^-+|-+$/g, "").slice(0, 60)));
+                    .replace(/^-+|-+$/g, "").slice(0, 60));
             updateMcpPanel();
             return ackMcpEvent(seq, ackStatus).then(function () { return res; });
         });
@@ -1063,7 +1062,12 @@
             echoWorkerFacilitatorLines(res.facilitator_lines);
             if (res.expires_at) m.expiresAt = res.expires_at;
             if (res.bound === true || res.status === "bound" ||
-                Number(res.bound_clients) > 0) m.bound = true;
+                Number(res.bound_clients) > 0) {
+                if (!m.bound &&
+                        typeof cueFacilitatorBind === "function")
+                    cueFacilitatorBind("facilitator-bind");
+                m.bound = true;
+            }
             var events = (Array.isArray(res.events) ? res.events : [])
                 .filter(function (ev) { return ev && Number(ev.seq) > m.afterSeq; })
                 .sort(function (a, b) { return Number(a.seq) - Number(b.seq); });

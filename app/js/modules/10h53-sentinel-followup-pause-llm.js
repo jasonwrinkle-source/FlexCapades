@@ -487,7 +487,6 @@
             ? aiFocusTopic(parsed.focus.topicId, {
                 source: opts.source || "steward",
                 stepIndex: parsed.focus.stepIndex,
-                approvedOutside: !!opts.approvedOutside
             })
             : Promise.resolve({ ok: true, moved: false });
         return focusPromise.then(function (res) {
@@ -499,7 +498,7 @@
                 breadcrumbed: !!(crumbResult && crumbResult.ok)
             });
             if (!reasonParsed.delimited) return base;
-            if (res.needsApproval || res.proposed) {
+            if (res.needsApproval) {
                 queuePendingReasonHighlights(reasonParsed.highlights, null,
                     opts.source || "steward-marker");
                 return Object.assign(base, { highlighted: false, highlightsPendingApproval: true });

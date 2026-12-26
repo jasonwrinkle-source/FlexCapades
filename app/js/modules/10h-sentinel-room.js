@@ -57,8 +57,7 @@
    open as the room agenda, preserving timed steps and topic IDs.
    The designated Steward facilitator may meander by ending a reply
    with one ROOM_FOCUS marker. The host browser validates the topic
-   against the current map and agenda, asks before allowing an
-   outside-agenda topic, then broadcasts the focus sealed through
+   against the current map and agenda, then broadcasts the focus sealed through
    the same blind relay. Every admitted device mounts that topic's
    canonical widget, seeded from and writing to its own profile.
    Room state returns to the Steward only on invitation/paste-back,
@@ -78,8 +77,10 @@
    MCP create payload, or any guest phone; only the host's paste
    into their own chat carries it.
    and polls for those topic events, applying each through the
-   same focusTopic path (outside-agenda topics still wait for the
-   host's Allow). Acks carry aggregate room state only — counts,
+   same focusTopic path (facilitator controls the agenda,
+   2026-12-25: advance moves every seat at once, no host
+   approval; bind cues the agenda/scene clock). Acks carry
+   aggregate room state only — counts,
    current topic, nudge tally; never names or individual ratings.
    Guests do no setup beyond the QR snap. The external paste
    fallback above stays for chats without the connector.

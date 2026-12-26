@@ -16,13 +16,13 @@ for (const name of ["agendaActorForSession", "agendaActorKind",
   "agendaAdvanceDecision", "agendaClockControl", "agendaClockVoice",
   "agendaOrderedTopicIds", "agendaPreviewState",
   "agendaSessionElapsedSec", "agendaStepForTopic",
-  "authorizeAgendaAdvance", "breakoutActive", "clearAgendaPreview",
-  "directPeer", "dismissAgendaAdvance", "displayedTopicId",
-  "focusPreviewedTopic", "focusTopic", "isBreakoutFacilitator",
+  "breakoutActive", "clearAgendaPreview",
+  "directPeer", "displayedTopicId",
+  "focusTopic", "isBreakoutFacilitator",
   "ownBreakoutGroup", "pairwiseKey", "previewAgendaTopic",
-  "proposeAgendaAdvance", "recordAgendaSignal",
-  "refreshAgendaTimingPlan", "reviewDeck", "reviewNavGesture",
-  "sendCohostIntent", "tallyAgendaSignals", "topicLabel"]) {
+  "recordAgendaSignal",
+  "reviewDeck", "reviewNavGesture",
+  "sendCohostIntent", "sendNudge", "tallyAgendaSignals", "topicLabel"]) {
   deps[name] = noop;
 }
 const api = playMod.create(deps);
@@ -40,6 +40,7 @@ test("phase3 seam6: elapsed, server step, clock reset html", () => {
   const html = api.agendaClockResetHtml(
     { agenda: {}, role: "host" });
   assert.match(html, /Agenda clock: running/);
+  assert.match(html, /data-room-agenda-clock-toggle/);
   assert.match(html, /data-room-agenda-clock-reset/);
 });
 

@@ -129,13 +129,14 @@
        ordered agenda topics nested under each phase; estimates are
        "~" approximations from the phase window, or from the session
        length split across phases when steps are untimed. Poking a
-       row (host or audience) is local preview only; a deliberate
-       Focus action moves the room and reallocates the remaining
-       timings. The agenda clock is not blind: facilitator/Steward
-       topic changes reallocate what is left instead of the clock
-       marching through stale windows. The AI proposes an advance;
-       the host authorizes it; audience voice never commands. Pure
-       helpers first so 10h only wires gestures/transport. */
+       row (host or audience) is local preview only. The
+       facilitator controls the agenda (Jason, 2026-12-25,
+       superseding the 2026-12-21 host-authorizes rule): its
+       advance moves every seat at once, host view included, and
+       reallocates the remaining timings. The host only suggests
+       a move (long-press Previous/Next); audience voice never
+       commands. Pure helpers first so 10h only wires
+       gestures/transport. */
     function formatEstimate(sec) {
         if (sec == null || !Number.isFinite(Number(sec)) || sec < 0) return "";
         sec = Number(sec);
@@ -534,12 +535,15 @@
         return applyAgendaClockToSession(s, t, opts.nowMs);
     }
 
-    /* Advance authority. Preview is anyone's; moving the room is
-       the host's deliberate act (button/long-press/host voice).
-       The AI proposes only — a move needs hostAuthorized. The
-       timer moves only under a clock the host started. Audience
-       voice never commands; audience long-press is an aggregate
-       signal, never a move. */
+    /* Advance authority (Jason, 2026-12-25, superseding
+       2026-12-21 host-authorizes). Preview is anyone's. The
+       facilitator controls the agenda: its advance moves the
+       room immediately, no host-approval step. The host only
+       suggests a move (long-press Previous/Next sends the
+       suggestion to the facilitator, never a gate). The timer
+       moves only under a running clock (cued at facilitator
+       bind). Audience voice never commands; audience
+       long-press is an aggregate signal, never a move. */
     function agendaAdvanceDecision(input) {
         input = input || {};
         var kind = agendaActorKind(input.actor);
@@ -569,31 +573,34 @@
                 "audience tap previews locally");
         }
         if (kind === "ai") {
-            if (input.hostAuthorized) {
-                return decide(true, "move-room",
-                    "host authorized the AI proposal");
-            }
-            return decide(false, "propose",
-                "AI proposes an advance; the host authorizes it", true);
+            return decide(true, "move-room",
+                "facilitator controls the agenda; advance moves " +
+                "every seat at once");
         }
         if (kind === "timer" || kind === "system") {
-            if (input.hostAuthorized || input.clockRunning) {
+            if (input.clockRunning) {
                 return decide(true, "move-room",
-                    "clock the host started reached its boundary");
+                    "running agenda clock reached its boundary");
             }
-            return decide(false, "propose",
-                "no host-started clock; boundary only proposes", true);
+            return decide(false, "denied",
+                "agenda clock not running; boundary does not move");
         }
-        return decide(true,
-            action === "bring-all-live" ? "bring-all-live" : "move-room",
-            "host deliberate act moves the room");
+        if (action === "bring-all-live") {
+            return decide(true, "bring-all-live",
+                "host brings every phone back to the live topic");
+        }
+        return decide(true, "suggest",
+            "host suggests the move to the facilitator; " +
+            "the facilitator decides");
     }
     /* Three-layer Previous/Next/Return-Live: tap = local review
-       for everyone; long-press host = move-room decree (relative
-       to the LIVE topic, not the preview); long-press audience =
+       for everyone; long-press host = suggest that move to the
+       facilitator (relative to the LIVE topic, not the preview;
+       suggestion only, never a gate); long-press audience =
        aggregate ready-to-move/stay signal; Return tap = I return,
        long-press host = bring every phone back, audience =
-       aggregate. AI gets propose; audience voice is denied. */
+       aggregate. The facilitator moves the room; audience voice
+       is denied. */
     var REVIEW_LONG_PRESS_MS = 550;
     function classifyPress(durationMs) {
         return Number(durationMs) >= REVIEW_LONG_PRESS_MS
@@ -618,7 +625,6 @@
             : gesture === "tap" ? "preview" : "advance";
         var decision = agendaAdvanceDecision({
             actor: input.actor, action: action, gesture: gesture,
-            hostAuthorized: input.hostAuthorized,
             clockRunning: input.clockRunning });
         var out = Object.assign({}, decision, {
             control: control, targetTopicId: null, signal: null });
@@ -633,7 +639,7 @@
         } else if (decision.effect === "return-local") {
             out.targetTopicId = liveId;
         } else if (decision.effect === "move-room" ||
-                decision.effect === "propose") {
+                decision.effect === "suggest") {
             out.targetTopicId = control === "return-live"
                 ? liveId : adjacent(liveId);
             if (!out.targetTopicId) {
@@ -653,7 +659,8 @@
     }
     function reviewNavGestureHints(actor) {
         var host = agendaActorKind(actor) === "host";
-        var press = host ? "long-press moves the room"
+        var press = host
+            ? "long-press suggests to the facilitator"
             : "long-press signals the room";
         return {
             previous: "Tap: review previous locally · " + press,

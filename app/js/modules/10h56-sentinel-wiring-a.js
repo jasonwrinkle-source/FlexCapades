@@ -261,9 +261,6 @@
         clearAgendaPreview = _agenda.clearAgendaPreview,
         refreshAgendaTimingPlan = _agenda.refreshAgendaTimingPlan,
         focusPreviewedTopic = _agenda.focusPreviewedTopic,
-        proposeAgendaAdvance = _agenda.proposeAgendaAdvance,
-        authorizeAgendaAdvance = _agenda.authorizeAgendaAdvance,
-        dismissAgendaAdvance = _agenda.dismissAgendaAdvance,
         recordAgendaSignal = _agenda.recordAgendaSignal, FOCUS_OPEN = _agenda.FOCUS_OPEN,
         FOCUS_CLOSE = _agenda.FOCUS_CLOSE, REASONS_OPEN = _agenda.REASONS_OPEN,
         REASONS_CLOSE = _agenda.REASONS_CLOSE, BREADCRUMB_OPEN = _agenda.BREADCRUMB_OPEN,
@@ -434,32 +431,34 @@
             agendaClockVoice: agendaClockVoice, agendaOrderedTopicIds: agendaOrderedTopicIds,
             agendaPreviewState: agendaPreviewState,
             agendaSessionElapsedSec: agendaSessionElapsedSec,
-            agendaStepForTopic: agendaStepForTopic, authorizeAgendaAdvance: authorizeAgendaAdvance,
+            agendaStepForTopic: agendaStepForTopic,
             breakoutActive: breakoutActive, clearAgendaPreview: clearAgendaPreview,
             directPeer: function () { return scope.directPeer.apply(null, arguments); },
-            dismissAgendaAdvance: dismissAgendaAdvance, displayedTopicId: displayedTopicId,
-            focusPreviewedTopic: focusPreviewedTopic,
+            displayedTopicId: displayedTopicId,
             focusTopic: function () { return scope.focusTopic.apply(null, arguments); },
             isBreakoutFacilitator: isBreakoutFacilitator,
             isCohost: function () { return scope.isCohost.apply(null, arguments); },
             ownBreakoutGroup: ownBreakoutGroup, pairwiseKey: pairwiseKey,
-            previewAgendaTopic: previewAgendaTopic, proposeAgendaAdvance: proposeAgendaAdvance,
-            recordAgendaSignal: recordAgendaSignal,
-            refreshAgendaTimingPlan: refreshAgendaTimingPlan, reviewDeck: reviewDeck,
+            previewAgendaTopic: previewAgendaTopic,
+            recordAgendaSignal: recordAgendaSignal, reviewDeck: reviewDeck,
             reviewNavGesture: reviewNavGesture,
             sendCohostIntent: function () { return scope.sendCohostIntent.apply(null, arguments); },
+            sendNudge: function () { return scope.sendNudge.apply(null, arguments); },
             tallyAgendaSignals: tallyAgendaSignals,
             topicLabel: function () { return scope.topicLabel.apply(null, arguments); },
             relay: relay
     });
-    var agendaCanFocusRoom = _sentinelAgendaPlayApi.agendaCanFocusRoom,
+    var agendaIsHostActor = _sentinelAgendaPlayApi.agendaIsHostActor,
+        agendaStepLabel = _sentinelAgendaPlayApi.agendaStepLabel,
         agendaPreviewOpts = _sentinelAgendaPlayApi.agendaPreviewOpts,
         agendaClockResetHtml = _sentinelAgendaPlayApi.agendaClockResetHtml,
         relayAgendaClock = _sentinelAgendaPlayApi.relayAgendaClock,
         agendaClockFromVoice = _sentinelAgendaPlayApi.agendaClockFromVoice,
+        cueFacilitatorBind = _sentinelAgendaPlayApi.cueFacilitatorBind,
+        toggleAgendaClock = _sentinelAgendaPlayApi.toggleAgendaClock,
+        pauseAgendaClock = _sentinelAgendaPlayApi.pauseAgendaClock,
         resetAgendaClock = _sentinelAgendaPlayApi.resetAgendaClock,
-        focusPreviewedRoomTopic = _sentinelAgendaPlayApi.focusPreviewedRoomTopic,
-        aiAgendaAdvanceProposal = _sentinelAgendaPlayApi.aiAgendaAdvanceProposal,
+        suggestTopicToFacilitator = _sentinelAgendaPlayApi.suggestTopicToFacilitator,
         aiFocusTopic = _sentinelAgendaPlayApi.aiFocusTopic,
         sendAgendaSignal = _sentinelAgendaPlayApi.sendAgendaSignal,
         bringAllLive = _sentinelAgendaPlayApi.bringAllLive,
@@ -562,9 +561,6 @@
         scope.clearAgendaPreview = clearAgendaPreview;
         scope.refreshAgendaTimingPlan = refreshAgendaTimingPlan;
         scope.focusPreviewedTopic = focusPreviewedTopic;
-        scope.proposeAgendaAdvance = proposeAgendaAdvance;
-        scope.authorizeAgendaAdvance = authorizeAgendaAdvance;
-        scope.dismissAgendaAdvance = dismissAgendaAdvance;
         scope.recordAgendaSignal = recordAgendaSignal; scope.FOCUS_OPEN = FOCUS_OPEN;
         scope.FOCUS_CLOSE = FOCUS_CLOSE; scope.REASONS_OPEN = REASONS_OPEN;
         scope.REASONS_CLOSE = REASONS_CLOSE; scope.BREADCRUMB_OPEN = BREADCRUMB_OPEN;
@@ -661,14 +657,17 @@
         scope.voiceButtonErrorHtml = voiceButtonErrorHtml;
         scope.providerDegradeHtml = providerDegradeHtml;
         scope.noteProviderDegrade = noteProviderDegrade; scope.agentCapMeta = agentCapMeta;
-        scope.agentCapStale = agentCapStale; scope.agendaCanFocusRoom = agendaCanFocusRoom;
+        scope.agentCapStale = agentCapStale; scope.agendaIsHostActor = agendaIsHostActor;
+        scope.agendaStepLabel = agendaStepLabel;
         scope.agendaPreviewOpts = agendaPreviewOpts;
         scope.agendaClockResetHtml = agendaClockResetHtml;
         scope.relayAgendaClock = relayAgendaClock;
         scope.agendaClockFromVoice = agendaClockFromVoice;
         scope.resetAgendaClock = resetAgendaClock;
-        scope.focusPreviewedRoomTopic = focusPreviewedRoomTopic;
-        scope.aiAgendaAdvanceProposal = aiAgendaAdvanceProposal; scope.aiFocusTopic = aiFocusTopic;
+        scope.suggestTopicToFacilitator = suggestTopicToFacilitator;
+        scope.cueFacilitatorBind = cueFacilitatorBind;
+        scope.toggleAgendaClock = toggleAgendaClock;
+        scope.pauseAgendaClock = pauseAgendaClock; scope.aiFocusTopic = aiFocusTopic;
         scope.sendAgendaSignal = sendAgendaSignal; scope.bringAllLive = bringAllLive;
         scope.applyReviewNavGesture = applyReviewNavGesture;
         scope.handleAgendaControlClick = handleAgendaControlClick;

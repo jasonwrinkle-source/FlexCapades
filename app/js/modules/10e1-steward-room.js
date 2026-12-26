@@ -872,8 +872,7 @@ window.SX.sxInit(function initStewardRoomModule() {
         (roomState?"\n\nCURRENT MULTI-DEVICE ROOM STATE (host-supplied; values/completion only where disclosure permits):\n"+roomState+
           "\nMANDATORY TOPIC–WIDGET SYNCHRONIZATION: before this reply introduces, advances to, skips to, meanders to, or returns to any different topic, resolve its exact ID and " +
           "end the reply with exactly one ROOM_FOCUS marker for that destination topic; only then discuss it. A participant saying next/skip/move on, your own decision to change " +
-          "topics, session opening, and returning to an earlier topic all require the marker first. Remaining on the same topic does not. Outside-agenda topics wait for host Allow " +
-          "and are not current until confirmed. Track conversational topic separately from last confirmed room topic and check they match before replying; never claim a transition " +
+          "topics, session opening, and returning to an earlier topic all require the marker first. Remaining on the same topic does not. You control the agenda (2026-12-25): advancing moves every seat at once, no host approval; outside-agenda topics need no host permission and join the agenda. Track conversational topic separately from last confirmed room topic and check they match before replying; never claim a transition " +
           "succeeded without confirmation.\nDISCUSSED-REASON HIGHLIGHTS: when this reply discusses or prompts specific recorded reasons on the current topic, also end it with " +
           "exactly one silent ROOM_REASONS marker: <<<ROOM_REASONS>>> then a line topic=<exact current topic ID> | mode=add, then one line per reason reason=<exact reason ID> | " +
           "pole=<exact pole key> | flank=advocacy or receptivity (give/receive on activity maps) | state=discussed or prompted, then <<<ROOM_REASONS_END>>>. Highlight only the few " +
@@ -884,7 +883,7 @@ window.SX.sxInit(function initStewardRoomModule() {
           "the marker, and highlight none if no recorded reason fits. Synchronization is conversationally invisible: silently synchronize topics and highlight reasons, never " +
           "announce the tool, marker, widget, sync, or any ID, and mention the widget only when genuinely helpful (a participant is lost or cannot see it); blocking synchronization " +
           "and verification are unchanged. Facilitation is map-driven, not bound to a single topic or agenda order: meander across topics as the conversation discovers " +
-          "(outside-agenda topics still wait for host Allow), use recognizable reason language verbatim enough that a phone user recognizes it in its pole tip and can multi-select " +
+          "(outside-agenda topics need no host permission; host may veto after), use recognizable reason language verbatim enough that a phone user recognizes it in its pole tip and can multi-select " +
           "it there, with natural paraphrase and illustration around it, breadcrumb only genuinely unmapped discoveries after confirmation, and do not dwell on increasingly narrow " +
           "questions at the expense of exploring the map. Speak so a listener can follow entirely by ear, carrying topic, pole, and reason substance in the discussion itself. Notes, " +
           "breadcrumbs, and reasons carry provenance — who said it, participant testimony vs facilitator observation/hypothesis vs canonical map material, topic/pole/reason, " +
@@ -915,7 +914,7 @@ window.SX.sxInit(function initStewardRoomModule() {
         var rw=extractReasonWeightsBlock(reply,here.data);
         var focusNote=focusResult&&focusResult.highlighted?" Discussed reasons highlighted on every phone; influential-reason tags stay private."
           :focusResult&&focusResult.moved?" Shared widget moved to the discussed topic on every phone."
-          :focusResult&&focusResult.needsApproval?" Outside-agenda topic awaits host Allow in the phone room; widget has not moved yet."
+          :focusResult&&focusResult.needsApproval?" Topic move needs attention in the phone room; widget has not moved yet."
           :focusResult&&focusResult.delimited&&focusResult.invalid?" Room-focus marker was invalid; widget stayed put."
           :focusResult&&focusResult.delimited&&focusResult.error?" "+focusResult.error:"";
         if (rw.delimited && rw.invalid) {
@@ -951,7 +950,7 @@ window.SX.sxInit(function initStewardRoomModule() {
       var clean=res&&typeof res.text==="string"&&res.text?res.text:text.replace(/<<<ROOM_(?:FOCUS|REASONS)>>>[\s\S]*?<<<ROOM_(?:FOCUS|REASONS)_END>>>/g,"").trim();
       if(clean){room.turns.push({role:"assistant",content:clean});savePersisted();render();}
       if(res&&res.moved){if(box)box.value="";status("External Steward reply applied. Shared widget moved on every phone.");}
-      else if(res&&res.needsApproval)status("External Steward reply added. Outside-agenda topic awaits host Allow in the phone room.");
+      else if(res&&res.needsApproval)status("External Steward reply added. Topic move needs attention in the phone room.");
       else if(res&&res.delimited&&res.invalid)status(res.error||"Room-focus marker was invalid; widget stayed put.");
       else if(res&&!res.delimited)status("External Steward reply added, but it carried no room-focus marker; widget stayed put.");
       else status((res&&res.error)||"External Steward reply added; widget stayed put.");

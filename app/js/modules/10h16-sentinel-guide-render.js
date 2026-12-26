@@ -63,8 +63,9 @@
     }
     /* Guide play-by-play (one agenda only): host/co-host get
        agenda + clock reset + flow signals; admitted guests and
-       subgroup facilitators preview locally (canFocusRoom false
-       in agendaPreviewOpts: poking a row never moves the room);
+       subgroup facilitators preview locally (poking a row
+       never moves the room; facilitator controls the agenda,
+       host only suggests);
        everyone else gets the plain empty state. */
     function guidePlayByPlayHtml(s, agendaWasOpen) {
         if (canControlRoom(s)) {

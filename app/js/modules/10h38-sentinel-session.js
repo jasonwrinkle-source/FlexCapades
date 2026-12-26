@@ -32,7 +32,7 @@
         var applyPackUpdate = deps.applyPackUpdate;
         var applyPauseRequest = deps.applyPauseRequest;
         var applyServerClock = deps.applyServerClock;
-        var authorizeAgendaAdvance = deps.authorizeAgendaAdvance;
+        var toggleAgendaClock = deps.toggleAgendaClock;
         var breakoutActive = deps.breakoutActive;
         var breakoutGroupFor = deps.breakoutGroupFor;
         var breakoutWithMember = deps.breakoutWithMember;
@@ -48,7 +48,6 @@
         var cohostPreselectIds = deps.cohostPreselectIds;
         var convRecord = deps.convRecord;
         var defaultShareConsent = deps.defaultShareConsent;
-        var dismissAgendaAdvance = deps.dismissAgendaAdvance;
         var enrollProfileDevice = deps.enrollProfileDevice;
         var ensureForeignTopic = deps.ensureForeignTopic;
         var exchangeProfileSync = deps.exchangeProfileSync;
@@ -157,7 +156,6 @@
         this.serverClock = null;        // server-authoritative clock state
         this.clockSource = null;        // "server" | "local" | null
         this._clockTransitionApplied = 0;
-        this.pendingFocus = null;       // outside-agenda request awaiting host
         this.nudges = {};               // voter id -> latest nudge at its focusSeq
         this.reasonHighlights = {};     // topicId -> {topicId, seq, source, reasons[]}
         this.reasonHighlightSeq = 0;
@@ -1451,13 +1449,13 @@
                     status("Agenda clock reset by co-host.");
                     renderLive(true);
                 }
-            } else if (msg.action === "agenda_advance_allow") {
-                authorizeAgendaAdvance(this).then(function () {
-                    renderLive(true);
-                });
-            } else if (msg.action === "agenda_advance_dismiss") {
-                dismissAgendaAdvance(this);
-                renderLive(true);
+            } else if (msg.action === "agenda_clock_toggle") {
+                /* Co-host Stop/Resume clock; host applies it.
+                   No agenda-advance approval action exists
+                   (2026-12-25): the facilitator controls the
+                   agenda, host/co-host only suggest. */
+                if (typeof toggleAgendaClock === "function")
+                    toggleAgendaClock();
             } else if (msg.action === "bring_all_live") {
                 bringAllLive();
             }

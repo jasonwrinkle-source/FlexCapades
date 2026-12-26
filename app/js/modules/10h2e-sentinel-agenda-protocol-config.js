@@ -145,22 +145,27 @@
             "- Session opening: surface the first topic before discussing it.",
             "- A participant says \"next\", \"skip\", or \"move on\": that is " +
             "a signal, not a command — audience voice never commands the " +
-            "agenda. Propose the advance; the host authorizes it before " +
-            "the room moves. (Jason, 2026-12-21: the AI proposes an " +
-            "advance, the host authorizes it.) Synchronizing the widget " +
-            "to a topic already being discussed is not an advance.",
-            "- Meandering among, synchronizing to, or returning to " +
-            "topics already discussed is free: same protocol, no host " +
-            "Allow needed. Advancing to a topic not yet discussed, " +
-            "on or off the agenda, is propose-only: propose the " +
-            "advance; the host authorizes it before the room moves.",
+            "agenda. You control the agenda (Jason, 2026-12-25, " +
+            "superseding host-authorizes): weigh the signal, decide, and " +
+            "if you move, synchronize first and the room moves at once — " +
+            "there is no host-approval step and no Authorize control. " +
+            "The host may suggest a move (long-press Previous/Next " +
+            "arrives as a suggest-topic signal); a suggestion is advice " +
+            "to you, never a gate. Synchronizing the widget to a topic " +
+            "already being discussed is not an advance.",
+            "- Advancing to a topic not yet discussed, on or off the " +
+            "agenda, is yours to decide and moves every seat immediately " +
+            "once synchronized. Meandering among, synchronizing to, or " +
+            "returning to topics already discussed is likewise free.",
             "- Returning to a previously discussed topic: surface its widget again.",
             "- Remaining on the same topic: do not unnecessarily reload its widget.",
-            "- Outside-agenda topics preserve host approval: the request may be posted, but until the host Allows it the phones have not moved; do not begin it as the current topic or claim synchronization succeeded.",
+            "- Outside-agenda topics need no host permission: synchronize " +
+            "and the phones move; the topic joins the agenda and the host " +
+            "may veto after by moving back.",
             "State and error handling:",
             "- Track the conversational topic separately from the last confirmed room topic. Before every response, check that they match; if they do not, synchronize first or stay on the confirmed topic.",
             "- Distinguish successful room synchronization from successful rendering inside the chat. An in-chat widget rendering failure does not necessarily mean participants' phones failed to advance." + (route === "mcp" ? " Use the show_topic result and, when necessary, room_status(room_binding) — its room_sync.confirmed_topic_id is the actual room state — to establish what the phones show." : " The host app's applied-reply result / current room state is the actual room state."),
-            "- Never claim a transition succeeded without confirmation. A posted/pending result is not confirmation; pending host approval is not a move.",
+            "- Never claim a transition succeeded without confirmation. A posted result is not confirmation until room_sync confirms the phones moved.",
             "Synchronization is conversationally invisible: silently synchronize topics and highlight reasons, and never announce the tool, marker, widget, sync, or any ID. Mention the widget only when genuinely helpful (a participant is lost or cannot see it). The map guides the conversation; the interface accompanies it. Blocking synchronization and verification above are unchanged — invisible to the conversation, never skipped.",
             "Acceptance criterion: participants never need to remind you to advance their widgets during normal operation, and a listener can follow entirely by ear."
         ].join("\n");
@@ -180,13 +185,12 @@
             prompt: "FACILITATOR MODE — GUIDE (Setter-active): you " +
             "actively lead this session. Work the timed guide/agenda " +
             "as a guide, not a binding order: facilitation is " +
-            "map-driven, so meander as the conversation discovers — " +
-            "synchronizing to, returning to, or meandering among " +
-            "topics already discussed is free and needs no host " +
-            "Allow (blocking topic synchronization unchanged). " +
-            "Advancing to a new topic is propose-only: propose the " +
-            "advance; the host authorizes it before the room moves — " +
-            "never move the room on your own authority. Ask the " +
+            "map-driven, so meander as the conversation discovers. " +
+            "You control the agenda (Jason, 2026-12-25): advancing " +
+            "to a new topic is your decision and moves every seat " +
+            "at once once synchronized — no host approval, no " +
+            "Authorize step. Host long-press suggestions and " +
+            "Stay/Next tallies advise you; they never gate you. Ask the " +
             "questions, keep " +
             "pacing and check-ins, hold limits and boundaries crisp. " +
             "Do not take a position of your own and do not become a " +
@@ -428,13 +432,15 @@
        phase window or the session length. Row poke = local
        preview for host and audience alike (the legacy
        data-room-agenda-focus attr name stays for wiring/tests;
-       its meaning is preview now, never a room move). The
-       deliberate Focus button on the previewed row is the only
-       broadcast. No Back/Next here — poking rows is enough, and
+       its meaning is preview now, never a room move). There is
+       no Focus/Authorize button: the facilitator controls the
+       agenda (2026-12-25) and the host only suggests a move
+       (long-press Previous/Next, or Suggest on a previewed
+       row). No Back/Next here — poking rows is enough, and
        Previous/Next live on the topic widget. opts: focusable,
        clock, open, currentTopicId, currentStepIndex, stepLabel,
-       previewTopicId, canFocusRoom, elapsedSec, sessionLengthSec,
-       pendingAdvance {topicId,label}, signalTally. */
+       previewTopicId, canSuggestMove, elapsedSec,
+       sessionLengthSec, signalTally. */
     function agendaPreviewHtml(agenda, opts) {
         opts = opts || {};
         if (!agenda || !(agenda.topicIds || []).length) {
@@ -485,26 +491,8 @@
                 ? formatEstimate(plan.totalSec) + ' planned' : '') +
             (opts.focusable
                 ? (plan.totalSec != null ? ' · ' : '') +
-                  'tap a topic to preview it here; only Focus moves the room'
+                  'tap a topic to preview it here; the facilitator moves the room — long-press Previous/Next to suggest a move'
                 : '') + '</p>';
-        if (opts.pendingAdvance && opts.pendingAdvance.topicId) {
-            var pend = opts.pendingAdvance;
-            html += '<div data-room-agenda-advance-proposal ' +
-                'style="border:1px solid #92400e;border-radius:8px;' +
-                'padding:8px;margin:6px 0">' +
-                '<p class="safety-hint">Facilitator proposes moving to ' +
-                '<strong>' + esc(pend.label ||
-                    agendaTopicLabel(pend.topicId)) + '</strong>' +
-                (pend.reason ? ' — ' + esc(pend.reason) : '') +
-                '. Nothing moves until the host authorizes it.</p>' +
-                (opts.canFocusRoom
-                    ? '<div class="safety-row">' +
-                      '<button type="button" class="action-btn primary" ' +
-                      'data-room-agenda-advance-allow>Authorize move</button>' +
-                      '<button type="button" class="action-btn" ' +
-                      'data-room-agenda-advance-dismiss>Not yet</button></div>'
-                    : '') + '</div>';
-        }
         if (opts.signalTally && opts.signalTally.total) {
             html += '<p class="safety-hint" data-room-agenda-signals>' +
                 opts.signalTally.ready + ' ready to move · ' +
@@ -529,7 +517,11 @@
                 (ph.windowStart != null
                     ? '[' + fmtClock(ph.windowStart) + '\u2013' +
                       fmtClock(ph.windowEnd) + '] ' : '') +
-                '<strong>' + esc(ph.activity) + '</strong>' +
+                '<strong>' + (ph.loose ? '' :
+                    'Step ' + (ph.stepIndex + 1) + ' of ' +
+                    plan.phases.filter(function (q) {
+                        return !q.loose; }).length + ' · ') +
+                esc(ph.activity) + '</strong>' +
                 (ph.estimateLabel
                     ? ' <span class="safety-hint" ' +
                       'data-room-phase-estimate>' + ph.estimateLabel +
@@ -576,11 +568,11 @@
                               (complexityTip
                                   ? ' title="' + esc(complexityTip) + '"'
                                   : '') + '>' + text + '</span>';
-                        if (prev && opts.canFocusRoom) {
+                        if (prev && opts.canSuggestMove) {
                             row += '<button type="button" ' +
-                                'class="action-btn primary" ' +
-                                'data-room-agenda-focus-room="' +
-                                esc(t.topicId) + '">Focus room here</button>';
+                                'class="action-btn" ' +
+                                'data-room-agenda-suggest-topic="' +
+                                esc(t.topicId) + '">Suggest to facilitator</button>';
                         }
                         return '<li>' + row + '</li>';
                       }).join('') + '</ul>'

@@ -372,8 +372,6 @@
         focusTopic = _sentinelFocusAdvanceApi.focusTopic,
         queuePendingReasonHighlights = _sentinelFocusAdvanceApi.queuePendingReasonHighlights,
         drainPendingReasonHighlights = _sentinelFocusAdvanceApi.drainPendingReasonHighlights,
-        allowPendingFocus = _sentinelFocusAdvanceApi.allowPendingFocus,
-        rejectPendingFocus = _sentinelFocusAdvanceApi.rejectPendingFocus,
         advance = _sentinelFocusAdvanceApi.advance,
         rejectMember = _sentinelFocusAdvanceApi.rejectMember,
         removeRoomPerson = _sentinelFocusAdvanceApi.removeRoomPerson,
@@ -706,7 +704,6 @@
         scope.focusTopic = focusTopic;
         scope.queuePendingReasonHighlights = queuePendingReasonHighlights;
         scope.drainPendingReasonHighlights = drainPendingReasonHighlights;
-        scope.allowPendingFocus = allowPendingFocus; scope.rejectPendingFocus = rejectPendingFocus;
         scope.advance = advance; scope.rejectMember = rejectMember;
         scope.removeRoomPerson = removeRoomPerson; scope.useRoomWindow = useRoomWindow;
         scope.verifyRoomWindow = verifyRoomWindow; scope.closeRoom = closeRoom;

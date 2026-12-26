@@ -138,7 +138,7 @@
 <div class="gw-drawer-head"><h3 id="gwGuideDrawerTitle">Play-by-play &amp; scene guide</h3><button type="button" class="gw-drawer-close" id="gwGuideDrawerClose" aria-label="Close play-by-play and scene guide" data-ui-tooltip="Close the guide drawer.">×</button></div>
 <section aria-labelledby="gwDomPanelTitle" class="safety-card gw-dom-panel" id="gwDomPanel">
 <h3 id="gwDomPanelTitle">Play-by-play</h3>
-<p class="safety-status" id="gwDomEmpty">No guide queued yet — queue a scene guide below and the play-by-play (now, scene clock, Start/Pause/Stop, agenda) appears here. No room needs to be live for this.</p>
+<p class="safety-status" id="gwDomEmpty">No guide queued yet — queue a scene guide below and the play-by-play (now, scene clock, Pause/Stop, agenda) appears here. Playback starts when the facilitator binds. No room needs to be live for this.</p>
 <div class="gw-dom-grid">
 <div class="gw-dom-now">
 <span class="gw-live-label">Now</span>
@@ -152,8 +152,8 @@
 <strong class="gw-dom-activity" id="gwSceneClock">0:00</strong>
 <span class="gw-dom-note" id="gwPulseStatus">Check-in pulse: not armed.</span>
 <div class="safety-row">
-<button class="action-btn primary" disabled="" id="gwPlayBtn" type="button" aria-label="Start playback" data-ui-tooltip="Start playback; tap again to pause.">▶ Start playback</button>
-<button class="action-btn" disabled="" id="gwStopBtn" type="button" aria-label="Stop playback" data-ui-tooltip="Stop playback.">⏹ Stop</button>
+<button class="action-btn primary" disabled="" id="gwPlayBtn" type="button" aria-label="Playback cued; starts when the facilitator binds" data-ui-tooltip="Playback is cued: it starts when the facilitator prompt is pasted and the facilitator binds. Then this pauses/resumes.">▶ Cued</button>
+<button class="action-btn" disabled="" id="gwStopBtn" type="button" aria-label="Stop playback" data-ui-tooltip="Stop playback and pause the agenda clock.">⏹ Stop</button>
 </div>
 <div id="gwRoomAgendaSlot"></div>
 <details class="sentinel-disclosure" data-sentinel-hide="journal"><summary>Scene journal &amp; aftercare</summary>

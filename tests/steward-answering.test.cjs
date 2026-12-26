@@ -357,7 +357,7 @@ test("private scope: veiled voice refused, typed alone answered", async () => {
   assert.strictEqual(typed.relayed, false);
 });
 
-test("guide prompt: propose advance, host authorizes; discussed free",
+test("guide prompt: facilitator controls agenda; host suggests",
   () => {
     const fs = require("node:fs");
     const path = require("node:path");
@@ -365,13 +365,11 @@ test("guide prompt: propose advance, host authorizes; discussed free",
     // original enumeration did (the MCP prompt in 10h35 legitimately
     // carries different outside-agenda wording).
     const src = familySource("app/js/modules", /^10h2[a-e]?-.*\.js$/);
-    assert.ok(!src.includes("advance topics yourself"),
-      "guide must not advance on its own authority");
-    assert.ok(!src.includes("outside-agenda topics need no host"),
-      "new topics are not exempt from host authorization");
-    assert.match(src, /propose the " \+\s*"advance; the host authorizes it/);
-    assert.match(src, /topics already discussed is free/);
-    assert.match(src, /Advancing to a new topic is propose-only/);
+    assert.match(src, /You control the agenda \(Jason, 2026-12-25/);
+    assert.ok(!src.includes("the host authorizes it"),
+      "no host-authorizes step (superseded 2026-12-25)");
+    assert.ok(!src.includes("propose-only"),
+      "advance is not propose-only");
   });
 
 test("facilitator echo relay: order, unique session ids, exclusions",

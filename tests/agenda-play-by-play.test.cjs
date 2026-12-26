@@ -1,11 +1,12 @@
 "use strict";
-/* Play-by-play/agenda (Jason, 2026-12-21): Coming up phases with
-   ordered topics nested and ~estimates; row poke = local preview
-   for host and audience, deliberate Focus moves the room and
-   reallocates timings; clock not blind; voice start/stop couples
-   to clock start/pause, Reset confirmed; three-layer
-   Previous/Next/Return-Live; AI proposes, host authorizes,
-   audience voice never commands. */
+/* Play-by-play/agenda: Coming up phases with ordered topics
+   nested and ~estimates; row poke = local preview for host and
+   audience; clock not blind; voice start/stop couples to clock
+   start/pause, Reset confirmed; three-layer
+   Previous/Next/Return-Live. Facilitator controls the agenda
+   (Jason 2026-12-25, superseding Dec 21 host-authorizes):
+   facilitator advance moves the room at once, host long-press
+   only suggests, audience voice never commands. */
 const assert = require("node:assert");
 const fs = require("node:fs");
 const agendaModule = require("../app/js/modules/10h2-sentinel-agenda.js");
@@ -178,13 +179,14 @@ assert.strictEqual(decide({ actor: "audience", action: "advance",
 assert.strictEqual(decide({ actor: "audience", action: "advance",
   gesture: "long-press" }).effect, "aggregate-signal");
 assert.strictEqual(decide({ actor: "facilitator", action: "advance" })
-  .effect, "propose", "AI proposes only");
-assert.strictEqual(decide({ actor: "ai", action: "advance",
-  hostAuthorized: true }).effect, "move-room");
+  .effect, "move-room", "facilitator controls the agenda");
+assert.strictEqual(decide({ actor: "ai", action: "advance" })
+  .effect, "move-room", "no host authorization step");
 assert.strictEqual(decide({ actor: "host", action: "advance",
-  gesture: "voice" }).effect, "move-room", "host voice may authorize");
+  gesture: "long-press" }).effect, "suggest",
+  "host only suggests to the facilitator");
 assert.strictEqual(decide({ actor: "timer", action: "advance" })
-  .effect, "propose", "blind timer does not move the room");
+  .allowed, false, "stopped clock timer does not move the room");
 assert.strictEqual(decide({ actor: "timer", action: "advance",
   clockRunning: true }).effect, "move-room",
   "host-started clock boundary may move");
@@ -206,9 +208,9 @@ assert.deepStrictEqual([g.effect, g.targetTopicId],
   ["local-preview", "t1"]);
 g = gesture("next", "long-press", "host");
 assert.deepStrictEqual([g.effect, g.targetTopicId],
-  ["move-room", "t4"], "host long-press decrees from LIVE, not preview");
+  ["suggest", "t4"], "host long-press suggests from LIVE, not preview");
 g = gesture("previous", "long-press", "cohost");
-assert.deepStrictEqual([g.effect, g.targetTopicId], ["move-room", "t2"]);
+assert.deepStrictEqual([g.effect, g.targetTopicId], ["suggest", "t2"]);
 g = gesture("next", "long-press", "audience");
 assert.deepStrictEqual([g.effect, g.signal],
   ["aggregate-signal", "ready-to-move"]);
@@ -225,13 +227,13 @@ assert.deepStrictEqual([g.effect, g.signal],
 g = gesture("next", "voice", "audience");
 assert.strictEqual(g.allowed, false);
 g = gesture("next", "long-press", "facilitator");
-assert.deepStrictEqual([g.effect, g.targetTopicId], ["propose", "t4"]);
+assert.deepStrictEqual([g.effect, g.targetTopicId], ["move-room", "t4"]);
 g = api.reviewNavGesture({ control: "next", gesture: "long-press",
   actor: "host", orderedIds: ids, shownId: "t5", liveId: "t5" });
 assert.strictEqual(g.effect, "none");
 assert.strictEqual(g.reason, "at-end");
 assert.match(api.reviewNavGestureHints("host").next,
-  /long-press moves the room/);
+  /long-press suggests to the facilitator/);
 assert.match(api.reviewNavGestureHints("audience").next,
   /long-press signals/);
 console.log("review nav gestures ok");
@@ -248,18 +250,26 @@ function makeSession(role) {
   const host = makeSession("host");
   let state = api.previewAgendaTopic(host, "t5");
   assert.strictEqual(state.previewing, true);
-  assert.strictEqual(state.canFocusRoom, true);
+  assert.strictEqual(state.canFocusRoom, false,
+    "no Focus-room control: facilitator moves the room");
+  assert.strictEqual(state.canSuggestMove, true);
   assert.strictEqual(api.displayedTopicId(host), "t5",
     "host preview shows locally");
   assert.strictEqual(host.focus.topicId, "t3",
     "host poke does not move/spoil the room");
   assert.strictEqual(focusCalls.length, 0, "preview never broadcasts");
-  const focused = await api.focusPreviewedTopic(host, {});
+  const suggested = await api.focusPreviewedTopic(host, {});
+  assert.strictEqual(suggested.ok, false);
+  assert.strictEqual(suggested.suggested, true,
+    "host preview action is a suggestion, not a move");
+  assert.strictEqual(focusCalls.length, 0, "suggestion moves nobody");
+  const focused = await api.focusPreviewedTopic(host,
+    { actor: "facilitator" });
   assert.strictEqual(focused.ok, true);
   assert.deepStrictEqual(focusCalls.map((c) => c.topicId), ["t5"]);
   assert.strictEqual(focusCalls[0].opts.stepIndex, 2);
   assert.ok(focused.plan && focused.plan.reallocated,
-    "deliberate Focus reallocates timings");
+    "facilitator move reallocates timings");
   assert.strictEqual(host.agendaPreview, null);
 
   const guest = makeSession("guest");
@@ -273,23 +283,11 @@ function makeSession(role) {
   api.clearAgendaPreview(guest);
   assert.strictEqual(api.displayedTopicId(guest), "t3");
 
-  // AI proposal: stored, host authorizes, audience cannot.
+  // No proposal/authorize API remains (2026-12-25).
+  assert.strictEqual(api.proposeAgendaAdvance, undefined);
+  assert.strictEqual(api.authorizeAgendaAdvance, undefined);
+  assert.strictEqual(api.dismissAgendaAdvance, undefined);
   const room2 = makeSession("host");
-  const proposal = api.proposeAgendaAdvance(room2,
-    { topicId: "t4", by: "facilitator", reason: "energy is there" });
-  assert.strictEqual(proposal.proposed, true);
-  assert.strictEqual(room2.focus.topicId, "t3", "proposal moves nothing");
-  const guestAuth = await api.authorizeAgendaAdvance(room2,
-    { actor: "audience" });
-  assert.strictEqual(guestAuth.ok, false);
-  focusCalls = [];
-  const authorized = await api.authorizeAgendaAdvance(room2, {});
-  assert.strictEqual(authorized.ok, true);
-  assert.deepStrictEqual(focusCalls.map((c) => c.topicId), ["t4"]);
-  assert.strictEqual(room2.pendingAgendaAdvance, null);
-  api.proposeAgendaAdvance(room2, { topicId: "t5", by: "ai" });
-  assert.strictEqual(api.dismissAgendaAdvance(room2, {}).ok, true);
-  assert.strictEqual(room2.pendingAgendaAdvance, null);
 
   // Aggregate signals tally, advisory only.
   let tally = api.recordAgendaSignal(room2, "seat1",
@@ -312,14 +310,13 @@ function makeSession(role) {
     room3.agendaTimingPlan.currentTopicId === "t4" &&
     room3.agendaTimingPlan.reallocated,
     "Steward topic change reallocates the clock");
-  console.log("preview/focus/proposal ok");
+  console.log("preview/suggest/facilitator-move ok");
 
   // --- Coming up rendering ---
   const html = api.agendaPreviewHtml(agenda, {
     focusable: true, clock: true, currentTopicId: "t3",
-    currentStepIndex: 1, previewTopicId: "t5", canFocusRoom: true,
+    currentStepIndex: 1, previewTopicId: "t5", canSuggestMove: true,
     elapsedSec: 600,
-    pendingAdvance: { topicId: "t4", label: "Topic t4" },
     signalTally: { ready: 2, stay: 1, returnLive: 0, total: 3 }
   });
   assert.match(html, /data-room-coming-up/);
@@ -329,23 +326,26 @@ function makeSession(role) {
   assert.match(html, /5 of 5 · Topic t5 \(previewing\) · ~/,
     "nested topic row: place, preview state, estimate");
   assert.match(html, /data-room-agenda-preview-topic="t5"/);
-  assert.match(html, /data-room-agenda-focus-room="t5"/,
-    "deliberate Focus on the previewed row");
+  assert.match(html, /data-room-agenda-suggest-topic="t5"/,
+    "Suggest to facilitator on the previewed row");
   assert.strictEqual(
-    (html.match(/data-room-agenda-focus-room=/g) || []).length, 1,
-    "Focus only on the previewed row, not every row");
+    (html.match(/data-room-agenda-suggest-topic=/g) || []).length, 1,
+    "Suggest only on the previewed row, not every row");
+  assert.doesNotMatch(html, /data-room-agenda-focus-room|Authorize move/,
+    "no Focus-room/Authorize control on the host screen");
+  assert.match(html, /Step 2 of 3/,
+    "phase numbering consistent with the agenda");
   assert.doesNotMatch(html, /data-room-back|data-room-advance>/,
     "no Back/Next in play-by-play rendering");
-  assert.match(html, /data-room-agenda-advance-allow/,
-    "host can authorize the AI proposal in place");
+  assert.doesNotMatch(html, /data-room-agenda-advance-allow/,
+    "no authorized-move control");
   assert.match(html, /2 ready to move · 1 stay/);
   assert.match(html, /left/, "remaining time in summary");
   const audienceHtml = api.agendaPreviewHtml(agenda, {
     focusable: true, currentTopicId: "t3", currentStepIndex: 1,
-    previewTopicId: "t5", canFocusRoom: false,
-    pendingAdvance: { topicId: "t4" }
+    previewTopicId: "t5", canSuggestMove: false
   });
-  assert.doesNotMatch(audienceHtml, /data-room-agenda-focus-room/);
+  assert.doesNotMatch(audienceHtml, /data-room-agenda-suggest-topic/);
   assert.doesNotMatch(audienceHtml, /data-room-agenda-advance-allow/);
   const readOnly = api.agendaPreviewHtml(agenda, {});
   assert.doesNotMatch(readOnly, /data-room-agenda-focus/,
@@ -361,7 +361,7 @@ function makeSession(role) {
     nav.indexOf("data-room-review-next") &&
     nav.indexOf("data-room-review-next") <
     nav.indexOf("data-room-review-live"), "Previous, Next, Return order");
-  assert.match(nav, /long-press moves the room/);
+  assert.match(nav, /long-press suggests to the facilitator/);
   assert.match(nav, /data-room-press-fill/);
   assert.match(nav, />Return</);
   const guestNav = api.reviewNavHtml(makeSession("guest"), "t3");

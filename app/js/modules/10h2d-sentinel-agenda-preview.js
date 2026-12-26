@@ -110,11 +110,12 @@
         var next = Math.max(0, Math.min(deck.length - 1, idx + (dir || 1)));
         return setLocalReview(s, deck[next]);
     }
-    /* Play-by-play preview vs Focus (Jason, 2026-12-21): poking a
-       Coming up row — host or audience — previews on this device
-       only and never spoils/moves the room. The deliberate Focus
-       action on the previewed topic broadcasts and reallocates
-       the remaining timings. */
+    /* Play-by-play preview (Jason, 2026-12-21; authority
+       superseded 2026-12-25): poking a Coming up row — host or
+       audience — previews on this device only and never
+       spoils/moves the room. The facilitator controls the
+       agenda and its advance broadcasts to every seat; the host
+       only suggests a move by long-pressing Previous/Next. */
     function agendaActorForSession(s) {
         if (!s) return "audience";
         if (s.role === "host") return "host";
@@ -132,7 +133,8 @@
             liveTopicId: liveId,
             stepIndex: previewId
                 ? agendaStepForTopic(s.agenda, previewId) : -1,
-            canFocusRoom: !!previewId &&
+            canFocusRoom: false,
+            canSuggestMove: !!previewId &&
                 agendaActorKind(agendaActorForSession(s)) === "host" };
     }
     function previewAgendaTopic(s, topicId) {
@@ -188,16 +190,13 @@
         var decision = agendaAdvanceDecision({
             actor: opts.actor || agendaActorForSession(s),
             action: "focus", gesture: opts.gesture || "button",
-            hostAuthorized: opts.hostAuthorized,
             clockRunning: agendaClockStateForSession(s).status === "running"
         });
-        if (decision.effect === "propose") {
-            var pending = proposeAgendaAdvance(s, {
-                topicId: topicId, by: opts.actor || "ai",
-                reason: opts.reason || "",
-                mcpSeq: opts.mcpSeq == null ? null : opts.mcpSeq });
-            return Promise.resolve({ ok: false, proposed: true,
-                decision: decision, pending: pending.pending });
+        if (decision.effect === "suggest") {
+            /* Host suggestion only (2026-12-25): nothing moves
+               here; the caller forwards it to the facilitator. */
+            return Promise.resolve({ ok: false, suggested: true,
+                decision: decision, topicId: topicId });
         }
         if (!decision.allowed || decision.effect !== "move-room") {
             return Promise.resolve({ ok: false, decision: decision,
@@ -215,85 +214,9 @@
             hostOverride: true
         })).then(function (res) {
             var ok = !res || res.ok !== false;
-            if (ok) {
-                s.agendaPreview = null;
-                if (s.pendingAgendaAdvance &&
-                    s.pendingAgendaAdvance.topicId === topicId) {
-                    s.pendingAgendaAdvance = null;
-                }
-            }
+            if (ok) s.agendaPreview = null;
             return { ok: ok, decision: decision, plan: plan, focus: res };
         });
-    }
-    /* AI advance proposal: stored, never applied, until the host
-       authorizes (or dismisses). One pending proposal at a time;
-       a newer one replaces it and says so. */
-    function proposeAgendaAdvance(s, proposal) {
-        proposal = proposal || {};
-        if (!s || !proposal.topicId) {
-            return { ok: false, error: "no-topic" };
-        }
-        var replaced = !!(s.pendingAgendaAdvance &&
-            s.pendingAgendaAdvance.topicId !== proposal.topicId);
-        s.pendingAgendaAdvance = {
-            topicId: proposal.topicId,
-            stepIndex: agendaStepForTopic(s.agenda, proposal.topicId),
-            by: proposal.by || "ai",
-            reason: String(proposal.reason || "").slice(0, 200),
-            /* Bug 13 (2026-12-25): the MCP seq rides the proposal
-               so authorize/dismiss can ack the ORIGINAL show_topic
-               event; without it that event stayed undecided (or,
-               before this fix, was acked as a bare reject). */
-            mcpSeq: proposal.mcpSeq == null ? null : proposal.mcpSeq,
-            at: Date.now() };
-        return { ok: true, proposed: true, replaced: replaced,
-            pending: s.pendingAgendaAdvance,
-            decision: agendaAdvanceDecision({
-                actor: proposal.by || "ai", action: "advance",
-                gesture: proposal.gesture || "button" }) };
-    }
-    function authorizeAgendaAdvance(s, opts) {
-        opts = opts || {};
-        if (!s || !s.pendingAgendaAdvance) {
-            return Promise.resolve({ ok: false, error: "no-proposal" });
-        }
-        if (agendaActorKind(opts.actor ||
-                agendaActorForSession(s)) !== "host") {
-            return Promise.resolve({ ok: false,
-                error: "host-authorization-required" });
-        }
-        var topicId = s.pendingAgendaAdvance.topicId;
-        var mcpSeq = s.pendingAgendaAdvance.mcpSeq;
-        return focusPreviewedTopic(s, Object.assign({}, opts, {
-            topicId: topicId, actor: opts.actor || "host",
-            hostAuthorized: true, source: opts.source || "host" }))
-            .then(function (res) {
-                /* Final ack for the original show_topic seq, so
-                   room_sync flips pending_host_authorization to
-                   confirmed (or rejected with the reason). */
-                if (mcpSeq != null && typeof ackMcpEvent === "function") {
-                    ackMcpEvent(mcpSeq, res && res.ok ? "applied"
-                        : "rejected-" + ((res && res.error) ||
-                            "advance-failed"));
-                }
-                return res;
-            });
-    }
-    function dismissAgendaAdvance(s, opts) {
-        opts = opts || {};
-        if (!s || !s.pendingAgendaAdvance) return { ok: false };
-        if (agendaActorKind(opts.actor ||
-                agendaActorForSession(s)) !== "host") {
-            return { ok: false, error: "host-authorization-required" };
-        }
-        var dismissed = s.pendingAgendaAdvance;
-        s.pendingAgendaAdvance = null;
-        if (dismissed.mcpSeq != null &&
-                typeof ackMcpEvent === "function") {
-            ackMcpEvent(dismissed.mcpSeq,
-                "rejected-host-dismissed-advance");
-        }
-        return { ok: true, dismissed: dismissed };
     }
     function recordAgendaSignal(s, seatId, signal) {
         if (!s || !seatId || !signal) return tallyAgendaSignals({});
@@ -319,10 +242,6 @@
         if (transition) {
             s.localReviewTopicId = null;
             s.agendaPreview = null;
-            if (s.pendingAgendaAdvance &&
-                s.pendingAgendaAdvance.topicId === focus.topicId) {
-                s.pendingAgendaAdvance = null;
-            }
             /* Clock not blind (2026-12-21): whoever moved the
                room — host Focus, facilitator/Steward meander,
                timer — remaining phase/topic estimates reallocate
@@ -486,9 +405,8 @@
             agendaPreviewState: agendaPreviewState, previewAgendaTopic: previewAgendaTopic,
             clearAgendaPreview: clearAgendaPreview,
             refreshAgendaTimingPlan: refreshAgendaTimingPlan,
-            focusPreviewedTopic: focusPreviewedTopic, proposeAgendaAdvance: proposeAgendaAdvance,
-            authorizeAgendaAdvance: authorizeAgendaAdvance,
-            dismissAgendaAdvance: dismissAgendaAdvance, recordAgendaSignal: recordAgendaSignal,
+            focusPreviewedTopic: focusPreviewedTopic,
+            recordAgendaSignal: recordAgendaSignal,
             noteLiveFocus: noteLiveFocus, reviewNavHtml: reviewNavHtml,
             proposedTopicPanelHtml: proposedTopicPanelHtml,
             promoteCurrentProposedTopic: promoteCurrentProposedTopic,

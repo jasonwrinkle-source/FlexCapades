@@ -65,10 +65,12 @@ assert.doesNotMatch(src, /breakoutHtml\(s, "controls"\) \+\s*agendaHtml/,
 assert.doesNotMatch(agendaSrc, /hideAgendaPreview/, "Stager agenda stage retired; drawer is the one flow surface");
 assert.doesNotMatch(src, /hostDetailsHtml \+= facilitatorModeHtml/,
   "control homes 2026-12-21: setup bundle out of room controls");
-// Row poke previews locally for everyone; the deliberate
-// Focus-room action moves the room (co-host via intent).
+// Row poke previews locally for everyone; host Suggest sends
+// to the facilitator, who moves the room (2026-12-25).
 assert.match(src, /previewAgendaTopic\(s, tid\)/);
-assert.match(src, /data-room-agenda-focus-room[\s\S]{0,400}focusPreviewedRoomTopic/);
+assert.match(src, /data-room-agenda-suggest-topic[\s\S]{0,400}suggestTopicToFacilitator/);
+assert.ok(!src.includes("data-room-agenda-focus-room"),
+  "no Focus-room control");
 assert.match(src, /sendCohostIntent\("focus_topic"/);
 
 console.log("setter-agenda-visibility: ok");

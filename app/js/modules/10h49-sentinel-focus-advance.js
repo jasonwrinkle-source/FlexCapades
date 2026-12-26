@@ -104,9 +104,6 @@
             return Promise.resolve({ ok: false, error: "unknown-reason" });
         }
         if (!s.focus || s.focus.topicId !== msg.topicId) {
-            if (s.pendingFocus && s.pendingFocus.topicId === msg.topicId) {
-                return Promise.resolve({ ok: false, needsApproval: true, highlights: msg });
-            }
             status("Facilitator highlighted reasons for a topic that is not on the phones; nothing was highlighted.", true);
             return Promise.resolve({ ok: false, error: "not-current-topic", highlights: msg });
         }
@@ -196,7 +193,6 @@
             breakoutGroupId: scopedGroup ? scopedGroup.id : null,
             at: Date.now()
         };
-        s.pendingFocus = null;
         if (scopedGroup) s.applyBreakoutFocus(scopedGroup.id, focus);
         else s.applyFocus(focus);
         convRecord(function (ledger) {
@@ -269,36 +265,6 @@
             });
         });
         return chain;
-    }
-    function allowPendingFocus() {
-        var s = ui.session;
-        if (!s || !s.pendingFocus) return Promise.resolve(null);
-        var p = s.pendingFocus;
-        return focusTopic(p.topicId, { source: p.source, stepIndex: p.stepIndex, approvedOutside: true })
-            .then(function (res) {
-                // A chat-AI topic held for Allow gets its final ack
-                // once the host rules, so the chat learns the phones
-                // actually moved.
-                if (p.source === "mcp-chat" && p.mcpSeq != null) {
-                    ackMcpEvent(p.mcpSeq, res && res.ok ? "applied" : "error");
-                }
-                if (res && res.ok) forwardConfigToMcp();
-                return drainPendingReasonHighlights(p.topicId, !!(res && res.ok))
-                    .then(function () { return res; });
-            });
-    }
-    function rejectPendingFocus() {
-        var s = ui.session;
-        if (!s) return;
-        var p = s.pendingFocus;
-        var label = p && p.label;
-        s.pendingFocus = null;
-        renderLive(true);
-        status("Outside-agenda topic not allowed" + (label ? ": " + label : "") + ". Focus stayed put.");
-        if (p && p.source === "mcp-chat" && p.mcpSeq != null) {
-            ackMcpEvent(p.mcpSeq, "rejected-by-host");
-        }
-        if (p) drainPendingReasonHighlights(p.topicId, false);
     }
     function advance(dir) {
         var s = ui.session;
@@ -511,7 +477,7 @@
         return {
             broadcastFocus: broadcastFocus, broadcastReasonHighlights: broadcastReasonHighlights, applyReasonHighlightsAsHost: applyReasonHighlightsAsHost,
             focusTopic: focusTopic, queuePendingReasonHighlights: queuePendingReasonHighlights, drainPendingReasonHighlights: drainPendingReasonHighlights,
-            allowPendingFocus: allowPendingFocus, rejectPendingFocus: rejectPendingFocus, advance: advance,
+            advance: advance,
             rejectMember: rejectMember, removeRoomPerson: removeRoomPerson, useRoomWindow: useRoomWindow,
             verifyRoomWindow: verifyRoomWindow, closeRoom: closeRoom, leaveRoom: leaveRoom
         };

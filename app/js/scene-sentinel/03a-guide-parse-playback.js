@@ -202,37 +202,90 @@
       // a flag yet.
       var mtCtxLive = (typeof window.SX.sxZeroProfileActive === "function") ? window.SX.sxZeroProfileActive() : false;
       gwGuideStatus.textContent = g.steps.length
-        ? (guideIsMapTalk() ? "Talk outline queued: " : "Scene guide queued: ") + g.steps.length + " timed step" + (g.steps.length === 1 ? "" : "s") + ", " + guideFmtClock(g.steps[g.steps.length - 1].end) + " total, " + (guideIsMapTalk() ? "progress check" : "check-in pulse") + " every " + g.pulseMin + " min. Press Start playback " + (guideIsMapTalk() ? "when the talk begins." : "in the play-by-play above when the scene begins.")
+        ? (guideIsMapTalk() ? "Talk outline queued: " : "Scene guide queued: ") + g.steps.length + " timed step" + (g.steps.length === 1 ? "" : "s") + ", " + guideFmtClock(g.steps[g.steps.length - 1].end) + " total, " + (guideIsMapTalk() ? "progress check" : "check-in pulse") + " every " + g.pulseMin + " min. Cued — playback and the scene clock start when the facilitator prompt is pasted and the facilitator binds; no extra Start press." 
         : (mtCtxLive ? "No talk outline queued — generate one in the Setter first." : "No scene guide queued.");
     }
     if (gwDomPanel) gwDomPanel.hidden = false; /* always visible in Guide drawer: empty state explains itself (Jason 2026-12-20) */
     var gwDomEmpty = SexcapadesRuntime.DOM.byId("gwDomEmpty"); if (gwDomEmpty) gwDomEmpty.hidden = !!g.steps.length;
-    if (gwPlayBtn && !g.steps.length) gwPlayBtn.disabled = true;
     renderGuidePlayback();
+  }
+  /* Cued playback (item 24, Jason 2026-12-25): playback and
+     the scene clock start when the facilitator prompt is
+     pasted and the facilitator binds — no extra Start press.
+     The old Start button is repurposed to Pause/Resume; in a
+     live room awaiting bind it reads Cued and is disabled.
+     Standalone (no room facilitator pending) it remains a
+     manual Start fallback. Stop stops playback and pauses
+     the agenda clock. */
+  function guideRoomAwaitingBind() {
+    try {
+      var room = window.SX && window.SX.sxSentinelRoom;
+      var ui = room && room._ui;
+      return !!(ui && ui.session && ui.session.role === "host" &&
+        ui.mcp && ui.mcp.bindingId && !ui.mcp.bound);
+    } catch (e) { return false; }
   }
   function renderGuidePlayback() {
     var g = state.guide, steps = g.steps;
-    if (!steps.length) return;
+    if (!steps.length) {
+      /* No guide steps: the scene clock mirrors the room
+         agenda clock, which starts at facilitator bind. */
+      var roomElapsed = null, roomPaused = false;
+      try {
+        var sess = window.SX && window.SX.sxSentinelRoom &&
+          window.SX.sxSentinelRoom._ui &&
+          window.SX.sxSentinelRoom._ui.session;
+        if (sess && sess.agendaPausedElapsed != null) {
+          roomElapsed = sess.agendaPausedElapsed; roomPaused = true;
+        } else if (sess && sess.agendaStartedAt) {
+          roomElapsed = Math.max(0,
+            (Date.now() - sess.agendaStartedAt) / 1000);
+        }
+      } catch (e) { /* cued display stands */ }
+      if (gwSceneClock) gwSceneClock.textContent =
+        guidePlay.on ? guideFmtClock(guideElapsedSec()) +
+          (guidePlay.paused ? " · paused" : " · playing")
+          : roomElapsed != null ? guideFmtClock(roomElapsed) +
+            (roomPaused ? " · paused" : " · playing")
+          : "0:00 · cued";
+      if (gwNowActivity && !guidePlay.on)
+        gwNowActivity.textContent = roomElapsed != null
+          ? (roomPaused ? "Agenda clock paused — Stop held it"
+             : "Agenda running — facilitator controls the agenda")
+          : "Cued — starts when the facilitator binds";
+      if (gwPlayBtn) {
+        gwPlayBtn.disabled = true;
+        gwPlayBtn.textContent = "▶ Cued";
+        gwPlayBtn.setAttribute("aria-label",
+          "Playback cued; starts when the facilitator binds");
+      }
+      if (gwStopBtn) gwStopBtn.disabled = !guidePlay.on;
+      return;
+    }
     var elapsed = guideElapsedSec();
     var idx = -1;
     for (var i = steps.length - 1; i >= 0; i--) { if (elapsed >= steps[i].start && elapsed < steps[i].end) { idx = i; break; } }
     var cur = idx >= 0 ? steps[idx] : null, nxt = idx + 1 < steps.length ? steps[idx + 1] : null;
-    if (gwSceneClock) gwSceneClock.textContent = guideFmtClock(elapsed) + (guidePlay.on ? (guidePlay.paused ? " · paused" : " · playing") : " · not started");
-    if (gwNowActivity) gwNowActivity.textContent = !guidePlay.on ? "Queued — press Start playback" : (cur ? cur.activity : (elapsed < steps[0].start ? "Scene starts at " + guideFmtClock(steps[0].start) : "Guide finished"));
+    if (gwSceneClock) gwSceneClock.textContent = guideFmtClock(elapsed) + (guidePlay.on ? (guidePlay.paused ? " · paused" : " · playing") : " · cued");
+    if (gwNowActivity) gwNowActivity.textContent = !guidePlay.on ? "Cued — paste the facilitator prompt to start" : (cur ? cur.activity : (elapsed < steps[0].start ? "Scene starts at " + guideFmtClock(steps[0].start) : "Guide finished"));
     if (gwNowNote) gwNowNote.textContent = cur ? (cur.note || "") : "";
     if (gwNowCount) gwNowCount.textContent = cur && guidePlay.on ? guideFmtClock(cur.end - elapsed) + " left in this step" : "";
     if (gwNowProgress) gwNowProgress.style.width = cur ? Math.min(100, Math.max(0, (elapsed - cur.start) / Math.max(1, cur.end - cur.start) * 100)) + "%" : "0%";
     if (gwNextActivity) gwNextActivity.textContent = nxt ? (guideFmtClock(nxt.start) + " — " + nxt.activity) : "Nothing after this step";
     if (gwNextNote) gwNextNote.textContent = nxt ? (nxt.note || "") : "";
-    if (gwPulseStatus && !guidePlay.on) gwPulseStatus.textContent = (guideIsMapTalk() ? "Progress check" : "Check-in pulse") + ": armed when playback starts — every " + g.pulseMin + " min, plus at every step change. The app holds the timer; the watch holds none.";
+    if (gwPulseStatus && !guidePlay.on) gwPulseStatus.textContent = (guideIsMapTalk() ? "Progress check" : "Check-in pulse") + ": armed when playback starts on facilitator bind — every " + g.pulseMin + " min, plus at every step change. The app holds the timer; the watch holds none.";
     /* No Coming up list (Jason, 2026-12-22): the agenda below is the one timed list; guide step times duplicated it and disagreed. */
-    if (gwPlayBtn) gwPlayBtn.disabled = false;
-    if (gwPlayBtn) gwPlayBtn.textContent = guidePlay.on && !guidePlay.paused ? "⏸ Pause" : guidePlay.paused ? "▶ Resume playback" : "▶ Start playback";
-    if (gwPlayBtn) gwPlayBtn.setAttribute("aria-label", guidePlay.on && !guidePlay.paused ? "Pause playback" : guidePlay.paused ? "Resume playback" : "Start playback");
+    if (gwPlayBtn) {
+      var cued = !guidePlay.on && guideRoomAwaitingBind();
+      gwPlayBtn.disabled = cued;
+      gwPlayBtn.textContent = guidePlay.on && !guidePlay.paused ? "⏸ Pause" : guidePlay.paused ? "▶ Resume playback" : cued ? "▶ Cued" : "▶ Start playback";
+      gwPlayBtn.setAttribute("aria-label", guidePlay.on && !guidePlay.paused ? "Pause playback" : guidePlay.paused ? "Resume playback" : cued ? "Playback cued; starts when the facilitator binds" : "Start playback");
+    }
     if (gwStopBtn) gwStopBtn.disabled = !guidePlay.on;
   }
   function guideTick() {
-    if (!guidePlay.on || guidePlay.paused) return;
+    if (!guidePlay.on) { renderGuidePlayback(); return; }
+    if (guidePlay.paused) return;
     var elapsed = guideElapsedSec();
     var st = guideStepAt(elapsed);
     var idx = st ? state.guide.steps.indexOf(st) : -1;
@@ -251,7 +304,10 @@
       if (gwGuideStatus) gwGuideStatus.textContent = guideIsMapTalk() ? "Talk outline finished — " + state.guide.steps.length + " steps played, " + guidePlay.pulses + " progress checks fired. The journal below carries the scheduled activity for every tap." : "Scene guide finished — " + state.guide.steps.length + " steps played, " + guidePlay.pulses + " check-in pulses fired. The journal below carries the scheduled activity for every tap.";
       vibrate([200, 80, 200]);
     }
-    if (safetyDlg && safetyDlg.open) renderGuidePlayback();
+    /* Scene clock advances wherever it is shown (Guide
+       drawer included), not only while the safety dialog is
+       open — a stuck-at-zero clock was item 24. */
+    renderGuidePlayback();
   }
   /* ---------------- Steward Phase 0: delimited parser, diff classifier, hot-swap ---------------- */
   function extractDelimitedGuideBlock(rawText) {

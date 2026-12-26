@@ -539,8 +539,14 @@ function tool_show_topic(string $name, array $args, array $auth): array {
     $text = 'Widget shown for "' . ($topic['name'] ?? '') . '" (' . $skin . '/' . $topic['id'] . '). Keep the conversation going; the person rates on the widget. Rating values are not sent to you. Do not ask them to copy or read out any receipt; if they ask for their data, call export_receipt and paste its block verbatim in writing.';
     if ($focus !== null) {
         $text .= ' Focus event seq ' . $focus['seq'] . ' posted to the host phone'
-            . ($focus['in_agenda'] ? ' (on the agenda; room_sync=posted_pending_host_ack — a forward advance to an undiscussed topic is a proposal the host must authorize in Guide, so room_status may read pending_host_authorization with the reason; do not introduce it as current or claim phones moved until room_status confirms, and if room_sync reads rejected its reason field says why).'
-                : ' (outside the agenda; no host permission needed — it joins the agenda, host may veto after; verify room_sync, whose reason field explains any rejection).');
+            . ' (room_sync=posted_pending_host_ack. You control the agenda:'
+            . ' this advance moves every seat, host view included, once the'
+            . ' host phone applies it — no host approval step; a host'
+            . ' long-press suggestion is advice, never a gate. Verify'
+            . ' room_status room_sync=confirmed before claiming the phones'
+            . ' moved; if rejected, its reason field says why.'
+            . ($focus['in_agenda'] ? ')'
+                : ' Outside-agenda topic joins the agenda; host may veto after.)');
     }
     return [
         'content' => [['type' => 'text', 'text' => $text]],
@@ -548,13 +554,12 @@ function tool_show_topic(string $name, array $args, array $auth): array {
             'name' => $topic['name'] ?? '', 'question' => $topic['question'] ?? '',
             'poles' => $poles, 'focus_event' => $focus,
             'room_sync' => $focus === null ? null : [
-                'state' => $focus['in_agenda'] ? 'posted_pending_host_ack' : 'pending_host_approval',
+                'state' => 'posted_pending_host_ack',
                 'requested_topic_id' => $topic['id'],
                 'seq' => $focus['seq'],
                 'confirmed' => false,
-                'reason' => $focus['in_agenda']
-                    ? 'posted to the host phone; a forward advance to an undiscussed agenda topic stays pending_host_authorization until the host authorizes it — room_status room_sync.reason states the current blocker or rejection reason'
-                    : 'posted to the host phone; room_status room_sync.reason states any blocker or rejection reason',
+                'facilitator_controls_agenda' => true,
+                'reason' => 'posted to the host phone; facilitator advance moves every seat once applied, no host approval — room_status room_sync.reason states any blocker or rejection reason',
                 'verify_with' => 'room_status',
             ]],
         '_meta' => ['topic' => $topic, 'seed' => $seed,

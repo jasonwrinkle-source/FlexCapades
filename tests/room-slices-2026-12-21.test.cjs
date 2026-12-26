@@ -59,33 +59,29 @@ test("agenda preview opts: guest previews, cannot focus room", () => {
     "guest gets no Focus room here button");
   const host = Object.assign({}, guest, { role: "host" });
   const hostOpts = room.agendaPreviewOpts(host, true);
-  assert.equal(hostOpts.canFocusRoom, true);
+  assert.equal(hostOpts.canFocusRoom, false,
+    "facilitator controls agenda; no Focus-room control");
+  assert.equal(hostOpts.canSuggestMove, true);
   assert.match(room.agendaPreviewHtml(agenda, hostOpts),
-    /data-room-agenda-focus-room="t2"/);
+    /data-room-agenda-suggest-topic="t2"/);
+  assert.ok(!room.agendaPreviewHtml(agenda, hostOpts)
+    .includes("Authorize move"));
 });
 
-test("AI agenda advance proposes; sync/meander stays free", () => {
-  const agenda = agendaFixture();
-  const s = { role: "host", agenda,
-    focus: { topicId: "t1", stepIndex: 0 },
-    focusHistory: ["t1"], members: {} };
-  const proposal = room.aiAgendaAdvanceProposal(
-    s, "t2", { source: "mcp-chat" });
-  assert.ok(proposal && proposal.proposed);
-  assert.equal(s.pendingAgendaAdvance.topicId, "t2");
-  assert.equal(s.focus.topicId, "t1", "nothing moved");
-  // Same-topic sync and discussed-topic meander are free.
-  assert.equal(room.aiAgendaAdvanceProposal(s, "t1", {}), null);
-  s.focus = { topicId: "t2", stepIndex: 1 };
-  s.focusHistory = ["t1", "t2"];
-  assert.equal(room.aiAgendaAdvanceProposal(s, "t1", {}), null,
-    "returning to a discussed topic is free");
-  // Outside-agenda meander is free.
-  assert.equal(room.aiAgendaAdvanceProposal(s, "outside", {}),
-    null);
-  // Opening surface is free.
-  s.focus = null;
-  assert.equal(room.aiAgendaAdvanceProposal(s, "t1", {}), null);
+test("facilitator controls agenda; host suggests (2026-12-25)", () => {
+  assert.equal(room.aiAgendaAdvanceProposal, undefined,
+    "proposal API gone");
+  assert.equal(room.proposeAgendaAdvance, undefined);
+  assert.equal(room.authorizeAgendaAdvance, undefined);
+  assert.equal(room.agendaAdvanceDecision(
+    { actor: "facilitator", action: "advance" }).effect,
+    "move-room");
+  assert.equal(room.agendaAdvanceDecision(
+    { actor: "host", action: "advance", gesture: "long-press" })
+    .effect, "suggest");
+  assert.equal(typeof room.suggestTopicToFacilitator, "function");
+  assert.equal(typeof room.cueFacilitatorBind, "function");
+  assert.equal(typeof room.toggleAgendaClock, "function");
 });
 
 test("review press layer + signal transport wired", () => {

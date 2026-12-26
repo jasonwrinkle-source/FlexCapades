@@ -143,28 +143,29 @@ function cap_host_focus(array &$store, array $room, string $roomId, array $body)
             }
         }
     }
-    // A host move supersedes chat requests the host has
-    // not ruled on: the phones are on the host's topic,
-    // and a stale pending request must not later drag
-    // them back. (An Allow posts its own host_focus, so
-    // allowing still lands the outside topic.)
+    // A host move supersedes facilitator requests the host
+    // phone has not applied yet: the phones are on the
+    // host's topic, and a stale request must not later
+    // drag them back. Facilitator advance needs no host
+    // authorization (2026-12-25); host veto-after is this
+    // superseding move.
     foreach ($room['events'] as $event) {
         if (($event['type'] ?? 'focus') !== 'focus') continue;
         $k = (string)($event['seq'] ?? '');
         $priorDecision = $store['rooms'][$roomId]['decisions'][$k] ?? null;
         if ($priorDecision === null) {
             $store['rooms'][$roomId]['decisions'][$k] = 'superseded';
-        } elseif ($priorDecision === 'pending-host-authorization') {
-            /* Bug 13: a pending advance proposal the host now
-               moves to IS authorized (approve the original seq);
-               a host move elsewhere supersedes it. Either way it
-               must not linger as pending forever. */
+        } elseif ($priorDecision === 'pending-host-authorization'
+            || $priorDecision === 'pending-host-allow') {
+            /* Legacy pending advance: a host move to the same
+               topic applies it (approve the original seq); a
+               host move elsewhere supersedes it. */
             $sameTopic = ($event['topic_id'] ?? null) === $topicId
                 && ($event['skin'] ?? null) === $skin;
             $store['rooms'][$roomId]['decisions'][$k] =
                 $sameTopic ? 'approve' : 'superseded';
             $store['rooms'][$roomId]['decision_reasons'][$k] =
-                $sameTopic ? 'host-authorized-advance'
+                $sameTopic ? 'facilitator-advance-applied'
                     : 'host-moved-elsewhere';
         }
     }
@@ -620,16 +621,15 @@ function cap_host_config(array &$store, array $room, string $roomId, array $body
 
 function cap_host_ack(array &$store, array $room, string $roomId, array $body): array {
     $seq = (int)($body['seq'] ?? 0);
-    /* Bug 13 (2026-12-25): "pending" is a real ack state (advance
-       proposal awaiting host authorization), and every non-approve
-       ack carries its reason slug from the host phone's status
-       ("rejected-unknown-topic", "proposed-awaiting-host", ...).
-       Before this, anything not applied stored a bare 'reject'
-       and the reason was discarded. */
+    /* "pending" ack = host Allow still owed for a
+       consent-weakening config change or queued reason
+       highlights. Topic advance never acks pending:
+       facilitator controls the agenda (2026-12-25).
+       Every non-approve ack carries its reason slug. */
     $rawDecision = (string)($body['decision'] ?? 'approve');
     $decision = $rawDecision === 'reject' ? 'reject'
         : ($rawDecision === 'pending'
-            ? 'pending-host-authorization' : 'approve');
+            ? 'pending-host-allow' : 'approve');
     $status = strtolower(trim((string)($body['status'] ?? '')));
     $reason = preg_replace('/[^a-z0-9-]+/', '-', $status);
     $reason = trim((string)$reason, '-');
@@ -638,8 +638,8 @@ function cap_host_ack(array &$store, array $room, string $roomId, array $body): 
     }
     if ($reason === '' || strlen($reason) > 80) {
         $reason = $decision === 'reject' ? 'host-rejected'
-            : ($decision === 'pending-host-authorization'
-                ? 'awaiting-host-authorization' : 'applied');
+            : ($decision === 'pending-host-allow'
+                ? 'awaiting-host-allow' : 'applied');
     }
     $prior = $room['decisions'][(string)$seq] ?? null;
     // A superseded request stays superseded: a late ack

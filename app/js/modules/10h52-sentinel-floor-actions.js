@@ -447,10 +447,17 @@
             name: veiled ? "a participant" : "Room signal", senderId: voterId
         });
     }
-    function sendNudge(choice, topicId) {
+    function sendNudge(choice, topicId, opts) {
+        opts = opts || {};
         var s = ui.session;
         if (!s) return Promise.resolve({ ok: false, error: "no-room" });
-        if (isConsoleOnly(s)) {
+        /* Host suggestion (2026-12-25): long-press Previous/Next
+           on the host console suggests a topic to the
+           facilitator. That is host conduct, not a rating vote,
+           so a console-only host seat may send it. */
+        if (isConsoleOnly(s) &&
+                !(opts.hostSuggestion && choice === "topic" &&
+                  s.role === "host")) {
             status("Console only — this device does not vote or rate. Nudge from your participant phone.", true);
             return Promise.resolve({ ok: false, error: "console-only" });
         }
@@ -492,7 +499,7 @@
             });
         }
         return send.then(function () {
-            status(nudge.choice === "clear" ? "Nudge cleared."
+            if (!opts.hostSuggestion) status(nudge.choice === "clear" ? "Nudge cleared."
                 : "Nudge sent sealed — " + (s.info && s.info.distribution === "everyone"
                     ? "the room sees the count." : "only the count reaches the host; no name attached."));
             updateNudgePanel();

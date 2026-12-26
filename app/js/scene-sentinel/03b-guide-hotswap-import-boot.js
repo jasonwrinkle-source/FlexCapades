@@ -144,31 +144,61 @@
     if (guidePlay.on) guidePlay.nextPulseAt = nowMs() + state.guide.pulseMin * 60000;
     save(); renderGuidePlayback();
   });
-  if (gwPlayBtn) gwPlayBtn.addEventListener("click", function () {
-    if (guidePlay.on && !guidePlay.paused) {
-      guidePlay.paused = true;
-      guidePlay.pausedAt = nowMs();
-    } else if (guidePlay.paused) {
+  /* Cued playback controls (item 24, 2026-12-25): bind
+     starts, Pause/Resume and Stop are the host controls.
+     Stop also pauses the room agenda clock. */
+  function startGuidePlayback(source) {
+    if (!state.guide.steps.length) { renderGuidePlayback(); return false; }
+    if (guidePlay.paused) {
       guidePlay.pausedAccum += nowMs() - guidePlay.pausedAt;
       guidePlay.paused = false;
       guidePlay.nextPulseAt = nowMs() + state.guide.pulseMin * 60000;
     } else if (!guidePlay.on) {
-      guidePlay.on = true; guidePlay.startedAt = nowMs(); guidePlay.pausedAccum = 0; guidePlay.stepIdx = -1; guidePlay.pulses = 0;
+      guidePlay.on = true; guidePlay.startedAt = nowMs();
+      guidePlay.pausedAccum = 0; guidePlay.stepIdx = -1;
+      guidePlay.pulses = 0;
       guidePlay.nextPulseAt = nowMs() + state.guide.pulseMin * 60000;
       guideFirePulse(guideIsMapTalk() ? "talk start" : "scene start");
     }
-    /* Agenda playback is the cue: Steward starts speaking
-       for the director (Jason, 2026-12-22). */
     if (guidePlay.on && !guidePlay.paused &&
         typeof window.SX.sxCueRoomStart === "function")
-      window.SX.sxCueRoomStart("agenda-playback");
+      window.SX.sxCueRoomStart(source || "agenda-playback");
+    renderGuidePlayback();
+    if (typeof window.SX.sxRenderStewardLiveListening === "function") window.SX.sxRenderStewardLiveListening();
+    return guidePlay.on && !guidePlay.paused;
+  }
+  function pauseGuidePlayback() {
+    if (guidePlay.on && !guidePlay.paused) {
+      guidePlay.paused = true;
+      guidePlay.pausedAt = nowMs();
+      renderGuidePlayback();
+      return true;
+    }
+    return false;
+  }
+  function stopGuidePlayback() {
+    var wasOn = guidePlay.on;
+    guidePlay.on = false; guidePlay.paused = false;
+    guidePlay.stepIdx = -1;
+    if (gwGuideStatus) gwGuideStatus.textContent = guideIsMapTalk() ? "Playback stopped; agenda clock paused. The outline stays queued — Resume clock or a fresh facilitator bind starts it again." : "Playback stopped; agenda clock paused. The guide stays queued — Resume clock or a fresh facilitator bind starts it again.";
+    try {
+      var room = window.SX && window.SX.sxSentinelRoom;
+      if (room && typeof room.pauseAgendaClock === "function")
+        room.pauseAgendaClock();
+    } catch (e) { /* playback stop stands alone */ }
+    renderGuidePlayback();
+    return wasOn;
+  }
+  window.SX.sxStartGuidePlayback = startGuidePlayback;
+  window.SX.sxStopGuidePlayback = stopGuidePlayback;
+  if (gwPlayBtn) gwPlayBtn.addEventListener("click", function () {
+    if (guidePlay.on && !guidePlay.paused) pauseGuidePlayback();
+    else startGuidePlayback("manual-start");
     renderGuidePlayback();
     if (typeof window.SX.sxRenderStewardLiveListening === "function") window.SX.sxRenderStewardLiveListening();
   });
   if (gwStopBtn) gwStopBtn.addEventListener("click", function () {
-    guidePlay.on = false; guidePlay.paused = false; guidePlay.stepIdx = -1;
-    if (gwGuideStatus) gwGuideStatus.textContent = guideIsMapTalk() ? "Playback stopped. The outline stays queued — press Start playback to run it from the top." : "Playback stopped. The guide stays queued — press Start playback to run it from the top.";
-    renderGuidePlayback();
+    stopGuidePlayback();
   });
 
   /* ---------------- Steward Import / Diff Dialog ---------------- */
@@ -387,29 +417,14 @@
       if (!result.ok || result.revisionResult.signaturesVoided) return false;
     }
     if (autoStart) {
-      if (guidePlay.paused) {
-        guidePlay.pausedAccum += nowMs() - guidePlay.pausedAt;
-        guidePlay.paused = false;
-        guidePlay.nextPulseAt = nowMs() + state.guide.pulseMin * 60000;
-      } else if (!guidePlay.on && state.guide.steps.length) {
-        guidePlay.on = true; guidePlay.startedAt = nowMs(); guidePlay.pausedAccum = 0; guidePlay.stepIdx = -1; guidePlay.pulses = 0;
-        guidePlay.nextPulseAt = nowMs() + state.guide.pulseMin * 60000;
-        guideFirePulse(guideIsMapTalk() ? "talk start" : "scene start");
-      }
-      renderGuidePlayback();
+      startGuidePlayback("agenda-playback");
       sxEnterSentinelForGuide();
     }
     return true;
   };
 
   window.SX.sxPauseGuideIfRunning = function () {
-    if (guidePlay.on && !guidePlay.paused) {
-      guidePlay.paused = true;
-      guidePlay.pausedAt = nowMs();
-      renderGuidePlayback();
-      return true;
-    }
-    return false;
+    return pauseGuidePlayback();
   };
 
   window.SX.sxGetGuidePlayState = function () {
@@ -429,9 +444,9 @@
 
   window.SX.sxToggleGuidePlay = function () {
     if (guidePlay.on && !guidePlay.paused) {
-      if (gwPlayBtn) gwPlayBtn.click();
+      pauseGuidePlayback();
     } else {
-      if (gwPlayBtn) gwPlayBtn.click();
+      startGuidePlayback("setter-toggle");
       // Resuming from the Setter enters Session too — the plan the
       // user just resumed is the live view, not a hidden timer.
       if (guidePlay.on && !guidePlay.paused) sxEnterSentinelForGuide();

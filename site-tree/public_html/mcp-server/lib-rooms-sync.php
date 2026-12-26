@@ -42,17 +42,19 @@ function cap_room_sync_state(array $room): array {
         $latest = $event;
         $decision = $room['decisions'][(string)($event['seq'] ?? '')] ?? null;
         if ($confirmed === null && $decision === 'approve') $confirmed = $event;
+        /* Legacy pending-host-authorization (pre-2026-12-25
+           facilitator-advance proposals) reads as posted
+           awaiting host-phone apply: facilitator controls
+           the agenda now, no host authorization step. */
         if ($decision === null
-            || $decision === 'pending-host-authorization') $pending = $event;
+            || $decision === 'pending-host-allow'
+            || $decision === 'pending-host-allow') $pending = $event;
     }
     $state = 'no_focus_yet';
     if ($latest !== null) {
         $decision = $room['decisions'][(string)($latest['seq'] ?? '')] ?? null;
         if ($decision === 'approve') $state = 'confirmed';
         elseif ($decision === 'reject') $state = 'rejected';
-        elseif ($decision === 'pending-host-authorization') {
-            $state = 'pending_host_authorization';
-        }
         elseif ($decision === 'superseded') {
             $state = $confirmed !== null ? 'confirmed' : 'rejected';
         }
@@ -75,18 +77,13 @@ function cap_room_sync_state(array $room): array {
         /* Why the latest request has not moved the phones, in
            plain words the facilitator can act on. Null once
            confirmed. */
-        'reason' => $state === 'pending_host_authorization'
-            ? 'forward agenda advance is a proposal: the host must '
-                . 'authorize it in Guide before the phones move'
-            : ($state === 'rejected'
+        'reason' => ($state === 'rejected'
                 ? 'host phone rejected the move: '
                     . ($latestReason ?? 'no reason recorded')
                 : ($state === 'posted_pending_host_ack'
                     ? 'posted to the host phone, not yet ruled on'
                     : null)),
         'rejection_reason' => $state === 'rejected' ? $latestReason : null,
-        'pending_reason' => $state === 'pending_host_authorization'
-            ? $latestReason : null,
         'confirmed_topic_id' => $confirmed['topic_id'] ?? null,
         'confirmed_seq' => $confirmed['seq'] ?? null,
         'confirmed' => $pick($confirmed),
@@ -113,8 +110,7 @@ function cap_append_focus_event(array &$room, string $skin, string $topicId,
         'seq' => $room['seq'], 'type' => 'focus', 'at' => gmdate('c'),
         'skin' => $skin, 'topic_id' => $topicId, 'in_agenda' => $inAgenda,
         'source' => $source,
-        'host_approval' => $source === 'mcp-chat'
-            ? 'not_required' : 'approved_by_host',
+        'host_approval' => 'not_required',
     ];
     if ($clientFocusSeq !== null) $event['client_focus_seq'] = $clientFocusSeq;
     $room['events'][] = $event;
@@ -139,7 +135,7 @@ function cap_reason_sync_state(array $room): array {
         $latest = $event;
         $evDecision = $room['decisions'][(string)($event['seq'] ?? '')] ?? null;
         if ($evDecision === null
-            || $evDecision === 'pending-host-authorization') {
+            || $evDecision === 'pending-host-allow') {
             $pending = $event;
         }
     }
