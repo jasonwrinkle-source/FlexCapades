@@ -27,8 +27,10 @@ const port = 18941 + Math.floor(Math.random() * 400);
    change must update this pin deliberately. */
 /* Updated 2026-12-25: 49 tools (+room_wait), 86663 bytes;
    bind_room description carries facilitator_name/switch rules. */
+/* Updated 2026-12-25 (mail retention): 86897 bytes; mail_send
+   gains kind mail|ruling|decision + retention wording. */
 const TOOLS_LIST_SHA256 =
-  "f2fcc5739108a50c555372c9833d84e437b68c205616833d8afad5a46db2390c";
+  "ea5d3b4f91a09c81ea7242800abfb7286c8fa651554053d26b92dad8cddce0de";
 const ORDER = [
   "interaction_write", "interaction_events", "mail_claim", "mail_send",
   "mail_inbox", "mail_read", "mail_ack", "mail_thread", "gap_report",

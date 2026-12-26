@@ -112,6 +112,7 @@ function cap_bridge_render(array $m, string $recipient): array {
         'recipient: ' . $recipient,
         'date: ' . gmdate('Y-m-d\TH:i:s\Z', (int)$m['ts']),
         'needs: ' . $m['needs'],
+        'kind: ' . ($m['kind'] ?? 'mail'),
         'status: new',
         'thread: ' . $m['thread_id'],
         'in_reply_to: ' . ($m['in_reply_to'] ?? ''),
@@ -247,10 +248,16 @@ function cap_bridge_import(array $rows): array {
             $subject = trim((string)($r['subject'] ?? ''));
             $body = (string)($r['body'] ?? '');
             $needs = (string)($r['needs'] ?? 'reply');
+            /* Retention kind rides through the bridge: an explicit
+               mail_kind, or kind ruling|decision on the row. */
+            $mailKind = (string)($r['mail_kind']
+                ?? (in_array($kind, ['ruling', 'decision'], true)
+                    ? $kind : 'mail'));
             $bad = $to === [] || $subject === ''
                 || mb_strlen($subject) > 160 || $body === ''
                 || mb_strlen($body) > CAP_MAIL_BODY_MAX
-                || !in_array($needs, ['reply', 'ack', 'none'], true);
+                || !in_array($needs, ['reply', 'ack', 'none'], true)
+                || !in_array($mailKind, CAP_MAIL_KINDS, true);
             foreach ($to as $name) {
                 if (!isset($s['members'][$name])
                     || !empty($s['members'][$name]['revoked'])) $bad = true;
@@ -285,6 +292,7 @@ function cap_bridge_import(array $rows): array {
                 'thread_id' => $thread, 'scope' => 'collaborator',
                 'from' => $from, 'to' => $to, 'subject' => $subject,
                 'body' => $body, 'needs' => $needs,
+                'kind' => $mailKind,
                 'in_reply_to' => $inReply ?: null,
                 'client_id' => $entry, 'origin' => 'git',
                 'origin_lane' => $from,

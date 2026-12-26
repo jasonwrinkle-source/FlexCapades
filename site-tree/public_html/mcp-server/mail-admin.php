@@ -21,7 +21,21 @@
      php mail-admin.php bridge-export         JSON files for MAIL/
      php mail-admin.php bridge-confirm <seq> <entry-id,...>  recipient-qualified
      php mail-admin.php bridge-import         JSONL rows on stdin
-     php mail-admin.php bridge-status         cursor/holds/counts */
+     php mail-admin.php bridge-status         cursor/holds/counts
+     php mail-admin.php prune [--dry-run]     retention pass (Jason
+                                              2026-12-25): unacked never
+                                              pruned; acked archive 1d,
+                                              delete 7d, owner max 30d;
+                                              ruling/decision queued for
+                                              repo export, never deleted
+                                              unexported. Run --dry-run
+                                              first after deploying.
+     php mail-admin.php ruling-export         JSONL queue: repo_path +
+                                              content per ruling/decision
+     php mail-admin.php ruling-export-confirm <id,...>
+                                              runner wrote+pushed those
+                                              repo files; prune may then
+                                              delete past its threshold */
 declare(strict_types=1);
 if (php_sapi_name() !== 'cli') { http_response_code(404); exit; }
 require __DIR__ . '/lib.php';
@@ -67,7 +81,15 @@ if ($cmd === 'claim') {
             . (!empty($m['revoked']) ? ' REVOKED' : '')
             . ' subjects=' . count($m['subjects'] ?? []) . "\n";
     }
+    $archived = 0; $queued = 0;
+    foreach (($s['messages'] ?? []) as $m) {
+        if (!empty($m['archived_at'])) $archived++;
+        if (!empty($m['ruling_export_queued_at'])
+            && empty($m['exported_to_repo_at'])) $queued++;
+    }
     echo 'messages=' . count($s['messages'] ?? [])
+        . ' archived=' . $archived
+        . ' ruling_export_queued=' . $queued
         . ' gaps=' . count($s['gaps'] ?? []) . "\n";
 } elseif ($cmd === 'export') {
     foreach (cap_mail_export(max(0, (int)($argv[2] ?? 0))) as $row) {
@@ -95,8 +117,21 @@ if ($cmd === 'claim') {
         JSON_UNESCAPED_SLASHES) . "\n";
 } elseif ($cmd === 'bridge-status') {
     echo json_encode(cap_bridge_status(), JSON_UNESCAPED_SLASHES) . "\n";
+} elseif ($cmd === 'prune') {
+    $dry = in_array('--dry-run', array_slice($argv, 2), true);
+    echo json_encode(cap_mail_prune(null, $dry),
+        JSON_UNESCAPED_SLASHES) . "\n";
+} elseif ($cmd === 'ruling-export') {
+    foreach (cap_mail_ruling_export_queue() as $row) {
+        echo json_encode($row, JSON_UNESCAPED_SLASHES) . "\n";
+    }
+} elseif ($cmd === 'ruling-export-confirm') {
+    $ids = array_filter(explode(',', (string)($argv[2] ?? '')));
+    echo json_encode(cap_mail_ruling_export_confirm($ids),
+        JSON_UNESCAPED_SLASHES) . "\n";
 } else {
     fwrite(STDERR, "usage: claim|revoke|unrevoke|audit|list|export|bridge-enroll|"
-        . "bridge-export|bridge-confirm|bridge-import|bridge-status\n");
+        . "bridge-export|bridge-confirm|bridge-import|bridge-status|"
+        . "prune [--dry-run]|ruling-export|ruling-export-confirm\n");
     exit(1);
 }

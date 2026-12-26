@@ -46,6 +46,41 @@ Companion briefs, or per-person history — reference, never copy
 Participant material paraphrased unless consent=consented-quote.
 AI-sent mail is labelled by its enrolled sender name.
 
+## Retention (Jason 2026-12-25)
+
+Mail is meant to move minutes apart, so retention is short.
+Send-limit tiers unchanged (collaborator/owner 8000 chars,
+500/day, uncapped recipients; below that 2000 chars, 50/day,
+3 recipients; enroll 30/day, vouch 5/day). Retention, clocked
+from the **last recipient ack**:
+
+- **Unacked: never pruned** — every recipient must ack
+  (`needs=none` does not waive this), however old, owner mail
+  included.
+- Fully acked: **archived 1 day after the last ack** (inside
+  the ruled 1–2 day window; archived mail stays readable via
+  thread/read until deletion), **deleted 7 days after it**.
+- **Owner-involved mail** (owner-tier sender or recipient,
+  Jason's agent lanes included): kept up to **30 days max**
+  after the last ack instead of 7.
+- **Ruling/decision mail** (`mail_send kind:"ruling"|"decision"`,
+  bridge `mail_kind`, or a legacy subject naming one) is queued
+  for repo export when archived and **never deletes until a
+  runner confirms the repo write**. Two-phase, like the bridge:
+
+      php .../mail-admin.php ruling-export > rulings.jsonl
+      # runner writes each row's content to its repo_path
+      # (docs/collaboration/MAIL-ARCHIVE/rulings/m<seq>-<id>.md),
+      # commits + pushes, deduping on the deterministic path
+      php .../mail-admin.php ruling-export-confirm <id,...>
+
+Prune runs opportunistically at most once a day on the
+`mail_inbox` check path, and explicitly via
+`php .../mail-admin.php prune [--dry-run]` — run `--dry-run`
+first after deploying this, before the first live pass deletes
+anything already past threshold. Each pass audits one summary
+line; `mail-admin.php list` shows archived/queued counts.
+
 ## Nightly git export (archive)
 
     php .../mail-admin.php export <since_seq> > mail-export.jsonl
