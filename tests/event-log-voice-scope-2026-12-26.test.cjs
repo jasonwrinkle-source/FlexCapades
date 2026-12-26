@@ -55,7 +55,7 @@ assert(tools.includes("there is no Steward to steer"));
 /* ---- voice scope state + change event (server) ---- */
 const setup = read("site-tree/public_html/mcp-server/lib-rooms-setup.php");
 assert(setup.includes("function cap_room_voice_scope"));
-assert(setup.includes("'speak_to_room_allowed' => $scope === 'livekit'"));
+assert(setup.includes("'speak_to_room_allowed' => $scope !== 'local'"));
 assert(setup.includes("'room.voice_scope_changed'"),
   "switch queues facilitator event");
 assert(setup.includes("voice_scope_previous") &&

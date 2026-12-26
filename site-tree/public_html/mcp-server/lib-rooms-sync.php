@@ -727,7 +727,8 @@ function cap_speech_sync_state(array $room): array {
         if (($event['type'] ?? '') !== 'speech') continue;
         $posted++; $latest = $event;
         $decision = $room['decisions'][(string)($event['seq'] ?? '')] ?? null;
-        if ($decision === 'approve') $queued++;
+        $route = (string)($event['speech']['route'] ?? 'host-bridge');
+        if ($decision === 'approve' || $route === 'discord-bot') $queued++;
         elseif ($decision === 'reject' || $decision === 'superseded'
             || (is_string($decision) && str_starts_with($decision, 'rejected-')))
             $rejected++;
@@ -751,7 +752,10 @@ function cap_speech_sync_state(array $room): array {
             'state' => $decision === 'approve'
                 ? 'queued_on_host_device'
                 : ($decision === null
-                    ? 'posted_pending_host_ack' : 'rejected'),
+                    ? ($route === 'discord-bot'
+                        ? 'queued_for_discord_bot'
+                        : 'posted_pending_host_ack')
+                    : 'rejected'),
             'rejection_reason' => $rejReason,
             'at' => $event['at'] ?? null];
     }
@@ -760,7 +764,9 @@ function cap_speech_sync_state(array $room): array {
     if ($latest !== null) {
         $decision = $room['decisions'][(string)($latest['seq'] ?? '')] ?? null;
         if ($decision === 'approve') $state = 'queued_on_host_device';
-        elseif ($decision === null) $state = 'posted_pending_host_ack';
+        elseif ($decision === null) $state =
+            (($latest['speech']['route'] ?? '') === 'discord-bot')
+                ? 'queued_for_discord_bot' : 'posted_pending_host_ack';
         else $state = 'rejected';
     }
     $latestReason = ($state === 'rejected' && $recent !== [])
@@ -883,6 +889,9 @@ function cap_director_steer(string $roomCode, string $scope,
             $prevVerbatim = null;
         }
         $director = ['steering' => $steering,
+            'speech_queue' => array_slice(
+                is_array($director['speech_queue'] ?? null)
+                    ? $director['speech_queue'] : [], -20),
             'verbatim' => $verbatim !== ''
                 ? ['id' => bin2hex(random_bytes(8)),
                     'text' => substr(trim($verbatim), 0, 600)]
@@ -908,6 +917,85 @@ function cap_director_steer(string $roomCode, string $scope,
         'queued_notes' => $queued, 'room' => $roomCode, 'scope' => $scope];
 }
 
+
+/* Discord speak_to_room routing (Jason correction 2026-12-26):
+   the VM Steward bot is stopped, Jason's LOCAL Discord bot stays
+   connected and on. It claims the discord-transport assignment
+   row and polls director_json; speak_to_room appends to
+   speech_queue there and the bot speaks each line in order,
+   deduped by client_id. No live discord assignment = refusal
+   with reason, never accept-then-silently-reject (the old host
+   bridge rejected discord-selected-livekit-bridge-off). */
+function cap_discord_speech_queue(string $roomCode, string $scope,
+        string $text, string $clientId): array {
+    if (!class_exists('SQLite3')) {
+        return ['ok' => false, 'error' => 'voice store unavailable'];
+    }
+    $candidates = [cap_private_dir() . '/../capades-data/voice_lane.db',
+        dirname(cap_private_dir()) . '/capades-data/voice_lane.db',
+        dirname(dirname(cap_private_dir())) . '/capades-data/voice_lane.db'];
+    $dbFile = null;
+    foreach ($candidates as $c) if (is_file($c)) { $dbFile = $c; break; }
+    if ($dbFile === null) {
+        return ['ok' => false, 'error' =>
+            'no live discord assignment for this room (local bot not claimed)'];
+    }
+    $db = new SQLite3($dbFile);
+    $db->busyTimeout(5000);
+    $now = time();
+    $cols = [];
+    $colRes = $db->query('PRAGMA table_info(voice_assignments)');
+    while ($colRes && ($c = $colRes->fetchArray(SQLITE3_ASSOC)))
+        $cols[] = $c['name'];
+    if ($cols && !in_array('updated_ms', $cols, true))
+        $db->exec('ALTER TABLE voice_assignments'
+            . ' ADD COLUMN updated_ms INTEGER');
+    $hasTransport = in_array('transport', $cols, true);
+    $stmt = $db->prepare('SELECT assignment_id, director_json'
+        . ($hasTransport ? ', transport' : '')
+        . ' FROM voice_assignments WHERE room = :room AND scope = :scope'
+        . ' AND status != \'cancelled\' AND expires_at > :now');
+    $stmt->bindValue(':room', $roomCode, SQLITE3_TEXT);
+    $stmt->bindValue(':scope', $scope, SQLITE3_TEXT);
+    $stmt->bindValue(':now', $now, SQLITE3_INTEGER);
+    $res = $stmt->execute();
+    $updated = 0; $deduped = false;
+    while ($row = $res->fetchArray(SQLITE3_ASSOC)) {
+        if ($hasTransport && ($row['transport'] ?? 'livekit') !== 'discord')
+            continue;
+        $director = json_decode($row['director_json'] ?? '{}', true);
+        if (!is_array($director)) $director = [];
+        $queue = is_array($director['speech_queue'] ?? null)
+            ? $director['speech_queue'] : [];
+        foreach ($queue as $q) {
+            if (is_array($q) && ($q['id'] ?? '') === $clientId) {
+                $deduped = true; $updated++; continue 2;
+            }
+        }
+        $queue[] = ['id' => $clientId, 'text' => $text];
+        $director['speech_queue'] = array_slice($queue, -20);
+        /* Compatibility: a local bot build predating speech_queue
+           still speaks the verbatim slot; updated bots dedupe
+           queue entry vs verbatim by the shared client_id. */
+        $director['verbatim'] = ['id' => $clientId,
+            'text' => mb_substr($text, 0, 600)];
+        $up = $db->prepare('UPDATE voice_assignments
+            SET director_json = :d, updated_at = :now,
+            updated_ms = :nowms WHERE assignment_id = :id');
+        $up->bindValue(':d', json_encode($director), SQLITE3_TEXT);
+        $up->bindValue(':now', $now, SQLITE3_INTEGER);
+        $up->bindValue(':nowms',
+            (int)round(microtime(true) * 1000), SQLITE3_INTEGER);
+        $up->bindValue(':id', $row['assignment_id'], SQLITE3_TEXT);
+        $up->execute();
+        $updated += $db->changes();
+    }
+    if ($updated === 0) {
+        return ['ok' => false, 'error' =>
+            'no live discord assignment for this room (local bot not claimed)'];
+    }
+    return ['ok' => true, 'updated' => $updated, 'deduped' => $deduped];
+}
 
 /* Tabletop first slice (Jason kickoff 2026-12-19): private panels,
    choices with free text, dice requests. No character sheets.

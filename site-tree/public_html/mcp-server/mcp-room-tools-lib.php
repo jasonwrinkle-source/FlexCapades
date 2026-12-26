@@ -713,9 +713,6 @@ function tool_speak_to_room(string $name, array $args, array $auth): array {
     if (cap_is_adult_skin($room['skin'] ?? null)) {
         cap_require_adult_room_binding($args['room_binding'], (string)$room['skin']);
     }
-    if (cap_room_voice_scope($room) === 'discord') {
-        throw new RuntimeException('voice_scope is discord: speak_to_room has no speech path in this room — it rides the host-device LiveKit bridge, and the Discord Steward is stopped, so nothing would speak these words in Discord (rejection reason: discord-selected-livekit-bridge-off). Facilitate in text; participants talk in the Discord channel themselves. The host can switch voice scope live to livekit in Stager/Session, then re-read room_status voice_scope before speaking.');
-    }
     if (cap_room_voice_scope($room) === 'local') {
         throw new RuntimeException('voice_scope is local (Local only): speak_to_room is forbidden in this room — no Discord or LiveKit worker hears or speaks here. Facilitate in text; the host can switch voice scope live in Stager/Session, then re-read room_status voice_scope before speaking.');
     }
@@ -727,22 +724,40 @@ function tool_speak_to_room(string $name, array $args, array $auth): array {
     if (!preg_match('/^[A-Za-z0-9_.:-]{1,80}$/', $clientId)) {
         throw new RuntimeException('client_id must be a stable idempotency id');
     }
+    $scope = cap_room_voice_scope($room);
+    if ($scope === 'discord') {
+        /* Jason correction 2026-12-26: route via his local
+           Discord bot speech queue, not the host LiveKit bridge
+           (which rejected discord-selected-livekit-bridge-off). */
+        $queued = cap_discord_speech_queue(
+            (string)$room['room_code'], 'whole', $text, $clientId);
+        if (empty($queued['ok'])) {
+            throw new RuntimeException('voice_scope is discord but speak_to_room could not route to the local Discord bot: '
+                . ($queued['error'] ?? 'unknown')
+                . '. The words were not spoken; tell the host the local bot has not claimed this room, and facilitate in text meanwhile.');
+        }
+    }
     $event = cap_record_speech_event((string)$args['room_binding'],
-        ['text' => $text, 'client_id' => $clientId]);
+        ['text' => $text, 'client_id' => $clientId,
+         'route' => $scope === 'discord' ? 'discord-bot' : 'host-bridge']);
     if ($event === null) {
         throw new RuntimeException('room_binding is invalid or expired — bind again with bind_room');
     }
     return [
         'content' => [['type' => 'text',
             'text' => 'Speech event seq ' . $event['seq']
-                . ' posted to the host device (speech_sync=posted_pending_host_ack'
+                . ($scope === 'discord'
+                    ? ' queued for the local Discord bot (speech_sync=queued_for_discord_bot'
+                    : ' posted to the host device (speech_sync=posted_pending_host_ack')
                 . (!empty($event['deduped']) ? ', deduped retry' : '')
                 . ' — verify with room_status; queued_on_host_device is not proof the room heard it, the facilitator voice bridge must be on).']],
         'structuredContent' => [
             'client_id' => $clientId,
             'deduped' => !empty($event['deduped']),
             'speech_sync' => [
-                'state' => 'posted_pending_host_ack',
+                'state' => $scope === 'discord'
+                    ? 'queued_for_discord_bot'
+                    : 'posted_pending_host_ack',
                 'seq' => $event['seq'], 'confirmed' => false,
                 'heard_proof' => false,
                 'verify_with' => 'room_status',
@@ -760,9 +775,6 @@ function tool_director_steer(string $name, array $args, array $auth): array {
     $room = $resolved['room'];
     if (cap_is_adult_skin($room['skin'] ?? null)) {
         cap_require_adult_room_binding($args['room_binding'], (string)$room['skin']);
-    }
-    if (cap_room_voice_scope($room) === 'discord') {
-        throw new RuntimeException('voice_scope is discord: there is no Steward to steer in this room — the Discord Steward is stopped, so steering would queue silently for a worker that never polls. Facilitate in text; the host can switch voice scope live to livekit in Stager/Session, then re-read room_status voice_scope.');
     }
     if (cap_room_voice_scope($room) === 'local') {
         throw new RuntimeException('voice_scope is local (Local only): there is no Steward to steer in this room. Facilitate in text; the host can switch voice scope live in Stager/Session, then re-read room_status voice_scope.');

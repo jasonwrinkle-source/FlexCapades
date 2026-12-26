@@ -1250,7 +1250,8 @@ if ($action === 'assignment_poll') {
                 $row['lk_steward_voice'] ?? null,
             'session_id' => $row['session_id'],
             'steering' => (json_decode((string)($row['director_json'] ?? '{}'), true)['steering'] ?? []),
-            'verbatim' => (json_decode((string)($row['director_json'] ?? '{}'), true)['verbatim'] ?? null)];
+            'verbatim' => (json_decode((string)($row['director_json'] ?? '{}'), true)['verbatim'] ?? null),
+            'speech_queue' => (json_decode((string)($row['director_json'] ?? '{}'), true)['speech_queue'] ?? [])];
     }
     echo json_encode(['ok' => true, 'assignments' => $claimed,
         'updates' => $updates, 'repended' => $repended,
@@ -1329,6 +1330,9 @@ if ($action === 'director_steer') {
         if (is_string($cid) && $cid !== '') $seen[] = $cid;
     }
     $director = ['steering' => array_slice($steering, -10),
+        'speech_queue' => array_slice(
+            is_array($prev['speech_queue'] ?? null)
+                ? $prev['speech_queue'] : [], -20),
         'verbatim' => $verbatim !== ''
             ? ['id' => bin2hex(random_bytes(8)), 'text' => $verbatim]
             : $prevVerbatim,

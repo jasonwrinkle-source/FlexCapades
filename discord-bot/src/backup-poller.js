@@ -747,6 +747,23 @@ export class DiscordBackupPoller {
         .finally(() => this.background.delete(run));
       this.background.add(run);
     }
+    // speak_to_room lines routed via this local bot (Jason
+    // correction 2026-12-26: VM bot stopped, local bot on).
+    // Sequential chain preserves order; speakVerbatim dedupes
+    // by id (= client_id) across poll replays.
+    const speechQueue = Array.isArray(p.speech_queue)
+      ? p.speech_queue : [];
+    if (speechQueue.length) {
+      const run = (async () => {
+        for (const line of speechQueue) {
+          if (line && typeof line === 'object' && line.text)
+            await this.speakVerbatim(ctx, line);
+        }
+      })().catch(e => this.log('discord_backup_speech_queue_failed',
+        ctx.room, ctx.scope, String(e.message || e)))
+        .finally(() => this.background.delete(run));
+      this.background.add(run);
+    }
     for (const ask of typedAsksOf(p))
       await this.handleAsk(ctx, ask);
   }
