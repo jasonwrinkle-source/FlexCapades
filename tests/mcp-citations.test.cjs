@@ -1,3 +1,4 @@
+require('./helpers/ensure-bundles.cjs');
 const fs=require('fs'),assert=require('assert'),path=require('path');
 // Citation sidecars (Jason 2026-12-21): parsed from grounding records,
 // byte-identical app/hosted copies, ids exist in skin, counts honest,

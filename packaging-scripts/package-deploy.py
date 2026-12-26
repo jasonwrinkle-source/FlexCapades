@@ -91,6 +91,14 @@ GENERATED_PRIMARY = [
     "app/sexcapades-5.0.html",
     "site-tree/public_html/hosted/data/skins/questcapades.json",
     "site-tree/public_html/hosted/js/docs-skin.js",
+    # Slice C mirrors (2026-12-25): one representative per generated
+    # mirror dir, so --skip-bundle on a tree that never built the
+    # mirrors fails closed instead of shipping a tar without them.
+    "site-tree/public_html/hosted/data/citations/sexcapades.json",
+    "site-tree/public_html/hosted/images/avatar-anon.webp",
+    "site-tree/public_html/hosted/assets/data/popularity.json",
+    "site-tree/public_html/assets/vendor/svg2pdf.umd.min.js",
+    "site-tree/public_html/hosted/assets/vendor/qrcode.min.js",
 ]
 
 
@@ -665,6 +673,49 @@ def _verify_app_css_fonts(tar, names):
                 f"(resolved {resolved})")
 
 
+def _verify_generated_mirrors(names):
+    """Slice C gate (2026-12-25): the generated hosted mirrors ship
+    complete. Every source file must appear in the tar under its
+    hosted path, the legacy vendor files must be present, and the
+    retired vendor aliases must never resurface."""
+    def source_files(rel_dir):
+        base = os.path.join(ROOT_DIR, rel_dir)
+        out = []
+        for dirpath, _dirs, files in os.walk(base):
+            for f in files:
+                out.append(os.path.relpath(os.path.join(dirpath, f), base))
+        return sorted(out)
+
+    checks = [
+        ("app/data/citations",
+         "capades.io/public_html/hosted/data/citations/"),
+        ("app/images",
+         "capades.io/public_html/hosted/images/"),
+        ("site-tree/public_html/assets/data",
+         "capades.io/public_html/hosted/assets/data/"),
+    ]
+    for src_dir, tar_prefix in checks:
+        for rel in source_files(src_dir):
+            if tar_prefix + rel.replace(os.sep, "/") not in names:
+                raise AssertionError(
+                    f"generated mirror missing from tar: {tar_prefix}{rel} "
+                    f"(source {src_dir}/{rel})")
+    for req in ("capades.io/public_html/assets/vendor/jspdf.umd.min.js",
+                "capades.io/public_html/assets/vendor/svg2pdf.umd.min.js",
+                "capades.io/public_html/hosted/assets/vendor/jspdf.umd.min.js",
+                "capades.io/public_html/hosted/assets/vendor/svg2pdf.umd.min.js",
+                "capades.io/public_html/hosted/assets/vendor/qrcode.min.js"):
+        if req not in names:
+            raise AssertionError(f"legacy vendor file missing from tar: {req}")
+    for retired in ("capades.io/public_html/assets/vendor/html2canvas.min.js",
+                    "capades.io/public_html/assets/vendor/qrcode-local.js",
+                    "capades.io/public_html/hosted/assets/vendor/html2canvas.min.js",
+                    "capades.io/public_html/hosted/assets/vendor/qrcode-local.js",
+                    "capades.io/public_html/hosted/assets/qrcode.bundle.js"):
+        if retired in names:
+            raise AssertionError(f"retired vendor alias resurfaced: {retired}")
+
+
 BOOTSTRAP_GZIP_WARN = 800_000
 BOOTSTRAP_GZIP_MAX = 820_000
 
@@ -1019,6 +1070,7 @@ def verify_all_tarball(tar_path, build_num):
 
         _verify_canonical_widget(tar, names)
         _verify_app_css_fonts(tar, names)
+        _verify_generated_mirrors(names)
         verify_pack_sizes(tar)
         verify_talk_pipeline(tar, app_html)
 

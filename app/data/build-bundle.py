@@ -8,8 +8,12 @@ bundles (data-bootstrap/sex-tables/data-features/data-scribe/
 data-importers/data-sentinel), layout-editor/skin-loader/view-nav/scene-sentinel/
 docs-skin, app.css, the app shells (app/sexcapades-5.0.html and the
 hosted app/gate/companion/guide pages), app-side companion mirrors
-(quickstart/flyer pages and gate/guide/quickstart assets), and the
-hosted/app-assets + hosted/data/skins + hosted/js mirrors, and the
+(quickstart/flyer pages and gate/guide/quickstart assets), the
+hosted/app-assets + hosted/data/skins + hosted/js mirrors, the
+slice-C hosted mirrors (hosted/data/citations from app/data/citations,
+hosted/images from app/images, hosted/assets/data from
+public_html/assets/data, and the legacy vendor dirs from app/vendor),
+and the
 qa/ mirrors (taxonomy-integration validates the qa skin copies). Generated outputs are
 NOT tracked in git (see .gitignore) and must never be hand-edited;
 edit the source parts and re-run this. Packaging
@@ -1247,6 +1251,74 @@ _fonts_dst = os.path.join(base_dir, "../../site-tree/public_html/hosted/app-asse
 if os.path.isdir(_fonts_src):
     shutil.copytree(_fonts_src, _fonts_dst, dirs_exist_ok=True)
     print("[Bundle] Synced css/fonts/ to hosted/app-assets/fonts/")
+
+# Slice C mirrors (2026-12-25, refactor Phase 1): tracked hosted
+# duplicates became build-generated. Each destination is pruned to
+# exactly its source set, so a source deletion cannot linger in the
+# served tree or the deploy tar. Sources stay tracked and hand-edited;
+# destinations are gitignored and must never be hand-edited.
+def _mirror_files(root):
+    out = set()
+    for dirpath, _dirs, files in os.walk(root):
+        for f in files:
+            out.add(os.path.relpath(os.path.join(dirpath, f), root))
+    return out
+
+
+def _sync_mirror_dir(src, dst, label):
+    if not os.path.isdir(src):
+        raise SystemExit(f"[Bundle] mirror source missing: {src}")
+    os.makedirs(dst, exist_ok=True)
+    shutil.copytree(src, dst, dirs_exist_ok=True)
+    keep = _mirror_files(src)
+    for rel in sorted(_mirror_files(dst) - keep):
+        os.remove(os.path.join(dst, rel))
+    for dirpath, dirs, _files in os.walk(dst, topdown=False):
+        for d in dirs:
+            p = os.path.join(dirpath, d)
+            if not os.listdir(p):
+                os.rmdir(p)
+    print(f"[Bundle] Synced {label} ({len(keep)} files, pruned)")
+
+
+_public_html = os.path.join(base_dir, "../../site-tree/public_html")
+# Citation sidecars: MCP evidence.php reads hosted/data/citations/
+# at runtime, so the hosted copy is load-bearing, not decorative.
+_sync_mirror_dir(os.path.join(base_dir, "citations"),
+                 os.path.join(_public_html, "hosted/data/citations"),
+                 "data/citations/ to hosted/data/citations/")
+_sync_mirror_dir(os.path.join(base_dir, "citations"),
+                 os.path.join(_public_html, "qa/data/citations"),
+                 "data/citations/ to qa/data/citations/")
+# Hosted images: flyer/faq/picker link /hosted/images/...; app/images
+# is the canonical source (the 59 emblems/QRs that lived only under
+# hosted/images moved into app/images in the same landing).
+_sync_mirror_dir(os.path.join(base_dir, "../images"),
+                 os.path.join(_public_html, "hosted/images"),
+                 "images/ to hosted/images/")
+_sync_mirror_dir(os.path.join(_public_html, "assets/data"),
+                 os.path.join(_public_html, "hosted/assets/data"),
+                 "assets/data/ to hosted/assets/data/")
+# Legacy vendor paths, generated from app/vendor for cached/hotlinked
+# URLs (the load-bearing copy is hosted/app-assets/vendor, above).
+# Retired aliases are pruned, not generated: html2canvas.min.js was
+# byte-identical to svg2pdf (it never served html2canvas), and
+# qrcode-local.js / qrcode.bundle.js were headerless older qrcode
+# copies with no in-repo references.
+for _vendor_dst, _vendor_files in (
+        (os.path.join(_public_html, "assets/vendor"),
+         ("jspdf.umd.min.js", "svg2pdf.umd.min.js")),
+        (os.path.join(_public_html, "hosted/assets/vendor"),
+         ("jspdf.umd.min.js", "svg2pdf.umd.min.js", "qrcode.min.js"))):
+    os.makedirs(_vendor_dst, exist_ok=True)
+    for _vf in _vendor_files:
+        shutil.copyfile(os.path.join(base_dir, "../vendor", _vf),
+                        os.path.join(_vendor_dst, _vf))
+    for _existing in os.listdir(_vendor_dst):
+        if _existing not in _vendor_files:
+            os.remove(os.path.join(_vendor_dst, _existing))
+    print(f"[Bundle] Synced legacy vendor to {_vendor_dst}/ "
+          f"({len(_vendor_files)} files, pruned)")
 
 # app.js is the view-nav + layout-editor + scene-sentinel join
 # (packaging stages the identical join); version-manifest.json is

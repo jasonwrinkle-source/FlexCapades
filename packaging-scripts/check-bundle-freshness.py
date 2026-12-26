@@ -70,6 +70,13 @@ GENERATED_DIRS = [
     "site-tree/public_html/hosted/app-assets/images/",
     "site-tree/public_html/hosted/app-assets/vendor/",
     "site-tree/public_html/hosted/app-assets/fonts/",
+    # Slice C mirrors (2026-12-25): citations, hosted images,
+    # hosted assets/data, legacy vendor dirs.
+    "site-tree/public_html/hosted/data/citations/",
+    "site-tree/public_html/hosted/images/",
+    "site-tree/public_html/hosted/assets/data/",
+    "site-tree/public_html/assets/vendor/",
+    "site-tree/public_html/hosted/assets/vendor/",
     "site-tree/public_html/qa/",
 ]
 

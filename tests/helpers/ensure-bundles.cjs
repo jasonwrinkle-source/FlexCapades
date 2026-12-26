@@ -20,6 +20,12 @@ const PRIMARY = [
     "app/js/view-nav.js", "app/js/scene-sentinel.js",
     "app/js/docs-skin.js", "app/css/app.css",
     "app/sexcapades-5.0.html",
+    // Slice C mirrors (2026-12-25): hosted citations/images are
+    // generated now, so a fresh clone must build before tests that
+    // read them (mcp-citations, generated-mirrors).
+    "site-tree/public_html/hosted/data/citations/sexcapades.json",
+    "site-tree/public_html/hosted/images/avatar-anon.webp",
+    "site-tree/public_html/hosted/assets/data/popularity.json",
 ];
 const missing = () => PRIMARY.some((f) => !existsSync(path.join(ROOT, f)));
 
