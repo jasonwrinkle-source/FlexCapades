@@ -137,19 +137,19 @@ function modeCtx() {
   return c.window.SX;
 }
 const M = modeCtx();
-// Suggestion mapping: research discussion, Scribe creative, solo everyday.
-assert.equal(M.SX_RESPONSA_SUGGEST_MODE({ surface: "setter", skin: "poliscapades" }), "research");
-assert.equal(M.SX_RESPONSA_SUGGEST_MODE({ surface: "setter", skin: "sexcapades" }), "creative");
-assert.equal(M.SX_RESPONSA_SUGGEST_MODE({ surface: "scribe", skin: "questcapades" }), "creative");
+// Default reply mode Everyday everywhere (Jason, 2026-12-25).
+assert.equal(M.SX_RESPONSA_SUGGEST_MODE({ surface: "setter", skin: "poliscapades" }), "everyday");
+assert.equal(M.SX_RESPONSA_SUGGEST_MODE({ surface: "setter", skin: "sexcapades" }), "everyday");
+assert.equal(M.SX_RESPONSA_SUGGEST_MODE({ surface: "scribe", skin: "questcapades" }), "everyday");
 assert.equal(M.SX_RESPONSA_SUGGEST_MODE({ surface: "stager", skin: "questcapades" }), "everyday");
-assert.equal(M.SX_RESPONSA_SUGGEST_MODE({ surface: "stager", skin: "questcapades", group: true }), "research");
-assert.equal(M.SX_RESPONSA_SUGGEST_MODE({ surface: "stager", skin: "responsacapades" }), "none",
-  "blank context on Responsa itself suggests no brief, never guessed");
+assert.equal(M.SX_RESPONSA_SUGGEST_MODE({ surface: "stager", skin: "questcapades", group: true }), "everyday");
+assert.equal(M.SX_RESPONSA_SUGGEST_MODE({ surface: "stager", skin: "responsacapades" }), "everyday",
+  "blank context on Responsa itself defaults Everyday reply mode");
 // Persisted choice per skin+surface wins over suggestion; None sticks.
-assert.equal(M.SX_RESPONSA_GET_MODE_CHOICE("scribe", { skin: "questcapades" }), "creative");
+assert.equal(M.SX_RESPONSA_GET_MODE_CHOICE("scribe", { skin: "questcapades" }), "everyday");
 M.SX_RESPONSA_SET_MODE_CHOICE("scribe", "none", { skin: "questcapades" });
 assert.equal(M.SX_RESPONSA_GET_MODE_CHOICE("scribe", { skin: "questcapades" }), "none");
-assert.equal(M.SX_RESPONSA_GET_MODE_CHOICE("scribe", { skin: "poliscapades" }), "creative",
+assert.equal(M.SX_RESPONSA_GET_MODE_CHOICE("scribe", { skin: "poliscapades" }), "everyday",
   "choice is per skin, not global");
 M.SX_RESPONSA_SET_MODE_CHOICE("stager", "confidant", { skin: "questcapades" });
 assert.equal(M.SX_RESPONSA_GET_MODE_CHOICE("stager", { skin: "questcapades", group: true }), "confidant",

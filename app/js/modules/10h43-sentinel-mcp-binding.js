@@ -669,6 +669,15 @@
                 text = window.SX.SX_RESPONSA_APPEND_BRIEF(text, "stager",
                     { group: true, shared: true });
             }
+            // Reply mode is explicit in the prompt (Jason,
+            // 2026-12-25): default Everyday, carried in room
+            // config, host-changeable live — follow room_status
+            // config.reply_mode over this line where they differ.
+            try {
+                var replyMode = (currentRoomConfig() || {}).reply_mode || "everyday";
+                text += "\n\nREPLY MODE: " + replyMode +
+                    " (default everyday; live host state in room config reply_mode — if room_status shows a different reply_mode, follow that).";
+            } catch (e) { /* prompt still valid without it */ }
             return text;
         }
         /* Visible feedback on the pressed button itself: a buried

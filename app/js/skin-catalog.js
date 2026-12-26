@@ -329,23 +329,14 @@
     var skin = String(opts.skin || (typeof window !== "undefined" &&
       window.SX && window.SX.SX_ACTIVE_SKIN) || "");
     var operation = String(opts.operation || "");
-    if (skin === "responsacapades") return responsaGetContext() || "none";
-    if (surface === "scribe") return "creative";
-    if (surface === "setter") {
-      // Discussion/moderation Setter is research-shaped; activity
-      // Setter (Sex/Dance/Quest scene planning) is creative.
-      return (skin === "sexcapades" || skin === "dancecapades" ||
-        skin === "questcapades") ? "creative" : "research";
-    }
-    if (surface === "stager") {
-      // Solo start suggests everyday companionship; a group room
-      // facilitator prompt suggests research. Confidant is never
-      // suggested for a room (and is refused there, below).
-      return opts.group ? "research" : "everyday";
-    }
-    if (operation === "research" || operation === "discussion") return "research";
-    if (opts.solo) return "everyday";
-    return "none";
+    // Default reply mode is Everyday everywhere (Jason,
+    // 2026-12-25): a new room or profile starts in Everyday on
+    // every surface, group rooms included. A stored choice
+    // (including "none") always wins over this default; the
+    // host changes it live from the chip or room config.
+    // Confidant is never the room default and is refused there.
+    if (skin === "responsacapades") return responsaGetContext() || "everyday";
+    return "everyday";
   }
   // Mode choice persists per skin + surface (local only). Stored
   // "none" is a real choice and beats any suggestion.
