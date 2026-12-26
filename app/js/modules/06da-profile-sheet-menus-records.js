@@ -17,6 +17,9 @@
             By.hidden = !0;
             const e = tl.querySelector("[data-add-profile]");
             e && (!jy.hidden || jyA && !jyA.hidden) && e.setAttribute("aria-expanded", "false");
+            /* Item 15: the Stager plus is a second trigger for this
+               same menu; its expanded state resets with the menu. */
+            document.querySelectorAll("[data-group-add-profile]").forEach(b => b.setAttribute("aria-expanded", "false"));
         }
         function sxCloseSampleSubmenus() {
             // Closes BOTH submenus: Samples (jy) and Archetypes (jyA) -
@@ -130,6 +133,9 @@
                 preventScroll: !0
             })) : sxCloseAddMenu() : sxCloseSampleSubmenus();
         }
+        /* Item 15 (Jason, 2026-12-25): Stager's plus opens this
+           exact pop-down menu — one component, both triggers. */
+        window.SX.SX_TOGGLE_ADD_PROFILE_MENU = sxToggleAddProfileMenu;
         function sxDismissClosePrompt() {
             wf = null, sxCloseModalDialog(ym);
         }
@@ -350,8 +356,8 @@
             every menu on pointerdown — before mouseup, so the entry's click never fired and
             stack layers could not be loaded by mouse at all (2026-11-23). */ window.SX.sxOnPtr( e => {
             Oy.hidden || Oy.contains(e.target) || __sxClosestAction(e.target, "profileLoad") || sxCloseLoadMenu(), 
-            By.hidden || By.contains(e.target) || (window.SX.SX_SAMPLE_SUBMENUS || []).some(m => m && !m.hidden && m.contains(e.target)) || __sxClosestAction(e.target, "addProfile") || sxCloseAddMenu(), 
-            (jy.hidden || jy.contains(e.target)) && (!jyA || jyA.hidden || jyA.contains(e.target)) || (window.SX.SX_SAMPLE_SUBMENUS || []).some(m => m && !m.hidden && m.contains(e.target)) || __sxClosestAction(e.target, "addProfile") || sxCloseSampleSubmenus();
+            By.hidden || By.contains(e.target) || (window.SX.SX_SAMPLE_SUBMENUS || []).some(m => m && !m.hidden && m.contains(e.target)) || __sxClosestAction(e.target, "addProfile") || e.target.closest && e.target.closest("[data-group-add-profile]") || sxCloseAddMenu(), 
+            (jy.hidden || jy.contains(e.target)) && (!jyA || jyA.hidden || jyA.contains(e.target)) || (window.SX.SX_SAMPLE_SUBMENUS || []).some(m => m && !m.hidden && m.contains(e.target)) || __sxClosestAction(e.target, "addProfile") || e.target.closest && e.target.closest("[data-group-add-profile]") || sxCloseSampleSubmenus();
         }, !0), window.SX.sxOnKey( e => {
             "Escape" === e.key && (Oy.hidden || sxCloseLoadMenu(), By.hidden || sxCloseAddMenu(), jy.hidden || sxCloseSampleSubmenus(), !jyA || jyA.hidden || sxCloseSampleSubmenus());
         }), e.byId("closeTestResultLoader").onclick = () => sxCloseModalDialog(kg), kg.addEventListener("click", e => {

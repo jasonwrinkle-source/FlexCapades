@@ -103,14 +103,13 @@
             '<div data-group-room-qr></div></div>' +
             '<h4 data-ui-tooltip="Host first, checked Co-hosts next. Radio selects Host; check Co-hosts.">Profiles on this device</h4>' +
             '<ul data-group-profiles style="list-style:none;padding-left:0"></ul>' +
+            /* Item 15 (Jason, 2026-12-25): the Stager plus opens
+               the SAME pop-down menu as the hypermap plus
+               (#profileAddMenu, .profile-add-menu) — same entries,
+               same form — not an inline bunch of buttons. */
             '<div class="safety-row">' +
-            '<button type="button" class="action-btn" data-group-add-profile aria-haspopup="true" aria-expanded="false" aria-label="Add a profile">+</button>' +
-            '<span data-group-add-menu hidden>' +
-            '<button type="button" class="action-btn" data-group-action="newBlankProfile">New profile</button> ' +
-            '<button type="button" class="action-btn" data-group-action="importProfileChoice">Scan or Import</button> ' +
-            '<button type="button" class="action-btn" data-group-action="loadSavedProfileChoice">Load saved profile\u2026</button> ' +
-            '<button type="button" class="action-btn" data-group-action="loadSampleProfileChoice">Samples\u2026</button>' +
-            "</span></div>" +
+            '<button type="button" class="action-btn" data-group-add-profile aria-haspopup="menu" aria-expanded="false" aria-label="Add a profile">+</button>' +
+            "</div>" +
             /* People, merged setup (Jason, 2026-12-22
                22:13-22:15): profiles on this device and
                live room presence sit together in Stager
@@ -956,11 +955,14 @@
             }
             var addBtn = t.closest ? t.closest("[data-group-add-profile]") : null;
             if (addBtn) {
-                t = addBtn;
-                var menu = panel.querySelector("[data-group-add-menu]");
-                if (menu) {
-                    menu.hidden = !menu.hidden;
-                    t.setAttribute("aria-expanded", menu.hidden ? "false" : "true");
+                /* Same pop-down component as the hypermap plus:
+                   one menu element, placed at this trigger. */
+                if (window.SX && typeof window.SX.SX_TOGGLE_ADD_PROFILE_MENU === "function") {
+                    window.SX.SX_TOGGLE_ADD_PROFILE_MENU(addBtn);
+                } else {
+                    var hyperPlus = document.querySelector("#profileTabs [data-add-profile]");
+                    if (hyperPlus) hyperPlus.click();
+                    else status("Add-profile menu is unavailable in this view.");
                 }
                 return;
             }
