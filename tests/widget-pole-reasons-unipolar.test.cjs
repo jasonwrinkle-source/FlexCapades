@@ -129,10 +129,11 @@ test("unipolar disc/ring bar only under the triangular widget", () => {
         "ring larger than disc, edge grabbable when coincident");
     assert.ok(css.includes(".pw button.pw-unipolar-puck.is-disc{width:28px"),
         "disc rides inside the ring");
-    assert.ok(js.includes("Coincident/near-coincident: alternate so both stay reachable"),
-        "coincident press alternates flanks");
-    assert.ok(js.includes("function pickFlank(clientX)"),
-        "bar press drags the nearer puck");
+    assert.ok(!js.includes("alternate so both stay reachable"),
+        "no alternate-on-coincident; sticky selection decides (m99)");
+    assert.ok(!js.includes("function pickFlank(clientX)"), "no proximity flank pick (m99 sticky selection)");
+    assert.ok(js.includes("startDrag(e, selectedFlank)"),
+        "bar press drags the selected flank only");
     assert.ok(js.includes("rated: shapeState[flank].rated !== false"),
         "unrated flank stays unrated, never invented neutral");
     assert.ok(js.includes('id: "intensity", label: "Intensity", min: -300, max: 300'),

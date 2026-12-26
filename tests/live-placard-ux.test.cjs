@@ -59,7 +59,7 @@ assert.equal(W.shapeOf({ type: "single", poles: [] }), "single");
 assert.match(wsrc, /pw-single-vertical/, "vertical single layout class");
 assert.match(wcss, /\.pw-single-vertical \.pw-xs-track\{[^}]*width:10px[^}]*linear-gradient\(180deg,var\(--green-deep\),var\(--curious\),var\(--red-deep\)\)/,
   "vertical gradient track, green top to red bottom (2026-12-20 cross slider)");
-assert.match(wsrc, /basePx: 21/, "pucks base-offset either side of the vertical");
+assert.match(wsrc, /basePx: 0/, "puck centres on the bar centreline (m102)");
 assert.match(wcss, /data-dir=receptivity\] \.pw-xs-puck\{width:44px;height:44px\}/,
   "ring receptivity puck larger, tap floor kept");
 assert.match(wsrc, /data-tip-name="This Appeals"/, "one This Appeals popover");

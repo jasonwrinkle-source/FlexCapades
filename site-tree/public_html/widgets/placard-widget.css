@@ -379,3 +379,14 @@
 .pw-single-vertical .pw-xs-puck{pointer-events:auto;touch-action:none}
 .pw-single-vertical .pw-xs[data-dir=advocacy]{z-index:3}
 .pw-single-vertical .pw-xs[data-dir=receptivity]{z-index:2}
+
+/* Sticky flank selection (Jason 2026-12-25, m99): explicit
+   Advocacy/Receptivity selector; only the selected flank
+   responds, the other stays visible but locked. */
+.pw-flank-select{display:flex;gap:8px;justify-content:center}
+.pw-flank-select button{flex:1;min-height:44px}
+.pw-flank-select button[aria-checked=true]{background:color-mix(in srgb,var(--ink) 23%,transparent);box-shadow:inset 0 0 0 1px currentColor}
+.pw-flank-locked{opacity:.55}
+.pw-xs.pw-flank-locked .pw-xs-puck,.pw button.pw-puck.pw-flank-locked,.pw button.pw-unipolar-puck.pw-flank-locked{pointer-events:none;cursor:default}
+.pw[data-selected-flank=advocacy] .pw-xs[data-dir=advocacy],.pw[data-selected-flank=receptivity] .pw-xs[data-dir=receptivity]{z-index:3}
+.pw-compact .pw-flank-select button{min-height:36px;font-size:13px}

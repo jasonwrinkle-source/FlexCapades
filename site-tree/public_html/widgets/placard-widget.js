@@ -267,17 +267,20 @@ function interestColorAt(frac, strength) {
    at its own cross position and takes the gradient colour of
    its vertical position, live while dragging — filled disc
    advocacy at full strength, ring receptivity subtler, the
-   three-pole widget's disc/ring grammar. The flanks keep a
-   base offset either side of the vertical (thumbability won
-   over both centred), so neutral pucks never coincide, yet a
-   strong appetite/aversion carries a puck across the vertical
-   to the opposing side. */
-var SINGLE_CROSS = { basePx: 21, pxPerAppetite: 0.76 };
+   three-pole widget's disc/ring grammar. Both puck centres
+   ride the bar centreline (Jason 2026-12-25, superseding the
+   base offset); the sticky flank selection decides which
+   coincident puck a touch grabs. */
+var SINGLE_CROSS = { basePx: 0, pxPerAppetite: 0.76 };
 function singleCrossGeometry(dir, lean, appetite) {
   var app = clampNum(Number(appetite) || 0, -100, 100);
   var ln = clampNum(Number(lean) || 0, -100, 100);
   return {
-    xPx: (dir === "receptivity" ? SINGLE_CROSS.basePx : -SINGLE_CROSS.basePx) + app * SINGLE_CROSS.pxPerAppetite,
+    /* m102 (Jason 2026-12-25): both puck CENTRES ride the bar
+       centreline, never tangent/offset; appetite is a separate
+       number shown by colour/aria, it never pulls the puck off
+       the track. Equal leanings align exactly. */
+    xPx: 0,
     topPct: (100 - (ln + 100) / 2),
     color: interestColorAt(ln / 100, dir === "receptivity" ? 0.55 : 1)
   };
@@ -301,6 +304,9 @@ var TEMPLATE =
 '</div>' +
 '<p class="pw-dim-hint" data-pw="hint"></p>' +
 '<div class="pw-poles" data-pw="poles"></div>' +
+'<div class="pw-flank-select" role="radiogroup" aria-label="Flank being edited">' +
+'<button type="button" role="radio" data-flank-select="advocacy" aria-checked="true">● Advocacy</button>' +
+'<button type="button" role="radio" data-flank-select="receptivity" aria-checked="false">○ Receptivity</button></div>' +
 '<div class="pw-shape" data-pw="shape" hidden></div>' +
 '<div class="pw-sliders">' +
 '<div class="pw-xs" data-dir="advocacy"><div class="pw-xs-head"><span class="pw-xs-name"><span class="pw-xs-dot"></span><span data-pw="adv-name">Advocacy</span></span><span class="pw-xs-vals"></span></div><div class="pw-xs-stage"><div class="pw-xs-arm"><div class="rail"></div></div><div class="pw-xs-track"><div class="pw-xs-mid"></div><div class="pw-xs-puck" tabindex="0" role="slider" aria-valuemin="-100" aria-valuemax="100" aria-label="Advocacy: leaning along the line, appetite up and down"></div></div><div class="pw-xs-bubble"></div><div class="pw-xs-scale"></div></div></div>' +
@@ -481,6 +487,60 @@ function render(container, topic, topicId, state, opts) {
   container.innerHTML = "";
   container.appendChild(root);
   function $(name) { return root.querySelector('[data-pw="' + name + '"]'); }
+  /* Sticky flank selection (Jason 2026-12-25, m99): explicit
+     Advocacy/Receptivity selection stays put across every
+     widget shape; only the selected flank's pucks/inputs
+     respond to taps and drags, the other flank stays visible
+     but locked. Touch proximity NEVER switches the selection
+     (the old nearest-puck / alternate-on-coincident picks are
+     gone). */
+  var selectedFlank = "advocacy";
+  function applyFlankSelection() {
+    root.setAttribute("data-selected-flank", selectedFlank);
+    root.querySelectorAll("[data-flank-select]").forEach(function (b) {
+      b.setAttribute("aria-checked",
+        b.getAttribute("data-flank-select") === selectedFlank ? "true" : "false");
+    });
+    root.querySelectorAll(".pw-xs[data-dir]").forEach(function (el) {
+      var locked = el.getAttribute("data-dir") !== selectedFlank;
+      el.classList.toggle("pw-flank-locked", locked);
+      var puck = el.querySelector(".pw-xs-puck");
+      if (puck) {
+        puck.tabIndex = locked ? -1 : 0;
+        puck.setAttribute("aria-disabled", locked ? "true" : "false");
+      }
+    });
+    root.querySelectorAll(".pw-puck[data-flank],.pw-unipolar-puck[data-flank]").forEach(function (el) {
+      var locked = el.getAttribute("data-flank") !== selectedFlank;
+      el.classList.toggle("pw-flank-locked", locked);
+      el.tabIndex = locked ? -1 : 0;
+      el.setAttribute("aria-disabled", locked ? "true" : "false");
+    });
+    root.querySelectorAll("[data-intensity]").forEach(function (input) {
+      input.disabled = input.getAttribute("data-intensity") !== selectedFlank;
+    });
+    root.querySelectorAll('input[type="range"][data-flank]').forEach(function (input) {
+      input.disabled = input.getAttribute("data-flank") !== selectedFlank;
+    });
+    root.querySelectorAll("[data-mode]").forEach(function (b) {
+      b.setAttribute("aria-checked",
+        b.getAttribute("data-mode") === selectedFlank ? "true" : "false");
+    });
+  }
+  function setSelectedFlank(flank) {
+    if (flank !== "advocacy" && flank !== "receptivity") return;
+    selectedFlank = flank;
+    applyFlankSelection();
+    /* Radar mode is the same selection, not a second one. */
+    var modeBtn = root.querySelector('[data-mode="' + flank + '"]');
+    if (modeBtn && modeBtn.getAttribute("aria-checked") !== "true") modeBtn.click();
+    applyFlankSelection();
+  }
+  root.querySelectorAll("[data-flank-select]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      setSelectedFlank(b.getAttribute("data-flank-select"));
+    });
+  });
   $("title").textContent = topic.name;
   if (topic.glyph) {
     $("glyph").innerHTML = '<svg class="pw-title-icon" viewBox="0 0 48 48" aria-hidden="true"><circle class="icon-ring-outline" cx="24" cy="24" r="23.5"></circle><circle class="icon-disc" cx="24" cy="24" r="22"></circle><circle class="icon-ring-outline" cx="24" cy="24" r="20.5"></circle><svg viewBox="0 0 24 24" width="29.76" height="29.76" x="9.12" y="9.12" overflow="visible"><path class="icon-glyph" d="' + esc(topic.glyph) + '"></path></svg></svg>';
@@ -509,6 +569,10 @@ function render(container, topic, topicId, state, opts) {
       : "");
   }
   updateGhostHint();
+  root.querySelector('[data-flank-select="advocacy"]').textContent =
+    "● " + (isGiveReceive ? (poles[0].label || "Give") : flankLabels.advocacy);
+  root.querySelector('[data-flank-select="receptivity"]').textContent =
+    "○ " + (isGiveReceive ? (poles[1].label || "Receive") : flankLabels.receptivity);
   if (isGiveReceive) {
     // Independent sliders labelled with the topic's own words
     // (granularity audit 2026-12-12): no leaning, no tradeoff.
@@ -820,6 +884,7 @@ function render(container, topic, topicId, state, opts) {
       renderReceipt();
     }
     function start(e, fromLine) {
+      if (dir !== selectedFlank) return; // locked flank never grabs
       drag = { id: e.pointerId, startX: e.clientX, startY: e.clientY, startApp: state[appKey], startLean: state[ratedKey] === false ? 0 : state[leanKey], moved: false, fromLine: !!fromLine, axisMode: fromLine ? "lean" : "undecided", armEngaged: false, wasUnrated: state[ratedKey] === false, offEnd: false, rect: track.getBoundingClientRect() };
       el.classList.add("dragging");
       openHover();
@@ -872,7 +937,7 @@ function render(container, topic, topicId, state, opts) {
           var overS = rawPctS < 0 ? -rawPctS : rawPctS - 100;
           var rpS = 38 / Math.max(1, drag.rect.height) * 100;
           var tS = clamp(overS / rpS, 0, 1);
-          puck.style.top = (100 - clamp(rawPctS, -rpS, 100 + rpS)) + "%";
+          puck.style.top = (100 - clamp(rawPctS, 0, 100)) + "%"; // centre clamped to track endpoints
           var offGeo = singleCrossGeometry(dir,
             clamp(rawPctS, 0, 100) * 2 - 100, appS);
           puck.style.left = crossLeft(offGeo.xPx);
@@ -899,7 +964,7 @@ function render(container, topic, topicId, state, opts) {
         var over = rawPct < 0 ? -rawPct : rawPct - 100;
         var rp = 38 / Math.max(1, drag.rect.width) * 100;
         var t = clamp(over / rp, 0, 1);
-        puck.style.left = clamp(rawPct, -rp, 100 + rp) + "%";
+        puck.style.left = clamp(rawPct, 0, 100) + "%"; // centre clamped to track endpoints
         puck.style.filter = "grayscale(" + t + ")";
         puck.style.opacity = String(1 - 0.55 * t);
         return;
@@ -937,29 +1002,15 @@ function render(container, topic, topicId, state, opts) {
       if (e && Number.isFinite(e.clientX) && !hoverBoundsContains(e.clientX, e.clientY)) scheduleHoverClose();
     }
     puck.addEventListener("pointerdown", function (e) {
-      /* Coincident pucks: ring rides on top; a press in its hollow
-         centre grabs the disc, the ring band grabs the ring. */
-      if (dir === "receptivity" && sliders.advocacy && sliders.advocacy.puckEl) {
-        var mine = puck.getBoundingClientRect(), theirs = sliders.advocacy.puckEl.getBoundingClientRect();
-        var cx = mine.left + mine.width / 2, cy = mine.top + mine.height / 2;
-        if (Math.abs(cx - (theirs.left + theirs.width / 2)) <= 6 && Math.abs(cy - (theirs.top + theirs.height / 2)) <= 6 &&
-            Math.hypot(e.clientX - cx, e.clientY - cy) <= mine.width * 0.28) {
-          sliders.advocacy.startDrag(e); return;
-        }
-      }
+      /* Sticky selection decides the grab, never proximity or
+         which puck is on top (m99). */
+      if (dir !== selectedFlank) return;
       start(e);
     });
     stage.addEventListener("pointermove", function (e) {
       if (drag || (e.pointerType && e.pointerType !== "mouse" && e.pointerType !== "pen")) return;
-      if (!root.classList.contains("pw-one-line")) return;
-      var other = sliders[dir === "advocacy" ? "receptivity" : "advocacy"];
-      if (!other || !other.puckEl) return;
-      var mine = puck.getBoundingClientRect(), theirs = other.puckEl.getBoundingClientRect();
-      var dMine = Math.hypot(e.clientX - (mine.left + mine.width / 2),
-        e.clientY - (mine.top + mine.height / 2));
-      var dTheirs = Math.hypot(e.clientX - (theirs.left + theirs.width / 2),
-        e.clientY - (theirs.top + theirs.height / 2));
-      if (dTheirs < dMine) other.openHover(); else openHover();
+      if (dir !== selectedFlank) return; // hover never switches flank
+      openHover();
     });
     track.addEventListener("pointerdown", function (e) { if (e.target === puck) return; start(e, true); });
     puck.addEventListener("lostpointercapture", function () { if (drag) end({ pointerId: drag.id }); });
@@ -973,6 +1024,7 @@ function render(container, topic, topicId, state, opts) {
     puck.addEventListener("focus", openHover);
     puck.addEventListener("blur", scheduleHoverClose);
     puck.addEventListener("wheel", function (e) {
+      if (dir !== selectedFlank) return;
       e.preventDefault(); e.stopPropagation();
       if (state[ratedKey] === false) return;
       var step = (e.deltaY < 0 ? 1 : -1) * (e.shiftKey ? 1 : 5);
@@ -982,6 +1034,7 @@ function render(container, topic, topicId, state, opts) {
       puck._wt = setTimeout(function () { el.classList.remove("dragging"); renderSlider(); if (typeof opts.onRelease === "function") opts.onRelease(detailOf()); if (!hoverOpen) scheduleHoverClose(); }, 450);
     }, { passive: false });
     puck.addEventListener("keydown", function (e) {
+      if (dir !== selectedFlank) return;
       var lean = state[leanKey], app = state[appKey], handled = true;
       if (isSingle) {
         if (e.key === "ArrowUp") lean += 4;
@@ -1037,11 +1090,10 @@ function render(container, topic, topicId, state, opts) {
      sliders. ONE bar, two pucks: filled disc = advocacy, ring =
      receptivity, each sliding independently; touching one never
      moves or invents the other, and an unrated flank's puck stays
-     dashed at centre with no position. Coincident pucks stay
-     grabbable: the ring is larger than the disc so its edge is
-     always exposed, a press on the bar drags the nearer puck,
-     and repeated presses at a coincident pair alternate flanks.
-     No numeric readout — the graphic is the readout. */
+     dashed at centre with no position. The sticky flank
+     selection (m99) decides which puck a press drags — never
+     proximity, never alternation — and the selected puck
+     crosses the other freely (m101). No numeric readout. */
   function interestColor(frac, strength) {
     return interestColorAt(frac, strength);
   }
@@ -1110,25 +1162,14 @@ function render(container, topic, topicId, state, opts) {
         }
       });
     }
-    var drag = null, lastFlank = null;
+    var drag = null;
     function valueAt(clientX) {
       var r = track.getBoundingClientRect();
       var f = r.width ? (clientX - r.left) / r.width : 0.5;
       return Math.round(cfg.min + clamp(f, 0, 1) * (cfg.max - cfg.min));
     }
-    function pickFlank(clientX) {
-      var r = track.getBoundingClientRect();
-      var da = Math.abs(clientX - (r.left + pctOf(cfg.get("advocacy").value) / 100 * r.width));
-      var dr = Math.abs(clientX - (r.left + pctOf(cfg.get("receptivity").value) / 100 * r.width));
-      if (Math.abs(da - dr) < 8) {
-        // Coincident/near-coincident: alternate so both stay reachable.
-        return lastFlank === "advocacy" ? "receptivity" : "advocacy";
-      }
-      return da < dr ? "advocacy" : "receptivity";
-    }
     function startDrag(e, flank) {
       drag = { id: e.pointerId, flank: flank };
-      lastFlank = flank;
       wrap.classList.add("dragging");
       pucks[flank].classList.add("is-dragging");
       try { track.setPointerCapture(e.pointerId); } catch (err) {}
@@ -1137,16 +1178,11 @@ function render(container, topic, topicId, state, opts) {
       if (e.preventDefault) e.preventDefault();
     }
     track.addEventListener("pointerdown", function (e) {
-      var btn = e.target.closest ? e.target.closest(".pw-unipolar-puck") : null;
-      var flank = btn ? btn.getAttribute("data-flank") : pickFlank(e.clientX);
-      // Pressing the disc of a coincident pair alternates flanks,
-      // so the ring underneath is never permanently blocked.
-      if (btn && flank === "advocacy" &&
-          Math.abs(cfg.get("advocacy").value - cfg.get("receptivity").value) <=
-            (cfg.max - cfg.min) * 0.02 && lastFlank === "advocacy") {
-        flank = "receptivity";
-      }
-      startDrag(e, flank);
+      /* Sticky selection (m99) + crossing (m101): the selected
+         puck tracks the finger continuously through the other
+         puck in either direction; no proximity pick, no
+         alternate-on-coincident, inactive puck never moves. */
+      startDrag(e, selectedFlank);
     });
     track.addEventListener("pointermove", function (e) {
       if (!drag || e.pointerId !== drag.id) return;
@@ -1174,7 +1210,7 @@ function render(container, topic, topicId, state, opts) {
         else handled = false;
         if (!handled) return;
         e.preventDefault();
-        lastFlank = flank;
+        if (flank !== selectedFlank) return;
         cfg.set(flank, Math.round(clamp(v, cfg.min, cfg.max)));
         sync();
       });
@@ -1310,6 +1346,7 @@ function render(container, topic, topicId, state, opts) {
           syncPoleGhosts();
         }
         input.addEventListener("input", function () {
+          if (flank !== selectedFlank) { sync(); return; }
           shapeState[flank].vals[idx] = parseInt(input.value, 10);
           sync();
           renderReceipt();
@@ -1370,6 +1407,7 @@ function render(container, topic, topicId, state, opts) {
       host.querySelectorAll("[data-mode]").forEach(function (b) {
         b.addEventListener("click", function () {
           mode = b.getAttribute("data-mode");
+          if (selectedFlank !== mode) { selectedFlank = mode; applyFlankSelection(); }
           host.querySelectorAll("[data-mode]").forEach(function (x) {
             x.setAttribute("aria-checked", x === b ? "true" : "false");
           });
@@ -1800,6 +1838,7 @@ function render(container, topic, topicId, state, opts) {
     host.querySelectorAll("[data-intensity]").forEach(function (input) {
       input.addEventListener("input", function () {
         var flank = input.getAttribute("data-intensity");
+        if (flank !== selectedFlank) { draw(); return; }
         shapeState[flank].intensity = parseInt(input.value, 10);
         if (shapeState[flank].rated === false && shapeState[flank].intensity !== 0) {
           shapeState[flank].rated = true;
@@ -1864,8 +1903,12 @@ function render(container, topic, topicId, state, opts) {
       if (!e.target || !e.target.closest ||
           !e.target.closest(".pw-shape-hit,.pw-puck")) return;
       var pt = stagePoint(e);
-      var flank = e.target && e.target.getAttribute && e.target.getAttribute("data-flank");
+      /* Sticky selection (m99): the drag always edits the
+         selected flank, wherever the finger lands; proximity
+         to the other puck never switches it. */
+      var flank = selectedFlank;
       if (isRadar) {
+        mode = selectedFlank;
         var V = radarVertices();
         var best = 0, bestD = Infinity;
         V.forEach(function (v, k) {
@@ -1875,11 +1918,6 @@ function render(container, topic, topicId, state, opts) {
         });
         drag = { id: e.pointerId, vertex: best, outside: false };
       } else {
-        if (!flank) {
-          var da = flankPoint("advocacy"), dr = flankPoint("receptivity");
-          flank = Math.hypot(pt.x - dr.x, pt.y - dr.y) < Math.hypot(pt.x - da.x, pt.y - da.y)
-            ? "receptivity" : "advocacy";
-        }
         drag = { id: e.pointerId, flank: flank, outside: false };
       }
       try { stage.setPointerCapture(e.pointerId); } catch (err) {}
@@ -1912,6 +1950,7 @@ function render(container, topic, topicId, state, opts) {
     }, { passive: false });
     ["advocacy", "receptivity"].forEach(function (flank) {
       puckEls[flank].addEventListener("keydown", function (e) {
+        if (flank !== selectedFlank) return;
         var step = e.shiftKey ? 0.02 : 0.06, handled = true;
         var pt = flankPoint(flank);
         if (e.key === "ArrowRight") pt.x += step * W;
@@ -2008,6 +2047,7 @@ function render(container, topic, topicId, state, opts) {
     }
     shapeState = renderShapeWidget();
   }
+  applyFlankSelection();
   renderReceipt();
   /* The receipt block is hidden; this button is how its values
      leave the form — copied to the clipboard for the chat flow,

@@ -276,7 +276,7 @@
         var prevOff = idx <= 0 && liveIdx <= 0;
         var nextOff = idx >= deck.length - 1 &&
             liveIdx >= deck.length - 1;
-        return '<div data-room-review-nav class="safety-row" style="flex-wrap:nowrap;align-items:center" aria-label="Local placard review">' +
+        return '<div data-room-review-nav data-reviewing="' + reviewing + '" class="safety-row" style="flex-wrap:nowrap;align-items:center" aria-label="Local placard review">' +
             /* Order Previous, Next, Return to Live (Jason,
                2026-12-21): Return used to appear between Prev
                and Next only while reviewing, so Next jumped

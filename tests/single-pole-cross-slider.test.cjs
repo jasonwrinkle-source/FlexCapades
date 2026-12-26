@@ -3,8 +3,8 @@
 // rejection on that topic. Settled spec: advocacy disc +
 // receptivity ring on a cross, same semantics (negative =
 // aversion, missing = no position, never give/receive), pucks
-// may sit on opposing sides of the vertical (thumbability over
-// both centred, tap floor kept), vertical gradient red bottom
+// centres ride the bar centreline (Jason 2026-12-25 m102,
+// superseding opposing-side offsets; tap floor kept), vertical gradient red bottom
 // to green top, each puck coloured by its current position
 // live while dragging. Behavioral in the DOM harness
 // (tests/helpers/widget-dom-harness.cjs), fresh mount per case.
@@ -30,19 +30,19 @@ function rgb(el, dir) {
   return m.slice(1).map(Number);
 }
 
-test("geometry: opposing sides, crossing the vertical, colour by height", () => {
+test("geometry: centres on the bar centreline, colour by height", () => {
   const { W } = loadWidget(WIDGET);
   const g = W.singleCrossGeometry;
-  // Neutral appetite: base offsets either side, never coincident.
-  assert.equal(g("advocacy", 0, 0).xPx, -21);
-  assert.equal(g("receptivity", 0, 0).xPx, 21);
+  // Both centres on the centreline, equal values align (m102).
+  assert.equal(g("advocacy", 0, 0).xPx, 0);
+  assert.equal(g("receptivity", 0, 0).xPx, 0);
   assert.equal(g("advocacy", 0, 0).topPct, 50);
   assert.equal(g("advocacy", 100, 0).topPct, 0);
   assert.equal(g("advocacy", -100, 0).topPct, 100);
-  // Strong appetite/aversion carries a puck across the vertical.
-  assert.ok(g("advocacy", 0, 100).xPx > 0, "disc crosses right");
-  assert.ok(g("receptivity", 0, -100).xPx < 0, "ring crosses left");
-  assert.ok(g("advocacy", 0, -100).xPx < g("receptivity", 0, 100).xPx);
+  // Appetite never pulls a centre off the track (m102).
+  assert.equal(g("advocacy", 0, 100).xPx, 0);
+  assert.equal(g("receptivity", 0, -100).xPx, 0);
+  assert.equal(g("advocacy", 40, -100).xPx, g("receptivity", 40, 100).xPx);
   // Colour: green-leaning at top, red-leaning at bottom, curious
   // centre; ring same family, subtler (closer to centre colour).
   const top = g("advocacy", 100, 0).color, bottom = g("advocacy", -100, 0).color;
@@ -75,8 +75,8 @@ test("render: pucks at cross positions, receipt this-appeals never give", async 
     mountOpts: { adv: 40, advApp: -60, rec: -30, recApp: 70 },
   });
   assert.ok(h.root.classList.contains("pw-single-vertical"));
-  assert.ok(xPx(h.puck("advocacy")) < -21, "aversion pulls disc left");
-  assert.ok(xPx(h.puck("receptivity")) > 21, "appetite pulls ring right");
+  assert.equal(xPx(h.puck("advocacy")), 0, "disc centre on centreline");
+  assert.equal(xPx(h.puck("receptivity")), 0, "ring centre on centreline");
   assert.equal(h.puck("advocacy").style.top, "30%");
   assert.equal(h.puck("receptivity").style.top, "65%");
   const [ar, ag] = rgb(h, "advocacy");
@@ -88,12 +88,12 @@ test("render: pucks at cross positions, receipt this-appeals never give", async 
   assert.equal(h.changes.length, 0, "seed fires no onChange");
 });
 
-test("unrated flank: ghosted at centre offset, no position, no colour claim", async () => {
+test("unrated flank: ghosted at centre, no position, no colour claim", async () => {
   const h = await mountSingle(WIDGET, {
     mountOpts: { adv: null, rec: 20, recApp: 20 },
   });
   assert.ok(h.sliderEl("advocacy").classList.contains("pw-xs-unrated"));
-  assert.equal(xPx(h.puck("advocacy")), -21);
+  assert.equal(xPx(h.puck("advocacy")), 0);
   assert.equal(h.sliderEl("advocacy").style.getPropertyValue("--dir-color"), "#57534a");
   assert.ok(!/this-appeals@advocacy/.test(h.receipt()),
     "missing flank writes nothing, never neutral");
@@ -118,8 +118,8 @@ test("drag: vertical moves appeal + colour live, sideways moves appetite + x", a
   last = h.changes.at(-1);
   assert.ok(last.detail.advApp > 80, `appetite followed finger: ${last.detail.advApp}`);
   assert.equal(last.detail.adv, 50, "sideways drag leaves appeal alone");
-  assert.ok(xPx(h.puck("advocacy")) > 0,
-    "disc crossed to the opposing side of the vertical");
+  assert.equal(xPx(h.puck("advocacy")), 0,
+    "sideways appetite drag keeps centre on the track (m102)");
   assert.ok(h.releases.length >= 2, "release settles through onRelease");
 });
 
@@ -127,6 +127,7 @@ test("unrate: drag off the bottom and release clears only that flank", async () 
   const h = await mountSingle(WIDGET, {
     mountOpts: { adv: 30, advApp: 30, rec: 30, recApp: 30 },
   });
+  h.root.querySelector('[data-flank-select="receptivity"]').dispatch("click", {});
   h.drag("receptivity", 0, 320);
   const last = h.changes.at(-1);
   assert.equal(last.detail.rec, null, "receptivity unrated, not neutral");
@@ -148,11 +149,11 @@ test("ghost: provisional puck on the same cross, writes nothing", async () => {
     '.pw-xs[data-dir="advocacy"] .pw-xs-ghost-puck');
   assert.equal(ghostAdv.hidden, false);
   assert.equal(ghostAdv.style.top, "10%");
-  assert.ok(xPx(ghostAdv) < -21, "ghost aversion sits left on the cross");
+  assert.equal(xPx(ghostAdv), 0, "ghost centre on centreline");
   const ghostRec = h.root.querySelector(
     '.pw-xs[data-dir="receptivity"] .pw-xs-ghost-puck');
   assert.equal(ghostRec.hidden, false);
-  assert.ok(xPx(ghostRec) > 21);
+  assert.equal(xPx(ghostRec), 0);
   assert.equal(h.changes.length, 0, "ghost never enters onChange");
   assert.match(h.receipt(), /this-appeals@advocacy=10/);
   assert.ok(!/this-appeals@receptivity/.test(h.receipt()));
@@ -213,9 +214,9 @@ test("compact (Hot List) and disabled (host console) keep the cross", async () =
     mountOpts: { adv: 60, advApp: 60, rec: -60, recApp: -60, compact: true },
   });
   assert.ok(compact.root.classList.contains("pw-compact"));
-  assert.ok(xPx(compact.puck("advocacy")) > 0);
-  assert.ok(xPx(compact.puck("receptivity")) < 0,
-    "compact pucks cross to opposing sides too");
+  assert.equal(xPx(compact.puck("advocacy")), 0);
+  assert.equal(xPx(compact.puck("receptivity")), 0,
+    "compact centres on the centreline too");
   const disabled = await mountSingle(WIDGET, {
     mountOpts: { adv: 60, advApp: 60, rec: 60, recApp: 60, disabled: true },
   });

@@ -766,7 +766,12 @@
         card.addEventListener("touchstart", function (ev) {
             var t = ev.target;
             if (!t.closest || !t.closest("[data-room-review-deck]")) { reviewTouch = null; return; }
-            if (t.closest("button,input,select,textarea,a,.pw-xs-puck,[data-room-reason]")) {
+            /* Rating gestures never become topic swipes (Jason
+               2026-12-25, m99): any touch starting on the widget
+               surface (track, stage, canvas, pucks, sliders) is
+               rating, not browsing. Left/right browsing stays
+               live outside the rating surface. */
+            if (t.closest("button,input,select,textarea,a,.pw,[data-room-canonical-widget],[data-room-reason]")) {
                 reviewTouch = null; return;
             }
             var touch = ev.changedTouches && ev.changedTouches[0];
