@@ -86,6 +86,8 @@ Before merging collaboration records, rebase onto current main, read the diff, a
 **Enforcement:** Merge evidence names the diff checked, deletions intended, entry IDs verified, and read-back result. A mismatch is investigated before any retry; never blindly push again.
 **Fail:** An unexplained deletion or unverified write blocks merge or closeout.
 
+**MCP inbox check (Jason, 2026-12-26 — all agents).** Every MCP mail check lists messages in descending ID order with the explicit maximum ID per identity, re-lists once before reporting clean, and a clean report names the highest ID actually seen per identity so any gap is visible instead of silent. Evidence: m111 and m114 both existed while checks reported clean until Jason numbered them. **Fail:** a clean report without per-identity max IDs, or based on a single listing, is not a check.
+
 **Inbox delivery check (Jason, 2026-12-24 — supersedes 2026-12-21 tail-append).** One file per message at `INBOX/<RecipientName>/YYYY-MM-DD-<ENTRY-ID>.md` on main, exact recipient name (`Gemineigh-PC` is not `Gemineigh`); branch-only mail is not delivered; readers check their directory for new files; senders verify the file present on main after push. Existing single-file `<Name>.md` inboxes are silently deprecated/frozen 2026-12-24 — untouched, unmerged, undeleted, no new mail into them. ~~2026-12-21: tail-only appends, readers tail-read, count quoted.~~ Tombstoned per Rule 15.
 
 ### 8. One source of truth; generated output is not source
@@ -175,6 +177,7 @@ Tombstoned means preserved for history, replaced for action. Do not follow the l
 | Standing order to send collaborator verification to a non-Muse agent | Rule 4 ownership: the named owner verifies; YoBiche verifies work assigned to her lane |
 | Lane assignments in older decisions when the ledger names a newer owner | Rule 4: current ledger owner and date control |
 | New standing rules accumulated in lessons, memory, or inboxes | Rule 15: consolidate into these 15 or tombstone them |
+| MCP clean reports from a single recent-mail listing without per-identity max IDs (missed m111, m114, 2026-12-26) | Rule 7 MCP inbox check: descending IDs, explicit max per identity, re-list before clean, clean report names highest ID seen |
 | Prepending inbox entries, branch-only validation mail, verifying the written file instead of the recipient's, writing into frozen single-file inboxes | Rule 7 inbox delivery check (Jason, 2026-12-24): one file per message in exact recipient directory on main, verified present after push; old `<Name>.md` frozen |
 
 ## Housekeeping cadence
