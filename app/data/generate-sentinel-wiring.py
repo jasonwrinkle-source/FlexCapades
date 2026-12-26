@@ -210,10 +210,10 @@ DEP_OVERRIDES = {
      "PULSE_CUE_COOLDOWN_MS"): "scope.PULSE_CUE_COOLDOWN_MS",
 }
 
-# Ordered export surface (414). Plain names are read from scope;
+# Ordered export surface (415). Plain names are read from scope;
 # EXPORT_SPECIALS gives the verbatim value expression for the
 # rest, and the scope names each expression needs.
-EXPECTED_EXPORT_COUNT = 418  # +membersHtml (2218), +breakoutSeatIds/moveBreakoutMember (2026-12-22)
+EXPECTED_EXPORT_COUNT = 415  # 418 -7 host-authorize advance names removed (facilitator controls agenda, 2026-12-25) +suggestTopicToFacilitator/cueFacilitatorBind/toggleAgendaClock/pauseAgendaClock
 EXPORTS = """
     Session seal open keyFromPhrase importRoomKey exportRoomKey
     deviceEndpoint devicePack deviceUnpack deviceAddress verificationCode openPrivateCards
@@ -241,7 +241,7 @@ EXPORTS = """
     groupSharedRatingsPromptText promptContextFor oneFlushPipelineText agendaFromPromptOpts promptFocusInstruction roomStateForLlm
     applyLlmReply serverClockStepAt applyServerClock clockStepsMetadata stripForSpeech speakText
     focusTopic openAgendaRoom reviewDeck displayedTopicId setLocalReview stepLocalReview
-    reviewNavHtml allowPendingFocus rejectPendingFocus normalizeFloorState applyFloorAction tapFloor
+    reviewNavHtml normalizeFloorState applyFloorAction tapFloor
     handleFloorIntent floorHtml FLOOR_IDLE_MS normalizeNudge nudgeTally nudgeSummaryText
     sendNudge defaultShareConsent normalizeShareConsent roomShareCeiling shareScopeAllows shareRecipientAllows
     shareAllowsTopic shareConsentLabel defaultJoinShareConsent hostLoadClientProfile sanitizeProfileDetails PROFILE_DETAIL_FIELDS
@@ -278,9 +278,9 @@ EXPORTS = """
     agendaClockElapsed agendaActorKind agendaClockTransition agendaClockVoiceAction agendaClockStateForSession applyAgendaClockToSession
     agendaClockVoice agendaClockControl agendaAdvanceDecision REVIEW_LONG_PRESS_MS classifyPress reviewNavGesture
     reviewNavGestureHints tallyAgendaSignals agendaActorForSession agendaPreviewState previewAgendaTopic clearAgendaPreview
-    refreshAgendaTimingPlan focusPreviewedTopic proposeAgendaAdvance authorizeAgendaAdvance dismissAgendaAdvance recordAgendaSignal
-    agendaPreviewOpts agendaClockResetHtml agendaClockFromVoice resetAgendaClock focusPreviewedRoomTopic aiAgendaAdvanceProposal
-    aiFocusTopic sendAgendaSignal bringAllLive applyReviewNavGesture handleAgendaControlClick transcriptFeedEntries
+    refreshAgendaTimingPlan focusPreviewedTopic recordAgendaSignal
+    agendaPreviewOpts agendaClockResetHtml agendaClockFromVoice resetAgendaClock
+    suggestTopicToFacilitator cueFacilitatorBind toggleAgendaClock pauseAgendaClock aiFocusTopic sendAgendaSignal bringAllLive applyReviewNavGesture handleAgendaControlClick transcriptFeedEntries
     transcriptFeedHtml transcriptHtml respondHtml echoFacilitatorWords queueTypedAsk cueRoomStart
     typedAsksForScope processTypedAnswers echoWorkerFacilitatorLines agentCapStale groupPositionsSummaryTip _setMcpTransport
     _ui _renderLive _boot _copyMcpPrompt _setCopyBtnLabel _finishCopyBtn
@@ -396,7 +396,7 @@ def parse_satellite(fname):
             s[s.index("{", idx) + 1:end], fname + " api")]
         return [], keys, globals_[0]
     deps = []
-    for local, dep in re.findall(r"(\w+) = deps\.(\w+)", s):
+    for local, dep in re.findall(r"(\w+)\s*=\s*deps\.(\w+)", s):
         if local != dep:
             raise WiringError("%s: renamed dep %s = deps.%s; wiring "
                               "passes same-name deps only"
@@ -407,8 +407,17 @@ def parse_satellite(fname):
     if stray:
         raise WiringError("%s: deps read outside header %r; declare "
                           "them in the header" % (fname, sorted(stray)))
-    tail = s.rfind("var api = { create: create }")
-    ridx = s.rfind("return {", 0, tail)
+    # The api object may carry extra direct exports beside
+    # create (e.g. livekit's createByokPartialCutter, consumed
+    # unwired); create: create must be among them.
+    tail = s.rfind("var api = {")
+    if tail >= 0:
+        api_end = _brace_match(s, s.index("{", tail))
+        api_entries = dict(_object_entries(
+            s[s.index("{", tail) + 1:api_end], fname + " api"))
+        if api_entries.get("create") != "create":
+            tail = -1
+    ridx = s.rfind("return {", 0, tail) if tail >= 0 else -1
     if tail < 0 or ridx < 0:
         raise WiringError(fname + ": cannot find create() return object")
     end = _brace_match(s, s.index("{", ridx))

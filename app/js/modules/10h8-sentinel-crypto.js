@@ -137,9 +137,14 @@
                 var override = window.localStorage && sxLocalStore().get("sxSentinelRelayUrl");
                 if (override) return override;
             } catch (e) { /* storage may be unavailable */ }
-            return new URL(RELAY_PATH, window.location.href).href;
+            try {
+                return new URL(RELAY_PATH, window.location.href).href;
+            } catch (e) { return RELAY_PATH; }
         }
         function relay(body) {
+            /* Never throw synchronously: every caller chains
+               .catch on the returned promise. */
+            try {
             return fetch(relayUrl(), {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
@@ -148,6 +153,7 @@
                 return r.json().catch(function () { return { ok: false, error: "Relay reply was not readable." }; })
                     .then(function (j) { j._status = r.status; return j; });
             });
+            } catch (e) { return Promise.reject(e); }
         }
 
         return {

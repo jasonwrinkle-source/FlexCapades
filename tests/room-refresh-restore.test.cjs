@@ -49,8 +49,11 @@ assert.strictEqual(room.readActiveRoom(), null, "week-old record expires");
 // Wiring pins: persist at host-create and join-confirm, restore
 // at boot, clear on leave/close, loader treats a stored record
 // as room intent so the pack loads before first paint settles.
-const roomSrc = fs.readFileSync(path.join(__dirname,
-  "../app/js/modules/10h-sentinel-room.js"), "utf8");
+/* Pins read the whole 10h family: the Dec 22 carves moved
+   persist/restore/clear into seam modules (10h48/10h55/10h49);
+   the shell alone no longer contains them. Same assertions. */
+const { roomSource } = require("./helpers/family-source.cjs");
+const roomSrc = roomSource();
 assert.match(roomSrc, /persistActiveRoom\(\{ code: s\.code, role: "host"/,
   "host create persists");
 assert.match(roomSrc, /persistActiveRoom\(\{ code: s\.code, role: "client"/,

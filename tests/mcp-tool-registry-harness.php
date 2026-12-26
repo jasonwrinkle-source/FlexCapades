@@ -47,11 +47,11 @@ $registry = cap_tool_registry($widgetUri);
 $table = cap_tool_table();
 $defs = cap_tool_defs_by_name($widgetUri);
 
-check(count($registry) === 48, 'registry holds 48 tools');
+check(count($registry) === 49, 'registry holds 49 tools');
 check(array_keys($registry) === array_keys($table),
     'registry order is table order');
-check(array_keys($defs) !== [] && count($defs) === 48,
-    '48 definitions across sources');
+check(array_keys($defs) !== [] && count($defs) === 49,
+    '49 definitions across sources');
 $listed = array_column(cap_tools_list($widgetUri), 'name');
 check($listed === array_keys($table),
     'tools/list order is registry order');

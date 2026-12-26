@@ -141,6 +141,15 @@ test("typed asks: stable-id dedupe, sealed steward answer", async () => {
     post: () => Promise.resolve({ ok: true }) };
   room._ui.session = s;
   try {
+    /* Local-only is the default transport (2026-12-23) and
+       queueTypedAsk refuses there -- no worker exists to
+       answer. Select a worker transport for the dedupe/
+       sealed-answer behavior below. */
+    assert.equal(room.queueTypedAsk({ id: "pask-local",
+      seat_id: "host-seat", audience: "steward_only",
+      scope: "whole", text: "no worker" }), false,
+      "local-only refuses typed asks");
+    room._ui._voiceTransport = "livekit";
     assert.equal(room.queueTypedAsk({ id: "pask-1",
       seat_id: "host-seat", audience: "steward_only",
       scope: "whole", text: "secret question" }), true);
@@ -173,6 +182,7 @@ test("typed asks: stable-id dedupe, sealed steward answer", async () => {
     assert.equal(s.roomMessages[0].text, "spoken group words");
   } finally {
     room._ui.session = null;
+    room._ui._voiceTransport = null;
   }
 });
 

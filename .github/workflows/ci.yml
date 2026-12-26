@@ -35,6 +35,7 @@ jobs:
           PHP_BIN: php
         run: npm test
       - name: Steward worker suite
-        continue-on-error: true # same burn-down; remove when green
+        # Green locally 2026-12-25 (91/91); continue-on-error
+        # removed. Node suite above stays in burn-down.
         working-directory: steward-livekit
         run: npm test

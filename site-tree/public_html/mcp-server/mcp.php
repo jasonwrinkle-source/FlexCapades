@@ -28,6 +28,11 @@ function cap_route(): string {
     $path = '/' . trim($path, '/');
     if (strpos($path, '/mcp/') === 0) $path = substr($path, 4);
     elseif ($path === '/mcp') $path = '/';
+    // Direct file access under the renamed folder (local test
+    // servers, no .htaccess rewrite): /mcp-server/mcp.php is the
+    // same endpoint the old /mcp/mcp.php path reached.
+    elseif (strpos($path, '/mcp-server/') === 0) $path = substr($path, 11);
+    elseif ($path === '/mcp-server') $path = '/';
     $route = trim($path, '/');
     // Some clients insert /oauth/ before authorize/token/register.
     if (strpos($route, 'oauth/') === 0 && $route !== 'oauth') $route = substr($route, 6);

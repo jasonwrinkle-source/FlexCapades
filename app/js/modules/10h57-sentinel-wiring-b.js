@@ -159,6 +159,7 @@
         releaseTalkVoice = _sentinelLivekitApi.releaseTalkVoice,
         restoreVoiceHost = _sentinelLivekitApi.restoreVoiceHost,
         roomTopicContext = _sentinelLivekitApi.roomTopicContext,
+        boundTopicId = _sentinelLivekitApi.boundTopicId,
         setFacilitatorBridgeWanted = _sentinelLivekitApi.setFacilitatorBridgeWanted,
         setPrivateMixMode = _sentinelLivekitApi.setPrivateMixMode,
         setVoiceMic = _sentinelLivekitApi.setVoiceMic,
@@ -447,8 +448,7 @@
         voiceEnableButtonHtml = _sentinelVoiceRenderApi.voiceEnableButtonHtml,
         voiceSetupHtml = _sentinelVoiceRenderApi.voiceSetupHtml,
         discordBackupHtml = _sentinelVoiceRenderApi.discordBackupHtml,
-        discordQrPromptHtml =
-            _sentinelVoiceRenderApi.discordQrPromptHtml,
+        discordQrPromptHtml = _sentinelVoiceRenderApi.discordQrPromptHtml,
         voiceHostSessionLost = _sentinelVoiceRenderApi.voiceHostSessionLost,
         stewardByokStatusText = _sentinelVoiceRenderApi.stewardByokStatusText,
         stewardByokProbe = _sentinelVoiceRenderApi.stewardByokProbe,
@@ -549,8 +549,7 @@
             isBreakoutFacilitator: isBreakoutFacilitator, breakoutHtml: breakoutHtml,
             identityDetailsHtml: identityDetailsHtml, sharingScopeHtml: sharingScopeHtml,
             bringAgentHtml: bringAgentHtml, voiceHtml: voiceHtml,
-            discordQrPromptHtml: discordQrPromptHtml,
-            floorHtml: floorHtml,
+            discordQrPromptHtml: discordQrPromptHtml, floorHtml: floorHtml,
             pulsePairHtml: pulsePairHtml, topicFinderHtml: topicFinderHtml,
             tabletopHtml: tabletopHtml
     });
@@ -593,7 +592,7 @@
         scope.queueFacilitatorSpeech = queueFacilitatorSpeech; scope.queueTypedAsk = queueTypedAsk;
         scope.recordVoiceConsent = recordVoiceConsent; scope.relayVoiceConsent = relayVoiceConsent;
         scope.releaseTalkVoice = releaseTalkVoice; scope.restoreVoiceHost = restoreVoiceHost;
-        scope.roomTopicContext = roomTopicContext;
+        scope.roomTopicContext = roomTopicContext; scope.boundTopicId = boundTopicId;
         scope.setFacilitatorBridgeWanted = setFacilitatorBridgeWanted;
         scope.setPrivateMixMode = setPrivateMixMode; scope.setVoiceMic = setVoiceMic;
         scope.speechChunks = speechChunks; scope.STEWARD_MODELS = STEWARD_MODELS;
@@ -664,6 +663,7 @@
         scope.voiceConsentHostHtml = voiceConsentHostHtml;
         scope.voiceEnableButtonHtml = voiceEnableButtonHtml; scope.voiceSetupHtml = voiceSetupHtml;
         scope.discordBackupHtml = discordBackupHtml;
+        scope.discordQrPromptHtml = discordQrPromptHtml;
         scope.voiceHostSessionLost = voiceHostSessionLost;
         scope.stewardByokStatusText = stewardByokStatusText;
         scope.stewardByokProbe = stewardByokProbe; scope.stewardModelHtml = stewardModelHtml;

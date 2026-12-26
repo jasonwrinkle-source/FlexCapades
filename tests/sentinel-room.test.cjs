@@ -344,7 +344,7 @@ const room = require("../app/js/modules/10h-sentinel-room.js");
 
   const prompt = room.mcpPromptText("bind-secret-42", "questcapades",
     room.mcpAgendaPayload(mcpHost), { serverContract: true, roomCode: "MCP123" });
-  assert.match(prompt, /bind_room\(room_code="MCP123", bind_secret="bind-secret-42"\)/);
+  assert.match(prompt, /bind_room\(room_code="MCP123", bind_secret="bind-secret-42", facilitator_name="<your own name, e.g. ChatGPT, Grok or Gemini>"\)/);
   assert.match(prompt, /show_topic\(skin="questcapades", topic_id="<exact topic ID>", room_binding="<room_binding token from bind_room>"\)/);
   // Binding-code spelling stays supported for that service shape.
   const codePrompt = room.mcpPromptText("CODE-42", "questcapades", room.mcpAgendaPayload(mcpHost));
@@ -774,9 +774,17 @@ const room = require("../app/js/modules/10h-sentinel-room.js");
   room._ui.topicCatalogOverride = catalog.concat(
     ["xqu1001","xqu1002","xqu1003","xqu1004","xqu1005","xqu1006"]
       .map(id => ({ id, label: "Pool " + id })));
-  let seed = 42;
-  const rng = () => { seed = (seed * 1103515245 + 12345) % 2147483648; return seed / 2147483648; };
-  const shuffled = room.shuffledExplorationText(setterAgenda, rng);
+  /* Draw baked at agenda creation (2026-12-25): prompt text
+     uses the stored explorationDraw verbatim and never
+     reshuffles at paste time; a legacy agenda with no stored
+     draw gets no suggestions. Creation-side draw is covered
+     by agenda-randomization-at-creation-2026-12-25. */
+  assert.strictEqual(room.shuffledExplorationText(
+    Object.assign({}, setterAgenda, { explorationDraw: [] })), "",
+    "legacy agenda without a baked draw: no paste-time draw");
+  setterAgenda.explorationDraw =
+    ["xqu1003", "xqu1001", "xqu1006", "xqu1002"];
+  const shuffled = room.shuffledExplorationText(setterAgenda);
   assert.match(shuffled, /SHUFFLED EXPLORATION SUGGESTIONS/);
   assert.match(shuffled, /agenda steps and topics keep the order/);
   assert.match(shuffled, /Interview Me \/ First Ladder sequence is never shuffled/);
@@ -784,9 +792,9 @@ const room = require("../app/js/modules/10h-sentinel-room.js");
     assert.ok(!shuffled.includes(tid + " ("), "agenda topic " + tid + " not in shuffled pool");
   assert.deepStrictEqual(setterAgenda.topicIds, ["xqu0001", "xqu0076", "xqu0010"],
     "agenda order untouched by shuffle");
-  const draws = new Set();
-  for (let i = 0; i < 20; i++) draws.add(room.shuffledExplorationText(setterAgenda));
-  assert.ok(draws.size > 1, "draw varies session to session");
+  for (let i = 0; i < 20; i++)
+    assert.strictEqual(room.shuffledExplorationText(setterAgenda),
+      shuffled, "re-paste never reshuffles the baked draw");
   room._ui.topicCatalogOverride = catalog.concat([{ id: "xqu9999", label: "Outside Topic" }]);
 
   // Scribe alone: Story installments, brief, illustration, target.
@@ -974,10 +982,10 @@ const room = require("../app/js/modules/10h-sentinel-room.js");
     /blocking precondition, not a suggestion/,
     /Session opening: surface the first topic before discussing it/,
     /"next", "skip", or "move on": that is a signal, not a command/,
-    /topics already discussed is free/,
+    /returning to topics already discussed is likewise free/,
     /Returning to a previously discussed topic: surface its widget again/,
     /Remaining on the same topic: do not unnecessarily reload/,
-    /Outside-agenda topics preserve host approval/,
+    /Outside-agenda topics need no host permission/,
     /Track the conversational topic separately from the last confirmed room topic/,
     /in-chat widget rendering failure does not necessarily mean participants' phones failed/,
     /Never claim a transition succeeded without confirmation/,
