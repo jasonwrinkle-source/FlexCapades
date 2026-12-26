@@ -735,13 +735,14 @@
             '</select></label>' + byokHtml + '</span>';
     }
     /* Session keeps live status only (Jason,
-       2026-12-23 00:31): Discord/LiveKit selector
-       buttons duplicate Stager — removed here; voice
-       service choice's one home is Stager \u2192 Voice
-       setup. Session shows which service is live,
-       hearing/consent line, LiveKit facilitator
-       bridge. The one Join Discord button lives in
-       Discord voice setup only (00:23-00:24). */
+       2026-12-23, reaffirmed 2026-12-26 12:39):
+       Local/Discord/LiveKit selector buttons duplicate
+       Stager and confuse — removed here; voice scope
+       choice's one home is the Stager host control.
+       Session shows which service is live, hearing/
+       consent line, LiveKit facilitator bridge, and
+       Join this Discord channel when scope is Discord
+       (host and audience). */
     function voiceSessionToggleHtml(s) {
         var discordOn = roomVoiceScope(s) === "discord";
         var localOn = roomVoiceScope(s) === "local";
@@ -749,7 +750,7 @@
             'data-room-voice-session-toggle>' +
             '<span role="status" data-room-voice-service-status ' +
             'data-ui-tooltip="Voice scope for this room. ' +
-            'The host can switch it live here or in Stager ' +
+            'The host switches it live in Stager ' +
             '\u2192 Voice setup, without a new room.">' +
             (localOn ? "Local only voice"
                 : discordOn ? esc(discordStateLine())
@@ -771,7 +772,6 @@
                   'Preference stays on this device.">' +
                   (captionsOn() ? "Captions on" : "Captions") +
                   "</button>" : "") +
-            (s.role === "host" ? voiceServiceSelectorHtml() : "") +
             (discordOn ? discordJoinHtml(s) : "") +
             voiceConsentHostHtml(s) +
             ((s.role === "host" && ui._byokRelayStale)

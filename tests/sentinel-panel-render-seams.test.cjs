@@ -41,15 +41,16 @@ test("voice seam: setup full width, LiveKit header, Enable", () => {
   assert.match(html, /data-room-voice-key[^>]*style="flex:0 1 18rem;width:18rem;max-width:100%;min-width:12rem/);
   assert.match(html, /placeholder="Paste host voice key"/);
   const controls = voice.voiceHtml({ role: "host" }, "controls");
-  // Session: live status + host scope selector (Jason
-  // 2026-12-26 live switch in Stager/Session, superseding
-  // selector-out-of-Session 2026-12-23); setup/voices/BYOK
-  // stay in Stager.
+  // Session: live status only, NO duplicate scope selector
+  // (Jason 2026-12-26 12:39); Stager host control is the
+  // one switch. Setup/voices/BYOK stay in Stager.
   assert.match(controls, /data-room-voice-session-toggle/);
   assert.match(controls, /Using (Discord|LiveKit) voice/);
-  assert.match(controls, /data-room-voice-transport="local"/);
-  assert.match(controls, /data-room-voice-transport="discord"/);
-  assert.match(controls, /data-room-voice-transport="livekit"/);
+  assert.doesNotMatch(controls, /data-room-voice-transport/);
+  assert.doesNotMatch(controls, /data-room-voice-service-selector/);
+  assert.match(html, /data-room-voice-transport="local"/);
+  assert.match(html, /data-room-voice-transport="discord"/);
+  assert.match(html, /data-room-voice-transport="livekit"/);
   assert.doesNotMatch(controls, /data-room-voice-setup[ >]/);
   assert.doesNotMatch(controls, /data-room-discord-voice=/);
   assert.doesNotMatch(controls, /Shared Steward brain/);

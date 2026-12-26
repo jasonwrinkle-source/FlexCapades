@@ -186,13 +186,21 @@ assert.strictEqual(api.normalizeRoomConfig({ voice_scope: "zoom" }), null);
     !html.includes("Join this Discord channel") &&
     !html.includes("data-room-voice-transport"),
     "audience local room: status only, no controls");
-  /* Host Session: selector + join button when discord. */
+  /* Host Session: NO duplicate selector (Jason 2026-12-26
+     12:39) — Stager is the one host control; Session keeps
+     status + join button when discord. */
   gui._voiceTransport = "discord"; gui._discordInvite = invite;
   const host = { role: "host", admitted: true, me: "h1", info: {} };
   html = render.voiceHtml(host, "controls");
-  assert(html.includes('data-room-voice-transport="local"') &&
-    html.includes('data-room-voice-transport="livekit"'),
-    "host Session carries live scope selector");
+  assert(!html.includes("data-room-voice-transport") &&
+    !html.includes("data-room-voice-service-selector"),
+    "host Session has no duplicate voice-scope selector");
+  const stagerHtml = render.voiceSetupHtml(false, false, "",
+    host, false, { stager: true });
+  assert(stagerHtml.includes('data-room-voice-transport="local"') &&
+    stagerHtml.includes('data-room-voice-transport="discord"') &&
+    stagerHtml.includes('data-room-voice-transport="livekit"'),
+    "Stager host control keeps Local/Discord/LiveKit selector");
   assert(html.includes("Join this Discord channel"),
     "host Session carries Discord join button");
 
