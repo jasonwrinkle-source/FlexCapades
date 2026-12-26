@@ -570,9 +570,14 @@
         if (st.state === "checking")
             return "Checking ai-keys broker for your " +
                 name + " key\u2026";
-        if (st.state === "ok")
-            return name + " key available from your AI key" +
-                " broker (ai-keys.capades.io).";
+        if (st.state === "ok") {
+            var have = Object.keys(st.keys || {})
+                .filter(function (k) { return st.keys[k]; })
+                .map(function (k) { return core
+                    ? core.getProviderDisplayName(k) : k; });
+            return "Broker keys on this device: " +
+                (have.length ? have.join(", ") : name) +
+                " (ai-keys.capades.io)."; }
         if (st.state === "missing")
             return "No " + name + " key in your ai-keys" +
                 " broker \u2014 use Manage AI key.";
@@ -587,9 +592,10 @@
                  Date.now() - st.at < 15000)) return;
         ui._stewardByokBroker = { prov: prov,
             state: "checking", at: Date.now() };
-        var done = function (state) {
+        var done = function (state, keys) {
             ui._stewardByokBroker = { prov: prov,
-                state: state, at: Date.now() };
+                state: state, keys: keys || {},
+                at: Date.now() };
             document.querySelectorAll(
                 "[data-room-steward-byok-status]")
                 .forEach(function (el) {
@@ -604,7 +610,8 @@
         .then(function (status) {
             done(!status ? "down"
                 : status.hasKey && status.hasKey[prov]
-                ? "ok" : "missing"); })
+                ? "ok" : "missing",
+                status && status.hasKey); })
         .catch(function () { done("down"); });
     }
     function stewardModelHtml(s) {
@@ -638,7 +645,7 @@
                 ? remembered.provider
                 : (savedProv && provs.includes(savedProv)
                     ? savedProv : "gemini"));
-        if (sel === "__custom__") {
+        if (true) { /* Jason 2026-12-26: provider/model always visible, independent of facilitator bind */
             var models = core
                 ? core.PROVIDER_CONFIG[prov].defaultModels.slice()
                 : [];
@@ -678,10 +685,29 @@
             ' role="status" style="display:block">' +
             esc(stewardByokStatusText(prov)) + '</span>';
         stewardByokProbe(prov);
+        if (core && core.populateModelOptions &&
+                (prov === "openrouter" ||
+                 prov === "gemini")) {
+            setTimeout(function () {
+                document.querySelectorAll(
+                    "[data-room-steward-byok-model]")
+                .forEach(function (selEl) {
+                    var keep = selEl.value;
+                    core.populateModelOptions(selEl, "",
+                        prov).then(function () {
+                        if (keep && selEl.querySelector(
+                            'option[value="' + keep + '"]'))
+                            selEl.value = keep; }); });
+            }, 0);
+        }
         return ' <span data-room-steward-model-wrap data-room-voice-shared-controls>' +
             '<strong>Shared Steward brain</strong> ' +
             '<span data-room-voice-shared-note>Applies to ' +
-            'whichever voice service is selected.</span> ' +
+            'whichever voice service is selected. ' +
+            'Independent of the facilitator bind — a ' +
+            'ChatGPT facilitator does not change the ' +
+            'Steward brain; pick its provider and ' +
+            'model here.</span> ' +
             '<label data-ui-tooltip="Brain the voice Steward thinks with in Discord or LiveKit in this room — not the local chat AI. Inference models draw the shared LiveKit credit; BYOK generates in this browser through your ai-keys broker with its stored keys. Applies to the next Steward reply.">Steward brain ' +
             '<select data-room-steward-model>' + opts +
             '</select></label>' + byokHtml + '</span>';

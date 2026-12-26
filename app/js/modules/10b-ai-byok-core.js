@@ -56,7 +56,7 @@ window.SX.sxAiByokCore = (function() {
       linkText: "Get OpenRouter API key ↗",
       label: "Free models (rate-limited, flaky) + paid · upstream privacy varies, no-train filter on · adult story via permissive models",
       warning: "OpenRouter — one key reaches many models, including free ones. Free models are rate-limited and can be flaky or disappear; the model list here is fetched live. Upstream privacy varies by who serves the model, so every request carries a no-train/no-store provider filter (data_collection: deny) — that narrows the pool and a free model may still refuse. There is no platform ban on adult content, so permissive open models are a story lane; check the model you pick. Pick a model with at least ~200k context for a full-map prompt.",
-      defaultModels: ["openrouter/free"],
+      defaultModels: ["openrouter/free", "google/gemini-2.5-flash", "openai/gpt-4.1-mini", "anthropic/claude-sonnet-4", "meta-llama/llama-3.3-70b-instruct:free", "deepseek/deepseek-chat-v3-0324:free"],
       endpoint: "https://openrouter.ai/api/v1/chat/completions",
       modelsEndpoint: "https://openrouter.ai/api/v1/models"
     },
@@ -1242,12 +1242,33 @@ window.SX.sxInit(function initAiKeyDialog() {
     });
   }
   window.SX.sxOpenAiKeyDialog = function() {
-    core.loadSavedKey(ctx);
-    if (typeof dialog.showModal === "function") { if (!dialog.open) dialog.showModal(); }
-    else if (window.SX.sxDialog && typeof window.SX.sxDialog.open === "function") window.SX.sxDialog.open(dialog);
+    /* Jason 2026-12-26: Manage AI key in Stager did
+       nothing. Never let a status-load error or a
+       hidden ancestor swallow the open. */
+    try { core.loadSavedKey(ctx); } catch (_) {
+      window.SX.sxErrLog("10b-ai-key-dialog:load", _); }
+    try {
+      if (dialog.parentNode !== document.body)
+        document.body.appendChild(dialog);
+      if (typeof dialog.showModal === "function") {
+        if (!dialog.open) dialog.showModal();
+      } else if (window.SX.sxDialog &&
+          typeof window.SX.sxDialog.open === "function")
+        window.SX.sxDialog.open(dialog);
+      else dialog.setAttribute("open", "");
+    } catch (_) {
+      window.SX.sxErrLog("10b-ai-key-dialog:open", _);
+      try { dialog.setAttribute("open", ""); }
+      catch (e2) { window.open(
+        "https://ai-keys.capades.io/", "_blank",
+        "noopener"); }
+    }
   };
-  document.querySelectorAll(".ai-key-manage-btn").forEach(function(btn) {
-    btn.addEventListener("click", function() { window.SX.sxOpenAiKeyDialog(); });
+  document.addEventListener("click", function(ev) {
+    var t = ev.target && ev.target.closest
+      ? ev.target.closest(".ai-key-manage-btn," +
+          "[data-room-steward-byok-manage]") : null;
+    if (t) window.SX.sxOpenAiKeyDialog();
   });
   var closeBtn = document.getElementById("aiKeyCloseBtn");
   if (closeBtn) closeBtn.addEventListener("click", function() {
