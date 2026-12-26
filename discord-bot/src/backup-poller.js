@@ -293,7 +293,8 @@ export class DiscordBackupPoller {
   constructor({ config, env = process.env, fetchImpl = null,
     speak = null, sessionHandler = null, onCancel = null,
     onClaim = null, onInterrupt = null, onVoiceChoice = null,
-    onRoomChat = null,
+    onRoomChat = null, getDiscordChannels = null,
+    verifyDiscordChannel = null,
     log = (...a) => console.error(...a),
     setIntervalImpl = setInterval, clearIntervalImpl = clearInterval,
     now = () => Date.now(),
@@ -313,6 +314,11 @@ export class DiscordBackupPoller {
     // Chat sync out (bot.js posts to Discord text). Optional;
     // absent = no sync, voice/typed behavior unchanged.
     this.onRoomChat = onRoomChat;
+    // Live Discord channel catalog + 18+ NSFW channel verification.
+    this.getDiscordChannels = getDiscordChannels;
+    this.verifyDiscordChannel = verifyDiscordChannel;
+    this.lastChannelsHash = null;
+    this.lastChannelsSentAt = 0;
     this.log = log;
     this.setIntervalImpl = setIntervalImpl;
     this.clearIntervalImpl = clearIntervalImpl;
@@ -408,28 +414,53 @@ export class DiscordBackupPoller {
       answersPosted += (await this.flushTypedAnswers()).posted;
     const rependIds = this.dueRependIds();
     const askAcks = [...this.pendingTypedAskAcks];
+    let discordChannelsPayload = null;
+    let discordChannelsHash = null;
+    if (typeof this.getDiscordChannels === 'function') {
+      try {
+        const list = this.getDiscordChannels();
+        if (Array.isArray(list) && list.length) {
+          const hash = JSON.stringify(list);
+          if (hash !== this.lastChannelsHash ||
+              this.now() - this.lastChannelsSentAt >= 60000) {
+            discordChannelsPayload = list;
+            discordChannelsHash = hash;
+          }
+        }
+      } catch (e) {
+        this.log('discord_backup_channels_list_failed',
+          String(e?.message || e));
+      }
+    }
     let j;
     try {
+      const bodyObj = {
+        action: 'assignment_poll',
+        worker_kind: 'discord', // claims transport=discord only
+        worker_key: this.config.workerKey,
+        worker_id: this.config.workerId,
+        since: this.since,
+        since_ms: this.sinceMs,
+        running_assignment_ids: this.runningAssignmentIds(),
+        repend_assignment_ids: rependIds,
+        typed_ask_acks: askAcks,
+      };
+      if (discordChannelsPayload)
+        bodyObj.discord_channels = discordChannelsPayload;
       const r = await this.fetchImpl(this.config.url, {
         method: 'POST',
         headers: { 'content-type': 'application/json' },
-        body: JSON.stringify({
-          action: 'assignment_poll',
-          worker_kind: 'discord', // claims transport=discord only
-          worker_key: this.config.workerKey,
-          worker_id: this.config.workerId,
-          since: this.since,
-          since_ms: this.sinceMs,
-          running_assignment_ids: this.runningAssignmentIds(),
-          repend_assignment_ids: rependIds,
-          typed_ask_acks: askAcks,
-        }),
+        body: JSON.stringify(bodyObj),
         signal: AbortSignal.timeout?.(5000),
       });
       if (!r.ok) throw new Error('assignment_poll_http_' + r.status);
       j = await r.json().catch(() => null);
       if (!j || j.ok !== true || !Array.isArray(j.assignments))
         throw new Error('assignment_poll_bad_shape');
+      if (discordChannelsHash) {
+        this.lastChannelsHash = discordChannelsHash;
+        this.lastChannelsSentAt = this.now();
+      }
     } catch (e) {
       for (const id of rependIds) this.queueRepend(id);
       throw e; // sessions untouched; next tick retries, heartbeat resumes
@@ -536,11 +567,49 @@ export class DiscordBackupPoller {
         'reason:bad_scope');
       return { skipped: true };
     }
+    let isVanilla = true;
     try {
       assertVanillaRoom({ skin: String(a.skin) });
-    } catch (e) {
-      this.log('discord_backup_refused', a.room, a.scope, e.message);
-      return { skipped: true }; // vanilla law: never claim, never re-pend
+    } catch {
+      isVanilla = false;
+    }
+    let verifiedChannelId = a.discord_channel_id
+      ? String(a.discord_channel_id).trim() : null;
+    let nsfwChannelVerified = false;
+    if (!isVanilla) {
+      // Adult (sex*) maps: ONLY allowed on whole/group Discord
+      // assignments when the bot independently verifies the target
+      // Discord channel is age-restricted (nsfw === true).
+      if (String(a.scope).startsWith('private-') ||
+          typeof this.verifyDiscordChannel !== 'function') {
+        this.log('discord_backup_refused', a.room, a.scope,
+          'vanilla_law_sex_map_refused');
+        return { skipped: true };
+      }
+      const check = await this.verifyDiscordChannel({
+        room: a.room, scope: a.scope, skin: a.skin,
+        discordChannelId: verifiedChannelId,
+      });
+      if (!check || check.ok !== true || check.nsfw !== true ||
+          !check.channelId) {
+        this.log('discord_backup_refused', a.room, a.scope,
+          check?.reason || 'discord_nsfw_channel_required');
+        return { skipped: true };
+      }
+      verifiedChannelId = String(check.channelId);
+      nsfwChannelVerified = true;
+    } else if (verifiedChannelId &&
+        typeof this.verifyDiscordChannel === 'function') {
+      const check = await this.verifyDiscordChannel({
+        room: a.room, scope: a.scope, skin: a.skin,
+        discordChannelId: verifiedChannelId,
+      });
+      if (!check || check.ok !== true || check.nsfw === true) {
+        this.log('discord_backup_refused', a.room, a.scope,
+          check?.reason || 'discord_vanilla_channel_required');
+        return { skipped: true };
+      }
+      verifiedChannelId = String(check.channelId);
     }
     const key = this.key(a.room, a.scope);
     let ctx = this.sessions.get(key);
@@ -548,6 +617,8 @@ export class DiscordBackupPoller {
     if (fresh) {
       ctx = {
         room: a.room, scope: a.scope, skin: a.skin,
+        discordChannelId: verifiedChannelId,
+        nsfwChannelVerified,
         assignmentId: a.assignment_id || null,
         sessionId: a.session_id || null,
         seats: {}, mcpBinding: a.mcp_binding || null,
@@ -571,6 +642,8 @@ export class DiscordBackupPoller {
       this.sessions.set(key, ctx);
       this.log('discord_backup_claimed', key,
         'room:' + ctx.room, 'scope:' + ctx.scope,
+        'channel_id:' + (ctx.discordChannelId || 'default'),
+        'nsfw_verified:' + ctx.nsfwChannelVerified,
         'session:' + (ctx.sessionId ? 'set' : 'MISSING'),
         ctx.assignmentId || 'no-assignment-id');
       ctx.joinState = 'unjoined';
@@ -579,7 +652,13 @@ export class DiscordBackupPoller {
       this.emitDiscordState(ctx, 'claimed');
     } else if (a.assignment_id) {
       ctx.assignmentId = a.assignment_id; // re-claim: heartbeat new id
-      if (ctx.joinState === 'joined') {
+      if (verifiedChannelId && verifiedChannelId !== ctx.discordChannelId) {
+        ctx.discordChannelId = verifiedChannelId;
+        ctx.nsfwChannelVerified = nsfwChannelVerified;
+        ctx.joinState = 'unjoined';
+        ctx.nextJoinRetryAt = 0;
+        ctx.discordInvite = null;
+      } else if (ctx.joinState === 'joined') {
         if (ctx.discordInvite?.url) {
           this.queueExternalAnswer(ctx, {
             id: 'discord-invite-' + ctx.room + '-' +
@@ -733,6 +812,40 @@ export class DiscordBackupPoller {
         if (!e.session_id && e.room === ctx.room &&
             e.scope === ctx.scope)
           e.session_id = p.session_id;
+    }
+    if (p.discord_channel_id) {
+      const nextChan = String(p.discord_channel_id).trim();
+      if (nextChan && nextChan !== ctx.discordChannelId) {
+        let allowed = true;
+        let resolvedId = nextChan;
+        if (typeof this.verifyDiscordChannel === 'function') {
+          const check = await this.verifyDiscordChannel({
+            room: ctx.room, scope: ctx.scope, skin: ctx.skin,
+            discordChannelId: nextChan,
+          });
+          const wantsNsfw = ctx.nsfwChannelVerified === true;
+          if (!check || check.ok !== true ||
+              (wantsNsfw ? check.nsfw !== true : check.nsfw === true)) {
+            allowed = false;
+            this.log('discord_backup_channel_switch_refused',
+              ctx.room, ctx.scope, 'target:' + nextChan,
+              check?.reason || 'channel_policy_mismatch');
+          } else {
+            resolvedId = String(check.channelId || nextChan);
+          }
+        }
+        if (allowed && resolvedId !== ctx.discordChannelId) {
+          this.log('discord_backup_channel_switching',
+            ctx.room, ctx.scope,
+            'from:' + (ctx.discordChannelId || 'default'),
+            'to:' + resolvedId);
+          ctx.discordChannelId = resolvedId;
+          ctx.discordInvite = null;
+          ctx.joinState = 'unjoined';
+          ctx.nextJoinRetryAt = 0;
+          this.kickJoin(ctx);
+        }
+      }
     }
     if (p.seats && typeof p.seats === 'object')
       ctx.seats = cleanSeats(p.seats);

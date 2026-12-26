@@ -686,6 +686,12 @@ async function ensureVoiceConnectionLocked(channel, { forceNew = false } = {}) {
       !(recording && recording.session.channelId === channel.id)) {
     console.log('discord voice connection force-rejoin in', channel.name);
     existing.destroy();
+  } else if (existing &&
+      existing.joinConfig.channelId !== channel.id &&
+      existing.state.status !== VoiceConnectionStatus.Destroyed &&
+      !(recording && recording.session.channelId === existing.joinConfig.channelId)) {
+    console.log('discord voice connection switching channel to', channel.name);
+    existing.destroy();
   }
   const started = Date.now();
   console.log('discord voice joining', channel.name,
@@ -1413,7 +1419,33 @@ async function resolveChatSyncChannel(voiceChannel) {
       'reason:missing_channel (no voice guild yet)');
     return null;
   }
+  // Hard 18+ chat isolation (Jason 2026-12-26): when the active
+  // voice channel is age-restricted (nsfw === true), chat sync
+  // stays strictly inside that 18+ voice channel's own integrated
+  // chat — NEVER #general or any non-18+ text channel.
+  if (voiceChannel?.nsfw === true) {
+    const perms = guild.members.me &&
+      voiceChannel.permissionsFor?.(guild.members.me);
+    if (!voiceChannel.isTextBased?.() ||
+        typeof voiceChannel.send !== 'function' ||
+        !perms?.has(PermissionFlagsBits.ViewChannel) ||
+        !perms?.has(PermissionFlagsBits.SendMessages)) {
+      chatSyncChannel = null;
+      logChatSyncState('unavailable:nsfw_permissions:' + voiceChannel.id,
+        'reason:nsfw_channel_chat_unavailable (bot needs View + Send ' +
+        `in 18+ channel #${voiceChannel.name})`);
+      return null;
+    }
+    chatSyncChannel = voiceChannel;
+    logChatSyncState('ready:nsfw:' + voiceChannel.id,
+      'channel:' + voiceChannel.name,
+      'nsfw_isolated:true',
+      'channel_id_tail:' + String(voiceChannel.id).slice(-4),
+      'guild_id_tail:' + String(guild.id).slice(-4));
+    return voiceChannel;
+  }
   if (chatSyncChannel &&
+      chatSyncChannel.nsfw !== true &&
       client.channels.cache.get(chatSyncChannel.id) ===
         chatSyncChannel &&
       chatSyncChannel.guildId === guild.id)
@@ -1490,12 +1522,16 @@ async function resolveChatSyncChannel(voiceChannel) {
 async function flushSyncBatch(lines) {
   const content = lines.join('\n').slice(0, 1900);
   if (!content) return;
-  const channel = chatSyncChannel ||
-    await resolveChatSyncChannel(backupChannel);
+  const channel = backupChannel?.nsfw === true
+    ? backupChannel
+    : (chatSyncChannel || await resolveChatSyncChannel(backupChannel));
   // ONE silent destination (voice chat preferred): the
   // old both-channels post doubled every mirror and its
   // notification ping (Jason 2026-12-23 12:52).
-  const dest = pickSyncDestination(channel, backupChannel);
+  // For 18+ voice channels, NEVER fall back to a non-18+ text channel.
+  const dest = backupChannel?.nsfw === true
+    ? (typeof backupChannel.send === 'function' ? backupChannel : null)
+    : pickSyncDestination(channel, backupChannel);
   if (!dest) return; // unavailable already logged
   if (!chatSyncOutLimiter.allow()) {
     console.error('discord_chat_sync_out_dropped',
@@ -1575,10 +1611,11 @@ async function replayUnheardLines(reason) {
     replayingUnheard = false;
   }
 }
-async function resolveBackupChannel(config) {
-  if (backupChannel &&
-      client.channels.cache.get(backupChannel.id) === backupChannel)
-    return backupChannel;
+let defaultBackupChannel = null;
+async function resolveDefaultBackupChannel(config) {
+  if (defaultBackupChannel &&
+      client.channels.cache.get(defaultBackupChannel.id) === defaultBackupChannel)
+    return defaultBackupChannel;
   let channel = null;
   if (config.channelId) {
     channel = client.channels.cache.get(config.channelId) ||
@@ -1592,11 +1629,114 @@ async function resolveBackupChannel(config) {
       : null;
   }
   if (!isSpeakableChannel(channel)) {
-    backupChannel = null;
+    defaultBackupChannel = null;
     throw new Error('discord_backup_channel_not_found: check ' +
       'DISCORD_VOICE_CHANNEL_ID (or guild + channel name) and that ' +
       'the bot is in that server with Connect + Speak there');
   }
+  defaultBackupChannel = channel;
+  return channel;
+}
+function listDiscordVoiceChannels(config) {
+  const guild = defaultBackupChannel?.guild || backupChannel?.guild ||
+    (config.guildId ? client.guilds.cache.get(config.guildId) : null) ||
+    (config.guildName ? client.guilds.cache.find(g => g.name === config.guildName) : null) ||
+    client.guilds.cache.first();
+  if (!guild) return [];
+  const me = guild.members.me;
+  const defaultId = defaultBackupChannel?.id || config.channelId || null;
+  const out = [];
+  for (const ch of guild.channels.cache.values()) {
+    if (!isSpeakableChannel(ch)) continue;
+    const perms = me && ch.permissionsFor?.(me);
+    if (perms && (!perms.has(PermissionFlagsBits.ViewChannel) ||
+        !perms.has(PermissionFlagsBits.Connect))) continue;
+    out.push({
+      id: String(ch.id),
+      guild_id: String(guild.id),
+      guild_name: String(guild.name || ''),
+      name: String(ch.name || ''),
+      kind: isStageChannel(ch) ? 'stage' : 'voice',
+      nsfw: ch.nsfw === true,
+      position: Number(ch.rawPosition ?? ch.position ?? 0),
+      category: String(ch.parent?.name || ''),
+      default: defaultId ? ch.id === defaultId
+        : (!ch.nsfw && ch.name.toLowerCase() === 'general'),
+    });
+  }
+  out.sort((a, b) =>
+    (b.default ? 1 : 0) - (a.default ? 1 : 0) ||
+    (a.nsfw ? 1 : 0) - (b.nsfw ? 1 : 0) ||
+    (a.position - b.position) ||
+    a.name.localeCompare(b.name));
+  return out;
+}
+async function verifyDiscordChannelForCtx(config, ctx) {
+  let isVanilla = true;
+  try {
+    assertVanillaRoom({ skin: String(ctx?.skin || '') });
+  } catch {
+    isVanilla = false;
+  }
+  const baseChannel = await resolveDefaultBackupChannel(config).catch(() => null);
+  const guild = baseChannel?.guild ||
+    (config.guildId ? client.guilds.cache.get(config.guildId) : null) ||
+    (config.guildName ? client.guilds.cache.find(g => g.name === config.guildName) : null) ||
+    client.guilds.cache.first();
+  if (!guild) return { ok: false, reason: 'discord_guild_not_found' };
+  const requestedId = ctx?.discordChannelId
+    ? String(ctx.discordChannelId).trim() : null;
+  let channel = null;
+  if (requestedId) {
+    channel = guild.channels.cache.get(requestedId) ||
+      await client.channels.fetch(requestedId).catch(() => null);
+    if (!channel || channel.guildId !== guild.id || !isSpeakableChannel(channel))
+      return { ok: false, reason: 'discord_channel_not_found' };
+    if (!isVanilla && channel.nsfw !== true)
+      return { ok: false, reason: 'discord_nsfw_channel_required' };
+    if (isVanilla && channel.nsfw === true)
+      return { ok: false, reason: 'discord_vanilla_channel_required' };
+  } else if (!isVanilla) {
+    const speakableNsfw = [...guild.channels.cache.values()]
+      .filter(c => isSpeakableChannel(c) && c.nsfw === true);
+    channel = speakableNsfw.find(c => !isStageChannel(c)) ||
+      speakableNsfw[0] || null;
+    if (!channel)
+      return { ok: false, reason: 'discord_nsfw_channel_unavailable' };
+  } else {
+    channel = baseChannel;
+    if (!channel || channel.nsfw === true)
+      return { ok: false, reason: 'discord_vanilla_channel_required' };
+  }
+  const perms = channel.permissionsFor?.(client.user);
+  if (perms && (!perms.has('Connect') || !perms.has('Speak'))) {
+    return { ok: false, reason: 'discord_missing_permission' };
+  }
+  return { ok: true, channelId: String(channel.id),
+    channel, nsfw: channel.nsfw === true };
+}
+async function resolveBackupChannel(config, ctx = null) {
+  if (ctx) {
+    const res = await verifyDiscordChannelForCtx(config, ctx);
+    if (!res.ok || !res.channel) {
+      throw new Error(res.reason || 'discord_backup_channel_refused');
+    }
+    const channel = res.channel;
+    if (backupChannel?.id !== channel.id) {
+      console.log('discord backup channel:', channel.name,
+        `id:${channel.id}`, 'guild:' + (channel.guild?.name || '?'),
+        channel.nsfw ? '(18+ nsfw)' : '(vanilla)',
+        isStageChannel(channel)
+          ? '(stage — bot must be unsuppressed to speaker to be heard)'
+          : '(voice)');
+    }
+    backupChannel = channel;
+    return channel;
+  }
+  if (backupChannel &&
+      client.channels.cache.get(backupChannel.id) === backupChannel)
+    return backupChannel;
+  const channel = await resolveDefaultBackupChannel(config);
   if (backupChannel?.id !== channel.id)
     console.log('discord backup channel:', channel.name,
       `id:${channel.id}`, 'guild:' + (channel.guild?.name || '?'),
@@ -1606,8 +1746,8 @@ async function resolveBackupChannel(config) {
   backupChannel = channel;
   return channel;
 }
-async function joinBackupChannel(config) {
-  const channel = await resolveBackupChannel(config);
+async function joinBackupChannel(config, ctx = null) {
+  const channel = await resolveBackupChannel(config, ctx);
   const perms = channel.permissionsFor?.(client.user);
   if (perms) {
     const missing = [];
@@ -1624,8 +1764,10 @@ async function joinBackupChannel(config) {
     console.error('discord_hearing_attach_failed', channel.name,
       'joined but hearing NOT attached; state relayed to app');
   startReceiverWatchdog();
-  if (hearingEnabled() && !joinBackupChannel.noticed) {
-    joinBackupChannel.noticed = true;
+  if (!joinBackupChannel.noticedChannels)
+    joinBackupChannel.noticedChannels = new Set();
+  if (hearingEnabled() && !joinBackupChannel.noticedChannels.has(channel.id)) {
+    joinBackupChannel.noticedChannels.add(channel.id);
     await channel.send('🎧 Steward is listening in this channel ' +
       'while the Capades room is live — speech is transcribed ' +
       'locally on the host PC (not recorded) so the facilitator ' +
@@ -1809,7 +1951,7 @@ async function startDiscordBackup() {
     };
     let channel;
     try {
-      channel = await resolveBackupChannel(config);
+      channel = await resolveBackupChannel(config, opts.ctx || null);
     } catch (e) {
       console.error('discord_backup_speak_no_channel:', e.message);
       stash(String(text), 'no_channel');
@@ -2028,15 +2170,18 @@ async function startDiscordBackup() {
   backupPoller = new DiscordBackupPoller({
     config,
     // Poller speak contract: (chunk, ctx, {voice}).
-    speak: (text, ctx, opts) => speakBackup(text, opts),
+    speak: (text, ctx, opts) => speakBackup(text, { ...opts, ctx }),
     onInterrupt: reason => interruptSpeech(reason),
     onVoiceChoice: choice => setPickedVoices(choice),
     onRoomChat: line => syncRoomChatToDiscord(line),
+    getDiscordChannels: () => listDiscordVoiceChannels(config),
+    verifyDiscordChannel: ctx => verifyDiscordChannelForCtx(config, ctx),
     sessionHandler,
     onClaim: async ctx => {
       console.log('discord_chat_sync_claim',
-        'room:' + ctx.room, 'scope:' + ctx.scope);
-      const joined = await joinBackupChannel(config);
+        'room:' + ctx.room, 'scope:' + ctx.scope,
+        'channel_id:' + (ctx.discordChannelId || 'default'));
+      const joined = await joinBackupChannel(config, ctx);
       const channel = backupChannel;
       // Re-resolve chat sync on claim: a channel created or
       // permissions fixed since startup picks up here (log
@@ -2160,9 +2305,12 @@ client.on('messageCreate', async msg => {
     // channel's integrated chat (live 2026-12-23 00:50:
     // Jason typed in General voice chat, handler matched
     // only #general text id, silent drop, never reached
-    // the app). Every other gate logs its reason + counts.
-    const inSync = isSyncChannel(msg.channelId,
-      chatSyncChannel?.id, backupChannel?.id);
+    // the app). For 18+ voice channels, strictly isolate
+    // inbound chat sync to that 18+ channel's own chat.
+    const inSync = backupChannel?.nsfw === true
+      ? msg.channelId === backupChannel.id
+      : isSyncChannel(msg.channelId,
+          chatSyncChannel?.id, backupChannel?.id);
     if (!inSync) return;
     chatSyncCounts.received += 1;
     const where = 'channel:' +

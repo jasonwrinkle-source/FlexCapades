@@ -105,6 +105,7 @@
         var setupVoice = deps.setupVoice;
         var setVoiceTransport = deps.setVoiceTransport;
         var setDiscordVoiceChoice = deps.setDiscordVoiceChoice;
+        var setDiscordChannelChoice = deps.setDiscordChannelChoice;
         var setLivekitVoiceChoice = deps.setLivekitVoiceChoice;
         var shareCarrybackThemes = deps.shareCarrybackThemes;
         var signalUndiscussedReasons = deps.signalUndiscussedReasons;
@@ -609,6 +610,15 @@
                 var root = stagerRoot(ev);
                 var t = ev.target;
                 if (!root || !t || !t.matches) return;
+                if (t.matches("[data-room-discord-channel]")) {
+                    if (typeof setDiscordChannelChoice === "function")
+                        setDiscordChannelChoice(t.value, ui.session);
+                    var chanLabel = t.options && t.selectedIndex >= 0
+                        ? t.options[t.selectedIndex].text : t.value;
+                    stagerStatus("Discord room: " + chanLabel +
+                        " — bot will join there.");
+                    return;
+                }
                 if (t.matches("[data-room-discord-voice]")) {
                     var role = t.getAttribute(
                         "data-room-discord-voice");
@@ -1781,6 +1791,15 @@
                 var fresh = document.querySelector(
                     "[data-room-facilitator-text]");
                 if (fresh && draft) fresh.value = draft;
+                return;
+            }
+            if (t.matches("[data-room-discord-channel]")) {
+                if (typeof setDiscordChannelChoice === "function")
+                    setDiscordChannelChoice(t.value, ui.session);
+                var cardChanLabel = t.options && t.selectedIndex >= 0
+                    ? t.options[t.selectedIndex].text : t.value;
+                status("Discord room: " + cardChanLabel +
+                    " — bot will join there.");
                 return;
             }
             if (t.matches("[data-room-discord-voice]")) {

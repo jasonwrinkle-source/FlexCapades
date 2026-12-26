@@ -119,6 +119,7 @@ export function createStewardSessionHandler({
       session: null, progress: null };
     const session = new core.FacilitatorSession({
       room: ctx.room, scope: ctx.scope, skin: ctx.skin,
+      allowAdultNsfwChannel: ctx.nsfwChannelVerified === true,
       mcp,
       mcpBinding: ctx.mcpBinding || null,
       // NOT CAPADES_ROOM_URL: in discord-bot that env is the room

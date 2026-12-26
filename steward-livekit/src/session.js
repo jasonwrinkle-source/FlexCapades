@@ -53,11 +53,14 @@ class Degrade extends Error {
   constructor(stage, cause) { super("degrade:" + stage);
     this.stage = stage; this.cause = cause; this.degrade = true; }
 }
-function assertVanilla(skin) {
+function assertValidSkin(skin) {
   /* Verified, never assumed: an unstated or malformed skin is not
-     vanilla by default in any path that reaches this check. */
+     allowed in any path that reaches this check. */
   if (!skin || !/^[a-z0-9][a-z0-9_-]{0,63}$/i.test(String(skin)))
     throw new Error("vanilla_law_skin_unverified");
+}
+function assertVanilla(skin) {
+  assertValidSkin(skin);
   const id = String(skin).toLowerCase();
   if (SEX_SKIN.test(id) || id === "sexcapades" || id === "sex")
     throw new Error("vanilla_law_sex_map_refused");
@@ -67,13 +70,18 @@ class FacilitatorSession {
     caps = {}, now = () => Date.now(), speak = null,
     mcpBinding = null, roomUrl = "https://capades.io/mcp/room.php",
     fetchImpl = null, log = () => {}, sessionId = null,
-    announced = false }) {
+    announced = false, allowAdultNsfwChannel = false }) {
     if (!room) throw new Error("missing_room");
     if (!/^(whole|group-[A-Za-z0-9_.:-]{1,40}|private-[A-Za-z0-9_.:-]{1,64})$/
         .test(scope || "")) throw new Error("bad_scope");
     this.private = String(scope).startsWith("private-");
     this.ownerSeat = this.private ? "seat-" + String(scope).slice(8) : null;
-    assertVanilla(skin);
+    if (allowAdultNsfwChannel === true) {
+      if (this.private) throw new Error("vanilla_law_sex_map_refused");
+      assertValidSkin(skin);
+    } else {
+      assertVanilla(skin);
+    }
     Object.assign(this, { room, scope, skin, mcp, stt, tts, now, speak, log });
     /* BYOK brain (Jason 2026-12-22): choice byok:<provider>:<model>
        generates in the HOST browser through the ai-keys broker —

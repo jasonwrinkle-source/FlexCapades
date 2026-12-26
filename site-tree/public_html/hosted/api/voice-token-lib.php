@@ -331,9 +331,12 @@ function isPairScope($scope) {
     return is_string($scope)
         && preg_match('/^pair-[a-f0-9]{32}$/', $scope) === 1;
 }
-function isVanillaSkin($skin) {
+function isValidSkinId($skin) {
     return is_string($skin)
-        && preg_match('/^[a-z0-9][a-z0-9_-]{0,63}$/', $skin)
+        && preg_match('/^[a-z0-9][a-z0-9_-]{0,63}$/', $skin) === 1;
+}
+function isVanillaSkin($skin) {
+    return isValidSkinId($skin)
         && !preg_match('/(^|[-_])(sex|kink|fetish|erotic|adult|nsfw|porn)/', $skin)
         && $skin !== 'sexcapades' && $skin !== 'sex';
 }
@@ -342,6 +345,156 @@ function vanillaSkinOrFail($skin) {
         vfail(403, 'Sage voice is not available for this map.',
             ['code' => 'vanilla_law_refused']);
     }
+}
+/* Discord room picker & 18+ NSFW channel gate (Jason 2026-12-26):
+   The local Discord bot syncs its live guild voice/stage channels
+   into voice_discord_channels on assignment_poll. Vanilla maps may
+   only use non-18+ (nsfw=0) channels (default: General); adult
+   maps (e.g. sexcapades) may ONLY use Discord transport and ONLY a
+   verified 18+ (nsfw=1) channel (default: nsfw-voice). LiveKit and
+   private voice remain strictly vanilla-only. */
+function cleanDiscordChannelId($v) {
+    if (!is_string($v) && !is_int($v)) return null;
+    $s = trim((string)$v);
+    return preg_match('/^[0-9]{15,24}$/', $s) ? $s : null;
+}
+function syncDiscordChannels($db, $channels, $now) {
+    if (!is_array($channels)) return 0;
+    $kept = [];
+    foreach (array_slice($channels, 0, 100) as $ch) {
+        if (!is_array($ch)) continue;
+        $cid = cleanDiscordChannelId($ch['id'] ?? $ch['channel_id'] ?? null);
+        $name = substr(trim((string)($ch['name'] ?? '')), 0, 100);
+        if ($cid === null || $name === '') continue;
+        $gid = cleanDiscordChannelId($ch['guild_id'] ?? null) ?? '';
+        $gname = substr(trim((string)($ch['guild_name'] ?? '')), 0, 100);
+        $kind = strtolower(trim((string)($ch['kind'] ?? 'voice'))) === 'stage'
+            ? 'stage' : 'voice';
+        $nsfw = !empty($ch['nsfw']) ? 1 : 0;
+        $pos = intval($ch['position'] ?? 0);
+        $cat = substr(trim((string)($ch['category'] ?? '')), 0, 100);
+        $isDef = (!empty($ch['default']) || !empty($ch['is_default'])) ? 1 : 0;
+        $stmt = $db->prepare('INSERT INTO voice_discord_channels
+            (channel_id, guild_id, guild_name, name, kind, nsfw,
+             position, category, is_default, updated_at)
+            VALUES (:cid, :gid, :gname, :name, :kind, :nsfw,
+             :pos, :cat, :isdef, :now)
+            ON CONFLICT(channel_id) DO UPDATE SET
+            guild_id = excluded.guild_id,
+            guild_name = excluded.guild_name,
+            name = excluded.name,
+            kind = excluded.kind,
+            nsfw = excluded.nsfw,
+            position = excluded.position,
+            category = excluded.category,
+            is_default = excluded.is_default,
+            updated_at = excluded.updated_at');
+        $stmt->bindValue(':cid', $cid, SQLITE3_TEXT);
+        $stmt->bindValue(':gid', $gid, SQLITE3_TEXT);
+        $stmt->bindValue(':gname', $gname, SQLITE3_TEXT);
+        $stmt->bindValue(':name', $name, SQLITE3_TEXT);
+        $stmt->bindValue(':kind', $kind, SQLITE3_TEXT);
+        $stmt->bindValue(':nsfw', $nsfw, SQLITE3_INTEGER);
+        $stmt->bindValue(':pos', $pos, SQLITE3_INTEGER);
+        $stmt->bindValue(':cat', $cat, SQLITE3_TEXT);
+        $stmt->bindValue(':isdef', $isDef, SQLITE3_INTEGER);
+        $stmt->bindValue(':now', $now, SQLITE3_INTEGER);
+        $stmt->execute();
+        $kept[] = $cid;
+    }
+    if (count($kept) > 0) {
+        $in = "'" . implode("','", $kept) . "'";
+        $db->exec("DELETE FROM voice_discord_channels WHERE channel_id NOT IN ($in)");
+    }
+    return count($kept);
+}
+function listDiscordChannels($db, $now) {
+    $channels = [];
+    $defaultVanillaId = null;
+    $fallbackVanillaVoice = null;
+    $fallbackVanillaAny = null;
+    $defaultNsfwVoice = null;
+    $fallbackNsfwAny = null;
+    $maxUpdated = 0;
+    $res = $db->query('SELECT channel_id, guild_id, guild_name, name,
+        kind, nsfw, position, category, is_default, updated_at
+        FROM voice_discord_channels
+        ORDER BY is_default DESC, position ASC, LOWER(name) ASC');
+    while ($res && ($row = $res->fetchArray(SQLITE3_ASSOC))) {
+        $nsfw = intval($row['nsfw']) === 1;
+        $isDef = intval($row['is_default']) === 1;
+        $kind = ($row['kind'] ?? 'voice') === 'stage' ? 'stage' : 'voice';
+        $upd = intval($row['updated_at'] ?? 0);
+        if ($upd > $maxUpdated) $maxUpdated = $upd;
+        $entry = [
+            'id' => (string)$row['channel_id'],
+            'guild_id' => (string)$row['guild_id'],
+            'guild_name' => (string)$row['guild_name'],
+            'name' => (string)$row['name'],
+            'kind' => $kind,
+            'nsfw' => $nsfw,
+            'position' => intval($row['position']),
+            'category' => (string)$row['category'],
+            'default' => $isDef,
+        ];
+        $channels[] = $entry;
+        if (!$nsfw) {
+            if ($isDef && $defaultVanillaId === null) $defaultVanillaId = $entry['id'];
+            if ($kind === 'voice' && $fallbackVanillaVoice === null) $fallbackVanillaVoice = $entry['id'];
+            if ($fallbackVanillaAny === null) $fallbackVanillaAny = $entry['id'];
+        } else {
+            if ($kind === 'voice' && $defaultNsfwVoice === null) $defaultNsfwVoice = $entry['id'];
+            if ($fallbackNsfwAny === null) $fallbackNsfwAny = $entry['id'];
+        }
+    }
+    return [
+        'channels' => $channels,
+        'default_vanilla_id' => $defaultVanillaId ?? $fallbackVanillaVoice ?? $fallbackVanillaAny,
+        'default_nsfw_id' => $defaultNsfwVoice ?? $fallbackNsfwAny,
+        'worker_fresh' => ($maxUpdated > 0 && $maxUpdated >= $now - 300),
+    ];
+}
+function resolveDiscordChannelForSkin($db, $skin, $requestedId, $now) {
+    $skin = strtolower(trim((string)$skin));
+    if (!isValidSkinId($skin)) {
+        vanillaSkinOrFail($skin);
+    }
+    $catalog = listDiscordChannels($db, $now);
+    $byId = [];
+    foreach ($catalog['channels'] as $ch) {
+        $byId[$ch['id']] = $ch;
+    }
+    if (isVanillaSkin($skin)) {
+        if ($requestedId !== null) {
+            if (isset($byId[$requestedId])) {
+                if ($byId[$requestedId]['nsfw'] === true) {
+                    vfail(403, 'Vanilla maps cannot use an 18+ Discord channel.',
+                        ['code' => 'discord_vanilla_channel_required']);
+                }
+                return $requestedId;
+            }
+            if (count($byId) > 0) {
+                vfail(400, 'Selected Discord voice channel is not available.',
+                    ['code' => 'discord_channel_not_found']);
+            }
+            return $requestedId;
+        }
+        return $catalog['default_vanilla_id'];
+    }
+    if ($requestedId !== null) {
+        if (!isset($byId[$requestedId]) || $byId[$requestedId]['nsfw'] !== true) {
+            vfail(403, 'Adult maps can only use an 18+ (age-restricted) Discord voice channel.',
+                ['code' => 'vanilla_law_refused',
+                 'reason' => 'discord_nsfw_channel_required']);
+        }
+        return $requestedId;
+    }
+    if ($catalog['default_nsfw_id'] !== null) {
+        return $catalog['default_nsfw_id'];
+    }
+    vfail(403, 'Facilitator voice on adult maps requires an 18+ (age-restricted) Discord voice channel.',
+        ['code' => 'vanilla_law_refused',
+         'reason' => 'discord_nsfw_channel_unavailable']);
 }
 /* Record host-authenticated room gate state. $cleanSeats is
    cleanSeatConsent() output keyed seat-<id>. A transition to

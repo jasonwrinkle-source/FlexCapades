@@ -302,15 +302,128 @@
        their own — answered from "none set yet" forever.
        Empty strings are explicit: no bound topic clears
        any stale topic worker-side. */
+    function isAdultMapSkin(s) {
+        var skin = syncSkinOf(s);
+        return /^[a-z0-9][a-z0-9_-]{0,63}$/.test(skin) &&
+            (/(^|[-_])(sex|kink|fetish|erotic|adult|nsfw|porn)/.test(skin) ||
+                skin === "sexcapades" || skin === "sex");
+    }
+    function discordVoiceAllowed(s) {
+        return voiceConsentVanillaOk(s) || isAdultMapSkin(s);
+    }
+    /* Live Discord voice/stage room picker (Jason 2026-12-26):
+       populated from voice-token.php action=discord_channels
+       (synced by the local bot from the Discord guild).
+       Vanilla maps show non-18+ channels only (default General);
+       SexCapades/adult maps show 18+ (nsfw) channels only
+       (default nsfw-voice). Stage channels (e.g. townhall-indabas)
+       are included and labeled (Stage). */
+    function fetchDiscordChannels(s, opts) {
+        opts = opts || {};
+        if (ui._discordChannelsInFlight) return ui._discordChannelsInFlight;
+        var cur = ui._discordChannels;
+        if (!opts.force && cur && Date.now() - (cur.at || 0) < 30000)
+            return Promise.resolve(cur);
+        if (typeof voicePost !== "function")
+            return Promise.resolve(cur || null);
+        ui._discordChannelsInFlight = voicePost(s || ui.session, {
+            action: "discord_channels",
+            skin: syncSkinOf(s || ui.session)
+        }, 4000).then(function (res) {
+            if (!res || !res.ok || !Array.isArray(res.channels))
+                return ui._discordChannels || null;
+            var prevJson = JSON.stringify(
+                (ui._discordChannels && ui._discordChannels.channels) || []);
+            var next = {
+                channels: res.channels,
+                defaultVanillaId: res.default_vanilla_id || null,
+                defaultNsfwId: res.default_nsfw_id || null,
+                workerFresh: !!res.worker_fresh,
+                at: Date.now()
+            };
+            ui._discordChannels = next;
+            if (prevJson !== JSON.stringify(res.channels) &&
+                    typeof renderLive === "function") {
+                renderLive(true);
+            }
+            return next;
+        }).catch(function () {
+            return ui._discordChannels || null;
+        }).finally(function () {
+            ui._discordChannelsInFlight = null;
+        });
+        return ui._discordChannelsInFlight;
+    }
+    function discordChannelsForRoom(s) {
+        var list = (ui._discordChannels &&
+            Array.isArray(ui._discordChannels.channels))
+            ? ui._discordChannels.channels : [];
+        var adult = isAdultMapSkin(s);
+        return list.filter(function (c) {
+            if (!c || !c.id || !c.name) return false;
+            return adult ? c.nsfw === true : c.nsfw !== true;
+        });
+    }
+    function discordChannelChoice(s) {
+        var adult = isAdultMapSkin(s);
+        var key = adult ? "sxDiscordChannelNsfw"
+            : "sxDiscordChannelVanilla";
+        var saved = "";
+        try {
+            var v = String(sxLocalStore().get(key) || "").trim();
+            if (/^[0-9]{15,24}$/.test(v)) saved = v;
+        } catch (e) { /* memory/default stands */ }
+        var allowed = discordChannelsForRoom(s);
+        if (allowed.length) {
+            if (saved && allowed.some(function (c) {
+                    return c.id === saved; }))
+                return saved;
+            var defId = ui._discordChannels && (adult
+                ? ui._discordChannels.defaultNsfwId
+                : ui._discordChannels.defaultVanillaId);
+            if (defId && allowed.some(function (c) {
+                    return c.id === defId; }))
+                return defId;
+            return allowed[0].id;
+        }
+        return saved;
+    }
+    function setDiscordChannelChoice(channelId, s) {
+        var sess = s || ui.session;
+        var adult = isAdultMapSkin(sess);
+        var key = adult ? "sxDiscordChannelNsfw"
+            : "sxDiscordChannelVanilla";
+        var id = String(channelId || "").trim();
+        if (!/^[0-9]{15,24}$/.test(id)) return discordChannelChoice(sess);
+        var allowed = discordChannelsForRoom(sess);
+        if (allowed.length && !allowed.some(function (c) {
+                return c.id === id; }))
+            return discordChannelChoice(sess);
+        try { sxLocalStore().set(key, id); }
+        catch (e) { /* session relay still carries it */ }
+        if (sess && sess.role === "host" && discordVoiceSelected()) {
+            ui._discordInvite = null;
+            if (!ui.voiceHost || !sess.voice) {
+                if (discordVoiceAllowed(sess)) enableVoice(ui.root);
+            } else {
+                relayVoiceConsent(sess);
+            }
+            if (typeof renderLive === "function") renderLive(true);
+        }
+        return id;
+    }
     function brainRelayFields(s) {
         var voices = discordVoiceChoice();
         var lk = livekitVoiceChoice();
         var ctx = s ? roomTopicContext(s) : null;
+        var dchan = discordVoiceSelected()
+            ? (discordChannelChoice(s) || null) : null;
         return { steward_model: stewardModelChoice(),
             facilitator_voice: voices.facilitator,
             steward_voice: voices.steward,
             livekit_facilitator_voice: lk.facilitator,
             livekit_steward_voice: lk.steward,
+            discord_channel_id: dchan,
             topic_id: ctx ? ctx.topicId : "",
             topic_context: ctx ? ctx.text : "" };
     }
@@ -351,8 +464,9 @@
                 if (next === "discord") {
                     ui._voiceOptOutRoom = null;
                     ui._voiceAutoEnableAt = 0;
+                    fetchDiscordChannels(hsess);
                     if (!ui.voiceHost || !hsess.voice) {
-                        if (voiceConsentVanillaOk(hsess))
+                        if (discordVoiceAllowed(hsess))
                             enableVoice(ui.root);
                     } else {
                         relayVoiceConsent(hsess);
@@ -369,6 +483,7 @@
             ui._voiceOptOutRoom = null;
             ui._voiceAutoEnableAt = 0;
             restoreDiscordInvite(ui.session && ui.session.code);
+            fetchDiscordChannels(ui.session);
         }
         if (next !== "discord") {
             ui._discordState = null;
@@ -399,7 +514,7 @@
            requiring a LiveKit host voice key. */
         if (ui.session && ui.session.role === "host") {
             if (next === "discord" && (!ui.voiceHost || !ui.session.voice)) {
-                if (voiceConsentVanillaOk(ui.session))
+                if (discordVoiceAllowed(ui.session))
                     enableVoice(ui.root);
             } else if (next === "livekit" && ui.voiceHost &&
                     ui.voiceHost.discordOnly && rememberedVoiceHostKey()) {
@@ -498,6 +613,8 @@
             : "Enabling LiveKit voice\u2026");
         ui._voiceEnabling = voicePost(s, { action: "host_register",
             transport: voiceTransport(),
+            discord_channel_id: forDiscord
+                ? (discordChannelChoice(s) || null) : null,
             tenant_key: key || "",
             room: s.code, host_seat: s.me, skin: syncSkinOf(s) }).then(function (res) {
             if (!res.ok) {
@@ -631,7 +748,10 @@
            restore; no-ops once bound. */
         restoreMcpBinding();
         restoreVoiceHost(s);
-        if (discordVoiceSelected()) restoreDiscordInvite(s.code);
+        if (discordVoiceSelected()) {
+            restoreDiscordInvite(s.code);
+            if (s.role === "host") fetchDiscordChannels(s);
+        }
         /* Discord selected: assignment relay/BYOK below may
            continue for the Discord worker, but no LiveKit
            media may start or keep running from restore,
@@ -789,7 +909,7 @@
         if (s.role === "host" && !s.voice &&
             !localVoiceSelected() &&
             ui._voiceOptOutRoom !== s.code &&
-            ((discordVoiceSelected() && voiceConsentVanillaOk(s)) ||
+            ((discordVoiceSelected() && discordVoiceAllowed(s)) ||
              rememberedVoiceHostKey()) &&
             Date.now() - (ui._voiceAutoEnableAt || 0) > 30000) {
             /* Guard is a throttle, not a one-shot: a failed
@@ -810,7 +930,7 @@
         if (voiceHostSessionLost(s, lostV) &&
             !localVoiceSelected() &&
             ui._voiceOptOutRoom !== s.code &&
-            ((discordVoiceSelected() && voiceConsentVanillaOk(s)) ||
+            ((discordVoiceSelected() && discordVoiceAllowed(s)) ||
              rememberedVoiceHostKey())) {
             var reKey = s.code + ":" + lostV.sessionId;
             if (Date.now() - (ui._voiceAutoEnableAt || 0) > 30000) {
@@ -922,9 +1042,11 @@
         // people. No toggle. Veiled seats are heard anonymously
         // (plan name is "a participant"). A private word goes
         // through side conversation, not whole-room voice.
-        // Vanilla-law gate remains for adult maps.
+        // Vanilla-law gate remains for LiveKit; on Discord, adult
+        // maps are server-and-bot locked to 18+ (nsfw) channels.
         return !!(s && s.members && s.members[id] &&
-            voiceConsentVanillaOk(s));
+            (voiceConsentVanillaOk(s) ||
+                (discordVoiceSelected() && isAdultMapSkin(s))));
     }
     function voiceConsentSeats(s, batch) {
         return batch.seats.filter(x => x.kind === "person")
@@ -3541,6 +3663,11 @@
             DISCORD_VOICES: DISCORD_VOICES,
             discordVoiceChoice: discordVoiceChoice,
             setDiscordVoiceChoice: setDiscordVoiceChoice,
+            fetchDiscordChannels: fetchDiscordChannels,
+            discordChannelsForRoom: discordChannelsForRoom,
+            discordChannelChoice: discordChannelChoice,
+            setDiscordChannelChoice: setDiscordChannelChoice,
+            discordVoiceAllowed: discordVoiceAllowed,
             LIVEKIT_VOICES: LIVEKIT_VOICES,
             livekitVoiceChoice: livekitVoiceChoice,
             setLivekitVoiceChoice: setLivekitVoiceChoice,

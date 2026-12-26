@@ -189,6 +189,22 @@ foreach (['steward_model', 'facilitator_voice',
 if (!in_array('updated_ms', $asgCols, true)) {
     $db->exec('ALTER TABLE voice_assignments ADD COLUMN updated_ms INTEGER');
 }
+if (!in_array('discord_channel_id', $asgCols, true)) {
+    $db->exec('ALTER TABLE voice_assignments ADD COLUMN discord_channel_id TEXT');
+}
+/* Live Discord voice/stage channel catalog synced by the
+   local Discord bot on assignment_poll (Jason 2026-12-26). */
+$db->exec('CREATE TABLE IF NOT EXISTS voice_discord_channels (
+    channel_id TEXT PRIMARY KEY,
+    guild_id TEXT NOT NULL,
+    guild_name TEXT NOT NULL DEFAULT \'\',
+    name TEXT NOT NULL,
+    kind TEXT NOT NULL DEFAULT \'voice\',
+    nsfw INTEGER NOT NULL DEFAULT 0,
+    position INTEGER NOT NULL DEFAULT 0,
+    category TEXT NOT NULL DEFAULT \'\',
+    is_default INTEGER NOT NULL DEFAULT 0,
+    updated_at INTEGER NOT NULL)');
 $db->exec('CREATE TABLE IF NOT EXISTS voice_typed_answers (
     session_id TEXT NOT NULL, scope TEXT NOT NULL,
     answer_id TEXT NOT NULL, seat_id TEXT NOT NULL,
@@ -336,6 +352,30 @@ if ($action === 'tenant_setup') {
     exit;
 }
 
+if ($action === 'discord_channels') {
+    if ($reqOrigin !== '' && !preg_match('/^https:\/\/([a-z0-9-]+\.)?(sexcapades\.io|capades\.io)$/i', $reqOrigin)) {
+        vfail(403, 'Discord channel list must be requested from a Capades page.',
+            ['code' => 'bad_origin']);
+    }
+    $cat = listDiscordChannels($db, $now);
+    $reqSkin = strtolower(trim((string)($input['skin'] ?? '')));
+    $recId = null;
+    if (isValidSkinId($reqSkin)) {
+        $recId = isVanillaSkin($reqSkin)
+            ? $cat['default_vanilla_id']
+            : $cat['default_nsfw_id'];
+    }
+    echo json_encode([
+        'ok' => true,
+        'channels' => $cat['channels'],
+        'default_vanilla_id' => $cat['default_vanilla_id'],
+        'default_nsfw_id' => $cat['default_nsfw_id'],
+        'recommended_id' => $recId,
+        'worker_fresh' => $cat['worker_fresh'],
+    ]);
+    exit;
+}
+
 if ($action === 'host_register') {
     $reqTransport = cleanVoiceTransport($input, 'transport', 'livekit');
     $found = $tenants ? tenantForKey($tenants, $input['tenant_key'] ?? '') : null;
@@ -371,7 +411,8 @@ if ($action === 'host_register') {
         vfail(400, 'Invalid skin');
     }
     if ($discordOnly) {
-        vanillaSkinOrFail($skin);
+        $reqChannelId = cleanDiscordChannelId($input['discord_channel_id'] ?? null);
+        resolveDiscordChannelForSkin($db, $skin, $reqChannelId, $now);
     }
     $ttl = max(600, min(12 * 3600, intval($tenant['session_ttl_seconds'] ?? 6 * 3600)));
     $sessionId = vB64u(random_bytes(18));
@@ -576,9 +617,13 @@ if ($action === 'assign_facilitator') {
     if (!isPrivateScope($scope)) {
         recordVoiceGate($db, $session['session_id'], $skin, $seats, $now);
     }
+    $discordChannelId = null;
     if (isPrivateScope($scope)) {
         $skin = privateGateSkinOrFail($db, $session['session_id'],
             substr($scope, 8), $session['skin'] ?? '');
+    } elseif ($transport === 'discord') {
+        $reqChannelId = cleanDiscordChannelId($input['discord_channel_id'] ?? null);
+        $discordChannelId = resolveDiscordChannelForSkin($db, $skin, $reqChannelId, $now);
     } else {
         vanillaSkinOrFail($skin);
     }
@@ -603,7 +648,7 @@ if ($action === 'assign_facilitator') {
         created_at, expires_at, transport, director_json, mcp_bind_enc,
         steward_model, facilitator_voice, steward_voice,
         lk_facilitator_voice, lk_steward_voice,
-        topic_id, topic_context_enc
+        topic_id, topic_context_enc, discord_channel_id
         FROM voice_assignments WHERE session_id = :sid
         AND scope = :scope AND status IN (\'pending\', \'claimed\')
         AND expires_at > :now');
@@ -710,8 +755,12 @@ if ($action === 'assign_facilitator') {
             topic_id = COALESCE(:topicid, topic_id),
             topic_context_enc =
                 COALESCE(:topicctx, topic_context_enc),
+            discord_channel_id =
+                COALESCE(:dchan, discord_channel_id),
             mcp_bind_enc = COALESCE(:bind, mcp_bind_enc)
             WHERE assignment_id = :id');
+        $stmt->bindValue(':dchan', $discordChannelId,
+            $discordChannelId === null ? SQLITE3_NULL : SQLITE3_TEXT);
         $stmt->bindValue(':model', $relayModel,
             $relayModel === null ? SQLITE3_NULL : SQLITE3_TEXT);
         $stmt->bindValue(':facvoice', $relayFacVoice,
@@ -756,6 +805,7 @@ if ($action === 'assign_facilitator') {
             'assignment_id' => $existing['assignment_id'],
             'scope' => $scope, 'status' => $status,
             'transport' => $transport,
+            'discord_channel_id' => $discordChannelId ?? ($existing['discord_channel_id'] ?? null),
             'existing' => true, 'repended' => $repended,
             'typed_answers' => fetchTypedAnswers($db, $dataDir,
                 $session['session_id'], $scope)]);
@@ -799,11 +849,13 @@ if ($action === 'assign_facilitator') {
          mcp_bind_enc, typed_asks_enc, transport, director_json,
          steward_model, facilitator_voice, steward_voice,
          lk_facilitator_voice, lk_steward_voice,
-         topic_id, topic_context_enc)
+         topic_id, topic_context_enc, discord_channel_id)
         VALUES (:id, :sid, :room, :scope, :skin, :cap, :seats,
          \'pending\', :now, :now, :nowms, :exp, :bind, :asks,
          :transport, :director, :model, :facvoice, :stewvoice,
-         :lkfac, :lkstew, :topicid, :topicctx)');
+         :lkfac, :lkstew, :topicid, :topicctx, :dchan)');
+    $stmt->bindValue(':dchan', $discordChannelId,
+        $discordChannelId === null ? SQLITE3_NULL : SQLITE3_TEXT);
     $insModel = $relayModel !== null ? $relayModel : $carryModel;
     $insFac = $relayFacVoice !== null ? $relayFacVoice
         : $carryFacVoice;
@@ -858,6 +910,7 @@ if ($action === 'assign_facilitator') {
     echo json_encode(['ok' => true, 'assignment_id' => $aid,
         'scope' => $scope, 'status' => 'pending',
         'transport' => $transport,
+        'discord_channel_id' => $discordChannelId,
         'typed_answers' => fetchTypedAnswers($db, $dataDir,
             $session['session_id'], $scope)]);
     exit;
@@ -901,8 +954,9 @@ if ($action === 'assignment_update') {
            unjoined claimed rows keep their expiry and fall
            back to re-pending instead. */
         $selAsks = $db->prepare('SELECT assignment_id,
-            session_id, scope, status, typed_asks_enc, transport,
-            claimed_at, joined_at, created_at, expires_at
+            session_id, scope, skin, status, typed_asks_enc, transport,
+            claimed_at, joined_at, created_at, expires_at,
+            discord_channel_id
             FROM voice_assignments WHERE session_id = :sid
             AND scope = :scope
             AND status IN (\'pending\', \'claimed\')
@@ -937,6 +991,18 @@ if ($action === 'assignment_update') {
                     $session['session_id'], (string)$scope)]);
             exit;
         }
+        $updDiscordChannelId = null;
+        if ($askRow && assignmentTransport($askRow) === 'discord') {
+            $updSkin = strtolower(trim((string)(
+                ($input['skin'] ?? '') !== ''
+                    ? $input['skin']
+                    : ($askRow['skin'] ?? ($session['skin'] ?? '')))));
+            $reqChan = array_key_exists('discord_channel_id', $input)
+                ? cleanDiscordChannelId($input['discord_channel_id'] ?? null)
+                : cleanDiscordChannelId($askRow['discord_channel_id'] ?? null);
+            $updDiscordChannelId = resolveDiscordChannelForSkin(
+                $db, $updSkin, $reqChan, $now);
+        }
         $mergedAsks = mergeTypedAsks(
             $askRow ? typedAsksDec($dataDir, $askRow) : [],
             cleanTypedAsks($input));
@@ -958,6 +1024,8 @@ if ($action === 'assignment_update') {
             topic_id = COALESCE(:topicid, topic_id),
             topic_context_enc =
                 COALESCE(:topicctx, topic_context_enc),
+            discord_channel_id =
+                COALESCE(:dchan, discord_channel_id),
             expires_at = CASE WHEN status = \'pending\'
                 OR joined_at > :now - 90
                 THEN MAX(expires_at, MIN(:exp, :now + 900))
@@ -966,6 +1034,8 @@ if ($action === 'assignment_update') {
             WHERE session_id = :sid AND scope = :scope
             AND status IN (\'pending\', \'claimed\')
             AND expires_at > :now');
+        $stmt->bindValue(':dchan', $updDiscordChannelId,
+            $updDiscordChannelId === null ? SQLITE3_NULL : SQLITE3_TEXT);
         $stmt->bindValue(':asks',
             typedAsksEnc($dataDir, $mergedAsks), SQLITE3_TEXT);
         $updModel = stewardModelFromInput($input);
@@ -1072,6 +1142,11 @@ if ($action === 'assignment_poll') {
        claimed rows on that transport. Legacy workers send no
        worker_kind and keep claiming LiveKit rows. */
     $workerKind = cleanVoiceTransport($input, 'worker_kind', 'livekit');
+    if ($workerKind === 'discord'
+            && isset($input['discord_channels'])
+            && is_array($input['discord_channels'])) {
+        syncDiscordChannels($db, $input['discord_channels'], $now);
+    }
     $since = intval($input['since'] ?? 0);
     /* Millisecond cursor (2026-12-23): since/server_time are
        integer seconds, so an update stamped in the same second
@@ -1226,6 +1301,8 @@ if ($action === 'assignment_poll') {
                 $row['lk_facilitator_voice'] ?? null,
             'livekit_steward_voice' =>
                 $row['lk_steward_voice'] ?? null,
+            'discord_channel_id' =>
+                $row['discord_channel_id'] ?? null,
             'session_id' => $row['session_id'],
             'announced' => !empty($row['announced_at']),
             'expires_at' => intval($row['expires_at'])];
@@ -1275,6 +1352,8 @@ if ($action === 'assignment_poll') {
                 $row['lk_facilitator_voice'] ?? null,
             'livekit_steward_voice' =>
                 $row['lk_steward_voice'] ?? null,
+            'discord_channel_id' =>
+                $row['discord_channel_id'] ?? null,
             'session_id' => $row['session_id'],
             'steering' => (json_decode((string)($row['director_json'] ?? '{}'), true)['steering'] ?? []),
             'verbatim' => (json_decode((string)($row['director_json'] ?? '{}'), true)['verbatim'] ?? null),

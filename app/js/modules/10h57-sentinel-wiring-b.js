@@ -173,6 +173,11 @@
         DISCORD_VOICES = _sentinelLivekitApi.DISCORD_VOICES,
         discordVoiceChoice = _sentinelLivekitApi.discordVoiceChoice,
         setDiscordVoiceChoice = _sentinelLivekitApi.setDiscordVoiceChoice,
+        fetchDiscordChannels = _sentinelLivekitApi.fetchDiscordChannels,
+        discordChannelsForRoom = _sentinelLivekitApi.discordChannelsForRoom,
+        discordChannelChoice = _sentinelLivekitApi.discordChannelChoice,
+        setDiscordChannelChoice = _sentinelLivekitApi.setDiscordChannelChoice,
+        discordVoiceAllowed = _sentinelLivekitApi.discordVoiceAllowed,
         LIVEKIT_VOICES = _sentinelLivekitApi.LIVEKIT_VOICES,
         livekitVoiceChoice = _sentinelLivekitApi.livekitVoiceChoice,
         setLivekitVoiceChoice = _sentinelLivekitApi.setLivekitVoiceChoice,
@@ -443,6 +448,10 @@
             facilitatorBridgeHtml: function () { return scope.facilitatorBridgeHtml.apply(null, arguments); },
             voiceConsentSeatVeiled: voiceConsentSeatVeiled, PRIVATE_MIX_MODES: PRIVATE_MIX_MODES,
             DISCORD_VOICES: DISCORD_VOICES, discordVoiceChoice: discordVoiceChoice,
+            fetchDiscordChannels: fetchDiscordChannels,
+            discordChannelsForRoom: discordChannelsForRoom,
+            discordChannelChoice: discordChannelChoice,
+            discordVoiceAllowed: discordVoiceAllowed,
             LIVEKIT_VOICES: LIVEKIT_VOICES, livekitVoiceChoice: livekitVoiceChoice,
             captionsOn: function () { return scope.captionsOn.apply(null, arguments); }
     });
@@ -604,7 +613,13 @@
         scope.rememberedStewardByok = rememberedStewardByok;
         scope.setStewardModelChoice = setStewardModelChoice; scope.DISCORD_VOICES = DISCORD_VOICES;
         scope.discordVoiceChoice = discordVoiceChoice;
-        scope.setDiscordVoiceChoice = setDiscordVoiceChoice; scope.LIVEKIT_VOICES = LIVEKIT_VOICES;
+        scope.setDiscordVoiceChoice = setDiscordVoiceChoice;
+        scope.fetchDiscordChannels = fetchDiscordChannels;
+        scope.discordChannelsForRoom = discordChannelsForRoom;
+        scope.discordChannelChoice = discordChannelChoice;
+        scope.setDiscordChannelChoice = setDiscordChannelChoice;
+        scope.discordVoiceAllowed = discordVoiceAllowed;
+        scope.LIVEKIT_VOICES = LIVEKIT_VOICES;
         scope.livekitVoiceChoice = livekitVoiceChoice;
         scope.setLivekitVoiceChoice = setLivekitVoiceChoice; scope.startPairVoice = startPairVoice;
         scope.stopFacilitatorBridge = stopFacilitatorBridge;

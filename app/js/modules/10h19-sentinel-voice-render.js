@@ -31,6 +31,13 @@
         var PRIVATE_MIX_MODES = deps.PRIVATE_MIX_MODES;
         var DISCORD_VOICES = deps.DISCORD_VOICES;
         var discordVoiceChoice = deps.discordVoiceChoice;
+        var discordChannelsForRoom = deps.discordChannelsForRoom ||
+            function () { return []; };
+        var discordChannelChoice = deps.discordChannelChoice ||
+            function () { return ""; };
+        var fetchDiscordChannels = deps.fetchDiscordChannels || null;
+        var discordVoiceAllowed = deps.discordVoiceAllowed ||
+            voiceConsentVanillaOk;
         var LIVEKIT_VOICES = deps.LIVEKIT_VOICES;
         var livekitVoiceChoice = deps.livekitVoiceChoice;
         var captionsOn = deps.captionsOn ||
@@ -122,9 +129,11 @@
         return line;
     }
     function voiceConsentHostHtml(s, service) {
-        if (!s || s.role !== "host" ||
-                !voiceConsentVanillaOk(s)) return "";
         var selected = selectedTransport();
+        var allowed = selected === "discord"
+            ? discordVoiceAllowed(s)
+            : voiceConsentVanillaOk(s);
+        if (!s || s.role !== "host" || !allowed) return "";
         /* Jason, 2026-12-22: each service's hearing line
            lives inside that service's own block — the
            LiveKit not-heard line in the LiveKit block,
@@ -407,12 +416,65 @@
             'data-room-discord-qr-dismiss>Not now</button>' +
             '</section>';
     }
+    /* Live Discord room picker (Jason 2026-12-26):
+       lists the guild's live voice and stage channels synced by
+       the bot. Vanilla maps show standard (non-18+) channels
+       only (default General); SexCapades maps show 18+ channels
+       only (default nsfw-voice). Stage channels (e.g.
+       townhall-indabas) are labeled (Stage). */
+    function discordChannelPickerHtml(s) {
+        if (typeof fetchDiscordChannels === "function" &&
+                (!ui._discordChannels ||
+                 Date.now() - (ui._discordChannels.at || 0) > 60000)) {
+            fetchDiscordChannels(s);
+        }
+        var channels = discordChannelsForRoom(s);
+        var cur = discordChannelChoice(s);
+        var isAdult = !voiceConsentVanillaOk(s) &&
+            discordVoiceAllowed(s);
+        if (!channels.length) {
+            var loaded = !!(ui._discordChannels &&
+                ui._discordChannels.at);
+            return '<span data-room-discord-channel-picker ' +
+                'role="status">' +
+                (loaded
+                    ? (isAdult
+                        ? "Discord room: no 18+ voice channel " +
+                          "reported yet (check Discord bot)."
+                        : "Discord room: General (waiting for " +
+                          "bot channel list).")
+                    : "Discord room: loading available " +
+                      "channels\u2026") +
+                '</span>';
+        }
+        var optsHtml = channels.map(function (c) {
+            var label = String(c.name || "") +
+                (c.nsfw ? " (18+)" : "") +
+                (c.kind === "stage" ? " (Stage)" : "");
+            return '<option value="' + esc(c.id) + '"' +
+                (c.id === cur ? " selected" : "") + '>' +
+                esc(label) + '</option>';
+        }).join("");
+        return '<label data-room-discord-channel-picker ' +
+            'style="display:inline-flex;align-items:center;' +
+            'gap:.4rem" data-ui-tooltip="' +
+            (isAdult
+                ? "18+ (age-restricted) Discord voice channels " +
+                  "only — SexCapades rooms never join non-18+ " +
+                  "channels."
+                : "Available Discord voice and stage channels " +
+                  "for this map (18+ channels are hidden on " +
+                  "vanilla maps).") +
+            '">Discord room <select data-room-discord-channel>' +
+            optsHtml + '</select></label>';
+    }
     /* Compact (Jason, 2026-12-22): the Discord card was
        mostly repeated prose wasting the panel. One head
        row, one guidance line, the two voice pickers;
        detail lives in tooltips. */
     function discordBackupHtml(s, showConsent) {
         return '<span data-room-voice-discord-setup>' +
+            discordChannelPickerHtml(s) +
             '<span data-room-voice-discord-guidance ' +
             'role="status" data-ui-tooltip="Typed asks ' +
             'and steering still work in this app.">' +
