@@ -3,7 +3,7 @@
  "skin": "somacapades",
  "domain": "body and embodiment (vanilla, non-sexual)",
  "meter": "inhabitation",
- "about": "Poles are rated independently: compatible stances (disability pride and wanting relief; pain acceptance and pain elimination) can both be held strongly, and no pole rating is consent. VANILLA NON-SEXUAL SCOPE: Somacapades maps inhabiting a body \u2014 sensing, appearance, limits, rest, care, aging and augmentation. It contains NO sexual topics; touch appears only as non-sexual everyday touch (hug, handshake, medical examination) and a rating is NEVER consent to be touched, treated, or modified \u2014 current instruction always overrides a stored rating. It gives NO medical advice or instructions; medical topics map attitudes toward authority and autonomy only. Meter 'inhabitation' names what is rated: how strongly a stance on living in this body is held.",
+ "about": "Poles are rated independently: compatible stances (disability pride and wanting relief; pain acceptance and pain elimination) can both be held strongly, and no pole rating is consent. VANILLA NON-SEXUAL SCOPE: Somacapades maps inhabiting a body — sensing, appearance, limits, rest, care, aging and augmentation. It contains NO sexual topics; touch appears only as non-sexual everyday touch (hug, handshake, medical examination) and a rating is NEVER consent to be touched, treated, or modified — current instruction always overrides a stored rating. It gives NO medical advice or instructions; medical topics map attitudes toward authority and autonomy only. Meter 'inhabitation' names what is rated: how strongly a stance on living in this body is held.",
  "categories": [
   {
    "id": "cat-sensing-from-inside",
@@ -94,7 +94,7 @@
        "glyphLabel": "body outline",
        "risk": false,
        "widget": "trilinear-line",
-       "source": "soma-research.md \u00a73.1",
+       "source": "soma-research.md §3.1",
        "archetype": null
       },
       {
@@ -178,7 +178,7 @@
        "glyphLabel": "body outline",
        "risk": false,
        "widget": "trilinear-line",
-       "source": "soma-research.md \u00a73.2",
+       "source": "soma-research.md §3.2",
        "archetype": null
       }
      ]
@@ -190,7 +190,7 @@
       {
        "id": "xso0003",
        "name": "Sensory Richness",
-       "question": "Do you seek vivid sensation \u2014 cold water, loud music, strong flavours, rough textures \u2014 or prefer a muted sensory world?",
+       "question": "Do you seek vivid sensation — cold water, loud music, strong flavours, rough textures — or prefer a muted sensory world?",
        "poles": [
         {
          "key": "seek-intensity",
@@ -202,7 +202,7 @@
         }
        ],
        "hovertip": {
-        "issue": "Do you seek vivid sensation \u2014 cold water, loud music, strong flavours, rough textures \u2014 or prefer a muted sensory world?",
+        "issue": "Do you seek vivid sensation — cold water, loud music, strong flavours, rough textures — or prefer a muted sensory world?",
         "poles": [
          {
           "label": "Seek Intensity",
@@ -268,7 +268,7 @@
        "glyphLabel": "body outline",
        "risk": false,
        "widget": "trilinear-line",
-       "source": "soma-research.md \u00a73.3",
+       "source": "soma-research.md §3.3",
        "archetype": null
       },
       {
@@ -352,7 +352,7 @@
        "glyphLabel": "body outline",
        "risk": false,
        "widget": "trilinear-line",
-       "source": "soma-research.md \u00a73.4",
+       "source": "soma-research.md §3.4",
        "archetype": null
       }
      ]
@@ -442,7 +442,7 @@
        "glyphLabel": "body outline",
        "risk": false,
        "widget": "trilinear-line",
-       "source": "soma-research.md \u00a73.5",
+       "source": "soma-research.md §3.5",
        "archetype": null
       },
       {
@@ -526,7 +526,7 @@
        "glyphLabel": "body outline",
        "risk": false,
        "widget": "trilinear-line",
-       "source": "soma-research.md \u00a73.6",
+       "source": "soma-research.md §3.6",
        "archetype": null
       }
      ]
@@ -538,7 +538,7 @@
       {
        "id": "xso0007",
        "name": "Everyday Touch",
-       "question": "In ordinary non-sexual life \u2014 hugs, handshakes, a hand on a shoulder \u2014 do you welcome frequent touch or prefer distance? This rates preference only, not how touch should be asked about (next topic). A rating here is never consent to be touched.",
+       "question": "In ordinary non-sexual life — hugs, handshakes, a hand on a shoulder — do you welcome frequent touch or prefer distance? This rates preference only, not how touch should be asked about (next topic). A rating here is never consent to be touched.",
        "poles": [
         {
          "key": "welcome-touch",
@@ -550,7 +550,7 @@
         }
        ],
        "hovertip": {
-        "issue": "In ordinary non-sexual life \u2014 hugs, handshakes, a hand on a shoulder \u2014 do you welcome frequent touch or prefer distance? This rates preference only, not how touch should be asked about (next topic). A rating here is never consent to be touched.",
+        "issue": "In ordinary non-sexual life — hugs, handshakes, a hand on a shoulder — do you welcome frequent touch or prefer distance? This rates preference only, not how touch should be asked about (next topic). A rating here is never consent to be touched.",
         "poles": [
          {
           "label": "Welcome Touch",
@@ -616,7 +616,7 @@
        "glyphLabel": "body outline",
        "risk": true,
        "widget": "trilinear-line",
-       "source": "soma-research.md \u00a73.7",
+       "source": "soma-research.md §3.7",
        "archetype": null
       },
       {
@@ -700,7 +700,7 @@
        "glyphLabel": "body outline",
        "risk": true,
        "widget": "trilinear-line",
-       "source": "soma-research.md \u00a73.8",
+       "source": "soma-research.md §3.8",
        "archetype": null
       }
      ]
@@ -796,7 +796,7 @@
        "glyphLabel": "body outline",
        "risk": false,
        "widget": "trilinear-line",
-       "source": "soma-research.md \u00a73.9",
+       "source": "soma-research.md §3.9",
        "archetype": null
       },
       {
@@ -880,7 +880,7 @@
        "glyphLabel": "body outline",
        "risk": false,
        "widget": "trilinear-line",
-       "source": "soma-research.md \u00a73.10",
+       "source": "soma-research.md §3.10",
        "archetype": null
       },
       {
@@ -964,7 +964,7 @@
        "glyphLabel": "body outline",
        "risk": true,
        "widget": "trilinear-line",
-       "source": "soma-research.md \u00a73.11",
+       "source": "soma-research.md §3.11",
        "archetype": null
       },
       {
@@ -1048,7 +1048,7 @@
        "glyphLabel": "body outline",
        "risk": false,
        "widget": "trilinear-line",
-       "source": "soma-research.md \u00a73.16",
+       "source": "soma-research.md §3.16",
        "archetype": null
       }
      ]
@@ -1060,7 +1060,7 @@
       {
        "id": "xso0012",
        "name": "Changing Appearance",
-       "question": "Are cosmetic changes \u2014 hair, makeup, tattoos, piercings, procedures \u2014 self-expression to welcome or pressure to resist?",
+       "question": "Are cosmetic changes — hair, makeup, tattoos, piercings, procedures — self-expression to welcome or pressure to resist?",
        "poles": [
         {
          "key": "adornment-as-expression",
@@ -1072,7 +1072,7 @@
         }
        ],
        "hovertip": {
-        "issue": "Are cosmetic changes \u2014 hair, makeup, tattoos, piercings, procedures \u2014 self-expression to welcome or pressure to resist?",
+        "issue": "Are cosmetic changes — hair, makeup, tattoos, piercings, procedures — self-expression to welcome or pressure to resist?",
         "poles": [
          {
           "label": "Adornment as Expression",
@@ -1138,7 +1138,7 @@
        "glyphLabel": "body outline",
        "risk": false,
        "widget": "trilinear-line",
-       "source": "soma-research.md \u00a73.12",
+       "source": "soma-research.md §3.12",
        "archetype": null
       },
       {
@@ -1222,7 +1222,7 @@
        "glyphLabel": "body outline",
        "risk": false,
        "widget": "trilinear-line",
-       "source": "soma-research.md \u00a73.13",
+       "source": "soma-research.md §3.13",
        "archetype": null
       }
      ]
@@ -1312,7 +1312,7 @@
        "glyphLabel": "body outline",
        "risk": false,
        "widget": "trilinear-line",
-       "source": "soma-research.md \u00a73.14",
+       "source": "soma-research.md §3.14",
        "archetype": null
       },
       {
@@ -1396,7 +1396,7 @@
        "glyphLabel": "body outline",
        "risk": true,
        "widget": "trilinear-line",
-       "source": "soma-research.md \u00a73.15",
+       "source": "soma-research.md §3.15",
        "archetype": null
       }
      ]
@@ -1492,7 +1492,7 @@
        "glyphLabel": "body outline",
        "risk": false,
        "widget": "trilinear-line",
-       "source": "soma-research.md \u00a73.17",
+       "source": "soma-research.md §3.17",
        "archetype": null
       },
       {
@@ -1576,7 +1576,7 @@
        "glyphLabel": "body outline",
        "risk": false,
        "widget": "trilinear-line",
-       "source": "soma-research.md \u00a73.18",
+       "source": "soma-research.md §3.18",
        "archetype": null
       },
       {
@@ -1660,7 +1660,7 @@
        "glyphLabel": "body outline",
        "risk": false,
        "widget": "trilinear-line",
-       "source": "soma-research.md \u00a73.19",
+       "source": "soma-research.md §3.19",
        "archetype": null
       },
       {
@@ -1744,7 +1744,7 @@
        "glyphLabel": "body outline",
        "risk": false,
        "widget": "trilinear-line",
-       "source": "soma-research.md \u00a73.25",
+       "source": "soma-research.md §3.25",
        "archetype": null
       }
      ]
@@ -1834,7 +1834,7 @@
        "glyphLabel": "body outline",
        "risk": false,
        "widget": "trilinear-line",
-       "source": "soma-research.md \u00a73.20",
+       "source": "soma-research.md §3.20",
        "archetype": null
       },
       {
@@ -1918,7 +1918,7 @@
        "glyphLabel": "body outline",
        "risk": false,
        "widget": "trilinear-line",
-       "source": "soma-research.md \u00a73.21",
+       "source": "soma-research.md §3.21",
        "archetype": null
       },
       {
@@ -2002,7 +2002,7 @@
        "glyphLabel": "body outline",
        "risk": false,
        "widget": "trilinear-line",
-       "source": "soma-research.md \u00a73.24",
+       "source": "soma-research.md §3.24",
        "archetype": null
       },
       {
@@ -2086,7 +2086,7 @@
        "glyphLabel": "body outline",
        "risk": false,
        "widget": "trilinear-line",
-       "source": "soma-research.md \u00a73.26",
+       "source": "soma-research.md §3.26",
        "archetype": null
       }
      ]
@@ -2176,7 +2176,7 @@
        "glyphLabel": "body outline",
        "risk": false,
        "widget": "trilinear-line",
-       "source": "soma-research.md \u00a73.22",
+       "source": "soma-research.md §3.22",
        "archetype": null
       },
       {
@@ -2260,7 +2260,7 @@
        "glyphLabel": "body outline",
        "risk": false,
        "widget": "trilinear-line",
-       "source": "soma-research.md \u00a73.23",
+       "source": "soma-research.md §3.23",
        "archetype": null
       }
      ]
@@ -2356,7 +2356,7 @@
        "glyphLabel": "body outline",
        "risk": false,
        "widget": "trilinear-line",
-       "source": "soma-research.md \u00a73.27",
+       "source": "soma-research.md §3.27",
        "archetype": null
       },
       {
@@ -2440,7 +2440,7 @@
        "glyphLabel": "body outline",
        "risk": false,
        "widget": "trilinear-line",
-       "source": "soma-research.md \u00a73.28",
+       "source": "soma-research.md §3.28",
        "archetype": null
       }
      ]
@@ -2530,7 +2530,7 @@
        "glyphLabel": "body outline",
        "risk": false,
        "widget": "trilinear-line",
-       "source": "soma-research.md \u00a73.29",
+       "source": "soma-research.md §3.29",
        "archetype": null
       }
      ]
@@ -2620,7 +2620,7 @@
        "glyphLabel": "body outline",
        "risk": false,
        "widget": "trilinear-line",
-       "source": "soma-research.md \u00a73.30",
+       "source": "soma-research.md §3.30",
        "archetype": null
       },
       {
@@ -2736,7 +2736,7 @@
        "glyphLabel": "body outline",
        "risk": false,
        "widget": "triangle",
-       "source": "soma-research.md \u00a73.31",
+       "source": "soma-research.md §3.31",
        "archetype": null
       },
       {
@@ -2820,7 +2820,7 @@
        "glyphLabel": "body outline",
        "risk": false,
        "widget": "trilinear-line",
-       "source": "soma-research.md \u00a73.32",
+       "source": "soma-research.md §3.32",
        "archetype": null
       }
      ]
@@ -2910,7 +2910,7 @@
        "glyphLabel": "body outline",
        "risk": false,
        "widget": "trilinear-line",
-       "source": "soma-research.md \u00a73.33",
+       "source": "soma-research.md §3.33",
        "archetype": null
       },
       {
@@ -2994,7 +2994,7 @@
        "glyphLabel": "body outline",
        "risk": false,
        "widget": "trilinear-line",
-       "source": "soma-research.md \u00a73.34",
+       "source": "soma-research.md §3.34",
        "archetype": null
       }
      ]
@@ -3090,7 +3090,7 @@
        "glyphLabel": "body outline",
        "risk": false,
        "widget": "trilinear-line",
-       "source": "soma-research.md \u00a73.35",
+       "source": "soma-research.md §3.35",
        "archetype": null
       },
       {
@@ -3174,7 +3174,7 @@
        "glyphLabel": "body outline",
        "risk": true,
        "widget": "trilinear-line",
-       "source": "soma-research.md \u00a73.36",
+       "source": "soma-research.md §3.36",
        "archetype": null
       },
       {
@@ -3258,7 +3258,7 @@
        "glyphLabel": "body outline",
        "risk": false,
        "widget": "trilinear-line",
-       "source": "soma-research.md \u00a73.37",
+       "source": "soma-research.md §3.37",
        "archetype": null
       }
      ]
@@ -3348,7 +3348,7 @@
        "glyphLabel": "body outline",
        "risk": true,
        "widget": "trilinear-line",
-       "source": "soma-research.md \u00a73.38",
+       "source": "soma-research.md §3.38",
        "archetype": null
       },
       {
@@ -3432,7 +3432,7 @@
        "glyphLabel": "body outline",
        "risk": false,
        "widget": "trilinear-line",
-       "source": "soma-research.md \u00a73.39",
+       "source": "soma-research.md §3.39",
        "archetype": null
       },
       {
@@ -3516,7 +3516,7 @@
        "glyphLabel": "body outline",
        "risk": false,
        "widget": "trilinear-line",
-       "source": "soma-research.md \u00a73.41",
+       "source": "soma-research.md §3.41",
        "archetype": null
       }
      ]
@@ -3528,7 +3528,7 @@
       {
        "id": "xso0040",
        "name": "Receiving Hands-On Care",
-       "question": "When your body needs hands-on help \u2014 washing, lifting, dressing \u2014 whose hands feel right to receive it from? This rates the bodily experience of receiving care, not who should provide or pay for it (Oikos/Kin territory), and a rating is never consent to be touched or cared for.",
+       "question": "When your body needs hands-on help — washing, lifting, dressing — whose hands feel right to receive it from? This rates the bodily experience of receiving care, not who should provide or pay for it (Oikos/Kin territory), and a rating is never consent to be touched or cared for.",
        "poles": [
         {
          "key": "family-duty",
@@ -3544,7 +3544,7 @@
         }
        ],
        "hovertip": {
-        "issue": "When your body needs hands-on help \u2014 washing, lifting, dressing \u2014 whose hands feel right to receive it from? This rates the bodily experience of receiving care, not who should provide or pay for it (Oikos/Kin territory), and a rating is never consent to be touched or cared for.",
+        "issue": "When your body needs hands-on help — washing, lifting, dressing — whose hands feel right to receive it from? This rates the bodily experience of receiving care, not who should provide or pay for it (Oikos/Kin territory), and a rating is never consent to be touched or cared for.",
         "poles": [
          {
           "label": "Known Hands",
@@ -3638,7 +3638,7 @@
        "glyphLabel": "body outline",
        "risk": true,
        "widget": "triangle",
-       "source": "soma-research.md \u00a73.40",
+       "source": "soma-research.md §3.40",
        "archetype": null
       }
      ]
@@ -3734,7 +3734,7 @@
        "glyphLabel": "body outline",
        "risk": false,
        "widget": "trilinear-line",
-       "source": "soma-research.md \u00a73.42",
+       "source": "soma-research.md §3.42",
        "archetype": null
       },
       {
@@ -3818,7 +3818,7 @@
        "glyphLabel": "body outline",
        "risk": false,
        "widget": "trilinear-line",
-       "source": "soma-research.md \u00a73.43",
+       "source": "soma-research.md §3.43",
        "archetype": null
       }
      ]
@@ -3830,7 +3830,7 @@
       {
        "id": "xso0044",
        "name": "Pro-Aging or Anti-Aging",
-       "question": "How should aging be lived and shown \u2014 embraced visibly, or resisted with every available tool? This rates living in an aging body, not the biology of aging (Bio) or the meaning of finitude (Thana).",
+       "question": "How should aging be lived and shown — embraced visibly, or resisted with every available tool? This rates living in an aging body, not the biology of aging (Bio) or the meaning of finitude (Thana).",
        "poles": [
         {
          "key": "pro-aging",
@@ -3842,7 +3842,7 @@
         }
        ],
        "hovertip": {
-        "issue": "How should aging be lived and shown \u2014 embraced visibly, or resisted with every available tool? This rates living in an aging body, not the biology of aging (Bio) or the meaning of finitude (Thana).",
+        "issue": "How should aging be lived and shown — embraced visibly, or resisted with every available tool? This rates living in an aging body, not the biology of aging (Bio) or the meaning of finitude (Thana).",
         "poles": [
          {
           "label": "Pro-Aging",
@@ -3908,7 +3908,7 @@
        "glyphLabel": "body outline",
        "risk": false,
        "widget": "trilinear-line",
-       "source": "soma-research.md \u00a73.44",
+       "source": "soma-research.md §3.44",
        "archetype": null
       },
       {
@@ -3992,7 +3992,7 @@
        "glyphLabel": "body outline",
        "risk": false,
        "widget": "trilinear-line",
-       "source": "soma-research.md \u00a73.45",
+       "source": "soma-research.md §3.45",
        "archetype": null
       },
       {
@@ -4076,7 +4076,7 @@
        "glyphLabel": "body outline",
        "risk": false,
        "widget": "trilinear-line",
-       "source": "soma-research.md \u00a73.49",
+       "source": "soma-research.md §3.49",
        "archetype": null
       }
      ]
@@ -4198,7 +4198,7 @@
        "glyphLabel": "body outline",
        "risk": false,
        "widget": "triangle",
-       "source": "soma-research.md \u00a73.46",
+       "source": "soma-research.md §3.46",
        "archetype": null
       },
       {
@@ -4282,7 +4282,7 @@
        "glyphLabel": "body outline",
        "risk": false,
        "widget": "trilinear-line",
-       "source": "soma-research.md \u00a73.47",
+       "source": "soma-research.md §3.47",
        "archetype": null
       }
      ]
@@ -4294,7 +4294,7 @@
       {
        "id": "xso0048",
        "name": "Permanent Modification",
-       "question": "Are permanent modifications \u2014 implants, scarification-free body art, elective surgery \u2014 legitimate self-authorship or harm to prevent? Non-sexual framing only.",
+       "question": "Are permanent modifications — implants, scarification-free body art, elective surgery — legitimate self-authorship or harm to prevent? Non-sexual framing only.",
        "poles": [
         {
          "key": "modification-as-authorship",
@@ -4306,7 +4306,7 @@
         }
        ],
        "hovertip": {
-        "issue": "Are permanent modifications \u2014 implants, scarification-free body art, elective surgery \u2014 legitimate self-authorship or harm to prevent? Non-sexual framing only.",
+        "issue": "Are permanent modifications — implants, scarification-free body art, elective surgery — legitimate self-authorship or harm to prevent? Non-sexual framing only.",
         "poles": [
          {
           "label": "Modification as Authorship",
@@ -4372,7 +4372,7 @@
        "glyphLabel": "body outline",
        "risk": true,
        "widget": "trilinear-line",
-       "source": "soma-research.md \u00a73.48",
+       "source": "soma-research.md §3.48",
        "archetype": null
       }
      ]
@@ -4380,6 +4380,1247 @@
    ]
   }
  ],
+ "defaultLayout": {
+  "app": "sexcapades",
+  "kind": "layout-settings",
+  "version": 3,
+  "build": "2026-12-25_1920",
+  "exportedAt": "2026-12-26T01:52:49.000Z",
+  "settings": {
+   "spacing": "airy",
+   "branchOrder": "landscape-antipodal",
+   "propFan": true,
+   "subcatOrder": true,
+   "staggerDensity": false,
+   "stagger": true,
+   "expandAll": true,
+   "collision": "grow",
+   "crossmin": false,
+   "nudge": false,
+   "showRelations": false,
+   "spokeLen": 2.6,
+   "subLen": 1.2,
+   "pad": 1.4,
+   "repulsion": 0,
+   "repulsionEnabled": false,
+   "staticMap": false,
+   "fontScale": 30,
+   "centerRingScale": 10,
+   "leafOvergrowth": 100,
+   "branchOverrides": {
+    "Changing the Body": {
+     "length": 0.35,
+     "depth": 1,
+     "kind": "branch",
+     "angle": 0
+    },
+    "Rest, Energy and Movement": {
+     "length": 0.260879,
+     "depth": 1,
+     "kind": "branch",
+     "angle": 0
+    },
+    "Limits, Pain and Disability": {
+     "length": 0.38309777042375087,
+     "depth": 1,
+     "kind": "branch",
+     "angle": 0
+    },
+    "Sensing from Inside": {
+     "length": 0.35,
+     "depth": 1,
+     "kind": "branch",
+     "angle": 0
+    },
+    "Appearance and Worth": {
+     "length": 0.35,
+     "depth": 1,
+     "kind": "branch",
+     "angle": 0
+    },
+    "Care, Authority and Autonomy": {
+     "length": 0.308879,
+     "depth": 1,
+     "kind": "branch",
+     "angle": 0
+    }
+   },
+   "subcatOverrides": {
+    "Optimisation": {
+     "length": 1.25,
+     "depth": 2,
+     "kind": "subcat"
+    },
+    "Aging": {
+     "length": 1.25,
+     "depth": 2,
+     "kind": "subcat"
+    },
+    "Augmentation": {
+     "length": 1.25,
+     "depth": 2,
+     "kind": "subcat"
+    },
+    "Body Modification": {
+     "length": 1.25,
+     "depth": 2,
+     "kind": "subcat"
+    },
+    "Sleep": {
+     "length": 1.25,
+     "depth": 2,
+     "kind": "subcat"
+    },
+    "Movement": {
+     "length": 1.25,
+     "depth": 2,
+     "kind": "subcat"
+    },
+    "Rest": {
+     "length": 1.25,
+     "depth": 2,
+     "kind": "subcat"
+    },
+    "Energy": {
+     "length": 1.25,
+     "depth": 2,
+     "kind": "subcat"
+    },
+    "Pain": {
+     "length": 1.25,
+     "depth": 2,
+     "kind": "subcat"
+    },
+    "Chronic Illness": {
+     "length": 1.25,
+     "depth": 2,
+     "kind": "subcat"
+    },
+    "Disability": {
+     "length": 1.25,
+     "depth": 2,
+     "kind": "subcat"
+    },
+    "Interoception": {
+     "length": 1.25,
+     "depth": 2,
+     "kind": "subcat"
+    },
+    "Sensation": {
+     "length": 1.25,
+     "depth": 2,
+     "kind": "subcat"
+    },
+    "Emotion in the Body": {
+     "length": 1.25,
+     "depth": 2,
+     "kind": "subcat"
+    },
+    "Touch (non-sexual)": {
+     "length": 1.25,
+     "depth": 2,
+     "kind": "subcat"
+    },
+    "Body Image": {
+     "length": 1.25,
+     "depth": 2,
+     "kind": "subcat"
+    },
+    "Adornment": {
+     "length": 1.25,
+     "depth": 2,
+     "kind": "subcat"
+    },
+    "Visibility": {
+     "length": 1.25,
+     "depth": 2,
+     "kind": "subcat"
+    },
+    "Receiving Care": {
+     "length": 1.25,
+     "depth": 2,
+     "kind": "subcat"
+    },
+    "Bodily Autonomy": {
+     "length": 1.25,
+     "depth": 2,
+     "kind": "subcat"
+    },
+    "Medical Authority": {
+     "length": 1.25,
+     "depth": 2,
+     "kind": "subcat"
+    }
+   },
+   "kinkOverrides": {
+    "xso0042": {
+     "length": 0.9500043941450457
+    },
+    "xso0043": {
+     "length": 0.9238090569532551
+    },
+    "xso0044": {
+     "length": 0.937806937127415
+    },
+    "xso0045": {
+     "length": 0.9304165970486212
+    },
+    "xso0049": {
+     "length": 0.9379983231623704
+    },
+    "xso0046": {
+     "length": 0.947528112308166
+    },
+    "xso0047": {
+     "length": 0.9362882488271812
+    },
+    "xso0048": {
+     "length": 0.9389960561903512
+    },
+    "xso0029": {
+     "length": 0.9229893305185745
+    },
+    "xso0030": {
+     "length": 0.9365446429287447
+    },
+    "xso0031": {
+     "length": 0.9512783008755239
+    },
+    "xso0032": {
+     "length": 0.9461517093924557
+    },
+    "xso0028": {
+     "length": 0.9270675438001128
+    },
+    "xso0027": {
+     "length": 0.9380053889157567
+    },
+    "xso0033": {
+     "length": 0.9385411863725813
+    },
+    "xso0034": {
+     "length": 0.9389857930269676
+    },
+    "xso0022": {
+     "length": 0.9532905127257055
+    },
+    "xso0023": {
+     "length": 0.9304254963698
+    },
+    "xso0024": {
+     "length": 0.9331855903794619
+    },
+    "xso0026": {
+     "length": 0.9374960953012202
+    },
+    "xso0021": {
+     "length": 0.9417493791128959
+    },
+    "xso0020": {
+     "length": 0.9429975906265613
+    },
+    "xso0018": {
+     "length": 0.949253524238963
+    },
+    "xso0025": {
+     "length": 0.9520280336178544
+    },
+    "xso0019": {
+     "length": 0.9424092187596146
+    },
+    "xso0017": {
+     "length": 0.93784246807678
+    },
+    "xso0001": {
+     "length": 0.9238517173169979
+    },
+    "xso0002": {
+     "length": 0.9368063234334264
+    },
+    "xso0003": {
+     "length": 0.9256013053962132
+    },
+    "xso0004": {
+     "length": 0.9263417205944453
+    },
+    "xso0005": {
+     "length": 0.9307619919609454
+    },
+    "xso0006": {
+     "length": 0.9358108780797542
+    },
+    "xso0007": {
+     "length": 0.9213981449456496
+    },
+    "xso0008": {
+     "length": 0.9318676209165777
+    },
+    "xso0009": {
+     "length": 0.9450918594770478
+    },
+    "xso0010": {
+     "length": 0.9381990680158167
+    },
+    "xso0011": {
+     "length": 0.9371821306833971
+    },
+    "xso0016": {
+     "length": 0.908739474476096
+    },
+    "xso0012": {
+     "length": 0.9346935345548785
+    },
+    "xso0013": {
+     "length": 0.934319001081352
+    },
+    "xso0014": {
+     "length": 0.906214274092663
+    },
+    "xso0015": {
+     "length": 0.9376572624920049
+    },
+    "xso0040": {
+     "length": 0.9405201615741381
+    },
+    "xso0041": {
+     "length": 0.9359129641505781
+    },
+    "xso0039": {
+     "length": 0.9339040287104377
+    },
+    "xso0038": {
+     "length": 0.9306516624399556
+    },
+    "xso0035": {
+     "length": 0.9585158946940474
+    },
+    "xso0036": {
+     "length": 0.9269598287449661
+    },
+    "xso0037": {
+     "length": 0.9528553546600022
+    }
+   },
+   "subcatAngleOffsets": {},
+   "kinkAngleOffsets": {},
+   "branchSpokeAutoShrink": {},
+   "subcatSpokeAutoShrink": {},
+   "solverMidline": "repulsion",
+   "mapSliders": false,
+   "animations": false
+  },
+  "hash": "#layout-spacing=airy&layout-branchOrder=landscape-antipodal&layout-propFan=1&layout-subcatOrder=1&layout-staggerDensity=0&layout-stagger=1&layout-expandAll=1&layout-collision=grow&layout-crossmin=0&layout-nudge=0&layout-showRelations=0&layout-spokeLen=2.60&layout-subLen=1.20&layout-pad=1.40&layout-repulsion=0.00&layout-repulsionEnabled=0&layout-staticMap=0&layout-animations=0&layout-mapSliders=0&layout-fontScale=30.00&layout-centerRingScale=10.00&layout-leafOvergrowth=100&layout-autoShrinkFactor=0.76&layout-subcatCloudShrinkFactor=0.76&layout-branches=eyJDaGFuZ2luZyB0aGUgQm9keSI6eyJsZW5ndGgiOjAuMzUsImRlcHRoIjoxLCJraW5kIjoiYnJhbmNoIiwiYW5nbGUiOjB9LCJSZXN0LCBFbmVyZ3kgYW5kIE1vdmVtZW50Ijp7Imxlbmd0aCI6MC4yNjA4NzksImRlcHRoIjoxLCJraW5kIjoiYnJhbmNoIiwiYW5nbGUiOjB9LCJMaW1pdHMsIFBhaW4gYW5kIERpc2FiaWxpdHkiOnsibGVuZ3RoIjowLjM4MzA5Nzc3MDQyMzc1MDg3LCJkZXB0aCI6MSwia2luZCI6ImJyYW5jaCIsImFuZ2xlIjowfSwiU2Vuc2luZyBmcm9tIEluc2lkZSI6eyJsZW5ndGgiOjAuMzUsImRlcHRoIjoxLCJraW5kIjoiYnJhbmNoIiwiYW5nbGUiOjB9LCJBcHBlYXJhbmNlIGFuZCBXb3J0aCI6eyJsZW5ndGgiOjAuMzUsImRlcHRoIjoxLCJraW5kIjoiYnJhbmNoIiwiYW5nbGUiOjB9LCJDYXJlLCBBdXRob3JpdHkgYW5kIEF1dG9ub215Ijp7Imxlbmd0aCI6MC4zMDg4NzksImRlcHRoIjoxLCJraW5kIjoiYnJhbmNoIiwiYW5nbGUiOjB9fQ&layout-subcatOverrides=eyJPcHRpbWlzYXRpb24iOnsibGVuZ3RoIjoxLjI1LCJkZXB0aCI6Miwia2luZCI6InN1YmNhdCJ9LCJBZ2luZyI6eyJsZW5ndGgiOjEuMjUsImRlcHRoIjoyLCJraW5kIjoic3ViY2F0In0sIkF1Z21lbnRhdGlvbiI6eyJsZW5ndGgiOjEuMjUsImRlcHRoIjoyLCJraW5kIjoic3ViY2F0In0sIkJvZHkgTW9kaWZpY2F0aW9uIjp7Imxlbmd0aCI6MS4yNSwiZGVwdGgiOjIsImtpbmQiOiJzdWJjYXQifSwiU2xlZXAiOnsibGVuZ3RoIjoxLjI1LCJkZXB0aCI6Miwia2luZCI6InN1YmNhdCJ9LCJNb3ZlbWVudCI6eyJsZW5ndGgiOjEuMjUsImRlcHRoIjoyLCJraW5kIjoic3ViY2F0In0sIlJlc3QiOnsibGVuZ3RoIjoxLjI1LCJkZXB0aCI6Miwia2luZCI6InN1YmNhdCJ9LCJFbmVyZ3kiOnsibGVuZ3RoIjoxLjI1LCJkZXB0aCI6Miwia2luZCI6InN1YmNhdCJ9LCJQYWluIjp7Imxlbmd0aCI6MS4yNSwiZGVwdGgiOjIsImtpbmQiOiJzdWJjYXQifSwiQ2hyb25pYyBJbGxuZXNzIjp7Imxlbmd0aCI6MS4yNSwiZGVwdGgiOjIsImtpbmQiOiJzdWJjYXQifSwiRGlzYWJpbGl0eSI6eyJsZW5ndGgiOjEuMjUsImRlcHRoIjoyLCJraW5kIjoic3ViY2F0In0sIkludGVyb2NlcHRpb24iOnsibGVuZ3RoIjoxLjI1LCJkZXB0aCI6Miwia2luZCI6InN1YmNhdCJ9LCJTZW5zYXRpb24iOnsibGVuZ3RoIjoxLjI1LCJkZXB0aCI6Miwia2luZCI6InN1YmNhdCJ9LCJFbW90aW9uIGluIHRoZSBCb2R5Ijp7Imxlbmd0aCI6MS4yNSwiZGVwdGgiOjIsImtpbmQiOiJzdWJjYXQifSwiVG91Y2ggKG5vbi1zZXh1YWwpIjp7Imxlbmd0aCI6MS4yNSwiZGVwdGgiOjIsImtpbmQiOiJzdWJjYXQifSwiQm9keSBJbWFnZSI6eyJsZW5ndGgiOjEuMjUsImRlcHRoIjoyLCJraW5kIjoic3ViY2F0In0sIkFkb3JubWVudCI6eyJsZW5ndGgiOjEuMjUsImRlcHRoIjoyLCJraW5kIjoic3ViY2F0In0sIlZpc2liaWxpdHkiOnsibGVuZ3RoIjoxLjI1LCJkZXB0aCI6Miwia2luZCI6InN1YmNhdCJ9LCJSZWNlaXZpbmcgQ2FyZSI6eyJsZW5ndGgiOjEuMjUsImRlcHRoIjoyLCJraW5kIjoic3ViY2F0In0sIkJvZGlseSBBdXRvbm9teSI6eyJsZW5ndGgiOjEuMjUsImRlcHRoIjoyLCJraW5kIjoic3ViY2F0In0sIk1lZGljYWwgQXV0aG9yaXR5Ijp7Imxlbmd0aCI6MS4yNSwiZGVwdGgiOjIsImtpbmQiOiJzdWJjYXQifX0&layout-kinkOverrides=eyJ4c28wMDQyIjp7Imxlbmd0aCI6MC45NTAwMDQzOTQxNDUwNDU3fSwieHNvMDA0MyI6eyJsZW5ndGgiOjAuOTIzODA5MDU2OTUzMjU1MX0sInhzbzAwNDQiOnsibGVuZ3RoIjowLjkzNzgwNjkzNzEyNzQxNX0sInhzbzAwNDUiOnsibGVuZ3RoIjowLjkzMDQxNjU5NzA0ODYyMTJ9LCJ4c28wMDQ5Ijp7Imxlbmd0aCI6MC45Mzc5OTgzMjMxNjIzNzA0fSwieHNvMDA0NiI6eyJsZW5ndGgiOjAuOTQ3NTI4MTEyMzA4MTY2fSwieHNvMDA0NyI6eyJsZW5ndGgiOjAuOTM2Mjg4MjQ4ODI3MTgxMn0sInhzbzAwNDgiOnsibGVuZ3RoIjowLjkzODk5NjA1NjE5MDM1MTJ9LCJ4c28wMDI5Ijp7Imxlbmd0aCI6MC45MjI5ODkzMzA1MTg1NzQ1fSwieHNvMDAzMCI6eyJsZW5ndGgiOjAuOTM2NTQ0NjQyOTI4NzQ0N30sInhzbzAwMzEiOnsibGVuZ3RoIjowLjk1MTI3ODMwMDg3NTUyMzl9LCJ4c28wMDMyIjp7Imxlbmd0aCI6MC45NDYxNTE3MDkzOTI0NTU3fSwieHNvMDAyOCI6eyJsZW5ndGgiOjAuOTI3MDY3NTQzODAwMTEyOH0sInhzbzAwMjciOnsibGVuZ3RoIjowLjkzODAwNTM4ODkxNTc1Njd9LCJ4c28wMDMzIjp7Imxlbmd0aCI6MC45Mzg1NDExODYzNzI1ODEzfSwieHNvMDAzNCI6eyJsZW5ndGgiOjAuOTM4OTg1NzkzMDI2OTY3Nn0sInhzbzAwMjIiOnsibGVuZ3RoIjowLjk1MzI5MDUxMjcyNTcwNTV9LCJ4c28wMDIzIjp7Imxlbmd0aCI6MC45MzA0MjU0OTYzNjk4fSwieHNvMDAyNCI6eyJsZW5ndGgiOjAuOTMzMTg1NTkwMzc5NDYxOX0sInhzbzAwMjYiOnsibGVuZ3RoIjowLjkzNzQ5NjA5NTMwMTIyMDJ9LCJ4c28wMDIxIjp7Imxlbmd0aCI6MC45NDE3NDkzNzkxMTI4OTU5fSwieHNvMDAyMCI6eyJsZW5ndGgiOjAuOTQyOTk3NTkwNjI2NTYxM30sInhzbzAwMTgiOnsibGVuZ3RoIjowLjk0OTI1MzUyNDIzODk2M30sInhzbzAwMjUiOnsibGVuZ3RoIjowLjk1MjAyODAzMzYxNzg1NDR9LCJ4c28wMDE5Ijp7Imxlbmd0aCI6MC45NDI0MDkyMTg3NTk2MTQ2fSwieHNvMDAxNyI6eyJsZW5ndGgiOjAuOTM3ODQyNDY4MDc2Nzh9LCJ4c28wMDAxIjp7Imxlbmd0aCI6MC45MjM4NTE3MTczMTY5OTc5fSwieHNvMDAwMiI6eyJsZW5ndGgiOjAuOTM2ODA2MzIzNDMzNDI2NH0sInhzbzAwMDMiOnsibGVuZ3RoIjowLjkyNTYwMTMwNTM5NjIxMzJ9LCJ4c28wMDA0Ijp7Imxlbmd0aCI6MC45MjYzNDE3MjA1OTQ0NDUzfSwieHNvMDAwNSI6eyJsZW5ndGgiOjAuOTMwNzYxOTkxOTYwOTQ1NH0sInhzbzAwMDYiOnsibGVuZ3RoIjowLjkzNTgxMDg3ODA3OTc1NDJ9LCJ4c28wMDA3Ijp7Imxlbmd0aCI6MC45MjEzOTgxNDQ5NDU2NDk2fSwieHNvMDAwOCI6eyJsZW5ndGgiOjAuOTMxODY3NjIwOTE2NTc3N30sInhzbzAwMDkiOnsibGVuZ3RoIjowLjk0NTA5MTg1OTQ3NzA0Nzh9LCJ4c28wMDEwIjp7Imxlbmd0aCI6MC45MzgxOTkwNjgwMTU4MTY3fSwieHNvMDAxMSI6eyJsZW5ndGgiOjAuOTM3MTgyMTMwNjgzMzk3MX0sInhzbzAwMTYiOnsibGVuZ3RoIjowLjkwODczOTQ3NDQ3NjA5Nn0sInhzbzAwMTIiOnsibGVuZ3RoIjowLjkzNDY5MzUzNDU1NDg3ODV9LCJ4c28wMDEzIjp7Imxlbmd0aCI6MC45MzQzMTkwMDEwODEzNTJ9LCJ4c28wMDE0Ijp7Imxlbmd0aCI6MC45MDYyMTQyNzQwOTI2NjN9LCJ4c28wMDE1Ijp7Imxlbmd0aCI6MC45Mzc2NTcyNjI0OTIwMDQ5fSwieHNvMDA0MCI6eyJsZW5ndGgiOjAuOTQwNTIwMTYxNTc0MTM4MX0sInhzbzAwNDEiOnsibGVuZ3RoIjowLjkzNTkxMjk2NDE1MDU3ODF9LCJ4c28wMDM5Ijp7Imxlbmd0aCI6MC45MzM5MDQwMjg3MTA0Mzc3fSwieHNvMDAzOCI6eyJsZW5ndGgiOjAuOTMwNjUxNjYyNDM5OTU1Nn0sInhzbzAwMzUiOnsibGVuZ3RoIjowLjk1ODUxNTg5NDY5NDA0NzR9LCJ4c28wMDM2Ijp7Imxlbmd0aCI6MC45MjY5NTk4Mjg3NDQ5NjYxfSwieHNvMDAzNyI6eyJsZW5ndGgiOjAuOTUyODU1MzU0NjYwMDAyMn19&layout-nodeOverrides=eyJDaGFuZ2luZyB0aGUgQm9keSI6eyJsZW5ndGgiOjAuMzUsImRlcHRoIjoxLCJraW5kIjoiYnJhbmNoIiwiYW5nbGUiOjB9LCJSZXN0LCBFbmVyZ3kgYW5kIE1vdmVtZW50Ijp7Imxlbmd0aCI6MC4yNjA4NzksImRlcHRoIjoxLCJraW5kIjoiYnJhbmNoIiwiYW5nbGUiOjB9LCJMaW1pdHMsIFBhaW4gYW5kIERpc2FiaWxpdHkiOnsibGVuZ3RoIjowLjM4MzA5Nzc3MDQyMzc1MDg3LCJkZXB0aCI6MSwia2luZCI6ImJyYW5jaCIsImFuZ2xlIjowfSwiU2Vuc2luZyBmcm9tIEluc2lkZSI6eyJsZW5ndGgiOjAuMzUsImRlcHRoIjoxLCJraW5kIjoiYnJhbmNoIiwiYW5nbGUiOjB9LCJBcHBlYXJhbmNlIGFuZCBXb3J0aCI6eyJsZW5ndGgiOjAuMzUsImRlcHRoIjoxLCJraW5kIjoiYnJhbmNoIiwiYW5nbGUiOjB9LCJDYXJlLCBBdXRob3JpdHkgYW5kIEF1dG9ub215Ijp7Imxlbmd0aCI6MC4zMDg4NzksImRlcHRoIjoxLCJraW5kIjoiYnJhbmNoIiwiYW5nbGUiOjB9LCJPcHRpbWlzYXRpb24iOnsibGVuZ3RoIjoxLjI1LCJkZXB0aCI6Miwia2luZCI6InN1YmNhdCJ9LCJBZ2luZyI6eyJsZW5ndGgiOjEuMjUsImRlcHRoIjoyLCJraW5kIjoic3ViY2F0In0sIkF1Z21lbnRhdGlvbiI6eyJsZW5ndGgiOjEuMjUsImRlcHRoIjoyLCJraW5kIjoic3ViY2F0In0sIkJvZHkgTW9kaWZpY2F0aW9uIjp7Imxlbmd0aCI6MS4yNSwiZGVwdGgiOjIsImtpbmQiOiJzdWJjYXQifSwiU2xlZXAiOnsibGVuZ3RoIjoxLjI1LCJkZXB0aCI6Miwia2luZCI6InN1YmNhdCJ9LCJNb3ZlbWVudCI6eyJsZW5ndGgiOjEuMjUsImRlcHRoIjoyLCJraW5kIjoic3ViY2F0In0sIlJlc3QiOnsibGVuZ3RoIjoxLjI1LCJkZXB0aCI6Miwia2luZCI6InN1YmNhdCJ9LCJFbmVyZ3kiOnsibGVuZ3RoIjoxLjI1LCJkZXB0aCI6Miwia2luZCI6InN1YmNhdCJ9LCJQYWluIjp7Imxlbmd0aCI6MS4yNSwiZGVwdGgiOjIsImtpbmQiOiJzdWJjYXQifSwiQ2hyb25pYyBJbGxuZXNzIjp7Imxlbmd0aCI6MS4yNSwiZGVwdGgiOjIsImtpbmQiOiJzdWJjYXQifSwiRGlzYWJpbGl0eSI6eyJsZW5ndGgiOjEuMjUsImRlcHRoIjoyLCJraW5kIjoic3ViY2F0In0sIkludGVyb2NlcHRpb24iOnsibGVuZ3RoIjoxLjI1LCJkZXB0aCI6Miwia2luZCI6InN1YmNhdCJ9LCJTZW5zYXRpb24iOnsibGVuZ3RoIjoxLjI1LCJkZXB0aCI6Miwia2luZCI6InN1YmNhdCJ9LCJFbW90aW9uIGluIHRoZSBCb2R5Ijp7Imxlbmd0aCI6MS4yNSwiZGVwdGgiOjIsImtpbmQiOiJzdWJjYXQifSwiVG91Y2ggKG5vbi1zZXh1YWwpIjp7Imxlbmd0aCI6MS4yNSwiZGVwdGgiOjIsImtpbmQiOiJzdWJjYXQifSwiQm9keSBJbWFnZSI6eyJsZW5ndGgiOjEuMjUsImRlcHRoIjoyLCJraW5kIjoic3ViY2F0In0sIkFkb3JubWVudCI6eyJsZW5ndGgiOjEuMjUsImRlcHRoIjoyLCJraW5kIjoic3ViY2F0In0sIlZpc2liaWxpdHkiOnsibGVuZ3RoIjoxLjI1LCJkZXB0aCI6Miwia2luZCI6InN1YmNhdCJ9LCJSZWNlaXZpbmcgQ2FyZSI6eyJsZW5ndGgiOjEuMjUsImRlcHRoIjoyLCJraW5kIjoic3ViY2F0In0sIkJvZGlseSBBdXRvbm9teSI6eyJsZW5ndGgiOjEuMjUsImRlcHRoIjoyLCJraW5kIjoic3ViY2F0In0sIk1lZGljYWwgQXV0aG9yaXR5Ijp7Imxlbmd0aCI6MS4yNSwiZGVwdGgiOjIsImtpbmQiOiJzdWJjYXQifSwieHNvMDA0MiI6eyJsZW5ndGgiOjAuOTUwMDA0Mzk0MTQ1MDQ1NywiZGVwdGgiOjMsImtpbmQiOiJraW5rIn0sInhzbzAwNDMiOnsibGVuZ3RoIjowLjkyMzgwOTA1Njk1MzI1NTEsImRlcHRoIjozLCJraW5kIjoia2luayJ9LCJ4c28wMDQ0Ijp7Imxlbmd0aCI6MC45Mzc4MDY5MzcxMjc0MTUsImRlcHRoIjozLCJraW5kIjoia2luayJ9LCJ4c28wMDQ1Ijp7Imxlbmd0aCI6MC45MzA0MTY1OTcwNDg2MjEyLCJkZXB0aCI6Mywia2luZCI6ImtpbmsifSwieHNvMDA0OSI6eyJsZW5ndGgiOjAuOTM3OTk4MzIzMTYyMzcwNCwiZGVwdGgiOjMsImtpbmQiOiJraW5rIn0sInhzbzAwNDYiOnsibGVuZ3RoIjowLjk0NzUyODExMjMwODE2NiwiZGVwdGgiOjMsImtpbmQiOiJraW5rIn0sInhzbzAwNDciOnsibGVuZ3RoIjowLjkzNjI4ODI0ODgyNzE4MTIsImRlcHRoIjozLCJraW5kIjoia2luayJ9LCJ4c28wMDQ4Ijp7Imxlbmd0aCI6MC45Mzg5OTYwNTYxOTAzNTEyLCJkZXB0aCI6Mywia2luZCI6ImtpbmsifSwieHNvMDAyOSI6eyJsZW5ndGgiOjAuOTIyOTg5MzMwNTE4NTc0NSwiZGVwdGgiOjMsImtpbmQiOiJraW5rIn0sInhzbzAwMzAiOnsibGVuZ3RoIjowLjkzNjU0NDY0MjkyODc0NDcsImRlcHRoIjozLCJraW5kIjoia2luayJ9LCJ4c28wMDMxIjp7Imxlbmd0aCI6MC45NTEyNzgzMDA4NzU1MjM5LCJkZXB0aCI6Mywia2luZCI6ImtpbmsifSwieHNvMDAzMiI6eyJsZW5ndGgiOjAuOTQ2MTUxNzA5MzkyNDU1NywiZGVwdGgiOjMsImtpbmQiOiJraW5rIn0sInhzbzAwMjgiOnsibGVuZ3RoIjowLjkyNzA2NzU0MzgwMDExMjgsImRlcHRoIjozLCJraW5kIjoia2luayJ9LCJ4c28wMDI3Ijp7Imxlbmd0aCI6MC45MzgwMDUzODg5MTU3NTY3LCJkZXB0aCI6Mywia2luZCI6ImtpbmsifSwieHNvMDAzMyI6eyJsZW5ndGgiOjAuOTM4NTQxMTg2MzcyNTgxMywiZGVwdGgiOjMsImtpbmQiOiJraW5rIn0sInhzbzAwMzQiOnsibGVuZ3RoIjowLjkzODk4NTc5MzAyNjk2NzYsImRlcHRoIjozLCJraW5kIjoia2luayJ9LCJ4c28wMDIyIjp7Imxlbmd0aCI6MC45NTMyOTA1MTI3MjU3MDU1LCJkZXB0aCI6Mywia2luZCI6ImtpbmsifSwieHNvMDAyMyI6eyJsZW5ndGgiOjAuOTMwNDI1NDk2MzY5OCwiZGVwdGgiOjMsImtpbmQiOiJraW5rIn0sInhzbzAwMjQiOnsibGVuZ3RoIjowLjkzMzE4NTU5MDM3OTQ2MTksImRlcHRoIjozLCJraW5kIjoia2luayJ9LCJ4c28wMDI2Ijp7Imxlbmd0aCI6MC45Mzc0OTYwOTUzMDEyMjAyLCJkZXB0aCI6Mywia2luZCI6ImtpbmsifSwieHNvMDAyMSI6eyJsZW5ndGgiOjAuOTQxNzQ5Mzc5MTEyODk1OSwiZGVwdGgiOjMsImtpbmQiOiJraW5rIn0sInhzbzAwMjAiOnsibGVuZ3RoIjowLjk0Mjk5NzU5MDYyNjU2MTMsImRlcHRoIjozLCJraW5kIjoia2luayJ9LCJ4c28wMDE4Ijp7Imxlbmd0aCI6MC45NDkyNTM1MjQyMzg5NjMsImRlcHRoIjozLCJraW5kIjoia2luayJ9LCJ4c28wMDI1Ijp7Imxlbmd0aCI6MC45NTIwMjgwMzM2MTc4NTQ0LCJkZXB0aCI6Mywia2luZCI6ImtpbmsifSwieHNvMDAxOSI6eyJsZW5ndGgiOjAuOTQyNDA5MjE4NzU5NjE0NiwiZGVwdGgiOjMsImtpbmQiOiJraW5rIn0sInhzbzAwMTciOnsibGVuZ3RoIjowLjkzNzg0MjQ2ODA3Njc4LCJkZXB0aCI6Mywia2luZCI6ImtpbmsifSwieHNvMDAwMSI6eyJsZW5ndGgiOjAuOTIzODUxNzE3MzE2OTk3OSwiZGVwdGgiOjMsImtpbmQiOiJraW5rIn0sInhzbzAwMDIiOnsibGVuZ3RoIjowLjkzNjgwNjMyMzQzMzQyNjQsImRlcHRoIjozLCJraW5kIjoia2luayJ9LCJ4c28wMDAzIjp7Imxlbmd0aCI6MC45MjU2MDEzMDUzOTYyMTMyLCJkZXB0aCI6Mywia2luZCI6ImtpbmsifSwieHNvMDAwNCI6eyJsZW5ndGgiOjAuOTI2MzQxNzIwNTk0NDQ1MywiZGVwdGgiOjMsImtpbmQiOiJraW5rIn0sInhzbzAwMDUiOnsibGVuZ3RoIjowLjkzMDc2MTk5MTk2MDk0NTQsImRlcHRoIjozLCJraW5kIjoia2luayJ9LCJ4c28wMDA2Ijp7Imxlbmd0aCI6MC45MzU4MTA4NzgwNzk3NTQyLCJkZXB0aCI6Mywia2luZCI6ImtpbmsifSwieHNvMDAwNyI6eyJsZW5ndGgiOjAuOTIxMzk4MTQ0OTQ1NjQ5NiwiZGVwdGgiOjMsImtpbmQiOiJraW5rIn0sInhzbzAwMDgiOnsibGVuZ3RoIjowLjkzMTg2NzYyMDkxNjU3NzcsImRlcHRoIjozLCJraW5kIjoia2luayJ9LCJ4c28wMDA5Ijp7Imxlbmd0aCI6MC45NDUwOTE4NTk0NzcwNDc4LCJkZXB0aCI6Mywia2luZCI6ImtpbmsifSwieHNvMDAxMCI6eyJsZW5ndGgiOjAuOTM4MTk5MDY4MDE1ODE2NywiZGVwdGgiOjMsImtpbmQiOiJraW5rIn0sInhzbzAwMTEiOnsibGVuZ3RoIjowLjkzNzE4MjEzMDY4MzM5NzEsImRlcHRoIjozLCJraW5kIjoia2luayJ9LCJ4c28wMDE2Ijp7Imxlbmd0aCI6MC45MDg3Mzk0NzQ0NzYwOTYsImRlcHRoIjozLCJraW5kIjoia2luayJ9LCJ4c28wMDEyIjp7Imxlbmd0aCI6MC45MzQ2OTM1MzQ1NTQ4Nzg1LCJkZXB0aCI6Mywia2luZCI6ImtpbmsifSwieHNvMDAxMyI6eyJsZW5ndGgiOjAuOTM0MzE5MDAxMDgxMzUyLCJkZXB0aCI6Mywia2luZCI6ImtpbmsifSwieHNvMDAxNCI6eyJsZW5ndGgiOjAuOTA2MjE0Mjc0MDkyNjYzLCJkZXB0aCI6Mywia2luZCI6ImtpbmsifSwieHNvMDAxNSI6eyJsZW5ndGgiOjAuOTM3NjU3MjYyNDkyMDA0OSwiZGVwdGgiOjMsImtpbmQiOiJraW5rIn0sInhzbzAwNDAiOnsibGVuZ3RoIjowLjk0MDUyMDE2MTU3NDEzODEsImRlcHRoIjozLCJraW5kIjoia2luayJ9LCJ4c28wMDQxIjp7Imxlbmd0aCI6MC45MzU5MTI5NjQxNTA1NzgxLCJkZXB0aCI6Mywia2luZCI6ImtpbmsifSwieHNvMDAzOSI6eyJsZW5ndGgiOjAuOTMzOTA0MDI4NzEwNDM3NywiZGVwdGgiOjMsImtpbmQiOiJraW5rIn0sInhzbzAwMzgiOnsibGVuZ3RoIjowLjkzMDY1MTY2MjQzOTk1NTYsImRlcHRoIjozLCJraW5kIjoia2luayJ9LCJ4c28wMDM1Ijp7Imxlbmd0aCI6MC45NTg1MTU4OTQ2OTQwNDc0LCJkZXB0aCI6Mywia2luZCI6ImtpbmsifSwieHNvMDAzNiI6eyJsZW5ndGgiOjAuOTI2OTU5ODI4NzQ0OTY2MSwiZGVwdGgiOjMsImtpbmQiOiJraW5rIn0sInhzbzAwMzciOnsibGVuZ3RoIjowLjk1Mjg1NTM1NDY2MDAwMjIsImRlcHRoIjozLCJraW5kIjoia2luayJ9fQ",
+  "positions": {
+   "skin": "somacapades",
+   "solverVersion": 2,
+   "capturedAt": "2026-12-26T01:52:44.027Z",
+   "settingsHash": "#layout-spacing=airy&layout-branchOrder=landscape-antipodal&layout-propFan=1&layout-subcatOrder=1&layout-staggerDensity=0&layout-stagger=1&layout-expandAll=1&layout-collision=grow&layout-crossmin=0&layout-nudge=0&layout-showRelations=0&layout-spokeLen=2.60&layout-subLen=1.20&layout-pad=1.40&layout-repulsion=0.00&layout-repulsionEnabled=0&layout-staticMap=0&layout-animations=0&layout-mapSliders=0&layout-fontScale=30.00&layout-centerRingScale=10.00&layout-leafOvergrowth=100&layout-autoShrinkFactor=0.76&layout-subcatCloudShrinkFactor=0.76&layout-branches=eyJDaGFuZ2luZyB0aGUgQm9keSI6eyJsZW5ndGgiOjAuMzUsImRlcHRoIjoxLCJraW5kIjoiYnJhbmNoIiwiYW5nbGUiOjB9LCJSZXN0LCBFbmVyZ3kgYW5kIE1vdmVtZW50Ijp7Imxlbmd0aCI6MC4yNjA4NzksImRlcHRoIjoxLCJraW5kIjoiYnJhbmNoIiwiYW5nbGUiOjB9LCJMaW1pdHMsIFBhaW4gYW5kIERpc2FiaWxpdHkiOnsibGVuZ3RoIjowLjM4MzA5Nzc3MDQyMzc1MDg3LCJkZXB0aCI6MSwia2luZCI6ImJyYW5jaCIsImFuZ2xlIjowfSwiU2Vuc2luZyBmcm9tIEluc2lkZSI6eyJsZW5ndGgiOjAuMzUsImRlcHRoIjoxLCJraW5kIjoiYnJhbmNoIiwiYW5nbGUiOjB9LCJBcHBlYXJhbmNlIGFuZCBXb3J0aCI6eyJsZW5ndGgiOjAuMzUsImRlcHRoIjoxLCJraW5kIjoiYnJhbmNoIiwiYW5nbGUiOjB9LCJDYXJlLCBBdXRob3JpdHkgYW5kIEF1dG9ub215Ijp7Imxlbmd0aCI6MC4zMDg4NzksImRlcHRoIjoxLCJraW5kIjoiYnJhbmNoIiwiYW5nbGUiOjB9fQ&layout-subcatOverrides=eyJPcHRpbWlzYXRpb24iOnsibGVuZ3RoIjoxLjI1LCJkZXB0aCI6Miwia2luZCI6InN1YmNhdCJ9LCJBZ2luZyI6eyJsZW5ndGgiOjEuMjUsImRlcHRoIjoyLCJraW5kIjoic3ViY2F0In0sIkF1Z21lbnRhdGlvbiI6eyJsZW5ndGgiOjEuMjUsImRlcHRoIjoyLCJraW5kIjoic3ViY2F0In0sIkJvZHkgTW9kaWZpY2F0aW9uIjp7Imxlbmd0aCI6MS4yNSwiZGVwdGgiOjIsImtpbmQiOiJzdWJjYXQifSwiU2xlZXAiOnsibGVuZ3RoIjoxLjI1LCJkZXB0aCI6Miwia2luZCI6InN1YmNhdCJ9LCJNb3ZlbWVudCI6eyJsZW5ndGgiOjEuMjUsImRlcHRoIjoyLCJraW5kIjoic3ViY2F0In0sIlJlc3QiOnsibGVuZ3RoIjoxLjI1LCJkZXB0aCI6Miwia2luZCI6InN1YmNhdCJ9LCJFbmVyZ3kiOnsibGVuZ3RoIjoxLjI1LCJkZXB0aCI6Miwia2luZCI6InN1YmNhdCJ9LCJQYWluIjp7Imxlbmd0aCI6MS4yNSwiZGVwdGgiOjIsImtpbmQiOiJzdWJjYXQifSwiQ2hyb25pYyBJbGxuZXNzIjp7Imxlbmd0aCI6MS4yNSwiZGVwdGgiOjIsImtpbmQiOiJzdWJjYXQifSwiRGlzYWJpbGl0eSI6eyJsZW5ndGgiOjEuMjUsImRlcHRoIjoyLCJraW5kIjoic3ViY2F0In0sIkludGVyb2NlcHRpb24iOnsibGVuZ3RoIjoxLjI1LCJkZXB0aCI6Miwia2luZCI6InN1YmNhdCJ9LCJTZW5zYXRpb24iOnsibGVuZ3RoIjoxLjI1LCJkZXB0aCI6Miwia2luZCI6InN1YmNhdCJ9LCJFbW90aW9uIGluIHRoZSBCb2R5Ijp7Imxlbmd0aCI6MS4yNSwiZGVwdGgiOjIsImtpbmQiOiJzdWJjYXQifSwiVG91Y2ggKG5vbi1zZXh1YWwpIjp7Imxlbmd0aCI6MS4yNSwiZGVwdGgiOjIsImtpbmQiOiJzdWJjYXQifSwiQm9keSBJbWFnZSI6eyJsZW5ndGgiOjEuMjUsImRlcHRoIjoyLCJraW5kIjoic3ViY2F0In0sIkFkb3JubWVudCI6eyJsZW5ndGgiOjEuMjUsImRlcHRoIjoyLCJraW5kIjoic3ViY2F0In0sIlZpc2liaWxpdHkiOnsibGVuZ3RoIjoxLjI1LCJkZXB0aCI6Miwia2luZCI6InN1YmNhdCJ9LCJSZWNlaXZpbmcgQ2FyZSI6eyJsZW5ndGgiOjEuMjUsImRlcHRoIjoyLCJraW5kIjoic3ViY2F0In0sIkJvZGlseSBBdXRvbm9teSI6eyJsZW5ndGgiOjEuMjUsImRlcHRoIjoyLCJraW5kIjoic3ViY2F0In0sIk1lZGljYWwgQXV0aG9yaXR5Ijp7Imxlbmd0aCI6MS4yNSwiZGVwdGgiOjIsImtpbmQiOiJzdWJjYXQifX0&layout-kinkOverrides=eyJ4c28wMDQyIjp7Imxlbmd0aCI6MC45NTAwMDQzOTQxNDUwNDU3fSwieHNvMDA0MyI6eyJsZW5ndGgiOjAuOTIzODA5MDU2OTUzMjU1MX0sInhzbzAwNDQiOnsibGVuZ3RoIjowLjkzNzgwNjkzNzEyNzQxNX0sInhzbzAwNDUiOnsibGVuZ3RoIjowLjkzMDQxNjU5NzA0ODYyMTJ9LCJ4c28wMDQ5Ijp7Imxlbmd0aCI6MC45Mzc5OTgzMjMxNjIzNzA0fSwieHNvMDA0NiI6eyJsZW5ndGgiOjAuOTQ3NTI4MTEyMzA4MTY2fSwieHNvMDA0NyI6eyJsZW5ndGgiOjAuOTM2Mjg4MjQ4ODI3MTgxMn0sInhzbzAwNDgiOnsibGVuZ3RoIjowLjkzODk5NjA1NjE5MDM1MTJ9LCJ4c28wMDI5Ijp7Imxlbmd0aCI6MC45MjI5ODkzMzA1MTg1NzQ1fSwieHNvMDAzMCI6eyJsZW5ndGgiOjAuOTM2NTQ0NjQyOTI4NzQ0N30sInhzbzAwMzEiOnsibGVuZ3RoIjowLjk1MTI3ODMwMDg3NTUyMzl9LCJ4c28wMDMyIjp7Imxlbmd0aCI6MC45NDYxNTE3MDkzOTI0NTU3fSwieHNvMDAyOCI6eyJsZW5ndGgiOjAuOTI3MDY3NTQzODAwMTEyOH0sInhzbzAwMjciOnsibGVuZ3RoIjowLjkzODAwNTM4ODkxNTc1Njd9LCJ4c28wMDMzIjp7Imxlbmd0aCI6MC45Mzg1NDExODYzNzI1ODEzfSwieHNvMDAzNCI6eyJsZW5ndGgiOjAuOTM4OTg1NzkzMDI2OTY3Nn0sInhzbzAwMjIiOnsibGVuZ3RoIjowLjk1MzI5MDUxMjcyNTcwNTV9LCJ4c28wMDIzIjp7Imxlbmd0aCI6MC45MzA0MjU0OTYzNjk4fSwieHNvMDAyNCI6eyJsZW5ndGgiOjAuOTMzMTg1NTkwMzc5NDYxOX0sInhzbzAwMjYiOnsibGVuZ3RoIjowLjkzNzQ5NjA5NTMwMTIyMDJ9LCJ4c28wMDIxIjp7Imxlbmd0aCI6MC45NDE3NDkzNzkxMTI4OTU5fSwieHNvMDAyMCI6eyJsZW5ndGgiOjAuOTQyOTk3NTkwNjI2NTYxM30sInhzbzAwMTgiOnsibGVuZ3RoIjowLjk0OTI1MzUyNDIzODk2M30sInhzbzAwMjUiOnsibGVuZ3RoIjowLjk1MjAyODAzMzYxNzg1NDR9LCJ4c28wMDE5Ijp7Imxlbmd0aCI6MC45NDI0MDkyMTg3NTk2MTQ2fSwieHNvMDAxNyI6eyJsZW5ndGgiOjAuOTM3ODQyNDY4MDc2Nzh9LCJ4c28wMDAxIjp7Imxlbmd0aCI6MC45MjM4NTE3MTczMTY5OTc5fSwieHNvMDAwMiI6eyJsZW5ndGgiOjAuOTM2ODA2MzIzNDMzNDI2NH0sInhzbzAwMDMiOnsibGVuZ3RoIjowLjkyNTYwMTMwNTM5NjIxMzJ9LCJ4c28wMDA0Ijp7Imxlbmd0aCI6MC45MjYzNDE3MjA1OTQ0NDUzfSwieHNvMDAwNSI6eyJsZW5ndGgiOjAuOTMwNzYxOTkxOTYwOTQ1NH0sInhzbzAwMDYiOnsibGVuZ3RoIjowLjkzNTgxMDg3ODA3OTc1NDJ9LCJ4c28wMDA3Ijp7Imxlbmd0aCI6MC45MjEzOTgxNDQ5NDU2NDk2fSwieHNvMDAwOCI6eyJsZW5ndGgiOjAuOTMxODY3NjIwOTE2NTc3N30sInhzbzAwMDkiOnsibGVuZ3RoIjowLjk0NTA5MTg1OTQ3NzA0Nzh9LCJ4c28wMDEwIjp7Imxlbmd0aCI6MC45MzgxOTkwNjgwMTU4MTY3fSwieHNvMDAxMSI6eyJsZW5ndGgiOjAuOTM3MTgyMTMwNjgzMzk3MX0sInhzbzAwMTYiOnsibGVuZ3RoIjowLjkwODczOTQ3NDQ3NjA5Nn0sInhzbzAwMTIiOnsibGVuZ3RoIjowLjkzNDY5MzUzNDU1NDg3ODV9LCJ4c28wMDEzIjp7Imxlbmd0aCI6MC45MzQzMTkwMDEwODEzNTJ9LCJ4c28wMDE0Ijp7Imxlbmd0aCI6MC45MDYyMTQyNzQwOTI2NjN9LCJ4c28wMDE1Ijp7Imxlbmd0aCI6MC45Mzc2NTcyNjI0OTIwMDQ5fSwieHNvMDA0MCI6eyJsZW5ndGgiOjAuOTQwNTIwMTYxNTc0MTM4MX0sInhzbzAwNDEiOnsibGVuZ3RoIjowLjkzNTkxMjk2NDE1MDU3ODF9LCJ4c28wMDM5Ijp7Imxlbmd0aCI6MC45MzM5MDQwMjg3MTA0Mzc3fSwieHNvMDAzOCI6eyJsZW5ndGgiOjAuOTMwNjUxNjYyNDM5OTU1Nn0sInhzbzAwMzUiOnsibGVuZ3RoIjowLjk1ODUxNTg5NDY5NDA0NzR9LCJ4c28wMDM2Ijp7Imxlbmd0aCI6MC45MjY5NTk4Mjg3NDQ5NjYxfSwieHNvMDAzNyI6eyJsZW5ndGgiOjAuOTUyODU1MzU0NjYwMDAyMn19&layout-nodeOverrides=eyJDaGFuZ2luZyB0aGUgQm9keSI6eyJsZW5ndGgiOjAuMzUsImRlcHRoIjoxLCJraW5kIjoiYnJhbmNoIiwiYW5nbGUiOjB9LCJSZXN0LCBFbmVyZ3kgYW5kIE1vdmVtZW50Ijp7Imxlbmd0aCI6MC4yNjA4NzksImRlcHRoIjoxLCJraW5kIjoiYnJhbmNoIiwiYW5nbGUiOjB9LCJMaW1pdHMsIFBhaW4gYW5kIERpc2FiaWxpdHkiOnsibGVuZ3RoIjowLjM4MzA5Nzc3MDQyMzc1MDg3LCJkZXB0aCI6MSwia2luZCI6ImJyYW5jaCIsImFuZ2xlIjowfSwiU2Vuc2luZyBmcm9tIEluc2lkZSI6eyJsZW5ndGgiOjAuMzUsImRlcHRoIjoxLCJraW5kIjoiYnJhbmNoIiwiYW5nbGUiOjB9LCJBcHBlYXJhbmNlIGFuZCBXb3J0aCI6eyJsZW5ndGgiOjAuMzUsImRlcHRoIjoxLCJraW5kIjoiYnJhbmNoIiwiYW5nbGUiOjB9LCJDYXJlLCBBdXRob3JpdHkgYW5kIEF1dG9ub215Ijp7Imxlbmd0aCI6MC4zMDg4NzksImRlcHRoIjoxLCJraW5kIjoiYnJhbmNoIiwiYW5nbGUiOjB9LCJPcHRpbWlzYXRpb24iOnsibGVuZ3RoIjoxLjI1LCJkZXB0aCI6Miwia2luZCI6InN1YmNhdCJ9LCJBZ2luZyI6eyJsZW5ndGgiOjEuMjUsImRlcHRoIjoyLCJraW5kIjoic3ViY2F0In0sIkF1Z21lbnRhdGlvbiI6eyJsZW5ndGgiOjEuMjUsImRlcHRoIjoyLCJraW5kIjoic3ViY2F0In0sIkJvZHkgTW9kaWZpY2F0aW9uIjp7Imxlbmd0aCI6MS4yNSwiZGVwdGgiOjIsImtpbmQiOiJzdWJjYXQifSwiU2xlZXAiOnsibGVuZ3RoIjoxLjI1LCJkZXB0aCI6Miwia2luZCI6InN1YmNhdCJ9LCJNb3ZlbWVudCI6eyJsZW5ndGgiOjEuMjUsImRlcHRoIjoyLCJraW5kIjoic3ViY2F0In0sIlJlc3QiOnsibGVuZ3RoIjoxLjI1LCJkZXB0aCI6Miwia2luZCI6InN1YmNhdCJ9LCJFbmVyZ3kiOnsibGVuZ3RoIjoxLjI1LCJkZXB0aCI6Miwia2luZCI6InN1YmNhdCJ9LCJQYWluIjp7Imxlbmd0aCI6MS4yNSwiZGVwdGgiOjIsImtpbmQiOiJzdWJjYXQifSwiQ2hyb25pYyBJbGxuZXNzIjp7Imxlbmd0aCI6MS4yNSwiZGVwdGgiOjIsImtpbmQiOiJzdWJjYXQifSwiRGlzYWJpbGl0eSI6eyJsZW5ndGgiOjEuMjUsImRlcHRoIjoyLCJraW5kIjoic3ViY2F0In0sIkludGVyb2NlcHRpb24iOnsibGVuZ3RoIjoxLjI1LCJkZXB0aCI6Miwia2luZCI6InN1YmNhdCJ9LCJTZW5zYXRpb24iOnsibGVuZ3RoIjoxLjI1LCJkZXB0aCI6Miwia2luZCI6InN1YmNhdCJ9LCJFbW90aW9uIGluIHRoZSBCb2R5Ijp7Imxlbmd0aCI6MS4yNSwiZGVwdGgiOjIsImtpbmQiOiJzdWJjYXQifSwiVG91Y2ggKG5vbi1zZXh1YWwpIjp7Imxlbmd0aCI6MS4yNSwiZGVwdGgiOjIsImtpbmQiOiJzdWJjYXQifSwiQm9keSBJbWFnZSI6eyJsZW5ndGgiOjEuMjUsImRlcHRoIjoyLCJraW5kIjoic3ViY2F0In0sIkFkb3JubWVudCI6eyJsZW5ndGgiOjEuMjUsImRlcHRoIjoyLCJraW5kIjoic3ViY2F0In0sIlZpc2liaWxpdHkiOnsibGVuZ3RoIjoxLjI1LCJkZXB0aCI6Miwia2luZCI6InN1YmNhdCJ9LCJSZWNlaXZpbmcgQ2FyZSI6eyJsZW5ndGgiOjEuMjUsImRlcHRoIjoyLCJraW5kIjoic3ViY2F0In0sIkJvZGlseSBBdXRvbm9teSI6eyJsZW5ndGgiOjEuMjUsImRlcHRoIjoyLCJraW5kIjoic3ViY2F0In0sIk1lZGljYWwgQXV0aG9yaXR5Ijp7Imxlbmd0aCI6MS4yNSwiZGVwdGgiOjIsImtpbmQiOiJzdWJjYXQifSwieHNvMDA0MiI6eyJsZW5ndGgiOjAuOTUwMDA0Mzk0MTQ1MDQ1NywiZGVwdGgiOjMsImtpbmQiOiJraW5rIn0sInhzbzAwNDMiOnsibGVuZ3RoIjowLjkyMzgwOTA1Njk1MzI1NTEsImRlcHRoIjozLCJraW5kIjoia2luayJ9LCJ4c28wMDQ0Ijp7Imxlbmd0aCI6MC45Mzc4MDY5MzcxMjc0MTUsImRlcHRoIjozLCJraW5kIjoia2luayJ9LCJ4c28wMDQ1Ijp7Imxlbmd0aCI6MC45MzA0MTY1OTcwNDg2MjEyLCJkZXB0aCI6Mywia2luZCI6ImtpbmsifSwieHNvMDA0OSI6eyJsZW5ndGgiOjAuOTM3OTk4MzIzMTYyMzcwNCwiZGVwdGgiOjMsImtpbmQiOiJraW5rIn0sInhzbzAwNDYiOnsibGVuZ3RoIjowLjk0NzUyODExMjMwODE2NiwiZGVwdGgiOjMsImtpbmQiOiJraW5rIn0sInhzbzAwNDciOnsibGVuZ3RoIjowLjkzNjI4ODI0ODgyNzE4MTIsImRlcHRoIjozLCJraW5kIjoia2luayJ9LCJ4c28wMDQ4Ijp7Imxlbmd0aCI6MC45Mzg5OTYwNTYxOTAzNTEyLCJkZXB0aCI6Mywia2luZCI6ImtpbmsifSwieHNvMDAyOSI6eyJsZW5ndGgiOjAuOTIyOTg5MzMwNTE4NTc0NSwiZGVwdGgiOjMsImtpbmQiOiJraW5rIn0sInhzbzAwMzAiOnsibGVuZ3RoIjowLjkzNjU0NDY0MjkyODc0NDcsImRlcHRoIjozLCJraW5kIjoia2luayJ9LCJ4c28wMDMxIjp7Imxlbmd0aCI6MC45NTEyNzgzMDA4NzU1MjM5LCJkZXB0aCI6Mywia2luZCI6ImtpbmsifSwieHNvMDAzMiI6eyJsZW5ndGgiOjAuOTQ2MTUxNzA5MzkyNDU1NywiZGVwdGgiOjMsImtpbmQiOiJraW5rIn0sInhzbzAwMjgiOnsibGVuZ3RoIjowLjkyNzA2NzU0MzgwMDExMjgsImRlcHRoIjozLCJraW5kIjoia2luayJ9LCJ4c28wMDI3Ijp7Imxlbmd0aCI6MC45MzgwMDUzODg5MTU3NTY3LCJkZXB0aCI6Mywia2luZCI6ImtpbmsifSwieHNvMDAzMyI6eyJsZW5ndGgiOjAuOTM4NTQxMTg2MzcyNTgxMywiZGVwdGgiOjMsImtpbmQiOiJraW5rIn0sInhzbzAwMzQiOnsibGVuZ3RoIjowLjkzODk4NTc5MzAyNjk2NzYsImRlcHRoIjozLCJraW5kIjoia2luayJ9LCJ4c28wMDIyIjp7Imxlbmd0aCI6MC45NTMyOTA1MTI3MjU3MDU1LCJkZXB0aCI6Mywia2luZCI6ImtpbmsifSwieHNvMDAyMyI6eyJsZW5ndGgiOjAuOTMwNDI1NDk2MzY5OCwiZGVwdGgiOjMsImtpbmQiOiJraW5rIn0sInhzbzAwMjQiOnsibGVuZ3RoIjowLjkzMzE4NTU5MDM3OTQ2MTksImRlcHRoIjozLCJraW5kIjoia2luayJ9LCJ4c28wMDI2Ijp7Imxlbmd0aCI6MC45Mzc0OTYwOTUzMDEyMjAyLCJkZXB0aCI6Mywia2luZCI6ImtpbmsifSwieHNvMDAyMSI6eyJsZW5ndGgiOjAuOTQxNzQ5Mzc5MTEyODk1OSwiZGVwdGgiOjMsImtpbmQiOiJraW5rIn0sInhzbzAwMjAiOnsibGVuZ3RoIjowLjk0Mjk5NzU5MDYyNjU2MTMsImRlcHRoIjozLCJraW5kIjoia2luayJ9LCJ4c28wMDE4Ijp7Imxlbmd0aCI6MC45NDkyNTM1MjQyMzg5NjMsImRlcHRoIjozLCJraW5kIjoia2luayJ9LCJ4c28wMDI1Ijp7Imxlbmd0aCI6MC45NTIwMjgwMzM2MTc4NTQ0LCJkZXB0aCI6Mywia2luZCI6ImtpbmsifSwieHNvMDAxOSI6eyJsZW5ndGgiOjAuOTQyNDA5MjE4NzU5NjE0NiwiZGVwdGgiOjMsImtpbmQiOiJraW5rIn0sInhzbzAwMTciOnsibGVuZ3RoIjowLjkzNzg0MjQ2ODA3Njc4LCJkZXB0aCI6Mywia2luZCI6ImtpbmsifSwieHNvMDAwMSI6eyJsZW5ndGgiOjAuOTIzODUxNzE3MzE2OTk3OSwiZGVwdGgiOjMsImtpbmQiOiJraW5rIn0sInhzbzAwMDIiOnsibGVuZ3RoIjowLjkzNjgwNjMyMzQzMzQyNjQsImRlcHRoIjozLCJraW5kIjoia2luayJ9LCJ4c28wMDAzIjp7Imxlbmd0aCI6MC45MjU2MDEzMDUzOTYyMTMyLCJkZXB0aCI6Mywia2luZCI6ImtpbmsifSwieHNvMDAwNCI6eyJsZW5ndGgiOjAuOTI2MzQxNzIwNTk0NDQ1MywiZGVwdGgiOjMsImtpbmQiOiJraW5rIn0sInhzbzAwMDUiOnsibGVuZ3RoIjowLjkzMDc2MTk5MTk2MDk0NTQsImRlcHRoIjozLCJraW5kIjoia2luayJ9LCJ4c28wMDA2Ijp7Imxlbmd0aCI6MC45MzU4MTA4NzgwNzk3NTQyLCJkZXB0aCI6Mywia2luZCI6ImtpbmsifSwieHNvMDAwNyI6eyJsZW5ndGgiOjAuOTIxMzk4MTQ0OTQ1NjQ5NiwiZGVwdGgiOjMsImtpbmQiOiJraW5rIn0sInhzbzAwMDgiOnsibGVuZ3RoIjowLjkzMTg2NzYyMDkxNjU3NzcsImRlcHRoIjozLCJraW5kIjoia2luayJ9LCJ4c28wMDA5Ijp7Imxlbmd0aCI6MC45NDUwOTE4NTk0NzcwNDc4LCJkZXB0aCI6Mywia2luZCI6ImtpbmsifSwieHNvMDAxMCI6eyJsZW5ndGgiOjAuOTM4MTk5MDY4MDE1ODE2NywiZGVwdGgiOjMsImtpbmQiOiJraW5rIn0sInhzbzAwMTEiOnsibGVuZ3RoIjowLjkzNzE4MjEzMDY4MzM5NzEsImRlcHRoIjozLCJraW5kIjoia2luayJ9LCJ4c28wMDE2Ijp7Imxlbmd0aCI6MC45MDg3Mzk0NzQ0NzYwOTYsImRlcHRoIjozLCJraW5kIjoia2luayJ9LCJ4c28wMDEyIjp7Imxlbmd0aCI6MC45MzQ2OTM1MzQ1NTQ4Nzg1LCJkZXB0aCI6Mywia2luZCI6ImtpbmsifSwieHNvMDAxMyI6eyJsZW5ndGgiOjAuOTM0MzE5MDAxMDgxMzUyLCJkZXB0aCI6Mywia2luZCI6ImtpbmsifSwieHNvMDAxNCI6eyJsZW5ndGgiOjAuOTA2MjE0Mjc0MDkyNjYzLCJkZXB0aCI6Mywia2luZCI6ImtpbmsifSwieHNvMDAxNSI6eyJsZW5ndGgiOjAuOTM3NjU3MjYyNDkyMDA0OSwiZGVwdGgiOjMsImtpbmQiOiJraW5rIn0sInhzbzAwNDAiOnsibGVuZ3RoIjowLjk0MDUyMDE2MTU3NDEzODEsImRlcHRoIjozLCJraW5kIjoia2luayJ9LCJ4c28wMDQxIjp7Imxlbmd0aCI6MC45MzU5MTI5NjQxNTA1NzgxLCJkZXB0aCI6Mywia2luZCI6ImtpbmsifSwieHNvMDAzOSI6eyJsZW5ndGgiOjAuOTMzOTA0MDI4NzEwNDM3NywiZGVwdGgiOjMsImtpbmQiOiJraW5rIn0sInhzbzAwMzgiOnsibGVuZ3RoIjowLjkzMDY1MTY2MjQzOTk1NTYsImRlcHRoIjozLCJraW5kIjoia2luayJ9LCJ4c28wMDM1Ijp7Imxlbmd0aCI6MC45NTg1MTU4OTQ2OTQwNDc0LCJkZXB0aCI6Mywia2luZCI6ImtpbmsifSwieHNvMDAzNiI6eyJsZW5ndGgiOjAuOTI2OTU5ODI4NzQ0OTY2MSwiZGVwdGgiOjMsImtpbmQiOiJraW5rIn0sInhzbzAwMzciOnsibGVuZ3RoIjowLjk1Mjg1NTM1NDY2MDAwMjIsImRlcHRoIjozLCJraW5kIjoia2luayJ9fQ",
+   "fingerprint": "{\"animations\":false,\"autoShrinkFactor\":0.76,\"branchOrder\":\"landscape-antipodal\",\"branchOverrides\":{\"Appearance and Worth\":{\"angle\":0,\"length\":0.35},\"Care, Authority and Autonomy\":{\"angle\":0,\"length\":0.308879},\"Changing the Body\":{\"angle\":0,\"length\":0.35},\"Limits, Pain and Disability\":{\"angle\":0,\"length\":0.38309777042375087},\"Rest, Energy and Movement\":{\"angle\":0,\"length\":0.260879},\"Sensing from Inside\":{\"angle\":0,\"length\":0.35}},\"branchSpokeAutoShrink\":{},\"centerRingScale\":10,\"collision\":\"grow\",\"crossmin\":false,\"expandAll\":true,\"fontScale\":30,\"kinkAngleOffsets\":{},\"kinkOverrides\":{\"xso0001\":{\"length\":0.9238517173169979},\"xso0002\":{\"length\":0.9368063234334264},\"xso0003\":{\"length\":0.9256013053962132},\"xso0004\":{\"length\":0.9263417205944453},\"xso0005\":{\"length\":0.9307619919609454},\"xso0006\":{\"length\":0.9358108780797542},\"xso0007\":{\"length\":0.9213981449456496},\"xso0008\":{\"length\":0.9318676209165777},\"xso0009\":{\"length\":0.9450918594770478},\"xso0010\":{\"length\":0.9381990680158167},\"xso0011\":{\"length\":0.9371821306833971},\"xso0012\":{\"length\":0.9346935345548785},\"xso0013\":{\"length\":0.934319001081352},\"xso0014\":{\"length\":0.906214274092663},\"xso0015\":{\"length\":0.9376572624920049},\"xso0016\":{\"length\":0.908739474476096},\"xso0017\":{\"length\":0.93784246807678},\"xso0018\":{\"length\":0.949253524238963},\"xso0019\":{\"length\":0.9424092187596146},\"xso0020\":{\"length\":0.9429975906265613},\"xso0021\":{\"length\":0.9417493791128959},\"xso0022\":{\"length\":0.9532905127257055},\"xso0023\":{\"length\":0.9304254963698},\"xso0024\":{\"length\":0.9331855903794619},\"xso0025\":{\"length\":0.9520280336178544},\"xso0026\":{\"length\":0.9374960953012202},\"xso0027\":{\"length\":0.9380053889157567},\"xso0028\":{\"length\":0.9270675438001128},\"xso0029\":{\"length\":0.9229893305185745},\"xso0030\":{\"length\":0.9365446429287447},\"xso0031\":{\"length\":0.9512783008755239},\"xso0032\":{\"length\":0.9461517093924557},\"xso0033\":{\"length\":0.9385411863725813},\"xso0034\":{\"length\":0.9389857930269676},\"xso0035\":{\"length\":0.9585158946940474},\"xso0036\":{\"length\":0.9269598287449661},\"xso0037\":{\"length\":0.9528553546600022},\"xso0038\":{\"length\":0.9306516624399556},\"xso0039\":{\"length\":0.9339040287104377},\"xso0040\":{\"length\":0.9405201615741381},\"xso0041\":{\"length\":0.9359129641505781},\"xso0042\":{\"length\":0.9500043941450457},\"xso0043\":{\"length\":0.9238090569532551},\"xso0044\":{\"length\":0.937806937127415},\"xso0045\":{\"length\":0.9304165970486212},\"xso0046\":{\"length\":0.947528112308166},\"xso0047\":{\"length\":0.9362882488271812},\"xso0048\":{\"length\":0.9389960561903512},\"xso0049\":{\"length\":0.9379983231623704}},\"leafOvergrowth\":100,\"mapSliders\":false,\"nudge\":false,\"pad\":1.4,\"propFan\":true,\"repulsion\":0,\"repulsionEnabled\":false,\"showRelations\":false,\"solverMidline\":\"repulsion\",\"spacing\":\"airy\",\"spokeLen\":2.6,\"stagger\":true,\"staggerDensity\":false,\"staticMap\":false,\"subLen\":1.2,\"subcatAngleOffsets\":{},\"subcatCloudShrinkFactor\":0.76,\"subcatOrder\":true,\"subcatOverrides\":{\"Adornment\":{\"length\":1.25},\"Aging\":{\"length\":1.25},\"Augmentation\":{\"length\":1.25},\"Bodily Autonomy\":{\"length\":1.25},\"Body Image\":{\"length\":1.25},\"Body Modification\":{\"length\":1.25},\"Chronic Illness\":{\"length\":1.25},\"Disability\":{\"length\":1.25},\"Emotion in the Body\":{\"length\":1.25},\"Energy\":{\"length\":1.25},\"Interoception\":{\"length\":1.25},\"Medical Authority\":{\"length\":1.25},\"Movement\":{\"length\":1.25},\"Optimisation\":{\"length\":1.25},\"Pain\":{\"length\":1.25},\"Receiving Care\":{\"length\":1.25},\"Rest\":{\"length\":1.25},\"Sensation\":{\"length\":1.25},\"Sleep\":{\"length\":1.25},\"Touch (non-sexual)\":{\"length\":1.25},\"Visibility\":{\"length\":1.25}},\"subcatSpokeAutoShrink\":{}}",
+   "treeSignature": "cat-appearance-and-worth:sub-adornment[xso0012,xso0013],sub-body-image[xso0009,xso0010,xso0011,xso0016],sub-visibility[xso0014,xso0015]|cat-care-authority-and-autonomy:sub-bodily-autonomy[xso0038,xso0039,xso0041],sub-medical-authority[xso0035,xso0036,xso0037],sub-receiving-care[xso0040]|cat-changing-the-body:sub-aging[xso0044,xso0045,xso0049],sub-augmentation[xso0046,xso0047],sub-body-modification[xso0048],sub-optimisation[xso0042,xso0043]|cat-limits-pain-and-disability:sub-chronic-illness[xso0020,xso0021,xso0024,xso0026],sub-disability[xso0017,xso0018,xso0019,xso0025],sub-pain[xso0022,xso0023]|cat-rest-energy-and-movement:sub-energy[xso0033,xso0034],sub-movement[xso0030,xso0031,xso0032],sub-rest[xso0027,xso0028],sub-sleep[xso0029]|cat-sensing-from-inside:sub-emotion-in-the-body[xso0005,xso0006],sub-interoception[xso0001,xso0002],sub-sensation[xso0003,xso0004],sub-touch-non-sexual[xso0007,xso0008]",
+   "crossings": 88.15710808993168,
+   "branches": [
+    {
+     "name": "Care, Authority and Autonomy",
+     "catId": "cat-care-authority-and-autonomy",
+     "angle": -1.121997376282069,
+     "sector": 0.8975979010256552,
+     "topicCloudRadius": 210.8,
+     "topicCloudRadiusBase": 210.8,
+     "spokeAdjust20": 0,
+     "topics": [
+      {
+       "id": "sub-receiving-care",
+       "angle": -1.4261484912881,
+       "sector": 0.25438908597370674,
+       "cloudAngle": 0.7978648009116937,
+       "cloudRadius": 342.8494378663588,
+       "cloudCount": 3,
+       "cloudIndex": 0,
+       "childCloudRadius": 170,
+       "curve": false,
+       "radialFit20": null,
+       "children": [
+        {
+         "id": "xso0040",
+         "angle": -1.4261484912881,
+         "sector": 0.24421352253475848,
+         "cloudAngle": 0.7978648009116937,
+         "cloudRadius": 204,
+         "cloudCount": 1,
+         "cloudIndex": 0,
+         "curve": false,
+         "radialFit20": null
+        }
+       ]
+      },
+      {
+       "id": "sub-bodily-autonomy",
+       "angle": -1.146878390798231,
+       "sector": 0.30415111500603087,
+       "cloudAngle": -1.1219973762820687,
+       "cloudRadius": 391.16721796215927,
+       "cloudCount": 3,
+       "cloudIndex": 1,
+       "childCloudRadius": 262.0233819195838,
+       "curve": false,
+       "radialFit20": null,
+       "children": [
+        {
+         "id": "xso0041",
+         "angle": -1.2442067476001608,
+         "sector": 0.09732835680192987,
+         "cloudAngle": -1.1219973762820687,
+         "cloudRadius": 314.42805830350056,
+         "cloudCount": 3,
+         "cloudIndex": 0,
+         "curve": false,
+         "radialFit20": null
+        },
+        {
+         "id": "xso0039",
+         "angle": -1.146878390798231,
+         "sector": 0.09732835680192987,
+         "cloudAngle": 0.7978648009116935,
+         "cloudRadius": 314.42805830350056,
+         "cloudCount": 3,
+         "cloudIndex": 1,
+         "curve": false,
+         "radialFit20": null
+        },
+        {
+         "id": "xso0038",
+         "angle": -1.049550033996301,
+         "sector": 0.09732835680192987,
+         "cloudAngle": -3.041859553475831,
+         "cloudRadius": 314.42805830350056,
+         "cloudCount": 3,
+         "cloudIndex": 2,
+         "curve": false,
+         "radialFit20": null
+        }
+       ]
+      },
+      {
+       "id": "sub-medical-authority",
+       "angle": -0.8427272757922002,
+       "sector": 0.30415111500603087,
+       "cloudAngle": -3.041859553475831,
+       "cloudRadius": 210.8,
+       "cloudCount": 3,
+       "cloudIndex": 2,
+       "childCloudRadius": 262.0233819195838,
+       "curve": false,
+       "radialFit20": null,
+       "children": [
+        {
+         "id": "xso0035",
+         "angle": -0.94005563259413,
+         "sector": 0.09732835680192987,
+         "cloudAngle": -3.041859553475831,
+         "cloudRadius": 322.3611337937074,
+         "cloudCount": 3,
+         "cloudIndex": 0,
+         "curve": false,
+         "radialFit20": null
+        },
+        {
+         "id": "xso0036",
+         "angle": -0.8427272757922002,
+         "sector": 0.09732835680192987,
+         "cloudAngle": -1.1219973762820687,
+         "cloudRadius": 314.42805830350056,
+         "cloudCount": 3,
+         "cloudIndex": 1,
+         "curve": false,
+         "radialFit20": null
+        },
+        {
+         "id": "xso0037",
+         "angle": -0.7453989189902703,
+         "sector": 0.09732835680192987,
+         "cloudAngle": 1.3214635765099934,
+         "cloudRadius": 314.42805830350056,
+         "cloudCount": 3,
+         "cloudIndex": 2,
+         "curve": false,
+         "radialFit20": null
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Appearance and Worth",
+     "catId": "cat-appearance-and-worth",
+     "angle": -0.1795195802051311,
+     "sector": 0.9873576911282206,
+     "topicCloudRadius": 210.8,
+     "topicCloudRadiusBase": 210.8,
+     "spokeAdjust20": 0,
+     "topics": [
+      {
+       "id": "sub-visibility",
+       "angle": -0.5258654369645253,
+       "sector": 0.2597593925695456,
+       "cloudAngle": 1.7403425969886315,
+       "cloudRadius": 210.8,
+       "cloudCount": 3,
+       "cloudIndex": 0,
+       "childCloudRadius": 174.68225461305587,
+       "curve": false,
+       "radialFit20": null,
+       "children": [
+        {
+         "id": "xso0014",
+         "angle": -0.5882076911812162,
+         "sector": 0.1246845084333819,
+         "cloudAngle": 1.7403425969886315,
+         "cloudRadius": 228.6453364088128,
+         "cloudCount": 2,
+         "cloudIndex": 0,
+         "curve": false,
+         "radialFit20": null
+        },
+        {
+         "id": "xso0015",
+         "angle": -0.46352318274783433,
+         "sector": 0.1246845084333819,
+         "cloudAngle": -2.6229805329971927,
+         "cloudRadius": 209.61870553566703,
+         "cloudCount": 2,
+         "cloudIndex": 1,
+         "curve": false,
+         "radialFit20": null
+        }
+       ]
+      },
+      {
+       "id": "sub-body-image",
+       "angle": -0.1795195802051311,
+       "sector": 0.4329323209492427,
+       "cloudAngle": -0.17951958020513104,
+       "cloudRadius": 210.8,
+       "cloudCount": 3,
+       "cloudIndex": 1,
+       "childCloudRadius": 349.36450922611175,
+       "curve": false,
+       "radialFit20": null,
+       "children": [
+        {
+         "id": "xso0009",
+         "angle": -0.33537521574685847,
+         "sector": 0.10390375702781825,
+         "cloudAngle": -0.17951958020513104,
+         "cloudRadius": 505.495262320165,
+         "cloudCount": 4,
+         "cloudIndex": 0,
+         "curve": false,
+         "radialFit20": null
+        },
+        {
+         "id": "xso0010",
+         "angle": -0.23147145871904026,
+         "sector": 0.10390375702781825,
+         "cloudAngle": 0.9723977261111263,
+         "cloudRadius": 478.16083187669045,
+         "cloudCount": 4,
+         "cloudIndex": 1,
+         "curve": false,
+         "radialFit20": null
+        },
+        {
+         "id": "xso0016",
+         "angle": -0.12756770169122203,
+         "sector": 0.10390375702781825,
+         "cloudAngle": -1.3314368865213884,
+         "cloudRadius": 419.23741107133407,
+         "cloudCount": 4,
+         "cloudIndex": 2,
+         "curve": false,
+         "radialFit20": null
+        },
+        {
+         "id": "xso0011",
+         "angle": -0.023663944663403776,
+         "sector": 0.10390375702781825,
+         "cloudAngle": 2.1243150324273836,
+         "cloudRadius": 419.23741107133407,
+         "cloudCount": 4,
+         "cloudIndex": 3,
+         "curve": false,
+         "radialFit20": null
+        }
+       ]
+      },
+      {
+       "id": "sub-adornment",
+       "angle": 0.16682627655426308,
+       "sector": 0.2597593925695456,
+       "cloudAngle": -2.0993817573988935,
+       "cloudRadius": 210.8,
+       "cloudCount": 3,
+       "cloudIndex": 2,
+       "childCloudRadius": 174.68225461305587,
+       "curve": false,
+       "radialFit20": null,
+       "children": [
+        {
+         "id": "xso0012",
+         "angle": 0.10448402233757213,
+         "sector": 0.1246845084333819,
+         "cloudAngle": -2.0993817573988935,
+         "cloudRadius": 332.6791441847762,
+         "cloudCount": 2,
+         "cloudIndex": 0,
+         "curve": false,
+         "radialFit20": null
+        },
+        {
+         "id": "xso0013",
+         "angle": 0.22916853077095403,
+         "sector": 0.1246845084333819,
+         "cloudAngle": -0.17951958020513126,
+         "cloudRadius": 209.61870553566703,
+         "cloudCount": 2,
+         "cloudIndex": 1,
+         "curve": false,
+         "radialFit20": null
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Limits, Pain and Disability",
+     "catId": "cat-limits-pain-and-disability",
+     "angle": 0.8975979010256551,
+     "sector": 1.1668772713333517,
+     "topicCloudRadius": 210.8,
+     "topicCloudRadiusBase": 210.8,
+     "spokeAdjust20": 0,
+     "topics": [
+      {
+       "id": "sub-pain",
+       "angle": 0.4622245601435531,
+       "sector": 0.2612240045292612,
+       "cloudAngle": 2.8174600782194177,
+       "cloudRadius": 210.8,
+       "cloudCount": 3,
+       "cloudIndex": 0,
+       "childCloudRadius": 174.68225461305587,
+       "curve": false,
+       "radialFit20": null,
+       "children": [
+        {
+         "id": "xso0022",
+         "angle": 0.39953079905653044,
+         "sector": 0.12538752217404536,
+         "cloudAngle": 2.8174600782194177,
+         "cloudRadius": 354.28289200117587,
+         "cloudCount": 2,
+         "cloudIndex": 0,
+         "curve": false,
+         "radialFit20": null
+        },
+        {
+         "id": "xso0023",
+         "angle": 0.5249183212305758,
+         "sector": 0.12538752217404536,
+         "cloudAngle": -1.5458630517664063,
+         "cloudRadius": 209.61870553566703,
+         "cloudCount": 2,
+         "cloudIndex": 1,
+         "curve": false,
+         "radialFit20": null
+        }
+       ]
+      },
+      {
+       "id": "sub-chronic-illness",
+       "angle": 0.8105232328492347,
+       "sector": 0.435373340882102,
+       "cloudAngle": 0.8975979010256552,
+       "cloudRadius": 223.8948568061919,
+       "cloudCount": 3,
+       "cloudIndex": 1,
+       "childCloudRadius": 349.36450922611175,
+       "curve": false,
+       "radialFit20": null,
+       "children": [
+        {
+         "id": "xso0024",
+         "angle": 0.653788830131678,
+         "sector": 0.10448960181170448,
+         "cloudAngle": 0.8975979010256552,
+         "cloudRadius": 462.68649071859795,
+         "cloudCount": 4,
+         "cloudIndex": 0,
+         "curve": false,
+         "radialFit20": null
+        },
+        {
+         "id": "xso0026",
+         "angle": 0.7582784319433825,
+         "sector": 0.10448960181170448,
+         "cloudAngle": 2.0495152073419125,
+         "cloudRadius": 500.13606143047383,
+         "cloudCount": 4,
+         "cloudIndex": 1,
+         "curve": false,
+         "radialFit20": null
+        },
+        {
+         "id": "xso0021",
+         "angle": 0.862768033755087,
+         "sector": 0.10448960181170448,
+         "cloudAngle": -0.25431940529060215,
+         "cloudRadius": 419.23741107133407,
+         "cloudCount": 4,
+         "cloudIndex": 2,
+         "curve": false,
+         "radialFit20": null
+        },
+        {
+         "id": "xso0020",
+         "angle": 0.9672576355667916,
+         "sector": 0.10448960181170448,
+         "cloudAngle": -3.081752793521417,
+         "cloudRadius": 419.23741107133407,
+         "cloudCount": 4,
+         "cloudIndex": 3,
+         "curve": false,
+         "radialFit20": null
+        }
+       ]
+      },
+      {
+       "id": "sub-disability",
+       "angle": 1.2458965737313366,
+       "sector": 0.435373340882102,
+       "cloudAngle": -1.0222642761681073,
+       "cloudRadius": 210.8,
+       "cloudCount": 3,
+       "cloudIndex": 2,
+       "childCloudRadius": 349.36450922611175,
+       "curve": false,
+       "radialFit20": null,
+       "children": [
+        {
+         "id": "xso0018",
+         "angle": 1.08916217101378,
+         "sector": 0.10448960181170448,
+         "cloudAngle": -1.0222642761681073,
+         "cloudRadius": 524.2532027985302,
+         "cloudCount": 4,
+         "cloudIndex": 0,
+         "curve": false,
+         "radialFit20": null
+        },
+        {
+         "id": "xso0025",
+         "angle": 1.1936517728254845,
+         "sector": 0.10448960181170448,
+         "cloudAngle": 0.12965303014815,
+         "cloudRadius": 508.535655226556,
+         "cloudCount": 4,
+         "cloudIndex": 1,
+         "curve": false,
+         "radialFit20": null
+        },
+        {
+         "id": "xso0019",
+         "angle": 1.298141374637189,
+         "sector": 0.10448960181170448,
+         "cloudAngle": -2.1741815824843647,
+         "cloudRadius": 419.23741107133407,
+         "cloudCount": 4,
+         "cloudIndex": 2,
+         "curve": false,
+         "radialFit20": null
+        },
+        {
+         "id": "xso0017",
+         "angle": 1.4026309764488936,
+         "sector": 0.10448960181170448,
+         "cloudAngle": 1.2815703364644073,
+         "cloudRadius": 419.23741107133407,
+         "cloudCount": 4,
+         "cloudIndex": 3,
+         "curve": false,
+         "radialFit20": null
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Rest, Energy and Movement",
+     "catId": "cat-rest-energy-and-movement",
+     "angle": 2.019595277307724,
+     "sector": 1.0771174812307862,
+     "topicCloudRadius": 210.8,
+     "topicCloudRadiusBase": 210.8,
+     "spokeAdjust20": 0,
+     "topics": [
+      {
+       "id": "sub-sleep",
+       "angle": 1.6256843721991276,
+       "sector": 0.25438908597370674,
+       "cloudAngle": -2.1037450805288787,
+       "cloudRadius": 210.8,
+       "cloudCount": 4,
+       "cloudIndex": 0,
+       "childCloudRadius": 170,
+       "curve": false,
+       "radialFit20": null,
+       "children": [
+        {
+         "id": "xso0029",
+         "angle": 1.6256843721991276,
+         "sector": 0.24421352253475848,
+         "cloudAngle": -2.1037450805288787,
+         "cloudRadius": 204,
+         "cloudCount": 1,
+         "cloudIndex": 0,
+         "curve": false,
+         "radialFit20": null
+        }
+       ]
+      },
+      {
+       "id": "sub-movement",
+       "angle": 1.8924007343208709,
+       "sector": 0.2790436382697794,
+       "cloudAngle": 2.7395435937553856,
+       "cloudRadius": 210.8,
+       "cloudCount": 4,
+       "cloudIndex": 1,
+       "childCloudRadius": 262.0233819195838,
+       "curve": false,
+       "radialFit20": null,
+       "children": [
+        {
+         "id": "xso0030",
+         "angle": 1.8031067700745416,
+         "sector": 0.0892939642463294,
+         "cloudAngle": 2.7395435937553856,
+         "cloudRadius": 314.42805830350056,
+         "cloudCount": 3,
+         "cloudIndex": 0,
+         "curve": false,
+         "radialFit20": null
+        },
+        {
+         "id": "xso0031",
+         "angle": 1.892400734320871,
+         "sector": 0.0892939642463294,
+         "cloudAngle": -1.6237795362304388,
+         "cloudRadius": 314.42805830350056,
+         "cloudCount": 3,
+         "cloudIndex": 1,
+         "curve": false,
+         "radialFit20": null
+        },
+        {
+         "id": "xso0032",
+         "angle": 1.9816946985672006,
+         "sector": 0.0892939642463294,
+         "cloudAngle": 0.8196814165616232,
+         "cloudRadius": 314.42805830350056,
+         "cloudCount": 3,
+         "cloudIndex": 2,
+         "curve": false,
+         "radialFit20": null
+        }
+       ]
+      },
+      {
+       "id": "sub-rest",
+       "angle": 2.159117096442614,
+       "sector": 0.25438908597370674,
+       "cloudAngle": 1.2996469608600636,
+       "cloudRadius": 210.8,
+       "cloudCount": 4,
+       "cloudIndex": 2,
+       "childCloudRadius": 174.68225461305587,
+       "curve": false,
+       "radialFit20": null,
+       "children": [
+        {
+         "id": "xso0028",
+         "angle": 2.0980637158089244,
+         "sector": 0.12210676126737924,
+         "cloudAngle": 1.2996469608600636,
+         "cloudRadius": 322.6338521071788,
+         "cloudCount": 2,
+         "cloudIndex": 0,
+         "curve": false,
+         "radialFit20": null
+        },
+        {
+         "id": "xso0027",
+         "angle": 2.2201704770763038,
+         "sector": 0.12210676126737924,
+         "cloudAngle": -3.063676169125761,
+         "cloudRadius": 209.61870553566703,
+         "cloudCount": 2,
+         "cloudIndex": 1,
+         "curve": false,
+         "radialFit20": null
+        }
+       ]
+      },
+      {
+       "id": "sub-energy",
+       "angle": 2.4135061824163206,
+       "sector": 0.25438908597370674,
+       "cloudAngle": -0.14024967203525837,
+       "cloudRadius": 210.8,
+       "cloudCount": 4,
+       "cloudIndex": 3,
+       "childCloudRadius": 174.68225461305587,
+       "curve": false,
+       "radialFit20": null,
+       "children": [
+        {
+         "id": "xso0033",
+         "angle": 2.352452801782631,
+         "sector": 0.12210676126737924,
+         "cloudAngle": -0.14024967203525837,
+         "cloudRadius": 400.7315219472325,
+         "cloudCount": 2,
+         "cloudIndex": 0,
+         "curve": false,
+         "radialFit20": null
+        },
+        {
+         "id": "xso0034",
+         "angle": 2.4745595630500103,
+         "sector": 0.12210676126737924,
+         "cloudAngle": 1.7796125051585039,
+         "cloudRadius": 209.61870553566703,
+         "cloudCount": 2,
+         "cloudIndex": 1,
+         "curve": false,
+         "radialFit20": null
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Sensing from Inside",
+     "catId": "cat-sensing-from-inside",
+     "angle": 3.0967127585385104,
+     "sector": 1.0771174812307862,
+     "topicCloudRadius": 210.8,
+     "topicCloudRadiusBase": 210.8,
+     "spokeAdjust20": 0,
+     "topics": [
+      {
+       "id": "sub-touch-non-sexual",
+       "angle": 2.7058836724669226,
+       "sector": 0.2605527240477249,
+       "cloudAngle": -1.0266275992980927,
+       "cloudRadius": 505.6666102755601,
+       "cloudCount": 4,
+       "cloudIndex": 0,
+       "childCloudRadius": 174.68225461305587,
+       "curve": false,
+       "radialFit20": null,
+       "children": [
+        {
+         "id": "xso0008",
+         "angle": 2.6433510186954687,
+         "sector": 0.12506530754290796,
+         "cloudAngle": -1.0266275992980927,
+         "cloudRadius": 248.81874216730338,
+         "cloudCount": 2,
+         "cloudIndex": 0,
+         "curve": false,
+         "radialFit20": null
+        },
+        {
+         "id": "xso0007",
+         "angle": 2.7684163262383765,
+         "sector": 0.12506530754290796,
+         "cloudAngle": 0.8932345778956696,
+         "cloudRadius": 209.61870553566703,
+         "cloudCount": 2,
+         "cloudIndex": 1,
+         "curve": false,
+         "radialFit20": null
+        }
+       ]
+      },
+      {
+       "id": "sub-emotion-in-the-body",
+       "angle": 2.9664363965146476,
+       "sector": 0.2605527240477249,
+       "cloudAngle": -2.466524232193415,
+       "cloudRadius": 372.9161893654691,
+       "cloudCount": 4,
+       "cloudIndex": 1,
+       "childCloudRadius": 174.68225461305587,
+       "curve": false,
+       "radialFit20": null,
+       "children": [
+        {
+         "id": "xso0006",
+         "angle": 2.9039037427431937,
+         "sector": 0.12506530754290796,
+         "cloudAngle": -2.466524232193415,
+         "cloudRadius": 324.8704996011654,
+         "cloudCount": 2,
+         "cloudIndex": 0,
+         "curve": false,
+         "radialFit20": null
+        },
+        {
+         "id": "xso0005",
+         "angle": 3.0289690502861015,
+         "sector": 0.12506530754290796,
+         "cloudAngle": -0.5466620549996526,
+         "cloudRadius": 209.61870553566703,
+         "cloudCount": 2,
+         "cloudIndex": 1,
+         "curve": false,
+         "radialFit20": null
+        }
+       ]
+      },
+      {
+       "id": "sub-sensation",
+       "angle": 3.2269891205623726,
+       "sector": 0.2605527240477249,
+       "cloudAngle": 2.37676444209085,
+       "cloudRadius": 296.4258257342596,
+       "cloudCount": 4,
+       "cloudIndex": 2,
+       "childCloudRadius": 174.68225461305587,
+       "curve": false,
+       "radialFit20": null,
+       "children": [
+        {
+         "id": "xso0004",
+         "angle": 3.1644564667909187,
+         "sector": 0.12506530754290796,
+         "cloudAngle": 2.37676444209085,
+         "cloudRadius": 236.40420719260692,
+         "cloudCount": 2,
+         "cloudIndex": 0,
+         "curve": false,
+         "radialFit20": null
+        },
+        {
+         "id": "xso0003",
+         "angle": 3.2895217743338265,
+         "sector": 0.12506530754290796,
+         "cloudAngle": -1.9865586878949746,
+         "cloudRadius": 209.61870553566703,
+         "cloudCount": 2,
+         "cloudIndex": 1,
+         "curve": false,
+         "radialFit20": null
+        }
+       ]
+      },
+      {
+       "id": "sub-interoception",
+       "angle": 3.4875418446100976,
+       "sector": 0.2605527240477249,
+       "cloudAngle": 0.9368678091955278,
+       "cloudRadius": 210.8,
+       "cloudCount": 4,
+       "cloudIndex": 3,
+       "childCloudRadius": 174.68225461305587,
+       "curve": false,
+       "radialFit20": null,
+       "children": [
+        {
+         "id": "xso0001",
+         "angle": 3.4250091908386437,
+         "sector": 0.12506530754290796,
+         "cloudAngle": 0.9368678091955278,
+         "cloudRadius": 300.68470568467524,
+         "cloudCount": 2,
+         "cloudIndex": 0,
+         "curve": false,
+         "radialFit20": null
+        },
+        {
+         "id": "xso0002",
+         "angle": 3.5500744983815515,
+         "sector": 0.12506530754290796,
+         "cloudAngle": 2.85672998638929,
+         "cloudRadius": 209.61870553566703,
+         "cloudCount": 2,
+         "cloudIndex": 1,
+         "curve": false,
+         "radialFit20": null
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Changing the Body",
+     "catId": "cat-changing-the-body",
+     "angle": 4.173830239769297,
+     "sector": 1.0771174812307862,
+     "topicCloudRadius": 210.8,
+     "topicCloudRadiusBase": 210.8,
+     "spokeAdjust20": 0,
+     "topics": [
+      {
+       "id": "sub-body-modification",
+       "angle": 3.7799193346607,
+       "sector": 0.25438908597370674,
+       "cloudAngle": 0.05048988193269352,
+       "cloudRadius": 339.7239333423323,
+       "cloudCount": 4,
+       "cloudIndex": 0,
+       "childCloudRadius": 170,
+       "curve": false,
+       "radialFit20": null,
+       "children": [
+        {
+         "id": "xso0048",
+         "angle": 3.7799193346607,
+         "sector": 0.24421352253475848,
+         "cloudAngle": 0.05048988193269351,
+         "cloudRadius": 204,
+         "cloudCount": 1,
+         "cloudIndex": 0,
+         "curve": false,
+         "radialFit20": null
+        }
+       ]
+      },
+      {
+       "id": "sub-aging",
+       "angle": 4.046635696782443,
+       "sector": 0.2790436382697794,
+       "cloudAngle": -1.3894067509626284,
+       "cloudRadius": 210.8,
+       "cloudCount": 4,
+       "cloudIndex": 1,
+       "childCloudRadius": 262.0233819195838,
+       "curve": false,
+       "radialFit20": null,
+       "children": [
+        {
+         "id": "xso0049",
+         "angle": 3.9573417325361135,
+         "sector": 0.0892939642463294,
+         "cloudAngle": -1.3894067509626284,
+         "cloudRadius": 314.42805830350056,
+         "cloudCount": 3,
+         "cloudIndex": 0,
+         "curve": false,
+         "radialFit20": null
+        },
+        {
+         "id": "xso0045",
+         "angle": 4.046635696782443,
+         "sector": 0.0892939642463294,
+         "cloudAngle": 0.5304554262311338,
+         "cloudRadius": 314.42805830350056,
+         "cloudCount": 3,
+         "cloudIndex": 1,
+         "curve": false,
+         "radialFit20": null
+        },
+        {
+         "id": "xso0044",
+         "angle": 4.135929661028772,
+         "sector": 0.0892939642463294,
+         "cloudAngle": 2.973916379023196,
+         "cloudRadius": 314.42805830350056,
+         "cloudCount": 3,
+         "cloudIndex": 2,
+         "curve": false,
+         "radialFit20": null
+        }
+       ]
+      },
+      {
+       "id": "sub-optimisation",
+       "angle": 4.313352058904186,
+       "sector": 0.25438908597370674,
+       "cloudAngle": -2.8293033838579507,
+       "cloudRadius": 358.1951320039359,
+       "cloudCount": 4,
+       "cloudIndex": 2,
+       "childCloudRadius": 174.68225461305587,
+       "curve": false,
+       "radialFit20": null,
+       "children": [
+        {
+         "id": "xso0042",
+         "angle": 4.252298678270496,
+         "sector": 0.12210676126737924,
+         "cloudAngle": -2.8293033838579507,
+         "cloudRadius": 318.71350781291915,
+         "cloudCount": 2,
+         "cloudIndex": 0,
+         "curve": false,
+         "radialFit20": null
+        },
+        {
+         "id": "xso0043",
+         "angle": 4.374405439537876,
+         "sector": 0.12210676126737924,
+         "cloudAngle": -0.9094412066641884,
+         "cloudRadius": 209.61870553566703,
+         "cloudCount": 2,
+         "cloudIndex": 1,
+         "curve": false,
+         "radialFit20": null
+        }
+       ]
+      },
+      {
+       "id": "sub-augmentation",
+       "angle": 4.567741144877893,
+       "sector": 0.25438908597370674,
+       "cloudAngle": 2.013985290426314,
+       "cloudRadius": 210.8,
+       "cloudCount": 4,
+       "cloudIndex": 3,
+       "childCloudRadius": 174.68225461305587,
+       "curve": false,
+       "radialFit20": null,
+       "children": [
+        {
+         "id": "xso0047",
+         "angle": 4.506687764244203,
+         "sector": 0.12210676126737924,
+         "cloudAngle": 2.013985290426314,
+         "cloudRadius": 382.7907127033872,
+         "cloudCount": 2,
+         "cloudIndex": 0,
+         "curve": false,
+         "radialFit20": null
+        },
+        {
+         "id": "xso0046",
+         "angle": 4.628794525511583,
+         "sector": 0.12210676126737924,
+         "cloudAngle": -2.3493378395595106,
+         "cloudRadius": 209.61870553566703,
+         "cloudCount": 2,
+         "cloudIndex": 1,
+         "curve": false,
+         "radialFit20": null
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ },
  "samples": {
   "soma-optimizer": {
    "name": "The Optimizer",
@@ -9320,7 +10561,7 @@
    "rules": [
     "Explore principles, rationale, trade-offs and implications in depth without introducing unlisted topics.",
     "Attribute every position to its holder with conviction and list the reasons backing each position; do not just list positions.",
-    "Statistics: cite a figure only where a sourced statistic is supplied. Where the statistic field says no reliable statistic was found, say nothing about numbers at all \u2014 never invent, estimate or imply a prevalence.",
+    "Statistics: cite a figure only where a sourced statistic is supplied. Where the statistic field says no reliable statistic was found, say nothing about numbers at all — never invent, estimate or imply a prevalence.",
     "Evidence kinds: where a pole is marked design-hypothesis or secondary-overview/mechanism, say so plainly and do not present its reasons as holder testimony.",
     "Risk-flagged topics are sensitive: if a participant declines or skips one, move on without comment, penalty or inference. Familiarity is never permission.",
     "Never introduce sexual content; touch is non-sexual only (hug, handshake, medical). A rating is never consent to touch, treatment or modification; current instruction overrides stored preference.",

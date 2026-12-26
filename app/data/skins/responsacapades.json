@@ -5964,6 +5964,1306 @@
    ]
   }
  ],
+ "defaultLayout": {
+  "app": "sexcapades",
+  "kind": "layout-settings",
+  "version": 3,
+  "build": "2026-12-25_1920",
+  "exportedAt": "2026-12-26T01:52:49.000Z",
+  "settings": {
+   "spacing": "airy",
+   "branchOrder": "landscape-antipodal",
+   "propFan": true,
+   "subcatOrder": true,
+   "staggerDensity": false,
+   "stagger": true,
+   "expandAll": true,
+   "collision": "grow",
+   "crossmin": false,
+   "nudge": false,
+   "showRelations": false,
+   "spokeLen": 2.6,
+   "subLen": 1.2,
+   "pad": 1.4,
+   "repulsion": 0,
+   "repulsionEnabled": false,
+   "staticMap": false,
+   "fontScale": 30,
+   "centerRingScale": 10,
+   "leafOvergrowth": 100,
+   "branchOverrides": {
+    "Exploring a story": {
+     "length": 0.35770044814351554
+    },
+    "Finishing well": {
+     "length": 0.25506885308231125
+    },
+    "Making sense of advice": {
+     "length": 0.3867293934233278
+    },
+    "Listening closely": {
+     "length": 0.20010888468649857
+    },
+    "Considering options": {
+     "length": 0.29139232072043714
+    },
+    "Getting started": {
+     "length": 0.2553337392266036
+    },
+    "Continuity and companionship": {
+     "length": 0.3469420273460722
+    },
+    "Creative": {
+     "length": 0.1868935082796472
+    },
+    "Research": {
+     "length": 0.2324475328811256
+    },
+    "Instruction": {
+     "length": 0.25916247445632595
+    },
+    "Everyday": {
+     "length": 0.3486712993216885
+    },
+    "Boundaries and repair": {
+     "length": 0.2418306089890026
+    },
+    "Support": {
+     "length": 0.1393386666666667
+    }
+   },
+   "subcatOverrides": {},
+   "kinkOverrides": {
+    "xra0017": {
+     "length": 1
+    },
+    "xra0019": {
+     "length": 1
+    },
+    "xra0013": {
+     "length": 1
+    },
+    "xra0020": {
+     "length": 1
+    },
+    "xra0015": {
+     "length": 1
+    },
+    "xra0014": {
+     "length": 1
+    },
+    "xra0016": {
+     "length": 1
+    },
+    "xra0018": {
+     "length": 1
+    },
+    "xra0035": {
+     "length": 1
+    },
+    "xra0037": {
+     "length": 1
+    },
+    "xra0039": {
+     "length": 1
+    },
+    "xra0040": {
+     "length": 1
+    },
+    "xra0034": {
+     "length": 1
+    },
+    "xra0036": {
+     "length": 1
+    },
+    "xra0038": {
+     "length": 1
+    },
+    "xra0032": {
+     "length": 1
+    },
+    "xra0029": {
+     "length": 1
+    },
+    "xra0030": {
+     "length": 1
+    },
+    "xra0027": {
+     "length": 1
+    },
+    "xra0033": {
+     "length": 1
+    },
+    "xra0031": {
+     "length": 1
+    },
+    "xra0028": {
+     "length": 1
+    },
+    "xra0011": {
+     "length": 1
+    },
+    "xra0007": {
+     "length": 1
+    },
+    "xra0012": {
+     "length": 1
+    },
+    "xra0008": {
+     "length": 1
+    },
+    "xra0010": {
+     "length": 1
+    },
+    "xra0009": {
+     "length": 1
+    },
+    "xra0021": {
+     "length": 1
+    },
+    "xra0023": {
+     "length": 1
+    },
+    "xra0025": {
+     "length": 1
+    },
+    "xra0022": {
+     "length": 1
+    },
+    "xra0024": {
+     "length": 1
+    },
+    "xra0026": {
+     "length": 1
+    },
+    "xra0003": {
+     "length": 1
+    },
+    "xra0001": {
+     "length": 1
+    },
+    "xra0004": {
+     "length": 1
+    },
+    "xra0005": {
+     "length": 1
+    },
+    "xra0006": {
+     "length": 1
+    },
+    "xra0002": {
+     "length": 1
+    },
+    "xra0070": {
+     "length": 1
+    },
+    "xra0068": {
+     "length": 1
+    },
+    "xra0071": {
+     "length": 1
+    },
+    "xra0066": {
+     "length": 1
+    },
+    "xra0069": {
+     "length": 1
+    },
+    "xra0067": {
+     "length": 1
+    },
+    "xra0056": {
+     "length": 1
+    },
+    "xra0060": {
+     "length": 1
+    },
+    "xra0059": {
+     "length": 1
+    },
+    "xra0057": {
+     "length": 1
+    },
+    "xra0058": {
+     "length": 1
+    },
+    "xra0047": {
+     "length": 1
+    },
+    "xra0046": {
+     "length": 1
+    },
+    "xra0049": {
+     "length": 1
+    },
+    "xra0050": {
+     "length": 1
+    },
+    "xra0048": {
+     "length": 1
+    },
+    "xra0054": {
+     "length": 1
+    },
+    "xra0051": {
+     "length": 1
+    },
+    "xra0053": {
+     "length": 1
+    },
+    "xra0055": {
+     "length": 1
+    },
+    "xra0052": {
+     "length": 1
+    },
+    "xra0065": {
+     "length": 1
+    },
+    "xra0061": {
+     "length": 1
+    },
+    "xra0063": {
+     "length": 1
+    },
+    "xra0064": {
+     "length": 1
+    },
+    "xra0062": {
+     "length": 1
+    },
+    "xra0044": {
+     "length": 1
+    },
+    "xra0042": {
+     "length": 1
+    },
+    "xra0041": {
+     "length": 1
+    },
+    "xra0043": {
+     "length": 1
+    },
+    "xra0045": {
+     "length": 1
+    }
+   },
+   "subcatAngleOffsets": {},
+   "kinkAngleOffsets": {},
+   "branchSpokeAutoShrink": {},
+   "subcatSpokeAutoShrink": {},
+   "solverMidline": "repulsion",
+   "mapSliders": false,
+   "animations": false
+  },
+  "hash": "#layout-spacing=airy&layout-branchOrder=landscape-antipodal&layout-propFan=1&layout-subcatOrder=1&layout-staggerDensity=0&layout-stagger=1&layout-expandAll=1&layout-collision=grow&layout-crossmin=0&layout-nudge=0&layout-showRelations=0&layout-spokeLen=2.60&layout-subLen=1.20&layout-pad=1.40&layout-repulsion=0.00&layout-repulsionEnabled=0&layout-staticMap=0&layout-animations=0&layout-mapSliders=0&layout-fontScale=30.00&layout-centerRingScale=10.00&layout-leafOvergrowth=100&layout-autoShrinkFactor=0.76&layout-subcatCloudShrinkFactor=0.76&layout-branches=eyJFeHBsb3JpbmcgYSBzdG9yeSI6eyJsZW5ndGgiOjAuMzU3NzAwNDQ4MTQzNTE1NTR9LCJGaW5pc2hpbmcgd2VsbCI6eyJsZW5ndGgiOjAuMjU1MDY4ODUzMDgyMzExMjV9LCJNYWtpbmcgc2Vuc2Ugb2YgYWR2aWNlIjp7Imxlbmd0aCI6MC4zODY3MjkzOTM0MjMzMjc4fSwiTGlzdGVuaW5nIGNsb3NlbHkiOnsibGVuZ3RoIjowLjIwMDEwODg4NDY4NjQ5ODU3fSwiQ29uc2lkZXJpbmcgb3B0aW9ucyI6eyJsZW5ndGgiOjAuMjkxMzkyMzIwNzIwNDM3MTR9LCJHZXR0aW5nIHN0YXJ0ZWQiOnsibGVuZ3RoIjowLjI1NTMzMzczOTIyNjYwMzZ9LCJDb250aW51aXR5IGFuZCBjb21wYW5pb25zaGlwIjp7Imxlbmd0aCI6MC4zNDY5NDIwMjczNDYwNzIyfSwiQ3JlYXRpdmUiOnsibGVuZ3RoIjowLjE4Njg5MzUwODI3OTY0NzJ9LCJSZXNlYXJjaCI6eyJsZW5ndGgiOjAuMjMyNDQ3NTMyODgxMTI1Nn0sIkluc3RydWN0aW9uIjp7Imxlbmd0aCI6MC4yNTkxNjI0NzQ0NTYzMjU5NX0sIkV2ZXJ5ZGF5Ijp7Imxlbmd0aCI6MC4zNDg2NzEyOTkzMjE2ODg1fSwiQm91bmRhcmllcyBhbmQgcmVwYWlyIjp7Imxlbmd0aCI6MC4yNDE4MzA2MDg5ODkwMDI2fSwiU3VwcG9ydCI6eyJsZW5ndGgiOjAuMTM5MzM4NjY2NjY2NjY2N319&layout-kinkOverrides=eyJ4cmEwMDE3Ijp7Imxlbmd0aCI6MX0sInhyYTAwMTkiOnsibGVuZ3RoIjoxfSwieHJhMDAxMyI6eyJsZW5ndGgiOjF9LCJ4cmEwMDIwIjp7Imxlbmd0aCI6MX0sInhyYTAwMTUiOnsibGVuZ3RoIjoxfSwieHJhMDAxNCI6eyJsZW5ndGgiOjF9LCJ4cmEwMDE2Ijp7Imxlbmd0aCI6MX0sInhyYTAwMTgiOnsibGVuZ3RoIjoxfSwieHJhMDAzNSI6eyJsZW5ndGgiOjF9LCJ4cmEwMDM3Ijp7Imxlbmd0aCI6MX0sInhyYTAwMzkiOnsibGVuZ3RoIjoxfSwieHJhMDA0MCI6eyJsZW5ndGgiOjF9LCJ4cmEwMDM0Ijp7Imxlbmd0aCI6MX0sInhyYTAwMzYiOnsibGVuZ3RoIjoxfSwieHJhMDAzOCI6eyJsZW5ndGgiOjF9LCJ4cmEwMDMyIjp7Imxlbmd0aCI6MX0sInhyYTAwMjkiOnsibGVuZ3RoIjoxfSwieHJhMDAzMCI6eyJsZW5ndGgiOjF9LCJ4cmEwMDI3Ijp7Imxlbmd0aCI6MX0sInhyYTAwMzMiOnsibGVuZ3RoIjoxfSwieHJhMDAzMSI6eyJsZW5ndGgiOjF9LCJ4cmEwMDI4Ijp7Imxlbmd0aCI6MX0sInhyYTAwMTEiOnsibGVuZ3RoIjoxfSwieHJhMDAwNyI6eyJsZW5ndGgiOjF9LCJ4cmEwMDEyIjp7Imxlbmd0aCI6MX0sInhyYTAwMDgiOnsibGVuZ3RoIjoxfSwieHJhMDAxMCI6eyJsZW5ndGgiOjF9LCJ4cmEwMDA5Ijp7Imxlbmd0aCI6MX0sInhyYTAwMjEiOnsibGVuZ3RoIjoxfSwieHJhMDAyMyI6eyJsZW5ndGgiOjF9LCJ4cmEwMDI1Ijp7Imxlbmd0aCI6MX0sInhyYTAwMjIiOnsibGVuZ3RoIjoxfSwieHJhMDAyNCI6eyJsZW5ndGgiOjF9LCJ4cmEwMDI2Ijp7Imxlbmd0aCI6MX0sInhyYTAwMDMiOnsibGVuZ3RoIjoxfSwieHJhMDAwMSI6eyJsZW5ndGgiOjF9LCJ4cmEwMDA0Ijp7Imxlbmd0aCI6MX0sInhyYTAwMDUiOnsibGVuZ3RoIjoxfSwieHJhMDAwNiI6eyJsZW5ndGgiOjF9LCJ4cmEwMDAyIjp7Imxlbmd0aCI6MX0sInhyYTAwNzAiOnsibGVuZ3RoIjoxfSwieHJhMDA2OCI6eyJsZW5ndGgiOjF9LCJ4cmEwMDcxIjp7Imxlbmd0aCI6MX0sInhyYTAwNjYiOnsibGVuZ3RoIjoxfSwieHJhMDA2OSI6eyJsZW5ndGgiOjF9LCJ4cmEwMDY3Ijp7Imxlbmd0aCI6MX0sInhyYTAwNTYiOnsibGVuZ3RoIjoxfSwieHJhMDA2MCI6eyJsZW5ndGgiOjF9LCJ4cmEwMDU5Ijp7Imxlbmd0aCI6MX0sInhyYTAwNTciOnsibGVuZ3RoIjoxfSwieHJhMDA1OCI6eyJsZW5ndGgiOjF9LCJ4cmEwMDQ3Ijp7Imxlbmd0aCI6MX0sInhyYTAwNDYiOnsibGVuZ3RoIjoxfSwieHJhMDA0OSI6eyJsZW5ndGgiOjF9LCJ4cmEwMDUwIjp7Imxlbmd0aCI6MX0sInhyYTAwNDgiOnsibGVuZ3RoIjoxfSwieHJhMDA1NCI6eyJsZW5ndGgiOjF9LCJ4cmEwMDUxIjp7Imxlbmd0aCI6MX0sInhyYTAwNTMiOnsibGVuZ3RoIjoxfSwieHJhMDA1NSI6eyJsZW5ndGgiOjF9LCJ4cmEwMDUyIjp7Imxlbmd0aCI6MX0sInhyYTAwNjUiOnsibGVuZ3RoIjoxfSwieHJhMDA2MSI6eyJsZW5ndGgiOjF9LCJ4cmEwMDYzIjp7Imxlbmd0aCI6MX0sInhyYTAwNjQiOnsibGVuZ3RoIjoxfSwieHJhMDA2MiI6eyJsZW5ndGgiOjF9LCJ4cmEwMDQ0Ijp7Imxlbmd0aCI6MX0sInhyYTAwNDIiOnsibGVuZ3RoIjoxfSwieHJhMDA0MSI6eyJsZW5ndGgiOjF9LCJ4cmEwMDQzIjp7Imxlbmd0aCI6MX0sInhyYTAwNDUiOnsibGVuZ3RoIjoxfX0&layout-nodeOverrides=eyJFeHBsb3JpbmcgYSBzdG9yeSI6eyJsZW5ndGgiOjAuMzU3NzAwNDQ4MTQzNTE1NTQsImRlcHRoIjoxLCJraW5kIjoiYnJhbmNoIn0sIkZpbmlzaGluZyB3ZWxsIjp7Imxlbmd0aCI6MC4yNTUwNjg4NTMwODIzMTEyNSwiZGVwdGgiOjEsImtpbmQiOiJicmFuY2gifSwiTWFraW5nIHNlbnNlIG9mIGFkdmljZSI6eyJsZW5ndGgiOjAuMzg2NzI5MzkzNDIzMzI3OCwiZGVwdGgiOjEsImtpbmQiOiJicmFuY2gifSwiTGlzdGVuaW5nIGNsb3NlbHkiOnsibGVuZ3RoIjowLjIwMDEwODg4NDY4NjQ5ODU3LCJkZXB0aCI6MSwia2luZCI6ImJyYW5jaCJ9LCJDb25zaWRlcmluZyBvcHRpb25zIjp7Imxlbmd0aCI6MC4yOTEzOTIzMjA3MjA0MzcxNCwiZGVwdGgiOjEsImtpbmQiOiJicmFuY2gifSwiR2V0dGluZyBzdGFydGVkIjp7Imxlbmd0aCI6MC4yNTUzMzM3MzkyMjY2MDM2LCJkZXB0aCI6MSwia2luZCI6ImJyYW5jaCJ9LCJDb250aW51aXR5IGFuZCBjb21wYW5pb25zaGlwIjp7Imxlbmd0aCI6MC4zNDY5NDIwMjczNDYwNzIyLCJkZXB0aCI6MSwia2luZCI6ImJyYW5jaCJ9LCJDcmVhdGl2ZSI6eyJsZW5ndGgiOjAuMTg2ODkzNTA4Mjc5NjQ3MiwiZGVwdGgiOjEsImtpbmQiOiJicmFuY2gifSwiUmVzZWFyY2giOnsibGVuZ3RoIjowLjIzMjQ0NzUzMjg4MTEyNTYsImRlcHRoIjoxLCJraW5kIjoiYnJhbmNoIn0sIkluc3RydWN0aW9uIjp7Imxlbmd0aCI6MC4yNTkxNjI0NzQ0NTYzMjU5NSwiZGVwdGgiOjEsImtpbmQiOiJicmFuY2gifSwiRXZlcnlkYXkiOnsibGVuZ3RoIjowLjM0ODY3MTI5OTMyMTY4ODUsImRlcHRoIjoxLCJraW5kIjoiYnJhbmNoIn0sIkJvdW5kYXJpZXMgYW5kIHJlcGFpciI6eyJsZW5ndGgiOjAuMjQxODMwNjA4OTg5MDAyNiwiZGVwdGgiOjEsImtpbmQiOiJicmFuY2gifSwiU3VwcG9ydCI6eyJsZW5ndGgiOjAuMTM5MzM4NjY2NjY2NjY2NywiZGVwdGgiOjEsImtpbmQiOiJicmFuY2gifSwieHJhMDAxNyI6eyJsZW5ndGgiOjEsImRlcHRoIjozLCJraW5kIjoia2luayJ9LCJ4cmEwMDE5Ijp7Imxlbmd0aCI6MSwiZGVwdGgiOjMsImtpbmQiOiJraW5rIn0sInhyYTAwMTMiOnsibGVuZ3RoIjoxLCJkZXB0aCI6Mywia2luZCI6ImtpbmsifSwieHJhMDAyMCI6eyJsZW5ndGgiOjEsImRlcHRoIjozLCJraW5kIjoia2luayJ9LCJ4cmEwMDE1Ijp7Imxlbmd0aCI6MSwiZGVwdGgiOjMsImtpbmQiOiJraW5rIn0sInhyYTAwMTQiOnsibGVuZ3RoIjoxLCJkZXB0aCI6Mywia2luZCI6ImtpbmsifSwieHJhMDAxNiI6eyJsZW5ndGgiOjEsImRlcHRoIjozLCJraW5kIjoia2luayJ9LCJ4cmEwMDE4Ijp7Imxlbmd0aCI6MSwiZGVwdGgiOjMsImtpbmQiOiJraW5rIn0sInhyYTAwMzUiOnsibGVuZ3RoIjoxLCJkZXB0aCI6Mywia2luZCI6ImtpbmsifSwieHJhMDAzNyI6eyJsZW5ndGgiOjEsImRlcHRoIjozLCJraW5kIjoia2luayJ9LCJ4cmEwMDM5Ijp7Imxlbmd0aCI6MSwiZGVwdGgiOjMsImtpbmQiOiJraW5rIn0sInhyYTAwNDAiOnsibGVuZ3RoIjoxLCJkZXB0aCI6Mywia2luZCI6ImtpbmsifSwieHJhMDAzNCI6eyJsZW5ndGgiOjEsImRlcHRoIjozLCJraW5kIjoia2luayJ9LCJ4cmEwMDM2Ijp7Imxlbmd0aCI6MSwiZGVwdGgiOjMsImtpbmQiOiJraW5rIn0sInhyYTAwMzgiOnsibGVuZ3RoIjoxLCJkZXB0aCI6Mywia2luZCI6ImtpbmsifSwieHJhMDAzMiI6eyJsZW5ndGgiOjEsImRlcHRoIjozLCJraW5kIjoia2luayJ9LCJ4cmEwMDI5Ijp7Imxlbmd0aCI6MSwiZGVwdGgiOjMsImtpbmQiOiJraW5rIn0sInhyYTAwMzAiOnsibGVuZ3RoIjoxLCJkZXB0aCI6Mywia2luZCI6ImtpbmsifSwieHJhMDAyNyI6eyJsZW5ndGgiOjEsImRlcHRoIjozLCJraW5kIjoia2luayJ9LCJ4cmEwMDMzIjp7Imxlbmd0aCI6MSwiZGVwdGgiOjMsImtpbmQiOiJraW5rIn0sInhyYTAwMzEiOnsibGVuZ3RoIjoxLCJkZXB0aCI6Mywia2luZCI6ImtpbmsifSwieHJhMDAyOCI6eyJsZW5ndGgiOjEsImRlcHRoIjozLCJraW5kIjoia2luayJ9LCJ4cmEwMDExIjp7Imxlbmd0aCI6MSwiZGVwdGgiOjMsImtpbmQiOiJraW5rIn0sInhyYTAwMDciOnsibGVuZ3RoIjoxLCJkZXB0aCI6Mywia2luZCI6ImtpbmsifSwieHJhMDAxMiI6eyJsZW5ndGgiOjEsImRlcHRoIjozLCJraW5kIjoia2luayJ9LCJ4cmEwMDA4Ijp7Imxlbmd0aCI6MSwiZGVwdGgiOjMsImtpbmQiOiJraW5rIn0sInhyYTAwMTAiOnsibGVuZ3RoIjoxLCJkZXB0aCI6Mywia2luZCI6ImtpbmsifSwieHJhMDAwOSI6eyJsZW5ndGgiOjEsImRlcHRoIjozLCJraW5kIjoia2luayJ9LCJ4cmEwMDIxIjp7Imxlbmd0aCI6MSwiZGVwdGgiOjMsImtpbmQiOiJraW5rIn0sInhyYTAwMjMiOnsibGVuZ3RoIjoxLCJkZXB0aCI6Mywia2luZCI6ImtpbmsifSwieHJhMDAyNSI6eyJsZW5ndGgiOjEsImRlcHRoIjozLCJraW5kIjoia2luayJ9LCJ4cmEwMDIyIjp7Imxlbmd0aCI6MSwiZGVwdGgiOjMsImtpbmQiOiJraW5rIn0sInhyYTAwMjQiOnsibGVuZ3RoIjoxLCJkZXB0aCI6Mywia2luZCI6ImtpbmsifSwieHJhMDAyNiI6eyJsZW5ndGgiOjEsImRlcHRoIjozLCJraW5kIjoia2luayJ9LCJ4cmEwMDAzIjp7Imxlbmd0aCI6MSwiZGVwdGgiOjMsImtpbmQiOiJraW5rIn0sInhyYTAwMDEiOnsibGVuZ3RoIjoxLCJkZXB0aCI6Mywia2luZCI6ImtpbmsifSwieHJhMDAwNCI6eyJsZW5ndGgiOjEsImRlcHRoIjozLCJraW5kIjoia2luayJ9LCJ4cmEwMDA1Ijp7Imxlbmd0aCI6MSwiZGVwdGgiOjMsImtpbmQiOiJraW5rIn0sInhyYTAwMDYiOnsibGVuZ3RoIjoxLCJkZXB0aCI6Mywia2luZCI6ImtpbmsifSwieHJhMDAwMiI6eyJsZW5ndGgiOjEsImRlcHRoIjozLCJraW5kIjoia2luayJ9LCJ4cmEwMDcwIjp7Imxlbmd0aCI6MSwiZGVwdGgiOjMsImtpbmQiOiJraW5rIn0sInhyYTAwNjgiOnsibGVuZ3RoIjoxLCJkZXB0aCI6Mywia2luZCI6ImtpbmsifSwieHJhMDA3MSI6eyJsZW5ndGgiOjEsImRlcHRoIjozLCJraW5kIjoia2luayJ9LCJ4cmEwMDY2Ijp7Imxlbmd0aCI6MSwiZGVwdGgiOjMsImtpbmQiOiJraW5rIn0sInhyYTAwNjkiOnsibGVuZ3RoIjoxLCJkZXB0aCI6Mywia2luZCI6ImtpbmsifSwieHJhMDA2NyI6eyJsZW5ndGgiOjEsImRlcHRoIjozLCJraW5kIjoia2luayJ9LCJ4cmEwMDU2Ijp7Imxlbmd0aCI6MSwiZGVwdGgiOjMsImtpbmQiOiJraW5rIn0sInhyYTAwNjAiOnsibGVuZ3RoIjoxLCJkZXB0aCI6Mywia2luZCI6ImtpbmsifSwieHJhMDA1OSI6eyJsZW5ndGgiOjEsImRlcHRoIjozLCJraW5kIjoia2luayJ9LCJ4cmEwMDU3Ijp7Imxlbmd0aCI6MSwiZGVwdGgiOjMsImtpbmQiOiJraW5rIn0sInhyYTAwNTgiOnsibGVuZ3RoIjoxLCJkZXB0aCI6Mywia2luZCI6ImtpbmsifSwieHJhMDA0NyI6eyJsZW5ndGgiOjEsImRlcHRoIjozLCJraW5kIjoia2luayJ9LCJ4cmEwMDQ2Ijp7Imxlbmd0aCI6MSwiZGVwdGgiOjMsImtpbmQiOiJraW5rIn0sInhyYTAwNDkiOnsibGVuZ3RoIjoxLCJkZXB0aCI6Mywia2luZCI6ImtpbmsifSwieHJhMDA1MCI6eyJsZW5ndGgiOjEsImRlcHRoIjozLCJraW5kIjoia2luayJ9LCJ4cmEwMDQ4Ijp7Imxlbmd0aCI6MSwiZGVwdGgiOjMsImtpbmQiOiJraW5rIn0sInhyYTAwNTQiOnsibGVuZ3RoIjoxLCJkZXB0aCI6Mywia2luZCI6ImtpbmsifSwieHJhMDA1MSI6eyJsZW5ndGgiOjEsImRlcHRoIjozLCJraW5kIjoia2luayJ9LCJ4cmEwMDUzIjp7Imxlbmd0aCI6MSwiZGVwdGgiOjMsImtpbmQiOiJraW5rIn0sInhyYTAwNTUiOnsibGVuZ3RoIjoxLCJkZXB0aCI6Mywia2luZCI6ImtpbmsifSwieHJhMDA1MiI6eyJsZW5ndGgiOjEsImRlcHRoIjozLCJraW5kIjoia2luayJ9LCJ4cmEwMDY1Ijp7Imxlbmd0aCI6MSwiZGVwdGgiOjMsImtpbmQiOiJraW5rIn0sInhyYTAwNjEiOnsibGVuZ3RoIjoxLCJkZXB0aCI6Mywia2luZCI6ImtpbmsifSwieHJhMDA2MyI6eyJsZW5ndGgiOjEsImRlcHRoIjozLCJraW5kIjoia2luayJ9LCJ4cmEwMDY0Ijp7Imxlbmd0aCI6MSwiZGVwdGgiOjMsImtpbmQiOiJraW5rIn0sInhyYTAwNjIiOnsibGVuZ3RoIjoxLCJkZXB0aCI6Mywia2luZCI6ImtpbmsifSwieHJhMDA0NCI6eyJsZW5ndGgiOjEsImRlcHRoIjozLCJraW5kIjoia2luayJ9LCJ4cmEwMDQyIjp7Imxlbmd0aCI6MSwiZGVwdGgiOjMsImtpbmQiOiJraW5rIn0sInhyYTAwNDEiOnsibGVuZ3RoIjoxLCJkZXB0aCI6Mywia2luZCI6ImtpbmsifSwieHJhMDA0MyI6eyJsZW5ndGgiOjEsImRlcHRoIjozLCJraW5kIjoia2luayJ9LCJ4cmEwMDQ1Ijp7Imxlbmd0aCI6MSwiZGVwdGgiOjMsImtpbmQiOiJraW5rIn19",
+  "positions": {
+   "skin": "responsacapades",
+   "solverVersion": 2,
+   "capturedAt": "2026-12-26T01:48:08.841Z",
+   "settingsHash": "#layout-spacing=airy&layout-branchOrder=landscape-antipodal&layout-propFan=1&layout-subcatOrder=1&layout-staggerDensity=0&layout-stagger=1&layout-expandAll=1&layout-collision=grow&layout-crossmin=0&layout-nudge=0&layout-showRelations=0&layout-spokeLen=2.60&layout-subLen=1.20&layout-pad=1.40&layout-repulsion=0.00&layout-repulsionEnabled=0&layout-staticMap=0&layout-animations=0&layout-mapSliders=0&layout-fontScale=30.00&layout-centerRingScale=10.00&layout-leafOvergrowth=100&layout-autoShrinkFactor=0.76&layout-subcatCloudShrinkFactor=0.76&layout-branches=eyJFeHBsb3JpbmcgYSBzdG9yeSI6eyJsZW5ndGgiOjAuMzU3NzAwNDQ4MTQzNTE1NTR9LCJGaW5pc2hpbmcgd2VsbCI6eyJsZW5ndGgiOjAuMjU1MDY4ODUzMDgyMzExMjV9LCJNYWtpbmcgc2Vuc2Ugb2YgYWR2aWNlIjp7Imxlbmd0aCI6MC4zODY3MjkzOTM0MjMzMjc4fSwiTGlzdGVuaW5nIGNsb3NlbHkiOnsibGVuZ3RoIjowLjIwMDEwODg4NDY4NjQ5ODU3fSwiQ29uc2lkZXJpbmcgb3B0aW9ucyI6eyJsZW5ndGgiOjAuMjkxMzkyMzIwNzIwNDM3MTR9LCJHZXR0aW5nIHN0YXJ0ZWQiOnsibGVuZ3RoIjowLjI1NTMzMzczOTIyNjYwMzZ9LCJDb250aW51aXR5IGFuZCBjb21wYW5pb25zaGlwIjp7Imxlbmd0aCI6MC4zNDY5NDIwMjczNDYwNzIyfSwiQ3JlYXRpdmUiOnsibGVuZ3RoIjowLjE4Njg5MzUwODI3OTY0NzJ9LCJSZXNlYXJjaCI6eyJsZW5ndGgiOjAuMjMyNDQ3NTMyODgxMTI1Nn0sIkluc3RydWN0aW9uIjp7Imxlbmd0aCI6MC4yNTkxNjI0NzQ0NTYzMjU5NX0sIkV2ZXJ5ZGF5Ijp7Imxlbmd0aCI6MC4zNDg2NzEyOTkzMjE2ODg1fSwiQm91bmRhcmllcyBhbmQgcmVwYWlyIjp7Imxlbmd0aCI6MC4yNDE4MzA2MDg5ODkwMDI2fSwiU3VwcG9ydCI6eyJsZW5ndGgiOjAuMTM5MzM4NjY2NjY2NjY2N319&layout-kinkOverrides=eyJ4cmEwMDE3Ijp7Imxlbmd0aCI6MX0sInhyYTAwMTkiOnsibGVuZ3RoIjoxfSwieHJhMDAxMyI6eyJsZW5ndGgiOjF9LCJ4cmEwMDIwIjp7Imxlbmd0aCI6MX0sInhyYTAwMTUiOnsibGVuZ3RoIjoxfSwieHJhMDAxNCI6eyJsZW5ndGgiOjF9LCJ4cmEwMDE2Ijp7Imxlbmd0aCI6MX0sInhyYTAwMTgiOnsibGVuZ3RoIjoxfSwieHJhMDAzNSI6eyJsZW5ndGgiOjF9LCJ4cmEwMDM3Ijp7Imxlbmd0aCI6MX0sInhyYTAwMzkiOnsibGVuZ3RoIjoxfSwieHJhMDA0MCI6eyJsZW5ndGgiOjF9LCJ4cmEwMDM0Ijp7Imxlbmd0aCI6MX0sInhyYTAwMzYiOnsibGVuZ3RoIjoxfSwieHJhMDAzOCI6eyJsZW5ndGgiOjF9LCJ4cmEwMDMyIjp7Imxlbmd0aCI6MX0sInhyYTAwMjkiOnsibGVuZ3RoIjoxfSwieHJhMDAzMCI6eyJsZW5ndGgiOjF9LCJ4cmEwMDI3Ijp7Imxlbmd0aCI6MX0sInhyYTAwMzMiOnsibGVuZ3RoIjoxfSwieHJhMDAzMSI6eyJsZW5ndGgiOjF9LCJ4cmEwMDI4Ijp7Imxlbmd0aCI6MX0sInhyYTAwMTEiOnsibGVuZ3RoIjoxfSwieHJhMDAwNyI6eyJsZW5ndGgiOjF9LCJ4cmEwMDEyIjp7Imxlbmd0aCI6MX0sInhyYTAwMDgiOnsibGVuZ3RoIjoxfSwieHJhMDAxMCI6eyJsZW5ndGgiOjF9LCJ4cmEwMDA5Ijp7Imxlbmd0aCI6MX0sInhyYTAwMjEiOnsibGVuZ3RoIjoxfSwieHJhMDAyMyI6eyJsZW5ndGgiOjF9LCJ4cmEwMDI1Ijp7Imxlbmd0aCI6MX0sInhyYTAwMjIiOnsibGVuZ3RoIjoxfSwieHJhMDAyNCI6eyJsZW5ndGgiOjF9LCJ4cmEwMDI2Ijp7Imxlbmd0aCI6MX0sInhyYTAwMDMiOnsibGVuZ3RoIjoxfSwieHJhMDAwMSI6eyJsZW5ndGgiOjF9LCJ4cmEwMDA0Ijp7Imxlbmd0aCI6MX0sInhyYTAwMDUiOnsibGVuZ3RoIjoxfSwieHJhMDAwNiI6eyJsZW5ndGgiOjF9LCJ4cmEwMDAyIjp7Imxlbmd0aCI6MX0sInhyYTAwNzAiOnsibGVuZ3RoIjoxfSwieHJhMDA2OCI6eyJsZW5ndGgiOjF9LCJ4cmEwMDcxIjp7Imxlbmd0aCI6MX0sInhyYTAwNjYiOnsibGVuZ3RoIjoxfSwieHJhMDA2OSI6eyJsZW5ndGgiOjF9LCJ4cmEwMDY3Ijp7Imxlbmd0aCI6MX0sInhyYTAwNTYiOnsibGVuZ3RoIjoxfSwieHJhMDA2MCI6eyJsZW5ndGgiOjF9LCJ4cmEwMDU5Ijp7Imxlbmd0aCI6MX0sInhyYTAwNTciOnsibGVuZ3RoIjoxfSwieHJhMDA1OCI6eyJsZW5ndGgiOjF9LCJ4cmEwMDQ3Ijp7Imxlbmd0aCI6MX0sInhyYTAwNDYiOnsibGVuZ3RoIjoxfSwieHJhMDA0OSI6eyJsZW5ndGgiOjF9LCJ4cmEwMDUwIjp7Imxlbmd0aCI6MX0sInhyYTAwNDgiOnsibGVuZ3RoIjoxfSwieHJhMDA1NCI6eyJsZW5ndGgiOjF9LCJ4cmEwMDUxIjp7Imxlbmd0aCI6MX0sInhyYTAwNTMiOnsibGVuZ3RoIjoxfSwieHJhMDA1NSI6eyJsZW5ndGgiOjF9LCJ4cmEwMDUyIjp7Imxlbmd0aCI6MX0sInhyYTAwNjUiOnsibGVuZ3RoIjoxfSwieHJhMDA2MSI6eyJsZW5ndGgiOjF9LCJ4cmEwMDYzIjp7Imxlbmd0aCI6MX0sInhyYTAwNjQiOnsibGVuZ3RoIjoxfSwieHJhMDA2MiI6eyJsZW5ndGgiOjF9LCJ4cmEwMDQ0Ijp7Imxlbmd0aCI6MX0sInhyYTAwNDIiOnsibGVuZ3RoIjoxfSwieHJhMDA0MSI6eyJsZW5ndGgiOjF9LCJ4cmEwMDQzIjp7Imxlbmd0aCI6MX0sInhyYTAwNDUiOnsibGVuZ3RoIjoxfX0&layout-nodeOverrides=eyJFeHBsb3JpbmcgYSBzdG9yeSI6eyJsZW5ndGgiOjAuMzU3NzAwNDQ4MTQzNTE1NTQsImRlcHRoIjoxLCJraW5kIjoiYnJhbmNoIn0sIkZpbmlzaGluZyB3ZWxsIjp7Imxlbmd0aCI6MC4yNTUwNjg4NTMwODIzMTEyNSwiZGVwdGgiOjEsImtpbmQiOiJicmFuY2gifSwiTWFraW5nIHNlbnNlIG9mIGFkdmljZSI6eyJsZW5ndGgiOjAuMzg2NzI5MzkzNDIzMzI3OCwiZGVwdGgiOjEsImtpbmQiOiJicmFuY2gifSwiTGlzdGVuaW5nIGNsb3NlbHkiOnsibGVuZ3RoIjowLjIwMDEwODg4NDY4NjQ5ODU3LCJkZXB0aCI6MSwia2luZCI6ImJyYW5jaCJ9LCJDb25zaWRlcmluZyBvcHRpb25zIjp7Imxlbmd0aCI6MC4yOTEzOTIzMjA3MjA0MzcxNCwiZGVwdGgiOjEsImtpbmQiOiJicmFuY2gifSwiR2V0dGluZyBzdGFydGVkIjp7Imxlbmd0aCI6MC4yNTUzMzM3MzkyMjY2MDM2LCJkZXB0aCI6MSwia2luZCI6ImJyYW5jaCJ9LCJDb250aW51aXR5IGFuZCBjb21wYW5pb25zaGlwIjp7Imxlbmd0aCI6MC4zNDY5NDIwMjczNDYwNzIyLCJkZXB0aCI6MSwia2luZCI6ImJyYW5jaCJ9LCJDcmVhdGl2ZSI6eyJsZW5ndGgiOjAuMTg2ODkzNTA4Mjc5NjQ3MiwiZGVwdGgiOjEsImtpbmQiOiJicmFuY2gifSwiUmVzZWFyY2giOnsibGVuZ3RoIjowLjIzMjQ0NzUzMjg4MTEyNTYsImRlcHRoIjoxLCJraW5kIjoiYnJhbmNoIn0sIkluc3RydWN0aW9uIjp7Imxlbmd0aCI6MC4yNTkxNjI0NzQ0NTYzMjU5NSwiZGVwdGgiOjEsImtpbmQiOiJicmFuY2gifSwiRXZlcnlkYXkiOnsibGVuZ3RoIjowLjM0ODY3MTI5OTMyMTY4ODUsImRlcHRoIjoxLCJraW5kIjoiYnJhbmNoIn0sIkJvdW5kYXJpZXMgYW5kIHJlcGFpciI6eyJsZW5ndGgiOjAuMjQxODMwNjA4OTg5MDAyNiwiZGVwdGgiOjEsImtpbmQiOiJicmFuY2gifSwiU3VwcG9ydCI6eyJsZW5ndGgiOjAuMTM5MzM4NjY2NjY2NjY2NywiZGVwdGgiOjEsImtpbmQiOiJicmFuY2gifSwieHJhMDAxNyI6eyJsZW5ndGgiOjEsImRlcHRoIjozLCJraW5kIjoia2luayJ9LCJ4cmEwMDE5Ijp7Imxlbmd0aCI6MSwiZGVwdGgiOjMsImtpbmQiOiJraW5rIn0sInhyYTAwMTMiOnsibGVuZ3RoIjoxLCJkZXB0aCI6Mywia2luZCI6ImtpbmsifSwieHJhMDAyMCI6eyJsZW5ndGgiOjEsImRlcHRoIjozLCJraW5kIjoia2luayJ9LCJ4cmEwMDE1Ijp7Imxlbmd0aCI6MSwiZGVwdGgiOjMsImtpbmQiOiJraW5rIn0sInhyYTAwMTQiOnsibGVuZ3RoIjoxLCJkZXB0aCI6Mywia2luZCI6ImtpbmsifSwieHJhMDAxNiI6eyJsZW5ndGgiOjEsImRlcHRoIjozLCJraW5kIjoia2luayJ9LCJ4cmEwMDE4Ijp7Imxlbmd0aCI6MSwiZGVwdGgiOjMsImtpbmQiOiJraW5rIn0sInhyYTAwMzUiOnsibGVuZ3RoIjoxLCJkZXB0aCI6Mywia2luZCI6ImtpbmsifSwieHJhMDAzNyI6eyJsZW5ndGgiOjEsImRlcHRoIjozLCJraW5kIjoia2luayJ9LCJ4cmEwMDM5Ijp7Imxlbmd0aCI6MSwiZGVwdGgiOjMsImtpbmQiOiJraW5rIn0sInhyYTAwNDAiOnsibGVuZ3RoIjoxLCJkZXB0aCI6Mywia2luZCI6ImtpbmsifSwieHJhMDAzNCI6eyJsZW5ndGgiOjEsImRlcHRoIjozLCJraW5kIjoia2luayJ9LCJ4cmEwMDM2Ijp7Imxlbmd0aCI6MSwiZGVwdGgiOjMsImtpbmQiOiJraW5rIn0sInhyYTAwMzgiOnsibGVuZ3RoIjoxLCJkZXB0aCI6Mywia2luZCI6ImtpbmsifSwieHJhMDAzMiI6eyJsZW5ndGgiOjEsImRlcHRoIjozLCJraW5kIjoia2luayJ9LCJ4cmEwMDI5Ijp7Imxlbmd0aCI6MSwiZGVwdGgiOjMsImtpbmQiOiJraW5rIn0sInhyYTAwMzAiOnsibGVuZ3RoIjoxLCJkZXB0aCI6Mywia2luZCI6ImtpbmsifSwieHJhMDAyNyI6eyJsZW5ndGgiOjEsImRlcHRoIjozLCJraW5kIjoia2luayJ9LCJ4cmEwMDMzIjp7Imxlbmd0aCI6MSwiZGVwdGgiOjMsImtpbmQiOiJraW5rIn0sInhyYTAwMzEiOnsibGVuZ3RoIjoxLCJkZXB0aCI6Mywia2luZCI6ImtpbmsifSwieHJhMDAyOCI6eyJsZW5ndGgiOjEsImRlcHRoIjozLCJraW5kIjoia2luayJ9LCJ4cmEwMDExIjp7Imxlbmd0aCI6MSwiZGVwdGgiOjMsImtpbmQiOiJraW5rIn0sInhyYTAwMDciOnsibGVuZ3RoIjoxLCJkZXB0aCI6Mywia2luZCI6ImtpbmsifSwieHJhMDAxMiI6eyJsZW5ndGgiOjEsImRlcHRoIjozLCJraW5kIjoia2luayJ9LCJ4cmEwMDA4Ijp7Imxlbmd0aCI6MSwiZGVwdGgiOjMsImtpbmQiOiJraW5rIn0sInhyYTAwMTAiOnsibGVuZ3RoIjoxLCJkZXB0aCI6Mywia2luZCI6ImtpbmsifSwieHJhMDAwOSI6eyJsZW5ndGgiOjEsImRlcHRoIjozLCJraW5kIjoia2luayJ9LCJ4cmEwMDIxIjp7Imxlbmd0aCI6MSwiZGVwdGgiOjMsImtpbmQiOiJraW5rIn0sInhyYTAwMjMiOnsibGVuZ3RoIjoxLCJkZXB0aCI6Mywia2luZCI6ImtpbmsifSwieHJhMDAyNSI6eyJsZW5ndGgiOjEsImRlcHRoIjozLCJraW5kIjoia2luayJ9LCJ4cmEwMDIyIjp7Imxlbmd0aCI6MSwiZGVwdGgiOjMsImtpbmQiOiJraW5rIn0sInhyYTAwMjQiOnsibGVuZ3RoIjoxLCJkZXB0aCI6Mywia2luZCI6ImtpbmsifSwieHJhMDAyNiI6eyJsZW5ndGgiOjEsImRlcHRoIjozLCJraW5kIjoia2luayJ9LCJ4cmEwMDAzIjp7Imxlbmd0aCI6MSwiZGVwdGgiOjMsImtpbmQiOiJraW5rIn0sInhyYTAwMDEiOnsibGVuZ3RoIjoxLCJkZXB0aCI6Mywia2luZCI6ImtpbmsifSwieHJhMDAwNCI6eyJsZW5ndGgiOjEsImRlcHRoIjozLCJraW5kIjoia2luayJ9LCJ4cmEwMDA1Ijp7Imxlbmd0aCI6MSwiZGVwdGgiOjMsImtpbmQiOiJraW5rIn0sInhyYTAwMDYiOnsibGVuZ3RoIjoxLCJkZXB0aCI6Mywia2luZCI6ImtpbmsifSwieHJhMDAwMiI6eyJsZW5ndGgiOjEsImRlcHRoIjozLCJraW5kIjoia2luayJ9LCJ4cmEwMDcwIjp7Imxlbmd0aCI6MSwiZGVwdGgiOjMsImtpbmQiOiJraW5rIn0sInhyYTAwNjgiOnsibGVuZ3RoIjoxLCJkZXB0aCI6Mywia2luZCI6ImtpbmsifSwieHJhMDA3MSI6eyJsZW5ndGgiOjEsImRlcHRoIjozLCJraW5kIjoia2luayJ9LCJ4cmEwMDY2Ijp7Imxlbmd0aCI6MSwiZGVwdGgiOjMsImtpbmQiOiJraW5rIn0sInhyYTAwNjkiOnsibGVuZ3RoIjoxLCJkZXB0aCI6Mywia2luZCI6ImtpbmsifSwieHJhMDA2NyI6eyJsZW5ndGgiOjEsImRlcHRoIjozLCJraW5kIjoia2luayJ9LCJ4cmEwMDU2Ijp7Imxlbmd0aCI6MSwiZGVwdGgiOjMsImtpbmQiOiJraW5rIn0sInhyYTAwNjAiOnsibGVuZ3RoIjoxLCJkZXB0aCI6Mywia2luZCI6ImtpbmsifSwieHJhMDA1OSI6eyJsZW5ndGgiOjEsImRlcHRoIjozLCJraW5kIjoia2luayJ9LCJ4cmEwMDU3Ijp7Imxlbmd0aCI6MSwiZGVwdGgiOjMsImtpbmQiOiJraW5rIn0sInhyYTAwNTgiOnsibGVuZ3RoIjoxLCJkZXB0aCI6Mywia2luZCI6ImtpbmsifSwieHJhMDA0NyI6eyJsZW5ndGgiOjEsImRlcHRoIjozLCJraW5kIjoia2luayJ9LCJ4cmEwMDQ2Ijp7Imxlbmd0aCI6MSwiZGVwdGgiOjMsImtpbmQiOiJraW5rIn0sInhyYTAwNDkiOnsibGVuZ3RoIjoxLCJkZXB0aCI6Mywia2luZCI6ImtpbmsifSwieHJhMDA1MCI6eyJsZW5ndGgiOjEsImRlcHRoIjozLCJraW5kIjoia2luayJ9LCJ4cmEwMDQ4Ijp7Imxlbmd0aCI6MSwiZGVwdGgiOjMsImtpbmQiOiJraW5rIn0sInhyYTAwNTQiOnsibGVuZ3RoIjoxLCJkZXB0aCI6Mywia2luZCI6ImtpbmsifSwieHJhMDA1MSI6eyJsZW5ndGgiOjEsImRlcHRoIjozLCJraW5kIjoia2luayJ9LCJ4cmEwMDUzIjp7Imxlbmd0aCI6MSwiZGVwdGgiOjMsImtpbmQiOiJraW5rIn0sInhyYTAwNTUiOnsibGVuZ3RoIjoxLCJkZXB0aCI6Mywia2luZCI6ImtpbmsifSwieHJhMDA1MiI6eyJsZW5ndGgiOjEsImRlcHRoIjozLCJraW5kIjoia2luayJ9LCJ4cmEwMDY1Ijp7Imxlbmd0aCI6MSwiZGVwdGgiOjMsImtpbmQiOiJraW5rIn0sInhyYTAwNjEiOnsibGVuZ3RoIjoxLCJkZXB0aCI6Mywia2luZCI6ImtpbmsifSwieHJhMDA2MyI6eyJsZW5ndGgiOjEsImRlcHRoIjozLCJraW5kIjoia2luayJ9LCJ4cmEwMDY0Ijp7Imxlbmd0aCI6MSwiZGVwdGgiOjMsImtpbmQiOiJraW5rIn0sInhyYTAwNjIiOnsibGVuZ3RoIjoxLCJkZXB0aCI6Mywia2luZCI6ImtpbmsifSwieHJhMDA0NCI6eyJsZW5ndGgiOjEsImRlcHRoIjozLCJraW5kIjoia2luayJ9LCJ4cmEwMDQyIjp7Imxlbmd0aCI6MSwiZGVwdGgiOjMsImtpbmQiOiJraW5rIn0sInhyYTAwNDEiOnsibGVuZ3RoIjoxLCJkZXB0aCI6Mywia2luZCI6ImtpbmsifSwieHJhMDA0MyI6eyJsZW5ndGgiOjEsImRlcHRoIjozLCJraW5kIjoia2luayJ9LCJ4cmEwMDQ1Ijp7Imxlbmd0aCI6MSwiZGVwdGgiOjMsImtpbmQiOiJraW5rIn19",
+   "fingerprint": "{\"animations\":false,\"autoShrinkFactor\":0.76,\"branchOrder\":\"landscape-antipodal\",\"branchOverrides\":{\"Boundaries and repair\":{\"length\":0.2418306089890026},\"Considering options\":{\"length\":0.29139232072043714},\"Continuity and companionship\":{\"length\":0.3469420273460722},\"Creative\":{\"length\":0.1868935082796472},\"Everyday\":{\"length\":0.3486712993216885},\"Exploring a story\":{\"length\":0.35770044814351554},\"Finishing well\":{\"length\":0.25506885308231125},\"Getting started\":{\"length\":0.2553337392266036},\"Instruction\":{\"length\":0.25916247445632595},\"Listening closely\":{\"length\":0.20010888468649857},\"Making sense of advice\":{\"length\":0.3867293934233278},\"Research\":{\"length\":0.2324475328811256},\"Support\":{\"length\":0.1393386666666667}},\"branchSpokeAutoShrink\":{},\"centerRingScale\":10,\"collision\":\"grow\",\"crossmin\":false,\"expandAll\":true,\"fontScale\":30,\"kinkAngleOffsets\":{},\"kinkOverrides\":{\"xra0001\":{\"length\":1},\"xra0002\":{\"length\":1},\"xra0003\":{\"length\":1},\"xra0004\":{\"length\":1},\"xra0005\":{\"length\":1},\"xra0006\":{\"length\":1},\"xra0007\":{\"length\":1},\"xra0008\":{\"length\":1},\"xra0009\":{\"length\":1},\"xra0010\":{\"length\":1},\"xra0011\":{\"length\":1},\"xra0012\":{\"length\":1},\"xra0013\":{\"length\":1},\"xra0014\":{\"length\":1},\"xra0015\":{\"length\":1},\"xra0016\":{\"length\":1},\"xra0017\":{\"length\":1},\"xra0018\":{\"length\":1},\"xra0019\":{\"length\":1},\"xra0020\":{\"length\":1},\"xra0021\":{\"length\":1},\"xra0022\":{\"length\":1},\"xra0023\":{\"length\":1},\"xra0024\":{\"length\":1},\"xra0025\":{\"length\":1},\"xra0026\":{\"length\":1},\"xra0027\":{\"length\":1},\"xra0028\":{\"length\":1},\"xra0029\":{\"length\":1},\"xra0030\":{\"length\":1},\"xra0031\":{\"length\":1},\"xra0032\":{\"length\":1},\"xra0033\":{\"length\":1},\"xra0034\":{\"length\":1},\"xra0035\":{\"length\":1},\"xra0036\":{\"length\":1},\"xra0037\":{\"length\":1},\"xra0038\":{\"length\":1},\"xra0039\":{\"length\":1},\"xra0040\":{\"length\":1},\"xra0041\":{\"length\":1},\"xra0042\":{\"length\":1},\"xra0043\":{\"length\":1},\"xra0044\":{\"length\":1},\"xra0045\":{\"length\":1},\"xra0046\":{\"length\":1},\"xra0047\":{\"length\":1},\"xra0048\":{\"length\":1},\"xra0049\":{\"length\":1},\"xra0050\":{\"length\":1},\"xra0051\":{\"length\":1},\"xra0052\":{\"length\":1},\"xra0053\":{\"length\":1},\"xra0054\":{\"length\":1},\"xra0055\":{\"length\":1},\"xra0056\":{\"length\":1},\"xra0057\":{\"length\":1},\"xra0058\":{\"length\":1},\"xra0059\":{\"length\":1},\"xra0060\":{\"length\":1},\"xra0061\":{\"length\":1},\"xra0062\":{\"length\":1},\"xra0063\":{\"length\":1},\"xra0064\":{\"length\":1},\"xra0065\":{\"length\":1},\"xra0066\":{\"length\":1},\"xra0067\":{\"length\":1},\"xra0068\":{\"length\":1},\"xra0069\":{\"length\":1},\"xra0070\":{\"length\":1},\"xra0071\":{\"length\":1}},\"leafOvergrowth\":100,\"mapSliders\":false,\"nudge\":false,\"pad\":1.4,\"propFan\":true,\"repulsion\":0,\"repulsionEnabled\":false,\"showRelations\":false,\"solverMidline\":\"repulsion\",\"spacing\":\"airy\",\"spokeLen\":2.6,\"stagger\":true,\"staggerDensity\":false,\"staticMap\":false,\"subLen\":1.2,\"subcatAngleOffsets\":{},\"subcatCloudShrinkFactor\":0.76,\"subcatOrder\":true,\"subcatOverrides\":{},\"subcatSpokeAutoShrink\":{}}",
+   "treeSignature": "xrac10:xra0051[],xra0052[],xra0053[],xra0054[],xra0055[]|xrac11:xra0056[],xra0057[],xra0058[],xra0059[],xra0060[]|xrac12:xra0061[],xra0062[],xra0063[],xra0064[],xra0065[]|xrac13:xra0066[],xra0067[],xra0068[],xra0069[],xra0070[],xra0071[]|xrac1:xra0001[],xra0002[],xra0003[],xra0004[],xra0005[],xra0006[]|xrac2:xra0007[],xra0008[],xra0009[],xra0010[],xra0011[],xra0012[]|xrac3:xra0013[],xra0014[],xra0015[],xra0016[],xra0017[],xra0018[],xra0019[],xra0020[]|xrac4:xra0021[],xra0022[],xra0023[],xra0024[],xra0025[],xra0026[]|xrac5:xra0027[],xra0028[],xra0029[],xra0030[],xra0031[],xra0032[],xra0033[]|xrac6:xra0034[],xra0035[],xra0036[],xra0037[],xra0038[],xra0039[],xra0040[]|xrac7:xra0041[],xra0042[],xra0043[],xra0044[]|xrac8:xra0045[]|xrac9:xra0046[],xra0047[],xra0048[],xra0049[],xra0050[]",
+   "crossings": 190.0458166739828,
+   "branches": [
+    {
+     "name": "Support",
+     "catId": "xrac8",
+     "angle": -1.4589096331356748,
+     "sector": 0.22377338731844354,
+     "topicCloudRadius": 210.8,
+     "topicCloudRadiusBase": 210.8,
+     "spokeAdjust20": 0,
+     "topics": [
+      {
+       "id": "xra0045",
+       "angle": -1.4589096331356748,
+       "sector": 0.21258471795252137,
+       "cloudAngle": -1.4589096331356748,
+       "cloudRadius": 210.8,
+       "cloudCount": 1,
+       "cloudIndex": 0,
+       "curve": false,
+       "radialFit20": null,
+       "children": []
+      }
+     ]
+    },
+    {
+     "name": "Everyday",
+     "catId": "xrac12",
+     "angle": -1.1306153709099835,
+     "sector": 0.43281513713293884,
+     "topicCloudRadius": 210.8,
+     "topicCloudRadiusBase": 210.8,
+     "spokeAdjust20": 0,
+     "topics": [
+      {
+       "id": "xra0065",
+       "angle": -1.2950851230205005,
+       "sector": 0.08223487605525838,
+       "cloudAngle": 1.1732192417225318,
+       "cloudRadius": 560.524360818601,
+       "cloudCount": 5,
+       "cloudIndex": 0,
+       "curve": false,
+       "radialFit20": null,
+       "children": []
+      },
+      {
+       "id": "xra0061",
+       "angle": -1.212850246965242,
+       "sector": 0.08223487605525838,
+       "cloudAngle": 0.021301935406274453,
+       "cloudRadius": 570.7667110240906,
+       "cloudCount": 5,
+       "cloudIndex": 1,
+       "curve": false,
+       "radialFit20": null,
+       "children": []
+      },
+      {
+       "id": "xra0063",
+       "angle": -1.1306153709099835,
+       "sector": 0.08223487605525838,
+       "cloudAngle": -1.130615370909983,
+       "cloudRadius": 570.7667110240907,
+       "cloudCount": 5,
+       "cloudIndex": 2,
+       "curve": false,
+       "radialFit20": null,
+       "children": []
+      },
+      {
+       "id": "xra0064",
+       "angle": -1.048380494854725,
+       "sector": 0.08223487605525838,
+       "cloudAngle": -2.28253267722624,
+       "cloudRadius": 444.02609596639854,
+       "cloudCount": 5,
+       "cloudIndex": 3,
+       "curve": false,
+       "radialFit20": null,
+       "children": []
+      },
+      {
+       "id": "xra0062",
+       "angle": -0.9661456187994665,
+       "sector": 0.08223487605525838,
+       "cloudAngle": 2.8487353236370887,
+       "cloudRadius": 210.8,
+       "cloudCount": 5,
+       "cloudIndex": 4,
+       "curve": false,
+       "radialFit20": null,
+       "children": []
+      }
+     ]
+    },
+    {
+     "name": "Getting started",
+     "catId": "xrac1",
+     "angle": -0.654518720063751,
+     "sector": 0.5193781645595265,
+     "topicCloudRadius": 236.29744987657017,
+     "topicCloudRadiusBase": 236.29744987657017,
+     "spokeAdjust20": 0,
+     "topics": [
+      {
+       "id": "xra0003",
+       "angle": -0.8601059102018969,
+       "sector": 0.08223487605525835,
+       "cloudAngle": 1.7453090014284518,
+       "cloudRadius": 479.56119251759884,
+       "cloudCount": 6,
+       "cloudIndex": 0,
+       "curve": false,
+       "radialFit20": null,
+       "children": []
+      },
+      {
+       "id": "xra0001",
+       "angle": -0.7778710341466385,
+       "sector": 0.08223487605525835,
+       "cloudAngle": 0.7853779128315704,
+       "cloudRadius": 468.02240439426714,
+       "cloudCount": 6,
+       "cloudIndex": 1,
+       "curve": false,
+       "radialFit20": null,
+       "children": []
+      },
+      {
+       "id": "xra0004",
+       "angle": -0.6956361580913801,
+       "sector": 0.08223487605525835,
+       "cloudAngle": -0.1745531757653107,
+       "cloudRadius": 428.53878376142177,
+       "cloudCount": 6,
+       "cloudIndex": 2,
+       "curve": false,
+       "radialFit20": null,
+       "children": []
+      },
+      {
+       "id": "xra0005",
+       "angle": -0.6134012820361218,
+       "sector": 0.08223487605525835,
+       "cloudAngle": -1.1344842643621922,
+       "cloudRadius": 371.2982184952649,
+       "cloudCount": 6,
+       "cloudIndex": 3,
+       "curve": false,
+       "radialFit20": null,
+       "children": []
+      },
+      {
+       "id": "xra0006",
+       "angle": -0.5311664059808634,
+       "sector": 0.08223487605525835,
+       "cloudAngle": -2.0944153529590728,
+       "cloudRadius": 445.2120879771667,
+       "cloudCount": 6,
+       "cloudIndex": 4,
+       "curve": false,
+       "radialFit20": null,
+       "children": []
+      },
+      {
+       "id": "xra0002",
+       "angle": -0.448931529925605,
+       "sector": 0.08223487605525835,
+       "cloudAngle": -3.054346441555954,
+       "cloudRadius": 236.29744987657017,
+       "cloudCount": 6,
+       "cloudIndex": 5,
+       "curve": false,
+       "radialFit20": null,
+       "children": []
+      }
+     ]
+    },
+    {
+     "name": "Exploring a story",
+     "catId": "xrac3",
+     "angle": -0.04857752807763671,
+     "sector": 0.692504219412702,
+     "topicCloudRadius": 315.06326650209354,
+     "topicCloudRadiusBase": 315.06326650209354,
+     "spokeAdjust20": 0,
+     "topics": [
+      {
+       "id": "xra0017",
+       "angle": -0.336399594271041,
+       "sector": 0.08223487605525837,
+       "cloudAngle": 2.4712415794891767,
+       "cloudRadius": 438.35116728521444,
+       "cloudCount": 8,
+       "cloudIndex": 0,
+       "curve": false,
+       "radialFit20": null,
+       "children": []
+      },
+      {
+       "id": "xra0019",
+       "angle": -0.2541647182157826,
+       "sector": 0.08223487605525837,
+       "cloudAngle": 1.7512932630415157,
+       "cloudRadius": 326.60481660599146,
+       "cloudCount": 8,
+       "cloudIndex": 1,
+       "curve": false,
+       "radialFit20": null,
+       "children": []
+      },
+      {
+       "id": "xra0013",
+       "angle": -0.17192984216052426,
+       "sector": 0.08223487605525837,
+       "cloudAngle": 1.0313449465938547,
+       "cloudRadius": 430.3246213444071,
+       "cloudCount": 8,
+       "cloudIndex": 2,
+       "curve": false,
+       "radialFit20": null,
+       "children": []
+      },
+      {
+       "id": "xra0020",
+       "angle": -0.0896949661052659,
+       "sector": 0.08223487605525837,
+       "cloudAngle": 0.3113966301461937,
+       "cloudRadius": 622.6129780830274,
+       "cloudCount": 8,
+       "cloudIndex": 3,
+       "curve": false,
+       "radialFit20": null,
+       "children": []
+      },
+      {
+       "id": "xra0015",
+       "angle": -0.0074600900500075285,
+       "sector": 0.08223487605525837,
+       "cloudAngle": -0.40855168630146693,
+       "cloudRadius": 561.2404895205771,
+       "cloudCount": 8,
+       "cloudIndex": 4,
+       "curve": false,
+       "radialFit20": null,
+       "children": []
+      },
+      {
+       "id": "xra0014",
+       "angle": 0.07477478600525084,
+       "sector": 0.08223487605525837,
+       "cloudAngle": -1.1285000027491279,
+       "cloudRadius": 583.7834499667488,
+       "cloudCount": 8,
+       "cloudIndex": 5,
+       "curve": false,
+       "radialFit20": null,
+       "children": []
+      },
+      {
+       "id": "xra0016",
+       "angle": 0.1570096620605092,
+       "sector": 0.08223487605525837,
+       "cloudAngle": -1.8484483191967889,
+       "cloudRadius": 475.6700558486996,
+       "cloudCount": 8,
+       "cloudIndex": 6,
+       "curve": false,
+       "radialFit20": null,
+       "children": []
+      },
+      {
+       "id": "xra0018",
+       "angle": 0.23924453811576757,
+       "sector": 0.08223487605525837,
+       "cloudAngle": -2.5683966356444494,
+       "cloudRadius": 315.06326650209354,
+       "cloudCount": 8,
+       "cloudIndex": 7,
+       "curve": false,
+       "radialFit20": null,
+       "children": []
+      }
+     ]
+    },
+    {
+     "name": "Making sense of advice",
+     "catId": "xrac5",
+     "angle": 0.6006451776217714,
+     "sector": 0.6059411919861143,
+     "topicCloudRadius": 275.6803581893318,
+     "topicCloudRadiusBase": 275.6803581893318,
+     "spokeAdjust20": 0,
+     "topics": [
+      {
+       "id": "xra0032",
+       "angle": 0.35394054945599634,
+       "sector": 0.08223487605525835,
+       "cloudAngle": 3.0690394054423233,
+       "cloudRadius": 394.70392666456144,
+       "cloudCount": 7,
+       "cloudIndex": 0,
+       "curve": false,
+       "radialFit20": null,
+       "children": []
+      },
+      {
+       "id": "xra0029",
+       "angle": 0.4361754255112547,
+       "sector": 0.08223487605525835,
+       "cloudAngle": 2.2462413295021397,
+       "cloudRadius": 520.141008475625,
+       "cloudCount": 7,
+       "cloudIndex": 1,
+       "curve": false,
+       "radialFit20": null,
+       "children": []
+      },
+      {
+       "id": "xra0030",
+       "angle": 0.518410301566513,
+       "sector": 0.08223487605525835,
+       "cloudAngle": 1.4234432535619552,
+       "cloudRadius": 679.9494351800718,
+       "cloudCount": 7,
+       "cloudIndex": 2,
+       "curve": false,
+       "radialFit20": null,
+       "children": []
+      },
+      {
+       "id": "xra0027",
+       "angle": 0.6006451776217714,
+       "sector": 0.08223487605525835,
+       "cloudAngle": 0.6006451776217716,
+       "cloudRadius": 582.3198027061278,
+       "cloudCount": 7,
+       "cloudIndex": 3,
+       "curve": false,
+       "radialFit20": null,
+       "children": []
+      },
+      {
+       "id": "xra0033",
+       "angle": 0.6828800536770298,
+       "sector": 0.08223487605525835,
+       "cloudAngle": -0.22215289831841242,
+       "cloudRadius": 403.73138620162655,
+       "cloudCount": 7,
+       "cloudIndex": 4,
+       "curve": false,
+       "radialFit20": null,
+       "children": []
+      },
+      {
+       "id": "xra0031",
+       "angle": 0.7651149297322881,
+       "sector": 0.08223487605525835,
+       "cloudAngle": -1.044950974258596,
+       "cloudRadius": 449.7614680229957,
+       "cloudCount": 7,
+       "cloudIndex": 5,
+       "curve": false,
+       "radialFit20": null,
+       "children": []
+      },
+      {
+       "id": "xra0028",
+       "angle": 0.8473498057875465,
+       "sector": 0.08223487605525835,
+       "cloudAngle": -1.8677490501987806,
+       "cloudRadius": 275.6803581893318,
+       "cloudCount": 7,
+       "cloudIndex": 6,
+       "curve": false,
+       "radialFit20": null,
+       "children": []
+      }
+     ]
+    },
+    {
+     "name": "Listening closely",
+     "catId": "xrac2",
+     "angle": 1.1633048558945918,
+     "sector": 0.5193781645595265,
+     "topicCloudRadius": 236.29744987657017,
+     "topicCloudRadiusBase": 236.29744987657017,
+     "spokeAdjust20": 0,
+     "topics": [
+      {
+       "id": "xra0011",
+       "angle": 0.9577176657564459,
+       "sector": 0.08223487605525835,
+       "cloudAngle": -2.7200527297927914,
+       "cloudRadius": 263.6066775233376,
+       "cloudCount": 6,
+       "cloudIndex": 0,
+       "curve": false,
+       "radialFit20": null,
+       "children": []
+      },
+      {
+       "id": "xra0007",
+       "angle": 1.0399525418117044,
+       "sector": 0.08223487605525835,
+       "cloudAngle": 2.6032014887899138,
+       "cloudRadius": 377.11168551584444,
+       "cloudCount": 6,
+       "cloudIndex": 1,
+       "curve": false,
+       "radialFit20": null,
+       "children": []
+      },
+      {
+       "id": "xra0012",
+       "angle": 1.1221874178669626,
+       "sector": 0.08223487605525835,
+       "cloudAngle": 1.6432704001930327,
+       "cloudRadius": 273.4221259075107,
+       "cloudCount": 6,
+       "cloudIndex": 2,
+       "curve": false,
+       "radialFit20": null,
+       "children": []
+      },
+      {
+       "id": "xra0008",
+       "angle": 1.2044222939222209,
+       "sector": 0.08223487605525835,
+       "cloudAngle": 0.6833393115961512,
+       "cloudRadius": 236.29744987657017,
+       "cloudCount": 6,
+       "cloudIndex": 3,
+       "curve": false,
+       "radialFit20": null,
+       "children": []
+      },
+      {
+       "id": "xra0010",
+       "angle": 1.2866571699774791,
+       "sector": 0.08223487605525835,
+       "cloudAngle": -0.27659177700072934,
+       "cloudRadius": 257.0729540453994,
+       "cloudCount": 6,
+       "cloudIndex": 4,
+       "curve": false,
+       "radialFit20": null,
+       "children": []
+      },
+      {
+       "id": "xra0009",
+       "angle": 1.3688920460327374,
+       "sector": 0.08223487605525835,
+       "cloudAngle": -1.2365228655976104,
+       "cloudRadius": 236.29744987657017,
+       "cloudCount": 6,
+       "cloudIndex": 5,
+       "curve": false,
+       "radialFit20": null,
+       "children": []
+      }
+     ]
+    },
+    {
+     "name": "Research",
+     "catId": "xrac9",
+     "angle": 1.6394015067408245,
+     "sector": 0.43281513713293884,
+     "topicCloudRadius": 210.8,
+     "topicCloudRadiusBase": 210.8,
+     "spokeAdjust20": 0,
+     "topics": [
+      {
+       "id": "xra0047",
+       "angle": 1.4749317546303076,
+       "sector": 0.08223487605525838,
+       "cloudAngle": -2.3399491878062464,
+       "cloudRadius": 486.69336742260003,
+       "cloudCount": 5,
+       "cloudIndex": 0,
+       "curve": false,
+       "radialFit20": null,
+       "children": []
+      },
+      {
+       "id": "xra0046",
+       "angle": 1.557166630685566,
+       "sector": 0.08223487605525838,
+       "cloudAngle": 2.7913188130570825,
+       "cloudRadius": 441.75099106541916,
+       "cloudCount": 5,
+       "cloudIndex": 1,
+       "curve": false,
+       "radialFit20": null,
+       "children": []
+      },
+      {
+       "id": "xra0049",
+       "angle": 1.6394015067408245,
+       "sector": 0.08223487605525838,
+       "cloudAngle": 1.6394015067408252,
+       "cloudRadius": 463.23804982241,
+       "cloudCount": 5,
+       "cloudIndex": 2,
+       "curve": false,
+       "radialFit20": null,
+       "children": []
+      },
+      {
+       "id": "xra0050",
+       "angle": 1.721636382796083,
+       "sector": 0.08223487605525838,
+       "cloudAngle": 0.48748420042456786,
+       "cloudRadius": 425.7278386742367,
+       "cloudCount": 5,
+       "cloudIndex": 3,
+       "curve": false,
+       "radialFit20": null,
+       "children": []
+      },
+      {
+       "id": "xra0048",
+       "angle": 1.8038712588513415,
+       "sector": 0.08223487605525838,
+       "cloudAngle": -0.6644331058916899,
+       "cloudRadius": 210.8,
+       "cloudCount": 5,
+       "cloudIndex": 4,
+       "curve": false,
+       "radialFit20": null,
+       "children": []
+      }
+     ]
+    },
+    {
+     "name": "Boundaries and repair",
+     "catId": "xrac7",
+     "angle": 2.0289351301604697,
+     "sector": 0.34625210970635106,
+     "topicCloudRadius": 210.8,
+     "topicCloudRadiusBase": 210.8,
+     "spokeAdjust20": 0,
+     "topics": [
+      {
+       "id": "xra0044",
+       "angle": 1.9055828160775818,
+       "sector": 0.08223487605525838,
+       "cloudAngle": -2.0944052276761336,
+       "cloudRadius": 337.8599892151052,
+       "cloudCount": 4,
+       "cloudIndex": 0,
+       "curve": false,
+       "radialFit20": null,
+       "children": []
+      },
+      {
+       "id": "xra0042",
+       "angle": 1.9878176921328403,
+       "sector": 0.08223487605525838,
+       "cloudAngle": 2.748883446608131,
+       "cloudRadius": 487.04025493031827,
+       "cloudCount": 4,
+       "cloudIndex": 1,
+       "curve": false,
+       "radialFit20": null,
+       "children": []
+      },
+      {
+       "id": "xra0041",
+       "angle": 2.070052568188099,
+       "sector": 0.08223487605525838,
+       "cloudAngle": 1.3089868137128091,
+       "cloudRadius": 487.04025493031827,
+       "cloudCount": 4,
+       "cloudIndex": 2,
+       "curve": false,
+       "radialFit20": null,
+       "children": []
+      },
+      {
+       "id": "xra0043",
+       "angle": 2.152287444243357,
+       "sector": 0.08223487605525838,
+       "cloudAngle": -0.13090981918251288,
+       "cloudRadius": 210.8,
+       "cloudCount": 4,
+       "cloudIndex": 3,
+       "curve": false,
+       "radialFit20": null,
+       "children": []
+      }
+     ]
+    },
+    {
+     "name": "Creative",
+     "catId": "xrac11",
+     "angle": 2.418468753580114,
+     "sector": 0.43281513713293884,
+     "topicCloudRadius": 210.8,
+     "topicCloudRadiusBase": 210.8,
+     "spokeAdjust20": 0,
+     "topics": [
+      {
+       "id": "xra0056",
+       "angle": 2.2539990014695976,
+       "sector": 0.08223487605525838,
+       "cloudAngle": -1.5608819409669563,
+       "cloudRadius": 352.01971290961967,
+       "cloudCount": 5,
+       "cloudIndex": 0,
+       "curve": false,
+       "radialFit20": null,
+       "children": []
+      },
+      {
+       "id": "xra0060",
+       "angle": 2.336233877524856,
+       "sector": 0.08223487605525838,
+       "cloudAngle": -2.7127992472832143,
+       "cloudRadius": 415.3293425269506,
+       "cloudCount": 5,
+       "cloudIndex": 1,
+       "curve": false,
+       "radialFit20": null,
+       "children": []
+      },
+      {
+       "id": "xra0059",
+       "angle": 2.418468753580114,
+       "sector": 0.08223487605525838,
+       "cloudAngle": 2.418468753580115,
+       "cloudRadius": 359.40848897549927,
+       "cloudCount": 5,
+       "cloudIndex": 2,
+       "curve": false,
+       "radialFit20": null,
+       "children": []
+      },
+      {
+       "id": "xra0057",
+       "angle": 2.5007036296353724,
+       "sector": 0.08223487605525838,
+       "cloudAngle": 1.2665514472638577,
+       "cloudRadius": 210.8,
+       "cloudCount": 5,
+       "cloudIndex": 3,
+       "curve": false,
+       "radialFit20": null,
+       "children": []
+      },
+      {
+       "id": "xra0058",
+       "angle": 2.5829385056906307,
+       "sector": 0.08223487605525838,
+       "cloudAngle": 0.11463414094759995,
+       "cloudRadius": 210.8,
+       "cloudCount": 5,
+       "cloudIndex": 4,
+       "curve": false,
+       "radialFit20": null,
+       "children": []
+      }
+     ]
+    },
+    {
+     "name": "Considering options",
+     "catId": "xrac4",
+     "angle": 2.894565404426347,
+     "sector": 0.5193781645595265,
+     "topicCloudRadius": 236.29744987657017,
+     "topicCloudRadiusBase": 236.29744987657017,
+     "spokeAdjust20": 0,
+     "topics": [
+      {
+       "id": "xra0021",
+       "angle": 2.688978214288201,
+       "sector": 0.08223487605525835,
+       "cloudAngle": -0.9887921812610367,
+       "cloudRadius": 423.7223609062483,
+       "cloudCount": 6,
+       "cloudIndex": 0,
+       "curve": false,
+       "radialFit20": null,
+       "children": []
+      },
+      {
+       "id": "xra0023",
+       "angle": 2.7712130903434593,
+       "sector": 0.08223487605525835,
+       "cloudAngle": -1.9487232698579178,
+       "cloudRadius": 253.2213222663689,
+       "cloudCount": 6,
+       "cloudIndex": 1,
+       "curve": false,
+       "radialFit20": null,
+       "children": []
+      },
+      {
+       "id": "xra0025",
+       "angle": 2.8534479663987176,
+       "sector": 0.08223487605525835,
+       "cloudAngle": -2.908654358454799,
+       "cloudRadius": 252.24365636651538,
+       "cloudCount": 6,
+       "cloudIndex": 2,
+       "curve": false,
+       "radialFit20": null,
+       "children": []
+      },
+      {
+       "id": "xra0022",
+       "angle": 2.935682842453976,
+       "sector": 0.08223487605525835,
+       "cloudAngle": 2.414599860127906,
+       "cloudRadius": 495.56000631091024,
+       "cloudCount": 6,
+       "cloudIndex": 3,
+       "curve": false,
+       "radialFit20": null,
+       "children": []
+      },
+      {
+       "id": "xra0024",
+       "angle": 3.017917718509234,
+       "sector": 0.08223487605525835,
+       "cloudAngle": 1.4546687715310256,
+       "cloudRadius": 482.4308746561431,
+       "cloudCount": 6,
+       "cloudIndex": 4,
+       "curve": false,
+       "radialFit20": null,
+       "children": []
+      },
+      {
+       "id": "xra0026",
+       "angle": 3.1001525945644923,
+       "sector": 0.08223487605525835,
+       "cloudAngle": 0.49473768293414455,
+       "cloudRadius": 236.29744987657017,
+       "cloudCount": 6,
+       "cloudIndex": 5,
+       "curve": false,
+       "radialFit20": null,
+       "children": []
+      }
+     ]
+    },
+    {
+     "name": "Finishing well",
+     "catId": "xrac6",
+     "angle": 3.4572250826991677,
+     "sector": 0.6059411919861143,
+     "topicCloudRadius": 275.6803581893318,
+     "topicCloudRadiusBase": 275.6803581893318,
+     "spokeAdjust20": 0,
+     "topics": [
+      {
+       "id": "xra0035",
+       "angle": 3.2105204545333925,
+       "sector": 0.08223487605525835,
+       "cloudAngle": -0.35756599665986705,
+       "cloudRadius": 462.93381674349337,
+       "cloudCount": 7,
+       "cloudIndex": 0,
+       "curve": false,
+       "radialFit20": null,
+       "children": []
+      },
+      {
+       "id": "xra0037",
+       "angle": 3.2927553305886508,
+       "sector": 0.08223487605525835,
+       "cloudAngle": -1.1803640726000506,
+       "cloudRadius": 380.41453110340774,
+       "cloudCount": 7,
+       "cloudIndex": 1,
+       "curve": false,
+       "radialFit20": null,
+       "children": []
+      },
+      {
+       "id": "xra0039",
+       "angle": 3.374990206643909,
+       "sector": 0.08223487605525835,
+       "cloudAngle": -2.0031621485402344,
+       "cloudRadius": 319.89695504166264,
+       "cloudCount": 7,
+       "cloudIndex": 2,
+       "curve": false,
+       "radialFit20": null,
+       "children": []
+      },
+      {
+       "id": "xra0040",
+       "angle": 3.4572250826991673,
+       "sector": 0.08223487605525835,
+       "cloudAngle": -2.8259602244804185,
+       "cloudRadius": 375.28079233671366,
+       "cloudCount": 7,
+       "cloudIndex": 3,
+       "curve": false,
+       "radialFit20": null,
+       "children": []
+      },
+      {
+       "id": "xra0034",
+       "angle": 3.5394599587544255,
+       "sector": 0.08223487605525835,
+       "cloudAngle": 2.634427006758984,
+       "cloudRadius": 275.6803581893318,
+       "cloudCount": 7,
+       "cloudIndex": 4,
+       "curve": false,
+       "radialFit20": null,
+       "children": []
+      },
+      {
+       "id": "xra0036",
+       "angle": 3.621694834809684,
+       "sector": 0.08223487605525835,
+       "cloudAngle": 1.8116289308188005,
+       "cloudRadius": 275.6803581893318,
+       "cloudCount": 7,
+       "cloudIndex": 5,
+       "curve": false,
+       "radialFit20": null,
+       "children": []
+      },
+      {
+       "id": "xra0038",
+       "angle": 3.703929710864942,
+       "sector": 0.08223487605525835,
+       "cloudAngle": 0.988830854878616,
+       "cloudRadius": 275.6803581893318,
+       "cloudCount": 7,
+       "cloudIndex": 6,
+       "curve": false,
+       "radialFit20": null,
+       "children": []
+      }
+     ]
+    },
+    {
+     "name": "Continuity and companionship",
+     "catId": "xrac13",
+     "angle": 4.019884760971988,
+     "sector": 0.5193781645595265,
+     "topicCloudRadius": 236.29744987657017,
+     "topicCloudRadiusBase": 236.29744987657017,
+     "spokeAdjust20": 0,
+     "topics": [
+      {
+       "id": "xra0070",
+       "angle": 3.814297570833842,
+       "sector": 0.08223487605525835,
+       "cloudAngle": 0.13652717528460442,
+       "cloudRadius": 565.8256207801523,
+       "cloudCount": 6,
+       "cloudIndex": 0,
+       "curve": false,
+       "radialFit20": null,
+       "children": []
+      },
+      {
+       "id": "xra0068",
+       "angle": 3.8965324468891,
+       "sector": 0.08223487605525835,
+       "cloudAngle": -0.8234039133122766,
+       "cloudRadius": 565.8256207801523,
+       "cloudCount": 6,
+       "cloudIndex": 1,
+       "curve": false,
+       "radialFit20": null,
+       "children": []
+      },
+      {
+       "id": "xra0071",
+       "angle": 3.9787673229443583,
+       "sector": 0.08223487605525835,
+       "cloudAngle": -1.7833350019091576,
+       "cloudRadius": 501.2339155377405,
+       "cloudCount": 6,
+       "cloudIndex": 2,
+       "curve": false,
+       "radialFit20": null,
+       "children": []
+      },
+      {
+       "id": "xra0066",
+       "angle": 4.061002198999617,
+       "sector": 0.08223487605525835,
+       "cloudAngle": -2.7432660905060393,
+       "cloudRadius": 501.2339155377408,
+       "cloudCount": 6,
+       "cloudIndex": 3,
+       "curve": false,
+       "radialFit20": null,
+       "children": []
+      },
+      {
+       "id": "xra0069",
+       "angle": 4.143237075054875,
+       "sector": 0.08223487605525835,
+       "cloudAngle": 2.5799881280766668,
+       "cloudRadius": 613.1557235216426,
+       "cloudCount": 6,
+       "cloudIndex": 4,
+       "curve": false,
+       "radialFit20": null,
+       "children": []
+      },
+      {
+       "id": "xra0067",
+       "angle": 4.2254719511101335,
+       "sector": 0.08223487605525835,
+       "cloudAngle": 1.6200570394797857,
+       "cloudRadius": 236.29744987657017,
+       "cloudCount": 6,
+       "cloudIndex": 5,
+       "curve": false,
+       "radialFit20": null,
+       "children": []
+      }
+     ]
+    },
+    {
+     "name": "Instruction",
+     "catId": "xrac10",
+     "angle": 4.495981411818221,
+     "sector": 0.43281513713293884,
+     "topicCloudRadius": 210.8,
+     "topicCloudRadiusBase": 210.8,
+     "spokeAdjust20": 0,
+     "topics": [
+      {
+       "id": "xra0054",
+       "angle": 4.3315116597077035,
+       "sector": 0.08223487605525838,
+       "cloudAngle": 0.51663071727115,
+       "cloudRadius": 485.5826688911511,
+       "cloudCount": 5,
+       "cloudIndex": 0,
+       "curve": false,
+       "radialFit20": null,
+       "children": []
+      },
+      {
+       "id": "xra0051",
+       "angle": 4.413746535762962,
+       "sector": 0.08223487605525838,
+       "cloudAngle": -0.6352865890451078,
+       "cloudRadius": 517.0243399138811,
+       "cloudCount": 5,
+       "cloudIndex": 1,
+       "curve": false,
+       "radialFit20": null,
+       "children": []
+      },
+      {
+       "id": "xra0053",
+       "angle": 4.49598141181822,
+       "sector": 0.08223487605525838,
+       "cloudAngle": -1.7872038953613656,
+       "cloudRadius": 510.9890915253394,
+       "cloudCount": 5,
+       "cloudIndex": 2,
+       "curve": false,
+       "radialFit20": null,
+       "children": []
+      },
+      {
+       "id": "xra0055",
+       "angle": 4.578216287873478,
+       "sector": 0.08223487605525838,
+       "cloudAngle": -2.9391212016776227,
+       "cloudRadius": 432.04368885229354,
+       "cloudCount": 5,
+       "cloudIndex": 3,
+       "curve": false,
+       "radialFit20": null,
+       "children": []
+      },
+      {
+       "id": "xra0052",
+       "angle": 4.6604511639287365,
+       "sector": 0.08223487605525838,
+       "cloudAngle": 2.192146799185706,
+       "cloudRadius": 210.8,
+       "cloudCount": 5,
+       "cloudIndex": 4,
+       "curve": false,
+       "radialFit20": null,
+       "children": []
+      }
+     ]
+    }
+   ]
+  }
+ },
  "samples": {
   "responsa-the-storyteller": {
    "name": "The Storyteller",

@@ -1041,7 +1041,8 @@
         return retryPendingHostFocus().then(function () {
             return mcpPost({
             action: "poll", binding_id: m.bindingId, room_id: m.bindingId,
-            host_secret: m.hostSecret, after_seq: m.afterSeq, since_seq: m.afterSeq
+            host_secret: m.hostSecret, after_seq: m.afterSeq, since_seq: m.afterSeq,
+            host_skin: (window.SX && window.SX.SX_ACTIVE_SKIN) || null
         }).then(function (res) {
             m.inFlight = false;
             if (ui.session !== s || ui.mcp !== m || m.stopped) return null;
@@ -1139,6 +1140,34 @@
             host_secret: m.hostSecret
         }).catch(function () { return null; });
     }
+    /* Item 25 (Jason, 2026-12-25): report a host map/skin switch
+       to the room server so the facilitator sees it in
+       room_status.skin_switch. The room does not migrate maps;
+       this is the explicit new-room signal. Fire-and-forget with
+       a bounded wait — a skin pick must never hang on it. The
+       skin menu calls the window hook before a cross-subdomain
+       pick navigates away (the new origin has no room session);
+       in-place switches also ride every poll's host_skin. */
+    function reportHostSkinSwitch(nextSkin) {
+        var s = ui.session;
+        var m = ui.mcp;
+        if (!s || s.role !== "host" || !m || !m.bindingId || m.stopped ||
+            !nextSkin || typeof nextSkin !== "string") {
+            return Promise.resolve(null);
+        }
+        var post = mcpPost({
+            action: "host_skin_switch", binding_id: m.bindingId,
+            room_id: m.bindingId, host_secret: m.hostSecret,
+            host_skin: nextSkin
+        }).catch(function () { return null; });
+        return Promise.race([post, new Promise(function (resolve) {
+            setTimeout(function () { resolve(null); }, 1500);
+        })]);
+    }
+    if (typeof window !== "undefined") {
+        window.SX = window.SX || {};
+        window.SX.SX_REPORT_HOST_SKIN_SWITCH = reportHostSkinSwitch;
+    }
     function stopMcpBinding(reason) {
         clearMcpBinding();
         ixReset(true);
@@ -1163,7 +1192,8 @@
             finishCopyBtn: finishCopyBtn, copyMcpPrompt: copyMcpPrompt, ackMcpEvent: ackMcpEvent,
             applyMcpEvent: applyMcpEvent, mcpExpired: mcpExpired, pollMcpOnce: pollMcpOnce,
             startMcpPolling: startMcpPolling, stopMcpPolling: stopMcpPolling,
-            closeMcpBindingServer: closeMcpBindingServer, stopMcpBinding: stopMcpBinding
+            closeMcpBindingServer: closeMcpBindingServer, stopMcpBinding: stopMcpBinding,
+            reportHostSkinSwitch: reportHostSkinSwitch
         };
     }
     var api = { create: create };

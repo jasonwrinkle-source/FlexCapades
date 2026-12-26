@@ -4288,6 +4288,743 @@
    ]
   }
  ],
+ "defaultLayout": {
+  "app": "sexcapades",
+  "kind": "layout-settings",
+  "version": 3,
+  "build": "2026-12-25_1920",
+  "exportedAt": "2026-12-26T01:52:49.000Z",
+  "settings": {
+   "spacing": "airy",
+   "branchOrder": "landscape-antipodal",
+   "propFan": true,
+   "subcatOrder": true,
+   "staggerDensity": false,
+   "stagger": true,
+   "expandAll": true,
+   "collision": "grow",
+   "crossmin": false,
+   "nudge": false,
+   "showRelations": false,
+   "spokeLen": 2.6,
+   "subLen": 1.2,
+   "pad": 1.4,
+   "repulsion": 0,
+   "repulsionEnabled": false,
+   "staticMap": false,
+   "fontScale": 30,
+   "centerRingScale": 10,
+   "leafOvergrowth": 100,
+   "branchOverrides": {
+    "Refusal and the Income Floor": {
+     "length": 0.3145386666666667
+    },
+    "Time and Body": {
+     "length": 0.36197271062416214
+    },
+    "Pay and Security": {
+     "length": 0.4511281692822206
+    },
+    "Power at Work": {
+     "length": 0.595203494159324
+    },
+    "Care, Household and Informal Work": {
+     "length": 0.5655792904531859
+    },
+    "Futures and Boundaries": {
+     "length": 0.37911933887882193
+    }
+   },
+   "subcatOverrides": {},
+   "kinkOverrides": {},
+   "subcatAngleOffsets": {},
+   "kinkAngleOffsets": {},
+   "branchSpokeAutoShrink": {},
+   "subcatSpokeAutoShrink": {},
+   "solverMidline": "repulsion",
+   "mapSliders": false,
+   "animations": false
+  },
+  "hash": "#layout-spacing=airy&layout-branchOrder=landscape-antipodal&layout-propFan=1&layout-subcatOrder=1&layout-staggerDensity=0&layout-stagger=1&layout-expandAll=1&layout-collision=grow&layout-crossmin=0&layout-nudge=0&layout-showRelations=0&layout-spokeLen=2.60&layout-subLen=1.20&layout-pad=1.40&layout-repulsion=0.00&layout-repulsionEnabled=0&layout-staticMap=0&layout-animations=0&layout-mapSliders=0&layout-fontScale=30.00&layout-centerRingScale=10.00&layout-leafOvergrowth=100&layout-autoShrinkFactor=0.76&layout-subcatCloudShrinkFactor=0.76&layout-branches=eyJSZWZ1c2FsIGFuZCB0aGUgSW5jb21lIEZsb29yIjp7Imxlbmd0aCI6MC4zMTQ1Mzg2NjY2NjY2NjY3fSwiVGltZSBhbmQgQm9keSI6eyJsZW5ndGgiOjAuMzYxOTcyNzEwNjI0MTYyMTR9LCJQYXkgYW5kIFNlY3VyaXR5Ijp7Imxlbmd0aCI6MC40NTExMjgxNjkyODIyMjA2fSwiUG93ZXIgYXQgV29yayI6eyJsZW5ndGgiOjAuNTk1MjAzNDk0MTU5MzI0fSwiQ2FyZSwgSG91c2Vob2xkIGFuZCBJbmZvcm1hbCBXb3JrIjp7Imxlbmd0aCI6MC41NjU1NzkyOTA0NTMxODU5fSwiRnV0dXJlcyBhbmQgQm91bmRhcmllcyI6eyJsZW5ndGgiOjAuMzc5MTE5MzM4ODc4ODIxOTN9fQ&layout-nodeOverrides=eyJSZWZ1c2FsIGFuZCB0aGUgSW5jb21lIEZsb29yIjp7Imxlbmd0aCI6MC4zMTQ1Mzg2NjY2NjY2NjY3LCJkZXB0aCI6MSwia2luZCI6ImJyYW5jaCJ9LCJUaW1lIGFuZCBCb2R5Ijp7Imxlbmd0aCI6MC4zNjE5NzI3MTA2MjQxNjIxNCwiZGVwdGgiOjEsImtpbmQiOiJicmFuY2gifSwiUGF5IGFuZCBTZWN1cml0eSI6eyJsZW5ndGgiOjAuNDUxMTI4MTY5MjgyMjIwNiwiZGVwdGgiOjEsImtpbmQiOiJicmFuY2gifSwiUG93ZXIgYXQgV29yayI6eyJsZW5ndGgiOjAuNTk1MjAzNDk0MTU5MzI0LCJkZXB0aCI6MSwia2luZCI6ImJyYW5jaCJ9LCJDYXJlLCBIb3VzZWhvbGQgYW5kIEluZm9ybWFsIFdvcmsiOnsibGVuZ3RoIjowLjU2NTU3OTI5MDQ1MzE4NTksImRlcHRoIjoxLCJraW5kIjoiYnJhbmNoIn0sIkZ1dHVyZXMgYW5kIEJvdW5kYXJpZXMiOnsibGVuZ3RoIjowLjM3OTExOTMzODg3ODgyMTkzLCJkZXB0aCI6MSwia2luZCI6ImJyYW5jaCJ9fQ",
+  "positions": {
+   "skin": "laborcapades",
+   "solverVersion": 2,
+   "capturedAt": "2026-12-26T01:45:53.293Z",
+   "settingsHash": "#layout-spacing=airy&layout-branchOrder=landscape-antipodal&layout-propFan=1&layout-subcatOrder=1&layout-staggerDensity=0&layout-stagger=1&layout-expandAll=1&layout-collision=grow&layout-crossmin=0&layout-nudge=0&layout-showRelations=0&layout-spokeLen=2.60&layout-subLen=1.20&layout-pad=1.40&layout-repulsion=0.00&layout-repulsionEnabled=0&layout-staticMap=0&layout-animations=0&layout-mapSliders=0&layout-fontScale=30.00&layout-centerRingScale=10.00&layout-leafOvergrowth=100&layout-autoShrinkFactor=0.76&layout-subcatCloudShrinkFactor=0.76&layout-branches=eyJSZWZ1c2FsIGFuZCB0aGUgSW5jb21lIEZsb29yIjp7Imxlbmd0aCI6MC4zMTQ1Mzg2NjY2NjY2NjY3fSwiVGltZSBhbmQgQm9keSI6eyJsZW5ndGgiOjAuMzYxOTcyNzEwNjI0MTYyMTR9LCJQYXkgYW5kIFNlY3VyaXR5Ijp7Imxlbmd0aCI6MC40NTExMjgxNjkyODIyMjA2fSwiUG93ZXIgYXQgV29yayI6eyJsZW5ndGgiOjAuNTk1MjAzNDk0MTU5MzI0fSwiQ2FyZSwgSG91c2Vob2xkIGFuZCBJbmZvcm1hbCBXb3JrIjp7Imxlbmd0aCI6MC41NjU1NzkyOTA0NTMxODU5fSwiRnV0dXJlcyBhbmQgQm91bmRhcmllcyI6eyJsZW5ndGgiOjAuMzc5MTE5MzM4ODc4ODIxOTN9fQ&layout-nodeOverrides=eyJSZWZ1c2FsIGFuZCB0aGUgSW5jb21lIEZsb29yIjp7Imxlbmd0aCI6MC4zMTQ1Mzg2NjY2NjY2NjY3LCJkZXB0aCI6MSwia2luZCI6ImJyYW5jaCJ9LCJUaW1lIGFuZCBCb2R5Ijp7Imxlbmd0aCI6MC4zNjE5NzI3MTA2MjQxNjIxNCwiZGVwdGgiOjEsImtpbmQiOiJicmFuY2gifSwiUGF5IGFuZCBTZWN1cml0eSI6eyJsZW5ndGgiOjAuNDUxMTI4MTY5MjgyMjIwNiwiZGVwdGgiOjEsImtpbmQiOiJicmFuY2gifSwiUG93ZXIgYXQgV29yayI6eyJsZW5ndGgiOjAuNTk1MjAzNDk0MTU5MzI0LCJkZXB0aCI6MSwia2luZCI6ImJyYW5jaCJ9LCJDYXJlLCBIb3VzZWhvbGQgYW5kIEluZm9ybWFsIFdvcmsiOnsibGVuZ3RoIjowLjU2NTU3OTI5MDQ1MzE4NTksImRlcHRoIjoxLCJraW5kIjoiYnJhbmNoIn0sIkZ1dHVyZXMgYW5kIEJvdW5kYXJpZXMiOnsibGVuZ3RoIjowLjM3OTExOTMzODg3ODgyMTkzLCJkZXB0aCI6MSwia2luZCI6ImJyYW5jaCJ9fQ",
+   "fingerprint": "{\"animations\":false,\"autoShrinkFactor\":0.76,\"branchOrder\":\"landscape-antipodal\",\"branchOverrides\":{\"Care, Household and Informal Work\":{\"length\":0.5655792904531859},\"Futures and Boundaries\":{\"length\":0.37911933887882193},\"Pay and Security\":{\"length\":0.4511281692822206},\"Power at Work\":{\"length\":0.595203494159324},\"Refusal and the Income Floor\":{\"length\":0.3145386666666667},\"Time and Body\":{\"length\":0.36197271062416214}},\"branchSpokeAutoShrink\":{},\"centerRingScale\":10,\"collision\":\"grow\",\"crossmin\":false,\"expandAll\":true,\"fontScale\":30,\"kinkAngleOffsets\":{},\"kinkOverrides\":{},\"leafOvergrowth\":100,\"mapSliders\":false,\"nudge\":false,\"pad\":1.4,\"propFan\":true,\"repulsion\":0,\"repulsionEnabled\":false,\"showRelations\":false,\"solverMidline\":\"repulsion\",\"spacing\":\"airy\",\"spokeLen\":2.6,\"stagger\":true,\"staggerDensity\":false,\"staticMap\":false,\"subLen\":1.2,\"subcatAngleOffsets\":{},\"subcatCloudShrinkFactor\":0.76,\"subcatOrder\":true,\"subcatOverrides\":{},\"subcatSpokeAutoShrink\":{}}",
+   "treeSignature": "cat-care-household-and-informal-work:sub-care-household-and-informal-work[xla0031,xla0032,xla0033,xla0034,xla0035,xla0036,xla0037,xla0038,xla0039]|cat-futures-and-boundaries:sub-futures-and-boundaries[xla0040,xla0041,xla0042,xla0043,xla0044,xla0045,xla0046,xla0047]|cat-pay-and-security:sub-pay-and-security[xla0012,xla0013,xla0014,xla0015,xla0016,xla0017,xla0018,xla0019,xla0020]|cat-power-at-work:sub-power-at-work[xla0021,xla0022,xla0023,xla0024,xla0025,xla0026,xla0027,xla0028,xla0029,xla0030]|cat-refusal-and-the-income-floor:sub-refusal-and-the-income-floor[xla0001,xla0002,xla0003,xla0004]|cat-time-and-body:sub-time-and-body[xla0005,xla0006,xla0007,xla0008,xla0009,xla0010,xla0011]",
+   "crossings": 0,
+   "branches": [
+    {
+     "name": "Refusal and the Income Floor",
+     "catId": "cat-refusal-and-the-income-floor",
+     "angle": -1.266103672779499,
+     "sector": 0.609385308030795,
+     "topicCloudRadius": 1310.8,
+     "topicCloudRadiusBase": 210.8,
+     "spokeAdjust20": 0,
+     "topics": [
+      {
+       "id": "sub-refusal-and-the-income-floor",
+       "angle": -1.266103672779499,
+       "sector": 0.5789160426292553,
+       "cloudAngle": -1.266103672779499,
+       "cloudRadius": 1310.8,
+       "cloudCount": 1,
+       "cloudIndex": 0,
+       "childCloudRadius": 2172.4240924743226,
+       "curve": false,
+       "radialFit20": null,
+       "children": [
+        {
+         "id": "xla0001",
+         "angle": -1.474513448126031,
+         "sector": 0.1389398502310213,
+         "cloudAngle": -1.266103672779499,
+         "cloudRadius": 419.23741107133407,
+         "cloudCount": 4,
+         "cloudIndex": 0,
+         "curve": false,
+         "radialFit20": null
+        },
+        {
+         "id": "xla0002",
+         "angle": -1.3355735978950096,
+         "sector": 0.1389398502310213,
+         "cloudAngle": -0.11418636646324165,
+         "cloudRadius": 419.23741107133407,
+         "cloudCount": 4,
+         "cloudIndex": 1,
+         "curve": false,
+         "radialFit20": null
+        },
+        {
+         "id": "xla0003",
+         "angle": -1.1966337476639883,
+         "sector": 0.1389398502310213,
+         "cloudAngle": -2.4180209790957563,
+         "cloudRadius": 419.23741107133407,
+         "cloudCount": 4,
+         "cloudIndex": 2,
+         "curve": false,
+         "radialFit20": null
+        },
+        {
+         "id": "xla0004",
+         "angle": -1.057693897432967,
+         "sector": 0.1389398502310213,
+         "cloudAngle": 1.0377309398530157,
+         "cloudRadius": 419.23741107133407,
+         "cloudCount": 4,
+         "cloudIndex": 3,
+         "curve": false,
+         "radialFit20": null
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Pay and Security",
+     "catId": "cat-pay-and-security",
+     "angle": -0.3703901855194358,
+     "sector": 1.1820416664893314,
+     "topicCloudRadius": 1310.8,
+     "topicCloudRadiusBase": 210.8,
+     "spokeAdjust20": 0,
+     "topics": [
+      {
+       "id": "sub-pay-and-security",
+       "angle": -0.3703901855194358,
+       "sector": 1.1471350814494448,
+       "cloudAngle": -0.3703901855194358,
+       "cloudRadius": 1310.8,
+       "cloudCount": 1,
+       "cloudIndex": 0,
+       "childCloudRadius": 4887.954208067227,
+       "curve": false,
+       "radialFit20": null,
+       "children": [
+        {
+         "id": "xla0013",
+         "angle": -0.868592471150338,
+         "sector": 0.12455057140772555,
+         "cloudAngle": -0.3703901855194358,
+         "cloudRadius": 943.2841749105019,
+         "cloudCount": 9,
+         "cloudIndex": 0,
+         "curve": false,
+         "radialFit20": null
+        },
+        {
+         "id": "xla0015",
+         "angle": -0.7440418997426125,
+         "sector": 0.12455057140772555,
+         "cloudAngle": 0.26956387354515166,
+         "cloudRadius": 943.2841749105019,
+         "cloudCount": 9,
+         "cloudIndex": 1,
+         "curve": false,
+         "radialFit20": null
+        },
+        {
+         "id": "xla0014",
+         "angle": -0.619491328334887,
+         "sector": 0.12455057140772555,
+         "cloudAngle": -1.0103442445840232,
+         "cloudRadius": 943.2841749105019,
+         "cloudCount": 9,
+         "cloudIndex": 2,
+         "curve": false,
+         "radialFit20": null
+        },
+        {
+         "id": "xla0019",
+         "angle": -0.49494075692716144,
+         "sector": 0.12455057140772555,
+         "cloudAngle": 0.9095179326097391,
+         "cloudRadius": 943.2841749105019,
+         "cloudCount": 9,
+         "cloudIndex": 3,
+         "curve": false,
+         "radialFit20": null
+        },
+        {
+         "id": "xla0020",
+         "angle": -0.3703901855194359,
+         "sector": 0.12455057140772555,
+         "cloudAngle": -1.6502983036486107,
+         "cloudRadius": 943.2841749105019,
+         "cloudCount": 9,
+         "cloudIndex": 4,
+         "curve": false,
+         "radialFit20": null
+        },
+        {
+         "id": "xla0016",
+         "angle": -0.2458396141117104,
+         "sector": 0.12455057140772555,
+         "cloudAngle": 1.5494719916743267,
+         "cloudRadius": 943.2841749105019,
+         "cloudCount": 9,
+         "cloudIndex": 5,
+         "curve": false,
+         "radialFit20": null
+        },
+        {
+         "id": "xla0018",
+         "angle": -0.12128904270398484,
+         "sector": 0.12455057140772555,
+         "cloudAngle": -2.2902523627131983,
+         "cloudRadius": 943.2841749105019,
+         "cloudCount": 9,
+         "cloudIndex": 6,
+         "curve": false,
+         "radialFit20": null
+        },
+        {
+         "id": "xla0017",
+         "angle": 0.0032615287037407042,
+         "sector": 0.12455057140772555,
+         "cloudAngle": 2.189426050738914,
+         "cloudRadius": 943.2841749105019,
+         "cloudCount": 9,
+         "cloudIndex": 7,
+         "curve": false,
+         "radialFit20": null
+        },
+        {
+         "id": "xla0012",
+         "angle": 0.12781210011146626,
+         "sector": 0.12455057140772555,
+         "cloudAngle": -2.9302064217777857,
+         "cloudRadius": 943.2841749105019,
+         "cloudCount": 9,
+         "cloudIndex": 8,
+         "curve": false,
+         "radialFit20": null
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Power at Work",
+     "catId": "cat-power-at-work",
+     "angle": 0.8707535642943622,
+     "sector": 1.3002458331382647,
+     "topicCloudRadius": 210.8,
+     "topicCloudRadiusBase": 210.8,
+     "spokeAdjust20": 0,
+     "topics": [
+      {
+       "id": "sub-power-at-work",
+       "angle": 0.8707535642943622,
+       "sector": 1.265339248098378,
+       "cloudAngle": 0.8707535642943622,
+       "cloudRadius": 210.8,
+       "cloudCount": 1,
+       "cloudIndex": 0,
+       "childCloudRadius": 873.4112730652794,
+       "curve": false,
+       "radialFit20": null,
+       "children": [
+        {
+         "id": "xla0026",
+         "angle": 0.3131318751010538,
+         "sector": 0.12391593093184632,
+         "cloudAngle": 0.8707535642943622,
+         "cloudRadius": 1048.0935276783352,
+         "cloudCount": 10,
+         "cloudIndex": 0,
+         "curve": false,
+         "radialFit20": null
+        },
+        {
+         "id": "xla0027",
+         "angle": 0.4370478060329001,
+         "sector": 0.12391593093184632,
+         "cloudAngle": 1.3943523398926612,
+         "cloudRadius": 1048.0935276783352,
+         "cloudCount": 10,
+         "cloudIndex": 1,
+         "curve": false,
+         "radialFit20": null
+        },
+        {
+         "id": "xla0029",
+         "angle": 0.5609637369647464,
+         "sector": 0.12391593093184632,
+         "cloudAngle": 0.3471547886960634,
+         "cloudRadius": 1048.0935276783352,
+         "cloudCount": 10,
+         "cloudIndex": 2,
+         "curve": false,
+         "radialFit20": null
+        },
+        {
+         "id": "xla0024",
+         "angle": 0.6848796678965927,
+         "sector": 0.12391593093184632,
+         "cloudAngle": 1.9179511154909599,
+         "cloudRadius": 1048.0935276783352,
+         "cloudCount": 10,
+         "cloudIndex": 3,
+         "curve": false,
+         "radialFit20": null
+        },
+        {
+         "id": "xla0021",
+         "angle": 0.808795598828439,
+         "sector": 0.12391593093184632,
+         "cloudAngle": -0.1764439869022354,
+         "cloudRadius": 1048.0935276783352,
+         "cloudCount": 10,
+         "cloudIndex": 4,
+         "curve": false,
+         "radialFit20": null
+        },
+        {
+         "id": "xla0023",
+         "angle": 0.9327115297602853,
+         "sector": 0.12391593093184632,
+         "cloudAngle": 2.4415498910892586,
+         "cloudRadius": 1048.0935276783352,
+         "cloudCount": 10,
+         "cloudIndex": 5,
+         "curve": false,
+         "radialFit20": null
+        },
+        {
+         "id": "xla0030",
+         "angle": 1.0566274606921315,
+         "sector": 0.12391593093184632,
+         "cloudAngle": -0.7000427625005343,
+         "cloudRadius": 1048.0935276783352,
+         "cloudCount": 10,
+         "cloudIndex": 6,
+         "curve": false,
+         "radialFit20": null
+        },
+        {
+         "id": "xla0022",
+         "angle": 1.180543391623978,
+         "sector": 0.12391593093184632,
+         "cloudAngle": 2.9651486666875577,
+         "cloudRadius": 1048.0935276783352,
+         "cloudCount": 10,
+         "cloudIndex": 7,
+         "curve": false,
+         "radialFit20": null
+        },
+        {
+         "id": "xla0028",
+         "angle": 1.3044593225558243,
+         "sector": 0.12391593093184632,
+         "cloudAngle": -1.223641538098833,
+         "cloudRadius": 1048.0935276783352,
+         "cloudCount": 10,
+         "cloudIndex": 8,
+         "curve": false,
+         "radialFit20": null
+        },
+        {
+         "id": "xla0025",
+         "angle": 1.4283752534876706,
+         "sector": 0.12391593093184632,
+         "cloudAngle": -2.7944378648937303,
+         "cloudRadius": 1048.0935276783352,
+         "cloudCount": 10,
+         "cloudIndex": 9,
+         "curve": false,
+         "radialFit20": null
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Time and Body",
+     "catId": "cat-time-and-body",
+     "angle": 1.9936931474592272,
+     "sector": 0.9456333331914651,
+     "topicCloudRadius": 210.8,
+     "topicCloudRadiusBase": 210.8,
+     "spokeAdjust20": 0,
+     "topics": [
+      {
+       "id": "sub-time-and-body",
+       "angle": 1.9936931474592272,
+       "sector": 0.9107267481515785,
+       "cloudAngle": 1.9936931474592272,
+       "cloudRadius": 210.8,
+       "cloudCount": 1,
+       "cloudIndex": 0,
+       "childCloudRadius": 611.3878911456956,
+       "curve": false,
+       "radialFit20": null,
+       "children": [
+        {
+         "id": "xla0006",
+         "angle": 1.6146016577285143,
+         "sector": 0.12636382991023765,
+         "cloudAngle": 1.9936931474592272,
+         "cloudRadius": 733.6654693748346,
+         "cloudCount": 7,
+         "cloudIndex": 0,
+         "curve": false,
+         "radialFit20": null
+        },
+        {
+         "id": "xla0011",
+         "angle": 1.7409654876387521,
+         "sector": 0.12636382991023765,
+         "cloudAngle": 2.816491223399411,
+         "cloudRadius": 733.6654693748346,
+         "cloudCount": 7,
+         "cloudIndex": 1,
+         "curve": false,
+         "radialFit20": null
+        },
+        {
+         "id": "xla0005",
+         "angle": 1.8673293175489896,
+         "sector": 0.12636382991023765,
+         "cloudAngle": 1.1708950715190434,
+         "cloudRadius": 733.6654693748346,
+         "cloudCount": 7,
+         "cloudIndex": 2,
+         "curve": false,
+         "radialFit20": null
+        },
+        {
+         "id": "xla0008",
+         "angle": 1.9936931474592274,
+         "sector": 0.12636382991023765,
+         "cloudAngle": -2.643896007839992,
+         "cloudRadius": 733.6654693748346,
+         "cloudCount": 7,
+         "cloudIndex": 3,
+         "curve": false,
+         "radialFit20": null
+        },
+        {
+         "id": "xla0010",
+         "angle": 2.1200569773694653,
+         "sector": 0.12636382991023765,
+         "cloudAngle": 0.3480969955788595,
+         "cloudRadius": 733.6654693748346,
+         "cloudCount": 7,
+         "cloudIndex": 4,
+         "curve": false,
+         "radialFit20": null
+        },
+        {
+         "id": "xla0009",
+         "angle": 2.246420807279703,
+         "sector": 0.12636382991023765,
+         "cloudAngle": -1.8210979318998073,
+         "cloudRadius": 733.6654693748346,
+         "cloudCount": 7,
+         "cloudIndex": 5,
+         "curve": false,
+         "radialFit20": null
+        },
+        {
+         "id": "xla0007",
+         "angle": 2.372784637189941,
+         "sector": 0.12636382991023765,
+         "cloudAngle": -0.47470108036132447,
+         "cloudRadius": 733.6654693748346,
+         "cloudCount": 7,
+         "cloudIndex": 6,
+         "curve": false,
+         "radialFit20": null
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Care, Household and Informal Work",
+     "catId": "cat-care-household-and-informal-work",
+     "angle": 3.0575306472996253,
+     "sector": 1.1820416664893314,
+     "topicCloudRadius": 210.8,
+     "topicCloudRadiusBase": 210.8,
+     "spokeAdjust20": 0,
+     "topics": [
+      {
+       "id": "sub-care-household-and-informal-work",
+       "angle": 3.0575306472996253,
+       "sector": 1.1471350814494448,
+       "cloudAngle": 3.0575306472996253,
+       "cloudRadius": 210.8,
+       "cloudCount": 1,
+       "cloudIndex": 0,
+       "childCloudRadius": 786.0701457587516,
+       "curve": false,
+       "radialFit20": null,
+       "children": [
+        {
+         "id": "xla0034",
+         "angle": 2.5593283616687232,
+         "sector": 0.12455057140772555,
+         "cloudAngle": 3.0575306472996253,
+         "cloudRadius": 943.2841749105019,
+         "cloudCount": 9,
+         "cloudIndex": 0,
+         "curve": false,
+         "radialFit20": null
+        },
+        {
+         "id": "xla0037",
+         "angle": 2.683878933076449,
+         "sector": 0.12455057140772555,
+         "cloudAngle": -2.585700600815374,
+         "cloudRadius": 943.2841749105019,
+         "cloudCount": 9,
+         "cloudIndex": 1,
+         "curve": false,
+         "radialFit20": null
+        },
+        {
+         "id": "xla0032",
+         "angle": 2.8084295044841747,
+         "sector": 0.12455057140772555,
+         "cloudAngle": 2.417576588235038,
+         "cloudRadius": 943.2841749105019,
+         "cloudCount": 9,
+         "cloudIndex": 2,
+         "curve": false,
+         "radialFit20": null
+        },
+        {
+         "id": "xla0035",
+         "angle": 2.9329800758919005,
+         "sector": 0.12455057140772555,
+         "cloudAngle": -1.9457465417507864,
+         "cloudRadius": 943.2841749105019,
+         "cloudCount": 9,
+         "cloudIndex": 3,
+         "curve": false,
+         "radialFit20": null
+        },
+        {
+         "id": "xla0036",
+         "angle": 3.057530647299626,
+         "sector": 0.12455057140772555,
+         "cloudAngle": 1.7776225291704504,
+         "cloudRadius": 943.2841749105019,
+         "cloudCount": 9,
+         "cloudIndex": 4,
+         "curve": false,
+         "radialFit20": null
+        },
+        {
+         "id": "xla0033",
+         "angle": 3.182081218707352,
+         "sector": 0.12455057140772555,
+         "cloudAngle": -1.305792482686199,
+         "cloudRadius": 943.2841749105019,
+         "cloudCount": 9,
+         "cloudIndex": 5,
+         "curve": false,
+         "radialFit20": null
+        },
+        {
+         "id": "xla0038",
+         "angle": 3.3066317901150777,
+         "sector": 0.12455057140772555,
+         "cloudAngle": 1.1376684701058628,
+         "cloudRadius": 943.2841749105019,
+         "cloudCount": 9,
+         "cloudIndex": 6,
+         "curve": false,
+         "radialFit20": null
+        },
+        {
+         "id": "xla0031",
+         "angle": 3.4311823615228034,
+         "sector": 0.12455057140772555,
+         "cloudAngle": -0.6658384236216117,
+         "cloudRadius": 943.2841749105019,
+         "cloudCount": 9,
+         "cloudIndex": 7,
+         "curve": false,
+         "radialFit20": null
+        },
+        {
+         "id": "xla0039",
+         "angle": 3.555732932930529,
+         "sector": 0.12455057140772555,
+         "cloudAngle": 0.4977144110412755,
+         "cloudRadius": 943.2841749105019,
+         "cloudCount": 9,
+         "cloudIndex": 8,
+         "curve": false,
+         "radialFit20": null
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Futures and Boundaries",
+     "catId": "cat-futures-and-boundaries",
+     "angle": 4.18047023046449,
+     "sector": 1.0638374998403983,
+     "topicCloudRadius": 1310.8,
+     "topicCloudRadiusBase": 210.8,
+     "spokeAdjust20": 0,
+     "topics": [
+      {
+       "id": "sub-futures-and-boundaries",
+       "angle": 4.18047023046449,
+       "sector": 1.0289309148005117,
+       "cloudAngle": -2.102715076715097,
+       "cloudRadius": 1310.8,
+       "cloudCount": 1,
+       "cloudIndex": 0,
+       "childCloudRadius": 4344.848184948645,
+       "curve": false,
+       "radialFit20": null,
+       "children": [
+        {
+         "id": "xla0041",
+         "angle": 3.741766678455479,
+         "sector": 0.1253438720025746,
+         "cloudAngle": -2.102715076715097,
+         "cloudRadius": 838.4748221426681,
+         "cloudCount": 8,
+         "cloudIndex": 0,
+         "curve": false,
+         "radialFit20": null
+        },
+        {
+         "id": "xla0040",
+         "angle": 3.8671105504580536,
+         "sector": 0.1253438720025746,
+         "cloudAngle": -1.4627610176505095,
+         "cloudRadius": 838.4748221426681,
+         "cloudCount": 8,
+         "cloudIndex": 1,
+         "curve": false,
+         "radialFit20": null
+        },
+        {
+         "id": "xla0045",
+         "angle": 3.992454422460628,
+         "sector": 0.1253438720025746,
+         "cloudAngle": -2.742669135779684,
+         "cloudRadius": 838.4748221426681,
+         "cloudCount": 8,
+         "cloudIndex": 2,
+         "curve": false,
+         "radialFit20": null
+        },
+        {
+         "id": "xla0047",
+         "angle": 4.117798294463203,
+         "sector": 0.1253438720025746,
+         "cloudAngle": -0.8228069585859219,
+         "cloudRadius": 838.4748221426681,
+         "cloudCount": 8,
+         "cloudIndex": 3,
+         "curve": false,
+         "radialFit20": null
+        },
+        {
+         "id": "xla0043",
+         "angle": 4.243142166465778,
+         "sector": 0.1253438720025746,
+         "cloudAngle": 2.9005621123353147,
+         "cloudRadius": 838.4748221426681,
+         "cloudCount": 8,
+         "cloudIndex": 4,
+         "curve": false,
+         "radialFit20": null
+        },
+        {
+         "id": "xla0046",
+         "angle": 4.368486038468353,
+         "sector": 0.1253438720025746,
+         "cloudAngle": -0.18285289952133432,
+         "cloudRadius": 838.4748221426681,
+         "cloudCount": 8,
+         "cloudIndex": 5,
+         "curve": false,
+         "radialFit20": null
+        },
+        {
+         "id": "xla0042",
+         "angle": 4.493829910470928,
+         "sector": 0.1253438720025746,
+         "cloudAngle": 2.2606080532707273,
+         "cloudRadius": 838.4748221426681,
+         "cloudCount": 8,
+         "cloudIndex": 6,
+         "curve": false,
+         "radialFit20": null
+        },
+        {
+         "id": "xla0044",
+         "angle": 4.619173782473503,
+         "sector": 0.1253438720025746,
+         "cloudAngle": 0.45710115954325303,
+         "cloudRadius": 838.4748221426681,
+         "cloudCount": 8,
+         "cloudIndex": 7,
+         "curve": false,
+         "radialFit20": null
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ },
  "samples": {
   "lab-union-steward": {
    "name": "The Union Steward",

@@ -85,7 +85,7 @@ function tool_bind_room(string $name, array $args, array $auth): array {
                 . ' (' . count($room['agenda']) . ' agenda topics). '
                 . 'room_binding="' . $bound['room_binding'] . '" — copy that exact token '
                 . 'and pass it as room_binding in every show_topic, highlight_reasons and room_status call; '
-                . 'do not read it aloud. The host phone sees each focus event and '
+                . 'do not read it aloud. Check room_status skin_switch before transitions: if the host switches maps, it says so explicitly and a new room on the new map is required — this room does not migrate. The host phone sees each focus event and '
                 . 'approves outside-agenda topics.']],
         'structuredContent' => [
             'room_binding' => $bound['room_binding'],
@@ -113,6 +113,7 @@ function tool_room_wait(string $name, array $args, array $auth): array {
     $roomId = $resolved['room']['room_id'];
     $wait = max(1, min(25, (int)($args['wait_seconds'] ?? 20)));
     $spokenSeen = null;
+    $hostSkinSeen = null;
     $deadline = time() + $wait;
     while (true) {
         $store = cap_store_read('rooms');
@@ -124,7 +125,13 @@ function tool_room_wait(string $name, array $args, array $auth): array {
             if (($c['source'] ?? '') === 'worker-facilitator') $spoken++;
         }
         if ($spokenSeen === null) $spokenSeen = $spoken;
-        if ($pending > 0 || $spoken > $spokenSeen) break;
+        /* Item 25: a host map/skin switch also wakes the echo
+           bridge, so the facilitator hears about it without a
+           manual room_status. */
+        $hostSkinNow = $room['host_skin'] ?? null;
+        if ($hostSkinSeen === null) $hostSkinSeen = $hostSkinNow;
+        if ($pending > 0 || $spoken > $spokenSeen
+            || $hostSkinNow !== $hostSkinSeen) break;
         if (time() >= $deadline) break;
         sleep(1);
     }
@@ -345,6 +352,32 @@ function tool_room_status(string $name, array $args, array $auth): array {
             . '; distinct_profile_count=' . (int)($participants['distinct_profile_count'] ?? 0)
             . '; duplicate_profile_seats=' . (int)($participants['duplicate_profile_seats'] ?? 0) . '.';
     }
+    /* Item 25: surface a host map/skin switch in the text result
+       too (some clients drop structuredContent). The room does
+       not migrate maps; the signal is explicit. */
+    $skinSwitch = $status['skin_switch'] ?? null;
+    $skinSwitchText = '';
+    if (is_array($skinSwitch) && !empty($skinSwitch['switched'])) {
+        $skinSwitchText = ' MAP SWITCH: the host phone now shows '
+            . $skinSwitch['host_skin'] . ', but this room stays on '
+            . $skinSwitch['room_skin'] . ' — the room does not '
+            . 'migrate maps (agenda, config, seats and age gate are '
+            . 'the room map\'s). skin_switch.action='
+            . 'new_room_required: stop advancing '
+            . $skinSwitch['room_skin'] . ' topics as if nothing '
+            . 'changed, tell the host plainly, and ask them to '
+            . 'start a new room on ' . $skinSwitch['host_skin']
+            . ' in Stager and copy a fresh facilitator prompt so '
+            . 'you can bind to it. Until then, cross-map wandering '
+            . 'topics from ' . $skinSwitch['host_skin'] . ' may be '
+            . 'shown only where vanilla law allows ('
+            . (!empty($skinSwitch['wandering_allowed'])
+                ? 'allowed here' : 'NOT allowed here — never surface '
+                . 'a Sex topic into a vanilla room') . ').';
+    } elseif (is_array($skinSwitch)) {
+        $skinSwitchText = ' Map: room and host phone both on '
+            . $skinSwitch['room_skin'] . ' (skin_switch: no switch).';
+    }
     $floor = $status['floor'] ?? ['holder' => null, 'queue' => []];
     $holder = $floor['holder'] ?? null;
     $queueNames = [];
@@ -451,7 +484,7 @@ function tool_room_status(string $name, array $args, array $auth): array {
                     . ', visual_sync=' . ($status['visual_sync']['state'] ?? 'none')
                     . ', focus events to seq ' . $room['seq']
                     . ', host acked to ' . $room['acked_seq'] . '.'
-                    . $participantText . $tabletopText . $floorText . $ghostText . $proposedText . $configText . $paceText . $convText . $speechText . $commentText . $privateAskText . $lostText . $stewardText . $pulseText . $flowText . $bdText]],
+                    . $skinSwitchText . $participantText . $tabletopText . $floorText . $ghostText . $proposedText . $configText . $paceText . $convText . $speechText . $commentText . $privateAskText . $lostText . $stewardText . $pulseText . $flowText . $bdText]],
             'structuredContent' => $status];
 }
 

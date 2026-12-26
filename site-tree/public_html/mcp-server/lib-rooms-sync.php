@@ -962,10 +962,36 @@ function cap_pickup_tabletop_responses(string $roomId): array {
     });
 }
 
+/* Map/skin switch surface (item 25, Jason 2026-12-25): the room
+   itself is created on one map and does not migrate — its agenda,
+   config, seats' maps and age gate are that map's. The host phone
+   reports the map it is currently showing (host_skin on every poll,
+   plus a host_skin_switch report before a cross-subdomain skin pick
+   navigates away). When the two differ, room_status carries an
+   explicit new-room signal instead of leaving the facilitator
+   conducting the old map blind. Cross-map wandering still works
+   where vanilla law allows; a full switch needs a new room. */
+function cap_skin_switch_state(array $room): array {
+    $roomSkin = (string)($room['skin'] ?? '');
+    $hostSkin = $room['host_skin'] ?? null;
+    $hostSkin = cap_valid_skin_id($hostSkin) ? $hostSkin : null;
+    $switched = $hostSkin !== null && $hostSkin !== $roomSkin;
+    return [
+        'room_skin' => $roomSkin,
+        'host_skin' => $hostSkin,
+        'host_skin_reported_at' => $room['host_skin_reported_at'] ?? null,
+        'switched' => $switched,
+        'action' => $switched ? 'new_room_required' : 'none',
+        'wandering_allowed' => $switched
+            ? cap_wandering_allowed($room, $hostSkin) : null,
+    ];
+}
+
 function cap_room_public(array $room, ?int $sinceSeq = null): array {
     return [
         'room_id' => $room['room_id'], 'room_code' => $room['room_code'],
         'skin' => $room['skin'], 'agenda' => $room['agenda'],
+        'skin_switch' => cap_skin_switch_state($room),
         'adult_only' => cap_is_adult_skin($room['skin'] ?? null),
         'age_gate_attested_18_plus' => !empty($room['age_gate_attested_18_plus']),
         'host_profile_uuid' => $room['host_profile_uuid'],

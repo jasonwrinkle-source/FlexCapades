@@ -28,7 +28,7 @@
                Session is the live room only and points
                back here when no room exists. Room options sit
                with Start, where they are chosen. */
-            '<div class="safety-row"><button type="button" class="action-btn primary" data-group-create-room data-ui-tooltip="Create the room, show its QR. Plan loads automatically.">Start room</button> ' +
+            '<div class="safety-row"><button type="button" class="action-btn primary" data-group-create-room aria-pressed="false" data-ui-tooltip="Create the room, show its QR. Plan loads automatically.">Start room</button> ' +
             '<button type="button" class="action-btn primary" data-group-join-qr-scan data-ui-tooltip="Scan the host QR, then choose your profile.">Join a room</button></div>' +
             /* Reply-mode chip (Jason, 2026-12-20): person-level
                how-to-respond brief for the copied prompt, distinct
@@ -443,11 +443,35 @@
                 ? "Joined room: <strong>" + escHtml(sessState.code) + "</strong> as guest. " +
                   '<button type="button" class="action-btn" data-group-leave-room data-ui-tooltip="Leave only; the room persists.">Leave room</button>'
                 : "No room yet — Start room above, or Join a room someone else started. Then arrange the profiles below.";
+            /* Start room is a toggle (item 26, Jason 2026-12-25):
+               in a room, the same button leaves it (the room
+               persists for return by code/QR); out of a room it
+               starts a new one. Leave -> Start new / Join another
+               all happen here in Stager, no reload. */
             var startBtn = panel.querySelector("[data-group-create-room]");
             if (startBtn) {
-                startBtn.disabled = !!(shell || sessState);
-                startBtn.textContent = shell ? "Room open: " + shell.code
-                    : sessState ? "Joined room: " + sessState.code : "Start room";
+                var inRoomCode = shell ? shell.code
+                    : sessState ? sessState.code : null;
+                startBtn.disabled = false;
+                startBtn.setAttribute("aria-pressed",
+                    inRoomCode ? "true" : "false");
+                startBtn.textContent = shell
+                    ? "Room open: " + shell.code + " \u2014 tap to leave"
+                    : sessState
+                    ? "Joined room: " + sessState.code + " \u2014 tap to leave"
+                    : "Start room";
+                startBtn.setAttribute("data-ui-tooltip", inRoomCode
+                    ? "Leave room " + inRoomCode + " on this device. The room persists for return by code or QR; then Start room or Join a room for a different one, no reload."
+                    : "Create the room, show its QR. Plan loads automatically.");
+            }
+            var joinBtn = panel.querySelector("[data-group-join-qr-scan]");
+            if (joinBtn) {
+                var joinInRoom = !!(shell || sessState);
+                joinBtn.textContent = joinInRoom
+                    ? "Join a different room" : "Join a room";
+                joinBtn.setAttribute("data-ui-tooltip", joinInRoom
+                    ? "Leave this room on this device first (it persists), then scan the new host QR."
+                    : "Scan the host QR, then choose your profile.");
             }
             var optionsSlot = panel.querySelector("[data-group-room-options]");
             if (optionsSlot && !optionsSlot.firstElementChild) {
@@ -856,6 +880,35 @@
             if (t.hasAttribute && t.hasAttribute("data-group-create-room")) {
                 var roomApi = window.SX && window.SX.sxSentinelRoom;
                 if (!roomApi || !roomApi.createRoomShell) { queueRoomTap(t); return; }
+                /* Toggle off (item 26): already in a room -> this
+                   tap leaves it on this device (room persists).
+                   The next tap starts a new room, same Stager,
+                   no reload. */
+                var toggleState = roomApi.roomSessionState
+                    ? roomApi.roomSessionState() : null;
+                if (toggleState) {
+                    if (!roomApi.leaveRoom) { queueRoomTap(t); return; }
+                    t.disabled = true;
+                    status("Leaving room " + toggleState.code +
+                        " on this device \u2014 it persists for return by code or QR.");
+                    Promise.resolve(roomApi.leaveRoom()).then(function () {
+                        t.disabled = false;
+                        render();
+                        var stillIn = roomApi.roomSessionState
+                            ? roomApi.roomSessionState() : null;
+                        status(stillIn
+                            ? "Could not leave room " + stillIn.code +
+                              " on this device. Use Leave room, then Start room again."
+                            : "You left room " + toggleState.code +
+                              " \u2014 it persists for return by code or QR. " +
+                              "Tap Start room for a new room, or Join a room for someone else's.");
+                    }).catch(function () {
+                        t.disabled = false;
+                        render();
+                        status("Could not leave the current room on this device. Use Leave room, then Start room again.");
+                    });
+                    return;
+                }
                 t.disabled = true; status("Starting room…");
                 roomApi.createRoomShell().then(function (sess) {
                     /* Stay in Stager (Jason, 2026-12-22):

@@ -126,6 +126,20 @@ window.SX.sxInit(function () {
         : (SKIN_SUBDOMAIN[skin] || "sex");
       var targetHost = prefix + ".capades.io";
       if (host !== targetHost) {
+        /* Item 25: tell the room server about the map switch
+           BEFORE navigating — the new origin has no room session,
+           so this report is the facilitator's only signal
+           (room_status.skin_switch, new room required). Bounded
+           wait inside the hook; navigation proceeds either way. */
+        var reportSwitch = window.SX && window.SX.SX_REPORT_HOST_SKIN_SWITCH;
+        if (typeof reportSwitch === "function") {
+          var pagePath0 = window.location.pathname || "/hosted/app.html";
+          Promise.resolve(reportSwitch(skin)).catch(function () { return null; })
+            .then(function () {
+              window.location.href = "https://" + targetHost + pagePath0;
+            });
+          return;
+        }
         var pagePath = window.location.pathname || "/hosted/app.html";
         /* Landing (Jason, 2026-12-20): picking a skin enters that
            skin on Stager. The current hash is leftover view/layout
@@ -138,6 +152,11 @@ window.SX.sxInit(function () {
     }
 
     /* Local dev, localhost, file://, staging, or QA: use in-place runtime skin loading */
+    /* Item 25: in-place switch — report it too (polls also carry
+       host_skin, this just makes it immediate). */
+    if (window.SX && typeof window.SX.SX_REPORT_HOST_SKIN_SWITCH === "function") {
+      try { window.SX.SX_REPORT_HOST_SKIN_SWITCH(skin); } catch (e) { /* poll carries it */ }
+    }
     var loader = window.FlexcapadesSkins;
     if (loader && typeof loader.load === "function") {
       loader.load(skin, skinName(item)).then(function () {

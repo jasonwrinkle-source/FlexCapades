@@ -77,6 +77,7 @@ function cap_room_create(array $body): void {
         $room = [
             'room_id' => cap_uuid(), 'room_code' => $code,
             'skin' => $skin, 'agenda' => $agenda,
+            'host_skin' => $skin, 'host_skin_reported_at' => gmdate('c'),
             'adult_only' => cap_is_adult_skin($skin),
             'age_gate_attested_18_plus' => cap_is_adult_skin($skin)
                 ? $ageGateAttested : false,
@@ -732,6 +733,21 @@ function cap_host_ack(array &$store, array $room, string $roomId, array $body): 
         + ['decisions' => $store['rooms'][$roomId]['decisions']];
 }
 
+/* Host map/skin switch report (item 25): the host phone names the
+   map it is showing now. Recorded verbatim (validated map id only);
+   cap_skin_switch_state derives the new-room signal for
+   room_status. The room's own skin never changes here. */
+function cap_host_skin_switch(array &$store, array $room, string $roomId, array $body): array {
+    $hostSkin = $body['host_skin'] ?? null;
+    if (!cap_valid_skin_id($hostSkin)) {
+        return ['_code' => 400, 'error' => 'invalid_host_skin',
+            'error_description' => 'host_skin_switch needs host_skin as a map id'];
+    }
+    $store['rooms'][$roomId]['host_skin'] = $hostSkin;
+    $store['rooms'][$roomId]['host_skin_reported_at'] = gmdate('c');
+    return cap_room_public($store['rooms'][$roomId]);
+}
+
 function cap_room_host_action(string $action, array $body): void {
     $roomId = (string)($body['room_id'] ?? '');
     $secret = (string)($body['host_secret'] ?? '');
@@ -744,6 +760,7 @@ function cap_room_host_action(string $action, array $body): void {
                 'error_description' => 'unknown room or bad host_secret'];
         }
         if ($action === 'close') return cap_host_close($store, $room, $roomId, $body);
+        if ($action === 'host_skin_switch') return cap_host_skin_switch($store, $room, $roomId, $body);
         if ($action === 'host_focus') return cap_host_focus($store, $room, $roomId, $body);
         if ($action === 'host_comment') return cap_host_comment($store, $room, $roomId, $body);
         if ($action === 'host_private_ask') return cap_host_private_ask($store, $room, $roomId, $body);
@@ -761,6 +778,16 @@ function cap_room_host_action(string $action, array $body): void {
         if ($action === 'host_ghost_state') return cap_host_ghost_state($store, $room, $roomId, $body);
         if ($action === 'host_config') return cap_host_config($store, $room, $roomId, $body);
         if ($action === 'ack') return cap_host_ack($store, $room, $roomId, $body);
+        // Item 25: every poll also reports the map the host phone
+        // is showing, so an in-place skin switch surfaces in
+        // room_status.skin_switch within one poll cycle.
+        if (cap_valid_skin_id($body['host_skin'] ?? null)) {
+            $store['rooms'][$roomId]['host_skin'] = $body['host_skin'];
+            $store['rooms'][$roomId]['host_skin_reported_at'] = gmdate('c');
+            $room['host_skin'] = $body['host_skin'];
+            $room['host_skin_reported_at'] =
+                $store['rooms'][$roomId]['host_skin_reported_at'];
+        }
         // poll — host heartbeat: sliding expiry, so a room with
         // the host phone still connected never expires mid-talk.
         // Throttled to one extension per 10 minutes.
@@ -813,10 +840,10 @@ function cap_handle_room(array $body): void {
         cap_send_json($code, $r); return;
     }
 
-    if (in_array($action, ['poll', 'ack', 'close', 'host_focus', 'host_comment', 'host_private_ask', 'host_lost_signal', 'host_pulse_signal', 'host_flow_ledger', 'host_breakout_decision', 'host_carryover', 'host_floor', 'host_rating_state', 'host_ghost_state', 'host_config', 'host_tabletop_response', 'host_conversational_counters'], true)) { cap_room_host_action($action, $body); return; }
+    if (in_array($action, ['poll', 'ack', 'close', 'host_focus', 'host_comment', 'host_private_ask', 'host_lost_signal', 'host_pulse_signal', 'host_flow_ledger', 'host_breakout_decision', 'host_carryover', 'host_floor', 'host_rating_state', 'host_ghost_state', 'host_config', 'host_tabletop_response', 'host_conversational_counters', 'host_skin_switch'], true)) { cap_room_host_action($action, $body); return; }
 
     cap_send_json(400, ['error' => 'invalid_action',
-        'error_description' => 'action must be create, poll, ack, host_focus, host_comment, host_private_ask, host_lost_signal, host_pulse_signal, host_flow_ledger, host_breakout_decision, host_carryover, host_floor, host_rating_state, host_ghost_state, host_config, host_tabletop_response, host_conversational_counters or close']);
+        'error_description' => 'action must be create, poll, ack, host_focus, host_comment, host_private_ask, host_lost_signal, host_pulse_signal, host_flow_ledger, host_breakout_decision, host_carryover, host_floor, host_rating_state, host_ghost_state, host_config, host_tabletop_response, host_conversational_counters, host_skin_switch or close']);
 }
 
 function cap_room_by_code(array $store, string $code): ?array {

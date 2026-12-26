@@ -4425,6 +4425,880 @@
    ]
   }
  ],
+ "defaultLayout": {
+  "app": "sexcapades",
+  "kind": "layout-settings",
+  "version": 3,
+  "build": "2026-12-25_1920",
+  "exportedAt": "2026-12-26T01:52:49.000Z",
+  "settings": {
+   "spacing": "airy",
+   "branchOrder": "landscape-antipodal",
+   "propFan": true,
+   "subcatOrder": true,
+   "staggerDensity": false,
+   "stagger": true,
+   "expandAll": true,
+   "collision": "grow",
+   "crossmin": false,
+   "nudge": false,
+   "showRelations": false,
+   "spokeLen": 2.6,
+   "subLen": 1.2,
+   "pad": 1.4,
+   "repulsion": 0,
+   "repulsionEnabled": false,
+   "staticMap": false,
+   "fontScale": 30,
+   "centerRingScale": 10,
+   "leafOvergrowth": 100,
+   "branchOverrides": {
+    "Landscapes": {
+     "length": 0.40963963785774593
+    },
+    "Roots and Staying": {
+     "length": 0.3624285503747228
+    },
+    "Leaving and Return": {
+     "length": 0.32666257500879625
+    },
+    "Home-making": {
+     "length": 0.4535125676399493
+    },
+    "Membership and Others": {
+     "length": 0.4544663269830405
+    },
+    "Sacred and Changing Place": {
+     "length": 0.30270671240797814
+    },
+    "Placeless and Digital": {
+     "length": 0.3233372814072827
+    }
+   },
+   "subcatOverrides": {
+    "Landscapes": {
+     "length": 1.2487299883071314
+    }
+   },
+   "kinkOverrides": {
+    "xto0017": {
+     "length": 0.893478625355367
+    },
+    "xto0021": {
+     "length": 0.9224735083676773
+    },
+    "xto0023": {
+     "length": 0.927091980201586
+    },
+    "xto0024": {
+     "length": 0.927475913487697
+    },
+    "xto0022": {
+     "length": 0.9369235596736897
+    },
+    "xto0018": {
+     "length": 0.8998703514315985
+    },
+    "xto0020": {
+     "length": 0.8982598744846659
+    },
+    "xto0019": {
+     "length": 0.9058572088349721
+    },
+    "xto0025": {
+     "length": 0.9156844871661987
+    }
+   },
+   "subcatAngleOffsets": {},
+   "kinkAngleOffsets": {},
+   "branchSpokeAutoShrink": {},
+   "subcatSpokeAutoShrink": {},
+   "solverMidline": "repulsion",
+   "mapSliders": false,
+   "animations": false
+  },
+  "hash": "#layout-spacing=airy&layout-branchOrder=landscape-antipodal&layout-propFan=1&layout-subcatOrder=1&layout-staggerDensity=0&layout-stagger=1&layout-expandAll=1&layout-collision=grow&layout-crossmin=0&layout-nudge=0&layout-showRelations=0&layout-spokeLen=2.60&layout-subLen=1.20&layout-pad=1.40&layout-repulsion=0.00&layout-repulsionEnabled=0&layout-staticMap=0&layout-animations=0&layout-mapSliders=0&layout-fontScale=30.00&layout-centerRingScale=10.00&layout-leafOvergrowth=100&layout-autoShrinkFactor=0.76&layout-subcatCloudShrinkFactor=0.76&layout-branches=eyJMYW5kc2NhcGVzIjp7Imxlbmd0aCI6MC40MDk2Mzk2Mzc4NTc3NDU5M30sIlJvb3RzIGFuZCBTdGF5aW5nIjp7Imxlbmd0aCI6MC4zNjI0Mjg1NTAzNzQ3MjI4fSwiTGVhdmluZyBhbmQgUmV0dXJuIjp7Imxlbmd0aCI6MC4zMjY2NjI1NzUwMDg3OTYyNX0sIkhvbWUtbWFraW5nIjp7Imxlbmd0aCI6MC40NTM1MTI1Njc2Mzk5NDkzfSwiTWVtYmVyc2hpcCBhbmQgT3RoZXJzIjp7Imxlbmd0aCI6MC40NTQ0NjYzMjY5ODMwNDA1fSwiU2FjcmVkIGFuZCBDaGFuZ2luZyBQbGFjZSI6eyJsZW5ndGgiOjAuMzAyNzA2NzEyNDA3OTc4MTR9LCJQbGFjZWxlc3MgYW5kIERpZ2l0YWwiOnsibGVuZ3RoIjowLjMyMzMzNzI4MTQwNzI4Mjd9fQ&layout-subcatOverrides=eyJMYW5kc2NhcGVzIjp7Imxlbmd0aCI6MS4yNDg3Mjk5ODgzMDcxMzE0fX0&layout-kinkOverrides=eyJ4dG8wMDE3Ijp7Imxlbmd0aCI6MC44OTM0Nzg2MjUzNTUzNjd9LCJ4dG8wMDIxIjp7Imxlbmd0aCI6MC45MjI0NzM1MDgzNjc2NzczfSwieHRvMDAyMyI6eyJsZW5ndGgiOjAuOTI3MDkxOTgwMjAxNTg2fSwieHRvMDAyNCI6eyJsZW5ndGgiOjAuOTI3NDc1OTEzNDg3Njk3fSwieHRvMDAyMiI6eyJsZW5ndGgiOjAuOTM2OTIzNTU5NjczNjg5N30sInh0bzAwMTgiOnsibGVuZ3RoIjowLjg5OTg3MDM1MTQzMTU5ODV9LCJ4dG8wMDIwIjp7Imxlbmd0aCI6MC44OTgyNTk4NzQ0ODQ2NjU5fSwieHRvMDAxOSI6eyJsZW5ndGgiOjAuOTA1ODU3MjA4ODM0OTcyMX0sInh0bzAwMjUiOnsibGVuZ3RoIjowLjkxNTY4NDQ4NzE2NjE5ODd9fQ&layout-nodeOverrides=eyJMYW5kc2NhcGVzIjp7Imxlbmd0aCI6MS4yNDg3Mjk5ODgzMDcxMzE0LCJkZXB0aCI6Miwia2luZCI6InN1YmNhdCJ9LCJSb290cyBhbmQgU3RheWluZyI6eyJsZW5ndGgiOjAuMzYyNDI4NTUwMzc0NzIyOCwiZGVwdGgiOjEsImtpbmQiOiJicmFuY2gifSwiTGVhdmluZyBhbmQgUmV0dXJuIjp7Imxlbmd0aCI6MC4zMjY2NjI1NzUwMDg3OTYyNSwiZGVwdGgiOjEsImtpbmQiOiJicmFuY2gifSwiSG9tZS1tYWtpbmciOnsibGVuZ3RoIjowLjQ1MzUxMjU2NzYzOTk0OTMsImRlcHRoIjoxLCJraW5kIjoiYnJhbmNoIn0sIk1lbWJlcnNoaXAgYW5kIE90aGVycyI6eyJsZW5ndGgiOjAuNDU0NDY2MzI2OTgzMDQwNSwiZGVwdGgiOjEsImtpbmQiOiJicmFuY2gifSwiU2FjcmVkIGFuZCBDaGFuZ2luZyBQbGFjZSI6eyJsZW5ndGgiOjAuMzAyNzA2NzEyNDA3OTc4MTQsImRlcHRoIjoxLCJraW5kIjoiYnJhbmNoIn0sIlBsYWNlbGVzcyBhbmQgRGlnaXRhbCI6eyJsZW5ndGgiOjAuMzIzMzM3MjgxNDA3MjgyNywiZGVwdGgiOjEsImtpbmQiOiJicmFuY2gifSwieHRvMDAxNyI6eyJsZW5ndGgiOjAuODkzNDc4NjI1MzU1MzY3LCJkZXB0aCI6Mywia2luZCI6ImtpbmsifSwieHRvMDAyMSI6eyJsZW5ndGgiOjAuOTIyNDczNTA4MzY3Njc3MywiZGVwdGgiOjMsImtpbmQiOiJraW5rIn0sInh0bzAwMjMiOnsibGVuZ3RoIjowLjkyNzA5MTk4MDIwMTU4NiwiZGVwdGgiOjMsImtpbmQiOiJraW5rIn0sInh0bzAwMjQiOnsibGVuZ3RoIjowLjkyNzQ3NTkxMzQ4NzY5NywiZGVwdGgiOjMsImtpbmQiOiJraW5rIn0sInh0bzAwMjIiOnsibGVuZ3RoIjowLjkzNjkyMzU1OTY3MzY4OTcsImRlcHRoIjozLCJraW5kIjoia2luayJ9LCJ4dG8wMDE4Ijp7Imxlbmd0aCI6MC44OTk4NzAzNTE0MzE1OTg1LCJkZXB0aCI6Mywia2luZCI6ImtpbmsifSwieHRvMDAyMCI6eyJsZW5ndGgiOjAuODk4MjU5ODc0NDg0NjY1OSwiZGVwdGgiOjMsImtpbmQiOiJraW5rIn0sInh0bzAwMTkiOnsibGVuZ3RoIjowLjkwNTg1NzIwODgzNDk3MjEsImRlcHRoIjozLCJraW5kIjoia2luayJ9LCJ4dG8wMDI1Ijp7Imxlbmd0aCI6MC45MTU2ODQ0ODcxNjYxOTg3LCJkZXB0aCI6Mywia2luZCI6ImtpbmsifX0",
+  "positions": {
+   "skin": "topocapades",
+   "solverVersion": 2,
+   "capturedAt": "2026-12-26T01:49:39.598Z",
+   "settingsHash": "#layout-spacing=airy&layout-branchOrder=landscape-antipodal&layout-propFan=1&layout-subcatOrder=1&layout-staggerDensity=0&layout-stagger=1&layout-expandAll=1&layout-collision=grow&layout-crossmin=0&layout-nudge=0&layout-showRelations=0&layout-spokeLen=2.60&layout-subLen=1.20&layout-pad=1.40&layout-repulsion=0.00&layout-repulsionEnabled=0&layout-staticMap=0&layout-animations=0&layout-mapSliders=0&layout-fontScale=30.00&layout-centerRingScale=10.00&layout-leafOvergrowth=100&layout-autoShrinkFactor=0.76&layout-subcatCloudShrinkFactor=0.76&layout-branches=eyJMYW5kc2NhcGVzIjp7Imxlbmd0aCI6MC40MDk2Mzk2Mzc4NTc3NDU5M30sIlJvb3RzIGFuZCBTdGF5aW5nIjp7Imxlbmd0aCI6MC4zNjI0Mjg1NTAzNzQ3MjI4fSwiTGVhdmluZyBhbmQgUmV0dXJuIjp7Imxlbmd0aCI6MC4zMjY2NjI1NzUwMDg3OTYyNX0sIkhvbWUtbWFraW5nIjp7Imxlbmd0aCI6MC40NTM1MTI1Njc2Mzk5NDkzfSwiTWVtYmVyc2hpcCBhbmQgT3RoZXJzIjp7Imxlbmd0aCI6MC40NTQ0NjYzMjY5ODMwNDA1fSwiU2FjcmVkIGFuZCBDaGFuZ2luZyBQbGFjZSI6eyJsZW5ndGgiOjAuMzAyNzA2NzEyNDA3OTc4MTR9LCJQbGFjZWxlc3MgYW5kIERpZ2l0YWwiOnsibGVuZ3RoIjowLjMyMzMzNzI4MTQwNzI4Mjd9fQ&layout-subcatOverrides=eyJMYW5kc2NhcGVzIjp7Imxlbmd0aCI6MS4yNDg3Mjk5ODgzMDcxMzE0fX0&layout-kinkOverrides=eyJ4dG8wMDE3Ijp7Imxlbmd0aCI6MC44OTM0Nzg2MjUzNTUzNjd9LCJ4dG8wMDIxIjp7Imxlbmd0aCI6MC45MjI0NzM1MDgzNjc2NzczfSwieHRvMDAyMyI6eyJsZW5ndGgiOjAuOTI3MDkxOTgwMjAxNTg2fSwieHRvMDAyNCI6eyJsZW5ndGgiOjAuOTI3NDc1OTEzNDg3Njk3fSwieHRvMDAyMiI6eyJsZW5ndGgiOjAuOTM2OTIzNTU5NjczNjg5N30sInh0bzAwMTgiOnsibGVuZ3RoIjowLjg5OTg3MDM1MTQzMTU5ODV9LCJ4dG8wMDIwIjp7Imxlbmd0aCI6MC44OTgyNTk4NzQ0ODQ2NjU5fSwieHRvMDAxOSI6eyJsZW5ndGgiOjAuOTA1ODU3MjA4ODM0OTcyMX0sInh0bzAwMjUiOnsibGVuZ3RoIjowLjkxNTY4NDQ4NzE2NjE5ODd9fQ&layout-nodeOverrides=eyJMYW5kc2NhcGVzIjp7Imxlbmd0aCI6MS4yNDg3Mjk5ODgzMDcxMzE0LCJkZXB0aCI6Miwia2luZCI6InN1YmNhdCJ9LCJSb290cyBhbmQgU3RheWluZyI6eyJsZW5ndGgiOjAuMzYyNDI4NTUwMzc0NzIyOCwiZGVwdGgiOjEsImtpbmQiOiJicmFuY2gifSwiTGVhdmluZyBhbmQgUmV0dXJuIjp7Imxlbmd0aCI6MC4zMjY2NjI1NzUwMDg3OTYyNSwiZGVwdGgiOjEsImtpbmQiOiJicmFuY2gifSwiSG9tZS1tYWtpbmciOnsibGVuZ3RoIjowLjQ1MzUxMjU2NzYzOTk0OTMsImRlcHRoIjoxLCJraW5kIjoiYnJhbmNoIn0sIk1lbWJlcnNoaXAgYW5kIE90aGVycyI6eyJsZW5ndGgiOjAuNDU0NDY2MzI2OTgzMDQwNSwiZGVwdGgiOjEsImtpbmQiOiJicmFuY2gifSwiU2FjcmVkIGFuZCBDaGFuZ2luZyBQbGFjZSI6eyJsZW5ndGgiOjAuMzAyNzA2NzEyNDA3OTc4MTQsImRlcHRoIjoxLCJraW5kIjoiYnJhbmNoIn0sIlBsYWNlbGVzcyBhbmQgRGlnaXRhbCI6eyJsZW5ndGgiOjAuMzIzMzM3MjgxNDA3MjgyNywiZGVwdGgiOjEsImtpbmQiOiJicmFuY2gifSwieHRvMDAxNyI6eyJsZW5ndGgiOjAuODkzNDc4NjI1MzU1MzY3LCJkZXB0aCI6Mywia2luZCI6ImtpbmsifSwieHRvMDAyMSI6eyJsZW5ndGgiOjAuOTIyNDczNTA4MzY3Njc3MywiZGVwdGgiOjMsImtpbmQiOiJraW5rIn0sInh0bzAwMjMiOnsibGVuZ3RoIjowLjkyNzA5MTk4MDIwMTU4NiwiZGVwdGgiOjMsImtpbmQiOiJraW5rIn0sInh0bzAwMjQiOnsibGVuZ3RoIjowLjkyNzQ3NTkxMzQ4NzY5NywiZGVwdGgiOjMsImtpbmQiOiJraW5rIn0sInh0bzAwMjIiOnsibGVuZ3RoIjowLjkzNjkyMzU1OTY3MzY4OTcsImRlcHRoIjozLCJraW5kIjoia2luayJ9LCJ4dG8wMDE4Ijp7Imxlbmd0aCI6MC44OTk4NzAzNTE0MzE1OTg1LCJkZXB0aCI6Mywia2luZCI6ImtpbmsifSwieHRvMDAyMCI6eyJsZW5ndGgiOjAuODk4MjU5ODc0NDg0NjY1OSwiZGVwdGgiOjMsImtpbmQiOiJraW5rIn0sInh0bzAwMTkiOnsibGVuZ3RoIjowLjkwNTg1NzIwODgzNDk3MjEsImRlcHRoIjozLCJraW5kIjoia2luayJ9LCJ4dG8wMDI1Ijp7Imxlbmd0aCI6MC45MTU2ODQ0ODcxNjYxOTg3LCJkZXB0aCI6Mywia2luZCI6ImtpbmsifX0",
+   "fingerprint": "{\"animations\":false,\"autoShrinkFactor\":0.76,\"branchOrder\":\"landscape-antipodal\",\"branchOverrides\":{\"Home-making\":{\"length\":0.4535125676399493},\"Landscapes\":{\"length\":0.40963963785774593},\"Leaving and Return\":{\"length\":0.32666257500879625},\"Membership and Others\":{\"length\":0.4544663269830405},\"Placeless and Digital\":{\"length\":0.3233372814072827},\"Roots and Staying\":{\"length\":0.3624285503747228},\"Sacred and Changing Place\":{\"length\":0.30270671240797814}},\"branchSpokeAutoShrink\":{},\"centerRingScale\":10,\"collision\":\"grow\",\"crossmin\":false,\"expandAll\":true,\"fontScale\":30,\"kinkAngleOffsets\":{},\"kinkOverrides\":{\"xto0017\":{\"length\":0.893478625355367},\"xto0018\":{\"length\":0.8998703514315985},\"xto0019\":{\"length\":0.9058572088349721},\"xto0020\":{\"length\":0.8982598744846659},\"xto0021\":{\"length\":0.9224735083676773},\"xto0022\":{\"length\":0.9369235596736897},\"xto0023\":{\"length\":0.927091980201586},\"xto0024\":{\"length\":0.927475913487697},\"xto0025\":{\"length\":0.9156844871661987}},\"leafOvergrowth\":100,\"mapSliders\":false,\"nudge\":false,\"pad\":1.4,\"propFan\":true,\"repulsion\":0,\"repulsionEnabled\":false,\"showRelations\":false,\"solverMidline\":\"repulsion\",\"spacing\":\"airy\",\"spokeLen\":2.6,\"stagger\":true,\"staggerDensity\":false,\"staticMap\":false,\"subLen\":1.2,\"subcatAngleOffsets\":{},\"subcatCloudShrinkFactor\":0.76,\"subcatOrder\":true,\"subcatOverrides\":{\"Landscapes\":{\"length\":1.2487299883071314}},\"subcatSpokeAutoShrink\":{}}",
+   "treeSignature": "cat-home-making:sub-home-making[xto0026,xto0027,xto0028,xto0029,xto0030,xto0031,xto0032,xto0033]|cat-landscapes:sub-landscapes[xto0017,xto0018,xto0019,xto0020,xto0021,xto0022,xto0023,xto0024,xto0025]|cat-leaving-and-return:sub-leaving-and-return[xto0009,xto0010,xto0011,xto0012,xto0013,xto0014,xto0015,xto0016]|cat-membership-and-others:sub-membership-and-others[xto0034,xto0035,xto0036,xto0037,xto0038,xto0039,xto0040,xto0041]|cat-placeless-and-digital:sub-placeless-and-digital[xto0048,xto0049,xto0050,xto0051,xto0052,xto0053]|cat-roots-and-staying:sub-roots-and-staying[xto0001,xto0002,xto0003,xto0004,xto0005,xto0006,xto0007,xto0008,xto0054]|cat-sacred-and-changing-place:sub-sacred-and-changing-place[xto0042,xto0043,xto0044,xto0045,xto0046,xto0047]",
+   "crossings": 0,
+   "branches": [
+    {
+     "name": "Sacred and Changing Place",
+     "catId": "cat-sacred-and-changing-place",
+     "angle": -1.2102856944157399,
+     "sector": 0.7210212647583132,
+     "topicCloudRadius": 1310.8,
+     "topicCloudRadiusBase": 210.8,
+     "spokeAdjust20": 0,
+     "topics": [
+      {
+       "id": "sub-sacred-and-changing-place",
+       "angle": -1.2102856944157399,
+       "sector": 0.6861146797184265,
+       "cloudAngle": -1.2102856944157399,
+       "cloudRadius": 1310.8,
+       "cloudCount": 1,
+       "cloudIndex": 0,
+       "childCloudRadius": 3258.6361387114844,
+       "curve": false,
+       "radialFit20": null,
+       "children": [
+        {
+         "id": "xto0044",
+         "angle": -1.4852585031401198,
+         "sector": 0.10998912348975193,
+         "cloudAngle": -1.2102856944157399,
+         "cloudRadius": 628.8561166070011,
+         "cloudCount": 6,
+         "cloudIndex": 0,
+         "curve": false,
+         "radialFit20": null
+        },
+        {
+         "id": "xto0045",
+         "angle": -1.3752693796503679,
+         "sector": 0.10998912348975193,
+         "cloudAngle": -0.387487618475556,
+         "cloudRadius": 628.8561166070011,
+         "cloudCount": 6,
+         "cloudIndex": 1,
+         "curve": false,
+         "radialFit20": null
+        },
+        {
+         "id": "xto0043",
+         "angle": -1.265280256160616,
+         "sector": 0.10998912348975193,
+         "cloudAngle": -2.0330837703559235,
+         "cloudRadius": 628.8561166070011,
+         "cloudCount": 6,
+         "cloudIndex": 2,
+         "curve": false,
+         "radialFit20": null
+        },
+        {
+         "id": "xto0047",
+         "angle": -1.1552911326708641,
+         "sector": 0.10998912348975193,
+         "cloudAngle": 0.4353104574646278,
+         "cloudRadius": 628.8561166070011,
+         "cloudCount": 6,
+         "cloudIndex": 3,
+         "curve": false,
+         "radialFit20": null
+        },
+        {
+         "id": "xto0042",
+         "angle": -1.0453020091811123,
+         "sector": 0.10998912348975193,
+         "cloudAngle": -2.8558818462961075,
+         "cloudRadius": 628.8561166070011,
+         "cloudCount": 6,
+         "cloudIndex": 4,
+         "curve": false,
+         "radialFit20": null
+        },
+        {
+         "id": "xto0046",
+         "angle": -0.9353128856913604,
+         "sector": 0.10998912348975193,
+         "cloudAngle": 1.2581085334048119,
+         "cloudRadius": 628.8561166070011,
+         "cloudCount": 6,
+         "cloudIndex": 5,
+         "curve": false,
+         "radialFit20": null
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Leaving and Return",
+     "catId": "cat-leaving-and-return",
+     "angle": -0.3862613918348106,
+     "sector": 0.9270273404035455,
+     "topicCloudRadius": 1310.8,
+     "topicCloudRadiusBase": 210.8,
+     "spokeAdjust20": 0,
+     "topics": [
+      {
+       "id": "sub-leaving-and-return",
+       "angle": -0.3862613918348106,
+       "sector": 0.8921207553636589,
+       "cloudAngle": -0.3862613918348106,
+       "cloudRadius": 1310.8,
+       "cloudCount": 1,
+       "cloudIndex": 0,
+       "childCloudRadius": 4344.848184948645,
+       "curve": false,
+       "radialFit20": null,
+       "children": [
+        {
+         "id": "xto0012",
+         "angle": -0.7651104990901987,
+         "sector": 0.10824260207296799,
+         "cloudAngle": -0.3862613918348106,
+         "cloudRadius": 838.4748221426681,
+         "cloudCount": 8,
+         "cloudIndex": 0,
+         "curve": false,
+         "radialFit20": null
+        },
+        {
+         "id": "xto0010",
+         "angle": -0.6568678970172306,
+         "sector": 0.10824260207296799,
+         "cloudAngle": 0.25369266722977685,
+         "cloudRadius": 838.4748221426681,
+         "cloudCount": 8,
+         "cloudIndex": 1,
+         "curve": false,
+         "radialFit20": null
+        },
+        {
+         "id": "xto0011",
+         "angle": -0.5486252949442627,
+         "sector": 0.10824260207296799,
+         "cloudAngle": -1.0262154508993981,
+         "cloudRadius": 838.4748221426681,
+         "cloudCount": 8,
+         "cloudIndex": 2,
+         "curve": false,
+         "radialFit20": null
+        },
+        {
+         "id": "xto0014",
+         "angle": -0.44038269287129467,
+         "sector": 0.10824260207296799,
+         "cloudAngle": 0.8936467262943644,
+         "cloudRadius": 838.4748221426681,
+         "cloudCount": 8,
+         "cloudIndex": 3,
+         "curve": false,
+         "radialFit20": null
+        },
+        {
+         "id": "xto0015",
+         "angle": -0.3321400907983267,
+         "sector": 0.10824260207296799,
+         "cloudAngle": -1.6661695099639855,
+         "cloudRadius": 838.4748221426681,
+         "cloudCount": 8,
+         "cloudIndex": 4,
+         "curve": false,
+         "radialFit20": null
+        },
+        {
+         "id": "xto0009",
+         "angle": -0.2238974887253587,
+         "sector": 0.10824260207296799,
+         "cloudAngle": 1.533600785358952,
+         "cloudRadius": 838.4748221426681,
+         "cloudCount": 8,
+         "cloudIndex": 5,
+         "curve": false,
+         "radialFit20": null
+        },
+        {
+         "id": "xto0013",
+         "angle": -0.11565488665239071,
+         "sector": 0.10824260207296799,
+         "cloudAngle": -2.306123569028573,
+         "cloudRadius": 838.4748221426681,
+         "cloudCount": 8,
+         "cloudIndex": 6,
+         "curve": false,
+         "radialFit20": null
+        },
+        {
+         "id": "xto0016",
+         "angle": -0.007412284579422723,
+         "sector": 0.10824260207296799,
+         "cloudAngle": 2.1735548444235393,
+         "cloudRadius": 838.4748221426681,
+         "cloudCount": 8,
+         "cloudIndex": 7,
+         "curve": false,
+         "radialFit20": null
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Landscapes",
+     "catId": "cat-landscapes",
+     "angle": 0.592267467480043,
+     "sector": 1.0300303782261617,
+     "topicCloudRadius": 1310.8,
+     "topicCloudRadiusBase": 210.8,
+     "spokeAdjust20": 0,
+     "topics": [
+      {
+       "id": "sub-landscapes",
+       "angle": 0.592267467480043,
+       "sector": 0.9951237931862751,
+       "cloudAngle": 0.592267467480043,
+       "cloudRadius": 1310.8,
+       "cloudCount": 1,
+       "cloudIndex": 0,
+       "childCloudRadius": 4887.954208067227,
+       "curve": false,
+       "radialFit20": null,
+       "children": [
+        {
+         "id": "xto0017",
+         "angle": 0.16162575441054958,
+         "sector": 0.10766042826737335,
+         "cloudAngle": 0.592267467480043,
+         "cloudRadius": 943.2841749105019,
+         "cloudCount": 9,
+         "cloudIndex": 0,
+         "curve": false,
+         "radialFit20": null
+        },
+        {
+         "id": "xto0021",
+         "angle": 0.2692861826779229,
+         "sector": 0.10766042826737335,
+         "cloudAngle": 1.2322215265446306,
+         "cloudRadius": 943.2841749105019,
+         "cloudCount": 9,
+         "cloudIndex": 1,
+         "curve": false,
+         "radialFit20": null
+        },
+        {
+         "id": "xto0023",
+         "angle": 0.3769466109452963,
+         "sector": 0.10766042826737335,
+         "cloudAngle": -0.04768659158454447,
+         "cloudRadius": 943.2841749105019,
+         "cloudCount": 9,
+         "cloudIndex": 2,
+         "curve": false,
+         "radialFit20": null
+        },
+        {
+         "id": "xto0024",
+         "angle": 0.4846070392126696,
+         "sector": 0.10766042826737335,
+         "cloudAngle": 1.872175585609218,
+         "cloudRadius": 943.2841749105019,
+         "cloudCount": 9,
+         "cloudIndex": 3,
+         "curve": false,
+         "radialFit20": null
+        },
+        {
+         "id": "xto0022",
+         "angle": 0.592267467480043,
+         "sector": 0.10766042826737335,
+         "cloudAngle": -0.6876406506491319,
+         "cloudRadius": 943.2841749105019,
+         "cloudCount": 9,
+         "cloudIndex": 4,
+         "curve": false,
+         "radialFit20": null
+        },
+        {
+         "id": "xto0018",
+         "angle": 0.6999278957474163,
+         "sector": 0.10766042826737335,
+         "cloudAngle": 2.5121296446738057,
+         "cloudRadius": 943.2841749105019,
+         "cloudCount": 9,
+         "cloudIndex": 5,
+         "curve": false,
+         "radialFit20": null
+        },
+        {
+         "id": "xto0020",
+         "angle": 0.8075883240147896,
+         "sector": 0.10766042826737335,
+         "cloudAngle": -1.3275947097137195,
+         "cloudRadius": 943.2841749105019,
+         "cloudCount": 9,
+         "cloudIndex": 6,
+         "curve": false,
+         "radialFit20": null
+        },
+        {
+         "id": "xto0019",
+         "angle": 0.915248752282163,
+         "sector": 0.10766042826737335,
+         "cloudAngle": -3.1311016034411936,
+         "cloudRadius": 943.2841749105019,
+         "cloudCount": 9,
+         "cloudIndex": 7,
+         "curve": false,
+         "radialFit20": null
+        },
+        {
+         "id": "xto0025",
+         "angle": 1.0229091805495363,
+         "sector": 0.10766042826737335,
+         "cloudAngle": -1.9675487687783069,
+         "cloudRadius": 943.2841749105019,
+         "cloudCount": 9,
+         "cloudIndex": 8,
+         "curve": false,
+         "radialFit20": null
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Placeless and Digital",
+     "catId": "cat-placeless-and-digital",
+     "angle": 1.4677932889722807,
+     "sector": 0.7210212647583132,
+     "topicCloudRadius": 1310.8,
+     "topicCloudRadiusBase": 210.8,
+     "spokeAdjust20": 0,
+     "topics": [
+      {
+       "id": "sub-placeless-and-digital",
+       "angle": 1.4677932889722807,
+       "sector": 0.6861146797184265,
+       "cloudAngle": 1.4677932889722807,
+       "cloudRadius": 1310.8,
+       "cloudCount": 1,
+       "cloudIndex": 0,
+       "childCloudRadius": 3258.6361387114844,
+       "curve": false,
+       "radialFit20": null,
+       "children": [
+        {
+         "id": "xto0049",
+         "angle": 1.1928204802479008,
+         "sector": 0.10998912348975193,
+         "cloudAngle": 1.4677932889722807,
+         "cloudRadius": 628.8561166070011,
+         "cloudCount": 6,
+         "cloudIndex": 0,
+         "curve": false,
+         "radialFit20": null
+        },
+        {
+         "id": "xto0052",
+         "angle": 1.3028096037376526,
+         "sector": 0.10998912348975193,
+         "cloudAngle": 2.2905913649124647,
+         "cloudRadius": 628.8561166070011,
+         "cloudCount": 6,
+         "cloudIndex": 1,
+         "curve": false,
+         "radialFit20": null
+        },
+        {
+         "id": "xto0051",
+         "angle": 1.4127987272274045,
+         "sector": 0.10998912348975193,
+         "cloudAngle": 0.6449952130320968,
+         "cloudRadius": 628.8561166070011,
+         "cloudCount": 6,
+         "cloudIndex": 2,
+         "curve": false,
+         "radialFit20": null
+        },
+        {
+         "id": "xto0048",
+         "angle": 1.5227878507171564,
+         "sector": 0.10998912348975193,
+         "cloudAngle": 3.1133894408526483,
+         "cloudRadius": 628.8561166070011,
+         "cloudCount": 6,
+         "cloudIndex": 3,
+         "curve": false,
+         "radialFit20": null
+        },
+        {
+         "id": "xto0050",
+         "angle": 1.6327769742069083,
+         "sector": 0.10998912348975193,
+         "cloudAngle": -0.177802862908087,
+         "cloudRadius": 628.8561166070011,
+         "cloudCount": 6,
+         "cloudIndex": 4,
+         "curve": false,
+         "radialFit20": null
+        },
+        {
+         "id": "xto0053",
+         "angle": 1.7427660976966601,
+         "sector": 0.10998912348975193,
+         "cloudAngle": -2.346997790386754,
+         "cloudRadius": 628.8561166070011,
+         "cloudCount": 6,
+         "cloudIndex": 5,
+         "curve": false,
+         "radialFit20": null
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Membership and Others",
+     "catId": "cat-membership-and-others",
+     "angle": 2.29181759155321,
+     "sector": 0.9270273404035455,
+     "topicCloudRadius": 1310.8,
+     "topicCloudRadiusBase": 210.8,
+     "spokeAdjust20": 0,
+     "topics": [
+      {
+       "id": "sub-membership-and-others",
+       "angle": 2.29181759155321,
+       "sector": 0.8921207553636589,
+       "cloudAngle": 2.29181759155321,
+       "cloudRadius": 1310.8,
+       "cloudCount": 1,
+       "cloudIndex": 0,
+       "childCloudRadius": 4344.848184948645,
+       "curve": false,
+       "radialFit20": null,
+       "children": [
+        {
+         "id": "xto0034",
+         "angle": 1.912968484297822,
+         "sector": 0.10824260207296799,
+         "cloudAngle": 2.29181759155321,
+         "cloudRadius": 838.4748221426681,
+         "cloudCount": 8,
+         "cloudIndex": 0,
+         "curve": false,
+         "radialFit20": null
+        },
+        {
+         "id": "xto0040",
+         "angle": 2.02121108637079,
+         "sector": 0.10824260207296799,
+         "cloudAngle": 2.9317716506177973,
+         "cloudRadius": 838.4748221426681,
+         "cloudCount": 8,
+         "cloudIndex": 1,
+         "curve": false,
+         "radialFit20": null
+        },
+        {
+         "id": "xto0037",
+         "angle": 2.1294536884437583,
+         "sector": 0.10824260207296799,
+         "cloudAngle": 1.6518635324886226,
+         "cloudRadius": 838.4748221426681,
+         "cloudCount": 8,
+         "cloudIndex": 2,
+         "curve": false,
+         "radialFit20": null
+        },
+        {
+         "id": "xto0035",
+         "angle": 2.2376962905167264,
+         "sector": 0.10824260207296799,
+         "cloudAngle": -2.711459597497202,
+         "cloudRadius": 838.4748221426681,
+         "cloudCount": 8,
+         "cloudIndex": 3,
+         "curve": false,
+         "radialFit20": null
+        },
+        {
+         "id": "xto0039",
+         "angle": 2.3459388925896945,
+         "sector": 0.10824260207296799,
+         "cloudAngle": 1.011909473424035,
+         "cloudRadius": 838.4748221426681,
+         "cloudCount": 8,
+         "cloudIndex": 4,
+         "curve": false,
+         "radialFit20": null
+        },
+        {
+         "id": "xto0036",
+         "angle": 2.4541814946626626,
+         "sector": 0.10824260207296799,
+         "cloudAngle": -2.0715055384326146,
+         "cloudRadius": 838.4748221426681,
+         "cloudCount": 8,
+         "cloudIndex": 5,
+         "curve": false,
+         "radialFit20": null
+        },
+        {
+         "id": "xto0041",
+         "angle": 2.5624240967356307,
+         "sector": 0.10824260207296799,
+         "cloudAngle": 0.3719554143594475,
+         "cloudRadius": 838.4748221426681,
+         "cloudCount": 8,
+         "cloudIndex": 6,
+         "curve": false,
+         "radialFit20": null
+        },
+        {
+         "id": "xto0038",
+         "angle": 2.6706666988085987,
+         "sector": 0.10824260207296799,
+         "cloudAngle": -1.431551479368027,
+         "cloudRadius": 838.4748221426681,
+         "cloudCount": 8,
+         "cloudIndex": 7,
+         "curve": false,
+         "radialFit20": null
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Roots and Staying",
+     "catId": "cat-roots-and-staying",
+     "angle": 3.2703464508680633,
+     "sector": 1.0300303782261617,
+     "topicCloudRadius": 1126.4353175854092,
+     "topicCloudRadiusBase": 210.8,
+     "spokeAdjust20": 0,
+     "topics": [
+      {
+       "id": "sub-roots-and-staying",
+       "angle": 3.2703464508680633,
+       "sector": 0.9951237931862751,
+       "cloudAngle": -3.0128388563115234,
+       "cloudRadius": 1126.4353175854092,
+       "cloudCount": 1,
+       "cloudIndex": 0,
+       "childCloudRadius": 4200.4609785681605,
+       "curve": false,
+       "radialFit20": null,
+       "children": [
+        {
+         "id": "xto0003",
+         "angle": 2.83970473779857,
+         "sector": 0.10766042826737335,
+         "cloudAngle": -3.0128388563115234,
+         "cloudRadius": 943.2841749105019,
+         "cloudCount": 9,
+         "cloudIndex": 0,
+         "curve": false,
+         "radialFit20": null
+        },
+        {
+         "id": "xto0007",
+         "angle": 2.9473651660659432,
+         "sector": 0.10766042826737335,
+         "cloudAngle": -2.372884797246936,
+         "cloudRadius": 943.2841749105019,
+         "cloudCount": 9,
+         "cloudIndex": 1,
+         "curve": false,
+         "radialFit20": null
+        },
+        {
+         "id": "xto0002",
+         "angle": 3.0550255943333164,
+         "sector": 0.10766042826737335,
+         "cloudAngle": 2.630392391803476,
+         "cloudRadius": 943.2841749105019,
+         "cloudCount": 9,
+         "cloudIndex": 2,
+         "curve": false,
+         "radialFit20": null
+        },
+        {
+         "id": "xto0004",
+         "angle": 3.1626860226006897,
+         "sector": 0.10766042826737335,
+         "cloudAngle": -1.7329307381823484,
+         "cloudRadius": 943.2841749105019,
+         "cloudCount": 9,
+         "cloudIndex": 3,
+         "curve": false,
+         "radialFit20": null
+        },
+        {
+         "id": "xto0005",
+         "angle": 3.270346450868063,
+         "sector": 0.10766042826737335,
+         "cloudAngle": 1.9904383327388884,
+         "cloudRadius": 943.2841749105019,
+         "cloudCount": 9,
+         "cloudIndex": 4,
+         "curve": false,
+         "radialFit20": null
+        },
+        {
+         "id": "xto0006",
+         "angle": 3.378006879135436,
+         "sector": 0.10766042826737335,
+         "cloudAngle": -1.0929766791177609,
+         "cloudRadius": 943.2841749105019,
+         "cloudCount": 9,
+         "cloudIndex": 5,
+         "curve": false,
+         "radialFit20": null
+        },
+        {
+         "id": "xto0008",
+         "angle": 3.4856673074028093,
+         "sector": 0.10766042826737335,
+         "cloudAngle": 1.350484273674301,
+         "cloudRadius": 943.2841749105019,
+         "cloudCount": 9,
+         "cloudIndex": 6,
+         "curve": false,
+         "radialFit20": null
+        },
+        {
+         "id": "xto0001",
+         "angle": 3.5933277356701825,
+         "sector": 0.10766042826737335,
+         "cloudAngle": -0.4530226200531735,
+         "cloudRadius": 943.2841749105019,
+         "cloudCount": 9,
+         "cloudIndex": 7,
+         "curve": false,
+         "radialFit20": null
+        },
+        {
+         "id": "xto0054",
+         "angle": 3.7009881639375557,
+         "sector": 0.10766042826737335,
+         "cloudAngle": 0.7105302146097137,
+         "cloudRadius": 943.2841749105019,
+         "cloudCount": 9,
+         "cloudIndex": 8,
+         "curve": false,
+         "radialFit20": null
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Home-making",
+     "catId": "cat-home-making",
+     "angle": 4.2488753101829175,
+     "sector": 0.9270273404035455,
+     "topicCloudRadius": 1310.8,
+     "topicCloudRadiusBase": 210.8,
+     "spokeAdjust20": 0,
+     "topics": [
+      {
+       "id": "sub-home-making",
+       "angle": 4.248875310182917,
+       "sector": 0.8921207553636589,
+       "cloudAngle": -2.034309996996669,
+       "cloudRadius": 1310.8,
+       "cloudCount": 1,
+       "cloudIndex": 0,
+       "childCloudRadius": 4344.848184948645,
+       "curve": false,
+       "radialFit20": null,
+       "children": [
+        {
+         "id": "xto0031",
+         "angle": 3.870026202927529,
+         "sector": 0.10824260207296799,
+         "cloudAngle": -2.034309996996669,
+         "cloudRadius": 838.4748221426681,
+         "cloudCount": 8,
+         "cloudIndex": 0,
+         "curve": false,
+         "radialFit20": null
+        },
+        {
+         "id": "xto0027",
+         "angle": 3.9782688050004973,
+         "sector": 0.10824260207296799,
+         "cloudAngle": -1.3943559379320818,
+         "cloudRadius": 838.4748221426681,
+         "cloudCount": 8,
+         "cloudIndex": 1,
+         "curve": false,
+         "radialFit20": null
+        },
+        {
+         "id": "xto0032",
+         "angle": 4.086511407073465,
+         "sector": 0.10824260207296799,
+         "cloudAngle": -2.6742640560612565,
+         "cloudRadius": 838.4748221426681,
+         "cloudCount": 8,
+         "cloudIndex": 2,
+         "curve": false,
+         "radialFit20": null
+        },
+        {
+         "id": "xto0026",
+         "angle": 4.1947540091464335,
+         "sector": 0.10824260207296799,
+         "cloudAngle": -0.7544018788674942,
+         "cloudRadius": 838.4748221426681,
+         "cloudCount": 8,
+         "cloudIndex": 3,
+         "curve": false,
+         "radialFit20": null
+        },
+        {
+         "id": "xto0028",
+         "angle": 4.302996611219402,
+         "sector": 0.10824260207296799,
+         "cloudAngle": 2.9689671920537424,
+         "cloudRadius": 838.4748221426681,
+         "cloudCount": 8,
+         "cloudIndex": 4,
+         "curve": false,
+         "radialFit20": null
+        },
+        {
+         "id": "xto0029",
+         "angle": 4.41123921329237,
+         "sector": 0.10824260207296799,
+         "cloudAngle": -0.11444781980290664,
+         "cloudRadius": 838.4748221426681,
+         "cloudCount": 8,
+         "cloudIndex": 5,
+         "curve": false,
+         "radialFit20": null
+        },
+        {
+         "id": "xto0033",
+         "angle": 4.519481815365338,
+         "sector": 0.10824260207296799,
+         "cloudAngle": 2.329013132989155,
+         "cloudRadius": 838.4748221426681,
+         "cloudCount": 8,
+         "cloudIndex": 6,
+         "curve": false,
+         "radialFit20": null
+        },
+        {
+         "id": "xto0030",
+         "angle": 4.627724417438306,
+         "sector": 0.10824260207296799,
+         "cloudAngle": 0.5255062392616807,
+         "cloudRadius": 838.4748221426681,
+         "cloudCount": 8,
+         "cloudIndex": 7,
+         "curve": false,
+         "radialFit20": null
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ },
  "samples": {
   "topo-rooted-steward": {
    "name": "The Rooted Steward",
