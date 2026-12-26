@@ -362,6 +362,7 @@
             mode: config.mode || agenda.mode,
             source: agenda.source,
             guideRevision: agenda.guideRevision,
+            explorationDraw: agenda.explorationDraw,
             steps: steps, topicIds: topicIds
         }, topicCatalog());
         s.questions = agendaQuestions(s.agenda);

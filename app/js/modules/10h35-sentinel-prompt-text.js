@@ -188,32 +188,29 @@
             lines.join("\n");
     }
     /* Shuffled exploration suggestions (Jason, 2026-12-19: topics
-       seemed always visited in the same order). Reason: the agenda
-       list and the FULL MAP appendix are stated in one fixed order,
-       so a facilitator meandering "freely" still walks that list
-       top-down and every session opens on the same ground. The fix
-       shuffles ONLY the unordered pool — map topics outside the
-       agenda — fresh each prompt copy, as suggestions for where
-       meandering might go. Intentional order is untouched: agenda
-       steps/topics keep their order, Interview Me / First Ladder
-       keep theirs, ratings and topic IDs never move. */
-    function shuffledExplorationText(agenda, rng) {
-        var inAgenda = {};
-        ((agenda && agenda.topicIds) || []).forEach(function (tid) { inAgenda[tid] = true; });
-        var pool = topicCatalog().filter(function (t) {
-            return t && t.id && !inAgenda[t.id];
+       seemed always visited in the same order; 2026-12-25: the
+       randomization is baked in when the agenda is CREATED, not
+       drawn when the facilitator prompt is pasted). The agenda
+       carries its stored explorationDraw; prompt generation uses
+       it verbatim, so paste, re-paste, and reconnect all start
+       the agenda as created. This function never shuffles. A
+       legacy agenda with no stored draw gets no suggestions
+       rather than a paste-time random draw. Intentional order is
+       untouched: agenda steps/topics keep their order, Interview
+       Me / First Ladder keep theirs. */
+    function shuffledExplorationText(agenda) {
+        var draw = (agenda && Array.isArray(agenda.explorationDraw))
+            ? agenda.explorationDraw : [];
+        if (draw.length < 2) return "";
+        var labels = {};
+        topicCatalog().forEach(function (t) {
+            if (t && t.id) labels[t.id] = t.label || t.id;
         });
-        if (pool.length < 2) return "";
-        var rand = typeof rng === "function" ? rng : Math.random;
-        for (var i = pool.length - 1; i > 0; i--) {
-            var j = Math.floor(rand() * (i + 1));
-            var tmp = pool[i]; pool[i] = pool[j]; pool[j] = tmp;
-        }
-        var picks = pool.slice(0, 12);
-        return "SHUFFLED EXPLORATION SUGGESTIONS — this session's random draw from the unordered pool " +
-            "(map topics outside the agenda), reshuffled every session so meandering does not walk the " +
-            "appendix in its printed order and open on the same ground every time: " +
-            picks.map(function (t) { return t.id + " (" + (t.label || t.id) + ")"; }).join("; ") +
+        return "SHUFFLED EXPLORATION SUGGESTIONS — the random draw baked in when this agenda " +
+            "was created, from the unordered pool (map topics outside the agenda), so meandering " +
+            "does not walk the appendix in its printed order and open on the same ground every " +
+            "time. The draw is fixed for this agenda; it does not reshuffle on re-paste: " +
+            draw.map(function (tid) { return tid + " (" + (labels[tid] || tid) + ")"; }).join("; ") +
             ". These are doorways for discovery when the conversation ranges beyond the agenda — take " +
             "them in any order, skip any that do not fit, and let the live thread outrank the draw. " +
             "Intentional order stands: agenda steps and topics keep the order the plan set, and an " +

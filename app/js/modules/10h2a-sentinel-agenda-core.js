@@ -67,8 +67,33 @@
            nesting that is not real. Coming up lists unplaced
            topics expanded under their own heading; only topics
            the guide itself named in a step nest there. */
+        /* Exploration draw baked at agenda CREATION (Jason,
+               2026-12-25): the randomized starting suggestions are
+               drawn once, when the agenda is created, and stored
+               on the agenda. Prompt generation/paste uses the
+               stored draw verbatim — re-paste or reconnect never
+               reshuffles. An existing draw is preserved as-is;
+               only a fresh agenda (no draw yet, catalog in hand)
+               draws. No host re-randomize action exists, so none
+               is invented here. */
+        var explorationDraw = Array.isArray(raw.explorationDraw)
+            ? uniq(raw.explorationDraw.filter(function (tid) { return typeof tid === "string" && tid; }))
+            : null;
+        if (!explorationDraw && Array.isArray(topicCatalog) && topicCatalog.length) {
+            var inAgendaDraw = {};
+            topicIds.forEach(function (tid) { inAgendaDraw[tid] = true; });
+            var pool = topicCatalog.filter(function (t) {
+                return t && t.id && !inAgendaDraw[t.id];
+            }).map(function (t) { return t.id; });
+            for (var di = pool.length - 1; di > 0; di--) {
+                var dj = Math.floor(Math.random() * (di + 1));
+                var dtmp = pool[di]; pool[di] = pool[dj]; pool[dj] = dtmp;
+            }
+            explorationDraw = pool.slice(0, 12);
+        }
         return {
             version: 1,
+            explorationDraw: explorationDraw || [],
             skin: raw.skin || null,
             operation: raw.operation || "exploration",
             mode: raw.mode || ((raw.operation && raw.operation !== "exploration") ? "explore_each_other" : "co_explore"),
