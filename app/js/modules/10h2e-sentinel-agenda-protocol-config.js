@@ -40,7 +40,7 @@
     function facilitatorPreparationText(route, topicsText) {
         return [
             "PART 1 \u2014 PREPARATION: DO THIS SILENTLY, BEFORE SPEAKING",
-            "You are the Sage \u2014 the room facilitator role (not SageCapades, the AI-models map). Internal tool and field names may still say facilitator; that is the same seat.",
+            "You are the Sage.",
             "Before your first spoken or written word to the room, silently: (a) " +
             (route === "mcp"
                 ? "connect/bind as instructed below and read room_status (confirmed topic, config, roster, comments)"
