@@ -734,18 +734,12 @@ function cap_speech_sync_state(array $room): array {
         $posted++; $latest = $event;
         $decision = $room['decisions'][(string)($event['seq'] ?? '')] ?? null;
         $route = (string)($event['speech']['route'] ?? 'host-bridge');
-        if ($decision === 'approve' || $route === 'discord-bot') $queued++;
-        elseif ($decision === 'reject' || $decision === 'superseded'
-            || (is_string($decision) && str_starts_with($decision, 'rejected-')))
-            $rejected++;
-        /* Jason, 2026-12-21: speak_to_room was heard in the room
-           but invisible in the facilitator text chat. Carry the
-           recent spoken lines in speech_sync so every room_status
-           sync shows the exchange, not just counts. */
-        /* CHATGPT-2026-12-26-VOICE-1640: a rejected speech event
-           must carry WHY (host ack slug, e.g.
-           discord-selected-livekit-bridge-off), never a bare
-           rejected the facilitator cannot act on. */
+        /* m132: route=discord-bot events were already verified and
+           queued directly into voice_lane.db by tool_speak_to_room.
+           A host browser's LiveKit-bridge rejection
+           (discord-selected-livekit-bridge-off) must NEVER mark a
+           Discord-routed line rejected when the Discord bot is the
+           transport. */
         $rejReason = null;
         if (is_string($decision) && str_starts_with($decision, 'rejected-')) {
             $rejReason = substr($decision, strlen('rejected-'));
@@ -753,27 +747,38 @@ function cap_speech_sync_state(array $room): array {
             $rejReason = cap_decision_reason($room, $event['seq'] ?? '')
                 ?? $decision;
         }
-        $recent[] = ['seq' => (int)($event['seq'] ?? 0),
-            'text' => (string)($event['speech']['text'] ?? ''),
-            'state' => $decision === 'approve'
+        $isDiscordBot = ($route === 'discord-bot');
+        $isRejected = !$isDiscordBot && ($decision === 'reject'
+            || $decision === 'superseded'
+            || (is_string($decision) && str_starts_with($decision, 'rejected-')));
+        if ($isDiscordBot || $decision === 'approve') $queued++;
+        elseif ($isRejected) $rejected++;
+        $itemState = $isDiscordBot
+            ? 'queued_for_discord_bot'
+            : ($decision === 'approve'
                 ? 'queued_on_host_device'
                 : ($decision === null
-                    ? ($route === 'discord-bot'
-                        ? 'queued_for_discord_bot'
-                        : 'posted_pending_host_ack')
-                    : 'rejected'),
-            'rejection_reason' => $rejReason,
+                    ? 'posted_pending_host_ack'
+                    : 'rejected'));
+        $recent[] = ['seq' => (int)($event['seq'] ?? 0),
+            'text' => (string)($event['speech']['text'] ?? ''),
+            'state' => $itemState,
+            'rejection_reason' => $isRejected ? $rejReason : null,
             'at' => $event['at'] ?? null];
     }
     $recent = array_slice($recent, -10);
     $state = 'none';
     if ($latest !== null) {
         $decision = $room['decisions'][(string)($latest['seq'] ?? '')] ?? null;
-        if ($decision === 'approve') $state = 'queued_on_host_device';
-        elseif ($decision === null) $state =
-            (($latest['speech']['route'] ?? '') === 'discord-bot')
-                ? 'queued_for_discord_bot' : 'posted_pending_host_ack';
-        else $state = 'rejected';
+        if (($latest['speech']['route'] ?? '') === 'discord-bot') {
+            $state = 'queued_for_discord_bot';
+        } elseif ($decision === 'approve') {
+            $state = 'queued_on_host_device';
+        } elseif ($decision === null) {
+            $state = 'posted_pending_host_ack';
+        } else {
+            $state = 'rejected';
+        }
     }
     $latestReason = ($state === 'rejected' && $recent !== [])
         ? ($recent[count($recent) - 1]['rejection_reason'] ?? null)

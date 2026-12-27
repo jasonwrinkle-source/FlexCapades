@@ -514,6 +514,30 @@ export class DiscordBackupPoller {
       this.since = j.server_time || this.since;
       this.sinceMs = j.server_time_ms || this.sinceMs;
     }
+    // Evict expired / server-deleted zombie sessions (m132):
+    // voice-token.php deletes expired rows without emitting a
+    // cancelled update; stale rooms staying in this.sessions stole
+    // Discord hearing & chat sync from newer active rooms.
+    const liveIds = Array.isArray(j.live_assignment_ids)
+      ? new Set(j.live_assignment_ids.map(String)) : null;
+    const serverSec = Number(j.server_time) || Math.floor(Date.now() / 1000);
+    for (const [k, ctx] of [...this.sessions.entries()]) {
+      const missingOnServer = liveIds !== null && !applyFailed &&
+        ctx.assignmentId && !liveIds.has(String(ctx.assignmentId));
+      const expiredLocally = Number(ctx.expiresAt) > 0 &&
+        Number(ctx.expiresAt) < serverSec - 15;
+      if (missingOnServer || expiredLocally) {
+        this.sessions.delete(k);
+        this.sessionHandler?.close?.(ctx);
+        this.log('discord_backup_expired', k,
+          'reason:' + (missingOnServer ? 'not_live_on_server' : 'ttl_expired'),
+          ctx.assignmentId || 'no-assignment-id');
+        try { await this.onCancel?.(ctx); }
+        catch (e) { this.log('discord_backup_cancel_hook_failed',
+          k, String(e.message || e)); }
+        cancelled += 1;
+      }
+    }
     // Join retry sweep + state heartbeat: a failed join
     // retries here even if no new assignment/update ever
     // arrives; joined state re-emits every ~20s so the
@@ -615,12 +639,16 @@ export class DiscordBackupPoller {
     let ctx = this.sessions.get(key);
     const fresh = !ctx;
     if (fresh) {
+      const nowMs = Date.now();
       ctx = {
         room: a.room, scope: a.scope, skin: a.skin,
         discordChannelId: verifiedChannelId,
         nsfwChannelVerified,
         assignmentId: a.assignment_id || null,
         sessionId: a.session_id || null,
+        claimedAt: nowMs,
+        updatedAt: nowMs,
+        expiresAt: Number(a.expires_at) || 0,
         seats: {}, mcpBinding: a.mcp_binding || null,
         stewardModel: a.steward_model || a.stewardModel || null,
         topicId: a.topic_id ?? a.topicId ?? null,
@@ -652,6 +680,9 @@ export class DiscordBackupPoller {
       this.emitDiscordState(ctx, 'claimed');
     } else if (a.assignment_id) {
       ctx.assignmentId = a.assignment_id; // re-claim: heartbeat new id
+      ctx.claimedAt = Date.now();
+      ctx.updatedAt = ctx.claimedAt;
+      if (Number(a.expires_at) > 0) ctx.expiresAt = Number(a.expires_at);
       if (verifiedChannelId && verifiedChannelId !== ctx.discordChannelId) {
         ctx.discordChannelId = verifiedChannelId;
         ctx.nsfwChannelVerified = nsfwChannelVerified;
@@ -850,6 +881,8 @@ export class DiscordBackupPoller {
     if (p.seats && typeof p.seats === 'object')
       ctx.seats = cleanSeats(p.seats);
     if (p.mcp_binding) ctx.mcpBinding = p.mcp_binding;
+    if (Number(p.expires_at) > 0) ctx.expiresAt = Number(p.expires_at);
+    ctx.updatedAt = Date.now();
     if (p.steward_model !== undefined && p.steward_model !== null)
       ctx.stewardModel = p.steward_model;
     // Bound topic durable on assignment row (23:52 no topic):
@@ -1583,14 +1616,38 @@ export class DiscordBackupPoller {
     return this.config?.stewardBrainEnabled === true;
   }
 
-  activeWholeCtx() {
-    // Prefer the whole-room session; hearing falls back to
-    // any non-private scope as before.
-    for (const ctx of this.sessions.values())
-      if (ctx.scope === 'whole') return ctx;
-    for (const ctx of this.sessions.values())
-      if (!ctx.scope.startsWith('private-')) return ctx;
-    return null;
+  activeWholeCtx(channelId = null) {
+    // Route hearing and chat-sync to the live room actually bound
+    // to this Discord voice channel, preferring the most recently
+    // claimed/updated whole-room session over older rooms (m132).
+    const nowSec = Math.floor(Date.now() / 1000);
+    const live = [...this.sessions.values()].filter(ctx =>
+      !(Number(ctx.expiresAt) > 0 && Number(ctx.expiresAt) < nowSec - 15));
+    const wantChan = channelId ? String(channelId).trim() : '';
+    const pickNewest = list => {
+      let best = null;
+      let bestTs = -1;
+      for (const ctx of list) {
+        const ts = Math.max(Number(ctx.claimedAt) || 0, Number(ctx.updatedAt) || 0);
+        if (!best || ts >= bestTs) { best = ctx; bestTs = ts; }
+      }
+      return best;
+    };
+    const pickByScope = pool => {
+      const whole = pool.filter(ctx => ctx.scope === 'whole');
+      if (whole.length) return pickNewest(whole);
+      const nonPriv = pool.filter(ctx => !String(ctx.scope || '').startsWith('private-'));
+      return nonPriv.length ? pickNewest(nonPriv) : null;
+    };
+    if (wantChan) {
+      const exact = live.filter(ctx => String(ctx.discordChannelId || '') === wantChan);
+      const hit = pickByScope(exact);
+      if (hit) return hit;
+      const untargeted = live.filter(ctx => !ctx.discordChannelId);
+      const fallback = pickByScope(untargeted);
+      if (fallback) return fallback;
+    }
+    return pickByScope(live);
   }
 
   async runAsk(ctx, ask) {

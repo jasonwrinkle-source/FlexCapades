@@ -866,7 +866,16 @@
             });
         }
         if (ev.type === "speech" || ev.kind === "speech") {
-            var speechRes = queueFacilitatorSpeech(ev.speech || ev);
+            var sp = ev.speech || ev;
+            if (sp && sp.route === "discord-bot") {
+                /* Already queued to voice_lane.db for the local Discord bot
+                   by mcp-server (m132): do not route through LiveKit bridge
+                   or ack rejected-discord-selected-livekit-bridge-off. */
+                updateMcpPanel();
+                return ackMcpEvent(seq, "applied")
+                    .then(function () { return { ok: true, route: "discord-bot" }; });
+            }
+            var speechRes = queueFacilitatorSpeech(sp);
             updateMcpPanel();
             return ackMcpEvent(seq, speechRes.ok ? "applied" : "rejected-" + (speechRes.error || "speech"))
                 .then(function () { return speechRes; });

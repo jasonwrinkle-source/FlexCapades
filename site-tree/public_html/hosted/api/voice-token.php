@@ -1355,12 +1355,29 @@ if ($action === 'assignment_poll') {
             'discord_channel_id' =>
                 $row['discord_channel_id'] ?? null,
             'session_id' => $row['session_id'],
+            'expires_at' => intval($row['expires_at']),
             'steering' => (json_decode((string)($row['director_json'] ?? '{}'), true)['steering'] ?? []),
             'verbatim' => (json_decode((string)($row['director_json'] ?? '{}'), true)['verbatim'] ?? null),
             'speech_queue' => (json_decode((string)($row['director_json'] ?? '{}'), true)['speech_queue'] ?? [])];
     }
+    /* Authoritative live claimed assignment IDs for this worker
+       (m132): expired assignments are hard-deleted above without a
+       cancelled update, so workers reconcile against live_assignment_ids
+       and evict stale/expired rooms instead of routing hearing to them. */
+    $liveIds = [];
+    $liveStmt = $db->prepare('SELECT assignment_id FROM voice_assignments
+        WHERE worker_id = :wid AND transport = :kind
+        AND status = \'claimed\' AND expires_at > :now');
+    $liveStmt->bindValue(':wid', $workerId, SQLITE3_TEXT);
+    $liveStmt->bindValue(':kind', $workerKind, SQLITE3_TEXT);
+    $liveStmt->bindValue(':now', $now, SQLITE3_INTEGER);
+    $liveRes = $liveStmt->execute();
+    while ($liveRes && ($lr = $liveRes->fetchArray(SQLITE3_ASSOC))) {
+        $liveIds[] = (string)$lr['assignment_id'];
+    }
     echo json_encode(['ok' => true, 'assignments' => $claimed,
         'updates' => $updates, 'repended' => $repended,
+        'live_assignment_ids' => $liveIds,
         'worker_kind' => $workerKind,
         'server_time' => $now,
         'server_time_ms' => $serverMs]);

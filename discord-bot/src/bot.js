@@ -1229,7 +1229,8 @@ function attachHearing(conn, channel) {
     streams: hearingStreams,
     selfId: () => client.user?.id,
     optOuts: listenOptOuts,
-    activeCtx: () => backupPoller?.activeWholeCtx?.(),
+    activeCtx: () => backupPoller?.activeWholeCtx?.(
+      channel?.id || backupChannel?.id || null),
     backupChannelId: () => backupChannel?.id,
     memberFor: userId => channel.members?.get?.(userId),
     afterSilenceBehavior: EndBehaviorType.AfterSilence,
@@ -2246,7 +2247,7 @@ async function startDiscordBackup() {
   let selfHealBusy = false;
   const selfHeal = setInterval(async () => {
     if (selfHealBusy || !backupPoller || !backupChannel) return;
-    const ctx = backupPoller.activeWholeCtx?.();
+    const ctx = backupPoller.activeWholeCtx?.(backupChannel?.id || null);
     if (!ctx || ctx.joinState !== 'joined') return;
     if (recording?.session?.recording &&
         recording.session.channelId === backupChannel.id) return;
@@ -2341,7 +2342,8 @@ client.on('messageCreate', async msg => {
         `failed:${chatSyncCounts.failed}`);
       return;
     }
-    const ctx = backupPoller.activeWholeCtx();
+    const ctx = backupPoller.activeWholeCtx(
+      backupChannel?.id || msg.channelId || null);
     if (!ctx || ctx.scope !== 'whole') {
       chatSyncCounts.failed += 1;
       console.error('discord_chat_sync_failed', where,
