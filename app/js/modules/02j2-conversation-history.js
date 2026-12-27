@@ -35,7 +35,7 @@
         // Any partner/counterpart/name field in an incoming record
         // is dropped, never stored or re-exported.
         function sxNormalizeConversationHistory(raw) {
-            const out = { v: 1, entries: [], fatigue: {}, futureQuestions: [], storyBeats: [], structured: [] };
+            const out = { v: 1, entries: [], fatigue: {}, futureQuestions: [], storyBeats: [], structured: [], drift: [] };
             if (!raw || "object" != typeof raw) return out;
             const entries = Array.isArray(raw.entries) ? raw.entries : [];
             entries.forEach(en => {
@@ -123,6 +123,29 @@
             });
             out.structured.sort((a, b) => a.at < b.at ? -1 : a.at > b.at ? 1 : 0);
             if (out.structured.length > 300) out.structured = out.structured.slice(-300);
+            // Drift (Jason, 2026-12-27): dated position snapshots
+            // per topic, so a returning topic shows then beside
+            // now and the hypermap time slider can draw ghost
+            // trails. Private per person, backup-only, share-
+            // stripped with history; only ruled numeric fields
+            // survive, a missing flank stays missing (never
+            // neutral, never inferred).
+            (Array.isArray(raw.drift) ? raw.drift : []).forEach(d => {
+                if (!d || "object" != typeof d) return;
+                const topic = String(d.topic || "").trim().slice(0, 160);
+                const at = Number.isNaN(Date.parse(d.at)) ? null : new Date(d.at).toISOString();
+                if (!topic || !at) return;
+                const src = d.values && "object" == typeof d.values ? d.values : {};
+                const values = {};
+                ["give","receive","advocacy","receptivity"].forEach(k => {
+                    const v = Number(src[k]);
+                    values[k] = src[k] != null && Number.isFinite(v) ? Math.max(-400, Math.min(400, Math.round(v))) : null;
+                });
+                if (!Object.values(values).some(v => v != null)) return;
+                out.drift.push({ topic: topic, skin: String(d.skin || "").trim().slice(0, 80), values: values, at: at });
+            });
+            out.drift.sort((a, b) => a.at < b.at ? -1 : a.at > b.at ? 1 : 0);
+            if (out.drift.length > 2000) out.drift = out.drift.slice(-2000);
             const fatigue = raw.fatigue && "object" == typeof raw.fatigue ? raw.fatigue : {};
             Object.keys(fatigue).forEach(topic => {
                 const f = fatigue[topic];
@@ -149,7 +172,7 @@
             return out;
         }
         function sxHistoryRecord(pid) {
-            if (!pid) return { v: 1, entries: [], fatigue: {}, futureQuestions: [], storyBeats: [], structured: [] };
+            if (!pid) return { v: 1, entries: [], fatigue: {}, futureQuestions: [], storyBeats: [], structured: [], drift: [] };
             const rec = sxConversationHistory[pid];
             if (!rec || !Array.isArray(rec.entries) || !rec.fatigue || "object" != typeof rec.fatigue) {
                 sxConversationHistory[pid] = sxNormalizeConversationHistory(rec);
@@ -221,6 +244,47 @@
             try { sxTouchProfile(pid); } catch (_) {}
             return true;
         }
+        // Record today's position on a topic. Same topic + same
+        // day replaces (a sitting is one position, however many
+        // puck moves); a new day appends, which is what makes
+        // drift visible when the topic returns.
+        function sxRecordDrift(pid, topic, values, skin) {
+            if (!sxHistoryEligible(pid) || !topic || !values) return false;
+            const rec = sxHistoryRecord(pid);
+            if (!Array.isArray(rec.drift)) rec.drift = [];
+            const norm = sxNormalizeConversationHistory({ drift: [{ topic: topic, skin: skin || "", values: values, at: new Date().toISOString() }] }).drift[0];
+            if (!norm) return false;
+            const day = norm.at.slice(0, 10);
+            const idx = rec.drift.findIndex(d => d.topic === norm.topic && d.at.slice(0, 10) === day);
+            if (idx >= 0) rec.drift[idx] = norm; else rec.drift.push(norm);
+            if (rec.drift.length > 2000) rec.drift = rec.drift.slice(-2000);
+            try { sxTouchProfile(pid); } catch (_) {}
+            return true;
+        }
+        function sxDriftFor(pid, topic) {
+            const rec = pid && sxConversationHistory[pid];
+            return rec && Array.isArray(rec.drift) ? rec.drift.filter(d => d.topic === topic) : [];
+        }
+        // Then-vs-now: the latest snapshot from an earlier day
+        // whose values differ from now, or null. Same values =
+        // no drift to show; silence, not a fake move.
+        function sxDriftThen(pid, topic, nowValues) {
+            const rows = sxDriftFor(pid, topic);
+            const today = new Date().toISOString().slice(0, 10);
+            for (let i = rows.length - 1; i >= 0; i--) {
+                if (rows[i].at.slice(0, 10) === today) continue;
+                const differs = ["give","receive","advocacy","receptivity"].some(k =>
+                    (rows[i].values[k] == null) !== (!nowValues || nowValues[k] == null) ||
+                    (rows[i].values[k] != null && nowValues && rows[i].values[k] !== nowValues[k]));
+                if (differs) return rows[i];
+            }
+            return null;
+        }
+        function sxDriftDates(pid) {
+            const rec = pid && sxConversationHistory[pid];
+            const days = new Set(((rec && rec.drift) || []).map(d => d.at.slice(0, 10)));
+            return Array.from(days).sort();
+        }
         // Exportable close-out block: own record in full.
         function sxStructuredExport(pid) {
             const rec = pid && sxConversationHistory[pid];
@@ -262,7 +326,7 @@
                 rec.entries = rec.entries.filter(en => en.topic !== topic);
                 delete rec.fatigue[topic];
             } else {
-                sxConversationHistory[pid] = { v: 1, entries: [], fatigue: {}, futureQuestions: [], storyBeats: [], structured: [] };
+                sxConversationHistory[pid] = { v: 1, entries: [], fatigue: {}, futureQuestions: [], storyBeats: [], structured: [], drift: [] };
             }
             try { sxTouchProfile(pid); } catch (_) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("02j2-conversation-history.js:162", _); }
             return true;
@@ -316,7 +380,7 @@
             const rec = sxNormalizeConversationHistory(sxConversationHistory[pid]);
             const mode = options && options.mode;
             if (mode === "backup" || mode === "local-backup") {
-                if (rec.entries.length || Object.keys(rec.fatigue).length || (rec.futureQuestions || []).length || (rec.storyBeats || []).length || (rec.structured || []).length) payload.conversationHistory = rec;
+                if (rec.entries.length || Object.keys(rec.fatigue).length || (rec.futureQuestions || []).length || (rec.storyBeats || []).length || (rec.structured || []).length || (rec.drift || []).length) payload.conversationHistory = rec;
                 return payload;
             }
             const allowed = options && options.allowedIds instanceof Set ? options.allowedIds : null;
@@ -377,6 +441,12 @@
                 if (!structSeen.has(key)) { (merged.structured || (merged.structured = [])).push(r); structSeen.add(key); }
             });
             if ((merged.structured || []).length > 300) merged.structured = merged.structured.slice(-300);
+            const driftSeen = new Set((merged.drift || []).map(d => d.topic + "|" + d.at));
+            (incoming.drift || []).forEach(d => {
+                const key = d.topic + "|" + d.at;
+                if (!driftSeen.has(key)) { (merged.drift || (merged.drift = [])).push(d); driftSeen.add(key); }
+            });
+            if ((merged.drift || []).length > 2000) merged.drift = merged.drift.slice(-2000);
             sxConversationHistory[pid] = merged;
             return true;
         }
@@ -389,6 +459,10 @@
             window.SX.sxRecordStructured = sxRecordStructured;
             window.SX.sxStructuredExport = sxStructuredExport;
             window.SX.sxStructuredAggregate = sxStructuredAggregate;
+            window.SX.sxRecordDrift = sxRecordDrift;
+            window.SX.sxDriftFor = sxDriftFor;
+            window.SX.sxDriftThen = sxDriftThen;
+            window.SX.sxDriftDates = sxDriftDates;
             window.SX.sxClearFutureQuestion = sxClearFutureQuestion;
             window.SX.sxClearConversationHistory = sxClearConversationHistory;
             window.SX.sxHistoryDemotion = sxHistoryDemotion;

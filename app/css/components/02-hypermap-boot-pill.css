@@ -363,3 +363,10 @@
 #mapSvg .node-group.sx-scope-selected .map-label{fill:var(--focus);font-weight:800}
 #mapSvg .node-group.sx-scope-selected .topic-icon,#mapSvg .node-group.sx-scope-selected .branch-icon{filter:drop-shadow(0 0 5px var(--focus))}
 #mapSvg .node-group.sx-scope-selected .concept-hit{stroke:var(--focus);stroke-width:3px;stroke-dasharray:6 4;opacity:.9}
+
+/* Drift time slider + ghost trails (Jason, 2026-12-27) */
+.sx-drift-bar{position:absolute;left:50%;transform:translateX(-50%);bottom:14px;z-index:6;display:flex;align-items:center;gap:8px;padding:6px 12px;border-radius:999px;background:rgba(20,24,22,.82);color:#eef3ee;font-size:12px}
+.sx-drift-bar[hidden]{display:none}
+.sx-drift-bar input[type=range]{width:min(220px,42vw)}
+.sx-drift-ghost{fill:none;stroke:#ffd98a;stroke-width:2;stroke-dasharray:4 3;opacity:.9;pointer-events:none}
+.sx-drift-trail{stroke:#ffd98a;stroke-width:2;stroke-dasharray:3 4;opacity:.75;pointer-events:none}

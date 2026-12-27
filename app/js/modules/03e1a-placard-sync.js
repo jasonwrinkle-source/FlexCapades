@@ -473,7 +473,164 @@
         // (triad, tetrad, compass, pentad, hexad, heptad, octad, switchbox)
         // extracted to 03f-polygon-widgets.js
 
+        // Drift (Jason, 2026-12-27): time slider on the hypermap
+        // with ghost trails, placard then-vs-now, and a returning
+        // topic automatically shows then beside now. Positions
+        // are captured dated per topic (02j2 drift record) when
+        // the placard opens and when a puck is released; missing
+        // stays missing, direction is never contracted — each
+        // flank drifts on its own line.
+        const SX_DRIFT_LABELS = { give: "Give", receive: "Receive", advocacy: "Advocacy", receptivity: "Receptivity" };
+        function sxDriftValues(id, pid) {
+            if (!id || typeof sxRatingRecord !== "function") return null;
+            const r = sxRatingRecord(id, pid);
+            if (!r) return null;
+            const adv = r.advocacyIntensityKnown ? r.advocacyIntensity : (r.advocacy && r.advocacy.intensity);
+            const rec = r.receptivityIntensityKnown ? r.receptivityIntensity : (r.receptivity && r.receptivity.intensity);
+            const values = {
+                give: r.giveKnown ? Math.round(r.give) : null,
+                receive: r.receiveKnown ? Math.round(r.receive) : null,
+                advocacy: adv != null && Number.isFinite(Number(adv)) ? Math.round(Number(adv)) : null,
+                receptivity: rec != null && Number.isFinite(Number(rec)) ? Math.round(Number(rec)) : null
+            };
+            return Object.values(values).some(v => v != null) ? values : null;
+        }
+        function sxDriftCapture(id) {
+            const pid = typeof sxActiveProfileId === "function" ? sxActiveProfileId() : null;
+            if (!pid || !id || typeof sxRecordDrift !== "function") return;
+            const values = sxDriftValues(id, pid);
+            if (values) sxRecordDrift(pid, id, values, (window.SX && window.SX.SX_ACTIVE_SKIN) || "");
+        }
+        function sxDriftFmt(v) { return v == null ? "unrated" : (v > 0 ? "+" + v : String(v)); }
+        function sxRenderPlacardDrift(id) {
+            const wrap = document.getElementById("markDrift");
+            if (!wrap) return;
+            const pid = typeof sxActiveProfileId === "function" ? sxActiveProfileId() : null;
+            const eligible = pid && id && typeof sxHistoryEligible === "function" && sxHistoryEligible(pid) && typeof sxDriftThen === "function";
+            const now = eligible ? sxDriftValues(id, pid) : null;
+            wrap.hidden = !eligible || !now;
+            if (wrap.hidden) return;
+            const then = sxDriftThen(pid, id, now);
+            const text = document.getElementById("markDriftText");
+            if (!text) return;
+            if (!then) {
+                text.textContent = "First recorded position — when this topic returns, where you stood today shows beside where you stand then.";
+                return;
+            }
+            const lines = Object.keys(SX_DRIFT_LABELS)
+                .filter(k => then.values[k] != null || now[k] != null)
+                .map(k => SX_DRIFT_LABELS[k] + ": " + sxDriftFmt(then.values[k]) + " \u2192 " + sxDriftFmt(now[k]));
+            text.textContent = then.at.slice(0, 10) + " \u00b7 " + lines.join(" \u00b7 ");
+        }
+        // Ghost trails: for the slider's chosen date, every topic
+        // whose recorded position then differs from now wears a
+        // dashed ghost offset by the move, trailed to its node.
+        function sxDriftDrawGhosts(date) {
+            const layer = document.getElementById("mapLayer");
+            if (!layer) return;
+            const old = document.getElementById("sxDriftLayer");
+            if (old) old.remove();
+            const pid = typeof sxActiveProfileId === "function" ? sxActiveProfileId() : null;
+            if (!date || !pid || typeof sxConversationHistory === "undefined") return;
+            const rec = sxConversationHistory[pid];
+            const rows = ((rec && rec.drift) || []).filter(d => d.at.slice(0, 10) <= date);
+            if (!rows.length) return;
+            const latest = {};
+            rows.forEach(d => { latest[d.topic] = d; });
+            const NS = "http://www.w3.org/2000/svg";
+            const g = document.createElementNS(NS, "g");
+            g.setAttribute("id", "sxDriftLayer");
+            Object.keys(latest).forEach(topic => {
+                const node = layer.querySelector('[data-layout-key="' + topic.replace(/"/g, "") + '"]');
+                if (!node) return;
+                const x = Number(node.getAttribute("data-layout-x")), y = Number(node.getAttribute("data-layout-y"));
+                if (!Number.isFinite(x) || !Number.isFinite(y)) return;
+                const now = sxDriftValues(topic, pid) || {};
+                const then = latest[topic].values;
+                const deltas = Object.keys(SX_DRIFT_LABELS)
+                    .filter(k => then[k] != null && now[k] != null)
+                    .map(k => then[k] - now[k]);
+                if (!deltas.length || !deltas.some(d => d !== 0)) return;
+                const dx = Math.max(-90, Math.min(90, deltas[0] * 0.6));
+                const dy = deltas.length > 1 ? Math.max(-90, Math.min(90, deltas[1] * 0.6)) : 0;
+                const trail = document.createElementNS(NS, "line");
+                trail.setAttribute("class", "sx-drift-trail");
+                trail.setAttribute("x1", x); trail.setAttribute("y1", y);
+                trail.setAttribute("x2", x + dx); trail.setAttribute("y2", y + dy);
+                const ghost = document.createElementNS(NS, "circle");
+                ghost.setAttribute("class", "sx-drift-ghost");
+                ghost.setAttribute("cx", x + dx); ghost.setAttribute("cy", y + dy); ghost.setAttribute("r", 16);
+                const title = document.createElementNS(NS, "title");
+                title.textContent = "Drift " + latest[topic].at.slice(0, 10) + ": " + Object.keys(SX_DRIFT_LABELS)
+                    .filter(k => then[k] != null || now[k] != null)
+                    .map(k => SX_DRIFT_LABELS[k] + " " + sxDriftFmt(then[k]) + " \u2192 " + sxDriftFmt(now[k])).join(", ");
+                ghost.appendChild(title);
+                g.append(trail, ghost);
+            });
+            if (g.childNodes.length) layer.appendChild(g);
+        }
+        function sxDriftSyncSlider() {
+            const bar = document.getElementById("sxDriftBar");
+            const slider = document.getElementById("sxDriftSlider");
+            const label = document.getElementById("sxDriftDate");
+            if (!bar || !slider || typeof sxDriftDates !== "function") return;
+            const pid = typeof sxActiveProfileId === "function" ? sxActiveProfileId() : null;
+            const dates = pid ? sxDriftDates(pid) : [];
+            // Slider appears once there is an earlier day to
+            // compare against; the far right end is now.
+            bar.hidden = dates.length < 2;
+            if (bar.hidden) { sxDriftDrawGhosts(null); return; }
+            slider.max = String(dates.length);
+            if (!slider.dataset.sxDriftBound) {
+                slider.dataset.sxDriftBound = "1";
+                slider.value = String(dates.length);
+                slider.addEventListener("input", () => {
+                    const pid2 = typeof sxActiveProfileId === "function" ? sxActiveProfileId() : null;
+                    const ds = pid2 ? sxDriftDates(pid2) : [];
+                    const idx = Number(slider.value);
+                    if (idx >= ds.length) { label.textContent = "now"; sxDriftDrawGhosts(null); }
+                    else { label.textContent = ds[idx]; sxDriftDrawGhosts(ds[idx]); }
+                });
+            }
+            if (Number(slider.value) >= dates.length) { label.textContent = "now"; }
+        }
+        if (typeof window !== "undefined") {
+            window.SX = window.SX || {};
+            window.SX.sxRenderPlacardDrift = sxRenderPlacardDrift;
+            window.SX.sxDriftCapture = sxDriftCapture;
+            window.SX.sxDriftSyncSlider = sxDriftSyncSlider;
+            // Map repaints replace #mapLayer content; keep the
+            // slider honest and redraw ghosts after each paint.
+            if (!window.__sxDriftWired && typeof MutationObserver !== "undefined") {
+                window.__sxDriftWired = true;
+                let queued = false;
+                const wire = () => {
+                    const layer = document.getElementById("mapLayer");
+                    if (!layer) { setTimeout(wire, 800); return; }
+                    new MutationObserver(muts => {
+                        const own = muts.every(m => Array.from(m.addedNodes).concat(Array.from(m.removedNodes))
+                            .every(n => n.id === "sxDriftLayer"));
+                        if (own || queued) return;
+                        queued = true;
+                        requestAnimationFrame(() => {
+                            queued = false;
+                            sxDriftSyncSlider();
+                            const slider = document.getElementById("sxDriftSlider");
+                            const pid = typeof sxActiveProfileId === "function" ? sxActiveProfileId() : null;
+                            const ds = pid && typeof sxDriftDates === "function" ? sxDriftDates(pid) : [];
+                            const idx = slider ? Number(slider.value) : ds.length;
+                            if (idx < ds.length) sxDriftDrawGhosts(ds[idx]);
+                        });
+                    }).observe(layer, { childList: true });
+                    sxDriftSyncSlider();
+                };
+                if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", wire);
+                else wire();
+            }
+        }
         function sxSyncMarkRatings(id) {
+            sxDriftCapture(id);
+            sxRenderPlacardDrift(id);
             sxRenderPlacardReasons(id);
             sxRenderPlacardHistory(id);
             sxSeedProfileIntensities(sxActiveProfileId());
@@ -505,7 +662,7 @@
                marks/flags/title; Your reasons + note stay below. */
             window.SX.sxMountCanonicalWidget(host, id, sxActiveProfileId(), {
                 hideTitle: true,
-                onRelease: () => { sxRequestMapPaint(); }
+                onRelease: () => { sxDriftCapture(id); sxRenderPlacardDrift(id); sxRequestMapPaint(); }
             });
             sxSyncPlacardRangeAria();
         }
