@@ -66,7 +66,12 @@
             // view changes nothing; only the explicit Off segment
             // turns Scribe off. The skin genre preselects the form.
             const c = sxScribeFormChoiceGet();
-            return "off" === c || "discussion" === c || "story" === c ? c : sxScribeSkinDefaultForm();
+            if ("off" === c || "discussion" === c || "story" === c) return c;
+            // Default path, not door (Jason correction 2026-12-26
+            // 23:10): Stager still opens first; with one profile
+            // loaded, first Scribe interaction defaults Story.
+            if (typeof window.SX.sxLandingProfileCount === "function" && window.SX.sxLandingProfileCount() === 1) return "story";
+            return sxScribeSkinDefaultForm();
         }
         function sxEnableScribeOnVisit() {
             // Visiting Scribe no longer flips the switch either way.

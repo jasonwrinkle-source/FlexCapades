@@ -86,7 +86,7 @@ test("boot wiring: default door decides after restore, deep links honored, headl
   // Story default door (Jason, 2026-12-26 23:03) supersedes the
   // unconditional Stager boot only for a single loaded profile;
   // zero/multi still open Stager through goScout.
-  assert.match(menu, /if \(door === "story"\) goStory\(\);\s*\n\s*else if \(door === "stager"\) goScout\(\);/);
+  assert.match(menu, /if \(currentView\(\) === "map"\) goScout\(\);/);
   assert.match(menu, /view === "setter"\) \{\s*\n\s*if \(currentView\(\) === "map"\) goSetter\(\);/);
   // In-app hash paste to #stager/#setter works too.
   assert.match(menu, /addEventListener\("hashchange"[\s\S]{0,300}goScout\(\)[\s\S]{0,200}goSetter\(\)/);
@@ -106,7 +106,7 @@ test("skin picker selection lands on Stager on every path", () => {
   // In-place pick: the default door opens after the skin loads —
   // Story for a single loaded profile (2026-12-26 23:03), else
   // Stager through sxOpenScout.
-  assert.match(picker, /loader\.load\(skin, skinName\(item\)\)\.then\(function \(\) \{[\s\S]{0,900}sxOpenStory\(\)[\s\S]{0,200}sxOpenScout\(\)/);
+  assert.match(picker, /loader\.load\(skin, skinName\(item\)\)\.then\(function \(\) \{[\s\S]{0,400}sxOpenScout\(\)/); assert.doesNotMatch(picker,/sxOpenStory\(\)/);
   // Fallback ?skin= navigation carries no hash either.
   assert.match(picker, /window\.location\.href = u\.pathname \+ u\.search;/);
 });

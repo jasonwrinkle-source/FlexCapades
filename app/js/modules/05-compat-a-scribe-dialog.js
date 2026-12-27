@@ -174,6 +174,8 @@
         // Discussion / Story on every map, skin genre preselects
         // the default only; delivery choice shows inside Story.
         function sxStoryDefault(cast, topics, ratings, visible) {
+            // Single profile: Explore is the default first path.
+            if (cast.length === 1) return "explore";
             // Require enough breadth for a story. A missing flank is never a vote.
             const need = Math.max(3, Math.ceil(topics.length / 5));
             return cast.length && cast.every(id => topics.filter(t =>

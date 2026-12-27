@@ -14,12 +14,12 @@ vm.runInContext(ui.slice(ui.indexOf("function sxStoryDefault"),ui.indexOf("const
  composer.slice(0,composer.indexOf("function sxBuildScribePrompt")),c);
 const pick=ids=>c.sxStoryDefault(ids,topics,ratings,()=>true);
 assert.equal(pick([]),"explore");
-assert.equal(pick(["a"]),"fulfill");
+assert.equal(pick(["a"]),"explore"); // single profile default path
 assert.equal(pick(["b"]),"explore");
 assert.equal(pick(["a","b"]),"explore");
 assert.equal(c.sxStoryDefault(["a"],topics,ratings,id=>id!=="t0"),"explore");
 c.sxStoryControls(true);
-assert.equal(c.sxStoryEntry().explore,false);
+assert.equal(c.sxStoryEntry().explore,true);
 controls[0].checked=true; controls[1].checked=false;
 c.sxStoryControls(false); assert.equal(c.sxStoryEntry().explore,true);
 story=false; assert.equal(c.sxStoryEntry(),null);

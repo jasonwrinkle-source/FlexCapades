@@ -370,11 +370,9 @@ window.SX.sxInit(function () {
     syncBtn();
   }
 
-  /* Story front door (Jason, 2026-12-26 23:03): Scribe opened in
-     Story form. The form choice is set before entry so the panel
-     syncs Story (purpose/door controls) on open, on every map —
-     the skin genre no longer preselects Discussion over the
-     default door. The person can still switch to Discussion/Off
+  /* Story default path (Jason correction, 2026-12-26 23:10):
+     explicit Story entry opens Scribe in Story form; landing
+     remains Stager. The person can still switch to Discussion/Off
      on the same segmented control, and the map stays one step
      away through the view menu (Hypermap), exactly as from
      Stager. */
@@ -435,10 +433,8 @@ window.SX.sxInit(function () {
      honored at boot and on hashchange, like the list/map routes.
      #session (and legacy #sentinel) keeps its existing boot handler in the labels module
      below; #scribe stays removed (owner ruling 2026-10-27) and
-     boots like the plain app route. Story default door (Jason,
-     2026-12-26 23:03): the plain route opens Story when exactly
-     one profile is loaded on the map; zero/multi-profile entry
-     and every explicit deep link above are unchanged. */
+     boots like the plain app route: Stager. Story is the default
+     path, not door (Jason correction 2026-12-26 23:10). */
   function landingDecision(profileCount) {
     if (typeof window.SX.sxLandingView !== "function") return "map";
     return window.SX.sxLandingView(String(location.hash || ""), String(location.search || ""), profileCount);
@@ -455,28 +451,7 @@ window.SX.sxInit(function () {
       return;
     }
     if (view !== "stager") return;
-    /* Default door (Jason, 2026-12-26 23:03): no explicit URL
-       intent, so the door is Story when exactly one profile is
-       loaded on this map and Stager otherwise (zero or several;
-       multi-profile and room entry unchanged). Remembered
-       profiles restore asynchronously, so the decision waits for
-       that restore to settle — capped, so entry is never held
-       hostage — instead of reading zero profiles at first paint
-       and flashing Stager before Story. If the person has
-       already opened another view, or the URL gained explicit
-       intent while waiting, the landing stands down. */
-    var settled = window.SX.sxProfilesRestoreSettled;
-    var decide = function () {
-      if (currentView() !== "map") return;
-      var door = landingDecision(loadedProfileCount());
-      if (door === "story") goStory();
-      else if (door === "stager") goScout();
-    };
-    if (!settled || typeof settled.then !== "function") { decide(); return; }
-    var decided = false;
-    var once = function () { if (!decided) { decided = true; decide(); } };
-    settled.then(once, once);
-    SexcapadesRuntime.TimerManager.setTimeout(once, 5000);
+    if (currentView() === "map") goScout();
   })();
   window.addEventListener("hashchange", function () {
     var view = landingDecision();
