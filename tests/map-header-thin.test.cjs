@@ -27,9 +27,9 @@ test("skin name carries a visible down arrow and menu semantics", () => {
   assert.match(css, /\.sx-brand-caret\{font-size:\.72em[^}]*color:var\(--ink\)/);
 });
 
-test("skin picker: action maps across top, then clusters in three columns", () => {
-  assert.match(css, /\.skin-menu\{grid-template-columns:repeat\(3,minmax\(0,1fr\)\)/);
-  assert.match(css, /@media\(max-width:700px\)\{\s*\.skin-menu\{grid-template-columns:repeat\(2/);
+test("skin picker: expanding categories root, descriptions inline (Jason 2026-12-27)", () => {
+  assert.match(css, /\.skin-menu\{display:flex;flex-direction:column/);
+  assert.match(css, /\.skin-menu-group\{display:grid;grid-template-columns:repeat\(2/);
   const ctx = { window: {}, document: undefined, location: { hostname: "flex.capades.io", search: "" }, URLSearchParams };
   ctx.window = ctx; ctx.self = ctx;
   vm.createContext(ctx);
@@ -37,7 +37,7 @@ test("skin picker: action maps across top, then clusters in three columns", () =
   const menu = { innerHTML: "" };
   ctx.SX.SX_RENDER_SKIN_MENU(menu, "flexcapades");
   const ids = [...menu.innerHTML.matchAll(/data-skin="([^"]+)"/g)].map(m => m[1]);
-  assert.equal(ids.length, 37); // +Labor/Kin/Soma/Topo picker-visible (Jason accepted 2026-12-21)
+  assert.equal(ids.length, 38); // +Thana public (Jason 2026-12-26)
   assert.deepEqual(ids.slice(0, 3), ["dancecapades", "questcapades", "sexcapades"]);
   // Five clusters (Jason, 2026-12-20): action on top, then science,
   // belief, society, everyday — each skin under its own header.

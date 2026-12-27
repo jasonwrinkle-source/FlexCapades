@@ -632,20 +632,38 @@
     { id: "everyday", label: "Everyday life", skins: ["aesthcapades", "linguacapades", "vocapades", "oikoscapades", "ludocapades", "chronocapades", "philiacapades", "kincapades", "somacapades", "topocapades", "thanacapades"] }
   ];
 
-  // Dynamic DOM renderer for .skin-menu, grouped by cluster
+  // Dynamic DOM renderer for .skin-menu: expanding category menu
+  // (Jason, 2026-12-27). Root is the five clusters only, so the
+  // picker fits on screen without scrolling; one category expands
+  // at a time (the active skin's cluster by default) and each map
+  // inside it carries its description inline — names alone do not
+  // enlighten a new user, and hover tips were ruled out.
   function renderSkinMenu(menuEl, currentActiveSkin) {
     if (!menuEl) return;
     var active = currentActiveSkin || activeOrDefaultSkin();
+    var activeCluster = (SKINS[active] && SKINS[active].cluster) || CLUSTERS[0].id;
     var html = [];
-    CLUSTERS.forEach(function (cluster, ci) {
-      if (ci > 0) html.push('<div class="view-nav-divider skin-menu-divider" aria-hidden="true"></div>');
-      html.push('<div class="skin-menu-section-header" role="presentation">' + cluster.label + '</div>');
+    CLUSTERS.forEach(function (cluster) {
+      var open = cluster.id === activeCluster;
+      var count = cluster.skins.filter(function (sid) {
+        return SKINS[sid] && !SKINS[sid].staged;
+      }).length;
+      html.push('<button aria-expanded="' + (open ? "true" : "false") +
+        '" class="skin-menu-section-header skin-menu-category' +
+        (open ? " is-open" : "") + '" data-skin-category="' + cluster.id +
+        '" type="button"><span class="skin-menu-category-label">' +
+        cluster.label + '</span><span class="skin-menu-category-count">' +
+        count + '</span><span aria-hidden="true" class="skin-menu-category-caret">' +
+        (open ? "\u25be" : "\u25b8") + '</span></button>');
+      html.push('<div class="skin-menu-group" data-skin-group="' + cluster.id +
+        '"' + (open ? "" : " hidden") + '>');
       cluster.skins.forEach(function (sid) {
         var s = SKINS[sid];
         if (!s || s.staged) return;
         var isCur = (sid === active);
         html.push('<button aria-checked="' + (isCur ? "true" : "false") + '" class="view-nav-item' + (isCur ? " is-current" : "") + '" data-skin="' + s.id + '" role="menuitemradio" type="button"><span class="skin-label"><span class="skin-name">' + s.name + '</span><span class="skin-desc">' + s.desc + '</span></span></button>');
       });
+      html.push('</div>');
     });
     menuEl.innerHTML = html.join("");
   }

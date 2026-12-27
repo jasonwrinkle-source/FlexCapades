@@ -188,6 +188,27 @@ window.SX.sxInit(function () {
     }
   }
   menu.addEventListener("click", function (ev) {
+    var cat = ev.target && ev.target.closest
+      ? ev.target.closest("[data-skin-category]") : null;
+    if (cat && menu.contains(cat)) {
+      // Expanding category menu (Jason, 2026-12-27): one category
+      // open at a time; tapping the open one collapses to root.
+      var id = cat.getAttribute("data-skin-category");
+      var wasOpen = cat.getAttribute("aria-expanded") === "true";
+      menu.querySelectorAll("[data-skin-category]").forEach(function (b) {
+        var open = !wasOpen && b.getAttribute("data-skin-category") === id;
+        b.setAttribute("aria-expanded", open ? "true" : "false");
+        b.classList.toggle("is-open", open);
+        var caret = b.querySelector(".skin-menu-category-caret");
+        if (caret) caret.textContent = open ? "\u25be" : "\u25b8";
+      });
+      menu.querySelectorAll("[data-skin-group]").forEach(function (g) {
+        g.hidden = wasOpen || g.getAttribute("data-skin-group") !== id;
+      });
+      var r = menu.getBoundingClientRect();
+      positionMenu(r.left, r.top - 8);
+      return;
+    }
     var it = ev.target && ev.target.closest ? ev.target.closest("[data-skin]") : null;
     if (it && menu.contains(it)) choose(it);
   });
