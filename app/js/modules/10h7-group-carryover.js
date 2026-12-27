@@ -153,6 +153,8 @@ function () {
             room_code: String(opts.room_code || ""),
             skin: String(opts.skin || ""),
             participants: participants,
+            people_key: peopleKey(opts.people_ids
+                || participants),
             created_at: now,
             expires_at: now + ttlDays * DAY,
             receipt_topics: dedupeReceiptTopics(
@@ -198,6 +200,29 @@ function () {
         packet.revoked = true;
         packet.revoked_by = seat;
         return packet;
+    }
+
+    /* People key: stable identity set, order-free. A packet
+       resurfaces ONLY for the exact same set of people —
+       a newcomer never hears another group's approved words,
+       and a subset never hears an absent person's. */
+    function peopleKey(ids) {
+        var seen = {}, out = [];
+        (ids || []).forEach(function (id) {
+            var k = String(id || "").trim().toLowerCase();
+            if (k && !seen[k]) { seen[k] = true; out.push(k); }
+        });
+        return out.sort().join("|");
+    }
+    function recapLines(packet, currentPeopleIds, now) {
+        if (!packet || isExpired(packet, now)) return [];
+        if (!packet.people_key
+            || packet.people_key !== peopleKey(currentPeopleIds)) {
+            return [];
+        }
+        if (!visibleItems(packet, now).length
+            && !(packet.receipt_topics || []).length) return [];
+        return continuationBrief(packet, now).lines;
     }
 
     /* Continuation brief for a later session/facilitator.
@@ -384,6 +409,7 @@ function () {
         createThread: createThread, blockSeat: blockSeat,
         postAnswer: postAnswer, reportOutcome: reportOutcome,
         visiblePosts: visiblePosts,
-        pendingState: pendingState, isExpired: isExpired
+        pendingState: pendingState, isExpired: isExpired,
+        peopleKey: peopleKey, recapLines: recapLines
     };
 });

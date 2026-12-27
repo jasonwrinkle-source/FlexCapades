@@ -18,7 +18,7 @@ RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
 
 # Library and private material are never web-readable. (Secrets live
 # outside the docroot in ../../mcp-private/ regardless.)
-<FilesMatch "^(lib|config|interactions|lib-oauth|lib-rooms|lib-rooms-setup|lib-rooms-sync|lib-rooms-host|lib-ratings|mcp-helpers-lib|mcp-room-tools-lib|mcp-record-tools-lib|tool-registry|tool-schema)\.php$">
+<FilesMatch "^(lib|config|interactions|lib-oauth|lib-rooms|lib-rooms-setup|lib-rooms-sync|lib-rooms-host|lib-ratings|mcp-helpers-lib|mcp-room-tools-lib|mcp-record-tools-lib|tool-registry|tool-schema|session-artifact|carryover|life-groups|sage-protocol|breakout-decision|flow-ledger|lost-signal|pulse-signal|private-ask|network|info|evidence|mail|mail-bridge|calendar|propose-collect)\.php$">
     Require all denied
 </FilesMatch>
 Options -Indexes

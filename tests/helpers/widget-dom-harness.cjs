@@ -284,6 +284,11 @@ function loadWidget(srcPath) {
   const winListeners = {};
   const document = {
     createElement: (tag) => new El(tag),
+    createTextNode: (text) => {
+      const el = new El("#text");
+      el._text = String(text);
+      return el;
+    },
     addEventListener: () => {},
     activeElement: null,
     execCommand: () => false,

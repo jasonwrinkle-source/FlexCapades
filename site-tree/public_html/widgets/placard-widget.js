@@ -90,6 +90,113 @@ function loadSkin(skin) {
   return skinCache[skin];
 }
 
+/* Reason quality (Jason, 2026-12-27): every reason in the pole tip
+   carries a little inset — "§ Sourced" or "✎ Draft" — and tapping,
+   hovering, or focusing the inset shows the source behind it.
+   Honesty rule: a reason is Sourced only when a citation can
+   actually be shown, either recorded on the reason itself
+   (holder-voice: <url>) or in the skin's citation sidecar
+   (../hosted/data/citations/<skin>.json, keyed by reason id, the
+   same record the room's Sources panel reads). The skin data's
+   source field alone never earns the label: thousands of reasons
+   marked "research" have no stored citation yet, and those read
+   Draft until one is recorded — authored-to-fit is a draft, never
+   researched. Hypothesis classes (hypothesis, design-hypothesis,
+   a design-hypothesis basis, unverified) are Draft outright and
+   are never cited. While the sidecar loads the inset says
+   "§ Source…"; if it cannot load it says "§ Source?" rather than
+   guessing either way. */
+var citationCache = {};
+function loadCitations(skin) {
+  if (!citationCache[skin]) {
+    citationCache[skin] = fetch(
+      "../hosted/data/citations/" + skin + ".json")
+      .then(function (r) {
+        if (!r.ok) throw new Error(r.status);
+        return r.json();
+      })
+      .then(function (data) {
+        return (data && data.citations) || {};
+      });
+  }
+  return citationCache[skin];
+}
+/* Pure classification, exported for the Node suite.
+   citationsState: "loaded" | "pending" | "unavailable".
+   citation: the sidecar entry for this reason id, or null. */
+function reasonQuality(reason, citation, citationsState) {
+  var src = String((reason && reason.source) || "").trim();
+  var basis = String((reason && reason.basis) || "").trim();
+  var urlMatch = src.match(/https?:\/\/\S+/);
+  var embeddedUrl = urlMatch ? urlMatch[0] : null;
+  var cls = src.replace(/[:\s].*$/, "").toLowerCase();
+  function draft(detail, url) {
+    return { kind: "draft", label: "Draft", icon: "✎",
+      detail: detail, citation: null, url: url || null };
+  }
+  if (/design hypothesis/i.test(basis) ||
+      cls === "hypothesis" || cls === "design-hypothesis") {
+    return draft("Draft — a design hypothesis, not researched " +
+      "holder voice. No citation is claimed for it.");
+  }
+  if (cls === "unverified") {
+    return draft("Draft — marked unverified in the skin data." +
+      (embeddedUrl
+        ? " A candidate source is recorded but not verified:"
+        : " No stored citation."), embeddedUrl);
+  }
+  if (citation && citation.citation) {
+    var lead = cls === "holder-voice" ||
+        cls === "holder-voice-source"
+      ? "Sourced — holder voice:"
+      : cls === "source-informed-inference"
+      ? "Sourced — inferred from sources, not a direct " +
+        "holder quote:"
+      : cls === "context-only"
+      ? "Sourced for context — not holder voice for this pole:"
+      : "Sourced — stored citation:";
+    return { kind: "sourced", label: "Sourced", icon: "§",
+      detail: lead, citation: String(citation.citation),
+      url: citation.url || embeddedUrl || null };
+  }
+  if (embeddedUrl && (cls === "holder-voice" ||
+      cls === "context-only")) {
+    return { kind: "sourced", label: "Sourced", icon: "§",
+      detail: cls === "context-only"
+        ? "Sourced for context — not holder voice for this pole:"
+        : "Sourced — holder voice, source recorded with " +
+          "the reason:",
+      citation: null, url: embeddedUrl };
+  }
+  if (citationsState === "pending") {
+    return { kind: "checking", label: "Source…", icon: "§",
+      detail: "Checking the stored citations for this map…",
+      citation: null, url: null };
+  }
+  if (citationsState !== "loaded") {
+    return { kind: "unavailable", label: "Source?", icon: "§",
+      detail: "The citation record could not be loaded here, " +
+        "so this reason's source cannot be shown. It is marked " +
+        "“" + (src || "no source") + "” in the skin data — " +
+        "not verified here.",
+      citation: null, url: null };
+  }
+  if (cls === "research") {
+    return draft("Draft — marked research in the skin data, " +
+      "but no stored citation yet. Treat as unverified until " +
+      "one is recorded.");
+  }
+  if (cls === "holder-voice-source" || cls === "holder-voice") {
+    return draft("Draft — claimed holder voice, but no stored " +
+      "citation yet. Treat as unverified until one is recorded.");
+  }
+  if (!src) {
+    return draft("Draft — no source recorded for this reason.");
+  }
+  return draft("Draft — no stored citation; the recorded " +
+    "source class “" + cls + "” is not a verified citation.");
+}
+
 /* Every ratable topic on a skin, in map order: category topics and
    parent topics, then subcategory topics, recursively. Each entry
    carries its category path for catalogue search/display. */
@@ -340,6 +447,9 @@ var TEMPLATE =
             current, earlier, flash},
            onReasonToggle({reasonId, poleKey, flank, text}) (pole-tip
            influential tagging; a tap sends nothing by itself),
+           citations (optional preloaded citation-sidecar map for
+           the reason-quality insets; otherwise fetched lazily
+           for opts.skin on first pole-tip open),
            onChange(rawStance, detail), onError, onReady }
    onChange fires on every user change (never for the seed) with the
    raw stance in the app's house shape —
@@ -2140,6 +2250,56 @@ function render(container, topic, topicId, state, opts) {
      keeps selections internally for the mount's lifetime. */
   var internalReasonSel = {};
   var tipState = null; // {el, poleKey, flank, pinned}
+  /* Reason-quality inset state: citations for this mount's skin,
+     loaded lazily on first tip open (never at mount — a widget
+     nobody opens a pole on fetches nothing extra). A host may
+     pass opts.citations (the sidecar's citations map) preloaded.
+     openSourceKeys pins a source panel open across the tip's
+     rebuilds (highlight refresh, flank switch, tagging). */
+  var citationSkin = /^[a-z]+capades$/.test(
+    String(opts.skin || "").toLowerCase())
+    ? String(opts.skin).toLowerCase() : null;
+  var citationsState = opts.citations ? "loaded"
+    : citationSkin ? "pending" : "unavailable";
+  var citationsMap = opts.citations || null;
+  var citationsRequested = false;
+  var openSourceKeys = {};
+  var sourcePanelSeq = 0;
+  function ensureCitations() {
+    if (citationsRequested || citationsState !== "pending") return;
+    citationsRequested = true;
+    loadCitations(citationSkin).then(function (map) {
+      citationsMap = map;
+      citationsState = "loaded";
+    }).catch(function () {
+      citationsState = "unavailable";
+    }).then(function () {
+      if (tipState && !tip.hidden) refreshTipReasons();
+    });
+  }
+  function qualityOf(reason) {
+    return reasonQuality(reason,
+      citationsMap ? citationsMap[reason.id] || null : null,
+      citationsState);
+  }
+  /* Citation text with its URLs as real links, built as DOM
+     nodes so citation text is never interpreted as markup. */
+  function appendLinkedText(parent, text) {
+    String(text).split(/(https?:\/\/[^\s;,)]+)/g)
+      .forEach(function (part) {
+        if (!part) return;
+        if (/^https?:\/\//.test(part)) {
+          var a = document.createElement("a");
+          a.href = part;
+          a.target = "_blank";
+          a.rel = "noopener noreferrer";
+          a.textContent = part;
+          parent.appendChild(a);
+        } else {
+          parent.appendChild(document.createTextNode(part));
+        }
+      });
+  }
   function hideTip() {
     clearTimeout(tipHideTimer);
     tip.hidden = true; tip.style.display = "none";
@@ -2179,6 +2339,9 @@ function render(container, topic, topicId, state, opts) {
     var reasons = found.reasons;
     tip.classList.toggle("pw-tip--reasons", reasons.length > 0);
     if (!reasons.length) return;
+    if (reasons.some(function (r) {
+      return qualityOf(r).kind === "checking";
+    })) ensureCitations();
     var poleKey = tipState.poleKey;
     var wrap = document.createElement("div"); wrap.className = "pw-tip-reasons";
     var head = document.createElement("div"); head.className = "pw-tip-reasons-head";
@@ -2261,11 +2424,20 @@ function render(container, topic, topicId, state, opts) {
           : st.highlightState === "prompted"
           ? (st.current ? "Steward is prompting this for consideration" : "Steward prompted this earlier")
           : "not discussed yet";
+        var quality = qualityOf(r);
+        b.setAttribute("data-tip-reason-quality", quality.kind);
         b.setAttribute("aria-label", r.text + " — " + stateText +
           (st.selected ? "; you tagged it influential"
             : st.inferred ? "; Steward inferred this may be influential, unconfirmed; tap to " +
               (st.inferredIncluded ? "exclude it from the ghost proposal" : "include it in the ghost proposal")
-            : "; tap to tag influential"));
+            : "; tap to tag influential") +
+          "; " + (quality.kind === "sourced"
+            ? "sourced, source available from the Sourced inset"
+            : quality.kind === "draft"
+            ? "draft, no stored citation; detail in the Draft inset"
+            : quality.kind === "checking"
+            ? "source being checked"
+            : "source record unavailable here"));
         var mark = document.createElement("span");
         mark.className = "pw-tip-reason-mark"; mark.setAttribute("aria-hidden", "true");
         mark.textContent = st.selected ? "✓" : (st.inferred ? "◐" : (st.highlightState ? "●" : "○"));
@@ -2306,7 +2478,109 @@ function render(container, topic, topicId, state, opts) {
           else internalReasonSel[key] = true;
           refreshTipReasons();
         });
-        list.appendChild(b);
+        /* Quality inset: a sibling of the reason button, never
+           nested inside it, so showing a source can never tag
+           the reason influential (and it stays live on a
+           read-only device where tagging is disabled). Word +
+           icon + border style carry the distinction, never
+           colour alone: § Sourced solid, ✎ Draft dashed and
+           striped, § Source…/Source? dotted. Hover or focus
+           previews the source panel; tap/click/Enter pins it;
+           tap again or Escape closes it. */
+        var row = document.createElement("div");
+        row.className = "pw-tip-reason-row";
+        var sourceKey = r.id + "|" + flank;
+        var panelId = "pw-tip-source-" + (++sourcePanelSeq);
+        var inset = document.createElement("button");
+        inset.type = "button";
+        inset.className = "pw-tip-reason-quality is-" + quality.kind;
+        inset.setAttribute("data-tip-source-for", r.id);
+        inset.setAttribute("data-tip-source-flank", flank);
+        inset.setAttribute("aria-expanded",
+          openSourceKeys[sourceKey] ? "true" : "false");
+        inset.setAttribute("aria-controls", panelId);
+        inset.setAttribute("aria-label",
+          (quality.kind === "sourced"
+            ? "Show the source for this reason"
+            : quality.kind === "draft"
+            ? "Why this reason is a draft"
+            : "About this reason's source") +
+          ": " + r.text);
+        var insetIcon = document.createElement("span");
+        insetIcon.setAttribute("aria-hidden", "true");
+        insetIcon.textContent = quality.icon + " ";
+        inset.appendChild(insetIcon);
+        inset.appendChild(document.createTextNode(quality.label));
+        var panel = document.createElement("div");
+        panel.className = "pw-tip-reason-source is-" + quality.kind;
+        panel.id = panelId;
+        panel.setAttribute("role", "note");
+        panel.setAttribute("aria-label",
+          quality.label + " — source detail for this reason");
+        var detail = document.createElement("span");
+        detail.textContent = quality.detail +
+          (quality.citation || quality.url ? " " : "");
+        panel.appendChild(detail);
+        if (quality.citation) {
+          appendLinkedText(panel, quality.citation);
+        }
+        if (quality.url &&
+            !(quality.citation &&
+              quality.citation.indexOf(quality.url) >= 0)) {
+          if (quality.citation) {
+            panel.appendChild(document.createTextNode(" "));
+          }
+          appendLinkedText(panel, quality.url);
+        }
+        function setSourceOpen(open, pin) {
+          if (pin) {
+            if (open) openSourceKeys[sourceKey] = true;
+            else delete openSourceKeys[sourceKey];
+          }
+          row.classList.toggle("is-source-open", open);
+          inset.setAttribute("aria-expanded",
+            open ? "true" : "false");
+        }
+        if (openSourceKeys[sourceKey]) {
+          row.classList.add("is-source-open");
+        }
+        inset.addEventListener("click", function (ev) {
+          ev.stopPropagation();
+          clearTimeout(tipHideTimer);
+          setSourceOpen(!openSourceKeys[sourceKey], true);
+        });
+        inset.addEventListener("mouseenter", function () {
+          clearTimeout(tipHideTimer);
+          setSourceOpen(true, false);
+        });
+        row.addEventListener("mouseleave", function () {
+          if (!openSourceKeys[sourceKey]) {
+            setSourceOpen(false, false);
+          }
+        });
+        inset.addEventListener("focus", function () {
+          clearTimeout(tipHideTimer);
+          setSourceOpen(true, false);
+        });
+        row.addEventListener("focusout", function (ev) {
+          if (!openSourceKeys[sourceKey] &&
+              !(ev.relatedTarget &&
+                row.contains(ev.relatedTarget))) {
+            setSourceOpen(false, false);
+          }
+        });
+        row.addEventListener("keydown", function (ev) {
+          if (ev.key === "Escape" &&
+              row.classList.contains("is-source-open")) {
+            ev.stopPropagation();
+            setSourceOpen(false, true);
+            inset.focus();
+          }
+        });
+        row.appendChild(b);
+        row.appendChild(inset);
+        row.appendChild(panel);
+        list.appendChild(row);
       });
     });
     wrap.appendChild(list);
@@ -2321,13 +2595,25 @@ function render(container, topic, topicId, state, opts) {
     if (!tipState || tip.hidden) return false;
     var oldList = tipSlot.querySelector(".pw-tip-reasons-list");
     var scrollTop = oldList ? oldList.scrollTop : 0;
-    var focusId = document.activeElement && tip.contains(document.activeElement)
-      ? document.activeElement.getAttribute("data-tip-reason-id") : null;
+    var active = document.activeElement &&
+      tip.contains(document.activeElement)
+      ? document.activeElement : null;
+    var focusId = active
+      ? active.getAttribute("data-tip-reason-id") : null;
+    var focusSourceId = active
+      ? active.getAttribute("data-tip-source-for") : null;
+    var focusFlank = active
+      ? active.getAttribute("data-tip-source-flank") : null;
     buildTipReasons();
     var list = tipSlot.querySelector(".pw-tip-reasons-list");
     if (list) list.scrollTop = scrollTop;
-    if (focusId && list) {
-      var next = list.querySelector('[data-tip-reason-id="' + focusId + '"]');
+    if (list && (focusId || focusSourceId)) {
+      var next = focusSourceId
+        ? list.querySelector('[data-tip-source-for="' +
+            focusSourceId + '"][data-tip-source-flank="' +
+            focusFlank + '"]')
+        : list.querySelector(
+            '[data-tip-reason-id="' + focusId + '"]');
       if (next) next.focus();
     }
     return true;
@@ -2582,6 +2868,8 @@ function render(container, topic, topicId, state, opts) {
 window.SXPlacardWidget = {
   SKINS: SKINS,
   loadSkin: loadSkin,
+  loadCitations: loadCitations,
+  reasonQuality: reasonQuality,
   collectTopics: collectTopics,
   findTopic: findTopic,
   mount: mount,

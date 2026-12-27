@@ -92,6 +92,13 @@ RewriteRule ^mcp/(?:oauth/)?(authorize|token|register|room)/?$ /mcp-server/mcp.p
 RewriteRule ^mcp/room\.php$ /mcp-server/mcp.php?route=room [L,QSA]
 RewriteRule ^\.well-known/(oauth-protected-resource|oauth-authorization-server|openid-configuration)(/mcp(/oauth)?)?/?$ /mcp-server/mcp.php?route=.well-known/$1$2 [L,QSA]
 
+# Shareable session artifact (Jason, 2026-12-27): a hosted page
+# under the map's subdirectory, /<map>/sessions/<hash>.html, with
+# a 128-bit random hash filename. Bytes live outside the docroot
+# in capades-data (deploy-preserved; session-artifact.php) and
+# session-page.php serves them so revoke/expiry bite immediately.
+RewriteRule ^([a-z]+capades)/sessions/([0-9a-f]{32})\.html$ /mcp-server/session-page.php?map=$1&hash=$2 [L]
+
 RewriteRule ^favicon\.ico$ /hosted/favicon.ico [L]
 RewriteRule ^app/?$ /hosted/app.html [L]
 RewriteRule ^companion/?$ /hosted/companion.html [L]

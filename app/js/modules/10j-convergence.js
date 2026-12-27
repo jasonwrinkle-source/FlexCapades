@@ -62,6 +62,7 @@
             carryover: null, followThrough: {},
             charterConfirmed: false, captions: false,
             closeProposed: null, closeConfirmed: false,
+            sessionArtifact: null,
             repairOpen: false, privateChannel: null, decreeDecided: null };
         try {
             var raw = sxLocalStore().get(storeKey(s));
@@ -215,6 +216,140 @@
             "with you</strong> — pick where they live; nothing is " +
             'sent anywhere.</p><div class="safety-row">' + links +
             "</div>";
+    }
+
+    /* Carryover resurfacing (Jason, 2026-12-27): packets are
+       indexed by the exact set of people, not the room code,
+       so the next session with the same people finds them.
+       Veiled seats are never named or keyed; console-only
+       seats are not people. Identity is profile UUID where
+       known, else display name. */
+    var CARRYOVER_INDEX_KEY = "sx_carryover_by_people_v1";
+    function carryoverPeople(s) {
+        var seen = {}, out = [];
+        Object.keys((s && s.members) || {}).forEach(function (id) {
+            var m = s.members[id];
+            if (!m || !m.admitted || m.veil || m.consoleOnly) return;
+            var pid = String(m.profileUuid || m.name || "")
+                .trim().toLowerCase();
+            if (!pid || seen[pid]) return;
+            seen[pid] = true;
+            out.push({ id: pid, name: String(m.name || "Guest") });
+        });
+        return out;
+    }
+    function carryoverIndex() {
+        try {
+            var raw = sxLocalStore().get(CARRYOVER_INDEX_KEY);
+            var idx = raw ? JSON.parse(raw) : {};
+            return (idx && typeof idx === "object") ? idx : {};
+        } catch (e) { return {}; }
+    }
+    function saveCarryoverPacket(packet) {
+        if (!packet || !packet.people_key) return false;
+        var idx = carryoverIndex(), now = Date.now();
+        Object.keys(idx).forEach(function (k) {
+            var pk = idx[k];
+            if (!pk || pk.revoked || now >= pk.expires_at) {
+                delete idx[k];
+            }
+        });
+        idx[packet.people_key] = packet;
+        try {
+            sxLocalStore().set(CARRYOVER_INDEX_KEY,
+                JSON.stringify(idx));
+            return true;
+        } catch (e) { return false; }
+    }
+    /* Approved recap for Sage's opening prompt, or "".
+       Exact-people match only (see 10h7 recapLines):
+       expired, revoked, subset, and newcomer rooms get
+       silence, never another group's words. */
+    function carryoverRecapText(s) {
+        var cg = typeof window !== "undefined" &&
+            window.__SX_GROUP_CARRYOVER;
+        if (!cg || !cg.recapLines) return "";
+        var people = carryoverPeople(s);
+        if (!people.length) return "";
+        var packet = carryoverIndex()[cg.peopleKey(
+            people.map(function (x) { return x.id; }))];
+        var lines = cg.recapLines(packet,
+            people.map(function (x) { return x.id; }));
+        if (!lines.length) return "";
+        return "\n\nLAST TIME WITH THESE PEOPLE (carryover "
+            + "recap, participant-approved words from the "
+            + "previous session with exactly this group; "
+            + "open by briefly recapping where you left off "
+            + "in plain words, then take up a parked "
+            + "question or commitment before new ground; "
+            + "never treat this as a transcript or infer "
+            + "feelings from it):\n"
+            + lines.map(function (l) {
+                return "- " + l; }).join("\n");
+    }
+    /* Shareable session artifact (Jason, 2026-12-27):
+       host-only publish section in close-out. Consent is
+       ticked fresh per publish and never persisted: one box
+       per nameable participant means "name them — they
+       agreed to be named on a public link"; unticked stays
+       aggregate. Plus the host's own explicit opt-in. The
+       server re-validates everything fail-closed. */
+    function sessionArtifactHtml(s, st, ctx) {
+        if (s.role !== "host") return "";
+        var sa = typeof window !== "undefined" && window.SX &&
+            window.SX.sxSessionArtifact;
+        if (!sa) return "";
+        var blocker = sa.publishBlocker(s, ctx.skin || null);
+        var head = '<div data-conv-session-artifact>' +
+            '<p class="safety-hint"><strong>Share this '
+            + 'session</strong> — a hosted page under this '
+            + "map's subdirectory with playback, common "
+            + 'ground, and the open question. Anyone with '
+            + 'the link can read it; it is not listed or '
+            + 'indexed, and you can revoke it any time.</p>';
+        if (blocker) {
+            return head + '<p class="safety-hint">'
+                + esc(blocker) + "</p></div>";
+        }
+        var live = st.sessionArtifact;
+        var liveHtml = "";
+        if (live && live.url) {
+            liveHtml = '<p class="safety-hint">Published: '
+                + '<a href="' + esc(live.url)
+                + '" target="_blank" rel="noopener noreferrer">'
+                + esc(live.url) + "</a>"
+                + (live.expires_at ? " · expires "
+                    + esc(new Date(live.expires_at * 1000)
+                        .toLocaleDateString()) : "")
+                + '</p><div class="safety-row">'
+                + '<button type="button" class="action-btn" '
+                + 'data-conv-session-revoke>Revoke this page'
+                + "</button></div>";
+        }
+        var boxes = sa.namedCandidates(s).map(function (c) {
+            return '<label class="safety-pre-item">'
+                + '<input type="checkbox" '
+                + 'data-conv-session-consent="'
+                + esc(c.seatId) + '"> <span>Name '
+                + esc(c.name)
+                + (c.isHost ? " (you, the host)" : "")
+                + " — they agreed to be named on a public "
+                + "link</span></label>";
+        }).join("");
+        return head + liveHtml + boxes
+            + '<label class="safety-pre-item">'
+            + '<input type="checkbox" '
+            + 'data-conv-session-optin> <span>I opt in to '
+            + 'publishing this session page, knowing anyone '
+            + 'with the link can read it. Veiled and '
+            + 'unnamed people stay aggregate; nothing '
+            + 'private rides along.</span></label>'
+            + '<div class="safety-row">'
+            + '<button type="button" class="action-btn" '
+            + 'data-conv-session-publish>'
+            + (live && live.url ? "Republish (new link, "
+                + "old page deleted)" : "Publish session page")
+            + "</button></div></div>";
     }
     function panelHtml(s, ctx) {
         ctx = ctx || {};
@@ -384,13 +519,23 @@
             "to answer; agents see them next time they " +
             "connect or check mail, no push to offline " +
             'agents.">Next meeting</strong></p>' +
+            /* Return trigger (Jason, 2026-12-27): a date is
+               the weakest reason to return. What actually
+               happened since — answered, rated, recap —
+               waits in Session instead; no reminders. */
+            '<p class="safety-hint">A date is optional. If a ' +
+            "parked question gets answered, a partner rates " +
+            "more, or a recap is ready, it will be waiting " +
+            "in Session when you return — no reminders " +
+            "sent.</p>" +
             narrativeHtml(s, st) +
             '<div class="safety-row"><button type="button" ' +
             'class="action-btn" data-conv-carryover-save>' +
             "Save carryover for next time</button>" +
             '<button type="button" class="action-btn" ' +
             'data-conv-carryover-open>Open carryover</button>' +
-            "</div>" + carry});
+            "</div>" + sessionArtifactHtml(s, st, ctx) +
+            carry});
         return '<div data-conv-panel>' + modeChip + closePrompt +
             repair + parkedVisible + closeout +
             (st.decreeDecided && icsFor(st.decreeDecided)
@@ -486,16 +631,122 @@
                     text: t, approved: true }); });
             var cg = typeof window !== "undefined" &&
                 window.__SX_GROUP_CARRYOVER;
+            var people = carryoverPeople(s);
+            var hostName = people.length ? people[0].name
+                : "Host";
+            items.forEach(function (i) {
+                i.author_seat = hostName;
+                i.approved_by = [hostName];
+                i.parties = i.kind === "agreement"
+                    ? [hostName]
+                    : people.map(function (x) {
+                        return x.name; });
+                delete i.approved;
+            });
             try {
-                st.carryover = cg ? cg.createPacket(
-                    { items: items }) : { items: items };
+                st.carryover = cg && people.length
+                    ? cg.createPacket({
+                        room_code: s.code || "",
+                        participants: people.map(function (x) {
+                            return x.name; }),
+                        people_ids: people.map(function (x) {
+                            return x.id; }),
+                        items: items })
+                    : { items: items };
             } catch (e) { st.carryover = { items: items }; }
+            var indexed = saveCarryoverPacket(st.carryover);
             saveState(s); render();
-            say("Carryover saved on this device for next time.");
+            say(indexed
+                ? "Carryover saved — Sage will recap it "
+                    + "next time these same people meet."
+                : "Carryover saved on this device for "
+                    + "next time.");
         } else if (action === "carryover-open") {
             render();
             say(st.carryover ? "Carryover is open in Close-out."
                 : "No carryover saved yet.");
+        } else if (action === "session-publish"
+                || action === "session-revoke") {
+            var sa2 = typeof window !== "undefined" &&
+                window.SX && window.SX.sxSessionArtifact;
+            if (!sa2 || !ctx.post || !ctx.mcp
+                    || !ctx.mcp.bindingId
+                    || !ctx.mcp.hostSecret) {
+                say("Publishing needs the host phone's room "
+                    + "connection to the server; connect Sage "
+                    + "or reopen the room first.", true);
+                return;
+            }
+            if (action === "session-revoke") {
+                var live2 = st.sessionArtifact || {};
+                ctx.post({ action: "host_session_revoke",
+                    binding_id: ctx.mcp.bindingId,
+                    room_id: ctx.mcp.bindingId,
+                    host_secret: ctx.mcp.hostSecret,
+                    map: live2.map || null,
+                    hash: live2.hash || null })
+                .then(function (res) {
+                    if (res && !res.error) {
+                        st.sessionArtifact = null;
+                        saveState(s); render();
+                        say("Session page revoked — the link "
+                            + "is dead.");
+                    } else {
+                        say("Revoke did not land: "
+                            + ((res && (res.error_description
+                                || res.error))
+                                || "no readable reply"), true);
+                    }
+                }).catch(function () {
+                    say("Revoke did not reach the server; "
+                        + "the page is still live.", true);
+                });
+                return;
+            }
+            var consent = {}, namedIds = [];
+            if (card) {
+                card.querySelectorAll(
+                    "[data-conv-session-consent]")
+                .forEach(function (box) {
+                    if (box.checked) {
+                        var seatId = box.getAttribute(
+                            "data-conv-session-consent");
+                        consent[seatId] = true;
+                        namedIds.push(seatId);
+                    }
+                });
+            }
+            var optin = card && card.querySelector(
+                "[data-conv-session-optin]");
+            var built = sa2.buildPayload(s, {
+                skin: ctx.skin || null,
+                hostOptIn: !!(optin && optin.checked),
+                consent: consent, namedIds: namedIds,
+                closeout: closeOutData(s, st) });
+            if (!built.ok) { say(built.error, true); return; }
+            ctx.post({ action: "host_session_publish",
+                binding_id: ctx.mcp.bindingId,
+                room_id: ctx.mcp.bindingId,
+                host_secret: ctx.mcp.hostSecret,
+                session_artifact: built.payload })
+            .then(function (res) {
+                var art = res && res.session_artifact;
+                if (art && art.url) {
+                    st.sessionArtifact = art;
+                    saveState(s); render();
+                    say("Published: " + art.url
+                        + " — anyone with the link can read "
+                        + "it; revoke any time from Close-out.");
+                } else {
+                    say("Publish refused: "
+                        + ((res && (res.error_description
+                            || res.error))
+                            || "no readable reply"), true);
+                }
+            }).catch(function () {
+                say("Publish did not reach the server; "
+                    + "nothing was published.", true);
+            });
         } else if (action === "follow") {
             var id = el.getAttribute("data-conv-follow");
             st.followThrough[id] = !st.followThrough[id];
@@ -584,7 +835,10 @@
         lostAction: lostAction, closureSignals: closureSignals,
         closureProposal: closureProposal, closeOutData: closeOutData,
         panelHtml: panelHtml, handle: handle, icsFor: icsFor,
-        loadState: loadState, consentRemembered: consentRemembered,
+        loadState: loadState, carryoverPeople: carryoverPeople,
+        carryoverRecapText: carryoverRecapText,
+        saveCarryoverPacket: saveCarryoverPacket,
+        consentRemembered: consentRemembered,
         setConsentRemembered: setConsentRemembered };
     if (typeof window !== "undefined") {
         window.SX = window.SX || {};

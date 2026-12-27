@@ -301,7 +301,8 @@
              window.SX.sxConvergence
                 ? window.SX.sxConvergence.panelHtml(s,
                     { isFacilitator: isBreakoutFacilitator(s),
-                      canControlMode: canControlRoom(s) })
+                      canControlMode: canControlRoom(s),
+                      skin: roomSkin(s) })
                 : "") + '</div>';
     }
 

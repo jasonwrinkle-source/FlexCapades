@@ -1197,7 +1197,7 @@
                     t.getAttribute("data-doorbell-sig") || "dismissed";
                 renderLive(true);
             }],
-            ["[data-conv-misheard],[data-conv-private-channel],[data-conv-mode],[data-conv-changed],[data-conv-carryover-save],[data-conv-carryover-open],[data-conv-follow],[data-conv-charter-confirm],[data-conv-charter-clear],[data-conv-captions-toggle],[data-conv-evidence-btn],[data-conv-decided-set],[data-conv-propose-close],[data-conv-close-confirm],[data-conv-close-decline],[data-group-repair-step],[data-group-repair-let-go]", function (ev, t) {
+            ["[data-conv-misheard],[data-conv-private-channel],[data-conv-mode],[data-conv-changed],[data-conv-carryover-save],[data-conv-carryover-open],[data-conv-follow],[data-conv-charter-confirm],[data-conv-charter-clear],[data-conv-captions-toggle],[data-conv-evidence-btn],[data-conv-decided-set],[data-conv-propose-close],[data-conv-close-confirm],[data-conv-close-decline],[data-conv-session-publish],[data-conv-session-revoke],[data-group-repair-step],[data-group-repair-let-go]", function (ev, t) {
                 var convAction = t.hasAttribute("data-conv-misheard") ? "misheard"
                     : t.hasAttribute("data-conv-private-channel") ? "private-channel"
                     : t.hasAttribute("data-conv-mode") ? "mode"
@@ -1213,6 +1213,8 @@
                     : t.hasAttribute("data-conv-propose-close") ? "propose-close"
                     : t.hasAttribute("data-conv-close-confirm") ? "close-confirm"
                     : t.hasAttribute("data-conv-close-decline") ? "close-decline"
+                    : t.hasAttribute("data-conv-session-publish") ? "session-publish"
+                    : t.hasAttribute("data-conv-session-revoke") ? "session-revoke"
                     : t.hasAttribute("data-group-repair-step") ? "repair-step"
                     : "repair-let-go";
                 if (typeof window !== "undefined" && window.SX &&
@@ -1222,7 +1224,17 @@
                             canControlMode: !!(ui.session &&
                                 canControlRoom(ui.session)),
                             render: function () { renderLive(true); },
-                            sendComment: sendRoomComment });
+                            sendComment: sendRoomComment,
+                            post: mcpPost,
+                            mcp: ui.mcp ? {
+                                bindingId: ui.mcp.bindingId,
+                                hostSecret: ui.mcp.hostSecret
+                            } : null,
+                            skin: (ui.session && ui.session.agenda
+                                && ui.session.agenda.skin)
+                                || (ui.session && ui.session.info
+                                    && ui.session.info.skin)
+                                || null });
                 }
             }],
             ["[data-lg-cong-create],[data-lg-group-create],[data-lg-join],[data-lg-surface],[data-lg-optin],[data-lg-leave],[data-lg-share],[data-lg-vote],[data-lg-culminate],[data-lg-park],[data-lg-agent-invite],[data-lg-flag],[data-lg-cong-rename-save],[data-lg-reconvene],[data-lg-share-default]", function (ev, t) {

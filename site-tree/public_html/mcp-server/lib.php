@@ -25,6 +25,7 @@ require_once __DIR__ . '/pulse-signal.php';
 require_once __DIR__ . '/flow-ledger.php';
 require_once __DIR__ . '/breakout-decision.php';
 require_once __DIR__ . '/carryover.php';
+require_once __DIR__ . '/session-artifact.php';
 require_once __DIR__ . '/life-groups.php';
 require_once __DIR__ . '/sage-protocol.php';
 
