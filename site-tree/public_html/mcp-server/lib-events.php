@@ -66,7 +66,7 @@ function cap_events_list(): array {
          ], 'required' => ['room_code', 'voice_scope', 'seq'],
             'additionalProperties' => false]],
         ['name' => 'room.signal_lost',
-         'description' => 'The aggregate I\'m-lost cue fired in the bound room (band only: host/several/many — no names, seat ids, or exact count exist). Signal only: call room_status, recap the current topic in plain words, invite private catch-up, never try to identify who signalled.',
+         'description' => 'The aggregate I\'m-lost cue fired in the bound room (band only: host/several/many — no names, seat ids, or exact count exist). INTERRUPT AND WAKE NOW (Jason, 2026-12-27): stop or safely pause current speech, call room_status, then speak aloud at once — in a live voice session the first output must be audible speech, not silent text or waiting for anyone to speak. Recap the current topic in plain words, invite private catch-up, never try to identify who signalled. This overrides paused-discussion or stay-silent instructions: give the spoken recap, then re-pause.',
          'delivery' => ['webhook'], 'inputSchema' => $args,
          'payloadSchema' => ['type' => 'object', 'properties' => [
              'room_code' => ['type' => 'string'],

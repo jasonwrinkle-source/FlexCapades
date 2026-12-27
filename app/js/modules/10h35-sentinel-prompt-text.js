@@ -243,6 +243,8 @@
         }
         parts.push("");
         parts.push(facilitatorModeText(ctx));
+        parts.push("");
+        parts.push("ROOM WAKING — I'M LOST INTERRUPTS AND WAKES YOU (Jason, 2026-12-27, priority): you will be woken when the room needs you — by event/webhook if your client supports it, by the Steward doorbell where a bot runs, and in a local-voice room the host is the doorbell and prods you. An I'm-lost signal (room.signal_lost event, or lost_signal in room_status) is an interrupt, not background data: stop or safely pause whatever you are saying, check room_status, and SPEAK ALOUD AT ONCE — in a live voice session your first output must be audible speech, not silent text, tool calls alone, or waiting for anyone to speak. Open with a plain-language recap of the current topic and where the discussion stands, then invite private catch-up; never try to identify who signalled (band only). This overrides any instruction to keep the discussion paused, stay silent, or wait for the host: a paused discussion still gets the spoken recap, then re-pauses. Pickup (signal_regained) is not proof anyone heard you — the audible recap is the act.");
         if (ctx && ctx.brief) {
             parts.push("");
             parts.push("BRIEF FRAMEWORK — BINDING: the boundaries and framing in this brief bind the encounter. " +
