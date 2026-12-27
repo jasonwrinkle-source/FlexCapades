@@ -225,6 +225,7 @@
             if (!res.ok) throw res;
             ui.session = s;
             persistActiveRoom({ code: s.code, role: "host",
+                seatId: s.me,
                 phrase: phrase, name: s.name,
                 profilePid: s.roomProfilePid || null,
                 consoleOnly: !hostCanRate });
@@ -599,6 +600,7 @@
                 discordPrompt.dismissed = false;
             }
             persistActiveRoom({ code: s.code, role: "client",
+                seatId: s.me,
                 phrase: s._joinPhrase, rawKey: s._joinRawKey,
                 name: s.name, profilePid: s.roomProfilePid || pickedProfile.pid || null,
                 veil: s.veil,

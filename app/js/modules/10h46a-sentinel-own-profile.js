@@ -278,11 +278,46 @@
         } catch (e) { return {}; }
     }
     function seatIdFor(role, roomCode, identity) {
-        var who = (identity && (identity.uuid || identity.pid)) || "guest";
-        var key = String(roomCode || "") + "|" + who;
+        var code = String(roomCode || "");
         var store = roomSeatStore();
+        if (role === "host") {
+            /* Host seat identity belongs to the room itself, never
+               to whichever profile was active before vs after refresh
+               (m119). Keying by profile/guest caused a refresh after
+               profile load to mint a second host-* seat that relay.php
+               rejected with 403 on door/info/focus. */
+            var hostKey = code + "|host";
+            if (store[hostKey]) return { id: store[hostKey], resumed: true };
+            var prefix = code + "|";
+            var legacyId = null;
+            if (typeof store[prefix + "guest"] === "string" &&
+                /^host-[A-Za-z0-9-]+$/.test(store[prefix + "guest"])) {
+                legacyId = store[prefix + "guest"];
+            } else {
+                var keys = Object.keys(store);
+                for (var i = 0; i < keys.length; i++) {
+                    if (keys[i].indexOf(prefix) === 0 &&
+                        typeof store[keys[i]] === "string" &&
+                        /^host-[A-Za-z0-9-]+$/.test(store[keys[i]])) {
+                        legacyId = store[keys[i]];
+                        break;
+                    }
+                }
+            }
+            if (legacyId) {
+                store[hostKey] = legacyId;
+                try { sxLocalStore().set("sxRoomSeats", JSON.stringify(store)); } catch (e) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("10h-sentinel-room.js:6674", e); }
+                return { id: legacyId, resumed: true };
+            }
+            var hid = randId("host");
+            store[hostKey] = hid;
+            try { sxLocalStore().set("sxRoomSeats", JSON.stringify(store)); } catch (e) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("10h-sentinel-room.js:6674", e); }
+            return { id: hid, resumed: false };
+        }
+        var who = (identity && (identity.uuid || identity.pid)) || "guest";
+        var key = code + "|" + who;
         if (store[key]) return { id: store[key], resumed: true };
-        var id = randId(role === "host" ? "host" : "guest");
+        var id = randId("guest");
         store[key] = id;
         try { sxLocalStore().set("sxRoomSeats", JSON.stringify(store)); } catch (e) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("10h-sentinel-room.js:6674", e); }
         return { id: id, resumed: false };
@@ -303,6 +338,7 @@
             sxLocalStore().set(ACTIVE_ROOM_KEY, JSON.stringify({
                 v: 1, code: String(rec.code).toUpperCase(),
                 role: rec.role === "host" ? "host" : "client",
+                seatId: (typeof rec.seatId === "string" && rec.seatId) ? rec.seatId : null,
                 phrase: rec.phrase || null, rawKey: rec.rawKey || null,
                 name: rec.name || "", profilePid: rec.profilePid || null,
                 consoleOnly: rec.consoleOnly === true,
