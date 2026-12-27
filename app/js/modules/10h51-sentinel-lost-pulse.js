@@ -65,6 +65,11 @@
         if (now - lastCueAt < cooldownMs) return false;
         if (hostDirect) s.hostLostCueAt = now;
         else s.lostCueAt = now;
+        s._localLostAt = now;
+        s._localLostBand = hostDirect && count === 1
+            ? "host" : (count >= 6 ? "many" : "several");
+        s._localLostSeq = (s._localLostSeq || 0) + 1;
+        s._doorbellDismissedSig = "";
         s._lostSeats = {};
         if (!hostDirect) {
             status("Several participants signalled they are lost — " +
@@ -317,6 +322,8 @@
         if (now - (s.pulseCueAt || 0) < PULSE_CUE_COOLDOWN_MS) return;
         s.pulseCueAt = now;
         s.pulseCue = cues;
+        s._localPulseSeq = (s._localPulseSeq || 0) + 1;
+        s._doorbellDismissedSig = "";
         var words = Object.keys(cues).map(function (key) {
             if (key === "depth") return "desired depth is " +
                 (cues.depth.direction === "too_deep"

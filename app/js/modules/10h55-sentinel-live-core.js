@@ -268,6 +268,12 @@
                 : null,
             discordInvite: ui._discordInvite
                 ? ui._discordInvite.url : null,
+            doorbell: [s.lostCueAt || 0, s.hostLostCueAt || 0,
+                s._localLostAt || 0, s._localLostSeq || 0,
+                s.pulseCueAt || 0, s._localPulseSeq || 0,
+                s._doorbellDismissedSig || "",
+                s._doorbellStateJson || "",
+                (s.floor && s.floor.holder && s.floor.holder.seatId) || ""],
             share: s.share, veil: !!s.veil,
             waitingReason: s.waitingReason || null,
             door: s.doorState ? s.doorState.roomCap : null,

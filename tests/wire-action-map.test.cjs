@@ -87,6 +87,8 @@ const EXPECTED = [
   "[data-room-mcp-stop]",
   "[data-room-private-catchup]",
   "[data-room-im-lost]",
+  "[data-room-doorbell-copy]",
+  "[data-room-doorbell-dismiss]",
   "[data-conv-misheard],[data-conv-private-channel],[data-conv-mode],[data-conv-changed],[data-conv-carryover-save],[data-conv-carryover-open],[data-conv-follow],[data-conv-charter-confirm],[data-conv-charter-clear],[data-conv-captions-toggle],[data-conv-evidence-btn],[data-conv-decided-set],[data-conv-propose-close],[data-conv-close-confirm],[data-conv-close-decline],[data-group-repair-step],[data-group-repair-let-go]",
   "[data-lg-cong-create],[data-lg-group-create],[data-lg-join],[data-lg-surface],[data-lg-optin],[data-lg-leave],[data-lg-share],[data-lg-vote],[data-lg-culminate],[data-lg-park],[data-lg-agent-invite],[data-lg-flag],[data-lg-cong-rename-save],[data-lg-reconvene],[data-lg-share-default]",
   "[data-av-hide],[data-av-swap],[data-av-fullscreen],[data-av-fullscreen-close]",

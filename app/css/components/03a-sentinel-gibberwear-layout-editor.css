@@ -473,3 +473,19 @@ body.sx-room-guest-focus #sxSentinelRoom{grid-column:1/-1}
 [data-room-voice-setup-hint]{color:var(--muted);font-size:.92em}
 @media (max-width:760px){[data-room-voice-services]{grid-template-columns:minmax(0,1fr)}}
 #sxSentinelRoom [data-room-host-live-strip] .safety-row{gap:4px}
+/* Host-as-doorbell unmissable signal banner (m134/m135, Jason 2026-12-27):
+   local-voice rooms have no bot, so the host phone IS the doorbell.
+   Spans full width at the top of the host live strip with high-contrast
+   alert styling and large mobile tap targets. */
+#sxSentinelRoom [data-room-host-live-strip]>[data-room-host-signal-banner],
+#sxSentinelRoom [data-room-subgroup-live-strip]>[data-room-host-signal-banner]{grid-column:1/-1;width:100%;box-sizing:border-box}
+[data-room-host-signal-banner]{border:2px solid #f59e0b;border-radius:12px;padding:10px 12px;margin:0 0 8px 0;background:linear-gradient(135deg,rgba(245,158,11,.22),rgba(239,68,68,.14));box-shadow:0 0 0 2px rgba(245,158,11,.22),0 6px 18px rgba(0,0,0,.18);color:var(--ink)}
+[data-room-host-signal-head]{display:flex;align-items:center;gap:8px;font-size:1.05em;font-weight:800;line-height:1.25;margin:0 0 4px 0}
+[data-room-host-signal-dot]{width:12px;height:12px;border-radius:50%;background:#ef4444;box-shadow:0 0 0 4px rgba(239,68,68,.35);flex:0 0 auto;animation:sxDoorbellPulse 1.4s ease-in-out infinite}
+@keyframes sxDoorbellPulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.22);opacity:.72}}
+@media (prefers-reduced-motion:reduce){[data-room-host-signal-dot]{animation:none}}
+[data-room-host-signal-sub]{font-size:.92em;margin:0 0 6px 0;opacity:.92}
+[data-room-host-signal-list]{display:flex;flex-wrap:wrap;gap:6px;list-style:none;margin:0 0 8px 0;padding:0}
+[data-room-host-signal-list] li{padding:4px 9px;border-radius:999px;font-size:.92em;font-weight:700;background:rgba(245,158,11,.26);border:1px solid rgba(245,158,11,.7)}
+[data-room-host-signal-actions]{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+[data-room-host-signal-actions] [data-room-doorbell-copy]{font-weight:700}
