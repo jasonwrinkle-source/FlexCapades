@@ -8,9 +8,8 @@ const NEW = {
   laborcapades: ["labor", "society", 47, 109, 327],
   kincapades: ["kin", "everyday", 48, 96, 288],
   somacapades: ["soma", "everyday", 49, 101, 303],
-  topocapades: ["topo", "everyday", 54, 108, 327],,
+  topocapades: ["topo", "everyday", 54, 108, 327],
   thanacapades: ["thana", "everyday", 49, 119, 379],
-  thanacapades: { id: "thanacapades", prefix: "thana", name: "Thanacapades", desc: "mortality, grief and remembrance — fictional conversations for adults", type: "stance", cluster: "everyday" }
 };
 function topics(d) {
   const out = [];
@@ -56,4 +55,4 @@ for (const [sid, [prefix, cluster, n, poles, reasons]] of Object.entries(NEW)) {
 assert.equal(emblems, 48, "48 emblems across the five skins");
 assert.equal(fs.readdirSync(path.join(root, "app/data/skins")).filter(f => f.endsWith(".json")).length, 38, "38 skins total");
 assert.ok(catalog.includes('"topocapades", "thanacapades"'));
-console.log("PASS: four-skins integration (Labor 47/109/327 8+4, Kin 48/96/288, Soma 49/101/303, Topo 54/108/327; 48 emblems; 38 skins; Thana candidate)");
+console.log("PASS: five-skin integration (Labor 47/109/327 8+4, Kin 48/96/288, Soma 49/101/303, Topo 54/108/327; 48 emblems; 38 skins; Thana candidate)");
