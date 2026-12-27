@@ -178,6 +178,44 @@
                 "Too few shared moves to report in aggregate.") +
             "</div>";
     }
+
+    /* Commitment export (Jason, 2026-12-27): dated commitments
+       go to task/calendar programs like the .ics meeting; the
+       person chooses the destination by choosing the format.
+       A download they import where they like -- nothing is
+       sent anywhere, no obligation silently created. */
+    function commitmentExportHtml(s) {
+        var sx = typeof window !== "undefined" && window.SX;
+        if (!sx || typeof sx.sxCommitmentExportText !== "function") return "";
+        var rows = (s.structuredRecord || []).map(function (r) {
+            return { kind: r.kind, text: r.text, topic: r.topicId || "",
+                reason: r.reason || "", status: r.status, due: r.due || null,
+                at: r.at }; });
+        var open = rows.filter(function (r) {
+            return r.kind === "commitment" && r.status !== "done"; });
+        if (!open.length) return "";
+        var formats = [
+            ["ics", "commitments.ics", "text/calendar",
+             "Calendar/tasks (.ics, dated only)"],
+            ["todoist", "commitments-todoist.csv", "text/csv",
+             "Todoist (.csv)"],
+            ["markdown", "commitments.md", "text/markdown",
+             "Checklist (.md)"],
+            ["json", "commitments.json", "application/json", "JSON"]];
+        var links = formats.map(function (f) {
+            var text = sx.sxCommitmentExportText(rows, f[0]);
+            if (!text) return "";
+            return '<a class="action-btn" data-commitment-export="' + f[0] +
+                '" download="' + f[1] + '" href="data:' + f[2] +
+                ';charset=utf-8,' + encodeURIComponent(text) + '">' +
+                f[3] + "</a>";
+        }).filter(Boolean).join(" ");
+        if (!links) return "";
+        return '<p class="safety-hint"><strong>Take commitments ' +
+            "with you</strong> — pick where they live; nothing is " +
+            'sent anywhere.</p><div class="safety-row">' + links +
+            "</div>";
+    }
     function panelHtml(s, ctx) {
         ctx = ctx || {};
         var st = loadState(s);
@@ -330,6 +368,7 @@
             list(co.agreements, "None recorded yet.") +
             "<p class=\"safety-hint\"><strong>Commitments</strong></p>" +
             list(co.commitments, "None recorded yet.") +
+            commitmentExportHtml(s) +
             "<p class=\"safety-hint\"><strong>Parked questions" +
             "</strong></p>" + list(co.parked, "Queue empty.") +
             '<p class="safety-hint"><strong tabindex="0" ' +

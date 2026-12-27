@@ -495,7 +495,8 @@
             topicId: raw.topic_id || raw.topicId ? String(raw.topic_id || raw.topicId).slice(0, 64) : null,
             choice: String(raw.choice || "").replace(/\s+/g, " ").trim().slice(0, 240),
             reason: String(raw.reason || "").replace(/\s+/g, " ").trim().slice(0, 240),
-            status: ["open","done","parked","answered"].indexOf(raw.status) >= 0 ? raw.status : "open"
+            status: ["open","done","parked","answered"].indexOf(raw.status) >= 0 ? raw.status : "open",
+            due: raw.due && !isNaN(Date.parse(raw.due)) ? new Date(raw.due).toISOString() : null
         };
     }
     function recordStructuredAsHost(raw) {
@@ -514,7 +515,7 @@
             if (identity.pid && window.SX && typeof window.SX.sxRecordStructured === "function") {
                 window.SX.sxRecordStructured(identity.pid, {
                     kind: rec.kind, text: rec.text, topic: rec.topicId || "",
-                    choice: rec.choice, reason: rec.reason, status: rec.status,
+                    choice: rec.choice, reason: rec.reason, status: rec.status, due: rec.due,
                     skin: entry.skin || "", at: entry.at });
             }
         }

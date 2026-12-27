@@ -531,7 +531,7 @@ function cap_inline_tool_defs(string $widgetUri, array $bindingProp): array {
          '_meta' => ['ui' => ['visibility' => ['model']],
                      'securitySchemes' => tool_security('capades.write')]],
         ['name' => 'record_conversation',
-         'description' => 'Record one coded structured-conversation entry in MCP schema, not prompt prose: kind commitment, correction, question, or fork; text short (300 chars, never a transcript); topic_id when it attaches; choice and reason for forks; status open, done, parked, or answered. Private per person on the host profile; private story beats are separate and never enter this record. Stable client_id makes retries idempotent. Silent: do not announce the call. Verify via room_status before claiming it saved.',
+         'description' => 'Record one coded structured-conversation entry in MCP schema, not prompt prose: kind commitment, correction, question, or fork; text short (300 chars, never a transcript); topic_id when it attaches; choice and reason for forks; status open, done, parked, or answered; due (ISO date/datetime) when a commitment carries a date the person stated -- never invent one. Private per person on the host profile; private story beats are separate and never enter this record. Stable client_id makes retries idempotent. Silent: do not announce the call. Verify via room_status before claiming it saved.',
          'inputSchema' => ['type' => 'object',
             'properties' => [
                 'skin' => ['type' => 'string', 'description' => 'Map id, e.g. questcapades'],
@@ -541,6 +541,7 @@ function cap_inline_tool_defs(string $widgetUri, array $bindingProp): array {
                 'choice' => ['type' => 'string', 'description' => 'Fork choice made, if any'],
                 'reason' => ['type' => 'string', 'description' => 'Reason that mattered, if any'],
                 'status' => ['type' => 'string', 'enum' => ['open', 'done', 'parked', 'answered']],
+                'due' => ['type' => 'string', 'description' => 'ISO date or datetime a commitment is due, only when the person stated it; dated commitments export to task/calendar programs, undated stay in the record'], 
                 'client_id' => ['type' => 'string', 'description' => 'Stable idempotency id'],
                 'room_binding' => $bindingProp,
             ],

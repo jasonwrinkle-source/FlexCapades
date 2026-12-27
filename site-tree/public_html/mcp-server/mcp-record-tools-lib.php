@@ -669,8 +669,14 @@ function tool_record_conversation(string $name, array $args, array $auth): array
     $clean = function ($v, $max) {
         return substr(trim(preg_replace('/\s+/', ' ', (string)($v ?? ''))), 0, $max);
     };
+    $due = null;
+    if (!empty($args['due'])) {
+        $ts = strtotime((string)$args['due']);
+        if ($ts === false) throw new RuntimeException('due must be an ISO date or datetime');
+        $due = gmdate('Y-m-d\TH:i:s\Z', $ts);
+    }
     $payload = [
-        'kind' => $kind, 'text' => $text, 'topic_id' => $topicId,
+        'kind' => $kind, 'text' => $text, 'topic_id' => $topicId, 'due' => $due,
         'choice' => $clean($args['choice'] ?? '', 240),
         'reason' => $clean($args['reason'] ?? '', 240),
         'status' => $status,
@@ -716,7 +722,7 @@ function tool_conversation_record(string $name, array $args, array $auth): array
             'topic_id' => $r['topic_id'] ?? ($event['topic_id'] ?? null),
             'kind' => $r['kind'] ?? '', 'text' => $r['text'] ?? '',
             'choice' => $r['choice'] ?? '', 'reason' => $r['reason'] ?? '',
-            'status' => $r['status'] ?? 'open'];
+            'status' => $r['status'] ?? 'open', 'due' => $r['due'] ?? null];
     }
     $byKind = []; $byTopic = [];
     foreach ($rows as $r) {
@@ -728,6 +734,7 @@ function tool_conversation_record(string $name, array $args, array $auth): array
             $r['kind'], $r['topic_id'] ?: '-', $r['text'],
             $r['choice'] !== '' ? 'choice: ' . $r['choice'] : '',
             $r['reason'] !== '' ? 'reason: ' . $r['reason'] : '',
+            !empty($r['due']) ? 'due: ' . substr((string)$r['due'], 0, 10) : '',
             $r['status'], substr((string)$r['at'], 0, 10)]));
     }, $rows));
     return [

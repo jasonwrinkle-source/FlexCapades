@@ -116,6 +116,7 @@
                     choice: String(r.choice || "").replace(/\s+/g, " ").trim().slice(0, 240),
                     reason: String(r.reason || "").replace(/\s+/g, " ").trim().slice(0, 240),
                     status: ["open","done","parked","answered"].includes(r.status) ? r.status : "open",
+                    due: r.due && !Number.isNaN(Date.parse(r.due)) ? new Date(r.due).toISOString() : null,
                     skin: String(r.skin || "").trim().slice(0, 80),
                     offsetSec: Number.isFinite(off) && off >= 0 ? Math.min(86400, Math.round(off)) : null,
                     at: at
@@ -293,7 +294,65 @@
             return rows.map(r => [r.kind, r.topic || "-", r.text,
                 r.choice ? "choice: " + r.choice : "",
                 r.reason ? "reason: " + r.reason : "",
+                r.due ? "due: " + r.due.slice(0,10) : "",
                 r.status, r.at.slice(0,10)].filter(Boolean).join(" | ")).join("\n");
+        }
+
+        // Commitment export (Jason, 2026-12-27): dated
+        // commitments integrate with task/calendar programs
+        // like the .ics meeting export; the person chooses the
+        // destination by choosing the format. Nothing is sent
+        // anywhere -- export is a file they import where they
+        // like. Undated commitments stay in the record (and in
+        // checklist/CSV/JSON); only dated ones enter .ics.
+        function sxCommitmentRows(rows) {
+            return (Array.isArray(rows) ? rows : []).filter(r =>
+                r && r.kind === "commitment" && r.status !== "done" && r.text);
+        }
+        function sxCommitmentExportText(rows, format) {
+            const list = sxCommitmentRows(rows);
+            const escIcs = s => String(s || "").replace(/\\/g, "\\\\")
+                .replace(/;/g, "\\;").replace(/,/g, "\\,").replace(/\n/g, "\\n");
+            const stamp = d => new Date(d).toISOString()
+                .replace(/[-:]/g, "").split(".")[0] + "Z";
+            if (format === "ics") {
+                const dated = list.filter(r => r.due && !Number.isNaN(Date.parse(r.due)));
+                if (!dated.length) return "";
+                const lines = ["BEGIN:VCALENDAR", "VERSION:2.0",
+                    "PRODID:-//FlexCapades//Commitments//EN"];
+                dated.forEach((r, i) => {
+                    lines.push("BEGIN:VTODO",
+                        "UID:commitment-" + (r.at || i) + "-" + i + "@capades.io",
+                        "DTSTAMP:" + stamp(new Date()),
+                        "SUMMARY:" + escIcs(r.text),
+                        "DUE:" + stamp(r.due),
+                        "STATUS:NEEDS-ACTION");
+                    if (r.topic || r.reason) lines.push("DESCRIPTION:" +
+                        escIcs([r.topic, r.reason].filter(Boolean).join(" — ")));
+                    lines.push("END:VTODO");
+                });
+                lines.push("END:VCALENDAR");
+                return lines.join("\r\n");
+            }
+            if (format === "todoist") {
+                const q = s => '"' + String(s || "").replace(/"/g, '""') + '"';
+                const rowsCsv = [["TYPE","CONTENT","DESCRIPTION","PRIORITY","INDENT","AUTHOR","RESPONSIBLE","DATE","DATE_LANG","TIMEZONE"]];
+                list.forEach(r => rowsCsv.push(["task", r.text,
+                    [r.topic, r.reason].filter(Boolean).join(" — "), "4", "1", "", "",
+                    r.due ? r.due.slice(0, 10) : "", "en", ""]));
+                return rowsCsv.map(r => r.map(q).join(",")).join("\n");
+            }
+            if (format === "json") return JSON.stringify(list.map(r => ({
+                text: r.text, due: r.due || null, topic: r.topic || "",
+                reason: r.reason || "", status: r.status, at: r.at })), null, 2);
+            // markdown checklist, the universal paste
+            return list.map(r => "- [ ] " + r.text +
+                (r.due ? " (due " + r.due.slice(0, 10) + ")" : "") +
+                (r.topic ? " — " + r.topic : "")).join("\n");
+        }
+        function sxCommitmentExport(pid, format) {
+            const rec = pid && sxConversationHistory[pid];
+            return sxCommitmentExportText(rec && rec.structured, format);
         }
         // Comparable aggregate: counts by kind/topic only.
         function sxStructuredAggregate(pids) {
@@ -491,6 +550,8 @@
             window.SX.sxRecordStructured = sxRecordStructured;
             window.SX.sxStructuredExport = sxStructuredExport;
             window.SX.sxStructuredAggregate = sxStructuredAggregate;
+            window.SX.sxCommitmentExport = sxCommitmentExport;
+            window.SX.sxCommitmentExportText = sxCommitmentExportText;
             window.SX.sxCarriedThreads = sxCarriedThreads;
             window.SX.sxInviteWithThreads = sxInviteWithThreads;
             window.SX.sxRecordDrift = sxRecordDrift;
