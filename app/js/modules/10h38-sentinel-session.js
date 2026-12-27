@@ -1684,7 +1684,14 @@
             this._reasonOrder = Math.max(this._reasonOrder || 0,
                 Math.max.apply(null, msg.historyReasons.map(function (r) { return r.addressedOrder || 0; }).concat([0])));
         }
-        var current = fullState ? (msg.currentReasons || []) : [];
+        /* Single-current granularity (Jason 2026-12-27):
+           everything flashing at once is unhelpful. Only the
+           ONE reason being talked about now is current — its
+           pole pulses, it flashes. A batch still lands in
+           history/running list, but current/flash take only
+           the last reason; earlier ones are earlier. */
+        var current = fullState
+            ? (msg.currentReasons || []).slice(-1) : [];
         if (!fullState && msg.mode === "clear") {
             if (!msg.reasons.length) active = {};
             else msg.reasons.forEach(function (r) { delete active[reasonHighlightKey(r)]; });
@@ -1694,17 +1701,24 @@
         } else if (!fullState) {
             if (msg.mode === "replace") active = {};
             var now = Date.now();
+            var lastKey = msg.reasons.length
+                ? reasonHighlightKey(msg.reasons[msg.reasons.length - 1])
+                : null;
+            Object.keys(this._flashReasonKeys).forEach(function (k) {
+                if (k.indexOf(msg.topicId + "|") === 0) {
+                    delete this._flashReasonKeys[k];
+                }
+            }, this);
             msg.reasons.forEach(function (r) {
                 var key = reasonHighlightKey(r);
-                var was = active[key];
                 this._reasonOrder = (this._reasonOrder || 0) + 1;
                 var ref = Object.assign({}, r, { addressedOrder: this._reasonOrder });
                 active[key] = ref; history[key] = ref;
-                if (!was || was.state !== r.state) {
+                if (key === lastKey) {
                     this._flashReasonKeys[msg.topicId + "|" + key] = now + 2600;
                 }
             }, this);
-            current = msg.reasons.map(function (r) { return active[reasonHighlightKey(r)]; });
+            current = lastKey ? [active[lastKey]] : [];
         }
         var reasons = Object.keys(active).map(function (k) { return active[k]; });
         var hist = Object.keys(history).map(function (k) { return history[k]; });

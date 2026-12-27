@@ -433,6 +433,21 @@
         var transcriptFeedState = feedScrollState(
             document.querySelector(
                 "#gwTranscriptSlot [data-room-transcript-feed]"));
+        /* User scroll holds (Jason, 2026-12-27): rewriting
+           the live panel collapses its height until the
+           widget remounts, so the page scroll clamps upward
+           and slings a scrolled reader back to the blinking
+           widget on every poll-driven render. Reserve the
+           panel height through the rewrite and restore the
+           reader's exact page position after mount. */
+        var pageScrollX = (typeof window !== "undefined" &&
+            window.scrollX) || 0;
+        var pageScrollY = (typeof window !== "undefined" &&
+            window.scrollY) || 0;
+        var liveHeight = live.offsetHeight || 0;
+        if (liveHeight && live.style) {
+            live.style.minHeight = liveHeight + "px";
+        }
         live.innerHTML = consentCharterPopupHtml(s) + html;
         var respondSlotEl = document.getElementById("gwRespondSlot");
         if (respondSlotEl) respondSlotEl.innerHTML = respondHtml(s) ||
@@ -547,6 +562,39 @@
             updateClock();
             tickAgendaTimer();
         }, 1000);
+        /* Release the height reserve once layout settles,
+           restoring the reader's position if the rewrite
+           moved it (see capture above). A position the
+           reader chose after this render is never fought:
+           restore runs before the next frame paints. */
+        if (typeof window !== "undefined" &&
+            typeof window.scrollTo === "function") {
+            if (Math.abs((window.scrollY || 0) - pageScrollY) > 1) {
+                window.scrollTo(pageScrollX, pageScrollY);
+            }
+            var settledY = window.scrollY || 0;
+            var releaseReserve = function () {
+                if (live.style) live.style.minHeight = "";
+                /* Only if the reader has not moved since the
+                   render: their newest scroll always wins. */
+                if (Math.abs((window.scrollY || 0) -
+                        settledY) <= 1 &&
+                    Math.abs((window.scrollY || 0) -
+                        pageScrollY) > 1 &&
+                    ui.session === s) {
+                    window.scrollTo(pageScrollX, pageScrollY);
+                }
+            };
+            if (typeof requestAnimationFrame === "function") {
+                requestAnimationFrame(function () {
+                    requestAnimationFrame(releaseReserve);
+                });
+            } else {
+                releaseReserve();
+            }
+        } else if (live.style) {
+            live.style.minHeight = "";
+        }
 
         /* Join link text removed (Jason, 2026-12-22):
            the QR encodes it; code + key phrase are the

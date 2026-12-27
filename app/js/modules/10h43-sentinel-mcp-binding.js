@@ -303,7 +303,7 @@
             "pace from room_status.",
             "4. The host may also jump or go back directly on the host phone (veto after, set first topic); that updates the same room state, so room_status(room_binding=\"" + bindingArg + "\") then reports the new confirmed_topic_id with room_sync=confirmed. Check room_status before each topic transition and whenever synchronization is in doubt or if the in-chat widget fails to render; if confirmed_topic_id differs from your conversational topic, the host " +
                 "moved the room — follow the phones, do not overwrite or contradict the host's screen. room_sync.confirmed_topic_id is what the phones show. It also carries aggregate counts only, never names or individual ratings; weigh the silent stay/next/suggest nudge, and never name who voted which way.",
-            "5. As you discuss or prompt specific recorded reasons on the confirmed topic, call highlight_reasons before or as you take them up, with exact reason IDs/pole keys and the correct flank. Inspect its result; do not claim phones highlighted reasons until " +
+            "5. As you discuss or prompt a specific recorded reason on the confirmed topic, call highlight_reasons before or as you take it up — exactly ONE reason per call, mode=replace, the reason you are talking about right now; call again as talk moves to the next reason or pole, never batch ahead (everything flashing at once is unhelpful). Exact reason ID/pole key and the correct flank. Inspect its result; do not claim phones highlighted reasons until " +
                 "it confirms or room_status reason_sync confirms. Taps are private to each phone and never returned to you unless a person explicitly signals undiscussed picks, which arrives as an [undiscussed influential reason] comment naming only those reasons.",
             "6. Call export_receipt(room_binding=\"" + bindingArg + "\") only when a person asks for a receipt in writing in this chat. Never call it unasked, and never speak a receipt or any machine block aloud — receipts are silent written records.",
             "",
@@ -816,6 +816,19 @@
                     ((replyMode === "confidant" || replyMode === "companion")
                         ? "; this private mode rides only while the host is the only admitted person — the moment reply_mode leaves it, disregard the private how-to-respond brief above, never mention or use it with the group"
                         : "") + ").";
+            } catch (e) { /* prompt still valid without it */ }
+            // Carryover recap (Jason, 2026-12-27): approved
+            // words from the last session with exactly these
+            // people ride Sage's opening; any other group,
+            // subset, or newcomer gets silence. Whole-room
+            // only — breakouts never carry it.
+            try {
+                if (!subgroup && typeof window !== "undefined"
+                    && window.SX && window.SX.sxConvergence
+                    && window.SX.sxConvergence.carryoverRecapText) {
+                    text += window.SX.sxConvergence
+                        .carryoverRecapText(s);
+                }
             } catch (e) { /* prompt still valid without it */ }
             return text;
         }

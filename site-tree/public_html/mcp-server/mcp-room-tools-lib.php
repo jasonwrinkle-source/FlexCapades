@@ -920,7 +920,7 @@ function tool_director_steer(string $name, array $args, array $auth): array {
 function tool_highlight_reasons(string $name, array $args, array $auth): array {
     $skin = (string)($args['skin'] ?? '');
     $topicId = (string)($args['topic_id'] ?? '');
-    $mode = strtolower((string)($args['mode'] ?? 'add'));
+    $mode = strtolower((string)($args['mode'] ?? 'replace'));
     if (!in_array($mode, ['add', 'replace', 'clear'], true)) {
         throw new RuntimeException('mode must be add, replace, or clear');
     }

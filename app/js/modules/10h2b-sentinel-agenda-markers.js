@@ -107,7 +107,7 @@
     function normalizeReasonHighlights(raw) {
         raw = raw && typeof raw === "object" ? raw : {};
         var topicId = String(raw.topicId || raw.topic_id || "").trim();
-        var mode = String(raw.mode || "add").trim().toLowerCase();
+        var mode = String(raw.mode || "replace").trim().toLowerCase();
         if (!/^[A-Za-z0-9_.:-]+$/.test(topicId)) return null;
         if (["add", "replace", "clear"].indexOf(mode) < 0) return null;
         var list = Array.isArray(raw.reasons) ? raw.reasons : [];
@@ -288,7 +288,7 @@
         var body = src.slice(a + REASONS_OPEN.length, b).trim();
         var text = (src.slice(0, a) + src.slice(b + REASONS_CLOSE.length))
             .replace(/\n{3,}/g, "\n\n").trim();
-        var topicId = "", mode = "add", reasons = [], bad = false;
+        var topicId = "", mode = "replace", reasons = [], bad = false;
         body.split(/\n/).map(function (line) { return line.trim(); })
             .filter(Boolean).forEach(function (line) {
                 var fields = {};

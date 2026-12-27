@@ -438,8 +438,17 @@ window.SX.sxInit(function () {
   function keepActiveInView() {
     if (tabs.scrollWidth <= tabs.clientWidth) return;
     var active = tabs.querySelector('.profile-tab-button[aria-selected="true"], .profile-tab-button.is-active, .sx-match-tab.is-active');
-    if (active && active.scrollIntoView) {
-      try { active.scrollIntoView({ block: 'nearest', inline: 'nearest' }); } catch (e) { window.SX.sxErrLog("08-ui-wiring:702", e); }
+    if (!active || !active.getBoundingClientRect) return;
+    /* Horizontal only (Jason, 2026-12-27): scrollIntoView
+       also scrolls the PAGE vertically to the tab strip,
+       so class churn (badges/blinking) slung him back up
+       whenever he scrolled away. Move the strip itself. */
+    var strip = tabs.getBoundingClientRect();
+    var tab = active.getBoundingClientRect();
+    if (tab.left < strip.left) {
+      tabs.scrollLeft += tab.left - strip.left;
+    } else if (tab.right > strip.right) {
+      tabs.scrollLeft += tab.right - strip.right;
     }
   }
   var pending = 0;

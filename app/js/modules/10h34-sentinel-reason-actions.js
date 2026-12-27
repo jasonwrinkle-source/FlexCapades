@@ -119,13 +119,22 @@
             return true;
         }
         if (panel) {
+            /* Unchanged html: leave the DOM alone (Jason,
+               2026-12-27). Replacing the panel on every poll
+               thrashes layout under a scrolled reader and
+               drops focus; only a real change rewrites. */
+            if (panel._sxReasonHtml === html) return true;
             var wrap = document.createElement("div");
             wrap.innerHTML = html;
-            panel.replaceWith(wrap.firstElementChild);
+            var next = wrap.firstElementChild;
+            if (next) next._sxReasonHtml = html;
+            panel.replaceWith(next);
         } else {
             var widget = ui.root.querySelector("[data-room-canonical-widget]");
             if (!widget) return false;
             widget.insertAdjacentHTML("afterend", html);
+            var inserted = ui.root.querySelector("[data-room-reasons]");
+            if (inserted) inserted._sxReasonHtml = html;
         }
         return true;
     }
