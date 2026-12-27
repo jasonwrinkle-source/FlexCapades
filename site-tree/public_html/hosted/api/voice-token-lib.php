@@ -364,8 +364,8 @@ function syncDiscordChannels($db, $channels, $now) {
     foreach (array_slice($channels, 0, 100) as $ch) {
         if (!is_array($ch)) continue;
         $cid = cleanDiscordChannelId($ch['id'] ?? $ch['channel_id'] ?? null);
-        $name = substr(trim((string)($ch['name'] ?? '')), 0, 100);
-        if ($cid === null || $name === '') continue;
+        $chName = substr(trim((string)($ch['name'] ?? '')), 0, 100);
+        if ($cid === null || $chName === '') continue;
         $gid = cleanDiscordChannelId($ch['guild_id'] ?? null) ?? '';
         $gname = substr(trim((string)($ch['guild_name'] ?? '')), 0, 100);
         $kind = strtolower(trim((string)($ch['kind'] ?? 'voice'))) === 'stage'
@@ -377,7 +377,7 @@ function syncDiscordChannels($db, $channels, $now) {
         $stmt = $db->prepare('INSERT INTO voice_discord_channels
             (channel_id, guild_id, guild_name, name, kind, nsfw,
              position, category, is_default, updated_at)
-            VALUES (:cid, :gid, :gname, :name, :kind, :nsfw,
+            VALUES (:cid, :gid, :gname, :chname, :kind, :nsfw,
              :pos, :cat, :isdef, :now)
             ON CONFLICT(channel_id) DO UPDATE SET
             guild_id = excluded.guild_id,
@@ -392,7 +392,7 @@ function syncDiscordChannels($db, $channels, $now) {
         $stmt->bindValue(':cid', $cid, SQLITE3_TEXT);
         $stmt->bindValue(':gid', $gid, SQLITE3_TEXT);
         $stmt->bindValue(':gname', $gname, SQLITE3_TEXT);
-        $stmt->bindValue(':name', $name, SQLITE3_TEXT);
+        $stmt->bindValue(':chname', $chName, SQLITE3_TEXT);
         $stmt->bindValue(':kind', $kind, SQLITE3_TEXT);
         $stmt->bindValue(':nsfw', $nsfw, SQLITE3_INTEGER);
         $stmt->bindValue(':pos', $pos, SQLITE3_INTEGER);

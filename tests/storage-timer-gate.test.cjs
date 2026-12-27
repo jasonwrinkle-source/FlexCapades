@@ -38,7 +38,8 @@ const STORAGE_ALLOWLIST = {
   'app/js/modules/10h12-sentinel-arrange.js': 3,
   'app/js/scene-sentinel/01-checkin.js': 3,
   'app/js/scene-sentinel/02a-watch-journal-drawers.js': 3,
-  'app/js/shell-head.js': 8
+  'app/js/shell-head.js': 8,
+  'app/js/skin-catalog.js': 3
 };
 
 // Deliberately-raw timer references, exact counts per file. Each
@@ -68,7 +69,7 @@ const TIMER_ALLOWLIST = {
   'app/js/modules/10fb-guided-socratic-synthesis-ui.js': 1,
   'app/js/modules/10g-cast-builder-evaluate.js': 2,
   'app/js/modules/10h12-sentinel-arrange.js': 1,
-  'app/js/modules/10h15-sentinel-livekit.js': 7,
+  'app/js/modules/10h15-sentinel-livekit.js': 9,
   'app/js/modules/10h29-sentinel-reason-render.js': 1,
   'app/js/modules/10h38-sentinel-session.js': 1,
   'app/js/modules/10h40-sentinel-join.js': 1,

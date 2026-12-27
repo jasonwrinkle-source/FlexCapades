@@ -127,8 +127,10 @@ const card = { querySelector: () => null };
     "no join QR node in Session");
   assert.ok(!room.includes("data-room-qr-slot"),
     "no QR slot in host live strip");
-  assert.match(room, /Room code <strong/,
-    "typed fallback code stays once");
+  assert.match(room, /<strong style="font-size:1\.25em">' \+ esc\(s\.code\) \+ '<\/strong>/,
+    "typed fallback code stays once in host header");
+  assert.match(room, /Room <strong>' \+ esc\(s\.code\)/,
+    "guest header shows room code");
   assert.ok(!/people join with room code/.test(room),
     "MCP status no longer repeats the room code");
   assert.match(room, /Chat AI code/,

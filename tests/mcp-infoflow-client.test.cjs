@@ -9,9 +9,8 @@ const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const path = require("node:path");
 
-const modulePath = path.join(__dirname, "..", "app", "js",
-    "modules", "10h-sentinel-room.js");
-const src = fs.readFileSync(modulePath, "utf8");
+const { roomSource } = require("./helpers/family-source.cjs");
+const src = roomSource();
 
 function pin(pattern, label) {
     assert.match(src, pattern, label);
@@ -24,7 +23,7 @@ test("session state starts with no visual", () => {
 test("visual is a host-control envelope kind", () => {
     pin(/var hostControl = \["info", "door", "admit", "reject", "roster",\s*"step", "focus", "reasons", "visual"\]/,
         "hostControl includes visual");
-    pin(/case "visual":\s*(?:\/\/[^\n]*\n\s*)*this\.applyVisual\(msg\.visual \|\| msg\);/,
+    pin(/(?:case "visual":|"visual":\s*function\s*\([^)]*\)\s*\{)[\s\S]{0,200}?this\.applyVisual\(msg\.visual \|\| msg\);/,
         "apply case visual stores via applyVisual");
     pin(/Session\.prototype\.applyVisual = function \(raw\)/,
         "applyVisual exists");
@@ -113,12 +112,9 @@ test("edited visual lines stay within the 500-char law", () => {
     }
 });
 
-/* Behaviour: extract the pure validator block and run it. */
-const start = src.indexOf("var VISUAL_KINDS");
-const end = src.indexOf("/* ---------- room session ---------- */");
-assert.ok(start >= 0 && end > start, "validator block found");
-const validateVisual = new Function(
-    src.slice(start, end) + "\nreturn validateVisual;")();
+/* Behaviour: call the pure validator directly from its seam module. */
+const { validateVisual } = require(
+    "../app/js/modules/10h45-sentinel-voice-nudge-counters.js").create({});
 
 const good = {
     kind: "geometry", skin: "flexcapades", topicId: "xab0001",

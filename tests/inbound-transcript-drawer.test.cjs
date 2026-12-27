@@ -69,7 +69,7 @@ test("mobile tabs: right rail, every tab visible, no slide", () => {
 test("bridge vs Steward hearing state distinguished", () => {
   assert.match(room, /function stewardWorkerPresent\(s\)/);
   assert.match(room,
-    /Steward hearing group voice; Veiled anonymous \(chat Sage bridge off\)/);
+    /LiveKit Steward hearing group voice; Veiled anonymous \(LiveKit Sage bridge off\)/);
   assert.doesNotMatch(room,
     /Facilitator not hearing group voice yet/);
 });

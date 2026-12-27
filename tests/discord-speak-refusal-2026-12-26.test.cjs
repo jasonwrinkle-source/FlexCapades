@@ -26,7 +26,7 @@ assert(setup.includes("local Discord bot"));
 const sync = read("site-tree/public_html/mcp-server/lib-rooms-sync.php");
 assert(sync.includes("function cap_discord_speech_queue"));
 assert(sync.includes("'speech_queue'"), "queue on assignment row");
-assert(sync.includes("'rejection_reason' => $rejReason"));
+assert(sync.includes("'rejection_reason' => $isRejected ? $rejReason : null"));
 assert(sync.includes("'rejection_reason' => $latestReason"));
 assert(sync.includes("host device rejected the speech: "));
 assert(sync.includes("queued_for_discord_bot"));

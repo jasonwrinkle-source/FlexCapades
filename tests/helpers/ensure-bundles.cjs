@@ -43,7 +43,8 @@ if (missing()) {
     }
     try {
         if (missing()) {
-            execFileSync("python3", ["app/data/build-bundle.py"],
+            const { pythonBin } = require("./shared.cjs");
+            execFileSync(pythonBin(), ["app/data/build-bundle.py"],
                          { cwd: ROOT, stdio: "inherit" });
         }
     } finally {

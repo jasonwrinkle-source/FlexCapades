@@ -147,7 +147,8 @@ const t0 = 2000000;
 const core = read("app/js/modules/05b0b-prompt-core.js");
 assert.match(core, /restate that reason in their own words first/);
 assert.match(core, /no one is scored for sincerity/);
-const room = read("app/js/modules/10h-sentinel-room.js");
+const { roomSource, mcpLibSource, mcpEndpointSource } = require("./helpers/family-source.cjs");
+const room = roomSource();
 for (const needle of ["data-room-steelman-offered",
   "data-room-steelman-completed", "markSteelman", "recordReasonsDiscussed",
   "data-room-followup-schedule", "data-room-followup-consent",
@@ -155,14 +156,10 @@ for (const needle of ["data-room-steelman-offered",
   "DEFERENCE:", "PACE:", "STEELMAN IN THE ROOM"]) {
   assert.ok(room.includes(needle), "sentinel wiring has " + needle);
 }
-/* Phase 2 slice D: lib.php seams (oauth/rooms/ratings) read as one. */
-const lib = read("site-tree/public_html/mcp-server/lib.php")
-    + "\n" + read("site-tree/public_html/mcp-server/lib-oauth.php")
-    + "\n" + read("site-tree/public_html/mcp-server/lib-rooms.php")
-    + "\n" + read("site-tree/public_html/mcp-server/lib-ratings.php");
+const lib = mcpLibSource();
 assert.ok(lib.includes("$clean['steelman']['by_topic']"),
   "mcp whitelist vanilla-filters steelman topics");
-const mcp = read("site-tree/public_html/mcp-server/mcp.php");
+const mcp = mcpEndpointSource();
 for (const needle of ["Steelman: offered", "Deference pattern",
   "never an accusation", "Pace: "]) {
   assert.ok(mcp.includes(needle), "room_status text has " + needle);

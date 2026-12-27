@@ -42,7 +42,9 @@ const host = { role: "host", code: "ABCD", phrase: "key",
   admitted: true, agenda: null, questions: [], step: -1 };
 
 test("header panel: host code/phrase, guest waiting", () => {
-  assert.match(panels.headerPanel(host), /Room code/);
+  const h = panels.headerPanel(host);
+  assert.match(h, /data-room-session-qr-disclosure/);
+  assert.match(h, /<strong[^>]*>ABCD<\/strong> · <strong>key<\/strong>/);
   const g = panels.headerPanel({ role: "guest", code: "ABCD",
     info: { hostName: "Jason" }, admitted: false });
   assert.match(g, /waiting for host approval/);
@@ -80,7 +82,7 @@ test("door panel: waiting count + cap", () => {
 test("topic panel: no topic yet", () => {
   const p = panels.topicPanel(host);
   assert.equal(p.q2, null);
-  assert.match(p.topicHtml, /start the first topic/);
+  assert.match(p.topicHtml, /Set the first topic/);
   assert.match(p.topicHtml, /<overlay>/);
 });
 

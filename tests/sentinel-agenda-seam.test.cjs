@@ -211,8 +211,8 @@ test("seam 3: bundle order and room re-exports unchanged", () => {
   assert.deepEqual(
     room.extractRoomFocus("<<<ROOM_FOCUS>>>topic=t1<<<ROOM_FOCUS_END>>>"),
     agenda.extractRoomFocus("<<<ROOM_FOCUS>>>topic=t1<<<ROOM_FOCUS_END>>>"));
-  assert.equal(Object.keys(agenda).length, 111,
-               "all 111 section names are returned by create() (108 + m111 Sage preparation/live/reference builders)");
+  assert.equal(Object.keys(agenda).length, 112,
+               "all 112 section names are returned by create()");
   for (const name of ["formatEstimate", "agendaTimingPlan",
                       "agendaClockVoice", "agendaClockControl",
                       "classifyPress", "reviewNavGesture",

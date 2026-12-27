@@ -16,7 +16,7 @@ const GENERATED = new Set([
 function jsFiles(dir) {
   const out = [];
   for (const name of readdirSync(dir)) {
-    const p = join(dir, name);
+    const p = join(dir, name).replace(/\\/g, '/');
     if (statSync(p).isDirectory()) out.push(...jsFiles(p));
     else if (name.endsWith('.js') &&
       ![...GENERATED].some((g) => p === g || p.endsWith('/' + g))) {

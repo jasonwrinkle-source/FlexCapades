@@ -43,11 +43,13 @@ test("relay accepts every app post/handler kind", () => {
   for (const kind of needed)
     assert.ok(accepted.has(kind),
       "relay.php must accept kind " + kind);
-  assert.ok(accepted.has("Sage-text"));
+  assert.ok(accepted.has("facilitator-text"));
   assert.ok(accepted.has("room-message"));
-  /* Door protections stay. */
+  /* Door protections stay (host or co-host only, Dec 25). */
   assert.match(relay,
-    /\['admit', 'reject', 'door'\][\s\S]*?!==|in_array\(\$kind, \['admit', 'reject', 'door'\], true\) && !\$isHost/);
+    /in_array\(\$kind, \['admit','reject'\], true\) && !\$isHost && !\$isCohost/);
+  assert.match(relay,
+    /in_array\(\$kind, \['door','info','focus','step','cohost'\], true\) && !\$isHost && !\$isCohost/);
 });
 
 test("Gemini lowest thinking is model-specific", () => {

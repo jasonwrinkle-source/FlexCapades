@@ -30,9 +30,10 @@ const files = [
     .filter((f) => f.endsWith(".php"))
     .map((f) => path.join(__dirname, f)),
 ].sort();
+const norm = (f) => f.replace(/\\/g, "/");
 assert.ok(files.length >= 28, `expected >=28 PHP files, found ${files.length}`);
-assert.ok(files.some((f) => f.endsWith("mcp-server/info.php")), "info.php present");
-assert.ok(files.some((f) => f.includes("hosted/api/")),
+assert.ok(files.some((f) => norm(f).endsWith("mcp-server/info.php")), "info.php present");
+assert.ok(files.some((f) => norm(f).includes("hosted/api/")),
   "hosted PHP covered, not just MCP modules");
 for (const file of files) {
   const text = fs.readFileSync(file, "utf8");

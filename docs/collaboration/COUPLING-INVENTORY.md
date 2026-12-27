@@ -15,7 +15,7 @@ New code rides module deps or the sanctioned `window.SX` registry
 (inventoried, not frozen). Retiring a frozen name is always
 welcome — regenerate the baseline so the gain is locked in.
 
-Scope: 279 hand-written files (app/js excluding
+Scope: 282 hand-written files (app/js excluding
 generated joins, plus hand-written HTML shells). Comments and
 string literals are blanked before matching.
 
@@ -23,15 +23,15 @@ string literals are blanked before matching.
 
 | surface | names | refs | status |
 |---|---:|---:|---|
-| `window.__*` legacy globals | 196 | 611 | frozen |
+| `window.__*` legacy globals | 203 | 618 | frozen |
 | `globalThis.__*` sentinel bridges | 67 | 142 | frozen |
-| custom `window.*` globals | 92 | 405 | frozen |
+| custom `window.*` globals | 92 | 421 | frozen |
 | dynamic `window["__" + x]` sites | 5 | — | frozen counts |
-| `window.SX.*` registry members | 414 | 3417 | sanctioned, inventoried |
+| `window.SX.*` registry members | 447 | 3543 | sanctioned, inventoried |
 | SX mirror list (01-dispatcher) | 216 | — | forwarding accessors |
 
 `window.SexcapadesEngine.*` alias refs: 9 (same object
-as `window.SX`). Of the `window.__*` names, 132 have no
+as `window.SX`). Of the `window.__*` names, 139 have no
 SX mirror accessor (mostly sentinel satellites and post-registry
 additions); they are reachable only through the legacy slot.
 
@@ -39,7 +39,7 @@ Dynamic minting sites (the only sanctioned ones):
 - `app/js/modules/01-dispatcher.js`: 4
 - `app/js/skin-catalog.js`: 1
 (SX registry forwarding in the dispatcher; skin-catalog
-exportsMap, whose 32 keys are counted in `window.__*` above.)
+exportsMap, whose 37 keys are counted in `window.__*` above.)
 
 ## Most-coupled legacy globals (`window.__*`, top 25)
 
@@ -49,8 +49,8 @@ exportsMap, whose 32 keys are counted in `window.__*` above.)
 | `__SEXCAPADES_LAYOUT` | 34 | 6 | `app/js/shell-head.js` |
 | `__SEXCAPADES_LAYOUT_UI` | 28 | 3 | `app/js/layout-editor/05-actuators-autofit.js` |
 | `__sxGetReasonWeights` | 15 | 8 | `app/js/modules/02j-profile-state.js` |
+| `__SX_SENTINEL_HELPERS` | 14 | 14 | `app/js/modules/10h0-sentinel-helpers.js` |
 | `__sxLoadFeatures` | 14 | 2 | — |
-| `__SX_SENTINEL_HELPERS` | 13 | 13 | `app/js/modules/10h0-sentinel-helpers.js` |
 | `__sxCastBuilder` | 13 | 3 | `app/js/modules/10g-cast-builder-evaluate.js` |
 | `__SEXCAPADES_LAYOUT_DEFAULTS` | 12 | 3 | `app/js/shell-head.js` |
 | `__sxSetReasonWeight` | 11 | 6 | `app/js/modules/02j-profile-state.js` |
@@ -75,17 +75,18 @@ exportsMap, whose 32 keys are counted in `window.__*` above.)
 
 | name | refs | files | writer files |
 |---|---:|---:|---|
-| `FlexcapadesStore` | 63 | 22 | `app/js/modules/02j-profile-state.js` |
+| `FlexcapadesStore` | 67 | 23 | `app/js/modules/02j-profile-state.js` |
 | `SexcapadesRuntime` | 33 | 18 | `app/js/modules/01-dispatcher.js`, `app/js/shell-runtime.js` |
 | `SEXCAPADES_SAMPLE_PROFILES` | 28 | 15 | `app/js/skin-loader/01-lifecycle-gate.js`, `app/js/skin-loader/03a-hostname-taxonomy-apply.js` |
-| `FlexcapadesSkins` | 24 | 5 | `app/js/skin-loader/04-domain-terms-skinning.js` |
+| `FlexcapadesSkins` | 27 | 6 | `app/js/skin-loader/04-domain-terms-skinning.js` |
 | `sxPaintPromise` | 18 | 4 | `app/js/modules/03e-map-paint.js` |
 | `Sexcapades2xProfiles` | 15 | 8 | `app/js/modules/02j-profile-state.js`, `app/js/modules/06ec-deknotter-autofit-boot.js` |
 | `TaxonomyLoader` | 14 | 7 | `app/js/modules/02a-taxonomy-models.js` |
 | `lastExportSvgMarkup` | 13 | 4 | `app/js/modules/05-compat-b-export-share.js`, `app/js/modules/05cb-share-export-card.js`, `app/js/modules/06aa-export-pdf-png.js`, `app/js/modules/06ab-export-card-hypermap.js` |
+| `QRCode` | 11 | 4 | — |
 | `Sexcapades2xRememberProfiles` | 10 | 7 | `app/js/modules/09b-profile-storage-live.js` |
 | `SXPlacardWidget` | 9 | 2 | — |
-| `QRCode` | 8 | 3 | — |
+| `Vi` | 9 | 4 | `app/js/modules/02o-ratings-scales.js` |
 | `sxMoveProfileTab` | 7 | 3 | `app/js/modules/03d0b-outline-state-progress-milestones-tabs.js` |
 | `sxProfileDisplayOrderIds` | 7 | 2 | `app/js/modules/03d0b-outline-state-progress-milestones-tabs.js` |
 | `jsQR` | 6 | 2 | — |
@@ -99,7 +100,6 @@ exportsMap, whose 32 keys are counted in `window.__*` above.)
 | `da` | 3 | 2 | `app/js/modules/02o-ratings-scales.js` |
 | `Ge` | 3 | 2 | `app/js/modules/02o-ratings-scales.js` |
 | `ka` | 3 | 2 | `app/js/modules/02o-ratings-scales.js` |
-| `la` | 3 | 2 | `app/js/modules/02o-ratings-scales.js` |
 
 ## Sentinel bridges (`globalThis.__*`)
 

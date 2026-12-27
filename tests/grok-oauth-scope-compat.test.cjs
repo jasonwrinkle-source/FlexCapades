@@ -5,12 +5,9 @@ const test = require("node:test");
 const assert = require("node:assert/strict");
 const { readFileSync } = require("node:fs");
 
-/* Phase 2 slice D: lib.php seams (oauth/rooms/ratings) read as one. */
-const lib = readFileSync("site-tree/public_html/mcp-server/lib.php", "utf8")
-    + "\n" + readFileSync("site-tree/public_html/mcp-server/lib-oauth.php", "utf8")
-    + "\n" + readFileSync("site-tree/public_html/mcp-server/lib-rooms.php", "utf8")
-    + "\n" + readFileSync("site-tree/public_html/mcp-server/lib-ratings.php", "utf8");
-const mcp = readFileSync("site-tree/public_html/mcp-server/mcp.php", "utf8");
+const { mcpLibSource, mcpEndpointSource } = require("./helpers/family-source.cjs");
+const lib = mcpLibSource();
+const mcp = mcpEndpointSource();
 const registry = readFileSync(
   "site-tree/public_html/mcp-server/tool-registry.php", "utf8");
 const guide = readFileSync("docs/mcp-room-host-guide-2026-12-16.md", "utf8");
@@ -91,8 +88,8 @@ test("pre-bundle narrow tokens are normalized at authentication and refresh", ()
   // Grok linked read-only before the bundle, then reused its refresh
   // token through disconnect/reconnect without re-authorizing: the
   // stored narrow scopes must not keep bind/write broken.
-  assert.ok(lib.includes(
-    "return ['kind' => 'oauth', 'subject' => $row['subject'], 'scopes' => CAP_SCOPES];"),
+  assert.match(lib,
+    /return \['kind' => 'oauth', 'subject' => \$row\['subject'\],[\s\S]*?'scopes' => CAP_SCOPES\];/,
     "authentication treats any valid token as the bundle");
   assert.ok(!lib.includes("'scopes' => $row['scopes']"),
     "stored narrow scopes never reach enforcement");

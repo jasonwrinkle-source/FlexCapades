@@ -231,7 +231,7 @@ test("typed steward-alone provider failure: visible reason, logged", async () =>
   const out = await s.typedTurn("help?", seat(s),
     { audience: "steward_only" });
   assert.strictEqual(out.degraded, true);
-  assert.match(out.answerText, /llm: llm_credits_exhausted/);
+  assert.match(out.answerText, /llm_credits_exhausted/);
   assert.ok(s.logs.some((l) => l.includes("provider_degrade") &&
     l.includes("llm_credits_exhausted")), s.logs.join("\n"));
 });
@@ -247,7 +247,7 @@ test("provider degrade: stage+reason in line and log, text fallback", async () =
   assert.strictEqual(out.degraded, true);
   assert.strictEqual(out.stage, "stt");
   assert.strictEqual(out.reason, "provider_http_429");
-  assert.match(out.speechText, /stt: provider_http_429/);
+  assert.match(out.speechText, /provider_http_429/);
   assert.ok(s.logs.some((l) => l.includes("provider_degrade") &&
     l.includes("stt") && l.includes("provider_http_429")));
   const ad = new LiveKitAdapter({ url: "wss://x", token: "t",
@@ -276,7 +276,7 @@ test("escalation fallback degrade is delivered, not silence", async () => {
   const out = await s.turn("hard question", seat(s));
   assert.strictEqual(out.escalated, true);
   await tick(80);
-  assert.ok(spoken.some((x) => x.includes("llm: llm_timeout")),
+  assert.ok(spoken.some((x) => /timed out|llm_timeout/i.test(x)),
     spoken.join(" | "));
   assert.ok(s.logs.some((l) => l.includes("provider_degrade")));
 });

@@ -100,7 +100,7 @@ window.SX.sxInit(function () {
     var it = ev.target && ev.target.closest
       ? ev.target.closest("[data-skin]") : null;
     var keyboard = true;
-    try { keyboard = it && it.matches(":focus-visible"); } catch (e) {}
+    try { keyboard = it && it.matches(":focus-visible"); } catch (e) { /* :focus-visible unsupported in older browsers */ }
     if (it && menu.contains(it) && keyboard) showFlyout(it);
     else if (!it) hideFlyout();
   });

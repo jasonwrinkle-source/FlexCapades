@@ -10,19 +10,12 @@ const fs = require("node:fs");
 const path = require("node:path");
 const root = path.join(__dirname, "..");
 const read = (p) => fs.readFileSync(path.join(root, p), "utf8");
+const { roomSource, mcpLibSource, mcpEndpointSource } = require("./helpers/family-source.cjs");
 const room = require("../app/js/modules/10h-sentinel-room.js");
-/* Phase 2 slice D: lib.php seams (oauth/rooms/ratings) read as one. */
-const lib = read("site-tree/public_html/mcp-server/lib.php")
-    + "\n" + read("site-tree/public_html/mcp-server/lib-oauth.php")
-    + "\n" + read("site-tree/public_html/mcp-server/lib-rooms.php")
-    + "\n" + read("site-tree/public_html/mcp-server/lib-ratings.php");
-/* Phase 2 slice A: endpoint source = mcp.php + tool-schema.php + tool-registry.php. */
-const mcp = read("site-tree/public_html/mcp-server/mcp.php")
-  + read("site-tree/public_html/mcp-server/tool-schema.php")
-  + read("site-tree/public_html/mcp-server/tool-registry.php");
+const lib = mcpLibSource();
+const mcp = mcpEndpointSource();
 const bd = read("site-tree/public_html/mcp-server/breakout-decision.php");
-const client = read("app/js/modules/10h-sentinel-room.js")
-  + read("app/js/modules/10h11-sentinel-synthesis.js"); // Phase 3 seam 4
+const client = roomSource();
 const doc = read("docs/collaboration/BREAKOUT-DECISION.md");
 let failures = 0;
 function pin(name, cond) {
@@ -132,7 +125,7 @@ pin("sealed carryback/decision kinds direct-only",
   client.includes('s.post("breakout-decision"') &&
   client.includes('action: "host_breakout_decision"'));
 pin("carryback accepted host-only, whole room only",
-  client.includes('case "carryback"') &&
+  (client.includes('case "carryback"') || client.includes('"carryback": function')) &&
   client.includes("applyCarrybackAsHost(msg)"));
 pin("consent checkbox + share at reconvene",
   client.includes("data-carryback-consent") &&

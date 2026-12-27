@@ -12,7 +12,7 @@ test('room finder below widget, talk under widget, banner demoted',()=>{
  assert.match(s,/copyPromptForAi/);
  assert.doesNotMatch(s,/data-room-join-qr-side/);
  assert.doesNotMatch(s,/<div data-room-qr><\/div>/); // big Room-controls QR removed
- assert.doesNotMatch(s,/Scan to join/);assert.match(s,/updateJoinQrTop/);
+ assert.match(s,/data-room-session-qr-disclosure/);assert.match(s,/updateJoinQrTop/);
  assert.match(s,/maxlength="500"/); // comment cap intentional, unchanged
 });
 test('search results label-first and tap acts in room',()=>{

@@ -39,7 +39,7 @@
             if (!held || /^\[\[/.test(held)) return;
             if (!/[.!?]["'\u201d\u2019)]?$/.test(held) ||
                     held.length < 12) return;
-            timer = setTimeout(function () {
+            timer = /* raw timer: BYOK partial cutter runs in Node tests and needs Timer.unref() */ setTimeout(function () {
                 timer = null;
                 var part = buf.trim();
                 if (!part || /^\[\[/.test(part)) return;
@@ -1295,7 +1295,7 @@
            first audio plays while the rest generates, and a new
            request aborts the superseded generation instead of
            letting it finish ahead of the interrupting reply. */
-        if (byokAbort) { try { byokAbort.abort(); } catch (e) {} }
+        if (byokAbort) { try { byokAbort.abort(); } catch (e) { /* abort best-effort */ } }
         var ctl = (typeof AbortController !== "undefined")
             ? new AbortController() : null;
         byokAbort = ctl;
@@ -1363,7 +1363,7 @@
            3s proves activity; the watchdog deadline
            runs from last activity, never ack alone. */
         var heartbeatN = 0;
-        heartbeatTimer = setInterval(function () {
+        heartbeatTimer = /* raw timer: BYOK generation heartbeat must survive pagehide & uses .unref() */ setInterval(function () {
             if (doneCalled) return;
             heartbeatN += 1;
             queueTypedAsk({ id: ans.id + "-hb" + heartbeatN,
@@ -1408,9 +1408,9 @@
             return m ? m[0].trim() : "";
         };
         var armGenTimer = function () {
-          genTimer = setTimeout(function () {
+          genTimer = /* raw timer: BYOK generation timeout must survive pagehide & uses .unref() */ setTimeout(function () {
             genTimedOut = true;
-            if (ctl) { try { ctl.abort(); } catch (e) {} }
+            if (ctl) { try { ctl.abort(); } catch (e) { /* abort best-effort */ } }
             cutter.dispose();
             var kept = trimIncompleteTail(accumulated);
             if (kept.length >= 12) {
@@ -2461,7 +2461,7 @@
                     renderLive(true);
                     var delay = Math.min(30000,
                         2000 * ui._voiceReconnects);
-                    setTimeout(function () {
+                    sxTimers().setTimeout(function () {
                         restoreMcpBinding();
                         relayVoiceConsent(ui.session);
                         maybeAutoVoice();
@@ -3432,7 +3432,7 @@
                                 "reconnecting…");
                             renderLive(true);
                             ui._bridgeAutoAt = 0;
-                            setTimeout(maybeAutoVoice, 3000);
+                            sxTimers().setTimeout(maybeAutoVoice, 3000);
                         });
                     }
                     return room.connect(res.livekit_url, res.token)
@@ -3456,7 +3456,7 @@
             if (b._startGen !== startGen) {
                 if (agentCap && joined.room &&
                         joined.room.disconnect) {
-                    try { joined.room.disconnect(); } catch (e) {}
+                    try { joined.room.disconnect(); } catch (e) { /* disconnect best-effort */ }
                 }
                 var staleErr = new Error("start superseded");
                 staleErr.code = "bridge_start_superseded";

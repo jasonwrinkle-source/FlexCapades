@@ -98,7 +98,7 @@ test("boot wiring: Stager opens through goScout, deep links honored, headless un
 test("skin picker selection lands on Stager on every path", () => {
   const picker = read("app/js/view-nav/03-skin-menu.js");
   // Cross-host pick: leftover hash does not ride along.
-  assert.match(picker, /window\.location\.href = "https:\/\/" \+ targetHost \+ pagePath;/);
+  assert.match(picker, /window\.location\.href = "https:\/\/" \+ targetHost \+ pagePath(?:\s*\+\s*\(\(window\.SX && typeof window\.SX\.sxAtlasFragment === "function"\) \? window\.SX\.sxAtlasFragment\(\) : ""\))?;/);
   assert.doesNotMatch(picker, /targetHost \+ pagePath \+ \(window\.location\.hash/);
   // In-place pick: Stager opens after the skin loads.
   assert.match(picker, /loader\.load\(skin, skinName\(item\)\)\.then\(function \(\) \{[\s\S]{0,400}sxOpenScout\(\)/);

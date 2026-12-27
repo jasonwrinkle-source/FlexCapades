@@ -8,7 +8,7 @@ const root = path.resolve(__dirname, '..');
 const plan = fs.readFileSync(
   path.join(root, 'docs/collaboration/RESEARCH/2026-12-06-clawdia-taxonomy-integration-plan.md'),
   'utf8',
-);
+).replace(/\r\n/g, '\n');
 
 // Revised owner contract: ordinary + considering reasons share by default
 // under Veil/egress; considering is not endorsement/receptivity; explicit
@@ -130,9 +130,10 @@ for (const [key, list] of Object.entries(record.poles)) {
   }
 }
 
+const { pythonBin } = require('./helpers/shared.cjs');
 // Structural validator passes (base-ref invariance is checked in the
 // tooling run against the stage-1 base, not against a moved main).
-execFileSync('python3', [
+execFileSync(pythonBin(), [
   'packaging-scripts/taxonomy-integration.py',
   'validate',
   '--base-ref',
@@ -140,7 +141,7 @@ execFileSync('python3', [
 ], { cwd: root, stdio: 'pipe' });
 
 // Hash linkage + reconciled coverage, enforced by the tooling.
-execFileSync('python3', [
+execFileSync(pythonBin(), [
   'packaging-scripts/taxonomy-integration.py',
   'check-links',
 ], { cwd: root, stdio: 'pipe' });

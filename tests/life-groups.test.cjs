@@ -3,10 +3,10 @@ const test = require("node:test");
 const assert = require("node:assert");
 const fs = require("node:fs");
 const { execFileSync } = require("node:child_process");
-const { phpBin } = require("./helpers/shared.cjs");
+const { requirePhp } = require("./helpers/php-harness.cjs");
 const lg = require("../app/js/modules/10k-life-groups.js");
-const room = fs.readFileSync(
-  "app/js/modules/10h-sentinel-room.js", "utf8");
+const { roomSource } = require("./helpers/family-source.cjs");
+const room = roomSource();
 const bundle = fs.readFileSync("app/data/build-bundle.py", "utf8");
 const php = fs.readFileSync(
   "site-tree/public_html/mcp-server/life-groups.php", "utf8");
@@ -198,14 +198,19 @@ test("server: persistent record lifecycle via php", () => {
     assert($view['spot'] === 'Corner table');
     echo "LG-OK\\n";
   `;
-  const out = execFileSync(phpBin(),
+  const phpExec = requirePhp();
+  if (!phpExec) { console.log("life-groups php lifecycle waived (CAP_ALLOW_NO_PHP=1)"); return; }
+  const out = execFileSync(phpExec,
     ["-d", "zend.assertions=1", "-d", "assert.exception=1",
      "-r", script], { encoding: "utf8" });
   assert.ok(out.includes("LG-OK"), out);
 });
 test("php lint + tool def", () => {
-  execFileSync(phpBin(), ["-l",
-    "site-tree/public_html/mcp-server/life-groups.php"]);
+  const phpExec = requirePhp();
+  if (phpExec) {
+    execFileSync(phpExec, ["-l",
+      "site-tree/public_html/mcp-server/life-groups.php"]);
+  }
   assert.ok(php.includes("'life_group'"));
   assert.ok(php.includes("NO vote on forming") ||
     php.includes("no vote on forming"));

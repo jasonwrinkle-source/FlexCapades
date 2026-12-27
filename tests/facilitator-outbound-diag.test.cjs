@@ -80,7 +80,7 @@ assert(src.includes("e.atMs - y.atMs") ||
 // 2026-12-21 23:45 cancelled bridge + tab rail off screen:
 // bridge identity distinct from worker agent-<scope>, cancelled
 // retries once, desktop drawer tabs viewport-bound vh rail.
-assert(src.includes('"Sage-whole"'),
+assert(src.includes('"facilitator-whole"'),
   "bridge seat distinct from worker agent seat");
 assert(src.includes("signalFailed"),
   "signal websocket failure retries once");
@@ -90,8 +90,8 @@ assert(src.includes("ui._lkSetupDraft.open = true"),
   "signal failure opens LiveKit setup recovery");
 const php = fs.readFileSync(
   "site-tree/public_html/hosted/api/voice-token.php", "utf8");
-assert(php.includes("'Sage-' . $row['scope']"),
-  "bridge token identity Sage-scope");
+assert(php.includes("'facilitator-' . $row['scope']"),
+  "bridge token identity facilitator-scope");
 const css = (fs.readFileSync("app/css/components/03a-sentinel-gibberwear-layout-editor.css", "utf8") + fs.readFileSync("app/css/components/03b-room-drawers-respond-consent.css", "utf8"));
 for (const top of ["16.66dvh", "33.33dvh", "50dvh", "66.66dvh",
                    "83.33dvh"])
@@ -107,5 +107,5 @@ assert(css.includes("height:16.66dvh") &&
 // 2026-12-22 live 1849: Start did nothing — a hung join left
 // b.starting set forever and every later tap returned it silently.
 assert(src.includes("bridge_start_timeout"), "hung bridge start times out");
-assert(src.includes("Starting Sage voice…"), "starting state visible on button");
+assert(src.includes("Starting LiveKit Sage voice…"), "starting state visible on button");
 assert(src.includes("bridge_start_superseded"), "late join after timeout cannot resurrect bridge");

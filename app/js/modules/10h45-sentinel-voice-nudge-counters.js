@@ -68,7 +68,7 @@
             return { scope: g.id,
                 seats: g.memberIds.filter(function (id) {
                     return admitted.indexOf(id) >= 0;
-                }).map(seat).concat([{ id: "Sage-" + g.id,
+                }).map(seat).concat([{ id: "facilitator-" + g.id,
                     kind: "agent", name: "Sage" }]) };
         });
     }

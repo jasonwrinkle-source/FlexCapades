@@ -39,7 +39,7 @@ assert.doesNotMatch(host, /cap_host_disconnect_facilitator[\s\S]{0,900}room_code
   "disconnect never rewrites the room code");
 
 const sync = read("site-tree/public_html/mcp-server/lib-rooms-sync.php");
-assert.match(sync, /'facilitator' => cap_facilitator_public\(\$room\['facilitator'\] \?\? null\)/,
+assert.match(sync, /\$facilitator = cap_facilitator_public\(\$room\['facilitator'\] \?\? null\);[\s\S]*?'facilitator' => \$facilitator/,
   "host poll / room_status names the bound Sage");
 
 const registry = read("site-tree/public_html/mcp-server/tool-registry.php");

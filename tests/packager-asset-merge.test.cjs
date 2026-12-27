@@ -71,8 +71,10 @@ with tempfile.TemporaryDirectory() as td:
 print("packager-asset-merge python checks ok")
 `;
 
+const { pythonBin } = require('./helpers/shared.cjs');
+
 test('optimizer assets merge, never replace; linked-asset gate bites', () => {
-  const out = execFileSync('python3', ['-c', PY], { encoding: 'utf8' });
+  const out = execFileSync(pythonBin(), ['-c', PY], { encoding: 'utf8' });
   assert.match(out, /python checks ok/);
 });
 

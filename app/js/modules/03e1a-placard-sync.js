@@ -606,7 +606,7 @@
                 let queued = false;
                 const wire = () => {
                     const layer = document.getElementById("mapLayer");
-                    if (!layer) { setTimeout(wire, 800); return; }
+                    if (!layer) { SexcapadesRuntime.TimerManager.setTimeout(wire, 800); return; }
                     new MutationObserver(muts => {
                         const own = muts.every(m => Array.from(m.addedNodes).concat(Array.from(m.removedNodes))
                             .every(n => n.id === "sxDriftLayer"));

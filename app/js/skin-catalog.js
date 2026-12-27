@@ -748,6 +748,7 @@
       // Last visit even with no record yet: visits noted locally
       // on boot/pick (this origin only, like the record itself).
       var visits = {};
+      /* raw storage: standalone skin-catalog runs on picker/index without shell-runtime */
       try { visits = JSON.parse(localStorage.getItem("sxSkinLastVisit") || "{}") || {}; } catch (_) { visits = {}; }
       Object.keys(visits).forEach(function (skin) { touch(skin, visits[skin]); });
     } catch (_) { return {}; }
@@ -757,10 +758,11 @@
     try {
       if (!skin || !SKINS[skin] || typeof localStorage === "undefined") return;
       var visits = {};
+      /* raw storage: standalone skin-catalog runs on picker/index without shell-runtime */
       try { visits = JSON.parse(localStorage.getItem("sxSkinLastVisit") || "{}") || {}; } catch (_) { visits = {}; }
       visits[skin] = new Date().toISOString();
       localStorage.setItem("sxSkinLastVisit", JSON.stringify(visits));
-    } catch (_) {}
+    } catch (_) { /* storage unavailable in restricted contexts */ }
   }
   function pickerLifeLine(row) {
     if (!row) return "";

@@ -1,11 +1,8 @@
 const fs = require('fs'), assert = require('assert');
 const read = p => fs.readFileSync(p, 'utf8');
+const { mcpLibSource } = require('./helpers/family-source.cjs');
 const mcp = read('site-tree/public_html/mcp-server/mcp.php');
-/* Phase 2 slice D: lib.php seams (oauth/rooms/ratings) read as one. */
-const lib = read('site-tree/public_html/mcp-server/lib.php')
-    + "\n" + read('site-tree/public_html/mcp-server/lib-oauth.php')
-    + "\n" + read('site-tree/public_html/mcp-server/lib-rooms.php')
-    + "\n" + read('site-tree/public_html/mcp-server/lib-ratings.php');
+const lib = mcpLibSource();
 const ev = read('site-tree/public_html/mcp-server/evidence.php');
 const info = read('site-tree/public_html/mcp-server/info.php');
 // Refactor Phase 2 slice A: definitions join scope+handler in the

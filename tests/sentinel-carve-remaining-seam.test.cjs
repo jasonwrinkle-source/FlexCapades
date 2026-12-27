@@ -151,9 +151,9 @@ test("bundle order x2 + bodies moved out of room", () => {
   assert.match(room, /var LOST_CUE_COOLDOWN_MS/);
 });
 
-test("room module loads, export surface unchanged (414)", () => {
+test("room module loads, export surface unchanged (418)", () => {
   const room = require("../app/js/modules/10h-sentinel-room.js");
-  assert.equal(Object.keys(room).length, 414);
+  assert.equal(Object.keys(room).length, 418);
   assert.equal(typeof room._renderLive, "function");
   assert.equal(typeof room._boot, "function");
   assert.equal(typeof room.isCohost, "function");

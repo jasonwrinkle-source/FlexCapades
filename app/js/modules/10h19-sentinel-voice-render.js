@@ -773,7 +773,7 @@
         if (core && core.populateModelOptions &&
                 (prov === "openrouter" ||
                  prov === "gemini")) {
-            setTimeout(function () {
+            sxTimers().setTimeout(function () {
                 document.querySelectorAll(
                     "[data-room-steward-byok-model]")
                 .forEach(function (selEl) {

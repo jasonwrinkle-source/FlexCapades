@@ -63,10 +63,25 @@ function vmRun(code, sandbox) {
   return box;
 }
 
+const { spawnSync } = require("node:child_process");
+
 /* PHP binary for suites that shell out: PHP_BIN wins, else `php`.
    Never hard-code a versioned name (php8.3) in a suite. */
 function phpBin() {
   return process.env.PHP_BIN || "php";
 }
 
-module.exports = { ROOT, read, pin, extractFunction, vmRun, phpBin };
+/* Python binary for suites that shell out: PYTHON_BIN wins, else
+   first working `python3` / `python` (skips Windows Store 9009 stub). */
+let _cachedPython = null;
+function pythonBin() {
+  if (_cachedPython) return _cachedPython;
+  if (process.env.PYTHON_BIN) return (_cachedPython = process.env.PYTHON_BIN);
+  for (const cand of ["python3", "python"]) {
+    const r = spawnSync(cand, ["--version"], { encoding: "utf8" });
+    if (!r.error && r.status === 0) return (_cachedPython = cand);
+  }
+  return "python3";
+}
+
+module.exports = { ROOT, read, pin, extractFunction, vmRun, phpBin, pythonBin };

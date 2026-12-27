@@ -60,15 +60,18 @@ assert.ok(!/^function /m.test(endpoint),
 const declared = (src) =>
   [...src.matchAll(/^function (\w+)/gm)].map((m) => m[1]);
 assert.deepStrictEqual(declared(core), [
-  "vfail", "vId", "vB64u", "vHash",
+  "vfail", "vId", "vB64u", "vHash", "nowMs",
   "loadTenants", "tenantForKey", "voiceMasterKey",
   "encryptVoiceSecret", "decryptVoiceSecret", "storedDisplayName",
   "readDisplayName", "tenantLivekitSecret", "tenantConfigReady",
+  "discordVirtualTenant", "sessionTenantFor",
   "normalizeLivekitUrl", "verifyLivekitCredentials",
   "livekitJwt", "sessionFor", "workerAuthorized", "cleanVoiceTransport",
   "assignmentTransport",
   "cleanSeatConsent", "validVoiceScope", "isPrivateScope",
-  "isPairScope", "isVanillaSkin", "vanillaSkinOrFail",
+  "isPairScope", "isValidSkinId", "isVanillaSkin", "vanillaSkinOrFail",
+  "cleanDiscordChannelId", "syncDiscordChannels",
+  "listDiscordChannels", "resolveDiscordChannelForSkin",
   "recordVoiceGate", "privateGateSkinOrFail", "mintAgentCapability",
   "rependAssignment", "assignmentStranded",
 ], "core lib inventory/order");
@@ -101,7 +104,7 @@ for (const [name, src] of [["core", core], ["typed", typed]]) {
 const actions = [...endpoint.matchAll(/\$action === '([a-z_]+)'/g)]
   .map((m) => m[1]);
 assert.deepStrictEqual(actions, [
-  "tenant_setup", "host_register", "issue", "join_token",
+  "tenant_setup", "discord_channels", "host_register", "issue", "join_token",
   "assign_facilitator", "assignment_update", "typed_answers_fetch",
   "typed_answers_ack", "typed_answer", "typed_answers",
   "assignment_poll", "director_steer", "private_start",

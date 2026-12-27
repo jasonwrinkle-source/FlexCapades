@@ -258,8 +258,8 @@ test("Respond transcript typewriter paper above composer", () => {
     room.includes("data-room-respond-history") &&
     room.includes("data-room-respond-queue"),
     "Message transcript alone in pane, queue own strip");
-  assert.ok(room.includes("return x.atMs - y.atMs;"),
-    "oldest line top, newest bottom of transcript");
+  assert.ok(room.includes("return (x.atMs - y.atMs) || (x.seq - y.seq);"),
+    "oldest line top, newest bottom of transcript (stable tie-breaker)");
   assert.ok(css.includes(".sx-respond-transcript{position:relative") && css.includes("flex:1 1 0;min-height:0") &&
     css.includes(".sx-respond-stack{display:flex;flex-direction:column"),
     "transcript flex-fills, mobile included");

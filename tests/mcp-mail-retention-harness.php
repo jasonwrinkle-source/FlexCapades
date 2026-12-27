@@ -213,15 +213,15 @@ $ok = $send($alice, ['body' => str_repeat('a', 8000),
 check(byId($GLOBALS['STORE'], $ok['id'])['kind'] === 'ruling',
     'kind ruling stored on send');
 throws(fn() => $send($alice, ['body' => str_repeat('a', 8001)]),
-    'mail_send needs', 'collaborator body max 8000');
+    'max 8000 for your tier', 'collaborator body max 8000');
 throws(fn() => $send($alice, ['kind' => 'memo']),
-    'kind mail|ruling|decision', 'kind enum enforced');
+    'not one of mail|ruling|decision', 'kind enum enforced');
 /* stranger: 2000 chars, 3 recipients, network scope */
 $send($carol, ['to' => ['dave', 'erin', 'frank'],
     'body' => str_repeat('a', 2000), 'scope' => 'network']);
 throws(fn() => $send($carol, ['to' => ['dave'],
     'body' => str_repeat('a', 2001), 'scope' => 'network']),
-    'mail_send needs', 'stranger body max 2000');
+    'max 2000 for your tier', 'stranger body max 2000');
 throws(fn() => $send($carol, ['to' => ['dave', 'erin', 'frank',
     'alice'], 'scope' => 'network']),
     'max 3', 'stranger recipients max 3');

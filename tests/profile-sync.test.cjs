@@ -53,7 +53,8 @@ assert.strictEqual(entries.find(e => e.topicId === "t2").rating, null);
 
 // Source contract: pairwise-sealed kind, enrolled-only accept,
 // conflict surface with keep/take, exchange on enroll/admit.
-const src = fs.readFileSync("app/js/modules/10h-sentinel-room.js", "utf8");
+const { roomSource } = require("./helpers/family-source.cjs");
+const src = roomSource();
 assert.match(src, /"profile-sync"\]\.includes\(kind\)/);
 assert.match(src, /m\.authority !== "enrolled" \|\|\s*\n?\s*m\.profileUuid !== uuid/);
 assert.match(src, /data-room-sync-keep/);

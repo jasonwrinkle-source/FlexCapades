@@ -58,11 +58,11 @@ test("sentinel submodules load before their facades in the pack", () => {
   }
 });
 
-test("facade surfaces unchanged: agenda 111, own-profile 38, live-core 25, room 414", () => {
+test("facade surfaces unchanged: agenda 112, own-profile 38, live-core 25, room 418", () => {
   const noop = () => null;
   const agenda = require("../app/js/modules/10h2-sentinel-agenda.js")
     .create(new Proxy({}, { get: () => noop }));
-  assert.equal(Object.keys(agenda).length, 111);
+  assert.equal(Object.keys(agenda).length, 112);
   const own = require("../app/js/modules/10h46-sentinel-own-profile-prereg.js")
     .create(new Proxy({}, { get: () => noop }));
   assert.equal(Object.keys(own).length, 38);
@@ -72,7 +72,7 @@ test("facade surfaces unchanged: agenda 111, own-profile 38, live-core 25, room 
   assert.equal(live.ixLocal, null);
   assert.equal(live.ixWaiting, null);
   const room = require("../app/js/modules/10h-sentinel-room.js");
-  assert.equal(Object.keys(room).length, 414);
+  assert.equal(Object.keys(room).length, 418);
 });
 
 test("dead commented widget block deleted, live neighbours kept", () => {

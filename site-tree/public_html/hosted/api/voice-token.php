@@ -568,8 +568,8 @@ if ($action === 'join_token') {
        23:45). Worker seat agent-<scope>; host bridge seat
        facilitator-<scope>. */
     $identity = $row['kind'] === 'agent'
-        ? (strpos((string)$row['seat'], 'Sage-') === 0
-            ? 'Sage-' . $row['scope']
+        ? (strpos((string)$row['seat'], 'facilitator-') === 0
+            ? 'facilitator-' . $row['scope']
             : 'agent-' . $row['scope'])
         : 'seat-' . $row['seat'];
     $ttl = max(300, min(6 * 3600, intval($tenant['token_ttl_seconds'] ?? 3600)));

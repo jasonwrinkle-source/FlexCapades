@@ -69,5 +69,5 @@ test('coupling inventory: SX registry is the sanctioned surface', () => {
   // legacy globals retire onto SX.
   assert.ok(scan.totals.sxMembers.names > 300);
   assert.ok(scan.totals.registryNames > 200);
-  assert.equal(scan.totals.exportsMapKeys, 32);
+  assert.equal(scan.totals.exportsMapKeys, 37);
 });
