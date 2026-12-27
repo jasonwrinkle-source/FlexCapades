@@ -117,7 +117,8 @@
             recordNoteAsHost = _agendaMarkers.recordNoteAsHost,
             META_CATEGORIES = _agendaMarkers.META_CATEGORIES,
             normalizeMetaFeedback = _agendaMarkers.normalizeMetaFeedback,
-            recordMetaFeedbackAsHost = _agendaMarkers.recordMetaFeedbackAsHost;
+            recordMetaFeedbackAsHost = _agendaMarkers.recordMetaFeedbackAsHost,
+            recordStructuredAsHost = _agendaMarkers.recordStructuredAsHost;
         var _agendaPreview = _agendaPreviewModule.create({ ackMcpEvent: ackMcpEvent, breakoutActive: breakoutActive, broadcastFocus: broadcastFocus, esc: esc, focusTopic: focusTopic, isBreakoutFacilitator: isBreakoutFacilitator, isCohost: isCohost, isMapTopic: isMapTopic, ownBreakoutGroup: ownBreakoutGroup, renderLive: renderLive, status: status, ui: ui, agendaStepForTopic: agendaStepForTopic, agendaTimingPlan: agendaTimingPlan, reallocateAgendaTimings: reallocateAgendaTimings, agendaSessionElapsedSec: agendaSessionElapsedSec, agendaActorKind: agendaActorKind, agendaClockStateForSession: agendaClockStateForSession, agendaAdvanceDecision: agendaAdvanceDecision, reviewNavGestureHints: reviewNavGestureHints, tallyAgendaSignals: tallyAgendaSignals });
         var registerProposedTopic = _agendaPreview.registerProposedTopic,
             proposedTopicRecord = _agendaPreview.proposedTopicRecord,
@@ -239,7 +240,7 @@
             recordNoteAsHost: recordNoteAsHost,
             META_CATEGORIES: META_CATEGORIES,
             normalizeMetaFeedback: normalizeMetaFeedback,
-            recordMetaFeedbackAsHost: recordMetaFeedbackAsHost,
+            recordMetaFeedbackAsHost: recordMetaFeedbackAsHost, recordStructuredAsHost: recordStructuredAsHost,
             normalizeGhostProposal: normalizeGhostProposal,
             validateGhostProposal: validateGhostProposal,
             ownGhostProposal: ownGhostProposal,

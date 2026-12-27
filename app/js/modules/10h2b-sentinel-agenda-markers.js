@@ -483,6 +483,44 @@
             : "Session note saved host-private.");
         return { ok: true, note: note };
     }
+    var STRUCTURED_KINDS = ["commitment", "correction", "question", "fork"];
+    function normalizeStructuredRecord(raw) {
+        raw = raw && typeof raw === "object" ? raw : {};
+        var kind = String(raw.kind || "").toLowerCase();
+        var text = String(raw.text || "").replace(/\s+/g, " ").trim().slice(0, 300);
+        if (!text || STRUCTURED_KINDS.indexOf(kind) < 0) return null;
+        return {
+            clientId: String(raw.client_id || raw.clientId || "").slice(0, 80),
+            kind: kind, text: text,
+            topicId: raw.topic_id || raw.topicId ? String(raw.topic_id || raw.topicId).slice(0, 64) : null,
+            choice: String(raw.choice || "").replace(/\s+/g, " ").trim().slice(0, 240),
+            reason: String(raw.reason || "").replace(/\s+/g, " ").trim().slice(0, 240),
+            status: ["open","done","parked","answered"].indexOf(raw.status) >= 0 ? raw.status : "open"
+        };
+    }
+    function recordStructuredAsHost(raw) {
+        var s = ui.session;
+        var rec = normalizeStructuredRecord(raw);
+        if (!s || (s.role !== "host" && !isBreakoutFacilitator(s)) || !rec) return { ok: false, error: "invalid-structured" };
+        s.structuredRecord = s.structuredRecord || [];
+        if (rec.clientId && s.structuredRecord.some(function (r) { return r.clientId === rec.clientId; }))
+            return { ok: true, deduped: true, record: rec };
+        var entry = Object.assign({}, rec, { skin: focus.skin || roomSkin(s), at: new Date().toISOString() });
+        s.structuredRecord.push(entry);
+        // Private beats preserved: profile-side record when a
+        // recording profile exists; console-only queues on host.
+        if (!isConsoleOnly(s)) {
+            var identity = ensureOwnRecordingProfile(s.name);
+            if (identity.pid && window.SX && typeof window.SX.sxRecordStructured === "function") {
+                window.SX.sxRecordStructured(identity.pid, {
+                    kind: rec.kind, text: rec.text, topic: rec.topicId || "",
+                    choice: rec.choice, reason: rec.reason, status: rec.status,
+                    skin: entry.skin || "", at: entry.at });
+            }
+        }
+        status("Structured record saved (" + rec.kind + "), private to this profile.");
+        return { ok: true, record: entry };
+    }
     var META_CATEGORIES = ["capability", "sync", "usability", "facilitation",
         "pacing", "map-coverage", "cross-map", "research", "prompt"];
     function normalizeMetaFeedback(raw) {
@@ -555,7 +593,9 @@
             recordBreadcrumbAsHost: recordBreadcrumbAsHost, normalizeRoomNote: normalizeRoomNote,
             recordNoteAsHost: recordNoteAsHost, META_CATEGORIES: META_CATEGORIES,
             normalizeMetaFeedback: normalizeMetaFeedback,
-            recordMetaFeedbackAsHost: recordMetaFeedbackAsHost
+            recordMetaFeedbackAsHost: recordMetaFeedbackAsHost,
+            normalizeStructuredRecord: normalizeStructuredRecord,
+            recordStructuredAsHost: recordStructuredAsHost
         };
     }
     var api = { create: create };

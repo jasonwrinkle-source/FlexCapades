@@ -35,7 +35,7 @@
         // Any partner/counterpart/name field in an incoming record
         // is dropped, never stored or re-exported.
         function sxNormalizeConversationHistory(raw) {
-            const out = { v: 1, entries: [], fatigue: {}, futureQuestions: [], storyBeats: [] };
+            const out = { v: 1, entries: [], fatigue: {}, futureQuestions: [], storyBeats: [], structured: [] };
             if (!raw || "object" != typeof raw) return out;
             const entries = Array.isArray(raw.entries) ? raw.entries : [];
             entries.forEach(en => {
@@ -98,6 +98,31 @@
             });
             out.storyBeats.sort((a, b) => a.at < b.at ? -1 : a.at > b.at ? 1 : 0);
             if (out.storyBeats.length > 300) out.storyBeats = out.storyBeats.slice(-300);
+            // Structured conversation record (Jason, 2026-12-27):
+            // commitments, corrections, questions, forks coded in
+            // MCP schema, not prompt prose. Private per person;
+            // exportable close-out; aggregate comparison counts
+            // kinds/topics only, never text or names.
+            (Array.isArray(raw.structured) ? raw.structured : []).forEach(r => {
+                if (!r || "object" != typeof r) return;
+                const kind = String(r.kind || "").toLowerCase();
+                const text = String(r.text || "").replace(/\s+/g, " ").trim().slice(0, 300);
+                const at = Number.isNaN(Date.parse(r.at)) ? null : new Date(r.at).toISOString();
+                if (!["commitment","correction","question","fork"].includes(kind) || !text || !at) return;
+                const off = Number(r.offsetSec);
+                out.structured.push({
+                    kind: kind, text: text,
+                    topic: String(r.topic || "").trim().slice(0, 160),
+                    choice: String(r.choice || "").replace(/\s+/g, " ").trim().slice(0, 240),
+                    reason: String(r.reason || "").replace(/\s+/g, " ").trim().slice(0, 240),
+                    status: ["open","done","parked","answered"].includes(r.status) ? r.status : "open",
+                    skin: String(r.skin || "").trim().slice(0, 80),
+                    offsetSec: Number.isFinite(off) && off >= 0 ? Math.min(86400, Math.round(off)) : null,
+                    at: at
+                });
+            });
+            out.structured.sort((a, b) => a.at < b.at ? -1 : a.at > b.at ? 1 : 0);
+            if (out.structured.length > 300) out.structured = out.structured.slice(-300);
             const fatigue = raw.fatigue && "object" == typeof raw.fatigue ? raw.fatigue : {};
             Object.keys(fatigue).forEach(topic => {
                 const f = fatigue[topic];
@@ -124,7 +149,7 @@
             return out;
         }
         function sxHistoryRecord(pid) {
-            if (!pid) return { v: 1, entries: [], fatigue: {}, futureQuestions: [], storyBeats: [] };
+            if (!pid) return { v: 1, entries: [], fatigue: {}, futureQuestions: [], storyBeats: [], structured: [] };
             const rec = sxConversationHistory[pid];
             if (!rec || !Array.isArray(rec.entries) || !rec.fatigue || "object" != typeof rec.fatigue) {
                 sxConversationHistory[pid] = sxNormalizeConversationHistory(rec);
@@ -184,6 +209,40 @@
             try { sxTouchProfile(pid); } catch (_) {}
             return true;
         }
+        function sxRecordStructured(pid, entry) {
+            if (!sxHistoryEligible(pid) || !entry || !entry.kind || !entry.text) return false;
+            const rec = sxHistoryRecord(pid);
+            if (!Array.isArray(rec.structured)) rec.structured = [];
+            const norm = sxNormalizeConversationHistory({ structured: [Object.assign({}, entry, { at: entry.at || new Date().toISOString() })] }).structured[0];
+            if (!norm) return false;
+            if (rec.structured.some(r => r.kind === norm.kind && r.text === norm.text && r.at.slice(0,10) === norm.at.slice(0,10))) return true;
+            rec.structured.push(norm);
+            if (rec.structured.length > 300) rec.structured = rec.structured.slice(-300);
+            try { sxTouchProfile(pid); } catch (_) {}
+            return true;
+        }
+        // Exportable close-out block: own record in full.
+        function sxStructuredExport(pid) {
+            const rec = pid && sxConversationHistory[pid];
+            const rows = rec && Array.isArray(rec.structured) ? rec.structured : [];
+            if (!rows.length) return "";
+            return rows.map(r => [r.kind, r.topic || "-", r.text,
+                r.choice ? "choice: " + r.choice : "",
+                r.reason ? "reason: " + r.reason : "",
+                r.status, r.at.slice(0,10)].filter(Boolean).join(" | ")).join("\n");
+        }
+        // Comparable aggregate: counts by kind/topic only.
+        function sxStructuredAggregate(pids) {
+            const byKind = {}, byTopic = {};
+            (pids || []).forEach(pid => {
+                const rec = sxConversationHistory[pid];
+                ((rec && rec.structured) || []).forEach(r => {
+                    byKind[r.kind] = (byKind[r.kind] || 0) + 1;
+                    if (r.topic) byTopic[r.topic] = (byTopic[r.topic] || 0) + 1;
+                });
+            });
+            return { byKind: byKind, byTopic: byTopic };
+        }
         // Playback: timestamped beats in order for podcast replay.
         function sxStoryPlayback(pid) {
             const rec = pid && sxConversationHistory[pid];
@@ -203,7 +262,7 @@
                 rec.entries = rec.entries.filter(en => en.topic !== topic);
                 delete rec.fatigue[topic];
             } else {
-                sxConversationHistory[pid] = { v: 1, entries: [], fatigue: {}, futureQuestions: [], storyBeats: [] };
+                sxConversationHistory[pid] = { v: 1, entries: [], fatigue: {}, futureQuestions: [], storyBeats: [], structured: [] };
             }
             try { sxTouchProfile(pid); } catch (_) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("02j2-conversation-history.js:162", _); }
             return true;
@@ -257,7 +316,7 @@
             const rec = sxNormalizeConversationHistory(sxConversationHistory[pid]);
             const mode = options && options.mode;
             if (mode === "backup" || mode === "local-backup") {
-                if (rec.entries.length || Object.keys(rec.fatigue).length || (rec.futureQuestions || []).length || (rec.storyBeats || []).length) payload.conversationHistory = rec;
+                if (rec.entries.length || Object.keys(rec.fatigue).length || (rec.futureQuestions || []).length || (rec.storyBeats || []).length || (rec.structured || []).length) payload.conversationHistory = rec;
                 return payload;
             }
             const allowed = options && options.allowedIds instanceof Set ? options.allowedIds : null;
@@ -312,6 +371,12 @@
                 if (!beatSeen.has(key)) { (merged.storyBeats || (merged.storyBeats = [])).push(b); beatSeen.add(key); }
             });
             if ((merged.storyBeats || []).length > 300) merged.storyBeats = merged.storyBeats.slice(-300);
+            const structSeen = new Set((merged.structured || []).map(r => r.kind + "|" + r.text + "|" + r.at));
+            (incoming.structured || []).forEach(r => {
+                const key = r.kind + "|" + r.text + "|" + r.at;
+                if (!structSeen.has(key)) { (merged.structured || (merged.structured = [])).push(r); structSeen.add(key); }
+            });
+            if ((merged.structured || []).length > 300) merged.structured = merged.structured.slice(-300);
             sxConversationHistory[pid] = merged;
             return true;
         }
@@ -321,6 +386,9 @@
             window.SX.sxRecordFutureQuestion = sxRecordFutureQuestion;
             window.SX.sxRecordStoryBeat = sxRecordStoryBeat;
             window.SX.sxStoryPlayback = sxStoryPlayback;
+            window.SX.sxRecordStructured = sxRecordStructured;
+            window.SX.sxStructuredExport = sxStructuredExport;
+            window.SX.sxStructuredAggregate = sxStructuredAggregate;
             window.SX.sxClearFutureQuestion = sxClearFutureQuestion;
             window.SX.sxClearConversationHistory = sxClearConversationHistory;
             window.SX.sxHistoryDemotion = sxHistoryDemotion;

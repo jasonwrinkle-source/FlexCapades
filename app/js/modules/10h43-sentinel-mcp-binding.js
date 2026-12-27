@@ -68,6 +68,7 @@
         var recordBreadcrumbAsHost = deps.recordBreadcrumbAsHost;
         var recordMetaFeedbackAsHost = deps.recordMetaFeedbackAsHost;
         var recordNoteAsHost = deps.recordNoteAsHost;
+        var recordStructuredAsHost = deps.recordStructuredAsHost;
         var registerProposedTopic = deps.registerProposedTopic;
         var relayVoiceConsent = deps.relayVoiceConsent;
         var renderLive = deps.renderLive;
@@ -819,6 +820,12 @@
             updateMcpPanel();
             return ackMcpEvent(seq, noteRes.ok ? "applied" : "rejected-" + (noteRes.error || "note"))
                 .then(function () { return noteRes; });
+        }
+        if (ev.type === "conversation_record" || ev.kind === "conversation_record") {
+            var structRes = recordStructuredAsHost(ev.conversation_record || ev);
+            updateMcpPanel();
+            return ackMcpEvent(seq, structRes.ok ? "applied" : "rejected-" + (structRes.error || "structured"))
+                .then(function () { return structRes; });
         }
         if (ev.type === "meta_feedback" || ev.kind === "meta_feedback") {
             var metaRes = recordMetaFeedbackAsHost(ev.meta_feedback || ev);

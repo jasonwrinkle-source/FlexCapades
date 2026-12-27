@@ -280,7 +280,7 @@
         normalizeRoomNote = _agenda.normalizeRoomNote, recordNoteAsHost = _agenda.recordNoteAsHost,
         META_CATEGORIES = _agenda.META_CATEGORIES,
         normalizeMetaFeedback = _agenda.normalizeMetaFeedback,
-        recordMetaFeedbackAsHost = _agenda.recordMetaFeedbackAsHost,
+        recordMetaFeedbackAsHost = _agenda.recordMetaFeedbackAsHost, recordStructuredAsHost = _agenda.recordStructuredAsHost,
         normalizeGhostProposal = _agenda.normalizeGhostProposal,
         validateGhostProposal = _agenda.validateGhostProposal,
         ownGhostProposal = _agenda.ownGhostProposal,
@@ -582,7 +582,7 @@
         scope.normalizeRoomNote = normalizeRoomNote; scope.recordNoteAsHost = recordNoteAsHost;
         scope.META_CATEGORIES = META_CATEGORIES;
         scope.normalizeMetaFeedback = normalizeMetaFeedback;
-        scope.recordMetaFeedbackAsHost = recordMetaFeedbackAsHost;
+        scope.recordMetaFeedbackAsHost = recordMetaFeedbackAsHost; scope.recordStructuredAsHost = recordStructuredAsHost;
         scope.normalizeGhostProposal = normalizeGhostProposal;
         scope.validateGhostProposal = validateGhostProposal;
         scope.ownGhostProposal = ownGhostProposal; scope.ghostWidgetOverlay = ghostWidgetOverlay;

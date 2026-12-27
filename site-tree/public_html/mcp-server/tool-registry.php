@@ -76,6 +76,8 @@ function cap_tool_table(): array {
         'breakout_decision' => ['scope' => 'capades.write', 'handler' => 'tool_breakout_decision'],
         'carryover_status' => ['scope' => 'capades.read', 'handler' => 'tool_carryover_status'],
         'answer_parked_question' => ['scope' => 'capades.write', 'handler' => 'tool_answer_parked_question'],
+        'record_conversation' => ['scope' => 'capades.write', 'handler' => 'tool_record_conversation'],
+        'conversation_record' => ['scope' => 'capades.read', 'handler' => 'tool_conversation_record'],
         'export_receipt' => ['scope' => 'capades.read', 'handler' => 'tool_export_receipt'],
         'sage_protocol' => ['scope' => 'capades.read', 'handler' => 'tool_sage_protocol'],
     ];

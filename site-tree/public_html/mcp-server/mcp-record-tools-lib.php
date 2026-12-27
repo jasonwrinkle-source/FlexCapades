@@ -633,3 +633,110 @@ function tool_flow_ledger(string $name, array $args, array $auth): array {
         ],
     ];
 }
+
+/* Structured conversation record (Jason, 2026-12-27): commitments,
+   corrections, questions, forks coded in MCP schema, not prompt
+   prose. Private per person on the host profile; exportable
+   close-out; aggregate comparison counts kinds/topics only.
+   Private story beats are untouched and never surface here. */
+function tool_record_conversation(string $name, array $args, array $auth): array {
+    $skin = (string)($args['skin'] ?? '');
+    $kind = strtolower((string)($args['kind'] ?? ''));
+    $text = trim(preg_replace('/\s+/', ' ', (string)($args['text'] ?? '')));
+    $topicId = isset($args['topic_id']) && $args['topic_id'] !== ''
+        ? (string)$args['topic_id'] : null;
+    $clientId = (string)($args['client_id'] ?? '');
+    if (empty($args['room_binding'])) {
+        throw new RuntimeException('record_conversation needs the room_binding from bind_room');
+    }
+    if (cap_is_adult_skin($skin)) {
+        cap_require_adult_room_binding($args['room_binding'], $skin);
+    }
+    if (!in_array($kind, ['commitment', 'correction', 'question', 'fork'], true)) {
+        throw new RuntimeException('kind must be commitment, correction, question, or fork');
+    }
+    if ($text === '' || strlen($text) > 300) {
+        throw new RuntimeException('text must be 1-300 characters, coded short, never a transcript');
+    }
+    if ($topicId !== null && !find_topic($skin, $topicId)) {
+        throw new RuntimeException('topic ' . $topicId . ' not found on ' . $skin);
+    }
+    if ($clientId !== '' && !preg_match('/^[A-Za-z0-9_.:-]{1,80}$/', $clientId)) {
+        throw new RuntimeException('client_id must be a stable idempotency id');
+    }
+    $status = strtolower((string)($args['status'] ?? 'open'));
+    if (!in_array($status, ['open', 'done', 'parked', 'answered'], true)) $status = 'open';
+    $clean = function ($v, $max) {
+        return substr(trim(preg_replace('/\s+/', ' ', (string)($v ?? ''))), 0, $max);
+    };
+    $payload = [
+        'kind' => $kind, 'text' => $text, 'topic_id' => $topicId,
+        'choice' => $clean($args['choice'] ?? '', 240),
+        'reason' => $clean($args['reason'] ?? '', 240),
+        'status' => $status,
+        'client_id' => $clientId !== '' ? $clientId : cap_uuid(),
+    ];
+    $event = cap_record_room_note_event((string)$args['room_binding'],
+        $skin, 'conversation_record', $topicId, $payload);
+    if ($event === null) {
+        throw new RuntimeException('room_binding is invalid, expired, or for another map — bind again with bind_room');
+    }
+    return [
+        'content' => [['type' => 'text',
+            'text' => 'Structured record (' . $kind . ') event seq ' . $event['seq']
+                . ' posted to the host phone; verify with room_status before claiming it saved.']],
+        'structuredContent' => [
+            'skin' => $skin, 'topic_id' => $topicId, 'kind' => $kind,
+            'client_id' => $payload['client_id'],
+            'deduped' => !empty($event['deduped']),
+            'record_sync' => ['state' => 'posted_pending_host_ack',
+                'seq' => $event['seq'], 'confirmed' => false,
+                'verify_with' => 'room_status'],
+        ],
+    ];
+}
+
+function tool_conversation_record(string $name, array $args, array $auth): array {
+    if (empty($args['room_binding'])) {
+        throw new RuntimeException('conversation_record needs the room_binding from bind_room');
+    }
+    $store = cap_store_read('rooms');
+    $binding = $store['bindings'][cap_hash((string)$args['room_binding'])] ?? null;
+    if (!is_array($binding) || ($binding['status'] ?? 'active') !== 'active') {
+        throw new RuntimeException('room_binding is invalid, expired, or disconnected — bind again with bind_room');
+    }
+    $room = $store['rooms'][$binding['room_id']] ?? null;
+    if (!is_array($room)) throw new RuntimeException('room not found for this binding');
+    $rows = [];
+    foreach (($room['events'] ?? []) as $event) {
+        if (($event['type'] ?? '') !== 'conversation_record') continue;
+        $r = $event['conversation_record'] ?? [];
+        $rows[] = ['seq' => $event['seq'] ?? null, 'at' => $event['at'] ?? null,
+            'skin' => $event['skin'] ?? null,
+            'topic_id' => $r['topic_id'] ?? ($event['topic_id'] ?? null),
+            'kind' => $r['kind'] ?? '', 'text' => $r['text'] ?? '',
+            'choice' => $r['choice'] ?? '', 'reason' => $r['reason'] ?? '',
+            'status' => $r['status'] ?? 'open'];
+    }
+    $byKind = []; $byTopic = [];
+    foreach ($rows as $r) {
+        $byKind[$r['kind']] = ($byKind[$r['kind']] ?? 0) + 1;
+        if (!empty($r['topic_id'])) $byTopic[$r['topic_id']] = ($byTopic[$r['topic_id']] ?? 0) + 1;
+    }
+    $export = implode("\n", array_map(function ($r) {
+        return implode(' | ', array_filter([
+            $r['kind'], $r['topic_id'] ?: '-', $r['text'],
+            $r['choice'] !== '' ? 'choice: ' . $r['choice'] : '',
+            $r['reason'] !== '' ? 'reason: ' . $r['reason'] : '',
+            $r['status'], substr((string)$r['at'], 0, 10)]));
+    }, $rows));
+    return [
+        'content' => [['type' => 'text',
+            'text' => $rows
+                ? "Structured conversation record (exportable close-out; private story beats never included):\n" . $export
+                : 'No structured conversation record yet in this room.']],
+        'structuredContent' => ['count' => count($rows), 'records' => $rows,
+            'aggregate' => ['by_kind' => $byKind, 'by_topic' => $byTopic],
+            'export' => $export],
+    ];
+}
