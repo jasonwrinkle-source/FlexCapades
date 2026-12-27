@@ -38,3 +38,8 @@ assert.match(c.sxStoryFrame({explore:true,sex:true,skin:"sexcapades"}),/imagine-
 assert.equal(c.sxStoryReturn({explore:false},[],[]),"");
 assert.equal(SX.sxScribeRatingPasteContext,null);
 console.log("PASS: sparse, full, blank, mixed, override, discussion, doors, direction, receipt and Veil");
+for (const explore of [true,false]) {
+ const guard=c.sxStoryFrame({explore,tell:true,skin:"thanacapades"});
+ assert.match(guard,/named human safety handler/);
+ assert.doesNotMatch(guard,/lived choices/);
+}

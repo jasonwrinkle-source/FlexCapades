@@ -732,7 +732,7 @@
         // topic outside the talk's opening list is valid — the
         // valid set is the whole map, not only the listed topics.
         var allTopicIds = sxMapTalkTopics().map(function (t) { return t.id; });
-        var validIds = (topicIds || []).concat(allTopicIds.filter(function (id) { return (topicIds || []).indexOf(id) < 0; }));
+        var validIds = opts && opts.storyScope ? (topicIds || []).filter(id => allTopicIds.includes(id)) : (topicIds || []).concat(allTopicIds.filter(function (id) { return (topicIds || []).indexOf(id) < 0; }));
         var realIds = people.filter(function (p) { return p.id && String(p.id).indexOf("__new__") !== 0; }).map(function (p) { return p.id; });
         var valid = sxMapTalkValidTopics(validIds, realIds.length ? realIds : null);
         var res = sxParsePredictedRatings(rawText, valid, validNames);

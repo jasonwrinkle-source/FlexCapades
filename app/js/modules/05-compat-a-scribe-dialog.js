@@ -201,6 +201,9 @@
             e.byId("storyDoorHint").textContent = door.value === "tell"
                 ? (explore ? "Start with a moment you still think about. What did you do next?" : "Tell us about a moment you’d like to relive or rewrite.")
                 : (explore ? "Step into a scene. Choose what happens next, or invent another way." : "Give Sage a wish, or let your map set the scene.");
+            if (window.SX.sxMapTalkSkin?.()?.id === "thanacapades") {
+                e.byId("storyDoorHint").textContent = "Fictional scenes only. A named human safety handler must be present. Stop or skip at any time.";
+            }
             const delivery = e.byId("scribeDeliveryWrap");
             if (delivery && explore && !box.hidden) delivery.hidden = true;
         }
