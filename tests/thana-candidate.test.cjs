@@ -22,30 +22,21 @@ assert.equal(topics.find(t=>t.id==="xmo0042").name,"Afterlife Belief");
 assert.equal(topics.find(t=>t.id==="xmo0049").name,"Afterlife Hope");
 console.log("PASS: Thana routing, unique reason IDs, prompt guards, separate belief and hope");
 
-// --- Nonpublic staging gate (Jason 2026-12-26) ---
-// Accepted, NOT released: picker/menu/gate invisibility, ?skin= boot
-// blocked, direct host + data fetch answered 503, no public listings,
-// no broker/bootstrap/docs-catalog entry. Release requires the Clawdia
-// packet + Chatterine-Research keyed review first.
-assert.equal(ctx.window.SX.SX_SKINS.thanacapades.staged,true,"staged flag");
-assert.ok(!ctx.window.SX.SX_GATE_SKINS.thana,"not in gate skins");
-assert.ok(!ctx.window.SX.SX_SKIN_CLUSTERS.some(c=>c.skins.includes("thanacapades")),"not in any cluster listing");
+// --- Public release (Jason ruling 2026-12-26 23:22 CST) ---
+assert.ok(!ctx.window.SX.SX_SKINS.thanacapades.staged,"not staged");
+assert.ok(ctx.window.SX.SX_GATE_SKINS.thana,"in gate skins");
+assert.ok(ctx.window.SX.SX_SKIN_CLUSTERS.some(c=>c.skins.includes("thanacapades")),"in cluster listing");
 const menuEl={innerHTML:""};
 ctx.window.SX.SX_RENDER_SKIN_MENU(menuEl,"flexcapades");
-assert.ok(!menuEl.innerHTML.includes("thanacapades")&&!menuEl.innerHTML.includes("Thanacapades"),"skin menu invisible");
-assert.ok(menuEl.innerHTML.includes("topocapades"),"menu still renders public skins");
-const ctx2={window:{location:{hostname:"flex.capades.io",search:"?skin=thanacapades",href:"https://flex.capades.io/?skin=thanacapades"}},document:{readyState:"loading",addEventListener(){}},URL,URLSearchParams};
+assert.ok(menuEl.innerHTML.includes("thanacapades"),"skin menu visible");
+const ctx2={location:{hostname:"flex.capades.io",search:"?skin=thanacapades"},window:{location:{hostname:"flex.capades.io",search:"?skin=thanacapades",href:"https://flex.capades.io/?skin=thanacapades"}},document:{readyState:"loading",addEventListener(){}},URL,URLSearchParams};
 vm.runInNewContext(read("app/js/skin-catalog.js"),ctx2);
-assert.equal(ctx2.window.SX.SX_SKIN_FROM_URL(),null,"?skin=thanacapades boot blocked");
-assert.equal(ctx2.window.SX.SX_TARGET_SKIN("flex.capades.io"),"flexcapades","falls back to host skin");
-for(const p of ["app/gate.html","site-tree/public_html/picker.html","site-tree/public_html/sitemap.html","site-tree/public_html/sitemap.xml","site-tree/public_html/hosted/glossary.html","site-tree/ai-keys.capades.io/broker.js","site-tree/public_html/hosted/api/bootstrap.php","packaging-scripts/docs_skin_lib/catalog.py"]){
-  assert.ok(!/thana/i.test(read(p)),p+" carries no Thana listing while staged");
+assert.equal(ctx2.window.SX.SX_SKIN_FROM_URL(),"thanacapades","?skin= boot allowed");
+for(const p of ["app/gate.html","site-tree/public_html/picker.html","site-tree/public_html/sitemap.html","site-tree/public_html/sitemap.xml","site-tree/ai-keys.capades.io/broker.js","site-tree/public_html/hosted/api/bootstrap.php","packaging-scripts/docs_skin_lib/catalog.py"]){
+  assert.ok(/thana/i.test(read(p)),p+" carries Thana listing");
 }
-assert.ok(!read("app/companion.html").includes("38 skins"),"companion public count stays 37 while staged");
-const ht=read("site-tree/public_html/.htaccess");
-assert.match(ht,/RewriteCond %\{HTTP_HOST\} \^\(www\\\.\)\?thana\\\.capades\\\.io\$ \[NC\]\s*\nRewriteRule \^ - \[R=503,L\]/,"thana host 503 rule");
-assert.match(ht,/thanacapades\\\.json\$ - \[R=503,L\]/,"skin data 503 rule");
-assert.match(ht,/thana-\[\^\/\]\*\\\.svg\$ - \[R=503,L\]/,"emblem 503 rule");
+assert.ok(read("app/companion.html").includes("38 skins"),"companion count 38");
+assert.ok(!/thana[^\n]*R=503/.test(read("site-tree/public_html/.htaccess")),"no thana 503 rule");
 // Safety: fictional-only framing on every prompt surface the skin ships.
 for(const surface of [skin.about,...[skin.scribe,skin.sceneSetter].map(s=>s.prompt.opening+" "+s.prompt.rules.join(" "))]){
   assert.match(surface,/fictional/i); assert.match(surface,/18\+|adults/i);
@@ -61,6 +52,6 @@ for(const f of fsx.readdirSync("app/data/skins").filter(f=>f.endsWith(".json")&&
     assert.ok(!thanaIds.has(t.id),f+" topic id collision "+t.id);
 }
 for(const s of Object.values(skin.samples))assert.equal(s.payload.skin,"thanacapades","sample skin tag");
-console.log("PASS: Thana nonpublic staging gate (invisible, ?skin= blocked, 503 rules, safety surfaces, storage isolation)");
-assert.match(read("site-tree/public_html/mcp-server/lib-rooms-setup.php"),/if \(\$skin === 'thanacapades'\) return false;/,"MCP staged-skin refusal at cap_valid_skin_id");
-console.log("PASS: Thana MCP surfacing refused while staged");
+console.log("PASS: Thana public release (visible, ?skin= allowed, no 503, safety surfaces, storage isolation)");
+assert.ok(!read("site-tree/public_html/mcp-server/lib-rooms-setup.php").includes("thanacapades"),"MCP allows Thana");
+console.log("PASS: Thana MCP surfacing allowed");

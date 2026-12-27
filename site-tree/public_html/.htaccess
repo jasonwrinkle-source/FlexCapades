@@ -19,18 +19,6 @@ ErrorDocument 404 /404.html
 # Clean URLs for SEO (rewrite /app -> /hosted/app.html, etc.)
 RewriteEngine On
 
-# Thana nonpublic staging (Jason 2026-12-26): accepted, NOT released —
-# no public hosting/release until the Clawdia packet + Chatterine-Research
-# keyed review clear it. The thana host answers a clear 503 for every
-# path, and the staged skin's data/emblems are not fetchable from any
-# public host either (picker/menu/?skin= invisibility is in
-# app/js/skin-catalog.js, staged:true). Remove this block only on the
-# release ruling.
-RewriteCond %{HTTP_HOST} ^(www\.)?thana\.capades\.io$ [NC]
-RewriteRule ^ - [R=503,L]
-RewriteRule (^|/)thanacapades\.json$ - [R=503,L]
-RewriteRule (^|/)thana-[^/]*\.svg$ - [R=503,L]
-
 # Stamped-asset marker (2026-12-02, boot fix): the packager stamps
 # ?v=<build> onto every local .js/.css URL in the shipped pages
 # (stamp-asset-versions.py, run by package-deploy.py on every build), so

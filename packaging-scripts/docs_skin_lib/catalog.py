@@ -21,7 +21,7 @@ prefixes = [
     ("sagecapades", "sage"), ("discoursecapades", "discourse"), ("ludocapades", "ludo"),
     ("chronocapades", "chrono"), ("philiacapades", "philia"), ("teleocapades", "teleo"),
     ("nomocapades", "nomo"), ("laborcapades", "labor"), ("kincapades", "kin"),
-    ("somacapades", "soma"), ("topocapades", "topo")
+    ("somacapades", "soma"), ("topocapades", "topo"), ("thanacapades", "thana")
 ]
 
 
