@@ -43,3 +43,13 @@ for (const explore of [true,false]) {
  assert.match(guard,/named human safety handler/);
  assert.doesNotMatch(guard,/lived choices/);
 }
+
+const paste=read("05b3c-zero-profile-pending-write");
+vm.runInContext(paste.slice(paste.indexOf("function sxReceiptReadback"),paste.indexOf("function sxHandleRatingPaste")),c);
+const result=c.sxReceiptReadback({basis:"inferred",label:"Belonging",poles:{join:45},receptivity:{join:-10},reason:"inferred: You chose a small circle."});
+assert.match(result,/My reading.*in favor.*reluctant.*small circle/);
+assert.doesNotMatch(result,/neutral/);
+assert.match(c.sxReceiptReadback({basis:"uncertain",label:"Welcome",poles:{give:0,receive:50}}),/guess.*neutral about giving.*drawn to receiving/);
+assert.match(read("05b0b-prompt-core"),/What fits, and what did I get wrong/);
+assert.doesNotMatch(c.sxStoryFrame({explore:false,tell:false,skin:"poliscapades"}),/read back/);
+console.log("PASS: conversational recap, distinct directions, uncertainty, Fulfill exclusion");

@@ -34,6 +34,7 @@
                 "If uncertainty matters, use one character question, brief aside or widget for a consequential independent issue. At most once per three beats, never at every fork. Let silence stand.",
                 "Keep advocacy and receptivity independent, each pole and flank separate.",
                 sex ? "Keep give and receive independent. Distinguish do, watch and imagine-only per thread. Never transfer fantasy to real intent." : "",
+                "At the end, read back the person’s position in ordinary language before showing any numbers. Tie each inference to a specific choice and explain what remains uncertain. Keep personal interpretations private unless permission is explicit. Stop or skip always takes priority.",
                 "At a requested pause or ending show each tentative reading with its evidence and invite corrections or removal. No machine-readable blocks until the person explicitly accepts the corrected draft and asks for a receipt. Only then use the contract below. Omit unsupported fields and unapproved guesses."
             ).filter(Boolean).join("\n");
         }
@@ -132,8 +133,8 @@
             let finalPrompt = sxFinishScribePrompt(composedPrompt, promptCtx);
             window.SX.storyReceiptMode = null;
             const covered = promptMatchData.established.concat(promptMatchData.curious).map(x=>x.id);
-            const ratingSection = entry ? sxStoryReturn(entry, castIds, covered)
-                : isStory ? sxScribeRatingPasteSection(castIds, covered)
+            const ratingSection = isStory
+                ? (entry ? sxStoryReturn(entry, castIds, covered) : sxScribeRatingPasteSection(castIds, covered))
                 : (window.SX.sxScribeRatingPasteContext = null, "");
             if (entry) finalPrompt = [sxStoryFrame(entry), ...(entry.skin === "thanacapades" ? window.SX.SX_SCRIBE?.prompt?.rules || [] : []), finalPrompt,
                 "Story purpose above governs delivery and inference. Never override a safety boundary."].join("\n\n");
