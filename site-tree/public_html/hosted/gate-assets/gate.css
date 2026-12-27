@@ -1567,14 +1567,23 @@
       #gateAboutDialog .app-about-version { color: var(--muted); font-weight: 700; }
       #gateAboutDialog a { color: var(--link); }
 
-      /* Skin menu on gate header (Flexcapades parity) */
+      /* Skin menu on gate/picker (Jason, 2026-12-27: capades.io
+         picker consistent with the app picker). Same expanding
+         categories, two-column groups, big-question flyout on
+         desktop / inline on touch, picker-life lines, and palette
+         as app/css/components/04-header-navigation-skins.css.
+         Palette pinned to the app tokens so the gate theme cannot
+         drift the picker away from the app again. */
       .skin-menu {
+        --panel: #202521; --paper-2: #1e221f; --ink: #eff2ec;
+        --muted: #c5cbc5; --line: #3b423d; --focus: #63c2c8;
         position: fixed;
-        z-index: 120;
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        column-gap: 2px;
-        max-width: min(660px, calc(100vw - 16px));
+        z-index: 4000;
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+        width: min(560px, calc(100vw - 16px));
+        max-width: min(560px, calc(100vw - 16px));
         max-height: calc(100dvh - 16px);
         overflow-y: auto;
         overscroll-behavior: contain;
@@ -1583,57 +1592,126 @@
         padding: 6px;
         list-style: none;
         text-align: left;
-        background: var(--surface-raised, #1b2024);
+        background: var(--panel);
+        color: var(--ink);
         border: 1px solid var(--line);
         border-radius: 12px;
-        box-shadow: 0 18px 48px rgba(0, 0, 0, .6);
+        box-shadow: 0 18px 40px rgba(0, 0, 0, .5);
       }
       .skin-menu[hidden] { display: none; }
+      .skin-menu-category {
+        display: flex; align-items: center; gap: 8px; width: 100%;
+        min-height: 44px; padding: 9px 12px; border: 0;
+        border-radius: 8px; background: none; color: var(--ink);
+        font-family: inherit; font-size: 14px; font-weight: 700;
+        letter-spacing: .04em; text-transform: uppercase;
+        text-align: left; cursor: pointer;
+      }
+      .skin-menu-category:hover,
+      .skin-menu-category:focus-visible {
+        background: var(--paper-2);
+        outline: 2px solid var(--focus); outline-offset: -2px;
+      }
+      .skin-menu-category-label { flex: 1 1 auto; min-width: 0; }
+      .skin-menu-category-count { font-size: 11px; font-weight: 600; color: var(--muted); }
+      .skin-menu-category-caret { color: var(--focus); font-size: 13px; }
+      .skin-menu-category-carried {
+        font-size: 11px; font-weight: 700; letter-spacing: .02em;
+        text-transform: none; color: var(--focus);
+      }
+      .skin-menu-group {
+        display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+        column-gap: 2px; padding: 2px 0 6px;
+      }
+      .skin-menu-group[hidden] { display: none; }
       .skin-menu-section-header {
-        grid-column: 1 / -1;
-        padding: 8px 10px 4px;
-        font-size: 11px;
-        font-weight: 700;
-        letter-spacing: .08em;
-        text-transform: uppercase;
-        color: var(--muted, #94a3b8);
-        user-select: none;
+        padding: 6px 10px 2px; font-size: 11px; font-weight: 700;
+        letter-spacing: .08em; text-transform: uppercase;
+        color: var(--muted); user-select: none;
       }
       .skin-menu .view-nav-divider,
       .skin-menu .skin-menu-divider {
-        grid-column: 1 / -1;
-        height: 1px;
-        margin: 6px 4px;
-        background: var(--line, rgba(255, 255, 255, .15));
+        height: 1px; margin: 6px 4px; background: var(--line);
       }
       .skin-menu .view-nav-item {
-        display: flex;
-        flex-direction: column;
-        justify-content: center;
-        gap: 1px;
-        white-space: normal;
-        min-height: 40px;
-        padding: 7px 10px;
-        border: 0;
-        border-radius: 8px;
-        background: transparent;
-        color: var(--text);
-        font-family: inherit;
-        text-align: left;
-        cursor: pointer;
-        transition: background 120ms ease;
+        display: flex; align-items: center; gap: 8px; width: 100%;
+        white-space: normal; font-size: 13.5px; font-weight: 600;
+        min-height: 38px; padding: 5px 9px; border: 0;
+        border-radius: 8px; background: none; color: var(--ink);
+        font-family: inherit; text-align: left; cursor: pointer;
+      }
+      .skin-menu .view-nav-item:before {
+        content: ""; flex: 0 0 1em; text-align: center;
+      }
+      .skin-menu .view-nav-item[aria-checked="true"]:before {
+        content: "\2713 "; color: var(--focus);
       }
       .skin-menu .view-nav-item:hover,
-      .skin-menu .view-nav-item:focus {
-        background: rgba(255, 255, 255, .08);
-        outline: none;
+      .skin-menu .view-nav-item:focus-visible {
+        background: var(--paper-2);
+        outline: 2px solid var(--focus); outline-offset: -2px;
       }
-      .skin-menu .view-nav-item[aria-checked="true"] {
-        background: rgba(99, 194, 200, .12);
-        border-left: 3px solid #63c2c8;
+      .skin-label {
+        display: flex; flex-direction: column; align-items: flex-start;
+        gap: 1px; min-width: 0;
       }
-      .skin-menu .skin-name { font-size: 13.5px; font-weight: 600; line-height: 1.2; color: #fff; }
-      .skin-menu .skin-desc { font-size: 11.5px; font-weight: 400; line-height: 1.25; color: var(--muted, #9aa0a6); white-space: normal; }
+      .skin-menu .skin-name { font-size: 13.5px; font-weight: 600; line-height: 1.2; }
+      .skin-menu .skin-desc {
+        font-size: 11px; font-weight: 400; line-height: 1.25;
+        color: var(--muted); white-space: normal;
+      }
+      .skin-menu .skin-questions {
+        display: none; flex-direction: column; gap: 1px; margin-top: 3px;
+      }
+      .skin-menu .skin-question { font-size: 11px; line-height: 1.3; color: var(--focus); }
+      .skin-menu .skin-question:before { content: "? "; }
+      .skin-menu .skin-life {
+        display: flex; flex-direction: column; gap: 1px; margin-top: 3px;
+      }
+      .skin-menu .skin-carried {
+        font-size: 11.5px; font-weight: 600; line-height: 1.3;
+        color: var(--focus); white-space: normal;
+      }
+      .skin-menu .skin-life-meta { font-size: 11px; line-height: 1.3; color: var(--muted); }
+      .skin-questions-flyout {
+        --panel: #202521; --ink: #eff2ec; --line: #3b423d; --focus: #63c2c8;
+        position: fixed; z-index: 4100; width: 260px;
+        max-width: calc(100vw - 16px); box-sizing: border-box;
+        padding: 10px 12px; border: 1px solid var(--line);
+        border-radius: 12px; background: var(--panel); color: var(--ink);
+        box-shadow: 0 18px 40px rgba(0, 0, 0, .5); pointer-events: none;
+      }
+      .skin-questions-flyout[hidden] { display: none; }
+      .skin-questions-flyout .skin-flyout-name {
+        display: block; font-size: 13.5px; font-weight: 700;
+        line-height: 1.2; margin-bottom: 4px;
+      }
+      .skin-questions-flyout .skin-question {
+        display: block; font-size: 12px; line-height: 1.35; color: var(--focus);
+      }
+      .skin-questions-flyout .skin-question:before { content: "? "; }
+      @media (max-width: 700px) {
+        .skin-menu { width: calc(100vw - 16px); }
+        .skin-menu-group { grid-template-columns: 1fr; }
+        .skin-menu .view-nav-item { min-height: 44px; }
+      }
+      @media (hover: hover) and (pointer: fine) {
+        .skin-menu .view-nav-item:hover .skin-questions,
+        .skin-menu .view-nav-item:focus-visible .skin-questions { display: none; }
+      }
+      @media (hover: none), (pointer: coarse) {
+        .skin-questions-flyout { display: none !important; }
+        .skin-menu .view-nav-item.is-questions-open .skin-questions,
+        .skin-menu .view-nav-item:focus-visible .skin-questions { display: flex; }
+        .skin-menu .view-nav-item.is-questions-open {
+          background: var(--paper-2);
+          outline: 2px solid var(--focus); outline-offset: -2px;
+        }
+        .skin-menu .view-nav-item.is-questions-open .skin-questions:after {
+          content: "Tap again to open"; font-size: 10.5px;
+          font-weight: 700; color: var(--muted); margin-top: 2px;
+        }
+      }
       .skin-note {
         position: fixed;
         left: 50%;

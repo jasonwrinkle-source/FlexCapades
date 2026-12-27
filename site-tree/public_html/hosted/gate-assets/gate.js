@@ -706,6 +706,90 @@
 
           function menuOpen() { return !menu.hidden; }
 
+          /* Picker parity with the app (Jason, 2026-12-27): same
+             expanding categories and big-question behaviour as
+             app/js/view-nav/03-skin-menu.js — flyout card beside
+             the picker on hover-capable fine pointers, first tap
+             expands questions inline on touch, second tap opens. */
+          function fineHover() {
+            try {
+              return window.matchMedia("(hover:hover) and (pointer:fine)").matches;
+            } catch (e) { return false; }
+          }
+          var flyout = document.createElement("div");
+          flyout.className = "skin-questions-flyout";
+          flyout.id = "skinQuestionsFlyout";
+          flyout.setAttribute("role", "tooltip");
+          flyout.hidden = true;
+          document.body.appendChild(flyout);
+          var flyoutTimer = null;
+          var flyoutFor = null;
+          function hideFlyout() {
+            if (flyoutTimer) { clearTimeout(flyoutTimer); flyoutTimer = null; }
+            flyoutFor = null;
+            flyout.hidden = true;
+          }
+          function skinName(item) {
+            var n = item.querySelector(".skin-name");
+            return n ? n.textContent.trim() : (item.getAttribute("data-skin") || "That skin");
+          }
+          function showFlyout(item) {
+            if (!fineHover() || !menuOpen() || !item) return;
+            if (item.closest && item.closest("[hidden]")) return;
+            var qs = item.querySelectorAll(".skin-question");
+            if (!qs.length) { hideFlyout(); return; }
+            flyoutFor = item;
+            flyout.textContent = "";
+            var name = document.createElement("span");
+            name.className = "skin-flyout-name";
+            name.textContent = skinName(item);
+            flyout.appendChild(name);
+            qs.forEach(function (q) {
+              var sp = document.createElement("span");
+              sp.className = "skin-question";
+              sp.textContent = q.textContent;
+              flyout.appendChild(sp);
+            });
+            item.setAttribute("aria-describedby", flyout.id);
+            flyout.hidden = false;
+            var mr = menu.getBoundingClientRect();
+            var ir = item.getBoundingClientRect();
+            var fw = flyout.offsetWidth, fh = flyout.offsetHeight;
+            var left = mr.right + 8;
+            if (left + fw > window.innerWidth - 8) left = mr.left - fw - 8;
+            if (left < 8) left = Math.max(8, window.innerWidth - fw - 8);
+            var top = Math.max(8, Math.min(ir.top, window.innerHeight - fh - 8));
+            flyout.style.left = left + "px";
+            flyout.style.top = top + "px";
+          }
+          function queueFlyout(item) {
+            if (flyoutFor === item && !flyout.hidden) return;
+            if (flyoutTimer) clearTimeout(flyoutTimer);
+            flyoutTimer = setTimeout(function () {
+              flyoutTimer = null;
+              showFlyout(item);
+            }, 180);
+          }
+          menu.addEventListener("mouseover", function (ev) {
+            var it = ev.target && ev.target.closest
+              ? ev.target.closest("[data-skin]") : null;
+            if (it && menu.contains(it)) queueFlyout(it);
+            else hideFlyout();
+          });
+          menu.addEventListener("mouseleave", hideFlyout);
+          menu.addEventListener("scroll", hideFlyout);
+          menu.addEventListener("focusin", function (ev) {
+            var it = ev.target && ev.target.closest
+              ? ev.target.closest("[data-skin]") : null;
+            var keyboard = true;
+            try { keyboard = it && it.matches(":focus-visible"); } catch (e) {}
+            if (it && menu.contains(it) && keyboard) showFlyout(it);
+            else if (!it) hideFlyout();
+          });
+          menu.addEventListener("focusout", function (ev) {
+            if (!ev.relatedTarget || !menu.contains(ev.relatedTarget)) hideFlyout();
+          });
+
           function showNote(text) {
             if (!note) return;
             note.textContent = text;
@@ -761,6 +845,7 @@
           }
 
           function closeMenu() {
+            hideFlyout();
             if (!menuOpen()) return;
             menu.hidden = true;
           }
@@ -797,8 +882,40 @@
           }
 
           menu.addEventListener("click", function(e) {
+            var cat = e.target && e.target.closest
+              ? e.target.closest("[data-skin-category]") : null;
+            if (cat && menu.contains(cat)) {
+              var id = cat.getAttribute("data-skin-category");
+              var wasOpen = cat.getAttribute("aria-expanded") === "true";
+              menu.querySelectorAll("[data-skin-category]").forEach(function (b) {
+                var open = !wasOpen && b.getAttribute("data-skin-category") === id;
+                b.setAttribute("aria-expanded", open ? "true" : "false");
+                b.classList.toggle("is-open", open);
+                var caret = b.querySelector(".skin-menu-category-caret");
+                if (caret) caret.textContent = open ? "\u25be" : "\u25b8";
+              });
+              menu.querySelectorAll("[data-skin-group]").forEach(function (g) {
+                g.hidden = wasOpen || g.getAttribute("data-skin-group") !== id;
+              });
+              hideFlyout();
+              menu.querySelectorAll(".is-questions-open").forEach(function (b) {
+                b.classList.remove("is-questions-open");
+              });
+              var r = menu.getBoundingClientRect();
+              positionMenu(r.left, r.top - 8);
+              return;
+            }
             var it = e.target && e.target.closest ? e.target.closest("[data-skin]") : null;
-            if (it && menu.contains(it)) choose(it);
+            if (it && menu.contains(it)) {
+              if (!fineHover() && !it.classList.contains("is-questions-open")) {
+                menu.querySelectorAll(".is-questions-open").forEach(function (b) {
+                  b.classList.remove("is-questions-open");
+                });
+                it.classList.add("is-questions-open");
+                return;
+              }
+              choose(it);
+            }
           });
 
           var brandClickTimer = null;

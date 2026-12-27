@@ -220,7 +220,7 @@
       </div>
     </dialog>
 
-    <div aria-label="Choose a skin" class="skin-menu" hidden="" id="skinMenu" role="menu">
+    <div aria-label="Choose a skin" class="view-nav-menu skin-menu" hidden="" id="skinMenu" role="menu">
       <div class="skin-menu-section-header" role="presentation">Action maps — give / receive</div>
       <button aria-checked="false" class="view-nav-item" data-skin="dancecapades" role="menuitemradio" type="button"><span class="skin-label"><span class="skin-name">Dancecapades</span><span class="skin-desc">lead, follow, and move together</span></span></button>
       <button aria-checked="false" class="view-nav-item" data-skin="questcapades" role="menuitemradio" type="button"><span class="skin-label"><span class="skin-name">Questcapades</span><span class="skin-desc">the tales a table tells</span></span></button>
@@ -273,35 +273,10 @@
 
     <script defer="" src="/hosted/gate-assets/gate.js?v=__SX_CACHE__"></script>
 
-    <script>
-      // Immediately open the skin picker menu under the Flex.Capades.IO button
-      (function() {
-        function openPickerNow() {
-          var titleBtn = document.getElementById("gateAppAboutBtn");
-          var menu = document.getElementById("skinMenu");
-          if (!titleBtn || !menu) return;
-          var r = titleBtn.getBoundingClientRect();
-          if (r.width > 0 && r.height > 0) {
-            menu.style.visibility = "hidden";
-            menu.hidden = false;
-            var mw = menu.offsetWidth, mh = menu.offsetHeight;
-            var left = Math.max(8, Math.min(r.left, window.innerWidth - mw - 8));
-            var top = r.bottom + 8;
-            if (top + mh > window.innerHeight - 8) top = Math.max(8, r.top - mh - 8);
-            menu.style.left = left + "px";
-            menu.style.top = top + "px";
-            menu.style.visibility = "";
-          }
-        }
-        if (document.readyState === "loading") {
-          document.addEventListener("DOMContentLoaded", openPickerNow);
-        } else {
-          openPickerNow();
-        }
-        window.addEventListener("load", openPickerNow);
-      })();
-    </script>
-
+    <!-- Picker opens from gate.js auto-open, which renders the same
+         expanding-category menu as the app before positioning it.
+         The old inline opener unhid the static all-maps fallback
+         first, so capades.io flashed a different, uglier picker. -->
     <script>
       /* Picker landing ping: counts flex.capades.io visits in the shared analytics */
       (function () {
