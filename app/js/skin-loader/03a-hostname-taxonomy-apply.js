@@ -57,7 +57,8 @@
     try {
       var q = new URLSearchParams(window.location.search || "");
       var s = q.get("skin");
-      if (s && SKIN_IDS.indexOf(s) !== -1) return s;
+      var stagedSkin = window.SX.SX_SKINS && window.SX.SX_SKINS[s] && window.SX.SX_SKINS[s].staged;
+      if (s && !stagedSkin && s !== "thanacapades" && SKIN_IDS.indexOf(s) !== -1) return s; // thanacapades: nonpublic staging 2026-12-26, catalog-absent fallback must not boot it
     } catch (e) { /* no skin param */ window.SX.sxErrLog("03-taxonomy-loader-layout:57", e); }
     return null;
   }

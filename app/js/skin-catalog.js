@@ -58,7 +58,12 @@
     kincapades: { id: "kincapades", prefix: "kin", name: "Kincapades", desc: "who counts as kin, what kin owe, and where claims end", type: "stance", cluster: "everyday" },
     somacapades: { id: "somacapades", prefix: "soma", name: "Somacapades", desc: "inhabiting a body — sensing, limits, rest, care, and aging", type: "stance", cluster: "everyday" },
     topocapades: { id: "topocapades", prefix: "topo", name: "Topocapades", desc: "place and belonging — staying, leaving, exile, and return", type: "stance", cluster: "everyday" },
-    thanacapades: { id: "thanacapades", prefix: "thana", name: "Thanacapades", desc: "mortality, grief and remembrance — fictional conversations for adults", type: "stance", cluster: "everyday" }
+    // Nonpublic staging (Jason 2026-12-26): accepted, NOT released.
+    // staged:true keeps Thana out of every picker/menu/gate listing and
+    // blocks ?skin= boot until the Clawdia packet + Chatterine-Research
+    // keyed review clear it. Hostname mapping stays for that day; the
+    // server answers thana.capades.io with 503 meanwhile (.htaccess).
+    thanacapades: { id: "thanacapades", prefix: "thana", name: "Thanacapades", desc: "mortality, grief and remembrance — fictional conversations for adults", type: "stance", cluster: "everyday", staged: true }
   };
 
   var HOSTNAME_TO_SKIN = {};
@@ -72,6 +77,7 @@
       HOSTNAME_TO_SKIN[item.prefix] = id;
       SKIN_TO_PREFIX[id] = item.prefix;
       SKIN_IDS.push(id);
+      if (item.staged) continue;
       GATE_SKINS[item.prefix] = [
         item.name,
         item.prefix.charAt(0).toUpperCase() + item.prefix.slice(1) + ".Capades.IO"
@@ -605,7 +611,7 @@
     try {
       if (typeof location === "undefined") return null;
       var q = new URLSearchParams(location.search || "").get("skin");
-      if (q && SKINS[q]) return q;
+      if (q && SKINS[q] && !SKINS[q].staged) return q;
     } catch (_) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("skin-catalog.js:89", _); }
     return null;
   }
@@ -626,7 +632,7 @@
     { id: "science", label: "Science and math", skins: ["chemcapades", "biocapades", "quantacapades", "expericapades", "simulcapades", "mattercapades", "praxicapades", "theoricapades"] },
     { id: "belief", label: "Belief and ultimate questions", skins: ["forescapades", "dharmacapades", "philoscapades", "nouscapades", "tripcapades", "fastcapades", "teleocapades"] },
     { id: "society", label: "Society, tech and dialogue", skins: ["poliscapades", "techcapades", "sagecapades", "discoursecapades", "metaindabacapades", "flexcapades", "responsacapades", "nomocapades", "laborcapades"] },
-    { id: "everyday", label: "Everyday life", skins: ["aesthcapades", "linguacapades", "vocapades", "oikoscapades", "ludocapades", "chronocapades", "philiacapades", "kincapades", "somacapades", "topocapades", "thanacapades"] }
+    { id: "everyday", label: "Everyday life", skins: ["aesthcapades", "linguacapades", "vocapades", "oikoscapades", "ludocapades", "chronocapades", "philiacapades", "kincapades", "somacapades", "topocapades"] }
   ];
 
   // Dynamic DOM renderer for .skin-menu, grouped by cluster
@@ -639,7 +645,7 @@
       html.push('<div class="skin-menu-section-header" role="presentation">' + cluster.label + '</div>');
       cluster.skins.forEach(function (sid) {
         var s = SKINS[sid];
-        if (!s) return;
+        if (!s || s.staged) return;
         var isCur = (sid === active);
         html.push('<button aria-checked="' + (isCur ? "true" : "false") + '" class="view-nav-item' + (isCur ? " is-current" : "") + '" data-skin="' + s.id + '" role="menuitemradio" type="button"><span class="skin-label"><span class="skin-name">' + s.name + '</span><span class="skin-desc">' + s.desc + '</span></span></button>');
       });

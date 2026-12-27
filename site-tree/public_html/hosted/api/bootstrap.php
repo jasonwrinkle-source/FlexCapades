@@ -167,7 +167,6 @@ function hosted_prefix_to_skin(): array
         'kin'          => 'kincapades',
         'soma'         => 'somacapades',
         'topo'         => 'topocapades',
-        'thana'        => 'thanacapades',
     ];
 }
 

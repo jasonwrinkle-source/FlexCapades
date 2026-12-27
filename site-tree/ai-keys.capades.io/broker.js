@@ -85,7 +85,6 @@
     "https://teleo.capades.io",
     "https://theori.capades.io",
     "https://topo.capades.io",
-    "https://thana.capades.io",
     "https://trip.capades.io",
     "https://voca.capades.io"
   ];

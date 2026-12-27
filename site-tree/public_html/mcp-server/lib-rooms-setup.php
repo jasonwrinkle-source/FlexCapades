@@ -29,6 +29,13 @@ function cap_prune_rooms(array &$store): void {
 /* ---------- rooms: host phone capability endpoints ---------- */
 
 function cap_valid_skin_id($skin): bool {
+    // Nonpublic staging (Jason 2026-12-26): Thanacapades is accepted,
+    // NOT released. MCP reads skin JSON from disk, so the web 503 gate
+    // alone would still let a room surface Thana topics/ratings.
+    // Refuse the staged skin at this single choke point (room host,
+    // wandering, agenda, record tools) until the Clawdia packet +
+    // Chatterine-Research keyed review clear release.
+    if ($skin === 'thanacapades') return false;
     return is_string($skin) && (bool)preg_match('/^[a-z]+capades$/', $skin);
 }
 
