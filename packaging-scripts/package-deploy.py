@@ -340,8 +340,17 @@ def verify_broker(tar, build_num):
     and broker.js loaded via the build-stamped (cache-busting) URL."""
     broker_js = tar.extractfile(
         "capades.io/public_html/ai-keys/broker.js").read().decode("utf-8")
+    catalog = open(os.path.join(ROOT_DIR, "app", "js", "skin-catalog.js"),
+                   encoding="utf-8").read()
+    staged = set(re.findall(r'prefix: "([^"]+)"[^}]*staged: true', catalog))
     for prefix in catalog_skin_prefixes():
         origin = f'"https://{prefix}.capades.io"'
+        if prefix in staged:
+            # Nonpublic staging gate: staged skins stay out of the broker
+            # allowlist until public release (Thana, 2026-12-26).
+            if origin in broker_js:
+                raise AssertionError(f"broker.js allowlists staged skin {origin}")
+            continue
         if origin not in broker_js:
             raise AssertionError(f"broker.js allowlist lacks {origin}")
     for needle in ("'deepseek'", "'openrouter'", "'mistral'"):
