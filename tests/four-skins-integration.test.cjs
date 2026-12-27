@@ -1,5 +1,5 @@
 // Labor/Kin/Soma/Topo integration (Jason accepted 2026-12-21 04:24 CST;
-// Thana held, NOT integrated). Counts pin topics/poles/reasons per skin.
+// Thana candidate accepted Dec 26). Counts pin topics/poles/reasons per skin.
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const path = require("node:path");
@@ -8,7 +8,9 @@ const NEW = {
   laborcapades: ["labor", "society", 47, 109, 327],
   kincapades: ["kin", "everyday", 48, 96, 288],
   somacapades: ["soma", "everyday", 49, 101, 303],
-  topocapades: ["topo", "everyday", 54, 108, 327],
+  topocapades: ["topo", "everyday", 54, 108, 327],,
+  thanacapades: ["thana", "everyday", 49, 119, 379],
+  thanacapades: { id: "thanacapades", prefix: "thana", name: "Thanacapades", desc: "mortality, grief and remembrance — fictional conversations for adults", type: "stance", cluster: "everyday" }
 };
 function topics(d) {
   const out = [];
@@ -34,7 +36,7 @@ for (const [sid, [prefix, cluster, n, poles, reasons]] of Object.entries(NEW)) {
   const samples = Object.values(d.samples);
   const arch = samples.filter(s => s.kind === "archetype");
   assert.equal(arch.length, 8, `${sid} 8 archetypes`);
-  if (sid === "laborcapades") {
+  if (sid === "laborcapades" || sid === "thanacapades") {
     assert.equal(samples.filter(s => s.kind === "sample").length, 4, "Labor 4 extra samples");
     assert.equal(samples.length, 12, "Labor 8 archetypes + 4 samples");
   } else {
@@ -51,7 +53,7 @@ for (const [sid, [prefix, cluster, n, poles, reasons]] of Object.entries(NEW)) {
   assert.ok(catalog.includes(`"${sid}"`), `${sid} in a cluster listing`);
   assert.ok(broker.includes(`https://${prefix}.capades.io`), `broker origin ${prefix}`);
 }
-assert.equal(emblems, 36, "36 emblems across the four skins");
-assert.equal(fs.readdirSync(path.join(root, "app/data/skins")).filter(f => f.endsWith(".json")).length, 37, "37 skins total");
-assert.ok(!fs.existsSync(path.join(root, "app/data/skins/thanacapades.json")), "Thana held, not integrated");
-console.log("PASS: four-skins integration (Labor 47/109/327 8+4, Kin 48/96/288, Soma 49/101/303, Topo 54/108/327; 36 emblems; 37 skins; Thana held)");
+assert.equal(emblems, 48, "48 emblems across the five skins");
+assert.equal(fs.readdirSync(path.join(root, "app/data/skins")).filter(f => f.endsWith(".json")).length, 38, "38 skins total");
+assert.ok(catalog.includes('"topocapades", "thanacapades"'));
+console.log("PASS: four-skins integration (Labor 47/109/327 8+4, Kin 48/96/288, Soma 49/101/303, Topo 54/108/327; 48 emblems; 38 skins; Thana candidate)");
