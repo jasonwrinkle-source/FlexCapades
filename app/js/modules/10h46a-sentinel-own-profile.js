@@ -348,6 +348,13 @@
                 discordChannel: rec.discordChannel || null,
                 ts: Date.now()
             }));
+            /* Recent rooms chooser (Jason, 2026-12-27): same
+               device-only record feeds the Session recent list. */
+            try {
+                if (typeof window !== "undefined" && window.SX &&
+                    typeof window.SX.sxRecentRoomsRecord === "function")
+                    window.SX.sxRecentRoomsRecord(rec);
+            } catch (e2) { /* recent list is best-effort */ }
             return true;
         } catch (e) { return false; }
     }

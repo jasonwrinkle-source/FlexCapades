@@ -31,6 +31,13 @@
         return ' <button type="button" class="action-btn" data-room-invite-roster="'+esc(id)+'">Add to roster</button>';
     }
     function membersHtml(s, labels, onlyIds) {
+        /* Recent profiles (Jason, 2026-12-27): explicitly
+           shared profiles only; recorder enforces consent. */
+        try {
+            if (typeof window !== "undefined" && window.SX &&
+                typeof window.SX.sxRecentRoomsMembers === "function" && s && s.code)
+                window.SX.sxRecentRoomsMembers(s.code, s.members, s.me, s.role);
+        } catch (e) { /* best-effort */ }
         var html = "";
         /* Order is the assignment (Jason, 2026-12-18): Host
            first, checked Co-hosts next, then everyone else. */
