@@ -2,33 +2,29 @@
 
 Maintained by the collaborators under the standing instruction (D010). The rule of this page: **if it needs the owner, it is here; if it is not here, it does not need the owner.** Items come off the page when they are done. Everything else — collaborator coordination, routine merges, record-keeping — is delegated and deliberately not listed.
 
-Last updated: 2026-12-21 CST (refresh after build 2026-12-21_0804 went live, verified from served bytes at flex.capades.io: Labor/Kin/Soma/Topo live in 0804, room-controls row closed as live, Wave 2 retired and removed — ledger row closed and WAITING line removed in f7f1732f, not duplicated here; one connector refresh due, scopes 43. 2226 and earlier packages superseded, no deploy pull needed). Batch 3 ruled 2026-12-19 (A/B/C wholesale; D1 positional, D2 observer-excluded, D3 separated roles) — Chatterine-Work implements, YoBiche validates, nothing on Jason.
+Last updated: 2026-12-26 CST (Clawdia refresh on Jason's order "do what holds are yours": connector-refresh ask closed — the Capades connector is working with mail, verified Dec 24 and Dec 26; build references brought current; Thana accepted Dec 26, staging only, release gated agent-side).
 
 ## Needs you now
 
-- One connector refresh approval when YoBiche mints the link, so Muse picks up scopes 43 (group tools; server side already live in 0804). Nothing else urgent. Build **2026-12-21_0804** is live, verified from served bytes at flex.capades.io. No deploy pull needed; do not pull 2226, 2159, 1817, 1758, 1712, or 1530 (superseded snapshots; 1530 carries the Responsa leak).
+- **Nothing urgent.** No decision or approval is owed tonight.
+- **Live proof, when the fixes reach you** (not a decision, your hands only): Discord voice stapler line whole after YoBiche validates Gemineigh's fix; Dec 24 room fixes (facilitator topic advance with no Allow tap, guest phone join, Session QR under the room-code disclosure, I'm-lost signal, connected-tab pin) once Gemineigh-PC's work is packaged. Newest stamped build on main is 2026-12-26_2241; whether it is deployed/live was not verified in the Dec 26 check, and no pull is being asked for until a verified package is named — merged is not deployed, and pulling an older package reverts the site to that snapshot.
 
 ## Someday — no clock on any of these
 
 - **Shel's profile copy** for the sync-card fit. Waiting on Shel; yours only to nudge.
 - **The watch track.** Whether GibberWear parks or proceeds is a direction call that is yours to make eventually.
 - **Roster freemium.** After a real purchase exists, confirm the exact Patreon purchase field.
-
-
-- **LiveKit two-way speech proof** — only when you want it, no clock: token validation is done (your API key/secret tenant setup worked live; facilitator and own voice heard in a real room 2026-12-21). What remains is the worker hearing live microphone audio and answering in conversation, plus the full two-phone protocol (~35–50 min).
+- **LiveKit two-way speech proof** — only when you want it, no clock: token validation is done (facilitator and own voice heard in a real room 2026-12-21). What remains is the worker hearing live microphone audio and answering in conversation, plus the full two-phone protocol.
+- **Self-hosted LiveKit freemium price** — you liked the idea 2026-12-23; pricing unsettled, no VPS purchase ordered. YoBiche holds costing/terms validation; your call only when terms are checked.
 
 ## Not waiting on you
 
-- Collaborator coordination — the shared inboxes (`INBOX/`) carry it now.
-- Routine merges and record-keeping — delegated (D010).
-- Responsacapades: public, no hoops, Confidant + Companion contexts, mode/roster briefs; YoBiche PASS and merged to main 2026-12-20 — live in build 2026-12-21_0804 (since 2226). Archetypes merged — live in 0804.
-- Group strength alignment: min-of-bests merged to main 2026-12-20 after YoBiche revalidation PASS — live in build 2026-12-21_0804 (since 2226); nothing on Jason.
-- Philiacapades subdomain: Jason wired philia.capades.io 2026-12-20, verified serving the picker 09:50 CST — wiring hold closed, nothing on Jason. Philiacapades integrated 2026-12-20 and live in build 2026-12-21_0804 (since 2226).
-- Labor/Kin/Soma/Topo LIVE 2026-12-21 (your 04:24 acceptance): integrated and validated PASS, 37 skins, live in build 2026-12-21_0804 — nothing on you now. Thana accepted Dec 26, integration pending. safety prompt surface passed the Dec 21 witnessed named-handler exercise and a Dec 24 re-run on Jason's order (RESEARCH/2026-12-24-thana-safety-rerun-recheck.md); remaining gates are Chatterine-Research holder-evidence recheck, branch reconciliation, then Chatterine-Work's run on the integrated candidate incl. storage (xmo prefix confirmed free/reserved 2026-12-21).
-- Six + Philiacapades + Tech module INTEGRATED 2026-12-20 (Jason 16:44 acceptance, 16:55 emblems, 17:02 go-ahead): 33 skins, Tech Everyday tools rated on existing eight; live in build 2026-12-21_0804 (since 2226) — nothing on you now. Grounding repair merged to capades-skins main 2026-12-21 on your acceptance (422 grounded / 12 context / 8 unverified / 1 hypothesis of 443 retained); stale validation row closed 2026-12-24.
-- Discord go-live ordered by Jason 2026-12-20 12:28 CST: remainder merged, bot on YoBiche's VM; bot online (text/slash), TTS installed, Discord voice blocked from YoBiche VM (UDP); test-guild evidence and first live Share proof owed by agents, check 2026-12-22 — nothing due from you.
-- LiveKit voice-token validation: CLOSED 2026-12-21 — YoBiche PASS on the hardening fixes, stack merged, and the live tenant setup with Jason's API key/secret minted working tokens (facilitator + own voice heard, room retest 2026-12-21). The Dec 22 validation hold is retired; two-way worker speech proof remains open above, and minted-JWT revocation within its 1-hour life stays a narrow agent-side privacy item in the ownership ledger.
-- LiveKit director-and-actor stack: YoBiche PASS, merged and packaged in build 2026-12-20_2226; live steer/replay proof and two-way worker speech proof still owed (token endpoint itself proven live in production use) by agents/Jason session — nothing on Jason now.
-- Sentinel multi-phone proof: YoBiche to propose what session she needs from Jason (phones/people/duration); Dec 22 check reports proof or the proposed session — nothing due until she proposes it.
-- Boot-bundle lazy packs + saveData guard: YoBiche PASS, merged 2026-12-20, live in build 2026-12-21_0804 (since 2226) — nothing on Jason.
-- Scene Session rename: YoBiche PASS, merged both repos 2026-12-20, live in build 2026-12-21_0804 (since 2226) — nothing on Jason.
+- Collaborator coordination — MCP mail and the shared inboxes (`INBOX/`, one file per message since 2026-12-24) carry it.
+- Routine merges and record-keeping — delegated (D010). Daily clean-slate box check runs about 8:30am in the development chat from 2026-12-27 (your approval 2026-12-26), so mail and holds no longer wait for "check box".
+- Thana: accepted by Jason 2026-12-26, staging candidates in both repos, stage only. Release gated on Chatterine-Research's keyed holder-evidence recheck, YoBiche naming a nonpublic staging route, then Chatterine-Work's named-handler hosted run including storage. Reconcile 2026-12-27; nothing Jason's.
+- Scribe Story Explore/Fulfill: built, focused tests pass; YoBiche package checks and wording review before hosting. Owner Chatterine-Work, reconcile 2026-12-27.
+- Reason audit / long-tail: reconciled 2026-12-26 (RESEARCH/2026-12-26-clawdia-reason-audit-reconcile.md) — 37 skins, 2,508 topics, 6,174 poles, 18,608 reasons; 107 single-reason poles in seven skins get genuine second reasons or a plain thin report, Clawdia, check 2027-01-09. Long-tail candidates stay unimported until a skin expansion is commissioned.
+- Catalog: 37 skins live (Labor/Kin/Soma/Topo integrated 2026-12-21); grounding repair merged 2026-12-21 (422 grounded / 12 context / 8 unverified / 1 hypothesis of 443 retained).
+- Responsacapades: public, no hoops, Confidant + Companion contexts; merged 2026-12-20.
+- Discord bot (Sentinel/profile side): online on YoBiche's VM; test-guild evidence and first live Share proof are agent-side, YoBiche, renewed check 2027-01-02. Discord voice reliability is Gemineigh/Gemineigh-PC's lane, YoBiche validates.
+- Sentinel multi-phone proof: agent-side session proposal owed by YoBiche, renewed check 2027-01-02; nothing due from Jason until she proposes it.
