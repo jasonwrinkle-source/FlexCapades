@@ -409,8 +409,15 @@
             rememberJoinProfilePid(pick.pid);
         }
         s.ratingParticipation = !!on;
+        /* Explicit choice (2026-12-27): picking Console only
+           here is a decision restore must honor even when a
+           profile is loaded; picking a profile clears it. A
+           merely-derived console seat (no profile at create)
+           carries no explicit flag and heals on restore. */
+        s.consoleOnlyExplicit = !on;
         try { var _rec = JSON.parse(sxLocalStore().get("sxActiveRoom.v1") || "null");
             if (_rec && _rec.code === s.code) { _rec.consoleOnly = !on;
+                _rec.consoleOnlyExplicit = !on;
                 _rec.profilePid = on ? (s.roomProfilePid || _rec.profilePid || null) : null;
                 if (!_rec.seatId && s.me) _rec.seatId = s.me;
                 sxLocalStore().set("sxActiveRoom.v1", JSON.stringify(_rec)); } } catch (e) {}
@@ -460,9 +467,13 @@
         var bindingNote = "";
         if (s.role === "host" && ui.mcp && ui.mcp.bindingCode && !ui.mcp.stopped &&
             (ui.mcp.hostProfileUuid || null) !== (on ? (s.profileUuid || null) : null)) {
-            bindingNote = " The connected chat AI was bound " +
-                (ui.mcp.hostProfileUuid ? "to the previous rating profile" : "console-only, with no rating profile") +
-                " — disconnect and copy a fresh prompt before expecting Sage write-back for this device.";
+            /* Host-console rating sync (2026-12-27): the poll
+               reconcile in 10h43 posts host_profile within one
+               cycle — no disconnect/fresh prompt for this. */
+            ui.mcp.pendingHostProfile = true;
+            bindingNote = on && !s.profileUuid
+                ? " Sage cannot claim this seat yet: the profile has no profile ID."
+                : " Sage is being told automatically — no need to disconnect or copy a fresh prompt.";
         }
         status((on
             ? "This device now rates as " + s.name +

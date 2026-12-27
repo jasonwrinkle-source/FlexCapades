@@ -201,6 +201,27 @@ function cap_tool_dispatch(string $widgetUri, string $name,
         $disconnected = cap_binding_disconnected_message($args['room_binding']);
         if ($disconnected !== null) throw new RuntimeException($disconnected);
     }
+    /* Sage continuity phase 1: an empty room_binding on a tool
+       whose schema declares one is re-attached server-side when
+       exactly one active binding matches this Mcp-Session-Id +
+       subject + client (cap_continuity_inject_binding fails
+       closed on zero/several/revoked). Non-empty values are never
+       rewritten; tools without a room_binding property never
+       gain one. Explicit bindings move last_tool_at for the host
+       phone's facilitator status. */
+    $schema = $registry[$name]['def']['inputSchema'] ?? null;
+    $acceptsBinding = is_array($schema)
+        && isset($schema['properties']['room_binding']);
+    $bindingArg = $args['room_binding'] ?? null;
+    if ($acceptsBinding && ($bindingArg === null
+            || (is_string($bindingArg) && trim($bindingArg) === ''))) {
+        $injected = function_exists('cap_continuity_inject_binding')
+            ? cap_continuity_inject_binding($auth) : null;
+        if ($injected !== null) $args['room_binding'] = $injected;
+    } elseif (is_string($bindingArg) && trim($bindingArg) !== ''
+            && function_exists('cap_continuity_touch_binding')) {
+        cap_continuity_touch_binding($bindingArg);
+    }
     $handler = $registry[$name]['handler'];
     return $handler($name, $args, $auth);
 }

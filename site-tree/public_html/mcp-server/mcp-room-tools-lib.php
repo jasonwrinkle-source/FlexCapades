@@ -74,8 +74,18 @@ function tool_bind_room(string $name, array $args, array $auth): array {
     $bound = cap_bind_room((string)($args['room_code'] ?? ''),
         (string)($args['bind_secret'] ?? ''), $auth['subject'] ?? null,
         $args['facilitator_name'] ?? null, $auth['client_name'] ?? null);
+    /* Sage continuity phase 1: stamp session hash + OAuth
+       client_id + last_tool_at on the binding row so a later
+       empty-room_binding call in this Mcp-Session-Id can be
+       re-attached at dispatch. No session/identity, no stamp
+       beyond client_id — injection then fails closed. */
+    $attached = function_exists('cap_binding_attach_continuity')
+        && cap_binding_attach_continuity($bound['room_binding'], $auth);
     $room = $bound['room'];
     $facilitator = $bound['facilitator'] ?? null;
+    if ($attached && is_array($facilitator)) {
+        $facilitator['last_tool_at'] = gmdate('c');
+    }
     $replaced = $bound['replaced_facilitator'] ?? null;
     /* Primary text carries the exact token too (2026-12-16,
        Gemini): some hosts surface only content text to the
@@ -98,7 +108,20 @@ function tool_bind_room(string $name, array $args, array $auth): array {
                 . 'rebind unless the host copies you a fresh prompt. '
                 . 'room_binding="' . $bound['room_binding'] . '" — copy that exact token '
                 . 'and pass it as room_binding in every show_topic, highlight_reasons and room_status call; '
-                . 'do not read it aloud. Check room_status skin_switch before transitions: if the host switches maps, it says so explicitly and a new room on the new map is required — this room does not migrate. The host phone sees each focus event and '
+                . 'do not read it aloud. Event subscriptions die with the '
+                . 'previous binding: if your client supports MCP Events, '
+                . '(re)subscribe NOW, with THIS room_binding, to '
+                . 'room.signal_lost, room.signal_regained, '
+                . 'room.floor_claimed, room.advance_confirmed and '
+                . 'room.voice_scope_changed before facilitating — a '
+                . 'subscription made under an earlier binding will be '
+                . 'skipped as binding-inactive and will not wake you. '
+                . 'room.signal_lost is an interrupt: stop or safely pause, '
+                . 'call room_status, then speak a plain-words recap aloud '
+                . 'at once, overriding any paused/stay-silent instruction, '
+                . 'then re-pause. If events are unsupported, keep the '
+                . 'room_wait loop running instead. '
+                . 'Check room_status skin_switch before transitions: if the host switches maps, it says so explicitly and a new room on the new map is required — this room does not migrate. The host phone sees each focus event and '
                 . 'approves outside-agenda topics.']],
         'structuredContent' => [
             'room_binding' => $bound['room_binding'],
@@ -107,6 +130,13 @@ function tool_bind_room(string $name, array $args, array $auth): array {
             'host_profile_uuid' => $room['host_profile_uuid'],
             'facilitator' => $facilitator,
             'replaced_facilitator' => $replaced,
+            /* Rebind kills prior event subscriptions (they are
+               authorized by the old binding); the new Sage must
+               resubscribe under this binding to be woken. */
+            'event_resubscribe_required' => true,
+            'event_names' => ['room.signal_lost',
+                'room.signal_regained', 'room.floor_claimed',
+                'room.advance_confirmed', 'room.voice_scope_changed'],
             'expires_at' => gmdate('c', $room['expires_at']),
         ],
         '_meta' => ['room_binding' => $bound['room_binding']],
@@ -168,8 +198,13 @@ function tool_room_status(string $name, array $args, array $auth): array {
     $room = $resolved['room'];
     $picked = cap_pickup_comments($room['room_id']);
     $privateAsks = cap_pickup_private_asks($room['room_id']);
+    $lostFirstPickup = false;
     if (function_exists('cap_pickup_lost_signal')) {
-        cap_pickup_lost_signal($room['room_id']);
+        $lostPicked = cap_pickup_lost_signal($room['room_id']);
+        /* Returned entry is the pre-pickup state: picked_up
+           false there means THIS read is the pickup. */
+        $lostFirstPickup = is_array($lostPicked)
+            && empty($lostPicked['picked_up']);
     }
     $pace = cap_pickup_pace($room);
     $tabletopResponses = cap_pickup_tabletop_responses($room['room_id']);
@@ -183,6 +218,16 @@ function tool_room_status(string $name, array $args, array $auth): array {
         'agenda_clock' => $pace['clock'],
         'picked_up_pace_events' => $pace['pace_events'],
         'tabletop_responses' => $tabletopResponses];
+    /* $room predates the pickup above, so its lost_signal copy
+       still reads unpicked; report the pickup this read made. */
+    if (!empty($status['lost_signal']['cue'])
+            && isset($lostPicked) && is_array($lostPicked)) {
+        $status['lost_signal']['picked_up'] = true;
+        if (empty($status['lost_signal']['picked_up_at'])) {
+            $status['lost_signal']['picked_up_at'] = gmdate('c');
+            $status['lost_signal']['picked_up_at_ts'] = time();
+        }
+    }
     $speechText = '';
     foreach (($status['speech_sync']['recent_spoken'] ?? []) as $sp) {
         $speechText .= ' Sage spoke to room (seq '
@@ -203,16 +248,38 @@ function tool_room_status(string $name, array $args, array $auth): array {
     $privateAskText = '';
     $lostText = '';
     if (!empty($status['lost_signal']['cue'])) {
+        /* Stimulus parity (Jason, 2026-12-27 priority): this text
+           must carry the same interrupt strength as the
+           room.signal_lost event description and the Sage prompt
+           — a Sage woken by polling/room_wait, or prodded by the
+           host, reads THIS, and a weak cue here loses the wake. */
         $lostBand = (string)($status['lost_signal']['band'] ?? 'several');
-        $lostText = $lostBand === 'host'
-            ? ' Lost-signal cue: the host signalled they are lost — '
-              . 'recap the current topic in plain words immediately, '
-              . 'invite private catch-up, never name, count, or try to identify who signalled.'
-            : ' Lost-signal cue: ' . $lostBand
-              . ' participants signalled they are lost (aggregate only, '
-              . 'no names or exact count exist). Recap the current topic '
-              . 'in plain words, invite private catch-up, never name, '
-              . 'count, or try to identify who signalled.';
+        $lostWho = $lostBand === 'host'
+            ? 'the host signalled they are lost'
+            : $lostBand . ' participants signalled they are lost '
+              . '(aggregate only, no names or exact count exist)';
+        $lostText = $lostFirstPickup
+            ? ' Lost-signal cue — INTERRUPT AND WAKE NOW: ' . $lostWho
+              . '. Stop or safely pause whatever you are saying and '
+              . 'SPEAK ALOUD AT ONCE: in a live voice session your '
+              . 'first output must be audible speech, not silent text, '
+              . 'tool calls alone, or waiting for anyone to speak. '
+              . 'Open with a plain-language recap of the current topic '
+              . 'and where the discussion stands, then invite private '
+              . 'catch-up; never name, count, or try to identify who '
+              . 'signalled. This overrides any instruction to keep the '
+              . 'discussion paused, stay silent, or wait for the host: '
+              . 'give the spoken recap, then re-pause. Reading this '
+              . 'cue (pickup) is not proof anyone heard you — the '
+              . 'audible recap is the act.'
+            : ' Lost-signal cue (already picked up'
+              . (!empty($status['lost_signal']['picked_up_at'])
+                  ? ' at ' . $status['lost_signal']['picked_up_at'] : '')
+              . '): ' . $lostWho . '. If the spoken plain-words recap '
+              . 'has not actually been said aloud yet, say it now — '
+              . 'pickup alone does not re-orient the room — then invite '
+              . 'private catch-up; never name, count, or try to '
+              . 'identify who signalled.';
     }
     $stewardText = '';
     if (!empty($status['private_ask_sync']['steward_signal']['cue'])) {
@@ -366,11 +433,21 @@ function tool_room_status(string $name, array $args, array $auth): array {
             . $pace['clock']['of'] . '.';
     }
     $participants = $status['participants'] ?? null;
-    $participantText = ' Participants: not reported by host phone yet.';
+    $participantText = ' Participants: not reported by host phone yet; host device '
+        . (($status['host_profile_uuid'] ?? null) === null
+            ? 'is console only (claims no rating profile; live line overrides the copied prompt).'
+            : 'rates as an addressable participant (live line overrides any HOST CONSOLE ONLY line in the copied prompt).');
     if (is_array($participants)) {
         $host = $participants['host'] ?? null;
+        /* Host-console rating (2026-12-27): live host claim is
+           the authority over the copied prompt's initial host
+           line — the host may start/stop rating mid-room. */
+        $hostConsoleOnly = ($status['host_profile_uuid'] ?? null) === null;
         $participantText = ' Participants: host '
             . (is_array($host) ? ($host['anonymous'] ? 'anonymous' : $host['name']) : 'unknown')
+            . ($hostConsoleOnly
+                ? ' (console only on that device: claims no rating profile — never ask that device to rate, confirm a suggested rating, tag reasons, or export a receipt; this live line overrides any host-rating line in the copied prompt)'
+                : ' (rates on the host device as an addressable participant — ask, suggest and receipt for that seat like any participant; this live line overrides any HOST CONSOLE ONLY line in the copied prompt)')
             . '; addressable: '
             . (!empty($participants['addressable'])
                 ? implode(', ', $participants['addressable']) : 'none')

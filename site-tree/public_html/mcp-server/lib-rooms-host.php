@@ -857,6 +857,45 @@ function cap_host_skin_switch(array &$store, array $room, string $roomId, array 
     return cap_room_public($store['rooms'][$roomId]);
 }
 
+/* Host-console rating sync (2026-12-27): the host device may
+   start rating (pick a Host profile in Stager) or go console
+   only AFTER the room/binding was created. Without this, the
+   server kept the create-time host_profile_uuid forever: a
+   console-created room stayed console-only to Sage (no ghost,
+   no receipt, never addressed) and a rating-created room kept
+   claiming a profile the host had dropped. The host phone
+   (host_secret holder) reports its current claim here; null is
+   the explicit console-only claim, a UUID is the rating
+   profile. room_status host_profile_uuid + participants.host
+   are the live authority over any copied prompt's initial
+   host line. Idempotent: re-reporting the same claim dedupes. */
+function cap_host_profile(array &$store, array $room, string $roomId, array $body): array {
+    if (!empty($room['breakout'])) {
+        return ['_code' => 403, 'error' => 'breakout_host_profile_forbidden',
+            'error_description' => 'a subgroup connection cannot set the whole-room host profile'];
+    }
+    if (!array_key_exists('host_profile_uuid', $body)) {
+        return ['_code' => 400, 'error' => 'invalid_host_profile_uuid',
+            'error_description' => 'host_profile needs host_profile_uuid as a UUID, or null for a console-only host'];
+    }
+    $hostProfile = $body['host_profile_uuid'];
+    if ($hostProfile !== null && !cap_is_uuid($hostProfile)) {
+        return ['_code' => 400, 'error' => 'invalid_host_profile_uuid',
+            'error_description' => 'host_profile_uuid must be a UUID or null for a console-only host'];
+    }
+    $next = $hostProfile === null ? null : strtolower($hostProfile);
+    $prior = $room['host_profile_uuid'] ?? null;
+    $deduped = $prior === $next;
+    if (!$deduped) {
+        $store['rooms'][$roomId]['host_profile_uuid'] = $next;
+        $store['rooms'][$roomId]['host_profile_updated_at'] = gmdate('c');
+    }
+    return cap_room_public($store['rooms'][$roomId]) + [
+        'host_console_only' => $next === null,
+        'host_profile_deduped' => $deduped,
+    ];
+}
+
 function cap_room_host_action(string $action, array $body): void {
     $roomId = (string)($body['room_id'] ?? '');
     $secret = (string)($body['host_secret'] ?? '');
@@ -871,6 +910,7 @@ function cap_room_host_action(string $action, array $body): void {
         if ($action === 'close') return cap_host_close($store, $room, $roomId, $body);
         if ($action === 'host_disconnect_facilitator') return cap_host_disconnect_facilitator($store, $room, $roomId, $body);
         if ($action === 'host_skin_switch') return cap_host_skin_switch($store, $room, $roomId, $body);
+        if ($action === 'host_profile') return cap_host_profile($store, $room, $roomId, $body);
         if ($action === 'host_focus') return cap_host_focus($store, $room, $roomId, $body);
         if ($action === 'host_comment') return cap_host_comment($store, $room, $roomId, $body);
         if ($action === 'host_private_ask') return cap_host_private_ask($store, $room, $roomId, $body);
@@ -956,10 +996,10 @@ function cap_handle_room(array $body): void {
         cap_send_json($code, $r); return;
     }
 
-    if (in_array($action, ['poll', 'ack', 'close', 'host_focus', 'host_comment', 'host_private_ask', 'host_lost_signal', 'host_pulse_signal', 'host_flow_ledger', 'host_breakout_decision', 'host_carryover', 'host_floor', 'host_rating_state', 'host_ghost_state', 'host_config', 'host_tabletop_response', 'host_conversational_counters', 'host_skin_switch', 'host_disconnect_facilitator'], true)) { cap_room_host_action($action, $body); return; }
+    if (in_array($action, ['poll', 'ack', 'close', 'host_focus', 'host_comment', 'host_private_ask', 'host_lost_signal', 'host_pulse_signal', 'host_flow_ledger', 'host_breakout_decision', 'host_carryover', 'host_floor', 'host_rating_state', 'host_ghost_state', 'host_config', 'host_tabletop_response', 'host_conversational_counters', 'host_skin_switch', 'host_profile', 'host_disconnect_facilitator'], true)) { cap_room_host_action($action, $body); return; }
 
     cap_send_json(400, ['error' => 'invalid_action',
-        'error_description' => 'action must be create, poll, ack, host_focus, host_comment, host_private_ask, host_lost_signal, host_pulse_signal, host_flow_ledger, host_breakout_decision, host_carryover, host_floor, host_rating_state, host_ghost_state, host_config, host_tabletop_response, host_conversational_counters, host_skin_switch, host_disconnect_facilitator or close']);
+        'error_description' => 'action must be create, poll, ack, host_focus, host_comment, host_private_ask, host_lost_signal, host_pulse_signal, host_flow_ledger, host_breakout_decision, host_carryover, host_floor, host_rating_state, host_ghost_state, host_config, host_tabletop_response, host_conversational_counters, host_skin_switch, host_profile, host_disconnect_facilitator or close']);
 }
 
 function cap_room_by_code(array $store, string $code): ?array {

@@ -179,7 +179,12 @@
             if (!hostIdent) hostIdent = fallbackNoUuid;
         } catch (e) { /* fall back to ownProfileIdentity below */ }
         if (!(hostIdent && hostIdent.recording)) {
-            hostIdent = ownProfileIdentity();
+            /* Host rates by default (Jason, 2026-12-27 m157):
+               console-only only when explicitly chosen, never
+               because no profile happened to be loaded. Create
+               or select this device's own recording profile,
+               same as joining does. */
+            hostIdent = ensureOwnRecordingProfile(s.name);
         }
         var hostCanRate = !!(hostIdent && hostIdent.recording && hostIdent.pid);
         if (hostCanRate) {
@@ -228,7 +233,8 @@
                 seatId: s.me,
                 phrase: phrase, name: s.name,
                 profilePid: s.roomProfilePid || null,
-                consoleOnly: !hostCanRate });
+                consoleOnly: !hostCanRate,
+                consoleOnlyExplicit: false });
             if (typeof window !== "undefined" && window.SX && typeof window.SX.sxRenderProfileTabs === "function") {
                 try { window.SX.sxRenderProfileTabs(); } catch (e) { /* badge refresh optional */ }
             }

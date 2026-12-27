@@ -29,6 +29,85 @@ window.SX.sxInit(function () {
 
   function menuOpen() { return !menu.hidden; }
 
+  /* Big-questions flyout (Jason, 2026-12-27): on hover-capable fine
+     pointers the questions float in a card beside the Picker so rows
+     never move while scanning; touch expands them inline instead
+     (first tap reveals, second tap opens — see the click handler). */
+  function fineHover() {
+    try {
+      return window.matchMedia("(hover:hover) and (pointer:fine)").matches;
+    } catch (e) { return false; }
+  }
+  var flyout = document.createElement("div");
+  flyout.className = "skin-questions-flyout";
+  flyout.id = "skinQuestionsFlyout";
+  flyout.setAttribute("role", "tooltip");
+  flyout.hidden = true;
+  document.body.appendChild(flyout);
+  var flyoutTimer = null;
+  var flyoutFor = null;
+  function hideFlyout() {
+    if (flyoutTimer) { clearTimeout(flyoutTimer); flyoutTimer = null; }
+    flyoutFor = null;
+    flyout.hidden = true;
+  }
+  function showFlyout(item) {
+    if (!fineHover() || !menuOpen() || !item) return;
+    if (item.closest && item.closest("[hidden]")) return;
+    var qs = item.querySelectorAll(".skin-question");
+    if (!qs.length) { hideFlyout(); return; }
+    flyoutFor = item;
+    flyout.textContent = "";
+    var name = document.createElement("span");
+    name.className = "skin-flyout-name";
+    name.textContent = skinName(item);
+    flyout.appendChild(name);
+    qs.forEach(function (q) {
+      var s = document.createElement("span");
+      s.className = "skin-question";
+      s.textContent = q.textContent;
+      flyout.appendChild(s);
+    });
+    item.setAttribute("aria-describedby", flyout.id);
+    flyout.hidden = false;
+    var mr = menu.getBoundingClientRect();
+    var ir = item.getBoundingClientRect();
+    var fw = flyout.offsetWidth, fh = flyout.offsetHeight;
+    var left = mr.right + 8;
+    if (left + fw > window.innerWidth - 8) left = mr.left - fw - 8;
+    if (left < 8) left = Math.max(8, window.innerWidth - fw - 8);
+    var top = Math.max(8, Math.min(ir.top, window.innerHeight - fh - 8));
+    flyout.style.left = left + "px";
+    flyout.style.top = top + "px";
+  }
+  function queueFlyout(item) {
+    if (flyoutFor === item && !flyout.hidden) return;
+    if (flyoutTimer) clearTimeout(flyoutTimer);
+    flyoutTimer = SexcapadesRuntime.TimerManager.setTimeout(function () {
+      flyoutTimer = null;
+      showFlyout(item);
+    }, 180);
+  }
+  menu.addEventListener("mouseover", function (ev) {
+    var it = ev.target && ev.target.closest
+      ? ev.target.closest("[data-skin]") : null;
+    if (it && menu.contains(it)) queueFlyout(it);
+    else hideFlyout();
+  });
+  menu.addEventListener("mouseleave", hideFlyout);
+  menu.addEventListener("scroll", hideFlyout);
+  menu.addEventListener("focusin", function (ev) {
+    var it = ev.target && ev.target.closest
+      ? ev.target.closest("[data-skin]") : null;
+    var keyboard = true;
+    try { keyboard = it && it.matches(":focus-visible"); } catch (e) {}
+    if (it && menu.contains(it) && keyboard) showFlyout(it);
+    else if (!it) hideFlyout();
+  });
+  menu.addEventListener("focusout", function (ev) {
+    if (!ev.relatedTarget || !menu.contains(ev.relatedTarget)) hideFlyout();
+  });
+
   function showNote(text) {
     if (!note) return;
     if (note.parentNode !== document.body) document.body.appendChild(note);
@@ -76,6 +155,7 @@ window.SX.sxInit(function () {
     markCurrent(activeSkin);
   }
   function closeMenu() {
+    hideFlyout();
     if (!menuOpen()) return;
     menu.hidden = true;
   }
@@ -209,12 +289,28 @@ window.SX.sxInit(function () {
       menu.querySelectorAll("[data-skin-group]").forEach(function (g) {
         g.hidden = wasOpen || g.getAttribute("data-skin-group") !== id;
       });
+      hideFlyout();
+      menu.querySelectorAll(".is-questions-open").forEach(function (b) {
+        b.classList.remove("is-questions-open");
+      });
       var r = menu.getBoundingClientRect();
       positionMenu(r.left, r.top - 8);
       return;
     }
     var it = ev.target && ev.target.closest ? ev.target.closest("[data-skin]") : null;
-    if (it && menu.contains(it)) choose(it);
+    if (it && menu.contains(it)) {
+      /* Touch: no hover, so the first tap expands the big questions
+         inline and the second tap opens the map. Fine pointers keep
+         click-to-open; their questions ride the flyout. */
+      if (!fineHover() && !it.classList.contains("is-questions-open")) {
+        menu.querySelectorAll(".is-questions-open").forEach(function (b) {
+          b.classList.remove("is-questions-open");
+        });
+        it.classList.add("is-questions-open");
+        return;
+      }
+      choose(it);
+    }
   });
 
   function isBrandTitle(el) {

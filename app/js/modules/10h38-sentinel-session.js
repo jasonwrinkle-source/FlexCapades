@@ -207,6 +207,7 @@
         this.voice = null;              // host-broadcast voice descriptor (no secrets)
         this.voiceCapability = null;    // own sealed capability for current scope
         this.ratingParticipation = null; // false = console only; true = profile rates here
+        this.consoleOnlyExplicit = false; // true only when the person picked Console only (restore honors it; derived console heals)
         this.veil = false;
         this.onNewAdmitted = null;      // group sharers resend snapshot to late joiners
         this.onChange = function () {};

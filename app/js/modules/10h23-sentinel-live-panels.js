@@ -425,9 +425,14 @@
        2026-12-27): local-voice rooms have no bot, so the host phone
        IS the doorbell. Surfaces unpicked room signals plainly at the
        very top of the host live strip with a one-tap Copy prod button
-       (never names/counts on lost/pulse; auto-clears when Sage calls
-       room_status). Also surfaces when a non-local Sage has no active
-       event subscription or an event delivery failed. */
+       (never names/counts on lost/pulse). Pickup is NOT proof the
+       recap was spoken (2026-12-27): the lost item persists for a
+       grace window after picked_up_at so the host can prod again if
+       no recap is heard, then clears. Also surfaces when a non-local
+       Sage has no active subscription FOR THAT SIGNAL (any-subscription
+       counting hid lost cues behind e.g. a floor-only subscription),
+       or an event delivery failed/was skipped (expired or
+       binding-inactive after a rebind). */
     function hostSignalDoorbellBannerHtml(s) {
         if (!s || (s.role !== "host" && !isBreakoutFacilitator(s))) return "";
         var now = Date.now();
@@ -435,7 +440,10 @@
             ? s._doorbellState : null;
         var voiceScope = (s.info && s.info.voiceScope) || "local";
         var isLocalVoice = voiceScope === "local";
-        var activeSubs = db ? (Number(db.activeSubscriptions) || 0) : 0;
+        var activeSubEvents = db && Array.isArray(db.activeSubscriptionEvents)
+            ? db.activeSubscriptionEvents : [];
+        var hasLostSub = activeSubEvents.indexOf("room.signal_lost") >= 0;
+        var hasFloorSub = activeSubEvents.indexOf("room.floor_claimed") >= 0;
         var deliveries = db && Array.isArray(db.eventDeliveries)
             ? db.eventDeliveries : [];
 
@@ -456,18 +464,45 @@
         var sigParts = [];
         var hasUndeliveredEvent = false;
         var coveredLost = false;
+        /* True when some item shown has no live subscription that
+           would wake Sage for it: the host is the fallback then,
+           whatever other subscriptions exist. */
+        var uncovered = false;
         var srvLost = db && db.lostSignal && typeof db.lostSignal === "object"
             ? db.lostSignal : null;
         var srvLostPicked = !!(srvLost && srvLost.picked_up);
         var srvLostSeq = srvLost ? (Number(srvLost.seq) || 0) : 0;
 
         // 1. I'm lost signal (band only — never names or exact counts)
-        if (srvLost && srvLost.cue && !srvLostPicked) {
+        var lostPickedAtMs = 0;
+        if (srvLostPicked) {
+            lostPickedAtMs = Number(srvLost.picked_up_at_ts)
+                ? Number(srvLost.picked_up_at_ts) * 1000
+                : (srvLost.picked_up_at
+                    ? Date.parse(srvLost.picked_up_at) : 0);
+            if (!lostPickedAtMs && db &&
+                    Number(db.lostPickedUpSeq) === srvLostSeq) {
+                lostPickedAtMs = Number(db.lostPickedUpAtClient) || 0;
+            }
+        }
+        var lostPickedPersist = srvLostPicked && lostPickedAtMs &&
+            now - lostPickedAtMs < 2 * 60 * 1000;
+        if (srvLost && srvLost.cue && (!srvLostPicked || lostPickedPersist)) {
             var band = String(srvLost.band || "several");
-            items.push(band === "host"
-                ? "I\u2019m lost signalled (host — recap requested)"
-                : "I\u2019m lost signalled (" + band + " — no names)");
-            sigParts.push("lost:srv:" + srvLostSeq + ":" + band);
+            if (lostPickedPersist) {
+                items.push("I\u2019m lost picked up by Sage (" +
+                    (band === "host" ? "host" : band + " — no names") +
+                    ") — spoken recap should follow now; " +
+                    "prod again if you hear nothing");
+                sigParts.push("lost:srv:" + srvLostSeq + ":" + band + ":picked");
+                uncovered = true;
+            } else {
+                items.push(band === "host"
+                    ? "I\u2019m lost signalled (host — recap requested)"
+                    : "I\u2019m lost signalled (" + band + " — no names)");
+                sigParts.push("lost:srv:" + srvLostSeq + ":" + band);
+                if (!hasLostSub) uncovered = true;
+            }
             coveredLost = true;
         } else if (!srvLostPicked) {
             var localLostAt = Math.max(
@@ -483,6 +518,7 @@
                     : "I\u2019m lost signalled (" + localBand + " — no names)");
                 sigParts.push("lost:loc:" + (s._localLostSeq || localLostAt) + ":" + localBand);
                 coveredLost = true;
+                uncovered = true;
             }
         }
 
@@ -493,10 +529,12 @@
         if (srvPulse && srvPulse.cue && !srvPulsePicked) {
             items.push("Room pulse cue active (aggregate only — no names)");
             sigParts.push("pulse:srv:" + (Number(srvPulse.seq) || 1));
+            uncovered = true;
         } else if (!srvPulsePicked && s.pulseCueAt &&
                 now - s.pulseCueAt < 10 * 60 * 1000) {
             items.push("Room pulse cue active (aggregate only — no names)");
             sigParts.push("pulse:loc:" + (s._localPulseSeq || s.pulseCueAt));
+            uncovered = true;
         }
 
         // 3. Floor claimed (hold-to-talk)
@@ -508,6 +546,7 @@
                 : String(holder.name || "a participant");
             items.push("Floor claimed by " + who);
             sigParts.push("floor:" + (floorObj.seq || holder.seatId || who));
+            if (!hasFloorSub) uncovered = true;
         }
 
         // 4. Unpicked room messages / comments waiting for Sage
@@ -517,6 +556,7 @@
                 ? " room message waiting for Sage"
                 : " room messages waiting for Sage"));
             sigParts.push("pending:" + pendingCount + ":" + (db.pendingCommentsLatestId || ""));
+            uncovered = true;
         }
 
         // 5. Undelivered MCP Events from server event log
@@ -526,14 +566,21 @@
             if (!evName || evName === "room.signal_regained") return;
             var evId = String(d.event_id || "");
             if (evId && deliveredIds[evId]) return;
+            /* Skipped = a subscription existed but could not be
+               used (expired, or binding-inactive after a rebind
+               killed it): Sage was NOT woken, same as no match. */
             var undelivered =
                 (d.kind === "event_fired" && d.outcome === "no_matching_subscription") ||
-                (d.kind === "delivery_attempt" && d.outcome === "failed");
+                (d.kind === "delivery_attempt" && d.outcome === "failed") ||
+                (d.kind === "delivery_skipped" &&
+                    (d.outcome === "skipped_expired" ||
+                     d.outcome === "skipped_binding_inactive"));
             if (!undelivered) return;
             var evSeq = Number(d.seq) || 0;
             if (evName === "room.signal_lost") {
                 if (evSeq <= maxRegainedLostSeq || (srvLostPicked && evSeq <= srvLostSeq)) return;
                 hasUndeliveredEvent = true;
+                uncovered = true;
                 if (!coveredLost) {
                     items.push("I\u2019m lost event fired (not delivered to Sage)");
                     sigParts.push("evt:" + (evId || evName + ":" + evSeq));
@@ -542,6 +589,7 @@
                 return;
             }
             hasUndeliveredEvent = true;
+            uncovered = true;
             if (evName === "room.advance_confirmed" || evName === "room.voice_scope_changed") {
                 var label = evName === "room.advance_confirmed"
                     ? "Topic advance confirmed (Sage not auto-woken)"
@@ -552,7 +600,7 @@
         });
 
         if (!items.length) return "";
-        if (!isLocalVoice && activeSubs > 0 && !hasUndeliveredEvent) return "";
+        if (!isLocalVoice && !uncovered && !hasUndeliveredEvent) return "";
 
         var sig = sigParts.join("|");
         if (s._doorbellDismissedSig && s._doorbellDismissedSig === sig) return "";
@@ -572,7 +620,9 @@
             " — active signal: " + items.join("; ") + ".";
         var subLine = isLocalVoice
             ? "Local room (no bot) — you are the doorbell. Prod the Sage to check room_status."
-            : "Sage client did not auto-wake (no active event subscription). Prod the Sage to check room_status.";
+            : (hasUndeliveredEvent
+                ? "Sage client did not auto-wake for this signal. Prod the Sage to check room_status."
+                : "Prod the Sage to check room_status.");
 
         return '<section data-room-host-signal-banner data-doorbell-sig="' + esc(sig) +
             '" role="alert" aria-live="assertive" aria-label="Signal waiting for Sage">' +

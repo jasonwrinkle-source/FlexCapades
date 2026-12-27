@@ -315,7 +315,10 @@
         allowPendingConfig = _sentinelConfigApi.allowPendingConfig,
         rejectPendingConfig = _sentinelConfigApi.rejectPendingConfig,
         liveConfigProtocolText = _sentinelConfigApi.liveConfigProtocolText,
-        focusInstruction = _sentinelConfigApi.focusInstruction;
+        focusInstruction = _sentinelConfigApi.focusInstruction,
+        roomOccupancy = _sentinelConfigApi.roomOccupancy,
+        effectiveReplyMode = _sentinelConfigApi.effectiveReplyMode,
+        enforceSoloReplyMode = _sentinelConfigApi.enforceSoloReplyMode;
 
     /* 10h37-sentinel-profile-sync.js */
     var _sentinelProfileSync = (typeof require === "function")
@@ -618,7 +621,8 @@
             configSummaryText: configSummaryText,
             consoleIdentity: function () { return scope.consoleIdentity.apply(null, arguments); },
             copyTextWithFallback: copyTextWithFallback, cueFacilitatorBind: cueFacilitatorBind,
-            currentRoomConfig: currentRoomConfig, dispatchGhostAsHost: dispatchGhostAsHost,
+            currentRoomConfig: currentRoomConfig, roomOccupancy: roomOccupancy,
+            dispatchGhostAsHost: dispatchGhostAsHost,
             dispatchPrivateAnswerAsHost: function () { return scope.dispatchPrivateAnswerAsHost.apply(null, arguments); },
             dispatchTabletopAsHost: dispatchTabletopAsHost,
             echoWorkerFacilitatorLines: echoWorkerFacilitatorLines,
@@ -707,7 +711,10 @@
         scope.sendCohostIntent = sendCohostIntent; scope.allowPendingConfig = allowPendingConfig;
         scope.rejectPendingConfig = rejectPendingConfig;
         scope.liveConfigProtocolText = liveConfigProtocolText;
-        scope.focusInstruction = focusInstruction; scope.DEVICE_IDENTITY_KEY = DEVICE_IDENTITY_KEY;
+        scope.focusInstruction = focusInstruction;
+        scope.roomOccupancy = roomOccupancy;
+        scope.effectiveReplyMode = effectiveReplyMode;
+        scope.enforceSoloReplyMode = enforceSoloReplyMode; scope.DEVICE_IDENTITY_KEY = DEVICE_IDENTITY_KEY;
         scope.PROFILE_DEVICES_KEY = PROFILE_DEVICES_KEY;
         scope._deviceIdentityPromise = _deviceIdentityPromise;
         scope.devicePubFingerprint = devicePubFingerprint; scope.deviceIdentity = deviceIdentity;

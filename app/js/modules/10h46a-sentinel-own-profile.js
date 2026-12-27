@@ -342,6 +342,7 @@
                 phrase: rec.phrase || null, rawKey: rec.rawKey || null,
                 name: rec.name || "", profilePid: rec.profilePid || null,
                 consoleOnly: rec.consoleOnly === true,
+                consoleOnlyExplicit: rec.consoleOnlyExplicit === true,
                 veil: !!rec.veil, privateChoice: !!rec.privateChoice,
                 discordVoice: !!rec.discordVoice,
                 discordUrl: rec.discordUrl || null,
@@ -444,6 +445,12 @@
         };
         if (mcpExpired(ui.mcp)) {
             ui.mcp = null; clearMcpBinding(); return false;
+        }
+        /* Host claim may have flipped while away/refreshing:
+           first poll reconciles host_profile (10h43). */
+        if ((ui.mcp.hostProfileUuid || null) !==
+                (s.ratingParticipation ? (s.profileUuid || null) : null)) {
+            ui.mcp.pendingHostProfile = true;
         }
         flushCommentsToMcp(); flushGhostStatesToMcp();
         forwardConfigToMcp(); forwardFloorToMcp(true);

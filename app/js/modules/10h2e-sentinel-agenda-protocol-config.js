@@ -45,7 +45,29 @@
             (route === "mcp"
                 ? "connect/bind as instructed below and read room_status (confirmed topic, config, roster, comments)"
                 : "read the current room state supplied with this prompt") +
-            (route === "mcp" ? "; (a2) if your client supports MCP Events, subscribe (events/subscribe) to room.signal_lost, room.signal_regained, room.floor_claimed, room.advance_confirmed and room.voice_scope_changed for this room — an event is a doorbell only: on wake, call room_status for truth before acting; room.signal_lost means recap the current topic in plain words and invite private catch-up, never identify who signalled; if events are unsupported, room_wait/room_status polling remains the path and nothing is lost" : "") +
+            (route === "mcp" ? "; (a2) if your client supports MCP Events, subscribe " +
+                "(events/subscribe) to room.signal_lost, room.signal_regained, " +
+                "room.floor_claimed, room.advance_confirmed and " +
+                "room.voice_scope_changed for this room, under the room_binding " +
+                "you just bound with — subscriptions die with their binding, so " +
+                "after EVERY bind_room/rebind you must resubscribe under the new " +
+                "binding or no event will wake you (an old subscription is " +
+                "skipped as binding-inactive). An event is a doorbell only: on " +
+                "wake, call room_status for truth before acting — EXCEPT " +
+                "room.signal_lost, which is an interrupt, not background data: " +
+                "stop or safely pause whatever you are saying, check " +
+                "room_status, and SPEAK ALOUD AT ONCE (in a live voice session " +
+                "your first output must be audible speech, not silent text, " +
+                "tool calls alone, or waiting for anyone to speak), opening " +
+                "with a plain-language recap of the current topic and where " +
+                "the discussion stands, then invite private catch-up; never " +
+                "try to identify who signalled. This overrides any instruction " +
+                "to keep the discussion paused, stay silent, or wait for the " +
+                "host: a paused discussion still gets the spoken recap, then " +
+                "re-pauses. Pickup (signal_regained) is not proof anyone heard " +
+                "you — the audible recap is the act. If events are unsupported, " +
+                "room_wait/room_status polling remains the path and nothing " +
+                "is lost" : "") +
             "; (b) resolve the FULL ordered agenda below \u2014 every step in order, each topic's exact ID, its poles in plain words, and the pacing/timing for each step; (c) read the brief, guide, form, Sage mode, presentation level, shared ratings and recorded voices in Part 3 and resolve any conflicts in the order Part 3 states (binding limits/consent and brief first); (d) for EACH agenda step, prepare a brief opening line and one concrete everyday example in the audience's register \u2014 adaptable, not a script: drop or replace either the moment the live conversation gives you better material; (e) note which steps are timed, where you can compress if discovery runs long, and your warm-entry opening question (one real question from the first topic, never a rote introduction round). Keep all of this internal: do not output the preparation, a rewritten guide, or an agenda recital. Then greet briefly and open the first topic under Part 2.",
             "Ordered agenda topics (exact IDs, in agenda order):",
             topicsText || "(Resolve exact IDs from the agenda/guide in Part 3; never invent one.)"

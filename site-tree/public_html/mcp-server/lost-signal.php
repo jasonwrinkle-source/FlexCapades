@@ -51,7 +51,8 @@ function cap_host_lost_signal(array &$store, array $room,
         'admitted' => $admitted,
         'at' => gmdate('c'), 'at_ts' => time(),
         'seq' => $seq,
-        'picked_up' => false,
+        'picked_up' => false, 'picked_up_at' => null,
+        'picked_up_at_ts' => null,
     ];
     if ($hostDirect && $count === 1) {
         $entry['band'] = 'host';
@@ -82,6 +83,12 @@ function cap_lost_signal_state(array $room): ?array {
         'at' => $ls['at'] ?? null,
         'seq' => (int)($ls['seq'] ?? 1),
         'picked_up' => !empty($ls['picked_up']),
+        /* Pickup time (2026-12-27): pickup is NOT proof the recap
+           was spoken, so the host banner persists briefly past
+           picked_up; it needs to know when pickup happened. */
+        'picked_up_at' => $ls['picked_up_at'] ?? null,
+        'picked_up_at_ts' => isset($ls['picked_up_at_ts'])
+            ? (int)$ls['picked_up_at_ts'] : null,
         'suggestion' => 'recap_current_topic_plain_words'];
 }
 
@@ -101,6 +108,10 @@ function cap_pickup_lost_signal(string $roomId): ?array {
         $picked = $ls;
         if (empty($ls['picked_up'])) {
             $store['rooms'][$roomId]['lost_signal']['picked_up'] = true;
+            $store['rooms'][$roomId]['lost_signal']['picked_up_at']
+                = gmdate('c');
+            $store['rooms'][$roomId]['lost_signal']['picked_up_at_ts']
+                = time();
             /* Regained = the Sage actually picked the cue up
                (first room_status read), once per cue seq. */
             if (function_exists('cap_events_queue')) {

@@ -315,7 +315,10 @@
   // how-to-respond, persistent across sessions, appended as its own
   // headed section so the two compose without duplication.
   // Blank/unrated mode = no brief, never guessed. "None" = no brief.
-  // Confidant/Companion briefs NEVER ride a group room or shared artifact.
+  // Confidant/Companion briefs NEVER ride a group room or shared
+  // artifact. A solo room keeps them (Jason, 2026-12-27): occupancy,
+  // not the room surface, decides — opts.solo means the host is the
+  // only admitted person, and a second admission strips them again.
   var RESPONSA_MODE_LABELS = { confidant: "Confidant", companion: "Companion",
     research: "Research", instruction: "Instruction", creative: "Creative",
     everyday: "Everyday" };
@@ -448,11 +451,27 @@
   // person-level how-to-respond section, separate from any session
   // framing text already in the prompt.
   var RESPONSA_BRIEF_MARKER = "HOW TO RESPOND TO THIS PERSON";
+  function responsaIsPrivateMode(mode) {
+    var m = responsaNormalizeContext(mode);
+    return m === "confidant" || m === "companion";
+  }
+  // Effective mode for a surface: a private choice stays stored,
+  // but in a group/shared context (not solo) it falls back to
+  // Everyday until the room is solo again — never rewritten away.
+  function responsaEffectiveMode(mode, opts) {
+    opts = opts || {};
+    var m = mode === "none" ? "none" : responsaNormalizeContext(mode);
+    if (!m) return m;
+    if (responsaIsPrivateMode(m) && (opts.shared || opts.group) &&
+        !opts.solo) return "everyday";
+    return m;
+  }
   function responsaBriefText(ratings, mode, opts) {
     opts = opts || {};
     var m = responsaNormalizeContext(mode);
     if (!m) return "";
-    if ((m === "confidant" || m === "companion") && (opts.shared || opts.group)) return "";
+    if (responsaIsPrivateMode(m) && (opts.shared || opts.group) &&
+        !opts.solo) return "";
     var brief = responsaBrief(ratings, m, opts.currentInstruction);
     if (brief.stopped || !brief.choices.length) return "";
     var rows = brief.choices.map(function (c) {
@@ -511,7 +530,8 @@
       }
     }
     var brief = responsaBriefText(ratings || {}, mode,
-      { shared: opts.shared, group: opts.group, personName: personName,
+      { shared: opts.shared, group: opts.group, solo: opts.solo,
+        personName: personName,
         currentInstruction: opts.currentInstruction });
     var markerAt = text.indexOf("\n\n" + RESPONSA_BRIEF_MARKER);
     if (markerAt >= 0) text = text.slice(0, markerAt);
@@ -594,12 +614,16 @@
     return brief ? text + "\n\n" + brief : text;
   }
   // Mode chip row beside a Copy prompt button: one tap switches mode
-  // (incl. None), persisted per skin + surface. Confidant is disabled
-  // on shared/group surfaces with the reason in its title.
+  // (incl. None), persisted per skin + surface. Confidant/Companion
+  // are disabled on shared/group surfaces with the reason in the
+  // title — except a solo room (opts.solo), which keeps them; the
+  // active chip then shows the effective mode (Everyday fallback in
+  // a group), while the stored private choice survives for solo.
   function responsaRenderModeChip(container, surface, opts) {
     if (!container || typeof document === "undefined") return;
     opts = opts || {};
-    var current = responsaGetModeChoice(surface, opts);
+    var current = responsaEffectiveMode(
+      responsaGetModeChoice(surface, opts), opts);
     container.innerHTML = "";
     container.classList.add("responsa-mode-chip");
     var label = document.createElement("span");
@@ -616,10 +640,16 @@
       b.setAttribute("data-responsa-mode", m);
       b.setAttribute("aria-pressed", m === current ? "true" : "false");
       if (m === current) b.classList.add("is-active");
-      if ((m === "confidant" || m === "companion") && (opts.shared || opts.group)) {
+      if (responsaIsPrivateMode(m) && (opts.shared || opts.group) &&
+          !opts.solo) {
         b.disabled = true;
         b.title = RESPONSA_MODE_LABELS[m] +
-          " brief never rides a group room or shared artifact.";
+          " is private: it stays on while you are the only person " +
+          "admitted, and switches off when a second person joins.";
+      } else if (responsaIsPrivateMode(m) && opts.solo) {
+        b.title = RESPONSA_MODE_LABELS[m] +
+          " is private and you are solo in this room, so it stays " +
+          "on; a second admitted person switches it off.";
       }
       b.addEventListener("click", function (ev) {
         ev.preventDefault();
@@ -868,6 +898,8 @@
       SX_RESPONSA_GET_MODE_CHOICE: responsaGetModeChoice,
       SX_RESPONSA_SET_MODE_CHOICE: responsaSetModeChoice,
       SX_RESPONSA_BRIEF_TEXT: responsaBriefText,
+      SX_RESPONSA_IS_PRIVATE_MODE: responsaIsPrivateMode,
+      SX_RESPONSA_EFFECTIVE_MODE: responsaEffectiveMode,
       SX_RESPONSA_APPEND_BRIEF: responsaAppendBrief,
       SX_RESPONSA_RENDER_MODE_CHIP: responsaRenderModeChip,
       SX_RESPONSA_RENDER_CONTEXT_PICKER: responsaRenderContextPicker,

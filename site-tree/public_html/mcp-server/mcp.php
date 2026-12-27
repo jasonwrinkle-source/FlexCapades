@@ -104,12 +104,73 @@ if ($eagerAuth && $AUTH === null) {
     cap_send_json(401, ['error' => $err !== '' ? $err : 'unauthorized',
         'error_description' => 'OAuth 2.1 authorization required']);
 }
+/* Sage continuity phase 1: Mcp-Session-Id lifecycle. DELETE with a
+   valid session terminates it (Streamable HTTP); identity-less
+   callers have no session to terminate. */
+$presentedSession = cap_mcp_session_presented();
+if ($_SERVER['REQUEST_METHOD'] === 'DELETE') {
+    if (cap_mcp_session_identity($AUTH) === null) {
+        cap_send_json(405, ['error' => 'no session to terminate']);
+    }
+    $sessionHash = cap_mcp_session_validate($presentedSession, $AUTH);
+    if (!is_string($sessionHash)) {
+        cap_send_json(404, ['jsonrpc' => '2.0', 'id' => null,
+            'error' => ['code' => -32001,
+                'message' => 'Mcp-Session-Id unknown or expired']]);
+    }
+    cap_mcp_session_delete($sessionHash);
+    cap_cors();
+    http_response_code(204);
+    exit;
+}
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     header('WWW-Authenticate: ' . cap_www_authenticate('capades.read capades.write', '', $METADATA_PATH));
     cap_send_json(405, ['error' => 'POST only — this is an MCP endpoint; '
         . 'discovery at ' . $METADATA_PATH]);
 }
 $HTTP_STATUS = 200;
+$raw = file_get_contents('php://input');
+$msg = json_decode($raw ?: '', true);
+if ($msg === null && trim((string)$raw) !== '') {
+    cap_send_json(400, ['jsonrpc' => '2.0', 'id' => null,
+                    'error' => ['code' => -32700, 'message' => 'parse error']]);
+}
+$isBatch = is_array($msg) && array_keys($msg) === range(0, count($msg) - 1) && count($msg) > 0;
+$msgs = $isBatch ? $msg : [$msg];
+/* Mint at initialize (OAuth identity only; a presented id on
+   initialize is superseded by the fresh mint), validate on every
+   later request that presents one. Unknown/expired/mismatched
+   fails closed with 404 so the client re-initializes; absent
+   stays stateless with no continuity injection. Identity-less
+   callers presenting an id are ignored, not broken — they never
+   had a session minted and continuity cannot key on them. */
+$MCP_SESSION_MINTED = false;
+$isInitialize = false;
+foreach ($msgs as $m) {
+    if (is_array($m) && ($m['method'] ?? '') === 'initialize') {
+        $isInitialize = true;
+        break;
+    }
+}
+if ($isInitialize) {
+    $minted = cap_mcp_session_mint($AUTH);
+    if ($minted !== null) {
+        $GLOBALS['CAP_MCP_SESSION_ID'] = $minted['id'];
+        $MCP_SESSION_MINTED = true;
+        if ($AUTH !== null) $AUTH['mcp_session_hash'] = $minted['hash'];
+    }
+} elseif ($presentedSession !== null
+        && cap_mcp_session_identity($AUTH) !== null) {
+    $sessionHash = cap_mcp_session_validate($presentedSession, $AUTH);
+    if (!is_string($sessionHash)) {
+        cap_send_json(404, ['jsonrpc' => '2.0',
+            'id' => (!$isBatch && is_array($msg)) ? ($msg['id'] ?? null) : null,
+            'error' => ['code' => -32001,
+                'message' => 'Mcp-Session-Id unknown or expired — re-initialize']]);
+    }
+    $GLOBALS['CAP_MCP_SESSION_ID'] = $presentedSession;
+    if ($AUTH !== null) $AUTH['mcp_session_hash'] = $sessionHash;
+}
 
 require_once __DIR__ . '/mcp-helpers-lib.php';
 require_once __DIR__ . '/mcp-room-tools-lib.php';
@@ -206,20 +267,12 @@ function handle_rpc($msg, ?array $auth) {
     }
 }
 
-$raw = file_get_contents('php://input');
-$msg = json_decode($raw ?: '', true);
-if ($msg === null && trim((string)$raw) !== '') {
-    cap_send_json(400, ['jsonrpc' => '2.0', 'id' => null,
-                    'error' => ['code' => -32700, 'message' => 'parse error']]);
-}
-$isBatch = is_array($msg) && array_keys($msg) === range(0, count($msg) - 1) && count($msg) > 0;
-$msgs = $isBatch ? $msg : [$msg];
 $outs = [];
 foreach ($msgs as $m) {
     $out = handle_rpc($m, $AUTH);
     if ($out !== null) $outs[] = $out;
 }
-if (!$outs) { http_response_code(202); exit; }
+if (!$outs) { cap_cors(); http_response_code(202); exit; }
 /* Cache stability (2026-12-21, Jason: enable caching, no terseness):
    initialize/tools/list/resources/list bodies are static —
    deterministic order, no timestamps, per-user or room content — so
@@ -227,7 +280,11 @@ if (!$outs) { http_response_code(202); exit; }
    them with a strong ETag and private,no-cache so HTTP clients can
    revalidate cheaply (304) yet always see a fresh list after deploy.
    Everything else stays no-store via cap_send_json. */
-$cacheable = !$isBatch && $HTTP_STATUS === 200 && is_array($msg)
+/* A minted session makes initialize per-caller: never answer it
+   304 from the shared ETag, the client needs the session header
+   with a body. */
+$cacheable = !$isBatch && !$MCP_SESSION_MINTED
+    && $HTTP_STATUS === 200 && is_array($msg)
     && in_array($msg['method'] ?? '', ['initialize', 'tools/list', 'resources/list'], true);
 if ($cacheable) {
     $body = json_encode($outs[0]);

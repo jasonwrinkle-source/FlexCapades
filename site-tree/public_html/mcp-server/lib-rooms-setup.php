@@ -124,7 +124,10 @@ const CAP_CONFIG_ENUMS = [
     'length_unit' => ['words', 'paragraphs', 'pages', 'minutes', 'chapters'],
     'detail' => ['concise', 'balanced', 'detailed'],
     'voice_scope' => ['local', 'discord', 'livekit'],
-    'reply_mode' => ['everyday', 'research', 'instruction', 'creative', 'none'],
+    // Confidant/companion: private modes, solo room only
+    // (Jason, 2026-12-27) — host phone coerces to everyday
+    // when a second person is admitted.
+    'reply_mode' => ['confidant', 'companion', 'everyday', 'research', 'instruction', 'creative', 'none'],
     // Voice control (Jason 2026-12-27): whole app speakable via Sage.
     'view' => ['map', 'list', 'stager', 'setter', 'scribe', 'session'],
     'story_purpose' => ['explore', 'fulfill'],

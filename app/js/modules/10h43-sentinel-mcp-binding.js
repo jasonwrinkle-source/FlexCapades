@@ -30,6 +30,7 @@
         var copyTextWithFallback = deps.copyTextWithFallback;
         var cueFacilitatorBind = deps.cueFacilitatorBind;
         var currentRoomConfig = deps.currentRoomConfig;
+        var roomOccupancy = deps.roomOccupancy;
         var dispatchGhostAsHost = deps.dispatchGhostAsHost;
         var dispatchPrivateAnswerAsHost = deps.dispatchPrivateAnswerAsHost;
         var dispatchTabletopAsHost = deps.dispatchTabletopAsHost;
@@ -233,9 +234,29 @@
                     "Each person rates only their own profile. Ratings pool across subgroups only from group-shared opt-ins; private, host-only and Veiled ratings are never reported to you and must never be inferred. When the " +
                     "host reconvenes the whole room, this subgroup conversation ends and the whole-room Sage discusses what the subgroups found across groups. Proposed topics and breadcrumb reasons from this subgroup filter toward canonical only if the phone holding one explicitly ticks it at reconvene and the host ticks it again for the candidate packet — never offer, promise, or announce canonical adoption on anyone's behalf."
                 : "You are the Sage for a live Capades room: people together on their own phones, each phone showing the current topic's rating widget, each person rating only their own profile. Guests joined by QR code and need no setup — never ask them for a code, key, or account. You are the only AI active in the main room: participant AIs read maps outside the room and join actively only as breakout subgroup Sages; never invite a participant or co-host AI into the main room. Narrative record: at topic transitions and close, ask once, plainly, who moved and what reason mattered — voluntary, in their own words via the because box (I moved / I learned / I am unconvinced). Each participant's record shows their own moves in full and everyone else only in aggregate; Veiled moves are private, never aggregated, named, or asked about.",
+            /* Prompt precedence (2026-12-27): this line is the
+               claim at copy time only. The host may start or
+               stop rating on the host device mid-room; the live
+               room_status host line (host_profile_uuid +
+               participants.host.console_only + addressable)
+               overrides this line whenever they differ. */
             opts.consoleOnly
-                ? "HOST CONSOLE ONLY: the host device running this room claims no rating profile. Never ask that device to rate, confirm a suggested rating, tag reasons, or export a receipt, and never record a rating for the host console. Participants rate on their own phones; the host person may also be a participant from another phone if that seat is live."
-                : "",
+                ? "HOST CONSOLE ONLY (at prompt copy time): the host device " +
+                    "running this room claims no rating profile. Never ask that " +
+                    "device to rate, confirm a suggested rating, tag reasons, or " +
+                    "export a receipt, and never record a rating for the host " +
+                    "console. Participants rate on their own phones; the host " +
+                    "person may also be a participant from another phone if that " +
+                    "seat is live. PRECEDENCE: if room_status later reports the " +
+                    "host device rates / is addressable, that live line overrides " +
+                    "this one — the host started rating mid-room, so address " +
+                    "that seat like any participant."
+                : "HOST RATES (at prompt copy time): the host device rates as " +
+                    "an addressable participant seat, like any phone. " +
+                    "PRECEDENCE: if room_status later reports the host device " +
+                    "console only, that live line overrides this one — never ask " +
+                    "that device to rate, confirm a suggested rating, tag " +
+                    "reasons, or export a receipt from then on.",
             skin === "sexcapades"
                 ? "ADULT-ONLY ROOM (18+): this Sex room exists only because the host passed the age gate and every participant phone went through it before joining. If anyone present says they are under 18 or has not passed the gate, stop the Sex discussion at once and tell the host. Client profiles relay to the host by default within the allowed extent; never pressure anyone to share wider, and consent to discuss a topic is never consent to do anything else."
                 : "",
@@ -436,9 +457,20 @@
             if (copyBtn) copyBtn.disabled = false;
             var stopBtn = root.querySelector(
                 "[data-room-mcp-stop]");
-            if (stopBtn) stopBtn.hidden = !(ui.mcp &&
-                ui.mcp.bindingId && !ui.mcp.stopped &&
-                !ui.mcp.aiDisconnected);
+            if (stopBtn) {
+                stopBtn.hidden = !(ui.mcp &&
+                    ui.mcp.bindingId && !ui.mcp.stopped &&
+                    !ui.mcp.aiDisconnected);
+                stopBtn.disabled = !!(ui.mcp &&
+                    ui.mcp.disconnectInFlight);
+            }
+            /* Disconnect result beside its button (2026-12-27):
+               status() writes Session, button lives in Stager,
+               so failure was invisible where it was pressed. */
+            var discEl = root.querySelector(
+                "[data-room-mcp-disconnect-status]");
+            if (discEl) discEl.textContent = (ui.mcp &&
+                ui.mcp.disconnectStatus) || "";
         });
     }
     // Write a host-phone focus into the canonical MCP room state
@@ -495,6 +527,94 @@
         }
         return syncHostFocusToMcp(focus);
     }
+    /* Host-console rating sync (2026-12-27): the binding was
+       created with the host claim at copy time; picking a Host
+       profile in Stager (or going console only) afterwards
+       must reach the server, or Sage keeps the stale claim —
+       never addressing a now-rating host, or asking a now-
+       console device to rate. Desired claim derives from the
+       live session every time; pollMcpOnce reconciles on each
+       cycle, copy/reuse syncs before the prompt is built, so
+       no disconnect/fresh prompt is ever needed for this. A
+       rating host with no profile UUID (loaded profile without
+       one) cannot be claimed server-side: leave the server
+       claim untouched and say so once, never fake console. */
+    function desiredHostProfileUuid(s) {
+        if (!s || s.role !== "host") return undefined;
+        if (isConsoleOnly(s)) return null;
+        if (s.ratingParticipation !== true) return undefined;
+        var uuid = s.profileUuid || null;
+        if (!uuid) {
+            try {
+                var ident = ownProfileIdentity();
+                uuid = (ident && ident.recording && ident.uuid) || null;
+            } catch (e) { uuid = null; }
+        }
+        return uuid || undefined;
+    }
+    function syncHostProfileToMcp() {
+        var s = ui.session;
+        var m = ui.mcp;
+        if (!s || s.role !== "host" || !m || !m.bindingId ||
+                m.stopped || m.breakout) {
+            return Promise.resolve(null);
+        }
+        var desired = desiredHostProfileUuid(s);
+        if (desired === undefined) {
+            if (s.ratingParticipation === true &&
+                    !m._hostProfileNoUuidWarned) {
+                m._hostProfileNoUuidWarned = true;
+                m.hostProfileError = "This device rates, but its " +
+                    "profile has no profile ID Sage can claim — " +
+                    "suggested ratings/receipts for this seat " +
+                    "stay off until a profile with an ID rates here.";
+                updateMcpPanel();
+            }
+            return Promise.resolve(null);
+        }
+        m._hostProfileNoUuidWarned = false;
+        if ((m.hostProfileUuid || null) === desired &&
+                !m.pendingHostProfile) {
+            return Promise.resolve({ ok: true, deduped: true,
+                host_profile_uuid: desired });
+        }
+        if (m._hostProfileSyncInFlight) return m._hostProfileSyncInFlight;
+        m.pendingHostProfile = true;
+        m._hostProfileSyncInFlight = mcpPost({
+            action: "host_profile", binding_id: m.bindingId,
+            room_id: m.bindingId, host_secret: m.hostSecret,
+            host_profile_uuid: desired
+        }).then(function (res) {
+            m._hostProfileSyncInFlight = null;
+            if (ui.mcp !== m) return res;
+            if (res && !res.error &&
+                    (res.host_profile_uuid || null) === desired) {
+                m.hostProfileUuid = desired;
+                m.pendingHostProfile = false;
+                m.hostProfileError = "";
+                persistMcpBinding();
+                /* Participants snapshot carries the addressable
+                   host + console_only flag Sage reads. */
+                forwardFloorToMcp(true);
+                forwardRatingStateToMcp(true);
+                updateMcpPanel();
+                return res;
+            }
+            throw res || { error: "no readable reply" };
+        }).catch(function () {
+            m._hostProfileSyncInFlight = null;
+            if (ui.mcp === m && ui.session === s && !m.stopped) {
+                /* Stay pending: the next poll cycle retries.
+                   Never tell the host to disconnect for this. */
+                m.hostProfileError = "Host rating change has " +
+                    "not reached Sage yet — retrying automatically.";
+                m.error = m.hostProfileError;
+                updateMcpPanel();
+            }
+            return null;
+        });
+        return m._hostProfileSyncInFlight;
+    }
     /* Agenda 0 heal (FK96W7): a binding created while the
        catalog/plan was not ready carried an empty agenda
        server-side, and reuse/copy never re-collected, so the
@@ -524,6 +644,7 @@
            copies share one in-flight creation — never duplicates. */
         if (ui.mcp && ui.mcp.bindingCode && !ui.mcp.stopped) {
             ensureAgendaForMcp(ui.session);
+            syncHostProfileToMcp();
             return Promise.resolve(ui.mcp);
         }
         if (ui._mcpCreatePromise) return ui._mcpCreatePromise;
@@ -670,14 +791,19 @@
                   breakout: subgroup ? { id: subgroup.id, label: subgroup.label } : null });
             // Mode-aware background brief (Jason, 2026-12-20): the
             // host/composer's own reply-mode brief rides the
-            // facilitator prompt as its own headed section. Group
-            // surface: Confidant mode is refused by the core, and
-            // the brief is labelled facilitator-only. Per-participant
-            // briefs are NOT included — their Responsacapades answers
-            // stay on their phones (shared artifacts strip them).
+            // facilitator prompt as its own headed section.
+            // Occupancy-aware (Jason, 2026-12-27): a solo room
+            // keeps Confidant/Companion; with a second admitted
+            // person the core refuses the private brief and it is
+            // stripped from this regenerated prompt. Non-private
+            // briefs in a group are labelled facilitator-only.
+            // Per-participant briefs are NOT included — their
+            // Responsacapades answers stay on their phones.
+            var soloRoom = !subgroup && typeof roomOccupancy === "function"
+                ? roomOccupancy(s).solo : false;
             if (typeof window !== "undefined" && window.SX && typeof window.SX.SX_RESPONSA_APPEND_BRIEF === "function") {
                 text = window.SX.SX_RESPONSA_APPEND_BRIEF(text, "stager",
-                    { group: true, shared: true });
+                    { group: !soloRoom, shared: !soloRoom, solo: soloRoom });
             }
             // Reply mode is explicit in the prompt (Jason,
             // 2026-12-25): default Everyday, carried in room
@@ -686,7 +812,10 @@
             try {
                 var replyMode = (currentRoomConfig() || {}).reply_mode || "everyday";
                 text += "\n\nREPLY MODE: " + replyMode +
-                    " (default everyday; live host state in room config reply_mode — if room_status shows a different reply_mode, follow that).";
+                    " (default everyday; live host state in room config reply_mode — if room_status shows a different reply_mode, follow that" +
+                    ((replyMode === "confidant" || replyMode === "companion")
+                        ? "; this private mode rides only while the host is the only admitted person — the moment reply_mode leaves it, disregard the private how-to-respond brief above, never mention or use it with the group"
+                        : "") + ").";
             } catch (e) { /* prompt still valid without it */ }
             return text;
         }
@@ -719,6 +848,8 @@
             /* Re-copy after Disconnect AI: same room, same room
                code, fresh bind secret already rotated in. */
             m.aiDisconnected = false;
+            /* Server claim must match the prompt being copied. */
+            syncHostProfileToMcp();
             setBtnLabel("Copying…");
             return copyTextWithFallback(card, promptText(), fallbackSel, doneMsg, blockedMsg)
                 .then(doneCopy);
@@ -1063,6 +1194,10 @@
             relayVoiceConsent(s);
         }
         m.inFlight = true;
+        /* Host-console rating reconcile rides every poll cycle
+           (2026-12-27): a Stager Host pick / console-only flip
+           reaches Sage within one cycle, no re-copy needed. */
+        syncHostProfileToMcp();
         // Rating state rides the poll cycle without blocking it:
         // event application timing must not depend on the forward.
         forwardRatingStateToMcp();
@@ -1094,8 +1229,11 @@
             /* m135 host-as-doorbell state: mirror server signal +
                event-delivery snapshot onto session so the host phone
                shows an unmissable banner when a local room (or any
-               non-subscribing Sage) has unpicked signals, and auto-
-               clears the instant the Sage calls room_status. */
+               non-subscribing Sage) has unpicked signals. Pickup is
+               not proof the recap was spoken (2026-12-27): the
+               banner persists briefly past picked_up_at, and the
+               subscription NAMES ride along so coverage is judged
+               per signal, not by any-subscription count. */
             (function syncDoorbellSnapshot() {
                 var pendingList = Array.isArray(res.pending_comments)
                     ? res.pending_comments : [];
@@ -1114,12 +1252,41 @@
                         ? res.event_deliveries.slice(-12) : [],
                     activeSubscriptions: res.event_subscriptions &&
                         Number(res.event_subscriptions.active_count)
-                        ? Number(res.event_subscriptions.active_count) : 0
+                        ? Number(res.event_subscriptions.active_count) : 0,
+                    activeSubscriptionEvents: res.event_subscriptions &&
+                        Array.isArray(res.event_subscriptions.events)
+                        ? res.event_subscriptions.events.slice() : [],
+                    lostPickedUpSeq: 0,
+                    lostPickedUpAtClient: 0
                 };
                 if (nextDb.lostSignal && nextDb.lostSignal.picked_up) {
-                    s._localLostAt = 0;
-                    s.lostCueAt = 0;
-                    s.hostLostCueAt = 0;
+                    var prevDb = s._doorbellState || {};
+                    var pickedSeq = Number(nextDb.lostSignal.seq) || 0;
+                    var pickedAtMs = Number(
+                            nextDb.lostSignal.picked_up_at_ts)
+                        ? Number(nextDb.lostSignal.picked_up_at_ts) * 1000
+                        : (nextDb.lostSignal.picked_up_at
+                            ? Date.parse(nextDb.lostSignal.picked_up_at)
+                            : 0);
+                    /* Older server without picked_up_at: stamp the
+                       first poll that sees the pickup, keep it
+                       across polls for the same seq. */
+                    if (!pickedAtMs) {
+                        pickedAtMs =
+                            Number(prevDb.lostPickedUpSeq) === pickedSeq &&
+                            Number(prevDb.lostPickedUpAtClient)
+                            ? Number(prevDb.lostPickedUpAtClient)
+                            : Date.now();
+                    }
+                    nextDb.lostPickedUpSeq = pickedSeq;
+                    nextDb.lostPickedUpAtClient = pickedAtMs;
+                    /* Clear local cue stamps only after the banner
+                       grace window, not at pickup. */
+                    if (Date.now() - pickedAtMs >= 2 * 60 * 1000) {
+                        s._localLostAt = 0;
+                        s.lostCueAt = 0;
+                        s.hostLostCueAt = 0;
+                    }
                 }
                 if (nextDb.pulseSignal && nextDb.pulseSignal.picked_up) {
                     s.pulseCueAt = 0;
@@ -1335,16 +1502,26 @@
             return Promise.resolve(null);
         }
         var who = (m.facilitator && m.facilitator.name) || "The chat AI";
-        return mcpPost({
+        if (m.disconnectInFlight) return Promise.resolve(null);
+        m.disconnectInFlight = true;
+        m.disconnectStatus = "Disconnecting " + who + "…";
+        updateMcpPanel();
+        var post = mcpPost({
             action: "host_disconnect_facilitator",
             binding_id: m.bindingId, room_id: m.bindingId,
             host_secret: m.hostSecret
-        }).then(function (res) {
+        });
+        return Promise.race([post, new Promise(function (resolve) {
+            setTimeout(function () { resolve(null); }, 8000);
+        })]).then(function (res) {
+            m.disconnectInFlight = false;
             if (ui.mcp !== m) return res;
             if (!res || res.error || !res.bind_secret) {
-                status("Disconnect failed: " + mcpErrorText(res,
+                m.disconnectStatus = "Disconnect failed: " +
+                    mcpErrorText(res,
                     "the room service did not confirm") +
-                    " — " + who + " may still be bound.", true);
+                    " — " + who + " may still be bound.";
+                status(m.disconnectStatus, true);
                 updateMcpPanel();
                 return res;
             }
@@ -1355,6 +1532,7 @@
             m.error = "";
             if (res.room_code) m.mcpRoomCode = res.room_code;
             persistMcpBinding();
+            m.disconnectStatus = who + " disconnected.";
             updateMcpPanel();
             status(who + " disconnected. Room code " +
                 (m.mcpRoomCode || "") +
@@ -1362,9 +1540,12 @@
                 "connect another AI to this same room.");
             return res;
         }).catch(function () {
+            m.disconnectInFlight = false;
             if (ui.mcp === m) {
-                status("Disconnect failed: could not reach the " +
-                    "room service — " + who + " may still be bound.", true);
+                m.disconnectStatus = "Disconnect failed: could " +
+                    "not reach the room service — " + who +
+                    " may still be bound.";
+                status(m.disconnectStatus, true);
                 updateMcpPanel();
             }
             return null;
@@ -1393,6 +1574,8 @@
             mcpPromptText: mcpPromptText, roomStateAggregateText: roomStateAggregateText,
             mcpStatusText: mcpStatusText, mcpStatusTip: mcpStatusTip,
             updateMcpPanel: updateMcpPanel, syncHostFocusToMcp: syncHostFocusToMcp,
+            syncHostProfileToMcp: syncHostProfileToMcp,
+            desiredHostProfileUuid: desiredHostProfileUuid,
             retryPendingHostFocus: retryPendingHostFocus, ensureAgendaForMcp: ensureAgendaForMcp,
             createMcpBinding: createMcpBinding, setCopyBtnLabel: setCopyBtnLabel,
             finishCopyBtn: finishCopyBtn, copyMcpPrompt: copyMcpPrompt, ackMcpEvent: ackMcpEvent,

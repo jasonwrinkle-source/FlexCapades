@@ -180,8 +180,16 @@
                     role: id === assignment.hostSeatId ? "host"
                         : (assignment.cohostSeatIds.indexOf(id) >= 0 ? "cohost" : "participant") };
             }),
+            /* Addressable host (2026-12-27): a host device that
+               rates is an addressable participant like any
+               phone — excluding s.me unconditionally left Sage
+               never asking the rating host. Console-only (or
+               not-yet-claimed) host seat stays unaddressable;
+               ratingSurface dedupe above keeps one seat per
+               profile when the same person also has a phone. */
             addressable: admitted.filter(function (x) {
-                return x.id !== s.me && !memberConsoleOnly(s, x.id) && !x.member.veil && x.member.name;
+                return (x.id !== s.me || s.ratingParticipation === true) &&
+                    !memberConsoleOnly(s, x.id) && !x.member.veil && x.member.name;
             }).map(function (x) { return memberLabel(s, x.member).slice(0, 80); }),
             distinct_profile_count: Object.keys(admitted.reduce(function (acc, x) {
                 if (x.member.profileUuid) acc[x.member.profileUuid] = true;

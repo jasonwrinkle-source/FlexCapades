@@ -1124,11 +1124,20 @@ function cap_skin_switch_state(array $room): array {
 }
 
 function cap_room_public(array $room, ?int $sinceSeq = null): array {
+    $facilitator = cap_facilitator_public($room['facilitator'] ?? null);
+    if ($facilitator !== null) {
+        /* Sage continuity: when the bound Sage last called a room
+           tool (bind counts), so the host phone can tell a live
+           facilitator from a silent one. Null until first stamp. */
+        $lastToolAt = $room['facilitator']['last_tool_at'] ?? null;
+        $facilitator['last_tool_at'] = is_int($lastToolAt)
+            ? gmdate('c', $lastToolAt) : null;
+    }
     return [
         'room_id' => $room['room_id'], 'room_code' => $room['room_code'],
         'skin' => $room['skin'], 'agenda' => $room['agenda'],
         'skin_switch' => cap_skin_switch_state($room),
-        'facilitator' => cap_facilitator_public($room['facilitator'] ?? null),
+        'facilitator' => $facilitator,
         'adult_only' => cap_is_adult_skin($room['skin'] ?? null),
         'age_gate_attested_18_plus' => !empty($room['age_gate_attested_18_plus']),
         'host_profile_uuid' => $room['host_profile_uuid'],

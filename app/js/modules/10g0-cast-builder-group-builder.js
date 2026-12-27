@@ -32,8 +32,10 @@
             '<button type="button" class="action-btn primary" data-group-join-qr-scan data-ui-tooltip="Scan the host QR, then choose your profile.">Join a room</button></div>' +
             /* Reply-mode chip (Jason, 2026-12-20): person-level
                how-to-respond brief for the copied prompt, distinct
-               from session framing chips. Group surface: Confidant
-               disabled (never rides a room). */
+               from session framing chips. Occupancy-aware
+               (2026-12-27): a solo room keeps Confidant/Companion;
+               a second admitted person disables them and the
+               effective mode falls back to Everyday. */
             '<div data-responsa-mode-chip="stager"></div>' +
             '<details class="sentinel-disclosure" data-room-create-box><summary>Room options</summary>' +
             '<div data-group-room-options></div>' +
@@ -78,6 +80,7 @@
             'Copy interview prompt</button>' +
             '<button type="button" class="action-btn" ' +
             'data-room-mcp-stop hidden data-ui-tooltip="Disconnect the bound AI Sage. The room and its code stay; copy the prompt to connect another AI.">Disconnect AI</button>' +
+            '<span class="safety-hint" data-room-mcp-disconnect-status role="status" aria-live="polite"></span>' +
             '<textarea data-room-mcp-fallback hidden ' +
             'readonly rows="6" style="width:100%" ' +
             'aria-label="Chat AI prompt for manual ' +
@@ -128,11 +131,54 @@
             '<p data-group-contributed></p>' +
             '<p data-group-status role="status"></p>';
         host.insertBefore(panel, host.firstChild);
-        if (window.SX && typeof window.SX.SX_RESPONSA_RENDER_MODE_CHIP === "function") {
+        /* Solo-room reply mode (Jason, 2026-12-27): occupancy, not
+           the Stager surface, gates Confidant/Companion. Pre-room
+           staging and a host-only room are solo; a guest session
+           or a second admitted person is group. The chip re-renders
+           only when solo flips (render() ticks every second), and
+           a tap forwards live through room config when hosting. */
+        var responsaChipSolo = null;
+        function stagerSolo() {
+            var api = window.SX && window.SX.sxSentinelRoom;
+            var sess = api && api._ui && api._ui.session;
+            if (!sess) return true;
+            if (sess.role !== "host") return false;
+            if (api.roomOccupancy) return api.roomOccupancy(sess).solo;
+            var keys = {};
+            Object.keys(sess.members || {}).forEach(function (id) {
+                var m = sess.members[id];
+                if (m && m.admitted && !m.consoleOnly)
+                    keys[m.profileUuid ? "uuid:" + String(m.profileUuid).toLowerCase()
+                        : "seat:" + id] = true;
+            });
+            var hostM = sess.members && sess.members[sess.hostId || sess.me];
+            keys[hostM && hostM.profileUuid
+                ? "uuid:" + String(hostM.profileUuid).toLowerCase()
+                : "seat:" + String(sess.hostId || sess.me)] = true;
+            return Object.keys(keys).length <= 1;
+        }
+        function refreshResponsaChip(force) {
+            if (!window.SX ||
+                typeof window.SX.SX_RESPONSA_RENDER_MODE_CHIP !== "function")
+                return;
+            var solo = stagerSolo();
+            if (!force && solo === responsaChipSolo) return;
+            responsaChipSolo = solo;
             window.SX.SX_RESPONSA_RENDER_MODE_CHIP(
                 panel.querySelector('[data-responsa-mode-chip="stager"]'),
-                "stager", { group: true, shared: true });
+                "stager", { group: !solo, shared: !solo, solo: solo,
+                    onChange: function (mode) {
+                        var api = window.SX && window.SX.sxSentinelRoom;
+                        var sess = api && api._ui && api._ui.session;
+                        if (sess && sess.role === "host" &&
+                            api.applyRoomConfig) {
+                            api.applyRoomConfig({ reply_mode: mode });
+                        }
+                        responsaChipSolo = null;
+                        refreshResponsaChip(true);
+                    } });
         }
+        refreshResponsaChip(true);
         try { if (window.SX.sxStats) window.SX.sxStats.renderHostSummary(); } catch (e) { window.SX.sxErrLog("host-stats", e); }
         /* First-open tap queue (YoBiche 2026-12-20): a room tap
            before the Sentinel pack lands is kept, the pack loads,
@@ -181,16 +227,20 @@
            Sample/archetype material never records, so picking
            one leaves the seat console-only. */
         function rateAsHostInOpenRoom(profile) {
-            if (!profile || !profile.id || !roomShell()) return;
+            if (!profile || !profile.id || !roomShell()) return false;
             var sc = String(profile.sourceClass || "");
             if (["archetype-reference", "catalog-sample",
                  "local-sample", "sample-unverified",
                  "catalog-reference", "derived-group",
-                 "archetype", "sample"].indexOf(sc) >= 0) return;
+                 "archetype", "sample"].indexOf(sc) >= 0) return false;
             var api = window.SX && window.SX.sxSentinelRoom;
             if (api && typeof api.setRatingParticipation === "function") {
+                /* Explicit rating pick: clears any explicit
+                   console-only choice and syncs Sage (10h43). */
                 api.setRatingParticipation(true, profile.id);
+                return true;
             }
+            return false;
         }
         var qrForCode = null;
         function renderRoomQr(shell) {
@@ -418,6 +468,7 @@
                     '<button type="button" ' +
                     'class="action-btn" data-room-mcp-stop ' +
                     'hidden data-ui-tooltip="Disconnect the bound AI Sage. The room and its code stay; copy the prompt to connect another AI.">Disconnect AI</button>' +
+            '<span class="safety-hint" data-room-mcp-disconnect-status role="status" aria-live="polite"></span>' +
                     '<textarea data-room-mcp-fallback ' +
                     'hidden readonly rows="6" ' +
                     'style="width:100%" aria-label=' +
@@ -428,6 +479,12 @@
         }
         function render() {
             var shell = roomShell();
+            /* Second admission strips private reply mode at once
+               (forwarded to Sage), and the chip follows occupancy. */
+            var soloApi = window.SX && window.SX.sxSentinelRoom;
+            if (shell && soloApi && soloApi.enforceSoloReplyMode)
+                soloApi.enforceSoloReplyMode();
+            refreshResponsaChip(false);
             renderRoomQr(shell);
             var connectSessApi = window.SX &&
                 window.SX.sxSentinelRoom;
@@ -1180,10 +1237,12 @@
                 var tab2 = document.querySelector('#profileTabs button[data-view="' + hostProfileId + '"]');
                 if (tab2) tab2.click();
                 else if (window.FlexcapadesStore) window.FlexcapadesStore.setActiveProfileId(hostProfileId);
-                rateAsHostInOpenRoom(chosen || { id: hostProfileId });
+                var hostRatesNow = rateAsHostInOpenRoom(chosen || { id: hostProfileId });
                 status("Host selected: " + (chosen ? chosen.name : hostProfileId) +
                     " is now top — Host · Recording as " + (chosen ? chosen.name : hostProfileId) +
-                    (roomShell() ? ". The open room announces the host-profile change; ratings already made stay on the profile that made them." : "."));
+                    (roomShell() && hostRatesNow ? ". The open room announces the host-profile change and Sage is told automatically; ratings already made stay on the profile that made them."
+                     : roomShell() ? ". Sample/archetype material never records, so the open room's host seat stays console only — pick a real profile to rate on this device."
+                     : "."));
                 render();
                 return;
             }

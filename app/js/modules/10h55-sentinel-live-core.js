@@ -182,6 +182,11 @@
            ending the hold before speech. Defer every render
            until release; endTalkHold renders then. */
         if (ui._talkHold) { ui._renderAfterTalk = true; return; }
+        /* Solo private reply mode (Jason, 2026-12-27): a second
+           admitted person strips Confidant/Companion at once. */
+        if (ui.session && ui.session.role === "host" &&
+            typeof ui._enforceSoloReplyMode === "function")
+            ui._enforceSoloReplyMode();
         if (_ixCards.ixLocal && !ixAllowed(_ixCards.ixLocal.session)) ixReset(true);
         if (_ixCards.ixWaiting && (_ixCards.ixWaiting.session !== ui.session || _ixCards.ixWaiting.group !== ixGroup(_ixCards.ixWaiting.session))) _ixCards.clearIxWaiting();
         var card = ui.root;
@@ -592,12 +597,18 @@
            tab; console-only only when no recording profile exists.
            A persisted rec.consoleOnly (room created before any profile
            was loaded on this device/skin) must NOT block rating forever
-           once a profile exists (Jason, 2026-12-26, build 1251). */
+           once a profile exists (Jason, 2026-12-26, build 1251).
+           consoleOnlyExplicit reconcile (2026-12-27): an explicit
+           Console-only pick is a decision, not staleness — restore
+           honors it even with a profile loaded, until the person
+           picks a Host profile again. */
         var hostCanRate = false;
         var hostUuid = null;
         var hostPid = null;
         var hostName = "";
-        { /* derive from loaded profile, ignore stale rec.consoleOnly */
+        if (rec.consoleOnlyExplicit === true) {
+            s.consoleOnlyExplicit = true;
+        } else { /* derive from loaded profile, ignore stale rec.consoleOnly */
             try {
                 var store = typeof window !== "undefined" && window.FlexcapadesStore;
                 var state = typeof window !== "undefined" && window.SX && window.SX.State;
@@ -807,7 +818,8 @@
                     persistActiveRoom({ code: s.code, role: "host",
                         seatId: s.me, phrase: rec.phrase, name: s.name,
                         profilePid: s.roomProfilePid || null,
-                        consoleOnly: !s.ratingParticipation });
+                        consoleOnly: !s.ratingParticipation,
+                        consoleOnlyExplicit: !!s.consoleOnlyExplicit });
                 }
                 s.onChange = renderLive;
                 s.onError = function (m) { status(m, true); };

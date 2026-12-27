@@ -60,8 +60,9 @@ assert.strictEqual(api.currentRoomConfig().reply_mode, "instruction",
 assert.deepStrictEqual(
   api.normalizeRoomConfig({ reply_mode: "creative" }),
   { reply_mode: "creative" }, "reply_mode accepted in config update");
-assert.strictEqual(api.normalizeRoomConfig({ reply_mode: "confidant" }), null,
-  "confidant never rides room config");
+assert.deepStrictEqual(api.normalizeRoomConfig({ reply_mode: "confidant" }),
+  { reply_mode: "confidant" },
+  "confidant rides room config for a solo room (Jason, 2026-12-27)");
 assert.match(api.configSummaryText({ reply_mode: "everyday" }),
   /reply mode everyday/);
 assert.match(api.liveConfigProtocolText("tok"), /reply_mode/);
@@ -69,7 +70,7 @@ assert.match(api.liveConfigProtocolText("tok"), /reply_mode/);
 // PHP whitelist + tool schema carry the field.
 const php = fs.readFileSync(
   "site-tree/public_html/mcp-server/lib-rooms-setup.php", "utf8");
-assert.match(php, /'reply_mode' => \['everyday'/);
+assert.match(php, /'reply_mode' => \['confidant', 'companion', 'everyday'/);
 const schema = fs.readFileSync(
   "site-tree/public_html/mcp-server/tool-schema.php", "utf8");
 assert.match(schema, /'reply_mode' => \['type' => 'string'/);

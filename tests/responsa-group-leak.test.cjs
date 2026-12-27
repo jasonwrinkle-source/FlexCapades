@@ -31,11 +31,16 @@ assert.ok(scribeSrc.includes(
   'if (typeof window.__sxResponsaRefreshScribeChip === "function") ' +
   "window.__sxResponsaRefreshScribeChip();"),
   "Scribe chip refreshed when the cast is set on open");
-// Host facilitator surface stays group+shared (preserved, not loosened).
+// Host facilitator surface is occupancy-aware (Jason, 2026-12-27):
+// solo room keeps the private brief, a second admitted person
+// strips it — never hardcoded group+shared again.
 const sentinelSrc = roomSource();
 assert.ok(sentinelSrc.includes('SX_RESPONSA_APPEND_BRIEF(text, "stager",') &&
-  sentinelSrc.includes("{ group: true, shared: true }"),
-  "Stager/host brief stays group+shared Sage-only");
+  sentinelSrc.includes("{ group: !soloRoom, shared: !soloRoom, solo: soloRoom }"),
+  "Stager/host brief is occupancy-aware solo vs group");
+assert.ok(!sentinelSrc.includes(
+  'SX_RESPONSA_APPEND_BRIEF(text, "stager",\n                    { group: true, shared: true })'),
+  "Stager brief no longer hardcoded group+shared");
 
 function extract(src, startMarker, endMarker, label) {
   const start = src.indexOf(startMarker);
