@@ -788,6 +788,62 @@ def verify_talk_pipeline(tar, app_html):
     if ".sx-pipeline" in app_css:
         raise AssertionError("Retired flowbar CSS resurfaced in app.css")
 
+def _php_unescaped_quote(text):
+    """First place a PHP string ends right before a bare word
+    character (the shape an unescaped apostrophe inside a
+    single-quoted string leaves), or None. Tracks line/block
+    comments, single/double quotes and heredocs; a valid string
+    is always followed by an operator, punctuation or whitespace."""
+    i, n, state = 0, len(text), None
+    while i < n:
+        c = text[i]
+        if state is None:
+            if text.startswith("/*", i):
+                state = "block"
+                i += 2
+                continue
+            if text.startswith("//", i) or c == "#":
+                j = text.find("\n", i)
+                i = n if j < 0 else j
+                continue
+            if text.startswith("<<<", i):
+                m = re.match(r"<<<['\"]?([A-Za-z_][A-Za-z0-9_]*)['\"]?",
+                             text[i:])
+                if m:
+                    j = text.find("\n", i)
+                    if j < 0:
+                        return "unterminated heredoc"
+                    end = re.search(r"(?m)^[ \t]*" + re.escape(m.group(1))
+                                    + r"\b", text[j:])
+                    if not end:
+                        return "unterminated heredoc"
+                    i = j + end.end()
+                    continue
+            if c in "'\"":
+                state = c
+            i += 1
+        elif state == "block":
+            if text.startswith("*/", i):
+                state = None
+                i += 2
+                continue
+            i += 1
+        else:
+            if c == "\\":
+                i += 2
+                continue
+            if c == state:
+                nxt = text[i + 1] if i + 1 < n else ""
+                if nxt.isalnum() or nxt == "_":
+                    line = text.count("\n", 0, i) + 1
+                    return (f"line {line}: string ends "
+                            f"{text[max(0, i - 25):i + 1]!r} then bare "
+                            f"{nxt!r}")
+                state = None
+            i += 1
+    return f"unterminated {state}" if state else None
+
+
 def verify_mcp(tar, names):
     """Gate (2026-12-16): the MCP widget server ships in deploy-all
     from the canonical site tree — endpoint, shared OAuth/room
@@ -872,6 +928,35 @@ def verify_mcp(tar, names):
                          text):
                 raise AssertionError(
                     f"Unparenthesized nested ternary in {name}")
+            # An unescaped apostrophe inside a single-quoted string
+            # ("person's" in the mcp.php instructions, 2026-12-27)
+            # is a parse error that 500s every MCP route, room
+            # create/disconnect and mail included. No php binary is
+            # assumed: scan quote/comment state and reject a string
+            # that ends immediately before a bare word character,
+            # which is never valid PHP. First hit is the culprit;
+            # later hits are quote-parity cascade.
+            bad = _php_unescaped_quote(text)
+            if bad:
+                raise AssertionError(
+                    f"Unescaped quote in PHP string in {name}: {bad}")
+            # Where a php binary does run, lint for real.
+            php_bin = shutil.which("php")
+            if php_bin:
+                with tempfile.NamedTemporaryFile(
+                        "w", suffix=".php", delete=False) as tf:
+                    tf.write(text)
+                    tf_path = tf.name
+                try:
+                    lint = subprocess.run(
+                        [php_bin, "-l", tf_path],
+                        capture_output=True, text=True)
+                finally:
+                    os.unlink(tf_path)
+                if lint.returncode != 0:
+                    raise AssertionError(
+                        f"php -l failed for {name}: "
+                        f"{(lint.stdout + lint.stderr).strip()[:300]}")
     for needle in ("https://capades.io/mcp", "code_challenge",
                    "refresh_token", "client_id_metadata_document_supported",
                    "profile_uuid", "host_secret", "bind_secret",
