@@ -676,6 +676,83 @@
     { id: "everyday", label: "Everyday life", skins: ["aesthcapades", "linguacapades", "vocapades", "oikoscapades", "ludocapades", "chronocapades", "philiacapades", "kincapades", "somacapades", "topocapades", "thanacapades"] }
   ];
 
+  // Picker life (Jason, 2026-12-27): the souped-up picker knows
+  // your threads — each map row can show its carried thread (open
+  // or parked question/commitment from the structured record),
+  // when you were last there, and how much drift it holds, so
+  // choosing a map resumes a conversation instead of opening a
+  // catalog entry. Read from the active profile's private
+  // conversation-history record only; nothing here travels.
+  function pickerEscape(s) {
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+  function pickerLifeBySkin() {
+    var life = {};
+    try {
+      var pid = (typeof window !== "undefined" && typeof window.Vi === "function") ? window.Vi() : null;
+      var hist = (typeof window !== "undefined" && window.SX && window.SX.__sxConversationHistory) || {};
+      var rec = pid ? hist[pid] : null;
+      if (!rec) return life;
+      var touch = function (skin, at) {
+        if (!skin || !SKINS[skin]) return null;
+        var row = life[skin] || (life[skin] = { thread: null, lastAt: null, driftTopics: {}, driftDays: {} });
+        if (at && (!row.lastAt || at > row.lastAt)) row.lastAt = at;
+        return row;
+      };
+      (rec.structured || []).forEach(function (r) {
+        var row = touch(r.skin, r.at);
+        if (!row) return;
+        var carried = (r.status === "open" || r.status === "parked") &&
+          (r.kind === "question" || r.kind === "commitment");
+        if (carried && (!row.thread || r.at > row.thread.at)) row.thread = r;
+      });
+      (rec.storyBeats || []).forEach(function (b) { touch(b.skin, b.at); });
+      (rec.drift || []).forEach(function (d) {
+        var row = touch(d.skin, d.at);
+        if (!row) return;
+        if (d.topic) row.driftTopics[d.topic] = true;
+        if (d.at) row.driftDays[d.at.slice(0, 10)] = true;
+      });
+      // Last visit even with no record yet: visits noted locally
+      // on boot/pick (this origin only, like the record itself).
+      var visits = {};
+      try { visits = JSON.parse(localStorage.getItem("sxSkinLastVisit") || "{}") || {}; } catch (_) { visits = {}; }
+      Object.keys(visits).forEach(function (skin) { touch(skin, visits[skin]); });
+    } catch (_) { return {}; }
+    return life;
+  }
+  function noteSkinVisit(skin) {
+    try {
+      if (!skin || !SKINS[skin] || typeof localStorage === "undefined") return;
+      var visits = {};
+      try { visits = JSON.parse(localStorage.getItem("sxSkinLastVisit") || "{}") || {}; } catch (_) { visits = {}; }
+      visits[skin] = new Date().toISOString();
+      localStorage.setItem("sxSkinLastVisit", JSON.stringify(visits));
+    } catch (_) {}
+  }
+  function pickerLifeLine(row) {
+    if (!row) return "";
+    var parts = [];
+    if (row.thread) {
+      parts.push('<span class="skin-carried">\u21a9 carried: ' +
+        pickerEscape(row.thread.text) + '</span>');
+    }
+    var meta = [];
+    if (row.lastAt) {
+      var day = row.lastAt.slice(0, 10);
+      var today = new Date().toISOString().slice(0, 10);
+      meta.push(day === today ? "here today" : "last here " + day);
+    }
+    var topics = Object.keys(row.driftTopics).length;
+    var days = Object.keys(row.driftDays).length;
+    if (topics && days > 1) meta.push("drift on " + topics + (topics === 1 ? " topic" : " topics"));
+    if (meta.length) parts.push('<span class="skin-life-meta">' + meta.join(" \u00b7 ") + '</span>');
+    if (!parts.length) return "";
+    return '<span class="skin-life">' + parts.join("") + '</span>';
+  }
+
   // Dynamic DOM renderer for .skin-menu: expanding category menu
   // (Jason, 2026-12-27). Root is the five clusters only, so the
   // picker fits on screen without scrolling; one category expands
@@ -686,17 +763,24 @@
     if (!menuEl) return;
     var active = currentActiveSkin || activeOrDefaultSkin();
     var activeCluster = (SKINS[active] && SKINS[active].cluster) || CLUSTERS[0].id;
+    var life = pickerLifeBySkin();
     var html = [];
     CLUSTERS.forEach(function (cluster) {
       var open = cluster.id === activeCluster;
       var count = cluster.skins.filter(function (sid) {
         return SKINS[sid] && !SKINS[sid].staged;
       }).length;
+      var carriedCount = cluster.skins.filter(function (sid) {
+        return life[sid] && life[sid].thread;
+      }).length;
       html.push('<button aria-expanded="' + (open ? "true" : "false") +
         '" class="skin-menu-section-header skin-menu-category' +
         (open ? " is-open" : "") + '" data-skin-category="' + cluster.id +
         '" type="button"><span class="skin-menu-category-label">' +
-        cluster.label + '</span><span class="skin-menu-category-count">' +
+        cluster.label + '</span>' +
+        (carriedCount ? '<span class="skin-menu-category-carried">\u21a9 ' +
+          carriedCount + ' carried</span>' : "") +
+        '<span class="skin-menu-category-count">' +
         count + '</span><span aria-hidden="true" class="skin-menu-category-caret">' +
         (open ? "\u25be" : "\u25b8") + '</span></button>');
       html.push('<div class="skin-menu-group" data-skin-group="' + cluster.id +
@@ -708,7 +792,7 @@
         var qs = (SKIN_QUESTIONS[s.id] || []).map(function (q) {
           return '<span class="skin-question">' + q + '</span>';
         }).join("");
-        html.push('<button aria-checked="' + (isCur ? "true" : "false") + '" class="view-nav-item' + (isCur ? " is-current" : "") + '" data-skin="' + s.id + '" role="menuitemradio" type="button"><span class="skin-label"><span class="skin-name">' + s.name + '</span><span class="skin-desc">' + s.desc + '</span><span class="skin-questions">' + qs + '</span></span></button>');
+        html.push('<button aria-checked="' + (isCur ? "true" : "false") + '" class="view-nav-item' + (isCur ? " is-current" : "") + '" data-skin="' + s.id + '" role="menuitemradio" type="button"><span class="skin-label"><span class="skin-name">' + s.name + '</span><span class="skin-desc">' + s.desc + '</span>' + pickerLifeLine(life[s.id]) + '<span class="skin-questions">' + qs + '</span></span></button>');
       });
       html.push('</div>');
     });
@@ -722,6 +806,7 @@
       var sid = targetBootSkin();
       var s = SKINS[sid];
       if (!s) return;
+      noteSkinVisit(sid);
       var p = s.prefix;
       var domain = p.charAt(0).toUpperCase() + p.slice(1) + ".Capades.IO";
       if (sid === "sexcapades") {
@@ -766,6 +851,8 @@
       SX_TARGET_SKIN: targetBootSkin,
       SX_RESOLVE_SKIN: activeOrDefaultSkin,
       SX_RENDER_SKIN_MENU: renderSkinMenu,
+      SX_PICKER_LIFE: pickerLifeBySkin,
+      SX_NOTE_SKIN_VISIT: noteSkinVisit,
       SX_SET_INITIAL_TITLE: setInitialTabTitle,
       SX_INJECT_PRELOAD: injectPreloadLink,
       SX_RESPONSA_CONTEXTS: RESPONSA_CONTEXTS,

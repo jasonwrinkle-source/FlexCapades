@@ -113,6 +113,9 @@ window.SX.sxInit(function () {
   function choose(item) {
     if (!item) return;
     var skin = item.getAttribute("data-skin");
+    if (window.SX && typeof window.SX.SX_NOTE_SKIN_VISIT === "function") {
+      window.SX.SX_NOTE_SKIN_VISIT(skin);
+    }
     closeMenu();
 
     var host = "";

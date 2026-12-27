@@ -325,3 +325,12 @@ main.shell>header.intro>.map-view-switch{width:148px;flex:0 0 148px;box-sizing:b
 .skin-menu .view-nav-item:hover .skin-questions,.skin-menu .view-nav-item:focus-visible .skin-questions{display:flex}
 .skin-menu .skin-question{font-size:11px;line-height:1.3;color:var(--focus)}
 .skin-menu .skin-question:before{content:"? "}
+/* Picker life (Jason, 2026-12-27): carried thread, last visit,
+   and drift on the map row itself — choosing a map resumes a
+   conversation. The souped-up picker swamps the banal compare
+   button, which retires from prominence below. */
+.skin-menu .skin-life{display:flex;flex-direction:column;gap:1px;margin-top:3px}
+.skin-menu .skin-carried{font-size:11.5px;font-weight:600;line-height:1.3;color:var(--focus);white-space:normal}
+.skin-menu .skin-life-meta{font-size:11px;line-height:1.3;color:var(--muted)}
+.skin-menu-category-carried{font-size:11px;font-weight:700;letter-spacing:.02em;text-transform:none;color:var(--focus)}
+#openOpener{font-size:12px;font-weight:500;opacity:.65}
