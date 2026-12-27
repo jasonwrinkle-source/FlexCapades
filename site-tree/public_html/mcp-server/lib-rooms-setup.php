@@ -125,12 +125,18 @@ const CAP_CONFIG_ENUMS = [
     'detail' => ['concise', 'balanced', 'detailed'],
     'voice_scope' => ['local', 'discord', 'livekit'],
     'reply_mode' => ['everyday', 'research', 'instruction', 'creative', 'none'],
+    // Voice control (Jason 2026-12-27): whole app speakable via Sage.
+    'view' => ['map', 'list', 'stager', 'setter', 'scribe', 'session'],
+    'story_purpose' => ['explore', 'fulfill'],
+    'flank' => ['advocacy', 'receptivity', 'give', 'receive'],
+    'paused' => ['on', 'off'],
 ];
 const CAP_CONFIG_KEYS = ['facilitator_mode', 'form', 'setter', 'carry', 'operation', 'mode',
     'delivery', 'presentation', 'length', 'length_unit', 'detail',
     'explicitness', 'timing_steps', 'agenda_topic_ids',
     'agenda_add_topic_ids', 'agenda_remove_topic_ids',
-    'guide_text', 'brief', 'host_assignment', 'voice_scope', 'reply_mode'];
+    'guide_text', 'brief', 'host_assignment', 'voice_scope', 'reply_mode',
+    'view', 'story_purpose', 'flank', 'paused'];
 
 function cap_config_topic_ids($raw): ?array {
     if (!is_array($raw) || count($raw) > 200) return null;
