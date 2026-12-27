@@ -307,6 +307,38 @@
             });
             return { byKind: byKind, byTopic: byTopic };
         }
+        // Invitations with carried threads (Jason, 2026-12-27):
+        // an invite may bring the open question, commitment, or
+        // parked topic that gives someone a reason to return.
+        // Consent is explicit and per-invite: without it the
+        // invite is the bare link and nothing of the record
+        // travels. Corrections and forks never ride an invite;
+        // done/answered threads are closed, not carried.
+        function sxCarriedThreads(pid, limit) {
+            const rec = pid && sxConversationHistory[pid];
+            const rows = rec && Array.isArray(rec.structured) ? rec.structured : [];
+            const cap = Math.max(1, Math.min(5, Math.floor(Number(limit) || 3)));
+            return rows.filter(r =>
+                (r.status === "parked" && (r.kind === "question" || r.kind === "commitment")) ||
+                (r.status === "open" && (r.kind === "question" || r.kind === "commitment"))
+            ).slice(-cap).map(r => ({
+                kind: r.kind, text: r.text, topic: r.topic || "",
+                status: r.status, at: r.at
+            }));
+        }
+        function sxInviteWithThreads(link, pid, consent) {
+            const base = String(link || "").trim();
+            if (!base) return "";
+            if (consent !== true) return base;
+            const threads = sxCarriedThreads(pid, 3);
+            if (!threads.length) return base;
+            const label = { question: "Open question", commitment: "Commitment" };
+            const lines = threads.map(r =>
+                "- " + (r.status === "parked" ? "Parked" : label[r.kind]) +
+                (r.topic ? " (" + r.topic + ")" : "") + ": " + r.text);
+            return base + "\n\nCarried from last time — pick up where we left off, or not:\n" +
+                lines.join("\n");
+        }
         // Playback: timestamped beats in order for podcast replay.
         function sxStoryPlayback(pid) {
             const rec = pid && sxConversationHistory[pid];
@@ -459,6 +491,8 @@
             window.SX.sxRecordStructured = sxRecordStructured;
             window.SX.sxStructuredExport = sxStructuredExport;
             window.SX.sxStructuredAggregate = sxStructuredAggregate;
+            window.SX.sxCarriedThreads = sxCarriedThreads;
+            window.SX.sxInviteWithThreads = sxInviteWithThreads;
             window.SX.sxRecordDrift = sxRecordDrift;
             window.SX.sxDriftFor = sxDriftFor;
             window.SX.sxDriftThen = sxDriftThen;
