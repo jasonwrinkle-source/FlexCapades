@@ -57,6 +57,18 @@ function cap_host_lost_signal(array &$store, array $room,
         $entry['band'] = 'host';
     }
     $store['rooms'][$roomId]['lost_signal'] = $entry;
+    /* MCP event (Jason 2026-12-26 22:40): I'm-lost is the
+       silent-stimulus validation event — a tap with no voice,
+       so a Sage wake cannot be explained by Discord, LiveKit,
+       or the local room mic. Aggregate band + seq only; the
+       no-names/no-count law rides into the payload. Queued,
+       flushed after the response, delivery-logged. */
+    if (function_exists('cap_events_queue')) {
+        cap_events_queue($roomId,
+            (string)($room['room_code'] ?? ''), 'room.signal_lost',
+            ['room_code' => (string)($room['room_code'] ?? ''),
+             'band' => $entry['band'], 'seq' => $seq]);
+    }
     return ['lost_signal' => ['cue' => true,
         'band' => $entry['band'], 'seq' => $seq]];
 }
@@ -87,7 +99,19 @@ function cap_pickup_lost_signal(string $roomId): ?array {
         if (!is_array($ls) || empty($ls['cue'])) return;
         if (time() - (int)($ls['at_ts'] ?? 0) > CAP_LOST_CUE_TTL) return;
         $picked = $ls;
-        $store['rooms'][$roomId]['lost_signal']['picked_up'] = true;
+        if (empty($ls['picked_up'])) {
+            $store['rooms'][$roomId]['lost_signal']['picked_up'] = true;
+            /* Regained = the Sage actually picked the cue up
+               (first room_status read), once per cue seq. */
+            if (function_exists('cap_events_queue')) {
+                $code = (string)($store['rooms'][$roomId]['room_code'] ?? '');
+                cap_events_queue($roomId, $code,
+                    'room.signal_regained',
+                    ['room_code' => $code,
+                     'band' => (string)($ls['band'] ?? 'several'),
+                     'seq' => (int)($ls['seq'] ?? 1)]);
+            }
+        }
     });
     return $picked;
 }

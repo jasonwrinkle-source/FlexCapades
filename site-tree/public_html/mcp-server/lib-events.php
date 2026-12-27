@@ -3,7 +3,11 @@
    proof (Jason 2026-12-26, feasibility report same date).
    Event types: room.floor_claimed, room.advance_confirmed,
    room.voice_scope_changed (host switched Local only / Discord /
-   LiveKit live in the same room, Jason 2026-12-26).
+   LiveKit live in the same room, Jason 2026-12-26),
+   room.signal_lost / room.signal_regained (I'm-lost aggregate
+   cue fired / Sage picked it up, Jason 2026-12-26 22:40 —
+   the silent-stimulus validation event: a tap, no voice, so
+   no Discord/LiveKit/local-mic confound can explain a wake).
    Every subscription, firing, skip, and delivery attempt is
    written to the event-delivery-log store (allowlisted fields
    only: no secret, no callback path/query, no private content)
@@ -16,7 +20,8 @@
    dies with it (replaced/disconnected binding stops delivery). */
 
 const CAP_EVENT_TYPES = ['room.floor_claimed', 'room.advance_confirmed',
-    'room.voice_scope_changed'];
+    'room.voice_scope_changed', 'room.signal_lost',
+    'room.signal_regained'];
 const CAP_EVENT_LOG_MAX = 500;
 const CAP_EVENT_TTL_DEFAULT_MS = 86400000;      /* 24h */
 const CAP_EVENT_TTL_MAX_MS = 604800000;         /* 7d */
@@ -59,6 +64,24 @@ function cap_events_list(): array {
              'previous_voice_scope' => ['type' => ['string', 'null']],
              'seq' => ['type' => 'integer'],
          ], 'required' => ['room_code', 'voice_scope', 'seq'],
+            'additionalProperties' => false]],
+        ['name' => 'room.signal_lost',
+         'description' => 'The aggregate I\'m-lost cue fired in the bound room (band only: host/several/many — no names, seat ids, or exact count exist). Signal only: call room_status, recap the current topic in plain words, invite private catch-up, never try to identify who signalled.',
+         'delivery' => ['webhook'], 'inputSchema' => $args,
+         'payloadSchema' => ['type' => 'object', 'properties' => [
+             'room_code' => ['type' => 'string'],
+             'band' => ['type' => 'string'],
+             'seq' => ['type' => 'integer'],
+         ], 'required' => ['room_code', 'band', 'seq'],
+            'additionalProperties' => false]],
+        ['name' => 'room.signal_regained',
+         'description' => 'The Sage picked up the lost-signal cue (room_status read it); the room is being re-oriented. Signal only: no action needed unless room_status shows a newer cue.',
+         'delivery' => ['webhook'], 'inputSchema' => $args,
+         'payloadSchema' => ['type' => 'object', 'properties' => [
+             'room_code' => ['type' => 'string'],
+             'band' => ['type' => 'string'],
+             'seq' => ['type' => 'integer'],
+         ], 'required' => ['room_code', 'band', 'seq'],
             'additionalProperties' => false]],
     ]];
 }

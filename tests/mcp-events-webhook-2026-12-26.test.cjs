@@ -12,8 +12,19 @@ const mcp = read('site-tree/public_html/mcp-server/mcp.php');
 const host = read('site-tree/public_html/mcp-server/lib-rooms-host.php');
 
 ok(ev.includes("'room.floor_claimed'") && ev.includes("'room.advance_confirmed'")
-   && ev.includes("'room.voice_scope_changed'"), 'three event types');
-ok((ev.match(/'delivery' => \['webhook'\]/g) || []).length === 3, 'webhook only');
+   && ev.includes("'room.voice_scope_changed'")
+   && ev.includes("'room.signal_lost'")
+   && ev.includes("'room.signal_regained'"), 'five event types');
+ok((ev.match(/'delivery' => \['webhook'\]/g) || []).length === 5, 'webhook only');
+const lost = read('site-tree/public_html/mcp-server/lost-signal.php');
+ok(lost.includes("'room.signal_lost'") && lost.includes("'room.signal_regained'"),
+   'lost/regained queued from lost-signal');
+ok(lost.includes("'band' => $entry['band']") && !/seat_id|claimant|count' =>/.test(
+   lost.split('room.signal_lost')[1].split('return')[0]),
+   'signal payload aggregate band+seq only, no names/count');
+const prompt = read('app/js/modules/10h2e-sentinel-agenda-protocol-config.js');
+ok(prompt.includes('events/subscribe') && prompt.includes('room.signal_lost'),
+   'Sage prompt subscribes incl signal_lost');
 ok(ev.includes('claimant_name') && ev.includes('seat_id') && ev.includes('topic_id'), 'factual payload fields');
 ok(!/rating|veiled|private.*text/i.test(ev.split('payloadSchema')[1] || ''), 'no private payload');
 ok(ev.includes("hash_equals($challenge"), 'callback challenge verified constant-time');
