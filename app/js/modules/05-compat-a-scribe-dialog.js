@@ -173,6 +173,54 @@
         // Scribe form chooser sync (2026-12-14 story restoration):
         // Discussion / Story on every map, skin genre preselects
         // the default only; delivery choice shows inside Story.
+        function sxStoryDefault(cast, topics, ratings, visible) {
+            // Require enough breadth for a story. A missing flank is never a vote.
+            const need = Math.max(3, Math.ceil(topics.length / 5));
+            return cast.length && cast.every(id => topics.filter(t =>
+                ratings[id]?.[t.id] != null && visible(t.id, id)
+            ).length >= need) ? "fulfill" : "explore";
+        }
+        function sxStoryControls(reset) {
+            const box = e.byId("storyPurposeField");
+            if (!box) return;
+            const radios = Array.from(box.querySelectorAll('input[name="storyPurpose"]'));
+            const door = e.byId("storyDoor");
+            if (reset || !radios.some(r => r.checked)) {
+                const topics = window.SX.SX_SKIN_TOPICS || [];
+                const visible = (tid,id) => typeof window.__sxTopicPassesVeil === "function" && window.__sxTopicPassesVeil(tid,id);
+                const choice = sxStoryDefault(scribeCastIds.filter(id => vt[id]), topics, vt, visible);
+                radios.forEach(r => { r.checked = r.value === choice; });
+                if (reset) door.value = "guide";
+                box.dataset.suggested = choice;
+            }
+            const explore = radios.some(r => r.checked && r.value === "explore");
+            const hint = e.byId("storyPurposeHint");
+            hint.textContent = (box.dataset.suggested === "explore" ? "Suggested for a map with room to grow. " : "Suggested for a map with plenty to draw on. ");
+            if (box.dataset.suggested !== (explore ? "explore" : "fulfill")) hint.textContent = "";
+            hint.textContent += explore ? "Your choices shape a draft map. Correct it before bringing ratings back. Pasting a receipt applies ratings." : "Enjoy the story. Your choices won’t be turned into ratings.";
+            e.byId("storyDoorHint").textContent = door.value === "tell"
+                ? (explore ? "Start with a moment you still think about. What did you do next?" : "Tell us about a moment you’d like to relive or rewrite.")
+                : (explore ? "Step into a scene. Choose what happens next, or invent another way." : "Give Sage a wish, or let your map set the scene.");
+            if (window.SX.sxMapTalkSkin?.()?.id === "thanacapades") {
+                e.byId("storyDoorHint").textContent = "Fictional scenes only. A named human safety handler must be present. Stop or skip at any time.";
+            }
+            const delivery = e.byId("scribeDeliveryWrap");
+            if (delivery && explore && !box.hidden) delivery.hidden = true;
+        }
+        const storyBox = e.byId("storyPurposeField");
+        if (storyBox) storyBox.addEventListener("change", () => {
+            sxSyncScribeFormField();
+            sxInvalidateStoryDraft();
+        });
+        function sxInvalidateStoryDraft() {
+            scribePromptCache = "";
+            window.SX.sxScribeRatingPasteContext = null;
+            window.SX.storyReceiptMode = "inactive";
+            const draft = e.byId("scenePromptText");
+            if (draft) draft.value = "";
+            const old = e.byId("scribeRatingSuggestions");
+            if (old) { old.replaceChildren(); old.hidden = true; }
+        }
         function sxSyncScribeFormField() {
             const form = typeof sxScribeForm === "function" ? sxScribeForm() : (window.SX.__sxScribeFormChoice || (window.SX.SX_SCRIBE && "story" === window.SX.SX_SCRIBE.genre ? "story" : "discussion"));
             document.querySelectorAll('input[name="scribeForm"]').forEach(r => { r.checked = r.value === form; });
@@ -187,6 +235,7 @@
             // dramatized presentation, plain "Length" narrated.
             const storyOptions = e.byId("scribeStoryOptions");
             if (storyOptions) storyOptions.hidden = "story" !== form;
+            if (form === "story") sxStoryControls(false);
             const presChecked = document.querySelector('input[name="scribePresentation"]:checked');
             const lengthLegend = e.byId("scribeLengthLegend");
             if (lengthLegend) lengthLegend.textContent = presChecked && "dramatized" === presChecked.value ? "Estimated end length" : "Length";
@@ -226,6 +275,7 @@
                 : (typeof sxScribeExplicitCeiling === "function" && sxScribeExplicitCeiling()
                     ? "Story: custom literotica built from the map — ratings as narrative weight, limits excluded, fantasy-only as fantasy. One-shot whole, or installments with prompting where you take part."
                     : "Story: narrative fiction built from this map — stances lived by characters, reasons as motivation. One-shot whole, or installments with prompting where you take part.");
+            if (desc && form === "story") desc.textContent = "Bring a moment from your life, or step into one you’ve never lived.";
             const scope = e.byId("scribeEncounterScope");
             if (scope) scope.hidden = "discussion" !== form || Boolean(scribeEncounterHandoff);
         }
@@ -256,6 +306,7 @@
                 if (!r.checked) return;
                 const form = document.querySelector('input[name="scribeForm"]:checked')?.value;
                 const delivery = document.querySelector('input[name="scribeDelivery"]:checked')?.value;
+                sxInvalidateStoryDraft();
                 if (window.SX.sxSetScribeForm) window.SX.sxSetScribeForm(form, delivery);
                 else { window.SX.__sxScribeFormChoice = form; window.SX.__sxScribeDeliveryChoice = delivery; }
                 sxSyncScribeFormField();
@@ -296,6 +347,8 @@
                 if (e.byId("scribeChoiceProfiles")) e.byId("scribeChoiceProfiles").textContent = castText;
                 if (e.byId("scribeProfiles")) e.byId("scribeProfiles").textContent = castText;
             }
+            sxStoryControls(true);
+            sxInvalidateStoryDraft();
             scribePartnerId = 2 === t.length ? t[1] : null;
             if (typeof window.__sxResponsaRefreshScribeChip === "function") window.__sxResponsaRefreshScribeChip();
             const a = t.filter(e => vt[e]).length > 1, l = e.byId("generateScribePrompt"), c = e.byId("scribeLengthUnit");
@@ -331,7 +384,7 @@
             // below and the operation. The intro says so plainly
             // instead of claiming "one profile" or asking for a
             // profile tab.
-            if (!valid.length && e.byId("scribeChoiceIntro")) e.byId("scribeChoiceIntro").textContent = "No profiles selected: Generate talks about the map itself — its archetypes' recorded positions and the questions they raise. Use the brief below to guide it.";
+            if (!valid.length && e.byId("scribeChoiceIntro")) e.byId("scribeChoiceIntro").textContent = "No profile needed. Choose Discussion to compare perspectives or Story to start with a moment of your own.";
             sxSyncScribeFormField();
             // (Pre-existing syntax repair, 2026-12-07: the Scout
             // promotion put this `const` in the middle of a comma

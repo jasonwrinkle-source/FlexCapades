@@ -714,6 +714,65 @@
     // cast resolve the same way (loaded profile, new profile at
     // the door, or a warned-off archetype voice); a receipt naming
     // no one files under the "You" key, as before.
+    // Local, opt-in readback of parsed receipt lines, never a new rating source.
+    function sxReceiptReadback(row, topic) {
+        const lead = row.basis === "explicit" ? "You said" :
+            row.basis === "set-by-hand" ? "You marked" :
+            row.basis === "uncertain" ? "This is a guess to check" : "My reading";
+        const voice = [];
+        const name = key => {
+            const pole = (topic?.poles || []).find(p => p.key === key);
+            return pole?.label || key.replace(/[-_]/g, " ");
+        };
+        for (const [key,value] of Object.entries(row.poles || {})) {
+            if (key === "line") {
+                const ends = topic?.poles || [];
+                const end = ends[value < 0 ? 0 : ends.length-1]?.label;
+                voice.push(value === 0 ? "at the midpoint" : end && ends.length === 2 ?
+                    "leaning toward “" + end + "”" : "spectrum position " + value);
+            } else if (key === "give" || key === "receive") {
+                voice.push((value > 0 ? "drawn to " : value < 0 ? "disinclined toward " : "neutral about ") +
+                    (key === "give" ? "giving" : "receiving"));
+            } else {
+                voice.push((value > 0 ? "in favor of " : value < 0 ? "against " : "neutral on ") + "“" + name(key) + "”");
+            }
+        }
+        for (const [key,value] of Object.entries(row.receptivity || {})) {
+            voice.push((value > 0 ? "open to hearing more" : value < 0 ? "reluctant to hear more" : "midpoint on openness") +
+                (key === "line" ? " about this question" : " about “" + name(key) + "”"));
+        }
+        for (const [key,value] of Object.entries(row.appetites || {}))
+            voice.push("appetite for " + name(key) + " rated " + value);
+        const basis = String(row.reason || "").replace(/^(explicit|inferred|uncertain)\s*:\s*/i,"").trim();
+        return (row.label || row.topicId) + " — " + lead + ": " + voice.join(", ") + "." +
+            (basis ? " The receipt gives this reason: " + basis : " No reason was supplied.");
+    }
+    function sxAddReceiptReadback(container, rows) {
+        if (!rows.length || typeof document === "undefined") return;
+        // Never combine different people's summaries or publish to a room.
+        const groups = new Map();
+        for (const row of rows) {
+            const who = row.profileName || "";
+            if (!groups.has(who)) groups.set(who, []);
+            groups.get(who).push(row);
+        }
+        const catalog = new Map((window.SX.SX_SKIN_TOPICS || []).map(t => [t.id,t]));
+        for (const [who, items] of groups) {
+            const panel = document.createElement("details");
+            const title = document.createElement("summary");
+            title.textContent = "Positions and reasons" + (who ? " · " + who : "");
+            panel.appendChild(title);
+            for (const row of items) {
+                const line = document.createElement("p");
+                line.textContent = sxReceiptReadback(row,catalog.get(row.topicId));
+                panel.appendChild(line);
+            }
+            const note = document.createElement("p");
+            note.textContent = "What fits? What would you change? Missing views stay open. Check pending items in the Hot List or undo applied changes in the movement log.";
+            panel.appendChild(note);
+            container.appendChild(panel);
+        }
+    }
     function sxHandleRatingPaste(rawText, topicIds, container, statusEl, opts) {
         var basePeople = (opts && Array.isArray(opts.participants)) ? opts.participants : [];
         // Receipt PROFILE resolution (2026-12-13): names the receipt
@@ -732,7 +791,7 @@
         // topic outside the talk's opening list is valid — the
         // valid set is the whole map, not only the listed topics.
         var allTopicIds = sxMapTalkTopics().map(function (t) { return t.id; });
-        var validIds = (topicIds || []).concat(allTopicIds.filter(function (id) { return (topicIds || []).indexOf(id) < 0; }));
+        var validIds = opts && opts.storyScope ? (topicIds || []).filter(id => allTopicIds.includes(id)) : (topicIds || []).concat(allTopicIds.filter(function (id) { return (topicIds || []).indexOf(id) < 0; }));
         var realIds = people.filter(function (p) { return p.id && String(p.id).indexOf("__new__") !== 0; }).map(function (p) { return p.id; });
         var valid = sxMapTalkValidTopics(validIds, realIds.length ? realIds : null);
         var res = sxParsePredictedRatings(rawText, valid, validNames);
@@ -872,6 +931,7 @@
                     if (bk3 && ((bk3.ratings.length + bk3.weights.length + bk3.annotations.length + bk3.mentioned.length + (bk3.futureQuestions || []).length + (bk3.applied || 0)) > 0)) { targetId = people[i].id; break; }
                 }
                 btn.addEventListener("click", function () { sxGoToHotListOnDeck(targetId, people); });
+                sxAddReceiptReadback(container, res.predictions || []);
                 container.appendChild(btn);
             }
         }

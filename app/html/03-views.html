@@ -563,7 +563,17 @@
   </label>
 </div>
 <div class="sx-story-suboptions" id="scribeStoryOptions" hidden>
-<p class="sx-story-suboptions-label">Story options</p>
+<fieldset class="scribe-length-field" id="storyPurposeField">
+<legend>What do you want from this story?</legend>
+<div class="scribe-operation-controls sx-form-segmented">
+<label class="scribe-op-option sx-form-segment"><input type="radio" name="storyPurpose" value="explore"> Explore — discover your map</label>
+<label class="scribe-op-option sx-form-segment"><input type="radio" name="storyPurpose" value="fulfill"> Fulfill — bring a wish to life</label>
+</div>
+<p id="storyPurposeHint" aria-live="polite"></p>
+<label for="storyDoor">Where should we start?</label>
+<select id="storyDoor"><option value="tell">Tell your story</option><option value="guide" selected>Guide a story</option></select>
+<p id="storyDoorHint"></p>
+</fieldset>
 <fieldset class="scribe-length-field scribe-presentation-field" id="scribePresentationField">
 <legend id="scribePresentationLegend">Presentation</legend>
 <div class="scribe-operation-controls" style="display:flex;gap:12px;flex-wrap:wrap;align-items:center;padding:4px 0;">
