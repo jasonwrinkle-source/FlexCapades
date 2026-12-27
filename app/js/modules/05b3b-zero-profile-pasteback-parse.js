@@ -153,6 +153,48 @@
         return { delimited: true, invalid: false, questions: questions, rejections: rejections, error: null };
     }
 
+    // Story-beats parser (Jason, 2026-12-27 01:54): coded story
+    // record, never a transcript. One line per beat:
+    // topic-id | beat | fork: ... | choice: ... |
+    // reasons: id,id | correction: ... | purpose: explore
+    function sxParseStoryBeats(rawText, validTopics, validProfiles) {
+        var src = String(rawText || "");
+        var openTag = "<<<STORY_BEATS_START>>>", closeTag = "<<<STORY_BEATS_END>>>";
+        var starts = src.split(openTag).length - 1, ends = src.split(closeTag).length - 1;
+        if (!starts && !ends) return { delimited: false, invalid: false, beats: [], rejections: [], error: null };
+        if (starts !== 1 || ends !== 1) return { delimited: true, invalid: true, beats: [], rejections: [], error: "The story-beats block must appear exactly once." };
+        var sIdx = src.indexOf(openTag), eIdx = src.indexOf(closeTag);
+        if (sIdx < 0 || eIdx <= sIdx) return { delimited: true, invalid: true, beats: [], rejections: [], error: "The story-beats block is not properly closed." };
+        var multi = !!(validProfiles && validProfiles.length > 1), named = !!(validProfiles && validProfiles.length);
+        var beats = [], rejections = [], currentProfile = null;
+        src.slice(sIdx + openTag.length, eIdx).split(/\r?\n/).forEach(function (line) {
+            line = line.trim(); if (!line) return;
+            var pm = line.match(/^PROFILE\s*:\s*(.+)$/i);
+            if (pm) {
+                if (!named) { rejections.push({ error: "A PROFILE line appears in a one-person story-beats block." }); return; }
+                var hits = validProfiles.filter(function (n) { return String(n).toLowerCase() === pm[1].trim().toLowerCase(); });
+                if (hits.length !== 1) { rejections.push({ error: "Unknown person in the story beats: " + pm[1].trim() + "." }); return; }
+                currentProfile = hits[0]; return;
+            }
+            if (multi && !currentProfile) { rejections.push({ error: "A story beat appears before any PROFILE line." }); return; }
+            var parts = line.split("|").map(function (x) { return x.trim(); });
+            var tid = parts[0], info = validTopics && validTopics[tid];
+            if (!info) { rejections.push({ error: "Unknown topic in the story beats: " + tid + "." }); return; }
+            if (!parts[1]) { rejections.push({ error: "A story beat for " + tid + " is empty." }); return; }
+            var b = { topicId: tid, label: info.label || tid, beat: parts[1].slice(0,240), fork: "", choice: "", reasons: [], correction: "", purpose: "explore", profileName: currentProfile || (named && !multi ? validProfiles[0] : null) };
+            parts.slice(2).forEach(function (seg) {
+                var m = seg.match(/^(fork|choice|reasons|correction|purpose)\s*:\s*(.*)$/i); if (!m) return;
+                var k = m[1].toLowerCase(), v = m[2].trim();
+                if (k === "reasons") b.reasons = v.split(",").map(function (x) { return x.trim().slice(0,160); }).filter(Boolean).slice(0,24);
+                else if (k === "purpose") b.purpose = ["explore","fulfill","discussion"].includes(v.toLowerCase()) ? v.toLowerCase() : "explore";
+                else b[k] = v.slice(0, k === "correction" ? 300 : 240);
+            });
+            beats.push(b);
+        });
+        if (!beats.length) return { delimited: true, invalid: true, beats: [], rejections: rejections, error: rejections.length ? rejections[0].error : "The story-beats block is empty." };
+        return { delimited: true, invalid: false, beats: beats, rejections: rejections, error: null };
+    }
+
     // The scope key for a pending annotation: topic + scope + target.
     // A topic may carry several pending annotations at once (one per
     // scope), so the pending map is keyed by this, not by topic id.

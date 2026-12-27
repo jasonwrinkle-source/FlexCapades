@@ -700,6 +700,11 @@
         try {
             var hist = (typeof window !== "undefined" && window.__sxConversationHistory) ? window.__sxConversationHistory[rec.profileId] : null;
             var fqs = hist && Array.isArray(hist.futureQuestions) ? hist.futureQuestions : [];
+            var beats = hist && Array.isArray(hist.storyBeats) ? hist.storyBeats.slice(-8) : [];
+            beats.forEach(function (b) {
+                if (!passesVeil(b.topic, rec.profileId)) return;
+                lines.push("- story beat [" + b.topic + "] " + b.at.slice(0,10) + ": " + b.beat + (b.choice ? " — chose: " + b.choice : "") + (b.correction ? " — corrected: " + b.correction : ""));
+            });
             fqs.forEach(function (q) {
                 if (!q || !passesVeil(q.topic, rec.profileId)) return;
                 lines.push("- future question [" + q.topic + "]: " + q.question);

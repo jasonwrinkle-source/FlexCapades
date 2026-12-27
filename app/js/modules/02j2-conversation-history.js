@@ -35,7 +35,7 @@
         // Any partner/counterpart/name field in an incoming record
         // is dropped, never stored or re-exported.
         function sxNormalizeConversationHistory(raw) {
-            const out = { v: 1, entries: [], fatigue: {}, futureQuestions: [] };
+            const out = { v: 1, entries: [], fatigue: {}, futureQuestions: [], storyBeats: [] };
             if (!raw || "object" != typeof raw) return out;
             const entries = Array.isArray(raw.entries) ? raw.entries : [];
             entries.forEach(en => {
@@ -69,6 +69,35 @@
                 }
             });
             if (out.futureQuestions.length > 100) out.futureQuestions = out.futureQuestions.slice(-100);
+            // Story record (Jason, 2026-12-27 01:54): coded beats,
+            // not a transcript — beat, fork offered, choice made,
+            // reasons that mattered, correction, timestamp/offset.
+            // Private per person, linked to profile snapshot/person;
+            // continuity, inference audit, and playback read it.
+            // Only ruled fields survive; names/transcript dropped.
+            (Array.isArray(raw.storyBeats) ? raw.storyBeats : []).forEach(b => {
+                if (!b || "object" != typeof b) return;
+                const topic = String(b.topic || "").trim().slice(0, 160);
+                const beat = String(b.beat || "").replace(/\s+/g, " ").trim().slice(0, 240);
+                const at = Number.isNaN(Date.parse(b.at)) ? null : new Date(b.at).toISOString();
+                if (!topic || !beat || !at) return;
+                const off = Number(b.offsetSec);
+                out.storyBeats.push({
+                    topic: topic, beat: beat,
+                    fork: String(b.fork || "").replace(/\s+/g, " ").trim().slice(0, 240),
+                    choice: String(b.choice || "").replace(/\s+/g, " ").trim().slice(0, 240),
+                    reasons: sxHistoryCleanList(b.reasons),
+                    correction: String(b.correction || "").replace(/\s+/g, " ").trim().slice(0, 300),
+                    purpose: ["explore","fulfill","discussion"].includes(b.purpose) ? b.purpose : "explore",
+                    skin: String(b.skin || "").trim().slice(0, 80),
+                    snapshotId: String(b.snapshotId || "").trim().slice(0, 80),
+                    personId: String(b.personId || "").trim().slice(0, 80),
+                    offsetSec: Number.isFinite(off) && off >= 0 ? Math.min(86400, Math.round(off)) : null,
+                    at: at
+                });
+            });
+            out.storyBeats.sort((a, b) => a.at < b.at ? -1 : a.at > b.at ? 1 : 0);
+            if (out.storyBeats.length > 300) out.storyBeats = out.storyBeats.slice(-300);
             const fatigue = raw.fatigue && "object" == typeof raw.fatigue ? raw.fatigue : {};
             Object.keys(fatigue).forEach(topic => {
                 const f = fatigue[topic];
@@ -95,7 +124,7 @@
             return out;
         }
         function sxHistoryRecord(pid) {
-            if (!pid) return { v: 1, entries: [], fatigue: {}, futureQuestions: [] };
+            if (!pid) return { v: 1, entries: [], fatigue: {}, futureQuestions: [], storyBeats: [] };
             const rec = sxConversationHistory[pid];
             if (!rec || !Array.isArray(rec.entries) || !rec.fatigue || "object" != typeof rec.fatigue) {
                 sxConversationHistory[pid] = sxNormalizeConversationHistory(rec);
@@ -143,6 +172,23 @@
             try { sxTouchProfile(pid); } catch (_) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("02j2-conversation-history.js:143", _); }
             return true;
         }
+        function sxRecordStoryBeat(pid, beat) {
+            if (!sxHistoryEligible(pid) || !beat || !beat.topic || !beat.beat) return false;
+            const rec = sxHistoryRecord(pid);
+            if (!Array.isArray(rec.storyBeats)) rec.storyBeats = [];
+            const norm = sxNormalizeConversationHistory({ storyBeats: [Object.assign({}, beat, { at: beat.at || new Date().toISOString() })] }).storyBeats[0];
+            if (!norm) return false;
+            if (rec.storyBeats.some(b => b.topic === norm.topic && b.beat === norm.beat && b.at.slice(0,10) === norm.at.slice(0,10))) return true;
+            rec.storyBeats.push(norm);
+            if (rec.storyBeats.length > 300) rec.storyBeats = rec.storyBeats.slice(-300);
+            try { sxTouchProfile(pid); } catch (_) {}
+            return true;
+        }
+        // Playback: timestamped beats in order for podcast replay.
+        function sxStoryPlayback(pid) {
+            const rec = pid && sxConversationHistory[pid];
+            return rec && Array.isArray(rec.storyBeats) ? rec.storyBeats.slice() : [];
+        }
         function sxClearFutureQuestion(pid, topic, question) {
             const rec = pid && sxConversationHistory[pid];
             if (!rec || !Array.isArray(rec.futureQuestions)) return false;
@@ -157,7 +203,7 @@
                 rec.entries = rec.entries.filter(en => en.topic !== topic);
                 delete rec.fatigue[topic];
             } else {
-                sxConversationHistory[pid] = { v: 1, entries: [], fatigue: {}, futureQuestions: [] };
+                sxConversationHistory[pid] = { v: 1, entries: [], fatigue: {}, futureQuestions: [], storyBeats: [] };
             }
             try { sxTouchProfile(pid); } catch (_) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("02j2-conversation-history.js:162", _); }
             return true;
@@ -211,7 +257,7 @@
             const rec = sxNormalizeConversationHistory(sxConversationHistory[pid]);
             const mode = options && options.mode;
             if (mode === "backup" || mode === "local-backup") {
-                if (rec.entries.length || Object.keys(rec.fatigue).length || (rec.futureQuestions || []).length) payload.conversationHistory = rec;
+                if (rec.entries.length || Object.keys(rec.fatigue).length || (rec.futureQuestions || []).length || (rec.storyBeats || []).length) payload.conversationHistory = rec;
                 return payload;
             }
             const allowed = options && options.allowedIds instanceof Set ? options.allowedIds : null;
@@ -260,6 +306,12 @@
                 const key = q.topic + "|" + q.question;
                 if (!fqSeen.has(key)) { (merged.futureQuestions || (merged.futureQuestions = [])).push(q); fqSeen.add(key); }
             });
+            const beatSeen = new Set((merged.storyBeats || []).map(b => b.topic + "|" + b.beat + "|" + b.at));
+            (incoming.storyBeats || []).forEach(b => {
+                const key = b.topic + "|" + b.beat + "|" + b.at;
+                if (!beatSeen.has(key)) { (merged.storyBeats || (merged.storyBeats = [])).push(b); beatSeen.add(key); }
+            });
+            if ((merged.storyBeats || []).length > 300) merged.storyBeats = merged.storyBeats.slice(-300);
             sxConversationHistory[pid] = merged;
             return true;
         }
@@ -267,6 +319,8 @@
             window.SX = window.SX || {};
             window.SX.sxRecordConversationHistory = sxRecordConversationHistory;
             window.SX.sxRecordFutureQuestion = sxRecordFutureQuestion;
+            window.SX.sxRecordStoryBeat = sxRecordStoryBeat;
+            window.SX.sxStoryPlayback = sxStoryPlayback;
             window.SX.sxClearFutureQuestion = sxClearFutureQuestion;
             window.SX.sxClearConversationHistory = sxClearConversationHistory;
             window.SX.sxHistoryDemotion = sxHistoryDemotion;

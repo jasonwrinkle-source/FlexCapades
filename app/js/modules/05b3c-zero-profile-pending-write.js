@@ -26,14 +26,15 @@
     // the talk's topic list; the ratings and reasons are the valid
     // parsed blocks only. A paste with no valid block clears the
     // entry (the paste-back is gone). Returns the entry or null.
-    function sxMapTalkPendingSet(profileId, topicIds, ratingsRes, reasonsRes, annotationsRes, mentionedRes, futureRes) {
+    function sxMapTalkPendingSet(profileId, topicIds, ratingsRes, reasonsRes, annotationsRes, mentionedRes, futureRes, storyRes) {
         if (!profileId) return null;
         var hasRatings = !!(ratingsRes && ratingsRes.delimited && !ratingsRes.invalid && ratingsRes.predictions && ratingsRes.predictions.length);
         var hasReasons = !!(reasonsRes && reasonsRes.delimited && !reasonsRes.invalid && reasonsRes.weights && reasonsRes.weights.length);
         var hasAnnotations = !!(annotationsRes && annotationsRes.delimited && !annotationsRes.invalid && annotationsRes.annotations && annotationsRes.annotations.length);
         var hasMentioned = !!(mentionedRes && mentionedRes.delimited && !mentionedRes.invalid && mentionedRes.mentioned && mentionedRes.mentioned.length);
         var hasFuture = !!(futureRes && futureRes.delimited && !futureRes.invalid && futureRes.questions && futureRes.questions.length);
-        if (!hasRatings && !hasReasons && !hasAnnotations && !hasMentioned && !hasFuture) { delete __sxMapTalkPending[profileId]; return null; }
+        var hasStory = !!(storyRes && storyRes.delimited && !storyRes.invalid && storyRes.beats && storyRes.beats.length);
+        if (!hasRatings && !hasReasons && !hasAnnotations && !hasMentioned && !hasFuture && !hasStory) { delete __sxMapTalkPending[profileId]; return null; }
         var entry = __sxMapTalkPending[profileId] || { scope: [], ratings: {}, reasons: {}, annotations: {}, mentioned: [], futureQuestions: [] };
         // scope is the prompt's topic list, kept as a record of the
         // talk's range only — it never implies a topic was
@@ -45,6 +46,7 @@
         entry.reasons = {};
         entry.annotations = {};
         entry.futureQuestions = hasFuture ? futureRes.questions.map(function (q) { return { topicId: q.topicId, label: q.label, question: q.question }; }) : [];
+        entry.storyBeats = hasStory ? storyRes.beats.slice() : [];
         if (hasRatings) ratingsRes.predictions.forEach(function (p) {
             entry.ratings[p.topicId] = { poles: p.poles, receptivity: p.receptivity || {}, appetites: p.appetites || {}, label: p.label, reason: p.reason, basis: p.basis || null };
         });
@@ -460,7 +462,7 @@
                                     return { topicId: w.topicId, label: w.label, reasonId: rid, text: w.text, weight: w.weight, basis: w.basis };
                                 }),
                                 annotations: Object.keys(pend.annotations || {}).map(function (k) { return pend.annotations[k]; }),
-                                futureQuestions: pend.futureQuestions || []
+                                futureQuestions: pend.futureQuestions || [], storyBeats: pend.storyBeats || []
                             });
                             applied.waiting.forEach(function () {});
                             Object.keys(pend.ratings || {}).forEach(function (tid) {
@@ -468,7 +470,7 @@
                             });
                             pend.reasons = {};
                             pend.annotations = {};
-                            pend.futureQuestions = [];
+                            pend.futureQuestions = []; pend.storyBeats = [];
                         }
                     }
                 }
@@ -631,6 +633,17 @@
             });
             out.applied += 1;
         });
+        (bucket.storyBeats || []).forEach(function (b) {
+            var recorded = false;
+            try {
+                if (window.SX && typeof window.SX.sxRecordStoryBeat === "function") {
+                    recorded = !!window.SX.sxRecordStoryBeat(profileId, { topic: b.topicId, beat: b.beat, fork: b.fork, choice: b.choice, reasons: b.reasons, correction: b.correction, purpose: b.purpose, snapshotId: profileId });
+                }
+            } catch (e) {}
+            if (!recorded) return;
+            items.push({ kind: "story-beat", topicId: b.topicId, label: b.label || b.topicId, basis: "inferred", text: b.beat, undone: false });
+            out.applied += 1;
+        });
         if (items.length) {
             __sxMovementSeq += 1;
             var batch = { id: "batch-" + __sxMovementSeq, at: new Date().toISOString(), profileId: profileId, items: items };
@@ -741,6 +754,7 @@
         var res3 = sxParsePredictedAnnotations(rawText, valid, lookup, validNames);
         var res4 = sxParseMentionedTopics(rawText, valid, validNames);
         var res5 = sxParseFutureQuestions(rawText, valid, validNames);
+        var res6 = sxParseStoryBeats(rawText, valid, validNames);
         // The paste-back's predictions become the On Deck pending
         // state, filed per person: a loaded profile's id, a new
         // person's placeholder key (adopted onto the created
@@ -760,7 +774,7 @@
             return byProfile[id] || (byProfile[id] = {
                 id: id, name: person ? person.name : "You",
                 isNew: !!(person && person.isNew), isYou: !!(person && person.isYou),
-                ratings: [], weights: [], annotations: [], mentioned: [], futureQuestions: []
+                ratings: [], weights: [], annotations: [], mentioned: [], futureQuestions: [], storyBeats: []
             });
         };
         (res.predictions || []).forEach(function (p) { bucket(bucketFor(p.profileName)).ratings.push(p); });
@@ -768,6 +782,7 @@
         (res3.annotations || []).forEach(function (a) { bucket(bucketFor(a.profileName)).annotations.push(a); });
         (res4.mentioned || []).forEach(function (m) { bucket(bucketFor(m.profileName)).mentioned.push(m); });
         (res5.questions || []).forEach(function (q) { bucket(bucketFor(q.profileName)).futureQuestions.push(q); });
+        (res6.beats || []).forEach(function (b) { bucket(bucketFor(b.profileName)).storyBeats.push(b); });
         var bucketIds = Object.keys(byProfile);
         // Auto-apply (2026-12-14): a bucket filed under a real
         // loaded profile applies now — explicit/inferred ratings,
@@ -790,11 +805,11 @@
             bk.ratings = applied.waiting;
             bk.weights = [];
             bk.annotations = [];
-            bk.futureQuestions = [];
+            bk.futureQuestions = []; bk.storyBeats = [];
         });
         if (!bucketIds.length) {
-            sxMapTalkPendingSet(pendingKey, topicIds || [], res, res2, res3, res4, res5);
-            if (people.length === 1) sxMapTalkPendingSet(people[0].id, topicIds || [], res, res2, res3, res4, res5);
+            sxMapTalkPendingSet(pendingKey, topicIds || [], res, res2, res3, res4, res5, res6);
+            if (people.length === 1) sxMapTalkPendingSet(people[0].id, topicIds || [], res, res2, res3, res4, res5, res6);
         } else {
             bucketIds.forEach(function (pid) {
                 var bk = byProfile[pid];
@@ -803,12 +818,13 @@
                     { delimited: true, invalid: false, weights: bk.weights },
                     { delimited: true, invalid: false, annotations: bk.annotations },
                     { delimited: true, invalid: false, mentioned: bk.mentioned || [] },
-                    { delimited: true, invalid: false, questions: bk.futureQuestions || [] });
+                    { delimited: true, invalid: false, questions: bk.futureQuestions || [] },
+                    { delimited: true, invalid: false, beats: bk.storyBeats || [] });
             });
         }
         var waitingCount = bucketIds.reduce(function (n, pid) {
             var bk = byProfile[pid];
-            return n + bk.ratings.length + bk.weights.length + bk.annotations.length + bk.mentioned.length + (bk.futureQuestions || []).length;
+            return n + bk.ratings.length + bk.weights.length + bk.annotations.length + bk.mentioned.length + (bk.futureQuestions || []).length + (bk.storyBeats || []).length;
         }, 0);
         var newPeople = people.filter(function (p) { return p.isNew && byProfile[p.id]; });
         if (statusEl) {
@@ -836,6 +852,7 @@
                     if (bk.weights.length) bits.push(bk.weights.length + " predicted reason" + (bk.weights.length === 1 ? "" : "s") + who);
                     if (bk.annotations.length) bits.push(bk.annotations.length + " annotation" + (bk.annotations.length === 1 ? "" : "s") + who);
                     if ((bk.futureQuestions || []).length) bits.push(bk.futureQuestions.length + " future question" + (bk.futureQuestions.length === 1 ? "" : "s") + who);
+                    if ((bk.storyBeats || []).length) bits.push(bk.storyBeats.length + " story beat" + (bk.storyBeats.length === 1 ? "" : "s") + who);
                 });
                 var notice = "";
                 if (newPeople.length) {
@@ -875,7 +892,7 @@
                 container.appendChild(btn);
             }
         }
-        return { ratings: res, reasons: res2, annotations: res3, mentioned: res4, futureQuestions: res5, applied: appliedCount, profiles: byProfile, people: people, voices: resolution.voices };
+        return { ratings: res, reasons: res2, annotations: res3, mentioned: res4, futureQuestions: res5, storyBeats: res6, applied: appliedCount, profiles: byProfile, people: people, voices: resolution.voices };
     }
 
     SX.sxMapTalkReference = null;
@@ -908,6 +925,7 @@
     SX.sxParsePredictedReasons = sxParsePredictedReasons;
     SX.sxParseMentionedTopics = sxParseMentionedTopics;
     SX.sxParseFutureQuestions = sxParseFutureQuestions;
+    SX.sxParseStoryBeats = sxParseStoryBeats;
     SX.sxAutoApplyReceipt = sxAutoApplyReceipt;
     SX.sxClipboardPasteReceipt = sxClipboardPasteReceipt;
     SX.sxWrapCopyPasteFields = sxWrapCopyPasteFields;
