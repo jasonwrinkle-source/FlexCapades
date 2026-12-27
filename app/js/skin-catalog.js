@@ -57,7 +57,8 @@
     laborcapades: { id: "laborcapades", prefix: "labor", name: "Laborcapades", desc: "wages, time, power, care, and the right to refuse", type: "stance", cluster: "society" },
     kincapades: { id: "kincapades", prefix: "kin", name: "Kincapades", desc: "who counts as kin, what kin owe, and where claims end", type: "stance", cluster: "everyday" },
     somacapades: { id: "somacapades", prefix: "soma", name: "Somacapades", desc: "inhabiting a body — sensing, limits, rest, care, and aging", type: "stance", cluster: "everyday" },
-    topocapades: { id: "topocapades", prefix: "topo", name: "Topocapades", desc: "place and belonging — staying, leaving, exile, and return", type: "stance", cluster: "everyday" }
+    topocapades: { id: "topocapades", prefix: "topo", name: "Topocapades", desc: "place and belonging — staying, leaving, exile, and return", type: "stance", cluster: "everyday" },
+    thanacapades: { id: "thanacapades", prefix: "thana", name: "Thanacapades", desc: "mortality, grief and remembrance — fictional conversations for adults", type: "stance", cluster: "everyday" }
   };
 
   var HOSTNAME_TO_SKIN = {};
@@ -625,7 +626,7 @@
     { id: "science", label: "Science and math", skins: ["chemcapades", "biocapades", "quantacapades", "expericapades", "simulcapades", "mattercapades", "praxicapades", "theoricapades"] },
     { id: "belief", label: "Belief and ultimate questions", skins: ["forescapades", "dharmacapades", "philoscapades", "nouscapades", "tripcapades", "fastcapades", "teleocapades"] },
     { id: "society", label: "Society, tech and dialogue", skins: ["poliscapades", "techcapades", "sagecapades", "discoursecapades", "metaindabacapades", "flexcapades", "responsacapades", "nomocapades", "laborcapades"] },
-    { id: "everyday", label: "Everyday life", skins: ["aesthcapades", "linguacapades", "vocapades", "oikoscapades", "ludocapades", "chronocapades", "philiacapades", "kincapades", "somacapades", "topocapades"] }
+    { id: "everyday", label: "Everyday life", skins: ["aesthcapades", "linguacapades", "vocapades", "oikoscapades", "ludocapades", "chronocapades", "philiacapades", "kincapades", "somacapades", "topocapades", "thanacapades"] }
   ];
 
   // Dynamic DOM renderer for .skin-menu, grouped by cluster
