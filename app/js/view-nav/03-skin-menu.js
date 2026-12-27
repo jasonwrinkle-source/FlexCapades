@@ -161,9 +161,18 @@ window.SX.sxInit(function () {
     if (loader && typeof loader.load === "function") {
       loader.load(skin, skinName(item)).then(function () {
         markCurrent(skin);
-        /* Landing (Jason, 2026-12-20): an in-place skin pick lands
-           on Stager too, same as a fresh boot into that skin. */
-        if (typeof window.SX.sxOpenScout === "function") window.SX.sxOpenScout();
+        /* Landing (Jason, 2026-12-20; Story door 2026-12-26
+           23:03): an in-place skin pick enters through the same
+           default door as a fresh boot into that skin — Story
+           when exactly one profile is loaded on the picked map,
+           Stager otherwise. A live Session/room view is never
+           pulled into Story: room flow is unchanged. */
+        var sessionDlg = document.getElementById("safetyDialog");
+        var singleLoaded = typeof window.SX.sxLandingProfileCount === "function"
+          && window.SX.sxLandingProfileCount() === 1;
+        if (singleLoaded && !(sessionDlg && sessionDlg.open)
+            && typeof window.SX.sxOpenStory === "function") window.SX.sxOpenStory();
+        else if (typeof window.SX.sxOpenScout === "function") window.SX.sxOpenScout();
         var n = window.SX.SX_SKIN_TOPIC_COUNT || 0;
         var cats = 0;
         try { cats = window.TaxonomyLoader.loadTaxonomy().categories.length; } catch (e) { cats = 0; }

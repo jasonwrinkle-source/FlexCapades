@@ -276,6 +276,7 @@
       var unavailable = new Error("Stored profiles could not be restored: the profile store is unavailable.");
       if (typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("profile-import", unavailable);
       showRestoreError(1, [restoreErrorText(unavailable)]);
+      settleProfilesRestore();
       return 0;
     }
     if (isRestoring) return restorePromise || 0;
@@ -362,6 +363,7 @@
         restoredIds.forEach(function (id) { api.markSaved(id); });
       }
       syncSavedMenu();
+      settleProfilesRestore();
       if (restoreDoneResolve) restoreDoneResolve(loaded);
       restorePromise = null;
       restoreDoneResolve = null;

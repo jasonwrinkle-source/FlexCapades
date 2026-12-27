@@ -530,6 +530,19 @@
             return true;
         };
         window.SX.sxProfileIsSample = function (id) { return Boolean(id && sampleProfileFlags[id]); };
+        // Loaded-profile count for the landing door (Jason,
+        // 2026-12-26 23:03): profiles loaded ON THIS MAP, counted
+        // the way the tab strip shows them — a profile tagged to
+        // another skin is not loaded here, an untagged one shows
+        // everywhere. A lone group profile expands to its source
+        // cast in Scribe, so it is multi-profile in substance and
+        // counts as 2, never as the single-profile Story door.
+        window.SX.sxLandingProfileCount = function () {
+            const skin = window.SX.SX_ACTIVE_SKIN || null;
+            const ids = Object.keys(vt).filter(id => Boolean(wt[id]) && (!profileSkins[id] || !skin || profileSkins[id] === skin));
+            if (ids.length === 1 && ft[ids[0]] && "group" === ft[ids[0]].kind) return 2;
+            return ids.length;
+        };
         // ---- Cross-map profile identity (2026-12-16, Jason) ----
         // One person, one profile ID (the existing profileUuid), on
         // every map; no accounts. Each map keeps its own profile

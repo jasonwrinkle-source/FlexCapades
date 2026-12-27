@@ -37,6 +37,25 @@ window.SX.sxInit(function () {
   // must not re-offer what the banner already reported.
   var failedRestoreIds = {};
   var restoreAttempted = false;
+  // Landing-door settle signal (Jason, 2026-12-26 23:03): the
+  // default entry (Story for one loaded profile, else Stager) can
+  // only be decided once the remembered-profile restore has
+  // settled — deciding at first paint would read zero profiles
+  // for every returning user. Resolves exactly once: after the
+  // boot restore finishes, or immediately when Remember is off /
+  // unavailable so entry is never held. Later restores (toggling
+  // Remember on, the saved-profiles prompt) do not re-decide the
+  // landing; they are user actions, not entry.
+  var restoreSettledResolve = null;
+  window.SX.sxProfilesRestoreSettled = new Promise(function (resolve) {
+    restoreSettledResolve = resolve;
+  });
+  function settleProfilesRestore() {
+    if (!restoreSettledResolve) return;
+    var resolve = restoreSettledResolve;
+    restoreSettledResolve = null;
+    resolve();
+  }
 
   function migrateStoredProfilePayload(payload) {
     if (!payload || typeof payload !== "object") return payload;

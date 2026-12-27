@@ -214,7 +214,7 @@
 
   function init() {
     var control = checkbox();
-    if (!control) return;
+    if (!control) { settleProfilesRestore(); return; }
     control.addEventListener("change", function () {
       if (suppressRememberChange) return;
       rememberEnabled = control.checked;
@@ -259,8 +259,13 @@
           loadStoredProfiles();
         } else if (restoreTries > 40) {
           SexcapadesRuntime.TimerManager.clear(restoreTimer);
+          settleProfilesRestore();
         }
       }, 100);
+    } else {
+      // Remember off: nothing restores at entry, so the landing
+      // door decides on what is already loaded, without waiting.
+      settleProfilesRestore();
     }
     var flushButton = SexcapadesRuntime.DOM.byId("flushProfilesBtn2x");
     if (flushButton) {

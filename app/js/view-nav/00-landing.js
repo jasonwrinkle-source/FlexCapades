@@ -13,6 +13,15 @@
    hypermap over the landing; warm-boot map geometry still restores
    behind Stager, and a room rejoin link (#room=CODE&k=KEY) is
    explicit intent and still opens Session.
+   Story default door (Jason, 2026-12-26 23:03, scope same
+   sitting): at least a map with a single profile loaded opens on
+   Story (Scribe in Story form) instead of Stager. Zero profiles
+   and multi-profile entry are unchanged (Stager), and room flow
+   is unchanged (a room link is explicit intent above). The caller
+   passes the loaded-profile count for this map as the third
+   argument once profile restore has settled; no count (or any
+   count other than exactly one) keeps the Stager landing, so
+   every explicit deep link above keeps its meaning at any count.
    This module is the pure decision only; view-nav/02-view-menu.js
    acts on it at boot. Kept dependency-free so tests can vm-load it
    standalone. */
@@ -25,8 +34,8 @@
      import doors), #room=CODE&k=KEY (room join QR), #kinktest
      (test door the pack loader preloads for). #scribe is NOT here:
      its deep-link door was removed by owner ruling 2026-10-27, so
-     that hash boots like the plain app route — which now means
-     Stager. */
+     that hash boots like the plain app route — the default door
+     (Story for a single loaded profile, else Stager). */
   var EXPLICIT_HASH = [
     [/^#\/?(?:app\/)?(?:map|mapview)\/?$/i, "map"],
     [/^#\/?(?:app\/)?(?:list|listview)\/?$/i, "list"],
@@ -41,7 +50,7 @@
     [/^#kinktest\/?$/i, "kinktest"]
   ];
 
-  function landingView(hash, search) {
+  function landingView(hash, search, profileCount) {
     var h = String(hash || "");
     try { h = decodeURIComponent(h); } catch (e) { /* keep raw hash */ }
     /* The layout editor upserts &-separated layout-* state tokens
@@ -63,6 +72,10 @@
     var q = String(search || "");
     if (/[?&]ui=deck(?:&|$)/.test(q)) return "deck";
     if (/[?&]shared-profile=1(?:&|$)/.test(q)) return "shared-profile";
+    /* Default door only (no explicit intent above): exactly one
+       profile loaded on this map opens Story; zero or several
+       keep Stager (Jason, 2026-12-26 23:03). */
+    if (profileCount === 1) return "story";
     return "stager";
   }
 
