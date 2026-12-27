@@ -7,7 +7,7 @@ test('root is five expanding categories, one open, desc inline',()=>{
  assert.match(h,/data-skin-category="society"[^>]*|aria-expanded="true" class="[^"]*" data-skin-category="society"/);
  assert.equal([...h.matchAll(/data-skin-group=/g)].length,5);
  assert.equal([...h.matchAll(/data-skin-group="[^"]+" hidden/g)].length,4);
- assert.ok(h.includes('skin-desc')); assert.ok(!h.includes('data-ui-tooltip'));
+ assert.ok(h.includes('skin-desc')); assert.ok(!h.includes('data-ui-tooltip')); assert.equal([...h.matchAll(/skin-question"/g)].length,114); assert.ok(h.includes('What is a mind?'));
  for(const l of ['Action maps — give / receive','Science and math','Belief and ultimate questions','Society, tech and dialogue','Everyday life'])assert.ok(h.includes(l),l);
  assert.equal([...h.matchAll(/data-skin="/g)].length,38);
 });

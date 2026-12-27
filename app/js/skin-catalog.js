@@ -63,6 +63,50 @@
     thanacapades: { id: "thanacapades", prefix: "thana", name: "Thanacapades", desc: "mortality, grief and remembrance — fictional conversations for adults", type: "stance", cluster: "everyday" }
   };
 
+  // Explicit big questions per map (Jason, 2026-12-27): shown when
+  // a map row in the expanded category is hovered or focused, so a
+  // new user sees what kinds of questions the map actually asks.
+  var SKIN_QUESTIONS = {
+    dancecapades: ["Lead or follow?", "Close hold or open frame?", "Social floor or performance?"],
+    questcapades: ["Story first or rules first?", "How deadly should the dice be?", "Your character or the party?"],
+    sexcapades: ["Give or receive?", "How much intensity?", "What is off limits?"],
+    aesthcapades: ["What is beautiful?", "Whose taste do you trust?", "Comfort or challenge?"],
+    biocapades: ["What counts as alive?", "How much do genes script?", "Should we edit life?"],
+    chemcapades: ["What is matter made of?", "How do molecules change?", "What should chemistry make?"],
+    dharmacapades: ["What is liberation?", "Practice or belief first?", "Self or no-self?"],
+    discoursecapades: ["What is talk for?", "Who gets heard?", "How do we decide together?"],
+    expericapades: ["What counts as discovery?", "Trust the instrument or the theory?", "Open data or priority?"],
+    fastcapades: ["Why abstain?", "Discipline or health?", "Where is the limit?"],
+    forescapades: ["Who is God?", "What does scripture command?", "How are we saved?"],
+    linguacapades: ["Who sets the rules of language?", "Does language shape thought?", "Dialect or standard?"],
+    mattercapades: ["What should physics build?", "Quantum tech for whom?", "Energy at what cost?"],
+    flexcapades: ["How do you rate?", "How do you compare?", "What do you keep private?"],
+    metaindabacapades: ["How do we meet difference?", "Conviction or openness?", "What can we share?"],
+    nouscapades: ["What is a mind?", "What is a self?", "Who counts as someone?"],
+    oikoscapades: ["How should we dwell?", "Own or share?", "What does home owe?"],
+    philoscapades: ["What is true?", "What is real?", "How should we live?"],
+    poliscapades: ["Who governs?", "What do we owe each other?", "Freedom or security?"],
+    praxicapades: ["How do you model the world?", "Compute or prove?", "What error is acceptable?"],
+    quantacapades: ["What is spacetime?", "How did the universe begin?", "What is quantum reality?"],
+    responsacapades: ["Guide me or draw me out?", "Warmth or plain facts?", "Advice or listening?"],
+    sagecapades: ["Which AI for which job?", "Open or closed models?", "Whom do you trust?"],
+    simulcapades: ["Is simulation experiment?", "When do you trust the code?", "How fine must the model be?"],
+    techcapades: ["Privacy or convenience?", "Screens: tool or trap?", "What future with machines?"],
+    theoricapades: ["What makes math true?", "Proof or intuition?", "Is math discovered or made?"],
+    tripcapades: ["What does the experience show?", "Self dissolved or revealed?", "Revelation or chemistry?"],
+    vocapades: ["Calling or job?", "Ambition or balance?", "Work for whom?"],
+    ludocapades: ["Compete or cooperate?", "Chance or skill?", "Why return to the table?"],
+    chronocapades: ["Plan or drift?", "Whose time comes first?", "What can others count on?"],
+    philiacapades: ["What do friends owe?", "How close is close?", "Candor or kindness?"],
+    teleocapades: ["What makes it worth it?", "Persist or release?", "Enough, or more?"],
+    nomocapades: ["What makes a rule binding?", "Promise or exception?", "How do we repair a breach?"],
+    laborcapades: ["What is fair pay?", "Who holds power at work?", "When may you refuse?"],
+    kincapades: ["Who counts as kin?", "What do kin owe?", "Where do claims end?"],
+    somacapades: ["How do you inhabit your body?", "Rest or push?", "Who decides about care?"],
+    topocapades: ["Stay or leave?", "What ground claims you?", "Where do you belong?"],
+    thanacapades: ["How do we face mortality?", "How do we grieve?", "What remains after us?"]
+  };
+
   var HOSTNAME_TO_SKIN = {};
   var SKIN_TO_PREFIX = {};
   var SKIN_IDS = [];
@@ -661,7 +705,10 @@
         var s = SKINS[sid];
         if (!s || s.staged) return;
         var isCur = (sid === active);
-        html.push('<button aria-checked="' + (isCur ? "true" : "false") + '" class="view-nav-item' + (isCur ? " is-current" : "") + '" data-skin="' + s.id + '" role="menuitemradio" type="button"><span class="skin-label"><span class="skin-name">' + s.name + '</span><span class="skin-desc">' + s.desc + '</span></span></button>');
+        var qs = (SKIN_QUESTIONS[s.id] || []).map(function (q) {
+          return '<span class="skin-question">' + q + '</span>';
+        }).join("");
+        html.push('<button aria-checked="' + (isCur ? "true" : "false") + '" class="view-nav-item' + (isCur ? " is-current" : "") + '" data-skin="' + s.id + '" role="menuitemradio" type="button"><span class="skin-label"><span class="skin-name">' + s.name + '</span><span class="skin-desc">' + s.desc + '</span><span class="skin-questions">' + qs + '</span></span></button>');
       });
       html.push('</div>');
     });
@@ -708,6 +755,7 @@
     var exportsMap = {
       SX_SKINS: SKINS,
       SX_SKIN_CLUSTERS: CLUSTERS,
+      SX_SKIN_QUESTIONS: SKIN_QUESTIONS,
       SX_SKIN_IDS: SKIN_IDS,
       SX_HOSTNAME_SKINS: HOSTNAME_TO_SKIN,
       SX_SKIN_SUBDOMAIN: SKIN_TO_PREFIX,
