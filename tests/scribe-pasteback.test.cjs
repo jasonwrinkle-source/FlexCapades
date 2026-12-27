@@ -85,7 +85,8 @@ const container = {
 };
 ctx.document = {
     createElement: () => ({
-        type: "", className: "", textContent: "",
+        type: "", className: "", textContent: "", children: [],
+        appendChild(c) { this.children.push(c); },
         setAttribute() {}, addEventListener() {}
     })
 };
@@ -110,7 +111,9 @@ assert.equal(SX.sxMapTalkPending(SX.sxMapTalkPendingKey()), null,
     "nothing files under the zero-profile You key");
 assert.ok(statusEl.textContent.includes("applied"), "status says applied with movement log");
 assert.equal(container.hidden, false, "the Go to Hot List button is offered");
-assert.equal(container.children.length, 1);
+assert.equal(container.children.length, 2, "readback panel plus Go to Hot List button");
+assert.equal(container.children[0].children[0].textContent, "Positions and reasons · Jason");
+assert.equal(container.children[1].textContent, "Go to Hot List");
 
 // 3. A malformed block records nothing and says so.
 const bad = SX.sxHandleRatingPaste(

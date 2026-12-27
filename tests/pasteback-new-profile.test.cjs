@@ -67,7 +67,8 @@ function makeCtx() {
         sxWidgetConfig: () => ({ poleKeys: ["know", "believe"] }),
         document: {
             createElement: () => ({
-                type: "", className: "", textContent: "", _click: null,
+                type: "", className: "", textContent: "", _click: null, children: [],
+                appendChild(c) { this.children.push(c); },
                 setAttribute() {},
                 addEventListener(ev, fn) { if (ev === "click") this._click = fn; }
             }),
@@ -125,12 +126,13 @@ const receipt = (profileLine) => [
     assert.equal(SX.sxMapTalkPending(SX.sxMapTalkPendingKey()), null, "not filed under You");
     assert.ok(status.textContent.includes("No profile named YoBiche"), "status names the missing profile");
     assert.ok(status.textContent.includes("nothing is lost"), "status says declining loses nothing");
-    assert.equal(box.children.length, 1);
-    assert.equal(box.children[0].textContent, "Create profile YoBiche and go to Hot List");
+    assert.equal(box.children.length, 2, "readback panel plus create-profile button");
+    assert.equal(box.children[0].children[0].textContent, "Positions and reasons · YoBiche");
+    assert.equal(box.children.at(-1).textContent, "Create profile YoBiche and go to Hot List");
     // Declining (not clicking) keeps the parked predictions.
     assert.ok(SX.sxMapTalkPending("__new__:yobiche"), "parked predictions survive not clicking");
     // The door: creates the real profile, adopts, joins selection.
-    box.children[0]._click();
+    box.children.at(-1)._click();
     assert.deepEqual(created, ["profile-yobiche"]);
     assert.equal(names["profile-yobiche"], "YoBiche");
     assert.deepEqual(joined, ["profile-yobiche"], "new profile joins selection/scoring");
@@ -151,8 +153,8 @@ const receipt = (profileLine) => [
     const res = SX.sxHandleRatingPaste(receipt("PROFILE: yobiche"), ["xno0001"], box, status, null);
     assert.deepEqual(h(res.people), [{ id: "profile-yobiche", name: "YoBiche" }]);
     assert.ok(profiles["profile-yobiche"].xno0001, "matched profile auto-applies at paste"); assert.equal(SX.sxMovementLog("profile-yobiche").length, 1);
-    assert.equal(box.children[0].textContent, "Go to Hot List");
-    box.children[0]._click();
+    assert.equal(box.children.at(-1).textContent, "Go to Hot List");
+    box.children.at(-1)._click();
     assert.equal(created.length, 0, "matched profile is not recreated");
 }
 
@@ -165,7 +167,7 @@ const receipt = (profileLine) => [
     const res = SX.sxHandleRatingPaste(receipt("PROFILE: YoBiche"), ["xno0001"], box, status, null);
     assert.equal(res.people[0].isNew, true, "other-map profile does not receive this map's receipt");
     assert.equal(SX.sxMapTalkPending("you-1"), null);
-    box.children[0]._click();
+    box.children.at(-1)._click();
     assert.equal(created.length, 1, "a visible profile is created");
 }
 
@@ -236,7 +238,7 @@ const receipt = (profileLine) => [
     assert.equal(res.ratings.predictions.length, 2);
     assert.equal(profiles["jason"].xno0001.advocacy.know, 10, "loaded cast member auto-applies");
     assert.equal(SX.sxMapTalkPending("__new__:yobiche").ratings.xno0001.poles.know, 70);
-    assert.equal(box.children[0].textContent, "Create profile YoBiche and go to Hot List");
+    assert.equal(box.children.at(-1).textContent, "Create profile YoBiche and go to Hot List");
 }
 
 console.log("pasteback-new-profile: all assertions passed");
