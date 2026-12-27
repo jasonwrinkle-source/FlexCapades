@@ -48,19 +48,19 @@ test("live rules: prioritized, host jump + reconnect, no narration", () => {
   ]) assert.ok(live.includes(needle), `live rules carry: ${needle}`);
   assert.ok(live.length < 6000, "live section stays short");
 });
-test("reference preserves capabilities and checks behind triggers", () => {
+test("reference: two-tier modules on MCP, core checks inline", () => {
   const ref = prompt.slice(prompt.indexOf("PART 3"));
   for (const needle of [
-    "OPEN ONLY WHEN ITS TRIGGER OCCURS",
-    "MANDATORY TOPIC\u2013WIDGET SYNCHRONIZATION",
-    "DISCUSSED-REASON HIGHLIGHTS", "SUGGESTED RATINGS",
-    "LLM-PROPOSED TOPICS", "TAXOPOLEMICS STRUCTURE",
-    "LIVE ROOM CONFIGURATION", "update_room_config",
+    "PROTOCOL MODULES: FETCH ONLY WHEN A TRIGGER OCCURS",
+    "sage_protocol(module=<name>)",
+    "self-sufficient", "topic-sync", "suggested-ratings",
+    "taxopolemics", "live-config", "story", "repair", "close",
+    "follow-through", "update_room_config",
     "export_receipt", "pending_host_approval is NOT applied",
-    "Never claim a transition succeeded without confirmation",
-    "silently correct it from the appendix/error and retry once",
+    "show_topic + room_sync before discussing",
     "FULL MAP",
   ]) assert.ok(ref.includes(needle), `reference preserves: ${needle}`);
+  assert.ok(prompt.length < 30000, "MCP paste core stays short");
 });
 test("marker route gets the same three parts", () => {
   const marker = room.focusInstruction(agenda, "Current step: 1");

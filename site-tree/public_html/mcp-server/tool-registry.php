@@ -77,6 +77,7 @@ function cap_tool_table(): array {
         'carryover_status' => ['scope' => 'capades.read', 'handler' => 'tool_carryover_status'],
         'answer_parked_question' => ['scope' => 'capades.write', 'handler' => 'tool_answer_parked_question'],
         'export_receipt' => ['scope' => 'capades.read', 'handler' => 'tool_export_receipt'],
+        'sage_protocol' => ['scope' => 'capades.read', 'handler' => 'tool_sage_protocol'],
     ];
 }
 
@@ -108,6 +109,7 @@ function cap_tool_defs_by_name(string $widgetUri): array {
         cap_info_tool_defs(),
         cap_net_tool_defs(),
         cap_inline_tool_defs($widgetUri, $bindingProp),
+        cap_sage_protocol_tool_defs(),
     ];
     $byName = [];
     foreach ($sources as $defs) {

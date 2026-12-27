@@ -245,7 +245,7 @@
             "",
             facilitatorLiveRulesText("mcp"),
             "",
-            facilitatorReferenceText(),
+            facilitatorReferenceText("mcp"),
             "",
             opts.voiceScope === "discord"
                 ? "DISCORD VOICE (room config voice_scope=discord): your chat prose does NOT reach the Discord channel by itself. Every reply meant for the room must ALSO be sent with speak_to_room(text=<exact words aloud, plain speech>, client_id=<stable id>, room_binding=\"" + bindingArg + "\") — it routes through the host local Discord bot, which speaks it in the channel. Verify speech_sync=queued_for_discord_bot in room_status; a refusal naming no live discord assignment means the local bot has not claimed this room — tell the host and facilitate in text meanwhile, never claim the room heard you. Check room_status voice_scope before any voice action: the host may switch it live in the same room (you may also get a room.voice_scope_changed event), and room_status is the authority — local forbids speak_to_room, discord and livekit enable it. After each reply call room_wait and keep calling it to hear participant words."
@@ -258,21 +258,10 @@
             "TABLETOP DM — running a game: private clues only via a local E2E bridge in a private chat. Never send private plaintext to remote tools. Never echo the code, relay replies, or fall back to public tools. Read interaction_events privately and acknowledge after processing. Legacy tabletop seat items go through the host, " +
                 "party panels to everyone, decisions via tabletop_choice (free text stays on — player agency), rolls via tabletop_dice (digital auditable, physical entered by player). Check room_status tabletop_responses before narrating outcomes; first answer per seat wins, never re-roll a retry; character sheets stay outside the app.",
             "",
-            mandatoryTopicSyncProtocol("mcp", skin, bindingArg),
-            "",
-            reasonHighlightProtocol("mcp", skin, bindingArg),
-            "",
-            ghostProtocol("mcp", skin, bindingArg),
-            "",
-            "LLM-PROPOSED TOPICS — only when the discussion genuinely invents a question no existing map topic asks, silently call propose_topic(skin=\"" + (skin || "<skin>") + "\", name, question, shape (pair / give-receive / triangle / diamond / quad-compass / linear-sliders / star-radar), poles=[{key, label}], " +
-                "why_no_existing_topic=\"<why existing topics do not cover it>\", reasons=[{pole_key, text}] optional, client_id=\"<stable id>\", room_binding=\"" + bindingArg + "\"). Check the full-map appendix first; if an existing topic covers it, show_topic that instead — proposing is not a shortcut around the map. It surfaces directly on every phone with its widget; the host may veto it after. Verify proposed_topic_sync " +
-                "with room_status; if vetoed, return to the confirmed topic without re-proposing or arguing. Never announce the tool or any ID; discuss the question in words. Suggested ratings and reason highlights work on it with its exact pole keys and starter reason IDs.",
-            "",
-            taxoPolemicsProtocol("mcp", skin, bindingArg),
-            "",
+            "PROTOCOL MODULES (two-tier prompt): topic-sync, reasons, suggested-ratings, proposed-topics, taxopolemics and live-config full text is served by sage_protocol on trigger (Part 3 index); it is not pasted here. Core checks that always bind, module or not: show_topic + room_sync before discussing a new topic; highlight_reasons + reason_sync before taking up a recorded reason, retry once silently on rejection; suggested ratings private via propose_rating, Confirm-only commits; update_room_config for reversible conduct, consent-weakening waits for host Allow and pending_host_approval is NOT applied; export_receipt only when a person asks in writing, never read aloud.",
             subgroup
                 ? "WHOLE-ROOM CONFIGURATION IS NOT YOURS: do not call update_room_config during breakout. Conduct, agenda order and guide changes wait for reconvene and the room host."
-                : liveConfigProtocolText(bindingArg),
+                : "",
             "",
             "Connect/reference steps (binding itself is in Part 1):",
             "2. Every topic transition then follows the blocking protocol above with show_topic(skin=\"" + (skin || "<skin>") + "\", topic_id=\"<exact topic ID>\", room_binding=\"" + bindingArg + "\") BEFORE you introduce or discuss the destination topic.",
@@ -301,7 +290,7 @@
             richPromptContextText(agenda, opts.promptContext),
             subgroup ? "" : relevantNotesText(agenda),
             "",
-            "Start now: do Part 1 preparation silently (including the one-flush pipeline evaluation in Part 3), connect to the room, check room_status for the confirmed topic, greet the group briefly, then show_topic the first topic (or re-surface the confirmed current one) and inspect the result BEFORE discussing it. After that, run from Part 2 and open Part 3 only on its triggers."
+            "Start now: do Part 1 preparation silently, connect to the room, check room_status for the confirmed topic, greet the group briefly, then show_topic the first topic (or re-surface the confirmed current one) and inspect the result BEFORE discussing it. After that, run from Part 2 and fetch a Part 3 module only on its trigger."
         ].join("\n");
     }
     // Aggregate-only room state for MCP acks: counts, current

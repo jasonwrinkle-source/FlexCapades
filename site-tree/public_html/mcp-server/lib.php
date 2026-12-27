@@ -26,6 +26,7 @@ require_once __DIR__ . '/flow-ledger.php';
 require_once __DIR__ . '/breakout-decision.php';
 require_once __DIR__ . '/carryover.php';
 require_once __DIR__ . '/life-groups.php';
+require_once __DIR__ . '/sage-protocol.php';
 
 const CAP_ISSUER = 'https://capades.io/mcp';
 const CAP_RESOURCE = 'https://capades.io/mcp';
