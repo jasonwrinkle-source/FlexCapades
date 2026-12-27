@@ -130,6 +130,54 @@
         return "data:text/calendar;charset=utf-8," +
             encodeURIComponent(ics);
     }
+    /* Narrative layer (Jason, 2026-12-27 01:32): the record
+       a participant keeps. Own moves in full, in their own
+       confirmed words; everyone else only as aggregate bands
+       (no names, no exact counts, floor applies). Veiled
+       entries are private: shown only to their owner, never
+       in any aggregate. Silence is not a position. */
+    function narrativeHtml(s, st) {
+        var cm = typeof window !== "undefined" && window.SX &&
+            window.SX.sxChangedMind;
+        var entries = cm ? cm.normalizeChangedMindEntries(
+            st.changedMinds || []) : (st.changedMinds || []);
+        var me = s.me || null;
+        var own = entries.filter(function (e) {
+            return !e.withdrawn &&
+                (!e.participantKey || e.participantKey === me); });
+        var others = entries.filter(function (e) {
+            return e.participantKey && e.participantKey !== me; });
+        var ownLines = own.map(function (e) {
+            var line = e.topicId + " — " + e.kind +
+                (e.because ? " because " + e.because : "") +
+                (e.mattered && (e.mattered.text || e.mattered.reasonId)
+                    ? " (mattered: " +
+                      (e.mattered.text || e.mattered.reasonId) + ")"
+                    : "") +
+                (e.veiled ? " [Veiled — yours only]" : "");
+            return line; });
+        var bandLines = cm ? cm.changedMindBands(others).map(
+            function (row) {
+                return row.topicId + " — moved " + row.bands.moved +
+                    " · learned " + row.bands.learned +
+                    " · unconvinced " + row.bands.unconvinced;
+            }) : [];
+        return '<div data-conv-narrative>' +
+            '<p class="safety-hint"><strong>Narrative record</strong> ' +
+            "— your moves in full; everyone else in aggregate " +
+            "only. Veiled stays yours alone.</p>" +
+            '<p class="safety-hint">Who moved — and what reason ' +
+            "mattered? Answer only if you want it recorded: " +
+            "write your because, then I moved / I learned / " +
+            "I am unconvinced.</p>" +
+            "<p class=\"safety-hint\"><strong>Your moves</strong></p>" +
+            list(ownLines, "None recorded yet.") +
+            "<p class=\"safety-hint\"><strong>The room, in " +
+            "aggregate</strong></p>" +
+            list(bandLines,
+                "Too few shared moves to report in aggregate.") +
+            "</div>";
+    }
     function panelHtml(s, ctx) {
         ctx = ctx || {};
         var st = loadState(s);
@@ -297,9 +345,7 @@
             "to answer; agents see them next time they " +
             "connect or check mail, no push to offline " +
             'agents.">Next meeting</strong></p>' +
-            "<p class=\"safety-hint\"><strong>Changed minds" +
-            "</strong></p>" +
-            list(co.changedMinds, "None captured yet.") +
+            narrativeHtml(s, st) +
             '<div class="safety-row"><button type="button" ' +
             'class="action-btn" data-conv-carryover-save>' +
             "Save carryover for next time</button>" +
@@ -369,6 +415,10 @@
             var entry = { kind: el.getAttribute("data-conv-changed"),
                 because: because.slice(0, 500), confirmed: true,
                 audience: s.veil ? "private" : "group",
+                veiled: !!s.veil,
+                participantKey: s.me || null,
+                clientId: "cm-" + Date.now().toString(36),
+                at: new Date().toISOString(),
                 topicId: (s.focus && s.focus.topicId) || "room" };
             var cm = typeof window !== "undefined" && window.SX &&
                 window.SX.sxChangedMind;
