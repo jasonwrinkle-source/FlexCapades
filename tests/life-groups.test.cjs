@@ -142,36 +142,15 @@ test("server: persistent record lifecycle via php", () => {
     assert($roster['spots'][0]['label'] === 'Corner table');
     cap_lg_action(['action'=>'lg_spot_assign','group_id'=>$g['group_id'],
       'host_key'=>$c['host_key'],'spot'=>'Corner table','preferred'=>true]);
-    $inv = cap_lg_action(['action'=>'lg_agent_invite',
-      'group_id'=>$g['group_id'],'cohost_key'=>$g['cohost_key']]);
-    $red = cap_lg_action(['action'=>'lg_agent_redeem',
-      'group_id'=>$g['group_id'],'invite_token'=>$inv['invite_token']]);
-    assert($inv['cohost_status'] === 'pending');
-    assert(strpos($inv['copy_prompt'], 'agent_redeem') !== false);
-    assert($red['role'] === 'cohost-agent');
-    assert($red['cohost_status'] === 'confirmed');
-    assert($red['phase'] === 'large_room');
-    $ph = cap_lg_action(['action'=>'lg_agent_phase',
-      'group_id'=>$g['group_id'],'cohost_key'=>$g['cohost_key'],
-      'phase'=>'breakout']);
-    assert(strpos($ph['scope'], 'narrowed') !== false);
-    $ph = cap_lg_action(['action'=>'lg_agent_phase',
-      'group_id'=>$g['group_id'],'cohost_key'=>$g['cohost_key'],
-      'phase'=>'reconvene','themes'=>['trust surfaced'],
-      'pulse_shape'=>'capacity dipping']);
-    assert($ph['aggregate_report']['themes'][0] === 'trust surfaced');
-    $aj = cap_lg_action(['action'=>'lg_agent_join',
-      'group_id'=>$g['group_id'],'member_key'=>'seat-aaa',
-      'agent_label'=>'Ana agent']);
-    assert($aj['silent'] && $aj['disclosed']
-      && $aj['scope'] === 'owner-seat');
-    $pick = cap_lg_action(['action'=>'lg_cohost_picker',
-      'group_id'=>$g['group_id'],'host_key'=>$c['host_key']]);
-    assert(count($pick['candidates']) === 1);
-    assert($pick['candidates'][0]['member_key'] === 'seat-aaa');
-    $again = cap_lg_action(['action'=>'lg_agent_redeem',
-      'group_id'=>$g['group_id'],'invite_token'=>$inv['invite_token']]);
-    assert(isset($again['error']));
+    foreach (['lg_agent_invite','lg_agent_redeem','lg_agent_phase',
+        'lg_agent_join','lg_cohost_picker','lg_agent_ready'] as $aa) {
+      $ref = cap_lg_action(['action'=>$aa,
+        'group_id'=>$g['group_id'],'host_key'=>$c['host_key'],
+        'cohost_key'=>$g['cohost_key'],'member_key'=>'seat-aaa',
+        'room_code'=>'TEST','seat_id'=>'seat-aaa']);
+      assert(isset($ref['error'])
+        && strpos($ref['error'], 'one Sage') !== false);
+    }
     $g2 = cap_lg_action(['action'=>'lg_group_create',
       'congregation_id'=>$c['congregation_id'],'host_key'=>$c['host_key'],
       'label'=>'Age group','group_type'=>'age']);

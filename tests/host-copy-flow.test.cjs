@@ -59,18 +59,16 @@ assert.match(read("app/html/09-tail.html"),
 assert.match(stager, /function renderConnectAi/,
   "Stager connect slot morphs by role");
 assert.match(stager,
-  /data-room-agent-copy-role="host"[\s\S]{0,400}Copy facilitator prompt/,
+  /data-room-agent-copy-role="host"[\s\S]{0,400}Copy Sage prompt/,
   "after hosting: Sage prompt label");
-assert.match(stager,
-  /data-room-agent-copy-role="audience"[\s\S]{0,400}Copy invite for my personal agent/,
-  "after joining: personal-agent invite label");
-assert.match(room,
-  /data-room-agent-copy-role="audience"[\s\S]{0,600}Copy invite for my personal agent \(optional\)/,
-  "Session audience invite reachable");
+assert.doesNotMatch(stager, /Copy invite for my personal agent/,
+  "audience participant-AI invite removed");
+assert.doesNotMatch(room, /Copy invite for my personal agent/,
+  "no Session audience invite");
 assert.match(wire, /function copyAgentPrompt\(role, root, btn\)/,
   "one shared role-aware copy path");
-assert.match(wire, /agent PARTICIPANT \(not Sage, not co-host\)/,
-  "audience prompt stays a participant invite");
+assert.doesNotMatch(wire, /agent PARTICIPANT/,
+  "participant-AI prompt removed");
 assert.match(room, /Copy Sage prompt/,
   "host prompt stays the Sage prompt");
 assert.match(room, /Copy interview prompt/,
@@ -79,13 +77,6 @@ assert.match(room, /Copy interview prompt/,
 // 3. Successful copy switches; failure keeps fallback.
 assert.match(room, /if \(r && r\.copied\) switchToSession\(\)/,
   "host copy switches only when copied");
-assert.match(wire,
-  /writeText\(prompt\)\.then\(function \(\) \{[\s\S]{0,200}switchToSessionView\(\)/,
-  "audience copy switches on success");
-assert.match(wire, /data-room-agent-fallback/,
-  "audience manual fallback exists");
-assert.match(wire, /Staying here so " \+\s*"you do not lose it/,
-  "blocked audience copy stays with fallback");
 assert.match(room, /Staying here so you do not lose it/,
   "blocked host copy stays with fallback");
 assert.match(room, /aria-checked"\) !==\s*"true"\) nav\.click\(\)/,

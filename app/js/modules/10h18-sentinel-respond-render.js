@@ -487,49 +487,12 @@
             surface + "</div></div>";
     }
 
-    /* Bring my agent (Jason, 2026-12-21): audience seat brings
-       their own agent as a PARTICIPANT — not facilitator, not
-       co-host. Readiness is signalled by the agent itself via
-       MCP (life_group agent_ready); host co-host shortlist is
-       only seats whose agent signalled ready. */
-    function bringAgentHtml(s) {
-        if (s.role !== "host" && !s.admitted) return "";
-        var ready = (s.agentReady || []).map(function (a) {
-            return "<li>" + esc(a.name || "a participant") +
-                " — agent ready</li>"; }).join("");
-        /* Self-explaining (Jason, 2026-12-22): "Copy
-           prompt" alone explained nothing, and the
-           explanation was tooltip-only (no hover on
-           mobile). Button + one visible helper line:
-           optional, who it is for, where it is pasted,
-           what the agent then does. */
-        /* Remembered-consent clear lives in Settings
-           (gear in About) — one home (Jason,
-           2026-12-22); not in the audience row. */
-        /* Morphing copy button (Jason, 2026-12-22): the
-           host's copy button is the Sage prompt in
-           Stager; here in Session only audience seats get
-           the personal-agent invite. Host keeps the
-           agent-ready shortlist, no second copy button. */
-        if (s.role === "host") {
-            return ready
-                ? '<div data-room-bring-agent>' +
-                  '<p class="safety-hint"><strong>Co-host shortlist (agent-ready)</strong></p><ul class="gw-link-log">' + ready + "</ul></div>"
-                : "";
-        }
-        return '<div data-room-bring-agent>' +
-            '<button type="button" class="action-btn" ' +
-            'data-room-bring-agent-copy ' +
-            'data-room-agent-copy-role="audience" ' +
-            'data-ui-tooltip="' +
-            'Your agent joins beside your seat as a ' +
-            'participant — not Sage or co-host.">' +
-            'Copy invite for my personal agent (optional)</button>' +
-            '<textarea data-room-agent-fallback hidden ' +
-            'readonly rows="6" style="width:100%" ' +
-            'aria-label="Personal-agent invite for ' +
-            'manual copy"></textarea></div>';
-    }
+    /* Participant AI removed (Jason, 2026-12-27 01:30):
+       one Sage in the main room; participant AIs read the
+       map outside the room and are active only as breakout
+       subgroup Sages. No bring-agent invite, no agent-ready
+       co-host shortlist. Seam kept returning empty. */
+    function bringAgentHtml(s) { return ""; }
     /* One Respond form (Jason, 2026-12-21): message,
        question queue, park, and follow-up are the same
        form — the recipient pulldown chooses. Host +

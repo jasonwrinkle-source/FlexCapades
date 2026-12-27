@@ -209,12 +209,11 @@ test("worker: limit claim carries reason + counted usage", () => {
   assert.match(src, /maxParticipantMinutes/);
 });
 
-test("bring agent renamed Copy prompt, no heading", () => {
+test("participant-AI join removed, one Sage", () => {
   const src = fs.readFileSync(
     "app/js/modules/10h18-sentinel-respond-render.js", "utf8");
-  assert.match(src, /Copy invite for my personal agent \(optional\)<\/button>/);
-  assert.doesNotMatch(src, /Paste it to your own AI agent/);
-  assert.match(src, /participant — not Sage or co-host/);
+  assert.doesNotMatch(src, /Copy invite for my personal agent/);
+  assert.match(src, /Participant AI removed/);
   assert.ok(!src.includes(">Copy agent prompt</button>"));
   assert.ok(!src.includes(">Bring my agent</strong>"));
 });

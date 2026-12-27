@@ -311,8 +311,8 @@ console.log("control-homes late batch: ok");
    Connect chat AI is one compact row, room-bound so Session. */
 {
   const room = roomSource();
-  assert.match(room, /Copy invite for my personal agent \(optional\)/,
-    "personal-agent invite labelled optional");
+  assert.doesNotMatch(room, /Copy invite for my personal agent/,
+    "participant-AI invite removed (Jason 2026-12-27)");
   assert.doesNotMatch(room, /Paste it to your own AI agent/,
     "no grey helper duplicating the audience hovertip");
   assert.match(room, /Connect chat AI \(optional, recommended\)/,
@@ -344,8 +344,8 @@ console.log("control-homes late batch: ok");
     "Connect chat AI slot in Stager");
   assert.match(room, /data-room-connect-ai-pointer/,
     "Session keeps live status pointer only");
-  assert.match(room, /Copy invite for my personal agent \(optional\)/,
-    "audience personal-agent invite stays in Session");
+  assert.doesNotMatch(room, /Copy invite for my personal agent/,
+    "no audience participant-AI invite in Session");
   console.log("control-homes room-controls audit: ok");
 }
 {

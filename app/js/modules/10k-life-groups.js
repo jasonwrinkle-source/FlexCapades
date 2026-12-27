@@ -378,7 +378,6 @@
                     'class="action-btn" data-lg-culminate>' +
                     "Culminate scheduling</button>" +
                     '<button type="button" class="action-btn" ' +
-                    'data-lg-agent-invite>Invite co-host agent' +
                     "</button></div>" +
                     '<div class="safety-row"><input ' +
                     'data-lg-flag-member placeholder="member key" ' +
@@ -612,15 +611,6 @@
                 .then(function (r) {
                     st.parkedAfter = (r && r.parked) || [];
                     saveState(s); render();
-                });
-        } else if (action === "agent-invite") {
-            post(Object.assign(base(),
-                { action: "lg_agent_invite" })).then(function (r) {
-                    say(r && r.invite_token
-                        ? "Co-host agent invite (scoped to this " +
-                          "subsession, expires with it): " +
-                          r.invite_token
-                        : "Invite failed.", !(r && r.invite_token));
                 });
         } else if (action === "flag") {
             post(Object.assign(base(),

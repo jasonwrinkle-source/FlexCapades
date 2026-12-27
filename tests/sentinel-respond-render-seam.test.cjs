@@ -87,8 +87,7 @@ test("respond seam: queue strip, pulse pair, bring-agent", () => {
   const pair = api.pulsePairHtml(host());
   assert.match(pair, /sx-pulse-pair/);
   assert.match(pair, /<slider enjoyment>/);
-  assert.match(api.bringAgentHtml(host()),
-    /data-room-bring-agent-copy/);
+  assert.equal(api.bringAgentHtml(host()), "");
   assert.equal(api.wrapUpHtml(host()), "");
 });
 

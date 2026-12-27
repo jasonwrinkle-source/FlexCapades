@@ -290,52 +290,12 @@
                     "true") nav.click();
         }
         function copyAgentPrompt(role, root, btn) {
-            if (role !== "audience")
-                return copyMcpPrompt(root, btn);
-            var bs = ui.session;
-            var prompt = "Join FlexCapades room " +
-                (bs ? bs.code : "") +
-                " as my agent PARTICIPANT (not Sage, not co-host), " +
-                "beside my seat " + (bs ? bs.me : "") +
-                ". Connect the Capades MCP connector and call life_group with " +
-                "action=agent_ready, room_code=" +
-                (bs ? bs.code : "") + ", seat_id=" +
-                (bs ? bs.me : "") + ", name=" +
-                (bs ? (bs.name || "participant") : "") +
-                " to signal readiness. Stay silent unless addressed; " +
-                "never relay Veiled or private content.";
-            var blocked = function () {
-                var fb = root && root.querySelector
-                    ? root.querySelector(
-                        "[data-room-agent-fallback]")
-                    : null;
-                if (!fb && card.querySelector)
-                    fb = card.querySelector(
-                        "[data-room-agent-fallback]");
-                if (fb) {
-                    fb.value = prompt;
-                    fb.hidden = false;
-                    if (fb.select) fb.select();
-                }
-                status("Clipboard copy blocked — the " +
-                    "personal-agent invite is shown below; " +
-                    "copy it manually. Staying here so " +
-                    "you do not lose it.", true);
-                return { copied: false, text: prompt };
-            };
-            if (typeof navigator !== "undefined" &&
-                    navigator.clipboard &&
-                    navigator.clipboard.writeText) {
-                return navigator.clipboard
-                    .writeText(prompt).then(function () {
-                        status("Agent invite copied — " +
-                            "paste it to your agent.");
-                        switchToSessionView();
-                        return { copied: true,
-                            text: prompt };
-                    }).catch(blocked);
-            }
-            return Promise.resolve(blocked());
+            /* Participant-AI join removed (Jason,
+               2026-12-27 01:30): host copies the one Sage
+               prompt; audience personal-agent invites are
+               gone. Participant AIs stay outside the main
+               room; breakout subgroup Sages are separate. */
+            return copyMcpPrompt(root, btn);
         }
         /* Stager Connect chat AI (Jason, 2026-12-22):
            host setup buttons render in Stager, outside
@@ -358,13 +318,6 @@
                     "[data-room-interview-me]");
                 if (copyBtn) {
                     copyAgentPrompt("host", slot, copyBtn);
-                    return;
-                }
-                var agentBtn = t.closest(
-                    "[data-room-bring-agent-copy]");
-                if (agentBtn) {
-                    copyAgentPrompt("audience", slot,
-                        agentBtn);
                     return;
                 }
                 if (t.closest("[data-room-mcp-stop]")) {
@@ -1433,9 +1386,6 @@
                 }
                 else status("Voice is per person (or Steward " +
                     "alone) — choose that recipient first.", true);
-            }],
-            ["[data-room-bring-agent-copy]", function (ev, t) {
-                copyAgentPrompt("audience", card, t);
             }],
             ["[data-room-wrapup-text]", function (ev, t) {
                 openMessageTo(ui.session,

@@ -385,23 +385,12 @@
             slot.dataset.connectSig = sig;
             if (role === "audience") {
                 slot.innerHTML =
-                    '<div class="safety-row" ' +
-                    'data-room-bring-agent>' +
-                    '<button type="button" ' +
-                    'class="action-btn primary" ' +
-                    'data-room-bring-agent-copy ' +
-                    'data-room-agent-copy-role="audience" ' +
-                    'data-ui-tooltip="Your agent joins ' +
-                    'beside your seat as a participant — ' +
-                    'not Sage or co-host. Copying ' +
-                    'opens Session.">' +
-                    'Copy invite for my personal agent ' +
-                    '(optional)</button>' +
-                    '<textarea data-room-agent-fallback ' +
-                    'hidden readonly rows="6" ' +
-                    'style="width:100%" aria-label=' +
-                    '"Personal-agent invite for manual ' +
-                    'copy"></textarea></div>';
+                    '<div class="safety-row">' +
+                    '<p class="safety-hint">One Sage ' +
+                    'mediates this room. Your own AI can ' +
+                    'read your map outside the room; AI ' +
+                    'joins actively only as a breakout ' +
+                    'subgroup Sage.</p></div>';
                 return;
             }
             if (role === "host") {

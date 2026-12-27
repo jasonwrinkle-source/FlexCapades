@@ -107,7 +107,6 @@ const EXPECTED = [
   "[data-room-private-catchup-offer]",
   "[data-room-voice-accept]",
   "[data-room-send-message-voice]",
-  "[data-room-bring-agent-copy]",
   "[data-room-wrapup-text]",
   "[data-room-wrapup-voice]",
   "[data-room-park-message]",
