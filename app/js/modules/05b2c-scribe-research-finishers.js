@@ -339,7 +339,7 @@
                     hideTerms: "novelai" !== scribeTarget
                 }), "", `HARD-EXCLUDED LIMITS — DUPLICATED FOR VISIBILITY: ${_}`, "", "REQUIREMENTS:", "- Treat the negotiation checklist as binding. Keep every hard limit completely out, and treat every red topic as a no for that person.", "- Use the supplied overlap/comparison results as authoritative. Do not infer, broaden, or recalculate shared consent.", `- Include a short pre-scene briefing, ${seqLen}, with phase timings that fill that length, roles, dialogue cues, transitions, consent check-ins, and clear pause or stop options.`, "- Work the recorded safewords, pause language, and nonverbal stop signals into the briefing and check-ins. If they are blank, add a visible decision point before play instead of inventing them.", "- Build the aftercare section from every participant’s stated or rated aftercare needs. If those fields are blank, add a visible decision point before play instead of inventing an answer.", "- Treat curious items as invitations to discuss and explicitly opt into, never as established consent.", "- Preserve every give/receive role and let the lower compatible rating cap prominence until everyone explicitly agrees otherwise. When the role-dynamics block identifies a clear dominant/submissive pairing, keep that dynamic stable and never suggest switching those roles.", "- Use only the named activities in the supplied data. Do not invent preferences, permissions, identities, anatomy, physical details, or relationship history.", "- Use only first names for every participant. Use a full name only when the guide explicitly requires one.", "- Give the guide a suitable title and render the complete finished scene guide in the chat as plain text, ready to voice aloud in real time. Do not generate code, scripts, or PDF files; return only the plain text.", q ].join(" ");
             }
-            if ("novelai" !== scribeTarget && typeof window !== "undefined" && window.SX && typeof window.SX.sxExplorationContinuityInstruction === "function") {
+            if ((!u || sxScribeIsDiscussion()) && "novelai" !== scribeTarget && typeof window !== "undefined" && window.SX && typeof window.SX.sxExplorationContinuityInstruction === "function") {
                 promptText = [ promptText, "", window.SX.sxExplorationContinuityInstruction({ operation: scribeOperation, mode: scribeOperation === "exploration" ? "co_explore" : "explore_each_other" }) ].join("\n");
             }
             if ("novelai" !== scribeTarget) {
@@ -395,10 +395,11 @@
             // "approximately" line alone was being ignored and the model
             // stopped early. NovelAI is skipped: its output is a
             // copy-ready field block, not a free prompt.
-            if ("novelai" !== scribeTarget && u && !sxScribeIsDiscussion()) {
+            const exploringStory = u && !sxScribeIsDiscussion() && typeof sxStoryEntry === "function" && sxStoryEntry()?.explore;
+            if (!exploringStory && "novelai" !== scribeTarget && u && !sxScribeIsDiscussion()) {
                 promptText = [ promptText, "", sxStoryDeliveryInstruction() ].join("\n");
             }
-            if ("novelai" !== scribeTarget) {
+            if (!exploringStory && "novelai" !== scribeTarget) {
                 const kind = sxScribeIsDiscussion() ? "discussion" : u ? "story" : "guide";
                 const lengthClose = "discussion" === kind
                     ? `LENGTH — FINAL CHECK: aim for ${sxScribeTargetText()}. Prioritize fidelity, coverage and natural pacing over exact length. If the supplied material is thin, stop rather than pad. The narrator may offer clearly marked deductions, counterquestions and connections, but never attribute them to a participant.`
