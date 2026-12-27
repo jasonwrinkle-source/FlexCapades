@@ -421,6 +421,175 @@
             foreignRec: foreignRec };
     }
 
+    /* Host-as-doorbell unmissable signal banner (m134/m135, Jason
+       2026-12-27): local-voice rooms have no bot, so the host phone
+       IS the doorbell. Surfaces unpicked room signals plainly at the
+       very top of the host live strip with a one-tap Copy prod button
+       (never names/counts on lost/pulse; auto-clears when Sage calls
+       room_status). Also surfaces when a non-local Sage has no active
+       event subscription or an event delivery failed. */
+    function hostSignalDoorbellBannerHtml(s) {
+        if (!s || (s.role !== "host" && !isBreakoutFacilitator(s))) return "";
+        var now = Date.now();
+        var db = s._doorbellState && typeof s._doorbellState === "object"
+            ? s._doorbellState : null;
+        var voiceScope = (s.info && s.info.voiceScope) || "local";
+        var isLocalVoice = voiceScope === "local";
+        var activeSubs = db ? (Number(db.activeSubscriptions) || 0) : 0;
+        var deliveries = db && Array.isArray(db.eventDeliveries)
+            ? db.eventDeliveries : [];
+
+        var deliveredIds = {};
+        var maxRegainedLostSeq = 0;
+        deliveries.forEach(function (d) {
+            if (!d || typeof d !== "object") return;
+            if (d.kind === "delivery_attempt" && d.outcome === "delivered" && d.event_id) {
+                deliveredIds[String(d.event_id)] = true;
+            }
+            if (d.event_name === "room.signal_regained") {
+                var rsq = Number(d.seq) || 0;
+                if (rsq > maxRegainedLostSeq) maxRegainedLostSeq = rsq;
+            }
+        });
+
+        var items = [];
+        var sigParts = [];
+        var hasUndeliveredEvent = false;
+        var coveredLost = false;
+        var srvLost = db && db.lostSignal && typeof db.lostSignal === "object"
+            ? db.lostSignal : null;
+        var srvLostPicked = !!(srvLost && srvLost.picked_up);
+        var srvLostSeq = srvLost ? (Number(srvLost.seq) || 0) : 0;
+
+        // 1. I'm lost signal (band only — never names or exact counts)
+        if (srvLost && srvLost.cue && !srvLostPicked) {
+            var band = String(srvLost.band || "several");
+            items.push(band === "host"
+                ? "I\u2019m lost signalled (host — recap requested)"
+                : "I\u2019m lost signalled (" + band + " — no names)");
+            sigParts.push("lost:srv:" + srvLostSeq + ":" + band);
+            coveredLost = true;
+        } else if (!srvLostPicked) {
+            var localLostAt = Math.max(
+                Number(s._localLostAt) || 0,
+                Number(s.lostCueAt) || 0,
+                Number(s.hostLostCueAt) || 0);
+            if (localLostAt && now - localLostAt < 10 * 60 * 1000) {
+                var localBand = s._localLostBand ||
+                    (s.hostLostCueAt && (!s.lostCueAt || s.hostLostCueAt >= s.lostCueAt)
+                        ? "host" : "several");
+                items.push(localBand === "host"
+                    ? "I\u2019m lost signalled (host — recap requested)"
+                    : "I\u2019m lost signalled (" + localBand + " — no names)");
+                sigParts.push("lost:loc:" + (s._localLostSeq || localLostAt) + ":" + localBand);
+                coveredLost = true;
+            }
+        }
+
+        // 2. Room pulse / depth signal (aggregate bands only — never names)
+        var srvPulse = db && db.pulseSignal && typeof db.pulseSignal === "object"
+            ? db.pulseSignal : null;
+        var srvPulsePicked = !!(srvPulse && srvPulse.picked_up);
+        if (srvPulse && srvPulse.cue && !srvPulsePicked) {
+            items.push("Room pulse cue active (aggregate only — no names)");
+            sigParts.push("pulse:srv:" + (Number(srvPulse.seq) || 1));
+        } else if (!srvPulsePicked && s.pulseCueAt &&
+                now - s.pulseCueAt < 10 * 60 * 1000) {
+            items.push("Room pulse cue active (aggregate only — no names)");
+            sigParts.push("pulse:loc:" + (s._localPulseSeq || s.pulseCueAt));
+        }
+
+        // 3. Floor claimed (hold-to-talk)
+        var floorObj = (db && db.floor) || s.floor || null;
+        if (floorObj && floorObj.holder) {
+            var holder = floorObj.holder;
+            var who = (holder.anonymous || holder.veiled)
+                ? "anonymous participant"
+                : String(holder.name || "a participant");
+            items.push("Floor claimed by " + who);
+            sigParts.push("floor:" + (floorObj.seq || holder.seatId || who));
+        }
+
+        // 4. Unpicked room messages / comments waiting for Sage
+        var pendingCount = db ? (Number(db.pendingCommentsCount) || 0) : 0;
+        if (pendingCount > 0) {
+            items.push(pendingCount + (pendingCount === 1
+                ? " room message waiting for Sage"
+                : " room messages waiting for Sage"));
+            sigParts.push("pending:" + pendingCount + ":" + (db.pendingCommentsLatestId || ""));
+        }
+
+        // 5. Undelivered MCP Events from server event log
+        deliveries.forEach(function (d) {
+            if (!d || typeof d !== "object") return;
+            var evName = String(d.event_name || "");
+            if (!evName || evName === "room.signal_regained") return;
+            var evId = String(d.event_id || "");
+            if (evId && deliveredIds[evId]) return;
+            var undelivered =
+                (d.kind === "event_fired" && d.outcome === "no_matching_subscription") ||
+                (d.kind === "delivery_attempt" && d.outcome === "failed");
+            if (!undelivered) return;
+            var evSeq = Number(d.seq) || 0;
+            if (evName === "room.signal_lost") {
+                if (evSeq <= maxRegainedLostSeq || (srvLostPicked && evSeq <= srvLostSeq)) return;
+                hasUndeliveredEvent = true;
+                if (!coveredLost) {
+                    items.push("I\u2019m lost event fired (not delivered to Sage)");
+                    sigParts.push("evt:" + (evId || evName + ":" + evSeq));
+                    coveredLost = true;
+                }
+                return;
+            }
+            hasUndeliveredEvent = true;
+            if (evName === "room.advance_confirmed" || evName === "room.voice_scope_changed") {
+                var label = evName === "room.advance_confirmed"
+                    ? "Topic advance confirmed (Sage not auto-woken)"
+                    : "Voice scope changed (Sage not auto-woken)";
+                items.push(label);
+                sigParts.push("evt:" + (evId || evName + ":" + evSeq));
+            }
+        });
+
+        if (!items.length) return "";
+        if (!isLocalVoice && activeSubs > 0 && !hasUndeliveredEvent) return "";
+
+        var sig = sigParts.join("|");
+        if (s._doorbellDismissedSig && s._doorbellDismissedSig === sig) return "";
+
+        if (s._doorbellAlertedSig !== sig) {
+            s._doorbellAlertedSig = sig;
+            try {
+                if (typeof navigator !== "undefined" &&
+                        typeof navigator.vibrate === "function") {
+                    navigator.vibrate([80, 40, 80]);
+                }
+            } catch (_) { /* vibrate optional */ }
+        }
+
+        var roomCode = (db && db.roomCode) || s.code || "";
+        var prodText = "Check room_status for room " + (roomCode || "this room") +
+            " — active signal: " + items.join("; ") + ".";
+        var subLine = isLocalVoice
+            ? "Local room (no bot) — you are the doorbell. Prod the Sage to check room_status."
+            : "Sage client did not auto-wake (no active event subscription). Prod the Sage to check room_status.";
+
+        return '<section data-room-host-signal-banner data-doorbell-sig="' + esc(sig) +
+            '" role="alert" aria-live="assertive" aria-label="Signal waiting for Sage">' +
+            '<p data-room-host-signal-head><span data-room-host-signal-dot aria-hidden="true"></span>' +
+            '<span>Signal for Sage \u2014 prod them to check room_status</span></p>' +
+            '<p data-room-host-signal-sub>' + esc(subLine) + '</p>' +
+            '<ul data-room-host-signal-list>' +
+            items.map(function (it) { return '<li>' + esc(it) + '</li>'; }).join("") +
+            '</ul>' +
+            '<div data-room-host-signal-actions>' +
+            '<button type="button" class="action-btn primary" data-room-doorbell-copy data-doorbell-prod-text="' +
+            esc(prodText) + '">Copy prod for Sage</button>' +
+            '<button type="button" class="action-btn" data-room-doorbell-dismiss data-doorbell-sig="' +
+            esc(sig) + '">Dismiss</button>' +
+            '</div></section>';
+    }
+
     function assemblePanel(s, p) {
         var identity = p.identity,
             waitingCount = p.waitingCount,
@@ -438,6 +607,7 @@
             shareHtml = p.shareHtml,
             nudge = p.nudge;
         var html = "";
+        var doorbellBannerHtml = hostSignalDoorbellBannerHtml(s);
         if (canControlRoom(s)) {
             /* Host and Audience room controls are separate
                drawers (Jason, 2026-12-21). Host drawer: QR,
@@ -474,6 +644,7 @@
                 (s.role === "host" ? "" : " (co-host)") +
                 (attention ? ", " + attention + " waiting" : "") +
                 '">' +
+                doorbellBannerHtml +
                 mainPromptHtml +
                 facilitatorHtml + headerHtml + waitingHtml + pendingHtml +
                 /* Split into breakouts + Leave room on
@@ -512,6 +683,7 @@
             var subgroupControls =
                 '<div data-room-subgroup-live-strip ' +
                 'aria-label="Subgroup live controls">' +
+                doorbellBannerHtml +
                 breakoutHtml(s, "controls") + headerHtml +
                 rosterHtml + identityDetailsHtml(identity) +
                 sharingScopeHtml(s) +

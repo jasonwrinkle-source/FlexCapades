@@ -294,7 +294,7 @@ export class DiscordBackupPoller {
     speak = null, sessionHandler = null, onCancel = null,
     onClaim = null, onInterrupt = null, onVoiceChoice = null,
     onRoomChat = null, getDiscordChannels = null,
-    verifyDiscordChannel = null,
+    verifyDiscordChannel = null, doorbellWaker = null,
     log = (...a) => console.error(...a),
     setIntervalImpl = setInterval, clearIntervalImpl = clearInterval,
     now = () => Date.now(),
@@ -317,6 +317,9 @@ export class DiscordBackupPoller {
     // Live Discord channel catalog + 18+ NSFW channel verification.
     this.getDiscordChannels = getDiscordChannels;
     this.verifyDiscordChannel = verifyDiscordChannel;
+    // Steward doorbell waker (m134/m135): watches room event log and
+    // prods non-self-waking Sage clients to check room_status (doorbell only).
+    this.doorbellWaker = doorbellWaker;
     this.lastChannelsHash = null;
     this.lastChannelsSentAt = 0;
     this.log = log;
@@ -397,6 +400,7 @@ export class DiscordBackupPoller {
     for (const ctx of this.sessions.values())
       this.sessionHandler?.close?.(ctx);
     this.sessions.clear();
+    this.doorbellWaker?.clear?.();
   }
 
   // Single-flight: a slow poll (LLM turn, TTS) never overlaps the
@@ -529,6 +533,7 @@ export class DiscordBackupPoller {
       if (missingOnServer || expiredLocally) {
         this.sessions.delete(k);
         this.sessionHandler?.close?.(ctx);
+        this.doorbellWaker?.forget?.(ctx.room, ctx.scope);
         this.log('discord_backup_expired', k,
           'reason:' + (missingOnServer ? 'not_live_on_server' : 'ttl_expired'),
           ctx.assignmentId || 'no-assignment-id');
@@ -537,6 +542,16 @@ export class DiscordBackupPoller {
           k, String(e.message || e)); }
         cancelled += 1;
       }
+    }
+    // Steward doorbell tick (m135): off-poll so slow room.php polls never
+    // stall assignment_poll; watches event log and prods non-self-waking Sage.
+    if (this.doorbellWaker && this.sessions.size > 0) {
+      const runDoorbell = Promise.resolve(
+        this.doorbellWaker.tick([...this.sessions.values()])
+      ).catch(e => this.log('steward_doorbell_tick_failed',
+        String(e?.message || e)))
+       .finally(() => this.background.delete(runDoorbell));
+      this.background.add(runDoorbell);
     }
     // Join retry sweep + state heartbeat: a failed join
     // retries here even if no new assignment/update ever
@@ -815,6 +830,7 @@ export class DiscordBackupPoller {
       if (!ctx) return { ok: true, cancelled: true }; // repeat: no-op
       this.sessions.delete(key);
       this.sessionHandler?.close?.(ctx);
+      this.doorbellWaker?.forget?.(ctx.room, ctx.scope);
       this.log('discord_backup_cancelled', key);
       try { await this.onCancel?.(ctx); }
       catch (e) { this.log('discord_backup_cancel_hook_failed',

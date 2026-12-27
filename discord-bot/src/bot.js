@@ -49,6 +49,7 @@ import { TIERS, PRIVATE_CATEGORY, MAX_PRIVATE_ROOMS_PER_HOST, TierStore, private
 import { RecordingSession, recordingDirName, twoQrLinks, inviteOptions,
   validateRoomUrl, planSpeech, SpeechQueue, normalizeTtsCmd } from './remainder.js';
 import { DiscordBackupPoller, resolveBackupConfig, chunkForSpeech } from './backup-poller.js';
+import { StewardDoorbellWaker, resolveDoorbellConfig } from './doorbell-waker.js';
 import { chatSyncEnabled, formatRoomLine, isOwnSyncMessage,
   isSyncChannel, RateLimiter,
   resolveTextChannelName, NearDuplicateSyncFilter,
@@ -2168,6 +2169,26 @@ async function startDiscordBackup() {
   if (hearingEnabled())
     ensureWhisperServer().catch(() => {}); // model loads now,
     // not on Jason's first sentence
+  const doorbellConfig = resolveDoorbellConfig(process.env);
+  const doorbellWaker = new StewardDoorbellWaker({
+    config: doorbellConfig,
+    onProd: async (prod, ctx) => {
+      // Doorbell only (m134/m135): NEVER speak as a second brain, NEVER
+      // parse conversation. Optional Discord text doorbell ping only if
+      // operator opted in via CAPADES_DOORBELL_DISCORD_TEXT=1.
+      if (doorbellConfig.discordText && ctx?.scope === 'whole') {
+        await syncRoomChatToDiscord({
+          name: 'Steward (doorbell)',
+          text: prod.message,
+        }).catch(() => {});
+      }
+    },
+  });
+  console.log('steward_doorbell_ready',
+    'enabled:' + doorbellConfig.enabled,
+    `poll_ms:${doorbellConfig.pollMs}`,
+    'prod_url:' + (doorbellConfig.prodUrl ? 'set' : 'unset'),
+    'discord_text:' + doorbellConfig.discordText);
   backupPoller = new DiscordBackupPoller({
     config,
     // Poller speak contract: (chunk, ctx, {voice}).
@@ -2177,6 +2198,7 @@ async function startDiscordBackup() {
     onRoomChat: line => syncRoomChatToDiscord(line),
     getDiscordChannels: () => listDiscordVoiceChannels(config),
     verifyDiscordChannel: ctx => verifyDiscordChannelForCtx(config, ctx),
+    doorbellWaker,
     sessionHandler,
     onClaim: async ctx => {
       console.log('discord_chat_sync_claim',

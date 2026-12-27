@@ -931,6 +931,11 @@ function cap_room_host_action(string $action, array $body): void {
         return cap_room_public($room) + [
             'events' => array_slice($events, 0, 100),
             'bound_clients' => $bound,
+            'event_deliveries' => function_exists('cap_events_recent_deliveries')
+                ? cap_events_recent_deliveries($roomId, 20) : [],
+            'event_subscriptions' => function_exists('cap_events_active_subscriptions')
+                ? cap_events_active_subscriptions($roomId, $store)
+                : ['active_count' => 0, 'events' => []],
         ];
     });
     $code = $result['_code'] ?? 200;

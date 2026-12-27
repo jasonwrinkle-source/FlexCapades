@@ -1175,6 +1175,28 @@
             ["[data-room-im-lost]", function (ev, t) {
                 sendLostSignal();
             }],
+            ["[data-room-doorbell-copy]", function (ev, t) {
+                var txt = t.getAttribute("data-doorbell-prod-text") || "";
+                if (!txt) return;
+                var done = function () {
+                    status("Copied prod for Sage — paste into Sage chat to wake them.");
+                };
+                if (typeof navigator !== "undefined" && navigator.clipboard &&
+                        typeof navigator.clipboard.writeText === "function") {
+                    navigator.clipboard.writeText(txt).then(done, function () {
+                        status("Prod text: " + txt);
+                    });
+                } else {
+                    status("Prod text: " + txt);
+                }
+            }],
+            ["[data-room-doorbell-dismiss]", function (ev, t) {
+                var s = ui.session;
+                if (!s) return;
+                s._doorbellDismissedSig =
+                    t.getAttribute("data-doorbell-sig") || "dismissed";
+                renderLive(true);
+            }],
             ["[data-conv-misheard],[data-conv-private-channel],[data-conv-mode],[data-conv-changed],[data-conv-carryover-save],[data-conv-carryover-open],[data-conv-follow],[data-conv-charter-confirm],[data-conv-charter-clear],[data-conv-captions-toggle],[data-conv-evidence-btn],[data-conv-decided-set],[data-conv-propose-close],[data-conv-close-confirm],[data-conv-close-decline],[data-group-repair-step],[data-group-repair-let-go]", function (ev, t) {
                 var convAction = t.hasAttribute("data-conv-misheard") ? "misheard"
                     : t.hasAttribute("data-conv-private-channel") ? "private-channel"

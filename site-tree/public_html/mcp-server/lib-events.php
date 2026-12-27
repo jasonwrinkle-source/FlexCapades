@@ -188,6 +188,35 @@ function cap_events_recent_deliveries(string $roomId,
     }, array_slice($mine, -max(1, min(100, $limit))));
 }
 
+/* Active non-expired event subscriptions for one room whose
+   binding is still active (m135 doorbell waker + host phone
+   signal banner). Returns count + event names only — never
+   secrets, callback URLs, or binding hashes. */
+function cap_events_active_subscriptions(string $roomId,
+        array $roomsStore): array {
+    $subs = cap_store_read('event-subscriptions')['subs'] ?? [];
+    if (!is_array($subs)) return ['active_count' => 0, 'events' => []];
+    $now = time();
+    $bindings = is_array($roomsStore['bindings'] ?? null)
+        ? $roomsStore['bindings'] : [];
+    $events = [];
+    $count = 0;
+    foreach ($subs as $sub) {
+        if (!is_array($sub) || ($sub['room_id'] ?? '') !== $roomId) continue;
+        if ((int)($sub['expires_at'] ?? 0) < $now) continue;
+        $bh = (string)($sub['binding_hash'] ?? '');
+        $binding = $bh !== '' ? ($bindings[$bh] ?? null) : null;
+        if (!is_array($binding)
+            || ($binding['status'] ?? 'active') !== 'active') continue;
+        $count++;
+        $name = (string)($sub['name'] ?? '');
+        if ($name !== '' && !in_array($name, $events, true)) {
+            $events[] = $name;
+        }
+    }
+    return ['active_count' => $count, 'events' => $events];
+}
+
 /* One signed POST; no redirects, short timeout. Returns [status, body].
    Test seam: $GLOBALS['CAP_EVENTS_SENDER'] callable overrides transport. */
 function cap_events_post(string $url, string $secret, string $id,

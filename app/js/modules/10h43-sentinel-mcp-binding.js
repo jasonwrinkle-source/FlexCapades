@@ -1095,6 +1095,46 @@
             }
             m.error = "";
             echoWorkerFacilitatorLines(res.facilitator_lines);
+            /* m135 host-as-doorbell state: mirror server signal +
+               event-delivery snapshot onto session so the host phone
+               shows an unmissable banner when a local room (or any
+               non-subscribing Sage) has unpicked signals, and auto-
+               clears the instant the Sage calls room_status. */
+            (function syncDoorbellSnapshot() {
+                var pendingList = Array.isArray(res.pending_comments)
+                    ? res.pending_comments : [];
+                var latestPending = pendingList.length
+                    ? pendingList[pendingList.length - 1] : null;
+                var nextDb = {
+                    roomCode: res.room_code || m.mcpRoomCode || s.code || "",
+                    lostSignal: res.lost_signal || null,
+                    pulseSignal: res.pulse_signal || null,
+                    floor: res.floor || null,
+                    pendingCommentsCount: pendingList.length,
+                    pendingCommentsLatestId: latestPending
+                        ? String(latestPending.client_comment_id ||
+                            latestPending.at || pendingList.length) : "",
+                    eventDeliveries: Array.isArray(res.event_deliveries)
+                        ? res.event_deliveries.slice(-12) : [],
+                    activeSubscriptions: res.event_subscriptions &&
+                        Number(res.event_subscriptions.active_count)
+                        ? Number(res.event_subscriptions.active_count) : 0
+                };
+                if (nextDb.lostSignal && nextDb.lostSignal.picked_up) {
+                    s._localLostAt = 0;
+                    s.lostCueAt = 0;
+                    s.hostLostCueAt = 0;
+                }
+                if (nextDb.pulseSignal && nextDb.pulseSignal.picked_up) {
+                    s.pulseCueAt = 0;
+                }
+                var nextJson = JSON.stringify(nextDb);
+                if (nextJson !== s._doorbellStateJson) {
+                    s._doorbellState = nextDb;
+                    s._doorbellStateJson = nextJson;
+                    renderLive();
+                }
+            })();
             if (res.expires_at) m.expiresAt = res.expires_at;
             if (res.bound === true || res.status === "bound" ||
                 Number(res.bound_clients) > 0) {
