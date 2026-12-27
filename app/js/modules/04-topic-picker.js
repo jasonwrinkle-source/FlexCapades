@@ -303,8 +303,8 @@ zlRenderRows(), t.length ? sxHighlightPickerItem(Math.max(0, t.findIndex(e => e.
             trigger: Bl,
             menu: jl,
             focusItems: !1,
-            renderItem: e => `<span class="match-label">${sxEscapeHtmlText(e.displayLabel)}</span><span class="match-type">${"category" === e.type ? "Category" : "subcategory" === e.type ? "Subcategory" : "imported" === e.type ? "Imported" : "Topic"}</span>`,
-            onPreview: sxPreviewTopicOnMap,
+            renderItem: e => e.crossMap ? `<span class="match-label">${sxEscapeHtmlText(e.displayLabel)}<span class="match-map">${sxEscapeHtmlText(e.mapName)} \u00b7 ${sxEscapeHtmlText(e.address)}</span>${e.question ? `<span class="match-question">${sxEscapeHtmlText(e.question)}</span>` : ""}</span><span class="match-type">Jump</span>` : `<span class="match-label">${sxEscapeHtmlText(e.displayLabel)}</span><span class="match-type">${"category" === e.type ? "Category" : "subcategory" === e.type ? "Subcategory" : "imported" === e.type ? "Imported" : "Topic"}</span>`,
+            onPreview: e => { if (!e || !e.crossMap) sxPreviewTopicOnMap(e); },
             onClose: () => {
                 // Accepting a result closes the menu. That close used to
                 // run the same clear as Escape, so the zoom survived and
@@ -313,6 +313,14 @@ zlRenderRows(), t.length ? sxHighlightPickerItem(Math.max(0, t.findIndex(e => e.
                 sxClearTopicPreview();
             },
             onCommit: e => {
+                /* Cross-map meaning result (Jason, 2026-12-27): the
+                   result named its map and address, so the jump is
+                   never a surprise; ?topic= lands on that placard. */
+                if (e && e.crossMap) {
+                    if (window.SX && typeof window.SX.SX_NOTE_SKIN_VISIT === "function") window.SX.SX_NOTE_SKIN_VISIT(e.skin);
+                    window.location.href = "https://" + e.address + (window.location.pathname || "/hosted/app.html") + "?topic=" + encodeURIComponent(e.id);
+                    return;
+                }
                 sxCommittedFocus = e && e.id, Bl && (Bl.value = e.displayLabel);
                 /* In a live room the map is hidden, so a tap used
                    to do nothing visible: show that topic's widget
@@ -403,7 +411,90 @@ zlRenderRows(), t.length ? sxHighlightPickerItem(Math.max(0, t.findIndex(e => e.
                 }).sort((e, t) => s(e) - s(t) || o(e).localeCompare(o(t)) || String(e.group || "").localeCompare(String(t.group || ""))).slice(0, t);
             }(t, 24);
             ec.render(n), n.length ? ec.open(0, !1) : ec.close();
+            sxMeaningSearch(t, n);
         });
+        /* Header meaning search (Jason, 2026-12-27): one field
+           everywhere -- type a topic, or ask a question. Scope is
+           a simple toggle, default This map (instant keyword);
+           All maps asks the server, where every topic is embedded
+           once. Asking a question expands the scope to all maps
+           (the toggle flips where you can see it). Cross-map
+           results name their map and address clearly. Keyword
+           results stay first and stay the fallback if the server
+           is unreachable. */
+        let sxSearchScopeAll = !1, sxMeaningTimer = 0, sxMeaningSeq = 0;
+        const sxScopeBtn = e.byId("searchScopeToggle");
+        function sxSetSearchScope(all) {
+            sxSearchScopeAll = Boolean(all);
+            if (sxScopeBtn) {
+                sxScopeBtn.textContent = sxSearchScopeAll ? "All maps" : "This map";
+                sxScopeBtn.setAttribute("aria-pressed", String(sxSearchScopeAll));
+            }
+        }
+        sxScopeBtn && sxScopeBtn.addEventListener("click", ev => {
+            ev.preventDefault(), ev.stopPropagation();
+            sxSetSearchScope(!sxSearchScopeAll);
+            Bl && Bl.value.trim() && Bl.dispatchEvent(new Event("input", { bubbles: !0 }));
+            Bl && Bl.focus();
+        });
+        function sxActiveSkinId() {
+            return (window.SX && window.SX.SX_ACTIVE_SKIN) ||
+                (window.FlexcapadesSkins && window.FlexcapadesSkins.active && window.FlexcapadesSkins.active()) || "";
+        }
+        function sxMeaningSearch(query, localResults) {
+            const words = query.split(/\s+/).filter(Boolean);
+            const isQuestion = query.includes("?") || words.length >= 3;
+            if (isQuestion && !sxSearchScopeAll) sxSetSearchScope(!0);
+            if (!sxSearchScopeAll || query.length < 3) return;
+            const seq = ++sxMeaningSeq;
+            clearTimeout(sxMeaningTimer);
+            sxMeaningTimer = setTimeout(() => {
+                const skin = sxActiveSkinId();
+                fetch("/hosted/api/meaning-search.php?q=" + encodeURIComponent(query) +
+                      "&skin=" + encodeURIComponent(skin))
+                    .then(r => r.ok ? r.json() : null)
+                    .then(data => {
+                        if (!data || !data.ok || seq !== sxMeaningSeq) return;
+                        if (!Bl || Bl.value.trim().toLowerCase() !== query) return;
+                        const localIds = new Set((localResults || []).map(r => r.id));
+                        const cross = (data.results || [])
+                            .filter(r => r.skin !== skin || !localIds.has(r.id))
+                            .map(r => r.skin === skin && Xl.get(r.id) ? Xl.get(r.id) : {
+                                value: r.skin + ":" + r.id, id: r.id, skin: r.skin,
+                                label: r.label, displayLabel: r.label, type: "topic",
+                                group: r.map, crossMap: r.skin !== skin,
+                                mapName: r.map, address: r.address, question: r.question
+                            })
+                            .filter(r => r.crossMap || !localIds.has(r.id));
+                        if (!cross.length) return;
+                        const merged = [ ...(localResults || []), ...cross ].slice(0, 24);
+                        ec.render(merged), ec.open(0, !1);
+                    })
+                    .catch(() => { /* keyword results already stand */ });
+            }, 350);
+        }
+        /* Landing from a cross-map jump: ?topic=<id> previews that
+           placard once the skin is ready, then leaves the URL. */
+        let sxTopicLandingDone = !1;
+        function sxLandOnTopicParam() {
+            if (sxTopicLandingDone) return;
+            let topicId = "";
+            try { topicId = new URLSearchParams(window.location.search || "").get("topic") || ""; } catch (_) {}
+            if (!topicId) { sxTopicLandingDone = !0; return; }
+            const item = Xl.get(topicId);
+            if (!item) return;
+            sxTopicLandingDone = !0;
+            sxCommittedFocus = item.id;
+            Bl && (Bl.value = item.displayLabel);
+            sxPreviewTopicOnMap(item);
+            try {
+                const u = new URL(window.location.href);
+                u.searchParams.delete("topic");
+                window.history.replaceState(null, "", u.pathname + u.search + u.hash);
+            } catch (_) {}
+        }
+        document.addEventListener("sx-skin-ready", () => setTimeout(sxLandOnTopicParam, 60));
+        setTimeout(sxLandOnTopicParam, 1200);
         const tc = sxCreateTopicPicker({
             root: __sxClosestAction(ql, "topicPicker"),
             trigger: Hl,
