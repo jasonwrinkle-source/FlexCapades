@@ -318,7 +318,7 @@ zlRenderRows(), t.length ? sxHighlightPickerItem(Math.max(0, t.findIndex(e => e.
                    never a surprise; ?topic= lands on that placard. */
                 if (e && e.crossMap) {
                     if (window.SX && typeof window.SX.SX_NOTE_SKIN_VISIT === "function") window.SX.SX_NOTE_SKIN_VISIT(e.skin);
-                    window.location.href = "https://" + e.address + (window.location.pathname || "/hosted/app.html") + "?topic=" + encodeURIComponent(e.id);
+                    window.location.href = "https://" + e.address + (window.location.pathname || "/hosted/app.html") + "?topic=" + encodeURIComponent(e.id) + ((window.SX && typeof window.SX.sxAtlasFragment === "function") ? window.SX.sxAtlasFragment() : "");
                     return;
                 }
                 sxCommittedFocus = e && e.id, Bl && (Bl.value = e.displayLabel);

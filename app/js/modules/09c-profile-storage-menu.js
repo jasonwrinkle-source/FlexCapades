@@ -271,6 +271,14 @@
       });
     }
     window.addEventListener("beforeunload", function () { saveNow(true); });
+    /* Atlas audit (2026-12-27): beforeunload alone loses ratings and
+       history when a mobile tab is killed. pagehide and hiding the
+       tab save too, and the interval below watches dirty profiles,
+       not only profile count. */
+    window.addEventListener("pagehide", function () { if (rememberEnabled) saveNow(true); });
+    document.addEventListener("visibilitychange", function () {
+      if (document.visibilityState === "hidden" && rememberEnabled) saveNow(true);
+    });
 
     var previousCount = -1;
     SexcapadesRuntime.TimerManager.setInterval(function () {
@@ -278,7 +286,9 @@
       var api = profilesApi();
       if (!api) return;
       var count = api.getIds().length;
-      if (count !== previousCount) {
+      var dirty = typeof api.isDirty === "function" &&
+        api.getIds().some(function (id) { return api.isDirty(id); });
+      if (count !== previousCount || dirty) {
         previousCount = count;
         if (saveTimer) SexcapadesRuntime.TimerManager.clear(saveTimer);
         saveTimer = SexcapadesRuntime.TimerManager.setTimeout(saveNow, 800);
@@ -314,7 +324,91 @@
     }, 2000);
   }
 
+  /* Atlas carry (Jason, 2026-12-27): each map is its own origin,
+     so remembered profiles live per map and a bare jump to another
+     *.capades.io host landed with nobody active — surfing created
+     data with nowhere to connect to the person. The jump now
+     carries identity only (profile UUID + name, never ratings,
+     history, or about) in the URL fragment, which no server sees;
+     arrival creates or selects that identity's record on this map
+     (empty ratings, per-map record linked by UUID) and strips the
+     fragment. Samples, groups, and the empty preview never carry. */
+  function atlasFragment() {
+    try {
+      var pid = (typeof window.Vi === "function") ? window.Vi() : null;
+      var api = profilesApi();
+      if (!pid || pid === "__empty-profile-preview__" || !api) return "";
+      if (typeof api.isSample === "function" && api.isSample(pid)) return "";
+      var full = typeof api.exportFullProfile === "function" ? api.exportFullProfile(pid) : null;
+      if (!full || full.pairKind) return "";
+      var identity = window.SX && typeof window.SX.sxProfileIdentity === "function"
+        ? window.SX.sxProfileIdentity(pid) : null;
+      if (!identity || !identity.id || !identity.defaultName) return "";
+      var payload = JSON.stringify({ v: 1, id: identity.id, name: identity.defaultName });
+      var b64 = btoa(unescape(encodeURIComponent(payload)))
+        .replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+      return "#sxAtlas=" + b64;
+    } catch (error) {
+      if (window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("atlas-carry", error);
+      return "";
+    }
+  }
+  function atlasArrive(identity, skin) {
+    var tries = 0;
+    var timer = SexcapadesRuntime.TimerManager.setInterval(function () {
+      tries++;
+      var ready = window.SX && typeof window.SX.sxCreateIdentityProfile === "function" &&
+        (!rememberEnabled || restoreAttempted) && !isRestoring;
+      if (!ready && tries < 60) return;
+      SexcapadesRuntime.TimerManager.clear(timer);
+      if (!window.SX || typeof window.SX.sxCreateIdentityProfile !== "function") return;
+      var pid = window.SX.sxCreateIdentityProfile(
+        { id: identity.id, defaultName: identity.name },
+        { skin: skin || (window.SX.SX_ACTIVE_SKIN || undefined) });
+      if (!pid) return;
+      if (rememberEnabled) saveNowAsync();
+      var note = SexcapadesRuntime.DOM.byId("skinNote");
+      if (note) {
+        if (note.parentNode !== document.body) document.body.appendChild(note);
+        note.textContent = "Recording as " + identity.name + " on this map — your data here connects to you.";
+        note.hidden = false;
+        SexcapadesRuntime.TimerManager.setTimeout(function () { note.hidden = true; }, 5000);
+      }
+    }, 150);
+  }
+  function atlasBoot() {
+    var match = /#sxAtlas=([A-Za-z0-9_-]+)/.exec(window.location.hash || "");
+    if (!match) return;
+    try {
+      var b64 = match[1].replace(/-/g, "+").replace(/_/g, "/");
+      while (b64.length % 4) b64 += "=";
+      var identity = JSON.parse(decodeURIComponent(escape(atob(b64))));
+      if (identity && /^[0-9a-f-]{36}$/i.test(String(identity.id || "")) && identity.name) {
+        atlasArrive({ id: String(identity.id).toLowerCase(), name: String(identity.name).slice(0, 40) });
+      }
+    } catch (error) {
+      if (window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("atlas-arrive", error);
+    }
+    try {
+      var restHash = (window.location.hash || "").replace(/#sxAtlas=[A-Za-z0-9_-]+&?/, "#").replace(/^#$/, "");
+      window.history.replaceState(null, "", window.location.pathname + window.location.search + restHash);
+    } catch (_) {}
+  }
+  if (typeof window !== "undefined") {
+    window.SX = window.SX || {};
+    window.SX.sxAtlasFragment = atlasFragment;
+    window.SX.sxAtlasArrive = function (skin) {
+      var pid = (typeof window.Vi === "function") ? window.Vi() : null;
+      var identity = pid && window.SX && typeof window.SX.sxProfileIdentity === "function"
+        ? window.SX.sxProfileIdentity(pid) : null;
+      if (identity && identity.id) {
+        atlasArrive({ id: identity.id, name: identity.defaultName }, skin);
+      }
+    };
+  }
+
   setupSavedMenu();
   init();
+  atlasBoot();
 })();
 });

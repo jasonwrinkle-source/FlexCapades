@@ -139,7 +139,7 @@ window.SX.sxInit(function () {
           var pagePath0 = window.location.pathname || "/hosted/app.html";
           Promise.resolve(reportSwitch(skin)).catch(function () { return null; })
             .then(function () {
-              window.location.href = "https://" + targetHost + pagePath0;
+              window.location.href = "https://" + targetHost + pagePath0 + ((window.SX && typeof window.SX.sxAtlasFragment === "function") ? window.SX.sxAtlasFragment() : "");
             });
           return;
         }
@@ -149,7 +149,7 @@ window.SX.sxInit(function () {
            state from the skin being left, not picker intent, so it
            does not ride along — the new skin boots bare and lands
            on Stager. */
-        window.location.href = "https://" + targetHost + pagePath;
+        window.location.href = "https://" + targetHost + pagePath + ((window.SX && typeof window.SX.sxAtlasFragment === "function") ? window.SX.sxAtlasFragment() : "");
         return;
       }
     }
@@ -164,6 +164,7 @@ window.SX.sxInit(function () {
     if (loader && typeof loader.load === "function") {
       loader.load(skin, skinName(item)).then(function () {
         markCurrent(skin);
+        if (window.SX && typeof window.SX.sxAtlasArrive === "function") window.SX.sxAtlasArrive(skin);
         /* Landing (Jason, 2026-12-20): an in-place skin pick lands
            on Stager too, same as a fresh boot into that skin. */
         if (typeof window.SX.sxOpenScout === "function") window.SX.sxOpenScout();
