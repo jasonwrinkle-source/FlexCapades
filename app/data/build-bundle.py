@@ -13,8 +13,8 @@ hosted/app-assets + hosted/data/skins + hosted/js mirrors, the
 slice-C hosted mirrors (hosted/data/citations from app/data/citations,
 hosted/images from app/images, hosted/assets/data from
 public_html/assets/data, and the legacy vendor dirs from app/vendor),
-and the
-qa/ mirrors (taxonomy-integration validates the qa skin copies). Generated outputs are
+and (when --with-qa or CAPADES_BUILD_QA=1 is set) the optional
+qa/ mirrors. Generated outputs are
 NOT tracked in git (see .gitignore) and must never be hand-edited;
 edit the source parts and re-run this. Packaging
 (packaging-scripts/package-deploy.py) runs this first and fails
@@ -24,11 +24,19 @@ output is tracked, and the canonical widget verbatim-once rule.
 Scene Sentinel: app/js/scene-sentinel/*.js parts are the source
 (room parts included); app/js/scene-sentinel.js is only their join.
 """
+import argparse
 import os
 import shutil
 import re
 import subprocess
 import sys
+
+_cli_parser = argparse.ArgumentParser(add_help=True, description="Build FlexCapades bundles and served mirrors.")
+_cli_parser.add_argument(
+    "--with-qa", action="store_true",
+    help="Also mirror generated bundles/assets into site-tree/public_html/qa/ (or set CAPADES_BUILD_QA=1)")
+_cli_args = _cli_parser.parse_args()
+BUILD_QA = bool(_cli_args.with_qa or os.environ.get("CAPADES_BUILD_QA") == "1")
 
 base_dir = os.path.dirname(__file__)
 src_dir = os.path.join(base_dir, "../js/modules")
@@ -297,18 +305,24 @@ def _inject_data(code, module_name):
         return f'window.__sxLazyTable("{fname}.{key}")'
     return re.sub(r'"@@DATA:([A-Za-z0-9_-]+)\.([A-Za-z0-9_$]+)@@"', repl, code)
 
-# Mirror destinations: create them unconditionally so a clean clone
-# with no generated outputs builds the full served tree, qa/ mirrors
-# included (taxonomy-integration.py validates qa/data/skins copies;
-# the whole qa/ tree is gitignored).
+# Mirror destinations: create hosted dirs unconditionally so a clean
+# clone with no generated outputs builds the full served tree. The
+# duplicate qa/ mirror tree (~46 MB) is opt-in via --with-qa or
+# CAPADES_BUILD_QA=1 (package-deploy-qa.sh passes --with-qa).
 _repo_root = os.path.abspath(os.path.join(base_dir, "../.."))
-for _d in ("site-tree/public_html/hosted/app-assets",
-           "site-tree/public_html/hosted/data/skins",
-           "site-tree/public_html/hosted/js",
-           "site-tree/public_html/qa/data/skins",
-           "site-tree/public_html/qa/app-assets",
-           "site-tree/public_html/qa/js",
-           "site-tree/public_html/qa/css"):
+_mirror_dirs = [
+    "site-tree/public_html/hosted/app-assets",
+    "site-tree/public_html/hosted/data/skins",
+    "site-tree/public_html/hosted/js",
+]
+if BUILD_QA:
+    _mirror_dirs += [
+        "site-tree/public_html/qa/data/skins",
+        "site-tree/public_html/qa/app-assets",
+        "site-tree/public_html/qa/js",
+        "site-tree/public_html/qa/css",
+    ]
+for _d in _mirror_dirs:
     os.makedirs(os.path.join(_repo_root, _d), exist_ok=True)
 
 print("[Bundle] Processing ES modules and bundling into data-bootstrap.js...")
@@ -1034,8 +1048,9 @@ with open(target_app, "w", encoding="utf-8", newline="\n") as out:
 target_app_assets = os.path.join(base_dir, "../../site-tree/public_html/hosted/app-assets/data-bootstrap.js")
 target_qa = os.path.join(base_dir, "../../site-tree/public_html/qa/data/data-bootstrap.js")
 target_qa_assets = os.path.join(base_dir, "../../site-tree/public_html/qa/app-assets/data-bootstrap.js")
+_bundle_sync_targets = [target_app_assets] + ([target_qa, target_qa_assets] if BUILD_QA else [])
 
-for th in [target_app_assets, target_qa, target_qa_assets]:
+for th in _bundle_sync_targets:
     if os.path.exists(os.path.dirname(th)):
         shutil.copyfile(target_app, th)
         print(f"[Bundle] Synced to {th}")
@@ -1051,7 +1066,7 @@ tables_text = "window.__SX_TABLES = Object.assign(window.__SX_TABLES || {}, " + 
 tables_app = os.path.join(base_dir, "sex-tables.js")
 with open(tables_app, "w", encoding="utf-8", newline="\n") as tf:
     tf.write(tables_text)
-for th in [target_app_assets, target_qa, target_qa_assets]:
+for th in _bundle_sync_targets:
     tables_th = os.path.join(os.path.dirname(th), "sex-tables.js")
     if os.path.exists(os.path.dirname(tables_th)):
         shutil.copyfile(tables_app, tables_th)
@@ -1062,7 +1077,7 @@ features_text = "/* --- TaxoPolemics / Flexcapades Feature Pack (lazy) --- */\n"
 features_app = os.path.join(base_dir, "data-features.js")
 with open(features_app, "w", encoding="utf-8", newline="\n") as ff:
     ff.write(features_text)
-for th in [target_app_assets, target_qa, target_qa_assets]:
+for th in _bundle_sync_targets:
     features_th = os.path.join(os.path.dirname(th), "data-features.js")
     if os.path.exists(os.path.dirname(features_th)):
         shutil.copyfile(features_app, features_th)
@@ -1084,7 +1099,7 @@ def _emit_pack(name, filename, chunks, extra_tables=None):
     pack_app = os.path.join(base_dir, filename)
     with open(pack_app, "w", encoding="utf-8", newline="\n") as pf:
         pf.write(text)
-    for th in [target_app_assets, target_qa, target_qa_assets]:
+    for th in _bundle_sync_targets:
         pack_th = os.path.join(os.path.dirname(th), filename)
         if os.path.exists(os.path.dirname(pack_th)):
             shutil.copyfile(pack_app, pack_th)
@@ -1097,7 +1112,7 @@ sentinel_text = "/* --- TaxoPolemics / Flexcapades Sentinel Pack (lazy) --- */\n
 sentinel_app = os.path.join(base_dir, "data-sentinel.js")
 with open(sentinel_app, "w", encoding="utf-8", newline="\n") as sf:
     sf.write(sentinel_text)
-for th in [target_app_assets, target_qa, target_qa_assets]:
+for th in _bundle_sync_targets:
     sentinel_th = os.path.join(os.path.dirname(th), "data-sentinel.js")
     if os.path.exists(os.path.dirname(sentinel_th)):
         shutil.copyfile(sentinel_app, sentinel_th)
@@ -1117,11 +1132,15 @@ if os.path.exists(template_app) and os.path.exists(os.path.dirname(template_app_
 
 embedded_comm_src = os.path.join(base_dir, "embedded-communities.js")
 if os.path.exists(embedded_comm_src):
-    for ec_dst in [
+    _ec_targets = [
         os.path.join(base_dir, "../../site-tree/public_html/hosted/app-assets/embedded-communities.js"),
-        os.path.join(base_dir, "../../site-tree/public_html/qa/data/embedded-communities.js"),
-        os.path.join(base_dir, "../../site-tree/public_html/qa/app-assets/embedded-communities.js"),
-    ]:
+    ]
+    if BUILD_QA:
+        _ec_targets += [
+            os.path.join(base_dir, "../../site-tree/public_html/qa/data/embedded-communities.js"),
+            os.path.join(base_dir, "../../site-tree/public_html/qa/app-assets/embedded-communities.js"),
+        ]
+    for ec_dst in _ec_targets:
         if os.path.exists(os.path.dirname(ec_dst)):
             shutil.copyfile(embedded_comm_src, ec_dst)
             print(f"[Bundle] Synced embedded-communities.js to {ec_dst}")
@@ -1152,20 +1171,26 @@ if os.path.isfile(css_builder):
     subprocess.run([sys.executable, css_builder], cwd=os.path.join(base_dir, "../.."), check=True)
 
 css_src = os.path.join(base_dir, "../css/app.css")
-for ch in [
+_css_targets = [
     os.path.join(base_dir, "../../site-tree/public_html/hosted/app-assets/app.css"),
-    os.path.join(base_dir, "../../site-tree/public_html/qa/css/app.css"),
-    os.path.join(base_dir, "../../site-tree/public_html/qa/app-assets/app.css")
-]:
+]
+if BUILD_QA:
+    _css_targets += [
+        os.path.join(base_dir, "../../site-tree/public_html/qa/css/app.css"),
+        os.path.join(base_dir, "../../site-tree/public_html/qa/app-assets/app.css"),
+    ]
+for ch in _css_targets:
     if os.path.exists(os.path.dirname(ch)) and os.path.exists(css_src):
         shutil.copyfile(css_src, ch)
         print(f"[Bundle] Synced app.css to {ch}")
 
-# Sync skin data files (app/data/skins/*.json) to hosted/data/skins/ and qa/data/skins/
+# Sync skin data files (app/data/skins/*.json) to hosted/data/skins/ (and qa/data/skins/ with --with-qa)
 # BEFORE running build_docs_skin.py so docs-skin.js reads the latest skin JSONs.
 skins_src_dir = os.path.join(base_dir, "skins")
-for skins_dst in [os.path.join(base_dir, "../../site-tree/public_html/hosted/data/skins"),
-                  os.path.join(base_dir, "../../site-tree/public_html/qa/data/skins")]:
+_skins_targets = [os.path.join(base_dir, "../../site-tree/public_html/hosted/data/skins")]
+if BUILD_QA:
+    _skins_targets.append(os.path.join(base_dir, "../../site-tree/public_html/qa/data/skins"))
+for skins_dst in _skins_targets:
     if os.path.exists(skins_src_dir) and os.path.exists(os.path.dirname(skins_dst)):
         os.makedirs(skins_dst, exist_ok=True)
         for sf in os.listdir(skins_src_dir):
@@ -1204,9 +1229,12 @@ for f in shell_js:
     src_f = os.path.join(js_src_dir, f)
     dst_dirs = [
         os.path.join(base_dir, "../../site-tree/public_html/hosted/app-assets"),
-        os.path.join(base_dir, "../../site-tree/public_html/qa/js"),
-        os.path.join(base_dir, "../../site-tree/public_html/qa/app-assets")
     ]
+    if BUILD_QA:
+        dst_dirs += [
+            os.path.join(base_dir, "../../site-tree/public_html/qa/js"),
+            os.path.join(base_dir, "../../site-tree/public_html/qa/app-assets"),
+        ]
     if f == "docs-skin.js":
         dst_dirs.append(os.path.join(base_dir, "../../site-tree/public_html/hosted/js"))
     for dst_dir in dst_dirs:
@@ -1223,10 +1251,13 @@ if os.path.isfile(html_builder):
 
 # pitch-pitcher-bank.js source lives in app/data (not app/js).
 _bank_src = os.path.join(base_dir, "pitch-pitcher-bank.js")
-for _bank_dst in [
+_bank_targets = [
     os.path.join(base_dir, "../../site-tree/public_html/hosted/app-assets/pitch-pitcher-bank.js"),
-    os.path.join(base_dir, "../../site-tree/public_html/qa/app-assets/pitch-pitcher-bank.js"),
-]:
+]
+if BUILD_QA:
+    _bank_targets.append(
+        os.path.join(base_dir, "../../site-tree/public_html/qa/app-assets/pitch-pitcher-bank.js"))
+for _bank_dst in _bank_targets:
     if os.path.exists(os.path.dirname(_bank_dst)):
         shutil.copyfile(_bank_src, _bank_dst)
         print(f"[Bundle] Synced pitch-pitcher-bank.js to {_bank_dst}")
@@ -1291,9 +1322,10 @@ _public_html = os.path.join(base_dir, "../../site-tree/public_html")
 _sync_mirror_dir(os.path.join(base_dir, "citations"),
                  os.path.join(_public_html, "hosted/data/citations"),
                  "data/citations/ to hosted/data/citations/")
-_sync_mirror_dir(os.path.join(base_dir, "citations"),
-                 os.path.join(_public_html, "qa/data/citations"),
-                 "data/citations/ to qa/data/citations/")
+if BUILD_QA:
+    _sync_mirror_dir(os.path.join(base_dir, "citations"),
+                     os.path.join(_public_html, "qa/data/citations"),
+                     "data/citations/ to qa/data/citations/")
 # Hosted images: flyer/faq/picker link /hosted/images/...; app/images
 # is the canonical source (the 59 emblems/QRs that lived only under
 # hosted/images moved into app/images in the same landing).
@@ -1383,11 +1415,15 @@ print(f"[Bundle] Wrote hosted/app-assets/version-manifest.json (build {_build_nu
 for data_name in ["alias-tables.json", "topic-descriptions.json", "fetlife-import.json"]:
     data_src = os.path.join(base_dir, data_name)
     if os.path.exists(data_src):
-        for data_dst in [
+        _data_targets = [
             os.path.join(base_dir, "../../site-tree/public_html/hosted/app-assets", data_name),
-            os.path.join(base_dir, "../../site-tree/public_html/qa/data", data_name),
-            os.path.join(base_dir, "../../site-tree/public_html/qa/app-assets", data_name),
-        ]:
+        ]
+        if BUILD_QA:
+            _data_targets += [
+                os.path.join(base_dir, "../../site-tree/public_html/qa/data", data_name),
+                os.path.join(base_dir, "../../site-tree/public_html/qa/app-assets", data_name),
+            ]
+        for data_dst in _data_targets:
             if os.path.exists(os.path.dirname(data_dst)):
                 shutil.copyfile(data_src, data_dst)
                 print(f"[Bundle] Synced {data_name} to {data_dst}")

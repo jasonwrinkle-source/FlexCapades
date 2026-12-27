@@ -227,6 +227,14 @@ def stage_app_assets(staged_hosted_dir, src_app_html, build_num):
     with open(dest_app_html, "w", encoding="utf-8", newline="\n") as f:
         f.write(html)
 
+    # Stamp build markers on the staged app.html copy only so tracked
+    # source HTML files stay clean unless --stamp-sources is requested.
+    run_command([sys.executable, BUMP_SCRIPT, build_num, "release", dest_app_html])
+    _, staged_build = parse_build_marker(dest_app_html)
+    if staged_build != build_num:
+        raise RuntimeError(
+            f"Staged app.html build stamp mismatch: got {staged_build}, want {build_num}")
+
     # Stamp ?v= on all local assets
     run_command([sys.executable, STAMP_SCRIPT, build_num, dest_app_html])
 
@@ -521,6 +529,14 @@ def package_all(build_num, out_tar_path, src_app_html):
             os.path.join(guide_work, "guide-assets"),
             os.path.join(hosted_dir, "guide-assets"))
 
+        print("7b. Stamping staged Gate, Quickstart, and Companion build markers...")
+        run_command([
+            sys.executable, BUMP_SCRIPT, build_num, "release",
+            os.path.join(hosted_dir, "gate.html"),
+            os.path.join(hosted_dir, "quickstart.html"),
+            os.path.join(hosted_dir, "companion.html"),
+        ])
+
         print("8. Bundling release pipeline scripts...")
         pipeline_dir = os.path.join(staged_pkg, "capades.io", "pipeline")
         os.makedirs(pipeline_dir, exist_ok=True)
@@ -554,6 +570,13 @@ def package_all(build_num, out_tar_path, src_app_html):
         indaba_dest = os.path.join(
             staged_pkg, "capades.io", "public_html", "indaba")
         shutil.copytree(indaba_src, indaba_dest, symlinks=True)
+        # Sync MetaIndaba shell questions on the staged copy so tracked
+        # site-tree/indaba.capades.io/data/metaindabacapades.json stays untouched.
+        out = run_command([
+            sys.executable, METAINDABA_SHELL_SYNC,
+            "--out", os.path.join(indaba_dest, "data", "metaindabacapades.json"),
+        ])
+        print("    " + out.strip().splitlines()[-1] if out.strip() else "    [MetaIndabaShell] OK")
 
         print("8c. Staging AI key broker tree...")
         # ai-keys.capades.io docroot is capades.io/public_html/ai-keys
@@ -1154,6 +1177,8 @@ def verify_all_tarball(tar_path, build_num):
         app_html = f_app.read().decode("utf-8")
         if f"Build {build_num}" not in app_html:
             raise AssertionError(f"app.html lacks expected build marker Build {build_num}")
+        if f'content="{build_num}" name="sexcapades-build"' not in app_html:
+            raise AssertionError(f"app.html lacks sexcapades-build meta for {build_num}")
         _verify_app_html_assets(app_html, build_num)
 
         # Check version manifest
@@ -1252,13 +1277,21 @@ def verify_all_tarball(tar_path, build_num):
         if "showGuidePage" not in guide_js:
             raise AssertionError("guide.js lacks showGuidePage")
 
+        gate_html = tar.extractfile("capades.io/public_html/hosted/gate.html").read().decode("utf-8")
+        if f"Build {build_num}" not in gate_html:
+            raise AssertionError(f"gate.html lacks expected build marker Build {build_num}")
+
         qs_html = tar.extractfile("capades.io/public_html/hosted/quickstart.html").read().decode("utf-8")
         if "#app/scan" not in qs_html:
             raise AssertionError("quickstart.html lost #app/scan")
+        if f"Build {build_num}" not in qs_html:
+            raise AssertionError(f"quickstart.html lacks expected build marker Build {build_num}")
 
         guide_html = tar.extractfile("capades.io/public_html/hosted/companion.html").read().decode("utf-8")
         if "sexcapades_age_verified" not in guide_html:
             raise AssertionError("companion.html lost sexcapades_age_verified check")
+        if f"Build {build_num}" not in guide_html:
+            raise AssertionError(f"companion.html lacks expected build marker Build {build_num}")
 
         # Linked-asset gate: no packaged page may link a css/js the
         # tar does not carry (asset-merge regression guard).
@@ -1305,6 +1338,10 @@ def main():
                         help="Path to the capades-skins checkout for the skin-sync "
                              "gate (or set CAPADES_SKINS_REPO); gate fails loudly "
                              "if no sibling checkout can be found")
+    parser.add_argument("--stamp-sources", action="store_true",
+                        help="Also mutate tracked source HTML files in-place via "
+                             "bump-build.py (default: stamp staged copies only so "
+                             "git working tree stays clean)")
     args = parser.parse_args()
 
     ts = args.timestamp or get_default_timestamp()
@@ -1340,17 +1377,22 @@ def main():
         out = run_command(cmd)
         print("    " + out.strip().splitlines()[-1] if out.strip() else "    [SkinSync] OK")
 
-    # Jason 2026-12-16: the indaba.capades.io MetaIndaba shell tracks the
-    # app skin's questions automatically — regenerate before staging so a
-    # package can never ship a drifted shell.
-    print("1.6. Syncing MetaIndaba shell questions from the app skin...")
-    out = run_command([sys.executable, METAINDABA_SHELL_SYNC])
-    print("    " + out.strip().splitlines()[-1] if out.strip() else "    [MetaIndabaShell] OK")
+    if args.stamp_sources:
+        # Legacy in-place mode: sync MetaIndaba shell and bump tracked HTML sources.
+        print("1.6. Syncing MetaIndaba shell questions from the app skin (in-place)...")
+        out = run_command([sys.executable, METAINDABA_SHELL_SYNC])
+        print("    " + out.strip().splitlines()[-1] if out.strip() else "    [MetaIndabaShell] OK")
 
-    print(f"2. Bumping build to timestamp: {ts}...")
-    run_command([sys.executable, BUMP_SCRIPT, ts])
+        print(f"2. Bumping build in tracked sources to timestamp: {ts}...")
+        run_command([sys.executable, BUMP_SCRIPT, ts])
+        _, build_num = parse_build_marker(args.src)
+    else:
+        if not re.match(r"^\d{4}-\d{2}-\d{2}_\d{4}$", ts):
+            raise ValueError(
+                f"Invalid build timestamp {ts!r}; expected YYYY-MM-DD_HHMM")
+        build_num = ts
+        print(f"2. Staging-only build stamp: {build_num} (tracked sources left untouched)")
 
-    _, build_num = parse_build_marker(args.src)
     print(f"Target Build Number: {build_num}")
 
     if args.mode == "app":
