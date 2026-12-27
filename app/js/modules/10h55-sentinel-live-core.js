@@ -63,6 +63,7 @@
         var ownProfileIdentity = deps.ownProfileIdentity;
         var pairwiseKey = deps.pairwiseKey;
         var parseFragment = deps.parseFragment;
+        var persistActiveRoom = deps.persistActiveRoom;
         var postDoorState = deps.postDoorState;
         var postJoin = deps.postJoin;
         var profileUuidFor = deps.profileUuidFor || function (pid) {
@@ -653,8 +654,30 @@
         s.roomProfilePid = hostCanRate ? hostPid : null;
         s.hostProfilePid = hostCanRate ? hostPid : null;
         if (hostCanRate && hostName) s.name = hostName;
-        s.me = seatIdFor("host", s.code, hostCanRate ? { uuid: hostUuid, pid: hostPid } : null).id;
+        function rememberHostSeat(seatId) {
+            if (!seatId || !/^host-[A-Za-z0-9-]+$/.test(seatId)) return;
+            try {
+                if (typeof sxLocalStore === "function") {
+                    var ls = sxLocalStore();
+                    var rawSeats = ls.get("sxRoomSeats");
+                    var seats = rawSeats ? JSON.parse(rawSeats) : {};
+                    if (!seats || typeof seats !== "object") seats = {};
+                    seats[s.code + "|host"] = seatId;
+                    ls.set("sxRoomSeats", JSON.stringify(seats));
+                    var rawAct = ls.get("sxActiveRoom.v1");
+                    var act = rawAct ? JSON.parse(rawAct) : null;
+                    if (act && act.code === s.code) {
+                        act.seatId = seatId;
+                        ls.set("sxActiveRoom.v1", JSON.stringify(act));
+                    }
+                }
+            } catch (e) { /* storage optional in unit tests */ }
+        }
+        var savedHostSeat = (rec && typeof rec.seatId === "string" &&
+            /^host-[A-Za-z0-9-]+$/.test(rec.seatId)) ? rec.seatId : null;
+        s.me = savedHostSeat || seatIdFor("host", s.code, hostCanRate ? { uuid: hostUuid, pid: hostPid } : null).id;
         s.hostId = s.me;
+        rememberHostSeat(s.me);
         var attempt = 0;
         /* The relay has lost this room (expired, or the opening
            info/door posts never landed): the host re-registers
@@ -695,6 +718,7 @@
         }
         function tryRestore() {
             attempt++;
+            var restoredEnv = null;
             return keyFromPhrase(rec.phrase, s.code).then(function (key) {
                 s.key = key;
                 return relay({ action: "poll", room: s.code, me: s.me,
@@ -713,10 +737,29 @@
                 var env = infoEnvs[infoEnvs.length - 1] ||
                     doorEnvs[doorEnvs.length - 1];
                 if (!env) return healLostRoom(res.last || 0);
+                restoredEnv = env;
                 s.lastSeen = res.last || 0;
                 return open(s.key, env);
             }).then(function (info) {
                 if (info) {
+                    /* Self-heal host seat drift (m119): if an older
+                       build persisted no seatId or drifted on refresh,
+                       reclaim the live room's authoritative host-*
+                       seat from info.hostAssignment or the relay-
+                       authenticated info/door sender before posting
+                       control envelopes. */
+                    var liveHostSeat = (info.hostAssignment &&
+                        typeof info.hostAssignment.hostSeatId === "string" &&
+                        /^host-[A-Za-z0-9-]+$/.test(info.hostAssignment.hostSeatId))
+                        ? info.hostAssignment.hostSeatId
+                        : (restoredEnv && typeof restoredEnv.from === "string" &&
+                            /^host-[A-Za-z0-9-]+$/.test(restoredEnv.from)
+                            ? restoredEnv.from : null);
+                    if (liveHostSeat && liveHostSeat !== s.me) {
+                        s.me = liveHostSeat;
+                        s.hostId = liveHostSeat;
+                        rememberHostSeat(liveHostSeat);
+                    }
                     s.info = info.door ? (s.info || {}) : info;
                     s.agenda = info.agenda ?
                         normalizeAgenda(info.agenda) : null;
@@ -737,10 +780,29 @@
                 s.info.hostConsoleOnly = !s.ratingParticipation;
                 s.info.questions = s.questions;
                 s.info.agenda = s.agenda;
+                if (!s.info.voiceScope) {
+                    s.info.voiceScope = (ui._voiceTransport === "discord" ||
+                        ui._voiceTransport === "livekit")
+                        ? ui._voiceTransport : "local";
+                }
+                if (!s.info.hostAssignment) {
+                    s.info.hostAssignment = s.hostAssignment || {
+                        hostSeatId: s.me, cohostSeatIds: [], seq: 1
+                    };
+                }
+                if (!s.hostAssignment) {
+                    s.hostAssignment = cloneJson(s.info.hostAssignment);
+                }
                 s.share = defaultShareConsent();
                 s.veil = false;
                 s.onNewAdmitted = function () { sendShareSnapshot(s); };
                 ui.session = s;
+                if (typeof persistActiveRoom === "function") {
+                    persistActiveRoom({ code: s.code, role: "host",
+                        seatId: s.me, phrase: rec.phrase, name: s.name,
+                        profilePid: s.roomProfilePid || null,
+                        consoleOnly: !s.ratingParticipation });
+                }
                 s.onChange = renderLive;
                 s.onError = function (m) { status(m, true); };
                 var self = s.member(s.me);

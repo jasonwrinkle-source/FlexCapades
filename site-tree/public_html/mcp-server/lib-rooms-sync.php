@@ -800,7 +800,8 @@ function cap_speech_sync_state(array $room): array {
    stable client_id; optional verbatim line spoken as written.
    Room is stamped from the binding, never caller-supplied. */
 function cap_director_steer(string $roomCode, string $scope,
-        array $notes, string $verbatim, string $clientId): array {
+        array $notes, string $verbatim, string $clientId,
+        ?string $altRoomCode = null): array {
     if (!class_exists('SQLite3')) {
         return ['ok' => false, 'error' => 'voice store unavailable'];
     }
@@ -828,15 +829,22 @@ function cap_director_steer(string $roomCode, string $scope,
     if ($asgCols && !in_array('updated_ms', $asgCols, true))
         $db->exec('ALTER TABLE voice_assignments'
             . ' ADD COLUMN updated_ms INTEGER');
-    $stmt = $db->prepare('SELECT assignment_id, director_json
-        FROM voice_assignments WHERE room = :room AND scope = :scope
+    $primaryRoom = trim($roomCode);
+    $fallbackRoom = trim((string)($altRoomCode ?? ''));
+    if ($fallbackRoom === $primaryRoom) $fallbackRoom = '';
+    $stmt = $db->prepare('SELECT assignment_id, room, director_json
+        FROM voice_assignments
+        WHERE (room = :room OR (:alt != \'\' AND room = :alt))
+        AND scope = :scope
         AND status != \'cancelled\' AND expires_at > :now');
-    $stmt->bindValue(':room', $roomCode, SQLITE3_TEXT);
+    $stmt->bindValue(':room', $primaryRoom, SQLITE3_TEXT);
+    $stmt->bindValue(':alt', $fallbackRoom, SQLITE3_TEXT);
     $stmt->bindValue(':scope', $scope, SQLITE3_TEXT);
     $stmt->bindValue(':now', $now, SQLITE3_INTEGER);
     $res = $stmt->execute();
-    $updated = 0; $deduped = false; $queued = 0;
+    $updated = 0; $deduped = false; $queued = 0; $matchedRoom = $primaryRoom;
     while ($row = $res->fetchArray(SQLITE3_ASSOC)) {
+        if (!empty($row['room'])) $matchedRoom = (string)$row['room'];
         $director = json_decode($row['director_json'] ?? '{}', true);
         if (!is_array($director)) $director = [];
         $seen = is_array($director['seen_client_ids'] ?? null)
@@ -920,7 +928,7 @@ function cap_director_steer(string $roomCode, string $scope,
             'error' => 'no live Sage assignment for this room/scope'];
     }
     return ['ok' => true, 'updated' => $updated, 'deduped' => $deduped,
-        'queued_notes' => $queued, 'room' => $roomCode, 'scope' => $scope];
+        'queued_notes' => $queued, 'room' => $matchedRoom, 'scope' => $scope];
 }
 
 
@@ -933,7 +941,7 @@ function cap_director_steer(string $roomCode, string $scope,
    with reason, never accept-then-silently-reject (the old host
    bridge rejected discord-selected-livekit-bridge-off). */
 function cap_discord_speech_queue(string $roomCode, string $scope,
-        string $text, string $clientId): array {
+        string $text, string $clientId, ?string $altRoomCode = null): array {
     if (!class_exists('SQLite3')) {
         return ['ok' => false, 'error' => 'voice store unavailable'];
     }
@@ -957,18 +965,25 @@ function cap_discord_speech_queue(string $roomCode, string $scope,
         $db->exec('ALTER TABLE voice_assignments'
             . ' ADD COLUMN updated_ms INTEGER');
     $hasTransport = in_array('transport', $cols, true);
-    $stmt = $db->prepare('SELECT assignment_id, director_json'
+    $primaryRoom = trim($roomCode);
+    $fallbackRoom = trim((string)($altRoomCode ?? ''));
+    if ($fallbackRoom === $primaryRoom) $fallbackRoom = '';
+    $stmt = $db->prepare('SELECT assignment_id, room, director_json'
         . ($hasTransport ? ', transport' : '')
-        . ' FROM voice_assignments WHERE room = :room AND scope = :scope'
+        . ' FROM voice_assignments'
+        . ' WHERE (room = :room OR (:alt != \'\' AND room = :alt))'
+        . ' AND scope = :scope'
         . ' AND status != \'cancelled\' AND expires_at > :now');
-    $stmt->bindValue(':room', $roomCode, SQLITE3_TEXT);
+    $stmt->bindValue(':room', $primaryRoom, SQLITE3_TEXT);
+    $stmt->bindValue(':alt', $fallbackRoom, SQLITE3_TEXT);
     $stmt->bindValue(':scope', $scope, SQLITE3_TEXT);
     $stmt->bindValue(':now', $now, SQLITE3_INTEGER);
     $res = $stmt->execute();
-    $updated = 0; $deduped = false;
+    $updated = 0; $deduped = false; $matchedRoom = $primaryRoom;
     while ($row = $res->fetchArray(SQLITE3_ASSOC)) {
         if ($hasTransport && ($row['transport'] ?? 'livekit') !== 'discord')
             continue;
+        if (!empty($row['room'])) $matchedRoom = (string)$row['room'];
         $director = json_decode($row['director_json'] ?? '{}', true);
         if (!is_array($director)) $director = [];
         $queue = is_array($director['speech_queue'] ?? null)
@@ -1000,7 +1015,8 @@ function cap_discord_speech_queue(string $roomCode, string $scope,
         return ['ok' => false, 'error' =>
             'no live discord assignment for this room (local bot not claimed)'];
     }
-    return ['ok' => true, 'updated' => $updated, 'deduped' => $deduped];
+    return ['ok' => true, 'updated' => $updated, 'deduped' => $deduped,
+        'room' => $matchedRoom];
 }
 
 /* Tabletop first slice (Jason kickoff 2026-12-19): private panels,

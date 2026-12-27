@@ -713,6 +713,16 @@ function tool_answer_private_ask(string $name, array $args, array $auth): array 
     ];
 }
 
+/* Voice assignments in voice_lane.db are keyed by the live
+   relay room code (4-char join code, e.g. HGFG), whereas MCP
+   rooms also carry a distinct 6-char room_code (e.g. WX5TKW).
+   Prefer relay_room with room_code as fallback (m116-m118). */
+function cap_voice_room_code(array $room): string {
+    $relay = trim((string)($room['relay_room'] ?? ''));
+    if ($relay !== '') return $relay;
+    return trim((string)($room['room_code'] ?? ''));
+}
+
 function tool_speak_to_room(string $name, array $args, array $auth): array {
     if (empty($args['room_binding'])) {
         throw new RuntimeException('speak_to_room needs the room_binding from bind_room');
@@ -738,9 +748,14 @@ function tool_speak_to_room(string $name, array $args, array $auth): array {
     if ($scope === 'discord') {
         /* Jason correction 2026-12-26: route via his local
            Discord bot speech queue, not the host LiveKit bridge
-           (which rejected discord-selected-livekit-bridge-off). */
+           (which rejected discord-selected-livekit-bridge-off).
+           Keyed by relay_room (4-char voice room) with room_code
+           as fallback (m116-m118). */
+        $voiceRoom = cap_voice_room_code($room);
+        $mcpCode = trim((string)($room['room_code'] ?? ''));
         $queued = cap_discord_speech_queue(
-            (string)$room['room_code'], 'whole', $text, $clientId);
+            $voiceRoom, 'whole', $text, $clientId,
+            $mcpCode !== $voiceRoom ? $mcpCode : null);
         if (empty($queued['ok'])) {
             throw new RuntimeException('voice_scope is discord but speak_to_room could not route to the local Discord bot: '
                 . ($queued['error'] ?? 'unknown')
@@ -806,8 +821,11 @@ function tool_director_steer(string $name, array $args, array $auth): array {
     if ($notes === [] && $verbatim === '') {
         throw new RuntimeException('director_steer needs steering notes and/or a verbatim line');
     }
-    $out = cap_director_steer((string)$room['room_code'], $scope,
-        array_slice($notes, -10), mb_substr($verbatim, 0, 600), $clientId);
+    $voiceRoom = cap_voice_room_code($room);
+    $mcpCode = trim((string)($room['room_code'] ?? ''));
+    $out = cap_director_steer($voiceRoom, $scope,
+        array_slice($notes, -10), mb_substr($verbatim, 0, 600), $clientId,
+        $mcpCode !== $voiceRoom ? $mcpCode : null);
     if (empty($out['ok'])) throw new RuntimeException($out['error']);
     return [
         'content' => [['type' => 'text',

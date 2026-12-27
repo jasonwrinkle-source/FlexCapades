@@ -412,6 +412,7 @@
         try { var _rec = JSON.parse(sxLocalStore().get("sxActiveRoom.v1") || "null");
             if (_rec && _rec.code === s.code) { _rec.consoleOnly = !on;
                 _rec.profilePid = on ? (s.roomProfilePid || _rec.profilePid || null) : null;
+                if (!_rec.seatId && s.me) _rec.seatId = s.me;
                 sxLocalStore().set("sxActiveRoom.v1", JSON.stringify(_rec)); } } catch (e) {}
         if (!on) {
             s.roomProfilePid = null;
