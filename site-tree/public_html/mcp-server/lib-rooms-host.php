@@ -92,6 +92,10 @@ function cap_room_create(array $body): void {
             'current_focus' => null, 'current_reasons' => null,
             'config' => $initialConfig, 'config_seq' => 0, 'config_client_seq' => 0,
             'breakout' => $breakout, 'relay_room' => $relayRoom,
+            'ever_breakout' => $breakout !== null,
+            'ever_private_mode' => in_array(
+                $initialConfig['reply_mode'] ?? null,
+                ['confidant', 'companion'], true),
             'facilitator' => null, 'facilitator_generation' => 0,
         ];
         $store['rooms'][$room['room_id']] = $room;
@@ -919,6 +923,7 @@ function cap_room_host_action(string $action, array $body): void {
         if ($action === 'host_flow_ledger') return cap_host_flow_ledger($store, $room, $roomId, $body);
         if ($action === 'host_breakout_decision') return cap_host_breakout_decision($store, $room, $roomId, $body);
         if ($action === 'host_carryover') return cap_host_carryover($store, $room, $roomId, $body);
+        if ($action === 'host_session_consent_open') return cap_host_session_consent_open($store, $room, $roomId, $body);
         if ($action === 'host_session_publish') return cap_host_session_publish($store, $room, $roomId, $body);
         if ($action === 'host_session_revoke') return cap_host_session_revoke($store, $room, $roomId, $body);
         if ($action === 'host_floor') return cap_host_floor($store, $room, $roomId, $body);
@@ -998,10 +1003,38 @@ function cap_handle_room(array $body): void {
         cap_send_json($code, $r); return;
     }
 
-    if (in_array($action, ['poll', 'ack', 'close', 'host_focus', 'host_comment', 'host_private_ask', 'host_lost_signal', 'host_pulse_signal', 'host_flow_ledger', 'host_breakout_decision', 'host_carryover', 'host_session_publish', 'host_session_revoke', 'host_floor', 'host_rating_state', 'host_ghost_state', 'host_config', 'host_tabletop_response', 'host_conversational_counters', 'host_skin_switch', 'host_profile', 'host_disconnect_facilitator'], true)) { cap_room_host_action($action, $body); return; }
+    if ($action === 'session_consent_tap') {
+        $r = cap_store_update('rooms', function (array &$store) use ($body) {
+            cap_prune_rooms($store);
+            return cap_session_consent_tap($store, $body);
+        });
+        $code = $r['_code'] ?? 200; unset($r['_code']);
+        cap_send_json($code, $r); return;
+    }
+    if ($action === 'session_withdraw') {
+        /* Participant withdraw, direct from their device. */
+        $ok = is_string($body['map'] ?? null)
+            && is_string($body['hash'] ?? null)
+            && is_string($body['seat_id'] ?? null)
+            && is_string($body['withdraw_secret'] ?? null)
+            && cap_session_withdraw($body['map'],
+                $body['hash'], $body['seat_id'],
+                $body['withdraw_secret']);
+        cap_send_json($ok ? 200 : 404,
+            $ok ? ['withdrawn' => true]
+                : ['error' => 'not_found']);
+        return;
+    }
+    if ($action === 'session_consent_status') {
+        $r = cap_session_consent_status(
+            cap_store_read('rooms'), $body);
+        $code = $r['_code'] ?? 200; unset($r['_code']);
+        cap_send_json($code, $r); return;
+    }
+    if (in_array($action, ['poll', 'ack', 'close', 'host_focus', 'host_comment', 'host_private_ask', 'host_lost_signal', 'host_pulse_signal', 'host_flow_ledger', 'host_breakout_decision', 'host_carryover', 'host_session_consent_open', 'host_session_publish', 'host_session_revoke', 'host_floor', 'host_rating_state', 'host_ghost_state', 'host_config', 'host_tabletop_response', 'host_conversational_counters', 'host_skin_switch', 'host_profile', 'host_disconnect_facilitator'], true)) { cap_room_host_action($action, $body); return; }
 
     cap_send_json(400, ['error' => 'invalid_action',
-        'error_description' => 'action must be create, poll, ack, host_focus, host_comment, host_private_ask, host_lost_signal, host_pulse_signal, host_flow_ledger, host_breakout_decision, host_carryover, host_session_publish, host_session_revoke, host_floor, host_rating_state, host_ghost_state, host_config, host_tabletop_response, host_conversational_counters, host_skin_switch, host_profile, host_disconnect_facilitator or close']);
+        'error_description' => 'action must be create, poll, ack, host_focus, host_comment, host_private_ask, host_lost_signal, host_pulse_signal, host_flow_ledger, host_breakout_decision, host_carryover, host_session_consent_open, host_session_publish, host_session_revoke, session_consent_tap, session_consent_status, host_floor, host_rating_state, host_ghost_state, host_config, host_tabletop_response, host_conversational_counters, host_skin_switch, host_profile, host_disconnect_facilitator or close']);
 }
 
 function cap_room_by_code(array $store, string $code): ?array {

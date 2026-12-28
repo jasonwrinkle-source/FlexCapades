@@ -1197,7 +1197,7 @@
                     t.getAttribute("data-doorbell-sig") || "dismissed";
                 renderLive(true);
             }],
-            ["[data-conv-misheard],[data-conv-private-channel],[data-conv-mode],[data-conv-changed],[data-conv-carryover-save],[data-conv-carryover-open],[data-conv-follow],[data-conv-charter-confirm],[data-conv-charter-clear],[data-conv-captions-toggle],[data-conv-evidence-btn],[data-conv-decided-set],[data-conv-propose-close],[data-conv-close-confirm],[data-conv-close-decline],[data-conv-session-publish],[data-conv-session-revoke],[data-group-repair-step],[data-group-repair-let-go]", function (ev, t) {
+            ["[data-conv-misheard],[data-conv-private-channel],[data-conv-mode],[data-conv-changed],[data-conv-carryover-save],[data-conv-carryover-open],[data-conv-follow],[data-conv-charter-confirm],[data-conv-charter-clear],[data-conv-captions-toggle],[data-conv-evidence-btn],[data-conv-decided-set],[data-conv-propose-close],[data-conv-close-confirm],[data-conv-close-decline],[data-conv-session-publish],[data-conv-session-revoke],[data-conv-session-consent-open],[data-conv-session-check],[data-conv-session-consent-tap],[data-conv-session-decline],[data-conv-session-withdraw],[data-group-repair-step],[data-group-repair-let-go]", function (ev, t) {
                 var convAction = t.hasAttribute("data-conv-misheard") ? "misheard"
                     : t.hasAttribute("data-conv-private-channel") ? "private-channel"
                     : t.hasAttribute("data-conv-mode") ? "mode"
@@ -1215,6 +1215,11 @@
                     : t.hasAttribute("data-conv-close-decline") ? "close-decline"
                     : t.hasAttribute("data-conv-session-publish") ? "session-publish"
                     : t.hasAttribute("data-conv-session-revoke") ? "session-revoke"
+                    : t.hasAttribute("data-conv-session-consent-open") ? "session-consent-open"
+                    : t.hasAttribute("data-conv-session-check") ? "session-check"
+                    : t.hasAttribute("data-conv-session-consent-tap") ? "session-consent-tap"
+                    : t.hasAttribute("data-conv-session-decline") ? "session-decline"
+                    : t.hasAttribute("data-conv-session-withdraw") ? "session-withdraw"
                     : t.hasAttribute("data-group-repair-step") ? "repair-step"
                     : "repair-let-go";
                 if (typeof window !== "undefined" && window.SX &&

@@ -424,6 +424,12 @@ function cap_apply_config_to_room(array &$room, array $config): void {
     }
     $previousScope = cap_room_voice_scope($room);
     $room['config'] = array_merge($current, $config);
+    if (in_array($room['config']['reply_mode'] ?? null,
+            ['confidant', 'companion'], true)) {
+        /* Ever-private: shareable publish stays blocked
+           even after coercion back to everyday. */
+        $room['ever_private_mode'] = true;
+    }
     $room['config_revision'] = (int)($room['config_revision'] ?? 0) + 1;
     $newScope = cap_room_voice_scope($room);
     if ($newScope !== $previousScope) {

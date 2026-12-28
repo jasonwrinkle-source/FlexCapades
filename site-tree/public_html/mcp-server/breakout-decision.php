@@ -159,6 +159,9 @@ function cap_host_breakout_decision(array &$store, array $room,
         'decision' => cap_bd_decision($raw['decision'] ?? null),
         'seq' => (int)($raw['seq'] ?? 0), 'at' => gmdate('c')];
     $store['rooms'][$roomId]['breakout_decision'] = $state;
+    /* A breakout ran in this room: shareable publish stays
+       blocked after reconvening. */
+    $store['rooms'][$roomId]['ever_breakout'] = true;
     return ['breakout_decision' => cap_breakout_decision_state(
         $store['rooms'][$roomId])];
 }

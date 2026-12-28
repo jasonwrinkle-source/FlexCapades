@@ -12,14 +12,20 @@
    every rule fail-closed. This module is the first gate,
    never the only one.
 
-   Privacy law, same as the server:
-   - Explicit host opt-in, and every NAMED participant needs
-     an explicit publish-consent flag. Anyone without one is
-     left unnamed and appears only in the server-derived
-     aggregate others count. The host is always named.
+   Privacy law, same as the server (hardened 2026-12-27):
+   - Explicit host opt-in, and every NAMED non-host
+     participant taps consent on their own device for the
+     exact preview (server ledger bound to the preview
+     hash). The host cannot tick consent for anyone. Anyone
+     who has not tapped, or declined, stays unnamed in the
+     aggregate. The host is always named.
    - Veiled and console-only seats are never candidates for
      naming; veiled people are never counted anywhere.
-   - Confidant/companion and the adult map never publish.
+   - Confidant/companion — current or EVER — breakouts
+     (current or ever), and the adult map never publish.
+   - Pages live at most 30 days. Each consenting
+     participant's device keeps a withdraw secret that
+     takes the page down without the host.
    - Content is the close-out allowlist only: common ground,
      open question, agreements, commitments, parked
      questions, playback beats. No transcript, no ratings,
@@ -96,6 +102,18 @@ function () {
             return "Confidant/companion sessions are private "
                 + "and never publish.";
         }
+        if (s.everPrivateMode || s.ever_private_mode) {
+            return "This room ran confidant/companion "
+                + "earlier; a session shaped in a private "
+                + "mode never publishes, even after "
+                + "switching to everyday.";
+        }
+        if (s.everBreakout || s.ever_breakout
+                || s.breakout) {
+            return "This room ran a breakout; subgroup talk "
+                + "was not whole-room talk, so it never "
+                + "publishes, even after reconvening.";
+        }
         return null;
     }
 
@@ -137,11 +155,66 @@ function () {
         return beats;
     }
 
-    /* Build the host_session_publish payload, or refuse with
-       a plain-words reason. opts: {skin, mapTitle, title,
-       hostOptIn, consent: {seatId: true}, namedIds: [seatId]
-       (default: every candidate), closeout, beats,
-       commonGround, openQuestion, ttlDays}. */
+    /* Every publishable item, for the exact-preview UI:
+       the host toggles items off before opening the consent
+       request, and participants consent to what remains —
+       nothing else can ride along. */
+    function previewItems(s, opts) {
+        opts = opts || {};
+        var co = opts.closeout || {};
+        var items = [];
+        function add(section, label, list) {
+            cleanList(list, MAX_ITEMS, MAX_TEXT)
+                .forEach(function (t, i) {
+                    items.push({ id: section + ":" + i,
+                        section: section, label: label,
+                        text: t });
+                });
+        }
+        add("common_ground", "⊙ Common ground",
+            opts.commonGround || co.agreements);
+        add("agreements", "Agreements", co.agreements);
+        add("commitments", "Commitments", co.commitments);
+        add("parked", "Parked questions", co.parked);
+        var parked = cleanList(co.parked, MAX_ITEMS,
+            MAX_TEXT);
+        var oq = opts.openQuestion != null
+            ? String(opts.openQuestion).trim()
+                .slice(0, MAX_TEXT)
+            : (parked.length ? parked[0] : "");
+        if (oq) {
+            items.push({ id: "open_question:0",
+                section: "open_question",
+                label: "The open question", text: oq });
+        }
+        (Array.isArray(opts.beats) ? opts.beats
+            : defaultBeats(s, co)).slice(0, MAX_BEATS)
+            .forEach(function (b, i) {
+                var title = String(b.title || "").trim()
+                    .slice(0, 120);
+                var text = String(b.text || "").trim()
+                    .slice(0, MAX_BEAT_TEXT);
+                if (title && text) {
+                    items.push({ id: "beats:" + i,
+                        section: "beats",
+                        label: "Playback — " + title,
+                        text: text, beat: { title: title,
+                            text: text,
+                            topic: b.topic
+                                ? String(b.topic).trim()
+                                    .slice(0, 120) : null } });
+                }
+            });
+        return items;
+    }
+
+    /* Build the publish payload, or refuse with a plain-words
+       reason. opts: {skin, mapTitle, title, hostOptIn,
+       namedIds: [seatId] (default: every candidate — who to
+       ASK; consent itself is each person's own tap, recorded
+       server-side), include: {itemId: false} per-item
+       preview toggles, closeout, beats, commonGround,
+       openQuestion, ttlDays (capped at 30)}. */
     function buildPayload(s, opts) {
         opts = opts || {};
         var blocker = publishBlocker(s, opts.skin);
@@ -168,7 +241,6 @@ function () {
         if (namedIds.indexOf(host.seatId) < 0) {
             namedIds.unshift(host.seatId);
         }
-        var consent = opts.consent || {};
         var named = [];
         for (var i = 0; i < namedIds.length; i++) {
             var id = namedIds[i];
@@ -177,49 +249,46 @@ function () {
                     + "not an admitted, nameable participant; "
                     + "publish fails closed." };
             }
-            if (consent[id] !== true) {
-                return { ok: false, error: byId[id].name
-                    + " has not consented to be named. Tick "
-                    + "their consent only if they agreed, or "
-                    + "leave them unnamed and they stay in "
-                    + "the aggregate." };
-            }
-            named.push({ seat_id: id, publish_consent: true });
+            /* No consent flag: naming here only says who is
+               asked. Consent is each person's own tap on
+               the exact preview, checked server-side. */
+            named.push({ seat_id: id });
         }
-        var co = opts.closeout || {};
-        var commonGround = cleanList(
-            opts.commonGround || co.agreements,
-            MAX_ITEMS, MAX_TEXT);
-        var parked = cleanList(co.parked, MAX_ITEMS, MAX_TEXT);
-        var openQuestion = opts.openQuestion != null
-            ? String(opts.openQuestion).trim()
-                .slice(0, MAX_TEXT)
-            : (parked.length ? parked[0] : "");
-        var beats = (Array.isArray(opts.beats)
-            ? opts.beats : defaultBeats(s, co))
-            .slice(0, MAX_BEATS).map(function (b) {
-                return { title: String(b.title || "")
-                        .trim().slice(0, 120),
-                    text: String(b.text || "").trim()
-                        .slice(0, MAX_BEAT_TEXT),
-                    topic: b.topic
-                        ? String(b.topic).trim().slice(0, 120)
-                        : null };
-            }).filter(function (b) {
-                return b.title && b.text;
+        var include = opts.include || {};
+        var kept = previewItems(s, opts).filter(
+            function (item) {
+                return include[item.id] !== false;
             });
+        function section(name) {
+            return kept.filter(function (item) {
+                return item.section === name;
+            }).map(function (item) { return item.text; });
+        }
+        var commonGround = section("common_ground");
+        var parked = section("parked");
+        var oqItems = section("open_question");
+        var openQuestion = oqItems.length ? oqItems[0] : "";
+        var beats = kept.filter(function (item) {
+            return item.section === "beats";
+        }).map(function (item) { return item.beat; });
         var payload = {
             host_opt_in: true,
             named: named,
             common_ground: commonGround,
             open_question: openQuestion || null,
-            agreements: cleanList(co.agreements,
-                MAX_ITEMS, MAX_TEXT),
-            commitments: cleanList(co.commitments,
-                MAX_ITEMS, MAX_TEXT),
+            agreements: section("agreements"),
+            commitments: section("commitments"),
             parked: parked,
-            beats: beats
+            beats: beats,
+            ttl_days: Math.max(1, Math.min(30,
+                Number.isInteger(opts.ttlDays)
+                    ? opts.ttlDays : 30))
         };
+        if (s.everPrivateMode || s.ever_private_mode
+                || s.everBreakout || s.ever_breakout
+                || s.breakout) {
+            payload.ever_private_or_breakout = true;
+        }
         if (opts.title) {
             payload.title = String(opts.title).trim()
                 .slice(0, 120);
@@ -227,9 +296,6 @@ function () {
         if (opts.mapTitle) {
             payload.map_title = String(opts.mapTitle).trim()
                 .slice(0, 80);
-        }
-        if (Number.isInteger(opts.ttlDays)) {
-            payload.ttl_days = opts.ttlDays;
         }
         if (!payload.common_ground.length
                 && !payload.open_question && !beats.length
@@ -240,6 +306,7 @@ function () {
                 + "yet: the close-out is empty." };
         }
         return { ok: true, payload: payload,
+            previewItems: kept,
             namedNames: named.map(function (n) {
                 return byId[n.seat_id].name;
             }) };
@@ -249,6 +316,8 @@ function () {
         namedCandidates: namedCandidates,
         publishBlocker: publishBlocker,
         defaultBeats: defaultBeats,
-        buildPayload: buildPayload
+        previewItems: previewItems,
+        buildPayload: buildPayload,
+        TTL_DAYS: 30
     };
 });

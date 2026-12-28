@@ -328,62 +328,172 @@
        agreed to be named on a public link"; unticked stays
        aggregate. Plus the host's own explicit opt-in. The
        server re-validates everything fail-closed. */
+    /* Shareable session page (hardened 2026-12-27): exact
+       preview with per-item toggles; the host opens a
+       consent request and every named participant taps
+       consent on their own device — the host cannot tick
+       for anyone. 30-day expiry; any named participant can
+       withdraw the page with the secret their device kept. */
+    function sessionConsentStatusHtml(st) {
+        var c = st.sessionConsent;
+        if (!c) return "";
+        var waiting = (c.named_seat_ids || []).filter(
+            function (id) {
+                return (c.consented_seat_ids || [])
+                    .indexOf(id) < 0
+                    && (c.declined_seat_ids || [])
+                        .indexOf(id) < 0;
+            });
+        return '<p class="safety-hint" '
+            + 'data-conv-session-consent-status>Consent '
+            + 'request open for this exact preview — '
+            + (c.consented_seat_ids || []).length
+            + " consented"
+            + ((c.declined_seat_ids || []).length
+                ? ", " + c.declined_seat_ids.length
+                    + " declined (leave them unnamed or "
+                    + "re-open without them)" : "")
+            + (waiting.length
+                ? ", waiting on " + waiting.length
+                    + " tap(s) from their own device(s)"
+                : " — everyone named has consented")
+            + ".</p>";
+    }
     function sessionArtifactHtml(s, st, ctx) {
-        if (s.role !== "host") return "";
         var sa = typeof window !== "undefined" && window.SX &&
             window.SX.sxSessionArtifact;
         if (!sa) return "";
+        if (s.role !== "host") {
+            /* Participant side: informed tap + withdraw. */
+            var req = st.sessionConsentRequest;
+            var html = '<div data-conv-session-artifact>'
+                + '<p class="safety-hint"><strong>Share '
+                + "this session</strong> — if the host "
+                + "proposes a public session page naming "
+                + "you, you decide here, on your device. "
+                + "Nobody can consent for you, and you can "
+                + "take the page down later.</p>"
+                + '<div class="safety-row"><button '
+                + 'type="button" class="action-btn" '
+                + 'data-conv-session-check>Check for a '
+                + "share request</button></div>";
+            if (req && req.preview
+                    && (req.named_seat_ids || [])
+                        .indexOf(s.me) >= 0) {
+                var pv = req.preview;
+                var items = []
+                    .concat(pv.common_ground || [])
+                    .concat(pv.agreements || [])
+                    .concat(pv.commitments || [])
+                    .concat(pv.parked || [])
+                    .concat((pv.beats || []).map(
+                        function (b) {
+                            return b.title + ": " + b.text;
+                        }));
+                html += '<p class="safety-hint">Exact '
+                    + "preview — this, and only this, would "
+                    + "be public for up to 30 days, naming: "
+                    + esc((pv.named || []).map(function (n) {
+                        return n.name; }).join(", "))
+                    + ".</p>" + list(items, "Nothing.")
+                    + '<div class="safety-row"><button '
+                    + 'type="button" class="action-btn" '
+                    + 'data-conv-session-consent-tap>I '
+                    + "consent to be named on this exact "
+                    + 'page</button><button type="button" '
+                    + 'class="action-btn" '
+                    + 'data-conv-session-decline>Decline'
+                    + "</button></div>";
+            }
+            if (st.sessionWithdraw
+                    && st.sessionWithdraw.secret) {
+                html += '<div class="safety-row"><button '
+                    + 'type="button" class="action-btn" '
+                    + 'data-conv-session-withdraw>Withdraw '
+                    + "the published page</button></div>";
+            }
+            return html + "</div>";
+        }
         var blocker = sa.publishBlocker(s, ctx.skin || null);
         var head = '<div data-conv-session-artifact>' +
-            '<p class="safety-hint"><strong>Share this '
-            + 'session</strong> — a hosted page under this '
-            + "map's subdirectory with playback, common "
-            + 'ground, and the open question. Anyone with '
-            + 'the link can read it; it is not listed or '
-            + 'indexed, and you can revoke it any time.</p>';
+            '<p class="safety-hint"><strong>Share this ' +
+            'session</strong> — a hosted page under this ' +
+            "map's subdirectory with playback, common " +
+            'ground, and the open question. Anyone with ' +
+            'the link can read it; it is not listed or ' +
+            'indexed, it expires in 30 days, and you or ' +
+            'anyone named can take it down any time. ' +
+            'Every named person taps consent on their ' +
+            'own device for the exact preview below — ' +
+            'you cannot consent for them.</p>';
         if (blocker) {
-            return head + '<p class="safety-hint">'
-                + esc(blocker) + "</p></div>";
+            return head + '<p class="safety-hint">' +
+                esc(blocker) + "</p></div>";
         }
         var live = st.sessionArtifact;
         var liveHtml = "";
         if (live && live.url) {
-            liveHtml = '<p class="safety-hint">Published: '
-                + '<a href="' + esc(live.url)
-                + '" target="_blank" rel="noopener noreferrer">'
-                + esc(live.url) + "</a>"
-                + (live.expires_at ? " · expires "
-                    + esc(new Date(live.expires_at * 1000)
-                        .toLocaleDateString()) : "")
-                + '</p><div class="safety-row">'
-                + '<button type="button" class="action-btn" '
-                + 'data-conv-session-revoke>Revoke this page'
-                + "</button></div>";
+            liveHtml = '<p class="safety-hint">Published: ' +
+                '<a href="' + esc(live.url) +
+                '" target="_blank" rel="noopener noreferrer">' +
+                esc(live.url) + "</a>" +
+                (live.expires_at ? " · expires " +
+                    esc(new Date(live.expires_at * 1000)
+                        .toLocaleDateString()) : "") +
+                '</p><div class="safety-row">' +
+                '<button type="button" class="action-btn" ' +
+                'data-conv-session-revoke>Revoke this page' +
+                "</button></div>";
         }
-        var boxes = sa.namedCandidates(s).map(function (c) {
-            return '<label class="safety-pre-item">'
-                + '<input type="checkbox" '
-                + 'data-conv-session-consent="'
-                + esc(c.seatId) + '"> <span>Name '
-                + esc(c.name)
-                + (c.isHost ? " (you, the host)" : "")
-                + " — they agreed to be named on a public "
-                + "link</span></label>";
+        var askBoxes = sa.namedCandidates(s).map(function (c) {
+            return '<label class="safety-pre-item">' +
+                '<input type="checkbox" ' +
+                'data-conv-session-ask="' + esc(c.seatId) +
+                '"' + (c.isHost ? " checked disabled" : "") +
+                "> <span>Name " + esc(c.name) +
+                (c.isHost ? " (you, the host)"
+                    : " — ask them to tap consent on "
+                        + "their own device") +
+                "</span></label>";
         }).join("");
-        return head + liveHtml + boxes
-            + '<label class="safety-pre-item">'
-            + '<input type="checkbox" '
-            + 'data-conv-session-optin> <span>I opt in to '
-            + 'publishing this session page, knowing anyone '
-            + 'with the link can read it. Veiled and '
-            + 'unnamed people stay aggregate; nothing '
-            + 'private rides along.</span></label>'
-            + '<div class="safety-row">'
-            + '<button type="button" class="action-btn" '
-            + 'data-conv-session-publish>'
-            + (live && live.url ? "Republish (new link, "
-                + "old page deleted)" : "Publish session page")
-            + "</button></div></div>";
+        var itemBoxes = sa.previewItems(s, {
+            closeout: closeOutData(s, st) }).map(
+            function (item) {
+                return '<label class="safety-pre-item">' +
+                    '<input type="checkbox" checked ' +
+                    'data-conv-session-item="' +
+                    esc(item.id) + '"> <span><strong>' +
+                    esc(item.label) + ":</strong> " +
+                    esc(item.text) + "</span></label>";
+            }).join("");
+        return head + liveHtml
+            + '<p class="safety-hint"><strong>Exact '
+            + "preview</strong> — untick anything that "
+            + "should not be public. Changing the preview "
+            + "after consent voids everyone's tap.</p>"
+            + (itemBoxes || '<p class="safety-hint">'
+                + "Nothing to publish yet.</p>")
+            + askBoxes
+            + '<label class="safety-pre-item">' +
+            '<input type="checkbox" ' +
+            'data-conv-session-optin> <span>I opt in to ' +
+            'publishing this exact preview, knowing anyone ' +
+            'with the link can read it for up to 30 days. ' +
+            'Veiled and unnamed people stay aggregate; ' +
+            'nothing private rides along.</span></label>'
+            + sessionConsentStatusHtml(st)
+            + '<div class="safety-row">' +
+            '<button type="button" class="action-btn" ' +
+            'data-conv-session-consent-open>Open consent ' +
+            "request</button>" +
+            '<button type="button" class="action-btn" ' +
+            'data-conv-session-check>Refresh consent ' +
+            "status</button>" +
+            '<button type="button" class="action-btn" ' +
+            'data-conv-session-publish>' +
+            (live && live.url ? "Republish (new link, " +
+                "old page deleted)" : "Publish session page") +
+            "</button></div></div>";
     }
     function panelHtml(s, ctx) {
         ctx = ctx || {};
@@ -699,7 +809,133 @@
             render();
             say(st.carryover ? "Carryover is open in Close-out."
                 : "No carryover saved yet.");
-        } else if (action === "session-publish"
+        } else if (action === "session-check"
+                || action === "session-consent-tap"
+                || action === "session-decline"
+                || action === "session-withdraw") {
+            /* Participant device actions: direct to the room
+               server, never through the host's consent. */
+            var postDirect = ctx.post || function () {
+                return Promise.reject(new Error("no post")); };
+            if (action === "session-check") {
+                postDirect({ action: "session_consent_status",
+                    room_code: s.code || "" })
+                .then(function (res) {
+                    if (res && !res.error) {
+                        st.sessionConsent = res.session_consent;
+                        st.sessionConsentRequest =
+                            res.session_consent;
+                        if (res.published && st.sessionWithdraw) {
+                            st.sessionWithdraw.map =
+                                res.published.map;
+                            st.sessionWithdraw.hash =
+                                res.published.hash;
+                        }
+                        saveState(s); render();
+                        say(res.session_consent
+                            ? "Share request is open — preview "
+                                + "below; your tap decides."
+                            : "No share request open right now.");
+                    } else {
+                        say("Could not check for a share "
+                            + "request.", true);
+                    }
+                }).catch(function () {
+                    say("Could not check for a share "
+                        + "request.", true);
+                });
+                return;
+            }
+            if (action === "session-withdraw") {
+                var wd = st.sessionWithdraw || {};
+                if (!wd.secret || !wd.map || !wd.hash) {
+                    say("No withdraw secret on this device "
+                        + "for a published page. Check for a "
+                        + "share request first.", true);
+                    return;
+                }
+                postDirect({ action: "session_withdraw",
+                    map: wd.map, hash: wd.hash,
+                    seat_id: s.me,
+                    withdraw_secret: wd.secret })
+                .then(function (res) {
+                    if (res && !res.error) {
+                        st.sessionWithdraw = null;
+                        saveState(s); render();
+                        say("Withdrawn — the page is down.");
+                    } else {
+                        say("Withdraw did not land; the page "
+                            + "may already be gone.", true);
+                    }
+                }).catch(function () {
+                    say("Withdraw did not reach the server.",
+                        true);
+                });
+                return;
+            }
+            var req2 = st.sessionConsentRequest;
+            if (!req2 || !req2.preview_hash) {
+                say("Check for a share request first.", true);
+                return;
+            }
+            var declined = action === "session-decline";
+            var secretBytes = new Uint8Array(32);
+            (window.crypto || {}).getRandomValues
+                && window.crypto.getRandomValues(secretBytes);
+            var secret = Array.prototype.map.call(secretBytes,
+                function (b) {
+                    return ("0" + b.toString(16)).slice(-2);
+                }).join("");
+            var tapBody = { action: "session_consent_tap",
+                room_code: s.code || "", seat_id: s.me,
+                preview_hash: req2.preview_hash,
+                declined: declined };
+            var sendTap = function (withdrawHash) {
+                if (withdrawHash) {
+                    tapBody.withdraw_hash = withdrawHash;
+                }
+                postDirect(tapBody).then(function (res) {
+                    if (res && !res.error) {
+                        if (!declined) {
+                            st.sessionWithdraw = {
+                                secret: secret, map: null,
+                                hash: null };
+                        }
+                        st.sessionConsentRequest =
+                            res.session_consent;
+                        saveState(s); render();
+                        say(declined
+                            ? "Declined — you will not be "
+                                + "named on that page."
+                            : "Consented to that exact page. "
+                                + "Your withdraw secret stays "
+                                + "on this device.");
+                    } else {
+                        say("That tap did not land: "
+                            + ((res && (res.error_description
+                                || res.error))
+                                || "no readable reply"), true);
+                    }
+                }).catch(function () {
+                    say("That tap did not reach the server.",
+                        true);
+                });
+            };
+            if (declined) { sendTap(null); return; }
+            window.crypto.subtle.digest("SHA-256",
+                new TextEncoder().encode(secret))
+            .then(function (buf) {
+                sendTap(Array.prototype.map.call(
+                    new Uint8Array(buf), function (b) {
+                        return ("0" + b.toString(16))
+                            .slice(-2);
+                    }).join(""));
+            }).catch(function () {
+                say("Could not prepare your withdraw secret.",
+                    true);
+            });
+        } else if (action === "session-consent-open"
+                || action === "session-publish"
                 || action === "session-revoke") {
             var sa2 = typeof window !== "undefined" &&
                 window.SX && window.SX.sxSessionArtifact;
@@ -737,16 +973,22 @@
                 });
                 return;
             }
-            var consent = {}, namedIds = [];
+            var namedIds = [], include = {};
             if (card) {
                 card.querySelectorAll(
-                    "[data-conv-session-consent]")
+                    "[data-conv-session-ask]")
                 .forEach(function (box) {
                     if (box.checked) {
-                        var seatId = box.getAttribute(
-                            "data-conv-session-consent");
-                        consent[seatId] = true;
-                        namedIds.push(seatId);
+                        namedIds.push(box.getAttribute(
+                            "data-conv-session-ask"));
+                    }
+                });
+                card.querySelectorAll(
+                    "[data-conv-session-item]")
+                .forEach(function (box) {
+                    if (!box.checked) {
+                        include[box.getAttribute(
+                            "data-conv-session-item")] = false;
                     }
                 });
             }
@@ -755,9 +997,35 @@
             var built = sa2.buildPayload(s, {
                 skin: ctx.skin || null,
                 hostOptIn: !!(optin && optin.checked),
-                consent: consent, namedIds: namedIds,
+                namedIds: namedIds, include: include,
                 closeout: closeOutData(s, st) });
             if (!built.ok) { say(built.error, true); return; }
+            if (action === "session-consent-open") {
+                ctx.post({ action: "host_session_consent_open",
+                    binding_id: ctx.mcp.bindingId,
+                    room_id: ctx.mcp.bindingId,
+                    host_secret: ctx.mcp.hostSecret,
+                    session_artifact: built.payload })
+                .then(function (res) {
+                    if (res && res.session_consent) {
+                        st.sessionConsent = res.session_consent;
+                        saveState(s); render();
+                        say("Consent request open for this "
+                            + "exact preview. Each named person "
+                            + "taps on their own device; publish "
+                            + "when everyone has consented.");
+                    } else {
+                        say("Consent request refused: "
+                            + ((res && (res.error_description
+                                || res.error))
+                                || "no readable reply"), true);
+                    }
+                }).catch(function () {
+                    say("Consent request did not reach the "
+                        + "server.", true);
+                });
+                return;
+            }
             ctx.post({ action: "host_session_publish",
                 binding_id: ctx.mcp.bindingId,
                 room_id: ctx.mcp.bindingId,
@@ -767,10 +1035,12 @@
                 var art = res && res.session_artifact;
                 if (art && art.url) {
                     st.sessionArtifact = art;
+                    st.sessionConsent = null;
                     saveState(s); render();
                     say("Published: " + art.url
                         + " — anyone with the link can read "
-                        + "it; revoke any time from Close-out.");
+                        + "it for up to 30 days; you or anyone "
+                        + "named can take it down.");
                 } else {
                     say("Publish refused: "
                         + ((res && (res.error_description

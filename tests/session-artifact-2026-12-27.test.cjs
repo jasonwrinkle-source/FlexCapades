@@ -54,31 +54,24 @@ test("candidates exclude veiled, console-only, pending", () => {
   assert.strictEqual(c[0].isHost, true);
 });
 
-test("publish requires host opt-in and every named consent",
-  () => {
-    let r = sa.buildPayload(session(), { skin: "flexcapades",
-      consent: { "seat-h": true, "seat-s": true },
-      closeout });
-    assert.strictEqual(r.ok, false);
-    assert.match(r.error, /opt-in/);
-    r = sa.buildPayload(session(), { skin: "flexcapades",
-      hostOptIn: true, consent: { "seat-h": true },
-      closeout });
-    assert.strictEqual(r.ok, false);
-    assert.match(r.error, /Shel has not consented/);
-    /* Unnamed instead: Shel stays aggregate, publish ok. */
-    r = sa.buildPayload(session(), { skin: "flexcapades",
-      hostOptIn: true, consent: { "seat-h": true },
-      namedIds: ["seat-h"], closeout });
-    assert.strictEqual(r.ok, true);
-    assert.deepStrictEqual(r.payload.named,
-      [{ seat_id: "seat-h", publish_consent: true }]);
-  });
+test("publish requires host opt-in; naming only asks", () => {
+  let r = sa.buildPayload(session(), { skin: "flexcapades",
+    closeout });
+  assert.strictEqual(r.ok, false);
+  assert.match(r.error, /opt-in/);
+  /* Naming carries no consent flag: consent is each
+     person's own tap, enforced server-side. */
+  r = sa.buildPayload(session(), { skin: "flexcapades",
+    hostOptIn: true, closeout });
+  assert.strictEqual(r.ok, true);
+  assert.deepStrictEqual(r.payload.named,
+    [{ seat_id: "seat-h" }, { seat_id: "seat-s" }]);
+  assert.strictEqual(r.payload.ttl_days, 30);
+});
 
 test("veiled seat can never be named; blockers hold", () => {
   const r = sa.buildPayload(session(), {
     skin: "flexcapades", hostOptIn: true,
-    consent: { "seat-h": true, "seat-v": true },
     namedIds: ["seat-h", "seat-v"], closeout });
   assert.strictEqual(r.ok, false);
   assert.match(sa.publishBlocker(session(),
@@ -93,12 +86,12 @@ test("veiled seat can never be named; blockers hold", () => {
 test("payload is allowlist-only; beats play back", () => {
   const r = sa.buildPayload(session(), {
     skin: "flexcapades", hostOptIn: true,
-    consent: { "seat-h": true, "seat-s": true },
     closeout });
   assert.strictEqual(r.ok, true);
   assert.deepStrictEqual(Object.keys(r.payload).sort(),
     ["agreements", "beats", "commitments", "common_ground",
-     "host_opt_in", "named", "open_question", "parked"]);
+     "host_opt_in", "named", "open_question", "parked",
+     "ttl_days"]);
   assert.strictEqual(r.payload.open_question,
     "What would change our minds?");
   assert.strictEqual(r.payload.beats.length, 2);
@@ -123,7 +116,10 @@ test("wiring pins: route, dispatch, bundle, UI", () => {
     bundle.split('"10h62-session-artifact.js"').length - 1, 2);
   const conv = read("app/js/modules/10j-convergence.js");
   assert.ok(conv.includes("data-conv-session-publish"));
-  assert.ok(conv.includes("data-conv-session-consent"));
+  assert.ok(conv.includes("data-conv-session-ask"));
+  assert.ok(conv.includes("data-conv-session-item"));
+  assert.ok(conv.includes("data-conv-session-consent-tap"));
+  assert.ok(conv.includes("data-conv-session-withdraw"));
   assert.ok(conv.includes("anyone with the link can read"));
   const php = read(
     "site-tree/public_html/mcp-server/session-artifact.php");
@@ -185,10 +181,7 @@ if (php === null) {
   }
   const artifact = (over) => Object.assign({
     host_opt_in: true,
-    named: [
-      { seat_id: "seat-h", publish_consent: true },
-      { seat_id: "seat-s", publish_consent: true },
-    ],
+    named: [{ seat_id: "seat-h" }, { seat_id: "seat-s" }],
     common_ground: ["Curiosity before verdicts"],
     open_question: "What would change our minds?",
     agreements: ["Curiosity before verdicts"],
@@ -216,19 +209,38 @@ if (php === null) {
 
       r = await publish(room, artifact({ host_opt_in: false }));
       assert.strictEqual(r.json.error, "host_opt_in_required");
+      /* Host payload alone cannot publish: no ledger. */
+      r = await publish(room, artifact());
+      assert.strictEqual(r.json.error,
+        "consent_preview_mismatch");
       r = await publish(room, artifact({ named: [
-        { seat_id: "seat-h", publish_consent: true },
-        { seat_id: "seat-s" }] }));
-      assert.strictEqual(r.json.error, "consent_missing");
-      r = await publish(room, artifact({ named: [
-        { seat_id: "seat-h", publish_consent: true },
-        { seat_id: "seat-v", publish_consent: true }] }));
+        { seat_id: "seat-h" }, { seat_id: "seat-v" }] }));
       assert.strictEqual(r.json.error,
         "named_seat_not_nameable");
       r = await publish(room, artifact({
         transcript: "everything said" }));
       assert.strictEqual(r.json.error, "forbidden_field");
 
+      const consentFor = async (art2) => {
+        const open = await roomPost({
+          action: "host_session_consent_open",
+          room_id: room.room_id,
+          host_secret: room.host_secret,
+          session_artifact: art2 });
+        assert.strictEqual(open.status, 200, open.text);
+        const hash = open.json.session_consent.preview_hash;
+        const crypto = require("node:crypto");
+        const secret = "shel-withdraw-secret";
+        const tap = await roomPost({
+          action: "session_consent_tap",
+          room_code: room.room_code, seat_id: "seat-s",
+          preview_hash: hash,
+          withdraw_hash: crypto.createHash("sha256")
+            .update(secret).digest("hex") });
+        assert.strictEqual(tap.status, 200, tap.text);
+        return secret;
+      };
+      const shelSecret = await consentFor(artifact());
       r = await publish(room, artifact());
       assert.strictEqual(r.status, 200, r.text);
       const art = r.json.session_artifact;
@@ -258,7 +270,8 @@ if (php === null) {
         tree.canonicalDataDir, "sessions", "flexcapades",
         art.hash + ".html")));
 
-      /* Republish: new hash, old page deleted. */
+      /* Republish needs a fresh consent round. */
+      await consentFor(artifact());
       const r2 = await publish(room, artifact());
       const art2 = r2.json.session_artifact;
       assert.notStrictEqual(art2.hash, art.hash);
@@ -267,21 +280,37 @@ if (php === null) {
         + art.hash);
       assert.strictEqual(old.status, 404);
 
+      /* Participant withdraw: wrong secret fails, hers works. */
+      let wd = await roomPost({ action: "session_withdraw",
+        map: "flexcapades", hash: art2.hash,
+        seat_id: "seat-s", withdraw_secret: "nope" });
+      assert.strictEqual(wd.status, 404);
+      wd = await roomPost({ action: "session_withdraw",
+        map: "flexcapades", hash: art2.hash,
+        seat_id: "seat-s", withdraw_secret: shelSecret });
+      assert.strictEqual(wd.status, 200, wd.text);
+      const wdGone = await request(server.base,
+        "/mcp-server/session-page.php?map=flexcapades&hash="
+        + art2.hash);
+      assert.strictEqual(wdGone.status, 404);
       /* Wrong token cannot revoke; right token can. */
       let rv = await request(server.base,
         "/mcp-server/session-page.php", { json: {
           action: "revoke", map: "flexcapades",
           hash: art2.hash, revoke_token: "nope" } });
       assert.strictEqual(rv.status, 404);
+      await consentFor(artifact());
+      const r3 = await publish(room, artifact());
+      const art3 = r3.json.session_artifact;
       rv = await request(server.base,
         "/mcp-server/session-page.php", { json: {
           action: "revoke", map: "flexcapades",
-          hash: art2.hash,
-          revoke_token: art2.revoke_token } });
+          hash: art3.hash,
+          revoke_token: art3.revoke_token } });
       assert.strictEqual(rv.status, 200, rv.text);
       const gone = await request(server.base,
         "/mcp-server/session-page.php?map=flexcapades&hash="
-        + art2.hash);
+        + art3.hash);
       assert.strictEqual(gone.status, 404);
     });
 
@@ -297,6 +326,6 @@ if (php === null) {
       await reportSeats(conf);
       r = await publish(conf, artifact());
       assert.strictEqual(r.json.error,
-        "private_mode_not_publishable");
+        "ever_private_not_publishable");
     });
 }

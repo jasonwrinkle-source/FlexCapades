@@ -17,15 +17,29 @@
    cache. The URL shape is exactly the map-subdirectory shape
    Jason asked for; only the bytes live in the protected tree.
 
-   Privacy law, fail-closed at every step:
+   Privacy law, fail-closed at every step (hardened
+   2026-12-27, Jason: participant tap, ever-private block,
+   exact preview, 30-day TTL, participant withdraw):
    - Publish is explicit opt-in by the host (host_secret holder
      only, via cap_room_host_action) AND every NAMED
-     participant must carry publish_consent === true in the
-     payload. A named seat without the flag refuses the whole
-     publish; the host may instead leave that person unnamed,
-     in which case they appear only in the aggregate others
-     count. The host must be named and consented too — a
-     public page always has an accountable publisher.
+     non-host participant must have tapped consent on their
+     own device for the EXACT preview (server consent ledger
+     bound to the preview hash). A publish_consent flag in the
+     host's payload means nothing on its own. Anyone who has
+     not tapped, or who declined, cannot be named; the host
+     may leave them unnamed in the aggregate instead. The
+     host must be named too — a public page always has an
+     accountable publisher, and opening the consent request
+     is the host's own tap on the exact preview.
+   - A room that EVER ran confidant/companion or a breakout
+     never publishes, even after coercion back to everyday
+     or reconvening whole-room: content shaped in a private
+     phase cannot be laundered by a later mode.
+   - Each consenting participant's device holds a withdraw
+     secret (only its hash reaches the server); presenting
+     it deletes the page without the host. Consent is
+     withdrawable by the person who gave it.
+   - Pages live at most 30 days.
    - Named seats must exist in the server-side participants
      snapshot (host_floor forwards it), must not be anonymous
      or console-only, and the printed name is the server-side
@@ -34,9 +48,10 @@
      any aggregate. Others are one aggregate count, derived
      server-side from the seats snapshot, and printed only
      when at least three (below that, "others joined too").
-   - Confidant/companion (private reply modes), breakouts,
-     and the adult map never publish. A public link is not
-     age-gated and not a private context.
+   - Confidant/companion (private reply modes) — current or
+     ever — breakouts (current or ever), and the adult map
+     never publish. A public link is not age-gated and not
+     a private context.
    - Content is an allowlist: title, common ground, open
      question, agreements, commitments, parked questions,
      playback beats. Forbidden keys anywhere in the payload
@@ -46,11 +61,12 @@
    - The filename hash is 128 bits of randomness; the page is
      noindex, no-referrer, no-store. Anyone with the link can
      read it — the publish UI says so plainly. Revoke (host
-     action, or the one-time revoke token after the room is
-     gone) deletes the bytes; expiry deletes on next read. */
+     action, the one-time revoke token after the room is
+     gone, or any named participant's withdraw secret)
+     deletes the bytes; expiry deletes on next read. */
 
-const CAP_SESSION_DEFAULT_TTL_DAYS = 180;
-const CAP_SESSION_MAX_TTL_DAYS = 365;
+const CAP_SESSION_DEFAULT_TTL_DAYS = 30;
+const CAP_SESSION_MAX_TTL_DAYS = 30;
 const CAP_SESSION_MAX_ITEMS = 20;
 const CAP_SESSION_MAX_BEATS = 40;
 const CAP_SESSION_MAX_TEXT = 500;
@@ -135,10 +151,18 @@ function cap_session_text_list($raw, int $maxItems,
 function cap_session_validate(array $room, array $body): array {
     $err = fn(int $code, string $e, string $d) =>
         [null, [$code, $e, $d]];
-    if (!empty($room['breakout'])) {
+    if (!empty($room['breakout'])
+            || !empty($room['ever_breakout'])) {
         return $err(403, 'session_publish_forbidden',
-            'a breakout cannot publish a session page; '
-            . 'reconvene whole-room first');
+            'a room that ran a breakout never publishes a '
+            . 'session page, even after reconvening: '
+            . 'subgroup talk was not whole-room talk');
+    }
+    if (!empty($room['ever_private_mode'])) {
+        return $err(403, 'ever_private_not_publishable',
+            'this room ran confidant/companion earlier; a '
+            . 'session shaped in a private mode never '
+            . 'publishes, even after switching to everyday');
     }
     $map = $room['skin'] ?? null;
     if (!cap_valid_skin_id($map)) {
@@ -162,6 +186,11 @@ function cap_session_validate(array $room, array $body): array {
             'host_session_publish needs session_artifact '
             . '{host_opt_in, named, common_ground, '
             . 'open_question, beats}');
+    }
+    if (($raw['ever_private_or_breakout'] ?? null) === true) {
+        return $err(403, 'ever_private_not_publishable',
+            'the host phone reports this room ran a private '
+            . 'mode or a breakout; it never publishes');
     }
     $hit = cap_session_forbidden_hit($raw);
     if ($hit !== null) {
@@ -192,8 +221,9 @@ function cap_session_validate(array $room, array $body): array {
     if (!is_array($namedRaw) || !$namedRaw
             || count($namedRaw) > 50) {
         return $err(400, 'invalid_named',
-            'named must list at least the host, each with '
-            . 'publish_consent true');
+            'named must list at least the host; every other '
+            . 'named seat must tap consent on their own '
+            . 'device for the exact preview');
     }
     $named = []; $seen = []; $hostNamed = false;
     foreach ($namedRaw as $entry) {
@@ -220,12 +250,9 @@ function cap_session_validate(array $room, array $body): array {
                 'anonymous and console-only seats are never '
                 . 'named on a public page');
         }
-        if (($entry['publish_consent'] ?? null) !== true) {
-            return $err(403, 'consent_missing',
-                'every named participant needs explicit '
-                . 'publish consent; leave anyone who has not '
-                . 'consented unnamed and they stay aggregate');
-        }
+        /* A payload flag is not consent. Named non-host
+           seats are checked against the participant-tap
+           ledger at publish; here we only shape the list. */
         if (($seat['role'] ?? '') === 'host') $hostNamed = true;
         /* Server-side seat name is authoritative. */
         $named[] = ['seat_id' => $seatId,
@@ -488,9 +515,11 @@ function cap_session_render(array $a, int $createdAt,
         . 'participants agreed to share.</p>'
         . $sections . $playback
         . '<footer><p>Published with the consent of everyone '
-        . 'named here. Anyone with this link can read it; it '
-        . 'is not listed or indexed. The host can revoke it '
-        . 'at any time, and it expires on ' . $expiry . '.</p>'
+        . 'named here — each person agreed to this exact '
+        . 'page. Anyone with this link can read it; it is '
+        . 'not listed or indexed. The host, or anyone named '
+        . 'here, can take it down at any time, and it '
+        . 'expires on ' . $expiry . '.</p>'
         . '<p><a href="https://capades.io/">FlexCapades</a>'
         . '</p></footer></main></body></html>';
 }
@@ -533,6 +562,203 @@ function cap_session_read_meta(string $map,
     return is_array($meta) ? $meta : null;
 }
 
+
+/* ---- Participant-tap consent ledger (2026-12-27) ----
+   The host opens a consent request with the exact artifact
+   they want to publish; the server normalizes it, hashes
+   the normalized preview, and stores the ledger on the
+   room. Each named non-host participant taps consent (or
+   decline) from their own device against that hash, and
+   their device keeps a withdraw secret whose hash rides
+   the tap. Publish re-validates the artifact, recomputes
+   the hash, and refuses unless it matches the ledger and
+   every named seat consented. Changing any item, name, or
+   the TTL changes the hash and voids prior taps. */
+const CAP_SESSION_CONSENT_TTL_SECONDS = 1800;
+
+function cap_session_preview_hash(array $artifact): string {
+    $canonical = [
+        'map' => $artifact['map'],
+        'title' => $artifact['title'],
+        'map_title' => $artifact['map_title'],
+        'named' => array_map(fn($n) => [
+            'seat_id' => $n['seat_id'], 'name' => $n['name'],
+            'role' => $n['role']], $artifact['named']),
+        'others_count' => $artifact['others_count'],
+        'common_ground' => $artifact['common_ground'],
+        'open_question' => $artifact['open_question'],
+        'agreements' => $artifact['agreements'],
+        'commitments' => $artifact['commitments'],
+        'parked' => $artifact['parked'],
+        'beats' => $artifact['beats'],
+        'ttl_days' => $artifact['ttl_days'],
+    ];
+    return hash('sha256', (string)json_encode($canonical,
+        JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES));
+}
+
+function cap_session_consent_state(array $room): ?array {
+    $ledger = $room['session_consent'] ?? null;
+    if (!is_array($ledger)
+            || time() >= (int)($ledger['expires_at'] ?? 0)) {
+        return null;
+    }
+    $consented = []; $declined = [];
+    foreach (($ledger['consents'] ?? []) as $seatId => $c) {
+        if (!empty($c['declined'])) $declined[] = $seatId;
+        else $consented[] = $seatId;
+    }
+    return [
+        'preview_hash' => $ledger['preview_hash'],
+        'named_seat_ids' => $ledger['named_seat_ids'],
+        'consented_seat_ids' => $consented,
+        'declined_seat_ids' => $declined,
+        'expires_at' => (int)$ledger['expires_at'],
+        'preview' => $ledger['preview'],
+    ];
+}
+
+/* Host opens (or re-opens) the consent request. Re-opening
+   with different content voids every prior tap: consent
+   was for the old preview, not this one. */
+function cap_host_session_consent_open(array &$store,
+        array $room, string $roomId, array $body): array {
+    [$artifact, $error] = cap_session_validate($room, $body);
+    if ($error !== null) {
+        return ['_code' => $error[0], 'error' => $error[1],
+            'error_description' => $error[2]];
+    }
+    $hash = cap_session_preview_hash($artifact);
+    $prior = $room['session_consent'] ?? null;
+    $consents = [];
+    if (is_array($prior)
+            && ($prior['preview_hash'] ?? null) === $hash
+            && time() < (int)($prior['expires_at'] ?? 0)) {
+        $consents = $prior['consents'] ?? [];
+    }
+    foreach ($artifact['named'] as $n) {
+        if (($n['role'] ?? '') === 'host') {
+            /* Opening the request on the exact preview is
+               the host's own tap. */
+            $consents[$n['seat_id']] = ['at' => time(),
+                'via' => 'host_preview'];
+        }
+    }
+    $ledger = [
+        'preview_hash' => $hash,
+        'named_seat_ids' => array_column($artifact['named'],
+            'seat_id'),
+        'preview' => $artifact,
+        'consents' => $consents,
+        'opened_at' => time(),
+        'expires_at' => time()
+            + CAP_SESSION_CONSENT_TTL_SECONDS,
+    ];
+    $store['rooms'][$roomId]['session_consent'] = $ledger;
+    $state = cap_session_consent_state(
+        $store['rooms'][$roomId]);
+    return ['session_consent' => $state];
+}
+
+/* Participant tap, direct from their device (room_code is
+   the room-membership gate every guest already holds).
+   First tap per seat wins; a decline is final for this
+   preview. The withdraw secret never leaves the device —
+   only its sha256 hash is stored. */
+function cap_session_consent_tap(array &$store, array $body): array {
+    $code = (string)($body['room_code'] ?? '');
+    $seatId = (string)($body['seat_id'] ?? '');
+    $previewHash = (string)($body['preview_hash'] ?? '');
+    $declined = ($body['declined'] ?? null) === true;
+    $withdrawHash = $body['withdraw_hash'] ?? null;
+    $roomId = null; $room = null;
+    foreach (($store['rooms'] ?? []) as $id => $r) {
+        if (($r['room_code'] ?? '') === $code
+                && ($r['status'] ?? '') === 'open'
+                && ($r['expires_at'] ?? 0) > time()) {
+            $roomId = $id; $room = $r; break;
+        }
+    }
+    $refuse = ['_code' => 403, 'error' => 'consent_refused',
+        'error_description' => 'no open consent request '
+            . 'matches this room, seat, and preview'];
+    if ($room === null) return $refuse;
+    $ledger = $room['session_consent'] ?? null;
+    if (!is_array($ledger)
+            || time() >= (int)($ledger['expires_at'] ?? 0)
+            || !hash_equals((string)($ledger['preview_hash']
+                ?? ''), $previewHash)
+            || !in_array($seatId,
+                $ledger['named_seat_ids'] ?? [], true)) {
+        return $refuse;
+    }
+    if (isset($ledger['consents'][$seatId])) {
+        return ['session_consent' => cap_session_consent_state(
+            $room), 'deduped' => true];
+    }
+    if (!$declined
+            && !(is_string($withdrawHash)
+                && preg_match('/^[0-9a-f]{64}$/',
+                    $withdrawHash))) {
+        return ['_code' => 400, 'error' => 'invalid_withdraw_hash',
+            'error_description' => 'a consent tap carries '
+                . 'the sha256 hash of the withdraw secret '
+                . 'your device keeps'];
+    }
+    $store['rooms'][$roomId]['session_consent']['consents']
+        [$seatId] = $declined
+        ? ['at' => time(), 'declined' => true]
+        : ['at' => time(), 'via' => 'participant_tap',
+            'withdraw_hash' => $withdrawHash];
+    return ['session_consent' => cap_session_consent_state(
+        $store['rooms'][$roomId])];
+}
+
+/* What a room member's device may read: the open consent
+   preview (content destined for a public page, shown so
+   the tap is informed) and the live artifact, if any, so
+   a named participant can withdraw from their own device. */
+function cap_session_consent_status(array $store,
+        array $body): array {
+    $code = (string)($body['room_code'] ?? '');
+    foreach (($store['rooms'] ?? []) as $room) {
+        if (($room['room_code'] ?? '') === $code
+                && ($room['status'] ?? '') === 'open'
+                && ($room['expires_at'] ?? 0) > time()) {
+            $published = $room['session_artifact'] ?? null;
+            return [
+                'session_consent' =>
+                    cap_session_consent_state($room),
+                'published' => is_array($published) ? [
+                    'map' => $published['map'] ?? null,
+                    'hash' => $published['hash'] ?? null,
+                    'url' => $published['url'] ?? null,
+                    'expires_at' =>
+                        $published['expires_at'] ?? null,
+                ] : null,
+            ];
+        }
+    }
+    return ['_code' => 404, 'error' => 'room_not_found',
+        'error_description' => 'no open room with that code'];
+}
+
+/* Participant withdraw after publish: the secret their
+   device kept at consent time deletes the page, no host
+   needed. Unknown page, unknown seat, and wrong secret
+   answer identically. */
+function cap_session_withdraw(string $map, string $hash,
+        string $seatId, string $secret): bool {
+    $meta = cap_session_read_meta($map, $hash);
+    if ($meta === null || $secret === '') return false;
+    $expected = $meta['withdraw_hashes'][$seatId] ?? null;
+    if (!is_string($expected)
+            || !hash_equals($expected, hash('sha256', $secret))) {
+        return false;
+    }
+    return cap_session_delete($map, $hash);
+}
+
 /* Host publish. One live artifact per room: republishing
    mints a fresh hash and deletes the previous page, so a
    room never leaves orphan public pages behind. */
@@ -542,6 +768,35 @@ function cap_host_session_publish(array &$store, array $room,
     if ($error !== null) {
         return ['_code' => $error[0], 'error' => $error[1],
             'error_description' => $error[2]];
+    }
+    /* Participant-tap ledger: the artifact must be the exact
+       preview every named person consented to. */
+    $ledger = $room['session_consent'] ?? null;
+    $previewHash = cap_session_preview_hash($artifact);
+    if (!is_array($ledger)
+            || time() >= (int)($ledger['expires_at'] ?? 0)
+            || !hash_equals((string)($ledger['preview_hash']
+                ?? ''), $previewHash)) {
+        return ['_code' => 403, 'error' => 'consent_preview_mismatch',
+            'error_description' => 'open a consent request '
+                . 'for this exact preview first; every named '
+                . 'participant taps consent on their own '
+                . 'device, and any change voids prior taps'];
+    }
+    $withdrawHashes = [];
+    foreach ($artifact['named'] as $n) {
+        $consent = $ledger['consents'][$n['seat_id']] ?? null;
+        if (!is_array($consent) || !empty($consent['declined'])) {
+            return ['_code' => 403, 'error' => 'consent_missing',
+                'error_description' => $n['name']
+                    . ' has not tapped consent for this exact '
+                    . 'preview on their own device; leave '
+                    . 'them unnamed or wait for their tap'];
+        }
+        if (is_string($consent['withdraw_hash'] ?? null)) {
+            $withdrawHashes[$n['seat_id']] =
+                $consent['withdraw_hash'];
+        }
     }
     $now = time();
     $expiresAt = $now + $artifact['ttl_days'] * 86400;
@@ -559,6 +814,8 @@ function cap_host_session_publish(array &$store, array $room,
         'revoke_token_hash' => cap_hash($revokeToken),
         'named_seat_ids' => array_column($artifact['named'],
             'seat_id'),
+        'withdraw_hashes' => $withdrawHashes,
+        'preview_hash' => $previewHash,
     ];
     [$htmlPath, $metaPath] = cap_session_paths(
         $artifact['map'], $hash);
@@ -578,6 +835,7 @@ function cap_host_session_publish(array &$store, array $room,
         cap_session_delete($prior['map'], $prior['hash']);
     }
     $url = cap_session_url($artifact['map'], $hash);
+    unset($store['rooms'][$roomId]['session_consent']);
     $store['rooms'][$roomId]['session_artifact'] = [
         'map' => $artifact['map'], 'hash' => $hash,
         'url' => $url, 'expires_at' => $expiresAt,

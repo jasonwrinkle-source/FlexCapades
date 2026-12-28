@@ -1179,6 +1179,10 @@ function cap_room_public(array $room, ?int $sinceSeq = null): array {
         'flow_ledger' => cap_flow_ledger_state($room),
         'breakout_decision' => cap_breakout_decision_state($room),
         'carryover' => cap_carryover_state($room),
+        'session_consent' => function_exists(
+            'cap_session_consent_state')
+            ? cap_session_consent_state($room) : null,
+        'session_artifact' => $room['session_artifact'] ?? null,
         'pending_comments' => array_values(array_filter(
             $room['comments'] ?? [],
             function ($c) { return empty($c['picked_up']); })),

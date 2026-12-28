@@ -17,12 +17,22 @@ if ($method === 'POST') {
     $body = json_decode((string)file_get_contents('php://input'),
         true);
     if (!is_array($body)) $body = $_POST;
-    $ok = ($body['action'] ?? '') === 'revoke'
+    $ok = (($body['action'] ?? '') === 'revoke'
         && is_string($body['map'] ?? null)
         && is_string($body['hash'] ?? null)
         && is_string($body['revoke_token'] ?? null)
         && cap_session_revoke_with_token($body['map'],
-            $body['hash'], $body['revoke_token']);
+            $body['hash'], $body['revoke_token']))
+        /* Participant withdraw: anyone named on the page can
+           take it down with the secret their device kept at
+           consent time, no host needed. */
+        || (($body['action'] ?? '') === 'withdraw'
+        && is_string($body['map'] ?? null)
+        && is_string($body['hash'] ?? null)
+        && is_string($body['seat_id'] ?? null)
+        && is_string($body['withdraw_secret'] ?? null)
+        && cap_session_withdraw($body['map'], $body['hash'],
+            $body['seat_id'], $body['withdraw_secret']));
     cap_send_json($ok ? 200 : 404,
         $ok ? ['revoked' => true]
             : ['error' => 'not_found']);
