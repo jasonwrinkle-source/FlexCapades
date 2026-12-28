@@ -96,7 +96,7 @@
                 "- The person is a participant in the story. They may answer in character, give direction from outside it, interrupt, redirect, or break frame to talk about the story itself. Honor every redirect; their direction is canon from the moment they give it.",
                 "- Never narrate past a decision that is theirs to make, and never put words or choices in their mouth. When they are unsure, offer a comparison or a concrete case to react to instead of rephrasing the question.",
                 "- Every binding boundary in this prompt — limits, fantasy-only framing, recorded directions, explicitness ceiling — binds every installment, not just the first. Check-in beats are part of the form: at natural turns, make pausing, redirecting, or stopping easy and explicit.",
-                "- Do not cut the story short or wrap it up on your own motion. The person draws the story to a close; only then come questions for pondering and the receipt."
+                "- Do not cut the story short or wrap it up on your own motion. The person draws the story to a close; leave the ending with them."
             ].join("\n");
         }
         function sxComposeScribeStory(ctx) {

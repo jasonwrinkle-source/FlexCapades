@@ -1,3 +1,65 @@
+        function sxStoryEntry() {
+            const box = e.byId("storyPurposeField");
+            if (!box || !sxScribeIsStoryForm()) return null;
+            const skin = window.SX.sxMapTalkSkin?.()?.id || window.SX.SX_TARGET_SKIN || "";
+            const sex = skin === "sexcapades" && sxScribeExplicitCeiling();
+            return {
+                explore: box.querySelector('input[name="storyPurpose"]:checked')?.value === "explore",
+                tell: e.byId("storyDoor").value === "tell",
+                sex, skin
+            };
+        }
+        function sxStoryFrame({explore,tell,sex,skin}) {
+            const genre = sex ? "an adult fantasy" : ({
+                quest:"an adventure at a crossroads", polis:"a life shaped by a public decision",
+                respons:"a difficult conversation", responsa:"a difficult conversation",
+                teleo:"a project someone stuck with or walked away from",
+                fores:"a turning point in a faith journey", fore:"a turning point in a faith journey"
+            })[skin.replace(/capades$/, "")] || "a scene native to this map";
+            const thana = skin === "thanacapades";
+            const lines = [explore ? "EXPLORE — from story to map." : "FULFILL — from wish or map to story.",
+                "Sage, begin with " + genre + ". Keep all boundaries, exclusions, safety rules and current instructions binding.",
+                thana ? "Adults only. Before starting require a named human safety handler. Pause if absent. Fictional material only. Never invite lived disclosures or infer ratings from them. Stop and skip take priority over all story and receipt instructions." : "",
+                thana && tell ? "TELL YOUR STORY. Invite only a fictional moment. Wait for the storyteller." : tell ? "TELL YOUR STORY. Invite one freely chosen moment in the person's words. If already supplied, start there. Otherwise wait. Do not invent what happened or press for private details."
+                     : "GUIDE A STORY. Put the person inside a concrete scene. Give each path an honest cost and attraction, no favored answer. Always allow another path, skip or stop."];
+            if (!explore) return lines.concat(
+                "Use the stated wish or known preferences. Ask for a premise if both are absent. Let the person steer for pleasure alone.",
+                "No measurement, profiling, inferred ratings, notes, tracking or receipt. Only discuss recording if explicitly asked. Never treat fiction as consent."
+            ).join("\n");
+            return lines.concat(
+                "Tell them first that choices shape a draft map they can correct. Work one beat at a time. Wait for their response. Do not write their choices for them.",
+                tell && !thana ? "Listen for what they actually chose and why. Treat lived choices as stronger evidence, never proof of a lasting view."
+                     : "At a fork, explore an unknown rather than retest a settled view. Invented choices show preferences in this story only. Keep ideal and real separate.",
+                "Use only what each person chose, volunteered or actively leaned into. Suggested details merely tolerated, omissions and skips are no position, never neutral. No inference by extension or from a fictional character to a person.",
+                "If uncertainty matters, use one character question, brief aside or widget for a consequential independent issue. At most once per three beats, never at every fork. Let silence stand.",
+                "Keep advocacy and receptivity independent, each pole and flank separate.",
+                sex ? "Keep give and receive independent. Distinguish do, watch and imagine-only per thread. Never transfer fantasy to real intent." : "",
+                "At the end, read back the person’s position in ordinary language before showing any numbers. Tie each inference to a specific choice and explain what remains uncertain. Keep personal interpretations private unless permission is explicit. Stop or skip always takes priority.",
+                "At a requested pause or ending show each tentative reading with its evidence and invite corrections or removal. No machine-readable blocks until the person explicitly accepts the corrected draft and asks for a receipt. Only then use the contract below. Omit unsupported fields and unapproved guesses."
+            ).filter(Boolean).join("\n");
+        }
+        function sxStoryReturn(entry, cast, known) {
+            const SX = window.SX;
+            SX.sxScribeRatingPasteContext = null;
+            SX.storyReceiptMode = entry.explore ? "explore" : "fulfill";
+            if (!entry.explore) return "";
+            const scope = scribeEncounterHandoff?.topicIds || [];
+            const visible = typeof sxTopicPassesVeil === "function" ? sxTopicPassesVeil : window.__sxTopicPassesVeil;
+            const topics = (SX.SX_SKIN_TOPICS || []).filter(t =>
+                (!scope.length || scope.includes(t.id)) &&
+                cast.every(id => typeof visible === "function" && visible(t.id,id)));
+            const ids = topics.map(t => t.id);
+            const participants = cast.map(id => ({id, name:sxCastNameText(id)}));
+            if (!ids.length || !SX.sxPastebackContractInstruction ||
+                new Set(participants.map(p=>p.name.toLowerCase())).size !== cast.length)
+                return "No safe receipt target. Keep the review conversational only.";
+            SX.sxScribeRatingPasteContext = {topicIds:ids, participants};
+            const catalog = topics.map(t => [t.id,t.label || t.name,t.question,t.widget,
+                (t.poles || []).map(p => p.key).join(",")].filter(Boolean).join(" | "));
+            return ["Only after approval. Use only these map keys. Already covered: " +
+                known.filter(id=>ids.includes(id)).join(", "), catalog.join("\n"),
+                SX.sxPastebackContractInstruction({participants,widget:false})].join("\n\n");
+        }
         function sxBuildScribePrompt(precomputed) {
             scribePrivateScope = null;
             if (typeof window.SX.sxSyncPrivateIndabaButton === "function") window.SX.sxSyncPrivateIndabaButton();
@@ -61,20 +123,21 @@
             const promptCtx = { castIds, isSingle, isStory, leadName, castNames, castNameList, castSummary, establishedKindLabel, targetInfo, targetDisplayName, roleDynamics, roleDynamicText, fantasyTopics, triedTopics, promptMatchData, sections: null };
             sxRenderScribeBrief(promptCtx);
             promptCtx.sections = sxScribeSharedSections(castIds, isSingle, isStory, roleDynamics, promptMatchData, fantasyTopics, triedTopics);
-            const composedPrompt = isStory ? (sxScribeIsDiscussion() ? sxComposeScribeDiscussion(promptCtx) : sxScribeExplicitCeiling() ? sxComposeScribeStory(promptCtx) : sxComposeScribeStoryVanilla(promptCtx)) : sxComposeScribeGuide(promptCtx);
+            const entry = isStory && !sxScribeIsDiscussion() && typeof sxStoryEntry === "function" ? sxStoryEntry() : null;
+            const composedPrompt = entry?.explore ? [
+                "Use these profiles only as background. Never assign a character's choices to the storyteller.",
+                promptCtx.sections.F, "Hard limits: " + promptCtx.sections._,
+                "Use the map index only as reference. Skip limits and uninvited sensitive material.",
+                scribeRequestText
+            ].filter(Boolean).join("\n\n") : isStory ? (sxScribeIsDiscussion() ? sxComposeScribeDiscussion(promptCtx) : sxScribeExplicitCeiling() ? sxComposeScribeStory(promptCtx) : sxComposeScribeStoryVanilla(promptCtx)) : sxComposeScribeGuide(promptCtx);
             let finalPrompt = sxFinishScribePrompt(composedPrompt, promptCtx);
-            // Paste-back loop (owner order 2026-12-11): discussion
-            // Scribe only — a story or scene guide records no
-            // ratings. A new prompt voids suggestions pasted for
-            // the old one, same freshness rule as the zero-profile
-            // builder.
-            // Story receipt (2026-12-14): a story session returns
-            // discoveries through the same paste-back grammar as a
-            // discussion — ratings/reasons surfaced, future
-            // questions — after the story, never inside it.
+            window.SX.storyReceiptMode = null;
+            const covered = promptMatchData.established.concat(promptMatchData.curious).map(x=>x.id);
             const ratingSection = isStory
-                ? sxScribeRatingPasteSection(castIds, promptMatchData.established.concat(promptMatchData.curious).map(x => x.id))
+                ? (entry ? sxStoryReturn(entry, castIds, covered) : sxScribeRatingPasteSection(castIds, covered))
                 : (window.SX.sxScribeRatingPasteContext = null, "");
+            if (entry) finalPrompt = [sxStoryFrame(entry), ...(entry.skin === "thanacapades" ? window.SX.SX_SCRIBE?.prompt?.rules || [] : []), finalPrompt,
+                "Story purpose above governs delivery and inference. Never override a safety boundary."].join("\n\n");
             if (ratingSection) finalPrompt = [finalPrompt, ratingSection].join("\n\n");
             const scribeSugg = e.byId("scribeRatingSuggestions");
             if (scribeSugg) { scribeSugg.replaceChildren(); scribeSugg.hidden = true; }
@@ -266,6 +329,21 @@
                 try {
                     if (window.SX && typeof window.SX.sxMapTalkTopics === "function") topicIds = (window.SX.sxMapTalkTopics() || []).map(function (t) { return t.id; });
                 } catch (_) { topicIds = []; }
+            }
+            const entry = typeof sxStoryEntry === "function" ? sxStoryEntry() : null;
+            window.SX.storyReceiptMode = null;
+            if (entry) {
+                const receipt = sxStoryReturn(entry, [], []);
+                const rules = entry.skin === "thanacapades" ? window.SX.SX_SCRIBE?.prompt?.rules || [] : [];
+                const frame = sxStoryFrame(entry) + "\nMap: " + entry.skin + "\n" +
+                    (entry.sex ? "Respect the selected boundaries and adult scope." : "Keep the story suitable for general audiences.");
+                scribePromptCache = [frame, ...rules, scribeGuideBriefText, scribeRequestText,
+                    entry.explore ? "" : sxStoryDeliveryInstruction(), receipt].filter(Boolean).join("\n\n");
+                e.byId("scenePromptText").value = scribePromptCache;
+                e.byId("sceneBrief").hidden = false;
+                if (e.byId("scribeManualPath")) e.byId("scribeManualPath").open = true;
+                if (avail) avail.textContent = entry.explore ? "Explore — review before paste-back." : "Fulfill — story only.";
+                return true;
             }
             // Voices: all the map's archetypes with ratings.
             var archetypeIds = [];

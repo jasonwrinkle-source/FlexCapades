@@ -123,17 +123,19 @@ window.SX.sxInit(function initScribeGeminiBYOK() {
   // the reply lands in the same place.
   function sxScribeHandleRatingText(text) {
     var SX = window.SX || {};
+    if (SX.storyReceiptMode === "inactive" || SX.storyReceiptMode === "fulfill") return;
+    if (SX.storyReceiptMode === "explore" && !SX.sxScribeRatingPasteContext) return;
     if (typeof SX.sxHandleRatingPaste !== "function") return;
     var container = document.getElementById("scribeRatingSuggestions");
     var statusEl = document.getElementById("scribeRatingStatus");
     if (typeof SX.sxZeroProfileActive === "function" && SX.sxZeroProfileActive()) {
       var ctx = SX.sxMapTalkContext;
-      SX.sxHandleRatingPaste(text, ctx ? ctx.topicIds : [], container, statusEl);
+      SX.sxHandleRatingPaste(text, SX.storyReceiptMode === "explore" ? SX.sxScribeRatingPasteContext.topicIds : ctx ? ctx.topicIds : [], container, statusEl, { storyScope: SX.storyReceiptMode === "explore" });
       return;
     }
     var personal = SX.sxScribeRatingPasteContext;
     if (personal && personal.topicIds && personal.participants && personal.participants.length) {
-      SX.sxHandleRatingPaste(text, personal.topicIds, container, statusEl, { participants: personal.participants });
+      SX.sxHandleRatingPaste(text, personal.topicIds, container, statusEl, { participants: personal.participants, storyScope: SX.storyReceiptMode === "explore" });
     }
   }
   if (illustrationPasteEl) {
