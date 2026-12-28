@@ -45,6 +45,7 @@
         var status = deps.status;
         var sxLocalStore = deps.sxLocalStore;
         var syncPeers = deps.syncPeers;
+        var syncRoomStore = deps.syncRoomStore;
         var thisDeviceEnrolled = deps.thisDeviceEnrolled;
         var topicLabel = deps.topicLabel;
         var ui = deps.ui;
@@ -82,7 +83,7 @@
             restoreMcpBinding = _ownProfile.restoreMcpBinding,
             memberLabel = _ownProfile.memberLabel,
             duplicateProfileSeats = _ownProfile.duplicateProfileSeats;
-        var _preregistration = _preregistrationModule.create({ UUID_RE: UUID_RE, clearSharedMember: clearSharedMember, cloneJson: cloneJson, exchangeProfileSync: exchangeProfileSync, isConsoleOnly: isConsoleOnly, joinProfileOptions: joinProfileOptions, loadSavedJoinProfile: loadSavedJoinProfile, normalizeShareConsent: normalizeShareConsent, postJoin: postJoin, rememberJoinProfilePid: rememberJoinProfilePid, rememberedJoinProfilePid: rememberedJoinProfilePid, renderLive: renderLive, roomCapGate: roomCapGate, roomCode: roomCode, roomDisplayNameFor: roomDisplayNameFor, stagedEntryCapKey: stagedEntryCapKey, status: status, sxLocalStore: sxLocalStore, syncPeers: syncPeers, thisDeviceEnrolled: thisDeviceEnrolled, topicLabel: topicLabel, ui: ui, ownProfileIdentity: ownProfileIdentity, ensureOwnRecordingProfile: ensureOwnRecordingProfile });
+        var _preregistration = _preregistrationModule.create({ UUID_RE: UUID_RE, clearSharedMember: clearSharedMember, cloneJson: cloneJson, exchangeProfileSync: exchangeProfileSync, isConsoleOnly: isConsoleOnly, joinProfileOptions: joinProfileOptions, loadSavedJoinProfile: loadSavedJoinProfile, normalizeShareConsent: normalizeShareConsent, postJoin: postJoin, rememberJoinProfilePid: rememberJoinProfilePid, rememberedJoinProfilePid: rememberedJoinProfilePid, renderLive: renderLive, roomCapGate: roomCapGate, roomCode: roomCode, roomDisplayNameFor: roomDisplayNameFor, stagedEntryCapKey: stagedEntryCapKey, status: status, sxLocalStore: sxLocalStore, syncPeers: syncPeers, syncRoomStore: syncRoomStore, thisDeviceEnrolled: thisDeviceEnrolled, topicLabel: topicLabel, ui: ui, ownProfileIdentity: ownProfileIdentity, ensureOwnRecordingProfile: ensureOwnRecordingProfile });
         var PREREG_KEY = _preregistration.PREREG_KEY,
             normalizePreregistered = _preregistration.normalizePreregistered,
             loadPreregistered = _preregistration.loadPreregistered,

@@ -81,6 +81,7 @@
         var status = deps.status;
         var sxLocalStore = deps.sxLocalStore;
         var sxTimers = deps.sxTimers;
+        var syncRoomStore = deps.syncRoomStore;
         var taxoPolemicsProtocol = deps.taxoPolemicsProtocol;
         var topicLabel = deps.topicLabel;
         var ui = deps.ui;
@@ -431,6 +432,7 @@
         return bits.join(" ");
     }
     function updateMcpPanel() {
+        if (typeof syncRoomStore === "function") syncRoomStore("mcp-panel");
         // In-place only: a 2s poll must never remount the canonical
         // widget under someone's finger. Setup buttons live in
         // Stager (Jason, 2026-12-22); Session keeps the live

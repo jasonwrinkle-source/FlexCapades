@@ -172,6 +172,26 @@
         sendTimer: null, autoJoinCode: null, mcp: null,
         mcpTransport: null, topicCatalogOverride: null,
         pendingReasonHighlights: [], qrScan: null };
+    /* Unified reactive RoomStore (P3): single source of truth
+       shared between Stager (10g0) and Session (10h*). */
+    var roomStore = (typeof window !== "undefined" && window.SX && window.SX.sxRoomStore) ||
+        (typeof require === "function" ? require("./01d-room-store.js") : null);
+    function syncRoomStore(reason) {
+        if (!roomStore || typeof roomStore.syncFromSentinel !== "function") return false;
+        return roomStore.syncFromSentinel(ui, {
+            isConsoleOnly: scope.isConsoleOnly,
+            ownProfileIdentity: scope.ownProfileIdentity,
+            roomOccupancy: scope.roomOccupancy,
+            hostAssignmentOf: scope.hostAssignmentOf,
+            mcpStatusText: scope.mcpStatusText,
+            mcpStatusTip: scope.mcpStatusTip,
+            voiceTransport: function () {
+                try {
+                    return (scope.sxLocalStore && scope.sxLocalStore().get("sxVoiceTransportDefault")) || "";
+                } catch (e) { return ""; }
+            }
+        }, reason);
+    }
 
     /* 10h34-sentinel-reason-actions.js */
     var _sentinelReasonActions = (typeof require === "function")
@@ -280,7 +300,8 @@
         normalizeRoomNote = _agenda.normalizeRoomNote, recordNoteAsHost = _agenda.recordNoteAsHost,
         META_CATEGORIES = _agenda.META_CATEGORIES,
         normalizeMetaFeedback = _agenda.normalizeMetaFeedback,
-        recordMetaFeedbackAsHost = _agenda.recordMetaFeedbackAsHost, recordStructuredAsHost = _agenda.recordStructuredAsHost,
+        recordMetaFeedbackAsHost = _agenda.recordMetaFeedbackAsHost,
+        recordStructuredAsHost = _agenda.recordStructuredAsHost,
         normalizeGhostProposal = _agenda.normalizeGhostProposal,
         validateGhostProposal = _agenda.validateGhostProposal,
         ownGhostProposal = _agenda.ownGhostProposal,
@@ -582,7 +603,8 @@
         scope.normalizeRoomNote = normalizeRoomNote; scope.recordNoteAsHost = recordNoteAsHost;
         scope.META_CATEGORIES = META_CATEGORIES;
         scope.normalizeMetaFeedback = normalizeMetaFeedback;
-        scope.recordMetaFeedbackAsHost = recordMetaFeedbackAsHost; scope.recordStructuredAsHost = recordStructuredAsHost;
+        scope.recordMetaFeedbackAsHost = recordMetaFeedbackAsHost;
+        scope.recordStructuredAsHost = recordStructuredAsHost;
         scope.normalizeGhostProposal = normalizeGhostProposal;
         scope.validateGhostProposal = validateGhostProposal;
         scope.ownGhostProposal = ownGhostProposal; scope.ghostWidgetOverlay = ghostWidgetOverlay;
@@ -600,10 +622,11 @@
         scope.reviewNavHtml = reviewNavHtml; scope.proposedTopicPanelHtml = proposedTopicPanelHtml;
         scope.promoteCurrentProposedTopic = promoteCurrentProposedTopic;
         scope.vetoCurrentProposedTopic = vetoCurrentProposedTopic;
-        scope.ghostProtocol = ghostProtocol; scope.developmentExportText = developmentExportText;
+        scope.ghostProtocol = ghostProtocol;
         scope.facilitatorPreparationText = facilitatorPreparationText;
         scope.facilitatorLiveRulesText = facilitatorLiveRulesText;
         scope.facilitatorReferenceText = facilitatorReferenceText;
+        scope.developmentExportText = developmentExportText;
         scope.reasonHighlightProtocol = reasonHighlightProtocol;
         scope.taxoPolemicsProtocol = taxoPolemicsProtocol;
         scope.mandatoryTopicSyncProtocol = mandatoryTopicSyncProtocol;
@@ -696,6 +719,7 @@
         scope.FREE_JOINERS = FREE_JOINERS; scope.WINDOW_JOINERS = WINDOW_JOINERS;
         scope.POLL_MS = POLL_MS; scope.DOOR_HEARTBEAT_MS = DOOR_HEARTBEAT_MS;
         scope.UUID_RE = UUID_RE; scope.sxTimers = sxTimers; scope.ui = ui;
+        scope.roomStore = roomStore; scope.syncRoomStore = syncRoomStore;
         scope.LOST_CUE_COOLDOWN_MS = LOST_CUE_COOLDOWN_MS;
         return scope;
     }

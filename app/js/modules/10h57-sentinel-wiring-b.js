@@ -30,7 +30,10 @@
             breakoutSeatIds = scope.breakoutSeatIds, ui = scope.ui,
             fillDiscussedSources = scope.fillDiscussedSources,
             undiscussedReasonPicks = scope.undiscussedReasonPicks,
-            REASON_FLANKS = scope.REASON_FLANKS, facilitatorModeText = scope.facilitatorModeText,
+            ownReasonWeights = scope.ownReasonWeights, REASON_FLANKS = scope.REASON_FLANKS,
+            facilitatorModeText = scope.facilitatorModeText,
+            topicReasonGroups = scope.topicReasonGroups,
+            reasonHighlightKey = scope.reasonHighlightKey,
             agendaPreviewHtml = scope.agendaPreviewHtml, displayedTopicId = scope.displayedTopicId,
             reviewNavHtml = scope.reviewNavHtml,
             proposedTopicPanelHtml = scope.proposedTopicPanelHtml,
@@ -377,10 +380,8 @@
     var _sentinelReasonRenderApi = _sentinelReasonRender.create({
         esc: esc, fillDiscussedSources: fillDiscussedSources,
             isConsoleOnly: function () { return scope.isConsoleOnly.apply(null, arguments); },
-            undiscussedReasonPicks: undiscussedReasonPicks,
-            topicReasonGroups: function (t) { return scope.topicReasonGroups(t); },
-            ownReasonWeights: function (t) { return scope.ownReasonWeights(t); },
-            reasonHighlightKey: function (r) { return scope.reasonHighlightKey(r); }
+            undiscussedReasonPicks: undiscussedReasonPicks, topicReasonGroups: topicReasonGroups,
+            ownReasonWeights: ownReasonWeights, reasonHighlightKey: reasonHighlightKey
     });
     var sourcesDisclosureHtml = _sentinelReasonRenderApi.sourcesDisclosureHtml,
         reasonPanelHtml = _sentinelReasonRenderApi.reasonPanelHtml;
@@ -448,11 +449,10 @@
             facilitatorBridgeHtml: function () { return scope.facilitatorBridgeHtml.apply(null, arguments); },
             voiceConsentSeatVeiled: voiceConsentSeatVeiled, PRIVATE_MIX_MODES: PRIVATE_MIX_MODES,
             DISCORD_VOICES: DISCORD_VOICES, discordVoiceChoice: discordVoiceChoice,
-            fetchDiscordChannels: fetchDiscordChannels,
             discordChannelsForRoom: discordChannelsForRoom,
-            discordChannelChoice: discordChannelChoice,
-            discordVoiceAllowed: discordVoiceAllowed,
-            LIVEKIT_VOICES: LIVEKIT_VOICES, livekitVoiceChoice: livekitVoiceChoice,
+            discordChannelChoice: discordChannelChoice, fetchDiscordChannels: fetchDiscordChannels,
+            discordVoiceAllowed: discordVoiceAllowed, LIVEKIT_VOICES: LIVEKIT_VOICES,
+            livekitVoiceChoice: livekitVoiceChoice,
             captionsOn: function () { return scope.captionsOn.apply(null, arguments); }
     });
     var stewardWorkerPresent = _sentinelVoiceRenderApi.stewardWorkerPresent,
@@ -618,8 +618,7 @@
         scope.discordChannelsForRoom = discordChannelsForRoom;
         scope.discordChannelChoice = discordChannelChoice;
         scope.setDiscordChannelChoice = setDiscordChannelChoice;
-        scope.discordVoiceAllowed = discordVoiceAllowed;
-        scope.LIVEKIT_VOICES = LIVEKIT_VOICES;
+        scope.discordVoiceAllowed = discordVoiceAllowed; scope.LIVEKIT_VOICES = LIVEKIT_VOICES;
         scope.livekitVoiceChoice = livekitVoiceChoice;
         scope.setLivekitVoiceChoice = setLivekitVoiceChoice; scope.startPairVoice = startPairVoice;
         scope.stopFacilitatorBridge = stopFacilitatorBridge;

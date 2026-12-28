@@ -42,7 +42,7 @@
             moveBreakoutMember = scope.moveBreakoutMember,
             isBreakoutFacilitator = scope.isBreakoutFacilitator,
             normalizeBreakout = scope.normalizeBreakout, ownBreakoutGroup = scope.ownBreakoutGroup,
-            ui = scope.ui, openMessageTo = scope.openMessageTo,
+            ui = scope.ui, syncRoomStore = scope.syncRoomStore, openMessageTo = scope.openMessageTo,
             signalUndiscussedReasons = scope.signalUndiscussedReasons,
             toggleInfluentialReason = scope.toggleInfluentialReason,
             updateReasonPanel = scope.updateReasonPanel,
@@ -85,8 +85,10 @@
             flushGhostStatesToMcp = scope.flushGhostStatesToMcp,
             normalizeReasonHighlights = scope.normalizeReasonHighlights,
             recordBreadcrumbAsHost = scope.recordBreadcrumbAsHost,
-            recordMetaFeedbackAsHost = scope.recordMetaFeedbackAsHost, recordStructuredAsHost = scope.recordStructuredAsHost,
-            recordNoteAsHost = scope.recordNoteAsHost, copyOwnReceipt = scope.copyOwnReceipt,
+            recordMetaFeedbackAsHost = scope.recordMetaFeedbackAsHost,
+            recordNoteAsHost = scope.recordNoteAsHost,
+            recordStructuredAsHost = scope.recordStructuredAsHost,
+            copyOwnReceipt = scope.copyOwnReceipt,
             copyTextWithFallback = scope.copyTextWithFallback,
             applyCarrybackAsHost = scope.applyCarrybackAsHost,
             applyDecisionAsHost = scope.applyDecisionAsHost,
@@ -274,8 +276,7 @@
             currentCarry: currentCarry, currentFacilitatorMode: currentFacilitatorMode,
             facilitatorModeText: facilitatorModeText,
             forwardFloorToMcp: function () { return scope.forwardFloorToMcp.apply(null, arguments); },
-            ghostProtocol: ghostProtocol,
-            facilitatorPreparationText: facilitatorPreparationText,
+            ghostProtocol: ghostProtocol, facilitatorPreparationText: facilitatorPreparationText,
             facilitatorLiveRulesText: facilitatorLiveRulesText,
             facilitatorReferenceText: facilitatorReferenceText,
             hostAssignmentOf: function () { return scope.hostAssignmentOf.apply(null, arguments); },
@@ -316,6 +317,7 @@
         rejectPendingConfig = _sentinelConfigApi.rejectPendingConfig,
         liveConfigProtocolText = _sentinelConfigApi.liveConfigProtocolText,
         focusInstruction = _sentinelConfigApi.focusInstruction,
+        isPrivateReplyMode = _sentinelConfigApi.isPrivateReplyMode,
         roomOccupancy = _sentinelConfigApi.roomOccupancy,
         effectiveReplyMode = _sentinelConfigApi.effectiveReplyMode,
         enforceSoloReplyMode = _sentinelConfigApi.enforceSoloReplyMode;
@@ -448,6 +450,7 @@
         myName = _sentinelJoinApi.myName, savedJoinProfiles = _sentinelJoinApi.savedJoinProfiles,
         loadSavedJoinProfile = _sentinelJoinApi.loadSavedJoinProfile,
         joinProfileOptions = _sentinelJoinApi.joinProfileOptions,
+        leftmostTabProfile = _sentinelJoinApi.leftmostTabProfile,
         joinPickerDiagnostic = _sentinelJoinApi.joinPickerDiagnostic,
         rememberedJoinProfilePid = _sentinelJoinApi.rememberedJoinProfilePid,
         rememberJoinProfilePid = _sentinelJoinApi.rememberJoinProfilePid,
@@ -633,8 +636,7 @@
             forwardAgendaToMcp: forwardAgendaToMcp, forwardConfigToMcp: forwardConfigToMcp,
             forwardFloorToMcp: function () { return scope.forwardFloorToMcp.apply(null, arguments); },
             forwardRatingStateToMcp: function () { return scope.forwardRatingStateToMcp.apply(null, arguments); },
-            ghostProtocol: ghostProtocol,
-            facilitatorPreparationText: facilitatorPreparationText,
+            ghostProtocol: ghostProtocol, facilitatorPreparationText: facilitatorPreparationText,
             facilitatorLiveRulesText: facilitatorLiveRulesText,
             facilitatorReferenceText: facilitatorReferenceText,
             hasAgeGatePass: function () { return scope.hasAgeGatePass.apply(null, arguments); },
@@ -654,7 +656,8 @@
             queuePendingReasonHighlights: function () { return scope.queuePendingReasonHighlights.apply(null, arguments); },
             ratingSurface: ratingSurface, reasonHighlightProtocol: reasonHighlightProtocol,
             recordBreadcrumbAsHost: recordBreadcrumbAsHost,
-            recordMetaFeedbackAsHost: recordMetaFeedbackAsHost, recordStructuredAsHost: recordStructuredAsHost, recordNoteAsHost: recordNoteAsHost,
+            recordMetaFeedbackAsHost: recordMetaFeedbackAsHost, recordNoteAsHost: recordNoteAsHost,
+            recordStructuredAsHost: recordStructuredAsHost,
             registerProposedTopic: registerProposedTopic, relayVoiceConsent: relayVoiceConsent,
             renderLive: function () { return scope.renderLive.apply(null, arguments); },
             richPromptContextText: richPromptContextText, roomShareCeiling: roomShareCeiling,
@@ -662,7 +665,7 @@
             sexRoomGateBlocked: function () { return scope.sexRoomGateBlocked.apply(null, arguments); },
             shareScopeAllows: shareScopeAllows,
             status: function () { return scope.status.apply(null, arguments); },
-            sxLocalStore: sxLocalStore, sxTimers: sxTimers,
+            sxLocalStore: sxLocalStore, sxTimers: sxTimers, syncRoomStore: syncRoomStore,
             taxoPolemicsProtocol: taxoPolemicsProtocol, topicLabel: topicLabel, ui: ui,
             validateVisual: function () { return scope.validateVisual.apply(null, arguments); },
             wanderingAllowed: wanderingAllowed
@@ -679,6 +682,8 @@
         mcpStatusTip = _sentinelMcpBindingApi.mcpStatusTip,
         updateMcpPanel = _sentinelMcpBindingApi.updateMcpPanel,
         syncHostFocusToMcp = _sentinelMcpBindingApi.syncHostFocusToMcp,
+        syncHostProfileToMcp = _sentinelMcpBindingApi.syncHostProfileToMcp,
+        desiredHostProfileUuid = _sentinelMcpBindingApi.desiredHostProfileUuid,
         retryPendingHostFocus = _sentinelMcpBindingApi.retryPendingHostFocus,
         ensureAgendaForMcp = _sentinelMcpBindingApi.ensureAgendaForMcp,
         createMcpBinding = _sentinelMcpBindingApi.createMcpBinding,
@@ -711,10 +716,10 @@
         scope.sendCohostIntent = sendCohostIntent; scope.allowPendingConfig = allowPendingConfig;
         scope.rejectPendingConfig = rejectPendingConfig;
         scope.liveConfigProtocolText = liveConfigProtocolText;
-        scope.focusInstruction = focusInstruction;
-        scope.roomOccupancy = roomOccupancy;
-        scope.effectiveReplyMode = effectiveReplyMode;
-        scope.enforceSoloReplyMode = enforceSoloReplyMode; scope.DEVICE_IDENTITY_KEY = DEVICE_IDENTITY_KEY;
+        scope.focusInstruction = focusInstruction; scope.isPrivateReplyMode = isPrivateReplyMode;
+        scope.roomOccupancy = roomOccupancy; scope.effectiveReplyMode = effectiveReplyMode;
+        scope.enforceSoloReplyMode = enforceSoloReplyMode;
+        scope.DEVICE_IDENTITY_KEY = DEVICE_IDENTITY_KEY;
         scope.PROFILE_DEVICES_KEY = PROFILE_DEVICES_KEY;
         scope._deviceIdentityPromise = _deviceIdentityPromise;
         scope.devicePubFingerprint = devicePubFingerprint; scope.deviceIdentity = deviceIdentity;
@@ -756,6 +761,7 @@
         scope.savedJoinProfiles = savedJoinProfiles;
         scope.loadSavedJoinProfile = loadSavedJoinProfile;
         scope.joinProfileOptions = joinProfileOptions;
+        scope.leftmostTabProfile = leftmostTabProfile;
         scope.joinPickerDiagnostic = joinPickerDiagnostic;
         scope.rememberedJoinProfilePid = rememberedJoinProfilePid;
         scope.rememberJoinProfilePid = rememberJoinProfilePid;
@@ -781,6 +787,8 @@
         scope.mcpPromptText = mcpPromptText; scope.roomStateAggregateText = roomStateAggregateText;
         scope.mcpStatusText = mcpStatusText; scope.mcpStatusTip = mcpStatusTip;
         scope.updateMcpPanel = updateMcpPanel; scope.syncHostFocusToMcp = syncHostFocusToMcp;
+        scope.syncHostProfileToMcp = syncHostProfileToMcp;
+        scope.desiredHostProfileUuid = desiredHostProfileUuid;
         scope.retryPendingHostFocus = retryPendingHostFocus;
         scope.ensureAgendaForMcp = ensureAgendaForMcp; scope.createMcpBinding = createMcpBinding;
         scope.setCopyBtnLabel = setCopyBtnLabel; scope.finishCopyBtn = finishCopyBtn;

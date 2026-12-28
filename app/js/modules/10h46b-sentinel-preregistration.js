@@ -29,6 +29,7 @@
             status = deps.status,
             sxLocalStore = deps.sxLocalStore,
             syncPeers = deps.syncPeers,
+            syncRoomStore = deps.syncRoomStore,
             thisDeviceEnrolled = deps.thisDeviceEnrolled,
             topicLabel = deps.topicLabel,
             ui = deps.ui,
@@ -464,6 +465,7 @@
             if (s.broadcastRoster) jobs.push(s.broadcastRoster().catch(function (e) { if (typeof window !== "undefined" && window.SX && typeof window.SX.sxErrLog === "function") window.SX.sxErrLog("10h-sentinel-room.js:7113", e); }));
         }
         renderLive(true);
+        if (typeof syncRoomStore === "function") syncRoomStore("rating-participation");
         var bindingNote = "";
         if (s.role === "host" && ui.mcp && ui.mcp.bindingCode && !ui.mcp.stopped &&
             (ui.mcp.hostProfileUuid || null) !== (on ? (s.profileUuid || null) : null)) {

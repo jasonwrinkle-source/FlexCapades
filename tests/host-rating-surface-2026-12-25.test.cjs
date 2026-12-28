@@ -142,7 +142,7 @@ test("Stager Host selection flips the open room seat to rating", () => {
   // Wiring passes the identity accessor restore depends on.
   const wiring = fs.readFileSync(
     "app/js/modules/10h59-sentinel-wiring-d.js", "utf8");
-  assert.match(wiring, /ownProfileIdentity: ownProfileIdentity,\n\s+pairwiseKey/);
+  assert.match(wiring, /ownProfileIdentity: ownProfileIdentity,\s+pairwiseKey/);
 });
 
 test("stale persisted consoleOnly does not block host rating (1251)", () => {
