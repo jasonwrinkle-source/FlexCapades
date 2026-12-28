@@ -65,8 +65,7 @@
             '<div data-group-connect-ai-box>' +
             '<h4 tabindex="0" data-ui-tooltip="' +
             'Copy a prompt, paste into your chat AI. ' +
-            'Sage: runs the room. Interview: ' +
-            'gathers your ratings. Copying opens ' +
+            'Sage runs the room. Copying opens ' +
             'Session. Voice requires this connected ' +
             'MCP LLM.">Connect chat AI (optional, ' +
             'recommended; required for voice)</h4>' +
@@ -81,11 +80,6 @@
             'data-room-agent-copy-role="host" ' +
             'data-ui-tooltip="Facilitate this room.">' +
             'Copy Sage prompt</button>' +
-            '<button type="button" class="action-btn ' +
-            'primary" data-room-interview-me ' +
-            'data-room-agent-copy-role="host" ' +
-            'data-ui-tooltip="Gather your ratings.">' +
-            'Copy interview prompt</button>' +
             '<button type="button" class="action-btn" ' +
             'data-room-mcp-stop hidden data-ui-tooltip="Disconnect the bound AI Sage. The room and its code stay; copy the prompt to connect another AI.">Disconnect AI</button>' +
             '<span class="safety-hint" data-room-mcp-disconnect-status role="status" aria-live="polite"></span>' +
@@ -796,13 +790,6 @@
                     'data-ui-tooltip="Facilitate this ' +
                     'room.">Copy Sage prompt' +
                     '</button>' +
-                    '<button type="button" ' +
-                    'class="action-btn primary" ' +
-                    'data-room-interview-me ' +
-                    'data-room-agent-copy-role="host" ' +
-                    'data-ui-tooltip="Gather your ' +
-                    'ratings.">Copy ' +
-                    'interview prompt</button>' +
                     '<button type="button" ' +
                     'class="action-btn" data-room-mcp-stop ' +
                     'hidden data-ui-tooltip="Disconnect the bound AI Sage. The room and its code stay; copy the prompt to connect another AI.">Disconnect AI</button>' +

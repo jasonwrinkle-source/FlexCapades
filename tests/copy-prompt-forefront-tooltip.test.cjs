@@ -14,7 +14,7 @@ check("Host live controls strip carries mainPromptHtml ahead of topicHtml (Jason
   room.includes("doorbellBannerHtml +\n                mainPromptHtml +") &&
   room.includes("html = controlsHtml + topicHtml"));
 check("copy click via closest", room.includes('t.closest("[data-room-mcp-copy]")'));
-check("interview click via closest", room.includes('t.closest("[data-room-interview-me]")'));
+check("interview button retired", !room.includes("data-room-interview-me"));
 check("button feedback copied", room.includes('"Copied ✓"'));
 check("button feedback connecting", room.includes('"Connecting…"'));
 check("panel status aria-live", room.includes('data-room-mcp-status role="status"'));

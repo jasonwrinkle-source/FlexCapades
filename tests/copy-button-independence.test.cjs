@@ -89,7 +89,8 @@ const card = { querySelector: () => null };
     /querySelectorAll\("\[data-room-mcp-copy\],\[data-room-interview-me\]"\)/,
     "no shared pair label updater");
   assert.match(src, /copyAgentPrompt\("host", card, t\.closest\("\[data-room-mcp-copy\]"\)\)/);
-  assert.match(src, /copyAgentPrompt\("host", card, t\.closest\("\[data-room-interview-me\]"\)\)/);
+  assert.doesNotMatch(src, /data-room-interview-me/,
+    "Interview Me button retired; the conversation door remains (Jason 2026-12-28)");
   assert.match(src, /copyMcpPrompt\(card, t\)/,
     "breakout copy flips only its own button");
   assert.match(src, /copyPromptForAi: function \(pressedBtn\)/);

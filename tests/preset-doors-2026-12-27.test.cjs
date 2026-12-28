@@ -89,4 +89,8 @@ assert.match(collect, /__sxPresetModeChoice/);
 assert.ok(js.indexOf("data-preset-doors") < js.indexOf('data-responsa-mode-chip="stager"'),
   "doors above reply chip");
 assert.match(js, /refreshResponsaChip\(false\);\s+renderPresetDoors\(\);/);
+// Interview Me button retired, door remains (Jason 2026-12-28).
+assert.ok(!js.includes("Copy interview prompt") && !js.includes("data-room-interview-me"),
+  "no Copy interview prompt button beside the door");
+assert.ok(doors.some((d) => d.name === "Interview Me"), "Interview Me door remains");
 console.log("preset-doors-2026-12-27: ok (18 doors)");

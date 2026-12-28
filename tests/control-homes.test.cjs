@@ -178,8 +178,8 @@ console.log("control-homes room-options: ok");
   const room = roomSource();
   const conv = read("app/js/modules/10j-convergence.js");
   const lg = read("app/js/modules/10k-life-groups.js");
-  assert.ok(room.includes(">Copy Sage prompt</button>") && room.includes(">Copy interview prompt</button>"),
-    "Connect copy buttons say what they copy (Jason 2026-12-22)");
+  assert.ok(room.includes(">Copy Sage prompt</button>") && !room.includes("Copy interview prompt"),
+    "Connect copy button says what it copies; Interview Me button retired, door remains (Jason 2026-12-28)");
   assert.ok(!room.includes("What this means"), "What-this-means disclosure removed");
   assert.ok(!room.includes("Let AI hear me") && room.includes("No LiveKit Steward worker or LiveKit Sage bridge is hearing LiveKit group voice yet") && room.includes("Sage hearing LiveKit group voice") && room.includes("Discord voice selected"),
     "Let AI hear me removed; hearing copy reflects actual bridge state");

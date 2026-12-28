@@ -71,8 +71,8 @@ assert.doesNotMatch(wire, /agent PARTICIPANT/,
   "participant-AI prompt removed");
 assert.match(room, /Copy Sage prompt/,
   "host prompt stays the Sage prompt");
-assert.match(room, /Copy interview prompt/,
-  "interview secondary copy action remains");
+assert.doesNotMatch(room, /Copy interview prompt/,
+  "Interview Me button retired; door remains (Jason 2026-12-28)");
 
 // 3. Successful copy switches; failure keeps fallback.
 assert.match(room, /if \(r && r\.copied\) switchToSession\(\)/,

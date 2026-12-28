@@ -83,7 +83,6 @@ const EXPECTED = [
   "[data-room-voice-mix-resume]",
   "[data-room-facilitator-bridge]",
   "@closest:[data-room-mcp-copy]",
-  "@closest:[data-room-interview-me]",
   "[data-room-mcp-stop]",
   "[data-room-private-catchup]",
   "[data-room-im-lost]",
@@ -149,8 +148,6 @@ test("source pin: entry order preserved, gate/agenda/reason in sequence", () => 
       seq.push("@reason");
     else if (ahead.includes("[data-room-mcp-copy]"))
       seq.push("@closest:[data-room-mcp-copy]");
-    else if (ahead.includes("[data-room-interview-me]"))
-      seq.push("@closest:[data-room-interview-me]");
     else assert.fail("unclassified [null, step] entry: " +
       ahead.slice(0, 120));
   }

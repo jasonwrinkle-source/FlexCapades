@@ -314,8 +314,7 @@
                     "[data-group-connect-ai]");
                 if (!slot) return;
                 var copyBtn = t.closest(
-                    "[data-room-mcp-copy]," +
-                    "[data-room-interview-me]");
+                    "[data-room-mcp-copy]");
                 if (copyBtn) {
                     copyAgentPrompt("host", slot, copyBtn);
                     return;
@@ -1152,15 +1151,6 @@
             [null, function (ev, t) {
                 if (t.closest && t.closest("[data-room-mcp-copy]")) {
                     copyAgentPrompt("host", card, t.closest("[data-room-mcp-copy]"));
-                    return true;
-                }
-                return false;
-            }],
-            /* closest, not matches: a hit stops
-               dispatch; no hit falls through. */
-            [null, function (ev, t) {
-                if (t.closest && t.closest("[data-room-interview-me]")) {
-                    copyAgentPrompt("host", card, t.closest("[data-room-interview-me]"));
                     return true;
                 }
                 return false;

@@ -89,7 +89,6 @@
             '<strong tabindex="0" data-ui-tooltip="Copy a prompt, paste into your chat AI. Sage: runs the room. Interview: gathers your ratings. Copying opens Session.">Connect chat AI (optional, recommended)</strong>' +
             '<span class="safety-hint" data-room-mcp-status role="status" aria-live="polite" data-ui-tooltip="' + esc(mcpStatusTip()) + '">' + esc(mcpStatusText()) + "</span>" +
             '<button type="button" class="action-btn primary" data-room-mcp-copy data-room-agent-copy-role="host" data-ui-tooltip="Facilitate this room.">Copy Sage prompt</button>' +
-            '<button type="button" class="action-btn primary" data-room-interview-me data-room-agent-copy-role="host" data-ui-tooltip="Gather your ratings.">Copy interview prompt</button>' +
             '<button type="button" class="action-btn" data-room-mcp-stop' +
             (ui.mcp && ui.mcp.bindingId && !ui.mcp.stopped ? "" : " hidden") + " data-ui-tooltip=\"Disconnect the bound AI Sage. The room and its code stay; copy the prompt to connect another AI.\">Disconnect AI</button>" +
             '<span class="safety-hint" data-room-mcp-disconnect-status role="status" aria-live="polite"></span>' +
