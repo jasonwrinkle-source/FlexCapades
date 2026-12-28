@@ -143,6 +143,10 @@
             (markerCue ? "" :
             '<p class="safety-hint">No moment signals yet.</p>')) +
             (zone === "history" ? "" :
+            '<label class="safety-hint"><input type="checkbox" ' +
+            'data-conv-changed-share> Share this with the group ' +
+            'and carry it to next time (unchecked: private, ' +
+            'yours only)</label>' +
             '<textarea data-conv-changed-text rows="2" ' +
             'maxlength="500" style="width:100%" placeholder="' +
             'Because\u2026 (for I moved / I learned / I am unconvinced)" ' +

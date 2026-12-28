@@ -344,6 +344,77 @@ function tool_list_topics(string $name, array $args, array $auth): array {
             'structuredContent' => ['skin' => $args['skin'], 'count' => count($list), 'topics' => $list]];
 }
 
+function tool_search_topics(string $name, array $args, array $auth): array {
+    // Cross-map bridge for Sage (Jason, 2026-12-27): humans
+    // search by question meaning in the header; Sage gets the
+    // same meaning index here. Vanilla law from the bound
+    // room's own skin, never a caller-supplied one.
+    $q = trim((string)($args['query'] ?? ''));
+    if ($q === '' || mb_strlen($q) > 300) {
+        throw new RuntimeException('query required (max 300 chars)');
+    }
+    $adultOk = false;
+    if (!empty($args['room_binding'])) {
+        $partition = cap_partition_for($auth, $args['room_binding']);
+        $roomSkin = $partition['room']['skin'] ?? null;
+        $adultOk = cap_is_adult_skin($roomSkin);
+    }
+    $indexPath = __DIR__ . '/../hosted/api/meaning-index.json';
+    $index = json_decode((string)@file_get_contents($indexPath), true);
+    if (!is_array($index) || !isset($index['topics'], $index['idf'])) {
+        throw new RuntimeException('meaning index unavailable');
+    }
+    $stop = array_flip($index['stop'] ?? []);
+    $syn = $index['synonyms'] ?? [];
+    $idf = $index['idf'];
+    preg_match_all("/[a-z][a-z'-]+/", strtolower($q), $m);
+    $vec = [];
+    foreach ($m[0] as $raw) {
+        if (isset($stop[$raw]) || strlen($raw) <= 2) continue;
+        $w = $raw;
+        foreach (['ingly', 'edly', 'ing', 'ed', 'es', 's'] as $suf) {
+            if (strlen($w) > strlen($suf) + 3
+                    && str_ends_with($w, $suf)) {
+                $w = substr($w, 0, -strlen($suf));
+                break;
+            }
+        }
+        if (isset($idf[$w])) $vec[$w] = ($vec[$w] ?? 0) + $idf[$w];
+        if (isset($syn[$w])) $vec[$syn[$w]] = max($vec[$syn[$w]] ?? 0, 5.0);
+    }
+    $results = [];
+    if ($vec) {
+        $norm = sqrt(array_sum(array_map(
+            fn($v) => $v * $v, $vec))) ?: 1.0;
+        foreach ($vec as $k => $v) $vec[$k] = $v / $norm;
+        $scored = [];
+        foreach ($index['topics'] as $t) {
+            if (!empty($t['adult']) && !$adultOk) continue;
+            $score = 0.0;
+            foreach ($t['vec'] as $term => $weight) {
+                if (isset($vec[$term])) $score += $vec[$term] * $weight;
+            }
+            if ($score > 0.04) $scored[] = [$score, $t];
+        }
+        usort($scored, fn($a, $b) => $b[0] <=> $a[0]);
+        foreach (array_slice($scored, 0, 12) as [$score, $t]) {
+            $results[] = ['skin' => $t['skin'], 'map' => $t['map'],
+                'id' => $t['id'], 'label' => $t['label'],
+                'question' => $t['question'],
+                'score' => round($score, 3)];
+        }
+    }
+    $lines = array_map(function ($r) {
+        return $r['skin'] . '/' . $r['id'] . '  ' . $r['label']
+            . ' — ' . $r['question'];
+    }, $results);
+    return ['content' => [['type' => 'text',
+                'text' => $lines ? implode("\n", $lines)
+                    : 'No near topic on any map for that question.']],
+            'structuredContent' => ['query' => $q,
+                'count' => count($results), 'topics' => $results]];
+}
+
 function tool_get_ratings(string $name, array $args, array $auth): array {
     $partition = cap_partition_for($auth, $args['room_binding'] ?? null);
     // Item 10 (Jason 2026-12-25): bound facilitator reads the

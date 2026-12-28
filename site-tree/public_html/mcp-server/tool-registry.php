@@ -65,6 +65,7 @@ function cap_tool_table(): array {
         'record_meta_feedback' => ['scope' => 'capades.write', 'handler' => 'tool_record_note'],
         'record_rating' => ['scope' => 'capades.write', 'handler' => 'tool_record_rating'],
         'list_topics' => ['scope' => 'capades.read', 'handler' => 'tool_list_topics'],
+        'search_topics' => ['scope' => 'capades.read', 'handler' => 'tool_search_topics'],
         'bind_room' => ['scope' => 'capades.write', 'handler' => 'tool_bind_room'],
         'room_status' => ['scope' => 'capades.read', 'handler' => 'tool_room_status'],
         'room_wait' => ['scope' => 'capades.read', 'handler' => 'tool_room_wait'],

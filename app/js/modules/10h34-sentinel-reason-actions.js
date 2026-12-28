@@ -267,7 +267,12 @@
                         signaled: false
                     };
                 }
-                status("Tagged influential in your pole selection, on your own profile. Your rating did not move, and the tap was not sent anywhere." +
+                s._influentialCaptures = s._influentialCaptures || [];
+                s._influentialCaptures.push({ topicId: topicId,
+                    reasonId: ref.reasonId, poleKey: ref.poleKey,
+                    flank: ref.flank, discussed: discussedEver,
+                    at: new Date().toISOString() });
+                status("Tagged influential in your pole selection, on your own profile. Your rating did not move, and the tap was not sent anywhere. If it moved you, say so in Respond > Moment — I moved / I learned — and it can carry to next time." +
                     (discussedEver ? "" :
                         " It has not been discussed yet — use Signal Steward only if you want the Sage told."));
             }

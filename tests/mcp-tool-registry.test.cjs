@@ -31,8 +31,11 @@ const port = 18941 + Math.floor(Math.random() * 400);
    gains kind mail|ruling|decision + retention wording. */
 /* Updated 2026-12-27 (P1 PHP 8.3 verify): 52 tools (+record_conversation,
    conversation_record, sage_protocol; 92988 bytes). */
+/* Updated 2026-12-27 (conversation capture): 53 tools
+   (+search_topics cross-map bridge), 93975 bytes; SHA pin
+   recomputed with php 8.4.14 static lane at push time. */
 const TOOLS_LIST_SHA256 =
-  "82e66e74350e28cba24d8992e2f47b8c488751b551e4e818b58d5022305d8627";
+  "f831026e2e41875346fcfd0b821718f891be909aeda52f291d23296e5fff5d27";
 const ORDER = [
   "interaction_write", "interaction_events", "mail_claim", "mail_send",
   "mail_inbox", "mail_read", "mail_ack", "mail_thread", "gap_report",
@@ -43,7 +46,7 @@ const ORDER = [
   "show_topic", "speak_to_room", "answer_private_ask", "flow_ledger",
   "director_steer", "tabletop_panel", "tabletop_choice", "tabletop_dice",
   "record_breadcrumb", "record_note", "record_meta_feedback",
-  "record_rating", "list_topics", "bind_room", "room_status", "room_wait",
+  "record_rating", "list_topics", "search_topics", "bind_room", "room_status", "room_wait",
   "update_room_config", "highlight_reasons", "propose_rating",
   "propose_topic", "get_ratings", "breakout_decision", "carryover_status",
   "answer_parked_question", "record_conversation", "conversation_record",
@@ -58,7 +61,7 @@ if (phpExec) {
     { encoding: "utf8" });
   assert.strictEqual(harness.status, 0,
     `registry harness: ${harness.stdout} ${harness.stderr}`);
-  assert.ok(harness.stdout.includes("ok mcp-tool-registry harness tools=52"),
+  assert.ok(harness.stdout.includes("ok mcp-tool-registry harness tools=53"),
     harness.stdout);
 }
 
@@ -80,8 +83,8 @@ for (const name of ORDER) {
   assert.strictEqual(rows, 1, `registry row once: ${name}`);
 }
 assert.strictEqual(
-  (schema.match(/\['name' => '[a-z_]+',/g) || []).length, 27,
-  "27 inline definitions in tool-schema.php (+room_wait, record_conversation, conversation_record)");
+  (schema.match(/\['name' => '[a-z_]+',/g) || []).length, 28,
+  "28 inline definitions in tool-schema.php (+search_topics)");
 
 async function rpc(method, params) {
   const r = await fetch(`http://127.0.0.1:${port}/mcp-server/mcp.php`, {
@@ -123,6 +126,6 @@ async function rpc(method, params) {
     assert.strictEqual(unknown.body.result.isError, true, "unknown isError");
     assert.ok(unknown.body.result.content[0].text
       .includes("unknown tool: no_such_tool"), "unknown wording kept");
-    console.log("ok mcp-tool-registry tools=52 byte-stable");
+    console.log("ok mcp-tool-registry tools=53 byte-stable");
   } finally { srv.kill(); }
 })().catch((e) => { console.error(e); process.exit(1); });

@@ -441,6 +441,9 @@
                     // elimination.
                     var quietSeats = admitted.filter(function (a) {
                         var seat = seats[a.id];
+                        /* Typed participation counts (2026-12-27):
+                           a commenter is not a quiet seat. */
+                        if (seat && seat.comments > 0) return false;
                         if (!seat || !seat.turns) return true;
                         return totalIdentified > 0 &&
                             seat.identified_seconds / totalIdentified < 0.05;

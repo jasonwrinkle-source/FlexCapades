@@ -144,8 +144,18 @@
             .forEach(function (i) { agreements.push(i.text); });
         return { agreements: agreements,
             commitments: commitments, parked: parked,
-            changedMinds: st.changedMinds.map(function (e) {
-                return e.kind + ": " + e.because; }) };
+            /* Only group-audience, unwithdrawn, unveiled
+               entries ride close-out/carryover (2026-12-27
+               capture audit: private/Veiled leaked here). */
+            changedMinds: (st.changedMinds || [])
+                .filter(function (e) {
+                    return e && !e.withdrawn && !e.veiled &&
+                        e.audience === "group"; })
+                .map(function (e) {
+                    return e.kind + ": " + e.because +
+                        (e.mattered && e.mattered.reasonId
+                            ? " [reason " + e.mattered.reasonId + "]"
+                            : ""); }) };
     }
     function icsFor(decided) {
         if (!decided || !decided.start) return "";
@@ -740,13 +750,30 @@
                 if (ta) { ta.scrollIntoView({ block: "center" });
                     ta.focus(); ta.style.outline = "2px solid #f59e0b"; }
                 return; }
+            var shareBox = card && card.querySelector(
+                "[data-conv-changed-share]");
+            var curHl = s.focus && s.reasonHighlights &&
+                s.reasonHighlights[s.focus.topicId];
+            var curReason = curHl && curHl.currentReasons &&
+                curHl.currentReasons.length
+                ? curHl.currentReasons[curHl.currentReasons.length - 1]
+                : null;
             var entry = { kind: el.getAttribute("data-conv-changed"),
                 because: because.slice(0, 500), confirmed: true,
-                audience: s.veil ? "private" : "group",
+                /* Private by default; group only on the
+                   participant's own tick (2026-12-27). */
+                audience: s.veil ? "private"
+                    : (shareBox && shareBox.checked
+                        ? "group" : "private"),
                 veiled: !!s.veil,
                 participantKey: s.me || null,
                 clientId: "cm-" + Date.now().toString(36),
                 at: new Date().toISOString(),
+                sessionId: s.code || null,
+                poleId: curReason ? curReason.poleKey : null,
+                mattered: curReason ? { type: "reason",
+                    reasonId: curReason.reasonId, text: "" }
+                    : { type: "other", reasonId: null, text: "" },
                 topicId: (s.focus && s.focus.topicId) || "room" };
             var cm = typeof window !== "undefined" && window.SX &&
                 window.SX.sxChangedMind;
@@ -757,7 +784,10 @@
                 entry = norm;
             }
             st.changedMinds.push(entry); saveState(s); render();
-            say("Recorded in your words.");
+            say(entry.audience === "group"
+                ? "Recorded in your words — shared with the "
+                    + "group and carried to next time."
+                : "Recorded in your words — private, yours only.");
         } else if (action === "carryover-save") {
             var co = closeOutData(s, st);
             var items = [];
@@ -805,6 +835,35 @@
                     + "next time these same people meet."
                 : "Carryover saved on this device for "
                     + "next time.");
+            /* Parked async wire (2026-12-27): mirror the
+               packet to the server so answer_parked_question
+               has a packet to answer. Local recap stays the
+               fallback; failure is said plainly. */
+            if (ctx.post && ctx.mcp && ctx.mcp.hostSecret
+                    && st.carryover && st.carryover.items) {
+                ctx.post({ action: "host_carryover",
+                    binding_id: ctx.mcp.bindingId,
+                    room_id: ctx.mcp.bindingId,
+                    host_secret: ctx.mcp.hostSecret,
+                    carryover: {
+                        participants: people.map(function (x) {
+                            return x.name; }),
+                        items: st.carryover.items,
+                        ttl_days: 14 } })
+                .then(function (res) {
+                    if (res && !res.error) {
+                        say("Parked questions are live on the "
+                            + "server — Sage can take answers "
+                            + "between sessions.");
+                    } else {
+                        say("Carryover is on this device only; "
+                            + "the server copy was refused.", true);
+                    }
+                }).catch(function () {
+                    say("Carryover is on this device only; "
+                        + "the server copy did not land.", true);
+                });
+            }
         } else if (action === "carryover-open") {
             render();
             say(st.carryover ? "Carryover is open in Close-out."
