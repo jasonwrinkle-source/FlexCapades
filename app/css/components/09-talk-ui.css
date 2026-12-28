@@ -228,15 +228,11 @@ body.sx-help-mode, body.sx-help-mode * { cursor: help !important; }
 .sx-header-surfaced .action-btn{padding:4px 10px;font-size:12px}
 
 /* Preset doors (Jason, 2026-12-27): all 18 potent clusters as
-   named cards in Stager, solo row and group row. Greyed doors
-   stay visible and focusable with the reason on the card. */
-[data-preset-doors]{display:grid;gap:4px;margin:2px 0}
-.preset-door-row{display:grid;gap:3px}
-.preset-door-row-label{font-size:12.5px;color:var(--muted);font-weight:650}
-.preset-door-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px}
-.preset-door{display:grid;gap:2px;text-align:left;align-content:start;padding:7px 9px;border-radius:8px;border:1px solid var(--border,#475569);background:var(--surface,transparent);color:inherit;cursor:pointer;font:inherit}
-.preset-door strong{font-size:13.5px;line-height:1.25}
-.preset-door small{font-size:12px;line-height:1.3;color:var(--muted)}
-.preset-door:hover,.preset-door:focus-visible{outline:2px solid #38bdf8;outline-offset:1px}
-.preset-door.is-selected{outline:2px solid #38bdf8;background:rgba(56,189,248,.12)}
-.preset-door.is-greyed{opacity:.5;cursor:not-allowed}
+   one compact pull-down in Stager, grouped Solo / Group.
+   Unavailable doors are greyed options naming the reason. */
+[data-preset-doors]{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:3px 8px;margin:2px 0}
+.preset-door-label{font-size:12.5px;color:var(--muted);font-weight:650;white-space:nowrap}
+.preset-door-select{width:100%;min-width:0;padding:6px 8px;border-radius:8px;border:1px solid var(--border,#475569);background:var(--surface,transparent);color:inherit;font:inherit;font-size:13.5px;cursor:pointer}
+.preset-door-select:hover,.preset-door-select:focus-visible{outline:2px solid #38bdf8;outline-offset:1px}
+.preset-door-select option:disabled{color:var(--muted)}
+.preset-door-detail{grid-column:2;font-size:12px;line-height:1.3;color:var(--muted)}

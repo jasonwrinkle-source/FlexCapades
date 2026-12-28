@@ -1,8 +1,10 @@
 "use strict";
 /* Jason 2026-12-27: include all 18 potent clusters from the
-   preset-doors audit as named doors in Stager — solo row and
-   group row, group doors greyed with the reason when solo,
-   hovertip carries the configuration and why it shines. */
+   preset-doors audit as named doors in Stager. Compact form
+   (same night, cards were a wall): one pull-down grouped
+   Solo / Group, unavailable doors greyed options naming the
+   short reason, hovertip on the select carries the selected
+   door's configuration and why it shines. */
 const assert = require("node:assert");
 const fs = require("node:fs");
 const js = fs.readFileSync("app/js/modules/10g0-cast-builder-group-builder.js", "utf8");
@@ -27,7 +29,12 @@ assert.deepStrictEqual(doors.map((d) => d.name), [
 assert.strictEqual((js.match(/line: "/g) || []).length >= 18, true);
 assert.strictEqual((js.match(/tip: "/g) || []).length, 18, "18 hovertips");
 assert.match(js, /data-ui-tooltip="' \+ escHtml\(tip\)/);
-assert.match(js, /aria-label="' \+ escHtml\(door\.name/);
+assert.match(js, /title="' \+ escHtml\(tip\)/);
+assert.match(js, /<optgroup label="' \+ label \+ '">/);
+assert.match(js, /group\("solo", "Solo"\) \+ group\("group", "Group"\)/);
+assert.match(js, /data-preset-door-select/);
+assert.match(js, /Choose a conversation door/);
+assert.doesNotMatch(js, /preset-door-grid|class="preset-door[ "]/, "no card wall");
 
 // Door configs only use valid room-config enum values.
 const enums = {
@@ -48,18 +55,22 @@ for (const [key, values] of Object.entries(enums)) {
 // Explore Each Other is the simple flip: mode only, rest preserved.
 assert.match(js, /id: "explore-each-other"[\s\S]{0,600}config: \{ mode: "explore_each_other" \}/);
 
-// Greyed with reason, still focusable; tapping names the reason.
+// Greyed options name the short reason in the label; the full
+// reason rides the detail line and hovertip when selected.
 assert.match(js, /door\.row === "group" && !presetGroupAvailable\(\)/);
 assert.match(js, /needs another profile/);
-assert.match(js, /aria-disabled="true"/);
-assert.doesNotMatch(js, /data-preset-door[^>]*\sdisabled[\s=>]/, "greyed doors are not disabled out of reach");
+assert.match(js, /sex\.capades\.io only/);
+assert.match(js, /solo only/);
+assert.match(js, /\(short \? " disabled" : ""\)/);
+assert.match(js, /preset-door-detail/);
 assert.match(js, /if \(reason\) \{ status\(reason\); return; \}/);
 assert.match(js, /confidant.*companion.*!stagerSolo\(\)/s, "private doors grey in a group room");
 assert.match(js, /negotiation.*sexcapades/s, "Negotiation is skin-gated");
-assert.match(css, /\.preset-door\.is-greyed\{opacity:\.5/);
-assert.match(css, /\.preset-door-grid\{display:grid/);
+assert.match(css, /\.preset-door-select option:disabled/);
+assert.match(css, /\[data-preset-doors\]\{display:grid;grid-template-columns:auto/);
+assert.doesNotMatch(css, /preset-door-grid/, "compact pull-down, no card grid");
 
-// One tap sets fragments pre-room and live config in a host room.
+// One choice sets fragments pre-room and live config in a host room.
 assert.match(js, /applyPresetFragments\(config\)/);
 assert.match(js, /api\.applyRoomConfig\(config\)/);
 assert.match(js, /SX_RESPONSA_SET_MODE_CHOICE\("stager", config\.reply_mode/);

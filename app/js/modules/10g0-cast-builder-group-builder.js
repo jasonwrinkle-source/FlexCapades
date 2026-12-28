@@ -225,10 +225,11 @@
            freely afterward. Special doors launch their own
            existing flow (Interview Me, Map Talk, Guided
            Socratic, Breakouts, Negotiation) instead of
-           duplicating it. Group doors grey with the reason
-           shown when solo — hiding teaches nothing; greyed
-           doors stay focusable so the hovertip and reason
-           are reachable, and tapping one names the reason. */
+           duplicating it. Compact pull-down grouped Solo /
+           Group (Jason 2026-12-27: cards were a wall);
+           unavailable doors are greyed options naming the
+           short reason in the label, full reason and the
+           hovertip ride the select and detail line. */
         var PRESET_DOORS = [
             { id: "story-explore", row: "solo", name: "Story Explore",
               line: "Tell a story; the map fills in.",
@@ -326,6 +327,12 @@
                 return door.name + " is private and solo only — a second person is in this room, so reply mode stays Everyday.";
             return "";
         }
+        function presetDoorShortReason(door) {
+            if (!presetDoorReason(door)) return "";
+            if (door.id === "negotiation") return "sex.capades.io only";
+            if (door.row === "group") return "needs another profile";
+            return "solo only";
+        }
         function renderPresetDoors() {
             var slot = panel.querySelector("[data-preset-doors]");
             if (!slot) return;
@@ -334,29 +341,39 @@
                 stagerSolo() ? "solo" : "room-group", skin].join("|");
             if (sig === presetDoorsSig && slot.firstElementChild) return;
             presetDoorsSig = sig;
-            var card = function (door) {
+            var selected = PRESET_DOORS.filter(function (d) {
+                return d.id === presetDoorSelected;
+            })[0] || null;
+            var selReason = selected ? presetDoorReason(selected) : "";
+            var tip = selected ? selected.tip + (selReason ? " " + selReason : "")
+                : "Named doors into the powerful modes. Choosing one sets the whole configuration; the fragment controls below still compose freely afterward. Greyed doors name why they are unavailable.";
+            var option = function (door) {
+                var short = presetDoorShortReason(door);
                 var reason = presetDoorReason(door);
-                var sel = presetDoorSelected === door.id;
-                var tip = door.tip + (reason ? " " + reason : "");
-                return '<button type="button" class="preset-door' +
-                    (sel ? " is-selected" : "") + (reason ? " is-greyed" : "") +
-                    '" data-preset-door="' + door.id + '"' +
-                    ' aria-pressed="' + sel + '"' +
-                    (reason ? ' aria-disabled="true"' : "") +
-                    ' data-ui-tooltip="' + escHtml(tip) + '"' +
-                    ' aria-label="' + escHtml(door.name + ". " + door.line + " " + tip) + '">' +
-                    '<strong>' + escHtml(door.name) + '</strong>' +
-                    '<small>' + escHtml(reason || door.line) + '</small></button>';
+                return '<option value="' + door.id + '"' +
+                    (presetDoorSelected === door.id ? " selected" : "") +
+                    (short ? " disabled" : "") +
+                    ' title="' + escHtml(door.tip + (reason ? " " + reason : "")) + '">' +
+                    escHtml(door.name + (short ? " \u2014 " + short : "")) + '</option>';
             };
-            var row = function (key, label) {
-                return '<div class="preset-door-row" role="group" aria-label="' +
-                    label + ' conversation doors"><span class="preset-door-row-label">' +
-                    label + '</span><div class="preset-door-grid">' +
+            var group = function (key, label) {
+                return '<optgroup label="' + label + '">' +
                     PRESET_DOORS.filter(function (d) { return d.row === key; })
-                        .map(card).join("") + '</div></div>';
+                        .map(option).join("") + '</optgroup>';
             };
-            slot.innerHTML = '<h4 data-ui-tooltip="Named doors into the powerful modes. One tap sets the whole configuration; the fragment controls below still compose freely afterward. Hover or focus a door for what it sets and why it shines.">Conversation doors</h4>' +
-                row("solo", "Solo") + row("group", "Group");
+            slot.innerHTML =
+                '<label class="preset-door-label" for="presetDoorSelect" ' +
+                'data-ui-tooltip="' + escHtml(tip) + '">Conversation door</label>' +
+                '<select id="presetDoorSelect" class="preset-door-select" ' +
+                'data-preset-door-select aria-label="Conversation door" ' +
+                'title="' + escHtml(tip) + '" data-ui-tooltip="' + escHtml(tip) + '">' +
+                '<option value=""' + (selected ? "" : " selected") +
+                '>Choose a conversation door\u2026</option>' +
+                group("solo", "Solo") + group("group", "Group") + '</select>' +
+                '<small class="preset-door-detail" aria-live="polite">' +
+                escHtml(selected ? (selReason || selected.line) :
+                    "One choice sets the whole configuration; fragments below still compose freely.") +
+                '</small>';
         }
         function applyPresetFragments(config) {
             var api = window.SX && window.SX.sxSentinelRoom;
@@ -484,12 +501,12 @@
             status(door.name + " set — " + door.line +
                 " Fragment controls below still compose freely.");
         }
-        panel.addEventListener("click", function (ev) {
-            var btn = ev.target && ev.target.closest
-                ? ev.target.closest("[data-preset-door]") : null;
-            if (!btn) return;
+        panel.addEventListener("change", function (ev) {
+            var sel = ev.target && ev.target.closest
+                ? ev.target.closest("[data-preset-door-select]") : null;
+            if (!sel || !sel.value) return;
             var door = PRESET_DOORS.filter(function (d) {
-                return d.id === btn.getAttribute("data-preset-door");
+                return d.id === sel.value;
             })[0];
             if (door) applyPresetDoor(door, ev);
         });
