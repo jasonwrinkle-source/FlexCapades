@@ -56,6 +56,19 @@ const { FacilitatorSession, assertVanilla, DEFAULT_CAPS } =
 const { LiveKitAdapter } = require("./livekit-adapter");
 const { makeStt, makeLlm, makeTts } = require("./providers");
 const { McpClient } = require("./mcp-client");
+const {
+  TYPED_ID_RE,
+  PENDING_TYPED_CAP,
+  isSafeVoiceUrl,
+  formatWorkerId,
+  cleanSeats,
+  typedAsksOf,
+  queueRependEntry,
+  drainDueRependIds,
+  queueTypedAskAckEntry,
+  enqueueTypedAnswerEntry,
+  flushTypedAnswerOutbox,
+} = require("./voice-protocol-core");
 const FREE_TIER = { maxRooms: 20, maxConcurrentConnections: 100,
   maxParticipantMinutes: 5000, maxAgentMinutes: 1000,
   /* Private one-to-one AI conversations share the same hard
@@ -93,41 +106,6 @@ function verifyTokenClaims(jwt, room, scope, nowMs) {
     throw new Error("token_grant_not_microphone_only");
   return c;
 }
-/* Consent normalization: explicit-true only. Truthy
-   strings/numbers and absent records are off. Veiled is
-   attribution, not a consent revocation (UI: "Facilitator
-   hearing group voice; Veiled anonymous"): a Veiled seat with
-   an explicit group-voice record is heard anonymously, and its
-   name / name-sharing scopes are stripped so identity cannot
-   reach the transcript or reply context. Private voice is the
-   exception: it still refuses a Veiled owner, explicitly. */
-function cleanSeats(seats) {
-  const out = {};
-  for (const [id, meta] of Object.entries(seats || {})) {
-    const veiled = !!(meta && meta.veiled === true);
-    const rec = { ...(meta || {}), veiled,
-      consentGranted: !!(meta && meta.consentGranted === true) };
-    if (veiled) {
-      delete rec.name;
-      delete rec.nameSharedScopes;
-      delete rec.sharedScopes;
-      delete rec.nameSharedScope;
-    }
-    out[id] = rec;
-  }
-  return out;
-}
-function typedAsksOf(src) {
-  if (!src || typeof src !== "object") return [];
-  const list = src.typed_asks || src.typedAsks ||
-    src.private_asks || src.privateAsks ||
-    src.typed_questions || src.typedQuestions;
-  if (Array.isArray(list)) return list;
-  if (src.typed_ask && typeof src.typed_ask === "object")
-    return [src.typed_ask];
-  if (src.typed && typeof src.typed === "object") return [src.typed];
-  return [];
-}
 class WorkerManager {
   constructor({ env = process.env, caps = {}, adapterFactory = null,
     fetchImpl = null, now = () => Date.now(),
@@ -145,19 +123,10 @@ class WorkerManager {
     this.pendingTypedAskAcks = []; /* {session_id, scope, id} */
   }
   queueRepend(id, delayMs = 0) {
-    if (!id) return;
-    const at = this.now() + delayMs;
-    const old = this.pendingRepend.find((r) => r.id === id);
-    if (old) old.at = Math.min(old.at, at);
-    else this.pendingRepend.push({ id, at });
+    queueRependEntry(this.pendingRepend, id, this.now(), delayMs);
   }
   dueRependIds() {
-    const now = this.now();
-    const due = this.pendingRepend
-      .filter((r) => r.at <= now).map((r) => r.id);
-    this.pendingRepend =
-      this.pendingRepend.filter((r) => r.at > now);
-    return due;
+    return drainDueRependIds(this.pendingRepend, this.now());
   }
   flushTypedAnswersSoon() {
     const url = this.env.CAPADES_ASSIGNMENT_URL;
@@ -170,12 +139,7 @@ class WorkerManager {
         String(e.message || e)));
   }
   queueTypedAskAck(sessionId, scope, id) {
-    if (!sessionId || !id) return;
-    if (!this.pendingTypedAskAcks.some((a) =>
-        a.session_id === sessionId && a.scope === scope &&
-        a.id === id))
-      this.pendingTypedAskAcks.push(
-        { session_id: sessionId, scope: scope || "whole", id });
+    queueTypedAskAckEntry(this.pendingTypedAskAcks, sessionId, scope, id);
   }
   runningAssignmentIds() {
     const ids = [];
@@ -191,8 +155,7 @@ class WorkerManager {
     }
     if (!a.capability || !a.tokenUrl)
       throw new Error("missing_agent_capability");
-    if (!/^https:\/\//.test(a.tokenUrl) &&
-        !/^http:\/\/(localhost|127\.0\.0\.1)(:|\/)/.test(a.tokenUrl))
+    if (!isSafeVoiceUrl(a.tokenUrl))
       throw new Error("token_url_must_be_https");
     const r = await this.fetchImpl(a.tokenUrl, { method: "POST",
       headers: { "content-type": "application/json" },
@@ -607,8 +570,6 @@ class WorkerManager {
    non-empty, a steward_only answer claiming relayed:true is
    refused server-side, at most 20 answers per post, and the raw
    body cap is 16384 bytes — so chunk by count AND bytes. */
-const TYPED_ID_RE = /^[A-Za-z0-9_.:-]{1,80}$/;
-const PENDING_TYPED_CAP = 100;
 function postableTypedAnswers(answers, { room, scope, sessionId }) {
   const out = [];
   for (const a of Array.isArray(answers) ? answers : []) {
@@ -636,19 +597,15 @@ function postableTypedAnswers(answers, { room, scope, sessionId }) {
   return out;
 }
 function queueTypedAnswers(manager, entries) {
+  let droppedTotal = 0;
   for (const e of entries) {
-    const dup = manager.pendingTypedAnswers.some((p) =>
-      p.id === e.id && p.scope === e.scope &&
-      (p.session_id === e.session_id || !p.session_id ||
-        !e.session_id));
-    if (!dup) manager.pendingTypedAnswers.push(e);
+    const { dropped } = enqueueTypedAnswerEntry(
+      manager.pendingTypedAnswers, e, { cap: PENDING_TYPED_CAP });
+    droppedTotal += dropped;
   }
-  if (manager.pendingTypedAnswers.length > PENDING_TYPED_CAP) {
-    const dropped = manager.pendingTypedAnswers.length -
-      PENDING_TYPED_CAP;
-    manager.pendingTypedAnswers.splice(0, dropped);
+  if (droppedTotal > 0) {
     manager.log("typed_answers_outbox_trimmed",
-      "count:" + dropped);
+      "count:" + droppedTotal);
   }
 }
 /* Flush the outbox, grouped by session+scope. Success (ok:true,
@@ -656,69 +613,15 @@ function queueTypedAnswers(manager, entries) {
    failure keeps them for the next poll. Never logs words. */
 async function postTypedAnswers(manager, { url, workerKey,
     fetchImpl = null } = {}) {
-  const doFetch = fetchImpl || ((...a) => fetch(...a));
-  let posted = 0;
-  const groups = new Map();
-  for (const e of manager.pendingTypedAnswers) {
-    if (!e.session_id) continue; /* unroutable until a payload
-      for its room+scope carries session_id (backfilled in poll) */
-    const k = e.session_id + "\n" + e.scope;
-    if (!groups.has(k)) groups.set(k, []);
-    groups.get(k).push(e);
-  }
-  for (const entries of groups.values()) {
-    let rest = entries;
-    while (rest.length) {
-      const chunk = [];
-      let bytes = 256; /* envelope + worker key headroom */
-      for (const e of rest) {
-        const n = JSON.stringify(e).length + 1;
-        if (chunk.length && (chunk.length >= 20 ||
-            bytes + n > 12000)) break;
-        chunk.push(e); bytes += n;
-      }
-      const acks = manager.pendingTypedAskAcks.filter((a) =>
-        a.session_id === chunk[0].session_id &&
-        a.scope === chunk[0].scope);
-      let ok = false, why = "";
-      try {
-        const r = await doFetch(url, { method: "POST",
-          headers: { "content-type": "application/json" },
-          body: JSON.stringify({ action: "typed_answer",
-            worker_key: workerKey,
-            session_id: chunk[0].session_id,
-            scope: chunk[0].scope,
-            typed_answers: chunk.map((e) => ({ id: e.id,
-              seat_id: e.seat_id, audience: e.audience,
-              answerText: e.answerText, relayed: e.relayed })),
-            typed_ask_acks: acks.map((a) => a.id) }) });
-        if (!r.ok) why = "typed_answer_http_" + r.status;
-        else {
-          const j = await r.json().catch(() => null);
-          if (j && j.ok === true) ok = true;
-          else why = "typed_answer_bad_shape";
-        }
-      } catch (e) {
-        why = /^[a-z][a-z0-9_:-]{0,80}$/i
-          .test(String(e && e.message || ""))
-          ? String(e.message) : "typed_answer_post_error";
-      }
-      if (!ok) {
-        manager.log("typed_answer_post_failed",
-          chunk[0].scope, "count:" + chunk.length, why);
-        break; /* keep this group queued; try other groups */
-      }
-      const done = new Set(chunk);
-      manager.pendingTypedAnswers =
-        manager.pendingTypedAnswers.filter((p) => !done.has(p));
-      const ackDone = new Set(acks);
-      manager.pendingTypedAskAcks =
-        manager.pendingTypedAskAcks.filter((a) => !ackDone.has(a));
-      posted += chunk.length;
-      rest = rest.slice(chunk.length);
-    }
-  }
-  return { posted, pending: manager.pendingTypedAnswers.length };
+  const { posted, pending } = await flushTypedAnswerOutbox(manager, {
+    url,
+    workerKey,
+    fetchImpl,
+    log: (...a) => manager.log(...a),
+    failedEvent: "typed_answer_post_failed",
+    preserveErrorReason: true,
+  });
+  return { posted, pending };
 }
 /* Poll the assignment feed once; returns counts. Fail-closed:
    bad shape/auth leaves sessions untouched, plain log line. */
@@ -729,8 +632,7 @@ async function pollAssignments(manager, { url, workerKey, workerId,
     tokenUrl, since = 0, sinceMs = 0, fetchImpl = null,
     _rependRetry = false } = {}) {
   const doFetch = fetchImpl || ((...a) => fetch(...a));
-  if (!/^https:\/\//.test(url || "") &&
-      !/^http:\/\/(localhost|127\.0\.0\.1)(:|\/)/.test(url || ""))
+  if (!isSafeVoiceUrl(url))
     throw new Error("assignment_url_must_be_https");
   /* Retry first: answers a previous poll could not post go out
      before new work, even if this poll then fails. */
@@ -884,10 +786,8 @@ async function pollAssignments(manager, { url, workerKey, workerId,
     serverTime, serverTimeMs };
 }
 function uniqueWorkerId(env = process.env) {
-  const base = String(env.CAPADES_WORKER_ID || "worker-1")
-    .replace(/[^A-Za-z0-9_.:-]/g, "-").slice(0, 40);
-  return base + "-" + process.pid + "-" +
-    Date.now().toString(36);
+  return formatWorkerId(env.CAPADES_WORKER_ID || "worker-1",
+    { pid: process.pid });
 }
 /* One polling manager: claim assignments, answer typed
    asks, heartbeat running ids every 5s. Used by the main

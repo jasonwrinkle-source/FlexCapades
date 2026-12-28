@@ -81,4 +81,12 @@ function voiceTokenSource() {
   );
 }
 
-module.exports = { ROOT, familyFiles, familySource, roomSource, mcpLibSource, mcpEndpointSource, voiceTokenSource };
+/* The whole Discord bot composition family: bot.js + bot-*.js runtimes. */
+function discordBotSource() {
+  return familySource(
+    "discord-bot/src",
+    /^bot(?:-[a-z0-9-]+)?\.js$/
+  );
+}
+
+module.exports = { ROOT, familyFiles, familySource, roomSource, mcpLibSource, mcpEndpointSource, voiceTokenSource, discordBotSource };

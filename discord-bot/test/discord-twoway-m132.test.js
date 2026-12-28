@@ -198,9 +198,10 @@ test('m132 contracts: discord-bot speech never acks rejected-discord-selected-li
   ].map((f) => fs.readFileSync(
     path.join(REPO_ROOT, 'site-tree/public_html/hosted/api', f), 'utf8'
   )).join('\n');
-  const botJs = fs.readFileSync(
-    path.join(REPO_ROOT, 'discord-bot/src/bot.js'), 'utf8'
-  );
+  const botJs = fs.readdirSync(path.join(REPO_ROOT, 'discord-bot/src'))
+    .filter((f) => /^bot(?:-[a-z0-9-]+)?\.js$/.test(f))
+    .map((f) => fs.readFileSync(path.join(REPO_ROOT, 'discord-bot/src', f), 'utf8'))
+    .join('\n');
 
   // Host browser skips LiveKit queueFacilitatorSpeech for route=discord-bot
   assert.match(mcpBindJs, /if \(sp && sp\.route === "discord-bot"\)/);
@@ -214,6 +215,6 @@ test('m132 contracts: discord-bot speech never acks rejected-discord-selected-li
   assert.match(voiceTokenPhp, /'live_assignment_ids' => \$liveIds/);
   assert.match(voiceTokenPhp, /'expires_at' => intval\(\$row\['expires_at'\]\)/);
 
-  // bot.js passes active channel ID into activeWholeCtx
+  // bot hearing runtime passes active channel ID into activeWholeCtx
   assert.match(botJs, /activeWholeCtx\?\.\(\s*channel\?\.id \|\| backupChannel\?\.id/);
 });

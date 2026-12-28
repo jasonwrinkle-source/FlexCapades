@@ -43,9 +43,16 @@ import { StreamCoalescer, stripStreamedPrefix }
   from './speech-playback.js';
 
 const require = createRequire(import.meta.url);
-const CONTROL_AUDIENCES = new Set(
+const FALLBACK_CONTROL_AUDIENCES = new Set(
   ['byok_llm_result', 'byok_llm_partial', 'steward_model',
    'topic_context', 'voice_choice']);
+let CONTROL_AUDIENCES = FALLBACK_CONTROL_AUDIENCES;
+try {
+  const protoPath = join(dirname(fileURLToPath(import.meta.url)),
+    '..', '..', 'steward-livekit', 'src', 'voice-protocol-core.js');
+  if (existsSync(protoPath))
+    CONTROL_AUDIENCES = require(protoPath).CONTROL_AUDIENCES || FALLBACK_CONTROL_AUDIENCES;
+} catch { /* fallback set above */ }
 
 function loadStewardCore(env, deps) {
   if (deps.FacilitatorSession && deps.makeLlm && deps.McpClient)
