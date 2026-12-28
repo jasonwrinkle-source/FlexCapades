@@ -73,4 +73,12 @@ function mcpEndpointSource() {
   );
 }
 
-module.exports = { ROOT, familyFiles, familySource, roomSource, mcpLibSource, mcpEndpointSource };
+/* The whole voice-token family: front controller + core/typed/store/action libs. */
+function voiceTokenSource() {
+  return familySource(
+    "site-tree/public_html/hosted/api",
+    /^voice-(?:token|typed-asks)(?:-[a-z0-9-]+)?\.php$/
+  );
+}
+
+module.exports = { ROOT, familyFiles, familySource, roomSource, mcpLibSource, mcpEndpointSource, voiceTokenSource };

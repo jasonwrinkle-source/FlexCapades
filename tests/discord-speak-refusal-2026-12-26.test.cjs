@@ -31,7 +31,8 @@ assert(sync.includes("'rejection_reason' => $latestReason"));
 assert(sync.includes("host device rejected the speech: "));
 assert(sync.includes("queued_for_discord_bot"));
 
-const vt = read("site-tree/public_html/hosted/api/voice-token.php");
+const { voiceTokenSource } = require("./helpers/family-source.cjs");
+const vt = voiceTokenSource();
 assert(vt.includes("'speech_queue' =>"), "poll payload carries queue");
 
 const bot = read("discord-bot/src/backup-poller.js");

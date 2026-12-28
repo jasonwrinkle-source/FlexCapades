@@ -32,7 +32,8 @@ assert.match(room, /return forwardConfigToMcp\(\)\.then\(function \(res\) \{\s*\
 assert.match(room, /agendaSig: null,[\s\S]{0,160}configClientSeq:/);
 console.log("speech-agenda-sync ok");
 // Steward assignment expiry: dead row must not report updated.
-const vt = read("site-tree/public_html/hosted/api/voice-token.php");
+const { voiceTokenSource } = require("./helpers/family-source.cjs");
+const vt = voiceTokenSource();
 assert.match(vt, /status IN \(\\'pending\\', \\'claimed\\'\)\s*\n\s*AND expires_at > :now/);
 assert.match(vt, /THEN MAX\(expires_at, MIN\(:exp, :now \+ 900\)\)/);
 assert.match(room, /restoreVoiceHost\(s\);/);

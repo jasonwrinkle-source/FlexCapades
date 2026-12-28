@@ -127,7 +127,10 @@ test("worker: private concurrency cap degrades plainly", async () => {
 
 test("php: private_start contract pins", () => {
   const php = ["voice-token.php", "voice-token-lib.php",
-    "voice-typed-asks-lib.php"].map((f) => fs.readFileSync(
+    "voice-typed-asks-lib.php", "voice-token-store-lib.php",
+    "voice-token-session-actions-lib.php",
+    "voice-token-facilitator-actions-lib.php",
+    "voice-token-private-actions-lib.php"].map((f) => fs.readFileSync(
     path.join(__dirname, "..", "..", "site-tree", "public_html",
       "hosted", "api", f), "utf8")).join("\n");
   for (const pin of ["private_start", "private_stop",
@@ -142,8 +145,10 @@ test("php: private_start contract pins", () => {
   // Gate is server-derived: participant claims are not read.
   assert.ok(!php.includes("$input['veiled']"),
     "private_start must not read client veiled claim");
-  const start = php.slice(php.indexOf("$action === 'private_start'"));
-  assert.ok(!start.includes("$input['skin']"),
+  const privSrc = fs.readFileSync(
+    path.join(__dirname, "..", "..", "site-tree", "public_html",
+      "hosted", "api", "voice-token-private-actions-lib.php"), "utf8");
+  assert.ok(!privSrc.includes("$input['skin']"),
     "private_start must not read client skin claim");
 });
 

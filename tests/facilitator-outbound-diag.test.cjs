@@ -88,8 +88,8 @@ assert(src.includes("could not reach LiveKit"),
   "signal failure named plainly");
 assert(src.includes("ui._lkSetupDraft.open = true"),
   "signal failure opens LiveKit setup recovery");
-const php = fs.readFileSync(
-  "site-tree/public_html/hosted/api/voice-token.php", "utf8");
+const { voiceTokenSource } = require("./helpers/family-source.cjs");
+const php = voiceTokenSource();
 assert(php.includes("'facilitator-' . $row['scope']"),
   "bridge token identity facilitator-scope");
 const css = (fs.readFileSync("app/css/components/03a-sentinel-gibberwear-layout-editor.css", "utf8") + fs.readFileSync("app/css/components/03b-room-drawers-respond-consent.css", "utf8"));

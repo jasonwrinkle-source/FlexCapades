@@ -145,8 +145,13 @@ test("cancel then re-poll starts fresh session", async () => {
 });
 test("php enqueue-once + consent pins", () => {
   const fs = require("node:fs");
-  const php = fs.readFileSync(require("node:path").join(__dirname,
-    "../../site-tree/public_html/hosted/api/voice-token.php"), "utf8");
+  const php = ["voice-token.php", "voice-token-lib.php",
+    "voice-typed-asks-lib.php", "voice-token-store-lib.php",
+    "voice-token-session-actions-lib.php",
+    "voice-token-facilitator-actions-lib.php",
+    "voice-token-private-actions-lib.php"].map((f) =>
+    fs.readFileSync(require("node:path").join(__dirname,
+      "../../site-tree/public_html/hosted/api/" + f), "utf8")).join("\n");
   assert.match(php, /Enqueue-once per session\+scope/);
   assert.match(php, /'existing' => true/);
   assert.match(php, /status IN \(\\'pending\\', \\'claimed\\'\)/);
@@ -451,7 +456,10 @@ test("php lease/ack/veiled pins", () => {
      repend/ack/fetch into voice-token-lib.php and
      voice-typed-asks-lib.php). Same pins. */
   const php = ["voice-token.php", "voice-token-lib.php",
-    "voice-typed-asks-lib.php"].map((f) => fs.readFileSync(
+    "voice-typed-asks-lib.php", "voice-token-store-lib.php",
+    "voice-token-session-actions-lib.php",
+    "voice-token-facilitator-actions-lib.php",
+    "voice-token-private-actions-lib.php"].map((f) => fs.readFileSync(
     path.join(__dirname,
       "../../site-tree/public_html/hosted/api/" + f),
     "utf8")).join("\n");
@@ -537,7 +545,10 @@ test("php updated_ms poll-cursor pins", () => {
   const path = require("node:path");
   const api = (f) => fs.readFileSync(path.join(__dirname,
     "../../site-tree/public_html/hosted/api/" + f), "utf8");
-  const php = api("voice-token.php");
+  const php = ["voice-token.php", "voice-token-store-lib.php",
+    "voice-token-session-actions-lib.php",
+    "voice-token-facilitator-actions-lib.php",
+    "voice-token-private-actions-lib.php"].map(api).join("\n");
   const lib = api("voice-token-lib.php");
   const mcp = fs.readFileSync(path.join(__dirname,
     "../../site-tree/public_html/mcp-server/lib-rooms-sync.php"),

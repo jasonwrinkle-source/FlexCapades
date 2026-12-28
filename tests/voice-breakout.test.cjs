@@ -80,12 +80,8 @@ assert.match(room.breakoutHtml(host, "main"), /Group 1:/); // join voice lives o
 
 // Server contract: fail closed without tenant config, hashed
 // secrets, scope-bound JWT room, agent identity, caps.
-const php = fs.readFileSync(
-  "site-tree/public_html/hosted/api/voice-token.php", "utf8") +
-  fs.readFileSync(
-    "site-tree/public_html/hosted/api/voice-token-lib.php", "utf8") +
-  fs.readFileSync(
-    "site-tree/public_html/hosted/api/voice-typed-asks-lib.php", "utf8");
+const { voiceTokenSource } = require("./helpers/family-source.cjs");
+const php = voiceTokenSource();
 assert.match(php, /voice_not_configured/);
 assert.match(php, /voice-tenants\.json/);
 assert.match(php, /tenant_key_hash/);

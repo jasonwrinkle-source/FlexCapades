@@ -19,8 +19,8 @@ assert.ok(js.includes("separate AI-hearing switch"));
 assert.match(js, /Veiled seats are heard/);
 assert.ok(js.includes("conversation instead of group voice"));
 assert.match(js, /voiceConsentVanillaOk/);
-const php = fs.readFileSync(
-  "site-tree/public_html/hosted/api/voice-token.php", "utf8");
+const { voiceTokenSource } = require("./helpers/family-source.cjs");
+const php = voiceTokenSource();
 assert.match(php, /Facilitator hearing is inherent to group voice/);
 assert.ok(!php.includes("Veiled is never transcribed"));
 console.log("voice-consent-ui ok");

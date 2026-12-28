@@ -797,6 +797,47 @@ function cap_speech_sync_state(array $room): array {
 }
 
 
+/* Shared voice_lane.db opener for MCP writers (P4 refactor,
+   2026-12-27): locates the SQLite store, loads voice-token-store-lib
+   when present so expiry/orphan cleanup (voicePurgeExpired) and
+   director normalization stay canonical across voice-token.php and
+   mcp-server, and ensures updated_ms exists before any update. */
+function cap_open_voice_db(int &$now, ?array &$asgCols = null): ?SQLite3 {
+    if (!class_exists('SQLite3')) return null;
+    $candidates = [cap_private_dir() . '/../capades-data/voice_lane.db',
+        dirname(cap_private_dir()) . '/capades-data/voice_lane.db',
+        dirname(dirname(cap_private_dir())) . '/capades-data/voice_lane.db'];
+    $dbFile = null;
+    foreach ($candidates as $c) if (is_file($c)) { $dbFile = $c; break; }
+    if ($dbFile === null) return null;
+    $voiceStoreLib = dirname(__DIR__) . '/hosted/api/voice-token-store-lib.php';
+    if (is_file($voiceStoreLib)) {
+        require_once $voiceStoreLib;
+    }
+    $db = new SQLite3($dbFile);
+    $db->busyTimeout(5000);
+    $now = time();
+    if (function_exists('voicePurgeExpired')) {
+        voicePurgeExpired($db, $now);
+    }
+    /* updated_ms poll cursor (2026-12-23): stamp steering
+       writes in milliseconds like voice-token.php, or a steer
+       landing in the same second as the worker's last poll is
+       invisible until a later-second update. Migrate here too:
+       this writer can run before voice-token.php's migration. */
+    $cols = [];
+    $colRes = $db->query('PRAGMA table_info(voice_assignments)');
+    while ($colRes && ($c = $colRes->fetchArray(SQLITE3_ASSOC)))
+        $cols[] = $c['name'];
+    if ($cols && !in_array('updated_ms', $cols, true)) {
+        $db->exec('ALTER TABLE voice_assignments'
+            . ' ADD COLUMN updated_ms INTEGER');
+        $cols[] = 'updated_ms';
+    }
+    $asgCols = $cols;
+    return $db;
+}
+
 /* MCP-native director steer (Jason 2026-12-20): the bound chat
    AI (flagship/director) pushes steering notes directly onto the
    live facilitator assignment for its bound room + scope; the
@@ -810,30 +851,13 @@ function cap_director_steer(string $roomCode, string $scope,
     if (!class_exists('SQLite3')) {
         return ['ok' => false, 'error' => 'voice store unavailable'];
     }
-    $candidates = [cap_private_dir() . '/../capades-data/voice_lane.db',
-        dirname(cap_private_dir()) . '/capades-data/voice_lane.db',
-        dirname(dirname(cap_private_dir())) . '/capades-data/voice_lane.db'];
-    $dbFile = null;
-    foreach ($candidates as $c) if (is_file($c)) { $dbFile = $c; break; }
-    if ($dbFile === null) {
+    $now = time();
+    $asgCols = [];
+    $db = cap_open_voice_db($now, $asgCols);
+    if ($db === null) {
         return ['ok' => false,
             'error' => 'no live Sage assignment for this room/scope'];
     }
-    $db = new SQLite3($dbFile);
-    $db->busyTimeout(5000);
-    $now = time();
-    /* updated_ms poll cursor (2026-12-23): stamp steering
-       writes in milliseconds like voice-token.php, or a steer
-       landing in the same second as the worker's last poll is
-       invisible until a later-second update. Migrate here too:
-       this writer can run before voice-token.php's migration. */
-    $asgCols = [];
-    $colRes = $db->query('PRAGMA table_info(voice_assignments)');
-    while ($colRes && ($c = $colRes->fetchArray(SQLITE3_ASSOC)))
-        $asgCols[] = $c['name'];
-    if ($asgCols && !in_array('updated_ms', $asgCols, true))
-        $db->exec('ALTER TABLE voice_assignments'
-            . ' ADD COLUMN updated_ms INTEGER');
     $primaryRoom = trim($roomCode);
     $fallbackRoom = trim((string)($altRoomCode ?? ''));
     if ($fallbackRoom === $primaryRoom) $fallbackRoom = '';
@@ -858,64 +882,64 @@ function cap_director_steer(string $roomCode, string $scope,
             $deduped = true; $updated++; continue;
         }
         /* One record shape shared with the voice-token writer
-           (director_steer in hosted/api/voice-token.php): steering
-           is a list of id-stamped notes, verbatim is an
-           id-stamped line or null, seen_client_ids carries MCP
-           retry dedupe. Both writers preserve every field they
-           do not change, normalizing any legacy plain-string
-           notes/verbatim to id-stamped form, so poll replay
-           dedupes worker-side whichever path wrote last. */
-        $steering = []; $steeringTexts = [];
-        foreach ((array)($director['steering'] ?? []) as $old) {
-            if (is_array($old) && isset($old['text'])) {
-                $text = substr(trim((string)$old['text']), 0, 500);
-                if ($text === '') continue;
-                $id = (string)($old['id'] ?? '');
-                $steering[] = ['id' => $id !== '' ? $id
-                    : 'legacy-' . md5($text), 'text' => $text];
-                $steeringTexts[] = $text;
-            } elseif (is_string($old) && trim($old) !== '') {
-                $text = substr(trim($old), 0, 500);
-                $steering[] = ['id' => 'legacy-' . md5($text),
-                    'text' => $text];
-                $steeringTexts[] = $text;
-            }
-        }
-        foreach ($notes as $n) {
-            $n = substr(trim((string)$n), 0, 500);
-            if ($n !== '' && !in_array($n, $steeringTexts, true)) {
-                $steering[] = ['id' => bin2hex(random_bytes(8)),
-                    'text' => $n];
-                $steeringTexts[] = $n;
-            }
-        }
-        $steering = array_slice($steering, -10);
-        $queued = count($steering);
-        if ($clientId !== '') $seen[] = $clientId;
-        $prevVerbatim = $director['verbatim'] ?? null;
-        if (is_array($prevVerbatim) && isset($prevVerbatim['text'])) {
-            $vText = substr(trim((string)$prevVerbatim['text']), 0, 600);
-            $vId = (string)($prevVerbatim['id'] ?? '');
-            $prevVerbatim = $vText === '' ? null
-                : ['id' => $vId !== '' ? $vId
-                    : 'legacy-' . md5($vText), 'text' => $vText];
-        } elseif (is_string($prevVerbatim)
-                && trim($prevVerbatim) !== '') {
-            $vText = substr(trim($prevVerbatim), 0, 600);
-            $prevVerbatim = ['id' => 'legacy-' . md5($vText),
-                'text' => $vText];
+           via voiceNormalizeDirectorRecord in voice-token-store-lib.php. */
+        if (function_exists('voiceNormalizeDirectorRecord')) {
+            $director = voiceNormalizeDirectorRecord(
+                $director, $notes, $verbatim, $clientId, true);
+            $queued = count($director['steering']);
         } else {
-            $prevVerbatim = null;
+            $steering = []; $steeringTexts = [];
+            foreach ((array)($director['steering'] ?? []) as $old) {
+                if (is_array($old) && isset($old['text'])) {
+                    $text = substr(trim((string)$old['text']), 0, 500);
+                    if ($text === '') continue;
+                    $id = (string)($old['id'] ?? '');
+                    $steering[] = ['id' => $id !== '' ? $id
+                        : 'legacy-' . md5($text), 'text' => $text];
+                    $steeringTexts[] = $text;
+                } elseif (is_string($old) && trim($old) !== '') {
+                    $text = substr(trim($old), 0, 500);
+                    $steering[] = ['id' => 'legacy-' . md5($text),
+                        'text' => $text];
+                    $steeringTexts[] = $text;
+                }
+            }
+            foreach ($notes as $n) {
+                $n = substr(trim((string)$n), 0, 500);
+                if ($n !== '' && !in_array($n, $steeringTexts, true)) {
+                    $steering[] = ['id' => bin2hex(random_bytes(8)),
+                        'text' => $n];
+                    $steeringTexts[] = $n;
+                }
+            }
+            $steering = array_slice($steering, -10);
+            $queued = count($steering);
+            if ($clientId !== '') $seen[] = $clientId;
+            $prevVerbatim = $director['verbatim'] ?? null;
+            if (is_array($prevVerbatim) && isset($prevVerbatim['text'])) {
+                $vText = substr(trim((string)$prevVerbatim['text']), 0, 600);
+                $vId = (string)($prevVerbatim['id'] ?? '');
+                $prevVerbatim = $vText === '' ? null
+                    : ['id' => $vId !== '' ? $vId
+                        : 'legacy-' . md5($vText), 'text' => $vText];
+            } elseif (is_string($prevVerbatim)
+                    && trim($prevVerbatim) !== '') {
+                $vText = substr(trim($prevVerbatim), 0, 600);
+                $prevVerbatim = ['id' => 'legacy-' . md5($vText),
+                    'text' => $vText];
+            } else {
+                $prevVerbatim = null;
+            }
+            $director = ['steering' => $steering,
+                'speech_queue' => array_slice(
+                    is_array($director['speech_queue'] ?? null)
+                        ? $director['speech_queue'] : [], -20),
+                'verbatim' => $verbatim !== ''
+                    ? ['id' => bin2hex(random_bytes(8)),
+                        'text' => substr(trim($verbatim), 0, 600)]
+                    : $prevVerbatim,
+                'seen_client_ids' => array_slice($seen, -50)];
         }
-        $director = ['steering' => $steering,
-            'speech_queue' => array_slice(
-                is_array($director['speech_queue'] ?? null)
-                    ? $director['speech_queue'] : [], -20),
-            'verbatim' => $verbatim !== ''
-                ? ['id' => bin2hex(random_bytes(8)),
-                    'text' => substr(trim($verbatim), 0, 600)]
-                : $prevVerbatim,
-            'seen_client_ids' => array_slice($seen, -50)];
         $up = $db->prepare('UPDATE voice_assignments
             SET director_json = :d, updated_at = :now,
             updated_ms = :nowms
@@ -950,25 +974,13 @@ function cap_discord_speech_queue(string $roomCode, string $scope,
     if (!class_exists('SQLite3')) {
         return ['ok' => false, 'error' => 'voice store unavailable'];
     }
-    $candidates = [cap_private_dir() . '/../capades-data/voice_lane.db',
-        dirname(cap_private_dir()) . '/capades-data/voice_lane.db',
-        dirname(dirname(cap_private_dir())) . '/capades-data/voice_lane.db'];
-    $dbFile = null;
-    foreach ($candidates as $c) if (is_file($c)) { $dbFile = $c; break; }
-    if ($dbFile === null) {
+    $now = time();
+    $cols = [];
+    $db = cap_open_voice_db($now, $cols);
+    if ($db === null) {
         return ['ok' => false, 'error' =>
             'no live discord assignment for this room (local bot not claimed)'];
     }
-    $db = new SQLite3($dbFile);
-    $db->busyTimeout(5000);
-    $now = time();
-    $cols = [];
-    $colRes = $db->query('PRAGMA table_info(voice_assignments)');
-    while ($colRes && ($c = $colRes->fetchArray(SQLITE3_ASSOC)))
-        $cols[] = $c['name'];
-    if ($cols && !in_array('updated_ms', $cols, true))
-        $db->exec('ALTER TABLE voice_assignments'
-            . ' ADD COLUMN updated_ms INTEGER');
     $hasTransport = in_array('transport', $cols, true);
     $primaryRoom = trim($roomCode);
     $fallbackRoom = trim((string)($altRoomCode ?? ''));

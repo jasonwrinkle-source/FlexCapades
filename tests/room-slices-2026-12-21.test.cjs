@@ -1,16 +1,11 @@
 "use strict";
 const test = require("node:test");
-const { roomSource } = require("./helpers/family-source.cjs");
+const { roomSource, voiceTokenSource } = require("./helpers/family-source.cjs");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const room = require("../app/js/modules/10h-sentinel-room.js");
 const src = roomSource();
-const voicePhp = fs.readFileSync(
-  "site-tree/public_html/hosted/api/voice-token.php", "utf8") +
-  fs.readFileSync(
-    "site-tree/public_html/hosted/api/voice-token-lib.php", "utf8") +
-  fs.readFileSync(
-    "site-tree/public_html/hosted/api/voice-typed-asks-lib.php", "utf8");
+const voicePhp = voiceTokenSource();
 const flowPhp = fs.readFileSync(
   "site-tree/public_html/mcp-server/flow-ledger.php", "utf8");
 
