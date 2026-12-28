@@ -76,5 +76,5 @@ test('gate.js wires category toggle, flyout, touch first tap', () => {
 test('picker.html does not flash the static fallback grid', () => {
   assert.ok(!picker.includes('openPickerNow'));
   assert.ok(picker.includes('class="view-nav-menu skin-menu"'));
-  assert.ok(picker.includes('window.__SX_AUTO_OPEN_PICKER = true'));
+  assert.ok(!picker.includes('__SX_AUTO_OPEN_PICKER')); // front door: talk-door renders menu in-flow, no auto-open overlay
 });

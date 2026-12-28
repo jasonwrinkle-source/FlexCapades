@@ -184,8 +184,13 @@
                console-only only when explicitly chosen, never
                because no profile happened to be loaded. Create
                or select this device's own recording profile,
-               same as joining does. */
-            hostIdent = ensureOwnRecordingProfile(s.name);
+               same as joining does. Opening the room under a
+               real typed name is the explicit act, so creation
+               is authorized here; a generic name never mints
+               Guest-XXXX (2026-12-19) and the status line says
+               plainly what to do instead. */
+            hostIdent = ensureOwnRecordingProfile(s.name,
+                { createExplicit: !isGenericRoomName(s.name) });
         }
         var hostCanRate = !!(hostIdent && hostIdent.recording && hostIdent.pid);
         if (hostCanRate) {

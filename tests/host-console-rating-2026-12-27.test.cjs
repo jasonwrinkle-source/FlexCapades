@@ -201,7 +201,7 @@ test("host rates by default; disconnect result beside button (m157)", () => {
   const fs = require("fs");
   const start = fs.readFileSync("app/js/modules/10h48-sentinel-start-lookup-join.js", "utf8");
   assert.match(start, /Host rates by default \(Jason, 2026-12-27 m157\)/);
-  assert.match(start, /hostIdent = ensureOwnRecordingProfile\(s\.name\)/);
+  assert.match(start, /hostIdent = ensureOwnRecordingProfile\(s\.name,/);
   assert.match(start, /consoleOnlyExplicit: false/);
   const bind = fs.readFileSync("app/js/modules/10h43-sentinel-mcp-binding.js", "utf8");
   assert.match(bind, /data-room-mcp-disconnect-status/);

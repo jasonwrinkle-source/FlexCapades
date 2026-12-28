@@ -298,6 +298,28 @@
     function syncOwnIdentity(s) {
         if (!s) return ownProfileIdentity();
         var self = s.members[s.me];
+        /* Derived console-only heals in-room (Jason, 2026-12-27):
+           a host seat that was console-only merely because no
+           profile was loaded on this map/device starts rating
+           the moment one is loaded, created, or imported —
+           no disconnect, no re-copy. An explicit Console-only
+           pick is a decision and is honored until the person
+           picks a Host profile again. */
+        if (isConsoleOnly(s) && s.role === "host" &&
+                !s.consoleOnlyExplicit && !s._healingHostProfile) {
+            var healed = ownProfileIdentity();
+            if (healed && healed.recording && healed.pid &&
+                    s._healAttemptedPid !== healed.pid) {
+                s._healAttemptedPid = healed.pid;
+                s._healingHostProfile = true;
+                Promise.resolve()
+                    .then(function () {
+                        return setRatingParticipation(true, healed.pid);
+                    })
+                    .catch(function () {})
+                    .then(function () { s._healingHostProfile = false; });
+            }
+        }
         if (isConsoleOnly(s)) {
             s.profileUuid = null;
             if (self) {

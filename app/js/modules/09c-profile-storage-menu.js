@@ -13,11 +13,41 @@
     if (!choice) return;
     var stored = readStoredProfiles();
     var ids = Object.keys(stored);
-    choice.disabled = ids.length === 0;
-    choice.setAttribute("aria-disabled", String(ids.length === 0));
+    /* Never grey this out silently (Jason, 2026-12-27): each map
+       is its own origin, so a profile saved on another map is
+       invisible here and a disabled item reads as broken. The
+       submenu always opens; empty says why and offers the doors
+       that work on this map. */
+    choice.disabled = false;
+    choice.setAttribute("aria-disabled", "false");
+    choice.title = ids.length
+      ? ids.length + " saved profile" + (ids.length === 1 ? "" : "s") + " on this map"
+      : "No saved profile on this map yet";
     var rows = SexcapadesRuntime.DOM.byId("profileSavedRows");
     if (!rows) return;
     rows.textContent = "";
+    if (!ids.length) {
+      var empty = document.createElement("div");
+      empty.className = "saved-profile-empty";
+      var why = document.createElement("p");
+      why.textContent = "No saved profile on this map yet. Profiles saved on another map live there — bring yours here with Scan or Import, or start one:";
+      empty.appendChild(why);
+      [["New profile", "newBlankProfile"],
+       ["Scan or Import", "importProfileChoice"]].forEach(function (pair) {
+        var door = document.createElement("button");
+        door.type = "button";
+        door.className = "saved-profile-choice";
+        door.setAttribute("role", "menuitem");
+        door.textContent = pair[0];
+        door.addEventListener("click", function () {
+          closeSavedMenu();
+          var target = SexcapadesRuntime.DOM.byId(pair[1]);
+          if (target) target.click();
+        });
+        empty.appendChild(door);
+      });
+      rows.appendChild(empty);
+    }
     var api = profilesApi();
     ids.forEach(function (profileId) {
       var name = savedProfileName(stored[profileId]);
@@ -65,9 +95,8 @@
     var addMenu = SexcapadesRuntime.DOM.byId("profileAddMenu");
     var choice = savedChoiceEl();
     var menu = savedMenuEl();
-    if (!addMenu || addMenu.hidden || !choice || !menu || choice.disabled) return;
+    if (!addMenu || addMenu.hidden || !choice || !menu) return;
     syncSavedMenu();
-    if (choice.disabled) return;
     var sampleMenu = SexcapadesRuntime.DOM.byId("profileSampleMenu");
     if (sampleMenu) sampleMenu.hidden = true;
     var sampleChoice = SexcapadesRuntime.DOM.byId("loadSampleProfileChoice");

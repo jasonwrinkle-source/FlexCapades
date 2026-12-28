@@ -5,7 +5,7 @@
     <link rel="icon" type="image/svg+xml" href="/hosted/favicon.svg" />
     <link rel="icon" type="image/x-icon" href="/hosted/favicon.ico" />
     <meta name="description" content="Flexcapades — Interactive perspective mapping for adaptive, AI-facilitated conversation — a room where a conversation can see and remember itself." />
-    <meta property="og:title" content="Flexcapades — Pick a Map" />
+    <meta property="og:title" content="Flexcapades — Talk to a Map" />
     <meta property="og:description" content="Interactive perspective mapping for adaptive, AI-facilitated conversation — a room where a conversation can see and remember itself." />
     <meta property="og:url" content="https://flex.capades.io/picker.html" />
     <meta property="og:type" content="website" />
@@ -13,7 +13,7 @@
     <meta property="og:image:width" content="2112" />
     <meta property="og:image:height" content="1104" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Flexcapades — Pick a Map" />
+    <meta name="twitter:title" content="Flexcapades — Talk to a Map" />
     <meta name="twitter:description" content="Interactive perspective mapping for adaptive, AI-facilitated conversation — a room where a conversation can see and remember itself." />
     <meta name="twitter:image" content="https://flex.capades.io/hosted/og-image.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
@@ -21,19 +21,18 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700;800&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet" />
-    <title>Flexcapades — Pick a Map</title>
+    <title>Flexcapades — Talk to a Map</title>
     <link rel="stylesheet" href="/hosted/gate-assets/gate.css"/>
     <script src="/hosted/app-assets/skin-catalog.js"></script>
     <script>
       window.__SX_IS_PICKER = true;
-      window.__SX_AUTO_OPEN_PICKER = true;
+      window.__SX_TALK_DOOR = true;
     </script>
   </head>
   <body>
     <main>
       <section class="panel gate is-confirmed" id="ageGate" aria-label="Flexcapades destinations">
         <div class="gate-body">
-          <figure class="concept-graphic" aria-labelledby="mapArtTitle mapArtDescription">
             <nav class="destination-menu is-visible" id="destinationMenu" aria-label="Flexcapades destinations" aria-hidden="false">
               <div class="app-header" id="gateAppHeader">
                 <h1 class="app-header-title"><button type="button" class="app-title-button" id="gateAppAboutBtn" aria-controls="gateAboutDialog" aria-haspopup="dialog">Flex.Capades.IO</button></h1>
@@ -124,83 +123,27 @@
                 </div>
               </div>
             </nav>
-            <svg class="mind-map-art" viewBox="0 0 520 430" preserveAspectRatio="xMidYMid meet" role="img" aria-labelledby="mapArtTitle mapArtDescription">
-              <title id="mapArtTitle">A mind map demonstrating the power of visual mapping</title>
-              <desc id="mapArtDescription">Visual mapping branches into clarifying concepts, noticing patterns, seeing connections, and guiding conversations, with practical insights grouped beneath each theme.</desc>
-              <defs>
-                <radialGradient id="centerGlow" cx="50%" cy="50%" r="50%">
-                  <stop offset="0" stop-color="#ff8a62" stop-opacity=".3" />
-                  <stop offset="1" stop-color="#ff8a62" stop-opacity="0" />
-                </radialGradient>
-              </defs>
-              <circle cx="260" cy="215" r="105" fill="url(#centerGlow)" />
-
-              <g fill="none" stroke-linecap="round">
-                <path class="branch connect" d="M218 196 C176 171 158 132 136 102 M136 102 C105 83 78 75 47 74 M136 102 C114 119 86 129 53 130" />
-                <path class="branch explore" d="M302 196 C344 171 362 132 384 102 M384 102 C415 83 443 76 473 74 M384 102 C406 120 434 130 467 131" />
-                <path class="branch restore" d="M218 235 C175 259 158 298 136 328 M136 328 C106 347 78 355 47 356 M136 328 C114 311 86 301 53 300" />
-                <path class="branch create" d="M302 235 C345 259 362 298 384 328 M384 328 C414 347 442 355 473 356 M384 328 C406 311 434 301 467 300" />
-              </g>
-
-              <g class="concept-nodes">
-                <g class="concept-center">
-                  <rect x="204" y="183" width="112" height="64" rx="32" />
-                  <text id="mapCenterLine1" x="260" y="209">MAPPING</text>
-                  <text id="mapCenterLine2" x="260" y="227">TOPICS</text>
-                </g>
-
-                <g class="concept-node connect-node">
-                  <rect x="89" y="82" width="94" height="40" rx="20" />
-                  <text x="136" y="107">CLARIFY</text>
-                </g>
-                <g class="concept-leaf connect-leaf">
-                  <rect x="10" y="57" width="80" height="32" rx="16" />
-                  <text id="mapLeaf1" x="50" y="78">CORE IDEAS</text>
-                  <rect x="10" y="114" width="86" height="32" rx="16" />
-                  <text id="mapLeaf2" x="53" y="135">BOUNDARIES</text>
-                </g>
-
-                <g class="concept-node explore-node">
-                  <rect x="337" y="82" width="94" height="40" rx="20" />
-                  <text x="384" y="107">NOTICE</text>
-                </g>
-                <g class="concept-leaf explore-leaf">
-                  <rect x="430" y="57" width="80" height="32" rx="16" />
-                  <text x="470" y="78">PATTERNS</text>
-                  <rect x="422" y="114" width="88" height="32" rx="16" />
-                  <text x="466" y="135">SURPRISES</text>
-                </g>
-
-                <g class="concept-node restore-node">
-                  <rect x="89" y="308" width="94" height="40" rx="20" />
-                  <text x="136" y="333">CONNECT</text>
-                </g>
-                <g class="concept-leaf restore-leaf">
-                  <rect x="10" y="340" width="80" height="32" rx="16" />
-                  <text x="50" y="361">COMMON GROUND</text>
-                  <rect x="10" y="284" width="86" height="32" rx="16" />
-                  <text x="53" y="305">DIFFERENCES</text>
-                </g>
-
-                <g class="concept-node create-node">
-                  <rect x="337" y="308" width="94" height="40" rx="20" />
-                  <text x="384" y="333">TALK</text>
-                </g>
-                <g class="concept-leaf create-leaf">
-                  <rect x="430" y="340" width="80" height="32" rx="16" />
-                  <text x="470" y="361">ASK CLEARLY</text>
-                  <rect x="425" y="284" width="85" height="32" rx="16" />
-                  <text x="467" y="305">LISTEN BETTER</text>
-                </g>
-              </g>
-            </svg>
-          </figure>
-          <div class="hero" style="display: none;" hidden>
-            <h1 id="gateTitle">Many maps, one engine.</h1>
-            <p class="value-prop">Pick a map. Each one opens a different conversation — personal reflection, alignment, comparison, and exploration.</p>
-            <div class="actions">
-              <button type="button" id="enterButton" aria-expanded="true" aria-controls="destinationMenu">Choose a map</button>
+          <div class="talk-door">
+            <p class="talk-kicker">Interactive perspective mapping for adaptive, AI-facilitated conversation</p>
+            <h1 class="talk-title">Talk to a map.</h1>
+            <p class="talk-sub">A room where a conversation can see and remember itself. Pick a map, say who is talking, and start — Sage asks the questions, the map keeps track of where you stand and why.</p>
+            <ol class="talk-steps" aria-label="How it works">
+              <li><strong>1</strong> Pick a map</li>
+              <li><strong>2</strong> Just you, or bring someone</li>
+              <li><strong>3</strong> Start talking</li>
+            </ol>
+            <div class="talk-who" role="radiogroup" aria-label="Who is talking">
+              <button type="button" class="talk-chip is-on" data-talk-mode="companion" role="radio" aria-checked="true"><strong>Just me</strong><small>Companion — think out loud with Sage</small></button>
+              <button type="button" class="talk-chip" data-talk-mode="confidant" role="radio" aria-checked="false"><strong>Just me, privately</strong><small>Confidant — a quieter, private register</small></button>
+              <button type="button" class="talk-chip" data-talk-mode="everyday" role="radio" aria-checked="false"><strong>With someone</strong><small>Everyday — open a room and invite them in</small></button>
             </div>
+            <label class="talk-search"><span>Search by question</span><input id="talkSearch" type="search" placeholder="Try: who counts as kin? money? God? grief?" autocomplete="off"></label>
+            <div id="skinMenuMount"></div>
+            <div class="talk-startbar">
+              <p class="talk-selected" id="talkSelected" aria-live="polite">Pick a map above to begin.</p>
+              <button type="button" class="talk-start" id="talkStart" disabled>Start talking</button>
+            </div>
+            <p class="talk-foot">No account. Your profile lives on your device. <a href="/hosted/quickstart.html">Quick Start</a> · <a href="/hosted/companion.html">Companion manual</a> · <a href="/hosted/privacy.html">Privacy</a></p>
           </div>
         </div>
       </section>

@@ -246,6 +246,16 @@
     }
     function storedReplyMode(session) {
         try {
+            /* Talk-to-a-map front door (Jason, 2026-12-27): ?talk=
+               companion|confidant|everyday from capades.io is the
+               person's explicit who-is-talking choice; it wins over
+               the stored chip choice for this room. Private modes
+               still strip on second admission (effectiveReplyMode). */
+            try {
+                var talk = new URLSearchParams(window.location.search).get("talk") ||
+                    window.sessionStorage.getItem("sxTalkMode");
+                if (ROOM_CONFIG_ENUMS.reply_mode.indexOf(talk) >= 0) return talk;
+            } catch (e) { /* no talk param; stored choice below */ }
             var occ = roomOccupancy(session);
             var sxMode = (typeof window !== "undefined" && window.SX &&
                 typeof window.SX.SX_RESPONSA_GET_MODE_CHOICE === "function")

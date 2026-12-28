@@ -270,7 +270,7 @@
           ageGate.setAttribute('aria-label', isVanillaSkinGate ? (GATE_SKINS[gateSkinPrefix][0] + ' destinations') : 'Sexcapades destinations');
           destinationMenu.classList.add('is-visible');
           destinationMenu.setAttribute('aria-hidden', 'false');
-          enterButton.setAttribute('aria-expanded', 'true');
+          if (enterButton) enterButton.setAttribute('aria-expanded', 'true');
         }
 
 
@@ -354,7 +354,7 @@
             if (compareItem) compareItem.style.display = "none";
           }
         } else if (gateSkinPrefix === "flex" || window.__SX_IS_PICKER) {
-          try { document.title = "Flexcapades — Pick a Map"; } catch (e) {}
+          try { document.title = "Flexcapades — Talk to a Map"; } catch (e) {}
           var aboutBtn = document.getElementById("gateAppAboutBtn");
           if (aboutBtn) aboutBtn.textContent = "Flex.Capades.IO";
           destinationMenu.setAttribute("aria-label", "Flexcapades destinations");
@@ -456,7 +456,7 @@
           return;
         }
 
-        enterButton.addEventListener('click', function () {
+        if (enterButton) enterButton.addEventListener('click', function () {
           var deepLinkDestination = getDeepLinkDestination();
 
           markAgeVerified();
@@ -881,6 +881,82 @@
             showNote("Switching to " + skin + "...");
           }
 
+          /* Talk-to-a-map front door (Jason, 2026-12-27): the picker
+             lives in-flow on capades.io — pick a map, say who is
+             talking, Start. Selection does not navigate; Start opens
+             the app on Stager with ?talk= carrying the reply mode
+             (companion/confidant solo, everyday with someone), which
+             room config honors. Double-click a map starts at once. */
+          var talkDoor = !!(window.__SX_TALK_DOOR && document.getElementById("skinMenuMount"));
+          var talkMode = "companion";
+          var talkSkin = null;
+          function talkSelectedText() {
+            var el = document.getElementById("talkSelected");
+            var btn = document.getElementById("talkStart");
+            if (!el || !btn) return;
+            if (!talkSkin) { el.textContent = "Pick a map above to begin."; btn.disabled = true; return; }
+            var skins = window.__SX_SKINS || {};
+            var s = skins[talkSkin] || {};
+            var who = talkMode === "confidant" ? "just you, privately (Confidant)"
+              : talkMode === "companion" ? "just you (Companion)"
+              : "with someone (Everyday)";
+            el.textContent = (s.name || talkSkin) + " — " + (s.desc || "") +
+              ". Talking: " + who + "." + (s.isAdult ? " 18+ gate inside." : "");
+            btn.disabled = false;
+            btn.textContent = "Start talking — " + (s.name || talkSkin);
+          }
+          function talkStart() {
+            if (!talkSkin) return;
+            try { window.sessionStorage.setItem("sxTalkMode", talkMode); } catch (e) {}
+            window.location.href = "/hosted/app.html?skin=" +
+              encodeURIComponent(talkSkin) + "&talk=" +
+              encodeURIComponent(talkMode) + "#stager";
+          }
+          if (talkDoor) {
+            document.getElementById("skinMenuMount").appendChild(menu);
+            menu.hidden = false;
+            menu.removeAttribute("role");
+            if (typeof window.__SX_RENDER_SKIN_MENU === "function") {
+              window.__SX_RENDER_SKIN_MENU(menu, activeSkin);
+            }
+            document.querySelectorAll("[data-talk-mode]").forEach(function (chip) {
+              chip.addEventListener("click", function () {
+                talkMode = chip.getAttribute("data-talk-mode") || "companion";
+                document.querySelectorAll("[data-talk-mode]").forEach(function (c) {
+                  var on = c === chip;
+                  c.classList.toggle("is-on", on);
+                  c.setAttribute("aria-checked", on ? "true" : "false");
+                });
+                talkSelectedText();
+              });
+            });
+            var search = document.getElementById("talkSearch");
+            if (search) search.addEventListener("input", function () {
+              var q = search.value.trim().toLowerCase();
+              menu.querySelectorAll(".skin-menu-group").forEach(function (group) {
+                var any = false;
+                group.querySelectorAll("[data-skin]").forEach(function (it) {
+                  var hit = !q || it.textContent.toLowerCase().indexOf(q) >= 0;
+                  it.style.display = hit ? "" : "none";
+                  if (hit) any = true;
+                });
+                group.hidden = q ? !any : group.getAttribute("data-talk-was-hidden") === "1";
+                var cat = menu.querySelector('[data-skin-category="' +
+                  group.getAttribute("data-skin-group") + '"]');
+                if (cat) {
+                  cat.style.display = q && !any ? "none" : "";
+                  if (q) cat.setAttribute("aria-expanded", any ? "true" : "false");
+                }
+              });
+            });
+            menu.querySelectorAll(".skin-menu-group").forEach(function (g) {
+              g.setAttribute("data-talk-was-hidden", g.hidden ? "1" : "0");
+            });
+            var startBtn = document.getElementById("talkStart");
+            if (startBtn) startBtn.addEventListener("click", talkStart);
+            talkSelectedText();
+          }
+
           menu.addEventListener("click", function(e) {
             var cat = e.target && e.target.closest
               ? e.target.closest("[data-skin-category]") : null;
@@ -896,6 +972,7 @@
               });
               menu.querySelectorAll("[data-skin-group]").forEach(function (g) {
                 g.hidden = wasOpen || g.getAttribute("data-skin-group") !== id;
+                g.setAttribute("data-talk-was-hidden", g.hidden ? "1" : "0");
               });
               hideFlyout();
               menu.querySelectorAll(".is-questions-open").forEach(function (b) {
@@ -907,15 +984,22 @@
             }
             var it = e.target && e.target.closest ? e.target.closest("[data-skin]") : null;
             if (it && menu.contains(it)) {
-              if (!fineHover() && !it.classList.contains("is-questions-open")) {
+              if (talkDoor) {
+                talkSkin = it.getAttribute("data-skin");
+                markCurrent(talkSkin);
+                talkSelectedText();
+              } else if (!fineHover() && !it.classList.contains("is-questions-open")) {
                 menu.querySelectorAll(".is-questions-open").forEach(function (b) {
                   b.classList.remove("is-questions-open");
                 });
                 it.classList.add("is-questions-open");
                 return;
-              }
-              choose(it);
+              } else choose(it);
             }
+          });
+          if (talkDoor) menu.addEventListener("dblclick", function(e) {
+            var it = e.target && e.target.closest ? e.target.closest("[data-skin]") : null;
+            if (it && menu.contains(it)) { talkSkin = it.getAttribute("data-skin"); talkStart(); }
           });
 
           var brandClickTimer = null;
@@ -963,7 +1047,10 @@
               var clickX = ev.clientX, clickY = ev.clientY;
               brandClickTimer = setTimeout(function () {
                 brandClickTimer = null;
-                if (menuOpen()) {
+                if (talkDoor) {
+                  var mount = document.getElementById("skinMenuMount");
+                  if (mount) mount.scrollIntoView({ behavior: "smooth", block: "start" });
+                } else if (menuOpen()) {
                   closeMenu();
                 } else {
                   openMenu(clickX, clickY, titleBtn);
@@ -984,7 +1071,7 @@
           }
 
           document.addEventListener("click", function(ev) {
-            if (menuOpen() && !menu.contains(ev.target) && !header.contains(ev.target)) {
+            if (!talkDoor && menuOpen() && !menu.contains(ev.target) && !header.contains(ev.target)) {
               closeMenu();
             }
           });
@@ -996,7 +1083,7 @@
             }
           });
 
-          if (window.__SX_AUTO_OPEN_PICKER || gateSkinPrefix === "flex" || window.__SX_IS_PICKER) {
+          if (!talkDoor && (window.__SX_AUTO_OPEN_PICKER || gateSkinPrefix === "flex" || window.__SX_IS_PICKER)) {
             revealDestinations();
             setTimeout(function () {
               if (titleBtn) openMenu(0, 0, titleBtn);
