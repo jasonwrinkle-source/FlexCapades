@@ -119,9 +119,8 @@ test("topic rides every relay and is durable server-side", () => {
     "assign + update + distribute all carry topic");
   assert.match(host, /ui\._topicRelayedKey !== topicKey/,
     "focus/agenda move relays from the render path");
-  const php = fs.readFileSync(
-    "site-tree/public_html/hosted/api/voice-token.php",
-    "utf8");
+  const { voiceTokenSource } = require("./helpers/family-source.cjs");
+  const php = voiceTokenSource();
   const lib = fs.readFileSync(
     "site-tree/public_html/hosted/api/" +
     "voice-typed-asks-lib.php", "utf8");

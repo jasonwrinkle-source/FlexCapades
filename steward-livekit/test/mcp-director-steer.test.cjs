@@ -21,23 +21,25 @@ assert.match(mcp, /'name' => 'director_steer'/);
 assert.match(mcp, /'director_steer' => \['scope' => 'capades\.write'/);
 assert.match(mcp, /function tool_director_steer\(string \$name, array \$args, array \$auth\)/);
 assert.match(mcp, /'handler' => 'tool_director_steer'/);
-assert.match(mcp, /cap_director_steer\(\(string\)\$room\['room_code'\]/,
+assert.match(mcp, /\$voiceRoom = cap_voice_room_code\(\$room\);[\s\S]{0,160}cap_director_steer\(\$voiceRoom,/,
   "room stamped from binding, never caller-supplied");
 assert.match(lib, /function cap_director_steer/);
 assert.match(lib, /seen_client_ids/, "dedupe by client_id");
 assert.match(lib, /array_slice\(\$steering, -10\)/, "10-note cap");
 assert.match(lib, /substr\(trim\(\(string\)\$n\), 0, 500\)/, "500-char cap");
 assert.match(lib, /status != \\'cancelled\\'/);
-assert.match(lib, /no live facilitator assignment/);
+assert.match(lib, /no live (?:facilitator|Sage) assignment/);
 /* Shared director record shape (YoBiche gate 2026-12-20): both
    writers — MCP cap_director_steer and voice-token director_steer
    — write id-stamped steering notes + id-stamped verbatim and
    preserve seen_client_ids, so cross-path retries still dedupe
    and poll replay dedupes worker-side. */
-const voiceToken = fs.readFileSync(path.join(root,
-  "site-tree/public_html/hosted/api/voice-token.php"), "utf8");
+const voiceToken = ["voice-token.php", "voice-token-store-lib.php",
+  "voice-token-facilitator-actions-lib.php"].map((f) =>
+  fs.readFileSync(path.join(root,
+    "site-tree/public_html/hosted/api/" + f), "utf8")).join("\n");
 for (const [name, src] of [["mcp-server/lib.php", lib],
-    ["voice-token.php", voiceToken]]) {
+    ["voice-token family", voiceToken]]) {
   assert.match(src, /'seen_client_ids' => array_slice\(\$seen, -50\)/,
     name + " preserves seen_client_ids");
   assert.match(src, /\['id' => bin2hex\(random_bytes\(8\)\)/,

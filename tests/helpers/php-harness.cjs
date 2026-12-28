@@ -64,7 +64,11 @@ const HOSTED_API = ["voice-token.php", "completion.php",
    api/bootstrap.php; relay.php also loads clock-lib.php. Always
    copy both, whatever endpoint list a caller passes. */
 const HOSTED_API_ALWAYS = ["bootstrap.php", "clock-lib.php",
-  "voice-token-lib.php", "voice-typed-asks-lib.php"];
+  "voice-token-lib.php", "voice-typed-asks-lib.php",
+  "voice-token-store-lib.php",
+  "voice-token-session-actions-lib.php",
+  "voice-token-facilitator-actions-lib.php",
+  "voice-token-private-actions-lib.php"];
 
 function copyInto(srcDir, dstDir, files) {
   fs.mkdirSync(dstDir, { recursive: true });

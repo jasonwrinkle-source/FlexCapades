@@ -7,9 +7,8 @@ const assert = require("assert");
 const fs = require("fs");
 const path = require("path");
 const root = path.join(__dirname, "..");
-const php = fs.readFileSync(path.join(root,
-  "site-tree/public_html/hosted/api/voice-token.php"), "utf8");
-const { roomSource } = require("./helpers/family-source.cjs");
+const { roomSource, voiceTokenSource } = require("./helpers/family-source.cjs");
+const php = voiceTokenSource();
 const client = roomSource();
 
 // One naming everywhere; the help- scope is gone.

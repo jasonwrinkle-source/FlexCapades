@@ -233,14 +233,13 @@ test("changing Discord room choice rejects mismatched 18+ channel and relays Sta
 });
 
 test("PHP voice-token & lib enforce voice_discord_channels catalog + 18+ NSFW gate", () => {
-  const phpMain = fs.readFileSync(
-    path.join(__dirname, "../site-tree/public_html/hosted/api/voice-token.php"), "utf8"
-  );
+  const { voiceTokenSource } = require("./helpers/family-source.cjs");
+  const phpMain = voiceTokenSource();
   const phpLib = fs.readFileSync(
     path.join(__dirname, "../site-tree/public_html/hosted/api/voice-token-lib.php"), "utf8"
   );
   assert.match(phpMain, /CREATE TABLE IF NOT EXISTS voice_discord_channels/);
-  assert.match(phpMain, /\$action === 'discord_channels'/);
+  assert.match(phpMain, /'discord_channels'\s*=>\s*'voice_action_discord_channels'/);
   assert.match(phpMain, /syncDiscordChannels\(\$db,\s*\$input\['discord_channels'\],\s*\$now\)/);
   assert.match(phpLib, /function resolveDiscordChannelForSkin/);
   assert.match(phpLib, /discord_nsfw_channel_required/);

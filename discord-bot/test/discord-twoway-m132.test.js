@@ -187,9 +187,17 @@ test('m132 contracts: discord-bot speech never acks rejected-discord-selected-li
   const roomsSyncPhp = fs.readFileSync(
     path.join(REPO_ROOT, 'site-tree/public_html/mcp-server/lib-rooms-sync.php'), 'utf8'
   );
-  const voiceTokenPhp = fs.readFileSync(
-    path.join(REPO_ROOT, 'site-tree/public_html/hosted/api/voice-token.php'), 'utf8'
-  );
+  const voiceTokenPhp = [
+    'voice-token.php',
+    'voice-token-lib.php',
+    'voice-typed-asks-lib.php',
+    'voice-token-store-lib.php',
+    'voice-token-session-actions-lib.php',
+    'voice-token-facilitator-actions-lib.php',
+    'voice-token-private-actions-lib.php',
+  ].map((f) => fs.readFileSync(
+    path.join(REPO_ROOT, 'site-tree/public_html/hosted/api', f), 'utf8'
+  )).join('\n');
   const botJs = fs.readFileSync(
     path.join(REPO_ROOT, 'discord-bot/src/bot.js'), 'utf8'
   );

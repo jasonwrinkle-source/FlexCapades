@@ -232,8 +232,8 @@ test("announce once durable: announced flag, deduped silent", async () => {
   assert.equal(a.announced, true);
   assert.equal(a.speechText, null);
   assert.equal(spoken, 0);
-  const php = fs.readFileSync(
-    "site-tree/public_html/hosted/api/voice-token.php", "utf8");
+  const { voiceTokenSource } = require("./helpers/family-source.cjs");
+  const php = voiceTokenSource();
   assert.match(php, /announced_at = COALESCE\(announced_at/);
   assert.match(php, /'announced' => !empty\(\$row\['announced_at'\]\)/);
 });

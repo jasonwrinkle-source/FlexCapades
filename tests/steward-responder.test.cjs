@@ -6,13 +6,11 @@
    claimed forever (stale heartbeat re-pends), indefinite
    waiting on the asker device (45s plain degrade). */
 const fs = require("fs");
-const { roomSource } = require("./helpers/family-source.cjs");
+const { roomSource, voiceTokenSource } = require("./helpers/family-source.cjs");
 const path = require("path");
 const root = path.join(__dirname, "..");
 const read = (p) => fs.readFileSync(path.join(root, p), "utf8");
-const voice = read("site-tree/public_html/hosted/api/voice-token.php") +
-  read("site-tree/public_html/hosted/api/voice-token-lib.php") +
-  read("site-tree/public_html/hosted/api/voice-typed-asks-lib.php");
+const voice = voiceTokenSource();
 const worker = read("steward-livekit/src/worker.js");
 const dispatch = read("steward-livekit/src/dispatch.mjs");
 const room = roomSource();

@@ -940,34 +940,27 @@ def verify_mcp(tar, names):
             if entry not in names:
                 raise AssertionError(
                     f"Missing MCP module {src} requires: {entry}")
-    # PHP 8 rejects unparenthesized nested ternaries at parse time;
-    # one in info.php 500d every MCP call (2026-12-21). Reject the
-    # shape in any shipped MCP module even where no php binary runs.
+    # PHP 8 rejects unparenthesized nested ternaries and unescaped
+    # apostrophes at parse time (info.php 2026-12-21, mcp.php
+    # 2026-12-27). Scan and lint EVERY shipped .php file in the
+    # tarball (mcp-server, hosted/api, and any other PHP), not only
+    # mcp-server/ (P4 refactor, 2026-12-27).
+    php_bin = shutil.which("php")
     for name in names:
-        if name.startswith("capades.io/public_html/mcp-server/") \
-                and name.endswith(".php"):
+        if name.endswith(".php"):
             text = tar.extractfile(name).read().decode("utf-8")
             if re.search(r":\s*\$[A-Za-z_][A-Za-z0-9_]*\s*===?[^?;]*\?",
                          text):
                 raise AssertionError(
                     f"Unparenthesized nested ternary in {name}")
-            # An unescaped apostrophe inside a single-quoted string
-            # ("person's" in the mcp.php instructions, 2026-12-27)
-            # is a parse error that 500s every MCP route, room
-            # create/disconnect and mail included. No php binary is
-            # assumed: scan quote/comment state and reject a string
-            # that ends immediately before a bare word character,
-            # which is never valid PHP. First hit is the culprit;
-            # later hits are quote-parity cascade.
             bad = _php_unescaped_quote(text)
             if bad:
                 raise AssertionError(
                     f"Unescaped quote in PHP string in {name}: {bad}")
-            # Where a php binary does run, lint for real.
-            php_bin = shutil.which("php")
             if php_bin:
                 with tempfile.NamedTemporaryFile(
-                        "w", suffix=".php", delete=False) as tf:
+                        "w", suffix=".php", delete=False,
+                        encoding="utf-8") as tf:
                     tf.write(text)
                     tf_path = tf.name
                 try:
@@ -1217,10 +1210,23 @@ def verify_all_tarball(tar_path, build_num):
         template_text = tar.extractfile(voice_template).read().decode("utf-8")
         if "REPLACE_WITH_LIVEKIT_API_SECRET" not in template_text:
             raise AssertionError("LiveKit template must carry placeholders only")
+        voice_entry = tar.extractfile(
+            "capades.io/public_html/hosted/api/voice-token.php").read().decode("utf-8")
+        for mod in re.findall(
+                r"require(?:_once)? __DIR__ \. '/([a-z0-9-]+\.php)'",
+                voice_entry):
+            entry = f"capades.io/public_html/hosted/api/{mod}"
+            if entry not in names:
+                raise AssertionError(
+                    f"Missing hosted/api module voice-token.php requires: {entry}")
         voice_php = "".join(tar.extractfile(
             "capades.io/public_html/hosted/api/" + _vf).read().decode("utf-8")
             for _vf in ("voice-token.php", "voice-token-lib.php",
-                        "voice-typed-asks-lib.php"))
+                        "voice-typed-asks-lib.php",
+                        "voice-token-store-lib.php",
+                        "voice-token-session-actions-lib.php",
+                        "voice-token-facilitator-actions-lib.php",
+                        "voice-token-private-actions-lib.php"))
         for needle in ("canonicalDataDir", "legacyDataDir",
                        "tenantConfigReady", "voice-tenants.json",
                        "tenant_setup", "aes-256-gcm", "host_voice_key"):

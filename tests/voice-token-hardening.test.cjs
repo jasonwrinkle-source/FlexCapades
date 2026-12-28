@@ -4,12 +4,8 @@
 // with rotation, explicit consent metadata, encrypted display name.
 const assert = require("node:assert");
 const fs = require("node:fs");
-const php = fs.readFileSync(
-  "site-tree/public_html/hosted/api/voice-token.php", "utf8") +
-  fs.readFileSync(
-    "site-tree/public_html/hosted/api/voice-token-lib.php", "utf8") +
-  fs.readFileSync(
-    "site-tree/public_html/hosted/api/voice-typed-asks-lib.php", "utf8");
+const { voiceTokenSource } = require("./helpers/family-source.cjs");
+const php = voiceTokenSource();
 
 // Microphone-only publish, no metadata self-update.
 assert.match(php, /'canPublishSources' => \['microphone'\]/);

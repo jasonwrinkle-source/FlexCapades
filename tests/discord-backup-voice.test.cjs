@@ -194,9 +194,8 @@ test("app: segmented service selector, selected setup only, Local only default",
   assert.match(lk, /livekit_facilitator_voice/);
   assert.match(lk, /ui\._voiceTransport = "local"/,
     "Local only is the no-saved-choice default");
-  const php = fs.readFileSync(path.join(__dirname,
-    "../site-tree/public_html/hosted/api/voice-token.php"),
-    "utf8");
+  const { voiceTokenSource } = require("./helpers/family-source.cjs");
+  const php = voiceTokenSource();
   assert.match(php, /steward_model = COALESCE/);
   assert.match(php, /'steward_model' => \$row\['steward_model'\]/);
   assert.match(php, /lk_facilitator_voice/);
@@ -572,8 +571,8 @@ test("app: BYOK heartbeat + generation cap starts at generation", () => {
 test("app: BYOK idle poll uses read-only typed_answers_fetch and first chunk cuts early", () => {
   const livekit = fs.readFileSync(path.join(__dirname,
     "../app/js/modules/10h15-sentinel-livekit.js"), "utf8");
-  const voicePhp = fs.readFileSync(path.join(__dirname,
-    "../site-tree/public_html/hosted/api/voice-token.php"), "utf8");
+  const { voiceTokenSource } = require("./helpers/family-source.cjs");
+  const voicePhp = voiceTokenSource();
   assert.match(livekit, /function fetchByokTypedAnswers\(/);
   assert.match(livekit, /action:\s*"typed_answers_fetch"/);
   assert.match(voicePhp, /joined_at IS NULL OR joined_at < :now - 10/);
