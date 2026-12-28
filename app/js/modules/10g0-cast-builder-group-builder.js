@@ -222,80 +222,83 @@
            duplicating it. Compact pull-down grouped Solo /
            Group (Jason 2026-12-27: cards were a wall);
            unavailable doors are greyed options naming the
-           short reason in the label, full reason and the
-           hovertip ride the select and detail line. */
+           short reason in the label. The detail block under
+           the pull-down spends its screen space on a plain
+           explanation of the selected door — what happens,
+           when to use it, and why it shines (Jason
+           2026-12-28: not a keyword plus cryptic settings). */
         var PRESET_DOORS = [
             { id: "story-explore", row: "solo", name: "Story Explore",
               line: "Tell a story; the map fills in.",
-              tip: "Sets Scribe Story + purpose Explore + Everyday reply + co-explore. Ratings are inferred from choices in your story, then corrected by you. Shines when direct rating feels like a form and a lived or guided story says more.",
+              tip: "Tell a real story, or let Sage guide an invented one. Sage listens for the choices you make, suggests what they may say about your positions, and you correct anything that misses. Use it when rating topics one by one feels like filling out a form. It shines because a story reveals trade-offs that direct questions often miss.",
               config: { form: "story", story_purpose: "explore", reply_mode: "everyday", operation: "exploration", mode: "co_explore", facilitator_mode: "guide" } },
             { id: "story-fulfill", row: "solo", name: "Story Fulfill",
               line: "Your map, told back as a story.",
-              tip: "Sets Scribe Story + purpose Fulfill + Creative reply + co-explore. The map drives the story; nothing is recorded unasked and fantasy is never read as wanting it real. Shines as the payoff door: see your positions lived under pressure.",
+              tip: "Sage takes the positions already on your map and tells a story that puts them under pressure. Nothing from the story is recorded unless you ask, and enjoying a fantasy is never treated as wanting it in real life. Use it to see your map lived out. It shines as a payoff: you learn whether the map still sounds like you.",
               config: { form: "story", story_purpose: "fulfill", reply_mode: "creative", operation: "exploration", mode: "co_explore", facilitator_mode: "guide" } },
             { id: "confidant", row: "solo", name: "Confidant",
               line: "Private counsel, solo only.",
-              tip: "Sets Confidant reply + Story Explore. Private beats stay private; a second admitted person strips the private brief and reply falls back to Everyday. Shines for the conversation you would not have in a group.",
+              tip: "A private one-to-one conversation for counsel, reflection, and things you would not say in a group. What you share here stays in your private record; if another person joins, this private mode turns off. Use it when candor matters more than company. It shines by giving difficult material a protected place to be said plainly.",
               config: { form: "story", story_purpose: "explore", reply_mode: "confidant", operation: "exploration", mode: "co_explore", facilitator_mode: "guide" } },
             { id: "companion", row: "solo", name: "Companion",
               line: "Warm continuity, solo only.",
-              tip: "Sets Companion reply + Discussion + co-explore. Carried threads and last time's open questions ride in, so the conversation resumes instead of restarting. Shines as the returning door.",
+              tip: "A warm one-to-one conversation that remembers where you left off. Open questions and unfinished threads from last time can return, so you resume instead of starting over. Use it for an ongoing thinking partnership. It shines through continuity: the conversation builds on itself instead of resetting every visit.",
               config: { form: "discussion", reply_mode: "companion", operation: "exploration", mode: "co_explore", facilitator_mode: "guide" } },
             { id: "research", row: "solo", name: "Research",
               line: "Reasons and evidence, plainly.",
-              tip: "Sets Research reply + Discussion + Circle Minus. Differences are stated plainly and reasons carry sources where the map has them. Shines when you want the strongest case on each pole, not comfort.",
+              tip: "Sage lays out reasons and evidence for the different sides, plainly and without trying to comfort you into one answer. Use it when you want to understand why reasonable people land in different places. It shines when the strongest case for each side matters more than a quick verdict.",
               config: { form: "discussion", reply_mode: "research", operation: "minus", mode: "co_explore", facilitator_mode: "guide" } },
             { id: "instruction", row: "solo", name: "Instruction",
               line: "Learn the map itself.",
-              tip: "Sets Instruction reply + Discussion + co-explore. Sage teaches the poles, widgets, and terms as you go. Shines for a first visit: the buried chip, surfaced as a door.",
+              tip: "Sage teaches this map as you use it: what the topics mean, how the choices work, and what the unfamiliar words are for. Use it on a first visit, or whenever the controls feel cryptic. It shines by turning confusion into orientation without making you read a manual first.",
               config: { form: "discussion", reply_mode: "instruction", operation: "exploration", mode: "co_explore", facilitator_mode: "guide" } },
             { id: "private-indaba", row: "solo", name: "Private Indaba",
               line: "Argue with your past self.",
-              tip: "Sets Discussion + Circle Minus + Moderate, aimed at your own past snapshot and drift. Your earlier position is steelmanned, not strawmanned. Shines when you have moved and want to know why.",
+              tip: "You argue with an earlier version of yourself. Sage presents your past position fairly and in its strongest form, then helps you see where and why you have moved. Use it after a change of mind. It shines because it treats your past self as worth hearing, not as someone to defeat.",
               config: { form: "discussion", reply_mode: "everyday", operation: "minus", mode: "explore_each_other", facilitator_mode: "moderate" } },
             { id: "interview-me", row: "solo", name: "Interview Me", action: "interview",
               line: "Rapid questions, ratings captured.",
-              tip: "Launches Interview Me itself: the highest-bandwidth ratings capture, widget by widget, no conversation structure. Shines when you want the map filled fast and will correct the widgets as they come.",
+              tip: "Sage asks rapid questions and captures your ratings as you answer, without turning it into a long conversation. Use it when you want the map filled in quickly and are willing to correct each suggestion. It shines for speed and density: a lot of position, gathered in a short sitting.",
               config: {} },
             { id: "map-talk", row: "solo", name: "Map Talk", action: "map-talk",
               line: "Talk about this map, no room.",
-              tip: "Opens conversational cartography: have a conversation or answer questions, with the look-back paste to bring an outside AI's read back in. Shines solo, before any room exists.",
+              tip: "Talk about this map itself, or answer questions about it, without starting a room. You can also bring back an outside AI’s reading and compare it with your own. Use it to get oriented or to test whether the map describes you. It shines before anyone else is involved.",
               config: {} },
             { id: "guided-socratic", row: "solo", name: "Guided Socratic", action: "socratic",
               line: "Question-led self-examination.",
-              tip: "Starts the Guided Socratic encounter directly: one question at a time, illumination first, challenge in service of discovery. Shines when you do not yet know what you think.",
+              tip: "Sage asks one careful question at a time and follows your answers, challenging you only in service of discovery. Use it when you do not yet know what you think. It shines by slowing the moment down until the real question underneath becomes visible.",
               config: { form: "discussion", reply_mode: "everyday", operation: "exploration", mode: "co_explore", facilitator_mode: "guide" } },
             { id: "group-indaba", row: "group", name: "Group Indaba",
               line: "Differences, for understanding.",
-              tip: "Sets Discussion + Circle Minus + Moderate + explore each other. The difference measure is for indaba, not combat: meeting points and gaps, steelmanned. Shines when a group actually disagrees.",
+              tip: "For a group that genuinely disagrees. Sage helps each side state its position and reasons, looks for meeting points, and names the remaining gaps without declaring a winner. Use it when understanding matters more than victory. It shines by making disagreement legible instead of personal.",
               config: { form: "discussion", reply_mode: "everyday", operation: "minus", mode: "explore_each_other", facilitator_mode: "moderate" } },
             { id: "communion", row: "group", name: "Communion",
               line: "What weaves together. ⋈",
-              tip: "Sets operation Cross + explore each other + Discussion. Give and receive stay separate lines; the weave is where they meet. Shines for compatibility without averaging direction away.",
+              tip: "For finding how people fit together. What one person offers and what another welcomes are kept separate, then Sage looks for where they genuinely meet. Use it to explore compatibility without flattening anyone into an average. It shines because the weave between people becomes visible.",
               config: { form: "discussion", reply_mode: "everyday", operation: "cross", mode: "explore_each_other", facilitator_mode: "moderate" } },
             { id: "common-ground", row: "group", name: "Common Ground",
               line: "Shared creed, stated. ⊙",
-              tip: "Sets operation Straight + explore each other + Discussion. Agreements are named in the group's own words. Shines when the group needs its shared ground on record.",
+              tip: "For naming what a group already shares. Sage gathers the agreements, states them in the group’s own words, and separates real common ground from vague goodwill. Use it before planning or deciding together. It shines by giving the group a shared starting point it can point to.",
               config: { form: "discussion", reply_mode: "everyday", operation: "straight", mode: "explore_each_other", facilitator_mode: "moderate" } },
             { id: "full-arc", row: "group", name: "Full Arc",
               line: "Cross, Straight, Minus in turn.",
-              tip: "Sets operation Full Arc + explore each other + Discussion: communion, then common ground, then difference, in sequence. Shines as the whole instrument in one sitting.",
+              tip: "The whole instrument in one sitting. First Sage looks for how people fit together, then what they share, then where they truly differ. Use it when a group has time and wants the complete picture. It shines because each pass changes what the next one can see.",
               config: { form: "discussion", reply_mode: "everyday", operation: "full_arc", mode: "explore_each_other", facilitator_mode: "moderate" } },
             { id: "explore-each-other", row: "group", name: "Explore Each Other",
               line: "People are the territory.",
-              tip: "Flips mode to explore_each_other and preserves everything else: the people, not the topic, are what is being mapped. A simple flip, and a potent one — that is why it is a door.",
+              tip: "The people become the subject, instead of everyone looking at a topic together. Sage helps you learn how each person sees, chooses, and differs. Use it when getting to know one another is the point. It shines because a small change in focus turns a discussion into mutual discovery.",
               config: { mode: "explore_each_other" } },
             { id: "group-story", row: "group", name: "Group Story",
               line: "One story, every voice in it.",
-              tip: "Sets Scribe Story + purpose Explore + explore each other. A mixed group with a new profile stays in Explore, so nobody is cast from ratings they do not have. Shines when a group learns itself faster in narrative than in argument.",
+              tip: "The group tells or enters one story together, with every voice able to shape it. Newcomers are not treated as if their positions are already known. Use it when a group may learn itself faster through narrative than argument. It shines because people reveal priorities while choosing what happens next.",
               config: { form: "story", story_purpose: "explore", reply_mode: "everyday", operation: "exploration", mode: "explore_each_other", facilitator_mode: "moderate" } },
             { id: "breakouts", row: "group", name: "Breakouts", action: "breakouts",
               line: "Split small, reconvene.",
-              tip: "Opens the breakout group builder below: split a large group into small rooms of five to ten, each with its own Sage, then reconvene and pool what moved. A scale door, not a conduct door.",
+              tip: "Split a large group into small rooms of about five to ten people, let each room talk with its own Sage, then bring everyone back and pool what moved. Use it when the whole group is too large for everyone to speak. It shines by giving quieter voices room while keeping one shared outcome.",
               config: {} },
             { id: "negotiation", row: "group", name: "Negotiation", action: "negotiation",
               line: "Agreements before the plan.",
-              tip: "Setter agreements plus phases, on sex.capades.io only: the checklist controls the plan, conducted as a discussion, and the document falls out of it. Shines when terms must be settled while they are still cheap.",
+              tip: "Settle agreements before making the plan. Sage walks through terms, limits, and expectations while they are still easy to change, and the written agreement falls out of the conversation. This door lives only on sex.capades.io. It shines because clarity early prevents pressure and misunderstanding later.",
               config: { setter: "on", carry: "zero", reply_mode: "everyday", facilitator_mode: "moderate" } }
         ];
         var presetDoorsSig = "";
@@ -340,7 +343,7 @@
             })[0] || null;
             var selReason = selected ? presetDoorReason(selected) : "";
             var tip = selected ? selected.tip + (selReason ? " " + selReason : "")
-                : "Named doors into the powerful modes. Choosing one sets the whole configuration; the fragment controls below still compose freely afterward. Greyed doors name why they are unavailable.";
+                : "Each door is a ready-made kind of conversation. Pick one and Sage is set up for that purpose; you can still adjust the individual controls below afterward. Greyed doors say why they cannot be used yet.";
             var option = function (door) {
                 var short = presetDoorShortReason(door);
                 var reason = presetDoorReason(door);
@@ -364,10 +367,15 @@
                 '<option value=""' + (selected ? "" : " selected") +
                 '>Choose a conversation door\u2026</option>' +
                 group("solo", "Solo") + group("group", "Group") + '</select>' +
-                '<small class="preset-door-detail" aria-live="polite">' +
-                escHtml(selected ? (selReason || selected.line) :
-                    "One choice sets the whole configuration; fragments below still compose freely.") +
-                '</small>';
+                '<div class="preset-door-detail" aria-live="polite">' +
+                (selected ?
+                    '<strong>' + escHtml(selected.name + " \u2014 " + selected.line) + '</strong>' +
+                    '<span>' + escHtml(selected.tip) + '</span>' +
+                    (selReason ? '<span class="preset-door-unavailable">' +
+                        escHtml(selReason) + '</span>' : "") :
+                    '<strong>Start with the kind of conversation you want.</strong>' +
+                    '<span>Each door prepares Sage for a different purpose \u2014 telling a story, private counsel, research, disagreement, compatibility, and more. Pick one to read what it does; the individual controls below remain yours to adjust.</span>') +
+                '</div>';
         }
         function applyPresetFragments(config) {
             var api = window.SX && window.SX.sxSentinelRoom;

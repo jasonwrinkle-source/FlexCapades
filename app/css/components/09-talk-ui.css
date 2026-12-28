@@ -235,4 +235,6 @@ body.sx-help-mode, body.sx-help-mode * { cursor: help !important; }
 .preset-door-select{width:100%;min-width:0;padding:6px 8px;border-radius:8px;border:1px solid var(--border,#475569);background:var(--surface,transparent);color:inherit;font:inherit;font-size:13.5px;cursor:pointer}
 .preset-door-select:hover,.preset-door-select:focus-visible{outline:2px solid #38bdf8;outline-offset:1px}
 .preset-door-select option:disabled{color:var(--muted)}
-.preset-door-detail{grid-column:2;font-size:12px;line-height:1.3;color:var(--muted)}
+.preset-door-detail{grid-column:1/-1;display:grid;gap:4px;margin:2px 0 4px;padding:9px 11px;border-left:3px solid #38bdf8;border-radius:0 8px 8px 0;background:rgba(56,189,248,.08);font-size:13px;line-height:1.45;color:var(--muted)}
+.preset-door-detail strong{color:inherit;font-size:13.5px}
+.preset-door-unavailable{font-weight:650}

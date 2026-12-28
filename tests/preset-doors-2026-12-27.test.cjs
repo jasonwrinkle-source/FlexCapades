@@ -24,10 +24,15 @@ assert.deepStrictEqual(doors.map((d) => d.name), [
   "Group Story", "Breakouts", "Negotiation",
 ], "door names match the audit clusters, in audit order");
 
-// Every door carries a one-line use and a hovertip naming what it
-// sets and why it shines.
+// Every door carries a one-line use and a plain explanation:
+// what happens, when to use it, and why it shines — never a
+// keyword plus a cryptic list of settings (Jason 2026-12-28).
 assert.strictEqual((js.match(/line: "/g) || []).length >= 18, true);
-assert.strictEqual((js.match(/tip: "/g) || []).length, 18, "18 hovertips");
+assert.strictEqual((js.match(/tip: "/g) || []).length, 18, "18 explanations");
+assert.doesNotMatch(js, /tip: "Sets /, "explanations are plain, not settings lists");
+assert.strictEqual((js.match(/It shines/g) || []).length, 18, "every door says why it shines");
+assert.match(js, /preset-door-detail[\s\S]*selected\.tip/, "explanation is visible, not hover-only");
+assert.match(js, /Start with the kind of conversation you want/);
 assert.match(js, /data-ui-tooltip="' \+ escHtml\(tip\)/);
 assert.match(js, /title="' \+ escHtml\(tip\)/);
 assert.match(js, /<optgroup label="' \+ label \+ '">/);
@@ -68,6 +73,7 @@ assert.match(js, /confidant.*companion.*!stagerSolo\(\)/s, "private doors grey i
 assert.match(js, /negotiation.*sexcapades/s, "Negotiation is skin-gated");
 assert.match(css, /\.preset-door-select option:disabled/);
 assert.match(css, /\[data-preset-doors\]\{display:grid;grid-template-columns:auto/);
+assert.match(css, /\.preset-door-detail\{grid-column:1\/-1/);
 assert.doesNotMatch(css, /preset-door-grid/, "compact pull-down, no card grid");
 
 // One choice sets fragments pre-room and live config in a host room.
