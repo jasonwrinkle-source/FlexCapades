@@ -377,7 +377,7 @@ console.log("control-homes late batch: ok");
     "profile dialog no longer carries device settings");
   assert.match(settings, /id="settingsClearConsent"[^>]*>Clear remembered consent/,
     "remembered-consent clear lives in Settings");
-  assert.match(settings, /id="settingsVoiceService"><option value="local" selected>Local only<\/option><option value="discord">Discord voice<\/option><option value="livekit">LiveKit voice<\/option>/,
+  assert.match(settings, /id="settingsVoiceService"[^>]*><option value="local" selected>Local only<\/option><option value="discord">Discord voice<\/option><option value="livekit">LiveKit voice<\/option>/,
     "Settings default voice service is Local only");
   assert.match(settings, /ai-key-manage-btn[^>]*>Manage AI key/,
     "Manage AI key in Settings (shared dialog)");

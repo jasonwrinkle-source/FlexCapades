@@ -46,8 +46,8 @@ window.SX.sxScribeStewardContext = () => ({
 assert.strictEqual(room.collectAgenda().topicIds.length, 12,
   "story form with no topics tops up, not agenda 0");
 window.SX.sxScribeStewardContext = () => null;
-const src = fs.readFileSync(
-  "app/js/modules/10h-sentinel-room.js", "utf8");
+const { roomSource } = require("./helpers/family-source.cjs");
+const src = roomSource();
 assert.ok(src.includes("ui._agendaBindBusy"),
   "agenda bind retries while host agenda-less");
 assert.ok(src.includes("data-room-agenda-empty"),
@@ -75,7 +75,7 @@ assert.strictEqual((preview.match(/data-room-agenda-focus=/g) || []).length,
   10, "every topic is its own row/button");
 console.log("agenda topic-list ok");
 const agendaSrc = fs.readFileSync(
-  "app/js/modules/10h2-sentinel-agenda.js", "utf8");
+  "app/js/modules/10h2d-sentinel-agenda-preview.js", "utf8");
 const navAt = agendaSrc.indexOf("data-room-review-prev");
 assert.ok(navAt > -1 &&
   navAt < agendaSrc.indexOf("data-room-review-next", navAt) &&

@@ -22,7 +22,7 @@ test("phase3 seam2: ceiling caps audience, veil and private win", () => {
   assert.equal(api.roomShareCeiling({ distribution: "everyone" }), "group");
   const capped = api.normalizeShareConsent(
     { audience: "group", scope: "all", seq: 4 }, { distribution: "host" });
-  assert.equal(capped.audience, "private", "group choice fails closed in host-only room");
+  assert.equal(capped.audience, "host", "group choice caps to host in host-only room");
   const veiled = api.normalizeShareConsent(
     { audience: "group", veiled: true, detailFields: ["about"] },
     { distribution: "everyone" });

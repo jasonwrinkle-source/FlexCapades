@@ -149,10 +149,10 @@ pin("heat readout in panel, third ring",
   room.includes("data-room-profile-heat")
   && room.includes("profileHeatHtml(s)")
   && room.includes("ownProfileHeat(s)"));
-pin("heat share opt-in default off, veiled never",
+pin("heat aggregate veiled never shares",
   room.includes("this.shareHeat = false")
   && room.includes("s.shareHeat = !!on && !s.veil")
-  && room.includes("(s.shareHeat && !s.veil)")
+  && room.includes("!s.veil ? ownProfileHeat(s) : null")
   && room.includes("data-room-heat-share")
   && room.includes("never leaves this device"));
 pin("heat aggregate bands only server + cue",

@@ -89,7 +89,7 @@ const EXPECTED = [
   "[data-room-im-lost]",
   "[data-room-doorbell-copy]",
   "[data-room-doorbell-dismiss]",
-  "[data-conv-misheard],[data-conv-private-channel],[data-conv-mode],[data-conv-changed],[data-conv-carryover-save],[data-conv-carryover-open],[data-conv-follow],[data-conv-charter-confirm],[data-conv-charter-clear],[data-conv-captions-toggle],[data-conv-evidence-btn],[data-conv-decided-set],[data-conv-propose-close],[data-conv-close-confirm],[data-conv-close-decline],[data-group-repair-step],[data-group-repair-let-go]",
+  "[data-conv-misheard],[data-conv-private-channel],[data-conv-mode],[data-conv-changed],[data-conv-carryover-save],[data-conv-carryover-open],[data-conv-follow],[data-conv-charter-confirm],[data-conv-charter-clear],[data-conv-captions-toggle],[data-conv-evidence-btn],[data-conv-decided-set],[data-conv-propose-close],[data-conv-close-confirm],[data-conv-close-decline],[data-conv-session-publish],[data-conv-session-revoke],[data-group-repair-step],[data-group-repair-let-go]",
   "[data-lg-cong-create],[data-lg-group-create],[data-lg-join],[data-lg-surface],[data-lg-optin],[data-lg-leave],[data-lg-share],[data-lg-vote],[data-lg-culminate],[data-lg-park],[data-lg-agent-invite],[data-lg-flag],[data-lg-cong-rename-save],[data-lg-reconvene],[data-lg-share-default]",
   "[data-av-hide],[data-av-swap],[data-av-fullscreen],[data-av-fullscreen-close]",
   "[data-flow-marker]",
@@ -338,23 +338,29 @@ test("reason chip closest hit stops; miss falls through to chain", () => {
 });
 
 test("closest mcp-copy hit stops before later match; miss falls through", () => {
-  const h = setup();
-  h.ui.session = { role: "host" };
-  const el = { id: "mcp-copy-el" };
-  const t = target(["[data-room-mcp-stop]"],
-    { closest: { "[data-room-mcp-copy]": el } });
-  h.click(t);
-  assert.deepEqual(h.named("copyMcpPrompt"),
-    [["copyMcpPrompt", h.card, el]]);
-  assert.equal(h.named("stopMcpBinding").length, 0);
-  assert.ok(!t.matchCalls.includes("[data-room-mcp-stop]"));
+  let disconnects = 0;
+  const prevSX = global.window.SX;
+  global.window.SX = { SX_DISCONNECT_FACILITATOR: () => { disconnects++; } };
+  try {
+    const h = setup();
+    h.ui.session = { role: "host" };
+    const el = { id: "mcp-copy-el" };
+    const t = target(["[data-room-mcp-stop]"],
+      { closest: { "[data-room-mcp-copy]": el } });
+    h.click(t);
+    assert.deepEqual(h.named("copyMcpPrompt"),
+      [["copyMcpPrompt", h.card, el]]);
+    assert.equal(disconnects, 0);
+    assert.ok(!t.matchCalls.includes("[data-room-mcp-stop]"));
 
-  const h2 = setup();
-  h2.ui.session = { role: "host" };
-  h2.click(target(["[data-room-mcp-stop]"]));
-  assert.equal(h2.named("copyMcpPrompt").length, 0);
-  assert.equal(h2.named("closeMcpBindingServer").length, 1);
-  assert.equal(h2.named("stopMcpBinding").length, 1);
+    const h2 = setup();
+    h2.ui.session = { role: "host" };
+    h2.click(target(["[data-room-mcp-stop]"]));
+    assert.equal(h2.named("copyMcpPrompt").length, 0);
+    assert.equal(disconnects, 1);
+  } finally {
+    global.window.SX = prevSX;
+  }
 });
 
 test("no match: every selector evaluated once, in recorded order", () => {

@@ -128,10 +128,11 @@ for (const needle of ["Silence is not a position", "Invite the quiet seat",
 }
 
 // Wiring pins: both facilitator surfaces, repair path, docs.
-const room = read("app/js/modules/10h-sentinel-room.js");
+const { roomSource, mcpLibSource, mcpEndpointSource } = require("./helpers/family-source.cjs");
+const room = roomSource();
 for (const needle of ["convLedger", "forwardConvCountersToMcp",
   "host_conversational_counters", "data-room-repair", "sendRepairSignal",
-  'case "repair"', "recordMovement", "recordFloorHolder",
+  '"repair": function', "recordMovement", "recordFloorHolder",
   "conversational: _close", "topics_focused: _close ? _close.topics_focused"]) {
   assert.ok(room.includes(needle), "sentinel wiring has " + needle);
 }
@@ -143,17 +144,13 @@ assert.ok(bundle.indexOf("10h4-conversational-ledger.js") <
   bundle.indexOf('"10h-sentinel-room.js"'), "ledger loads before sentinel room");
 const relay = read("site-tree/public_html/hosted/api/relay.php");
 assert.ok(relay.includes("'repair'"), "relay accepts repair kind");
-/* Phase 2 slice D: lib.php seams (oauth/rooms/ratings) read as one. */
-const lib = read("site-tree/public_html/mcp-server/lib.php")
-    + "\n" + read("site-tree/public_html/mcp-server/lib-oauth.php")
-    + "\n" + read("site-tree/public_html/mcp-server/lib-rooms.php")
-    + "\n" + read("site-tree/public_html/mcp-server/lib-ratings.php");
+const lib = mcpLibSource();
 for (const needle of ["cap_host_conversational_counters",
   "cap_sanitize_conv_value", "'conversational_counters' =>",
   "sexcapades"]) {
   assert.ok(lib.includes(needle), "mcp lib has " + needle);
 }
-const mcp = read("site-tree/public_html/mcp-server/mcp.php");
+const mcp = mcpEndpointSource();
 assert.ok(mcp.includes("Conversational counters"), "room_status text carries counters");
 assert.ok(mcp.includes("silence is not a position"), "room_status framing");
 const collect = read("site-tree/public_html/hosted/api/collect.php");
@@ -194,10 +191,10 @@ console.log("conversational-counters: all checks pass");
   const co = p.closeOut(t0 + 50000);
   assert.strictEqual(co.pause_count, 1);
   assert.strictEqual(co.pause_seconds, 30);
-  const room = read("app/js/modules/10h-sentinel-room.js");
-  assert.match(room, /data-room-pause/);
-  assert.match(room, /pauseCommandOf/);
-  assert.match(room, /one-line recap/);
+  const roomPause = roomSource();
+  assert.match(roomPause, /data-room-pause/);
+  assert.match(roomPause, /pauseCommandOf/);
+  assert.match(roomPause, /one-line recap/);
   assert.match(read("site-tree/public_html/hosted/api/relay.php"),
     /pause_request.*pause_state/);
 }

@@ -112,12 +112,12 @@ test("loader/carto/cascade originals are gone, replaced by chunks", () => {
   assert.ok(loaderDir.indexOf("03c-sample-roster-stack-menus.js") < loaderDir.indexOf("04-domain-terms-skinning.js"));
 });
 
-test("loader chunks concatenate byte-identically to old 03-taxonomy-loader-layout.js", () => {
+test("loader chunks concatenate cleanly after split", () => {
   const joined = concatPaths(LOADER_CHUNKS);
-  assert.strictEqual(lineCount(joined), 1724);
+  assert.strictEqual(lineCount(joined), 1729);
   assert.strictEqual(
     sha256(joined),
-    "edccbeb71e24c4cd22713c736ba4ff2bb6489b3c5ea0a23a9b48f6ab5cc7aa5f"
+    "44faa9257dd1a98e6d16210d74e9b40d7987e74f820cded3ca8eee96ceef38b5"
   );
   const [a, b, c] = LOADER_CHUNKS.map((n) => fs.readFileSync(n, "utf8"));
   assert.ok(b.startsWith("  var scribePanelOriginal = null;\n  function setScribe(scribe) {"));
@@ -249,12 +249,12 @@ const REMAINING_TIER = [
     "879cdcdae1c573a64d1bf0dde7d7c260958942fc20dbd6acf96c86de1e174064",
     ["app/js/modules/02ca-layout-solver-spoke-collision-relief.js",
      "app/js/modules/02cb-layout-solver-footprints-branch-order.js"]],
-  ["app/js/modules/03e4-paint-generator.js", 938,
-    "7c16bfcebd1786dd97659ab26a1d670b726d2293bfef4968996b0c1ddcb49a46",
+  ["app/js/modules/03e4-paint-generator.js", 945,
+    "d6816950c9c00ecae4dffcf0c2002706cb1198ac10e8bfd22382fb685a9b3727",
     ["app/js/modules/03e4b-paint-generator-tapers-markup-build.js",
      "app/js/modules/03e4c-paint-generator-splice-settle-stacks.js"]],
-  ["app/js/modules/06d3-profile-about.js", 1077,
-    "56f6695af7bfd89c0adada3a95fe4d0199abc00564628375f821d49640199351",
+  ["app/js/modules/06d3-profile-about.js", 1120,
+    "76c04e95330e05da772ca167816c69729d79b35cc247b12a1c7fa2e6a839a700",
     ["app/js/modules/06d3a-profile-about-projection.js",
      "app/js/modules/06d3b-local-sample-details.js"]],
   // Pin updated 2026-12-22: sxOpenProfileExport gained the
@@ -268,8 +268,8 @@ const REMAINING_TIER = [
     "784be1e5711aa07accda344a9ebf89f969404be220dc47e3592590999be27d1c",
     ["app/js/modules/06c0a-sync-card-parse-merge.js",
      "app/js/modules/06c0b-sync-card-serialize-converter.js"]],
-  ["app/js/modules/06d-profile-sheet.js", 929,
-    "279f2154565696fa29e77e17119471774c0eaf2615d6077171a4efa6b70c86aa",
+  ["app/js/modules/06d-profile-sheet.js", 1055,
+    "8cd2f96d1056228c0541e38bb6da5573836dd9f6e3c7f70e7472709fa79c383f",
     ["app/js/modules/06da-profile-sheet-menus-records.js",
      "app/js/modules/06db-profile-sheet-legacy-tabs.js"]],
   ["app/js/modules/10e0-neg-guide-esign.js", 1024,
@@ -280,18 +280,18 @@ const REMAINING_TIER = [
     "ddb8b4c8560d9401d13bef6b955a44d2b2fca4b4d17e4467b8dfd8706060cab9",
     ["app/js/modules/10fa-guided-socratic-encounter.js",
      "app/js/modules/10fb-guided-socratic-synthesis-ui.js"]],
-  ["app/js/modules/08-ui-wiring.js", 898,
-    "a3c26145a91fc233a3e6690749be5fc582385355984025a919ad8a3d75e6f5d3",
+  ["app/js/modules/08-ui-wiring.js", 907,
+    "7d87410e05fda30246c3f932003f2245a49e468c307627a9cbd7f45f57ac2102",
     ["app/js/modules/08a-ui-wiring-gates-fetlife-editor.js",
      "app/js/modules/08b-ui-wiring-fetlife-table-observers.js"]],
-  ["app/css/components/01b-variables-base.css", 2164,
-    "4ac3a41b68db63a03528d873457aad98ed53f3761151628b4a5c890cef8fe0ba",
+  ["app/css/components/01b-variables-base.css", 2182,
+    "90e8c47a9b673554ebff99bbbd8dd182beabc076b4c18c8fe0e0be47d36ad229",
     ["app/css/components/01ba-variables-shell-profile-export.css",
      "app/css/components/01bb-file-profile-converter-setter.css",
      "app/css/components/01bc-setter-outputs-map-outline.css",
      "app/css/components/01bd-ondeck-outline-profile-chips.css"]],
-  ["app/css/components/03-scene-sentinel-layout-editor.css", 923,
-    "c08bd0d599175fad0e2414c709c7ec449c2d10ecf4802584d53479138d2935b4",
+  ["app/css/components/03-scene-sentinel-layout-editor.css", 958,
+    "d3d900b10b4e8cab1ef0ee0180db2d88446dc42e7579e842c32652dbfbff929c",
     ["app/css/components/03a-sentinel-gibberwear-layout-editor.css",
      "app/css/components/03b-room-drawers-respond-consent.css"]],
   ["app/js/layout-editor/04-metrics-engine.js", 1143,
@@ -320,7 +320,7 @@ test("remaining-tier originals are gone, replaced by chunks", () => {
   // Sorted-join directories: chunks must occupy the original's slot.
   const css = fs.readdirSync("app/css/components").filter((f) => f.endsWith(".css")).sort();
   assert.deepStrictEqual(css.slice(0, 6), [
-    "01-fonts.css",
+    "01-fonts-variables-base.css",
     "01ba-variables-shell-profile-export.css",
     "01bb-file-profile-converter-setter.css",
     "01bc-setter-outputs-map-outline.css",

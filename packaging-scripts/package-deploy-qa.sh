@@ -18,9 +18,9 @@ STATIC_SRC="$DIR/site-tree/public_html"
 
 echo "=== Building Sexcapades QA Testing Package (${TS} CDT) ==="
 
-# 1. Rebuild the bundle to ensure data-bootstrap.js is 100% up to date
+# 1. Rebuild the bundle (including qa/ mirrors) to ensure data-bootstrap.js is 100% up to date
 echo "1. Rebuilding data-bootstrap bundle..."
-python3 "$DIR/app/data/build-bundle.py"
+python3 "$DIR/app/data/build-bundle.py" --with-qa
 
 # 1b. Regenerate hosted/app.html from the source export (2026-11-15: the
 # QA packager copies the hosted tree as-is, but hosted/app.html had gone

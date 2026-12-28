@@ -183,8 +183,8 @@ for (const filename of readdirSync("app/data/skins").filter(x=>x.endsWith(".json
         crossSkinCases++;
     }
 }
-assert.equal(crossSkinCases,148); // 37 skins x 4 operations (Labor/Kin/Soma/Topo added 2026-12-21)
-console.log("PASS: 148 assembled Steward skin/operation prompt contracts");
+assert.equal(crossSkinCases,152); // 38 skins x 4 operations (Thana public 2026-12-26)
+console.log("PASS: 152 assembled Steward skin/operation prompt contracts");
 setterCtx.sxSkinDownloadPrefix = () => "Sexcapades";
 const scribeOnly = setterCtx.sxBuildSceneStewardPrompt({
     guideText: "UNTIMED CONVERSATIONAL SCOPE — Topic A", castIds: ["alice", "bob"],

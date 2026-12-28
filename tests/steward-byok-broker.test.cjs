@@ -6,7 +6,7 @@ const room=fs.readFileSync('app/js/modules/10h-sentinel-room.js','utf8')+fs.read
 assert.match(core,/sxBrokerStatus\(true\)/);
 assert.match(core,/async function sxBrokerStatus\(force\)/);
 // steward path migrates, Gemini system instruction, thinking headroom
-assert.match(lk,/sxMigrateLocalKeysToBroker\(\)[\s\S]{0,200}then\(gen\)/);
+assert.match(lk,/sxMigrateLocalKeysToBroker\(\)[\s\S]{0,220}return gen\(\)/);
 assert.match(lk,/useGeminiSystemInstruction: true/);
 assert.match(lk,/thinkingBudget: 0/);
 assert.match(lk,/byok_llm_partial/);
@@ -18,7 +18,7 @@ assert.match(lk,/byok_empty_reply/);
 assert.match(room,/data-room-steward-byok-manage/);
 assert.match(room,/Manage' \+\s*' AI key/);
 assert.match(room,/Checking ai-keys broker for your/);
-assert.match(room,/key available from your AI key/);
+assert.match(room,/Broker keys on this device:/);
 assert.match(room,/sxOpenAiKeyDialog/);
 // manage/status visible before BYOK selected + during setup
 assert.match(room,/must be visible before BYOK is selected/);
@@ -40,9 +40,9 @@ assert.match(php,/byok_llm_request' \? 12000 : 2000/);
 // generated (no silent swap): thinking label from the core
 // geminiThinkingConfig (low/minimal/budget0), non-Gemini n/a
 assert.match(core,/geminiThinkingConfig: geminiThinkingConfig/);
-assert.match(lk,/core\.geminiThinkingConfig\(req\.model\)/);
+assert.match(lk,/core\.geminiThinkingConfig\(ackModel\)/);
 assert.match(lk,/thinkingCfg\.thinkingLevel/);
 assert.match(lk,/"budget" \+ thinkingCfg\.thinkingBudget/);
 assert.match(lk,/req\.provider !== "gemini"[\s\S]{0,40}"n\/a"/);
-assert.match(lk,/provider: req\.provider, model: req\.model,\s*\n\s*thinking: thinkingLabel/);
+assert.match(lk,/provider: req\.provider, model: ackModel,\s*\n\s*thinking: thinkingLabel/);
 console.log('steward-byok-broker pass');

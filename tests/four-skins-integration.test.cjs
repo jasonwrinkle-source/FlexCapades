@@ -49,17 +49,10 @@ for (const [sid, [prefix, cluster, n, poles, reasons]] of Object.entries(NEW)) {
   }
   assert.ok(catalog.includes(`${sid}: { id: "${sid}", prefix: "${prefix}"`), `${sid} in catalog`);
   assert.ok(catalog.includes(`cluster: "${cluster}"`), `${sid} cluster`);
-  if (sid === "thanacapades") {
-    // Nonpublic staging (2026-12-26): in the catalog as staged, but in
-    // NO cluster listing and NO broker origin until release clears.
-    assert.ok(catalog.includes("staged: true"), "Thana staged flag");
-    assert.ok(!broker.includes("https://thana.capades.io"), "no broker origin while staged");
-  } else {
-    assert.ok(catalog.includes(`"${sid}"`), `${sid} in a cluster listing`);
-    assert.ok(broker.includes(`https://${prefix}.capades.io`), `broker origin ${prefix}`);
-  }
+  assert.ok(catalog.includes(`"${sid}"`), `${sid} in a cluster listing`);
+  assert.ok(broker.includes(`https://${prefix}.capades.io`), `broker origin ${prefix}`);
 }
 assert.equal(emblems, 48, "48 emblems across the five skins");
 assert.equal(fs.readdirSync(path.join(root, "app/data/skins")).filter(f => f.endsWith(".json")).length, 38, "38 skins total");
-assert.ok(!catalog.includes('"topocapades", "thanacapades"'), "Thana not in a public cluster listing while staged");
-console.log("PASS: five-skin integration (Labor 47/109/327 8+4, Kin 48/96/288, Soma 49/101/303, Topo 54/108/327; 48 emblems; 38 skins; Thana candidate)");
+assert.ok(!catalog.includes("staged: true"), "Thana staging gate removed on public release");
+console.log("PASS: five-skin integration (Labor 47/109/327 8+4, Kin 48/96/288, Soma 49/101/303, Topo 54/108/327, Thana 49/119/379; 48 emblems; 38 skins)");

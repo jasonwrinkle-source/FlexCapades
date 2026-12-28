@@ -4,12 +4,12 @@ const r=require("../app/js/modules/10h-sentinel-room.js");
 const uuid=n=>"00000000-0000-4000-8000-"+String(n).padStart(12,"0");
 const store={};
 global.window={localStorage:{getItem:k=>store[k]||null,setItem:(k,v)=>store[k]=v,removeItem:k=>delete store[k]},SX:{}};
-function host(n=5) {
+function host(n=5, opts={}) {
     for (const key of Object.keys(store)) delete store[key];
     if(n>5) store.sxLargeGroupEntitlement=JSON.stringify({cap:n,verified:true,tier:"large"});
     const h=new r.Session("host");
     h.code="TEST"; h.hostId=h.me; h.ratingParticipation=false;
-    h.info={approval:false,distribution:"everyone",skin:"questcapades"};
+    h.info={approval:opts.approval !== false,distribution:"everyone",skin:"questcapades"};
     h.posts=[]; h.post=async(kind,msg,to)=>{h.posts.push({kind,msg,to});return {ok:true};};
     Object.assign(h.member(h.me),{name:"Host",admitted:true,consoleOnly:true});
     r.savePreregistered([{name:"Member",profileUuid:uuid(1),roomCode:h.code,rosterKey:"pack"}]);
@@ -136,6 +136,7 @@ test("unrostered open door, named guest policy and full roster do not grant spar
     const unnamed=join(h,"unsigned",90,null,{name:"Guest"});
     assert.equal(unnamed.admitted,false);
     assert.equal(h.admit(unnamed.id),false);
+    h.info.approval=false;
     r.savePreregistered([]);
     assert.ok(join(h,"open",5).admitted);
     r.savePreregistered([1,2,3,4].map(i=>({name:"Member "+i,profileUuid:uuid(i),roomCode:"TEST"})));

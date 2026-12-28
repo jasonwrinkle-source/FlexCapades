@@ -1,11 +1,11 @@
 {
  "generated": "2026-12-22",
  "lineage": "build 1437 + coupling freeze (Phase 4)",
- "filesScanned": 279,
+ "filesScanned": 282,
  "totals": {
   "windowDunder": {
-   "names": 196,
-   "refs": 611
+   "names": 203,
+   "refs": 618
   },
   "globalThisDunder": {
    "names": 67,
@@ -13,15 +13,15 @@
   },
   "customWindow": {
    "names": 92,
-   "refs": 405
+   "refs": 421
   },
   "sxMembers": {
-   "names": 414,
-   "refs": 3417
+   "names": 447,
+   "refs": 3543
   },
   "sxAliasRefs": 9,
   "registryNames": 216,
-  "exportsMapKeys": 32,
+  "exportsMapKeys": 37,
   "dynamicDunderSites": 5
  },
  "frozen": {
@@ -81,6 +81,12 @@
    "__SX_INJECT_PRELOAD": [
     "app/js/skin-catalog.js"
    ],
+   "__SX_NOTE_SKIN_VISIT": [
+    "app/js/skin-catalog.js"
+   ],
+   "__SX_PICKER_LIFE": [
+    "app/js/skin-catalog.js"
+   ],
    "__SX_PITCHER_BANK": [],
    "__SX_RENDER_SKIN_MENU": [
     "app/js/skin-catalog.js"
@@ -107,10 +113,16 @@
    "__SX_RESPONSA_CONTEXTS": [
     "app/js/skin-catalog.js"
    ],
+   "__SX_RESPONSA_EFFECTIVE_MODE": [
+    "app/js/skin-catalog.js"
+   ],
    "__SX_RESPONSA_GET_CONTEXT": [
     "app/js/skin-catalog.js"
    ],
    "__SX_RESPONSA_GET_MODE_CHOICE": [
+    "app/js/skin-catalog.js"
+   ],
+   "__SX_RESPONSA_IS_PRIVATE_MODE": [
     "app/js/skin-catalog.js"
    ],
    "__SX_RESPONSA_MODE_LABELS": [
@@ -358,6 +370,9 @@
    "__SX_SKIN_PREFIX_FOR": [
     "app/js/skin-catalog.js"
    ],
+   "__SX_SKIN_QUESTIONS": [
+    "app/js/skin-catalog.js"
+   ],
    "__SX_SKIN_SUBDOMAIN": [
     "app/js/skin-catalog.js"
    ],
@@ -443,6 +458,9 @@
    "__sxCrossingMeasure": [],
    "__sxCrossingStagedCloud": [],
    "__sxDialog": [],
+   "__sxDriftWired": [
+    "app/js/modules/03e1a-placard-sync.js"
+   ],
    "__sxErrLog": [
     "app/js/shell-boot.js",
     "app/js/shell-head.js"
@@ -531,6 +549,10 @@
    ],
    "__sxResponsaSetterPrompt": [
     "app/js/modules/06d1b-export-pasteback-viewer-crop.js"
+   ],
+   "__sxRoomRemovalClose": [
+    "app/js/modules/10g0-cast-builder-group-builder.js",
+    "app/js/modules/10h49-sentinel-focus-advance.js"
    ],
    "__sxRowNumberCache": [
     "app/js/modules/03d3-outline-rows.js"
@@ -1285,6 +1307,7 @@
    "SX_BOOT_SKIN_READY",
    "SX_CLEAR_VIEWPORT_PROFILES",
    "SX_COMMUNITIES_FOR_TOPIC",
+   "SX_DISCONNECT_FACILITATOR",
    "SX_EMBLEM_YEAR_TEXT",
    "SX_EXPORT_BE",
    "SX_FAULT_LINE_SCORES",
@@ -1301,6 +1324,7 @@
    "SX_LOCAL_SAMPLES",
    "SX_METER",
    "SX_METER_FOR_TOPIC",
+   "SX_NOTE_SKIN_VISIT",
    "SX_OPEN_SKIN_MENU",
    "SX_PAINT_GEN",
    "SX_PENDING_OUTLINE_BOOT",
@@ -1312,11 +1336,14 @@
    "SX_RA",
    "SX_REBUILD_OUTLINE",
    "SX_RENDER_SKIN_MENU",
+   "SX_REPORT_HOST_SKIN_SWITCH",
    "SX_RESEARCH_FOR_TOPIC",
    "SX_RESOLVE_SKIN",
    "SX_RESPONSA_APPEND_BRIEF",
    "SX_RESPONSA_APPEND_ROSTER_BRIEF",
+   "SX_RESPONSA_GET_MODE_CHOICE",
    "SX_RESPONSA_RENDER_MODE_CHIP",
+   "SX_RESPONSA_SET_MODE_CHOICE",
    "SX_RESPONSA_STORAGE_KEY",
    "SX_RESTORE_VIEWPORT_PROFILES",
    "SX_ROLE_LABELS",
@@ -1351,12 +1378,14 @@
    "SX_TERMS",
    "SX_TIP_HIDE",
    "SX_TIP_SHOW",
+   "SX_TOGGLE_ADD_PROFILE_MENU",
    "SX_TOPIC_RESEARCH",
    "SX_WARM_BOOT_RESTORED",
    "SX_WHEN_SKIN_READY",
    "SX_WIRE_SAMPLE_SUBMENU",
    "State",
    "__sxCarryChoice",
+   "__sxConversationHistory",
    "__sxScribeDeliveryChoice",
    "__sxScribeFormChoice",
    "__sxScribeLastForm",
@@ -1378,6 +1407,8 @@
    "sxApplyCanonicalCandidate",
    "sxApplyScopeMarking",
    "sxAskWhyStanceText",
+   "sxAtlasArrive",
+   "sxAtlasFragment",
    "sxAttachTopicToString",
    "sxAutoCopyPrompt",
    "sxAvatarStage",
@@ -1392,6 +1423,7 @@
    "sxCanonicalTopicInfo",
    "sxCaptureBakedGeometry",
    "sxCardDeck",
+   "sxCarriedThreads",
    "sxCartographySettledTopicIdsFor",
    "sxCartographyUserProfiles",
    "sxCategoryHits",
@@ -1403,6 +1435,8 @@
    "sxClearProfileSkinTag",
    "sxCloseChunkPaint",
    "sxColorPoleMentionsIn",
+   "sxCommitmentExport",
+   "sxCommitmentExportText",
    "sxCommunitySnapshot",
    "sxCompactVoiceInstructionText",
    "sxCompactVoicePositionsText",
@@ -1419,12 +1453,18 @@
    "sxCueRoomStart",
    "sxCurrentScribePromptText",
    "sxCurrentViewLabel",
+   "sxDevicePerson",
    "sxDialog",
    "sxDiscardLocalTopic",
    "sxDiscordClaims",
    "sxDiscordOfferViaQr",
    "sxDiscordShareDialog",
    "sxDkLog",
+   "sxDriftCapture",
+   "sxDriftDates",
+   "sxDriftFor",
+   "sxDriftSyncSlider",
+   "sxDriftThen",
    "sxEnableScribeOnVisit",
    "sxEnsureIdentityProfile",
    "sxEnsureProfileUuid",
@@ -1462,6 +1502,7 @@
    "sxInitialPlaceholderPhoto",
    "sxInterimAnchor",
    "sxInterviewMeOpen",
+   "sxInviteWithThreads",
    "sxIsGeneratedAvatarData",
    "sxIsLocalTopic",
    "sxIsNoteShared",
@@ -1577,12 +1618,20 @@
    "sxQrAuthenticate",
    "sxQueueAndPlayGuide",
    "sxRatingWidgetInstructionText",
+   "sxRecentRooms",
+   "sxRecentRoomsMembers",
+   "sxRecentRoomsRecord",
    "sxRecordConversationHistory",
+   "sxRecordDrift",
    "sxRecordFutureQuestion",
+   "sxRecordStoryBeat",
+   "sxRecordStructured",
    "sxRegisterPack",
    "sxRegisterRoomTopic",
+   "sxRenderPlacardDrift",
    "sxRenderPlacardHistory",
    "sxRenderPlacardReasons",
+   "sxRenderProfileTabs",
    "sxRenderStewardLiveListening",
    "sxRestoreDiscordShare",
    "sxRevokeDiscordShare",
@@ -1612,6 +1661,7 @@
    "sxSentinelNotifInit",
    "sxSentinelRenderAll",
    "sxSentinelRoom",
+   "sxSessionArtifact",
    "sxSetFlankSource",
    "sxSetMapSelectMode",
    "sxSetNoteShared",
@@ -1635,6 +1685,7 @@
    "sxSharingWindow",
    "sxSmallScreenMax",
    "sxStartCompare",
+   "sxStartGuidePlayback",
    "sxStats",
    "sxSteelmanGroundRuleText",
    "sxSteelmanText",
@@ -1642,8 +1693,12 @@
    "sxStewardLiveMatchTopics",
    "sxStewardLiveTopicInfo",
    "sxStopFocusZoom",
+   "sxStopGuidePlayback",
    "sxStorage",
    "sxStoreMapTalkOutline",
+   "sxStoryPlayback",
+   "sxStructuredAggregate",
+   "sxStructuredExport",
    "sxSurfacedOperationStanceSet",
    "sxSurveyOptedIn",
    "sxSyncDiscussionDetails",
@@ -1806,7 +1861,7 @@
    },
    {
     "name": "__SX_GROUP_CARRYOVER",
-    "refs": 1,
+    "refs": 2,
     "writerFiles": [],
     "fileCount": 1
    },
@@ -1834,6 +1889,22 @@
    },
    {
     "name": "__SX_INJECT_PRELOAD",
+    "refs": 0,
+    "writerFiles": [
+     "app/js/skin-catalog.js"
+    ],
+    "fileCount": 1
+   },
+   {
+    "name": "__SX_NOTE_SKIN_VISIT",
+    "refs": 0,
+    "writerFiles": [
+     "app/js/skin-catalog.js"
+    ],
+    "fileCount": 1
+   },
+   {
+    "name": "__SX_PICKER_LIFE",
     "refs": 0,
     "writerFiles": [
      "app/js/skin-catalog.js"
@@ -1917,6 +1988,14 @@
     "fileCount": 1
    },
    {
+    "name": "__SX_RESPONSA_EFFECTIVE_MODE",
+    "refs": 0,
+    "writerFiles": [
+     "app/js/skin-catalog.js"
+    ],
+    "fileCount": 1
+   },
+   {
     "name": "__SX_RESPONSA_GET_CONTEXT",
     "refs": 0,
     "writerFiles": [
@@ -1926,6 +2005,14 @@
    },
    {
     "name": "__SX_RESPONSA_GET_MODE_CHOICE",
+    "refs": 0,
+    "writerFiles": [
+     "app/js/skin-catalog.js"
+    ],
+    "fileCount": 1
+   },
+   {
+    "name": "__SX_RESPONSA_IS_PRIVATE_MODE",
     "refs": 0,
     "writerFiles": [
      "app/js/skin-catalog.js"
@@ -2228,11 +2315,11 @@
    },
    {
     "name": "__SX_SENTINEL_HELPERS",
-    "refs": 13,
+    "refs": 14,
     "writerFiles": [
      "app/js/modules/10h0-sentinel-helpers.js"
     ],
-    "fileCount": 13
+    "fileCount": 14
    },
    {
     "name": "__SX_SENTINEL_HOST_ASSIGNMENT",
@@ -2593,6 +2680,14 @@
     "fileCount": 1
    },
    {
+    "name": "__SX_SKIN_QUESTIONS",
+    "refs": 0,
+    "writerFiles": [
+     "app/js/skin-catalog.js"
+    ],
+    "fileCount": 1
+   },
+   {
     "name": "__SX_SKIN_SUBDOMAIN",
     "refs": 0,
     "writerFiles": [
@@ -2840,6 +2935,14 @@
     "name": "__sxDialog",
     "refs": 2,
     "writerFiles": [],
+    "fileCount": 1
+   },
+   {
+    "name": "__sxDriftWired",
+    "refs": 2,
+    "writerFiles": [
+     "app/js/modules/03e1a-placard-sync.js"
+    ],
     "fileCount": 1
    },
    {
@@ -3100,6 +3203,15 @@
      "app/js/modules/06d1b-export-pasteback-viewer-crop.js"
     ],
     "fileCount": 1
+   },
+   {
+    "name": "__sxRoomRemovalClose",
+    "refs": 3,
+    "writerFiles": [
+     "app/js/modules/10g0-cast-builder-group-builder.js",
+     "app/js/modules/10h49-sentinel-focus-advance.js"
+    ],
+    "fileCount": 2
    },
    {
     "name": "__sxRowNumberCache",
@@ -3760,19 +3872,19 @@
    },
    {
     "name": "FlexcapadesSkins",
-    "refs": 24,
+    "refs": 27,
     "writerFiles": [
      "app/js/skin-loader/04-domain-terms-skinning.js"
     ],
-    "fileCount": 5
+    "fileCount": 6
    },
    {
     "name": "FlexcapadesStore",
-    "refs": 63,
+    "refs": 67,
     "writerFiles": [
      "app/js/modules/02j-profile-state.js"
     ],
-    "fileCount": 22
+    "fileCount": 23
    },
    {
     "name": "Ge",
@@ -3812,9 +3924,9 @@
    },
    {
     "name": "QRCode",
-    "refs": 8,
+    "refs": 11,
     "writerFiles": [],
-    "fileCount": 3
+    "fileCount": 4
    },
    {
     "name": "Qi",
@@ -3990,11 +4102,11 @@
    },
    {
     "name": "Vi",
-    "refs": 3,
+    "refs": 9,
     "writerFiles": [
      "app/js/modules/02o-ratings-scales.js"
     ],
-    "fileCount": 2
+    "fileCount": 4
    },
    {
     "name": "Xi",

@@ -33,7 +33,7 @@ assert.doesNotMatch(js, /Stager — room &amp; profiles/,
 assert.doesNotMatch(js, /\["sceneScoutProfiles", "negotiationProfiles"/,
   "no Stager profile chips; list below carries selection/host/co-host");
 assert.match(js, /data-group-profile-name/, "name click activates profile");
-assert.match(js, /title="Off: open rooms admit to capacity/);
+assert.match(js, /title="Off \(default\): everyone with the code joins straight in up to capacity/);
 assert.match(js, /<span>Host approves each joiner first<\/span>/);
 assert.match(js, /title="Off: opt-in sharing with host/);
 assert.match(js, /capSlot\.title = "Archetype\/sample source profiles/);

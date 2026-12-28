@@ -12,9 +12,9 @@ global.localStorage = {
   setItem: (k, v) => store.set(k, String(v)),
   removeItem: (k) => store.delete(k),
 };
+const { roomSource } = require("./helpers/family-source.cjs");
 const room = require("../app/js/modules/10h-sentinel-room.js");
-const src = fs.readFileSync(path.join(__dirname,
-  "../app/js/modules/10h-sentinel-room.js"), "utf8");
+const src = roomSource();
 
 // Binding record is room-keyed; wrong room / cleared = no restore.
 assert.strictEqual(room.readMcpBinding("AB2C"), null);

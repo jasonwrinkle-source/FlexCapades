@@ -3,7 +3,7 @@ const test = require("node:test");
 const assert = require("node:assert");
 const fs = require("node:fs");
 const { execFileSync } = require("node:child_process");
-const { phpBin } = require("./helpers/shared.cjs");
+const { requirePhp } = require("./helpers/php-harness.cjs");
 
 test("wiring: flat additive tool, full description, charter", () => {
   /* Phase 2 slice A: endpoint source = mcp.php + tool-schema.php + tool-registry.php. */
@@ -95,6 +95,8 @@ test("lifecycle: propose, collect, filter up, rule, aggregate", () => {
     assert(!isset($r['candidates'][0]['maybe']));
     echo "OK";
   `;
-  const out = execFileSync(phpBin(), ["-r", script], { encoding: "utf8" });
+  const phpExec = requirePhp();
+  if (!phpExec) { console.log("propose-collect php lifecycle waived (CAP_ALLOW_NO_PHP=1)"); return; }
+  const out = execFileSync(phpExec, ["-r", script], { encoding: "utf8" });
   assert.ok(out.includes("OK"), out);
 });

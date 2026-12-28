@@ -14,9 +14,9 @@ test("axis lock: horizontal-first lean-only, vertical-dominant appetite", () => 
     assert.ok(js.includes('drag.axisMode = "appetite"; drag.armEngaged = true;'));
 });
 
-test("coincident pucks: main disc wins ring-centre press; nearest-flank hover", () => {
-    assert.ok(js.includes("sliders.advocacy.startDrag(e)"));
-    assert.ok(js.includes("dTheirs < dMine"));
+test("coincident pucks: sticky selectedFlank decides grab and hover (m99)", () => {
+    assert.ok(js.includes("if (dir !== selectedFlank) return;"));
+    assert.ok(js.includes("if (dir !== selectedFlank) return; // hover never switches flank"));
     assert.ok(js.includes("pw-xs-unrated"), "unrated ghost puck");
     assert.ok(js.includes("wasOffEnd"), "drag off end unrates");
 });

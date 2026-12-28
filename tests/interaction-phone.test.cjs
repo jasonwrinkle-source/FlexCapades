@@ -71,5 +71,5 @@ test("relay accepts only the new enrollment kinds and deployment includes server
     const relay=read("site-tree/public_html/hosted/api/relay.php");
     assert.match(relay,/'ix-request', 'ix-offer'/);
     assert.doesNotMatch(relay,/ix_reply|ix_poll|recipient_code/);
-    assert.match(read("packaging-scripts/package-deploy.py"),/public_html\/mcp\/interactions\.php/);
+    assert.match(read("packaging-scripts/package-deploy.py"),/public_html\/mcp-server\/interactions\.php/);
 });

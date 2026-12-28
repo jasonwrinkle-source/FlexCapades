@@ -230,7 +230,7 @@
             if (rec.storyBeats.some(b => b.topic === norm.topic && b.beat === norm.beat && b.at.slice(0,10) === norm.at.slice(0,10))) return true;
             rec.storyBeats.push(norm);
             if (rec.storyBeats.length > 300) rec.storyBeats = rec.storyBeats.slice(-300);
-            try { sxTouchProfile(pid); } catch (_) {}
+            try { sxTouchProfile(pid); } catch (_) { /* profile touch best-effort in standalone tests */ }
             return true;
         }
         function sxRecordStructured(pid, entry) {
@@ -242,7 +242,7 @@
             if (rec.structured.some(r => r.kind === norm.kind && r.text === norm.text && r.at.slice(0,10) === norm.at.slice(0,10))) return true;
             rec.structured.push(norm);
             if (rec.structured.length > 300) rec.structured = rec.structured.slice(-300);
-            try { sxTouchProfile(pid); } catch (_) {}
+            try { sxTouchProfile(pid); } catch (_) { /* profile touch best-effort in standalone tests */ }
             return true;
         }
         // Record today's position on a topic. Same topic + same
@@ -259,7 +259,7 @@
             const idx = rec.drift.findIndex(d => d.topic === norm.topic && d.at.slice(0, 10) === day);
             if (idx >= 0) rec.drift[idx] = norm; else rec.drift.push(norm);
             if (rec.drift.length > 2000) rec.drift = rec.drift.slice(-2000);
-            try { sxTouchProfile(pid); } catch (_) {}
+            try { sxTouchProfile(pid); } catch (_) { /* profile touch best-effort in standalone tests */ }
             return true;
         }
         function sxDriftFor(pid, topic) {

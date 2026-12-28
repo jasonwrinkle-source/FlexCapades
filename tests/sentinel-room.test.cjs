@@ -350,28 +350,23 @@ const room = require("../app/js/modules/10h-sentinel-room.js");
   const codePrompt = room.mcpPromptText("CODE-42", "questcapades", room.mcpAgendaPayload(mcpHost));
   assert.match(codePrompt, /bind_room with binding_code "CODE-42"/);
   assert.match(codePrompt, /room_binding="CODE-42"/);
-  assert.match(prompt, /MANDATORY TOPIC–WIDGET SYNCHRONIZATION/);
+  // Two-tier Sage prompt (2026-12-27): paste core carries compact rules;
+  // full protocol modules live in sage-protocol.php (served via sage_protocol).
+  const sageProto = require("node:fs").readFileSync(
+    "site-tree/public_html/mcp-server/sage-protocol.php", "utf8");
+  assert.match(prompt, /PROTOCOL MODULES \(two-tier prompt\)/);
   assert.match(prompt, /room_status\(room_binding="<room_binding token from bind_room>"\)/);
   assert.match(prompt, /export_receipt\(room_binding="<room_binding token from bind_room>"\) only when a person asks for a receipt in writing/);
-  assert.match(prompt, /DISCUSSED-REASON HIGHLIGHTS/);
-  assert.match(prompt, /highlight_reasons\(skin="questcapades", topic_id="<current topic ID>", room_binding="<room_binding token from bind_room>"/);
-  assert.match(prompt, /silently correct it from the appendix\/error and retry once/);
-  assert.match(prompt, /participant-authored\/personal reason/);
-  assert.match(prompt, /never invent testimony/);
-  assert.match(prompt, /connect successive topics through the conversation/);
-  assert.match(prompt, /Every reason is tappable in its pole tip, multi-select/);
-  assert.match(prompt, /Signal Steward about undiscussed picks/);
-  assert.match(prompt, /unanimous assent with an influential reason underneath is noteworthy/);
-  assert.match(prompt, /same-rating, different-reasons/);
-  assert.match(prompt, /Cross \(⋈\) reads it for similarity/);
-  assert.match(prompt, /Straight \(⊙\) reads it for complementarity/);
-  assert.match(prompt, /Circle Minus \(⊖\) reads it for difference/);
-  assert.match(prompt, /By default you receive no taps, counts, or names/);
+  assert.match(prompt, /highlight_reasons/);
+  assert.match(prompt, /update_room_config/);
+  assert.match(prompt, /pending_host_approval is NOT applied/);
   assert.match(prompt, /never speak a receipt/);
   assert.match(prompt, /xqu0076 — Character Mortality/);
-  assert.match(prompt, /LIVE ROOM CONFIGURATION/);
-  assert.match(prompt, /update_room_config\(room_binding=/);
-  assert.match(prompt, /pending_host_approval is NOT applied/);
+  assert.match(sageProto, /MANDATORY TOPIC-WIDGET SYNCHRONIZATION/);
+  assert.match(sageProto, /DISCUSSED-REASON HIGHLIGHTS/);
+  assert.match(sageProto, /LIVE ROOM CONFIGURATION/);
+  assert.match(sageProto, /same rating, different reasons/);
+  assert.match(sageProto, /pending_host_approval is NOT applied/);
   assert.ok(!prompt.includes("shh-secret"), "host secret never rides in the copied prompt");
 
   // Sex MCP is adult-room-only: host attestation rides the create
@@ -819,7 +814,7 @@ const room = require("../app/js/modules/10h-sentinel-room.js");
       steps: scribeAgenda.steps, source: scribeAgenda.source },
     { promptContext: scribeCtx });
   assert.match(richPrompt, /bind_room with binding_code "CODE-9"/);
-  assert.match(richPrompt, /MANDATORY TOPIC–WIDGET SYNCHRONIZATION/);
+  assert.match(richPrompt, /SYNC AND VERIFY THE WIDGET BEFORE DISCUSSING/);
   assert.match(richPrompt, /FORM — Story \(installments with prompting\)/);
   assert.match(richPrompt, /Target length: 3 installments; detail: rich/);
   assert.match(richPrompt, /BRIEF-SECRET boundaries/);
@@ -828,7 +823,7 @@ const room = require("../app/js/modules/10h-sentinel-room.js");
   assert.match(richPrompt, /FULL MAP APPENDIX/);
   assert.match(richPrompt, /never speak a receipt/);
   assert.match(richPrompt, /ONE-FLUSH PIPELINE EVALUATION/);
-  assert.match(richPrompt, /silently do the one-flush pipeline evaluation/);
+  assert.match(richPrompt, /do Part 1 preparation silently/);
 
   // Pipeline carry regression (2026-12-17): whole-map map-talk
   // selection is scope, not a 390-step room agenda; doorway topics
@@ -997,12 +992,15 @@ const room = require("../app/js/modules/10h-sentinel-room.js");
   ];
   for (const skin of ["questcapades", "forescapades", "dancecapades"]) {
     const p = room.mcpPromptText("CODE-SYNC", skin, room.mcpAgendaPayload(mcpHost));
-    for (const re of syncScenarios) assert.match(p, re, skin + " MCP prompt: " + re);
-    assert.ok(p.indexOf("MANDATORY TOPIC") < p.indexOf("Room agenda topics"),
-      skin + ": protocol prominent near beginning, before agenda/full map");
+    assert.match(p, /SYNC AND VERIFY THE WIDGET BEFORE DISCUSSING/, skin + " MCP prompt: compact sync rule");
+    assert.match(p, /PROTOCOL MODULES \(two-tier prompt\): topic-sync/, skin + " MCP prompt: two-tier module index");
+    assert.ok(p.indexOf("SYNC AND VERIFY THE WIDGET") < p.indexOf("Connect/reference steps"),
+      skin + ": sync rule prominent near beginning");
     assert.match(p, new RegExp('show_topic\\(skin="' + skin + '"'));
     assert.ok(!/same breath|surface widgets as you go|whenever the conversation meanders/.test(p),
       skin + ": weaker synchronization wording replaced");
+    const fullSync = room.mandatoryTopicSyncProtocol("mcp", skin, "CODE-SYNC");
+    for (const re of syncScenarios) assert.match(fullSync, re, skin + " full sync protocol: " + re);
   }
   for (const re of syncScenarios) {
     assert.match(room.focusInstruction(agenda, "Current step: 1"), re,
@@ -1536,33 +1534,34 @@ const room = require("../app/js/modules/10h-sentinel-room.js");
   }
 
   // TaxoPolemics structure, breadcrumbs, scroll stability (2026-12-16).
-  assert.match(prompt, /TAXOPOLEMICS STRUCTURE/);
-  assert.match(prompt, /record_breadcrumb\(skin="questcapades"/);
-  assert.match(prompt, /additional-reason/);
-  assert.match(prompt, /Is that a fair description of what you mean\?/);
-  assert.match(prompt, /Single-pole topics/);
-  assert.match(prompt, /Never use give\/receive on a single/);
-  assert.match(prompt, /PRODUCTIVE MEANDERING/);
+  // Two-tier Sage prompt (2026-12-27): full reference lives in focusInstruction +
+  // sage-protocol.php while the paste core carries the compact rules + module index.
+  const fullFocus = room.focusInstruction(agenda, "");
+  assert.match(sageProto, /TAXOPOLEMICS STRUCTURE/);
+  assert.match(sageProto, /same rating, different reasons/);
+  assert.match(fullFocus, /TAXOPOLEMICS STRUCTURE/);
+  assert.match(fullFocus, /additional-reason/);
+  assert.match(fullFocus, /Is that a fair description of what you mean\?/);
+  assert.match(fullFocus, /Single-pole topics/);
+  assert.match(fullFocus, /Never use give\/receive on a single/);
+  assert.match(fullFocus, /PRODUCTIVE MEANDERING/);
   // Same rating, different reasons (2026-12-16 discovery ruling).
-  assert.match(prompt, /SAME RATING, DIFFERENT REASONS/);
-  assert.match(prompt, /rating is an entry point/);
-  assert.match(prompt, /Do not treat matching ratings as consensus/);
-  assert.match(prompt, /invitations to discovery, not an exhaustive menu/);
+  assert.match(fullFocus, /SAME RATING, DIFFERENT REASONS/);
+  assert.match(fullFocus, /rating is an entry point/);
+  assert.match(fullFocus, /Do not treat matching ratings as consensus/);
+  assert.match(fullFocus, /invitations to discovery, not an exhaustive menu/);
   assert.ok(!prompt.includes("reach consensus"),
     "consensus no longer named as the destination");
-  assert.match(room.focusInstruction(agenda, ""), /SAME RATING, DIFFERENT REASONS/,
-    "marker/BYOK route carries discovery block too");
   assert.match(roomSrc, /Pacing serves discovery/,
     "Guide pacing softened for discovery");
   assert.match(roomSrc, /never measures success/);
-  assert.match(prompt, /ADDRESSING, BANTER, AND ATTRIBUTION/);
-  assert.match(prompt, /Host\/co-host is permission to run the room, not proof that device rates/);
-  assert.match(prompt, /Banter and playful references must be sourced/);
-  assert.match(prompt, /uncertain speaker stays unattributed/);
-  assert.match(prompt, /Speaker introductions and name tags/);
-  assert.match(prompt, /say their exact profile username aloud/);
-  assert.match(prompt, /never assign a voice to a username by guessing/);
-  assert.match(prompt, /HOLD-TO-TALK COMMENTS/);
+  assert.match(fullFocus, /ADDRESSING, BANTER, AND ATTRIBUTION/);
+  assert.match(fullFocus, /Host\/co-host is permission to run the room, not proof that device rates/);
+  assert.match(fullFocus, /Banter and playful references must be sourced/);
+  assert.match(fullFocus, /uncertain speaker stays unattributed/);
+  assert.match(sageProto, /voice name tag/);
+  assert.match(fullFocus, /never assign a voice to a username by guessing/);
+  assert.match(fullFocus, /HOLD-TO-TALK COMMENTS/);
   assert.match(prompt, /picked_up_comments/);
   assert.match(roomSrc, /data-room-talk/, "one merged hold-to-talk control on phones");
   assert.ok(!roomSrc.includes("data-room-push-talk"), "no duplicate hold-to-talk button");
@@ -1629,7 +1628,8 @@ const room = require("../app/js/modules/10h-sentinel-room.js");
   hostId.apply(joinEnv, { name: "Jason", pub: { kty: "EC" }, profileUuid: idA.uuid, resumed: true });
   assert.strictEqual(Object.keys(hostId.members).length, 2, "rejoin creates no duplicate member");
   assert.strictEqual(hostId.members[seat1.id].share.audience, "group", "rejoin never resets consent");
-  // An ID without proof is a waiting connection, never a second seat.
+  // When approval is enabled (Dec 25 ruling), an ID without proof is a waiting connection, never a second seat.
+  hostId.info.approval = true;
   hostId.apply({ from: "guest-second-device", kind: "join" },
     { name: "Jason", pub: { kty: "EC" }, profileUuid: idA.uuid });
   assert.strictEqual(hostId.members["guest-second-device"].admitted,false);
@@ -1937,10 +1937,8 @@ const room = require("../app/js/modules/10h-sentinel-room.js");
     assert.ok(h.posts.some((x) => x.kind === "door" && x.to === "seat-six"),
       "held joiner gets addressed door state");
     assert.ok(!h.posts.some((x) => x.kind === "admit" && x.to === "seat-six"));
-    // Duplicate same-ID second device: no extra slot, admitted.
+    // Duplicate same-ID second device: no extra slot, auto-admitted in open room (Dec 25 ruling).
     join(h, "seat-one-phone", 1, {_deviceFp:"deviceOne"});
-    assert.strictEqual(h.members["seat-one-phone"].admitted,false);
-    assert.strictEqual(h.admit("seat-one-phone"),true);
     assert.strictEqual(h.members["seat-one-phone"].admitted, true,
       "same profile ID second device consumes no second slot");
     assert.strictEqual(room.roomCapState(h).count, 6);

@@ -3,15 +3,12 @@ const fs = require("fs");
 const path = require("path");
 const root = path.join(__dirname, "..");
 const read = (p) => fs.readFileSync(path.join(root, p), "utf8");
-/* Phase 2 slice D: lib.php seams (oauth/rooms/ratings) read as one. */
-const lib = read("site-tree/public_html/mcp-server/lib.php")
-    + "\n" + read("site-tree/public_html/mcp-server/lib-oauth.php")
-    + "\n" + read("site-tree/public_html/mcp-server/lib-rooms.php")
-    + "\n" + read("site-tree/public_html/mcp-server/lib-ratings.php");
-const mcp = read("site-tree/public_html/mcp-server/mcp.php");
+const { roomSource, mcpLibSource, mcpEndpointSource } = require("./helpers/family-source.cjs");
+const lib = mcpLibSource();
+const mcp = mcpEndpointSource();
 const ask = read("site-tree/public_html/mcp-server/private-ask.php");
 const lost = read("site-tree/public_html/mcp-server/lost-signal.php");
-const room = read("app/js/modules/10h-sentinel-room.js");
+const room = roomSource();
 const doc = read("docs/collaboration/LOST-SIGNAL.md");
 let failures = 0;
 function pin(name, cond) {
@@ -49,9 +46,9 @@ pin("Sage cue text no identify",
   mcp.includes("Lost-signal cue")
   && mcp.includes("never name, ")
   && mcp.includes("identify who signalled"));
-pin("catch_up kind server",
+pin("catch_up kind server (sealed, never relayed individually)",
   ask.includes("'catch_up'") && ask.includes("'kind' => $kind")
-  && mcp.includes("Private catch-up request from"));
+  && mcp.includes("private catch-up"));
 pin("buttons both actions",
   room.includes("data-room-private-catchup")
   && room.includes("data-room-im-lost")

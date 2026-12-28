@@ -21,19 +21,22 @@ async function rpc(query, method, headers = {}) {
     bytes: Buffer.byteLength(text),
     body: text ? JSON.parse(text) : null };
 }
+const { requirePhp } = require("./helpers/php-harness.cjs");
 (async () => {
-  const srv = spawn(process.env.PHP_BIN || "php",
+  const php = requirePhp();
+  if (!php) { console.log("ok mcp-schema-rent (waived, CAP_ALLOW_NO_PHP=1)"); return; }
+  const srv = spawn(php,
     ["-S", `127.0.0.1:${port}`, "-t", docroot], { stdio: "ignore" });
   try {
     await new Promise((res) => setTimeout(res, 800));
     const full = await rpc("", "tools/list");
-    assert.strictEqual(full.body.result.tools.length, 49, "default lists all 49");
-    assert.ok(full.bytes < 88000 /* 49 tools, 86663 measured 2026-12-25 (48-tool pin was 82355 on 2026-12-21; descriptions grew with Sage bind/switch), full descriptions kept (Jason: no terseness) */, `tools/list full-description budget: ${full.bytes} bytes`);
+    assert.strictEqual(full.body.result.tools.length, 52, "default lists all 52");
+    assert.ok(full.bytes < 96000 /* 52 tools (+record_conversation, conversation_record, sage_protocol), full descriptions kept (Jason: no terseness) */, `tools/list full-description budget: ${full.bytes} bytes`);
     // No subsets: query params never filter the list, and former
     // subset routes are unknown routes (404), not partial listings.
     for (const q of ["?tools=collab", "?tools=solo,info", "?toolset=room"]) {
       const r = await rpc(q, "tools/list");
-      assert.strictEqual(r.body.result.tools.length, 49, `${q} does not filter`);
+      assert.strictEqual(r.body.result.tools.length, 52, `${q} does not filter`);
       assert.strictEqual(r.text, full.text, `${q} byte-identical to full`);
     }
     for (const route of ["facilitate", "solo", "collab", "info"]) {

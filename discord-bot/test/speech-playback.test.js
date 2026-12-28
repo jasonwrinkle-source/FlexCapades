@@ -15,7 +15,7 @@ const human = (id, voice = {}) => ({ id, user: { id, bot: false },
 const bot = id => ({ id, user: { id, bot: true }, voice: {} });
 
 test('speech build stamp exists for old-zip detection', () => {
-  assert.match(BACKUP_SPEECH_VERSION, /transcript-order-39/);
+  assert.match(BACKUP_SPEECH_VERSION, /2026-12-23-endpoint-hold-40/);
 });
 
 test('listeners: bots and deafened humans cannot hear', () => {

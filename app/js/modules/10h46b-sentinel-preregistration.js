@@ -420,7 +420,7 @@
                 _rec.consoleOnlyExplicit = !on;
                 _rec.profilePid = on ? (s.roomProfilePid || _rec.profilePid || null) : null;
                 if (!_rec.seatId && s.me) _rec.seatId = s.me;
-                sxLocalStore().set("sxActiveRoom.v1", JSON.stringify(_rec)); } } catch (e) {}
+                sxLocalStore().set("sxActiveRoom.v1", JSON.stringify(_rec)); } } catch (e) { /* storage unavailable or quota exceeded */ }
         if (!on) {
             s.roomProfilePid = null;
             if (s.role === "host") s.hostProfilePid = null;

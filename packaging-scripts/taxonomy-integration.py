@@ -97,7 +97,13 @@ def expected_reason_list(skin, topic_id, pole_key, mapping):
 
 
 def copy_paths(skin, skins_root):
-    paths = [ROOT / pattern.format(skin=skin) for pattern in FLEX_COPIES]
+    paths = []
+    for pattern in FLEX_COPIES:
+        p = ROOT / pattern.format(skin=skin)
+        # qa/ is opt-in (--with-qa / CAPADES_BUILD_QA=1); only validate when present locally.
+        if "/qa/" in pattern and not p.parent.is_dir():
+            continue
+        paths.append(p)
     if skins_root:
         paths.append(pathlib.Path(skins_root) / f"{skin}.json")
     return paths

@@ -9,8 +9,8 @@ const path = require("path");
 const root = path.join(__dirname, "..");
 const php = fs.readFileSync(path.join(root,
   "site-tree/public_html/hosted/api/voice-token.php"), "utf8");
-const client = fs.readFileSync(path.join(root,
-  "app/js/modules/10h-sentinel-room.js"), "utf8");
+const { roomSource } = require("./helpers/family-source.cjs");
+const client = roomSource();
 
 // One naming everywhere; the help- scope is gone.
 for (const src of [php, client]) {
@@ -44,9 +44,11 @@ for (const pin of ["createPrivateMixer", "PRIVATE_MIX_MODES",
   assert(client.includes(pin), "missing pin " + pin);
 assert(!client.includes("setRoomAudioDucked"),
   "old duck helper must be gone");
-const m = client.match(/var PRIVATE_MIX_MODES[\s\S]*?\n    function applyPrivateMix/);
+const lkSrc = fs.readFileSync(path.join(root,
+  "app/js/modules/10h15-sentinel-livekit.js"), "utf8");
+const m = lkSrc.match(/var PRIVATE_MIX_MODES[\s\S]*?\r?\n    function applyPrivateMix/);
 assert(m, "mixer block found");
-const factory = new Function(m[0].replace(/\n    function applyPrivateMix$/, "") +
+const factory = new Function(m[0].replace(/\r?\n    function applyPrivateMix$/, "") +
   "; return createPrivateMixer;")();
 const mix = factory("duck");
 let g = mix.dispatch("enter_private");

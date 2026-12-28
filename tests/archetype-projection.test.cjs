@@ -155,7 +155,8 @@ console.log('Projection display/privacy, canonical catalog, ancestry and registr
   console.log('Projection residual Veil/resolver/renderer noninterference tests passed.');
 }
 
-const corpus=JSON.parse(cp.execFileSync('python3',['tests/projection-corpus-fixture.py'],{maxBuffer:96*1024*1024}));
+const { pythonBin } = require('./helpers/shared.cjs');
+const corpus=JSON.parse(cp.execFileSync(pythonBin(),['tests/projection-corpus-fixture.py'],{maxBuffer:96*1024*1024}));
 const normalizer=(fs.readFileSync('app/js/modules/05b1aa-sync-metrics-normalize-pole-match.js','utf8')+fs.readFileSync('app/js/modules/05b1ab-sync-metrics-group-play-reveal.js','utf8'));
 const line=fs.readFileSync('app/js/modules/02o2-stance-scales.js','utf8');
 vm.runInContext(normalizer.slice(normalizer.indexOf('function sxNormalizeRating'),normalizer.indexOf('function sxAnnotationFor')),ctx);

@@ -392,7 +392,7 @@
     try {
       var restHash = (window.location.hash || "").replace(/#sxAtlas=[A-Za-z0-9_-]+&?/, "#").replace(/^#$/, "");
       window.history.replaceState(null, "", window.location.pathname + window.location.search + restHash);
-    } catch (_) {}
+    } catch (_) { /* history.replaceState optional on restricted origin */ }
   }
   if (typeof window !== "undefined") {
     window.SX = window.SX || {};

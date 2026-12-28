@@ -208,7 +208,7 @@ const tick = () => new Promise(r => setImmediate(r));
         assert.ok(!roomSrc.includes("data-room-mcp-create"), "no separate Create binding button; copy auto-creates");
         // Visible language is Connect/Disconnect chat AI only
         // (Jason, 2026-12-18): "binding" is internal machinery.
-        assert.match(roomSrc, />Disconnect chat AI<\/button>/);
+        assert.match(roomSrc, />Disconnect AI<\/button>/);
         for (const phrase of ["Binding created", "Chat AI bound", "Binding code:",
                 "Creating chat-AI binding", "bind this room", "plan binds",
                 "bound as the agenda", "Seat binding", "[bound live]"]) {

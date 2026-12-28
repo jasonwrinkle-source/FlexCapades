@@ -571,7 +571,7 @@
     window.SX.sxRecentRoomsMembers = recordMembers;
     window.SX.sxRecentRooms = api;
     var tries = 0;
-    var iv = setInterval(function () {
+    var iv = SexcapadesRuntime.TimerManager.setInterval(function () {
         render();
         if (document.querySelector("[data-recent-rooms]") || ++tries > 60) clearInterval(iv);
     }, 1000);

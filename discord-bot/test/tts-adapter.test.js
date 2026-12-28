@@ -12,7 +12,9 @@ import { fileURLToPath } from 'node:url';
 // client writes, waits, daemon replies pid/uptime.
 test('adapter writes and waits; daemon reply honored', async () => {
   const dir = mkdtempSync(join(tmpdir(), 'capades-tts-test-'));
-  const sockPath = join(dir, 'kokoro.sock');
+  const sockPath = process.platform === 'win32'
+    ? `\\\\.\\pipe\\capades-tts-test-${process.pid}-${Date.now()}`
+    : join(dir, 'kokoro.sock');
   const wav = join(dir, 'line.wav');
   writeFileSync(wav, Buffer.alloc(200, 1));
   writeFileSync(join(dir, 'model.onnx'), 'x');

@@ -21,6 +21,7 @@
           [--export-json FILE] [--now ISO] */
 import fs from 'node:fs';
 import path from 'node:path';
+import { pathToFileURL } from 'node:url';
 
 const LANES = { 'Gemineigh-PC': 'gemineigh-pc', Gemineigh: 'gemineigh',
   Gemini: 'gemini', Grok: 'grok', Nole: 'nole' };
@@ -154,4 +155,4 @@ function main(argv) {
   }
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) main(process.argv);
+if (process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href) main(process.argv);

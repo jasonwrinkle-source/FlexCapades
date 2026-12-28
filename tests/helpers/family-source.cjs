@@ -60,4 +60,17 @@ function roomSource() {
   return familySource("app/js/modules", /^10h.*\.js$/);
 }
 
-module.exports = { ROOT, familyFiles, familySource, roomSource };
+/* The whole MCP server lib family: lib.php + lib-*.php seam modules. */
+function mcpLibSource() {
+  return familySource("site-tree/public_html/mcp-server", /^lib(?:-[a-z0-9-]+)?\.php$/);
+}
+
+/* The whole MCP endpoint family: mcp.php + mcp-*-lib.php + tool-schema + tool-registry. */
+function mcpEndpointSource() {
+  return familySource(
+    "site-tree/public_html/mcp-server",
+    /^(?:mcp(?:-[a-z0-9-]+)?|tool-schema|tool-registry)\.php$/
+  );
+}
+
+module.exports = { ROOT, familyFiles, familySource, roomSource, mcpLibSource, mcpEndpointSource };

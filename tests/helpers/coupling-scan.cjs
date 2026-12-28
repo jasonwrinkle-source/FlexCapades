@@ -50,6 +50,7 @@ const BUILTINS = new Set([
   'localStorage', 'location', 'matchMedia', 'navigator', 'open',
   'performance', 'prompt', 'removeEventListener',
   'requestAnimationFrame', 'requestIdleCallback', 'screen',
+  'scrollTo', 'scrollX', 'scrollY',
   'sessionStorage', 'setInterval', 'setTimeout', 'speechSynthesis',
   'webkitAudioContext', 'webkitSpeechRecognition'
 ]);
@@ -57,11 +58,11 @@ const BUILTINS = new Set([
 function htmlFiles(root) {
   const out = [];
   for (const name of readdirSync(join(root, 'app/html'))) {
-    if (name.endsWith('.html')) out.push(join('app/html', name));
+    if (name.endsWith('.html')) out.push(join('app/html', name).replace(/\\/g, '/'));
   }
   for (const name of readdirSync(join(root, 'app'))) {
     if (name.endsWith('.html') && name !== 'sexcapades-5.0.html') {
-      out.push(join('app', name));
+      out.push(join('app', name).replace(/\\/g, '/'));
     }
   }
   return out.sort();

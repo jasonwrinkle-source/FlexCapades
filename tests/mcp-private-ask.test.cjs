@@ -4,17 +4,11 @@ const fs = require("fs");
 const path = require("path");
 const root = path.join(__dirname, "..");
 const read = (p) => fs.readFileSync(path.join(root, p), "utf8");
-/* Phase 2 slice D: lib.php seams (oauth/rooms/ratings) read as one. */
-const lib = read("site-tree/public_html/mcp-server/lib.php")
-    + "\n" + read("site-tree/public_html/mcp-server/lib-oauth.php")
-    + "\n" + read("site-tree/public_html/mcp-server/lib-rooms.php")
-    + "\n" + read("site-tree/public_html/mcp-server/lib-ratings.php");
-/* Phase 2 slice A: endpoint source = mcp.php + tool-schema.php + tool-registry.php. */
-const mcp = read("site-tree/public_html/mcp-server/mcp.php")
-  + read("site-tree/public_html/mcp-server/tool-schema.php")
-  + read("site-tree/public_html/mcp-server/tool-registry.php");
+const { roomSource, mcpLibSource, mcpEndpointSource } = require("./helpers/family-source.cjs");
+const lib = mcpLibSource();
+const mcp = mcpEndpointSource();
 const mod = read("site-tree/public_html/mcp-server/private-ask.php");
-const room = read("app/js/modules/10h-sentinel-room.js");
+const room = roomSource();
 let failures = 0;
 function pin(name, cond) {
   if (!cond) { failures++; console.error("FAIL", name); }
@@ -69,7 +63,7 @@ pin("no record_note path", !mod.includes("record_note(")
 pin("steward signal aggregate only",
   mod.includes("function cap_steward_signal_state")
   && mod.includes("'band' => count($seats) >= 6 ? 'many' : 'several'")
-  && mod.includes("never relayed to the Sage")
+  && (mod.includes("never relayed to the facilitator") || mod.includes("never relayed to the Sage"))
   && !mod.slice(mod.indexOf("function cap_steward_signal_state"),
       mod.indexOf("function cap_private_ask_sync_state")).includes("seat_id")
   && mcp.includes("Steward signal (aggregate only)"));
@@ -78,8 +72,8 @@ pin("labels Sage AI / Steward AI",
   && room.includes(">Steward AI alone</option>")
   && !room.includes("AI alone (host does not see)"));
 pin("whole room recipient",
-  room.includes('">Whole room</option>"')
-  && room.includes('case "room-message"')
+  room.includes('>Whole room</option>"')
+  && (room.includes('case "room-message"') || room.includes('"room-message": function'))
   && room.includes('s.post("room-message"'));
 if (failures) { console.error(failures + " failures"); process.exit(1); }
 console.log("mcp-private-ask: PASS");

@@ -6,7 +6,8 @@ const fs = require("fs");
 const read = p => fs.readFileSync(p, "utf8");
 const arrange = require("../app/js/modules/10h12-sentinel-arrange.js");
 const src = read("app/js/modules/10h12-sentinel-arrange.js");
-const room = read("app/js/modules/10h-sentinel-room.js");
+const { roomSource } = require("./helpers/family-source.cjs");
+const room = roomSource();
 const bundle = read("app/data/build-bundle.py");
 const companion = read("app/companion.html");
 

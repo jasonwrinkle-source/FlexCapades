@@ -639,7 +639,7 @@
                 if (window.SX && typeof window.SX.sxRecordStoryBeat === "function") {
                     recorded = !!window.SX.sxRecordStoryBeat(profileId, { topic: b.topicId, beat: b.beat, fork: b.fork, choice: b.choice, reasons: b.reasons, correction: b.correction, purpose: b.purpose, snapshotId: profileId });
                 }
-            } catch (e) {}
+            } catch (e) { if (window.SX && window.SX.sxErrLog) window.SX.sxErrLog("05b3c:storyBeat", e); }
             if (!recorded) return;
             items.push({ kind: "story-beat", topicId: b.topicId, label: b.label || b.topicId, basis: "inferred", text: b.beat, undone: false });
             out.applied += 1;

@@ -8,7 +8,9 @@ assert(relay.includes("Only the host or a co-host can admit or remove"));
 const rej=read('app/js/modules/10h49-sentinel-focus-advance.js');
 assert(rej.indexOf('s.post("reject"')<rej.indexOf('delete s.members[id]'),'relay confirms before local delete');
 const start=read('app/js/modules/10h48-sentinel-start-lookup-join.js');
-assert(start.includes('s.ratingParticipation = !!hostIdentity.recording'));
+assert(start.includes('var hostCanRate = !!(hostIdent && hostIdent.recording && hostIdent.pid)') &&
+  start.includes('s.ratingParticipation = true') &&
+  start.includes('s.ratingParticipation = false'));
 assert(start.includes('hostConsoleOnly: !s.ratingParticipation'));
 const bind=read('app/js/modules/10h43-sentinel-mcp-binding.js');
 assert(bind.includes('LOCAL-ONLY VOICE')&&bind.includes('Do NOT call speak_to_room'));

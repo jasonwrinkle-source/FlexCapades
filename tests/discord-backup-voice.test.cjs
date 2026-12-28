@@ -146,13 +146,13 @@ test("app: segmented service selector, selected setup only, Local only default",
   assert.match(html,
     /data-room-voice-transport="discord" aria-pressed="true" disabled/);
   assert.match(html, /data-room-voice-discord-setup/);
-  assert.match(html, /Join the Discord voice channel/);
+  assert.match(html, /Discord voice channel — Steward hears\/speaks there/);
   assert.match(html, /waiting for bot to claim and join/);
   assert.doesNotMatch(html,
     /LiveKit connection|<livekit-bridge>|data-room-livekit-voice=/,
     "Discord selected: no LiveKit setup rendered");
   assert.match(html,
-    /data-room-voice-voices-row>[\s\S]*>Voices<\/strong>[\s\S]*data-room-discord-voice="Sage"[\s\S]*data-room-discord-voice="steward"/,
+    /data-room-voice-voices-row>[\s\S]*>Voices<\/strong>[\s\S]*data-room-discord-voice="facilitator"[\s\S]*data-room-discord-voice="steward"/,
     "shared voices row, Discord options");
   assert.match(html, /Sarah — clear, brisk/);
   assert.doesNotMatch(html, /Nicole/);
@@ -174,7 +174,7 @@ test("app: segmented service selector, selected setup only, Local only default",
     /Discord voice selected|Join the Discord voice channel|data-room-discord-voice=/,
     "LiveKit selected: no Discord setup rendered");
   assert.match(html,
-    /data-room-voice-voices-row>[\s\S]*data-room-livekit-voice="Sage"[\s\S]*data-room-livekit-voice="steward"/,
+    /data-room-voice-voices-row>[\s\S]*data-room-livekit-voice="facilitator"[\s\S]*data-room-livekit-voice="steward"/,
     "shared voices row, LiveKit options");
   assert.match(html, /Selene — soft/);
   assert.match(html, /Ashley — warm/);
@@ -183,11 +183,9 @@ test("app: segmented service selector, selected setup only, Local only default",
     channel: "General", qr: "data:image/png;base64,xx" };
   html = api.voiceSetupHtml(false, false, "",
     { role: "host" }, true);
-  assert.match(html, /data-room-discord-join-btn/);
-  assert.match(html, /Join Discord voice/);
-  assert.match(html, /https:\/\/discord\.gg\/abc123/);
+  assert.match(html, /Join button lives in Session/);
   assert.doesNotMatch(html, /data-room-discord-join-qr/,
-    "Discord QR out, Join button remains (Jason 2026-12-22 23:48)");
+    "Discord QR out (Jason 2026-12-22 23:48); Join button lives in Session only (Jason 2026-12-26 14:15)");
   // Brain durable: host relays model+voices top-level
   // every relay; server stores + returns on claim/update.
   const lk = fs.readFileSync(path.join(__dirname,
@@ -211,24 +209,28 @@ test("app: segmented service selector, selected setup only, Local only default",
   assert.match(stager, /Save\/Enable LiveKit need a started room/);
   const toggle = api.voiceHtml({ role: "host" }, "controls");
   assert.match(toggle, /data-room-voice-session-toggle/);
-  // Exactly ONE Join Discord button total in room UI
-  // (Jason, 2026-12-23 00:23-00:24: second in Session,
-  // third next to hold-to-talk — remove both). Its
-  // one home is Discord voice setup.
+  // Exactly ONE Join Discord button total on the host UI
+  // (Jason, 2026-12-26 14:11/14:15: moved out of Stager setup
+  // into Session controls; host main surface does not repeat it).
   const joinCount = (h) =>
     (h.match(/data-room-discord-join-btn/g) || []).length;
-  assert.equal(joinCount(html), 1,
-    "Discord voice setup: the one Join button");
-  assert.equal(joinCount(toggle), 0,
-    "Session toggle: no Join button");
+  assert.equal(joinCount(html), 0,
+    "Stager Discord voice setup: no duplicate Join button");
+  assert.equal(joinCount(toggle), 1,
+    "Session toggle: the one Join button");
   const main = api.voiceHtml(
     { role: "host", voice: { sessionId: "sess1" } },
     "main");
-  assert.match(main, /Discord voice selected/);
-  assert.equal(joinCount(main), 0,
-    "Session main/hold-to-talk: no Join button");
+  assert.equal(main, "",
+    "Host Session main: does not repeat Discord status/Join");
   assert.equal(joinCount(html + toggle + main), 1,
-    "room UI total: exactly one Join button");
+    "host room UI total: exactly one Join button");
+  const guestMain = api.voiceHtml(
+    { role: "guest", voice: { sessionId: "sess1" } },
+    "main");
+  assert.match(guestMain, /Discord voice selected/);
+  assert.equal(joinCount(guestMain), 1,
+    "Guest Session main: guest's one Join button");
   // Captions beside Use LiveKit voice, LiveKit only
   // (Jason, 2026-12-23 00:25): hidden on Discord,
   // shown right after the LiveKit button on LiveKit,

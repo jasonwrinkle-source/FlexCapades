@@ -170,7 +170,11 @@ test("family modules carry no local esc/cleanId/sxLocalStore", () => {
     const src = fs.readFileSync("app/js/modules/" + name, "utf8");
     assert.ok(!/function (esc|cleanId|sxLocalStore)\s*\(/.test(src),
       name + " still defines a local helper copy");
-    assert.ok(src.includes("10h0-sentinel-helpers.js"),
+    // 10h-sentinel-room.js is now a thin wiring entry; 10h56 resolves 10h0-sentinel-helpers.js.
+    const resolveSrc = name === "10h-sentinel-room.js"
+      ? fs.readFileSync("app/js/modules/10h56-sentinel-wiring-a.js", "utf8")
+      : src;
+    assert.ok(resolveSrc.includes("10h0-sentinel-helpers.js"),
       name + " does not resolve the shared helpers");
   }
 });

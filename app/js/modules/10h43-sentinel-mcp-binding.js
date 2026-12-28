@@ -1392,9 +1392,9 @@
                         var elapsed = Date.now() - started;
                         if ((elapsed >= dwell && !speaking) ||
                                 elapsed >= cap) resolve();
-                        else setTimeout(check, 100);
+                        else sxTimers().setTimeout(check, 100);
                     };
-                    setTimeout(check, Math.min(dwell, 100));
+                    sxTimers().setTimeout(check, Math.min(dwell, 100));
                 });
             };
             var chain = Promise.resolve();
@@ -1493,7 +1493,7 @@
             host_skin: nextSkin
         }).catch(function () { return null; });
         return Promise.race([post, new Promise(function (resolve) {
-            setTimeout(function () { resolve(null); }, 1500);
+            sxTimers().setTimeout(function () { resolve(null); }, 1500);
         })]);
     }
     if (typeof window !== "undefined") {
@@ -1525,7 +1525,7 @@
             host_secret: m.hostSecret
         });
         return Promise.race([post, new Promise(function (resolve) {
-            setTimeout(function () { resolve(null); }, 8000);
+            sxTimers().setTimeout(function () { resolve(null); }, 8000);
         })]).then(function (res) {
             m.disconnectInFlight = false;
             if (ui.mcp !== m) return res;

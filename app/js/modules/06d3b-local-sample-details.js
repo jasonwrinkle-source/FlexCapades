@@ -465,7 +465,7 @@
             };
             if (window.SX && window.SX.sxSentinelRoom) run();
             else if (window.SX && window.SX.sxLoadSentinel)
-                window.SX.sxLoadSentinel().then(run).catch(() => {});
+                window.SX.sxLoadSentinel().then(run).catch(e => { if (window.SX && window.SX.sxErrLog) window.SX.sxErrLog("06d3b:auth", e); });
         }
         window.SX.sxDevicePerson = sxDevicePerson;
         function sxOpenProfileDetails(t = null, n = {}) {

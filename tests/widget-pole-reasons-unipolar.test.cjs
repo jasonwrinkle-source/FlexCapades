@@ -174,16 +174,16 @@ test("discussed pole pulses continuously; tap stops, re-highlight re-pulses", ()
         "discussed reasons lifted to top of pole tip list");
 });
 
-test("All Reasons cut entirely; signal button remains", () => {
+test("All Reasons disclosure cut; running discussed list (m107) and signal button remain", () => {
     const room = roomSource(); // seam 3: agenda/focus moved out
     assert.ok(!room.includes("<details data-room-all-reasons>"),
         "All Reasons section cut, trial over");
-    assert.ok(!room.includes("data-room-reason-list"),
-        "room reason list cut");
+    assert.ok(room.includes("data-room-reason-list"),
+        "m107 (2026-12-26) restored single running Reasons list");
     assert.ok(room.includes("data-room-signal-reasons"),
         "Signal Steward consent button remains");
-    assert.ok(room.includes("reasons live only in that pole window"),
-        "Sage prompt matches the cut");
+    assert.ok(room.includes("reasons live in their pole tips"),
+        "Sage prompt matches pole tips + m107 running list");
 });
 
 test("exactly one intensity bar: sync creates once, never appends per draw", () => {

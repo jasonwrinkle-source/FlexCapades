@@ -448,7 +448,7 @@ zlRenderRows(), t.length ? sxHighlightPickerItem(Math.max(0, t.findIndex(e => e.
             if (!sxSearchScopeAll || query.length < 3) return;
             const seq = ++sxMeaningSeq;
             clearTimeout(sxMeaningTimer);
-            sxMeaningTimer = setTimeout(() => {
+            sxMeaningTimer = SexcapadesRuntime.TimerManager.setTimeout(() => {
                 const skin = sxActiveSkinId();
                 fetch("/hosted/api/meaning-search.php?q=" + encodeURIComponent(query) +
                       "&skin=" + encodeURIComponent(skin))
@@ -479,7 +479,7 @@ zlRenderRows(), t.length ? sxHighlightPickerItem(Math.max(0, t.findIndex(e => e.
         function sxLandOnTopicParam() {
             if (sxTopicLandingDone) return;
             let topicId = "";
-            try { topicId = new URLSearchParams(window.location.search || "").get("topic") || ""; } catch (_) {}
+            try { topicId = new URLSearchParams(window.location.search || "").get("topic") || ""; } catch (_) { /* malformed query string */ }
             if (!topicId) { sxTopicLandingDone = !0; return; }
             const item = Xl.get(topicId);
             if (!item) return;
@@ -491,10 +491,10 @@ zlRenderRows(), t.length ? sxHighlightPickerItem(Math.max(0, t.findIndex(e => e.
                 const u = new URL(window.location.href);
                 u.searchParams.delete("topic");
                 window.history.replaceState(null, "", u.pathname + u.search + u.hash);
-            } catch (_) {}
+            } catch (_) { /* history.replaceState blocked on restricted origin */ }
         }
-        document.addEventListener("sx-skin-ready", () => setTimeout(sxLandOnTopicParam, 60));
-        setTimeout(sxLandOnTopicParam, 1200);
+        document.addEventListener("sx-skin-ready", () => SexcapadesRuntime.TimerManager.setTimeout(sxLandOnTopicParam, 60));
+        SexcapadesRuntime.TimerManager.setTimeout(sxLandOnTopicParam, 1200);
         const tc = sxCreateTopicPicker({
             root: __sxClosestAction(ql, "topicPicker"),
             trigger: Hl,

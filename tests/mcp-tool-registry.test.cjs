@@ -13,7 +13,7 @@ const { spawn, spawnSync } = require("node:child_process");
 const { createHash } = require("node:crypto");
 const fs = require("node:fs");
 const path = require("node:path");
-const { phpBin } = require("./helpers/shared.cjs");
+const { requirePhp } = require("./helpers/php-harness.cjs");
 const root = path.join(__dirname, "..");
 const docroot = path.join(root, "site-tree/public_html");
 const port = 18941 + Math.floor(Math.random() * 400);
@@ -29,8 +29,10 @@ const port = 18941 + Math.floor(Math.random() * 400);
    bind_room description carries facilitator_name/switch rules. */
 /* Updated 2026-12-25 (mail retention): 86897 bytes; mail_send
    gains kind mail|ruling|decision + retention wording. */
+/* Updated 2026-12-27 (P1 PHP 8.3 verify): 52 tools (+record_conversation,
+   conversation_record, sage_protocol; 92988 bytes). */
 const TOOLS_LIST_SHA256 =
-  "ea5d3b4f91a09c81ea7242800abfb7286c8fa651554053d26b92dad8cddce0de";
+  "82e66e74350e28cba24d8992e2f47b8c488751b551e4e818b58d5022305d8627";
 const ORDER = [
   "interaction_write", "interaction_events", "mail_claim", "mail_send",
   "mail_inbox", "mail_read", "mail_ack", "mail_thread", "gap_report",
@@ -44,17 +46,21 @@ const ORDER = [
   "record_rating", "list_topics", "bind_room", "room_status", "room_wait",
   "update_room_config", "highlight_reasons", "propose_rating",
   "propose_topic", "get_ratings", "breakout_decision", "carryover_status",
-  "answer_parked_question", "export_receipt",
+  "answer_parked_question", "record_conversation", "conversation_record",
+  "export_receipt", "sage_protocol",
 ];
 
 /* Registry harness: invariant + drift + generated scope/dispatch. */
-const harness = spawnSync(phpBin(),
-  [path.join(__dirname, "mcp-tool-registry-harness.php")],
-  { encoding: "utf8" });
-assert.strictEqual(harness.status, 0,
-  `registry harness: ${harness.stdout} ${harness.stderr}`);
-assert.ok(harness.stdout.includes("ok mcp-tool-registry harness tools=49"),
-  harness.stdout);
+const phpExec = requirePhp();
+if (phpExec) {
+  const harness = spawnSync(phpExec,
+    [path.join(__dirname, "mcp-tool-registry-harness.php")],
+    { encoding: "utf8" });
+  assert.strictEqual(harness.status, 0,
+    `registry harness: ${harness.stdout} ${harness.stderr}`);
+  assert.ok(harness.stdout.includes("ok mcp-tool-registry harness tools=52"),
+    harness.stdout);
+}
 
 /* Source shape: the hand-kept trio is gone from mcp.php; the table
    lives once in the registry, inline definitions in the schema. */
@@ -74,8 +80,8 @@ for (const name of ORDER) {
   assert.strictEqual(rows, 1, `registry row once: ${name}`);
 }
 assert.strictEqual(
-  (schema.match(/\['name' => '[a-z_]+',/g) || []).length, 25,
-  "25 inline definitions in tool-schema.php (+room_wait echo bridge)");
+  (schema.match(/\['name' => '[a-z_]+',/g) || []).length, 27,
+  "27 inline definitions in tool-schema.php (+room_wait, record_conversation, conversation_record)");
 
 async function rpc(method, params) {
   const r = await fetch(`http://127.0.0.1:${port}/mcp-server/mcp.php`, {
@@ -87,7 +93,11 @@ async function rpc(method, params) {
 }
 
 (async () => {
-  const srv = spawn(phpBin(),
+  if (!phpExec) {
+    console.log("ok mcp-tool-registry (static pins only, CAP_ALLOW_NO_PHP=1)");
+    return;
+  }
+  const srv = spawn(phpExec,
     ["-S", `127.0.0.1:${port}`, "-t", docroot], { stdio: "ignore" });
   try {
     await new Promise((res) => setTimeout(res, 800));
@@ -113,6 +123,6 @@ async function rpc(method, params) {
     assert.strictEqual(unknown.body.result.isError, true, "unknown isError");
     assert.ok(unknown.body.result.content[0].text
       .includes("unknown tool: no_such_tool"), "unknown wording kept");
-    console.log("ok mcp-tool-registry tools=49 byte-stable");
+    console.log("ok mcp-tool-registry tools=52 byte-stable");
   } finally { srv.kill(); }
 })().catch((e) => { console.error(e); process.exit(1); });

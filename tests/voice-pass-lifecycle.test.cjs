@@ -7,14 +7,28 @@ const fs = require("node:fs");
 const {createRequire} = require("node:module");
 const {compileFunction} = require("node:vm");
 const file = require.resolve("../app/js/modules/10h-sentinel-room.js");
-const source = fs.readFileSync(file, "utf8").replace("module.exports = api;", `
-    module.exports = Object.assign(api, {toggleVoice, toggleVoiceMute, distributeVoiceCapabilities, holdTalkVoice, releaseTalkVoice, voiceChannelScope});
-    relay = hooks.relay;
-    voicePost = hooks.voicePost;
-    loadLivekitClient = hooks.client;
-    status = hooks.status;
-    renderLive = () => {};
-`);
+const source = fs.readFileSync(file, "utf8")
+  .replace("_sentinelWiringA.create(_scope);", `
+    _sentinelWiringA.create(_scope);
+    _scope.relay = hooks.relay;
+    _scope.voicePost = hooks.voicePost;
+    _scope.loadLivekitClient = hooks.client;
+  `)
+  .replace("_sentinelWiringD.create(_scope);", `
+    _sentinelWiringD.create(_scope);
+    _scope.status = hooks.status;
+    _scope.renderLive = function () {};
+  `)
+  .replace("module.exports = api;", `
+    module.exports = Object.assign(api, {
+      toggleVoice: _scope.toggleVoice,
+      toggleVoiceMute: _scope.toggleVoiceMute,
+      distributeVoiceCapabilities: _scope.distributeVoiceCapabilities,
+      holdTalkVoice: _scope.holdTalkVoice,
+      releaseTalkVoice: _scope.releaseTalkVoice,
+      voiceChannelScope: _scope.voiceChannelScope
+    });
+  `);
 const load = compileFunction(source, ["module", "require", "hooks"], {filename:file});
 const now = () => Math.floor(Date.now()/1000);
 const tick = () => new Promise(resolve => setTimeout(resolve, 10));
@@ -62,9 +76,10 @@ async function fixture({admitted=true}={}) {
     const mod={exports:{}};
     load(mod,createRequire(file),{relay,voicePost,client:async()=>({Room}),status:(msg,error)=>statuses.push({msg,error})});
     const api=mod.exports;
+    api._ui._voiceTransport="livekit";
     const s=api._ui.session=new api.Session(role);
     s.code="K7QX";
-    s.voice=api.normalizeVoiceDescriptor({enabled:true,sessionId:"s1"});
+    s.voice=api.normalizeVoiceDescriptor({enabled:true,sessionId:"s1",transport:"livekit"});
     s.info={distribution:"everyone",sharing:{maxAudience:"group"},voice:s.voice,skin:"questcapades"};
     return api;
   }
@@ -236,7 +251,8 @@ test("hold-to-talk is the voice floor: press joins+unmutes, release re-mutes",as
   const saved=p.voice; p.voice=null;
   assert.equal(P.voiceChannelScope(p),null);
   p.voice=saved;
-  const src=fs.readFileSync(file,"utf8");
+  const { roomSource } = require("./helpers/family-source.cjs");
+  const src = roomSource();
   assert.match(src,/Dictating a comment instead \(fallback\)/);
   assert.match(src,/Speaking \\u2014 release to mute/);
   assert(!src.includes("identifies me as speaking"),
@@ -244,10 +260,11 @@ test("hold-to-talk is the voice floor: press joins+unmutes, release re-mutes",as
 });
 
 test("Sage bridge is audible on the host device (2026-12-21 live bug)",()=>{
-  const src=fs.readFileSync(file,"utf8");
+  const { roomSource } = require("./helpers/family-source.cjs");
+  const src = roomSource();
   // Host cannot hear its own published track: local monitor unless subscribed.
   assert.match(src,/src\.connect\(b\.audioCtx\.destination\)/);
-  assert.match(src,/var subscribed = !!\(b\.room && ui\.voiceRoom/);
+  assert.match(src,/var monitor = !subscribed && !!b\.audioCtx\.destination;/);
   // Subscribed audio actually plays, not just attaches paused.
   assert.match(src,/el\.autoplay = true; el\.playsInline = true;/);
   assert.match(src,/autoplay policy/);
