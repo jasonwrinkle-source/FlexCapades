@@ -534,7 +534,10 @@
         if (!operation) operation = "exploration";
         var agenda = normalizeAgenda({
             skin: skin, operation: operation,
-            mode: operation === "exploration" ? "co_explore" : "explore_each_other",
+            mode: (typeof window !== "undefined" && window.SX && (window.SX.__sxPresetModeChoice === "explore_each_other" ||
+                    window.SX.__sxPresetModeChoice === "co_explore"))
+                ? window.SX.__sxPresetModeChoice
+                : (operation === "exploration" ? "co_explore" : "explore_each_other"),
             source: source,
             guideRevision: revision, steps: steps, topicIds: topicIds
         }, catalog);
@@ -577,6 +580,7 @@
         capturePromptContext({
             skin: skin, source: agenda.source, operation: operation,
             mode: agenda.mode,
+            storyPurpose: (typeof window !== "undefined" && window.SX && window.SX.__sxStoryPurposeChoice) || null,
             topicIds: agenda.topicIds.slice(), castIds: castIds, materialIds: materialIds,
             preregistered: publicExpectedGroup(preregistered),
             contributedTopics: contributed,

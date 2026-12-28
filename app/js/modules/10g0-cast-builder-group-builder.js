@@ -36,6 +36,14 @@
                (2026-12-27): a solo room keeps Confidant/Companion;
                a second admitted person disables them and the
                effective mode falls back to Everyday. */
+            /* Preset doors (Jason, 2026-12-27 22:55 "make it
+               so"): powerful modes buried among fragment controls
+               get named doors in Stager, above the reply chip.
+               One tap sets the whole configuration (Scribe form,
+               story purpose, reply mode, operation); fragments
+               below still compose freely. Group doors grey with
+               the reason shown; hiding teaches nothing. */
+            '<div data-preset-doors></div>' +
             '<div data-responsa-mode-chip="stager"></div>' +
             '<details class="sentinel-disclosure" data-room-create-box><summary>Room options</summary>' +
             '<div data-group-room-options></div>' +
@@ -208,6 +216,290 @@
                     } });
         }
         refreshResponsaChip(true);
+        /* Preset doors — all 18 potent clusters from the
+           2026-12-27 audit (Jason: "let's include all 18").
+           A door is a named point in the fragment space: one
+           tap sets the whole configuration through the same
+           fragment setters (pre-room) and applyRoomConfig
+           (live host room); fragments below still compose
+           freely afterward. Special doors launch their own
+           existing flow (Interview Me, Map Talk, Guided
+           Socratic, Breakouts, Negotiation) instead of
+           duplicating it. Group doors grey with the reason
+           shown when solo — hiding teaches nothing; greyed
+           doors stay focusable so the hovertip and reason
+           are reachable, and tapping one names the reason. */
+        var PRESET_DOORS = [
+            { id: "story-explore", row: "solo", name: "Story Explore",
+              line: "Tell a story; the map fills in.",
+              tip: "Sets Scribe Story + purpose Explore + Everyday reply + co-explore. Ratings are inferred from choices in your story, then corrected by you. Shines when direct rating feels like a form and a lived or guided story says more.",
+              config: { form: "story", story_purpose: "explore", reply_mode: "everyday", operation: "exploration", mode: "co_explore", facilitator_mode: "guide" } },
+            { id: "story-fulfill", row: "solo", name: "Story Fulfill",
+              line: "Your map, told back as a story.",
+              tip: "Sets Scribe Story + purpose Fulfill + Creative reply + co-explore. The map drives the story; nothing is recorded unasked and fantasy is never read as wanting it real. Shines as the payoff door: see your positions lived under pressure.",
+              config: { form: "story", story_purpose: "fulfill", reply_mode: "creative", operation: "exploration", mode: "co_explore", facilitator_mode: "guide" } },
+            { id: "confidant", row: "solo", name: "Confidant",
+              line: "Private counsel, solo only.",
+              tip: "Sets Confidant reply + Story Explore. Private beats stay private; a second admitted person strips the private brief and reply falls back to Everyday. Shines for the conversation you would not have in a group.",
+              config: { form: "story", story_purpose: "explore", reply_mode: "confidant", operation: "exploration", mode: "co_explore", facilitator_mode: "guide" } },
+            { id: "companion", row: "solo", name: "Companion",
+              line: "Warm continuity, solo only.",
+              tip: "Sets Companion reply + Discussion + co-explore. Carried threads and last time's open questions ride in, so the conversation resumes instead of restarting. Shines as the returning door.",
+              config: { form: "discussion", reply_mode: "companion", operation: "exploration", mode: "co_explore", facilitator_mode: "guide" } },
+            { id: "research", row: "solo", name: "Research",
+              line: "Reasons and evidence, plainly.",
+              tip: "Sets Research reply + Discussion + Circle Minus. Differences are stated plainly and reasons carry sources where the map has them. Shines when you want the strongest case on each pole, not comfort.",
+              config: { form: "discussion", reply_mode: "research", operation: "minus", mode: "co_explore", facilitator_mode: "guide" } },
+            { id: "instruction", row: "solo", name: "Instruction",
+              line: "Learn the map itself.",
+              tip: "Sets Instruction reply + Discussion + co-explore. Sage teaches the poles, widgets, and terms as you go. Shines for a first visit: the buried chip, surfaced as a door.",
+              config: { form: "discussion", reply_mode: "instruction", operation: "exploration", mode: "co_explore", facilitator_mode: "guide" } },
+            { id: "private-indaba", row: "solo", name: "Private Indaba",
+              line: "Argue with your past self.",
+              tip: "Sets Discussion + Circle Minus + Moderate, aimed at your own past snapshot and drift. Your earlier position is steelmanned, not strawmanned. Shines when you have moved and want to know why.",
+              config: { form: "discussion", reply_mode: "everyday", operation: "minus", mode: "explore_each_other", facilitator_mode: "moderate" } },
+            { id: "interview-me", row: "solo", name: "Interview Me", action: "interview",
+              line: "Rapid questions, ratings captured.",
+              tip: "Launches Interview Me itself: the highest-bandwidth ratings capture, widget by widget, no conversation structure. Shines when you want the map filled fast and will correct the widgets as they come.",
+              config: {} },
+            { id: "map-talk", row: "solo", name: "Map Talk", action: "map-talk",
+              line: "Talk about this map, no room.",
+              tip: "Opens conversational cartography: have a conversation or answer questions, with the look-back paste to bring an outside AI's read back in. Shines solo, before any room exists.",
+              config: {} },
+            { id: "guided-socratic", row: "solo", name: "Guided Socratic", action: "socratic",
+              line: "Question-led self-examination.",
+              tip: "Starts the Guided Socratic encounter directly: one question at a time, illumination first, challenge in service of discovery. Shines when you do not yet know what you think.",
+              config: { form: "discussion", reply_mode: "everyday", operation: "exploration", mode: "co_explore", facilitator_mode: "guide" } },
+            { id: "group-indaba", row: "group", name: "Group Indaba",
+              line: "Differences, for understanding.",
+              tip: "Sets Discussion + Circle Minus + Moderate + explore each other. The difference measure is for indaba, not combat: meeting points and gaps, steelmanned. Shines when a group actually disagrees.",
+              config: { form: "discussion", reply_mode: "everyday", operation: "minus", mode: "explore_each_other", facilitator_mode: "moderate" } },
+            { id: "communion", row: "group", name: "Communion",
+              line: "What weaves together. ⋈",
+              tip: "Sets operation Cross + explore each other + Discussion. Give and receive stay separate lines; the weave is where they meet. Shines for compatibility without averaging direction away.",
+              config: { form: "discussion", reply_mode: "everyday", operation: "cross", mode: "explore_each_other", facilitator_mode: "moderate" } },
+            { id: "common-ground", row: "group", name: "Common Ground",
+              line: "Shared creed, stated. ⊙",
+              tip: "Sets operation Straight + explore each other + Discussion. Agreements are named in the group's own words. Shines when the group needs its shared ground on record.",
+              config: { form: "discussion", reply_mode: "everyday", operation: "straight", mode: "explore_each_other", facilitator_mode: "moderate" } },
+            { id: "full-arc", row: "group", name: "Full Arc",
+              line: "Cross, Straight, Minus in turn.",
+              tip: "Sets operation Full Arc + explore each other + Discussion: communion, then common ground, then difference, in sequence. Shines as the whole instrument in one sitting.",
+              config: { form: "discussion", reply_mode: "everyday", operation: "full_arc", mode: "explore_each_other", facilitator_mode: "moderate" } },
+            { id: "explore-each-other", row: "group", name: "Explore Each Other",
+              line: "People are the territory.",
+              tip: "Flips mode to explore_each_other and preserves everything else: the people, not the topic, are what is being mapped. A simple flip, and a potent one — that is why it is a door.",
+              config: { mode: "explore_each_other" } },
+            { id: "group-story", row: "group", name: "Group Story",
+              line: "One story, every voice in it.",
+              tip: "Sets Scribe Story + purpose Explore + explore each other. A mixed group with a new profile stays in Explore, so nobody is cast from ratings they do not have. Shines when a group learns itself faster in narrative than in argument.",
+              config: { form: "story", story_purpose: "explore", reply_mode: "everyday", operation: "exploration", mode: "explore_each_other", facilitator_mode: "moderate" } },
+            { id: "breakouts", row: "group", name: "Breakouts", action: "breakouts",
+              line: "Split small, reconvene.",
+              tip: "Opens the breakout group builder below: split a large group into small rooms of five to ten, each with its own Sage, then reconvene and pool what moved. A scale door, not a conduct door.",
+              config: {} },
+            { id: "negotiation", row: "group", name: "Negotiation", action: "negotiation",
+              line: "Agreements before the plan.",
+              tip: "Setter agreements plus phases, on sex.capades.io only: the checklist controls the plan, conducted as a discussion, and the document falls out of it. Shines when terms must be settled while they are still cheap.",
+              config: { setter: "on", carry: "zero", reply_mode: "everyday", facilitator_mode: "moderate" } }
+        ];
+        var presetDoorsSig = "";
+        var presetDoorSelected = "";
+        try { presetDoorSelected = SexcapadesRuntime.Storage.local.get("sxPresetDoor") || ""; } catch (e) { presetDoorSelected = ""; }
+        function presetProfileIds() {
+            var b = window.__sxCastBuilderHost || null;
+            var profiles = b && b.profiles ? b.profiles() : [];
+            return profiles.filter(function (p) {
+                return p && p.id && p.sourceClass !== "derived-group";
+            }).map(function (p) { return p.id; });
+        }
+        function presetGroupAvailable() {
+            return presetProfileIds().length >= 2 || !stagerSolo();
+        }
+        function presetDoorReason(door) {
+            var skin = String((window.SX && window.SX.SX_ACTIVE_SKIN) || "").toLowerCase();
+            if (door.id === "negotiation" && skin !== "sexcapades")
+                return "Negotiation lives on sex.capades.io only — this map's Setter carries its own agreements.";
+            if (door.row === "group" && !presetGroupAvailable())
+                return door.name + " needs another profile — add or load a second person, or start a room and let someone join.";
+            if ((door.id === "confidant" || door.id === "companion") && !stagerSolo())
+                return door.name + " is private and solo only — a second person is in this room, so reply mode stays Everyday.";
+            return "";
+        }
+        function renderPresetDoors() {
+            var slot = panel.querySelector("[data-preset-doors]");
+            if (!slot) return;
+            var skin = String((window.SX && window.SX.SX_ACTIVE_SKIN) || "").toLowerCase();
+            var sig = [presetDoorSelected, presetGroupAvailable() ? "group" : "solo",
+                stagerSolo() ? "solo" : "room-group", skin].join("|");
+            if (sig === presetDoorsSig && slot.firstElementChild) return;
+            presetDoorsSig = sig;
+            var card = function (door) {
+                var reason = presetDoorReason(door);
+                var sel = presetDoorSelected === door.id;
+                var tip = door.tip + (reason ? " " + reason : "");
+                return '<button type="button" class="preset-door' +
+                    (sel ? " is-selected" : "") + (reason ? " is-greyed" : "") +
+                    '" data-preset-door="' + door.id + '"' +
+                    ' aria-pressed="' + sel + '"' +
+                    (reason ? ' aria-disabled="true"' : "") +
+                    ' data-ui-tooltip="' + escHtml(tip) + '"' +
+                    ' aria-label="' + escHtml(door.name + ". " + door.line + " " + tip) + '">' +
+                    '<strong>' + escHtml(door.name) + '</strong>' +
+                    '<small>' + escHtml(reason || door.line) + '</small></button>';
+            };
+            var row = function (key, label) {
+                return '<div class="preset-door-row" role="group" aria-label="' +
+                    label + ' conversation doors"><span class="preset-door-row-label">' +
+                    label + '</span><div class="preset-door-grid">' +
+                    PRESET_DOORS.filter(function (d) { return d.row === key; })
+                        .map(card).join("") + '</div></div>';
+            };
+            slot.innerHTML = '<h4 data-ui-tooltip="Named doors into the powerful modes. One tap sets the whole configuration; the fragment controls below still compose freely afterward. Hover or focus a door for what it sets and why it shines.">Conversation doors</h4>' +
+                row("solo", "Solo") + row("group", "Group");
+        }
+        function applyPresetFragments(config) {
+            var api = window.SX && window.SX.sxSentinelRoom;
+            var solo = stagerSolo();
+            if (config.reply_mode && window.SX &&
+                    typeof window.SX.SX_RESPONSA_SET_MODE_CHOICE === "function") {
+                window.SX.SX_RESPONSA_SET_MODE_CHOICE("stager", config.reply_mode,
+                    { group: !solo, shared: !solo, solo: solo });
+                responsaChipSolo = null;
+                refreshResponsaChip(true);
+            }
+            if (config.form) {
+                if (api && api.setScribeForm) api.setScribeForm(config.form);
+                else if (window.SX && window.SX.sxSetScribeForm) window.SX.sxSetScribeForm(config.form);
+                else if (window.SX) window.SX.__sxScribeFormChoice = config.form;
+                Array.prototype.forEach.call(
+                    document.querySelectorAll('input[name="scribeForm"]'),
+                    function (r) { r.checked = r.value === config.form; });
+            }
+            if (config.story_purpose) {
+                if (window.SX) window.SX.__sxStoryPurposeChoice = config.story_purpose;
+                Array.prototype.forEach.call(
+                    document.querySelectorAll('input[name="storyPurpose"]'),
+                    function (r) {
+                        r.checked = r.value === config.story_purpose;
+                        if (r.checked) r.dispatchEvent(new Event("change", { bubbles: true }));
+                    });
+            }
+            if (config.setter) {
+                if (api && api.setSetterEnabled) api.setSetterEnabled(config.setter === "on");
+                else if (window.SX) window.SX.__sxSetterChoice = config.setter;
+            }
+            if (config.carry) {
+                if (api && api.setCarry) api.setCarry(config.carry);
+                else if (window.SX) window.SX.__sxCarryChoice = config.carry;
+            }
+            if (config.facilitator_mode) {
+                if (api && api.setFacilitatorMode) api.setFacilitatorMode(config.facilitator_mode);
+                else try { SexcapadesRuntime.Storage.local.set("sxFacilitatorMode", config.facilitator_mode); } catch (e) { /* in-memory stands */ }
+            }
+            if (config.mode && window.SX) {
+                window.SX.__sxPresetModeChoice = config.mode;
+                window.SX.__sxScribeMode = config.mode;
+            }
+            if (config.operation) {
+                var ids = presetProfileIds();
+                var applyOp = function () {
+                    if (window.SX && typeof window.SX.sxSetOperationFor === "function")
+                        window.SX.sxSetOperationFor(ids, config.operation);
+                };
+                if (window.SX && typeof window.SX.sxSetOperationFor === "function") applyOp();
+                else if (window.SX && typeof window.SX.sxLoadScribe === "function")
+                    window.SX.sxLoadScribe().then(applyOp).catch(function () { /* live config still carries it */ });
+            }
+        }
+        function applyPresetDoor(door, ev) {
+            var reason = presetDoorReason(door);
+            if (reason) { status(reason); return; }
+            presetDoorSelected = door.id;
+            try { SexcapadesRuntime.Storage.local.set("sxPresetDoor", door.id); } catch (e) { /* selection still shows */ }
+            presetDoorsSig = "";
+            renderPresetDoors();
+            var config = door.config || {};
+            if (Object.keys(config).length) {
+                applyPresetFragments(config);
+                var api = window.SX && window.SX.sxSentinelRoom;
+                var sess = api && api._ui && api._ui.session;
+                if (sess && sess.role === "host" && api.applyRoomConfig)
+                    api.applyRoomConfig(config);
+            }
+            if (door.action === "interview") {
+                status("Interview Me — gathering your ratings.");
+                var openInterview = function () {
+                    if (window.SX && typeof window.SX.sxInterviewMeOpen === "function")
+                        return window.SX.sxInterviewMeOpen(ev);
+                    var btn = document.getElementById("interviewMeButton");
+                    if (btn) btn.click();
+                    return null;
+                };
+                if (window.SX && typeof window.SX.sxInterviewMeOpen === "function") openInterview();
+                else if (window.SX && typeof window.SX.sxLoadTalk === "function")
+                    window.SX.sxLoadTalk().then(openInterview).catch(function () {
+                        status("Interview Me couldn't load — try again in a moment.");
+                    });
+                return;
+            }
+            if (door.action === "map-talk" || door.action === "socratic") {
+                status(door.name + " — opening.");
+                var openTalk = function () {
+                    if (door.action === "socratic" && window.SX &&
+                            typeof window.SX.sxCartographyStartPathway === "function")
+                        window.SX.sxCartographyStartPathway("encounter");
+                    else if (window.SX &&
+                            typeof window.SX.sxCartographyChoosePathway === "function")
+                        window.SX.sxCartographyChoosePathway();
+                    else status(door.name + " couldn't load — try again in a moment.");
+                };
+                if (window.SX && typeof window.SX.sxCartographyChoosePathway === "function") openTalk();
+                else if (window.SX && typeof window.SX.sxLoadTalk === "function")
+                    window.SX.sxLoadTalk().then(openTalk).catch(function () {
+                        status(door.name + " couldn't load — try again in a moment.");
+                    });
+                return;
+            }
+            if (door.action === "breakouts") {
+                var slot = panel.querySelector("[data-group-breakout-builder]");
+                if (slot && slot.scrollIntoView) slot.scrollIntoView({ behavior: "smooth", block: "start" });
+                status("Breakouts — assign people to small groups below, or auto-split.");
+                return;
+            }
+            if (door.action === "negotiation") {
+                try { SexcapadesRuntime.Storage.local.set("sx-setter-purpose-sexcapades", "negotiation"); } catch (e) { /* purpose still applies live */ }
+                var applyPurpose = function () {
+                    if (window.SX && typeof window.SX.sxSetSetterPurpose === "function")
+                        window.SX.sxSetSetterPurpose("negotiation");
+                    var openBtn = document.getElementById("openNegotiation");
+                    if (openBtn) openBtn.click();
+                };
+                if (window.SX && typeof window.SX.sxSetSetterPurpose === "function") applyPurpose();
+                else if (window.SX && typeof window.SX.sxLoadScribe === "function")
+                    window.SX.sxLoadScribe().then(applyPurpose).catch(function () { /* config already set */ });
+                status("Negotiation — agreements first; the checklist controls the plan.");
+                return;
+            }
+            status(door.name + " set — " + door.line +
+                " Fragment controls below still compose freely.");
+        }
+        panel.addEventListener("click", function (ev) {
+            var btn = ev.target && ev.target.closest
+                ? ev.target.closest("[data-preset-door]") : null;
+            if (!btn) return;
+            var door = PRESET_DOORS.filter(function (d) {
+                return d.id === btn.getAttribute("data-preset-door");
+            })[0];
+            if (door) applyPresetDoor(door, ev);
+        });
+        if (typeof window !== "undefined") {
+            window.SX.sxPresetDoors = { doors: PRESET_DOORS,
+                reason: presetDoorReason, apply: applyPresetDoor,
+                render: renderPresetDoors };
+        }
+        renderPresetDoors();
+
         try { if (window.SX.sxStats) window.SX.sxStats.renderHostSummary(); } catch (e) { window.SX.sxErrLog("host-stats", e); }
         /* First-open tap queue (YoBiche 2026-12-20): a room tap
            before the Sentinel pack lands is kept, the pack loads,
@@ -515,6 +807,7 @@
             if (shell && soloApi && soloApi.enforceSoloReplyMode)
                 soloApi.enforceSoloReplyMode();
             refreshResponsaChip(false);
+            renderPresetDoors();
             renderRoomQr(shell);
             var connectSessApi = window.SX &&
                 window.SX.sxSentinelRoom;

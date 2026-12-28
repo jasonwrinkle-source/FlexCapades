@@ -313,6 +313,9 @@
         cfg.reply_mode = effectiveReplyMode(cfg.reply_mode, s);
         try { cfg.voice_scope = (ui._voiceTransport === "discord" || ui._voiceTransport === "livekit") ? ui._voiceTransport : "local"; } catch (e) { cfg.voice_scope = "local"; }
         if (ctx.storyPurpose) cfg.story_purpose = ctx.storyPurpose;
+        else if (typeof window !== "undefined" && window.SX && (window.SX.__sxStoryPurposeChoice === "explore" ||
+                window.SX.__sxStoryPurposeChoice === "fulfill"))
+            cfg.story_purpose = window.SX.__sxStoryPurposeChoice;
         if (ctx.flank) cfg.flank = ctx.flank;
         if (s && s.pauseState) cfg.paused = s.pauseState.paused ? "on" : "off";
         if (s) {
