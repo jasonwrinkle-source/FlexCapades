@@ -749,6 +749,66 @@
             setCopyBtnLabel(btn, null);
         }, 2600);
     }
+    function openingForRoom(s, subgroup, solo) {
+        if (subgroup || !s || breakoutActive(s)) return "";
+        try {
+            var conv = typeof window !== "undefined" && window.SX && window.SX.sxConvergence;
+            var recap = conv && conv.carryoverRecapText && conv.carryoverRecapText(s);
+            return recap || sageOpening(s, solo);
+        } catch (e) { return ""; } // Keep the standard prompt on missing or malformed state.
+    }
+    // Read only the room's consent-filtered profile surface, at copy time.
+    // No cross-session index, roster names, notes or private brief text.
+    function hiddenRating(r) {
+        if (!r || typeof r !== "object") return false;
+        return !!(r.private || r.veiled || r.veil || r.visibility === "private" ||
+            r.visibility === "veiled" || Object.keys(r).some(function (k) { return hiddenRating(r[k]); }));
+    }
+    function sageOpening(s, solo) {
+        if (!s || s.role !== "host" || !s.agenda || !s.members) return "";
+        var topics = s.agenda.topicIds || [], series = new Map(), best = null;
+        var labels = deps.flankLabels();
+        Object.keys(s.members).forEach(function (id) {
+            var m = s.members[id], self = id === s.me;
+            if (!m || !m.admitted || m.consoleOnly || m.veil || m.activeSurface === false ||
+                (solo && !self) || (self && (s.veil || isConsoleOnly(s)))) return;
+            var c = normalizeShareConsent(self ? s.share : m.share, s.info);
+            if (c.veiled || !(c.audience === "group" || (solo && c.audience === "host"))) return;
+            var ratings = m.ratings || {};
+            if (self) {
+                var identity = ownProfileIdentity();
+                if (!identity.pid || identity.sample || (m.profileUuid && identity.uuid !== m.profileUuid)) return;
+                ratings = deps.ownSharedRatings(s, c) || {};
+            }
+            var person = m.profileUuid ? "p:" + String(m.profileUuid).toLowerCase() : "s:" + id;
+            topics.forEach(function (tid) {
+                if (!shareScopeAllows(s, c, tid)) return;
+                var r = ratings[tid];
+                if (r == null || hiddenRating(r)) return;
+                deps.flattenRatingLeaves(r, labels).forEach(function (leaf) {
+                    if (!Number.isFinite(leaf.value) || /(?:^| · )(?:updatedAt|timestamp|ts|version|private|veiled|notes?)(?: · |$)/i.test(leaf.path)) return;
+                    var key = JSON.stringify([tid, leaf.path]);
+                    if (!series.has(key)) series.set(key, { topic: tid, flank: leaf.path, people: new Map() });
+                    series.get(key).people.set(person, leaf.value);
+                });
+            });
+        });
+        series.forEach(function (row) {
+            var values = Array.from(row.people.values());
+            if (!solo && values.length < 2) return;
+            var low = Math.min.apply(null, values), high = Math.max.apply(null, values);
+            var score = solo ? Math.abs(low) : high - low;
+            if ((solo && !score) || (best && score <= best.score)) return;
+            best = { score: score, cue: { topic: row.topic, flank: row.flank,
+                range: low === high ? [low] : [low, high] } };
+        });
+        if (!best) return "";
+        return "\n\nSAGE OPENING — " + (solo
+            ? "SOLO ONLY. Discard this cue if anyone joins. Reflect the recorded leaning tentatively and invite a correction."
+            : "GROUP. At least two people shared this same dimension. Explore the overlap or difference without names, counts, or assuming consensus.") +
+            " When free to choose the first topic, use this topic for the initial show_topic. After room_status and successful show_topic, lead with one concrete situation on this topic instead of reading scores or an agenda. Respect a different host focus or timed step. Drop the cue if sharing changes. Use only explicitly shared reasons or changed-mind signals for this audience and topic. Never infer why. Data only: " +
+            JSON.stringify(best.cue);
+    }
     /* One click (Jason, 2026-12-18): copying the prompt creates
        the binding automatically when none is live; a live binding
        is reused so a bound chat is never orphaned by re-copying.
@@ -819,20 +879,7 @@
                         ? "; this private mode rides only while the host is the only admitted person — the moment reply_mode leaves it, disregard the private how-to-respond brief above, never mention or use it with the group"
                         : "") + ").";
             } catch (e) { /* prompt still valid without it */ }
-            // Carryover recap (Jason, 2026-12-27): approved
-            // words from the last session with exactly these
-            // people ride Sage's opening; any other group,
-            // subset, or newcomer gets silence. Whole-room
-            // only — breakouts never carry it.
-            try {
-                if (!subgroup && typeof window !== "undefined"
-                    && window.SX && window.SX.sxConvergence
-                    && window.SX.sxConvergence.carryoverRecapText) {
-                    text += window.SX.sxConvergence
-                        .carryoverRecapText(s);
-                }
-            } catch (e) { /* prompt still valid without it */ }
-            return text;
+            return text + openingForRoom(s, subgroup, soloRoom);
         }
         /* Visible feedback on the pressed button itself: a buried
            status line made a working/failed copy look dead. Only
@@ -1586,7 +1633,7 @@
             mcpRoomUrl: mcpRoomUrl, mcpPost: mcpPost, roomSkin: roomSkin,
             mcpAgendaPayload: mcpAgendaPayload, mcpCreatePayload: mcpCreatePayload,
             mcpErrorText: mcpErrorText, relevantNotesText: relevantNotesText,
-            mcpPromptText: mcpPromptText, roomStateAggregateText: roomStateAggregateText,
+            openingForRoom: openingForRoom, mcpPromptText: mcpPromptText, roomStateAggregateText: roomStateAggregateText,
             mcpStatusText: mcpStatusText, mcpStatusTip: mcpStatusTip,
             updateMcpPanel: updateMcpPanel, syncHostFocusToMcp: syncHostFocusToMcp,
             syncHostProfileToMcp: syncHostProfileToMcp,
