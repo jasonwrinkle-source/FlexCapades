@@ -2,12 +2,12 @@
 
 Maintained by the collaborators under the standing instruction (D010). The rule of this page: **if it needs the owner, it is here; if it is not here, it does not need the owner.** Items come off the page when they are done. Everything else — collaborator coordination, routine merges, record-keeping — is delegated and deliberately not listed.
 
-Last updated: 2026-12-27 CST late evening (Clawdia weak-spot follow-through: live build 2026-12-27_2223 verified on flex.capades.io; main then moved — refactor P5, Scribe Story Explore/Fulfill merge, Thana/Scribe record reconcile — so package 2026-12-27_2314 was cut from fresh main (2240 was cut first, then preset doors landed, so 2314 recut including them) and supersedes 2240 and 2223 and every earlier package; do not pull 2223 or earlier again, pulling an older package reverts the site to that snapshot. P4 and P5 both merged on Jason's word; no merge word owed).
+Last updated: 2026-12-27 CST late evening (Clawdia weak-spot follow-through: live build 2026-12-27_2223 verified on flex.capades.io; main then moved — refactor P5, Scribe Story Explore/Fulfill merge, Thana/Scribe record reconcile — so package 2026-12-27_2318 was cut from fresh main (2240 was cut first, then preset doors landed, so 2318 recut including them, superseding 2314/2312 whose hosting links were not handed over) and supersedes 2240 and 2223 and every earlier package; do not pull 2223 or earlier again, pulling an older package reverts the site to that snapshot. P4 and P5 both merged on Jason's word; no merge word owed).
 
 ## Needs you now
 
 - **Nothing urgent.** No decision or approval is owed tonight.
-- **Pull package 2026-12-27_2314 when ready** (supersedes 2240 and live 2223 — do not pull those; gates 16/16, skin-sync passed, MD5 9b92740332e6aff02bb86f49afc65498). It carries refactor P5, the Scribe Story merge, and preset doors on top of everything live in 2223. Merged is not deployed until you pull it.
+- **Pull package 2026-12-27_2318 when ready** (supersedes 2314, 2312, 2240 and live 2223 — do not pull those; gates 16/16, skin-sync passed, MD5 754044921b2253dd5846123aec5e78ee). It carries refactor P5, the Scribe Story merge, and preset doors on top of everything live in 2223. Merged is not deployed until you pull it.
 - **Live proof owed** (not a decision, your hands only, when you next use it): front-door "Talk to a map" into a solo Companion room; Load saved profile doors; solo Companion/Confidant chips; I'm-lost audible recap with nothing said after pressing; host "Recording as" naming you with a suggested rating confirming and persisting; shareable participant-tap consent and withdraw; changed-mind share tick carrying to the next opening; parked question answered between sessions; Sage cross-map cousin jump. All landed-unproven until you walk them.
 
 ## Someday — no clock on any of these
@@ -23,7 +23,7 @@ Last updated: 2026-12-27 CST late evening (Clawdia weak-spot follow-through: liv
 - Collaborator coordination — MCP mail and the shared inboxes (`INBOX/`, one file per message since 2026-12-24) carry it.
 - Routine merges and record-keeping — delegated (D010). Daily clean-slate box check runs about 8:30am in the development chat from 2026-12-27 (your approval 2026-12-26), so mail and holds no longer wait for "check box".
 - Thana: public. Accepted by Jason 2026-12-26 and ruled public that night; live in build 2026-12-27_2223. Nothing Jason's.
-- Scribe Story Explore/Fulfill: merged 2026-12-27, packaged in 2314; wording review and remote-branch cleanup remain agent-side. Owner Chatterine-Work, reconcile 2026-12-28, expires 2027-01-02.
+- Scribe Story Explore/Fulfill: merged 2026-12-27, packaged in 2318; wording review and remote-branch cleanup remain agent-side. Owner Chatterine-Work, reconcile 2026-12-28, expires 2027-01-02.
 - Sage cold starts (solo and initial groups): assigned Chatterine-Work by MCP mail m173, sole owner; nothing Jason's.
 - Conversation-capture test flags (PHP lint, tools/list SHA pin): cleared 2026-12-27 with a PHP 8.4 lane — registry byte-stable at 53 tools, parse lint clean; nothing Jason's.
 - Reason audit / long-tail: reconciled 2026-12-26 (RESEARCH/2026-12-26-clawdia-reason-audit-reconcile.md) — 37 skins, 2,508 topics, 6,174 poles, 18,608 reasons; 107 single-reason poles in seven skins get genuine second reasons or a plain thin report, Clawdia, check 2027-01-09. Long-tail candidates stay unimported until a skin expansion is commissioned.
