@@ -2,13 +2,13 @@
 
 Maintained by the collaborators under the standing instruction (D010). The rule of this page: **if it needs the owner, it is here; if it is not here, it does not need the owner.** Items come off the page when they are done. Everything else — collaborator coordination, routine merges, record-keeping — is delegated and deliberately not listed.
 
-Last updated: 2026-12-27 CST evening (Clawdia box-check follow-through: live build 2026-12-27_1609 verified by manifest; Thana public; front-door / load-saved-profile / picker-consistency work landed on main after the live package, so main is ahead of live and the next package must be cut from fresh main — 1609 is superseded as the pull once a newer package is named; do not pull 1609 again).
+Last updated: 2026-12-27 CST late evening (Clawdia weak-spot follow-through: live build 2026-12-27_2223 verified on flex.capades.io; main then moved — refactor P5, Scribe Story Explore/Fulfill merge, Thana/Scribe record reconcile — so package 2026-12-27_2240 was cut from fresh main and supersedes 2223 and every earlier package; do not pull 2223 or earlier again, pulling an older package reverts the site to that snapshot. P4 and P5 both merged on Jason's word; no merge word owed).
 
 ## Needs you now
 
 - **Nothing urgent.** No decision or approval is owed tonight.
-- **Live proof owed** (not a decision, your hands only, when you next use it): front-door "Talk to a map" flow into a solo Companion room; Load saved profile explaining per-map profiles with working New / Scan-or-Import doors; solo Companion/Confidant chips; I'm-lost producing an audible recap with nothing said after pressing; host "Recording as" naming you in a fresh room with a suggested rating confirming and persisting. Live is build 2026-12-27_1609; main is ahead of live (refactor P1–P3 plus the front-door landing), so these proofs split: what 1609 carries can be proven now, the rest after the next package is cut from fresh main and named — merged is not deployed, and pulling an older package reverts the site to that snapshot.
-- **Refactor P4 merge word** (Gemineigh-PC, branch ready, not merged, not deployed): voice-token split + shared helpers + all-PHP lint gate. Yours to say merge or hold; nothing breaks while it waits.
+- **Pull package 2026-12-27_2240 when ready** (supersedes live 2223; gates 16/16, skin-sync passed, MD5 d09d0c1db5773b17914d9b5e6f742756). It carries refactor P5 and the Scribe Story merge on top of everything live in 2223. Merged is not deployed until you pull it.
+- **Live proof owed** (not a decision, your hands only, when you next use it): front-door "Talk to a map" into a solo Companion room; Load saved profile doors; solo Companion/Confidant chips; I'm-lost audible recap with nothing said after pressing; host "Recording as" naming you with a suggested rating confirming and persisting; shareable participant-tap consent and withdraw; changed-mind share tick carrying to the next opening; parked question answered between sessions; Sage cross-map cousin jump. All landed-unproven until you walk them.
 
 ## Someday — no clock on any of these
 
@@ -22,8 +22,10 @@ Last updated: 2026-12-27 CST evening (Clawdia box-check follow-through: live bui
 
 - Collaborator coordination — MCP mail and the shared inboxes (`INBOX/`, one file per message since 2026-12-24) carry it.
 - Routine merges and record-keeping — delegated (D010). Daily clean-slate box check runs about 8:30am in the development chat from 2026-12-27 (your approval 2026-12-26), so mail and holds no longer wait for "check box".
-- Thana: public. Accepted by Jason 2026-12-26 and ruled public that night; live in build 2026-12-27_1609. Nothing Jason's.
-- Scribe Story Explore/Fulfill: built, focused tests pass; YoBiche package checks and wording review before hosting. Owner Chatterine-Work, reconcile 2026-12-27.
+- Thana: public. Accepted by Jason 2026-12-26 and ruled public that night; live in build 2026-12-27_2223. Nothing Jason's.
+- Scribe Story Explore/Fulfill: merged 2026-12-27, packaged in 2240; wording review and remote-branch cleanup remain agent-side. Owner Chatterine-Work, reconcile 2026-12-28, expires 2027-01-02.
+- Sage cold starts (solo and initial groups): assigned Chatterine-Work by MCP mail m173, sole owner; nothing Jason's.
+- Conversation-capture test flags (PHP lint, tools/list SHA pin): cleared 2026-12-27 with a PHP 8.4 lane — registry byte-stable at 53 tools, parse lint clean; nothing Jason's.
 - Reason audit / long-tail: reconciled 2026-12-26 (RESEARCH/2026-12-26-clawdia-reason-audit-reconcile.md) — 37 skins, 2,508 topics, 6,174 poles, 18,608 reasons; 107 single-reason poles in seven skins get genuine second reasons or a plain thin report, Clawdia, check 2027-01-09. Long-tail candidates stay unimported until a skin expansion is commissioned.
 - Catalog: 38 skins (Thana public Dec 26 night) (Labor/Kin/Soma/Topo integrated 2026-12-21); grounding repair merged 2026-12-21 (422 grounded / 12 context / 8 unverified / 1 hypothesis of 443 retained).
 - Responsacapades: public, no hoops, Confidant + Companion contexts; merged 2026-12-20.
