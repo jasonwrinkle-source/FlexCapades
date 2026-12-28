@@ -60,6 +60,7 @@ assert.ok(aboutU.includes("sxRenderSharingSurface") && aboutU.includes("Manage s
 assert.ok(aboutU.includes("Sharing window — shared copy viewable"), "edit manages window");
 const htmlU = fs.readFileSync("app/sexcapades-5.0.html", "utf8");
 assert.ok(htmlU.includes("profileDialogSharingSection") && htmlU.includes("Manage sharing in Edit profile"), "about sharing section");
-const botU = fs.readFileSync("discord-bot/src/bot.js", "utf8");
+const { discordBotSource } = require("./helpers/family-source.cjs");
+const botU = discordBotSource();
 assert.ok(botU.includes("unrevoke"), "bot unrevoke");
 console.log("unrevoke/sharing-window/about ok");

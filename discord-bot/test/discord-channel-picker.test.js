@@ -236,7 +236,11 @@ test('FacilitatorSession + steward-session allow sexcapades ONLY with allowAdult
 });
 
 test('bot.js isolates 18+ channel chat sync (never falls back to #general)', () => {
-  const botSrc = fs.readFileSync(new URL('../src/bot.js', import.meta.url), 'utf8');
+  const srcDir = new URL('../src/', import.meta.url);
+  const botSrc = fs.readdirSync(srcDir)
+    .filter((f) => /^bot(?:-[a-z0-9-]+)?\.js$/.test(f))
+    .map((f) => fs.readFileSync(new URL(f, srcDir), 'utf8'))
+    .join('\n');
   assert.match(botSrc, /if \(voiceChannel\?\.nsfw === true\)/, 'resolveChatSyncChannel must isolate 18+ channels');
   assert.match(botSrc, /backupChannel\?\.nsfw === true/, 'flushSyncBatch and messageCreate must isolate 18+ channels');
   assert.match(botSrc, /ChannelType\.GuildStageVoice/, 'bot must include Stage channels in catalog');

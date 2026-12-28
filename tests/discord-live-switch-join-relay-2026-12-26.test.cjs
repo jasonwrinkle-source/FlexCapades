@@ -259,10 +259,10 @@ test("discord_state heartbeat heals invite link, broadcasts to guest phones, and
 });
 
 test("PHP server & Discord bot contracts enforce discord_only isolation, max_claims, permissions, and invite heartbeat", () => {
-  const { voiceTokenSource } = require("./helpers/family-source.cjs");
+  const { voiceTokenSource, discordBotSource } = require("./helpers/family-source.cjs");
   const lib = fs.readFileSync("site-tree/public_html/hosted/api/voice-token-lib.php", "utf8");
   const vt = voiceTokenSource();
-  const bot = fs.readFileSync("discord-bot/src/bot.js", "utf8");
+  const bot = discordBotSource();
   const poller = fs.readFileSync("discord-bot/src/backup-poller.js", "utf8");
 
   assert(lib.includes("function discordVirtualTenant("), "discordVirtualTenant helper defined");

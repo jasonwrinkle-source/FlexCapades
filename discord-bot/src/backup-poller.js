@@ -49,9 +49,41 @@
 // as group asks (origin:'discord', never echoed back).
 // Anonymous/Veiled, steward_only, private, and control lines
 // never cross (src/chat-sync.js is the privacy lock).
+import { createRequire } from 'node:module';
+import { existsSync } from 'node:fs';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { assertVanillaRoom } from './core.js';
 import { BACKUP_SPEECH_VERSION } from './speech-playback.js';
 import { isSyncableRoomLine } from './chat-sync.js';
+
+const require = createRequire(import.meta.url);
+function loadVoiceProtocolCore() {
+  const here = dirname(fileURLToPath(import.meta.url));
+  const candidates = [
+    process.env.CAPADES_STEWARD_CORE_DIR,
+    join(here, '..', '..', 'steward-livekit', 'src'),
+  ].filter(Boolean);
+  for (const dir of candidates) {
+    const file = join(dir, 'voice-protocol-core.js');
+    if (existsSync(file)) return require(file);
+  }
+  throw new Error('voice-protocol-core.js not found beside discord-bot');
+}
+const {
+  TYPED_ID_RE,
+  PENDING_TYPED_CAP,
+  CONTROL_AUDIENCES,
+  isSafeVoiceUrl,
+  formatWorkerId,
+  cleanSeats,
+  typedAsksOf,
+  queueRependEntry,
+  drainDueRependIds,
+  queueTypedAskAckEntry,
+  enqueueTypedAnswerEntry,
+  flushTypedAnswerOutbox,
+} = loadVoiceProtocolCore();
 
 export const DEFAULT_VOICE_TOKEN_URL =
   'https://capades.io/hosted/api/voice-token.php';
@@ -70,12 +102,7 @@ export const DORMANT_STEWARD_ONLY =
   'brain). Speak in Discord or type to the room to reach ' +
   'the facilitator.';
 
-const TYPED_ID_RE = /^[A-Za-z0-9_.:-]{1,80}$/;
 const SCOPE_RE = /^(whole|group-[A-Za-z0-9_.:-]{1,40}|private-[A-Za-z0-9_.:-]{1,64})$/;
-const CONTROL_AUDIENCES = new Set(
-  ['byok_llm_result', 'byok_llm_partial', 'steward_model',
-   'topic_context', 'voice_choice']);
-const PENDING_TYPED_CAP = 100;
 // Acked BYOK generation bound (Jason 2026-12-23 00:14,
 // build 0008: llm_ms 4156 yet replies still timed out at
 // the 20s watchdog): the host caps generation at 11s, so
@@ -193,8 +220,7 @@ export function resolveBackupConfig(env = {}) {
   const workerKey = String(env.CAPADES_WORKER_KEY || '').trim();
   const url = String(env.CAPADES_VOICE_TOKEN_URL ||
     env.CAPADES_ASSIGNMENT_URL || DEFAULT_VOICE_TOKEN_URL).trim();
-  if (!/^https:\/\//.test(url) &&
-      !/^http:\/\/(localhost|127\.0\.0\.1)(:|\/)/.test(url))
+  if (!isSafeVoiceUrl(url))
     throw new Error('CAPADES_VOICE_TOKEN_URL must be https');
   const channelId = String(env.DISCORD_VOICE_CHANNEL_ID || '').trim();
   const guildId = String(env.DISCORD_GUILD_ID || '').trim();
@@ -206,8 +232,6 @@ export function resolveBackupConfig(env = {}) {
   const stewardBrainEnabled = /^(1|true|yes|on)$/i.test(
     String(env.CAPADES_STEWARD_BRAIN_ENABLED || '').trim()
   );
-  const baseId = String(env.CAPADES_WORKER_ID || 'discord-backup')
-    .replace(/[^A-Za-z0-9_.:-]/g, '-').slice(0, 40);
   return {
     enabled: !!workerKey,
     workerKey,
@@ -220,39 +244,9 @@ export function resolveBackupConfig(env = {}) {
       (!!channelName && (!!guildId || !!guildName)),
     pollMs,
     stewardBrainEnabled,
-    workerId: `${baseId}-${process.pid}-${Date.now().toString(36)}`,
+    workerId: formatWorkerId(env.CAPADES_WORKER_ID || 'discord-backup',
+      { pid: process.pid }),
   };
-}
-
-function cleanSeats(seats) {
-  // Same consent/veil normalization as the LiveKit worker: explicit
-  // true only; a Veiled seat's name never rides along.
-  const out = {};
-  for (const [id, meta] of Object.entries(seats || {})) {
-    const veiled = !!(meta && meta.veiled === true);
-    const rec = { ...(meta || {}), veiled,
-      consentGranted: !!(meta && meta.consentGranted === true) };
-    if (veiled) {
-      delete rec.name;
-      delete rec.nameSharedScopes;
-      delete rec.sharedScopes;
-      delete rec.nameSharedScope;
-    }
-    out[id] = rec;
-  }
-  return out;
-}
-
-function typedAsksOf(src) {
-  if (!src || typeof src !== 'object') return [];
-  const list = src.typed_asks || src.typedAsks ||
-    src.private_asks || src.privateAsks ||
-    src.typed_questions || src.typedQuestions;
-  if (Array.isArray(list)) return list;
-  if (src.typed_ask && typeof src.typed_ask === 'object')
-    return [src.typed_ask];
-  if (src.typed && typeof src.typed === 'object') return [src.typed];
-  return [];
 }
 
 // A transcript ending on a function word is a cut-off
@@ -1798,6 +1792,7 @@ export class DiscordBackupPoller {
   }
 
   queueTypedAnswers(ctx, answers) {
+    let droppedTotal = 0;
     for (const a of answers) {
       const id = String(a.id || '');
       const seatId = String(a.seat_id || '');
@@ -1825,37 +1820,22 @@ export class DiscordBackupPoller {
         relayed: audience === 'steward_only' ? false
           : a.relayed === true,
       };
-      const dup = this.pendingTypedAnswers.some(p =>
-        p.id === entry.id && p.scope === entry.scope &&
-        (p.session_id === entry.session_id || !p.session_id ||
-          !entry.session_id));
-      if (!dup) {
-        // Priority lane: a BYOK request gates generation;
-        // it must not queue behind voice-transcript/ack
-        // posts (audit 2026-12-22 head-of-line blocking).
-        if (entry.audience === 'byok_llm_request') {
-          const at = this.pendingTypedAnswers.findIndex(
-            p => p.audience !== 'byok_llm_request');
-          if (at === -1) this.pendingTypedAnswers.push(entry);
-          else this.pendingTypedAnswers.splice(at, 0, entry);
-        } else this.pendingTypedAnswers.push(entry);
-      }
+      // Priority lane: a BYOK request gates generation;
+      // it must not queue behind voice-transcript/ack
+      // posts (audit 2026-12-22 head-of-line blocking).
+      const { dropped } = enqueueTypedAnswerEntry(
+        this.pendingTypedAnswers, entry,
+        { cap: PENDING_TYPED_CAP, priorityAudience: 'byok_llm_request' });
+      droppedTotal += dropped;
     }
-    if (this.pendingTypedAnswers.length > PENDING_TYPED_CAP) {
-      const dropped = this.pendingTypedAnswers.length -
-        PENDING_TYPED_CAP;
-      this.pendingTypedAnswers.splice(0, dropped);
-      this.log('discord_backup_outbox_trimmed', 'count:' + dropped);
+    if (droppedTotal > 0) {
+      this.log('discord_backup_outbox_trimmed', 'count:' + droppedTotal);
     }
   }
 
   queueTypedAskAck(ctx, id) {
-    if (!ctx.sessionId || !id) return;
-    if (!this.pendingTypedAskAcks.some(a =>
-        a.session_id === ctx.sessionId && a.scope === ctx.scope &&
-        a.id === id))
-      this.pendingTypedAskAcks.push(
-        { session_id: ctx.sessionId, scope: ctx.scope, id });
+    queueTypedAskAckEntry(
+      this.pendingTypedAskAcks, ctx.sessionId, ctx.scope, id);
   }
 
   // Single-flight flush: BYOK-request posts race poll-end posts
@@ -1868,91 +1848,27 @@ export class DiscordBackupPoller {
   }
 
   async flushTypedAnswersInner() {
-    let posted = 0;
-    const groups = new Map();
-    let unroutable = 0;
-    for (const e of this.pendingTypedAnswers) {
-      if (!e.session_id) { unroutable += 1; continue; }
-      const k = e.session_id + '\n' + e.scope;
-      if (!groups.has(k)) groups.set(k, []);
-      groups.get(k).push(e);
-    }
-    for (const entries of groups.values()) {
-      let rest = entries;
-      while (rest.length) {
-        const chunk = [];
-        let bytes = 256;
-        for (const e of rest) {
-          const n = JSON.stringify(e).length + 1;
-          if (chunk.length && (chunk.length >= 20 ||
-              bytes + n > 12000)) break;
-          chunk.push(e); bytes += n;
-        }
-        const acks = this.pendingTypedAskAcks.filter(a =>
-          a.session_id === chunk[0].session_id &&
-          a.scope === chunk[0].scope);
-        let ok = false, why = '';
-        try {
-          const r = await this.fetchImpl(this.config.url, {
-            method: 'POST',
-            headers: { 'content-type': 'application/json' },
-            body: JSON.stringify({
-              action: 'typed_answer',
-              worker_key: this.config.workerKey,
-              session_id: chunk[0].session_id,
-              scope: chunk[0].scope,
-              typed_answers: chunk.map(e => ({ id: e.id,
-                seat_id: e.seat_id, audience: e.audience,
-                answerText: e.answerText, relayed: e.relayed })),
-              typed_ask_acks: acks.map(a => a.id),
-            }),
-            signal: AbortSignal.timeout?.(4000),
-          });
-          if (!r.ok) why = 'typed_answer_http_' + r.status;
-          else {
-            const j = await r.json().catch(() => null);
-            if (j?.ok === true) ok = true;
-            else why = 'typed_answer_bad_shape';
-          }
-        } catch (e) {
-          why = 'typed_answer_post_error';
-        }
-        if (!ok) {
-          this.log('discord_backup_typed_post_failed',
-            chunk[0].scope, 'count:' + chunk.length, why);
-          break; // stays queued for the next poll
-        }
-        const done = new Set(chunk);
-        this.pendingTypedAnswers =
-          this.pendingTypedAnswers.filter(p => !done.has(p));
-        const ackDone = new Set(acks);
-        this.pendingTypedAskAcks =
-          this.pendingTypedAskAcks.filter(a => !ackDone.has(a));
-        posted += chunk.length;
-        rest = rest.slice(chunk.length);
-      }
-    }
-    if (unroutable)
+    const res = await flushTypedAnswerOutbox(this, {
+      url: this.config.url,
+      workerKey: this.config.workerKey,
+      fetchImpl: this.fetchImpl,
+      timeoutMs: 4000,
+      log: (...a) => this.log(...a),
+      failedEvent: 'discord_backup_typed_post_failed',
+      preserveErrorReason: false,
+    });
+    if (res.unroutable)
       this.log('discord_backup_typed_unroutable',
-        `count:${unroutable}`,
+        `count:${res.unroutable}`,
         'reason:no_session_id_on_claim');
-    return { posted, pending: this.pendingTypedAnswers.length,
-      unroutable };
+    return res;
   }
 
   queueRepend(id, delayMs = 0) {
-    if (!id) return;
-    const at = this.now() + delayMs;
-    const old = this.pendingRepend.find(r => r.id === id);
-    if (old) old.at = Math.min(old.at, at);
-    else this.pendingRepend.push({ id, at });
+    queueRependEntry(this.pendingRepend, id, this.now(), delayMs);
   }
 
   dueRependIds() {
-    const now = this.now();
-    const due = this.pendingRepend
-      .filter(r => r.at <= now).map(r => r.id);
-    this.pendingRepend = this.pendingRepend.filter(r => r.at > now);
-    return due;
+    return drainDueRependIds(this.pendingRepend, this.now());
   }
 }

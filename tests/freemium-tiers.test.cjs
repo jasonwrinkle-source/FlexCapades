@@ -1,7 +1,7 @@
 const fs=require('fs'),assert=require('assert');
-const { roomSource } = require("./helpers/family-source.cjs");
+const { roomSource, discordBotSource } = require("./helpers/family-source.cjs");
 const app=(fs.readFileSync('app/js/skin-loader/05a-roster-freemium-gates.js', 'utf8') + fs.readFileSync('app/js/skin-loader/05b-roster-patreon-oauth-ui.js', 'utf8'));
-const bot=fs.readFileSync('discord-bot/src/bot.js','utf8');
+const bot=discordBotSource();
 const comp=fs.readFileSync('app/companion.html','utf8');
 for(const x of ['windowCapIndividuals: 25','privateVoicePriceUSD: 5','churchPriceUSDPerMonth: 25','needsChurch','members never']) assert.ok(app.includes(x),x);
 for(const x of ["setName('tiers')","setName('private')","setName('grant')",'PRIVATE_CATEGORY','privateOverwrites','sweepExpiredPrivateRooms']) assert.ok(bot.includes(x),x);

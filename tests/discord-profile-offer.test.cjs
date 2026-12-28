@@ -1,7 +1,7 @@
 // Discord profile offer QR (2026-12-19): one QR joins Discord and
 // offers the Steward-stored profile sealed to the recipient key.
 const { readFileSync } = require("node:fs");
-const { roomSource } = require("./helpers/family-source.cjs");
+const { roomSource, discordBotSource } = require("./helpers/family-source.cjs");
 const { join } = require("node:path");
 const assert = require("node:assert/strict");
 const root = join(__dirname, "..");
@@ -22,7 +22,7 @@ assert.match(about, /Discord profile offer QR/, "button in Edit profile");
 const landing = readFileSync(join(root, "site-tree/public_html/profile-offer/index.html"), "utf8");
 assert.match(landing, /discord\.gg\/7Be3HVd26B/, "QR landing joins Discord");
 assert.match(landing, /\/profile claim code:/, "claim command carried");
-const bot = readFileSync(join(root, "discord-bot/src/bot.js"), "utf8");
+const bot = discordBotSource();
 assert.match(bot, /setName\('claim'\)/, "Steward claim command");
 assert.match(bot, /setName\('key'\)/, "Steward key registration");
 assert.match(bot, /registered this signing key/, "copied profile ID cannot authorize");

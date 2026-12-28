@@ -3,7 +3,7 @@
 // Labels only: endpoint, QR payloads, signed formats and bot
 // commands are preserved; direct QR load needs no Discord login.
 const assert = require('node:assert/strict');
-const { roomSource } = require("./helpers/family-source.cjs");
+const { roomSource, discordBotSource } = require("./helpers/family-source.cjs");
 const { readFileSync } = require('node:fs');
 const { join } = require('node:path');
 const root = join(__dirname, '..');
@@ -12,7 +12,7 @@ const room = roomSource();
 const about = (readFileSync(join(root, 'app/js/modules/06d3a-profile-about-projection.js'), 'utf8') + readFileSync(join(root, 'app/js/modules/06d3b-local-sample-details.js'), 'utf8'));
 const card = (readFileSync(join(root, 'app/js/modules/05ca-share-qr-codec.js'), 'utf8') + readFileSync(join(root, 'app/js/modules/05cb-share-export-card.js'), 'utf8'));
 const php = readFileSync(join(root, 'site-tree/public_html/hosted/api/discord-profile.php'), 'utf8');
-const bot = readFileSync(join(root, 'discord-bot/src/bot.js'), 'utf8');
+const bot = discordBotSource();
 assert.match(conv, /Share via Sentinel/, 'preferred share dialog');
 assert.match(conv, /Load via Sentinel/, 'load path');
 assert.match(conv, /Mint permanent sync-card key/, 'permanent keys');
