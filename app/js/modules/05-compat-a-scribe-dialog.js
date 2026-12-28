@@ -188,7 +188,7 @@
             if (reset || !radios.some(r => r.checked)) {
                 const topics = window.SX.SX_SKIN_TOPICS || [];
                 const visible = (tid,id) => typeof window.__sxTopicPassesVeil === "function" && window.__sxTopicPassesVeil(tid,id);
-                const choice = sxStoryDefault(scribeCastIds.filter(id => vt[id]), topics, vt, visible);
+                const choice = sxStoryDefault(scribeCastIds, topics, vt, visible);
                 radios.forEach(r => { r.checked = r.value === choice; });
                 if (reset) door.value = "guide";
                 box.dataset.suggested = choice;
