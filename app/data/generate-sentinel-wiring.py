@@ -152,7 +152,7 @@ LOCALS = {
         return { setTimeout: setTimeout, setInterval: setInterval };
     }
 '''),
-    "@ui": (["ui"], '''\
+    "@ui": (["ui", "roomStore", "syncRoomStore"], '''\
     /* ui is the one mutable var dep: a plain object literal,
        never reassigned, only mutated, so every satellite that
        receives it shares one live binding. Defined here, before
@@ -163,6 +163,26 @@ LOCALS = {
         sendTimer: null, autoJoinCode: null, mcp: null,
         mcpTransport: null, topicCatalogOverride: null,
         pendingReasonHighlights: [], qrScan: null };
+    /* Unified reactive RoomStore (P3): single source of truth
+       shared between Stager (10g0) and Session (10h*). */
+    var roomStore = (typeof window !== "undefined" && window.SX && window.SX.sxRoomStore) ||
+        (typeof require === "function" ? require("./01d-room-store.js") : null);
+    function syncRoomStore(reason) {
+        if (!roomStore || typeof roomStore.syncFromSentinel !== "function") return false;
+        return roomStore.syncFromSentinel(ui, {
+            isConsoleOnly: scope.isConsoleOnly,
+            ownProfileIdentity: scope.ownProfileIdentity,
+            roomOccupancy: scope.roomOccupancy,
+            hostAssignmentOf: scope.hostAssignmentOf,
+            mcpStatusText: scope.mcpStatusText,
+            mcpStatusTip: scope.mcpStatusTip,
+            voiceTransport: function () {
+                try {
+                    return (scope.sxLocalStore && scope.sxLocalStore().get("sxVoiceTransportDefault")) || "";
+                } catch (e) { return ""; }
+            }
+        }, reason);
+    }
 '''),
     "@lost-cue": (["LOST_CUE_COOLDOWN_MS"], '''\
     var LOST_CUE_COOLDOWN_MS = 10 * 60 * 1000;
@@ -210,10 +230,10 @@ DEP_OVERRIDES = {
      "PULSE_CUE_COOLDOWN_MS"): "scope.PULSE_CUE_COOLDOWN_MS",
 }
 
-# Ordered export surface (415). Plain names are read from scope;
+# Ordered export surface (420). Plain names are read from scope;
 # EXPORT_SPECIALS gives the verbatim value expression for the
 # rest, and the scope names each expression needs.
-EXPECTED_EXPORT_COUNT = 415  # 418 -7 host-authorize advance names removed (facilitator controls agenda, 2026-12-25) +suggestTopicToFacilitator/cueFacilitatorBind/toggleAgendaClock/pauseAgendaClock
+EXPECTED_EXPORT_COUNT = 420  # 418 (incl. roomOccupancy/effectiveReplyMode/enforceSoloReplyMode) + P3 roomStore & domains
 EXPORTS = """
     Session seal open keyFromPhrase importRoomKey exportRoomKey
     deviceEndpoint devicePack deviceUnpack deviceAddress verificationCode openPrivateCards
@@ -237,6 +257,7 @@ EXPORTS = """
     canControlRoom isConsoleOnly memberConsoleOnly setRatingParticipation orderedMemberIds applyHostAssignment
     setHostAssignment setCohostByProfileUuid sendCohostIntent cohostPreselectIds setCohostPreselect successorCandidate
     handleHostDeparture normalizeRoomConfig currentRoomConfig configNeedsAllow configSummaryText applyRoomConfig
+    roomOccupancy effectiveReplyMode enforceSoloReplyMode
     allowPendingConfig rejectPendingConfig forwardConfigToMcp liveConfigProtocolText richPromptContextText shuffledExplorationText
     groupSharedRatingsPromptText promptContextFor oneFlushPipelineText agendaFromPromptOpts promptFocusInstruction roomStateForLlm
     applyLlmReply serverClockStepAt applyServerClock clockStepsMetadata stripForSpeech speakText
@@ -283,6 +304,7 @@ EXPORTS = """
     suggestTopicToFacilitator cueFacilitatorBind toggleAgendaClock pauseAgendaClock aiFocusTopic sendAgendaSignal bringAllLive applyReviewNavGesture handleAgendaControlClick transcriptFeedEntries
     transcriptFeedHtml transcriptHtml respondHtml echoFacilitatorWords queueTypedAsk cueRoomStart
     typedAsksForScope processTypedAnswers echoWorkerFacilitatorLines agentCapStale groupPositionsSummaryTip _setMcpTransport
+    roomStore domains
     _ui _renderLive _boot _copyMcpPrompt _setCopyBtnLabel _finishCopyBtn
 """.split()
 EXPORT_SPECIALS = {
@@ -291,6 +313,41 @@ EXPORT_SPECIALS = {
                     return Promise.resolve({ ok: false, error: "Start a room first, then copy the prompt." });
                 buildUi();
                 return Promise.resolve(copyMcpPrompt(ui.root, pressedBtn || null)).then(function (r) { return { ok: !!(r && r.copied), copied: !!(r && r.copied) }; });
+            }'''),
+    "domains": ([
+        "roomStore", "syncRoomStore", "ui",
+        "Session", "createRoomShell", "roomShellState", "roomSessionState",
+        "leftRoomCode", "leaveRoom", "hostJoinLink", "roomOccupancy",
+        "effectiveReplyMode", "enforceSoloReplyMode",
+        "normalizeHostAssignment", "hostAssignmentOf", "isCohost", "canControlRoom",
+        "isConsoleOnly", "memberConsoleOnly", "setRatingParticipation",
+        "orderedMemberIds", "applyHostAssignment", "setHostAssignment",
+        "setCohostByProfileUuid", "cohostPreselectIds", "setCohostPreselect",
+        "syncOwnIdentity", "ownProfileIdentity",
+        "MCP_ROOM_URL", "MCP_POLL_MS", "mcpPromptText", "createMcpBinding",
+        "pollMcpOnce", "applyMcpEvent", "syncHostFocusToMcp", "stopMcpPolling",
+        "stopMcpBinding", "roomStateAggregateText", "persistMcpBinding",
+        "readMcpBinding", "clearMcpBinding", "restoreMcpBinding",
+        "voiceScopeFor", "voicePlanFor", "voiceRoomName", "normalizeVoiceDescriptor",
+        "voiceHtml", "voiceSetupHtml", "voiceHostSessionLost", "facilitatorBridgeHtml",
+        "queueFacilitatorSpeech", "toggleFacilitatorBridge", "voiceRememberEnabled",
+        "setVoiceRemember",
+        "normalizeAgenda", "agendaQuestions", "collectAgenda", "focusTopic",
+        "openAgendaRoom", "bindAgendaToRoom", "agendaOrderedTopicIds",
+        "agendaTimingPlan", "agendaClockStateForSession", "resetAgendaClock",
+        "toggleAgendaClock", "pauseAgendaClock",
+        "normalizeBreakout", "planBreakoutGroups", "startBreakout",
+        "reconveneBreakout", "loadStagedGroupPlan", "saveStagedGroupPlan",
+        "assignStagedGroup", "strategySplitEntries", "breakoutActive",
+        "breakoutGroupFor", "ownBreakoutGroup"
+    ], '''{
+                store: { roomStore: roomStore, syncRoomStore: syncRoomStore, ui: ui },
+                session: { Session: Session, createRoomShell: createRoomShell, roomShellState: roomShellState, roomSessionState: roomSessionState, leftRoomCode: leftRoomCode, leaveRoom: leaveRoom, hostJoinLink: hostJoinLink, roomOccupancy: roomOccupancy, effectiveReplyMode: effectiveReplyMode, enforceSoloReplyMode: enforceSoloReplyMode },
+                hostSeat: { normalizeHostAssignment: normalizeHostAssignment, hostAssignmentOf: hostAssignmentOf, isCohost: isCohost, canControlRoom: canControlRoom, isConsoleOnly: isConsoleOnly, memberConsoleOnly: memberConsoleOnly, setRatingParticipation: setRatingParticipation, orderedMemberIds: orderedMemberIds, applyHostAssignment: applyHostAssignment, setHostAssignment: setHostAssignment, setCohostByProfileUuid: setCohostByProfileUuid, cohostPreselectIds: cohostPreselectIds, setCohostPreselect: setCohostPreselect, syncOwnIdentity: syncOwnIdentity, ownProfileIdentity: ownProfileIdentity },
+                mcp: { MCP_ROOM_URL: MCP_ROOM_URL, MCP_POLL_MS: MCP_POLL_MS, mcpPromptText: mcpPromptText, createMcpBinding: createMcpBinding, pollMcpOnce: pollMcpOnce, applyMcpEvent: applyMcpEvent, syncHostFocusToMcp: syncHostFocusToMcp, stopMcpPolling: stopMcpPolling, stopMcpBinding: stopMcpBinding, roomStateAggregateText: roomStateAggregateText, persistMcpBinding: persistMcpBinding, readMcpBinding: readMcpBinding, clearMcpBinding: clearMcpBinding, restoreMcpBinding: restoreMcpBinding },
+                voice: { voiceScopeFor: voiceScopeFor, voicePlanFor: voicePlanFor, voiceRoomName: voiceRoomName, normalizeVoiceDescriptor: normalizeVoiceDescriptor, voiceHtml: voiceHtml, voiceSetupHtml: voiceSetupHtml, voiceHostSessionLost: voiceHostSessionLost, facilitatorBridgeHtml: facilitatorBridgeHtml, queueFacilitatorSpeech: queueFacilitatorSpeech, toggleFacilitatorBridge: toggleFacilitatorBridge, voiceRememberEnabled: voiceRememberEnabled, setVoiceRemember: setVoiceRemember },
+                agenda: { normalizeAgenda: normalizeAgenda, agendaQuestions: agendaQuestions, collectAgenda: collectAgenda, focusTopic: focusTopic, openAgendaRoom: openAgendaRoom, bindAgendaToRoom: bindAgendaToRoom, agendaOrderedTopicIds: agendaOrderedTopicIds, agendaTimingPlan: agendaTimingPlan, agendaClockStateForSession: agendaClockStateForSession, resetAgendaClock: resetAgendaClock, toggleAgendaClock: toggleAgendaClock, pauseAgendaClock: pauseAgendaClock },
+                breakout: { normalizeBreakout: normalizeBreakout, planBreakoutGroups: planBreakoutGroups, startBreakout: startBreakout, reconveneBreakout: reconveneBreakout, loadStagedGroupPlan: loadStagedGroupPlan, saveStagedGroupPlan: saveStagedGroupPlan, assignStagedGroup: assignStagedGroup, strategySplitEntries: strategySplitEntries, breakoutActive: breakoutActive, breakoutGroupFor: breakoutGroupFor, ownBreakoutGroup: ownBreakoutGroup }
             }'''),
     "_setMcpTransport": (["ui"],
                          "function (fn) { ui.mcpTransport = fn; }"),
@@ -382,7 +439,8 @@ def parse_satellite(fname):
     path = os.path.join(MODULES, fname)
     if not os.path.exists(path):
         raise WiringError("manifest satellite missing: " + fname)
-    s = open(path).read()
+    with open(path, encoding="utf-8") as fh:
+        s = fh.read()
     globals_ = re.findall(r"window\.(__\w+) = api;", s)
     if len(globals_) != 1:
         raise WiringError("%s: expected one window.__* = api, got %r"
@@ -679,11 +737,14 @@ def main(argv):
     stale = []
     for name in sorted(outputs):
         path = os.path.join(MODULES, name)
-        current = open(path).read() if os.path.exists(path) else None
+        current = None
+        if os.path.exists(path):
+            with open(path, encoding="utf-8") as fh:
+                current = fh.read()
         if current != outputs[name]:
             stale.append(name)
             if not check:
-                with open(path, "w") as f:
+                with open(path, "w", encoding="utf-8", newline="\n") as f:
                     f.write(outputs[name])
     if check and stale:
         print("generate-sentinel-wiring: stale generated wiring: "

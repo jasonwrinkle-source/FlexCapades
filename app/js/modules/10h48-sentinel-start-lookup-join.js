@@ -58,6 +58,7 @@
         var selectedJoinProfile = deps.selectedJoinProfile;
         var sendShareSnapshot = deps.sendShareSnapshot;
         var status = deps.status;
+        var syncRoomStore = deps.syncRoomStore;
         var sxLocalStore = deps.sxLocalStore;
         var syncRoomCapInfo = deps.syncRoomCapInfo;
         var syncRoomCapTokens = deps.syncRoomCapTokens;
@@ -248,6 +249,7 @@
             self.prereg = { status: "none", entryId: null, entryName: null, warning: "" };
             self.share = cloneJson(s.share); self.veil = false;
             syncRoomCapInfo(s);
+            if (typeof syncRoomStore === "function") syncRoomStore("start-host");
             /* Poll (and therefore the door heartbeat) starts before
                the opening posts: one failed info/door/join post must
                not leave an apparently open host room deaf and
@@ -623,6 +625,7 @@
             self.name = s.name; self.profileUuid = s.profileUuid;
             self.consoleOnly = false;
             self.share = cloneJson(s.share); self.veil = s.veil;
+            if (typeof syncRoomStore === "function") syncRoomStore("confirm-join");
             self._joinedOnce = true; self.admitted = false;
             s.admitted = false;
             s.waitingReason = s.info && s.info.roomCap && s.info.roomCap.full

@@ -19,6 +19,7 @@
         var relay = deps.relay;
         var sxLocalStore = deps.sxLocalStore;
         var syncRoomCapInfo = deps.syncRoomCapInfo;
+        var syncRoomStore = deps.syncRoomStore;
         var ui = deps.ui;
         var uniq = deps.uniq;
 
@@ -130,6 +131,7 @@
             relay({ action: "set_cohosts", room: s.code, host: s.me,
                 cohosts: next.cohostSeatIds }).catch(function () { return null; });
         }
+        if (typeof syncRoomStore === "function") syncRoomStore("host-assignment");
         return next;
     }
     function cohostPreselectIds() {
@@ -266,6 +268,7 @@
         } else {
             s.role = "client";
         }
+        if (typeof syncRoomStore === "function") syncRoomStore("host-departure");
         return successorId;
     }
 

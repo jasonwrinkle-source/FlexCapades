@@ -46,6 +46,7 @@ parts = [
     "01-dispatcher.js",
     "01b-topic-tostring.js",
     "01c-feature-loader.js",
+    "01d-room-store.js",
     "02a-taxonomy-models.js",
     "02a2-stats-collection.js",
     "02a1-pack-bridge.js",

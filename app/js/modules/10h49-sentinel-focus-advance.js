@@ -54,6 +54,7 @@
         var successorCandidate = deps.successorCandidate;
         var syncHostFocusToMcp = deps.syncHostFocusToMcp;
         var syncRoomCapInfo = deps.syncRoomCapInfo;
+        var syncRoomStore = deps.syncRoomStore;
         var topicCatalog = deps.topicCatalog;
         var topicLabel = deps.topicLabel;
         var ui = deps.ui;
@@ -432,6 +433,7 @@
         relay({ action: "close", room: s.code, host: s.me }).then(function () {
             endPrivateSession(s);
             ui.session = null; ui.renderSig = ""; ui.joinEntryOpen = false;
+            if (typeof syncRoomStore === "function") syncRoomStore("close-room");
             renderLive();
             status("Room closed. Its sealed mail was deleted from the relay.");
         });
@@ -473,6 +475,7 @@
             endPrivateSession(s);
             ui.session = null; ui.renderSig = ""; ui.joinEntryOpen = false;
             ui._discordQrPrompt = null;
+            if (typeof syncRoomStore === "function") syncRoomStore("leave-room");
             renderLive();
             status(successorId
                 ? "You left the room. It persists, and the next admitted person inherits the host controls — host-only sharing does not transfer."

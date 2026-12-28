@@ -91,6 +91,7 @@
         var sxTimers = deps.sxTimers;
         var syncOwnIdentity = deps.syncOwnIdentity;
         var syncRoomCapInfo = deps.syncRoomCapInfo;
+        var syncRoomStore = deps.syncRoomStore;
         var tickAgendaTimer = deps.tickAgendaTimer;
         var toggleInfluentialReason = deps.toggleInfluentialReason;
         var topicLabel = deps.topicLabel;
@@ -189,6 +190,7 @@
             ui._enforceSoloReplyMode();
         if (_ixCards.ixLocal && !ixAllowed(_ixCards.ixLocal.session)) ixReset(true);
         if (_ixCards.ixWaiting && (_ixCards.ixWaiting.session !== ui.session || _ixCards.ixWaiting.group !== ixGroup(_ixCards.ixWaiting.session))) _ixCards.clearIxWaiting();
+        if (typeof syncRoomStore === "function") syncRoomStore("render-live");
         var card = ui.root;
         if (!card) return;
         var live = card.querySelector("[data-room-live]");
@@ -300,6 +302,7 @@
             updateReasonPanel();
             updateNudgePanel();
             updateMcpPanel();
+            if (typeof syncRoomStore === "function") syncRoomStore("render-live-fast");
             return;
         }
         ui.renderSig = sig;
@@ -879,6 +882,7 @@
                     ? "unverified" : "none";
                 self.share = cloneJson(s.share); self.veil = false;
                 syncRoomCapInfo(s);
+                if (typeof syncRoomStore === "function") syncRoomStore("restore-host");
                 s.startPolling();
                 return s.post("info", s.info)
                     .catch(function () { return null; });

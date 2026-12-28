@@ -137,8 +137,37 @@
            or a second admitted person is group. The chip re-renders
            only when solo flips (render() ticks every second), and
            a tap forwards live through room config when hosting. */
+        function roomStore() {
+            return (window.SX && window.SX.sxRoomStore) || null;
+        }
+        function roomState() {
+            var st = roomStore();
+            return st && typeof st.getState === "function" ? st.getState() : null;
+        }
+        function applyMcpFromStore() {
+            var slot = panel.querySelector("[data-group-connect-ai]");
+            var rs = roomState();
+            if (!slot || !rs || !rs.mcp) return;
+            var mcp = rs.mcp;
+            var statusEl = slot.querySelector("[data-room-mcp-status]");
+            if (statusEl && mcp.statusText) {
+                statusEl.textContent = mcp.statusText;
+                if (mcp.statusTip) statusEl.setAttribute("data-ui-tooltip", mcp.statusTip);
+            }
+            var stopBtn = slot.querySelector("[data-room-mcp-stop]");
+            if (stopBtn) {
+                stopBtn.hidden = !mcp.canStop;
+                stopBtn.disabled = !!mcp.disconnectInFlight;
+            }
+            var discEl = slot.querySelector("[data-room-mcp-disconnect-status]");
+            if (discEl) discEl.textContent = mcp.disconnectStatus || "";
+        }
         var responsaChipSolo = null;
         function stagerSolo() {
+            var rs = roomState();
+            if (rs && rs.session && rs.session.active && rs.occupancy) {
+                return !!rs.occupancy.solo;
+            }
             var api = window.SX && window.SX.sxSentinelRoom;
             var sess = api && api._ui && api._ui.session;
             if (!sess) return true;
@@ -474,6 +503,7 @@
                     'style="width:100%" aria-label=' +
                     '"Chat AI prompt for manual copy">' +
                     '</textarea></div>';
+                applyMcpFromStore();
             }
             /* role none: static pre-room host copy stays. */
         }
@@ -595,14 +625,29 @@
                         { stager: true });
                 }
             }
+            var rs = roomState();
+            var hostConsoleOnly = !!(rs && rs.session && rs.session.active &&
+                rs.hostSeat && rs.hostSeat.consoleOnly);
+            if (!hostConsoleOnly && shell && sessApi &&
+                    typeof sessApi.isConsoleOnly === "function") {
+                hostConsoleOnly = !!sessApi.isConsoleOnly(shell);
+            }
             var b = window.__sxCastBuilderHost || null;
             var profiles = b && b.profiles ? b.profiles() : [];
             var store = window.FlexcapadesStore;
             var activeId = store && store.getActiveProfileId ? store.getActiveProfileId() : null;
             var active = profiles.filter(function (p) { return p.id === activeId; })[0];
-            panel.querySelector("[data-group-recording-as]").innerHTML = active
-                ? "Recording as: <strong" + (active.uuid ? ' title="Profile ' + escHtml(active.uuid) + '"' : "") + ">" + escHtml(active.name) + "</strong>"
-                : "Not recording — no own profile is active. Create or load one below.";
+            var recEl = panel.querySelector("[data-group-recording-as]");
+            if (hostConsoleOnly) {
+                var liveCode = (rs && rs.session && rs.session.code) || (shell && shell.code) || "";
+                recEl.innerHTML = "Recording as: <strong>Console only</strong>" +
+                    (liveCode ? " (room " + escHtml(liveCode) + ")" : "") +
+                    " \u2014 running controls without recording ratings on this device. Select a Host profile below to rate here.";
+            } else {
+                recEl.innerHTML = active
+                    ? "Recording as: <strong" + (active.uuid ? ' title="Profile ' + escHtml(active.uuid) + '"' : "") + ">" + escHtml(active.name) + "</strong>"
+                    : "Not recording — no own profile is active. Create or load one below.";
+            }
             /* Tab order is the group order (Jason, 2026-12-18):
                profiles show in hypermap tab order, each listed
                profile has a hypermap tab, names drag to reorder,
@@ -707,7 +752,7 @@
                             escHtml(p.id) + '" data-group-cohost-key="' + escHtml(p.uuid || p.id) + '"' +
                             (checked ? " checked" : "") + '> Co-host</label> ') +
                         '<strong data-group-profile-name' + (p.uuid ? ' title="Profile ' + escHtml(p.uuid) + '"' : "") + '>' + escHtml(p.name) + "</strong> (" + escHtml(p.sourceClass || "profile") + ")" +
-                        (isHost ? " · <strong>Host · Recording as</strong>" :
+                        (isHost ? (hostConsoleOnly ? " · <strong>Host (console only)</strong>" : " · <strong>Host · Recording as</strong>") :
                             (checked ? " · <strong>Co-host ✓</strong>" : "") +
                             ' <label>Topic sharing <select data-group-scope-profile="' + escHtml(p.id) + '">' +
                             '<option value="private"' + (scopeByLocal[p.id] !== "group" ? " selected" : "") + ">private</option>" +
@@ -1275,6 +1320,22 @@
                 : "Private: this profile contributes no topics to planning.");
         });
         render();
+        applyMcpFromStore();
+        /* Subscribe to unified RoomStore (P3): reactive updates
+           whenever Session mutates room/hostSeat/MCP/occupancy/voice
+           state, eliminating Stager <-> Session drift and 1s lag. */
+        var rsSub = roomStore();
+        if (rsSub && typeof rsSub.subscribe === "function") {
+            panel.__sxUnsubRoomStore = rsSub.subscribe(function (_next, _prev, changed) {
+                if (changed && changed.indexOf("mcp") >= 0) applyMcpFromStore();
+                if (!changed || changed.some(function (k) { return k !== "mcp"; })) {
+                    if (!(document.activeElement && panel.contains(document.activeElement) &&
+                            /INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName))) {
+                        render();
+                    }
+                }
+            });
+        }
         panel.__sxRenderGroup = render;
         return panel;
     }
