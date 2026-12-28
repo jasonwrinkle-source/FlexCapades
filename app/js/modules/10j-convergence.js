@@ -96,11 +96,45 @@
             return "<li>" + esc(t) + "</li>"; }).join("") + "</ul>";
     }
     function closeOutData(s, st) {
-        var parked = (s.flowGroupQuestions || s.flowQuestions || [])
+        /* One canonical record (duplication audit,
+           2026-12-27): commitments/questions live in the
+           structured record (record_conversation) AND the
+           older flow ledger. Close-out — and therefore the
+           carryover packet built from it — reads both,
+           deduped by normalized text, so a Sage-recorded
+           commitment is never lost to carryover and never
+           doubled. Done/answered structured items close,
+           they do not carry. */
+        function dedupeTexts(list) {
+            var seen = {}, out = [];
+            list.forEach(function (t) {
+                var text = String(t || "").trim();
+                var key = text.toLowerCase()
+                    .replace(/\s+/g, " ");
+                if (!text || seen[key]) return;
+                seen[key] = true; out.push(text);
+            });
+            return out;
+        }
+        var structured = s.structuredRecord || [];
+        var parked = dedupeTexts(
+            (s.flowGroupQuestions || s.flowQuestions || [])
             .filter(function (q) { return q.status !== "answered"; })
-            .map(function (q) { return q.text; });
-        var commitments = (s.flowCommitments || [])
-            .map(function (c) { return c.text; });
+            .map(function (q) { return q.text; })
+            .concat(structured
+                .filter(function (r) {
+                    return r && r.kind === "question"
+                        && r.status !== "answered"
+                        && r.status !== "done"; })
+                .map(function (r) { return r.text; })));
+        var commitments = dedupeTexts(
+            (s.flowCommitments || [])
+            .map(function (c) { return c.text; })
+            .concat(structured
+                .filter(function (r) {
+                    return r && r.kind === "commitment"
+                        && r.status !== "done"; })
+                .map(function (r) { return r.text; })));
         var agreements = [];
         if (s.flowMarkers && s.flowMarkers.agreement)
             agreements.push("Agreement moment signalled (" +
